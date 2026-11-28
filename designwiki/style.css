@@ -607,3 +607,4 @@ html, body { overscroll-behavior-x: none; }
 .rp-wiki-name, .rp-wiki-banner { white-space: nowrap; }
 .rp-wiki-tf { color: #f5d02f; white-space: nowrap; }
 .rp-wiki-powers td:nth-child(5) { min-width: 240px; }
+.rp-wiki-assumed { font-style: italic; opacity: .85; border-bottom: 1px dotted rgba(255,255,255,.45); cursor: help; }

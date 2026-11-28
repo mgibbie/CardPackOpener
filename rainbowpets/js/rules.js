@@ -267,8 +267,8 @@ function settle(S, uid) {
 // ---------------------------------------------------------------- Pet Powers (the full game: opts.powers)
 // The rulebook: a power has a name, an effect, a TYPE and a COLOR BANNER; it is on while its Pet is the banner's color
 // (no banner: always on). QUICK powers go off once, when the Pet BECOMES that color; CONSTANT powers last while it is;
-// IF/THEN powers act each time their cause happens. The sheet has no banners or types: pets.js has this game's
-// assumptions (tools/rainbowpets_gen_pets.py). This engine's readings, where the rulebook is silent:
+// IF/THEN powers act each time their cause happens. pets.js has the sheet's banners and types where it gives them, and
+// this game's assumptions where it does not (`assumed`; tools/rainbowpets_gen_pets.mjs). This engine's readings, where the rulebook is silent:
 //   * only a Pet IN PLAY (showing on a Palette or the Canvas) has its powers; one that comes back into play with the
 //     banner's color goes off again. A Pet already the color at the start does not go off.
 //   * a power's choices are its owner's (on anyone's turn): the match waits on S.choice, answered { t: 'choose', i }.
@@ -790,7 +790,7 @@ export function legal(S, seat) {
  */
 export function view(S, seat = null) {
 	const petView = (u) => { const p = S.pets[u], d = petData(S, u), m = trueColor(S, u); return { uid: u, id: p.id, name: d.name, by: petById(p.id).by, owner: p.owner, printed: d.c.slice(), colors: colorsOf(S, u), stacks: p.slots.map((st) => st.length), color: m.c, wipeRisk: m.wipe, hue: m.hex, shade: m.name,
-		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
+		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
 	return {
 		game: 'rpets', rev: S.rev, seed: S.seed, opts: { ...S.opts }, turn: S.turn, cur: curPlayer(S).seat, used: { ...S.used, ...(S.used.free ? { free: S.used.free.slice() } : {}) }, phase: S.phase, over: S.over ? JSON.parse(JSON.stringify(S.over)) : null, n: S.n, me: seat,
 		teams: S.teams ? S.teams.map((t) => t.slice()) : null,
