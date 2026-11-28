@@ -110,7 +110,7 @@ try {
 		A(labels.length === 5 && /^Quick Match/.test(labels[0]) && /^Painter's Path/.test(labels[1]) && /^Play Online.*sign in/.test(labels[2]) && /^Replays/.test(labels[3]) && /^How to Play/.test(labels[4]), 'the menu: Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		await t.click('.b-quick');
-		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 42, 'Quick Match: the 42 Pets to pick from');
+		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 49, 'Quick Match: the 49 Pets to pick from');
 		await t.click('.b-random');
 		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 4 && !document.querySelector('.b-start').disabled), 'Random picks 4; Start is ready');
 		await t.click('.b-start');
@@ -210,6 +210,42 @@ try {
 		const back = SVm.unpackReplay(rp && rp.p);
 		A(back && back.setup.tagTeam === true && back.setup.seats.length === 4, 'its replay is kept as a Tag-Team match');
 		A(!t.errors.length, 'no page errors (Tag-Team)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// ---------------- Pet Powers (the full game): the option, a power's question answered with the mouse and the keyboard, its card
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready();
+		await t.click('.b-quick');
+		A(await t.has('.b-opt-powers') && /Pet Powers/.test(await t.page.evaluate(() => document.querySelector('.b-opt-powers').textContent)), 'Quick Match offers the Pet Powers option');
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 14), 'the picker marks the 14 Pets with powers');
+		const PSET = (seed) => ({ seed, opts: { powers: true }, seats: [{ name: 'You', pets: ['p1', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p2', 'p6', 'p13'], cpu: 'easy' }] });
+		let PSEED = null;
+		for (let i = 0; i < 200 && !PSEED; i++) if (R.newMatch(PSET('pp' + i)).cur === 0) PSEED = 'pp' + i;
+		await t.page.evaluate((setup) => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLocal(setup, { mode: 'quick' }); }, PSET(PSEED));
+		await sleep(300);
+		const red = await t.page.evaluate(() => {   // (2 of my Pets wiped out, a red card in my hand)
+			const S = window.__rpets.M.S, P = S.players[0];
+			for (const u of ['a1', 'a2']) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } P.wiped.push(u); }
+			for (const c of P.hand.slice()) { P.hand.splice(P.hand.indexOf(c), 1); P.deck.unshift(c); }
+			const k = P.deck.findIndex((c) => S.cards[c].c === 'R'); P.hand.push(P.deck.splice(k, 1)[0]);
+			window.__rpets.refresh();
+			return P.hand[0];
+		});
+		await t.click(`.rp-card[data-card="${red}"]`);
+		await t.click('.rp-sym[data-sym="a0:1"]');
+		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 2 && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted red: Healing Sting asks which of my 2 wiped-out Pets to heal');
+		await t.key('KeyX', 200);
+		A(await t.has('.rp-choice-bg'), 'X does not dismiss the question');
+		A(await t.walkTo((f) => /b-choose-1/.test(f.cls)), 'the keyboard ring reaches the second answer');
+		await t.key('KeyZ', 400);
+		const v = await t.page.evaluate(() => { const V = window.__rpets.view(); return { extra: V.players[0].extra, wiped: V.players[0].wiped, choice: V.choice }; });
+		A(!v.choice && v.extra.length === 2 && v.wiped.length === 1 && !(await t.has('.rp-choice-bg')), 'Z answers: that Pet is healed (to my Extra Pets)', v);
+		await t.click('.rp-pet[data-uid="a0"]');
+		const info = await t.page.evaluate(() => [...document.querySelectorAll('.rp-info .rp-power')].map((e) => e.textContent.replace(/\s+/g, ' ')));
+		A(info.length === 2 && /Healing Sting.*Quick · red · ON/.test(info[0]) && /Health Care.*Constant · blue/.test(info[1]), 'Beeza\'s card shows her 2 powers: banner color, type, on or off', info);
+		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-bolt.on')), 'a Pet with a power on wears a lit ⚡');
+		A(!t.errors.length, 'no page errors (Pet Powers)', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- Tag-Team on a phone held upright: 4 boards, no sideways scroll

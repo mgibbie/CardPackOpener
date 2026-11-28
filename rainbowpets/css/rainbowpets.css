@@ -34,6 +34,15 @@ html body { background: #2b2340; color: #fff; font-family: m6x11, monospace; -we
 .rp-opt small { font-size: 15px; opacity: .85; }
 .rp-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; width: min(1100px, 100%); }
 .rp-pick { position: relative; }
+/* Pet Powers (the full game) */
+.rp-bolt { position: absolute; top: -6px; right: -6px; font-size: 16px; line-height: 1; background: #2a2530; border-radius: 50%; padding: 3px; z-index: 2; opacity: .75; }
+.rp-bolt.on { opacity: 1; background: #f5d02f; box-shadow: 0 0 8px #f5d02f; }
+.rp-powers { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; text-align: left; }
+.rp-power { font-size: 15px; padding: 5px 7px; border-radius: 8px; background: rgba(255,255,255,.06); border: 2px solid transparent; }
+.rp-power.on { border-color: #f5d02f; background: rgba(245,208,47,.12); }
+.rp-banner-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 6px; border: 2px solid rgba(0,0,0,.4); }
+.rp-choices { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 55vh; overflow-y: auto; width: 100%; }
+.rp-choices .btn { font-size: 17px; }
 .rp-pick .rp-order { position: absolute; top: -6px; left: -6px; background: #e8403a; color: #fff; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 2; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
 .rp-path { display: flex; flex-direction: column; gap: 8px; width: min(720px, 100%); }
 .rp-stage { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 22px; padding: 10px 12px 8px; }

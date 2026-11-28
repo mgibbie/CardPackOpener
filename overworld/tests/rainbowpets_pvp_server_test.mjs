@@ -157,6 +157,42 @@ try {
 		}
 		const endT = LT(), finT = (await bob.call('rpvp-sync', { id: lt, n: -1 })).match;
 		A(endT.over && finT.over && Array.isArray(finT.over.winners) && finT.over.winners.length === 2 && finT.over.names.length === 2 && JSON.stringify(R.replay(finT.recipe)) === JSON.stringify(endT), 'it plays to the end: the winning team is named, and the recipe rebuilds it', finT.over);
+		await ann.call('rpvp-leave', { id: lt }); await bob.call('rpvp-leave', { id: lt });
+	}
+	// ---------- Pet Powers online: the option reaches the match; a power's question goes to its owner, answered with 'choose'
+	{
+		// (the deal is random on the server: up to 4 matches, until one asks a question)
+		let res = null;
+		for (let g = 0; g < 4 && !(res && res.asked); g++) {
+			r = await ann.call('rpvp-create', { size: 2, cpus: 0, opts: { powers: true, bogus: true }, team: ['p1', 'p10', 'p11'] });
+			if (g === 0) A(r.lobby && r.lobby.opts.powers === true && !('bogus' in r.lobby.opts), 'a lobby with Pet Powers (and nothing that is not an option)', r.lobby && r.lobby.opts);
+			const lp = r.lobby.id;
+			await bob.call('rpvp-join', { code: r.lobby.code, team: ['p43', 'p45', 'p48'] }); await bob.call('rpvp-update', { id: lp, ready: true });
+			r = await ann.call('rpvp-start', { id: lp });
+			if (g === 0) A(r.lobby && r.lobby.started && row('rpvp:' + lp).m.setup.opts.powers === true, 'the match is the full game');
+			const LP = () => R.replay({ setup: row('rpvp:' + lp).m.setup, actions: row('rpvp:' + lp).m.actions });
+			res = { asked: 0, refused: [], hidden: true };
+			for (let k = 0; k < 900; k++) {
+				const st = LP(); if (st.over) break;
+				const seat = R.toAct(st); if (!seat) break;
+				const who = seat === 'a' ? ann : bob, other = seat === 'a' ? bob : ann;
+				const L = R.legal(st, seat);
+				if (st.choice && ++res.asked === 1) {   // (the first question: what each side's page is sent)
+					const ov = (await other.call('rpvp-sync', { id: lp, n: -1 })).match.view, mv = (await who.call('rpvp-sync', { id: lp, n: -1 })).match.view;
+					if (!(ov.choice && ov.choice.opts === null && mv.choice && mv.choice.opts.length === L.length)) res.hidden = false;
+				}
+				const asks = (x) => { const T = R.clone(st); return !R.act(T, seat, x) && !!T.choice; };   // (a paint that sets off a power with a question, when there is one)
+				const a = st.choice ? L[L.length - 1 - (k % L.length)] : st.pending ? { t: 'let' } : (L.find((x) => x.t === 'paint' && asks(x)) || L.find((x) => x.t === 'paint') || L.find((x) => x.t === 'move') || { t: 'pass' });
+				const rr = await who.call('rpvp-act', { id: lp, n: -1, a });
+				if (rr.status === 429) { await new Promise((ok) => setTimeout(ok, 1500)); continue; }   // (the real rate limit: 80 actions in 10 s)
+				if (st.choice && (rr.status !== 200 || rr.refused)) { res.refused.push(rr.error || rr.refused); break; }
+			}
+			res.over = LP().over;
+			await ann.call('rpvp-leave', { id: lp }); await bob.call('rpvp-leave', { id: lp });
+		}
+		A(res.asked > 0 && !res.refused.length, `each power's question is answered online with { t: 'choose', i } (${res.asked} answered)`, res);
+		A(res.over && res.hidden, 'the match plays to the end; a question\'s answers are sent only to the Pet\'s owner', res);
+		A(cleanAction({ t: 'choose', i: 7 }).i === 7 && cleanAction({ t: 'choose', i: 9999 }).i === undefined && cleanAction({ t: 'retreat', pet: 'a1' }).pet === 'a1', 'the server keeps a power\'s answer (and Fly Around\'s retreat)');
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);
