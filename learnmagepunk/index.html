@@ -113,6 +113,12 @@
 		}
 		.kw dd { margin: 0; color: var(--bal-text-dark); background: #fff; border-radius: 10px; padding: 7px 9px 5px; line-height: 1.1; }
 
+		/* Rainbow Pets: color chips and dots */
+		.rp-c { display: inline-block; background: var(--c); color: #fff; border-radius: 8px; padding: 1px 8px 0; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+		.rp-d { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 2px solid rgba(0,0,0,.45); vertical-align: -3px; margin: 0 2px; }
+		.rp-mixes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 16px; }
+		.rp-mixes span { white-space: nowrap; }
+
 		footer {
 			margin-top: 40px; padding: 26px 18px 40px; background: rgba(0,0,0,.18);
 			text-align: center; color: var(--muted); font-size: .9rem;
@@ -171,6 +177,7 @@
 		<a href="#tokens">Tokens &amp; Systems</a>
 		<a href="#winning">Winning</a>
 		<a href="#modes">Game Modes</a>
+		<a href="#rainbow-pets">Rainbow Pets</a>
 		<a href="#glossary">Keyword Glossary</a>
 	</nav>
 
@@ -446,6 +453,59 @@
 
 		<h3>Packs &amp; collection</h3>
 		<p>New players start with <b>300 gold</b> and a starter collection (2&times; every common, 1&times; every uncommon). <a href="/battlecards/packs.html">Packs</a> cost <b>100 gold</b> and hold <b>5 cards</b> &mdash; the first four roll common 60% / uncommon 25% / rare 10% / epic 4% / legendary 1%, and the fifth is <b>guaranteed rare or better</b> (rare 75% / epic 20% / legendary 5%). Browse what you own in the <a href="/battlecards/viewer.html">collection viewer</a> and build decks in the <a href="/battlecards/deck.html">deck builder</a>.</p>
+	</section>
+
+	<section id="rainbow-pets">
+		<h2>Rainbow Pets</h2>
+		<p class="lede">A color-mixing card game by <b>Daniel Espinoza</b> for 2&ndash;4 players. Every Pet was drawn by a young artist, named on its card. <a href="/rainbowpets/">&#9654; Play Rainbow Pets</a> &middot; every Pet, power and mix is on the <a href="/designwiki/#/rainbow-pets">Design Wiki</a>.</p>
+
+		<div class="stat-grid" data-rp-stats>
+			<div class="stat"><span class="num" data-rp="players">2&ndash;4</span><span class="lbl">Players</span></div>
+			<div class="stat"><span class="num" data-rp="palette">3</span><span class="lbl">Pets on your Palette</span></div>
+			<div class="stat"><span class="num" data-rp="deck">30</span><span class="lbl">Color Cards per deck</span></div>
+			<div class="stat"><span class="num" data-rp="win">3</span><span class="lbl">Pets on the Canvas to win</span></div>
+		</div>
+
+		<h3>The goal</h3>
+		<p>Get <b>3 of your Pets onto the Canvas</b> at the same time, or wipe out every one of your Rivals' Pets. The Canvas is a color wheel with 6 spots: <span class="rp-c" style="--c:#e8403a">red</span> <span class="rp-c" style="--c:#f28c28">orange</span> <span class="rp-c" style="--c:#f5d02f;color:#2a2530;text-shadow:none">yellow</span> <span class="rp-c" style="--c:#3fb55a">green</span> <span class="rp-c" style="--c:#2f7fe0">blue</span> <span class="rp-c" style="--c:#8e4fc9">purple</span>. A Pet can only go to the spot of its own color.</p>
+
+		<h3>A Pet's color</h3>
+		<p>Every Pet has <b>2 color symbols</b>. Its <b>true color</b> is the mix of the two:</p>
+		<div class="panel rp-mixes">
+			<span><i class="rp-d" style="--c:#e8403a"></i>+<i class="rp-d" style="--c:#f5d02f"></i>=<i class="rp-d" style="--c:#f28c28"></i> red + yellow = orange</span>
+			<span><i class="rp-d" style="--c:#f5d02f"></i>+<i class="rp-d" style="--c:#2f7fe0"></i>=<i class="rp-d" style="--c:#3fb55a"></i> yellow + blue = green</span>
+			<span><i class="rp-d" style="--c:#2f7fe0"></i>+<i class="rp-d" style="--c:#e8403a"></i>=<i class="rp-d" style="--c:#8e4fc9"></i> blue + red = purple</span>
+			<span><i class="rp-d" style="--c:#f28c28"></i>+<i class="rp-d" style="--c:#3fb55a"></i>=<i class="rp-d" style="--c:#f5d02f"></i> orange + green = yellow</span>
+			<span><i class="rp-d" style="--c:#3fb55a"></i>+<i class="rp-d" style="--c:#8e4fc9"></i>=<i class="rp-d" style="--c:#2f7fe0"></i> green + purple = blue</span>
+			<span><i class="rp-d" style="--c:#8e4fc9"></i>+<i class="rp-d" style="--c:#f28c28"></i>=<i class="rp-d" style="--c:#e8403a"></i> purple + orange = red</span>
+		</div>
+		<ul>
+			<li><b>The same color twice</b> is that color: red + red = red.</li>
+			<li><b>Colors next to each other</b> on the wheel (red + orange), or any color with white or black, make a shade that has <b>no Canvas spot</b>.</li>
+			<li><b>Opposite colors wipe a Pet out:</b> red &amp; green, orange &amp; blue, yellow &amp; purple, white &amp; black. The Pet leaves play and its cards are scrapped.</li>
+		</ul>
+
+		<h3>Your turn</h3>
+		<p>Draw 1 Color Card, then take up to <b>3 actions, each once</b>, in any order:</p>
+		<div class="table-scroll"><table>
+			<tr><th>Action</th><th>What it does</th></tr>
+			<tr><td><b>&#128396; Paint</b></td><td>Lay a card from your hand over one of your Pet's 2 symbols. Its colors change, and so does its true color.</td></tr>
+			<tr><td><b>&#10140; Move</b></td><td>Send a Pet from your Palette to the Canvas spot of its true color, covering anyone already there.</td></tr>
+			<tr><td><b>&#128166; Throw</b></td><td>A Pet with a card on it throws the top card at another Pet, splatting it with that color. From your Palette you can only reach the Canvas or your own Palette; from the Canvas, any Pet.</td></tr>
+		</table></div>
+		<div class="panel callout">
+			<span class="co-title">Tips</span><br>
+			Throw an opposite color at a Rival's Pet to wipe it out. A Pet on the Canvas whose color changes slides to its new spot, or back to its Palette if it has none. A <b>Newspaper</b> card blocks a throw at any Pet, on anyone's turn. In the game, picking a card shows what each Pet would become before you paint (&#10003; a Canvas color, &#128165; a wipe-out).
+		</div>
+
+		<h3>Ways to play</h3>
+		<ul>
+			<li><b>Quick Match:</b> you against 1 to 3 computer painters, or <b>Tag-Team</b> 2v2 with a computer partner.</li>
+			<li><b>Painter's Path:</b> 8 matches against named painters, each a little harder. Wins pay stars.</li>
+			<li><b>Online:</b> 2&ndash;4 friends with a match code (computers fill empty seats); friends can watch live and bet stars. Every match is kept as a replay.</li>
+			<li><b>Optional rules</b> from the rulebook: White = No Color, White Card Healing, Deck-Out, Wipe-Outs are Temporary.</li>
+			<li><b>Pet Powers</b> (the full game): Pets with powers that turn on when the Pet is the color on the power's banner. Quick powers go off once, Constant ones last, If/Then ones react. Some Pets transform.</li>
+		</ul>
 	</section>
 
 	<section id="glossary">

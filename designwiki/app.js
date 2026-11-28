@@ -2988,6 +2988,120 @@ async function pairOfPearsView() {
       h('p', null, 'Mouse, touch, keyboard and controller all work. The full key and button list is on the ', h('a', { href: '#/controls' }, 'Controls'), ' page.')));
 }
 // in-page jumps: the wiki routes on the hash, so a plain #anchor would be read as a route
+// ---------------------------------------------------------------- Rainbow Pets (#/rainbow-pets)
+// Daniel Espinoza's color-mixing card game. Every table is built from the game's own modules (rainbowpets/js/rules.js:
+// mix(), the deck, the options; pets.js: the Pets and their powers; solo.js: the Painter's Path and its stars), so a
+// rules change shows here by itself. The prose beside them is written from rules.js's header (its rulebook summary and
+// the choices the engine makes where the rulebook is silent).
+let rpetsPromise = null;
+function loadRainbowPets() {
+  if (!rpetsPromise) rpetsPromise = Promise.all([import('../rainbowpets/js/rules.js' + CB), import('../rainbowpets/js/solo.js' + CB), import('../rainbowpets/js/art.js' + CB)])
+    .then(([R, S, A]) => ({ R, S, A }));
+  return rpetsPromise;
+}
+async function rainbowPetsView() {
+  content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', { class: 'muted' }, 'Loading…'));
+  let G;
+  try { G = await loadRainbowPets(); } catch (e) { return content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', null, 'Could not load the game\'s rules: ' + e.message)); }
+  const { R, S, A } = G;
+  const table = (head, rows, cls) => h('table', cls ? { class: cls } : null,
+    h('thead', null, h('tr', null, ...head.map(c => h('th', null, c)))),
+    h('tbody', null, ...rows.map(r => h('tr', r.attrs || null, ...(r.cells || r).map(c => h('td', null, c))))));
+  const section = (id, title, sub, ...kids) => h('section', { class: 'lp-tier', id: 'rp-' + id },
+    h('div', { class: 'lp-tier-head' }, h('h2', null, title), sub ? h('p', { class: 'muted' }, sub) : null), ...kids);
+  const list = (...items) => h('ul', null, ...items.map(i => h('li', null, ...(Array.isArray(i) ? i : [i]))));
+  const b = t => h('b', null, t);
+  const dot = (c, big) => h('span', { class: 'rp-wiki-dot' + (big ? ' big' : ''), style: 'background:' + R.COLOR_HEX[c], title: R.COLOR_NAME[c] });
+  const cname = c => R.COLOR_NAME[c];
+  const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : ''), style: m.wipe ? '' : 'background:' + m.hex, title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
+  const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petSvg(p.n + (alt ? 500 : 0), R.mix(p.c[0], p.c[1]).hex, { size: 40 }) });
+  const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
+  const banner = x => x.banner ? h('span', { class: 'rp-wiki-banner' }, dot(x.banner), ' ', cname(x.banner)) : h('span', { class: 'muted' }, 'none (always on)');
+  // the mixing table: every pair of the 8 colors, through the engine's own mix()
+  const mixTable = (opts) => h('table', { class: 'rp-wiki-mixtable' },
+    h('thead', null, h('tr', null, h('th', null, ''), ...R.COLORS.map(c => h('th', null, dot(c, true))))),
+    h('tbody', null, ...R.COLORS.map(a => h('tr', null, h('th', null, dot(a, true)), ...R.COLORS.map(c => h('td', { 'data-mix': a + c }, swatch(R.mix(a, c, opts))))))));
+  const deckRows = Object.entries(R.DECK).map(([c, n]) => [c === 'N' ? h('span', null, '📰 ', b('Newspaper')) : h('span', null, dot(c), ' ', b(cname(c))), String(n)]);
+  const deckTotal = Object.values(R.DECK).reduce((x, y) => x + y, 0);
+  const pets = R.PETS.map(p => {
+    const m = R.mix(p.c[0], p.c[1]);
+    return { attrs: { 'data-pet': p.id }, cells: [String(p.n), h('span', { class: 'rp-wiki-name' }, art(p), ' ', b(p.name)), p.by, h('span', null, dot(p.c[0]), ' ', dot(p.c[1])), swatch(m),
+      p.powers ? h('span', null, p.powers.map(x => x.name).join(' · '), p.alt ? h('span', { class: 'muted' }, ' · transforms into ' + p.alt.name) : null) : h('span', { class: 'muted' }, '—')] };
+  });
+  const powerRows = [];
+  for (const p of R.PETS) {
+    if (!p.powers) continue;
+    for (const [form, d] of [[p.name, p], ...(p.alt ? [[p.alt.name + ' (' + p.name + ' transformed)', p.alt]] : [])])
+      for (const x of d.powers || []) powerRows.push({ attrs: { 'data-power': x.key }, cells: [b(form), h('span', null, b(x.name), x.transform ? h('span', { class: 'rp-wiki-tf' }, ' ✨ transform') : null), TYPE[x.type], banner(x), x.text] });
+  }
+  const stages = S.PATH.map((s, i) => [String(i + 1), b(s.name), s.say, s.foes.map(f => f.name + (f.cpu === 'easy' ? ' (easy)' : '')).join(', '),
+    Object.keys(s.opts).length ? Object.keys(s.opts).map(k => R.OPTIONS[k].name).join(', ') : '—', String(s.stars)]);
+  content.replaceChildren(
+    h('h1', null, 'Rainbow Pets'),
+    h('p', null, 'A color-mixing card game by ', b('Daniel Espinoza'), ', for 2 to 4 players. Paint your Pets with Color Cards, move them onto the Canvas when their color matches a spot, and throw colors at your Rivals\' Pets. Every Pet was drawn by a young artist, named on its card. ',
+      h('a', { href: '../rainbowpets/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#rainbow-pets' }, 'Learn it →')),
+    h('p', { class: 'muted' }, 'On this page: ', ...[['match', 'a match'], ['turn', 'a turn'], ['colors', 'colors'], ['options', 'optional rules'], ['tagteam', 'Tag-Team'], ['powers', 'Pet Powers'], ['pets', 'the ' + R.PETS.length + ' Pets'], ['path', 'Painter\'s Path'], ['stars', 'stars'], ['choices', 'engine choices']]
+      .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#rp-' + id, onclick: ppJump }, t)])),
+    section('match', 'A match', null,
+      list(
+        [b('Each player: '), 'a Palette of ' + R.PALETTE + ' spots with a Pet in each, ' + R.TEAM_MIN + ' to ' + R.TEAM_MAX + ' Pets in all (the rest wait as Extra Pets), a deck of ' + deckTotal + ' Color Cards, a secret hand of ' + R.HAND_START + ' to start, and a Scrap Pile.'],
+        [b('The Canvas, shared: '), R.WHEEL.length + ' spots round a color wheel: ' + R.WHEEL.map(cname).join(', ') + '. Opposites sit across from each other.'],
+        [b('Win: '), '3 of your Pets on the Canvas at the same time, or every Rival\'s Pets wiped out.'],
+        [b('Who goes first '), 'is drawn from the match\'s seed (the rulebook: the player with the most colorful socks).']),
+      table(['Color Card', 'In each deck'], [...deckRows, [b('Total'), b(String(deckTotal))]], 'rp-wiki-deck')),
+    section('turn', 'A turn', 'Draw 1 card, then up to 3 actions, each once, in any order. The turn ends after all 3, or when you pass.',
+      list(
+        [b('Paint: '), 'lay a Color Card from your hand over one of your Pet\'s 2 color symbols (cards stack; the top one counts).'],
+        [b('Move: '), 'a Pet on your Palette whose true color is a Canvas color goes to that spot, covering whoever is there.'],
+        [b('Throw: '), 'one of your Pets throws the top card of one of its symbols at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet. Throwing changes the thrower\'s colors too.'],
+        [b('A Newspaper '), '(📰) is played on anyone\'s turn, onto a Pet about to be splatted: the throw is stopped and the thrown card scrapped.'],
+        [b('Free: '), 'put an Extra Pet onto an open Palette spot.'])),
+    section('colors', 'Colors', 'A Pet\'s TRUE COLOR is the mix of its 2 symbols. This is every mix, as the game works it out.',
+      list(
+        [b('The same color '), 'is itself: red + red = red.'],
+        [b('Two steps apart '), 'on the wheel make the color between: red + yellow = orange, orange + green = yellow.'],
+        [b('Next to each other '), '(red + orange), or any color with white or black, make an in-between shade that is no Canvas color.'],
+        [b('Opposites wipe a Pet out '), '(💥): ' + [['R', 'G'], ['O', 'B'], ['Y', 'P'], ['W', 'K']].map(([x, y]) => cname(x) + '-' + cname(y)).join(', ') + '. It leaves play and the cards on it go to their owners\' Scrap Piles. A Pet is checked when its colors change, so one printed with opposites plays until then.'],
+        [b('On the Canvas, '), 'a Pet whose color changes moves to its new color\'s spot, or back to its Palette if it has none.']),
+      h('div', { class: 'rp-wiki-scroll' }, mixTable({})),
+      h('p', { class: 'muted' }, 'Colored cells are Canvas colors (the Pet can move there). With ', b('White = No Color'), ' on, any color + white is that color.')),
+    section('options', 'Optional rules', 'From the rulebook. Pick them before a Quick Match, or in an online lobby.',
+      table(['Rule', 'What it does'], R.OPTION_KEYS.map(k => ({ attrs: { 'data-opt': k }, cells: [b(R.OPTIONS[k].name), R.OPTIONS[k].say] })))),
+    section('tagteam', 'Tag-Team (2 against 2)', 'The rulebook\'s optional rule: "Partners play with 2 Palettes and 2 Decks."',
+      list(
+        [b('Teams: '), 'seats 1 + 2 against 3 + 4. A team\'s turn is one partner\'s turn, then the other\'s.'],
+        [b('Each partner '), 'paints once and throws once; the team moves only 1 Pet a team turn.'],
+        [b('Work together: '), 'you paint, move and throw with your partner\'s Pets as your own.'],
+        [b('Win: '), '3 of the team\'s Pets on the Canvas, or every Rival Pet wiped out. A partner who leaves is out; their Pets stay with the team.'])),
+    section('powers', 'Pet Powers (the full game)', 'Turn on the Pet Powers option. A power works while its Pet is the color on its banner (no banner: always).',
+      list(
+        [b('Quick '), 'powers go off once, when the Pet BECOMES the banner\'s color (not when it already is at the start). Leave the color and come back: it goes off again.'],
+        [b('Constant '), 'powers last while the Pet is that color, on everyone\'s turn.'],
+        [b('If/Then '), 'powers act each time their cause happens ("If …: …").'],
+        [b('Only a Pet in play '), '(showing on a Palette or the Canvas) has its powers. A power that asks something asks its owner.'],
+        [b('Transform: '), 'some Pets turn into their other side; the cards on them are scrapped.'],
+        [b('Assumed: '), 'the sheet gives each power\'s effect but not its color banner or type. The game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color).']),
+      h('div', { class: 'rp-wiki-scroll' }, table(['Pet', 'Power', 'Type', 'Banner', 'Effect'], powerRows, 'rp-wiki-powers'))),
+    section('pets', 'The ' + R.PETS.length + ' Pets', 'Each with its artist, its 2 printed symbols and the true color they make.',
+      h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Symbols', 'True color', 'Powers'], pets, 'rp-wiki-pets'))),
+    section('path', 'The Painter\'s Path', S.PATH.length + ' matches against named painters, each a little harder. A first win pays the stage\'s stars; a win after that pays ' + S.PATH_REPEAT + '.',
+      h('div', { class: 'rp-wiki-scroll' }, table(['', 'Stage', 'What to expect', 'Rivals', 'Rules', 'Stars'], stages, 'rp-wiki-path'))),
+    section('stars', 'Stars', 'Stars won here go in your star wallet, shared with the site\'s other games.',
+      list(
+        [b('Quick Match win: '), Object.entries(S.QUICK_WIN).map(([l, n]) => n + ' for each ' + l + ' Rival').join(', ') + ', up to ' + S.QUICK_CAP + '. In Tag-Team only the Rivals count, not your partner.'],
+        [b('Painter\'s Path: '), 'the stage\'s stars the first time, ' + S.PATH_REPEAT + ' after.'],
+        [b('Online: '), 'a win against friends pays stars too. Friends can watch any match live, bet stars on it, and every finished match is kept as a replay.'])),
+    section('choices', 'Where the rulebook is silent', 'The choices this game makes (rules.js says them in its header).',
+      list(
+        'Mixing: two colors two steps apart make the one between; next to each other, or with white or black, make no Canvas color.',
+        'A Pet is checked for a wipe-out when its colors change.',
+        'A Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).',
+        'The deck: 4 of each rainbow color, 2 white, 2 black and 2 Newspapers.',
+        'An empty deck draws nothing (unless Deck-Out is on).',
+        'Once every deck is empty, the match ends after ' + R.LATE_ROUNDS + ' more rounds (or ' + R.STALL_ROUNDS + ' rounds in a row of nobody doing anything): the most Pets on the Canvas wins, then the most Pets left.')),
+    section('controls', 'Controls', null,
+      h('p', null, 'Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way (the right face button picks).')));
+}
 // ---------------------------------------------------------------- Poketactica (#/poketactica)
 // What every held item, ability and move does in each way Poketactica fights. Nothing here is written by hand: the
 // cells are the sweeps' tables (poketactica/data/*_sweep.json, measured by tools/poketactica/sweep_*.mjs and held by
@@ -4402,6 +4516,7 @@ function route() {
   if (section === 'pair-of-pears') return pairOfPearsView();
   if (section === 'pocket-enhanced') return pocketRoute(id, parts[2]);
   if (section === 'poketactica') return poketacticaView();
+  if (section === 'rainbow-pets') return rainbowPetsView();
   if (section === 'pokermon-jokers') return id ? pokermonJokerDetail(id) : pokermonJokersView();
   if (section === 'search') return globalSearchView();
   notFound();
