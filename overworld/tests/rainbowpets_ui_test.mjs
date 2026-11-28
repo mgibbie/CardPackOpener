@@ -154,6 +154,40 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- the table's help: what a paint would make, where a Pet can go, whose Pet is on the Canvas, the color guide
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		A(await t.page.evaluate(() => /Color guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Opposites/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
+		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
+		await t.click('.rp-pet[data-uid="a0"]');
+		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');
+		await t.click('.b-move-here');
+		const v = await t.V();
+		A(v.used.move && v.canvas.O.join() === 'a0', '"Move here" moves it');
+		A(await t.page.evaluate(() => { const o = document.querySelector('.rp-cspot[data-spot="O"] .rp-owner'); return !!o && o.textContent === 'You'; }), 'on the Canvas its tag says whose it is: "You"');
+		// (regression: a Pet on a Canvas spot was sized in %, so its color symbols squashed flat and its name shrank to nothing)
+		const cvPet = await t.page.evaluate(() => { const p = document.querySelector('.rp-cspot[data-spot="O"] .rp-pet'), s = p.querySelector('.rp-sym').getBoundingClientRect(), n = p.querySelector('.rp-name'); return { symW: Math.round(s.width), symH: Math.round(s.height), name: parseFloat(getComputedStyle(n).fontSize), w: Math.round(p.getBoundingClientRect().width) }; });
+		A(cvPet.symW >= 18 && Math.abs(cvPet.symW - cvPet.symH) <= 1 && cvPet.name >= 11 && cvPet.w >= 60, 'a Pet on the Canvas is drawn whole: round color symbols, a readable name', cvPet);
+		// a blue card picked: what Furball (green + blue) and Poppy (red + blue) would become, symbol by symbol
+		const blue = await t.page.evaluate(() => {
+			const S = window.__rpets.M.S, P = S.players[0];
+			for (const c of P.hand.slice()) { P.hand.splice(P.hand.indexOf(c), 1); P.deck.unshift(c); }
+			for (const col of ['B', 'R']) { const k = P.deck.findIndex((c) => S.cards[c].c === col); P.hand.push(P.deck.splice(k, 1)[0]); }
+			window.__rpets.refresh(); return P.hand[0];
+		});
+		await t.click(`.rp-card[data-card="${blue}"]`);
+		const prev = await t.page.evaluate(() => Object.fromEntries(['a1', 'a2'].map((u) => [u, [...document.querySelectorAll(`.rp-pet[data-uid="${u}"] .rp-prev-p`)].map((p) => p.className.replace('rp-prev-p', '').trim() + ':' + p.textContent)])));
+		A(prev.a2 && /good:✓blue$/.test(prev.a2[0]) && /good:✓purple$/.test(prev.a2[1]), 'blue over Poppy\'s red: blue; over her blue: still purple (Canvas colors, ticked)', prev);
+		A(prev.a1 && /good:✓blue$/.test(prev.a1[0]) && /^:·no spot$/.test(prev.a1[1]), 'blue over Furball\'s green: blue; over its blue: green + blue, no Canvas spot', prev);
+		const red = await t.page.evaluate(() => window.__rpets.view().players[0].hand.find((c) => c.c === 'R').id);
+		await t.click(`.rp-card[data-card="${red}"]`);
+		const wipe = await t.page.evaluate(() => [...document.querySelectorAll('.rp-pet[data-uid="a1"] .rp-prev-p')].map((p) => p.classList.contains('wipe')));
+		A(wipe[1] === true, 'red over Furball\'s blue (green + red, opposites): the preview warns 💥', wipe);
+		A(!t.errors.length, 'no page errors (table help)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+
 	// ---------------- Tag-Team (2v2) against the computer: the screens, a partner's Pets played as mine, 1 move a team, the team's win
 	{
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
