@@ -118,7 +118,6 @@ html body { background: #2b2340; color: #fff; font-family: m6x11, monospace; -we
 .rp-canvas { position: relative; width: min(100%, 440px, 52vh); width: min(100cqw, 100cqh, 440px); aspect-ratio: 1; }
 .rp-wheel { position: absolute; inset: 16%; border-radius: 50%; background: conic-gradient(#e8403a 0 60deg, #f28c28 60deg 120deg, #f5d02f 120deg 180deg, #3fb55a 180deg 240deg, #2f7fe0 240deg 300deg, #8e4fc9 300deg 360deg); opacity: .35; filter: blur(2px); }
 .rp-cspot { position: absolute; width: 24%; aspect-ratio: .77; transform: translate(-50%, -50%); border-radius: 14px; border: 4px solid var(--spot); background: rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-.rp-cspot .rp-pet { --cw: 100%; height: 100%; width: 100%; border-radius: 10px; }
 .rp-cspot-lbl { position: absolute; bottom: -18px; font-size: 15px; color: var(--spot); text-shadow: 0 1px 0 #000; }
 .rp-cspot.is-target { box-shadow: 0 0 0 4px #6fe08a; }
 .rp-canvas-mid { position: absolute; inset: 38%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 15px; color: #fff; }
@@ -170,4 +169,94 @@ html body { background: #2b2340; color: #fff; font-family: m6x11, monospace; -we
 	.rp-rivals { justify-content: flex-start; }
 	.rp-side { flex-direction: row; } .rp-side > * { flex: 1 1 0; min-width: 0; }
 	.rp-side .rp-feed { max-height: 160px; overflow-y: auto; }
+}
+
+/* ---------------- polish (2026-11-28): who owns what, what a paint will make, where a Pet can go, and a little motion */
+/* the menu: six Pets in the six Canvas colors */
+.rp-hero { display: flex; gap: 12px; justify-content: center; margin-top: 4px; }
+.rp-hero-pet { width: 70px; height: 70px; animation: rp-bob 1.6s ease-in-out infinite alternate; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
+.rp-hero-pet svg { width: 100%; height: 100%; }
+/* the team picker: the count and the buttons stay in view while the Pets scroll */
+.rp-pickbar { position: sticky; top: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px; background: rgba(30, 42, 44, .94); border-radius: 14px; padding: 6px 10px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+/* each seat's color: its name on its board, its tag on its Pets on the Canvas */
+.rp-seatname { color: var(--seat, #fff); }
+.rp-owner { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--seat); color: #2a2530; font-size: max(11px, calc(var(--cw) * .14)); line-height: 1.25; border-radius: 7px; padding: 0 6px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0,0,0,.4); z-index: 3; max-width: 112%; overflow: hidden; text-overflow: ellipsis; }
+/* a Pet that can move to the Canvas now: an arrow in the color of its spot */
+.rp-go { position: absolute; top: calc(var(--cw) * .5); right: -8px; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.4); z-index: 3; text-shadow: 0 1px 0 rgba(0,0,0,.5); animation: rp-nudge .8s ease-in-out infinite alternate; pointer-events: none; }
+/* what each ringed symbol would make: the new true color, or a wipe-out */
+.rp-prev { container-type: inline-size; position: absolute; top: calc(var(--cw) * .37); left: 1px; right: 1px; display: flex; justify-content: space-between; gap: 2px; z-index: 3; pointer-events: none; }
+.rp-prev-p { font-size: max(10px, calc(var(--cw) * .115)); line-height: 1.3; color: #fff; border-radius: 6px; padding: 0 4px; text-shadow: 0 1px 0 rgba(0,0,0,.65); white-space: nowrap; max-width: 52%; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+.rp-prev-p i { font-style: normal; display: none; }
+@container (max-width: 92px) { .rp-prev-p .t { display: none; } .rp-prev-p i { display: inline; } .rp-prev-p { min-width: 14px; text-align: center; } }
+.rp-prev-p.good { box-shadow: 0 0 0 2px #6fe08a, 0 0 6px #6fe08a; }
+.rp-prev-p.wipe { background: #2a2530; color: #ff8a80; box-shadow: 0 0 0 2px #ff6b5e; animation: rp-shake .6s infinite; }
+.rp-prev-p:not(.good):not(.wipe) { opacity: .85; font-size: max(9px, calc(var(--cw) * .1)); }
+.rp-sym.is-target { animation: rp-tpulse .9s ease-in-out infinite alternate; }
+/* the Canvas: cards sized to their spot, the spot's color as a tab, empty spots tinted, where a picked Pet would go */
+.rp-canvas { container-type: inline-size; }
+.rp-cspot { aspect-ratio: .725; background: color-mix(in srgb, var(--spot) 18%, rgba(0,0,0,.28)); }
+.rp-cspot .rp-pet { --cw: calc(24cqw - 8px); width: var(--cw); height: calc(var(--cw) * 1.38); border-radius: 10px; }
+.rp-cspot-lbl { top: -11px; bottom: auto; left: 50%; transform: translateX(-50%); background: var(--spot); color: #fff; border-radius: 8px; padding: 0 7px; font-size: 13px; line-height: 1.4; z-index: 4; text-shadow: 0 1px 0 rgba(0,0,0,.55); box-shadow: 0 2px 0 rgba(0,0,0,.3); white-space: nowrap; }
+.rp-cspot .rp-cspot-lbl { display: none; }   /* (an empty spot names its color inside; an occupied one's border says it, its Pet's tag says whose) */
+.rp-cspot-empty { color: var(--spot); opacity: .85; font-size: max(13px, 3.6cqw); text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.rp-cspot.is-dest { animation: rp-glow .8s ease-in-out infinite alternate; }
+.rp-cspot.is-home { box-shadow: 0 0 0 3px rgba(255,224,102,.6); }
+.rp-cspot-go { position: absolute; bottom: 8%; z-index: 5; white-space: nowrap; }
+.rp-wheel { opacity: .5; filter: blur(1px); }
+.rp-canvas-mid { flex-direction: column; gap: 4px; }
+.rp-canvas-mid small { font-size: 13px; opacity: .8; }
+.rp-turnpill { background: var(--seat); color: #2a2530; border-radius: 12px; padding: 4px 10px 2px; font-size: max(15px, 3.4cqw); box-shadow: 0 3px 0 rgba(0,0,0,.35); white-space: nowrap; }
+.rp-turnpill.mine { animation: rp-pulse 1.2s ease-in-out infinite; }
+/* the turn's 3 actions: done is a green check */
+.rp-act.used { opacity: 1; text-decoration: none; background: #2f7a4a; }
+.rp-act.used b { color: #b7ffcb; }
+.rp-act.idle { opacity: .5; }
+.rp-hint { font-size: 20px; color: #ffe066; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+/* cards and Pets: a little shine and lift */
+.rp-card { background: linear-gradient(160deg, rgba(255,255,255,.38), rgba(255,255,255,0) 46%), var(--c); transition: transform .12s ease; }
+.rp-card:hover { transform: translateY(-4px); }
+.rp-card.is-sel:hover { transform: translateY(-10px); }
+.rp-pet { transition: transform .12s ease, box-shadow .12s ease; }
+.rp-pet:hover { transform: translateY(-2px); }
+/* the color guide (the side panel when no Pet is picked) */
+.rp-guide { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 12px; font-size: 17px; justify-content: start; margin-top: 4px; }
+.rp-mix { display: inline-flex; align-items: center; gap: 2px; }
+.rp-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(0,0,0,.45); vertical-align: -3px; box-sizing: border-box; }
+.rp-guide-note, .rp-guide-opp { font-size: 13px; color: #d6dfe0; margin-top: 6px; line-height: 1.35; }
+.rp-guide-opp span { display: inline-flex; gap: 1px; margin-right: 4px; }
+/* what just happened */
+.rp-pet.fx-paint, .rp-pet.fx-splat { animation: rp-splat .7s ease-out; }
+.rp-pet.fx-paint::after, .rp-pet.fx-splat::after { content: ''; position: absolute; inset: -6px; border-radius: 16px; border: 6px solid var(--fxc, #fff); animation: rp-ring .7s ease-out forwards; pointer-events: none; }
+.rp-pet.fx-move { animation: rp-drop .5s cubic-bezier(.2, 1.4, .5, 1); }
+.rp-pet.fx-power, .rp-pet.fx-transform, .rp-pet.fx-heal { animation: rp-zing .9s ease-out; }
+.rp-pet.fx-zap { animation: rp-shake .45s; }
+.rp-card.fx-draw { animation: rp-draw .45s ease-out; }
+.rp-bigbanner { position: fixed; left: 50%; top: 42%; font-size: 54px; color: #fff; background: linear-gradient(90deg, #e8403a, #f28c28, #f5d02f, #3fb55a, #2f7fe0, #8e4fc9); padding: 10px 34px 6px; border-radius: 18px; z-index: 70; pointer-events: none; text-shadow: 0 3px 0 rgba(0,0,0,.5); box-shadow: 0 8px 0 rgba(0,0,0,.3); white-space: nowrap; animation: rp-banner 1.4s ease forwards; }
+@keyframes rp-banner { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -70%) scale(1); opacity: 0; } }
+@keyframes rp-ring { from { opacity: .9; transform: scale(.85); } to { opacity: 0; transform: scale(1.25); } }
+@keyframes rp-splat { 0% { transform: scale(1); } 30% { transform: scale(1.12) rotate(-3deg); } 60% { transform: scale(.96) rotate(2deg); } 100% { transform: none; } }
+@keyframes rp-drop { from { transform: translateY(-18px) scale(.8); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes rp-zing { 0% { filter: brightness(2) drop-shadow(0 0 12px #ffe066); transform: scale(1.1); } 100% { filter: none; transform: none; } }
+@keyframes rp-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes rp-draw { from { transform: translateY(40px) rotate(8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rp-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes rp-glow { from { box-shadow: 0 0 0 4px #6fe08a, 0 0 6px #6fe08a; } to { box-shadow: 0 0 0 4px #6fe08a, 0 0 26px #6fe08a; } }
+@keyframes rp-tpulse { from { box-shadow: 0 0 0 3px #6fe08a, 0 0 4px #6fe08a; } to { box-shadow: 0 0 0 4px #6fe08a, 0 0 14px #6fe08a; } }
+@keyframes rp-nudge { from { transform: translateX(0); } to { transform: translateX(3px); } }
+@keyframes rp-bob { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .rp-hero-pet, .rp-go, .rp-turnpill, .rp-cspot, .rp-sym, .rp-pet, .rp-card, .rp-prev-p { animation: none !important; } .rp-pet::after { display: none; } }
+/* a phone held upright: your board, hand and buttons stay at the bottom of the screen while the rest scrolls above */
+@media (orientation: portrait), (max-width: 760px) {
+	.rp-me { position: sticky; bottom: 0; z-index: 6; background: rgba(34, 30, 54, .95); border-radius: 14px 14px 0 0; padding: 6px 4px 4px; box-shadow: 0 -6px 14px rgba(0,0,0,.35); }
+	.rp-me .rp-pet { --cw: 66px; }
+	.rp-me .rp-card { width: 42px; height: 58px; font-size: 12px; }
+	.rp-me .rp-hand { min-height: 0; }
+	.rp-me .rp-act { font-size: 14px; padding: 3px 6px 1px; }
+	.rp-me .rp-bar .btn { font-size: 16px; padding: 5px 10px 3px; }
+	.rp-me .rp-board-head { font-size: 15px; } .rp-me .rp-counts { font-size: 14px; }
+	.rp-me .rp-extras { font-size: 13px; }
+	.rp-me .rp-hint { font-size: 15px; min-height: 0; }
+	.rp-canvas { width: min(90vw, 350px); }
+	.rp-hero-pet { width: 46px; height: 46px; }
+	.rp-bigbanner { font-size: 38px; }
 }

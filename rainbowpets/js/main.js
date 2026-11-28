@@ -59,6 +59,9 @@ const iWon = (V) => R.wonBy(V.over, V.me);
 /** Who won, in words (a team's names in Tag-Team). */
 const winnerName = (V) => (V.over.winners && V.over.winners.length ? teamName(V, V.over.winners) : seatName(V, V.over.winner));
 const winVerb = (V) => (V.over.winners && V.over.winners.length > 1) || isYou(V, V.over.winner) ? 'win' : 'wins';
+/** Each seat's own color: its name on its board and its tag on its Pets on the Canvas (whose Pet is that?). */
+const SEAT_HUE = { a: '#ffd23f', b: '#ff7eb6', c: '#5ecbff', d: '#b48cff' };
+const seatHue = (s) => SEAT_HUE[s] || '#d6dfe0';
 const whose = (V, uid) => { const o = V.pets[uid] && V.pets[uid].owner; return isYou(V, o) ? 'your' : seatName(V, o) + "'s"; };
 function say(V, e) {
 	const c = e.c ? CN[e.c] : '';
@@ -104,12 +107,16 @@ function say(V, e) {
 const SOUND_OF = { power: 'holo1', transform: 'holo1', zap: 'chips1', paint: 'cardSlide1', move: 'cardFan2', throw: 'whoosh1', splat: 'chips1', paper: 'paper1', wipe: 'crumple1', shift: 'cardSlide2', back: 'cardSlide2', extra: 'cardSlide1', heal: 'holo1', over: 'win' };
 let lastLogN = -1;
 /** New lines of the match's log: into the feed, with a sound and a toast for the big ones. */
+// (what just happened to which Pet: drawn on the next render as a short animation; FX_OF maps log events to effects)
+const FX_OF = { paint: 'paint', splat: 'splat', move: 'move', shift: 'move', back: 'move', extra: 'move', heal: 'heal', transform: 'transform', power: 'power', zap: 'zap', reveal: 'move', saved: 'power' };
+let fx = {};
 function playLog(V, quiet) {
 	if (lastLogN < 0) { lastLogN = V.n; return; }
 	for (const e of V.log) {
 		if (e.n <= lastLogN) continue;
 		const line = say(V, e); if (line) { feedLines.unshift(line); if (feedLines.length > 40) feedLines.pop(); }
 		if (quiet) continue;
+		if (FX_OF[e.t] && e.uid) fx[e.uid] = { t: FX_OF[e.t], c: e.c ? CH[e.c] : null };
 		if (SOUND_OF[e.t]) sound.play(SOUND_OF[e.t]);
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
 		if (e.t === 'paper') toast('Not so fast! 📰');
@@ -154,8 +161,10 @@ function menu() {
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
 	m.appendChild(btn('Replays<small>your last matches</small>', 'grey b-replays', () => replaysScreen()));
 	m.appendChild(btn('How to Play<small>the rules</small>', 'grey b-howto', () => howTo()));
+	const hero = h('div', 'rp-hero');   // (six Pets in the six Canvas colors, bobbing)
+	[[10, 'R'], [16, 'O'], [33, 'Y'], [11, 'G'], [13, 'B'], [15, 'P']].forEach(([n, c], i) => { const p = h('div', 'rp-hero-pet', petSvg(n, CH[c])); p.style.animationDelay = (i * 0.18) + 's'; hero.appendChild(p); });
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars won here go in your star wallet</span>`);
-	screen('', [credit, m]);
+	screen('', [hero, credit, m]);
 }
 
 // ------------------------------------------------------------------ how to play
@@ -167,6 +176,7 @@ function howTo(back = menu) {
 		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. Colors two steps apart on the wheel make the one between (orange + green = yellow).</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Opposite Colors</b> (red-green, orange-blue, yellow-purple, white-black) on one Pet wipe it out.</li></ul>
 		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a throw at any Pet, on anyone's turn.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the color on its banner (no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that color; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its owner. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
+		<h3>Help on the table</h3><ul><li>Pick a card: each ringed symbol shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each player's name is in their color.</li><li>The Color guide (beside the table) shows every mix.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). The sheet gives each Pet Power's effect but not its color banner or type: this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -195,7 +205,8 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 	const startB = btn(startLabel, 'green b-start', () => { if (team.length < R.TEAM_MIN) return; SV.saveTeam(team); go(team); });
 	const row = h('div', 'rp-row');
 	row.append(btn('Random', 'orange b-random', () => { const pool = R.PETS.map((p) => p.id); team = []; while (team.length < 4) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; team.push(x); } draw(); }), btn('Back', 'grey b-back', back), startB);
-	screen(title, [extra, count, row, grid]);
+	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
+	screen(title, [extra, pickBar, grid]);
 	draw();
 }
 
@@ -301,7 +312,11 @@ async function doAct(a) {
 const V_ = () => (M ? (M.kind === 'local' || M.kind === 'replay' ? R.view(M.S, M.kind === 'replay' ? null : M.seat) : M.V) : null);
 /** What may be done now, read from the view (rules.js fromView): an online page has only its view. */
 const legalNow = (V) => (V && V.me && !V.over ? R.legal(R.fromView(V), V.me) : []);
-function petCard(pv, cls, onClick) {
+/**
+ * A Pet's card. more: { owner: { name, hue } (a tag: whose Pet, on the Canvas), preview: [result of symbol 0, of symbol 1]
+ * (what the Pet would become: R.mix results, or null), go: a Canvas color (it can move there now) }.
+ */
+function petCard(pv, cls, onClick, more = {}) {
 	const b = h('button', 'rp-pet ' + (cls || ''));
 	b.type = 'button';
 	b.dataset.uid = pv.uid;
@@ -316,7 +331,13 @@ function petCard(pv, cls, onClick) {
 	b.appendChild(syms);
 	b.appendChild(h('div', 'rp-art', petSvg((R.petById(pv.id) ? R.petById(pv.id).n : 0) + (pv.f ? 500 : 0), pv.hue)));   // (a transformed Pet looks different)
 	if (pv.powers && pv.powers.some((x) => x.on)) b.appendChild(h('span', 'rp-bolt on', '⚡'));
-	b.appendChild(h('div', 'rp-tc', esc(pv.shade || '')));
+	if (more.preview && more.preview.some(Boolean)) {   // (paint or throw picked: what each ringed symbol would make)
+		const row = h('div', 'rp-prev');
+		for (const m of more.preview) { const s = h('span', 'rp-prev-p' + (m && m.wipe ? ' wipe' : '') + (m && m.c ? ' good' : ''), m ? (m.wipe ? '💥' : m.c ? `<i>✓</i><span class="t">${esc(CN[m.c])}</span>` : '<i>·</i><span class="t">no spot</span>') : ''); if (m && !m.wipe) s.style.background = m.hex; if (!m) s.style.visibility = 'hidden'; if (m) s.title = m.wipe ? 'Opposites: wiped out!' : 'It would be ' + m.name + (m.c ? ' (the ' + CN[m.c] + ' Canvas spot)' : ' (no Canvas spot)'); row.appendChild(s); }
+		b.appendChild(row);
+	} else b.appendChild(h('div', 'rp-tc', esc(pv.shade || '')));
+	if (more.owner) { const o = h('span', 'rp-owner', esc(more.owner.name)); o.style.setProperty('--seat', more.owner.hue); b.appendChild(o); }
+	if (more.go) { const g = h('span', 'rp-go', '➜'); g.style.background = CH[more.go]; g.title = 'It can move to the ' + CN[more.go] + ' spot'; b.appendChild(g); }
 	b.appendChild(h('div', 'rp-name', esc(pv.name)));
 	b.appendChild(h('div', 'rp-by', 'by ' + esc(pv.by)));
 	b.title = `${pv.name} by ${pv.by}: ${pv.shade}`;
@@ -355,12 +376,17 @@ function render(V) {
 		spot.style.left = x + '%'; spot.style.top = y + '%'; spot.style.setProperty('--spot', CH[c]);
 		spot.dataset.spot = c;
 		const stack = V.canvas[c], topUid = stack[stack.length - 1];
-		if (topUid) spot.appendChild(petNode(V, topUid, legal, 'sm'));
+		if (topUid) { spot.classList.add('has-pet'); spot.appendChild(petNode(V, topUid, legal, 'sm')); }
+		else spot.appendChild(h('span', 'rp-cspot-empty', CN[c]));
+		// (a Pet picked that can move here: the spot glows, and is itself a button)
+		const mv = sel && sel.k === 'pet' && V.pets[sel.uid] && V.pets[sel.uid].color === c && legal.find((a) => a.t === 'move' && a.pet === sel.uid);
+		if (mv) { spot.classList.add('is-dest'); spot.appendChild(btn('➜ Move here', 'green small rp-cspot-go b-move-here', () => doAct(mv))); }
+		if (sel && sel.k === 'pet' && V.pets[sel.uid] && V.pets[sel.uid].color === c && !mv) spot.classList.add('is-home');
 		if (stack.length > 1) spot.appendChild(h('span', 'rp-under', '+' + (stack.length - 1) + ' under'));
 		spot.appendChild(h('span', 'rp-cspot-lbl', CN[c]));
 		cv.appendChild(spot);
 	});
-	const mid = h('div', 'rp-canvas-mid', V.over ? '' : `Turn ${V.turn}<br>${isYou(V, V.cur) ? 'Your' : esc(seatName(V, V.cur)) + "'s"} turn`);
+	const mid = h('div', 'rp-canvas-mid', V.over ? '' : `<span class="rp-turnpill${isYou(V, V.cur) ? ' mine' : ''}" style="--seat:${seatHue(V.cur)}">${isYou(V, V.cur) ? 'Your turn' : esc(seatName(V, V.cur)) + "'s turn"}</span><small>Turn ${V.turn}</small>`);
 	cv.appendChild(mid);
 	cw.appendChild(cv);
 	T.appendChild(cw);
@@ -389,7 +415,7 @@ function render(V) {
 	const bar = h('div', 'rp-bar');
 	if (M.kind === 'local' || M.kind === 'online') {
 		const myTurn = V.cur === V.me && !V.pending && !V.over;
-		for (const k of R.ACTIONS) bar.appendChild(h('span', 'rp-act' + (V.used[k] ? ' used' : ''), { paint: '🖌 Paint', move: '➜ Move', throw: '💦 Throw' }[k]));
+		for (const k of R.ACTIONS) bar.appendChild(h('span', 'rp-act' + (V.used[k] ? ' used' : '') + (myTurn ? '' : ' idle'), { paint: '🖌 Paint', move: '➜ Move', throw: '💦 Throw' }[k] + (V.used[k] ? ' <b>✓</b>' : '')));
 		if (sel && sel.k === 'pet' && can((a) => a.t === 'move' && a.pet === sel.uid)) bar.appendChild(btn('Move to the Canvas' + (freeMoveV(V, sel.uid) ? ' (free)' : ''), 'green b-move', () => doAct({ t: 'move', pet: sel.uid })));
 		if (sel && sel.k === 'pet' && can((a) => a.t === 'retreat' && a.pet === sel.uid)) bar.appendChild(btn('Fly back to the Palette', 'blue b-retreat', () => doAct({ t: 'retreat', pet: sel.uid })));
 		if (sel) bar.appendChild(btn('Cancel <span class="bal-key">X</span>', 'grey small b-cancel', () => { sel = null; render(V); }));
@@ -405,11 +431,30 @@ function render(V) {
 	if (bg) bg.set(V.over ? { new_colour: iWon(V) ? BGC.GOLD : hex('3a2430'), special_colour: BGC.GREEN, contrast: 1.8 } : V.cur === V.me ? { new_colour: hex('3b2d5c'), special_colour: BGC.GREEN, contrast: 1.4 } : { new_colour: hex('2c2a45'), special_colour: BGC.BLUE, contrast: 1.1 });
 	restoreFocus();
 	if (M.kind === 'local' || M.kind === 'online') choiceAsk(V);
+	playFx(V);
+}
+/** The short animations: a Pet just painted, splatted, moved or powered; a card just drawn; "Your turn!". */
+let seenCards = { seed: null, ids: new Set() }, lastCur = null;
+function playFx(V) {
+	for (const [u, f] of Object.entries(fx)) for (const el of app.querySelectorAll(`.rp-pet[data-uid="${u}"]`)) { el.classList.add('fx-' + f.t); if (f.c) el.style.setProperty('--fxc', f.c); }
+	fx = {};
+	const me = V.players.find((p) => p.seat === V.me);
+	if (seenCards.seed !== V.seed) seenCards = { seed: V.seed, ids: new Set(me && me.hand ? me.hand.map((c) => c.id) : []) };
+	if (me && me.hand) for (const c of me.hand) if (!seenCards.ids.has(c.id)) { seenCards.ids.add(c.id); const el = app.querySelector(`.rp-card[data-card="${c.id}"]`); if (el) el.classList.add('fx-draw'); }
+	const mineNow = playing() && V.cur === V.me && !V.over;
+	if (mineNow && lastCur !== null && lastCur !== V.me) bigBanner('Your turn!');
+	lastCur = V.cur;
+}
+function bigBanner(text) {
+	const old = document.querySelector('.rp-bigbanner'); if (old) old.remove();
+	const b = h('div', 'rp-bigbanner', esc(text)); document.body.appendChild(b);
+	setTimeout(() => b.remove(), 1400);
 }
 function board(V, P, legal, small) {
 	const b = h('div', 'rp-panel rp-board' + (V.cur === P.seat && !V.over ? ' is-turn' : '') + (P.out ? ' is-out' : '') + (isPartner(V, P.seat) ? ' is-partner' : ''));
 	b.dataset.seat = P.seat;
-	const head = h('div', 'rp-board-head', `<b>${esc(isYou(V, P.seat) ? 'You' : P.name)}</b>${isPartner(V, P.seat) ? ' <span class="rp-tag">your partner</span>' : ''}${P.cpu ? ' <span class="muted">(computer' + (P.cpu === 'easy' ? ', easy' : '') + ')</span>' : ''}`);
+	b.style.setProperty('--seat', seatHue(P.seat));
+	const head = h('div', 'rp-board-head', `<b class="rp-seatname">${esc(isYou(V, P.seat) ? 'You' : P.name)}</b>${isPartner(V, P.seat) ? ' <span class="rp-tag">your partner</span>' : ''}${P.cpu ? ' <span class="muted">(computer' + (P.cpu === 'easy' ? ', easy' : '') + ')</span>' : ''}`);
 	head.appendChild(h('span', 'rp-counts', `🖼 ${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'} · 🂠 ${P.deck} · ✋ ${P.handN} · 🗑 ${P.scrap.length}${P.out ? ' · OUT' : ''}`));
 	b.appendChild(head);
 	if (!small || true) {
@@ -455,10 +500,16 @@ function chip(V, u, legal, wiped) {
 /** A Pet on the table: a card whose symbols are buttons when they can be painted, thrown from or thrown at. */
 function petNode(V, uid, legal, size) {
 	const pv = V.pets[uid], mine = isAlly(V, pv.owner);
-	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : ''), null);
 	const paintTo = (k) => sel && sel.k === 'card' && legal.find((a) => a.t === 'paint' && a.pet === uid && a.slot === k && a.card === sel.card);
 	const throwTo = (k) => sel && sel.k === 'throw' && legal.find((a) => a.t === 'throw' && a.from === sel.from && a.slot === sel.slot && a.to === uid && a.toSlot === k);
 	const throwFrom = (k) => mine && legal.some((a) => a.t === 'throw' && a.from === uid && a.slot === k);
+	// (the color in hand, or about to be thrown: each ringed symbol shows what the Pet would become, a wipe-out in red)
+	const me = V.players.find((p) => p.seat === V.me), held = sel && sel.k === 'card' ? ((me && me.hand || []).find((c) => c.id === sel.card) || {}).c : sel && sel.k === 'throw' && V.pets[sel.from] ? V.pets[sel.from].colors[sel.slot] : null;
+	const preview = held && held !== 'N' ? [0, 1].map((k) => { if (!paintTo(k) && !throwTo(k)) return null; const cs = pv.colors.slice(); cs[k] = held; return R.mix(cs[0], cs[1], V.opts); }) : null;
+	const canGo = !sel && mine && pv.color && legal.some((a) => a.t === 'move' && a.pet === uid);
+	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
+	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;
+	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? pv.color : null });
 	let target = false;
 	card.querySelectorAll('.rp-sym').forEach((s) => {
 		const k = +s.dataset.slot;
@@ -482,9 +533,17 @@ function petNode(V, uid, legal, size) {
 	});
 	return card;
 }
+const dot = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}"></span>`;
+/** The colors at a glance: the six mixes that make a Canvas color, and the opposites that wipe a Pet out. */
+function colorGuide(V) {
+	const mixes = [['R', 'Y', 'O'], ['Y', 'B', 'G'], ['B', 'R', 'P'], ['O', 'G', 'Y'], ['G', 'P', 'B'], ['P', 'O', 'R']];
+	return `<h4>Color guide</h4><div class="rp-guide">${mixes.map(([a, b, c]) => `<span class="rp-mix">${dot(a)}+${dot(b)}=${dot(c)}</span>`).join('')}</div>`
+		+ `<div class="rp-guide-note">${dot('R')}+${dot('R')}=${dot('R')} the same color is itself · next-door colors${V.opts && V.opts.whiteClear ? ' or black' : ', white or black'} make no Canvas color</div>`
+		+ `<div class="rp-guide-opp">💥 Opposites wipe a Pet out: <span>${dot('R')}${dot('G')}</span> <span>${dot('O')}${dot('B')}</span> <span>${dot('Y')}${dot('P')}</span> <span>${dot('W')}${dot('K')}</span></div>`;
+}
 function infoHtml(V) {
 	const u = info && V.pets[info] ? info : sel && (sel.uid || sel.from);
-	if (!u || !V.pets[u]) return `<h4>Your move</h4><div class="muted">${V.me ? 'Pick a card from your hand, or one of your Pets.' : 'Watching.'}</div>`;
+	if (!u || !V.pets[u]) return colorGuide(V);
 	const p = V.pets[u], d0 = R.petById(p.id), d = p.f && d0.alt ? d0.alt : d0;
 	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>
 		<div>Printed: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
@@ -753,6 +812,13 @@ function replayBar() {
 // ------------------------------------------------------------------ spectating
 let specStatus = '';
 const SPEC_WORDS = { connecting: 'connecting', live: 'live', 'not-live': 'not playing right now', full: 'too many watching', over: 'the match is over', forbidden: 'only their friends can watch', login: 'sign in to watch', offline: 'offline, retrying' };
+/** The replay's link can reach a watcher after their end screen opened: then its Watch button is added there. */
+function offerWatch() {
+	const m = document.querySelector('.rp-modal-bg .rp-modal');
+	if (!m || !m.querySelector('.b-menu-end') || m.querySelector('.b-watch') || !M || !M.replay) return;
+	const p = M.replay, row = m.querySelector('.rp-row');
+	if (row) row.prepend(btn('Watch the replay', 'blue b-watch', () => { location.href = SV.replayUrl(p); }));
+}
 function startSpectating() {
 	M = { kind: 'spectate', V: null, seat: null };
 	screen('', [h('div', 'rp-credit', `Waiting for <b>${esc(SPECTATE)}</b>'s match…`)]);
@@ -764,10 +830,10 @@ function startSpectating() {
 				if (!snap || snap.game !== 'rpets') return;
 				// (a new match by the same player: its own feed, and its own end screen)
 				if (!M.V || M.V.seed !== snap.seed) { lastLogN = -1; feedLines.length = 0; overShown = false; M.replay = null; const m = document.querySelector('.rp-modal-bg'); if (m) m.remove(); }
-				if (meta && meta.replay) M.replay = meta.replay;
+				if (meta && meta.replay) { M.replay = meta.replay; offerWatch(); }
 				M.V = snap; refresh();
 			},
-			onStatus: (st, inf) => { specStatus = SPEC_WORDS[st] || ''; if (st === 'over' && inf && inf.replay) { M.replay = inf.replay; } if (st === 'over') setTimeout(() => { if (spec) spec.stop(); go(); }, 6000); if (M.V) render(M.V); },
+			onStatus: (st, inf) => { specStatus = SPEC_WORDS[st] || ''; if (st === 'over' && inf && inf.replay) { M.replay = inf.replay; offerWatch(); } if (st === 'over') setTimeout(() => { if (spec) spec.stop(); go(); }, 6000); if (M.V) render(M.V); },
 		});
 	};
 	go();
