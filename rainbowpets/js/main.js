@@ -554,7 +554,7 @@ const TYPE_NAME = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
 function powersHtml(V, p, d0) {
 	const list = p.powers;
 	if (!list) return '';
-	const one = (x) => `<div class="rp-power${x.on ? ' on' : ''}"><span class="rp-banner-dot" style="background:${x.banner ? CH[x.banner] : 'linear-gradient(90deg,#e8403a,#f5d02f,#3fb55a,#2f7fe0,#8e4fc9)'}"></span><b>${esc(x.name)}</b> <span class="muted">${TYPE_NAME[x.type]} · ${x.banner ? CN[x.banner] : 'any color'}${x.on ? ' · ON' : ''}</span><div>${esc(x.text)}</div></div>`;
+	const one = (x) => `<div class="rp-power${x.on ? ' on' : ''}"><span class="rp-banner-dot" style="background:${x.banner ? CH[x.banner] : 'linear-gradient(90deg,#e8403a,#f5d02f,#3fb55a,#2f7fe0,#8e4fc9)'}"></span><b>${esc(x.name)}</b> <span class="muted">${TYPE_NAME[x.type]} · ${x.banner ? CN[x.banner] : 'any color'}${x.on ? ' · ON' : ''}${x.assumed ? ` · <i title="The sheet does not say this power's ${x.assumed.join(' or ')}: the game assumes it">assumed ${x.assumed.join(' + ')}</i>` : ''}</span><div>${esc(x.text)}</div></div>`;
 	return `<div class="rp-powers">${list.map(one).join('')}${d0.alt && !p.f ? `<div class="muted">Transforms into ${esc(d0.alt.name)}.</div>` : ''}</div>`;
 }
 /** Would this Pet's move be free now (Shadow Sneak, Fly Around). */

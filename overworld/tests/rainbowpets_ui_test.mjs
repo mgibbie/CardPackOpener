@@ -277,7 +277,7 @@ try {
 		A(!v.choice && v.extra.length === 2 && v.wiped.length === 1 && !(await t.has('.rp-choice-bg')), 'Z answers: that Pet is healed (to my Extra Pets)', v);
 		await t.click('.rp-pet[data-uid="a0"]');
 		const info = await t.page.evaluate(() => [...document.querySelectorAll('.rp-info .rp-power')].map((e) => e.textContent.replace(/\s+/g, ' ')));
-		A(info.length === 2 && /Healing Sting.*Quick · red · ON/.test(info[0]) && /Health Care.*Constant · blue/.test(info[1]), 'Beeza\'s card shows her 2 powers: banner color, type, on or off', info);
+		A(info.length === 2 && /Healing Sting.*Quick · red · ON · assumed banner \+ type/.test(info[0]) && /Health Care.*Constant · blue/.test(info[1]), 'Beeza\'s card shows her 2 powers: banner color, type, on or off, and that its banner and type are assumed (the sheet has none)', info);
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-bolt.on')), 'a Pet with a power on wears a lit ⚡');
 		A(!t.errors.length, 'no page errors (Pet Powers)', t.errors.slice(0, 3));
 		await t.ctx.close();

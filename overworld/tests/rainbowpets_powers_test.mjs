@@ -2,7 +2,7 @@
 // of power is played with the engine's own actions: a Quick power going off when its Pet BECOMES the banner's color (and
 // only then), a Constant one lasting while it is, If/Then ones on their cause, a power's question answered by its owner
 // (and hidden from everyone else), transforms, and the computer players answering. The banners and types are this game's
-// assumptions (tools/rainbowpets_gen_pets.py): the sheet does not give them.
+// assumptions (tools/rainbowpets_gen_pets.mjs): the sheet does not give them.
 // Pure: node only.   node overworld/tests/rainbowpets_powers_test.mjs
 import * as R from '../../rainbowpets/js/rules.js';
 import { runCpus } from '../../rainbowpets/js/ai.js';
@@ -35,8 +35,8 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	A(withP.length === 14 && withP.every((p) => p.powers.length === 2 && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || R.WHEEL.includes(x.banner)) && x.key && x.text)), '14 Pets have 2 powers each: a type (Quick, Constant, If/Then) and a banner (a Canvas color, or none)');
 	A(['Sunset', 'Narbubble', 'Flame', 'Sushpan'].every((n) => R.PETS.find((p) => p.name === n).alt) && R.PETS.find((p) => p.name === 'Sunset').alt.name === 'Luna', 'the 2-sided Pets: Sunset/Luna, Narbubble/Bubbleshield, Flame/Lava, Sushpan/Sushfang');
 	A(R.OPTION_KEYS.includes('powers') && /banner/.test(R.OPTIONS.powers.say), 'Pet Powers is an option (the full game)');
-	const quickBanners = withP.flatMap((p) => p.powers.filter((x) => x.type === 'quick' && x.banner).map((x) => [p, x]));
-	A(quickBanners.every(([p, x]) => R.mix(p.c[0], p.c[1]).c !== x.banner), 'no Quick power\'s banner is its Pet\'s printed color (none goes off at the start)');
+	const quickBanners = withP.flatMap((p) => p.powers.filter((x) => x.type === 'quick' && x.banner && x.assumed && x.assumed.includes('banner')).map((x) => [p, x]));
+	A(quickBanners.every(([p, x]) => R.mix(p.c[0], p.c[1]).c !== x.banner), 'no ASSUMED Quick banner is its Pet\'s printed color (none goes off at the start; a banner the sheet gives is the sheet\'s)');
 }
 // ---------- the basic game is untouched
 {

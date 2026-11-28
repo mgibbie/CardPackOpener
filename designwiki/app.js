@@ -2999,6 +2999,13 @@ function loadRainbowPets() {
     .then(([R, S, A]) => ({ R, S, A }));
   return rpetsPromise;
 }
+/** "12 of 35 banners and 30 of 35 types are assumed", from pets.js's `assumed` marks. */
+function assumedCount(R) {
+  const all = R.PETS.flatMap(p => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
+  const n = what => all.filter(x => x.assumed && x.assumed.includes(what)).length;
+  if (!n('banner') && !n('type')) return 'every banner and type is the sheet\'s';
+  return n('banner') + ' of ' + all.length + ' banners and ' + n('type') + ' of ' + all.length + ' types are assumed';
+}
 async function rainbowPetsView() {
   content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', { class: 'muted' }, 'Loading…'));
   let G;
@@ -3016,7 +3023,9 @@ async function rainbowPetsView() {
   const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : ''), style: m.wipe ? '' : 'background:' + m.hex, title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
   const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petSvg(p.n + (alt ? 500 : 0), R.mix(p.c[0], p.c[1]).hex, { size: 40 }) });
   const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
-  const banner = x => x.banner ? h('span', { class: 'rp-wiki-banner' }, dot(x.banner), ' ', cname(x.banner)) : h('span', { class: 'muted' }, 'none (always on)');
+  // (a value the sheet does not give is the game's assumption: drawn in italics, with a note on hover)
+  const guess = (x, what, el) => (x.assumed && x.assumed.includes(what) ? h('span', { class: 'rp-wiki-assumed', 'data-assumed': what, title: 'Assumed: the sheet does not give this power\'s ' + what }, el) : el);
+  const banner = x => guess(x, 'banner', x.banner ? h('span', { class: 'rp-wiki-banner' }, dot(x.banner), ' ', cname(x.banner)) : h('span', { class: 'muted' }, 'none (always on)'));
   // the mixing table: every pair of the 8 colors, through the engine's own mix()
   const mixTable = (opts) => h('table', { class: 'rp-wiki-mixtable' },
     h('thead', null, h('tr', null, h('th', null, ''), ...R.COLORS.map(c => h('th', null, dot(c, true))))),
@@ -3032,7 +3041,7 @@ async function rainbowPetsView() {
   for (const p of R.PETS) {
     if (!p.powers) continue;
     for (const [form, d] of [[p.name, p], ...(p.alt ? [[p.alt.name + ' (' + p.name + ' transformed)', p.alt]] : [])])
-      for (const x of d.powers || []) powerRows.push({ attrs: { 'data-power': x.key }, cells: [b(form), h('span', null, b(x.name), x.transform ? h('span', { class: 'rp-wiki-tf' }, ' ✨ transform') : null), TYPE[x.type], banner(x), x.text] });
+      for (const x of d.powers || []) powerRows.push({ attrs: { 'data-power': x.key }, cells: [b(form), h('span', null, b(x.name), x.transform ? h('span', { class: 'rp-wiki-tf' }, ' ✨ transform') : null), guess(x, 'type', h('span', null, TYPE[x.type])), banner(x), x.text] });
   }
   const stages = S.PATH.map((s, i) => [String(i + 1), b(s.name), s.say, s.foes.map(f => f.name + (f.cpu === 'easy' ? ' (easy)' : '')).join(', '),
     Object.keys(s.opts).length ? Object.keys(s.opts).map(k => R.OPTIONS[k].name).join(', ') : '—', String(s.stars)]);
@@ -3080,7 +3089,7 @@ async function rainbowPetsView() {
         [b('If/Then '), 'powers act each time their cause happens ("If …: …").'],
         [b('Only a Pet in play '), '(showing on a Palette or the Canvas) has its powers. A power that asks something asks its owner.'],
         [b('Transform: '), 'some Pets turn into their other side; the cards on them are scrapped.'],
-        [b('Assumed: '), 'the sheet gives each power\'s effect but not its color banner or type. The game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color).']),
+        [b('From the sheet, or assumed: '), 'a power\'s banner and type come from the owner\'s sheet where it gives them. Where it does not, the game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color), shown in ', h('i', null, 'italics'), '. Now: ' + assumedCount(R) + '.']),
       h('div', { class: 'rp-wiki-scroll' }, table(['Pet', 'Power', 'Type', 'Banner', 'Effect'], powerRows, 'rp-wiki-powers'))),
     section('pets', 'The ' + R.PETS.length + ' Pets', 'Each with its artist, its 2 printed symbols and the true color they make.',
       h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Symbols', 'True color', 'Powers'], pets, 'rp-wiki-pets'))),
