@@ -593,3 +593,17 @@ html, body { overscroll-behavior-x: none; }
 .pt-wiki-table td:first-child { white-space: nowrap; }
 .pt-wiki-table td:nth-child(2) { min-width: 190px; }
 .pt-wiki-table td:nth-child(n+3) { min-width: 120px; }
+
+/* Rainbow Pets (#/rainbow-pets) */
+.rp-wiki-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0,0,0,.45); vertical-align: -2px; box-sizing: border-box; }
+.rp-wiki-dot.big { width: 20px; height: 20px; }
+.rp-wiki-mix { display: inline-block; min-width: 54px; text-align: center; border-radius: 6px; padding: 1px 5px; font-size: .85em; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.6); white-space: nowrap; opacity: .75; }
+.rp-wiki-mix.canvas { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+.rp-wiki-mix.wipe { background: #2a2530; color: #ff8a80; opacity: 1; }
+.rp-wiki-mixtable th, .rp-wiki-mixtable td { text-align: center; padding: 3px; }
+.rp-wiki-scroll { overflow-x: auto; max-width: 100%; }
+.rp-wiki-art { display: inline-block; width: 30px; height: 30px; vertical-align: middle; }
+.rp-wiki-art svg { width: 100%; height: 100%; }
+.rp-wiki-name, .rp-wiki-banner { white-space: nowrap; }
+.rp-wiki-tf { color: #f5d02f; white-space: nowrap; }
+.rp-wiki-powers td:nth-child(5) { min-width: 240px; }

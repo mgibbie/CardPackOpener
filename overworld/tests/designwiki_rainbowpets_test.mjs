@@ -1,0 +1,104 @@
+// designwiki_rainbowpets_test.mjs — Rainbow Pets on the design wiki (designwiki/app.js rainbowPetsView, #/rainbow-pets)
+// and on Learn Magepunk (learnmagepunk/index.html, #rainbow-pets).
+//   1. The wiki page is built from the game's own modules, so it is checked against them: every Pet (number, name,
+//      artist, true color), every power of every form (type, banner, text), every one of the 64 mixes of the 8 colors
+//      as rules.js mix() makes them (a Canvas color, no spot, or a wipe-out), every optional rule, every Painter's Path
+//      stage with its stars; the sidebar link; the in-page jumps; no console errors; no sideways scroll at 390 px.
+//   2. The Learn section is hand-written HTML: its numbers (players, Palette, deck, the win) are held against the engine,
+//      its contents link jumps to it, and its links reach the game and the wiki page.
+//   node overworld/tests/designwiki_rainbowpets_test.mjs
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find(p => fs.existsSync(p));
+const PORT = 9579;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
+const J = JSON.stringify;
+
+const R = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/rules.js')).href);
+const S = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/solo.js')).href);
+const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
+const powersAll = [];
+for (const p of R.PETS) for (const d of [p, ...(p.alt ? [p.alt] : [])]) for (const x of d.powers || []) powersAll.push({ pet: d.name, ...x });
+const deckTotal = Object.values(R.DECK).reduce((a, b) => a + b, 0);
+
+const server = http.createServer((req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	const f = u.endsWith('/') ? u + 'index.html' : u;
+	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise(r => server.listen(PORT, r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+/** The page's smooth scroll has stopped: -> the element's top. */
+const settledTop = async (page, id) => { let last = null; for (let i = 0; i < 40; i++) { const t = await page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); if (t === last) return t; last = t; await new Promise(r => setTimeout(r, 150)); } return last; };
+const open = async (url, vp) => {
+	const page = await browser.newPage();
+	await page.setViewport(vp);
+	const errors = [];
+	page.on('pageerror', e => errors.push(e.message));
+	page.on('console', m => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
+	await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
+	return { page, errors };
+};
+try {
+	// ---------- 1. the wiki page
+	for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
+		const { page, errors } = await open('/designwiki/#/rainbow-pets', vp);
+		await page.waitForFunction(() => document.querySelectorAll('[data-pet]').length > 0, { timeout: 20000 }).catch(() => {});
+		const W = await page.evaluate(() => ({
+			h1: document.querySelector('#content h1') && document.querySelector('#content h1').textContent,
+			nav: !!document.querySelector('nav a[href="#/rainbow-pets"]'),
+			pets: [...document.querySelectorAll('[data-pet]')].map(r => ({ id: r.dataset.pet, cells: [...r.children].map(td => td.textContent.trim()) })),
+			powers: [...document.querySelectorAll('[data-power]')].map(r => ({ key: r.dataset.power, cells: [...r.children].map(td => td.textContent.trim()) })),
+			mixes: Object.fromEntries([...document.querySelectorAll('[data-mix]')].map(td => { const s = td.firstElementChild; return [td.dataset.mix, (s.classList.contains('wipe') ? 'wipe' : s.classList.contains('canvas') ? 'canvas:' : 'none:') + s.textContent]; })),
+			opts: [...document.querySelectorAll('[data-opt]')].map(r => r.dataset.opt + '|' + r.children[1].textContent),
+			path: [...document.querySelectorAll('.rp-wiki-path tbody tr')].map(r => [...r.children].map(td => td.textContent.trim())),
+			text: document.querySelector('#content').innerText,
+			overflow: document.documentElement.scrollWidth - innerWidth,
+		}));
+		A(W.h1 === 'Rainbow Pets' && W.nav, `${name}: the page and its sidebar link`, J([W.h1, W.nav]));
+		const petsOk = W.pets.length === R.PETS.length && R.PETS.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
+		A(petsOk, `${name}: all ${R.PETS.length} Pets, each with its number, name, artist and true color`, J(W.pets.slice(0, 2)));
+		const powOk = W.powers.length === powersAll.length && powersAll.every((x, i) => { const c = W.powers[i].cells; return W.powers[i].key === x.key && c[0].startsWith(x.pet) && c[1].startsWith(x.name) && c[2] === TYPE[x.type] && c[3] === (x.banner ? R.COLOR_NAME[x.banner] : 'none (always on)') && c[4] === x.text && (!!x.transform === /transform/.test(c[1])); });
+		A(powOk, `${name}: all ${powersAll.length} powers (transformed forms too), each with its type, banner and text`, J(W.powers.slice(0, 2)));
+		const bad = [];
+		for (const a of R.COLORS) for (const b of R.COLORS) { const m = R.mix(a, b), want = m.wipe ? 'wipe💥' : m.c ? 'canvas:' + R.COLOR_NAME[m.c] : 'none:' + m.name; if (W.mixes[a + b] !== want) bad.push(a + b + ' ' + W.mixes[a + b] + ' != ' + want); }
+		A(Object.keys(W.mixes).length === 64 && !bad.length, `${name}: the 64 mixes of the 8 colors are the engine's (Canvas color, no spot, wipe-out)`, bad.slice(0, 3).join(' | '));
+		A(J(W.opts) === J(R.OPTION_KEYS.map(k => k + '|' + R.OPTIONS[k].say)), `${name}: every optional rule, in the game's words`, J(W.opts));
+		A(W.path.length === S.PATH.length && S.PATH.every((s, i) => W.path[i][1] === s.name && W.path[i][5] === String(s.stars)), `${name}: the ${S.PATH.length} Painter's Path stages and their stars`, J(W.path.slice(0, 1)));
+		A(W.text.includes('a deck of ' + deckTotal + ' Color Cards') && W.text.includes(S.PATH_REPEAT + '.') && /Assumed/.test(W.text), `${name}: the numbers in the prose come from the game, and the assumed banners are said`);
+		await page.evaluate(() => document.querySelector('a[href="#rp-powers"]').click());
+		const jt = [await page.evaluate(() => location.hash), await settledTop(page, 'rp-powers')]; A(jt[0] === '#/rainbow-pets' && jt[1] >= -5 && jt[1] < 260, `${name}: an in-page link jumps to its section (and keeps the route)`, J(jt));
+		A(W.overflow <= 1, `${name}: no sideways scroll (the wide tables scroll in their own box)`, String(W.overflow));
+		A(errors.length === 0, `${name}: no console errors`, errors.slice(0, 3).join(' | '));
+		await page.close();
+	}
+	// ---------- 2. the Learn section
+	{
+		const { page, errors } = await open('/learnmagepunk/', { width: 1280, height: 900 });
+		const L = await page.evaluate(() => {
+			const s = document.getElementById('rainbow-pets');
+			const n = k => { const e = s && s.querySelector(`[data-rp="${k}"]`); return e ? e.textContent : null; };
+			return { has: !!s, toc: !!document.querySelector('nav.toc a[href="#rainbow-pets"]'), players: n('players'), palette: n('palette'), deck: n('deck'), win: n('win'),
+				play: !!(s && s.querySelector('a[href="/rainbowpets/"]')), wiki: !!(s && s.querySelector('a[href="/designwiki/#/rainbow-pets"]')), text: s ? s.innerText : '' };
+		});
+		A(L.has && L.toc, 'learn: a Rainbow Pets section, in the contents');
+		A(L.players === '2–4' && L.palette === String(R.PALETTE) && L.deck === String(deckTotal) && L.win === '3', 'learn: its numbers are the engine\'s (2–4 players, the Palette, the deck, 3 on the Canvas)', J(L));
+		A(L.play && L.wiki, 'learn: it links to the game and to its wiki page');
+		A(/Opposite colors wipe a Pet out/.test(L.text) && /Daniel Espinoza/.test(L.text), 'learn: it teaches mixing and the wipe-out, and credits the game\'s maker');
+		await page.click('nav.toc a[href="#rainbow-pets"]');
+		const lj = [await page.evaluate(() => location.hash), await settledTop(page, 'rainbow-pets')]; A(lj[0] === '#rainbow-pets' && Math.abs(lj[1]) < 120, 'learn: the contents link jumps to it', J(lj));
+		A(errors.length === 0, 'learn: no console errors', errors.slice(0, 3).join(' | '));
+		await page.close();
+	}
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+finally { await browser.close(); server.close(); }
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
