@@ -33,7 +33,7 @@ const ID_RE = /^[0-9a-f]{12}$/;
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const RP_CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
 export const CPU_NAMES = Object.freeze(['CPU Pip', 'CPU Wren', 'CPU Ivy']);
-const KINDS = new Set(['paint', 'move', 'throw', 'extra', 'heal', 'pass', 'let', 'paper', 'concede']);
+const KINDS = new Set(['paint', 'move', 'throw', 'extra', 'heal', 'pass', 'let', 'paper', 'concede', 'choose', 'retreat']);   // (choose, retreat: Pet Powers)
 
 /** A team a player sends: 3 to 5 Pets of the 42, none twice. -> the team, or null. */
 export function cleanTeam(t) {
@@ -48,6 +48,7 @@ export function cleanAction(a) {
 	const out = { t: a.t };
 	for (const k of ['pet', 'card', 'from', 'to']) if (a[k] !== undefined) out[k] = s(a[k]);
 	for (const k of ['slot', 'toSlot', 'spot']) if (a[k] !== undefined) out[k] = i(a[k]);
+	if (a.i !== undefined) out.i = Number.isInteger(a.i) && a.i >= 0 && a.i < 500 ? a.i : undefined;   // (a power's answer)
 	return out;
 }
 
@@ -74,10 +75,10 @@ export async function handleRpvp(ctx) {
 			if (P.cpu) {
 				if (cpu++ >= RP.MAX_CPU_ACTS) break;   // (the rest on the next request: none runs long)
 				const a = choose(S, seat, P.cpu);
-				if (!a || !push(seat, a)) push(seat, S.pending ? { t: 'let' } : { t: 'pass' });
+				if (!a || !push(seat, a)) push(seat, R.idleAction(S));
 				m.at = now; continue;
 			}
-			if (now - m.at > RP.TURN_MS) { push(seat, S.pending ? { t: 'let' } : { t: 'pass' }); m.at = now; continue; }   // out of time
+			if (now - m.at > RP.TURN_MS) { push(seat, R.idleAction(S)); m.at = now; continue; }   // out of time
 			break;
 		}
 		if (!S.over && m.actions.length >= RP.MAX_ACTIONS) m.over = { winner: null, how: 'too long' };

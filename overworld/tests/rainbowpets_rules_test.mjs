@@ -25,7 +25,7 @@ const act = (S, s, a) => R.act(S, s, a);
 
 // ---------- the pets and colors
 {
-	A(R.PETS.length === 42 && R.PETS[0].name === 'Beeza' && R.PETS[0].by === 'Kai' && R.PETS.every((p) => p.c.length === 2 && p.c.every((c) => R.COLORS.includes(c)) && p.by && p.name), '42 Pets from the sheet, each with its artist and 2 colors of the 8');
+	A(R.PETS.length === 49 && R.PETS[41].name === 'Skyshell' && R.PETS[0].name === 'Beeza' && R.PETS[0].by === 'Kai' && R.PETS.every((p) => p.c.length === 2 && p.c.every((c) => R.COLORS.includes(c)) && p.by && p.name), '49 Pets from the sheet (the 42 Starters, then the 7 new Gen 3 Pets), each with its artist and 2 colors of the 8');
 	const m = (a, b, o) => R.mix(a, b, o || {});
 	A(m('R', 'Y').c === 'O' && m('Y', 'B').c === 'G' && m('R', 'B').c === 'P' && m('R', 'R').c === 'R', 'the rulebook\'s mixes: red + yellow = orange, yellow + blue = green, red + red = red');
 	A(m('O', 'G').c === 'Y' && m('G', 'P').c === 'B' && m('O', 'P').c === 'R', 'two steps apart on the wheel: the color between them');
