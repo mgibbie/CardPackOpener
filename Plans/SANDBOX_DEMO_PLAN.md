@@ -5,12 +5,20 @@ stations, ore tiers, day and night, and one boss that ends the demo. It is a gam
 game in it. Its world, creatures, items, names, art and progression are our own (see section 9).
 
 Status: plan only (2026-11-29). Nothing is built. The owner's questions are in section 10.
+
+**Owner's answers (2026-11-29):**
+- **Theme:** generic fantasy RPG, for both demos.
+- **Art:** a fairly abstract aesthetic, shared with the cave demo (`Plans/CAVE_DEMO_PLAN.md` section 4b). Here it means
+  terrain as soft merged masses of flat colour, creatures as simple geometric shapes, and light as soft glows over the
+  dark.
+- **Resume:** the cave demo resumes at the exact moment you left. This demo does the same (section 4).
 Sister plan: `Plans/CAVE_DEMO_PLAN.md` (the run-based cave platformer). The two games share one 2D tile engine
 (section 3), which is built once, first.
 
 ## 1. What the demo is
 
-One seeded world. A player can finish the demo in about 2–3 hours, or reach the boss in about 45 minutes if they
+A generic fantasy RPG setting: you are a wandering adventurer settling a wild frontier valley, with forest above,
+old dwarf-cut stone below and something bound in the deep. One seeded world. A player can finish the demo in about 2–3 hours, or reach the boss in about 45 minutes if they
 know what to do.
 
 - **The loop:** dig, gather, craft better tools, which reach deeper ore, which makes better gear, which lets you
@@ -107,7 +115,7 @@ know what to do.
 | `tape.js` | input recording: one byte per tick of held buttons + cursor deltas, run-length coded; `play(tape)` replays a run exactly |
 | `light.js` | flood-fill light, per chunk, recomputed only around a change |
 | `draw.js` | canvas renderer: visible chunks cached to offscreen canvases, integer scaling to a 480×270 view, camera with lookahead and a deadzone, screen shake (off with reduced motion) |
-| `sprites.js` | code-drawn pixel sprites from small palette + string grids (as Poketactica's portraits are code-drawn), so no outside art is needed |
+| `sprites.js` | the shared abstract look (cave plan, section 4b): things built from flat rounded shapes with squash-and-stretch, tiles merged into soft masses, soft radial glows; code only, so no outside art is needed |
 
 The controller follows `micasurvivor/m3d/sim.js`: `step(state, input, dt)` is pure, with no DOM and no clock, so node
 tests, replays and spectating all run the same code. Physics numbers are first guesses in one `K` table, tuned by feel
@@ -132,7 +140,11 @@ every browser (cave plan, section 8). This is decided before stage 0.
   A changed world is about 20–80 KB.
   - A signed-in player's save goes to D1 as `ur:<user>` through `server/mp.mjs`. A guest's save stays in
     `localStorage`.
-  - It saves every 30 s and on leaving. It keeps the previous save as `ur:<user>:prev`. A save from a newer format is
+  - It saves every 30 s and on leaving. In between, the input tape since the last save is stored locally about every
+    second.
+  - **Resume is exact:** on reload, the game loads the last save, fast-forwards the tape, and opens paused on the
+    exact frame you left, as the cave demo does. Its 10 s snapshot check guards against drift in the same way.
+  - It keeps the previous save as `ur:<user>:prev`. A save from a newer format is
     refused, never overwritten.
   - Any later change to the save format ships with a migration that backs up first and can be rolled back (the
     owner's rule).
@@ -198,13 +210,12 @@ creatures, biomes, bosses, art, music and exact numbers are not. So:
 
 - Every name in the demo is new.
 - The crafting tree is designed from our own ore tiers, not copied.
-- Art is code-drawn in our own palette.
+- Art is our own abstract, code-drawn style.
 - No HUD, inventory grid or crafting menu is drawn after another game's.
 
 ## 10. Questions for the owner
 
-1. **Theme:** an original Magepunk world (the default here), or Pokémon in it (catchable creatures, Pokémon as the
-   creatures)? Pokémon would tie it into the rest of the site but grows the scope.
+1. ~~Theme~~ Answered: generic fantasy RPG, with abstract art.
 2. **Name:** keep "Underroot"?
 3. **Saves:** one world per account, kept on the server (the default), or device-only for the demo?
 4. **Stars:** is 200 total, once per account, right?
