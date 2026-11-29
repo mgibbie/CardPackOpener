@@ -290,6 +290,10 @@ style**.
 | 7 | Events (Red Moon, Raider Warband), the Withering, weather, fishing, the Turning | each event triggers and ends; the spread stays out of the starting area |
 | 8 | House rules: switcher, top bar, all three control schemes, stars, saves + exact resume, live, replays, clips, bets, registration | `game_rules_test` passes with no waiver; keyboard-only, pad-only and touch-only play; spectate e2e; resume at 50 random ticks |
 | 9 | Polish, How to Play, design wiki page, Learn Magepunk section | phone performance; the wiki built from the engine's data |
+| 10 | **After the demo:** online co-op for 2–4 players in one world. The host runs the world, guests send inputs, and tile and chest changes are sent to everyone. | two browsers build in one world; the world save stays the host's; a guest's character file stays their own |
+
+**The first slice** (owner, 2026-11-29) is stages 0–5, then the Bramble Hart, then stage 8's house rules. It ships,
+is played, and then grows through stages 6–9.
 
 ## 14. Tests (lane `flatlands_*`, plus `plat_*`)
 
@@ -319,11 +323,16 @@ items, creatures, bosses, regions, art, music, recipes and exact numbers are not
 - The art is our own soft abstract style.
 - No menu is drawn after another game's.
 
-## 16. Questions for the owner
+## 16. The owner's answers (2026-11-29)
 
-1. **Co-op:** the genre is at its best with friends building one world. Should online co-op (2–4 in one world) be a
-   stage after the demo? It would need a host-authoritative world, beyond what spectating needs.
-2. **Size:** the demo is now 3 bosses, about 250 recipes, 5 people and 2 events. Is that the right size, or should the
-   first version stop after boss 1 (stages 0–5 plus a boss) and grow from there?
-3. **Stars:** is 240 in total, once per account, right?
-4. **Characters and worlds:** keep it to one of each in the demo?
+1. **Co-op:** yes, as a stage **after the demo** (stage 10).
+2. **Size:** **a small slice first**, and then grow it. The first version stops after **boss 1, the Bramble Hart**:
+   - **Stages:** 0–5, plus the Hart and the house rules from stage 8.
+   - **Gear:** ore tiers 1–2 and the Blade and Bow styles.
+   - **People:** the Wayfarer, the Trader and the Herbalist.
+
+   Everything else follows in the stage order.
+3. **Stars:** **keep as planned** (240 in total, once per account). Tune later from what testers earn.
+4. **Characters and worlds:** **one of each** in the demo. The save format allows more later.
+5. **Build order:** **Descent is built first** and builds the shared `site/plat/` core. Flatlands starts after
+   Descent's first slice ships.
