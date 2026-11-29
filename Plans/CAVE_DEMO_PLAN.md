@@ -5,12 +5,18 @@ melee swing, bombs and ropes, and one death ends the run. It is a game **in the 
 it. Its creatures, items, characters, areas, names, art and secrets are our own (see section 9).
 
 Status: plan only (2026-11-29). Nothing is built. The owner's questions are in section 10.
+
+**Owner's answers (2026-11-29):**
+- **Theme:** generic fantasy RPG, for both demos.
+- **Art:** a fairly abstract aesthetic (section 4b).
+- **Resume:** at the exact moment you left (section 3).
 Sister plan: `Plans/SANDBOX_DEMO_PLAN.md`. Both games run on the shared 2D tile engine `site/plat/` (sandbox plan,
 section 3), which is built once, first.
 
 ## 1. What the demo is
 
-One area, **the Rootworks** (overgrown old mine tunnels), of **4 levels**, then a short **boss level**. A good run
+You play an adventurer in a generic fantasy RPG world: a sword, a satchel and a lantern. The demo is one area,
+**the Rootworks** (the overgrown tunnels under a ruined keep), of **4 levels**, then a short **boss level**. A good run
 takes 8–12 minutes, and a first run usually dies on level 1 or 2.
 
 ### Levels
@@ -62,8 +68,8 @@ takes 8–12 minutes, and a first run usually dies on level 1 or 2.
   - The trader is peaceful. **There is no stealing or angry shopkeeper in the demo** (question 4).
 - **Level exit:** a door on the bottom row. Between levels a tally card shows gold, kills and time, and a "go down"
   button.
-- **Boss level, the Gearmaw:** an old mining drill that has woken up, in an arena with crumbling floors you can bomb.
-  It has two phases. Beating it ends the demo with the run summary.
+- **Boss level, the Gearmaw:** a stone golem bound to guard the keep's vault, in an arena with crumbling floors you can
+  bomb. It has two phases. Beating it ends the demo with the run summary.
 - **Death:** the run ends with a summary: depth reached, gold, kills, what killed you, time. "Again" starts a new seed
   at once.
 - **Not in the demo:** more areas, shortcuts that unlock, rescuing characters, a hidden route or secret area, a timer
@@ -117,10 +123,20 @@ takes 8–12 minutes, and a first run usually dies on level 1 or 2.
   every spawn.
 - **Explosions** are tile edits plus impulses on bodies within the radius, in the same tick and in a fixed order (by
   thing id), so they stay deterministic.
-- **Resume:** a run in progress is saved at each level start: seed, level, hearts, bombs, ropes, gold, items, stars
-  banked.
-  - A reload resumes at the start of that level. Mid-level state is not saved; the owner's frame-exact resume rule is
-    for run modes that have a snapshot, and this is a question (5).
+- **Resume is frame-exact** (the owner's answer): a reload puts you back at the exact tick you left. That includes
+  mid-jump, a lit bomb's fuse, a falling rock, and each creature where it was.
+  - **How:** the engine is deterministic, so a run is fully described by its seed + a **keyframe** at the current
+    level's start + the input tape since then.
+  - **Saving:** the tape is saved about every second and on `pagehide` / `visibilitychange`. That is a few hundred
+    bytes, so saving costs almost nothing.
+  - **Resuming** loads the keyframe and fast-forwards the tape headless. A 3-minute level is about 11,000 ticks,
+    which takes well under a second. The screen then fades in on the exact frame, **paused**, so the player isn't
+    dropped into danger.
+  - **The guard:** a `snapshot()` of the full state is also saved every 10 s, and on resume the fast-forwarded state
+    must equal it at that tick. A mismatch would mean a determinism bug, so it is logged and the run resumes from the
+    snapshot instead.
+  - **The test:** a node test stops a seeded run at 50 random ticks, saves, resumes, and checks that the state is
+    identical and that the rest of the run plays out the same as one that never stopped.
   - The save key is `dd:<user>` in D1 (signed in) or `localStorage` (a guest). The previous save is kept as
     `dd:<user>:prev`, and a save from a newer format is refused.
 
@@ -136,6 +152,36 @@ takes 8–12 minutes, and a first run usually dies on level 1 or 2.
   chore.
 - **Readability:** every hazard shows its danger before it hits. A spider's thread is visible, an arrow block has a
   face, and a crumbling ledge shakes for 0.4 s.
+
+## 4b. Look: abstract fantasy
+
+The owner wants a fairly abstract art style. Both demos share it, and it lives in `site/plat/sprites.js` as code, so
+there are no art assets.
+
+- **Shapes, not pixels:** things are drawn from flat geometric shapes with soft rounded corners:
+  - The adventurer is a rounded body, a hood and a sword stroke.
+  - A tunnel rat is a teardrop with two dots for eyes.
+  - A drip bat is a crescent.
+  - A golem is a stack of blocks.
+
+  There are no outlines and no faces beyond eyes. Shapes animate by squash and stretch, bob and tilt.
+- **Tiles:** each tile is one flat colour with a subtle inner shade. Neighbouring tiles of the same kind merge into
+  one soft-edged mass, so walls read as shapes, not grids. Breakable, unbreakable and hazard tiles differ by colour
+  and shape language:
+  - Breakable: warm and rounded.
+  - Unbreakable: cool and squared.
+  - Hazards: sharp and bright.
+- **Palette:** a small fixed fantasy palette per area: mossy greens, warm stone, lantern gold, and a single accent for
+  danger. It is checked for contrast, and a colour-blind-safe danger cue (shape as well as colour) is always there.
+- **Light:** the lantern and glowing things cast soft radial glows over a darkened level. That is the main mood tool
+  and is cheap on a canvas.
+- **Fantasy cues:** the setting comes from simple symbols, not detail:
+  - Banners and arches in the ruined keep.
+  - Rune marks on chests.
+  - Potion-bottle shapes for items.
+  - A crown silhouette on the boss.
+- **UI:** the kit's Balatro look stays for every menu, as the house rules say. The HUD icons (heart, bomb, rope, coin)
+  are drawn in the same abstract shapes so the game and its UI match.
 
 ## 5. Spectating, replays, clips and bets
 
@@ -176,7 +222,7 @@ takes 8–12 minutes, and a first run usually dies on level 1 or 2.
 - `deepdelve_ui_test` (desktop, portrait and landscape phones)
 - `deepdelve_controls_test`: keyboard-only, pad-only and touch-only play.
 - `deepdelve_spectate_test`
-- `deepdelve_save_test`: resume at the level start; the backup is kept.
+- `deepdelve_save_test`: a frame-exact resume at 50 random ticks; the backup is kept.
 
 ## 8. Risks
 
@@ -197,17 +243,15 @@ room layouts are not. So:
 - Every name in the demo is new.
 - The 40 templates are written fresh.
 - Items are designed for our game, not copied.
-- Art is code-drawn in our own palette.
+- Art is our own abstract, code-drawn style (section 4b).
 
 ## 10. Questions for the owner
 
-1. **Theme:** an original Magepunk cave (the default here), or Pokémon (a trainer and partner, wild Pokémon as the
-   creatures)?
+1. ~~Theme~~ Answered: generic fantasy RPG, with abstract art.
 2. **Name:** keep "Deepdelve"?
 3. **Which demo first:** whichever is first builds `site/plat/`. I'd start with this one: it's smaller, and it proves
    the physics and replays on short runs.
 4. **The trader:** peaceful in the demo (the default)? A steal-and-fight rule is a genre staple but very tied to one
    game, so it's left out unless you want an original take on it.
-5. **Resume:** at the level start (the default), or frame-exact mid-level like the other run modes? Frame-exact means
-   saving the whole level state about every second.
+5. ~~Resume~~ Answered: the exact moment you left (section 3).
 6. **Stars:** are 2–10 a run and about 40 for a win right?
