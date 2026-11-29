@@ -294,6 +294,10 @@ There is no cursor. This is a pad-first game.
 | 7 | Camp, the Codex, characters, shortcuts, the leaderboard | the Codex fills from play; shortcut runs pay half |
 | 8 | House rules: switcher, top bar, all three control schemes, stars, saves + exact resume, live, replays, clips, bets, registration | `game_rules_test` passes with no waiver; keyboard-only, pad-only and touch-only play; spectate e2e; resume at 50 random ticks |
 | 9 | Feel pass, phone performance, How to Play, design wiki page, Learn Magepunk section | 60 fps on the phone profile; the tuned numbers recorded |
+| 10 | **After the demo:** online co-op for 2–4 players (lockstep inputs, the host's seed, rejoin) | two browsers play the same run tick for tick; a dropped player rejoins |
+
+**The first slice** (owner, 2026-11-29) is stages 0–4, then the Gearmaw at the end of area 1, then stage 8's house
+rules. It ships, is played, and then grows through stages 5–9.
 
 ## 15. Staying our own game
 
@@ -307,14 +311,15 @@ characters, creatures, items, areas, names, art, secrets, exact room layouts, ex
 - The rooms are written fresh.
 - The art is our own sharp abstract style.
 
-## 16. Questions for the owner
+## 16. The owner's answers (2026-11-29)
 
-1. **Online co-op:** the genre does 2–4 player co-op well. Should it be a stage after the demo? It would need lockstep
-   inputs, which the deterministic engine already allows.
-2. **Daily seed:** one shared seed a day with its own leaderboard is a genre staple. Poketactica was told no daily
-   runs. Is that the same answer here?
-3. **Robbery and the bigger offering:** keep both? They are the riskiest, most "genre" choices.
-4. **Size:** the demo is now 4 areas (one a branch) plus a boss and a secret level. Should the first version stop at
-   area 1 + the boss (stages 0–4), and grow from there?
-5. **Which first:** Descent is still the one I'd build first. It proves the shared core, the physics and replays on
-   short runs.
+1. **Online co-op:** yes, as a stage **after the demo** (stage 10). It uses lockstep inputs, which the deterministic
+   engine already allows. It is not built before then.
+2. **Daily seed:** **no daily runs** (the same answer as Poketactica). Every run is a random seed.
+3. **Robbery and the bigger offering:** **keep both**, as section 5 describes.
+4. **Size:** **a small slice first**, and then grow it.
+   - The first version is **area 1 + the Gearmaw**: stages 0–4, plus the boss and the house rules from stages 6 and 8.
+   - The boss moves to the end of area 1 for now, and the run is 4 levels + the boss.
+   - The branch, area 3, liquids, camp and the secret route follow as later PRs, in the stage order.
+5. **Which first:** **Descent is built first**, and it builds the shared `site/plat/` core.
+6. **Stars:** **keep as planned** in section 12, and tune later from what testers actually earn.
