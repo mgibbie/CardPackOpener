@@ -18,8 +18,9 @@
 //
 // WHERE THE RULEBOOK IS SILENT, these are this engine's choices (MIX and the rest are exported so a page can say them):
 //   * mixing: the same color is itself; two PRIMARIES make the secondary between them (R+Y = O, Y+B = G, R+B = P). A
-//     primary is made only by 2 of the same (the game's maker, 2026-11-29): two secondaries (O+G, G+P, O+P) and colors
-//     next to each other (R+O) make an in-between shade that is no Canvas color; white or black with a color makes a
+//     primary is made only by 2 of the same (the game's maker, 2026-11-29). Two secondaries (O+G, G+P, O+P) make no
+//     single color: the Pet may go to the spot of EITHER of them (the maker, same day); it is both colors off the Canvas,
+//     and its spot's color on it. Colors next to each other (R+O) make an in-between shade that is no Canvas color; white or black with a color makes a
 //     tint or shade that is no Canvas color (unless the White = No Color option is on).
 //   * a Pet is checked for a wipe-out when its colors CHANGE (a Pet printed with 2 opposites, like Love, plays until then).
 //   * a Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).
@@ -67,10 +68,19 @@ const wheelAt = (c) => WHEEL.indexOf(c);
 /** Red, yellow and blue: no mix makes them, only 2 of the same. */
 export const PRIMARY = Object.freeze(new Set(['R', 'Y', 'B']));
 /**
- * Two colors mixed. -> { c: a Canvas color, or null; wipe: are they opposites; name: what to call it; hex }
+ * Two colors mixed. -> { c: THE Canvas color, or null; cs: every Canvas spot it may go to ([c], [], or the 2 of an
+ * "either"); wipe: are they opposites; name: what to call it; hex }
  * opts.whiteClear: any color + white is that color (black + white still wipes).
+ * Rules rev 2 (the game's maker, 2026-11-29): red, yellow and blue come only from 2 of the same; two SECONDARIES (orange,
+ * green, purple) make no single color, and the Pet may go to the spot of EITHER of them (c: null, cs: both).
  */
 export function mix(a, b, opts = {}, rev = RP_RULES_REV) {
+	const m = mix1(a, b, opts, rev);
+	m.cs = m.either || (m.c ? [m.c] : []);
+	delete m.either;
+	return m;
+}
+function mix1(a, b, opts, rev) {
 	if (OPPOSITE[a] === b) return { c: null, wipe: true, name: 'a muddy mess', hex: '#6b5a4a' };
 	if (a === b) return { c: WHEEL.includes(a) ? a : null, wipe: false, name: COLOR_NAME[a], hex: COLOR_HEX[a] };
 	if (opts.whiteClear && (a === 'W' || b === 'W')) { const o = a === 'W' ? b : a; return { c: WHEEL.includes(o) ? o : null, wipe: false, name: COLOR_NAME[o], hex: COLOR_HEX[o] }; }
@@ -79,9 +89,11 @@ export function mix(a, b, opts = {}, rev = RP_RULES_REV) {
 	if (a === 'K' || b === 'K') { const o = a === 'K' ? b : a; return { c: null, wipe: false, name: 'dark ' + COLOR_NAME[o], hex: blend(o, 'K', 0.45) }; }
 	const i = wheelAt(a), j = wheelAt(b), d = Math.min((i - j + 6) % 6, (j - i + 6) % 6);
 	// Two PRIMARIES two steps apart make the secondary between them (R+Y = O). Two secondaries never make a primary (the
-	// game's maker, 2026-11-29: "there's no way to mix red, yellow or blue; the Pet must have both of its colors matching").
+	// game's maker, 2026-11-29: "there's no way to mix red, yellow or blue; the Pet must have both of its colors matching";
+	// and "they can go in the spot of either of their colors").
 	if (d === 2 && (rev < 2 || (PRIMARY.has(a) && PRIMARY.has(b)))) { const mid = (i + 1) % 6 === (j + 5) % 6 ? (i + 1) % 6 : (i + 5) % 6; return { c: WHEEL[mid], wipe: false, name: COLOR_NAME[WHEEL[mid]], hex: COLOR_HEX[WHEEL[mid]] }; }
-	return { c: null, wipe: false, name: COLOR_NAME[a] + '-' + COLOR_NAME[b], hex: blend(a, b) };   // (next to each other, or 2 secondaries: an in-between shade)
+	if (d === 2) { const [x, y] = i < j ? [a, b] : [b, a]; return { c: null, either: [x, y], wipe: false, name: COLOR_NAME[x] + ' or ' + COLOR_NAME[y], hex: blend(a, b) }; }   // (2 secondaries: either spot)
+	return { c: null, wipe: false, name: COLOR_NAME[a] + '-' + COLOR_NAME[b], hex: blend(a, b) };   // (next to each other: an in-between shade)
 }
 
 // ---------------------------------------------------------------- a match
@@ -263,13 +275,23 @@ function wipe(S, uid, why) {
 	ev(S, { t: 'wipe', uid, why });
 	if (PW(S)) { delete S.pw.hidden[uid]; if (shield && kept.length) S.q.push({ key: 'lightningShield', name: 'Lightning Shield', uid, who: pet.owner, cards: kept.reverse() }); }
 }
-/** A Pet's colors changed: is it wiped out, and if it is on the Canvas, where does it go now. */
-function settle(S, uid) {
+/** Is this Pet the color c now? An "either" Pet (2 secondaries) is both of its colors, until it is on the Canvas: then it
+ *  is its spot's. */
+export function isColor(S, uid, c) {
+	const m = trueColor(S, uid);
+	if (m.cs.length < 2) return m.c === c;
+	const w = whereIs(S, uid);
+	return w.zone === 'canvas' ? w.spot === c : m.cs.includes(c);
+}
+/** A Pet's colors changed: is it wiped out, and if it is on the Canvas, where does it go now. `prefer`: the color just
+ *  laid on it (an "either" Pet that must shift goes to that one's spot when it can). */
+function settle(S, uid, prefer) {
 	const m = trueColor(S, uid), w = whereIs(S, uid);
 	if (m.wipe) { if (!shielded(S, uid)) { wipe(S, uid, 'opposites'); return; } ev(S, { t: 'saved', uid }); }
 	if (w.zone !== 'canvas') return;
-	if (m.c === w.spot) return;
-	if (m.c && !blockedFor(S, m.c, uid)) { takeOut(S, uid); S.canvas[m.c].push(uid); ev(S, { t: 'shift', uid, from: w.spot, to: m.c }); }
+	if (m.cs.includes(w.spot)) return;
+	const open = m.cs.filter((c) => !blockedFor(S, c, uid)), to = open.includes(prefer) ? prefer : open[0];
+	if (to) { takeOut(S, uid); S.canvas[to].push(uid); ev(S, { t: 'shift', uid, from: w.spot, to }); }
 	else toPalette(S, uid);
 }
 
@@ -295,7 +317,7 @@ export function powerOn(S, uid, key) {
 	if (!PW(S) || !S.pets[uid]) return false;
 	const p = powerOf(S, uid, key);
 	if (!p || S.pw.muted[S.pets[uid].owner] || !inPlay(S, uid)) return false;
-	return !p.banner || trueColor(S, uid).c === p.banner;
+	return !p.banner || isColor(S, uid, p.banner);
 }
 const withPower = (S, key) => Object.keys(S.pets).filter((u) => powerOf(S, u, key) && powerOn(S, u, key));
 const WARM = ['R', 'O', 'Y'];
@@ -350,8 +372,8 @@ function sweep(S, prime = false) {
 	const tops = WHEEL.map((c) => topOf(S.canvas[c])).filter(Boolean);
 	for (const u of Object.keys(S.pets)) {
 		const pw = petData(S, u).powers; if (!pw) continue;
-		const ip = inPlay(S, u), c = ip ? trueColor(S, u).c : null, owner = S.pets[u].owner;
-		let now = 0; pw.forEach((p, k) => { if (ip && (!p.banner || p.banner === c)) now |= 1 << k; });
+		const ip = inPlay(S, u), owner = S.pets[u].owner;
+		let now = 0; pw.forEach((p, k) => { if (ip && (!p.banner || isColor(S, u, p.banner))) now |= 1 << k; });
 		const was = S.pw.prev[u] || 0; S.pw.prev[u] = now;
 		if (prime || S.pw.muted[owner] || P_(S, owner).out) continue;
 		pw.forEach((p, k) => { if (p.type === 'quick' && (now & (1 << k)) && !(was & (1 << k))) S.q.push({ key: p.key, name: p.name, uid: u, who: owner }); });
@@ -401,7 +423,7 @@ function paintWith(S, seat, v, from) {   // (a power's painting: a card from the
 	src.splice(src.indexOf(v.card), 1);
 	S.pets[v.uid].slots[v.slot].push(v.card);
 	ev(S, { t: 'paint', seat, uid: v.uid, slot: v.slot, c: S.cards[v.card].c, power: true });
-	settle(S, v.uid);
+	settle(S, v.uid, S.cards[v.card].c);
 }
 function paintOpts(S, seat, pets, from = 'hand', colors = COLORS) {
 	const P = P_(S, seat), seen = new Set(), out = [];
@@ -438,7 +460,7 @@ function pickRival(S, e, prompt, then) {
 	return ask(prompt, rs.map((s) => ({ label: P_(S, s).name, v: s })));
 }
 function bestSlot(S, uid, c) {   // (Bubble Charge: each card goes where it does least harm)
-	const val = (k) => { const cs = colorsOf(S, uid); cs[k] = c; const m = mix(cs[0], cs[1], S.opts, S.rev); return m.wipe ? -1 : m.c ? 1 : 0; };
+	const val = (k) => { const cs = colorsOf(S, uid); cs[k] = c; const m = mix(cs[0], cs[1], S.opts, S.rev); return m.wipe ? -1 : m.cs.length ? 1 : 0; };
 	return val(1) > val(0) ? 1 : 0;
 }
 function stackOf(S, uid) { const P = P_(S, S.pets[uid].owner); return [...P.palette, ...WHEEL.map((c) => S.canvas[c])].find((st) => st.includes(uid)) || null; }
@@ -605,7 +627,7 @@ const handCard = (P, cid) => P.hand.includes(cid);
 /**
  * Why this action can't be taken by `seat` now (a string), or null.
  *   { t: 'paint', pet, slot (0|1), card }        a card from your Hand onto 1 of your Pets in play
- *   { t: 'move', pet }                            1 of your Palette Pets to its color's Canvas spot
+ *   { t: 'move', pet, to? }                       1 of your Palette Pets to its color's Canvas spot (to: which, for an "either" Pet)
  *   { t: 'throw', from, slot, to, toSlot }        the top card of one of your Pet's symbols onto another Pet
  *   { t: 'extra', pet, spot }                     an Extra Pet onto an open Palette spot (free)
  *   { t: 'heal', pet, card }                      (White Card Healing) a white card heals 1 of your wiped-out Pets (free)
@@ -650,8 +672,11 @@ export function why(S, seat, a) {
 		const w = whereIs(S, a.pet);
 		if (w.zone !== 'palette' || !w.top) return 'only a Pet on your Palette can move to the Canvas';
 		const m = trueColor(S, a.pet);
-		if (!m.c) return `its true color (${m.name}) is not on the Canvas`;
-		if (blockedFor(S, m.c, a.pet)) return `the ${COLOR_NAME[m.c]} spot has ${nameOf(S, S.pw.blocked[m.c])}'s little footprints: no other Pet can move there`;
+		if (!m.cs.length) return `its true color (${m.name}) is not on the Canvas`;
+		if (a.to !== undefined && !m.cs.includes(a.to)) return `it can't go to that spot (it is ${m.name})`;
+		if (a.to === undefined && m.cs.length > 1) return `choose its spot: ${m.name}`;
+		const c = a.to !== undefined ? a.to : m.cs[0];
+		if (blockedFor(S, c, a.pet)) return `the ${COLOR_NAME[c]} spot has ${nameOf(S, S.pw.blocked[c])}'s little footprints: no other Pet can move there`;
 		return null;
 	}
 	if (a.t === 'retreat') {
@@ -712,10 +737,10 @@ export function act(S, seat, a) {
 		P.hand.splice(P.hand.indexOf(a.card), 1);
 		S.pets[a.pet].slots[a.slot].push(a.card);
 		ev(S, { t: 'paint', seat, uid: a.pet, slot: a.slot, c: S.cards[a.card].c });
-		settle(S, a.pet);
+		settle(S, a.pet, S.cards[a.card].c);
 	} else if (a.t === 'move') {
 		const free = freeMove(S, a.pet);   // (Shadow Sneak / Fly Around: without using the turn's Move)
-		const c = trueColor(S, a.pet).c, under = topOf(S.canvas[c]);
+		const c = a.to !== undefined ? a.to : trueColor(S, a.pet).cs[0], under = topOf(S.canvas[c]);
 		takeOut(S, a.pet); S.canvas[c].push(a.pet);
 		if (free) (S.used.free = S.used.free || []).push(a.pet);
 		else { S.used.moves = (S.used.moves || 0) + 1; if (S.used.moves >= moveLimit(S)) S.used.move = true; if (S.teams) S.tmove = S.used.moves; }
@@ -745,7 +770,7 @@ function land(S, cid, to, toSlot) {
 	if (powerOn(S, to, 'electricForceField')) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'zap', uid: to, c: S.cards[cid].c }); return; }
 	S.pets[to].slots[toSlot].push(cid);
 	ev(S, { t: 'splat', uid: to, slot: toSlot, c: S.cards[cid].c });
-	settle(S, to);
+	settle(S, to, S.cards[cid].c);
 }
 function answer(S, seat, a) {
 	const pd = S.pending, P = P_(S, seat);
@@ -783,7 +808,7 @@ export function legal(S, seat) {
 	const playing = Object.keys(S.pets).filter((u) => inPlay(S, u));
 	const seen = new Set();
 	for (const cid of P.hand) { const c = S.cards[cid].c; if (seen.has(c)) continue; seen.add(c); for (const u of mine) for (const slot of [0, 1]) add({ t: 'paint', pet: u, slot, card: cid }); }
-	for (const u of mine) add({ t: 'move', pet: u });
+	for (const u of mine) { const cs = trueColor(S, u).cs; if (cs.length > 1) for (const to of cs) add({ t: 'move', pet: u, to }); else add({ t: 'move', pet: u }); }
 	if (PW(S)) for (const u of mine) add({ t: 'retreat', pet: u });
 	for (const u of mine) for (const slot of [0, 1]) for (const to of playing) for (const toSlot of [0, 1]) add({ t: 'throw', from: u, slot, to, toSlot });
 	for (const s of sideOf(S, seat)) for (const u of P_(S, s).extra) for (let i = 0; i < PALETTE; i++) add({ t: 'extra', pet: u, spot: i });
@@ -798,7 +823,7 @@ export function legal(S, seat) {
  * hands are counts except your own; decks are counts. A page draws ONLY from this.
  */
 export function view(S, seat = null) {
-	const petView = (u) => { const p = S.pets[u], d = petData(S, u), m = trueColor(S, u); return { uid: u, id: p.id, name: d.name, by: petById(p.id).by, owner: p.owner, printed: d.c.slice(), colors: colorsOf(S, u), stacks: p.slots.map((st) => st.length), color: m.c, wipeRisk: m.wipe, hue: m.hex, shade: m.name,
+	const petView = (u) => { const p = S.pets[u], d = petData(S, u), m = trueColor(S, u); return { uid: u, id: p.id, name: d.name, by: petById(p.id).by, owner: p.owner, printed: d.c.slice(), colors: colorsOf(S, u), stacks: p.slots.map((st) => st.length), color: m.c, spots: m.cs.slice(), wipeRisk: m.wipe, hue: m.hex, shade: m.name,
 		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
 	return {
 		game: 'rpets', rev: S.rev, seed: S.seed, opts: { ...S.opts }, turn: S.turn, cur: curPlayer(S).seat, used: { ...S.used, ...(S.used.free ? { free: S.used.free.slice() } : {}) }, phase: S.phase, over: S.over ? JSON.parse(JSON.stringify(S.over)) : null, n: S.n, me: seat,

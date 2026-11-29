@@ -18,7 +18,7 @@ export function score(S, seat) {
 		let v = canvas * 100;
 		for (const u of team.flatMap((x) => alivePets(S, x))) {
 			const w = whereIs(S, u), m = trueColor(S, u);
-			if (w.zone === 'palette' && w.top) v += 12 + (m.c ? 30 : 0) - (m.wipe ? 25 : 0);
+			if (w.zone === 'palette' && w.top) v += 12 + (m.cs.length ? 30 : 0) - (m.wipe ? 25 : 0);
 			else if (w.zone === 'extra') v += 6;
 			else if (w.zone === 'canvas' && !w.top) v += 8;
 			// (ammunition: a card on a symbol is something to throw next turn, a step this one-step look-ahead would not see)

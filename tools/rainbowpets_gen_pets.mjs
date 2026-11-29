@@ -35,7 +35,7 @@ export const ASSUMED = {
 	'Love Bomb': ['quick', 'G'], 'Teleportation': ['quick', 'B'], 'Sushi Bomb': ['quick', 'R'], 'Bamboo Sword': ['quick', 'O'],
 	'Cloud Walk': ['quick', 'G'], 'Little footprints': ['ifthen', 'B'],
 	'Ice Power': ['quick', 'B'], 'Egg Shell': ['ifthen', 'P'],
-	'Earth Protector': ['ifthen', 'Y'], 'Dino Might': ['quick', 'G'],
+	'Earth Protector': ['ifthen', 'G'], 'Dino Might': ['quick', 'P'],   // (Mega Dino is orange + green: either spot since rules rev 2)
 	'Training Food Wizards': ['quick', 'G'], 'Ultimate Potion': ['quick', 'B'],
 	'Hide': ['quick', 'G'], 'Secret Dance': ['ifthen', null],
 	'Colorful Light': ['quick', 'R'], 'Sundown': ['quick', 'Y'], 'Shadow Sneak': ['constant', null], 'Dark Star Pattern': ['constant', 'P'],

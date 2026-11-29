@@ -99,13 +99,19 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 }
 {
 	const S = match(['Mega Dino', 'Furball', 'Mia'], ['Furball', 'Poppy', 'Cosmo']);
-	// (orange + green is no Canvas color: yellow is made only by 2 yellows, the game's maker 2026-11-29)
-	A(R.trueColor(S, 'a0').c === null, 'Mega Dino as printed (orange + green) is no Canvas color');
-	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y'); turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 1, 'Y');
-	turnOf(S, 'a', []); act(S, 'a', { t: 'move', pet: 'a0' });
-	A(S.canvas.Y.includes('a0') && pw(S, 'a0', 'earthProtector').on, 'Mega Dino painted yellow + yellow moves to the Canvas: Earth Protector on');
-	place(S, 'b0', 'G'); turnOf(S, 'b', ['G']); paint(S, 'b', 'b0', 1, 'G');
+	// (orange + green is not yellow; it may go to the orange or the green spot: the game's maker, 2026-11-29)
+	A(R.trueColor(S, 'a0').c === null && J(R.trueColor(S, 'a0').cs) === J(['O', 'G']), 'Mega Dino as printed (orange + green): either the orange or the green spot');
+	turnOf(S, 'a', []); act(S, 'a', { t: 'move', pet: 'a0', to: 'G' });
+	A(S.canvas.G.includes('a0') && pw(S, 'a0', 'earthProtector').on, 'Mega Dino moves to the green spot: Earth Protector (green) on');
+	turnOf(S, 'b', ['G']); paint(S, 'b', 'b0', 1, 'G'); place(S, 'b0', 'R');   // (a Rival on the Canvas, off the green spot, with green to throw)
 	A(/Earth Protector/.test(act(S, 'b', { t: 'throw', from: 'b0', slot: 1, to: 'a1', toSlot: 0 }) || '') && act(S, 'b', { t: 'throw', from: 'b0', slot: 1, to: 'a0', toSlot: 0 }) === null, 'its owner\'s other Pets can\'t be splatted by Rivals (Mega Dino itself can)');
+}
+{   // an "either" Pet's Quick power goes off when it BECOMES one of the banner's colors (Dino Might: purple), never at the start
+	const S = match(['Mega Dino', 'Furball', 'Mia'], ['Furball', 'Poppy', 'Cosmo']);
+	A(fired(S, 'Dino Might') === 0 && !pw(S, 'a0', 'dinoMight').on, 'Mega Dino (orange or green) at the start: Dino Might (purple) is off');
+	const kG = R.PETS.find((p) => p.name === 'Mega Dino').c.indexOf('G');
+	turnOf(S, 'a', ['P']); paint(S, 'a', 'a0', kG, 'P');
+	A(J(R.trueColor(S, 'a0').cs) === J(['O', 'P']) && fired(S, 'Dino Might') === 1, 'painted orange + purple (orange or purple): Dino Might goes off', S.log.slice(-4));
 }
 {
 	const S = match(['Narwhey', 'Furball', 'Mia'], ['Furball', 'Poppy', 'Cosmo']);

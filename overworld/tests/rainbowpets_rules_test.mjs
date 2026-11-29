@@ -43,6 +43,25 @@ const act = (S, s, a) => R.act(S, s, a);
 		A(old.rev === 1 && R.trueColor(old, uid).c === 'R' && stamped.rev === 2 && R.trueColor(stamped, uid).c === null, 'a recorded match with no rules rev replays on rev 1 (Palee red, as it was played); one stamped rev 2 replays on rev 2');
 		A(R.fromView(R.view(old, null)).rev === 1, 'a match keeps its rev through view / fromView (spectating, online)');
 	}
+	// (the game's maker, 2026-11-29: two secondaries "can go in the spot of either of their colors")
+	A(J(m('O', 'P').cs) === J(['O', 'P']) && J(m('P', 'O').cs) === J(['O', 'P']) && J(m('G', 'O').cs) === J(['O', 'G']) && J(m('P', 'G').cs) === J(['G', 'P']) && /orange or purple/.test(m('O', 'P').name), 'two secondaries: either spot (cs lists both, in wheel order)');
+	A(J(m('R', 'Y').cs) === J(['O']) && J(m('R', 'O').cs) === J([]) && J(m('Y', 'Y').cs) === J(['Y']) && J(m('R', 'G').cs) === J([]) && J(R.mix('O', 'P', {}, 1).cs) === J(['R']), 'every other mix: its one spot, or none; rev 1: the old single color');
+	{
+		const S = match(['Palee', 'Mia', 'Poppy'], ['Beeza', 'Sunset', 'Cosmo']);
+		const kO = R.PETS.find((p) => p.name === 'Palee').c.indexOf('O'), kP = 1 - kO;
+		turnOf(S, 'a', ['G']);
+		const moves = R.legal(S, 'a').filter((a) => a.t === 'move' && a.pet === 'a0');
+		A(J(moves) === J([{ t: 'move', pet: 'a0', to: 'O' }, { t: 'move', pet: 'a0', to: 'P' }]), 'Palee (orange + purple) has 2 moves: to the orange spot and to the purple spot', moves);
+		A(/choose its spot/.test(act(S, 'a', { t: 'move', pet: 'a0' }) || '') && /can't go/.test(act(S, 'a', { t: 'move', pet: 'a0', to: 'R' }) || ''), 'a move must say which of the 2 (and not some other spot)');
+		A(R.isColor(S, 'a0', 'O') && R.isColor(S, 'a0', 'P') && !R.isColor(S, 'a0', 'R'), 'off the Canvas it counts as both of its colors');
+		A(act(S, 'a', { t: 'move', pet: 'a0', to: 'P' }) === null && S.canvas.P.includes('a0') && R.isColor(S, 'a0', 'P') && !R.isColor(S, 'a0', 'O'), 'moved to purple: it sits on the purple spot and counts as purple');
+		act(S, 'a', { t: 'paint', pet: 'a0', slot: kO, card: card(S, 'a', 'G') });
+		A(S.canvas.P.includes('a0'), 'painted green + purple (still "either", purple one of them): it stays on the purple spot');
+		turnOf(S, 'a', ['O']); act(S, 'a', { t: 'paint', pet: 'a0', slot: kP, card: card(S, 'a', 'O') });
+		A(S.canvas.O.includes('a0') && !S.canvas.P.includes('a0'), 'painted green + orange (purple gone): it shifts to the spot of the color just laid, orange');
+		const V = R.view(S, 'a');
+		A(J(V.pets.a0.spots) === J(['O', 'G']) && V.pets.a0.color === null, 'the view lists its 2 spots');
+	}
 	A(['RG', 'OB', 'YP', 'WK'].every((x) => m(x[0], x[1]).wipe && m(x[1], x[0]).wipe), 'Opposite Colors (R-G, O-B, Y-P, white-black) mix to a wipe-out');
 	A(m('R', 'O').c === null && !m('R', 'O').wipe && /red-orange/.test(m('R', 'O').name) && m('R', 'W').c === null && m('W', 'W').c === null && m('K', 'K').c === null, 'next to each other, or with white or black: no Canvas color');
 	A(m('R', 'W', { whiteClear: true }).c === 'R' && m('W', 'K', { whiteClear: true }).wipe, 'White = No Color: red + white = red; black + white still wipes');

@@ -173,7 +173,7 @@ function howTo(back = menu) {
 		<h3>Goal</h3><p>Put 3 of your Pets on the Canvas at the same time, or wipe out all your Rivals' Pets.</p>
 		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a color.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
-		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. The same color twice is that color.</li><li><b>Red, yellow and blue can't be mixed:</b> a Pet is red, yellow or blue only when both its colors are (orange + green is not yellow).</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Opposite Colors</b> (red-green, orange-blue, yellow-purple, white-black) on one Pet wipe it out.</li></ul>
+		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. The same color twice is that color.</li><li><b>Red, yellow and blue can't be mixed:</b> a Pet is red, yellow or blue only when both its colors are (orange + green is not yellow).</li><li><b>Two of orange, green and purple</b> make no single color: the Pet can go to <b>either</b> spot, your pick (orange + green goes to orange or green).</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Opposite Colors</b> (red-green, orange-blue, yellow-purple, white-black) on one Pet wipe it out.</li></ul>
 		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a throw at any Pet, on anyone's turn.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the color on its banner (no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that color; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its owner. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed symbol shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each player's name is in their color.</li><li>The Color guide (beside the table) shows every mix.</li></ul>
@@ -338,13 +338,15 @@ function petCard(pv, cls, onClick, more = {}) {
 		b.appendChild(row);
 	} else b.appendChild(h('div', 'rp-tc', esc(pv.shade || '')));
 	if (more.owner) { const o = h('span', 'rp-owner', esc(more.owner.name)); o.style.setProperty('--seat', more.owner.hue); b.appendChild(o); }
-	if (more.go) { const g = h('span', 'rp-go', '➜'); g.style.background = CH[more.go]; g.title = 'It can move to the ' + CN[more.go] + ' spot'; b.appendChild(g); }
+	if (more.go && more.go.length) { const g = h('span', 'rp-go', '➜'); g.style.background = more.go.length > 1 ? `linear-gradient(90deg, ${CH[more.go[0]]} 50%, ${CH[more.go[1]]} 50%)` : CH[more.go[0]]; g.title = 'It can move to the ' + more.go.map((c) => CN[c]).join(' or ') + ' spot'; b.appendChild(g); }
 	b.appendChild(h('div', 'rp-name', esc(pv.name)));
 	b.appendChild(h('div', 'rp-by', 'by ' + esc(pv.by)));
 	b.title = `${pv.name} by ${pv.by}: ${pv.shade}`;
 	if (onClick) b.addEventListener('click', (e) => { sound.play('button'); onClick(e); });
 	return b;
 }
+/** The Canvas spots a Pet (its view) may go to: 1, none, or the 2 of an "either" Pet (2 secondaries). */
+const spotsOf = (pv) => pv.spots || (pv.color ? [pv.color] : []);
 function refresh(instant) {
 	const V = V_();
 	if (!V) return;
@@ -381,9 +383,10 @@ function render(V) {
 		if (topUid) { spot.classList.add('has-pet'); spot.appendChild(petNode(V, topUid, legal, 'sm')); }
 		else spot.appendChild(h('span', 'rp-cspot-empty', CN[c]));
 		// (a Pet picked that can move here: the spot glows, and is itself a button)
-		const mv = sel && sel.k === 'pet' && V.pets[sel.uid] && V.pets[sel.uid].color === c && legal.find((a) => a.t === 'move' && a.pet === sel.uid);
+		const goes = sel && sel.k === 'pet' && V.pets[sel.uid] && spotsOf(V.pets[sel.uid]).includes(c);   // (an "either" Pet: both of its spots)
+		const mv = goes && legal.find((a) => a.t === 'move' && a.pet === sel.uid && (a.to === undefined || a.to === c));
 		if (mv) { spot.classList.add('is-dest'); spot.appendChild(btn('➜ Move here', 'green small rp-cspot-go b-move-here', () => doAct(mv))); }
-		if (sel && sel.k === 'pet' && V.pets[sel.uid] && V.pets[sel.uid].color === c && !mv) spot.classList.add('is-home');
+		if (goes && !mv) spot.classList.add('is-home');
 		if (stack.length > 1) spot.appendChild(h('span', 'rp-under', '+' + (stack.length - 1) + ' under'));
 		spot.appendChild(h('span', 'rp-cspot-lbl', CN[c]));
 		cv.appendChild(spot);
@@ -418,7 +421,7 @@ function render(V) {
 	if (M.kind === 'local' || M.kind === 'online') {
 		const myTurn = V.cur === V.me && !V.pending && !V.over;
 		for (const k of R.ACTIONS) bar.appendChild(h('span', 'rp-act' + (V.used[k] ? ' used' : '') + (myTurn ? '' : ' idle'), { paint: '🖌 Paint', move: '➜ Move', throw: '💦 Throw' }[k] + (V.used[k] ? ' <b>✓</b>' : '')));
-		if (sel && sel.k === 'pet' && can((a) => a.t === 'move' && a.pet === sel.uid)) bar.appendChild(btn('Move to the Canvas' + (freeMoveV(V, sel.uid) ? ' (free)' : ''), 'green b-move', () => doAct({ t: 'move', pet: sel.uid })));
+		if (sel && sel.k === 'pet') for (const mv of legal.filter((a) => a.t === 'move' && a.pet === sel.uid)) bar.appendChild(btn((mv.to ? 'Move to ' + CN[mv.to] : 'Move to the Canvas') + (freeMoveV(V, sel.uid) ? ' (free)' : ''), 'green b-move', () => doAct(mv)));   // (an "either" Pet: a button for each spot)
 		if (sel && sel.k === 'pet' && can((a) => a.t === 'retreat' && a.pet === sel.uid)) bar.appendChild(btn('Fly back to the Palette', 'blue b-retreat', () => doAct({ t: 'retreat', pet: sel.uid })));
 		if (sel) bar.appendChild(btn('Cancel <span class="bal-key">X</span>', 'grey small b-cancel', () => { sel = null; render(V); }));
 		const pb = btn('Pass <span class="bal-key">C</span>', 'red b-pass', () => doAct({ t: 'pass' }));
@@ -511,10 +514,10 @@ function petNode(V, uid, legal, size) {
 	// (the color in hand, or about to be thrown: each ringed symbol shows what the Pet would become, a wipe-out in red)
 	const me = V.players.find((p) => p.seat === V.me), held = sel && sel.k === 'card' ? ((me && me.hand || []).find((c) => c.id === sel.card) || {}).c : sel && sel.k === 'throw' && V.pets[sel.from] ? V.pets[sel.from].colors[sel.slot] : null;
 	const preview = held && held !== 'N' ? [0, 1].map((k) => { if (!paintTo(k) && !throwTo(k)) return null; const cs = pv.colors.slice(); cs[k] = held; return R.mix(cs[0], cs[1], V.opts, V.rev); }) : null;
-	const canGo = !sel && mine && pv.color && legal.some((a) => a.t === 'move' && a.pet === uid);
+	const canGo = !sel && mine && spotsOf(pv).length && legal.some((a) => a.t === 'move' && a.pet === uid);
 	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
 	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;
-	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? pv.color : null });
+	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null });
 	let target = false;
 	card.querySelectorAll('.rp-sym').forEach((s) => {
 		const k = +s.dataset.slot;
@@ -541,9 +544,12 @@ function petNode(V, uid, legal, size) {
 const dot = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}"></span>`;
 /** The colors at a glance: the six mixes that make a Canvas color, and the opposites that wipe a Pet out. */
 function colorGuide(V) {
-	const mixes = [['R', 'Y', 'O'], ['Y', 'B', 'G'], ['B', 'R', 'P'], ['O', 'G', 'Y'], ['G', 'P', 'B'], ['P', 'O', 'R']];
-	return `<h4>Color guide</h4><div class="rp-guide">${mixes.map(([a, b, c]) => `<span class="rp-mix">${dot(a)}+${dot(b)}=${dot(c)}</span>`).join('')}</div>`
-		+ `<div class="rp-guide-note">${dot('R')}+${dot('R')}=${dot('R')} the same color is itself · next-door colors${V.opts && V.opts.whiteClear ? ' or black' : ', white or black'} make no Canvas color</div>`
+	// (the match's own rules rev: from 2, two secondaries go to either spot, and red / yellow / blue come only from 2 of the same)
+	const mixes = [['R', 'Y'], ['Y', 'B'], ['B', 'R'], ['O', 'G'], ['G', 'P'], ['P', 'O']].map(([a, b]) => [a, b, R.mix(a, b, V.opts, V.rev).cs]);
+	const res = (cs) => cs.length > 1 ? `<span class="rp-dot" style="background:linear-gradient(90deg, ${CH[cs[0]]} 50%, ${CH[cs[1]]} 50%)" title="${CN[cs[0]]} or ${CN[cs[1]]}"></span>` : dot(cs[0]);
+	const either = mixes.some((x) => x[2].length > 1);
+	return `<h4>Color guide</h4><div class="rp-guide">${mixes.map(([a, b, cs]) => `<span class="rp-mix">${dot(a)}+${dot(b)}=${res(cs)}</span>`).join('')}</div>`
+		+ `<div class="rp-guide-note">${dot('R')}+${dot('R')}=${dot('R')} the same color is itself${either ? ' · red, yellow and blue only from 2 of the same · two of orange, green, purple: either spot, your pick' : ''} · next-door colors${V.opts && V.opts.whiteClear ? ' or black' : ', white or black'} make no Canvas color</div>`
 		+ `<div class="rp-guide-opp">💥 Opposites wipe a Pet out: <span>${dot('R')}${dot('G')}</span> <span>${dot('O')}${dot('B')}</span> <span>${dot('Y')}${dot('P')}</span> <span>${dot('W')}${dot('K')}</span></div>`;
 }
 function infoHtml(V) {
@@ -552,7 +558,7 @@ function infoHtml(V) {
 	const p = V.pets[u], d0 = R.petById(p.id), d = p.f && d0.alt ? d0.alt : d0;
 	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>
 		<div>Printed: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
-		<div class="muted">${p.color ? 'It can go to the ' + CN[p.color] + ' spot.' : 'No Canvas spot is that color.'}</div>${powersHtml(V, p, d0)}${d.blurb ? '<div class="muted">' + esc(d.blurb) + '</div>' : ''}`;
+		<div class="muted">${spotsOf(p).length > 1 ? 'Two secondaries: it can go to the ' + spotsOf(p).map((c) => CN[c]).join(' or ') + ' spot.' : spotsOf(p).length ? 'It can go to the ' + CN[spotsOf(p)[0]] + ' spot.' : 'No Canvas spot is that color.'}</div>${powersHtml(V, p, d0)}${d.blurb ? '<div class="muted">' + esc(d.blurb) + '</div>' : ''}`;
 }
 const TYPE_NAME = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
 /** A Pet's powers in the side panel: banner color, type, on or off (the banners and types are assumed: the sheet has none). */
