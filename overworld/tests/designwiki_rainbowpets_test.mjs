@@ -39,7 +39,9 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(PORT, r));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
 /** The page's smooth scroll has stopped: -> the element's top. */
-const settledTop = async (page, id) => { let last = null; for (let i = 0; i < 40; i++) { const t = await page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); if (t === last) return t; last = t; await new Promise(r => setTimeout(r, 150)); } return last; };
+// (first wait for it to start moving, up to 2 s: two equal reads before a smooth scroll begins once passed as "settled" at
+// the old place, a flake seen 1 run in 3)
+const settledTop = async (page, id) => { const top = () => page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); const t0 = await top(); for (let i = 0; i < 14 && (await top()) === t0; i++) await new Promise(r => setTimeout(r, 150)); let last = null; for (let i = 0; i < 40; i++) { const t = await page.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id); if (t === last) return t; last = t; await new Promise(r => setTimeout(r, 150)); } return last; };
 const open = async (url, vp) => {
 	const page = await browser.newPage();
 	await page.setViewport(vp);
@@ -59,7 +61,7 @@ try {
 			nav: !!document.querySelector('nav a[href="#/rainbow-pets"]'),
 			pets: [...document.querySelectorAll('[data-pet]')].map(r => ({ id: r.dataset.pet, cells: [...r.children].map(td => td.textContent.trim()) })),
 			powers: [...document.querySelectorAll('[data-power]')].map(r => ({ key: r.dataset.power, cells: [...r.children].map(td => td.textContent.trim()), assumed: [...r.querySelectorAll('[data-assumed]')].map(e => e.dataset.assumed).sort() })),
-			mixes: Object.fromEntries([...document.querySelectorAll('[data-mix]')].map(td => { const s = td.firstElementChild; return [td.dataset.mix, (s.classList.contains('wipe') ? 'wipe' : s.classList.contains('canvas') ? 'canvas:' : 'none:') + s.textContent]; })),
+			mixes: Object.fromEntries([...document.querySelectorAll('[data-mix]')].map(td => { const s = td.firstElementChild; return [td.dataset.mix, (s.classList.contains('wipe') ? 'wipe' : s.classList.contains('canvas') ? 'canvas:' : s.classList.contains('either') ? 'either:' : 'none:') + s.textContent]; })),
 			opts: [...document.querySelectorAll('[data-opt]')].map(r => r.dataset.opt + '|' + r.children[1].textContent),
 			path: [...document.querySelectorAll('.rp-wiki-path tbody tr')].map(r => [...r.children].map(td => td.textContent.trim())),
 			text: document.querySelector('#content').innerText,
@@ -71,11 +73,12 @@ try {
 		const powOk = W.powers.length === powersAll.length && powersAll.every((x, i) => { const c = W.powers[i].cells; return W.powers[i].key === x.key && c[0].startsWith(x.pet) && c[1].startsWith(x.name) && c[2] === TYPE[x.type] && c[3] === (x.banner ? R.COLOR_NAME[x.banner] : 'none (always on)') && c[4] === x.text && (!!x.transform === /transform/.test(c[1])) && J(W.powers[i].assumed) === J((x.assumed || []).slice().sort()); });
 		A(powOk, `${name}: all ${powersAll.length} powers (transformed forms too), each with its type, banner and text; an assumed one is marked`, J(W.powers.slice(0, 2)));
 		const bad = [];
-		for (const a of R.COLORS) for (const b of R.COLORS) { const m = R.mix(a, b), want = m.wipe ? 'wipe💥' : m.c ? 'canvas:' + R.COLOR_NAME[m.c] : 'none:' + m.name; if (W.mixes[a + b] !== want) bad.push(a + b + ' ' + W.mixes[a + b] + ' != ' + want); }
-		A(Object.keys(W.mixes).length === 64 && !bad.length, `${name}: the 64 mixes of the 8 colors are the engine's (Canvas color, no spot, wipe-out)`, bad.slice(0, 3).join(' | '));
+		for (const a of R.COLORS) for (const b of R.COLORS) { const m = R.mix(a, b), want = m.wipe ? 'wipe💥' : m.c ? 'canvas:' + R.COLOR_NAME[m.c] : m.cs.length > 1 ? 'either:' + m.cs.map((c) => R.COLOR_NAME[c]).join(' or ') : 'none:' + m.name; if (W.mixes[a + b] !== want) bad.push(a + b + ' ' + W.mixes[a + b] + ' != ' + want); }
+		A(Object.keys(W.mixes).length === 64 && !bad.length, `${name}: the 64 mixes of the 8 colors are the engine's (Canvas color, either spot, no spot, wipe-out)`, bad.slice(0, 3).join(' | '));
 		A(J(W.opts) === J(R.OPTION_KEYS.map(k => k + '|' + R.OPTIONS[k].say)), `${name}: every optional rule, in the game's words`, J(W.opts));
 		A(W.path.length === S.PATH.length && S.PATH.every((s, i) => W.path[i][1] === s.name && W.path[i][5] === String(s.stars)), `${name}: the ${S.PATH.length} Painter's Path stages and their stars`, J(W.path.slice(0, 1)));
 		A(W.text.includes('a deck of ' + deckTotal + ' Color Cards') && W.text.includes(S.PATH_REPEAT + '.') && W.text.includes('Now: ' + assumedLine + '.'), `${name}: the numbers in the prose come from the game, and it says how many banners and types are assumed`, assumedLine);
+		await page.waitForNetworkIdle({ idleTime: 400, timeout: 8000 }).catch(() => {});   // (a late load re-draws the page and undoes an early jump: 1 run in 5)
 		await page.evaluate(() => document.querySelector('a[href="#rp-powers"]').click());
 		const jt = [await page.evaluate(() => location.hash), await settledTop(page, 'rp-powers')]; A(jt[0] === '#/rainbow-pets' && jt[1] >= -5 && jt[1] < 260, `${name}: an in-page link jumps to its section (and keeps the route)`, J(jt));
 		A(W.overflow <= 1, `${name}: no sideways scroll (the wide tables scroll in their own box)`, String(W.overflow));

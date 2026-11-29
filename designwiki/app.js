@@ -3020,7 +3020,8 @@ async function rainbowPetsView() {
   const b = t => h('b', null, t);
   const dot = (c, big) => h('span', { class: 'rp-wiki-dot' + (big ? ' big' : ''), style: 'background:' + R.COLOR_HEX[c], title: R.COLOR_NAME[c] });
   const cname = c => R.COLOR_NAME[c];
-  const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : ''), style: m.wipe ? '' : 'background:' + m.hex, title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
+  const either = m => m.cs && m.cs.length > 1;   // (2 secondaries: either spot)
+  const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : either(m) ? ' either' : ''), style: m.wipe ? '' : 'background:' + (either(m) ? 'linear-gradient(90deg, ' + R.COLOR_HEX[m.cs[0]] + ' 50%, ' + R.COLOR_HEX[m.cs[1]] + ' 50%)' : m.hex), title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
   const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petSvg(p.n + (alt ? 500 : 0), R.mix(p.c[0], p.c[1]).hex, { size: 40 }) });
   const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
   // (a value the sheet does not give is the game's assumption: drawn in italics, with a note on hover)
@@ -3068,10 +3069,12 @@ async function rainbowPetsView() {
     section('colors', 'Colors', 'A Pet\'s TRUE COLOR is the mix of its 2 symbols. This is every mix, as the game works it out.',
       list(
         [b('The same color '), 'is itself: red + red = red.'],
-        [b('Two steps apart '), 'on the wheel make the color between: red + yellow = orange, orange + green = yellow.'],
+        [b('Two primaries '), 'make the color between them: red + yellow = orange, yellow + blue = green, red + blue = purple.'],
+        [b('Red, yellow and blue '), 'can\'t be mixed: a Pet is one of them only when both its colors are (the game\'s maker). Orange + purple is not red.'],
+        [b('Two secondaries '), '(orange, green, purple) make no single color: the Pet can go to the spot of either one (the game\'s maker). Orange + purple goes to orange or purple, its owner\'s pick. Off the Canvas it counts as both colors; on it, as its spot\'s.'],
         [b('Next to each other '), '(red + orange), or any color with white or black, make an in-between shade that is no Canvas color.'],
         [b('Opposites wipe a Pet out '), '(💥): ' + [['R', 'G'], ['O', 'B'], ['Y', 'P'], ['W', 'K']].map(([x, y]) => cname(x) + '-' + cname(y)).join(', ') + '. It leaves play and the cards on it go to their owners\' Scrap Piles. A Pet is checked when its colors change, so one printed with opposites plays until then.'],
-        [b('On the Canvas, '), 'a Pet whose color changes moves to its new color\'s spot, or back to its Palette if it has none.']),
+        [b('On the Canvas, '), 'a Pet whose color changes moves to its new color\'s spot, or back to its Palette if it has none (an "either" Pet stays while one of its colors is its spot\'s).']),
       h('div', { class: 'rp-wiki-scroll' }, mixTable({})),
       h('p', { class: 'muted' }, 'Colored cells are Canvas colors (the Pet can move there). With ', b('White = No Color'), ' on, any color + white is that color.')),
     section('options', 'Optional rules', 'From the rulebook. Pick them before a Quick Match, or in an online lobby.',
@@ -3102,7 +3105,7 @@ async function rainbowPetsView() {
         [b('Online: '), 'a win against friends pays stars too. Friends can watch any match live, bet stars on it, and every finished match is kept as a replay.'])),
     section('choices', 'Where the rulebook is silent', 'The choices this game makes (rules.js says them in its header).',
       list(
-        'Mixing: two colors two steps apart make the one between; next to each other, or with white or black, make no Canvas color.',
+        'Mixing: two primaries make the secondary between them; next to each other, or with white or black, make no Canvas color. (The game\'s maker, 2026-11-29: red, yellow and blue come only from 2 of the same, and two secondaries can go to either one\'s spot.) An "either" Pet on the Canvas that must shift goes to the spot of the color just laid on it when it can.',
         'A Pet is checked for a wipe-out when its colors change.',
         'A Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).',
         'The deck: 4 of each rainbow color, 2 white, 2 black and 2 Newspapers.',

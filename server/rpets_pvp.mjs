@@ -202,7 +202,7 @@ export async function handleRpvp(ctx) {
 			const cpuTeam = (k) => { const free = pool.filter((x) => !taken.has(x)); const out = []; for (let j = 0; j < 4 && free.length; j++) out.push(free.splice(Math.floor(ctx.rnd() * free.length), 1)[0]); out.forEach((x) => taken.add(x)); return out; };
 			const people = lb.players.map((p) => ({ name: p.name, pets: p.team.slice() })), computers = Array.from({ length: lb.cpus }, (_, k) => ({ name: CPU_NAMES[k], pets: cpuTeam(k), cpu: lb.level }));
 			if (lb.tag && seats !== 4) return fail('Tag-Team needs 4 players: add computer players, or wait for friends');
-			const setup = { seed: ctx.randomHex(8), opts: { ...lb.opts }, seats: lb.tag ? tagSeats(people, computers, lb.split) : [...people, ...computers], ...(lb.tag ? { tagTeam: true } : {}) };
+			const setup = { seed: ctx.randomHex(8), rev: R.RP_RULES_REV, opts: { ...lb.opts }, seats: lb.tag ? tagSeats(people, computers, lb.split) : [...people, ...computers], ...(lb.tag ? { tagTeam: true } : {}) };
 			if (!R.newMatch(setup)) return fail('that match cannot be set up');
 			lb.m = { setup, actions: [], at: now, startAt: now, over: null, left: {} };
 			for (const p of lb.players) lb.seen[p.name] = now;

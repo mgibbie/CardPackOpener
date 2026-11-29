@@ -154,6 +154,30 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- an "either" Pet (two secondaries: the game's maker, 2026-11-29): both of its spots offer "Move here"
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready();
+		await t.page.evaluate((setup) => {
+			localStorage.removeItem('magepunk_rpets_v1');
+			const palee = window.__rpets.R.PETS.find((p) => p.name === 'Palee').id;
+			const seats = setup.seats.map((s, i) => (i ? s : { ...s, pets: [palee, ...s.pets.filter((x) => x !== palee).slice(1)] }));
+			window.__rpets.startLocal({ ...setup, seats }, { mode: 'quick' });
+		}, SETUP);
+		await sleep(400);
+		A((await t.V()).cur === 'a', 'either: my turn, Palee (orange + purple) first on my Palette');
+		const guide = await t.page.evaluate(() => [...document.querySelectorAll('.rp-guide .rp-mix .rp-dot:last-child')].map((d) => d.title));
+		A(guide.join('|') === 'orange|green|purple|orange or green|green or purple|orange or purple', 'the color guide: two primaries make the one between; two secondaries "either"', guide);
+		A(await t.page.evaluate(() => /orange/.test(document.querySelector('.rp-pet[data-uid="a0"] .rp-go').title) && /purple/.test(document.querySelector('.rp-pet[data-uid="a0"] .rp-go').title)), 'Palee wears a ➜ for orange or purple');
+		await t.click('.rp-pet[data-uid="a0"]');
+		const d = await t.page.evaluate(() => ({ here: [...document.querySelectorAll('.b-move-here')].map((b) => b.closest('.rp-cspot').dataset.spot), btns: [...document.querySelectorAll('.b-move')].map((b) => b.textContent.trim()), info: document.querySelector('.rp-info').textContent }));
+		A(d.here.join() === 'O,P' && d.btns.length === 2 && /orange/.test(d.btns[0]) && /purple/.test(d.btns[1]) && /orange or purple spot/.test(d.info), 'Palee picked: the orange AND the purple spot say "Move here", two Move buttons, and its card says either', d);
+		await t.click('.rp-cspot[data-spot="P"] .b-move-here');
+		const v = await t.V();
+		A(v.used.move && v.canvas.P.join() === 'a0' && !v.canvas.O.length, 'I pick purple: Palee goes to the purple spot');
+		A(!t.errors.length, 'no page errors (either)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- the table's help: what a paint would make, where a Pet can go, whose Pet is on the Canvas, the color guide
 	{
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
@@ -289,6 +313,17 @@ try {
 		await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLocal({ seed: 'ttphone', tagTeam: true, seats: [{ name: 'You', pets: ['p10', 'p3', 'p5'] }, { name: 'Wren', pets: ['p2', 'p6', 'p11'], cpu: 'normal' }, { name: 'Pip', pets: ['p13', 'p14', 'p15'], cpu: 'easy' }, { name: 'Ivy', pets: ['p16', 'p17', 'p18'], cpu: 'easy' }] }, { mode: 'quick' }); });
 		await sleep(600);
 		A(!(await t.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && (await t.page.evaluate(() => document.querySelectorAll('.rp-board').length)) === 4, 'portrait Tag-Team: 4 boards, no sideways scroll');
+		// (regression, Dan 2026-11-29: the table, its own scroll box, was rebuilt on every move and jumped back to the top,
+		// so on an upright phone the Canvas went out of view each time anyone did anything)
+		const sc = await t.page.evaluate(async () => {
+			const T = () => document.querySelector('.rp-table');
+			T().scrollTop = document.querySelector('.rp-canvas-wrap').offsetTop - T().offsetTop;
+			const before = T().scrollTop, el = T();
+			window.__rpets.refresh ? window.__rpets.refresh() : document.querySelector('.rp-hand .rp-card').click();
+			await new Promise((r) => setTimeout(r, 300));
+			return { before, after: T().scrollTop, rebuilt: T() !== el };
+		});
+		A(sc.before > 100 && sc.rebuilt && Math.abs(sc.after - sc.before) <= 2, 'portrait: the table keeps its scroll when it is redrawn (the Canvas stays in view)', sc);
 		await t.ctx.close();
 	}
 
