@@ -289,6 +289,17 @@ try {
 		await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLocal({ seed: 'ttphone', tagTeam: true, seats: [{ name: 'You', pets: ['p10', 'p3', 'p5'] }, { name: 'Wren', pets: ['p2', 'p6', 'p11'], cpu: 'normal' }, { name: 'Pip', pets: ['p13', 'p14', 'p15'], cpu: 'easy' }, { name: 'Ivy', pets: ['p16', 'p17', 'p18'], cpu: 'easy' }] }, { mode: 'quick' }); });
 		await sleep(600);
 		A(!(await t.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && (await t.page.evaluate(() => document.querySelectorAll('.rp-board').length)) === 4, 'portrait Tag-Team: 4 boards, no sideways scroll');
+		// (regression, Dan 2026-11-29: the table, its own scroll box, was rebuilt on every move and jumped back to the top,
+		// so on an upright phone the Canvas went out of view each time anyone did anything)
+		const sc = await t.page.evaluate(async () => {
+			const T = () => document.querySelector('.rp-table');
+			T().scrollTop = document.querySelector('.rp-canvas-wrap').offsetTop - T().offsetTop;
+			const before = T().scrollTop, el = T();
+			window.__rpets.refresh ? window.__rpets.refresh() : document.querySelector('.rp-hand .rp-card').click();
+			await new Promise((r) => setTimeout(r, 300));
+			return { before, after: T().scrollTop, rebuilt: T() !== el };
+		});
+		A(sc.before > 100 && sc.rebuilt && Math.abs(sc.after - sc.before) <= 2, 'portrait: the table keeps its scroll when it is redrawn (the Canvas stays in view)', sc);
 		await t.ctx.close();
 	}
 

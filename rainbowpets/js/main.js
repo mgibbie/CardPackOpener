@@ -173,7 +173,7 @@ function howTo(back = menu) {
 		<h3>Goal</h3><p>Put 3 of your Pets on the Canvas at the same time, or wipe out all your Rivals' Pets.</p>
 		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a color.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
-		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. Colors two steps apart on the wheel make the one between (orange + green = yellow).</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Opposite Colors</b> (red-green, orange-blue, yellow-purple, white-black) on one Pet wipe it out.</li></ul>
+		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. The same color twice is that color.</li><li><b>Red, yellow and blue can't be mixed:</b> a Pet is red, yellow or blue only when both its colors are (orange + green is not yellow).</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Opposite Colors</b> (red-green, orange-blue, yellow-purple, white-black) on one Pet wipe it out.</li></ul>
 		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a throw at any Pet, on anyone's turn.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the color on its banner (no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that color; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its owner. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed symbol shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each player's name is in their color.</li><li>The Color guide (beside the table) shows every mix.</li></ul>
@@ -258,6 +258,7 @@ function pathScreen() {
 
 // ------------------------------------------------------------------ a match on this device
 function startLocal(setup, more) {
+	setup = { ...setup, rev: R.RP_RULES_REV };   // (the rules it is played on, kept with its recipe)
 	const S = R.newMatch(setup);
 	if (!S) { toast('That match could not be set up'); return; }
 	M = { kind: 'local', S, setup, actions: [], seat: 'a', mode: more.mode, stage: more.stage || null };
@@ -352,6 +353,7 @@ function refresh(instant) {
 	afterChange(V);
 }
 function render(V) {
+	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0;
 	app.innerHTML = '';
 	const right = [];
 	if (M.kind === 'local' || M.kind === 'online') right.push(btn('Menu <span class="bal-key">⏎</span>', 'grey small b-menu', () => fieldMenu()));
@@ -427,6 +429,9 @@ function render(V) {
 	meBox.appendChild(h('div', 'rp-hint', esc(hint(V, legal))));
 	T.appendChild(meBox);
 	app.appendChild(T);
+	// The table is its own scroll box (a phone, a short window) and is built anew on every change: keep where the
+	// player had scrolled it, or every move by anyone would throw the view back to the top (Dan, 2026-11-29).
+	if (keepScroll) T.scrollTop = keepScroll;
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	if (bg) bg.set(V.over ? { new_colour: iWon(V) ? BGC.GOLD : hex('3a2430'), special_colour: BGC.GREEN, contrast: 1.8 } : V.cur === V.me ? { new_colour: hex('3b2d5c'), special_colour: BGC.GREEN, contrast: 1.4 } : { new_colour: hex('2c2a45'), special_colour: BGC.BLUE, contrast: 1.1 });
 	restoreFocus();
@@ -505,7 +510,7 @@ function petNode(V, uid, legal, size) {
 	const throwFrom = (k) => mine && legal.some((a) => a.t === 'throw' && a.from === uid && a.slot === k);
 	// (the color in hand, or about to be thrown: each ringed symbol shows what the Pet would become, a wipe-out in red)
 	const me = V.players.find((p) => p.seat === V.me), held = sel && sel.k === 'card' ? ((me && me.hand || []).find((c) => c.id === sel.card) || {}).c : sel && sel.k === 'throw' && V.pets[sel.from] ? V.pets[sel.from].colors[sel.slot] : null;
-	const preview = held && held !== 'N' ? [0, 1].map((k) => { if (!paintTo(k) && !throwTo(k)) return null; const cs = pv.colors.slice(); cs[k] = held; return R.mix(cs[0], cs[1], V.opts); }) : null;
+	const preview = held && held !== 'N' ? [0, 1].map((k) => { if (!paintTo(k) && !throwTo(k)) return null; const cs = pv.colors.slice(); cs[k] = held; return R.mix(cs[0], cs[1], V.opts, V.rev); }) : null;
 	const canGo = !sel && mine && pv.color && legal.some((a) => a.t === 'move' && a.pet === uid);
 	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
 	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;

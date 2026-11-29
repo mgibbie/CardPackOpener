@@ -17,7 +17,8 @@
 //   * win: 3 of your Pets on the Canvas at once, or every Rival's Pets wiped out.
 //
 // WHERE THE RULEBOOK IS SILENT, these are this engine's choices (MIX and the rest are exported so a page can say them):
-//   * mixing: the same color is itself; two colors two steps apart on the wheel make the one between (R+Y = O, O+G = Y);
+//   * mixing: the same color is itself; two PRIMARIES make the secondary between them (R+Y = O, Y+B = G, R+B = P). A
+//     primary is made only by 2 of the same (the game's maker, 2026-11-29): two secondaries (O+G, G+P, O+P) and colors
 //     next to each other (R+O) make an in-between shade that is no Canvas color; white or black with a color makes a
 //     tint or shade that is no Canvas color (unless the White = No Color option is on).
 //   * a Pet is checked for a wipe-out when its colors CHANGE (a Pet printed with 2 opposites, like Love, plays until then).
@@ -42,7 +43,7 @@
 import { makeRng } from '../../overworld/rules/rng.js';
 import { PETS, petById } from './pets.js';
 
-export const RP_RULES_REV = 1;
+export const RP_RULES_REV = 2;   // 2 (2026-11-29): two secondaries no longer mix to a primary (mix(); a match keeps the rev it began on)
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -63,11 +64,13 @@ export const OPTION_KEYS = Object.freeze(Object.keys(OPTIONS));
 
 // ---------------------------------------------------------------- colors
 const wheelAt = (c) => WHEEL.indexOf(c);
+/** Red, yellow and blue: no mix makes them, only 2 of the same. */
+export const PRIMARY = Object.freeze(new Set(['R', 'Y', 'B']));
 /**
  * Two colors mixed. -> { c: a Canvas color, or null; wipe: are they opposites; name: what to call it; hex }
  * opts.whiteClear: any color + white is that color (black + white still wipes).
  */
-export function mix(a, b, opts = {}) {
+export function mix(a, b, opts = {}, rev = RP_RULES_REV) {
 	if (OPPOSITE[a] === b) return { c: null, wipe: true, name: 'a muddy mess', hex: '#6b5a4a' };
 	if (a === b) return { c: WHEEL.includes(a) ? a : null, wipe: false, name: COLOR_NAME[a], hex: COLOR_HEX[a] };
 	if (opts.whiteClear && (a === 'W' || b === 'W')) { const o = a === 'W' ? b : a; return { c: WHEEL.includes(o) ? o : null, wipe: false, name: COLOR_NAME[o], hex: COLOR_HEX[o] }; }
@@ -75,8 +78,10 @@ export function mix(a, b, opts = {}) {
 	if (a === 'W' || b === 'W') { const o = a === 'W' ? b : a; return { c: null, wipe: false, name: 'light ' + COLOR_NAME[o], hex: blend(o, 'W', 0.45) }; }
 	if (a === 'K' || b === 'K') { const o = a === 'K' ? b : a; return { c: null, wipe: false, name: 'dark ' + COLOR_NAME[o], hex: blend(o, 'K', 0.45) }; }
 	const i = wheelAt(a), j = wheelAt(b), d = Math.min((i - j + 6) % 6, (j - i + 6) % 6);
-	if (d === 2) { const mid = (i + 1) % 6 === (j + 5) % 6 ? (i + 1) % 6 : (i + 5) % 6; return { c: WHEEL[mid], wipe: false, name: COLOR_NAME[WHEEL[mid]], hex: COLOR_HEX[WHEEL[mid]] }; }
-	return { c: null, wipe: false, name: COLOR_NAME[a] + '-' + COLOR_NAME[b], hex: blend(a, b) };   // (next to each other: an in-between shade)
+	// Two PRIMARIES two steps apart make the secondary between them (R+Y = O). Two secondaries never make a primary (the
+	// game's maker, 2026-11-29: "there's no way to mix red, yellow or blue; the Pet must have both of its colors matching").
+	if (d === 2 && (rev < 2 || (PRIMARY.has(a) && PRIMARY.has(b)))) { const mid = (i + 1) % 6 === (j + 5) % 6 ? (i + 1) % 6 : (i + 5) % 6; return { c: WHEEL[mid], wipe: false, name: COLOR_NAME[WHEEL[mid]], hex: COLOR_HEX[WHEEL[mid]] }; }
+	return { c: null, wipe: false, name: COLOR_NAME[a] + '-' + COLOR_NAME[b], hex: blend(a, b) };   // (next to each other, or 2 secondaries: an in-between shade)
 }
 
 // ---------------------------------------------------------------- a match
@@ -101,7 +106,11 @@ export function newMatch(setup) {
 	if (setupProblems(setup).length) return null;
 	const seed = String(setup.seed || 'rp');
 	const opts = {}; for (const k of OPTION_KEYS) if (setup.opts && setup.opts[k] === true) opts[k] = true;
-	const S = { v: 1, rev: RP_RULES_REV, seed, opts, rng: 0, players: [], pets: {}, cards: {}, canvas: {}, turn: 1, cur: 0, used: {}, phase: 'play', pending: null, over: null, n: 0, log: [] };
+	// setup.rev: the rules a recorded match began on. A setup without one is a new match: it is stamped with today's rev,
+	// so a recipe kept from it ({ setup, actions }) replays on the rules it was played on.
+	const rev = Number.isInteger(setup.rev) && setup.rev >= 1 && setup.rev <= RP_RULES_REV ? setup.rev : RP_RULES_REV;
+	if (setup.rev == null && Object.isExtensible(setup)) setup.rev = rev;
+	const S = { v: 1, rev, seed, opts, rng: 0, players: [], pets: {}, cards: {}, canvas: {}, turn: 1, cur: 0, used: {}, phase: 'play', pending: null, over: null, n: 0, log: [] };
 	const rng = makeRng(seed + ':deal');
 	for (const c of WHEEL) S.canvas[c] = [];
 	setup.seats.forEach((s, i) => {
@@ -139,7 +148,7 @@ const slotColor = (S, pet, k) => { const st = pet.slots[k]; if (st.length) retur
 /** The two colors a Pet shows now (the top card on each symbol, or the printed symbol). */
 export const colorsOf = (S, uid) => { const p = S.pets[uid]; return [slotColor(S, p, 0), slotColor(S, p, 1)]; };
 /** A Pet's true color now: mix() of its two. */
-export const trueColor = (S, uid) => { const [a, b] = colorsOf(S, uid); return mix(a, b, S.opts); };
+export const trueColor = (S, uid) => { const [a, b] = colorsOf(S, uid); return mix(a, b, S.opts, S.rev); };
 /** Where a Pet is: { zone: 'palette' | 'canvas' | 'extra' | 'wiped', spot (palette index or canvas color), top: is it the one showing } */
 export function whereIs(S, uid) {
 	const pet = S.pets[uid], P = P_(S, pet.owner);
@@ -429,7 +438,7 @@ function pickRival(S, e, prompt, then) {
 	return ask(prompt, rs.map((s) => ({ label: P_(S, s).name, v: s })));
 }
 function bestSlot(S, uid, c) {   // (Bubble Charge: each card goes where it does least harm)
-	const val = (k) => { const cs = colorsOf(S, uid); cs[k] = c; const m = mix(cs[0], cs[1], S.opts); return m.wipe ? -1 : m.c ? 1 : 0; };
+	const val = (k) => { const cs = colorsOf(S, uid); cs[k] = c; const m = mix(cs[0], cs[1], S.opts, S.rev); return m.wipe ? -1 : m.c ? 1 : 0; };
 	return val(1) > val(0) ? 1 : 0;
 }
 function stackOf(S, uid) { const P = P_(S, S.pets[uid].owner); return [...P.palette, ...WHEEL.map((c) => S.canvas[c])].find((st) => st.includes(uid)) || null; }
@@ -840,7 +849,8 @@ export function label(S) {
 // ---------------------------------------------------------------- replays: a match is its setup + its actions
 /** A match rebuilt from its recipe, k actions in (all by default): { setup, actions: [[seat, action]] }. */
 export function replay(recipe, k = Infinity) {
-	const S = newMatch(recipe.setup);
+	// A recipe recorded before rules revs were stamped on setups (no setup.rev) was played on rev 1.
+	const S = newMatch(recipe.setup && recipe.setup.rev == null ? { ...recipe.setup, rev: 1 } : recipe.setup);
 	if (!S) return null;
 	const list = recipe.actions || [];
 	for (let i = 0; i < list.length && i < k; i++) act(S, list[i][0], list[i][1]);

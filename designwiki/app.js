@@ -3068,8 +3068,9 @@ async function rainbowPetsView() {
     section('colors', 'Colors', 'A Pet\'s TRUE COLOR is the mix of its 2 symbols. This is every mix, as the game works it out.',
       list(
         [b('The same color '), 'is itself: red + red = red.'],
-        [b('Two steps apart '), 'on the wheel make the color between: red + yellow = orange, orange + green = yellow.'],
-        [b('Next to each other '), '(red + orange), or any color with white or black, make an in-between shade that is no Canvas color.'],
+        [b('Two primaries '), 'make the color between them: red + yellow = orange, yellow + blue = green, red + blue = purple.'],
+        [b('Red, yellow and blue '), 'can\'t be mixed: a Pet is one of them only when both its colors are (the game\'s maker). Orange + purple is not red.'],
+        [b('Next to each other '), '(red + orange), two of orange, green and purple, or any color with white or black, make an in-between shade that is no Canvas color.'],
         [b('Opposites wipe a Pet out '), '(💥): ' + [['R', 'G'], ['O', 'B'], ['Y', 'P'], ['W', 'K']].map(([x, y]) => cname(x) + '-' + cname(y)).join(', ') + '. It leaves play and the cards on it go to their owners\' Scrap Piles. A Pet is checked when its colors change, so one printed with opposites plays until then.'],
         [b('On the Canvas, '), 'a Pet whose color changes moves to its new color\'s spot, or back to its Palette if it has none.']),
       h('div', { class: 'rp-wiki-scroll' }, mixTable({})),
@@ -3102,7 +3103,7 @@ async function rainbowPetsView() {
         [b('Online: '), 'a win against friends pays stars too. Friends can watch any match live, bet stars on it, and every finished match is kept as a replay.'])),
     section('choices', 'Where the rulebook is silent', 'The choices this game makes (rules.js says them in its header).',
       list(
-        'Mixing: two colors two steps apart make the one between; next to each other, or with white or black, make no Canvas color.',
+        'Mixing: two primaries make the secondary between them; next to each other, two secondaries, or with white or black, make no Canvas color. (That red, yellow and blue come only from 2 of the same is the game\'s maker\'s ruling, 2026-11-29.)',
         'A Pet is checked for a wipe-out when its colors change.',
         'A Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).',
         'The deck: 4 of each rainbow color, 2 white, 2 black and 2 Newspapers.',
