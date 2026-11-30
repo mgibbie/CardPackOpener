@@ -80,13 +80,13 @@ try {
 			let bright = 0;
 			for (let i = 0; i < d.length; i += 4 * 37) { seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3)); if (d[i] + d[i + 1] + d[i + 2] > 150) bright++; }
 			const r = c.getBoundingClientRect(), cs = getComputedStyle(document.body);
-			return { w: c.width, h: c.height, k: window.__descent.scale(), colours: seen.size, bright, cssW: r.width, cssH: r.height, kit: document.body.classList.contains('bal-page'), bg: cs.backgroundImage, font: [...document.fonts].some((f) => /m6x11/.test(f.family)), touchShown: getComputedStyle(document.getElementById('ds-touch')).display, robots: document.querySelector('meta[name=robots]').content };
+			return { w: c.width, h: c.height, k: window.__descent.scale(), colours: seen.size, bright, cssW: r.width, cssH: r.height, kit: document.body.classList.contains('bal-page'), bg: cs.backgroundImage, font: [...document.fonts].some((f) => /m6x11/.test(f.family)), touchShown: getComputedStyle(document.getElementById('ds-touch')).display, robots: document.querySelector('meta[name=robots]'), canonical: (document.querySelector('link[rel=canonical]') || {}).href };
 		});
 		await t.shot('desktop');
 		A(t.errors.length === 0 && look.kit && look.font && look.bg === 'none', 'boot: no errors, on the site kit (its font; the canvas is not on the felt)', J([t.errors.slice(0, 2), look.kit, look.font, look.bg]));
 		A(look.k >= 2 && look.w === 400 * look.k && look.h === 225 * look.k && look.cssW <= 1280 && look.cssH <= 800 && Math.abs(look.cssW / look.cssH - 16 / 9) < 0.01, 'boot: the 400 x 225 view at a whole-number scale, fitted to the window', J(look));
 		A(look.colours > 25 && look.bright > 30, 'boot: a lit level is drawn (many colours, bright ones among them), not a black screen', J([look.colours, look.bright]));
-		A(look.touchShown === 'none' && look.robots === 'noindex', 'boot: no touch controls with a mouse; the page is not indexed while it is being built');
+		A(look.touchShown === 'none' && look.robots === null && String(look.canonical).endsWith('/descent/'), 'boot: no touch controls with a mouse; the page is listed now (no noindex, a canonical link)');
 		// ---------- 2. keyboard only
 		const s0 = await t.st();
 		await t.page.keyboard.down('ArrowRight'); await sleep(450); await t.page.keyboard.up('ArrowRight');

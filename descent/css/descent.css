@@ -19,6 +19,16 @@ html body.bal-page.ds-page { background: #07090c; margin: 0; overflow: hidden; h
 .ds-summary td { color: var(--bal-text, #fff); }
 .ds-panel .bal-btn.ds-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 2px; }
 
+/* ---- watching: a replay's bar, or the spectator's line, under the view */
+body.ds-watching #ds-view { align-items: flex-start; }
+#ds-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px max(10px, env(safe-area-inset-left)); background: #0b0e12; border-top: 2px solid #1f2a2c; min-height: 40px; }
+#ds-bar[hidden] { display: none; }
+.ds-bar-btn { padding: 6px 12px; font-size: 16px; text-decoration: none; }
+.ds-bar-range { flex: 1 1 160px; min-width: 120px; accent-color: #fda200; }
+.ds-bar-time, .ds-bar-note { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; }
+.ds-panel a.bal-btn { text-decoration: none; text-align: center; }
+.ds-panel a.bal-btn[hidden] { display: none; }
+
 /* ---- touch controls: only on a touch screen (main.js adds .ds-touch-on at the first touch, or for a coarse pointer) */
 #ds-touch { display: none; }
 body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; }

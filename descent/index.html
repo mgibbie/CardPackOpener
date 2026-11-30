@@ -7,13 +7,19 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 	<meta name="mp-topbar" content="compact">
-	<!-- being built in stages (Plans/DESCENT_PLAN.md): not listed or indexed until its house rules are in -->
-	<meta name="robots" content="noindex">
+	<link rel="canonical" href="https://www.michaelgibalerio.com/descent/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Magepunk">
+	<meta property="og:title" content="Descent — Magepunk">
+	<meta property="og:description" content="A run-based cave platformer: new levels every run, one life, and everything in the cave reacts to everything else. Friends can watch your run live.">
+	<meta property="og:url" content="https://www.michaelgibalerio.com/descent/">
+	<meta property="og:image" content="https://www.michaelgibalerio.com/og-image.png">
+	<meta name="twitter:card" content="summary_large_image">
 	<meta name="description" content="Descent — a run-based cave platformer: new levels every run, one life, and everything in the cave reacts to everything else.">
 	<meta name="theme-color" content="#07090c">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/descent.css?v=2">
+	<link rel="stylesheet" href="css/descent.css?v=3">
 </head>
 <body class="bal-page ds-page">
 	<div id="ds-view"><canvas id="ds-canvas" width="400" height="225" aria-label="Descent"></canvas></div>
@@ -39,7 +45,12 @@
 			<div class="ds-col" id="ds-pause-main">
 				<button class="bal-btn bal-green" id="ds-resume">Resume</button>
 				<button class="bal-btn bal-blue" id="ds-how">How to play</button>
+				<button class="bal-btn bal-orange" id="ds-replays">Replays</button>
 				<button class="bal-btn bal-red" id="ds-new">New run</button>
+			</div>
+			<div id="ds-list" hidden>
+				<div id="ds-list-rows" class="ds-col"></div>
+				<div class="ds-col"><button class="bal-btn bal-back" id="ds-list-back">Back</button></div>
 			</div>
 			<div id="ds-help" hidden>
 				<table class="ds-keys">
@@ -58,6 +69,7 @@
 				<p class="ds-note">You have 4 hearts and one life. Land on a creature to stomp it. Landing on spikes kills; walking through them does not. A wall with a face shoots one arrow along its row: throw something past it first. After 3 minutes on a level, something comes for you.</p>
 				<p class="ds-note">Gold is your score. Bombs break it out of the rock. A key opens its lockbox. Behind some doors a tollkeeper sells goods: carry a crate to the counter and press Door to pay. Walk out without paying and the whole guild comes for you, for the rest of the run.</p>
 				<p class="ds-note">Lay dead creatures on an altar for boons. A lost companion carried to the exit gives a heart. Set down, it stays. The cave strider can be ridden.</p>
+				<p class="ds-note">When a run ends it pays stars: 1 for each level cleared, 1 for every 2,000 gold, 25 for the Gearmaw. Signed in, your friends can watch your run live, and every finished run is kept as a replay (Replays, in this menu).</p>
 				<p class="ds-note">Find the bright door to go deeper. Blue doors lead behind the level. Under the fourth level waits the Gearmaw: nothing but a bomb hurts it until it charges into a wall and hangs open.</p>
 				<div class="ds-col"><button class="bal-btn bal-back" id="ds-help-back">Back</button></div>
 			</div>
@@ -72,12 +84,20 @@
 				<tr><th>Reached</th><td id="ds-end-level"></td></tr>
 				<tr><th>Time</th><td id="ds-end-time"></td></tr>
 				<tr><th>Gold</th><td id="ds-end-gold"></td></tr>
+				<tr><th>Stars</th><td id="ds-end-stars"></td></tr>
 			</table>
-			<div class="ds-col"><button class="bal-btn bal-green" id="ds-again">New run</button></div>
+			<p class="ds-note" id="ds-end-wallet"></p>
+			<div class="ds-col">
+				<button class="bal-btn bal-green" id="ds-again">New run</button>
+				<a class="bal-btn bal-blue" id="ds-end-watch" hidden>Watch the replay</a>
+				<a class="bal-btn bal-orange" id="ds-end-moment" hidden>Watch how it ended</a>
+			</div>
 		</div>
 	</div>
+	<!-- watching: a replay's controls, or who is being watched live (watch.js) -->
+	<div id="ds-bar" hidden></div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
-	<script type="module" src="js/main.js?v=5"></script>
+	<script type="module" src="js/boot.js?v=1"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>

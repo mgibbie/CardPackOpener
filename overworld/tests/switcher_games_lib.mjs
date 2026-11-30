@@ -52,6 +52,7 @@ export const PAGES = [
 	{ id: 'pocketenhanced', url: '/pocketenhanced/', ready: () => !!(window.__pocket && window.__pocket.ready), settle: 600 },
 	{ id: 'poketactica', url: '/poketactica/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__poketactica && window.__poketactica.ready), settle: 600 },
 	{ id: 'rainbowpets', url: '/rainbowpets/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__rpets && window.__rpets.ready), settle: 600 },
+	{ id: 'descent', url: '/descent/?seed=7', seed: { micatro_sfx: '0' }, ready: () => !!(window.__descent && window.__descent.state && window.__descent.state()), settle: 600 },
 ];
 const HREF = { home: '/', battlecards: '/battlecards/start.html', overworld: '/overworld/' };
 
