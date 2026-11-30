@@ -1,5 +1,5 @@
 {
-	"generated": "2026-11-23",
+	"generated": "2026-11-30",
 	"micatroAtlas": {
 		"@poke_primal_orbs": {
 			"src": "/micatro/mods/pokermon/assets/2x/primal_orbs.png",
@@ -444,6 +444,30 @@
 		}
 	},
 	"entries": [
+		{
+			"sha": "56f20c8",
+			"date": "2026-11-27",
+			"kind": "patch",
+			"title": "Home page without descriptions; Battlecards packs: one pack a press, and Clear the table",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "f3db80e",
+			"date": "2026-11-25",
+			"kind": "patch",
+			"title": "Inventory: sell the overworld's things through the game's hand-over; sign-in only",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "15e6612",
+			"date": "2026-11-23",
+			"kind": "patch",
+			"title": "bc_keyboard_match_test: when the flaky check fails, say what the press saw",
+			"body": "",
+			"cards": []
+		},
 		{
 			"sha": "3a94fe1",
 			"date": "2026-11-23",
