@@ -138,7 +138,7 @@ try {
 	await t.page.keyboard.press('Enter'); await t.page.keyboard.press('KeyX'); await t.frames(2);
 	A((await t.D(menu)).shown && (await t.D(() => window.__descent.atCamp())), 'page: at camp, Pause and Back do not close the menu');
 	// the Codex by keyboard: down to it, in, into Creatures, back twice
-	for (let i = 0; i < 3; i++) await t.page.keyboard.press('ArrowDown');   // Start a run, Playing, How to play, Codex
+	for (let i = 0; i < 4; i++) await t.page.keyboard.press('ArrowDown');   // Start a run, Playing, The digger, How to play, Codex
 	await t.frames(2);
 	const onCodex = (await t.D(menu)).focus;
 	await t.page.keyboard.press('KeyZ'); await t.frames(2);

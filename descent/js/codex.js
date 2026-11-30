@@ -71,6 +71,7 @@ export const ENTRIES = Object.freeze([
 	[PE, 'lamplighter', 'The Lamplighter', 'Kept the lamps of the upper works until they all went out. Found in a crypt.'],
 	[PE, 'tinker', 'The Tinker', 'Came to see how the Gearmaw was made. Found in a crypt.'],
 	[PE, 'wanderer', 'The Wanderer', 'Does not say what they are looking for. Found in a crypt.'],
+	[PE, 'digger', 'The digger', 'At camp. Every run\'s gold goes into their fund. For that, and an unbroken pot carried down into an area, they open a tunnel to it. A tunnel run pays half stars.'],
 
 	[S, 'idol', 'The cracked idol', 'It lay behind a door on the Rootworks\' third level, and it can be carried down.'],
 	[S, 'restored', 'The idol restored', 'Washed under water in the Cisterns, or tempered in a flame vent\'s fire in the Forge.'],
