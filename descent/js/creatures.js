@@ -15,6 +15,9 @@ import { T, isSolid } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, hurtPlayer, hurtCreature, stunPlayer, srcBite } from './harm.js';
 
+/** Bigger wills live in their own files and are handed in here (boss.js imports things.js, which imports this). */
+export const wills = {};
+
 const TS = T * SUB;
 export const C = Object.freeze({
 	FIRE_FEAR: 3,           // tiles ahead a rat sees fire
@@ -46,6 +49,7 @@ function toPlayer(s, th, w, h) {
 
 /** One tick of a living, unstunned creature's will. -> true if it moved itself (so: no falling this tick). */
 export function think(s, th, K, g, w, h) {
+	if (wills[th.k]) return wills[th.k](s, th, g, w, h);
 	if (th.cool > 0) th.cool--;
 	if (th.k === 'rat') {
 		if (!onFloor(th, g, w, h)) return false;
@@ -155,6 +159,7 @@ export function touch(s, KINDS, input) {
 			continue;
 		}
 		if (th.stun > 0) continue;
+		if (th.k === 'gearmaw' && th.st === 3) continue;          // hanging open, it can not bite
 		if (th.k === 'keeper' && !s.guild.hostile) continue;      // a tollkeeper at peace does you no harm
 		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;
 		if (th.k === 'spider' && s.phase === 'play' && !p.poison) { p.poison = 1; p.poisonT = 12 * 60; }   // its bite is poison (bonds.js)

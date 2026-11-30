@@ -143,9 +143,9 @@ function showEnd() {
 	const s = run.state;
 	ended = true; touch.clear(); latch.clear();
 	save();   // (a finished run has nothing to resume: this clears it)
-	$('ds-end-title').textContent = s.phase === 'won' ? E.AREA + ' cleared' : 'You died';
-	$('ds-end-recap').textContent = s.phase === 'won' ? 'The Gearmaw waits below. (Coming next.)' : (s.death && s.death.text) || '';
-	$('ds-end-level').textContent = E.AREA + ', level ' + s.level + ' of ' + E.LEVELS;
+	$('ds-end-title').textContent = s.phase === 'won' ? E.BOSS_NAME + ' is beaten' : 'You died';
+	$('ds-end-recap').textContent = s.phase === 'won' ? 'You climbed out of the Rootworks alive.' : (s.death && s.death.text) || '';
+	$('ds-end-level').textContent = s.level > E.LEVELS ? E.BOSS_NAME : E.AREA + ', level ' + s.level + ' of ' + E.LEVELS;
 	$('ds-end-time').textContent = clock(s.total);
 	$('ds-end-gold').textContent = s.p.gold.toLocaleString('en');
 	endOverlay.hidden = false; $('ds-again').classList.add('ds-focus');
@@ -231,7 +231,7 @@ function frame(now) {
 // ---------------------------------------------------------------- boot
 const seedParam = params.get('seed');
 if (seedParam != null && /^\d+$/.test(seedParam)) newRun(Number(seedParam) >>> 0);
-else if (load()) pause('You left on level ' + resumed.level + ' of ' + E.LEVELS + '. Your run is exactly where it was.');
+else if (load()) pause('You left ' + (resumed.level > E.LEVELS ? 'in the hall of ' + E.BOSS_NAME : 'on level ' + resumed.level + ' of ' + E.LEVELS) + '. Your run is exactly where it was.');
 else newRun();
 fit();
 loadFont();

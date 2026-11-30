@@ -107,10 +107,7 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 	place(walk, walk.lvl.exit); run(walk, '', 1); run(walk, 'door', 1);
 	A(walk.p.run === 0, 'exit: walking stays chosen in the next level');
 	for (let lvl = 2; lvl <= E.LEVELS; lvl++) { quiet(s); place(s, s.lvl.exit); E.step(s, 0); E.step(s, k('door')); if (lvl < E.LEVELS) E.step(s, 0); }
-	const won = s.phase === 'won' && s.level === E.LEVELS, frozen = snap(s);
-	run(s, 'right jump door', 50);
-	const again = E.restore(JSON.parse(frozen));
-	A(won && s.total === again.total && s.p.x === again.p.x && E.label(s) === 'The Rootworks cleared', 'exit: after level 4 the run is won, and nothing moves any more', J([s.phase, s.level]));
+	A(s.phase === 'play' && s.level === E.LEVELS + 1 && !!s.boss && E.label(s) === 'The Gearmaw', 'exit: after level 4 comes the Gearmaw\'s hall (descent_boss_test.mjs has the fight and the win)', J([s.phase, s.level, E.label(s)]));
 }
 
 // ---------- looking
