@@ -305,7 +305,9 @@ try {
 		const t = document.getElementById('league-detail').innerText.replace(/\s+/g, ' ');
 		G.ExpLeague.select(172); G.ExpMeta.render(); await wait(100);
 		const t2 = document.getElementById('league-detail') ? document.getElementById('league-detail').innerText.replace(/\s+/g, ' ') : '';
-		const M = G.ExpMeta, after = Date.UTC(2026, 10, 3, 12), W = 7 * 86400000;
+		// (the week it is tried in must be one no earlier part of this test has played in: the runs above Mega Evolved in the REAL
+		//  current week, so when the first week with the task was that week (2026-11-30), the count came out 3, not 1. So: a week after it.)
+		const W = 7 * 86400000, M = G.ExpMeta, after = Math.max(Date.UTC(2026, 10, 3, 12), Date.now() + W);
 		let wk = null; for (let k = 0; k < 60 && wk == null; k++) if (M.tasksOf('w', after + k * W).some(x => x.id === 'mega')) wk = after + k * W;
 		const dailyMega = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].some(k => M.tasksOf('d', after + k * 86400000).some(x => x.id === 'mega'));
 		const before = M.tasksOf('w', Date.UTC(2026, 9, 27)).some(x => x.id === 'mega');
