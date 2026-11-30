@@ -63,3 +63,7 @@ body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index:
 .ds-panel .bal-btn[hidden] { display: none; }
 .ds-toast { position: fixed; left: 50%; top: max(52px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 22; padding: 6px 14px; border-radius: 8px; background: rgba(11, 14, 18, 0.88); border: 2px solid #5f3fa8; color: #fff; font-family: var(--bal-font, monospace); font-size: 16px; pointer-events: none; max-width: 90vw; text-align: center; }
 .ds-toast[hidden] { display: none; }
+
+/* ---- the boards */
+.ds-board { display: flex; flex-direction: column; gap: 6px; }
+.ds-board-me { outline: 2px solid var(--bal-attn, #ff9a00); }
