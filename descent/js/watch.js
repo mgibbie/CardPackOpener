@@ -38,7 +38,7 @@ function replay(R, bar, params, calm) {
 	const rec = openReplay(params.get('replay'));
 	if (!rec) { bar.append(el('span', 'ds-bar-note', 'This replay can not be opened here.'), back()); window.__descent = { mode: 'replay', state: () => null, status: () => 'bad' }; return; }
 	const { seed, tape } = rec, total = tape.length;
-	let s = E.newRun(seed), t = 0, playing = true, speed = 1;
+	let s = E.newRun(seed, rec.rev), t = 0, playing = true, speed = 1;   // (on the rules it was played on)
 	const keys = [{ t: 0, snap: JSON.stringify(E.snapshot(s)) }];   // where a seek can start from
 	const stepTo = (to) => {
 		while (t < to && s.phase === 'play') {

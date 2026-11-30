@@ -6,6 +6,9 @@
 //   gloomwing   roosts under a roof until you come near, then flies at you; after a bite it climbs away for a moment.
 //               Bites: 1. (It flies: no floor needed, but rock stops it.)
 //   threadling  hangs on a thread you can see. Walk under it and it drops; on the floor it hops at you. Bites: 1.
+//   eel         (the Cisterns) lives in water: it patrols its pool and darts at a swimmer. Bites: 1. Out of water it flops.
+//   grasper     (the Cisterns) on a pool's floor. Swim over it and it holds you down for a second and a half: your
+//               breath is the price. The sword makes it let go.
 //   maw toad    big and slow. Lunges when you are close: 2 hearts and knocked flat. It EATS a rat or a threadling it
 //               touches, and then chews for a while with its guard down.
 //
@@ -14,6 +17,7 @@ import { SUB, fdiv, sign, clamp, sin } from '../../site/plat/fixed.js';
 import { T, isSolid } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, hurtPlayer, hurtCreature, stunPlayer, srcBite } from './harm.js';
+import { waterAt } from './liquid.js';
 
 /** Bigger wills live in their own files and are handed in here (boss.js imports things.js, which imports this). */
 export const wills = {};
@@ -27,6 +31,7 @@ export const C = Object.freeze({
 	SPIDER_HOP: 55, SPIDER_SEES: 8 * 16,
 	MAW_NEAR: 3 * 16, MAW_REST: 100, MAW_CHEW: 90, MAW_WALK: 90,
 	KEEPER_SPEED: 330, PAL_SPEED: 300,
+	EEL_SPEED: 180, EEL_DART: 420, EEL_SEES: 5 * 16, GRASP_HOLD: 100, GRASP_REST: 120, GRASP_PULL: 240,
 	STOMP_BOUNCE: 720, STOMP_REACH: 7,   // pixels of a creature's top that count as landing on it
 	STOMP_AFTER_HIT: 30,    // ticks after being hurt before you can stomp again
 });
@@ -88,6 +93,30 @@ export function think(s, th, K, g, w, h) {
 		if (!onFloor(th, g, w, h)) return false;
 		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
 		return false;
+	}
+	if (th.k === 'eel') {
+		const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
+		if (!waterAt(s, th.layer, cx, cy)) return false;   // out of water: it only flops about
+		const to = toPlayer(s, th, w, h), hunt = to.here && s.p.swim === 1 && Math.abs(to.dx) < C.EEL_SEES * SUB && Math.abs(to.dy) < 40 * SUB;
+		if (hunt && to.dx) th.face = sign(to.dx);
+		const speed = hunt ? C.EEL_DART : C.EEL_SPEED, ahead = fdiv(th.face > 0 ? th.x + w + speed : th.x - speed, TS);
+		if (isSolid(g.get(ahead, cy)) || !waterAt(s, th.layer, ahead, cy)) { if (!hunt) th.face = -th.face; }   // the end of its water
+		else th.x += th.face * speed;
+		if (hunt) { const vy = clamp(to.dy, -150, 150), ny = fdiv(th.y + vy + (h >> 1), TS); if (waterAt(s, th.layer, cx, ny) && !boxSolid(g, th.x, th.y + vy, w, h)) th.y += vy; }
+		th.vx = 0; th.vy = 0;
+		return true;
+	}
+	if (th.k === 'grasp') {
+		if (!onFloor(th, g, w, h)) return false;
+		th.vx = 0;
+		const p = s.p, to = toPlayer(s, th, w, h);
+		if (th.st === 2) {   // it has you
+			if (--th.val <= 0 || !p.swim || !to.here || s.phase !== 'play') { th.st = 0; th.cool = C.GRASP_REST; return true; }
+			p.vy = Math.max(p.vy, C.GRASP_PULL); p.buffer = 0;
+			return true;
+		}
+		if (th.cool === 0 && to.here && p.swim === 1 && Math.abs(to.dx) < 20 * SUB && to.dy < 0 && to.dy > -48 * SUB) { th.st = 2; th.val = C.GRASP_HOLD; s.fx.push({ k: 'twang', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 10 }); }
+		return true;
 	}
 	if (th.k === 'keeper') {
 		if (!onFloor(th, g, w, h)) return false;
@@ -158,7 +187,7 @@ export function touch(s, KINDS, input) {
 			s.fx.push({ k: 'stomp', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 10 });
 			continue;
 		}
-		if (th.stun > 0) continue;
+		if (th.stun > 0 || !K.bite) continue;                     // (a grasper does not bite: it holds)
 		if (th.k === 'gearmaw' && th.st === 3) continue;          // hanging open, it can not bite
 		if (th.k === 'keeper' && !s.guild.hostile) continue;      // a tollkeeper at peace does you no harm
 		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;

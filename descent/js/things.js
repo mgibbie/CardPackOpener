@@ -65,6 +65,9 @@ export const KINDS = Object.freeze({
 	keeper: { w: 10, h: 20, mass: 5, creature: 1, hp: 6, bite: 2, tough: 1 },   // a tollkeeper of the guild
 	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1, floats: 1 },   // a lost companion (var: hound, owl, cat)
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
+	// (the Drowned Cisterns)
+	eel: { w: 14, h: 6, mass: 2, creature: 1, hp: 2, bite: 1 },      // it lives in water, and comes for a swimmer
+	grasp: { w: 12, h: 8, mass: 4, creature: 1, hp: 2 },             // a grasper: on a pool's floor, it holds a swimmer down
 	// (the Gearmaw, boss.js)
 	gearmaw: { w: 30, h: 28, mass: 60, creature: 1, hp: 12, bite: 2, tough: 1, boss: 1 },
 	gear: { w: 8, h: 8, mass: 2, fragile: 1, dmg: 1 },     // what it spits

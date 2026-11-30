@@ -33,9 +33,24 @@ import { noDrops, addDrops, recount, stepLiquids } from './liquid.js';
 wills.gearmaw = thinkBoss;
 
 export const FORMAT = 1;
+// The rules a run plays by. A run keeps the rules it began on (s.rev), so a replay made before a change still plays:
+//   1  the Rootworks (4 levels), then the Gearmaw
+//   2  the Rootworks, the Drowned Cisterns (3 levels), then the Gearmaw
+export const RULES_REV = 2;
+export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 } });
+/** The areas a run goes through, in order. */
+export const route = (rev) => (rev >= 2 ? ['roots', 'cisterns'] : ['roots']);
+/** How many generated levels a run has before the Gearmaw. */
+export const levelsOf = (s) => route(s.rev).reduce((n, a) => n + AREAS[a].levels, 0);
+/** Where level n of a run is: { area, n (in the area), of } (the Gearmaw's hall: area 'boss'). */
+export function whereIs(s, level = s.level) {
+	let left = level;
+	for (const a of route(s.rev)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels }; left -= AREAS[a].levels; }
+	return { area: 'boss', n: 1, of: 1 };
+}
 export const B = buttons(BUTTONS);
 export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 11)
-export const LEVELS = 4;                   // the Rootworks: 4 levels, then the Gearmaw's hall (level 5)
+export const LEVELS = 7;                   // a run by today's rules: 4 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
 export const BOSS_NAME = 'The Gearmaw';
 // stars are paid once, when a run ends (plan section 12): 1 a level cleared, 1 per 2,000 gold, 25 for the Gearmaw
 export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25 });
@@ -48,7 +63,7 @@ function load(s, lv, level) {
 	const old = s.p, carried = old ? thingById(s, old.hold) : null, ridden = old && old.mount ? thingById(s, old.mount) : null;
 	s.level = level; s.t = 0;
 	s.grids = [lv.front, lv.back];
-	s.lvl = { w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
+	s.lvl = { area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
 	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
 	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
 	s.p.air = 600; s.p.swim = 0;
@@ -75,11 +90,11 @@ function load(s, lv, level) {
 	if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, s.p.x, s.p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); s.p.hold = th.id; }
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
 }
-const blank = (seed) => ({ v: FORMAT, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
+const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
 	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 }, drops: noDrops(), wetW: null, wetM: null });
 
-export function newRun(seed) {
-	const s = blank(seed);
+export function newRun(seed, rev = RULES_REV) {
+	const s = blank(seed, rev);
 	load(s, makeLevel(s.seed, 1), 1);
 	return s;
 }
@@ -132,8 +147,8 @@ export function step(s, mask) {
 			if (at && at.kind === 'exit') {
 				companionsHome(s);
 				s.bank = { levels: s.level, gold: s.p.gold };   // what an abandoned run still pays: what you had at the last exit
-				if (s.level > LEVELS) { s.phase = 'won'; return; }   // out of the Gearmaw's hall: the run is won
-				load(s, s.level === LEVELS ? arena() : makeLevel(s.seed, s.level + 1), s.level + 1);
+				if (s.level > levelsOf(s)) { s.phase = 'won'; return; }   // out of the Gearmaw's hall: the run is won
+				load(s, s.level === levelsOf(s) ? arena() : makeLevel(s.seed, s.level + 1, whereIs(s, s.level + 1).area), s.level + 1);
 				return;
 			}
 			if (at && at.kind === 'buy') buy(s, at.th);
@@ -148,6 +163,7 @@ export function step(s, mask) {
 	stepThings(s, { jump: held('jump') });
 	stepTrade(s);
 	stepBonds(s);
+	if (s.lvl.spring && s.t % 4 === 0 && s.drops.x.length < 1200) { const d = s.drops; d.x.push(s.lvl.spring.x * TS + (TS >> 1) + ((s.t >> 2) % 5 - 2) * 2 * SUB); d.y.push(s.lvl.spring.y * TS + 3 * SUB); d.vx.push(0); d.vy.push(0); d.k.push(0); }   // a flooding level's spring
 	stepLiquids(s);
 	stepTraps(s);
 	stepBoss(s);
@@ -190,9 +206,9 @@ function stepAdventurer(s, held, hit) {
 
 export function snapshot(s) {
 	return {
-		v: s.v, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
+		v: s.v, rev: s.rev, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
-		lvl: { w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
+		lvl: { area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
 		grids: s.grids.map((g) => g.snapshot()),
 		things: s.things.map(packThing), fires: s.fires.map((f) => ({ ...f })), fx: s.fx.map((e) => ({ ...e })), nextId: s.nextId,
 		cuts: s.cuts.map((c) => ({ ...c })), crumbles: s.crumbles.map((c) => ({ ...c })), traps: s.traps.map((t) => ({ ...t })),
@@ -207,9 +223,10 @@ function older(p) { const o = { ...p }; if (o.swim === undefined) o.swim = 0; if
 export function restore(j) {
 	if (!j || j.v !== FORMAT) throw new Error('descent: a save of format ' + (j && j.v) + ', this reads ' + FORMAT);
 	const s = {
-		v: j.v, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
+		// (a run saved before the Cisterns has no rev: it keeps the route it began on)
+		v: j.v, rev: j.rev || 1, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
 		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
-		lvl: { w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
+		lvl: { area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
 		things: j.things.map(unpackThing), fires: j.fires.map((f) => ({ ...f })), fx: j.fx.map((e) => ({ ...e })), nextId: j.nextId,
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),
@@ -229,16 +246,18 @@ export const view = (s) => s;
 /** The stars a finished run pays: the levels it cleared, its gold, and the Gearmaw if it fell. */
 export function stars(s) {
 	const won = s.phase === 'won';
-	return (won ? LEVELS + 1 : s.level - 1) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0);
+	return (won ? levelsOf(s) + 1 : s.level - 1) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0);
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
 export const starsBanked = (s) => s.bank.levels * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER);
 /** For spectator bets: the levels cleared so far. */
-export const progress = (s) => (s.phase === 'won' ? LEVELS + 1 : s.level - 1);
+export const progress = (s) => (s.phase === 'won' ? levelsOf(s) + 1 : s.level - 1);
 
 /** Where a level is, in words: "The Rootworks 2 of 4", or "The Gearmaw". */
-export const place = (s) => (s.level > LEVELS ? BOSS_NAME : AREA + ' ' + s.level + ' of ' + LEVELS);
-export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (s.level > LEVELS ? BOSS_NAME : AREA + ' ' + s.level) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+export const place = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + ' ' + w.n + ' of ' + w.of; };
+/** The name of the area a run is in. */
+export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name; };
+export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + ' ' + whereIs(s).n) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };

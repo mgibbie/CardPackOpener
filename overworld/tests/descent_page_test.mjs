@@ -164,14 +164,14 @@ try {
 		{
 			const b = await open('/descent/?seed=41', { width: 1280, height: 800 });
 			await b.settled();
-			await b.D(() => { const d = window.__descent, s = d.state(); d.pause(); for (let lvl = 1; lvl <= 4; lvl++) { s.things = []; s.traps = []; s.p.x = s.lvl.exit.x * 4096 + 768; s.p.y = (s.lvl.exit.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; s.p.fy = (s.lvl.exit.y + 1) * 4096; d.tick(1, ''); d.tick(1, 'door'); d.tick(2, ''); } d.resume(); });
+			await b.D(() => { const d = window.__descent, s = d.state(); d.pause(); for (let lvl = 1; lvl <= d.E.LEVELS; lvl++) { s.things = []; s.traps = []; s.drops = { x: [], y: [], vx: [], vy: [], k: [] }; s.p.x = s.lvl.exit.x * 4096 + 768; s.p.y = (s.lvl.exit.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; s.p.fy = (s.lvl.exit.y + 1) * 4096; d.tick(1, ''); d.tick(1, 'door'); d.tick(2, ''); } d.resume(); });
 			await b.frames(8); await b.shot('desktop_gearmaw');
 			const hall = await b.D(() => { const d = window.__descent, s = d.state(), c = document.getElementById('ds-canvas'), k = d.scale(), px = c.getContext('2d').getImageData(150 * k, 8 * k, 100 * k, 10 * k).data; let brass = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 170 && px[i + 1] > 120 && px[i + 1] < 190 && px[i + 2] < 110) brass++; return { level: s.level, boss: s.things.some((t) => t.k === 'gearmaw'), label: d.E.label(s), brass }; });
 			await b.D(() => { const d = window.__descent, s = d.state(), g = s.things.find((t) => t.k === 'gearmaw'); d.pause(); g.hp = 0; g.dead = 1; d.tick(3, ''); s.p.x = s.lvl.exit.x * 4096 + 768; s.p.y = (s.lvl.exit.y + 1) * 4096 - 5632; s.p.mode = 'ground'; s.p.vx = 0; s.p.vy = 0; s.p.fy = (s.lvl.exit.y + 1) * 4096; d.tick(1, ''); d.tick(1, 'door'); d.resume(); });
 			await b.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 }).catch(() => {});
 			await b.frames(3); await b.shot('desktop_won');
 			const won = await b.D(() => ({ phase: window.__descent.state().phase, title: document.getElementById('ds-end-title').textContent, where: document.getElementById('ds-end-level').textContent, shown: !document.getElementById('ds-end').hidden }));
-			A(hall.level === 5 && hall.boss && hall.label.startsWith('The Gearmaw') && hall.brass > 60, 'gearmaw: after level 4 its hall is drawn, its 12 health in brass at the top', J(hall));
+			A(hall.level === 8 && hall.boss && hall.label.startsWith('The Gearmaw') && hall.brass > 60, 'gearmaw: after the last level (the 7th) its hall is drawn, its 12 health in brass at the top', J(hall));
 			A(won.phase === 'won' && won.shown && won.title === 'The Gearmaw is beaten' && won.where === 'The Gearmaw' && b.errors.length === 0, 'gearmaw: breaking it and leaving by the way out wins, and the page says so', J([won, b.errors.slice(0, 2)]));
 			await b.ctx.close();
 		}
@@ -189,7 +189,7 @@ try {
 			await e.page.keyboard.press('Enter'); await e.frames(2);   // (Enter does not pause a finished run: it starts the next)
 			const fresh = await e.D(() => { const d = window.__descent, s = d.state(); return { phase: s.phase, hp: s.p.hp, hidden: document.getElementById('ds-end').hidden, ended: d.ended(), paused: d.paused(), saved: !!localStorage.getItem(d.KEY), seed: s.seed }; });
 			A(hearts.red > 40 && hearts.hp === 4 && hearts.saved, 'hearts: 4 hearts are drawn; the run is saved while it lasts', J(hearts));
-			A(end.shown && end.title === 'You died' && end.recap === 'Fell on spikes.' && /level 1 of 4/.test(end.level) && /^\d+:\d\d$/.test(end.time) && end.gold === '0' && !end.saved && still === end.total, 'end: when the run ends the page says how, how far, how long and the gold; nothing moves; there is no run left to resume', J(end));
+			A(end.shown && end.title === 'You died' && end.recap === 'Fell on spikes.' && /Rootworks 1 of 4/.test(end.level) && /^\d+:\d\d$/.test(end.time) && end.gold === '0' && !end.saved && still === end.total, 'end: when the run ends the page says how, how far, how long and the gold; nothing moves; there is no run left to resume', J(end));
 			A(fresh.phase === 'play' && fresh.hp === 4 && fresh.hidden && !fresh.ended && !fresh.paused && fresh.saved && fresh.seed !== 21 && e.errors.length === 0, 'end: a key starts a new run', J([fresh, e.errors.slice(0, 2)]));
 			await e.ctx.close();
 		}
@@ -224,7 +224,7 @@ try {
 		const after = await t2.D(() => { const d = window.__descent; return { hash: d.hash(), total: d.state().total, paused: d.paused(), resumed: d.resumed(), title: document.getElementById('ds-pause-title').textContent, note: document.getElementById('ds-pause-note').textContent, seed: d.state().seed, layer: d.state().layer }; });
 		await t2.shot('desktop_resumed');
 		A(after.hash === before.hash && after.total === before.total && after.seed === 7 && after.layer === 1, 'resume: after a reload the run is on exactly the same state (hash for hash, behind the same door)', J([before, after.hash, after.total]));
-		A(after.paused && after.resumed && after.resumed.drift === null && after.title === 'Welcome back' && /level 1 of 4/.test(after.note) && before.raw < 20000, 'resume: it opens paused and says so; no drift; the save is small', J([after.paused, after.resumed, after.note, before.raw]));
+		A(after.paused && after.resumed && after.resumed.drift === null && after.title === 'Welcome back' && /Rootworks 1 of 4/.test(after.note) && before.raw < 20000, 'resume: it opens paused and says so; no drift; the save is small', J([after.paused, after.resumed, after.note, before.raw]));
 		await t2.page.keyboard.press('KeyZ'); await t2.frames(3);
 		const going = await t2.st(); await sleep(150);
 		A(!going.paused && (await t2.st()).total > going.total && t2.errors.length === 0, 'resume: Resume carries on from there');
