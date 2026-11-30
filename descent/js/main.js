@@ -24,7 +24,7 @@ import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
 import { thingToPick } from './things.js';
 import { TD } from './trade.js';
-import { loadCamp, saveCamp, countRun } from './camp.js';
+import { loadCamp, saveCamp, countRun, digWith, digNext } from './camp.js';
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 import { CW, CREW } from './crew.js';
 
@@ -53,12 +53,13 @@ function save() {
 	if (run.state.phase !== 'play') { lsDel(KEY); return; }   // a finished run has nothing to resume
 	lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save(), full: full.encode() }));
 }
-function newRun(seed) {
+/** tunnel: { start: 2 | 3, branch } for a run through one of the digger's tunnels. */
+function newRun(seed, tunnel) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the run before stays one step back
 	// who plays, and who lies in this run's crypt: the first adventurer not yet at camp (crew.js)
 	const sealed = [1, 2, 3].find((c) => !camp.chars.includes(c)) || 0;
-	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed, E.RULES_REV, { char: camp.char, crypt: sealed }));
+	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed, E.RULES_REV, { char: camp.char, crypt: tunnel ? 0 : sealed, ...(tunnel || {}) }));
 	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false;
 	save();
 	goLive();
@@ -153,6 +154,7 @@ function showMain() {
 	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
 	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
 	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
+	$('ds-dig-btn').hidden = !atCamp;
 	const who = $('ds-char-btn'); who.hidden = !atCamp; who.textContent = 'Playing: ' + CREW[camp.char].name;
 	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
 }
@@ -192,6 +194,24 @@ let listBack = 'ds-replays';
 const backTo = (id) => { showMain(); setFocus(Math.max(0, menuButtons().indexOf($(id)))); };
 $('ds-list-back').addEventListener('click', () => backTo(listBack));
 // who to play: the adventurers at camp, and how many are still sealed away
+// the digger: what the next tunnel still needs, and the tunnels that are open
+$('ds-dig-btn').addEventListener('click', () => {
+	const rows = $('ds-list-rows'); rows.textContent = '';
+	const note = (t) => rows.append(Object.assign(document.createElement('p'), { className: 'ds-note', textContent: t }));
+	const go = (label, cls, tunnel) => { const b = Object.assign(document.createElement('button'), { className: 'bal-btn ' + cls, textContent: label }); b.dataset.tunnel = tunnel.start + tunnel.branch; b.addEventListener('click', () => { newRun(null, tunnel); paused = true; resume(); }); rows.append(b); };
+	if (!camp.seen.digger) { camp.seen.digger = 1; keepCamp(); }
+	const open = camp.dig.open, next = digNext(camp);
+	if (open & 1) { go('Tunnel to the Drowned Cisterns', 'bal-blue', { start: 2, branch: 'cisterns' }); go('Tunnel to the Ember Forge', 'bal-orange', { start: 2, branch: 'forge' }); }
+	if (open & 2) go('Tunnel to the Vaults', 'bal-green', { start: 3, branch: 'cisterns' });
+	if (open) note('A tunnel run starts there with 4 hearts, ' + E.SHORT.BOMBS + ' bombs and ' + E.SHORT.ROPES + ' ropes. It pays half stars, and has its own best' + (camp.best.short ? ' (' + camp.best.short.toLocaleString('en') + ' gold).' : '.'));
+	if (next) {
+		const where = next.n === 1 ? 'the second area' : 'the Vaults';
+		note('"I can dig you a tunnel to ' + where + '. Two things."');
+		note('Gold: ' + next.gold.toLocaleString('en') + ' of ' + next.cost.toLocaleString('en') + '. The gold of every run you end goes into the fund.');
+		note('A pot from above, unbroken, carried down into ' + where + ': ' + (next.pot ? 'done.' : 'not yet.'));
+	} else note('"That is as deep as I dig."');
+	listBack = 'ds-dig-btn'; listBox.hidden = false; mainCol.hidden = true; setFocus(0);
+});
 $('ds-char-btn').addEventListener('click', () => {
 	const rows = $('ds-list-rows'); rows.textContent = '';
 	CREW.forEach((c, i) => {
@@ -266,7 +286,7 @@ window.mpLeaveGuard = () => (run && run.state.phase === 'play' ? { state: 'confi
 
 // ---------------------------------------------------------------- the end of a run
 const endOverlay = $('ds-end');
-let ended = false, freed = 0;   // freed: who this run brought out of a crypt (0: no one new)
+let ended = false, freed = 0, dug = [];   // dug: the tunnels this run's gold opened   // freed: who this run brought out of a crypt (0: no one new)
 const clock = (ticks) => { const sec = Math.floor(ticks / 60); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 /** A run is over (finished, or abandoned for a new one): pay its stars once, keep its replay, tell the watchers. */
 function settle(abandoned) {
@@ -277,9 +297,10 @@ function settle(abandoned) {
 	freed = 0;
 	if (s.rescued && !camp.chars.includes(s.rescued)) { freed = s.rescued; camp.chars.push(freed); n += CW.STARS; }   // out of the crypt and to an exit: they wait at camp now
 	if (n > 0) Stars.earn(n);
-	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level }); keepCamp();
+	dug = digWith(camp, { gold: abandoned ? s.bank.gold : s.p.gold, brought: s.brought });
+	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level, short: !!s.start }); keepCamp();
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
-	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev, { char: s.char, crypt: s.crypt }) : null;
+	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev, { char: s.char, crypt: s.crypt, start: s.start, branch: s.branch }) : null;
 	if (publisher) { const p = publisher; publisher = null; const shown = !/^local-/.test(String(lastReplay)) ? lastReplay : null; setTimeout(() => p.finish({ won: s.phase === 'won', replay: shown }).catch(() => {}), 600); }
 	return n;
 }
@@ -295,6 +316,9 @@ function showEnd() {
 	$('ds-end-gold').textContent = s.p.gold.toLocaleString('en');
 	$('ds-end-stars').textContent = '★ ' + earned;
 	$('ds-end-freed').hidden = !freed; $('ds-end-freed').textContent = freed ? CREW[freed].name + ' waits at camp now. ★ ' + CW.STARS + ' of these are for that.' : '';
+	const tunnelTo = (n) => (n === 1 ? 'the second area' : 'the Vaults');
+	$('ds-end-dig').textContent = (s.start ? 'A tunnel run pays half stars. ' : '') + (dug.length ? 'The digger has opened a tunnel to ' + dug.map(tunnelTo).join(' and to ') + '.' : '');
+	$('ds-end-dig').hidden = !$('ds-end-dig').textContent;
 	$('ds-end-wallet').textContent = '★ ' + Stars.stars().toLocaleString('en') + ' in your star wallet';
 	const watch = $('ds-end-watch'), moment = $('ds-end-moment');
 	watch.hidden = !lastReplay; moment.hidden = !lastReplay || s.phase !== 'dead';
@@ -401,7 +425,7 @@ else toCamp();
 fit();
 loadFont();
 window.__descent = {
-	E, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
+	E, digNext: () => digNext(camp), state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
