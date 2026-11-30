@@ -22,6 +22,7 @@ import { M, height } from './move.js';
 import { KINDS, addThing, thingById } from './things.js';
 import { waterAt } from './liquid.js';
 import { FG, ventPhase } from './forge.js';
+import { eachSeat, sitWho } from './team.js';
 
 const TS = T * SUB;
 export const SE = Object.freeze({ REV: 5, IDOL_LEVEL: 3, WASH: 120, TEMPER: 30, SEAL_GOLD: 5000, SEAL_HP: 4 });
@@ -42,8 +43,7 @@ const overlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && bx < ax + aw
 
 export function stepSecret(s) {
 	if (s.rev < SE.REV) return;
-	const p = s.p, held = thingById(s, p.hold);
-	if (held && held.k === 'idol' && s.secret < 1) s.secret = 1;
+	eachSeat(s, () => { const held = thingById(s, s.p.hold); if (held && held.k === 'idol' && s.secret < 1) s.secret = 1; });
 	for (const th of s.things) {
 		if (th.gone) continue;
 		if (th.k === 'idol' && th.var === 0) {
@@ -56,7 +56,8 @@ export function stepSecret(s) {
 				th.var = 1; th.val = 0; s.secret = Math.max(s.secret, 2);
 				s.fx.push({ k: 'stomp', x: th.x + ((K.w * SUB) >> 1), y: th.y, layer: th.layer, t: 10 });
 			}
-		} else if (th.k === 'relic' && th.layer === s.layer && s.phase === 'play' && overlap(p.x, p.y, M.W, height(p), th.x, th.y, KINDS.relic.w * SUB, KINDS.relic.h * SUB)) {
+		} else if (th.k === 'relic' && s.phase === 'play' && sitWho(s, () => th.layer === s.layer && overlap(s.p.x, s.p.y, M.W, height(s.p), th.x, th.y, KINDS.relic.w * SUB, KINDS.relic.h * SUB))) {
+			const p = s.p;
 			th.gone = 1; s.secret = 4;
 			p.gold += SE.SEAL_GOLD; p.hp = Math.max(p.hp, SE.SEAL_HP); p.ward = 1; p.poison = 0; p.poisonT = 0;
 			s.fx.push({ k: 'stomp', x: th.x, y: th.y, layer: th.layer, t: 10 });

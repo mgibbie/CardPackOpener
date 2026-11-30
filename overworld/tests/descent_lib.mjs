@@ -46,7 +46,7 @@ export function world(rows, opts = {}) {
 		else if (c === 'w' || c === 'm') lv.liquids.push({ x, y, k: c === 'm' ? 1 : 0 });
 	}));
 	if (opts.stall) lv.shop = { ...opts.stall, layer: 0 };
-	return E.runOn(lv, 5);
+	return E.runOn(lv, 5, opts.players);
 }
 export const of = (s, kind) => s.things.filter((t) => t.k === kind && !t.gone);
 export const tileX = (t) => Math.floor((t.x + TH.KINDS[t.k].w * SUB / 2) / TS), tileY = (t) => Math.floor((t.y + TH.KINDS[t.k].h * SUB - 1) / TS);

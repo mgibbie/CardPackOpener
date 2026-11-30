@@ -13,6 +13,7 @@ import { streams } from '../../site/plat/rng.js';
 import { T, EMPTY, isSolid } from './tiles.js';
 import { M, boxSolid, height } from './move.js';
 import { P, KINDS, addThing, breakThing } from './things.js';
+import { sitNear } from './team.js';
 
 const TS = T * SUB;
 export const ST = Object.freeze({
@@ -53,11 +54,13 @@ export function placeStones(s, lv, level) {
 
 /** One tick of every stone: the engine runs it just before the things move. */
 export function stepStones(s) {
-	const p = s.p, w = KINDS.stone.w * SUB, h = KINDS.stone.h * SUB;
+	const w = KINDS.stone.w * SUB, h = KINDS.stone.h * SUB;
 	for (const th of s.things) {
 		if (th.k !== 'stone' || th.gone || th.held) continue;
 		const g = s.grids[th.layer];
 		if (th.st === 0) {
+			sitNear(s, th.x, th.y, th.layer);   // (a team: it minds the nearest)
+			const p = s.p;
 			if (th.layer !== s.layer || s.phase !== 'play' || th.vx !== 0 || th.vy !== 0) continue;
 			const ph = height(p);
 			if (p.y + ph <= th.y - (TS >> 1) || p.y >= th.y + h) continue;                    // not in its row

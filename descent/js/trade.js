@@ -15,6 +15,7 @@ import { Rng } from '../../site/plat/rng.js';
 import { T, GOLD } from './tiles.js';
 import { M, height } from './move.js';
 import { KINDS, hooks, addThing, thingById } from './things.js';
+import { sitWho, unhold } from './team.js';
 
 const TS = T * SUB;
 export const TD = Object.freeze({
@@ -93,12 +94,11 @@ export function openChest(s, th) {
 
 /** One tick of gold, keys and the guild's watch over its stall. */
 export function stepTrade(s) {
-	const p = s.p, ph = height(p);
 	for (const th of s.things) {
 		if (th.gone) continue;
 		// gold: walked into
-		if (th.k === 'gold' && !th.held && th.age >= TD.GRAB_AFTER && th.layer === s.layer && s.phase === 'play' && p.mode !== 'stun' && overlap(p.x, p.y, M.W, ph, ...box(th))) {
-			p.gold += worth(s, th.val); th.gone = 1;
+		if (th.k === 'gold' && !th.held && th.age >= TD.GRAB_AFTER && s.phase === 'play' && sitWho(s, () => th.layer === s.layer && s.p.mode !== 'stun' && overlap(s.p.x, s.p.y, M.W, height(s.p), ...box(th)))) {
+			s.p.gold += worth(s, th.val); th.gone = 1;
 			s.fx.push({ k: 'coin', x: th.x, y: th.y, layer: th.layer, t: 16 });
 			continue;
 		}
@@ -106,7 +106,7 @@ export function stepTrade(s) {
 		if (th.k === 'key') {
 			const lock = s.things.find((b) => b.k === 'box' && !b.gone && b.layer === th.layer && overlap(...box(th), ...box(b)));
 			if (lock) {
-				th.gone = 1; lock.gone = 1; if (p.hold === th.id) p.hold = 0;
+				th.gone = 1; lock.gone = 1; unhold(s, th.id);
 				spawnGold(s, lock.x + (KINDS.box.w * SUB >> 1), lock.y + 4 * SUB, lock.layer, TD.LOCKBOX);
 				s.fx.push({ k: 'shards', x: lock.x + 7 * SUB, y: lock.y + 6 * SUB, layer: lock.layer, t: 18 });
 			}
@@ -114,7 +114,7 @@ export function stepTrade(s) {
 		// the stall: an unpaid item that leaves it is stolen
 		if (th.k === 'item' && th.shop && !th.paid && s.shop) {
 			const tx = fdiv(th.x + 5 * SUB, TS), ty = fdiv(th.y + 5 * SUB, TS), b = s.shop;
-			if (th.layer !== b.layer || tx < b.x0 || tx > b.x1 || ty < b.y0 || ty > b.y1) { th.paid = 1; rob(s); if (th.held) applyItem(s, th); }
+			if (th.layer !== b.layer || tx < b.x0 || tx > b.x1 || ty < b.y0 || ty > b.y1) { th.paid = 1; if (th.held) sitWho(s, () => s.p.hold === th.id); rob(s); if (th.held) applyItem(s, th); }
 		}
 	}
 }

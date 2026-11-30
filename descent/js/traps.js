@@ -14,6 +14,7 @@ import { SUB, fdiv } from '../../site/plat/fixed.js';
 import { T, SPIKES, CRUMBLE, SLAB, ARROW_L, ARROW_R, isSolid } from './tiles.js';
 import { M, height, grounded, floorUnder } from './move.js';
 import { KINDS, addThing, clearTile, breakThing } from './things.js';
+import { eachSeat } from './team.js';
 
 const TS = T * SUB;
 export const TR = Object.freeze({ SEE: 6, ARROW_SPEED: 2300, CRUMBLE_TICKS: 24, SLAB_SEE: 6, SLAB_TICKS: 16 });
@@ -29,8 +30,8 @@ export function landedOnSpikes(s, vyBefore, minSpeed) {
 
 /** The bodies a trap or a ledge can feel: [{ x, y, w, h, layer, floor }] (floor: standing on something). */
 function bodies(s) {
-	const p = s.p, out = [];
-	if (s.phase === 'play') out.push({ x: p.x, y: p.y, w: M.W, h: height(p), layer: s.layer, floor: grounded(p, s.grids[s.layer]) });
+	const out = [];
+	eachSeat(s, () => { const p = s.p; if (s.phase === 'play') out.push({ x: p.x, y: p.y, w: M.W, h: height(p), layer: s.layer, floor: grounded(p, s.grids[s.layer]) }); });
 	for (const th of s.things) {
 		if (th.gone || th.held || th.hang || th.k === 'arrow') continue;
 		const K = KINDS[th.k], moving = th.vx !== 0 || th.vy !== 0, alive = K.creature && !th.dead;

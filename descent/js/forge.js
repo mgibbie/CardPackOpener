@@ -13,6 +13,7 @@ import { T, VENT, PRESS, SLAB, isSolid } from './tiles.js';
 import { M, height } from './move.js';
 import { hurtPlayer, hurtCreature } from './harm.js';
 import { KINDS, ignite, breakThing } from './things.js';
+import { eachSeat } from './team.js';
 
 const TS = T * SUB;
 export const FG = Object.freeze({
@@ -40,9 +41,9 @@ const overlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && bx < ax + aw
 export function stepForge(s) {
 	const m = s.lvl.machines;
 	if (!m || (!m.vents.length && !m.presses.length)) return;
-	const g = s.grids[0], p = s.p, ph = height(p);
+	const g = s.grids[0];
 	const zone = (x0, y0, w, h, fn) => {   // everything in a box of the front layer
-		if (s.layer === 0 && s.phase === 'play' && overlap(x0, y0, w, h, p.x, p.y, M.W, ph)) fn(null);
+		eachSeat(s, () => { if (s.layer === 0 && s.phase === 'play' && overlap(x0, y0, w, h, s.p.x, s.p.y, M.W, height(s.p))) fn(null); });
 		for (const th of s.things) if (!th.gone && th.layer === 0 && !th.held && overlap(x0, y0, w, h, th.x, th.y, KINDS[th.k].w * SUB, KINDS[th.k].h * SUB)) fn(th);
 	};
 	for (const v of m.vents) {
