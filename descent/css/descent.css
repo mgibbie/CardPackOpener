@@ -67,3 +67,6 @@ body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index:
 /* ---- the boards */
 .ds-board { display: flex; flex-direction: column; gap: 6px; }
 .ds-board-me { outline: 2px solid var(--bal-attn, #ff9a00); }
+
+/* ---- the training course's line */
+.ds-toast.ds-hint { top: auto; bottom: max(64px, env(safe-area-inset-bottom)); border-color: #2c7f7a; font-size: 18px; }

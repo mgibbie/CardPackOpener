@@ -148,7 +148,8 @@ try {
 	const list = () => ({ shown: !document.getElementById('ds-list').hidden, rows: [...document.querySelectorAll('#ds-list-rows button')].map((b) => b.textContent), focus: (document.querySelector('#ds-list .ds-focus') || {}).textContent, btn: document.getElementById('ds-char-btn').textContent, btnShown: !document.getElementById('ds-char-btn').hidden });
 
 	const t = await open('/descent/'); await t.frames(3);
-	await t.page.keyboard.press('ArrowDown'); await t.page.keyboard.press('KeyZ'); await t.frames(2);
+	{ const ids = await t.D(() => [...document.querySelectorAll('#ds-pause-main button:not([hidden])')].map((b) => b.id)); for (let i = 0; i < ids.indexOf('ds-char-btn'); i++) await t.page.keyboard.press('ArrowDown'); }
+	await t.page.keyboard.press('KeyZ'); await t.frames(2);
 	const first = await t.D(list);
 	await t.page.keyboard.press('ArrowDown'); await t.page.keyboard.press('KeyZ'); await t.frames(2);   // a sealed one: nothing happens
 	const stillOpen = await t.D(list), char0 = await t.D(() => window.__descent.camp().char);
@@ -161,7 +162,8 @@ try {
 	A(run1.who.char === 0 && run1.who.crypt === 1 && !run1.who.btn && run1.paid === run1.base + 5 && J(run1.chars) === '[0,1]' && run1.freedShown && /The Lamplighter waits at camp/.test(run1.freed), 'page: a run that brought the Lamplighter to an exit unlocks them and pays 5 stars more; the end panel says so', J(run1));
 	// back to camp, pick them by keyboard, play as them
 	await t.D(() => document.getElementById('ds-end-camp').click()); await t.frames(2);
-	await t.page.keyboard.press('ArrowDown'); await t.page.keyboard.press('KeyZ'); await t.frames(2);
+	{ const ids = await t.D(() => [...document.querySelectorAll('#ds-pause-main button:not([hidden])')].map((b) => b.id)); for (let i = 0; i < ids.indexOf('ds-char-btn'); i++) await t.page.keyboard.press('ArrowDown'); }
+	await t.page.keyboard.press('KeyZ'); await t.frames(2);
 	await t.page.keyboard.press('ArrowDown'); await t.page.keyboard.press('KeyZ'); await t.frames(2);
 	const picked = await t.D(list), saved = await t.D(() => JSON.parse(localStorage.getItem('magepunk_descent_camp_v1')));
 	A(!picked.shown && picked.btn === 'Playing: The Lamplighter' && saved.char === 1 && J(saved.chars) === '[0,1]', 'page: now they can be picked (by keyboard), and the choice is saved', J([picked.btn, saved.char, saved.chars]));

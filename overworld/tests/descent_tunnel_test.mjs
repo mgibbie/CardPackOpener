@@ -131,7 +131,8 @@ try {
 
 	// a new camp: the digger says what is needed
 	const c1 = await browser.createBrowserContext(), t = await open(c1, '/descent/'); await t.frames(3);
-	await t.page.keyboard.press('ArrowDown'); await t.page.keyboard.press('ArrowDown'); await t.frames(2);
+	{ const ids = await t.D(() => [...document.querySelectorAll('#ds-pause-main button:not([hidden])')].map((b) => b.id)); for (let i = 0; i < ids.indexOf('ds-dig-btn'); i++) await t.page.keyboard.press('ArrowDown'); }
+	await t.frames(2);
 	const onDig = await t.D(() => (document.querySelector('#ds-pause .ds-focus') || {}).id);
 	await t.page.keyboard.press('KeyZ'); await t.frames(2);
 	const first = await t.D(list), seen = await t.D(() => window.__descent.camp().seen.digger);
