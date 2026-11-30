@@ -16,6 +16,7 @@ import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
 import { thingToPick } from './things.js';
+import { TD } from './trade.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
@@ -146,6 +147,7 @@ function showEnd() {
 	$('ds-end-recap').textContent = s.phase === 'won' ? 'The Gearmaw waits below. (Coming next.)' : (s.death && s.death.text) || '';
 	$('ds-end-level').textContent = E.AREA + ', level ' + s.level + ' of ' + E.LEVELS;
 	$('ds-end-time').textContent = clock(s.total);
+	$('ds-end-gold').textContent = s.p.gold.toLocaleString('en');
 	endOverlay.hidden = false; $('ds-again').classList.add('ds-focus');
 	sfx.play(s.phase === 'won' ? 'chips1' : 'cancel');
 }
@@ -204,7 +206,11 @@ function promptText() {
 		if (s.p.hold || s.p.mode === 'stun' || !thingToPick(s)) return '';
 		return (source === 'touch' ? 'Down + Swing' : source === 'pad' ? 'Down + B' : keyLabel('down').split('/')[0] + ' + ' + keyLabel('cancel')) + '  Pick up';
 	}
-	const what = at.kind === 'exit' ? 'Go deeper' : run.state.layer ? 'Step back out' : 'Step behind';
+	const s = run.state, gold = (n) => n.toLocaleString('en') + ' gold';
+	const what = at.kind === 'exit' ? 'Go deeper'
+		: at.kind === 'buy' ? (s.p.gold >= at.th.price ? 'Buy ' + TD.ITEMS[at.th.it].name + ' · ' + gold(at.th.price) : TD.ITEMS[at.th.it].name + ' cost ' + gold(at.th.price))
+		: at.kind === 'chest' ? 'Open' : at.kind === 'ride' ? 'Ride' : at.kind === 'off' ? 'Get off'
+		: s.layer ? 'Step back out' : at.door && at.door.kind === 'stall' ? 'Step behind (a stall)' : 'Step behind';
 	return (source === 'touch' ? '🚪' : source === 'pad' ? 'R' : keyLabel('next')) + '  ' + what;
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no screen shake
@@ -218,7 +224,7 @@ function frame(now) {
 		while (acc >= TICK_MS && n < 5) { tick(mask()); acc -= TICK_MS; n++; }
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
-	R.draw(run.state, { time: now, prompt: paused || ended ? '' : promptText(), calm });
+	R.draw(run.state, { time: now, prompt: paused || ended || run.state.confirm ? '' : promptText(), calm, yes: source === 'touch' ? 'Jump' : source === 'pad' ? 'A' : keyLabel('confirm'), no: source === 'touch' ? 'Swing' : source === 'pad' ? 'B' : keyLabel('cancel') });
 	requestAnimationFrame(frame);
 }
 

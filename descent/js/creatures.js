@@ -23,6 +23,7 @@ export const C = Object.freeze({
 	SPIDER_UNDER: 14,       // pixels either side of its thread
 	SPIDER_HOP: 55, SPIDER_SEES: 8 * 16,
 	MAW_NEAR: 3 * 16, MAW_REST: 100, MAW_CHEW: 90, MAW_WALK: 90,
+	KEEPER_SPEED: 330, PAL_SPEED: 300,
 	STOMP_BOUNCE: 720, STOMP_REACH: 7,   // pixels of a creature's top that count as landing on it
 	STOMP_AFTER_HIT: 30,    // ticks after being hurt before you can stomp again
 });
@@ -84,6 +85,38 @@ export function think(s, th, K, g, w, h) {
 		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
 		return false;
 	}
+	if (th.k === 'keeper') {
+		if (!onFloor(th, g, w, h)) return false;
+		const to = toPlayer(s, th, w, h);
+		if (to.dx) th.face = sign(to.dx);
+		if (!s.guild.hostile || !to.here) { th.vx = 0; return true; }   // at peace: behind the counter, watching you
+		// hostile: it comes for you, and jumps what is in its way
+		const ahead = th.face > 0 ? th.x + w : th.x - 1;
+		if (isSolid(g.get(fdiv(ahead, TS), fdiv(th.y + h - 1, TS))) && th.cool === 0) { th.vy = -900; th.vx = th.face * C.KEEPER_SPEED; th.cool = 40; return false; }
+		th.x += th.face * C.KEEPER_SPEED;
+		if (boxSolid(g, th.x, th.y, w, h)) th.x -= th.face * C.KEEPER_SPEED;
+		th.vx = 0;
+		return true;
+	}
+	if (th.k === 'pal') {   // a companion: it comes to you when you are near, and hops what it can
+		if (!onFloor(th, g, w, h)) return false;
+		if (th.st === 2) { th.vx = 0; return true; }   // set down and told to stay (until picked up again)
+		const to = toPlayer(s, th, w, h), far = Math.abs(to.dx);
+		if (!to.here || far < 20 * SUB || far > 7 * 16 * SUB || Math.abs(to.dy) > 3 * 16 * SUB) { th.vx = 0; return true; }
+		th.face = sign(to.dx);
+		const ahead = th.face > 0 ? th.x + w : th.x - 1;
+		if (isSolid(g.get(fdiv(ahead, TS), fdiv(th.y + h - 1, TS))) && th.cool === 0) { th.vy = -760; th.vx = th.face * C.PAL_SPEED; th.cool = 30; return false; }
+		th.x += th.face * C.PAL_SPEED;
+		if (boxSolid(g, th.x, th.y, w, h)) th.x -= th.face * C.PAL_SPEED;
+		th.vx = 0;
+		return true;
+	}
+	if (th.k === 'strider') {   // wild: it wanders its ledge. (Ridden, it is carried: bonds.js.)
+		if (!onFloor(th, g, w, h)) return false;
+		if (th.cool > 0) { th.vx = 0; return true; }
+		walk(th, g, w, h, K.speed);
+		return true;
+	}
 	if (th.k === 'maw') {
 		if (!onFloor(th, g, w, h)) return false;
 		if (th.cool > 0) { th.vx = 0; return true; }   // resting after a lunge, or chewing
@@ -103,6 +136,7 @@ export function touch(s, KINDS, input) {
 	for (const th of s.things) {
 		const K = KINDS[th.k];
 		if (!K.creature || th.gone || th.dead || th.held) continue;
+		if (K.friend) continue;                                   // a companion or a strider: neither stomped nor biting
 		const w = K.w * SUB, h = K.h * SUB;
 		// the maw toad eats what it reaches
 		if (th.k === 'maw' && th.stun === 0 && th.cool === 0) {
@@ -121,7 +155,9 @@ export function touch(s, KINDS, input) {
 			continue;
 		}
 		if (th.stun > 0) continue;
+		if (th.k === 'keeper' && !s.guild.hostile) continue;      // a tollkeeper at peace does you no harm
 		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;
+		if (th.k === 'spider' && s.phase === 'play' && !p.poison) { p.poison = 1; p.poisonT = 12 * 60; }   // its bite is poison (bonds.js)
 		const dir = sign(p.x + (M.W >> 1) - (th.x + (w >> 1))) || 1;
 		if (K.bite >= 2) stunPlayer(s, H.STUN, dir * 700, -500, srcBite(th));
 		else if (p.mode !== 'stun') { if (p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle') p.mode = 'air'; p.vx = dir * 520; p.vy = -380; }

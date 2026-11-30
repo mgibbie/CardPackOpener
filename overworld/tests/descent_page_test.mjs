@@ -7,6 +7,8 @@
 //   - stage 2: C throws a bomb (the counter drops, it goes off, rock is gone); Down + X picks up; the touch bomb button
 //   - stage 3: the hearts are drawn; when the run ends the page says how (the recap), how far and how long, the save
 //     is gone, and Z starts a new run
+//   - stage 4: the gold counter; at the counter the prompt names the goods and the price; a chest opens to E; the
+//     question of the bigger offering is drawn and answered by the keys; the end panel shows the gold
 //   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
 //   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
 //     new run and keeps the old save one step back
@@ -125,6 +127,38 @@ try {
 		await t.shot('desktop_behind');
 		A(pr.layer === 'layer' && pr.exit === 'exit' && pr.none === null && doorBtn && behind.layer === 1, 'doors: a layer door and the exit are doors, the entrance is not; E at a layer door steps behind the level', J([pr, doorBtn, behind.layer]));
 		A(t.errors.length === 0, 'keyboard: still no errors', t.errors.slice(0, 2).join(' | '));
+		// ---------- 3d. stage 4: the counter, a chest, the question
+		{
+			const g = await open('/descent/?seed=31', { width: 1280, height: 800 });
+			await g.settled();
+			const r = await g.D(async () => {
+				const d = window.__descent, s = d.state(), TH = await import('/descent/js/things.js'), TS = 4096, feet = s.p.y + 5632, cx = s.p.x + 1280;
+				d.pause(); s.p.gold = 2000;
+				s.things = s.things.filter((t) => t.k !== 'item' && t.k !== 'keeper'); s.shop = null;   // (this level's own stall, if it has one, is put away)
+				// a stall around the adventurer (a test's hand): a crate in their arms, the tollkeeper 2 tiles off
+				const crate = TH.addThing(s, 'item', cx, feet, s.layer, { it: 'ropes', price: 1250, shop: 1 }), keeper = TH.addThing(s, 'keeper', cx + 2 * TS, feet, s.layer);
+				s.shop = { layer: s.layer, x0: 0, x1: 99, y0: 0, y1: 99, keeper: keeper.id }; TH.pickUp(s, crate);
+				d.tick(2, ''); d.run().keyframe();
+				const prompt = d.prompt(), ropes = s.p.ropes;
+				d.tick(1, 'door'); d.tick(2, '');
+				const bought = { gold: s.p.gold, ropes: s.p.ropes - ropes, hostile: s.guild.hostile };
+				s.things = s.things.filter((t) => t !== keeper); s.shop = null;
+				const chest = TH.addThing(s, 'chest', cx, feet, s.layer); d.tick(2, '');
+				const chestPrompt = d.prompt(); d.tick(1, 'door'); d.tick(90, '');
+				s.confirm = { kind: 'offer', id: 0 }; d.run().keyframe();
+				d.resume();
+				return { prompt, bought, chestPrompt, chestGone: !s.things.includes(chest), gold: s.p.gold };
+			});
+			await g.frames(4); await g.shot('desktop_question');
+			const frozen = await g.D(() => window.__descent.state().total); await sleep(200);
+			const stillAsked = await g.D(() => ({ total: window.__descent.state().total, confirm: !!window.__descent.state().confirm }));
+			await g.page.keyboard.press('KeyX'); await g.frames(4);   // Swing: no
+			const answered = await g.D(() => ({ confirm: !!window.__descent.state().confirm, total: window.__descent.state().total }));
+			A(/Buy ropes · 1,250 gold/.test(r.prompt) && r.bought.gold === 750 && r.bought.ropes === 3 && r.bought.hostile === 0, 'guild: at the counter the prompt names the goods and the price, and Door pays', J(r));
+			A(/Open/.test(r.chestPrompt) && r.chestGone && r.gold >= 750, 'chest: the prompt says Open, and Door opens it', J([r.chestPrompt, r.chestGone, r.gold]));
+			A(stillAsked.confirm && stillAsked.total === frozen && !answered.confirm && g.errors.length === 0, 'question: while the game asks, nothing moves; X answers no and play goes on', J([frozen, stillAsked, answered, g.errors.slice(0, 2)]));
+			await g.ctx.close();
+		}
 		// ---------- 3c. stage 3: the end of a run
 		{
 			const e = await open('/descent/?seed=21', { width: 1280, height: 800 });
@@ -133,13 +167,13 @@ try {
 			await e.D(async () => { const HM = await import('/descent/js/harm.js'); HM.hurtPlayer(window.__descent.state(), 99, HM.SRC.spikes, { kill: true }); });   // (a test's hand: the rules are tested elsewhere)
 			await e.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 }).catch(() => {});
 			await e.frames(3); await e.shot('desktop_dead');
-			const end = await e.D(() => ({ shown: !document.getElementById('ds-end').hidden, title: document.getElementById('ds-end-title').textContent, recap: document.getElementById('ds-end-recap').textContent, level: document.getElementById('ds-end-level').textContent, time: document.getElementById('ds-end-time').textContent, saved: !!localStorage.getItem(window.__descent.KEY), total: window.__descent.state().total }));
+			const end = await e.D(() => ({ gold: document.getElementById('ds-end-gold').textContent, shown: !document.getElementById('ds-end').hidden, title: document.getElementById('ds-end-title').textContent, recap: document.getElementById('ds-end-recap').textContent, level: document.getElementById('ds-end-level').textContent, time: document.getElementById('ds-end-time').textContent, saved: !!localStorage.getItem(window.__descent.KEY), total: window.__descent.state().total }));
 			await sleep(200);
 			const still = await e.D(() => window.__descent.state().total);
 			await e.page.keyboard.press('Enter'); await e.frames(2);   // (Enter does not pause a finished run: it starts the next)
 			const fresh = await e.D(() => { const d = window.__descent, s = d.state(); return { phase: s.phase, hp: s.p.hp, hidden: document.getElementById('ds-end').hidden, ended: d.ended(), paused: d.paused(), saved: !!localStorage.getItem(d.KEY), seed: s.seed }; });
 			A(hearts.red > 40 && hearts.hp === 4 && hearts.saved, 'hearts: 4 hearts are drawn; the run is saved while it lasts', J(hearts));
-			A(end.shown && end.title === 'You died' && end.recap === 'Fell on spikes.' && /level 1 of 4/.test(end.level) && /^\d+:\d\d$/.test(end.time) && !end.saved && still === end.total, 'end: when the run ends the page says how, how far and how long; nothing moves; there is no run left to resume', J(end));
+			A(end.shown && end.title === 'You died' && end.recap === 'Fell on spikes.' && /level 1 of 4/.test(end.level) && /^\d+:\d\d$/.test(end.time) && end.gold === '0' && !end.saved && still === end.total, 'end: when the run ends the page says how, how far, how long and the gold; nothing moves; there is no run left to resume', J(end));
 			A(fresh.phase === 'play' && fresh.hp === 4 && fresh.hidden && !fresh.ended && !fresh.paused && fresh.saved && fresh.seed !== 21 && e.errors.length === 0, 'end: a key starts a new run', J([fresh, e.errors.slice(0, 2)]));
 			await e.ctx.close();
 		}
