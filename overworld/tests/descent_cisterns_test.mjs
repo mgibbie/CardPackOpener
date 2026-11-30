@@ -26,7 +26,7 @@ const toExit = (s) => { s.things = []; s.traps = []; s.drops = LQ.noDrops(); Obj
 {
 	const s = E.newRun(21);
 	const places = [E.place(s)]; for (let i = 0; i < 7; i++) { toExit(s); places.push(E.place(s)); }
-	A(J(places) === J(['The Rootworks 1 of 4', 'The Rootworks 2 of 4', 'The Rootworks 3 of 4', 'The Rootworks 4 of 4', 'The Drowned Cisterns 1 of 3', 'The Drowned Cisterns 2 of 3', 'The Drowned Cisterns 3 of 3', 'The Gearmaw']) && E.RULES_REV === 2 && E.levelsOf(s) === 7 && s.lvl.area === 'boss' && !!s.boss, 'route: the Rootworks (4 levels), the Drowned Cisterns (3), then the Gearmaw', J(places));
+	A(J(places) === J(['The Rootworks 1 of 4', 'The Rootworks 2 of 4', 'The Rootworks 3 of 4', 'The Rootworks 4 of 4', 'The Drowned Cisterns 1 of 3', 'The Drowned Cisterns 2 of 3', 'The Drowned Cisterns 3 of 3', 'The Gearmaw']) && s.rev === E.RULES_REV && E.RULES_REV >= 2 && E.levelsOf(s) === 7 && s.lvl.area === 'boss' && !!s.boss, 'route: the Rootworks (4 levels), the Drowned Cisterns (3), then the Gearmaw', J(places));
 	const old = E.newRun(21, 1); for (let i = 0; i < 4; i++) toExit(old);
 	A(old.rev === 1 && E.levelsOf(old) === 4 && E.place(old) === 'The Gearmaw' && !!old.boss, 'route: a run on the old rules still goes from level 4 to the Gearmaw');
 	const saved = JSON.parse(J(E.snapshot(E.newRun(21)))); delete saved.rev; delete saved.lvl.area; delete saved.lvl.feature; delete saved.lvl.spring;
@@ -34,7 +34,7 @@ const toExit = (s) => { s.things = []; s.traps = []; s.drops = LQ.noDrops(); Obj
 	A(back.rev === 1 && E.place(back) === 'The Gearmaw', 'route: a run saved before the Cisterns existed keeps the route it began on');
 	const tape = new Tape(); for (let i = 0; i < 50; i++) tape.push(i % 3);
 	const now = RP.unpack(RP.pack(9, tape)), then = RP.unpack(RP.pack(9, tape, 1));
-	A(now.rev === 2 && then.rev === 1 && RP.unpack(RP.pack(9, tape, 3)) === null && now.tape.length === 50, 'route: a replay says which rules it was played on (one from before the Cisterns reads as the old rules; one from the future is refused)');
+	A(now.rev === E.RULES_REV && then.rev === 1 && RP.unpack(RP.pack(9, tape, E.RULES_REV + 1)) === null && now.tape.length === 50, 'route: a replay says which rules it was played on (one from before the Cisterns reads as the old rules; one from the future is refused)');
 	A(E.stars({ ...s, phase: 'won' }) === 8 + 25 + 0 && E.progress(s) === 7, 'route: a win now pays for 8 levels cleared (and the Gearmaw)', String(E.stars({ ...s, phase: 'won' })));
 }
 

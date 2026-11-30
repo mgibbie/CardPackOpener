@@ -9,6 +9,8 @@
 //   eel         (the Cisterns) lives in water: it patrols its pool and darts at a swimmer. Bites: 1. Out of water it flops.
 //   grasper     (the Cisterns) on a pool's floor. Swim over it and it holds you down for a second and a half: your
 //               breath is the price. The sword makes it let go.
+//   ember       (the Forge) a living coal. It hops at you; its touch burns (1), and it lights the wood it lands on.
+//               Water kills it.
 //   maw toad    big and slow. Lunges when you are close: 2 hearts and knocked flat. It EATS a rat or a threadling it
 //               touches, and then chews for a while with its guard down.
 //
@@ -21,6 +23,8 @@ import { waterAt } from './liquid.js';
 
 /** Bigger wills live in their own files and are handed in here (boss.js imports things.js, which imports this). */
 export const wills = {};
+/** What this file needs from things.js (which imports this file): set by things.js. */
+export const hooks = { light: () => {} };
 
 const TS = T * SUB;
 export const C = Object.freeze({
@@ -92,6 +96,15 @@ export function think(s, th, K, g, w, h) {
 		}
 		if (!onFloor(th, g, w, h)) return false;
 		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
+		return false;
+	}
+	if (th.k === 'ember') {
+		const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
+		if (waterAt(s, th.layer, cx, cy)) { hurtCreature(s, th, 99, 0, 0); return false; }
+		if (s.total % 8 === 0) hooks.light(s, th.layer, cx, fdiv(th.y + h, TS));   // the wood under it catches
+		if (!onFloor(th, g, w, h)) return false;
+		const to = toPlayer(s, th, w, h);
+		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 480; th.vy = -760; th.cool = 50; }
 		return false;
 	}
 	if (th.k === 'eel') {

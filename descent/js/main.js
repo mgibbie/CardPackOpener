@@ -265,7 +265,7 @@ function promptText() {
 		return (source === 'touch' ? 'Down + Swing' : source === 'pad' ? 'Down + B' : keyLabel('down').split('/')[0] + ' + ' + keyLabel('cancel')) + '  Pick up';
 	}
 	const s = run.state, gold = (n) => n.toLocaleString('en') + ' gold';
-	const what = at.kind === 'exit' ? 'Go deeper'
+	const what = at.kind === 'exit' ? (at.to ? 'Go down to ' + E.AREAS[at.to].name.replace(/^The /, 'the ') : 'Go deeper')
 		: at.kind === 'buy' ? (s.p.gold >= at.th.price ? 'Buy ' + TD.ITEMS[at.th.it].name + ' · ' + gold(at.th.price) : TD.ITEMS[at.th.it].name + ' cost ' + gold(at.th.price))
 		: at.kind === 'chest' ? 'Open' : at.kind === 'ride' ? 'Ride' : at.kind === 'off' ? 'Get off'
 		: s.layer ? 'Step back out' : at.door && at.door.kind === 'stall' ? 'Step behind (a stall)' : 'Step behind';

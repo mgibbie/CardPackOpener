@@ -9,7 +9,8 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isClimb } from './tiles.js';
+import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, isSolid, isClimb } from './tiles.js';
+import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
@@ -19,6 +20,7 @@ import { VIEW_W, VIEW_H, DOOR_TICKS, place, areaName, whereIs } from './engine.j
 const AREA_LOOK = {
 	roots: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#5fae5a', topDark: '#356b3a' },
 	cisterns: { rock: ['#25323d', '#2b3a47', '#1f2b35'], lit: '#6f93a6', top: '#4fc3d9', topDark: '#2a7f93' },
+	forge: { rock: ['#3a2c2a', '#433230', '#322624'], lit: '#9a7a6c', top: '#ff8a2a', topDark: '#a04a14' },
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -82,6 +84,12 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(x + 3 * u, y + 3 * u, t - 6 * u, t - 6 * u);
 				ctx.fillStyle = PAL.danger; poly(ctx, [x + 5 * u, y + 5 * u, x + 8 * u, y + 6 * u, x + 5 * u, y + 7 * u]); poly(ctx, [x + 11 * u, y + 5 * u, x + 8.5 * u, y + 6 * u, x + 11 * u, y + 7 * u]);
 				ctx.fillStyle = '#05070a'; ctx.fillRect(mx, y + 9 * u, 5 * u, 4 * u);
+			} else if (v === VENT) {   // a flame vent: an iron grate in its top
+				ctx.fillStyle = PAL.iron; ctx.fillRect(x + 2 * u, y, t - 4 * u, 5 * u);
+				ctx.fillStyle = '#ff8a2a'; for (let i = 0; i < 3; i++) ctx.fillRect(x + (4 + i * 3.5) * u, y + u, 1.5 * u, 3 * u);
+			} else if (v === PRESS) {   // a press: its housing, iron-banded
+				ctx.fillStyle = PAL.iron; ctx.fillRect(x, y + 2 * u, t, t - 2 * u);
+				ctx.fillStyle = PAL.ironLit; ctx.fillRect(x, y + t - 3 * u, t, 3 * u);
 			} else if (v === GOLD) {   // a vein: bright shards in the rock
 				for (let i = 0; i < 4; i++) { const hx = hash(tx, ty, 20 + i), gx = x + (2 + hx % 11) * u, gy = y + (2 + (hx >> 5) % 11) * u; ctx.fillStyle = i % 2 ? PAL.gold : PAL.goldDark; poly(ctx, [gx, gy + 2 * u, gx + 2 * u, gy, gx + 3.5 * u, gy + 2.5 * u, gx + 1.5 * u, gy + 4 * u]); }
 			} else if (v === CRUMBLE) {   // cracked through, paler than sound rock
@@ -154,7 +162,10 @@ export function makeRenderer(canvas) {
 				ctx.beginPath(); ctx.moveTo(cx - w * u / 2, base); ctx.lineTo(cx - w * u / 2, base - (hgt - 7) * u); ctx.lineTo(cx, base - hgt * u); ctx.lineTo(cx + w * u / 2, base - (hgt - 7) * u); ctx.lineTo(cx + w * u / 2, base); ctx.stroke();
 				ctx.globalAlpha = 1;
 			};
-			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
+			if (s.layer === 0) {
+				door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, s.lvl.exit2 ? AREA_LOOK.cisterns.top : PAL.exit, true);
+				if (s.lvl.exit2) door(s.lvl.exit2, AREA_LOOK.forge.top, true);   // the other way down
+			}
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
 			HOSTILE = s.guild.hostile;
 			if (s.layer === 0 && s.drops.x.length) {   // water and magma: each drop a small hard square, the magma bright
@@ -173,6 +184,22 @@ export function makeRenderer(canvas) {
 				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(ax + 1 * u, ay + 10 * u, 4 * u, 6 * u); ctx.fillRect(ax + 11 * u, ay + 10 * u, 4 * u, 6 * u);
 				ctx.fillStyle = PAL.stone; poly(ctx, [ax - 2 * u, ay + 10 * u, ax, ay + 7 * u, ax + 16 * u, ay + 7 * u, ax + 18 * u, ay + 10 * u]);
 				ctx.globalAlpha = 0.55 + 0.35 * Math.sin(time / 500); ctx.fillStyle = PAL.curse; poly(ctx, [ax + 8 * u, ay - 4 * u, ax + 11 * u, ay + 1 * u, ax + 8 * u, ay + 5 * u, ax + 5 * u, ay + 1 * u]); ctx.globalAlpha = 1;
+			}
+			if (s.layer === 0 && s.lvl.machines) {   // the Forge's machinery
+				for (const v of s.lvl.machines.vents) {
+					if (g.get(v.x, v.y) !== VENT) continue;
+					const ph = ventPhase(s, v), vx = (v.x * T + 8) * k - camX, vy = v.y * T * k - camY;
+					if (ph === 'warn') { ctx.fillStyle = Math.floor(time / 70) % 2 ? PAL.fireHot : PAL.fire; ctx.fillRect(vx - 5 * k, vy - 2 * k, 10 * k, 2 * k); }
+					else if (ph === 'on') { let n = 0; while (n < FG.FLAME && !isSolid(g.get(v.x, v.y - 1 - n))) n++; for (let i = 0; i < n; i++) flame(ctx, vx, vy - i * T * k, k * (1.5 - i * 0.3), time + v.x * 31 + i * 200); }
+				}
+				for (const v of s.lvl.machines.presses) {
+					if (g.get(v.x, v.y) !== PRESS) continue;
+					const ph = pressPhase(s, v), n = pressReach(g, v), px0 = v.x * T * k - camX, py0 = (v.y + 1) * T * k - camY;
+					const drop = ph === 'down' ? n * T * k : ph === 'warn' ? Math.round(Math.abs(Math.sin(time / 28)) * 2 * k) : 0;
+					ctx.fillStyle = PAL.stoneDark; ctx.fillRect(px0 + 6 * k, py0, 4 * k, drop);
+					ctx.fillStyle = PAL.iron; ctx.fillRect(px0 + k, py0 + drop - (ph === 'down' ? 7 * k : 0), 14 * k, 7 * k);
+					ctx.fillStyle = ph === 'up' ? PAL.ironLit : PAL.danger; ctx.fillRect(px0 + k, py0 + drop + (ph === 'down' ? -2 * k : 5 * k), 14 * k, 2 * k);
+				}
 			}
 			for (const tr of s.traps) if (tr.l === s.layer && tr.armed) {   // an armed trap: the arrow's tip in its mouth
 				const ax = (tr.dir > 0 ? tr.x * T + 14 : tr.x * T + 2) * k - camX, ay = (tr.y * T + 11) * k - camY;
@@ -198,6 +225,9 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170 }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110 });
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140 });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
+			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220 });
+			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170 });
+			for (const th of s.things) if (th.layer === s.layer && th.k === 'ember' && !th.dead) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: 150 });
 			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190 });   // magma glows
 			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
 			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
@@ -350,7 +380,11 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
-	else if (th.k === 'eel') {
+	else if (th.k === 'ember') {
+		const hop = th.vy !== 0, gl = Math.sin(time / 110 + th.id) > 0;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#a8320f'; poly(ctx, [X(w / 2), Y(hop ? -2 : 0), X(w), Y(h / 2), X(w - 1), Y(h), X(1), Y(h), X(0), Y(h / 2)]);
+		if (!th.dead) { ctx.fillStyle = gl ? PAL.fireHot : PAL.fire; poly(ctx, [X(w / 2), Y(2), X(w - 2), Y(h - 1), X(2), Y(h - 1)]); ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 + th.face) - u / 2, Y(4), u * 1.3, u * 1.3); }
+	} else if (th.k === 'eel') {
 		const f = th.face, wave = Math.sin(time / 90 + th.id) * 1.5;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#1f6f86'; poly(ctx, [X(f > 0 ? 0 : w), Y(3 + wave), X(w / 2), Y(0.5 - wave), X(f > 0 ? w : 0), Y(2), X(f > 0 ? w : 0), Y(4.5), X(w / 2), Y(h + wave), X(f > 0 ? 2 : w - 2), Y(4 + wave)]);
 		ctx.fillStyle = th.dead ? PAL.stone : '#7fe3f5'; poly(ctx, [X(w / 2), Y(1.5 - wave), X(f > 0 ? w : 0), Y(2.5), X(w / 2), Y(3.5)]);

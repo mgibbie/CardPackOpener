@@ -21,7 +21,7 @@ import { SUB, fdiv, approach, isqrt, muldiv, clamp } from '../../site/plat/fixed
 import { T, EMPTY, VINE, ROPE, SPIKES, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
-import { think, touch } from './creatures.js';
+import { think, touch, hooks as creatureHooks } from './creatures.js';
 import { waterAt, magmaAt, blastDrops } from './liquid.js';
 
 const TS = T * SUB;
@@ -65,6 +65,8 @@ export const KINDS = Object.freeze({
 	keeper: { w: 10, h: 20, mass: 5, creature: 1, hp: 6, bite: 2, tough: 1 },   // a tollkeeper of the guild
 	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1, floats: 1 },   // a lost companion (var: hound, owl, cat)
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
+	// (the Ember Forge)
+	ember: { w: 8, h: 8, mass: 1, creature: 1, hp: 1, bite: 1 },      // a living coal: it hops at you, lights what it lands on, and dies in water
 	// (the Drowned Cisterns)
 	eel: { w: 14, h: 6, mass: 2, creature: 1, hp: 2, bite: 1 },      // it lives in water, and comes for a swimmer
 	grasp: { w: 12, h: 8, mass: 4, creature: 1, hp: 2 },             // a grasper: on a pool's floor, it holds a swimmer down
@@ -131,7 +133,7 @@ function physics(b, g, w, h) {
 }
 const fast = (th) => Math.abs(th.vx) >= P.HURT || Math.abs(th.vy) >= P.HURT;
 
-function breakThing(s, th) {
+export function breakThing(s, th) {
 	if (th.gone) return;
 	th.gone = 1; th.held = 0;
 	if (s.p.hold === th.id) s.p.hold = 0;
@@ -406,3 +408,5 @@ export function stepSwing(s) {
 		else { th.vx = p.face * 800; th.vy = -450; th.hang = 0; th.by = 0; th.age = 0; th.why = 'that you knocked'; }
 	}
 }
+
+creatureHooks.light = ignite;

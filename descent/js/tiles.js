@@ -14,10 +14,12 @@ export const ARROW_L = 8;       // a wall block with a face: it shoots one arrow
 export const ARROW_R = 9;
 export const CRUMBLE = 10;      // a ledge that shakes for 0.4 s when stood on, then falls away
 export const GOLD = 11;         // rock with a vein of gold in it: a bomb breaks the gold out
+export const VENT = 12;         // a flame vent (the Ember Forge): solid; fire comes out of its top, on and off (forge.js)
+export const PRESS = 13;        // a press (the Ember Forge): solid, in a roof; it slams down to the floor, on and off
 
-export const isSolid = (v) => v === ROCK || v === BORDER || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === GOLD;
+export const isSolid = (v) => v === ROCK || v === BORDER || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === GOLD || v === VENT || v === PRESS;
 /** A bomb breaks it. */
-export const isBreakable = (v) => v === ROCK || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === SPIKES || v === GOLD;
+export const isBreakable = (v) => v === ROCK || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === SPIKES || v === GOLD || v === VENT || v === PRESS;
 export const isClimb = (v) => v === LADDER || v === VINE || v === ROPE;
 export const isBurnable = (v) => v === LADDER || v === VINE || v === PLATFORM || v === ROPE;
 /** Hangs from the tile above it: gone when that is gone. */
