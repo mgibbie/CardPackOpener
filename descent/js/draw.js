@@ -130,6 +130,8 @@ export function makeRenderer(canvas) {
 	const sctx = shade.getContext('2d'), simg = sctx.createImageData(lights.w, lights.h);
 	const R = {
 		scale: () => k,
+		/** Nothing to show (the camp, between runs). */
+		clear() { ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, canvas.width, canvas.height); },
 		/** A whole-number scale that fits the 400 x 225 view into cssW x cssH at this pixel density. */
 		resize(cssW, cssH, dpr) {
 			const want = Math.max(1, Math.floor(Math.min(cssW / VIEW_W, cssH / VIEW_H) * (dpr || 1)));

@@ -19,7 +19,7 @@
 	<meta name="theme-color" content="#07090c">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/descent.css?v=3">
+	<link rel="stylesheet" href="css/descent.css?v=4">
 </head>
 <body class="bal-page ds-page">
 	<div id="ds-view"><canvas id="ds-canvas" width="400" height="225" aria-label="Descent"></canvas></div>
@@ -45,12 +45,19 @@
 			<div class="ds-col" id="ds-pause-main">
 				<button class="bal-btn bal-green" id="ds-resume">Resume</button>
 				<button class="bal-btn bal-blue" id="ds-how">How to play</button>
+				<button class="bal-btn bal-purple" id="ds-codex-btn">Codex</button>
 				<button class="bal-btn bal-orange" id="ds-replays">Replays</button>
 				<button class="bal-btn bal-red" id="ds-new">New run</button>
+				<button class="bal-btn bal-back" id="ds-to-camp">Back to camp</button>
 			</div>
 			<div id="ds-list" hidden>
 				<div id="ds-list-rows" class="ds-col"></div>
 				<div class="ds-col"><button class="bal-btn bal-back" id="ds-list-back">Back</button></div>
+			</div>
+			<div id="ds-codex" hidden>
+				<p class="ds-recap" id="ds-codex-title">Codex</p>
+				<div id="ds-codex-rows" class="ds-col"></div>
+				<div class="ds-col"><button class="bal-btn bal-back" id="ds-codex-back">Back</button></div>
 			</div>
 			<div id="ds-help" hidden>
 				<table class="ds-keys">
@@ -89,15 +96,17 @@
 			<p class="ds-note" id="ds-end-wallet"></p>
 			<div class="ds-col">
 				<button class="bal-btn bal-green" id="ds-again">New run</button>
+				<button class="bal-btn bal-back" id="ds-end-camp">Back to camp</button>
 				<a class="bal-btn bal-blue" id="ds-end-watch" hidden>Watch the replay</a>
 				<a class="bal-btn bal-orange" id="ds-end-moment" hidden>Watch how it ended</a>
 			</div>
 		</div>
 	</div>
 	<!-- watching: a replay's controls, or who is being watched live (watch.js) -->
+	<div id="ds-toast" class="ds-toast" role="status" hidden></div>
 	<div id="ds-bar" hidden></div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
-	<script type="module" src="js/boot.js?v=5"></script>
+	<script type="module" src="js/boot.js?v=6"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>

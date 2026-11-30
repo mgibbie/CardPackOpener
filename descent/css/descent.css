@@ -54,3 +54,12 @@ body.ds-touch-on #ds-touch { display: block; position: fixed; inset: 0; z-index:
 	#ds-stick { bottom: max(70px, env(safe-area-inset-bottom)); }
 	#ds-buttons { bottom: max(64px, env(safe-area-inset-bottom)); }
 }
+
+/* ---- the Codex */
+.ds-entry { text-align: left; padding: 6px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); }
+.ds-entry-name { color: var(--bal-text, #fff); font-size: 18px; }
+.ds-entry-text { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; line-height: 1.2; }
+.ds-unknown .ds-entry-name, .ds-unknown .ds-entry-text { opacity: 0.45; }
+.ds-panel .bal-btn[hidden] { display: none; }
+.ds-toast { position: fixed; left: 50%; top: max(52px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 22; padding: 6px 14px; border-radius: 8px; background: rgba(11, 14, 18, 0.88); border: 2px solid #5f3fa8; color: #fff; font-family: var(--bal-font, monospace); font-size: 16px; pointer-events: none; max-width: 90vw; text-align: center; }
+.ds-toast[hidden] { display: none; }
