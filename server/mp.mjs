@@ -33,6 +33,7 @@ import { handlePtpvp } from './ptpvp.mjs';
 import { handlePtmap } from './ptmap.mjs'; // Poketactica's map maker: share a made map by code // Poketactica online: 2-4 players, lockstep (the lobby + the action log; the pages play the engine)
 import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
+import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
 import { makeRank } from './pocket_rank.mjs';   // Pocket Enhanced: the ranked ladder (a rating, a monthly season, its stars) // Pocket Enhanced online: the lobby + the match referee (the server plays the match)
 
@@ -940,6 +941,7 @@ const RATE_LIMITS = {
 	'publish-pears': [120, 10_000], 'pears-state': [40, 10_000],
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
 	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000], 'descent-camp-put': [30, 60_000], 'descent-camp-get': [30, 60_000],
+	'descent-run-put': [60, 60_000], 'descent-run-get': [30, 60_000], 'descent-run-clear': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -3979,6 +3981,40 @@ export default async function handler(req, env) {
 			const camp = theirs ? descentMergeCamp(mine, theirs) : mine;
 			if (theirs && JSON.stringify(camp) === JSON.stringify(row.camp)) return json({ ok: true, rev, camp });   // nothing new: no write
 			if (await store.setIfRev(key, { rev: rev + 1, camp, updated_at: Date.now() }, rev)) return json({ ok: true, rev: rev + 1, camp });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
+	// DESCENT's run in progress (descent/js/runsave.js). Exact key `ds:<username>:run` only: {rev, run, prev}.
+	// get -> {rev, run|null}. put {run, over?}: the run is checked field by field (cleanRun: size, format), then kept iff
+	// nothing is stored, or it is the SAME run further on, or it names the stored run as the one it replaces (`over`);
+	// a replaced run stays one step back in `prev`. Otherwise nothing is written and the stored run is sent back
+	// ({ok: false, kept: 'older' | 'other', run}). clear {id}: the run ended; only that very run is cleared.
+	// Every write is a compare-and-set on `rev` (one retry). A stored run of a newer format is never written over.
+	if (action === 'descent-run-get') {
+		const row = await store.get('ds:' + username + ':run');
+		return json({ rev: (row && row.rev) || 0, run: (row && descentCleanRun(row.run)) || null });
+	}
+	if (action === 'descent-run-put') {
+		const mine = descentCleanRun(body.run);
+		if (!mine) return json({ error: 'not a run this server reads' }, 400);
+		const key = 'ds:' + username + ':run';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, theirs = row && descentCleanRun(row.run);
+			if (row && row.run && !theirs) return json({ error: 'the stored run is of a newer format' }, 409);   // (never written over)
+			const what = descentDecideRun(theirs || null, mine, typeof body.over === 'string' ? body.over : '');
+			if (what !== 'write') return json({ ok: what === 'same', kept: what, rev, run: what === 'same' ? null : theirs });
+			const prev = theirs && theirs.id !== mine.id ? theirs : (row && row.prev) || null;
+			if (await store.setIfRev(key, { rev: rev + 1, run: mine, prev, updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1 });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+	if (action === 'descent-run-clear') {
+		const id = typeof body.id === 'string' ? body.id : '', key = 'ds:' + username + ':run';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0;
+			if (!row || !row.run || !id || row.run.id !== id) return json({ ok: true, cleared: false });   // (another run, or none: left alone)
+			if (await store.setIfRev(key, { rev: rev + 1, run: null, prev: row.prev || null, updated_at: Date.now() }, rev)) return json({ ok: true, cleared: true, rev: rev + 1 });
 		}
 		return json({ error: 'busy' }, 409);
 	}
