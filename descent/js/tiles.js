@@ -5,18 +5,22 @@ export const T = 16;            // a tile, in pixels
 export const EMPTY = 0;
 export const ROCK = 1;          // solid; a bomb can break it (stage 2)
 export const BORDER = 2;        // solid; the level's edge, nothing breaks it
-export const LADDER = 3;        // climbable; its top tile is a floor you can stand on
-export const VINE = 4;          // climbable like a ladder (it burns, stage 2)
-export const PLATFORM = 5;      // a floor from above only: jump up through it, Down + Jump drops through
+export const LADDER = 3;        // climbable; its top tile is a floor you can stand on. Wood: it burns
+export const VINE = 4;          // climbable; hangs from rock. It burns, and falls when what holds it is gone
+export const PLATFORM = 5;      // a floor from above only: jump up through it, Down + Jump drops through. Wood: it burns
+export const ROPE = 6;          // climbable; thrown by the adventurer, hangs from where it caught. It burns
 
 export const isSolid = (v) => v === ROCK || v === BORDER;
-export const isClimb = (v) => v === LADDER || v === VINE;
+export const isClimb = (v) => v === LADDER || v === VINE || v === ROPE;
+export const isBurnable = (v) => v === LADDER || v === VINE || v === PLATFORM || v === ROPE;
+/** Hangs from the tile above it: gone when that is gone. */
+export const isHanging = (v) => v === VINE || v === ROPE;
 
-/** A floor only from above at (tx, ty): a platform, or the top tile of a ladder or vine. */
+/** A floor only from above at (tx, ty): a platform, or the top tile of a ladder. (A vine or a rope is nothing to stand on.) */
 export const isLedge = (g, tx, ty) => {
 	const v = g.get(tx, ty);
 	if (v === PLATFORM) return true;
-	if (!isClimb(v)) return false;
+	if (v !== LADDER) return false;
 	const up = g.get(tx, ty - 1);
 	return !isClimb(up) && !isSolid(up);
 };

@@ -189,7 +189,23 @@ function build(seed, level, attempt) {
 		if (isSolid(back.get(d.x, d.y - 1))) back.set(d.x, d.y - 1, EMPTY);
 		if (!isSolid(back.get(d.x, d.y + 1)) && !isLedge(back, d.x, d.y + 1)) back.set(d.x, d.y + 1, PLATFORM);   // (boards: a tunnel may run under it)
 	}
-	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt };
+	// ---- things: rocks, pots and skulls on reachable floor, pots hung from vines, a few cave rats
+	const trng = S('things:' + level + ':' + attempt), things = [];
+	const near = (a, b, d) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) <= d;
+	const cells = [];
+	for (let y = 2; y < LEVEL_H - 1; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
+		const c = { x, y };
+		if (front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && R.on(x, y) && !near(c, entrance, 2) && !near(c, exit, 1) && !doors.some((d) => near(c, d, 1))) cells.push(c);
+	}
+	trng.shuffle(cells);
+	const nItems = Math.min(cells.length, trng.range(8, 14));
+	for (let i = 0; i < nItems; i++) things.push({ k: ['rock', 'pot', 'skull'][trng.weighted([4, 4, 2])], x: cells[i].x, y: cells[i].y, hang: 0 });
+	const far = cells.slice(nItems).filter((c) => !near(c, entrance, 10)), nRats = Math.min(far.length, trng.range(2, 4));
+	for (let i = 0; i < nRats; i++) things.push({ k: 'rat', x: far[i].x, y: far[i].y, hang: 0 });
+	for (let y = 2; y < LEVEL_H - 3; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
+		if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && trng.chance(1, 3)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });
+	}
+	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things };
 }
 
 /** The level `level` (1, 2, ...) of the run with this seed. Always succeeds (it tries sub-seeds until one passes). */

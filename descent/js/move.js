@@ -37,7 +37,7 @@ export const BUTTONS = ['left', 'right', 'up', 'down', 'jump', 'swing', 'bomb', 
 export function makePlayer(tx, ty) {
 	return {
 		x: tx * TS + ((TS - M.W) >> 1), y: (ty + 1) * TS - M.H, vx: 0, vy: 0, face: 1,
-		mode: 'air',     // 'ground' | 'air' | 'crawl' | 'hang' | 'mantle' | 'climb'
+		mode: 'air',     // 'ground' | 'air' | 'crawl' | 'hang' | 'mantle' | 'climb' | 'stun' (knocked flat: things.js moves the body)
 		run: 1,          // 1 = running, 0 = walking (Run toggles)
 		coyote: 0, buffer: 0, rise: 0,   // rise: ticks since this jump began (0 = not in a jump's rise)
 		regrab: 0, drop: 0,
@@ -45,10 +45,16 @@ export function makePlayer(tx, ty) {
 		timer: 0,        // mantle ticks left
 		mx: 0, my: 0,    // where the mantle ends
 		look: 0,         // ticks Up (> 0) or Down (< 0) has been held standing still
+		// (stage 2, things.js)
+		hold: 0,         // the id of the thing carried (0 = empty hands)
+		swing: 0, swingCd: 0, swingN: 0,   // sword: ticks left of the swing, ticks until the next, how many so far
+		bombs: 4, ropes: 4,
+		stun: 0,         // ticks left knocked flat (mode 'stun')
+		fy: (ty + 1) * TS,   // where the feet last had support (a long fall from there knocks you flat)
 	};
 }
 
-const height = (p) => (p.mode === 'crawl' ? M.HC : M.H);
+export const height = (p) => (p.mode === 'crawl' || p.mode === 'stun' ? M.HC : M.H);
 
 /** Does the box (x, y, w, h), in subpixels, overlap a solid tile? */
 export function boxSolid(g, x, y, w, h) {
@@ -57,7 +63,7 @@ export function boxSolid(g, x, y, w, h) {
 	return false;
 }
 /** Is there a floor right under a box whose bottom edge is at `bottom`? (Solid rock, or a ledge its feet are exactly on.) */
-function floorUnder(g, x, bottom, w, ledges) {
+export function floorUnder(g, x, bottom, w, ledges) {
 	const x0 = fdiv(x, TS), x1 = fdiv(x + w - 1, TS), ty = fdiv(bottom, TS);
 	for (let tx = x0; tx <= x1; tx++) {
 		if (isSolid(g.get(tx, ty))) return true;
@@ -67,7 +73,7 @@ function floorUnder(g, x, bottom, w, ledges) {
 }
 
 /** Is the adventurer standing on something? */
-export const grounded = (p, g) => p.mode !== 'hang' && p.mode !== 'climb' && p.mode !== 'mantle' && p.vy >= 0 && floorUnder(g, p.x, p.y + height(p), M.W, p.drop === 0);
+export const grounded = (p, g) => p.mode !== 'hang' && p.mode !== 'climb' && p.mode !== 'mantle' && p.mode !== 'stun' && p.vy >= 0 && floorUnder(g, p.x, p.y + height(p), M.W, p.drop === 0);
 
 function moveX(p, g, h) {
 	if (!p.vx) return;

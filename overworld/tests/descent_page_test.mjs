@@ -4,6 +4,7 @@
 //   - controller only (Nintendo layout: the RIGHT face button jumps): the d-pad runs, A jumps, Start pauses, A resumes
 //   - touch only, phone landscape and upright: the thumb pad runs, the Jump button jumps, the gear pauses; upright, the
 //     controls sit under the view and nothing is wider than the screen
+//   - stage 2: C throws a bomb (the counter drops, it goes off, rock is gone); Down + X picks up; the touch bomb button
 //   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
 //   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
 //     new run and keeps the old save one step back
@@ -102,7 +103,7 @@ try {
 		A(p0.paused && p1.total === p0.total && menu.shown && menu.focus === 'ds-resume' && menu.title === 'Paused' && f2 === 'ds-how' && helpOpen && helpShut && !p2.paused && p3.total > p2.total, 'keyboard: Enter pauses (nothing moves); the arrows and Z work the menu, X goes back, Enter resumes', J([p0.paused, p1.total - p0.total, menu, f2, helpOpen, helpShut, p2.paused]));
 		// ---------- 3. the door prompt (the adventurer is put at a door: a test's shortcut)
 		const pr = await t.D(() => {
-			const d = window.__descent, s = d.state(), put = (c) => { s.p.x = c.x * 4096 + 768; s.p.y = (c.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; };
+			const d = window.__descent, s = d.state(), put = (c) => { s.p.x = c.x * 4096 + 768; s.p.y = (c.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; s.p.fy = (c.y + 1) * 4096; };
 			d.pause();
 			put(s.lvl.doors[0]); d.tick(1, ''); const layer = d.E.doorAt(s);
 			put(s.lvl.exit); d.tick(1, ''); const exit = d.E.doorAt(s);
@@ -119,6 +120,29 @@ try {
 		await t.shot('desktop_behind');
 		A(pr.layer === 'layer' && pr.exit === 'exit' && pr.none === null && doorBtn && behind.layer === 1, 'doors: a layer door and the exit are doors, the entrance is not; E at a layer door steps behind the level', J([pr, doorBtn, behind.layer]));
 		A(t.errors.length === 0, 'keyboard: still no errors', t.errors.slice(0, 2).join(' | '));
+		// ---------- 3b. stage 2: a bomb by the keyboard, a pick-up at your feet
+		{
+			const b = await open('/descent/?seed=11', { width: 1280, height: 800 });
+			await b.settled();
+			const rock0 = await b.D(() => { const s = window.__descent.state(); return { bombs: s.p.bombs, things: s.things.length, rock: s.grids[0].count((v) => v === 1) }; });
+			await b.page.keyboard.down('ArrowDown'); await b.frames(3); await b.page.keyboard.press('KeyC'); await b.frames(3); await b.page.keyboard.up('ArrowDown');
+			const lit = await b.D(() => { const s = window.__descent.state(); return { bombs: s.p.bombs, bomb: s.things.filter((t) => t.k === 'bomb').length }; });
+			await b.shot('desktop_bomb');
+			await b.page.keyboard.down('ArrowLeft'); await sleep(700); await b.page.keyboard.up('ArrowLeft');
+			await b.page.waitForFunction(() => window.__descent.state().fx.some((e) => e.k === 'boom'), { timeout: 6000 }).catch(() => {});
+			await b.frames(4); await b.shot('desktop_boom');
+			const after = await b.D(() => { const s = window.__descent.state(); return { rock: s.grids[0].count((v) => v === 1), bomb: s.things.filter((t) => t.k === 'bomb').length }; });
+			// put a rock at the adventurer's feet (a test's hand), and pick it up with Down + X
+			await b.page.waitForFunction(() => window.__descent.state().p.mode === 'ground', { timeout: 8000 }).catch(() => {});
+			const hint = await b.D(async () => { const d = window.__descent, s = d.state(); d.pause(); const TH = await import('/descent/js/things.js'); TH.addThing(s, 'rock', s.p.x + 1280, s.p.y + 5632, s.layer); d.tick(2, ''); d.run().keyframe(); const p = d.prompt(); d.resume(); return p; });
+			await b.frames(3);
+			await b.page.keyboard.down('ArrowDown'); await b.frames(3); await b.page.keyboard.press('KeyX'); await b.frames(3); await b.page.keyboard.up('ArrowDown'); await b.frames(3);
+			const holding = await b.D(() => { const s = window.__descent.state(); const th = s.things.find((t) => t.id === s.p.hold); return th ? th.k : null; });
+			await b.shot('desktop_carry');
+			A(rock0.bombs === 4 && rock0.things >= 10 && lit.bombs === 3 && lit.bomb === 1 && after.bomb === 0 && after.rock < rock0.rock, 'bombs: Down + C sets a bomb at your feet (4 -> 3); it goes off and rock is gone', J([rock0, lit, after]));
+			A(/Pick up/.test(hint) && holding === 'rock' && b.errors.length === 0, 'carry: with something at your feet the page says how to pick it up; Down + X does', J([hint, holding, b.errors.slice(0, 2)]));
+			await b.ctx.close();
+		}
 
 		// ---------- 4. exact resume: play on the test's own clock, save, reload
 		const before = await t.D(() => { const d = window.__descent; d.pause(); d.tick(240, 'right jump'); d.tick(180, 'left'); d.tick(301, 'right'); d.save(); return { hash: d.hash(), total: d.state().total, raw: localStorage.getItem(d.KEY).length }; });
@@ -181,7 +205,11 @@ try {
 		const [rx, ry] = await centre(t.page, '#ds-resume');
 		await t.page.touchscreen.tap(rx, ry); await t.frames(4);
 		const back = await t.st();
-		A(s1.x > s0.x && (air.mode === 'air' || air.y < s1.y) && paused.paused && !back.paused && t.errors.length === 0, `touch ${name}: the thumb pad runs, Jump jumps, the gear pauses, Resume resumes`, J([s0.x, s1.x, air.mode, paused.paused, back.paused, t.errors.slice(0, 2)]));
+		const [bx2, by2] = await centre(t.page, '.ds-tb-bomb');
+		await t.page.touchscreen.tap(bx2, by2); await t.frames(4);
+		const bombs = await t.D(() => window.__descent.state().p.bombs);
+		A(bombs === 3, `touch ${name}: the bomb button throws a bomb`, String(bombs));
+		A(s1.x > s0.x && (air.mode === 'air' || air.y < s1.y) && paused.paused && !back.paused && t.errors.length === 0, `touch ${name}: the thumb pad runs, Jump jumps, the pause button pauses, Resume resumes`, J([s0.x, s1.x, air.mode, paused.paused, back.paused, t.errors.slice(0, 2)]));
 		await t.ctx.close();
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
