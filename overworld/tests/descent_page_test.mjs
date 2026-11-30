@@ -225,6 +225,21 @@ try {
 				await b.D(() => { const d = window.__descent, s = d.state(); s.things = s.things.filter((t) => t.k !== 'stone'); d.run().keyframe(); d.resume(); });
 				A(J(drawn) === '[1,1,1]' && b.errors.length === 0, 'stones: a rolling stone is drawn in each of its states with no page error', J([drawn, b.errors.slice(0, 2)]));
 			}
+			// a current (the Cisterns; currents.js) is drawn through its water (a test's hand pours a little beside you and says it runs)
+			{
+				const wet = await b.D(async () => {
+					const d = window.__descent, s = d.state(); d.pause();
+					const LQ = await import('/descent/js/liquid.js'), tx = Math.floor(s.p.x / 4096), ty = Math.floor((s.p.y + 5632 - 256) / 4096);
+					const keep = { drops: s.drops, currents: s.lvl.currents }; window.__keep = keep;
+					s.drops = LQ.noDrops(); LQ.addDrops(s, (tx - 3) * 16, (ty - 1) * 16, (tx + 4) * 16, (ty + 1) * 16, 0); LQ.recount(s);
+					s.lvl.currents = [{ x0: tx - 3, x1: tx + 3, y0: ty - 1, y1: ty, dir: 1 }];
+					let n = 0; for (let x = tx - 3; x <= tx + 3; x++) for (let y = ty - 1; y <= ty; y++) if (s.wetW[y * s.lvl.w + x] >= 5) n++;
+					return n;
+				});
+				await b.frames(6); await b.shot('desktop_current');
+				await b.D(async () => { const d = window.__descent, s = d.state(), LQ = await import('/descent/js/liquid.js'); s.drops = window.__keep.drops; s.lvl.currents = window.__keep.currents; LQ.recount(s); d.run().keyframe(); d.resume(); });
+				A(wet === 14 && b.errors.length === 0, 'currents: a current is drawn through its water with no page error', J([wet, b.errors.slice(0, 2)]));
+			}
 			await b.ctx.close();
 		}
 

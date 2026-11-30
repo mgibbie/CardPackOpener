@@ -54,6 +54,7 @@ export const ENTRIES = Object.freeze([
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'water', 'Water', 'You sink slowly, and Jump is a stroke upwards. With your head under, your breath lasts 10 seconds.'],
+	[TR, 'current', 'Current', 'A stretch of a pool that runs one way and carries you with it. Swim against it and you gain slowly. Grab a ledge to stop.'],
 	[TR, 'magma', 'Magma', 'Burns for a heart. Going under it is the end. Water turns it to stone.'],
 
 	[P, 'roots', 'The Rootworks', 'Four levels of roots, ladders and vines. Its last level has two ways down.'],
@@ -111,6 +112,9 @@ export function observe(s, seen) {
 	if (s.layer === 0 && s.drops && s.drops.k.length && !(seen.water && seen.magma)) {
 		const d = s.drops;
 		for (let i = 0; i < d.k.length; i++) if (inView(d.x[i] / 256, d.y[i] / 256)) mark(d.k[i] ? 'magma' : 'water');
+	}
+	if (s.layer === 0 && s.lvl.currents && !seen.current) for (const c of s.lvl.currents) {   // a current, where its water is on screen
+		for (let ty = c.y0; ty <= c.y1 && !seen.current; ty++) for (let tx = c.x0; tx <= c.x1; tx++) if (inView(tx * T + 8, ty * T + 8) && s.wetW && s.wetW[ty * s.lvl.w + tx] >= 5) { mark('current'); break; }
 	}
 	// the secret route: a step is written down only once it has been done
 	if (s.secret >= 1) mark('idol');

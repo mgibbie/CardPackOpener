@@ -22,7 +22,7 @@ const HALL = (e, extra = {}) => { const rows = ['########################', '#..
 
 // ---------- the rules
 {
-	A(E.RULES_REV === 8 && ST.REV === 8 && RP.REPLAY_FORMAT === 8, 'rules: the stones came with rules 8');
+	A(E.RULES_REV >= 8 && ST.REV === 8 && RP.REPLAY_FORMAT >= 8, 'rules: the stones came with rules 8');
 	const now = E.newRun(21), old = E.newRun(21, 7);
 	for (const s of [now, old]) for (let i = 0; i < 7; i++) through(s, s.lvl.exit);
 	const rest = (s) => J(s.things.filter((t) => t.k !== 'stone').map((t) => [t.k, t.x, t.y, t.layer]));
@@ -119,7 +119,7 @@ const HALL = (e, extra = {}) => { const rows = ['########################', '#..
 	const seen = {}, w = HALL(8); stone(w, 12, 4);
 	A(CX.BY_ID.stone && CX.BY_ID.stone.name === 'Rolling stone' && CX.observe(w, seen).includes('stone') && seen.stone === 1, 'exact: the Codex knows a rolling stone when it sees one');
 	const tape = new Tape(); for (let i = 0; i < 40; i++) tape.push(i % 3);
-	const packed = RP.pack(77, tape), back = RP.unpack(packed), old = RP.unpack(RP.pack(77, tape, 7));
+	const packed = RP.pack(77, tape, 8), back = RP.unpack(packed), old = RP.unpack(RP.pack(77, tape, 7));
 	A(back && back.rev === 8 && back.seed === 77 && old && old.rev === 7, 'exact: a replay carries rules 8; one of rules 7 is still read as rules 7', J([back && back.rev, old && old.rev]));
 }
 

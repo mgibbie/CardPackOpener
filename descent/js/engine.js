@@ -34,6 +34,7 @@ import { noDrops, addDrops, recount, stepLiquids } from './liquid.js';
 import { findMachines, stepForge } from './forge.js';
 import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
 import { ST, placeStones, stepStones } from './stones.js';
+import { CU, findCurrents, stepCurrents } from './currents.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -44,7 +45,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 8;
+export const RULES_REV = 9;
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
 export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
@@ -75,6 +76,7 @@ function load(s, lv, level) {
 	s.grids = [lv.front, lv.back];
 	const here = whereIs(s, level);
 	s.lvl = { seal: s.rev >= SE.REV && here.area === 'vaults' && here.n === here.of && lv.area === 'vaults' && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, exit2: s.rev >= 3 && level === AREAS.roots.levels && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, machines: findMachines(lv.front), area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
+	s.lvl.currents = s.rev >= CU.REV && lv.area === 'cisterns' ? findCurrents(s.seed, lv, level) : [];
 	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
 	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
 	s.p.air = 600; s.p.swim = 0; s.p.ward = old ? old.ward || 0 : 0;
@@ -212,6 +214,7 @@ export function step(s, mask) {
 	stepBonds(s);
 	if (s.lvl.spring && s.t % 4 === 0 && s.drops.x.length < 1200) { const d = s.drops; d.x.push(s.lvl.spring.x * TS + (TS >> 1) + ((s.t >> 2) % 5 - 2) * 2 * SUB); d.y.push(s.lvl.spring.y * TS + 3 * SUB); d.vx.push(0); d.vy.push(0); d.k.push(0); }   // a flooding level's spring
 	stepLiquids(s);
+	stepCurrents(s);
 	stepTraps(s);
 	stepForge(s);
 	stepSecret(s);
@@ -257,7 +260,7 @@ export function snapshot(s) {
 	return {
 		v: s.v, rev: s.rev, branch: s.branch, archive: s.archive, secret: s.secret, char: s.char, crypt: s.crypt, rescued: s.rescued, start: s.start, brought: s.brought, train: s.train, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
-		lvl: { seal: s.lvl.seal ? { ...s.lvl.seal } : null, exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
+		lvl: { seal: s.lvl.seal ? { ...s.lvl.seal } : null, exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, currents: s.lvl.currents.map((c) => ({ ...c })), spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
 		grids: s.grids.map((g) => g.snapshot()),
 		things: s.things.map(packThing), fires: s.fires.map((f) => ({ ...f })), fx: s.fx.map((e) => ({ ...e })), nextId: s.nextId,
 		cuts: s.cuts.map((c) => ({ ...c })), crumbles: s.crumbles.map((c) => ({ ...c })), traps: s.traps.map((t) => ({ ...t })),
@@ -275,7 +278,7 @@ export function restore(j) {
 		// (a run saved before the Cisterns has no rev: it keeps the route it began on)
 		v: j.v, rev: j.rev || 1, branch: j.branch || '', archive: j.archive || 0, secret: j.secret || 0, char: j.char || 0, crypt: j.crypt || 0, rescued: j.rescued || 0, start: j.start || 0, brought: j.brought || 0, train: j.train || 0, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
 		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
-		lvl: { seal: j.lvl.seal ? { ...j.lvl.seal } : null, exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
+		lvl: { seal: j.lvl.seal ? { ...j.lvl.seal } : null, exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', currents: (j.lvl.currents || []).map((c) => ({ ...c })), spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
 		things: j.things.map(unpackThing), fires: j.fires.map((f) => ({ ...f })), fx: j.fx.map((e) => ({ ...e })), nextId: j.nextId,
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),

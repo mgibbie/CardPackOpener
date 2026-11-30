@@ -189,6 +189,17 @@ export function makeRenderer(canvas) {
 					for (let i = 0; i < d.x.length; i++) { if (d.k[i] !== pass) continue; const dx = d.x[i] / 256 * k, dy = d.y[i] / 256 * k; if (dx < x0 || dy < y0 || dx > x1 || dy > y1) continue; ctx.fillRect(dx - camX - sz / 2, dy - camY - sz / 2, sz, sz); }
 				}
 			}
+			if (s.layer === 0 && s.lvl.currents && s.lvl.currents.length && s.wetW) {   // a current: pale marks running its way through the water
+				const tk = T * k, slide = (time / 9) % T;
+				ctx.fillStyle = 'rgba(225,250,255,0.6)';
+				for (const c of s.lvl.currents) for (let ty = c.y0; ty <= c.y1; ty++) for (let tx = c.x0; tx <= c.x1; tx++) {
+					if (s.wetW[ty * s.lvl.w + tx] < 5) continue;
+					const px = tx * tk - camX, py = ty * tk - camY;
+					if (px < -tk || py < -tk || px > W || py > canvas.height) continue;
+					const off = ((c.dir > 0 ? slide : T - slide) + (ty % 2) * 8) % T, y = py + (5 + (tx % 2) * 6) * k, x = px + off * k, tip = c.dir * 3 * k;
+					poly(ctx, [x, y - 2 * k, x + tip, y, x, y + 2 * k, x - c.dir * k, y]);
+				}
+			}
 			for (const q of s.quakes) {   // the roof is about to let go here
 				ctx.fillStyle = PAL.stone;
 				for (let i = 0; i < 6; i++) { const hx = hash(q.x, i, q.t >> 2); ctx.fillRect((q.x * T + 2 + hx % 12) * k - camX, (2 * T + 6 + (hx >> 4) % 26 + (34 - q.t)) * k - camY, k * 1.4, k * 1.4); }
