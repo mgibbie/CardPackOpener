@@ -27,6 +27,7 @@ import { TD } from './trade.js';
 import { loadCamp, saveCamp, countRun, digWith, digNext } from './camp.js';
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 import { CW, CREW } from './crew.js';
+import { hintAt } from './course.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
@@ -38,6 +39,7 @@ const params = new URLSearchParams(location.search);
 let run = null, paused = false, resumed = null;   // resumed: { level, drift } when this page load picked a run back up
 let full = new Tape();    // every tick of the run since it began (the replay); Run keeps only the tape since its keyframe
 let net = null, publisher = null, paid = false, lastReplay = null;
+let training = false;     // on the training course: not a run (nothing saved, paid, kept or published)
 let atCamp = false;       // between runs: the camp's menu is up and there is no run
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
@@ -49,7 +51,7 @@ let { camp, frozen: campFrozen } = loadCamp(campStore);
 const keepCamp = () => { if (!campFrozen) saveCamp(campStore, camp); };
 
 function save() {
-	if (!run) return;
+	if (!run || training) return;
 	if (run.state.phase !== 'play') { lsDel(KEY); return; }   // a finished run has nothing to resume
 	lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save(), full: full.encode() }));
 }
@@ -60,7 +62,7 @@ function newRun(seed, tunnel) {
 	// who plays, and who lies in this run's crypt: the first adventurer not yet at camp (crew.js)
 	const sealed = [1, 2, 3].find((c) => !camp.chars.includes(c)) || 0;
 	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed, E.RULES_REV, { char: camp.char, crypt: tunnel ? 0 : sealed, ...(tunnel || {}) }));
-	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false;
+	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false; training = false;
 	save();
 	goLive();
 }
@@ -89,6 +91,12 @@ function load() {
 }
 
 // ---------------------------------------------------------------- live: friends watch, and may bet
+/** The training course, from camp (course.js). */
+function startCourse() {
+	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
+	run = new Run(E.ENGINE, E.newCourse());
+	training = true; atCamp = false; ended = false; resumed = null; full = null; paid = true; lastReplay = null;
+}
 /** Signed in, the run is published: its save (a keyframe + the tape since), a label, and what bets need. */
 function goLive() {
 	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
@@ -154,14 +162,14 @@ function showMain() {
 	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
 	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
 	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
-	$('ds-dig-btn').hidden = !atCamp; $('ds-board-btn').hidden = !atCamp;
+	$('ds-dig-btn').hidden = !atCamp; $('ds-board-btn').hidden = !atCamp; $('ds-train-btn').hidden = !atCamp;
 	const who = $('ds-char-btn'); who.hidden = !atCamp; who.textContent = 'Playing: ' + CREW[camp.char].name;
 	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
 }
 /** Between runs: no run, and the camp's menu. */
 function toCamp() {
 	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
-	run = null; atCamp = true; paused = true; ended = false; endOverlay.hidden = true; touch.clear(); latch.clear();
+	run = null; atCamp = true; training = false; paused = true; $('ds-hint').hidden = true; $('ds-hint').textContent = ''; ended = false; endOverlay.hidden = true; touch.clear(); latch.clear();
 	$('ds-pause-title').textContent = 'Camp';
 	$('ds-pause-note').textContent = camp.runs ? camp.runs + (camp.runs === 1 ? ' run' : ' runs') + ' · ' + camp.wins + (camp.wins === 1 ? ' win' : ' wins') + ' · best ' + camp.best.gold.toLocaleString('en') + ' gold' : 'New levels every run, and one life.';
 	showMain(); overlay.hidden = false; setFocus(0);
@@ -224,6 +232,7 @@ async function showBoard(mode) {
 	else box.append(el('p', 'ds-note', 'Finish a run to be on it.'));
 }
 $('ds-board-btn').addEventListener('click', () => showBoard('descent'));
+$('ds-train-btn').addEventListener('click', () => { startCourse(); paused = true; resume(); });
 // the digger: what the next tunnel still needs, and the tunnels that are open
 $('ds-dig-btn').addEventListener('click', () => {
 	const rows = $('ds-list-rows'); rows.textContent = '';
@@ -288,7 +297,7 @@ $('ds-codex-back').addEventListener('click', () => { if (codexGroup) { const g =
 let sureCamp = false;
 $('ds-to-camp').addEventListener('click', () => {
 	const b = $('ds-to-camp');
-	if (!sureCamp && run && run.state.phase === 'play') { sureCamp = true; b.textContent = 'Leave this run? Press again'; return; }
+	if (!sureCamp && run && run.state.phase === 'play' && !training) { sureCamp = true; b.textContent = 'Leave this run? Press again'; return; }
 	sureCamp = false; b.textContent = 'Back to camp';
 	if (run && run.state.phase === 'play') { settle(true); lsDel(KEY); }   // abandoned: it pays what it had banked at its last exit
 	toCamp();
@@ -296,7 +305,7 @@ $('ds-to-camp').addEventListener('click', () => {
 let sure = false;
 $('ds-new').addEventListener('click', () => {
 	const b = $('ds-new');
-	if (!sure && run && run.state.phase === 'play') { sure = true; b.textContent = 'Leave this run? Press again'; return; }
+	if (!sure && run && run.state.phase === 'play' && !training) { sure = true; b.textContent = 'Leave this run? Press again'; return; }
 	sure = false; b.textContent = 'New run';
 	if (run && run.state.phase === 'play') settle(true);   // abandoned: it pays what it had banked at its last exit
 	newRun(); paused = true; resume();
@@ -312,7 +321,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { sav
 addEventListener('pagehide', save);
 addEventListener('mp-switcher-open', () => pause());
 // leaving loses nothing (the run resumes on the same tick), but the switcher still asks (plan section 10)
-window.mpLeaveGuard = () => (run && run.state.phase === 'play' ? { state: 'confirm', message: 'Your run is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
+window.mpLeaveGuard = () => (run && run.state.phase === 'play' && !training ? { state: 'confirm', message: 'Your run is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
 
 // ---------------------------------------------------------------- the end of a run
 const endOverlay = $('ds-end');
@@ -438,6 +447,10 @@ let acc = 0, last = performance.now();
 function frame(now) {
 	const dt = Math.min(250, now - last); last = now;
 	if (!run) { requestAnimationFrame(frame); return; }   // at camp
+	if (training && run.state.phase !== 'play') {   // the course: dying starts it again; the way out leads back to camp
+		if (run.state.phase === 'dead') { startCourse(); paused = true; resume(); }
+		else { toCamp(); $('ds-pause-note').textContent = 'The course is done. The cave is not so kind.'; requestAnimationFrame(frame); return; }
+	}
 	if (!ended && run.state.phase !== 'play') showEnd();
 	if (!paused && !ended) {
 		acc += dt;
@@ -446,6 +459,8 @@ function frame(now) {
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
 	R.draw(run.state, { time: now, prompt: paused || ended || run.state.confirm ? '' : promptText(), calm, yes: source === 'touch' ? 'Jump' : source === 'pad' ? 'A' : keyLabel('confirm'), no: source === 'touch' ? 'Swing' : source === 'pad' ? 'B' : keyLabel('cancel') });
+	const hint = $('ds-hint'), line = training && !paused ? hintAt(Math.floor(run.state.p.x / 256 / 16)) : '';
+	if (hint.textContent !== line) { hint.textContent = line; hint.hidden = !line; }
 	requestAnimationFrame(frame);
 }
 
@@ -457,7 +472,7 @@ else toCamp();
 fit();
 loadFont();
 window.__descent = {
-	E, digNext: () => digNext(camp), state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
+	E, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */

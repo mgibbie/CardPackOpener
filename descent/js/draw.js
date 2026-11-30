@@ -311,7 +311,7 @@ export function makeRenderer(canvas) {
 				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
 			}
 			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
-			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); const wh = whereIs(s), look = AREA_LOOK[wh.area] || AREA_LOOK.roots; words(areaName(s), VIEW_W / 2, 70, 22, PAL.text); words(wh.area === 'boss' ? 'It opens when it hits the wall.' : 'level ' + wh.n + ' of ' + wh.of + (s.lvl.feature ? ' · ' + s.lvl.feature : ''), VIEW_W / 2, 92, 11, look.top); ctx.globalAlpha = 1; }
+			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); const wh = whereIs(s), look = AREA_LOOK[wh.area] || AREA_LOOK.roots; words(s.train ? 'Training' : areaName(s), VIEW_W / 2, 70, 22, PAL.text); words(s.train ? 'nothing here counts' : wh.area === 'boss' ? 'It opens when it hits the wall.' : 'level ' + wh.n + ' of ' + wh.of + (s.lvl.feature ? ' · ' + s.lvl.feature : ''), VIEW_W / 2, 92, 11, look.top); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
 			if (s.confirm) {
 				ctx.fillStyle = 'rgba(10,4,20,0.72)'; ctx.fillRect(0, 60 * k, W, 74 * k);
