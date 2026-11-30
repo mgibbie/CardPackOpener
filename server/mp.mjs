@@ -32,6 +32,7 @@ import { handleRpvp } from './rpets_pvp.mjs';
 import { handlePtpvp } from './ptpvp.mjs';
 import { handlePtmap } from './ptmap.mjs'; // Poketactica's map maker: share a made map by code // Poketactica online: 2-4 players, lockstep (the lobby + the action log; the pages play the engine)
 import { handlePkprof } from './pocket_profile.mjs';
+import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
 import { makeRank } from './pocket_rank.mjs';   // Pocket Enhanced: the ranked ladder (a rating, a monthly season, its stars) // Pocket Enhanced online: the lobby + the match referee (the server plays the match)
 
@@ -938,7 +939,7 @@ const RATE_LIMITS = {
 	// Pair of Pears (/pairofpears/) the same way (publish-pears / pears-state)
 	'publish-pears': [120, 10_000], 'pears-state': [40, 10_000],
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
-	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000],
+	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000], 'descent-camp-put': [30, 60_000], 'descent-camp-get': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -3959,6 +3960,29 @@ export default async function handler(req, env) {
 		const row = await store.get('micasurvivor:' + username);
 		return json({ rev: (row && row.rev) || 0, save: (row && row.save) || null });
 	}
+	// DESCENT's camp (descent/js/camp.js: the Codex, the adventurers at camp, the digger's fund and tunnels, the bests).
+	// Exact key `ds:<username>:camp` only. get -> {rev, camp|null}. put {camp}: the camp is checked field by field
+	// (cleanCamp; a newer format is refused and nothing is written), then MERGED into the stored one (mergeCamp: a union of
+	// what was seen and freed, the further of the digging, the greater of each count), and written iff the row has not
+	// changed meanwhile (setIfRev; one retry). So a put can add to a camp but never take from it. -> {ok, rev, camp} (merged).
+	if (action === 'descent-camp-get') {
+		const row = await store.get('ds:' + username + ':camp');
+		return json({ rev: (row && row.rev) || 0, camp: (row && row.camp) || null });
+	}
+	if (action === 'descent-camp-put') {
+		const mine = descentCleanCamp(body.camp);
+		if (!mine) return json({ error: 'not a camp this server reads' }, 400);
+		const key = 'ds:' + username + ':camp';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, theirs = row && descentCleanCamp(row.camp);
+			if (row && row.camp && !theirs) return json({ error: 'the stored camp is of a newer format' }, 409);   // (never written over)
+			const camp = theirs ? descentMergeCamp(mine, theirs) : mine;
+			if (theirs && JSON.stringify(camp) === JSON.stringify(row.camp)) return json({ ok: true, rev, camp });   // nothing new: no write
+			if (await store.setIfRev(key, { rev: rev + 1, camp, updated_at: Date.now() }, rev)) return json({ ok: true, rev: rev + 1, camp });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
 	if (action === 'micasurvivor-save-put') {
 		const save = body.save;
 		if (!save || typeof save !== 'object' || Array.isArray(save) || typeof save.v !== 'number'

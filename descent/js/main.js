@@ -24,7 +24,7 @@ import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
 import { thingToPick } from './things.js';
 import { TD } from './trade.js';
-import { loadCamp, saveCamp, countRun, digWith, digNext } from './camp.js';
+import { loadCamp, saveCamp, countRun, digWith, digNext, cleanCamp, mergeCamp } from './camp.js';
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 import { CW, CREW } from './crew.js';
 import { hintAt } from './course.js';
@@ -49,6 +49,18 @@ const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) { /* privat
 const campStore = { get: lsGet, set: lsSet };
 let { camp, frozen: campFrozen } = loadCamp(campStore);
 const keepCamp = () => { if (!campFrozen) saveCamp(campStore, camp); };
+/** Signed in, the camp is also the account's: the server merges this camp into its own and answers with both as one. */
+let campSyncing = false, campSynced = 0;
+function syncCamp() {
+	if (!net || !net.isLoggedIn() || campFrozen || campSyncing) return;
+	campSyncing = true;
+	net.call('descent-camp-put', { camp }).then((r) => {
+		const theirs = r && cleanCamp(r.camp);
+		if (!theirs) return;
+		camp = mergeCamp(camp, theirs); keepCamp(); campSynced++;
+		if (atCamp && !mainCol.hidden) showMain();
+	}).catch(() => { /* offline: the device's camp stands, and is sent next time */ }).finally(() => { campSyncing = false; });
+}
 
 function save() {
 	if (!run || training) return;
@@ -105,7 +117,7 @@ function goLive() {
 		bet: () => ({ run: String(run.state.seed), prog: E.progress(run.state), res: run.state.phase === 'won' ? 'win' : run.state.phase === 'dead' ? 'lose' : null }),
 	});
 }
-import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
+import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); syncCamp(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
 
 // ---------------------------------------------------------------- input: one mask a tick
 const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'swing', secondary: 'bomb', context: 'rope', prev: 'run', next: 'door' };
@@ -256,7 +268,7 @@ $('ds-char-btn').addEventListener('click', () => {
 	CREW.forEach((c, i) => {
 		const here = camp.chars.includes(i), b = Object.assign(document.createElement('button'), { className: 'bal-btn ' + (here ? (i === camp.char ? 'bal-green' : 'bal-blue') : 'bal-back'), textContent: here ? c.name + (i === camp.char ? ' · playing' : '') : '??? · sealed in a crypt, somewhere in the Rootworks' });
 		b.dataset.char = String(i);
-		b.addEventListener('click', () => { if (!here) { sfx.play('cancel'); return; } camp.char = i; keepCamp(); backTo('ds-char-btn'); });
+		b.addEventListener('click', () => { if (!here) { sfx.play('cancel'); return; } camp.char = i; keepCamp(); syncCamp(); backTo('ds-char-btn'); });
 		rows.append(b);
 	});
 	rows.append(Object.assign(document.createElement('p'), { className: 'ds-note', textContent: 'They all play the same. Only the look differs.' }));
@@ -337,7 +349,7 @@ function settle(abandoned) {
 	if (s.rescued && !camp.chars.includes(s.rescued)) { freed = s.rescued; camp.chars.push(freed); n += CW.STARS; }   // out of the crypt and to an exit: they wait at camp now
 	if (n > 0) Stars.earn(n);
 	dug = digWith(camp, { gold: abandoned ? s.bank.gold : s.p.gold, brought: s.brought });
-	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level, short: !!s.start }); keepCamp();
+	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level, short: !!s.start }); keepCamp(); syncCamp();
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 	// the boards (signed in): a full run and a tunnel run rank apart. An abandoned run is not a score.
 	if (net && net.isLoggedIn() && !abandoned) net.call('run-score', { mode: s.start ? 'descent_tunnel' : 'descent', gold: s.p.gold, level: s.level, won: s.phase === 'won', who: s.char }).catch(() => {});
@@ -472,7 +484,7 @@ else toCamp();
 fit();
 loadFont();
 window.__descent = {
-	E, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
+	E, syncCamp, campSynced: () => campSynced, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
