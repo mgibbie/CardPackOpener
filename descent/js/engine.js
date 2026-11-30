@@ -42,7 +42,9 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 6;
+export const RULES_REV = 7;
+/** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
+export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
 export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
 /** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken; archive: the sealed door was opened). */
 export const route = (rev, branch, archive) => (rev >= 4 ? (archive ? ['roots', branch || 'cisterns', 'vaults', 'archive'] : ['roots', branch || 'cisterns', 'vaults']) : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
@@ -97,18 +99,29 @@ function load(s, lv, level) {
 	// what was in your hands, and what you were riding, comes down with you (a companion goes home instead)
 	if (ridden && !ridden.gone && !ridden.dead) { const th = addThing(s, 'strider', s.p.x, s.p.y + M.H, 0, { hp: ridden.hp, held: 2 }); s.p.mount = th.id; }
 	if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, s.p.x, s.p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); s.p.hold = th.id; }
+	// what the digger asks for (camp.js): an unbroken pot, carried down into the second area, and into the third
+	if (carried && !carried.gone && carried.k === SHORT.ITEM && here.n === 1 && !s.start) s.brought |= here.area === 'cisterns' || here.area === 'forge' ? 1 : here.area === 'vaults' ? 2 : 0;
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
 }
-const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', archive: 0, secret: 0, char: 0, crypt: 0, rescued: 0, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
+const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', archive: 0, secret: 0, char: 0, crypt: 0, rescued: 0, start: 0, brought: 0, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
 	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 }, drops: noDrops(), wetW: null, wetM: null });
 
 /** opts (crew.js): { char: 0-3 who plays (a look only), crypt: 0-3 who lies in this run's crypt (0: no crypt) }. */
 export function newRun(seed, rev = RULES_REV, opts = null) {
 	const s = blank(seed, rev);
 	if (opts && rev >= CW.REV) { s.char = opts.char >= 0 && opts.char <= 3 ? opts.char | 0 : 0; s.crypt = opts.crypt >= 1 && opts.crypt <= 3 ? opts.crypt | 0 : 0; }
+	if (opts && rev >= SHORT.REV && (opts.start === 2 || opts.start === 3)) {   // a tunnel run: it begins in the second or third area, with the kit
+		s.start = opts.start; s.branch = opts.branch === 'forge' ? 'forge' : 'cisterns';
+		const level = skipped(s) + 1;
+		load(s, makeLevel(s.seed, level, whereIs(s, level).area), level);
+		s.p.bombs = SHORT.BOMBS; s.p.ropes = SHORT.ROPES; s.bank = { levels: level - 1, gold: 0 };
+		return s;
+	}
 	load(s, makeLevel(s.seed, 1), 1);
 	return s;
 }
+/** The levels a tunnel run did not play. */
+export const skipped = (s) => (s.start === 2 ? AREAS.roots.levels : s.start === 3 ? AREAS.roots.levels + AREAS[s.branch || 'cisterns'].levels : 0);
 /** A run on a hand-made level (tests, and later the training course): lv = { w, h, front, back, entrance, exit, doors, things }. */
 export function runOn(lv, seed = 1) {
 	const s = blank(seed);
@@ -229,7 +242,7 @@ function stepAdventurer(s, held, hit) {
 
 export function snapshot(s) {
 	return {
-		v: s.v, rev: s.rev, branch: s.branch, archive: s.archive, secret: s.secret, char: s.char, crypt: s.crypt, rescued: s.rescued, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
+		v: s.v, rev: s.rev, branch: s.branch, archive: s.archive, secret: s.secret, char: s.char, crypt: s.crypt, rescued: s.rescued, start: s.start, brought: s.brought, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
 		lvl: { seal: s.lvl.seal ? { ...s.lvl.seal } : null, exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
 		grids: s.grids.map((g) => g.snapshot()),
@@ -247,7 +260,7 @@ export function restore(j) {
 	if (!j || j.v !== FORMAT) throw new Error('descent: a save of format ' + (j && j.v) + ', this reads ' + FORMAT);
 	const s = {
 		// (a run saved before the Cisterns has no rev: it keeps the route it began on)
-		v: j.v, rev: j.rev || 1, branch: j.branch || '', archive: j.archive || 0, secret: j.secret || 0, char: j.char || 0, crypt: j.crypt || 0, rescued: j.rescued || 0, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
+		v: j.v, rev: j.rev || 1, branch: j.branch || '', archive: j.archive || 0, secret: j.secret || 0, char: j.char || 0, crypt: j.crypt || 0, rescued: j.rescued || 0, start: j.start || 0, brought: j.brought || 0, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
 		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
 		lvl: { seal: j.lvl.seal ? { ...j.lvl.seal } : null, exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
@@ -269,10 +282,11 @@ export const view = (s) => s;
 /** The stars a finished run pays: the levels it cleared, its gold, and the Gearmaw if it fell. */
 export function stars(s) {
 	const won = s.phase === 'won';
-	return (won ? levelsOf(s) + 1 : s.level - 1) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
+	const n = ((won ? levelsOf(s) + 1 : s.level - 1) - skipped(s)) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
+	return s.start ? fdiv(n, 2) : n;   // a tunnel run pays half
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
-export const starsBanked = (s) => s.bank.levels * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER) + (s.archive ? STARS.ARCHIVE : 0);
+export const starsBanked = (s) => { const n = Math.max(0, s.bank.levels - skipped(s)) * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER) + (s.archive ? STARS.ARCHIVE : 0); return s.start ? fdiv(n, 2) : n; };
 /** For spectator bets: the levels cleared so far. */
 export const progress = (s) => (s.phase === 'won' ? levelsOf(s) + 1 : s.level - 1);
 

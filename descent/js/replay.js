@@ -14,7 +14,9 @@ import { Tape } from '../../site/plat/tape.js';
 
 // The first byte is the rules the run was played on (engine.js RULES_REV): 1 = before the Drowned Cisterns existed.
 // From rules 6 a sixth byte follows the seed: who played (bits 0-1) and who lay in the run's crypt (bits 2-3; crew.js).
-export const REPLAY_FORMAT = 6;
+// From rules 7 the same byte also says where a tunnel run began (bits 4-5: 0 the top, 1 the second area, 2 the third)
+// and which way down it took (bit 6: the Forge).
+export const REPLAY_FORMAT = 7;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
@@ -45,7 +47,7 @@ function fromBase64url(text) {
 
 export function pack(seed, tape, rev = REPLAY_FORMAT, opts = null) {
 	const bytes = [rev, seed & 255, (seed >>> 8) & 255, (seed >>> 16) & 255, (seed >>> 24) & 255];
-	if (rev >= CREW_REV) bytes.push(((opts && opts.char) & 3) | (((opts && opts.crypt) & 3) << 2));
+	if (rev >= CREW_REV) bytes.push(((opts && opts.char) & 3) | (((opts && opts.crypt) & 3) << 2) | ((opts && (opts.start === 2 || opts.start === 3) ? opts.start - 1 : 0) << 4) | ((opts && opts.start && opts.branch === 'forge' ? 1 : 0) << 6));
 	const varint = (n) => { while (n >= 128) { bytes.push((n & 127) | 128); n = Math.floor(n / 128); } bytes.push(n); };
 	for (let i = 0; i < tape.runs.length; i += 2) { varint(tape.runs[i]); varint(tape.runs[i + 1]); }
 	return toBase64url(bytes);
@@ -67,7 +69,7 @@ export function unpack(text) {
 		tape.length += count;
 	}
 	if (!tape.length) return null;   // (a run of no ticks is no replay)
-	return { seed, tape, rev: bytes[0], char: crew ? bytes[5] & 3 : 0, crypt: crew ? (bytes[5] >> 2) & 3 : 0 };
+	return { seed, tape, rev: bytes[0], char: crew ? bytes[5] & 3 : 0, crypt: crew ? (bytes[5] >> 2) & 3 : 0, start: crew && ((bytes[5] >> 4) & 3) ? ((bytes[5] >> 4) & 3) + 1 : 0, branch: crew && (bytes[5] & 64) ? 'forge' : 'cisterns' };
 }
 
 // ---------------------------------------------------------------- this device's list
