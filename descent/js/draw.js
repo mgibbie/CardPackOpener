@@ -22,6 +22,7 @@ const AREA_LOOK = {
 	cisterns: { rock: ['#25323d', '#2b3a47', '#1f2b35'], lit: '#6f93a6', top: '#4fc3d9', topDark: '#2a7f93' },
 	forge: { rock: ['#3a2c2a', '#433230', '#322624'], lit: '#9a7a6c', top: '#ff8a2a', topDark: '#a04a14' },
 	vaults: { rock: ['#35322a', '#3d3a30', '#2c2a23'], lit: '#a39a7c', top: '#e8c14a', topDark: '#8a6f1e' },
+	archive: { rock: ['#2c2838', '#342f42', '#25212f'], lit: '#9186ad', top: '#b48cff', topDark: '#5f3fa8' },
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -170,6 +171,12 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) {
 				door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, s.lvl.exit2 ? AREA_LOOK.cisterns.top : PAL.exit, true);
 				if (s.lvl.exit2) door(s.lvl.exit2, AREA_LOOK.forge.top, true);   // the other way down
+				if (s.lvl.seal) {   // the sealed door (secret.js): the idol's shape is cut in it
+					const held = s.things.find((th) => th.id === s.p.hold), open = !!held && held.k === 'idol' && held.var === 1;
+					door(s.lvl.seal, open ? AREA_LOOK.archive.top : '#4a4458', true);
+					const sx = (s.lvl.seal.x * T + 8) * k - camX, sy = (s.lvl.seal.y * T + 16) * k - camY;
+					ctx.fillStyle = open ? AREA_LOOK.archive.top : '#3a3548'; poly(ctx, [sx - 3 * k, sy - 5 * k, sx - 3 * k, sy - 12 * k, sx, sy - 15 * k, sx + 3 * k, sy - 12 * k, sx + 3 * k, sy - 5 * k]);
+				}
 			}
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
 			HOSTILE = s.guild.hostile;
@@ -232,7 +239,7 @@ export function makeRenderer(canvas) {
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
 			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220 });
 			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170 });
-			for (const th of s.things) if (th.layer === s.layer && th.k === 'ember' && !th.dead) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: 150 });
+			for (const th of s.things) if (th.layer === s.layer && !th.gone && ((th.k === 'ember' && !th.dead) || th.k === 'wisp' || th.k === 'relic' || (th.k === 'idol' && th.var === 1))) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.k === 'relic' ? 190 : 150 });
 			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190 });   // magma glows
 			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
 			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
@@ -270,6 +277,10 @@ export function makeRenderer(canvas) {
 			for (let i = 0; i < Math.max(HARM.HEARTS, p.hp); i++) {   // hearts: angular, like everything else
 				const hx = (9 + i * 13) * k, hy = 20 * k; ctx.fillStyle = i < p.hp ? PAL.heart : PAL.heartEmpty;
 				poly(ctx, [hx, hy + 3 * k, hx + 3 * k, hy, hx + 5.5 * k, hy + 2.5 * k, hx + 8 * k, hy, hx + 11 * k, hy + 3 * k, hx + 5.5 * k, hy + 10 * k]);
+			}
+			if (p.ward) {   // the Seal's ward (secret.js): a violet diamond after the hearts
+				const hx = (9 + Math.max(HARM.HEARTS, p.hp) * 13 + 5) * k, hy = 20 * k; ctx.fillStyle = '#b48cff';
+				poly(ctx, [hx, hy, hx + 5 * k, hy + 5 * k, hx, hy + 10 * k, hx - 5 * k, hy + 5 * k]);
 			}
 			{
 				const sec = Math.floor(s.t / 60), late = s.t >= HARM.WARN;
@@ -385,7 +396,22 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
-	else if (th.k === 'slab') {
+	else if (th.k === 'idol') {
+		const whole = th.var === 1, gl = whole ? 0.75 + 0.25 * Math.sin(time / 200) : 1;
+		ctx.globalAlpha = gl; ctx.fillStyle = whole ? '#e8c14a' : '#6d6a62'; poly(ctx, [X(1), Y(h), X(1), Y(3), X(w / 2), Y(0), X(w - 1), Y(3), X(w - 1), Y(h)]); ctx.globalAlpha = 1;
+		ctx.fillStyle = whole ? '#fff3c4' : '#3b3934'; ctx.fillRect(X(2.5), Y(3.5), u * 1.2, u * 1.2); ctx.fillRect(X(w - 3.7), Y(3.5), u * 1.2, u * 1.2);
+		if (!whole) { ctx.strokeStyle = '#0c1013'; ctx.lineWidth = Math.max(1, u * 0.8); ctx.beginPath(); ctx.moveTo(X(w / 2 + 1), Y(0.5)); ctx.lineTo(X(w / 2 - 1), Y(4)); ctx.lineTo(X(w / 2 + 1.5), Y(7)); ctx.lineTo(X(w / 2), Y(h)); ctx.stroke(); }
+	} else if (th.k === 'relic') {
+		const bob = Math.sin(time / 300) * 1.5;
+		ctx.fillStyle = '#5f3fa8'; poly(ctx, [X(w / 2), Y(-2 + bob), X(w), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 1 + bob), X(0), Y(h / 2 - 1 + bob)]);
+		ctx.fillStyle = '#b48cff'; poly(ctx, [X(w / 2), Y(0 + bob), X(w - 2), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 3 + bob), X(2), Y(h / 2 - 1 + bob)]);
+		ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 0.6), Y(h / 2 - 2 + bob), u * 1.2, u * 1.2);
+	} else if (th.k === 'wisp') {
+		const pulse = 0.55 + 0.25 * Math.sin(time / 160 + th.id), away = th.cool > 0;
+		ctx.globalAlpha = away ? 0.3 : pulse; ctx.fillStyle = '#b48cff'; poly(ctx, [X(w / 2), Y(-2), X(w + 1), Y(h / 2), X(w / 2 + 2), Y(h + 2), X(w / 2), Y(h - 1), X(w / 2 - 2), Y(h + 2), X(-1), Y(h / 2)]);
+		ctx.globalAlpha = away ? 0.5 : 1; ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 2.5 + th.face), Y(3.5), u * 1.4, u * 1.4); ctx.fillRect(X(w / 2 + 1 + th.face), Y(3.5), u * 1.4, u * 1.4);
+		ctx.globalAlpha = 1;
+	} else if (th.k === 'slab') {
 		ctx.fillStyle = '#3d3a30'; ctx.fillRect(X(0), Y(0), w * u, h * u);
 		ctx.fillStyle = '#e8c14a'; ctx.fillRect(X(0), Y(h - 3), w * u, 2 * u);
 		ctx.fillStyle = PAL.danger; poly(ctx, [X(w / 2 - 3), Y(h - 6), X(w / 2 + 3), Y(h - 6), X(w / 2), Y(h - 3)]);

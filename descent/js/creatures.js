@@ -13,6 +13,8 @@
 //               Water kills it.
 //   armour      (the Vaults) a suit of armour: a statue until you come within 3 tiles (or strike it). It lifts its head
 //               for half a second, then walks at you, slowly, and never off a ledge. Strikes: 2 hearts and knocked flat.
+//   wisp        (the Hidden Archive) it drifts at you through the rock itself, slowly, and nothing harms it. A touch
+//               costs a heart, and that wisp backs away for 3 seconds.
 //   maw toad    big and slow. Lunges when you are close: 2 hearts and knocked flat. It EATS a rat or a threadling it
 //               touches, and then chews for a while with its guard down.
 //
@@ -38,6 +40,7 @@ export const C = Object.freeze({
 	MAW_NEAR: 3 * 16, MAW_REST: 100, MAW_CHEW: 90, MAW_WALK: 90,
 	KEEPER_SPEED: 330, PAL_SPEED: 300,
 	ARMOUR_WAKE: 3 * 16, ARMOUR_RISE: 30, ARMOUR_SPEED: 120, ARMOUR_SEES: 8 * 16, ARMOUR_REST: 60,
+	WISP_SPEED: 110, WISP_REST: 180,
 	EEL_SPEED: 180, EEL_DART: 420, EEL_SEES: 5 * 16, GRASP_HOLD: 100, GRASP_REST: 120, GRASP_PULL: 240,
 	STOMP_BOUNCE: 720, STOMP_REACH: 7,   // pixels of a creature's top that count as landing on it
 	STOMP_AFTER_HIT: 30,    // ticks after being hurt before you can stomp again
@@ -100,6 +103,16 @@ export function think(s, th, K, g, w, h) {
 		if (!onFloor(th, g, w, h)) return false;
 		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
 		return false;
+	}
+	if (th.k === 'wisp') {
+		th.vx = 0; th.vy = 0;
+		const to = toPlayer(s, th, w, h);
+		if (!to.here || s.phase !== 'play') return true;
+		const dir = th.cool > 0 ? -1 : 1;
+		th.x = clamp(th.x + dir * clamp(to.dx, -C.WISP_SPEED, C.WISP_SPEED), TS, (s.lvl.w - 1) * TS - w);
+		th.y = clamp(th.y + dir * clamp(to.dy, -C.WISP_SPEED, C.WISP_SPEED), TS, (s.lvl.h - 1) * TS - h);
+		if (to.dx) th.face = sign(to.dx);
+		return true;
 	}
 	if (th.k === 'armour') {
 		if (!onFloor(th, g, w, h)) return false;
@@ -211,6 +224,7 @@ export function touch(s, KINDS, input) {
 		if (th.layer !== s.layer || s.phase !== 'play') continue;
 		const ph = height(p);
 		if (!overlap(th.x, th.y, w, h, p.x, p.y, M.W, ph)) continue;
+		if (th.k === 'wisp') { if (th.cool === 0 && hurtPlayer(s, 1, srcBite(th))) th.cool = C.WISP_REST; continue; }   // no stomping a wisp
 		// landing on it: a stomp (also on a stunned one). Not in the moment after a hit: being knocked up by a bite and
 		// coming down on the biter is not a stomp
 		if (p.mode === 'air' && p.vy > 0 && p.inv <= H.BLINK - C.STOMP_AFTER_HIT && p.y + ph - th.y <= C.STOMP_REACH * SUB + p.vy) {

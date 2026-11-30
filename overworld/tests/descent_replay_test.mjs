@@ -17,7 +17,7 @@ const toExit = (s) => { s.things = []; s.traps = []; Object.assign(s.p, MV.makeP
 // ---------- stars
 {
 	const s = E.newRun(3);
-	A(E.stars(s) === 0 && E.starsBanked(s) === 0 && E.progress(s) === 0 && J(E.STARS) === J({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25 }), 'stars: a run that ends on level 1 with no gold pays nothing');
+	A(E.stars(s) === 0 && E.starsBanked(s) === 0 && E.progress(s) === 0 && J(E.STARS) === J({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15 }), 'stars: a run that ends on level 1 with no gold pays nothing');
 	s.p.gold = 4100; toExit(s);
 	const banked = E.starsBanked(s), prog = E.progress(s);
 	s.p.gold = 7900;   // found on level 2, after the exit

@@ -30,6 +30,7 @@ import { arena, thinkBoss, stepBoss } from './boss.js';
 import { wills } from './creatures.js';
 import { noDrops, addDrops, recount, stepLiquids } from './liquid.js';
 import { findMachines, stepForge } from './forge.js';
+import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -39,16 +40,17 @@ export const FORMAT = 1;
 //   2  the Rootworks, the Drowned Cisterns (3 levels), then the Gearmaw
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
-export const RULES_REV = 4;
-export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 } });
-/** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken). */
-export const route = (rev, branch) => (rev >= 4 ? ['roots', branch || 'cisterns', 'vaults'] : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
+//   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
+export const RULES_REV = 5;
+export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
+/** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken; archive: the sealed door was opened). */
+export const route = (rev, branch, archive) => (rev >= 4 ? (archive ? ['roots', branch || 'cisterns', 'vaults', 'archive'] : ['roots', branch || 'cisterns', 'vaults']) : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
 /** How many generated levels a run has before the Gearmaw. */
-export const levelsOf = (s) => route(s.rev, s.branch).reduce((n, a) => n + AREAS[a].levels, 0);
+export const levelsOf = (s) => route(s.rev, s.branch, s.archive).reduce((n, a) => n + AREAS[a].levels, 0);
 /** Where level n of a run is: { area, n (in the area), of } (the Gearmaw's hall: area 'boss'). */
 export function whereIs(s, level = s.level) {
 	let left = level;
-	for (const a of route(s.rev, s.branch)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels }; left -= AREAS[a].levels; }
+	for (const a of route(s.rev, s.branch, s.archive)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels }; left -= AREAS[a].levels; }
 	return { area: 'boss', n: 1, of: 1 };
 }
 export const B = buttons(BUTTONS);
@@ -56,7 +58,7 @@ export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 
 export const LEVELS = 10;                  // a run by today's rules: 4 + 3 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
 export const BOSS_NAME = 'The Gearmaw';
 // stars are paid once, when a run ends (plan section 12): 1 a level cleared, 1 per 2,000 gold, 25 for the Gearmaw
-export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25 });
+export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15 });
 export const DOOR_TICKS = 18;              // a layer door takes this long; nothing else happens meanwhile
 export const AREA = 'The Rootworks';
 const TS = T * SUB;
@@ -66,10 +68,11 @@ function load(s, lv, level) {
 	const old = s.p, carried = old ? thingById(s, old.hold) : null, ridden = old && old.mount ? thingById(s, old.mount) : null;
 	s.level = level; s.t = 0;
 	s.grids = [lv.front, lv.back];
-	s.lvl = { exit2: s.rev >= 3 && level === AREAS.roots.levels && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, machines: findMachines(lv.front), area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
+	const here = whereIs(s, level);
+	s.lvl = { seal: s.rev >= SE.REV && here.area === 'vaults' && here.n === here.of && lv.area === 'vaults' && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, exit2: s.rev >= 3 && level === AREAS.roots.levels && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, machines: findMachines(lv.front), area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
 	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
 	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
-	s.p.air = 600; s.p.swim = 0;
+	s.p.air = 600; s.p.swim = 0; s.p.ward = old ? old.ward || 0 : 0;
 	s.rs = streams(s.seed)('rolls:' + level).state; s.confirm = null; s.asked = 0; s.shop = null;
 	s.boss = lv.boss ? { way: { x: lv.way.x, y: lv.way.y }, dead: 0 } : null; s.quakes = [];
 	s.drops = noDrops(); s.wetW = null; s.wetM = null;
@@ -85,6 +88,7 @@ function load(s, lv, level) {
 		else if (t.roof === 2) addThing(s, t.k, cx, t.y * TS + K.h * SUB + 6 * SUB, t.layer || 0, { ax: t.x, ay: t.y - 2, ...(t.more || {}) });   // on a thread from the roof 2 tiles up
 		else addThing(s, t.k, cx, (t.y + 1) * TS, t.layer || 0, t.more);
 	}
+	if (s.rev >= SE.REV && level === SE.IDOL_LEVEL && lv.area === 'roots' && lv.doors.length) placeIdol(s, lv);
 	if (lv.shop) { const keeper = s.things.find((t) => t.k === 'keeper'); s.shop = { layer: lv.shop.layer === undefined ? 1 : lv.shop.layer, x0: lv.shop.x0, x1: lv.shop.x1, y0: lv.shop.y0, y1: lv.shop.y1, keeper: keeper ? keeper.id : 0 }; }
 	// the guild remembers a robbery: an enforcer stands at the exit of every level after it
 	if (s.guild.hostile) addThing(s, 'keeper', lv.exit.x * TS + (TS >> 1), (lv.exit.y + 1) * TS, 0);
@@ -93,7 +97,7 @@ function load(s, lv, level) {
 	if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, s.p.x, s.p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); s.p.hold = th.id; }
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
 }
-const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
+const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', archive: 0, secret: 0, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
 	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 }, drops: noDrops(), wetW: null, wetM: null });
 
 export function newRun(seed, rev = RULES_REV) {
@@ -124,6 +128,8 @@ export function doorAt(s) {
 	// (the Rootworks' last level has two ways down: each door says where it goes)
 	if (s.layer === 0 && tx === s.lvl.exit.x && ty === s.lvl.exit.y) return { kind: 'exit', to: s.lvl.exit2 ? 'cisterns' : '' };
 	if (s.layer === 0 && s.lvl.exit2 && tx === s.lvl.exit2.x && ty === s.lvl.exit2.y) return { kind: 'exit', to: 'forge' };
+	// (the sealed door, secret.js: it opens only to the restored idol)
+	if (s.layer === 0 && s.lvl.seal && tx === s.lvl.seal.x && ty === s.lvl.seal.y) return hasRestoredIdol(s) ? { kind: 'exit', to: 'archive' } : { kind: 'sealed' };
 	const door = s.lvl.doors.find((d) => d.x === tx && d.y === ty);
 	if (door) return { kind: 'layer', door };
 	const chest = chestAt(s);
@@ -151,13 +157,15 @@ export function step(s, mask) {
 			const at = doorAt(s);
 			if (at && at.kind === 'exit') {
 				companionsHome(s);
-				if (at.to) s.branch = at.to;   // the way down is chosen
+				if (at.to === 'archive') { s.archive = 1; s.secret = Math.max(s.secret, 3); const idol = thingById(s, s.p.hold); if (idol) { idol.gone = 1; s.p.hold = 0; } }   // the door keeps the idol
+					else if (at.to) s.branch = at.to;   // the way down is chosen
 				s.bank = { levels: s.level, gold: s.p.gold };   // what an abandoned run still pays: what you had at the last exit
 				if (s.level > levelsOf(s)) { s.phase = 'won'; return; }   // out of the Gearmaw's hall: the run is won
 				load(s, s.level === levelsOf(s) ? arena() : makeLevel(s.seed, s.level + 1, whereIs(s, s.level + 1).area), s.level + 1);
 				return;
 			}
-			if (at && at.kind === 'buy') buy(s, at.th);
+			if (at && at.kind === 'sealed') s.fx.push({ k: 'twang', x: s.p.x, y: s.p.y, layer: 0, t: 10 });
+				else if (at && at.kind === 'buy') buy(s, at.th);
 			else if (at && at.kind === 'chest') openChest(s, at.th);
 			else if (at && at.kind === 'ride') ride(s, at.th);
 			else if (at && at.kind === 'off') dismount(s);
@@ -173,6 +181,7 @@ export function step(s, mask) {
 	stepLiquids(s);
 	stepTraps(s);
 	stepForge(s);
+	stepSecret(s);
 	stepBoss(s);
 	stepHollowing(s);
 	s.cam = camTarget(s, s.cam, 6);
@@ -213,9 +222,9 @@ function stepAdventurer(s, held, hit) {
 
 export function snapshot(s) {
 	return {
-		v: s.v, rev: s.rev, branch: s.branch, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
+		v: s.v, rev: s.rev, branch: s.branch, archive: s.archive, secret: s.secret, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
-		lvl: { exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
+		lvl: { seal: s.lvl.seal ? { ...s.lvl.seal } : null, exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
 		grids: s.grids.map((g) => g.snapshot()),
 		things: s.things.map(packThing), fires: s.fires.map((f) => ({ ...f })), fx: s.fx.map((e) => ({ ...e })), nextId: s.nextId,
 		cuts: s.cuts.map((c) => ({ ...c })), crumbles: s.crumbles.map((c) => ({ ...c })), traps: s.traps.map((t) => ({ ...t })),
@@ -226,14 +235,14 @@ export function snapshot(s) {
 	};
 }
 /** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
-function older(p) { const o = { ...p }; if (o.swim === undefined) o.swim = 0; if (o.air === undefined) o.air = 600; return o; }
+function older(p) { const o = { ...p }; if (o.swim === undefined) o.swim = 0; if (o.air === undefined) o.air = 600; if (o.ward === undefined) o.ward = 0; return o; }
 export function restore(j) {
 	if (!j || j.v !== FORMAT) throw new Error('descent: a save of format ' + (j && j.v) + ', this reads ' + FORMAT);
 	const s = {
 		// (a run saved before the Cisterns has no rev: it keeps the route it began on)
-		v: j.v, rev: j.rev || 1, branch: j.branch || '', seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
+		v: j.v, rev: j.rev || 1, branch: j.branch || '', archive: j.archive || 0, secret: j.secret || 0, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
 		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
-		lvl: { exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
+		lvl: { seal: j.lvl.seal ? { ...j.lvl.seal } : null, exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
 		things: j.things.map(unpackThing), fires: j.fires.map((f) => ({ ...f })), fx: j.fx.map((e) => ({ ...e })), nextId: j.nextId,
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),
@@ -253,18 +262,18 @@ export const view = (s) => s;
 /** The stars a finished run pays: the levels it cleared, its gold, and the Gearmaw if it fell. */
 export function stars(s) {
 	const won = s.phase === 'won';
-	return (won ? levelsOf(s) + 1 : s.level - 1) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0);
+	return (won ? levelsOf(s) + 1 : s.level - 1) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
-export const starsBanked = (s) => s.bank.levels * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER);
+export const starsBanked = (s) => s.bank.levels * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER) + (s.archive ? STARS.ARCHIVE : 0);
 /** For spectator bets: the levels cleared so far. */
 export const progress = (s) => (s.phase === 'won' ? levelsOf(s) + 1 : s.level - 1);
 
 /** Where a level is, in words: "The Rootworks 2 of 4", or "The Gearmaw". */
-export const place = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + ' ' + w.n + ' of ' + w.of; };
+export const place = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + (w.of > 1 ? ' ' + w.n + ' of ' + w.of : ''); };
 /** The name of the area a run is in. */
 export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name; };
-export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + ' ' + whereIs(s).n) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };
