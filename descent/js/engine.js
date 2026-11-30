@@ -33,6 +33,7 @@ import { COURSE, makeCourse } from './course.js';
 import { noDrops, addDrops, recount, stepLiquids } from './liquid.js';
 import { findMachines, stepForge } from './forge.js';
 import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
+import { ST, placeStones, stepStones } from './stones.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -43,7 +44,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 7;
+export const RULES_REV = 8;
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
 export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
@@ -94,6 +95,7 @@ function load(s, lv, level) {
 	}
 	if (s.rev >= SE.REV && level === SE.IDOL_LEVEL && lv.area === 'roots' && lv.doors.length) placeIdol(s, lv);
 	if (s.rev >= CW.REV && s.crypt && !s.rescued && level === cryptLevel(s.seed) && lv.area === 'roots' && lv.doors && lv.doors.length) placeCrypt(s, lv);
+	if (s.rev >= ST.REV && lv.area === 'vaults' && !lv.boss) placeStones(s, lv, level);
 	if (lv.shop) { const keeper = s.things.find((t) => t.k === 'keeper'); s.shop = { layer: lv.shop.layer === undefined ? 1 : lv.shop.layer, x0: lv.shop.x0, x1: lv.shop.x1, y0: lv.shop.y0, y1: lv.shop.y1, keeper: keeper ? keeper.id : 0 }; }
 	// the guild remembers a robbery: an enforcer stands at the exit of every level after it
 	if (s.guild.hostile) addThing(s, 'keeper', lv.exit.x * TS + (TS >> 1), (lv.exit.y + 1) * TS, 0);
@@ -204,6 +206,7 @@ export function step(s, mask) {
 		if (s.lock === 0) stepAdventurer(s, held, hit);
 	}
 	stepMount(s);
+	stepStones(s);
 	stepThings(s, { jump: held('jump') });
 	stepTrade(s);
 	stepBonds(s);

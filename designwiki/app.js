@@ -3025,7 +3025,7 @@ async function descentView() {
   const areaRows = [
     ['1', b(E.AREAS.roots.name), String(E.AREAS.roots.levels), 'Roots, ladders and vines. Its last level has two ways down.'],
     ['2', h('span', null, b(E.AREAS.cisterns.name), ' or ', b(E.AREAS.forge.name)), String(E.AREAS.cisterns.levels), 'The cyan door: water, eels, graspers. The orange door: magma, flame vents, presses.'],
-    ['3', b(E.AREAS.vaults.name), String(E.AREAS.vaults.levels), 'Falling slabs and suits of armour. Always a key and its lockbox.'],
+    ['3', b(E.AREAS.vaults.name), String(E.AREAS.vaults.levels), 'Falling slabs, rolling stones and suits of armour. Always a key and its lockbox.'],
     ['4', b(E.BOSS_NAME), '1', 'Nothing but a bomb hurts it, and only while it hangs open after charging into a wall.'],
   ];
   const starRows = [

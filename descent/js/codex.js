@@ -50,6 +50,7 @@ export const ENTRIES = Object.freeze([
 	[TR, 'arrow', 'Arrow trap', 'A wall with a face. It shoots one arrow along its row at the first thing that passes.'],
 	[TR, 'crumble', 'Crumbling ledge', 'Shakes for 0.4 seconds when stood on, then falls away.'],
 	[TR, 'slab', 'Slab', 'Shakes when a body passes under it, then falls for 2 hearts. A thrown rock brings it down early.'],
+	[TR, 'stone', 'Rolling stone', 'Shudders when you step into its row, then rolls at you faster than you run: 2 hearts. Jump it. It breaks on the first wall.'],
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'water', 'Water', 'You sink slowly, and Jump is a stroke upwards. With your head under, your breath lasts 10 seconds.'],
@@ -82,7 +83,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', arrow: 'arrow' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
