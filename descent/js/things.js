@@ -23,6 +23,7 @@ import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
 import { think, touch, hooks as creatureHooks } from './creatures.js';
 import { waterAt, magmaAt, blastDrops } from './liquid.js';
+import { eachSeat, unhold } from './team.js';
 
 const TS = T * SUB;
 export const P = Object.freeze({
@@ -145,7 +146,7 @@ const fast = (th) => Math.abs(th.vx) >= P.HURT || Math.abs(th.vy) >= P.HURT;
 export function breakThing(s, th) {
 	if (th.gone) return;
 	th.gone = 1; th.held = 0;
-	if (s.p.hold === th.id) s.p.hold = 0;
+	unhold(s, th.id);
 	fx(s, 'shards', th.x + (kw(th) >> 1), th.y + (kh(th) >> 1), th.layer, 18);
 	if (hooks.onBreak) hooks.onBreak(s, th);
 }
@@ -210,17 +211,18 @@ export function explode(s, cx, cy, layer, bomb) {
 		const K = KINDS[th.k];
 		if (K.boss) { const d0 = { x: th.x, y: th.y, vx: 0, vy: 0 }; if (push(d0, kw(th), kh(th), 1)) hurtCreature(s, th, 3, 0, 0); continue; }
 		if (!push(th, kw(th), kh(th), K.mass)) continue;
-		if (th.held) { th.held = 0; if (s.p.hold === th.id) s.p.hold = 0; }
+		if (th.held) { th.held = 0; unhold(s, th.id); }
 		th.hang = 0; th.by = -1; th.age = P.SAFE; th.why = 'thrown by a blast';
 		if (K.fragile || th.k === 'item') breakThing(s, th);
 		else if (th.k === 'bomb') { if (th.fuse > 4) th.why = 'set off'; th.fuse = Math.min(th.fuse, 4); }
 		if (K.creature) hurtCreature(s, th, K.boss ? 3 : 2, 0, 0);
 		if (K.burns) th.fire = Math.max(th.fire, P.FIRE_THING);
 	}
-	if (s.layer === layer) {
+	eachSeat(s, () => {   // everyone it reaches
+		if (s.layer !== layer) return;
 		const p = s.p, h = height(p), probe = { x: p.x, y: p.y, vx: 0, vy: 0 };
 		if (push(probe, M.W, h, 4)) { const src = srcBlast(!!bomb && bomb.by === 0, !!bomb && bomb.why === 'set off'); hurtPlayer(s, P.BLAST_HURT, src); stunPlayer(s, P.STUN, probe.vx, probe.vy, src); }
-	}
+	});
 	blastDrops(s, cx, cy, layer, P.PUSH_R);
 	fx(s, 'boom', cx, cy, layer, 26);
 	fx(s, 'thud', cx, cy, layer ^ 1, 26);   // through the wall, faintly: the other layer only hears it
@@ -228,21 +230,23 @@ export function explode(s, cx, cy, layer, bomb) {
 
 // ---------------------------------------------------------------- one tick of every thing
 export function stepThings(s, input) {
-	const p = s.p;
-	if (p.mode === 'stun') stepStunned(s);
-	// ---- what the adventurer holds rides in their hands
-	const carried = thingById(s, p.hold);
-	if (carried) {
-		carried.layer = s.layer; carried.vx = 0; carried.vy = 0; carried.hang = 0;
-		carried.x = p.x + ((M.W - kw(carried)) >> 1) + p.face * 5 * SUB; carried.y = p.y + (p.mode === 'crawl' ? -2 : 8) * SUB;
-	}
+	eachSeat(s, () => {
+		const p = s.p;
+		if (p.mode === 'stun') stepStunned(s);
+		// ---- what the adventurer holds rides in their hands
+		const carried = thingById(s, p.hold);
+		if (carried) {
+			carried.layer = s.layer; carried.vx = 0; carried.vy = 0; carried.hang = 0;
+			carried.x = p.x + ((M.W - kw(carried)) >> 1) + p.face * 5 * SUB; carried.y = p.y + (p.mode === 'crawl' ? -2 : 8) * SUB;
+		}
+	});
 	// ---- move
 	for (const th of s.things) {
 		if (th.gone) continue;
 		const K = KINDS[th.k], g = s.grids[th.layer], w = kw(th), h = kh(th);
 		th.age++;
 		if (th.stun > 0) th.stun--;
-		if (th.k === 'bomb' && th.fuse > 0 && --th.fuse === 0) { th.gone = 1; if (p.hold === th.id) p.hold = 0; explode(s, th.x + (w >> 1), th.y + (h >> 1), th.layer, th); continue; }
+		if (th.k === 'bomb' && th.fuse > 0 && --th.fuse === 0) { th.gone = 1; unhold(s, th.id); explode(s, th.x + (w >> 1), th.y + (h >> 1), th.layer, th); continue; }
 		// ---- water and magma (liquid.js): wet things do not burn and a wet fuse is dead; light things float; magma burns
 		{
 			const tx = fdiv(th.x + (w >> 1), TS), ty = fdiv(th.y + (h >> 1), TS);
@@ -304,10 +308,13 @@ export function stepThings(s, input) {
 		}
 	}
 	// ---- and the adventurer: a fast thing knocks them flat at the moment it first touches them
+	// (a.tp: was it touching them last tick. In a team, one bit for each seat.)
+	eachSeat(s, (seat) => {
+	const p = s.p, mine = 1 << seat;
 	for (const a of s.things) {
 		if (a.gone || a.held) { a.tp = 0; continue; }
-		const touching = a.layer === s.layer && overlap(a.x, a.y, kw(a), kh(a), p.x, p.y, M.W, height(p)) ? 1 : 0, first = touching && !a.tp;
-		a.tp = touching;
+		const touching = a.layer === s.layer && overlap(a.x, a.y, kw(a), kh(a), p.x, p.y, M.W, height(p)) ? 1 : 0, first = touching && !(s.team ? a.tp & mine : a.tp);
+		a.tp = s.team ? (touching ? a.tp | mine : a.tp & ~mine) : touching;
 		if (!first || a.hang || !fast(a) || p.mode === 'stun' || (a.by === 0 && a.age < P.SAFE)) continue;
 		if (KINDS[a.k].creature && !a.dead && a.stun === 0) continue;   // alive and willing (a threadling dropping on you): that is its bite, creatures.js
 		const src = srcThing(a, KINDS[a.k].creature);
@@ -322,6 +329,7 @@ export function stepThings(s, input) {
 		const cx = fdiv(p.x + (M.W >> 1), TS), h = height(p);
 		if (burning(s, s.layer, cx, fdiv(p.y + (h >> 1), TS)) || burning(s, s.layer, cx, fdiv(p.y + h - 1, TS)) || burning(s, s.layer, cx, fdiv(p.y + h, TS)) || s.things.some((t) => t.fire > 0 && !t.gone && !t.held && t.layer === s.layer && overlap(t.x, t.y, kw(t), kh(t), p.x, p.y, M.W, h))) hurtPlayer(s, P.FIRE_HURT, SRC.fire);
 	}
+	});
 	if (s.drops.k.length && s.total % 6 === 0) {   // magma lights what burns that it touches
 		const d = s.drops;
 		for (let i = (s.total / 6) % 4; i < d.k.length; i += 4) if (d.k[i]) { const tx = fdiv(d.x[i], TS), ty = fdiv(d.y[i], TS); ignite(s, 0, tx, ty); ignite(s, 0, tx - 1, ty); ignite(s, 0, tx + 1, ty); ignite(s, 0, tx, ty - 1); }
@@ -404,11 +412,12 @@ export function stepSwing(s) {
 	if (p.swing <= 0) return;
 	p.swing--;
 	if (p.swing > P.SWING - 3 || p.swing < 4) return;   // the wind-up and the follow-through hit nothing
+	const tag = s.team ? p.swingN * 4 + s.seat : p.swingN;   // (whose swing, and which)
 	const h = height(p), bx = p.face > 0 ? p.x + M.W : p.x - P.REACH * SUB, by = p.y - 2 * SUB, bw = P.REACH * SUB, bh = h + 2 * SUB;
 	for (const th of s.things) {
-		if (th.gone || th.held || th.layer !== s.layer || th.hitN === p.swingN) continue;
+		if (th.gone || th.held || th.layer !== s.layer || th.hitN === tag) continue;
 		if (!overlap(bx, by, bw, bh, th.x, th.y, kw(th), kh(th))) continue;
-		th.hitN = p.swingN;
+		th.hitN = tag;
 		const K = KINDS[th.k];
 		if (th.id === p.mount || th.k === 'gold') continue;
 		if (hooks.onSwing && hooks.onSwing(s, th)) continue;

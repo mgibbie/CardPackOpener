@@ -18,6 +18,7 @@ import { H, hurtPlayer } from './harm.js';
 import { KINDS, thingById } from './things.js';
 import { TD, roll } from './trade.js';
 import { CW, heroOf } from './crew.js';
+import { eachSeat, sitNear, unhold } from './team.js';
 
 const TS = T * SUB;
 export const BD = Object.freeze({
@@ -62,9 +63,10 @@ export function answer(s, yes) {
 
 /** One tick of the altar, poison, and a companion's part at the exit. */
 export function stepBonds(s) {
-	const p = s.p, altar = s.lvl.shrine;
-	// ---- the altar: what lies still on it is offered
+	const altar = s.lvl.shrine;
+	// ---- the altar: what lies still on it is offered (a team: its boons go to whoever stands nearest)
 	if (altar) {
+		sitNear(s, altar.x * TS + (TS >> 1), altar.y * TS, 0);
 		for (const th of s.things) {
 			const K = KINDS[th.k];
 			if (th.gone || th.held || th.layer !== 0 || !K.creature || th.vx !== 0 || th.vy !== 0) continue;
@@ -74,13 +76,14 @@ export function stepBonds(s) {
 				th.gone = 1; s.favour += BD.FAVOUR[th.k];
 				s.fx.push({ k: 'offer', x: th.x, y: th.y, layer: 0, t: 40 });
 				while (s.favour >= BD.BOON_AT) { s.favour -= BD.BOON_AT; boon(s); }
-			} else if (th.k === 'pal' && !th.dead && s.asked !== th.id && !s.confirm) s.confirm = { kind: 'offer', id: th.id };
+			} else if (th.k === 'pal' && !th.dead && s.asked !== th.id && !s.confirm) s.confirm = s.team ? { kind: 'offer', id: th.id, seat: s.seat } : { kind: 'offer', id: th.id };
 		}
 	}
 	// ---- poison
-	if (p.poison && s.phase === 'play') {
-		if (--p.poisonT <= 0) { p.poisonT = BD.POISON_EVERY; hurtPlayer(s, 1, SRC_POISON, { through: true }); }
-	}
+	eachSeat(s, () => {
+		const p = s.p;
+		if (p.poison && s.phase === 'play' && --p.poisonT <= 0) { p.poisonT = BD.POISON_EVERY; hurtPlayer(s, 1, SRC_POISON, { through: true }); }
+	});
 }
 
 /** A companion at the exit when you leave: each one brought there gives a heart. -> how many */
@@ -91,7 +94,7 @@ export function companionsHome(s) {
 		if (th.k !== 'pal' || th.gone || th.dead) continue;
 		const at = (e) => !!e && th.layer === 0 && Math.abs(th.x + 5 * SUB - (e.x * TS + (TS >> 1))) <= BD.EXIT_NEAR * SUB && Math.abs(th.y - e.y * TS) <= 2 * TS;
 		const near = at(ex) || (s.rev >= CW.REV && at(s.lvl.exit2));   // (either way down, where there are two)
-		if (th.held || near) { n++; th.gone = 1; if (p.hold === th.id) p.hold = 0; if (heroOf(th)) s.rescued = heroOf(th); }   // (an adventurer out of a crypt: crew.js)
+		if (th.held || near) { n++; th.gone = 1; unhold(s, th.id); if (heroOf(th)) s.rescued = heroOf(th); }   // (an adventurer out of a crypt: crew.js)
 	}
 	if (n) { p.hp = Math.min(TD.MAX_HP, p.hp + n); s.saved += n; }
 	return n;

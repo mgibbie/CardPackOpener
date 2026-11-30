@@ -19,6 +19,7 @@ import { buttons } from '../../site/plat/tape.js';
 import { follow } from '../../site/plat/canvas.js';
 import { T } from './tiles.js';
 import { M, BUTTONS, makePlayer, stepPlayer, grounded, height } from './move.js';
+import { TEAM, makeSeat, sit, goldOf, viewOf } from './team.js';
 import { makeLevel } from './gen.js';
 import { P, KINDS, addThing, thingById, stepThings, thingToPick, pickUp, throwHeld, useBomb, useRope, stepSwing, packThing, unpackThing } from './things.js';
 import { H, SRC, hurtPlayer, stunPlayer, stepHollowing } from './harm.js';
@@ -71,15 +72,23 @@ const TS = T * SUB;
 
 /** Puts the run at the start of a level (lv = what gen.js makeLevel gives; a test may hand-make one). */
 function load(s, lv, level) {
-	const old = s.p, carried = old ? thingById(s, old.hold) : null, ridden = old && old.mount ? thingById(s, old.mount) : null;
+	sit(s, 0);
+	const olds = s.team ? s.team.map((m) => m.p) : [s.p];   // (a team: one for each seat)
+	const hands = olds.map((old) => ({ carried: old ? thingById(s, old.hold) : null, ridden: old && old.mount ? thingById(s, old.mount) : null }));
 	s.level = level; s.t = 0;
 	s.grids = [lv.front, lv.back];
 	const here = whereIs(s, level);
 	s.lvl = { seal: s.rev >= SE.REV && here.area === 'vaults' && here.n === here.of && lv.area === 'vaults' && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, exit2: s.rev >= 3 && level === AREAS.roots.levels && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, machines: findMachines(lv.front), area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
 	s.lvl.currents = s.rev >= CU.REV && lv.area === 'cisterns' ? findCurrents(s.seed, lv, level) : [];
-	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
-	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
-	s.p.air = 600; s.p.swim = 0; s.p.ward = old ? old.ward || 0 : 0;
+	const fresh = olds.map((old, i) => {
+		const p = makePlayer(lv.entrance.x, lv.entrance.y); p.mode = 'ground';
+		if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) p[f] = old[f];
+		p.air = 600; p.swim = 0; p.ward = old ? old.ward || 0 : 0;
+		if (s.team && s.team[i].out) { p.hp = TEAM.BACK_HP; p.poison = 0; p.poisonT = 0; }   // one who died is back, on 1 heart
+		return p;
+	});
+	if (s.team) s.team.forEach((m, i) => { m.p = fresh[i]; m.out = 0; m.layer = 0; m.lock = 0; });
+	s.p = fresh[0];
 	s.rs = streams(s.seed)('rolls:' + level).state; s.confirm = null; s.asked = 0; s.shop = null;
 	s.boss = lv.boss ? { way: { x: lv.way.x, y: lv.way.y }, dead: 0 } : null; s.quakes = [];
 	s.drops = noDrops(); s.wetW = null; s.wetM = null;
@@ -102,20 +111,33 @@ function load(s, lv, level) {
 	// the guild remembers a robbery: an enforcer stands at the exit of every level after it
 	if (s.guild.hostile) addThing(s, 'keeper', lv.exit.x * TS + (TS >> 1), (lv.exit.y + 1) * TS, 0);
 	// what was in your hands, and what you were riding, comes down with you (a companion goes home instead)
-	if (ridden && !ridden.gone && !ridden.dead) { const th = addThing(s, 'strider', s.p.x, s.p.y + M.H, 0, { hp: ridden.hp, held: 2 }); s.p.mount = th.id; }
-	if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, s.p.x, s.p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); s.p.hold = th.id; }
+	fresh.forEach((p, i) => {
+		const { carried, ridden } = hands[i];
+		if (ridden && !ridden.gone && !ridden.dead) { const th = addThing(s, 'strider', p.x, p.y + M.H, 0, { hp: ridden.hp, held: 2 }); p.mount = th.id; }
+		if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, p.x, p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); p.hold = th.id; }
+	});
+	const carried = s.team ? null : hands[0].carried;
 	// what the digger asks for (camp.js): an unbroken pot, carried down into the second area, and into the third
 	if (carried && !carried.gone && carried.k === SHORT.ITEM && here.n === 1 && !s.start) s.brought |= here.area === 'cisterns' || here.area === 'forge' ? 1 : here.area === 'vaults' ? 2 : 0;
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
+	if (s.team) s.team.forEach((m, i) => { m.cam = i ? camOf(s, m.p, { x: 0, y: 0 }, 1) : s.cam; });
 }
-const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', archive: 0, secret: 0, char: 0, crypt: 0, rescued: 0, start: 0, brought: 0, train: 0, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
+const blank = (seed, rev = RULES_REV) => ({ v: FORMAT, rev, branch: '', archive: 0, secret: 0, char: 0, crypt: 0, rescued: 0, start: 0, brought: 0, train: 0, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', team: null, seat: 0, p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
 	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 }, drops: noDrops(), wetW: null, wetM: null });
 
+/** Makes a run a team's: n seats (chars: who each plays, a look only). */
+function seat(s, n, chars) {
+	s.team = Array.from({ length: Math.max(2, Math.min(TEAM.MAX, n | 0)) }, (_, i) => makeSeat(chars && chars[i] >= 0 && chars[i] <= 3 ? chars[i] : 0));
+	s.hist = s.team[0].hist; s.cam = s.team[0].cam; s.char = s.team[0].char;
+}
 /** opts (crew.js): { char: 0-3 who plays (a look only), crypt: 0-3 who lies in this run's crypt (0: no crypt) }. */
 export function newRun(seed, rev = RULES_REV, opts = null) {
 	const s = blank(seed, rev);
 	if (opts && rev >= CW.REV) { s.char = opts.char >= 0 && opts.char <= 3 ? opts.char | 0 : 0; s.crypt = opts.crypt >= 1 && opts.crypt <= 3 ? opts.crypt | 0 : 0; }
-	if (opts && rev >= SHORT.REV && (opts.start === 2 || opts.start === 3)) {   // a tunnel run: it begins in the second or third area, with the kit
+	if (opts && opts.players >= 2) {   // a team (team.js): 2 to 4 adventurers, each on their own seat. No crypt, no tunnel start.
+		seat(s, opts.players, opts.chars); s.crypt = 0;
+	}
+	if (opts && !s.team && rev >= SHORT.REV && (opts.start === 2 || opts.start === 3)) {   // a tunnel run: it begins in the second or third area, with the kit
 		s.start = opts.start; s.branch = opts.branch === 'forge' ? 'forge' : 'cisterns';
 		const level = skipped(s) + 1;
 		load(s, makeLevel(s.seed, level, whereIs(s, level).area), level);
@@ -136,14 +158,16 @@ export function newCourse() {
 /** The levels a tunnel run did not play. */
 export const skipped = (s) => (s.start === 2 ? AREAS.roots.levels : s.start === 3 ? AREAS.roots.levels + AREAS[s.branch || 'cisterns'].levels : 0);
 /** A run on a hand-made level (tests, and later the training course): lv = { w, h, front, back, entrance, exit, doors, things }. */
-export function runOn(lv, seed = 1) {
+export function runOn(lv, seed = 1, players = 0) {
 	const s = blank(seed);
+	if (players >= 2) seat(s, players);
 	load(s, lv, 1);
 	return s;
 }
 
-function camTarget(s, cam, ease) {
-	const p = s.p, h = height(p);
+const camTarget = (s, cam, ease) => camOf(s, s.p, cam, ease);
+function camOf(s, p, cam, ease) {
+	const h = height(p);
 	const look = p.look > M.LOOK_AFTER ? -M.LOOK : p.look < -M.LOOK_AFTER ? M.LOOK : 0;
 	return follow(cam, (p.x + (M.W >> 1)) >> 8, ((p.y + h) >> 8) - 11 + look, VIEW_W, VIEW_H, s.lvl.w * T, s.lvl.h * T, ease);
 }
@@ -171,45 +195,36 @@ export function doorAt(s) {
 	return p.mount ? { kind: 'off' } : null;
 }
 
-export function step(s, mask) {
-	if (s.phase !== 'play') return;   // over (dead, or won): nothing moves, nothing changes
-	const prev = s.prev;
-	s.prev = mask;
-	const held = (b) => !!(mask & B.bit[b]), hit = (b) => !!(mask & B.bit[b]) && !(prev & B.bit[b]);
-	if (s.confirm) {   // a question is on the screen: the world waits for Yes (Jump) or No (Swing)
-		if (hit('jump')) answer(s, true); else if (hit('swing')) answer(s, false);
-		return;
-	}
-	s.t++; s.total++;
-	if (s.lock > 0) {
-		// stepping through a layer door: half way, the layer changes
-		if (--s.lock === DOOR_TICKS >> 1) s.layer ^= 1;
-	} else {
-		if (hit('door')) {
-			const at = doorAt(s);
-			if (at && at.kind === 'exit') {
-				if (s.train) { s.phase = 'won'; return; }   // the course is done
-				companionsHome(s);
-				if (at.to === 'archive') { s.archive = 1; s.secret = Math.max(s.secret, 3); const idol = thingById(s, s.p.hold); if (idol) { idol.gone = 1; s.p.hold = 0; } }   // the door keeps the idol
-					else if (at.to) s.branch = at.to;   // the way down is chosen
-				s.bank = { levels: s.level, gold: s.p.gold };   // what an abandoned run still pays: what you had at the last exit
-				if (s.level > levelsOf(s)) { s.phase = 'won'; return; }   // out of the Gearmaw's hall: the run is won
-				load(s, s.level === levelsOf(s) ? arena() : makeLevel(s.seed, s.level + 1, whereIs(s, s.level + 1).area), s.level + 1);
-				return;
-			}
-			if (at && at.kind === 'sealed') s.fx.push({ k: 'twang', x: s.p.x, y: s.p.y, layer: 0, t: 10 });
-				else if (at && at.kind === 'buy') buy(s, at.th);
-			else if (at && at.kind === 'chest') openChest(s, at.th);
-			else if (at && at.kind === 'crypt') openCrypt(s, at.th);
-			else if (at && at.kind === 'ride') ride(s, at.th);
-			else if (at && at.kind === 'off') dismount(s);
-			else if (at) { s.lock = DOOR_TICKS; s.p.vx = 0; s.p.look = 0; }
+/** The seated adventurer's part of a tick: a door's passage, or the Door button and then their own step. -> true if the level (or the run) ended */
+function act(s, held, hit) {
+	if (s.lock > 0) { if (--s.lock === DOOR_TICKS >> 1) s.layer ^= 1; return false; }   // stepping through a layer door: half way, the layer changes
+	if (hit('door')) {
+		const at = doorAt(s);
+		if (at && at.kind === 'exit') {
+			if (s.train) { s.phase = 'won'; return true; }   // the course is done
+			companionsHome(s);
+			if (at.to === 'archive') { s.archive = 1; s.secret = Math.max(s.secret, 3); const idol = thingById(s, s.p.hold); if (idol) { idol.gone = 1; s.p.hold = 0; } }   // the door keeps the idol
+				else if (at.to) s.branch = at.to;   // the way down is chosen
+			s.bank = { levels: s.level, gold: goldOf(s) };   // what an abandoned run still pays: what you had at the last exit
+			if (s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
+			load(s, s.level === levelsOf(s) ? arena() : makeLevel(s.seed, s.level + 1, whereIs(s, s.level + 1).area), s.level + 1);
+			return true;
 		}
-		if (s.lock === 0) stepAdventurer(s, held, hit);
+		if (at && at.kind === 'sealed') s.fx.push({ k: 'twang', x: s.p.x, y: s.p.y, layer: 0, t: 10 });
+			else if (at && at.kind === 'buy') buy(s, at.th);
+		else if (at && at.kind === 'chest') openChest(s, at.th);
+		else if (at && at.kind === 'crypt') openCrypt(s, at.th);
+		else if (at && at.kind === 'ride') ride(s, at.th);
+		else if (at && at.kind === 'off') dismount(s);
+		else if (at) { s.lock = DOOR_TICKS; s.p.vx = 0; s.p.look = 0; }
 	}
-	stepMount(s);
+	if (s.lock === 0) stepAdventurer(s, held, hit);
+	return false;
+}
+/** The world's part of a tick. */
+function world(s) {
 	stepStones(s);
-	stepThings(s, { jump: held('jump') });
+	stepThings(s, { get jump() { return !!(s.prev & B.bit.jump); } });   // (is the seated adventurer holding Jump: a stomp's bounce)
 	stepTrade(s);
 	stepBonds(s);
 	if (s.lvl.spring && s.t % 4 === 0 && s.drops.x.length < 1200) { const d = s.drops; d.x.push(s.lvl.spring.x * TS + (TS >> 1) + ((s.t >> 2) % 5 - 2) * 2 * SUB); d.y.push(s.lvl.spring.y * TS + 3 * SUB); d.vx.push(0); d.vy.push(0); d.k.push(0); }   // a flooding level's spring
@@ -220,7 +235,57 @@ export function step(s, mask) {
 	stepSecret(s);
 	stepBoss(s);
 	if (!s.train) stepHollowing(s);
+}
+
+/** One tick. mask: the buttons held (a team: an array, one mask for each seat). */
+export function step(s, mask) {
+	if (s.phase !== 'play') return;   // over (dead, or won): nothing moves, nothing changes
+	if (s.team) { stepTeam(s, mask); return; }
+	const prev = s.prev;
+	s.prev = mask;
+	const held = (b) => !!(mask & B.bit[b]), hit = (b) => !!(mask & B.bit[b]) && !(prev & B.bit[b]);
+	if (s.confirm) {   // a question is on the screen: the world waits for Yes (Jump) or No (Swing)
+		if (hit('jump')) answer(s, true); else if (hit('swing')) answer(s, false);
+		return;
+	}
+	s.t++; s.total++;
+	if (act(s, held, hit)) return;
+	stepMount(s);
+	world(s);
 	s.cam = camTarget(s, s.cam, 6);
+}
+/** A team's tick: each living adventurer acts in seat order, then the world moves once. */
+function stepTeam(s, masks) {
+	const n = s.team.length, of = (i) => (Array.isArray(masks) ? masks[i] | 0 : i === 0 ? masks | 0 : 0);
+	if (s.confirm) {   // the question is one adventurer's to answer; the world waits for them
+		const who = s.confirm.seat | 0;
+		let yes = false, no = false;
+		for (let i = 0; i < n; i++) {
+			sit(s, i);
+			const prev = s.prev, m = of(i);
+			s.prev = m;
+			if (i === who) { yes = !!(m & B.bit.jump) && !(prev & B.bit.jump); no = !!(m & B.bit.swing) && !(prev & B.bit.swing); }
+		}
+		sit(s, who);
+		if (s.team[who].out) answer(s, false); else if (yes) answer(s, true); else if (no) answer(s, false);
+		sit(s, 0);
+		return;
+	}
+	s.t++; s.total++;
+	for (let i = 0; i < n; i++) {
+		sit(s, i);
+		const prev = s.prev, m = of(i);
+		s.prev = m;
+		if (s.team[i].out) continue;
+		const held = (b) => !!(m & B.bit[b]), hit = (b) => !!(m & B.bit[b]) && !(prev & B.bit[b]);
+		if (act(s, held, hit)) { sit(s, 0); return; }   // (the first to open the way down takes everyone)
+		stepMount(s);
+	}
+	if (s.phase === 'play') {
+		world(s);
+		for (let i = 0; i < n; i++) if (!s.team[i].out) { sit(s, i); s.cam = camTarget(s, s.cam, 6); }
+	}
+	sit(s, 0);
 }
 
 /** The adventurer's tick: what the hands do (Swing / pick up / throw, Bomb, Rope), then the controller, then a long fall. */
@@ -257,7 +322,8 @@ function stepAdventurer(s, held, hit) {
 }
 
 export function snapshot(s) {
-	return {
+	sit(s, 0);
+	const j = {
 		v: s.v, rev: s.rev, branch: s.branch, archive: s.archive, secret: s.secret, char: s.char, crypt: s.crypt, rescued: s.rescued, start: s.start, brought: s.brought, train: s.train, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
 		lvl: { seal: s.lvl.seal ? { ...s.lvl.seal } : null, exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, currents: s.lvl.currents.map((c) => ({ ...c })), spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
@@ -269,6 +335,8 @@ export function snapshot(s) {
 		boss: s.boss ? { way: { ...s.boss.way }, dead: s.boss.dead } : null, quakes: s.quakes.map((q) => ({ ...q })), bank: { ...s.bank },
 		drops: { x: s.drops.x.slice(), y: s.drops.y.slice(), vx: s.drops.vx.slice(), vy: s.drops.vy.slice(), k: s.drops.k.slice() },
 	};
+	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
+	return j;
 }
 /** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
 function older(p) { const o = { ...p }; if (o.swim === undefined) o.swim = 0; if (o.air === undefined) o.air = 600; if (o.ward === undefined) o.ward = 0; return o; }
@@ -288,6 +356,11 @@ export function restore(j) {
 		// (a run saved before liquids has no drops: it is taken as a dry level, not refused)
 		drops: j.drops ? { x: j.drops.x.slice(), y: j.drops.y.slice(), vx: j.drops.vx.slice(), vy: j.drops.vy.slice(), k: j.drops.k.slice() } : noDrops(), wetW: null, wetM: null,
 	};
+	s.team = null; s.seat = 0;
+	if (j.team) {   // (seat 0's adventurer, camera and history are the run's own)
+		s.team = j.team.map((m) => ({ p: older(m.p), layer: m.layer, lock: m.lock, prev: m.prev, cam: { x: m.cam.x, y: m.cam.y }, hist: m.hist.map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char | 0 }));
+		const first = s.team[0]; s.p = first.p; s.cam = first.cam; s.hist = first.hist;
+	}
 	recount(s);
 	return s;
 }
@@ -299,7 +372,7 @@ export const view = (s) => s;
 export function stars(s) {
 	if (s.train) return 0;
 	const won = s.phase === 'won';
-	const n = ((won ? levelsOf(s) + 1 : s.level - 1) - skipped(s)) * STARS.LEVEL + fdiv(s.p.gold, STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
+	const n = ((won ? levelsOf(s) + 1 : s.level - 1) - skipped(s)) * STARS.LEVEL + fdiv(goldOf(s), STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
 	return s.start ? fdiv(n, 2) : n;   // a tunnel run pays half
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
@@ -315,3 +388,5 @@ export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.ph
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };
+/** The run as one seat of a team sees it (team.js): what is drawn for that player. A solo run: itself. */
+export { viewOf, TEAM };

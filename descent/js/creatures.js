@@ -24,6 +24,7 @@ import { T, isSolid } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, hurtPlayer, hurtCreature, stunPlayer, srcBite } from './harm.js';
 import { waterAt } from './liquid.js';
+import { sitNear } from './team.js';
 
 /** Bigger wills live in their own files and are handed in here (boss.js imports things.js, which imports this). */
 export const wills = {};
@@ -58,6 +59,7 @@ function walk(th, g, w, h, speed) {
 }
 /** Where the adventurer is from this creature, in subpixels (middle to middle), and whether they share a layer. */
 function toPlayer(s, th, w, h) {
+	sitNear(s, th.x, th.y, th.layer);   // (a team: the nearest of them is the one it minds)
 	const p = s.p;
 	return { dx: p.x + (M.W >> 1) - (th.x + (w >> 1)), dy: p.y + (height(p) >> 1) - (th.y + (h >> 1)), here: th.layer === s.layer };
 }
@@ -154,7 +156,7 @@ export function think(s, th, K, g, w, h) {
 	if (th.k === 'grasp') {
 		if (!onFloor(th, g, w, h)) return false;
 		th.vx = 0;
-		const p = s.p, to = toPlayer(s, th, w, h);
+		const to = toPlayer(s, th, w, h), p = s.p;
 		if (th.st === 2) {   // it has you
 			if (--th.val <= 0 || !p.swim || !to.here || s.phase !== 'play') { th.st = 0; th.cool = C.GRASP_REST; return true; }
 			p.vy = Math.max(p.vy, C.GRASP_PULL); p.buffer = 0;

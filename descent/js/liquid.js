@@ -18,6 +18,7 @@ import { SUB, fdiv, isqrt } from '../../site/plat/fixed.js';
 import { T, EMPTY, ROCK, isSolid } from './tiles.js';
 import { M, height } from './move.js';
 import { hurtPlayer } from './harm.js';
+import { eachSeat, sitWho } from './team.js';
 
 const TS = T * SUB, SHIFT = Math.log2(TS);   // (a tile is a power of two of subpixels: 4,096)
 export const L = Object.freeze({
@@ -130,8 +131,8 @@ export function stepLiquids(s) {
 						if (d2 >= L.D * L.D) continue;
 						if (k[i] !== k[j]) {   // ---- 3. water on magma: stone
 							DEAD[i] = 1; DEAD[j] = 1;
-							const tx = fdiv((x[i] + x[j]) >> 1, TS), ty = fdiv((y[i] + y[j]) >> 1, TS), p = s.p;
-							const onYou = s.layer === 0 && tx * TS < p.x + M.W && (tx + 1) * TS > p.x && ty * TS < p.y + height(p) && (ty + 1) * TS > p.y;
+							const tx = fdiv((x[i] + x[j]) >> 1, TS), ty = fdiv((y[i] + y[j]) >> 1, TS);
+							const onYou = sitWho(s, () => { const p = s.p; return s.layer === 0 && tx * TS < p.x + M.W && (tx + 1) * TS > p.x && ty * TS < p.y + height(p) && (ty + 1) * TS > p.y; });
 							if (g.get(tx, ty) === EMPTY && !onYou) { g.set(tx, ty, ROCK); WALL[ty * TW + tx] = 1; wallAt = g.changes; s.fx.push({ k: 'hiss', x: tx * TS + (TS >> 1), y: ty * TS + (TS >> 1), layer: 0, t: 20 }); }
 							break;
 						}
@@ -161,6 +162,7 @@ export function stepLiquids(s) {
 	}
 	if (n || (s.wetW && s.wetW.length !== s.lvl.w * s.lvl.h) || !s.wetW) recount(s);
 	// ---- 5. the adventurer
+	eachSeat(s, () => {
 	const p = s.p;
 	if (s.phase !== 'play') return;
 	const b = d.x.length ? bodyIn(s, s.layer, p.x, p.y, M.W, height(p)) : { water: 0, magma: 0 };
@@ -169,4 +171,5 @@ export function stepLiquids(s) {
 	else if (p.air < L.AIR) p.air = Math.min(L.AIR, p.air + L.AIR_BACK);
 	if (b.magma === 2) hurtPlayer(s, 99, SRC_UNDER, { kill: true });
 	else if (b.magma && hurtPlayer(s, 1, SRC_MAGMA) && p.mode !== 'stun') { p.vy = -520; if (p.mode === 'hang' || p.mode === 'climb') p.mode = 'air'; }
+	});
 }

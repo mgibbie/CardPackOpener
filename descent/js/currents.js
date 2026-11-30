@@ -16,6 +16,7 @@ import { T } from './tiles.js';
 import { M, boxSolid, height } from './move.js';
 import { KINDS } from './things.js';
 import { waterAt } from './liquid.js';
+import { eachSeat } from './team.js';
 
 const TS = T * SUB;
 export const CU = Object.freeze({
@@ -57,11 +58,13 @@ export function currentAt(s, layer, tx, ty) {
 export function stepCurrents(s) {
 	const list = s.lvl.currents;
 	if (!list || !list.length || !s.drops.x.length) return;
-	const g = s.grids[0], p = s.p;
-	if (s.phase === 'play' && s.layer === 0 && p.swim && p.mode !== 'hang' && p.mode !== 'climb' && p.mode !== 'mantle') {   // (holding on to something, you are not carried)
+	const g = s.grids[0];
+	eachSeat(s, () => {
+		const p = s.p;
+		if (!(s.phase === 'play' && s.layer === 0 && p.swim && p.mode !== 'hang' && p.mode !== 'climb' && p.mode !== 'mantle')) return;   // (holding on to something, you are not carried)
 		const h = height(p), dir = currentAt(s, 0, fdiv(p.x + (M.W >> 1), TS), fdiv(p.y + (h >> 1), TS));
 		if (dir && !boxSolid(g, p.x + dir * CU.PUSH, p.y, M.W, h)) p.x += dir * CU.PUSH;
-	}
+	});
 	for (const th of s.things) {
 		const K = KINDS[th.k];
 		if (th.gone || th.held || th.hang || th.layer !== 0 || (K.creature && !th.dead)) continue;   // (what lives in the water holds its own)

@@ -17,6 +17,7 @@ import { T, EMPTY, ROCK, BORDER, LADDER, PLATFORM } from './tiles.js';
 import { M, boxSolid } from './move.js';
 import { KINDS, addThing } from './things.js';
 import { spawnGold, roll } from './trade.js';
+import { sitNear } from './team.js';
 
 const TS = T * SUB;
 export const BOSS = Object.freeze({
@@ -60,6 +61,7 @@ export function arena() {
 
 /** The Gearmaw's will for one tick. (It moves itself: it never falls, and nothing pushes it.) */
 export function thinkBoss(s, th, g, w, h) {
+	sitNear(s, th.x, th.y, th.layer);   // (a team: it goes for the nearest)
 	const p = s.p, dx = p.x + (M.W >> 1) - (th.x + (w >> 1));
 	th.vx = 0; th.vy = 0;
 	if (th.tp > 0) th.tp--;
