@@ -115,13 +115,18 @@ try {
 		A(fr && /^rpets:Turn \d+ · alice 0\/3 · Pip 0\/3$/.test(fr.status), "alice's presence says what she is doing: 'rpets:Turn 1 · alice 0/3 · Pip 0/3'", fr && fr.status);
 		const bob = await open('bob', '/rainbowpets/?spectate=alice');
 		A(await bob.ready(), 'bob: the spectate page is ready');
-		A(await waitFor(async () => { const v = await bob.V(); return v && v.seed === 'e2e-watch'; }, 12000), "bob's table shows alice's match");
+		// (how long a watcher may wait, by design: with nobody watching, the player's page announces itself once every 10 s
+		// (micatro/js/net.js BEACON_MS) and only then learns it is watched; the watcher asks as slowly as every 2.5 s. So
+		// 12.5 s and the round trips. A 12 s wait failed on main's gate, twice in one shard, with bob caught up by the
+		// time the failure was printed ([4,4]).)
+		const WATCH_MS = 25000;
+		A(await waitFor(async () => { const v = await bob.V(); return v && v.seed === 'e2e-watch'; }, WATCH_MS), "bob's table shows alice's match");
 		const heads = await bob.page.evaluate(() => [...document.querySelectorAll('.rp-board-head b')].map((b) => b.textContent));
 		A(heads.includes('alice') && !heads.includes('You') && !(await bob.has('.b-pass')) && !(await bob.has('.b-menu')), 'bob reads "alice", never "You", and has no buttons to play her match', heads);
 		// alice plays: Sunset to the Canvas, then pass; bob follows
 		await alice.page.evaluate(() => window.__rpets.act({ t: 'move', pet: 'a0' }));
 		const n1 = (await alice.V()).n;
-		A(await waitFor(async () => { const v = await bob.V(); return v && v.n >= n1; }, 12000), "bob's table follows alice's moves", [n1, (await bob.V()).n]);
+		A(await waitFor(async () => { const v = await bob.V(); return v && v.n >= n1; }, WATCH_MS), "bob's table follows alice's moves", [n1, (await bob.V()).n]);
 		// alice wins (two of hers already on the Canvas, a third moves)
 		await alice.page.evaluate(() => {
 			const { M, R } = window.__rpets, S = M.S, me = R.playerOf(S, 'a');
