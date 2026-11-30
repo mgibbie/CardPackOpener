@@ -12,7 +12,7 @@
 // give the same level.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, isSolid, isClimb, isLedge } from './tiles.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, isSolid, isClimb, isLedge } from './tiles.js';
 import { RW, RH, ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
 
 export const COLS = 4, ROWS = 4;
@@ -24,6 +24,7 @@ const CH = { '#': ROCK, '.': EMPTY, 'H': LADDER, 'v': VINE, '=': PLATFORM };
 // passes can be finished. Cells are named by the tile the feet are in.
 //   walk and crawl; step or fall off an edge; jump up 1-2 tiles (3 with a ledge grab on rock); jump a gap of up to
 //   3 tiles (the controller manages 4); climb ladders and vines; drop through a platform.
+// Spikes kill whoever LANDS on them, so a spiked cell is only ever walked into: never jumped onto, never fallen onto.
 const MAX_UP = 3, MAX_GAP = 3;
 export function reach(g, sx, sy) {
 	const W = g.w, H = g.h, seen = new Uint8Array(W * H * 2), queue = [];   // [cell * 2 + kind]: kind 0 = on a floor, 1 = on a ladder
@@ -31,8 +32,11 @@ export function reach(g, sx, sy) {
 	const floor = (x, y) => isSolid(g.get(x, y + 1)) || isLedge(g, x, y + 1);
 	const tall = (x, y) => open(x, y) && open(x, y - 1);
 	const put = (x, y, kind) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 2 + kind; if (!seen[i]) { seen[i] = 1; queue.push(i); } };
+	const spiked = (x, y) => g.get(x, y) === SPIKES;
+	/** Landing at (x, y) from the air: not on spikes. */
+	const land = (x, y) => { if (!spiked(x, y)) put(x, y, 0); };
 	/** From the air at (x, y): straight down to the first floor. */
-	const fall = (x, y) => { while (y < H && !floor(x, y)) { y++; if (!open(x, y)) return; } if (y < H) put(x, y, 0); };
+	const fall = (x, y) => { while (y < H && !floor(x, y)) { y++; if (!open(x, y)) return; } if (y < H) land(x, y); };
 	put(sx, sy, 0);
 	while (queue.length) {
 		const i = queue.pop(), kind = i & 1, cell = i >> 1, x = cell % W, y = (cell - x) / W;
@@ -40,9 +44,9 @@ export function reach(g, sx, sy) {
 			if (isClimb(g.get(x, y - 1))) put(x, y - 1, 1);
 			else if (tall(x, y - 1) && isLedge(g, x, y)) put(x, y - 1, 0);   // off the top, onto its top tile
 			if (isClimb(g.get(x, y + 1))) put(x, y + 1, 1);
-			else if (floor(x, y)) put(x, y, 0);
+			else if (floor(x, y)) put(x, y, 0);   // (climbed down onto it: not a landing)
 			else if (open(x, y + 1)) fall(x, y + 1);
-			for (const d of [-1, 1]) if (tall(x + d, y)) { if (floor(x + d, y)) put(x + d, y, 0); else fall(x + d, y); }
+			for (const d of [-1, 1]) if (tall(x + d, y)) { if (floor(x + d, y)) land(x + d, y); else fall(x + d, y); }
 			continue;
 		}
 		const up = tall(x, y);   // room to stand (else: crawling)
@@ -58,15 +62,15 @@ export function reach(g, sx, sy) {
 			// straight up onto a step beside you
 			for (let k = 1; k <= MAX_UP; k++) {
 				if (!open(x, y - 1 - k)) break;   // no room to rise that far
-				if (tall(nx, y - k) && floor(nx, y - k) && (k < 3 || isSolid(g.get(nx, y - k + 1)))) put(nx, y - k, 0);
+				if (tall(nx, y - k) && floor(nx, y - k) && (k < 3 || isSolid(g.get(nx, y - k + 1)))) land(nx, y - k);
 			}
 			// over a gap, landing level or 1 tile higher
 			if (!open(x, y - 2)) continue;
 			for (let dist = 2; dist <= MAX_GAP + 1; dist++) {
 				const mx = x + d * (dist - 1), tx = x + d * dist;
 				if (!(open(mx, y) && open(mx, y - 1) && open(mx, y - 2))) break;   // the arc is blocked from here on
-				if (tall(tx, y) && open(tx, y - 2) && floor(tx, y)) put(tx, y, 0);
-				if (dist <= 3 && open(x, y - 3) && open(mx, y - 3) && tall(tx, y - 1) && open(tx, y - 3) && floor(tx, y - 1)) put(tx, y - 1, 0);
+				if (tall(tx, y) && open(tx, y - 2) && floor(tx, y)) land(tx, y);
+				if (dist <= 3 && open(x, y - 3) && open(mx, y - 3) && tall(tx, y - 1) && open(tx, y - 3) && floor(tx, y - 1)) land(tx, y - 1);
 			}
 		}
 	}
@@ -144,7 +148,42 @@ function build(seed, level, attempt) {
 	const first = rooms.find((q) => q.step === 0), last = rooms.find((q) => q.step === path.length - 1);
 	const ins = spots(first);
 	if (!ins.length) return null;
-	const entrance = rng.pick(ins), R = reach(front, entrance.x, entrance.y);
+	const entrance = rng.pick(ins);
+	// ---- traps (before the check: the way to the exit must not need a landing on spikes)
+	const zrng = S('traps:' + level + ':' + attempt), traps = [];
+	const awayFrom = (x, y, d) => Math.abs(x - entrance.x) + Math.abs(y - entrance.y) > d;
+	{
+		// spikes: 2-5 floor cells (level 1 has fewer), some in pairs
+		const cells = [];
+		for (let y = 3; y < LEVEL_H - 1; y++) for (let x = 3; x < LEVEL_W - 3; x++) if (front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && awayFrom(x, y, 5)) cells.push({ x, y });
+		zrng.shuffle(cells);
+		const n = Math.min(cells.length, zrng.range(level === 1 ? 1 : 2, level === 1 ? 3 : 5));
+		for (let i = 0; i < n; i++) {
+			const c = cells[i];
+			front.set(c.x, c.y, SPIKES);
+			if (zrng.chance(1, 2) && front.get(c.x + 1, c.y) === EMPTY && front.get(c.x + 1, c.y - 1) === EMPTY && front.get(c.x + 1, c.y + 1) === ROCK && awayFrom(c.x + 1, c.y, 5)) front.set(c.x + 1, c.y, SPIKES);
+		}
+		// arrow traps: 0-2, a wall block at walking height with a clear run of 4+ tiles in front of it
+		const walls = [];
+		for (let y = 3; y < LEVEL_H - 2; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
+			if (front.get(x, y) !== ROCK) continue;
+			for (const dir of [-1, 1]) {
+				let run = 0;
+				while (run < 6 && front.get(x + dir * (run + 1), y) === EMPTY && front.get(x + dir * (run + 1), y + 1) === ROCK) run++;
+				if (run >= 4 && awayFrom(x, y, 8)) walls.push({ x, y, dir });
+			}
+		}
+		zrng.shuffle(walls);
+		const na = Math.min(walls.length, level === 1 ? zrng.range(0, 1) : zrng.range(0, 2));
+		for (let i = 0; i < na; i++) { const t = walls[i]; if (front.get(t.x, t.y) !== ROCK) continue; front.set(t.x, t.y, t.dir > 0 ? ARROW_R : ARROW_L); traps.push({ x: t.x, y: t.y, l: 0, dir: t.dir, armed: 1 }); }
+		// crumbling ledges: up to 3 thin ones (air over them and under them)
+		const thin = [];
+		for (let y = 3; y < LEVEL_H - 3; y++) for (let x = 3; x < LEVEL_W - 3; x++) if (front.get(x, y) === ROCK && front.get(x, y - 1) === EMPTY && front.get(x, y - 2) === EMPTY && front.get(x, y + 1) === EMPTY && awayFrom(x, y, 4)) thin.push({ x, y });
+		zrng.shuffle(thin);
+		const nc = Math.min(thin.length, zrng.range(0, 3));
+		for (let i = 0; i < nc; i++) front.set(thin[i].x, thin[i].y, CRUMBLE);
+	}
+	const R = reach(front, entrance.x, entrance.y);
 	const outs = spots(last).filter((s) => R.on(s.x, s.y) && (first !== last || Math.abs(s.x - entrance.x) >= 4));
 	if (!outs.length) return null;
 	const exit = rng.pick(outs);
@@ -202,10 +241,21 @@ function build(seed, level, attempt) {
 	for (let i = 0; i < nItems; i++) things.push({ k: ['rock', 'pot', 'skull'][trng.weighted([4, 4, 2])], x: cells[i].x, y: cells[i].y, hang: 0 });
 	const far = cells.slice(nItems).filter((c) => !near(c, entrance, 10)), nRats = Math.min(far.length, trng.range(2, 4));
 	for (let i = 0; i < nRats; i++) things.push({ k: 'rat', x: far[i].x, y: far[i].y, hang: 0 });
+	// a maw toad: sometimes on level 1, always after
+	if (far.length > nRats && (level > 1 || trng.chance(1, 3))) things.push({ k: 'maw', x: far[nRats].x, y: far[nRats].y, hang: 0 });
+	// under roofs with room below: gloomwings roosting, threadlings on their threads
+	const roofs = [];
+	for (let y = 2; y < LEVEL_H - 5; y++) for (let x = 3; x < LEVEL_W - 3; x++) {
+		if (front.get(x, y) === EMPTY && front.get(x, y - 1) === ROCK && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && front.get(x, y + 3) === EMPTY && !near({ x, y }, entrance, 8)) roofs.push({ x, y });
+	}
+	trng.shuffle(roofs);
+	const nWings = Math.min(roofs.length, trng.range(level === 1 ? 0 : 1, level + 1)), nSpiders = Math.min(Math.max(0, roofs.length - nWings), trng.range(level === 1 ? 0 : 1, level));
+	for (let i = 0; i < nWings; i++) things.push({ k: 'wing', x: roofs[i].x, y: roofs[i].y, hang: 0, roof: 1 });
+	for (let i = nWings; i < nWings + nSpiders; i++) things.push({ k: 'spider', x: roofs[i].x, y: roofs[i].y + 1, hang: 0, roof: 2 });
 	for (let y = 2; y < LEVEL_H - 3; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
 		if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && trng.chance(1, 3)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });
 	}
-	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things };
+	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things, traps };
 }
 
 /** The level `level` (1, 2, ...) of the run with this seed. Always succeeds (it tries sub-seeds until one passes). */

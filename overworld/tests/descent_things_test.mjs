@@ -162,7 +162,7 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 	A(gone.length > 5 && gone.every((d) => d <= P.BLAST) && kept.every((d) => d > P.BLAST) && s.grids[0].count((v) => v === TL.BORDER) === rows.join('').split('B').length - 1, 'bombs: rock within 2.2 tiles of the blast is gone, rock further off is not, and the border is whole', J([gone.length, Math.max(...gone), Math.min(...kept)]));
 	A(of(s, 'pot').length === 0 && s.p.mode !== 'stun', 'bombs: the pot near it broke; you, well back, were not knocked flat', J([of(s, 'pot').length, s.p.mode]));
 	// close up: knocked flat and thrown; a second bomb beside the first goes off with it; the rock is pushed
-	const c = world(rows);
+	const c = world(rows); c.p.hp = 99;   // (many blasts at your own feet: health is stage 3's test, not this one's)
 	run(c, '', 20); run(c, 'right', 40); run(c, '', 12);
 	const rock = of(c, 'rock')[0];
 	tap(c, 'bomb', 'down');
@@ -175,7 +175,7 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 	A(placed && two && fuses[1] - fuses[0] > 20 && booms.length === 2 && booms[1] - booms[0] <= 5, 'bombs: Down + Bomb sets one at your feet; a bomb beside a blast goes off within a few ticks, whatever was left of its fuse', J([placed, two, fuses, booms]));
 	A(flat && Math.abs(c.p.x - px) > TS && rock.x !== rx && c.p.bombs === 2, 'bombs: beside the blast you are knocked flat and thrown, and the rock is pushed', J([flat, (c.p.x - px) / TS, (rock.x - rx) / TS]));
 	run(c, '', 200);
-	for (let i = 0; i < 4; i++) { tap(c, 'bomb', 'down'); run(c, 'left', 60); run(c, '', P.FUSE + 80); }
+	for (let i = 0; i < 4; i++) { c.p.inv = 0; tap(c, 'bomb', 'down'); run(c, 'left', 60); run(c, '', P.FUSE + 80); }
 	const n = of(c, 'bomb').length; tap(c, 'bomb');
 	A(c.p.bombs === 0 && of(c, 'bomb').length === n && !MV.boxSolid(c.grids[0], c.p.x, c.p.y, M.W, MV.height(c.p)), 'bombs: when they are gone, Bomb does nothing (and all those blasts never left you inside rock)', J([c.p.bombs, n]));
 }
@@ -230,13 +230,21 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 	const once = w.fires.length === 1 && lad0 === 1;
 	run(w, '', 400);
 	A(once && w.grids[0].count((v) => v === TL.LADDER || v === TL.PLATFORM) === 0 && w.fires.length === 0 && w.grids[0].get(1, 5) === TL.ROCK, 'fire: a tile is lit once; it climbs the ladder and crosses to the boards beside it; rock does not burn');
-	// a rat walks into a burning tile: it bolts, and dies when the fire on it burns out
-	const r = world(['B' + floor(16) + 'B', 'B' + wide(16) + 'B', 'B.E' + wide(14) + 'B', 'B' + wide(16) + 'B', 'B....R..=.......B', 'B' + floor(16) + 'B']);
+	// a rat sees fire ahead and turns away; one the fire reaches catches, bolts, and dies when it burns out
+	const r = world(['B' + floor(16) + 'B', 'B' + wide(16) + 'B', 'B.E' + wide(14) + 'B', 'B' + wide(16) + 'B', 'B....R....=.....B', 'B' + floor(16) + 'B']);
 	const rat = of(r, 'rat')[0]; rat.face = 1;
-	TH.ignite(r, 0, 8, 4);
-	let caught = -1, fastest = 0, x1 = rat.x;
-	for (let i = 0; i < 400; i++) { run(r, ''); if (caught < 0 && rat.fire > 0) caught = i; fastest = Math.max(fastest, Math.abs(rat.x - x1)); x1 = rat.x; }
-	A(caught > 0 && fastest === TH.KINDS.rat.speed * 3 && rat.dead === 1, 'fire: a rat that walks into a burning tile catches fire, bolts at 3 times its speed, and dies when it burns out', J([caught, fastest, rat.dead]));
+	TH.ignite(r, 0, 10, 4);
+	let turned = -1, nearest = 99;
+	for (let i = 0; i < 70; i++) { run(r, ''); if (turned < 0 && rat.face < 0) turned = i; nearest = Math.min(nearest, 10 - tileX(rat)); }
+	A(turned > 0 && nearest >= 2 && rat.fire === 0, 'fire: a rat that sees fire within 3 tiles ahead turns away from it', J([turned, nearest, rat.fire]));
+	const pen = world(['B' + floor(16) + 'B', 'B....v' + wide(11) + 'B', 'B.E..v' + wide(11) + 'B', 'B....v' + wide(11) + 'B', 'B...#R#.........B', 'B' + floor(16) + 'B']);
+	const penned = of(pen, 'rat')[0];
+	TH.ignite(pen, 0, 5, 1);
+	let caught = -1; for (let i = 0; i < 500; i++) { run(pen, ''); if (caught < 0 && penned.fire > 0) caught = i; }
+	const open = world(['B' + floor(26) + 'B', 'B' + wide(26) + 'B', 'B.E' + wide(24) + 'B', 'B' + wide(26) + 'B', 'B......R' + wide(19) + 'B', 'B' + floor(26) + 'B']);
+	const alight = of(open, 'rat')[0]; alight.fire = P.FIRE_THING;
+	let fastest = 0, x1 = alight.x; for (let i = 0; i < 20; i++) { run(open, ''); fastest = Math.max(fastest, Math.abs(alight.x - x1)); x1 = alight.x; }
+	A(caught > 0 && penned.dead === 1 && fastest === TH.KINDS.rat.speed * 3, 'fire: a rat the fire reaches catches fire and dies when it burns out; a burning rat bolts at 3 times its speed', J([caught, penned.dead, fastest]));
 }
 
 // ---------- stun: long falls
@@ -302,19 +310,20 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 	let bad = [], counts = { rock: 0, pot: 0, skull: 0, rat: 0, hang: 0 };
 	for (let seed = 1; seed <= 60; seed++) {
 		const lv = G.makeLevel(seed * 7919, 1 + seed % 4), f = lv.front;
-		const items = lv.things.filter((t) => !t.hang && t.k !== 'rat'), rats = lv.things.filter((t) => t.k === 'rat');
+		const items = lv.things.filter((t) => !t.hang && ['rock', 'pot', 'skull'].includes(t.k)), rats = lv.things.filter((t) => t.k === 'rat');
 		if (items.length < 8 || items.length > 14 || rats.length < 2 || rats.length > 4) bad.push('seed' + seed + ' counts ' + items.length + '/' + rats.length);
 		for (const t of lv.things) {
-			counts[t.hang ? 'hang' : t.k]++;
+			if (t.roof) continue;   // (gloomwings and threadlings, under roofs: descent_harm_test.mjs)
+			counts[t.hang ? 'hang' : t.k] = (counts[t.hang ? 'hang' : t.k] || 0) + 1;
 			if (t.hang ? !(f.get(t.x, t.y - 1) === TL.VINE && f.get(t.x, t.y) === TL.EMPTY) : !(f.get(t.x, t.y) === TL.EMPTY && f.get(t.x, t.y + 1) === TL.ROCK)) bad.push('seed' + seed + ' ' + t.k + ' badly placed');
 		}
-		if (new Set(lv.things.filter((t) => !t.hang).map((t) => t.x + ',' + t.y)).size !== lv.things.filter((t) => !t.hang).length) bad.push('seed' + seed + ' two things in one tile');
+		if (new Set(lv.things.filter((t) => !t.hang && !t.roof).map((t) => t.x + ',' + t.y)).size !== lv.things.filter((t) => !t.hang && !t.roof).length) bad.push('seed' + seed + ' two things in one tile');
 		if (J(G.makeLevel(seed * 7919, 1 + seed % 4).things) !== J(lv.things)) bad.push('seed' + seed + ' not the same twice');
 	}
 	A(!bad.length && counts.rock > 60 && counts.pot > 60 && counts.skull > 20 && counts.hang > 20, 'levels: each comes with 8-14 rocks, pots and skulls on its floors, 2-4 cave rats, and pots hung from vines; the same every time for a seed', J([bad.slice(0, 4), counts]));
 	const s = E.newRun(321);
-	run(s, '', 30);
-	const settled = s.things.every((t) => t.hang || t.k === 'rat' || (t.vx === 0 && t.vy === 0)) && s.things.length >= 10 && s.things.every((t) => !MV.boxSolid(s.grids[0], t.x, t.y, TH.KINDS[t.k].w * SUB, TH.KINDS[t.k].h * SUB));
+	run(s, '', 30); s.p.hp = 99;
+	const settled = s.things.every((t) => t.hang || TH.KINDS[t.k].creature || (t.vx === 0 && t.vy === 0)) && s.things.length >= 10 && s.things.every((t) => !MV.boxSolid(s.grids[0], t.x, t.y, TH.KINDS[t.k].w * SUB, TH.KINDS[t.k].h * SUB));
 	A(settled, 'levels: in a real level every thing rests on a floor (or hangs), none inside rock', String(s.things.length));
 	const rock = TH.addThing(s, 'rock', s.p.x, s.p.y, 0); TH.pickUp(s, rock); s.p.bombs = 2;
 	Object.assign(s.p, MV.makePlayer(s.lvl.exit.x, s.lvl.exit.y), { hold: rock.id, bombs: 2, ropes: 4, mode: 'ground' });
@@ -323,7 +332,7 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 	A(s.level === 2 && held && held.k === 'rock' && held.held === 1 && s.p.bombs === 2 && s.things.filter((t) => t.k === 'rock' && t.held).length === 1, 'exit: what you hold, and your bombs and ropes, come down to the next level with you', J([s.level, held && held.k, s.p.bombs]));
 	const snap1 = J(E.snapshot(s)), copy = E.restore(JSON.parse(snap1));
 	const keys = ['right jump', 'swing', 'left', 'bomb', 'down swing', 'right', 'rope', 'up', 'left jump', ''];
-	for (let i = 0; i < 1500; i++) { const m = keys[Math.floor(i / 23) % keys.length]; run(s, m); run(copy, m); }
+	for (let i = 0; i < 1500; i++) { const m = keys[Math.floor(i / 23) % keys.length]; s.p.hp = copy.p.hp = 99; run(s, m); run(copy, m); }
 	A(J(E.snapshot(copy)) === J(E.snapshot(s)) && whole(E.snapshot(s)) && J(E.snapshot(E.restore(JSON.parse(snap1)))) === snap1, 'snapshot: things, fires and fuses are all in it: a restored state plays 1,500 busy ticks exactly as the original, in whole numbers');
 }
 

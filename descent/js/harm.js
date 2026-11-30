@@ -1,0 +1,100 @@
+// descent/js/harm.js — health, death, and the story of how it happened (Plans/DESCENT_PLAN.md sections 3, 5 and 9).
+//
+//   hurtPlayer(s, hearts, src, { kill })   takes health (not while still blinking from the last hit, unless it kills)
+//   note(s, 'flat', src)                   the log the death recap is written from: the last few things that happened
+//   recap(s)                               "Knocked flat by a pot that fell from a burning rope, then bitten by a cave rat."
+//   stepHollowing(s)                       after 3:00 on a level a shade drifts in through the rock and kills on touch
+//
+// A SOURCE says what did it, two ways: { by: 'a cave rat', verb: 'bitten by a cave rat' }. `by` reads after
+// "knocked flat by ...", `verb` stands alone. Both are plain text kept in the state, so a replay tells the same story.
+import { SUB, isqrt, muldiv } from '../../site/plat/fixed.js';
+import { T } from './tiles.js';
+import { M, height } from './move.js';
+
+export const H = Object.freeze({
+	HEARTS: 4,
+	STUN: 72,                // 1.2 s flat
+	BLINK: 60,               // ticks safe after a hit
+	RECAP_WINDOW: 240,       // a knock-down this long before the death is part of its story
+	WARN: 150 * 60, HOLLOW: 180 * 60,   // 2:30 the warning, 3:00 the Hollowing
+	SHADE_SPEED: 128, SHADE_R: 12, SHADE_GROW: 300, SHADE_MAX: 44,   // half a pixel a tick; 12 px, a pixel more every 5 s, up to 44
+});
+
+export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad' });
+/** A thing as a source: "a pot that fell from a burning rope". */
+export function srcThing(th, creature) {
+	const name = NAMES[th.k] + (th.why ? ' ' + th.why : '');
+	return { by: name, verb: (th.k === 'arrow' ? 'shot by ' : creature ? 'hit by ' : 'struck by ') + name };
+}
+export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : 'bitten by ') + NAMES[th.k] });
+export const srcBlast = (mine, chained) => { const b = 'the blast of ' + (mine ? 'your own bomb' : 'a bomb') + (chained ? ' (set off by another)' : ''); return { by: b, verb: 'caught in ' + b }; };
+export const SRC = Object.freeze({
+	spikes: { by: 'spikes', verb: 'fell on spikes' },
+	fall: { by: 'a long fall', verb: 'killed by a long fall' },
+	fire: { by: 'fire', verb: 'burned to death' },
+	hollowing: { by: 'the Hollowing', verb: 'taken by the Hollowing' },
+});
+
+export function note(s, e, src) {
+	s.hist.push({ t: s.total, e, by: src.by, verb: src.verb });
+	if (s.hist.length > 8) s.hist.shift();
+}
+
+/** The death, told: the blow that did it, and the knock-down that set it up if there was one. */
+export function recap(s) {
+	const last = s.hist[s.hist.length - 1];
+	if (!last) return '';
+	const cap = (t) => t[0].toUpperCase() + t.slice(1);
+	let flat = null;
+	for (let i = s.hist.length - 2; i >= 0 && !flat; i--) { const h = s.hist[i]; if (h.e === 'flat' && last.t - h.t <= H.RECAP_WINDOW && h.by !== last.by) flat = h; }
+	return flat ? cap('knocked flat by ' + flat.by + ', then ' + last.verb + '.') : cap(last.verb + '.');
+}
+
+/** -> true if it landed. { kill: true } ends the run whatever the health (spikes, the Hollowing). */
+export function hurtPlayer(s, hearts, src, opts = {}) {
+	const p = s.p;
+	if (s.phase !== 'play') return false;
+	if (p.inv > 0 && !opts.kill) return false;
+	p.hp = opts.kill ? 0 : Math.max(0, p.hp - hearts);
+	p.inv = H.BLINK;
+	note(s, p.hp <= 0 ? 'dead' : 'hurt', src);
+	if (p.hp <= 0) { s.phase = 'dead'; s.death = { level: s.level, t: s.t, total: s.total, text: recap(s) }; }
+	return true;
+}
+
+/** A creature takes damage: stunned, pushed, and dead at 0 (its body stays: it can be carried). */
+export function hurtCreature(s, th, n, kx, ky) {
+	if (th.dead) return;
+	th.hp -= n; th.stun = H.STUN; th.vx += kx; th.vy += ky; th.st = 1;
+	if (th.hp <= 0) { th.dead = 1; th.hp = 0; th.fire = Math.min(th.fire, 30); }
+}
+
+/** Knocks the adventurer flat: things.js moves the body until they get up. src (optional) goes in the death log. */
+export function stunPlayer(s, ticks, kx, ky, src) {
+	const p = s.p;
+	if (s.phase !== 'play') return;
+	if (p.mode !== 'crawl' && p.mode !== 'stun') p.y += M.H - M.HC;   // the box drops to its low shape, feet where they were
+	p.mode = 'stun'; p.stun = Math.max(p.stun, ticks); p.vx = kx; p.vy = ky;
+	p.rise = 0; p.look = 0; p.swing = 0; p.buffer = 0; p.coyote = 0;
+	if (p.hold) { const th = s.things.find((t) => t.id === p.hold); if (th) { th.held = 0; th.by = -1; th.vx = kx >> 1; th.vy = -200; } p.hold = 0; }
+	if (src) note(s, 'flat', src);
+}
+
+/** The Hollowing: our own time pressure. A dark mass that comes through the rock for anyone who stays too long. */
+export function stepHollowing(s) {
+	if (s.t < H.HOLLOW) return;
+	const p = s.p, px = p.x + (M.W >> 1), py = p.y + (height(p) >> 1);
+	if (!s.shade) {
+		// it enters from the level's edge furthest from the adventurer, at their height
+		const W = s.lvl.w * T * SUB, fromLeft = px > (W >> 1);
+		s.shade = { x: fromLeft ? 0 : W, y: py, r: H.SHADE_R, t: 0 };
+	}
+	const sh = s.shade;
+	sh.t++;
+	if (sh.t % H.SHADE_GROW === 0 && sh.r < H.SHADE_MAX) sh.r++;
+	const dx = px - sh.x, dy = py - sh.y, d = isqrt(dx * dx + dy * dy);
+	if (d > H.SHADE_SPEED) { sh.x += muldiv(dx, H.SHADE_SPEED, d); sh.y += muldiv(dy, H.SHADE_SPEED, d); } else { sh.x = px; sh.y = py; }
+	// touch: the mass against the adventurer's box
+	const nx = Math.max(p.x, Math.min(sh.x, p.x + M.W)), ny = Math.max(p.y, Math.min(sh.y, p.y + height(p))), ex = sh.x - nx, ey = sh.y - ny, r = sh.r * SUB;
+	if (ex * ex + ey * ey <= r * r) hurtPlayer(s, 99, SRC.hollowing, { kill: true });
+}

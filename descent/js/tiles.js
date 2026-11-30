@@ -9,8 +9,14 @@ export const LADDER = 3;        // climbable; its top tile is a floor you can st
 export const VINE = 4;          // climbable; hangs from rock. It burns, and falls when what holds it is gone
 export const PLATFORM = 5;      // a floor from above only: jump up through it, Down + Jump drops through. Wood: it burns
 export const ROPE = 6;          // climbable; thrown by the adventurer, hangs from where it caught. It burns
+export const SPIKES = 7;        // on a floor, not solid: LANDING on them kills (walking into them does not)
+export const ARROW_L = 8;       // a wall block with a face: it shoots one arrow along its row (to the left / to the right)
+export const ARROW_R = 9;
+export const CRUMBLE = 10;      // a ledge that shakes for 0.4 s when stood on, then falls away
 
-export const isSolid = (v) => v === ROCK || v === BORDER;
+export const isSolid = (v) => v === ROCK || v === BORDER || v === ARROW_L || v === ARROW_R || v === CRUMBLE;
+/** A bomb breaks it. */
+export const isBreakable = (v) => v === ROCK || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === SPIKES;
 export const isClimb = (v) => v === LADDER || v === VINE || v === ROPE;
 export const isBurnable = (v) => v === LADDER || v === VINE || v === PLATFORM || v === ROPE;
 /** Hangs from the tile above it: gone when that is gone. */

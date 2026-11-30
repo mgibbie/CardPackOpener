@@ -9,7 +9,8 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, isSolid, isClimb } from './tiles.js';
+import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, isSolid, isClimb } from './tiles.js';
+import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
 import { VIEW_W, VIEW_H, DOOR_TICKS, AREA, LEVELS } from './engine.js';
@@ -23,6 +24,8 @@ export const PAL = {
 	door: '#8fd6ff', exit: '#ffe08a', text: '#ffffff', textDim: '#9fb2b6',
 	stone: '#8b979b', stoneDark: '#59656a', clay: '#b9744a', clayLit: '#e0a070', bone: '#e6e2d0', iron: '#22262b', spark: '#fff2a8',
 	rat: '#8a6f5c', ratDark: '#5c4a3e', fire: '#ff8a2a', fireHot: '#ffe27a', rope: '#c9a66b',
+	danger: '#ff4b3e', spike: '#f2f6f7', spikeDark: '#93a3a8', heart: '#ff5a5a', heartEmpty: '#3a2b2e',
+	wing: '#6d5a8a', wingDark: '#3f3356', spider: '#3c4a3a', spiderLit: '#9fd27a', maw: '#4f7a4a', mawDark: '#2f4a30', mawMouth: '#c23b4b', shade: '#000000', shadeRim: '#7a3fc0',
 };
 
 // a small steady hash of a tile's place, for its facets (drawing only)
@@ -34,6 +37,10 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	const u = t / 16;
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
+		if (v === SPIKES) {   // danger is the sharpest, brightest thing on the screen
+			for (let i = 0; i < 4; i++) { const sx = x + i * 4 * u, tall = (hash(tx, ty, i) % 3 + 9) * u; ctx.fillStyle = PAL.spikeDark; poly(ctx, [sx, y + t, sx + 2 * u, y + t - tall, sx + 4 * u, y + t]); ctx.fillStyle = PAL.spike; poly(ctx, [sx + u, y + t, sx + 2 * u, y + t - tall, sx + 2.6 * u, y + t]); }
+			continue;
+		}
 		if (isSolid(v)) {
 			const open = (dx, dy) => !isSolid(g.get(tx + dx, ty + dy));
 			if (v === BORDER) {
@@ -54,6 +61,17 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			if (open(0, 1)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x, y + t, x + t, y + t, x + t * 0.75, y + t - (2 + (h >> 6) % 3) * u, x + t * 0.4, y + t - u, x + t * 0.2, y + t - 3 * u]); }
 			if (open(-1, 0)) { ctx.fillStyle = pal.lit; poly(ctx, [x, y, x + (1 + (h >> 8) % 2) * u, y + t * 0.35, x + u, y + t, x, y + t]); }
 			if (open(1, 0)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x + t, y, x + t - (1 + (h >> 10) % 2) * u, y + t * 0.6, x + t - u, y + t, x + t, y + t]); }
+			if (v === ARROW_L || v === ARROW_R) {   // a face in the wall: two slit eyes, and a mouth on the side it shoots from
+				const d = v === ARROW_R ? 1 : -1, mx = d > 0 ? x + t - 5 * u : x;
+				ctx.fillStyle = '#0a0d10'; ctx.fillRect(x + 2 * u, y + 2 * u, t - 4 * u, t - 4 * u);
+				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(x + 3 * u, y + 3 * u, t - 6 * u, t - 6 * u);
+				ctx.fillStyle = PAL.danger; poly(ctx, [x + 5 * u, y + 5 * u, x + 8 * u, y + 6 * u, x + 5 * u, y + 7 * u]); poly(ctx, [x + 11 * u, y + 5 * u, x + 8.5 * u, y + 6 * u, x + 11 * u, y + 7 * u]);
+				ctx.fillStyle = '#05070a'; ctx.fillRect(mx, y + 9 * u, 5 * u, 4 * u);
+			} else if (v === CRUMBLE) {   // cracked through, paler than sound rock
+				ctx.fillStyle = 'rgba(210,200,170,0.18)'; ctx.fillRect(x, y, t, t);
+				ctx.strokeStyle = '#0c1013'; ctx.lineWidth = Math.max(1, u);
+				ctx.beginPath(); ctx.moveTo(x + 3 * u, y); ctx.lineTo(x + 6 * u, y + 6 * u); ctx.lineTo(x + 4 * u, y + 11 * u); ctx.lineTo(x + 8 * u, y + t); ctx.moveTo(x + 11 * u, y); ctx.lineTo(x + 9 * u, y + 5 * u); ctx.lineTo(x + 13 * u, y + 10 * u); ctx.lineTo(x + 11 * u, y + t); ctx.stroke();
+			}
 		} else if (v === LADDER) {
 			ctx.fillStyle = PAL.woodDark; ctx.fillRect(x + 3 * u, y, 2 * u, t); ctx.fillRect(x + 11 * u, y, 2 * u, t);
 			ctx.fillStyle = PAL.wood; for (let k = 0; k < 2; k++) poly(ctx, [x + 3 * u, y + (3 + k * 8) * u, x + 13 * u, y + (2 + k * 8) * u, x + 13 * u, y + (4 + k * 8) * u, x + 3 * u, y + (5 + k * 8) * u]);
@@ -120,9 +138,19 @@ export function makeRenderer(canvas) {
 			};
 			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
+			for (const tr of s.traps) if (tr.l === s.layer && tr.armed) {   // an armed trap: the arrow's tip in its mouth
+				const ax = (tr.dir > 0 ? tr.x * T + 14 : tr.x * T + 2) * k - camX, ay = (tr.y * T + 11) * k - camY;
+				ctx.fillStyle = PAL.spike; poly(ctx, [ax, ay - 1.5 * k, ax + tr.dir * 4 * k, ay, ax, ay + 1.5 * k]);
+			}
+			for (const c of s.crumbles) if (c.l === s.layer) {   // going: it shakes
+				const jx = Math.round(Math.sin(time / 17 + c.x) * 1.5 * k), jy = Math.round(Math.cos(time / 13) * k);
+				ctx.strokeStyle = PAL.exit; ctx.lineWidth = Math.max(1, k); ctx.strokeRect(c.x * t - camX + jx, c.y * t - camY + jy, t, t);
+			}
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
 			for (const th of s.things) if (th.layer === s.layer && !th.held) drawThing(ctx, th, k, camX, camY, time);
+			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
 			drawPlayer(ctx, p, k, camX, camY, time);
+			ctx.globalAlpha = 1;
 			for (const th of s.things) if (th.layer === s.layer && th.held) drawThing(ctx, th, k, camX, camY, time);
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
@@ -141,12 +169,34 @@ export function makeRenderer(canvas) {
 			ctx.imageSmoothingEnabled = true;
 			ctx.drawImage(shade, (lx0 * T - s.cam.x - T / 2) * k, (ly0 * T - s.cam.y - T / 2) * k, lights.w * t, lights.h * t);
 			ctx.imageSmoothingEnabled = false;
+			// ---- the Hollowing: from 2:30 the edges of the view darken; from 3:00 the shade is here
+			if (s.t >= HARM.WARN && s.phase !== 'won') {
+				const a = Math.min(1, (s.t - HARM.WARN) / (HARM.HOLLOW - HARM.WARN)) * (0.75 + 0.15 * Math.sin(time / 300));
+				const gr = ctx.createRadialGradient(W / 2, canvas.height / 2, Math.min(W, canvas.height) * 0.28, W / 2, canvas.height / 2, Math.max(W, canvas.height) * 0.62);
+				gr.addColorStop(0, 'rgba(20,6,34,0)'); gr.addColorStop(1, 'rgba(20,6,34,' + a.toFixed(3) + ')');
+				ctx.fillStyle = gr; ctx.fillRect(0, 0, W, canvas.height);
+			}
+			if (s.shade) {
+				const sx = s.shade.x / 256 * k - camX, sy = s.shade.y / 256 * k - camY, r = s.shade.r * k, n = 14;
+				const blob = (rad, col, spin) => { ctx.fillStyle = col; const pts = []; for (let i = 0; i < n; i++) { const ang = i * Math.PI * 2 / n + spin, rr = rad * (0.78 + 0.22 * Math.sin(time / 210 + i * 2.3)); pts.push(sx + Math.cos(ang) * rr, sy + Math.sin(ang) * rr); } poly(ctx, pts); };
+				ctx.globalAlpha = 0.5; blob(r * 1.5, PAL.shadeRim, time / 2400); ctx.globalAlpha = 1;
+				blob(r * 1.18, '#16081f', -time / 1900); blob(r, PAL.shade, time / 3100);
+			}
 			// ---- stepping through a layer door: the view closes and opens
 			if (s.lock > 0) { const a = 1 - Math.abs(s.lock - DOOR_TICKS / 2) / (DOOR_TICKS / 2); ctx.fillStyle = `rgba(3,4,6,${Math.min(1, a * 1.25)})`; ctx.fillRect(0, 0, W, H); }
 			// ---- words: the level's title card, the prompt at a door, the end
 			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
 			words(AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
-			if (s.layer === 1) words('behind the level', 8, 22, 9, PAL.door, 'left');
+			for (let i = 0; i < HARM.HEARTS; i++) {   // hearts: angular, like everything else
+				const hx = (9 + i * 13) * k, hy = 20 * k; ctx.fillStyle = i < p.hp ? PAL.heart : PAL.heartEmpty;
+				poly(ctx, [hx, hy + 3 * k, hx + 3 * k, hy, hx + 5.5 * k, hy + 2.5 * k, hx + 8 * k, hy, hx + 11 * k, hy + 3 * k, hx + 5.5 * k, hy + 10 * k]);
+			}
+			{
+				const sec = Math.floor(s.t / 60), late = s.t >= HARM.WARN;
+				words(Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), VIEW_W - 8, 24, 9, late ? PAL.danger : PAL.textDim, 'right');
+				if (late && s.t < HARM.WARN + 240 && s.phase === 'play') words('Something is coming.', VIEW_W / 2, 52, 13, PAL.shadeRim);
+			}
+			if (s.layer === 1) words('behind the level', 8, 38, 9, PAL.door, 'left');
 			{
 				const hx = (VIEW_W - 78) * k, hy = 6 * k;
 				ctx.fillStyle = PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
@@ -155,9 +205,10 @@ export function makeRenderer(canvas) {
 				ctx.strokeStyle = PAL.rope; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.moveTo(hx + 38 * k, hy); ctx.lineTo(hx + 42 * k, hy + 4 * k); ctx.lineTo(hx + 38 * k, hy + 7 * k); ctx.lineTo(hx + 42 * k, hy + 11 * k); ctx.stroke();
 				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
 			}
-			if (!p.run) words('walking', VIEW_W - 8, 24, 9, PAL.textDim, 'right');
+			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
 			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(AREA, VIEW_W / 2, 70, 22, PAL.text); words('level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, PAL.moss); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
+			if (s.phase === 'dead') { ctx.fillStyle = 'rgba(40,4,8,0.55)'; ctx.fillRect(0, 0, W, canvas.height); }
 			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(AREA + ' cleared', VIEW_W / 2, 90, 22, PAL.exit); words('The Gearmaw waits below. (Coming next.)', VIEW_W / 2, 116, 10, PAL.textDim); }
 		},
 	};
@@ -237,6 +288,33 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
+	else if (th.k === 'arrow') {
+		const f = th.face; ctx.fillStyle = PAL.wood; ctx.fillRect(Math.min(X(0), X(w)), Y(1), w * u, u);
+		ctx.fillStyle = PAL.spike; poly(ctx, [X(f > 0 ? w : 0), Y(1.5), X(f > 0 ? w - 4 : 4), Y(-0.5), X(f > 0 ? w - 4 : 4), Y(3.5)]);
+	} else if (th.k === 'wing') {
+		const cx = w / 2, down = th.dead || th.stun > 0, flap = th.st === 0 || down ? 0 : Math.sin(time / 45 + th.id) * 4;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.wingDark;
+		if (th.st === 0 && !down) poly(ctx, [X(cx - 4), Y(0), X(cx + 4), Y(0), X(cx + 2), Y(h), X(cx - 2), Y(h)]);   // roosting: folded, hanging from the roof
+		else { poly(ctx, [X(cx), Y(3), X(cx - 9), Y(1 - flap), X(cx - 4), Y(6)]); poly(ctx, [X(cx), Y(3), X(cx + 9), Y(1 - flap), X(cx + 4), Y(6)]); }
+		ctx.fillStyle = th.dead ? PAL.stone : PAL.wing; poly(ctx, [X(cx - 3), Y(2), X(cx + 3), Y(2), X(cx), Y(h)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(cx - 2) - u / 2, Y(3.2), u * 1.2, u * 1.2); ctx.fillRect(X(cx + 1.4) - u / 2, Y(3.2), u * 1.2, u * 1.2); }
+	} else if (th.k === 'spider') {
+		const cx = w / 2;
+		if (th.st === 0 && !th.dead) { ctx.strokeStyle = 'rgba(230,240,235,0.75)'; ctx.lineWidth = Math.max(1, u * 0.8); ctx.beginPath(); ctx.moveTo(X(cx), Y(0)); ctx.lineTo(X(cx), (th.ay + 1) * T * k - camY); ctx.stroke(); }   // its thread, plain to see
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : PAL.spiderLit; ctx.lineWidth = Math.max(1, u);
+		ctx.beginPath(); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { ctx.moveTo(X(cx + sx * 2), Y(3 + i)); ctx.lineTo(X(cx + sx * (5 + i % 2)), Y(1 + i * 2)); ctx.lineTo(X(cx + sx * 6), Y(h)); } ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.spider; poly(ctx, [X(cx), Y(0), X(cx + 4), Y(4), X(cx), Y(h), X(cx - 4), Y(4)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(cx - 1.6) - u / 2, Y(4), u * 1.1, u * 1.1); ctx.fillRect(X(cx + 1.2) - u / 2, Y(4), u * 1.1, u * 1.1); }
+	} else if (th.k === 'maw') {
+		const f = th.face, cx = w / 2, chew = th.cool > 0 && !th.dead ? Math.abs(Math.sin(time / 90)) * 2 : 0;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.mawDark; poly(ctx, [X(cx - 7 * f), Y(h), X(cx - 6 * f), Y(3), X(cx), Y(0), X(cx + 7 * f), Y(4), X(cx + 7 * f), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stone : PAL.maw; poly(ctx, [X(cx - 5 * f), Y(h), X(cx - 4 * f), Y(4), X(cx), Y(1), X(cx + 3 * f), Y(5), X(cx + 2 * f), Y(h)]);
+		if (!th.dead) {
+			ctx.fillStyle = PAL.mawMouth; poly(ctx, [X(cx + 1 * f), Y(7 - chew), X(cx + 7 * f), Y(6 - chew), X(cx + 7 * f), Y(10), X(cx + 1 * f), Y(10)]);
+			ctx.fillStyle = PAL.spike; for (let i = 0; i < 3; i++) poly(ctx, [X(cx + (2 + i * 2) * f), Y(6.5 - chew), X(cx + (3 + i * 2) * f), Y(8.5 - chew), X(cx + (4 + i * 2) * f), Y(6.5 - chew)]);
+			ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.fireHot; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(3), u * 1.6, u * 1.6);
+		}
+	}
 	if (th.fire > 0) flame(ctx, X(w / 2), Y(2), u * 0.9, time + th.id * 53);
 }
 
@@ -252,6 +330,10 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 26;
 		ctx.strokeStyle = 'rgba(255,226,122,' + (0.35 * (1 - a)) + ')'; ctx.lineWidth = 2 * k;
 		ctx.beginPath(); for (let i = 0; i <= 6; i++) { const ang = i * Math.PI / 3; const px = x + Math.cos(ang) * (8 + a * 30) * k, py = y + Math.sin(ang) * (8 + a * 30) * k; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke();
+	} else if (e.k === 'twang' || e.k === 'stomp' || e.k === 'gulp') {
+		const a = 1 - e.t / (e.k === 'gulp' ? 20 : 10);
+		ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - a)) + ')'; ctx.lineWidth = Math.max(1, k);
+		ctx.beginPath(); for (let i = 0; i < 5; i++) { const ang = -Math.PI * (0.15 + i * 0.175), r0 = (3 + a * 5) * k, r1 = (6 + a * 9) * k; ctx.moveTo(x + Math.cos(ang) * r0, y + Math.sin(ang) * r0); ctx.lineTo(x + Math.cos(ang) * r1, y + Math.sin(ang) * r1); } ctx.stroke();
 	} else if (e.k === 'shards') {
 		const a = 1 - e.t / 18;
 		ctx.fillStyle = 'rgba(224,160,112,' + (1 - a) + ')';

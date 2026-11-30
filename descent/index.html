@@ -13,7 +13,7 @@
 	<meta name="theme-color" content="#07090c">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/descent.css?v=1">
+	<link rel="stylesheet" href="css/descent.css?v=2">
 </head>
 <body class="bal-page ds-page">
 	<div id="ds-view"><canvas id="ds-canvas" width="400" height="225" aria-label="Descent"></canvas></div>
@@ -55,13 +55,26 @@
 				</table>
 				<p class="ds-note">Hold Jump to jump higher. Push into a wall as you fall to catch its ledge, then Up to climb. Down crawls through low gaps; Down + Jump drops through boards.</p>
 				<p class="ds-note">Throw with Up held to throw high, with Down to set a thing down. Bombs break rock and light what burns; with Down a bomb is set at your feet. A rope flies up and hangs; with Down it hangs over the edge you face.</p>
+				<p class="ds-note">You have 4 hearts and one life. Land on a creature to stomp it. Landing on spikes kills; walking through them does not. A wall with a face shoots one arrow along its row: throw something past it first. After 3 minutes on a level, something comes for you.</p>
 				<p class="ds-note">Find the bright door to go deeper. Blue doors lead behind the level.</p>
 				<div class="ds-col"><button class="bal-btn bal-back" id="ds-help-back">Back</button></div>
 			</div>
 		</div>
 	</div>
+	<!-- the run is over: how it ended, and how far it got -->
+	<div id="ds-end" class="ds-overlay" hidden>
+		<div class="bal-panel ds-panel" role="dialog" aria-modal="true" aria-labelledby="ds-end-title">
+			<h2 class="bal-h2" id="ds-end-title">You died</h2>
+			<p id="ds-end-recap" class="ds-recap"></p>
+			<table class="ds-keys ds-summary">
+				<tr><th>Reached</th><td id="ds-end-level"></td></tr>
+				<tr><th>Time</th><td id="ds-end-time"></td></tr>
+			</table>
+			<div class="ds-col"><button class="bal-btn bal-green" id="ds-again">New run</button></div>
+		</div>
+	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
-	<script type="module" src="js/main.js?v=2"></script>
+	<script type="module" src="js/main.js?v=3"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>

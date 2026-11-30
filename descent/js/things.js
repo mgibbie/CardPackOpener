@@ -2,7 +2,8 @@
 // (Plans/DESCENT_PLAN.md section 4: "everything interacts". Whole numbers only, like the rest of the engine.)
 //
 // A THING is { id, k, x, y, vx, vy, layer, hp, stun, fire, fuse, held, hang, by, age, face, dead, gone, hitN, tp }.
-// (by: who threw it, 0 = the adventurer, -1 = nobody; age: ticks since; tp: it was touching the adventurer last tick)
+// (by: who threw it, 0 = the adventurer, -1 = nobody; age: ticks since; tp: it was touching the adventurer last tick;
+//  why: how it came to be flying, for the death recap ("that you threw"); st, cool, ax, ay: a creature's own state)
 // (x, y) is its box's top-left corner in subpixels; KINDS[k] gives the box, the mass and what it can do.
 //
 // The rules, all in this file:
@@ -17,8 +18,10 @@
 //     lights the tiles it touches; a vine or rope falls when the tile it hangs from is gone
 //   - STUN: the adventurer, knocked flat, is moved by these same rules until they get up
 import { SUB, fdiv, approach, isqrt, muldiv, clamp } from '../../site/plat/fixed.js';
-import { T, EMPTY, ROCK, ROPE, isSolid, isLedge, isClimb, isBurnable, isHanging } from './tiles.js';
+import { T, EMPTY, VINE, ROPE, SPIKES, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
+import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
+import { think, touch } from './creatures.js';
 
 const TS = T * SUB;
 export const P = Object.freeze({
@@ -27,7 +30,9 @@ export const P = Object.freeze({
 	BREAK: 900,           // a fragile thing landing or hitting a wall at least this fast breaks
 	FRICTION: 40, BOUNCE_MIN: 500,
 	SAFE: 20,             // ticks a thrown thing can not hurt its thrower
-	STUN: 72,             // 1.2 s flat
+	STUN: H.STUN,         // 1.2 s flat
+	SPIKE_V: 200,         // landing on spikes at least this fast kills
+	FIRE_HURT: 1, BLAST_HURT: 2,
 	FUSE: 132,            // 2.2 s
 	BLAST: 5, SCORCH: 10, // squared tile distances: rock breaks within sqrt(5) = 2.2 tiles, fire is lit within 3.2
 	PUSH_R: 56,           // pixels: things inside this are pushed, broken, stunned
@@ -41,14 +46,18 @@ export const KINDS = Object.freeze({
 	pot: { w: 10, h: 11, mass: 2, pick: 1, fragile: 1 },
 	skull: { w: 8, h: 8, mass: 1, pick: 1, fragile: 1 },
 	bomb: { w: 8, h: 8, mass: 2, pick: 1 },
-	rat: { w: 12, h: 8, mass: 2, pick: 1, creature: 1, burns: 1, hp: 2, speed: 150 },
+	arrow: { w: 10, h: 3, mass: 1, fragile: 1, dmg: 2, flies: 1 },   // from a trap: straight and fast, breaks where it lands
+	rat: { w: 12, h: 8, mass: 2, pick: 1, creature: 1, burns: 1, hp: 2, speed: 150, bite: 1, prey: 1 },
+	wing: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1 },
+	spider: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1, prey: 1 },
+	maw: { w: 14, h: 12, mass: 6, creature: 1, hp: 4, bite: 2, tough: 1 },
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
 /** Adds a thing with its box's bottom-centre at (cx, bottom), in subpixels. -> the thing */
 export function addThing(s, k, cx, bottom, layer, more) {
 	const K = KINDS[k];
-	const th = { id: s.nextId++, k, x: cx - ((K.w * SUB) >> 1), y: bottom - K.h * SUB, vx: 0, vy: 0, layer, hp: K.hp || 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0 };
+	const th = { id: s.nextId++, k, x: cx - ((K.w * SUB) >> 1), y: bottom - K.h * SUB, vx: 0, vy: 0, layer, hp: K.hp || 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0, why: '', st: 0, cool: 0, ax: 0, ay: 0 };
 	if (more) Object.assign(th, more);
 	s.things.push(th);
 	return th;
@@ -58,12 +67,16 @@ const overlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && bx < ax + aw
 const fx = (s, k, x, y, layer, n) => { s.fx.push({ k, x, y, layer, t: n }); };
 
 // ---------------------------------------------------------------- moving a body (a thing, or the stunned adventurer)
+let landed = 0;   // the speed the last physics() call came DOWN on a floor at (0: it did not land)
 /** Gravity, walls, floors, platforms. -> the speed of the hardest hit this tick (0 if none) */
 function physics(b, g, w, h) {
 	let hit = 0;
+	landed = 0;
 	const onFloor = b.vy >= 0 && floorUnder(g, b.x, b.y + h, w, true);
-	if (onFloor) { b.vy = 0; b.vx = approach(b.vx, 0, P.FRICTION); }
-	else b.vy = Math.min(P.FALL_MAX, b.vy + P.GRAV);
+	if (onFloor) {
+		if (b.vy > 0) { hit = b.vy; landed = b.vy; }   // it came down exactly onto the floor last tick: that was a landing too
+		b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; b.vx = approach(b.vx, 0, P.FRICTION);
+	} else b.vy = Math.min(P.FALL_MAX, b.vy + P.GRAV);
 	b.vx = clamp(b.vx, -P.SPEED_MAX, P.SPEED_MAX); b.vy = Math.max(-P.SPEED_MAX, b.vy);
 	if (b.vx) {
 		let nx = b.x + b.vx;
@@ -75,13 +88,13 @@ function physics(b, g, w, h) {
 		b.x = nx;
 	}
 	if (b.vy) {
-		let ny = b.y + b.vy, landed = false;
-		if (boxSolid(g, b.x, ny, w, h)) { ny = b.vy > 0 ? fdiv(ny + h - 1, TS) * TS - h : (fdiv(ny, TS) + 1) * TS; landed = true; }
+		let ny = b.y + b.vy, hitY = false;
+		if (boxSolid(g, b.x, ny, w, h)) { ny = b.vy > 0 ? fdiv(ny + h - 1, TS) * TS - h : (fdiv(ny, TS) + 1) * TS; hitY = true; }
 		else if (b.vy > 0) {
 			const b0 = b.y + h, b1 = ny + h, row = fdiv(b1 - 1, TS);
-			if (row * TS >= b0) { const x0 = fdiv(b.x, TS), x1 = fdiv(b.x + w - 1, TS); for (let tx = x0; tx <= x1; tx++) if (isLedge(g, tx, row)) { ny = row * TS - h; landed = true; break; } }
+			if (row * TS >= b0) { const x0 = fdiv(b.x, TS), x1 = fdiv(b.x + w - 1, TS); for (let tx = x0; tx <= x1; tx++) if (isLedge(g, tx, row)) { ny = row * TS - h; hitY = true; break; } }
 		}
-		if (landed) { hit = Math.max(hit, Math.abs(b.vy)); b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; }
+		if (hitY) { hit = Math.max(hit, Math.abs(b.vy)); if (b.vy > 0) landed = b.vy; b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; }
 		b.y = ny;
 	}
 	return hit;
@@ -94,33 +107,26 @@ function breakThing(s, th) {
 	if (s.p.hold === th.id) s.p.hold = 0;
 	fx(s, 'shards', th.x + (kw(th) >> 1), th.y + (kh(th) >> 1), th.layer, 18);
 }
-function hurtCreature(s, th, n, kx, ky) {
-	if (th.dead) return;
-	th.hp -= n; th.stun = P.STUN; th.vx += kx; th.vy += ky;
-	if (th.hp <= 0) { th.dead = 1; th.hp = 0; th.fire = Math.min(th.fire, 30); }
-}
 
 // ---------------------------------------------------------------- the adventurer, knocked flat
-export function stunPlayer(s, ticks, kx, ky) {
-	const p = s.p;
-	if (p.mode !== 'crawl' && p.mode !== 'stun') p.y += M.H - M.HC;   // the box drops to its low shape, feet where they were
-	p.mode = 'stun'; p.stun = Math.max(p.stun, ticks); p.vx = kx; p.vy = ky;
-	p.rise = 0; p.look = 0; p.swing = 0; p.buffer = 0; p.coyote = 0;
-	if (p.hold) { const th = thingById(s, p.hold); if (th) { th.held = 0; th.by = -1; th.vx = fdiv(kx, 2); th.vy = -200; } p.hold = 0; }
-}
+export { stunPlayer };
+const inSpikes = (g, x, bottom, w) => g.get(fdiv(x + (w >> 1), TS), fdiv(bottom - 1, TS)) === SPIKES;
 function stepStunned(s) {
 	const p = s.p, g = s.grids[s.layer];
 	physics(p, g, M.W, M.HC);
+	if (landed >= P.SPIKE_V && inSpikes(g, p.x, p.y + M.HC, M.W)) { hurtPlayer(s, 99, SRC.spikes, { kill: true }); return; }
 	if (p.stun > 0) p.stun--;
 	if (p.stun === 0 && p.vy >= 0 && floorUnder(g, p.x, p.y + M.HC, M.W, true)) { p.mode = 'crawl'; p.vx = 0; p.regrab = 0; p.fy = p.y + M.HC; }   // up again (move.js stands you up if there is room)
 }
 
 // ---------------------------------------------------------------- terrain: breaking, burning
 /** Empties a tile; a vine or rope that hung from it falls away with it. */
-export function clearTile(s, layer, x, y) {
-	const g = s.grids[layer];
+export function clearTile(s, layer, x, y, burned) {
+	const g = s.grids[layer], was = g.get(x, y);
 	if (!g.inb(x, y) || !g.set(x, y, EMPTY)) return;
-	for (let yy = y + 1; isHanging(g.get(x, yy)); yy++) g.set(x, yy, EMPTY);
+	const cut = (yy, v) => { if (isHanging(v)) s.cuts.push({ x, y: yy, l: layer, why: (burned ? 'that fell from a burning ' : 'that fell from a ') + (v === VINE ? 'vine' : 'rope') }); };
+	cut(y, was);
+	for (let yy = y + 1; isHanging(g.get(x, yy)); yy++) { cut(yy, g.get(x, yy)); g.set(x, yy, EMPTY); }
 }
 export function ignite(s, layer, x, y) {
 	if (!isBurnable(s.grids[layer].get(x, y))) return;
@@ -135,17 +141,17 @@ function stepFires(s) {
 		if (!isBurnable(s.grids[f.l].get(f.x, f.y))) { f.t = 0; continue; }   // gone some other way
 		f.t--;
 		if (f.t === P.FIRE_TILE - P.SPREAD) { ignite(s, f.l, f.x, f.y - 1); ignite(s, f.l, f.x + 1, f.y); ignite(s, f.l, f.x, f.y + 1); ignite(s, f.l, f.x - 1, f.y); }
-		if (f.t <= 0) clearTile(s, f.l, f.x, f.y);
+		if (f.t <= 0) clearTile(s, f.l, f.x, f.y, true);
 	}
 	s.fires = s.fires.filter((f) => f.t > 0);
 }
 export const burning = (s, layer, x, y) => s.fires.some((f) => f.x === x && f.y === y && f.l === layer);
 
-export function explode(s, cx, cy, layer) {
+export function explode(s, cx, cy, layer, bomb) {
 	const tx = fdiv(cx, TS), ty = fdiv(cy, TS), g = s.grids[layer];
 	for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
 		const d2 = dx * dx + dy * dy, v = g.get(tx + dx, ty + dy);
-		if (d2 <= P.BLAST && (v === ROCK || isClimb(v) || isBurnable(v))) clearTile(s, layer, tx + dx, ty + dy);
+		if (d2 <= P.BLAST && (isBreakable(v) || isClimb(v) || isBurnable(v))) clearTile(s, layer, tx + dx, ty + dy);
 	}
 	for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (dx * dx + dy * dy <= P.SCORCH) ignite(s, layer, tx + dx, ty + dy);
 	const R = P.PUSH_R * SUB;
@@ -161,22 +167,22 @@ export function explode(s, cx, cy, layer) {
 		const K = KINDS[th.k];
 		if (!push(th, kw(th), kh(th), K.mass)) continue;
 		if (th.held) { th.held = 0; if (s.p.hold === th.id) s.p.hold = 0; }
-		th.hang = 0; th.by = -1; th.age = P.SAFE;
+		th.hang = 0; th.by = -1; th.age = P.SAFE; th.why = 'thrown by a blast';
 		if (K.fragile) breakThing(s, th);
-		else if (th.k === 'bomb') th.fuse = Math.min(th.fuse, 4);
+		else if (th.k === 'bomb') { if (th.fuse > 4) th.why = 'set off'; th.fuse = Math.min(th.fuse, 4); }
 		if (K.creature) hurtCreature(s, th, 2, 0, 0);
 		if (K.burns) th.fire = Math.max(th.fire, P.FIRE_THING);
 	}
 	if (s.layer === layer) {
 		const p = s.p, h = height(p), probe = { x: p.x, y: p.y, vx: 0, vy: 0 };
-		if (push(probe, M.W, h, 4)) stunPlayer(s, P.STUN, probe.vx, probe.vy);
+		if (push(probe, M.W, h, 4)) { const src = srcBlast(!!bomb && bomb.by === 0, !!bomb && bomb.why === 'set off'); hurtPlayer(s, P.BLAST_HURT, src); stunPlayer(s, P.STUN, probe.vx, probe.vy, src); }
 	}
 	fx(s, 'boom', cx, cy, layer, 26);
 	fx(s, 'thud', cx, cy, layer ^ 1, 26);   // through the wall, faintly: the other layer only hears it
 }
 
 // ---------------------------------------------------------------- one tick of every thing
-export function stepThings(s) {
+export function stepThings(s, input) {
 	const p = s.p;
 	if (p.mode === 'stun') stepStunned(s);
 	// ---- what the adventurer holds rides in their hands
@@ -191,24 +197,24 @@ export function stepThings(s) {
 		const K = KINDS[th.k], g = s.grids[th.layer], w = kw(th), h = kh(th);
 		th.age++;
 		if (th.stun > 0) th.stun--;
-		if (th.k === 'bomb' && th.fuse > 0 && --th.fuse === 0) { th.gone = 1; if (p.hold === th.id) p.hold = 0; explode(s, th.x + (w >> 1), th.y + (h >> 1), th.layer); continue; }
+		if (th.k === 'bomb' && th.fuse > 0 && --th.fuse === 0) { th.gone = 1; if (p.hold === th.id) p.hold = 0; explode(s, th.x + (w >> 1), th.y + (h >> 1), th.layer, th); continue; }
 		if (th.held) continue;
 		if (th.hang) {   // hanging from the vine or rope right above it
-			if (isHanging(g.get(fdiv(th.x + (w >> 1), TS), fdiv(th.y - 1, TS)))) continue;
+			const hx = fdiv(th.x + (w >> 1), TS), hy = fdiv(th.y - 1, TS);
+			if (isHanging(g.get(hx, hy))) continue;
 			th.hang = 0;
+			const cut = s.cuts.find((c) => c.x === hx && c.y === hy && c.l === th.layer);
+			th.why = cut ? cut.why : 'that fell';
 		}
-		// a creature on its feet walks: the rat turns at walls and at edges (stage 3 gives creatures more to do)
-		if (K.creature && !th.dead && th.stun === 0 && th.vy === 0 && floorUnder(g, th.x, th.y + h, w, true)) {
-			const ahead = th.face > 0 ? th.x + w : th.x - 1, wall = isSolid(g.get(fdiv(ahead, TS), fdiv(th.y + h - 1, TS)));
-			const edge = !floorUnder(g, th.face > 0 ? th.x + w : th.x - SUB, th.y + h, SUB, true);
-			if (wall || edge) th.face = -th.face;
-			th.vx = th.face * (th.fire > 0 ? K.speed * 3 : K.speed);   // on fire: it bolts
+		// a creature with its wits about it does what it wants (creatures.js); everything else falls
+		if (K.flies && th.st === 0) {   // an arrow in flight: straight, until it meets rock
 			th.x += th.vx;
-			if (boxSolid(g, th.x, th.y, w, h)) { th.x -= th.vx; th.face = -th.face; }
-			th.vx = 0;
-		} else {
+			if (boxSolid(g, th.x, th.y, w, h) || th.age > 90) { breakThing(s, th); continue; }
+		} else if (!(K.creature && !th.dead && th.stun === 0 && think(s, th, K, g, w, h))) {
 			const hit = physics(th, g, w, h);
 			if (K.fragile && hit >= P.BREAK) { breakThing(s, th); continue; }
+			if (landed >= P.SPIKE_V && inSpikes(g, th.x, th.y + h, w)) { if (K.creature) hurtCreature(s, th, 99, 0, 0); else if (K.fragile) { breakThing(s, th); continue; } }
+			if (hit === 0 && th.vx === 0 && th.vy === 0 && th.why) th.why = '';   // at rest: its story is over
 		}
 		// fire: a burning thing lights what it touches, and burns out
 		if (th.fire > 0) {
@@ -217,9 +223,10 @@ export function stepThings(s) {
 			if (--th.fire === 0 && K.creature && !th.dead) hurtCreature(s, th, 99, 0, 0);
 		} else if (K.burns && !th.dead) {
 			const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
-			if (burning(s, th.layer, cx, cy)) th.fire = P.FIRE_THING;
+			if (burning(s, th.layer, cx, cy) || burning(s, th.layer, cx, cy - 1) || burning(s, th.layer, cx, fdiv(th.y + h, TS))) th.fire = P.FIRE_THING;   // in it, under it, or standing on it
 		}
 	}
+	s.cuts.length = 0;   // (read by the things that just fell from what was cut last tick)
 	// ---- fast things hurt what they hit (in id order, so the same every time)
 	for (const a of s.things) {
 		if (a.gone || a.held || a.hang || !fast(a)) continue;
@@ -229,7 +236,7 @@ export function stepThings(s) {
 			if (a.by === b.id && a.age < P.SAFE) continue;
 			if (!overlap(a.x, a.y, aw, ah, b.x, b.y, kw(b), kh(b))) continue;
 			const KB = KINDS[b.k];
-			if (KB.creature) hurtCreature(s, b, 1, fdiv(a.vx, 2), -300);
+			if (KB.creature) hurtCreature(s, b, KINDS[a.k].dmg || 1, fdiv(a.vx, 2), -300);
 			else if (KB.fragile) breakThing(s, b);
 			else { b.vx += fdiv(a.vx * KINDS[a.k].mass, KB.mass * 2); b.hang = 0; }
 			if (KINDS[a.k].fragile) { breakThing(s, a); break; }
@@ -243,8 +250,17 @@ export function stepThings(s) {
 		const touching = a.layer === s.layer && overlap(a.x, a.y, kw(a), kh(a), p.x, p.y, M.W, height(p)) ? 1 : 0, first = touching && !a.tp;
 		a.tp = touching;
 		if (!first || a.hang || !fast(a) || p.mode === 'stun' || (a.by === 0 && a.age < P.SAFE)) continue;
-		stunPlayer(s, P.STUN, fdiv(a.vx, 2), -350);
+		const src = srcThing(a, KINDS[a.k].creature);
+		hurtPlayer(s, KINDS[a.k].dmg || 1, src);
+		stunPlayer(s, P.STUN, fdiv(a.vx, 2), -350, src);
 		if (KINDS[a.k].fragile) breakThing(s, a); else { a.vx = -fdiv(a.vx, 4); a.vy = -fdiv(Math.abs(a.vy), 4); }
+	}
+	// ---- creatures and the adventurer; fire on the adventurer
+	touch(s, KINDS, input);
+	if (p.inv > 0) p.inv--;
+	{
+		const cx = fdiv(p.x + (M.W >> 1), TS), h = height(p);
+		if (burning(s, s.layer, cx, fdiv(p.y + (h >> 1), TS)) || burning(s, s.layer, cx, fdiv(p.y + h - 1, TS)) || burning(s, s.layer, cx, fdiv(p.y + h, TS)) || s.things.some((t) => t.fire > 0 && !t.gone && !t.held && t.layer === s.layer && overlap(t.x, t.y, kw(t), kh(t), p.x, p.y, M.W, h))) hurtPlayer(s, P.FIRE_HURT, SRC.fire);
 	}
 	stepFires(s);
 	// ---- tidy: broken things go; passing effects fade
@@ -271,7 +287,7 @@ export function throwHeld(s, held) {
 	const p = s.p, th = thingById(s, p.hold);
 	p.hold = 0;
 	if (!th) return;
-	th.held = 0; th.by = 0; th.age = 0;
+	th.held = 0; th.by = 0; th.age = 0; th.why = 'that you threw';
 	launch(s, th, held);
 }
 function launch(s, th, held) {
@@ -289,7 +305,7 @@ export function useBomb(s, held) {
 	const p = s.p;
 	if (p.bombs <= 0) return false;
 	p.bombs--;
-	const th = addThing(s, 'bomb', p.x + (M.W >> 1), p.y + height(p), s.layer, { fuse: P.FUSE, by: 0 });
+	const th = addThing(s, 'bomb', p.x + (M.W >> 1), p.y + height(p), s.layer, { fuse: P.FUSE, by: 0, why: 'that you threw' });
 	launch(s, th, held);
 	if (held('down')) th.vx = 0;
 	return true;
@@ -331,6 +347,6 @@ export function stepSwing(s) {
 		const K = KINDS[th.k];
 		if (K.fragile) breakThing(s, th);
 		else if (K.creature) hurtCreature(s, th, 1, p.face * 500, -350);
-		else { th.vx = p.face * 800; th.vy = -450; th.hang = 0; th.by = 0; th.age = 0; }
+		else { th.vx = p.face * 800; th.vy = -450; th.hang = 0; th.by = 0; th.age = 0; th.why = 'that you knocked'; }
 	}
 }
