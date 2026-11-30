@@ -97,7 +97,10 @@ try {
 			const sample = await t.page.evaluate(() => { const c = window.__focusnav.candidates(); const n = Math.min(10, c.length); const out = []; for (let i = 0; i < n; i++) { const el = c[Math.floor(i * c.length / n)]; el.dataset.navSample = String(i); out.push(i); } return out; });
 			const missed = [];
 			// each step tries the four directions from where the ring is and keeps the one that
-			// gets closest (a player looking at the screen); stuck = a dead end
+			// gets closest (a player looking at the screen). Where no press gets closer, the stop may still be a
+			// press or two round a corner (Learn's keyword grid, 2026-11-30: a new section moved the sample onto
+			// "Spark", which seven presses lead to, and the walk stalled one cell away and called it a dead end). So a
+			// stalled walk looks for the shortest way there through the navigator's own move(); none = a dead end.
 			const dist = i => t.page.evaluate(i => {
 				const tg = document.querySelector(`[data-nav-sample="${i}"]`), f = window.__focusnav.focused;
 				if (!tg || !f) return -1;
@@ -126,7 +129,28 @@ try {
 						nav.focusTo(here);
 						return best;
 					}, i, d0);
-					if (!best) break;
+					if (!best) {
+						const way = await t.page.evaluate((i) => {
+							const nav = window.__focusnav, start = nav.focused, tg = document.querySelector(`[data-nav-sample="${i}"]`);
+							const seen = new Set([start]), queue = [[start, []]];
+							for (let n = 0; queue.length && n < 150; n++) {
+								const [el, keys] = queue.shift();
+								for (const [k, dir] of [['KeyW', 'up'], ['KeyA', 'left'], ['KeyS', 'down'], ['KeyD', 'right']]) {
+									nav.focusTo(el); if (nav.focused !== el) continue;
+									nav.move(dir);
+									const f = nav.focused;
+									if (!f || seen.has(f)) continue;
+									if (f === tg) { nav.focusTo(start); return [...keys, k]; }
+									seen.add(f); queue.push([f, [...keys, k]]);
+								}
+							}
+							nav.focusTo(start);
+							return null;
+						}, i);
+						if (!way) break;
+						for (const k of way) await t.key(k, 30);   // (real key presses, as every other step)
+						continue;
+					}
 					await t.key(best, 30);
 				}
 				if (!ok) missed.push(await t.page.evaluate(i => { const e = document.querySelector(`[data-nav-sample="${i}"]`); return e ? e.tagName + ' ' + (e.textContent || '').trim().slice(0, 30) : 'gone'; }, i));
