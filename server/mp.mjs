@@ -102,6 +102,11 @@ const SPEC_BEAT_MS = 4_000;         // a micatro spectator's heartbeat row is re
 // SCOUNDREL's board (run-score mode 'scoundrel'): a run is at most 20 dungeons (max HP 20 -> 1); a death's
 // final score is at worst minus every monster in the 44-card deck (2..14, clubs + spades = 208)
 const SCOUNDREL_MAX_DUNGEONS = 20, SCOUNDREL_MONSTER_SUM = 208;
+// DESCENT's boards (run-score modes 'descent': a full run, and 'descent_tunnel': a run through one of the digger's
+// tunnels, which pays half and so ranks apart). A row is the player's best run: { gold, level, won, who }, ranked by
+// gold (the score), then a win, then the level reached. Like the other boards this is a standing to climb, not an
+// anti-cheat system: the run is not re-simulated here.
+const DESCENT_MAX_GOLD = 2_000_000, DESCENT_MAX_LEVEL = 12;
 // The solo card games that broadcast a run like Micatro does (publish-<game> / <game>-state): each has its own
 // state row '<game>state:<user>' and presence status '<game>:<label>'. (Micatro itself: 'micatrostate:', 'micatro:'.)
 const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:' };
@@ -2753,7 +2758,7 @@ export default async function handler(req, env) {
 	// previously invisible — cleared once and forgotten.
 	if (action === 'run-score' || action === 'run-leaderboard') {
 		let mode = String(body.mode || '');
-		if (!['duels', 'lorequest', 'middleearth', 'swordcoast', 'finalfantasy', 'multiverse', 'micatro', 'micatro_modded', 'micasurvivor', 'micasurvivor_expedition', 'scoundrel'].includes(mode)) {
+		if (!['duels', 'lorequest', 'middleearth', 'swordcoast', 'finalfantasy', 'multiverse', 'micatro', 'micatro_modded', 'micasurvivor', 'micasurvivor_expedition', 'scoundrel', 'descent', 'descent_tunnel'].includes(mode)) {
 			return json({ error: 'no board for that mode' }, 400);
 		}
 		// MICATRO mods: a run with mods ranks on its own board ('micatro_modded'), each
@@ -3042,6 +3047,25 @@ export default async function handler(req, env) {
 		// refused rather than clamped, so a bogus run can't sit at the top of the board.
 		// SCOUNDREL ranks a run by DUNGEONS CLEARED (each one starts with 1 less max HP: 20 at most), then the final
 		// dungeon's standard Scoundrel score (HP left, or minus the monsters left when you died there), then the earliest.
+		if ((mode === 'descent' || mode === 'descent_tunnel') && action === 'run-score') {
+			const int = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.floor(v) : NaN);
+			const gold = int(body.gold), level = int(body.level), who = int(body.who);
+			if (!(gold >= 0 && gold <= DESCENT_MAX_GOLD)) return json({ error: 'bad gold', max: DESCENT_MAX_GOLD }, 400);
+			if (!(level >= 1 && level <= DESCENT_MAX_LEVEL)) return json({ error: 'bad level', max: DESCENT_MAX_LEVEL }, 400);
+			const run = { gold, level, won: body.won === true, who: who >= 0 && who <= 3 ? who : 0 };
+			const cmp = (a, b) => (a.gold - b.gold) || ((a.won ? 1 : 0) - (b.won ? 1 : 0)) || (a.level - b.level);
+			const prev = user.runBest[mode];
+			const better = !prev || typeof prev.gold !== 'number' || cmp(run, prev) > 0;
+			if (better) { user.runBest[mode] = { ...run, when: Date.now() }; await store.setJSON(username, user); }
+			const best = user.runBest[mode] || null;
+			const board = ((await store.get(key)) || []).filter(e => e.name !== username);
+			if (best) board.push({ name: username, ...best });
+			board.sort((a, b) => cmp(b, a) || a.when - b.when);
+			const capped = board.slice(0, 100);
+			if (better) await store.setJSON(key, capped);
+			const rank = capped.findIndex(e => e.name === username) + 1;
+			return json({ ok: true, better, best, rank: rank || null });
+		}
 		if (mode === 'scoundrel' && action === 'run-score') {
 			const int = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.floor(v) : NaN);
 			const dungeons = int(body.dungeons), final = int(body.final);
