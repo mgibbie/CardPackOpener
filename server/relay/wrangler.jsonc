@@ -1,0 +1,17 @@
+{
+  // The Magepunk relay (server/relay/worker.mjs): WebSockets for Descent co-op. Its own Worker, apart from the site.
+  // Deploy: npx wrangler deploy -c server/relay/wrangler.jsonc
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "magepunk-relay",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-08-06",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDO"] }],
+  "vars": {
+    "SITE": "https://www.michaelgibalerio.com",
+    "ORIGINS": "https://www.michaelgibalerio.com,https://michaelgibalerio.com"
+  }
+}
