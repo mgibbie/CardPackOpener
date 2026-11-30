@@ -1,0 +1,131 @@
+// descent/js/creatures.js — what lives in the Rootworks, and what each one wants. (Plans/DESCENT_PLAN.md sections 3-4.)
+// All four are Descent's own. A creature is a thing (things.js) with a will: think() is its will for one tick, and
+// touch() is what happens where creatures and the adventurer meet.
+//
+//   cave rat    walks its ledge, turns at walls and edges; turns away from fire ahead; bolts when it burns. Bites: 1.
+//   gloomwing   roosts under a roof until you come near, then flies at you; after a bite it climbs away for a moment.
+//               Bites: 1. (It flies: no floor needed, but rock stops it.)
+//   threadling  hangs on a thread you can see. Walk under it and it drops; on the floor it hops at you. Bites: 1.
+//   maw toad    big and slow. Lunges when you are close: 2 hearts and knocked flat. It EATS a rat or a threadling it
+//               touches, and then chews for a while with its guard down.
+//
+// The adventurer's answers: land on one (a STOMP: 2 damage, 1 to a maw toad, and you bounce), the sword, anything thrown.
+import { SUB, fdiv, sign, clamp, sin } from '../../site/plat/fixed.js';
+import { T, isSolid } from './tiles.js';
+import { M, boxSolid, floorUnder, height } from './move.js';
+import { H, hurtPlayer, hurtCreature, stunPlayer, srcBite } from './harm.js';
+
+const TS = T * SUB;
+export const C = Object.freeze({
+	FIRE_FEAR: 3,           // tiles ahead a rat sees fire
+	WING_WAKE: 6 * 16,      // pixels: a gloomwing wakes when you are this near (and not above it)
+	WING_SPEED: 256, WING_AWAY: 70,
+	SPIDER_UNDER: 14,       // pixels either side of its thread
+	SPIDER_HOP: 55, SPIDER_SEES: 8 * 16,
+	MAW_NEAR: 3 * 16, MAW_REST: 100, MAW_CHEW: 90, MAW_WALK: 90,
+	STOMP_BOUNCE: 720, STOMP_REACH: 7,   // pixels of a creature's top that count as landing on it
+	STOMP_AFTER_HIT: 30,    // ticks after being hurt before you can stomp again
+});
+
+const onFloor = (th, g, w, h) => th.vy === 0 && floorUnder(g, th.x, th.y + h, w, true);
+/** A step along the floor, turning at walls and edges. */
+function walk(th, g, w, h, speed) {
+	const ahead = th.face > 0 ? th.x + w : th.x - 1, wall = isSolid(g.get(fdiv(ahead, TS), fdiv(th.y + h - 1, TS)));
+	const edge = !floorUnder(g, th.face > 0 ? th.x + w : th.x - SUB, th.y + h, SUB, true);
+	if (wall || edge) th.face = -th.face;
+	th.x += th.face * speed;
+	if (boxSolid(g, th.x, th.y, w, h)) { th.x -= th.face * speed; th.face = -th.face; }
+	th.vx = 0;
+}
+/** Where the adventurer is from this creature, in subpixels (middle to middle), and whether they share a layer. */
+function toPlayer(s, th, w, h) {
+	const p = s.p;
+	return { dx: p.x + (M.W >> 1) - (th.x + (w >> 1)), dy: p.y + (height(p) >> 1) - (th.y + (h >> 1)), here: th.layer === s.layer };
+}
+
+/** One tick of a living, unstunned creature's will. -> true if it moved itself (so: no falling this tick). */
+export function think(s, th, K, g, w, h) {
+	if (th.cool > 0) th.cool--;
+	if (th.k === 'rat') {
+		if (!onFloor(th, g, w, h)) return false;
+		if (th.fire === 0 && th.cool === 0) {
+			const col = fdiv(th.x + (w >> 1), TS), row = fdiv(th.y + h - 1, TS);
+			if (s.fires.some((f) => f.l === th.layer && Math.abs(f.y - row) <= 1 && (f.x - col) * th.face > 0 && (f.x - col) * th.face <= C.FIRE_FEAR)) { th.face = -th.face; th.cool = 30; }
+		}
+		walk(th, g, w, h, th.fire > 0 ? K.speed * 3 : K.speed);
+		return true;
+	}
+	if (th.k === 'wing') {
+		const to = toPlayer(s, th, w, h);
+		if (th.st === 0) {   // roosting: it needs its roof, and wakes when you come near under it
+			th.vx = 0; th.vy = 0;
+			const roof = isSolid(g.get(fdiv(th.x + (w >> 1), TS), fdiv(th.y - 1, TS)));
+			if (!roof || (to.here && Math.abs(to.dx) < C.WING_WAKE * SUB && to.dy > -16 * SUB && to.dy < 7 * 16 * SUB)) th.st = 1;
+			return true;
+		}
+		// flying: at you, or (after a bite) up and away
+		let vx, vy;
+		if (th.cool > 0) { vx = -th.face * 150; vy = -C.WING_SPEED; }
+		else if (!to.here) { vx = 0; vy = 0; }
+		else { vx = clamp(to.dx, -C.WING_SPEED, C.WING_SPEED); vy = clamp(to.dy - 4 * SUB, -200, 200) + fdiv(sin(th.age * 9) * 90, 256); if (to.dx) th.face = sign(to.dx); }
+		if (vx && !boxSolid(g, th.x + vx, th.y, w, h)) th.x += vx;
+		if (vy && !boxSolid(g, th.x, th.y + vy, w, h)) th.y += vy;
+		th.vx = 0; th.vy = 0;
+		return true;
+	}
+	if (th.k === 'spider') {
+		const to = toPlayer(s, th, w, h);
+		if (th.st === 0) {   // on its thread: it drops when its roof goes, or when you walk under it
+			th.vx = 0; th.vy = 0;
+			if (!isSolid(g.get(th.ax, th.ay)) || (to.here && Math.abs(to.dx) < C.SPIDER_UNDER * SUB && to.dy > 0 && to.dy < 7 * 16 * SUB)) th.st = 1;
+			return th.st === 0;
+		}
+		if (!onFloor(th, g, w, h)) return false;
+		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
+		return false;
+	}
+	if (th.k === 'maw') {
+		if (!onFloor(th, g, w, h)) return false;
+		if (th.cool > 0) { th.vx = 0; return true; }   // resting after a lunge, or chewing
+		const to = toPlayer(s, th, w, h);
+		if (to.here && Math.abs(to.dx) < C.MAW_NEAR * SUB && Math.abs(to.dy) < 24 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 760; th.vy = -520; th.cool = C.MAW_REST; return false; }
+		walk(th, g, w, h, C.MAW_WALK);
+		return true;
+	}
+	return false;
+}
+
+const overlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
+
+/** Where creatures meet the adventurer (a stomp or a bite) and each other (the maw toad's dinner). input.jump: Jump is held. */
+export function touch(s, KINDS, input) {
+	const p = s.p;
+	for (const th of s.things) {
+		const K = KINDS[th.k];
+		if (!K.creature || th.gone || th.dead || th.held) continue;
+		const w = K.w * SUB, h = K.h * SUB;
+		// the maw toad eats what it reaches
+		if (th.k === 'maw' && th.stun === 0 && th.cool === 0) {
+			const prey = s.things.find((o) => o !== th && !o.gone && !o.held && o.layer === th.layer && KINDS[o.k].prey && overlap(th.x, th.y, w, h, o.x, o.y, KINDS[o.k].w * SUB, KINDS[o.k].h * SUB));
+			if (prey) { prey.gone = 1; th.cool = C.MAW_CHEW; th.vx = 0; s.fx.push({ k: 'gulp', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 20 }); }
+		}
+		if (th.layer !== s.layer || s.phase !== 'play') continue;
+		const ph = height(p);
+		if (!overlap(th.x, th.y, w, h, p.x, p.y, M.W, ph)) continue;
+		// landing on it: a stomp (also on a stunned one). Not in the moment after a hit: being knocked up by a bite and
+		// coming down on the biter is not a stomp
+		if (p.mode === 'air' && p.vy > 0 && p.inv <= H.BLINK - C.STOMP_AFTER_HIT && p.y + ph - th.y <= C.STOMP_REACH * SUB + p.vy) {
+			hurtCreature(s, th, K.tough ? 1 : 2, 0, 0);
+			p.vy = input && input.jump ? -M.JUMP : -C.STOMP_BOUNCE; p.rise = input && input.jump ? 1 : 0; p.fy = p.y + ph;
+			s.fx.push({ k: 'stomp', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 10 });
+			continue;
+		}
+		if (th.stun > 0) continue;
+		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;
+		const dir = sign(p.x + (M.W >> 1) - (th.x + (w >> 1))) || 1;
+		if (K.bite >= 2) stunPlayer(s, H.STUN, dir * 700, -500, srcBite(th));
+		else if (p.mode !== 'stun') { if (p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle') p.mode = 'air'; p.vx = dir * 520; p.vy = -380; }
+		if (th.k === 'wing') th.cool = C.WING_AWAY;
+		if (th.k === 'maw') th.cool = C.MAW_REST;
+	}
+}

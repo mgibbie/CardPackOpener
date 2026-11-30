@@ -135,7 +135,7 @@ const mirror = (rows) => rows.map((r) => [...r].reverse().join(''));
 	}
 	const ms = Date.now() - t0, total = Object.values(ROOMS).reduce((a, r) => a + r.length, 0);
 	A(!bad.length, `levels: ${N} seeds: whole border, a way from the entrance down to the exit, 1-3 layer doors on reachable floor with a space behind each, tunnels that join; the same seed gives the same level`, bad.slice(0, 6).join(' | '));
-	A(firstTry >= N * 0.9, `levels: ${firstTry} of ${N} were built on the first try (${extra} retries in all)`, String(firstTry));
+	A(firstTry >= N * 0.85, `levels: ${firstTry} of ${N} were built on the first try (${extra} retries in all; a level whose way needs a landing on spikes is rebuilt)`, String(firstTry));
 	A(hashes.size >= N - 2 && used.size === total, `levels: ${hashes.size} different levels; all ${total} rooms were used`, J([hashes.size, used.size]));
 	A(doorCount[1] > 100 && doorCount[2] > 100 && doorCount[3] > 100 && tunnels > 100 && kinds.size === BACK_ROOMS.length + 1, 'levels: 1, 2 and 3 layer doors all happen, tunnels happen, and every kind of back room is used', J([doorCount, tunnels, [...kinds]]));
 	A(ms < 20000 && steps / N >= 5 && steps / N <= 12, `levels: fast enough (${Math.round(ms / (N * 1.08))} ms each), and the way is ${Math.round(steps / N * 10) / 10} rooms long on average`, String(ms));

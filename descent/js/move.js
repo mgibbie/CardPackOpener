@@ -51,6 +51,9 @@ export function makePlayer(tx, ty) {
 		bombs: 4, ropes: 4,
 		stun: 0,         // ticks left knocked flat (mode 'stun')
 		fy: (ty + 1) * TS,   // where the feet last had support (a long fall from there knocks you flat)
+		// (stage 3, harm.js)
+		hp: 4,           // hearts
+		inv: 0,          // ticks safe after a hit (the body blinks)
 	};
 }
 

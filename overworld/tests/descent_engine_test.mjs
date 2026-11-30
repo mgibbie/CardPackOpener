@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const imp = (f) => import(pathToFileURL(path.resolve(HERE, '../..', f)).href);
-const E = await imp('descent/js/engine.js'), MV = await imp('descent/js/move.js'), TL = await imp('descent/js/tiles.js');
+const E = await imp('descent/js/engine.js'), MV = await imp('descent/js/move.js'), TL = await imp('descent/js/tiles.js'), TH = await imp('descent/js/things.js');
 const { Run } = await imp('site/plat/tape.js'), { Rng } = await imp('site/plat/rng.js');
 const { M } = MV, SUB = 256, TS = 16 * SUB, B = E.B;
 let pass = 0, fail = 0;
@@ -24,6 +24,8 @@ const run = (s, names, n) => { for (let i = 0; i < n; i++) E.step(s, k(names)); 
 /** Puts the adventurer standing on the floor of a tile (a test's shortcut; play never does this). */
 const place = (s, c) => { Object.assign(s.p, MV.makePlayer(c.x, c.y), { run: s.p.run, mode: 'ground' }); };
 const inRock = (s) => MV.boxSolid(s.grids[s.layer], s.p.x, s.p.y, M.W, MV.height(s.p));
+/** A real level with nothing in it that bites or shoots (these tests are about doors and the exit, not about surviving). */
+const quiet = (s) => { s.things = s.things.filter((t) => !TH.KINDS[t.k].creature); s.traps = []; s.p.hp = 4; return s; };
 const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === null || typeof v !== 'object' ? true : Object.values(v).every(whole));
 
 // ---------- a new run
@@ -44,7 +46,7 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 	const cuts = [3, 60, 599, 601, 1500, 2399, 2400, 4000, 6000, 9000];
 	let exact = true, drift = false, biggest = 0, last = 0, bad = 0, modes = new Set(), camBad = 0;
 	for (const cut of cuts) {
-		for (let t = last; t < cut; t++) { play(1); if (inRock(r.state)) bad++; modes.add(r.state.p.mode); const c = r.state.cam; if (c.x < 0 || c.y < 0 || c.x > r.state.lvl.w * 16 - E.VIEW_W || c.y > r.state.lvl.h * 16 - E.VIEW_H) camBad++; }
+		for (let t = last; t < cut; t++) { if (r.state.phase !== 'play') { const hp = r.state.p; hp.hp = 4; r.state.phase = 'play'; r.state.death = null; r.keyframe(); } play(1); if (inRock(r.state)) bad++; modes.add(r.state.p.mode); const c = r.state.cam; if (c.x < 0 || c.y < 0 || c.x > r.state.lvl.w * 16 - E.VIEW_W || c.y > r.state.lvl.h * 16 - E.VIEW_H) camBad++; }
 		last = cut;
 		const save = JSON.parse(J(r.save())), res = Run.resume(E.ENGINE, save);
 		biggest = Math.max(biggest, J(save).length);
@@ -67,7 +69,7 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 
 // ---------- layer doors
 {
-	const s = E.newRun(2025), d = s.lvl.doors[0];
+	const s = quiet(E.newRun(2025)), d = s.lvl.doors[0];
 	A(s.lvl.doors.length >= 1 && E.doorAt(s) === null, 'doors: the entrance is not a door');
 	run(s, 'door', 1); run(s, '', E.DOOR_TICKS + 2);
 	A(s.layer === 0 && s.lock === 0, 'doors: Door away from a door does nothing');
@@ -83,28 +85,28 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 	A(s.layer === 0 && !inRock(s) && MV.grounded(s.p, s.grids[0]), 'doors: Door again steps back out, onto the same spot');
 	run(s, 'door', 400);
 	A(s.layer === 0 || s.layer === 1, 'doors: holding Door goes through once (a press, not a hold)', String(s.layer));
-	const held = E.newRun(2025); place(held, held.lvl.doors[0]); run(held, '', 1); run(held, 'door', 300);
+	const held = quiet(E.newRun(2025)); place(held, held.lvl.doors[0]); run(held, '', 1); run(held, 'door', 300);
 	A(held.layer === 1, 'doors: holding Door does not flip back and forth');
-	const crawl = E.newRun(2025); place(crawl, crawl.lvl.doors[0]); run(crawl, 'down', 3); run(crawl, 'down door', 1); run(crawl, 'down', E.DOOR_TICKS);
+	const crawl = quiet(E.newRun(2025)); place(crawl, crawl.lvl.doors[0]); run(crawl, 'down', 3); run(crawl, 'down door', 1); run(crawl, 'down', E.DOOR_TICKS);
 	A(crawl.layer === 0, 'doors: not while crawling');
 }
 
 // ---------- the exit, the next level, the win
 {
-	const s = E.newRun(31337), r = new Run(E.ENGINE, s);
+	const s = quiet(E.newRun(31337)), r = new Run(E.ENGINE, s);
 	const lv1 = s.grids[0].hash();
 	place(s, s.lvl.exit); r.tick(0);
 	const at = E.doorAt(s);
 	r.tick(k('door'));
 	A(at && at.kind === 'exit' && s.level === 2 && s.t === 0 && s.grids[0].hash() !== lv1 && s.layer === 0 && MV.grounded(s.p, s.grids[0]) && s.total === 2, 'exit: Door at the exit starts level 2, at its entrance, with the level clock at 0', J([at, s.level, s.t, s.total]));
-	r.keyframe();   // what the page does when a level starts
+	quiet(s); r.keyframe();   // what the page does when a level starts
 	for (let i = 0; i < 120; i++) r.tick(k(i < 60 ? 'right' : 'left jump'));
 	const res = Run.resume(E.ENGINE, JSON.parse(J(r.save())));
 	A(!res.drift && snap(res.run.state) === snap(s) && res.run.state.level === 2 && r.save().t === 120, 'exit: the new level is a new keyframe, and a save in it resumes exactly');
-	const walk = E.newRun(31337); walk.p.run = 0;
+	const walk = quiet(E.newRun(31337)); walk.p.run = 0;
 	place(walk, walk.lvl.exit); run(walk, '', 1); run(walk, 'door', 1);
 	A(walk.p.run === 0, 'exit: walking stays chosen in the next level');
-	for (let lvl = 2; lvl <= E.LEVELS; lvl++) { place(s, s.lvl.exit); E.step(s, 0); E.step(s, k('door')); if (lvl < E.LEVELS) E.step(s, 0); }
+	for (let lvl = 2; lvl <= E.LEVELS; lvl++) { quiet(s); place(s, s.lvl.exit); E.step(s, 0); E.step(s, k('door')); if (lvl < E.LEVELS) E.step(s, 0); }
 	const won = s.phase === 'won' && s.level === E.LEVELS, frozen = snap(s);
 	run(s, 'right jump door', 50);
 	const again = E.restore(JSON.parse(frozen));
@@ -113,7 +115,7 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 
 // ---------- looking
 {
-	const s = E.newRun(5);
+	const s = quiet(E.newRun(5));
 	run(s, '', 60);
 	const y0 = s.cam.y;
 	run(s, 'up', M.LOOK_AFTER + 40); const up = s.cam.y;

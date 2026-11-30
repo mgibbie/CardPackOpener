@@ -71,6 +71,7 @@ const inp = startInput({
 	pad: true,
 	onAction(action, info) {
 		source = info && info.source === 'pad' ? 'pad' : 'keys';
+		if (ended) { if (action === 'confirm' || action === 'menu') $('ds-again').click(); return true; }
 		if (paused) return menuAction(action);
 		if (action === 'menu') { pause(); return true; }
 		if (!(action in ACTION_BUTTON)) return false;
@@ -100,7 +101,7 @@ let focus = 0;
 const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button')];
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
 function pause(note) {
-	if (paused) return;
+	if (paused || ended) return;
 	paused = true; touch.clear(); latch.clear(); save();
 	$('ds-pause-title').textContent = note ? 'Welcome back' : 'Paused';
 	$('ds-pause-note').textContent = note || '';
@@ -132,6 +133,24 @@ addEventListener('pagehide', save);
 addEventListener('mp-switcher-open', () => pause());
 // leaving loses nothing (the run resumes on the same tick), but the switcher still asks (plan section 10)
 window.mpLeaveGuard = () => (run && run.state.phase === 'play' ? { state: 'confirm', message: 'Your run is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
+
+// ---------------------------------------------------------------- the end of a run
+const endOverlay = $('ds-end');
+let ended = false;
+const clock = (ticks) => { const sec = Math.floor(ticks / 60); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+function showEnd() {
+	const s = run.state;
+	ended = true; touch.clear(); latch.clear();
+	save();   // (a finished run has nothing to resume: this clears it)
+	$('ds-end-title').textContent = s.phase === 'won' ? E.AREA + ' cleared' : 'You died';
+	$('ds-end-recap').textContent = s.phase === 'won' ? 'The Gearmaw waits below. (Coming next.)' : (s.death && s.death.text) || '';
+	$('ds-end-level').textContent = E.AREA + ', level ' + s.level + ' of ' + E.LEVELS;
+	$('ds-end-time').textContent = clock(s.total);
+	endOverlay.hidden = false; $('ds-again').classList.add('ds-focus');
+	sfx.play(s.phase === 'won' ? 'chips1' : 'cancel');
+}
+$('ds-again').addEventListener('click', () => { endOverlay.hidden = true; ended = false; newRun(); resume(); acc = 0; last = performance.now(); });
+sfx.wire(endOverlay);
 
 // ---------------------------------------------------------------- touch controls
 function touchOn() { document.body.classList.add('ds-touch-on'); fit(); }
@@ -192,13 +211,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no scr
 let acc = 0, last = performance.now();
 function frame(now) {
 	const dt = Math.min(250, now - last); last = now;
-	if (!paused) {
+	if (!ended && run.state.phase !== 'play') showEnd();
+	if (!paused && !ended) {
 		acc += dt;
 		let n = 0;
 		while (acc >= TICK_MS && n < 5) { tick(mask()); acc -= TICK_MS; n++; }
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
-	R.draw(run.state, { time: now, prompt: paused ? '' : promptText(), calm });
+	R.draw(run.state, { time: now, prompt: paused || ended ? '' : promptText(), calm });
 	requestAnimationFrame(frame);
 }
 
@@ -210,7 +230,7 @@ else newRun();
 fit();
 loadFont();
 window.__descent = {
-	E, state: () => run.state, run: () => run, paused: () => paused, resumed: () => resumed, pause, resume, save, newRun,
+	E, state: () => run.state, run: () => run, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => promptText(),
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
 	tick(n, keys) { const m = E.B.pack(Object.fromEntries(String(keys || '').split(' ').filter(Boolean).map((b) => [b, true]))); for (let i = 0; i < n; i++) tick(m); },

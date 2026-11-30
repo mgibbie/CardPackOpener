@@ -13,6 +13,10 @@ html body.bal-page.ds-page { background: #07090c; margin: 0; overflow: hidden; h
 .ds-keys { width: 100%; border-collapse: collapse; font-size: 16px; text-align: left; }
 .ds-keys th { font-weight: normal; color: var(--bal-text, #fff); padding: 3px 8px 3px 0; white-space: nowrap; }
 .ds-keys td { color: var(--bal-text-muted, #b9c4c7); padding: 3px 0; }
+.ds-recap { color: var(--bal-text, #fff); font-size: 20px; line-height: 1.25; margin: 10px 0 12px; }
+.ds-summary { margin: 0 auto 4px; width: auto; }
+.ds-summary th { color: var(--bal-text-muted, #b9c4c7); }
+.ds-summary td { color: var(--bal-text, #fff); }
 .ds-panel .bal-btn.ds-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 2px; }
 
 /* ---- touch controls: only on a touch screen (main.js adds .ds-touch-on at the first touch, or for a coarse pointer) */

@@ -5,6 +5,8 @@
 //   - touch only, phone landscape and upright: the thumb pad runs, the Jump button jumps, the gear pauses; upright, the
 //     controls sit under the view and nothing is wider than the screen
 //   - stage 2: C throws a bomb (the counter drops, it goes off, rock is gone); Down + X picks up; the touch bomb button
+//   - stage 3: the hearts are drawn; when the run ends the page says how (the recap), how far and how long, the save
+//     is gone, and Z starts a new run
 //   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
 //   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
 //     new run and keeps the old save one step back
@@ -50,6 +52,9 @@ async function open(url, vp, ctx) {
 	});
 	await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
 	await page.waitForFunction(() => window.__descent && window.__descent.state(), { timeout: 20000 });
+	// (quiet: nothing that bites or shoots. Those rules are descent_harm_test.mjs's; here a rat wandering in at the
+	//  wrong frame must not decide whether the controls work. A resumed page is already quiet: it was saved that way.)
+	if (/[?&]seed=/.test(url)) await page.evaluate(async () => { const d = window.__descent, s = d.state(), TH = await import('/descent/js/things.js'); s.things = s.things.filter((t) => !TH.KINDS[t.k].creature); s.traps = []; d.run().keyframe(); });
 	const t = { ctx, page, errors };
 	t.D = (fn, ...a) => page.evaluate(fn, ...a);
 	t.st = () => page.evaluate(() => { const d = window.__descent, s = d.state(); return { x: s.p.x, y: s.p.y, vy: s.p.vy, mode: s.p.mode, run: s.p.run, total: s.total, level: s.level, layer: s.layer, paused: d.paused(), seed: s.seed, phase: s.phase }; });
@@ -120,6 +125,24 @@ try {
 		await t.shot('desktop_behind');
 		A(pr.layer === 'layer' && pr.exit === 'exit' && pr.none === null && doorBtn && behind.layer === 1, 'doors: a layer door and the exit are doors, the entrance is not; E at a layer door steps behind the level', J([pr, doorBtn, behind.layer]));
 		A(t.errors.length === 0, 'keyboard: still no errors', t.errors.slice(0, 2).join(' | '));
+		// ---------- 3c. stage 3: the end of a run
+		{
+			const e = await open('/descent/?seed=21', { width: 1280, height: 800 });
+			await e.settled(); await e.frames(6);
+			const hearts = await e.D(() => { const c = document.getElementById('ds-canvas'), k = window.__descent.scale(), d = c.getContext('2d').getImageData(0, 18 * k, 70 * k, 14 * k).data; let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 130 && d[i + 2] < 130) red++; return { red, hp: window.__descent.state().p.hp, saved: !!localStorage.getItem(window.__descent.KEY) }; });
+			await e.D(async () => { const HM = await import('/descent/js/harm.js'); HM.hurtPlayer(window.__descent.state(), 99, HM.SRC.spikes, { kill: true }); });   // (a test's hand: the rules are tested elsewhere)
+			await e.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 }).catch(() => {});
+			await e.frames(3); await e.shot('desktop_dead');
+			const end = await e.D(() => ({ shown: !document.getElementById('ds-end').hidden, title: document.getElementById('ds-end-title').textContent, recap: document.getElementById('ds-end-recap').textContent, level: document.getElementById('ds-end-level').textContent, time: document.getElementById('ds-end-time').textContent, saved: !!localStorage.getItem(window.__descent.KEY), total: window.__descent.state().total }));
+			await sleep(200);
+			const still = await e.D(() => window.__descent.state().total);
+			await e.page.keyboard.press('Enter'); await e.frames(2);   // (Enter does not pause a finished run: it starts the next)
+			const fresh = await e.D(() => { const d = window.__descent, s = d.state(); return { phase: s.phase, hp: s.p.hp, hidden: document.getElementById('ds-end').hidden, ended: d.ended(), paused: d.paused(), saved: !!localStorage.getItem(d.KEY), seed: s.seed }; });
+			A(hearts.red > 40 && hearts.hp === 4 && hearts.saved, 'hearts: 4 hearts are drawn; the run is saved while it lasts', J(hearts));
+			A(end.shown && end.title === 'You died' && end.recap === 'Fell on spikes.' && /level 1 of 4/.test(end.level) && /^\d+:\d\d$/.test(end.time) && !end.saved && still === end.total, 'end: when the run ends the page says how, how far and how long; nothing moves; there is no run left to resume', J(end));
+			A(fresh.phase === 'play' && fresh.hp === 4 && fresh.hidden && !fresh.ended && !fresh.paused && fresh.saved && fresh.seed !== 21 && e.errors.length === 0, 'end: a key starts a new run', J([fresh, e.errors.slice(0, 2)]));
+			await e.ctx.close();
+		}
 		// ---------- 3b. stage 2: a bomb by the keyboard, a pick-up at your feet
 		{
 			const b = await open('/descent/?seed=11', { width: 1280, height: 800 });
