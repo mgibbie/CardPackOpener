@@ -942,6 +942,7 @@ const RATE_LIMITS = {
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
 	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000], 'descent-camp-put': [30, 60_000], 'descent-camp-get': [30, 60_000],
 	'descent-run-put': [60, 60_000], 'descent-run-get': [30, 60_000], 'descent-run-clear': [30, 60_000],
+	'descent-coop-create': [10, 60_000], 'descent-coop-join': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -1067,6 +1068,7 @@ const GC_TABLE = [
 	['replay:', 30 * 24 * HR, 'keep'], // shared replay tapes expire a month after upload (the owner keeps a local copy)
 	['rplaylist:', 30 * 24 * HR], // a run's "super replay" playlist — same life as the tapes it points at
 	['refused:', 30 * 24 * HR], // Micatro's refused-actions log (refused:<user>:<YYYYMMDD>) — a testing aid, a month
+	['dscoop:', 24 * HR], // a Descent co-op room (dscoop:<CODE>): it lasts a day
 	['mreplay:', 30 * 24 * HR, 'keep'], // a Micatro run replay (a whole run's recipe) — a month, like the tapes
 	['owreplay:', 30 * 24 * HR, 'keep'], // an overworld battle's replay (its snapshot tape) — a month, the same
 	['pkreplay:', 30 * 24 * HR, 'keep'], // a Pocket Enhanced match replay (its recipe) — a month, the same
@@ -2178,6 +2180,22 @@ export default async function handler(req, env) {
 		const dataUrl = await store.get('owner_art:' + id);
 		if (!dataUrl) return json({ error: 'no such override' }, 404);
 		return json({ dataUrl });
+	}
+
+	// DESCENT co-op rooms (Plans/DESCENT_PLAN.md stage 10). Exact key `dscoop:<CODE>` only: {rev, host, at, members: [{u, key, char}]}.
+	// A member's place in `members` is their SEAT (0 = the host; at most 4), and `key` is that seat's ticket to the relay
+	// (server/relay/): a random string, given only to that member, good for this room. The relay holds no secret and reads
+	// no database: it asks here whether a ticket is good (descent-coop-check, below: no login, since the ticket is the proof).
+	const DESCENT_COOP_CODE = /^[A-HJKMNP-Z2-9]{5}$/;
+	const descentCoopCode = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', b = randomBytes(5); let c = ''; for (let i = 0; i < 5; i++) c += A[b[i] % A.length]; return c; };
+	const descentCoopChar = (c) => (Number.isInteger(c) && c >= 0 && c <= 3 ? c : 0);
+	if (action === 'descent-coop-check') {
+		if (!(await rateLimit(store, 'dcc:' + clientIp(req), 600, 60_000))) return json({ error: 'slow down' }, 429);
+		const code = String(body.code || ''), row = DESCENT_COOP_CODE.test(code) ? await store.get('dscoop:' + code) : null;
+		const m = row && Array.isArray(row.members) && Number.isInteger(body.seat) ? row.members[body.seat] : null;
+		const a = Buffer.from(String(body.key || '').slice(0, 64)), b = Buffer.from(m ? String(m.key) : '');
+		if (!m || a.length !== b.length || !timingSafeEqual(a, b)) return json({ ok: false });
+		return json({ ok: true, name: m.u, char: descentCoopChar(m.char) });
 	}
 
 	// everything below requires a valid token
@@ -3981,6 +3999,31 @@ export default async function handler(req, env) {
 			const camp = theirs ? descentMergeCamp(mine, theirs) : mine;
 			if (theirs && JSON.stringify(camp) === JSON.stringify(row.camp)) return json({ ok: true, rev, camp });   // nothing new: no write
 			if (await store.setIfRev(key, { rev: rev + 1, camp, updated_at: Date.now() }, rev)) return json({ ok: true, rev: rev + 1, camp });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
+	// DESCENT co-op rooms (see descent-coop-check above). create {char} -> {code, seat: 0, key}. join {code, char} -> {code, seat, key, host}:
+	// a member who joins again gets the seat and ticket they had; a fifth is refused. Each write is a compare-and-set on `rev`.
+	if (action === 'descent-coop-create') {
+		for (let i = 0; i < 8; i++) {
+			const code = descentCoopCode(), key = randomBytes(12).toString('hex');
+			if (await store.get('dscoop:' + code)) continue;
+			if (await store.setIfRev('dscoop:' + code, { rev: 1, host: username, at: Date.now(), members: [{ u: username, key, char: descentCoopChar(body.char) }] }, 0)) return json({ ok: true, code, seat: 0, key, host: username });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+	if (action === 'descent-coop-join') {
+		const code = String(body.code || '').trim().toUpperCase();
+		if (!DESCENT_COOP_CODE.test(code)) return json({ error: 'no such room' }, 404);
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get('dscoop:' + code);
+			if (!row || !Array.isArray(row.members)) return json({ error: 'no such room' }, 404);
+			const at = row.members.findIndex((m) => m.u === username);
+			if (at >= 0) return json({ ok: true, code, seat: at, key: row.members[at].key, host: row.host });
+			if (row.members.length >= 4) return json({ error: 'the room is full' }, 409);
+			const key = randomBytes(12).toString('hex'), rev = row.rev || 0;
+			if (await store.setIfRev('dscoop:' + code, { ...row, rev: rev + 1, members: [...row.members, { u: username, key, char: descentCoopChar(body.char) }] }, rev)) return json({ ok: true, code, seat: row.members.length, key, host: row.host });
 		}
 		return json({ error: 'busy' }, 409);
 	}
