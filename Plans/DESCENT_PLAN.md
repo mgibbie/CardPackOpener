@@ -5,7 +5,7 @@ and interacts with everything else, and one death ends the run. You get better b
 power from run to run. It is a game **in the genre** of procedural cave platformers. Its creatures, characters, items,
 areas, names, secrets and art are our own (section 15).
 
-Status (2026-11-30): stages 0 to 9 are built and live at /descent/. Not built: stage 10 (co-op), and the replay that
+Status (2026-11-30): stages 0 to 10 are built and live at /descent/ (co-op: section 18). Not built: the replay that
 finds the Hidden Archive (stage 6 keeps two winning replays instead).
 Round 1 was the "Deepdelve" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from
 Flatlands** (`Plans/FLATLANDS_PLAN.md`, whose section 0 compares the two) and **closer to the pillars of its genre**.
@@ -357,3 +357,41 @@ window at 3x, with the processor slowed. Time in the page's own code per frame, 
   changes); the answers are the same, and a tick with 1,024 drops went from 0.25 ms to 0.14 ms.
 - **Not measured:** a real phone, and the time the browser spends painting (the probe times the page's code only).
   The Ember Forge is not in the kept run, so it was not profiled.
+
+## 18. Stage 10: co-op as built (2026-11-30)
+
+**The owner's rules** (2026-11-30):
+
+- The connection is a Cloudflare relay: a Worker with one Durable Object per room, over WebSockets.
+- One who dies watches a partner until the next level, and comes back there on 1 heart. The run ends when all are out.
+- Nothing is shared: hearts, gold, bombs and ropes are each adventurer's own. The run's score is the sum.
+- The first to open the way down takes everyone.
+
+**How it works:**
+
+- **The way in:** the camp's menu has Play together (`/descent/?coop=1`). A signed-in player makes a room and sends its
+  link (`/descent/?room=<CODE>`), or joins one by its 5-letter code. The host starts the run with whoever is there (2 to 4).
+- **The engine** (`descent/js/team.js`): a team run keeps one "adventurer" per seat (body, layer, door timer, buttons,
+  camera, hurt history). One seat is seated at a time, so every rule written for one adventurer works on whoever is
+  seated. A solo run has no team in it, and its saves and hashes are unchanged.
+- **Lockstep** (`descent/js/lockstep.js`, `coop.js`): only buttons are sent. A tick is stepped when every seat's mask
+  for it is held. Your own buttons go down at least 6 ticks ahead (0.1 s); on a slow connection that lead grows, to
+  45 ticks at most, until no one waits.
+- **The relay** (`server/relay/`): `room.mjs` is the lobby and the run's wire; `worker.mjs` wraps it for Cloudflare;
+  `dev.mjs` runs the same room on node for tests. It is deployed at `magepunk-relay.mgibbie.workers.dev`
+  (`npx wrangler deploy -c server/relay/wrangler.jsonc`). It holds no secret and reads no database: it asks the
+  site's API whether a seat's ticket is good.
+- **A drop:** the others are told who is away, and play on (the away adventurer stands still). The page joins again
+  by itself. It is handed the last keyframe and the buttons since, replays them and is level again. A keyframe is
+  sent at each level's start and every 30 s.
+- **Out of step:** every 2 s each page sends a hash of its state. If two differ, both are told and the run stops there.
+- **Stars:** each player is paid the run's stars in full.
+
+**Limits (not built):**
+
+- No live spectating, replays, clips or bets of a co-op run. The Codex, the camp's counts and the leaderboard do not count one.
+- A room lives in the relay's memory. If every player drops at once, the run is lost.
+- A rejoin that reaches the others more than about a second late is flagged as broken. It is not repaired.
+- A creature or a rolling stone minds the nearest adventurer only.
+- The menu does not stop the run. A player whose page is hidden is dropped after 4 s, and rejoins when it is shown again.
+- Not measured: play over a real slow connection, and more than 2 players in real browsers (3 are tested in node).

@@ -51,6 +51,7 @@
 				<button class="bal-btn bal-purple" id="ds-codex-btn">Codex</button>
 				<button class="bal-btn bal-orange" id="ds-replays">Replays</button>
 				<button class="bal-btn bal-green" id="ds-board-btn" hidden>Leaderboard</button>
+				<a class="bal-btn bal-purple" id="ds-coop-btn" href="/descent/?coop=1" hidden>Play together</a>
 				<button class="bal-btn bal-red" id="ds-new">New run</button>
 				<button class="bal-btn bal-back" id="ds-to-camp">Back to camp</button>
 			</div>
@@ -82,6 +83,7 @@
 				<p class="ds-note">Lay dead creatures on an altar for boons. A lost companion carried to the exit gives a heart. Set down, it stays. The cave strider can be ridden. Somewhere in the Rootworks, behind a door, stands a crypt with someone sealed inside: open it, reach the exit with them, and you can play as them from camp. The digger at camp opens tunnels to the deeper areas, for gold and a favour; a tunnel run pays half stars.</p>
 				<p class="ds-note">When a run ends it pays stars: 1 for each level cleared, 1 for every 2,000 gold, 25 for the Gearmaw. Signed in, your friends can watch your run live, and every finished run is kept as a replay (Replays, in this menu).</p>
 				<p class="ds-note">Find the bright door to go deeper. Blue doors lead behind the level. Under both lie the Vaults: slabs in the roof shake and then fall when you pass under them (throw a rock to bring one down early), suits of armour wake when you come near, and there is always a key and its lockbox. The last level of the Rootworks has two ways down: a cyan door to the Drowned Cisterns and an orange one to the Ember Forge. In the Forge, magma kills if you go under it, flame vents glow before they fire, and presses shake before they fall. In the Cisterns: in water you sink slowly and Jump is a stroke upwards; with your head under, your breath lasts 10 seconds. Eels come for swimmers. Under the last level waits the Gearmaw: nothing but a bomb hurts it until it charges into a wall and hangs open.</p>
+				<p class="ds-note">Play together (from the camp): 2 to 4 players, each on their own screen, in one run. Nothing is shared. The first to open the way down takes everyone. If you die, you are back at the next level on 1 heart.</p>
 				<p class="ds-note">Hit-stop: when a blow lands, the picture holds for 3 frames. It changes nothing in the run.</p>
 				<div class="ds-col"><button class="bal-btn bal-back" id="ds-help-back">Back</button><button class="bal-btn bal-blue" id="ds-stop-btn">Hit-stop: On</button></div>
 			</div>
@@ -114,7 +116,7 @@
 	<div id="ds-hint" class="ds-toast ds-hint" role="status" hidden></div>
 	<div id="ds-bar" hidden></div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
-	<script type="module" src="js/boot.js?v=16"></script>
+	<script type="module" src="js/boot.js?v=17"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>

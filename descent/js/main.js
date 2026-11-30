@@ -13,7 +13,9 @@
 //                           second while someone watches), with what spectator bets need.
 //   replays                 a finished run's seed and tape are kept on this device (replay.js), and offered as a link.
 // Test hook: window.__descent (state(), paused(), tick(n, keys), save(), hash(), newRun(seed), wallet(), replays() ...).
-import { startInput, keyLabel } from '/site/input.js';
+import { keyLabel } from '/site/input.js';
+import { makeControls } from './controls.js';
+import { promptFor } from './prompt.js';
 import { sfx } from '/site/ui/sfx.js';
 import { loadFont } from '/site/ui/canvas.js';
 import { Run, Tape, hashJSON } from '/site/plat/tape.js';
@@ -187,32 +189,7 @@ function goLive() {
 import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); syncCamp(); openRun(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
 
 // ---------------------------------------------------------------- input: one mask a tick
-const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'swing', secondary: 'bomb', context: 'rope', prev: 'run', next: 'door' };
-const touch = new Set();   // buttons held on the touch controls
-const latch = new Set();   // buttons pressed since the last tick: a tap shorter than a tick (1/60 s) still counts once
-let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
-const inp = startInput({
-	pad: true,
-	onAction(action, info) {
-		source = info && info.source === 'pad' ? 'pad' : 'keys';
-		if (ended) return endAction(action);
-		if (paused) return menuAction(action);
-		if (action === 'menu') { pause(); return true; }
-		if (!(action in ACTION_BUTTON)) return false;
-		if (!(info && info.repeat)) latch.add(ACTION_BUTTON[action]);
-		return true;
-	},
-});
-window.__descentInput = inp;
-function mask() {
-	const held = {};
-	for (const a of Object.keys(ACTION_BUTTON)) if (inp.held(a)) held[ACTION_BUTTON[a]] = true;
-	for (const b of touch) held[b] = true;
-	for (const b of latch) held[b] = true;
-	latch.clear();
-	return E.B.pack(held);
-}
-
+let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';   // what was last used: the prompts name its buttons
 const STOP_KEY = 'magepunk_descent_hitstop_v1', blows = new Blows();
 let hitStop = lsGet(STOP_KEY) !== '0', hold = 0, stops = 0;   // hold: frames the picture still waits (feel.js)
 function tick(m) {
@@ -234,7 +211,7 @@ const menuButtons = () => [...(!codexBox.hidden ? codexBox : !$('ds-list').hidde
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; for (const x of overlay.querySelectorAll('.ds-focus')) x.classList.remove('ds-focus'); b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
 function pause(note) {
 	if (paused || ended || !run) return;
-	paused = true; touch.clear(); latch.clear(); save(); pushRun();
+	paused = true; controls.clear(); save(); pushRun();
 	$('ds-pause-title').textContent = note ? 'Welcome back' : 'Paused';
 	$('ds-pause-note').textContent = note || accountNote || '';
 	showMain();
@@ -246,14 +223,14 @@ function showMain() {
 	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
 	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
 	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
-	$('ds-dig-btn').hidden = !atCamp; $('ds-board-btn').hidden = !atCamp; $('ds-train-btn').hidden = !atCamp;
+	$('ds-dig-btn').hidden = !atCamp; $('ds-board-btn').hidden = !atCamp; $('ds-coop-btn').hidden = !atCamp; $('ds-train-btn').hidden = !atCamp;
 	const who = $('ds-char-btn'); who.hidden = !atCamp; who.textContent = 'Playing: ' + CREW[camp.char].name;
 	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
 }
 /** Between runs: no run, and the camp's menu. */
 function toCamp() {
 	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
-	run = null; atCamp = true; training = false; paused = true; $('ds-hint').hidden = true; $('ds-hint').textContent = ''; ended = false; endOverlay.hidden = true; touch.clear(); latch.clear();
+	run = null; atCamp = true; training = false; paused = true; $('ds-hint').hidden = true; $('ds-hint').textContent = ''; ended = false; endOverlay.hidden = true; controls.clear();
 	$('ds-pause-title').textContent = 'Camp';
 	$('ds-pause-note').textContent = camp.runs ? camp.runs + (camp.runs === 1 ? ' run' : ' runs') + ' · ' + camp.wins + (camp.wins === 1 ? ' win' : ' wins') + ' · best ' + camp.best.gold.toLocaleString('en') + ' gold' : 'New levels every run, and one life.';
 	showMain(); overlay.hidden = false; setFocus(0);
@@ -435,7 +412,7 @@ function settle(abandoned) {
 }
 function showEnd() {
 	const s = run.state;
-	ended = true; touch.clear(); latch.clear();
+	ended = true; controls.clear();
 	const earned = settle(false);
 	save();   // (a finished run has nothing to resume: this clears it)
 	$('ds-end-title').textContent = s.phase === 'won' ? E.BOSS_NAME + ' is beaten' : 'You died';
@@ -470,42 +447,15 @@ function endAction(action) {
 }
 sfx.wire(endOverlay);
 
-// ---------------------------------------------------------------- touch controls
-function touchOn() { document.body.classList.add('ds-touch-on'); fit(); }
-if (matchMedia('(pointer: coarse)').matches) touchOn();
-addEventListener('touchstart', () => { source = 'touch'; touchOn(); }, { passive: true });
-for (const b of document.querySelectorAll('.ds-tb[data-b]')) {
-	const name = b.dataset.b;
-	const down = (e) => { e.preventDefault(); source = 'touch'; if (!paused) { touch.add(name); latch.add(name); } b.classList.add('ds-down'); };
-	const up = (e) => { e.preventDefault(); touch.delete(name); b.classList.remove('ds-down'); };
-	b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
-}
+// ---------------------------------------------------------------- input: one mask a tick (controls.js)
+// (The menus take an action first; the game has what they leave.)
+const controls = makeControls(E, {
+	menu(action) { if (ended) return endAction(action); if (paused) return menuAction(action); if (action === 'menu') { pause(); return true; } return undefined; },
+	paused: () => paused, fit: () => fit(), source: (v) => { source = v; },
+});
+const mask = controls.mask;
+window.__descentInput = controls.inp;
 $('ds-menu-btn').addEventListener('click', () => { sfx.play('button'); if (paused) resume(); else pause(); });
-{
-	// the thumb pad: where the thumb is from the middle picks up to two directions; a double tap toggles Run
-	const stick = $('ds-stick'), nub = $('ds-nub');
-	let id = null, lastTap = 0, lastDir = '';
-	const set = (e) => {
-		const r = stick.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), dead = r.width * 0.16;
-		for (const d of ['left', 'right', 'up', 'down']) touch.delete(d);
-		if (paused) return '';
-		// sideways is easy to hold; up and down want a clearer push, so running does not look or crawl by accident
-		if (dx < -dead) touch.add('left'); else if (dx > dead) touch.add('right');
-		if (dy < -dead * 1.9) touch.add('up'); else if (dy > dead * 1.9) touch.add('down');
-		const m = Math.hypot(dx, dy) || 1, lim = r.width * 0.3, k = Math.min(1, lim / m);
-		nub.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
-		return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
-	};
-	stick.addEventListener('pointerdown', (e) => {
-		e.preventDefault(); source = 'touch'; id = e.pointerId; try { stick.setPointerCapture(id); } catch (err) { /* older browsers */ }
-		const dir = set(e), now = performance.now();
-		if (dir && dir === lastDir && now - lastTap < 300 && (dir === 'left' || dir === 'right')) { touch.add('run'); setTimeout(() => touch.delete('run'), 60); }
-		lastTap = now; lastDir = dir;
-	});
-	stick.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e); });
-	const end = (e) => { if (e.pointerId !== id) return; id = null; for (const d of ['left', 'right', 'up', 'down']) touch.delete(d); nub.style.transform = ''; };
-	stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
-}
 
 // ---------------------------------------------------------------- the loop
 function fit() {
@@ -514,21 +464,9 @@ function fit() {
 }
 addEventListener('resize', fit);
 function promptText() {
-	const at = E.doorAt(run.state);
-	$('ds-buttons').querySelector('[data-b="door"]').hidden = !at;
-	if (run.state.lock > 0) return '';
-	if (!at) {   // something to pick up at your feet (and empty hands)?
-		const s = run.state;
-		if (s.p.hold || s.p.mode === 'stun' || !thingToPick(s)) return '';
-		return (source === 'touch' ? 'Down + Swing' : source === 'pad' ? 'Down + B' : keyLabel('down').split('/')[0] + ' + ' + keyLabel('cancel')) + '  Pick up';
-	}
-	const s = run.state, gold = (n) => n.toLocaleString('en') + ' gold';
-	const what = at.kind === 'exit' ? (at.to === 'archive' ? 'Open the sealed door' : at.to ? 'Go down to ' + E.AREAS[at.to].name.replace(/^The /, 'the ') : 'Go deeper')
-		: at.kind === 'sealed' ? 'Sealed'
-		: at.kind === 'buy' ? (s.p.gold >= at.th.price ? 'Buy ' + TD.ITEMS[at.th.it].name + ' · ' + gold(at.th.price) : TD.ITEMS[at.th.it].name + ' cost ' + gold(at.th.price))
-		: at.kind === 'chest' ? 'Open' : at.kind === 'crypt' ? 'Open the crypt' : at.kind === 'ride' ? 'Ride' : at.kind === 'off' ? 'Get off'
-		: s.layer ? 'Step back out' : at.door && at.door.kind === 'stall' ? 'Step behind (a stall)' : 'Step behind';
-	return (source === 'touch' ? '🚪' : source === 'pad' ? 'R' : keyLabel('next')) + '  ' + what;
+	const out = promptFor(run.state, source);   // (prompt.js)
+	$('ds-buttons').querySelector('[data-b="door"]').hidden = !out.door;
+	return out.text;
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no screen shake
 let acc = 0, last = performance.now();
