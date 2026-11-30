@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- first, before any game code reads storage: per-account local data (site/account_silo.js) -->
+<script src="/site/account_silo.js"></script>
+	<title>Descent — Magepunk</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="mp-topbar" content="compact">
+	<!-- being built in stages (Plans/DESCENT_PLAN.md): not listed or indexed until its house rules are in -->
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Descent — a run-based cave platformer: new levels every run, one life, and everything in the cave reacts to everything else.">
+	<meta name="theme-color" content="#07090c">
+	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/descent.css?v=1">
+</head>
+<body class="bal-page ds-page">
+	<div id="ds-view"><canvas id="ds-canvas" width="400" height="225" aria-label="Descent"></canvas></div>
+
+	<!-- touch: a thumb pad on the left, the actions on the right (shown on touch screens; under the view when upright) -->
+	<div id="ds-touch" aria-hidden="true">
+		<div id="ds-stick"><div id="ds-nub"></div></div>
+		<div id="ds-buttons">
+			<button class="ds-tb ds-tb-jump" data-b="jump" aria-label="Jump">Jump</button>
+			<button class="ds-tb ds-tb-swing" data-b="swing" aria-label="Swing">Swing</button>
+			<button class="ds-tb ds-tb-bomb" data-b="bomb" aria-label="Bomb">💣</button>
+			<button class="ds-tb ds-tb-rope" data-b="rope" aria-label="Rope">🪢</button>
+			<button class="ds-tb ds-tb-run" data-b="run" aria-label="Run or walk">🏃</button>
+			<button class="ds-tb ds-tb-door" data-b="door" aria-label="Door" hidden>🚪</button>
+		</div>
+		<button id="ds-menu-btn" class="ds-tb" aria-label="Pause">❚❚</button>
+	</div>
+
+	<div id="ds-pause" class="ds-overlay" hidden>
+		<div class="bal-panel ds-panel" role="dialog" aria-modal="true" aria-labelledby="ds-pause-title">
+			<h2 class="bal-h2" id="ds-pause-title">Paused</h2>
+			<p id="ds-pause-note" class="ds-note"></p>
+			<div class="ds-col" id="ds-pause-main">
+				<button class="bal-btn bal-green" id="ds-resume">Resume</button>
+				<button class="bal-btn bal-blue" id="ds-how">How to play</button>
+				<button class="bal-btn bal-red" id="ds-new">New run</button>
+			</div>
+			<div id="ds-help" hidden>
+				<table class="ds-keys">
+					<tr><th>Move, climb, crawl, look</th><td>Arrows / WASD · stick · thumb pad</td></tr>
+					<tr><th>Jump</th><td>Z · A · Jump</td></tr>
+					<tr><th>Door</th><td>E · R · 🚪</td></tr>
+					<tr><th>Run / walk</th><td>Q · L · 🏃</td></tr>
+					<tr><th>Pause</th><td>Enter · Start · ❚❚</td></tr>
+				</table>
+				<p class="ds-note">Hold Jump to jump higher. Push into a wall as you fall to catch its ledge, then Up to climb. Down crawls through low gaps; Down + Jump drops through boards. Find the bright door to go deeper. Blue doors lead behind the level.</p>
+				<div class="ds-col"><button class="bal-btn bal-back" id="ds-help-back">Back</button></div>
+			</div>
+		</div>
+	</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
+	<script type="module" src="js/main.js?v=1"></script>
+	<script type="module" src="/site/topbar.js"></script>
+	<script type="module" src="/site/zoomfix.js"></script>
+</body>
+</html>

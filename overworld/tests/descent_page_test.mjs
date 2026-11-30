@@ -1,0 +1,190 @@
+// descent_page_test.mjs — Descent's page (/descent/), stage 1, in a real browser.
+//   - it boots with no errors on the site kit, draws a lit level (not a black screen) at a whole-number scale
+//   - keyboard only: the arrows run, Z jumps, Q toggles walking, Enter pauses; the pause menu is worked by the keys
+//   - controller only (Nintendo layout: the RIGHT face button jumps): the d-pad runs, A jumps, Start pauses, A resumes
+//   - touch only, phone landscape and upright: the thumb pad runs, the Jump button jumps, the gear pauses; upright, the
+//     controls sit under the view and nothing is wider than the screen
+//   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
+//   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
+//     new run and keeps the old save one step back
+//   SHOTS=<dir> writes screenshots.   node overworld/tests/descent_page_test.mjs
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find(p => fs.existsSync(p));
+const SHOTS = process.env.SHOTS || null;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const PORT = 9583;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const J = JSON.stringify, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
+const BTN = { cancel: 0, confirm: 1, context: 2, secondary: 3, l: 4, r: 5, select: 8, start: 9, up: 12, down: 13, left: 14, right: 15 };
+
+const server = http.createServer((req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	if (u.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+	const f = u.endsWith('/') ? u + 'index.html' : u;
+	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise(r => server.listen(PORT, r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+
+async function open(url, vp, ctx) {
+	ctx = ctx || await browser.createBrowserContext();
+	const page = await ctx.newPage();
+	await page.setViewport(vp);
+	const errors = [];
+	page.on('pageerror', e => errors.push(e.message));
+	page.on('console', m => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
+	await page.evaluateOnNewDocument(() => {
+		try { localStorage.setItem('micatro_sfx', '0'); } catch (e) { /* ignore */ }
+		const pad = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
+		window.__owFakePads = [pad]; window.__pad = pad;
+	});
+	await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
+	await page.waitForFunction(() => window.__descent && window.__descent.state(), { timeout: 20000 });
+	const t = { ctx, page, errors };
+	t.D = (fn, ...a) => page.evaluate(fn, ...a);
+	t.st = () => page.evaluate(() => { const d = window.__descent, s = d.state(); return { x: s.p.x, y: s.p.y, vy: s.p.vy, mode: s.p.mode, run: s.p.run, total: s.total, level: s.level, layer: s.layer, paused: d.paused(), seed: s.seed, phase: s.phase }; });
+	t.pad = (b, on) => page.evaluate((b, on) => { window.__pad.buttons[b] = { pressed: on, value: on ? 1 : 0, touched: on }; window.__pad.timestamp++; }, b, on);
+	t.frames = (n = 3) => page.evaluate((n) => new Promise((r) => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
+	t.shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+	/** Until the adventurer stands (the entrance is a floor, but give the first frames time). */
+	t.settled = () => page.waitForFunction(() => window.__descent.state().p.mode === 'ground' && window.__descent.state().total > 5, { timeout: 8000 }).catch(() => {});
+	return t;
+}
+const centre = (page, sel) => page.evaluate((s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2, b.width, b.height, b.y, b.bottom]; }, sel);
+
+try {
+	// ---------- 1. boot, the look
+	{
+		const t = await open('/descent/?seed=7', { width: 1280, height: 800 });
+		await t.settled(); await t.frames(20);
+		const look = await t.D(() => {
+			const c = document.getElementById('ds-canvas'), ctx = c.getContext('2d'), d = ctx.getImageData(0, 0, c.width, c.height).data, seen = new Set();
+			let bright = 0;
+			for (let i = 0; i < d.length; i += 4 * 37) { seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3)); if (d[i] + d[i + 1] + d[i + 2] > 150) bright++; }
+			const r = c.getBoundingClientRect(), cs = getComputedStyle(document.body);
+			return { w: c.width, h: c.height, k: window.__descent.scale(), colours: seen.size, bright, cssW: r.width, cssH: r.height, kit: document.body.classList.contains('bal-page'), bg: cs.backgroundImage, font: [...document.fonts].some((f) => /m6x11/.test(f.family)), touchShown: getComputedStyle(document.getElementById('ds-touch')).display, robots: document.querySelector('meta[name=robots]').content };
+		});
+		await t.shot('desktop');
+		A(t.errors.length === 0 && look.kit && look.font && look.bg === 'none', 'boot: no errors, on the site kit (its font; the canvas is not on the felt)', J([t.errors.slice(0, 2), look.kit, look.font, look.bg]));
+		A(look.k >= 2 && look.w === 400 * look.k && look.h === 225 * look.k && look.cssW <= 1280 && look.cssH <= 800 && Math.abs(look.cssW / look.cssH - 16 / 9) < 0.01, 'boot: the 400 x 225 view at a whole-number scale, fitted to the window', J(look));
+		A(look.colours > 25 && look.bright > 30, 'boot: a lit level is drawn (many colours, bright ones among them), not a black screen', J([look.colours, look.bright]));
+		A(look.touchShown === 'none' && look.robots === 'noindex', 'boot: no touch controls with a mouse; the page is not indexed while it is being built');
+		// ---------- 2. keyboard only
+		const s0 = await t.st();
+		await t.page.keyboard.down('ArrowRight'); await sleep(450); await t.page.keyboard.up('ArrowRight');
+		const s1 = await t.st();
+		await t.page.keyboard.down('KeyZ'); await sleep(120); const air = await t.st(); await t.page.keyboard.up('KeyZ');
+		await t.settled();
+		await t.page.keyboard.press('KeyQ'); await t.frames(4); const walk = await t.st();
+		await t.page.keyboard.press('KeyQ'); await t.frames(4);
+		A(s0.seed === 7 && s1.x !== s0.x && s1.total > s0.total && (air.mode === 'air' || air.y < s1.y) && walk.run === 0 && (await t.st()).run === 1, 'keyboard: an arrow runs, Z jumps, Q toggles walking', J([s0.x, s1.x, air.mode, walk.run]));
+		await t.page.keyboard.press('Enter'); await t.frames(3);
+		const p0 = await t.st(); await sleep(300); const p1 = await t.st();
+		const menu = await t.D(() => ({ shown: !document.getElementById('ds-pause').hidden, focus: document.querySelector('.ds-focus') && document.querySelector('.ds-focus').id, title: document.getElementById('ds-pause-title').textContent }));
+		await t.shot('desktop_paused');
+		await t.page.keyboard.press('ArrowDown'); await t.frames(2);
+		const f2 = await t.D(() => document.querySelector('.ds-focus').id);
+		await t.page.keyboard.press('KeyZ'); await t.frames(2);
+		const helpOpen = await t.D(() => !document.getElementById('ds-help').hidden);
+		await t.page.keyboard.press('KeyX'); await t.frames(2);
+		const helpShut = await t.D(() => document.getElementById('ds-help').hidden && !document.getElementById('ds-pause').hidden);
+		await t.page.keyboard.press('Enter'); await t.frames(3);
+		const p2 = await t.st(); await sleep(200); const p3 = await t.st();
+		A(p0.paused && p1.total === p0.total && menu.shown && menu.focus === 'ds-resume' && menu.title === 'Paused' && f2 === 'ds-how' && helpOpen && helpShut && !p2.paused && p3.total > p2.total, 'keyboard: Enter pauses (nothing moves); the arrows and Z work the menu, X goes back, Enter resumes', J([p0.paused, p1.total - p0.total, menu, f2, helpOpen, helpShut, p2.paused]));
+		// ---------- 3. the door prompt (the adventurer is put at a door: a test's shortcut)
+		const pr = await t.D(() => {
+			const d = window.__descent, s = d.state(), put = (c) => { s.p.x = c.x * 4096 + 768; s.p.y = (c.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; };
+			d.pause();
+			put(s.lvl.doors[0]); d.tick(1, ''); const layer = d.E.doorAt(s);
+			put(s.lvl.exit); d.tick(1, ''); const exit = d.E.doorAt(s);
+			put(s.lvl.entrance); d.tick(1, ''); const none = d.E.doorAt(s);
+			put(s.lvl.doors[0]); d.tick(1, '');
+			d.run().keyframe();   // (the shortcut is not in the tape: start the tape again from here, as a level's start does)
+			return { layer: layer && layer.kind, exit: exit && exit.kind, none };
+		});
+		await t.D(() => window.__descent.resume()); await t.frames(3);
+		await t.shot('desktop_door');
+		const doorBtn = await t.D(() => !document.querySelector('[data-b="door"]').hidden);
+		await t.page.keyboard.press('KeyE'); await sleep(600);
+		const behind = await t.st();
+		await t.shot('desktop_behind');
+		A(pr.layer === 'layer' && pr.exit === 'exit' && pr.none === null && doorBtn && behind.layer === 1, 'doors: a layer door and the exit are doors, the entrance is not; E at a layer door steps behind the level', J([pr, doorBtn, behind.layer]));
+		A(t.errors.length === 0, 'keyboard: still no errors', t.errors.slice(0, 2).join(' | '));
+
+		// ---------- 4. exact resume: play on the test's own clock, save, reload
+		const before = await t.D(() => { const d = window.__descent; d.pause(); d.tick(240, 'right jump'); d.tick(180, 'left'); d.tick(301, 'right'); d.save(); return { hash: d.hash(), total: d.state().total, raw: localStorage.getItem(d.KEY).length }; });
+		const t2 = await open('/descent/', { width: 1280, height: 800 }, t.ctx);
+		await t2.frames(4);
+		const after = await t2.D(() => { const d = window.__descent; return { hash: d.hash(), total: d.state().total, paused: d.paused(), resumed: d.resumed(), title: document.getElementById('ds-pause-title').textContent, note: document.getElementById('ds-pause-note').textContent, seed: d.state().seed, layer: d.state().layer }; });
+		await t2.shot('desktop_resumed');
+		A(after.hash === before.hash && after.total === before.total && after.seed === 7 && after.layer === 1, 'resume: after a reload the run is on exactly the same state (hash for hash, behind the same door)', J([before, after.hash, after.total]));
+		A(after.paused && after.resumed && after.resumed.drift === null && after.title === 'Welcome back' && /level 1 of 4/.test(after.note) && before.raw < 20000, 'resume: it opens paused and says so; no drift; the save is small', J([after.paused, after.resumed, after.note, before.raw]));
+		await t2.page.keyboard.press('KeyZ'); await t2.frames(3);
+		const going = await t2.st(); await sleep(150);
+		A(!going.paused && (await t2.st()).total > going.total && t2.errors.length === 0, 'resume: Resume carries on from there');
+		const t3 = await open('/descent/?seed=99', { width: 1280, height: 800 }, t.ctx);
+		const fresh = await t3.D(() => { const d = window.__descent; return { seed: d.state().seed, total: d.state().total, prev: !!localStorage.getItem(d.KEY_PREV), paused: d.paused() }; });
+		A(fresh.seed === 99 && fresh.total < 60 && fresh.prev && !fresh.paused, 'resume: ?seed= starts a new run, and the run before is kept one step back', J(fresh));
+		await t.ctx.close();
+	}
+
+	// ---------- 5. controller only
+	{
+		const t = await open('/descent/?seed=7', { width: 1280, height: 800 });
+		await t.settled();
+		const s0 = await t.st();
+		await t.pad(BTN.right, true); await sleep(450); await t.pad(BTN.right, false); await t.frames(3);
+		const s1 = await t.st();
+		await t.pad(BTN.confirm, true); await sleep(120); const air = await t.st(); await t.pad(BTN.confirm, false);
+		await t.settled();
+		await t.pad(BTN.cancel, true); await sleep(120); const bottom = await t.st(); await t.pad(BTN.cancel, false);   // the BOTTOM face button is not jump
+		await t.pad(BTN.start, true); await t.frames(4); await t.pad(BTN.start, false); await t.frames(4);
+		const paused = await t.st();
+		const src = await t.D(() => window.__descent.source());
+		await t.pad(BTN.confirm, true); await t.frames(4); await t.pad(BTN.confirm, false); await t.frames(4);
+		const back = await t.st();
+		A(s1.x > s0.x && (air.mode === 'air' || air.y < s1.y) && bottom.mode === 'ground' && paused.paused && src === 'pad' && !back.paused && t.errors.length === 0, 'controller: the d-pad runs, the RIGHT face button (A) jumps and the bottom one does not, Start pauses, A resumes', J([s0.x, s1.x, air.mode, bottom.mode, paused.paused, src, back.paused, t.errors.slice(0, 2)]));
+		await t.ctx.close();
+	}
+
+	// ---------- 6. touch only: phone landscape, then upright
+	for (const [name, vp] of [['landscape', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['portrait', { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
+		const t = await open('/descent/?seed=7', vp);
+		await t.settled(); await t.frames(10);
+		const lay = await t.D(() => {
+			const box = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.x, y: b.y, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+			return { on: document.body.classList.contains('ds-touch-on'), canvas: box('#ds-canvas'), stick: box('#ds-stick'), jump: box('.ds-tb-jump'), gear: box('#ds-menu-btn'), overflow: document.documentElement.scrollWidth - innerWidth, vw: innerWidth, vh: innerHeight };
+		});
+		await t.shot('phone_' + name);
+		const inView = (b) => b.x >= 0 && b.y >= 0 && b.r <= lay.vw + 1 && b.b <= lay.vh + 1 && b.w >= 40 && b.h >= 40;
+		A(lay.on && inView(lay.stick) && inView(lay.jump) && inView(lay.gear) && lay.overflow <= 1 && lay.canvas.w <= lay.vw + 1, `touch ${name}: the thumb pad, Jump and the gear are on screen and big enough to tap; nothing is wider than the screen`, J(lay));
+		if (name === 'portrait') A(lay.stick.y >= lay.canvas.b - 1 && lay.jump.y >= lay.canvas.b - 1 && lay.canvas.b <= lay.vh * 0.62, 'touch portrait: the controls sit under the view', J([lay.canvas.b, lay.stick.y, lay.jump.y]));
+		const s0 = await t.st();
+		const [sx, sy, sw] = await centre(t.page, '#ds-stick');
+		await t.page.touchscreen.touchStart(sx + sw * 0.32, sy); await sleep(450); await t.page.touchscreen.touchEnd(); await t.frames(3);
+		const s1 = await t.st();
+		const [jx, jy] = await centre(t.page, '.ds-tb-jump');
+		await t.page.touchscreen.touchStart(jx, jy); await sleep(120); const air = await t.st(); await t.page.touchscreen.touchEnd();
+		await t.settled();
+		const [gx, gy] = await centre(t.page, '#ds-menu-btn');
+		await t.page.touchscreen.tap(gx, gy); await t.frames(4);
+		const paused = await t.st();
+		const [rx, ry] = await centre(t.page, '#ds-resume');
+		await t.page.touchscreen.tap(rx, ry); await t.frames(4);
+		const back = await t.st();
+		A(s1.x > s0.x && (air.mode === 'air' || air.y < s1.y) && paused.paused && !back.paused && t.errors.length === 0, `touch ${name}: the thumb pad runs, Jump jumps, the gear pauses, Resume resumes`, J([s0.x, s1.x, air.mode, paused.paused, back.paused, t.errors.slice(0, 2)]));
+		await t.ctx.close();
+	}
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+finally { await browser.close(); server.close(); }
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
