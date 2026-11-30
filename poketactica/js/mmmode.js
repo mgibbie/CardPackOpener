@@ -319,7 +319,9 @@ export function createMmMode(ctx) {
 		clearTimeout(K.timer);
 		if (way == null) return;
 		stickGo(way);
-		const again = () => { if (K.way == null) return; stickGo(K.way); K.timer = setTimeout(again, STICK_REPEAT); };
+		// (a controller's stick is only read once a frame: a frame that came late left a stick already let go "held", and
+		// it stepped again. So a repeat reads the stick itself first, and only repeats a push that is still the same one.)
+		const again = () => { if (M.padStick && K.id === null) { const was = K.way; padStick(); if (K.way !== was) return; } if (K.way == null) return; stickGo(K.way); K.timer = setTimeout(again, STICK_REPEAT); };
 		K.timer = setTimeout(again, STICK_FIRST);
 	}
 	function stickAt(x, y) {
@@ -518,9 +520,10 @@ export function createMmMode(ctx) {
 			clearTimeout(M.chord.t);
 			const a = M.chord.v; M.chord = null;
 			const sum = [Math.sign(a[0] + v[0]), Math.sign(a[1] + v[1])];
-			if (sum[0] || sum[1]) go(sum);
-			return;
+			if (sum[0] || sum[1]) { go(sum); return; }
+			go(a);   // (opposite ways are no diagonal: two presses that arrived together after a slow moment are two steps, not none. The second waits its own moment, below.)
 		}
+		if (!M.S || M.S.over || P.menu) return;   // (that first step ended the floor, or asked a question)
 		M.chord = { v, t: setTimeout(() => { const c = M.chord; M.chord = null; if (c) go(c.v); }, CHORD_MS) };
 	}
 	/** Walking to a far tile, a step at a time: it stops the moment a foe comes into view or anything else happens. */

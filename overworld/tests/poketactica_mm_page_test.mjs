@@ -250,6 +250,32 @@ try {
 		// (pushed and let go INSIDE the page, on the page's own clock: timed from here, a slow runner held the stick long enough to step two or three times)
 		const push = async (x, y, ms) => { await t.E((x, y, ms) => new Promise((done) => { window.__pad.axes = [x, y, 0, 0]; window.__pad.timestamp++; setTimeout(() => { window.__pad.axes = [0, 0, 0, 0]; window.__pad.timestamp++; done(); }, ms); }), x, y, ms); await sleep(350); };
 		const ways = await t.E(() => { const m = window.__poketactica.mm; return { up: m.stickVec(6), right: m.stickVec(0), upRight: m.stickVec(7) }; });
+		// A LATE FRAME (the CI flake, 2026-11-30: "[2,2,2]", two steps for one push). The stick is read once a frame, so with
+		// no frame after it was let go it stayed "held" and the repeat stepped again. Here the page's frames are held back:
+		// one frame reads the push, the stick is let go, and no frame comes for longer than the repeat's wait.
+		{
+			const late = await t.E(() => new Promise((done) => {
+				const T = window.__poketactica, raf = window.requestAnimationFrame, held = [];
+				window.requestAnimationFrame = (fn) => { held.push(fn); return 0; };
+				setTimeout(() => {   // (the frame that was already asked for has run by now, and its next one waits in `held`)
+					const t0 = T.mm.M.S.turns;
+					window.__pad.axes = [0, -1, 0, 0]; window.__pad.timestamp++;
+					T.mm.frame(0.016);
+					const t1 = T.mm.M.S.turns;
+					window.__pad.axes = [0, 0, 0, 0]; window.__pad.timestamp++;
+					setTimeout(() => { const t2 = T.mm.M.S.turns; window.requestAnimationFrame = raf; for (const fn of held) raf(fn); done([t1 - t0, t2 - t1]); }, 450);
+				}, 80);
+			}));
+			await sleep(200);
+			A(late[0] === 1 && late[1] === 0, 'a stick let go while the page was slow does not step again (the repeat reads the stick itself)', late);
+			// two presses that arrive TOGETHER after a slow moment (the other CI flake: Up, Down, Up, Down counted as fewer than four steps)
+			await t.plaza();
+			const two = await t.E(() => new Promise((done) => { const T = window.__poketactica, s0 = T.mm.M.S.steps; T.mm.onAction('up', { source: 'key' }); T.mm.onAction('down', { source: 'key' }); setTimeout(() => done(T.mm.M.S.steps - s0), 250); }));
+			A(two === 2, 'Up and Down arriving together are two steps (opposite ways are no diagonal), not none', two);
+			const diag = await t.E(() => new Promise((done) => { const T = window.__poketactica, S = T.mm.M.S, L = () => S.units.find((u) => u.uid === S.leader), s0 = S.steps, x0 = L().x, y0 = L().y; T.mm.onAction('up', { source: 'key' }); T.mm.onAction('right', { source: 'key' }); setTimeout(() => done([S.steps - s0, Math.abs(L().x - x0), Math.abs(L().y - y0)]), 250); }));
+			A(diag[0] === 1 && diag[1] === 1 && diag[2] === 1, '(two arrows together are still one diagonal step)', diag);
+			await t.plaza();
+		}
 		let s0 = await t.v();
 		await push(0, -1, 150);
 		let s1 = await t.v();
@@ -746,7 +772,9 @@ try {
 					const cls = [...document.querySelectorAll('#mm-party .pt-mm-hp')].map((b) => b.className.replace('pt-mm-hp', '').trim()); for (const u of p) u.hp = u.maxHP; T.mm.M.view = null; T.mm.act({ t: 'face', d: S.units.find((u) => u.uid === S.leader).dir }); return cls; });
 				A(hurt.join('|') === '|is-amber|is-red', 'the bar turns amber at half HP and red at a quarter', hurt);
 				const mini = async () => t.E(() => { const c = document.getElementById('mm-map'), r = c.getBoundingClientRect(); return { w: Math.round(r.width), big: c.classList.contains('is-big'), vw: innerWidth }; });
-				const m0 = await mini(); await t.E(() => document.getElementById('mm-map').click()); await sleep(350);
+				// (the size is a 150 ms transition: waited for by name. A fixed wait was too short on a slow runner, which saw the small size)
+				const sized = () => t.E(() => Promise.all(document.getElementById('mm-map').getAnimations().map((a) => a.finished.catch(() => {}))).then(() => 1));
+				const m0 = await mini(); await t.E(() => document.getElementById('mm-map').click()); await sleep(350); await sized();
 				const m1 = await mini();
 				// THE BIG MAP SAYS WHAT IS ON IT (the screens pass, 2026-11-26; M8): it was dots of ten colours, and what each
 				// meant was three presses away in the menu. Big, it names the stairs on the map and has a key under it.
@@ -773,6 +801,7 @@ try {
 						p[1].status = null; T.mm.M.view = null; T.mm.act({ t: 'face', d: S.units.find((u) => u.uid === S.leader).dir }); return out; });
 					A(/^🔥BRN \S+ \d+\/\d+$/.test(ic.who) && ic.tagIn, 'a burned partner: a flame and the code, BEFORE the name, so a short chip never cuts it off', ic);
 				}
+				await sized();
 				const m2 = await mini();
 				A(!m0.big && m1.big && m1.w >= m0.w * 2.5 && m1.w <= m1.vw && !m2.big && m2.w === m0.w, 'a tap on the minimap makes it three times the size (and still on the screen); another puts it back', [m0, m1, m2]);
 			}
