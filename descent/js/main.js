@@ -24,6 +24,8 @@ import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
 import { thingToPick } from './things.js';
 import { TD } from './trade.js';
+import { loadCamp, saveCamp, countRun } from './camp.js';
+import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
@@ -35,9 +37,15 @@ const params = new URLSearchParams(location.search);
 let run = null, paused = false, resumed = null;   // resumed: { level, drift } when this page load picked a run back up
 let full = new Tape();    // every tick of the run since it began (the replay); Run keeps only the tape since its keyframe
 let net = null, publisher = null, paid = false, lastReplay = null;
+let atCamp = false;       // between runs: the camp's menu is up and there is no run
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } };
+
+// the camp: what is kept between runs (camp.js). The Codex fills as the run is played.
+const campStore = { get: lsGet, set: lsSet };
+let { camp, frozen: campFrozen } = loadCamp(campStore);
+const keepCamp = () => { if (!campFrozen) saveCamp(campStore, camp); };
 
 function save() {
 	if (!run) return;
@@ -48,7 +56,7 @@ function newRun(seed) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the run before stays one step back
 	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed));
-	resumed = null; full = new Tape(); paid = false; lastReplay = null;
+	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false;
 	save();
 	goLive();
 }
@@ -96,7 +104,7 @@ const inp = startInput({
 	pad: true,
 	onAction(action, info) {
 		source = info && info.source === 'pad' ? 'pad' : 'keys';
-		if (ended) { if (action === 'confirm' || action === 'menu') $('ds-again').click(); return true; }
+		if (ended) return endAction(action);
 		if (paused) return menuAction(action);
 		if (action === 'menu') { pause(); return true; }
 		if (!(action in ACTION_BUTTON)) return false;
@@ -117,6 +125,7 @@ function mask() {
 function tick(m) {
 	if (full && run.state.phase === 'play') full.push(m);
 	run.tick(m);
+	if (run.total % 20 === 0 || run.state.phase !== 'play') learn();
 	if (run.state.t === 0 && run.state.phase === 'play') { run.keyframe(); save(); }   // a level began: a new keyframe
 	else if (run.total % SAVE_EVERY === 0 || run.state.phase !== 'play') save();
 }
@@ -124,22 +133,41 @@ function tick(m) {
 // ---------------------------------------------------------------- pause
 const overlay = $('ds-pause'), mainCol = $('ds-pause-main'), help = $('ds-help');
 let focus = 0;
-const menuButtons = () => [...(!$('ds-list').hidden ? $('ds-list') : help.hidden ? mainCol : help).querySelectorAll('button, a.bal-btn')];
+const codexBox = $('ds-codex');
+const menuButtons = () => [...(!codexBox.hidden ? codexBox : !$('ds-list').hidden ? $('ds-list') : help.hidden ? mainCol : help).querySelectorAll('button:not([hidden]), a.bal-btn')];
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
 function pause(note) {
-	if (paused || ended) return;
+	if (paused || ended || !run) return;
 	paused = true; touch.clear(); latch.clear(); save();
 	$('ds-pause-title').textContent = note ? 'Welcome back' : 'Paused';
 	$('ds-pause-note').textContent = note || '';
-	help.hidden = true; $('ds-list').hidden = true; mainCol.hidden = false;
+	showMain();
 	overlay.hidden = false; setFocus(0);
 }
-function resume() { if (!paused) return; paused = false; overlay.hidden = true; acc = 0; last = performance.now(); }
+/** The menu's first page, as the pause menu or as the camp's. */
+function showMain() {
+	help.hidden = true; $('ds-list').hidden = true; codexBox.hidden = true; mainCol.hidden = false;
+	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
+	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
+	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
+	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
+}
+/** Between runs: no run, and the camp's menu. */
+function toCamp() {
+	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
+	run = null; atCamp = true; paused = true; ended = false; endOverlay.hidden = true; touch.clear(); latch.clear();
+	$('ds-pause-title').textContent = 'Camp';
+	$('ds-pause-note').textContent = camp.runs ? camp.runs + (camp.runs === 1 ? ' run' : ' runs') + ' · ' + camp.wins + (camp.wins === 1 ? ' win' : ' wins') + ' · best ' + camp.best.gold.toLocaleString('en') + ' gold' : 'New levels every run, and one life.';
+	showMain(); overlay.hidden = false; setFocus(0);
+	R.clear();
+}
+function resume() { if (!paused || !run) return; paused = false; overlay.hidden = true; acc = 0; last = performance.now(); }
 function menuAction(action) {
+	if (!codexBox.hidden && codexGroup && (action === 'up' || action === 'down')) { overlay.querySelector('.ds-panel').scrollBy(0, action === 'up' ? -80 : 80); return true; }   // a page of the Codex: one button, so the stick scrolls
 	if (action === 'up' || action === 'left') { setFocus(focus - 1); sfx.play('button', 1.2, 0.5); return true; }
 	if (action === 'down' || action === 'right') { setFocus(focus + 1); sfx.play('button', 1.2, 0.5); return true; }
 	if (action === 'confirm') { const b = menuButtons()[focus]; if (b) b.click(); return true; }
-	if (action === 'cancel' || action === 'menu') { if (!help.hidden) $('ds-help-back').click(); else if (!$('ds-list').hidden) $('ds-list-back').click(); else { sfx.play('cancel'); resume(); } return true; }
+	if (action === 'cancel' || action === 'menu') { if (!codexBox.hidden) $('ds-codex-back').click(); else if (!help.hidden) $('ds-help-back').click(); else if (!$('ds-list').hidden) $('ds-list-back').click(); else if (!atCamp) { sfx.play('cancel'); resume(); } return true; }
 	return true;
 }
 $('ds-resume').addEventListener('click', resume);
@@ -156,18 +184,62 @@ $('ds-replays').addEventListener('click', () => {
 	}
 	listBox.hidden = false; mainCol.hidden = true; setFocus(0);
 });
-$('ds-list-back').addEventListener('click', () => { listBox.hidden = true; mainCol.hidden = false; setFocus(2); });
-$('ds-help-back').addEventListener('click', () => { help.hidden = true; mainCol.hidden = false; setFocus(1); });
+const backTo = (id) => { showMain(); setFocus(Math.max(0, menuButtons().indexOf($(id)))); };
+$('ds-list-back').addEventListener('click', () => backTo('ds-replays'));
+$('ds-help-back').addEventListener('click', () => backTo('ds-how'));
+
+// ---------------------------------------------------------------- the Codex
+let codexGroup = '';
+/** Looks at the run (about 3 times a second) and writes down what is new. */
+function learn() {
+	if (!run) return;
+	const fresh = observe(run.state, camp.seen);
+	if (!fresh.length) return;
+	keepCamp();
+	const t = $('ds-toast'); t.textContent = 'Codex: ' + fresh.map((id) => BY_ID[id].name).join(', '); t.hidden = false;
+	clearTimeout(learn.timer); learn.timer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+function showCodex(group) {
+	codexGroup = group || '';
+	const rows = $('ds-codex-rows'), c = counts(camp.seen); rows.textContent = '';
+	const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+	if (!codexGroup) {
+		$('ds-codex-title').textContent = 'Codex · ' + c.all[0] + ' of ' + c.all[1];
+		for (const [g, name] of GROUPS) { const b = el('button', 'bal-btn bal-blue', name + ' · ' + c[g][0] + ' of ' + c[g][1]); b.dataset.group = g; b.addEventListener('click', () => showCodex(g)); rows.append(b); }
+	} else {
+		$('ds-codex-title').textContent = GROUPS.find((g) => g[0] === codexGroup)[1] + ' · ' + c[codexGroup][0] + ' of ' + c[codexGroup][1];
+		for (const e of ENTRIES) if (e.group === codexGroup) {
+			const known = !!camp.seen[e.id], row = el('div', 'ds-entry' + (known ? '' : ' ds-unknown'), '');
+			row.append(el('div', 'ds-entry-name', known ? e.name : '???'), el('div', 'ds-entry-text', known ? e.text : 'Not met yet.'));
+			rows.append(row);
+		}
+	}
+	mainCol.hidden = true; codexBox.hidden = false; overlay.querySelector('.ds-panel').scrollTop = 0; setFocus(0);
+}
+$('ds-codex-btn').addEventListener('click', () => showCodex(''));
+$('ds-codex-back').addEventListener('click', () => { if (codexGroup) { const g = codexGroup; showCodex(''); setFocus(Math.max(0, GROUPS.findIndex((x) => x[0] === g))); } else backTo('ds-codex-btn'); });
+let sureCamp = false;
+$('ds-to-camp').addEventListener('click', () => {
+	const b = $('ds-to-camp');
+	if (!sureCamp && run && run.state.phase === 'play') { sureCamp = true; b.textContent = 'Leave this run? Press again'; return; }
+	sureCamp = false; b.textContent = 'Back to camp';
+	if (run && run.state.phase === 'play') { settle(true); lsDel(KEY); }   // abandoned: it pays what it had banked at its last exit
+	toCamp();
+});
 let sure = false;
 $('ds-new').addEventListener('click', () => {
 	const b = $('ds-new');
-	if (!sure && run.state.phase === 'play') { sure = true; b.textContent = 'Leave this run? Press again'; return; }
+	if (!sure && run && run.state.phase === 'play') { sure = true; b.textContent = 'Leave this run? Press again'; return; }
 	sure = false; b.textContent = 'New run';
-	if (run.state.phase === 'play') settle(true);   // abandoned: it pays what it had banked at its last exit
-	newRun(); resume();
+	if (run && run.state.phase === 'play') settle(true);   // abandoned: it pays what it had banked at its last exit
+	newRun(); paused = true; resume();
 });
 // (a click anywhere else takes the question back. By what was clicked, not by focus: a button is not focused by a click everywhere)
-overlay.addEventListener('click', (e) => { if (!(e.target && e.target.closest && e.target.closest('#ds-new'))) { sure = false; $('ds-new').textContent = 'New run'; } }, true);
+overlay.addEventListener('click', (e) => {
+	const on = (id) => e.target && e.target.closest && e.target.closest(id);
+	if (!on('#ds-new') && sure) { sure = false; $('ds-new').textContent = 'New run'; }
+	if (!on('#ds-to-camp') && sureCamp) { sureCamp = false; $('ds-to-camp').textContent = 'Back to camp'; }
+}, true);
 sfx.wire(overlay);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); pause(); } });
 addEventListener('pagehide', save);
@@ -186,6 +258,7 @@ function settle(abandoned) {
 	paid = true;
 	const n = abandoned ? E.starsBanked(s) : E.stars(s);
 	if (n > 0) Stars.earn(n);
+	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level }); keepCamp();
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev) : null;
 	if (publisher) { const p = publisher; publisher = null; const shown = !/^local-/.test(String(lastReplay)) ? lastReplay : null; setTimeout(() => p.finish({ won: s.phase === 'won', replay: shown }).catch(() => {}), 600); }
@@ -206,10 +279,22 @@ function showEnd() {
 	const watch = $('ds-end-watch'), moment = $('ds-end-moment');
 	watch.hidden = !lastReplay; moment.hidden = !lastReplay || s.phase !== 'dead';
 	if (lastReplay) { watch.href = '/descent/?replay=' + lastReplay; moment.href = '/descent/?replay=' + lastReplay + '&t=' + Math.max(0, s.total - 240); }   // 4 s before the end
-	endOverlay.hidden = false; $('ds-again').classList.add('ds-focus');
+	endOverlay.hidden = false; endFocus(0);
 	sfx.play(s.phase === 'won' ? 'chips1' : 'cancel');
 }
-$('ds-again').addEventListener('click', () => { endOverlay.hidden = true; ended = false; newRun(); resume(); acc = 0; last = performance.now(); });
+$('ds-again').addEventListener('click', () => { endOverlay.hidden = true; ended = false; newRun(); paused = true; resume(); });
+$('ds-end-camp').addEventListener('click', toCamp);
+// the end panel by keys and controller: New run, Camp, and the replay links
+let endAt = 0;
+const endButtons = () => [...endOverlay.querySelectorAll('button, a.bal-btn:not([hidden])')];
+function endFocus(i) { const b = endButtons(); endAt = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('ds-focus', k === endAt)); }
+function endAction(action) {
+	if (action === 'up' || action === 'left') { endFocus(endAt - 1); sfx.play('button', 1.2, 0.5); }
+	else if (action === 'down' || action === 'right') { endFocus(endAt + 1); sfx.play('button', 1.2, 0.5); }
+	else if (action === 'confirm') { const b = endButtons()[endAt]; if (b) b.click(); }
+	else if (action === 'menu') $('ds-again').click();
+	return true;
+}
 sfx.wire(endOverlay);
 
 // ---------------------------------------------------------------- touch controls
@@ -276,6 +361,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no scr
 let acc = 0, last = performance.now();
 function frame(now) {
 	const dt = Math.min(250, now - last); last = now;
+	if (!run) { requestAnimationFrame(frame); return; }   // at camp
 	if (!ended && run.state.phase !== 'play') showEnd();
 	if (!paused && !ended) {
 		acc += dt;
@@ -291,12 +377,12 @@ function frame(now) {
 const seedParam = params.get('seed');
 if (seedParam != null && /^\d+$/.test(seedParam)) newRun(Number(seedParam) >>> 0);
 else if (load()) pause('You left in ' + E.place(run.state) + '. Your run is exactly where it was.');
-else newRun();
+else toCamp();
 fit();
 loadFont();
 window.__descent = {
-	E, state: () => run.state, run: () => run, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
-	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => promptText(),
+	E, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
+	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
 	tick(n, keys) { const m = E.B.pack(Object.fromEntries(String(keys || '').split(' ').filter(Boolean).map((b) => [b, true]))); for (let i = 0; i < n; i++) tick(m); },
