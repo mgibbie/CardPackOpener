@@ -28,6 +28,7 @@ import { stepTrade, atCounter, buy, chestAt, openChest } from './trade.js';
 import { stepBonds, stepMount, answer, companionsHome, mountAt, ride, dismount } from './bonds.js';
 import { arena, thinkBoss, stepBoss } from './boss.js';
 import { wills } from './creatures.js';
+import { noDrops, addDrops, recount, stepLiquids } from './liquid.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -50,8 +51,12 @@ function load(s, lv, level) {
 	s.lvl = { w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
 	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
 	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
+	s.p.air = 600; s.p.swim = 0;
 	s.rs = streams(s.seed)('rolls:' + level).state; s.confirm = null; s.asked = 0; s.shop = null;
 	s.boss = lv.boss ? { way: { x: lv.way.x, y: lv.way.y }, dead: 0 } : null; s.quakes = [];
+	s.drops = noDrops(); s.wetW = null; s.wetM = null;
+	for (const q of lv.liquids || []) addDrops(s, q.x * T, q.y * T, (q.x + 1) * T, (q.y + 1) * T, q.k);   // a tile of water (0) or magma (1)
+	recount(s);
 	s.layer = 0; s.lock = 0;
 	s.things = []; s.fires = []; s.fx = []; s.cuts = []; s.crumbles = []; s.shade = null;
 	s.traps = (lv.traps || []).map((t) => ({ ...t }));
@@ -71,7 +76,7 @@ function load(s, lv, level) {
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
 }
 const blank = (seed) => ({ v: FORMAT, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
-	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 } });
+	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [], bank: { levels: 0, gold: 0 }, drops: noDrops(), wetW: null, wetM: null });
 
 export function newRun(seed) {
 	const s = blank(seed);
@@ -143,6 +148,7 @@ export function step(s, mask) {
 	stepThings(s, { jump: held('jump') });
 	stepTrade(s);
 	stepBonds(s);
+	stepLiquids(s);
 	stepTraps(s);
 	stepBoss(s);
 	stepHollowing(s);
@@ -173,7 +179,8 @@ function stepAdventurer(s, held, hit) {
 		if (landedOnSpikes(s, vyBefore, P.SPIKE_V)) { hurtPlayer(s, 99, SRC.spikes, { kill: true }); return; }
 		// a long fall hurts and knocks you flat: 1 heart at 8 tiles, 1 more for every 4 after
 		const feet = p.y + height(p), supported = grounded(p, g) || p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle';
-		if (supported) {
+		if (p.swim) p.fy = feet;   // water breaks a fall
+		else if (supported) {
 			const fell = feet - p.fy; p.fy = feet;
 			if (fell >= P.FALL_STUN * TS && p.mode !== 'hang' && p.mode !== 'climb') { hurtPlayer(s, 1 + fdiv(fell - P.FALL_STUN * TS, 4 * TS), SRC.fall); stunPlayer(s, H.STUN, 0, 0, SRC.fall); }
 		} else if (p.vy <= 0) p.fy = feet;
@@ -192,21 +199,28 @@ export function snapshot(s) {
 		shade: s.shade ? { ...s.shade } : null, hist: s.hist.map((h) => ({ ...h })), death: s.death ? { ...s.death } : null,
 		guild: { ...s.guild }, shop: s.shop ? { ...s.shop } : null, favour: s.favour, confirm: s.confirm ? { ...s.confirm } : null, asked: s.asked, saved: s.saved, rs: s.rs,
 		boss: s.boss ? { way: { ...s.boss.way }, dead: s.boss.dead } : null, quakes: s.quakes.map((q) => ({ ...q })), bank: { ...s.bank },
+		drops: { x: s.drops.x.slice(), y: s.drops.y.slice(), vx: s.drops.vx.slice(), vy: s.drops.vy.slice(), k: s.drops.k.slice() },
 	};
 }
+/** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
+function older(p) { const o = { ...p }; if (o.swim === undefined) o.swim = 0; if (o.air === undefined) o.air = 600; return o; }
 export function restore(j) {
 	if (!j || j.v !== FORMAT) throw new Error('descent: a save of format ' + (j && j.v) + ', this reads ' + FORMAT);
-	return {
+	const s = {
 		v: j.v, seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
-		p: { ...j.p }, layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },
+		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
 		lvl: { w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
 		things: j.things.map(unpackThing), fires: j.fires.map((f) => ({ ...f })), fx: j.fx.map((e) => ({ ...e })), nextId: j.nextId,
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),
 		shade: j.shade ? { ...j.shade } : null, hist: j.hist.map((h) => ({ ...h })), death: j.death ? { ...j.death } : null,
 		guild: { ...j.guild }, shop: j.shop ? { ...j.shop } : null, favour: j.favour, confirm: j.confirm ? { ...j.confirm } : null, asked: j.asked, saved: j.saved, rs: j.rs,
-		boss: j.boss ? { way: { ...j.boss.way }, dead: j.boss.dead } : null, quakes: j.quakes.map((q) => ({ ...q })), bank: { ...j.bank },
+		boss: j.boss ? { way: { ...j.boss.way }, dead: j.boss.dead } : null, quakes: j.quakes.map((q) => ({ ...q })), bank: j.bank ? { ...j.bank } : { levels: j.level - 1, gold: 0 },
+		// (a run saved before liquids has no drops: it is taken as a dry level, not refused)
+		drops: j.drops ? { x: j.drops.x.slice(), y: j.drops.y.slice(), vx: j.drops.vx.slice(), vy: j.drops.vy.slice(), k: j.drops.k.slice() } : noDrops(), wetW: null, wetM: null,
 	};
+	recount(s);
+	return s;
 }
 
 /** What is drawn (and what a spectator is sent): the state itself. Nothing in it is hidden from the player. */

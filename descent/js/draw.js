@@ -150,6 +150,13 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
 			HOSTILE = s.guild.hostile;
+			if (s.layer === 0 && s.drops.x.length) {   // water and magma: each drop a small hard square, the magma bright
+				const d = s.drops, sz = 4.6 * k, x0 = camX - sz, y0 = camY - sz, x1 = camX + W, y1 = camY + canvas.height;
+				for (let pass = 0; pass < 2; pass++) {
+					ctx.fillStyle = pass ? (Math.floor(time / 140) % 2 ? '#ff8a2a' : '#ffa53a') : 'rgba(90,200,235,0.72)';
+					for (let i = 0; i < d.x.length; i++) { if (d.k[i] !== pass) continue; const dx = d.x[i] / 256 * k, dy = d.y[i] / 256 * k; if (dx < x0 || dy < y0 || dx > x1 || dy > y1) continue; ctx.fillRect(dx - camX - sz / 2, dy - camY - sz / 2, sz, sz); }
+				}
+			}
 			for (const q of s.quakes) {   // the roof is about to let go here
 				ctx.fillStyle = PAL.stone;
 				for (let i = 0; i < 6; i++) { const hx = hash(q.x, i, q.t >> 2); ctx.fillRect((q.x * T + 2 + hx % 12) * k - camX, (2 * T + 6 + (hx >> 4) % 26 + (34 - q.t)) * k - camY, k * 1.4, k * 1.4); }
@@ -184,6 +191,7 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170 }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110 });
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140 });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
+			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190 });   // magma glows
 			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
 			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
 			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: 15, wallFall: 60, ambient: 72 });
@@ -225,6 +233,10 @@ export function makeRenderer(canvas) {
 				const sec = Math.floor(s.t / 60), late = s.t >= HARM.WARN;
 				words(Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), VIEW_W - 8, 24, 9, late ? PAL.danger : PAL.textDim, 'right');
 				if (late && s.t < HARM.WARN + 240 && s.phase === 'play') words('Something is coming.', VIEW_W / 2, 52, 13, PAL.shadeRim);
+			}
+			if (p.air < 600) {   // breath, while it is not full
+				ctx.fillStyle = PAL.heartEmpty; ctx.fillRect(9 * k, 50 * k, 50 * k, 4 * k);
+				ctx.fillStyle = p.air < 150 ? PAL.danger : '#5ac8eb'; ctx.fillRect(9 * k, 50 * k, Math.round(50 * p.air / 600) * k, 4 * k);
 			}
 			{   // gold (the score), and what ails you
 				const gx = 9 * k, gy = 35 * k;

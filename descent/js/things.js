@@ -22,6 +22,7 @@ import { T, EMPTY, VINE, ROPE, SPIKES, isSolid, isLedge, isClimb, isBurnable, is
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
 import { think, touch } from './creatures.js';
+import { waterAt, magmaAt, blastDrops } from './liquid.js';
 
 const TS = T * SUB;
 export const P = Object.freeze({
@@ -33,6 +34,7 @@ export const P = Object.freeze({
 	STUN: H.STUN,         // 1.2 s flat
 	SPIKE_V: 200,         // landing on spikes at least this fast kills
 	FIRE_HURT: 1, BLAST_HURT: 2,
+	WET: 240, FLOAT: 300, // ticks a thing stays wet out of the water; how fast a light thing rises in it
 	FUSE: 132,            // 2.2 s
 	BLAST: 5, SCORCH: 10, // squared tile distances: rock breaks within sqrt(5) = 2.2 tiles, fire is lit within 3.2
 	PUSH_R: 56,           // pixels: things inside this are pushed, broken, stunned
@@ -46,8 +48,8 @@ export const hooks = { onBreak: null, onClear: null, onPick: null, onSwing: null
 
 export const KINDS = Object.freeze({
 	rock: { w: 8, h: 8, mass: 3, pick: 1 },
-	pot: { w: 10, h: 11, mass: 2, pick: 1, fragile: 1 },
-	skull: { w: 8, h: 8, mass: 1, pick: 1, fragile: 1 },
+	pot: { w: 10, h: 11, mass: 2, pick: 1, fragile: 1, floats: 1 },
+	skull: { w: 8, h: 8, mass: 1, pick: 1, fragile: 1, floats: 1 },
 	bomb: { w: 8, h: 8, mass: 2, pick: 1 },
 	arrow: { w: 10, h: 3, mass: 1, fragile: 1, dmg: 2, flies: 1 },   // from a trap: straight and fast, breaks where it lands
 	rat: { w: 12, h: 8, mass: 2, pick: 1, creature: 1, burns: 1, hp: 2, speed: 150, bite: 1, prey: 1 },
@@ -59,9 +61,9 @@ export const KINDS = Object.freeze({
 	chest: { w: 14, h: 10, mass: 9 },
 	key: { w: 9, h: 6, mass: 1, pick: 1 },
 	box: { w: 14, h: 12, mass: 9 },                        // the lockbox the key opens
-	item: { w: 10, h: 10, mass: 2, pick: 1 },              // a crate of goods (it, price, paid, shop)
+	item: { w: 10, h: 10, mass: 2, pick: 1, floats: 1 },   // a crate of goods (it, price, paid, shop)
 	keeper: { w: 10, h: 20, mass: 5, creature: 1, hp: 6, bite: 2, tough: 1 },   // a tollkeeper of the guild
-	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1 },     // a lost companion (var: hound, owl, cat)
+	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1, floats: 1 },   // a lost companion (var: hound, owl, cat)
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
 	// (the Gearmaw, boss.js)
 	gearmaw: { w: 30, h: 28, mass: 60, creature: 1, hp: 12, bite: 2, tough: 1, boss: 1 },
@@ -70,7 +72,7 @@ export const KINDS = Object.freeze({
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
 // every field a thing has beyond who and where it is, at rest. (A snapshot leaves out the ones still at rest.)
-const REST = Object.freeze({ vx: 0, vy: 0, hp: 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0, why: '', st: 0, cool: 0, ax: 0, ay: 0, val: 0, loot: 0, it: '', price: 0, paid: 0, shop: 0, var: 0 });
+const REST = Object.freeze({ wet: 0, vx: 0, vy: 0, hp: 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0, why: '', st: 0, cool: 0, ax: 0, ay: 0, val: 0, loot: 0, it: '', price: 0, paid: 0, shop: 0, var: 0 });
 /** A thing for a snapshot: only what differs from rest. unpackThing() gives the whole thing back. */
 export function packThing(th) {
 	const o = { id: th.id, k: th.k, x: th.x, y: th.y, layer: th.layer };
@@ -156,7 +158,7 @@ export function clearTile(s, layer, x, y, burned) {
 	if (hooks.onClear) hooks.onClear(s, layer, x, y, was);
 }
 export function ignite(s, layer, x, y) {
-	if (!isBurnable(s.grids[layer].get(x, y))) return;
+	if (!isBurnable(s.grids[layer].get(x, y)) || waterAt(s, layer, x, y)) return;   // (nothing lights under water)
 	if (s.fires.some((f) => f.x === x && f.y === y && f.l === layer)) return;
 	s.fires.push({ x, y, l: layer, t: P.FIRE_TILE });
 }
@@ -165,7 +167,7 @@ function stepFires(s) {
 	if (!n) return;
 	for (let i = 0; i < n; i++) {
 		const f = s.fires[i];
-		if (!isBurnable(s.grids[f.l].get(f.x, f.y))) { f.t = 0; continue; }   // gone some other way
+		if (!isBurnable(s.grids[f.l].get(f.x, f.y)) || waterAt(s, f.l, f.x, f.y)) { f.t = 0; continue; }   // gone some other way, or put out by water
 		f.t--;
 		if (f.t === P.FIRE_TILE - P.SPREAD) { ignite(s, f.l, f.x, f.y - 1); ignite(s, f.l, f.x + 1, f.y); ignite(s, f.l, f.x, f.y + 1); ignite(s, f.l, f.x - 1, f.y); }
 		if (f.t <= 0) clearTile(s, f.l, f.x, f.y, true);
@@ -205,6 +207,7 @@ export function explode(s, cx, cy, layer, bomb) {
 		const p = s.p, h = height(p), probe = { x: p.x, y: p.y, vx: 0, vy: 0 };
 		if (push(probe, M.W, h, 4)) { const src = srcBlast(!!bomb && bomb.by === 0, !!bomb && bomb.why === 'set off'); hurtPlayer(s, P.BLAST_HURT, src); stunPlayer(s, P.STUN, probe.vx, probe.vy, src); }
 	}
+	blastDrops(s, cx, cy, layer, P.PUSH_R);
 	fx(s, 'boom', cx, cy, layer, 26);
 	fx(s, 'thud', cx, cy, layer ^ 1, 26);   // through the wall, faintly: the other layer only hears it
 }
@@ -226,6 +229,20 @@ export function stepThings(s, input) {
 		th.age++;
 		if (th.stun > 0) th.stun--;
 		if (th.k === 'bomb' && th.fuse > 0 && --th.fuse === 0) { th.gone = 1; if (p.hold === th.id) p.hold = 0; explode(s, th.x + (w >> 1), th.y + (h >> 1), th.layer, th); continue; }
+		// ---- water and magma (liquid.js): wet things do not burn and a wet fuse is dead; light things float; magma burns
+		{
+			const tx = fdiv(th.x + (w >> 1), TS), ty = fdiv(th.y + (h >> 1), TS);
+			if (waterAt(s, th.layer, tx, ty)) {
+				th.wet = P.WET; th.fire = 0;
+				if (th.k === 'bomb') th.fuse = 0;
+				if (!th.held && !th.hang) { th.vx = (th.vx * 7) >> 3; th.vy = K.floats && !th.dead ? Math.max(-P.FLOAT, th.vy - P.GRAV - 40) : Math.min(th.vy, 360); }
+			} else if (th.wet > 0) th.wet--;
+			if (magmaAt(s, th.layer, tx, ty) || magmaAt(s, th.layer, tx, fdiv(th.y + h - 1, TS))) {
+				if (K.fragile || th.k === 'item') { breakThing(s, th); continue; }
+				if (K.burns) th.fire = Math.max(th.fire, P.FIRE_THING);
+				if (K.creature && th.age % 30 === 0) hurtCreature(s, th, 1, 0, -300);
+			}
+		}
 		if (th.held) continue;
 		if (th.hang) {   // hanging from the vine or rope right above it
 			const hx = fdiv(th.x + (w >> 1), TS), hy = fdiv(th.y - 1, TS);
@@ -249,7 +266,7 @@ export function stepThings(s, input) {
 			const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
 			ignite(s, th.layer, cx, cy); ignite(s, th.layer, cx, cy - 1);
 			if (--th.fire === 0 && K.creature && !th.dead) hurtCreature(s, th, 99, 0, 0);
-		} else if (K.burns && !th.dead) {
+		} else if (K.burns && !th.dead && th.wet === 0) {
 			const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
 			if (burning(s, th.layer, cx, cy) || burning(s, th.layer, cx, cy - 1) || burning(s, th.layer, cx, fdiv(th.y + h, TS))) th.fire = P.FIRE_THING;   // in it, under it, or standing on it
 		}
@@ -290,6 +307,10 @@ export function stepThings(s, input) {
 	{
 		const cx = fdiv(p.x + (M.W >> 1), TS), h = height(p);
 		if (burning(s, s.layer, cx, fdiv(p.y + (h >> 1), TS)) || burning(s, s.layer, cx, fdiv(p.y + h - 1, TS)) || burning(s, s.layer, cx, fdiv(p.y + h, TS)) || s.things.some((t) => t.fire > 0 && !t.gone && !t.held && t.layer === s.layer && overlap(t.x, t.y, kw(t), kh(t), p.x, p.y, M.W, h))) hurtPlayer(s, P.FIRE_HURT, SRC.fire);
+	}
+	if (s.drops.k.length && s.total % 6 === 0) {   // magma lights what burns that it touches
+		const d = s.drops;
+		for (let i = (s.total / 6) % 4; i < d.k.length; i += 4) if (d.k[i]) { const tx = fdiv(d.x[i], TS), ty = fdiv(d.y[i], TS); ignite(s, 0, tx, ty); ignite(s, 0, tx - 1, ty); ignite(s, 0, tx + 1, ty); ignite(s, 0, tx, ty - 1); }
 	}
 	stepFires(s);
 	// ---- tidy: broken things go; passing effects fade

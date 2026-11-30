@@ -22,6 +22,7 @@ export const M = Object.freeze({
 	ACC: 64, DEC: 96, ACC_AIR: 44,                 // speed gained / lost per tick
 	JUMP: 990, GRAV_UP: 56, GRAV_DOWN: 84, FALL_MAX: 1400,
 	JUMP_SOLES: 1080, JUMP_RIDE: 1160, RUN_RIDE: 540,   // spring soles; on the strider
+	SWIM: 260, STROKE: 560, SINK: 260, SINK_G: 24,       // in water: top speed, a stroke upwards, the sinking speed and its pull
 	CUT: 250, MIN_HOLD: 5,       // letting go of Jump while rising cuts the rise to CUT, from the 5th tick on
 	COYOTE: 5, BUFFER: 5,        // ticks after a ledge a jump still works; ticks before landing a press is remembered
 	GRAB: 4 * SUB,               // a ledge is caught when the box's top is within 4 px of it
@@ -61,6 +62,9 @@ export function makePlayer(tx, ty) {
 		poison: 0, poisonT: 0,
 		soles: 0,        // spring soles: a higher jump
 		mount: 0,        // the id of the strider being ridden
+		// (stage 5, liquid.js)
+		swim: 0,         // in water this tick: you sink slowly, Jump is a stroke upwards, any time
+		air: 600,        // breath: it runs down with your head under water
 	};
 }
 
@@ -165,10 +169,12 @@ export function stepPlayer(p, g, held, hit) {
 	else p.look = 0;
 
 	// ---- left and right
-	const top = p.mode === 'crawl' ? M.CRAWL : riding ? (p.run ? M.RUN_RIDE : M.WALK) : p.run ? M.RUN : M.WALK;
+	const top = p.mode === 'crawl' ? M.CRAWL : p.swim ? M.SWIM : riding ? (p.run ? M.RUN_RIDE : M.WALK) : p.run ? M.RUN : M.WALK;
 	if (dir) p.vx = approach(p.vx, dir * top, onFloor ? (p.vx * dir < 0 || p.vx * dir > top ? M.DEC : M.ACC) : M.ACC_AIR);
 	else if (onFloor) p.vx = approach(p.vx, 0, M.DEC);
 
+	// ---- in water, Jump is a stroke upwards: from anywhere, as often as you like
+	if (p.swim && p.buffer > 0 && !onFloor && p.mode !== 'crawl') { p.vy = -M.STROKE; p.buffer = 0; p.rise = 0; }
 	// ---- jump (Down + Jump on a platform drops through it)
 	if (p.buffer > 0 && (onFloor || p.coyote > 0)) {
 		if (onFloor && p.mode === 'crawl' && held('down') && onlyLedgesUnder(p, g)) { p.drop = M.DROP; p.buffer = 0; p.coyote = 0; onFloor = false; }
@@ -187,7 +193,8 @@ export function stepPlayer(p, g, held, hit) {
 			if (p.vy >= 0) p.rise = 0;
 			else if (!held('jump') && p.rise > M.MIN_HOLD && p.vy < -M.CUT) { p.vy = -M.CUT; p.rise = 0; }
 		}
-		p.vy = Math.min(M.FALL_MAX, p.vy + (p.vy < 0 ? M.GRAV_UP : M.GRAV_DOWN));
+		if (p.swim) p.vy = p.vy < 0 ? p.vy + M.GRAV_UP : Math.min(M.SINK, p.vy + M.SINK_G);   // water holds you up
+		else p.vy = Math.min(M.FALL_MAX, p.vy + (p.vy < 0 ? M.GRAV_UP : M.GRAV_DOWN));
 	} else p.vy = 0;
 
 	const h = height(p);
