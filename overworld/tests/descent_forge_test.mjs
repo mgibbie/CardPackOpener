@@ -24,14 +24,14 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 
 // ---------- the branch
 {
-	const s = E.newRun(21); for (let i = 0; i < 3; i++) through(s, s.lvl.exit);
+	const s = E.newRun(21, 3); for (let i = 0; i < 3; i++) through(s, s.lvl.exit);   // (the rules the branch came in on)
 	const two = !!s.lvl.exit2 && E.place(s) === 'The Rootworks 4 of 4';
 	at(s, s.lvl.exit); const d1 = E.doorAt(s); at(s, s.lvl.exit2); const d2 = E.doorAt(s);
 	const f = E.restore(JSON.parse(J(E.snapshot(s)))), c = E.restore(JSON.parse(J(E.snapshot(s))));
 	through(f, f.lvl.exit2); through(c, c.lvl.exit);
 	A(two && d1.kind === 'exit' && d1.to === 'cisterns' && d2.kind === 'exit' && d2.to === 'forge' && E.place(f) === 'The Ember Forge 1 of 3' && f.branch === 'forge' && f.lvl.area === 'forge' && E.place(c) === 'The Drowned Cisterns 1 of 3' && c.branch === 'cisterns', 'branch: the Rootworks\' last level has two ways down, and the door you take is the area you get', J([two, d1, d2, E.place(f), E.place(c)]));
 	const places = []; for (let i = 0; i < 4; i++) { through(f, f.lvl.exit); places.push(E.place(f)); }
-	A(places[0] === 'The Ember Forge 2 of 3' && places[1] === 'The Ember Forge 3 of 3' && places[2] === 'The Gearmaw' && E.levelsOf(f) === 7, 'branch: the Forge is 3 levels, then the Gearmaw', J(places));
+	A(places[0] === 'The Ember Forge 2 of 3' && places[1] === 'The Ember Forge 3 of 3' && places[2] === 'The Gearmaw' && E.levelsOf(f) === 7, 'branch: the Forge is 3 levels, then (by those rules) the Gearmaw', J(places));
 	const early = E.newRun(21); const none = [1, 2, 3].every(() => { const ok = early.lvl.exit2 === null; through(early, early.lvl.exit); return ok; });
 	const old = E.newRun(21, 2); for (let i = 0; i < 3; i++) through(old, old.lvl.exit);
 	const oneDoor = old.lvl.exit2 === null; at(old, old.lvl.exit); const od = E.doorAt(old); through(old, old.lvl.exit);

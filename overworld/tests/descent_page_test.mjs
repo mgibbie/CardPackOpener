@@ -171,7 +171,7 @@ try {
 			await b.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 }).catch(() => {});
 			await b.frames(3); await b.shot('desktop_won');
 			const won = await b.D(() => ({ phase: window.__descent.state().phase, title: document.getElementById('ds-end-title').textContent, where: document.getElementById('ds-end-level').textContent, shown: !document.getElementById('ds-end').hidden }));
-			A(hall.level === 8 && hall.boss && hall.label.startsWith('The Gearmaw') && hall.brass > 60, 'gearmaw: after the last level (the 7th) its hall is drawn, its 12 health in brass at the top', J(hall));
+			A(hall.level === 11 && hall.boss && hall.label.startsWith('The Gearmaw') && hall.brass > 60, 'gearmaw: after the last level (the 10th) its hall is drawn, its 12 health in brass at the top', J(hall));
 			A(won.phase === 'won' && won.shown && won.title === 'The Gearmaw is beaten' && won.where === 'The Gearmaw' && b.errors.length === 0, 'gearmaw: breaking it and leaving by the way out wins, and the page says so', J([won, b.errors.slice(0, 2)]));
 			await b.ctx.close();
 		}

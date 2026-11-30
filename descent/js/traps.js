@@ -6,14 +6,17 @@
 //                         landedOnSpikes(), called by the engine with the speed they were falling at.
 //   arrow traps           s.traps: [{ x, y, l, dir, armed }]. Armed, it watches its row for 6 tiles: a body there (the
 //                         adventurer, a creature, a moving thing) and it shoots its one arrow. Throw a rock past it.
+//   slabs (the Vaults)    a block in a roof (s.lvl.machines.slabs). A body in the 6 tiles under it and it shakes for a
+//                         quarter of a second, then falls: 2 hearts and knocked flat. It breaks where it lands. Throw a
+//                         rock under one to bring it down early.
 //   crumbling ledges      s.crumbles: [{ x, y, l, t }]: started by a body standing on the tile; 24 ticks later it is gone.
 import { SUB, fdiv } from '../../site/plat/fixed.js';
-import { T, SPIKES, CRUMBLE, ARROW_L, ARROW_R, isSolid } from './tiles.js';
+import { T, SPIKES, CRUMBLE, SLAB, ARROW_L, ARROW_R, isSolid } from './tiles.js';
 import { M, height, grounded, floorUnder } from './move.js';
-import { KINDS, addThing, clearTile } from './things.js';
+import { KINDS, addThing, clearTile, breakThing } from './things.js';
 
 const TS = T * SUB;
-export const TR = Object.freeze({ SEE: 6, ARROW_SPEED: 2300, CRUMBLE_TICKS: 24 });
+export const TR = Object.freeze({ SEE: 6, ARROW_SPEED: 2300, CRUMBLE_TICKS: 24, SLAB_SEE: 6, SLAB_TICKS: 16 });
 
 /** Did the adventurer just land on spikes? (vyBefore: how fast they were falling before this tick's move.) */
 export function landedOnSpikes(s, vyBefore, minSpeed) {
@@ -39,8 +42,21 @@ function bodies(s) {
 }
 
 export function stepTraps(s) {
-	if (!s.traps.length && !s.crumbles.length && !s.lvl.crumbly) return;
+	const slabs = s.lvl.machines ? s.lvl.machines.slabs : null;
+	if (!s.traps.length && !s.crumbles.length && !s.lvl.crumbly && !(slabs && slabs.length)) return;
 	const all = bodies(s);
+	// ---- slabs: a body under one starts it; a fallen one that has come to rest breaks
+	if (slabs && slabs.length) {
+		const g = s.grids[0];
+		for (const v of slabs) {
+			if (g.get(v.x, v.y) !== SLAB || s.crumbles.some((c) => c.x === v.x && c.y === v.y && c.l === 0)) continue;
+			let n = 0; while (n < TR.SLAB_SEE && !isSolid(g.get(v.x, v.y + 1 + n))) n++;
+			if (!n) continue;
+			const x0 = v.x * TS + 2 * SUB, x1 = (v.x + 1) * TS - 2 * SUB, y0 = (v.y + 1) * TS, y1 = y0 + n * TS;
+			if (all.some((b) => b.layer === 0 && b.x < x1 && b.x + b.w > x0 && b.y < y1 && b.y + b.h > y0)) s.crumbles.push({ x: v.x, y: v.y, l: 0, t: TR.SLAB_TICKS });
+		}
+		for (const th of s.things) if (th.k === 'slab' && !th.gone && th.vx === 0 && th.vy === 0 && th.age > 2) breakThing(s, th);
+	}
 	// ---- arrow traps
 	for (const tr of s.traps) {
 		if (!tr.armed) continue;
@@ -70,7 +86,8 @@ export function stepTraps(s) {
 	if (s.crumbles.length) {
 		for (const c of s.crumbles) {
 			if (--c.t > 0) continue;
-			if (s.grids[c.l].get(c.x, c.y) === CRUMBLE) { clearTile(s, c.l, c.x, c.y); s.fx.push({ k: 'shards', x: c.x * TS + (TS >> 1), y: c.y * TS + (TS >> 1), layer: c.l, t: 18 }); }
+			if (s.grids[c.l].get(c.x, c.y) === SLAB) { clearTile(s, c.l, c.x, c.y); addThing(s, 'slab', c.x * TS + (TS >> 1), (c.y + 1) * TS - SUB, c.l, { vy: 300, why: 'that fell' }); }
+			else if (s.grids[c.l].get(c.x, c.y) === CRUMBLE) { clearTile(s, c.l, c.x, c.y); s.fx.push({ k: 'shards', x: c.x * TS + (TS >> 1), y: c.y * TS + (TS >> 1), layer: c.l, t: 18 }); }
 		}
 		s.crumbles = s.crumbles.filter((c) => c.t > 0);
 	}

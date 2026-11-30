@@ -67,6 +67,9 @@ export const KINDS = Object.freeze({
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
 	// (the Ember Forge)
 	ember: { w: 8, h: 8, mass: 1, creature: 1, hp: 1, bite: 1 },      // a living coal: it hops at you, lights what it lands on, and dies in water
+	// (the Vaults)
+	armour: { w: 12, h: 20, mass: 8, creature: 1, hp: 4, bite: 2, tough: 1 },   // a suit of armour: a statue until you come near
+	slab: { w: 14, h: 14, mass: 12, fragile: 1, dmg: 2 },                       // a block out of the roof (traps.js)
 	// (the Drowned Cisterns)
 	eel: { w: 14, h: 6, mass: 2, creature: 1, hp: 2, bite: 1 },      // it lives in water, and comes for a swimmer
 	grasp: { w: 12, h: 8, mass: 4, creature: 1, hp: 2 },             // a grasper: on a pool's floor, it holds a swimmer down

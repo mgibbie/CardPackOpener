@@ -38,10 +38,11 @@ export const FORMAT = 1;
 //   1  the Rootworks (4 levels), then the Gearmaw
 //   2  the Rootworks, the Drowned Cisterns (3 levels), then the Gearmaw
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
-export const RULES_REV = 3;
-export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 } });
+//   4  then the Vaults (3 levels), before the Gearmaw
+export const RULES_REV = 4;
+export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 } });
 /** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken). */
-export const route = (rev, branch) => (rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
+export const route = (rev, branch) => (rev >= 4 ? ['roots', branch || 'cisterns', 'vaults'] : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
 /** How many generated levels a run has before the Gearmaw. */
 export const levelsOf = (s) => route(s.rev, s.branch).reduce((n, a) => n + AREAS[a].levels, 0);
 /** Where level n of a run is: { area, n (in the area), of } (the Gearmaw's hall: area 'boss'). */
@@ -52,7 +53,7 @@ export function whereIs(s, level = s.level) {
 }
 export const B = buttons(BUTTONS);
 export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 11)
-export const LEVELS = 7;                   // a run by today's rules: 4 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
+export const LEVELS = 10;                  // a run by today's rules: 4 + 3 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
 export const BOSS_NAME = 'The Gearmaw';
 // stars are paid once, when a run ends (plan section 12): 1 a level cleared, 1 per 2,000 gold, 25 for the Gearmaw
 export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25 });
@@ -214,7 +215,7 @@ export function snapshot(s) {
 	return {
 		v: s.v, rev: s.rev, branch: s.branch, seed: s.seed, level: s.level, t: s.t, total: s.total, prev: s.prev, phase: s.phase,
 		p: { ...s.p }, layer: s.layer, lock: s.lock, cam: { x: s.cam.x, y: s.cam.y },
-		lvl: { exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
+		lvl: { exit2: s.lvl.exit2 ? { ...s.lvl.exit2 } : null, machines: { vents: s.lvl.machines.vents.map((v) => ({ ...v })), presses: s.lvl.machines.presses.map((v) => ({ ...v })), slabs: s.lvl.machines.slabs.map((v) => ({ ...v })) }, area: s.lvl.area, feature: s.lvl.feature, spring: s.lvl.spring ? { ...s.lvl.spring } : null, w: s.lvl.w, h: s.lvl.h, entrance: { ...s.lvl.entrance }, exit: { ...s.lvl.exit }, doors: s.lvl.doors.map((d) => ({ ...d })), crumbly: s.lvl.crumbly, shrine: s.lvl.shrine ? { ...s.lvl.shrine } : null },
 		grids: s.grids.map((g) => g.snapshot()),
 		things: s.things.map(packThing), fires: s.fires.map((f) => ({ ...f })), fx: s.fx.map((e) => ({ ...e })), nextId: s.nextId,
 		cuts: s.cuts.map((c) => ({ ...c })), crumbles: s.crumbles.map((c) => ({ ...c })), traps: s.traps.map((t) => ({ ...t })),
@@ -232,7 +233,7 @@ export function restore(j) {
 		// (a run saved before the Cisterns has no rev: it keeps the route it began on)
 		v: j.v, rev: j.rev || 1, branch: j.branch || '', seed: j.seed, level: j.level, t: j.t, total: j.total, prev: j.prev, phase: j.phase,
 		p: older(j.p), layer: j.layer, lock: j.lock, cam: { x: j.cam.x, y: j.cam.y },   // (fields a run saved by an older build lacks take their starting values)
-		lvl: { exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })) } : { vents: [], presses: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
+		lvl: { exit2: j.lvl.exit2 ? { ...j.lvl.exit2 } : null, machines: j.lvl.machines ? { vents: j.lvl.machines.vents.map((v) => ({ ...v })), presses: j.lvl.machines.presses.map((v) => ({ ...v })), slabs: (j.lvl.machines.slabs || []).map((v) => ({ ...v })) } : { vents: [], presses: [], slabs: [] }, area: j.lvl.area || (j.boss ? 'boss' : 'roots'), feature: j.lvl.feature || '', spring: j.lvl.spring ? { ...j.lvl.spring } : null, w: j.lvl.w, h: j.lvl.h, entrance: { ...j.lvl.entrance }, exit: { ...j.lvl.exit }, doors: j.lvl.doors.map((d) => ({ ...d })), crumbly: j.lvl.crumbly, shrine: j.lvl.shrine ? { ...j.lvl.shrine } : null },
 		grids: j.grids.map((g) => Grid.restore(g)),
 		things: j.things.map(unpackThing), fires: j.fires.map((f) => ({ ...f })), fx: j.fx.map((e) => ({ ...e })), nextId: j.nextId,
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),
