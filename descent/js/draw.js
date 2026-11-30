@@ -13,8 +13,14 @@ import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUM
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
-import { VIEW_W, VIEW_H, DOOR_TICKS, AREA, LEVELS, BOSS_NAME } from './engine.js';
+import { VIEW_W, VIEW_H, DOOR_TICKS, place, areaName, whereIs } from './engine.js';
 
+// each area: its stone, the lit edge, and its one accent (the plan: moss green, cold cyan)
+const AREA_LOOK = {
+	roots: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#5fae5a', topDark: '#356b3a' },
+	cisterns: { rock: ['#25323d', '#2b3a47', '#1f2b35'], lit: '#6f93a6', top: '#4fc3d9', topDark: '#2a7f93' },
+	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
+};
 export const PAL = {
 	void: '#06080a', far: '#0a0e11', farEdge: '#0e1418',
 	rock: ['#2c383d', '#334046', '#263136'], rockLit: '#70868c', rockDeep: '#172024', border: '#0b0f12', borderLine: '#1a2226',
@@ -65,7 +71,7 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			if (open(0, -1)) {
 				ctx.fillStyle = pal.lit; const j = 2 + (h >> 4) % 3;
 				poly(ctx, [x, y, x + t, y, x + t, y + (1 + (h >> 7) % 3) * u, x + t * 0.6, y + j * u, x + t * 0.3, y + (1 + (h >> 11) % 2) * u, x, y + j * u]);
-				if (pal.moss) { ctx.fillStyle = (h >> 2) % 3 ? PAL.mossDark : PAL.moss; poly(ctx, [x, y, x + t, y, x + t * 0.8, y + 2 * u, x + t * 0.45, y + u, x + t * 0.2, y + 2 * u]); }
+				if (pal.top) { ctx.fillStyle = (h >> 2) % 3 ? pal.topDark : pal.top; poly(ctx, [x, y, x + t, y, x + t * 0.8, y + 2 * u, x + t * 0.45, y + u, x + t * 0.2, y + 2 * u]); }
 			}
 			if (open(0, 1)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x, y + t, x + t, y + t, x + t * 0.75, y + t - (2 + (h >> 6) % 3) * u, x + t * 0.4, y + t - u, x + t * 0.2, y + t - 3 * u]); }
 			if (open(-1, 0)) { ctx.fillStyle = pal.lit; poly(ctx, [x, y, x + (1 + (h >> 8) % 2) * u, y + t * 0.35, x + u, y + t, x, y + t]); }
@@ -122,7 +128,8 @@ export function makeRenderer(canvas) {
 			if (!caches || cacheOf !== s.grids[0]) {
 				cacheOf = s.grids[0];
 				const mk = (grid, pal) => new ChunkCache({ grid, tile: t, drawChunk: (c, gr, a, b, c1, d, tt) => drawTiles(c, gr, a, b, c1, d, tt, pal) });
-				caches = [mk(s.grids[0], { rock: PAL.rock, lit: PAL.rockLit, moss: true }), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, moss: false })];
+				const look = AREA_LOOK[s.lvl.area] || AREA_LOOK.roots;
+				caches = [mk(s.grids[0], look), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, top: null })];
 			}
 			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
 			const amp = blast ? (blast.k === 'boom' ? 3 : 1) * k : 0;
@@ -218,7 +225,7 @@ export function makeRenderer(canvas) {
 			if (s.lock > 0) { const a = 1 - Math.abs(s.lock - DOOR_TICKS / 2) / (DOOR_TICKS / 2); ctx.fillStyle = `rgba(3,4,6,${Math.min(1, a * 1.25)})`; ctx.fillRect(0, 0, W, H); }
 			// ---- words: the level's title card, the prompt at a door, the end
 			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
-			words(s.level > LEVELS ? BOSS_NAME : AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
+			words(place(s), 8, 10, 10, PAL.textDim, 'left');
 			if (s.boss && !s.boss.dead) {   // its health: 12 teeth
 				const b = s.things.find((t) => t.k === 'gearmaw'), n = 12, bw = 8;
 				if (b) for (let i = 0; i < n; i++) { const bx = (VIEW_W / 2 - n * bw / 2 + i * bw) * k, by = 10 * k; ctx.fillStyle = i < b.hp ? (b.hp <= 6 ? PAL.danger : PAL.brass) : PAL.heartEmpty; poly(ctx, [bx + k, by, bx + (bw - 1) * k, by, bx + (bw - 2) * k, by + 7 * k, bx + 2 * k, by + 7 * k]); }
@@ -256,7 +263,7 @@ export function makeRenderer(canvas) {
 				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
 			}
 			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
-			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(s.level > LEVELS ? BOSS_NAME : AREA, VIEW_W / 2, 70, 22, PAL.text); words(s.level > LEVELS ? 'It opens when it hits the wall.' : 'level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, s.level > LEVELS ? PAL.brass : PAL.moss); ctx.globalAlpha = 1; }
+			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); const wh = whereIs(s), look = AREA_LOOK[wh.area] || AREA_LOOK.roots; words(areaName(s), VIEW_W / 2, 70, 22, PAL.text); words(wh.area === 'boss' ? 'It opens when it hits the wall.' : 'level ' + wh.n + ' of ' + wh.of + (s.lvl.feature ? ' · ' + s.lvl.feature : ''), VIEW_W / 2, 92, 11, look.top); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
 			if (s.confirm) {
 				ctx.fillStyle = 'rgba(10,4,20,0.72)'; ctx.fillRect(0, 60 * k, W, 74 * k);
@@ -264,7 +271,7 @@ export function makeRenderer(canvas) {
 				words((o.yes || 'Jump') + ': yes      ' + (o.no || 'Swing') + ': no', VIEW_W / 2, 118, 11, PAL.gold);
 			}
 			if (s.phase === 'dead') { ctx.fillStyle = 'rgba(40,4,8,0.55)'; ctx.fillRect(0, 0, W, canvas.height); }
-			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(BOSS_NAME + ' is beaten', VIEW_W / 2, 90, 22, PAL.exit); }
+			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words('The Gearmaw is beaten', VIEW_W / 2, 90, 22, PAL.exit); }
 		},
 	};
 	return R;
@@ -343,7 +350,18 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
-	else if (th.k === 'gearmaw') {
+	else if (th.k === 'eel') {
+		const f = th.face, wave = Math.sin(time / 90 + th.id) * 1.5;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#1f6f86'; poly(ctx, [X(f > 0 ? 0 : w), Y(3 + wave), X(w / 2), Y(0.5 - wave), X(f > 0 ? w : 0), Y(2), X(f > 0 ? w : 0), Y(4.5), X(w / 2), Y(h + wave), X(f > 0 ? 2 : w - 2), Y(4 + wave)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#7fe3f5'; poly(ctx, [X(w / 2), Y(1.5 - wave), X(f > 0 ? w : 0), Y(2.5), X(w / 2), Y(3.5)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(f > 0 ? w - 3 : 2) - u / 2, Y(2), u * 1.2, u * 1.2); }
+	} else if (th.k === 'grasp') {
+		const hold = th.st === 2, reach = hold ? 9 : 3 + Math.sin(time / 300 + th.id) * 1.5;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#243a44'; poly(ctx, [X(0), Y(h), X(2), Y(3), X(w - 2), Y(3), X(w), Y(h)]);
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#4fc3d9'; ctx.lineWidth = Math.max(1, u * 1.3);
+		ctx.beginPath(); for (const fx0 of [2, 6, 10]) { ctx.moveTo(X(fx0), Y(3)); ctx.lineTo(X(fx0 + (fx0 - 6) * 0.3), Y(3 - reach)); } ctx.stroke();
+		if (!th.dead) { ctx.fillStyle = hold ? PAL.danger : PAL.fireHot; ctx.fillRect(X(w / 2) - u, Y(5), u * 2, u * 1.6); }
+	} else if (th.k === 'gearmaw') {
 		const f = th.face, open = th.st === 3, warn = th.st === 1, flash = th.tp > 0, jx = warn ? Math.sin(time / 14) * 1.5 : 0;
 		const gear = (cx, cy, r, spin, col, col2) => {   // a toothed wheel
 			const n = 9, pts = [];

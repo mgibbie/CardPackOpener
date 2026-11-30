@@ -15,11 +15,15 @@
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
 import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isClimb, isLedge } from './tiles.js';
-import { RW, RH, ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
+import { RW, RH, ROOMS, CISTERN_ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
+
+/** Each area's rooms. (The Rootworks' levels are built exactly as before areas existed: old replays depend on it.) */
+export const AREA_ROOMS = { roots: ROOMS, cisterns: CISTERN_ROOMS };
+export const WATER_TILES = 75;   // tiles of water a level starts with, at most (liquid.js caps its drops at 1,200)
 
 export const COLS = 4, ROWS = 4;
 export const LEVEL_W = COLS * RW + 2, LEVEL_H = ROWS * RH + 2;   // + the border
-const CH = { '#': ROCK, '.': EMPTY, 'H': LADDER, 'v': VINE, '=': PLATFORM };
+const CH = { '#': ROCK, '.': EMPTY, 'H': LADDER, 'v': VINE, '=': PLATFORM, 'w': EMPTY };
 
 // ---------------------------------------------------------------- reach(): where can the adventurer get to?
 // A careful model of the controller (move.js): it only allows moves the adventurer can certainly make, so a level it
@@ -95,7 +99,8 @@ export function fillRoom(rows, rng) {
 	}
 	return cells.map((r) => r.join(''));
 }
-export const stamp = (g, rows, x0, y0) => rows.forEach((r, y) => [...r].forEach((c, x) => g.set(x0 + x, y0 + y, CH[c])));
+/** Writes a room into a grid. `water` (optional) collects its tiles of water: [{ x, y, k: 0 }]. */
+export const stamp = (g, rows, x0, y0, water) => rows.forEach((r, y) => [...r].forEach((c, x) => { g.set(x0 + x, y0 + y, CH[c]); if (c === 'w' && water) water.push({ x: x0 + x, y: y0 + y, k: 0 }); }));
 
 /** The way through: a list of { c, r } from a room in the top row to a room in the bottom row. */
 function walkPath(rng) {
@@ -113,8 +118,9 @@ function walkPath(rng) {
 	}
 }
 
-function build(seed, level, attempt) {
-	const S = streams(seed), rng = S('level:' + level + ':' + attempt);
+function build(seed, level, attempt, area) {
+	const S = streams(seed), rng = S('level:' + level + ':' + attempt), SET = AREA_ROOMS[area];
+	let liquids = [];
 	const front = new Grid(LEVEL_W, LEVEL_H, { fill: EMPTY, outside: BORDER });
 	for (let x = 0; x < LEVEL_W; x++) { front.set(x, 0, BORDER); front.set(x, LEVEL_H - 1, BORDER); }
 	for (let y = 0; y < LEVEL_H; y++) { front.set(0, y, BORDER); front.set(LEVEL_W - 1, y, BORDER); }
@@ -127,9 +133,9 @@ function build(seed, level, attempt) {
 			const top = i > 0 && path[i - 1].r === r - 1, bottom = i < path.length - 1 && path[i + 1].r === r + 1;
 			kind = top && bottom ? 'shaft' : top ? 'land' : bottom ? 'drop' : 'corridor';
 		}
-		const n = rng.int(ROOMS[kind].length), flip = rng.chance(1, 2);
-		const rows = fillRoom(flip ? mirror(ROOMS[kind][n]) : ROOMS[kind][n], rng);
-		stamp(front, rows, 1 + c * RW, 1 + r * RH);
+		const n = rng.int(SET[kind].length), flip = rng.chance(1, 2);
+		const rows = fillRoom(flip ? mirror(SET[kind][n]) : SET[kind][n], rng);
+		stamp(front, rows, 1 + c * RW, 1 + r * RH, liquids);
 		rooms.push({ c, r, kind, n, flip, step: i });
 	}
 	// vines: now and then, from a roof with room under it
@@ -207,7 +213,7 @@ function build(seed, level, attempt) {
 	const carve = (x, y, v) => { if (x > 0 && y > 0 && x < LEVEL_W - 1 && y < LEVEL_H - 1) back.set(x, y, v); };
 	// a tollkeeper's stall behind the last door: 10 tiles long, 3 high, two crates of goods, the keeper at the far end
 	let shop = null;
-	const shopDoor = level === 2 || level === 4 || brng.chance(1, 4) ? doors[doors.length - 1] : null;
+	const shopDoor = level === 2 || level === 4 || level === 6 || brng.chance(1, 4) ? doors[doors.length - 1] : null;
 	const inStall = (x, y, pad) => !!shop && x >= shop.x0 - pad && x <= shop.x1 + pad && y >= shop.y0 - pad && y <= shop.y1 + 1 + pad;
 	if (shopDoor) {
 		const d = shopDoor, dir = d.x + 11 <= LEVEL_W - 2 ? 1 : -1;
@@ -313,13 +319,34 @@ function build(seed, level, attempt) {
 	}
 	trng.shuffle(veins);
 	for (let i = 0; i < Math.min(veins.length, trng.range(4, 8)); i++) front.set(veins[i].x, veins[i].y, GOLD);
-	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things, traps, shop, shrine };
+	// ---- the Drowned Cisterns: its water, what swims in it, and sometimes a spring that never stops
+	let spring = null, feature = '';
+	if (area === 'cisterns') {
+		const wrng = S('water:' + level + ':' + attempt);
+		const wet = new Set(liquids.map((q) => q.x + ',' + q.y)), has = (x, y) => wet.has(x + ',' + y);
+		// the Rootworks' maw toad and strider do not live here; fewer rats
+		let rats = 0;
+		for (let i = things.length - 1; i >= 0; i--) { const t = things[i]; if (t.k === 'maw' || t.k === 'strider' || (t.k === 'rat' && ++rats > 2)) things.splice(i, 1); }
+		// eels in the deep pools (2 tiles of water, one on the other); graspers on the floor of others
+		const deep = liquids.filter((q) => has(q.x, q.y - 1) && front.get(q.x, q.y + 1) === ROCK && has(q.x - 1, q.y) && has(q.x + 1, q.y));
+		wrng.shuffle(deep);
+		const nEels = Math.min(deep.length, wrng.range(1, 3)), nGrasp = Math.min(Math.max(0, deep.length - nEels), wrng.range(0, 2));
+		for (let i = 0; i < nEels; i++) things.push({ k: 'eel', x: deep[i].x, y: deep[i].y, hang: 0 });
+		for (let i = nEels; i < nEels + nGrasp; i++) if (!things.some((t) => t.k === 'eel' && Math.abs(t.x - deep[i].x) < 3 && t.y === deep[i].y)) things.push({ k: 'grasp', x: deep[i].x, y: deep[i].y, hang: 0 });
+		if (liquids.length > WATER_TILES) { wrng.shuffle(liquids); liquids = liquids.slice(0, WATER_TILES); }
+		// a flooding level, 1 time in 3: a spring in the roof over the entrance
+		if (wrng.chance(1, 3)) {
+			let y = entrance.y; while (y > 1 && !isSolid(front.get(entrance.x, y - 1))) y--;   // up to the roof
+			spring = { x: entrance.x, y }; feature = 'flooding';
+		}
+	}
+	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring, feature };
 }
 
 /** The level `level` (1, 2, ...) of the run with this seed. Always succeeds (it tries sub-seeds until one passes). */
-export function makeLevel(seed, level) {
+export function makeLevel(seed, level, area = 'roots') {
 	for (let attempt = 0; attempt < 200; attempt++) {
-		const lv = build(seed, level, attempt);
+		const lv = build(seed, level, attempt, area);
 		if (lv) return lv;
 	}
 	throw new Error('descent: no level for seed ' + seed + ' level ' + level);

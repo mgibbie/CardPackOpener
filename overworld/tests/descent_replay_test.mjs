@@ -25,7 +25,7 @@ const toExit = (s) => { s.things = []; s.traps = []; Object.assign(s.p, MV.makeP
 	A(s.level === 2 && banked === 1 + 2 && prog === 1 && E.stars(dead) === 1 + 3 && E.starsBanked(s) === 3 && dead.bank.levels === 1, 'stars: 1 a level cleared and 1 per 2,000 gold; an abandoned run pays only what it had at its last exit', J([banked, E.stars(dead), s.bank]));
 	const w = E.newRun(3); for (let i = 0; i < E.LEVELS; i++) toExit(w);
 	const g = w.things.find((t) => t.k === 'gearmaw'); g.hp = 0; g.dead = 1; run(w, '', 3); w.p.gold = 6000; toExit(w);
-	A(w.phase === 'won' && E.stars(w) === 5 + 3 + 25 && E.progress(w) === 5, 'stars: a win pays its 5 levels, its gold, and 25 for the Gearmaw', J([w.phase, E.stars(w)]));
+	A(w.phase === 'won' && E.stars(w) === 8 + 3 + 25 && E.progress(w) === 8, 'stars: a win pays its 8 levels (7, and the hall of the Gearmaw), its gold, and 25 for the Gearmaw', J([w.phase, E.stars(w)]));
 	A(J(E.snapshot(E.restore(JSON.parse(J(E.snapshot(s))))).bank) === J(s.bank), 'stars: what is banked is in the snapshot');
 }
 
