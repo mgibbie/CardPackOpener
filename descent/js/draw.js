@@ -236,6 +236,9 @@ export function makeRenderer(canvas) {
 			}
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
 			for (const th of s.things) if (th.layer === s.layer && th.held !== 1) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
+			// (a team, team.js: the others on this layer, behind you)
+			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) { ctx.globalAlpha = m.p.inv > 0 && Math.floor(time / 70) % 2 ? 0.35 : 1; drawPlayer(ctx, m.p, k, camX, camY, time, m.char); }
+			ctx.globalAlpha = 1;
 			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
 			drawPlayer(ctx, p, k, camX, camY, time, s.char);
 			ctx.globalAlpha = 1;
@@ -247,6 +250,7 @@ export function makeRenderer(canvas) {
 			// ---- light: the lantern, the doors' glow; everything else falls to near-black
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
 			const src = [{ x: Math.floor((p.x / 256 + 5) / T), y: Math.floor((p.y / 256 + 8) / T), level: 255 }];
+			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) src.push({ x: Math.floor((m.p.x / 256 + 5) / T), y: Math.floor((m.p.y / 256 + 8) / T), level: 255 });   // their lanterns
 			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170 }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110 });
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140 });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
@@ -313,6 +317,12 @@ export function makeRenderer(canvas) {
 				if (p.poison) { ctx.fillStyle = PAL.poison; const cx0 = ix * k, cy0 = 20 * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 6 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 6 * k]); }
 			}
 			if (s.layer === 1) words('behind the level', 8, 54, 9, PAL.door, 'left');
+			if (s.mates) {   // the others: a name over each one here, and how each fares down the left side
+				const name = (m) => (o.names && o.names[m.seat]) || 'P' + (m.seat + 1);
+				for (const m of s.mates) if (!m.out && m.layer === s.layer) words(name(m), m.p.x / 256 + 5 - s.cam.x, m.p.y / 256 - 7 - s.cam.y, 7, PAL.textDim);
+				s.mates.forEach((m, i) => words(name(m) + '  ' + (m.out ? 'out' : m.p.hp + (m.p.hp === 1 ? ' heart' : ' hearts')) + (m.out || m.layer === s.layer ? '' : '  (behind)'), 8, 66 + i * 10, 8, m.out ? PAL.danger : PAL.textDim, 'left'));
+				if (o.banner) words(o.banner, VIEW_W / 2, 40, 11, PAL.text || PAL.textDim);
+			}
 			{
 				const hx = (VIEW_W - 78) * k, hy = 6 * k;
 				ctx.fillStyle = PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
