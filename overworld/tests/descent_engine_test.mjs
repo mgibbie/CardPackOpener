@@ -23,7 +23,7 @@ const k = (names) => B.pack(Object.fromEntries(String(names || '').split(' ').fi
 const run = (s, names, n) => { for (let i = 0; i < n; i++) E.step(s, k(names)); };
 /** Puts the adventurer standing on the floor of a tile (a test's shortcut; play never does this). */
 const place = (s, c) => { Object.assign(s.p, MV.makePlayer(c.x, c.y), { run: s.p.run, mode: 'ground' }); };
-const inRock = (s) => MV.boxSolid(s.grids[s.layer], s.p.x, s.p.y, M.W, s.p.mode === 'crawl' ? M.HC : M.H);
+const inRock = (s) => MV.boxSolid(s.grids[s.layer], s.p.x, s.p.y, M.W, MV.height(s.p));
 const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === null || typeof v !== 'object' ? true : Object.values(v).every(whole));
 
 // ---------- a new run
@@ -55,7 +55,7 @@ const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === nu
 		if (snap(a.state) !== snap(b2.state)) exact = false;
 	}
 	A(exact && !drift, 'resume: saved at 10 ticks of a 9,000-tick random play, every resume lands on exactly that state, with no drift');
-	A(biggest < 12000, 'resume: a save (keyframe + tape + guard) stays small', biggest + ' bytes');
+	A(biggest < 40000, 'resume: a save (keyframe + tape + guard) stays small', biggest + ' bytes');
 	A(bad === 0 && camBad === 0 && whole(E.snapshot(r.state)) && modes.size >= 4, 'play: 9,000 random ticks in a real level never leave the adventurer in rock, the camera outside the level, or a fraction in the state', J([bad, camBad, [...modes]]));
 	const copy = E.restore(JSON.parse(snap(r.state)));
 	run(copy, 'right jump', 200); run(r.state, 'right jump', 200);

@@ -15,6 +15,7 @@ import { Run, hashJSON } from '/site/plat/tape.js';
 import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
+import { thingToPick } from './things.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
@@ -178,10 +179,16 @@ addEventListener('resize', fit);
 function promptText() {
 	const at = E.doorAt(run.state);
 	$('ds-buttons').querySelector('[data-b="door"]').hidden = !at;
-	if (!at || run.state.lock > 0) return '';
+	if (run.state.lock > 0) return '';
+	if (!at) {   // something to pick up at your feet (and empty hands)?
+		const s = run.state;
+		if (s.p.hold || s.p.mode === 'stun' || !thingToPick(s)) return '';
+		return (source === 'touch' ? 'Down + Swing' : source === 'pad' ? 'Down + B' : keyLabel('down').split('/')[0] + ' + ' + keyLabel('cancel')) + '  Pick up';
+	}
 	const what = at.kind === 'exit' ? 'Go deeper' : run.state.layer ? 'Step back out' : 'Step behind';
 	return (source === 'touch' ? '🚪' : source === 'pad' ? 'R' : keyLabel('next')) + '  ' + what;
 }
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // no screen shake
 let acc = 0, last = performance.now();
 function frame(now) {
 	const dt = Math.min(250, now - last); last = now;
@@ -191,7 +198,7 @@ function frame(now) {
 		while (acc >= TICK_MS && n < 5) { tick(mask()); acc -= TICK_MS; n++; }
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
-	R.draw(run.state, { time: now, prompt: paused ? '' : promptText() });
+	R.draw(run.state, { time: now, prompt: paused ? '' : promptText(), calm });
 	requestAnimationFrame(frame);
 }
 
@@ -204,7 +211,7 @@ fit();
 loadFont();
 window.__descent = {
 	E, state: () => run.state, run: () => run, paused: () => paused, resumed: () => resumed, pause, resume, save, newRun,
-	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source,
+	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => promptText(),
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
 	tick(n, keys) { const m = E.B.pack(Object.fromEntries(String(keys || '').split(' ').filter(Boolean).map((b) => [b, true]))); for (let i = 0; i < n; i++) tick(m); },
 	KEY, KEY_PREV,

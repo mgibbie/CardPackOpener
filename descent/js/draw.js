@@ -9,8 +9,9 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, isSolid, isClimb } from './tiles.js';
-import { M } from './move.js';
+import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, isSolid, isClimb } from './tiles.js';
+import { M, height } from './move.js';
+import { KINDS, P } from './things.js';
 import { VIEW_W, VIEW_H, DOOR_TICKS, AREA, LEVELS } from './engine.js';
 
 export const PAL = {
@@ -20,6 +21,8 @@ export const PAL = {
 	back: ['#332b3c', '#3a3145', '#2b2433'], backLit: '#7d6c93',
 	cloak: '#e8dcc0', cloakShade: '#b9a57e', eye: '#fff6c8', blade: '#cfe8ff', lantern: '#ffd27a',
 	door: '#8fd6ff', exit: '#ffe08a', text: '#ffffff', textDim: '#9fb2b6',
+	stone: '#8b979b', stoneDark: '#59656a', clay: '#b9744a', clayLit: '#e0a070', bone: '#e6e2d0', iron: '#22262b', spark: '#fff2a8',
+	rat: '#8a6f5c', ratDark: '#5c4a3e', fire: '#ff8a2a', fireHot: '#ffe27a', rope: '#c9a66b',
 };
 
 // a small steady hash of a tile's place, for its facets (drawing only)
@@ -59,6 +62,10 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			poly(ctx, [x + 7 * u, y, x + 9 * u, y, x + (9 + 2 * s) * u, y + 8 * u, x + 9 * u, y + t, x + 7 * u, y + t, x + (7 + 2 * s) * u, y + 8 * u]);
 			ctx.fillStyle = PAL.leaf; poly(ctx, [x + 8 * u, y + 5 * u, x + (8 + 5 * s) * u, y + 3 * u, x + (8 + 4 * s) * u, y + 7 * u]);
 			if (!isClimb(g.get(tx, ty + 1))) poly(ctx, [x + 6 * u, y + 12 * u, x + 10 * u, y + 12 * u, x + 8 * u, y + t]);
+		} else if (v === ROPE) {
+			ctx.fillStyle = PAL.rope; const sgn = (tx + ty) % 2 ? 1 : -1;
+			poly(ctx, [x + 7 * u, y, x + 9 * u, y, x + (9 + sgn) * u, y + 8 * u, x + 9 * u, y + t, x + 7 * u, y + t, x + (7 + sgn) * u, y + 8 * u]);
+			ctx.fillStyle = PAL.woodDark; ctx.fillRect(x + 6.5 * u, y + 7 * u, 3 * u, 2 * u);
 		} else if (v === PLATFORM) {
 			ctx.fillStyle = PAL.wood; poly(ctx, [x, y, x + t, y, x + t, y + 3 * u, x + t * 0.5, y + 4 * u, x, y + 3 * u]);
 			ctx.fillStyle = PAL.woodDark; poly(ctx, [x + 2 * u, y + 3 * u, x + 5 * u, y + 3 * u, x + 3 * u, y + 8 * u]); poly(ctx, [x + 11 * u, y + 3 * u, x + 14 * u, y + 3 * u, x + 13 * u, y + 8 * u]);
@@ -88,7 +95,9 @@ export function makeRenderer(canvas) {
 				const mk = (grid, pal) => new ChunkCache({ grid, tile: t, drawChunk: (c, gr, a, b, c1, d, tt) => drawTiles(c, gr, a, b, c1, d, tt, pal) });
 				caches = [mk(s.grids[0], { rock: PAL.rock, lit: PAL.rockLit, moss: true }), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, moss: false })];
 			}
-			const camX = s.cam.x * k, camY = s.cam.y * k, W = canvas.width, H = canvas.height;
+			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
+			const amp = blast ? (blast.k === 'boom' ? 3 : 1) * k : 0;
+			const camX = s.cam.x * k + Math.round(Math.sin(time / 13) * amp), camY = s.cam.y * k + Math.round(Math.cos(time / 9) * amp), W = canvas.width, H = canvas.height;
 			// ---- far wall: flat shards that drift slower than the level
 			ctx.fillStyle = PAL.void; ctx.fillRect(0, 0, W, H);
 			const mod = (v, m) => ((v % m) + m) % m;
@@ -111,13 +120,20 @@ export function makeRenderer(canvas) {
 			};
 			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
-			// ---- the adventurer: a hooded triangle with a blade stroke
+			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
+			for (const th of s.things) if (th.layer === s.layer && !th.held) drawThing(ctx, th, k, camX, camY, time);
 			drawPlayer(ctx, p, k, camX, camY, time);
+			for (const th of s.things) if (th.layer === s.layer && th.held) drawThing(ctx, th, k, camX, camY, time);
+			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
+			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
 			// ---- light: the lantern, the doors' glow; everything else falls to near-black
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
 			const src = [{ x: Math.floor((p.x / 256 + 5) / T), y: Math.floor((p.y / 256 + 8) / T), level: 255 }];
 			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170 }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110 });
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140 });
+			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
+			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
+			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
 			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: 15, wallFall: 60, ambient: 72 });
 			const px = simg.data;
 			for (let i = 0; i < lights.v.length; i++) { px[i * 4] = 4; px[i * 4 + 1] = 6; px[i * 4 + 2] = 9; px[i * 4 + 3] = Math.max(0, 242 - lights.v[i] * 1.25); }
@@ -131,7 +147,15 @@ export function makeRenderer(canvas) {
 			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
 			words(AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
 			if (s.layer === 1) words('behind the level', 8, 22, 9, PAL.door, 'left');
-			if (!p.run) words('walking', VIEW_W - 8, 10, 9, PAL.textDim, 'right');
+			{
+				const hx = (VIEW_W - 78) * k, hy = 6 * k;
+				ctx.fillStyle = PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
+				ctx.fillStyle = PAL.spark; ctx.fillRect(hx + 6 * k, hy - 2 * k, 2 * k, 2 * k);
+				words('x' + p.bombs, VIEW_W - 65, 12, 10, p.bombs ? PAL.text : PAL.textDim, 'left');
+				ctx.strokeStyle = PAL.rope; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.moveTo(hx + 38 * k, hy); ctx.lineTo(hx + 42 * k, hy + 4 * k); ctx.lineTo(hx + 38 * k, hy + 7 * k); ctx.lineTo(hx + 42 * k, hy + 11 * k); ctx.stroke();
+				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
+			}
+			if (!p.run) words('walking', VIEW_W - 8, 24, 9, PAL.textDim, 'right');
 			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(AREA, VIEW_W / 2, 70, 22, PAL.text); words('level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, PAL.moss); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
 			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(AREA + ' cleared', VIEW_W / 2, 90, 22, PAL.exit); words('The Gearmaw waits below. (Coming next.)', VIEW_W / 2, 116, 10, PAL.textDim); }
@@ -141,7 +165,7 @@ export function makeRenderer(canvas) {
 }
 
 function drawPlayer(ctx, p, k, camX, camY, time) {
-	const crawl = p.mode === 'crawl', h = (crawl ? M.HC : M.H) / 256, w = M.W / 256;
+	const flat = p.mode === 'stun', crawl = p.mode === 'crawl' || flat, h = height(p) / 256, w = M.W / 256;
 	let x = p.x / 256, y = p.y / 256;
 	if (p.mode === 'mantle') { const f = 1 - p.timer / M.MANTLE; x += (p.mx / 256 - x) * f; y += ((p.my - (M.H - M.HC)) / 256 - y) * f; }
 	const X = (v) => (x + v) * k - camX, Y = (v) => (y + v) * k - camY, f = p.face;
@@ -150,7 +174,10 @@ function drawPlayer(ctx, p, k, camX, camY, time) {
 	if (crawl) {
 		poly(ctx, [X(cx - 8 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 6 * f), Y(h - 7), X(cx - 2 * f), Y(h - 10)]);
 		ctx.fillStyle = PAL.cloak; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 5 * f), Y(h - 6)]);
-		ctx.fillStyle = PAL.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5);
+		if (flat) {   // knocked flat: no eye, three sparks turning over the hood
+			ctx.fillStyle = PAL.spark;
+			for (let i = 0; i < 3; i++) { const a = time / 160 + i * 2.1; ctx.fillRect(X(cx + Math.cos(a) * 6) - k / 2, Y(h - 13 + Math.sin(a) * 2), k * 1.6, k * 1.6); }
+		} else { ctx.fillStyle = PAL.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5); }
 		return;
 	}
 	const lean = p.mode === 'ground' ? Math.max(-2, Math.min(2, p.vx / 200)) : p.mode === 'air' ? Math.max(-1.5, Math.min(1.5, p.vx / 300)) : 0;
@@ -168,6 +195,66 @@ function drawPlayer(ctx, p, k, camX, camY, time) {
 	else if (p.mode === 'climb') { const b = Math.sin(time / 120) * 2; ctx.moveTo(X(cx - 4), Y(8 + b)); ctx.lineTo(X(cx - 6), Y(1 + b)); ctx.moveTo(X(cx + 4), Y(8 - b)); ctx.lineTo(X(cx + 6), Y(1 - b)); }
 	else { ctx.moveTo(X(cx - 4 * f), Y(13)); ctx.lineTo(X(cx - 9 * f), Y(19 + run)); }
 	ctx.stroke();
+	// the sword's arc, while it swings
+	if (p.swing > 0) {
+		const a = 1 - p.swing / P.SWING, r = P.REACH + 2;
+		ctx.fillStyle = 'rgba(207,232,255,' + (0.85 - a * 0.6) + ')';
+		poly(ctx, [X(cx + 4 * f), Y(2 + a * 6), X(cx + (4 + r) * f), Y(-3 + a * 12), X(cx + (2 + r) * f), Y(10 + a * 10), X(cx + 5 * f), Y(12 + a * 4)]);
+	}
 	// the lantern at the belt
 	ctx.fillStyle = PAL.lantern; poly(ctx, [X(cx + 5 * f), Y(13), X(cx + 7 * f), Y(15), X(cx + 5 * f), Y(17), X(cx + 3 * f), Y(15)]);
+}
+
+function flame(ctx, x, y, u, time) {
+	const a = Math.sin(time / 70), b = Math.sin(time / 43 + 1);
+	ctx.fillStyle = PAL.fire; poly(ctx, [x - 5 * u, y, x + (a * 2) * u, y - (11 + b * 3) * u, x + 5 * u, y]);
+	ctx.fillStyle = PAL.fireHot; poly(ctx, [x - 2.5 * u, y, x + (b * 1.5) * u, y - (6 + a * 2) * u, x + 2.5 * u, y]);
+}
+
+function drawThing(ctx, th, k, camX, camY, time) {
+	const K = KINDS[th.k], w = K.w, h = K.h, x = th.x / 256 * k - camX, y = th.y / 256 * k - camY, u = k;
+	const X = (v) => x + v * u, Y = (v) => y + v * u;
+	if (th.hang) { ctx.strokeStyle = PAL.rope; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(w / 2), Y(-3)); ctx.lineTo(X(w / 2), Y(1)); ctx.stroke(); }
+	if (th.k === 'rock') {
+		ctx.fillStyle = PAL.stoneDark; poly(ctx, [X(1), Y(h), X(0), Y(3), X(3), Y(0), X(w - 1), Y(1), X(w), Y(h - 2), X(w - 2), Y(h)]);
+		ctx.fillStyle = PAL.stone; poly(ctx, [X(1), Y(3), X(3), Y(0), X(w - 1), Y(1), X(4), Y(4)]);
+	} else if (th.k === 'pot') {
+		ctx.fillStyle = PAL.clay; poly(ctx, [X(2), Y(h), X(0), Y(4), X(2), Y(2), X(w - 2), Y(2), X(w), Y(4), X(w - 2), Y(h)]);
+		ctx.fillStyle = PAL.clayLit; poly(ctx, [X(1), Y(4), X(2), Y(2), X(5), Y(2), X(3), Y(h - 1)]);
+		ctx.fillStyle = PAL.woodDark; ctx.fillRect(X(1), Y(0), (w - 2) * u, 2 * u);
+	} else if (th.k === 'skull') {
+		ctx.fillStyle = PAL.bone; poly(ctx, [X(0), Y(2), X(2), Y(0), X(w - 2), Y(0), X(w), Y(2), X(w - 1), Y(h - 2), X(w - 3), Y(h), X(3), Y(h), X(1), Y(h - 2)]);
+		ctx.fillStyle = PAL.iron; poly(ctx, [X(1.5), Y(2.5), X(3.5), Y(2.5), X(2.5), Y(5)]); poly(ctx, [X(w - 3.5), Y(2.5), X(w - 1.5), Y(2.5), X(w - 2.5), Y(5)]);
+	} else if (th.k === 'bomb') {
+		const quick = th.fuse < 40 ? 45 : 110, hot = th.fuse > 0 && Math.sin(time / quick * Math.PI) > 0;
+		ctx.fillStyle = hot && th.fuse < 40 ? '#b3261e' : PAL.iron; poly(ctx, [X(w / 2), Y(0), X(w), Y(h / 2), X(w / 2), Y(h), X(0), Y(h / 2)]);
+		ctx.fillStyle = PAL.stoneDark; poly(ctx, [X(w / 2), Y(1), X(w - 1.5), Y(h / 2), X(w / 2), Y(3.5)]);
+		if (th.fuse > 0) { ctx.fillStyle = hot ? PAL.fireHot : PAL.fire; poly(ctx, [X(w / 2 - 1.5), Y(0), X(w / 2 + 1), Y(-3.5 - (hot ? 1.5 : 0)), X(w / 2 + 2), Y(0)]); }
+	} else if (th.k === 'rat') {
+		const f = th.face, cx = w / 2, down = th.dead || th.stun > 0;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.ratDark; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 3 * f), Y(down ? 3 : 1), X(cx - 4 * f), Y(2)]);
+		ctx.fillStyle = th.dead ? PAL.stone : PAL.rat; poly(ctx, [X(cx - 3 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 2 * f), Y(down ? 4 : 2)]);
+		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
+	}
+	if (th.fire > 0) flame(ctx, X(w / 2), Y(2), u * 0.9, time + th.id * 53);
+}
+
+function drawFx(ctx, e, k, camX, camY) {
+	const x = e.x / 256 * k - camX, y = e.y / 256 * k - camY;
+	if (e.k === 'boom') {
+		const a = 1 - e.t / 26, r = (10 + a * 34) * k, n = 12;
+		const star = (rad, jag, col) => { ctx.fillStyle = col; const pts = []; for (let i = 0; i < n * 2; i++) { const ang = i * Math.PI / n + e.x % 7, rr = i % 2 ? rad * jag : rad; pts.push(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); } poly(ctx, pts); };
+		ctx.globalAlpha = Math.max(0, 1 - a * 0.9);
+		star(r, 0.62, PAL.fire); star(r * 0.72, 0.6, PAL.fireHot); if (a < 0.4) star(r * 0.45, 0.7, '#ffffff');
+		ctx.globalAlpha = 1;
+	} else if (e.k === 'thud') {
+		const a = 1 - e.t / 26;
+		ctx.strokeStyle = 'rgba(255,226,122,' + (0.35 * (1 - a)) + ')'; ctx.lineWidth = 2 * k;
+		ctx.beginPath(); for (let i = 0; i <= 6; i++) { const ang = i * Math.PI / 3; const px = x + Math.cos(ang) * (8 + a * 30) * k, py = y + Math.sin(ang) * (8 + a * 30) * k; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke();
+	} else if (e.k === 'shards') {
+		const a = 1 - e.t / 18;
+		ctx.fillStyle = 'rgba(224,160,112,' + (1 - a) + ')';
+		for (let i = 0; i < 5; i++) { const ang = i * 1.31 + 0.4, d = (3 + a * 12) * k, sx = x + Math.cos(ang) * d, sy = y + Math.sin(ang) * d + a * a * 8 * k; poly(ctx, [sx, sy - 2 * k, sx + 2 * k, sy + k, sx - 2 * k, sy + 1.5 * k]); }
+	}
 }
