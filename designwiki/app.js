@@ -2988,6 +2988,120 @@ async function pairOfPearsView() {
       h('p', null, 'Mouse, touch, keyboard and controller all work. The full key and button list is on the ', h('a', { href: '#/controls' }, 'Controls'), ' page.')));
 }
 // in-page jumps: the wiki routes on the hash, so a plain #anchor would be read as a route
+// ---------------------------------------------------------------- Descent (#/descent)
+// The cave platformer. Every table is built from the game's own modules (descent/js: engine.js the route and the stars,
+// codex.js the journal's entries, move.js / things.js / harm.js / liquid.js / forge.js / trade.js the tuned numbers,
+// crew.js the adventurers, camp.js the digger), so a rules change shows here by itself. The secret route is NOT told
+// here: nothing in the game explains it, and neither does this page (its Codex entries stay shut).
+let descentPromise = null;
+function loadDescent() {
+  const mod = (f) => import('../descent/js/' + f + CB);
+  if (!descentPromise) descentPromise = Promise.all(['engine.js', 'codex.js', 'move.js', 'things.js', 'harm.js', 'liquid.js', 'forge.js', 'trade.js', 'crew.js', 'camp.js', 'bonds.js'].map(mod))
+    .then(([E, CX, MV, TH, HM, LQ, FO, TR, CW, CP, BO]) => ({ E, CX, MV, TH, HM, LQ, FO, TR, CW, CP, BO }));
+  return descentPromise;
+}
+/** What this page keeps shut: the secret route's steps, and what lies at its end. */
+const DESCENT_SHUT = new Set(['archive', 'wisp']);
+async function descentView() {
+  content.replaceChildren(h('h1', null, 'Descent'), h('p', { class: 'muted' }, 'Loading…'));
+  let G;
+  try { G = await loadDescent(); } catch (e) { return content.replaceChildren(h('h1', null, 'Descent'), h('p', null, 'Could not load the game\'s rules: ' + e.message)); }
+  const { E, CX, MV, TH, HM, LQ, FO, TR, CW, CP, BO } = G, M = MV.M, P = TH.P, H = HM.H, L = LQ.L, FG = FO.FG, TD = TR.TD, BD = BO.BD;
+  const table = (head, rows, cls) => h('table', cls ? { class: cls } : null,
+    h('thead', null, h('tr', null, ...head.map(c => h('th', null, c)))),
+    h('tbody', null, ...rows.map(r => h('tr', r.attrs || null, ...(r.cells || r).map(c => h('td', null, c))))));
+  const section = (id, title, sub, ...kids) => h('section', { class: 'lp-tier', id: 'ds-' + id },
+    h('div', { class: 'lp-tier-head' }, h('h2', null, title), sub ? h('p', { class: 'muted' }, sub) : null), ...kids);
+  const list = (...items) => h('ul', null, ...items.map(i => h('li', null, ...(Array.isArray(i) ? i : [i]))));
+  const b = t => h('b', null, t);
+  const n = (v) => Number(v).toLocaleString('en');
+  const sec = (ticks) => { const s = ticks / 60; return (Number.isInteger(s) ? s : s.toFixed(1)) + ' s'; };
+  const clock = (ticks) => Math.floor(ticks / 3600) + ':' + String(Math.round(ticks / 60) % 60).padStart(2, '0');
+  const pxs = (sub) => Math.round(sub / 256 * 60) + ' px/s';
+  const tiles = (sub) => (sub / 256 * 60 / 16).toFixed(1) + ' tiles/s';
+  // how high a jump rises: v + (v - g) + ... while positive, in pixels
+  const rise = (v) => { let y = 0; for (; v > 0; v -= M.GRAV_UP) y += v; return y / 256; };
+  const route = E.route(E.RULES_REV, '', 0), levels = route.reduce((a, k) => a + E.AREAS[k].levels, 0);
+  const areaRows = [
+    ['1', b(E.AREAS.roots.name), String(E.AREAS.roots.levels), 'Roots, ladders and vines. Its last level has two ways down.'],
+    ['2', h('span', null, b(E.AREAS.cisterns.name), ' or ', b(E.AREAS.forge.name)), String(E.AREAS.cisterns.levels), 'The cyan door: water, eels, graspers. The orange door: magma, flame vents, presses.'],
+    ['3', b(E.AREAS.vaults.name), String(E.AREAS.vaults.levels), 'Falling slabs and suits of armour. Always a key and its lockbox.'],
+    ['4', b(E.BOSS_NAME), '1', 'Nothing but a bomb hurts it, and only while it hangs open after charging into a wall.'],
+  ];
+  const starRows = [
+    ['Each level cleared', String(E.STARS.LEVEL)],
+    ['Each ' + n(E.STARS.GOLD_PER) + ' gold of the final score', '1'],
+    ['Beating ' + E.BOSS_NAME.replace(/^The /, 'the '), String(E.STARS.BOSS)],
+    ['A secret', String(E.STARS.ARCHIVE)],
+    ['Bringing an adventurer out of a crypt (once each)', String(CW.CW.STARS)],
+  ];
+  const move = [
+    ['Run', pxs(M.RUN) + ' (' + tiles(M.RUN) + ')'], ['Walk', pxs(M.WALK)], ['Crawl', pxs(M.CRAWL)], ['Climb', pxs(M.CLIMB)],
+    ['A full jump rises', rise(M.JUMP).toFixed(0) + ' px (' + (rise(M.JUMP) / 16).toFixed(1) + ' tiles)'],
+    ['With spring soles', rise(M.JUMP_SOLES).toFixed(0) + ' px'], ['On the cave strider', rise(M.JUMP_RIDE).toFixed(0) + ' px, and ' + pxs(M.RUN_RIDE)],
+    ['A jump still works after leaving a ledge for', M.COYOTE + ' ticks'], ['A Jump pressed early is remembered for', M.BUFFER + ' ticks'],
+    ['A ledge is caught within', (M.GRAB / 256) + ' px of its top'], ['The body', (M.W / 256) + ' × ' + (M.H / 256) + ' px standing, ' + (M.W / 256) + ' × ' + (M.HC / 256) + ' crawling (a tile is 16)'],
+    ['Swimming', pxs(M.SWIM) + '; breath ' + sec(L.AIR) + ', then a heart every ' + sec(L.DROWN_EVERY)],
+  ];
+  const world = [
+    ['Hearts', H.HEARTS + ' (a heart tonic: up to ' + TD.MAX_HP + ')'], ['Knocked flat for', sec(H.STUN)], ['Safe after a hit for', sec(H.BLINK)],
+    ['A fall that knocks you flat', P.FALL_STUN + ' tiles'], ['A bomb\'s fuse', sec(P.FUSE)], ['A bomb breaks rock within', Math.sqrt(P.BLAST).toFixed(1) + ' tiles, and lights what burns within ' + Math.sqrt(P.SCORCH).toFixed(1)],
+    ['The warning', clock(H.WARN) + ' on a level'], ['The Hollowing', clock(H.HOLLOW) + ' on a level (a heavy curse: ' + sec(BD.HEAVY_HOLLOW) + ' sooner)'],
+    ['Poison takes a heart every', sec(BD.POISON_EVERY)], ['A boon', 'every ' + BD.BOON_AT + ' favour'],
+    ['A flame vent', 'every ' + sec(FG.VENT_CYCLE) + ': it glows from ' + sec(FG.VENT_WARN) + ', fires from ' + sec(FG.VENT_ON)],
+    ['A press', 'every ' + sec(FG.PRESS_CYCLE) + ': it shakes from ' + sec(FG.PRESS_WARN) + ', falls at ' + sec(FG.PRESS_DOWN)],
+  ];
+  const gold = [['A nugget', n(TD.NUGGET)], ['A gem', n(TD.GEM)], ['A vein, bombed out', n(TD.VEIN)], ['A chest', n(TD.CHEST)], ['A lockbox', n(TD.LOCKBOX)],
+    ...Object.values(TD.ITEMS).map(it => [h('span', null, 'The guild sells ', b(it.name)), n(it.price)])];
+  const favour = Object.entries(BD.FAVOUR).map(([k, v]) => [(CX.BY_ID[k] || { name: k }).name, String(v)]);
+  const groups = CX.GROUPS.filter(([g]) => g !== 'secrets').map(([g, name]) => {
+    const rows = CX.ENTRIES.filter(e => e.group === g).map(e => DESCENT_SHUT.has(e.id)
+      ? { attrs: { 'data-entry': e.id, 'data-shut': '1' }, cells: [b('???'), h('span', { class: 'muted' }, 'Not told here.')] }
+      : { attrs: { 'data-entry': e.id }, cells: [b(e.name), e.text] });
+    return h('div', { 'data-group': g }, h('h3', null, name + ' (' + rows.length + ')'), table(['', 'How it behaves'], rows, 'ds-wiki-codex'));
+  });
+  const secrets = CX.ENTRIES.filter(e => e.group === 'secrets').length;
+  const next = (i) => ({ cost: CP.DIG.COST[i] });
+  content.replaceChildren(
+    h('h1', null, 'Descent'),
+    h('p', null, 'A run-based cave platformer: new levels every run, one life, and everything in the cave reacts to everything else. Gold is the score; knowledge is what you keep. ',
+      h('a', { href: '../descent/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#descent' }, 'Learn it →')),
+    h('p', { class: 'muted' }, 'On this page: ', ...[['run', 'a run'], ['stars', 'stars'], ['camp', 'camp'], ['numbers', 'the numbers'], ['gold', 'gold'], ['codex', 'the Codex'], ['watch', 'watching and replays']]
+      .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#ds-' + id, onclick: ppJump }, t)])),
+    section('run', 'A run', levels + ' levels, then ' + E.BOSS_NAME.replace(/^The /, 'the ') + '. Rules ' + E.RULES_REV + '.',
+      table(['', 'Area', 'Levels', 'What is there'], areaRows.map((r, i) => ({ attrs: { 'data-area': String(i + 1) }, cells: r }))),
+      list(
+        [b('One life. '), H.HEARTS + ' hearts, ' + MV.makePlayer(0, 0).bombs + ' bombs and ' + MV.makePlayer(0, 0).ropes + ' ropes to start.'],
+        [b('Every level is new, '), 'built from the run\'s seed. The same seed and the same buttons give the same run, tick for tick: that is what replays and watching are made of.'],
+        [b('Behind the level: '), 'blue doors lead to rooms behind the rock: stalls of the Tollkeepers\' Guild, and other things.'],
+        [b('After ' + clock(H.HOLLOW) + ' on a level '), 'the Hollowing comes through the rock, growing, and kills on touch.'],
+        [b('Leaving loses nothing: '), 'the run is saved at the exact moment and opens paused on the same tick.'])),
+    section('stars', 'Stars', 'Paid once, when the run ends.',
+      table(['For', 'Stars'], starRows.map((r, i) => ({ attrs: { 'data-star': String(i) }, cells: r }))),
+      list('A run through one of the digger\'s tunnels pays half, and the levels it skipped pay nothing.', 'An abandoned run pays what it had banked at its last exit.')),
+    section('camp', 'Camp', 'Between runs.',
+      h('h3', null, 'The adventurers'),
+      table(['', ''], CW.CREW.map((c, i) => ({ attrs: { 'data-crew': c.id }, cells: [b(c.name), c.text + (i ? ' Sealed in a crypt until you bring them out.' : ' You start with them.')] }))),
+      h('p', { class: 'muted' }, 'They play identically. Only the look differs.'),
+      h('h3', null, 'The digger'),
+      list(
+        'The gold of every run that ends goes into the digger\'s fund.',
+        [b('A tunnel to the second area: '), n(next(0).cost) + ' gold, and an unbroken pot carried down into it.'],
+        [b('A tunnel to ' + E.AREAS.vaults.name.replace(/^The /, 'the ') + ': '), n(next(1).cost) + ' gold, and a pot carried down into them. It is dug second.'],
+        'A tunnel run starts there with ' + H.HEARTS + ' hearts, ' + E.SHORT.BOMBS + ' bombs and ' + E.SHORT.ROPES + ' ropes, and has its own leaderboard.'),
+      h('h3', null, 'Also at camp'),
+      list('The training course: one safe level that asks for each move in turn.', 'The Codex (below).', 'The leaderboards: the best run of each player by gold, full runs and tunnel runs apart.')),
+    section('numbers', 'The numbers', 'Read from the game as it is now. A tick is 1/60 s.',
+      h('h3', null, 'Moving'), table(['', ''], move.map((r, i) => ({ attrs: { 'data-move': String(i) }, cells: r }))),
+      h('h3', null, 'The cave'), table(['', ''], world.map((r, i) => ({ attrs: { 'data-world': String(i) }, cells: r })))),
+    section('gold', 'Gold', 'A curse halves what a pick-up is worth; a heavy curse quarters it.',
+      table(['', 'Gold'], gold.map((r, i) => ({ attrs: { 'data-gold': String(i) }, cells: r }))),
+      h('h3', null, 'Favour at an altar'), table(['Laid dead on it', 'Favour'], favour)),
+    section('codex', 'The Codex', CX.ENTRIES.length + ' entries. In the game each shows ??? until you have met it. ' + secrets + ' are secrets, and this page does not tell them.', ...groups),
+    section('watch', 'Watching and replays', null,
+      list('Signed in, your friends can watch a run live: their page runs the same engine on your buttons.', 'Every finished run is kept as a replay (the last 20 on the device), with a link to the moment it ended.', 'A replay made on older rules plays on those rules.')));
+}
+
 // ---------------------------------------------------------------- Rainbow Pets (#/rainbow-pets)
 // Daniel Espinoza's color-mixing card game. Every table is built from the game's own modules (rainbowpets/js/rules.js:
 // mix(), the deck, the options; pets.js: the Pets and their powers; solo.js: the Painter's Path and its stars), so a
@@ -4529,6 +4643,7 @@ function route() {
   if (section === 'pocket-enhanced') return pocketRoute(id, parts[2]);
   if (section === 'poketactica') return poketacticaView();
   if (section === 'rainbow-pets') return rainbowPetsView();
+  if (section === 'descent') return descentView();
   if (section === 'pokermon-jokers') return id ? pokermonJokerDetail(id) : pokermonJokersView();
   if (section === 'search') return globalSearchView();
   notFound();
