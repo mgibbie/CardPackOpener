@@ -75,6 +75,7 @@ export const KINDS = Object.freeze({
 	// (the Vaults)
 	armour: { w: 12, h: 20, mass: 8, creature: 1, hp: 4, bite: 2, tough: 1 },   // a suit of armour: a statue until you come near
 	slab: { w: 14, h: 14, mass: 12, fragile: 1, dmg: 2 },                       // a block out of the roof (traps.js)
+	stone: { w: 14, h: 14, mass: 12, dmg: 2 },                                  // a rolling stone (stones.js): at rest until you enter its row
 	// (the Drowned Cisterns)
 	eel: { w: 14, h: 6, mass: 2, creature: 1, hp: 2, bite: 1 },      // it lives in water, and comes for a swimmer
 	grasp: { w: 12, h: 8, mass: 4, creature: 1, hp: 2 },             // a grasper: on a pool's floor, it holds a swimmer down

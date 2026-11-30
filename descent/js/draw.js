@@ -425,6 +425,14 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = '#3d3a30'; ctx.fillRect(X(0), Y(0), w * u, h * u);
 		ctx.fillStyle = '#e8c14a'; ctx.fillRect(X(0), Y(h - 3), w * u, 2 * u);
 		ctx.fillStyle = PAL.danger; poly(ctx, [X(w / 2 - 3), Y(h - 6), X(w / 2 + 3), Y(h - 6), X(w / 2), Y(h - 3)]);
+	} else if (th.k === 'stone') {
+		// a round stone: it shakes before it rolls, and its mark goes round as it does
+		const cx = w / 2 + (th.st === 1 ? Math.round(Math.sin(time / 22 + th.id)) : 0), cy = h / 2, r = w / 2;
+		const turn = th.st === 2 ? th.x / 1792 : 0;   // (subpixels over 256, over its radius of 7 px)
+		ctx.fillStyle = '#4a4d55'; ctx.beginPath(); ctx.arc(X(cx), Y(cy), r * u, 0, Math.PI * 2); ctx.fill();
+		ctx.fillStyle = '#6b6f79'; ctx.beginPath(); ctx.arc(X(cx - 1.5), Y(cy - 1.5), (r - 2.5) * u, 0, Math.PI * 2); ctx.fill();
+		ctx.fillStyle = th.st ? PAL.danger : '#2c2e34';
+		for (let i = 0; i < 3; i++) { const a = turn + i * 2.094; ctx.fillRect(X(cx + Math.cos(a) * 3.5 - 1), Y(cy + Math.sin(a) * 3.5 - 1), 2 * u, 2 * u); }
 	} else if (th.k === 'armour') {
 		const f = th.face, cx = w / 2, awake = th.st !== 0 && !th.dead, rising = awake && th.ax > 0, bob = awake && !rising ? Math.round(Math.sin(time / 120)) : 0;
 		const steel = th.dead ? PAL.stoneDark : awake ? '#8d949c' : '#5b5f66', dark = th.dead ? '#20242a' : awake ? '#555b63' : '#3a3d43';

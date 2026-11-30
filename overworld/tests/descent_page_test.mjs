@@ -214,6 +214,17 @@ try {
 			await b.shot('desktop_carry');
 			A(rock0.bombs === 4 && rock0.things >= 10 && lit.bombs === 3 && lit.bomb === 1 && after.bomb === 0 && after.rock < rock0.rock, 'bombs: Down + C sets a bomb at your feet (4 -> 3); it goes off and rock is gone', J([rock0, lit, after]));
 			A(/Pick up/.test(hint) && holding === 'rock' && b.errors.length === 0, 'carry: with something at your feet the page says how to pick it up; Down + X does', J([hint, holding, b.errors.slice(0, 2)]));
+			// a rolling stone (the Vaults; stones.js) is drawn at rest, shuddering and rolling (a test's hand puts one beside you)
+			{
+				const drawn = [];
+				for (const st of [0, 1, 2]) {
+					await b.D(async (st) => { const d = window.__descent, s = d.state(); d.pause(); const TH = await import('/descent/js/things.js'); s.things = s.things.filter((t) => t.k !== 'stone'); const th = TH.addThing(s, 'stone', s.p.x + 1280 + 2 * 4096, s.p.y + 5632, s.layer); th.st = st; th.ax = 30; }, st);
+					await b.frames(4); if (st === 2) await b.shot('desktop_stone');
+					drawn.push(await b.D(() => window.__descent.state().things.filter((t) => t.k === 'stone').length));
+				}
+				await b.D(() => { const d = window.__descent, s = d.state(); s.things = s.things.filter((t) => t.k !== 'stone'); d.run().keyframe(); d.resume(); });
+				A(J(drawn) === '[1,1,1]' && b.errors.length === 0, 'stones: a rolling stone is drawn in each of its states with no page error', J([drawn, b.errors.slice(0, 2)]));
+			}
 			await b.ctx.close();
 		}
 
