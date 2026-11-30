@@ -104,7 +104,7 @@ const SPEC_BEAT_MS = 4_000;         // a micatro spectator's heartbeat row is re
 const SCOUNDREL_MAX_DUNGEONS = 20, SCOUNDREL_MONSTER_SUM = 208;
 // The solo card games that broadcast a run like Micatro does (publish-<game> / <game>-state): each has its own
 // state row '<game>state:<user>' and presence status '<game>:<label>'. (Micatro itself: 'micatrostate:', 'micatro:'.)
-const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:' };
+const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:' };
 /** The SOLO_LIVE game an action names: soloGameOf('publish-pears', 'publish-', '') -> 'pears' (else null). */
 function soloGameOf(action, pre, suf) {
 	if (typeof action !== 'string' || !action.startsWith(pre) || !action.endsWith(suf)) return null;
@@ -120,6 +120,7 @@ const SOLO_REPLAY_RE = {
 	pears: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,
 	// Rainbow Pets: the match's setup and actions, packed (rainbowpets/js/save.js packReplay: base64url JSON)
 	rpets: /^[A-Za-z0-9_-]{8,12000}$/,
+	descent: /^[A-Za-z0-9_-]{8,14000}$/,   // the seed and the input tape, packed (descent/js/replay.js REPLAY_CAP)
 	// PokéChess's capture battles are not seeded, so its replay is a tape of what was shown, uploaded through the
 	// generic replay-put: the param is that tape's id (/overworld/pokechess.html?replay=<id>)
 	pokechess: /^[a-f0-9]{8,20}$/,
@@ -932,6 +933,7 @@ const RATE_LIMITS = {
 	// Pair of Pears (/pairofpears/) the same way (publish-pears / pears-state)
 	'publish-pears': [120, 10_000], 'pears-state': [40, 10_000],
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
+	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -1871,7 +1873,7 @@ async function goLiveSend(store, user, username, nk, label, now) {
 	});
 	if (!to.length) return 0;
 	await store.setJSON('golivelast:' + username, now);
-	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
+	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
 	const what = String(label || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 48) || KIND_NAME[nk.kind] || 'a game';
 	const msg = { from: username, text: ('🔴 ' + username + ' is live: ' + what).slice(0, 140), emote: null, ts: now, kind: 'golive', watch: { kind: nk.kind, ...(nk.matchId ? { matchId: String(nk.matchId).slice(0, 40) } : {}) } };
 	let sent = 0;

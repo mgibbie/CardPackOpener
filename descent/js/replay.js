@@ -1,0 +1,82 @@
+// descent/js/replay.js — a Descent run as a replay: the seed and the tape of every tick's buttons, nothing more.
+// (Plans/DESCENT_PLAN.md section 12. The engine is deterministic, so that is the whole run.)
+//
+//   pack(seed, tape) -> 'AbC…'      a short URL-safe text: /descent/?replay=<that>
+//   unpack(text)     -> { seed, tape } | null
+//
+// Packed: one byte of format, the seed (4 bytes), then each run of equal masks as two varints (mask, count), in
+// base64url. A run of some minutes is a few thousand characters. One that packs to more than REPLAY_CAP (about a
+// quarter of an hour of busy play) is too long for a link: it is kept on this device and opens here only.
+//
+// The device's list (the last 20 runs): localStorage 'magepunk_descent_replays_v1' =
+//   [{ p, when, level, won, gold, ticks, text, blob? }]     p: the ?replay= value; blob: the packed run when p is 'local-…'
+import { Tape } from '../../site/plat/tape.js';
+
+export const REPLAY_FORMAT = 1;
+export const REPLAY_CAP = 14000;
+export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
+export const LIST_KEY = 'magepunk_descent_replays_v1', LIST_MAX = 20;
+const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+function toBase64url(bytes) {
+	let out = '';
+	for (let i = 0; i < bytes.length; i += 3) {
+		const a = bytes[i], b = i + 1 < bytes.length ? bytes[i + 1] : 0, c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+		out += A64[a >> 2] + A64[((a & 3) << 4) | (b >> 4)];
+		if (i + 1 < bytes.length) out += A64[((b & 15) << 2) | (c >> 6)];
+		if (i + 2 < bytes.length) out += A64[c & 63];
+	}
+	return out;
+}
+function fromBase64url(text) {
+	const out = [];
+	let acc = 0, bits = 0;
+	for (const ch of text) {
+		const v = A64.indexOf(ch);
+		if (v < 0) return null;
+		acc = (acc << 6) | v; bits += 6;
+		if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); acc &= (1 << bits) - 1; }
+	}
+	return out;
+}
+
+export function pack(seed, tape) {
+	const bytes = [REPLAY_FORMAT, seed & 255, (seed >>> 8) & 255, (seed >>> 16) & 255, (seed >>> 24) & 255];
+	const varint = (n) => { while (n >= 128) { bytes.push((n & 127) | 128); n = Math.floor(n / 128); } bytes.push(n); };
+	for (let i = 0; i < tape.runs.length; i += 2) { varint(tape.runs[i]); varint(tape.runs[i + 1]); }
+	return toBase64url(bytes);
+}
+export function unpack(text) {
+	if (typeof text !== 'string' || !/^[A-Za-z0-9_-]{8,400000}$/.test(text)) return null;
+	const bytes = fromBase64url(text);
+	if (!bytes || bytes.length < 5 || bytes[0] !== REPLAY_FORMAT) return null;
+	const seed = (bytes[1] | (bytes[2] << 8) | (bytes[3] << 16) | (bytes[4] << 24)) >>> 0, tape = new Tape();
+	let i = 5;
+	const varint = () => { let n = 0, mul = 1; for (;;) { if (i >= bytes.length) return -1; const b = bytes[i++]; n += (b & 127) * mul; if (b < 128) return n; mul *= 128; if (mul > 2 ** 35) return -1; } };
+	while (i < bytes.length) {
+		const mask = varint(), count = varint();
+		if (mask < 0 || count < 1 || mask >= 2 ** 30 || tape.length + count > 60 * 60 * 60 * 3) return null;   // (3 hours: no run is longer)
+		const r = tape.runs, n = r.length;
+		if (n && r[n - 2] === mask) r[n - 1] += count; else r.push(mask, count);
+		tape.length += count;
+	}
+	return { seed, tape };
+}
+
+// ---------------------------------------------------------------- this device's list
+const read = () => { try { const a = JSON.parse(localStorage.getItem(LIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+export const listReplays = () => read();
+/** Keeps a finished run. -> its ?replay= value */
+export function keepReplay(seed, tape, about) {
+	const packed = pack(seed, tape), when = Date.now(), local = packed.length > REPLAY_CAP;
+	const entry = { p: local ? 'local-' + when : packed, when, ...about };
+	if (local) entry.blob = packed;
+	const list = [entry, ...read().filter((r) => r && r.p !== entry.p)].slice(0, LIST_MAX);
+	try { localStorage.setItem(LIST_KEY, JSON.stringify(list)); } catch (e) { /* full, or private: the run is still over */ }
+	return entry.p;
+}
+/** A ?replay= value -> { seed, tape } (a 'local-…' one is looked up on this device). */
+export function openReplay(p) {
+	if (/^local-\d+$/.test(String(p))) { const hit = read().find((r) => r && r.p === p); return hit ? unpack(hit.blob) : null; }
+	return unpack(p);
+}

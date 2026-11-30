@@ -7,7 +7,7 @@
 // Two shapes come in:
 //   - a `live-friends` entry: { username, kind, matchId?, label? }
 //   - a presence row (friends / presence actions): { username, status, region }
-//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
+//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | descent:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
 //     | micatropvp:lobby:<CODE> (a Micatro Multiplayer lobby with a free seat: JOIN, not watch) | micatropvp:full:<CODE>
 //     | micatropvp:match:<lobbyId>:<label> (a Multiplayer match: watched like a Micatro run)
 //     | roaming | visiting:<friend> (exploring the overworld: followed live, /overworld/?follow=<user>)
@@ -30,6 +30,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('pokechess:')) return { live: true, kind: 'pokechess', label: pokechessActivityLabel(region || st.slice('pokechess:'.length)) };
 	if (st.startsWith('poketactica:')) return { live: true, kind: 'poketactica', label: poketacticaActivityLabel(region || st.slice('poketactica:'.length)) };
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(region || st.slice('rpets:'.length)) };
+	if (st.startsWith('descent:')) return { live: true, kind: 'descent', label: descentActivityLabel(region || st.slice('descent:'.length)) };
 	// exploring the overworld: a friend can follow them (owner, 2026-11-19: "a friend can watch you walk around live")
 	if (st === 'roaming' || st.startsWith('visiting:')) return { live: true, kind: 'world', label: 'Exploring' + (region ? ' — ' + region : '') };
 	return { live: false, kind: null, label: '' };
@@ -60,6 +61,10 @@ export function pearsActivityLabel(label) {
 }
 
 // "Playing Rainbow Pets — Turn 4 · Ann 1/3 · Bob 0/3" (the label is the runner's own progress string)
+export function descentActivityLabel(label) {
+	const l = String(label || '').trim().replace(/^descent\s*(·\s*)?/i, '');
+	return 'Playing Descent' + (l ? ' — ' + l : '');
+}
 export function rpetsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^rainbow pets\s*(·\s*)?/i, '');
 	return 'Playing Rainbow Pets' + (l ? ' — ' + l : '');
@@ -109,6 +114,7 @@ export function watchHref(f) {
 	if (kind === 'pokechess') return '/overworld/pokechess.html?spectate=' + u;
 	if (kind === 'poketactica') return '/poketactica/?spectate=' + u;
 	if (kind === 'rpets') return '/rainbowpets/?spectate=' + u;
+	if (kind === 'descent') return '/descent/?spectate=' + u;
 	// (a guest of a 3D co-op run: `watch` names the party's host, whose run the 3D page shows; the 2D page sends a 3D run there itself)
 	if (kind === 'micasurvivor') return f.watch && /^[a-z0-9_.-]{1,40}$/.test(f.watch) ? '/micasurvivor/m3d/?live=' + encodeURIComponent(f.watch) : '/micasurvivor/?watch=' + u;
 	return null;
