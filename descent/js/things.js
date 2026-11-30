@@ -59,6 +59,7 @@ export const KINDS = Object.freeze({
 	// (stage 4)
 	gold: { w: 6, h: 6, mass: 1 },                         // a nugget or a gem (val): walked into, not carried
 	chest: { w: 14, h: 10, mass: 9 },
+	crypt: { w: 14, h: 18, mass: 30 },                     // someone is sealed inside (crew.js). var 1: open
 	key: { w: 9, h: 6, mass: 1, pick: 1 },
 	box: { w: 14, h: 12, mass: 9 },                        // the lockbox the key opens
 	item: { w: 10, h: 10, mass: 2, pick: 1, floats: 1 },   // a crate of goods (it, price, paid, shop)

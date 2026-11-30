@@ -226,7 +226,7 @@ export function makeRenderer(canvas) {
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
 			for (const th of s.things) if (th.layer === s.layer && th.held !== 1) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
 			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
-			drawPlayer(ctx, p, k, camX, camY, time);
+			drawPlayer(ctx, p, k, camX, camY, time, s.char);
 			ctx.globalAlpha = 1;
 			for (const th of s.things) if (th.layer === s.layer && th.held === 1) drawThing(ctx, th, k, camX, camY, time);
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
@@ -325,31 +325,39 @@ export function makeRenderer(canvas) {
 	return R;
 }
 
-function drawPlayer(ctx, p, k, camX, camY, time) {
+/** The four adventurers differ only here (crew.js). */
+export const CHAR_LOOKS = Object.freeze([
+	{ cloak: '#e8dcc0', shade: '#b9a57e', eye: '#fff6c8' },   // the Delver
+	{ cloak: '#f0b54a', shade: '#a86f1c', eye: '#ffffff' },   // the Lamplighter
+	{ cloak: '#5fc7c0', shade: '#2c7f7a', eye: '#fff6c8' },   // the Tinker
+	{ cloak: '#c8506a', shade: '#7d2a40', eye: '#ffe9c8' },   // the Wanderer
+]);
+function drawPlayer(ctx, p, k, camX, camY, time, who) {
+	const L = CHAR_LOOKS[who] || CHAR_LOOKS[0];
 	const flat = p.mode === 'stun', crawl = p.mode === 'crawl' || flat, h = height(p) / 256, w = M.W / 256;
 	let x = p.x / 256, y = p.y / 256;
 	if (p.mode === 'mantle') { const f = 1 - p.timer / M.MANTLE; x += (p.mx / 256 - x) * f; y += ((p.my - (M.H - M.HC)) / 256 - y) * f; }
 	const X = (v) => (x + v) * k - camX, Y = (v) => (y + v) * k - camY, f = p.face;
 	const cx = w / 2, run = p.mode === 'ground' && p.vx ? Math.sin(time / 55) : 0;
-	ctx.fillStyle = PAL.cloakShade;
+	ctx.fillStyle = L.shade;
 	if (crawl) {
 		poly(ctx, [X(cx - 8 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 6 * f), Y(h - 7), X(cx - 2 * f), Y(h - 10)]);
-		ctx.fillStyle = PAL.cloak; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 5 * f), Y(h - 6)]);
+		ctx.fillStyle = L.cloak; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 5 * f), Y(h - 6)]);
 		if (flat) {   // knocked flat: no eye, three sparks turning over the hood
 			ctx.fillStyle = PAL.spark;
 			for (let i = 0; i < 3; i++) { const a = time / 160 + i * 2.1; ctx.fillRect(X(cx + Math.cos(a) * 6) - k / 2, Y(h - 13 + Math.sin(a) * 2), k * 1.6, k * 1.6); }
-		} else { ctx.fillStyle = PAL.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5); }
+		} else { ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5); }
 		return;
 	}
 	const lean = p.mode === 'ground' ? Math.max(-2, Math.min(2, p.vx / 200)) : p.mode === 'air' ? Math.max(-1.5, Math.min(1.5, p.vx / 300)) : 0;
 	// the cloak: a tall triangle, its point the hood
 	poly(ctx, [X(cx + lean), Y(-1), X(cx + 7), Y(h), X(cx - 7), Y(h)]);
-	ctx.fillStyle = PAL.cloak; poly(ctx, [X(cx + lean), Y(-1), X(cx + 7 * f), Y(h), X(cx - 1 * f), Y(h)]);
+	ctx.fillStyle = L.cloak; poly(ctx, [X(cx + lean), Y(-1), X(cx + 7 * f), Y(h), X(cx - 1 * f), Y(h)]);
 	// legs: two flicks under the hem when moving
-	if (run) { ctx.fillStyle = PAL.cloakShade; poly(ctx, [X(cx - 3), Y(h), X(cx - 3 + run * 3), Y(h + 2), X(cx - 1), Y(h)]); poly(ctx, [X(cx + 3), Y(h), X(cx + 3 - run * 3), Y(h + 2), X(cx + 1), Y(h)]); }
+	if (run) { ctx.fillStyle = L.shade; poly(ctx, [X(cx - 3), Y(h), X(cx - 3 + run * 3), Y(h + 2), X(cx - 1), Y(h)]); poly(ctx, [X(cx + 3), Y(h), X(cx + 3 - run * 3), Y(h + 2), X(cx + 1), Y(h)]); }
 	// the face: a dark notch with a bright eye
 	ctx.fillStyle = '#12161a'; poly(ctx, [X(cx + lean + 1 * f), Y(5), X(cx + 5 * f), Y(10), X(cx + 1 * f), Y(11)]);
-	ctx.fillStyle = PAL.eye; ctx.fillRect(X(cx + 2.4 * f) - k / 2, Y(8), k * 1.6, k * 1.6);
+	ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 2.4 * f) - k / 2, Y(8), k * 1.6, k * 1.6);
 	// the blade: one bright stroke (up over the head while hanging or climbing)
 	ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, k); ctx.beginPath();
 	if (p.mode === 'hang' || p.mode === 'mantle') { ctx.moveTo(X(cx + 4 * p.hang), Y(4)); ctx.lineTo(X(cx + 7 * p.hang), Y(-2)); }
@@ -472,6 +480,12 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		const gem = th.val >= 800, tw = Math.sin(time / 180 + th.id) > 0.6;
 		ctx.fillStyle = gem ? PAL.gemDark : PAL.goldDark; poly(ctx, [X(w / 2), Y(-1), X(w + 1), Y(h / 2), X(w / 2), Y(h + 1), X(-1), Y(h / 2)]);
 		ctx.fillStyle = tw ? '#ffffff' : gem ? PAL.gem : PAL.gold; poly(ctx, [X(w / 2), Y(0), X(w), Y(h / 2), X(w / 2), Y(h / 2 + 1), X(1), Y(h / 2)]);
+	} else if (th.k === 'crypt') {   // a stone box on its end; open, its lid leans beside a dark inside
+		const open = th.var === 1;
+		ctx.fillStyle = PAL.stoneDark; poly(ctx, [X(0), Y(h), X(0), Y(3), X(w / 2), Y(0), X(w), Y(3), X(w), Y(h)]);
+		ctx.fillStyle = open ? '#07090c' : PAL.stone; poly(ctx, [X(2), Y(h), X(2), Y(4), X(w / 2), Y(2), X(w - 2), Y(4), X(w - 2), Y(h)]);
+		if (open) { ctx.fillStyle = PAL.stone; poly(ctx, [X(w), Y(h), X(w + 1), Y(5), X(w + 4), Y(4), X(w + 5), Y(h)]); }
+		else { ctx.fillStyle = PAL.stoneDark; ctx.fillRect(X(w / 2 - 0.6), Y(5), 1.2 * u, 8 * u); ctx.fillRect(X(w / 2 - 2.5), Y(7), 5 * u, 1.2 * u); const gl = 0.5 + 0.5 * Math.sin(time / 500); ctx.globalAlpha = 0.35 + 0.4 * gl; ctx.fillStyle = PAL.lantern; ctx.fillRect(X(w / 2 - 0.6), Y(15), 1.2 * u, 1.2 * u); ctx.globalAlpha = 1; }
 	} else if (th.k === 'chest' || th.k === 'box') {
 		const iron = th.k === 'box';
 		ctx.fillStyle = iron ? PAL.iron : PAL.woodDark; poly(ctx, [X(0), Y(h), X(0), Y(3), X(2), Y(0), X(w - 2), Y(0), X(w), Y(3), X(w), Y(h)]);
@@ -498,7 +512,16 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		if (angry) { ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, u * 1.3); ctx.beginPath(); ctx.moveTo(X(cx + 5 * f), Y(12)); ctx.lineTo(X(cx + 11 * f), Y(5)); ctx.stroke(); }
 	} else if (th.k === 'pal') {
 		const f = th.face, cx = w / 2, down = th.dead || th.stun > 0, base = th.dead ? PAL.stoneDark : PAL.furDark, lit = th.dead ? PAL.stone : th.var === 1 ? PAL.gem : PAL.fur;
-		if (th.var === 1) {   // the lamp owl: a round-shouldered shard with two great eyes
+		if (th.var > 2) {   // an adventurer out of a crypt (crew.js): a small cloak in their own colours
+			const L = CHAR_LOOKS[th.var - 2] || CHAR_LOOKS[0];
+			if (down) { ctx.fillStyle = th.dead ? PAL.stoneDark : L.shade; poly(ctx, [X(cx - 7 * f), Y(h), X(cx + 7 * f), Y(h), X(cx + 5 * f), Y(h - 5), X(cx - 2 * f), Y(h - 7)]); }
+			else {
+				ctx.fillStyle = L.shade; poly(ctx, [X(cx), Y(-7), X(cx + 6), Y(h), X(cx - 6), Y(h)]);
+				ctx.fillStyle = L.cloak; poly(ctx, [X(cx), Y(-7), X(cx + 6 * f), Y(h), X(cx - 1 * f), Y(h)]);
+				ctx.fillStyle = '#12161a'; poly(ctx, [X(cx + 1 * f), Y(-2), X(cx + 4 * f), Y(2), X(cx + 1 * f), Y(3)]);
+				ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(0), u * 1.4, u * 1.4);
+			}
+		} else if (th.var === 1) {   // the lamp owl: a round-shouldered shard with two great eyes
 			ctx.fillStyle = base; poly(ctx, [X(cx), Y(0), X(cx + 5), Y(3), X(cx + 4), Y(h), X(cx - 4), Y(h), X(cx - 5), Y(3)]);
 			if (!th.dead) { ctx.fillStyle = down ? PAL.spark : PAL.lantern; ctx.fillRect(X(cx - 3), Y(3), 2.4 * u, 2.4 * u); ctx.fillRect(X(cx + 0.8), Y(3), 2.4 * u, 2.4 * u); }
 		} else {   // the cave hound (ears up) and the burrow cat (a tail up): a low wedge on four short legs

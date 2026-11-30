@@ -13,7 +13,9 @@
 import { Tape } from '../../site/plat/tape.js';
 
 // The first byte is the rules the run was played on (engine.js RULES_REV): 1 = before the Drowned Cisterns existed.
-export const REPLAY_FORMAT = 5;
+// From rules 6 a sixth byte follows the seed: who played (bits 0-1) and who lay in the run's crypt (bits 2-3; crew.js).
+export const REPLAY_FORMAT = 6;
+const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
 export const LIST_KEY = 'magepunk_descent_replays_v1', LIST_MAX = 20;
@@ -41,8 +43,9 @@ function fromBase64url(text) {
 	return out;
 }
 
-export function pack(seed, tape, rev = REPLAY_FORMAT) {
+export function pack(seed, tape, rev = REPLAY_FORMAT, opts = null) {
 	const bytes = [rev, seed & 255, (seed >>> 8) & 255, (seed >>> 16) & 255, (seed >>> 24) & 255];
+	if (rev >= CREW_REV) bytes.push(((opts && opts.char) & 3) | (((opts && opts.crypt) & 3) << 2));
 	const varint = (n) => { while (n >= 128) { bytes.push((n & 127) | 128); n = Math.floor(n / 128); } bytes.push(n); };
 	for (let i = 0; i < tape.runs.length; i += 2) { varint(tape.runs[i]); varint(tape.runs[i + 1]); }
 	return toBase64url(bytes);
@@ -51,8 +54,10 @@ export function unpack(text) {
 	if (typeof text !== 'string' || !/^[A-Za-z0-9_-]{8,400000}$/.test(text)) return null;
 	const bytes = fromBase64url(text);
 	if (!bytes || bytes.length < 5 || bytes[0] < 1 || bytes[0] > REPLAY_FORMAT) return null;
+	const crew = bytes[0] >= CREW_REV;
+	if (crew && bytes.length < 6) return null;
 	const seed = (bytes[1] | (bytes[2] << 8) | (bytes[3] << 16) | (bytes[4] << 24)) >>> 0, tape = new Tape();
-	let i = 5;
+	let i = crew ? 6 : 5;
 	const varint = () => { let n = 0, mul = 1; for (;;) { if (i >= bytes.length) return -1; const b = bytes[i++]; n += (b & 127) * mul; if (b < 128) return n; mul *= 128; if (mul > 2 ** 35) return -1; } };
 	while (i < bytes.length) {
 		const mask = varint(), count = varint();
@@ -61,15 +66,16 @@ export function unpack(text) {
 		if (n && r[n - 2] === mask) r[n - 1] += count; else r.push(mask, count);
 		tape.length += count;
 	}
-	return { seed, tape, rev: bytes[0] };
+	if (!tape.length) return null;   // (a run of no ticks is no replay)
+	return { seed, tape, rev: bytes[0], char: crew ? bytes[5] & 3 : 0, crypt: crew ? (bytes[5] >> 2) & 3 : 0 };
 }
 
 // ---------------------------------------------------------------- this device's list
 const read = () => { try { const a = JSON.parse(localStorage.getItem(LIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 export const listReplays = () => read();
 /** Keeps a finished run. -> its ?replay= value */
-export function keepReplay(seed, tape, about, rev) {
-	const packed = pack(seed, tape, rev), when = Date.now(), local = packed.length > REPLAY_CAP;
+export function keepReplay(seed, tape, about, rev, opts) {
+	const packed = pack(seed, tape, rev, opts), when = Date.now(), local = packed.length > REPLAY_CAP;
 	const entry = { p: local ? 'local-' + when : packed, when, ...about };
 	if (local) entry.blob = packed;
 	const list = [entry, ...read().filter((r) => r && r.p !== entry.p)].slice(0, LIST_MAX);

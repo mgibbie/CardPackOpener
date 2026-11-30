@@ -26,6 +26,7 @@ import { thingToPick } from './things.js';
 import { TD } from './trade.js';
 import { loadCamp, saveCamp, countRun } from './camp.js';
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
+import { CW, CREW } from './crew.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
@@ -55,7 +56,9 @@ function save() {
 function newRun(seed) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the run before stays one step back
-	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed));
+	// who plays, and who lies in this run's crypt: the first adventurer not yet at camp (crew.js)
+	const sealed = [1, 2, 3].find((c) => !camp.chars.includes(c)) || 0;
+	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed, E.RULES_REV, { char: camp.char, crypt: sealed }));
 	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false;
 	save();
 	goLive();
@@ -150,6 +153,7 @@ function showMain() {
 	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
 	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
 	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
+	const who = $('ds-char-btn'); who.hidden = !atCamp; who.textContent = 'Playing: ' + CREW[camp.char].name;
 	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
 }
 /** Between runs: no run, and the camp's menu. */
@@ -182,10 +186,23 @@ $('ds-replays').addEventListener('click', () => {
 		a.textContent = (r.won ? 'Won' : 'Level ' + r.level) + ' · ' + (r.gold || 0).toLocaleString('en') + ' gold · ' + new Date(r.when).toLocaleDateString();
 		rows.append(a);
 	}
-	listBox.hidden = false; mainCol.hidden = true; setFocus(0);
+	listBack = 'ds-replays'; listBox.hidden = false; mainCol.hidden = true; setFocus(0);
 });
+let listBack = 'ds-replays';
 const backTo = (id) => { showMain(); setFocus(Math.max(0, menuButtons().indexOf($(id)))); };
-$('ds-list-back').addEventListener('click', () => backTo('ds-replays'));
+$('ds-list-back').addEventListener('click', () => backTo(listBack));
+// who to play: the adventurers at camp, and how many are still sealed away
+$('ds-char-btn').addEventListener('click', () => {
+	const rows = $('ds-list-rows'); rows.textContent = '';
+	CREW.forEach((c, i) => {
+		const here = camp.chars.includes(i), b = Object.assign(document.createElement('button'), { className: 'bal-btn ' + (here ? (i === camp.char ? 'bal-green' : 'bal-blue') : 'bal-back'), textContent: here ? c.name + (i === camp.char ? ' · playing' : '') : '??? · sealed in a crypt, somewhere in the Rootworks' });
+		b.dataset.char = String(i);
+		b.addEventListener('click', () => { if (!here) { sfx.play('cancel'); return; } camp.char = i; keepCamp(); backTo('ds-char-btn'); });
+		rows.append(b);
+	});
+	rows.append(Object.assign(document.createElement('p'), { className: 'ds-note', textContent: 'They all play the same. Only the look differs.' }));
+	listBack = 'ds-char-btn'; listBox.hidden = false; mainCol.hidden = true; setFocus(camp.char);
+});
 $('ds-help-back').addEventListener('click', () => backTo('ds-how'));
 
 // ---------------------------------------------------------------- the Codex
@@ -249,18 +266,20 @@ window.mpLeaveGuard = () => (run && run.state.phase === 'play' ? { state: 'confi
 
 // ---------------------------------------------------------------- the end of a run
 const endOverlay = $('ds-end');
-let ended = false;
+let ended = false, freed = 0;   // freed: who this run brought out of a crypt (0: no one new)
 const clock = (ticks) => { const sec = Math.floor(ticks / 60); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 /** A run is over (finished, or abandoned for a new one): pay its stars once, keep its replay, tell the watchers. */
 function settle(abandoned) {
 	const s = run.state;
 	if (paid) return 0;
 	paid = true;
-	const n = abandoned ? E.starsBanked(s) : E.stars(s);
+	let n = abandoned ? E.starsBanked(s) : E.stars(s);
+	freed = 0;
+	if (s.rescued && !camp.chars.includes(s.rescued)) { freed = s.rescued; camp.chars.push(freed); n += CW.STARS; }   // out of the crypt and to an exit: they wait at camp now
 	if (n > 0) Stars.earn(n);
 	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level }); keepCamp();
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
-	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev) : null;
+	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev, { char: s.char, crypt: s.crypt }) : null;
 	if (publisher) { const p = publisher; publisher = null; const shown = !/^local-/.test(String(lastReplay)) ? lastReplay : null; setTimeout(() => p.finish({ won: s.phase === 'won', replay: shown }).catch(() => {}), 600); }
 	return n;
 }
@@ -275,6 +294,7 @@ function showEnd() {
 	$('ds-end-time').textContent = clock(s.total);
 	$('ds-end-gold').textContent = s.p.gold.toLocaleString('en');
 	$('ds-end-stars').textContent = '★ ' + earned;
+	$('ds-end-freed').hidden = !freed; $('ds-end-freed').textContent = freed ? CREW[freed].name + ' waits at camp now. ★ ' + CW.STARS + ' of these are for that.' : '';
 	$('ds-end-wallet').textContent = '★ ' + Stars.stars().toLocaleString('en') + ' in your star wallet';
 	const watch = $('ds-end-watch'), moment = $('ds-end-moment');
 	watch.hidden = !lastReplay; moment.hidden = !lastReplay || s.phase !== 'dead';
@@ -353,7 +373,7 @@ function promptText() {
 	const what = at.kind === 'exit' ? (at.to === 'archive' ? 'Open the sealed door' : at.to ? 'Go down to ' + E.AREAS[at.to].name.replace(/^The /, 'the ') : 'Go deeper')
 		: at.kind === 'sealed' ? 'Sealed'
 		: at.kind === 'buy' ? (s.p.gold >= at.th.price ? 'Buy ' + TD.ITEMS[at.th.it].name + ' · ' + gold(at.th.price) : TD.ITEMS[at.th.it].name + ' cost ' + gold(at.th.price))
-		: at.kind === 'chest' ? 'Open' : at.kind === 'ride' ? 'Ride' : at.kind === 'off' ? 'Get off'
+		: at.kind === 'chest' ? 'Open' : at.kind === 'crypt' ? 'Open the crypt' : at.kind === 'ride' ? 'Ride' : at.kind === 'off' ? 'Get off'
 		: s.layer ? 'Step back out' : at.door && at.door.kind === 'stall' ? 'Step behind (a stall)' : 'Step behind';
 	return (source === 'touch' ? '🚪' : source === 'pad' ? 'R' : keyLabel('next')) + '  ' + what;
 }

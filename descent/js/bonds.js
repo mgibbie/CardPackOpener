@@ -17,6 +17,7 @@ import { M, height, grounded } from './move.js';
 import { H, hurtPlayer } from './harm.js';
 import { KINDS, thingById } from './things.js';
 import { TD, roll } from './trade.js';
+import { CW, heroOf } from './crew.js';
 
 const TS = T * SUB;
 export const BD = Object.freeze({
@@ -88,8 +89,9 @@ export function companionsHome(s) {
 	let n = 0;
 	for (const th of s.things) {
 		if (th.k !== 'pal' || th.gone || th.dead) continue;
-		const near = th.layer === 0 && Math.abs(th.x + 5 * SUB - (ex.x * TS + (TS >> 1))) <= BD.EXIT_NEAR * SUB && Math.abs(th.y - ex.y * TS) <= 2 * TS;
-		if (th.held || near) { n++; th.gone = 1; if (p.hold === th.id) p.hold = 0; }
+		const at = (e) => !!e && th.layer === 0 && Math.abs(th.x + 5 * SUB - (e.x * TS + (TS >> 1))) <= BD.EXIT_NEAR * SUB && Math.abs(th.y - e.y * TS) <= 2 * TS;
+		const near = at(ex) || (s.rev >= CW.REV && at(s.lvl.exit2));   // (either way down, where there are two)
+		if (th.held || near) { n++; th.gone = 1; if (p.hold === th.id) p.hold = 0; if (heroOf(th)) s.rescued = heroOf(th); }   // (an adventurer out of a crypt: crew.js)
 	}
 	if (n) { p.hp = Math.min(TD.MAX_HP, p.hp + n); s.saved += n; }
 	return n;

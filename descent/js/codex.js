@@ -63,10 +63,14 @@ export const ENTRIES = Object.freeze([
 	[P, 'behind', 'Behind the level', 'Blue doors lead to rooms behind the rock.'],
 	[P, 'stall', 'A guild stall', 'Carry a crate to the counter and press Door to pay.'],
 	[P, 'altar', 'An altar', 'Lay dead creatures on it. Every 3 favour is a boon: a curse lifted, poison cured, a heart, bombs or ropes.'],
+	[P, 'crypt', 'A crypt', 'Someone is sealed inside. Door opens it, and they follow you. Reach the exit with them and they wait at camp.'],
 	[P, 'archive', 'The Hidden Archive', 'One level before the Gearmaw. Nothing of the upper cave lives there, and its treasure is worth double.'],
 
 	[PE, 'keeper', 'Tollkeeper', 'Sells goods behind a door. Harm one, or leave without paying, and the whole guild is hostile for the rest of the run.'],
 	[PE, 'enforcer', 'Guild enforcer', 'After a robbery, one waits at the exit of every level.'],
+	[PE, 'lamplighter', 'The Lamplighter', 'Kept the lamps of the upper works until they all went out. Found in a crypt.'],
+	[PE, 'tinker', 'The Tinker', 'Came to see how the Gearmaw was made. Found in a crypt.'],
+	[PE, 'wanderer', 'The Wanderer', 'Does not say what they are looking for. Found in a crypt.'],
 
 	[S, 'idol', 'The cracked idol', 'It lay behind a door on the Rootworks\' third level, and it can be carried down.'],
 	[S, 'restored', 'The idol restored', 'Washed under water in the Cisterns, or tempered in a flame vent\'s fire in the Forge.'],
@@ -77,7 +81,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', key: 'key', box: 'box', slab: 'slab', arrow: 'arrow' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', arrow: 'arrow' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
@@ -95,7 +99,7 @@ export function observe(s, seen) {
 
 	for (const th of s.things) {
 		if (th.gone || th.layer !== s.layer || !inView(th.x / 256, th.y / 256)) continue;
-		if (th.k === 'pal') mark(['hound', 'owl', 'cat'][th.var]);
+		if (th.k === 'pal') mark(['hound', 'owl', 'cat', 'lamplighter', 'tinker', 'wanderer'][th.var]);
 		else if (th.k === 'item') mark(th.it);
 		else if (th.k === 'keeper') mark(s.shop && s.shop.keeper === th.id ? 'keeper' : 'enforcer');
 		else mark(THING_ID[th.k]);
