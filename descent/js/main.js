@@ -28,9 +28,10 @@ import { loadCamp, saveCamp, countRun, digWith, digNext, cleanCamp, mergeCamp } 
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 import { CW, CREW } from './crew.js';
 import { hintAt } from './course.js';
+import { RUNSAVE_FORMAT, runId, cleanRun, onOpen } from './runsave.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
-const TICK_MS = 1000 / 60, SAVE_EVERY = 60;
+const TICK_MS = 1000 / 60, SAVE_EVERY = 60, SYNC_EVERY = 1200;   // (the account gets the run every 20 s, at each level and at each pause)
 const $ = (id) => document.getElementById(id);
 const canvas = $('ds-canvas'), R = makeRenderer(canvas);
 const params = new URLSearchParams(location.search);
@@ -65,7 +66,67 @@ function syncCamp() {
 function save() {
 	if (!run || training) return;
 	if (run.state.phase !== 'play') { lsDel(KEY); return; }   // a finished run has nothing to resume
-	lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save(), full: full.encode() }));
+	lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), id: thisRun, save: run.save(), full: full ? full.encode() : null }));
+}
+
+// ---- the run on the account (runsave.js): signed in, the run is also kept as ds:<user>:run, so another device can
+// pick it up at the exact tick. One call at a time, in order (a run that ends is cleared before the next one is sent).
+let thisRun = '';            // this run's id
+let known = null;            // the id of the run the account holds, as last heard ('' none; null: not asked yet)
+let held = false;            // the account holds ANOTHER run: this one stays on this device
+let replacing = '';          // a new run started here, knowing of the account's: the id it replaces
+let runQueue = Promise.resolve(), putQueued = false, runSynced = 0, accountNote = '';
+const later = (fn) => { runQueue = runQueue.then(fn).catch(() => { /* offline: the device's save stands, and is sent next time */ }); return runQueue; };
+const keptRun = () => ({ v: RUNSAVE_FORMAT, id: thisRun, seed: run.state.seed, total: run.total, level: run.state.level, at: Date.now(), save: run.save(), full: full ? full.encode() : null });
+const sendable = () => !!(net && net.isLoggedIn() && run && !training && run.state.phase === 'play' && known !== null && !held && thisRun);
+function pushRun() {
+	if (!sendable() || putQueued) return;
+	putQueued = true;
+	later(async () => {
+		putQueued = false;
+		if (!sendable()) return;
+		const mine = keptRun(), r = await net.call('descent-run-put', { run: mine, over: replacing || undefined });
+		if (!r || r.error) return;
+		runSynced++;
+		if (r.kept === 'write' || r.kept === 'same') { known = mine.id; replacing = ''; return; }
+		const theirs = cleanRun(r.run);
+		if (!theirs) return;
+		known = theirs.id;
+		if (r.kept === 'other') { held = true; accountNote = 'Your account holds another run. This one stays on this device.'; }
+		else accountNote = 'Your account has this run further on. Reload the page to pick it up.';   // 'older': another device played on
+	});
+}
+/** The run ended (or was abandoned): it is cleared from the account, if the account's run is this one. */
+function clearRun(id) {
+	if (!net || !net.isLoggedIn() || !id) return;
+	later(async () => { const r = await net.call('descent-run-clear', { id }); if (r && r.cleared && known === id) known = ''; });
+}
+/** Takes the account's run onto this device (the device's own save goes one step back, as always). */
+function adopt(theirs) {
+	const old = lsGet(KEY);
+	if (old) lsSet(KEY_PREV, old);
+	lsSet(KEY, JSON.stringify({ v: 1, at: theirs.at, id: theirs.id, save: theirs.save, full: theirs.full }));
+	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
+	if (!load()) { if (old) lsSet(KEY, old); else lsDel(KEY); if (old && !run) load(); return false; }
+	atCamp = false; training = false; ended = false; paused = false; endOverlay.hidden = true;
+	pause('From your account: ' + E.place(run.state) + ', exactly where you left it.');
+	goLive();
+	return true;
+}
+/** When the page opens signed in: what the account holds, against what this device holds (runsave.js onOpen). */
+function openRun() {
+	if (!net || !net.isLoggedIn() || training) return Promise.resolve();
+	return later(async () => {
+		const r = await net.call('descent-run-get', {});
+		if (!r || r.error) return;
+		const theirs = cleanRun(r.run), local = run && !training && run.state.phase === 'play' ? keptRun() : null;
+		known = theirs ? theirs.id : '';
+		const what = onOpen(local, theirs);
+		if (what === 'take') { if (atCamp || paused || !run) adopt(theirs); else accountNote = 'Your account has this run further on. Reload the page to pick it up.'; }
+		else if (what === 'keep') { held = true; accountNote = 'Your account holds another run. This one stays on this device.'; if (paused && !atCamp) $('ds-pause-note').textContent = accountNote; }
+		runSynced++;
+		if (what === 'send') pushRun();
+	});
 }
 /** tunnel: { start: 2 | 3, branch } for a run through one of the digger's tunnels. */
 function newRun(seed, tunnel) {
@@ -75,8 +136,12 @@ function newRun(seed, tunnel) {
 	const sealed = [1, 2, 3].find((c) => !camp.chars.includes(c)) || 0;
 	run = new Run(E.ENGINE, E.newRun(seed == null ? freshSeed() : seed, E.RULES_REV, { char: camp.char, crypt: tunnel ? 0 : sealed, ...(tunnel || {}) }));
 	resumed = null; full = new Tape(); paid = false; lastReplay = null; atCamp = false; training = false;
+	thisRun = runId(run.state.seed, Date.now(), Math.floor(Math.random() * 0xffffffff));
+	if (known) replacing = known;   // (a new run, started on a device that was shown the account's: it takes its place)
+	held = false; accountNote = '';
 	save();
 	goLive();
+	pushRun();
 }
 function load() {
 	const raw = lsGet(KEY);
@@ -86,6 +151,7 @@ function load() {
 		if (!j || j.v !== 1) throw new Error('a save of format ' + (j && j.v));
 		const res = Run.resume(E.ENGINE, j.save);
 		run = res.run;
+		thisRun = typeof j.id === 'string' && j.id ? j.id : runId(run.state.seed, 0, 0);   // (a save from before runs had ids: one made from its seed, the same every time)
 		full = typeof j.full === 'string' ? Tape.decode(j.full) : new Tape();
 		if (full.length !== run.total) full = null;   // (a save from before replays: this run has none)
 		paid = false; lastReplay = null;
@@ -117,7 +183,7 @@ function goLive() {
 		bet: () => ({ run: String(run.state.seed), prog: E.progress(run.state), res: run.state.phase === 'won' ? 'win' : run.state.phase === 'dead' ? 'lose' : null }),
 	});
 }
-import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); syncCamp(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
+import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); syncCamp(); openRun(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
 
 // ---------------------------------------------------------------- input: one mask a tick
 const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'swing', secondary: 'bomb', context: 'rope', prev: 'run', next: 'door' };
@@ -150,8 +216,9 @@ function tick(m) {
 	if (full && run.state.phase === 'play') full.push(m);
 	run.tick(m);
 	if (run.total % 20 === 0 || run.state.phase !== 'play') learn();
-	if (run.state.t === 0 && run.state.phase === 'play') { run.keyframe(); save(); }   // a level began: a new keyframe
+	if (run.state.t === 0 && run.state.phase === 'play') { run.keyframe(); save(); pushRun(); }   // a level began: a new keyframe
 	else if (run.total % SAVE_EVERY === 0 || run.state.phase !== 'play') save();
+	if (run.total % SYNC_EVERY === 0) pushRun();
 }
 
 // ---------------------------------------------------------------- pause
@@ -162,9 +229,9 @@ const menuButtons = () => [...(!codexBox.hidden ? codexBox : !$('ds-list').hidde
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; for (const x of overlay.querySelectorAll('.ds-focus')) x.classList.remove('ds-focus'); b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
 function pause(note) {
 	if (paused || ended || !run) return;
-	paused = true; touch.clear(); latch.clear(); save();
+	paused = true; touch.clear(); latch.clear(); save(); pushRun();
 	$('ds-pause-title').textContent = note ? 'Welcome back' : 'Paused';
-	$('ds-pause-note').textContent = note || '';
+	$('ds-pause-note').textContent = note || accountNote || '';
 	showMain();
 	overlay.hidden = false; setFocus(0);
 }
@@ -344,6 +411,7 @@ function settle(abandoned) {
 	const s = run.state;
 	if (paid) return 0;
 	paid = true;
+	if (!training) clearRun(thisRun);   // (over: the account no longer holds it)
 	let n = abandoned ? E.starsBanked(s) : E.stars(s);
 	freed = 0;
 	if (s.rescued && !camp.chars.includes(s.rescued)) { freed = s.rescued; camp.chars.push(freed); n += CW.STARS; }   // out of the crypt and to an exit: they wait at camp now
@@ -484,7 +552,7 @@ else toCamp();
 fit();
 loadFont();
 window.__descent = {
-	E, syncCamp, campSynced: () => campSynced, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
+	E, syncCamp, campSynced: () => campSynced, openRun, pushRun, runSynced: () => runSynced, runAccount: () => ({ id: thisRun, known, held, replacing, note: accountNote }), idle: () => runQueue, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
