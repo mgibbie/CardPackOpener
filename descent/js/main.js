@@ -139,7 +139,7 @@ const overlay = $('ds-pause'), mainCol = $('ds-pause-main'), help = $('ds-help')
 let focus = 0;
 const codexBox = $('ds-codex');
 const menuButtons = () => [...(!codexBox.hidden ? codexBox : !$('ds-list').hidden ? $('ds-list') : help.hidden ? mainCol : help).querySelectorAll('button:not([hidden]), a.bal-btn')];
-function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
+function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; for (const x of overlay.querySelectorAll('.ds-focus')) x.classList.remove('ds-focus'); b.forEach((x, k) => x.classList.toggle('ds-focus', k === focus)); }
 function pause(note) {
 	if (paused || ended || !run) return;
 	paused = true; touch.clear(); latch.clear(); save();
@@ -154,7 +154,7 @@ function showMain() {
 	$('ds-resume').hidden = atCamp; $('ds-to-camp').hidden = atCamp;
 	const n = $('ds-new'); n.textContent = atCamp ? 'Start a run' : 'New run'; n.classList.toggle('bal-green', atCamp); n.classList.toggle('bal-red', !atCamp);
 	if (atCamp) mainCol.prepend(n); else mainCol.insertBefore(n, $('ds-to-camp'));   // at camp, starting a run comes first
-	$('ds-dig-btn').hidden = !atCamp;
+	$('ds-dig-btn').hidden = !atCamp; $('ds-board-btn').hidden = !atCamp;
 	const who = $('ds-char-btn'); who.hidden = !atCamp; who.textContent = 'Playing: ' + CREW[camp.char].name;
 	const c = counts(camp.seen).all; $('ds-codex-btn').textContent = 'Codex · ' + c[0] + ' of ' + c[1];
 }
@@ -194,6 +194,36 @@ let listBack = 'ds-replays';
 const backTo = (id) => { showMain(); setFocus(Math.max(0, menuButtons().indexOf($(id)))); };
 $('ds-list-back').addEventListener('click', () => backTo(listBack));
 // who to play: the adventurers at camp, and how many are still sealed away
+// the boards: the best run of each player, full runs and tunnel runs apart (server/mp.mjs run-score 'descent')
+let boardMode = 'descent';
+async function showBoard(mode) {
+	boardMode = mode;
+	const rows = $('ds-list-rows'); rows.textContent = '';
+	const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+	const tab = (m, label) => { const b = el('button', 'bal-btn ' + (m === mode ? 'bal-green' : 'bal-blue'), label); b.dataset.board = m; b.addEventListener('click', () => showBoard(m)); rows.append(b); };
+	tab('descent', 'Full runs'); tab('descent_tunnel', 'Tunnel runs');
+	const box = el('div', 'ds-board', ''); rows.append(box);
+	listBack = 'ds-board-btn'; listBox.hidden = false; mainCol.hidden = true; setFocus(mode === 'descent' ? 0 : 1);
+	const mine = mode === 'descent' ? camp.best.gold : camp.best.short;
+	if (!net || !net.isLoggedIn()) { box.append(el('p', 'ds-note', 'Sign in to see the board and to be on it.'), el('p', 'ds-note', 'Your best on this device: ' + mine.toLocaleString('en') + ' gold.')); return; }
+	box.append(el('p', 'ds-note', 'Loading…'));
+	let r = null;
+	try { r = await net.call('run-leaderboard', { mode }); } catch (e) { r = null; }
+	if (boardMode !== mode || listBox.hidden || listBack !== 'ds-board-btn') return;   // (looked away meanwhile)
+	box.textContent = '';
+	if (!r || !Array.isArray(r.top)) { box.append(el('p', 'ds-note', 'The board can not be reached right now.')); return; }
+	if (!r.top.length) box.append(el('p', 'ds-note', 'No one is on this board yet.'));
+	const me = net.myName();
+	r.top.slice(0, 10).forEach((e, i) => {
+		const row = el('div', 'ds-entry ds-board-row' + (e.name === me ? ' ds-board-me' : ''), '');
+		row.append(el('div', 'ds-entry-name', (i + 1) + '. ' + e.name + ' · ' + Number(e.gold || 0).toLocaleString('en') + ' gold'), el('div', 'ds-entry-text', (e.won ? 'Beat ' + E.BOSS_NAME.replace(/^The /, 'the ') : 'Reached level ' + e.level) + ' as ' + (CREW[e.who] || CREW[0]).name.replace(/^The /, 'the ')));
+		box.append(row);
+	});
+	if (r.you && r.you.rank) box.append(el('p', 'ds-note', 'You are number ' + r.you.rank + ' with ' + Number(r.you.gold || 0).toLocaleString('en') + ' gold.'));
+	else if (r.you) box.append(el('p', 'ds-note', 'Your best: ' + Number(r.you.gold || 0).toLocaleString('en') + ' gold.'));
+	else box.append(el('p', 'ds-note', 'Finish a run to be on it.'));
+}
+$('ds-board-btn').addEventListener('click', () => showBoard('descent'));
 // the digger: what the next tunnel still needs, and the tunnels that are open
 $('ds-dig-btn').addEventListener('click', () => {
 	const rows = $('ds-list-rows'); rows.textContent = '';
@@ -300,6 +330,8 @@ function settle(abandoned) {
 	dug = digWith(camp, { gold: abandoned ? s.bank.gold : s.p.gold, brought: s.brought });
 	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level, short: !!s.start }); keepCamp();
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
+	// the boards (signed in): a full run and a tunnel run rank apart. An abandoned run is not a score.
+	if (net && net.isLoggedIn() && !abandoned) net.call('run-score', { mode: s.start ? 'descent_tunnel' : 'descent', gold: s.p.gold, level: s.level, won: s.phase === 'won', who: s.char }).catch(() => {});
 	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev, { char: s.char, crypt: s.crypt, start: s.start, branch: s.branch }) : null;
 	if (publisher) { const p = publisher; publisher = null; const shown = !/^local-/.test(String(lastReplay)) ? lastReplay : null; setTimeout(() => p.finish({ won: s.phase === 'won', replay: shown }).catch(() => {}), 600); }
 	return n;
