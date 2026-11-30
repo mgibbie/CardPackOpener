@@ -63,6 +63,9 @@ export const KINDS = Object.freeze({
 	keeper: { w: 10, h: 20, mass: 5, creature: 1, hp: 6, bite: 2, tough: 1 },   // a tollkeeper of the guild
 	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1 },     // a lost companion (var: hound, owl, cat)
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
+	// (the Gearmaw, boss.js)
+	gearmaw: { w: 30, h: 28, mass: 60, creature: 1, hp: 12, bite: 2, tough: 1, boss: 1 },
+	gear: { w: 8, h: 8, mass: 2, fragile: 1, dmg: 1 },     // what it spits
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -189,12 +192,13 @@ export function explode(s, cx, cy, layer, bomb) {
 	for (const th of s.things) {
 		if (th.gone || th.layer !== layer) continue;
 		const K = KINDS[th.k];
+		if (K.boss) { const d0 = { x: th.x, y: th.y, vx: 0, vy: 0 }; if (push(d0, kw(th), kh(th), 1)) hurtCreature(s, th, 3, 0, 0); continue; }
 		if (!push(th, kw(th), kh(th), K.mass)) continue;
 		if (th.held) { th.held = 0; if (s.p.hold === th.id) s.p.hold = 0; }
 		th.hang = 0; th.by = -1; th.age = P.SAFE; th.why = 'thrown by a blast';
 		if (K.fragile || th.k === 'item') breakThing(s, th);
 		else if (th.k === 'bomb') { if (th.fuse > 4) th.why = 'set off'; th.fuse = Math.min(th.fuse, 4); }
-		if (K.creature) hurtCreature(s, th, 2, 0, 0);
+		if (K.creature) hurtCreature(s, th, K.boss ? 3 : 2, 0, 0);
 		if (K.burns) th.fire = Math.max(th.fire, P.FIRE_THING);
 	}
 	if (s.layer === layer) {

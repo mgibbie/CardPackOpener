@@ -46,7 +46,7 @@ export function world(rows, opts = {}) {
 	if (opts.stall) lv.shop = { ...opts.stall, layer: 0 };
 	return E.runOn(lv, 5);
 }
-export const of = (s, kind) => s.things.filter((t) => t.k === kind);
+export const of = (s, kind) => s.things.filter((t) => t.k === kind && !t.gone);
 export const tileX = (t) => Math.floor((t.x + TH.KINDS[t.k].w * SUB / 2) / TS), tileY = (t) => Math.floor((t.y + TH.KINDS[t.k].h * SUB - 1) / TS);
 export const pcol = (s) => Math.floor((s.p.x + M.W / 2) / TS), prow = (s) => Math.floor((s.p.y + MV.height(s.p) - 1) / TS);
 export const whole = (v) => (typeof v === 'number' ? Number.isSafeInteger(v) : v === null || typeof v !== 'object' ? true : Object.values(v).every(whole));

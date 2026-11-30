@@ -9,6 +9,7 @@
 //     is gone, and Z starts a new run
 //   - stage 4: the gold counter; at the counter the prompt names the goods and the price; a chest opens to E; the
 //     question of the bigger offering is drawn and answered by the keys; the end panel shows the gold
+//   - the Gearmaw's hall is drawn (its health in brass), and winning shows the win
 //   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
 //   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
 //     new run and keeps the old save one step back
@@ -158,6 +159,21 @@ try {
 			A(/Open/.test(r.chestPrompt) && r.chestGone && r.gold >= 750, 'chest: the prompt says Open, and Door opens it', J([r.chestPrompt, r.chestGone, r.gold]));
 			A(stillAsked.confirm && stillAsked.total === frozen && !answered.confirm && g.errors.length === 0, 'question: while the game asks, nothing moves; X answers no and play goes on', J([frozen, stillAsked, answered, g.errors.slice(0, 2)]));
 			await g.ctx.close();
+		}
+		// ---------- 3e. the Gearmaw's hall, and the win
+		{
+			const b = await open('/descent/?seed=41', { width: 1280, height: 800 });
+			await b.settled();
+			await b.D(() => { const d = window.__descent, s = d.state(); d.pause(); for (let lvl = 1; lvl <= 4; lvl++) { s.things = []; s.traps = []; s.p.x = s.lvl.exit.x * 4096 + 768; s.p.y = (s.lvl.exit.y + 1) * 4096 - 5632; s.p.vx = 0; s.p.vy = 0; s.p.mode = 'ground'; s.p.fy = (s.lvl.exit.y + 1) * 4096; d.tick(1, ''); d.tick(1, 'door'); d.tick(2, ''); } d.resume(); });
+			await b.frames(8); await b.shot('desktop_gearmaw');
+			const hall = await b.D(() => { const d = window.__descent, s = d.state(), c = document.getElementById('ds-canvas'), k = d.scale(), px = c.getContext('2d').getImageData(150 * k, 8 * k, 100 * k, 10 * k).data; let brass = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 170 && px[i + 1] > 120 && px[i + 1] < 190 && px[i + 2] < 110) brass++; return { level: s.level, boss: s.things.some((t) => t.k === 'gearmaw'), label: d.E.label(s), brass }; });
+			await b.D(() => { const d = window.__descent, s = d.state(), g = s.things.find((t) => t.k === 'gearmaw'); d.pause(); g.hp = 0; g.dead = 1; d.tick(3, ''); s.p.x = s.lvl.exit.x * 4096 + 768; s.p.y = (s.lvl.exit.y + 1) * 4096 - 5632; s.p.mode = 'ground'; s.p.vx = 0; s.p.vy = 0; s.p.fy = (s.lvl.exit.y + 1) * 4096; d.tick(1, ''); d.tick(1, 'door'); d.resume(); });
+			await b.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 }).catch(() => {});
+			await b.frames(3); await b.shot('desktop_won');
+			const won = await b.D(() => ({ phase: window.__descent.state().phase, title: document.getElementById('ds-end-title').textContent, where: document.getElementById('ds-end-level').textContent, shown: !document.getElementById('ds-end').hidden }));
+			A(hall.level === 5 && hall.boss && hall.label.startsWith('The Gearmaw') && hall.brass > 60, 'gearmaw: after level 4 its hall is drawn, its 12 health in brass at the top', J(hall));
+			A(won.phase === 'won' && won.shown && won.title === 'The Gearmaw is beaten' && won.where === 'The Gearmaw' && b.errors.length === 0, 'gearmaw: breaking it and leaving by the way out wins, and the page says so', J([won, b.errors.slice(0, 2)]));
+			await b.ctx.close();
 		}
 		// ---------- 3c. stage 3: the end of a run
 		{

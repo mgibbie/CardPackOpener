@@ -21,13 +21,14 @@ export const H = Object.freeze({
 });
 
 export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
+	gearmaw: 'the Gearmaw', gear: 'a gear',
 	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
 export function srcThing(th, creature) {
 	const name = NAMES[th.k] + (th.why ? ' ' + th.why : '');
 	return { by: name, verb: (th.k === 'arrow' ? 'shot by ' : creature ? 'hit by ' : 'struck by ') + name };
 }
-export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : th.k === 'keeper' ? 'struck down by ' : 'bitten by ') + NAMES[th.k] });
+export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : th.k === 'keeper' ? 'struck down by ' : th.k === 'gearmaw' ? 'ground up by ' : 'bitten by ') + NAMES[th.k] });
 export const srcBlast = (mine, chained) => { const b = 'the blast of ' + (mine ? 'your own bomb' : 'a bomb') + (chained ? ' (set off by another)' : ''); return { by: b, verb: 'caught in ' + b }; };
 export const SRC = Object.freeze({
 	spikes: { by: 'spikes', verb: 'fell on spikes' },
@@ -72,6 +73,12 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 /** A creature takes damage: stunned, pushed, and dead at 0 (its body stays: it can be carried). */
 export function hurtCreature(s, th, n, kx, ky) {
 	if (th.dead) return;
+	if (th.k === 'gearmaw') {   // armoured unless it hangs open (st 3): then everything bites; else only a bomb does, for 1
+		if (th.st !== 3) { if (n < 3) { s.fx.push({ k: 'clang', x: th.x + 15 * SUB, y: th.y + 6 * SUB, layer: th.layer, t: 12 }); return; } n = 1; }
+		th.hp -= n; th.tp = 12;   // (tp: ticks it flashes for, on the page)
+		if (th.hp <= 0) { th.hp = 0; th.dead = 1; }
+		return;
+	}
 	th.hp -= n; th.stun = H.STUN; th.vx += kx; th.vy += ky; th.st = 1;   // (st 1: a roosting gloomwing wakes, a threadling lets go, a companion stops staying)
 	if (th.k === 'keeper') s.guild.hostile = 1;   // harm a tollkeeper and the whole guild knows
 	if (th.hp <= 0) {

@@ -26,11 +26,16 @@ import { landedOnSpikes, stepTraps } from './traps.js';
 import { streams } from '../../site/plat/rng.js';
 import { stepTrade, atCounter, buy, chestAt, openChest } from './trade.js';
 import { stepBonds, stepMount, answer, companionsHome, mountAt, ride, dismount } from './bonds.js';
+import { arena, thinkBoss, stepBoss } from './boss.js';
+import { wills } from './creatures.js';
+
+wills.gearmaw = thinkBoss;
 
 export const FORMAT = 1;
 export const B = buttons(BUTTONS);
 export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 11)
-export const LEVELS = 4;                   // the Rootworks: 4 levels (the Gearmaw follows, stage 6)
+export const LEVELS = 4;                   // the Rootworks: 4 levels, then the Gearmaw's hall (level 5)
+export const BOSS_NAME = 'The Gearmaw';
 export const DOOR_TICKS = 18;              // a layer door takes this long; nothing else happens meanwhile
 export const AREA = 'The Rootworks';
 const TS = T * SUB;
@@ -44,6 +49,7 @@ function load(s, lv, level) {
 	s.p = makePlayer(lv.entrance.x, lv.entrance.y); s.p.mode = 'ground';
 	if (old) for (const f of ['run', 'bombs', 'ropes', 'face', 'hp', 'gold', 'curse', 'poison', 'poisonT', 'soles']) s.p[f] = old[f];
 	s.rs = streams(s.seed)('rolls:' + level).state; s.confirm = null; s.asked = 0; s.shop = null;
+	s.boss = lv.boss ? { way: { x: lv.way.x, y: lv.way.y }, dead: 0 } : null; s.quakes = [];
 	s.layer = 0; s.lock = 0;
 	s.things = []; s.fires = []; s.fx = []; s.cuts = []; s.crumbles = []; s.shade = null;
 	s.traps = (lv.traps || []).map((t) => ({ ...t }));
@@ -63,7 +69,7 @@ function load(s, lv, level) {
 	s.cam = camTarget(s, { x: 0, y: 0 }, 1);
 }
 const blank = (seed) => ({ v: FORMAT, seed: seed >>> 0, level: 0, t: 0, total: 0, prev: 0, phase: 'play', p: null, layer: 0, lock: 0, cam: { x: 0, y: 0 }, lvl: null, grids: null, things: [], fires: [], fx: [], nextId: 1, cuts: [], crumbles: [], traps: [], shade: null, hist: [], death: null,
-	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0 });
+	guild: { hostile: 0 }, shop: null, favour: 0, confirm: null, asked: 0, saved: 0, rs: 0, boss: null, quakes: [] });
 
 export function newRun(seed) {
 	const s = blank(seed);
@@ -118,8 +124,8 @@ export function step(s, mask) {
 			const at = doorAt(s);
 			if (at && at.kind === 'exit') {
 				companionsHome(s);
-				if (s.level >= LEVELS) { s.phase = 'won'; return; }
-				load(s, makeLevel(s.seed, s.level + 1), s.level + 1);
+				if (s.level > LEVELS) { s.phase = 'won'; return; }   // out of the Gearmaw's hall: the run is won
+				load(s, s.level === LEVELS ? arena() : makeLevel(s.seed, s.level + 1), s.level + 1);
 				return;
 			}
 			if (at && at.kind === 'buy') buy(s, at.th);
@@ -135,6 +141,7 @@ export function step(s, mask) {
 	stepTrade(s);
 	stepBonds(s);
 	stepTraps(s);
+	stepBoss(s);
 	stepHollowing(s);
 	s.cam = camTarget(s, s.cam, 6);
 }
@@ -181,6 +188,7 @@ export function snapshot(s) {
 		cuts: s.cuts.map((c) => ({ ...c })), crumbles: s.crumbles.map((c) => ({ ...c })), traps: s.traps.map((t) => ({ ...t })),
 		shade: s.shade ? { ...s.shade } : null, hist: s.hist.map((h) => ({ ...h })), death: s.death ? { ...s.death } : null,
 		guild: { ...s.guild }, shop: s.shop ? { ...s.shop } : null, favour: s.favour, confirm: s.confirm ? { ...s.confirm } : null, asked: s.asked, saved: s.saved, rs: s.rs,
+		boss: s.boss ? { way: { ...s.boss.way }, dead: s.boss.dead } : null, quakes: s.quakes.map((q) => ({ ...q })),
 	};
 }
 export function restore(j) {
@@ -194,13 +202,16 @@ export function restore(j) {
 		cuts: j.cuts.map((c) => ({ ...c })), crumbles: j.crumbles.map((c) => ({ ...c })), traps: j.traps.map((t) => ({ ...t })),
 		shade: j.shade ? { ...j.shade } : null, hist: j.hist.map((h) => ({ ...h })), death: j.death ? { ...j.death } : null,
 		guild: { ...j.guild }, shop: j.shop ? { ...j.shop } : null, favour: j.favour, confirm: j.confirm ? { ...j.confirm } : null, asked: j.asked, saved: j.saved, rs: j.rs,
+		boss: j.boss ? { way: { ...j.boss.way }, dead: j.boss.dead } : null, quakes: j.quakes.map((q) => ({ ...q })),
 	};
 }
 
 /** What is drawn (and what a spectator is sent): the state itself. Nothing in it is hidden from the player. */
 export const view = (s) => s;
 /** One line for a watch list. */
-export const label = (s) => (s.phase === 'won' ? AREA + ' cleared' : s.phase === 'dead' ? 'Died on ' + AREA + ' ' + s.level : AREA + ' ' + s.level + ' of ' + LEVELS + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+/** Where a level is, in words: "The Rootworks 2 of 4", or "The Gearmaw". */
+export const place = (s) => (s.level > LEVELS ? BOSS_NAME : AREA + ' ' + s.level + ' of ' + LEVELS);
+export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (s.level > LEVELS ? BOSS_NAME : AREA + ' ' + s.level) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };

@@ -13,7 +13,7 @@ import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUM
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
-import { VIEW_W, VIEW_H, DOOR_TICKS, AREA, LEVELS } from './engine.js';
+import { VIEW_W, VIEW_H, DOOR_TICKS, AREA, LEVELS, BOSS_NAME } from './engine.js';
 
 export const PAL = {
 	void: '#06080a', far: '#0a0e11', farEdge: '#0e1418',
@@ -25,6 +25,7 @@ export const PAL = {
 	stone: '#8b979b', stoneDark: '#59656a', clay: '#b9744a', clayLit: '#e0a070', bone: '#e6e2d0', iron: '#22262b', spark: '#fff2a8',
 	rat: '#8a6f5c', ratDark: '#5c4a3e', fire: '#ff8a2a', fireHot: '#ffe27a', rope: '#c9a66b',
 	danger: '#ff4b3e', spike: '#f2f6f7', spikeDark: '#93a3a8', heart: '#ff5a5a', heartEmpty: '#3a2b2e',
+	brass: '#c79a3a', brassDark: '#7a5a1e', core: '#ffb347',
 	gold: '#ffd24a', goldDark: '#b8860b', gem: '#7ff0e0', gemDark: '#2f9c94', ironLit: '#5b6670', robe: '#5a4a6e', robeLit: '#8b76a8', curse: '#b06cff', poison: '#8fe04a', fur: '#c9a070', furDark: '#7a5a3a', shell: '#3f6a78', shellLit: '#7fc0d0',
 	wing: '#6d5a8a', wingDark: '#3f3356', spider: '#3c4a3a', spiderLit: '#9fd27a', maw: '#4f7a4a', mawDark: '#2f4a30', mawMouth: '#c23b4b', shade: '#000000', shadeRim: '#7a3fc0',
 };
@@ -34,7 +35,7 @@ const TAGS = [];            // price tags, placed with the things and written wi
 // the short words that rise from where something happened
 const GOT = { bombs: '+3 bombs', ropes: '+3 ropes', tonic: '+1 heart', soles: 'Spring soles', antidote: 'Cured' };
 const BOON = { curse: 'The curse lifts', cure: 'The poison is gone', heart: '+1 heart', bombs: '+2 bombs', ropes: '+2 ropes', great: 'A great boon. A heavy curse.' };
-const FX_TEXT = { got: (e) => GOT[e.it] || '', boon: (e) => BOON[e.it] || '', alarm: () => 'THIEF!', cant: () => 'Not enough gold' };
+const FX_TEXT = { got: (e) => GOT[e.it] || '', boon: (e) => BOON[e.it] || '', alarm: () => 'THIEF!', cant: () => 'Not enough gold', clang: () => 'clang' };
 
 // a small steady hash of a tile's place, for its facets (drawing only)
 const hash = (x, y, k = 0) => { let h = Math.imul(x * 73856093 ^ y * 19349663 ^ k * 83492791, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
@@ -149,6 +150,10 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
 			HOSTILE = s.guild.hostile;
+			for (const q of s.quakes) {   // the roof is about to let go here
+				ctx.fillStyle = PAL.stone;
+				for (let i = 0; i < 6; i++) { const hx = hash(q.x, i, q.t >> 2); ctx.fillRect((q.x * T + 2 + hx % 12) * k - camX, (2 * T + 6 + (hx >> 4) % 26 + (34 - q.t)) * k - camY, k * 1.4, k * 1.4); }
+			}
 			if (s.lvl.shrine && s.layer === 0) {   // the altar: a slab on two stones, a rune that breathes
 				const ax = s.lvl.shrine.x * t - camX, ay = s.lvl.shrine.y * t - camY, u = k;
 				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(ax + 1 * u, ay + 10 * u, 4 * u, 6 * u); ctx.fillRect(ax + 11 * u, ay + 10 * u, 4 * u, 6 * u);
@@ -205,7 +210,11 @@ export function makeRenderer(canvas) {
 			if (s.lock > 0) { const a = 1 - Math.abs(s.lock - DOOR_TICKS / 2) / (DOOR_TICKS / 2); ctx.fillStyle = `rgba(3,4,6,${Math.min(1, a * 1.25)})`; ctx.fillRect(0, 0, W, H); }
 			// ---- words: the level's title card, the prompt at a door, the end
 			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
-			words(AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
+			words(s.level > LEVELS ? BOSS_NAME : AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
+			if (s.boss && !s.boss.dead) {   // its health: 12 teeth
+				const b = s.things.find((t) => t.k === 'gearmaw'), n = 12, bw = 8;
+				if (b) for (let i = 0; i < n; i++) { const bx = (VIEW_W / 2 - n * bw / 2 + i * bw) * k, by = 10 * k; ctx.fillStyle = i < b.hp ? (b.hp <= 6 ? PAL.danger : PAL.brass) : PAL.heartEmpty; poly(ctx, [bx + k, by, bx + (bw - 1) * k, by, bx + (bw - 2) * k, by + 7 * k, bx + 2 * k, by + 7 * k]); }
+			}
 			for (const tg of TAGS) words(tg.text, tg.x, tg.y, 8, tg.ok ? PAL.gold : PAL.textDim);
 			for (const e of s.fx) if (e.layer === s.layer && FX_TEXT[e.k]) { const a = Math.min(1, e.t / 20); ctx.globalAlpha = a; words(FX_TEXT[e.k](e), e.x / 256 + 5 - s.cam.x, e.y / 256 - 14 - (1 - a) * 8 - s.cam.y, e.k === 'alarm' ? 13 : 9, e.k === 'alarm' || e.k === 'cant' ? PAL.danger : PAL.gold); ctx.globalAlpha = 1; }
 			for (let i = 0; i < Math.max(HARM.HEARTS, p.hp); i++) {   // hearts: angular, like everything else
@@ -235,7 +244,7 @@ export function makeRenderer(canvas) {
 				words('x' + p.ropes, VIEW_W - 30, 12, 10, p.ropes ? PAL.text : PAL.textDim, 'left');
 			}
 			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
-			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(AREA, VIEW_W / 2, 70, 22, PAL.text); words('level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, PAL.moss); ctx.globalAlpha = 1; }
+			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(s.level > LEVELS ? BOSS_NAME : AREA, VIEW_W / 2, 70, 22, PAL.text); words(s.level > LEVELS ? 'It opens when it hits the wall.' : 'level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, s.level > LEVELS ? PAL.brass : PAL.moss); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
 			if (s.confirm) {
 				ctx.fillStyle = 'rgba(10,4,20,0.72)'; ctx.fillRect(0, 60 * k, W, 74 * k);
@@ -243,7 +252,7 @@ export function makeRenderer(canvas) {
 				words((o.yes || 'Jump') + ': yes      ' + (o.no || 'Swing') + ': no', VIEW_W / 2, 118, 11, PAL.gold);
 			}
 			if (s.phase === 'dead') { ctx.fillStyle = 'rgba(40,4,8,0.55)'; ctx.fillRect(0, 0, W, canvas.height); }
-			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(AREA + ' cleared', VIEW_W / 2, 90, 22, PAL.exit); words('The Gearmaw waits below. (Coming next.)', VIEW_W / 2, 116, 10, PAL.textDim); }
+			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(BOSS_NAME + ' is beaten', VIEW_W / 2, 90, 22, PAL.exit); }
 		},
 	};
 	return R;
@@ -322,7 +331,32 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
-	else if (th.k === 'gold') {
+	else if (th.k === 'gearmaw') {
+		const f = th.face, open = th.st === 3, warn = th.st === 1, flash = th.tp > 0, jx = warn ? Math.sin(time / 14) * 1.5 : 0;
+		const gear = (cx, cy, r, spin, col, col2) => {   // a toothed wheel
+			const n = 9, pts = [];
+			for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + spin, rr = i % 2 ? r : r * 0.74; pts.push(X(cx + jx) + Math.cos(a) * rr * u, Y(cy) + Math.sin(a) * rr * u); }
+			ctx.fillStyle = col; poly(ctx, pts);
+			ctx.fillStyle = col2; ctx.beginPath(); ctx.arc(X(cx + jx), Y(cy), r * 0.36 * u, 0, Math.PI * 2); ctx.fill();
+		};
+		const roll = th.st === 2 ? time / 40 : th.st === 0 ? time / 260 : 0;
+		gear(8, 19, 9, roll * f, flash ? '#ffffff' : PAL.brassDark, PAL.iron); gear(22, 19, 9, -roll * f + 0.3, flash ? '#ffffff' : PAL.brassDark, PAL.iron);
+		// the casing: a jaw over the wheels (hanging loose when it has crashed)
+		const drop = open ? 5 : 0;
+		ctx.fillStyle = flash ? '#ffffff' : PAL.iron; poly(ctx, [X(1 + jx), Y(14 + drop), X(4 + jx), Y(2 + drop), X(26 + jx), Y(2 + drop), X(29 + jx), Y(14 + drop), X(24 + jx), Y(18 + drop), X(6 + jx), Y(18 + drop)]);
+		ctx.fillStyle = flash ? '#ffffff' : PAL.ironLit; poly(ctx, [X(4 + jx), Y(3 + drop), X(26 + jx), Y(3 + drop), X(23 + jx), Y(8 + drop), X(7 + jx), Y(8 + drop)]);
+		// teeth along the jaw, and the eye
+		ctx.fillStyle = PAL.spike; for (let i = 0; i < 5; i++) poly(ctx, [X(6 + i * 4 + jx), Y(18 + drop), X(8 + i * 4 + jx), Y(22 + drop), X(10 + i * 4 + jx), Y(18 + drop)]);
+		ctx.fillStyle = open ? PAL.textDim : warn && Math.floor(time / 60) % 2 ? '#ffffff' : PAL.danger; ctx.fillRect(X(15 + 7 * f + jx) - 1.5 * u, Y(9 + drop), 3 * u, 3 * u);
+		if (open) {   // its core, bare: this is the moment
+			ctx.globalAlpha = 0.7 + 0.3 * Math.sin(time / 90); ctx.fillStyle = PAL.core; poly(ctx, [X(15), Y(0), X(20), Y(5), X(15), Y(10), X(10), Y(5)]); ctx.globalAlpha = 1;
+			ctx.fillStyle = '#ffffff'; poly(ctx, [X(15), Y(2.5), X(17.5), Y(5), X(15), Y(7.5), X(12.5), Y(5)]);
+		}
+	} else if (th.k === 'gear') {
+		const n = 7, pts = [], spin = time / 50;
+		for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + spin, rr = (i % 2 ? 4.5 : 3) * u; pts.push(X(4) + Math.cos(a) * rr, Y(4) + Math.sin(a) * rr); }
+		ctx.fillStyle = PAL.brass; poly(ctx, pts); ctx.fillStyle = PAL.iron; ctx.fillRect(X(3), Y(3), 2 * u, 2 * u);
+	} else if (th.k === 'gold') {
 		const gem = th.val >= 800, tw = Math.sin(time / 180 + th.id) > 0.6;
 		ctx.fillStyle = gem ? PAL.gemDark : PAL.goldDark; poly(ctx, [X(w / 2), Y(-1), X(w + 1), Y(h / 2), X(w / 2), Y(h + 1), X(-1), Y(h / 2)]);
 		ctx.fillStyle = tw ? '#ffffff' : gem ? PAL.gem : PAL.gold; poly(ctx, [X(w / 2), Y(0), X(w), Y(h / 2), X(w / 2), Y(h / 2 + 1), X(1), Y(h / 2)]);
