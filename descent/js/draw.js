@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, isSolid, isClimb } from './tiles.js';
+import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -21,6 +21,7 @@ const AREA_LOOK = {
 	roots: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#5fae5a', topDark: '#356b3a' },
 	cisterns: { rock: ['#25323d', '#2b3a47', '#1f2b35'], lit: '#6f93a6', top: '#4fc3d9', topDark: '#2a7f93' },
 	forge: { rock: ['#3a2c2a', '#433230', '#322624'], lit: '#9a7a6c', top: '#ff8a2a', topDark: '#a04a14' },
+	vaults: { rock: ['#35322a', '#3d3a30', '#2c2a23'], lit: '#a39a7c', top: '#e8c14a', topDark: '#8a6f1e' },
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -87,6 +88,10 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			} else if (v === VENT) {   // a flame vent: an iron grate in its top
 				ctx.fillStyle = PAL.iron; ctx.fillRect(x + 2 * u, y, t - 4 * u, 5 * u);
 				ctx.fillStyle = '#ff8a2a'; for (let i = 0; i < 3; i++) ctx.fillRect(x + (4 + i * 3.5) * u, y + u, 1.5 * u, 3 * u);
+			} else if (v === SLAB) {   // a slab: a dressed block, loose in the roof (a gap round it, a gold band)
+				ctx.fillStyle = '#0c1013'; ctx.fillRect(x, y, u, t); ctx.fillRect(x + t - u, y, u, t);
+				ctx.fillStyle = 'rgba(232,193,74,0.75)'; ctx.fillRect(x + u, y + t - 3 * u, t - 2 * u, 2 * u);
+				ctx.fillStyle = PAL.danger; poly(ctx, [x + 5 * u, y + t - 6 * u, x + 11 * u, y + t - 6 * u, x + 8 * u, y + t - 3 * u]);
 			} else if (v === PRESS) {   // a press: its housing, iron-banded
 				ctx.fillStyle = PAL.iron; ctx.fillRect(x, y + 2 * u, t, t - 2 * u);
 				ctx.fillStyle = PAL.ironLit; ctx.fillRect(x, y + t - 3 * u, t, 3 * u);
@@ -380,7 +385,22 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
 	}
-	else if (th.k === 'ember') {
+	else if (th.k === 'slab') {
+		ctx.fillStyle = '#3d3a30'; ctx.fillRect(X(0), Y(0), w * u, h * u);
+		ctx.fillStyle = '#e8c14a'; ctx.fillRect(X(0), Y(h - 3), w * u, 2 * u);
+		ctx.fillStyle = PAL.danger; poly(ctx, [X(w / 2 - 3), Y(h - 6), X(w / 2 + 3), Y(h - 6), X(w / 2), Y(h - 3)]);
+	} else if (th.k === 'armour') {
+		const f = th.face, cx = w / 2, awake = th.st !== 0 && !th.dead, rising = awake && th.ax > 0, bob = awake && !rising ? Math.round(Math.sin(time / 120)) : 0;
+		const steel = th.dead ? PAL.stoneDark : awake ? '#8d949c' : '#5b5f66', dark = th.dead ? '#20242a' : awake ? '#555b63' : '#3a3d43';
+		ctx.fillStyle = dark; poly(ctx, [X(cx - 5), Y(h), X(cx - 6), Y(8), X(cx - 4), Y(5), X(cx + 4), Y(5), X(cx + 6), Y(8), X(cx + 5), Y(h)]);   // body and legs
+		ctx.fillStyle = steel; poly(ctx, [X(cx - 4), Y(13), X(cx - 5), Y(7), X(cx), Y(5), X(cx + 5), Y(7), X(cx + 4), Y(13), X(cx), Y(15)]);   // breastplate
+		ctx.fillStyle = dark; ctx.fillRect(X(cx - 0.5), Y(15), u, (h - 15) * u);
+		ctx.fillStyle = steel; poly(ctx, [X(cx - 3), Y(5 + bob), X(cx - 3), Y(1 + bob), X(cx), Y(-1 + bob), X(cx + 3), Y(1 + bob), X(cx + 3), Y(5 + bob)]);   // helm
+		ctx.fillStyle = '#e8c14a'; ctx.fillRect(X(cx - 4), Y(7), 8 * u, u);
+		if (awake) { ctx.fillStyle = th.stun > 0 ? PAL.spark : rising && Math.floor(time / 80) % 2 ? PAL.fireHot : PAL.danger; ctx.fillRect(X(cx - 2 + f), Y(2 + bob), 4 * u, 1.3 * u); }   // its visor lights
+		else if (!th.dead) { ctx.fillStyle = '#15181c'; ctx.fillRect(X(cx - 2), Y(2), 4 * u, 1.3 * u); }
+		ctx.fillStyle = steel; poly(ctx, [X(cx + f * 6), Y(h - 2), X(cx + f * 7), Y(awake ? 3 : 6), X(cx + f * 8), Y(h - 2)]);   // its blade, point up
+	} else if (th.k === 'ember') {
 		const hop = th.vy !== 0, gl = Math.sin(time / 110 + th.id) > 0;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#a8320f'; poly(ctx, [X(w / 2), Y(hop ? -2 : 0), X(w), Y(h / 2), X(w - 1), Y(h), X(1), Y(h), X(0), Y(h / 2)]);
 		if (!th.dead) { ctx.fillStyle = gl ? PAL.fireHot : PAL.fire; poly(ctx, [X(w / 2), Y(2), X(w - 2), Y(h - 1), X(2), Y(h - 1)]); ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 + th.face) - u / 2, Y(4), u * 1.3, u * 1.3); }

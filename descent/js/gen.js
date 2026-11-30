@@ -14,17 +14,17 @@
 // give the same level.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, isSolid, isClimb, isLedge } from './tiles.js';
-import { RW, RH, ROOMS, CISTERN_ROOMS, FORGE_ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb, isLedge } from './tiles.js';
+import { RW, RH, ROOMS, CISTERN_ROOMS, FORGE_ROOMS, VAULT_ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
 
 /** Each area's rooms. (The Rootworks' levels are built exactly as before areas existed: old replays depend on it.) */
-export const AREA_ROOMS = { roots: ROOMS, cisterns: CISTERN_ROOMS, forge: FORGE_ROOMS };
+export const AREA_ROOMS = { roots: ROOMS, cisterns: CISTERN_ROOMS, forge: FORGE_ROOMS, vaults: VAULT_ROOMS };
 export const MAGMA_TILES = 60;   // tiles of magma a Forge level starts with, at most
 export const WATER_TILES = 75;   // tiles of water a level starts with, at most (liquid.js caps its drops at 1,200)
 
 export const COLS = 4, ROWS = 4;
 export const LEVEL_W = COLS * RW + 2, LEVEL_H = ROWS * RH + 2;   // + the border
-const CH = { '#': ROCK, '.': EMPTY, 'H': LADDER, 'v': VINE, '=': PLATFORM, 'w': EMPTY, 'm': EMPTY, 'F': VENT, 'P': PRESS };
+const CH = { '#': ROCK, '.': EMPTY, 'H': LADDER, 'v': VINE, '=': PLATFORM, 'w': EMPTY, 'm': EMPTY, 'F': VENT, 'P': PRESS, 'S': SLAB, 'A': EMPTY, 'g': EMPTY };
 
 // ---------------------------------------------------------------- reach(): where can the adventurer get to?
 // A careful model of the controller (move.js): it only allows moves the adventurer can certainly make, so a level it
@@ -101,7 +101,7 @@ export function fillRoom(rows, rng) {
 	return cells.map((r) => r.join(''));
 }
 /** Writes a room into a grid. `water` (optional) collects its tiles of water: [{ x, y, k: 0 }]. */
-export const stamp = (g, rows, x0, y0, water) => rows.forEach((r, y) => [...r].forEach((c, x) => { g.set(x0 + x, y0 + y, CH[c]); if ((c === 'w' || c === 'm') && water) water.push({ x: x0 + x, y: y0 + y, k: c === 'm' ? 1 : 0 }); }));
+export const stamp = (g, rows, x0, y0, water) => rows.forEach((r, y) => [...r].forEach((c, x) => { g.set(x0 + x, y0 + y, CH[c]); if ((c === 'w' || c === 'm') && water) water.push({ x: x0 + x, y: y0 + y, k: c === 'm' ? 1 : 0 }); else if ((c === 'A' || c === 'g') && water) water.push({ x: x0 + x, y: y0 + y, k: c === 'A' ? 2 : 3 }); }));
 
 /** The way through: a list of { c, r } from a room in the top row to a room in the bottom row. */
 function walkPath(rng) {
@@ -139,6 +139,8 @@ function build(seed, level, attempt, area) {
 		stamp(front, rows, 1 + c * RW, 1 + r * RH, liquids);
 		rooms.push({ c, r, kind, n, flip, step: i });
 	}
+	const marks = liquids.filter((q) => q.k >= 2);   // (the Vaults: where armour may stand, where treasure lies)
+	if (marks.length) liquids = liquids.filter((q) => q.k < 2);
 	// vines: now and then, from a roof with room under it
 	for (let y = 2; y < LEVEL_H - 4; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
 		if (front.get(x, y) !== EMPTY || front.get(x, y - 1) !== ROCK || !rng.chance(1, 28)) continue;
@@ -216,7 +218,7 @@ function build(seed, level, attempt, area) {
 	const carve = (x, y, v) => { if (x > 0 && y > 0 && x < LEVEL_W - 1 && y < LEVEL_H - 1) back.set(x, y, v); };
 	// a tollkeeper's stall behind the last door: 10 tiles long, 3 high, two crates of goods, the keeper at the far end
 	let shop = null;
-	const shopDoor = level === 2 || level === 4 || level === 6 || brng.chance(1, 4) ? doors[doors.length - 1] : null;
+	const shopDoor = level === 2 || level === 4 || level === 6 || level === 9 || brng.chance(1, 4) ? doors[doors.length - 1] : null;
 	const inStall = (x, y, pad) => !!shop && x >= shop.x0 - pad && x <= shop.x1 + pad && y >= shop.y0 - pad && y <= shop.y1 + 1 + pad;
 	if (shopDoor) {
 		const d = shopDoor, dir = d.x + 11 <= LEVEL_W - 2 ? 1 : -1;
@@ -328,6 +330,24 @@ function build(seed, level, attempt, area) {
 		const far2 = cells.filter((c) => Math.abs(c.x - exit.x) + Math.abs(c.y - exit.y) >= 4 && Math.abs(c.y - exit.y) <= 9 && !doors.some((d) => near(c, d, 1)));
 		let best = -1; for (let i = 0; i < far2.length; i++) if (best < 0 || Math.abs(far2[i].x - exit.x) + Math.abs(far2[i].y - exit.y) < Math.abs(far2[best].x - exit.x) + Math.abs(far2[best].y - exit.y)) best = i;
 		if (best >= 0) exit2 = { x: far2[best].x, y: far2[best].y };
+	}
+	// ---- the Vaults: armour, treasure, always a key and its lockbox; the upper areas' crowds are thinned
+	if (area === 'vaults') {
+		const vrng = S('vaults:' + level + ':' + attempt);
+		let rats = 0, wings = 0, spiders = 0;
+		for (let i = things.length - 1; i >= 0; i--) { const t = things[i]; if (t.k === 'maw' || t.k === 'strider' || (t.k === 'rat' && ++rats > 2) || (t.k === 'wing' && ++wings > 4) || (t.k === 'spider' && ++spiders > 3)) things.splice(i, 1); }
+		const stands = (m) => front.get(m.x, m.y) === EMPTY && (isSolid(front.get(m.x, m.y + 1)) || isLedge(front, m.x, m.y + 1));
+		const posts = vrng.shuffle(marks.filter((m) => m.k === 2 && stands(m) && !near(m, entrance, 6) && !near(m, exit, 2)));
+		for (let i = 0; i < Math.min(posts.length, vrng.range(2, 4)); i++) things.push({ k: 'armour', x: posts[i].x, y: posts[i].y, hang: 0 });
+		for (const m of marks) if (m.k === 3 && stands(m)) things.push({ k: 'gold', x: m.x, y: m.y, hang: 0, more: { val: vrng.chance(1, 4) ? 1500 : 500 } });
+		if (!things.some((t) => t.k === 'key')) {
+			const used = new Set(things.filter((t) => !t.layer).map((t) => t.x + ',' + t.y)), free = cells.filter((c) => !used.has(c.x + ',' + c.y));
+			if (free.length >= 2) {
+				const key = free[vrng.int(free.length)];
+				let best = 0; for (let i = 1; i < free.length; i++) if (Math.abs(free[i].x - key.x) + Math.abs(free[i].y - key.y) > Math.abs(free[best].x - key.x) + Math.abs(free[best].y - key.y)) best = i;
+				things.push({ k: 'key', x: key.x, y: key.y, hang: 0 }, { k: 'box', x: free[best].x, y: free[best].y, hang: 0 });
+			}
+		}
 	}
 	// ---- the Ember Forge: embers, fewer rats, no strider
 	if (area === 'forge') {

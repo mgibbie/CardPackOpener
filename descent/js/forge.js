@@ -9,7 +9,7 @@
 // Each one starts at its own point in its cycle (by where it stands), so a row of them does not move as one.
 // A vent or press whose block has been bombed away is gone.
 import { SUB } from '../../site/plat/fixed.js';
-import { T, VENT, PRESS, isSolid } from './tiles.js';
+import { T, VENT, PRESS, SLAB, isSolid } from './tiles.js';
 import { M, height } from './move.js';
 import { hurtPlayer, hurtCreature } from './harm.js';
 import { KINDS, ignite, breakThing } from './things.js';
@@ -28,11 +28,11 @@ export const pressPhase = (s, v) => { const t = (s.t + offset(v.x, v.y, FG.PRESS
 /** The tiles under a press, down to the floor (4 at most). */
 export function pressReach(g, v) { let n = 0; while (n < FG.PRESS_REACH && !isSolid(g.get(v.x, v.y + 1 + n))) n++; return n; }
 
-/** Finds a level's vents and presses (in reading order: the order they are stepped in). */
+/** Finds a level's vents, presses and (the Vaults) slabs, in reading order: the order they are stepped in. */
 export function findMachines(front) {
-	const vents = [], presses = [];
-	for (let y = 0; y < front.h; y++) for (let x = 0; x < front.w; x++) { const v = front.get(x, y); if (v === VENT) vents.push({ x, y }); else if (v === PRESS) presses.push({ x, y }); }
-	return { vents, presses };
+	const vents = [], presses = [], slabs = [];
+	for (let y = 0; y < front.h; y++) for (let x = 0; x < front.w; x++) { const v = front.get(x, y); if (v === VENT) vents.push({ x, y }); else if (v === PRESS) presses.push({ x, y }); else if (v === SLAB) slabs.push({ x, y }); }
+	return { vents, presses, slabs };
 }
 
 const overlap = (ax, ay, aw, ah, bx, by, bw, bh) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;

@@ -11,6 +11,8 @@
 //               breath is the price. The sword makes it let go.
 //   ember       (the Forge) a living coal. It hops at you; its touch burns (1), and it lights the wood it lands on.
 //               Water kills it.
+//   armour      (the Vaults) a suit of armour: a statue until you come within 3 tiles (or strike it). It lifts its head
+//               for half a second, then walks at you, slowly, and never off a ledge. Strikes: 2 hearts and knocked flat.
 //   maw toad    big and slow. Lunges when you are close: 2 hearts and knocked flat. It EATS a rat or a threadling it
 //               touches, and then chews for a while with its guard down.
 //
@@ -35,6 +37,7 @@ export const C = Object.freeze({
 	SPIDER_HOP: 55, SPIDER_SEES: 8 * 16,
 	MAW_NEAR: 3 * 16, MAW_REST: 100, MAW_CHEW: 90, MAW_WALK: 90,
 	KEEPER_SPEED: 330, PAL_SPEED: 300,
+	ARMOUR_WAKE: 3 * 16, ARMOUR_RISE: 30, ARMOUR_SPEED: 120, ARMOUR_SEES: 8 * 16, ARMOUR_REST: 60,
 	EEL_SPEED: 180, EEL_DART: 420, EEL_SEES: 5 * 16, GRASP_HOLD: 100, GRASP_REST: 120, GRASP_PULL: 240,
 	STOMP_BOUNCE: 720, STOMP_REACH: 7,   // pixels of a creature's top that count as landing on it
 	STOMP_AFTER_HIT: 30,    // ticks after being hurt before you can stomp again
@@ -97,6 +100,22 @@ export function think(s, th, K, g, w, h) {
 		if (!onFloor(th, g, w, h)) return false;
 		if (th.cool === 0 && to.here && Math.abs(to.dx) < C.SPIDER_SEES * SUB && Math.abs(to.dy) < 4 * 16 * SUB) { th.face = sign(to.dx) || th.face; th.vx = th.face * 520; th.vy = -820; th.cool = C.SPIDER_HOP; }
 		return false;
+	}
+	if (th.k === 'armour') {
+		if (!onFloor(th, g, w, h)) return false;
+		th.vx = 0;
+		const to = toPlayer(s, th, w, h);
+		if (th.st === 0) {   // a statue
+			if (to.here && s.phase === 'play' && Math.abs(to.dx) < C.ARMOUR_WAKE * SUB && Math.abs(to.dy) < 28 * SUB) { th.st = 1; th.ax = C.ARMOUR_RISE; th.face = sign(to.dx) || th.face; s.fx.push({ k: 'clang', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 12 }); }
+			return true;
+		}
+		if (th.ax > 0) { th.ax--; return true; }   // lifting its head
+		if (th.cool > 0 || !to.here || Math.abs(to.dx) > C.ARMOUR_SEES * SUB || Math.abs(to.dy) > 3 * 16 * SUB) return true;
+		if (to.dx) th.face = sign(to.dx);
+		if (!floorUnder(g, th.face > 0 ? th.x + w + C.ARMOUR_SPEED - 1 : th.x - C.ARMOUR_SPEED, th.y + h, 1, true)) return true;   // it does not step off a ledge
+		th.x += th.face * C.ARMOUR_SPEED;
+		if (boxSolid(g, th.x, th.y, w, h)) th.x -= th.face * C.ARMOUR_SPEED;
+		return true;
 	}
 	if (th.k === 'ember') {
 		const cx = fdiv(th.x + (w >> 1), TS), cy = fdiv(th.y + (h >> 1), TS);
@@ -203,6 +222,7 @@ export function touch(s, KINDS, input) {
 		if (th.stun > 0 || !K.bite) continue;                     // (a grasper does not bite: it holds)
 		if (th.k === 'gearmaw' && th.st === 3) continue;          // hanging open, it can not bite
 		if (th.k === 'keeper' && !s.guild.hostile) continue;      // a tollkeeper at peace does you no harm
+		if (th.k === 'armour' && (th.st === 0 || th.ax > 0)) continue;   // a statue, or one still lifting its head
 		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;
 		if (th.k === 'spider' && s.phase === 'play' && !p.poison) { p.poison = 1; p.poisonT = 12 * 60; }   // its bite is poison (bonds.js)
 		const dir = sign(p.x + (M.W >> 1) - (th.x + (w >> 1))) || 1;
@@ -210,5 +230,6 @@ export function touch(s, KINDS, input) {
 		else if (p.mode !== 'stun') { if (p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle') p.mode = 'air'; p.vx = dir * 520; p.vy = -380; }
 		if (th.k === 'wing') th.cool = C.WING_AWAY;
 		if (th.k === 'maw') th.cool = C.MAW_REST;
+		if (th.k === 'armour') th.cool = C.ARMOUR_REST;
 	}
 }

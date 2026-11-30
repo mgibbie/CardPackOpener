@@ -25,7 +25,7 @@ const toExit = (s) => { s.things = []; s.traps = []; Object.assign(s.p, MV.makeP
 	A(s.level === 2 && banked === 1 + 2 && prog === 1 && E.stars(dead) === 1 + 3 && E.starsBanked(s) === 3 && dead.bank.levels === 1, 'stars: 1 a level cleared and 1 per 2,000 gold; an abandoned run pays only what it had at its last exit', J([banked, E.stars(dead), s.bank]));
 	const w = E.newRun(3); for (let i = 0; i < E.LEVELS; i++) toExit(w);
 	const g = w.things.find((t) => t.k === 'gearmaw'); g.hp = 0; g.dead = 1; run(w, '', 3); w.p.gold = 6000; toExit(w);
-	A(w.phase === 'won' && E.stars(w) === 8 + 3 + 25 && E.progress(w) === 8, 'stars: a win pays its 8 levels (7, and the hall of the Gearmaw), its gold, and 25 for the Gearmaw', J([w.phase, E.stars(w)]));
+	A(w.phase === 'won' && E.LEVELS === 10 && E.stars(w) === 11 + 3 + 25 && E.progress(w) === 11, 'stars: a win pays its 11 levels (10, and the hall of the Gearmaw), its gold, and 25 for the Gearmaw', J([w.phase, E.stars(w)]));
 	A(J(E.snapshot(E.restore(JSON.parse(J(E.snapshot(s))))).bank) === J(s.bank), 'stars: what is banked is in the snapshot');
 }
 
@@ -38,7 +38,7 @@ const toExit = (s) => { s.things = []; s.traps = []; Object.assign(s.p, MV.makeP
 	A(same && RP.REPLAY_RE.test(p) && RP.pack(u.seed, u.tape) === p, 'replay: packed, a run is URL-safe text, and unpacks to the same seed and tape', String(p.length));
 	const mp = fs.readFileSync(path.join(ROOT, 'server/mp.mjs'), 'utf8'), lib = fs.readFileSync(path.join(ROOT, 'site/replaylib.js'), 'utf8');
 	A(mp.includes('descent: ' + String(RP.REPLAY_RE)) && lib.includes('ok: ' + String(RP.REPLAY_RE)) && RP.REPLAY_CAP === 14000, 'replay: the server and the replay library take exactly the pattern the game packs to', String(RP.REPLAY_RE));
-	let bad = 0; for (const x of ['', 'short', 'not base64 !!', p.slice(0, 20) + '!' + p.slice(21), 'B' + p.slice(1), null, 42]) if (RP.unpack(x) === null) bad++;
+	let bad = 0; for (const x of ['', 'short', 'not base64 !!', p.slice(0, 20) + '!' + p.slice(21), 'Z' + p.slice(1), null, 42]) if (RP.unpack(x) === null) bad++;
 	const one = new Tape(); one.push(17);
 	A(bad === 7 && RP.unpack(RP.pack(5, one)).tape.at(0) === 17 && RP.unpack(RP.pack(5, new Tape())) === null, 'replay: a broken, foreign or wrong-format replay is refused; a run of one tick packs, a run of none is no replay', String(bad));
 	// a quarter of an hour of busy play (the buttons change about 5 times a second) still fits a link

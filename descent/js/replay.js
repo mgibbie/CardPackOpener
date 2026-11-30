@@ -13,7 +13,7 @@
 import { Tape } from '../../site/plat/tape.js';
 
 // The first byte is the rules the run was played on (engine.js RULES_REV): 1 = before the Drowned Cisterns existed.
-export const REPLAY_FORMAT = 3;
+export const REPLAY_FORMAT = 4;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
 export const LIST_KEY = 'magepunk_descent_replays_v1', LIST_MAX = 20;

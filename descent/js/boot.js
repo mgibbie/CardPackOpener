@@ -4,5 +4,5 @@
 //   /descent/?spectate=<friend>  a friend's run, live (watch.js)
 const params = new URLSearchParams(location.search);
 const mode = params.get('replay') ? 'replay' : params.get('spectate') ? 'spectate' : 'play';
-if (mode === 'play') import('./main.js?v=8');
-else import('./watch.js?v=3').then((W) => W.start(mode, params));
+if (mode === 'play') import('./main.js?v=9');
+else import('./watch.js?v=4').then((W) => W.start(mode, params));
