@@ -13,6 +13,7 @@
 //   - the door prompt names the right key for the device in hand, and the touch door button appears at a door
 //   - EXACT RESUME: play, reload, and the game opens paused on the very same state (hash for hash); ?seed= starts a
 //     new run and keeps the old save one step back
+//   - hit-stop: a blow holds the picture; How to play has its switch
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/descent_page_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -309,6 +310,35 @@ try {
 		const bombs = await t.D(() => window.__descent.state().p.bombs);
 		A(bombs === 3, `touch ${name}: the bomb button throws a bomb`, String(bombs));
 		A(s1.x > s0.x && (air.mode === 'air' || air.y < s1.y) && paused.paused && !back.paused && t.errors.length === 0, `touch ${name}: the thumb pad runs, Jump jumps, the pause button pauses, Resume resumes`, J([s0.x, s1.x, air.mode, paused.paused, back.paused, t.errors.slice(0, 2)]));
+		await t.ctx.close();
+	}
+	// ---------- 7. hit-stop: a blow holds the picture for 3 frames; the How to play panel turns it off; it is remembered
+	{
+		const t = await open('/descent/?seed=7', { width: 1280, height: 800 });
+		await t.settled();
+		const bite = () => t.D(async () => {
+			const d = window.__descent, s = d.state(), TH = await import('/descent/js/things.js'), MV = await import('/descent/js/move.js');
+			s.p.inv = 0; s.p.hp = 4;
+			const before = d.hitStop().stops, hp = s.p.hp;
+			TH.addThing(s, 'rat', s.p.x + (MV.M.W >> 1), s.p.y + MV.height(s.p), s.layer);
+			const seen = [];   // each frame: [ticks so far, frames the picture still holds]
+			await new Promise((r) => { let k = 0; const f = () => { seen.push([s.total, d.hitStop().hold]); if (++k >= 40) r(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
+			s.things = s.things.filter((x) => !TH.KINDS[x.k].creature);
+			return { hurt: s.p.hp < hp, stops: d.hitStop().stops - before, seen };
+		});
+		const on = await bite(), holds = on.seen.filter((f) => f[1] > 0);
+		A(on.hurt && on.stops >= 1 && holds.length >= 1 && holds.every((f) => f[0] === holds[0][0] || on.stops > 1) && on.seen[on.seen.length - 1][0] > on.seen[0][0] + 20, 'hit-stop: bitten, the picture holds (no tick passes) and then the game goes on', J([on.hurt, on.stops, holds.slice(0, 4)]));
+		await t.page.keyboard.press('Enter'); await t.frames(3);
+		await t.page.keyboard.press('ArrowDown'); await t.frames(2); await t.page.keyboard.press('KeyZ'); await t.frames(2);   // How to play
+		await t.page.keyboard.press('ArrowDown'); await t.frames(2);
+		const at = await t.D(() => document.querySelector('.ds-focus').id);
+		await t.page.keyboard.press('KeyZ'); await t.frames(2);
+		const off = await t.D(() => ({ label: document.getElementById('ds-stop-btn').textContent, kept: localStorage.getItem('magepunk_descent_hitstop_v1'), on: window.__descent.hitStop().on }));
+		A(at === 'ds-stop-btn' && off.label === 'Hit-stop: Off' && off.kept === '0' && off.on === false, 'hit-stop: the keys reach its switch in How to play and turn it off; it is remembered', J([at, off]));
+		await t.page.keyboard.press('KeyX'); await t.frames(2); await t.page.keyboard.press('Enter'); await t.frames(3);
+		const quiet = await bite();
+		A(!(await t.st()).paused && quiet.hurt && quiet.stops === 0 && quiet.seen.every((f) => f[1] === 0), 'hit-stop: off, a bite holds nothing', J([quiet.hurt, quiet.stops]));
+		A(t.errors.length === 0, 'hit-stop: no errors', J(t.errors.slice(0, 2)));
 		await t.ctx.close();
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }

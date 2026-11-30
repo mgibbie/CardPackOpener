@@ -19,7 +19,7 @@ import { T, EMPTY, ROCK, isSolid } from './tiles.js';
 import { M, height } from './move.js';
 import { hurtPlayer } from './harm.js';
 
-const TS = T * SUB;
+const TS = T * SUB, SHIFT = Math.log2(TS);   // (a tile is a power of two of subpixels: 4,096)
 export const L = Object.freeze({
 	D: 4 * SUB,              // drops keep 4 px apart: a full tile holds 16
 	NEAR: 6 * SUB, SLIDE: 70,   // neighbours within 6 px are weighed, left against right; the slide per neighbour of difference
@@ -79,13 +79,21 @@ export function blastDrops(s, cx, cy, layer, radiusPx) {
 }
 
 // scratch space, reused every tick (never part of the state)
+let WALL = new Uint8Array(0), wallOf = null, wallAt = -1;   // which tiles are solid: remade only when the grid has changed
 let PX = new Int32Array(L.CAP), PY = new Int32Array(L.CAP), NEXT = new Int32Array(L.CAP), DEAD = new Uint8Array(L.CAP), BAL = new Int16Array(L.CAP), HEAD = new Int32Array(0), USED = [];
 
 export function stepLiquids(s) {
 	const d = s.drops, n = d.x.length;
 	if (n) {
 		const g = s.grids[0], W = s.lvl.w, H = s.lvl.h, GW = W * 4, GH = H * 4, x = d.x, y = d.y, vx = d.vx, vy = d.vy, k = d.k;
-		const solid = (sx, sy) => isSolid(g.get(fdiv(sx, TS), fdiv(sy, TS)));
+		// (asked ~10 times a drop a tick: a flat table of the grid, not the grid itself. The answers are the same.)
+		if (wallOf !== g || wallAt !== g.changes) {
+			if (WALL.length !== g.w * g.h) WALL = new Uint8Array(g.w * g.h);
+			for (let ty = 0; ty < g.h; ty++) for (let tx = 0; tx < g.w; tx++) WALL[ty * g.w + tx] = isSolid(g.get(tx, ty)) ? 1 : 0;
+			wallOf = g; wallAt = g.changes;
+		}
+		const TW = g.w, TH = g.h, OUT = isSolid(g.outside);
+		const solid = (sx, sy) => { const tx = sx >> SHIFT, ty = sy >> SHIFT; return tx < 0 || ty < 0 || tx >= TW || ty >= TH ? OUT : WALL[ty * TW + tx] === 1; };
 		if (PX.length < n) { PX = new Int32Array(n * 2); PY = new Int32Array(n * 2); NEXT = new Int32Array(n * 2); DEAD = new Uint8Array(n * 2); BAL = new Int16Array(n * 2); }
 		if (HEAD.length !== GW * GH) { HEAD = new Int32Array(GW * GH).fill(-1); USED = []; }
 		// ---- 1. fall and move
@@ -124,7 +132,7 @@ export function stepLiquids(s) {
 							DEAD[i] = 1; DEAD[j] = 1;
 							const tx = fdiv((x[i] + x[j]) >> 1, TS), ty = fdiv((y[i] + y[j]) >> 1, TS), p = s.p;
 							const onYou = s.layer === 0 && tx * TS < p.x + M.W && (tx + 1) * TS > p.x && ty * TS < p.y + height(p) && (ty + 1) * TS > p.y;
-							if (g.get(tx, ty) === EMPTY && !onYou) { g.set(tx, ty, ROCK); s.fx.push({ k: 'hiss', x: tx * TS + (TS >> 1), y: ty * TS + (TS >> 1), layer: 0, t: 20 }); }
+							if (g.get(tx, ty) === EMPTY && !onYou) { g.set(tx, ty, ROCK); WALL[ty * TW + tx] = 1; wallAt = g.changes; s.fx.push({ k: 'hiss', x: tx * TS + (TS >> 1), y: ty * TS + (TS >> 1), layer: 0, t: 20 }); }
 							break;
 						}
 						let dist = isqrt(d2);

@@ -5,7 +5,8 @@ and interacts with everything else, and one death ends the run. You get better b
 power from run to run. It is a game **in the genre** of procedural cave platformers. Its creatures, characters, items,
 areas, names, secrets and art are our own (section 15).
 
-Status: plan only (2026-11-29). Nothing is built.
+Status (2026-11-30): stages 0 to 9 are built and live at /descent/. Not built: stage 10 (co-op), and the replay that
+finds the Hidden Archive (stage 6 keeps two winning replays instead).
 Round 1 was the "Deepdelve" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from
 Flatlands** (`Plans/FLATLANDS_PLAN.md`, whose section 0 compares the two) and **closer to the pillars of its genre**.
 
@@ -323,3 +324,36 @@ characters, creatures, items, areas, names, art, secrets, exact room layouts, ex
    - The branch, area 3, liquids, camp and the secret route follow as later PRs, in the stage order.
 5. **Which first:** **Descent is built first**, and it builds the shared `site/plat/` core.
 6. **Stars:** **keep as planned** in section 12, and tune later from what testers actually earn.
+
+## 17. Stage 9: the numbers as tuned (2026-11-30)
+
+**Feel** (pinned by `descent_feel_test.mjs` and `descent_move_test.mjs`):
+
+| What | Number |
+|---|---|
+| Coyote time | 5 ticks |
+| Jump buffer | 5 ticks |
+| Ledge grab | within 4 px |
+| A full jump | 36 px up (a 2-tile step; 3 tiles with a ledge grab) |
+| A crumbling ledge's shake | 24 ticks (0.4 s) |
+| Hit-stop | 3 frames, when you are hurt or a creature within 240 px of you is |
+| Screen shake | 3 px for a blast, 1 px for a thud; off with reduced motion |
+
+Hit-stop is on the page only (`descent/js/feel.js`): the picture holds, and no tick is skipped or added, so a run, its
+replay and its hash are the same with it on or off. Its switch is in How to play, and it is remembered on the device.
+
+**The phone profile** (`node tools/descent_perf.mjs`): the viewer plays the kept full winning run in an 844 x 390
+window at 3x, with the processor slowed. Time in the page's own code per frame, of a 16.7 ms frame:
+
+| Level | Slowed 4x: mean | Slowed 4x: 95th percentile |
+|---|---|---|
+| The Rootworks | 3 ms | 5–6 ms |
+| The Drowned Cisterns 3 (1,200 drops, the heaviest) | 6 ms | 8 ms |
+| The Vaults | 4 ms | 6–7 ms |
+| The Gearmaw | 2–3 ms | 4 ms |
+
+- Slowed 6x (an old phone), the worst level's 95th percentile is 12 ms. Frames arrive 16.7 ms apart throughout.
+- The liquid step was the largest cost. It now asks a flat table which tiles are solid (remade when the grid
+  changes); the answers are the same, and a tick with 1,024 drops went from 0.25 ms to 0.14 ms.
+- **Not measured:** a real phone, and the time the browser spends painting (the probe times the page's code only).
+  The Ember Forge is not in the kept run, so it was not profiled.

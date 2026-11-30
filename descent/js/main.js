@@ -28,6 +28,7 @@ import { loadCamp, saveCamp, countRun, digWith, digNext, cleanCamp, mergeCamp } 
 import { observe, counts, ENTRIES, GROUPS, BY_ID } from './codex.js';
 import { CW, CREW } from './crew.js';
 import { hintAt } from './course.js';
+import { FEEL, Blows } from './feel.js';
 import { RUNSAVE_FORMAT, runId, cleanRun, onOpen } from './runsave.js';
 
 const KEY = 'magepunk_descent_run_v1', KEY_PREV = 'magepunk_descent_run_prev_v1';
@@ -212,9 +213,13 @@ function mask() {
 	return E.B.pack(held);
 }
 
+const STOP_KEY = 'magepunk_descent_hitstop_v1', blows = new Blows();
+let hitStop = lsGet(STOP_KEY) !== '0', hold = 0, stops = 0;   // hold: frames the picture still waits (feel.js)
 function tick(m) {
 	if (full && run.state.phase === 'play') full.push(m);
+	blows.mark(run.state);
 	run.tick(m);
+	if (hitStop && blows.landed(run.state)) { hold = FEEL.HIT_STOP; stops++; }
 	if (run.total % 20 === 0 || run.state.phase !== 'play') learn();
 	if (run.state.t === 0 && run.state.phase === 'play') { run.keyframe(); save(); pushRun(); }   // a level began: a new keyframe
 	else if (run.total % SAVE_EVERY === 0 || run.state.phase !== 'play') save();
@@ -341,6 +346,9 @@ $('ds-char-btn').addEventListener('click', () => {
 	rows.append(Object.assign(document.createElement('p'), { className: 'ds-note', textContent: 'They all play the same. Only the look differs.' }));
 	listBack = 'ds-char-btn'; listBox.hidden = false; mainCol.hidden = true; setFocus(camp.char);
 });
+const stopBtn = $('ds-stop-btn'), stopLabel = () => { stopBtn.textContent = 'Hit-stop: ' + (hitStop ? 'On' : 'Off'); };
+stopBtn.addEventListener('click', () => { hitStop = !hitStop; hold = 0; lsSet(STOP_KEY, hitStop ? '1' : '0'); stopLabel(); });
+stopLabel();
 $('ds-help-back').addEventListener('click', () => backTo('ds-how'));
 
 // ---------------------------------------------------------------- the Codex
@@ -535,7 +543,7 @@ function frame(now) {
 	if (!paused && !ended) {
 		acc += dt;
 		let n = 0;
-		while (acc >= TICK_MS && n < 5) { tick(mask()); acc -= TICK_MS; n++; }
+		while (acc >= TICK_MS && n < 5) { if (hold > 0) hold--; else tick(mask()); acc -= TICK_MS; n++; }   // (a blow just landed: the picture holds)
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
 	R.draw(run.state, { time: now, prompt: paused || ended || run.state.confirm ? '' : promptText(), calm, yes: source === 'touch' ? 'Jump' : source === 'pad' ? 'A' : keyLabel('confirm'), no: source === 'touch' ? 'Swing' : source === 'pad' ? 'B' : keyLabel('cancel') });
@@ -557,6 +565,6 @@ window.__descent = {
 	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
 	tick(n, keys) { const m = E.B.pack(Object.fromEntries(String(keys || '').split(' ').filter(Boolean).map((b) => [b, true]))); for (let i = 0; i < n; i++) tick(m); },
-	KEY, KEY_PREV,
+	KEY, KEY_PREV, hitStop: () => ({ on: hitStop, hold, stops }),
 };
 requestAnimationFrame(frame);
