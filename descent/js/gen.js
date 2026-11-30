@@ -6,13 +6,15 @@
 //   4. put the entrance in the first room and the exit in the last, and CHECK the exit can be reached (reach() below);
 //      a level that fails is thrown away and built again from the next sub-seed
 //   5. the back layer: 1-3 layer doors on reachable floor, each with a small space carved behind it; two of them may
-//      be joined by a tunnel
+//      be joined by a tunnel; one may be a tollkeeper's stall (always on levels 2 and 4)
+//   6. what is in it: things, creatures, gold (on floors, in pots, in veins), a chest, a key and its lockbox, a
+//      shrine, a lost companion, and once a run the cave strider
 //
 // Everything is drawn from named streams of the run's seed (site/plat/rng.js), so a seed and a level number always
 // give the same level.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, isSolid, isClimb, isLedge } from './tiles.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isClimb, isLedge } from './tiles.js';
 import { RW, RH, ROOMS, CHUNKS, BACK_ROOMS } from './rooms.js';
 
 export const COLS = 4, ROWS = 4;
@@ -203,7 +205,18 @@ function build(seed, level, attempt) {
 	}
 	if (!doors.length) return null;
 	const carve = (x, y, v) => { if (x > 0 && y > 0 && x < LEVEL_W - 1 && y < LEVEL_H - 1) back.set(x, y, v); };
+	// a tollkeeper's stall behind the last door: 10 tiles long, 3 high, two crates of goods, the keeper at the far end
+	let shop = null;
+	const shopDoor = level === 2 || level === 4 || brng.chance(1, 4) ? doors[doors.length - 1] : null;
+	const inStall = (x, y, pad) => !!shop && x >= shop.x0 - pad && x <= shop.x1 + pad && y >= shop.y0 - pad && y <= shop.y1 + 1 + pad;
+	if (shopDoor) {
+		const d = shopDoor, dir = d.x + 11 <= LEVEL_W - 2 ? 1 : -1;
+		d.kind = 'stall';
+		shop = { x0: Math.min(d.x - dir, d.x + dir * 9), x1: Math.max(d.x - dir, d.x + dir * 9), y0: d.y - 2, y1: d.y, dir, goods: brng.shuffle(['bombs', 'ropes', 'tonic', 'soles', 'antidote']).slice(0, 2) };
+		if (doors.some((o) => o !== d && inStall(o.x, o.y, 2))) return null;   // another door would open into it: build the level again
+	}
 	for (const d of doors) {
+		if (d === shopDoor) continue;
 		const room = brng.pick(BACK_ROOMS), rows = brng.chance(1, 2) ? mirror(room.rows) : room.rows;
 		d.kind = room.kind;
 		const dy = rows.length - 1, dx = rows[dy].indexOf('D');
@@ -213,14 +226,25 @@ function build(seed, level, attempt) {
 	}
 	// a tunnel joins the first two doors, 2 times in 3: a crawl along the lower door's row, a ladder up to the higher one
 	let tunnel = null;
-	if (doors.length >= 2 && brng.chance(2, 3)) {
-		const [lo, hi] = doors[0].y >= doors[1].y ? [doors[0], doors[1]] : [doors[1], doors[0]];
+	const tunnelPair = doors.length >= 2 && doors[0] !== shopDoor && doors[1] !== shopDoor ? (doors[0].y >= doors[1].y ? [doors[0], doors[1]] : [doors[1], doors[0]]) : null;
+	let tunnelClear = !!tunnelPair;
+	if (tunnelPair && shop) {   // not through the stall
+		const [lo, hi] = tunnelPair;
+		for (let x = Math.min(lo.x, hi.x); x <= Math.max(lo.x, hi.x); x++) if (inStall(x, lo.y, 1)) tunnelClear = false;
+		for (let y = hi.y; y <= lo.y; y++) if (inStall(hi.x, y, 1)) tunnelClear = false;
+	}
+	if (tunnelClear && brng.chance(2, 3)) {
+		const [lo, hi] = tunnelPair;
 		for (let x = Math.min(lo.x, hi.x); x <= Math.max(lo.x, hi.x); x++) { carve(x, lo.y, EMPTY); if (back.get(x, lo.y + 1) !== BORDER) carve(x, lo.y + 1, ROCK); }
 		for (let y = hi.y + 1; y <= lo.y; y++) carve(hi.x, y, LADDER);
 		carve(hi.x, hi.y, EMPTY); carve(hi.x, hi.y - 1, EMPTY);
 		if (hi.y === lo.y) carve(hi.x, hi.y, EMPTY);
 		tunnel = [doors.indexOf(lo), doors.indexOf(hi)];
 		doors[tunnel[0]].kind = doors[tunnel[1]].kind = 'tunnel';
+	}
+	// the stall, last of all: nothing cuts into it
+	if (shop) {
+		for (let x = shop.x0; x <= shop.x1; x++) { for (let yy = shop.y0; yy <= shop.y1; yy++) carve(x, yy, EMPTY); if (back.get(x, shop.y1 + 1) !== BORDER) back.set(x, shop.y1 + 1, ROCK); }
 	}
 	// whatever was carved after it, every door still has head room and a floor
 	for (const d of doors) {
@@ -255,7 +279,41 @@ function build(seed, level, attempt) {
 	for (let y = 2; y < LEVEL_H - 3; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
 		if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && trng.chance(1, 3)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });
 	}
-	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things, traps };
+	// ---- stage 4: the stall's goods, gold, a chest, a key and its lockbox, a shrine, a companion, the strider
+	const PRICE = { bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 };
+	if (shop) {
+		const d = shopDoor;
+		shop.goods.forEach((it, i) => things.push({ k: 'item', x: d.x + shop.dir * (3 + i * 2), y: d.y, layer: 1, hang: 0, more: { it, price: PRICE[it] + (level - 1) * 250, shop: 1 } }));
+		things.push({ k: 'keeper', x: d.x + shop.dir * 8, y: d.y, layer: 1, hang: 0 });
+	}
+	for (const t of things) if (t.k === 'pot') t.more = { ...(t.more || {}), loot: [0, 1, 2, 3][trng.weighted([4, 4, 1, 1])] };
+	let spare = far.slice(nRats + 1), shrine = null;
+	const take = () => spare.shift() || null;
+	if (level === 3 || trng.chance(1, 2)) { const c = take(); if (c) shrine = { x: c.x, y: c.y }; }
+	if (trng.chance(1, 2)) { const c = take(); if (c) things.push({ k: 'chest', x: c.x, y: c.y, hang: 0 }); }
+	if (trng.chance(1, 3) && spare.length > 4) {
+		const key = take();
+		let best = 0; for (let i = 1; i < spare.length; i++) if (Math.abs(spare[i].x - key.x) + Math.abs(spare[i].y - key.y) > Math.abs(spare[best].x - key.x) + Math.abs(spare[best].y - key.y)) best = i;
+		const lock = spare.splice(best, 1)[0];
+		things.push({ k: 'key', x: key.x, y: key.y, hang: 0 }, { k: 'box', x: lock.x, y: lock.y, hang: 0 });
+	}
+	if (trng.chance(3, 4)) {   // a lost companion: behind a door when there is a quiet one, else somewhere far off
+		const quiet = doors.find((d) => d !== shopDoor && d.kind !== 'tunnel' && [1, -1].some((dx) => back.get(d.x + dx, d.y) === EMPTY && isSolid(back.get(d.x + dx, d.y + 1))));
+		const variety = trng.int(3);
+		if (quiet) { const dx = [1, -1].find((v) => back.get(quiet.x + v, quiet.y) === EMPTY && isSolid(back.get(quiet.x + v, quiet.y + 1))); things.push({ k: 'pal', x: quiet.x + dx, y: quiet.y, layer: 1, hang: 0, more: { var: variety } }); }
+		else { const c = take(); if (c) things.push({ k: 'pal', x: c.x, y: c.y, hang: 0, more: { var: variety } }); }
+	}
+	if (level === 2 + (seed >>> 0) % 2) { const c = take(); if (c) things.push({ k: 'strider', x: c.x, y: c.y, hang: 0 }); }
+	const nGold = Math.min(spare.length, trng.range(3, 6));
+	for (let i = 0; i < nGold; i++) { const c = take(); things.push({ k: 'gold', x: c.x, y: c.y, hang: 0, more: { val: i === 0 && trng.chance(1, 3) ? 800 : 200 } }); }
+	// veins: rock that shows a face to the open, not a floor's top
+	const veins = [];
+	for (let y = 2; y < LEVEL_H - 2; y++) for (let x = 2; x < LEVEL_W - 2; x++) {
+		if (front.get(x, y) === ROCK && front.get(x, y - 1) === ROCK && (front.get(x - 1, y) === EMPTY || front.get(x + 1, y) === EMPTY || front.get(x, y + 1) === EMPTY)) veins.push({ x, y });
+	}
+	trng.shuffle(veins);
+	for (let i = 0; i < Math.min(veins.length, trng.range(4, 8)); i++) front.set(veins[i].x, veins[i].y, GOLD);
+	return { w: LEVEL_W, h: LEVEL_H, front, back, entrance, exit, doors, tunnel, rooms, path, attempt, things, traps, shop, shrine };
 }
 
 /** The level `level` (1, 2, ...) of the run with this seed. Always succeeds (it tries sub-seeds until one passes). */

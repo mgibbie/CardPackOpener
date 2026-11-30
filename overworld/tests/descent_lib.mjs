@@ -7,6 +7,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const imp = (f) => import(pathToFileURL(path.resolve(HERE, '../..', f)).href);
 export const E = await imp('descent/js/engine.js'), MV = await imp('descent/js/move.js'), TL = await imp('descent/js/tiles.js'), TH = await imp('descent/js/things.js');
 export const HM = await imp('descent/js/harm.js'), G = await imp('descent/js/gen.js'), CR = await imp('descent/js/creatures.js'), TP = await imp('descent/js/traps.js');
+export const TR = await imp('descent/js/trade.js'), BO = await imp('descent/js/bonds.js');
 export const { Grid } = await imp('site/plat/grid.js'), { Run } = await imp('site/plat/tape.js'), { Rng } = await imp('site/plat/rng.js');
 export const { M } = MV, { P } = TH, { H } = HM, SUB = 256, TS = 16 * SUB, B = E.B;
 export const J = JSON.stringify;
@@ -16,16 +17,18 @@ export const run = (s, names, n = 1) => { for (let i = 0; i < n; i++) E.step(s, 
 /** One press: released, pressed, released (`hold` stays down throughout). */
 export const tap = (s, names, hold = '') => { run(s, hold); run(s, (hold + ' ' + names).trim()); run(s, hold); };
 
-const CH = { '#': TL.ROCK, 'B': TL.BORDER, 'H': TL.LADDER, 'v': TL.VINE, '=': TL.PLATFORM, 'o': TL.ROPE, '^': TL.SPIKES, '<': TL.ARROW_L, '>': TL.ARROW_R, '~': TL.CRUMBLE };
-const KIND = { r: 'rock', p: 'pot', s: 'skull', R: 'rat', M: 'maw' };
+const CH = { '#': TL.ROCK, 'B': TL.BORDER, 'H': TL.LADDER, 'v': TL.VINE, '=': TL.PLATFORM, 'o': TL.ROPE, '^': TL.SPIKES, '<': TL.ARROW_L, '>': TL.ARROW_R, '~': TL.CRUMBLE, '$': TL.GOLD };
+const KIND = { r: 'rock', p: 'pot', s: 'skull', R: 'rat', M: 'maw', c: 'chest', k: 'key', L: 'box', K: 'keeper', C: 'pal', T: 'strider' };
 /**
  * A run on a level drawn in text:
  *   # rock   B border   H ladder   v vine   = boards   o rope   ^ spikes   < > arrow traps (the way they shoot)   ~ crumbling
  *   E the adventurer   X the exit
  *   r rock   p pot   s skull   q a pot hung from the vine or rope above
  *   R cave rat   M maw toad   W gloomwing (roosting: put it under rock)   S threadling (on a thread: rock 2 tiles above it)
+ *   $ a gold vein   g a nugget   c chest   k key   L lockbox   A the shrine's altar   C a lost companion   T the cave strider
+ *   K a tollkeeper   i a crate of the stall's goods (bombs, 1,500). opts.stall = { x0, x1, y0, y1 }: the stall's tiles.
  */
-export function world(rows) {
+export function world(rows, opts = {}) {
 	const w = rows[0].length, h = rows.length, front = new Grid(w, h, { outside: TL.BORDER }), back = new Grid(w, h, { fill: TL.ROCK, outside: TL.BORDER });
 	const lv = { w, h, front, back, entrance: { x: 1, y: 1 }, exit: { x: -9, y: -9 }, doors: [], things: [], traps: [] };
 	rows.forEach((r, y) => [...r].forEach((c, x) => {
@@ -36,7 +39,11 @@ export function world(rows) {
 		else if (c === 'W') lv.things.push({ k: 'wing', x, y, hang: 0, roof: 1 });
 		else if (c === 'S') lv.things.push({ k: 'spider', x, y, hang: 0, roof: 2 });
 		else if (c === '<' || c === '>') lv.traps.push({ x, y, l: 0, dir: c === '>' ? 1 : -1, armed: 1 });
+		else if (c === 'g') lv.things.push({ k: 'gold', x, y, hang: 0, more: { val: 200 } });
+		else if (c === 'i') lv.things.push({ k: 'item', x, y, hang: 0, more: { it: 'bombs', price: 1500, shop: 1 } });
+		else if (c === 'A') lv.shrine = { x, y };
 	}));
+	if (opts.stall) lv.shop = { ...opts.stall, layer: 0 };
 	return E.runOn(lv, 5);
 }
 export const of = (s, kind) => s.things.filter((t) => t.k === kind);

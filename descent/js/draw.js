@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, isSolid, isClimb } from './tiles.js';
+import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isClimb } from './tiles.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
@@ -25,8 +25,16 @@ export const PAL = {
 	stone: '#8b979b', stoneDark: '#59656a', clay: '#b9744a', clayLit: '#e0a070', bone: '#e6e2d0', iron: '#22262b', spark: '#fff2a8',
 	rat: '#8a6f5c', ratDark: '#5c4a3e', fire: '#ff8a2a', fireHot: '#ffe27a', rope: '#c9a66b',
 	danger: '#ff4b3e', spike: '#f2f6f7', spikeDark: '#93a3a8', heart: '#ff5a5a', heartEmpty: '#3a2b2e',
+	gold: '#ffd24a', goldDark: '#b8860b', gem: '#7ff0e0', gemDark: '#2f9c94', ironLit: '#5b6670', robe: '#5a4a6e', robeLit: '#8b76a8', curse: '#b06cff', poison: '#8fe04a', fur: '#c9a070', furDark: '#7a5a3a', shell: '#3f6a78', shellLit: '#7fc0d0',
 	wing: '#6d5a8a', wingDark: '#3f3356', spider: '#3c4a3a', spiderLit: '#9fd27a', maw: '#4f7a4a', mawDark: '#2f4a30', mawMouth: '#c23b4b', shade: '#000000', shadeRim: '#7a3fc0',
 };
+
+let HOSTILE = 0;            // the guild's mood this frame (a tollkeeper is drawn by it)
+const TAGS = [];            // price tags, placed with the things and written with the words
+// the short words that rise from where something happened
+const GOT = { bombs: '+3 bombs', ropes: '+3 ropes', tonic: '+1 heart', soles: 'Spring soles', antidote: 'Cured' };
+const BOON = { curse: 'The curse lifts', cure: 'The poison is gone', heart: '+1 heart', bombs: '+2 bombs', ropes: '+2 ropes', great: 'A great boon. A heavy curse.' };
+const FX_TEXT = { got: (e) => GOT[e.it] || '', boon: (e) => BOON[e.it] || '', alarm: () => 'THIEF!', cant: () => 'Not enough gold' };
 
 // a small steady hash of a tile's place, for its facets (drawing only)
 const hash = (x, y, k = 0) => { let h = Math.imul(x * 73856093 ^ y * 19349663 ^ k * 83492791, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
@@ -67,6 +75,8 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(x + 3 * u, y + 3 * u, t - 6 * u, t - 6 * u);
 				ctx.fillStyle = PAL.danger; poly(ctx, [x + 5 * u, y + 5 * u, x + 8 * u, y + 6 * u, x + 5 * u, y + 7 * u]); poly(ctx, [x + 11 * u, y + 5 * u, x + 8.5 * u, y + 6 * u, x + 11 * u, y + 7 * u]);
 				ctx.fillStyle = '#05070a'; ctx.fillRect(mx, y + 9 * u, 5 * u, 4 * u);
+			} else if (v === GOLD) {   // a vein: bright shards in the rock
+				for (let i = 0; i < 4; i++) { const hx = hash(tx, ty, 20 + i), gx = x + (2 + hx % 11) * u, gy = y + (2 + (hx >> 5) % 11) * u; ctx.fillStyle = i % 2 ? PAL.gold : PAL.goldDark; poly(ctx, [gx, gy + 2 * u, gx + 2 * u, gy, gx + 3.5 * u, gy + 2.5 * u, gx + 1.5 * u, gy + 4 * u]); }
 			} else if (v === CRUMBLE) {   // cracked through, paler than sound rock
 				ctx.fillStyle = 'rgba(210,200,170,0.18)'; ctx.fillRect(x, y, t, t);
 				ctx.strokeStyle = '#0c1013'; ctx.lineWidth = Math.max(1, u);
@@ -138,6 +148,13 @@ export function makeRenderer(canvas) {
 			};
 			if (s.layer === 0) { door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, PAL.exit, true); }
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
+			HOSTILE = s.guild.hostile;
+			if (s.lvl.shrine && s.layer === 0) {   // the altar: a slab on two stones, a rune that breathes
+				const ax = s.lvl.shrine.x * t - camX, ay = s.lvl.shrine.y * t - camY, u = k;
+				ctx.fillStyle = PAL.stoneDark; ctx.fillRect(ax + 1 * u, ay + 10 * u, 4 * u, 6 * u); ctx.fillRect(ax + 11 * u, ay + 10 * u, 4 * u, 6 * u);
+				ctx.fillStyle = PAL.stone; poly(ctx, [ax - 2 * u, ay + 10 * u, ax, ay + 7 * u, ax + 16 * u, ay + 7 * u, ax + 18 * u, ay + 10 * u]);
+				ctx.globalAlpha = 0.55 + 0.35 * Math.sin(time / 500); ctx.fillStyle = PAL.curse; poly(ctx, [ax + 8 * u, ay - 4 * u, ax + 11 * u, ay + 1 * u, ax + 8 * u, ay + 5 * u, ax + 5 * u, ay + 1 * u]); ctx.globalAlpha = 1;
+			}
 			for (const tr of s.traps) if (tr.l === s.layer && tr.armed) {   // an armed trap: the arrow's tip in its mouth
 				const ax = (tr.dir > 0 ? tr.x * T + 14 : tr.x * T + 2) * k - camX, ay = (tr.y * T + 11) * k - camY;
 				ctx.fillStyle = PAL.spike; poly(ctx, [ax, ay - 1.5 * k, ax + tr.dir * 4 * k, ay, ax, ay + 1.5 * k]);
@@ -147,12 +164,14 @@ export function makeRenderer(canvas) {
 				ctx.strokeStyle = PAL.exit; ctx.lineWidth = Math.max(1, k); ctx.strokeRect(c.x * t - camX + jx, c.y * t - camY + jy, t, t);
 			}
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
-			for (const th of s.things) if (th.layer === s.layer && !th.held) drawThing(ctx, th, k, camX, camY, time);
+			for (const th of s.things) if (th.layer === s.layer && th.held !== 1) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
 			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
 			drawPlayer(ctx, p, k, camX, camY, time);
 			ctx.globalAlpha = 1;
-			for (const th of s.things) if (th.layer === s.layer && th.held) drawThing(ctx, th, k, camX, camY, time);
+			for (const th of s.things) if (th.layer === s.layer && th.held === 1) drawThing(ctx, th, k, camX, camY, time);
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
+			TAGS.length = 0;
+			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
 			// ---- light: the lantern, the doors' glow; everything else falls to near-black
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
@@ -187,7 +206,9 @@ export function makeRenderer(canvas) {
 			// ---- words: the level's title card, the prompt at a door, the end
 			const words = (str, x, y, size, col, align) => { ctx.font = font(size * k); ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillText(str, x * k + k, y * k + k); ctx.fillStyle = col; ctx.fillText(str, x * k, y * k); };
 			words(AREA + ' · ' + s.level + ' of ' + LEVELS, 8, 10, 10, PAL.textDim, 'left');
-			for (let i = 0; i < HARM.HEARTS; i++) {   // hearts: angular, like everything else
+			for (const tg of TAGS) words(tg.text, tg.x, tg.y, 8, tg.ok ? PAL.gold : PAL.textDim);
+			for (const e of s.fx) if (e.layer === s.layer && FX_TEXT[e.k]) { const a = Math.min(1, e.t / 20); ctx.globalAlpha = a; words(FX_TEXT[e.k](e), e.x / 256 + 5 - s.cam.x, e.y / 256 - 14 - (1 - a) * 8 - s.cam.y, e.k === 'alarm' ? 13 : 9, e.k === 'alarm' || e.k === 'cant' ? PAL.danger : PAL.gold); ctx.globalAlpha = 1; }
+			for (let i = 0; i < Math.max(HARM.HEARTS, p.hp); i++) {   // hearts: angular, like everything else
 				const hx = (9 + i * 13) * k, hy = 20 * k; ctx.fillStyle = i < p.hp ? PAL.heart : PAL.heartEmpty;
 				poly(ctx, [hx, hy + 3 * k, hx + 3 * k, hy, hx + 5.5 * k, hy + 2.5 * k, hx + 8 * k, hy, hx + 11 * k, hy + 3 * k, hx + 5.5 * k, hy + 10 * k]);
 			}
@@ -196,7 +217,15 @@ export function makeRenderer(canvas) {
 				words(Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), VIEW_W - 8, 24, 9, late ? PAL.danger : PAL.textDim, 'right');
 				if (late && s.t < HARM.WARN + 240 && s.phase === 'play') words('Something is coming.', VIEW_W / 2, 52, 13, PAL.shadeRim);
 			}
-			if (s.layer === 1) words('behind the level', 8, 38, 9, PAL.door, 'left');
+			{   // gold (the score), and what ails you
+				const gx = 9 * k, gy = 35 * k;
+				ctx.fillStyle = PAL.gold; poly(ctx, [gx, gy + 4 * k, gx + 4 * k, gy, gx + 8 * k, gy + 4 * k, gx + 4 * k, gy + 8 * k]);
+				words(p.gold.toLocaleString('en'), 21, 40, 10, PAL.gold, 'left');
+				let ix = 9 + Math.max(HARM.HEARTS, p.hp) * 13 + 4;
+				if (p.curse) { ctx.fillStyle = PAL.curse; const cx0 = ix * k, cy0 = 20 * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 5 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 5 * k]); if (p.curse === 2) poly(ctx, [cx0 + 10 * k, cy0, cx0 + 14 * k, cy0 + 5 * k, cx0 + 10 * k, cy0 + 10 * k, cx0 + 6 * k, cy0 + 5 * k]); ix += p.curse === 2 ? 18 : 12; }
+				if (p.poison) { ctx.fillStyle = PAL.poison; const cx0 = ix * k, cy0 = 20 * k; poly(ctx, [cx0 + 4 * k, cy0, cx0 + 8 * k, cy0 + 6 * k, cx0 + 4 * k, cy0 + 10 * k, cx0, cy0 + 6 * k]); }
+			}
+			if (s.layer === 1) words('behind the level', 8, 54, 9, PAL.door, 'left');
 			{
 				const hx = (VIEW_W - 78) * k, hy = 6 * k;
 				ctx.fillStyle = PAL.iron; poly(ctx, [hx + 5 * k, hy, hx + 10 * k, hy + 5 * k, hx + 5 * k, hy + 10 * k, hx, hy + 5 * k]);
@@ -208,6 +237,11 @@ export function makeRenderer(canvas) {
 			if (!p.run) words('walking', VIEW_W - 8, 36, 9, PAL.textDim, 'right');
 			if (s.t < 150 && s.phase === 'play') { ctx.globalAlpha = Math.min(1, (150 - s.t) / 40); words(AREA, VIEW_W / 2, 70, 22, PAL.text); words('level ' + s.level + ' of ' + LEVELS, VIEW_W / 2, 92, 11, PAL.moss); ctx.globalAlpha = 1; }
 			if (o.prompt) words(o.prompt, VIEW_W / 2, VIEW_H - 22, 11, PAL.text);
+			if (s.confirm) {
+				ctx.fillStyle = 'rgba(10,4,20,0.72)'; ctx.fillRect(0, 60 * k, W, 74 * k);
+				words('Offer your companion?', VIEW_W / 2, 78, 16, PAL.curse); words('A great boon, and a heavy curse.', VIEW_W / 2, 98, 10, PAL.text);
+				words((o.yes || 'Jump') + ': yes      ' + (o.no || 'Swing') + ': no', VIEW_W / 2, 118, 11, PAL.gold);
+			}
 			if (s.phase === 'dead') { ctx.fillStyle = 'rgba(40,4,8,0.55)'; ctx.fillRect(0, 0, W, canvas.height); }
 			if (s.phase === 'won') { ctx.fillStyle = 'rgba(3,4,6,0.72)'; ctx.fillRect(0, 0, W, H); words(AREA + ' cleared', VIEW_W / 2, 90, 22, PAL.exit); words('The Gearmaw waits below. (Coming next.)', VIEW_W / 2, 116, 10, PAL.textDim); }
 		},
@@ -287,6 +321,56 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stone : PAL.rat; poly(ctx, [X(cx - 3 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 2 * f), Y(down ? 4 : 2)]);
 		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
+	}
+	else if (th.k === 'gold') {
+		const gem = th.val >= 800, tw = Math.sin(time / 180 + th.id) > 0.6;
+		ctx.fillStyle = gem ? PAL.gemDark : PAL.goldDark; poly(ctx, [X(w / 2), Y(-1), X(w + 1), Y(h / 2), X(w / 2), Y(h + 1), X(-1), Y(h / 2)]);
+		ctx.fillStyle = tw ? '#ffffff' : gem ? PAL.gem : PAL.gold; poly(ctx, [X(w / 2), Y(0), X(w), Y(h / 2), X(w / 2), Y(h / 2 + 1), X(1), Y(h / 2)]);
+	} else if (th.k === 'chest' || th.k === 'box') {
+		const iron = th.k === 'box';
+		ctx.fillStyle = iron ? PAL.iron : PAL.woodDark; poly(ctx, [X(0), Y(h), X(0), Y(3), X(2), Y(0), X(w - 2), Y(0), X(w), Y(3), X(w), Y(h)]);
+		ctx.fillStyle = iron ? PAL.ironLit : PAL.wood; poly(ctx, [X(1), Y(3), X(2.5), Y(1), X(w - 2.5), Y(1), X(w - 1), Y(3)]);
+		ctx.fillStyle = PAL.gold; ctx.fillRect(X(0), Y(4), w * u, 1.2 * u); poly(ctx, [X(w / 2 - 1.5), Y(5), X(w / 2 + 1.5), Y(5), X(w / 2), Y(8.5)]);
+	} else if (th.k === 'key') {
+		ctx.strokeStyle = PAL.gold; ctx.lineWidth = Math.max(1, u * 1.4); ctx.beginPath(); ctx.moveTo(X(3), Y(3)); ctx.lineTo(X(w), Y(3)); ctx.moveTo(X(w - 2), Y(3)); ctx.lineTo(X(w - 2), Y(5.5)); ctx.stroke();
+		ctx.fillStyle = PAL.gold; poly(ctx, [X(0), Y(3), X(2), Y(0.5), X(4), Y(3), X(2), Y(5.5)]);
+	} else if (th.k === 'item') {
+		ctx.fillStyle = PAL.woodDark; ctx.fillRect(X(0), Y(1), w * u, (h - 1) * u); ctx.fillStyle = PAL.wood; poly(ctx, [X(0), Y(1), X(w), Y(1), X(w - 1), Y(3.5), X(1), Y(3.5)]);
+		const cx = w / 2, cy = 6.5;   // what is in the crate, painted on it
+		if (th.it === 'bombs') { ctx.fillStyle = PAL.iron; poly(ctx, [X(cx), Y(cy - 2.5), X(cx + 2.5), Y(cy), X(cx), Y(cy + 2.5), X(cx - 2.5), Y(cy)]); }
+		else if (th.it === 'ropes') { ctx.strokeStyle = PAL.rope; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 2), Y(cy - 2)); ctx.lineTo(X(cx + 2), Y(cy - 0.5)); ctx.lineTo(X(cx - 2), Y(cy + 1)); ctx.lineTo(X(cx + 2), Y(cy + 2.5)); ctx.stroke(); }
+		else if (th.it === 'tonic') { ctx.fillStyle = PAL.heart; poly(ctx, [X(cx - 3), Y(cy - 1), X(cx - 1.5), Y(cy - 2.5), X(cx), Y(cy - 1), X(cx + 1.5), Y(cy - 2.5), X(cx + 3), Y(cy - 1), X(cx), Y(cy + 3)]); }
+		else if (th.it === 'antidote') { ctx.fillStyle = PAL.poison; poly(ctx, [X(cx), Y(cy - 3), X(cx + 2.5), Y(cy + 0.5), X(cx), Y(cy + 3), X(cx - 2.5), Y(cy + 0.5)]); }
+		else { ctx.fillStyle = PAL.gem; poly(ctx, [X(cx - 3), Y(cy + 2), X(cx - 1), Y(cy - 3), X(cx + 3), Y(cy + 1), X(cx + 3), Y(cy + 2.5)]); }   // spring soles
+	} else if (th.k === 'keeper') {
+		const f = th.face, cx = w / 2, angry = HOSTILE && !th.dead;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.robe; poly(ctx, [X(cx), Y(-2), X(cx + 6), Y(6), X(cx + 5), Y(h), X(cx - 5), Y(h), X(cx - 6), Y(6)]);
+		ctx.fillStyle = th.dead ? PAL.stone : PAL.robeLit; poly(ctx, [X(cx), Y(-2), X(cx + 6 * f), Y(6), X(cx + 5 * f), Y(h), X(cx), Y(h)]);
+		ctx.fillStyle = '#12161a'; poly(ctx, [X(cx - 1 * f), Y(3), X(cx + 4 * f), Y(4), X(cx + 3 * f), Y(8), X(cx - 1 * f), Y(8)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : angry ? PAL.danger : PAL.gold; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(5), u * 1.6, u * 1.6); }
+		ctx.fillStyle = PAL.gold; poly(ctx, [X(cx - 2), Y(11), X(cx + 2), Y(11), X(cx), Y(14)]);   // the guild's scale-weight on its chest
+		if (angry) { ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, u * 1.3); ctx.beginPath(); ctx.moveTo(X(cx + 5 * f), Y(12)); ctx.lineTo(X(cx + 11 * f), Y(5)); ctx.stroke(); }
+	} else if (th.k === 'pal') {
+		const f = th.face, cx = w / 2, down = th.dead || th.stun > 0, base = th.dead ? PAL.stoneDark : PAL.furDark, lit = th.dead ? PAL.stone : th.var === 1 ? PAL.gem : PAL.fur;
+		if (th.var === 1) {   // the lamp owl: a round-shouldered shard with two great eyes
+			ctx.fillStyle = base; poly(ctx, [X(cx), Y(0), X(cx + 5), Y(3), X(cx + 4), Y(h), X(cx - 4), Y(h), X(cx - 5), Y(3)]);
+			if (!th.dead) { ctx.fillStyle = down ? PAL.spark : PAL.lantern; ctx.fillRect(X(cx - 3), Y(3), 2.4 * u, 2.4 * u); ctx.fillRect(X(cx + 0.8), Y(3), 2.4 * u, 2.4 * u); }
+		} else {   // the cave hound (ears up) and the burrow cat (a tail up): a low wedge on four short legs
+			ctx.fillStyle = base; poly(ctx, [X(cx - 5 * f), Y(h), X(cx - 5 * f), Y(4), X(cx + 2 * f), Y(3), X(cx + 5 * f), Y(down ? 5 : 1), X(cx + 6 * f), Y(h)]);
+			ctx.fillStyle = lit; poly(ctx, [X(cx - 4 * f), Y(h - 1), X(cx - 4 * f), Y(5), X(cx + 2 * f), Y(4), X(cx + 4 * f), Y(h - 1)]);
+			ctx.fillStyle = base;
+			if (th.var === 0) poly(ctx, [X(cx + 3 * f), Y(1), X(cx + 4 * f), Y(-3), X(cx + 5.5 * f), Y(1)]);
+			else { ctx.strokeStyle = base; ctx.lineWidth = Math.max(1, u * 1.2); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(5)); ctx.lineTo(X(cx - 7 * f), Y(-1)); ctx.stroke(); }
+			if (!th.dead) { ctx.fillStyle = down ? PAL.spark : PAL.eye; ctx.fillRect(X(cx + 4 * f) - u / 2, Y(3), u * 1.3, u * 1.3); }
+		}
+		if (th.st === 2 && !th.dead) { ctx.fillStyle = PAL.textDim; ctx.fillRect(X(cx - 1), Y(-5), 2 * u, 2 * u); }   // told to stay
+	} else if (th.k === 'strider') {
+		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin(time / 70 + th.id) * 1.5;
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : PAL.shell; ctx.lineWidth = Math.max(1, u * 1.2);
+		ctx.beginPath(); for (const lx of [-6, -2, 2, 6]) { ctx.moveTo(X(cx + lx), Y(4)); ctx.lineTo(X(cx + lx * 1.4 + (lx % 4 ? step : -step)), Y(8)); ctx.lineTo(X(cx + lx * 1.2), Y(h)); } ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.shell; poly(ctx, [X(cx - 7), Y(5), X(cx - 4), Y(0), X(cx + 5), Y(0), X(cx + 8 * f), Y(4), X(cx + 5), Y(7), X(cx - 5), Y(7)]);
+		ctx.fillStyle = th.dead ? PAL.stone : PAL.shellLit; poly(ctx, [X(cx - 4), Y(1), X(cx + 4), Y(1), X(cx + 2), Y(4), X(cx - 5), Y(4)]);
+		if (!th.dead) { ctx.fillStyle = PAL.eye; ctx.fillRect(X(cx + 6 * f) - u / 2, Y(3), u * 1.3, u * 1.3); }
 	}
 	else if (th.k === 'arrow') {
 		const f = th.face; ctx.fillStyle = PAL.wood; ctx.fillRect(Math.min(X(0), X(w)), Y(1), w * u, u);

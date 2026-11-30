@@ -21,6 +21,7 @@ export const M = Object.freeze({
 	RUN: 448, WALK: 230, CRAWL: 150, CLIMB: 256,   // top speeds, subpixels a tick (448 = 1.75 px)
 	ACC: 64, DEC: 96, ACC_AIR: 44,                 // speed gained / lost per tick
 	JUMP: 990, GRAV_UP: 56, GRAV_DOWN: 84, FALL_MAX: 1400,
+	JUMP_SOLES: 1080, JUMP_RIDE: 1160, RUN_RIDE: 540,   // spring soles; on the strider
 	CUT: 250, MIN_HOLD: 5,       // letting go of Jump while rising cuts the rise to CUT, from the 5th tick on
 	COYOTE: 5, BUFFER: 5,        // ticks after a ledge a jump still works; ticks before landing a press is remembered
 	GRAB: 4 * SUB,               // a ledge is caught when the box's top is within 4 px of it
@@ -54,6 +55,12 @@ export function makePlayer(tx, ty) {
 		// (stage 3, harm.js)
 		hp: 4,           // hearts
 		inv: 0,          // ticks safe after a hit (the body blinks)
+		// (stage 4, trade.js and bonds.js)
+		gold: 0,         // the score
+		curse: 0,        // 0 | 1 (gold is worth half) | 2 (heavy: a quarter, and the Hollowing comes sooner)
+		poison: 0, poisonT: 0,
+		soles: 0,        // spring soles: a higher jump
+		mount: 0,        // the id of the strider being ridden
 	};
 }
 
@@ -108,7 +115,10 @@ function moveY(p, g, h) {
  * One tick. `held` and `hit` are functions of a button name: held now / pressed on this tick.
  * `g` is the grid of the layer the adventurer is in.
  */
+const jumpSpeed = (p) => (p.mount ? M.JUMP_RIDE : p.soles ? M.JUMP_SOLES : M.JUMP);
+
 export function stepPlayer(p, g, held, hit) {
+	const riding = p.mount > 0;   // no crawling, climbing or ledges from the saddle
 	if (p.regrab > 0) p.regrab--;
 	if (p.drop > 0) p.drop--;
 	if (p.buffer > 0) p.buffer--;
@@ -131,12 +141,12 @@ export function stepPlayer(p, g, held, hit) {
 	if (onFloor) {
 		// Down on a ladder's top goes down the ladder
 		const cx = fdiv(p.x + (M.W >> 1), TS), footRow = fdiv(p.y + height(p), TS);
-		if (held('down') && p.mode !== 'crawl' && p.regrab === 0 && isClimb(g.get(cx, footRow)) && isLedge(g, cx, footRow)) {
+		if (held('down') && !riding && p.mode !== 'crawl' && p.regrab === 0 && isClimb(g.get(cx, footRow)) && isLedge(g, cx, footRow)) {
 			p.x = cx * TS + ((TS - M.W) >> 1); p.y += M.CLIMB; p.vx = 0; p.vy = 0; p.mode = 'climb'; p.look = 0; p.rise = 0;
 			return;
 		}
 		// crawl: Down on the floor; and you stay down while there is no room to stand
-		if (p.mode !== 'crawl') { p.mode = 'ground'; if (held('down')) { p.mode = 'crawl'; p.y += M.H - M.HC; } }
+		if (p.mode !== 'crawl') { p.mode = 'ground'; if (held('down') && !riding) { p.mode = 'crawl'; p.y += M.H - M.HC; } }
 		else if (!held('down') && canStand(p, g)) { p.mode = 'ground'; p.y -= M.H - M.HC; }
 		p.coyote = M.COYOTE; p.rise = 0;
 	} else {
@@ -145,7 +155,7 @@ export function stepPlayer(p, g, held, hit) {
 	}
 
 	// ---- a ladder or vine: Up catches it (also in the air)
-	if (held('up') && p.regrab === 0 && p.mode !== 'crawl') {
+	if (held('up') && !riding && p.regrab === 0 && p.mode !== 'crawl') {
 		const cx = fdiv(p.x + (M.W >> 1), TS), cy = fdiv(p.y + (M.H >> 1), TS);
 		if (isClimb(g.get(cx, cy))) { p.x = cx * TS + ((TS - M.W) >> 1); p.vx = 0; p.vy = 0; p.mode = 'climb'; p.look = 0; p.rise = 0; return; }
 	}
@@ -155,7 +165,7 @@ export function stepPlayer(p, g, held, hit) {
 	else p.look = 0;
 
 	// ---- left and right
-	const top = p.mode === 'crawl' ? M.CRAWL : p.run ? M.RUN : M.WALK;
+	const top = p.mode === 'crawl' ? M.CRAWL : riding ? (p.run ? M.RUN_RIDE : M.WALK) : p.run ? M.RUN : M.WALK;
 	if (dir) p.vx = approach(p.vx, dir * top, onFloor ? (p.vx * dir < 0 || p.vx * dir > top ? M.DEC : M.ACC) : M.ACC_AIR);
 	else if (onFloor) p.vx = approach(p.vx, 0, M.DEC);
 
@@ -164,7 +174,7 @@ export function stepPlayer(p, g, held, hit) {
 		if (onFloor && p.mode === 'crawl' && held('down') && onlyLedgesUnder(p, g)) { p.drop = M.DROP; p.buffer = 0; p.coyote = 0; onFloor = false; }
 		else if (p.mode !== 'crawl' || canStand(p, g)) {
 			if (p.mode === 'crawl') p.y -= M.H - M.HC;
-			p.mode = 'air'; p.vy = -M.JUMP; p.rise = 1; p.buffer = 0; p.coyote = 0;
+			p.mode = 'air'; p.vy = -jumpSpeed(p); p.rise = 1; p.buffer = 0; p.coyote = 0;
 			moveX(p, g, M.H); moveY(p, g, M.H);
 			return;
 		}
@@ -184,7 +194,7 @@ export function stepPlayer(p, g, held, hit) {
 	moveX(p, g, h); moveY(p, g, h);
 
 	// ---- ledge grab: falling, pushing into a wall, the box's top within 4 px of the wall's top edge
-	if (p.mode === 'air' && p.vy >= 0 && dir && p.regrab === 0 && !grounded(p, g)) {
+	if (p.mode === 'air' && !riding && p.vy >= 0 && dir && p.regrab === 0 && !grounded(p, g)) {
 		const wallTx = dir > 0 ? fdiv(p.x + M.W, TS) : fdiv(p.x - 1, TS);
 		const flush = dir > 0 ? p.x + M.W === wallTx * TS : p.x === (wallTx + 1) * TS;
 		const ty = fdiv(p.y + M.GRAB, TS), ledgeTop = ty * TS;
@@ -208,7 +218,7 @@ function stepHang(p, g, held, hit, dir) {
 	if (!isSolid(g.get(wallTx, ty))) { p.mode = 'air'; p.regrab = M.REGRAB; return; }   // the ledge is gone (a bomb)
 	if (p.buffer > 0) {   // Jump: up off the ledge (Down + Jump just lets go)
 		p.buffer = 0; p.mode = 'air'; p.regrab = M.REGRAB;
-		if (!held('down')) { p.vy = -M.JUMP; p.rise = 1; if (dir) p.face = dir; moveY(p, g, M.H); }
+		if (!held('down')) { p.vy = -jumpSpeed(p); p.rise = 1; if (dir) p.face = dir; moveY(p, g, M.H); }
 		return;
 	}
 	if (hit('down')) { p.mode = 'air'; p.regrab = M.REGRAB; return; }
@@ -223,7 +233,7 @@ function stepClimb(p, g, held, dir) {
 	p.look = 0;
 	if (p.buffer > 0) {   // Jump: off the ladder (Down + Jump just lets go)
 		p.buffer = 0; p.mode = 'air'; p.regrab = M.REGRAB;
-		if (!held('down')) { p.vy = -M.JUMP; p.rise = 1; p.vx = dir * M.WALK; moveX(p, g, M.H); moveY(p, g, M.H); }
+		if (!held('down')) { p.vy = -jumpSpeed(p); p.rise = 1; p.vx = dir * M.WALK; moveX(p, g, M.H); moveY(p, g, M.H); }
 		return;
 	}
 	const v = (held('down') ? 1 : 0) - (held('up') ? 1 : 0);

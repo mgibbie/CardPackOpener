@@ -20,13 +20,14 @@ export const H = Object.freeze({
 	SHADE_SPEED: 128, SHADE_R: 12, SHADE_GROW: 300, SHADE_MAX: 44,   // half a pixel a tick; 12 px, a pixel more every 5 s, up to 44
 });
 
-export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad' });
+export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
+	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
 export function srcThing(th, creature) {
 	const name = NAMES[th.k] + (th.why ? ' ' + th.why : '');
 	return { by: name, verb: (th.k === 'arrow' ? 'shot by ' : creature ? 'hit by ' : 'struck by ') + name };
 }
-export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : 'bitten by ') + NAMES[th.k] });
+export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : th.k === 'keeper' ? 'struck down by ' : 'bitten by ') + NAMES[th.k] });
 export const srcBlast = (mine, chained) => { const b = 'the blast of ' + (mine ? 'your own bomb' : 'a bomb') + (chained ? ' (set off by another)' : ''); return { by: b, verb: 'caught in ' + b }; };
 export const SRC = Object.freeze({
 	spikes: { by: 'spikes', verb: 'fell on spikes' },
@@ -54,9 +55,15 @@ export function recap(s) {
 export function hurtPlayer(s, hearts, src, opts = {}) {
 	const p = s.p;
 	if (s.phase !== 'play') return false;
-	if (p.inv > 0 && !opts.kill) return false;
+	if (p.inv > 0 && !opts.kill && !opts.through) return false;
+	if (p.mount && !opts.kill && !opts.through) {   // the strider takes the first hit for you, and that is the end of it
+		const th = s.things.find((t) => t.id === p.mount);
+		p.mount = 0; p.inv = H.BLINK;
+		if (th) { th.held = 0; th.dead = 1; th.hp = 0; th.stun = H.STUN; th.vy = -400; }
+		return true;
+	}
 	p.hp = opts.kill ? 0 : Math.max(0, p.hp - hearts);
-	p.inv = H.BLINK;
+	if (!opts.through) p.inv = H.BLINK;
 	note(s, p.hp <= 0 ? 'dead' : 'hurt', src);
 	if (p.hp <= 0) { s.phase = 'dead'; s.death = { level: s.level, t: s.t, total: s.total, text: recap(s) }; }
 	return true;
@@ -65,8 +72,13 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 /** A creature takes damage: stunned, pushed, and dead at 0 (its body stays: it can be carried). */
 export function hurtCreature(s, th, n, kx, ky) {
 	if (th.dead) return;
-	th.hp -= n; th.stun = H.STUN; th.vx += kx; th.vy += ky; th.st = 1;
-	if (th.hp <= 0) { th.dead = 1; th.hp = 0; th.fire = Math.min(th.fire, 30); }
+	th.hp -= n; th.stun = H.STUN; th.vx += kx; th.vy += ky; th.st = 1;   // (st 1: a roosting gloomwing wakes, a threadling lets go, a companion stops staying)
+	if (th.k === 'keeper') s.guild.hostile = 1;   // harm a tollkeeper and the whole guild knows
+	if (th.hp <= 0) {
+		th.dead = 1; th.hp = 0; th.fire = Math.min(th.fire, 30);
+		if (th.k === 'pal') s.p.curse = Math.max(s.p.curse, 1);   // your companion died: you are cursed
+		if (s.p.mount === th.id) { s.p.mount = 0; th.held = 0; }
+	}
 }
 
 /** Knocks the adventurer flat: things.js moves the body until they get up. src (optional) goes in the death log. */
@@ -81,8 +93,10 @@ export function stunPlayer(s, ticks, kx, ky, src) {
 }
 
 /** The Hollowing: our own time pressure. A dark mass that comes through the rock for anyone who stays too long. */
+/** When the Hollowing comes on this level (a heavy curse brings it a minute sooner). */
+export const hollowAt = (s) => H.HOLLOW - (s.p.curse === 2 ? 3600 : 0);
 export function stepHollowing(s) {
-	if (s.t < H.HOLLOW) return;
+	if (s.t < hollowAt(s)) return;
 	const p = s.p, px = p.x + (M.W >> 1), py = p.y + (height(p) >> 1);
 	if (!s.shade) {
 		// it enters from the level's edge furthest from the adventurer, at their height

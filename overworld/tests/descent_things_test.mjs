@@ -313,11 +313,11 @@ function grab(s, th) { stand(s, mid(th)); tap(s, 'swing', 'down'); run(s, '', 3)
 		const items = lv.things.filter((t) => !t.hang && ['rock', 'pot', 'skull'].includes(t.k)), rats = lv.things.filter((t) => t.k === 'rat');
 		if (items.length < 8 || items.length > 14 || rats.length < 2 || rats.length > 4) bad.push('seed' + seed + ' counts ' + items.length + '/' + rats.length);
 		for (const t of lv.things) {
-			if (t.roof) continue;   // (gloomwings and threadlings, under roofs: descent_harm_test.mjs)
+			if (t.roof || t.layer === 1) continue;   // (under roofs: descent_harm_test.mjs; behind a door: descent_trade_test.mjs)
 			counts[t.hang ? 'hang' : t.k] = (counts[t.hang ? 'hang' : t.k] || 0) + 1;
 			if (t.hang ? !(f.get(t.x, t.y - 1) === TL.VINE && f.get(t.x, t.y) === TL.EMPTY) : !(f.get(t.x, t.y) === TL.EMPTY && f.get(t.x, t.y + 1) === TL.ROCK)) bad.push('seed' + seed + ' ' + t.k + ' badly placed');
 		}
-		if (new Set(lv.things.filter((t) => !t.hang && !t.roof).map((t) => t.x + ',' + t.y)).size !== lv.things.filter((t) => !t.hang && !t.roof).length) bad.push('seed' + seed + ' two things in one tile');
+		if (new Set(lv.things.filter((t) => !t.hang && !t.roof).map((t) => (t.layer || 0) + ':' + t.x + ',' + t.y)).size !== lv.things.filter((t) => !t.hang && !t.roof).length) bad.push('seed' + seed + ' two things in one tile');
 		if (J(G.makeLevel(seed * 7919, 1 + seed % 4).things) !== J(lv.things)) bad.push('seed' + seed + ' not the same twice');
 	}
 	A(!bad.length && counts.rock > 60 && counts.pot > 60 && counts.skull > 20 && counts.hang > 20, 'levels: each comes with 8-14 rocks, pots and skulls on its floors, 2-4 cave rats, and pots hung from vines; the same every time for a seed', J([bad.slice(0, 4), counts]));

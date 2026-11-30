@@ -41,6 +41,9 @@ export const P = Object.freeze({
 	SWING: 14, SWING_CD: 22, REACH: 16,
 });
 
+/** What trade.js adds to these rules (it imports this file, so it hands its parts in here). */
+export const hooks = { onBreak: null, onClear: null, onPick: null, onSwing: null };
+
 export const KINDS = Object.freeze({
 	rock: { w: 8, h: 8, mass: 3, pick: 1 },
 	pot: { w: 10, h: 11, mass: 2, pick: 1, fragile: 1 },
@@ -51,13 +54,32 @@ export const KINDS = Object.freeze({
 	wing: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1 },
 	spider: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1, prey: 1 },
 	maw: { w: 14, h: 12, mass: 6, creature: 1, hp: 4, bite: 2, tough: 1 },
+	// (stage 4)
+	gold: { w: 6, h: 6, mass: 1 },                         // a nugget or a gem (val): walked into, not carried
+	chest: { w: 14, h: 10, mass: 9 },
+	key: { w: 9, h: 6, mass: 1, pick: 1 },
+	box: { w: 14, h: 12, mass: 9 },                        // the lockbox the key opens
+	item: { w: 10, h: 10, mass: 2, pick: 1 },              // a crate of goods (it, price, paid, shop)
+	keeper: { w: 10, h: 20, mass: 5, creature: 1, hp: 6, bite: 2, tough: 1 },   // a tollkeeper of the guild
+	pal: { w: 10, h: 9, mass: 2, pick: 1, creature: 1, hp: 3, friend: 1 },     // a lost companion (var: hound, owl, cat)
+	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
+
+// every field a thing has beyond who and where it is, at rest. (A snapshot leaves out the ones still at rest.)
+const REST = Object.freeze({ vx: 0, vy: 0, hp: 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0, why: '', st: 0, cool: 0, ax: 0, ay: 0, val: 0, loot: 0, it: '', price: 0, paid: 0, shop: 0, var: 0 });
+/** A thing for a snapshot: only what differs from rest. unpackThing() gives the whole thing back. */
+export function packThing(th) {
+	const o = { id: th.id, k: th.k, x: th.x, y: th.y, layer: th.layer };
+	for (const f in REST) if (th[f] !== REST[f]) o[f] = th[f];
+	return o;
+}
+export const unpackThing = (o) => ({ ...REST, ...o });
 
 /** Adds a thing with its box's bottom-centre at (cx, bottom), in subpixels. -> the thing */
 export function addThing(s, k, cx, bottom, layer, more) {
 	const K = KINDS[k];
-	const th = { id: s.nextId++, k, x: cx - ((K.w * SUB) >> 1), y: bottom - K.h * SUB, vx: 0, vy: 0, layer, hp: K.hp || 0, stun: 0, fire: 0, fuse: 0, held: 0, hang: 0, by: -1, age: 0, face: 1, dead: 0, gone: 0, hitN: 0, tp: 0, why: '', st: 0, cool: 0, ax: 0, ay: 0 };
+	const th = { id: s.nextId++, k, x: cx - ((K.w * SUB) >> 1), y: bottom - K.h * SUB, layer, ...REST, hp: K.hp || 0 };
 	if (more) Object.assign(th, more);
 	s.things.push(th);
 	return th;
@@ -106,6 +128,7 @@ function breakThing(s, th) {
 	th.gone = 1; th.held = 0;
 	if (s.p.hold === th.id) s.p.hold = 0;
 	fx(s, 'shards', th.x + (kw(th) >> 1), th.y + (kh(th) >> 1), th.layer, 18);
+	if (hooks.onBreak) hooks.onBreak(s, th);
 }
 
 // ---------------------------------------------------------------- the adventurer, knocked flat
@@ -127,6 +150,7 @@ export function clearTile(s, layer, x, y, burned) {
 	const cut = (yy, v) => { if (isHanging(v)) s.cuts.push({ x, y: yy, l: layer, why: (burned ? 'that fell from a burning ' : 'that fell from a ') + (v === VINE ? 'vine' : 'rope') }); };
 	cut(y, was);
 	for (let yy = y + 1; isHanging(g.get(x, yy)); yy++) { cut(yy, g.get(x, yy)); g.set(x, yy, EMPTY); }
+	if (hooks.onClear) hooks.onClear(s, layer, x, y, was);
 }
 export function ignite(s, layer, x, y) {
 	if (!isBurnable(s.grids[layer].get(x, y))) return;
@@ -168,7 +192,7 @@ export function explode(s, cx, cy, layer, bomb) {
 		if (!push(th, kw(th), kh(th), K.mass)) continue;
 		if (th.held) { th.held = 0; if (s.p.hold === th.id) s.p.hold = 0; }
 		th.hang = 0; th.by = -1; th.age = P.SAFE; th.why = 'thrown by a blast';
-		if (K.fragile) breakThing(s, th);
+		if (K.fragile || th.k === 'item') breakThing(s, th);
 		else if (th.k === 'bomb') { if (th.fuse > 4) th.why = 'set off'; th.fuse = Math.min(th.fuse, 4); }
 		if (K.creature) hurtCreature(s, th, 2, 0, 0);
 		if (K.burns) th.fire = Math.max(th.fire, P.FIRE_THING);
@@ -250,6 +274,7 @@ export function stepThings(s, input) {
 		const touching = a.layer === s.layer && overlap(a.x, a.y, kw(a), kh(a), p.x, p.y, M.W, height(p)) ? 1 : 0, first = touching && !a.tp;
 		a.tp = touching;
 		if (!first || a.hang || !fast(a) || p.mode === 'stun' || (a.by === 0 && a.age < P.SAFE)) continue;
+		if (KINDS[a.k].creature && !a.dead && a.stun === 0) continue;   // alive and willing (a threadling dropping on you): that is its bite, creatures.js
 		const src = srcThing(a, KINDS[a.k].creature);
 		hurtPlayer(s, KINDS[a.k].dmg || 1, src);
 		stunPlayer(s, P.STUN, fdiv(a.vx, 2), -350, src);
@@ -275,12 +300,12 @@ export function thingToPick(s) {
 	for (const th of s.things) {
 		const K = KINDS[th.k];
 		if (th.gone || th.held || th.hang || th.layer !== s.layer || !K.pick) continue;
-		if (K.creature && !th.dead && th.stun === 0) continue;   // a creature on its feet will not be carried
+		if (K.creature && !th.dead && th.stun === 0 && th.k !== 'pal') continue;   // a creature on its feet will not be carried (a companion will)
 		if (overlap(p.x - pad, p.y, M.W + 2 * pad, h, th.x, th.y, kw(th), kh(th))) return th;
 	}
 	return null;
 }
-export function pickUp(s, th) { s.p.hold = th.id; th.held = 1; th.hang = 0; th.vx = 0; th.vy = 0; }
+export function pickUp(s, th) { s.p.hold = th.id; th.held = 1; th.hang = 0; th.vx = 0; th.vy = 0; if (th.k === 'pal') th.st = 0; if (hooks.onPick) hooks.onPick(s, th); }
 
 /** Lets go of the held thing: thrown ahead, thrown high (Up), or set down (Down). */
 export function throwHeld(s, held) {
@@ -288,6 +313,7 @@ export function throwHeld(s, held) {
 	p.hold = 0;
 	if (!th) return;
 	th.held = 0; th.by = 0; th.age = 0; th.why = 'that you threw';
+	if (th.k === 'pal' && held('down')) th.st = 2;   // a companion set down gently stays where it is put
 	launch(s, th, held);
 }
 function launch(s, th, held) {
@@ -345,8 +371,10 @@ export function stepSwing(s) {
 		if (!overlap(bx, by, bw, bh, th.x, th.y, kw(th), kh(th))) continue;
 		th.hitN = p.swingN;
 		const K = KINDS[th.k];
+		if (th.id === p.mount || th.k === 'gold') continue;
+		if (hooks.onSwing && hooks.onSwing(s, th)) continue;
 		if (K.fragile) breakThing(s, th);
-		else if (K.creature) hurtCreature(s, th, 1, p.face * 500, -350);
+		else if (K.creature) hurtCreature(s, th, p.mount ? 2 : 1, p.face * 500, -350);
 		else { th.vx = p.face * 800; th.vy = -450; th.hang = 0; th.by = 0; th.age = 0; th.why = 'that you knocked'; }
 	}
 }

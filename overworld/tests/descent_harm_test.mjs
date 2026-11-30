@@ -283,8 +283,8 @@ const flat5 = (extra) => [wide(30), wide(30), wide(30), wide(30), extra + wide(3
 		if (level === 1) { l1.levels++; l1.spikes += spikes; l1.arrows += lv.traps.length; l1.maw += lv.things.filter((t) => t.k === 'maw').length; if (spikes > 6 || lv.traps.length > 1) bad.push(id + ' level 1 too hard'); }
 		else if (lv.things.filter((t) => t.k === 'maw').length !== 1) bad.push(id + ' no maw toad');
 		for (const t of lv.things) {
-			if (t.k === 'wing') { n.wing++; if (f.get(t.x, t.y - 1) !== TL.ROCK || f.get(t.x, t.y) !== TL.EMPTY) bad.push(id + ' wing not under a roof'); }
-			if (t.k === 'spider') { n.spider++; if (f.get(t.x, t.y - 2) !== TL.ROCK || f.get(t.x, t.y) !== TL.EMPTY || f.get(t.x, t.y - 1) !== TL.EMPTY) bad.push(id + ' spider not on a thread'); }
+			if (t.k === 'wing') { n.wing++; if (!TL.isSolid(f.get(t.x, t.y - 1)) || f.get(t.x, t.y) !== TL.EMPTY) bad.push(id + ' wing not under a roof'); }
+			if (t.k === 'spider') { n.spider++; if (!TL.isSolid(f.get(t.x, t.y - 2)) || f.get(t.x, t.y) !== TL.EMPTY || f.get(t.x, t.y - 1) !== TL.EMPTY) bad.push(id + ' spider not on a thread'); }
 			if (t.k === 'maw') n.maw++;
 		}
 		const R = G.reach(f, lv.entrance.x, lv.entrance.y);
