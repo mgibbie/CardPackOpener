@@ -21,14 +21,14 @@ export const H = Object.freeze({
 });
 
 export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
-	gearmaw: 'the Gearmaw', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab',
+	gearmaw: 'the Gearmaw', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab', idol: 'an idol', relic: 'a seal', wisp: 'a wisp',
 	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
 export function srcThing(th, creature) {
 	const name = NAMES[th.k] + (th.why ? ' ' + th.why : '');
 	return { by: name, verb: (th.k === 'arrow' ? 'shot by ' : creature ? 'hit by ' : 'struck by ') + name };
 }
-export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : th.k === 'keeper' ? 'struck down by ' : th.k === 'gearmaw' ? 'ground up by ' : 'bitten by ') + NAMES[th.k] });
+export const srcBite = (th) => ({ by: NAMES[th.k], verb: (th.k === 'maw' ? 'swallowed by ' : th.k === 'keeper' ? 'struck down by ' : th.k === 'gearmaw' ? 'ground up by ' : th.k === 'armour' ? 'struck down by ' : th.k === 'wisp' ? 'chilled by ' : 'bitten by ') + NAMES[th.k] });
 export const srcBlast = (mine, chained) => { const b = 'the blast of ' + (mine ? 'your own bomb' : 'a bomb') + (chained ? ' (set off by another)' : ''); return { by: b, verb: 'caught in ' + b }; };
 export const SRC = Object.freeze({
 	spikes: { by: 'spikes', verb: 'fell on spikes' },
@@ -64,6 +64,7 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 		return true;
 	}
 	p.hp = opts.kill ? 0 : Math.max(0, p.hp - hearts);
+	if (p.hp <= 0 && p.ward) { p.ward = 0; p.hp = 1; p.inv = H.BLINK * 2; note(s, 'hurt', src); s.fx.push({ k: 'stomp', x: p.x, y: p.y, layer: s.layer, t: 10 }); return true; }   // the Seal of the Archive: once, death passes you by
 	if (!opts.through) p.inv = H.BLINK;
 	note(s, p.hp <= 0 ? 'dead' : 'hurt', src);
 	if (p.hp <= 0) { s.phase = 'dead'; s.death = { level: s.level, t: s.t, total: s.total, text: recap(s) }; }
@@ -72,7 +73,7 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 
 /** A creature takes damage: stunned, pushed, and dead at 0 (its body stays: it can be carried). */
 export function hurtCreature(s, th, n, kx, ky) {
-	if (th.dead) return;
+	if (th.dead || th.k === 'wisp') return;   // (nothing harms a wisp)
 	if (th.k === 'gearmaw') {   // armoured unless it hangs open (st 3): then everything bites; else only a bomb does, for 1
 		if (th.st !== 3) { if (n < 3) { s.fx.push({ k: 'clang', x: th.x + 15 * SUB, y: th.y + 6 * SUB, layer: th.layer, t: 12 }); return; } n = 1; }
 		th.hp -= n; th.tp = 12;   // (tp: ticks it flashes for, on the page)

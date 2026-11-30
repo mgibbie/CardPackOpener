@@ -67,6 +67,10 @@ export const KINDS = Object.freeze({
 	strider: { w: 16, h: 13, mass: 4, creature: 1, hp: 2, friend: 1, speed: 200 },   // the mount
 	// (the Ember Forge)
 	ember: { w: 8, h: 8, mass: 1, creature: 1, hp: 1, bite: 1 },      // a living coal: it hops at you, lights what it lands on, and dies in water
+	// (the secret route, secret.js)
+	idol: { w: 8, h: 10, mass: 3, pick: 1 },                 // var 0: cracked; 1: restored
+	relic: { w: 10, h: 10, mass: 9 },                        // the Seal of the Archive: walked into
+	wisp: { w: 10, h: 10, mass: 1, creature: 1, hp: 1, bite: 1 },   // it drifts through rock, and can not be harmed
 	// (the Vaults)
 	armour: { w: 12, h: 20, mass: 8, creature: 1, hp: 4, bite: 2, tough: 1 },   // a suit of armour: a statue until you come near
 	slab: { w: 14, h: 14, mass: 12, fragile: 1, dmg: 2 },                       // a block out of the roof (traps.js)
