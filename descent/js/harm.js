@@ -22,7 +22,7 @@ export const H = Object.freeze({
 
 export const NAMES = Object.freeze({ rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
 	gearmaw: 'the Gearmaw', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab', idol: 'an idol', relic: 'a seal', wisp: 'a wisp',
-	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', key: 'a key', box: 'a lockbox', item: 'a crate' });
+	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', crypt: 'a crypt', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
 export function srcThing(th, creature) {
 	const name = NAMES[th.k] + (th.why ? ' ' + th.why : '');

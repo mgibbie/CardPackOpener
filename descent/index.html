@@ -44,6 +44,7 @@
 			<p id="ds-pause-note" class="ds-note"></p>
 			<div class="ds-col" id="ds-pause-main">
 				<button class="bal-btn bal-green" id="ds-resume">Resume</button>
+				<button class="bal-btn bal-blue" id="ds-char-btn" hidden>Playing: The Delver</button>
 				<button class="bal-btn bal-blue" id="ds-how">How to play</button>
 				<button class="bal-btn bal-purple" id="ds-codex-btn">Codex</button>
 				<button class="bal-btn bal-orange" id="ds-replays">Replays</button>
@@ -75,7 +76,7 @@
 				<p class="ds-note">Throw with Up held to throw high, with Down to set a thing down. Bombs break rock and light what burns; with Down a bomb is set at your feet. A rope flies up and hangs; with Down it hangs over the edge you face.</p>
 				<p class="ds-note">You have 4 hearts and one life. Land on a creature to stomp it. Landing on spikes kills; walking through them does not. A wall with a face shoots one arrow along its row: throw something past it first. After 3 minutes on a level, something comes for you.</p>
 				<p class="ds-note">Gold is your score. Bombs break it out of the rock. A key opens its lockbox. Behind some doors a tollkeeper sells goods: carry a crate to the counter and press Door to pay. Walk out without paying and the whole guild comes for you, for the rest of the run.</p>
-				<p class="ds-note">Lay dead creatures on an altar for boons. A lost companion carried to the exit gives a heart. Set down, it stays. The cave strider can be ridden.</p>
+				<p class="ds-note">Lay dead creatures on an altar for boons. A lost companion carried to the exit gives a heart. Set down, it stays. The cave strider can be ridden. Somewhere in the Rootworks, behind a door, stands a crypt with someone sealed inside: open it, reach the exit with them, and you can play as them from camp.</p>
 				<p class="ds-note">When a run ends it pays stars: 1 for each level cleared, 1 for every 2,000 gold, 25 for the Gearmaw. Signed in, your friends can watch your run live, and every finished run is kept as a replay (Replays, in this menu).</p>
 				<p class="ds-note">Find the bright door to go deeper. Blue doors lead behind the level. Under both lie the Vaults: slabs in the roof shake and then fall when you pass under them (throw a rock to bring one down early), suits of armour wake when you come near, and there is always a key and its lockbox. The last level of the Rootworks has two ways down: a cyan door to the Drowned Cisterns and an orange one to the Ember Forge. In the Forge, magma kills if you go under it, flame vents glow before they fire, and presses shake before they fall. In the Cisterns: in water you sink slowly and Jump is a stroke upwards; with your head under, your breath lasts 10 seconds. Eels come for swimmers. Under the last level waits the Gearmaw: nothing but a bomb hurts it until it charges into a wall and hangs open.</p>
 				<div class="ds-col"><button class="bal-btn bal-back" id="ds-help-back">Back</button></div>
@@ -93,6 +94,7 @@
 				<tr><th>Gold</th><td id="ds-end-gold"></td></tr>
 				<tr><th>Stars</th><td id="ds-end-stars"></td></tr>
 			</table>
+			<p class="ds-note" id="ds-end-freed" hidden></p>
 			<p class="ds-note" id="ds-end-wallet"></p>
 			<div class="ds-col">
 				<button class="bal-btn bal-green" id="ds-again">New run</button>
@@ -106,7 +108,7 @@
 	<div id="ds-toast" class="ds-toast" role="status" hidden></div>
 	<div id="ds-bar" hidden></div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Descent needs JavaScript.</p></noscript>
-	<script type="module" src="js/boot.js?v=6"></script>
+	<script type="module" src="js/boot.js?v=7"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>
