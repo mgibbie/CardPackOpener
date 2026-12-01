@@ -15,16 +15,16 @@
 //   A DROP       the page joins again by itself: the relay hands it a keyframe and the words since, and it catches up.
 //                Meanwhile that player's body is out of the world: it does not move and nothing hurts it.
 //   THE END      the host ends the session for everyone; anyone may leave. The menu does not stop the world.
-// Not here yet: joining a session that is under way (the host ends it and starts again), live watching, replays and
-// bets of a co-op session.
+//   JOINING LATE the host's page ends the session and starts it again with the newcomer in it (letIn below): everyone
+//                else stands where they stood. A second or two's pause.
 //
 // Test hook: window.__flatlandsCoop.
 import { askText } from '/site/osk.js';
 import { Run, hashJSON } from '/site/plat/tape.js';
 import { freshSeed } from '/site/plat/rng.js';
 import { LS } from '/descent/js/lockstep.js';
-import { CoopRun } from './colock.js';
-import { worldId } from './worldsave.js';
+import { CoopRun, pack } from './colock.js';
+import { worldId, WORLDSAVE_FORMAT } from './worldsave.js';
 
 const RELAY_LIVE = 'wss://magepunk-relay.mgibbie.workers.dev';
 export const PRE = 'magepunk_flatlands_precoop_v1';      // the device's save as it was before a co-op session first wrote to it
@@ -106,7 +106,7 @@ export function start(api) {
 
 	// ---------------------------------------------------------------- state
 	let net = null, code = (params.get('room') || '').toUpperCase(), seat = -1, key = '', ws = null, lobby = null, phase = 'boot', note = '', wantOpen = false, tries = 0, leaving = false;
-	let carry = false, from = 0, starting = null, waiting = [];   // starting: the 'run' being begun (messages wait in `waiting`)
+	let carry = false, from = 0, starting = null;   // starting: the 'run' being begun (what the relay sends meanwhile waits in co.held)
 	const co = new CoopRun(E, hashJSON, (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); });
 	const facade = { get state() { return co.state; } };
 	const say = (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
@@ -161,15 +161,14 @@ export function start(api) {
 		sock.addEventListener('message', (ev) => {
 			if (sock !== ws) return;
 			let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
-			if (msg.k === 'lobby') { lobby = msg; if (phase !== 'run' && phase !== 'starting') showRoom(); }
+			if (msg.k === 'lobby') { lobby = msg; if (phase !== 'run' && phase !== 'starting') showRoom(); else letIn(); }
 			else if (msg.k === 'no') { note = WHY[msg.why] || 'That was refused.'; if (msg.why === 'key') { wantOpen = false; showDoor(note); } else if (phase === 'room') showRoom(); }
 			else if (msg.k === 'run') begin(msg, sock);
-			else if (starting) waiting.push(msg);
 			else co.receive(msg);
 		});
 		sock.addEventListener('close', () => {
 			if (sock !== ws) return;
-			ws = null; starting = null; waiting = [];
+			ws = null; starting = null; co.held = null;
 			if (!wantOpen || leaving) return;
 			// the wire dropped: join again (the relay hands the session back). Not while the page is hidden.
 			if (phase === 'room' || phase === 'starting') panel('wait', 'Room ' + code, ['The connection dropped. Joining again…'], [{ text: 'Back to your world', cls: 'bal-back', href: '/flatlands/' }]);
@@ -181,27 +180,36 @@ export function start(api) {
 	/** The host's page makes the world a session begins from: the host's own, with a body for each guest. -> JSON text | null */
 	async function compose(msg) {
 		const r = await net.call('flatlands-coop-get', { code, what: 'chars' }).catch(() => null), chars = (r && r.chars) || [];
-		const st = E.restore(E.snapshot(home.run.state));
-		for (let i = 1; i < msg.order.length; i++) {
-			let c = null; try { c = JSON.parse(chars[msg.order[i]]); } catch (e) { c = null; }
-			E.join(st, c && E.okChar(c) ? c : null);   // (a character that did not arrive, or is not one: a new one, which that guest's page will not carry home)
+		const charOf = (roomSeat) => { let c = null; try { c = JSON.parse(chars[roomSeat]); } catch (e) { c = null; } return c && E.okChar(c) ? c : null; };   // (a character that did not arrive, or is not one: a new one, which that guest's page will not carry home)
+		let st, kept = [msg.order[0]];
+		const go = admit; admit = null;
+		if (go && go.order[0] === msg.order[0]) {
+			// someone is being let into a session that was under way: everyone who was in it stands where they stood
+			st = E.restore(go.snap);
+			const from = msg.order.map((seat) => go.order.indexOf(seat));
+			E.reseat(st, from, msg.order.map((seat, i) => (from[i] < 0 ? charOf(seat) : null)));
+			kept = msg.order.filter((seat) => go.order.includes(seat));
+		} else {
+			st = E.restore(E.snapshot(home.run.state));
+			for (let i = 1; i < msg.order.length; i++) E.join(st, charOf(msg.order[i]));
 		}
-		const snap = JSON.stringify(E.snapshot(st));
+		const snap = await pack(JSON.stringify(E.snapshot(st)));
 		if (snap.length > LS.SNAP_MAX) return null;
-		const put = await net.call('flatlands-coop-put', { code, what: 'start', id: msg.seed, snap }).catch(() => null);
+		const put = await net.call('flatlands-coop-put', { code, what: 'start', id: msg.seed, snap, kept }).catch(() => null);
+		keptSeats = kept;
 		return put && put.ok ? snap : null;
 	}
 	/** A guest's page (or anyone back before the relay holds a keyframe) takes the session's start from the site. */
 	async function fetchStart(msg, sock) {
 		for (let i = 0; i < 60 && sock === ws; i++) {
 			const r = await net.call('flatlands-coop-get', { code, what: 'start' }).catch(() => null);
-			if (r && r.id === msg.seed && typeof r.snap === 'string') return r.snap;
+			if (r && r.id === msg.seed && typeof r.snap === 'string') { keptSeats = Array.isArray(r.kept) ? r.kept : []; return r.snap; }
 			await sleep(400);
 		}
 		return null;
 	}
 	async function begin(msg, sock) {
-		starting = msg; waiting = [];
+		starting = msg; co.held = null; co.hold(); keptSeats = null;
 		// (the relay takes a member who says nothing for 4 s as gone: while the world is fetched, a word a second)
 		const beat = setInterval(() => { if (starting === msg && sock === ws) say({ k: 'ping' }); else clearInterval(beat); }, 1000);
 		const fresh = !msg.take.snap && msg.take.at === 0;
@@ -214,19 +222,27 @@ export function start(api) {
 		}
 		if (sock !== ws || starting !== msg) return;   // (the wire dropped meanwhile: the next 'run' begins again)
 		if (!snap) {
-			starting = null; waiting = [];
-			note = msg.you === 0 ? 'This world could not be opened to the others (it may be too big to send yet).' : 'The world did not arrive.';
+			starting = null; co.held = null;
+			note = msg.you === 0 ? 'This world could not be opened to the others (it may be too big to send, even packed).' : 'The world did not arrive.';
 			if (msg.you === 0) say({ k: 'end' });
 			phase = 'room'; showRoom();
 			return;
 		}
-		try { co.begin(msg, snap); } catch (e) { console.warn('[flatlands co-op]', e); starting = null; note = 'The world that arrived is not this session\'s.'; phase = 'room'; showRoom(); return; }
-		const held = waiting; starting = null; waiting = [];
-		for (const m of held) co.receive(m);
+		try { await co.open(msg, snap); } catch (e) { console.warn('[flatlands co-op]', e); starting = null; co.held = null; note = 'The world that arrived is not this session\'s.'; phase = 'room'; showRoom(); return; }
+		if (sock !== ws || starting !== msg) return;
+		starting = null;
 		if (!msg.take.snap && co.first()) co.key();   // (the relay keeps it for whoever comes back)
+		pushedAt = Date.now();   // (the first send to the account: a minute in)
 		const known = recall(msg.seed);
 		if (!known) backed = false;   // (a session this device was not in yet: its first write keeps what was here before)
 		if (known) { carry = !!known.carry; from = known.from | 0; backed = backed || !!known.backed; }   // (this device was in this session before the page loaded: if it wrote here then, what it held before the session is already kept)
+		else if (msg.take.at === 0 && co.seat !== 0 && carried && carried.code === code) {
+			// (was I in the session this one carries on from? The start says whose bodies came over; one handed over by the relay does not, so it is asked)
+			if (!keptSeats) { const r = await net.call('flatlands-coop-get', { code, what: 'start' }).catch(() => null); keptSeats = r && r.id === msg.seed && Array.isArray(r.kept) ? r.kept : []; }
+			const mine = keptSeats.includes(seat);
+			carry = mine ? carried.carry : charText(co.state, co.seat) === myChar; from = mine ? carried.from : co.state.t;
+			if (mine) backed = carried.backed;   // (the same stay in this world: what the device held before it is already kept)
+		}
 		else if (msg.take.at === 0) { carry = co.seat === 0 || charText(co.state, co.seat) === myChar; from = co.seat === 0 ? -1 : co.state.t; }   // (the world before its first tick: is the body in my seat the character I sent?)
 		else { carry = co.seat === 0; from = co.seat === 0 ? -1 : co.state.t; }   // (back in a session this device has no note of: a guest's character is not carried home)
 		remember();
@@ -242,7 +258,7 @@ export function start(api) {
 		const who = (lobby && lobby.who) || [], host = who.length ? Math.min(...who.map((w) => w.seat)) : 0, mine = lobby ? lobby.you : seat, hostName = (who.find((w) => w.seat === host) || {}).name || 'the host';
 		const lines = [['Room ' + code, 'fl-note fl-wallet'], 'Send this link to the others: ' + link()];
 		for (const w of who) lines.push([(w.seat === host ? '★ ' : '') + w.name + (w.seat === mine ? ' (you)' : '') + (w.seat === host ? ' · their world' : ''), 'fl-note fl-coop-who']);
-		if (lobby && lobby.run) lines.push('A session is under way without you. You can join the next one.');
+		if (lobby && lobby.run) lines.push(mine > host ? 'A session is under way. The host\'s page is letting you in…' : 'A session is under way without you. You can join the next one.');
 		else if (mine !== host) lines.push('Waiting for ' + hostName + ' to start. You will bring your own character into their world.');
 		else if (who.length < 2) lines.push('Waiting for someone to join.');
 		else lines.push('You are the host: the session is played in your world, and your device keeps it.');
@@ -254,7 +270,30 @@ export function start(api) {
 		items.push({ text: 'Leave the room', cls: 'bal-back', id: 'fl-coop-leave', go: leave });
 		panel('room', 'Play together', lines, items, null);
 	}
-	function leave() { save(); leaving = true; wantOpen = false; try { if (ws) ws.close(); } catch (e) { /* closed */ } location.href = '/flatlands/'; }
+	function leave() {
+		save(); leaving = true; wantOpen = false;
+		try { if (ws) ws.close(); } catch (e) { /* closed */ }
+		// (what is mine goes to the account before the page goes: a moment's wait, no more)
+		Promise.race([pushHome(true), sleep(2500)]).catch(() => {}).then(() => { location.href = '/flatlands/'; });
+	}
+	// ---------------------------------------------------------------- the account: this device's world is kept there too
+	// (as solo play does, worldsave.js: fl:<user>:world). The host's is the session's world; a guest's is their own, with
+	// their character as it is now. Once a minute while playing, and when a session ends or is left. A practice world
+	// (one started from a link's seed) stays on the device, as it does solo.
+	let pushing = false, pushedAt = 0, pushedTotal = -1, pushes = 0, toldOther = false;
+	async function pushHome(now) {
+		if (!net || !home || home.locked || home.solo || !home.id || pushing) return false;
+		const st = home.run.state;
+		if (st.t === pushedTotal || (!now && Date.now() - pushedAt < 60000)) return false;
+		pushing = true; pushedAt = Date.now();
+		try {
+			const world = { v: WORLDSAVE_FORMAT, id: home.id, seed: st.seed, total: st.t, at: Date.now(), save: { ...home.run.save(), guard: null } };
+			const r = await net.call('flatlands-world-put', { world });
+			if (r && (r.kept === 'write' || r.kept === 'same')) { pushedTotal = world.total; pushes++; return true; }
+			if (r && r.kept === 'other' && !toldOther) { toldOther = true; toast('Your account holds another world. This one stays on this device; choose which to keep from your own world\'s menu.'); }
+			return false;
+		} catch (e) { return false; } finally { pushing = false; }
+	}
 
 	// ---------------------------------------------------------------- saving: the host keeps the world, a guest their character
 	function save() {
@@ -262,7 +301,8 @@ export function start(api) {
 		if (co.seat === 0) {
 			const st = E.restore(E.soloOf(E.snapshot(co.state)));
 			home.run = new Run(E.ENGINE, st, { total: st.t });
-			return writeHome();
+			const ok = writeHome(); pushHome(false);
+			return ok;
 		}
 		if (!carry) return false;
 		const text = charText(co.state, co.seat);
@@ -271,18 +311,42 @@ export function start(api) {
 		if (!E.okChar(JSON.parse(text))) { carry = false; remember(); toast('Your character in this session is not one this game can keep. Your own world is left as it was.'); return false; }   // (never written home unchecked)
 		E.setChar(home.run.state, 0, JSON.parse(text));
 		home.run.tick(0); home.run.keyframe();   // (a tick on: the world is "further on", so the account takes it over what it holds)
-		return writeHome();
+		const ok = writeHome(); pushHome(false);
+		return ok;
 	}
 	/** The session is over (the host ended it, or the wire says so): what is mine is saved, and the room is a room again. */
 	function finish(why) {
 		save();
+		carried = { code, carry, from, backed };
+		if (admitting && co.seat === 0 && co.state) admit = { order: co.info.order.slice(), snap: E.snapshot(co.state) };
 		api.setRun(null);
 		co.state = null; co.session = null;
 		endBtn.hidden = true; leaveBtn.hidden = true; banner.hidden = true;
 		lsSet(SESSION, 'null');
+		pushHome(true);
 		note = why; phase = 'room';
 		sendChar().catch(() => {});   // (my character as it is now, for the next session)
+		if (admitting) {
+			// (the session was ended only to let someone in: it starts again at once, everyone where they stood)
+			admitting = false;
+			panel('wait', 'Room ' + code, ['Letting ' + (joiner || 'someone') + ' in…'], []);
+			phase = 'starting';
+			setTimeout(() => say({ k: 'start', seed: freshSeed() >>> 0, rev: E.RULES_REV }), 300);
+			return;
+		}
 		showRoom();
+	}
+	// ---------------------------------------------------------------- someone joins a session that is under way
+	// The relay seats a run's players when it starts, so the host's page ends the session and starts it again with the
+	// newcomer in it. Everyone else stands where they stood (engine.js reseat); it is a second or two's pause.
+	let admitting = false, admit = null, joiner = '', keptSeats = null, carried = null;
+	function letIn() {
+		if (phase !== 'run' || co.seat !== 0 || admitting || !lobby || !co.info || starting) return;
+		const fresh = (lobby.who || []).filter((w) => !co.info.order.includes(w.seat) && w.seat > seat);
+		if (!fresh.length) return;
+		admitting = true; joiner = fresh.map((w) => w.name).join(', ');
+		toast(joiner + (fresh.length > 1 ? ' are' : ' is') + ' joining: a moment\'s pause.');
+		setTimeout(() => { if (phase === 'run' && co.seat === 0 && !co.ended) { save(); say({ k: 'end' }); } else admitting = false; }, 1200);
 	}
 
 	// ---------------------------------------------------------------- in the menu (main.js's pause panel): the way out
@@ -318,13 +382,13 @@ export function start(api) {
 		names: () => (co.info ? co.info.names : null),
 		/** Once a frame. */
 		tend() {
-			if (phase === 'run' && co.ended) { finish('The session was ended.'); return; }
+				if (phase === 'run' && co.ended) { finish(admitting ? '' : 'The session was ended.'); return; }
 			const text = status();
 			if (banner.textContent !== text) banner.textContent = text;
 			banner.hidden = !text;
 		},
 	};
-	window.__flatlandsCoop = { E, me, co, marks, phase: () => phase, code: () => code, seat: () => seat, lobby: () => lobby, socket: () => ws, status, shown: () => shown, home: () => home, carry: () => carry, from: () => from, relay, hash: () => (co.state ? hashJSON(E.snapshot(co.state)) : 0), PRE };
+	window.__flatlandsCoop = { E, me, co, marks, letIn, pushHome, pushes: () => pushes, phase: () => phase, code: () => code, seat: () => seat, lobby: () => lobby, socket: () => ws, status, shown: () => shown, home: () => home, carry: () => carry, from: () => from, relay, hash: () => (co.state ? hashJSON(E.snapshot(co.state)) : 0), PRE };
 
 	// ---------------------------------------------------------------- boot
 	(async () => {
