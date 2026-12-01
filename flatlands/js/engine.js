@@ -536,6 +536,12 @@ export function place(s) {
 }
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { BODY, SEATS_MAX, seatCount, bodyOf, bodies, focus };
+export { isAct };
+/** A little of everything, cheap to make: two browsers in one co-op world compare its hash now and then (colock.js). */
+export function digest(s) {
+	return { t: s.t, rng: s.rng, skip: s.skip, b: bodies(s).map((b) => [b.p.x, b.p.y, b.hp, b.mana, b.dead, b.sel, b.gone | 0, b.inv.reduce((n, x) => n + (x ? x.n : 0), 0)]), m: s.mobs.map((m) => [m.id, m.x, m.y, m.hp]),
+		d: [s.dirty.tiles.size, s.dirty.walls.size, s.dirty.liquid.size], f: s.flow.size, c: Object.keys(s.chests).length, st: { ...s.stats }, k: s.folk.length };
+}
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { WYRM, wyrmOf, callWyrm, dawnstoneCells, redMoon };
