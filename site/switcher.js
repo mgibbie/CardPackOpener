@@ -48,6 +48,7 @@ export const ENTRIES = [
 	{ id: 'poketactica', name: 'Poketactica', icon: '🛡️', href: '/poketactica/' },
 	{ id: 'rainbowpets', name: 'Rainbow Pets', icon: '🌈', href: '/rainbowpets/' },
 	{ id: 'descent', name: 'Descent', icon: '⛏️', href: '/descent/' },
+	{ id: 'flatlands', name: 'Flatlands', icon: '🌄', href: '/flatlands/' },
 	{ id: 'collection', name: 'Collection', icon: '📚', href: '/collection/', extra: true },
 	{ id: 'designwiki', name: 'Wiki', icon: '📖', href: '/designwiki/', extra: true },
 	{ id: 'news', name: 'News', icon: '📰', href: '/magepunknews/', extra: true },

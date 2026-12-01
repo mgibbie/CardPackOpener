@@ -93,7 +93,7 @@ try {
 		A(t.errors.length === 0 && look.kit && look.font && look.bg === 'none', 'boot: no errors, on the site kit (its font; the canvas is not on the felt)', J([t.errors.slice(0, 2), look.kit, look.font, look.bg]));
 		A(look.k >= 2 && look.w === 640 * look.k && look.h === 360 * look.k && look.cssW <= 1280 && look.cssH <= 800 && Math.abs(look.cssW / look.cssH - 16 / 9) < 0.01, 'boot: the 640 x 360 view at a whole-number scale, fitted to the window', J(look));
 		A(look.colours > 40 && look.sky[2] > 180 && look.sky[2] > look.sky[0] && look.bar[0] > 200 && look.bar[1] > 200, 'boot: the world is drawn: a blue morning sky, the ground, the hotbar with its first slot lit', J([look.colours, look.sky, look.bar]));
-		A(look.touchShown === 'none' && look.robots === 'noindex', 'boot: no touch controls with a mouse; the page is not indexed while it is being built');
+		A(look.touchShown === 'none' && !look.robots, 'boot: no touch controls with a mouse; the page is listed, so nothing tells a search engine to stay away');
 
 		// ---------- 2. keyboard only
 		const s0 = await t.st();

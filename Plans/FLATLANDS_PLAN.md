@@ -5,7 +5,7 @@ and your progress is gear: new gear lets you beat bosses, and bosses open new pa
 the genre** of open-world dig-and-build sandboxes. Its world, creatures, bosses, items, names and art are our own
 (section 15).
 
-Status (2026-11-30): building. **Stage 1 is built** and can be played at /flatlands/ (not listed, not indexed, no
+Status (2026-12-01): **the first slice is built and listed** (the Games switcher, the home page). **Stage 1 is built** and can be played at /flatlands/ (first built unlisted, no
 stars, saved on the device only): the world generator, the controller, mining and building with the hammer's cuts,
 light, and the page with keyboard, mouse, controller and touch. **Stage 2 is built** too: 71 recipes, the
 pack and its screen, chests with loot, armour, doors, walls and furniture. **Stage 3 is built**: health and harm,
@@ -16,7 +16,7 @@ homes (room.js, every failing reason named) and the Wayfarer, the Trader and the
 six herbs grow, Use on a person talks to them, the Trader and the Herbalist buy and sell (shop.js), the Wayfarer gives
 tips and says what a thing is made into, and draughts are brewed at the Herbalist's pot. Stage 5 is done for the
 first slice (the Smith and the Tinkerer come with later stages). **The Bramble Hart is built** (boss.js): it comes by
-night at 200 health or to an antler charm; it walks, charges, is stunned by walls, and throws thorns. **Stage 8, part 1 is built**: stars for milestones once per account (marks.js), replays kept on the device with a viewer and clips (replay.js, watch.js), live watching, and a market on each fight with the Hart. The world is kept on the account too (worldsave.js, fl:<user>:world). Next: the listing (switcher, home page, the rules row).
+night at 200 health or to an antler charm; it walks, charges, is stunned by walls, and throws thorns. **Stage 8, part 1 is built**: stars for milestones once per account (marks.js), replays kept on the device with a viewer and clips (replay.js, watch.js), live watching, and a market on each fight with the Hart. The world is kept on the account too (worldsave.js, fl:<user>:world). It is listed: the switcher, the home page, and its row in game_rules.mjs with no waiver. Next: stage 6 (moonsilver, the Smith, modifiers), and tuning from play.
 
 Calls made while building, for the owner to overrule: heal is on Select on a controller (the d-pad is movement, so
 the table in section 8 could not hold); the map (M / d-pad up) is not built yet; a healing draught is found in
