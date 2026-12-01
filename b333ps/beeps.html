@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="robots" content="noindex">
+	<title>b333ps simulator — Beeps</title>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<style>
+		html body.bal-page { background: var(--bal-bg, #10151c); margin: 0; overflow: hidden; }
+		#bp-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+		#bp-bar { position: fixed; left: 8px; right: 8px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+		#bp-bar .bal-btn { padding: 8px 16px; font-size: 18px; min-height: 44px; }
+		#bp-bar .bal-btn.bp-on { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 2px; }
+		#bp-note { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); color: #fff; font-family: var(--bal-font, monospace); font-size: 18px; text-align: center; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); max-width: 94vw; pointer-events: none; }
+	</style>
+</head>
+<body class="bal-page">
+	<!-- The character model, for the owner to look over. Not linked from anywhere, and not the game. -->
+	<canvas id="bp-canvas" aria-label="Beeps, turning"></canvas>
+	<div id="bp-note">Beeps. Drag to turn him; pinch or wheel to come closer.</div>
+	<div id="bp-bar">
+		<button class="bal-btn bal-green" data-pose="stand">Stand</button>
+		<button class="bal-btn bal-blue" data-pose="walk">Walk</button>
+		<button class="bal-btn bal-blue" data-pose="drive">Drive</button>
+		<button class="bal-btn bal-orange" id="bp-spin">Spin: on</button>
+	</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">This page needs JavaScript.</p></noscript>
+	<script type="module" src="js/beepsview.js?v=1"></script>
+</body>
+</html>

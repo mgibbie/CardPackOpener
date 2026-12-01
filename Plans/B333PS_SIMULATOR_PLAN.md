@@ -5,6 +5,7 @@ It is a 3D game that takes its **career and its look from Schedule I** and its *
 
 Status (2026-12-01): planning, and **stage 0 is built for the owner to try**: one car on a test lot at
 `/b333ps/lot.html` (not linked from anywhere). Its panel changes every number that decides the feel while you drive.
+**Beeps is modelled** (from the owner's photo, by code: `/b333ps/beeps.html` turns him round, standing, walking and driving), for the owner to correct.
 Nothing else starts until the owner likes the driving. Section 13 lists the decisions made and the ones still open.
 
 Already decided by the owner (2026-12-01):
