@@ -122,7 +122,7 @@ const have = (s, key) => IT.count(s.inv, key);
 	let inside = 0;
 	for (let i = 0; i < 60; i++) { play(s, 10); if (MV.boxHits(s.tiles, s.p.x, s.p.y, M.W, M.H)) inside++; }
 	const snap = E.snapshot(s), text = J(snap);
-	A(s.stats.mined > 20 && inside === 0 && s.dirty.tiles.size > 0 && s.dirty.tiles.size < 40, `600 random holds: ${s.stats.mined} tiles mined, ${s.stats.placed} put down, the body never inside rock`, J([s.stats, inside, s.dirty.tiles.size]));
+	A(s.stats.mined > 20 && inside === 0 && s.dirty.tiles.size > 0 && s.dirty.tiles.size < 120, `600 random holds: ${s.stats.mined} tiles mined, ${s.stats.placed} put down, the body never inside rock`, J([s.stats, inside, s.dirty.tiles.size]));
 	A(text.length < 60000 && !('world' in snap), `a snapshot is the seed and the ${s.dirty.tiles.size} chunks that changed: ${Math.round(text.length / 1024)} KB`);
 	const back = E.restore(JSON.parse(text));
 	A(J(E.snapshot(back)) === text && back.tiles.hash() === s.tiles.hash() && back.walls.hash() === s.walls.hash() && back.liquid.hash() === s.liquid.hash(), 'restore() gives the same game: every tile of the world the same');

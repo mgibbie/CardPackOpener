@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- first, before any game code reads storage: per-account local data (site/account_silo.js) -->
+<script src="/site/account_silo.js"></script>
+	<title>Flatlands — Magepunk</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="mp-topbar" content="compact">
+	<!-- being built in stages (Plans/FLATLANDS_PLAN.md): not listed or indexed until its house rules are in -->
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Flatlands — a dig-and-build sandbox: one wide world to mine, build in and make your own.">
+	<meta name="theme-color" content="#6fb4ee">
+	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/flatlands.css?v=1">
+</head>
+<body class="bal-page fl-page">
+	<div id="fl-view"><canvas id="fl-canvas" width="640" height="360" aria-label="Flatlands"></canvas></div>
+
+	<!-- touch: a thumb pad on the left, Jump and Use on the right (shown on touch screens; under the view when upright).
+	     A finger on the view uses the thing in hand there; a tap on the hotbar picks a slot. -->
+	<div id="fl-touch" aria-hidden="true">
+		<div id="fl-stick"><div id="fl-nub"></div></div>
+		<div id="fl-buttons">
+			<button class="fl-tb fl-tb-jump" data-b="jump" aria-label="Jump">Jump</button>
+			<button class="fl-tb fl-tb-use" data-b="use" aria-label="Use">Use</button>
+			<button class="fl-tb fl-tb-prev" data-b="prev" aria-label="Hotbar: the one before">◀</button>
+			<button class="fl-tb fl-tb-next" data-b="next" aria-label="Hotbar: the next">▶</button>
+		</div>
+		<button id="fl-menu-btn" class="fl-tb" aria-label="Pause">❚❚</button>
+	</div>
+
+	<div id="fl-pause" class="fl-overlay" hidden>
+		<div class="bal-panel fl-panel" role="dialog" aria-modal="true" aria-labelledby="fl-pause-title">
+			<h2 class="bal-h2" id="fl-pause-title">Paused</h2>
+			<p id="fl-pause-note" class="fl-note"></p>
+			<div class="fl-col" id="fl-pause-main">
+				<button class="bal-btn bal-green" id="fl-resume">Resume</button>
+				<button class="bal-btn bal-blue" id="fl-how">How to play</button>
+				<button class="bal-btn bal-red" id="fl-new">New world</button>
+			</div>
+			<div id="fl-help" hidden>
+				<table class="fl-keys">
+					<tr><th>Move, climb</th><td>Arrows / WASD · left stick · thumb pad</td></tr>
+					<tr><th>Jump</th><td>Z or Space · A · Jump</td></tr>
+					<tr><th>Use what you hold</th><td>X or left click · B or right trigger · Use, or touch the spot</td></tr>
+					<tr><th>Aim</th><td>Mouse · right stick · where you touch</td></tr>
+					<tr><th>Hotbar</th><td>Q / E, 1 to 0, wheel · L / R · tap a slot</td></tr>
+					<tr><th>Pause</th><td>Enter · Start · ❚❚</td></tr>
+				</table>
+				<p class="fl-note">Hold the pick on a tile to mine it. Blocks go down beside another block or on a wall behind. The hammer cuts a block into a slope or a half. With no mouse, the cursor finds the tile in the way you push.</p>
+				<div class="fl-col"><button class="bal-btn bal-back" id="fl-help-back">Back</button></div>
+			</div>
+		</div>
+	</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Flatlands needs JavaScript.</p></noscript>
+	<script type="module" src="js/main.js?v=1"></script>
+	<script type="module" src="/site/topbar.js"></script>
+	<script type="module" src="/site/zoomfix.js"></script>
+</body>
+</html>
