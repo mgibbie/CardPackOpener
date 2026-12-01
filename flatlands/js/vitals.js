@@ -96,8 +96,7 @@ function draught(s) {
  * (On the tick you wake, the body is a new one at your bed.)
  */
 export function tickVitals(s, hit) {
-	for (const e of s.fx) e.t--;
-	if (s.fx.length && s.fx[0].t <= 0) s.fx = s.fx.filter((e) => e.t > 0);
+	if (!s.seats) { for (const e of s.fx) e.t--; if (s.fx.length && s.fx[0].t <= 0) s.fx = s.fx.filter((e) => e.t > 0); }
 	if (s.dead > 0) {
 		if (--s.dead === 0) {
 			const at = wakeAt(s);

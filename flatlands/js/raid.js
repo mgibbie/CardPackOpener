@@ -13,6 +13,7 @@ import { M } from './move.js';
 import { layerAt } from './world.js';
 import { hour, note, DAY, V } from './vitals.js';
 import { roll } from './mods.js';
+import { near, turn } from './seats.js';
 
 const TS = T * SUB;
 export const R = Object.freeze({
@@ -56,6 +57,8 @@ export function startRaid(s, about, side) {
 export function stepRaid(s, about) {
 	const r = s.raid;
 	if (r.st === 2) return;
+	// (with several players: the one nearest the raiders; before they come, each in turn)
+	{ const lead = s.mobs.find((m) => about.MOBS[m.k].raid && m.hp > 0); if (lead) near(s, lead.x, lead.y); else turn(s, 60); }
 	if (r.st === 0) {
 		if (s.calm || s.t % 60 || s.dead > 0 || !s.world || !s.world.surface || hour(s) !== R.HOUR || r.day === dayOf(s)) return;
 		if (s.folk.filter((f) => f.hx >= 0).length < R.PEOPLE) return;
