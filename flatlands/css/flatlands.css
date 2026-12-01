@@ -97,3 +97,10 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 #fl-pack-btn { position: fixed; z-index: 21; right: calc(max(10px, env(safe-area-inset-right)) + 104px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 18px; }
 @media (max-width: 900px) { .fl-pack-panel { --slot: 30px; gap: 10px; padding: 6px 10px; } .fl-pack-col { gap: 5px; } .fl-info { min-height: 1.3em; } .fl-pack-title { font-size: 18px; } .fl-recs { max-height: calc(var(--slot) * 6 + 30px); } }
 @media (max-width: 720px) { .fl-pack-panel { flex-direction: column; --slot: min(34px, calc((100vw - 70px) / 10)); } .fl-recs { max-height: 220px; } }
+
+/* co-op (js/coopmode.js): what the wire is doing, above the view; the room's lines */
+.fl-coop-status { position: fixed; left: 50%; top: 34px; transform: translateX(-50%); z-index: 25; max-width: min(92vw, 520px); padding: 5px 14px; border-radius: 10px; background: rgba(10, 14, 22, 0.82); border: 2px solid #4a9ae8; color: #ffffff; font-size: 16px; text-align: center; pointer-events: none; }
+.fl-coop-status[hidden] { display: none; }
+.fl-coop-who { color: #ffffff; margin: 4px 0; }
+.fl-coop-note { color: #ffd86b; }
+#fl-coop .fl-note { overflow-wrap: anywhere; }

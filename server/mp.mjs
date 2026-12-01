@@ -945,6 +945,7 @@ const RATE_LIMITS = {
 	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000], 'descent-camp-put': [30, 60_000], 'descent-camp-get': [30, 60_000],
 	'descent-run-put': [60, 60_000], 'descent-run-get': [30, 60_000], 'descent-run-clear': [30, 60_000],
 	'descent-coop-create': [10, 60_000], 'descent-coop-join': [30, 60_000],
+	'flatlands-coop-put': [30, 60_000], 'flatlands-coop-get': [240, 60_000],
 	// Flatlands (/flatlands/): the milestones an account has been paid stars for
 	'flatlands-marks': [30, 60_000], 'publish-flatlands': [120, 10_000], 'flatlands-state': [40, 10_000],
 	'flatlands-world-put': [30, 60_000], 'flatlands-world-get': [30, 60_000],
@@ -1074,6 +1075,7 @@ const GC_TABLE = [
 	['rplaylist:', 30 * 24 * HR], // a run's "super replay" playlist — same life as the tapes it points at
 	['refused:', 30 * 24 * HR], // Micatro's refused-actions log (refused:<user>:<YYYYMMDD>) — a testing aid, a month
 	['dscoop:', 24 * HR], // a Descent co-op room (dscoop:<CODE>): it lasts a day
+	['flcoop:', 24 * HR], // what a Flatlands co-op room holds (flcoop:<CODE>:start, flcoop:<CODE>:c<seat>): as long as the room
 	['mreplay:', 30 * 24 * HR, 'keep'], // a Micatro run replay (a whole run's recipe) — a month, like the tapes
 	['owreplay:', 30 * 24 * HR, 'keep'], // an overworld battle's replay (its snapshot tape) — a month, the same
 	['pkreplay:', 30 * 24 * HR, 'keep'], // a Pocket Enhanced match replay (its recipe) — a month, the same
@@ -4048,11 +4050,42 @@ export default async function handler(req, env) {
 
 	// DESCENT co-op rooms (see descent-coop-check above). create {char} -> {code, seat: 0, key}. join {code, char} -> {code, seat, key, host}:
 	// a member who joins again gets the seat and ticket they had; a fifth is refused. Each write is a compare-and-set on `rev`.
+	// A room is for one game (a room made before rooms said so is Descent's). Flatlands' rooms are the same rows, so the
+	// relay checks their tickets the same way (descent-coop-check).
+	const coopGame = (g) => (g === 'flatlands' ? 'flatlands' : 'descent');
+	// FLATLANDS co-op (Plans/FLATLANDS_PLAN.md stage 10): what a room's members hand each other before a session begins.
+	// Exact keys only, and only for a member of the room:
+	//   flcoop:<CODE>:c<seat>   {at, char}   that member's character (JSON text; the host's page checks it before it is let in)
+	//   flcoop:<CODE>:start     {id, by, snap}   the world the session begins from (JSON text), made by the host's page;
+	//                           `id` is the session's number (the relay's run seed), so a page takes the start of ITS session
+	// put {code, what: 'char' | 'start', ...} -> {ok}.  get {code, what: 'chars'} -> {chars: [text | null, ...] by seat};
+	// get {code, what: 'start'} -> {id, snap} ({id: null} when there is none).
+	if (action === 'flatlands-coop-put' || action === 'flatlands-coop-get') {
+		const code = String(body.code || '').trim().toUpperCase(), row = DESCENT_COOP_CODE.test(code) ? await store.get('dscoop:' + code) : null;
+		const seat = row && Array.isArray(row.members) && coopGame(row.game) === 'flatlands' ? row.members.findIndex((m) => m.u === username) : -1;
+		if (seat < 0) return json({ error: 'not a member of that room' }, 403);
+		if (action === 'flatlands-coop-get') {
+			if (body.what === 'chars') { const rows = await Promise.all(row.members.map((m, i) => store.get('flcoop:' + code + ':c' + i))); return json({ chars: rows.map((r) => (r && typeof r.char === 'string' ? r.char : null)) }); }
+			if (body.what === 'start') { const r = await store.get('flcoop:' + code + ':start'); return json(r && typeof r.snap === 'string' ? { id: r.id, snap: r.snap } : { id: null }); }
+			return json({ error: 'what?' }, 400);
+		}
+		if (body.what === 'char') {
+			if (typeof body.char !== 'string' || body.char.length > 40_000) return json({ error: 'not a character' }, 400);
+			await store.setJSON('flcoop:' + code + ':c' + seat, { at: Date.now(), char: body.char });
+			return json({ ok: true, seat });
+		}
+		if (body.what === 'start') {
+			if (!Number.isInteger(body.id) || body.id < 0 || body.id > 0xffffffff || typeof body.snap !== 'string' || body.snap.length > 600_000) return json({ error: 'not a start' }, 400);
+			await store.setJSON('flcoop:' + code + ':start', { id: body.id, by: seat, at: Date.now(), snap: body.snap });
+			return json({ ok: true });
+		}
+		return json({ error: 'what?' }, 400);
+	}
 	if (action === 'descent-coop-create') {
 		for (let i = 0; i < 8; i++) {
 			const code = descentCoopCode(), key = randomBytes(12).toString('hex');
 			if (await store.get('dscoop:' + code)) continue;
-			if (await store.setIfRev('dscoop:' + code, { rev: 1, host: username, at: Date.now(), members: [{ u: username, key, char: descentCoopChar(body.char) }] }, 0)) return json({ ok: true, code, seat: 0, key, host: username });
+			if (await store.setIfRev('dscoop:' + code, { rev: 1, host: username, at: Date.now(), game: coopGame(body.game), members: [{ u: username, key, char: descentCoopChar(body.char) }] }, 0)) return json({ ok: true, code, seat: 0, key, host: username });
 		}
 		return json({ error: 'busy' }, 409);
 	}
@@ -4062,6 +4095,7 @@ export default async function handler(req, env) {
 		for (let attempt = 0; attempt < 2; attempt++) {
 			const row = await store.get('dscoop:' + code);
 			if (!row || !Array.isArray(row.members)) return json({ error: 'no such room' }, 404);
+			if (coopGame(row.game) !== coopGame(body.game)) return json({ error: 'that room is for another game', game: coopGame(row.game) }, 409);
 			const at = row.members.findIndex((m) => m.u === username);
 			if (at >= 0) return json({ ok: true, code, seat: at, key: row.members[at].key, host: row.host });
 			if (row.members.length >= 4) return json({ error: 'the room is full' }, 409);

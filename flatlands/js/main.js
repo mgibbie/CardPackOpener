@@ -34,13 +34,18 @@ const TICK_MS = 1000 / 60, SAVE_EVERY = 60, KEY_EVERY = 1800;
 const $ = (id) => document.getElementById(id);
 const canvas = $('fl-canvas'), R = makeRenderer(canvas);
 const params = new URLSearchParams(location.search);
+// Co-op (?coop=1, ?room=<CODE>; coopmode.js): the world is a session's, stepped as every player's words arrive. This
+// page still reads the buttons, draws, and shows the pack; saving is coopmode's (the host keeps the world, a guest
+// their character), and nothing is recorded, shown live or sent to the account from here.
+const COOP = params.get('coop') === '1' || !!params.get('room');
+let coop = null;
 
 // ---------------------------------------------------------------- the game, and its save
 let run = null, paused = false, resumed = null;   // resumed: { drift } when this page load picked a game back up
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 
-function save() { if (run) { lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), id: thisWorld, solo: solo ? 1 : 0, save: run.save() })); payMarks(); } }
+function save() { if (COOP) { if (coop) coop.save(); payMarks(); return; } if (run) { lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), id: thisWorld, solo: solo ? 1 : 0, save: run.save() })); payMarks(); } }
 
 // ---- the world on the account (worldsave.js): signed in, the world is also kept as fl:<user>:world, so another
 // device picks it up at the exact tick. One call at a time, in order. A world started from a link's seed (?seed=) is
@@ -54,7 +59,7 @@ let worldQueue = Promise.resolve(), putQueued = false, worldSynced = 0, accountN
 const SYNC_EVERY = 3600;     // ticks between sends while playing (a pause and leaving send too)
 const later = (fn) => { worldQueue = worldQueue.then(fn).catch(() => { /* offline: the device's save stands, and is sent next time */ }); return worldQueue; };
 const keptWorld = () => ({ v: WORLDSAVE_FORMAT, id: thisWorld, seed: run.state.seed, total: run.state.t, at: Date.now(), save: { ...run.save(), guard: null } });
-const sendable = () => !!(net && net.isLoggedIn() && run && !solo && known !== null && !held && thisWorld);
+const sendable = () => !!(!COOP && net && net.isLoggedIn() && run && !solo && known !== null && !held && thisWorld);
 function pushWorld() {
 	if (!sendable() || putQueued) return;
 	putQueued = true;
@@ -152,7 +157,7 @@ function toast(text) {
 }
 async function payMarks() {
 	if (paying || !run || !netTried) return;
-	const have = paidMarks(), due = Object.keys(run.state.marks).filter((k) => E.MARKS[k] && !have.includes(k));
+	const have = paidMarks(), due = Object.keys(run.state.marks).filter((k) => E.MARKS[k] && !have.includes(k) && (!COOP || coop.counts(run.state.marks[k])));   // (a guest in someone's world: only what is reached while they are there)
 	if (!due.length) return;
 	paying = true;
 	try {
@@ -192,12 +197,12 @@ function showTurn() {
 	el.hidden = false; $('fl-turn-on').classList.add('fl-focus');
 }
 function showWallet() { const el = $('fl-wallet'); if (el) el.textContent = '★ ' + Stars.stars() + ' stars'; }
-import('./net.js').then((m) => { net = m; goLive(); openWorld(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
+import('./net.js').then((m) => { net = m; if (COOP) return; goLive(); openWorld(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
 
 // ---------------------------------------------------------------- replays (replay.js): the session, and each fight with the Hart
 // The session's recording holds the last 15 to 30 minutes: a second one starts at 15 and takes over at 30.
 let session = null, nextSession = null, fight = null, lastReplay = '';
-function recStart() { session = run ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; }
+function recStart() { session = run && !COOP ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; }
 function recBefore(w) {   // (before the tick: the word belongs to every recording that has begun)
 	if (session) session.tape.push(w);
 	if (nextSession) nextSession.tape.push(w);
@@ -231,7 +236,7 @@ function betReport() {
 }
 function goLive() {
 	if (publisher) { publisher.stop(); publisher = null; }
-	if (!net || !net.isLoggedIn() || !run) return;
+	if (COOP || !net || !net.isLoggedIn() || !run) return;
 	publisher = net.startPublisher(() => ({ v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), liveLabel, { bet: betReport });
 }
 addEventListener('pagehide', () => { if (publisher) { const p = publisher; publisher = null; p.finish({ won: false, replay: null }).catch(() => {}); } });
@@ -251,6 +256,8 @@ const inp = startInput({
 		const pad = !!(info && info.source === 'pad');
 		source = pad ? 'pad' : 'keys';
 		if (cursor.mode !== 'mouse' || pad) cursor.mode = 'smart';
+		if (coop && coop.shown()) return coop.action(action);
+		if (!run) return false;
 		if (paused) return menuAction(action);
 		if (pack.isOpen()) return pack.action(action);
 		if (action === 'menu') { pause(); return true; }
@@ -349,16 +356,29 @@ function tick(w) {
 	else if (run.total % SAVE_EVERY === 0) save();
 }
 
+/** A tick of a co-op session: my word goes to the others, and the world steps when everyone's has come. */
+function coopTick() {
+	const s = run.state, was = s.open, spoke = s.talk, stand = () => E.IN.pack({ ax: s.aim.x, ay: s.aim.y });
+	let w = paused ? (pending.length ? pending.shift() : stand()) : word();   // (a menu is up: the body stands, and the world goes on)
+	if (E.isAct(w)) { coop.act(w); w = stand(); }
+	const n = coop.frame(w + E.HERE);
+	if (!n || !run) return;
+	const now = run.state, reached = Object.keys(now.marks).length;
+	if (reached !== markCount) { const first = markCount >= 0; markCount = reached; payMarks(); if (first && now.marks.turning === now.t) showTurn(); }
+	if (((now.open >= 0 && was < 0) || (now.talk >= 0 && spoke < 0)) && !pack.isOpen() && !paused) pack.open();
+	if (now.t % KEY_EVERY < n) save();
+}
+
 // ---------------------------------------------------------------- pause
 const overlay = $('fl-pause'), mainCol = $('fl-pause-main'), help = $('fl-help');
 let focus = 0;
 const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button, a.bal-btn')].filter((b) => !b.hidden);
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('fl-focus', k === focus)); }
 function pause(note) { showWallet(); showReplayLink();
-	if (paused) return;
+	if (paused || !run) return;
 	paused = true; extra.clear(); latch.clear(); pack.close(); save(); pushWorld(); showAccount();
-	$('fl-pause-title').textContent = note ? 'Welcome back' : 'Paused';
-	$('fl-pause-note').textContent = note || '';
+	$('fl-pause-title').textContent = COOP ? 'Menu' : note ? 'Welcome back' : 'Paused';
+	$('fl-pause-note').textContent = COOP ? 'The world does not stop: the others play on.' : note || '';
 	help.hidden = true; mainCol.hidden = false;
 	overlay.hidden = false; setFocus(0);
 }
@@ -402,7 +422,7 @@ twice($('fl-take'), 'Leave this world here and play that one? Press again', () =
 twice($('fl-send'), 'Put this world on the account instead? Press again', () => { if (held) { replacing = held.id; held = null; accountNote = ''; showAccount(); pushWorld(); } });
 addEventListener('mp-switcher-open', () => pause());
 // leaving loses nothing (the game resumes on the same tick), but the switcher still asks
-window.mpLeaveGuard = () => (run ? { state: 'confirm', message: 'Your world is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
+window.mpLeaveGuard = () => (COOP ? (run ? { state: 'confirm', message: 'You will leave the session. What is yours is saved.', beforeLeave: async () => save() } : { state: 'safe' }) : run ? { state: 'confirm', message: 'Your world is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
 
 // ---------------------------------------------------------------- touch controls
 function touchOn() { if (document.body.classList.contains('fl-touch-on')) return; document.body.classList.add('fl-touch-on'); fit(); }
@@ -443,14 +463,18 @@ addEventListener('resize', fit);
 let acc = 0, last = performance.now(), frames = 0, slow = 0;
 function frame(now) {
 	const dt = Math.min(250, now - last); last = now;
-	if (!paused) {
+	if (COOP) {
+		if (coop && coop.running() && run) { acc += dt; let n = 0; while (acc >= TICK_MS && n < 5 && run) { coopTick(); acc -= TICK_MS; n++; } if (n === 5) acc = 0; }
+		if (coop) coop.tend();
+	} else if (!paused) {
 		acc += dt;
 		let n = 0;
 		while (acc >= TICK_MS && n < 5) { tick(word()); acc -= TICK_MS; n++; }
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
 	const t0 = performance.now();
-	R.draw(run.state, { time: now, cursor: !paused && !pack.isOpen() });
+	if (!run) { requestAnimationFrame(frame); return; }   // (a co-op room, before its session)
+	R.draw(run.state, { time: now, cursor: !paused && !pack.isOpen(), names: coop ? coop.names() : null });
 	pack.frame();
 	frames++; if (performance.now() - t0 > 12) slow++;
 	requestAnimationFrame(frame);
@@ -458,7 +482,17 @@ function frame(now) {
 
 // ---------------------------------------------------------------- boot
 const seedParam = params.get('seed');
-if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1', solo: true }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
+if (COOP) {
+	for (const id of ['fl-new', 'fl-keep', 'fl-coop-link']) $(id).hidden = true;   // (not in a session: the world is not this page's to restart, record or leave by a link)
+	/** A session begins (its world, to draw and play), or is over (null). */
+	const setRun = (r) => {
+		if (run) { pack.close(); pending.length = 0; }
+		run = r; markCount = r ? Object.keys(r.state.marks).length : -1;
+		paused = false; overlay.hidden = true; $('fl-map').hidden = true; $('fl-turn').hidden = true; extra.clear(); latch.clear();
+		acc = 0; last = performance.now();
+	};
+	import('./coopmode.js?v=1').then((m) => { coop = m.start({ E, params, KEY, lsGet, lsSet, sfx, toast, pauseCol: mainCol, setRun }); });
+} else if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1', solo: true }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
 else if (load()) pause('Your world is exactly where you left it.');
 else newWorld();
 fit();
@@ -468,7 +502,7 @@ window.__flatlands = {
 	hash: () => hashJSON(E.snapshot(run.state)), word, scale: () => R.scale(), source: () => source, cursor: () => cursor.mode,
 	frames: () => ({ frames, slow, redraws: R.redraws() }),
 	draw: () => R.draw(run.state, { time: performance.now(), cursor: true }),
-	pack, pending: () => pending.length,
+	pack, pending: () => pending.length, coop: () => coop, isCoop: COOP,
 	wallet: () => Stars.stars(), paidMarks, payMarks, net: () => net,
 	showMap, hideMap, mapInfo: () => worldMap.draw(run.state),
 	world: () => ({ id: thisWorld, solo, known, held: held ? held.id : '', replacing, note: accountNote, synced: worldSynced }), pushWorld, openWorld, idle: () => worldQueue,
