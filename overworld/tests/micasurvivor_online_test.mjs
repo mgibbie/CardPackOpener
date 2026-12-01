@@ -385,7 +385,8 @@ try {
 		// the spring: bob (hurt) drinks from it until it is under 60 %, then walks far off (where nothing refills it)
 		await bobAt(spr.x, spr.y - 8);
 		await bob.E(() => { window.__hurt = setInterval(() => { G.Game.player.hp = 1; }, 60); });
-		await waitFor(async () => { const s = await propOn(bob, spr); return s && s.c < 60; }, 12000);
+		// (40 s, not 12: the spring drains on the game's clock, which runs slow on a loaded runner. main gate 2026-12-01: still at 100 %)
+		await waitFor(async () => { const s = await propOn(bob, spr); return s && s.c < 60; }, 40000);
 		await bob.E(() => clearInterval(window.__hurt));
 		await bobAt(spr.x + 1600, spr.y);
 		await sleep(400);

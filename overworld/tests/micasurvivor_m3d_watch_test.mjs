@@ -77,12 +77,15 @@ try {
 		return seen;
 	};
 	// ---- a jump
-	const jump = await during(async () => { const m = window.__m3d, wait = (ms) => new Promise(r => setTimeout(r, ms)); m.setInput({ mx: 0, mz: 0, jump: true }); await wait(350); m.setInput(null); }, 1600,
+	const jump = await during(async () => { const m = window.__m3d, wait = (ms) => new Promise(r => setTimeout(r, ms)); m.setInput({ mx: 0, mz: 0, jump: true }); await wait(350); m.setInput(null); }, 3200,
 		{ host: () => window.__m3d.state.y - window.__m3d.room.spawn[1], watch: () => (window.__m3d.view ? window.__m3d.state.y - window.__m3d.room.spawn[1] : 0) });
 	const topH = Math.max(...jump.map(s => s.h)), topW = Math.max(...jump.map(s => s.w)), endW = jump[jump.length - 1].w;
 	// (as the relay check below: that the watcher SEES the jump and its landing, not a height match. On a loaded runner the
 	//  host's held jump is lower and each page samples its own top a little off: "1.19 m ... 1.23 m" failed, main gate 2026-11-13.)
-	A(topH > 1.0 && topW > 0.6 * topH && topW < topH + 0.5 && Math.abs(endW) < 0.05, `the host jumps ${topH.toFixed(2)} m: the watcher sees it rise to ${topW.toFixed(2)} m and come back down`, JSON.stringify([topH, topW, endW]));
+	// (main gate 2026-12-01, five times: on a loaded runner the game's clock runs slow, so a jump held 350 ms of the
+	//  wall clock is held for less of the game's and tops out at 0.96 m. "Above 1.0 m" was never what this guards. The
+	//  watcher, further behind there, was also still on the floor when a 1.6 s window shut: it is 3.2 s now.)
+	A(topH > 0.5 && topW > 0.6 * topH && topW < topH + 0.5 && Math.abs(endW) < 0.05, `the host jumps ${topH.toFixed(2)} m: the watcher sees it rise to ${topW.toFixed(2)} m and come back down`, JSON.stringify([topH, topW, endW]));
 	const steps = new Set(jump.map(s => Math.round(s.w * 5))).size;
 	A(steps >= 5, `...through the heights in between (${steps} different heights seen on the way), not from floor to top`, String(steps));
 	// ---- a slide
@@ -141,7 +144,8 @@ try {
 	const R = await open('?watch=nobody&gen=7&dex=25', 'replay');
 	const played = await R.page.evaluate((text) => window.__m3d.playTape(text), rec.text);
 	A(R.ok && played.frames === rec.frames && played.header.gen === 7 && played.header.dex === 25, 'a page with no host plays the tape: its header names the level and who played', JSON.stringify(played));
-	await sleep(1200);
+	// (not a fixed 1.2 s: main gate 2026-12-01 read "0.0 s in after a second" on a loaded runner)
+	await waitFor(() => R.page.evaluate((from) => window.__m3d.watchT > from + 0.5, played.from), 12000);
 	const mid = await R.page.evaluate(() => { const m = window.__m3d; return { t: m.watchT, view: !!m.view, x: m.state.x, hud: document.getElementById('hud').textContent }; });
 	A(mid.view && mid.t > played.from + 0.5 && /replay/.test(mid.hud), `it plays: ${(mid.t - played.from).toFixed(1)} s in after a second, and the readout says replay`, JSON.stringify(mid));
 	const end = await R.page.evaluate((to) => { const m = window.__m3d; const v = m.viewer.sample(to); return { kills: v.kills, level: v.pl.level, enemies: v.enemies.length }; }, played.to);
@@ -160,8 +164,10 @@ try {
 		const track = (p) => p.evaluate(() => { window.__peak = -1e9; clearInterval(window.__peakT); window.__peakT = setInterval(() => { const m = window.__m3d; window.__peak = Math.max(window.__peak, m.state.y - m.room.spawn[1]); }, 5); });
 		await Promise.all([track(H2.page), track(W2.page)]);
 		const hostP = H2.page.evaluate(async () => { const m = window.__m3d, wait = (ms) => new Promise(r => setTimeout(r, ms)); await wait(300); m.setInput({ mx: 0, mz: 0, jump: true }); await wait(350); m.setInput(null); });
-		await sleep(3800);
 		await hostP;
+		// (not a fixed wait: on a loaded runner the watcher is several seconds behind. main gate 2026-12-01: "0.00 m of 0.96 m")
+		await waitFor(async () => { const [h, w] = await Promise.all([H2.page.evaluate(() => window.__peak), W2.page.evaluate(() => window.__peak)]); return h > 0.5 && w > 0.6 * h; }, 15000);
+		await sleep(600);
 		const peak = (p) => p.evaluate(() => { clearInterval(window.__peakT); return window.__peak; });
 		const [tH, tW] = await Promise.all([peak(H2.page), peak(W2.page)]);
 		const rs = await Promise.all([H2.page.evaluate(() => ({ sent: window.__m3d.net.sent, biggest: window.__m3d.net.biggest, t: window.__m3d.world.t })), W2.page.evaluate(() => ({ got: window.__m3d.net.got, relay: window.__m3d.net.relay, behind: 0, frames: window.__m3d.viewer.frames.length, t: window.__m3d.watchT }))]);
@@ -170,7 +176,7 @@ try {
 		//  message's last position would see about 0 m. It is not a height match. On a loaded runner the host's held jump is
 		//  lower (main gate 2026-11-13: 1.35 m) and each page samples its own top a little off (1.22 m of 1.56 m), so
 		//  "host above 1.4 m and within 0.25 m" failed twice with the jump plainly seen.)
-		A(tH > 1.0 && tW > 0.6 * tH && tW < tH + 0.5,`a jump inside one of those messages is seen whole by the watcher: ${tW.toFixed(2)} m of ${tH.toFixed(2)} m`, JSON.stringify([tH, tW]));
+		A(tH > 0.5 && tW > 0.6 * tH && tW < tH + 0.5,`a jump inside one of those messages is seen whole by the watcher: ${tW.toFixed(2)} m of ${tH.toFixed(2)} m`, JSON.stringify([tH, tW]));
 		A(rs[0].t - rs[1].t > 0.9 && rs[0].t - rs[1].t < 2.6, `the watcher runs ${(rs[0].t - rs[1].t).toFixed(1)} s behind: the price of one message a second`, JSON.stringify([rs[0].t, rs[1].t]));
 	}
 	A(errors.length === 0, 'no page errors on the host, the watcher or the replay', errors.slice(0, 5).join(' | '));
