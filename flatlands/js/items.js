@@ -3,7 +3,7 @@
 //   ITEMS[key] = { key, name, max: how many stack, and what it is:
 //     tool: 'pick', power: work a tick, tier: the hardest rock it breaks        tool: 'hammer'
 //     place: the tile kind it puts down          wall: the background wall it puts up
-//     weapon: 'blade' | 'bow', dmg, (ammo: what a bow shoots)      ammo: 'arrow' | 'pebble', dmg
+//     weapon: 'blade' | 'bow' | 'staff', dmg, (ammo: what a bow shoots) (mana: what a staff's bolt costs)      ammo: 'arrow' | 'pebble', dmg
 //     acc: what an accessory does (move.js, engine.js gearOf)        hook: 1, range: tiles (hook.js)
 //     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
 //                                                           do to creatures comes with creatures, stage 3)
@@ -81,6 +81,10 @@ const items = {
 	moon_helm: { name: 'Moonsilver helm', armour: 'helm', def: 4, set: 'moon', max: 1 },
 	moon_chest: { name: 'Moonsilver mail', armour: 'chest', def: 6, set: 'moon', max: 1 },
 	moon_legs: { name: 'Moonsilver greaves', armour: 'legs', def: 4, set: 'moon', max: 1 },
+	// ---- staff: a bolt that flies straight, for mana (no ammunition)
+	wand_spark: { name: 'Sparkwand', weapon: 'staff', dmg: 9, mana: 3, max: 1 },
+	staff_crystal: { name: 'Crystal staff', weapon: 'staff', dmg: 15, mana: 5, max: 1 },
+	staff_moon: { name: 'Moonsilver staff', weapon: 'staff', dmg: 23, mana: 7, max: 1 },
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };

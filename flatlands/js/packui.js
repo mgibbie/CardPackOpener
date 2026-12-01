@@ -32,7 +32,7 @@ export function describe(key, m = '') {
 	const bits = [];
 	if (it.tool === 'pick') bits.push('pick power ' + it.power, it.tier ? 'breaks tier ' + (it.tier + 1) + ' ore' : 'breaks copperleaf');
 	if (it.tool === 'hammer') bits.push('cuts blocks, takes up furniture and walls');
-	if (it.weapon) bits.push(dmgOf(it, m) + ' damage', critOf(m) + '% crit', ...(MODS[m] ? [MODS[m].says] : []), it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : 'blade');
+	if (it.weapon) bits.push(dmgOf(it, m) + ' damage', critOf(m) + '% crit', ...(MODS[m] ? [MODS[m].says] : []), it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : it.weapon === 'staff' ? 'staff, ' + it.mana + ' mana a bolt' : 'blade');
 	if (it.ammo && !it.weapon) bits.push('+' + it.dmg + ' damage');
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
