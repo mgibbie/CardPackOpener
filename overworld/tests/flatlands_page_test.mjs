@@ -278,6 +278,24 @@ try {
 		A(folk.before === 0 && folk.n === 1 && folk.k === 'wayfarer' && folk.room === 'The Wayfarer' && folk.inside && t.errors.length === 0, 'a home built round you on the page: the Wayfarer moves in and is drawn, with no errors', J(folk) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
+	// ---------- 7d. the Bramble Hart, called on the page: it comes, thorns fly, and all of it is drawn
+	{
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 1280, height: 720 });
+		await t.settled(); await t.frames(10);
+		const boss = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E; f.pause();
+			s.hp = s.hpMax = 9999;
+			const m = E.callHart(s, E.spawnMob);
+			if (!m) return { came: false };
+			m.x = s.p.x + 5 * 4096; m.y = s.p.y - 12 * 256; m.st = 'volley'; m.cd = E.HART.REAR;
+			f.tick(E.HART.REAR - 6, ''); f.draw();
+			const mid = { thorns: s.thorns.length, st: m.st };
+			f.tick(30, ''); f.draw();
+			return { came: true, mid, hp: m.hp, here: !!E.hartOf(s), hurt: 9999 - s.hp };
+		});
+		A(boss.came && boss.mid.thorns === 5 && boss.here && t.errors.length === 0, 'the Bramble Hart called on the page: it comes, throws its thorns, and is drawn, with no errors', J(boss) + t.errors.slice(0, 2).join(' | '));
+		await t.page.close();
+	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
 	{
 		const t = await open('/flatlands/?seed=7&calm=1', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });

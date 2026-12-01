@@ -26,6 +26,7 @@ import { M, boxHits } from './move.js';
 import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
 import { hurt, note, isNight } from './vitals.js';
+import { HART, thinkHart, hartDown } from './boss.js';
 
 const TS = T * 256, SUB = 256;
 export const MOBS = Object.freeze({
@@ -38,6 +39,8 @@ export const MOBS = Object.freeze({
 	deepgrub: { name: 'deepgrub', w: 18, h: 10, hp: 45, dmg: 14, def: 4, move: 'crawl', speed: 130, sees: 10, coin: [3, 7] },
 	embermite: { name: 'ember mite', w: 14, h: 12, hp: 60, dmg: 22, def: 2, move: 'run', speed: 380, sees: 14, coin: [6, 14], fire: 1 },
 	blightcrawler: { name: 'blight crawler', w: 18, h: 12, hp: 35, dmg: 15, def: 1, move: 'crawl', speed: 230, sees: 13, coin: [3, 8] },
+	// the first boss (boss.js has its mind, its coming and going, and what it leaves)
+	hart: { name: 'Bramble Hart', w: HART.W, h: HART.H, hp: HART.HP, dmg: HART.DMG, def: HART.DEF, move: 'boss', speed: HART.WALK, sees: 99, coin: [0, 0], boss: 1 },
 });
 export const C = Object.freeze({
 	CAP: 6, CAP_NIGHT: 9, EVERY: 30,           // how many at once; ticks between tries to bring one
@@ -93,11 +96,13 @@ function bring(s) {
 export function hitMob(s, m, dmg, push) {
 	if (m.safe > 0 || m.hp <= 0) return 0;
 	const d = MOBS[m.k], n = Math.max(1, dmg - d.def);
-	m.hp -= n; m.safe = C.SAFE; m.vx = push * (d.move === 'crawl' ? 200 : 480); if (d.move !== 'fly' && d.move !== 'crawl') m.vy = -360;   // (what crawls is heavy: a blow barely moves it)
+	m.hp -= n; m.safe = C.SAFE;
+	if (!d.boss) { m.vx = push * (d.move === 'crawl' ? 200 : 480); if (d.move !== 'fly' && d.move !== 'crawl') m.vy = -360; }   // (a boss is not knocked about)
+	//   // (what crawls is heavy: a blow barely moves it)
 	note(s, (m.x >> 8) + (d.w >> 1), m.y >> 8, n, 'hit');
 	if (m.hp <= 0) {
 		const tx = fdiv(m.x + ((d.w * SUB) >> 1), TS), ty = fdiv(m.y + d.h * SUB - 1, TS), coins = d.coin[0] + roll(s, d.coin[1] - d.coin[0] + 1);
-		s.drops.push({ x: tx, y: ty, k: 'coin', n: coins });
+		if (d.boss) hartDown(s, m, tx, ty); else s.drops.push({ x: tx, y: ty, k: 'coin', n: coins });
 		if (d.drop && roll(s, d.drop[1]) === 0) s.drops.push({ x: tx, y: ty, k: d.drop[0], n: 1 });
 		s.stats.slain++;
 	}
@@ -126,6 +131,7 @@ function moveMob(s, m, d) {
 }
 
 function think(s, m, d) {
+	if (d.boss) { thinkHart(s, m, d); return; }
 	const p = s.p, w = d.w * SUB, h = d.h * SUB, cx = m.x + (w >> 1), cy = m.y + (h >> 1), px = p.x + (M.W >> 1), py = p.y + (M.H >> 1);
 	const dx = px - cx, dy = py - cy, sees = s.dead === 0 && Math.abs(dx) < d.sees * TS && Math.abs(dy) < d.sees * TS;
 	const on = boxHits(s.tiles, m.x, m.y + SUB, w, h);
@@ -163,6 +169,7 @@ export function stepMobs(s) {
 		think(s, m, d);
 		moveMob(s, m, d);
 		const [x, y, w, h] = box(m);
+		if (d.boss) { if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by the ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1); continue; }   // (magma does not stop it, and it is not left behind: boss.js says when it goes)
 		if (!d.fire && liquidKind(s.liquid.get(fdiv(x + (w >> 1), TS), fdiv(y + h - SUB, TS))) === MAGMA) m.hp = 0;
 		if (Math.abs(x - p.x) > gone || Math.abs(y - p.y) > gone || (d.night && !isNight(s) && Math.abs(x - p.x) > 22 * TS)) m.hp = -1;   // left behind; the morning
 		if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by a ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1);

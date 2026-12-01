@@ -36,6 +36,7 @@ export function describe(key) {
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
 	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
+	if (it.summon) bits.push('used from the hand, it calls the Bramble Hart');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');
 	return it.name + (bits.length ? ': ' + bits.join(', ') : '');

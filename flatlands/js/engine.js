@@ -17,6 +17,7 @@
 // that change how the body moves (move.js reads gearOf()) and the grappling hook (hook.js).
 // Stage 4: liquids that flow (liquid.js): a tile that changes wakes the liquid beside it.
 // Stage 5: rooms that are homes (room.js) and the people who move into them (npc.js).
+// The first boss, the Bramble Hart (boss.js): it comes by night, or to an antler charm used from the hand.
 // Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
 // taken down; doors; furniture, which a hammer takes up in one blow.
 //   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
@@ -35,7 +36,8 @@ import { L, stir, setLiquid, stepLiquid, volume } from './liquid.js';
 import { N, FOLK, newFolk, stepFolk, folkAt, folkNear, tendTalk, tip, housing, findHome } from './npc.js';
 import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
-import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, tickVitals, useBed, consume } from './vitals.js';
+import { HART, newBoss, stepBoss, callHart, hartOf } from './boss.js';
+import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, note, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
 export const FORMAT = 1;      // the snapshot's shape
@@ -107,6 +109,7 @@ export function newGame(seed, opts = {}) {
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
+		...newBoss(),                         // the Hart's thorns in the air, the bosses beaten, the night it last came (boss.js)
 		...newFolk(), dawn: 0, talk: -1,                // the people who have come, the conditions met, the herbs gathered (npc.js)
 		cam: { x: 0, y: 0 },
 		world: w,                           // (the generated world's places: not saved, made again from the seed)
@@ -218,6 +221,11 @@ function hands(s, held, hit) {
 		if (who >= 0 && Math.abs(s.folk[who].x - p.x) <= N.HEAR * TS && Math.abs(s.folk[who].y - p.y) <= N.HEAR * TS) { s.talk = who; s.open = -1; s.used = 1; }
 	}
 	if (hit('use') && it && it.eat && slot.k !== 'draught' && consume(s, slot.k)) { take(s.inv, s.sel, 1); s.used = 1; }
+	if (hit('use') && it && it.summon && !s.used) {   // a charm: the boss comes, if it is not here and has room to stand
+		if (callHart(s, spawnMob)) take(s.inv, s.sel, 1);
+		else note(s, c.x, c.y - 20, hartOf(s) ? 'It is already here' : 'There is no room for it here', 'hurt');
+		s.used = 1;
+	}
 	if (a.ok && worked && (hit('alt') || (hit('use') && !(it && it.tool === 'hammer')))) { interact(s, a.tx, a.ty); s.used = 1; }
 	if (it && it.weapon && !s.used && !(a.ok && worked)) attack(s, it, a.x, a.y, held, hit);   // (a weapon needs nothing in reach)
 	if (held('use') && it && a.ok && !s.used) {
@@ -290,6 +298,7 @@ export function step(s, word) {
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
 	stepMobs(s);
+	stepBoss(s, spawnMob);
 	stepFolk(s);
 	fall(s);
 	stepLiquid(s);
@@ -312,6 +321,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay,
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -335,6 +345,8 @@ export function restore(j) {
 		...Object.fromEntries(Object.entries(newVitals()).map(([k, v]) => [k, j[k] === undefined ? v : Array.isArray(v) ? j[k].map((d) => ({ ...d })) : j[k]])),
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
+		// (a save from before the Hart: it has not come yet)
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay,
 		world: w,
 	};
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
@@ -357,6 +369,7 @@ export function place(s) {
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
+export { HART, callHart, hartOf };
 export { N, FOLK, folkAt, folkNear, tip, housing, findHome, roomAt, WHY, ROOM, STOCK, WORTH, canBuy, trades, talkingTo };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

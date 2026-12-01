@@ -36,7 +36,7 @@ function watch(k, n = 240, away = 10) {
 // ---------- the kinds
 {
 	const keys = Object.keys(MOBS);
-	A(keys.length === 9 && keys.every((k) => { const d = MOBS[k]; return d.name && d.w <= 24 && d.h <= 16 && d.hp > 0 && d.dmg > 0 && ['hop', 'run', 'fly', 'crawl'].includes(d.move) && d.speed > 0 && d.coin[0] <= d.coin[1] && (!d.drop || IT.ITEMS[d.drop[0]]) && (d.move !== 'hop' || (d.jump > 0 && d.every > 0)); }), '9 creatures, each with a body, health, a touch, a way of moving and what it leaves');
+	A(keys.filter((k) => !MOBS[k].boss).length === 9 && MOBS.hart.boss === 1 && keys.filter((k) => !MOBS[k].boss).every((k) => { const d = MOBS[k]; return d.name && d.w <= 24 && d.h <= 16 && d.hp > 0 && d.dmg > 0 && ['hop', 'run', 'fly', 'crawl'].includes(d.move) && d.speed > 0 && d.coin[0] <= d.coin[1] && (!d.drop || IT.ITEMS[d.drop[0]]) && (d.move !== 'hop' || (d.jump > 0 && d.every > 0)); }), '9 creatures, each with a body, health, a touch, a way of moving and what it leaves (and one boss, which is flatlands_boss_test)');
 }
 
 // ---------- each rule

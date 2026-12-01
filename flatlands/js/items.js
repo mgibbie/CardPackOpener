@@ -7,6 +7,7 @@
 //     acc: what an accessory does (move.js, engine.js gearOf)        hook: 1, range: tiles (hook.js)
 //     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
 //                                                           do to creatures comes with creatures, stage 3)
+//     summon: 'hart'   used up from the hand: it calls a boss (boss.js)
 //     eat: 1     used up from the hand or by the Heal button (vitals.js)
 //     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
 // Ore tiers 1 and 2 (copperleaf, ironbark) are here; moonsilver and up come with their bosses (stage 6).
@@ -66,6 +67,9 @@ const items = {
 	iron_helm: { name: 'Ironbark helm', armour: 'helm', def: 3, set: 'iron', max: 1 },
 	iron_chest: { name: 'Ironbark mail', armour: 'chest', def: 4, set: 'iron', max: 1 },
 	iron_legs: { name: 'Ironbark greaves', armour: 'legs', def: 3, set: 'iron', max: 1 },
+	// ---- the Bramble Hart: what calls it, and what it leaves
+	antler_charm: { name: 'Antler charm', summon: 'hart', max: 20 },
+	hart_antler: { name: 'Hart antler', max: 99, later: 1 },
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };
