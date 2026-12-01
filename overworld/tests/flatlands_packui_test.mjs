@@ -270,6 +270,24 @@ try {
 		A(after.m !== 'broken' && after.coins === 164 && after.still && after.sel === 30 && t.errors.length === 0, 'a click on Reforge: 36 coins, another modifier, and the weapon stays picked to go again; no errors', J([after, t.errors.slice(0, 2)]));
 		await t.page.close();
 	}
+	// ---------- 8. the Tinkerer: what the pack can make is offered, and a click makes it
+	{
+		const t = await open({ width: 1280, height: 800 }, [['coin', 100], ['swift_boots', 1], ['dash_boots', 1]]);
+		await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E;
+			s.skip += E.DAY / 2 + 3600;
+			s.folk.push({ k: 'tinkerer', hx: -1, hy: -1, x: s.p.x + 2 * 4096, y: s.p.y + (E.M.H - E.N.H), vy: 0, face: 1, hp: 100, safe: 0, away: 0, rest: 0 });
+			const on = { tx: Math.floor(((s.folk[0].x >> 8) + 6) / 16), ty: Math.floor(((s.folk[0].y >> 8) + 13) / 16) };
+			f.tick(2, ''); f.tick(1, 'use', on); f.tick(1, '', on);
+		});
+		await t.frames(4);
+		const offered = await t.F(() => { const b = document.querySelector('#fl-pack .fl-rec[data-c]'); return { title: document.querySelector('#fl-pack .fl-pack-side .fl-pack-title').textContent, say: document.querySelector('#fl-pack .fl-say').textContent, name: b && b.querySelector('.fl-rec-name').textContent, need: b && b.querySelector('.fl-rec-need').textContent }; });
+		A(offered.title === 'The Tinkerer' && /made one/.test(offered.say) && offered.name === 'Stormstriders' && /Swift boots and dash boots, 60 coins/.test(offered.need), 'talking to the Tinkerer with swift boots and dash boots in the pack: stormstriders are offered, with what they take', J(offered));
+		await t.page.mouse.click(...await t.at('#fl-pack .fl-rec[data-c]')); await t.frames(6);
+		const made = await t.F(() => { const s = window.__flatlands.state(), n = (k) => s.inv.reduce((a, x) => a + (x && x.k === k ? x.n : 0), 0); const at = s.inv.findIndex((x) => x && x.k === 'stormstriders'); const b = document.querySelector('#fl-pack .fl-slot[data-id="' + at + '"]'); b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); return { storm: n('stormstriders'), swift: n('swift_boots'), dash: n('dash_boots'), coins: n('coin'), still: !!document.querySelector('#fl-pack .fl-rec[data-c]'), hint: document.querySelector('#fl-pack .fl-info').textContent, note: document.querySelector('#fl-pack .fl-uses').textContent }; });
+		A(made.storm === 1 && made.swift === 0 && made.dash === 0 && made.coins === 40 && !made.still && /^Stormstriders: you run a quarter faster, tap a direction twice to dash, accessory/.test(made.hint) && /Bring me two of these/.test(made.note) && t.errors.length === 0, 'a click: 60 coins, one accessory where there were two, and its line says what both did; no errors', J([made, t.errors.slice(0, 2)]));
+		await t.page.close();
+	}
 } catch (e) {
 	fail++; console.log('FAIL: the suite threw: ' + (e && e.stack || e));
 } finally {

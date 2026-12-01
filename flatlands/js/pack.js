@@ -13,6 +13,7 @@
 //   act(OPS.SORT)                tidies the pack (not the hotbar): stacks joined, in the items' own order
 //   act(OPS.BUY, line, n)        n of a line of someone's stock (shop.js), while you are talking to them
 //   act(OPS.SELL, slot, n)       n from a slot of the pack, to whoever you are talking to
+//   act(OPS.COMBINE, slotA, slotB)   the Tinkerer makes one accessory of the two in those slots of the pack (tinker.js)
 //   act(OPS.QUEST)               gives the Wayfarer the fish they want today (fish.js), for coins
 //   act(OPS.REFORGE, slot)       the Smith rolls the modifier of the weapon in a slot of the pack again, for coins
 //   (CLOSE also ends a talk)
@@ -27,9 +28,10 @@ import { rollChest } from './loot.js';
 import { buy, sell, reforge } from './shop.js';
 import { rollMod } from './mods.js';
 import { giveQuest } from './fish.js';
+import { combine } from './tinker.js';
 
 export const ACT = 2 ** 40;
-export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7, BUY: 8, SELL: 9, REFORGE: 10, QUEST: 11 });
+export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7, BUY: 8, SELL: 9, REFORGE: 10, QUEST: 11, COMBINE: 12 });
 export const SLOT = Object.freeze({ EQUIP: 60, CHEST: 100 });
 export const P = Object.freeze({ STATION: 4, STACK: 8, CHEST: 6 });   // tiles: a station's reach, quick stack's, how far a chest stays open
 export const act = (op, a = 0, b = 0) => ACT + op * 16777216 + a * 4096 + b;
@@ -147,6 +149,7 @@ export function apply(s, word) {
 	if (op === OPS.SELL) return sell(s, a, b);
 	if (op === OPS.REFORGE) return reforge(s, a);
 	if (op === OPS.QUEST) return giveQuest(s);
+	if (op === OPS.COMBINE) return combine(s, a, b);
 	if (op === OPS.STACK) return quickStack(s);
 	if (op === OPS.TRASH) { const r = ref(s, a); if (!r || !r.arr[r.i]) return false; r.arr[r.i] = null; return true; }
 	if (op === OPS.SORT) return sort(s);

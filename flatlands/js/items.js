@@ -32,7 +32,7 @@ const items = {
 	feather: { name: 'Sky feather', max: 99 },
 	hide: { name: 'Hide', max: 999 },            // from what runs and hops
 	wing_dust: { name: 'Wing dust', max: 999 },  // from what flies
-	old_gear: { name: 'Old gear', max: 99, later: 1 },
+	old_gear: { name: 'Old gear', max: 99, token: 1 },   // from the sunken tower's chest: carry one and the Tinkerer comes (npc.js)
 	chest: { name: 'Chest', place: K.chest, max: 99 },
 	// ---- blade
 	sword_wood: { name: 'Wooden sword', weapon: 'blade', dmg: 7, max: 1 },
@@ -118,6 +118,11 @@ const items = {
 	crossbow: { name: 'Crossbow', weapon: 'bow', dmg: 24, ammo: 'arrow', max: 1 },
 	arrow_barbed: { name: 'Barbed arrow', ammo: 'arrow', dmg: 12, max: 999 },
 	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },
+	// ---- magma resistance (plan section 3: emberite needs it to mine), and what the Tinkerer makes of two accessories (tinker.js)
+	magma_charm: { name: 'Magma charm', acc: 'magma', max: 1 },                       // magma burns a quarter as much; emberite can be mined
+	stormstriders: { name: 'Stormstriders', acc: 'swift+dash', of: ['swift_boots', 'dash_boots'], max: 1 },
+	skyhoppers: { name: 'Skyhoppers', acc: 'jump2+spring', of: ['cloud_jar', 'spring_anklet'], max: 1 },
+	glowcape: { name: 'Glowcape', acc: 'float+light', of: ['floaty_cape', 'lantern_pendant'], max: 1 },
 	// ---- the Blight Heart woken again (owner, 2026-12-01), and tier 5: what is made of the blightsteel it leaves
 	blight_censer: { name: 'Blight censer', summon: 'blight', max: 20 },
 	pick_blight: { name: 'Blightsteel pick', tool: 'pick', power: 13, tier: 5, max: 1 },

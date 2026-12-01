@@ -18,13 +18,14 @@ import { housing, FOLK, tip } from './npc.js';
 import { STOCK, WORTH, canBuy, trades, talkingTo, reforgeCost } from './shop.js';
 import { MODS, dmgOf, critOf, modName } from './mods.js';
 import { F as FISH, questFish, questOpen } from './fish.js';
+import { TINKER, COMBOS, combosIn } from './tinker.js';
 import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil', pot: 'a brewing pot' };
-const GREET = { mercenary: 'I fought for them once. Now I sell what they carried: a crossbow, and arrows with barbs on.', smith: 'Arrows by the quiver, and iron by the link. Bring me moonsilver bars and your anvil will do the rest.', trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
+const GREET = { tinkerer: 'Two things you wear, made one: it does what both did, and a slot is free. ' + TINKER.COST + ' coins a time.', mercenary: 'I fought for them once. Now I sell what they carried: a crossbow, and arrows with barbs on.', smith: 'Arrows by the quiver, and iron by the link. Bring me moonsilver bars and your anvil will do the rest.', trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
 const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory', hook: 'Hook' };
-const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', wings: 'hold Jump in the air to fly a short way; it comes back when you land', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
+const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', magma: 'magma burns a quarter as much, and emberite can be mined', wings: 'hold Jump in the air to fly a short way; it comes back when you land', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 
 /** What an item is, in a line. */
 export function describe(key, m = '') {
@@ -36,7 +37,8 @@ export function describe(key, m = '') {
 	if (it.weapon) bits.push(dmgOf(it, m) + ' damage', critOf(m) + '% crit', ...(MODS[m] ? [MODS[m].says] : []), it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : it.weapon === 'staff' ? 'staff, ' + it.mana + ' mana a bolt' : 'blade');
 	if (it.ammo && !it.weapon) bits.push('+' + it.dmg + ' damage');
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
-	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
+	if (it.acc) bits.push(...it.acc.split('+').map((a) => ACC_SAYS[a]), 'accessory');
+	if (it.token) bits.push('carry it, and the Tinkerer comes looking for a home');
 	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
 	if (it.fish) bits.push('Use on water to cast (it takes bait); Use again when it bites');
 	if (it.food) bits.push('eaten from the hand: ' + it.food + ' health');
@@ -97,6 +99,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function hint(e) {
 		const s = state();
 		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)), sells = st && Number(e.dataset.id) < SLOTS && trades(talkingTo(s)); say(st ? describe(st.k, st.m) + (sells ? (WORTH[st.k] ? ' — sells for ' + WORTH[st.k] + (st.n > 1 ? ' each' : '') : ' — nobody buys this') : '') : e.getAttribute('aria-label')); }
+		else if (e.dataset.c != null) say('The Tinkerer makes one accessory of the two: it does what both did, and takes one slot.');
 		else if (e.dataset.q != null) say('The Wayfarer wants one kind of fish a day. Catch it with a fishing rod and bait.');
 		else if (e.dataset.f != null) say('The Smith rolls this weapon\'s modifier again. It will not be the one it has.');
 		else if (e.dataset.b != null) { const q = STOCK[Number(e.dataset.b)]; say(describe(q.k) + ' — ' + q.price + ' coins. You can buy ' + canBuy(s, Number(e.dataset.b)) + '.'); }
@@ -147,6 +150,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), false);
 		else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), false);
 		else if (b.dataset.b != null) pressBuy(Number(b.dataset.b), false);
+		else if (b.dataset.c != null) { const [sa, sb] = b.dataset.c.split(',').map(Number); if (state().inv.reduce((n, q) => n + (q && q.k === 'coin' ? q.n : 0), 0) >= TINKER.COST) { send(act(OPS.COMBINE, sa, sb)); sfx.play('chips1', 1.3, 0.6); sel = -1; } else sfx.play('cancel', 1, 0.5); return; }
 		else if (b.dataset.q != null) { send(act(OPS.QUEST)); sfx.play('chips1', 1.1, 0.5); return; }
 		else if (b.dataset.f != null) { const s = state(), st = stackAt(s, Number(b.dataset.f)); if (st && s.inv.reduce((n, q) => n + (q && q.k === 'coin' ? q.n : 0), 0) >= reforgeCost(st.k)) { send(act(OPS.REFORGE, Number(b.dataset.f))); sfx.play('chips1', 0.9, 0.6); } else sfx.play('cancel', 1, 0.5); return; }
 		else if (b === bHalf) half = !half;
@@ -194,7 +198,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function paintTalk(s, who) {
 		const coins = s.inv.reduce((n, st) => n + (st && st.k === 'coin' ? st.n : 0), 0), pst = sel >= 0 ? stackAt(s, sel) : null, picked = pst ? pst.k + (pst.m ? ':' + pst.m : '') : '';
 		const lines = STOCK.map((q, i) => (q.who === who ? i : -1)).filter((i) => i >= 0);
-		const sig = who + '|' + (who === 'wayfarer' ? questFish(s) + questOpen(s) + s.inv.some((st) => st && st.k === questFish(s)) : '') + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
+		const sig = who + '|' + (who === 'tinkerer' ? combosIn(s).map((q) => q.i + ':' + q.slotA + ':' + q.slotB).join() : '') + '|' + (who === 'wayfarer' ? questFish(s) + questOpen(s) + s.inv.some((st) => st && st.k === questFish(s)) : '') + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
 		if (sig === talkSig) return;
 		const keep = focus && focus.dataset.b != null ? focus.dataset.b : null;
 		talkSig = sig; talk.textContent = '';
@@ -206,6 +210,11 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 			const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[q.k].name), el('span', 'fl-rec-need', q.price + ' coin' + (q.price === 1 ? '' : 's')));
 			b.append(c, text); talk.append(b);
 			if (keep === String(i)) setFocus(b);
+		}
+		if (who === 'tinkerer') {   // combining: what can be made of what the pack holds, then what there is to make
+			const can = combosIn(s);
+			for (const q of can) { const c = COMBOS[q.i], b = el('button', 'fl-rec fl-nav' + (coins >= TINKER.COST ? '' : ' fl-dim')); b.dataset.c = q.slotA + ',' + q.slotB; const cv = el('canvas'); cv.width = 48; cv.height = 48; drawIcon(cv.getContext('2d'), c.out, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[c.out].name), el('span', 'fl-rec-need', ITEMS[c.a].name + ' and ' + ITEMS[c.b].name.toLowerCase() + ', ' + TINKER.COST + ' coins')); b.append(cv, text); talk.append(b); if (focus && focus.dataset.c != null) setFocus(b); }
+			talk.append(el('p', 'fl-note fl-uses', can.length ? 'They must be in your pack, not worn.' : 'Bring me two of these in your pack (not worn): ' + COMBOS.map((c) => ITEMS[c.a].name.toLowerCase() + ' and ' + ITEMS[c.b].name.toLowerCase() + ' make ' + ITEMS[c.out].name.toLowerCase()).join('; ') + '.'));
 		}
 		if (who === 'smith') {   // reforging: the weapon picked in the pack, its modifier rolled again
 			const ok = pst && sel < SLOTS && ITEMS[pst.k].weapon, cost = ok ? reforgeCost(pst.k) : 0;

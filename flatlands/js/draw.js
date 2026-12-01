@@ -145,6 +145,7 @@ const metalOf = (key) => METAL[key.split('_').pop()] || METAL.worn;
 export function drawIcon(ctx, key, x, y, sz) {
 	const it = ITEMS[key];
 	if (!it) return;
+	if (it.of) { drawIcon(ctx, it.of[0], x, y, sz * 0.66); drawIcon(ctx, it.of[1], x + sz * 0.34, y + sz * 0.34, sz * 0.66); return; }   // (a combined accessory: the two it was made of)
 	const u = sz / 16, line = (x0, y0, x1, y1, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + x0 * u, y + y0 * u); ctx.lineTo(x + x1 * u, y + y1 * u); ctx.stroke(); };
 	if (it.tool) {
 		line(4, 12.5, 11, 5.5, 1.6, '#8a5a36'); ctx.fillStyle = metalOf(key);
@@ -187,6 +188,7 @@ export function drawIcon(ctx, key, x, y, sz) {
 	else if (key === 'minnow' || key === 'silverfin' || key === 'glowfish') { const col = key === 'minnow' ? '#9ab8c8' : key === 'silverfin' ? '#dfe8f0' : '#7dffd0'; ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x + 7.5 * u, y + 8 * u, 5 * u, 2.8 * u, 0, 0, 6.2832); ctx.fill(); ctx.beginPath(); ctx.moveTo(x + 11.5 * u, y + 8 * u); ctx.lineTo(x + 14.5 * u, y + 5.5 * u); ctx.lineTo(x + 14.5 * u, y + 10.5 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#20303a'; disc(ctx, x + 5 * u, y + 7.4 * u, 0.7 * u); }
 	else if (key === 'crate') { ctx.fillStyle = '#7a6a4a'; ctx.fillRect(x + 3 * u, y + 4 * u, 10 * u, 9 * u); ctx.fillStyle = '#5a4a32'; ctx.fillRect(x + 3 * u, y + 7.8 * u, 10 * u, 1.2 * u); ctx.fillRect(x + 7.4 * u, y + 4 * u, 1.2 * u, 9 * u); ctx.fillStyle = 'rgba(90, 160, 220, 0.6)'; disc(ctx, x + 5 * u, y + 12.5 * u, u); }
 	else if (key === 'purify_powder') { ctx.fillStyle = '#d8cab6'; blob(ctx, x + 4 * u, y + 6 * u, 8 * u, 8 * u, 2 * u, 2 * u, 3 * u, 3 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 5.5 * u, y + 4.5 * u, 5 * u, 1.6 * u); ctx.fillStyle = '#f4ffe0'; disc(ctx, x + 7 * u, y + 10 * u, 1.2 * u); disc(ctx, x + 9.5 * u, y + 11 * u, u); disc(ctx, x + 8.5 * u, y + 8.5 * u, 0.8 * u); }
+	else if (it.acc === 'magma') { line(5, 3, 8, 7, 0.7, '#9aa1b0'); line(11, 3, 8, 7, 0.7, '#9aa1b0'); ctx.fillStyle = '#5a2a1c'; disc(ctx, x + 8 * u, y + 10.5 * u, 3.6 * u); ctx.fillStyle = '#ff7a3a'; disc(ctx, x + 8 * u, y + 10.5 * u, 2.5 * u); ctx.fillStyle = '#ffd27a'; disc(ctx, x + 7.3 * u, y + 9.8 * u, u); }
 	else if (it.acc === 'wings') { ctx.fillStyle = '#f0d27a'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 9 * u); ctx.quadraticCurveTo(x + (8 + sd * 7) * u, y + 1 * u, x + (8 + sd * 6.5) * u, y + 10 * u); ctx.quadraticCurveTo(x + (8 + sd * 4) * u, y + 9 * u, x + (8 + sd * 3) * u, y + 13 * u); ctx.closePath(); ctx.fill(); } ctx.fillStyle = '#fff3c4'; disc(ctx, x + 8 * u, y + 9 * u, 1.5 * u); }
 	else if (it.acc === 'float') { ctx.fillStyle = '#c56a8f'; ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 3 * u); ctx.lineTo(x + 11 * u, y + 3 * u); ctx.lineTo(x + 13.5 * u, y + 13 * u); ctx.quadraticCurveTo(x + 8 * u, y + 11 * u, x + 2.5 * u, y + 13 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f0d27a'; disc(ctx, x + 8 * u, y + 3.5 * u, 1.3 * u); }
 	else if (it.acc === 'light') { line(5, 3, 8, 8, 0.7, '#9aa1b0'); line(11, 3, 8, 8, 0.7, '#9aa1b0'); ctx.fillStyle = '#ffd86b'; disc(ctx, x + 8 * u, y + 10.5 * u, 3 * u); ctx.fillStyle = '#fff6c8'; disc(ctx, x + 7.2 * u, y + 9.8 * u, 1.1 * u); }
@@ -294,7 +296,7 @@ export function makeRenderer(canvas) {
 	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
 	const MOB_COL = { raider: ['#a8483a', '#6a2a22'], raidcaptain: ['#d0a040', '#7a5a1a'], duskstalker: ['#3a2f4a', '#1f1a2c'], nightwing: ['#5a2f4a', '#3a1f30'], mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
 	// the people: the body's own soft shape, each in their colours, with their name over them when you are near
-	const FOLK_COL = { mercenary: ['#7a3a32', '#d0a040', '#3a2a22'], smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
+	const FOLK_COL = { tinkerer: ['#3f6a8a', '#ffd86b', '#c0c8d0'], mercenary: ['#7a3a32', '#d0a040', '#3a2a22'], smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
 	function folk(s, camX, camY, time) {
 		for (const f of s.folk) {
 			if (f.away) continue;

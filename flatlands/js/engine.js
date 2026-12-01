@@ -38,6 +38,7 @@ import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
 import { HART, BLIGHT, WYRM, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, wyrmOf, callWyrm } from './boss.js';
 import { MARKS } from './marks.js';
+import { TINKER, COMBOS, comboOf, combosIn } from './tinker.js';
 import { F as FISH, CATCH, QUEST_FISH, newFish, useRod, stepFish, openCrate, questFish, questOpen, tableAt } from './fish.js';
 import { WX, weather, weatherAt, spellAt, spellOf } from './weather.js';
 import { R as RAID, newRaid, startRaid as beginRaid, stepRaid } from './raid.js';
@@ -163,7 +164,7 @@ export function setWall(s, x, y, v) { if (s.walls.inb(x, y) && s.walls.get(x, y)
 const wake = (s, x, y) => { if (!s.tiles.inb(x, y) || !KINDS[kindOf(s.tiles.get(x, y))].falls) return; const c = y * s.w + x; let i = 0; while (i < s.falling.length && s.falling[i] < c) i++; if (s.falling[i] !== c) s.falling.splice(i, 0, c); };
 
 /** What the accessories worn do: { swift, spring, jump2, float, dash, light } (1 for each that is on). */
-export function gearOf(s) { const g = {}; for (let i = 3; i < 8; i++) { const st = s.equip[i]; if (st) g[ITEMS[st.k].acc] = 1; } return g; }
+export function gearOf(s) { const g = {}; for (let i = 3; i < 8; i++) { const st = s.equip[i]; if (st) for (const a of String(ITEMS[st.k].acc).split('+')) g[a] = 1; } return g; }   // (a combined accessory names both: 'swift+dash')
 
 export const bodyCentre = (p) => ({ x: (p.x + (M.W >> 1)) >> 8, y: (p.y + (M.H >> 1)) >> 8 });   // px
 /** Where the view's top-left corner wants to be (px), eased. */
@@ -286,7 +287,8 @@ function hands(s, held, hit) {
 	if (it && it.weapon && !s.used && !(a.ok && worked)) attack(s, it, a.x, a.y, held, hit, slot.m || '');   // (a weapon needs nothing in reach)
 	if (held('use') && it && a.ok && !s.used) {
 		if (it.tool === 'pick') {
-			if (kind.id && kind.tier <= it.tier && !kind.thing && !worked) {
+			if (kind.key === 'emberite' && kind.tier <= it.tier && !gearOf(s).magma) { if (hit('use')) note(s, c.x, c.y - 20, 'Too hot to mine without a magma charm', 'hurt'); }   // (plan section 3: emberite needs magma resistance)
+			else if (kind.id && kind.tier <= it.tier && !kind.thing && !worked) {
 				if (s.mine.x !== a.tx || s.mine.y !== a.ty) s.mine = { x: a.tx, y: a.ty, work: 0 };
 				s.mine.work += it.power; mining = true;
 				if (s.mine.work >= kind.hard) { breakTile(s, a.tx, a.ty); s.mine = { x: -1, y: -1, work: 0 }; }
@@ -446,6 +448,7 @@ export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { WYRM, wyrmOf, callWyrm, dawnstoneCells, redMoon };
+export { TINKER, COMBOS, comboOf, combosIn };
 export { FISH, CATCH, QUEST_FISH, questFish, questOpen, tableAt };
 export { RAID, WX, weather, weatherAt, spellAt, spellOf };
 /** Begins the Raider Warband now (a test's hand; the game's own beginning is raid.js stepRaid). */

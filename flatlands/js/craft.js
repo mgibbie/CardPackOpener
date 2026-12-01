@@ -134,6 +134,8 @@ const list = [
 	R('purify_powder', 3, 'pot', ['sunpetal', 1], ['frostcap', 1]),
 	// ---- fishing
 	R('fishing_rod', 1, 'workbench', ['wood', 8], ['vine', 3]),
+	// ---- magma resistance
+	R('magma_charm', 1, 'anvil', ['cinder', 15], ['glassrock', 6], ['moon_bar', 3]),
 	// ---- the Blight Heart again, and tier 5: blightsteel
 	R('blight_censer', 1, 'anvil', ['witherstone', 20], ['moon_bar', 4], ['mirebell', 3]),
 	R('pick_blight', 1, 'anvil', ['blightsteel', 14], ['wood', 4]),

@@ -35,6 +35,7 @@ export const FOLK = Object.freeze({
 	trader: { name: 'The Trader', needs: 'you to have carried ' + N.COINS + ' coins', when: (s) => count(s.inv, 'coin') >= N.COINS },
 	herbalist: { name: 'The Herbalist', needs: 'you to have gathered ' + N.HERBS + ' kinds of herb', when: (s) => herbKinds(s) >= N.HERBS },
 	mercenary: { name: 'The Mercenary', needs: 'the Raider Warband to be broken', when: (s) => !!(s.raid && s.raid.st === 2) },
+	tinkerer: { name: 'The Tinkerer', needs: 'you to carry an old gear from the sunken tower', when: (s) => count(s.inv, 'old_gear') >= 1 },
 	smith: { name: 'The Smith', needs: 'the Bramble Hart to be beaten', when: (s) => !!(s.beaten && s.beaten.hart) },
 });
 export const FOLK_KEYS = Object.freeze(Object.keys(FOLK));
