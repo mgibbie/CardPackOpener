@@ -3102,6 +3102,116 @@ async function descentView() {
       list('Signed in, your friends can watch a run live: their page runs the same engine on your buttons.', 'Every finished run is kept as a replay (the last 20 on the device), with a link to the moment it ended.', 'A replay made on older rules plays on those rules.')));
 }
 
+// ---------------------------------------------------------------- Flatlands (#/flatlands)
+// The dig-and-build sandbox. Every table is built from the game's own modules (flatlands/js: engine.js re-exports the
+// items, recipes, creatures, bosses, people, shops, modifiers, milestones and events' numbers; move.js the body's), so
+// a rules change shows here by itself.
+let flatlandsPromise = null;
+function loadFlatlands() {
+  const mod = (f) => import('../flatlands/js/' + f + CB);
+  if (!flatlandsPromise) flatlandsPromise = Promise.all(['engine.js', 'items.js', 'move.js', 'tiles.js', 'pets.js', 'wither.js'].map(mod)).then(([E, IT, MV, TL, PT, WI]) => ({ E, IT, MV, TL, PT, WI }));
+  return flatlandsPromise;
+}
+async function flatlandsView() {
+  content.replaceChildren(h('h1', null, 'Flatlands'), h('p', { class: 'muted' }, 'Loading…'));
+  let G;
+  try { G = await loadFlatlands(); } catch (e) { return content.replaceChildren(h('h1', null, 'Flatlands'), h('p', null, 'Could not load the game\'s rules: ' + e.message)); }
+  const { E, IT, MV, TL, PT, WI } = G, M = MV.M, ITEMS = E.ITEMS, V = E.V;
+  const table = (head, rows, cls) => h('table', cls ? { class: cls } : null,
+    h('thead', null, h('tr', null, ...head.map(c => h('th', null, c)))),
+    h('tbody', null, ...rows.map(r => h('tr', r.attrs || null, ...(r.cells || r).map(c => h('td', null, c))))));
+  const section = (id, title, sub, ...kids) => h('section', { class: 'lp-tier', id: 'fl-' + id },
+    h('div', { class: 'lp-tier-head' }, h('h2', null, title), sub ? h('p', { class: 'muted' }, sub) : null), ...kids);
+  const list = (...items) => h('ul', null, ...items.map(i => h('li', null, ...(Array.isArray(i) ? i : [i]))));
+  const b = t => h('b', null, t);
+  const n = (v) => Number(v).toLocaleString('en');
+  const sec = (ticks) => { const s = ticks / 60; return (Number.isInteger(s) ? s : s.toFixed(1)) + ' s'; };
+  const name = (k) => (ITEMS[k] ? ITEMS[k].name : k);
+  const needs = (r) => r.need.map(([k, q]) => q + ' ' + name(k).toLowerCase()).join(', ');
+  const STATION = { '': 'By hand', workbench: 'Workbench', furnace: 'Furnace', anvil: 'Anvil', pot: 'Brewing pot' };
+  const items = Object.values(ITEMS);
+  // ---- stars
+  const marks = Object.entries(E.MARKS), total = marks.reduce((a, [, m]) => a + m.stars, 0);
+  // ---- gear
+  const picks = items.filter(i => i.tool === 'pick').sort((a, c) => a.tier - c.tier);
+  const ORE = ['copperleaf', 'ironbark', 'moonsilver', 'emberite', 'blightsteel'];
+  const weapons = items.filter(i => i.weapon).sort((a, c) => a.weapon.localeCompare(c.weapon) || a.dmg - c.dmg);
+  const STYLE = { blade: 'Blade', bow: 'Bow', staff: 'Staff' };
+  const sets = [...new Set(items.filter(i => i.armour).map(i => i.set))];
+  const accs = items.filter(i => i.acc), hooks = items.filter(i => i.hook), rods = items.filter(i => i.calls);
+  const ACC = { swift: 'run a quarter faster', spring: 'jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you', wings: 'hold Jump in the air to fly a short way', magma: 'magma burns a quarter as much; emberite can be mined' };
+  // ---- creatures and bosses
+  const mobs = Object.entries(E.MOBS).filter(([, d]) => !d.boss && !d.part);
+  const MOVE = { hop: 'hops', run: 'runs', fly: 'flies', crawl: 'crawls' };
+  const bosses = [
+    ['hart', 'The Bramble Hart', E.HART.HP, E.HART.DMG, 'Comes by itself at ' + E.HART.FROM_HOUR + ':00 once you have ' + E.HART.NEEDS_HP + ' health, or to an antler charm. It charges; a wall stuns it. It throws thorns.', 'Moonsilver shows in the Underdeep; the Smith comes.'],
+    ['blight', 'The Blight Heart', E.BLIGHT.HP, E.BLIGHT.DMG, 'Break the Withering\'s ' + E.BLIGHT.HEARTS + ' small hearts with a copperleaf pick or better; later, a blight censer wakes it again. It does not move: rings of ' + E.BLIGHT.BOLTS + ' bolts, and crawlers.', E.BLIGHT.STEEL + ' blightsteel each time; the Withering spreads a third as fast.'],
+    ['wyrm', 'The Ashen Wyrm', E.WYRM.HP, E.WYRM.DMG, 'An ember idol, used in the Ashen Depths. A head and ' + E.WYRM.COILS + ' coils that swim through rock; a blow to any coil is a blow to it.', 'The Turning.'],
+  ];
+  // ---- people
+  const folk = Object.entries(E.FOLK);
+  const DOES = { wayfarer: 'Gives the next tip worth knowing; says what a thing is made into; wants one kind of fish a day.', trader: 'Buys and sells.', herbalist: 'Sells herbs, draughts, purify powder and the brewing pot.', smith: 'Sells arrows; reforges a weapon\'s modifier for coins.', mercenary: 'Sells a crossbow and barbed arrows.', tinkerer: 'Makes one accessory of two, for ' + E.TINKER.COST + ' coins.' };
+  const stockOf = (who) => E.STOCK.filter(q => q.who === who).map(q => name(q.k) + ' ' + q.price).join(', ');
+  // ---- recipes, by station
+  const byStation = Object.keys(STATION).map(at => [at, E.RECIPES.filter(r => r.at === at)]);
+  // ---- the body
+  const pxs = (sub) => Math.round(sub / 256 * 60) + ' px/s';
+  let rise = 0; for (let v = M.JUMP; v > 0; v -= M.GRAV_UP) rise += v; rise /= 256;
+  const moveRows = [
+    ['Run', pxs(M.RUN) + ' (' + (M.RUN / 256 * 60 / 16).toFixed(1) + ' tiles/s)'], ['A full jump rises', rise.toFixed(0) + ' px (' + (rise / 16).toFixed(1) + ' tiles)'],
+    ['The body', (M.W / 256) + ' × ' + (M.H / 256) + ' px (a tile is 16)'], ['A fall hurts past', V.FALL_FREE + ' tiles: ' + V.FALL_PER + ' health for each tile more'],
+    ['Safe after a blow for', sec(V.SAFE)], ['Magma', V.MAGMA + ' health every ' + sec(V.MAGMA_EVERY)], ['Health', V.HP + ', up to ' + V.HP_CAP + ' (a life shard: +' + V.HP_STEP + ')'], ['Mana', V.MANA + ', up to ' + V.MANA_CAP + ' (a mana star: +' + V.MANA_STEP + ')'],
+    ['Mana comes back', 'a point every ' + V.MANA_EVERY + ' ticks moving, every ' + V.MANA_STILL + ' standing still'], ['A day', (E.DAY / 3600) + ' minutes; night from ' + V.NIGHT_FROM + ':00 to ' + V.NIGHT_TO + ':00'],
+    ['Gilded wings', M.WINGS + ' ticks of flight'], ['The pack', E.SLOTS + ' slots, ' + E.HOTBAR + ' of them the hotbar; a chest holds ' + IT.CHEST_SLOTS],
+  ];
+  const world = [
+    ['The world', E.WORLD.W + ' × ' + E.WORLD.H + ' tiles, made from a seed'], ['The Ashen Depths begin', 'about ' + E.WORLD.ASH + ' tiles down'],
+    ['A Red Moon', 'about 1 night in 8: twice as many creatures may be about'], ['Weather', E.WX.SPELLS + ' spells a day: about ' + E.WX.RAIN + '% rain, ' + E.WX.WIND + '% wind'],
+    ['The Raider Warband', 'at ' + E.RAID.HOUR + ':00 once ' + E.RAID.PEOPLE + ' people have homes: waves of ' + E.RAID.WAVES.join(', ') + ', and a captain'],
+    ['The Withering', WI.W.LOOKS + ' cells looked at every ' + sec(WI.W.EVERY) + '; never within ' + WI.W.KEEP + ' tiles of the start'],
+    ['A room is a home at', E.ROOM.MIN + ' tiles of space, closed in, walled behind, with a door, a light, a table and a chair'],
+    ['Fishing', 'a cast reaches ' + E.FISH.CAST + ' tiles; a bite lasts ' + sec(E.FISH.BITE) + '; the Wayfarer pays ' + E.FISH.QUEST_COINS + ' coins for the day\'s fish'],
+  ];
+  content.replaceChildren(
+    h('h1', null, 'Flatlands'),
+    h('p', null, 'A dig-and-build sandbox: one wide world made from a seed, to mine, build in and make your own. People move into the homes you build; three bosses stand between you and the Turning. ',
+      h('a', { href: '../flatlands/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#flatlands' }, 'Learn it →')),
+    h('p', { class: 'muted' }, 'On this page: ', ...[['stars', 'stars'], ['ore', 'ore and picks'], ['bosses', 'bosses'], ['creatures', 'creatures'], ['weapons', 'weapons'], ['armour', 'armour'], ['worn', 'accessories'], ['people', 'people'], ['recipes', 'recipes'], ['numbers', 'the numbers']]
+      .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#fl-' + id, onclick: ppJump }, t)])),
+    section('stars', 'Stars', total + ' in all. Each milestone pays once per account, whatever the world or the device.',
+      table(['Milestone', 'Stars'], marks.map(([k, m]) => ({ attrs: { 'data-mark': k }, cells: [m.name, String(m.stars)] })))),
+    section('ore', 'Ore and picks', 'Each ore asks the pick of the tier before it.',
+      table(['Tier', 'Ore', 'Its pick', 'Pick power', 'How it is found'], ORE.map((k, i) => {
+        const p = picks.find(q => q.tier === i + 1), kind = TL.KINDS.find(q => q.key === k);
+        const how = k === 'moonsilver' ? 'Shows in the Underdeep once the Bramble Hart is beaten.' : k === 'emberite' ? 'In the Ashen Depths; too hot to mine without a magma charm.' : k === 'blightsteel' ? 'Left by the Blight Heart: ' + E.BLIGHT.STEEL + ' each time.' : 'In the ground from the start.';
+        return { attrs: { 'data-ore': k }, cells: [String(i + 1), b(kind ? kind.name : name(k)), p ? p.name : '', p ? String(p.power) : '', how] };
+      })),
+      h('p', { class: 'muted' }, 'After the Turning, dawnstone shows in the deep stone.')),
+    section('bosses', 'Bosses', 'A health bar runs along the bottom while one is here. Each fight is kept as a replay, and friends watching can bet on it.',
+      table(['Boss', 'Health', 'Touch', 'How it comes, and how it fights', 'Beaten'], bosses.map(r => ({ attrs: { 'data-boss': r[0] }, cells: [b(r[1]), n(r[2]), String(r[3]), r[4], r[5]] })))),
+    section('creatures', 'Creatures', mobs.length + ' kinds, each with one way of moving.',
+      table(['Creature', 'Health', 'Touch', 'Moves', 'Leaves'], mobs.map(([k, d]) => ({ attrs: { 'data-mob': k }, cells: [b(d.name.charAt(0).toUpperCase() + d.name.slice(1)), String(d.hp), String(d.dmg), (MOVE[d.move] || d.move) + (d.night ? ', by night' : '') + (d.raid ? ', with the Warband' : ''), d.coin[0] + ' to ' + d.coin[1] + ' coins' + (d.drop ? ', sometimes ' + name(d.drop[0]).toLowerCase() : '')] }))),
+      h('h3', null, 'Familiars'), table(['Familiar', 'A blow', 'Moves', 'Its rod'], Object.entries(PT.PETS).map(([k, d]) => { const rod = rods.find(q => q.calls === k); return { attrs: { 'data-pet': k }, cells: [b(d.name.charAt(0).toUpperCase() + d.name.slice(1)), String(d.dmg), MOVE[d.move] || d.move, rod ? rod.name + ' (' + rod.mana + ' mana)' : '' ] }; }))),
+    section('weapons', 'Weapons', 'Every weapon has a ' + E.BASE_CRIT + '% chance of a blow that counts double. One made or found may carry a modifier; the Smith rolls it again for coins.',
+      table(['Weapon', 'Style', 'Damage', 'Notes'], weapons.map(w => ({ attrs: { 'data-weapon': w.key }, cells: [b(w.name), STYLE[w.weapon], String(w.dmg), w.weapon === 'staff' ? w.mana + ' mana a bolt' : w.weapon === 'bow' ? 'shoots ' + (w.ammo === 'pebble' ? 'pebbles' : 'arrows') : w.reach ? 'long reach' : ''] }))),
+      h('h3', null, 'Ammunition'), table(['', 'Adds'], items.filter(i => i.ammo && !i.weapon).map(a => [a.name, '+' + a.dmg])),
+      h('h3', null, 'Modifiers'), table(['Modifier', 'What it does'], Object.entries(E.MODS).map(([k, m]) => ({ attrs: { 'data-mod': k }, cells: [b(m.name), m.says] })))),
+    section('armour', 'Armour', 'A set worn whole adds its bonus. Half your defence comes off each blow.',
+      table(['Set', 'Head', 'Body', 'Legs', 'Bonus', 'Worn whole'], sets.map(st => { const p = (sl) => items.find(i => i.set === st && i.armour === sl).def; return { attrs: { 'data-set': st }, cells: [b(items.find(i => i.set === st && i.armour === 'chest').name.replace(/ (mail|breastplate)$/, '')), String(p('helm')), String(p('chest')), String(p('legs')), '+' + IT.SET_BONUS[st], String(p('helm') + p('chest') + p('legs') + IT.SET_BONUS[st])] }; }))),
+    section('worn', 'Accessories and hooks', 'Five accessory slots and one hook. What accessories do stacks.',
+      table(['Accessory', 'Worn, you…'], accs.map(a => ({ attrs: { 'data-acc': a.key }, cells: [b(a.name), a.acc.split('+').map(x => ACC[x] || x).join('; ')] }))),
+      h('h3', null, 'The Tinkerer\'s work'), table(['Two', 'Make'], E.COMBOS.map(c => [name(c.a) + ' and ' + name(c.b).toLowerCase(), b(name(c.out))])),
+      h('h3', null, 'Hooks'), table(['Hook', 'Reaches'], hooks.map(k => [k.name, k.range + ' tiles']))),
+    section('people', 'People', 'Each moves into a free room that is a home, behind a door near you.',
+      table(['Person', 'Comes when', 'Does', 'Sells (coins)'], folk.map(([k, f]) => ({ attrs: { 'data-folk': k }, cells: [b(f.name), k === 'wayfarer' ? 'there is a home' : f.needs.replace(/^you to /, 'you ').replace(/ to be /, ' is '), DOES[k] || '', stockOf(k)] })))),
+    section('recipes', 'Recipes', E.RECIPES.length + ' in all.',
+      ...byStation.map(([at, rs]) => h('div', { 'data-station': at || 'hand' }, h('h3', null, STATION[at] + ' (' + rs.length + ')'),
+        table(['Makes', 'From'], rs.map(r => [h('span', null, b(name(r.out)), r.n > 1 ? ' ×' + r.n : ''), needs(r)]), 'fl-wiki-recipes')))),
+    section('numbers', 'The numbers', 'Read from the game as it is now. A tick is 1/60 s. None of them has been tuned by play yet.',
+      h('h3', null, 'You'), table(['', ''], moveRows.map((r, i) => ({ attrs: { 'data-move': String(i) }, cells: r }))),
+      h('h3', null, 'The world'), table(['', ''], world.map((r, i) => ({ attrs: { 'data-world': String(i) }, cells: r })))));
+}
+
 // ---------------------------------------------------------------- Rainbow Pets (#/rainbow-pets)
 // Daniel Espinoza's color-mixing card game. Every table is built from the game's own modules (rainbowpets/js/rules.js:
 // mix(), the deck, the options; pets.js: the Pets and their powers; solo.js: the Painter's Path and its stars), so a
@@ -4644,6 +4754,7 @@ function route() {
   if (section === 'poketactica') return poketacticaView();
   if (section === 'rainbow-pets') return rainbowPetsView();
   if (section === 'descent') return descentView();
+  if (section === 'flatlands') return flatlandsView();
   if (section === 'pokermon-jokers') return id ? pokermonJokerDetail(id) : pokermonJokersView();
   if (section === 'search') return globalSearchView();
   notFound();
