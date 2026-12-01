@@ -18,6 +18,7 @@ import { T, isSolid } from './tiles.js';
 import { M, boxHits } from './move.js';
 import { layerAt } from './world.js';
 import { hurt, note, hour, isNight, V, DAY } from './vitals.js';
+import { near, some } from './seats.js';
 
 const TS = T * SUB;
 export const HART = Object.freeze({
@@ -222,22 +223,30 @@ export function hartDown(s, m, tx, ty) {
 
 /** The boss's tick, after the creatures': its coming and going, and its thorns. */
 export function stepBoss(s, spawnMob) {
-	const m = hartOf(s), p = s.p;
+	const m = hartOf(s);
+	if (m) near(s, m.x, m.y);
+	let p = s.p;
 	if (m) {
 		const why = s.dead > 0 ? 'you fell' : Math.abs(m.x - p.x) > HART.FAR * TS || Math.abs(m.y - p.y) > HART.FAR * TS ? 'far' : m.own && !isNight(s) ? 'dawn' : '';
 		if (why) { m.hp = -1; s.mobs = s.mobs.filter((q) => q !== m); s.thorns = []; note(s, (p.x >> 8) + 6, (p.y >> 8) - 14, 'The Bramble Hart goes back among the trees.', 'hurt'); }
-	} else if (!s.calm && !s.beaten.hart && s.dead === 0 && s.hpMax >= HART.NEEDS_HP && isNight(s) && hour(s) >= HART.FROM_HOUR && s.hartDay !== dayOf(s) && s.world && s.world.surface && s.t % 60 === 0) {
-		const tx = clamp(fdiv(p.x, TS), 0, s.w - 1), ty = fdiv(p.y, TS);
-		if (layerAt(s.world, tx, ty) === 'surface' && callHart(s, spawnMob, 1)) s.hartDay = dayOf(s);
+	} else if (!s.calm && !s.beaten.hart && isNight(s) && hour(s) >= HART.FROM_HOUR && s.hartDay !== dayOf(s) && s.world && s.world.surface && s.t % 60 === 0) {
+		// (it comes to the first player who is strong enough and under the sky)
+		some(s, () => {
+			if (s.dead > 0 || s.hpMax < HART.NEEDS_HP) return false;
+			const tx = clamp(fdiv(s.p.x, TS), 0, s.w - 1), ty = fdiv(s.p.y, TS);
+			if (layerAt(s.world, tx, ty) !== 'surface' || !callHart(s, spawnMob, 1)) return false;
+			s.hartDay = dayOf(s);
+			return true;
+		});
 	}
-	{ const wy = wyrmOf(s); if (wy && (s.dead > 0 || Math.abs(wy.x - p.x) > WYRM.FAR * TS || Math.abs(wy.y - p.y) > WYRM.FAR * TS)) { wy.hp = -1; s.mobs = s.mobs.filter((q) => q !== wy && q.k !== 'wyrmbody'); s.thorns = []; note(s, (p.x >> 8) + 6, (p.y >> 8) - 14, 'The Ashen Wyrm sinks back into the ash.', 'hurt'); } }
+	{ const wy = wyrmOf(s); if (wy) near(s, wy.x, wy.y); p = s.p; if (wy && (s.dead > 0 || Math.abs(wy.x - p.x) > WYRM.FAR * TS || Math.abs(wy.y - p.y) > WYRM.FAR * TS)) { wy.hp = -1; s.mobs = s.mobs.filter((q) => q !== wy && q.k !== 'wyrmbody'); s.thorns = []; note(s, (p.x >> 8) + 6, (p.y >> 8) - 14, 'The Ashen Wyrm sinks back into the ash.', 'hurt'); } }
 	// thorns: they fall, and prick
 	for (const a of s.thorns) {
 		a.vy += a.g === undefined ? HART.THORN_G : a.g; a.t--;   // (a blight bolt flies straight)
 		for (let i = 0; i < 2 && a.t > 0; i++) {
 			a.x += a.vx >> 1; a.y += a.vy >> 1;
 			if (!s.tiles.inb(fdiv(a.x, TS), fdiv(a.y, TS)) || boxHits(s.tiles, a.x - SUB, a.y - SUB, 2 * SUB, 2 * SUB)) { a.t = 0; break; }
-			if (s.dead === 0 && a.x >= p.x && a.x < p.x + M.W && a.y >= p.y && a.y < p.y + M.H) { hurt(s, a.dmg || HART.THORN_DMG, 'were killed by ' + (a.by || 'the Bramble Hart'), sign(a.vx) || 1); a.t = 0; }
+			if (some(s, () => s.dead === 0 && a.x >= s.p.x && a.x < s.p.x + M.W && a.y >= s.p.y && a.y < s.p.y + M.H)) { hurt(s, a.dmg || HART.THORN_DMG, 'were killed by ' + (a.by || 'the Bramble Hart'), sign(a.vx) || 1); a.t = 0; }
 		}
 	}
 	if (s.thorns.some((a) => a.t <= 0)) s.thorns = s.thorns.filter((a) => a.t > 0);
