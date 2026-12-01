@@ -15,7 +15,8 @@ import { RECIPES } from './craft.js';
 import { OPS, SLOT, act, canCraft, nearStation, defence } from './pack.js';
 import { drawIcon } from './draw.js';
 import { housing, FOLK, tip } from './npc.js';
-import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
+import { STOCK, WORTH, canBuy, trades, talkingTo, reforgeCost } from './shop.js';
+import { MODS, dmgOf, critOf, modName } from './mods.js';
 import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -25,13 +26,13 @@ const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory',
 const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 
 /** What an item is, in a line. */
-export function describe(key) {
+export function describe(key, m = '') {
 	const it = ITEMS[key];
 	if (!it) return '';
 	const bits = [];
 	if (it.tool === 'pick') bits.push('pick power ' + it.power, it.tier ? 'breaks tier ' + (it.tier + 1) + ' ore' : 'breaks copperleaf');
 	if (it.tool === 'hammer') bits.push('cuts blocks, takes up furniture and walls');
-	if (it.weapon) bits.push(it.dmg + ' damage', it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : 'blade');
+	if (it.weapon) bits.push(dmgOf(it, m) + ' damage', critOf(m) + '% crit', ...(MODS[m] ? [MODS[m].says] : []), it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : 'blade');
 	if (it.ammo && !it.weapon) bits.push('+' + it.dmg + ' damage');
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
@@ -39,7 +40,7 @@ export function describe(key) {
 	if (it.summon) bits.push('used from the hand, it calls the Bramble Hart');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');
-	return it.name + (bits.length ? ': ' + bits.join(', ') : '');
+	return modName(m, it.name) + (bits.length ? ': ' + bits.join(', ') : '');
 }
 const needsText = (r) => r.need.map(([k, n]) => n + ' ' + ITEMS[k].name.toLowerCase()).join(', ') + (r.at ? ', at ' + STATION_NAME[r.at] : '');
 
@@ -88,7 +89,8 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function setFocus(e) { if (focus) focus.classList.remove('fl-focus'); focus = e; if (e) { e.classList.add('fl-focus'); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); hint(e); } }
 	function hint(e) {
 		const s = state();
-		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)), sells = st && Number(e.dataset.id) < SLOTS && trades(talkingTo(s)); say(st ? describe(st.k) + (sells ? (WORTH[st.k] ? ' — sells for ' + WORTH[st.k] + (st.n > 1 ? ' each' : '') : ' — nobody buys this') : '') : e.getAttribute('aria-label')); }
+		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)), sells = st && Number(e.dataset.id) < SLOTS && trades(talkingTo(s)); say(st ? describe(st.k, st.m) + (sells ? (WORTH[st.k] ? ' — sells for ' + WORTH[st.k] + (st.n > 1 ? ' each' : '') : ' — nobody buys this') : '') : e.getAttribute('aria-label')); }
+		else if (e.dataset.f != null) say('The Smith rolls this weapon\'s modifier again. It will not be the one it has.');
 		else if (e.dataset.b != null) { const q = STOCK[Number(e.dataset.b)]; say(describe(q.k) + ' — ' + q.price + ' coins. You can buy ' + canBuy(s, Number(e.dataset.b)) + '.'); }
 		else if (e.dataset.r != null) { const r = RECIPES[Number(e.dataset.r)]; say(ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '') + ' — needs ' + needsText(r)); }
 		else if (e === bHalf) say('The next move takes half the stack.');
@@ -137,6 +139,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), false);
 		else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), false);
 		else if (b.dataset.b != null) pressBuy(Number(b.dataset.b), false);
+		else if (b.dataset.f != null) { const s = state(), st = stackAt(s, Number(b.dataset.f)); if (st && s.inv.reduce((n, q) => n + (q && q.k === 'coin' ? q.n : 0), 0) >= reforgeCost(st.k)) { send(act(OPS.REFORGE, Number(b.dataset.f))); sfx.play('chips1', 0.9, 0.6); } else sfx.play('cancel', 1, 0.5); return; }
 		else if (b === bHalf) half = !half;
 		else if (b === bSort) { send(act(OPS.SORT)); sel = -1; }
 		else if (b === bStack) { send(act(OPS.STACK)); sel = -1; }
@@ -151,7 +154,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	panel.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') hint(b); });
 
 	function paintSlot(s, id) {
-		const v = slots.get(id), st = stackAt(s, id), sig = (st ? st.k + ':' + st.n : '') + (id === sel ? '*' : '') + (id === s.sel ? '#' : '');
+		const v = slots.get(id), st = stackAt(s, id), sig = (st ? st.k + ':' + st.n + (st.m ? ':' + st.m : '') : '') + (id === sel ? '*' : '') + (id === s.sel ? '#' : '');
 		if (sig === v.sig) return;
 		v.sig = sig;
 		const c = v.canvas.getContext('2d'); c.clearRect(0, 0, 48, 48);
@@ -180,7 +183,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	}
 	/** Someone you are talking to: what they say, what they sell; the Wayfarer tells what the thing you picked makes. */
 	function paintTalk(s, who) {
-		const coins = s.inv.reduce((n, st) => n + (st && st.k === 'coin' ? st.n : 0), 0), picked = sel >= 0 && stackAt(s, sel) ? stackAt(s, sel).k : '';
+		const coins = s.inv.reduce((n, st) => n + (st && st.k === 'coin' ? st.n : 0), 0), pst = sel >= 0 ? stackAt(s, sel) : null, picked = pst ? pst.k + (pst.m ? ':' + pst.m : '') : '';
 		const lines = STOCK.map((q, i) => (q.who === who ? i : -1)).filter((i) => i >= 0);
 		const sig = who + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
 		if (sig === talkSig) return;
@@ -195,9 +198,14 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 			b.append(c, text); talk.append(b);
 			if (keep === String(i)) setFocus(b);
 		}
+		if (who === 'smith') {   // reforging: the weapon picked in the pack, its modifier rolled again
+			const ok = pst && sel < SLOTS && ITEMS[pst.k].weapon, cost = ok ? reforgeCost(pst.k) : 0;
+			talk.append(el('p', 'fl-note fl-uses', ok ? 'I can work ' + modName(pst.m, ITEMS[pst.k].name).toLowerCase() + ' over: what comes out is the forge\'s to say.' : 'Pick a weapon in your pack, and I will work it over: a new modifier, for coins.'));
+			if (ok) { const b = el('button', 'fl-rec fl-nav' + (coins >= cost ? '' : ' fl-dim')); b.dataset.f = String(sel); const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), pst.k, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', 'Reforge'), el('span', 'fl-rec-need', cost + ' coin' + (cost === 1 ? '' : 's'))); b.append(c, text); talk.append(b); if (focus && focus.dataset.f != null) setFocus(b); }
+		}
 		if (who === 'wayfarer') {
-			const uses = picked ? RECIPES.filter((r) => r.need.some(([k]) => k === picked)) : [];
-			talk.append(el('p', 'fl-note fl-uses', !picked ? 'Pick a thing in your pack, and I will tell you what is made with it.' : uses.length ? ITEMS[picked].name + ' goes into:' : 'Nothing I know of is made with ' + ITEMS[picked].name.toLowerCase() + '.'));
+			const uses = pst ? RECIPES.filter((r) => r.need.some(([k]) => k === pst.k)) : [];
+			talk.append(el('p', 'fl-note fl-uses', !pst ? 'Pick a thing in your pack, and I will tell you what is made with it.' : uses.length ? ITEMS[pst.k].name + ' goes into:' : 'Nothing I know of is made with ' + ITEMS[pst.k].name.toLowerCase() + '.'));
 			for (const r of uses) { const row = el('div', 'fl-rec fl-use'); const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), r.out, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '')), el('span', 'fl-rec-need', needsText(r))); row.append(c, text); talk.append(row); }
 		}
 		if (focus && !focus.isConnected) setFocus(grid.firstChild);

@@ -27,6 +27,7 @@ import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
 import { hurt, note, isNight } from './vitals.js';
 import { HART, thinkHart, hartDown } from './boss.js';
+import { dmgOf, critOf, cdOf } from './mods.js';
 
 const TS = T * 256, SUB = 256;
 export const MOBS = Object.freeze({
@@ -93,13 +94,13 @@ function bring(s) {
 }
 
 /** A blow to a creature. -> the harm done */
-export function hitMob(s, m, dmg, push) {
+export function hitMob(s, m, dmg, push, crit = 0) {
 	if (m.safe > 0 || m.hp <= 0) return 0;
-	const d = MOBS[m.k], n = Math.max(1, dmg - d.def);
+	const d = MOBS[m.k], n = Math.max(1, (crit ? dmg * 2 : dmg) - d.def);   // (a blow that counts double)
 	m.hp -= n; m.safe = C.SAFE;
 	if (!d.boss) { m.vx = push * (d.move === 'crawl' ? 200 : 480); if (d.move !== 'fly' && d.move !== 'crawl') m.vy = -360; }   // (a boss is not knocked about)
 	//   // (what crawls is heavy: a blow barely moves it)
-	note(s, (m.x >> 8) + (d.w >> 1), m.y >> 8, n, 'hit');
+	note(s, (m.x >> 8) + (d.w >> 1), m.y >> 8, crit ? n + '!' : n, crit ? 'crit' : 'hit');
 	if (m.hp <= 0) {
 		const tx = fdiv(m.x + ((d.w * SUB) >> 1), TS), ty = fdiv(m.y + d.h * SUB - 1, TS), coins = d.coin[0] + roll(s, d.coin[1] - d.coin[0] + 1);
 		if (d.boss) hartDown(s, m, tx, ty); else s.drops.push({ x: tx, y: ty, k: 'coin', n: coins });
@@ -182,7 +183,7 @@ export function stepMobs(s) {
 			a.x += a.vx >> 1; a.y += a.vy >> 1;
 			const tx = fdiv(a.x, TS), ty = fdiv(a.y, TS);
 			if (!s.tiles.inb(tx, ty) || boxHits(s.tiles, a.x - SUB, a.y - SUB, 2 * SUB, 2 * SUB)) { a.t = 0; break; }
-			for (const m of s.mobs) { const [x, y, w, h] = box(m); if (m.hp > 0 && a.x >= x && a.x < x + w && a.y >= y && a.y < y + h) { hitMob(s, m, a.dmg, sign(a.vx) || 1); a.t = 0; break; } }
+			for (const m of s.mobs) { const [x, y, w, h] = box(m); if (m.hp > 0 && a.x >= x && a.x < x + w && a.y >= y && a.y < y + h) { hitMob(s, m, a.dmg, sign(a.vx) || 1, a.crit || 0); a.t = 0; break; } }
 		}
 	}
 	if (s.shots.some((a) => a.t <= 0)) s.shots = s.shots.filter((a) => a.t > 0);
@@ -192,23 +193,24 @@ export function stepMobs(s) {
 }
 
 /** Use with a weapon in hand. `side`: the cursor's side of the body (-1 | 1); (ax, ay): the cursor from the body's centre, px. */
-export function attack(s, it, ax, ay, held, hit) {
+export function attack(s, it, ax, ay, held, hit, mod = '') {
+	const crit = () => (roll(s, 100) < critOf(mod) ? 1 : 0);   // (rolled only for a blow that lands, or an arrow let go)
 	if (s.swingCd > 0 || !held('use')) return false;
 	const p = s.p, cx = p.x + (M.W >> 1), cy = p.y + (M.H >> 1), side = ax < 0 ? -1 : ax > 0 ? 1 : p.face;
 	p.face = side;
 	if (it.weapon === 'blade') {
 		const reach = (it.reach ? C.REACH_SPEAR : C.REACH) * SUB, x0 = side > 0 ? cx : cx - reach;
-		s.swing = C.SWING; s.swingCd = C.SWING_CD + (it.dmg > 16 ? 10 : 0); s.swingSide = side;
-		for (const m of s.mobs) { const [x, y, w, h] = box(m); if (overlap(x0, cy - 22 * SUB, reach, 44 * SUB, x, y, w, h)) hitMob(s, m, it.dmg, side); }
+		s.swing = C.SWING; s.swingCd = cdOf(C.SWING_CD + (it.dmg > 16 ? 10 : 0), mod); s.swingSide = side;
+		for (const m of s.mobs) { const [x, y, w, h] = box(m); if (m.safe === 0 && m.hp > 0 && overlap(x0, cy - 22 * SUB, reach, 44 * SUB, x, y, w, h)) hitMob(s, m, dmgOf(it, mod), side, crit()); }
 		return true;
 	}
 	if (it.weapon === 'bow') {
 		const ammo = s.inv.find((st) => st && ITEMS[st.k].ammo === it.ammo && !ITEMS[st.k].weapon);
 		if (!ammo) { if (hit('use')) note(s, cx >> 8, p.y >> 8, it.ammo === 'pebble' ? 'No pebbles' : 'No arrows', 'hurt'); return false; }
-		const dmg = it.dmg + ITEMS[ammo.k].dmg, dx = ax || side, dy = ay, len = Math.max(1, isqrt(dx * dx + dy * dy));
+		const dmg = dmgOf(it, mod) + ITEMS[ammo.k].dmg, dx = ax || side, dy = ay, len = Math.max(1, isqrt(dx * dx + dy * dy));
 		spend(s.inv, ammo.k, 1);
-		s.shots.push({ x: cx, y: cy - 4 * SUB, vx: fdiv(dx * C.SHOT, len), vy: fdiv(dy * C.SHOT, len) - 120, dmg, t: C.SHOT_LIFE });
-		s.swingCd = C.BOW_CD - (it.ammo === 'pebble' ? 6 : 0); s.swing = 6; s.swingSide = side;
+		s.shots.push({ x: cx, y: cy - 4 * SUB, vx: fdiv(dx * C.SHOT, len), vy: fdiv(dy * C.SHOT, len) - 120, dmg, t: C.SHOT_LIFE, crit: crit() });
+		s.swingCd = cdOf(C.BOW_CD - (it.ammo === 'pebble' ? 6 : 0), mod); s.swing = 6; s.swingSide = side;
 		return true;
 	}
 	return false;

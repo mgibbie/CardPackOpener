@@ -38,9 +38,11 @@ import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
 import { HART, newBoss, stepBoss, callHart, hartOf } from './boss.js';
 import { MARKS } from './marks.js';
+import { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod } from './mods.js';
+import { reforgeCost } from './shop.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, note, tickVitals, useBed, consume } from './vitals.js';
 
-export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
+export const RULES_REV = 2;   // 2: stage 6 (moonsilver, weapon modifiers, blows that count double)   // the rules a game is played on (a saved game keeps its own)
 export const FORMAT = 1;      // the snapshot's shape
 const TS = T * SUB;
 export const VIEW_W = 640, VIEW_H = 360;   // the camera is far out (plan section 0)
@@ -243,7 +245,7 @@ function hands(s, held, hit) {
 		s.used = 1;
 	}
 	if (a.ok && worked && (hit('alt') || (hit('use') && !(it && it.tool === 'hammer')))) { interact(s, a.tx, a.ty); s.used = 1; }
-	if (it && it.weapon && !s.used && !(a.ok && worked)) attack(s, it, a.x, a.y, held, hit);   // (a weapon needs nothing in reach)
+	if (it && it.weapon && !s.used && !(a.ok && worked)) attack(s, it, a.x, a.y, held, hit, slot.m || '');   // (a weapon needs nothing in reach)
 	if (held('use') && it && a.ok && !s.used) {
 		if (it.tool === 'pick') {
 			if (kind.id && kind.tier <= it.tier && !kind.thing && !worked) {
@@ -326,13 +328,13 @@ export function step(s, word) {
 }
 
 // ---------------------------------------------------------------- saving
-const slots = (arr) => arr.map((x) => (x ? { k: x.k, n: x.n } : null));
+const slots = (arr) => arr.map((x) => (x ? (x.m ? { k: x.k, n: x.n, m: x.m } : { k: x.k, n: x.n }) : null));   // (m: a weapon's modifier, mods.js)
 export function snapshot(s) {
 	const chunks = (which) => { const out = {}; for (const i of [...s.dirty[which]].sort((a, b) => a - b)) out[i] = s[which].chunkSnap(i); return out; };
 	return {
 		v: s.v, rev: s.rev, gen: s.gen, seed: s.seed, custom: s.custom, t: s.t, prev: s.prev,
 		size: s.custom ? { w: s.w, h: s.h } : null, spawn: { ...s.spawn },
-		p: { ...s.p }, inv: s.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: s.sel,
+		p: { ...s.p }, inv: slots(s.inv), sel: s.sel,
 		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), flow: [...s.flow].sort((a, b) => a - b), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
 		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
 		open: s.open, equip: slots(s.equip), used: s.used, hook: { ...s.hook },
@@ -353,7 +355,7 @@ export function restore(j) {
 		w: g.tiles.w, h: g.tiles.h, tiles: g.tiles, walls: g.walls, liquid: g.liquid,
 		dirty: { tiles: new Set(), walls: new Set(), liquid: new Set() },
 		// (a body saved before a stage has that stage's new parts at rest)
-		spawn: { ...j.spawn }, p: { ...makePlayer(0, 0), ...j.p }, inv: j.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: j.sel,
+		spawn: { ...j.spawn }, p: { ...makePlayer(0, 0), ...j.p }, inv: slots(j.inv), sel: j.sel,
 		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), flow: new Set(j.flow || []), aim: { ...j.aim }, stats: { mined: 0, placed: 0, crafted: 0, opened: 0, slain: 0, ...j.stats }, cam: { ...j.cam },
 		// (a save from before stage 2 has no chests and nothing worn)
 		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
@@ -389,6 +391,7 @@ export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { HART, callHart, hartOf, moonsilverCells };
+export { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod, reforgeCost };
 export { N, FOLK, folkAt, folkNear, tip, housing, findHome, roomAt, WHY, ROOM, STOCK, WORTH, canBuy, trades, talkingTo };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

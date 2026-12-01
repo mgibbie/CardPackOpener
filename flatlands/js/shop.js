@@ -11,6 +11,7 @@
 // nothing made from bought things can either (flatlands_shop_test checks both).
 import { ITEMS, give, fits, spend, count, SLOTS } from './items.js';
 import { RECIPES } from './craft.js';
+import { pickMod, roll } from './mods.js';
 
 const RAW = {
 	wood: 1, copperleaf: 3, ironbark: 6, moonsilver: 12, emberite: 20, crystal: 4, glassrock: 3,
@@ -74,6 +75,18 @@ export function buy(s, i, n) {
 	const q = STOCK[i];
 	spend(s.inv, 'coin', q.price * n); give(s.inv, q.k, n);
 	s.stats.bought = (s.stats.bought || 0) + n;
+	return true;
+}
+/** What the Smith asks to roll a weapon's modifier again. */
+export const reforgeCost = (key) => Math.max(5, Math.floor(WORTH[key] / 4));
+/** The Smith rolls the modifier of the weapon in a slot of the pack again (never the one it had). */
+export function reforge(s, slot) {
+	const st = slot >= 0 && slot < SLOTS ? s.inv[slot] : null;
+	if (!st || !ITEMS[st.k].weapon || talkingTo(s) !== 'smith' || !spend(s.inv, 'coin', reforgeCost(st.k))) return false;
+	let m = st.m || '';
+	for (let i = 0; i < 12 && m === (st.m || ''); i++) m = pickMod(roll(s, 100));
+	if (m) st.m = m; else delete st.m;
+	s.stats.reforged = (s.stats.reforged || 0) + 1;
 	return true;
 }
 /** Sells n from a slot of the pack to whoever you are talking to, if they trade and it is worth anything. */

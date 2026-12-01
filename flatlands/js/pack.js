@@ -13,6 +13,7 @@
 //   act(OPS.SORT)                tidies the pack (not the hotbar): stacks joined, in the items' own order
 //   act(OPS.BUY, line, n)        n of a line of someone's stock (shop.js), while you are talking to them
 //   act(OPS.SELL, slot, n)       n from a slot of the pack, to whoever you are talking to
+//   act(OPS.REFORGE, slot)       the Smith rolls the modifier of the weapon in a slot of the pack again, for coins
 //   (CLOSE also ends a talk)
 // Slots are numbered: 0 .. 59 the pack (0 .. 9 the hotbar), 60 .. 68 worn (helm, chest, legs, five accessories, the
 // hook), 100 .. 139 the open chest.
@@ -22,10 +23,11 @@ import { M } from './move.js';
 import { ITEMS, ARMOUR_SLOTS, WORN_SLOTS, SET_BONUS, SLOTS, HOTBAR, CHEST_SLOTS, give, fits, spend, count } from './items.js';
 import { RECIPES } from './craft.js';
 import { rollChest } from './loot.js';
-import { buy, sell } from './shop.js';
+import { buy, sell, reforge } from './shop.js';
+import { rollMod } from './mods.js';
 
 export const ACT = 2 ** 40;
-export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7, BUY: 8, SELL: 9 });
+export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7, BUY: 8, SELL: 9, REFORGE: 10 });
 export const SLOT = Object.freeze({ EQUIP: 60, CHEST: 100 });
 export const P = Object.freeze({ STATION: 4, STACK: 8, CHEST: 6 });   // tiles: a station's reach, quick stack's, how far a chest stays open
 export const act = (op, a = 0, b = 0) => ACT + op * 16777216 + a * 4096 + b;
@@ -49,7 +51,7 @@ function move(s, from, to, half) {
 	const src = a.arr[a.i], dst = b.arr[b.i];
 	if (!src) return false;
 	const n = half ? Math.ceil(src.n / 2) : src.n;
-	if (dst && dst.k === src.k && !b.worn) {
+	if (dst && dst.k === src.k && !b.worn && !(ITEMS[src.k].max === 1 && !half)) {   // (two of a thing that does not stack change places below: two swords, each with its own modifier)
 		const put = Math.min(n, ITEMS[src.k].max - dst.n);
 		if (put <= 0) return false;
 		dst.n += put; src.n -= put; if (!src.n) a.arr[a.i] = null;
@@ -57,6 +59,7 @@ function move(s, from, to, half) {
 	}
 	if (!dst) {
 		if (!takes(b, { k: src.k, n })) return false;
+		if (n === src.n) { b.arr[b.i] = src; a.arr[a.i] = null; return true; }   // (the whole stack: itself, with whatever it carries)
 		b.arr[b.i] = { k: src.k, n }; src.n -= n; if (!src.n) a.arr[a.i] = null;
 		return true;
 	}
@@ -84,7 +87,8 @@ function craft(s, i, times) {
 	const r = RECIPES[i], n = Math.min(Math.max(1, times), canCraft(s, i));
 	if (!r || n < 1 || !fits(s.inv, r.out, r.n * n)) return false;
 	for (const [k, need] of r.need) spend(s.inv, k, need * n);
-	give(s.inv, r.out, r.n * n);
+	if (ITEMS[r.out].weapon) for (let q = 0; q < r.n * n; q++) { const at = s.inv.indexOf(null), m = rollMod(s); s.inv[at] = m ? { k: r.out, n: 1, m } : { k: r.out, n: 1 }; }   // a weapon made: its modifier is rolled
+	else give(s.inv, r.out, r.n * n);
 	s.stats.crafted += r.n * n;
 	return true;
 }
@@ -112,7 +116,7 @@ function quickStack(s) {
 		if (Math.abs(c.x - x) > P.STACK || Math.abs(c.y - y) > P.STACK || KINDS[kindOf(s.tiles.get(x, y))].key !== 'chest') continue;
 		for (let i = HOTBAR; i < SLOTS; i++) {
 			const st = s.inv[i];
-			if (!st || !chest.some((q) => q && q.k === st.k)) continue;
+			if (!st || ITEMS[st.k].weapon || !chest.some((q) => q && q.k === st.k)) continue;   // (weapons stay: each is its own, with its modifier)
 			const left = give(chest, st.k, st.n);
 			moved += st.n - left;
 			if (left) st.n = left; else s.inv[i] = null;
@@ -121,10 +125,11 @@ function quickStack(s) {
 	return moved > 0;
 }
 function sort(s) {
-	const order = Object.keys(ITEMS), all = {};
-	for (let i = HOTBAR; i < SLOTS; i++) { const st = s.inv[i]; if (st) all[st.k] = (all[st.k] || 0) + st.n; s.inv[i] = null; }
+	const order = Object.keys(ITEMS), all = {}, own = [];   // own: stacks that carry something of their own (a modifier) stay whole
+	for (let i = HOTBAR; i < SLOTS; i++) { const st = s.inv[i]; if (st && st.m) own.push(st); else if (st) all[st.k] = (all[st.k] || 0) + st.n; s.inv[i] = null; }
 	const rest = s.inv.slice(HOTBAR);
 	for (const k of Object.keys(all).sort((p, q) => order.indexOf(p) - order.indexOf(q))) give(rest, k, all[k]);
+	for (const st of own.sort((p, q) => order.indexOf(p.k) - order.indexOf(q.k) || (p.m < q.m ? -1 : p.m > q.m ? 1 : 0))) rest[rest.indexOf(null)] = st;
 	for (let i = HOTBAR; i < SLOTS; i++) s.inv[i] = rest[i - HOTBAR];
 	return true;
 }
@@ -138,6 +143,7 @@ export function apply(s, word) {
 	if (op === OPS.CLOSE) { const was = s.open >= 0 || s.talk >= 0; s.open = -1; s.talk = -1; return was; }
 	if (op === OPS.BUY) return buy(s, a, b);
 	if (op === OPS.SELL) return sell(s, a, b);
+	if (op === OPS.REFORGE) return reforge(s, a);
 	if (op === OPS.STACK) return quickStack(s);
 	if (op === OPS.TRASH) { const r = ref(s, a); if (!r || !r.arr[r.i]) return false; r.arr[r.i] = null; return true; }
 	if (op === OPS.SORT) return sort(s);

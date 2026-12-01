@@ -18,7 +18,7 @@ export const SESSION_TICKS = 30 * 60 * 60;   // a session's replay holds the las
 export const KEY_MAX = 600000;               // a start state bigger than this is not kept (the device's storage is small)
 
 export function makeRecorder(E, state, kind) {
-	return { kind, key: JSON.stringify(E.snapshot(state)), tape: new Tape(), from: state.t, seed: state.seed };
+	return { kind, key: JSON.stringify(E.snapshot(state)), tape: new Tape(), from: state.t, seed: state.seed, rules: E.RULES_REV };
 }
 const ls = () => { try { return localStorage; } catch (e) { return null; } };
 export function listReplays() {
@@ -29,7 +29,7 @@ export function keepReplay(rec, about = {}, now = Date.now()) {
 	if (!rec || !rec.tape.length || rec.key.length > KEY_MAX || !ls()) return '';
 	let list = listReplays();
 	let when = Math.floor(now); while (list.some((r) => r.id === 'local-' + when)) when++;
-	const entry = { id: 'local-' + when, when, kind: rec.kind, ticks: rec.tape.length, won: about.won ? 1 : 0, text: String(about.text || '').slice(0, 80), key: rec.key, tape: rec.tape.encode() };
+	const entry = { id: 'local-' + when, when, kind: rec.kind, ticks: rec.tape.length, won: about.won ? 1 : 0, rules: rec.rules || 1, text: String(about.text || '').slice(0, 80), key: rec.key, tape: rec.tape.encode() };
 	list = [entry, ...list].slice(0, LIST_MAX);
 	// (storage full: the oldest go, one at a time, until it fits; the new one is never the one dropped unless it alone will not fit)
 	for (; list.length; list.pop()) { try { ls().setItem(LIST_KEY, JSON.stringify(list)); return entry.id; } catch (e) { if (list.length === 1) break; } }
