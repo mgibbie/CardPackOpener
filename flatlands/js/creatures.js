@@ -46,7 +46,7 @@ export const MOBS = Object.freeze({
 export const C = Object.freeze({
 	CAP: 6, CAP_NIGHT: 9, EVERY: 30,           // how many at once; ticks between tries to bring one
 	NEAR: 24, FAR: 34, GONE: 70, HOME: 10,     // tiles: where they appear (out of sight), where they are forgotten, the calm round your waking place
-	GRAV: 48, FALL: 1600, SAFE: 12,            // a creature's fall; ticks one blow shields it from the next
+	GRAV: 48, FALL: 1600, SAFE: 12, BOLT: 1900, BOLT_LIFE: 60, STAFF_CD: 22,            // a creature's fall; ticks one blow shields it from the next
 	REACH: 30, REACH_SPEAR: 46, SWING: 12, SWING_CD: 22, BOW_CD: 26, SHOT: 1500, SHOT_G: 18, SHOT_LIFE: 150,
 });
 
@@ -178,7 +178,8 @@ export function stepMobs(s) {
 	if (s.mobs.some((m) => m.hp <= 0)) s.mobs = s.mobs.filter((m) => m.hp > 0);
 	// what was shot
 	for (const a of s.shots) {
-		a.vy += C.SHOT_G; a.t--;
+		if (!a.bolt) a.vy += C.SHOT_G;   // (a staff's bolt flies straight)
+		a.t--;
 		for (let i = 0; i < 2 && a.t > 0; i++) {
 			a.x += a.vx >> 1; a.y += a.vy >> 1;
 			const tx = fdiv(a.x, TS), ty = fdiv(a.y, TS);
@@ -211,6 +212,14 @@ export function attack(s, it, ax, ay, held, hit, mod = '') {
 		spend(s.inv, ammo.k, 1);
 		s.shots.push({ x: cx, y: cy - 4 * SUB, vx: fdiv(dx * C.SHOT, len), vy: fdiv(dy * C.SHOT, len) - 120, dmg, t: C.SHOT_LIFE, crit: crit() });
 		s.swingCd = cdOf(C.BOW_CD - (it.ammo === 'pebble' ? 6 : 0), mod); s.swing = 6; s.swingSide = side;
+		return true;
+	}
+	if (it.weapon === 'staff') {
+		if (s.mana < it.mana) { if (hit('use')) note(s, cx >> 8, p.y >> 8, 'No mana', 'hurt'); return false; }
+		const dx = ax || side, dy = ay, len = Math.max(1, isqrt(dx * dx + dy * dy));
+		s.mana -= it.mana;
+		s.shots.push({ x: cx, y: cy - 4 * SUB, vx: fdiv(dx * C.BOLT, len), vy: fdiv(dy * C.BOLT, len), dmg: dmgOf(it, mod), t: C.BOLT_LIFE, crit: crit(), bolt: 1 });
+		s.swingCd = cdOf(C.STAFF_CD, mod); s.swing = 6; s.swingSide = side;
 		return true;
 	}
 	return false;

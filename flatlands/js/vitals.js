@@ -21,6 +21,7 @@ const TS = T * 256;
 export const DAY = 24 * 60 * 60;   // ticks in a day and a night (24 minutes)
 export const V = Object.freeze({
 	HP: 100, HP_STEP: 20, HP_CAP: 300, MANA: 20, MANA_STEP: 20, MANA_CAP: 200,
+	MANA_EVERY: 20, MANA_STILL: 8,          // ticks a point of mana comes back: on the move, and standing still (the moonsilver set worn whole: 2 points then)
 	REGEN_AFTER: 300, REGEN_EVERY: 30,      // ticks unhurt before health comes back; ticks between each point
 	SAFE: 40,                               // ticks nothing hurts you after a blow
 	FALL_FREE: 25, FALL_PER: 10,            // tiles fallen for nothing; harm for each tile more
@@ -99,7 +100,7 @@ export function tickVitals(s, hit) {
 	if (s.dead > 0) {
 		if (--s.dead === 0) {
 			const at = wakeAt(s);
-			s.p = makePlayer(at.x, at.y); s.hp = Math.max(1, fdiv(s.hpMax, 2)); s.safe = V.SAFE * 3; s.unhurt = 0; s.why = '';
+			s.p = makePlayer(at.x, at.y); s.hp = Math.max(1, fdiv(s.hpMax, 2)); s.mana = s.manaMax; s.safe = V.SAFE * 3; s.unhurt = 0; s.why = '';
 		}
 		return s.dead > 0;
 	}
@@ -121,6 +122,8 @@ export function tickVitals(s, hit) {
 	if (s.unhurt < V.REGEN_AFTER) s.unhurt++;
 	else if (s.hp < s.hpMax && s.t % V.REGEN_EVERY === 0) s.hp++;
 	if (p.swim === HONEYSAP && s.hp < s.hpMax && s.t % V.SAP_EVERY === 0) s.hp++;
+	// mana comes back, sooner standing still
+	if (s.mana < s.manaMax) { const still = p.mode === 'ground' && p.vx === 0; if (s.t % (still ? V.MANA_STILL : V.MANA_EVERY) === 0) s.mana = Math.min(s.manaMax, s.mana + (still && [0, 1, 2].every((i) => s.equip[i] && ITEMS[s.equip[i].k].set === 'moon') ? 2 : 1)); }
 	if (hit('heal')) draught(s);
 	return false;
 }

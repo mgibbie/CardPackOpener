@@ -153,6 +153,9 @@ export function drawIcon(ctx, key, x, y, sz) {
 		if (key.startsWith('spear')) { line(3, 13, 11, 5, 1.4, '#8a5a36'); ctx.fillStyle = metalOf(key); ctx.beginPath(); ctx.moveTo(x + 13.5 * u, y + 2.5 * u); ctx.lineTo(x + 12.5 * u, y + 6.5 * u); ctx.lineTo(x + 9.5 * u, y + 3.5 * u); ctx.closePath(); ctx.fill(); }
 		else if (key.startsWith('flail')) { line(3, 13, 7, 9, 1.6, '#8a5a36'); line(7, 9, 10, 6, 0.8, '#9aa1b0'); ctx.fillStyle = metalOf(key); disc(ctx, x + 11.5 * u, y + 4.5 * u, 2.8 * u); }
 		else { line(5.5, 10.5, 12.5, 3.5, 2.2, metalOf(key)); line(3.2, 12.8, 5, 11, 1.8, '#8a5a36'); line(4, 9, 7, 12, 1.4, '#6a7080'); }
+	} else if (it.weapon === 'staff') {
+		const tip = key === 'wand_spark' ? '#7dffd0' : key === 'staff_crystal' ? '#cfe6ff' : '#bfe0ff';
+		line(4, 13, 11, 4, key === 'wand_spark' ? 1.2 : 1.6, key === 'staff_moon' ? METAL.moon : '#8a5a36'); ctx.fillStyle = tip; disc(ctx, x + 11.5 * u, y + 3.5 * u, (key === 'wand_spark' ? 2 : 2.8) * u); ctx.fillStyle = '#ffffff'; disc(ctx, x + 10.9 * u, y + 2.9 * u, 0.9 * u);
 	} else if (it.weapon === 'bow') {
 		if (key === 'sling') { line(4, 4, 8, 11, 1, '#d9b77a'); line(12, 4, 8, 11, 1, '#d9b77a'); ctx.fillStyle = '#8a5a36'; blob(ctx, x + 6 * u, y + 10 * u, 4 * u, 3 * u, u, u, u, u); }
 		else { ctx.strokeStyle = metalOf(key); ctx.lineWidth = 1.6 * u; ctx.beginPath(); ctx.arc(x + 5 * u, y + 8 * u, 6.5 * u, -1.1, 1.1); ctx.stroke(); line(8, 2.3, 8, 13.7, 0.6, '#f2ead8'); }
@@ -347,7 +350,8 @@ export function makeRenderer(canvas) {
 		ctx.strokeStyle = '#5a7a3a'; ctx.lineWidth = 1.8;
 		for (const a of s.thorns) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
 		ctx.strokeStyle = '#f2ead8'; ctx.lineWidth = 1.2;
-		for (const a of s.shots) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }
+		for (const a of s.shots) if (a.bolt) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(160, 230, 255, 0.35)'; disc(ctx, x, y, 5); ctx.fillStyle = '#e8fbff'; disc(ctx, x, y, 2.2); }
+		for (const a of s.shots) { if (a.bolt) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }
 		if (s.swing > 0 && s.dead === 0) {
 			const it = s.inv[s.sel] && ITEMS[s.inv[s.sel].k], p = s.p, cx = p.x / 256 + 6 - camX, cy = p.y / 256 + 14 - camY;
 			if (it && it.weapon === 'blade') { const r = it.reach ? FIGHT.REACH_SPEAR : FIGHT.REACH, k = 1 - s.swing / FIGHT.SWING, a0 = -1.1 + k * 2.2; ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 2.5; ctx.beginPath(); if (s.swingSide > 0) ctx.arc(cx, cy, r - 4, a0 - 0.7, a0); else ctx.arc(cx, cy, r - 4, Math.PI - a0, Math.PI - a0 + 0.7); ctx.stroke(); }

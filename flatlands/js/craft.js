@@ -110,6 +110,10 @@ const list = [
 	R('moon_helm', 1, 'anvil', ['moon_bar', 15]),
 	R('moon_chest', 1, 'anvil', ['moon_bar', 25]),
 	R('moon_legs', 1, 'anvil', ['moon_bar', 20]),
+	// ---- staffs
+	R('wand_spark', 1, 'workbench', ['wood', 12], ['glowmoss', 3]),
+	R('staff_crystal', 1, 'anvil', ['crystal', 6], ['copper_bar', 4]),
+	R('staff_moon', 1, 'anvil', ['moon_bar', 8], ['crystal', 4], ['wing_dust', 6]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));
