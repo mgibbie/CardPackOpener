@@ -3,7 +3,9 @@
 You are **Beeps**. You deliver food orders by car around **Pawtucket, Providence and East Providence, Rhode Island**.
 It is a 3D game that takes its **career and its look from Schedule I** and its **driving from Crazy Taxi**.
 
-Status (2026-12-01): planning. Nothing is built. Section 13 lists the decisions made and the ones still open.
+Status (2026-12-01): planning, and **stage 0 is built for the owner to try**: one car on a test lot at
+`/b333ps/lot.html` (not linked from anywhere). Its panel changes every number that decides the feel while you drive.
+Nothing else starts until the owner likes the driving. Section 13 lists the decisions made and the ones still open.
 
 Already decided by the owner (2026-12-01):
 - **3D**, in an art style matching Schedule I.
@@ -56,8 +58,9 @@ Already decided by the owner (2026-12-01):
 
 - **A day** has no clock. Your phone offers orders. You accept one, drive to the restaurant, walk in and take the
   bag, drive to the customer, and walk it to their door. Take as many as you like.
-- **The day's last order is Maggie's.** At some point the phone rings with an order for Beeps's girlfriend. Deliver
-  it to her, then drive home. (When it comes, and whether you can put it off, is an open question: section 13.)
+- **The day's last order is Maggie's.** When you have had enough, press **Call it a day** on the phone: an order
+  comes in for Beeps's girlfriend. Finish what you are carrying, deliver hers, then drive home. The longer she
+  waits, the angrier her texts and the smaller the day's bonus.
 - **Each order has a countdown** (the food gets cold). Speedy, Normal or Slow decides the pay and the customer's
   stars for you. Late enough and the order is cancelled and you eat the cost.
 - **Tips** grow while the bag is in the car: near misses, drifts, jumps and shortcuts. Crashing spills the tip.
@@ -93,8 +96,8 @@ Already decided by the owner (2026-12-01):
 - **Tips for style** while food is aboard: near misses, drift length, air time, shortcuts through parks and lots.
 - **Traffic** drives the roads on simple rules and gets out of nobody's way.
 - **Vehicles by rank:** skateboard, bicycle, moped, a tired hatchback, then better cars. Each has its own feel.
-- **Police:** speeding past a cruiser starts a short chase; being caught is a fine. This is Schedule I's "avoid the
-  police" in a form that fits a delivery driver. (Optional; see section 13.)
+- **Police: tickets only** (owner, 2026-12-01). Speed cameras flash and send a fine; parking where you should not
+  while you run a bag to a door can earn a ticket. No chases.
 
 **Rapier.** It has a ready-made ray-cast vehicle controller (`DynamicRayCastVehicleController`), which is the right
 tool: four rays for wheels, suspension and friction per wheel, on one rigid body. Two cautions from the research:
@@ -150,7 +153,7 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
   as it is) and a redeploy. That is the one outside change this game needs.
 - **Watching:** a friend watches live through your camera, on the site's existing watch lines, as MicaSurvivor 3D
   does (positions published about once a second and smoothed).
-- **No replays** (your word). **Bets:** see section 13.
+- **No replays and no bets** (the owner's word).
 
 ## 9. House rules
 
@@ -161,8 +164,8 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
   is banked as stars (rate to be set). See section 13.
 - **Saves:** on the device and on the account, never wiped without a backup.
 - The Games switcher, a gate lane of its own, a design wiki page and a Learn Magepunk section.
-- **Exceptions this game needs from the house-rules test, by your word:** no replays (and no clips). Whether it
-  also has no bets is question 6.
+- **Exceptions this game has from the house-rules test, by the owner's word:** no replays (and no clips), and no
+  bets.
 
 ## 10. Stages
 
@@ -205,19 +208,43 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - Camera: **third person**.
 - Structure: **no shift clock; the day ends with Maggie's order, then home.**
 
+**Made (owner, 2026-12-01, second round):**
+- **Maggie's order comes when the player chooses:** a "Call it a day" button on the phone brings it. Beeps finishes
+  what he is carrying, delivers hers, then drives home.
+- **Late to Maggie: she gets madder.** Her texts get angrier and the day's bonus shrinks. The day cannot end until
+  she has her food.
+- **Every order has a countdown.** Speedy, Normal or Slow decides the pay and the customer's rating; very late and
+  the order is cancelled.
+- **Maggie gets her own model** from an image the owner will send, as Beeps does.
+- **The relay:** I may add one message type to it and redeploy it, when co-op is built.
+- **No bets.** Watching live only. With "no replays", that is two named exceptions in the house-rules test, as
+  Flatlands has.
+- **Money:** dollars in the game; a part is banked as site stars at the end of each day (rate to be tuned).
+- **Police: tickets only.** Speed cameras and parking tickets: fines, no chases.
+- **Tone: all the way.** Rhode Island jokes on every block.
+- **Address:** `/b333ps/`, named "b333ps simulator".
+- **Businesses:** I propose a list (section 14) and the owner edits it.
+- **Next:** build the driving prototype (stage 0) on a hidden test page.
+
 **Still open:**
-1. **Maggie's order:** when does it come (after a number of deliveries, at an hour of the in-game day, or at
-   random)? Can Beeps finish what he is carrying first? What happens if he ignores it?
-2. **Order countdowns:** with no shift clock, does each order still have a countdown (food goes cold, pay drops),
-   as in Crazy Taxi? I recommend yes: it is where the driving pressure comes from.
-3. **Which real businesses:** a list from you of the restaurants and stops you want in each city.
-4. **Maggie:** does she get a model from an image too? Where does she live?
-5. **The relay:** may I add one message type to it and redeploy it for this game's co-op?
-6. **Bets:** the house rules ask for spectator bets on every game. You dropped them for Flatlands. For this game?
-7. **Stars:** is "dollars in the game, a part banked as stars each day" right, or should the game pay only stars?
-8. **Police:** in, as speeding chases and fines, or out?
-9. **Tone:** how far should the Rhode Island jokes go?
-10. **The page's address:** `/b333ps/`?
+1. The list of businesses (section 14), for the owner to cut and add to.
+2. Where Maggie lives, and where Beeps lives.
+3. The rate at which dollars become stars.
+
+## 14. Businesses: a first list for the owner to edit
+
+Written from what I know of the area, not checked against today's listings: some may have closed or moved. Cross out
+what you do not want and add what is missing. Each is a pickup; customers are homes, dorms, offices and the hospitals.
+
+- **Everywhere:** Dunkin' (several: it would not be Rhode Island otherwise), McDonald's, Wendy's, Taco Bell, Popeyes,
+  Chipotle, Domino's, Honey Dew Donuts, Newport Creamery, a Del's Lemonade cart that moves.
+- **Pawtucket:** Modern Diner, Garden Grille, Rasoi, Stanley's Famous Hamburgers (Central Falls, just over the
+  line), a Chinese takeout and a pizza shop on Main Street (which ones is yours to say).
+- **Providence:** Olneyville New York System (hot wieners), Haven Brothers (the truck by City Hall), Caserta
+  Pizzeria and Angelo's on Federal Hill, Antonio's Pizza and East Side Pockets on Thayer Street, Baja's, Harry's
+  Bar & Burger, PVDonuts, Knead Doughnuts, Seven Stars Bakery, Den Den Korean Fried Chicken, Kabob and Curry,
+  Wes' Rib House, Al Forno (the fancy order with the big tip).
+- **East Providence:** Madeira and O Dinis (Portuguese), Uncle Tony's Pizza, Miller's Roast Beef, Chelo's, Avenue N.
 
 ## Sources
 

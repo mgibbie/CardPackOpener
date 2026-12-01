@@ -1,0 +1,186 @@
+// b333ps_lot_test.mjs — b333ps simulator, stage 0: the test lot's page (b333ps/lot.html), in a real browser.
+//   it loads, draws, and the car sits on the lot
+//   keyboard alone: gas, steer, drift, the launch, back on the lot
+//   a controller alone: the stick steers as far as it is pushed, the triggers are the pedals, A drifts
+//   touch alone (a phone, upright and on its side): the wheel and the pedals
+//   the panel: Enter / Start / the button; the keys work it; a number changed there changes the car at once, is kept
+//   on the device, and can be copied or thrown away
+//   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_lot_test.mjs
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find((p) => fs.existsSync(p));
+const SHOTS = process.env.SHOTS || null;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const PORT = 9693;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const J = JSON.stringify, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(80); } return false; }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
+const BTN = { cancel: 0, confirm: 1, context: 2, secondary: 3, lt: 6, rt: 7, start: 9 };
+
+const server = http.createServer((req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	if (u.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+	const f = u.endsWith('/') ? u + 'index.html' : u;
+	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise((r) => server.listen(PORT, r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+async function open(vp, seed) {
+	const ctx = await browser.createBrowserContext();
+	const page = await ctx.newPage();
+	await page.setViewport(vp);
+	const errors = [];
+	page.on('pageerror', (e) => errors.push(e.message));
+	page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
+	await page.evaluateOnNewDocument((seed) => {
+		try { localStorage.setItem('micatro_sfx', '0'); if (seed) localStorage.setItem('b333ps_lot_tune_v1', seed); } catch (e) { /* ignore */ }
+		const pad = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
+		window.__owFakePads = [pad]; window.__pad = pad;
+		window.__clip = ''; try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.__clip = t; } }, configurable: true }); } catch (e) { /* ignore */ }
+	}, seed || '');
+	await page.goto(`http://localhost:${PORT}/b333ps/lot.html`, { waitUntil: 'domcontentloaded' });
+	await page.waitForFunction(() => window.__b333psLot && window.__b333psLot.frames().frames > 3, { timeout: 40000 });
+	const t = { ctx, page, errors };
+	t.F = (fn, ...a) => page.evaluate(fn, ...a);
+	t.state = () => page.evaluate(() => window.__b333psLot.state());
+	t.pad = (b, on, value) => page.evaluate((b, on, value) => { window.__pad.buttons[b] = { pressed: on, value: on ? (value == null ? 1 : value) : 0, touched: on }; window.__pad.timestamp++; }, b, on, value);
+	t.stick = (x) => page.evaluate((x) => { window.__pad.axes[0] = x; window.__pad.timestamp++; }, x);
+	t.shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+	/** Waits for the car to be going at least this fast (m/s; backwards if negative). */
+	t.going = (v, ms = 20000) => waitFor(async () => { const s = await t.state(); return v < 0 ? s.speed <= v : s.speed >= v; }, ms);
+	/** Holds a controller button until something is so, then lets it go. */
+	t.padUntil = async (b, fn, ms = 8000) => { await t.pad(b, true); const ok = await waitFor(fn, ms); await t.pad(b, false); await sleep(120); return ok; };
+	t.home = () => page.evaluate(() => { const L = window.__b333psLot; L.car.place(L.lot.start.x, 0.9, L.lot.start.z, 0); });
+	return t;
+}
+
+try {
+	// ---------- it loads and draws
+	const d = await open({ width: 1280, height: 720 });
+	await sleep(600);
+	const s0 = await d.state();
+	const drawn = await d.F(() => { const c = document.getElementById('b3-canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); return { w: c.width, h: c.height, lost: g ? g.isContextLost() : true, hud: document.getElementById('b3-mph').textContent, task: document.getElementById('b3-task').textContent, touch: document.body.classList.contains('b3-touch-on') }; });
+	A(s0.grounded === 4 && Math.abs(s0.speed) < 0.3 && drawn.w >= 1280 && !drawn.lost && drawn.hud === '0' && /Stop on the green mark/.test(drawn.task) && !drawn.touch && d.errors.length === 0, 'the lot loads: the car sits on it, the view is drawn, the dashboard reads 0 mph, and there are no errors', J([s0, drawn, d.errors.slice(0, 3)]));
+	await d.shot('lot_start');
+
+	// ---------- keyboard alone
+	await d.page.keyboard.down('ArrowUp'); await d.going(9);
+	const k1 = await d.state();
+	await d.page.keyboard.down('ArrowRight'); await waitFor(async () => (await d.state()).heading < k1.heading - 0.3, 15000); await d.page.keyboard.up('ArrowRight');
+	const k2 = await d.state();
+	A(k1.speed > 8 && k1.z > s0.z + 3 && k2.x < k1.x - 0.4 && k2.heading < k1.heading - 0.2, 'keys: Up is the gas, Right steers right', J([k1.speed, k1.z - s0.z, k2.x - k1.x, k2.heading]));
+	await d.going(16);
+	await d.page.keyboard.down('ArrowLeft'); await d.page.keyboard.down('KeyZ');
+	const drifted = await waitFor(async () => (await d.state()).drift, 8000);
+	await waitFor(async () => (await d.state()).charge > 0.5, 15000); await d.shot('lot_drift');
+	const charged = (await d.state()).charge;
+	await d.page.keyboard.up('KeyZ'); await d.page.keyboard.up('ArrowLeft');
+	const boosted = await waitFor(async () => (await d.state()).boost > 0, 8000);
+	const said = await d.F(() => document.getElementById('b3-pop').textContent);
+	A(drifted && charged > 0.3 && boosted && /Boost|Drift/.test(said), 'keys: Z held in a turn drifts and stores a boost; let go, it boosts and says so', J([drifted, charged, boosted, said]));
+	await d.page.keyboard.up('ArrowUp');
+	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.abs((await d.state()).z + 20) < 2, 5000);
+	const homeS = await d.state();
+	A(Math.abs(homeS.x) < 1 && Math.abs(homeS.z + 20) < 2 && Math.abs(homeS.speed) < 1, 'keys: C puts the car back where it started', J(homeS));
+	await waitFor(async () => Math.abs((await d.state()).speed) < 0.3, 8000);
+	await d.page.keyboard.down('ArrowDown'); await d.page.keyboard.down('ArrowUp'); await waitFor(async () => (await d.state()).rev > 0.6, 15000);
+	const rev = await d.state();
+	await d.page.keyboard.up('ArrowDown');
+	const launched = await waitFor(async () => (await d.state()).boost > 0, 8000);
+	await d.going(8); await d.page.keyboard.up('ArrowUp');
+	A(rev.rev > 0.4 && Math.abs(rev.speed) < 0.5 && launched, 'keys: Down and Up together rev it on the spot; Down let go launches it', J([rev.rev, rev.speed, launched]));
+	await d.page.keyboard.down('Space'); const spaceIn = await waitFor(() => d.F(() => window.__b333psLot.input().drift === true), 3000); await d.page.keyboard.up('Space');
+	A(spaceIn === true, 'keys: Space is Drift too');
+
+	// ---------- the panel
+	await d.page.keyboard.press('Enter');
+	const p1 = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, paused: window.__b333psLot.paused(), boxes: document.querySelectorAll('#b3-tune input').length, keys: Object.keys(window.__b333psLot.TUNE).length, focus: (document.querySelector('.b3-focus') || {}).id }));
+	const z0 = (await d.state()).z; await sleep(400); const z1 = (await d.state()).z;
+	await d.page.keyboard.press('ArrowDown'); const f1 = await d.F(() => document.querySelector('.b3-focus').id);
+	A(p1.open && p1.paused && p1.boxes === p1.keys && p1.boxes > 30 && p1.focus === 'b3-close' && f1 === 'b3-copy' && z1 === z0, 'Enter opens the panel: the car waits, every number has a box, and the arrows move between the buttons', J([p1, f1]));
+	await d.F(() => { const b = document.querySelector('#b3-tune input[data-k="top"]'); b.value = '16'; b.dispatchEvent(new Event('change')); });
+	await d.page.keyboard.press('KeyZ');   // (confirm, on Copy the numbers)
+	await sleep(150);
+	const copied = await d.F(() => ({ clip: window.__clip, note: document.getElementById('b3-panel-note').textContent, kept: localStorage.getItem('b333ps_lot_tune_v1'), changed: document.querySelectorAll('#b3-tune label.b3-changed').length }));
+	A(copied.clip === '{"top":16}' && /Copied/.test(copied.note) && copied.kept === '{"top":16}' && copied.changed === 1, 'a number changed there is marked, kept on the device, and "Copy the numbers" copies just what was changed', J(copied));
+	await d.page.keyboard.press('KeyX');   // (cancel closes it)
+	await d.home();
+	await d.page.keyboard.down('KeyW'); await d.going(13); await sleep(1500);
+	const slowTop = await d.state(); await d.page.keyboard.up('KeyW');
+	A(!(await d.F(() => window.__b333psLot.paused())) && slowTop.speed > 12 && slowTop.speed < 17, 'X closes it, and the car has the new top speed at once (W is the gas too)', J(slowTop.speed));
+	await d.page.click('#b3-menu-btn'); await d.page.click('#b3-reset'); const ask = await d.F(() => document.getElementById('b3-reset').textContent); await d.page.click('#b3-reset');
+	const back = await d.F(() => ({ mine: window.__b333psLot.mine(), top: window.__b333psLot.tune().top, kept: localStorage.getItem('b333ps_lot_tune_v1') }));
+	A(/Press again/.test(ask) && J(back.mine) === '{}' && back.top === 38 && back.kept === '{}', 'the Tune button opens it too; "Back to my first numbers" asks twice, then throws the changes away', J([ask, back]));
+	await d.page.click('#b3-close');
+	A(d.errors.length === 0, 'no errors on the desktop page', d.errors.slice(0, 3).join(' | '));
+	await d.ctx.close();
+
+	// ---------- a controller alone; numbers kept from before are picked up
+	const c = await open({ width: 1280, height: 720 }, '{"top":30,"nonsense":5,"grip":"x"}');
+	A(J(await c.F(() => window.__b333psLot.mine())) === '{"top":30}', 'numbers kept on the device are picked up when the page opens (and only real ones)');
+	await c.pad(BTN.rt, true, 1); await c.going(9);
+	const g1 = await c.state();
+	await c.stick(0.5); await sleep(150); const half = await c.F(() => window.__b333psLot.input().steer); await c.stick(1); await sleep(150); const full = await c.F(() => window.__b333psLot.input().steer);
+	await waitFor(async () => (await c.state()).heading < g1.heading - 0.3, 15000); await c.stick(0);
+	const g2 = await c.state();
+	A(g1.speed > 8 && half > 0.4 && half < 0.6 && full === 1 && g2.heading < g1.heading - 0.15 && (await c.F(() => window.__b333psLot.source())) === 'pad', 'controller: the right trigger is the gas, and the stick steers as far as it is pushed (half is half)', J([g1.speed, half, full, g2.heading - g1.heading]));
+	await c.going(16);
+	await c.stick(-1); await c.pad(BTN.confirm, true);
+	const padDrift = await waitFor(async () => (await c.state()).drift, 8000);
+	await waitFor(async () => (await c.state()).charge > 0.5, 15000); await c.pad(BTN.confirm, false); await c.stick(0);
+	const padBoost = await waitFor(async () => (await c.state()).boost > 0, 8000);
+	await c.pad(BTN.rt, false);
+	await c.pad(BTN.lt, true, 1);
+	const stopped = await c.going(-1, 30000);
+	await c.pad(BTN.lt, false);
+	A(padDrift && padBoost && stopped, 'controller: A (the right face button) drifts and boosts; the left trigger brakes, then reverses');
+	await c.padUntil(BTN.secondary, async () => Math.abs((await c.state()).z + 20) < 2);
+	const padHome = await c.state();
+	const padPanel = await c.padUntil(BTN.start, () => c.F(() => !document.getElementById('b3-panel').hidden));
+	const padClosed = await c.padUntil(BTN.cancel, () => c.F(() => document.getElementById('b3-panel').hidden));
+	A(Math.abs(padHome.z + 20) < 2 && padPanel && padClosed && c.errors.length === 0, 'controller: X (the top button) puts the car back, Start opens the panel and B closes it; no errors', J([padHome.z, padPanel, padClosed, c.errors.slice(0, 2)]));
+	await c.ctx.close();
+
+	// ---------- touch alone, on a phone: on its side and upright
+	for (const [name, vp] of [['on its side', { width: 844, height: 390, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['upright', { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+		const m = await open(vp);
+		const lay = await m.F(() => { const r = (id) => { const b = document.getElementById(id) || document.querySelector(id); const q = b.getBoundingClientRect(); return { x: q.left, y: q.top, w: q.width, h: q.height, r: q.right, b: q.bottom }; }; return { on: document.body.classList.contains('b3-touch-on'), wheel: r('b3-wheel'), gas: r('.b3-tb-gas'), brake: r('.b3-tb-brake'), drift: r('.b3-tb-drift'), menu: r('b3-menu-btn'), vw: innerWidth, vh: innerHeight }; });
+		const inside = (q) => q.x >= 0 && q.y >= 0 && q.r <= lay.vw + 0.5 && q.b <= lay.vh + 0.5 && q.w >= 56 && q.h >= 44;
+		A(lay.on && [lay.wheel, lay.gas, lay.brake, lay.drift].every(inside) && lay.wheel.r < lay.drift.x && lay.menu.w > 40, `phone ${name}: the wheel and the three pedals are on the screen, big enough for a thumb, and do not overlap`, J(lay));
+		const cdp = await m.page.createCDPSession();
+		const touchAt = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, i) => ({ x: p.x, y: p.y, id: p.id == null ? i : p.id })) });
+		const mid = (q) => ({ x: q.x + q.w / 2, y: q.y + q.h / 2 });
+		const gas = { ...mid(lay.gas), id: 1 }, wheelMid = { ...mid(lay.wheel), id: 2 }, wheelRight = { x: lay.wheel.r - 12, y: wheelMid.y, id: 2 };
+		await touchAt('touchStart', [gas]); await m.going(7);
+		const t1 = await m.state();
+		await touchAt('touchStart', [gas, wheelMid]); await touchAt('touchMove', [gas, wheelRight]); await sleep(150);
+		const steer = await m.F(() => window.__b333psLot.input().steer); await waitFor(async () => (await m.state()).heading < t1.heading - 0.3, 15000);
+		const t2 = await m.state();
+		await touchAt('touchEnd', []); await sleep(150);
+		const let0 = await m.F(() => window.__b333psLot.input());
+		A(t1.speed > 6 && steer > 0.8 && t2.heading < t1.heading - 0.15 && let0.steer === 0 && let0.gas === 0 && (await m.F(() => window.__b333psLot.source())) === 'touch', `phone ${name}: a thumb on Gas goes; a second thumb dragging the wheel steers; lifting them lets go`, J([t1.speed, steer, t2.heading - t1.heading, let0]));
+		const brake = { ...mid(lay.brake), id: 3 }, drift = { ...mid(lay.drift), id: 4 };
+		await touchAt('touchStart', [brake]); await sleep(120); const b1 = await m.F(() => window.__b333psLot.input().brake); await touchAt('touchEnd', []);
+		await touchAt('touchStart', [drift]); await sleep(120); const d1 = await m.F(() => window.__b333psLot.input().drift); await touchAt('touchEnd', []);
+		await m.page.tap('#b3-menu-btn'); const open1 = await m.F(() => !document.getElementById('b3-panel').hidden);
+		const fits = await m.F(() => { const p = document.querySelector('.b3-panel').getBoundingClientRect(); return p.left >= 0 && p.right <= innerWidth + 0.5 && document.documentElement.scrollWidth <= innerWidth + 1; });
+		await m.page.tap('#b3-close');
+		A(b1 === 1 && d1 === true && open1 && fits && (await m.F(() => document.getElementById('b3-panel').hidden)) && m.errors.length === 0, `phone ${name}: Brake and Drift work; Tune opens the panel, which fits the screen; Drive closes it; no errors`, J([b1, d1, open1, fits, m.errors.slice(0, 2)]));
+		await m.shot('lot_phone_' + (vp.width > vp.height ? 'side' : 'upright'));
+		await m.ctx.close();
+	}
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+
+await browser.close();
+server.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
