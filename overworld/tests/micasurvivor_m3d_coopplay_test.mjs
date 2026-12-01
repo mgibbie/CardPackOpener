@@ -59,6 +59,8 @@ try {
 	const joined = await waitFor(() => Gp.page.evaluate(() => /gen=7/.test(location.search) && !!(window.__m3d && window.__m3d.ready && window.__m3d.net.joined)), 25000);
 	const g0 = await Gp.page.evaluate(() => { const m = window.__m3d; return { search: location.search, gen: m.gen, w: m.room.w, guest: m.world.guest, dex: m.world.pl.mon.dex, moves: m.world.pl.moves.map(q => q.id), mates: m.mates().map(q => [q.id, q.dex]), id: m.myId, hud: document.getElementById('hud').textContent }; });
 	A(joined && g0.gen === 7 && g0.w === 37 && g0.guest && g0.dex === 4 && g0.moves.join() === 'water-gun', 'it learns the level from the host, loads it still as a Charmander with its own move, and the host lets it in', JSON.stringify(g0));
+	// (the guest knows it is in a frame or two before the host's readout says so: main gate 2026-12-01 read the host too soon, twice)
+	await waitFor(() => H.page.evaluate(() => window.__m3d.world.mates.length === 1 && /co-op: 2 players/.test(document.getElementById('hud').textContent)), 10000);
 	const h0 = await H.page.evaluate(() => { const m = window.__m3d; return { mates: m.world.mates.map(q => [q.id, q.dex]), hud: document.getElementById('hud').textContent }; });
 	A(h0.mates.length === 1 && h0.mates[0][0] === g0.id && h0.mates[0][1] === 4 && /co-op: 2 players/.test(h0.hud), 'the host has it as a second player (a Charmander), and its readout says two players', JSON.stringify(h0));
 	const gHud = await waitFor(() => Gp.page.evaluate(() => /co-op: 2 players/.test(document.getElementById('hud').textContent)), 4000);   // (the readout is redrawn every 16 ticks)
