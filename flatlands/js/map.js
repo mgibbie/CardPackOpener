@@ -18,7 +18,7 @@ const COL = {
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const RGB = KINDS.map((k) => hex(COL[k.key] || (k.solid ? '#9a8f84' : k.furn ? '#c49a62' : '#000000')));
 const SHOWN = KINDS.map((k) => !!(COL[k.key] || k.solid || k.furn));
-const FOLK_COL = { wayfarer: '#4fd0b0', trader: '#f0d27a', herbalist: '#ff9ad8', smith: '#ff9a4a', mercenary: '#ff6a5a' };
+const FOLK_COL = { wayfarer: '#4fd0b0', trader: '#f0d27a', herbalist: '#ff9ad8', smith: '#ff9a4a', mercenary: '#ff6a5a', tinkerer: '#6ab8ff' };
 
 export function makeMap(canvas) {
 	const ctx = canvas.getContext('2d');
