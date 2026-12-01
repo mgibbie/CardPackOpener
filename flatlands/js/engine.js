@@ -38,6 +38,7 @@ import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
 import { HART, BLIGHT, WYRM, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, wyrmOf, callWyrm } from './boss.js';
 import { MARKS } from './marks.js';
+import { W as WITHER, stepWither, purify, witheredIn, looksNow } from './wither.js';
 import { PETS, P as PET, newPets, callPet, stepPets, petLimit } from './pets.js';
 import { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod } from './mods.js';
 import { reforgeCost } from './shop.js';
@@ -245,6 +246,11 @@ function hands(s, held, hit) {
 		if (who >= 0 && Math.abs(s.folk[who].x - p.x) <= N.HEAR * TS && Math.abs(s.folk[who].y - p.y) <= N.HEAR * TS) { s.talk = who; s.open = -1; s.used = 1; }
 	}
 	if (hit('use') && it && it.eat && slot.k !== 'draught' && consume(s, slot.k)) { take(s.inv, s.sel, 1); s.used = 1; }
+	if (hit('use') && it && it.purify && a.ok && !s.used) {   // purify powder: what is withered round the cursor turns back
+		if (purify(s, a.tx, a.ty, setTile)) { take(s.inv, s.sel, 1); s.stats.purified = (s.stats.purified || 0) + 1; }
+		else note(s, c.x, c.y - 20, 'Nothing here is withered', 'hurt');
+		s.used = 1;
+	}
 	if (hit('use') && it && it.calls && !s.used) {   // a rod: its familiar comes to your side, for mana
 		if (s.mana >= it.mana) { s.mana -= it.mana; callPet(s, it.calls); note(s, c.x, c.y - 20, 'A ' + PETS[it.calls].name + ' comes', 'good'); }
 		else note(s, c.x, c.y - 20, 'No mana', 'hurt');
@@ -342,6 +348,7 @@ export function step(s, word) {
 	stepPets(s, { MOBS, hitMob });
 	stepFolk(s);
 	fall(s);
+	stepWither(s, setTile);
 	stepLiquid(s);
 	tendChest(s);
 	tendTalk(s);
@@ -420,6 +427,7 @@ export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { WYRM, wyrmOf, callWyrm, dawnstoneCells, redMoon };
+export { WITHER, stepWither, purify, witheredIn, looksNow };
 export { HART, BLIGHT, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, moonsilverCells };
 export { PETS, PET, callPet, petLimit };
 export { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod, reforgeCost };
