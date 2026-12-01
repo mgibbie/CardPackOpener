@@ -16,6 +16,7 @@
 // Stage 3: health, harm, death and the day (vitals.js); creatures, blades and bows (creatures.js); accessories
 // that change how the body moves (move.js reads gearOf()) and the grappling hook (hook.js).
 // Stage 4: liquids that flow (liquid.js): a tile that changes wakes the liquid beside it.
+// Stage 5: rooms that are homes (room.js) and the people who move into them (npc.js).
 // Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
 // taken down; doors; furniture, which a hammer takes up in one blow.
 //   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
@@ -31,6 +32,8 @@ import { RECIPES } from './craft.js';
 import { H, newHook, stepHook, hookWorn } from './hook.js';
 import { MOBS, C, spawnMob, stepMobs, attack, hitMob, kindFor } from './creatures.js';
 import { L, stir, setLiquid, stepLiquid, volume } from './liquid.js';
+import { N, FOLK, newFolk, stepFolk, folkAt, housing, findHome } from './npc.js';
+import { roomAt, WHY, ROOM } from './room.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
@@ -103,6 +106,7 @@ export function newGame(seed, opts = {}) {
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
+		...newFolk(), dawn: 0,                // the people who have come, the conditions met, the herbs gathered (npc.js)
 		cam: { x: 0, y: 0 },
 		world: w,                           // (the generated world's places: not saved, made again from the seed)
 	};
@@ -277,6 +281,7 @@ export function step(s, word) {
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
 	stepMobs(s);
+	stepFolk(s);
 	fall(s);
 	stepLiquid(s);
 	tendChest(s);
@@ -296,6 +301,7 @@ export function snapshot(s) {
 		open: s.open, equip: slots(s.equip), used: s.used, hook: { ...s.hook },
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
+		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn,
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -317,6 +323,8 @@ export function restore(j) {
 		// (a save from before stage 3 wakes in full health, in an empty world)
 		calm: j.calm || 0, mobs: (j.mobs || []).map((m) => ({ ...m })), mobId: j.mobId || 0, rng: j.rng === undefined ? (j.seed ^ 0x9e3779b9) >>> 0 : j.rng, shots: (j.shots || []).map((a) => ({ ...a })), swing: j.swing || 0, swingCd: j.swingCd || 0, swingSide: j.swingSide || 1,
 		...Object.fromEntries(Object.entries(newVitals()).map(([k, v]) => [k, j[k] === undefined ? v : Array.isArray(v) ? j[k].map((d) => ({ ...d })) : j[k]])),
+		// (a save from before stage 5 has nobody in it yet)
+		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0,
 		world: w,
 	};
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
@@ -339,5 +347,6 @@ export function place(s) {
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
+export { N, FOLK, folkAt, housing, findHome, roomAt, WHY, ROOM };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

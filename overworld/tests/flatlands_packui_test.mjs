@@ -134,6 +134,9 @@ try {
 		const armed = await t.F(() => document.getElementById('fl-bin').textContent), kept = (await t.st()).wood;
 		await t.page.mouse.click(...await t.at('#fl-bin')); await t.frames(5);
 		A(armed === 'Sure?' && kept === 3 && (await t.st()).wood === 0, 'mouse: Bin asks twice before a stack is thrown away', J([armed, kept]));
+		await t.page.mouse.click(...await t.at('#fl-home')); await t.frames(3);
+		const home = await t.F(() => document.querySelector('#fl-pack .fl-info').textContent);
+		A(/^Not a home yet. It is not closed in/.test(home) && /The Wayfarer is looking for a home.$/.test(home), 'mouse: Home? says why where you stand is no home, and who is waiting for one', home);
 		await t.page.mouse.click(...await t.at('#fl-pack-close')); await t.frames(3);
 		A(!(await t.st()).open && t.errors.length === 0, 'mouse: Close closes; no errors', t.errors.slice(0, 2).join(' | '));
 

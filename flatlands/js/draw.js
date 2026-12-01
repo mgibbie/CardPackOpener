@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -273,6 +273,27 @@ export function makeRenderer(canvas) {
 	const icon = (key, x, y, sz) => drawIcon(ctx, key, x, y, sz);
 	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
 	const MOB_COL = { mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
+	// the people: the body's own soft shape, each in their colours, with their name over them when you are near
+	const FOLK_COL = { wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
+	function folk(s, camX, camY, time) {
+		for (const f of s.folk) {
+			if (f.away) continue;
+			const x = f.x / 256 - camX, y = f.y / 256 - camY, w = FOLKS.W / 256, hgt = FOLKS.H / 256, col = FOLK_COL[f.k] || FOLK_COL.wayfarer;
+			if (x < -40 || x > VIEW_W + 40 || y < -40 || y > VIEW_H + 40) continue;
+			if (f.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.55;
+			ctx.fillStyle = '#4a4458'; blob(ctx, x + 1, y + hgt - 8, 4, 8, 1, 1, 2, 2); blob(ctx, x + w - 5, y + hgt - 8, 4, 8, 1, 1, 2, 2);
+			ctx.fillStyle = col[0]; blob(ctx, x - 1, y + 8, w + 2, 12, 5, 5, 3, 3);
+			ctx.fillStyle = '#f2d2b0'; disc(ctx, x + w / 2, y + 5, 5.5);
+			ctx.fillStyle = col[2]; ctx.beginPath(); ctx.arc(x + w / 2, y + 4, 5.8, Math.PI, 0); ctx.fill();
+			if (f.k === 'wayfarer') { ctx.fillStyle = col[1]; blob(ctx, x - 3, y + 1, w + 6, 2.5, 1, 1, 1, 1); }   // a wide hat
+			if (f.k === 'trader') { ctx.fillStyle = col[1]; disc(ctx, x + w / 2, y + 13, 2); }                    // a gold clasp
+			if (f.k === 'herbalist') { ctx.fillStyle = col[1]; disc(ctx, x + w / 2 - f.face * 4, y + 1, 2.2); }    // a flower in the hair
+			ctx.fillStyle = '#2b2b3a'; disc(ctx, x + w / 2 + f.face * 2.4, y + 5.5, 1);
+			ctx.globalAlpha = 1;
+			const dx = f.x - s.p.x, dy = f.y - s.p.y;
+			if (Math.abs(dx) < 90 * 256 && Math.abs(dy) < 60 * 256) { ctx.font = font(9); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(FOLK[f.k].name, x + w / 2 + 1, y - 5); ctx.fillStyle = '#fff3c4'; ctx.fillText(FOLK[f.k].name, x + w / 2, y - 6); ctx.textAlign = 'left'; }
+		}
+	}
 	function creatures(s, camX, camY, time) {
 		for (const m of s.mobs) {
 			const d = MOBS[m.k], x = m.x / 256 - camX, y = m.y / 256 - camY, col = MOB_COL[m.k] || MOB_COL.mossback, f = m.face;
@@ -351,6 +372,7 @@ export function makeRenderer(canvas) {
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
 			if (s.hook.st) { const p = s.p, x0 = p.x / 256 + 6 - camX, y0 = p.y / 256 + 12 - camY, x1 = s.hook.x / 256 - camX, y1 = s.hook.y / 256 - camY; ctx.strokeStyle = '#d9b77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.fillStyle = '#b9c0cc'; disc(ctx, x1, y1, 2.5); }
+			folk(s, camX, camY, time);
 			creatures(s, camX, camY, time);
 			for (const d of s.drops) { const x = d.x * T - camX, y = d.y * T - camY; ctx.fillStyle = '#f0c040'; disc(ctx, x + 5, y + 12, 3); disc(ctx, x + 10, y + 12.5, 3); disc(ctx, x + 7.5, y + 9, 3); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 6.6, y + 8.2, 1); }
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
