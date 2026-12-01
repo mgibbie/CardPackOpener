@@ -10,6 +10,22 @@ html body.bal-page.fl-page { background: #16203a; margin: 0; overflow: hidden; h
 .fl-panel { width: min(420px, 100%); max-height: 100%; overflow: auto; text-align: center; }
 .fl-col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 10px; }
 .fl-note { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; line-height: 1.25; margin: 8px 0; }
+.fl-wallet { color: #ffd86b; }
+.fl-panel a.bal-btn { text-decoration: none; text-align: center; }
+.fl-panel a.bal-btn[hidden] { display: none; }
+/* ---- watched: a replay or a friend's world (watch.js) */
+#fl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px max(10px, env(safe-area-inset-left)); background: #0b0e12; border-top: 2px solid #1f2a2c; min-height: 40px; }
+#fl-bar[hidden] { display: none; }
+.fl-bar-btn { padding: 6px 12px; font-size: 16px; text-decoration: none; }
+.fl-bar-range { flex: 1 1 160px; min-width: 120px; accent-color: #fda200; }
+.fl-bar-time, .fl-bar-note { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; }
+body.fl-watching #fl-touch, body.fl-watching #fl-pack-btn { display: none !important; }
+body.fl-watching #fl-view { align-items: flex-start; }
+.fl-toast { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 40; max-width: min(92vw, 520px); padding: 8px 16px; border-radius: 10px; border: 2px solid #ffd86b; background: rgba(20, 28, 40, 0.94); color: #ffe9a0; font-size: 18px; text-align: center; pointer-events: none; }
+.fl-toast[hidden] { display: none; }
+.fl-toast-in { animation: fl-toast-in 0.35s ease-out; }
+@keyframes fl-toast-in { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .fl-toast-in { animation: none; } }
 .fl-keys { width: 100%; border-collapse: collapse; font-size: 16px; text-align: left; }
 .fl-keys th { font-weight: normal; color: var(--bal-text, #fff); padding: 3px 8px 3px 0; white-space: nowrap; }
 .fl-keys td { color: var(--bal-text-muted, #b9c4c7); padding: 3px 0; }

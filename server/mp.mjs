@@ -33,7 +33,8 @@ import { handlePtpvp } from './ptpvp.mjs';
 import { handlePtmap } from './ptmap.mjs'; // Poketactica's map maker: share a made map by code // Poketactica online: 2-4 players, lockstep (the lobby + the action log; the pages play the engine)
 import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
-import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
+import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js';
+import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
 import { makeRank } from './pocket_rank.mjs';   // Pocket Enhanced: the ranked ladder (a rating, a monthly season, its stars) // Pocket Enhanced online: the lobby + the match referee (the server plays the match)
 
@@ -111,7 +112,7 @@ const SCOUNDREL_MAX_DUNGEONS = 20, SCOUNDREL_MONSTER_SUM = 208;
 const DESCENT_MAX_GOLD = 2_000_000, DESCENT_MAX_LEVEL = 12;
 // The solo card games that broadcast a run like Micatro does (publish-<game> / <game>-state): each has its own
 // state row '<game>state:<user>' and presence status '<game>:<label>'. (Micatro itself: 'micatrostate:', 'micatro:'.)
-const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:' };
+const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:', flatlands: 'flatlandsstate:' };
 /** The SOLO_LIVE game an action names: soloGameOf('publish-pears', 'publish-', '') -> 'pears' (else null). */
 function soloGameOf(action, pre, suf) {
 	if (typeof action !== 'string' || !action.startsWith(pre) || !action.endsWith(suf)) return null;
@@ -943,6 +944,8 @@ const RATE_LIMITS = {
 	'publish-descent': [120, 10_000], 'descent-state': [40, 10_000], 'descent-camp-put': [30, 60_000], 'descent-camp-get': [30, 60_000],
 	'descent-run-put': [60, 60_000], 'descent-run-get': [30, 60_000], 'descent-run-clear': [30, 60_000],
 	'descent-coop-create': [10, 60_000], 'descent-coop-join': [30, 60_000],
+	// Flatlands (/flatlands/): the milestones an account has been paid stars for
+	'flatlands-marks': [30, 60_000], 'publish-flatlands': [120, 10_000], 'flatlands-state': [40, 10_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -1883,7 +1886,7 @@ async function goLiveSend(store, user, username, nk, label, now) {
 	});
 	if (!to.length) return 0;
 	await store.setJSON('golivelast:' + username, now);
-	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
+	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', flatlands: 'Flatlands', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
 	const what = String(label || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 48) || KIND_NAME[nk.kind] || 'a game';
 	const msg = { from: username, text: ('🔴 ' + username + ' is live: ' + what).slice(0, 140), emote: null, ts: now, kind: 'golive', watch: { kind: nk.kind, ...(nk.matchId ? { matchId: String(nk.matchId).slice(0, 40) } : {}) } };
 	let sent = 0;
@@ -3999,6 +4002,19 @@ export default async function handler(req, env) {
 			const camp = theirs ? descentMergeCamp(mine, theirs) : mine;
 			if (theirs && JSON.stringify(camp) === JSON.stringify(row.camp)) return json({ ok: true, rev, camp });   // nothing new: no write
 			if (await store.setIfRev(key, { rev: rev + 1, camp, updated_at: Date.now() }, rev)) return json({ ok: true, rev: rev + 1, camp });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
+	// FLATLANDS' milestones (flatlands/js/marks.js): stars are paid for each ONCE PER ACCOUNT, whatever world or device
+	// reaches it. Exact key `fl:<username>:marks` only. {marks: [keys]} -> {ok, marks: all the account has, added: those
+	// of yours that were new}. The page pays stars only for `added`. Only real keys are kept; a put can add, never take.
+	if (action === 'flatlands-marks') {
+		const key = 'fl:' + username + ':marks';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, r = flatlandsAddMarks(row && row.marks, body.marks);
+			if (!r.added.length) return json({ ok: true, marks: r.marks, added: [] });   // nothing new: no write
+			if (await store.setIfRev(key, { rev: rev + 1, marks: r.marks, updated_at: Date.now() }, rev)) return json({ ok: true, marks: r.marks, added: r.added });
 		}
 		return json({ error: 'busy' }, 409);
 	}

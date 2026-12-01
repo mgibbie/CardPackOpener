@@ -24,6 +24,8 @@ import * as E from './engine.js';
 import { smartAim } from './aim.js';
 import { makeRenderer } from './draw.js';
 import { makePackUI } from './packui.js';
+import * as Stars from '/site/stars.js';
+import { makeRecorder, keepReplay, SESSION_TICKS } from './replay.js';
 
 const KEY = 'magepunk_flatlands_v1', KEY_PREV = 'magepunk_flatlands_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60, KEY_EVERY = 1800;
@@ -36,13 +38,14 @@ let run = null, paused = false, resumed = null;   // resumed: { drift } when thi
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 
-function save() { if (run) lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save() })); }
+function save() { if (run) { lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save() })); payMarks(); } }
 function newWorld(seed, opts) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the world before stays one step back: nothing is thrown away
 	run = new Run(E.ENGINE, E.newGame(seed == null ? freshSeed() : seed, opts));
 	resumed = null;
 	save();
+	recStart(); goLive();
 }
 function load() {
 	const raw = lsGet(KEY);
@@ -53,6 +56,7 @@ function load() {
 		const res = Run.resume(E.ENGINE, j.save);
 		run = res.run;
 		resumed = { drift: res.drift };
+		recStart();
 		if (res.drift) {   // the replay did not match the guard: a determinism bug. The game carried on from the guard.
 			console.warn('[flatlands] resume drift', res.drift);
 			try { if (window.reportErr) window.reportErr('flatlands resume drift at tick ' + res.drift.t, 'flatlands/js/main.js'); } catch (e) { /* best-effort */ }
@@ -64,6 +68,85 @@ function load() {
 		return false;
 	}
 }
+
+// ---------------------------------------------------------------- stars: a milestone pays once per account (marks.js)
+// A guest's are kept on the device; a signed-in player's on the account too (flatlands-marks), and only what the
+// account did not have yet is paid. Nothing is paid until it is known which of the two you are.
+const PAID_KEY = 'magepunk_flatlands_marks_v1';
+let net = null, netTried = false, paying = false, markCount = -1;
+const paidMarks = () => { try { const j = JSON.parse(lsGet(PAID_KEY) || '[]'); return Array.isArray(j) ? j.filter((k) => E.MARKS[k]) : []; } catch (e) { return []; } };
+function toast(text) {
+	const el = $('fl-toast'); if (!el) return;
+	el.textContent = text; el.hidden = false; el.classList.remove('fl-toast-in'); void el.offsetWidth; el.classList.add('fl-toast-in');
+	clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 5000);
+}
+async function payMarks() {
+	if (paying || !run || !netTried) return;
+	const have = paidMarks(), due = Object.keys(run.state.marks).filter((k) => E.MARKS[k] && !have.includes(k));
+	if (!due.length) return;
+	paying = true;
+	try {
+		let pay = due, all = [...have, ...due];
+		const account = !!(net && net.isLoggedIn());
+		if (account) {
+			const r = await net.call('flatlands-marks', { marks: all });
+			if (!r || !r.ok || !Array.isArray(r.added)) return;   // (not now: it is asked again at the next save)
+			pay = due.filter((k) => r.added.includes(k)); all = [...new Set([...all, ...r.marks])];
+		}
+		lsSet(PAID_KEY, JSON.stringify(all.sort()));
+		const n = pay.reduce((sum, k) => sum + E.MARKS[k].stars, 0);
+		if (n > 0) {
+			Stars.earn(n); sfx.coin();
+			toast('★ +' + n + ' stars — ' + pay.map((k) => E.MARKS[k].name).join(', '));
+			if (account) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
+		}
+		showWallet();
+	} catch (e) { /* the network: asked again at the next save */ } finally { paying = false; }
+}
+function showWallet() { const el = $('fl-wallet'); if (el) el.textContent = '★ ' + Stars.stars() + ' stars'; }
+import('./net.js').then((m) => { net = m; goLive(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
+
+// ---------------------------------------------------------------- replays (replay.js): the session, and each fight with the Hart
+// The session's recording holds the last 15 to 30 minutes: a second one starts at 15 and takes over at 30.
+let session = null, nextSession = null, fight = null, lastReplay = '';
+function recStart() { session = run ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; }
+function recBefore(w) {   // (before the tick: the word belongs to every recording that has begun)
+	if (session) session.tape.push(w);
+	if (nextSession) nextSession.tape.push(w);
+	if (fight) fight.rec.tape.push(w);
+}
+function recAfter() {
+	const s = run.state, hart = E.hartOf(s);
+	if (session && session.tape.length >= SESSION_TICKS / 2 && !nextSession) nextSession = makeRecorder(E, s, 'session');
+	if (session && session.tape.length >= SESSION_TICKS) { session = nextSession; nextSession = null; }
+	if (hart && !fight) fight = { rec: makeRecorder(E, s, 'hart'), id: 'h' + s.seed + '-' + s.t, beaten: s.beaten.hart || 0, tail: -1, res: null, prog: 0 };
+	if (!fight) return;
+	if (hart) fight.prog = Math.floor((E.HART.HP - Math.max(0, hart.hp)) * 10 / E.HART.HP);
+	else if (fight.tail < 0) { fight.tail = 150; fight.res = (s.beaten.hart || 0) > fight.beaten ? 'win' : 'lose'; if (fight.res === 'win') fight.prog = 10; }   // (it is over: two and a half seconds more are kept)
+	else if (--fight.tail === 0) {
+		lastReplay = keepReplay(fight.rec, { won: fight.res === 'win', text: fight.res === 'win' ? 'the Bramble Hart, beaten' : 'the Bramble Hart' }) || lastReplay;
+		if (lastReplay) toast('The fight is kept as a replay (in the pause menu).');
+		lastFight = { id: fight.id, prog: fight.prog, res: fight.res, at: performance.now() }; fight = null; showReplayLink();
+	}
+}
+function showReplayLink() { const a = $('fl-last'); if (a) { a.hidden = !lastReplay; a.href = '/flatlands/?replay=' + lastReplay; } }
+
+// ---------------------------------------------------------------- live: friends watch, and bet on a fight with the Hart
+// The view is the run's keyframe and the tape since it: a watcher runs the same rules on it (watch.js). A market opens
+// on each fight with the Hart: prog is its lost health in tenths (bets close at 2, server/bets.mjs MARK), and it is
+// won when the Hart is beaten, lost when you fall or it leaves.
+let publisher = null, lastFight = null;
+const liveLabel = () => (E.place(run.state) + (E.hartOf(run.state) ? ' · the Bramble Hart' : '')).slice(0, 48);
+function betReport() {
+	const f = fight || (lastFight && performance.now() - lastFight.at < 90000 ? lastFight : null);   // (a result is told for a while after: the server must hear it)
+	return f ? { run: f.id, prog: f.prog, res: f.res || null } : null;
+}
+function goLive() {
+	if (publisher) { publisher.stop(); publisher = null; }
+	if (!net || !net.isLoggedIn() || !run) return;
+	publisher = net.startPublisher(() => ({ v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), liveLabel, { bet: betReport });
+}
+addEventListener('pagehide', () => { if (publisher) { const p = publisher; publisher = null; p.finish({ won: false, replay: null }).catch(() => {}); } });
 
 // ---------------------------------------------------------------- input: one word a tick
 const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'use', secondary: 'hook', prev: 'prev', next: 'next', select: 'heal' };   // (Select drinks a healing draught: the d-pad is movement)
@@ -166,7 +249,11 @@ function word() {
 
 function tick(w) {
 	const was = run.state.open, spoke = run.state.talk;
+	recBefore(w);
 	run.tick(w);
+	recAfter();
+	const reached = Object.keys(run.state.marks).length;
+	if (reached !== markCount) { markCount = reached; payMarks(); }   // a milestone: its stars
 	if (((run.state.open >= 0 && was < 0) || (run.state.talk >= 0 && spoke < 0)) && !pack.isOpen()) pack.open();   // a chest was opened in the world, or someone spoken to
 	if (run.t >= KEY_EVERY) { run.keyframe(); save(); }   // (a keyframe is small: the seed and the chunks that changed)
 	else if (run.total % SAVE_EVERY === 0) save();
@@ -177,7 +264,7 @@ const overlay = $('fl-pause'), mainCol = $('fl-pause-main'), help = $('fl-help')
 let focus = 0;
 const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button')];
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('fl-focus', k === focus)); }
-function pause(note) {
+function pause(note) { showWallet(); showReplayLink();
 	if (paused) return;
 	paused = true; extra.clear(); latch.clear(); pack.close(); save();
 	$('fl-pause-title').textContent = note ? 'Welcome back' : 'Paused';
@@ -204,6 +291,11 @@ $('fl-new').addEventListener('click', () => {
 	newWorld(); resume();
 });
 overlay.addEventListener('click', () => { if (document.activeElement !== $('fl-new')) { sure = false; $('fl-new').textContent = 'New world'; } }, true);
+$('fl-keep').addEventListener('click', () => {
+	const id = keepReplay(session, { text: E.place(run.state) });
+	if (id) { lastReplay = id; showReplayLink(); }
+	$('fl-pause-note').textContent = id ? 'Kept: the last ' + Math.max(1, Math.round(session.tape.length / 3600)) + ' min of this session.' : 'There is nothing to keep yet, or no room on this device.';
+});
 sfx.wire(overlay);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); pause(); } });
 addEventListener('pagehide', save);
@@ -276,6 +368,8 @@ window.__flatlands = {
 	frames: () => ({ frames, slow, redraws: R.redraws() }),
 	draw: () => R.draw(run.state, { time: performance.now(), cursor: true }),
 	pack, pending: () => pending.length,
+	wallet: () => Stars.stars(), paidMarks, payMarks, net: () => net,
+	lastReplay: () => lastReplay, recording: () => ({ session: session ? session.tape.length : 0, fight: fight ? fight.rec.tape.length : 0 }), bet: betReport, publisher: () => publisher, label: liveLabel,
 	/** Sends action words now (a test's clock). */
 	act(...words) { for (const w of words) tick(w); },
 	/** Steps n ticks holding these buttons, the cursor on a tile (a test's clock; the page's own loop should be paused). */

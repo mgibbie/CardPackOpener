@@ -13,7 +13,7 @@
 	<meta name="theme-color" content="#6fb4ee">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/flatlands.css?v=6">
+	<link rel="stylesheet" href="css/flatlands.css?v=8">
 </head>
 <body class="bal-page fl-page">
 	<div id="fl-view"><canvas id="fl-canvas" width="640" height="360" aria-label="Flatlands"></canvas></div>
@@ -38,13 +38,18 @@
 	<!-- the pack, what is worn, an open chest and what can be made (js/packui.js fills it) -->
 	<div id="fl-pack" class="fl-overlay" hidden></div>
 
+	<div id="fl-toast" class="fl-toast" role="status" aria-live="polite" hidden></div>
+
 	<div id="fl-pause" class="fl-overlay" hidden>
 		<div class="bal-panel fl-panel" role="dialog" aria-modal="true" aria-labelledby="fl-pause-title">
 			<h2 class="bal-h2" id="fl-pause-title">Paused</h2>
 			<p id="fl-pause-note" class="fl-note"></p>
+			<p id="fl-wallet" class="fl-note fl-wallet"></p>
 			<div class="fl-col" id="fl-pause-main">
 				<button class="bal-btn bal-green" id="fl-resume">Resume</button>
 				<button class="bal-btn bal-blue" id="fl-how">How to play</button>
+				<button class="bal-btn bal-orange" id="fl-keep">Keep a replay of this session</button>
+				<a class="bal-btn bal-blue" id="fl-last" hidden>Watch the last replay</a>
 				<button class="bal-btn bal-red" id="fl-new">New world</button>
 			</div>
 			<div id="fl-help" hidden>
@@ -68,7 +73,9 @@
 		</div>
 	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Flatlands needs JavaScript.</p></noscript>
-	<script type="module" src="js/main.js?v=6"></script>
+	<!-- a replay's or a watched world's bar (js/watch.js fills it) -->
+	<div id="fl-bar" hidden></div>
+	<script type="module" src="js/boot.js?v=1"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>
