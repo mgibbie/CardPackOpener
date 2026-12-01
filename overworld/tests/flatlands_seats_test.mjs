@@ -122,6 +122,23 @@ const inHand = (s, i, k) => { const b = E.bodyOf(s, i); b.inv[0] = { k, n: k ===
 	let full = false; try { E.join(s); } catch (e) { full = true; }
 	A(E.seatCount(s) === E.SEATS_MAX && full, 'a world holds ' + E.SEATS_MAX + ' players, and no more');
 }
+// ---------------------------------------------------------------- someone joins a world that is being played in; someone has left it
+{
+	const s = flat(3);
+	for (let i = 0; i < 60; i++) E.step(s, [word(s, 0, 'left'), word(s, 1, 'right'), word(s, 2, 'right jump')]);
+	const was = [0, 1, 2].map((i) => ({ ...E.bodyOf(s, i).p })), kit = E.charOf(s, 2);
+	E.bodyOf(s, 2).inv[9] = { k: 'torch', n: 4 };
+	const comer = { ...kit, hpMax: 180, hp: 170 };
+	// the second player has gone; the third stays, and a newcomer takes the last seat
+	E.reseat(s, [0, 2, -1], [null, null, comer]);
+	A(E.seatCount(s) === 3 && E.bodyOf(s, 0).p.x === was[0].x && E.bodyOf(s, 1).p.x === was[2].x && E.bodyOf(s, 1).inv[9].k === 'torch', 'the world is seated again: who was in it stands where they stood, with what they held');
+	A(E.bodyOf(s, 2).hpMax === 180 && E.bodyOf(s, 2).hp === 170 && tx(s, 2) === 19 && E.bodyOf(s, 2).p.x !== was[1].x, 'the newcomer is at the start of the world with their own character; the one who left is not in it');
+	const j = J(E.snapshot(s)), s2 = E.restore(JSON.parse(j));
+	for (let i = 0; i < 30; i++) { for (const q of [s, s2]) E.step(q, [word(q, 0, ''), word(q, 1, 'left'), word(q, 2, 'right')]); }
+	A(J(E.snapshot(s2)) === J(E.snapshot(s)), 'and it plays on, the same after a save and a load');
+	let bad = 0; for (const f of [[1, 0], [0, 1, 2, 3, 1], 'x']) { try { E.reseat(s, f); } catch (e) { bad++; } }
+	A(bad === 3 && E.seatCount(s) === 3, 'the first player stays the first, and a world still holds four');
+}
 // ---------------------------------------------------------------- the same words, the same world: on a real seed, with creatures
 {
 	const play = (n, view, cut) => {

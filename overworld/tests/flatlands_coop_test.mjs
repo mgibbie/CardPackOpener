@@ -9,6 +9,8 @@
 //   a drop    one page's socket closes: the other is told; the page joins again by itself and is level
 //   saving    the host's device keeps the world; the guest's keeps their own world with their character as it is now;
 //             what each device held before is kept one step back
+//   late      a third player opens the link while two are playing: the session carries on with all three, the two
+//             where they stood
 //   the end   the host ends it for everyone; a second session starts from what was left; a guest who leaves is in
 //             their own world again
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/flatlands_coop_test.mjs
@@ -216,6 +218,11 @@ try {
 	A(kb.seed === 9 && !kb.seats && kb.inv.reduce((n, x) => n + (x ? x.n : 0), 0) === end.items[1] && kb.hpMax === 140 && kb.stats.mined === 0 && sb.save.total === 121, 'bob\'s device holds bob\'s OWN world (seed 9, untouched), with what bob now carries', J([kb.seed, kb.stats, sb.save.total, end.items]));
 	A(J(pa) === SAVES.alice && J(pb) === SAVES.bob, 'what each device held before the session is kept one step back');
 
+	// ---------- the account holds what the device holds
+	const sentA = await alice.D(() => window.__flatlandsCoop.pushHome(true)), sentB = await bob.D(() => window.__flatlandsCoop.pushHome(true));
+	const accA = (await call('flatlands-world-get', {}, tokens.alice)).world, accB = (await call('flatlands-world-get', {}, tokens.bob)).world;
+	A(sentA && sentB && accA && accA.seed === 7 && accA.total === ka.t && !JSON.parse(accA.save.key).seats && accB && accB.seed === 9 && accB.total === 121 && JSON.parse(accB.save.key).hpMax === 140, "during the session each account is sent what its device holds: the host the world, the guest his own world with his character", J([sentA, sentB, accA && [accA.seed, accA.total], accB && [accB.seed, accB.total]]));
+
 	// ---------- a page reloaded in the middle of the session
 	await bob.page.reload({ waitUntil: 'domcontentloaded' });
 	await waitFor(async () => { const m = await bob.me(), o = await alice.me(); return m.phase === 'run' && m.level && Math.abs(m.t - o.t) < 30 && o.gone[1] === 0; }, 40000);
@@ -245,7 +252,22 @@ try {
 	await sleep(500); await bob.shot('coop-both');
 	const again = await bob.me();
 	A(again.items[1] === end.items[1] && again.mined === end.mined && again.seed === 7 && await bob.D(() => window.__flatlandsCoop.carry()), 'the host starts again: the world is as it was left, and bob has what he carried out', J([again.items, end.items, again.mined]));
-	A(alice.errors.length === 0 && bob.errors.length === 0, 'no page reported an error', J([alice.errors.slice(0, 3), bob.errors.slice(0, 3)]));
+	// ---------- a third player joins while the session is under way
+	await bob.stick(-1); await sleep(1200); await bob.stick(0); await sleep(700);
+	const pre = await alice.me();
+	await bob.D(() => window.__flatlands.save());
+	const keptB = J(await bob.stored(PRE));   // (what bob's device held before THIS session)
+	const carol = await open('/flatlands/?room=' + code + Q, 'carol');
+	await waitFor(async () => { const a = await alice.me(), b = await bob.me(), c = await carol.me(); return a.phase === 'run' && b.phase === 'run' && c.phase === 'run' && a.n === 3 && b.n === 3 && c.n === 3 && c.t > 20; }, 45000);
+	const a5 = await alice.me(), c5 = await carol.me();
+	await bob.D(() => window.__flatlands.save());
+	A(a5.n === 3 && c5.seat === 2 && J(a5.names) === J(['alice', 'bob', 'carol']) && c5.hpMax[2] === 100 && a5.mined === pre.mined && a5.seed === 7, 'carol opens the link while the two are playing: in a moment all three are in the session, the world as it was', J([a5.n, c5.seat, a5.names, a5.mined, pre.mined]));
+	A(Math.abs(a5.xs[0] - pre.xs[0]) < 4000 && Math.abs(a5.xs[1] - pre.xs[1]) < 4000 && Math.abs(a5.xs[1] - a5.xs[2]) > 20000 && a5.items[1] === pre.items[1], 'alice and bob stand where they stood, with what they held; carol is at the start of the world', J([pre.xs, a5.xs, pre.items, a5.items]));
+	A(await bob.D(() => window.__flatlandsCoop.carry() === true) && await carol.D(() => window.__flatlandsCoop.carry() === true) && J(await bob.stored(PRE)) === keptB && keptB !== 'null', 'bob\'s character still goes home, and so will carol\'s; the save bob\'s device kept from before is untouched', J([await bob.D(() => window.__flatlandsCoop.carry()), await carol.D(() => window.__flatlandsCoop.carry()), J(await bob.stored(PRE)) === keptB]));
+	const w4 = await sameWorld(alice, carol, 2000);
+	A(w4.same && w4.n >= 2, 'the newcomer holds the same world as the host', J(w4));
+	A(alice.errors.length === 0 && bob.errors.length === 0 && carol.errors.length === 0, 'no page reported an error', J([alice.errors.slice(0, 3), bob.errors.slice(0, 3), carol.errors.slice(0, 3)]));
+	await carol.ctx.close();
 	await bob.D(() => document.getElementById('fl-coop-out').click());
 	await waitFor(() => bob.D(() => !!window.__flatlands && !window.__flatlands.isCoop && !!window.__flatlands.state()), 20000);
 	const solo = await bob.D(() => { const s = window.__flatlands.state(); return { seed: s.seed, seats: !!s.seats, hpMax: s.hpMax, items: s.inv.reduce((n, x) => n + (x ? x.n : 0), 0), link: document.getElementById('fl-coop-link').getAttribute('href'), linkShown: !document.getElementById('fl-coop-link').hidden }; });
