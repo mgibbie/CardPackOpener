@@ -202,13 +202,19 @@ import('./net.js').then((m) => { net = m; if (COOP) return; goLive(); openWorld(
 // ---------------------------------------------------------------- replays (replay.js): the session, and each fight with the Hart
 // The session's recording holds the last 15 to 30 minutes: a second one starts at 15 and takes over at 30.
 let session = null, nextSession = null, fight = null, lastReplay = '';
-function recStart() { session = run && !COOP ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; }
+// (A co-op session is shown live, and that is all: no replay is kept of it and no bets are taken on it. `live` is what
+// a watcher is sent: where the world stood half a minute ago at most, and every seat's words since, replay.js Lanes.)
+let live = null;
+const recNames = () => (coop ? coop.names() : null);
+function recStart() { session = run && !COOP ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; live = run && COOP ? makeRecorder(E, run.state, 'live', recNames()) : null; }
 function recBefore(w) {   // (before the tick: the word belongs to every recording that has begun)
 	if (session) session.tape.push(w);
 	if (nextSession) nextSession.tape.push(w);
 	if (fight) fight.rec.tape.push(w);
+	if (live) live.tape.push(w);
 }
 function recAfter() {
+	if (COOP) { if (live && live.tape.length >= KEY_EVERY) live = makeRecorder(E, run.state, 'live', recNames()); return; }
 	const s = run.state, hart = E.bossOf(s), felled = (s.beaten.hart || 0) + (s.beaten.blight || 0) + (s.beaten.wyrm || 0);
 	if (session && session.tape.length >= SESSION_TICKS / 2 && !nextSession) nextSession = makeRecorder(E, s, 'session');
 	if (session && session.tape.length >= SESSION_TICKS) { session = nextSession; nextSession = null; }
@@ -236,8 +242,8 @@ function betReport() {
 }
 function goLive() {
 	if (publisher) { publisher.stop(); publisher = null; }
-	if (COOP || !net || !net.isLoggedIn() || !run) return;
-	publisher = net.startPublisher(() => ({ v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), liveLabel, { bet: betReport });
+	if (!net || !net.isLoggedIn() || !run) return;
+	publisher = net.startPublisher(() => (COOP ? (live ? { v: 1, s: { key: live.key, tape: live.tape.encode(), t: live.tape.length, view: live.view, names: live.names } } : null) : { v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), () => liveLabel() + (COOP ? ' · together' : ''), COOP ? {} : { bet: betReport });
 }
 addEventListener('pagehide', () => { if (publisher) { const p = publisher; publisher = null; p.finish({ won: false, replay: null }).catch(() => {}); } });
 
@@ -488,10 +494,11 @@ if (COOP) {
 	const setRun = (r) => {
 		if (run) { pack.close(); pending.length = 0; }
 		run = r; markCount = r ? Object.keys(r.state.marks).length : -1;
+		recStart(); goLive();   // (shown live to friends, as a world played alone is)
 		paused = false; overlay.hidden = true; $('fl-map').hidden = true; $('fl-turn').hidden = true; extra.clear(); latch.clear();
 		acc = 0; last = performance.now();
 	};
-	import('./coopmode.js?v=1').then((m) => { coop = m.start({ E, params, KEY, lsGet, lsSet, sfx, toast, pauseCol: mainCol, setRun }); });
+	import('./coopmode.js?v=2').then((m) => { coop = m.start({ E, params, KEY, lsGet, lsSet, sfx, toast, pauseCol: mainCol, setRun, before: recBefore, after: recAfter }); });
 } else if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1', solo: true }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
 else if (load()) pause('Your world is exactly where you left it.');
 else newWorld();

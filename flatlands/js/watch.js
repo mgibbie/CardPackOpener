@@ -17,7 +17,10 @@ import { clipStart, clipButton, copyClip } from '/site/clip.js';
 import { Tape, hashJSON } from '/site/plat/tape.js';
 import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
-import { openReplay, replayLabel } from './replay.js';
+import { openReplay, replayLabel, decodeTape } from './replay.js';
+
+/** A world with several players is seen through the eyes it was recorded (or is being played) from. */
+const seeFrom = (s, view) => { if (s.seats) { s.view = Math.max(0, Math.min(s.seats.length - 1, view | 0)); E.focus(s, s.view); } return s; };
 
 const TICK_MS = 1000 / 60, KEY_EVERY = 1800;
 const $ = (id) => document.getElementById(id);
@@ -94,15 +97,16 @@ function replay(R, bar, params) {
 async function spectate(R, bar, params) {
 	const who = String(params.get('spectate') || '').slice(0, 40), note = el('span', 'fl-bar-note', 'Finding ' + who + '…');
 	bar.append(note, back());
-	let s = null, t = 0, tape = new Tape(), key = '', status = 'connecting', label = '', over = false;
+	let s = null, t = 0, tape = new Tape(), key = '', status = 'connecting', label = '', over = false, names = null;
 	const net = await import('./net.js');
 	if (!net.isLoggedIn()) { status = 'login'; note.textContent = 'Sign in to watch a friend play.'; }
 	else net.startSpectate(who, {
 		onSnapshot(snap, meta) {
 			if (!snap || !snap.s || typeof snap.s.key !== 'string') return;
 			try {
-				const fresh = Tape.decode(snap.s.tape);
-				if (snap.s.key !== key || fresh.length < t) { s = E.restore(JSON.parse(snap.s.key)); t = 0; key = snap.s.key; }   // a new keyframe (every 30 s), or another world
+				const fresh = decodeTape(snap.s.tape);   // (a tape, or a co-op session's: one for each seat)
+				if (snap.s.key !== key || fresh.length < t) { s = seeFrom(E.restore(JSON.parse(snap.s.key)), snap.s.view); t = 0; key = snap.s.key; }
+				names = Array.isArray(snap.s.names) ? snap.s.names.map((x) => String(x).slice(0, 40)) : null;   // a new keyframe (every 30 s), or another world
 				tape = fresh; label = (meta && meta.label) || label;
 			} catch (e) { console.warn('[flatlands] a snapshot that would not play', e); }
 		},
@@ -122,7 +126,7 @@ async function spectate(R, bar, params) {
 			if (behind > 240) n = behind;   // far behind (a tab that slept): jump to now
 			else if (behind > 150) n *= 2;  // drifting back: catch up at double speed
 			for (; n > 0 && t < tape.length; n--) { E.step(s, tape.at(t)); t++; }
-			R.draw(s, { time: now, cursor: false });
+			R.draw(s, { time: now, cursor: false, names });
 		}
 		requestAnimationFrame(frame);
 	};

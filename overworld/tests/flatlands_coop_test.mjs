@@ -9,6 +9,7 @@
 //   a drop    one page's socket closes: the other is told; the page joins again by itself and is level
 //   saving    the host's device keeps the world; the guest's keeps their own world with their character as it is now;
 //             what each device held before is kept one step back
+//   watched   a friend of the host watches the session live, through the host's eyes
 //   late      a third player opens the link while two are playing: the session carries on with all three, the two
 //             where they stood
 //   the end   the host ends it for everyone; a second session starts from what was left; a guest who leaves is in
@@ -62,6 +63,9 @@ const { startRelay } = await import(pathToFileURL(path.join(ROOT, 'server/relay/
 const relay = await startRelay({ port: RELAY, site: 'http://localhost:' + PORT });
 const tokens = {};
 for (const n of ['alice', 'bob', 'carol']) tokens[n] = (await call('register', { username: n, password: 'flatlands-coop-pass' })).token;
+
+await call('add-friend', { username: 'alice' }, tokens.carol);
+await call('add-friend', { username: 'carol' }, tokens.alice);
 
 // ---------- what each device holds before: a world of their own, with a character in it
 const imp = (f) => import(pathToFileURL(path.join(ROOT, f)).href);
@@ -180,6 +184,15 @@ try {
 	const a1 = await alice.me(), b1 = await bob.me();
 	A(a1.xs[0] > a0.xs[0] + 2000 && b1.xs[0] > a0.xs[0] + 2000 && a1.xs[1] < a0.xs[1] - 2000 && b1.xs[1] < a0.xs[1] - 2000, 'alice walks right on the keyboard, bob left on a controller: each page shows both', J([a0.xs, a1.xs, b1.xs]));
 	await alice.shot('coop-run');
+
+	// ---------- watched live: a friend of alice sees the session through alice's eyes
+	const watcher = await open('/flatlands/?spectate=alice', 'carol');
+	await waitFor(() => watcher.D(() => { const F = window.__flatlands; return !!(F && F.state && F.state() && F.at() > 30); }), 30000);
+	const seen = await watcher.D(() => { const F = window.__flatlands, s = F.state(), b = F.E.bodies(s); return { status: F.status(), seed: s.seed, n: b.length, view: s.me, xs: b.map((q) => q.p.x), at: F.at() }; });
+	A(seen.status === 'live' && seen.seed === 7 && seen.n === 2 && seen.view === 0 && seen.xs[0] > a0.xs[0] + 2000 && seen.xs[1] < a0.xs[1] - 2000 && watcher.errors.length === 0, 'a friend watches alice live: the session’s world, both players where they walked to, seen from alice', J([seen, watcher.errors.slice(0, 2)]));
+	const row = await call('flatlands-state', { username: 'alice' }, tokens.carol);
+	A(row.snapshot && /^L2|/.test(row.snapshot.s.tape) && J(row.snapshot.s.names) === J(['alice', 'bob']) && / · together$/.test(row.label || ''), 'what is published is a tape for each seat and the names', J([row.label, row.bet, row.snapshot && row.snapshot.s.names]));
+	await watcher.ctx.close();
 
 	// each digs: the tile is gone on both pages, and is in the digger's pack
 	const dugA = await alice.mineUnder();

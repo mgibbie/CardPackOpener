@@ -15,6 +15,8 @@
 //   A DROP       the page joins again by itself: the relay hands it a keyframe and the words since, and it catches up.
 //                Meanwhile that player's body is out of the world: it does not move and nothing hurts it.
 //   THE END      the host ends the session for everyone; anyone may leave. The menu does not stop the world.
+//   WATCHED      a session is shown live as a world played alone is (main.js; replay.js Lanes): each player's friends
+//                watch through that player's eyes. No replay is kept of it, and no bets are taken on it (owner, 2026-12-01).
 //   JOINING LATE the host's page ends the session and starts it again with the newcomer in it (letIn below): everyone
 //                else stands where they stood. A second or two's pause.
 //
@@ -109,6 +111,7 @@ export function start(api) {
 	let carry = false, from = 0, starting = null;   // starting: the 'run' being begun (what the relay sends meanwhile waits in co.held)
 	const co = new CoopRun(E, hashJSON, (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); });
 	const facade = { get state() { return co.state; } };
+	co.before = api.before || null; co.after = api.after || null;   // (main.js notes each tick, for what a watcher is sent)
 	const say = (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
 	const nameOf = (i) => (co.info && co.info.names[i]) || 'P' + (i + 1);
 	const link = () => location.origin + '/flatlands/?room=' + code;

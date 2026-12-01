@@ -17,8 +17,33 @@ export const REPLAY_RE = /^local-\d{10,16}$/;
 export const SESSION_TICKS = 30 * 60 * 60;   // a session's replay holds the last 15 to 30 minutes (main.js)
 export const KEY_MAX = 600000;               // a start state bigger than this is not kept (the device's storage is small)
 
-export function makeRecorder(E, state, kind) {
-	return { kind, key: JSON.stringify(E.snapshot(state)), tape: new Tape(), from: state.t, seed: state.seed, rules: E.RULES_REV };
+/**
+ * The input of a world with several players (co-op): a tape for each seat, read and written a tick at a time as an
+ * array of words. As text: 'L<n>|<tape>|<tape>...'. It has a Tape's push / at / length / encode, so what a
+ * watcher is sent is made and read the same way for both (decodeTape reads either). A co-op session is shown live
+ * only: it is not kept as a replay, and no bets are taken on it (owner, 2026-12-01).
+ */
+export class Lanes {
+	constructor(n) { this.tapes = Array.from({ length: n }, () => new Tape()); }
+	get length() { return this.tapes[0].length; }
+	push(words) { for (let i = 0; i < this.tapes.length; i++) this.tapes[i].push(words[i] || 0); }
+	at(t) { return this.tapes.map((x) => x.at(t)); }
+	encode() { return 'L' + this.tapes.length + '|' + this.tapes.map((x) => x.encode()).join('|'); }
+	static decode(str) {
+		const parts = String(str).split('|'), n = Number(parts[0].slice(1));
+		if (parts[0][0] !== 'L' || !(n >= 2 && n <= 4) || parts.length !== n + 1) throw new Error('lanes: not a co-op tape');
+		const l = new Lanes(n);
+		l.tapes = parts.slice(1).map((p) => Tape.decode(p));
+		if (l.tapes.some((x) => x.length !== l.tapes[0].length)) throw new Error('lanes: the seats\' tapes differ in length');
+		return l;
+	}
+}
+export const decodeTape = (str) => (typeof str === 'string' && str[0] === 'L' ? Lanes.decode(str) : Tape.decode(str));
+
+/** A recording from now. With several players in the world it holds every seat's words, whose eyes it is seen through (state.view) and their names. */
+export function makeRecorder(E, state, kind, names = null) {
+	const n = E.seatCount ? E.seatCount(state) : 1;
+	return { kind, key: JSON.stringify(E.snapshot(state)), tape: n > 1 ? new Lanes(n) : new Tape(), from: state.t, seed: state.seed, rules: E.RULES_REV, ...(n > 1 ? { view: state.view | 0, names: (names || []).slice(0, n).map((x) => String(x).slice(0, 40)) } : {}) };
 }
 const ls = () => { try { return localStorage; } catch (e) { return null; } };
 export function listReplays() {
