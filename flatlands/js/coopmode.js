@@ -202,6 +202,8 @@ export function start(api) {
 	}
 	async function begin(msg, sock) {
 		starting = msg; waiting = [];
+		// (the relay takes a member who says nothing for 4 s as gone: while the world is fetched, a word a second)
+		const beat = setInterval(() => { if (starting === msg && sock === ws) say({ k: 'ping' }); else clearInterval(beat); }, 1000);
 		const fresh = !msg.take.snap && msg.take.at === 0;
 		if (phase !== 'run') { phase = 'starting'; panel('wait', 'Room ' + code, [msg.you === 0 && fresh ? 'Opening your world to the others…' : 'Fetching the world…'], []); }
 		let snap = msg.take.snap;
@@ -224,7 +226,7 @@ export function start(api) {
 		if (!msg.take.snap && co.first()) co.key();   // (the relay keeps it for whoever comes back)
 		const known = recall(msg.seed);
 		if (known) { carry = !!known.carry; from = known.from | 0; }
-		else if (fresh) { carry = co.seat === 0 || charText(co.state, co.seat) === myChar; from = co.seat === 0 ? -1 : co.state.t; }
+		else if (msg.take.at === 0) { carry = co.seat === 0 || charText(co.state, co.seat) === myChar; from = co.seat === 0 ? -1 : co.state.t; }   // (the world before its first tick: is the body in my seat the character I sent?)
 		else { carry = co.seat === 0; from = co.seat === 0 ? -1 : co.state.t; }   // (back in a session this device has no note of: a guest's character is not carried home)
 		remember();
 		lastChar = '';
