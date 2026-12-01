@@ -43,6 +43,10 @@ rules engine, pure: `view()` / `label()`), `js/save.js` (run + device replays), 
 - Anything tradeable is valued in stars (`site/values.js`), so it can be traded and staked.
 
 ## 4. Watch live, replay, clip, bet
+
+> **Flatlands has no replays, no clips and no bets** (owner, 2026-12-01: "No betting or replays for flatlands"). It
+> is watched live only. This is the owner's exception for that one game, held by `OWNER_OFF` in
+> `game_rules_test.mjs`; it is not a pattern for a new game, which still follows all of this section.
 - **Live**: a `js/net.js` wrapper over Micatro's channel, `startPublisher(view, label, { action: 'publish-<g>',
   bet })` while playing and `startSpectate(user, { action: '<g>-state', onSnapshot })` for the viewer at
   `/<game>/?spectate=<user>`. The engine's `view()` is the snapshot; a spectator never sees what the player can't.

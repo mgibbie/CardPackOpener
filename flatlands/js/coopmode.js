@@ -15,7 +15,7 @@
 //   A DROP       the page joins again by itself: the relay hands it a keyframe and the words since, and it catches up.
 //                Meanwhile that player's body is out of the world: it does not move and nothing hurts it.
 //   THE END      the host ends the session for everyone; anyone may leave. The menu does not stop the world.
-//   WATCHED      a session is shown live as a world played alone is (main.js; replay.js Lanes): each player's friends
+//   WATCHED      a session is shown live as a world played alone is (main.js; live.js Lanes): each player's friends
 //                watch through that player's eyes. No replay is kept of it, and no bets are taken on it (owner, 2026-12-01).
 //   JOINING LATE the host's page ends the session and starts it again with the newcomer in it (letIn below): everyone
 //                else stands where they stood. A second or two's pause.

@@ -11,5 +11,5 @@ export const isLoggedIn = () => MP.hasToken();
 export const myName = () => MP.cachedState()?.username || null;
 export const call = (action, body) => MP.call(action, body);
 
-export const startPublisher = (getSnapshot, getLabel, more = {}) => micPublisher(getSnapshot, getLabel, { ...more, action: 'publish-flatlands' });   // (more.bet: spectator bets, micatro/js/net.js)
+export const startPublisher = (getSnapshot, getLabel) => micPublisher(getSnapshot, getLabel, { action: 'publish-flatlands', noBets: true });   // (no bets are taken on Flatlands: owner, 2026-12-01)
 export const startSpectate = (username, handlers) => micSpectate(username, { ...handlers, action: 'flatlands-state' });
