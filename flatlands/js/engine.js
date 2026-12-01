@@ -13,7 +13,8 @@
 //
 // Stage 1: the body (move.js), the hotbar, mining with a pick, putting blocks down, the hammer's slopes and half
 // blocks, trees that come down whole, sand that falls.
-// Stage 3: health, harm, death and the day (vitals.js); creatures, blades and bows (creatures.js).
+// Stage 3: health, harm, death and the day (vitals.js); creatures, blades and bows (creatures.js); accessories
+// that change how the body moves (move.js reads gearOf()) and the grappling hook (hook.js).
 // Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
 // taken down; doors; furniture, which a hammer takes up in one blow.
 //   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
@@ -23,9 +24,10 @@ import { buttons } from '../../site/plat/tape.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, kindOf, shapeOf, cell, isSolid } from './tiles.js';
 import { M, makePlayer, stepPlayer, grounded } from './move.js';
 import { makeWorld, WORLD, layerAt } from './world.js';
-import { ITEMS, WALL_ITEM, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
+import { ITEMS, WALL_ITEM, WORN_SLOTS, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
 import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearStation, act, OPS, SLOT } from './pack.js';
 import { RECIPES } from './craft.js';
+import { H, newHook, stepHook, hookWorn } from './hook.js';
 import { MOBS, C, spawnMob, stepMobs, attack, hitMob, kindFor } from './creatures.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, tickVitals, useBed, consume } from './vitals.js';
 
@@ -91,7 +93,8 @@ export function newGame(seed, opts = {}) {
 		chests: {},                          // cell (y * w + x) -> its 40 slots, once it has been opened or set down
 		emptied: {},                         // cells of the world's own chests that were taken up (their loot is not rolled twice)
 		open: -1,                            // the cell of the chest that is open (-1: none)
-		equip: [null, null, null],           // worn: helm, chest, legs
+		equip: new Array(WORN_SLOTS.length).fill(null),   // worn: helm, chest, legs, five accessories, the hook
+		hook: newHook(),
 		used: 0,                             // this press of Use worked a chest or a door: it does nothing more until let go
 		...newVitals(),                      // health, mana, death, the bed, the night skipped (vitals.js)
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
@@ -114,6 +117,9 @@ export function setTile(s, x, y, c) {
 }
 export function setWall(s, x, y, v) { if (s.walls.inb(x, y) && s.walls.get(x, y) !== v) { s.walls.set(x, y, v); mark(s, 'walls', x, y); } }
 const wake = (s, x, y) => { if (!s.tiles.inb(x, y) || !KINDS[kindOf(s.tiles.get(x, y))].falls) return; const c = y * s.w + x; let i = 0; while (i < s.falling.length && s.falling[i] < c) i++; if (s.falling[i] !== c) s.falling.splice(i, 0, c); };
+
+/** What the accessories worn do: { swift, spring, jump2, float, dash, light } (1 for each that is on). */
+export function gearOf(s) { const g = {}; for (let i = 3; i < 8; i++) { const st = s.equip[i]; if (st) g[ITEMS[st.k].acc] = 1; } return g; }
 
 export const bodyCentre = (p) => ({ x: (p.x + (M.W >> 1)) >> 8, y: (p.y + (M.H >> 1)) >> 8 });   // px
 /** Where the view's top-left corner wants to be (px), eased. */
@@ -260,7 +266,8 @@ export function step(s, word) {
 	if (hit('prev')) s.sel = (s.sel + HOTBAR - 1) % HOTBAR;
 	s.aim.x = inp.ax; s.aim.y = inp.ay;
 	const wasDead = s.dead > 0;
-	if (!wasDead) stepPlayer(s.p, { g: s.tiles, liquid: (x, y) => s.liquid.get(x, y) }, held, hit);
+	if (wasDead) s.hook.st = 0;
+	else if (!stepHook(s, held, hit)) stepPlayer(s.p, { g: s.tiles, liquid: (x, y) => s.liquid.get(x, y), gear: gearOf(s) }, held, hit);
 	// (the world's edge: bedrock all round, and no body past it)
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
@@ -280,7 +287,7 @@ export function snapshot(s) {
 		p: { ...s.p }, inv: s.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: s.sel,
 		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
 		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
-		open: s.open, equip: slots(s.equip), used: s.used,
+		open: s.open, equip: slots(s.equip), used: s.used, hook: { ...s.hook },
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
@@ -295,11 +302,12 @@ export function restore(j) {
 		v: j.v, rev: j.rev, gen: j.gen, seed: j.seed, custom: j.custom, t: j.t, prev: j.prev,
 		w: g.tiles.w, h: g.tiles.h, tiles: g.tiles, walls: g.walls, liquid: g.liquid,
 		dirty: { tiles: new Set(), walls: new Set(), liquid: new Set() },
-		spawn: { ...j.spawn }, p: { ...j.p }, inv: j.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: j.sel,
+		// (a body saved before a stage has that stage's new parts at rest)
+		spawn: { ...j.spawn }, p: { ...makePlayer(0, 0), ...j.p }, inv: j.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: j.sel,
 		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), aim: { ...j.aim }, stats: { mined: 0, placed: 0, crafted: 0, opened: 0, slain: 0, ...j.stats }, cam: { ...j.cam },
 		// (a save from before stage 2 has no chests and nothing worn)
 		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
-		open: j.open === undefined ? -1 : j.open, equip: slots(j.equip || [null, null, null]), used: j.used || 0,
+		open: j.open === undefined ? -1 : j.open, equip: slots([...(j.equip || []), ...new Array(WORN_SLOTS.length).fill(null)].slice(0, WORN_SLOTS.length)), used: j.used || 0, hook: { ...newHook(), ...(j.hook || {}) },
 		// (a save from before stage 3 wakes in full health, in an empty world)
 		calm: j.calm || 0, mobs: (j.mobs || []).map((m) => ({ ...m })), mobId: j.mobId || 0, rng: j.rng === undefined ? (j.seed ^ 0x9e3779b9) >>> 0 : j.rng, shots: (j.shots || []).map((a) => ({ ...a })), swing: j.swing || 0, swingCd: j.swingCd || 0, swingSide: j.swingSide || 1,
 		...Object.fromEntries(Object.entries(newVitals()).map(([k, v]) => [k, j[k] === undefined ? v : Array.isArray(v) ? j[k].map((d) => ({ ...d })) : j[k]])),
@@ -323,5 +331,6 @@ export function place(s) {
 	return tx >= wi.x0 && tx <= wi.x1 ? 'The Withering' : REGION_NAME[s.world.regionAt(tx)];
 }
 export const onGround = (s) => grounded(s.p, s.tiles);
+export { H, hookWorn, WORN_SLOTS };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

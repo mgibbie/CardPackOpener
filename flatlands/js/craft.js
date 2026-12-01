@@ -84,6 +84,15 @@ const list = [
 	R('iron_legs', 1, 'anvil', ['iron_bar', 20]),
 	R('ironblock', 1, 'anvil', ['iron_bar', 2]),
 	R('chain', 5, 'anvil', ['iron_bar', 1]),
+	// ---- stage 3: accessories and hooks (hide and wing dust come from creatures, feathers from the sky isles)
+	R('swift_boots', 1, 'workbench', ['hide', 6], ['copper_bar', 3]),
+	R('spring_anklet', 1, 'anvil', ['hide', 4], ['iron_bar', 2], ['vine', 4]),
+	R('cloud_jar', 1, 'workbench', ['glass', 3], ['wing_dust', 8], ['feather', 2]),
+	R('dash_boots', 1, 'anvil', ['hide', 6], ['iron_bar', 4], ['wing_dust', 4]),
+	R('floaty_cape', 1, 'workbench', ['feather', 5], ['hide', 3], ['vine', 4]),
+	R('lantern_pendant', 1, 'anvil', ['lantern', 1], ['chain', 2]),
+	R('hook_vine', 1, 'anvil', ['rope', 12], ['copper_bar', 3]),
+	R('hook_iron', 1, 'anvil', ['chain', 14], ['iron_bar', 4]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

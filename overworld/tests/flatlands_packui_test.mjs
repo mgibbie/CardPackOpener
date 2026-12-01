@@ -112,7 +112,7 @@ try {
 
 	// ---------- 3. mouse
 	{
-		const t = await open({ width: 1280, height: 800 }, [['copper_helm', 1], ['stone', 40], ['wood', 3]]);
+		const t = await open({ width: 1280, height: 800 }, [['copper_helm', 1], ['stone', 40], ['wood', 3], ['cloud_jar', 1], ['swift_boots', 1], ['hook_vine', 1]]);
 		await t.key('KeyV');
 		const o = await t.st(), helm = o.inv.findIndex((x) => x.startsWith('copper_helm')), stone = o.inv.findIndex((x) => x.startsWith('stone'));
 		await t.page.mouse.click(...await t.at(slot(helm)), { button: 'right' }); await t.frames(5);
@@ -120,6 +120,10 @@ try {
 		await t.page.mouse.click(...await t.at(slot(60))); await t.page.mouse.click(...await t.at(slot(40))); await t.frames(5);
 		const off = await t.st();
 		A(worn.equip[0] === 'copper_helm' && worn.inv[helm] === '' && off.equip[0] === '' && off.inv[40] === 'copper_helm:1', 'mouse: a right click sends armour straight on; a click on it and a click on a slot takes it off again', J([worn.equip, off.inv[40]]));
+		// accessories and the hook go straight on too, each to its own kind of slot
+		for (const k of ['cloud_jar', 'swift_boots', 'hook_vine']) { const at = (await t.st()).inv.findIndex((x) => x.startsWith(k)); await t.page.mouse.click(...await t.at(slot(at)), { button: 'right' }); await t.frames(5); }
+		const geared = await t.st(), says = await t.F(() => { const b = document.querySelector('#fl-pack .fl-slot[data-id="63"]'); b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); return document.querySelector('#fl-pack .fl-info').textContent; });
+		A(geared.equip[3] === 'cloud_jar' && geared.equip[4] === 'swift_boots' && geared.equip[8] === 'hook_vine' && /second jump/.test(says), 'mouse: a right click puts accessories in the accessory slots and the hook in its own; the line under the pack says what one does', J([geared.equip, says]));
 		await t.page.mouse.click(...await t.at('#fl-half')); await t.page.mouse.click(...await t.at(slot(stone))); await t.page.mouse.click(...await t.at(slot(50))); await t.frames(5);
 		const halved = await t.st();
 		await t.page.mouse.click(...await t.at('#fl-sort')); await t.frames(5);

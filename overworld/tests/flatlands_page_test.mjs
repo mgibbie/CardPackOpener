@@ -15,6 +15,7 @@
 //     (a whole frame's cost depends on the machine's graphics: tools/flatlands_perf.mjs measures it)
 //   - stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
 //   - creatures are drawn; with keys alone a sword finds the one beside you and kills it
+//   - the hook: Up + C with keys alone, its own button on touch; Jump lets go
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/flatlands_page_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -298,6 +299,29 @@ try {
 		await t.page.keyboard.down('KeyX'); await sleep(3200); await t.page.keyboard.up('KeyX'); await t.frames(4);
 		const after = await t.F((id) => { const f = window.__flatlands, s = f.state(), m = s.mobs.find((q) => q.id === id); return { alive: !!m, hp: m ? m.hp : 0, slain: s.stats.slain, pile: s.drops.filter((d) => d.k === 'coin').length, face: s.p.face, cursor: f.cursor() }; }, set.id);
 		A(seen.grub > 30 && seen.hound > 30 && !after.alive && after.slain === 1 && after.pile >= 1 && after.face === -1 && after.cursor === 'smart' && t.errors.length === 0, 'creatures are drawn; holding X with a sword turns to the deepgrub behind you and kills it (the smart cursor finds it); it leaves coins; no errors', J([seen, after, t.errors.slice(0, 2)]));
+		await t.page.close();
+	}
+	// ---------- 10. stage 3: the hook with keys alone, and with its button on touch
+	for (const [name, vp] of [['keys', { width: 1280, height: 800 }], ['touch', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
+		const t = await open('/flatlands/?seed=7&calm=1', vp);
+		await t.settled();
+		const set = await t.F(async () => {
+			const f = window.__flatlands, s = f.state(), E = f.E, TL = await import('/flatlands/js/tiles.js');
+			s.equip[8] = { k: 'hook_vine', n: 1 };
+			const fx = Math.floor((s.p.x + E.M.W / 2) / 4096), fy = Math.floor((s.p.y + E.M.H - 1) / 4096);
+			for (let x = fx - 8; x <= fx + 8; x++) E.setTile(s, x, fy - 8, TL.K.stone);   // a roof to bite, 7 tiles overhead
+			f.run().keyframe();
+			return { y: s.p.y, roof: fy - 8 };
+		});
+		if (name === 'keys') { await t.page.keyboard.down('ArrowUp'); await t.page.keyboard.press('KeyC'); await t.page.keyboard.up('ArrowUp'); }
+		else { const [hx, hy] = await centre(t.page, '.fl-tb-hook'); await t.page.touchscreen.tap(hx, hy); }
+		await sleep(900);
+		const up = await t.F(() => { const s = window.__flatlands.state(); return { y: s.p.y, st: s.hook.st, ty: s.hook.ty, vy: s.p.vy }; });
+		await t.shot('hook_' + name);
+		if (name === 'keys') await t.page.keyboard.press('KeyZ'); else { const [jx, jy] = await centre(t.page, '.fl-tb-jump'); await t.page.touchscreen.tap(jx, jy); }
+		await t.frames(6);
+		const off = await t.F(() => window.__flatlands.state().hook.st);
+		A(up.st === 2 && up.ty === set.roof && up.y < set.y - 4 * 4096 && off === 0 && t.errors.length === 0, name === 'keys' ? 'the hook with keys alone: Up + C throws it straight up, it bites the roof and reels you there; Z lets go; no errors' : 'the hook on touch: its button throws it up and ahead, it bites and reels you up; Jump lets go; no errors', J([set, up, off, t.errors.slice(0, 2)]));
 		await t.page.close();
 	}
 } catch (e) {

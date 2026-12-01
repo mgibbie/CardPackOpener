@@ -11,11 +11,12 @@
 //   act(OPS.STACK)               "quick stack": what the pack holds (not the hotbar) goes into nearby chests that hold its kind
 //   act(OPS.TRASH, slot)         throws a stack away
 //   act(OPS.SORT)                tidies the pack (not the hotbar): stacks joined, in the items' own order
-// Slots are numbered: 0 .. 59 the pack (0 .. 9 the hotbar), 60 .. 62 worn (helm, chest, legs), 100 .. 139 the open chest.
+// Slots are numbered: 0 .. 59 the pack (0 .. 9 the hotbar), 60 .. 68 worn (helm, chest, legs, five accessories, the
+// hook), 100 .. 139 the open chest.
 import { fdiv } from '../../site/plat/fixed.js';
 import { T, KINDS, kindOf } from './tiles.js';
 import { M } from './move.js';
-import { ITEMS, ARMOUR_SLOTS, SET_BONUS, SLOTS, HOTBAR, CHEST_SLOTS, give, fits, spend, count } from './items.js';
+import { ITEMS, ARMOUR_SLOTS, WORN_SLOTS, SET_BONUS, SLOTS, HOTBAR, CHEST_SLOTS, give, fits, spend, count } from './items.js';
 import { RECIPES } from './craft.js';
 import { rollChest } from './loot.js';
 
@@ -31,12 +32,12 @@ const centre = (s) => ({ x: fdiv(s.p.x + (M.W >> 1), T * 256), y: fdiv(s.p.y + (
 /** The slots a number names: { arr, i, worn } | null. */
 function ref(s, id) {
 	if (id >= 0 && id < SLOTS) return { arr: s.inv, i: id, worn: '' };
-	if (id >= SLOT.EQUIP && id < SLOT.EQUIP + ARMOUR_SLOTS.length) return { arr: s.equip, i: id - SLOT.EQUIP, worn: ARMOUR_SLOTS[id - SLOT.EQUIP] };
+	if (id >= SLOT.EQUIP && id < SLOT.EQUIP + WORN_SLOTS.length) return { arr: s.equip, i: id - SLOT.EQUIP, worn: WORN_SLOTS[id - SLOT.EQUIP] };
 	if (id >= SLOT.CHEST && id < SLOT.CHEST + CHEST_SLOTS && s.open >= 0 && s.chests[s.open]) return { arr: s.chests[s.open], i: id - SLOT.CHEST, worn: '' };
 	return null;
 }
-/** May this stack lie there? (Only the right piece of armour is worn, one of it.) */
-const takes = (r, st) => !st || !r.worn || (ITEMS[st.k].armour === r.worn && st.n === 1);
+/** May this stack lie there? (Only the right kind of thing is worn, one of it; never two of the same accessory.) */
+const takes = (r, st) => { if (!st || !r.worn) return true; const it = ITEMS[st.k]; if (st.n !== 1) return false; return r.worn === 'acc' ? !!it.acc && !r.arr.some((o, i) => o && i !== r.i && o.k === st.k) : r.worn === 'hook' ? !!it.hook : it.armour === r.worn; };
 
 function move(s, from, to, half) {
 	const a = ref(s, from), b = ref(s, to);
@@ -140,7 +141,7 @@ export function apply(s, word) {
 /** Defence from what is worn: each piece's, and a set's bonus when all three are of one set. */
 export function defence(s) {
 	let d = 0; const sets = new Set();
-	for (const st of s.equip) { if (!st) { sets.add(''); continue; } d += ITEMS[st.k].def; sets.add(ITEMS[st.k].set); }
+	for (let i = 0; i < ARMOUR_SLOTS.length; i++) { const st = s.equip[i]; if (!st) { sets.add(''); continue; } d += ITEMS[st.k].def; sets.add(ITEMS[st.k].set); }
 	const only = sets.size === 1 ? [...sets][0] : '';
 	return d + (only ? SET_BONUS[only] : 0);
 }

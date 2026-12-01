@@ -4,6 +4,7 @@
 //     tool: 'pick', power: work a tick, tier: the hardest rock it breaks        tool: 'hammer'
 //     place: the tile kind it puts down          wall: the background wall it puts up
 //     weapon: 'blade' | 'bow', dmg, (ammo: what a bow shoots)      ammo: 'arrow' | 'pebble', dmg
+//     acc: what an accessory does (move.js, engine.js gearOf)        hook: 1, range: tiles (hook.js)
 //     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
 //                                                           do to creatures comes with creatures, stage 3)
 //     eat: 1     used up from the hand or by the Heal button (vitals.js)
@@ -25,9 +26,9 @@ const items = {
 	shard: { name: 'Life shard', max: 99, eat: 1 },      // used from the hand: +20 to the most health you can have
 	star: { name: 'Mana star', max: 99, eat: 1 },
 	draught: { name: 'Healing draught', max: 30, eat: 1 },   // the Heal button drinks one
-	feather: { name: 'Sky feather', max: 99, later: 1 },
-	hide: { name: 'Hide', max: 999, later: 1 },            // from what runs and hops (accessories are made of it)
-	wing_dust: { name: 'Wing dust', max: 999, later: 1 },  // from what flies
+	feather: { name: 'Sky feather', max: 99 },
+	hide: { name: 'Hide', max: 999 },            // from what runs and hops
+	wing_dust: { name: 'Wing dust', max: 999 },  // from what flies
 	old_gear: { name: 'Old gear', max: 99, later: 1 },
 	chest: { name: 'Chest', place: K.chest, max: 99 },
 	// ---- blade
@@ -46,6 +47,15 @@ const items = {
 	arrow: { name: 'Arrow', ammo: 'arrow', dmg: 4, max: 999 },
 	arrow_copper: { name: 'Copperleaf arrow', ammo: 'arrow', dmg: 6, max: 999 },
 	arrow_iron: { name: 'Ironbark arrow', ammo: 'arrow', dmg: 8, max: 999 },
+	// ---- accessories (5 slots; movement stacks) and hooks (1 slot)
+	swift_boots: { name: 'Swift boots', acc: 'swift', max: 1 },          // you run a quarter faster
+	spring_anklet: { name: 'Spring anklet', acc: 'spring', max: 1 },     // you jump higher
+	cloud_jar: { name: 'Cloud in a jar', acc: 'jump2', max: 1 },         // a second jump in the air
+	dash_boots: { name: 'Dash boots', acc: 'dash', max: 1 },             // tap a direction twice: a dash
+	floaty_cape: { name: 'Floaty cape', acc: 'float', max: 1 },          // hold Jump as you fall: a slow fall, and no harm from it
+	lantern_pendant: { name: 'Lantern pendant', acc: 'light', max: 1 },  // light about you
+	hook_vine: { name: 'Vine hook', hook: 1, range: 10, max: 1 },
+	hook_iron: { name: 'Ironbark hook', hook: 1, range: 14, max: 1 },
 	// ---- armour
 	wood_helm: { name: 'Wooden helm', armour: 'helm', def: 1, set: 'wood', max: 1 },
 	wood_chest: { name: 'Wooden breastplate', armour: 'chest', def: 1, set: 'wood', max: 1 },
@@ -68,6 +78,8 @@ export const WALL_ITEM = Object.freeze(Object.fromEntries(Object.values(items).f
 /** A set worn whole adds this much defence. */
 export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3 });
 export const ARMOUR_SLOTS = Object.freeze(['helm', 'chest', 'legs']);
+/** Everything worn, in slot order: three pieces of armour, five accessories, one hook. */
+export const WORN_SLOTS = Object.freeze(['helm', 'chest', 'legs', 'acc', 'acc', 'acc', 'acc', 'acc', 'hook']);
 
 /** What a new character carries. */
 export const START_KIT = Object.freeze([['pick_worn', 1], ['hammer_worn', 1], ['torch', 10], ['platform', 20], ['rope', 10]]);

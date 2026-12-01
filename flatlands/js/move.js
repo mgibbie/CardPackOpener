@@ -24,6 +24,11 @@ export const M = Object.freeze({
 	SWIM: 250, STROKE: 560, SINK: 300, SINK_G: 16, SAP: 2,   // in water; honeysap halves it all again
 	ICE: 6,                      // on ice the feet gain and lose speed this many times slower
 	DROP: 10,                    // ticks a Down press ignores boards
+	// what accessories add (they stack: env.gear says which are worn)
+	SWIFT: [5, 4], SPRING: [23, 20],     // swift boots: run x 5/4; spring anklet: jump x 23/20
+	AIR_JUMP: [9, 10],                   // cloud in a jar: one more jump in the air, 9/10 of a jump
+	FLOAT: 180,                          // floaty cape: Jump held while falling caps the fall at this
+	DASH: 1400, DASH_T: 10, DASH_CD: 50, TAP: 14,   // dash boots: the same way twice within 14 ticks
 });
 
 /** A new body standing with its feet on the floor of tile (tx, ty) (ty = the tile the feet are in). */
@@ -37,6 +42,8 @@ export function makePlayer(tx, ty) {
 		lift: 0,         // subpixels a step or a slope raised the feet this tick (drawing eases it; nothing in the rules reads it)
 		top: (ty + 1) * TS,   // the highest the feet have been since they last had support (a long fall is measured from it)
 		fell: 0,         // on the tick the feet land: how far they fell, in subpixels (else 0)
+		jumps: 0,        // air jumps made since the feet last had support
+		dashT: 0, dashCd: 0, tapDir: 0, tapT: 0,   // a dash's ticks left, ticks until the next, the last way tapped and how long ago
 	};
 }
 
@@ -107,12 +114,16 @@ function moveY(p, g) {
 	return d > 0;
 }
 
+const NO_GEAR = Object.freeze({});
 /**
  * One tick. `held` and `hit` are functions of a button name: held now / pressed on this tick.
- * env: { g: the tile grid, liquid(tx, ty) -> a liquid cell (tiles.js) }.
+ * env: { g: the tile grid, liquid(tx, ty) -> a liquid cell (tiles.js), gear: { swift, spring, jump2, float, dash } what is worn }.
  */
 export function stepPlayer(p, env, held, hit) {
-	const g = env.g;
+	const g = env.g, gear = env.gear || NO_GEAR;
+	const RUN = gear.swift ? fdiv(M.RUN * M.SWIFT[0], M.SWIFT[1]) : M.RUN, JUMP = gear.spring ? fdiv(M.JUMP * M.SPRING[0], M.SPRING[1]) : M.JUMP;
+	if (p.dashCd > 0) p.dashCd--;
+	if (p.tapT > 0) p.tapT--;
 	if (p.regrab > 0) p.regrab--;
 	if (p.drop > 0) p.drop--;
 	if (p.buffer > 0) p.buffer--;
@@ -127,11 +138,11 @@ export function stepPlayer(p, env, held, hit) {
 	// ---- on a rope or a vine
 	if (p.mode === 'climb') {
 		if (!climbAt(p, g)) p.mode = 'air';
-		else if (hit('jump')) { p.mode = 'air'; p.regrab = M.REGRAB; p.buffer = 0; p.vy = held('down') ? 0 : -M.JUMP; p.rise = held('down') ? 0 : 1; p.vx = dir * M.RUN; }
+		else if (hit('jump')) { p.mode = 'air'; p.regrab = M.REGRAB; p.buffer = 0; p.vy = held('down') ? 0 : -JUMP; p.rise = held('down') ? 0 : 1; p.vx = dir * RUN; }
 		else {
 			p.vx = dir * M.CLIMB_SIDE; p.vy = ((held('down') ? 1 : 0) - (held('up') ? 1 : 0)) * M.CLIMB;
 			moveX(p, g, false); moveY(p, g);
-			p.vy = 0; p.top = p.y + M.H;
+			p.vy = 0; p.top = p.y + M.H; p.jumps = 0;
 			if (grounded(p, g) && held('down')) p.mode = 'ground';
 			return;
 		}
@@ -141,13 +152,27 @@ export function stepPlayer(p, env, held, hit) {
 	}
 
 	const on = grounded(p, g);
-	if (on) p.coyote = M.COYOTE; else if (p.coyote > 0) p.coyote--;
+	if (on) { p.coyote = M.COYOTE; p.jumps = 0; } else if (p.coyote > 0) p.coyote--;
+
+	// ---- dash boots: the same way tapped twice. A dash is level and fast, and nothing else happens during it.
+	for (const d of [-1, 1]) if (hit(d < 0 ? 'left' : 'right')) {
+		if (gear.dash && p.tapDir === d && p.tapT > 0 && p.dashCd === 0 && !p.swim) { p.dashT = M.DASH_T; p.dashCd = M.DASH_CD; p.face = d; }
+		p.tapDir = d; p.tapT = M.TAP;
+	}
+	if (p.dashT > 0) {
+		p.dashT--; p.vx = p.face * M.DASH; p.vy = 0; p.rise = 0;
+		moveX(p, g, on);
+		if (p.vx === 0) p.dashT = 0;   // (a wall ends it)
+		if (p.dashT === 0) p.vx = p.face * RUN;
+		p.mode = grounded(p, g) ? 'ground' : 'air'; if (p.mode === 'ground') p.top = p.y + M.H;
+		return;
+	}
 
 	// ---- sideways: a soft start and stop; ice barely grips; the air steers nearly as well as the ground
 	{
 		const under = on ? g.get(c.x, fdiv(p.y + M.H, TS)) : 0, ice = on && KINDS[under & 255].slip ? M.ICE : 1;
 		const acc = Math.max(1, fdiv(on ? M.ACC : M.ACC_AIR, ice * slow)), dec = Math.max(1, fdiv(on ? M.DEC : M.DEC_AIR, ice));
-		const want = dir * fdiv(p.swim ? M.SWIM * 2 : M.RUN, slow);
+		const want = dir * fdiv(p.swim ? M.SWIM * 2 : RUN, slow);
 		p.vx = dir ? approach(p.vx, want, sign(p.vx) === -dir ? acc + dec : acc) : approach(p.vx, 0, dec);
 	}
 	// ---- boards: Down lets go of them
@@ -158,11 +183,15 @@ export function stepPlayer(p, env, held, hit) {
 	if (p.swim) {
 		if (hit('jump')) { p.vy = -fdiv(M.STROKE, slow); p.buffer = 0; }
 		p.vy = Math.min(p.vy + M.SINK_G, fdiv(M.SINK, slow));
-		p.rise = 0; p.top = p.y + M.H;
+		p.rise = 0; p.top = p.y + M.H; p.jumps = 0;
 	} else {
-		if (p.buffer > 0 && p.coyote > 0) { p.vy = -M.JUMP; p.rise = 1; p.buffer = 0; p.coyote = 0; jumped = true; }
+		if (p.buffer > 0 && p.coyote > 0) { p.vy = -JUMP; p.rise = 1; p.buffer = 0; p.coyote = 0; jumped = true; }
+		// (cloud in a jar: one more jump from the air; a fall is measured from there)
+		else if (gear.jump2 && hit('jump') && !on && p.jumps < 1) { p.vy = -fdiv(JUMP * M.AIR_JUMP[0], M.AIR_JUMP[1]); p.rise = 1; p.buffer = 0; p.jumps++; p.top = p.y + M.H; jumped = true; }
 		else if (p.rise > 0) { p.rise++; if (p.vy >= 0) p.rise = 0; else if (!held('jump') && p.rise > M.MIN_HOLD && p.vy < -M.CUT) { p.vy = -M.CUT; p.rise = 0; } }
 		if (!(on && !jumped && p.vy >= 0)) p.vy = Math.min(p.vy + (p.vy < 0 ? M.GRAV_UP : M.GRAV_DOWN), M.FALL_MAX);
+		// (floaty cape: Jump held as you fall is a slow fall, and a slow fall does no harm)
+		if (gear.float && held('jump') && p.vy > M.FLOAT) { p.vy = M.FLOAT; p.top = p.y + M.H; }
 	}
 
 	moveX(p, g, on && !jumped && p.vy >= 0);
