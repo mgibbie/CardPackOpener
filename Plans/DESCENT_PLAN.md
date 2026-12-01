@@ -5,8 +5,9 @@ and interacts with everything else, and one death ends the run. You get better b
 power from run to run. It is a game **in the genre** of procedural cave platformers. Its creatures, characters, items,
 areas, names, secrets and art are our own (section 15).
 
-Status (2026-11-30): stages 0 to 10 are built and live at /descent/ (co-op: section 18). Not built: the replay that
-finds the Hidden Archive (stage 6 keeps two winning replays instead).
+Status (2026-11-30): stages 0 to 10 are built and live at /descent/ (co-op: section 18). Stage 6 keeps three winning
+replays as test fixtures: the first slice, the whole game, and the secret route to the Hidden Archive (the Cisterns' way;
+`node tools/descent_solve.mjs --secret` finds such a run). There is no kept run by the Forge's way.
 Round 1 was the "Deepdelve" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from
 Flatlands** (`Plans/FLATLANDS_PLAN.md`, whose section 0 compares the two) and **closer to the pillars of its genre**.
 
