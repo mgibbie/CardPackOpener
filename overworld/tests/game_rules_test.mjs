@@ -23,6 +23,8 @@ const WAIVABLE = Object.freeze({
 	scoundrel: ['stars'], micatro: ['stars'], micasurvivor: ['stars'], pokechess: ['stars'], battlecards: ['stars'],
 	overworld: ['stars', 'controls'], factory: ['stars', 'controls'],
 });
+// What the owner has said a game does not have (a part of `watch`; live watching is never one). Only the owner adds here.
+const OWNER_OFF = Object.freeze({ flatlands: ['replay', 'bets'] });   // owner, 2026-12-01: "No betting or replays for flatlands"
 const RULES = ['ui', 'controls', 'stars', 'watch', 'gate'];
 
 // ---- the registries, as the site has them
@@ -93,10 +95,20 @@ function check(g) {
 			[mpSrc.includes(`'${g.publish}'`) || SOLO_LIVE.includes(solo), `server/mp.mjs takes ${g.publish} (SOLO_LIVE, or its own case)`],
 			[new RegExp(`kind === '${g.kind}'`).test(livewatchSrc), `site/livewatch.js watchHref sends a viewer to it (kind '${g.kind}')`],
 			[KIND_NAME.includes(g.kind) && KIND_ICON.includes(g.kind), `watch/watch.js KIND_NAME + KIND_ICON name it ('${g.kind}')`],
-			[GAME_NAME.includes(g.replay) && GAME_ICON.includes(g.replay) && replaySrc.includes(`case '${g.replay}':`), `site/replaylib.js lists its replays (GAME_NAME, GAME_ICON, replayHref '${g.replay}')`],
-			[/site\/clip\.js/.test(src), 'its replay viewer offers clip links (site/clip.js)'],
-			[Object.prototype.hasOwnProperty.call(MARK, g.bets), `server/bets.mjs MARK has '${g.bets}' (when betting closes)`],
-			[/\bbet\s*:|site\/bets\.js|ow_bets/.test(src), 'its publish reports the bet (startPublisher(..., { bet }) or site/bets.js)'],
+			...(g.replay === null ? [
+				[!GAME_NAME.includes(g.kind) && !replaySrc.includes(`case '${g.kind}':`) && !replaySrc.includes(`game: '${g.kind}'`), `it has no replays (the owner's word): site/replaylib.js does not list '${g.kind}'`],
+				[!/site\/clip\.js/.test(src) && !/[?&]replay=|get\('replay'\)/.test(src), 'and its own code has no replay viewer and no clip links'],
+			] : [
+				[GAME_NAME.includes(g.replay) && GAME_ICON.includes(g.replay) && replaySrc.includes(`case '${g.replay}':`), `site/replaylib.js lists its replays (GAME_NAME, GAME_ICON, replayHref '${g.replay}')`],
+				[/site\/clip\.js/.test(src), 'its replay viewer offers clip links (site/clip.js)'],
+			]),
+			...(g.bets === null ? [
+				[!Object.prototype.hasOwnProperty.call(MARK, g.kind), `it takes no bets (the owner's word): server/bets.mjs MARK has no '${g.kind}'`],
+				[!/\bbet\s*:|site\/bets\.js/.test(src), 'and its publish reports no bet'],
+			] : [
+				[Object.prototype.hasOwnProperty.call(MARK, g.bets), `server/bets.mjs MARK has '${g.bets}' (when betting closes)`],
+				[/\bbet\s*:|site\/bets\.js|ow_bets/.test(src), 'its publish reports the bet (startPublisher(..., { bet }) or site/bets.js)'],
+			]),
 		],
 		gate: [
 			[!!lane, `select-changed.mjs LANES has a '${g.lane}' row`],
@@ -113,7 +125,8 @@ A(new Set(GAMES.map((g) => g.id)).size === GAMES.length, 'no game is listed twic
 
 // ---- 2. every rule, every game
 for (const g of GAMES) {
-	const waive = g.waive || {};
+	const waive = g.waive || {}, off = g.off || {};
+	for (const part of ['replay', 'bets']) A((g[part] === null) === !!off[part] && (!off[part] || (OWNER_OFF[g.id] || []).includes(part)), `${g.id}: ${off[part] ? `has no ${part}: ${off[part]}` : `has ${part} (only the owner takes that off a game)`}`);
 	for (const r of Object.keys(waive)) A(RULES.includes(r) && (WAIVABLE[g.id] || []).includes(r), `${g.id}: its '${r}' waiver is one of the frozen ones (a new game follows every rule)`);
 	const res = check(g);
 	for (const r of RULES) {

@@ -25,7 +25,7 @@ import { smartAim } from './aim.js';
 import { makeRenderer } from './draw.js';
 import { makePackUI } from './packui.js';
 import * as Stars from '/site/stars.js';
-import { makeRecorder, keepReplay, SESSION_TICKS } from './replay.js';
+import { makeRecorder } from './live.js';
 import { WORLDSAVE_FORMAT, worldId, cleanWorld, onOpen } from './worldsave.js';
 import { makeMap, MAP_KEY } from './map.js';
 
@@ -119,7 +119,7 @@ function newWorld(seed, opts = {}) {
 	if (known && !solo) replacing = known;   // (a new world, made on a device that was shown the account's: it takes its place)
 	held = null; accountNote = ''; showAccount();
 	save();
-	recStart(); goLive(); pushWorld();
+	goLive(); pushWorld();
 }
 function load() {
 	const raw = lsGet(KEY);
@@ -131,7 +131,6 @@ function load() {
 		run = res.run;
 		resumed = { drift: res.drift };
 		thisWorld = typeof j.id === 'string' && j.id ? j.id : worldId(run.state.seed, j.at || Date.now(), 0); solo = !!j.solo;   // (a save from before worlds had names gets one)
-		recStart();
 		if (res.drift) {   // the replay did not match the guard: a determinism bug. The game carried on from the guard.
 			console.warn('[flatlands] resume drift', res.drift);
 			try { if (window.reportErr) window.reportErr('flatlands resume drift at tick ' + res.drift.t, 'flatlands/js/main.js'); } catch (e) { /* best-effort */ }
@@ -199,51 +198,21 @@ function showTurn() {
 function showWallet() { const el = $('fl-wallet'); if (el) el.textContent = '★ ' + Stars.stars() + ' stars'; }
 import('./net.js').then((m) => { net = m; if (COOP) return; goLive(); openWorld(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
 
-// ---------------------------------------------------------------- replays (replay.js): the session, and each fight with the Hart
-// The session's recording holds the last 15 to 30 minutes: a second one starts at 15 and takes over at 30.
-let session = null, nextSession = null, fight = null, lastReplay = '';
-// (A co-op session is shown live, and that is all: no replay is kept of it and no bets are taken on it. `live` is what
-// a watcher is sent: where the world stood half a minute ago at most, and every seat's words since, replay.js Lanes.)
-let live = null;
+// ---------------------------------------------------------------- live: friends watch (watch.js)
+// Flatlands keeps no replays and takes no bets (owner, 2026-12-01). Signed in, the world is shown live to friends: a
+// world played alone publishes its run's keyframe and the tape since it, and a watcher runs the same rules on them.
+// A co-op session publishes `live`: where the world stood half a minute ago at most, and every seat's words since
+// (live.js Lanes).
+let live = null, publisher = null;
 const recNames = () => (coop ? coop.names() : null);
-function recStart() { session = run && !COOP ? makeRecorder(E, run.state, 'session') : null; nextSession = null; fight = null; live = run && COOP ? makeRecorder(E, run.state, 'live', recNames()) : null; }
-function recBefore(w) {   // (before the tick: the word belongs to every recording that has begun)
-	if (session) session.tape.push(w);
-	if (nextSession) nextSession.tape.push(w);
-	if (fight) fight.rec.tape.push(w);
-	if (live) live.tape.push(w);
-}
-function recAfter() {
-	if (COOP) { if (live && live.tape.length >= KEY_EVERY) live = makeRecorder(E, run.state, 'live', recNames()); return; }
-	const s = run.state, hart = E.bossOf(s), felled = (s.beaten.hart || 0) + (s.beaten.blight || 0) + (s.beaten.wyrm || 0);
-	if (session && session.tape.length >= SESSION_TICKS / 2 && !nextSession) nextSession = makeRecorder(E, s, 'session');
-	if (session && session.tape.length >= SESSION_TICKS) { session = nextSession; nextSession = null; }
-	if (hart && !fight) fight = { rec: makeRecorder(E, s, hart.k), id: hart.k.charAt(0) + s.seed + '-' + s.t, name: E.MOBS[hart.k].name, hp: E.MOBS[hart.k].hp, beaten: felled, tail: -1, res: null, prog: 0 };
-	if (!fight) return;
-	if (hart) fight.prog = Math.floor((fight.hp - Math.max(0, hart.hp)) * 10 / fight.hp);
-	else if (fight.tail < 0) { fight.tail = 150; fight.res = felled > fight.beaten ? 'win' : 'lose'; if (fight.res === 'win') fight.prog = 10; }   // (it is over: two and a half seconds more are kept)
-	else if (--fight.tail === 0) {
-		lastReplay = keepReplay(fight.rec, { won: fight.res === 'win', text: 'the ' + fight.name + (fight.res === 'win' ? ', beaten' : '') }) || lastReplay;
-		if (lastReplay) toast('The fight is kept as a replay (in the pause menu).');
-		lastFight = { id: fight.id, prog: fight.prog, res: fight.res, at: performance.now() }; fight = null; showReplayLink();
-	}
-}
-function showReplayLink() { const a = $('fl-last'); if (a) { a.hidden = !lastReplay; a.href = '/flatlands/?replay=' + lastReplay; } }
-
-// ---------------------------------------------------------------- live: friends watch, and bet on a fight with the Hart
-// The view is the run's keyframe and the tape since it: a watcher runs the same rules on it (watch.js). A market opens
-// on each fight with the Hart: prog is its lost health in tenths (bets close at 2, server/bets.mjs MARK), and it is
-// won when the Hart is beaten, lost when you fall or it leaves.
-let publisher = null, lastFight = null;
+function recStart() { live = run && COOP ? makeRecorder(E, run.state, 'live', recNames()) : null; }
+function recBefore(w) { if (live) live.tape.push(w); }
+function recAfter() { if (live && live.tape.length >= KEY_EVERY) live = makeRecorder(E, run.state, 'live', recNames()); }
 const liveLabel = () => (E.place(run.state) + (E.bossOf(run.state) ? ' · the ' + E.MOBS[E.bossOf(run.state).k].name : '')).slice(0, 48);
-function betReport() {
-	const f = fight || (lastFight && performance.now() - lastFight.at < 90000 ? lastFight : null);   // (a result is told for a while after: the server must hear it)
-	return f ? { run: f.id, prog: f.prog, res: f.res || null } : null;
-}
 function goLive() {
 	if (publisher) { publisher.stop(); publisher = null; }
 	if (!net || !net.isLoggedIn() || !run) return;
-	publisher = net.startPublisher(() => (COOP ? (live ? { v: 1, s: { key: live.key, tape: live.tape.encode(), t: live.tape.length, view: live.view, names: live.names } } : null) : { v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), () => liveLabel() + (COOP ? ' · together' : ''), COOP ? {} : { bet: betReport });
+	publisher = net.startPublisher(() => (COOP ? (live ? { v: 1, s: { key: live.key, tape: live.tape.encode(), t: live.tape.length, view: live.view, names: live.names } } : null) : { v: 1, s: { key: run.key, tape: run.tape.encode(), t: run.t } }), () => liveLabel() + (COOP ? ' · together' : ''));
 }
 addEventListener('pagehide', () => { if (publisher) { const p = publisher; publisher = null; p.finish({ won: false, replay: null }).catch(() => {}); } });
 
@@ -351,9 +320,7 @@ function word() {
 
 function tick(w) {
 	const was = run.state.open, spoke = run.state.talk;
-	recBefore(w);
 	run.tick(w);
-	recAfter();
 	const reached = Object.keys(run.state.marks).length;
 	if (reached !== markCount) { const first = markCount >= 0; markCount = reached; payMarks(); if (first && run.state.marks.turning === run.state.t) showTurn(); }   // a milestone: its stars (and the Turning's screen, on the tick it happens)
 	if (((run.state.open >= 0 && was < 0) || (run.state.talk >= 0 && spoke < 0)) && !pack.isOpen()) pack.open();   // a chest was opened in the world, or someone spoken to
@@ -380,7 +347,7 @@ const overlay = $('fl-pause'), mainCol = $('fl-pause-main'), help = $('fl-help')
 let focus = 0;
 const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button, a.bal-btn')].filter((b) => !b.hidden);
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('fl-focus', k === focus)); }
-function pause(note) { showWallet(); showReplayLink();
+function pause(note) { showWallet();
 	if (paused || !run) return;
 	paused = true; extra.clear(); latch.clear(); pack.close(); save(); pushWorld(); showAccount();
 	$('fl-pause-title').textContent = COOP ? 'Menu' : note ? 'Welcome back' : 'Paused';
@@ -409,11 +376,6 @@ $('fl-new').addEventListener('click', () => {
 	newWorld(); resume();
 });
 overlay.addEventListener('click', () => { if (document.activeElement !== $('fl-new')) { sure = false; $('fl-new').textContent = 'New world'; } }, true);
-$('fl-keep').addEventListener('click', () => {
-	const id = keepReplay(session, { text: E.place(run.state) });
-	if (id) { lastReplay = id; showReplayLink(); }
-	$('fl-pause-note').textContent = id ? 'Kept: the last ' + Math.max(1, Math.round(session.tape.length / 3600)) + ' min of this session.' : 'There is nothing to keep yet, or no room on this device.';
-});
 $('fl-map-close').addEventListener('click', hideMap);
 $('fl-map-btn').addEventListener('click', showMap);
 sfx.wire($('fl-map'));
@@ -489,7 +451,7 @@ function frame(now) {
 // ---------------------------------------------------------------- boot
 const seedParam = params.get('seed');
 if (COOP) {
-	for (const id of ['fl-new', 'fl-keep', 'fl-coop-link']) $(id).hidden = true;   // (not in a session: the world is not this page's to restart, record or leave by a link)
+	for (const id of ['fl-new', 'fl-coop-link']) $(id).hidden = true;   // (not in a session: the world is not this page's to restart or leave by a link)
 	/** A session begins (its world, to draw and play), or is over (null). */
 	const setRun = (r) => {
 		if (run) { pack.close(); pending.length = 0; }
@@ -513,7 +475,7 @@ window.__flatlands = {
 	wallet: () => Stars.stars(), paidMarks, payMarks, net: () => net,
 	showMap, hideMap, mapInfo: () => worldMap.draw(run.state),
 	world: () => ({ id: thisWorld, solo, known, held: held ? held.id : '', replacing, note: accountNote, synced: worldSynced }), pushWorld, openWorld, idle: () => worldQueue,
-	lastReplay: () => lastReplay, recording: () => ({ session: session ? session.tape.length : 0, fight: fight ? fight.rec.tape.length : 0 }), bet: betReport, publisher: () => publisher, label: liveLabel,
+	publisher: () => publisher, label: liveLabel,
 	/** Sends action words now (a test's clock). */
 	act(...words) { for (const w of words) tick(w); },
 	/** Steps n ticks holding these buttons, the cursor on a tile (a test's clock; the page's own loop should be paused). */

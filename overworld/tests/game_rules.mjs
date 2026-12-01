@@ -24,13 +24,18 @@
 //   replay    its replay library id (site/replaylib.js GAME_NAME + replayHref)
 //   bets      its server/bets.mjs MARK key
 //   lane      its select-changed.mjs LANES row
+//   off       { replay: 'why', bets: 'why' } — a part of `watch` the OWNER has said a game does not have (its `replay` /
+//             `bets` is then null). OWNER_OFF (in game_rules_test.mjs) freezes the list, and the test holds the game
+//             to it the other way: it must NOT be in the replay library, offer clips, be in MARK or report a bet.
+//             Live watching is never off.
 //   waive     { rule: 'why' } — ONLY the games that predate these rules. WAIVABLE (in game_rules_test.mjs) freezes the
 //             list: a new game cannot be waived, and a waiver that is no longer needed fails the test until it is removed.
 export const GAMES = [
 	{ id: 'pairofpears', page: 'pairofpears/index.html', src: ['pairofpears/'], kind: 'pears', publish: 'publish-pears', replay: 'pears', bets: 'pears', lane: 'pairofpears' },   // THE REFERENCE: all rules, no waivers
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },
-	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: 'flatlands', bets: 'flatlands', lane: 'flatlands' },
+	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: null, bets: null, lane: 'flatlands',
+		off: { replay: 'no replays for Flatlands (owner, 2026-12-01)', bets: 'no betting on Flatlands (owner, 2026-12-01)' } },
 	{ id: 'poketactica', page: 'poketactica/index.html', src: ['poketactica/'], kind: 'poketactica', publish: 'publish-poketactica', replay: 'poketactica', bets: 'poketactica', lane: 'poketactica' },
 	{ id: 'pocketenhanced', page: 'pocketenhanced/index.html', src: ['pocketenhanced/'], kind: 'pocket', publish: 'publish-pocket', replay: 'pocket', bets: 'pocket', lane: 'pocketenhanced' },
 	{ id: 'scoundrel', page: 'scoundrel/index.html', src: ['scoundrel/js/', 'scoundrel/index.html'], kind: 'scoundrel', publish: 'publish-scoundrel', replay: 'scoundrel', bets: 'scoundrel', lane: 'scoundrel',

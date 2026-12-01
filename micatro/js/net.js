@@ -107,6 +107,7 @@ export function startPublisher(getSnapshot, getLabel, opts = {}) {
 		return before === 0 && watchers > 0; // someone just arrived: look again at once (the view may have moved meanwhile)
 	}
 	function betReport() {
+		if (opts.noBets) return null;   // (a game that takes no bets at all: Flatlands, by its owner's word)
 		let b = null;
 		try { b = opts.bet ? opts.bet() : null; } catch { b = null; }
 		if (opts.bet && !b) return null;

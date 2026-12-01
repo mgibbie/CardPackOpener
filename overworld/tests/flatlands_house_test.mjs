@@ -2,10 +2,10 @@
 // (server/mp.mjs, bundled like the dev server, over sqlite):
 //   stars     a milestone (flatlands/js/marks.js) pays its stars once: a guest on the device, a signed-in player once
 //             per ACCOUNT whatever the device or the world; the server keeps only real milestones
-//   replay    a session kept by hand and each fight with the Bramble Hart kept by itself, on the device; the viewer
-//             plays one from its start state to the very same end; 2x and 4x; back and forward; &t=; the clip link
+//   no replay, no bets (owner, 2026-12-01): nothing is recorded or kept, the library lists nothing, an old replay
+//             link opens the game, and no bet is ever reported
 //   live      alice plays signed in and is published; bob, her friend, watches /flatlands/?spectate=alice and his copy
-//             catches up to hers, tick for tick; a stranger can not watch; a fight with the Hart opens a market
+//             catches up to hers, tick for tick; a stranger can not watch; a fight with the Hart shows in her label
 //   node overworld/tests/flatlands_house_test.mjs      (screenshots: SHOTS=<dir>)
 import fs from 'fs';
 import os from 'os';
@@ -131,68 +131,28 @@ try {
 		A(a.errors.length === 0 && b.errors.length === 0, 'no errors', [...a.errors, ...b.errors].slice(0, 2).join(' | '));
 		await a.ctx.close(); await b.ctx.close();
 	}
-	// ---------- 3. replays: a session kept by hand, and a fight with the Hart kept by itself
-	let ctxR = null, fightId = '', sessionId = '', played = null;
+	// ---------- 3. no replays and no bets (owner, 2026-12-01); a boss still pays its stars
 	{
 		const g = await open('/flatlands/?seed=7&calm=1');
-		ctxR = g.ctx;
-		// an honest stretch of play on the page's own clock (the replay must be the play)
-		played = await g.F(() => { const f = window.__flatlands; f.pause(); f.tick(90, 'right'); f.tick(40, 'right jump'); f.tick(120, 'left'); f.tick(200, 'use', { tx: Math.floor(f.state().p.x / 4096) + 1, ty: Math.floor((f.state().p.y + 7168) / 4096) }); f.tick(150, ''); return { t: f.state().t, hash: f.hash(), rec: f.recording() }; });
-		A(played.rec.session === played.t && played.rec.fight === 0, 'the session is recorded from its first tick (' + played.t + ' ticks)', J(played));
-		await g.F(() => document.getElementById('fl-keep').click()); await g.frames(3);
-		const kept = await g.F(() => ({ id: window.__flatlands.lastReplay(), note: document.getElementById('fl-pause-note').textContent, link: document.getElementById('fl-last').getAttribute('href'), shown: !document.getElementById('fl-last').hidden, list: JSON.parse(localStorage.getItem('magepunk_flatlands_replays_v1')).length }));
-		sessionId = kept.id;
-		A(/^local-\d+$/.test(kept.id) && /^Kept: the last 1 min/.test(kept.note) && kept.shown && kept.link === '/flatlands/?replay=' + kept.id && kept.list === 1, '"Keep a replay of this session" keeps it on the device and offers "Watch the last replay"', J(kept));
-		// a fight: the Hart is called, hurt, and beaten; the fight is kept by itself
 		const fought = await g.F(() => {
 			const f = window.__flatlands, s = f.state(), E = f.E;
+			f.pause(); f.tick(200, 'right');
 			s.hp = s.hpMax = 9999;
 			const m = E.callHart(s, E.spawnMob); f.tick(30, '');
-			const during = { rec: f.recording().fight, bet: f.bet() };
-			m.safe = 0; E.hitMob(s, m, E.HART.HP / 2 + 5, 1); f.tick(5, '');
-			const half = f.bet();
-			m.safe = 0; E.hitMob(s, m, E.HART.HP, 1); f.tick(10, '');
-			const won = f.bet(); f.tick(160, '');
-			return { during, half, won, id: f.lastReplay(), after: f.recording().fight, t: s.t, hash: f.hash(), toast: document.getElementById('fl-toast').textContent, wallet: f.wallet() };
+			m.safe = 0; E.hitMob(s, m, E.HART.HP + 10, 1); f.tick(170, '');
+			return { beaten: s.beaten.hart, keep: !!document.getElementById('fl-keep'), last: !!document.getElementById('fl-last'), hooks: ['lastReplay', 'recording', 'bet'].filter((k) => k in f), kept: localStorage.getItem('magepunk_flatlands_replays_v1'), toast: document.getElementById('fl-toast').textContent };
 		});
-		fightId = fought.id;
-		A(fought.during.rec > 0 && fought.during.bet && /^h7-\d+$/.test(fought.during.bet.run) && fought.during.bet.prog === 0 && fought.during.bet.res === null, 'when the Hart comes a recording of the fight begins, and a market: its lost health in tenths, no result yet', J(fought.during));
-		A(fought.half.prog === 5 && fought.won.res === 'win' && fought.won.prog === 10 && fought.won.run === fought.during.bet.run, 'half its health gone is 5 tenths; beaten, the market is won', J([fought.half, fought.won]));
-		A(/^local-\d+$/.test(fought.id) && fought.id !== sessionId && fought.after === 0 && /kept as a replay/.test(fought.toast), 'two and a half seconds after it ends the fight is kept as its own replay, and it is told', J([fought.id, fought.after, fought.toast]));
-		A(await waitFor(async () => (await g.wallet()) === 40, 8000), 'and beating it paid its 40 stars');
-		const lib = await g.F(async () => { const L = await import('/site/replaylib.js'); const all = L.deviceReplays(); return all.filter((r) => r.game === 'flatlands').map((r) => ({ id: r.id, label: r.label, href: L.replayHref(r.game, r.id) })); });
-		A(lib.length === 2 && lib.some((r) => r.label === 'Flatlands · the Bramble Hart, beaten' && r.href === '/flatlands/?replay=' + fightId) && lib.some((r) => r.label === 'Flatlands · a session'), 'the replay library lists both, each with its link', J(lib));
-		played.fight = fought;
+		A(fought.beaten === 1 && !fought.keep && !fought.last && fought.hooks.length === 0 && fought.kept === null && !/replay/i.test(fought.toast), 'a session and a fight with the Hart: nothing is recorded or kept, and the menu offers no replay', J(fought));
+		A(await waitFor(async () => (await g.wallet()) === 40, 8000), 'beating it still pays its 40 stars');
+		const lib = await g.F(async () => { const L = await import('/site/replaylib.js'); localStorage.setItem('magepunk_flatlands_replays_v1', JSON.stringify([{ id: 'local-1234567890', key: '{}', tape: 't1;' }])); const n = L.deviceReplays().filter((r) => r.game === 'flatlands').length; localStorage.removeItem('magepunk_flatlands_replays_v1'); return n; });
+		A(lib === 0, 'the replay library lists nothing of Flatlands (even where a device still holds one from before)');
+		const old = await open('/flatlands/?replay=local-1234567890&seed=7&calm=1', null, g.ctx);
+		await old.page.waitForFunction(() => window.__flatlands && window.__flatlands.state && window.__flatlands.state(), { timeout: 15000 });
+		const was = await old.F(() => ({ mode: window.__flatlands.mode || 'play', bar: document.getElementById('fl-bar').hidden, t: typeof window.__flatlands.newWorld }));
+		A(was.mode === 'play' && was.bar && was.t === 'function' && g.errors.length === 0 && old.errors.length === 0, 'an old replay link opens the game itself; no errors', J([was, g.errors.slice(0, 2), old.errors.slice(0, 2)]));
+		await g.ctx.close();
 	}
-	// ---------- 4. the replay viewer
-	{
-		const v = await open('/flatlands/?replay=' + sessionId, null, ctxR);
-		await v.page.waitForFunction(() => window.__flatlands.mode === 'replay' && window.__flatlands.at() > 20, { timeout: 15000 });
-		const v0 = await v.F(() => ({ total: window.__flatlands.total(), playing: window.__flatlands.playing(), bar: !document.getElementById('fl-bar').hidden, seed: window.__flatlands.state().seed, note: document.querySelector('#fl-bar .fl-bar-note').textContent }));
-		await v.page.keyboard.press('KeyZ'); await v.frames(3);
-		const paused = await v.F(() => ({ playing: window.__flatlands.playing(), at: window.__flatlands.at() })); await sleep(200);
-		const still = await v.F(() => window.__flatlands.at());
-		await v.page.keyboard.press('KeyE'); const s2 = await v.F(() => window.__flatlands.speed()); await v.page.keyboard.press('KeyE'); const s4 = await v.F(() => window.__flatlands.speed()); await v.page.keyboard.press('KeyE');
-		A(v0.total === played.t && v0.playing && v0.bar && v0.seed === 7 && /^Flatlands · a session/.test(v0.note) && !paused.playing && still === paused.at && s2 === 2 && s4 === 4, 'viewer: the session plays; Z pauses it; E steps the speed 1x, 2x, 4x', J([v0, paused, still, s2, s4]));
-		const seeks = await v.F(() => { const f = window.__flatlands; f.seek(f.total()); const endHash = f.hash(); f.seek(150); const h150 = f.hash(); f.seek(f.total()); const again = f.hash(); f.seek(150); return { endHash, h150, again, back: f.hash(), at: f.at(), keys: f.keyframes() }; });
-		A(seeks.endHash === played.hash, 'viewer: from the start state and the tape alone it reaches exactly the state the player had (hash for hash)', J([seeks.endHash, played.hash]));
-		A(seeks.again === seeks.endHash && seeks.back === seeks.h150 && seeks.at === 150, 'viewer: going back and forward lands on the same state each time');
-		await v.page.keyboard.press('ArrowRight'); const fwd = await v.F(() => window.__flatlands.at()); await v.page.keyboard.press('ArrowLeft'); const bck = await v.F(() => window.__flatlands.at());
-		await v.page.keyboard.press('KeyC'); await sleep(200);
-		const clip = await v.F(() => window.__lastClip);
-		A(fwd === 450 && bck === 150 && clip && clip.includes('replay=' + sessionId) && /[?&]t=150(&|$)/.test(clip), 'viewer: the arrows go 5 s on and back; C copies a link to this moment (the replay, with t)', J([fwd, bck, clip && clip.slice(-30)]));
-		await v.shot('house_replay');
-		const m = await open('/flatlands/?replay=' + fightId + '&t=20', null, ctxR);
-		await m.frames(6);
-		const opened = await m.F(() => { const f = window.__flatlands; const o = { at: f.at(), playing: f.playing(), hart: !!f.E.hartOf(f.state()), about: f.about(), n: document.querySelectorAll('#fl-bar button, #fl-bar a, #fl-bar input').length }; f.seek(f.total()); return { ...o, end: f.at(), total: f.total() }; });
-		// (in this test the blows were dealt by a test's hand, not through the input: a replay holds the input, so here the Hart lives on)
-		A(opened.at === 20 && !opened.playing && opened.hart && opened.about.kind === 'hart' && opened.about.won === 1 && opened.end === opened.total && opened.total > 150 && opened.n >= 5, 'viewer: the fight\'s replay, opened with &t=20, waits there with the Hart on the field, and plays to its end', J(opened));
-		const bad = await open('/flatlands/?replay=local-1234567890', null, ctxR);
-		const told = await bad.F(() => ({ status: window.__flatlands.status(), note: document.querySelector('#fl-bar .fl-bar-note').textContent }));
-		A(told.status === 'bad' && /not on this device/.test(told.note) && v.errors.length === 0 && m.errors.length === 0 && bad.errors.length === 0, 'viewer: a replay that is not on this device says so; no errors', J([told, v.errors.slice(0, 2), m.errors.slice(0, 2)]));
-		await ctxR.close();
-	}
-	// ---------- 5. live: alice plays, bob watches; a fight opens a market
+	// ---------- 4. live: alice plays, bob watches; no bet is ever reported
 	{
 		const a = await open('/flatlands/?seed=7&calm=1', 'alice');
 		await a.page.waitForFunction(() => window.__flatlands.state() && window.__flatlands.publisher(), { timeout: 20000 });
@@ -211,17 +171,16 @@ try {
 		const his = await b.F(() => ({ at: window.__flatlands.at(), hash: window.__flatlands.hash(), seed: window.__flatlands.state().seed }));
 		await b.shot('house_spectate');
 		A(caught && his.seed === 7 && his.hash === hers.hash, 'live: bob\'s copy of the world catches up to hers, tick for tick: the same state (hash for hash)', J([hers, his]));
-		A(published.some((p) => p.snapshot) && published.every((p) => !p.snapshot || J(p.snapshot).length < 200000) && !published.some((p) => p.bet), 'live: what is published stays small, and with no boss about there is no market', J([published.length]));
+		A(published.some((p) => p.snapshot) && published.every((p) => !p.snapshot || J(p.snapshot).length < 200000) && !published.some((p) => p.bet), 'live: what is published stays small, and reports no bet', J([published.length]));
 		const c = await open('/flatlands/?spectate=alice', 'carol');
 		const shut = await waitFor(() => c.F(() => window.__flatlands.status() === 'forbidden'), 20000);
 		A(shut && (await c.F(() => window.__flatlands.state())) === null, 'live: a stranger can not watch');
-		// the Hart comes: a market opens, and its result is told
+		// the Hart comes: her label says so, and still no bet is reported
 		await a.F(() => { const f = window.__flatlands, s = f.state(), E = f.E; s.hp = s.hpMax = 9999; E.callHart(s, E.spawnMob); f.tick(20, ''); f.run().keyframe(); f.tick(5, ''); });
-		const opened = await waitFor(() => published.some((p) => p.bet && /^h7-/.test(p.bet.run) && p.bet.prog === 0 && !p.bet.res), 20000);
 		const label = await waitFor(async () => /Bramble Hart/.test((await call('flatlands-state', { username: 'alice' }, tokens.bob)).label || ''), 20000);
 		await a.F(() => { const f = window.__flatlands, s = f.state(), E = f.E, m = E.hartOf(s); m.safe = 0; E.hitMob(s, m, E.HART.HP + 10, 1); f.tick(170, ''); });
-		const won = await waitFor(() => published.some((p) => p.bet && p.bet.res === 'win' && p.bet.prog === 10), 20000);
-		A(opened && label && won, 'live: when the Hart comes a market opens on the fight and her label says so; beaten, the market is told it was won', J([opened, label, won]));
+		await sleep(2500);
+		A(label && !published.some((p) => p.bet), 'live: when the Hart comes her label says so; fought and beaten, no bet was ever reported', J([label, published.filter((p) => p.bet).length]));
 		const sawIt = await waitFor(() => b.F(() => !!window.__flatlands.E.hartOf(window.__flatlands.state())), 30000);
 		A(sawIt, 'live: bob sees the Hart in his copy (it came through her input: the charm is hers to use; here it was called by hand, so it reaches him with her next keyframe)');
 		// she leaves
