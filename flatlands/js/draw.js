@@ -139,7 +139,7 @@ function drawLiquid(ctx, g, tx0, ty0, tx1, ty1, t) {
 }
 
 // ---------------------------------------------------------------- icons: what a thing looks like in a slot
-const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6', moon: '#bfe0ff', ember: '#ff8a4a' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc', moon: '#bfe0ff', ember: '#ff8a4a' };
+const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6', moon: '#bfe0ff', ember: '#ff8a4a', blight: '#b06ad0' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc', moon: '#bfe0ff', ember: '#ff8a4a', blight: '#b06ad0' };
 const metalOf = (key) => METAL[key.split('_').pop()] || METAL.worn;
 /** Paints an item into a square of `sz` at (x, y). A thing that is set down is shown as the tile it becomes. */
 export function drawIcon(ctx, key, x, y, sz) {
