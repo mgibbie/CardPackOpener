@@ -158,6 +158,8 @@ function word() {
 	if (cursor.mode === 'mouse' || cursor.mode === 'touch') { ax = cursor.vx + s.cam.x - c.x; ay = cursor.vy + s.cam.y - c.y; }
 	else if (cursor.mode === 'stick') { ax = cursor.sx * E.R.REACH * 0.92; ay = cursor.sy * E.R.REACH * 0.92; }
 	else { const a = smartAim(s, { x: (held.right ? 1 : 0) - (held.left ? 1 : 0), y: (held.down ? 1 : 0) - (held.up ? 1 : 0) }); ax = a.ax; ay = a.ay; }
+	// (the hook, thrown with no mouse: the way pushed, or up and ahead)
+	if (held.hook && cursor.mode === 'smart') { const hx = (held.right ? 1 : 0) - (held.left ? 1 : 0), hy = (held.down ? 1 : 0) - (held.up ? 1 : 0); ax = hx || hy ? hx * 90 : s.p.face * 60; ay = hx || hy ? hy * 90 : -80; }
 	const slot = slotPick; slotPick = 0;
 	return E.IN.pack({ held, slot, ax, ay });
 }

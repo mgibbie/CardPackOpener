@@ -4,18 +4,19 @@
 // One way of working for the mouse, the keys, a controller and a finger:
 //   pick a slot, then pick where it goes        (the same slot again lets go)
 //   ½                                           the next move takes half the stack
-//   quick move (V / Y / right click)            to the chest, or out of it; armour straight on, or off
+//   quick move (V / Y / right click)            to the chest, or out of it; armour, accessories and a hook straight on, or off
 //   a recipe                                    makes it once; C / X / right click makes all that can be made
 //   Sort, Quick stack, Bin, Close
 // With the keys or a controller the arrows walk the slots and buttons; Z / A presses, X / B backs out.
-import { ITEMS, SLOTS, HOTBAR, CHEST_SLOTS, ARMOUR_SLOTS } from './items.js';
+import { ITEMS, SLOTS, HOTBAR, CHEST_SLOTS, WORN_SLOTS } from './items.js';
 import { RECIPES } from './craft.js';
 import { OPS, SLOT, act, canCraft, nearStation, defence } from './pack.js';
 import { drawIcon } from './draw.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil' };
-const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs' };
+const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory', hook: 'Hook' };
+const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 
 /** What an item is, in a line. */
 export function describe(key) {
@@ -27,6 +28,8 @@ export function describe(key) {
 	if (it.weapon) bits.push(it.dmg + ' damage', it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : 'blade');
 	if (it.ammo && !it.weapon) bits.push('+' + it.dmg + ' damage');
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
+	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
+	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');
 	return it.name + (bits.length ? ': ' + bits.join(', ') : '');
@@ -50,14 +53,14 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	const title = el('h2', 'bal-h2 fl-pack-title', 'Pack');
 	const grid = el('div', 'fl-grid');
 	for (let i = 0; i < SLOTS; i++) { const b = makeSlot(i, i < HOTBAR ? 'Hotbar slot ' + (i + 1) : 'Pack slot ' + (i - HOTBAR + 1)); if (i < HOTBAR) b.classList.add('fl-hot'); grid.append(b); }
-	const worn = el('div', 'fl-worn');
-	ARMOUR_SLOTS.forEach((name, i) => { const w = el('div', 'fl-worn-slot'); w.append(makeSlot(SLOT.EQUIP + i, WORN_NAME[name]), el('span', 'fl-worn-name', WORN_NAME[name])); worn.append(w); });
+	const worn = el('div', 'fl-worn'), worn2 = el('div', 'fl-worn');   // armour and its defence; then the accessories and the hook
+	WORN_SLOTS.forEach((name, i) => { const w = el('div', 'fl-worn-slot fl-worn-' + name); const b = makeSlot(SLOT.EQUIP + i, WORN_NAME[name] + (name === 'acc' ? ' ' + (i - 2) : '')); w.append(b); if (i < 3 || i === 8) w.append(el('span', 'fl-worn-name', WORN_NAME[name])); (i < 3 ? worn : worn2).append(w); });
 	const def = el('span', 'fl-def'); worn.append(def);
 	const bar = el('div', 'fl-pack-bar');
 	const mk = (id, text, cls) => { const b = el('button', 'bal-btn fl-pbtn fl-nav ' + cls, text); b.id = id; bar.append(b); return b; };
 	const bHalf = mk('fl-half', '½', 'bal-blue'), bSort = mk('fl-sort', 'Sort', 'bal-blue'), bStack = mk('fl-stack', 'Quick stack', 'bal-blue'), bBin = mk('fl-bin', 'Bin', 'bal-red'), bClose = mk('fl-pack-close', 'Close', 'bal-back');
 	const info = el('p', 'fl-info');
-	left.append(title, grid, worn, bar, info);
+	left.append(title, grid, worn, worn2, bar, info);
 	// ---- the side: an open chest, or what can be made
 	const sideTitle = el('h2', 'bal-h2 fl-pack-title', 'Make');
 	const chestGrid = el('div', 'fl-grid fl-chest');
@@ -87,7 +90,10 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		if (id >= SLOT.CHEST) return into(s.inv, 0, 0, SLOTS);
 		if (id >= SLOT.EQUIP) return into(s.inv, 0, HOTBAR, SLOTS);
 		if (chest) return into(chest, SLOT.CHEST, 0, CHEST_SLOTS);
-		if (ITEMS[st.k].armour) return SLOT.EQUIP + ARMOUR_SLOTS.indexOf(ITEMS[st.k].armour);
+		const it = ITEMS[st.k];
+		if (it.armour) return SLOT.EQUIP + WORN_SLOTS.indexOf(it.armour);
+		if (it.hook) return SLOT.EQUIP + 8;
+		if (it.acc) { if (s.equip.some((o, i) => o && i >= 3 && i < 8 && o.k === st.k)) return -1; for (let i = 3; i < 8; i++) if (!s.equip[i]) return SLOT.EQUIP + i; return -1; }
 		return id < HOTBAR ? into(s.inv, 0, HOTBAR, SLOTS) : into(s.inv, 0, 0, HOTBAR);
 	}
 	function pressSlot(id, quick) {

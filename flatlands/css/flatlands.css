@@ -30,6 +30,7 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-tb-prev { right: 110px; bottom: 84px; width: 48px; height: 44px; }
 .fl-tb-next { right: 54px; bottom: 96px; width: 48px; height: 44px; }
 .fl-tb-heal { right: 0; bottom: 100px; width: 46px; height: 44px; color: #ff8a8a; }
+.fl-tb-hook { right: 150px; bottom: 30px; width: 44px; height: 44px; }
 /* (the site's own gear, the Games switcher, is in the corner: this sits beside it) */
 #fl-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + 52px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 13px; letter-spacing: 1px; }
 
@@ -53,7 +54,9 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-slot.fl-held { border-color: rgba(255, 244, 200, 0.75); }
 .fl-slot.fl-sel { border-color: var(--bal-attn, #ff9a00); background: rgba(255, 154, 0, 0.25); }
 .fl-n { position: absolute; right: 2px; bottom: 0; font-family: var(--bal-font, monospace); font-size: 13px; color: #fff; text-shadow: 1px 1px 0 #000; pointer-events: none; }
-.fl-worn { display: flex; gap: 10px; align-items: center; }
+.fl-worn { display: flex; gap: 8px; align-items: center; }
+.fl-worn-acc { margin-right: -5px; }
+.fl-worn-hook { margin-left: 12px; }
 .fl-worn-slot { display: flex; align-items: center; gap: 4px; }
 .fl-worn-name, .fl-def { font-size: 15px; color: var(--bal-text-muted, #b9c4c7); }
 .fl-def { margin-left: auto; color: var(--bal-text, #fff); }
@@ -71,5 +74,5 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-rec.fl-dim { opacity: 0.5; }
 .fl-pack-panel .fl-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 1px; z-index: 1; }
 #fl-pack-btn { position: fixed; z-index: 21; right: calc(max(10px, env(safe-area-inset-right)) + 104px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 18px; }
-@media (max-width: 900px) { .fl-pack-panel { --slot: 31px; gap: 10px; padding: 8px 10px; } .fl-pack-title { font-size: 18px; } .fl-recs { max-height: calc(var(--slot) * 6 + 30px); } }
+@media (max-width: 900px) { .fl-pack-panel { --slot: 30px; gap: 10px; padding: 6px 10px; } .fl-pack-col { gap: 5px; } .fl-info { min-height: 1.3em; } .fl-pack-title { font-size: 18px; } .fl-recs { max-height: calc(var(--slot) * 6 + 30px); } }
 @media (max-width: 720px) { .fl-pack-panel { flex-direction: column; --slot: min(34px, calc((100vw - 70px) / 10)); } .fl-recs { max-height: 220px; } }

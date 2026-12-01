@@ -168,7 +168,7 @@ const put = (s, k, tx, ty) => { pick(s, k); run(s, '', E.R.PLACE_EVERY); run(s, 
 	A(J(E.snapshot(back)) === J(snap) && back.open === s.open && back.chests[back.open][7].n === 9 && back.equip[0].k === 'copper_helm' && E.defence(back) === 2, 'the chest and what is in it, what is worn and which chest is open are in the snapshot');
 	const old = JSON.parse(J(snap)); delete old.chests; delete old.emptied; delete old.open; delete old.equip; delete old.used; old.stats = { mined: 3, placed: 1 };
 	const from = E.restore(old);
-	A(from.open === -1 && J(from.equip) === J([null, null, null]) && J(from.chests) === '{}' && from.stats.crafted === 0 && from.stats.mined === 3, 'a save from before stage 2 still loads: no chests, nothing worn');
+	A(from.open === -1 && from.equip.length === 9 && from.equip.every((x) => !x) && J(from.chests) === '{}' && from.stats.crafted === 0 && from.stats.mined === 3, 'a save from before stage 2 still loads: no chests, nothing worn');
 	// actions through the tape
 	const g = room(), runA = new Run(E.ENGINE, g);
 	const words = [E.act(OPS.CRAFT, 0, 1), word(g, 'right', null, 3), E.act(OPS.MOVE, 2, 30), word(g, 'right use', { ax: 20, ay: 30 }), E.act(OPS.HALF, 30, 31), E.act(OPS.SORT), word(g, 'jump')];

@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -164,6 +164,14 @@ export function drawIcon(ctx, key, x, y, sz) {
 		ctx.save(); ctx.translate(x + m, y + m); drawTiles(ctx, g, 0, 0, 1, 1, sz - 2 * m); ctx.restore();
 	} else if (key === 'coin') { ctx.fillStyle = '#f0c040'; disc(ctx, x + 8 * u, y + 8 * u, 4.5 * u); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 7 * u, y + 7 * u, 1.4 * u); }
 	else if (key.endsWith('_bar')) { ctx.fillStyle = metalOf(key.replace('_bar', '')); ctx.beginPath(); ctx.moveTo(x + 3 * u, y + 11 * u); ctx.lineTo(x + 5 * u, y + 6 * u); ctx.lineTo(x + 13 * u, y + 6 * u); ctx.lineTo(x + 11 * u, y + 11 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(x + 6 * u, y + 7 * u, 5 * u, u); }
+	else if (it.hook) { line(4, 12, 10, 6, 1.2, key === 'hook_vine' ? '#58b560' : '#9aa1b0'); ctx.strokeStyle = '#b9c0cc'; ctx.lineWidth = 1.6 * u; ctx.beginPath(); ctx.arc(x + 10.5 * u, y + 5.5 * u, 3 * u, -2.6, 1.2); ctx.stroke(); }
+	else if (it.acc === 'swift' || it.acc === 'dash') { ctx.fillStyle = it.acc === 'dash' ? '#6fb8ff' : '#c98a52'; blob(ctx, x + 4 * u, y + 4 * u, 4 * u, 8 * u, u, u, 0, 0); blob(ctx, x + 4 * u, y + 9 * u, 9 * u, 3.5 * u, u, 2 * u, u, u); ctx.fillStyle = '#ffffff'; if (it.acc === 'dash') { ctx.fillRect(x + 1 * u, y + 6 * u, 2 * u, u); ctx.fillRect(x + 0.5 * u, y + 9 * u, 2.5 * u, u); } }
+	else if (it.acc === 'spring') { ctx.strokeStyle = '#d8cab6'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); for (let i = 0; i < 5; i++) ctx.lineTo(x + (i % 2 ? 11 : 5) * u, y + (4 + i * 2) * u); ctx.stroke(); }
+	else if (it.acc === 'jump2') { ctx.fillStyle = 'rgba(207, 238, 245, 0.9)'; blob(ctx, x + 4.5 * u, y + 4 * u, 7 * u, 9 * u, 2 * u, 2 * u, 2 * u, 2 * u); ctx.fillStyle = '#ffffff'; disc(ctx, x + 7 * u, y + 9 * u, 2 * u); disc(ctx, x + 9.5 * u, y + 9.5 * u, 1.6 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 5.5 * u, y + 2.5 * u, 5 * u, 1.5 * u); }
+	else if (it.acc === 'float') { ctx.fillStyle = '#c56a8f'; ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 3 * u); ctx.lineTo(x + 11 * u, y + 3 * u); ctx.lineTo(x + 13.5 * u, y + 13 * u); ctx.quadraticCurveTo(x + 8 * u, y + 11 * u, x + 2.5 * u, y + 13 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f0d27a'; disc(ctx, x + 8 * u, y + 3.5 * u, 1.3 * u); }
+	else if (it.acc === 'light') { line(5, 3, 8, 8, 0.7, '#9aa1b0'); line(11, 3, 8, 8, 0.7, '#9aa1b0'); ctx.fillStyle = '#ffd86b'; disc(ctx, x + 8 * u, y + 10.5 * u, 3 * u); ctx.fillStyle = '#fff6c8'; disc(ctx, x + 7.2 * u, y + 9.8 * u, 1.1 * u); }
+	else if (key === 'hide') { ctx.fillStyle = '#b07f4c'; blob(ctx, x + 3 * u, y + 4 * u, 10 * u, 8 * u, 3 * u, 3 * u, 2 * u, 2 * u); ctx.fillStyle = '#8a5f33'; disc(ctx, x + 6 * u, y + 7 * u, u); disc(ctx, x + 10 * u, y + 9 * u, 1.2 * u); }
+	else if (key === 'wing_dust') { ctx.fillStyle = '#d9c8ff'; disc(ctx, x + 6 * u, y + 9 * u, 1.6 * u); disc(ctx, x + 9.5 * u, y + 7 * u, 1.3 * u); disc(ctx, x + 10 * u, y + 11 * u, 1.1 * u); disc(ctx, x + 7.5 * u, y + 5 * u, 0.9 * u); }
 	else if (key === 'draught') { ctx.fillStyle = '#cfeef5'; ctx.fillRect(x + 6.5 * u, y + 3 * u, 3 * u, 4 * u); ctx.fillStyle = '#e8504a'; disc(ctx, x + 8 * u, y + 10 * u, 4 * u); ctx.fillStyle = '#ffb0a0'; disc(ctx, x + 6.8 * u, y + 8.8 * u, 1.2 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 6 * u, y + 2 * u, 4 * u, 1.5 * u); }
 	else if (key === 'feather') { line(4, 12, 12, 4, 0.8, '#b9c0cc'); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(x + 9 * u, y + 7 * u, 4.5 * u, 2 * u, -0.78, 0, 6.2832); ctx.fill(); }
 	else if (key === 'old_gear') { ctx.fillStyle = '#9a8a6a'; disc(ctx, x + 8 * u, y + 8 * u, 4.2 * u); for (let i = 0; i < 6; i++) disc(ctx, x + 8 * u + Math.cos(i * 1.047) * 5 * u, y + 8 * u + Math.sin(i * 1.047) * 5 * u, 1.3 * u); ctx.fillStyle = '#3a2a22'; disc(ctx, x + 8 * u, y + 8 * u, 1.6 * u); }
@@ -236,7 +244,7 @@ export function makeRenderer(canvas) {
 			const lq = s.liquid.get(tx, ty); if (lq && liquidKind(lq) === MAGMA) src.push({ x: tx, y: ty, level: 200 });
 		}
 		const pc = { x: Math.floor((s.p.x + M.W / 2) / 256 / T), y: Math.floor((s.p.y + M.H / 2) / 256 / T) };
-		src.push({ x: pc.x, y: pc.y, level: 190 });   // (you are never quite blind)
+		src.push({ x: pc.x, y: pc.y, level: gearOf(s).light ? 250 : 190 });   // (you are never quite blind)
 		light.compute(x0, y0, (x, y) => isSolid(s.tiles.get(x, y)), src, { fall: 18, wallFall: 52 });
 		const d = lpix.data;
 		for (let i = 0; i < light.v.length; i++) { const v = light.v[i]; d[i * 4] = 6; d[i * 4 + 1] = 8; d[i * 4 + 2] = 18; d[i * 4 + 3] = v >= 235 ? 0 : Math.min(240, 255 - v); }
@@ -342,6 +350,7 @@ export function makeRenderer(canvas) {
 			caches.tiles.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
+			if (s.hook.st) { const p = s.p, x0 = p.x / 256 + 6 - camX, y0 = p.y / 256 + 12 - camY, x1 = s.hook.x / 256 - camX, y1 = s.hook.y / 256 - camY; ctx.strokeStyle = '#d9b77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.fillStyle = '#b9c0cc'; disc(ctx, x1, y1, 2.5); }
 			creatures(s, camX, camY, time);
 			for (const d of s.drops) { const x = d.x * T - camX, y = d.y * T - camY; ctx.fillStyle = '#f0c040'; disc(ctx, x + 5, y + 12, 3); disc(ctx, x + 10, y + 12.5, 3); disc(ctx, x + 7.5, y + 9, 3); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 6.6, y + 8.2, 1); }
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
