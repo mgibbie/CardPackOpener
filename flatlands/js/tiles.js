@@ -100,6 +100,8 @@ const DEF = [
 	['glowmoss', 'Glowmoss', { hard: 4, plant: 1, herb: 1, light: 70 }],
 	['emberroot', 'Emberroot', { hard: 4, plant: 1, herb: 1, light: 50 }],
 	['pot', 'Brewing pot', { hard: 40, furn: 1, station: 'pot' }],
+	// ---- the Turning: an ore that shows in the stone once the Ashen Wyrm is slain
+	['dawnstone', 'Dawnstone ore', { solid: 1, hard: 260, tier: 4, ore: 5, light: 140 }],
 ];
 export const KINDS = DEF.map(([key, name, o], id) => Object.freeze({ id, key, name, solid: 0, hard: 0, tier: 0, light: 0, falls: 0, slip: 0, soil: 0, ore: 0, plant: 0, climb: 0, plat: 0, thing: 0, furn: 0, herb: 0, station: '', drop: key, ...o }));
 /** Kind ids by key: K.stone, K.grass ... */

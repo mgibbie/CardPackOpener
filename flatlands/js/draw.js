@@ -25,7 +25,8 @@ const C = {
 };
 Object.assign(C, { glass: ['#cfeef5', '#d8f3f8'], stonebrick: ['#9aa0ad', '#a2a8b5'], sandbrick: ['#d8b27a', '#deb982'], snowbrick: ['#eef4f8', '#e4edf3'], icebrick: ['#b9e4f5', '#c4eaf7'], mudbrick: ['#7b6753', '#826e59'], cinderbrick: ['#5a4d53', '#61545a'], copperblock: ['#d98a52', '#e0935b'], ironblock: ['#c9bba8', '#d1c4b1'], door: ['#a87a48', '#a87a48'] });
 const CAP = { grass: '#6cc04a', snow: '#ffffff', miregrass: '#3f8f58', witherturf: '#9a6bb0' };
-const ORE = { copperleaf: '#e08a4a', ironbark: '#e3d3bd', moonsilver: '#d6ecff', emberite: '#ff7a3a' };
+const ORE = { copperleaf: '#e08a4a', ironbark: '#e3d3bd', moonsilver: '#d6ecff', emberite: '#ff7a3a', dawnstone: '#ffe7a0' };
+C.dawnstone = C.moonsilver;
 const WALL = [null, '#5e412e', '#565a66', '#86683f', '#6f9db3', '#40342a', '#33263d', '#2e282b', '#6e4f40', '#7a5c38'];
 
 // a small steady hash of a tile's place, for its shade (drawing only)
@@ -286,7 +287,7 @@ export function makeRenderer(canvas) {
 	}
 	const icon = (key, x, y, sz) => drawIcon(ctx, key, x, y, sz);
 	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
-	const MOB_COL = { mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
+	const MOB_COL = { duskstalker: ['#3a2f4a', '#1f1a2c'], nightwing: ['#5a2f4a', '#3a1f30'], mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
 	// the people: the body's own soft shape, each in their colours, with their name over them when you are near
 	const FOLK_COL = { smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
 	function folk(s, camX, camY, time) {
@@ -459,6 +460,7 @@ export function makeRenderer(canvas) {
 				ctx.lineWidth = 1.5; ctx.strokeStyle = a.ok ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 110, 110, 0.75)'; ctx.strokeRect(x + 0.75, y + 0.75, T - 1.5, T - 1.5);
 				if (s.mine.work > 0) { const kk = KINDS[kindOf(s.tiles.get(s.mine.x, s.mine.y))], f = Math.min(1, s.mine.work / Math.max(1, kk.hard)), mx = s.mine.x * T - camX, my = s.mine.y * T - camY; ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(mx + T / 2 - f * T / 2, my + T / 2 - f * T / 2, f * T, f * T); }
 			}
+			if (s.red) { ctx.fillStyle = 'rgba(170, 20, 20, 0.13)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }   // a Red Moon: the whole night is tinged
 			// what just happened, floating up
 			ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 			for (const e of s.fx) { const x = e.x - camX, y = e.y - camY - (50 - e.t) * 0.45; ctx.globalAlpha = Math.min(1, e.t / 14); ctx.fillStyle = '#000000'; ctx.fillText(e.text, x + 1, y + 1); ctx.fillStyle = e.kind === 'hurt' ? '#ff7a6a' : e.kind === 'crit' ? '#ffb347' : e.kind === 'hit' ? '#ffe08a' : '#9be28f'; ctx.fillText(e.text, x, y); }

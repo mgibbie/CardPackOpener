@@ -172,6 +172,13 @@ async function payMarks() {
 		showWallet();
 	} catch (e) { /* the network: asked again at the next save */ } finally { paying = false; }
 }
+/** The Turning's screen: the tale so far is told. The world goes on behind it. */
+function showTurn() {
+	const s = run.state, el = $('fl-turn');
+	$('fl-turn-stats').textContent = Math.max(1, Math.round(s.t / 3600)) + ' minutes in this world · ' + s.stats.mined + ' mined · ' + s.stats.placed + ' placed · ' + s.stats.slain + ' slain';
+	paused = true; extra.clear(); latch.clear(); pack.close(); save();
+	el.hidden = false; $('fl-turn-on').classList.add('fl-focus');
+}
 function showWallet() { const el = $('fl-wallet'); if (el) el.textContent = '★ ' + Stars.stars() + ' stars'; }
 import('./net.js').then((m) => { net = m; goLive(); openWorld(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
 
@@ -322,7 +329,7 @@ function tick(w) {
 	run.tick(w);
 	recAfter();
 	const reached = Object.keys(run.state.marks).length;
-	if (reached !== markCount) { markCount = reached; payMarks(); }   // a milestone: its stars
+	if (reached !== markCount) { const first = markCount >= 0; markCount = reached; payMarks(); if (first && run.state.marks.turning === run.state.t) showTurn(); }   // a milestone: its stars (and the Turning's screen, on the tick it happens)
 	if (((run.state.open >= 0 && was < 0) || (run.state.talk >= 0 && spoke < 0)) && !pack.isOpen()) pack.open();   // a chest was opened in the world, or someone spoken to
 	if (run.state.t % SYNC_EVERY === 0) pushWorld();
 	if (run.t >= KEY_EVERY) { run.keyframe(); save(); }   // (a keyframe is small: the seed and the chunks that changed)
@@ -344,6 +351,7 @@ function pause(note) { showWallet(); showReplayLink();
 }
 function resume() { if (!paused) return; paused = false; overlay.hidden = true; acc = 0; last = performance.now(); }
 function menuAction(action) {
+	if (!$('fl-turn').hidden) { if (action === 'confirm' || action === 'cancel' || action === 'menu') $('fl-turn-on').click(); return true; }
 	if (action === 'up' || action === 'left') { setFocus(focus - 1); sfx.play('button', 1.2, 0.5); return true; }
 	if (action === 'down' || action === 'right') { setFocus(focus + 1); sfx.play('button', 1.2, 0.5); return true; }
 	if (action === 'confirm') { const b = menuButtons()[focus]; if (b) b.click(); return true; }
@@ -366,6 +374,8 @@ $('fl-keep').addEventListener('click', () => {
 	if (id) { lastReplay = id; showReplayLink(); }
 	$('fl-pause-note').textContent = id ? 'Kept: the last ' + Math.max(1, Math.round(session.tape.length / 3600)) + ' min of this session.' : 'There is nothing to keep yet, or no room on this device.';
 });
+$('fl-turn-on').addEventListener('click', () => { $('fl-turn').hidden = true; paused = false; acc = 0; last = performance.now(); });
+sfx.wire($('fl-turn'));
 sfx.wire(overlay);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); pause(); } });
 addEventListener('pagehide', () => { save(); pushWorld(); });

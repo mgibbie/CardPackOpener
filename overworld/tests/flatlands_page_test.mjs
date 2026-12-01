@@ -314,6 +314,17 @@ try {
 			return { coils: s.mobs.filter((q) => q.k === 'wyrmbody').length, boss: E.bossOf(s) && E.bossOf(s).k, trail: m.trail.length, label: f.label() };
 		});
 		A(wyrm.coils === 9 && wyrm.boss === 'wyrm' && wyrm.trail > 100 && /Ashen Wyrm/.test(wyrm.label) && t.errors.length === 0, 'the Ashen Wyrm on the page: head and coils are drawn as it swims, and the live label names it; no errors', J(wyrm) + t.errors.slice(0, 2).join(' | '));
+		// slain: the Turning's screen (the tale so far), then the world goes on
+		const turn = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E, m = E.wyrmOf(s);
+			document.getElementById('fl-pause').hidden = true;
+			m.safe = 0; E.hitMob(s, m, 99999, 1); f.tick(2, '');
+			const el = document.getElementById('fl-turn');
+			return { turned: s.turned, shown: !el.hidden, title: document.getElementById('fl-turn-title').textContent, stats: document.getElementById('fl-turn-stats').textContent, paused: f.paused() };
+		});
+		await t.page.keyboard.press('KeyZ'); await t.frames(4);
+		const on = await t.F(() => ({ shown: !document.getElementById('fl-turn').hidden, paused: window.__flatlands.paused(), toast: document.getElementById('fl-toast').textContent }));
+		A(turn.turned === 1 && turn.shown && turn.title === 'The world has turned' && /minutes in this world/.test(turn.stats) && turn.paused && !on.shown && !on.paused && t.errors.length === 0, 'the Wyrm slain on the page: the Turning\'s screen tells the tale so far; Z plays on, the world unpaused; no errors', J([turn, on]) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
