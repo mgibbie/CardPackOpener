@@ -114,10 +114,12 @@ try {
 			A(cur[2] === 'PlaceYourBet' && !(cur[0] === 2 && cur[1] === 2), L('card flip: a tap on a bet square moves the cursor there'), JSON.stringify(cur));
 			await gbTap(CF, 'cardFlipTapView', 15 * 8 + 4, 8 * 8 - 12, 300);
 			A(await waitFor(async () => ['CheckTheCard', 'TabulateTheResult', 'PlayAgain'].includes(await phase()), 4000), L('card flip: a second tap on it places the bet'), await phase());
-			for (let i = 0; i < 40 && await phase() !== 'PlayAgain'; i++) await gbTap(CF, 'cardFlipTapView', 40, 120, 250);
+			// (up to 160 taps, not 40, and NO tapped until it takes: the table's text goes by the game's clock, which runs slow on a loaded runner.
+			// main gate 2026-12-01, the merge of #1661: NO did not leave the table, and the blender and the contest after it never left their intros)
+			for (let i = 0; i < 160 && await phase() !== 'PlayAgain'; i++) await gbTap(CF, 'cardFlipTapView', 40, 120, 250);
 			await sleep(600);
-			await gbTap(CF, 'cardFlipTapView', 130, 84, 900);   // NO
-			A(await waitFor(() => ow(() => window.__cfDone), 4000), L('card flip: a tap on NO leaves the table'));
+			for (let i = 0; i < 6 && !(await ow(() => window.__cfDone)); i++) { if (await phase() !== 'PlayAgain') { await sleep(500); continue; } await gbTap(CF, 'cardFlipTapView', 130, 84, 900); }   // NO
+			A(await waitFor(() => ow(() => window.__cfDone), 4000), L('card flip: a tap on NO leaves the table'), await phase());
 		}
 		// ===== the berry blender: tap through the intro, tap a berry =====
 		{
