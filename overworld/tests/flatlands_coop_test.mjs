@@ -216,6 +216,14 @@ try {
 	A(kb.seed === 9 && !kb.seats && kb.inv.reduce((n, x) => n + (x ? x.n : 0), 0) === end.items[1] && kb.hpMax === 140 && kb.stats.mined === 0 && sb.save.total === 121, 'bob\'s device holds bob\'s OWN world (seed 9, untouched), with what bob now carries', J([kb.seed, kb.stats, sb.save.total, end.items]));
 	A(J(pa) === SAVES.alice && J(pb) === SAVES.bob, 'what each device held before the session is kept one step back');
 
+	// ---------- a page reloaded in the middle of the session
+	await bob.page.reload({ waitUntil: 'domcontentloaded' });
+	await waitFor(async () => { const m = await bob.me(), o = await alice.me(); return m.phase === 'run' && m.level && Math.abs(m.t - o.t) < 30 && o.gone[1] === 0; }, 40000);
+	const w3 = await sameWorld(alice, bob, 2000);
+	await bob.D(() => window.__flatlands.save());
+	const pb2 = await bob.stored(PRE), kb2 = keyOf(await bob.stored(KEY));
+	A(w3.same && w3.n >= 2 && await bob.D(() => window.__flatlandsCoop.carry() === true) && J(pb2) === SAVES.bob && kb2.seed === 9 && kb2.hpMax === 140, 'bob reloads the page: it is back in the session by itself, in the same world; his character still goes home, and the save from before the session is still the one kept', J([w3, kb2.seed]));
+
 	// ---------- the end
 	await alice.page.keyboard.press('Enter');
 	await alice.D(() => document.getElementById('fl-coop-end').click());
