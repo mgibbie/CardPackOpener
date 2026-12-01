@@ -37,10 +37,10 @@ const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { retur
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 
 function save() { if (run) lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save() })); }
-function newWorld(seed) {
+function newWorld(seed, opts) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the world before stays one step back: nothing is thrown away
-	run = new Run(E.ENGINE, E.newGame(seed == null ? freshSeed() : seed));
+	run = new Run(E.ENGINE, E.newGame(seed == null ? freshSeed() : seed, opts));
 	resumed = null;
 	save();
 }
@@ -263,7 +263,7 @@ function frame(now) {
 
 // ---------------------------------------------------------------- boot
 const seedParam = params.get('seed');
-if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
+if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1' }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
 else if (load()) pause('Your world is exactly where you left it.');
 else newWorld();
 fit();

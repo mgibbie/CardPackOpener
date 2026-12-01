@@ -9,7 +9,7 @@
 import { fdiv } from '../../site/plat/fixed.js';
 import { T, KINDS, kindOf } from './tiles.js';
 import { M } from './move.js';
-import { ITEMS, R, bodyCentre } from './engine.js';
+import { ITEMS, R, MOBS, bodyCentre } from './engine.js';
 
 const TS = T * 256;
 export function smartAim(s, dir) {
@@ -19,6 +19,12 @@ export function smartAim(s, dir) {
 	const far = fdiv(R.REACH, T);
 	const inReach = (tx, ty) => { const ex = tx * T + 8 - c.x, ey = ty * T + 8 - c.y; return ex * ex + ey * ey <= R.REACH * R.REACH; };
 	const out = (tx, ty) => ({ ax: tx * T + 8 - c.x, ay: ty * T + 8 - c.y });
+	// a weapon in hand: the nearest creature, if one is near (a bow is aimed at it, a blade swung its way)
+	if (it && it.weapon) {
+		let best = null, far = 12 * T;
+		for (const m of s.mobs) { const d = MOBS[m.k], mx = (m.x >> 8) + (d.w >> 1) - c.x, my = (m.y >> 8) + (d.h >> 1) - c.y, dist = Math.abs(mx) + Math.abs(my); if (dist < far && (!dir.x || Math.sign(mx) === dir.x || Math.abs(mx) < 12)) { far = dist; best = { ax: Math.max(-500, Math.min(500, mx)), ay: Math.max(-500, Math.min(500, my)) }; } }
+		return best || { ax: dx * 40 || p.face * 40, ay: dy * 40 };
+	}
 	// a chest or a door just ahead comes first, whatever is in hand: Use works it
 	if (!dy) for (let d = 1; d <= 2; d++) for (const ty of [feet, head]) { const tx = (dx > 0 ? col1 : col0) + dx * d, key = KINDS[kindOf(s.tiles.get(tx, ty))].key; if ((key === 'chest' || key === 'door' || key === 'door_open') && inReach(tx, ty)) return out(tx, ty); }
 	// the cells to look at, nearest first

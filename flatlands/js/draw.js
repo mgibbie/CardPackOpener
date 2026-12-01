@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, place, hour, clock } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -263,6 +263,38 @@ export function makeRenderer(canvas) {
 		}
 	}
 	const icon = (key, x, y, sz) => drawIcon(ctx, key, x, y, sz);
+	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
+	const MOB_COL = { mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
+	function creatures(s, camX, camY, time) {
+		for (const m of s.mobs) {
+			const d = MOBS[m.k], x = m.x / 256 - camX, y = m.y / 256 - camY, col = MOB_COL[m.k] || MOB_COL.mossback, f = m.face;
+			if (x < -30 || x > VIEW_W + 30 || y < -30 || y > VIEW_H + 30) continue;
+			if (m.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.55;
+			const squash = d.move === 'hop' ? Math.max(-2, Math.min(2, m.vy / 300)) : 0;
+			if (d.move === 'fly') {
+				const flap = Math.sin(time * 0.03 + m.id) * 4;
+				ctx.fillStyle = col[1]; ctx.beginPath(); ctx.ellipse(x + d.w / 2 - 6, y + d.h / 2 - 1, 6, 3 + Math.abs(flap) * 0.5, -0.5 + flap * 0.1, 0, 6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + d.w / 2 + 6, y + d.h / 2 - 1, 6, 3 + Math.abs(flap) * 0.5, 0.5 - flap * 0.1, 0, 6.2832); ctx.fill();
+				ctx.fillStyle = col[0]; disc(ctx, x + d.w / 2, y + d.h / 2, d.h / 2);
+			} else if (d.move === 'crawl') {
+				ctx.fillStyle = col[1]; for (let i = 0; i < 3; i++) disc(ctx, x + 4 + i * (d.w - 8) / 2 - f * 1, y + d.h - 4 + Math.sin(time * 0.012 + i * 1.6 + m.id) * 1.2, d.h / 2.4);
+				ctx.fillStyle = col[0]; blob(ctx, x, y + 1, d.w, d.h - 3, 5, 5, 3, 3);
+			} else {
+				ctx.fillStyle = col[1]; blob(ctx, x + 2, y + d.h - 4, 4, 4, 1, 1, 2, 2); blob(ctx, x + d.w - 6, y + d.h - 4, 4, 4, 1, 1, 2, 2);
+				ctx.fillStyle = col[0]; blob(ctx, x - squash * 0.5, y + squash, d.w + squash, d.h - 2 - squash, 6, 6, 4, 4);
+				if (m.k === 'gloamhound') { ctx.fillStyle = col[1]; ctx.beginPath(); ctx.moveTo(x + d.w / 2 + f * 5, y + 1); ctx.lineTo(x + d.w / 2 + f * 9, y - 4); ctx.lineTo(x + d.w / 2 + f * 9, y + 3); ctx.closePath(); ctx.fill(); }
+			}
+			const ex = x + d.w / 2 + f * d.w * 0.22, ey = y + d.h * 0.42;
+			ctx.fillStyle = m.k === 'gloamhound' || m.k === 'embermite' ? '#ffe08a' : '#ffffff'; disc(ctx, ex, ey, 2.2); ctx.fillStyle = '#20202c'; disc(ctx, ex + f * 0.8, ey, 1.1);
+			ctx.globalAlpha = 1;
+			if (m.hp < d.hp) { ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(x - 1, y - 6, d.w + 2, 3); ctx.fillStyle = '#e8504a'; ctx.fillRect(x, y - 5, d.w * m.hp / d.hp, 1.5); }
+		}
+		ctx.strokeStyle = '#f2ead8'; ctx.lineWidth = 1.2;
+		for (const a of s.shots) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }
+		if (s.swing > 0 && s.dead === 0) {
+			const it = s.inv[s.sel] && ITEMS[s.inv[s.sel].k], p = s.p, cx = p.x / 256 + 6 - camX, cy = p.y / 256 + 14 - camY;
+			if (it && it.weapon === 'blade') { const r = it.reach ? FIGHT.REACH_SPEAR : FIGHT.REACH, k = 1 - s.swing / FIGHT.SWING, a0 = -1.1 + k * 2.2; ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 2.5; ctx.beginPath(); if (s.swingSide > 0) ctx.arc(cx, cy, r - 4, a0 - 0.7, a0); else ctx.arc(cx, cy, r - 4, Math.PI - a0, Math.PI - a0 + 0.7); ctx.stroke(); }
+		}
+	}
 	function hud(s) {
 		for (let i = 0; i < HOTBAR; i++) {
 			const x = HB.x + i * (HB.size + HB.gap), y = HB.y, slot = s.inv[i], on = i === s.sel;
@@ -310,6 +342,7 @@ export function makeRenderer(canvas) {
 			caches.tiles.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
+			creatures(s, camX, camY, time);
 			for (const d of s.drops) { const x = d.x * T - camX, y = d.y * T - camY; ctx.fillStyle = '#f0c040'; disc(ctx, x + 5, y + 12, 3); disc(ctx, x + 10, y + 12.5, 3); disc(ctx, x + 7.5, y + 9, 3); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 6.6, y + 8.2, 1); }
 			ctx.setTransform(1, 0, 0, 1, 0, 0);
 			caches.liquid.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
