@@ -44,5 +44,5 @@ export function openReplay(id) {
 /** A line for a list: what it is and how long. */
 export function replayLabel(r) {
 	const sec = Math.floor((r.ticks || 0) / 60), len = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
-	return 'Flatlands · ' + (r.kind === 'hart' ? 'the Bramble Hart' + (r.won ? ', beaten' : '') : r.kind === 'blightheart' ? 'the Blight Heart' + (r.won ? ', beaten' : '') : 'a session') + ' · ' + len;
+	return 'Flatlands · ' + (r.kind === 'hart' ? 'the Bramble Hart' + (r.won ? ', beaten' : '') : r.kind === 'blightheart' ? 'the Blight Heart' + (r.won ? ', beaten' : '') : r.kind === 'wyrm' ? 'the Ashen Wyrm' + (r.won ? ', slain' : '') : 'a session') + ' · ' + len;
 }

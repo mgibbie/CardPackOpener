@@ -91,6 +91,19 @@ const items = {
 	rod_moth: { name: 'Moonmoth rod', calls: 'moonmoth', mana: 16, max: 1 },
 	// ---- the Blight Heart leaves blightsteel; the gilded wings are made of it
 	blightsteel: { name: 'Blightsteel', max: 999 },
+	// ---- tier 4: emberite, from the Ashen Depths (a moonsilver pick mines it)
+	ember_bar: { name: 'Emberite bar', max: 999 },
+	pick_ember: { name: 'Emberite pick', tool: 'pick', power: 11, tier: 4, max: 1 },
+	sword_ember: { name: 'Emberite sword', weapon: 'blade', dmg: 28, max: 1 },
+	bow_ember: { name: 'Emberite bow', weapon: 'bow', dmg: 20, ammo: 'arrow', max: 1 },
+	arrow_ember: { name: 'Emberite arrow', ammo: 'arrow', dmg: 14, max: 999 },
+	staff_ember: { name: 'Emberite staff', weapon: 'staff', dmg: 31, mana: 9, max: 1 },
+	ember_helm: { name: 'Emberite helm', armour: 'helm', def: 5, set: 'ember', max: 1 },
+	ember_chest: { name: 'Emberite mail', armour: 'chest', def: 8, set: 'ember', max: 1 },
+	ember_legs: { name: 'Emberite greaves', armour: 'legs', def: 5, set: 'ember', max: 1 },
+	// ---- the Ashen Wyrm: what calls it, and what it leaves
+	ember_idol: { name: 'Ember idol', summon: 'wyrm', max: 20 },
+	wyrm_scale: { name: 'Wyrm scale', max: 99, later: 1 },
 	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
 };
 // a block for each tile that drops itself
@@ -102,7 +115,7 @@ export const ITEMS = Object.freeze(items);
 /** The item that puts up a wall kind (a hammer gives it back), or undefined. */
 export const WALL_ITEM = Object.freeze(Object.fromEntries(Object.values(items).filter((it) => it.wall).map((it) => [it.wall, it.key])));
 /** A set worn whole adds this much defence. */
-export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3, moon: 4 });
+export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3, moon: 4, ember: 5 });
 export const ARMOUR_SLOTS = Object.freeze(['helm', 'chest', 'legs']);
 /** Everything worn, in slot order: three pieces of armour, five accessories, one hook. */
 export const WORN_SLOTS = Object.freeze(['helm', 'chest', 'legs', 'acc', 'acc', 'acc', 'acc', 'acc', 'hook']);

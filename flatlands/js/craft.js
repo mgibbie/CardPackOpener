@@ -119,6 +119,17 @@ const list = [
 	R('rod_moth', 1, 'anvil', ['moon_bar', 6], ['wing_dust', 8], ['crystal', 2]),
 	// ---- after the Blight Heart
 	R('wings_gilded', 1, 'anvil', ['blightsteel', 8], ['feather', 10], ['moon_bar', 6]),
+	// ---- tier 4: emberite
+	R('ember_bar', 1, 'furnace', ['emberite', 4]),
+	R('pick_ember', 1, 'anvil', ['ember_bar', 12], ['wood', 4]),
+	R('sword_ember', 1, 'anvil', ['ember_bar', 8]),
+	R('bow_ember', 1, 'anvil', ['ember_bar', 7], ['vine', 2]),
+	R('arrow_ember', 10, 'anvil', ['ember_bar', 1], ['wood', 2]),
+	R('staff_ember', 1, 'anvil', ['ember_bar', 8], ['crystal', 4]),
+	R('ember_helm', 1, 'anvil', ['ember_bar', 15]),
+	R('ember_chest', 1, 'anvil', ['ember_bar', 25]),
+	R('ember_legs', 1, 'anvil', ['ember_bar', 20]),
+	R('ember_idol', 1, 'anvil', ['ember_bar', 6], ['cinder', 20], ['blightsteel', 2]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));
