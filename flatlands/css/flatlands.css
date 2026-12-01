@@ -11,6 +11,8 @@ html body.bal-page.fl-page { background: #16203a; margin: 0; overflow: hidden; h
 .fl-col { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 10px; }
 .fl-note { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; line-height: 1.25; margin: 8px 0; }
 .fl-wallet { color: #ffd86b; }
+.fl-map-panel { width: min(1300px, 100%); max-height: 100%; overflow: auto; text-align: center; }
+#fl-map-canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; background: #0b0e12; }
 .fl-panel a.bal-btn { text-decoration: none; text-align: center; }
 .fl-panel .bal-btn[hidden] { display: none; }
 /* ---- watched: a replay or a friend's world (watch.js) */

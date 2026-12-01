@@ -134,6 +134,7 @@ export function newGame(seed, opts = {}) {
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
 		...newPets(),                        // familiars out (pets.js)
+		seen: new Set(),                     // the 16-tile chunks the view has shown: the map (map.js)
 		...newFish(),                        // the line in the water, and the day the Wayfarer last had their fish (fish.js)
 		...newRaid(),                        // the Raider Warband (raid.js)
 		turned: 0, red: 0,                   // the world has turned (the Wyrm slain); tonight's moon is red (creatures.js)
@@ -369,6 +370,8 @@ export function step(s, word) {
 	if (s.beaten.hart && !s.moon) { s.moon = 1; if (s.world && s.world.surface) { layMoonsilver(s.tiles, s.world); note(s, bodyCentre(s.p).x, bodyCentre(s.p).y - 34, 'Moonsilver glints in the Underdeep.', 'good'); } }
 	if (!s.marks.ashen && s.t % 30 === 0 && s.world && s.world.surface && s.dead === 0 && layerAt(s.world, clamp(fdiv(s.p.x, TS), 0, s.w - 1), fdiv(s.p.y, TS)) === 'ashen') s.marks.ashen = s.t;
 	s.cam = camTarget(s, s.cam, 8);
+	// what the view shows is seen, for the map (looked at twice a second)
+	if (s.t % 30 === 1) { const cs = s.tiles.cs, cw = s.tiles.cw, x0 = Math.max(0, fdiv(s.cam.x, T * cs)), x1 = Math.min(cw - 1, fdiv(s.cam.x + VIEW_W - 1, T * cs)), y0 = Math.max(0, fdiv(s.cam.y, T * cs)), y1 = Math.min(s.tiles.ch - 1, fdiv(s.cam.y + VIEW_H - 1, T * cs)); for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) s.seen.add(cy * cw + cx); }
 }
 
 // ---------------------------------------------------------------- saving
@@ -385,7 +388,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => (m.trail ? { ...m, trail: m.trail.slice() } : { ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
-		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, turned: s.turned, red: s.red, raid: { ...s.raid }, fish: { ...s.fish }, questDay: s.questDay, pets: s.pets.map((q) => ({ ...q })),
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, turned: s.turned, red: s.red, raid: { ...s.raid }, fish: { ...s.fish }, questDay: s.questDay, seen: [...s.seen].sort((a, b) => a - b), pets: s.pets.map((q) => ({ ...q })),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -410,7 +413,7 @@ export function restore(j) {
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
 		// (a save from before the Hart: it has not come yet)
-		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, turned: j.turned || 0, red: j.red || 0, raid: { ...newRaid().raid, ...(j.raid || {}) }, fish: { ...newFish().fish, ...(j.fish || {}) }, questDay: j.questDay === undefined ? -1 : j.questDay, pets: (j.pets || []).map((q) => ({ ...q })),
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, turned: j.turned || 0, red: j.red || 0, raid: { ...newRaid().raid, ...(j.raid || {}) }, fish: { ...newFish().fish, ...(j.fish || {}) }, questDay: j.questDay === undefined ? -1 : j.questDay, seen: new Set(j.seen || []), pets: (j.pets || []).map((q) => ({ ...q })),
 		world: w,
 	};
 	if (s.moon && w && w.surface) layMoonsilver(s.tiles, w);   // (under the changed chunks: they hold their own)
