@@ -20,7 +20,7 @@ import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil', pot: 'a brewing pot' };
-const GREET = { trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
+const GREET = { smith: 'Arrows by the quiver, and iron by the link. Bring me moonsilver bars and your anvil will do the rest.', trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
 const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory', hook: 'Hook' };
 const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 

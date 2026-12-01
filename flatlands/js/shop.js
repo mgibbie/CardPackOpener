@@ -49,6 +49,10 @@ export const STOCK = Object.freeze([
 	{ who: 'herbalist', k: 'frostcap', price: 8 },
 	{ who: 'herbalist', k: 'mirebell', price: 8 },
 	{ who: 'herbalist', k: 'glowmoss', price: 10 },
+	{ who: 'smith', k: 'arrow_copper', price: 4 },
+	{ who: 'smith', k: 'arrow_iron', price: 8 },
+	{ who: 'smith', k: 'pebble', price: 1 },
+	{ who: 'smith', k: 'chain', price: 10 },
 ].map((q) => Object.freeze(q)));
 for (const q of STOCK) if (!ITEMS[q.k]) throw new Error('shop: no item ' + q.k);
 

@@ -10,7 +10,7 @@
 //     summon: 'hart'   used up from the hand: it calls a boss (boss.js)
 //     eat: 1     used up from the hand or by the Heal button (vitals.js)
 //     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
-// Ore tiers 1 and 2 (copperleaf, ironbark) are here; moonsilver and up come with their bosses (stage 6).
+// Ore tiers 1 to 3 (copperleaf, ironbark, moonsilver) are here; emberite and up come with their bosses (stage 6).
 import { KINDS, K, WL } from './tiles.js';
 
 const items = {
@@ -69,7 +69,18 @@ const items = {
 	iron_legs: { name: 'Ironbark greaves', armour: 'legs', def: 3, set: 'iron', max: 1 },
 	// ---- the Bramble Hart: what calls it, and what it leaves
 	antler_charm: { name: 'Antler charm', summon: 'hart', max: 20 },
-	hart_antler: { name: 'Hart antler', max: 99, later: 1 },
+	hart_antler: { name: 'Hart antler', max: 99 },
+	// ---- tier 3: moonsilver, which shows in the Underdeep once the Hart is beaten
+	moon_bar: { name: 'Moonsilver bar', max: 999 },
+	pick_moon: { name: 'Moonsilver pick', tool: 'pick', power: 9, tier: 3, max: 1 },
+	sword_moon: { name: 'Moonsilver sword', weapon: 'blade', dmg: 21, max: 1 },
+	spear_moon: { name: 'Moonsilver spear', weapon: 'blade', dmg: 19, reach: 1, max: 1 },
+	thornlash: { name: 'Thornlash', weapon: 'blade', dmg: 25, max: 1 },   // a flail of the Hart's antlers
+	bow_moon: { name: 'Moonsilver bow', weapon: 'bow', dmg: 15, ammo: 'arrow', max: 1 },
+	arrow_moon: { name: 'Moonsilver arrow', ammo: 'arrow', dmg: 11, max: 999 },
+	moon_helm: { name: 'Moonsilver helm', armour: 'helm', def: 4, set: 'moon', max: 1 },
+	moon_chest: { name: 'Moonsilver mail', armour: 'chest', def: 6, set: 'moon', max: 1 },
+	moon_legs: { name: 'Moonsilver greaves', armour: 'legs', def: 4, set: 'moon', max: 1 },
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };
@@ -80,7 +91,7 @@ export const ITEMS = Object.freeze(items);
 /** The item that puts up a wall kind (a hammer gives it back), or undefined. */
 export const WALL_ITEM = Object.freeze(Object.fromEntries(Object.values(items).filter((it) => it.wall).map((it) => [it.wall, it.key])));
 /** A set worn whole adds this much defence. */
-export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3 });
+export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3, moon: 4 });
 export const ARMOUR_SLOTS = Object.freeze(['helm', 'chest', 'legs']);
 /** Everything worn, in slot order: three pieces of armour, five accessories, one hook. */
 export const WORN_SLOTS = Object.freeze(['helm', 'chest', 'legs', 'acc', 'acc', 'acc', 'acc', 'acc', 'hook']);
