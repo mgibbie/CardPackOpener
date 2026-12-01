@@ -13,6 +13,7 @@
 //     all); ?seed= starts a new world and keeps the old save one step back
 //   - drawing is cached: a still view redraws no chunk and a mined tile only its own; a tick of the rules is cheap
 //     (a whole frame's cost depends on the machine's graphics: tools/flatlands_perf.mjs measures it)
+//   - stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/flatlands_page_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -250,6 +251,30 @@ try {
 			return { still, dug, mined: s.stats.mined - mined0, tick: ms[150], k: f.scale() };
 		});
 		A(cost.k === 3 && cost.still === 0 && cost.mined === 1 && cost.dug >= 1 && cost.dug <= 6 && cost.tick < 4, `drawing is cached: a still view redraws no chunk, a mined tile redraws ${cost.dug}; a tick of the rules takes ${cost.tick.toFixed(2)} ms`, J(cost));
+		await t.page.close();
+	}
+	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
+	{
+		const t = await open('/flatlands/?seed=7', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+		await t.settled();
+		const hurt = (n) => t.F(async (n) => { const f = window.__flatlands, s = f.state(), IT = await import('/flatlands/js/items.js'); if (!s.inv.some((x) => x && x.k === 'draught')) IT.give(s.inv, 'draught', 5); s.safe = 0; s.sick = 0; f.E.hurt(s, n, 'was tested', 0, true); f.run().keyframe(); return s.hp; }, n);
+		const bar = () => t.F(() => { const c = document.getElementById('fl-canvas'), k = window.__flatlands.scale(), d = c.getContext('2d').getImageData(8 * k, 50 * k, 110 * k, 8 * k).data; let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 120) red++; return red / (d.length / 4); });
+		await t.frames(4); const fullBar = await bar();
+		const h0 = await hurt(60); await t.frames(50); const lowBar = await bar();
+		A(h0 === 40 && fullBar > 0.9 && lowBar > 0.3 && lowBar < 0.5, 'health is drawn: a full bar, and 40 of 100 after a blow of 60', J([h0, fullBar, lowBar]));
+		await t.page.keyboard.press('KeyH'); await t.frames(4); const k1 = await t.F(() => window.__flatlands.state().hp);
+		await hurt(60); await t.pad(BTN.select, true); await t.frames(4); await t.pad(BTN.select, false); await t.frames(3); const k2 = await t.F(() => window.__flatlands.state().hp);
+		const k2before = k2 - 50; await hurt(1);
+		const [hx, hy] = await centre(t.page, '.fl-tb-heal');
+		const before3 = await t.F(() => window.__flatlands.state().hp);
+		await t.page.touchscreen.tap(hx, hy); await t.frames(5); const k3 = await t.F(() => window.__flatlands.state().hp);
+		A(k1 >= 90 && k1 <= 92 && k2before >= 28 && k2 >= 80 && k3 > before3, 'H, Select on a controller and the heart button each drink a healing draught', J([k1, k2, before3, k3]));
+		await hurt(999); await t.frames(20);
+		const dead = await t.F(() => { const f = window.__flatlands, s = f.state(), c = document.getElementById('fl-canvas'), k = f.scale(), d = c.getContext('2d').getImageData(200 * k, 160 * k, 240 * k, 30 * k).data; let lit = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] > 110 && d[i + 1] < 170) lit++; return { dead: s.dead, why: s.why, lit }; });
+		await t.shot('phone_dead');
+		await sleep(3300);
+		const woke = await t.st(), hp = await t.F(() => window.__flatlands.state().hp), home = await t.F(() => window.__flatlands.state().spawn.x);
+		A(dead.dead > 0 && dead.why === 'was tested' && dead.lit > 40 && hp === 50 && woke.feet.x === home && t.errors.length === 0, 'a death is shown in words over the view; three seconds later you wake where the world began, on half health; no errors', J([dead, hp, woke.feet, home, t.errors.slice(0, 2)]));
 		await t.page.close();
 	}
 } catch (e) {

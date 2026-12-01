@@ -6,6 +6,7 @@
 //     weapon: 'blade' | 'bow', dmg, (ammo: what a bow shoots)      ammo: 'arrow' | 'pebble', dmg
 //     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
 //                                                           do to creatures comes with creatures, stage 3)
+//     eat: 1     used up from the hand or by the Heal button (vitals.js)
 //     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
 // Ore tiers 1 and 2 (copperleaf, ironbark) are here; moonsilver and up come with their bosses (stage 6).
 import { KINDS, K, WL } from './tiles.js';
@@ -21,8 +22,9 @@ const items = {
 	copper_bar: { name: 'Copperleaf bar', max: 999 },
 	iron_bar: { name: 'Ironbark bar', max: 999 },
 	coin: { name: 'Coin', max: 9999 },
-	shard: { name: 'Life shard', max: 99, later: 1 },
-	star: { name: 'Mana star', max: 99, later: 1 },
+	shard: { name: 'Life shard', max: 99, eat: 1 },      // used from the hand: +20 to the most health you can have
+	star: { name: 'Mana star', max: 99, eat: 1 },
+	draught: { name: 'Healing draught', max: 30, eat: 1 },   // the Heal button drinks one
 	feather: { name: 'Sky feather', max: 99, later: 1 },
 	old_gear: { name: 'Old gear', max: 99, later: 1 },
 	chest: { name: 'Chest', place: K.chest, max: 99 },

@@ -114,7 +114,7 @@ const put = (s, k, tx, ty) => { pick(s, k); run(s, '', E.R.PLACE_EVERY); run(s, 
 	const s = E.newGame(4242), ch = s.world.chests.find((q) => q.table === 'cave'), cell = ch.y * s.w + ch.x;
 	const first = E.chestAt(s, cell).filter((x) => x).length;
 	s.chests[cell] = s.chests[cell].map(() => null);
-	s.p.x = ch.x * 4096 - 5000; s.p.y = (ch.y + 1) * 4096 - E.M.H; s.p.vx = 0; s.p.vy = 0;
+	s.p.x = ch.x * 4096 - 5000; s.p.y = (ch.y + 1) * 4096 - E.M.H; s.p.vx = 0; s.p.vy = 0; s.p.top = s.p.y + E.M.H;   // (set down, not dropped)
 	pick(s, 'hammer_worn'); tap(s, 'use', '', { tx: ch.x, ty: ch.y });
 	const gone = kindAt(s, ch.x, ch.y) === 'air' && s.emptied[cell] === 1;
 	put(s, 'chest', ch.x, ch.y); pick(s, 'pick_worn'); run(s, '', 2); tap(s, 'use', '', { tx: ch.x, ty: ch.y });

@@ -13,6 +13,7 @@
 //
 // Stage 1: the body (move.js), the hotbar, mining with a pick, putting blocks down, the hammer's slopes and half
 // blocks, trees that come down whole, sand that falls.
+// Stage 3: health, harm, death and the day (vitals.js).
 // Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
 // taken down; doors; furniture, which a hammer takes up in one blow.
 //   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
@@ -25,12 +26,12 @@ import { makeWorld, WORLD, layerAt } from './world.js';
 import { ITEMS, WALL_ITEM, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
 import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearStation, act, OPS, SLOT } from './pack.js';
 import { RECIPES } from './craft.js';
+import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
 export const FORMAT = 1;      // the snapshot's shape
 const TS = T * SUB;
 export const VIEW_W = 640, VIEW_H = 360;   // the camera is far out (plan section 0)
-export const DAY = 24 * 60 * 60;           // ticks in a day and a night (24 minutes)
 export const R = Object.freeze({
 	REACH: 5 * T + 8,     // px from the body's centre to the middle of a tile the hands can work on
 	PLACE_EVERY: 7,       // ticks between blocks while Use is held
@@ -91,6 +92,7 @@ export function newGame(seed, opts = {}) {
 		open: -1,                            // the cell of the chest that is open (-1: none)
 		equip: [null, null, null],           // worn: helm, chest, legs
 		used: 0,                             // this press of Use worked a chest or a door: it does nothing more until let go
+		...newVitals(),                      // health, mana, death, the bed, the night skipped (vitals.js)
 		cam: { x: 0, y: 0 },
 		world: w,                           // (the generated world's places: not saved, made again from the seed)
 	};
@@ -136,6 +138,7 @@ function swing(s, x, y) {
 function interact(s, x, y) {
 	const c = s.tiles.get(x, y);
 	if (kindOf(c) === K.chest) { if (s.open === y * s.w + x) s.open = -1; else openChest(s, x, y); return true; }
+	if (kindOf(c) === K.bed) { useBed(s, x, y); return true; }
 	if (isDoor(c)) { swing(s, x, y); return true; }
 	return false;
 }
@@ -185,7 +188,8 @@ function hands(s, held, hit) {
 	const slot = s.inv[s.sel], it = slot ? ITEMS[slot.k] : null, here = s.tiles.get(a.tx, a.ty), kind = KINDS[kindOf(here)];
 	let mining = false;
 	if (!held('use')) s.used = 0;
-	const worked = kindOf(here) === K.chest || isDoor(here);
+	const worked = kindOf(here) === K.chest || isDoor(here) || kindOf(here) === K.bed;
+	if (hit('use') && it && it.eat && slot.k !== 'draught' && consume(s, slot.k)) { take(s.inv, s.sel, 1); s.used = 1; }
 	if (a.ok && worked && (hit('alt') || (hit('use') && !(it && it.tool === 'hammer')))) { interact(s, a.tx, a.ty); s.used = 1; }
 	if (held('use') && it && a.ok && !s.used) {
 		if (it.tool === 'pick') {
@@ -250,10 +254,11 @@ export function step(s, word) {
 	if (hit('next')) s.sel = (s.sel + 1) % HOTBAR;
 	if (hit('prev')) s.sel = (s.sel + HOTBAR - 1) % HOTBAR;
 	s.aim.x = inp.ax; s.aim.y = inp.ay;
-	stepPlayer(s.p, { g: s.tiles, liquid: (x, y) => s.liquid.get(x, y) }, held, hit);
+	const wasDead = s.dead > 0;
+	if (!wasDead) stepPlayer(s.p, { g: s.tiles, liquid: (x, y) => s.liquid.get(x, y) }, held, hit);
 	// (the world's edge: bedrock all round, and no body past it)
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
-	hands(s, held, hit);
+	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
 	fall(s);
 	tendChest(s);
 	s.cam = camTarget(s, s.cam, 8);
@@ -270,6 +275,7 @@ export function snapshot(s) {
 		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
 		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
 		open: s.open, equip: slots(s.equip), used: s.used,
+		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -287,6 +293,8 @@ export function restore(j) {
 		// (a save from before stage 2 has no chests and nothing worn)
 		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
 		open: j.open === undefined ? -1 : j.open, equip: slots(j.equip || [null, null, null]), used: j.used || 0,
+		// (a save from before stage 3 wakes in full health)
+		...Object.fromEntries(Object.entries(newVitals()).map(([k, v]) => [k, j[k] === undefined ? v : Array.isArray(v) ? j[k].map((d) => ({ ...d })) : j[k]])),
 		world: w,
 	};
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
@@ -306,7 +314,6 @@ export function place(s) {
 	if (layer === 'sky') return 'The sky';
 	return tx >= wi.x0 && tx <= wi.x1 ? 'The Withering' : REGION_NAME[s.world.regionAt(tx)];
 }
-/** The hour of the day, 0 .. 23 (a new game starts at 8 in the morning). */
-export const hour = (s) => (fdiv((s.t % DAY) * 24, DAY) + 8) % 24;
 export const onGround = (s) => grounded(s.p, s.tiles);
+export { DAY, V, clock, hour, isNight, hurt };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };
