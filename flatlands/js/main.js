@@ -27,6 +27,7 @@ import { makePackUI } from './packui.js';
 import * as Stars from '/site/stars.js';
 import { makeRecorder, keepReplay, SESSION_TICKS } from './replay.js';
 import { WORLDSAVE_FORMAT, worldId, cleanWorld, onOpen } from './worldsave.js';
+import { makeMap, MAP_KEY } from './map.js';
 
 const KEY = 'magepunk_flatlands_v1', KEY_PREV = 'magepunk_flatlands_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60, KEY_EVERY = 1800;
@@ -172,6 +173,17 @@ async function payMarks() {
 		showWallet();
 	} catch (e) { /* the network: asked again at the next save */ } finally { paying = false; }
 }
+/** The map: the world as you have seen it. The game waits behind it. */
+const worldMap = makeMap($('fl-map-canvas'));
+function showMap() {
+	if (!run) return;
+	overlay.hidden = true;
+	paused = true; extra.clear(); latch.clear(); pack.close(); save();
+	const r = worldMap.draw(run.state);
+	$('fl-map-note').textContent = 'You have seen ' + Math.round(r.seen * 100 / r.of) + '% of this world. ' + MAP_KEY;
+	$('fl-map').hidden = false; $('fl-map-close').classList.add('fl-focus');
+}
+function hideMap() { if ($('fl-map').hidden) return; $('fl-map').hidden = true; paused = false; acc = 0; last = performance.now(); }
 /** The Turning's screen: the tale so far is told. The world goes on behind it. */
 function showTurn() {
 	const s = run.state, el = $('fl-turn');
@@ -254,6 +266,7 @@ const pending = [];
 const pack = makePackUI({ root: $('fl-pack'), state: () => run.state, send: (w) => pending.push(w), sfx, onClose: () => { if (run.state.open >= 0 || run.state.talk >= 0) pending.push(E.act(E.OPS.CLOSE)); extra.clear(); latch.clear(); } });
 $('fl-pack-btn').addEventListener('click', () => { sfx.play('button'); if (paused) return; if (pack.isOpen()) pack.close(); else pack.open(); });
 addEventListener('keydown', (e) => {
+	if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) { if (!$('fl-map').hidden) hideMap(); else if ((!paused || !overlay.hidden) && !pack.isOpen() && $('fl-turn').hidden) showMap(); return; }
 	if (e.repeat || paused || pack.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
 	if (e.code === 'Space') { e.preventDefault(); extra.add('key:jump'); latch.add('jump'); source = 'keys'; }
 	if (e.code === 'KeyH') { latch.add('heal'); source = 'keys'; }
@@ -351,6 +364,7 @@ function pause(note) { showWallet(); showReplayLink();
 }
 function resume() { if (!paused) return; paused = false; overlay.hidden = true; acc = 0; last = performance.now(); }
 function menuAction(action) {
+	if (!$('fl-map').hidden) { if (action === 'confirm' || action === 'cancel' || action === 'menu') { sfx.play('cancel'); hideMap(); } return true; }
 	if (!$('fl-turn').hidden) { if (action === 'confirm' || action === 'cancel' || action === 'menu') $('fl-turn-on').click(); return true; }
 	if (action === 'up' || action === 'left') { setFocus(focus - 1); sfx.play('button', 1.2, 0.5); return true; }
 	if (action === 'down' || action === 'right') { setFocus(focus + 1); sfx.play('button', 1.2, 0.5); return true; }
@@ -374,6 +388,9 @@ $('fl-keep').addEventListener('click', () => {
 	if (id) { lastReplay = id; showReplayLink(); }
 	$('fl-pause-note').textContent = id ? 'Kept: the last ' + Math.max(1, Math.round(session.tape.length / 3600)) + ' min of this session.' : 'There is nothing to keep yet, or no room on this device.';
 });
+$('fl-map-close').addEventListener('click', hideMap);
+$('fl-map-btn').addEventListener('click', showMap);
+sfx.wire($('fl-map'));
 $('fl-turn-on').addEventListener('click', () => { $('fl-turn').hidden = true; paused = false; acc = 0; last = performance.now(); });
 sfx.wire($('fl-turn'));
 sfx.wire(overlay);
@@ -453,6 +470,7 @@ window.__flatlands = {
 	draw: () => R.draw(run.state, { time: performance.now(), cursor: true }),
 	pack, pending: () => pending.length,
 	wallet: () => Stars.stars(), paidMarks, payMarks, net: () => net,
+	showMap, hideMap, mapInfo: () => worldMap.draw(run.state),
 	world: () => ({ id: thisWorld, solo, known, held: held ? held.id : '', replacing, note: accountNote, synced: worldSynced }), pushWorld, openWorld, idle: () => worldQueue,
 	lastReplay: () => lastReplay, recording: () => ({ session: session ? session.tape.length : 0, fight: fight ? fight.rec.tape.length : 0 }), bet: betReport, publisher: () => publisher, label: liveLabel,
 	/** Sends action words now (a test's clock). */
