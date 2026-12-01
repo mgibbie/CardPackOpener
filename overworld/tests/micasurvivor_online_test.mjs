@@ -393,11 +393,12 @@ try {
 		const sb = await propOn(bob, spr);
 		// the altar: bob walks onto it (the power is his)
 		await bobAt(alt.x, alt.y + 4);
-		await waitFor(async () => { const s = await propOn(bob, alt); return s && s.used; }, 6000);
+		// (40 s, not 6, here and at the chest: both go by the game's clock, like the spring. main gate 2026-12-01, the merge of #1659: the chest was still at 0 %)
+		await waitFor(async () => { const s = await propOn(bob, alt); return s && s.used; }, 40000);
 		await bobAt(alt.x + 1600, alt.y);
 		// the locked chest: bob stands by it for about a second, then walks off (it stays part-open where nobody is)
 		await bobAt(bch.x, bch.y + 20);
-		await waitFor(async () => { const s = await propOn(bob, bch); return s && s.o > 20; }, 6000);
+		await waitFor(async () => { const s = await propOn(bob, bch); return s && s.o > 20; }, 40000);
 		await bobAt(bch.x + 1600, bch.y);
 		await sleep(400);
 		const cb = await propOn(bob, bch);
