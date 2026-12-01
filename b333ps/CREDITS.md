@@ -9,3 +9,5 @@ before it was added (Plans/B333PS_SIMULATOR_PLAN.md section 7).
 | three.js r165 | `/battlecards/vendor/three.module.min.js` (the site's own copy) | https://threejs.org | MIT |
 
 Everything drawn on the test lot (the car, the lot, the cones) is made by code in `js/lot.js`.
+
+Beeps (`js/beeps.js`) is modelled by code from a photo the owner sent (2026-12-01). The photo is not in the repo.
