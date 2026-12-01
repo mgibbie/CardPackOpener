@@ -12,6 +12,8 @@
 //                          (canvas.js) and the light (light.js) redo a chunk only when its counter moved.
 //   g.snapshot()           plain JSON (run-length coded), g2 = Grid.restore(json)
 //   g.hash()               a uint32 of the whole content
+//   Grid.from(w, h, cells) a grid holding a flat array of w * h cells (a generated world)
+//   g.chunkSnap(i) / g.chunkLoad(i, rle)   one chunk as [value, count, ...]: a big world saves only the chunks that changed
 import { fdiv } from './fixed.js';
 
 export class Grid {
@@ -91,6 +93,38 @@ export class Grid {
 			g.chunks[+k] = c; g.vers[+k] = 1;
 		}
 		return g;
+	}
+	/** A grid holding a flat array of w * h cells, row by row (every chunk made at once). */
+	static from(w, h, cells, opts = {}) {
+		const g = new Grid(w, h, opts), cs = g.cs;
+		for (let cy = 0; cy < g.ch; cy++) for (let cx = 0; cx < g.cw; cx++) {
+			const c = new Uint16Array(cs * cs), rows = Math.min(cs, h - cy * cs), cols = Math.min(cs, w - cx * cs);
+			if (g.fill && (rows < cs || cols < cs)) c.fill(g.fill);
+			for (let ly = 0; ly < rows; ly++) { const from = (cy * cs + ly) * w + cx * cs; for (let lx = 0; lx < cols; lx++) c[ly * cs + lx] = cells[from + lx]; }
+			g.chunks[cy * g.cw + cx] = c; g.vers[cy * g.cw + cx] = 1;
+		}
+		return g;
+	}
+	/** One chunk's cells as [value, count, value, count, ...] (a chunk never written: all `fill`). */
+	chunkSnap(i) {
+		const c = this.chunks[i], n = this.cs * this.cs;
+		if (!c) return [this.fill, n];
+		const rle = [];
+		let v = c[0], k = 1;
+		for (let j = 1; j < n; j++) { if (c[j] === v) k++; else { rle.push(v, k); v = c[j]; k = 1; } }
+		rle.push(v, k);
+		return rle;
+	}
+	/** Puts back what chunkSnap() gave. */
+	chunkLoad(i, rle) {
+		const n = this.cs * this.cs;
+		let at = 0;
+		for (let j = 1; j < rle.length; j += 2) at += rle[j];
+		if (at !== n) throw new Error('grid: chunk ' + i + ' holds ' + at + ' cells, not ' + n);   // (checked before a cell is touched)
+		const c = this.chunks[i] || (this.chunks[i] = new Uint16Array(n));
+		at = 0;
+		for (let j = 0; j < rle.length; j += 2) { c.fill(rle[j], at, at + rle[j + 1]); at += rle[j + 1]; }
+		this.vers[i]++; this.changes++;
 	}
 	/** A uint32 of the content (the same for two grids with the same cells, however their chunks came to exist). */
 	hash() {

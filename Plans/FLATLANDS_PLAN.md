@@ -6,7 +6,9 @@ the genre** of open-world dig-and-build sandboxes. Its world, creatures, bosses,
 (section 15).
 
 Status (2026-11-30): building. Stage 1 has begun: the world generator (`flatlands/js/world.js`, `tiles.js`) and its
-200-world test are in. The controller, the engine and the page are next. Nothing is playable or listed yet.
+200-world test, the controller (`move.js`: slopes, steps, boards, ropes, water) and the engine (`engine.js`: mining,
+building, the hammer, falling sand, saves as the seed and the changed chunks) are in. The page is next. Nothing is
+playable or listed yet.
 Round 1 was the "Underroot" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from Descent**
 (`Plans/DESCENT_PLAN.md`) and **closer to the pillars of its genre**.
 
