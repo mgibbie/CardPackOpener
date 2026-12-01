@@ -15,7 +15,8 @@ and settle (liquid.js), water on magma makes glassrock, honeysap heals. **Stage 
 homes (room.js, every failing reason named) and the Wayfarer, the Trader and the Herbalist moving in (npc.js). **Part 2 is built** too:
 six herbs grow, Use on a person talks to them, the Trader and the Herbalist buy and sell (shop.js), the Wayfarer gives
 tips and says what a thing is made into, and draughts are brewed at the Herbalist's pot. Stage 5 is done for the
-first slice (the Smith and the Tinkerer come with later stages). Next: the Bramble Hart, then stage 8.
+first slice (the Smith and the Tinkerer come with later stages). **The Bramble Hart is built** (boss.js): it comes by
+night at 200 health or to an antler charm; it walks, charges, is stunned by walls, and throws thorns. Next: stage 8.
 
 Calls made while building, for the owner to overrule: heal is on Select on a controller (the d-pad is movement, so
 the table in section 8 could not hold); the map (M / d-pad up) is not built yet; a healing draught is found in

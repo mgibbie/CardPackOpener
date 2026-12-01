@@ -97,6 +97,8 @@ const list = [
 	R('draught', 1, 'pot', ['sunpetal', 2], ['glowmoss', 1]),
 	R('draught', 1, 'pot', ['mirebell', 1], ['frostcap', 1]),
 	R('draught', 2, 'pot', ['dunebloom', 2], ['emberroot', 1]),
+	// ---- the charm that calls the Bramble Hart
+	R('antler_charm', 1, 'workbench', ['wood', 10], ['vine', 6], ['hide', 4]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

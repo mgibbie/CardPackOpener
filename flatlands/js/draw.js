@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -302,8 +302,26 @@ export function makeRenderer(canvas) {
 			if (Math.abs(dx) < 90 * 256 && Math.abs(dy) < 60 * 256) { ctx.font = font(9); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(FOLK[f.k].name, x + w / 2 + 1, y - 5); ctx.fillStyle = '#fff3c4'; ctx.fillText(FOLK[f.k].name, x + w / 2, y - 6); ctx.textAlign = 'left'; }
 		}
 	}
+	// the Bramble Hart: a great stag, moss and thorn, its antlers a thicket
+	function hart(m, camX, camY, time) {
+		const x = m.x / 256 - camX, y = m.y / 256 - camY, w = HART.W, hgt = HART.H, f = m.face || 1, low = m.st === 'wind' || m.st === 'charge' ? 6 : m.st === 'volley' ? -5 : 0, stun = m.st === 'stun';
+		if (x < -80 || x > VIEW_W + 80 || y < -80 || y > VIEW_H + 80) return;
+		if (m.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.6;
+		const step = m.vx ? Math.sin(time * (m.st === 'charge' ? 0.04 : 0.016)) * 3 : 0, hx = x + w / 2 + f * (w / 2 - 4), hy = y + 9 + low;
+		ctx.fillStyle = '#3d5a34'; for (const [lx, ph] of [[6, 1], [14, -1], [w - 18, -1], [w - 10, 1]]) blob(ctx, x + lx + step * ph, y + hgt - 16, 5, 16, 2, 2, 1, 1);   // legs
+		ctx.fillStyle = '#4f7a3f'; blob(ctx, x + 2, y + 10, w - 4, 18, 9, 9, 7, 7);                                    // body
+		ctx.fillStyle = '#6a9a4f'; blob(ctx, x + 6, y + 10, w - 12, 7, 6, 6, 3, 3);
+		ctx.strokeStyle = '#2f4427'; ctx.lineWidth = 1.6; for (let i = 0; i < 6; i++) { const bx = x + 7 + i * (w - 14) / 5; ctx.beginPath(); ctx.moveTo(bx, y + 11); ctx.lineTo(bx - f * 2, y + 5 - (i % 2) * 2); ctx.stroke(); }   // thorns along its back
+		ctx.fillStyle = '#4f7a3f'; blob(ctx, hx - 7 - (f < 0 ? 4 : 0), hy - 4, 18, 13, 6, 6, 5, 5);                     // head
+		ctx.fillStyle = stun ? '#ffffff' : m.st === 'wind' || m.st === 'charge' ? '#ff6a4a' : '#ffe9a0'; disc(ctx, hx + f * 4, hy, 1.8);
+		ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 2;   // antlers
+		for (const side of [-1, 1]) { const ax = hx + side * 3, ay = hy - 4; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + side * 5 - f * 2, ay - 9); ctx.lineTo(ax + side * 11 - f * 3, ay - 15); ctx.moveTo(ax + side * 5 - f * 2, ay - 9); ctx.lineTo(ax + side * 2 - f * 4, ay - 16); ctx.moveTo(ax + side * 8 - f * 2.5, ay - 12); ctx.lineTo(ax + side * 13, ay - 10); ctx.stroke(); }
+		if (stun) { ctx.fillStyle = '#fff3a0'; for (let i = 0; i < 3; i++) disc(ctx, hx + Math.cos(time * 0.01 + i * 2.1) * 9, hy - 14 + Math.sin(time * 0.01 + i * 2.1) * 3, 1.5); }
+		ctx.globalAlpha = 1;
+	}
 	function creatures(s, camX, camY, time) {
 		for (const m of s.mobs) {
+			if (MOBS[m.k].boss) { hart(m, camX, camY, time); continue; }
 			const d = MOBS[m.k], x = m.x / 256 - camX, y = m.y / 256 - camY, col = MOB_COL[m.k] || MOB_COL.mossback, f = m.face;
 			if (x < -30 || x > VIEW_W + 30 || y < -30 || y > VIEW_H + 30) continue;
 			if (m.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.55;
@@ -325,6 +343,8 @@ export function makeRenderer(canvas) {
 			ctx.globalAlpha = 1;
 			if (m.hp < d.hp) { ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(x - 1, y - 6, d.w + 2, 3); ctx.fillStyle = '#e8504a'; ctx.fillRect(x, y - 5, d.w * m.hp / d.hp, 1.5); }
 		}
+		ctx.strokeStyle = '#5a7a3a'; ctx.lineWidth = 1.8;
+		for (const a of s.thorns) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
 		ctx.strokeStyle = '#f2ead8'; ctx.lineWidth = 1.2;
 		for (const a of s.shots) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }
 		if (s.swing > 0 && s.dead === 0) {
@@ -345,6 +365,8 @@ export function makeRenderer(canvas) {
 		const slot = s.inv[s.sel];
 		ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? ITEMS[slot.k].name : '';
 		if (name) { ctx.fillText(name, HB.x + 2, HB.y + HB.size + 5); ctx.fillStyle = '#ffffff'; ctx.fillText(name, HB.x + 1, HB.y + HB.size + 4); }
+		// a boss's health, along the bottom
+		{ const b = s.mobs.find((m) => MOBS[m.k].boss && m.hp > 0); if (b) { const bw = 240, x = (VIEW_W - bw) / 2, y = VIEW_H - 20; ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(x - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#3a1f24'; ctx.fillRect(x, y, bw, 6); ctx.fillStyle = '#7fc45a'; ctx.fillRect(x, y, Math.round(bw * b.hp / MOBS[b.k].hp), 6); ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2 + 1, y - 4); ctx.fillStyle = '#fff3c4'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2, y - 5); } }
 		// health and mana, under the hotbar
 		{
 			const bw = 110, x = HB.x + 2, y = HB.y + HB.size + 20;
