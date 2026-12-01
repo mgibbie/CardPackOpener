@@ -116,7 +116,7 @@ export function makeCar(R, world, at = {}, tuneIn = TUNE) {
 			return out;
 		},
 		/** Puts it down somewhere, still. */
-		place(x, y, z, yaw = 0) { body.setTranslation({ x, y, z }, true); body.setRotation(yawQuat(yaw), true); body.setLinvel({ x: 0, y: 0, z: 0 }, true); body.setAngvel({ x: 0, y: 0, z: 0 }, true); Object.assign(st, { steer: 0, drift: false, charge: 0, boost: 0, rev: 0, over: 0, driftFor: 0 }); },
+		place(x, y, z, yaw = 0) { body.setTranslation({ x, y, z }, true); body.setRotation(yawQuat(yaw), true); body.setLinvel({ x: 0, y: 0, z: 0 }, true); body.setAngvel({ x: 0, y: 0, z: 0 }, true); Object.assign(st, { steer: 0, drift: false, charge: 0, boost: 0, rev: 0, over: 0, driftFor: 0 }); car.speed = 0; },
 		/** One tick. Call world.step() after it. */
 		step(input = {}) {
 			const steerIn = clamp(+input.steer || 0, -1, 1), gas = clamp(+input.gas || 0, 0, 1), brake = clamp(+input.brake || 0, 0, 1), wantDrift = !!input.drift;

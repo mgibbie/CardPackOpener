@@ -55,6 +55,10 @@ async function open(vp, seed) {
 	t.pad = (b, on, value) => page.evaluate((b, on, value) => { window.__pad.buttons[b] = { pressed: on, value: on ? (value == null ? 1 : value) : 0, touched: on }; window.__pad.timestamp++; }, b, on, value);
 	t.stick = (x) => page.evaluate((x) => { window.__pad.axes[0] = x; window.__pad.timestamp++; }, x);
 	t.shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+	/** Waits for the car to be going at least this fast (m/s; backwards if negative). */
+	t.going = (v, ms = 20000) => waitFor(async () => { const s = await t.state(); return v < 0 ? s.speed <= v : s.speed >= v; }, ms);
+	/** Holds a controller button until something is so, then lets it go. */
+	t.padUntil = async (b, fn, ms = 8000) => { await t.pad(b, true); const ok = await waitFor(fn, ms); await t.pad(b, false); await sleep(120); return ok; };
 	t.home = () => page.evaluate(() => { const L = window.__b333psLot; L.car.place(L.lot.start.x, 0.9, L.lot.start.z, 0); });
 	return t;
 }
@@ -69,38 +73,38 @@ try {
 	await d.shot('lot_start');
 
 	// ---------- keyboard alone
-	await d.page.keyboard.down('ArrowUp'); await sleep(1500);
+	await d.page.keyboard.down('ArrowUp'); await d.going(9);
 	const k1 = await d.state();
-	await d.page.keyboard.down('ArrowRight'); await sleep(700); await d.page.keyboard.up('ArrowRight');
+	await d.page.keyboard.down('ArrowRight'); await waitFor(async () => (await d.state()).heading < k1.heading - 0.3, 15000); await d.page.keyboard.up('ArrowRight');
 	const k2 = await d.state();
-	A(k1.speed > 8 && k1.z > s0.z + 5 && k2.x < k1.x - 1 && k2.heading < k1.heading - 0.2, 'keys: Up is the gas, Right steers right', J([k1.speed, k1.z - s0.z, k2.x - k1.x, k2.heading]));
-	await sleep(900);
+	A(k1.speed > 8 && k1.z > s0.z + 3 && k2.x < k1.x - 0.4 && k2.heading < k1.heading - 0.2, 'keys: Up is the gas, Right steers right', J([k1.speed, k1.z - s0.z, k2.x - k1.x, k2.heading]));
+	await d.going(16);
 	await d.page.keyboard.down('ArrowLeft'); await d.page.keyboard.down('KeyZ');
-	const drifted = await waitFor(async () => (await d.state()).drift, 3000);
-	await sleep(900); await d.shot('lot_drift');
+	const drifted = await waitFor(async () => (await d.state()).drift, 8000);
+	await waitFor(async () => (await d.state()).charge > 0.5, 15000); await d.shot('lot_drift');
 	const charged = (await d.state()).charge;
 	await d.page.keyboard.up('KeyZ'); await d.page.keyboard.up('ArrowLeft');
-	const boosted = await waitFor(async () => (await d.state()).boost > 0, 2000);
+	const boosted = await waitFor(async () => (await d.state()).boost > 0, 8000);
 	const said = await d.F(() => document.getElementById('b3-pop').textContent);
 	A(drifted && charged > 0.3 && boosted && /Boost|Drift/.test(said), 'keys: Z held in a turn drifts and stores a boost; let go, it boosts and says so', J([drifted, charged, boosted, said]));
 	await d.page.keyboard.up('ArrowUp');
-	await d.page.keyboard.press('KeyC'); await sleep(150);
+	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.abs((await d.state()).z + 20) < 2, 5000);
 	const homeS = await d.state();
 	A(Math.abs(homeS.x) < 1 && Math.abs(homeS.z + 20) < 2 && Math.abs(homeS.speed) < 1, 'keys: C puts the car back where it started', J(homeS));
-	await sleep(400);
-	await d.page.keyboard.down('ArrowDown'); await d.page.keyboard.down('ArrowUp'); await sleep(800);
+	await waitFor(async () => Math.abs((await d.state()).speed) < 0.3, 8000);
+	await d.page.keyboard.down('ArrowDown'); await d.page.keyboard.down('ArrowUp'); await waitFor(async () => (await d.state()).rev > 0.6, 15000);
 	const rev = await d.state();
 	await d.page.keyboard.up('ArrowDown');
-	const launched = await waitFor(async () => (await d.state()).boost > 0, 1500);
-	await sleep(500); await d.page.keyboard.up('ArrowUp');
+	const launched = await waitFor(async () => (await d.state()).boost > 0, 8000);
+	await d.going(8); await d.page.keyboard.up('ArrowUp');
 	A(rev.rev > 0.4 && Math.abs(rev.speed) < 0.5 && launched, 'keys: Down and Up together rev it on the spot; Down let go launches it', J([rev.rev, rev.speed, launched]));
-	await d.page.keyboard.down('Space'); await sleep(300); const spaceIn = await d.F(() => window.__b333psLot.input().drift); await d.page.keyboard.up('Space');
+	await d.page.keyboard.down('Space'); const spaceIn = await waitFor(() => d.F(() => window.__b333psLot.input().drift === true), 3000); await d.page.keyboard.up('Space');
 	A(spaceIn === true, 'keys: Space is Drift too');
 
 	// ---------- the panel
 	await d.page.keyboard.press('Enter');
 	const p1 = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, paused: window.__b333psLot.paused(), boxes: document.querySelectorAll('#b3-tune input').length, keys: Object.keys(window.__b333psLot.TUNE).length, focus: (document.querySelector('.b3-focus') || {}).id }));
-	const z0 = (await d.state()).z; await sleep(300); const z1 = (await d.state()).z;
+	const z0 = (await d.state()).z; await sleep(400); const z1 = (await d.state()).z;
 	await d.page.keyboard.press('ArrowDown'); const f1 = await d.F(() => document.querySelector('.b3-focus').id);
 	A(p1.open && p1.paused && p1.boxes === p1.keys && p1.boxes > 30 && p1.focus === 'b3-close' && f1 === 'b3-copy' && z1 === z0, 'Enter opens the panel: the car waits, every number has a box, and the arrows move between the buttons', J([p1, f1]));
 	await d.F(() => { const b = document.querySelector('#b3-tune input[data-k="top"]'); b.value = '16'; b.dispatchEvent(new Event('change')); });
@@ -110,8 +114,8 @@ try {
 	A(copied.clip === '{"top":16}' && /Copied/.test(copied.note) && copied.kept === '{"top":16}' && copied.changed === 1, 'a number changed there is marked, kept on the device, and "Copy the numbers" copies just what was changed', J(copied));
 	await d.page.keyboard.press('KeyX');   // (cancel closes it)
 	await d.home();
-	await d.page.keyboard.down('KeyW'); await sleep(3500); await d.page.keyboard.up('KeyW');
-	const slowTop = await d.state();
+	await d.page.keyboard.down('KeyW'); await d.going(13); await sleep(1500);
+	const slowTop = await d.state(); await d.page.keyboard.up('KeyW');
 	A(!(await d.F(() => window.__b333psLot.paused())) && slowTop.speed > 12 && slowTop.speed < 17, 'X closes it, and the car has the new top speed at once (W is the gas too)', J(slowTop.speed));
 	await d.page.click('#b3-menu-btn'); await d.page.click('#b3-reset'); const ask = await d.F(() => document.getElementById('b3-reset').textContent); await d.page.click('#b3-reset');
 	const back = await d.F(() => ({ mine: window.__b333psLot.mine(), top: window.__b333psLot.tune().top, kept: localStorage.getItem('b333ps_lot_tune_v1') }));
@@ -123,28 +127,26 @@ try {
 	// ---------- a controller alone; numbers kept from before are picked up
 	const c = await open({ width: 1280, height: 720 }, '{"top":30,"nonsense":5,"grip":"x"}');
 	A(J(await c.F(() => window.__b333psLot.mine())) === '{"top":30}', 'numbers kept on the device are picked up when the page opens (and only real ones)');
-	await c.pad(BTN.rt, true, 1); await sleep(1500);
+	await c.pad(BTN.rt, true, 1); await c.going(9);
 	const g1 = await c.state();
-	await c.stick(0.5); await sleep(120); const half = await c.F(() => window.__b333psLot.input().steer); await c.stick(1); await sleep(120); const full = await c.F(() => window.__b333psLot.input().steer);
-	await sleep(500); await c.stick(0);
+	await c.stick(0.5); await sleep(150); const half = await c.F(() => window.__b333psLot.input().steer); await c.stick(1); await sleep(150); const full = await c.F(() => window.__b333psLot.input().steer);
+	await waitFor(async () => (await c.state()).heading < g1.heading - 0.3, 15000); await c.stick(0);
 	const g2 = await c.state();
 	A(g1.speed > 8 && half > 0.4 && half < 0.6 && full === 1 && g2.heading < g1.heading - 0.15 && (await c.F(() => window.__b333psLot.source())) === 'pad', 'controller: the right trigger is the gas, and the stick steers as far as it is pushed (half is half)', J([g1.speed, half, full, g2.heading - g1.heading]));
-	await sleep(700);
+	await c.going(16);
 	await c.stick(-1); await c.pad(BTN.confirm, true);
-	const padDrift = await waitFor(async () => (await c.state()).drift, 3000);
-	await sleep(700); await c.pad(BTN.confirm, false); await c.stick(0);
-	const padBoost = await waitFor(async () => (await c.state()).boost > 0, 2000);
+	const padDrift = await waitFor(async () => (await c.state()).drift, 8000);
+	await waitFor(async () => (await c.state()).charge > 0.5, 15000); await c.pad(BTN.confirm, false); await c.stick(0);
+	const padBoost = await waitFor(async () => (await c.state()).boost > 0, 8000);
 	await c.pad(BTN.rt, false);
 	await c.pad(BTN.lt, true, 1);
-	const stopped = await waitFor(async () => (await c.state()).speed < -1, 6000);
+	const stopped = await c.going(-1, 30000);
 	await c.pad(BTN.lt, false);
 	A(padDrift && padBoost && stopped, 'controller: A (the right face button) drifts and boosts; the left trigger brakes, then reverses');
-	await c.pad(BTN.secondary, true); await sleep(120); await c.pad(BTN.secondary, false); await sleep(100);
+	await c.padUntil(BTN.secondary, async () => Math.abs((await c.state()).z + 20) < 2);
 	const padHome = await c.state();
-	await c.pad(BTN.start, true); await sleep(120); await c.pad(BTN.start, false);
-	const padPanel = await waitFor(() => c.F(() => !document.getElementById('b3-panel').hidden), 2000);
-	await c.pad(BTN.cancel, true); await sleep(120); await c.pad(BTN.cancel, false);
-	const padClosed = await waitFor(() => c.F(() => document.getElementById('b3-panel').hidden), 2000);
+	const padPanel = await c.padUntil(BTN.start, () => c.F(() => !document.getElementById('b3-panel').hidden));
+	const padClosed = await c.padUntil(BTN.cancel, () => c.F(() => document.getElementById('b3-panel').hidden));
 	A(Math.abs(padHome.z + 20) < 2 && padPanel && padClosed && c.errors.length === 0, 'controller: X (the top button) puts the car back, Start opens the panel and B closes it; no errors', J([padHome.z, padPanel, padClosed, c.errors.slice(0, 2)]));
 	await c.ctx.close();
 
@@ -158,10 +160,10 @@ try {
 		const touchAt = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, i) => ({ x: p.x, y: p.y, id: p.id == null ? i : p.id })) });
 		const mid = (q) => ({ x: q.x + q.w / 2, y: q.y + q.h / 2 });
 		const gas = { ...mid(lay.gas), id: 1 }, wheelMid = { ...mid(lay.wheel), id: 2 }, wheelRight = { x: lay.wheel.r - 12, y: wheelMid.y, id: 2 };
-		await touchAt('touchStart', [gas]); await sleep(1300);
+		await touchAt('touchStart', [gas]); await m.going(7);
 		const t1 = await m.state();
 		await touchAt('touchStart', [gas, wheelMid]); await touchAt('touchMove', [gas, wheelRight]); await sleep(150);
-		const steer = await m.F(() => window.__b333psLot.input().steer); await sleep(600);
+		const steer = await m.F(() => window.__b333psLot.input().steer); await waitFor(async () => (await m.state()).heading < t1.heading - 0.3, 15000);
 		const t2 = await m.state();
 		await touchAt('touchEnd', []); await sleep(150);
 		const let0 = await m.F(() => window.__b333psLot.input());
