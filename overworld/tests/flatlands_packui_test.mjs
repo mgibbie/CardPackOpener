@@ -228,7 +228,7 @@ try {
 		await t.F(() => { const f = window.__flatlands, s = f.state(), on = { tx: Math.floor(((s.folk[1].x >> 8) + 6) / 16), ty: Math.floor(((s.folk[1].y >> 8) + 13) / 16) }; f.tick(1, '', on); f.tick(1, 'use', on); f.tick(1, '', on); });
 		await t.frames(4);
 		const shop = await t.F(() => ({ title: document.querySelector('#fl-pack .fl-pack-side .fl-pack-title').textContent, coins: document.querySelector('#fl-pack .fl-coins').textContent, lines: [...document.querySelectorAll('#fl-pack .fl-rec[data-b] .fl-rec-name')].map((e) => e.textContent), torch: [...document.querySelectorAll('#fl-pack .fl-rec[data-b]')].findIndex((e) => e.querySelector('.fl-rec-name').textContent === 'Torch') }));
-		A(shop.title === 'The Trader' && shop.coins === 'You have 30 coins.' && shop.lines.length === 7 && shop.torch === 0, 'Use on the Trader: their goods, each with its price, and your coins', J(shop));
+		A(shop.title === 'The Trader' && shop.coins === 'You have 30 coins.' && shop.lines.length === 9 && shop.torch === 0, 'Use on the Trader: their goods, each with its price, and your coins', J(shop));
 		const b0 = await t.st(), coins0 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0));
 		await t.page.mouse.click(...await t.at('#fl-pack .fl-rec[data-b="0"]')); await t.frames(5);
 		const b1 = await t.st(), coins1 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0));
