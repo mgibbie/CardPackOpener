@@ -12,7 +12,7 @@ html body.bal-page.fl-page { background: #16203a; margin: 0; overflow: hidden; h
 .fl-note { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; line-height: 1.25; margin: 8px 0; }
 .fl-wallet { color: #ffd86b; }
 .fl-panel a.bal-btn { text-decoration: none; text-align: center; }
-.fl-panel a.bal-btn[hidden] { display: none; }
+.fl-panel .bal-btn[hidden] { display: none; }
 /* ---- watched: a replay or a friend's world (watch.js) */
 #fl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px max(10px, env(safe-area-inset-left)); background: #0b0e12; border-top: 2px solid #1f2a2c; min-height: 40px; }
 #fl-bar[hidden] { display: none; }

@@ -34,7 +34,8 @@ import { handlePtmap } from './ptmap.mjs'; // Poketactica's map maker: share a m
 import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
 import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js';
-import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
+import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js';
+import { cleanWorld as flatlandsCleanWorld, decide as flatlandsDecideWorld } from '../flatlands/js/worldsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
 import { makeRank } from './pocket_rank.mjs';   // Pocket Enhanced: the ranked ladder (a rating, a monthly season, its stars) // Pocket Enhanced online: the lobby + the match referee (the server plays the match)
 
@@ -946,6 +947,7 @@ const RATE_LIMITS = {
 	'descent-coop-create': [10, 60_000], 'descent-coop-join': [30, 60_000],
 	// Flatlands (/flatlands/): the milestones an account has been paid stars for
 	'flatlands-marks': [30, 60_000], 'publish-flatlands': [120, 10_000], 'flatlands-state': [40, 10_000],
+	'flatlands-world-put': [30, 60_000], 'flatlands-world-get': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -4015,6 +4017,31 @@ export default async function handler(req, env) {
 			const row = await store.get(key), rev = (row && row.rev) || 0, r = flatlandsAddMarks(row && row.marks, body.marks);
 			if (!r.added.length) return json({ ok: true, marks: r.marks, added: [] });   // nothing new: no write
 			if (await store.setIfRev(key, { rev: rev + 1, marks: r.marks, updated_at: Date.now() }, rev)) return json({ ok: true, marks: r.marks, added: r.added });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
+	// FLATLANDS' world (flatlands/js/worldsave.js). Exact key `fl:<username>:world` only: {rev, world, prev}.
+	// get -> {rev, world|null}. put {world, over?}: the world is checked field by field (cleanWorld: size, format), then kept
+	// iff nothing is stored, or it is the SAME world further on, or it names the stored world as the one it replaces
+	// (`over`); a replaced world stays one step back in `prev`. Otherwise nothing is written and the stored one is sent
+	// back ({ok: false, kept: 'older' | 'other', world}). Every write is a compare-and-set on `rev` (one retry). A stored
+	// world of a newer format is never written over. There is no clear: a world is never deleted, only replaced.
+	if (action === 'flatlands-world-get') {
+		const row = await store.get('fl:' + username + ':world');
+		return json({ rev: (row && row.rev) || 0, world: (row && flatlandsCleanWorld(row.world)) || null });
+	}
+	if (action === 'flatlands-world-put') {
+		const mine = flatlandsCleanWorld(body.world);
+		if (!mine) return json({ error: 'not a world this server reads' }, 400);
+		const key = 'fl:' + username + ':world';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, theirs = row && flatlandsCleanWorld(row.world);
+			if (row && row.world && !theirs) return json({ error: 'the stored world is of a newer format' }, 409);   // (never written over)
+			const what = flatlandsDecideWorld(theirs || null, mine, typeof body.over === 'string' ? body.over : '');
+			if (what !== 'write') return json({ ok: what === 'same', kept: what, rev, world: what === 'same' ? null : theirs });
+			const prev = theirs && theirs.id !== mine.id ? theirs : (row && row.prev) || null;
+			if (await store.setIfRev(key, { rev: rev + 1, world: mine, prev, updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1 });
 		}
 		return json({ error: 'busy' }, 409);
 	}

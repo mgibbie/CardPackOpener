@@ -2,5 +2,5 @@
 // world watched live (?spectate=<user>). Only that one is loaded.
 const params = new URLSearchParams(location.search);
 const mode = params.get('replay') ? 'replay' : params.get('spectate') ? 'spectate' : 'play';
-if (mode === 'play') import('./main.js?v=8');
+if (mode === 'play') import('./main.js?v=9');
 else import('./watch.js?v=1').then((W) => W.start(mode, params));
