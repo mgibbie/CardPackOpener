@@ -1,30 +1,75 @@
 // flatlands/js/items.js — what can be carried. (Plans/FLATLANDS_PLAN.md sections 3 and 4)
-// Stage 1 holds what digging and building need: the starting tools, and a block for every tile that can be put back.
-// (Stage 2 adds the rest: ore bars, better tools, armour, chests' loot and the recipes.)
 //
-//   ITEMS[key] = { key, name, max: how many stack, and one of:
-//                  tool: 'pick', power: work a tick, tier: the hardest rock it breaks
-//                  tool: 'hammer'
-//                  place: the tile kind it puts down }
-import { KINDS, K } from './tiles.js';
+//   ITEMS[key] = { key, name, max: how many stack, and what it is:
+//     tool: 'pick', power: work a tick, tier: the hardest rock it breaks        tool: 'hammer'
+//     place: the tile kind it puts down          wall: the background wall it puts up
+//     weapon: 'blade' | 'bow', dmg, (ammo: what a bow shoots)      ammo: 'arrow' | 'pebble', dmg
+//     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
+//                                                           do to creatures comes with creatures, stage 3)
+//     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
+// Ore tiers 1 and 2 (copperleaf, ironbark) are here; moonsilver and up come with their bosses (stage 6).
+import { KINDS, K, WL } from './tiles.js';
 
 const items = {
+	// ---- tools
 	pick_worn: { name: 'Worn pick', tool: 'pick', power: 3, tier: 0, max: 1 },
+	pick_copper: { name: 'Copperleaf pick', tool: 'pick', power: 5, tier: 1, max: 1 },
+	pick_iron: { name: 'Ironbark pick', tool: 'pick', power: 7, tier: 2, max: 1 },
 	hammer_worn: { name: 'Worn hammer', tool: 'hammer', max: 1 },
+	// ---- materials
 	wood: { name: 'Wood', place: K.plank, max: 999 },
-	shard: { name: 'Life shard', max: 99 },
-	star: { name: 'Mana star', max: 99 },
+	copper_bar: { name: 'Copperleaf bar', max: 999 },
+	iron_bar: { name: 'Ironbark bar', max: 999 },
+	coin: { name: 'Coin', max: 9999 },
+	shard: { name: 'Life shard', max: 99, later: 1 },
+	star: { name: 'Mana star', max: 99, later: 1 },
+	feather: { name: 'Sky feather', max: 99, later: 1 },
+	old_gear: { name: 'Old gear', max: 99, later: 1 },
+	chest: { name: 'Chest', place: K.chest, max: 99 },
+	// ---- blade
+	sword_wood: { name: 'Wooden sword', weapon: 'blade', dmg: 7, max: 1 },
+	sword_copper: { name: 'Copperleaf sword', weapon: 'blade', dmg: 11, max: 1 },
+	sword_iron: { name: 'Ironbark sword', weapon: 'blade', dmg: 15, max: 1 },
+	spear_copper: { name: 'Copperleaf spear', weapon: 'blade', dmg: 10, reach: 1, max: 1 },
+	spear_iron: { name: 'Ironbark spear', weapon: 'blade', dmg: 14, reach: 1, max: 1 },
+	flail_iron: { name: 'Ironbark flail', weapon: 'blade', dmg: 18, max: 1 },
+	// ---- bow
+	sling: { name: 'Sling', weapon: 'bow', dmg: 4, ammo: 'pebble', max: 1 },
+	bow_wood: { name: 'Wooden bow', weapon: 'bow', dmg: 5, ammo: 'arrow', max: 1 },
+	bow_copper: { name: 'Copperleaf bow', weapon: 'bow', dmg: 8, ammo: 'arrow', max: 1 },
+	bow_iron: { name: 'Ironbark bow', weapon: 'bow', dmg: 11, ammo: 'arrow', max: 1 },
+	pebble: { name: 'Pebble', ammo: 'pebble', dmg: 2, max: 999 },
+	arrow: { name: 'Arrow', ammo: 'arrow', dmg: 4, max: 999 },
+	arrow_copper: { name: 'Copperleaf arrow', ammo: 'arrow', dmg: 6, max: 999 },
+	arrow_iron: { name: 'Ironbark arrow', ammo: 'arrow', dmg: 8, max: 999 },
+	// ---- armour
+	wood_helm: { name: 'Wooden helm', armour: 'helm', def: 1, set: 'wood', max: 1 },
+	wood_chest: { name: 'Wooden breastplate', armour: 'chest', def: 1, set: 'wood', max: 1 },
+	wood_legs: { name: 'Wooden greaves', armour: 'legs', def: 1, set: 'wood', max: 1 },
+	copper_helm: { name: 'Copperleaf helm', armour: 'helm', def: 2, set: 'copper', max: 1 },
+	copper_chest: { name: 'Copperleaf mail', armour: 'chest', def: 3, set: 'copper', max: 1 },
+	copper_legs: { name: 'Copperleaf greaves', armour: 'legs', def: 2, set: 'copper', max: 1 },
+	iron_helm: { name: 'Ironbark helm', armour: 'helm', def: 3, set: 'iron', max: 1 },
+	iron_chest: { name: 'Ironbark mail', armour: 'chest', def: 4, set: 'iron', max: 1 },
+	iron_legs: { name: 'Ironbark greaves', armour: 'legs', def: 3, set: 'iron', max: 1 },
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };
+// a wall to put up behind
+for (const [key, name] of [['dirt', 'Dirt wall'], ['stone', 'Stone wall'], ['sandstone', 'Sandstone wall'], ['ice', 'Ice wall'], ['mud', 'Mud wall'], ['plank', 'Wooden wall'], ['stonebrick', 'Stone brick wall'], ['glass', 'Glass wall'], ['sandbrick', 'Sandstone brick wall']]) items['wall_' + key] = { name, wall: WL[key], max: 999 };
 for (const key of Object.keys(items)) items[key].key = key;
 export const ITEMS = Object.freeze(items);
+/** The item that puts up a wall kind (a hammer gives it back), or undefined. */
+export const WALL_ITEM = Object.freeze(Object.fromEntries(Object.values(items).filter((it) => it.wall).map((it) => [it.wall, it.key])));
+/** A set worn whole adds this much defence. */
+export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3 });
+export const ARMOUR_SLOTS = Object.freeze(['helm', 'chest', 'legs']);
 
 /** What a new character carries. */
 export const START_KIT = Object.freeze([['pick_worn', 1], ['hammer_worn', 1], ['torch', 10], ['platform', 20], ['rope', 10]]);
-export const SLOTS = 60, HOTBAR = 10;   // the hotbar is slots 0 .. 9
+export const SLOTS = 60, HOTBAR = 10, CHEST_SLOTS = 40;   // the hotbar is slots 0 .. 9
 
-/** Adds n of an item to an inventory (an array of SLOTS slots: null | { k, n }). -> how many did not fit */
+/** Adds n of an item to slots (an array of null | { k, n }). -> how many did not fit */
 export function give(inv, key, n = 1) {
 	const it = ITEMS[key];
 	if (!it || n <= 0) return n;
@@ -32,11 +77,24 @@ export function give(inv, key, n = 1) {
 	for (let i = 0; i < inv.length && n > 0; i++) if (!inv[i]) { const add = Math.min(n, it.max); inv[i] = { k: key, n: add }; n -= add; }
 	return n;
 }
+/** Would n of an item fit? */
+export function fits(inv, key, n = 1) {
+	const it = ITEMS[key]; if (!it) return false;
+	let room = 0;
+	for (const s of inv) room += !s ? it.max : s.k === key ? it.max - s.n : 0;
+	return room >= n;
+}
 /** Takes n of the item in a slot. -> true if it was there */
 export function take(inv, slot, n = 1) {
 	const s = inv[slot];
 	if (!s || s.n < n) return false;
 	s.n -= n; if (!s.n) inv[slot] = null;
+	return true;
+}
+/** Takes n of an item from wherever it lies in the slots. -> true if there was enough (else nothing is taken) */
+export function spend(inv, key, n) {
+	if (count(inv, key) < n) return false;
+	for (let i = inv.length - 1; i >= 0 && n > 0; i--) { const s = inv[i]; if (s && s.k === key) { const d = Math.min(n, s.n); s.n -= d; n -= d; if (!s.n) inv[i] = null; } }
 	return true;
 }
 export const count = (inv, key) => inv.reduce((n, s) => n + (s && s.k === key ? s.n : 0), 0);

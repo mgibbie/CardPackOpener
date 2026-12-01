@@ -21,6 +21,7 @@ export const cell = (kind, shape = FULL) => kind | (shape << 8);
 // hard    work to mine it (a pick does its power in work every tick)
 // light   what it gives off (0 .. 255)        falls  it drops when nothing holds it up (sand)
 // slip    ice: feet barely grip        soil   grass, snow and the like: soft ground a hill is shaped from
+// furn    made and set down (a hammer takes it up in one blow)        station   what can be crafted beside it
 const DEF = [
 	// key, name, { ... }
 	['air', 'Air', {}],
@@ -51,7 +52,7 @@ const DEF = [
 	['log', 'Tree trunk', { hard: 60, plant: 1, drop: 'wood' }],
 	['leaves', 'Leaves', { hard: 6, plant: 1, drop: '' }],
 	['cactus', 'Cactus', { hard: 30, plant: 1 }],
-	['vine', 'Vine', { hard: 6, climb: 1, plant: 1, drop: '' }],
+	['vine', 'Vine', { hard: 6, climb: 1, plant: 1 }],
 	['platform', 'Platform', { hard: 20, plat: 1 }],
 	['rope', 'Rope', { hard: 10, climb: 1 }],
 	['torch', 'Torch', { hard: 4, light: 230 }],
@@ -59,8 +60,40 @@ const DEF = [
 	['shard', 'Life shard', { hard: 60, thing: 1, light: 120 }],
 	['star', 'Mana star', { hard: 60, thing: 1, light: 150 }],
 	['heart', 'Blight heart', { hard: 0, tier: 9, thing: 1, light: 90 }],
+	// ---- stage 2: what is made (appended, so the ids above never move)
+	['glass', 'Glass', { solid: 1, hard: 20 }],
+	['stonebrick', 'Stone brick', { solid: 1, hard: 90 }],
+	['sandbrick', 'Sandstone brick', { solid: 1, hard: 80 }],
+	['snowbrick', 'Snow brick', { solid: 1, hard: 50 }],
+	['icebrick', 'Ice brick', { solid: 1, hard: 60 }],
+	['mudbrick', 'Mud brick', { solid: 1, hard: 60 }],
+	['cinderbrick', 'Cinder brick', { solid: 1, hard: 150, tier: 2 }],
+	['copperblock', 'Copperleaf block', { solid: 1, hard: 100 }],
+	['ironblock', 'Ironbark block', { solid: 1, hard: 140, tier: 1 }],
+	['door', 'Door', { solid: 1, hard: 40, furn: 1 }],
+	['door_open', 'Open door', { hard: 40, furn: 1, drop: 'door' }],
+	['workbench', 'Workbench', { hard: 40, furn: 1, station: 'workbench' }],
+	['furnace', 'Furnace', { hard: 80, furn: 1, station: 'furnace', light: 130 }],
+	['anvil', 'Anvil', { hard: 100, furn: 1, station: 'anvil' }],
+	['table', 'Table', { hard: 40, furn: 1 }],
+	['chair', 'Chair', { hard: 30, furn: 1 }],
+	['bed', 'Bed', { hard: 40, furn: 1 }],
+	['lantern', 'Lantern', { hard: 20, furn: 1, light: 245 }],
+	['candle', 'Candle', { hard: 6, furn: 1, light: 180 }],
+	['campfire', 'Campfire', { hard: 30, furn: 1, light: 240 }],
+	['crystaltorch', 'Crystal torch', { hard: 4, light: 250 }],
+	['ladder', 'Ladder', { hard: 20, climb: 1 }],
+	['chain', 'Chain', { hard: 30, climb: 1 }],
+	['fence', 'Fence', { hard: 20, furn: 1 }],
+	['beam', 'Wooden beam', { hard: 30, furn: 1 }],
+	['bookshelf', 'Bookshelf', { hard: 40, furn: 1 }],
+	['bench', 'Bench', { hard: 30, furn: 1 }],
+	['sign', 'Sign', { hard: 20, furn: 1 }],
+	['barrel', 'Barrel', { hard: 40, furn: 1 }],
+	['stoneplatform', 'Stone platform', { hard: 40, plat: 1 }],
+	['glassplatform', 'Glass platform', { hard: 16, plat: 1 }],
 ];
-export const KINDS = DEF.map(([key, name, o], id) => Object.freeze({ id, key, name, solid: 0, hard: 0, tier: 0, light: 0, falls: 0, slip: 0, soil: 0, ore: 0, plant: 0, climb: 0, plat: 0, thing: 0, drop: key, ...o }));
+export const KINDS = DEF.map(([key, name, o], id) => Object.freeze({ id, key, name, solid: 0, hard: 0, tier: 0, light: 0, falls: 0, slip: 0, soil: 0, ore: 0, plant: 0, climb: 0, plat: 0, thing: 0, furn: 0, station: '', drop: key, ...o }));
 /** Kind ids by key: K.stone, K.grass ... */
 export const K = Object.freeze(Object.fromEntries(KINDS.map((k) => [k.key, k.id])));
 export const AIR = 0;
@@ -84,7 +117,7 @@ export function topAt(c, lx) {
 }
 
 // ---------------------------------------------------------------- background walls
-export const WALLS = Object.freeze(['none', 'dirt', 'stone', 'sandstone', 'ice', 'mud', 'wither', 'ash', 'brick', 'plank']);
+export const WALLS = Object.freeze(['none', 'dirt', 'stone', 'sandstone', 'ice', 'mud', 'wither', 'ash', 'brick', 'plank', 'stonebrick', 'glass', 'sandbrick']);
 export const WL = Object.freeze(Object.fromEntries(WALLS.map((k, i) => [k, i])));
 
 // ---------------------------------------------------------------- liquids

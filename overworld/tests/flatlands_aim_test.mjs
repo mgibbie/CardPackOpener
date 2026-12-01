@@ -67,4 +67,18 @@ const work = (s, names, n) => { for (let i = 0; i < n; i++) { const h = Object.f
 	A(far === 0, 'whatever is held and whichever way is pushed, the answer is a tile the hands can reach, in whole pixels', String(far));
 }
 
+// ---------- a chest, a door
+{
+	const s = game(['........', '........', '........', '.E......', '########']);
+	run(s, '', 2); IT.give(s.inv, 'chest', 1); IT.give(s.inv, 'door', 1); IT.give(s.inv, 'dirt', 5);
+	pick(s, 'chest'); run(s, '', 8); run(s, 'use', 2, { tx: 3, ty: 3 });
+	pick(s, 'dirt');
+	const a = aim(s, 0, 0);
+	work(s, '', 1); const opened = s.open;
+	A(a.x === 3 && a.y === 3 && opened === 3 * s.w + 3 && IT.count(s.inv, 'dirt') === 5, 'a chest just ahead comes first, whatever is in hand: Use opens it and no block is put down', J([a, opened]));
+	E.step(s, E.act(E.OPS.CLOSE)); run(s, '', 2);
+	s.p.face = -1; const away = aim(s, 0, 0); s.p.face = 1;
+	A(away.x < 1 || kindAt(s, away.x, away.y) !== 'chest', 'facing away from it, it is left alone');
+}
+
 A.done();

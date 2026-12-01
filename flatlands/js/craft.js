@@ -1,0 +1,90 @@
+// flatlands/js/craft.js — the recipes, as data. (Plans/FLATLANDS_PLAN.md section 12: "craft.js: recipes as data")
+//
+//   RECIPES[i] = { out, n, need: [[item, count], ...], at: '' (by hand) | 'workbench' | 'furnace' | 'anvil' }
+// A recipe's place in the list is its number in an input word, so new recipes are only ever ADDED AT THE END.
+// The tree is our own, from our own ore tiers: wood and stone by hand and at the workbench, ore to bars at the furnace,
+// bars to tools, weapons and armour at the anvil. overworld/tests/flatlands_craft_test.mjs walks it: everything can
+// be reached from what the world holds, and nothing asks for a pick you can not yet have.
+import { ITEMS } from './items.js';
+
+const R = (out, n, at, ...need) => ({ out, n, at, need });
+const list = [
+	// ---- by hand
+	R('torch', 4, '', ['wood', 1]),
+	R('platform', 2, '', ['wood', 1]),
+	R('workbench', 1, '', ['wood', 10]),
+	R('rope', 1, '', ['vine', 2]),
+	R('campfire', 1, '', ['wood', 8], ['torch', 2]),
+	// ---- the workbench: wood and stone
+	R('chest', 1, 'workbench', ['wood', 8]),
+	R('door', 1, 'workbench', ['wood', 6]),
+	R('table', 1, 'workbench', ['wood', 8]),
+	R('chair', 1, 'workbench', ['wood', 4]),
+	R('bed', 1, 'workbench', ['wood', 15]),
+	R('bench', 1, 'workbench', ['wood', 6]),
+	R('bookshelf', 1, 'workbench', ['wood', 12]),
+	R('barrel', 1, 'workbench', ['wood', 9]),
+	R('sign', 1, 'workbench', ['wood', 3]),
+	R('fence', 4, 'workbench', ['wood', 2]),
+	R('beam', 2, 'workbench', ['wood', 1]),
+	R('ladder', 3, 'workbench', ['wood', 2]),
+	R('wood', 1, 'workbench', ['platform', 2]),
+	R('furnace', 1, 'workbench', ['stone', 20], ['wood', 4], ['torch', 3]),
+	R('stoneplatform', 2, 'workbench', ['stone', 1]),
+	R('stonebrick', 1, 'workbench', ['stone', 2]),
+	R('sandbrick', 1, 'workbench', ['sandstone', 2]),
+	R('snowbrick', 1, 'workbench', ['snow', 2]),
+	R('icebrick', 1, 'workbench', ['ice', 2]),
+	R('mudbrick', 1, 'workbench', ['mud', 2]),
+	R('cinderbrick', 1, 'workbench', ['cinder', 2]),
+	R('wall_dirt', 4, 'workbench', ['dirt', 1]),
+	R('wall_stone', 4, 'workbench', ['stone', 1]),
+	R('wall_sandstone', 4, 'workbench', ['sandstone', 1]),
+	R('wall_ice', 4, 'workbench', ['ice', 1]),
+	R('wall_mud', 4, 'workbench', ['mud', 1]),
+	R('wall_plank', 4, 'workbench', ['wood', 1]),
+	R('wall_stonebrick', 4, 'workbench', ['stonebrick', 1]),
+	R('wall_sandbrick', 4, 'workbench', ['sandbrick', 1]),
+	R('wall_glass', 4, 'workbench', ['glass', 1]),
+	R('glassplatform', 2, 'workbench', ['glass', 1]),
+	R('candle', 2, 'workbench', ['torch', 1], ['wood', 1]),
+	R('crystaltorch', 3, 'workbench', ['torch', 3], ['crystal', 1]),
+	R('sword_wood', 1, 'workbench', ['wood', 7]),
+	R('bow_wood', 1, 'workbench', ['wood', 10]),
+	R('sling', 1, 'workbench', ['wood', 5], ['vine', 2]),
+	R('arrow', 5, 'workbench', ['wood', 1], ['stone', 1]),
+	R('pebble', 10, 'workbench', ['stone', 1]),
+	R('wood_helm', 1, 'workbench', ['wood', 20]),
+	R('wood_chest', 1, 'workbench', ['wood', 30]),
+	R('wood_legs', 1, 'workbench', ['wood', 25]),
+	// ---- the furnace: ore to bars, sand to glass
+	R('copper_bar', 1, 'furnace', ['copperleaf', 3]),
+	R('iron_bar', 1, 'furnace', ['ironbark', 3]),
+	R('glass', 1, 'furnace', ['sand', 2]),
+	// ---- the anvil: bars to gear
+	R('anvil', 1, 'workbench', ['copper_bar', 5]),
+	R('pick_copper', 1, 'anvil', ['copper_bar', 10], ['wood', 4]),
+	R('sword_copper', 1, 'anvil', ['copper_bar', 8]),
+	R('spear_copper', 1, 'anvil', ['copper_bar', 6], ['wood', 4]),
+	R('bow_copper', 1, 'anvil', ['copper_bar', 7], ['vine', 2]),
+	R('arrow_copper', 10, 'anvil', ['copper_bar', 1], ['wood', 2]),
+	R('copper_helm', 1, 'anvil', ['copper_bar', 12]),
+	R('copper_chest', 1, 'anvil', ['copper_bar', 20]),
+	R('copper_legs', 1, 'anvil', ['copper_bar', 16]),
+	R('copperblock', 1, 'anvil', ['copper_bar', 2]),
+	R('lantern', 1, 'anvil', ['copper_bar', 2], ['torch', 1]),
+	R('pick_iron', 1, 'anvil', ['iron_bar', 12], ['wood', 4]),
+	R('sword_iron', 1, 'anvil', ['iron_bar', 8]),
+	R('spear_iron', 1, 'anvil', ['iron_bar', 6], ['wood', 4]),
+	R('flail_iron', 1, 'anvil', ['iron_bar', 10], ['chain', 4]),
+	R('bow_iron', 1, 'anvil', ['iron_bar', 7], ['vine', 2]),
+	R('arrow_iron', 10, 'anvil', ['iron_bar', 1], ['wood', 2]),
+	R('iron_helm', 1, 'anvil', ['iron_bar', 15]),
+	R('iron_chest', 1, 'anvil', ['iron_bar', 25]),
+	R('iron_legs', 1, 'anvil', ['iron_bar', 20]),
+	R('ironblock', 1, 'anvil', ['iron_bar', 2]),
+	R('chain', 5, 'anvil', ['iron_bar', 1]),
+];
+for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
+export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));
+export const STATIONS = Object.freeze(['workbench', 'furnace', 'anvil']);
