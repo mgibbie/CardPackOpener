@@ -106,6 +106,9 @@ const items = {
 	wyrm_scale: { name: 'Wyrm scale', max: 99, later: 1 },
 	// ---- against the Withering (wither.js): thrown at the cursor, it turns withered ground back
 	purify_powder: { name: 'Purify powder', purify: 1, max: 99 },
+	// ---- what the Mercenary sells
+	crossbow: { name: 'Crossbow', weapon: 'bow', dmg: 24, ammo: 'arrow', max: 1 },
+	arrow_barbed: { name: 'Barbed arrow', ammo: 'arrow', dmg: 12, max: 999 },
 	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
 };
 // a block for each tile that drops itself

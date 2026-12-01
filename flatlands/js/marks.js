@@ -11,6 +11,7 @@ export const MARKS = Object.freeze({
 	blight: Object.freeze({ name: 'The Blight Heart beaten', stars: 40 }),
 	wyrm: Object.freeze({ name: 'The Ashen Wyrm slain', stars: 40 }),
 	turning: Object.freeze({ name: 'The Turning', stars: 60 }),
+	warband: Object.freeze({ name: 'The Raider Warband broken', stars: 30 }),
 });
 /** A list of milestone keys, checked: only real ones, each once, in order. */
 export const cleanMarks = (list) => [...new Set((Array.isArray(list) ? list : []).filter((k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(MARKS, k)))].sort();

@@ -43,6 +43,9 @@ export const MOBS = Object.freeze({
 	blightcrawler: { name: 'blight crawler', w: 18, h: 12, hp: 35, dmg: 15, def: 1, move: 'crawl', speed: 230, sees: 13, coin: [3, 8] },
 	// (after the Turning these walk the night in the gloamhound's place)
 	duskstalker: { name: 'duskstalker', w: 22, h: 16, hp: 95, dmg: 26, def: 3, move: 'run', speed: 600, sees: 20, coin: [8, 16], drop: ['hide', 2], night: 1 },
+	// (the Raider Warband: raid.js brings them, and says when they go)
+	raider: { name: 'raider', w: 14, h: 16, hp: 40, dmg: 14, def: 1, move: 'run', speed: 430, sees: 60, coin: [4, 9], raid: 1 },
+	raidcaptain: { name: 'raider captain', w: 20, h: 16, hp: 180, dmg: 22, def: 3, move: 'run', speed: 400, sees: 60, coin: [30, 50], raid: 1 },
 	nightwing: { name: 'nightwing', w: 16, h: 12, hp: 55, dmg: 22, def: 1, move: 'fly', speed: 420, sees: 18, coin: [6, 12], drop: ['wing_dust', 2], night: 1 },
 	// the first boss (boss.js has its mind, its coming and going, and what it leaves)
 	// (the Wyrm's head, and the coils behind it: they pass through rock; a blow to a coil is a blow to the head)
@@ -194,7 +197,7 @@ export function stepMobs(s) {
 		const [x, y, w, h] = box(m);
 		if (d.boss || d.part) { if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by the ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1); continue; }   // (magma does not stop it, and it is not left behind: boss.js says when it goes)
 		if (!d.fire && liquidKind(s.liquid.get(fdiv(x + (w >> 1), TS), fdiv(y + h - SUB, TS))) === MAGMA) m.hp = 0;
-		if (Math.abs(x - p.x) > gone || Math.abs(y - p.y) > gone || (d.night && !isNight(s) && Math.abs(x - p.x) > 22 * TS)) m.hp = -1;   // left behind; the morning
+		if (!d.raid && (Math.abs(x - p.x) > gone || Math.abs(y - p.y) > gone || (d.night && !isNight(s) && Math.abs(x - p.x) > 22 * TS))) m.hp = -1;   // left behind; the morning
 		if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by a ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1);
 	}
 	if (s.mobs.some((m) => m.hp <= 0)) s.mobs = s.mobs.filter((m) => m.hp > 0);

@@ -27,7 +27,7 @@ const toNight = (s) => { s.skip += Math.floor(E.DAY * (22 - E.V.START_HOUR) / 24
 	const old = E.snapshot(E.newGame(1, { calm: 1 })); delete old.turned; delete old.red;
 	A(E.restore(old).turned === 0, 'a save from before this loads, unturned');
 	const sum = Object.values(E.MARKS).reduce((n, m) => n + m.stars, 0);
-	A(sum === 210, 'the milestones built so far pay 210 stars in all (the plan\'s 240 has 30 more for the Raider Warband)', String(sum));
+	A(sum === 240, 'the milestones pay 240 stars in all, as the plan says', String(sum));
 	// harder nights
 	const day = E.newGame(1), night = E.newGame(1); toNight(night); run(night, '', 2);
 	const sx = night.spawn.x + 60, sy = night.world.surface[sx] - 1;

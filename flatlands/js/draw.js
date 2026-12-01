@@ -288,9 +288,9 @@ export function makeRenderer(canvas) {
 	}
 	const icon = (key, x, y, sz) => drawIcon(ctx, key, x, y, sz);
 	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
-	const MOB_COL = { duskstalker: ['#3a2f4a', '#1f1a2c'], nightwing: ['#5a2f4a', '#3a1f30'], mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
+	const MOB_COL = { raider: ['#a8483a', '#6a2a22'], raidcaptain: ['#d0a040', '#7a5a1a'], duskstalker: ['#3a2f4a', '#1f1a2c'], nightwing: ['#5a2f4a', '#3a1f30'], mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
 	// the people: the body's own soft shape, each in their colours, with their name over them when you are near
-	const FOLK_COL = { smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
+	const FOLK_COL = { mercenary: ['#7a3a32', '#d0a040', '#3a2a22'], smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
 	function folk(s, camX, camY, time) {
 		for (const f of s.folk) {
 			if (f.away) continue;
@@ -405,6 +405,8 @@ export function makeRenderer(canvas) {
 		const slot = s.inv[s.sel];
 		ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? modName(slot.m, ITEMS[slot.k].name) : '';
 		if (name) { ctx.fillText(name, HB.x + 2, HB.y + HB.size + 5); ctx.fillStyle = '#ffffff'; ctx.fillText(name, HB.x + 1, HB.y + HB.size + 4); }
+		// the Raider Warband: which wave, and how many are left
+		if (s.raid && s.raid.st === 1) { const left = s.mobs.filter((m) => MOBS[m.k].raid && m.hp > 0).length, text = 'Raiders · wave ' + (s.raid.wave + 1) + ' of 3 · ' + left + ' left'; ctx.font = font(12); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText(text, VIEW_W / 2 + 1, 47); ctx.fillStyle = '#ffb0a0'; ctx.fillText(text, VIEW_W / 2, 46); }
 		// a boss's health, along the bottom
 		{ const b = s.mobs.find((m) => MOBS[m.k].boss && m.hp > 0); if (b) { const bw = 240, x = (VIEW_W - bw) / 2, y = VIEW_H - 20; ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(x - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#3a1f24'; ctx.fillRect(x, y, bw, 6); ctx.fillStyle = '#7fc45a'; ctx.fillRect(x, y, Math.round(bw * b.hp / MOBS[b.k].hp), 6); ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2 + 1, y - 4); ctx.fillStyle = '#fff3c4'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2, y - 5); } }
 		// health and mana, under the hotbar
