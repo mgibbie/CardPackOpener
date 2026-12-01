@@ -41,8 +41,8 @@ export function word(s, names = '', at = null, slot = 0) {
 export const run = (s, names, n = 1, at = null) => { for (let i = 0; i < n; i++) E.step(s, word(s, names, at)); };
 /** One press: released, pressed, released (`hold` stays down throughout). */
 export const tap = (s, names, hold = '', at = null) => { run(s, hold, 1, at); run(s, (hold + ' ' + names).trim(), 1, at); run(s, hold, 1, at); };
-/** Picks the hotbar slot holding an item. */
-export const pick = (s, key) => { const i = s.inv.findIndex((x) => x && x.k === key); if (i < 0 || i >= E.HOTBAR) throw new Error('not on the hotbar: ' + key); E.step(s, word(s, '', null, i + 1)); return i; };
+/** Takes an item in hand: picks the hotbar slot holding it. */
+export const pick = (s, key) => { let i = s.inv.findIndex((x) => x && x.k === key); if (i < 0) throw new Error('not in the pack: ' + key); if (i >= E.HOTBAR) { E.step(s, E.act(E.OPS.MOVE, i, E.HOTBAR - 1)); i = E.HOTBAR - 1; } E.step(s, word(s, '', null, i + 1)); return i; };   // (from deeper in the pack it is first moved to the hotbar's last slot)
 export const feet = (s) => ({ x: Math.floor((s.p.x + M.W / 2) / TS), y: Math.floor((s.p.y + M.H - 1) / TS) });
 export const feetPx = (s) => (s.p.y + M.H) / SUB;
 export const kindAt = (s, x, y) => KINDS[s.tiles.get(x, y) & 255].key;

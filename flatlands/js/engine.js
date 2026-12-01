@@ -11,15 +11,20 @@
 //   IN.pack({ held: { left: true, use: true }, slot: 0 .. 10, ax, ay })     (ax, ay: pixels from the body's centre)
 // Whole numbers only: the same seed and the same words give the same game on every browser.
 //
-// Stage 1 (this file so far): the body (move.js), the hotbar, mining with a pick, putting blocks down, the hammer's
-// slopes and half blocks, trees that come down whole, sand that falls.
+// Stage 1: the body (move.js), the hotbar, mining with a pick, putting blocks down, the hammer's slopes and half
+// blocks, trees that come down whole, sand that falls.
+// Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
+// taken down; doors; furniture, which a hammer takes up in one blow.
+//   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
 import { SUB, fdiv, clamp } from '../../site/plat/fixed.js';
 import { Grid } from '../../site/plat/grid.js';
 import { buttons } from '../../site/plat/tape.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, kindOf, shapeOf, cell, isSolid } from './tiles.js';
 import { M, makePlayer, stepPlayer, grounded } from './move.js';
 import { makeWorld, WORLD, layerAt } from './world.js';
-import { ITEMS, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
+import { ITEMS, WALL_ITEM, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
+import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearStation, act, OPS, SLOT } from './pack.js';
+import { RECIPES } from './craft.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
 export const FORMAT = 1;      // the snapshot's shape
@@ -80,7 +85,12 @@ export function newGame(seed, opts = {}) {
 		useCd: 0,
 		falling: [],                        // cells (y * w + x) of loose tiles that may drop, kept sorted
 		aim: { x: 0, y: 0, tx: 0, ty: 0, ok: 0 },   // the cursor this tick: px from the body's centre, its tile, and is that in reach
-		stats: { mined: 0, placed: 0 },
+		stats: { mined: 0, placed: 0, crafted: 0, opened: 0 },
+		chests: {},                          // cell (y * w + x) -> its 40 slots, once it has been opened or set down
+		emptied: {},                         // cells of the world's own chests that were taken up (their loot is not rolled twice)
+		open: -1,                            // the cell of the chest that is open (-1: none)
+		equip: [null, null, null],           // worn: helm, chest, legs
+		used: 0,                             // this press of Use worked a chest or a door: it does nothing more until let go
 		cam: { x: 0, y: 0 },
 		world: w,                           // (the generated world's places: not saved, made again from the seed)
 	};
@@ -113,10 +123,41 @@ const bodyOn = (p, tx, ty) => p.x < (tx + 1) * TS && tx * TS < p.x + M.W && p.y 
 /** Something to build against: a tile beside it, or a wall behind it. */
 const anchored = (s, x, y) => s.walls.get(x, y) !== 0 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => s.tiles.inb(x + dx, y + dy) && kindOf(s.tiles.get(x + dx, y + dy)) !== 0);
 
+const isDoor = (c) => { const k = kindOf(c); return k === K.door || k === K.door_open; };
+/** A door swings: every tile of it, open to shut or shut to open (never shut on the body). */
+function swing(s, x, y) {
+	let y0 = y; while (isDoor(s.tiles.get(x, y0 - 1))) y0--;
+	const to = kindOf(s.tiles.get(x, y)) === K.door ? K.door_open : K.door;
+	if (to === K.door) for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) if (bodyOn(s.p, x, yy)) return false;
+	for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) setTile(s, x, yy, to);
+	return true;
+}
+/** Works the thing at (x, y), if it is one that is worked: a chest opens (or shuts), a door swings. -> true if it was */
+function interact(s, x, y) {
+	const c = s.tiles.get(x, y);
+	if (kindOf(c) === K.chest) { if (s.open === y * s.w + x) s.open = -1; else openChest(s, x, y); return true; }
+	if (isDoor(c)) { swing(s, x, y); return true; }
+	return false;
+}
+
 /** Breaks the tile at (x, y): it goes to the pack, and what leaned on it comes down. */
 export function breakTile(s, x, y) {
 	const c = s.tiles.get(x, y), k = KINDS[kindOf(c)];
 	if (!k.id || k.tier >= 9) return false;
+	if (k.key === 'chest') {   // (only an empty chest is taken up)
+		const cell = y * s.w + x;
+		if (chestAt(s, cell).some((st) => st)) return false;
+		delete s.chests[cell]; if (s.open === cell) s.open = -1;
+		if (s.world && s.world.chests && s.world.chests.some((q) => q.y * s.w + q.x === cell)) s.emptied[cell] = 1;
+		setTile(s, x, y, 0); s.stats.mined++; give(s.inv, 'chest', 1);
+		return true;
+	}
+	if (isDoor(c)) {   // (a door is one thing, however tall)
+		let y0 = y; while (isDoor(s.tiles.get(x, y0 - 1))) y0--;
+		for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) setTile(s, x, yy, 0);
+		s.stats.mined++; give(s.inv, 'door', 1);
+		return true;
+	}
 	setTile(s, x, y, 0); s.stats.mined++;
 	if (k.drop) give(s.inv, k.drop, 1);
 	settle(s, x, y);
@@ -143,19 +184,33 @@ function hands(s, held, hit) {
 	if (s.useCd > 0) s.useCd--;
 	const slot = s.inv[s.sel], it = slot ? ITEMS[slot.k] : null, here = s.tiles.get(a.tx, a.ty), kind = KINDS[kindOf(here)];
 	let mining = false;
-	if (held('use') && it && a.ok) {
+	if (!held('use')) s.used = 0;
+	const worked = kindOf(here) === K.chest || isDoor(here);
+	if (a.ok && worked && (hit('alt') || (hit('use') && !(it && it.tool === 'hammer')))) { interact(s, a.tx, a.ty); s.used = 1; }
+	if (held('use') && it && a.ok && !s.used) {
 		if (it.tool === 'pick') {
-			if (kind.id && kind.tier <= it.tier && !kind.thing) {
+			if (kind.id && kind.tier <= it.tier && !kind.thing && !worked) {
 				if (s.mine.x !== a.tx || s.mine.y !== a.ty) s.mine = { x: a.tx, y: a.ty, work: 0 };
 				s.mine.work += it.power; mining = true;
 				if (s.mine.work >= kind.hard) { breakTile(s, a.tx, a.ty); s.mine = { x: -1, y: -1, work: 0 }; }
 			} else if (kind.thing && (kind.key === 'shard' || kind.key === 'star') && hit('use')) breakTile(s, a.tx, a.ty);
 		} else if (it.tool === 'hammer') {
-			if (hit('use') && isSolid(here) && !kind.ore && kind.tier < 9) {
+			if (hit('use') && (kind.furn || worked)) breakTile(s, a.tx, a.ty);   // what was made and set down comes up in one blow
+			else if (hit('use') && here === 0 && s.walls.get(a.tx, a.ty)) {   // a wall behind open air comes down
+				const wall = s.walls.get(a.tx, a.ty);
+				setWall(s, a.tx, a.ty, 0); if (WALL_ITEM[wall]) give(s.inv, WALL_ITEM[wall], 1);
+			} else if (hit('use') && isSolid(here) && !kind.ore && kind.tier < 9) {
 				const next = [SLOPE_R, SLOPE_L, HALF, FULL][shapeOf(here)];
 				// (a cut never closes on the body: cutting only takes rock away, and FULL is refused under your feet)
 				if (!(next === FULL && bodyOn(p, a.tx, a.ty))) setTile(s, a.tx, a.ty, cell(kindOf(here), next));
 			}
+		} else if (it.wall && s.useCd === 0) {
+			// a wall goes up behind open air or a block, against a wall or a block beside it
+			if (s.walls.get(a.tx, a.ty) === 0 && (kindOf(here) !== 0 || anchored(s, a.tx, a.ty) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => s.walls.get(a.tx + dx, a.ty + dy) !== 0)) && take(s.inv, s.sel, 1)) { setWall(s, a.tx, a.ty, it.wall); s.stats.placed++; s.useCd = R.PLACE_EVERY; }
+		} else if (it.place === K.door && s.useCd === 0) {
+			// a door stands two tiles tall on a floor
+			const free = (y) => s.tiles.get(a.tx, y) === 0 && s.liquid.get(a.tx, y) === 0 && !bodyOn(p, a.tx, y);
+			if (free(a.ty) && free(a.ty - 1) && isSolid(s.tiles.get(a.tx, a.ty + 1)) && take(s.inv, s.sel, 1)) { setTile(s, a.tx, a.ty, K.door); setTile(s, a.tx, a.ty - 1, K.door); s.stats.placed++; s.useCd = R.PLACE_EVERY; }
 		} else if (it.place && s.useCd === 0) {
 			const put = KINDS[it.place];
 			if (here === 0 && s.liquid.get(a.tx, a.ty) === 0 && anchored(s, a.tx, a.ty) && !(put.solid && bodyOn(p, a.tx, a.ty)) && take(s.inv, s.sel, 1)) {
@@ -185,7 +240,10 @@ function fall(s) {
 
 // ---------------------------------------------------------------- a tick
 export function step(s, word) {
-	const inp = IN.unpack(word), m = inp.mask, prev = s.prev % 4096;
+	// (an action word: the pack's business this tick, and no button held)
+	const doing = isAct(word);
+	if (doing) apply(s, word);
+	const inp = doing ? { mask: 0, slot: 0, ax: s.aim.x, ay: s.aim.y } : IN.unpack(word), m = inp.mask, prev = isAct(s.prev) ? 0 : s.prev % 4096;
 	const held = (b) => !!(m & B.bit[b]), hit = (b) => !!(m & B.bit[b]) && !(prev & B.bit[b]);
 	s.prev = word; s.t++;
 	if (inp.slot) s.sel = inp.slot - 1;
@@ -197,10 +255,12 @@ export function step(s, word) {
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
 	hands(s, held, hit);
 	fall(s);
+	tendChest(s);
 	s.cam = camTarget(s, s.cam, 8);
 }
 
 // ---------------------------------------------------------------- saving
+const slots = (arr) => arr.map((x) => (x ? { k: x.k, n: x.n } : null));
 export function snapshot(s) {
 	const chunks = (which) => { const out = {}; for (const i of [...s.dirty[which]].sort((a, b) => a - b)) out[i] = s[which].chunkSnap(i); return out; };
 	return {
@@ -208,6 +268,8 @@ export function snapshot(s) {
 		size: s.custom ? { w: s.w, h: s.h } : null, spawn: { ...s.spawn },
 		p: { ...s.p }, inv: s.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: s.sel,
 		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
+		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
+		open: s.open, equip: slots(s.equip), used: s.used,
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -221,7 +283,10 @@ export function restore(j) {
 		w: g.tiles.w, h: g.tiles.h, tiles: g.tiles, walls: g.walls, liquid: g.liquid,
 		dirty: { tiles: new Set(), walls: new Set(), liquid: new Set() },
 		spawn: { ...j.spawn }, p: { ...j.p }, inv: j.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: j.sel,
-		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), aim: { ...j.aim }, stats: { ...j.stats }, cam: { ...j.cam },
+		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), aim: { ...j.aim }, stats: { mined: 0, placed: 0, crafted: 0, opened: 0, ...j.stats }, cam: { ...j.cam },
+		// (a save from before stage 2 has no chests and nothing worn)
+		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
+		open: j.open === undefined ? -1 : j.open, equip: slots(j.equip || [null, null, null]), used: j.used || 0,
 		world: w,
 	};
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
@@ -244,4 +309,4 @@ export function place(s) {
 /** The hour of the day, 0 .. 23 (a new game starts at 8 in the morning). */
 export const hour = (s) => (fdiv((s.t % DAY) * 24, DAY) + 8) % 24;
 export const onGround = (s) => grounded(s.p, s.tiles);
-export { ITEMS, HOTBAR, SLOTS, M, T, WORLD };
+export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };
