@@ -132,6 +132,10 @@ const list = [
 	R('ember_idol', 1, 'anvil', ['ember_bar', 6], ['cinder', 20], ['blightsteel', 2]),
 	// ---- against the Withering
 	R('purify_powder', 3, 'pot', ['sunpetal', 1], ['frostcap', 1]),
+	// ---- fishing
+	R('fishing_rod', 1, 'workbench', ['wood', 8], ['vine', 3]),
+	R('bait', 4, '', ['dirt', 4]),
+	R('draught', 1, 'pot', ['glowfish', 1], ['sunpetal', 1]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

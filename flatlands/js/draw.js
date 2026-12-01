@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName, PETS } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName, PETS, weatherAt } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -182,6 +182,10 @@ export function drawIcon(ctx, key, x, y, sz) {
 	else if (it.acc === 'swift' || it.acc === 'dash') { ctx.fillStyle = it.acc === 'dash' ? '#6fb8ff' : '#c98a52'; blob(ctx, x + 4 * u, y + 4 * u, 4 * u, 8 * u, u, u, 0, 0); blob(ctx, x + 4 * u, y + 9 * u, 9 * u, 3.5 * u, u, 2 * u, u, u); ctx.fillStyle = '#ffffff'; if (it.acc === 'dash') { ctx.fillRect(x + 1 * u, y + 6 * u, 2 * u, u); ctx.fillRect(x + 0.5 * u, y + 9 * u, 2.5 * u, u); } }
 	else if (it.acc === 'spring') { ctx.strokeStyle = '#d8cab6'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); for (let i = 0; i < 5; i++) ctx.lineTo(x + (i % 2 ? 11 : 5) * u, y + (4 + i * 2) * u); ctx.stroke(); }
 	else if (it.acc === 'jump2') { ctx.fillStyle = 'rgba(207, 238, 245, 0.9)'; blob(ctx, x + 4.5 * u, y + 4 * u, 7 * u, 9 * u, 2 * u, 2 * u, 2 * u, 2 * u); ctx.fillStyle = '#ffffff'; disc(ctx, x + 7 * u, y + 9 * u, 2 * u); disc(ctx, x + 9.5 * u, y + 9.5 * u, 1.6 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 5.5 * u, y + 2.5 * u, 5 * u, 1.5 * u); }
+	else if (it.fish) { line(3, 13, 12, 3, 1.2, '#8a5a36'); ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 0.6 * u; ctx.beginPath(); ctx.moveTo(x + 12 * u, y + 3 * u); ctx.lineTo(x + 12.5 * u, y + 11 * u); ctx.stroke(); ctx.fillStyle = '#e8504a'; disc(ctx, x + 12.5 * u, y + 11.5 * u, 1.3 * u); }
+	else if (key === 'bait') { ctx.strokeStyle = '#d98a8a'; ctx.lineWidth = 1.6 * u; ctx.beginPath(); ctx.moveTo(x + 4 * u, y + 11 * u); ctx.quadraticCurveTo(x + 6 * u, y + 5 * u, x + 8 * u, y + 9 * u); ctx.quadraticCurveTo(x + 10 * u, y + 13 * u, x + 12 * u, y + 6 * u); ctx.stroke(); }
+	else if (key === 'minnow' || key === 'silverfin' || key === 'glowfish') { const col = key === 'minnow' ? '#9ab8c8' : key === 'silverfin' ? '#dfe8f0' : '#7dffd0'; ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x + 7.5 * u, y + 8 * u, 5 * u, 2.8 * u, 0, 0, 6.2832); ctx.fill(); ctx.beginPath(); ctx.moveTo(x + 11.5 * u, y + 8 * u); ctx.lineTo(x + 14.5 * u, y + 5.5 * u); ctx.lineTo(x + 14.5 * u, y + 10.5 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#20303a'; disc(ctx, x + 5 * u, y + 7.4 * u, 0.7 * u); }
+	else if (key === 'crate') { ctx.fillStyle = '#7a6a4a'; ctx.fillRect(x + 3 * u, y + 4 * u, 10 * u, 9 * u); ctx.fillStyle = '#5a4a32'; ctx.fillRect(x + 3 * u, y + 7.8 * u, 10 * u, 1.2 * u); ctx.fillRect(x + 7.4 * u, y + 4 * u, 1.2 * u, 9 * u); ctx.fillStyle = 'rgba(90, 160, 220, 0.6)'; disc(ctx, x + 5 * u, y + 12.5 * u, u); }
 	else if (key === 'purify_powder') { ctx.fillStyle = '#d8cab6'; blob(ctx, x + 4 * u, y + 6 * u, 8 * u, 8 * u, 2 * u, 2 * u, 3 * u, 3 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 5.5 * u, y + 4.5 * u, 5 * u, 1.6 * u); ctx.fillStyle = '#f4ffe0'; disc(ctx, x + 7 * u, y + 10 * u, 1.2 * u); disc(ctx, x + 9.5 * u, y + 11 * u, u); disc(ctx, x + 8.5 * u, y + 8.5 * u, 0.8 * u); }
 	else if (it.acc === 'wings') { ctx.fillStyle = '#f0d27a'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 9 * u); ctx.quadraticCurveTo(x + (8 + sd * 7) * u, y + 1 * u, x + (8 + sd * 6.5) * u, y + 10 * u); ctx.quadraticCurveTo(x + (8 + sd * 4) * u, y + 9 * u, x + (8 + sd * 3) * u, y + 13 * u); ctx.closePath(); ctx.fill(); } ctx.fillStyle = '#fff3c4'; disc(ctx, x + 8 * u, y + 9 * u, 1.5 * u); }
 	else if (it.acc === 'float') { ctx.fillStyle = '#c56a8f'; ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 3 * u); ctx.lineTo(x + 11 * u, y + 3 * u); ctx.lineTo(x + 13.5 * u, y + 13 * u); ctx.quadraticCurveTo(x + 8 * u, y + 11 * u, x + 2.5 * u, y + 13 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f0d27a'; disc(ctx, x + 8 * u, y + 3.5 * u, 1.3 * u); }
@@ -417,7 +421,7 @@ export function makeRenderer(canvas) {
 			ctx.fillStyle = '#1f2f5a'; ctx.fillRect(x, y + 10, bw, 5); ctx.fillStyle = '#5a9cf0'; ctx.fillRect(x, y + 10, Math.round(bw * s.mana / s.manaMax), 5);
 			ctx.font = font(10); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#000000'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 8, y - 1); ctx.fillStyle = '#ffffff'; ctx.fillText(s.hp + ' / ' + s.hpMax, x + bw + 7, y - 2);
 		}
-		const hh = hour(s), mins = Math.floor((clock(s) * 24 * 60 / DAY) % 60), label = place(s) + '  ' + String(hh).padStart(2, '0') + ':' + String(mins).padStart(2, '0');
+		const hh = hour(s), mins = Math.floor((clock(s) * 24 * 60 / DAY) % 60), wxk = weatherAt(s, s.p.x, s.p.y).k, label = place(s) + '  ' + String(hh).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + (wxk === 'rain' ? '  rain' : wxk === 'wind' ? '  wind' : wxk === 'sand' ? '  sandstorm' : '');
 		ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; ctx.fillText(label, VIEW_W / 2 + 1, 9); ctx.fillStyle = '#ffffff'; ctx.fillText(label, VIEW_W / 2, 8);
 	}
 
@@ -443,6 +447,7 @@ export function makeRenderer(canvas) {
 			caches.tiles.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
 			ctx.setTransform(k, 0, 0, k, 0, 0);
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
+			if (s.fish && s.fish.st) { const p = s.p, x0 = p.x / 256 + 6 + p.face * 6 - camX, y0 = p.y / 256 + 6 - camY, bob = s.fish.st === 2 ? Math.sin(time * 0.05) * 2.5 : Math.sin(time * 0.004) * 0.8, x1 = s.fish.tx * T + 8 - camX, y1 = s.fish.ty * T + 3 + bob - camY; ctx.strokeStyle = 'rgba(240, 240, 240, 0.8)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - 14, x1, y1); ctx.stroke(); ctx.fillStyle = s.fish.st === 2 ? '#ff5a4a' : '#ffffff'; disc(ctx, x1, y1, 2.2); ctx.fillStyle = '#e8504a'; disc(ctx, x1, y1 - 1, 1.2); }
 			if (s.hook.st) { const p = s.p, x0 = p.x / 256 + 6 - camX, y0 = p.y / 256 + 12 - camY, x1 = s.hook.x / 256 - camX, y1 = s.hook.y / 256 - camY; ctx.strokeStyle = '#d9b77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.fillStyle = '#b9c0cc'; disc(ctx, x1, y1, 2.5); }
 			folk(s, camX, camY, time);
 			for (const q of s.pets) {   // familiars: small, bright, and yours
@@ -462,6 +467,12 @@ export function makeRenderer(canvas) {
 				const a = s.aim, x = a.tx * T - camX, y = a.ty * T - camY;
 				ctx.lineWidth = 1.5; ctx.strokeStyle = a.ok ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 110, 110, 0.75)'; ctx.strokeRect(x + 0.75, y + 0.75, T - 1.5, T - 1.5);
 				if (s.mine.work > 0) { const kk = KINDS[kindOf(s.tiles.get(s.mine.x, s.mine.y))], f = Math.min(1, s.mine.work / Math.max(1, kk.hard)), mx = s.mine.x * T - camX, my = s.mine.y * T - camY; ctx.fillStyle = 'rgba(255, 255, 255, 0.35)'; ctx.fillRect(mx + T / 2 - f * T / 2, my + T / 2 - f * T / 2, f * T, f * T); }
+			}
+			// the weather where you stand: rain falls, wind streaks by, a sandstorm thickens the air
+			{
+				const wx = weatherAt(s, s.p.x, s.p.y);
+				if (wx.k === 'rain') { ctx.strokeStyle = 'rgba(190, 215, 255, 0.5)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i < 70; i++) { const x = (i * 97 + Math.floor(time * 0.05) * 3) % (VIEW_W + 40) - 20, y = (i * 53 + time * 0.55) % (VIEW_H + 20) - 10; ctx.moveTo(x, y); ctx.lineTo(x - 2, y + 9); } ctx.stroke(); ctx.fillStyle = 'rgba(40, 60, 90, 0.10)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
+				else if (wx.k === 'wind' || wx.k === 'sand') { ctx.strokeStyle = wx.k === 'sand' ? 'rgba(240, 210, 150, 0.55)' : 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i < (wx.k === 'sand' ? 60 : 22); i++) { const x = ((i * 131 + wx.dir * time * 0.45) % (VIEW_W + 60) + VIEW_W + 60) % (VIEW_W + 60) - 30, y = (i * 67) % VIEW_H; ctx.moveTo(x, y); ctx.lineTo(x + wx.dir * 14, y + 1); } ctx.stroke(); if (wx.k === 'sand') { ctx.fillStyle = 'rgba(214, 170, 110, 0.22)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); } }
 			}
 			if (s.red) { ctx.fillStyle = 'rgba(170, 20, 20, 0.13)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }   // a Red Moon: the whole night is tinged
 			// what just happened, floating up

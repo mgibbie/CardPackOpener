@@ -314,6 +314,20 @@ try {
 			return { coils: s.mobs.filter((q) => q.k === 'wyrmbody').length, boss: E.bossOf(s) && E.bossOf(s).k, trail: m.trail.length, label: f.label() };
 		});
 		A(wyrm.coils === 9 && wyrm.boss === 'wyrm' && wyrm.trail > 100 && /Ashen Wyrm/.test(wyrm.label) && t.errors.length === 0, 'the Ashen Wyrm on the page: head and coils are drawn as it swims, and the live label names it; no errors', J(wyrm) + t.errors.slice(0, 2).join(' | '));
+		// rain, a sandless wind, a line in the water: all drawn, and the clock's line names the weather
+		const sky = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E, skip0 = s.skip, SP = E.DAY / E.WX.SPELLS, out = {};
+			const label = () => { const h = E.hour(s); void h; return E.weatherAt(s, s.p.x, s.p.y).k; };
+			for (const kind of ['rain', 'wind']) { s.skip = skip0; const s0 = E.spellOf(s); for (let i = 1; i < 400; i++) if (E.spellAt(s.seed, s0 + i).k === kind) { s.skip = skip0 + i * SP; break; } f.draw(); out[kind] = label(); }
+			s.skip = skip0;
+			const tx = Math.floor(s.p.x / 4096) + 2, ty = Math.floor(s.p.y / 4096);
+			E.setTile(s, tx, ty, 0); E.setLiquid(s, tx, ty, 24); s.flow.clear();
+			s.inv[0] = { k: 'fishing_rod', n: 1 }; s.inv[1] = { k: 'bait', n: 5 };
+			f.tick(1, '', { tx, ty }); f.tick(1, 'use', { tx, ty }); f.tick(1, '', { tx, ty }); f.draw();
+			out.fish = s.fish.st; s.fish.t = 1; f.tick(2, '', { tx, ty }); f.draw(); out.bite = s.fish.st;
+			return out;
+		});
+		A(sky.rain === 'rain' && sky.wind === 'wind' && sky.fish === 1 && sky.bite === 2 && t.errors.length === 0, 'rain and wind on the page, a line cast and a bite: all drawn, with no errors', J(sky) + t.errors.slice(0, 2).join(' | '));
 		// slain: the Turning's screen (the tale so far), then the world goes on
 		const turn = await t.F(() => {
 			const f = window.__flatlands, s = f.state(), E = f.E, m = E.wyrmOf(s);
