@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+	<meta name="robots" content="noindex">
+	<title>b333ps simulator — the test lot</title>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/lot.css?v=1">
+</head>
+<body class="bal-page b3-page">
+	<!-- Stage 0 of Plans/B333PS_SIMULATOR_PLAN.md: one car on a lot, to find out whether the driving feels right.
+	     Not linked from anywhere, and not the game. -->
+	<canvas id="b3-canvas" aria-label="The test lot"></canvas>
+
+	<div id="b3-hud" aria-hidden="true">
+		<div id="b3-speed"><span id="b3-mph">0</span><small>mph</small></div>
+		<div id="b3-meter"><div id="b3-meter-fill"></div></div>
+		<div id="b3-tips">$0</div>
+		<div id="b3-task"></div>
+		<div id="b3-pop"></div>
+	</div>
+
+	<button id="b3-menu-btn" class="bal-btn bal-blue" aria-label="Tune the car">Tune</button>
+
+	<!-- touch: steer on the left, pedals on the right -->
+	<div id="b3-touch" aria-hidden="true">
+		<div id="b3-wheel"><div id="b3-wheel-nub"></div></div>
+		<div id="b3-pedals">
+			<button class="b3-tb b3-tb-drift" data-b="drift" aria-label="Drift">Drift</button>
+			<button class="b3-tb b3-tb-brake" data-b="brake" aria-label="Brake and reverse">Brake</button>
+			<button class="b3-tb b3-tb-gas" data-b="gas" aria-label="Gas">Gas</button>
+		</div>
+	</div>
+
+	<div id="b3-panel" class="b3-overlay" hidden>
+		<div class="bal-panel b3-panel" role="dialog" aria-modal="true" aria-labelledby="b3-panel-title">
+			<h2 class="bal-h2" id="b3-panel-title">The test lot</h2>
+			<p class="b3-note">One car, to find out if the driving feels right. Change a number and drive; the car takes it at once. When it feels right, press <b>Copy the numbers</b> and send them to me.</p>
+			<table class="b3-keys">
+				<tr><th>Steer</th><td>Left / Right, A / D · left stick · the wheel</td></tr>
+				<tr><th>Gas</th><td>Up or W · right trigger · Gas</td></tr>
+				<tr><th>Brake, reverse</th><td>Down or S, or X · left trigger or B · Brake</td></tr>
+				<tr><th>Drift</th><td>Z or Space · A · Drift. Hold it in a turn; let go for a boost. With no gas it is the handbrake</td></tr>
+				<tr><th>Launch</th><td>Standing still, hold Brake and Gas, then let go of Brake</td></tr>
+				<tr><th>Back on the lot</th><td>C · X (top button)</td></tr>
+				<tr><th>This panel</th><td>Enter · Start · Tune</td></tr>
+			</table>
+			<div id="b3-tune" class="b3-tune"></div>
+			<div class="b3-col">
+				<button class="bal-btn bal-green" id="b3-close">Drive</button>
+				<button class="bal-btn bal-blue" id="b3-copy">Copy the numbers</button>
+				<button class="bal-btn bal-red" id="b3-reset">Back to my first numbers</button>
+			</div>
+			<p class="b3-note" id="b3-panel-note"></p>
+		</div>
+	</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">The test lot needs JavaScript.</p></noscript>
+	<script type="module" src="js/lot.js?v=1"></script>
+</body>
+</html>
