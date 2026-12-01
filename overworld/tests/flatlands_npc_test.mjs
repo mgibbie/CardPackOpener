@@ -30,6 +30,7 @@ const says = (s, text) => s.fx.some((e) => e.text.includes(text));
 	run(s, '', N.LOOK);
 	const f = s.folk[0];
 	A(who(s) === 'wayfarer' && says(s, 'The Wayfarer has moved in'), 'a home built, the Wayfarer moves in within ' + N.LOOK + ' ticks, and it is told');
+	A(s.marks.home > 0 && s.marks.home <= s.t && E.MARKS.home.stars === 10, 'that is a milestone, noted once with its tick (the page pays its stars)');
 	A(f && houseOf(f) === 0 && feetY(f) === 9 && f.hx >= 2 && f.hx <= 11 && f.hy === 8, 'they stand on its floor', f && J([tx(f), feetY(f), f.hx, f.hy]));
 	run(s, '', N.LOOK * 3);
 	A(who(s) === 'wayfarer', 'nobody else comes: the Trader and the Herbalist have conditions');

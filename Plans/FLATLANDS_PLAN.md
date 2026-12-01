@@ -16,7 +16,7 @@ homes (room.js, every failing reason named) and the Wayfarer, the Trader and the
 six herbs grow, Use on a person talks to them, the Trader and the Herbalist buy and sell (shop.js), the Wayfarer gives
 tips and says what a thing is made into, and draughts are brewed at the Herbalist's pot. Stage 5 is done for the
 first slice (the Smith and the Tinkerer come with later stages). **The Bramble Hart is built** (boss.js): it comes by
-night at 200 health or to an antler charm; it walks, charges, is stunned by walls, and throws thorns. Next: stage 8.
+night at 200 health or to an antler charm; it walks, charges, is stunned by walls, and throws thorns. **Stage 8, part 1 is built**: stars for milestones once per account (marks.js), replays kept on the device with a viewer and clips (replay.js, watch.js), live watching, and a market on each fight with the Hart. Next: the listing (switcher, home page, the rules row), then the world saved to the account.
 
 Calls made while building, for the owner to overrule: heal is on Select on a controller (the d-pad is movement, so
 the table in section 8 could not hold); the map (M / d-pad up) is not built yet; a healing draught is found in

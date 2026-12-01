@@ -77,6 +77,7 @@ const gap = (s, m) => Math.abs((m.x + HART.W * 128) - (s.p.x + M.W / 2)) / TS;
 	s.hp = 100; s.safe = 0; m.x = s.p.x + 3 * TS; m.hp = 5; m.safe = 0; m.cd = 999;
 	const slain = s.stats.slain; E.hitMob(s, m, 20, 1); run(s, '', 1);
 	A(E.hartOf(s) === null && s.mobs.length === 0 && s.beaten.hart === 1 && s.stats.slain === slain + 1 && says(s, 'The Bramble Hart is beaten!'), 'its health gone, it is beaten, and it is told');
+	A(s.marks.hart > 0 && E.MARKS.hart.stars === 40, 'and it is a milestone');
 	A(J(s.drops.map((d) => d.k + ':' + d.n).sort()) === J(['coin:' + HART.COINS, 'hart_antler:' + HART.ANTLERS]), 'it leaves ' + HART.COINS + ' coins and ' + HART.ANTLERS + ' antlers');
 	run(s, 'right', 150);
 	A(have(s, 'coin') === HART.COINS && have(s, 'hart_antler') === HART.ANTLERS, 'walked over, they are yours', J([s.drops, s.p.x / TS, s.dead, s.inv.filter((x) => x).map((x) => x.k + ':' + x.n)]));
@@ -110,6 +111,15 @@ const gap = (s, m) => Math.abs((m.x + HART.W * 128) - (s.p.x + M.W / 2)) / TS;
 	const m = E.hartOf(dawn); dawn.skip += Math.floor(E.DAY * 8 / 24) - 200;
 	let left = -1; for (let i = 0; i < 400 && left < 0; i++) { m.st = 'stun'; m.cd = 9; E.step(dawn, 0); if (!E.hartOf(dawn)) left = E.hour(dawn); }
 	A(left === E.V.NIGHT_TO, 'what came by itself leaves at dawn (' + left + ':00)');
+}
+// ---------------------------------------------------------------- the third milestone of the first slice: the Ashen Depths
+{
+	const s = E.newGame(1, { calm: 1 });
+	run(s, '', 60);
+	A(!s.marks.ashen && Object.keys(s.marks).length === 0, 'a new world has reached nothing');
+	s.p.y = (E.WORLD.ASH + 12) * TS; run(s, '', 31);
+	const at = s.marks.ashen; s.p.y = 100 * TS; run(s, '', 31); s.p.y = (E.WORLD.ASH + 12) * TS; run(s, '', 31);
+	A(at > 0 && s.marks.ashen === at && E.restore(JSON.parse(J(E.snapshot(s)))).marks.ashen === at, 'down in the Ashen Depths: a milestone, noted once, and kept through a save');
 }
 // ---------------------------------------------------------------- saved in the middle of the fight
 {

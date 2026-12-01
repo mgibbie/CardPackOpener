@@ -37,6 +37,7 @@ import { N, FOLK, newFolk, stepFolk, folkAt, folkNear, tendTalk, tip, housing, f
 import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
 import { HART, newBoss, stepBoss, callHart, hartOf } from './boss.js';
+import { MARKS } from './marks.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, note, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
@@ -50,6 +51,9 @@ export const R = Object.freeze({
 	AIM: 4,               // the cursor is kept to steps of 4 px
 });
 
+// The milestones a world can reach, each once (marks.js): s.marks[key] is the tick it was reached at. The rules only
+// note them; the page pays (stars are not the engine's).
+export { MARKS };
 export const BUTTONS = ['left', 'right', 'up', 'down', 'jump', 'use', 'alt', 'hook', 'prev', 'next', 'heal'];
 export const B = buttons(BUTTONS);
 /** The input word: buttons (12 bits), a hotbar slot to pick (0 = none, 1 .. 10), the cursor in steps of 4 px (-127 .. 127 each way). */
@@ -109,6 +113,7 @@ export function newGame(seed, opts = {}) {
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
+		marks: {},                           // milestones reached: key -> the tick (MARKS)
 		...newBoss(),                         // the Hart's thorns in the air, the bosses beaten, the night it last came (boss.js)
 		...newFolk(), dawn: 0, talk: -1,                // the people who have come, the conditions met, the herbs gathered (npc.js)
 		cam: { x: 0, y: 0 },
@@ -304,6 +309,7 @@ export function step(s, word) {
 	stepLiquid(s);
 	tendChest(s);
 	tendTalk(s);
+	if (!s.marks.ashen && s.t % 30 === 0 && s.world && s.world.surface && s.dead === 0 && layerAt(s.world, clamp(fdiv(s.p.x, TS), 0, s.w - 1), fdiv(s.p.y, TS)) === 'ashen') s.marks.ashen = s.t;
 	s.cam = camTarget(s, s.cam, 8);
 }
 
@@ -321,7 +327,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
-		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay,
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, marks: { ...s.marks },
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -346,7 +352,7 @@ export function restore(j) {
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
 		// (a save from before the Hart: it has not come yet)
-		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay,
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, marks: { ...(j.marks || {}) },
 		world: w,
 	};
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }

@@ -102,6 +102,7 @@ export function thinkHart(s, m, d) {
 /** Beaten: what it leaves, and that it is beaten. (creatures.js hitMob calls it) */
 export function hartDown(s, m, tx, ty) {
 	s.beaten.hart = (s.beaten.hart || 0) + 1;
+	if (s.marks) s.marks.hart = s.marks.hart || s.t;   // a milestone (engine.js MARKS)
 	s.drops.push({ x: tx, y: ty, k: 'coin', n: HART.COINS }, { x: tx, y: ty, k: 'hart_antler', n: HART.ANTLERS });
 	s.thorns = [];
 	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The Bramble Hart is beaten!', 'good');

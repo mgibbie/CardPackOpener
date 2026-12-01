@@ -10,10 +10,10 @@
 export const GAME_NAME = {
 	battlecards: 'Battlecards', pokechess: 'PokéChess', micatro: 'Micatro', pocket: 'Pocket Enhanced', overworld: 'Overworld battle',
 	journey: 'Overworld journey', micasurvivor: 'MicaSurvivor', micasurvivor3d: 'MicaSurvivor 3D', mail: 'Battlecards mail duel',
-	scoundrel: 'Scoundrel', pears: 'Pair of Pears', poketactica: 'Poketactica', rpets: 'Rainbow Pets', descent: 'Descent',
+	scoundrel: 'Scoundrel', pears: 'Pair of Pears', poketactica: 'Poketactica', rpets: 'Rainbow Pets', descent: 'Descent', flatlands: 'Flatlands',
 };
 export const GAME_ICON = {
-	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pears: '🍐', poketactica: '🛡️', rpets: '🌈', descent: '⛏️',
+	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pears: '🍐', poketactica: '🛡️', rpets: '🌈', descent: '⛏️', flatlands: '🌄',
 };
 export function replayHref(game, id) {
 	const e = encodeURIComponent(String(id || ''));
@@ -33,6 +33,7 @@ export function replayHref(game, id) {
 		case 'pears': return '/pairofpears/?replay=' + e;
 		case 'rpets': return '/rainbowpets/?replay=' + e;
 		case 'descent': return '/descent/?replay=' + e;
+		case 'flatlands': return '/flatlands/?replay=' + e;
 		default: return null;
 	}
 }
@@ -44,6 +45,8 @@ const DEVICE_LISTS = [
 	{ game: 'pears', key: 'magepunk_pears_replays_v1', label: (r) => 'Pair of Pears' + (r.level ? ' · Level ' + r.level : '') + (r.won ? ' · won' : '') },
 	{ game: 'descent', key: 'magepunk_descent_replays_v1', id: (r) => String(r.p || ''), ok: /^[A-Za-z0-9_-]{8,14000}$/,   // (a run too long for a link is 'local-<when>': it opens on this device)
 		label: (r) => 'Descent' + (r.won ? ' · won' : r.level ? ' · level ' + r.level : '') + (r.gold ? ' · ' + r.gold + ' gold' : '') },
+	{ game: 'flatlands', key: 'magepunk_flatlands_replays_v1', id: (r) => String(r.id || ''), ok: /^local-\d{10,16}$/,   // (a world is not a link's worth: a replay opens on the device it was played on)
+		label: (r) => 'Flatlands · ' + (r.kind === 'hart' ? 'the Bramble Hart' + (r.won ? ', beaten' : '') : 'a session') },
 	{ game: 'rpets', key: 'magepunk_rpets_replays_v1', id: (r) => String(r.p || ''), ok: /^[A-Za-z0-9_-]{8,12000}$/,
 		label: (r) => 'Rainbow Pets' + (Array.isArray(r.players) && r.players.length ? ' · ' + r.players.slice(0, 4).map(String).join(' vs ') : '') + (r.won ? ' · won' : '') },
 ];

@@ -68,6 +68,7 @@ function moveIn(s, f, r) {
 	f.hx = r.stand.x; f.hy = r.stand.y; f.away = 0; f.hp = N.HP;
 	setAt(f, r.stand.x, r.stand.y);
 	say(s, f, FOLK[f.k].name + ' has moved in', 'good');
+	if (s.marks) s.marks.home = s.marks.home || s.t;   // a milestone (engine.js MARKS): the first home with someone in it
 }
 const person = (k) => ({ k, hx: -1, hy: -1, x: 0, y: 0, vy: 0, face: 1, hp: N.HP, safe: 0, away: 0, rest: 0 });
 
