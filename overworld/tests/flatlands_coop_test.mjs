@@ -216,6 +216,11 @@ try {
 	A(kb.seed === 9 && !kb.seats && kb.inv.reduce((n, x) => n + (x ? x.n : 0), 0) === end.items[1] && kb.hpMax === 140 && kb.stats.mined === 0 && sb.save.total === 121, 'bob\'s device holds bob\'s OWN world (seed 9, untouched), with what bob now carries', J([kb.seed, kb.stats, sb.save.total, end.items]));
 	A(J(pa) === SAVES.alice && J(pb) === SAVES.bob, 'what each device held before the session is kept one step back');
 
+	// ---------- the account holds what the device holds
+	const sentA = await alice.D(() => window.__flatlandsCoop.pushHome(true)), sentB = await bob.D(() => window.__flatlandsCoop.pushHome(true));
+	const accA = (await call('flatlands-world-get', {}, tokens.alice)).world, accB = (await call('flatlands-world-get', {}, tokens.bob)).world;
+	A(sentA && sentB && accA && accA.seed === 7 && accA.total === ka.t && !JSON.parse(accA.save.key).seats && accB && accB.seed === 9 && accB.total === 121 && JSON.parse(accB.save.key).hpMax === 140, "during the session each account is sent what its device holds: the host the world, the guest his own world with his character", J([sentA, sentB, accA && [accA.seed, accA.total], accB && [accB.seed, accB.total]]));
+
 	// ---------- a page reloaded in the middle of the session
 	await bob.page.reload({ waitUntil: 'domcontentloaded' });
 	await waitFor(async () => { const m = await bob.me(), o = await alice.me(); return m.phase === 'run' && m.level && Math.abs(m.t - o.t) < 30 && o.gone[1] === 0; }, 40000);

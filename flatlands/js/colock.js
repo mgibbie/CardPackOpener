@@ -17,6 +17,23 @@ const P = 2 ** 30;
 export const CL = Object.freeze({ HASH_EVERY: 600, KEY_EVERY: 3600 });   // game ticks: a hash every 10 s, a keyframe every minute
 const lo = (w) => w % P, hi = (w) => Math.floor(w / P);
 
+// A world, packed to cross the wire: gzip, as base64 text behind 'z1:'. The relay and the site's API hold at most
+// 600,000 characters, and a world that has been dug and built in for long is more than that as plain JSON; packed, it
+// is several times smaller. (Text with no 'z1:' is taken as it is: a browser with no CompressionStream sends it plain.)
+const Z = 'z1:';
+export async function pack(text) {
+	if (typeof CompressionStream === 'undefined') return text;
+	const bytes = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+	let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+	return Z + btoa(bin);
+}
+export async function unpack(text) {
+	if (typeof text !== 'string' || !text.startsWith(Z)) return text;
+	const bin = atob(text.slice(Z.length)), bytes = new Uint8Array(bin.length);
+	for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+	return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+
 export class Session {
 	/** seat, seats; at / lines / away / mine: the relay's hand-over (half ticks), as descent/js/lockstep.js. isAct(word). */
 	constructor({ seat, seats, at = 0, lines = null, away = null, mine = null, isAct = () => false }) {
@@ -81,8 +98,10 @@ export class Session {
 /**
  * One player's side of a session: the world, stepped as the words arrive.
  *   const co = new CoopRun(E, hashJSON, send);
- *   co.begin(msg, snap)      the relay's { k: 'run' }, and the world to begin from (JSON text): the start the host made,
- *                            or the keyframe the relay handed a player who is back (msg.take.snap)
+ *   await co.open(msg, snap) the relay's { k: 'run' }, and the world to begin from (packed or plain): the start the host
+ *                            made, or the keyframe the relay handed a player who is back (msg.take.snap). What the relay
+ *                            sends meanwhile is held (co.hold() holds from sooner: while the start is being fetched)
+ *   co.begin(msg, text)      the same, at once, from plain JSON text
  *   co.receive(msg)          every other message of the run
  *   co.frame(word)           once per 1/60 s: my input word. -> ticks stepped
  *   co.act(word)             an action word (the pack's)
@@ -92,6 +111,14 @@ export class CoopRun {
 	constructor(E, hashJSON, send) {
 		this.E = E; this.hashJSON = hashJSON; this.send = send;
 		this.state = null; this.session = null; this.seat = 0; this.info = null; this.ended = false; this.waiting = 0; this.quiet = 0; this.tooBig = false;
+		this.held = null;      // messages of a run that has not begun yet
+		this.busy = 0;         // packing or unpacking under way (a test waits on it)
+		this.before = null; this.after = null;   // the page's: (words) before a tick is stepped, () after
+	}
+	hold() { if (!this.held) this.held = []; }
+	async open(msg, snap) {
+		this.hold(); this.busy++;
+		try { const text = await unpack(snap); this.begin(msg, text); } finally { this.busy--; }
 	}
 	begin(msg, snap) {
 		const take = msg.take, n = msg.order.length, E = this.E;
@@ -102,8 +129,11 @@ export class CoopRun {
 		this.state = state;
 		this.session = new Session({ seat: msg.you, seats: n, at: take.at, lines: take.lines, away: take.away, mine: take.mine, isAct: E.isAct });
 		this.ended = false; this.waiting = 0;
+		const held = this.held || []; this.held = null;
+		for (const m of held) this.receive(m);
 	}
 	receive(msg) {
+		if (this.held) { this.held.push(msg); return; }
 		if (!this.session) return;
 		if (msg.k === 'over') { this.ended = true; return; }
 		this.session.receive(msg);
@@ -111,12 +141,11 @@ export class CoopRun {
 	act(word) { if (this.session) this.session.act(word); }
 	/** Am I the lowest seat that is here? (That one sends the keyframes.) */
 	first() { const s = this.session; for (let i = 0; i < s.seat; i++) if (s.away[i] < 0) return false; return true; }
-	/** The world as it stands, for the relay to hand to whoever comes back. -> false if it is too big to send */
+	/** The world as it stands, for the relay to hand to whoever comes back (packed: it goes a moment later). -> a promise: false if it is too big to send even so */
 	key() {
-		const snap = JSON.stringify(this.E.snapshot(this.state));
-		this.tooBig = snap.length > LS.SNAP_MAX;
-		if (!this.tooBig) this.send({ k: 'key', at: this.session.h, snap });
-		return !this.tooBig;
+		const snap = JSON.stringify(this.E.snapshot(this.state)), at = this.session.h, session = this.session;
+		this.busy++;
+		return pack(snap).then((z) => { this.tooBig = z.length > LS.SNAP_MAX; if (!this.tooBig && this.session === session) this.send({ k: 'key', at, snap: z }); return !this.tooBig; }).finally(() => { this.busy--; });
 	}
 	frame(word, budgetMs = 8) {
 		const s = this.session, E = this.E;
@@ -130,7 +159,10 @@ export class CoopRun {
 		let n = 0;
 		while (n < most && s.ready()) {
 			if (s.t % CL.HASH_EVERY === 0) this.send({ k: 'hash', at: s.h, h: this.hashJSON(E.digest(this.state)) });
-			E.step(this.state, s.take());
+			const words = s.take();
+			if (this.before) this.before(words);
+			E.step(this.state, words);
+			if (this.after) this.after();
 			n++;
 			if (s.t % CL.KEY_EVERY === 0 && this.first()) this.key();
 			if (!level && (n & 15) === 0 && Date.now() - t0 > budgetMs) break;

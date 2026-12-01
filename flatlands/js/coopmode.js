@@ -23,8 +23,8 @@ import { askText } from '/site/osk.js';
 import { Run, hashJSON } from '/site/plat/tape.js';
 import { freshSeed } from '/site/plat/rng.js';
 import { LS } from '/descent/js/lockstep.js';
-import { CoopRun } from './colock.js';
-import { worldId } from './worldsave.js';
+import { CoopRun, pack } from './colock.js';
+import { worldId, WORLDSAVE_FORMAT } from './worldsave.js';
 
 const RELAY_LIVE = 'wss://magepunk-relay.mgibbie.workers.dev';
 export const PRE = 'magepunk_flatlands_precoop_v1';      // the device's save as it was before a co-op session first wrote to it
@@ -106,7 +106,7 @@ export function start(api) {
 
 	// ---------------------------------------------------------------- state
 	let net = null, code = (params.get('room') || '').toUpperCase(), seat = -1, key = '', ws = null, lobby = null, phase = 'boot', note = '', wantOpen = false, tries = 0, leaving = false;
-	let carry = false, from = 0, starting = null, waiting = [];   // starting: the 'run' being begun (messages wait in `waiting`)
+	let carry = false, from = 0, starting = null;   // starting: the 'run' being begun (what the relay sends meanwhile waits in co.held)
 	const co = new CoopRun(E, hashJSON, (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); });
 	const facade = { get state() { return co.state; } };
 	const say = (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
@@ -164,12 +164,11 @@ export function start(api) {
 			if (msg.k === 'lobby') { lobby = msg; if (phase !== 'run' && phase !== 'starting') showRoom(); }
 			else if (msg.k === 'no') { note = WHY[msg.why] || 'That was refused.'; if (msg.why === 'key') { wantOpen = false; showDoor(note); } else if (phase === 'room') showRoom(); }
 			else if (msg.k === 'run') begin(msg, sock);
-			else if (starting) waiting.push(msg);
 			else co.receive(msg);
 		});
 		sock.addEventListener('close', () => {
 			if (sock !== ws) return;
-			ws = null; starting = null; waiting = [];
+			ws = null; starting = null; co.held = null;
 			if (!wantOpen || leaving) return;
 			// the wire dropped: join again (the relay hands the session back). Not while the page is hidden.
 			if (phase === 'room' || phase === 'starting') panel('wait', 'Room ' + code, ['The connection dropped. Joining again…'], [{ text: 'Back to your world', cls: 'bal-back', href: '/flatlands/' }]);
@@ -186,7 +185,7 @@ export function start(api) {
 			let c = null; try { c = JSON.parse(chars[msg.order[i]]); } catch (e) { c = null; }
 			E.join(st, c && E.okChar(c) ? c : null);   // (a character that did not arrive, or is not one: a new one, which that guest's page will not carry home)
 		}
-		const snap = JSON.stringify(E.snapshot(st));
+		const snap = await pack(JSON.stringify(E.snapshot(st)));
 		if (snap.length > LS.SNAP_MAX) return null;
 		const put = await net.call('flatlands-coop-put', { code, what: 'start', id: msg.seed, snap }).catch(() => null);
 		return put && put.ok ? snap : null;
@@ -201,7 +200,7 @@ export function start(api) {
 		return null;
 	}
 	async function begin(msg, sock) {
-		starting = msg; waiting = [];
+		starting = msg; co.held = null; co.hold();
 		// (the relay takes a member who says nothing for 4 s as gone: while the world is fetched, a word a second)
 		const beat = setInterval(() => { if (starting === msg && sock === ws) say({ k: 'ping' }); else clearInterval(beat); }, 1000);
 		const fresh = !msg.take.snap && msg.take.at === 0;
@@ -214,16 +213,17 @@ export function start(api) {
 		}
 		if (sock !== ws || starting !== msg) return;   // (the wire dropped meanwhile: the next 'run' begins again)
 		if (!snap) {
-			starting = null; waiting = [];
-			note = msg.you === 0 ? 'This world could not be opened to the others (it may be too big to send yet).' : 'The world did not arrive.';
+			starting = null; co.held = null;
+			note = msg.you === 0 ? 'This world could not be opened to the others (it may be too big to send, even packed).' : 'The world did not arrive.';
 			if (msg.you === 0) say({ k: 'end' });
 			phase = 'room'; showRoom();
 			return;
 		}
-		try { co.begin(msg, snap); } catch (e) { console.warn('[flatlands co-op]', e); starting = null; note = 'The world that arrived is not this session\'s.'; phase = 'room'; showRoom(); return; }
-		const held = waiting; starting = null; waiting = [];
-		for (const m of held) co.receive(m);
+		try { await co.open(msg, snap); } catch (e) { console.warn('[flatlands co-op]', e); starting = null; co.held = null; note = 'The world that arrived is not this session\'s.'; phase = 'room'; showRoom(); return; }
+		if (sock !== ws || starting !== msg) return;
+		starting = null;
 		if (!msg.take.snap && co.first()) co.key();   // (the relay keeps it for whoever comes back)
+		pushedAt = Date.now();   // (the first send to the account: a minute in)
 		const known = recall(msg.seed);
 		if (!known) backed = false;   // (a session this device was not in yet: its first write keeps what was here before)
 		if (known) { carry = !!known.carry; from = known.from | 0; backed = backed || !!known.backed; }   // (this device was in this session before the page loaded: if it wrote here then, what it held before the session is already kept)
@@ -254,7 +254,30 @@ export function start(api) {
 		items.push({ text: 'Leave the room', cls: 'bal-back', id: 'fl-coop-leave', go: leave });
 		panel('room', 'Play together', lines, items, null);
 	}
-	function leave() { save(); leaving = true; wantOpen = false; try { if (ws) ws.close(); } catch (e) { /* closed */ } location.href = '/flatlands/'; }
+	function leave() {
+		save(); leaving = true; wantOpen = false;
+		try { if (ws) ws.close(); } catch (e) { /* closed */ }
+		// (what is mine goes to the account before the page goes: a moment's wait, no more)
+		Promise.race([pushHome(true), sleep(2500)]).catch(() => {}).then(() => { location.href = '/flatlands/'; });
+	}
+	// ---------------------------------------------------------------- the account: this device's world is kept there too
+	// (as solo play does, worldsave.js: fl:<user>:world). The host's is the session's world; a guest's is their own, with
+	// their character as it is now. Once a minute while playing, and when a session ends or is left. A practice world
+	// (one started from a link's seed) stays on the device, as it does solo.
+	let pushing = false, pushedAt = 0, pushedTotal = -1, pushes = 0, toldOther = false;
+	async function pushHome(now) {
+		if (!net || !home || home.locked || home.solo || !home.id || pushing) return false;
+		const st = home.run.state;
+		if (st.t === pushedTotal || (!now && Date.now() - pushedAt < 60000)) return false;
+		pushing = true; pushedAt = Date.now();
+		try {
+			const world = { v: WORLDSAVE_FORMAT, id: home.id, seed: st.seed, total: st.t, at: Date.now(), save: { ...home.run.save(), guard: null } };
+			const r = await net.call('flatlands-world-put', { world });
+			if (r && (r.kept === 'write' || r.kept === 'same')) { pushedTotal = world.total; pushes++; return true; }
+			if (r && r.kept === 'other' && !toldOther) { toldOther = true; toast('Your account holds another world. This one stays on this device; choose which to keep from your own world\'s menu.'); }
+			return false;
+		} catch (e) { return false; } finally { pushing = false; }
+	}
 
 	// ---------------------------------------------------------------- saving: the host keeps the world, a guest their character
 	function save() {
@@ -262,7 +285,8 @@ export function start(api) {
 		if (co.seat === 0) {
 			const st = E.restore(E.soloOf(E.snapshot(co.state)));
 			home.run = new Run(E.ENGINE, st, { total: st.t });
-			return writeHome();
+			const ok = writeHome(); pushHome(false);
+			return ok;
 		}
 		if (!carry) return false;
 		const text = charText(co.state, co.seat);
@@ -271,7 +295,8 @@ export function start(api) {
 		if (!E.okChar(JSON.parse(text))) { carry = false; remember(); toast('Your character in this session is not one this game can keep. Your own world is left as it was.'); return false; }   // (never written home unchecked)
 		E.setChar(home.run.state, 0, JSON.parse(text));
 		home.run.tick(0); home.run.keyframe();   // (a tick on: the world is "further on", so the account takes it over what it holds)
-		return writeHome();
+		const ok = writeHome(); pushHome(false);
+		return ok;
 	}
 	/** The session is over (the host ended it, or the wire says so): what is mine is saved, and the room is a room again. */
 	function finish(why) {
@@ -280,6 +305,7 @@ export function start(api) {
 		co.state = null; co.session = null;
 		endBtn.hidden = true; leaveBtn.hidden = true; banner.hidden = true;
 		lsSet(SESSION, 'null');
+		pushHome(true);
 		note = why; phase = 'room';
 		sendChar().catch(() => {});   // (my character as it is now, for the next session)
 		showRoom();
@@ -324,7 +350,7 @@ export function start(api) {
 			banner.hidden = !text;
 		},
 	};
-	window.__flatlandsCoop = { E, me, co, marks, phase: () => phase, code: () => code, seat: () => seat, lobby: () => lobby, socket: () => ws, status, shown: () => shown, home: () => home, carry: () => carry, from: () => from, relay, hash: () => (co.state ? hashJSON(E.snapshot(co.state)) : 0), PRE };
+	window.__flatlandsCoop = { E, me, co, marks, pushHome, pushes: () => pushes, phase: () => phase, code: () => code, seat: () => seat, lobby: () => lobby, socket: () => ws, status, shown: () => shown, home: () => home, carry: () => carry, from: () => from, relay, hash: () => (co.state ? hashJSON(E.snapshot(co.state)) : 0), PRE };
 
 	// ---------------------------------------------------------------- boot
 	(async () => {
