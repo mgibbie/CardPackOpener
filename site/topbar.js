@@ -1077,7 +1077,7 @@ function analyticsLabel() {
 	if (p.includes('/pairofpears')) return q.has('spectate') ? 'pears:spectate' : 'pears';
 	if (p.includes('/rainbowpets')) return q.has('spectate') ? 'rpets:spectate' : q.has('replay') ? 'rpets:replay' : 'rpets';
 	if (p.includes('/descent')) return q.has('spectate') ? 'descent:spectate' : q.has('replay') ? 'descent:replay' : 'descent';
-	if (p.includes('/flatlands')) return q.has('spectate') ? 'flatlands:spectate' : q.has('replay') ? 'flatlands:replay' : 'flatlands';
+	if (p.includes('/flatlands')) return q.has('spectate') ? 'flatlands:spectate' : 'flatlands';
 	if (p.includes('/pocketenhanced')) return q.has('spectate') ? 'pocket:spectate' : 'pocket';
 	if (p.includes('/poketactica')) return q.has('spectate') ? 'poketactica:spectate' : q.has('replay') ? 'poketactica:replay' : 'poketactica';
 	if (p.includes('/collection')) return 'collection';
