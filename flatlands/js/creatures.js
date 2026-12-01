@@ -30,6 +30,7 @@ import { mix } from '../../site/plat/rng.js';
 import { weatherAt } from './weather.js';
 import { HART, BLIGHT, WYRM, thinkBoss, bossDown } from './boss.js';
 import { dmgOf, critOf, cdOf } from './mods.js';
+import { each, near, seatCount } from './seats.js';
 
 const TS = T * 256, SUB = 256;
 export const MOBS = Object.freeze({
@@ -102,7 +103,7 @@ export function redMoon(s) {
 function bring(s) {
 	if (s.calm || !s.world || !s.world.surface || s.t % C.EVERY || s.dead > 0) return;
 	const red = s.red === 1;
-	if (s.mobs.length >= (isNight(s) ? C.CAP_NIGHT : C.CAP) * (red ? 2 : 1)) return;
+	if (s.mobs.length >= (isNight(s) ? C.CAP_NIGHT : C.CAP) * (red ? 2 : 1) * seatCount(s)) return;   // (as many again for each player)
 	const p = s.p, px = fdiv(p.x, TS), py = fdiv(p.y, TS), under = py > s.world.surface[clamp(px, 0, s.w - 1)] + 4;
 	const rain = !under && weatherAt(s, p.x, p.y).k === 'rain';   // (rain brings them out as the night does)
 	if (roll(s, red ? 2 : isNight(s) || under || rain ? 3 : 8) !== 0 && !(red && roll(s, 2) === 0)) return;
@@ -189,11 +190,13 @@ function think(s, m, d) {
 /** The creatures' tick: they come, think, move, touch you, and go. */
 export function stepMobs(s) {
 	if (s.t % 60 === 0) { const red = redMoon(s) ? 1 : 0; if (red && !s.red) note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The moon rises red.', 'hurt'); s.red = red; }
-	bring(s);
-	const p = s.p, gone = C.GONE * TS;
+	each(s, () => bring(s));
+	const gone = C.GONE * TS;
 	for (const m of s.mobs) {
 		const d = MOBS[m.k];
 		if (m.safe > 0) m.safe--;
+		near(s, m.x, m.y);   // (with several players, each creature minds the one nearest it)
+		const p = s.p;
 		think(s, m, d);
 		if (d.ghost) { m.x += m.vx; m.y += m.vy; } else moveMob(s, m, d);   // (the Wyrm swims through rock)
 		const [x, y, w, h] = box(m);
@@ -216,8 +219,7 @@ export function stepMobs(s) {
 	}
 	if (s.shots.some((a) => a.t <= 0)) s.shots = s.shots.filter((a) => a.t > 0);
 	if (s.mobs.some((m) => m.hp <= 0)) s.mobs = s.mobs.filter((m) => m.hp > 0);
-	if (s.swing > 0) s.swing--;
-	if (s.swingCd > 0) s.swingCd--;
+	each(s, () => { if (s.swing > 0) s.swing--; if (s.swingCd > 0) s.swingCd--; });
 }
 
 /** Use with a weapon in hand. `side`: the cursor's side of the body (-1 | 1); (ax, ay): the cursor from the body's centre, px. */

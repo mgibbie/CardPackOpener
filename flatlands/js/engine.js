@@ -25,7 +25,7 @@ import { SUB, fdiv, clamp } from '../../site/plat/fixed.js';
 import { Grid } from '../../site/plat/grid.js';
 import { buttons } from '../../site/plat/tape.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, kindOf, shapeOf, cell, isSolid } from './tiles.js';
-import { M, makePlayer, stepPlayer, grounded } from './move.js';
+import { M, makePlayer, stepPlayer, grounded, boxHits } from './move.js';
 import { makeWorld, WORLD, layerAt, moonsilverCells, dawnstoneCells } from './world.js';
 import { ITEMS, WALL_ITEM, WORN_SLOTS, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
 import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearStation, act, OPS, SLOT } from './pack.js';
@@ -46,6 +46,7 @@ import { W as WITHER, stepWither, purify, witheredIn, looksNow } from './wither.
 import { PETS, P as PET, newPets, callPet, stepPets, petLimit } from './pets.js';
 import { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod } from './mods.js';
 import { reforgeCost } from './shop.js';
+import { BODY, SEATS_MAX, seatCount, bodyOf, bodies, focus, each, near, turn } from './seats.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, note, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 2;   // 2: stage 6 (moonsilver, weapon modifiers, blows that count double)   // the rules a game is played on (a saved game keeps its own)
@@ -177,6 +178,8 @@ export function camTarget(s, cam, ease) {
 // ---------------------------------------------------------------- hands: mining, building, the hammer
 /** Does a body's box overlap tile (tx, ty)? */
 const bodyOn = (p, tx, ty) => p.x < (tx + 1) * TS && tx * TS < p.x + M.W && p.y < (ty + 1) * TS && ty * TS < p.y + M.H;
+/** Is anybody's body on the tile? (With one player: yours.) */
+const anyOn = (s, tx, ty) => (s.seats ? bodies(s).some((b) => !b.gone && bodyOn(b.p, tx, ty)) : bodyOn(s.p, tx, ty));
 /** Something to build against: a tile beside it, or a wall behind it. */
 const anchored = (s, x, y) => s.walls.get(x, y) !== 0 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => s.tiles.inb(x + dx, y + dy) && kindOf(s.tiles.get(x + dx, y + dy)) !== 0);
 
@@ -185,7 +188,7 @@ const isDoor = (c) => { const k = kindOf(c); return k === K.door || k === K.door
 function swing(s, x, y) {
 	let y0 = y; while (isDoor(s.tiles.get(x, y0 - 1))) y0--;
 	const to = kindOf(s.tiles.get(x, y)) === K.door ? K.door_open : K.door;
-	if (to === K.door) for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) if (bodyOn(s.p, x, yy)) return false;
+	if (to === K.door) for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) if (anyOn(s, x, yy)) return false;
 	for (let yy = y0; isDoor(s.tiles.get(x, yy)); yy++) setTile(s, x, yy, to);
 	return true;
 }
@@ -306,18 +309,18 @@ function hands(s, held, hit) {
 			} else if (hit('use') && isSolid(here) && !kind.ore && kind.tier < 9) {
 				const next = [SLOPE_R, SLOPE_L, HALF, FULL][shapeOf(here)];
 				// (a cut never closes on the body: cutting only takes rock away, and FULL is refused under your feet)
-				if (!(next === FULL && bodyOn(p, a.tx, a.ty))) setTile(s, a.tx, a.ty, cell(kindOf(here), next));
+				if (!(next === FULL && anyOn(s, a.tx, a.ty))) setTile(s, a.tx, a.ty, cell(kindOf(here), next));
 			}
 		} else if (it.wall && s.useCd === 0) {
 			// a wall goes up behind open air or a block, against a wall or a block beside it
 			if (s.walls.get(a.tx, a.ty) === 0 && (kindOf(here) !== 0 || anchored(s, a.tx, a.ty) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => s.walls.get(a.tx + dx, a.ty + dy) !== 0)) && take(s.inv, s.sel, 1)) { setWall(s, a.tx, a.ty, it.wall); s.stats.placed++; s.useCd = R.PLACE_EVERY; }
 		} else if (it.place === K.door && s.useCd === 0) {
 			// a door stands two tiles tall on a floor
-			const free = (y) => s.tiles.get(a.tx, y) === 0 && s.liquid.get(a.tx, y) === 0 && !bodyOn(p, a.tx, y);
+			const free = (y) => s.tiles.get(a.tx, y) === 0 && s.liquid.get(a.tx, y) === 0 && !anyOn(s, a.tx, y);
 			if (free(a.ty) && free(a.ty - 1) && isSolid(s.tiles.get(a.tx, a.ty + 1)) && take(s.inv, s.sel, 1)) { setTile(s, a.tx, a.ty, K.door); setTile(s, a.tx, a.ty - 1, K.door); s.stats.placed++; s.useCd = R.PLACE_EVERY; }
 		} else if (it.place && s.useCd === 0) {
 			const put = KINDS[it.place];
-			if (here === 0 && s.liquid.get(a.tx, a.ty) === 0 && anchored(s, a.tx, a.ty) && !(put.solid && bodyOn(p, a.tx, a.ty)) && take(s.inv, s.sel, 1)) {
+			if (here === 0 && s.liquid.get(a.tx, a.ty) === 0 && anchored(s, a.tx, a.ty) && !(put.solid && anyOn(s, a.tx, a.ty)) && take(s.inv, s.sel, 1)) {
 				setTile(s, a.tx, a.ty, it.place); s.stats.placed++; s.useCd = R.PLACE_EVERY;
 				wake(s, a.tx, a.ty);
 			}
@@ -334,7 +337,7 @@ function fall(s) {
 	for (let i = s.falling.length - 1; i >= 0; i--) {   // (lowest first: a column drops together)
 		const c = s.falling[i], x = c % s.w, y = (c - x) / s.w, v = s.tiles.get(x, y);
 		if (!KINDS[kindOf(v)].falls) continue;
-		if (y + 1 < s.h && s.tiles.get(x, y + 1) === 0 && !bodyOn(s.p, x, y + 1)) {
+		if (y + 1 < s.h && s.tiles.get(x, y + 1) === 0 && !anyOn(s, x, y + 1)) {
 			setTile(s, x, y, 0); setTile(s, x, y + 1, cell(kindOf(v)));
 			next.push(c + s.w);
 			if (KINDS[kindOf(s.tiles.get(x, y - 1))].falls) next.push(c - s.w);
@@ -344,13 +347,43 @@ function fall(s) {
 }
 
 // ---------------------------------------------------------------- a tick
+/** The word of a seat whose player is here has this bit (co-op: a seat with a bare 0 is away). One player: unused. */
+export const HERE = 2048;
 export function step(s, word) {
+	if (s.seats) { stepAll(s, Array.isArray(word) ? word : [word]); return; }
+	bodyTick(s, word, true);
+	worldTick(s);
+}
+/** A tick with several players: words[i] is seat i's. */
+function stepAll(s, words) {
+	for (const e of s.fx) e.t--;
+	if (s.fx.length && s.fx[0].t <= 0) s.fx = s.fx.filter((e) => e.t > 0);
+	for (let i = 0; i < s.seats.length; i++) {
+		focus(s, i);
+		const w = words[i] || 0, here = isAct(w) || w % 4096 >= HERE;
+		if (i === 0) s.t++;
+		if (!here) {   // away: the body waits, out of the world
+			if (!s.gone) { s.gone = 1; s.open = -1; s.talk = -1; s.hook = newHook(); s.pets = []; s.fish = newFish().fish; s.mine = { x: -1, y: -1, work: 0 }; }
+			s.prev = 0;
+			continue;
+		}
+		if (s.gone) {   // back: where it stood, or where it wakes if that is rock now
+			s.gone = 0; s.safe = V.SAFE * 3;
+			const p = s.p;
+			if (boxHits(s.tiles, p.x, p.y, M.W, M.H)) { const at = s.bed >= 0 && kindOf(s.tiles.get(s.bed % s.w, fdiv(s.bed, s.w))) === K.bed ? { x: s.bed % s.w, y: fdiv(s.bed, s.w) } : s.spawn; s.p = makePlayer(at.x, at.y); }
+		}
+		bodyTick(s, w, false);
+	}
+	worldTick(s);
+	focus(s, s.view | 0);   // (the page's own seat, to draw: not part of the game)
+}
+function bodyTick(s, word, tick) {
 	// (an action word: the pack's business this tick, and no button held)
 	const doing = isAct(word);
 	if (doing) apply(s, word);
 	const inp = doing ? { mask: 0, slot: 0, ax: s.aim.x, ay: s.aim.y } : IN.unpack(word), m = inp.mask, prev = isAct(s.prev) ? 0 : s.prev % 4096;
 	const held = (b) => !!(m & B.bit[b]), hit = (b) => !!(m & B.bit[b]) && !(prev & B.bit[b]);
-	s.prev = word; s.t++;
+	s.prev = word; if (tick) s.t++;
 	if (inp.slot) s.sel = inp.slot - 1;
 	if (hit('next')) s.sel = (s.sel + 1) % HOTBAR;
 	if (hit('prev')) s.sel = (s.sel + HOTBAR - 1) % HOTBAR;
@@ -361,22 +394,29 @@ export function step(s, word) {
 	// (the world's edge: bedrock all round, and no body past it)
 	s.p.x = clamp(s.p.x, 0, s.w * TS - M.W);
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
+}
+function worldTick(s) {
 	stepMobs(s);
 	stepBoss(s, spawnMob);
 	stepRaid(s, { MOBS, spawnMob });
-	stepPets(s, { MOBS, hitMob });
+	each(s, () => stepPets(s, { MOBS, hitMob }));
+	turn(s, N.LOOK);
 	stepFolk(s);
 	fall(s);
 	stepWither(s, setTile);
 	stepLiquid(s);
-	tendChest(s);
-	tendTalk(s);
+	each(s, () => { tendChest(s); tendTalk(s); });
 	if (s.beaten.wyrm && !s.turned) {   // the Turning: a new ore in the stone, harder nights (creatures.js kindFor), and a milestone
 		s.turned = 1; s.marks.turning = s.marks.turning || s.t || 1;
 		if (s.world && s.world.surface) layDawnstone(s.tiles, s.world);
 		note(s, bodyCentre(s.p).x, bodyCentre(s.p).y - 48, 'The world turns.', 'good');
 	}
 	if (s.beaten.hart && !s.moon) { s.moon = 1; if (s.world && s.world.surface) { layMoonsilver(s.tiles, s.world); note(s, bodyCentre(s.p).x, bodyCentre(s.p).y - 34, 'Moonsilver glints in the Underdeep.', 'good'); } }
+	if (s.seats) { each(s, () => eyes(s)); return; }
+	eyes(s);
+}
+/** What a body's being somewhere does: the deep reached, the view, and what the view has shown. */
+function eyes(s) {
 	if (!s.marks.ashen && s.t % 30 === 0 && s.world && s.world.surface && s.dead === 0 && layerAt(s.world, clamp(fdiv(s.p.x, TS), 0, s.w - 1), fdiv(s.p.y, TS)) === 'ashen') s.marks.ashen = s.t;
 	s.cam = camTarget(s, s.cam, 8);
 	// what the view shows is seen, for the map (looked at twice a second)
@@ -385,7 +425,55 @@ export function step(s, word) {
 
 // ---------------------------------------------------------------- saving
 const slots = (arr) => arr.map((x) => (x ? (x.m ? { k: x.k, n: x.n, m: x.m } : { k: x.k, n: x.n }) : null));   // (m: a weapon's modifier, mods.js)
+/** A body that is not in focus, as JSON (and back: bagFrom). */
+const bagSnap = (b) => ({ ...b, p: { ...b.p }, inv: slots(b.inv), mine: { ...b.mine }, aim: { ...b.aim }, equip: slots(b.equip), hook: { ...b.hook }, pets: b.pets.map((q) => ({ ...q })), fish: { ...b.fish }, cam: { ...b.cam }, seen: [...b.seen].sort((x, y) => x - y) });
+const bagFrom = (j) => ({ ...j, p: { ...makePlayer(0, 0), ...j.p }, inv: slots(j.inv), mine: { ...j.mine }, aim: { ...j.aim }, equip: slots(j.equip), hook: { ...newHook(), ...j.hook }, pets: j.pets.map((q) => ({ ...q })), fish: { ...j.fish }, cam: { ...j.cam }, seen: new Set(j.seen) });
+/** A new body at the world's start, with the starting kit. */
+function newBody(s) {
+	const v = newVitals(), inv = new Array(SLOTS).fill(null), b = {
+		p: makePlayer(s.spawn.x, s.spawn.y), inv, sel: 0, mine: { x: -1, y: -1, work: 0 }, useCd: 0, aim: { x: 0, y: 0, tx: 0, ty: 0, ok: 0 }, open: -1,
+		equip: new Array(WORN_SLOTS.length).fill(null), hook: newHook(), used: 0, prev: 0, swing: 0, swingCd: 0, swingSide: 1, pets: [], fish: newFish().fish, talk: -1, cam: { x: 0, y: 0 }, seen: new Set(), gone: 0,
+	};
+	for (const k of BODY) if (b[k] === undefined) b[k] = v[k];
+	for (const [key, n] of START_KIT) give(inv, key, n);
+	return b;
+}
+/**
+ * What of a body is the player's own to carry from world to world: a CHARACTER (plan section 11).
+ * charOf(s, seat) -> JSON.   join(s, char) gives the world one more body (at its start), holding that character.
+ */
+const CHAR = ['sel', 'hp', 'hpMax', 'mana', 'manaMax'];
+export function charOf(s, i = 0) { const b = bodyOf(s, i), c = { inv: slots(b.inv), equip: slots(b.equip) }; for (const k of CHAR) c[k] = b[k]; return c; }
+const okStack = (x) => x === null || (x && typeof x === 'object' && typeof x.k === "string" && Object.hasOwn(ITEMS, x.k) && Number.isInteger(x.n) && x.n > 0 && x.n <= 9999 && (x.m === undefined || (typeof x.m === 'string' && Object.hasOwn(MODS, x.m))));
+/** Is this a character this engine can hold? (What comes from another browser is checked before it is let in.) */
+export function okChar(c) {
+	if (!c || typeof c !== 'object' || !Array.isArray(c.inv) || c.inv.length !== SLOTS || !Array.isArray(c.equip) || c.equip.length !== WORN_SLOTS.length) return false;
+	if (!c.inv.every(okStack) || !c.equip.every(okStack)) return false;
+	const whole = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+	return whole(c.sel, 0, HOTBAR - 1) && whole(c.hpMax, V.HP, V.HP_CAP) && whole(c.manaMax, V.MANA, V.MANA_CAP) && whole(c.hp, 1, c.hpMax) && whole(c.mana, 0, c.manaMax);
+}
+/** Puts a character into seat i's body (its pack, what it wears, its health and mana). */
+export function setChar(s, i, c) {
+	if (!okChar(c)) throw new Error('flatlands: not a character');
+	const b = bodyOf(s, i);
+	b.inv = slots(c.inv); b.equip = slots(c.equip);
+	for (const k of CHAR) b[k] = c[k];
+}
+/** One more player in the world: a body at its start. char: theirs (none: a new one, with the starting kit). -> their seat */
+export function join(s, char) {
+	if (seatCount(s) >= SEATS_MAX) throw new Error('flatlands: a world holds ' + SEATS_MAX);
+	if (char && !okChar(char)) throw new Error('flatlands: not a character');
+	if (!s.seats) { s.seats = [null]; s.me = 0; s.gone = 0; }
+	const b = newBody(s);
+	b.cam = { ...s.cam };
+	s.seats.push(b);
+	if (char) setChar(s, s.seats.length - 1, char);
+	return s.seats.length - 1;
+}
+/** A snapshot with several players, as the first one's game alone (the host's world to keep). */
+export function soloOf(j) { const o = { ...j }; delete o.seats; delete o.gone; return o; }
 export function snapshot(s) {
+	if (s.seats && s.me !== 0) { const was = s.me; focus(s, 0); const j = snapshot(s); focus(s, was); return j; }
 	const chunks = (which) => { const out = {}; for (const i of [...s.dirty[which]].sort((a, b) => a - b)) out[i] = s[which].chunkSnap(i); return out; };
 	return {
 		v: s.v, rev: s.rev, gen: s.gen, seed: s.seed, custom: s.custom, t: s.t, prev: s.prev,
@@ -399,6 +487,7 @@ export function snapshot(s) {
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
 		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, turned: s.turned, red: s.red, raid: { ...s.raid }, fish: { ...s.fish }, questDay: s.questDay, seen: [...s.seen].sort((a, b) => a - b), pets: s.pets.map((q) => ({ ...q })),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
+		...(s.seats ? { gone: s.gone, seats: s.seats.slice(1).map(bagSnap) } : {}),
 	};
 }
 export function restore(j) {
@@ -425,6 +514,7 @@ export function restore(j) {
 		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, turned: j.turned || 0, red: j.red || 0, raid: { ...newRaid().raid, ...(j.raid || {}) }, fish: { ...newFish().fish, ...(j.fish || {}) }, questDay: j.questDay === undefined ? -1 : j.questDay, seen: new Set(j.seen || []), pets: (j.pets || []).map((q) => ({ ...q })),
 		world: w,
 	};
+	if (j.seats) { s.seats = [null, ...j.seats.map(bagFrom)]; s.me = 0; s.gone = j.gone || 0; }
 	if (s.moon && w && w.surface) layMoonsilver(s.tiles, w);   // (under the changed chunks: they hold their own)
 	if (s.turned && w && w.surface) layDawnstone(s.tiles, w);
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
@@ -445,6 +535,7 @@ export function place(s) {
 	return tx >= wi.x0 && tx <= wi.x1 ? 'The Withering' : REGION_NAME[s.world.regionAt(tx)];
 }
 export const onGround = (s) => grounded(s.p, s.tiles);
+export { BODY, SEATS_MAX, seatCount, bodyOf, bodies, focus };
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { WYRM, wyrmOf, callWyrm, dawnstoneCells, redMoon };
