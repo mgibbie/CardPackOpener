@@ -95,6 +95,20 @@ const J = JSON.stringify;
 	A(threw, 'grid: a snapshot whose chunk is short is refused');
 }
 
+// ---------- grid.js: a flat array in, single chunks out and back (Flatlands' big world saves only what changed)
+{
+	const w = 70, h = 40, flat = new Uint16Array(w * h); for (let i = 0; i < flat.length; i++) flat[i] = (i * 7) % 5;
+	const g = Grid.from(w, h, flat, { outside: 9 });
+	let same = true; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (g.get(x, y) !== flat[y * w + x]) same = false;
+	const plain = new Grid(w, h, { outside: 9 }); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) plain.set(x, y, flat[y * w + x]);
+	A(same && g.get(-1, 0) === 9 && g.get(w, 0) === 9 && g.hash() === plain.hash() && g.ver(0, 0) === 1, 'grid: Grid.from() holds a flat array, cell for cell (the same grid as one written cell by cell)');
+	g.set(40, 10, 77); g.set(41, 10, 77);
+	const i = Math.floor(10 / g.cs) * g.cw + Math.floor(40 / g.cs), snap = g.chunkSnap(i), other = Grid.from(w, h, flat, { outside: 9 }), v0 = other.ver(1, 0);
+	other.chunkLoad(i, JSON.parse(J(snap)));
+	let bad = ''; try { other.chunkLoad(i, [1, 5]); } catch (e) { bad = e.message; }
+	A(snap.length % 2 === 0 && other.hash() === g.hash() && other.get(40, 10) === 77 && other.ver(1, 0) > v0 && /holds 5 cells/.test(bad) && J(new Grid(64, 64).chunkSnap(0)) === J([0, 1024]), 'grid: one chunk saved and loaded alone makes the other grid the same; a short chunk is refused');
+}
+
 // ---------- tape.js: masks and tapes
 {
 	const B = T.buttons(['left', 'right', 'up', 'down', 'jump', 'swing', 'bomb', 'rope', 'run', 'door']);

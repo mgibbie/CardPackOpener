@@ -46,7 +46,7 @@ const DEF = [
 	['moonsilver', 'Moonsilver ore', { solid: 1, hard: 180, tier: 2, ore: 3, light: 60 }],
 	['emberite', 'Emberite ore', { solid: 1, hard: 230, tier: 3, ore: 4, light: 110 }],
 	['crystal', 'Crystal', { solid: 1, hard: 80, light: 170 }],
-	['plank', 'Planks', { solid: 1, hard: 40 }],
+	['plank', 'Wood', { solid: 1, hard: 40, drop: 'wood' }],
 	// ---- not solid
 	['log', 'Tree trunk', { hard: 60, plant: 1, drop: 'wood' }],
 	['leaves', 'Leaves', { hard: 6, plant: 1, drop: '' }],
