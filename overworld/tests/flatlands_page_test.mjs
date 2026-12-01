@@ -304,6 +304,16 @@ try {
 			return { bolts: s.thorns.length, pets: s.pets.length, boss: E.bossOf(s) && E.bossOf(s).k, label: f.label() };
 		});
 		A(heart.bolts >= 6 && heart.pets === 1 && heart.boss === 'blightheart' && /Blight Heart/.test(heart.label) && t.errors.length === 0, 'the Blight Heart on the page: its ring of bolts, a familiar and the wings are drawn, and the live label names it; no errors', J(heart) + t.errors.slice(0, 2).join(' | '));
+		// the Ashen Wyrm, risen beside you: head and coils are drawn as it swims
+		const wyrm = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E;
+			s.mobs = []; s.thorns = []; s.pets = [];
+			const m = E.callWyrm(s, E.spawnMob, Math.floor(s.p.x / 4096) + 4, Math.floor(s.p.y / 4096) + 6);
+			for (let i = 0; i < 120; i++) { f.tick(1, ''); if (i % 20 === 0) f.draw(); }
+			f.draw();
+			return { coils: s.mobs.filter((q) => q.k === 'wyrmbody').length, boss: E.bossOf(s) && E.bossOf(s).k, trail: m.trail.length, label: f.label() };
+		});
+		A(wyrm.coils === 9 && wyrm.boss === 'wyrm' && wyrm.trail > 100 && /Ashen Wyrm/.test(wyrm.label) && t.errors.length === 0, 'the Ashen Wyrm on the page: head and coils are drawn as it swims, and the live label names it; no errors', J(wyrm) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake

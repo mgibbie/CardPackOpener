@@ -36,7 +36,7 @@ import { L, stir, setLiquid, stepLiquid, volume } from './liquid.js';
 import { N, FOLK, newFolk, stepFolk, folkAt, folkNear, tendTalk, tip, housing, findHome } from './npc.js';
 import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
-import { HART, BLIGHT, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken } from './boss.js';
+import { HART, BLIGHT, WYRM, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, wyrmOf, callWyrm } from './boss.js';
 import { MARKS } from './marks.js';
 import { PETS, P as PET, newPets, callPet, stepPets, petLimit } from './pets.js';
 import { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod } from './mods.js';
@@ -246,7 +246,13 @@ function hands(s, held, hit) {
 		else note(s, c.x, c.y - 20, 'No mana', 'hurt');
 		s.used = 1;
 	}
-	if (hit('use') && it && it.summon && !s.used) {   // a charm: the boss comes, if it is not here and has room to stand
+	if (hit('use') && it && it.summon === 'wyrm' && !s.used) {   // the ember idol: the Wyrm rises under you, in the Ashen Depths
+		const tx = fdiv(c.x, T), ty = fdiv(c.y, T), deep = !s.world || !s.world.surface || layerAt(s.world, clamp(tx, 0, s.w - 1), ty) === 'ashen';
+		if (deep && callWyrm(s, spawnMob, clamp(tx + p.face * 12, 2, s.w - 3), Math.min(s.h - 3, ty + 12))) take(s.inv, s.sel, 1);
+		else note(s, c.x, c.y - 20, wyrmOf(s) ? 'It is already here' : 'It stirs only in the Ashen Depths', 'hurt');
+		s.used = 1;
+	}
+	if (hit('use') && it && it.summon === 'hart' && !s.used) {   // a charm: the boss comes, if it is not here and has room to stand
 		if (callHart(s, spawnMob)) take(s.inv, s.sel, 1);
 		else note(s, c.x, c.y - 20, hartOf(s) ? 'It is already here' : 'There is no room for it here', 'hurt');
 		s.used = 1;
@@ -352,7 +358,7 @@ export function snapshot(s) {
 		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
 		open: s.open, equip: slots(s.equip), used: s.used, hook: { ...s.hook },
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
-		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
+		calm: s.calm, mobs: s.mobs.map((m) => (m.trail ? { ...m, trail: m.trail.slice() } : { ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
 		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, pets: s.pets.map((q) => ({ ...q })),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
@@ -374,7 +380,7 @@ export function restore(j) {
 		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
 		open: j.open === undefined ? -1 : j.open, equip: slots([...(j.equip || []), ...new Array(WORN_SLOTS.length).fill(null)].slice(0, WORN_SLOTS.length)), used: j.used || 0, hook: { ...newHook(), ...(j.hook || {}) },
 		// (a save from before stage 3 wakes in full health, in an empty world)
-		calm: j.calm || 0, mobs: (j.mobs || []).map((m) => ({ ...m })), mobId: j.mobId || 0, rng: j.rng === undefined ? (j.seed ^ 0x9e3779b9) >>> 0 : j.rng, shots: (j.shots || []).map((a) => ({ ...a })), swing: j.swing || 0, swingCd: j.swingCd || 0, swingSide: j.swingSide || 1,
+		calm: j.calm || 0, mobs: (j.mobs || []).map((m) => (m.trail ? { ...m, trail: m.trail.slice() } : { ...m })), mobId: j.mobId || 0, rng: j.rng === undefined ? (j.seed ^ 0x9e3779b9) >>> 0 : j.rng, shots: (j.shots || []).map((a) => ({ ...a })), swing: j.swing || 0, swingCd: j.swingCd || 0, swingSide: j.swingSide || 1,
 		...Object.fromEntries(Object.entries(newVitals()).map(([k, v]) => [k, j[k] === undefined ? v : Array.isArray(v) ? j[k].map((d) => ({ ...d })) : j[k]])),
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
@@ -403,6 +409,7 @@ export function place(s) {
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
+export { WYRM, wyrmOf, callWyrm };
 export { HART, BLIGHT, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, moonsilverCells };
 export { PETS, PET, callPet, petLimit };
 export { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod, reforgeCost };

@@ -185,7 +185,7 @@ function recBefore(w) {   // (before the tick: the word belongs to every recordi
 	if (fight) fight.rec.tape.push(w);
 }
 function recAfter() {
-	const s = run.state, hart = E.bossOf(s), felled = (s.beaten.hart || 0) + (s.beaten.blight || 0);
+	const s = run.state, hart = E.bossOf(s), felled = (s.beaten.hart || 0) + (s.beaten.blight || 0) + (s.beaten.wyrm || 0);
 	if (session && session.tape.length >= SESSION_TICKS / 2 && !nextSession) nextSession = makeRecorder(E, s, 'session');
 	if (session && session.tape.length >= SESSION_TICKS) { session = nextSession; nextSession = null; }
 	if (hart && !fight) fight = { rec: makeRecorder(E, s, hart.k), id: hart.k.charAt(0) + s.seed + '-' + s.t, name: E.MOBS[hart.k].name, hp: E.MOBS[hart.k].hp, beaten: felled, tail: -1, res: null, prog: 0 };

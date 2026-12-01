@@ -138,7 +138,7 @@ function drawLiquid(ctx, g, tx0, ty0, tx1, ty1, t) {
 }
 
 // ---------------------------------------------------------------- icons: what a thing looks like in a slot
-const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6', moon: '#bfe0ff' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc', moon: '#bfe0ff' };
+const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6', moon: '#bfe0ff', ember: '#ff8a4a' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc', moon: '#bfe0ff', ember: '#ff8a4a' };
 const metalOf = (key) => METAL[key.split('_').pop()] || METAL.worn;
 /** Paints an item into a square of `sz` at (x, y). A thing that is set down is shown as the tile it becomes. */
 export function drawIcon(ctx, key, x, y, sz) {
@@ -338,8 +338,23 @@ export function makeRenderer(canvas) {
 		ctx.fillStyle = soon ? '#ffd0ff' : '#e0b0f0'; disc(ctx, x + w / 2, y + 21, 3 + soon * 3);
 		ctx.globalAlpha = 1;
 	}
+	// the Ashen Wyrm: coils from the tail up, then the head, so each lies over the one behind
+	function wyrm(s, camX, camY, time) {
+		const head = s.mobs.find((m) => m.k === 'wyrm'); if (!head) return;
+		const coils = s.mobs.filter((m) => m.k === 'wyrmbody').sort((a, b) => b.i - a.i);
+		if (head.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.6;
+		for (const c of coils) { const x = c.x / 256 - camX + 11, y = c.y / 256 - camY + 11, r = 11 - c.i * 0.55; ctx.fillStyle = '#5a2a1c'; disc(ctx, x, y, r + 1.5); ctx.fillStyle = c.i % 2 ? '#c8502a' : '#e06a30'; disc(ctx, x, y, r); ctx.fillStyle = '#ffb060'; disc(ctx, x, y - r * 0.35, r * 0.35); }
+		const hx = head.x / 256 - camX + 14, hy = head.y / 256 - camY + 14, a = (head.a || 0) * Math.PI / 128;
+		ctx.fillStyle = '#5a2a1c'; disc(ctx, hx, hy, 15.5); ctx.fillStyle = '#f07a34'; disc(ctx, hx, hy, 14);
+		ctx.fillStyle = '#ffd27a'; for (const sd of [-1, 1]) disc(ctx, hx + Math.cos(a + sd * 0.6) * 8, hy + Math.sin(a + sd * 0.6) * 8, 2.6);
+		ctx.fillStyle = '#2a1410'; for (const sd of [-1, 1]) disc(ctx, hx + Math.cos(a + sd * 0.6) * 9, hy + Math.sin(a + sd * 0.6) * 9, 1.2);
+		ctx.strokeStyle = '#5a2a1c'; ctx.lineWidth = 2; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + Math.cos(a + sd * 2.2) * 10, hy + Math.sin(a + sd * 2.2) * 10); ctx.lineTo(hx + Math.cos(a + sd * 2.5) * 20, hy + Math.sin(a + sd * 2.5) * 20); ctx.stroke(); }
+		ctx.globalAlpha = 1;
+	}
 	function creatures(s, camX, camY, time) {
+		wyrm(s, camX, camY, time);
 		for (const m of s.mobs) {
+			if (m.k === 'wyrm' || m.k === 'wyrmbody') continue;   // (drawn whole, below)
 			if (m.k === 'blightheart') { blight(m, camX, camY, time); continue; }
 			if (MOBS[m.k].boss) { hart(m, camX, camY, time); continue; }
 			const d = MOBS[m.k], x = m.x / 256 - camX, y = m.y / 256 - camY, col = MOB_COL[m.k] || MOB_COL.mossback, f = m.face;
@@ -365,7 +380,8 @@ export function makeRenderer(canvas) {
 		}
 		ctx.strokeStyle = '#5a7a3a'; ctx.lineWidth = 1.8;
 		for (const a of s.thorns) if (a.g === 0) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(190, 110, 220, 0.35)'; disc(ctx, x, y, 5.5); ctx.fillStyle = '#e9c4f7'; disc(ctx, x, y, 2.4); }
-		for (const a of s.thorns) { if (a.g === 0) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
+		for (const a of s.thorns) if (a.ember) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(255, 140, 50, 0.4)'; disc(ctx, x, y, 5); ctx.fillStyle = '#ffe0a0'; disc(ctx, x, y, 2.2); }
+		for (const a of s.thorns) { if (a.g === 0 || a.ember) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
 		ctx.strokeStyle = '#f2ead8'; ctx.lineWidth = 1.2;
 		for (const a of s.shots) if (a.bolt) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(160, 230, 255, 0.35)'; disc(ctx, x, y, 5); ctx.fillStyle = '#e8fbff'; disc(ctx, x, y, 2.2); }
 		for (const a of s.shots) { if (a.bolt) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }

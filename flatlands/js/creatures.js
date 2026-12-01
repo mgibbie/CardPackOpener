@@ -26,7 +26,7 @@ import { M, boxHits } from './move.js';
 import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
 import { hurt, note, isNight } from './vitals.js';
-import { HART, BLIGHT, thinkBoss, bossDown } from './boss.js';
+import { HART, BLIGHT, WYRM, thinkBoss, bossDown } from './boss.js';
 import { dmgOf, critOf, cdOf } from './mods.js';
 
 const TS = T * 256, SUB = 256;
@@ -41,6 +41,9 @@ export const MOBS = Object.freeze({
 	embermite: { name: 'ember mite', w: 14, h: 12, hp: 60, dmg: 22, def: 2, move: 'run', speed: 380, sees: 14, coin: [6, 14], fire: 1 },
 	blightcrawler: { name: 'blight crawler', w: 18, h: 12, hp: 35, dmg: 15, def: 1, move: 'crawl', speed: 230, sees: 13, coin: [3, 8] },
 	// the first boss (boss.js has its mind, its coming and going, and what it leaves)
+	// (the Wyrm's head, and the coils behind it: they pass through rock; a blow to a coil is a blow to the head)
+	wyrm: { name: 'Ashen Wyrm', w: WYRM.W, h: WYRM.H, hp: WYRM.HP, dmg: WYRM.DMG, def: WYRM.DEF, move: 'boss', speed: 0, sees: 99, coin: [0, 0], boss: 1, ghost: 1, fire: 1 },
+	wyrmbody: { name: 'Ashen Wyrm', w: WYRM.COIL, h: WYRM.COIL, hp: 1, dmg: WYRM.COIL_DMG, def: WYRM.DEF, move: 'boss', speed: 0, sees: 99, coin: [0, 0], part: 1, ghost: 1, fire: 1 },
 	blightheart: { name: 'Blight Heart', w: BLIGHT.W, h: BLIGHT.H, hp: BLIGHT.HP, dmg: BLIGHT.DMG, def: BLIGHT.DEF, move: 'boss', speed: 0, sees: 99, coin: [0, 0], boss: 1 },
 	hart: { name: 'Bramble Hart', w: HART.W, h: HART.H, hp: HART.HP, dmg: HART.DMG, def: HART.DEF, move: 'boss', speed: HART.WALK, sees: 99, coin: [0, 0], boss: 1 },
 });
@@ -96,6 +99,7 @@ function bring(s) {
 
 /** A blow to a creature. -> the harm done */
 export function hitMob(s, m, dmg, push, crit = 0) {
+	if (MOBS[m.k].part) { const head = s.mobs.find((q) => q.id === m.head); return head ? hitMob(s, head, dmg, push, crit) : 0; }   // (a coil: the blow is the Wyrm's)
 	if (m.safe > 0 || m.hp <= 0) return 0;
 	const d = MOBS[m.k], n = Math.max(1, (crit ? dmg * 2 : dmg) - d.def);   // (a blow that counts double)
 	m.hp -= n; m.safe = C.SAFE;
@@ -133,7 +137,7 @@ function moveMob(s, m, d) {
 }
 
 function think(s, m, d) {
-	if (d.boss) { thinkBoss(s, m, d, spawnMob); return; }
+	if (d.boss || d.part) { thinkBoss(s, m, d, spawnMob); return; }
 	const p = s.p, w = d.w * SUB, h = d.h * SUB, cx = m.x + (w >> 1), cy = m.y + (h >> 1), px = p.x + (M.W >> 1), py = p.y + (M.H >> 1);
 	const dx = px - cx, dy = py - cy, sees = s.dead === 0 && Math.abs(dx) < d.sees * TS && Math.abs(dy) < d.sees * TS;
 	const on = boxHits(s.tiles, m.x, m.y + SUB, w, h);
@@ -169,9 +173,9 @@ export function stepMobs(s) {
 		const d = MOBS[m.k];
 		if (m.safe > 0) m.safe--;
 		think(s, m, d);
-		moveMob(s, m, d);
+		if (d.ghost) { m.x += m.vx; m.y += m.vy; } else moveMob(s, m, d);   // (the Wyrm swims through rock)
 		const [x, y, w, h] = box(m);
-		if (d.boss) { if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by the ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1); continue; }   // (magma does not stop it, and it is not left behind: boss.js says when it goes)
+		if (d.boss || d.part) { if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by the ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1); continue; }   // (magma does not stop it, and it is not left behind: boss.js says when it goes)
 		if (!d.fire && liquidKind(s.liquid.get(fdiv(x + (w >> 1), TS), fdiv(y + h - SUB, TS))) === MAGMA) m.hp = 0;
 		if (Math.abs(x - p.x) > gone || Math.abs(y - p.y) > gone || (d.night && !isNight(s) && Math.abs(x - p.x) > 22 * TS)) m.hp = -1;   // left behind; the morning
 		if (m.hp > 0 && s.dead === 0 && overlap(x, y, w, h, p.x, p.y, M.W, M.H)) hurt(s, d.dmg, 'were killed by a ' + d.name, sign(p.x + (M.W >> 1) - (x + (w >> 1))) || 1);

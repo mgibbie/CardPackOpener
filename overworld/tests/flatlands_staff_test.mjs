@@ -9,7 +9,7 @@ const fire = (s, at = { ax: 80, ay: 0 }) => { s.swingCd = 0; E.step(s, word(s, '
 
 {
 	const staffs = Object.values(ITEMS).filter((i) => i.weapon === 'staff');
-	A(staffs.length === 3 && staffs.every((i) => i.mana > 0 && i.dmg > 0 && !i.ammo && RECIPES.some((r) => r.out === i.key)) && ITEMS.wand_spark.dmg < ITEMS.staff_crystal.dmg && ITEMS.staff_crystal.dmg < ITEMS.staff_moon.dmg, 'three staffs, each made, each costing mana and needing no ammunition: ' + staffs.map((i) => i.name + ' ' + i.dmg + ' for ' + i.mana).join(', '));
+	A(staffs.length === 4 && staffs.every((i) => i.mana > 0 && i.dmg > 0 && !i.ammo && RECIPES.some((r) => r.out === i.key)) && ITEMS.wand_spark.dmg < ITEMS.staff_crystal.dmg && ITEMS.staff_crystal.dmg < ITEMS.staff_moon.dmg, 'four staffs, each made, each costing mana and needing no ammunition: ' + staffs.map((i) => i.name + ' ' + i.dmg + ' for ' + i.mana).join(', '));
 	A(RECIPES.find((r) => r.out === 'wand_spark').at === 'workbench' && RECIPES.find((r) => r.out === 'staff_moon').need.some(([k]) => k === 'moon_bar'), 'the Sparkwand is made at a workbench from wood and glowmoss; the best needs moonsilver');
 }
 // ---------------------------------------------------------------- a bolt

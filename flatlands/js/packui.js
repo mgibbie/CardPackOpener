@@ -38,7 +38,7 @@ export function describe(key, m = '') {
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
 	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
 	if (it.calls) bits.push('used from the hand, it calls a ' + it.calls + ' to fight beside you', it.mana + ' mana');
-	if (it.summon) bits.push('used from the hand, it calls the Bramble Hart');
+	if (it.summon) bits.push(it.summon === 'wyrm' ? 'used from the hand in the Ashen Depths, it calls the Ashen Wyrm' : 'used from the hand, it calls the Bramble Hart');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');
 	return modName(m, it.name) + (bits.length ? ': ' + bits.join(', ') : '');

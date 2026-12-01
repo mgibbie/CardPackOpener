@@ -44,7 +44,62 @@ export const BLIGHT = Object.freeze({
 	BROOD_EVERY: 320, BROOD: 4, WAKES: 40,  // ticks between crawlers, how many at once; tiles from it that you wake it
 	COINS: 300, STEEL: 18,
 });
-export const bossOf = (s) => s.mobs.find((m) => (m.k === 'hart' || m.k === 'blightheart') && m.hp > 0) || null;
+export const bossOf = (s) => s.mobs.find((m) => (m.k === 'hart' || m.k === 'blightheart' || m.k === 'wyrm') && m.hp > 0) || null;
+// The Ashen Wyrm, boss 3 (plan section 3: "a long segmented dragon that swims through ash; summoned with a crafted
+// ember idol at the bottom of the world"). Its head and the coils behind it pass through rock as through air. It
+// comes at you in a long curve (it can only turn so fast), goes by, and comes round again; the coils follow the path
+// the head took. Head and coils hurt by touch; a blow to any of them is a blow to the Wyrm (one at a time). Now and
+// then it spits embers that fall. Under half its health it is faster and turns tighter. It leaves when you fall or
+// are far away.
+export const WYRM = Object.freeze({
+	W: 28, H: 28, HP: 1000, DMG: 30, DEF: 6, COIL: 22, COIL_DMG: 12,
+	COILS: 9, GAP: 9,                      // coils behind the head; ticks of the head's path between one and the next
+	SPEED: 640, SPEED_FAST: 780, TURN: 3, TURN_FAST: 4, PASS: 75,   // subpixels a tick; 1/256 turns a tick; ticks it holds its line after going by
+	SPIT: 330, EMBERS: 3, EMBER_DMG: 20,
+	FAR: 110, COINS: 500, SCALES: 12,
+});
+export const wyrmOf = (s) => s.mobs.find((m) => m.k === 'wyrm' && m.hp > 0) || null;
+/** The Wyrm rises from under tile (tx, ty). -> its head, or null (it is here already) */
+export function callWyrm(s, spawnMob, tx, ty) {
+	if (wyrmOf(s)) return null;
+	const head = spawnMob(s, 'wyrm', tx, ty);
+	head.a = 192; head.cd = 0; head.spit = WYRM.SPIT; head.trail = [head.x + WYRM.W * 128, head.y + WYRM.H * 128];
+	for (let i = 0; i < WYRM.COILS; i++) { const b = spawnMob(s, 'wyrmbody', tx, ty); b.head = head.id; b.i = i; }
+	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The ash heaves. The Ashen Wyrm rises.', 'hurt');
+	return head;
+}
+function thinkWyrm(s, m, d) {
+	const p = s.p, w = d.w * SUB, h = d.h * SUB, cx = m.x + (w >> 1), cy = m.y + (h >> 1), dx = p.x + (M.W >> 1) - cx, dy = p.y + (M.H >> 1) - cy;
+	const fast = m.hp * 2 <= d.hp, speed = fast ? WYRM.SPEED_FAST : WYRM.SPEED;
+	if (m.cd > 0) m.cd--;
+	else {
+		// it turns towards you, only so fast (which side you are on of the way it is heading)
+		const cross = cos(m.a) * dy - sin(m.a) * dx;
+		m.a = (m.a + (cross > 0 ? 1 : -1) * (fast ? WYRM.TURN_FAST : WYRM.TURN)) & 255;
+		if (Math.abs(dx) < 2 * TS && Math.abs(dy) < 2 * TS) m.cd = WYRM.PASS;   // it has reached you: it goes by, and comes round again
+	}
+	m.vx = fdiv(cos(m.a) * speed, 256); m.vy = fdiv(sin(m.a) * speed, 256); m.face = m.vx < 0 ? -1 : 1; m.blocked = 0;
+	m.trail.push(cx, cy);
+	const keep = 2 * (WYRM.COILS * WYRM.GAP + 2); if (m.trail.length > keep) m.trail.splice(0, m.trail.length - keep);
+	if (--m.spit <= 0) {
+		m.spit = fast ? fdiv(WYRM.SPIT * 2, 3) : WYRM.SPIT;
+		if (!boxHits(s.tiles, m.x, m.y, w, h)) for (let i = 0; i < WYRM.EMBERS; i++) s.thorns.push({ x: cx, y: cy, vx: fdiv(dx, 50) + (i - 1) * 160, vy: -700 - i * 90, t: HART.THORN_LIFE, dmg: WYRM.EMBER_DMG, by: 'the Ashen Wyrm', ember: 1 });
+	}
+}
+function thinkCoil(s, m, d) {
+	const head = s.mobs.find((q) => q.id === m.head && q.hp > 0);
+	if (!head) { m.hp = -1; return; }
+	const at = Math.max(0, head.trail.length - 2 - 2 * (m.i + 1) * WYRM.GAP);
+	m.x = head.trail[at] - d.w * 128; m.y = head.trail[at + 1] - d.h * 128; m.vx = 0; m.vy = 0; m.face = head.face;
+}
+function wyrmDown(s, m, tx, ty) {
+	s.beaten.wyrm = (s.beaten.wyrm || 0) + 1;
+	if (s.marks) s.marks.wyrm = s.marks.wyrm || s.t || 1;
+	const px = fdiv(s.p.x, TS), py = fdiv(s.p.y + M.H - 1, TS);   // (it may fall inside rock: what it leaves is brought to your feet)
+	s.drops.push({ x: px, y: py, k: 'coin', n: WYRM.COINS }, { x: px, y: py, k: 'wyrm_scale', n: WYRM.SCALES });
+	s.thorns = [];
+	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The Ashen Wyrm is slain!', 'good');
+}
 export const blightOf = (s) => s.mobs.find((m) => m.k === 'blightheart' && m.hp > 0) || null;
 /** The Blight Heart wakes with its feet on the floor of tile (tx, ty). -> it, or null (it is awake already) */
 export function callBlight(s, spawnMob, tx, ty) {
@@ -86,8 +141,8 @@ function blightDown(s, m, tx, ty) {
 	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The Blight Heart is still!', 'good');
 }
 /** A boss's mind, and its end (creatures.js calls these for whichever it is). */
-export function thinkBoss(s, m, d, spawnMob) { if (m.k === 'blightheart') thinkBlight(s, m, d, spawnMob); else thinkHart(s, m, d); }
-export function bossDown(s, m, tx, ty) { if (m.k === 'blightheart') blightDown(s, m, tx, ty); else hartDown(s, m, tx, ty); }
+export function thinkBoss(s, m, d, spawnMob) { if (m.k === 'blightheart') thinkBlight(s, m, d, spawnMob); else if (m.k === 'wyrm') thinkWyrm(s, m, d); else if (m.k === 'wyrmbody') thinkCoil(s, m, d); else thinkHart(s, m, d); }
+export function bossDown(s, m, tx, ty) { if (m.k === 'blightheart') blightDown(s, m, tx, ty); else if (m.k === 'wyrm') wyrmDown(s, m, tx, ty); else hartDown(s, m, tx, ty); }
 
 const roll = (s, n) => { const r = new Rng(s.rng), v = r.next(); s.rng = r.state; return fdiv(v % 65536 * n, 65536); };
 const approach = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by));
@@ -175,6 +230,7 @@ export function stepBoss(s, spawnMob) {
 		const tx = clamp(fdiv(p.x, TS), 0, s.w - 1), ty = fdiv(p.y, TS);
 		if (layerAt(s.world, tx, ty) === 'surface' && callHart(s, spawnMob, 1)) s.hartDay = dayOf(s);
 	}
+	{ const wy = wyrmOf(s); if (wy && (s.dead > 0 || Math.abs(wy.x - p.x) > WYRM.FAR * TS || Math.abs(wy.y - p.y) > WYRM.FAR * TS)) { wy.hp = -1; s.mobs = s.mobs.filter((q) => q !== wy && q.k !== 'wyrmbody'); s.thorns = []; note(s, (p.x >> 8) + 6, (p.y >> 8) - 14, 'The Ashen Wyrm sinks back into the ash.', 'hurt'); } }
 	// thorns: they fall, and prick
 	for (const a of s.thorns) {
 		a.vy += a.g === undefined ? HART.THORN_G : a.g; a.t--;   // (a blight bolt flies straight)
