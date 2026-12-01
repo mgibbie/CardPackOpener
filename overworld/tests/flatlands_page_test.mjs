@@ -341,6 +341,32 @@ try {
 		A(turn.turned === 1 && turn.shown && turn.title === 'The world has turned' && /minutes in this world/.test(turn.stats) && turn.paused && !on.shown && !on.paused && t.errors.length === 0, 'the Wyrm slain on the page: the Turning\'s screen tells the tale so far; Z plays on, the world unpaused; no errors', J([turn, on]) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
+	// ---------- 7e. the map: M shows what you have seen, a pixel a tile; the rest is dark
+	{
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 1280, height: 720 });
+		await t.settled(); await t.frames(10);
+		const walked = await t.F(() => { const f = window.__flatlands, s = f.state(); f.pause(); const n0 = s.seen.size; f.tick(600, 'right'); document.getElementById('fl-pause').hidden = true; return { n0, n1: s.seen.size, chunks: s.tiles.chunks.length }; });
+		await t.F(() => window.__flatlands.resume()); await t.frames(3);
+		await t.page.keyboard.press('KeyM'); await t.frames(4);
+		const shown = await t.F(() => {
+			const f = window.__flatlands, c = document.getElementById('fl-map-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+			let lit = 0, red = 0; for (let i = 0; i < d.length; i += 4) { if (d[i] > 40 || d[i + 1] > 40 || d[i + 2] > 40) lit++; if (d[i] > 230 && d[i + 1] < 100 && d[i + 2] < 100) red++; }
+			return { open: !document.getElementById('fl-map').hidden, paused: f.paused(), lit, total: d.length / 4, red, note: document.getElementById('fl-map-note').textContent };
+		});
+		A(walked.n0 >= 4 && walked.n1 > walked.n0 && walked.n1 < walked.chunks / 20, 'the view marks what it shows as seen: ' + walked.n0 + ' chunks at the start, ' + walked.n1 + ' after a walk (of ' + walked.chunks + ')', J(walked));
+		A(shown.open && shown.paused && shown.lit > 3000 && shown.lit < shown.total * 0.9 && shown.red >= 20 && /^You have seen \d+% of this world\./.test(shown.note), 'M opens the map: what was seen is drawn (' + shown.lit + ' pixels lit of ' + shown.total + '), the rest is dark, and you are the red mark', J(shown));
+		await t.page.keyboard.press('KeyM'); await t.frames(3);
+		const shut = await t.F(() => ({ open: !document.getElementById('fl-map').hidden, paused: window.__flatlands.paused() }));
+		await t.page.keyboard.press('Enter'); await t.frames(3);
+		await t.F(() => document.getElementById('fl-map-btn').click()); await t.frames(3);
+		const viaMenu = await t.F(() => !document.getElementById('fl-map').hidden && document.getElementById('fl-pause').hidden);
+		await t.page.keyboard.press('KeyX'); await t.frames(3);
+		const back = await t.F(() => ({ open: !document.getElementById('fl-map').hidden, paused: window.__flatlands.paused() }));
+		A(!shut.open && !shut.paused && viaMenu && !back.open && !back.paused && t.errors.length === 0, 'M closes it and the world goes on; the pause menu\'s Map opens it too, and X closes it; no errors', J([shut, viaMenu, back]) + t.errors.slice(0, 2).join(' | '));
+		const kept = await t.F(() => { const f = window.__flatlands, E = f.E, s = f.state(), b = E.restore(JSON.parse(JSON.stringify(E.snapshot(s)))); return b.seen.size === s.seen.size; });
+		A(kept, 'what you have seen is kept through a save');
+		await t.page.close();
+	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
 	{
 		const t = await open('/flatlands/?seed=7&calm=1', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
