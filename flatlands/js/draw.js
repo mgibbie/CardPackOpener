@@ -14,6 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
+import { bodies } from './seats.js';
 import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName, PETS, weatherAt } from './engine.js';
 
 const C = {
@@ -267,6 +268,7 @@ export function makeRenderer(canvas) {
 		}
 		const pc = { x: Math.floor((s.p.x + M.W / 2) / 256 / T), y: Math.floor((s.p.y + M.H / 2) / 256 / T) };
 		src.push({ x: pc.x, y: pc.y, level: gearOf(s).light ? 250 : 190 });   // (you are never quite blind)
+		if (s.seats) for (const b of bodies(s)) if (b !== s && !b.gone) src.push({ x: Math.floor((b.p.x + M.W / 2) / 256 / T), y: Math.floor((b.p.y + M.H / 2) / 256 / T), level: 190 });   // (nor are the others)
 		light.compute(x0, y0, (x, y) => isSolid(s.tiles.get(x, y)), src, { fall: 18, wallFall: 52 });
 		const d = lpix.data;
 		for (let i = 0; i < light.v.length; i++) { const v = light.v[i]; d[i * 4] = 6; d[i * 4 + 1] = 8; d[i * 4 + 2] = 18; d[i * 4 + 3] = v >= 235 ? 0 : Math.min(240, 255 - v); }
@@ -274,11 +276,13 @@ export function makeRenderer(canvas) {
 		ctx.imageSmoothingEnabled = true;
 		ctx.drawImage(lightCanvas, x0 * T - camX, y0 * T - camY, light.w * T, light.h * T);
 	}
-	function body(s, camX, camY, time) {
-		const p = s.p, x = p.x / 256 - camX, y = p.y / 256 - camY + ease, w = M.W / 256, hgt = M.H / 256;
+	// (s: a body. Yours is the state; another player's is theirs, drawn in their seat's colour)
+	const TUNIC = ['#e8734a', '#4a9ae8', '#6cc04a', '#c96ad8'];
+	function body(s, camX, camY, time, seat = 0, lift = ease) {
+		const p = s.p, x = p.x / 256 - camX, y = p.y / 256 - camY + lift, w = M.W / 256, hgt = M.H / 256;
 		const air = p.mode === 'air', stretch = air ? Math.max(-2, Math.min(3, -p.vy / 400)) : 0, walk = p.mode === 'ground' && p.vx ? Math.sin(time * 0.02) * 2.2 : 0;
 		ctx.fillStyle = '#3d4a6b'; blob(ctx, x + 1 + walk * 0.5, y + hgt - 9, 4, 9, 1, 1, 2, 2); blob(ctx, x + w - 5 - walk * 0.5, y + hgt - 9, 4, 9, 1, 1, 2, 2);   // legs
-		ctx.fillStyle = '#e8734a'; blob(ctx, x - 1 + stretch * 0.3, y + 9 - stretch, w + 2 - stretch * 0.6, 13 + stretch, 5, 5, 4, 4);   // tunic
+		ctx.fillStyle = TUNIC[seat] || TUNIC[0]; blob(ctx, x - 1 + stretch * 0.3, y + 9 - stretch, w + 2 - stretch * 0.6, 13 + stretch, 5, 5, 4, 4);   // tunic
 		ctx.fillStyle = '#ffd9b0'; disc(ctx, x + w / 2, y + 6 - stretch, 6);   // head
 		ctx.fillStyle = '#6b4226'; ctx.beginPath(); ctx.arc(x + w / 2, y + 5 - stretch, 6.2, Math.PI, 0); ctx.fill();   // hair
 		ctx.fillStyle = '#2b2b3a'; disc(ctx, x + w / 2 + p.face * 2.6, y + 6.5 - stretch, 1.1);   // eye
@@ -448,7 +452,15 @@ export function makeRenderer(canvas) {
 			caches.walls.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
 			caches.tiles.draw(ctx, camX * k, camY * k, VIEW_W * k, VIEW_H * k);
 			ctx.setTransform(k, 0, 0, k, 0, 0);
-			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
+			// the others in this world (co-op): each in their colour, their name over them, their familiars beside them
+			if (s.seats) bodies(s).forEach((b, i) => {
+				if (b === s || b.gone || b.dead > 0) return;
+				body(b, camX, camY, time, i, 0);
+				for (const q of b.pets) { const d = PETS[q.k], x = q.x / 256 - camX, y = q.y / 256 - camY; ctx.fillStyle = q.k === 'moonmoth' ? 'rgba(191, 224, 255, 0.8)' : '#8fdc6a'; blob(ctx, x, y + 1, d.w, d.h - 1, 5, 5, 3, 3); }
+				const name = (o.names && o.names[i]) || 'P' + (i + 1), nx = b.p.x / 256 + 6 - camX, ny = b.p.y / 256 - 6 - camY;
+				ctx.font = font(10); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(0, 0, 0, 0.7)'; ctx.fillText(name, nx + 1, ny + 1); ctx.fillStyle = TUNIC[i] || '#ffffff'; ctx.fillText(name, nx, ny);
+			});
+			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time, s.seats ? s.me : 0);   // (it blinks while nothing can hurt it)
 			if (s.fish && s.fish.st) { const p = s.p, x0 = p.x / 256 + 6 + p.face * 6 - camX, y0 = p.y / 256 + 6 - camY, bob = s.fish.st === 2 ? Math.sin(time * 0.05) * 2.5 : Math.sin(time * 0.004) * 0.8, x1 = s.fish.tx * T + 8 - camX, y1 = s.fish.ty * T + 3 + bob - camY; ctx.strokeStyle = 'rgba(240, 240, 240, 0.8)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - 14, x1, y1); ctx.stroke(); ctx.fillStyle = s.fish.st === 2 ? '#ff5a4a' : '#ffffff'; disc(ctx, x1, y1, 2.2); ctx.fillStyle = '#e8504a'; disc(ctx, x1, y1 - 1, 1.2); }
 			if (s.hook.st) { const p = s.p, x0 = p.x / 256 + 6 - camX, y0 = p.y / 256 + 12 - camY, x1 = s.hook.x / 256 - camX, y1 = s.hook.y / 256 - camY; ctx.strokeStyle = '#d9b77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.fillStyle = '#b9c0cc'; disc(ctx, x1, y1, 2.5); }
 			folk(s, camX, camY, time);

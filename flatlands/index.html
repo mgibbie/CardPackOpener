@@ -11,7 +11,7 @@
 	<meta name="theme-color" content="#6fb4ee">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/flatlands.css?v=9">
+	<link rel="stylesheet" href="css/flatlands.css?v=10">
 </head>
 <body class="bal-page fl-page">
 	<div id="fl-view"><canvas id="fl-canvas" width="640" height="360" aria-label="Flatlands"></canvas></div>
@@ -73,6 +73,7 @@
 				<a class="bal-btn bal-blue" id="fl-last" hidden>Watch the last replay</a>
 				<button class="bal-btn bal-green" id="fl-take" hidden>Play the account's world here</button>
 				<button class="bal-btn bal-orange" id="fl-send" hidden>Keep this world on the account</button>
+				<a class="bal-btn bal-blue" id="fl-coop-link" href="/flatlands/?coop=1">Play together</a>
 				<button class="bal-btn bal-red" id="fl-new">New world</button>
 			</div>
 			<div id="fl-help" hidden>
@@ -90,6 +91,7 @@
 					<tr><th>Fish</th><td>a fishing rod in hand and bait in the pack: Use on water to cast, Use again when it bites</td></tr>
 					<tr><th>Build a home for someone</th><td>a closed room, 6 by 10, with a wall behind, a door, a light, a table and a chair. Home? in the pack says what is missing</td></tr>
 					<tr><th>Map</th><td>M, or Map in the pause menu: what you have seen of the world</td></tr>
+					<tr><th>Play together</th><td>Play together in the pause menu: 2 to 4 players in the host's world, each with their own character</td></tr>
 					<tr><th>Pause</th><td>Enter · Start · ❚❚</td></tr>
 				</table>
 				<p class="fl-note">Hold the pick on a tile to mine it. Blocks go down beside another block or on a wall behind. The hammer cuts a block into a slope or a half, and takes up furniture, doors and walls. Wood makes a workbench; a workbench makes the rest. A fall of more than 25 tiles hurts. If you die, half your coins wait where you fell and you wake at your bed. With no mouse, the cursor finds the tile in the way you push.</p>
@@ -100,7 +102,7 @@
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Flatlands needs JavaScript.</p></noscript>
 	<!-- a replay's or a watched world's bar (js/watch.js fills it) -->
 	<div id="fl-bar" hidden></div>
-	<script type="module" src="js/boot.js?v=1"></script>
+	<script type="module" src="js/boot.js?v=2"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>
