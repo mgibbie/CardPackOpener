@@ -43,7 +43,8 @@ export function describe(key, m = '') {
 	if (it.crate) bits.push('opened from the hand');
 	if (it.purify) bits.push('thrown at the cursor, it turns withered ground back');
 	if (it.calls) bits.push('used from the hand, it calls a ' + it.calls + ' to fight beside you', it.mana + ' mana');
-	if (it.summon) bits.push(it.summon === 'wyrm' ? 'used from the hand in the Ashen Depths, it calls the Ashen Wyrm' : 'used from the hand, it calls the Bramble Hart');
+	if (it.summon === 'blight') bits.push('used from the hand in the Withering, it wakes the Blight Heart again');
+	else if (it.summon) bits.push(it.summon === 'wyrm' ? 'used from the hand in the Ashen Depths, it calls the Ashen Wyrm' : 'used from the hand, it calls the Bramble Hart');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');
 	return modName(m, it.name) + (bits.length ? ': ' + bits.join(', ') : '');
