@@ -21,7 +21,7 @@ let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
 const hash = (w) => { let h = 0x811c9dc5; for (const arr of [w.tiles, w.walls, w.liquid]) for (let i = 0; i < arr.length; i++) { h ^= arr[i] & 255; h = Math.imul(h, 0x01000193); h ^= arr[i] >>> 8; h = Math.imul(h, 0x01000193); } return h >>> 0; };
 
-const PIN = [3372947525, 884, 139, 70, 2265, 1259, 1111];   // seed 1 on generator 1: [hash, start x, start y, chests, copperleaf cells, the Withering's centre, the lair's x]
+const PIN = [1034293765, 884, 139, 70, 2265, 1259, 1111];   // seed 1 on generator 1: [hash, start x, start y, chests, copperleaf cells, the Withering's centre, the lair's x]
 const N = Number(process.argv[2]) || 200, t0 = Date.now();
 const bad = { problems: [], regions: [], start: [], wither: [], places: [], ore: [], finds: [], reach: [], leaks: [], slopes: [], cells: [] };
 const seen = { isles: new Set(), flips: new Set() };

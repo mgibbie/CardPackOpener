@@ -25,6 +25,7 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 	let tier = 0, grew = true; const firstAt = {};
 	const add = (k, why) => { if (ITEMS[k] && !got.has(k)) { got.add(k); order.push(k); firstAt[k] = why; grew = true; } };
 	for (const lines of Object.values(LT.TABLES)) for (const [k] of lines) if (!RECIPES.some((r) => r.out === k) && !KINDS.some((kk) => kk.drop === k)) add(k, 'loot');   // (what only chests hold)
+	for (const q of E.STOCK) add(q.k, 'bought from the ' + q.who);   // (and what people sell)
 	for (const m of Object.values(E.MOBS)) if (m.drop) add(m.drop[0], 'left by a ' + m.name);
 	while (grew) {
 		grew = false;
@@ -43,7 +44,7 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 {
 	const outs = RECIPES.map((r) => r.out + '@' + r.at + ':' + J(r.need)), stations = new Set(RECIPES.map((r) => r.at));
 	A(RECIPES.length >= 70 && new Set(outs).size === outs.length && RECIPES.every((r) => r.n >= 1 && r.need.length >= 1 && r.need.every(([k, n]) => ITEMS[k] && n >= 1 && k !== r.out) && ITEMS[r.out] && r.n <= ITEMS[r.out].max), `${RECIPES.length} recipes: each makes a real item from real items, none twice, none from itself`);
-	A(J([...stations].sort()) === J(['', 'anvil', 'furnace', 'workbench']) && STATIONS.every((st) => RECIPES.some((r) => r.out === st) && KINDS[K[st]].station === st), 'made by hand, at the workbench, the furnace or the anvil; each station is itself made and is a tile that says so');
+	A(J([...stations].sort()) === J(['', 'anvil', 'furnace', 'pot', 'workbench']) && STATIONS.every((st) => RECIPES.some((r) => r.out === st) && KINDS[K[st]].station === st) && KINDS[K.pot].station === 'pot' && E.STOCK.some((q) => q.k === 'pot' && q.who === 'herbalist'), 'made by hand, at the workbench, the furnace, the anvil or the brewing pot; each station is itself made (the pot is sold by the Herbalist) and is a tile that says so');
 	A(RECIPES[0].out === 'torch' && RECIPES[2].out === 'workbench' && RECIPES[46].out === 'copper_bar', 'the list only grows at its end (a recipe\'s number is in the input tape): the first ones are where they were', J([RECIPES[0].out, RECIPES[2].out, RECIPES[46].out]));
 	const armour = Object.values(ITEMS).filter((i) => i.armour), sets = [...new Set(armour.map((i) => i.set))];
 	A(armour.length === 9 && sets.every((st) => IT.ARMOUR_SLOTS.every((sl) => armour.some((i) => i.set === st && i.armour === sl)) && IT.SET_BONUS[st] > 0) && ['blade', 'bow'].every((wp) => Object.values(ITEMS).filter((i) => i.weapon === wp).length >= 4) && Object.values(ITEMS).filter((i) => i.weapon === 'bow').every((b) => Object.values(ITEMS).some((am) => am.ammo === b.ammo && am.key !== b.key && !am.weapon)), 'three sets of armour, each helm, chest and legs with a set bonus; blades and bows, and every bow has something to shoot');

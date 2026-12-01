@@ -19,6 +19,8 @@ export function smartAim(s, dir) {
 	const far = fdiv(R.REACH, T);
 	const inReach = (tx, ty) => { const ex = tx * T + 8 - c.x, ey = ty * T + 8 - c.y; return ex * ex + ey * ey <= R.REACH * R.REACH; };
 	const out = (tx, ty) => ({ ax: tx * T + 8 - c.x, ay: ty * T + 8 - c.y });
+	// someone just ahead, and nothing to fight: Use talks to them
+	if (!dy && !(it && it.weapon && s.mobs.length)) for (const f of s.folk) { const fx = (f.x >> 8) + 6 - c.x, fy = (f.y >> 8) + 13 - c.y; if (!f.away && Math.sign(fx) === dx && Math.abs(fx) <= 2 * T + 8 && Math.abs(fy) <= T) return { ax: fx, ay: fy }; }
 	// a weapon in hand: the nearest creature, if one is near (a bow is aimed at it, a blade swung its way)
 	if (it && it.weapon) {
 		let best = null, far = 12 * T;

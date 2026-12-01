@@ -11,6 +11,9 @@
 //   act(OPS.STACK)               "quick stack": what the pack holds (not the hotbar) goes into nearby chests that hold its kind
 //   act(OPS.TRASH, slot)         throws a stack away
 //   act(OPS.SORT)                tidies the pack (not the hotbar): stacks joined, in the items' own order
+//   act(OPS.BUY, line, n)        n of a line of someone's stock (shop.js), while you are talking to them
+//   act(OPS.SELL, slot, n)       n from a slot of the pack, to whoever you are talking to
+//   (CLOSE also ends a talk)
 // Slots are numbered: 0 .. 59 the pack (0 .. 9 the hotbar), 60 .. 68 worn (helm, chest, legs, five accessories, the
 // hook), 100 .. 139 the open chest.
 import { fdiv } from '../../site/plat/fixed.js';
@@ -19,9 +22,10 @@ import { M } from './move.js';
 import { ITEMS, ARMOUR_SLOTS, WORN_SLOTS, SET_BONUS, SLOTS, HOTBAR, CHEST_SLOTS, give, fits, spend, count } from './items.js';
 import { RECIPES } from './craft.js';
 import { rollChest } from './loot.js';
+import { buy, sell } from './shop.js';
 
 export const ACT = 2 ** 40;
-export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7 });
+export const OPS = Object.freeze({ MOVE: 1, HALF: 2, CRAFT: 3, CLOSE: 4, STACK: 5, TRASH: 6, SORT: 7, BUY: 8, SELL: 9 });
 export const SLOT = Object.freeze({ EQUIP: 60, CHEST: 100 });
 export const P = Object.freeze({ STATION: 4, STACK: 8, CHEST: 6 });   // tiles: a station's reach, quick stack's, how far a chest stays open
 export const act = (op, a = 0, b = 0) => ACT + op * 16777216 + a * 4096 + b;
@@ -93,7 +97,7 @@ export function chestAt(s, cell) {
 	}
 	return s.chests[cell];
 }
-export function openChest(s, x, y) { chestAt(s, y * s.w + x); s.open = y * s.w + x; s.stats.opened++; }
+export function openChest(s, x, y) { chestAt(s, y * s.w + x); s.open = y * s.w + x; s.talk = -1; s.stats.opened++; }
 /** Each tick: a chest shuts when you walk away from it, or it is gone. */
 export function tendChest(s) {
 	if (s.open < 0) return;
@@ -131,7 +135,9 @@ export function apply(s, word) {
 	if (op === OPS.MOVE) return move(s, a, b, false);
 	if (op === OPS.HALF) return move(s, a, b, true);
 	if (op === OPS.CRAFT) return craft(s, a, b);
-	if (op === OPS.CLOSE) { const was = s.open >= 0; s.open = -1; return was; }
+	if (op === OPS.CLOSE) { const was = s.open >= 0 || s.talk >= 0; s.open = -1; s.talk = -1; return was; }
+	if (op === OPS.BUY) return buy(s, a, b);
+	if (op === OPS.SELL) return sell(s, a, b);
 	if (op === OPS.STACK) return quickStack(s);
 	if (op === OPS.TRASH) { const r = ref(s, a); if (!r || !r.arr[r.i]) return false; r.arr[r.i] = null; return true; }
 	if (op === OPS.SORT) return sort(s);

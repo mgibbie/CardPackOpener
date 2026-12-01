@@ -27,6 +27,7 @@ export const N = Object.freeze({
 	LOOK: 300,               // ticks between looks for a home
 	SCAN_X: 48, SCAN_Y: 32,  // tiles from you that a door is seen
 	SAFE: 45, REGEN: 60,     // ticks unharmed after a blow; ticks a point of health
+	TALK: 3, HEAR: 7,         // tiles: how near Alt talks to someone; how far off a talk ends
 	COINS: 100, HERBS: 5,    // the Trader's and the Herbalist's conditions
 });
 export const FOLK = Object.freeze({
@@ -142,6 +143,28 @@ export function stepFolk(s) {
 export function folkAt(s, px, py) {
 	for (let i = 0; i < s.folk.length; i++) { const f = s.folk[i]; if (!f.away && px * SUB >= f.x - 4 * SUB && px * SUB < f.x + N.W + 4 * SUB && py * SUB >= f.y - 2 * SUB && py * SUB < f.y + N.H + 2 * SUB) return i; }
 	return -1;
+}
+/** The nearest person within N.TALK tiles of the body (Alt talks to them). -> index | -1 */
+export function folkNear(s) {
+	let best = -1, far = N.TALK * TS;
+	for (let i = 0; i < s.folk.length; i++) { const f = s.folk[i]; if (f.away) continue; const d = Math.max(Math.abs(f.x - s.p.x), Math.abs(f.y - s.p.y)); if (d < far) { far = d; best = i; } }
+	return best;
+}
+/** Each tick: a talk ends when you walk off, or they are gone. */
+export function tendTalk(s) {
+	if (s.talk < 0) return;
+	const f = s.folk[s.talk];
+	if (!f || f.away || Math.abs(f.x - s.p.x) > N.HEAR * TS || Math.abs(f.y - s.p.y) > N.HEAR * TS) s.talk = -1;
+}
+/** What the Wayfarer has to say just now: the next thing worth knowing. */
+export function tip(s) {
+	const has = (k) => count(s.inv, k) > 0 || s.equip.some((st) => st && st.k === k);
+	if (!s.stats.crafted) return 'Wood is the start of everything. Mine a tree for it, and a workbench is the first thing to make.';
+	if (!has('pick_copper') && !has('pick_iron')) return 'Copperleaf ore lies just under the soil. Smelt it in a furnace, and an anvil makes a pick of it that breaks ironbark.';
+	if (!s.met.trader) return 'Carry ' + N.COINS + ' coins and a Trader will come looking for a home. Chests in the caves hold coins.';
+	if (herbKinds(s) < N.HERBS) return 'Gather ' + N.HERBS + ' kinds of herb and a Herbalist will come. Each land grows its own, and the caves grow glowmoss. You have ' + herbKinds(s) + '.';
+	if (s.hpMax < 200) return 'Life shards glow red in the deep caves. Each one you use is 20 more health, for good.';
+	return 'They say something old and thorned walks the Greenreach at night, when the one it hunts is strong enough.';
 }
 /** Who is yet to come, and what each waits for (the housing screen). */
 export function waiting(s) {

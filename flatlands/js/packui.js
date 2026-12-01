@@ -6,17 +6,21 @@
 //   ½                                           the next move takes half the stack
 //   quick move (V / Y / right click)            to the chest, or out of it; armour, accessories and a hook straight on, or off
 //   a recipe                                    makes it once; C / X / right click makes all that can be made
+//   talking to someone (Use on them)            their side of the screen: what they say and sell. A line buys one;
+//                                               C / X / right click buys ten. Quick move on a thing of yours sells it.
 //   Sort, Quick stack, Bin, Close; Home? tells whether the room you stand in could be lived in, and why not
 // With the keys or a controller the arrows walk the slots and buttons; Z / A presses, X / B backs out.
 import { ITEMS, SLOTS, HOTBAR, CHEST_SLOTS, WORN_SLOTS } from './items.js';
 import { RECIPES } from './craft.js';
 import { OPS, SLOT, act, canCraft, nearStation, defence } from './pack.js';
 import { drawIcon } from './draw.js';
-import { housing } from './npc.js';
+import { housing, FOLK, tip } from './npc.js';
+import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil' };
+const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil', pot: 'a brewing pot' };
+const GREET = { trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
 const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory', hook: 'Hook' };
 const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 
@@ -47,7 +51,7 @@ export function homeText(s) {
 }
 export function makePackUI({ root, state, send, sfx, onClose }) {
 	const slots = new Map();   // slot number -> { btn, canvas, n, sig }
-	let open = false, sel = -1, half = false, focus = null, binArmed = false, recSig = '', tickN = 0, chestShown = false;
+	let open = false, sel = -1, half = false, focus = null, binArmed = false, recSig = '', tickN = 0, mode = '', talkSig = '';
 	const panel = el('div', 'bal-panel fl-pack-panel');
 	panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Pack');
 	const left = el('div', 'fl-pack-col'), right = el('div', 'fl-pack-col fl-pack-side');
@@ -74,8 +78,8 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	const sideTitle = el('h2', 'bal-h2 fl-pack-title', 'Make');
 	const chestGrid = el('div', 'fl-grid fl-chest');
 	for (let i = 0; i < CHEST_SLOTS; i++) chestGrid.append(makeSlot(SLOT.CHEST + i, 'Chest slot ' + (i + 1)));
-	const recs = el('div', 'fl-recs');
-	right.append(sideTitle, chestGrid, recs);
+	const recs = el('div', 'fl-recs'), talk = el('div', 'fl-recs fl-talk');
+	right.append(sideTitle, chestGrid, recs, talk);
 	panel.append(left, right); root.append(panel);
 
 	const stackAt = (s, id) => (id < SLOTS ? s.inv[id] : id >= SLOT.CHEST ? (s.open >= 0 && s.chests[s.open] ? s.chests[s.open][id - SLOT.CHEST] : null) : s.equip[id - SLOT.EQUIP]);
@@ -83,7 +87,8 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function setFocus(e) { if (focus) focus.classList.remove('fl-focus'); focus = e; if (e) { e.classList.add('fl-focus'); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); hint(e); } }
 	function hint(e) {
 		const s = state();
-		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)); say(st ? describe(st.k) : e.getAttribute('aria-label')); }
+		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)), sells = st && Number(e.dataset.id) < SLOTS && trades(talkingTo(s)); say(st ? describe(st.k) + (sells ? (WORTH[st.k] ? ' — sells for ' + WORTH[st.k] + (st.n > 1 ? ' each' : '') : ' — nobody buys this') : '') : e.getAttribute('aria-label')); }
+		else if (e.dataset.b != null) { const q = STOCK[Number(e.dataset.b)]; say(describe(q.k) + ' — ' + q.price + ' coins. You can buy ' + canBuy(s, Number(e.dataset.b)) + '.'); }
 		else if (e.dataset.r != null) { const r = RECIPES[Number(e.dataset.r)]; say(ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '') + ' — needs ' + needsText(r)); }
 		else if (e === bHalf) say('The next move takes half the stack.');
 		else if (e === bStack) say('Puts what the pack holds into nearby chests that hold its kind.');
@@ -109,6 +114,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function pressSlot(id, quick) {
 		const s = state(), st = stackAt(s, id);
 		binArmed = false; bBin.textContent = 'Bin';
+		if (quick && st && id < SLOTS && trades(talkingTo(s))) { if (WORTH[st.k]) { send(act(OPS.SELL, id, st.n)); sfx.play('chips1', 1.2, 0.5); } else { say('Nobody buys this.'); sfx.play('cancel', 1, 0.5); } sel = -1; return; }
 		if (quick) { const to = quickTarget(s, id); if (to >= 0) { send(act(OPS.MOVE, id, to)); sfx.play('cardSlide1', 1.1, 0.5); } sel = -1; return; }
 		if (sel < 0) { if (st) { sel = id; sfx.play('card1', 1.2, 0.4); } return; }
 		if (sel !== id) { send(act(half ? OPS.HALF : OPS.MOVE, sel, id)); sfx.play('cardSlide1', 1, 0.5); half = false; }
@@ -119,11 +125,17 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		if (n < 1) { sfx.play('cancel', 1, 0.5); return; }
 		send(act(OPS.CRAFT, i, all ? n : 1)); sfx.play('chips1', 1.1, 0.5);
 	}
+	function pressBuy(i, many) {
+		const n = canBuy(state(), i);
+		if (n < 1) { sfx.play('cancel', 1, 0.5); return; }
+		send(act(OPS.BUY, i, many ? Math.min(10, n) : 1)); sfx.play('chips1', 1.1, 0.5);
+	}
 	panel.addEventListener('click', (e) => {
 		const b = e.target.closest('button'); if (!b) return;
 		setFocus(b);
 		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), false);
 		else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), false);
+		else if (b.dataset.b != null) pressBuy(Number(b.dataset.b), false);
 		else if (b === bHalf) half = !half;
 		else if (b === bSort) { send(act(OPS.SORT)); sel = -1; }
 		else if (b === bStack) { send(act(OPS.STACK)); sel = -1; }
@@ -133,7 +145,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	});
 	panel.addEventListener('contextmenu', (e) => {
 		const b = e.target.closest('button'); e.preventDefault(); if (!b) return;
-		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), true); else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), true);
+		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), true); else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), true); else if (b.dataset.b != null) pressBuy(Number(b.dataset.b), true);
 	});
 	panel.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') hint(b); });
 
@@ -165,13 +177,39 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		}
 		if (focus && !focus.isConnected) setFocus(grid.firstChild);
 	}
+	/** Someone you are talking to: what they say, what they sell; the Wayfarer tells what the thing you picked makes. */
+	function paintTalk(s, who) {
+		const coins = s.inv.reduce((n, st) => n + (st && st.k === 'coin' ? st.n : 0), 0), picked = sel >= 0 && stackAt(s, sel) ? stackAt(s, sel).k : '';
+		const lines = STOCK.map((q, i) => (q.who === who ? i : -1)).filter((i) => i >= 0);
+		const sig = who + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
+		if (sig === talkSig) return;
+		const keep = focus && focus.dataset.b != null ? focus.dataset.b : null;
+		talkSig = sig; talk.textContent = '';
+		talk.append(el('p', 'fl-note fl-say', who === 'wayfarer' ? tip(s) : GREET[who] || ''));
+		if (lines.length) talk.append(el('p', 'fl-note fl-coins', 'You have ' + coins + ' coin' + (coins === 1 ? '' : 's') + '.'));
+		for (const i of lines) {
+			const q = STOCK[i], b = el('button', 'fl-rec fl-nav' + (canBuy(s, i) > 0 ? '' : ' fl-dim')); b.dataset.b = String(i);
+			const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), q.k, 0, 0, 48);
+			const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[q.k].name), el('span', 'fl-rec-need', q.price + ' coin' + (q.price === 1 ? '' : 's')));
+			b.append(c, text); talk.append(b);
+			if (keep === String(i)) setFocus(b);
+		}
+		if (who === 'wayfarer') {
+			const uses = picked ? RECIPES.filter((r) => r.need.some(([k]) => k === picked)) : [];
+			talk.append(el('p', 'fl-note fl-uses', !picked ? 'Pick a thing in your pack, and I will tell you what is made with it.' : uses.length ? ITEMS[picked].name + ' goes into:' : 'Nothing I know of is made with ' + ITEMS[picked].name.toLowerCase() + '.'));
+			for (const r of uses) { const row = el('div', 'fl-rec fl-use'); const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), r.out, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '')), el('span', 'fl-rec-need', needsText(r))); row.append(c, text); talk.append(row); }
+		}
+		if (focus && !focus.isConnected) setFocus(grid.firstChild);
+	}
 	function paint() {
-		const s = state(), chest = s.open >= 0 && !!s.chests[s.open];
+		const s = state(), chest = s.open >= 0 && !!s.chests[s.open], who = talkingTo(s);
 		for (const id of slots.keys()) if (id < SLOT.CHEST || chest) paintSlot(s, id);
-		if (chest !== chestShown) { chestShown = chest; chestGrid.hidden = !chest; recs.hidden = chest; sideTitle.textContent = chest ? 'Chest' : 'Make'; if (focus && !focus.offsetParent) setFocus(grid.firstChild); }
+		const m = who ? 'talk:' + who : chest ? 'chest' : 'make';
+		if (m !== mode) { mode = m; talkSig = ''; chestGrid.hidden = m !== 'chest'; recs.hidden = m !== 'make'; talk.hidden = !who; sideTitle.textContent = who ? FOLK[who].name : chest ? 'Chest' : 'Make'; if (focus && !focus.offsetParent) setFocus(grid.firstChild); }
+		if (who) paintTalk(s, who);
 		def.textContent = 'Defence ' + defence(s);
 		bHalf.classList.toggle('fl-on', half);
-		if (!chest && tickN++ % 10 === 0) paintRecipes(s);
+		if (m === 'make' && tickN++ % 10 === 0) paintRecipes(s);
 	}
 	/** The nearest thing to walk to in a direction. */
 	function walk(dir) {
@@ -191,7 +229,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	const api = {
 		isOpen: () => open,
 		selected: () => sel,
-		open() { if (open) return; open = true; sel = -1; half = false; binArmed = false; recSig = ''; tickN = 0; for (const v of slots.values()) v.sig = null; chestShown = !(state().open >= 0); root.hidden = false; paint(); setFocus(grid.firstChild); },
+		open() { if (open) return; open = true; sel = -1; half = false; binArmed = false; recSig = ''; tickN = 0; for (const v of slots.values()) v.sig = null; mode = ''; root.hidden = false; paint(); setFocus(grid.firstChild); },
 		close() { if (!open) return; open = false; root.hidden = true; if (onClose) onClose(); },
 		frame() { if (open) paint(); },
 		/** A key's or a controller's action while the pack is open. -> true (it is always the pack's) */
@@ -200,7 +238,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 			else if (a === 'confirm') { if (focus) focus.click(); }
 			else if (a === 'cancel') { if (sel >= 0) { sel = -1; sfx.play('cancel', 1, 0.5); } else api.close(); }
 			else if (a === 'context') { if (focus && focus.dataset.id != null) pressSlot(Number(focus.dataset.id), true); else api.close(); }
-			else if (a === 'secondary') { if (focus && focus.dataset.r != null) pressRecipe(Number(focus.dataset.r), true); else half = !half; }
+			else if (a === 'secondary') { if (focus && focus.dataset.r != null) pressRecipe(Number(focus.dataset.r), true); else if (focus && focus.dataset.b != null) pressBuy(Number(focus.dataset.b), true); else half = !half; }
 			else if (a === 'menu' || a === 'select') api.close();
 			return true;
 		},

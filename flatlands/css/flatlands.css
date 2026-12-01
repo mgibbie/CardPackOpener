@@ -72,6 +72,9 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-rec-need { font-size: 13px; color: var(--bal-text-muted, #b9c4c7); }
 .fl-rec-n { font-size: 14px; color: #9be28f; pointer-events: none; }
 .fl-rec.fl-dim { opacity: 0.5; }
+.fl-talk .fl-note { margin: 2px 4px; }
+.fl-say { font-size: 16px; color: #fff3c4; }
+.fl-use { cursor: default; border-style: dashed; }
 .fl-pack-panel .fl-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 1px; z-index: 1; }
 #fl-pack-btn { position: fixed; z-index: 21; right: calc(max(10px, env(safe-area-inset-right)) + 104px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 18px; }
 @media (max-width: 900px) { .fl-pack-panel { --slot: 30px; gap: 10px; padding: 6px 10px; } .fl-pack-col { gap: 5px; } .fl-info { min-height: 1.3em; } .fl-pack-title { font-size: 18px; } .fl-recs { max-height: calc(var(--slot) * 6 + 30px); } }
