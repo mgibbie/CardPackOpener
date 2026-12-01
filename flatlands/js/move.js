@@ -10,7 +10,7 @@
 // stood on from above and dropped through with Down; ropes and vines climbed; water swum in; ice that barely grips.
 // The numbers are M below; overworld/tests/flatlands_move_test.mjs measures what they add up to.
 import { SUB, fdiv, approach, sign } from '../../site/plat/fixed.js';
-import { T, FULL, KINDS, WATER, HONEYSAP, isSolid, isClimb, isPlatform, shapeOf, topAt, liquidKind } from './tiles.js';
+import { T, FULL, KINDS, WATER, HONEYSAP, isSolid, isClimb, isPlatform, shapeOf, topAt, liquidKind, liquidLevel } from './tiles.js';
 
 const TS = T * SUB;   // a tile, in subpixels
 export const M = Object.freeze({
@@ -131,7 +131,7 @@ export function stepPlayer(p, env, held, hit) {
 	p.lift = 0; p.fell = 0;
 	const dir = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
 	if (dir) p.face = dir;
-	const c = centreTile(p), wet = liquidKind(env.liquid(c.x, c.y));
+	const c = centreTile(p), lq = env.liquid(c.x, c.y), wet = liquidLevel(lq) >= 4 ? liquidKind(lq) : 0;   // (half a tile deep at the body's middle: a film on the floor is walked through)
 	p.swim = wet === WATER || wet === HONEYSAP ? wet : 0;
 	const slow = p.swim === HONEYSAP ? M.SAP * 2 : p.swim ? 2 : 1;
 

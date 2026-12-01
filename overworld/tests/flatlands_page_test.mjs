@@ -253,6 +253,18 @@ try {
 			return { still, dug, mined: s.stats.mined - mined0, tick: ms[150], k: f.scale() };
 		});
 		A(cost.k === 3 && cost.still === 0 && cost.mined === 1 && cost.dug >= 1 && cost.dug <= 6 && cost.tick < 4, `drawing is cached: a still view redraws no chunk, a mined tile redraws ${cost.dug}; a tick of the rules takes ${cost.tick.toFixed(2)} ms`, J(cost));
+		// ---------- 7b. liquid let go in view: it flows on the page, is drawn as it goes, and costs nothing once still
+		const wet = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E, v0 = E.volume(s)[1];
+			const tx = Math.floor(s.p.x / 4096) + 4, ty = Math.floor(s.p.y / 4096) - 3;
+			for (let x = tx; x < tx + 3; x++) for (let y = ty; y < ty + 2; y++) if (!s.tiles.get(x, y)) E.setLiquid(s, x, y, 16 + 8);   // water, full
+			const put = E.volume(s)[1] - v0, r0 = f.frames().redraws;
+			let n = 0; while (s.flow.size && n < 3000) { f.tick(1, ''); f.draw(); n++; }
+			const flowing = f.frames().redraws - r0, r1 = f.frames().redraws;
+			for (let i = 0; i < 30; i++) { f.tick(1, ''); f.draw(); }
+			return { put, kept: E.volume(s)[1] - v0, n, flowing, after: f.frames().redraws - r1, left: s.flow.size, up: s.liquid.get(tx, ty) };
+		});
+		A(wet.put >= 16 && wet.kept === wet.put && wet.left === 0 && wet.n > 4 && wet.up === 0 && wet.flowing >= 2 && wet.after === 0, `water let go in the air falls and comes to rest (${wet.n} ticks), drawn as it goes (${wet.flowing} chunk redraws), and a still pool redraws nothing`, J(wet));
 		await t.page.close();
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake

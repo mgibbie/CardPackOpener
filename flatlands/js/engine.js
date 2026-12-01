@@ -15,6 +15,7 @@
 // blocks, trees that come down whole, sand that falls.
 // Stage 3: health, harm, death and the day (vitals.js); creatures, blades and bows (creatures.js); accessories
 // that change how the body moves (move.js reads gearOf()) and the grappling hook (hook.js).
+// Stage 4: liquids that flow (liquid.js): a tile that changes wakes the liquid beside it.
 // Stage 2: the pack, chests, what is worn and crafting (pack.js: these come in as ACTION WORDS); walls put up and
 // taken down; doors; furniture, which a hammer takes up in one blow.
 //   Use on a chest or a door works it (a chest opens, a door swings) unless a hammer is in hand. Alt always does.
@@ -29,6 +30,7 @@ import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearSta
 import { RECIPES } from './craft.js';
 import { H, newHook, stepHook, hookWorn } from './hook.js';
 import { MOBS, C, spawnMob, stepMobs, attack, hitMob, kindFor } from './creatures.js';
+import { L, stir, setLiquid, stepLiquid, volume } from './liquid.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, tickVitals, useBed, consume } from './vitals.js';
 
 export const RULES_REV = 1;   // the rules a game is played on (a saved game keeps its own)
@@ -88,6 +90,7 @@ export function newGame(seed, opts = {}) {
 		mine: { x: -1, y: -1, work: 0 },   // the tile being mined, and the work done on it
 		useCd: 0,
 		falling: [],                        // cells (y * w + x) of loose tiles that may drop, kept sorted
+		flow: new Set(),                    // cells of liquid that are awake (liquid.js)
 		aim: { x: 0, y: 0, tx: 0, ty: 0, ok: 0 },   // the cursor this tick: px from the body's centre, its tile, and is that in reach
 		stats: { mined: 0, placed: 0, crafted: 0, opened: 0, slain: 0 },
 		chests: {},                          // cell (y * w + x) -> its 40 slots, once it has been opened or set down
@@ -114,6 +117,8 @@ const mark = (s, which, x, y) => { const g = s[which]; s.dirty[which].add(fdiv(y
 export function setTile(s, x, y, c) {
 	if (!s.tiles.inb(x, y) || s.tiles.get(x, y) === c) return;
 	s.tiles.set(x, y, c); mark(s, 'tiles', x, y);
+	if (isSolid(c) && s.liquid.get(x, y)) setLiquid(s, x, y, 0);   // (rock where liquid was: sand that fell into a pool, a door shut in a stream)
+	stir(s, x, y);
 }
 export function setWall(s, x, y, v) { if (s.walls.inb(x, y) && s.walls.get(x, y) !== v) { s.walls.set(x, y, v); mark(s, 'walls', x, y); } }
 const wake = (s, x, y) => { if (!s.tiles.inb(x, y) || !KINDS[kindOf(s.tiles.get(x, y))].falls) return; const c = y * s.w + x; let i = 0; while (i < s.falling.length && s.falling[i] < c) i++; if (s.falling[i] !== c) s.falling.splice(i, 0, c); };
@@ -273,6 +278,7 @@ export function step(s, word) {
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
 	stepMobs(s);
 	fall(s);
+	stepLiquid(s);
 	tendChest(s);
 	s.cam = camTarget(s, s.cam, 8);
 }
@@ -285,7 +291,7 @@ export function snapshot(s) {
 		v: s.v, rev: s.rev, gen: s.gen, seed: s.seed, custom: s.custom, t: s.t, prev: s.prev,
 		size: s.custom ? { w: s.w, h: s.h } : null, spawn: { ...s.spawn },
 		p: { ...s.p }, inv: s.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: s.sel,
-		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
+		mine: { ...s.mine }, useCd: s.useCd, falling: s.falling.slice(), flow: [...s.flow].sort((a, b) => a - b), aim: { ...s.aim }, stats: { ...s.stats }, cam: { ...s.cam },
 		chests: Object.fromEntries(Object.keys(s.chests).map(Number).sort((a, b) => a - b).map((c) => [c, slots(s.chests[c])])), emptied: Object.fromEntries(Object.keys(s.emptied).map(Number).sort((a, b) => a - b).map((c) => [c, 1])),
 		open: s.open, equip: slots(s.equip), used: s.used, hook: { ...s.hook },
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
@@ -304,7 +310,7 @@ export function restore(j) {
 		dirty: { tiles: new Set(), walls: new Set(), liquid: new Set() },
 		// (a body saved before a stage has that stage's new parts at rest)
 		spawn: { ...j.spawn }, p: { ...makePlayer(0, 0), ...j.p }, inv: j.inv.map((x) => (x ? { k: x.k, n: x.n } : null)), sel: j.sel,
-		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), aim: { ...j.aim }, stats: { mined: 0, placed: 0, crafted: 0, opened: 0, slain: 0, ...j.stats }, cam: { ...j.cam },
+		mine: { ...j.mine }, useCd: j.useCd, falling: j.falling.slice(), flow: new Set(j.flow || []), aim: { ...j.aim }, stats: { mined: 0, placed: 0, crafted: 0, opened: 0, slain: 0, ...j.stats }, cam: { ...j.cam },
 		// (a save from before stage 2 has no chests and nothing worn)
 		chests: Object.fromEntries(Object.entries(j.chests || {}).map(([c, arr]) => [c, slots(arr)])), emptied: { ...(j.emptied || {}) },
 		open: j.open === undefined ? -1 : j.open, equip: slots([...(j.equip || []), ...new Array(WORN_SLOTS.length).fill(null)].slice(0, WORN_SLOTS.length)), used: j.used || 0, hook: { ...newHook(), ...(j.hook || {}) },
@@ -332,5 +338,6 @@ export function place(s) {
 }
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
+export { L, stir, setLiquid, volume };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

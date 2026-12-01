@@ -16,7 +16,7 @@ const CH = { '#': K.stone, d: K.dirt, g: K.grass, s: K.sand, i: K.ice, B: K.bric
  *   # stone   d dirt   g grass   s sand   i ice   B old brick   c copperleaf   I ironbark   X bedrock
  *   / a slope rising to the right   \ rising to the left   _ a half block
  *   = boards   | rope   v vine   Y a tree's trunk   L leaves   t torch   C cactus   h a life shard
- *   w water   m magma   + open, with a wall behind (something to build against)
+ *   w water   m magma   y honeysap   + open, with a wall behind (something to build against)
  *   E the start (the tile the feet are in)   . or a space: open
  */
 export function world(rows) {
@@ -24,7 +24,7 @@ export function world(rows) {
 	let spawn = { x: 1, y: 1 };
 	rows.forEach((r, y) => { if (r.length !== w) throw new Error('row ' + y + ' is ' + r.length + ' wide, not ' + w); [...r].forEach((c, x) => {
 		const i = y * w + x;
-		if (CH[c]) tiles[i] = CH[c]; else if (c === 'w') liquid[i] = TL.liquid(TL.WATER); else if (c === 'm') liquid[i] = TL.liquid(TL.MAGMA); else if (c === '+') walls[i] = TL.WL.stone; else if (c === 'E') spawn = { x, y };
+		if (CH[c]) tiles[i] = CH[c]; else if (c === 'w') liquid[i] = TL.liquid(TL.WATER); else if (c === 'm') liquid[i] = TL.liquid(TL.MAGMA); else if (c === 'y') liquid[i] = TL.liquid(TL.HONEYSAP); else if (c === '+') walls[i] = TL.WL.stone; else if (c === 'E') spawn = { x, y };
 	}); });
 	return { w, h, tiles, walls, liquid, spawn, gen: 0 };
 }

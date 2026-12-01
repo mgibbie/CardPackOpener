@@ -12,7 +12,7 @@
 //   the day     24 minutes. Night is from 20:00 to 5:00. A bed is where you wake; slept in at night, it is morning.
 // Whole numbers only, like everything in step().
 import { fdiv } from '../../site/plat/fixed.js';
-import { T, K, KINDS, MAGMA, kindOf, liquidKind } from './tiles.js';
+import { T, K, KINDS, MAGMA, HONEYSAP, kindOf, liquidKind } from './tiles.js';
 import { M, makePlayer } from './move.js';
 import { ITEMS, give, count, spend } from './items.js';
 import { defence } from './pack.js';
@@ -24,7 +24,7 @@ export const V = Object.freeze({
 	REGEN_AFTER: 300, REGEN_EVERY: 30,      // ticks unhurt before health comes back; ticks between each point
 	SAFE: 40,                               // ticks nothing hurts you after a blow
 	FALL_FREE: 25, FALL_PER: 10,            // tiles fallen for nothing; harm for each tile more
-	MAGMA: 20, MAGMA_EVERY: 30, CACTUS: 5,
+	MAGMA: 20, MAGMA_EVERY: 30, CACTUS: 5, SAP_EVERY: 20,   // (standing in honeysap: a point of health every 20 ticks, hurt lately or not)
 	DRAUGHT: 50, SICK: 1800,
 	DEAD: 180,                              // ticks before you wake
 	START_HOUR: 8, NIGHT_FROM: 20, NIGHT_TO: 5, WAKE: 6,
@@ -120,6 +120,7 @@ export function tickVitals(s, hit) {
 	// health comes back
 	if (s.unhurt < V.REGEN_AFTER) s.unhurt++;
 	else if (s.hp < s.hpMax && s.t % V.REGEN_EVERY === 0) s.hp++;
+	if (p.swim === HONEYSAP && s.hp < s.hpMax && s.t % V.SAP_EVERY === 0) s.hp++;
 	if (hit('heal')) draught(s);
 	return false;
 }
