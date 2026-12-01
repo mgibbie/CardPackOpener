@@ -92,8 +92,16 @@ const DEF = [
 	['barrel', 'Barrel', { hard: 40, furn: 1 }],
 	['stoneplatform', 'Stone platform', { hard: 40, plat: 1 }],
 	['glassplatform', 'Glass platform', { hard: 16, plat: 1 }],
+	// ---- stage 5: herbs (gathered with Use, whatever is in hand), and the pot they are brewed in
+	['sunpetal', 'Sunpetal', { hard: 4, plant: 1, herb: 1 }],
+	['dunebloom', 'Dunebloom', { hard: 4, plant: 1, herb: 1 }],
+	['frostcap', 'Frostcap', { hard: 4, plant: 1, herb: 1 }],
+	['mirebell', 'Mirebell', { hard: 4, plant: 1, herb: 1 }],
+	['glowmoss', 'Glowmoss', { hard: 4, plant: 1, herb: 1, light: 70 }],
+	['emberroot', 'Emberroot', { hard: 4, plant: 1, herb: 1, light: 50 }],
+	['pot', 'Brewing pot', { hard: 40, furn: 1, station: 'pot' }],
 ];
-export const KINDS = DEF.map(([key, name, o], id) => Object.freeze({ id, key, name, solid: 0, hard: 0, tier: 0, light: 0, falls: 0, slip: 0, soil: 0, ore: 0, plant: 0, climb: 0, plat: 0, thing: 0, furn: 0, station: '', drop: key, ...o }));
+export const KINDS = DEF.map(([key, name, o], id) => Object.freeze({ id, key, name, solid: 0, hard: 0, tier: 0, light: 0, falls: 0, slip: 0, soil: 0, ore: 0, plant: 0, climb: 0, plat: 0, thing: 0, furn: 0, herb: 0, station: '', drop: key, ...o }));
 /** Kind ids by key: K.stone, K.grass ... */
 export const K = Object.freeze(Object.fromEntries(KINDS.map((k) => [k.key, k.id])));
 export const AIR = 0;

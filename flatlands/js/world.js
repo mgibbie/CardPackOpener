@@ -350,6 +350,18 @@ export function makeWorld(seed) {
 			if (right !== left) put(x, y - 1, cell(tiles[at(x, y)], right ? SLOPE_R : SLOPE_L));
 		}
 	}
+	// ---------------------------------------------------------------- 8b: herbs (after the hills are shaped: they move nothing else)
+	{
+		const r = S('herbs'), HERB = { [K.grass]: [K.sunpetal, 16], [K.sand]: [K.dunebloom, 22], [K.snow]: [K.frostcap, 16], [K.miregrass]: [K.mirebell, 12] };
+		w.herbs = 0;
+		for (let x = 6; x < W - 6; x++) {
+			const y = surface[x], h = HERB[tiles[at(x, y)]];   // (a whole block of that ground: not a slope)
+			if (h && Math.abs(x - spawnX) > 3 && open(x, y - 1) && r.chance(1, h[1])) { put(x, y - 1, h[0]); w.herbs++; }
+		}
+		const under = (n, y0, y1, k) => { for (let t = 0, got = 0; t < n * 300 && got < n; t++) { const x = r.range(6, W - 7), y = r.range(Math.max(y0, surface[x] + 12), y1), g = tiles[at(x, y + 1)]; if (open(x, y) && open(x, y - 1) && g < 256 && KINDS[g].solid === 1 && walls[at(x, y)] !== WL.brick) { put(x, y, k); got++; w.herbs++; } } };
+		under(150, SURF + 20, ASH - 6, K.glowmoss);
+		under(60, ASH + 4, H - 5, K.emberroot);
+	}
 	w.regionAt = (x) => names[regionOfU(u(clamp(x, 0, W - 1)))];
 
 	// ---------------------------------------------------------------- 9: the check

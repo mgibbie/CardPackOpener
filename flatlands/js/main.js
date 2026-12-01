@@ -92,7 +92,7 @@ const inp = startInput({
 window.__flatlandsInput = inp;
 // the pack's screen: what is done there waits here and goes in one action word a tick
 const pending = [];
-const pack = makePackUI({ root: $('fl-pack'), state: () => run.state, send: (w) => pending.push(w), sfx, onClose: () => { if (run.state.open >= 0) pending.push(E.act(E.OPS.CLOSE)); extra.clear(); latch.clear(); } });
+const pack = makePackUI({ root: $('fl-pack'), state: () => run.state, send: (w) => pending.push(w), sfx, onClose: () => { if (run.state.open >= 0 || run.state.talk >= 0) pending.push(E.act(E.OPS.CLOSE)); extra.clear(); latch.clear(); } });
 $('fl-pack-btn').addEventListener('click', () => { sfx.play('button'); if (paused) return; if (pack.isOpen()) pack.close(); else pack.open(); });
 addEventListener('keydown', (e) => {
 	if (e.repeat || paused || pack.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -165,9 +165,9 @@ function word() {
 }
 
 function tick(w) {
-	const was = run.state.open;
+	const was = run.state.open, spoke = run.state.talk;
 	run.tick(w);
-	if (run.state.open >= 0 && was < 0 && !pack.isOpen()) pack.open();   // a chest was opened in the world
+	if (((run.state.open >= 0 && was < 0) || (run.state.talk >= 0 && spoke < 0)) && !pack.isOpen()) pack.open();   // a chest was opened in the world, or someone spoken to
 	if (run.t >= KEY_EVERY) { run.keyframe(); save(); }   // (a keyframe is small: the seed and the chunks that changed)
 	else if (run.total % SAVE_EVERY === 0) save();
 }

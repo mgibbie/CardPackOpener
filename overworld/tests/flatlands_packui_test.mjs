@@ -202,6 +202,51 @@ try {
 		A(moved.inv[25] === 'dirt:9' && made.torch === s0.torch + 4 && made.wood === 5 && !(await t.st()).open && t.errors.length === 0, `touch (${name}): a tap picks and a tap moves; a tap on a recipe makes it; Close closes; no errors`, J([moved.inv[25], made.torch, made.wood, t.errors.slice(0, 2)]));
 		await t.page.close();
 	}
+	// ---------- 6. someone to talk to: the Wayfarer's side of the screen, then the Trader's (buying with a click, selling with a right click)
+	{
+		const t = await open({ width: 1280, height: 800 }, [['wood', 5], ['coin', 30], ['copperleaf', 6]]);
+		// (the two of them stood beside you, at night so they keep still: how they come to be there is flatlands_npc_test's)
+		const stood = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E;
+			s.skip += E.DAY / 2 + 3600;
+			for (const [k, dx] of [['wayfarer', 2], ['trader', -2]]) s.folk.push({ k, hx: -1, hy: -1, x: s.p.x + dx * 4096, y: s.p.y + (E.M.H - E.N.H), vy: 0, face: 1, hp: 100, safe: 0, away: 0, rest: 0 });
+			const c = E.bodyCentre(s.p), on = (i) => ({ tx: Math.floor(((s.folk[i].x >> 8) + 6) / 16), ty: Math.floor(((s.folk[i].y >> 8) + 13) / 16) });
+			f.tick(2, ''); f.tick(1, 'use', on(0)); f.tick(1, '', on(0));
+			return { talk: s.talk, c: c.x };
+		});
+		await t.frames(4);
+		const way = await t.F(() => ({ open: window.__flatlands.pack.isOpen(), title: document.querySelector('#fl-pack .fl-pack-side .fl-pack-title').textContent, say: document.querySelector('#fl-pack .fl-say').textContent, uses: document.querySelector('#fl-pack .fl-uses').textContent, buys: document.querySelectorAll('#fl-pack .fl-rec[data-b]').length }));
+		A(stood.talk === 0 && way.open && way.title === 'The Wayfarer' && /workbench/.test(way.say) && /Pick a thing/.test(way.uses) && way.buys === 0, 'Use on the Wayfarer opens the pack with their side of it: a tip, and nothing for sale', J([stood, way]));
+		const woodAt = (await t.st()).inv.findIndex((x) => x.startsWith('wood'));
+		await t.page.mouse.click(...await t.at(slot(woodAt))); await t.frames(4);
+		const uses = await t.F(() => ({ head: document.querySelector('#fl-pack .fl-uses').textContent, rows: [...document.querySelectorAll('#fl-pack .fl-use .fl-rec-name')].map((e) => e.textContent) }));
+		A(uses.head === 'Wood goes into:' && uses.rows.length >= 8 && uses.rows.includes('Workbench') && uses.rows.some((r) => r.startsWith('Torch')), 'a thing picked in the pack: the Wayfarer lists what is made with it (' + uses.rows.length + ' for wood)', J(uses));
+		await t.page.mouse.click(...await t.at('#fl-pack-close')); await t.frames(4);
+		const shut = await t.F(() => { const f = window.__flatlands; f.tick(1, ''); return { talk: f.state().talk, open: f.pack.isOpen() }; });
+		A(shut.talk === -1 && !shut.open, 'Close ends the talk');
+		// the Trader
+		await t.F(() => { const f = window.__flatlands, s = f.state(), on = { tx: Math.floor(((s.folk[1].x >> 8) + 6) / 16), ty: Math.floor(((s.folk[1].y >> 8) + 13) / 16) }; f.tick(1, '', on); f.tick(1, 'use', on); f.tick(1, '', on); });
+		await t.frames(4);
+		const shop = await t.F(() => ({ title: document.querySelector('#fl-pack .fl-pack-side .fl-pack-title').textContent, coins: document.querySelector('#fl-pack .fl-coins').textContent, lines: [...document.querySelectorAll('#fl-pack .fl-rec[data-b] .fl-rec-name')].map((e) => e.textContent), torch: [...document.querySelectorAll('#fl-pack .fl-rec[data-b]')].findIndex((e) => e.querySelector('.fl-rec-name').textContent === 'Torch') }));
+		A(shop.title === 'The Trader' && shop.coins === 'You have 30 coins.' && shop.lines.length === 7 && shop.torch === 0, 'Use on the Trader: their goods, each with its price, and your coins', J(shop));
+		const b0 = await t.st(), coins0 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0));
+		await t.page.mouse.click(...await t.at('#fl-pack .fl-rec[data-b="0"]')); await t.frames(5);
+		const b1 = await t.st(), coins1 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0));
+		A(b1.torch === b0.torch + 1 && coins1 === coins0 - 3, 'mouse: a click on a line buys one (a torch for 3 coins)', J([b0.torch, b1.torch, coins0, coins1]));
+		const oreAt = b1.inv.findIndex((x) => x.startsWith('copperleaf'));
+		const hint = await t.F((sel) => { const b = document.querySelector(sel); b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); return document.querySelector('#fl-pack .fl-info').textContent; }, slot(oreAt));
+		await t.page.mouse.click(...await t.at(slot(oreAt)), { button: 'right' }); await t.frames(5);
+		const coins2 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0)), b2 = await t.st();
+		A(/sells for 3 each/.test(hint) && coins2 === coins1 + 18 && !b2.inv.some((x) => x.startsWith('copperleaf')) && (await t.F(() => document.querySelector('#fl-pack .fl-coins').textContent)) === 'You have ' + coins2 + ' coins.', 'mouse: the line under the pack says what a thing sells for; a right click sells the stack (6 ore for 18)', J([hint, coins1, coins2]));
+		// the keys: walk to a line of the stock and buy ten
+		await t.F(() => document.querySelector('#fl-pack .fl-rec[data-b="0"]').click()); await t.frames(3);
+		const c3 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0));
+		await t.key('KeyC'); await t.frames(4);
+		const c4 = await t.F(() => window.__flatlands.state().inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0)), foc = (await t.st());
+		A(c3 - c4 === 30 && t.errors.length === 0, 'keys: C on a line buys ten (30 coins of torches); no errors', J([c3, c4, t.errors.slice(0, 2)]));
+		void foc;
+		await t.page.close();
+	}
 } catch (e) {
 	fail++; console.log('FAIL: the suite threw: ' + (e && e.stack || e));
 } finally {

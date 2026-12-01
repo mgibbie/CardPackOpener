@@ -93,6 +93,10 @@ const list = [
 	R('lantern_pendant', 1, 'anvil', ['lantern', 1], ['chain', 2]),
 	R('hook_vine', 1, 'anvil', ['rope', 12], ['copper_bar', 3]),
 	R('hook_iron', 1, 'anvil', ['chain', 14], ['iron_bar', 4]),
+	// ---- stage 5: brewing, at the pot the Herbalist sells (the first of these is a second way to a draught: craft() and the screen go by the line, not the item)
+	R('draught', 1, 'pot', ['sunpetal', 2], ['glowmoss', 1]),
+	R('draught', 1, 'pot', ['mirebell', 1], ['frostcap', 1]),
+	R('draught', 2, 'pot', ['dunebloom', 2], ['emberroot', 1]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));
