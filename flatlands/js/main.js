@@ -26,6 +26,7 @@ import { makeRenderer } from './draw.js';
 import { makePackUI } from './packui.js';
 import * as Stars from '/site/stars.js';
 import { makeRecorder, keepReplay, SESSION_TICKS } from './replay.js';
+import { WORLDSAVE_FORMAT, worldId, cleanWorld, onOpen } from './worldsave.js';
 
 const KEY = 'magepunk_flatlands_v1', KEY_PREV = 'magepunk_flatlands_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60, KEY_EVERY = 1800;
@@ -38,14 +39,81 @@ let run = null, paused = false, resumed = null;   // resumed: { drift } when thi
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 
-function save() { if (run) { lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), save: run.save() })); payMarks(); } }
-function newWorld(seed, opts) {
+function save() { if (run) { lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), id: thisWorld, solo: solo ? 1 : 0, save: run.save() })); payMarks(); } }
+
+// ---- the world on the account (worldsave.js): signed in, the world is also kept as fl:<user>:world, so another
+// device picks it up at the exact tick. One call at a time, in order. A world started from a link's seed (?seed=) is
+// practice: it stays on this device.
+let thisWorld = '';          // this world's id
+let solo = false;            // a practice world: never sent, and the account's is not taken over it
+let known = null;            // the id of the world the account holds, as last heard ('' none; null: not asked yet)
+let held = null;             // the account holds ANOTHER world (this is it): this one stays on this device until the player chooses
+let replacing = '';          // this world takes the place of the account's: the id it replaces
+let worldQueue = Promise.resolve(), putQueued = false, worldSynced = 0, accountNote = '';
+const SYNC_EVERY = 3600;     // ticks between sends while playing (a pause and leaving send too)
+const later = (fn) => { worldQueue = worldQueue.then(fn).catch(() => { /* offline: the device's save stands, and is sent next time */ }); return worldQueue; };
+const keptWorld = () => ({ v: WORLDSAVE_FORMAT, id: thisWorld, seed: run.state.seed, total: run.state.t, at: Date.now(), save: { ...run.save(), guard: null } });
+const sendable = () => !!(net && net.isLoggedIn() && run && !solo && known !== null && !held && thisWorld);
+function pushWorld() {
+	if (!sendable() || putQueued) return;
+	putQueued = true;
+	later(async () => {
+		putQueued = false;
+		if (!sendable()) return;
+		const mine = keptWorld(), r = await net.call('flatlands-world-put', { world: mine, over: replacing || undefined });
+		if (!r || r.error) return;
+		worldSynced++;
+		if (r.kept === 'write' || r.kept === 'same') { known = mine.id; replacing = ''; return; }
+		const theirs = cleanWorld(r.world);
+		if (!theirs) return;
+		known = theirs.id;
+		if (r.kept === 'other') hold(theirs);
+		else accountNote = 'Your account has this world further on. Reload the page to pick it up.';   // 'older': another device played on
+		showAccount();
+	});
+}
+function hold(theirs) { held = theirs; accountNote = 'Your account holds another world (' + Math.max(1, Math.round(theirs.total / 3600)) + ' min played). This one stays on this device.'; showAccount(); }
+function showAccount() {
+	const note = $('fl-account'); if (!note) return;
+	note.textContent = accountNote; note.hidden = !accountNote;
+	$('fl-take').hidden = !held; $('fl-send').hidden = !held;
+}
+/** Takes the account's world onto this device (the device's own goes one step back: nothing is thrown away). */
+function adopt(theirs) {
+	const old = lsGet(KEY);
+	if (old) lsSet(KEY_PREV, old);
+	lsSet(KEY, JSON.stringify({ v: 1, at: theirs.at, id: theirs.id, solo: 0, save: theirs.save }));
+	if (!load()) { if (old) lsSet(KEY, old); if (old && !run) load(); return false; }
+	held = null; accountNote = ''; known = theirs.id; replacing = '';
+	paused = false; pause('From your account: ' + E.place(run.state) + ', exactly where you left it.');
+	goLive();
+	return true;
+}
+/** When the page opens signed in: what the account holds, against what this device holds (worldsave.js onOpen). */
+function openWorld() {
+	if (!net || !net.isLoggedIn() || solo) return Promise.resolve();
+	return later(async () => {
+		const r = await net.call('flatlands-world-get', {});
+		if (!r || r.error) return;
+		const theirs = cleanWorld(r.world), local = run ? keptWorld() : null;
+		known = theirs ? theirs.id : '';
+		const what = onOpen(local, theirs);
+		if (what === 'take') adopt(theirs);
+		else if (what === 'keep') hold(theirs);
+		worldSynced++;
+		if (what === 'send') pushWorld();
+	});
+}
+function newWorld(seed, opts = {}) {
 	const old = lsGet(KEY);
 	if (old) lsSet(KEY_PREV, old);   // the world before stays one step back: nothing is thrown away
 	run = new Run(E.ENGINE, E.newGame(seed == null ? freshSeed() : seed, opts));
 	resumed = null;
+	thisWorld = worldId(run.state.seed, Date.now(), Math.floor(Math.random() * 0xffffffff)); solo = !!opts.solo;
+	if (known && !solo) replacing = known;   // (a new world, made on a device that was shown the account's: it takes its place)
+	held = null; accountNote = ''; showAccount();
 	save();
-	recStart(); goLive();
+	recStart(); goLive(); pushWorld();
 }
 function load() {
 	const raw = lsGet(KEY);
@@ -56,6 +124,7 @@ function load() {
 		const res = Run.resume(E.ENGINE, j.save);
 		run = res.run;
 		resumed = { drift: res.drift };
+		thisWorld = typeof j.id === 'string' && j.id ? j.id : worldId(run.state.seed, j.at || Date.now(), 0); solo = !!j.solo;   // (a save from before worlds had names gets one)
 		recStart();
 		if (res.drift) {   // the replay did not match the guard: a determinism bug. The game carried on from the guard.
 			console.warn('[flatlands] resume drift', res.drift);
@@ -104,7 +173,7 @@ async function payMarks() {
 	} catch (e) { /* the network: asked again at the next save */ } finally { paying = false; }
 }
 function showWallet() { const el = $('fl-wallet'); if (el) el.textContent = '★ ' + Stars.stars() + ' stars'; }
-import('./net.js').then((m) => { net = m; goLive(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
+import('./net.js').then((m) => { net = m; goLive(); openWorld(); }).catch(() => {}).then(() => { netTried = true; payMarks(); });
 
 // ---------------------------------------------------------------- replays (replay.js): the session, and each fight with the Hart
 // The session's recording holds the last 15 to 30 minutes: a second one starts at 15 and takes over at 30.
@@ -255,6 +324,7 @@ function tick(w) {
 	const reached = Object.keys(run.state.marks).length;
 	if (reached !== markCount) { markCount = reached; payMarks(); }   // a milestone: its stars
 	if (((run.state.open >= 0 && was < 0) || (run.state.talk >= 0 && spoke < 0)) && !pack.isOpen()) pack.open();   // a chest was opened in the world, or someone spoken to
+	if (run.state.t % SYNC_EVERY === 0) pushWorld();
 	if (run.t >= KEY_EVERY) { run.keyframe(); save(); }   // (a keyframe is small: the seed and the chunks that changed)
 	else if (run.total % SAVE_EVERY === 0) save();
 }
@@ -262,11 +332,11 @@ function tick(w) {
 // ---------------------------------------------------------------- pause
 const overlay = $('fl-pause'), mainCol = $('fl-pause-main'), help = $('fl-help');
 let focus = 0;
-const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button')];
+const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('button, a.bal-btn')].filter((b) => !b.hidden);
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('fl-focus', k === focus)); }
 function pause(note) { showWallet(); showReplayLink();
 	if (paused) return;
-	paused = true; extra.clear(); latch.clear(); pack.close(); save();
+	paused = true; extra.clear(); latch.clear(); pack.close(); save(); pushWorld(); showAccount();
 	$('fl-pause-title').textContent = note ? 'Welcome back' : 'Paused';
 	$('fl-pause-note').textContent = note || '';
 	help.hidden = true; mainCol.hidden = false;
@@ -298,7 +368,11 @@ $('fl-keep').addEventListener('click', () => {
 });
 sfx.wire(overlay);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); pause(); } });
-addEventListener('pagehide', save);
+addEventListener('pagehide', () => { save(); pushWorld(); });
+// the account holds another world: the player says which of the two is kept there (each asks twice)
+const twice = (b, text, go) => { let armed = false; b.addEventListener('click', () => { if (!armed) { armed = true; b.dataset.was = b.textContent; b.textContent = text; return; } armed = false; b.textContent = b.dataset.was; go(); }); };
+twice($('fl-take'), 'Leave this world here and play that one? Press again', () => { if (held) adopt(held); });
+twice($('fl-send'), 'Put this world on the account instead? Press again', () => { if (held) { replacing = held.id; held = null; accountNote = ''; showAccount(); pushWorld(); } });
 addEventListener('mp-switcher-open', () => pause());
 // leaving loses nothing (the game resumes on the same tick), but the switcher still asks
 window.mpLeaveGuard = () => (run ? { state: 'confirm', message: 'Your world is saved at this exact moment.', beforeLeave: async () => save() } : { state: 'safe' });
@@ -357,7 +431,7 @@ function frame(now) {
 
 // ---------------------------------------------------------------- boot
 const seedParam = params.get('seed');
-if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1' }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
+if (seedParam != null && /^\d+$/.test(seedParam)) { newWorld(Number(seedParam) >>> 0, { calm: params.get('calm') === '1', solo: true }); try { history.replaceState(null, '', location.pathname); } catch (e) { /* a reload then starts that seed again */ } }
 else if (load()) pause('Your world is exactly where you left it.');
 else newWorld();
 fit();
@@ -369,6 +443,7 @@ window.__flatlands = {
 	draw: () => R.draw(run.state, { time: performance.now(), cursor: true }),
 	pack, pending: () => pending.length,
 	wallet: () => Stars.stars(), paidMarks, payMarks, net: () => net,
+	world: () => ({ id: thisWorld, solo, known, held: held ? held.id : '', replacing, note: accountNote, synced: worldSynced }), pushWorld, openWorld, idle: () => worldQueue,
 	lastReplay: () => lastReplay, recording: () => ({ session: session ? session.tape.length : 0, fight: fight ? fight.rec.tape.length : 0 }), bet: betReport, publisher: () => publisher, label: liveLabel,
 	/** Sends action words now (a test's clock). */
 	act(...words) { for (const w of words) tick(w); },
