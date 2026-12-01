@@ -5,7 +5,8 @@ and your progress is gear: new gear lets you beat bosses, and bosses open new pa
 the genre** of open-world dig-and-build sandboxes. Its world, creatures, bosses, items, names and art are our own
 (section 15).
 
-Status: plan only (2026-11-29). Nothing is built.
+Status (2026-11-30): building. Stage 1 has begun: the world generator (`flatlands/js/world.js`, `tiles.js`) and its
+200-world test are in. The controller, the engine and the page are next. Nothing is playable or listed yet.
 Round 1 was the "Underroot" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from Descent**
 (`Plans/DESCENT_PLAN.md`) and **closer to the pillars of its genre**.
 
