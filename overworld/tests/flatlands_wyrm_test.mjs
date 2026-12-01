@@ -90,8 +90,10 @@ const coils = (s) => s.mobs.filter((m) => m.k === 'wyrmbody');
 	A(ITEMS.sword_ember.dmg > ITEMS.thornlash.dmg && ITEMS.bow_ember.dmg > ITEMS.bow_moon.dmg && ITEMS.staff_ember.dmg > ITEMS.staff_moon.dmg && ITEMS.arrow_ember.dmg > ITEMS.arrow_moon.dmg, 'each is better than its moonsilver kind');
 	const s = hall(); ['ember_helm', 'ember_chest', 'ember_legs'].forEach((k, i) => { s.equip[i] = { k, n: 1 }; });
 	A(E.defence(s) === 5 + 8 + 5 + IT.SET_BONUS.ember, 'the emberite set worn whole: ' + E.defence(s) + ' defence (moonsilver is 18)');
-	const mine = (tool) => { const g = E.newGame(1, { calm: 1, world: world(['.....', 'E....', '#####']) }); E.setTile(g, 1, 1, K.emberite); IT.give(g.inv, tool, 1); pick(g, tool); run(g, 'use', 200, { tx: 1, ty: 1 }); return have(g, 'emberite'); };
-	A(mine('pick_iron') === 0 && mine('pick_moon') === 1, 'an ironbark pick does not break emberite; a moonsilver pick does');
+	const mine = (tool, charm) => { const g = E.newGame(1, { calm: 1, world: world(['.....', 'E....', '#####']) }); E.setTile(g, 1, 1, K.emberite); IT.give(g.inv, tool, 1); pick(g, tool); if (charm) g.equip[3] = { k: 'magma_charm', n: 1 }; run(g, 'use', 200, { tx: 1, ty: 1 }); return { got: have(g, 'emberite'), told: g.fx.some((e) => /Too hot to mine/.test(e.text)) || g.stats.mined > 0 }; };
+	const bare = mine('pick_moon', false);
+	A(mine('pick_iron', true).got === 0 && mine('pick_moon', true).got === 1, 'an ironbark pick does not break emberite; a moonsilver pick does, with a magma charm worn');
+	A(bare.got === 0, 'without the charm it is too hot to mine, whatever the pick (plan section 3)');
 }
 // ---------------------------------------------------------------- a plain fighter
 {

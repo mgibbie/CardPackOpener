@@ -25,8 +25,8 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 	let tier = 0, grew = true; const firstAt = {};
 	const add = (k, why) => { if (ITEMS[k] && !got.has(k)) { got.add(k); order.push(k); firstAt[k] = why; grew = true; } };
 	for (const lines of Object.values(LT.TABLES)) for (const [k] of lines) if (!RECIPES.some((r) => r.out === k) && !KINDS.some((kk) => kk.drop === k)) add(k, 'loot');   // (what only chests hold)
-	for (const q of E.STOCK) add(q.k, 'bought from the ' + q.who); add('hart_antler', 'left by the Bramble Hart'); add('wyrm_scale', 'left by the Ashen Wyrm'); add('dawnstone', 'mined once the world has turned'); for (const lines of Object.values(E.CATCH)) for (const [k] of lines) add(k, 'fished');
-	const moonAt = () => { if (got.has('pick_iron') && got.has('hart_antler')) add('moonsilver', 'mined once the Hart is beaten, with an ironbark pick'); if (got.has('pick_moon')) add('blightsteel', 'left by the Blight Heart (which is not met before moonsilver)'); };   // (it shows only then: engine.js layMoonsilver)   // (and what people sell)
+	for (const q of E.STOCK) add(q.k, 'bought from the ' + q.who); add('hart_antler', 'left by the Bramble Hart'); add('wyrm_scale', 'left by the Ashen Wyrm'); add('dawnstone', 'mined once the world has turned'); for (const lines of Object.values(E.CATCH)) for (const [k] of lines) add(k, 'fished'); add('glassrock', 'made where water meets magma');
+	const moonAt = () => { if (got.has('pick_iron') && got.has('hart_antler')) add('moonsilver', 'mined once the Hart is beaten, with an ironbark pick'); if (got.has('pick_moon')) add('blightsteel', 'left by the Blight Heart (which is not met before moonsilver)'); for (const c of E.COMBOS) if (got.has(c.a) && got.has(c.b)) add(c.out, 'combined by the Tinkerer'); };   // (it shows only then: engine.js layMoonsilver)   // (and what people sell)
 	for (const m of Object.values(E.MOBS)) if (m.drop) add(m.drop[0], 'left by a ' + m.name);
 	while (grew) {
 		grew = false;
@@ -36,9 +36,9 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 		moonAt();
 	}
 	const missing = Object.keys(ITEMS).filter((k) => !got.has(k)).sort();
-	A(J(missing) === J(['glassrock']), `the graph: from a worn pick, ${got.size} of ${Object.keys(ITEMS).length} items are reached; the rest are only what later stages bring`, J(missing));
+	A(J(missing) === J([]), `the graph: from a worn pick, ${got.size} of ${Object.keys(ITEMS).length} items are reached; the rest are only what later stages bring`, J(missing));
 	A(tier === 5 && order.indexOf('pick_moon') < order.indexOf('pick_blight') && order.indexOf('pick_moon') < order.indexOf('pick_ember') && order.indexOf('pick_iron') < order.indexOf('moonsilver') && order.indexOf('moonsilver') < order.indexOf('pick_moon') && order.indexOf('workbench') < order.indexOf('furnace') && order.indexOf('furnace') < order.indexOf('copper_bar') && order.indexOf('copper_bar') < order.indexOf('anvil') && order.indexOf('anvil') < order.indexOf('pick_copper') && order.indexOf('pick_copper') < order.indexOf('ironbark') && order.indexOf('ironbark') < order.indexOf('pick_iron') && order.indexOf('pick_iron') < order.indexOf('cinder'), 'the climb is in order: workbench, furnace, copperleaf bars, anvil, the copperleaf pick, ironbark, the ironbark pick, cinderrock; then moonsilver and its pick, then emberite and blightsteel and theirs');
-	const unused = Object.keys(ITEMS).filter((k) => !ITEMS[k].later && !ITEMS[k].eat && !ITEMS[k].summon && !ITEMS[k].calls && !ITEMS[k].purify && !ITEMS[k].fish && !ITEMS[k].crate && k !== 'bait' && !ITEMS[k].acc && !ITEMS[k].hook && !ITEMS[k].tool && !ITEMS[k].place && !ITEMS[k].wall && !ITEMS[k].weapon && !ITEMS[k].ammo && !ITEMS[k].armour && k !== 'coin' && !RECIPES.some((r) => r.need.some(([n]) => n === k)));
+	const unused = Object.keys(ITEMS).filter((k) => !ITEMS[k].later && !ITEMS[k].eat && !ITEMS[k].summon && !ITEMS[k].calls && !ITEMS[k].purify && !ITEMS[k].fish && !ITEMS[k].crate && !ITEMS[k].token && k !== 'bait' && !ITEMS[k].acc && !ITEMS[k].hook && !ITEMS[k].tool && !ITEMS[k].place && !ITEMS[k].wall && !ITEMS[k].weapon && !ITEMS[k].ammo && !ITEMS[k].armour && k !== 'coin' && !RECIPES.some((r) => r.need.some(([n]) => n === k)));
 	A(unused.length === 0, 'nothing is carried for no reason: every item is used, set down, worn, shot, eaten, spent, or marked for a later stage', J(unused));
 }
 

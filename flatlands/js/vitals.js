@@ -114,7 +114,7 @@ export function tickVitals(s, hit) {
 	const x0 = fdiv(p.x, TS), x1 = fdiv(p.x + M.W - 1, TS), y0 = fdiv(p.y, TS), y1 = fdiv(p.y + M.H - 1, TS);
 	let burn = false, prick = false;
 	for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (liquidKind(s.liquid.get(x, y)) === MAGMA) burn = true; if (kindOf(s.tiles.get(x, y)) === K.cactus) prick = true; }
-	if (burn && s.t % V.MAGMA_EVERY === 0) { s.safe = 0; hurt(s, V.MAGMA, 'burned in magma', 0, true); s.safe = 0; }
+	if (burn && s.t % V.MAGMA_EVERY === 0) { const charm = s.equip.some((st, i) => st && i >= 3 && i < 8 && String(ITEMS[st.k].acc || '').split('+').includes('magma')); s.safe = 0; hurt(s, charm ? fdiv(V.MAGMA, 4) : V.MAGMA, 'burned in magma', 0, true); s.safe = 0; }   // (a magma charm: a quarter of the burn)
 	if (prick) hurt(s, V.CACTUS, 'walked into a cactus', -p.face);
 	if (s.dead > 0) return true;
 	// coins left where you fell
