@@ -25,7 +25,8 @@ import { T, MAGMA, isSolid, liquidKind } from './tiles.js';
 import { M, boxHits } from './move.js';
 import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
-import { hurt, note, isNight } from './vitals.js';
+import { hurt, note, isNight, DAY, V } from './vitals.js';
+import { mix } from '../../site/plat/rng.js';
 import { HART, BLIGHT, WYRM, thinkBoss, bossDown } from './boss.js';
 import { dmgOf, critOf, cdOf } from './mods.js';
 
@@ -40,6 +41,9 @@ export const MOBS = Object.freeze({
 	deepgrub: { name: 'deepgrub', w: 18, h: 10, hp: 45, dmg: 14, def: 4, move: 'crawl', speed: 130, sees: 10, coin: [3, 7] },
 	embermite: { name: 'ember mite', w: 14, h: 12, hp: 60, dmg: 22, def: 2, move: 'run', speed: 380, sees: 14, coin: [6, 14], fire: 1 },
 	blightcrawler: { name: 'blight crawler', w: 18, h: 12, hp: 35, dmg: 15, def: 1, move: 'crawl', speed: 230, sees: 13, coin: [3, 8] },
+	// (after the Turning these walk the night in the gloamhound's place)
+	duskstalker: { name: 'duskstalker', w: 22, h: 16, hp: 95, dmg: 26, def: 3, move: 'run', speed: 600, sees: 20, coin: [8, 16], drop: ['hide', 2], night: 1 },
+	nightwing: { name: 'nightwing', w: 16, h: 12, hp: 55, dmg: 22, def: 1, move: 'fly', speed: 420, sees: 18, coin: [6, 12], drop: ['wing_dust', 2], night: 1 },
 	// the first boss (boss.js has its mind, its coming and going, and what it leaves)
 	// (the Wyrm's head, and the coils behind it: they pass through rock; a blow to a coil is a blow to the head)
 	wyrm: { name: 'Ashen Wyrm', w: WYRM.W, h: WYRM.H, hp: WYRM.HP, dmg: WYRM.DMG, def: WYRM.DEF, move: 'boss', speed: 0, sees: 99, coin: [0, 0], boss: 1, ghost: 1, fire: 1 },
@@ -76,19 +80,31 @@ export function kindFor(s, tx, ty, pick) {
 	if (tx >= w.wither.x0 && tx <= w.wither.x1 && ty < top + 130) return 'blightcrawler';
 	if (ty > top + 4) return layer === 'underdeep' && pick % 2 ? 'deepgrub' : 'flitter';
 	const region = w.regionAt(tx);
+	if (isNight(s) && s.turned) return pick % 2 ? 'duskstalker' : 'nightwing';   // the world has turned: the nights are harder
 	if (isNight(s) && region !== 'mirewood' && pick % 3) return 'gloamhound';
 	return region === 'greenreach' ? (isNight(s) ? 'gloamhound' : 'mossback') : region === 'saltdunes' ? 'skitter' : region === 'frostmere' ? 'snowmoth' : 'boghopper';
+}
+/**
+ * A Red Moon (plan section 6: "1 night in 8, many more creatures, and some come to your doors"): which nights are
+ * red is the seed's to say (never the first). On one, twice as many creatures may be about, they come twice as
+ * often, and the calm round where you wake does not hold.
+ */
+export function redMoon(s) {
+	if (s.calm || !isNight(s)) return false;
+	const night = fdiv(s.t + s.skip + fdiv(DAY * (V.START_HOUR + 12), 24), DAY);   // (the count turns at noon: a night is one number)
+	return night > 0 && mix(s.seed, night + 7919) % 8 === 0;
 }
 /** Now and then, one more comes: out of sight, on a floor, not near where you wake. */
 function bring(s) {
 	if (s.calm || !s.world || !s.world.surface || s.t % C.EVERY || s.dead > 0) return;
-	if (s.mobs.length >= (isNight(s) ? C.CAP_NIGHT : C.CAP)) return;
+	const red = s.red === 1;
+	if (s.mobs.length >= (isNight(s) ? C.CAP_NIGHT : C.CAP) * (red ? 2 : 1)) return;
 	const p = s.p, px = fdiv(p.x, TS), py = fdiv(p.y, TS), under = py > s.world.surface[clamp(px, 0, s.w - 1)] + 4;
-	if (roll(s, isNight(s) || under ? 3 : 8) !== 0) return;
+	if (roll(s, red ? 2 : isNight(s) || under ? 3 : 8) !== 0 && !(red && roll(s, 2) === 0)) return;
 	const tx = px + (roll(s, 2) ? 1 : -1) * (C.NEAR + roll(s, C.FAR - C.NEAR)), y0 = py - 10 + roll(s, 20), pick = roll(s, 6);
 	if (tx < 2 || tx >= s.w - 2) return;
 	const wake = s.bed >= 0 ? { x: s.bed % s.w, y: fdiv(s.bed, s.w) } : s.spawn;
-	if (Math.abs(tx - wake.x) < C.HOME && Math.abs(y0 - wake.y) < C.HOME * 2) return;
+	if (!red && Math.abs(tx - wake.x) < C.HOME && Math.abs(y0 - wake.y) < C.HOME * 2) return;
 	for (let ty = y0; ty < y0 + 14 && ty < s.h - 2; ty++) {
 		if (ty < 2 || s.tiles.get(tx, ty) !== 0 || s.tiles.get(tx, ty - 1) !== 0 || s.liquid.get(tx, ty) || !isSolid(s.tiles.get(tx, ty + 1))) continue;
 		const k = kindFor(s, tx, ty, pick);
@@ -167,6 +183,7 @@ function think(s, m, d) {
 
 /** The creatures' tick: they come, think, move, touch you, and go. */
 export function stepMobs(s) {
+	if (s.t % 60 === 0) { const red = redMoon(s) ? 1 : 0; if (red && !s.red) note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The moon rises red.', 'hurt'); s.red = red; }
 	bring(s);
 	const p = s.p, gone = C.GONE * TS;
 	for (const m of s.mobs) {

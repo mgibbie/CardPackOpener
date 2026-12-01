@@ -25,7 +25,7 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 	let tier = 0, grew = true; const firstAt = {};
 	const add = (k, why) => { if (ITEMS[k] && !got.has(k)) { got.add(k); order.push(k); firstAt[k] = why; grew = true; } };
 	for (const lines of Object.values(LT.TABLES)) for (const [k] of lines) if (!RECIPES.some((r) => r.out === k) && !KINDS.some((kk) => kk.drop === k)) add(k, 'loot');   // (what only chests hold)
-	for (const q of E.STOCK) add(q.k, 'bought from the ' + q.who); add('hart_antler', 'left by the Bramble Hart'); add('blightsteel', 'left by the Blight Heart'); add('wyrm_scale', 'left by the Ashen Wyrm');
+	for (const q of E.STOCK) add(q.k, 'bought from the ' + q.who); add('hart_antler', 'left by the Bramble Hart'); add('blightsteel', 'left by the Blight Heart'); add('wyrm_scale', 'left by the Ashen Wyrm'); add('dawnstone', 'mined once the world has turned');
 	const moonAt = () => { if (got.has('pick_iron') && got.has('hart_antler')) add('moonsilver', 'mined once the Hart is beaten, with an ironbark pick'); };   // (it shows only then: engine.js layMoonsilver)   // (and what people sell)
 	for (const m of Object.values(E.MOBS)) if (m.drop) add(m.drop[0], 'left by a ' + m.name);
 	while (grew) {

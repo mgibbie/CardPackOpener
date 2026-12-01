@@ -38,6 +38,17 @@
 
 	<div id="fl-toast" class="fl-toast" role="status" aria-live="polite" hidden></div>
 
+	<!-- the Turning: the Ashen Wyrm is slain (the demo's end screen; you play on after it) -->
+	<div id="fl-turn" class="fl-overlay" hidden>
+		<div class="bal-panel fl-panel" role="dialog" aria-modal="true" aria-labelledby="fl-turn-title">
+			<h2 class="bal-h2" id="fl-turn-title">The world has turned</h2>
+			<p class="fl-note">The Ashen Wyrm is slain, and the Flatlands are not what they were. Dawnstone shows in the deep stone. What walks the night is harder now.</p>
+			<p class="fl-note">That is the end of the tale so far. Your world goes on: it is yours to dig, build and keep.</p>
+			<p id="fl-turn-stats" class="fl-note fl-wallet"></p>
+			<div class="fl-col"><button class="bal-btn bal-green" id="fl-turn-on">Play on</button></div>
+		</div>
+	</div>
+
 	<div id="fl-pause" class="fl-overlay" hidden>
 		<div class="bal-panel fl-panel" role="dialog" aria-modal="true" aria-labelledby="fl-pause-title">
 			<h2 class="bal-h2" id="fl-pause-title">Paused</h2>
