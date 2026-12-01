@@ -25,6 +25,7 @@ const have = (s, k) => IT.count(s.inv, k), craft = (s, out, n = 1) => { const i 
 	let tier = 0, grew = true; const firstAt = {};
 	const add = (k, why) => { if (ITEMS[k] && !got.has(k)) { got.add(k); order.push(k); firstAt[k] = why; grew = true; } };
 	for (const lines of Object.values(LT.TABLES)) for (const [k] of lines) if (!RECIPES.some((r) => r.out === k) && !KINDS.some((kk) => kk.drop === k)) add(k, 'loot');   // (what only chests hold)
+	for (const m of Object.values(E.MOBS)) if (m.drop) add(m.drop[0], 'left by a ' + m.name);
 	while (grew) {
 		grew = false;
 		for (const k of KINDS) if (k.id && inWorld.has(k.id) && k.tier <= tier && k.drop && k.key !== 'chest' && k.key !== 'heart') add(k.drop, 'mined with a tier ' + tier + ' pick');

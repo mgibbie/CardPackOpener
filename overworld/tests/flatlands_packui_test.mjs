@@ -50,7 +50,7 @@ async function open(vp, kit, ctx) {
 		const pad = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
 		window.__owFakePads = [pad]; window.__pad = pad;
 	});
-	await page.goto(`http://localhost:${PORT}/flatlands/?seed=7`, { waitUntil: 'domcontentloaded' });
+	await page.goto(`http://localhost:${PORT}/flatlands/?seed=7&calm=1`, { waitUntil: 'domcontentloaded' });
 	await page.waitForFunction(() => window.__flatlands && window.__flatlands.state() && window.__flatlands.state().p.mode === 'ground', { timeout: 20000 });
 	await page.evaluate(async (kit) => { const f = window.__flatlands, IT = await import('/flatlands/js/items.js'); for (const [k, n] of kit) IT.give(f.state().inv, k, n); f.run().keyframe(); f.save(); }, kit || []);
 	const t = { ctx, page, errors };

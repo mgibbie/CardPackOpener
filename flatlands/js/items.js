@@ -26,6 +26,8 @@ const items = {
 	star: { name: 'Mana star', max: 99, eat: 1 },
 	draught: { name: 'Healing draught', max: 30, eat: 1 },   // the Heal button drinks one
 	feather: { name: 'Sky feather', max: 99, later: 1 },
+	hide: { name: 'Hide', max: 999, later: 1 },            // from what runs and hops (accessories are made of it)
+	wing_dust: { name: 'Wing dust', max: 999, later: 1 },  // from what flies
 	old_gear: { name: 'Old gear', max: 99, later: 1 },
 	chest: { name: 'Chest', place: K.chest, max: 99 },
 	// ---- blade

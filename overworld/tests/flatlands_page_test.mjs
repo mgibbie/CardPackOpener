@@ -14,6 +14,7 @@
 //   - drawing is cached: a still view redraws no chunk and a mined tile only its own; a tick of the rules is cheap
 //     (a whole frame's cost depends on the machine's graphics: tools/flatlands_perf.mjs measures it)
 //   - stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
+//   - creatures are drawn; with keys alone a sword finds the one beside you and kills it
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/flatlands_page_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -78,7 +79,7 @@ const kindAt = (t, tx, ty) => t.F((tx, ty) => window.__flatlands.state().tiles.g
 try {
 	// ---------- 1. boot, the look
 	{
-		const t = await open('/flatlands/?seed=7', { width: 1280, height: 800 });
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 1280, height: 800 });
 		await t.settled(); await t.frames(20);
 		const look = await t.F(() => {
 			const c = document.getElementById('fl-canvas'), ctx = c.getContext('2d'), d = ctx.getImageData(0, 0, c.width, c.height).data, seen = new Set();
@@ -158,7 +159,7 @@ try {
 		await t.shot('desktop_resumed');
 		A(after2.hash === saved.hash && after2.t === saved.t && after2.seed === 7 && after2.mined === saved.mined && saved.mined > 2, 'resume: after a reload the game is on exactly the same state (hash for hash, every hole dug)', J([saved, after2]));
 		A(after2.paused && after2.drift === null && after2.title === 'Welcome back' && saved.raw < 200000, `resume: it opens paused, with no drift; the save is ${Math.round(saved.raw / 1024)} KB`, J(after2));
-		const g = await open('/flatlands/?seed=9', { width: 1280, height: 800 }, t.ctx);
+		const g = await open('/flatlands/?seed=9&calm=1', { width: 1280, height: 800 }, t.ctx);
 		const fresh = await g.F(() => { const f = window.__flatlands; return { seed: f.state().seed, t: f.state().t, prev: !!localStorage.getItem(f.KEY_PREV), paused: f.paused() }; });
 		A(fresh.seed === 9 && fresh.t < 600 && fresh.prev && !fresh.paused, '?seed= starts a new world, and the world before is kept one step back', J(fresh));
 		await g.page.close(); await t.page.close();
@@ -166,7 +167,7 @@ try {
 
 	// ---------- 5. controller only
 	{
-		const t = await open('/flatlands/?seed=7', { width: 1280, height: 800 });
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 1280, height: 800 });
 		await t.settled();
 		const s0 = await t.st();
 		await t.pad(BTN.right, true); await sleep(450); await t.pad(BTN.right, false);
@@ -195,7 +196,7 @@ try {
 
 	// ---------- 6. touch only: phone landscape and upright
 	for (const [name, vp] of [['landscape', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ['portrait', { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
-		const t = await open('/flatlands/?seed=7', vp);
+		const t = await open('/flatlands/?seed=7&calm=1', vp);
 		await t.settled(); await t.frames(10);
 		const lay = await t.F(() => { const r = (id) => document.getElementById(id).getBoundingClientRect(), c = r('fl-canvas'), st = r('fl-stick'), b = r('fl-buttons'); return { shown: getComputedStyle(document.getElementById('fl-touch')).display, canvas: [c.left, c.top, c.right, c.bottom], stick: [st.left, st.top, st.right, st.bottom], buttons: [b.left, b.top, b.right, b.bottom], w: innerWidth, h: innerHeight, scroll: document.documentElement.scrollWidth, k: window.__flatlands.scale() }; });
 		await t.shot('phone_' + name);
@@ -238,7 +239,7 @@ try {
 	// ---------- 7. drawing is cached: a still view redraws no chunk, a mined tile only its own; a tick is cheap
 	// (How long a whole frame takes depends on the machine's graphics: tools/flatlands_perf.mjs measures that.)
 	{
-		const t = await open('/flatlands/?seed=7', { width: 844, height: 390, deviceScaleFactor: 3 });
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 844, height: 390, deviceScaleFactor: 3 });
 		await t.settled(); await t.frames(30);
 		const cost = await t.F(() => {
 			const f = window.__flatlands, s = f.state(), E = f.E; f.pause();
@@ -255,7 +256,7 @@ try {
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
 	{
-		const t = await open('/flatlands/?seed=7', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 		await t.settled();
 		const hurt = (n) => t.F(async (n) => { const f = window.__flatlands, s = f.state(), IT = await import('/flatlands/js/items.js'); if (!s.inv.some((x) => x && x.k === 'draught')) IT.give(s.inv, 'draught', 5); s.safe = 0; s.sick = 0; f.E.hurt(s, n, 'was tested', 0, true); f.run().keyframe(); return s.hp; }, n);
 		const bar = () => t.F(() => { const c = document.getElementById('fl-canvas'), k = window.__flatlands.scale(), d = c.getContext('2d').getImageData(8 * k, 50 * k, 110 * k, 8 * k).data; let red = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 120) red++; return red / (d.length / 4); });
@@ -275,6 +276,28 @@ try {
 		await sleep(3300);
 		const woke = await t.st(), hp = await t.F(() => window.__flatlands.state().hp), home = await t.F(() => window.__flatlands.state().spawn.x);
 		A(dead.dead > 0 && dead.why === 'was tested' && dead.lit > 40 && hp === 50 && woke.feet.x === home && t.errors.length === 0, 'a death is shown in words over the view; three seconds later you wake where the world began, on half health; no errors', J([dead, hp, woke.feet, home, t.errors.slice(0, 2)]));
+		await t.page.close();
+	}
+	// ---------- 9. stage 3: creatures are drawn; with keys alone a sword finds the one beside you and kills it
+	{
+		const t = await open('/flatlands/?seed=7&calm=1', { width: 1280, height: 800 });
+		await t.settled();
+		const set = await t.F(async () => {
+			const f = window.__flatlands, s = f.state(), E = f.E, IT = await import('/flatlands/js/items.js');
+			IT.give(s.inv, 'sword_iron', 1); const at = s.inv.findIndex((x) => x && x.k === 'sword_iron');
+			const fx = Math.floor((s.p.x + E.M.W / 2) / 4096), fy = Math.floor((s.p.y + E.M.H - 1) / 4096);
+			const m = E.spawnMob(s, 'deepgrub', fx - 2, fy); E.spawnMob(s, 'snowmoth', fx + 6, fy - 5); E.spawnMob(s, 'gloamhound', fx + 9, fy - 1); E.spawnMob(s, 'mossback', fx + 12, fy - 1);
+			for (const q of s.mobs) q.cd = 99999;   // (they stand for the picture)
+			s.safe = 100000; f.run().keyframe();
+			return { slot: at + 1, id: m.id, hp: m.hp };
+		});
+		await t.page.keyboard.press('Digit' + (set.slot % 10)); await t.frames(20);
+		await t.shot('desktop_creatures');
+		const seen = await t.F(() => { const c = document.getElementById('fl-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let grub = 0, hound = 0; for (let i = 0; i < d.length; i += 4) { if (d[i] === 185 && d[i + 1] === 165 && d[i + 2] === 138) grub++; if (d[i] === 74 && d[i + 1] === 68 && d[i + 2] === 112) hound++; } return { grub, hound }; });
+		await t.F((id) => { const f = window.__flatlands, s = f.state(); s.mobs = s.mobs.filter((q) => q.id === id); f.run().keyframe(); }, set.id);   // (the others have been seen: only the grub is fought)
+		await t.page.keyboard.down('KeyX'); await sleep(3200); await t.page.keyboard.up('KeyX'); await t.frames(4);
+		const after = await t.F((id) => { const f = window.__flatlands, s = f.state(), m = s.mobs.find((q) => q.id === id); return { alive: !!m, hp: m ? m.hp : 0, slain: s.stats.slain, pile: s.drops.filter((d) => d.k === 'coin').length, face: s.p.face, cursor: f.cursor() }; }, set.id);
+		A(seen.grub > 30 && seen.hound > 30 && !after.alive && after.slain === 1 && after.pile >= 1 && after.face === -1 && after.cursor === 'smart' && t.errors.length === 0, 'creatures are drawn; holding X with a sword turns to the deepgrub behind you and kills it (the smart cursor finds it); it leaves coins; no errors', J([seen, after, t.errors.slice(0, 2)]));
 		await t.page.close();
 	}
 } catch (e) {
