@@ -5,7 +5,7 @@
 // Every W.EVERY ticks a few cells round the Withering are looked at, picked from the creatures' stream (s.rng). One
 // that is soil or stone, and has a withered tile right beside it (up, down, left or right), withers. So it creeps
 // outward from its edge, and a gap of open air one tile wide (a trench) is as far as it gets that way.
-//   how fast    W.LOOKS cells a look; a third of that once the Blight Heart is beaten ("the Withering's spread
+//   how fast    W.LOOKS cells a look (30: the owner asked for five times the first pace, 2026-12-01); a third of that once the Blight Heart is beaten ("the Withering's spread
 //               slows"); three times as many once the world has turned ("the Withering speeds up")
 //   never       within W.KEEP tiles of where the world starts, sideways
 // Purify powder, used from the hand, turns what is withered within W.CLEAN tiles of the cursor back.
@@ -14,7 +14,7 @@ import { fdiv } from '../../site/plat/fixed.js';
 import { K, kindOf, shapeOf, cell } from './tiles.js';
 import { roll } from './mods.js';
 
-export const W = Object.freeze({ EVERY: 90, LOOKS: 6, REACH: 60, DEEP: 190, KEEP: 30, CLEAN: 2 });
+export const W = Object.freeze({ EVERY: 90, LOOKS: 30, REACH: 60, DEEP: 190, KEEP: 30, CLEAN: 2 });
 // what withers into what, and back
 const TO = { [K.grass]: K.witherturf, [K.dirt]: K.witherturf, [K.sand]: K.witherturf, [K.snow]: K.witherturf, [K.mud]: K.witherturf, [K.miregrass]: K.witherturf, [K.stone]: K.witherstone, [K.sandstone]: K.witherstone, [K.ice]: K.witherstone };
 const withered = (c) => { const k = kindOf(c); return k === K.witherturf || k === K.witherstone; };

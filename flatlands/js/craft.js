@@ -134,6 +134,16 @@ const list = [
 	R('purify_powder', 3, 'pot', ['sunpetal', 1], ['frostcap', 1]),
 	// ---- fishing
 	R('fishing_rod', 1, 'workbench', ['wood', 8], ['vine', 3]),
+	// ---- the Blight Heart again, and tier 5: blightsteel
+	R('blight_censer', 1, 'anvil', ['witherstone', 20], ['moon_bar', 4], ['mirebell', 3]),
+	R('pick_blight', 1, 'anvil', ['blightsteel', 14], ['wood', 4]),
+	R('sword_blight', 1, 'anvil', ['blightsteel', 10]),
+	R('bow_blight', 1, 'anvil', ['blightsteel', 9], ['vine', 2]),
+	R('arrow_blight', 20, 'anvil', ['blightsteel', 1], ['wood', 4]),
+	R('staff_blight', 1, 'anvil', ['blightsteel', 10], ['crystal', 4]),
+	R('blight_helm', 1, 'anvil', ['blightsteel', 16]),
+	R('blight_chest', 1, 'anvil', ['blightsteel', 26]),
+	R('blight_legs', 1, 'anvil', ['blightsteel', 20]),
 	R('bait', 4, '', ['dirt', 4]),
 	R('draught', 1, 'pot', ['glowfish', 1], ['sunpetal', 1]),
 ];

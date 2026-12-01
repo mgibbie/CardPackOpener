@@ -117,7 +117,17 @@ const items = {
 	// ---- what the Mercenary sells
 	crossbow: { name: 'Crossbow', weapon: 'bow', dmg: 24, ammo: 'arrow', max: 1 },
 	arrow_barbed: { name: 'Barbed arrow', ammo: 'arrow', dmg: 12, max: 999 },
-	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
+	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },
+	// ---- the Blight Heart woken again (owner, 2026-12-01), and tier 5: what is made of the blightsteel it leaves
+	blight_censer: { name: 'Blight censer', summon: 'blight', max: 20 },
+	pick_blight: { name: 'Blightsteel pick', tool: 'pick', power: 13, tier: 5, max: 1 },
+	sword_blight: { name: 'Blightsteel sword', weapon: 'blade', dmg: 36, max: 1 },
+	bow_blight: { name: 'Blightsteel bow', weapon: 'bow', dmg: 26, ammo: 'arrow', max: 1 },
+	arrow_blight: { name: 'Blightsteel arrow', ammo: 'arrow', dmg: 17, max: 999 },
+	staff_blight: { name: 'Blightsteel staff', weapon: 'staff', dmg: 40, mana: 11, max: 1 },
+	blight_helm: { name: 'Blightsteel helm', armour: 'helm', def: 7, set: 'blight', max: 1 },
+	blight_chest: { name: 'Blightsteel mail', armour: 'chest', def: 10, set: 'blight', max: 1 },
+	blight_legs: { name: 'Blightsteel greaves', armour: 'legs', def: 7, set: 'blight', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };
@@ -128,7 +138,7 @@ export const ITEMS = Object.freeze(items);
 /** The item that puts up a wall kind (a hammer gives it back), or undefined. */
 export const WALL_ITEM = Object.freeze(Object.fromEntries(Object.values(items).filter((it) => it.wall).map((it) => [it.wall, it.key])));
 /** A set worn whole adds this much defence. */
-export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3, moon: 4, ember: 5 });
+export const SET_BONUS = Object.freeze({ wood: 1, copper: 2, iron: 3, moon: 4, ember: 5, blight: 6 });
 export const ARMOUR_SLOTS = Object.freeze(['helm', 'chest', 'legs']);
 /** Everything worn, in slot order: three pieces of armour, five accessories, one hook. */
 export const WORN_SLOTS = Object.freeze(['helm', 'chest', 'legs', 'acc', 'acc', 'acc', 'acc', 'acc', 'hook']);

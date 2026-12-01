@@ -116,4 +116,33 @@ const wake = (s, tx = 28) => E.callBlight(s, E.spawnMob, tx, 12);
 	const b = E.restore(JSON.parse(J(E.snapshot(s)))); run(s, 'jump', 60); run(b, 'jump', 60);
 	A(hashJSON(E.snapshot(s)) === hashJSON(E.snapshot(b)), 'saved in flight, it plays on the same');
 }
+// ---------------------------------------------------------------- woken again (owner, 2026-12-01), and what its steel makes
+{
+	const r = E.RECIPES.find((q) => q.out === 'blight_censer');
+	A(r && r.at === 'anvil' && ITEMS.blight_censer.summon === 'blight', 'a blight censer is made at the anvil (' + r.need.map(([k, n]) => n + ' ' + k).join(', ') + ')');
+	// in a hand-made world it wakes beside you
+	const s = chamber(); IT.give(s.inv, 'blight_censer', 2); pick(s, 'blight_censer'); s.beaten.blight = 1; s.hp = s.hpMax = 99999;
+	E.step(s, word(s, '')); E.step(s, word(s, 'use')); E.step(s, word(s, ''));
+	const m = E.blightOf(s);
+	A(m && m.hp === BLIGHT.HP && have(s, 'blight_censer') === 1 && says(s, 'the Blight Heart wakes'), 'used from the hand, the censer wakes the Blight Heart again, though it was beaten: it is spent, and it is told');
+	E.step(s, word(s, 'use')); E.step(s, word(s, ''));
+	A(have(s, 'blight_censer') === 1 && s.mobs.filter((q) => q.k === 'blightheart').length === 1 && says(s, 'It is awake already'), 'a second censer while it is awake does nothing, and is kept');
+	m.safe = 0; E.hitMob(s, m, 99999, 1); run(s, '', 2); s.mobs = []; run(s, 'right', 400);
+	A(s.beaten.blight === 2 && have(s, 'blightsteel') === BLIGHT.STEEL, 'beaten again, it leaves its ' + BLIGHT.STEEL + ' blightsteel again');
+	// in the seed's world: only from within the Withering, and it wakes in its chamber
+	const w = E.newGame(1, { calm: 1 }); IT.give(w.inv, 'blight_censer', 1); pick(w, 'blight_censer');
+	E.step(w, word(w, '')); E.step(w, word(w, 'use')); E.step(w, word(w, ''));
+	A(!E.blightOf(w) && have(w, 'blight_censer') === 1 && says(w, 'only in the Withering'), 'at the world\'s start the censer does nothing, says why, and is kept');
+	const wi = w.world.wither; w.p.x = wi.cx * TS; w.p.y = (w.world.surface[wi.cx] - 3) * TS; E.step(w, word(w, '')); E.step(w, word(w, 'use')); E.step(w, word(w, ''));
+	const h = E.blightOf(w);
+	A(h && Math.abs(h.x / TS - wi.core.x) < 2 && have(w, 'blight_censer') === 0, 'lit on the Withering\'s ground, it wakes the Heart in its chamber below');
+	// tier 5
+	const made = (k) => E.RECIPES.find((q) => q.out === k);
+	const gear = ['pick_blight', 'sword_blight', 'bow_blight', 'arrow_blight', 'staff_blight', 'blight_helm', 'blight_chest', 'blight_legs'];
+	const steel = gear.filter((k) => k !== 'arrow_blight').reduce((n, k) => n + made(k).need.find(([q]) => q === 'blightsteel')[1], 0);
+	A(gear.every((k) => made(k) && made(k).at === 'anvil' && made(k).need.some(([q]) => q === 'blightsteel')) && ITEMS.pick_blight.tier === 5, 'eight things are made of blightsteel at the anvil: a pick, a sword, a bow and arrows, a staff, and armour (' + steel + ' blightsteel for one of each: ' + Math.ceil(steel / BLIGHT.STEEL) + ' Hearts)');
+	A(ITEMS.sword_blight.dmg > ITEMS.sword_ember.dmg && ITEMS.bow_blight.dmg > ITEMS.crossbow.dmg && ITEMS.staff_blight.dmg > ITEMS.staff_ember.dmg && ITEMS.arrow_blight.dmg > ITEMS.arrow_ember.dmg, 'each is the best of its kind');
+	const g = chamber(); ['blight_helm', 'blight_chest', 'blight_legs'].forEach((k, i) => { g.equip[i] = { k, n: 1 }; });
+	A(E.defence(g) === 7 + 10 + 7 + IT.SET_BONUS.blight, 'the blightsteel set worn whole: ' + E.defence(g) + ' defence (emberite is 23)');
+}
 A.done();

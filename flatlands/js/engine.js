@@ -270,6 +270,13 @@ function hands(s, held, hit) {
 		else note(s, c.x, c.y - 20, wyrmOf(s) ? 'It is already here' : 'It stirs only in the Ashen Depths', 'hurt');
 		s.used = 1;
 	}
+	if (hit('use') && it && it.summon === 'blight' && !s.used) {   // the blight censer: the Heart wakes again in its chamber, called from within the Withering
+		const tx = fdiv(c.x, T), ty = fdiv(c.y + (M.H >> 9), T), wi = s.world && s.world.wither;
+		const at = wi ? (tx >= wi.x0 - 10 && tx <= wi.x1 + 10 ? wi.core : null) : { x: clamp(tx + p.face * 8, 2, s.w - 4), y: fdiv(p.y + M.H - 1, TS) };
+		if (at && callBlight(s, spawnMob, at.x, at.y)) take(s.inv, s.sel, 1);
+		else note(s, c.x, c.y - 20, blightOf(s) ? 'It is awake already' : 'It wakes only in the Withering', 'hurt');
+		s.used = 1;
+	}
 	if (hit('use') && it && it.summon === 'hart' && !s.used) {   // a charm: the boss comes, if it is not here and has room to stand
 		if (callHart(s, spawnMob)) take(s.inv, s.sel, 1);
 		else note(s, c.x, c.y - 20, hartOf(s) ? 'It is already here' : 'There is no room for it here', 'hurt');
