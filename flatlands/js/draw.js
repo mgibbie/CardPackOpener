@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName, PETS } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -153,6 +153,8 @@ export function drawIcon(ctx, key, x, y, sz) {
 		if (key.startsWith('spear')) { line(3, 13, 11, 5, 1.4, '#8a5a36'); ctx.fillStyle = metalOf(key); ctx.beginPath(); ctx.moveTo(x + 13.5 * u, y + 2.5 * u); ctx.lineTo(x + 12.5 * u, y + 6.5 * u); ctx.lineTo(x + 9.5 * u, y + 3.5 * u); ctx.closePath(); ctx.fill(); }
 		else if (key.startsWith('flail')) { line(3, 13, 7, 9, 1.6, '#8a5a36'); line(7, 9, 10, 6, 0.8, '#9aa1b0'); ctx.fillStyle = metalOf(key); disc(ctx, x + 11.5 * u, y + 4.5 * u, 2.8 * u); }
 		else { line(5.5, 10.5, 12.5, 3.5, 2.2, metalOf(key)); line(3.2, 12.8, 5, 11, 1.8, '#8a5a36'); line(4, 9, 7, 12, 1.4, '#6a7080'); }
+	} else if (it.calls) {
+		line(4, 13, 10, 5, 1.4, key === 'rod_moth' ? METAL.moon : '#8a5a36'); ctx.strokeStyle = key === 'rod_moth' ? '#eaf6ff' : '#8fdc6a'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); ctx.arc(x + 11 * u, y + 4 * u, 2.6 * u, 0, 6.2832); ctx.stroke();
 	} else if (it.weapon === 'staff') {
 		const tip = key === 'wand_spark' ? '#7dffd0' : key === 'staff_crystal' ? '#cfe6ff' : '#bfe0ff';
 		line(4, 13, 11, 4, key === 'wand_spark' ? 1.2 : 1.6, key === 'staff_moon' ? METAL.moon : '#8a5a36'); ctx.fillStyle = tip; disc(ctx, x + 11.5 * u, y + 3.5 * u, (key === 'wand_spark' ? 2 : 2.8) * u); ctx.fillStyle = '#ffffff'; disc(ctx, x + 10.9 * u, y + 2.9 * u, 0.9 * u);
@@ -179,6 +181,7 @@ export function drawIcon(ctx, key, x, y, sz) {
 	else if (it.acc === 'swift' || it.acc === 'dash') { ctx.fillStyle = it.acc === 'dash' ? '#6fb8ff' : '#c98a52'; blob(ctx, x + 4 * u, y + 4 * u, 4 * u, 8 * u, u, u, 0, 0); blob(ctx, x + 4 * u, y + 9 * u, 9 * u, 3.5 * u, u, 2 * u, u, u); ctx.fillStyle = '#ffffff'; if (it.acc === 'dash') { ctx.fillRect(x + 1 * u, y + 6 * u, 2 * u, u); ctx.fillRect(x + 0.5 * u, y + 9 * u, 2.5 * u, u); } }
 	else if (it.acc === 'spring') { ctx.strokeStyle = '#d8cab6'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); for (let i = 0; i < 5; i++) ctx.lineTo(x + (i % 2 ? 11 : 5) * u, y + (4 + i * 2) * u); ctx.stroke(); }
 	else if (it.acc === 'jump2') { ctx.fillStyle = 'rgba(207, 238, 245, 0.9)'; blob(ctx, x + 4.5 * u, y + 4 * u, 7 * u, 9 * u, 2 * u, 2 * u, 2 * u, 2 * u); ctx.fillStyle = '#ffffff'; disc(ctx, x + 7 * u, y + 9 * u, 2 * u); disc(ctx, x + 9.5 * u, y + 9.5 * u, 1.6 * u); ctx.fillStyle = '#8a5a36'; ctx.fillRect(x + 5.5 * u, y + 2.5 * u, 5 * u, 1.5 * u); }
+	else if (it.acc === 'wings') { ctx.fillStyle = '#f0d27a'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + 8 * u, y + 9 * u); ctx.quadraticCurveTo(x + (8 + sd * 7) * u, y + 1 * u, x + (8 + sd * 6.5) * u, y + 10 * u); ctx.quadraticCurveTo(x + (8 + sd * 4) * u, y + 9 * u, x + (8 + sd * 3) * u, y + 13 * u); ctx.closePath(); ctx.fill(); } ctx.fillStyle = '#fff3c4'; disc(ctx, x + 8 * u, y + 9 * u, 1.5 * u); }
 	else if (it.acc === 'float') { ctx.fillStyle = '#c56a8f'; ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 3 * u); ctx.lineTo(x + 11 * u, y + 3 * u); ctx.lineTo(x + 13.5 * u, y + 13 * u); ctx.quadraticCurveTo(x + 8 * u, y + 11 * u, x + 2.5 * u, y + 13 * u); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f0d27a'; disc(ctx, x + 8 * u, y + 3.5 * u, 1.3 * u); }
 	else if (it.acc === 'light') { line(5, 3, 8, 8, 0.7, '#9aa1b0'); line(11, 3, 8, 8, 0.7, '#9aa1b0'); ctx.fillStyle = '#ffd86b'; disc(ctx, x + 8 * u, y + 10.5 * u, 3 * u); ctx.fillStyle = '#fff6c8'; disc(ctx, x + 7.2 * u, y + 9.8 * u, 1.1 * u); }
 	else if (key === 'hide') { ctx.fillStyle = '#b07f4c'; blob(ctx, x + 3 * u, y + 4 * u, 10 * u, 8 * u, 3 * u, 3 * u, 2 * u, 2 * u); ctx.fillStyle = '#8a5f33'; disc(ctx, x + 6 * u, y + 7 * u, u); disc(ctx, x + 10 * u, y + 9 * u, 1.2 * u); }
@@ -323,8 +326,21 @@ export function makeRenderer(canvas) {
 		if (stun) { ctx.fillStyle = '#fff3a0'; for (let i = 0; i < 3; i++) disc(ctx, hx + Math.cos(time * 0.01 + i * 2.1) * 9, hy - 14 + Math.sin(time * 0.01 + i * 2.1) * 3, 1.5); }
 		ctx.globalAlpha = 1;
 	}
+	// the Blight Heart: a great bruised heart that swells before it pulses
+	function blight(m, camX, camY, time) {
+		const x = m.x / 256 - camX, y = m.y / 256 - camY, w = 40, soon = m.cd < 30 ? (30 - m.cd) / 30 : 0, beat = Math.sin(time * 0.006) * 1.5 + soon * 4;
+		if (x < -80 || x > VIEW_W + 80 || y < -80 || y > VIEW_H + 80) return;
+		if (m.safe > 0 && Math.floor(time / 50) % 2) ctx.globalAlpha = 0.6;
+		ctx.fillStyle = 'rgba(170, 90, 200, 0.25)'; disc(ctx, x + w / 2, y + 22, 26 + beat * 2);
+		ctx.fillStyle = '#6b3a80'; disc(ctx, x + 13 - beat * 0.3, y + 15, 12 + beat); disc(ctx, x + 27 + beat * 0.3, y + 15, 12 + beat);
+		ctx.beginPath(); ctx.moveTo(x + 1 - beat, y + 19); ctx.lineTo(x + w / 2, y + 41); ctx.lineTo(x + w - 1 + beat, y + 19); ctx.closePath(); ctx.fill();
+		ctx.fillStyle = '#9a6bb0'; disc(ctx, x + 12, y + 12, 5 + beat * 0.4);
+		ctx.fillStyle = soon ? '#ffd0ff' : '#e0b0f0'; disc(ctx, x + w / 2, y + 21, 3 + soon * 3);
+		ctx.globalAlpha = 1;
+	}
 	function creatures(s, camX, camY, time) {
 		for (const m of s.mobs) {
+			if (m.k === 'blightheart') { blight(m, camX, camY, time); continue; }
 			if (MOBS[m.k].boss) { hart(m, camX, camY, time); continue; }
 			const d = MOBS[m.k], x = m.x / 256 - camX, y = m.y / 256 - camY, col = MOB_COL[m.k] || MOB_COL.mossback, f = m.face;
 			if (x < -30 || x > VIEW_W + 30 || y < -30 || y > VIEW_H + 30) continue;
@@ -348,7 +364,8 @@ export function makeRenderer(canvas) {
 			if (m.hp < d.hp) { ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(x - 1, y - 6, d.w + 2, 3); ctx.fillStyle = '#e8504a'; ctx.fillRect(x, y - 5, d.w * m.hp / d.hp, 1.5); }
 		}
 		ctx.strokeStyle = '#5a7a3a'; ctx.lineWidth = 1.8;
-		for (const a of s.thorns) { const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
+		for (const a of s.thorns) if (a.g === 0) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(190, 110, 220, 0.35)'; disc(ctx, x, y, 5.5); ctx.fillStyle = '#e9c4f7'; disc(ctx, x, y, 2.4); }
+		for (const a of s.thorns) { if (a.g === 0) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 8, y - a.vy / l * 8); ctx.stroke(); }
 		ctx.strokeStyle = '#f2ead8'; ctx.lineWidth = 1.2;
 		for (const a of s.shots) if (a.bolt) { const x = a.x / 256 - camX, y = a.y / 256 - camY; ctx.fillStyle = 'rgba(160, 230, 255, 0.35)'; disc(ctx, x, y, 5); ctx.fillStyle = '#e8fbff'; disc(ctx, x, y, 2.2); }
 		for (const a of s.shots) { if (a.bolt) continue; const x = a.x / 256 - camX, y = a.y / 256 - camY, l = Math.hypot(a.vx, a.vy) || 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - a.vx / l * 7, y - a.vy / l * 7); ctx.stroke(); }
@@ -408,6 +425,12 @@ export function makeRenderer(canvas) {
 			if (s.dead === 0 && !(s.safe > 0 && s.safe < V.SAFE && Math.floor(time / 70) % 2)) body(s, camX, camY, time);   // (it blinks while nothing can hurt it)
 			if (s.hook.st) { const p = s.p, x0 = p.x / 256 + 6 - camX, y0 = p.y / 256 + 12 - camY, x1 = s.hook.x / 256 - camX, y1 = s.hook.y / 256 - camY; ctx.strokeStyle = '#d9b77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.fillStyle = '#b9c0cc'; disc(ctx, x1, y1, 2.5); }
 			folk(s, camX, camY, time);
+			for (const q of s.pets) {   // familiars: small, bright, and yours
+				const d = PETS[q.k], x = q.x / 256 - camX, y = q.y / 256 - camY, f = q.face || 1;
+				if (q.k === 'moonmoth') { const flap = Math.sin(time * 0.03) * 3; ctx.fillStyle = 'rgba(191, 224, 255, 0.8)'; ctx.beginPath(); ctx.ellipse(x + d.w / 2 - 5, y + 4, 5, 3 + Math.abs(flap) * 0.5, -0.5, 0, 6.2832); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + d.w / 2 + 5, y + 4, 5, 3 + Math.abs(flap) * 0.5, 0.5, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#eaf6ff'; disc(ctx, x + d.w / 2, y + d.h / 2, 3.5); }
+				else { ctx.fillStyle = '#8fdc6a'; blob(ctx, x, y + 1, d.w, d.h - 1, 5, 5, 3, 3); ctx.fillStyle = '#c8f5a8'; disc(ctx, x + d.w / 2, y + 2, 2); }
+				ctx.fillStyle = '#20303a'; disc(ctx, x + d.w / 2 + f * 2.5, y + d.h / 2, 1);
+			}
 			creatures(s, camX, camY, time);
 			for (const d of s.drops) { const x = d.x * T - camX, y = d.y * T - camY; ctx.fillStyle = '#f0c040'; disc(ctx, x + 5, y + 12, 3); disc(ctx, x + 10, y + 12.5, 3); disc(ctx, x + 7.5, y + 9, 3); ctx.fillStyle = '#fff3c0'; disc(ctx, x + 6.6, y + 8.2, 1); }
 			ctx.setTransform(1, 0, 0, 1, 0, 0);

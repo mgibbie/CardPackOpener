@@ -12,7 +12,7 @@
 // is room. It leaves at dawn (if it came by itself), when you fall, or when you are far away. Beaten once, it does
 // not come by itself again (s.beaten.hart); the charm still calls it.
 // Whole numbers only; its choices come from the creatures' stream (s.rng).
-import { SUB, fdiv, clamp, sign } from '../../site/plat/fixed.js';
+import { SUB, fdiv, clamp, sign, sin, cos, isqrt } from '../../site/plat/fixed.js';
 import { Rng } from '../../site/plat/rng.js';
 import { T, isSolid } from './tiles.js';
 import { M, boxHits } from './move.js';
@@ -30,7 +30,64 @@ export const HART = Object.freeze({
 	COMES: 24, FAR: 90,                    // tiles: how far off it appears; how far away you are when it gives up
 	COINS: 150, ANTLERS: 3,
 });
-export const newBoss = () => ({ thorns: [], beaten: {}, hartDay: -1 });
+export const newBoss = () => ({ thorns: [], beaten: {}, hartDay: -1, hearts: 0 });
+// The Blight Heart, boss 2 (plan section 3: "a pulsing heart deep in the Withering; break 3 smaller hearts in the
+// Withering"). The Withering has three small hearts in hollows (world.js). A pick of copperleaf or better breaks one
+// (slowly), and what crawls there comes for you. The third broken, the Blight Heart wakes in its chamber below.
+// It does not move. It pulses: a ring of blight bolts, flying straight. It broods: crawlers, a few at a time. Under
+// half its health it pulses faster and spits one more bolt straight at you. It sleeps while you are far away, and
+// if you fall it is whole again when you come back. Beaten, it leaves blightsteel.
+export const BLIGHT = Object.freeze({
+	W: 40, H: 40, HP: 900, DMG: 30, DEF: 4,
+	HEART_WORK: 240, HEARTS: 3,            // the work to break a small heart (a pick's power a tick); how many wake it
+	PULSE: 150, PULSE_FAST: 95, BOLTS: 8, BOLT: 520, BOLT_DMG: 18, BOLT_LIFE: 150,
+	BROOD_EVERY: 320, BROOD: 4, WAKES: 40,  // ticks between crawlers, how many at once; tiles from it that you wake it
+	COINS: 300, STEEL: 18,
+});
+export const bossOf = (s) => s.mobs.find((m) => (m.k === 'hart' || m.k === 'blightheart') && m.hp > 0) || null;
+export const blightOf = (s) => s.mobs.find((m) => m.k === 'blightheart' && m.hp > 0) || null;
+/** The Blight Heart wakes with its feet on the floor of tile (tx, ty). -> it, or null (it is awake already) */
+export function callBlight(s, spawnMob, tx, ty) {
+	if (blightOf(s)) return null;
+	const m = spawnMob(s, 'blightheart', tx, ty);
+	m.st = 'pulse'; m.cd = BLIGHT.PULSE; m.brood = BLIGHT.BROOD_EVERY; m.face = 1;
+	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'Far below, the Blight Heart wakes.', 'hurt');
+	return m;
+}
+/** A small heart was broken at (x, y) (engine.js took the tile). What crawls comes; the third wakes the Heart. */
+export function heartBroken(s, x, y, spawnMob) {
+	s.hearts++;
+	note(s, x * T + 8, y * T - 6, 'A blight heart bursts (' + Math.min(s.hearts, BLIGHT.HEARTS) + ' of ' + BLIGHT.HEARTS + ')', 'good');
+	for (const dx of [-2, 2]) if (!boxHits(s.tiles, (x + dx) * TS, y * TS, TS, TS)) spawnMob(s, 'blightcrawler', x + dx, y);
+	const core = s.world && s.world.wither ? s.world.wither.core : null;
+	if (s.hearts >= BLIGHT.HEARTS && core && !s.beaten.blight) callBlight(s, spawnMob, core.x, core.y);
+}
+function thinkBlight(s, m, d, spawnMob) {
+	const p = s.p, w = d.w * SUB, h = d.h * SUB, cx = m.x + (w >> 1), cy = m.y + (h >> 1), px = p.x + (M.W >> 1), py = p.y + (M.H >> 1);
+	m.vx = 0; m.vy = Math.min(m.vy + HART.GRAV, HART.FALL); m.blocked = 0;
+	if (s.dead > 0) { m.hp = d.hp; m.cd = BLIGHT.PULSE; return; }                                        // you fell: it is whole again
+	if (Math.abs(px - cx) > BLIGHT.WAKES * TS || Math.abs(py - cy) > BLIGHT.WAKES * TS) return;          // far away: it sleeps
+	const fast = m.hp * 2 <= d.hp;
+	if (--m.cd <= 0) {
+		m.cd = fast ? BLIGHT.PULSE_FAST : BLIGHT.PULSE; m.turn = ((m.turn || 0) + 16) & 255;   // (each ring is turned a little from the last)
+		for (let i = 0; i < BLIGHT.BOLTS; i++) { const a = (m.turn + i * fdiv(256, BLIGHT.BOLTS)) & 255; s.thorns.push({ x: cx, y: cy, vx: fdiv(cos(a) * BLIGHT.BOLT, 256), vy: fdiv(sin(a) * BLIGHT.BOLT, 256), t: BLIGHT.BOLT_LIFE, g: 0, dmg: BLIGHT.BOLT_DMG, by: 'the Blight Heart' }); }
+		if (fast) { const dx = px - cx, dy = py - cy, len = Math.max(1, isqrt(dx * dx + dy * dy)); s.thorns.push({ x: cx, y: cy, vx: fdiv(dx * BLIGHT.BOLT * 3, len * 2), vy: fdiv(dy * BLIGHT.BOLT * 3, len * 2), t: BLIGHT.BOLT_LIFE, g: 0, dmg: BLIGHT.BOLT_DMG, by: 'the Blight Heart' }); }
+	}
+	if (--m.brood <= 0) {
+		m.brood = BLIGHT.BROOD_EVERY;
+		if (s.mobs.filter((q) => q.k === 'blightcrawler' && q.hp > 0).length < BLIGHT.BROOD) { const tx = fdiv(cx, TS) + ((s.t & 1) ? 5 : -5), ty = fdiv(m.y + h - SUB, TS); if (!boxHits(s.tiles, tx * TS, ty * TS, TS, TS)) spawnMob(s, 'blightcrawler', tx, ty); }
+	}
+}
+function blightDown(s, m, tx, ty) {
+	s.beaten.blight = (s.beaten.blight || 0) + 1;
+	if (s.marks) s.marks.blight = s.marks.blight || s.t || 1;
+	s.drops.push({ x: tx, y: ty, k: 'coin', n: BLIGHT.COINS }, { x: tx, y: ty, k: 'blightsteel', n: BLIGHT.STEEL });
+	s.thorns = [];
+	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The Blight Heart is still!', 'good');
+}
+/** A boss's mind, and its end (creatures.js calls these for whichever it is). */
+export function thinkBoss(s, m, d, spawnMob) { if (m.k === 'blightheart') thinkBlight(s, m, d, spawnMob); else thinkHart(s, m, d); }
+export function bossDown(s, m, tx, ty) { if (m.k === 'blightheart') blightDown(s, m, tx, ty); else hartDown(s, m, tx, ty); }
 
 const roll = (s, n) => { const r = new Rng(s.rng), v = r.next(); s.rng = r.state; return fdiv(v % 65536 * n, 65536); };
 const approach = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by));
@@ -102,7 +159,7 @@ export function thinkHart(s, m, d) {
 /** Beaten: what it leaves, and that it is beaten. (creatures.js hitMob calls it) */
 export function hartDown(s, m, tx, ty) {
 	s.beaten.hart = (s.beaten.hart || 0) + 1;
-	if (s.marks) s.marks.hart = s.marks.hart || s.t;   // a milestone (engine.js MARKS)
+	if (s.marks) s.marks.hart = s.marks.hart || s.t || 1;   // a milestone (engine.js MARKS)
 	s.drops.push({ x: tx, y: ty, k: 'coin', n: HART.COINS }, { x: tx, y: ty, k: 'hart_antler', n: HART.ANTLERS });
 	s.thorns = [];
 	note(s, (s.p.x >> 8) + 6, (s.p.y >> 8) - 14, 'The Bramble Hart is beaten!', 'good');
@@ -120,11 +177,11 @@ export function stepBoss(s, spawnMob) {
 	}
 	// thorns: they fall, and prick
 	for (const a of s.thorns) {
-		a.vy += HART.THORN_G; a.t--;
+		a.vy += a.g === undefined ? HART.THORN_G : a.g; a.t--;   // (a blight bolt flies straight)
 		for (let i = 0; i < 2 && a.t > 0; i++) {
 			a.x += a.vx >> 1; a.y += a.vy >> 1;
 			if (!s.tiles.inb(fdiv(a.x, TS), fdiv(a.y, TS)) || boxHits(s.tiles, a.x - SUB, a.y - SUB, 2 * SUB, 2 * SUB)) { a.t = 0; break; }
-			if (s.dead === 0 && a.x >= p.x && a.x < p.x + M.W && a.y >= p.y && a.y < p.y + M.H) { hurt(s, HART.THORN_DMG, 'were killed by the Bramble Hart', sign(a.vx) || 1); a.t = 0; }
+			if (s.dead === 0 && a.x >= p.x && a.x < p.x + M.W && a.y >= p.y && a.y < p.y + M.H) { hurt(s, a.dmg || HART.THORN_DMG, 'were killed by ' + (a.by || 'the Bramble Hart'), sign(a.vx) || 1); a.t = 0; }
 		}
 	}
 	if (s.thorns.some((a) => a.t <= 0)) s.thorns = s.thorns.filter((a) => a.t > 0);

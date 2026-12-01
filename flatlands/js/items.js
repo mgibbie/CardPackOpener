@@ -8,6 +8,7 @@
 //     armour: 'helm' | 'chest' | 'legs', def, set          (weapons and armour are worn and counted here; what they
 //                                                           do to creatures comes with creatures, stage 3)
 //     summon: 'hart'   used up from the hand: it calls a boss (boss.js)
+//     calls: a familiar (pets.js), mana: what calling it costs       a rod: used from the hand, and kept
 //     eat: 1     used up from the hand or by the Heal button (vitals.js)
 //     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
 // Ore tiers 1 to 3 (copperleaf, ironbark, moonsilver) are here; emberite and up come with their bosses (stage 6).
@@ -85,6 +86,12 @@ const items = {
 	wand_spark: { name: 'Sparkwand', weapon: 'staff', dmg: 9, mana: 3, max: 1 },
 	staff_crystal: { name: 'Crystal staff', weapon: 'staff', dmg: 15, mana: 5, max: 1 },
 	staff_moon: { name: 'Moonsilver staff', weapon: 'staff', dmg: 23, mana: 7, max: 1 },
+	// ---- summoning: a rod calls a familiar to fight beside you (pets.js)
+	rod_moss: { name: 'Mossling rod', calls: 'mossling', mana: 10, max: 1 },
+	rod_moth: { name: 'Moonmoth rod', calls: 'moonmoth', mana: 16, max: 1 },
+	// ---- the Blight Heart leaves blightsteel; the gilded wings are made of it
+	blightsteel: { name: 'Blightsteel', max: 999 },
+	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
 };
 // a block for each tile that drops itself
 for (const k of KINDS) if (k.id && k.drop === k.key && !k.thing && k.tier < 9 && !items[k.key]) items[k.key] = { name: k.name, place: k.id, max: 999 };

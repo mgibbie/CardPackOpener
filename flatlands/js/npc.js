@@ -69,7 +69,7 @@ function moveIn(s, f, r) {
 	f.hx = r.stand.x; f.hy = r.stand.y; f.away = 0; f.hp = N.HP;
 	setAt(f, r.stand.x, r.stand.y);
 	say(s, f, FOLK[f.k].name + ' has moved in', 'good');
-	if (s.marks) s.marks.home = s.marks.home || s.t;   // a milestone (engine.js MARKS): the first home with someone in it
+	if (s.marks) s.marks.home = s.marks.home || s.t || 1;   // a milestone (engine.js MARKS): the first home with someone in it
 }
 const person = (k) => ({ k, hx: -1, hy: -1, x: 0, y: 0, vy: 0, face: 1, hp: N.HP, safe: 0, away: 0, rest: 0 });
 
@@ -166,6 +166,7 @@ export function tip(s) {
 	if (!s.met.trader) return 'Carry ' + N.COINS + ' coins and a Trader will come looking for a home. Chests in the caves hold coins.';
 	if (herbKinds(s) < N.HERBS) return 'Gather ' + N.HERBS + ' kinds of herb and a Herbalist will come. Each land grows its own, and the caves grow glowmoss. You have ' + herbKinds(s) + '.';
 	if (s.beaten && s.beaten.hart && !has('pick_moon')) return 'With the Hart gone, moonsilver glints deep in the Underdeep. An ironbark pick takes it, and a Smith will want a home near your anvil.';
+	if (has('pick_moon') && !(s.beaten && s.beaten.blight)) return 'Three hearts beat in hollows under the Withering. Break all three with a pick, and be ready for what wakes below them.';
 	if (s.hpMax < 200) return 'Life shards glow red in the deep caves. Each one you use is 20 more health, for good.';
 	return 'They say something old and thorned walks the Greenreach at night, when the one it hunts is strong enough.';
 }

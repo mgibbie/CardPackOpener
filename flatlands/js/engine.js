@@ -36,8 +36,9 @@ import { L, stir, setLiquid, stepLiquid, volume } from './liquid.js';
 import { N, FOLK, newFolk, stepFolk, folkAt, folkNear, tendTalk, tip, housing, findHome } from './npc.js';
 import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
-import { HART, newBoss, stepBoss, callHart, hartOf } from './boss.js';
+import { HART, BLIGHT, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken } from './boss.js';
 import { MARKS } from './marks.js';
+import { PETS, P as PET, newPets, callPet, stepPets, petLimit } from './pets.js';
 import { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod } from './mods.js';
 import { reforgeCost } from './shop.js';
 import { DAY, V, clock, hour, isNight, newVitals, VITAL_KEYS, hurt, note, tickVitals, useBed, consume } from './vitals.js';
@@ -125,6 +126,7 @@ export function newGame(seed, opts = {}) {
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
+		...newPets(),                        // familiars out (pets.js)
 		moon: 0,                             // 1: moonsilver has shown in the Underdeep (the Hart was beaten)
 		marks: {},                           // milestones reached: key -> the tick (MARKS)
 		...newBoss(),                         // the Hart's thorns in the air, the bosses beaten, the night it last came (boss.js)
@@ -239,6 +241,11 @@ function hands(s, held, hit) {
 		if (who >= 0 && Math.abs(s.folk[who].x - p.x) <= N.HEAR * TS && Math.abs(s.folk[who].y - p.y) <= N.HEAR * TS) { s.talk = who; s.open = -1; s.used = 1; }
 	}
 	if (hit('use') && it && it.eat && slot.k !== 'draught' && consume(s, slot.k)) { take(s.inv, s.sel, 1); s.used = 1; }
+	if (hit('use') && it && it.calls && !s.used) {   // a rod: its familiar comes to your side, for mana
+		if (s.mana >= it.mana) { s.mana -= it.mana; callPet(s, it.calls); note(s, c.x, c.y - 20, 'A ' + PETS[it.calls].name + ' comes', 'good'); }
+		else note(s, c.x, c.y - 20, 'No mana', 'hurt');
+		s.used = 1;
+	}
 	if (hit('use') && it && it.summon && !s.used) {   // a charm: the boss comes, if it is not here and has room to stand
 		if (callHart(s, spawnMob)) take(s.inv, s.sel, 1);
 		else note(s, c.x, c.y - 20, hartOf(s) ? 'It is already here' : 'There is no room for it here', 'hurt');
@@ -253,6 +260,11 @@ function hands(s, held, hit) {
 				s.mine.work += it.power; mining = true;
 				if (s.mine.work >= kind.hard) { breakTile(s, a.tx, a.ty); s.mine = { x: -1, y: -1, work: 0 }; }
 			} else if (kind.thing && (kind.key === 'shard' || kind.key === 'star') && hit('use')) breakTile(s, a.tx, a.ty);
+			else if (kind.key === 'heart' && it.tier >= 1) {   // a blight heart: a copperleaf pick or better breaks it, slowly
+				if (s.mine.x !== a.tx || s.mine.y !== a.ty) s.mine = { x: a.tx, y: a.ty, work: 0 };
+				s.mine.work += it.power; mining = true;
+				if (s.mine.work >= BLIGHT.HEART_WORK) { setTile(s, a.tx, a.ty, 0); s.mine = { x: -1, y: -1, work: 0 }; heartBroken(s, a.tx, a.ty, spawnMob); }
+			}
 		} else if (it.tool === 'hammer') {
 			if (hit('use') && (kind.furn || worked)) breakTile(s, a.tx, a.ty);   // what was made and set down comes up in one blow
 			else if (hit('use') && here === 0 && s.walls.get(a.tx, a.ty)) {   // a wall behind open air comes down
@@ -317,6 +329,7 @@ export function step(s, word) {
 	if (!tickVitals(s, hit) && !wasDead) hands(s, held, hit);
 	stepMobs(s);
 	stepBoss(s, spawnMob);
+	stepPets(s, { MOBS, hitMob });
 	stepFolk(s);
 	fall(s);
 	stepLiquid(s);
@@ -341,7 +354,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
-		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, marks: { ...s.marks }, moon: s.moon,
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, pets: s.pets.map((q) => ({ ...q })),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -366,7 +379,7 @@ export function restore(j) {
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
 		// (a save from before the Hart: it has not come yet)
-		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, marks: { ...(j.marks || {}) }, moon: j.moon || 0,
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, pets: (j.pets || []).map((q) => ({ ...q })),
 		world: w,
 	};
 	if (s.moon && w && w.surface) layMoonsilver(s.tiles, w);   // (under the changed chunks: they hold their own)
@@ -390,7 +403,8 @@ export function place(s) {
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
-export { HART, callHart, hartOf, moonsilverCells };
+export { HART, BLIGHT, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, moonsilverCells };
+export { PETS, PET, callPet, petLimit };
 export { MODS, BASE_CRIT, dmgOf, critOf, cdOf, modName, pickMod, reforgeCost };
 export { N, FOLK, folkAt, folkNear, tip, housing, findHome, roomAt, WHY, ROOM, STOCK, WORTH, canBuy, trades, talkingTo };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };

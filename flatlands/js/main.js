@@ -185,15 +185,15 @@ function recBefore(w) {   // (before the tick: the word belongs to every recordi
 	if (fight) fight.rec.tape.push(w);
 }
 function recAfter() {
-	const s = run.state, hart = E.hartOf(s);
+	const s = run.state, hart = E.bossOf(s), felled = (s.beaten.hart || 0) + (s.beaten.blight || 0);
 	if (session && session.tape.length >= SESSION_TICKS / 2 && !nextSession) nextSession = makeRecorder(E, s, 'session');
 	if (session && session.tape.length >= SESSION_TICKS) { session = nextSession; nextSession = null; }
-	if (hart && !fight) fight = { rec: makeRecorder(E, s, 'hart'), id: 'h' + s.seed + '-' + s.t, beaten: s.beaten.hart || 0, tail: -1, res: null, prog: 0 };
+	if (hart && !fight) fight = { rec: makeRecorder(E, s, hart.k), id: hart.k.charAt(0) + s.seed + '-' + s.t, name: E.MOBS[hart.k].name, hp: E.MOBS[hart.k].hp, beaten: felled, tail: -1, res: null, prog: 0 };
 	if (!fight) return;
-	if (hart) fight.prog = Math.floor((E.HART.HP - Math.max(0, hart.hp)) * 10 / E.HART.HP);
-	else if (fight.tail < 0) { fight.tail = 150; fight.res = (s.beaten.hart || 0) > fight.beaten ? 'win' : 'lose'; if (fight.res === 'win') fight.prog = 10; }   // (it is over: two and a half seconds more are kept)
+	if (hart) fight.prog = Math.floor((fight.hp - Math.max(0, hart.hp)) * 10 / fight.hp);
+	else if (fight.tail < 0) { fight.tail = 150; fight.res = felled > fight.beaten ? 'win' : 'lose'; if (fight.res === 'win') fight.prog = 10; }   // (it is over: two and a half seconds more are kept)
 	else if (--fight.tail === 0) {
-		lastReplay = keepReplay(fight.rec, { won: fight.res === 'win', text: fight.res === 'win' ? 'the Bramble Hart, beaten' : 'the Bramble Hart' }) || lastReplay;
+		lastReplay = keepReplay(fight.rec, { won: fight.res === 'win', text: 'the ' + fight.name + (fight.res === 'win' ? ', beaten' : '') }) || lastReplay;
 		if (lastReplay) toast('The fight is kept as a replay (in the pause menu).');
 		lastFight = { id: fight.id, prog: fight.prog, res: fight.res, at: performance.now() }; fight = null; showReplayLink();
 	}
@@ -205,7 +205,7 @@ function showReplayLink() { const a = $('fl-last'); if (a) { a.hidden = !lastRep
 // on each fight with the Hart: prog is its lost health in tenths (bets close at 2, server/bets.mjs MARK), and it is
 // won when the Hart is beaten, lost when you fall or it leaves.
 let publisher = null, lastFight = null;
-const liveLabel = () => (E.place(run.state) + (E.hartOf(run.state) ? ' · the Bramble Hart' : '')).slice(0, 48);
+const liveLabel = () => (E.place(run.state) + (E.bossOf(run.state) ? ' · the ' + E.MOBS[E.bossOf(run.state).k].name : '')).slice(0, 48);
 function betReport() {
 	const f = fight || (lastFight && performance.now() - lastFight.at < 90000 ? lastFight : null);   // (a result is told for a while after: the server must hear it)
 	return f ? { run: f.id, prog: f.prog, res: f.res || null } : null;

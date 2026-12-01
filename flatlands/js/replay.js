@@ -5,7 +5,7 @@
 // A replay is where the world stood (the engine's snapshot: the seed and the chunks that changed) and every input
 // word since. The viewer (watch.js) runs the game's own rules on them, so what is shown is what was played.
 //
-//   const rec = makeRecorder(E, state, kind)      kind: 'session' | 'hart'       rec.tape.push(word) each tick
+//   const rec = makeRecorder(E, state, kind)      kind: 'session' | 'hart' | 'blightheart'       rec.tape.push(word) each tick
 //   keepReplay(rec, about) -> its id               on this device (LIST_KEY), the newest LIST_MAX kept
 //   listReplays()  openReplay(id) -> { key, tape, ... } | null
 // A world is not a few bytes, so a replay lives on the device it was played on: its id is `local-<when>`, and
@@ -44,5 +44,5 @@ export function openReplay(id) {
 /** A line for a list: what it is and how long. */
 export function replayLabel(r) {
 	const sec = Math.floor((r.ticks || 0) / 60), len = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
-	return 'Flatlands · ' + (r.kind === 'hart' ? 'the Bramble Hart' + (r.won ? ', beaten' : '') : 'a session') + ' · ' + len;
+	return 'Flatlands · ' + (r.kind === 'hart' ? 'the Bramble Hart' + (r.won ? ', beaten' : '') : r.kind === 'blightheart' ? 'the Blight Heart' + (r.won ? ', beaten' : '') : 'a session') + ' · ' + len;
 }

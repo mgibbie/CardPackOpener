@@ -294,6 +294,16 @@ try {
 			return { came: true, mid, hp: m.hp, here: !!E.hartOf(s), hurt: 9999 - s.hp };
 		});
 		A(boss.came && boss.mid.thorns === 5 && boss.here && t.errors.length === 0, 'the Bramble Hart called on the page: it comes, throws its thorns, and is drawn, with no errors', J(boss) + t.errors.slice(0, 2).join(' | '));
+		// the Blight Heart beside you, a familiar out, the wings worn: all drawn
+		const heart = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E;
+			s.mobs = []; s.thorns = [];
+			const m = E.callBlight(s, E.spawnMob, Math.floor(s.p.x / 4096) + 6, Math.floor((s.p.y + E.M.H - 1) / 4096));
+			m.cd = 3; E.callPet(s, 'moonmoth'); s.equip[3] = { k: 'wings_gilded', n: 1 };
+			f.tick(8, ''); f.draw();
+			return { bolts: s.thorns.length, pets: s.pets.length, boss: E.bossOf(s) && E.bossOf(s).k, label: f.label() };
+		});
+		A(heart.bolts >= 6 && heart.pets === 1 && heart.boss === 'blightheart' && /Blight Heart/.test(heart.label) && t.errors.length === 0, 'the Blight Heart on the page: its ring of bolts, a familiar and the wings are drawn, and the live label names it; no errors', J(heart) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake

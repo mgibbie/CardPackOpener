@@ -27,6 +27,7 @@ export const M = Object.freeze({
 	// what accessories add (they stack: env.gear says which are worn)
 	SWIFT: [5, 4], SPRING: [23, 20],     // swift boots: run x 5/4; spring anklet: jump x 23/20
 	AIR_JUMP: [9, 10],                   // cloud in a jar: one more jump in the air, 9/10 of a jump
+	WINGS: 55, WING_LIFT: 70, WING_TOP: 430,   // gilded wings: ticks of flight (back on the ground), the lift a tick, the fastest climb
 	FLOAT: 180,                          // floaty cape: Jump held while falling caps the fall at this
 	DASH: 1400, DASH_T: 10, DASH_CD: 50, TAP: 14,   // dash boots: the same way twice within 14 ticks
 });
@@ -43,6 +44,7 @@ export function makePlayer(tx, ty) {
 		top: (ty + 1) * TS,   // the highest the feet have been since they last had support (a long fall is measured from it)
 		fell: 0,         // on the tick the feet land: how far they fell, in subpixels (else 0)
 		jumps: 0,        // air jumps made since the feet last had support
+		fuel: 0,         // gilded wings: ticks of flight left (filled when the feet have support)
 		dashT: 0, dashCd: 0, tapDir: 0, tapT: 0,   // a dash's ticks left, ticks until the next, the last way tapped and how long ago
 	};
 }
@@ -117,7 +119,7 @@ function moveY(p, g) {
 const NO_GEAR = Object.freeze({});
 /**
  * One tick. `held` and `hit` are functions of a button name: held now / pressed on this tick.
- * env: { g: the tile grid, liquid(tx, ty) -> a liquid cell (tiles.js), gear: { swift, spring, jump2, float, dash } what is worn }.
+ * env: { g: the tile grid, liquid(tx, ty) -> a liquid cell (tiles.js), gear: { swift, spring, jump2, float, dash, wings } what is worn }.
  */
 export function stepPlayer(p, env, held, hit) {
 	const g = env.g, gear = env.gear || NO_GEAR;
@@ -190,6 +192,8 @@ export function stepPlayer(p, env, held, hit) {
 		else if (gear.jump2 && hit('jump') && !on && p.jumps < 1) { p.vy = -fdiv(JUMP * M.AIR_JUMP[0], M.AIR_JUMP[1]); p.rise = 1; p.buffer = 0; p.jumps++; p.top = p.y + M.H; jumped = true; }
 		else if (p.rise > 0) { p.rise++; if (p.vy >= 0) p.rise = 0; else if (!held('jump') && p.rise > M.MIN_HOLD && p.vy < -M.CUT) { p.vy = -M.CUT; p.rise = 0; } }
 		if (!(on && !jumped && p.vy >= 0)) p.vy = Math.min(p.vy + (p.vy < 0 ? M.GRAV_UP : M.GRAV_DOWN), M.FALL_MAX);
+		// (gilded wings: Jump held in the air, once the jump's own rise is spent, lifts you while the wings last; a fall is measured from there)
+		if (gear.wings) { if (on) p.fuel = M.WINGS; else if (held('jump') && !jumped && p.rise === 0 && p.fuel > 0) { p.fuel--; p.vy = Math.max(p.vy - M.WING_LIFT - M.GRAV_DOWN, -M.WING_TOP); p.top = p.y + M.H; } }
 		// (floaty cape: Jump held as you fall is a slow fall, and a slow fall does no harm)
 		if (gear.float && held('jump') && p.vy > M.FLOAT) { p.vy = M.FLOAT; p.top = p.y + M.H; }
 	}
