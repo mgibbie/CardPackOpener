@@ -247,6 +247,29 @@ try {
 		void foc;
 		await t.page.close();
 	}
+	// ---------- 7. the Smith: a weapon's modifier is on its line, and Reforge rolls it again for coins
+	{
+		const t = await open({ width: 1280, height: 800 }, [['coin', 200]]);
+		await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E;
+			s.skip += E.DAY / 2 + 3600;
+			s.inv[30] = { k: 'sword_iron', n: 1, m: 'broken' };
+			s.folk.push({ k: 'smith', hx: -1, hy: -1, x: s.p.x + 2 * 4096, y: s.p.y + (E.M.H - E.N.H), vy: 0, face: 1, hp: 100, safe: 0, away: 0, rest: 0 });
+			const on = { tx: Math.floor(((s.folk[0].x >> 8) + 6) / 16), ty: Math.floor(((s.folk[0].y >> 8) + 13) / 16) };
+			f.tick(2, ''); f.tick(1, 'use', on); f.tick(1, '', on);
+		});
+		await t.frames(4);
+		const hint = await t.F((sel) => { const b = document.querySelector(sel); b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); return document.querySelector('#fl-pack .fl-info').textContent; }, slot(30));
+		A(/^Broken ironbark sword: 12 damage, 4% crit, -20% damage, blade/.test(hint), 'a weapon\'s line says its modifier, its damage as modified and its crit chance', hint);
+		const before = await t.F(() => ({ title: document.querySelector('#fl-pack .fl-pack-side .fl-pack-title').textContent, ask: document.querySelector('#fl-pack .fl-uses').textContent, btn: !!document.querySelector('#fl-pack .fl-rec[data-f]'), stock: document.querySelectorAll('#fl-pack .fl-rec[data-b]').length }));
+		await t.page.mouse.click(...await t.at(slot(30))); await t.frames(4);
+		const offered = await t.F(() => { const b = document.querySelector('#fl-pack .fl-rec[data-f]'); return b ? { name: b.querySelector('.fl-rec-name').textContent, cost: b.querySelector('.fl-rec-need').textContent, ask: document.querySelector('#fl-pack .fl-uses').textContent } : null; });
+		A(before.title === 'The Smith' && /Pick a weapon/.test(before.ask) && !before.btn && before.stock === 4 && offered && offered.name === 'Reforge' && offered.cost === '36 coins' && /broken ironbark sword/.test(offered.ask), 'talking to the Smith: pick a weapon in the pack and Reforge is offered, with its price', J([before, offered]));
+		await t.page.mouse.click(...await t.at('#fl-pack .fl-rec[data-f]')); await t.frames(6);
+		const after = await t.F(() => { const s = window.__flatlands.state(); return { m: s.inv[30].m || '', coins: s.inv.reduce((n, x) => n + (x && x.k === 'coin' ? x.n : 0), 0), still: !!document.querySelector('#fl-pack .fl-rec[data-f]'), sel: window.__flatlands.pack.selected() }; });
+		A(after.m !== 'broken' && after.coins === 164 && after.still && after.sel === 30 && t.errors.length === 0, 'a click on Reforge: 36 coins, another modifier, and the weapon stays picked to go again; no errors', J([after, t.errors.slice(0, 2)]));
+		await t.page.close();
+	}
 } catch (e) {
 	fail++; console.log('FAIL: the suite threw: ' + (e && e.stack || e));
 } finally {

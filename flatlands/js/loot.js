@@ -4,6 +4,7 @@
 // chest's own stream of the world's seed, so they are the same whoever opens it and whenever.
 //   TABLES[name] = [[item, least, most, chance in 100], ...]     every line is rolled on its own, in order: a new line
 //                                                                goes at a table's END, so what a chest already held stays
+import { pickMod } from './mods.js';
 import { streams } from '../../site/plat/rng.js';
 import { ITEMS, CHEST_SLOTS, give } from './items.js';
 
@@ -21,5 +22,7 @@ for (const [name, lines] of Object.entries(TABLES)) for (const [k] of lines) if 
 export function rollChest(seed, cell, table) {
 	const slots = new Array(CHEST_SLOTS).fill(null), r = streams(seed)('chest:' + cell);
 	for (const [k, lo, hi, chance] of TABLES[table] || []) if (r.chance(chance, 100)) give(slots, k, r.range(lo, hi));
+	// (a weapon found has its modifier, from the chest's own stream: rolled after everything else, so what a chest holds is as it was)
+	for (const st of slots) if (st && ITEMS[st.k].weapon) { const m = pickMod(r.int(100)); if (m) st.m = m; }
 	return slots;
 }

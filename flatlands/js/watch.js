@@ -60,7 +60,9 @@ function replay(R, bar, params) {
 	slow.addEventListener('click', () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; slow.textContent = speed + 'x'; });
 	range.addEventListener('input', () => { seek(+range.value); setPlaying(false); });
 	const clip = clipButton(() => t, { className: 'bal-btn bal-orange fl-bar-btn' });
-	bar.append(el('span', 'fl-bar-note', replayLabel(rec)), play, slow, range, time, clip, back());
+	// (a replay is the input: on rules newer than it was played on, what it shows may differ from what happened)
+	const stale = (rec.rules || 1) !== E.RULES_REV;
+	bar.append(el('span', 'fl-bar-note', replayLabel(rec) + (stale ? ' · played on older rules: it may not match' : '')), play, slow, range, time, clip, back());
 	sfx.wire(bar);
 	const first = clipStart(total);
 	if (first != null) { seek(first); setPlaying(false); }   // opened at a moment: it waits there
@@ -85,7 +87,7 @@ function replay(R, bar, params) {
 		requestAnimationFrame(frame);
 	};
 	requestAnimationFrame(frame);
-	window.__flatlands = { E, mode: 'replay', state: () => s, at: () => t, total: () => total, seek: (to) => { seek(to); setPlaying(false); }, playing: () => playing, speed: () => speed, status: () => 'replay', hash: () => hashJSON(E.snapshot(s)), keyframes: () => keys.length, copy: () => copyClip(t), about: () => ({ kind: rec.kind, won: rec.won, ticks: rec.ticks }) };
+	window.__flatlands = { E, mode: 'replay', state: () => s, at: () => t, total: () => total, seek: (to) => { seek(to); setPlaying(false); }, playing: () => playing, speed: () => speed, status: () => 'replay', hash: () => hashJSON(E.snapshot(s)), keyframes: () => keys.length, copy: () => copyClip(t), about: () => ({ kind: rec.kind, won: rec.won, ticks: rec.ticks, stale }) };
 }
 
 // ---------------------------------------------------------------- a friend's live world

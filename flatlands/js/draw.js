@@ -14,7 +14,7 @@ import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, WATER, MAGMA, kindOf, shapeOf, isSolid, liquidKind, liquidLevel } from './tiles.js';
 import { M } from './move.js';
-import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART } from './engine.js';
+import { VIEW_W, VIEW_H, DAY, V, ITEMS, HOTBAR, MOBS, C as FIGHT, place, hour, clock, gearOf, FOLK, N as FOLKS, HART, modName } from './engine.js';
 
 const C = {
 	dirt: ['#9a6b4a', '#a17250'], grass: ['#9a6b4a', '#a17250'], stone: ['#8d93a0', '#959ba8'], sand: ['#ecd28f', '#f0d898'], sandstone: ['#cfa56b', '#d5ac73'],
@@ -364,7 +364,7 @@ export function makeRenderer(canvas) {
 			}
 		}
 		const slot = s.inv[s.sel];
-		ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? ITEMS[slot.k].name : '';
+		ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'; const name = slot ? modName(slot.m, ITEMS[slot.k].name) : '';
 		if (name) { ctx.fillText(name, HB.x + 2, HB.y + HB.size + 5); ctx.fillStyle = '#ffffff'; ctx.fillText(name, HB.x + 1, HB.y + HB.size + 4); }
 		// a boss's health, along the bottom
 		{ const b = s.mobs.find((m) => MOBS[m.k].boss && m.hp > 0); if (b) { const bw = 240, x = (VIEW_W - bw) / 2, y = VIEW_H - 20; ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(x - 2, y - 2, bw + 4, 10); ctx.fillStyle = '#3a1f24'; ctx.fillRect(x, y, bw, 6); ctx.fillStyle = '#7fc45a'; ctx.fillRect(x, y, Math.round(bw * b.hp / MOBS[b.k].hp), 6); ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000000'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2 + 1, y - 4); ctx.fillStyle = '#fff3c4'; ctx.fillText('The ' + MOBS[b.k].name, VIEW_W / 2, y - 5); } }
@@ -418,7 +418,7 @@ export function makeRenderer(canvas) {
 			}
 			// what just happened, floating up
 			ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-			for (const e of s.fx) { const x = e.x - camX, y = e.y - camY - (50 - e.t) * 0.45; ctx.globalAlpha = Math.min(1, e.t / 14); ctx.fillStyle = '#000000'; ctx.fillText(e.text, x + 1, y + 1); ctx.fillStyle = e.kind === 'hurt' ? '#ff7a6a' : e.kind === 'hit' ? '#ffe08a' : '#9be28f'; ctx.fillText(e.text, x, y); }
+			for (const e of s.fx) { const x = e.x - camX, y = e.y - camY - (50 - e.t) * 0.45; ctx.globalAlpha = Math.min(1, e.t / 14); ctx.fillStyle = '#000000'; ctx.fillText(e.text, x + 1, y + 1); ctx.fillStyle = e.kind === 'hurt' ? '#ff7a6a' : e.kind === 'crit' ? '#ffb347' : e.kind === 'hit' ? '#ffe08a' : '#9be28f'; ctx.fillText(e.text, x, y); }
 			ctx.globalAlpha = 1;
 			hud(s);
 			if (s.dead > 0) {
