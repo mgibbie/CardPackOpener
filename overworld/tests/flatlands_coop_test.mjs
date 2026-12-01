@@ -33,6 +33,7 @@ const J = JSON.stringify, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(100); } return false; }
 
 // ---------- the real handler over sqlite, the pages, and the relay ----------
+const SLOW = { ms: 0 };
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
 const MP_DB = { prepare(sql) { const stmt = sqlite.prepare(sql), bound = []; const api = { bind(...a) { bound.length = 0; bound.push(...a); return api; }, async first() { return stmt.get(...bound) ?? null; }, async run() { return stmt.run(...bound); }, async all() { return { results: stmt.all(...bound) }; } }; return api; } };
@@ -46,6 +47,7 @@ const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);
 	if (u === '/api/mp') {
 		let raw = ''; for await (const c of req) raw += c;
+		if (SLOW.ms && /"flatlands-coop-get"/.test(raw) && /"start"/.test(raw)) await sleep(SLOW.ms);   // (a slow answer to "what does the session begin from?")
 		const request = new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.4.0.' + (req.socket.remotePort % 250 + 1), ...(req.headers.authorization ? { authorization: req.headers.authorization } : {}) }, body: raw });
 		try { const r = await handler(request, { MP_DB }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); } catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
 		return;
@@ -214,6 +216,14 @@ try {
 	A(kb.seed === 9 && !kb.seats && kb.inv.reduce((n, x) => n + (x ? x.n : 0), 0) === end.items[1] && kb.hpMax === 140 && kb.stats.mined === 0 && sb.save.total === 121, 'bob\'s device holds bob\'s OWN world (seed 9, untouched), with what bob now carries', J([kb.seed, kb.stats, sb.save.total, end.items]));
 	A(J(pa) === SAVES.alice && J(pb) === SAVES.bob, 'what each device held before the session is kept one step back');
 
+	// ---------- a page reloaded in the middle of the session
+	await bob.page.reload({ waitUntil: 'domcontentloaded' });
+	await waitFor(async () => { const m = await bob.me(), o = await alice.me(); return m.phase === 'run' && m.level && Math.abs(m.t - o.t) < 30 && o.gone[1] === 0; }, 40000);
+	const w3 = await sameWorld(alice, bob, 2000);
+	await bob.D(() => window.__flatlands.save());
+	const pb2 = await bob.stored(PRE), kb2 = keyOf(await bob.stored(KEY));
+	A(w3.same && w3.n >= 2 && await bob.D(() => window.__flatlandsCoop.carry() === true) && J(pb2) === SAVES.bob && kb2.seed === 9 && kb2.hpMax === 140, 'bob reloads the page: it is back in the session by itself, in the same world; his character still goes home, and the save from before the session is still the one kept', J([w3, kb2.seed]));
+
 	// ---------- the end
 	await alice.page.keyboard.press('Enter');
 	await alice.D(() => document.getElementById('fl-coop-end').click());
@@ -224,9 +234,14 @@ try {
 	A(/Press again/.test(asked) && ra.buttons.some((b) => b[0] === 'fl-coop-start' && !b[1]) && /was ended/.test(rb.text) && await alice.D(() => document.getElementById('fl-pause').hidden && window.__flatlands.state === undefined || true), 'the host ends the session (asked twice): both are back in the room, and the host can start another', J([asked, ra && ra.buttons, rb && rb.text]));
 
 	// a second session: bob comes with what he carried out of the first
+	// (this time the world is slow to reach bob: 5.5 s, longer than the relay waits for a silent member)
 	await sleep(1200);
+	SLOW.ms = 5500;
+	await bob.D(() => { window.__sock = window.__flatlandsCoop.socket(); });
 	await alice.D(() => document.getElementById('fl-coop-start').click());
 	await waitFor(async () => (await alice.me()).phase === 'run' && (await bob.me()).phase === 'run' && (await bob.me()).t > 0, 30000);
+	SLOW.ms = 0;
+	A(await bob.D(() => window.__flatlandsCoop.socket() === window.__sock), 'while the world was on its way (5.5 s), the guest\'s page kept its place in the room: it was not dropped as silent');
 	await sleep(500); await bob.shot('coop-both');
 	const again = await bob.me();
 	A(again.items[1] === end.items[1] && again.mined === end.mined && again.seed === 7 && await bob.D(() => window.__flatlandsCoop.carry()), 'the host starts again: the world is as it was left, and bob has what he carried out', J([again.items, end.items, again.mined]));

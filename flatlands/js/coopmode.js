@@ -28,7 +28,7 @@ import { worldId } from './worldsave.js';
 
 const RELAY_LIVE = 'wss://magepunk-relay.mgibbie.workers.dev';
 export const PRE = 'magepunk_flatlands_precoop_v1';      // the device's save as it was before a co-op session first wrote to it
-const SESSION = 'magepunk_flatlands_coop_v1';            // { code, id, carry, from }: what this device knows of the session it is in
+const SESSION = 'magepunk_flatlands_coop_v1';            // { code, id, carry, from, backed }: what this device knows of the session it is in
 const WHY = { alone: 'A session needs at least 2 players here.', host: 'Only the host can start.', playing: 'A session is already under way.', key: 'This room would not let you in. Join it again from its link.' };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,7 +94,7 @@ export function start(api) {
 	}
 	function writeHome() {
 		if (!home || home.locked) return false;
-		if (!backed) { const raw = lsGet(KEY); if (raw) lsSet(PRE, raw); backed = true; }   // (once: what was there stays one step back)
+		if (!backed) { const raw = lsGet(KEY); if (raw) lsSet(PRE, raw); backed = true; if (co.info) remember(); }   // (once a session: what was there stays one step back)
 		return lsSet(KEY, JSON.stringify({ v: 1, at: Date.now(), id: home.id, solo: home.solo ? 1 : 0, save: home.run.save() }));
 	}
 	const charText = (state, seat) => { const c = E.charOf(state, seat); c.hp = Math.max(1, c.hp); return JSON.stringify(c); };
@@ -112,7 +112,7 @@ export function start(api) {
 	const say = (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
 	const nameOf = (i) => (co.info && co.info.names[i]) || 'P' + (i + 1);
 	const link = () => location.origin + '/flatlands/?room=' + code;
-	const remember = () => lsSet(SESSION, JSON.stringify({ code, id: co.info ? co.info.id : -1, carry, from }));
+	const remember = () => lsSet(SESSION, JSON.stringify({ code, id: co.info ? co.info.id : -1, carry, from, backed }));
 	const recall = (id) => { try { const j = JSON.parse(lsGet(SESSION) || 'null'); return j && j.code === code && j.id === id ? j : null; } catch (e) { return null; } };
 
 	// ---------------------------------------------------------------- the screens before a session
@@ -202,6 +202,8 @@ export function start(api) {
 	}
 	async function begin(msg, sock) {
 		starting = msg; waiting = [];
+		// (the relay takes a member who says nothing for 4 s as gone: while the world is fetched, a word a second)
+		const beat = setInterval(() => { if (starting === msg && sock === ws) say({ k: 'ping' }); else clearInterval(beat); }, 1000);
 		const fresh = !msg.take.snap && msg.take.at === 0;
 		if (phase !== 'run') { phase = 'starting'; panel('wait', 'Room ' + code, [msg.you === 0 && fresh ? 'Opening your world to the others…' : 'Fetching the world…'], []); }
 		let snap = msg.take.snap;
@@ -223,8 +225,9 @@ export function start(api) {
 		for (const m of held) co.receive(m);
 		if (!msg.take.snap && co.first()) co.key();   // (the relay keeps it for whoever comes back)
 		const known = recall(msg.seed);
-		if (known) { carry = !!known.carry; from = known.from | 0; }
-		else if (fresh) { carry = co.seat === 0 || charText(co.state, co.seat) === myChar; from = co.seat === 0 ? -1 : co.state.t; }
+		if (!known) backed = false;   // (a session this device was not in yet: its first write keeps what was here before)
+		if (known) { carry = !!known.carry; from = known.from | 0; backed = backed || !!known.backed; }   // (this device was in this session before the page loaded: if it wrote here then, what it held before the session is already kept)
+		else if (msg.take.at === 0) { carry = co.seat === 0 || charText(co.state, co.seat) === myChar; from = co.seat === 0 ? -1 : co.state.t; }   // (the world before its first tick: is the body in my seat the character I sent?)
 		else { carry = co.seat === 0; from = co.seat === 0 ? -1 : co.state.t; }   // (back in a session this device has no note of: a guest's character is not carried home)
 		remember();
 		lastChar = '';
@@ -265,6 +268,7 @@ export function start(api) {
 		const text = charText(co.state, co.seat);
 		if (text === lastChar) return true;
 		lastChar = text;
+		if (!E.okChar(JSON.parse(text))) { carry = false; remember(); toast('Your character in this session is not one this game can keep. Your own world is left as it was.'); return false; }   // (never written home unchecked)
 		E.setChar(home.run.state, 0, JSON.parse(text));
 		home.run.tick(0); home.run.keyframe();   // (a tick on: the world is "further on", so the account takes it over what it holds)
 		return writeHome();
