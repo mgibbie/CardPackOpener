@@ -102,7 +102,7 @@ export const BET = Object.freeze({
  *                 live duel or free-for-all): its turn 3 (`prog` = the engine's turnNumber). A RUN (Dungeon, Heist, Tombs,
  *                 Duels, Arena, the five Lorequests): its first fight decided (`prog` = fights finished): CARD_RUN_MARK.
  *                 A mail duel: the match row's own move count (MAIL_MARK), since its players take turns days apart.
- *   flatlands     a fight with the Bramble Hart (a market opens when it comes): `prog` is its lost health in tenths,
+ *   flatlands     a fight with a boss, the Bramble Hart or the Blight Heart (a market opens when it comes): `prog` is its lost health in tenths,
  *                 so betting closes when a fifth of it is gone. Won when it is beaten; lost when the player falls or it leaves.
  *   micasurvivor  by the clock, not by `prog`: WIN_MS (75 s into the run), so the beacon need not be rewritten for it. */
 export const MARK = Object.freeze({ micatro: 2, scoundrel: 2, pears: 2, pocket: 3, pokechess: 6, poketactica: 2, rpets: 4, descent: 1, flatlands: 2, cards: 3, micasurvivor: 1e9, overworld: 2 });

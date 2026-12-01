@@ -15,7 +15,7 @@ import { pickMod, roll } from './mods.js';
 
 const RAW = {
 	wood: 1, copperleaf: 3, ironbark: 6, moonsilver: 12, emberite: 20, crystal: 4, glassrock: 3,
-	hide: 2, wing_dust: 2, feather: 5,
+	hide: 2, wing_dust: 2, feather: 5, blightsteel: 30, hart_antler: 15,
 	sunpetal: 2, dunebloom: 2, frostcap: 2, mirebell: 2, glowmoss: 3, emberroot: 4,
 	coin: 0, shard: 0, star: 0, old_gear: 0, pick_worn: 0, hammer_worn: 0, chest: 4,
 };

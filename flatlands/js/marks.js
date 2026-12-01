@@ -8,6 +8,7 @@ export const MARKS = Object.freeze({
 	home: Object.freeze({ name: 'A home with someone in it', stars: 10 }),
 	ashen: Object.freeze({ name: 'The Ashen Depths reached', stars: 20 }),
 	hart: Object.freeze({ name: 'The Bramble Hart beaten', stars: 40 }),
+	blight: Object.freeze({ name: 'The Blight Heart beaten', stars: 40 }),
 });
 /** A list of milestone keys, checked: only real ones, each once, in order. */
 export const cleanMarks = (list) => [...new Set((Array.isArray(list) ? list : []).filter((k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(MARKS, k)))].sort();

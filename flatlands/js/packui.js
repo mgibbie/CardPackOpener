@@ -23,7 +23,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil', pot: 'a brewing pot' };
 const GREET = { smith: 'Arrows by the quiver, and iron by the link. Bring me moonsilver bars and your anvil will do the rest.', trader: 'Coins for goods, goods for coins. Quick move (V, Y or a right click) on a thing of yours sells it.', herbalist: 'Herbs, draughts, and a pot to brew your own in. I buy what you gather, too.' };
 const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs', acc: 'Accessory', hook: 'Hook' };
-const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
+const ACC_SAYS = { swift: 'you run a quarter faster', spring: 'you jump higher', jump2: 'a second jump in the air', dash: 'tap a direction twice to dash', wings: 'hold Jump in the air to fly a short way; it comes back when you land', float: 'hold Jump as you fall: a slow fall that does no harm', light: 'light about you' };
 
 /** What an item is, in a line. */
 export function describe(key, m = '') {
@@ -37,6 +37,7 @@ export function describe(key, m = '') {
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
 	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
+	if (it.calls) bits.push('used from the hand, it calls a ' + it.calls + ' to fight beside you', it.mana + ' mana');
 	if (it.summon) bits.push('used from the hand, it calls the Bramble Hart');
 	if (it.wall) bits.push('goes up behind');
 	else if (it.place) bits.push('can be set down');

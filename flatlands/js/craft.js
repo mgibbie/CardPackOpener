@@ -114,6 +114,11 @@ const list = [
 	R('wand_spark', 1, 'workbench', ['wood', 12], ['glowmoss', 3]),
 	R('staff_crystal', 1, 'anvil', ['crystal', 6], ['copper_bar', 4]),
 	R('staff_moon', 1, 'anvil', ['moon_bar', 8], ['crystal', 4], ['wing_dust', 6]),
+	// ---- rods
+	R('rod_moss', 1, 'workbench', ['wood', 10], ['hide', 4], ['sunpetal', 2]),
+	R('rod_moth', 1, 'anvil', ['moon_bar', 6], ['wing_dust', 8], ['crystal', 2]),
+	// ---- after the Blight Heart
+	R('wings_gilded', 1, 'anvil', ['blightsteel', 8], ['feather', 10], ['moon_bar', 6]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

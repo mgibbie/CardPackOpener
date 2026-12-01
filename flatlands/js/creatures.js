@@ -26,7 +26,7 @@ import { M, boxHits } from './move.js';
 import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
 import { hurt, note, isNight } from './vitals.js';
-import { HART, thinkHart, hartDown } from './boss.js';
+import { HART, BLIGHT, thinkBoss, bossDown } from './boss.js';
 import { dmgOf, critOf, cdOf } from './mods.js';
 
 const TS = T * 256, SUB = 256;
@@ -41,6 +41,7 @@ export const MOBS = Object.freeze({
 	embermite: { name: 'ember mite', w: 14, h: 12, hp: 60, dmg: 22, def: 2, move: 'run', speed: 380, sees: 14, coin: [6, 14], fire: 1 },
 	blightcrawler: { name: 'blight crawler', w: 18, h: 12, hp: 35, dmg: 15, def: 1, move: 'crawl', speed: 230, sees: 13, coin: [3, 8] },
 	// the first boss (boss.js has its mind, its coming and going, and what it leaves)
+	blightheart: { name: 'Blight Heart', w: BLIGHT.W, h: BLIGHT.H, hp: BLIGHT.HP, dmg: BLIGHT.DMG, def: BLIGHT.DEF, move: 'boss', speed: 0, sees: 99, coin: [0, 0], boss: 1 },
 	hart: { name: 'Bramble Hart', w: HART.W, h: HART.H, hp: HART.HP, dmg: HART.DMG, def: HART.DEF, move: 'boss', speed: HART.WALK, sees: 99, coin: [0, 0], boss: 1 },
 });
 export const C = Object.freeze({
@@ -103,7 +104,7 @@ export function hitMob(s, m, dmg, push, crit = 0) {
 	note(s, (m.x >> 8) + (d.w >> 1), m.y >> 8, crit ? n + '!' : n, crit ? 'crit' : 'hit');
 	if (m.hp <= 0) {
 		const tx = fdiv(m.x + ((d.w * SUB) >> 1), TS), ty = fdiv(m.y + d.h * SUB - 1, TS), coins = d.coin[0] + roll(s, d.coin[1] - d.coin[0] + 1);
-		if (d.boss) hartDown(s, m, tx, ty); else s.drops.push({ x: tx, y: ty, k: 'coin', n: coins });
+		if (d.boss) bossDown(s, m, tx, ty); else s.drops.push({ x: tx, y: ty, k: 'coin', n: coins });
 		if (d.drop && roll(s, d.drop[1]) === 0) s.drops.push({ x: tx, y: ty, k: d.drop[0], n: 1 });
 		s.stats.slain++;
 	}
@@ -132,7 +133,7 @@ function moveMob(s, m, d) {
 }
 
 function think(s, m, d) {
-	if (d.boss) { thinkHart(s, m, d); return; }
+	if (d.boss) { thinkBoss(s, m, d, spawnMob); return; }
 	const p = s.p, w = d.w * SUB, h = d.h * SUB, cx = m.x + (w >> 1), cy = m.y + (h >> 1), px = p.x + (M.W >> 1), py = p.y + (M.H >> 1);
 	const dx = px - cx, dy = py - cy, sees = s.dead === 0 && Math.abs(dx) < d.sees * TS && Math.abs(dy) < d.sees * TS;
 	const on = boxHits(s.tiles, m.x, m.y + SUB, w, h);
