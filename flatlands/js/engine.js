@@ -470,6 +470,25 @@ export function join(s, char) {
 	if (char) setChar(s, s.seats.length - 1, char);
 	return s.seats.length - 1;
 }
+/**
+ * The same world with other players in it (someone joins a session that is under way, or has left it): new seat i
+ * holds old seat from[i]'s body, where it stands; where from[i] is -1, a new body at the world's start, holding
+ * chars[i] (none: a new character). from[0] is 0: the first player stays the first.
+ */
+export function reseat(s, from, chars = []) {
+	if (!Array.isArray(from) || from[0] !== 0 || from.length > SEATS_MAX) throw new Error('flatlands: seats ' + JSON.stringify(from));
+	for (let i = 1; i < from.length; i++) if (from[i] < 0 && chars[i] && !okChar(chars[i])) throw new Error('flatlands: not a character');
+	focus(s, 0);
+	const old = s.seats || [null], next = [null];
+	for (let i = 1; i < from.length; i++) {
+		const o = from[i];
+		if (o > 0 && old[o] && !next.includes(old[o])) { next.push(old[o]); continue; }
+		const b = newBody(s); b.cam = { ...s.cam };
+		next.push(b);
+	}
+	s.seats = next; s.me = 0; s.gone = s.gone | 0;
+	for (let i = 1; i < from.length; i++) if (!(from[i] > 0) && chars[i]) setChar(s, i, chars[i]);
+}
 /** A snapshot with several players, as the first one's game alone (the host's world to keep). */
 export function soloOf(j) { const o = { ...j }; delete o.seats; delete o.gone; return o; }
 export function snapshot(s) {

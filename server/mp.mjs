@@ -4066,7 +4066,7 @@ export default async function handler(req, env) {
 		if (seat < 0) return json({ error: 'not a member of that room' }, 403);
 		if (action === 'flatlands-coop-get') {
 			if (body.what === 'chars') { const rows = await Promise.all(row.members.map((m, i) => store.get('flcoop:' + code + ':c' + i))); return json({ chars: rows.map((r) => (r && typeof r.char === 'string' ? r.char : null)) }); }
-			if (body.what === 'start') { const r = await store.get('flcoop:' + code + ':start'); return json(r && typeof r.snap === 'string' ? { id: r.id, snap: r.snap } : { id: null }); }
+			if (body.what === 'start') { const r = await store.get('flcoop:' + code + ':start'); return json(r && typeof r.snap === 'string' ? { id: r.id, snap: r.snap, kept: Array.isArray(r.kept) ? r.kept : [] } : { id: null }); }
 			return json({ error: 'what?' }, 400);
 		}
 		if (body.what === 'char') {
@@ -4076,7 +4076,8 @@ export default async function handler(req, env) {
 		}
 		if (body.what === 'start') {
 			if (!Number.isInteger(body.id) || body.id < 0 || body.id > 0xffffffff || typeof body.snap !== 'string' || body.snap.length > 600_000) return json({ error: 'not a start' }, 400);
-			await store.setJSON('flcoop:' + code + ':start', { id: body.id, by: seat, at: Date.now(), snap: body.snap });
+			const kept = Array.isArray(body.kept) ? body.kept.filter((n) => Number.isInteger(n) && n >= 0 && n < 4).slice(0, 4) : [];   // (the seats whose bodies came over from the session before: a guest joined one under way)
+			await store.setJSON('flcoop:' + code + ':start', { id: body.id, by: seat, at: Date.now(), kept, snap: body.snap });
 			return json({ ok: true });
 		}
 		return json({ error: 'what?' }, 400);
