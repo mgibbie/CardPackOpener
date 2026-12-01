@@ -104,6 +104,8 @@ const items = {
 	// ---- the Ashen Wyrm: what calls it, and what it leaves
 	ember_idol: { name: 'Ember idol', summon: 'wyrm', max: 20 },
 	wyrm_scale: { name: 'Wyrm scale', max: 99, later: 1 },
+	// ---- against the Withering (wither.js): thrown at the cursor, it turns withered ground back
+	purify_powder: { name: 'Purify powder', purify: 1, max: 99 },
 	wings_gilded: { name: 'Gilded wings', acc: 'wings', max: 1 },   // hold Jump in the air: you fly a short way, and it comes back on the ground
 };
 // a block for each tile that drops itself
