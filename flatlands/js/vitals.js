@@ -78,6 +78,7 @@ export function useBed(s, x, y) {
 /** Use with a life shard or a mana star in hand. -> true if it was used up */
 export function consume(s, key) {
 	if (key === 'shard' && s.hpMax < V.HP_CAP) { s.hpMax += V.HP_STEP; s.hp = Math.min(s.hpMax, s.hp + V.HP_STEP); return true; }
+	if (ITEMS[key].food) { if (s.hp >= s.hpMax) return false; s.hp = Math.min(s.hpMax, s.hp + ITEMS[key].food); return true; }   // a fish, eaten
 	if (key === 'star' && s.manaMax < V.MANA_CAP) { s.manaMax += V.MANA_STEP; s.mana = Math.min(s.manaMax, s.mana + V.MANA_STEP); return true; }
 	return false;
 }

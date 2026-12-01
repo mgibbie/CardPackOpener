@@ -15,7 +15,7 @@ import { pickMod, roll } from './mods.js';
 
 const RAW = {
 	wood: 1, copperleaf: 3, ironbark: 6, moonsilver: 12, emberite: 20, crystal: 4, glassrock: 3,
-	hide: 2, wing_dust: 2, feather: 5, blightsteel: 30, hart_antler: 15, dawnstone: 25, wyrm_scale: 40, crossbow: 110, arrow_barbed: 1,
+	hide: 2, wing_dust: 2, feather: 5, blightsteel: 30, hart_antler: 15, dawnstone: 25, wyrm_scale: 40, crossbow: 110, arrow_barbed: 1, minnow: 3, silverfin: 7, glowfish: 6, crate: 10,
 	sunpetal: 2, dunebloom: 2, frostcap: 2, mirebell: 2, glowmoss: 3, emberroot: 4,
 	coin: 0, shard: 0, star: 0, old_gear: 0, pick_worn: 0, hammer_worn: 0, chest: 4,
 };
@@ -58,6 +58,8 @@ export const STOCK = Object.freeze([
 	{ who: 'mercenary', k: 'crossbow', price: 450 },
 	{ who: 'mercenary', k: 'arrow_barbed', price: 6 },
 	{ who: 'mercenary', k: 'arrow_iron', price: 7 },
+	{ who: 'trader', k: 'fishing_rod', price: 30 },
+	{ who: 'trader', k: 'bait', price: 2 },
 ].map((q) => Object.freeze(q)));
 for (const q of STOCK) if (!ITEMS[q.k]) throw new Error('shop: no item ' + q.k);
 

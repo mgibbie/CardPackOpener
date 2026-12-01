@@ -38,6 +38,8 @@ import { STOCK, WORTH, canBuy, trades, talkingTo } from './shop.js';
 import { roomAt, WHY, ROOM } from './room.js';
 import { HART, BLIGHT, WYRM, newBoss, stepBoss, callHart, hartOf, bossOf, blightOf, callBlight, heartBroken, wyrmOf, callWyrm } from './boss.js';
 import { MARKS } from './marks.js';
+import { F as FISH, CATCH, QUEST_FISH, newFish, useRod, stepFish, openCrate, questFish, questOpen, tableAt } from './fish.js';
+import { WX, weather, weatherAt, spellAt, spellOf } from './weather.js';
 import { R as RAID, newRaid, startRaid as beginRaid, stepRaid } from './raid.js';
 import { W as WITHER, stepWither, purify, witheredIn, looksNow } from './wither.js';
 import { PETS, P as PET, newPets, callPet, stepPets, petLimit } from './pets.js';
@@ -132,6 +134,7 @@ export function newGame(seed, opts = {}) {
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
 		...newPets(),                        // familiars out (pets.js)
+		...newFish(),                        // the line in the water, and the day the Wayfarer last had their fish (fish.js)
 		...newRaid(),                        // the Raider Warband (raid.js)
 		turned: 0, red: 0,                   // the world has turned (the Wyrm slain); tonight's moon is red (creatures.js)
 		moon: 0,                             // 1: moonsilver has shown in the Underdeep (the Hart was beaten)
@@ -248,6 +251,8 @@ function hands(s, held, hit) {
 		if (who >= 0 && Math.abs(s.folk[who].x - p.x) <= N.HEAR * TS && Math.abs(s.folk[who].y - p.y) <= N.HEAR * TS) { s.talk = who; s.open = -1; s.used = 1; }
 	}
 	if (hit('use') && it && it.eat && slot.k !== 'draught' && consume(s, slot.k)) { take(s.inv, s.sel, 1); s.used = 1; }
+	if (hit('use') && it && it.fish && !s.used && !(a.ok && worked)) { useRod(s, a.tx, a.ty); s.used = 1; }   // a fishing rod: cast, or land what bit
+	if (hit('use') && it && it.crate && !s.used) { openCrate(s); take(s.inv, s.sel, 1); s.used = 1; }
 	if (hit('use') && it && it.purify && a.ok && !s.used) {   // purify powder: what is withered round the cursor turns back
 		if (purify(s, a.tx, a.ty, setTile)) { take(s.inv, s.sel, 1); s.stats.purified = (s.stats.purified || 0) + 1; }
 		else note(s, c.x, c.y - 20, 'Nothing here is withered', 'hurt');
@@ -308,6 +313,7 @@ function hands(s, held, hit) {
 			}
 		}
 	}
+	stepFish(s, !!(it && it.fish));
 	if (!mining && s.mine.work > 0) s.mine = { x: -1, y: -1, work: 0 };   // (letting go, or looking away, loses the work done)
 }
 
@@ -379,7 +385,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => (m.trail ? { ...m, trail: m.trail.slice() } : { ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
-		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, turned: s.turned, red: s.red, raid: { ...s.raid }, pets: s.pets.map((q) => ({ ...q })),
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, hearts: s.hearts, marks: { ...s.marks }, moon: s.moon, turned: s.turned, red: s.red, raid: { ...s.raid }, fish: { ...s.fish }, questDay: s.questDay, pets: s.pets.map((q) => ({ ...q })),
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -404,7 +410,7 @@ export function restore(j) {
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
 		// (a save from before the Hart: it has not come yet)
-		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, turned: j.turned || 0, red: j.red || 0, raid: { ...newRaid().raid, ...(j.raid || {}) }, pets: (j.pets || []).map((q) => ({ ...q })),
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, hearts: j.hearts || 0, marks: { ...(j.marks || {}) }, moon: j.moon || 0, turned: j.turned || 0, red: j.red || 0, raid: { ...newRaid().raid, ...(j.raid || {}) }, fish: { ...newFish().fish, ...(j.fish || {}) }, questDay: j.questDay === undefined ? -1 : j.questDay, pets: (j.pets || []).map((q) => ({ ...q })),
 		world: w,
 	};
 	if (s.moon && w && w.surface) layMoonsilver(s.tiles, w);   // (under the changed chunks: they hold their own)
@@ -430,7 +436,8 @@ export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
 export { WYRM, wyrmOf, callWyrm, dawnstoneCells, redMoon };
-export { RAID };
+export { FISH, CATCH, QUEST_FISH, questFish, questOpen, tableAt };
+export { RAID, WX, weather, weatherAt, spellAt, spellOf };
 /** Begins the Raider Warband now (a test's hand; the game's own beginning is raid.js stepRaid). */
 export const startRaid = (s, side) => beginRaid(s, { MOBS, spawnMob }, side);
 export { WITHER, stepWither, purify, witheredIn, looksNow };

@@ -27,6 +27,7 @@ import { ITEMS, spend } from './items.js';
 import { layerAt } from './world.js';
 import { hurt, note, isNight, DAY, V } from './vitals.js';
 import { mix } from '../../site/plat/rng.js';
+import { weatherAt } from './weather.js';
 import { HART, BLIGHT, WYRM, thinkBoss, bossDown } from './boss.js';
 import { dmgOf, critOf, cdOf } from './mods.js';
 
@@ -103,7 +104,8 @@ function bring(s) {
 	const red = s.red === 1;
 	if (s.mobs.length >= (isNight(s) ? C.CAP_NIGHT : C.CAP) * (red ? 2 : 1)) return;
 	const p = s.p, px = fdiv(p.x, TS), py = fdiv(p.y, TS), under = py > s.world.surface[clamp(px, 0, s.w - 1)] + 4;
-	if (roll(s, red ? 2 : isNight(s) || under ? 3 : 8) !== 0 && !(red && roll(s, 2) === 0)) return;
+	const rain = !under && weatherAt(s, p.x, p.y).k === 'rain';   // (rain brings them out as the night does)
+	if (roll(s, red ? 2 : isNight(s) || under || rain ? 3 : 8) !== 0 && !(red && roll(s, 2) === 0)) return;
 	const tx = px + (roll(s, 2) ? 1 : -1) * (C.NEAR + roll(s, C.FAR - C.NEAR)), y0 = py - 10 + roll(s, 20), pick = roll(s, 6);
 	if (tx < 2 || tx >= s.w - 2) return;
 	const wake = s.bed >= 0 ? { x: s.bed % s.w, y: fdiv(s.bed, s.w) } : s.spawn;
@@ -203,7 +205,7 @@ export function stepMobs(s) {
 	if (s.mobs.some((m) => m.hp <= 0)) s.mobs = s.mobs.filter((m) => m.hp > 0);
 	// what was shot
 	for (const a of s.shots) {
-		if (!a.bolt) a.vy += C.SHOT_G;   // (a staff's bolt flies straight)
+		if (!a.bolt) { a.vy += C.SHOT_G; a.vx += weatherAt(s, a.x, a.y).drift; }   // (a staff's bolt flies straight; an arrow drops, and drifts with the wind)
 		a.t--;
 		for (let i = 0; i < 2 && a.t > 0; i++) {
 			a.x += a.vx >> 1; a.y += a.vy >> 1;

@@ -17,6 +17,7 @@ import { drawIcon } from './draw.js';
 import { housing, FOLK, tip } from './npc.js';
 import { STOCK, WORTH, canBuy, trades, talkingTo, reforgeCost } from './shop.js';
 import { MODS, dmgOf, critOf, modName } from './mods.js';
+import { F as FISH, questFish, questOpen } from './fish.js';
 import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -37,6 +38,9 @@ export function describe(key, m = '') {
 	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
 	if (it.acc) bits.push(ACC_SAYS[it.acc], 'accessory');
 	if (it.hook) bits.push('grappling hook, reaches ' + it.range + ' tiles');
+	if (it.fish) bits.push('Use on water to cast (it takes bait); Use again when it bites');
+	if (it.food) bits.push('eaten from the hand: ' + it.food + ' health');
+	if (it.crate) bits.push('opened from the hand');
 	if (it.purify) bits.push('thrown at the cursor, it turns withered ground back');
 	if (it.calls) bits.push('used from the hand, it calls a ' + it.calls + ' to fight beside you', it.mana + ' mana');
 	if (it.summon) bits.push(it.summon === 'wyrm' ? 'used from the hand in the Ashen Depths, it calls the Ashen Wyrm' : 'used from the hand, it calls the Bramble Hart');
@@ -92,6 +96,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function hint(e) {
 		const s = state();
 		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)), sells = st && Number(e.dataset.id) < SLOTS && trades(talkingTo(s)); say(st ? describe(st.k, st.m) + (sells ? (WORTH[st.k] ? ' — sells for ' + WORTH[st.k] + (st.n > 1 ? ' each' : '') : ' — nobody buys this') : '') : e.getAttribute('aria-label')); }
+		else if (e.dataset.q != null) say('The Wayfarer wants one kind of fish a day. Catch it with a fishing rod and bait.');
 		else if (e.dataset.f != null) say('The Smith rolls this weapon\'s modifier again. It will not be the one it has.');
 		else if (e.dataset.b != null) { const q = STOCK[Number(e.dataset.b)]; say(describe(q.k) + ' — ' + q.price + ' coins. You can buy ' + canBuy(s, Number(e.dataset.b)) + '.'); }
 		else if (e.dataset.r != null) { const r = RECIPES[Number(e.dataset.r)]; say(ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '') + ' — needs ' + needsText(r)); }
@@ -141,6 +146,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), false);
 		else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), false);
 		else if (b.dataset.b != null) pressBuy(Number(b.dataset.b), false);
+		else if (b.dataset.q != null) { send(act(OPS.QUEST)); sfx.play('chips1', 1.1, 0.5); return; }
 		else if (b.dataset.f != null) { const s = state(), st = stackAt(s, Number(b.dataset.f)); if (st && s.inv.reduce((n, q) => n + (q && q.k === 'coin' ? q.n : 0), 0) >= reforgeCost(st.k)) { send(act(OPS.REFORGE, Number(b.dataset.f))); sfx.play('chips1', 0.9, 0.6); } else sfx.play('cancel', 1, 0.5); return; }
 		else if (b === bHalf) half = !half;
 		else if (b === bSort) { send(act(OPS.SORT)); sel = -1; }
@@ -187,7 +193,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	function paintTalk(s, who) {
 		const coins = s.inv.reduce((n, st) => n + (st && st.k === 'coin' ? st.n : 0), 0), pst = sel >= 0 ? stackAt(s, sel) : null, picked = pst ? pst.k + (pst.m ? ':' + pst.m : '') : '';
 		const lines = STOCK.map((q, i) => (q.who === who ? i : -1)).filter((i) => i >= 0);
-		const sig = who + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
+		const sig = who + '|' + (who === 'wayfarer' ? questFish(s) + questOpen(s) + s.inv.some((st) => st && st.k === questFish(s)) : '') + '|' + coins + '|' + picked + '|' + lines.map((i) => canBuy(s, i) > 0 ? 1 : 0).join('') + '|' + (who === 'wayfarer' ? tip(s) : '');
 		if (sig === talkSig) return;
 		const keep = focus && focus.dataset.b != null ? focus.dataset.b : null;
 		talkSig = sig; talk.textContent = '';
@@ -204,6 +210,11 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 			const ok = pst && sel < SLOTS && ITEMS[pst.k].weapon, cost = ok ? reforgeCost(pst.k) : 0;
 			talk.append(el('p', 'fl-note fl-uses', ok ? 'I can work ' + modName(pst.m, ITEMS[pst.k].name).toLowerCase() + ' over: what comes out is the forge\'s to say.' : 'Pick a weapon in your pack, and I will work it over: a new modifier, for coins.'));
 			if (ok) { const b = el('button', 'fl-rec fl-nav' + (coins >= cost ? '' : ' fl-dim')); b.dataset.f = String(sel); const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), pst.k, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', 'Reforge'), el('span', 'fl-rec-need', cost + ' coin' + (cost === 1 ? '' : 's'))); b.append(c, text); talk.append(b); if (focus && focus.dataset.f != null) setFocus(b); }
+		}
+		if (who === 'wayfarer') {   // today's fish
+			const want = questFish(s), open = questOpen(s), has = s.inv.some((st) => st && st.k === want);
+			talk.append(el('p', 'fl-note fl-quest', open ? 'Today I would like a ' + ITEMS[want].name.toLowerCase() + ': ' + FISH.QUEST_COINS + ' coins for one.' : 'Thank you for the fish. Ask me again tomorrow.'));
+			if (open) { const b = el('button', 'fl-rec fl-nav' + (has ? '' : ' fl-dim')); b.dataset.q = '1'; const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), want, 0, 0, 48); const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', 'Give a ' + ITEMS[want].name.toLowerCase()), el('span', 'fl-rec-need', has ? FISH.QUEST_COINS + ' coins' : 'you have none')); b.append(c, text); talk.append(b); if (focus && focus.dataset.q != null) setFocus(b); }
 		}
 		if (who === 'wayfarer') {
 			const uses = pst ? RECIPES.filter((r) => r.need.some(([k]) => k === pst.k)) : [];

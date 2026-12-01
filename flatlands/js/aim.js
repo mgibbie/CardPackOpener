@@ -21,6 +21,8 @@ export function smartAim(s, dir) {
 	const out = (tx, ty) => ({ ax: tx * T + 8 - c.x, ay: ty * T + 8 - c.y });
 	// someone just ahead, and nothing to fight: Use talks to them
 	if (!dy && !(it && it.weapon && s.mobs.length)) for (const f of s.folk) { const fx = (f.x >> 8) + 6 - c.x, fy = (f.y >> 8) + 13 - c.y; if (!f.away && Math.sign(fx) === dx && Math.abs(fx) <= 2 * T + 8 && Math.abs(fy) <= T) return { ax: fx, ay: fy }; }
+	// a fishing rod: the nearest water ahead and below, within a cast
+	if (it && it.fish) { for (let d = 1; d <= 9; d++) for (let ty = feet; ty <= feet + 7; ty++) { const tx = (dx > 0 ? col1 : col0) + (dx || p.face) * d, v = s.liquid.get(tx, ty); if ((v >> 4) === 1 && (v & 15) >= 4) return out(tx, ty); } }
 	// a weapon in hand: the nearest creature, if one is near (a bow is aimed at it, a blade swung its way)
 	if (it && it.weapon) {
 		let best = null, far = 12 * T;

@@ -9,7 +9,8 @@
 //                                                           do to creatures comes with creatures, stage 3)
 //     summon: 'hart'   used up from the hand: it calls a boss (boss.js)
 //     calls: a familiar (pets.js), mana: what calling it costs       a rod: used from the hand, and kept
-//     eat: 1     used up from the hand or by the Heal button (vitals.js)
+//     eat: 1     used up from the hand or by the Heal button (vitals.js)        food: health a thing eaten gives back
+//     fish: 1    a fishing rod (fish.js)        crate: 1   opened from the hand
 //     later: 1   found now, used by a later stage (the recipe test does not ask what it is for) }
 // Ore tiers 1 to 3 (copperleaf, ironbark, moonsilver) are here; emberite and up come with their bosses (stage 6).
 import { KINDS, K, WL } from './tiles.js';
@@ -106,6 +107,13 @@ const items = {
 	wyrm_scale: { name: 'Wyrm scale', max: 99, later: 1 },
 	// ---- against the Withering (wither.js): thrown at the cursor, it turns withered ground back
 	purify_powder: { name: 'Purify powder', purify: 1, max: 99 },
+	// ---- fishing (fish.js): a rod, bait, and what is caught
+	fishing_rod: { name: 'Fishing rod', fish: 1, max: 1 },
+	bait: { name: 'Bait', max: 999 },
+	minnow: { name: 'Minnow', eat: 1, food: 12, max: 99 },         // eaten from the hand: health back
+	silverfin: { name: 'Silverfin', eat: 1, food: 28, max: 99 },
+	glowfish: { name: 'Glowfish', max: 99 },                         // brewed into a draught
+	crate: { name: 'Sodden crate', crate: 1, max: 99 },              // opened from the hand
 	// ---- what the Mercenary sells
 	crossbow: { name: 'Crossbow', weapon: 'bow', dmg: 24, ammo: 'arrow', max: 1 },
 	arrow_barbed: { name: 'Barbed arrow', ammo: 'arrow', dmg: 12, max: 999 },

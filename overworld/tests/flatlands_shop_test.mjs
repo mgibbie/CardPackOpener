@@ -151,7 +151,7 @@ function settled() {
 	E.setTile(s, 1, 2, K.pot);
 	E.step(s, E.act(E.OPS.CRAFT, brew, 2));
 	A(have(s, 'draught') === 2 && have(s, 'sunpetal') === 0 && have(s, 'glowmoss') === 0, 'beside a brewing pot: 2 sunpetal and a glowmoss make a healing draught (twice)');
-	A(RECIPES.filter((r) => r.at === 'pot' && r.out === 'draught').length === 3 && ['sunpetal', 'dunebloom', 'frostcap', 'mirebell', 'glowmoss', 'emberroot'].every((k) => RECIPES.some((r) => r.at === 'pot' && r.need.some(([q]) => q === k))), 'three brews, and every herb goes into one');
+	A(RECIPES.filter((r) => r.at === 'pot' && r.out === 'draught').length === 4 && ['sunpetal', 'dunebloom', 'frostcap', 'mirebell', 'glowmoss', 'emberroot'].every((k) => RECIPES.some((r) => r.at === 'pot' && r.need.some(([q]) => q === k))), 'four brews of a draught, and every herb goes into one');
 }
 // ---------------------------------------------------------------- what the Wayfarer says
 {
