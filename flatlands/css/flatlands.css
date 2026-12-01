@@ -29,6 +29,7 @@ body.fl-touch-on #fl-touch { display: block; position: fixed; inset: 0; z-index:
 .fl-tb-use { right: 92px; bottom: 6px; width: 64px; height: 64px; border-radius: 50%; background: rgba(254, 95, 85, 0.24); }
 .fl-tb-prev { right: 110px; bottom: 84px; width: 48px; height: 44px; }
 .fl-tb-next { right: 54px; bottom: 96px; width: 48px; height: 44px; }
+.fl-tb-heal { right: 0; bottom: 100px; width: 46px; height: 44px; color: #ff8a8a; }
 /* (the site's own gear, the Games switcher, is in the corner: this sits beside it) */
 #fl-menu-btn { right: calc(max(10px, env(safe-area-inset-right)) + 52px); top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; font-size: 13px; letter-spacing: 1px; }
 

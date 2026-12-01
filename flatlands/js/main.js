@@ -66,7 +66,7 @@ function load() {
 }
 
 // ---------------------------------------------------------------- input: one word a tick
-const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'use', secondary: 'hook', prev: 'prev', next: 'next' };
+const ACTION_BUTTON = { up: 'up', down: 'down', left: 'left', right: 'right', confirm: 'jump', cancel: 'use', secondary: 'hook', prev: 'prev', next: 'next', select: 'heal' };   // (Select drinks a healing draught: the d-pad is movement)
 const extra = new Set();   // buttons held by something other than site/input.js: Space, the mouse, the trigger, the touch controls
 const latch = new Set();   // buttons pressed since the last tick: a tap shorter than a tick (1/60 s) still counts once
 let slotPick = 0;          // a hotbar slot picked since the last tick (1 .. 10)
@@ -75,7 +75,7 @@ let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
 const cursor = { mode: 'smart', vx: 0, vy: 0 };
 const inp = startInput({
 	pad: true,
-	own: ['Space', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'],
+	own: ['Space', 'KeyH', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'],
 	onAction(action, info) {
 		const pad = !!(info && info.source === 'pad');
 		source = pad ? 'pad' : 'keys';
@@ -97,6 +97,7 @@ $('fl-pack-btn').addEventListener('click', () => { sfx.play('button'); if (pause
 addEventListener('keydown', (e) => {
 	if (e.repeat || paused || pack.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
 	if (e.code === 'Space') { e.preventDefault(); extra.add('key:jump'); latch.add('jump'); source = 'keys'; }
+	if (e.code === 'KeyH') { latch.add('heal'); source = 'keys'; }
 	const d = /^Digit(\d)$/.exec(e.code);
 	if (d) { slotPick = d[1] === '0' ? 10 : Number(d[1]); source = 'keys'; }
 });

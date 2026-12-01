@@ -13,7 +13,7 @@
 	<meta name="theme-color" content="#6fb4ee">
 	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/flatlands.css?v=2">
+	<link rel="stylesheet" href="css/flatlands.css?v=3">
 </head>
 <body class="bal-page fl-page">
 	<div id="fl-view"><canvas id="fl-canvas" width="640" height="360" aria-label="Flatlands"></canvas></div>
@@ -27,6 +27,7 @@
 			<button class="fl-tb fl-tb-use" data-b="use" aria-label="Use">Use</button>
 			<button class="fl-tb fl-tb-prev" data-b="prev" aria-label="Hotbar: the one before">◀</button>
 			<button class="fl-tb fl-tb-next" data-b="next" aria-label="Hotbar: the next">▶</button>
+			<button class="fl-tb fl-tb-heal" data-b="heal" aria-label="Drink a healing draught">❤</button>
 		</div>
 		<button id="fl-menu-btn" class="fl-tb" aria-label="Pause">❚❚</button>
 	</div>
@@ -54,15 +55,16 @@
 					<tr><th>Hotbar</th><td>Q / E, 1 to 0, wheel · L / R · tap a slot</td></tr>
 					<tr><th>Pack, making things</th><td>V · Y · 🎒</td></tr>
 					<tr><th>Open a chest or a door</th><td>Use on it, or right click</td></tr>
+					<tr><th>Drink a healing draught</th><td>H · Select · ❤</td></tr>
 					<tr><th>Pause</th><td>Enter · Start · ❚❚</td></tr>
 				</table>
-				<p class="fl-note">Hold the pick on a tile to mine it. Blocks go down beside another block or on a wall behind. The hammer cuts a block into a slope or a half, and takes up furniture, doors and walls. Wood makes a workbench; a workbench makes the rest. With no mouse, the cursor finds the tile in the way you push.</p>
+				<p class="fl-note">Hold the pick on a tile to mine it. Blocks go down beside another block or on a wall behind. The hammer cuts a block into a slope or a half, and takes up furniture, doors and walls. Wood makes a workbench; a workbench makes the rest. A fall of more than 25 tiles hurts. If you die, half your coins wait where you fell and you wake at your bed. With no mouse, the cursor finds the tile in the way you push.</p>
 				<div class="fl-col"><button class="bal-btn bal-back" id="fl-help-back">Back</button></div>
 			</div>
 		</div>
 	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Flatlands needs JavaScript.</p></noscript>
-	<script type="module" src="js/main.js?v=2"></script>
+	<script type="module" src="js/main.js?v=3"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>
 </body>
