@@ -370,6 +370,26 @@ export function makeWorld(seed) {
 	return w;
 }
 
+/**
+ * Where moonsilver shows up once the Bramble Hart is beaten (plan section 3): veins in the Underdeep's stone, from
+ * the seed's own 'moonsilver' stream, read off the world as it was made. -> the cells (y * W + x), sorted
+ * The generator does not put them in: a saved world is its seed and what changed, and this is laid over the seed's
+ * world by the engine (and laid over again on every load), so it costs a save nothing.
+ */
+export function moonsilverCells(w) {
+	if (w.moon) return w.moon;
+	const r = streams(w.seed)('moonsilver'), cells = new Set();
+	for (let i = 0; i < 300; i++) {
+		let x = r.range(4, W - 5), y = r.range(w.surface[x] + 60, ASH - 8);
+		for (let n = r.range(4, 9); n > 0; n--) {
+			if (x > 2 && x < W - 3 && y > 2 && y < H - 3 && w.tiles[y * W + x] === K.stone) cells.add(y * W + x);
+			const d = r.int(4); x += d === 0 ? 1 : d === 1 ? -1 : 0; y += d === 2 ? 1 : d === 3 ? -1 : 0;
+		}
+	}
+	w.moon = Int32Array.from([...cells].sort((a, b) => a - b));
+	return w.moon;
+}
+
 /** What part of the world a row is: 'sky' | 'surface' | 'underdeep' | 'ashen'. */
 export function layerAt(w, x, y) {
 	const top = w.surface[clamp(x, 0, w.w - 1)];

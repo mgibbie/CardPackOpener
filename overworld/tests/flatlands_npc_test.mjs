@@ -35,7 +35,7 @@ const says = (s, text) => s.fx.some((e) => e.text.includes(text));
 	run(s, '', N.LOOK * 3);
 	A(who(s) === 'wayfarer', 'nobody else comes: the Trader and the Herbalist have conditions');
 	const h = E.housing(s);
-	A(h.room.ok && h.who === 'The Wayfarer' && h.waiting.length === 2 && h.waiting[0].k === 'trader' && !h.waiting[0].met, 'the housing screen: who lives in the room you stand in, and who is yet to come');
+	A(h.room.ok && h.who === 'The Wayfarer' && h.waiting.length === 3 && h.waiting[0].k === 'trader' && !h.waiting[0].met, 'the housing screen: who lives in the room you stand in, and who is yet to come');
 }
 // ---------------------------------------------------------------- one home each; the Trader and the Herbalist
 {
@@ -52,7 +52,7 @@ const says = (s, text) => s.fx.some((e) => e.text.includes(text));
 	furnishHouse(s, 2); run(s, '', N.LOOK * 2);
 	A(who(s) === 'wayfarer trader', '4 kinds of herb are not enough for the Herbalist');
 	s.herbs.e = 1; run(s, '', N.LOOK);
-	A(who(s) === 'wayfarer trader herbalist' && houseOf(s.folk[2]) === 2 && E.housing(s).waiting.length === 0, 'the fifth kind: the Herbalist moves into the third home; everyone has come');
+	A(who(s) === 'wayfarer trader herbalist' && houseOf(s.folk[2]) === 2 && E.housing(s).waiting.map((q) => q.k).join() === 'smith', 'the fifth kind: the Herbalist moves into the third home; only the Smith is yet to come');
 	// ---- by day they wander at home; they do not leave by an open door
 	E.setTile(s, 1, 7, K.door_open); E.setTile(s, 1, 8, K.door_open); E.setTile(s, 15, 7, K.door_open); E.setTile(s, 15, 8, K.door_open);
 	const lo = [99, 99, 99], hi = [0, 0, 0]; let out = false, fell = false;

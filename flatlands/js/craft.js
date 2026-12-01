@@ -99,6 +99,17 @@ const list = [
 	R('draught', 2, 'pot', ['dunebloom', 2], ['emberroot', 1]),
 	// ---- the charm that calls the Bramble Hart
 	R('antler_charm', 1, 'workbench', ['wood', 10], ['vine', 6], ['hide', 4]),
+	// ---- tier 3: moonsilver (an ironbark pick mines it, once the Hart is beaten)
+	R('moon_bar', 1, 'furnace', ['moonsilver', 4]),
+	R('pick_moon', 1, 'anvil', ['moon_bar', 12], ['wood', 4]),
+	R('sword_moon', 1, 'anvil', ['moon_bar', 8]),
+	R('spear_moon', 1, 'anvil', ['moon_bar', 6], ['wood', 4]),
+	R('thornlash', 1, 'anvil', ['moon_bar', 6], ['hart_antler', 2], ['chain', 4]),
+	R('bow_moon', 1, 'anvil', ['moon_bar', 7], ['hart_antler', 1]),
+	R('arrow_moon', 10, 'anvil', ['moon_bar', 1], ['wood', 2]),
+	R('moon_helm', 1, 'anvil', ['moon_bar', 15]),
+	R('moon_chest', 1, 'anvil', ['moon_bar', 25]),
+	R('moon_legs', 1, 'anvil', ['moon_bar', 20]),
 ];
 for (const r of list) { if (!ITEMS[r.out]) throw new Error('craft: no item ' + r.out); for (const [k] of r.need) if (!ITEMS[k]) throw new Error('craft: no item ' + k + ' (for ' + r.out + ')'); }
 export const RECIPES = Object.freeze(list.map((r) => Object.freeze(r)));

@@ -4,7 +4,7 @@
 // and stay in at night. Creatures can hurt them, and a person who dies comes back the next morning."
 //
 //   FOLK       who there is, in the order they come: the Wayfarer (from the start), the Trader (once you have carried
-//              100 coins), the Herbalist (once you have gathered 5 kinds of herb)
+//              100 coins), the Herbalist (once you have gathered 5 kinds of herb), the Smith (once the Bramble Hart is beaten)
 //   s.folk     those who have come: { k, hx, hy (a floor tile of their home, -1: none), x, y, vy, face, hp, safe, away, rest }
 //   s.met      the conditions once met (they stay met: the Trader does not leave when you spend the coins)
 //
@@ -34,6 +34,7 @@ export const FOLK = Object.freeze({
 	wayfarer: { name: 'The Wayfarer', needs: 'a home', when: () => true },
 	trader: { name: 'The Trader', needs: 'you to have carried ' + N.COINS + ' coins', when: (s) => count(s.inv, 'coin') >= N.COINS },
 	herbalist: { name: 'The Herbalist', needs: 'you to have gathered ' + N.HERBS + ' kinds of herb', when: (s) => herbKinds(s) >= N.HERBS },
+	smith: { name: 'The Smith', needs: 'the Bramble Hart to be beaten', when: (s) => !!(s.beaten && s.beaten.hart) },
 });
 export const FOLK_KEYS = Object.freeze(Object.keys(FOLK));
 /** How many kinds of herb have been gathered (s.herbs: kind -> 1, kept by the engine as they are picked). */
@@ -164,6 +165,7 @@ export function tip(s) {
 	if (!has('pick_copper') && !has('pick_iron')) return 'Copperleaf ore lies just under the soil. Smelt it in a furnace, and an anvil makes a pick of it that breaks ironbark.';
 	if (!s.met.trader) return 'Carry ' + N.COINS + ' coins and a Trader will come looking for a home. Chests in the caves hold coins.';
 	if (herbKinds(s) < N.HERBS) return 'Gather ' + N.HERBS + ' kinds of herb and a Herbalist will come. Each land grows its own, and the caves grow glowmoss. You have ' + herbKinds(s) + '.';
+	if (s.beaten && s.beaten.hart && !has('pick_moon')) return 'With the Hart gone, moonsilver glints deep in the Underdeep. An ironbark pick takes it, and a Smith will want a home near your anvil.';
 	if (s.hpMax < 200) return 'Life shards glow red in the deep caves. Each one you use is 20 more health, for good.';
 	return 'They say something old and thorned walks the Greenreach at night, when the one it hunts is strong enough.';
 }

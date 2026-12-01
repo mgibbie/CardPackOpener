@@ -26,7 +26,7 @@ import { Grid } from '../../site/plat/grid.js';
 import { buttons } from '../../site/plat/tape.js';
 import { T, K, KINDS, FULL, SLOPE_R, SLOPE_L, HALF, kindOf, shapeOf, cell, isSolid } from './tiles.js';
 import { M, makePlayer, stepPlayer, grounded } from './move.js';
-import { makeWorld, WORLD, layerAt } from './world.js';
+import { makeWorld, WORLD, layerAt, moonsilverCells } from './world.js';
 import { ITEMS, WALL_ITEM, WORN_SLOTS, START_KIT, SLOTS, HOTBAR, give, take } from './items.js';
 import { isAct, apply, openChest, tendChest, chestAt, defence, canCraft, nearStation, act, OPS, SLOT } from './pack.js';
 import { RECIPES } from './craft.js';
@@ -54,6 +54,16 @@ export const R = Object.freeze({
 // The milestones a world can reach, each once (marks.js): s.marks[key] is the tick it was reached at. The rules only
 // note them; the page pays (stars are not the engine's).
 export { MARKS };
+/**
+ * Moonsilver shows in the Underdeep (the Hart is beaten): the seed's veins (world.js) are laid into whatever of them
+ * is still stone. Not marked as changed: a load lays them over the seed's world again before the changed chunks, so
+ * an untouched chunk is the same either way and a save stays small.
+ */
+function layMoonsilver(tiles, world) {
+	let n = 0;
+	for (const c of moonsilverCells(world)) { const x = c % world.w, y = (c - x) / world.w; if (tiles.get(x, y) === K.stone) { tiles.set(x, y, K.moonsilver); n++; } }
+	return n;
+}
 export const BUTTONS = ['left', 'right', 'up', 'down', 'jump', 'use', 'alt', 'hook', 'prev', 'next', 'heal'];
 export const B = buttons(BUTTONS);
 /** The input word: buttons (12 bits), a hotbar slot to pick (0 = none, 1 .. 10), the cursor in steps of 4 px (-127 .. 127 each way). */
@@ -113,6 +123,7 @@ export function newGame(seed, opts = {}) {
 		calm: opts.calm ? 1 : 0,             // 1: no creature comes by itself (the page's tests; a quiet world to build in)
 		mobs: [], mobId: 0, rng: (seed ^ 0x9e3779b9) >>> 0,   // the creatures, and the stream they come from (creatures.js)
 		shots: [], swing: 0, swingCd: 0, swingSide: 1,
+		moon: 0,                             // 1: moonsilver has shown in the Underdeep (the Hart was beaten)
 		marks: {},                           // milestones reached: key -> the tick (MARKS)
 		...newBoss(),                         // the Hart's thorns in the air, the bosses beaten, the night it last came (boss.js)
 		...newFolk(), dawn: 0, talk: -1,                // the people who have come, the conditions met, the herbs gathered (npc.js)
@@ -309,6 +320,7 @@ export function step(s, word) {
 	stepLiquid(s);
 	tendChest(s);
 	tendTalk(s);
+	if (s.beaten.hart && !s.moon) { s.moon = 1; if (s.world && s.world.surface) { layMoonsilver(s.tiles, s.world); note(s, bodyCentre(s.p).x, bodyCentre(s.p).y - 34, 'Moonsilver glints in the Underdeep.', 'good'); } }
 	if (!s.marks.ashen && s.t % 30 === 0 && s.world && s.world.surface && s.dead === 0 && layerAt(s.world, clamp(fdiv(s.p.x, TS), 0, s.w - 1), fdiv(s.p.y, TS)) === 'ashen') s.marks.ashen = s.t;
 	s.cam = camTarget(s, s.cam, 8);
 }
@@ -327,7 +339,7 @@ export function snapshot(s) {
 		...Object.fromEntries(VITAL_KEYS.map((k) => [k, k === 'drops' || k === 'fx' ? s[k].map((d) => ({ ...d })) : s[k]])),
 		calm: s.calm, mobs: s.mobs.map((m) => ({ ...m })), mobId: s.mobId, rng: s.rng, shots: s.shots.map((a) => ({ ...a })), swing: s.swing, swingCd: s.swingCd, swingSide: s.swingSide,
 		folk: s.folk.map((f) => ({ ...f })), met: { ...s.met }, herbs: { ...s.herbs }, dawn: s.dawn, talk: s.talk,
-		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, marks: { ...s.marks },
+		thorns: s.thorns.map((a) => ({ ...a })), beaten: { ...s.beaten }, hartDay: s.hartDay, marks: { ...s.marks }, moon: s.moon,
 		tiles: chunks('tiles'), walls: chunks('walls'), liquid: chunks('liquid'),
 	};
 }
@@ -352,9 +364,10 @@ export function restore(j) {
 		// (a save from before stage 5 has nobody in it yet)
 		folk: (j.folk || []).map((f) => ({ ...f })), met: { ...(j.met || {}) }, herbs: { ...(j.herbs || {}) }, dawn: j.dawn || 0, talk: j.talk === undefined ? -1 : j.talk,
 		// (a save from before the Hart: it has not come yet)
-		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, marks: { ...(j.marks || {}) },
+		thorns: (j.thorns || []).map((a) => ({ ...a })), beaten: { ...(j.beaten || {}) }, hartDay: j.hartDay === undefined ? -1 : j.hartDay, marks: { ...(j.marks || {}) }, moon: j.moon || 0,
 		world: w,
 	};
+	if (s.moon && w && w.surface) layMoonsilver(s.tiles, w);   // (under the changed chunks: they hold their own)
 	for (const which of ['tiles', 'walls', 'liquid']) for (const k of Object.keys(j[which] || {})) { s[which].chunkLoad(+k, j[which][k]); s.dirty[which].add(+k); }
 	return s;
 }
@@ -375,7 +388,7 @@ export function place(s) {
 export const onGround = (s) => grounded(s.p, s.tiles);
 export { H, hookWorn, WORN_SLOTS };
 export { L, stir, setLiquid, volume };
-export { HART, callHart, hartOf };
+export { HART, callHart, hartOf, moonsilverCells };
 export { N, FOLK, folkAt, folkNear, tip, housing, findHome, roomAt, WHY, ROOM, STOCK, WORTH, canBuy, trades, talkingTo };
 export { DAY, V, clock, hour, isNight, hurt, MOBS, C, spawnMob, hitMob, kindFor };
 export { ITEMS, HOTBAR, SLOTS, M, T, WORLD, RECIPES, act, OPS, SLOT, defence, canCraft, nearStation, chestAt };

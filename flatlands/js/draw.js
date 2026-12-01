@@ -138,7 +138,7 @@ function drawLiquid(ctx, g, tx0, ty0, tx1, ty1, t) {
 }
 
 // ---------------------------------------------------------------- icons: what a thing looks like in a slot
-const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc' };
+const SET_COL = { wood: '#c49a62', copper: '#e08a4a', iron: '#d8cab6', moon: '#bfe0ff' }, METAL = { copper: '#e08a4a', iron: '#d8cab6', wood: '#c49a62', worn: '#b9c0cc', moon: '#bfe0ff' };
 const metalOf = (key) => METAL[key.split('_').pop()] || METAL.worn;
 /** Paints an item into a square of `sz` at (x, y). A thing that is set down is shown as the tile it becomes. */
 export function drawIcon(ctx, key, x, y, sz) {
@@ -282,7 +282,7 @@ export function makeRenderer(canvas) {
 	// what lives here: soft shapes with eyes, each kind its own colour; what was shot; the blade's sweep
 	const MOB_COL = { mossback: ['#6cc04a', '#4f9a3a'], skitter: ['#d9a35a', '#b07f3c'], snowmoth: ['#eef6ff', '#b9d6ee'], boghopper: ['#4f8f6a', '#356b4c'], gloamhound: ['#4a4470', '#2f2b4d'], flitter: ['#7a6aa8', '#5a4d85'], deepgrub: ['#b9a58a', '#8a7860'], embermite: ['#ff7a3a', '#b8451c'], blightcrawler: ['#9a6bb0', '#6b4580'] };
 	// the people: the body's own soft shape, each in their colours, with their name over them when you are near
-	const FOLK_COL = { wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
+	const FOLK_COL = { smith: ['#5a5f6e', '#ff9a4a', '#2f2a2a'], wayfarer: ['#4f9a8a', '#c9b48a', '#7a5a3a'], trader: ['#b0843c', '#f0d27a', '#3a2f2a'], herbalist: ['#6aa84f', '#e7c6e0', '#a05a8a'] };
 	function folk(s, camX, camY, time) {
 		for (const f of s.folk) {
 			if (f.away) continue;
@@ -295,6 +295,7 @@ export function makeRenderer(canvas) {
 			ctx.fillStyle = col[2]; ctx.beginPath(); ctx.arc(x + w / 2, y + 4, 5.8, Math.PI, 0); ctx.fill();
 			if (f.k === 'wayfarer') { ctx.fillStyle = col[1]; blob(ctx, x - 3, y + 1, w + 6, 2.5, 1, 1, 1, 1); }   // a wide hat
 			if (f.k === 'trader') { ctx.fillStyle = col[1]; disc(ctx, x + w / 2, y + 13, 2); }                    // a gold clasp
+			if (f.k === 'smith') { ctx.fillStyle = '#7a5a3a'; blob(ctx, x + 1, y + 11, w - 2, 9, 1, 1, 2, 2); ctx.fillStyle = col[1]; disc(ctx, x + w / 2 + f.face * 5, y + 15, 1.6); }   // an apron, and an ember on the tongs
 			if (f.k === 'herbalist') { ctx.fillStyle = col[1]; disc(ctx, x + w / 2 - f.face * 4, y + 1, 2.2); }    // a flower in the hair
 			ctx.fillStyle = '#2b2b3a'; disc(ctx, x + w / 2 + f.face * 2.4, y + 5.5, 1);
 			ctx.globalAlpha = 1;
