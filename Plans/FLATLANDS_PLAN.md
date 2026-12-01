@@ -5,10 +5,9 @@ and your progress is gear: new gear lets you beat bosses, and bosses open new pa
 the genre** of open-world dig-and-build sandboxes. Its world, creatures, bosses, items, names and art are our own
 (section 15).
 
-Status (2026-11-30): building. Stage 1 has begun: the world generator (`flatlands/js/world.js`, `tiles.js`) and its
-200-world test, the controller (`move.js`: slopes, steps, boards, ropes, water) and the engine (`engine.js`: mining,
-building, the hammer, falling sand, saves as the seed and the changed chunks) are in. The page is next. Nothing is
-playable or listed yet.
+Status (2026-11-30): building. **Stage 1 is built** and can be played at /flatlands/ (not listed, not indexed, no
+stars, saved on the device only): the world generator, the controller, mining and building with the hammer's cuts,
+light, and the page with keyboard, mouse, controller and touch. Next is stage 2 (inventory, chests, crafting).
 Round 1 was the "Underroot" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from Descent**
 (`Plans/DESCENT_PLAN.md`) and **closer to the pillars of its genre**.
 

@@ -54,10 +54,11 @@ function baseWorld(seed) {
 	if (!w) { w = makeWorld(seed); bases.set(seed, w); if (bases.size > 2) bases.delete(bases.keys().next().value); }
 	return w;
 }
+const CHUNK = 16;   // tiles a side: small chunks, so a change saves little and redraws little
 const gridsOf = (w) => ({
-	tiles: Grid.from(w.w, w.h, w.tiles, { outside: K.bedrock }),
-	walls: Grid.from(w.w, w.h, w.walls),
-	liquid: Grid.from(w.w, w.h, w.liquid),
+	tiles: Grid.from(w.w, w.h, w.tiles, { outside: K.bedrock, chunk: CHUNK }),
+	walls: Grid.from(w.w, w.h, w.walls, { chunk: CHUNK }),
+	liquid: Grid.from(w.w, w.h, w.liquid, { chunk: CHUNK }),
 });
 
 /**
@@ -214,7 +215,7 @@ export function restore(j) {
 	if (!j || j.v !== FORMAT) throw new Error('flatlands: a save of format ' + (j && j.v) + ', this reads ' + FORMAT);
 	if (!j.custom && j.gen !== WORLD.GEN) throw new Error('flatlands: a world of generator ' + j.gen + ', this makes ' + WORLD.GEN);
 	const w = j.custom ? null : baseWorld(j.seed);
-	const g = w ? gridsOf(w) : { tiles: new Grid(j.size.w, j.size.h, { outside: K.bedrock }), walls: new Grid(j.size.w, j.size.h), liquid: new Grid(j.size.w, j.size.h) };
+	const g = w ? gridsOf(w) : { tiles: new Grid(j.size.w, j.size.h, { outside: K.bedrock, chunk: CHUNK }), walls: new Grid(j.size.w, j.size.h, { chunk: CHUNK }), liquid: new Grid(j.size.w, j.size.h, { chunk: CHUNK }) };
 	const s = {
 		v: j.v, rev: j.rev, gen: j.gen, seed: j.seed, custom: j.custom, t: j.t, prev: j.prev,
 		w: g.tiles.w, h: g.tiles.h, tiles: g.tiles, walls: g.walls, liquid: g.liquid,
