@@ -5,6 +5,8 @@
 //   mouse             the cursor is the mouse; the left button uses; the wheel turns the hotbar
 //   controller        the left stick moves, A jumps, B or the right trigger uses, L / R turn the hotbar; the right stick
 //                     aims the cursor
+//   the pack          V / Y / the bag button opens it (packui.js); a chest opened in the world opens it too. While it
+//                     is open the world goes on, the body stands, and what is done there goes in as action words
 //   touch             a thumb pad and Jump / Use buttons; a finger on the view uses the thing in hand there; a tap on
 //                     the hotbar picks a slot
 //   the cursor        from the mouse, the right stick or a finger; otherwise the smart cursor (aim.js)
@@ -21,6 +23,7 @@ import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
 import { smartAim } from './aim.js';
 import { makeRenderer } from './draw.js';
+import { makePackUI } from './packui.js';
 
 const KEY = 'magepunk_flatlands_v1', KEY_PREV = 'magepunk_flatlands_prev_v1';
 const TICK_MS = 1000 / 60, SAVE_EVERY = 60, KEY_EVERY = 1800;
@@ -78,15 +81,21 @@ const inp = startInput({
 		source = pad ? 'pad' : 'keys';
 		if (cursor.mode !== 'mouse' || pad) cursor.mode = 'smart';
 		if (paused) return menuAction(action);
+		if (pack.isOpen()) return pack.action(action);
 		if (action === 'menu') { pause(); return true; }
+		if (action === 'context') { pack.open(); sfx.play('button'); return true; }
 		if (!(action in ACTION_BUTTON)) return false;
 		if (!(info && info.repeat)) latch.add(ACTION_BUTTON[action]);
 		return true;
 	},
 });
 window.__flatlandsInput = inp;
+// the pack's screen: what is done there waits here and goes in one action word a tick
+const pending = [];
+const pack = makePackUI({ root: $('fl-pack'), state: () => run.state, send: (w) => pending.push(w), sfx, onClose: () => { if (run.state.open >= 0) pending.push(E.act(E.OPS.CLOSE)); extra.clear(); latch.clear(); } });
+$('fl-pack-btn').addEventListener('click', () => { sfx.play('button'); if (paused) return; if (pack.isOpen()) pack.close(); else pack.open(); });
 addEventListener('keydown', (e) => {
-	if (e.repeat || paused || e.ctrlKey || e.metaKey || e.altKey) return;
+	if (e.repeat || paused || pack.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
 	if (e.code === 'Space') { e.preventDefault(); extra.add('key:jump'); latch.add('jump'); source = 'keys'; }
 	const d = /^Digit(\d)$/.exec(e.code);
 	if (d) { slotPick = d[1] === '0' ? 10 : Number(d[1]); source = 'keys'; }
@@ -99,10 +108,11 @@ function toView(e) { const r = canvas.getBoundingClientRect(); return { x: (e.cl
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const v = toView(e); cursor.mode = 'mouse'; cursor.vx = v.x; cursor.vy = v.y; });
 canvas.addEventListener('pointerdown', (e) => {
 	const v = toView(e);
-	if (paused) return;
+	if (paused || pack.isOpen()) return;
 	if (e.pointerType === 'mouse') {
-		if (e.button !== 0) return;
+		if (e.button !== 0 && e.button !== 2) return;
 		e.preventDefault(); source = 'keys'; cursor.mode = 'mouse'; cursor.vx = v.x; cursor.vy = v.y;
+		if (e.button === 2) { latch.add('alt'); return; }   // (the right button works what is under the cursor)
 		const slot = R.hotbarSlot(v.x, v.y);
 		if (slot >= 0) { slotPick = slot + 1; return; }
 		extra.add('mouse:use'); latch.add('use');
@@ -120,7 +130,7 @@ const fingerUp = (e) => { if (e.pointerType === 'mouse') { if (e.button === 0) e
 canvas.addEventListener('pointerup', fingerUp); canvas.addEventListener('pointercancel', fingerUp);
 addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && e.button === 0) extra.delete('mouse:use'); });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-canvas.addEventListener('wheel', (e) => { if (paused) return; e.preventDefault(); latch.add(e.deltaY > 0 ? 'next' : 'prev'); }, { passive: false });
+canvas.addEventListener('wheel', (e) => { if (paused || pack.isOpen()) return; e.preventDefault(); latch.add(e.deltaY > 0 ? 'next' : 'prev'); }, { passive: false });
 
 /** The controller's right stick and right trigger (site/gamepad.js gives the buttons and the left stick). */
 function padAim() {
@@ -134,7 +144,9 @@ function padAim() {
 	if (cursor.mode === 'stick') cursor.mode = 'smart';
 }
 function word() {
+	if (pending.length) return pending.shift();
 	padAim();
+	if (pack.isOpen()) { latch.clear(); slotPick = 0; return E.IN.pack({ ax: run.state.aim.x, ay: run.state.aim.y }); }   // (the body stands while the pack is open)
 	const held = {};
 	for (const a of Object.keys(ACTION_BUTTON)) if (inp.held(a)) held[ACTION_BUTTON[a]] = true;
 	for (const b of extra) held[b.slice(b.indexOf(':') + 1)] = true;
@@ -150,7 +162,9 @@ function word() {
 }
 
 function tick(w) {
+	const was = run.state.open;
 	run.tick(w);
+	if (run.state.open >= 0 && was < 0 && !pack.isOpen()) pack.open();   // a chest was opened in the world
 	if (run.t >= KEY_EVERY) { run.keyframe(); save(); }   // (a keyframe is small: the seed and the chunks that changed)
 	else if (run.total % SAVE_EVERY === 0) save();
 }
@@ -162,7 +176,7 @@ const menuButtons = () => [...(help.hidden ? mainCol : help).querySelectorAll('b
 function setFocus(i) { const b = menuButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('fl-focus', k === focus)); }
 function pause(note) {
 	if (paused) return;
-	paused = true; extra.clear(); latch.clear(); save();
+	paused = true; extra.clear(); latch.clear(); pack.close(); save();
 	$('fl-pause-title').textContent = note ? 'Welcome back' : 'Paused';
 	$('fl-pause-note').textContent = note || '';
 	help.hidden = true; mainCol.hidden = false;
@@ -199,7 +213,7 @@ function touchOn() { if (document.body.classList.contains('fl-touch-on')) return
 if (matchMedia('(pointer: coarse)').matches) touchOn();
 for (const b of document.querySelectorAll('.fl-tb[data-b]')) {
 	const name = b.dataset.b;
-	const down = (e) => { e.preventDefault(); source = 'touch'; if (cursor.mode !== 'touch') cursor.mode = 'smart'; if (!paused) { extra.add('btn:' + name); latch.add(name); } b.classList.add('fl-down'); };
+	const down = (e) => { e.preventDefault(); source = 'touch'; if (cursor.mode !== 'touch') cursor.mode = 'smart'; if (!paused && !pack.isOpen()) { extra.add('btn:' + name); latch.add(name); } b.classList.add('fl-down'); };
 	const up = (e) => { e.preventDefault(); extra.delete('btn:' + name); b.classList.remove('fl-down'); };
 	b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 }
@@ -240,7 +254,8 @@ function frame(now) {
 		if (n === 5) acc = 0;   // fell behind (a tab coming back): do not sprint to catch up
 	}
 	const t0 = performance.now();
-	R.draw(run.state, { time: now, cursor: !paused });
+	R.draw(run.state, { time: now, cursor: !paused && !pack.isOpen() });
+	pack.frame();
 	frames++; if (performance.now() - t0 > 12) slow++;
 	requestAnimationFrame(frame);
 }
@@ -257,6 +272,9 @@ window.__flatlands = {
 	hash: () => hashJSON(E.snapshot(run.state)), word, scale: () => R.scale(), source: () => source, cursor: () => cursor.mode,
 	frames: () => ({ frames, slow, redraws: R.redraws() }),
 	draw: () => R.draw(run.state, { time: performance.now(), cursor: true }),
+	pack, pending: () => pending.length,
+	/** Sends action words now (a test's clock). */
+	act(...words) { for (const w of words) tick(w); },
 	/** Steps n ticks holding these buttons, the cursor on a tile (a test's clock; the page's own loop should be paused). */
 	tick(n, names, at) {
 		const held = Object.fromEntries(String(names || '').split(' ').filter(Boolean).map((b) => [b, true]));

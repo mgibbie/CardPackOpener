@@ -7,8 +7,9 @@ the genre** of open-world dig-and-build sandboxes. Its world, creatures, bosses,
 
 Status (2026-11-30): building. **Stage 1 is built** and can be played at /flatlands/ (not listed, not indexed, no
 stars, saved on the device only): the world generator, the controller, mining and building with the hammer's cuts,
-light, and the page with keyboard, mouse, controller and touch. Stage 2's rules are in (71 recipes, the pack, chests
-with loot, armour, doors, walls, furniture); its screens are next.
+light, and the page with keyboard, mouse, controller and touch. **Stage 2 is built** too: 71 recipes, the
+pack and its screen, chests with loot, armour, doors, walls and furniture. Next is stage 3 (creatures, health, day
+and night, death, accessories, hooks).
 Round 1 was the "Underroot" demo plan. Round 2 (owner, 2026-11-29) renamed it, and pushed it **further from Descent**
 (`Plans/DESCENT_PLAN.md`) and **closer to the pillars of its genre**.
 

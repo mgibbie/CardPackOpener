@@ -94,7 +94,7 @@ export const LANES = [
 	// Descent (/descent/, the cave platformer on site/plat/; Plans/DESCENT_PLAN.md): its controller, level generator, engine and page
 	{ name: 'descent', paths: /^descent\/|^tools\/descent_|^server\/relay\//, suites: /^descent_|^designwiki_descent/, smoke: ['descent_engine_test.mjs', 'descent_page_test.mjs'] },
 	// Flatlands (/flatlands/, the dig-and-build sandbox on site/plat/; Plans/FLATLANDS_PLAN.md): its world generator, controller, engine and page (stage 1; not listed until its house rules are in)
-	{ name: 'flatlands', paths: /^flatlands\//, suites: /^flatlands_/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs'] },
+	{ name: 'flatlands', paths: /^flatlands\//, suites: /^flatlands_/, smoke: ['flatlands_engine_test.mjs', 'flatlands_page_test.mjs', 'flatlands_packui_test.mjs'] },
 	{ name: 'overworld', paths: /^overworld\//, suites: null, smoke: [] },   // null: every suite the other lanes don't claim; SMOKE is its smoke
 ];
 export const laneOfSuite = s => (LANES.find(l => l.suites && l.suites.test(s)) || LANES.find(l => !l.suites)).name;

@@ -1,0 +1,192 @@
+// flatlands/js/packui.js — the pack's screen: the pack, what is worn, an open chest, and what can be made here.
+// (Plans/FLATLANDS_PLAN.md section 8. The rules are pack.js; this only shows the state and sends action words.)
+//
+// One way of working for the mouse, the keys, a controller and a finger:
+//   pick a slot, then pick where it goes        (the same slot again lets go)
+//   ½                                           the next move takes half the stack
+//   quick move (V / Y / right click)            to the chest, or out of it; armour straight on, or off
+//   a recipe                                    makes it once; C / X / right click makes all that can be made
+//   Sort, Quick stack, Bin, Close
+// With the keys or a controller the arrows walk the slots and buttons; Z / A presses, X / B backs out.
+import { ITEMS, SLOTS, HOTBAR, CHEST_SLOTS, ARMOUR_SLOTS } from './items.js';
+import { RECIPES } from './craft.js';
+import { OPS, SLOT, act, canCraft, nearStation, defence } from './pack.js';
+import { drawIcon } from './draw.js';
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil' };
+const WORN_NAME = { helm: 'Head', chest: 'Body', legs: 'Legs' };
+
+/** What an item is, in a line. */
+export function describe(key) {
+	const it = ITEMS[key];
+	if (!it) return '';
+	const bits = [];
+	if (it.tool === 'pick') bits.push('pick power ' + it.power, it.tier ? 'breaks tier ' + (it.tier + 1) + ' ore' : 'breaks copperleaf');
+	if (it.tool === 'hammer') bits.push('cuts blocks, takes up furniture and walls');
+	if (it.weapon) bits.push(it.dmg + ' damage', it.weapon === 'bow' ? 'shoots ' + (it.ammo === 'pebble' ? 'pebbles' : 'arrows') : 'blade');
+	if (it.ammo && !it.weapon) bits.push('+' + it.dmg + ' damage');
+	if (it.armour) bits.push(it.def + ' defence', WORN_NAME[it.armour].toLowerCase());
+	if (it.wall) bits.push('goes up behind');
+	else if (it.place) bits.push('can be set down');
+	return it.name + (bits.length ? ': ' + bits.join(', ') : '');
+}
+const needsText = (r) => r.need.map(([k, n]) => n + ' ' + ITEMS[k].name.toLowerCase()).join(', ') + (r.at ? ', at ' + STATION_NAME[r.at] : '');
+
+export function makePackUI({ root, state, send, sfx, onClose }) {
+	const slots = new Map();   // slot number -> { btn, canvas, n, sig }
+	let open = false, sel = -1, half = false, focus = null, binArmed = false, recSig = '', tickN = 0, chestShown = false;
+	const panel = el('div', 'bal-panel fl-pack-panel');
+	panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Pack');
+	const left = el('div', 'fl-pack-col'), right = el('div', 'fl-pack-col fl-pack-side');
+	const makeSlot = (id, label) => {
+		const btn = el('button', 'fl-slot fl-nav'); btn.dataset.id = String(id); btn.setAttribute('aria-label', label);
+		const canvas = el('canvas'); canvas.width = 48; canvas.height = 48;
+		const n = el('span', 'fl-n');
+		btn.append(canvas, n); slots.set(id, { btn, canvas, n, sig: null });
+		return btn;
+	};
+	// ---- the pack: the hotbar's row, then the rest
+	const title = el('h2', 'bal-h2 fl-pack-title', 'Pack');
+	const grid = el('div', 'fl-grid');
+	for (let i = 0; i < SLOTS; i++) { const b = makeSlot(i, i < HOTBAR ? 'Hotbar slot ' + (i + 1) : 'Pack slot ' + (i - HOTBAR + 1)); if (i < HOTBAR) b.classList.add('fl-hot'); grid.append(b); }
+	const worn = el('div', 'fl-worn');
+	ARMOUR_SLOTS.forEach((name, i) => { const w = el('div', 'fl-worn-slot'); w.append(makeSlot(SLOT.EQUIP + i, WORN_NAME[name]), el('span', 'fl-worn-name', WORN_NAME[name])); worn.append(w); });
+	const def = el('span', 'fl-def'); worn.append(def);
+	const bar = el('div', 'fl-pack-bar');
+	const mk = (id, text, cls) => { const b = el('button', 'bal-btn fl-pbtn fl-nav ' + cls, text); b.id = id; bar.append(b); return b; };
+	const bHalf = mk('fl-half', '½', 'bal-blue'), bSort = mk('fl-sort', 'Sort', 'bal-blue'), bStack = mk('fl-stack', 'Quick stack', 'bal-blue'), bBin = mk('fl-bin', 'Bin', 'bal-red'), bClose = mk('fl-pack-close', 'Close', 'bal-back');
+	const info = el('p', 'fl-info');
+	left.append(title, grid, worn, bar, info);
+	// ---- the side: an open chest, or what can be made
+	const sideTitle = el('h2', 'bal-h2 fl-pack-title', 'Make');
+	const chestGrid = el('div', 'fl-grid fl-chest');
+	for (let i = 0; i < CHEST_SLOTS; i++) chestGrid.append(makeSlot(SLOT.CHEST + i, 'Chest slot ' + (i + 1)));
+	const recs = el('div', 'fl-recs');
+	right.append(sideTitle, chestGrid, recs);
+	panel.append(left, right); root.append(panel);
+
+	const stackAt = (s, id) => (id < SLOTS ? s.inv[id] : id >= SLOT.CHEST ? (s.open >= 0 && s.chests[s.open] ? s.chests[s.open][id - SLOT.CHEST] : null) : s.equip[id - SLOT.EQUIP]);
+	const say = (text) => { info.textContent = text || ''; };
+	function setFocus(e) { if (focus) focus.classList.remove('fl-focus'); focus = e; if (e) { e.classList.add('fl-focus'); if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); hint(e); } }
+	function hint(e) {
+		const s = state();
+		if (e.dataset.id != null) { const st = stackAt(s, Number(e.dataset.id)); say(st ? describe(st.k) : e.getAttribute('aria-label')); }
+		else if (e.dataset.r != null) { const r = RECIPES[Number(e.dataset.r)]; say(ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '') + ' — needs ' + needsText(r)); }
+		else if (e === bHalf) say('The next move takes half the stack.');
+		else if (e === bStack) say('Puts what the pack holds into nearby chests that hold its kind.');
+		else if (e === bBin) say('Pick a slot, then Bin, twice: the stack is thrown away.');
+		else if (e === bSort) say('Tidies the pack. The hotbar is left alone.');
+		else say('');
+	}
+	/** Where a quick move sends a stack: -1 if nowhere. */
+	function quickTarget(s, id) {
+		const st = stackAt(s, id); if (!st) return -1;
+		const into = (arr, base, from, to) => { for (let i = from; i < to; i++) if (arr[i] && arr[i].k === st.k && arr[i].n < ITEMS[st.k].max) return base + i; for (let i = from; i < to; i++) if (!arr[i]) return base + i; return -1; };
+		const chest = s.open >= 0 ? s.chests[s.open] : null;
+		if (id >= SLOT.CHEST) return into(s.inv, 0, 0, SLOTS);
+		if (id >= SLOT.EQUIP) return into(s.inv, 0, HOTBAR, SLOTS);
+		if (chest) return into(chest, SLOT.CHEST, 0, CHEST_SLOTS);
+		if (ITEMS[st.k].armour) return SLOT.EQUIP + ARMOUR_SLOTS.indexOf(ITEMS[st.k].armour);
+		return id < HOTBAR ? into(s.inv, 0, HOTBAR, SLOTS) : into(s.inv, 0, 0, HOTBAR);
+	}
+	function pressSlot(id, quick) {
+		const s = state(), st = stackAt(s, id);
+		binArmed = false; bBin.textContent = 'Bin';
+		if (quick) { const to = quickTarget(s, id); if (to >= 0) { send(act(OPS.MOVE, id, to)); sfx.play('cardSlide1', 1.1, 0.5); } sel = -1; return; }
+		if (sel < 0) { if (st) { sel = id; sfx.play('card1', 1.2, 0.4); } return; }
+		if (sel !== id) { send(act(half ? OPS.HALF : OPS.MOVE, sel, id)); sfx.play('cardSlide1', 1, 0.5); half = false; }
+		sel = -1;
+	}
+	function pressRecipe(i, all) {
+		const s = state(), n = canCraft(s, i);
+		if (n < 1) { sfx.play('cancel', 1, 0.5); return; }
+		send(act(OPS.CRAFT, i, all ? n : 1)); sfx.play('chips1', 1.1, 0.5);
+	}
+	panel.addEventListener('click', (e) => {
+		const b = e.target.closest('button'); if (!b) return;
+		setFocus(b);
+		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), false);
+		else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), false);
+		else if (b === bHalf) half = !half;
+		else if (b === bSort) { send(act(OPS.SORT)); sel = -1; }
+		else if (b === bStack) { send(act(OPS.STACK)); sel = -1; }
+		else if (b === bBin) { if (sel < 0) say('Pick a slot first.'); else if (!binArmed) { binArmed = true; bBin.textContent = 'Sure?'; } else { send(act(OPS.TRASH, sel)); sel = -1; binArmed = false; bBin.textContent = 'Bin'; } }
+		else if (b === bClose) api.close();
+	});
+	panel.addEventListener('contextmenu', (e) => {
+		const b = e.target.closest('button'); e.preventDefault(); if (!b) return;
+		if (b.dataset.id != null) pressSlot(Number(b.dataset.id), true); else if (b.dataset.r != null) pressRecipe(Number(b.dataset.r), true);
+	});
+	panel.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') hint(b); });
+
+	function paintSlot(s, id) {
+		const v = slots.get(id), st = stackAt(s, id), sig = (st ? st.k + ':' + st.n : '') + (id === sel ? '*' : '') + (id === s.sel ? '#' : '');
+		if (sig === v.sig) return;
+		v.sig = sig;
+		const c = v.canvas.getContext('2d'); c.clearRect(0, 0, 48, 48);
+		if (st) drawIcon(c, st.k, 0, 0, 48);
+		v.n.textContent = st && st.n > 1 ? String(st.n) : '';
+		v.btn.classList.toggle('fl-sel', id === sel); v.btn.classList.toggle('fl-held', id === s.sel);
+	}
+	function paintRecipes(s) {
+		const rows = [], held = new Set(s.inv.filter((x) => x).map((x) => x.k));
+		RECIPES.forEach((r, i) => { const n = canCraft(s, i); if (n > 0) rows.push([i, n]); });
+		RECIPES.forEach((r, i) => { if (canCraft(s, i) === 0 && nearStation(s, r.at) && r.need.some(([k]) => held.has(k))) rows.push([i, 0]); });
+		const sig = rows.map((r) => r.join(':')).join(',');
+		if (sig === recSig) return;
+		const keep = focus && focus.dataset.r != null ? focus.dataset.r : null;
+		recSig = sig; recs.textContent = '';
+		if (!rows.length) recs.append(el('p', 'fl-note', 'Nothing to make yet. Wood is the start: mine a tree\'s trunk.'));
+		for (const [i, n] of rows) {
+			const r = RECIPES[i], b = el('button', 'fl-rec fl-nav' + (n ? '' : ' fl-dim')); b.dataset.r = String(i);
+			const c = el('canvas'); c.width = 48; c.height = 48; drawIcon(c.getContext('2d'), r.out, 0, 0, 48);
+			const text = el('span', 'fl-rec-text'); text.append(el('span', 'fl-rec-name', ITEMS[r.out].name + (r.n > 1 ? ' x' + r.n : '')), el('span', 'fl-rec-need', needsText(r)));
+			b.append(c, text); if (n > 1) b.append(el('span', 'fl-rec-n', 'x' + n));
+			recs.append(b);
+			if (keep === String(i)) setFocus(b);
+		}
+		if (focus && !focus.isConnected) setFocus(grid.firstChild);
+	}
+	function paint() {
+		const s = state(), chest = s.open >= 0 && !!s.chests[s.open];
+		for (const id of slots.keys()) if (id < SLOT.CHEST || chest) paintSlot(s, id);
+		if (chest !== chestShown) { chestShown = chest; chestGrid.hidden = !chest; recs.hidden = chest; sideTitle.textContent = chest ? 'Chest' : 'Make'; if (focus && !focus.offsetParent) setFocus(grid.firstChild); }
+		def.textContent = 'Defence ' + defence(s);
+		bHalf.classList.toggle('fl-on', half);
+		if (!chest && tickN++ % 10 === 0) paintRecipes(s);
+	}
+	/** The nearest thing to walk to in a direction. */
+	function walk(dir) {
+		const all = [...panel.querySelectorAll('.fl-nav')].filter((e) => e.offsetParent), from = (focus && focus.offsetParent ? focus : all[0]).getBoundingClientRect();
+		const fx = from.left + from.width / 2, fy = from.top + from.height / 2;
+		let best = null, score = Infinity;
+		for (const e of all) {
+			if (e === focus) continue;
+			const r = e.getBoundingClientRect(), dx = r.left + r.width / 2 - fx, dy = r.top + r.height / 2 - fy;
+			const along = dir === 'left' ? -dx : dir === 'right' ? dx : dir === 'up' ? -dy : dy, across = dir === 'left' || dir === 'right' ? Math.abs(dy) : Math.abs(dx);
+			if (along < 4) continue;
+			const sc = along + across * 3;
+			if (sc < score) { score = sc; best = e; }
+		}
+		if (best) { setFocus(best); sfx.play('button', 1.3, 0.3); }
+	}
+	const api = {
+		isOpen: () => open,
+		selected: () => sel,
+		open() { if (open) return; open = true; sel = -1; half = false; binArmed = false; recSig = ''; tickN = 0; for (const v of slots.values()) v.sig = null; chestShown = !(state().open >= 0); root.hidden = false; paint(); setFocus(grid.firstChild); },
+		close() { if (!open) return; open = false; root.hidden = true; if (onClose) onClose(); },
+		frame() { if (open) paint(); },
+		/** A key's or a controller's action while the pack is open. -> true (it is always the pack's) */
+		action(a) {
+			if (a === 'up' || a === 'down' || a === 'left' || a === 'right') walk(a);
+			else if (a === 'confirm') { if (focus) focus.click(); }
+			else if (a === 'cancel') { if (sel >= 0) { sel = -1; sfx.play('cancel', 1, 0.5); } else api.close(); }
+			else if (a === 'context') { if (focus && focus.dataset.id != null) pressSlot(Number(focus.dataset.id), true); else api.close(); }
+			else if (a === 'secondary') { if (focus && focus.dataset.r != null) pressRecipe(Number(focus.dataset.r), true); else half = !half; }
+			else if (a === 'menu' || a === 'select') api.close();
+			return true;
+		},
+	};
+	return api;
+}
