@@ -6,12 +6,14 @@
 //   ½                                           the next move takes half the stack
 //   quick move (V / Y / right click)            to the chest, or out of it; armour, accessories and a hook straight on, or off
 //   a recipe                                    makes it once; C / X / right click makes all that can be made
-//   Sort, Quick stack, Bin, Close
+//   Sort, Quick stack, Bin, Close; Home? tells whether the room you stand in could be lived in, and why not
 // With the keys or a controller the arrows walk the slots and buttons; Z / A presses, X / B backs out.
 import { ITEMS, SLOTS, HOTBAR, CHEST_SLOTS, WORN_SLOTS } from './items.js';
 import { RECIPES } from './craft.js';
 import { OPS, SLOT, act, canCraft, nearStation, defence } from './pack.js';
 import { drawIcon } from './draw.js';
+import { housing } from './npc.js';
+import { WHY } from './room.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const STATION_NAME = { workbench: 'a workbench', furnace: 'a furnace', anvil: 'an anvil' };
@@ -36,6 +38,13 @@ export function describe(key) {
 }
 const needsText = (r) => r.need.map(([k, n]) => n + ' ' + ITEMS[k].name.toLowerCase()).join(', ') + (r.at ? ', at ' + STATION_NAME[r.at] : '');
 
+/** The housing screen's words: the room you stand in (why it is no home, or who lives there), and who is yet to come. */
+export function homeText(s) {
+	const h = housing(s), r = h.room;
+	const room = r.ok ? (h.who ? h.who + ' lives here.' : 'A good home: it is free for someone to move in.') : 'Not a home yet. ' + r.why.map((k) => WHY[k]).join(' ');
+	const next = h.waiting[0];
+	return room + (next ? ' ' + next.name + (next.met ? ' is looking for a home.' : ' waits for ' + next.needs + '.') : ' Everyone has come.');
+}
 export function makePackUI({ root, state, send, sfx, onClose }) {
 	const slots = new Map();   // slot number -> { btn, canvas, n, sig }
 	let open = false, sel = -1, half = false, focus = null, binArmed = false, recSig = '', tickN = 0, chestShown = false;
@@ -58,7 +67,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 	const def = el('span', 'fl-def'); worn.append(def);
 	const bar = el('div', 'fl-pack-bar');
 	const mk = (id, text, cls) => { const b = el('button', 'bal-btn fl-pbtn fl-nav ' + cls, text); b.id = id; bar.append(b); return b; };
-	const bHalf = mk('fl-half', '½', 'bal-blue'), bSort = mk('fl-sort', 'Sort', 'bal-blue'), bStack = mk('fl-stack', 'Quick stack', 'bal-blue'), bBin = mk('fl-bin', 'Bin', 'bal-red'), bClose = mk('fl-pack-close', 'Close', 'bal-back');
+	const bHalf = mk('fl-half', '½', 'bal-blue'), bSort = mk('fl-sort', 'Sort', 'bal-blue'), bStack = mk('fl-stack', 'Quick stack', 'bal-blue'), bBin = mk('fl-bin', 'Bin', 'bal-red'), bHome = mk('fl-home', 'Home?', 'bal-green'), bClose = mk('fl-pack-close', 'Close', 'bal-back');
 	const info = el('p', 'fl-info');
 	left.append(title, grid, worn, worn2, bar, info);
 	// ---- the side: an open chest, or what can be made
@@ -80,6 +89,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		else if (e === bStack) say('Puts what the pack holds into nearby chests that hold its kind.');
 		else if (e === bBin) say('Pick a slot, then Bin, twice: the stack is thrown away.');
 		else if (e === bSort) say('Tidies the pack. The hotbar is left alone.');
+		else if (e === bHome) say('Could someone live in the room you are standing in?');
 		else say('');
 	}
 	/** Where a quick move sends a stack: -1 if nowhere. */
@@ -118,6 +128,7 @@ export function makePackUI({ root, state, send, sfx, onClose }) {
 		else if (b === bSort) { send(act(OPS.SORT)); sel = -1; }
 		else if (b === bStack) { send(act(OPS.STACK)); sel = -1; }
 		else if (b === bBin) { if (sel < 0) say('Pick a slot first.'); else if (!binArmed) { binArmed = true; bBin.textContent = 'Sure?'; } else { send(act(OPS.TRASH, sel)); sel = -1; binArmed = false; bBin.textContent = 'Bin'; } }
+		else if (b === bHome) say(homeText(state()));
 		else if (b === bClose) api.close();
 	});
 	panel.addEventListener('contextmenu', (e) => {

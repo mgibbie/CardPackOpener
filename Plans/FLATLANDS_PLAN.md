@@ -11,7 +11,9 @@ light, and the page with keyboard, mouse, controller and touch. **Stage 2 is bui
 pack and its screen, chests with loot, armour, doors, walls and furniture. **Stage 3 is built**: health and harm,
 death and waking at your bed, the day and night, 9 creatures, blades and bows, life shards and mana stars, 6
 accessories whose movement stacks, and 2 grappling hooks. **Stage 4 is built**: water, magma and honeysap flow
-and settle (liquid.js), water on magma makes glassrock, honeysap heals. Next is stage 5 (people, housing, shops).
+and settle (liquid.js), water on magma makes glassrock, honeysap heals. **Stage 5, part 1 is built**: rooms that are
+homes (room.js, every failing reason named) and the Wayfarer, the Trader and the Herbalist moving in (npc.js). Next:
+talking to them, shops, herbs.
 
 Calls made while building, for the owner to overrule: heal is on Select on a controller (the d-pad is movement, so
 the table in section 8 could not hold); the map (M / d-pad up) is not built yet; a healing draught is found in

@@ -265,6 +265,17 @@ try {
 			return { put, kept: E.volume(s)[1] - v0, n, flowing, after: f.frames().redraws - r1, left: s.flow.size, up: s.liquid.get(tx, ty) };
 		});
 		A(wet.put >= 16 && wet.kept === wet.put && wet.left === 0 && wet.n > 4 && wet.up === 0 && wet.flowing >= 2 && wet.after === 0, `water let go in the air falls and comes to rest (${wet.n} ticks), drawn as it goes (${wet.flowing} chunk redraws), and a still pool redraws nothing`, J(wet));
+		// ---------- 7c. a home built round you: the Wayfarer moves in, and is drawn
+		const folk = await t.F(() => {
+			const f = window.__flatlands, s = f.state(), E = f.E, K = (k) => E.ITEMS[k].place;
+			const px = Math.floor(s.p.x / 4096), fy = Math.floor((s.p.y + E.M.H - 1) / 4096), x0 = px - 5, x1 = px + 6, y0 = fy - 6;
+			for (let y = y0; y <= fy + 1; y++) for (let x = x0; x <= x1; x++) { const edge = x === x0 || x === x1 || y === y0 || y === fy + 1; E.setTile(s, x, y, edge ? K('wood') : 0); if (!edge) { E.setWall(s, x, y, 9); E.setLiquid(s, x, y, 0); } }
+			E.setTile(s, x0, fy, K('door')); E.setTile(s, x0, fy - 1, K('door')); E.setTile(s, px + 2, fy - 3, K('torch')); E.setTile(s, px + 3, fy, K('table')); E.setTile(s, px + 4, fy, K('chair'));
+			const before = s.folk.length; f.tick(E.N.LOOK, ''); f.draw();
+			const who = s.folk[0];
+			return { before, n: s.folk.length, k: who && who.k, room: E.housing(s).who, inside: who && who.x > x0 * 4096 && who.x < x1 * 4096 };
+		});
+		A(folk.before === 0 && folk.n === 1 && folk.k === 'wayfarer' && folk.room === 'The Wayfarer' && folk.inside && t.errors.length === 0, 'a home built round you on the page: the Wayfarer moves in and is drawn, with no errors', J(folk) + t.errors.slice(0, 2).join(' | '));
 		await t.page.close();
 	}
 	// ---------- 8. stage 3: health is drawn; H, Select and the heart button drink a draught; a death is shown, then you wake
