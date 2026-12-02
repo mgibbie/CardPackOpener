@@ -1,10 +1,12 @@
-// b333ps/js/city.js — Pawtucket, to drive in (stage 1 of Plans/B333PS_SIMULATOR_PLAN.md). The page is shell.js; the
-// roads are data/pawtucket.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
+// b333ps/js/city.js — a region's city, to drive in (stages 1 to 6 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
+// shell.js; which region is regions.js (every day starts in Pawtucket; a road out of the map leads to another, and
+// the day so far crosses with you); the roads are data/<region>.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
 // their paint, the river and its bridges, the buildings, the landmarks' names, and a map in the corner.
 // Everything drawn is made here by code. Test hook: window.__b333psCity.
 import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
-import { planCity, buildCity, CITY } from './citymap.js';
+import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
+import { REGIONS, HOME, TRIP, gatesOf, regionOpen, neededFor, makeTrip, readTrip } from './regions.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
 import { makePeds, PEDS } from './peds.js';
@@ -14,15 +16,23 @@ import { makeMaggie } from './maggie.js';
 import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
 import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 
-const REGION = 'pawtucket';
+// which region: Pawtucket, unless this page was loaded by driving out of another map (the trip, kept for the one load)
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const ssTake = (k) => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch (e) { return null; } }, ssSet = (k, v) => { try { sessionStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const trip = readTrip(ssTake(TRIP.KEY), loadSave(lsGet(DAY.KEY)));
+const REGION = trip ? trip.to : HOME, HERE = REGIONS[REGION], AT_HOME = REGION === HOME;
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
 const SHOP = ['#a8553f', '#8c4a3a', '#b9a58a', '#7d8794', '#c7b7a0', '#9b6b4f'], DECKER = ['#e6d9a8', '#b9d1c4', '#d9b7a8', '#a8bcd9', '#e2e0d6', '#c9d6a3'];
-const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea', station: '#8fa3b8', armory: '#8a4a3a', school: '#b5825a', diner: '#7a1f2b', brewery: '#5e6a73' };
+const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea', station: '#8fa3b8', armory: '#8a4a3a', school: '#b5825a', diner: '#7a1f2b', brewery: '#5e6a73', capitol: '#eef0ee', tower: '#c9b98f', mall: '#b9a58a', college: '#8c4a3a', bug: '#d8d2c4' };
 
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx, ride }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=2')).json(), R = loadRoads(json), plan = planCity(R);
+		const json = await (await fetch('data/' + REGION + '.json?v=3')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
+		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null, start = cameBy ? cameBy.in : plan.start;
+		const holes = planPotholes(R, HERE.potholes, 77, [start, plan.start]);
+		document.title = 'b333ps simulator — ' + R.name; { const h = document.getElementById('b3-panel-title'); if (h) h.textContent = R.name; }
 		const colliders = buildCity(Rapier, world, R, plan);
 
 		// ---- the ground
@@ -30,7 +40,7 @@ await startDrive({
 		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2), flat('#9ea79b')); town.rotation.x = -Math.PI / 2; scene.add(town);
 
 		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
-		const strips = { river: [], walk: [], road: [], paint: [] };
+		const strips = { river: [], walk: [], road: [], paint: [], hole: [] };
 		function ribbon(into, pts, half, y) {
 			for (let i = 1; i < pts.length; i++) {
 				const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], len = Math.hypot(x1 - x0, z1 - z0) || 1, nx = -(z1 - z0) / len * half, nz = (x1 - x0) / len * half;
@@ -54,6 +64,8 @@ await startDrive({
 		// (flat on the ground, lit the same from anywhere: plain colour, seen from either side)
 		const layer = (arr, color) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.frustumCulled = false; scene.add(m); return m; };
 		layer(strips.river, '#3f86c9'); layer(strips.walk, '#b7bbc0'); layer(strips.road, '#40444b'); layer(strips.paint, '#f0d060');
+		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
+		if (holes.length) layer(strips.hole, '#1d2024');
 
 		// ---- the buildings: one box each (drawn in one go), a roof on top; a triple-decker's roof is pitched
 		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
@@ -82,7 +94,7 @@ await startDrive({
 		walls.frustumCulled = false; scene.add(walls);
 
 		// ---- the other cars (traffic.js moves them): a body and a cabin each, drawn in two goes
-		const T = makeTraffic(Rapier, world, R, { count: 26, seed: 7 }); T.fill(plan.start);
+		const T = makeTraffic(Rapier, world, R, { count: HERE.traffic, seed: 7 }); T.fill(start);
 		const CAR_TONE = ['#d9d9d9', '#2f3640', '#b03a2e', '#2e6fb0', '#e0b030', '#4a7d4a', '#7a7f87', '#f2f2f2'];
 		const tBody = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 40), tCab = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 40);
 		for (const m of [tBody, tCab]) { m.frustumCulled = false; m.count = 0; scene.add(m); }
@@ -97,7 +109,7 @@ await startDrive({
 		}
 
 		// ---- the people on the pavements (peds.js moves them): legs, a top and a head each, drawn in three goes
-		const W = makePeds(R, { count: 24, seed: 11 }); W.fill(plan.start);
+		const W = makePeds(R, { count: HERE.peds, seed: 11 }); W.fill(start);
 		const TOP_TONE = ['#c9584a', '#4a8fc9', '#5aa86a', '#d9a53a', '#8a5ac9', '#e8e4da'], SKIN_TONE = ['#f0c8a4', '#dcb08c', '#b98862', '#7d5638'];
 		const SHOUTS = ['Hey! Watch it!', 'Use ya blinkah!', 'Slow down, kid!', 'You drive like you\'re from Massachusetts!', 'Not for nothin\', but HEY!', 'Wicked rude!'];
 		const pLegs = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32), pTop = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32), pHead = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32);
@@ -116,12 +128,13 @@ await startDrive({
 
 		// ---- the restaurants, home, and the order (orders.js): a sign and a door on each restaurant, a customer at the
 		// door an order goes to, a bag in Beeps's hand while he carries one
-		const P = planPlaces(R, plan), O = makeOrders(R, plan, P);
+		const wayHome = AT_HOME ? null : gates.find((g) => g.to === HOME);
+		const P = planPlaces(R, plan), O = makeOrders(R, plan, P, trip ? 22 + trip.carried.done : 5, { away: wayHome ? { x: wayHome.out.x, z: wayHome.out.z, says: wayHome.says, home: REGIONS[HOME].name } : null });
 		// the save (day.js): the money, the experience, the rating and the day's number, kept in this browser on sleeping
-		const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 		let save = loadSave(lsGet(DAY.KEY)), cash = 0;
 		const pay = (n, quiet) => { cash = Math.max(0, cash + n); earn(n, quiet); };
-		pay(save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
+		pay(trip ? trip.cash : save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
+		if (trip) O.resume(trip.carried);   // (the day so far came along the road with him)
 		// what he rides and carries (garage.js): the vehicle is the page's to draw and drive, the gear is the orders' rules
 		const outfit = () => { ride(rideOf(save)); O.gear = gearOf(save); };
 		outfit();
@@ -140,7 +153,7 @@ await startDrive({
 			front(b, 0.36, Math.min(b.hy * 2 - 0.8, 3.9), sign(q.name, q.colour, w, w * 96 / 512 * 1.15));
 			Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(i, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(i, col.set('#f4e9c8'));
 		});
-		{ const hb = plan.buildings[P.home.b], sp = front(hb, 0.4, hb.hy * 2 + 1.2, sign('Home', '#2e6fb0', 4.4, 0.95)); sp.userData.home = true; }
+		if (AT_HOME) { const hb = plan.buildings[P.home.b], sp = front(hb, 0.4, hb.hy * 2 + 1.2, sign('Home', '#2e6fb0', 4.4, 0.95)); sp.userData.home = true; }
 		// the customer's door (it moves with the order), and whoever is waiting at it: a plain figure, waving
 		const custDoor = P.restaurants.length;
 		const customer = new THREE.Group(); scene.add(customer);
@@ -157,10 +170,10 @@ await startDrive({
 		let shown = -1;
 		function showOrder(t) {
 			const n = O.now;
-			customer.visible = !!n && !n.maggie; maggie.group.visible = (!!n && !!n.maggie) || O.over; if (maggie.group.visible) maggie.pose('stand', t);
-			doors.count = P.restaurants.length + (n ? 1 : 0); bag.visible = !!n && n.got;
+			customer.visible = !!n && !n.maggie; maggie.group.visible = AT_HOME && ((!!n && !!n.maggie) || O.over); if (maggie.group.visible) maggie.pose('stand', t);
+			doors.count = P.restaurants.length + (n && n.to.b >= 0 ? 1 : 0); bag.visible = !!n && n.got;
 			if (!n) return;
-			if (n.n !== shown) {   // a new order: its customer comes to their door
+			if (n.n !== shown && n.to.b >= 0) {   // a new order: its customer comes to their door (not Maggie's from another region: that goes to the road home)
 				shown = n.n; const b = plan.buildings[n.to.b];
 				Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(custDoor, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(custDoor, col.set('#7fd6a0'));
 				doors.instanceMatrix.needsUpdate = true; if (doors.instanceColor) doors.instanceColor.needsUpdate = true;
@@ -173,7 +186,45 @@ await startDrive({
 		const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.24), flat(APP.colour)); bag.position.set(0, -0.5, 0.06); bag.visible = false; beeps.parts.foreR.add(bag);
 
 		// ---- the phone (phone.js): the offers, the order in hand, the rating. E / the right shoulder / the Phone button
-		let here = { x: plan.start.x, z: plan.start.z };
+		// ---- the roads out of this map: a sign over each, and a mark on the road. Driving onto the mark takes the road
+		const fade = document.createElement('div'); fade.id = 'b3-fade'; fade.style.cssText = 'position:fixed;inset:0;background:#0d1117;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60;display:flex;align-items:center;justify-content:center;color:#fff;font:700 28px sans-serif;text-align:center;padding:16px'; document.body.append(fade);
+		let leaving = null;
+		for (const g of gates) {
+			g.open = regionOpen(save, g.to);
+			const road = nearest(R, g.out.x, g.out.z, 30), w = road ? R.edges[road.e].w : 12, grp = new THREE.Group();
+			grp.position.set(g.out.x, 0, g.out.z); grp.rotation.y = g.out.yaw + Math.PI;   // (its face is toward whoever drives up to it)
+			const board = sign(g.open ? g.says + '  ›  ' + g.name : g.name + ': opens at ' + neededFor(g.to), g.open ? '#1f7a4a' : '#6b7280', w + 8, (w + 8) * 96 / 512); board.position.y = 7.2; grp.add(board);
+			for (const sx of [-1, 1]) { const post = new THREE.Mesh(box, flat('#8b9199')); post.scale.set(0.4, 7.6, 0.4); post.position.set(sx * (w / 2 + 2), 3.8, -0.1); grp.add(post); }
+			const ring = new THREE.Mesh(new THREE.CircleGeometry(Math.min(TRIP.GATE - 1, w / 2), 20), new THREE.MeshBasicMaterial({ color: g.open ? '#39ff88' : '#ff5d5d', transparent: true, opacity: 0.45 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.09; grp.add(ring);
+			scene.add(grp);
+		}
+		/** Take the road to another region: the day so far is kept for the next page, which is that region's map. */
+		function travel(g) {
+			if (leaving) return false;
+			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, O.carry())))) { pop('This browser will not keep your day across the road out', 4200); return false; }
+			leaving = g.to; fade.textContent = g.says + ' to ' + g.name; fade.style.opacity = '1'; sfx.play('button');
+			setTimeout(() => location.reload(), 380);
+			return true;
+		}
+		function atGates(p) {
+			for (const g of gates) {
+				const d = Math.hypot(p.x - g.out.x, p.z - g.out.z);
+				if (d > TRIP.GATE + 6) g.told = '';
+				if (d > TRIP.GATE || leaving) continue;
+				// (why not is said once; when the reason goes, as when the order is handed over, the road is taken without driving off and back)
+				const why = !g.open ? g.name + ' opens at ' + neededFor(g.to) : O.blocked();
+				if (!why) travel(g); else if (g.told !== why) { g.told = why; pop(why, 2800); sfx.play('cancel'); }
+			}
+		}
+		// potholes: over one at speed, the car is knocked back and some of the tip is shaken out of the bag
+		const POTHOLE = { R: 1.5, SPEED: 6, SLOW: 0.72, TIP: 0.5 }; let inHole = -1;
+		function atHoles(car, p, v) {
+			let at = -1; for (let i = 0; i < holes.length; i++) if (Math.abs(holes[i].x - p.x) < POTHOLE.R && Math.abs(holes[i].z - p.z) < POTHOLE.R) { at = i; break; }
+			if (at >= 0 && at !== inHole && Math.hypot(v.x, v.z) > POTHOLE.SPEED && car.st.grounded) { car.body.setLinvel({ x: v.x * POTHOLE.SLOW, y: v.y, z: v.z * POTHOLE.SLOW }, true); const lost = O.jolt(POTHOLE.TIP); pop('Pothole!' + (lost ? '  -$' + lost.toFixed(2) : '')); sfx.play('cancel', 0.7, 0.6); potholesHit++; }
+			inHole = at;
+		}
+		let potholesHit = 0;
+		let here = { x: start.x, z: start.z };
 		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
 		const NEAR_MISS = { IN: 3.4, OUT: 7, SPEED: 9, PAY: 0.5 }, close = new Map();
@@ -249,8 +300,30 @@ await startDrive({
 		document.getElementById('b3-day-sleep').addEventListener('click', goSleep);
 		sfx.wire(dayEl);
 
-		// ---- a landmark's name, floating over it
-		for (const b of plan.buildings) {
+		// ---- what tells a landmark apart: the State House's dome, the bug on its roof, the tower's stepped top, the arch
+		{
+			const part = (geo, colour, x, y, z, yaw, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, flat(colour)); m.position.set(x, y, z); m.rotation.y = yaw || 0; m.scale.set(sx, sy, sz); scene.add(m); return m; };
+			const ball = new THREE.SphereGeometry(1, 14, 10);
+			for (const b of plan.buildings) {
+				const top = b.hy * 2;
+				if (b.kind === 'capitol') { part(new THREE.CylinderGeometry(5.2, 5.6, 4, 16), '#e6e8e4', b.x, top + 2, b.z, 0); part(ball, '#f4f5f2', b.x, top + 4, b.z, 0, 5, 5.4, 5); part(box, '#d8b64a', b.x, top + 10.2, b.z, 0, 0.5, 1.8, 0.5); }
+				else if (b.kind === 'tower') { part(box, '#c9b98f', b.x, top + 4, b.z, b.yaw, b.hx * 1.3, 8, b.hz * 1.3); part(box, '#b8a67c', b.x, top + 11, b.z, b.yaw, b.hx * 0.7, 6, b.hz * 0.7); part(box, '#3fae6a', b.x, top + 15, b.z, b.yaw, 1.2, 2, 1.2); }
+				else if (b.kind === 'bug') {   // a big blue bug on the roof
+					part(ball, '#2f6fd6', b.x, top + 2.1, b.z, b.yaw, 4.6, 1.7, 2.1); part(ball, '#2a5fc0', b.x + Math.cos(b.yaw) * 4.6, top + 2.3, b.z - Math.sin(b.yaw) * 4.6, b.yaw, 1.3, 1.2, 1.3);
+					for (const k of [-1, 0, 1]) for (const s of [-1, 1]) part(box, '#1f4fa8', b.x + Math.cos(b.yaw) * k * 2.2 + Math.sin(b.yaw) * s * 2.2, top + 0.9, b.z - Math.sin(b.yaw) * k * 2.2 + Math.cos(b.yaw) * s * 2.2, b.yaw, 0.25, 1.8, 0.25);
+				}
+			}
+			for (const l of R.landmarks) {
+				if (l.kind !== 'arch') continue;   // the arch over the avenue: a post on each pavement, a span, and the pine cone hung from its middle
+				const n = nearest(R, l.x, l.z, 120); if (!n) continue;
+				const w = R.edges[n.e].w / 2 + 1.6, yaw = Math.atan2(n.dx, n.dz);
+				for (const s of [-1, 1]) part(box, '#c9c2b0', n.x - n.dz * s * w, 3.6, n.z + n.dx * s * w, yaw, 1.1, 7.2, 1.1);
+				part(box, '#c9c2b0', n.x, 7.6, n.z, yaw, w * 2 + 1.4, 0.9, 1.1); part(ball, '#b08a3a', n.x, 6.5, n.z, 0, 0.7, 1, 0.7);
+			}
+		}
+		// ---- a landmark's name, floating over it (a plaza, a bridge or the arch has no building: its name is over the place)
+		const named = [...plan.buildings, ...R.landmarks.filter((l) => l.kind === 'plaza' || l.kind === 'arch').map((l) => ({ name: l.name, x: l.x, z: l.z, hy: 2 }))];
+		for (const b of named) {
 			if (!b.name) continue;
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
 			const g = c.getContext('2d'); g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.75)'; g.strokeText(b.name, 256, 48); g.fillStyle = '#ffffff'; g.fillText(b.name, 256, 48);
@@ -269,7 +342,8 @@ await startDrive({
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours
-			{ g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
+			if (AT_HOME) { g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
+			for (const q of gates) { g.fillStyle = q.open ? '#39ff88' : '#8b9199'; g.strokeStyle = '#0d1117'; g.lineWidth = 2; g.beginPath(); g.arc(X(q.out.x), Z(q.out.z), 7, 0, 7); g.fill(); g.stroke(); }   // the roads out: green if you may take them
 		}
 		const mg = mapEl ? mapEl.getContext('2d') : null;
 		let mark = O.target();   // (null with no order in hand: then the map shows no stop)
@@ -284,9 +358,10 @@ await startDrive({
 		}
 		const credit = document.getElementById('b3-credit'); if (credit) credit.textContent = R.source.split('.')[0] + '.';
 
+		if (trip) setTimeout(() => pop(HERE.hello, 3200), 700);
 		let street = '', sinceStreet = 0;
 		return {
-			start: plan.start, fog: [160, 520],
+			start, fog: [160, 520],
 			target: () => O.target(), task: () => O.task(), done: () => O.done,
 			near: (who) => O.near(who),
 			act(who) {
@@ -301,6 +376,7 @@ await startDrive({
 			modal: () => phone.isOpen() || dayOpen(),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
+				if (leaving) return;
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
@@ -311,14 +387,14 @@ await startDrive({
 					else if (e.k === 'text') { pop(e.text, 4200); sfx.play('button', 1.5, 0.6); }
 					else if (e.k === 'cancelled') { pay(-e.cost); pop(e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled'); sfx.play('cancel'); }
 				}
-				if (!onFoot) nearMisses(p, v);
+				if (!onFoot) { nearMisses(p, v); atGates(p); atHoles(car, p, v); }
 				W.step(onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z, vx: v.x, vz: v.z });
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
 			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

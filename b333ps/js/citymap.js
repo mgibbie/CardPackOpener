@@ -2,7 +2,11 @@
 // are placed by code along the roads from a kit of parts.") No DOM and no three.js: city.js draws what this plans,
 // and a node test checks it.
 //
-//   const plan = planCity(R, seed)        R: roads.js loadRoads(). Pure: the same roads and seed give the same city.
+//   const plan = planCity(R, seed, opts)  R: roads.js loadRoads(). Pure: the same roads and seed give the same city.
+//                     opts (regions.js, a region's `city`): centre = the landmark the middle of town is at (else the
+//                     middle of the map), downtown = how far out the middle of town goes, tall = how many more floors
+//                     a building there may have
+//   planPotholes(R, n, seed, clear) -> [{ x, z }]   holes in the streets' lanes, none within 120 m of a `clear` point
 //   plan.buildings [{ x, z, yaw, hx, hy, hz, kind, tone, name? }]
 //                     kind: 'shop' (a flat-roofed block on a main street) | 'decker' (a Rhode Island triple-decker:
 //                     three floors of pastel siding under a pitched roof) | a landmark's kind ('mill', 'hall' ...)
@@ -16,7 +20,8 @@ import { rng } from './rig.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
-const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], station: [14, 3.5, 6], armory: [11, 7, 9], school: [15, 5, 9], diner: [7, 2, 3.2], brewery: [12, 5, 8], falls: null };
+const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], station: [14, 3.5, 6], armory: [11, 7, 9], school: [15, 5, 9], diner: [7, 2, 3.2], brewery: [12, 5, 8], falls: null,
+	capitol: [18, 9, 11], tower: [9, 34, 9], mall: [30, 8, 16], college: [15, 6, 9], bug: [11, 3.5, 7], plaza: null, arch: null };   // (a plaza and the arch are places, not buildings: city.js names them)
 
 /** The corners of a turned rectangle (yaw: its own +Z points along (sin, cos)). */
 function corners(x, z, yaw, hx, hz) {
@@ -42,8 +47,9 @@ function nearLine(x, z, pts) {
 	return best;
 }
 
-export function planCity(R, seed = 401) {
+export function planCity(R, seed = 401, opts = {}) {
 	const r = rng(seed), buildings = [], hash = new Map(), CELL = 28;
+	const mid = (opts.centre && R.landmarks.find((l) => l.name === opts.centre)) || { x: 0, z: 0 }, townR = opts.downtown || 330, tall = opts.tall == null ? 4 : opts.tall;
 	const river = (x, z) => { let d = Infinity; for (const line of R.rivers) d = Math.min(d, nearLine(x, z, line)); return d; };
 	const near = (b) => { const out = [], cx = Math.floor(b.x / CELL), cz = Math.floor(b.z / CELL); for (let gx = cx - 2; gx <= cx + 2; gx++) for (let gz = cz - 2; gz <= cz + 2; gz++) for (const o of hash.get(gx + ',' + gz) || []) out.push(o); return out; };
 	/** Is there room for it: clear of every road, the river, the map's edge and what is already built? */
@@ -75,9 +81,9 @@ export function planCity(R, seed = 401) {
 		for (const side of [1, -1]) {
 			let s = 5 + r() * 6;
 			while (s < e.len - 5) {
-				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x, mid0.z) < 330, shop = e.cls <= 2 && (downtown || r() < 0.35);
+				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x - mid.x, mid0.z - mid.z) < townR, shop = e.cls <= 2 && (downtown || r() < 0.35);
 				const wide = shop ? 10 + r() * 9 : 8 + r() * 2.5, deep = shop ? 10 + r() * 6 : 11 + r() * 3;
-				const floors = shop ? 1 + Math.floor(r() * 2) + (downtown ? Math.floor(r() * 4) : 0) : 3;
+				const floors = shop ? 1 + Math.floor(r() * 2) + (downtown ? Math.floor(r() * tall) : 0) : 3;
 				if (s + wide > e.len - 4) break;
 				const P = pointAt(R, e.i, s + wide / 2), off = e.w / 2 + CITY.SIDEWALK + deep / 2;
 				// (the road's right, going its way, is (-dz, dx). A building's own +Z points away from its street, so its front, at -Z, faces it)
@@ -108,8 +114,8 @@ export function planCity(R, seed = 401) {
 	}
 
 	// ---- where the car begins (the middle of Main Street), and the stops: places along the streets, spread about
-	const mid = (e) => { const P = pointAt(R, e.i, e.len / 2); return Math.hypot(P.x, P.z); };
-	const main = R.edges.filter((e) => e.name === 'Main Street' && e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 30).sort((a, b) => mid(a) - mid(b))[0] || R.edges.find((e) => e.cls >= 1 && e.cls <= 4);   // (the stretch of Main Street nearest the middle of town)
+	const fromMid = (e) => { const P = pointAt(R, e.i, e.len / 2); return Math.hypot(P.x, P.z); };
+	const main = R.edges.filter((e) => e.name === 'Main Street' && e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 30).sort((a, b) => fromMid(a) - fromMid(b))[0] || R.edges.find((e) => e.cls >= 1 && e.cls <= 4);   // (the stretch of Main Street nearest the middle of town)
 	const S = pointAt(R, main.i, main.len / 2), start = { x: S.x - S.dz * main.w / 4, z: S.z + S.dx * main.w / 4, yaw: Math.atan2(S.dx, S.dz) };
 	const streets = R.edges.filter((e) => e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 40), marks = [];
 	for (let tries = 0; marks.length < 12 && tries < 400; tries++) {
@@ -118,6 +124,18 @@ export function planCity(R, seed = 401) {
 		if (d > 180 && d < 620 && river(m.x, m.z) > CITY.RIVER_HALF + 8) marks.push(m);
 	}
 	return { buildings, walls, marks, start, riverHalf: CITY.RIVER_HALF, seed };
+}
+
+/** Potholes: in a lane of an ordinary street, apart from each other, and none near the points in `clear`. */
+export function planPotholes(R, n, seed = 77, clear = []) {
+	const r = rng(seed), streets = R.edges.filter((e) => e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 50), out = [];
+	for (let tries = 0; out.length < n && tries < n * 40 && streets.length; tries++) {
+		const e = streets[Math.floor(r() * streets.length)], P = pointAt(R, e.i, 14 + r() * (e.len - 28)), side = r() < 0.5 ? 1 : -1, off = e.oneway ? (r() - 0.5) * e.w * 0.5 : side * e.w / 4;
+		const h = { x: P.x - P.dz * off, z: P.z + P.dx * off };
+		if (clear.some((c) => Math.hypot(c.x - h.x, c.z - h.z) < 120) || out.some((o) => Math.hypot(o.x - h.x, o.z - h.z) < 30)) continue;
+		out.push(h);
+	}
+	return out;
 }
 
 /** How long a Speedy drive from one place to another may take: by the road, not as the crow flies. */

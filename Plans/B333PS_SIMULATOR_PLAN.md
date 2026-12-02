@@ -273,6 +273,19 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Not built in stage 5:** crediting stars to the account (the rate is set and `starsFor` computes it; the crediting is stage 9); the Tune panel does not edit another vehicle's own numbers; the two-wheelers are four-wheel physics drawn on two wheels and do not lean; no engine sounds.
 - **Not measured:** every price, rank and vehicle number is a first guess. Nobody has ridden any of them.
 - **Next: stage 6**, Providence and East Providence.
+
+**Stage 6 is built (2026-12-02):** Providence and East Providence (regions.js; data/providence.json, data/eastprov.json).
+- **Each region is a map of its own**, about a mile and a half across, made by the same road tool. One map is loaded at a time.
+- **The roads between them:** a sign over the road and a green mark on it. Driving onto the mark loads the next region. Pawtucket to Providence is I-95; Providence to East Providence is I-195; Pawtucket to East Providence is Route 114.
+- **Rank opens a region:** Providence at Regular 1 (step 3), East Providence at Reliable 1 (step 6). A shut road says which rank.
+- **The day crosses with you** (money, deliveries, rating). An order in hand is for that region's doors, so the road is refused until it is done.
+- **Home stays in Pawtucket.** Every morning starts there. Maggie's order, called in another region, is picked up there and carried home by the road; its time allows 75 s more.
+- **Providence:** tall downtown, 36 cars, 32 people, 26 restaurants (15 its own; Al Forno pays 2.5 times). Landmarks: the State House, the Superman Building, the mall, the station, Brown, the Big Blue Bug, the arch on Atwells Avenue.
+- **East Providence:** low and wide, 18 cars, 17 restaurants (6 its own), and 46 potholes (Pawtucket has 10, Providence 8). A pothole at speed knocks the car back and shakes 50 cents out of the tip.
+- **Not built in stage 6:** hills (the maps are flat, so College Hill is not steep); an order from one region to a door in another; the highway itself (the road ends at the mark); a rotary; the save does not remember which region you were in (loading the page again is the morning in Pawtucket, and the day so far is lost, as before).
+- **Approximate:** three landmark positions were placed from memory (the mall, the arch, Weaver Library). The restaurants are put in shops by code, not at their real addresses. The restaurant list is still the draft in section 14.
+- **Not measured:** the ranks, counts, the 75 s and the pothole's cost are first guesses. Nobody has driven either region. Phone performance in Providence (2,700 buildings) is not tried.
+- **Next: stage 7**, tickets and weather.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.
