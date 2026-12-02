@@ -94,3 +94,12 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-day-rank { font-size: 20px; color: #ffe066; margin: 8px 0 4px; }
 .b3-day-bar { height: 14px; border: 2px solid #fff; border-radius: 8px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
 #b3-day-fill { height: 100%; width: 0; background: #7dff8a; }
+/* the garage, on the day's screen (js/city.js, js/garage.js) */
+.b3-shop-h { font-size: 18px; color: #fff; margin: 12px 0 6px; }
+.b3-shop { max-height: 34vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.b3-shop-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.28); }
+.b3-shop-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+.b3-shop-text b { color: #fff; font-size: 16px; } .b3-shop-text span { color: var(--bal-text-muted, #b9c4c7); font-size: 13px; }
+.b3-shop-row .bal-btn { flex: none; min-width: 108px; font-size: 15px; padding: 6px 10px; }
+.b3-shop-locked, .b3-shop-poor { opacity: 0.6; }
+.b3-shop-riding { outline: 2px solid #7dff8a; }

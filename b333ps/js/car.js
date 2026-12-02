@@ -78,7 +78,8 @@ export function makeCar(R, world, at = {}, tuneIn = TUNE) {
 	let T = { ...tuneIn };
 	const body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(at.x || 0, at.y === undefined ? 1.2 : at.y, at.z || 0).setRotation(yawQuat(at.yaw || 0)).setCanSleep(false).setCcdEnabled(true));
 	// (the shape weighs nothing: the weight is set by hand, low, so the car does not roll over in a turn)
-	const hull = world.createCollider(R.ColliderDesc.cuboid(T.hx, T.hy, T.hz).setDensity(0).setFriction(0.25).setRestitution(0.15), body);
+	const makeHull = () => world.createCollider(R.ColliderDesc.cuboid(T.hx, T.hy, T.hz).setDensity(0).setFriction(0.25).setRestitution(0.15), body);
+	let hull = makeHull();
 	const setMass = () => {
 		const ix = T.mass * ((2 * T.hy) ** 2 + (2 * T.hz) ** 2) / 12, iy = T.mass * ((2 * T.hx) ** 2 + (2 * T.hz) ** 2) / 12, iz = T.mass * ((2 * T.hx) ** 2 + (2 * T.hy) ** 2) / 12;
 		body.setAdditionalMassProperties(T.mass, { x: 0, y: -T.low, z: 0 }, { x: ix * 1.6, y: iy, z: iz * 2.2 }, { x: 0, y: 0, z: 0, w: 1 }, true);
@@ -87,7 +88,8 @@ export function makeCar(R, world, at = {}, tuneIn = TUNE) {
 	const ctl = world.createVehicleController(body);
 	ctl.indexUpAxis = 1; ctl.setIndexForwardAxis = 2;
 	const WHEELS = [[1, 1], [-1, 1], [1, -1], [-1, -1]];   // [side (+ is the car's left, +X), end (+ front)]: front left, front right, rear left, rear right
-	for (const [sx, sz] of WHEELS) ctl.addWheel({ x: sx * T.track, y: -T.hy + 0.08, z: sz * T.base }, { x: 0, y: -1, z: 0 }, { x: -1, y: 0, z: 0 }, T.rest, T.radius);
+	const wheelAt = (i) => ({ x: WHEELS[i][0] * T.track, y: -T.hy + 0.08, z: WHEELS[i][1] * T.base });
+	for (let i = 0; i < 4; i++) ctl.addWheel(wheelAt(i), { x: 0, y: -1, z: 0 }, { x: -1, y: 0, z: 0 }, T.rest, T.radius);
 	const setWheels = () => {
 		for (let i = 0; i < 4; i++) {
 			ctl.setWheelRadius(i, T.radius); ctl.setWheelSuspensionRestLength(i, T.rest); ctl.setWheelMaxSuspensionTravel(i, T.travel);
@@ -99,10 +101,16 @@ export function makeCar(R, world, at = {}, tuneIn = TUNE) {
 
 	const st = { steer: 0, drift: false, charge: 0, boost: 0, boostOf: 0, rev: 0, air: 0, grounded: 4, slip: 0, over: 0, driftFor: 0, wasBrake: false, t: 0 };
 	const car = {
-		body, ctl, hull, st, speed: 0, events: [],
+		body, ctl, get hull() { return hull; }, st, speed: 0, events: [],
 		get tune() { return T; },
 		/** New numbers for how it feels (the page's panel). */
-		retune(next) { T = { ...T, ...next }; setMass(); setWheels(); },
+		retune(next) {
+			const was = T; T = { ...T, ...next };
+			// (another vehicle is another size: its shell is made again, and its wheels moved to its corners)
+			if (T.hx !== was.hx || T.hy !== was.hy || T.hz !== was.hz) { world.removeCollider(hull, false); hull = makeHull(); }
+			if (T.track !== was.track || T.base !== was.base || T.hy !== was.hy) for (let i = 0; i < 4; i++) ctl.setWheelChassisConnectionPointCs(i, wheelAt(i));
+			setMass(); setWheels();
+		},
 		pose() { const p = body.translation(), q = body.rotation(); return { x: p.x, y: p.y, z: p.z, qx: q.x, qy: q.y, qz: q.z, qw: q.w }; },
 		/** Where it faces along the ground (radians; 0 is +Z, turning right goes down). */
 		heading() { const f = turn(body.rotation(), 0, 0, 1); return Math.atan2(f.x, f.z); },

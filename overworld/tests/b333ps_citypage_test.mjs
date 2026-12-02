@@ -8,6 +8,7 @@
 //   the whole city is drawn in a few dozen calls, and a frame's drawing is quick
 //   the phone: E / right shoulder / the Phone button; offers with pay, miles and Speedy time; refuse, accept, one at a time
 //   the day's end: Call it a day, Maggie's order, home, the day's screen, sleep; the save is read back on loading again
+//   the garage: the day's screen sells vehicles and gear; Sleep keeps them; the skateboard is ridden; the mount stacks an order
 //   it fits a phone, upright and on its side
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_citypage_test.mjs
 import http from 'http';
@@ -228,6 +229,51 @@ try {
 	A(padGo && (await d.F(() => window.__b333psCity.source())) === 'pad' && d.errors.length === 0, 'a controller\'s right trigger drives it; no errors', J(d.errors.slice(0, 2)));
 	const perf = await d.F(() => window.__b333psCity.frames());
 	console.log(`      (drawing a frame took ${perf.drawMs.toFixed(1)} ms on this machine's software renderer; ${perf.slow} of ${perf.frames} frames over 12 ms)`);
+	// ---------- the garage (stage 5): a save with money and rank; the day's screen sells vehicles and gear; Sleep keeps them
+	await d.F(() => localStorage.setItem('b333ps_save_v1', JSON.stringify({ v: 1, day: 5, cash: 500, xp: 250, delivered: 20, stars: [5, 5], owned: ['hatch'], ride: 'hatch', gear: [] })));
+	const load = async () => { await d.page.reload({ waitUntil: 'domcontentloaded' }); await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); };
+	await load();
+	const qg0 = await d.F(() => { const C = window.__b333psCity; return { ride: C.ride(), beeps: C.beeps.group.visible, top: C.car.tune.top, gear: C.orders.gear, cash: C.cash() }; });
+	A(qg0.ride.id === 'hatch' && qg0.ride.look.kind === 'car' && !qg0.beeps && qg0.top === 38 && !qg0.gear.stack && qg0.cash === 500, 'a save in the hatchback: the car as it was, Beeps inside it out of sight', J(qg0));
+	await d.F(() => { window.__b333psCity.orders.callIt(); });
+	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true; }), 6000);
+	await d.F(() => { const C = window.__b333psCity; C.place.act(C.orders.now.from.door); C.place.act(C.places.home.door); });
+	await waitFor(() => d.F(() => window.__b333psCity.dayOpen()), 4000);
+	const shopNow = () => d.F(() => { const C = window.__b333psCity; return { head: document.getElementById('b3-shop-h').textContent, rows: [...document.querySelectorAll('#b3-shop .b3-shop-row')].map((r) => r.querySelector('b').textContent + '|' + r.querySelector('button').textContent + '|' + (r.querySelector('button').disabled ? 'off' : 'on')), focus: (document.querySelector('#b3-day .b3-focus') || {}).textContent, focused: document.querySelectorAll('#b3-day .b3-focus').length, states: C.shop(), pending: C.pending(), ride: C.ride().id, note: document.getElementById('b3-day-note').textContent }; });
+	const qs1 = await shopNow();
+	await d.shot('city_garage');
+	A(qs1.rows.length === 11 && qs1.head === 'The garage · $500.00 to spend' && qs1.rows[0] === 'Skateboard|Buy $20|on' && qs1.rows[3] === 'Tired Hatchback|Riding|off' && qs1.rows[4] === 'Nana\'s Sedan|At Reliable 1|off' && qs1.rows[9] === 'Phone Mount|Buy $150|on' && qs1.rows[10] === 'Bungee Cords|At Reliable 2|off' && qs1.focus === 'Sleep' && qs1.focused === 1, 'the day\'s screen has the garage: what the money can buy, what waits on a rank, and what he rides', J(qs1.rows));
+	await d.page.keyboard.press('ArrowDown');
+	const qs2 = await shopNow();
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(async () => (await shopNow()).pending.cash === 480, 4000);
+	const qs3 = await shopNow();
+	A(qs2.focus === 'Buy $20' && qs3.pending.cash === 480 && qs3.pending.ride === 'board' && qs3.rows[0] === 'Skateboard|Riding|off' && qs3.rows[3] === 'Tired Hatchback|Ride it|on' && qs3.head === 'The garage · $480.00 to spend' && qs3.note === 'Bought.' && qs3.focused === 1 && qs3.focus === 'Buy $60' && qs3.ride === 'hatch', 'Down and Z buy the skateboard: $20 gone, it is tomorrow\'s ride, and the hatchback can be taken back', J(qs3));
+	await d.F(() => document.querySelector('#b3-shop button[data-id="mount"]').click());
+	const qs4 = await shopNow();
+	A(qs4.pending.cash === 330 && qs4.rows[9] === 'Phone Mount|Yours|off' && qs4.pending.gear.includes('mount') && (await d.F(() => localStorage.getItem('b333ps_save_v1'))).includes('"cash":500'), 'a press on its button buys the phone mount; nothing is kept until he sleeps', J(qs4.rows));
+	for (let k = 0; k < 9; k++) await d.page.keyboard.press('ArrowUp');
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(() => d.F(() => !window.__b333psCity.dayOpen()), 4000);
+	await waitFor(() => d.F(() => { const C = window.__b333psCity; return C.ride().id === 'board' && C.car.st.grounded === 4 && C.car.pose().y < 0.35 && C.beeps.group.visible; }), 8000);   // (it is set down from a little above the road: wait for it to land)
+	const qg1 = await d.F(() => { const C = window.__b333psCity, p = C.car.pose(); return { ride: C.ride(), beeps: C.beeps.group.visible, by: C.beeps.group.position.y - p.y, top: C.car.tune.top, gear: C.orders.gear, cash: C.cash(), save: C.save(), stored: JSON.parse(localStorage.getItem('b333ps_save_v1')), y: p.y, grounded: C.car.st.grounded, mode: C.mode() }; });
+	await d.shot('city_skateboard');
+	A(qg1.ride.id === 'board' && qg1.ride.look.kind === 'board' && qg1.ride.parts === 3 && qg1.beeps && Math.abs(qg1.by - 0.03) < 0.01 && qg1.top === 9 && qg1.gear.stack && qg1.gear.pace === 2.6 && qg1.cash === 330 && qg1.save.day === 6 && J(qg1.stored) === J(qg1.save) && J(qg1.save.owned) === J(['hatch', 'board']) && qg1.grounded === 4 && qg1.y < 0.5 && qg1.mode === 'drive', 'Sleep: the next day he is on the skateboard (seen standing on it), with the mount, and it is all saved', J(qg1));
+	await d.page.keyboard.down('ArrowUp'); const rolled = await d.going(6); await sleep(1500); const fast = (await d.state()).speed; await d.page.keyboard.up('ArrowUp');
+	A(rolled && fast < 9.5, 'the skateboard rolls on the same keys, at its own speed (' + fast.toFixed(1) + ' m/s; the car does 38)', String(fast));
+	// the mount: with one order in hand, the phone takes a second
+	await d.F(() => { const C = window.__b333psCity; C.orders.accept(C.orders.offers[0].id, { x: C.car.pose().x, z: C.car.pose().z }); });
+	await waitFor(() => d.F(() => window.__b333psCity.orders.offers.length > 0), 12000);
+	await d.page.keyboard.press('KeyE'); await waitFor(async () => (await ph()).open, 4000);
+	const qst0 = await d.F(() => { const b = document.querySelector('#b3-phone .b3-ph-card button'); return { text: b.textContent, off: b.disabled }; });
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(() => d.F(() => !!window.__b333psCity.orders.next), 4000);
+	await waitFor(() => d.F(() => / · then /.test(document.getElementById('b3-task').textContent)), 4000);   // (the dashboard is redrawn a frame later)
+	const qst1 = await d.F(() => { const C = window.__b333psCity; return { next: !!C.orders.next, task: document.getElementById('b3-task').textContent, can: C.orders.canAccept() }; });
+	A(qst0.text === 'Accept as next' && !qst0.off && qst1.next && / · then /.test(qst1.task) && !qst1.can, 'with the mount the phone offers "Accept as next": a second order waits behind the first, and the dashboard names it', J([qst0, qst1]));
+	await load();
+	const qg2 = await d.F(() => { const C = window.__b333psCity; return { ride: C.ride().id, beeps: C.beeps.group.visible, stack: C.orders.gear.stack, cash: C.cash() }; });
+	A(qg2.ride === 'board' && qg2.beeps && qg2.stack && qg2.cash === 330 && d.errors.length === 0, 'the page loaded again: still the skateboard and the mount; no errors', J([qg2, d.errors.slice(0, 2)]));
 	await d.ctx.close();
 
 	// ---------- a phone, on its side and upright

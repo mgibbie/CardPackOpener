@@ -31,8 +31,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 			const card = mk('div', 'b3-ph-card'), row = mk('div', 'b3-ph-row');
 			card.dataset.id = String(o.id); card.style.borderLeftColor = o.from.colour;
 			card.append(mk('b', '', o.from.name), mk('div', 'b3-ph-what', o.what + ' to ' + (o.to.street || 'a door nearby')), mk('div', 'b3-ph-nums'), mk('div', 'b3-ph-life'));
-			const yes = mk('button', 'bal-btn bal-green', O.now ? 'Finish yours first' : 'Accept'), no = mk('button', 'bal-btn bal-red', 'Refuse');
-			yes.dataset.do = 'accept'; no.dataset.do = 'refuse'; yes.disabled = !!O.now;
+			const can = O.canAccept(), yes = mk('button', 'bal-btn bal-green', can ? (O.now ? 'Accept as next' : 'Accept') : 'Finish yours first'), no = mk('button', 'bal-btn bal-red', 'Refuse');
+			yes.dataset.do = 'accept'; no.dataset.do = 'refuse'; yes.disabled = !can;
 			yes.addEventListener('click', () => { const got = O.accept(o.id, you()); if (got) { sfx.play('button'); said('Accepted: ' + got.from.name); phone.close(); } else sfx.play('cancel'); });
 			no.addEventListener('click', () => { if (O.refuse(o.id)) { sfx.play('cancel'); phone.frame(); } });   // (redrawn at once: the next press must not land on the card that just went)
 			row.append(yes, no); card.append(row); list.append(card);
@@ -44,7 +44,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;
-		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
+		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') + (O.next ? ' · then ' + O.next.from.name : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
 		const at = you();
 		for (const card of list.querySelectorAll('.b3-ph-card')) {
 			const o = O.offers.find((q) => String(q.id) === card.dataset.id); if (!o) continue;
@@ -68,7 +68,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		frame() {
 			if (badge !== O.offers.length) { badge = O.offers.length; button.textContent = badge ? 'Phone (' + badge + ')' : 'Phone'; button.classList.toggle('b3-ph-ring', badge > 0 && !O.now); }
 			if (el.hidden) return;
-			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0) + (O.called ? 'c' : '');
+			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0) + (O.next ? 'n' : '') + (O.gear.stack ? 's' : '') + (O.called ? 'c' : '');
 			if (s !== sig) { sig = s; build(); }
 			fill();
 		},
