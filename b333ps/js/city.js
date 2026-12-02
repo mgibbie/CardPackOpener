@@ -10,12 +10,12 @@ import { makeTraffic, TRAFFIC } from './traffic.js';
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
 const SHOP = ['#a8553f', '#8c4a3a', '#b9a58a', '#7d8794', '#c7b7a0', '#9b6b4f'], DECKER = ['#e6d9a8', '#b9d1c4', '#d9b7a8', '#a8bcd9', '#e2e0d6', '#c9d6a3'];
-const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea' };
+const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea', station: '#8fa3b8', armory: '#8a4a3a', school: '#b5825a', diner: '#7a1f2b', brewery: '#5e6a73' };
 
 await startDrive({
 	hook: '__b333psCity',
-	async makePlace({ THREE, R: Rapier, world, scene, flat }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=1')).json(), R = loadRoads(json), plan = planCity(R);
+	async makePlace({ THREE, R: Rapier, world, scene, flat, pop, spill }) {
+		const json = await (await fetch('data/' + REGION + '.json?v=2')).json(), R = loadRoads(json), plan = planCity(R);
 		const colliders = buildCity(Rapier, world, R, plan);
 
 		// ---- the ground
@@ -83,7 +83,7 @@ await startDrive({
 			const n = Math.min(40, T.cars.length), [hx, hy, hz] = TRAFFIC.HALF;
 			T.cars.slice(0, n).forEach((c, i) => {
 				Q.setFromAxisAngle(UP, c.yaw);
-				tBody.setMatrixAt(i, M4.compose(V.set(c.x, 0.25 + hy * 0.6, c.z), Q, S3.set(hx * 2, hy * 1.2, hz * 2))); tBody.setColorAt(i, col.set(CAR_TONE[c.tone % 8]));
+				tBody.setMatrixAt(i, M4.compose(V.set(c.x, 0.25 + hy * 0.6, c.z), Q, S3.set(hx * 2, hy * 1.2, hz * 2))); tBody.setColorAt(i, col.set(c.crash && Math.floor(c.crash.t * 3) % 2 ? '#ffb347' : CAR_TONE[c.tone % 8]));   // (a wrecked car's hazard lights: it blinks)
 				tCab.setMatrixAt(i, M4.compose(V.set(c.x - Math.sin(c.yaw) * 0.25, 0.25 + hy * 1.2 + 0.28, c.z - Math.cos(c.yaw) * 0.25), Q, S3.set(hx * 1.75, 0.56, hz * 1.05))); tCab.setColorAt(i, col.set('#23303d'));
 			});
 			for (const m of [tBody, tCab]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
@@ -127,7 +127,10 @@ await startDrive({
 		return {
 			start: plan.start, marks: plan.marks, fog: [160, 520],
 			par: (from, to) => parOf(R, from, to),
-			tick(car) { const p = car.body.translation(); T.step({ x: p.x, z: p.z }); },
+			tick(car) {
+				const p = car.body.translation(), v = car.body.linvel(); T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
+				for (const e of T.events) if (e.k === 'crash') { const lost = Math.min(5, Math.round(e.speed / 6)); spill(lost); pop('Crash!' + (lost ? '  -$' + lost.toFixed(2) : '')); }
+			},
 			frame(p, car) { mark = page().run.mark(); drawTraffic(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
 			hook: { roads: R, plan, colliders, traffic: T, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },

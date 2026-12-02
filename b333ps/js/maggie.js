@@ -3,12 +3,12 @@
 // big eyes, no nose, flat colours. What is hers: long straight auburn hair under a navy bandana, round wire glasses,
 // freckles, a wide smile, a small ring where the nose would be, a navy sweatshirt with arched orange lettering, a
 // gold chain with a bar on it. She is a little shorter than Beeps.
-// The photo shows her from the chest up: the dark leggings and white trainers are my guess, for the owner to correct.
+// The photo shows her from the chest up; the owner said what is below it: blue jeans and trainers (2026-12-01).
 //
 //   const maggie = makeMaggie(THREE);   scene.add(maggie.group);   maggie.pose('stand' | 'walk' | 'drive', seconds)
 import { rng, poser } from './rig.js';
 
-const SKIN = '#f1cdb0', SKIN_DARK = '#d9a988', HAIR = '#b0532c', HAIR_LIGHT = '#cf7741', NAVY = '#33457a', NAVY_DARK = '#27355f', BANDANA = '#2f4468', LEG = '#23262d', SHOE = '#f2f2ee', SOLE = '#c9c9c4', GOLD = '#d9b45a';
+const SKIN = '#f1cdb0', SKIN_DARK = '#d9a988', HAIR = '#b0532c', HAIR_LIGHT = '#cf7741', NAVY = '#33457a', NAVY_DARK = '#27355f', BANDANA = '#2f4468', LEG = '#6f93c2', SHOE = '#f2f2ee', SOLE = '#c9c9c4', GOLD = '#d9b45a';
 
 /** The sweatshirt's front: arched orange capitals over a line of white script. -> a canvas (see-through round the words) */
 export function sweatshirtPrint(doc = document, w = 256, h = 160) {
@@ -40,7 +40,7 @@ export function makeMaggie(THREE, doc = (typeof document !== 'undefined' ? docum
 	const ball = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
 	const HIP = 0.86;
 
-	// ---- hips and legs: dark leggings, white trainers
+	// ---- hips and legs: blue jeans, white trainers
 	const hips = parts.hips = pivot(0, HIP, 0);
 	mesh(new THREE.BoxGeometry(0.38, 0.2, 0.25), M.leg, 0, 0, 0, hips);
 	for (const side of [-1, 1]) {
