@@ -32,6 +32,25 @@ export const REGIONS = {
 			['Shea High', 41.8652778, -71.3882045, 'school'], ['St. Raphael Academy', 41.8767532, -71.3765414, 'school'], ['Modern Diner', 41.8688469, -71.3869028, 'diner'], ['The Guild', 41.8770647, -71.3892081, 'brewery'],
 		],
 	},
+	// (stage 6. Looked up on OpenStreetMap, Nominatim, 2026-12-02; "by hand" = placed from memory, approximate.)
+	providence: {
+		name: 'Providence', bbox: [41.8045, -71.437, 41.838, -71.393], scale: 0.42,
+		landmarks: [
+			['The State House', 41.830896, -71.414959, 'capitol'], ['City Hall', 41.824035, -71.412905, 'hall'], ['Kennedy Plaza', 41.824942, -71.411568, 'plaza'],
+			['The Superman Building', 41.8245, -71.411102, 'tower'], ['Providence Station', 41.829093, -71.413289, 'station'], ['The Mall', 41.8275, -71.4165, 'mall'] /* by hand */,
+			['Brown University', 41.82664, -71.403, 'college'] /* its main green, by hand */, ['RISD Museum', 41.826516, -71.407696, 'library'], ['Rhode Island Hospital', 41.811074, -71.408999, 'hospital'],
+			['The Big Blue Bug', 41.807099, -71.405777, 'bug'], ['The Arch on Federal Hill', 41.82312, -71.42003, 'arch'] /* by hand */, ['Classical High', 41.81722, -71.419881, 'school'], ['Hope High', 41.834939, -71.403434, 'school'],
+			['The Convention Center', 41.824466, -71.417018, 'armory'], ['Thayer Street', 41.82426, -71.400189, 'plaza'], ['India Point Park', 41.817465, -71.3945, 'plaza'] /* its west end: the rest is past the map's edge */,
+		],
+	},
+	eastprov: {
+		name: 'East Providence', bbox: [41.802, -71.392, 41.834, -71.348], scale: 0.42,
+		landmarks: [
+			['City Hall', 41.819436, -71.376262, 'hall'], ['East Providence High', 41.819175, -71.353659, 'school'], ['Pierce Field', 41.809973, -71.382257, 'stadium'],
+			['Weaver Library', 41.8183, -71.3745, 'library'] /* by hand */, ['Bold Point Park', 41.81535, -71.390448, 'plaza'], ['Six Corners', 41.820137, -71.368033, 'plaza'],
+			['The Henderson Bridge', 41.829291, -71.3795, 'plaza'], ['The Washington Bridge', 41.818939, -71.3865, 'plaza'],
+		],
+	},
 };
 // class: how big a road is. width in metres of game world (not compressed: a car is a car)
 export const CLASSES = ['motorway', 'primary', 'secondary', 'tertiary', 'residential', 'link'];
