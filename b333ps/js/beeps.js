@@ -8,7 +8,7 @@
 //   scene.add(beeps.group);                 feet at the group's origin, facing +Z, about 2.1 units tall (hair and all)
 //   beeps.pose('stand' | 'walk' | 'drive', seconds)      each frame: how he holds himself now
 // Everything is three.js meshes with flat-shaded materials; the hoodie's print is drawn into a canvas.
-const SKIN = '#d2a17a', SKIN_DARK = '#b07f5a', HAIR = '#3b2719', HAIR_LIGHT = '#6a4a2f', JEANS = '#5d7fa8', JEANS_DARK = '#48658a', SHOE = '#2d2f33', SOLE = '#1a1b1e', CREAM = '#ece2c6';
+const SKIN = '#dcb08c', SKIN_DARK = '#bd8f6b', HAIR = '#3b2719', HAIR_LIGHT = '#6a4a2f', JEANS = '#5d7fa8', JEANS_DARK = '#48658a', SHOE = '#2d2f33', SOLE = '#1a1b1e', CREAM = '#ece2c6';
 
 /** A whole number from a seed: the same every time, so the model is the same on every machine. */
 function rng(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -109,13 +109,13 @@ export function makeBeeps(THREE, doc = (typeof document !== 'undefined' ? docume
 	for (const side of [-1, 1]) { const cap = mesh(ball(0.2, 1), M.hair, side * 0.03, 0.288, -0.015, hair); cap.scale.set(0.9, 0.9, 1.04); }
 	const r = rng(7);
 	const strands = [];
-	for (const side of [-1, 1]) for (const [x, z, len] of [[0.225, 0.07, 8], [0.25, -0.02, 9], [0.235, -0.11, 9], [0.16, -0.2, 9], [0.2, 0.13, 6]]) strands.push([side * x, z, len]);
+	for (const side of [-1, 1]) for (const [x, z, len] of [[0.215, 0.07, 8], [0.235, -0.02, 9], [0.222, -0.11, 9], [0.155, -0.195, 9], [0.19, 0.125, 6]]) strands.push([side * x, z, len]);
 	strands.push([0.06, -0.225, 9], [-0.06, -0.225, 9], [0, -0.23, 8]);
 	parts.curls = [];
 	for (const [x0, z0, len] of strands) for (let i = 0; i < len; i++) {
-		const k = i / (len - 1), spread = 1 + k * 0.32;
+		const k = i / (len - 1), spread = 1 + k * 0.24;
 		// (the strands by the face fall forward over the chest, clear of the face itself)
-		const curl = mesh(ball(0.05 + r() * 0.026), k > 0.5 && r() > 0.4 ? M.hairLight : M.hair, x0 * spread + (r() - 0.5) * 0.04, 0.32 - i * 0.082, z0 * (1 + k * 0.2) + (r() - 0.5) * 0.04 + (z0 > 0.05 ? k * 0.1 : 0), hair);
+		const curl = mesh(ball(0.043 + r() * 0.022), k > 0.5 && r() > 0.4 ? M.hairLight : M.hair, x0 * spread + (r() - 0.5) * 0.04, 0.32 - i * 0.082, z0 * (1 + k * 0.2) + (r() - 0.5) * 0.04 + (z0 > 0.05 ? k * 0.1 : 0), hair);
 		curl.rotation.set(r() * 3, r() * 3, r() * 3); curl.scale.set(1, 1.15 + r() * 0.3, 1);
 		parts.curls.push({ m: curl, y: curl.position.y, k, ph: r() * 6.28 });
 	}
