@@ -6,7 +6,7 @@
 //   Providence    its own streets, landmarks and restaurants, drawn; the car drives; a pothole knocks it back
 //   the way home  the day called in Providence: Maggie's order is picked up there, carried up I-95, handed over at
 //                 home in Pawtucket, and the day's screen counts the Providence delivery
-//   loading again in the morning is always Pawtucket; a trip made up for a region the rank has not opened is ignored
+//   loading again is the day where it was left, in its region (a new day is the morning in Pawtucket); a trip made up for a region the rank has not opened is ignored
 //   East Providence loads at Reliable 1, with its potholes
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_regionspage_test.mjs
 import http from 'http';
@@ -145,11 +145,13 @@ try {
 	const slept = await F(() => { const C = window.__b333psCity; return { save: C.save(), stored: JSON.parse(localStorage.getItem('b333ps_save_v1')), region: C.region }; });
 	A(slept.save.day === 4 && slept.save.delivered === 10 && slept.save.cash >= paid.cash && slept.save.xp > xpFor(3) && J(slept.save) === J(slept.stored) && slept.region === 'pawtucket', 'Sleep: day 4, saved, with the day\'s money and experience', J(slept.save));
 
-	// ---------- the morning is always Pawtucket
+	// ---------- loading the page again in another region: the day is where it was left (it was the morning in Pawtucket before the day in hand was kept)
 	await toGate('providence');
 	await ready('providence');
-	await load('pawtucket');
-	A(await F(() => window.__b333psCity.region === 'pawtucket' && window.__b333psCity.cameBy === null && window.__b333psCity.orders.done === 0), 'loading the page again while in Providence: it is the morning in Pawtucket');
+	const inProv = await F(() => ({ done: window.__b333psCity.orders.done, cash: window.__b333psCity.cash() }));
+	await load('providence');
+	A(await F((w) => window.__b333psCity.region === 'providence' && window.__b333psCity.cameBy === null && window.__b333psCity.orders.done === w.done && window.__b333psCity.cash() === w.cash, inProv), 'loading the page again while in Providence: still Providence, with the day as it was');
+	// (the next save is another day: what was kept of this one is dropped, and it is the morning in Pawtucket)
 
 	// ---------- East Providence, at Reliable 1
 	await setSave(save(xpFor(6), { day: 7 }));

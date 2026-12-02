@@ -56,6 +56,10 @@
 //     O.grant(id, ok, you) -> the order | null      is the answer: the offer is this player's, or someone else's
 //     O.pull(id) -> the offer | null                the maker gives an offer away: it leaves the phone
 //     Refusing, while following, only takes the offer off THIS phone (O.hidden)
+//   the day in hand, kept (city.js keeps it in this browser, so a page that is closed or dropped loses nothing):
+//     O.keep(home?) -> what O.carry() says, and the order in hand and the one stacked behind it ({ here: { now, next } });
+//                      home: what handing Maggie her order returned, when the day is over and not yet slept on
+//     O.resume(kept)   takes those up again, each checked against this map; the phone's offers are not kept: new ones come
 import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
@@ -222,6 +226,10 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		// ---- from one region's map to the next
 		blocked() { const n = O.now; return !n ? '' : n.maggie ? (n.got ? '' : 'Pick up Maggie\'s order first') : 'Finish your order first'; },
 		carry() { const n = O.now && O.now.maggie && O.now.got ? O.now : null; return { done: O.done, cancelled: O.cancelled, earned: O.earned, stars: O.stars.slice(-ORDER.RATING_OVER), log: O.log.slice(), called: O.called, clock: O.clock, fines: O.fines, tickets: O.tickets, maggie: n ? { name: n.from.name, kind: n.from.kind, what: n.what, ticks: n.ticks, par: n.par, said: n.said } : null }; },
+		keep(home) {
+			const pack = (n) => (!n ? null : n.maggie ? (n.got ? null : { m: 1, f: P.restaurants.indexOf(n.from), ticks: n.ticks, par: n.par, said: n.said }) : { f: P.restaurants.indexOf(n.from), b: n.to.b, pay: n.pay, got: n.got ? 1 : 0, ticks: n.ticks, par: n.par, tip: n.tip });
+			return { ...O.carry(), here: { now: pack(O.now), next: pack(O.next) }, home: O.over && home ? { mood: home.mood } : null };
+		},
 		resume(c) {
 			if (!c) return;
 			const int = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
@@ -230,6 +238,14 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			O.log = Array.isArray(c.log) ? c.log.filter((d) => d && ORDER.MULT[d.rating]).map((d) => ({ rating: d.rating, tip: +d.tip || 0 })) : [];
 			O.now = null; O.next = null; if (O.called) O.offers.length = 0;
 			const m = c.maggie;
+			// (the order in hand when the page was closed, and the one behind it: each must be an order this map could have made)
+			const open = (q, n) => {
+				const rest = q && P.restaurants[q.f]; if (!rest || !Number.isFinite(q.ticks) || q.ticks < 0 || !(q.par > 0) || !(q.par < 1e5)) return null;
+				if (q.m) { if (!O.called) return null; const to = homeTo(); return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far: Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z), pay: 0, miles: 0, life: 0, maggie: true, got: false, ticks: Math.floor(q.ticks), tip: 0, n, par: q.par, said: MAGGIE_SAYS[q.said] ? q.said : 'Happy' }; }
+				if (!Number.isInteger(q.b) || !B[q.b] || B[q.b].kind !== 'decker' || !(q.pay >= 0) || !(q.pay < 1000)) return null;
+				return { ...offerOf(nextId++, rest, q.b, quarter(q.pay), 0), got: !!q.got, ticks: Math.floor(q.ticks), tip: Math.max(0, Math.min(ORDER.TIP_MAX, quarter(+q.tip || 0))), n, par: q.par };
+			};
+			if (c.here) { O.now = open(c.here.now, O.done + O.cancelled + 1); if (O.now && !O.now.maggie && !O.called) O.next = open(c.here.next, 0); if (O.next && O.next.maggie) O.next = null; }
 			if (O.called && m && Number.isFinite(m.ticks) && m.par > 0) O.now = { id: nextId++, from: { name: String(m.name), kind: m.kind, door: null, street: '' }, to: homeTo(), what: String(m.what), far: 0, pay: 0, miles: 0, life: 0, maggie: true, got: true, ticks: m.ticks, tip: 0, n: O.done + O.cancelled + 1, par: m.par, said: MAGGIE_SAYS[m.said] ? m.said : 'Happy' };
 		},
 		/** A ticket: it comes out of the day, whatever is or is not in hand. */
