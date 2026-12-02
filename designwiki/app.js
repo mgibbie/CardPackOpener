@@ -3102,6 +3102,91 @@ async function descentView() {
       list('Signed in, your friends can watch a run live: their page runs the same engine on your buttons.', 'Every finished run is kept as a replay (the last 20 on the device), with a link to the moment it ended.', 'A replay made on older rules plays on those rules.')));
 }
 
+// ---------------------------------------------------------------- b333ps simulator (#/b333ps)
+// The 3D delivery game. Every table is built from the game's own modules (b333ps/js: garage.js, day.js, orders.js,
+// regions.js, brands.js, law.js, sky.js), so a number changed in the game is changed here.
+let b333psPromise = null;
+function loadB333ps() {
+  const mod = (f) => import('../b333ps/js/' + f + CB);
+  if (!b333psPromise) b333psPromise = Promise.all(['garage.js', 'day.js', 'orders.js', 'regions.js', 'brands.js', 'law.js', 'sky.js', 'coop.js'].map(mod)).then(([GA, DY, OR, RG, BR, LW, SK, CO]) => ({ GA, DY, OR, RG, BR, LW, SK, CO }));
+  return b333psPromise;
+}
+async function b333psView() {
+  content.replaceChildren(h('h1', null, 'b333ps simulator'), h('p', { class: 'muted' }, 'Loading…'));
+  let G;
+  try { G = await loadB333ps(); } catch (e) { return content.replaceChildren(h('h1', null, 'b333ps simulator'), h('p', null, 'Could not load the game\'s rules: ' + e.message)); }
+  const { GA, DY, OR, RG, BR, LW, SK, CO } = G, { ORDER } = OR, { DAY } = DY, { LAW } = LW, { SKY } = SK;
+  // (each table scrolls inside itself on a narrow screen: the page never scrolls sideways)
+  const table = (head, rows, cls) => h('div', { class: 'table-scroll' }, h('table', cls ? { class: cls } : null,
+    h('thead', null, h('tr', null, ...head.map(c => h('th', null, c)))),
+    h('tbody', null, ...rows.map(r => h('tr', r.attrs || null, ...(r.cells || r).map(c => h('td', null, c)))))));
+  const section = (id, title, sub, ...kids) => h('section', { class: 'lp-tier', id: 'b3-' + id },
+    h('div', { class: 'lp-tier-head' }, h('h2', null, title), sub ? h('p', { class: 'muted' }, sub) : null), ...kids);
+  const b = t => h('b', null, t);
+  const money = (v) => '$' + Number(v).toLocaleString('en', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2 });
+  const mph = (ms) => Math.round(ms * 2.237) + ' mph', times = (k) => (k === 1 ? 'the same' : k + ' times'), pct = (k) => Math.round(k * 100) + '%';
+  const xpTo = (step) => { let x = 0; for (let i = 0; i < step; i++) x += DY.stepNeeds(i); return x; };
+  const regions = Object.entries(RG.REGIONS);
+  const TOP = 38;   // the hatchback's top speed (car.js TUNE.top): a vehicle that names none has it
+  const rush = SKY.EVENTS.rush, cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const numbers = [
+    ['An order pays', money(ORDER.BASE) + ' and ' + money(ORDER.PER_100M) + ' for each 100 m between the restaurant and the door'],
+    ['Offers on the phone', 'up to ' + ORDER.OFFERS + '; a new one about every ' + ORDER.OFFER_EVERY + ' s; each stays ' + ORDER.LIFE[0] + ' to ' + ORDER.LIFE[1] + ' s'],
+    ['Style adds to the tip', 'at most ' + money(ORDER.TIP_MAX) + ' an order: near misses, drifts and jumps with the bag in the car'],
+    ['A cancelled order you had picked up', 'costs ' + pct(ORDER.EAT) + ' of its pay'],
+    ['Your rating', 'the average of your last ' + ORDER.RATING_OVER + ' customers'],
+    ['Maggie\'s bonus', 'up to ' + pct(DAY.BONUS) + ' of the day\'s earnings, by her mood'],
+    ['Stars', '1 for every ' + money(DAY.STAR_DOLLARS) + ' of the day, banked when you sleep; the dollars are kept'],
+    ['Playing together', '2 to ' + CO.COOP.SEATS + ' players in a room'],
+  ];
+  content.replaceChildren(
+    h('h1', null, 'b333ps simulator'),
+    h('p', null, 'Beeps delivers for ' + BR.APP.name + ' by car in Pawtucket, Providence and East Providence. Orders come to your phone; drive to the restaurant, walk the bag to the customer\'s door, and be quick about it. When you have had enough, Maggie orders something: bring it home and sleep. ',
+      h('a', { href: '../b333ps/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#b333ps' }, 'Learn it →')),
+    h('p', { class: 'muted' }, 'Every number here is a first guess: nobody has tuned them from play yet.'),
+    h('p', { class: 'muted' }, 'On this page: ', ...[['orders', 'orders'], ['regions', 'regions'], ['ranks', 'ranks'], ['vehicles', 'vehicles'], ['gear', 'gear'], ['maggie', 'Maggie'], ['tickets', 'tickets'], ['weather', 'weather and events'], ['numbers', 'the numbers']]
+      .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#b3-' + id, onclick: ppJump }, t)])),
+    section('orders', 'Orders', 'Each order counts down. How late it is decides the pay, the customer\'s stars and your experience.',
+      table(['Delivered', 'When', 'Pay', 'Stars', 'Experience'], [
+        { attrs: { 'data-rating': 'Speedy' }, cells: [b('Speedy'), 'within the time the app gives', times(ORDER.MULT.Speedy), String(ORDER.STARS.Speedy), String(DAY.XP.Speedy)] },
+        { attrs: { 'data-rating': 'Normal' }, cells: [b('Normal'), 'up to ' + ORDER.NORMAL + ' times that', times(ORDER.MULT.Normal), String(ORDER.STARS.Normal), String(DAY.XP.Normal)] },
+        { attrs: { 'data-rating': 'Slow' }, cells: [b('Slow'), 'up to ' + ORDER.CANCEL + ' times that', times(ORDER.MULT.Slow) + ', and half the tip', String(ORDER.STARS.Slow), String(DAY.XP.Slow)] },
+        { attrs: { 'data-rating': 'Cancelled' }, cells: [b('Cancelled'), 'later still', 'nothing', String(ORDER.STARS.Cancelled), '0'] },
+      ]),
+      h('p', { class: 'muted' }, 'A delivery with a tip on it earns ' + DAY.XP_TIP + ' more experience; getting home earns ' + DAY.XP_HOME + '.')),
+    section('regions', 'Regions', 'Each is a map of its own, made from real streets. A road out leads to the next; your rank opens it. Home stays in Pawtucket.',
+      table(['Region', 'Opens at', 'Other cars', 'People', 'Potholes', 'Speed cameras', 'Its own restaurants', 'Roads out'], regions.map(([id, r]) => ({ attrs: { 'data-region': id }, cells: [b(r.name), r.step ? GA.rankName(r.step) : 'the start', String(r.traffic), String(r.peds), String(r.potholes), String(r.cameras), (BR.LOCAL[id] || []).map(q => q.name + (q.pay ? ' (pays ' + q.pay + ' times)' : '')).join(', '), r.links.map(l => l.says + ' to ' + RG.REGIONS[l.to].name).join('; ')] }))),
+      h('p', { class: 'muted' }, 'Every region also has: ' + BR.CHAINS.map(c => c.name + (c.n > 1 ? ' (' + c.n + ')' : '')).join(', ') + '.')),
+    section('ranks', 'Ranks', DY.RANKS.length + ' ranks of 3 steps. Experience is counted when you sleep.',
+      table(['Rank', 'Experience to reach it', 'Opens'], DY.RANKS.map((name, i) => {
+        const steps = [i * 3, i * 3 + 1, i * 3 + 2], opens = [...regions.filter(([, r]) => r.step && steps.includes(r.step)).map(([, r]) => r.name), ...[...GA.VEHICLES, ...GA.GEAR].filter(v => v.price > 0 && steps.includes(v.step)).map(v => v.name)];
+        return { attrs: { 'data-rank': String(i) }, cells: [b(name), xpTo(i * 3).toLocaleString('en'), opens.join(', ')] };
+      }))),
+    section('vehicles', 'Vehicles', 'Your rank puts one in the shop; dollars buy it. Each is the same car with other numbers.',
+      table(['Vehicle', 'In the shop at', 'Price', 'Top speed', 'The app allows', ''], GA.VEHICLES.map(v => ({ attrs: { 'data-vehicle': v.id }, cells: [b(v.name), GA.rankName(v.step), v.price ? money(v.price) : 'yours', mph(v.tune.top || TOP), v.pace === 1 ? 'a car\'s time' : v.pace + ' times a car\'s time', v.says] })))),
+    section('gear', 'Gear', null,
+      table(['Gear', 'In the shop at', 'Price', 'What it does'], GA.GEAR.map(g => ({ attrs: { 'data-gear': g.id }, cells: [b(g.name), GA.rankName(g.step), money(g.price), g.says] })))),
+    section('maggie', 'Maggie', '"Call it a day" on the phone, pressed twice: Maggie orders something, and bringing it home ends the day. Her order is never cancelled; the longer she waits, the less she adds.',
+      table(['Maggie is', 'When', 'Her bonus'], [['Happy', 'within the time', DAY.MOOD.Happy], ['Annoyed', 'past it', DAY.MOOD.Annoyed], ['Mad', 'past ' + ORDER.MAGGIE.Mad + ' times it', DAY.MOOD.Mad], ['Furious', 'past ' + ORDER.MAGGIE.Furious + ' times it', DAY.MOOD.Furious]]
+        .map(([m, when, k]) => ({ attrs: { 'data-mood': m }, cells: [b(m), when, k ? pct(k * DAY.BONUS) + ' of the day\'s earnings' : 'nothing'] })))),
+    section('tickets', 'Tickets', 'The police only write tickets. A fine comes out of the day.',
+      table(['', 'When', 'The fine'], [
+        { attrs: { 'data-ticket': 'camera' }, cells: [b('Speed camera'), 'past one faster than ' + mph(LAW.OVER) + ' (it posts ' + LAW.LIMIT + ')', money(LAW.FINE) + ' and ' + money(LAW.PER_MPH) + ' for each mph over ' + LAW.LIMIT + ', at most ' + money(LAW.FINE_MAX)] },
+        { attrs: { 'data-ticket': 'trap' }, cells: [b('Speed trap'), 'a cruiser by a main street for a while; it is announced', 'as a camera'] },
+        { attrs: { 'data-ticket': 'parking' }, cells: [b('Parking'), 'a car left in a main street\'s lanes, or on the highway, for ' + LAW.GRACE + ' s while you walk', money(LAW.PARKING)] },
+      ]),
+      h('p', { class: 'muted' }, 'The kerb and every side street are free. Nobody tickets a skateboard or a bicycle.')),
+    section('weather', 'Weather and events', 'Decided by the day\'s number; day 1 is dry, and about ' + pct(SKY.DRY) + ' of days after it. A wet day has one kind, in spells of ' + SKY.SPELL[0] + ' to ' + SKY.SPELL[1] + ' s.',
+      table(['', 'How often', 'Tyres hold', 'You see', 'Orders pay', 'The app allows'], Object.entries(SKY.WEATHER).map(([k, w]) => ({ attrs: { 'data-weather': k }, cells: [b(cap(k)), pct(w.odds) + ' of wet days', w.grip === 1 ? 'as in the dry' : pct(w.grip), w.see[1] + ' m', times(w.pay), w.slow + ' times the drive'] }))),
+      h('h3', null, 'Events'),
+      table(['', 'What happens'], [
+        { attrs: { 'data-event': 'rush' }, cells: [b('Dinner rush'), 'orders pay ' + times(rush.pay) + ', and the next offer comes in ' + (ORDER.OFFER_EVERY * rush.every).toFixed(1) + ' s, for ' + SKY.EVENT[0] + ' to ' + SKY.EVENT[1] + ' s'] },
+        { attrs: { 'data-event': 'trap' }, cells: [b('Speed trap'), 'see Tickets'] },
+      ])),
+    section('numbers', 'The numbers', null, table(['', ''], numbers.map(([k, v]) => [b(k), v]))),
+  );
+}
+
 // ---------------------------------------------------------------- Flatlands (#/flatlands)
 // The dig-and-build sandbox. Every table is built from the game's own modules (flatlands/js: engine.js re-exports the
 // items, recipes, creatures, bosses, people, shops, modifiers, milestones and events' numbers; move.js the body's), so
@@ -4755,6 +4840,7 @@ function route() {
   if (section === 'rainbow-pets') return rainbowPetsView();
   if (section === 'descent') return descentView();
   if (section === 'flatlands') return flatlandsView();
+  if (section === 'b333ps') return b333psView();
   if (section === 'pokermon-jokers') return id ? pokermonJokerDetail(id) : pokermonJokersView();
   if (section === 'search') return globalSearchView();
   notFound();
