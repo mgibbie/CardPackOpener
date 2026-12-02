@@ -73,7 +73,7 @@ const J = JSON.stringify, { LIVE } = LV, REGIONS = Object.keys(RG.REGIONS);
 	const bad = [null, 'x', {}, { ...good, v: 2 }, { ...good, r: 'boston' }, { ...good, n: 1.5 }, { ...good, t: 'x' }];
 	A(bad.every((b) => LV.cleanView(b, REGIONS) === null), 'no view, another version, a region there is not, or no trail: nothing');
 	const odd = LV.cleanView({ ...good, t: [[1, 2, 3], [1e9, 0, 0], ['a', 0, 0], [1, 2]].concat(Array.from({ length: 30 }, () => [0, 0, 0])), ride: 5, k: 'tank', c: 'red', f: 'x', task: 'y'.repeat(999), cash: -5, day: 0, clock: -1, m: [1] }, REGIONS);
-	A(odd && odd.t.length <= LIVE.KEEP && odd.t.every((p) => Math.abs(p[0]) < 1e5) && odd.kind === 'car' && odd.ride === 'hatch' && odd.colour === '#18b6a6' && odd.foot === null && odd.task.length === LIVE.TASK_MAX && odd.cash === 0 && odd.day === 1 && odd.clock === 0 && odd.mark === null, 'each thing in it is checked: a place off the map is dropped, a vehicle that is not one is a car, the line is cut, the money is not negative', J({ ...odd, task: odd.task.length }));
+	A(odd && odd.t.length <= LIVE.KEEP && odd.t.every((p) => Math.abs(p[0]) < 1e5) && odd.kind === 'car' && odd.ride === 'hatch' && odd.colour === '#c6cbd1' && odd.foot === null && odd.task.length === LIVE.TASK_MAX && odd.cash === 0 && odd.day === 1 && odd.clock === 0 && odd.mark === null, 'each thing in it is checked: a place off the map is dropped, a vehicle that is not one is a car, the line is cut, the money is not negative', J({ ...odd, task: odd.task.length }));
 }
 // ---------------------------------------------------------------- the save, on the account
 {

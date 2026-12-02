@@ -53,7 +53,7 @@ export async function startDrive({ hook, makePlace }) {
 	let mine = {};
 	try { const j = JSON.parse(lsGet(KEY) || '{}'); for (const k of Object.keys(TUNE)) if (typeof j[k] === 'number' && Number.isFinite(j[k])) mine[k] = j[k]; } catch (e) { mine = {}; }
 	// (the vehicle's own numbers lie over those: the hatchback has none, so it is the car as tuned)
-	let rideTune = {}, skin = { kind: 'car', colour: '#18b6a6' }, carRef = null, rideId = 'hatch';
+	let rideTune = {}, skin = { kind: 'car', colour: '#c6cbd1', hood: '#16181b' }, carRef = null, rideId = 'hatch';
 	const tuneNow = () => ({ ...TUNE, ...mine, ...rideTune });
 	// (the weather, sky.js: on a wet road the tyres hold less. It lies over whatever the numbers are, and is not one of them)
 	let wet = 1;
@@ -141,6 +141,7 @@ export async function startDrive({ hook, makePlace }) {
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.1, 0.3, T.hz * 2 - 0.5), body, 0, 0.36, -0.1);        // the shoulders
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.3, 0.55, 1.9), glass, 0, 0.78, -0.35);                 // the cabin's glass
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.24, 0.1, 2.0), body, 0, 1.1, -0.35);                   // the roof
+		if (skin.hood) { const from = 0.62, to = T.hz - 0.36; add(new THREE.BoxGeometry(T.hx * 2 - 0.16, 0.05, to - from), flat(skin.hood), 0, 0.53, (from + to) / 2).userData.part = 'hood'; }   // a hood of another colour (Beeps's own car: silver, with a black one)
 		add(new THREE.BoxGeometry(T.hx * 2 + 0.06, 0.16, 0.3), dark, 0, -0.2, T.hz - 0.05);           // bumpers
 		add(new THREE.BoxGeometry(T.hx * 2 + 0.06, 0.16, 0.3), dark, 0, -0.2, -T.hz + 0.05);
 		for (const sx of [-1, 1]) { add(new THREE.BoxGeometry(0.36, 0.16, 0.08), new THREE.MeshBasicMaterial({ color: '#fff7c2' }), sx * 0.55, 0.08, T.hz + 0.01); add(new THREE.BoxGeometry(0.36, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: '#ff3b30' }), sx * 0.55, 0.12, -T.hz - 0.01); }
@@ -368,7 +369,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, camera, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, carMesh, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
