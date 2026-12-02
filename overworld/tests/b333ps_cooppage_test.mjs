@@ -208,11 +208,12 @@ try {
 	await bob.D(() => document.getElementById('b3-room-btn').click());
 	const rp = await bob.panel();
 	A(rp && rp.title === 'Room ' + code && /alice/.test(rp.text) && /bob \(you\)/.test(rp.text) && J(rp.buttons) === J(['b3-coop-drive', 'b3-coop-copy', 'b3-coop-leave']), 'the Room button opens the room: who is here, Drive, Copy the link, Leave the room', J(rp));
+	const bobHad = await bob.D(() => ({ cash: window.__b333psCity.cash(), done: window.__b333psCity.orders.done }));
 	await bob.D(() => document.getElementById('b3-coop-leave').click());
 	const left = await waitFor(async () => (await bob.D(() => location.search)) === '' && await bob.D(() => !!window.__b333psCity && window.__b333psCity.frames().frames > 3 && window.__b333psCity.coop() === null), 60000);
 	const alone = await waitFor(async () => (await alice.others()).list.length === 0, 40000);
 	const aEnd = await alice.D(() => ({ drawn: window.__b333psCity.othersDrawn(), follow: window.__b333psCity.orders.follow, chip: document.getElementById('b3-sky').textContent }));
-	A(left && await bob.D(() => window.__b333psCity.cash() === 7 && document.getElementById('b3-room-btn').hidden && !document.getElementById('b3-coop-open').hidden), 'bob leaves: his page is the game played alone again, from his own save');
+	A(left && await bob.D((h) => window.__b333psCity.cash() === h.cash && window.__b333psCity.orders.done === h.done && window.__b333psCity.save().cash === 7 && document.getElementById('b3-room-btn').hidden && !document.getElementById('b3-coop-open').hidden, bobHad), 'bob leaves: his page is the game played alone again, with his own save and his day as it was ($' + bobHad.cash.toFixed(2) + ', ' + bobHad.done + ' delivered)', J(bobHad));
 	// (and with his bicycle gone from her road, the same drive goes straight through where it stood)
 	const through = await driveOn();
 	A(through > 20, 'with him gone, the same drive goes ' + through.toFixed(1) + ' m: straight through where his bicycle stood');
