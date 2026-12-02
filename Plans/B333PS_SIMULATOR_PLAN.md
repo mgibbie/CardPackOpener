@@ -233,6 +233,15 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Beeps and Maggie live together, in Pawtucket.** One home: her order, the day's last, is the drive back to it.
 - **Hitting traffic: they crash and stop.** A car you hit spins out and sits in the road for a while, blocking it.
 - **Next: stage 2**, Beeps on foot.
+
+**Stage 2 is built (2026-12-01):**
+- **On foot** (walker.js, PR 1678): get out when stopped (V / Y / Out), walk, Act (Z / A) gets back in beside the car.
+- **An order, counter to door** (orders.js, brands.js, PR 1680): fourteen restaurants with their names on signs, the shared home on Cross Street, one order at a time: pick up at the restaurant door, hand over at the customer door, rated by the clock and paid by the distance. Every real name is in brands.js and a test keeps it so.
+- **People on the pavements** (peds.js, PR 1681): twenty-four near you; they leap clear of the car and shout.
+- **Found and fixed:** Beeps sank 20 cm into the ground in the city (one huge ground slab); the ground is laid in 100 m tiles.
+- **Not built in stage 2:** interiors (the counter is the door); solid pedestrians; traffic stopping for pedestrians at corners.
+- **Not measured:** whether the pay and the Speedy times feel right. Nobody has played an order yet.
+- **Next: stage 3**, the phone: several orders offered, accept or refuse, countdowns on each, ratings and tips.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.
