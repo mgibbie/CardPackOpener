@@ -242,6 +242,15 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Not built in stage 2:** interiors (the counter is the door); solid pedestrians; traffic stopping for pedestrians at corners.
 - **Not measured:** whether the pay and the Speedy times feel right. Nobody has played an order yet.
 - **Next: stage 3**, the phone: several orders offered, accept or refuse, countdowns on each, ratings and tips.
+
+**Stage 3 is built (2026-12-02):** the phone (phone.js; rules in orders.js).
+- **Offers:** up to three on the phone, a new one every 8 s, each waits 35 to 55 s and then goes. Accept one (one in hand at a time) or refuse. E / right shoulder / the Phone button. The world does not stop while the phone is out.
+- **Countdown:** Speedy (pays 1.5x, 5 stars), Normal to 1.5 times the Speedy time (1x, 4 stars), Slow to 2.2 times (0.6x, 2 stars, half the tip), then cancelled (1 star; with the bag in hand you pay half its fare).
+- **Rating:** the average of the last twenty customers' stars. It gates nothing yet.
+- **Tips:** with the bag in the car, a near miss ($0.50), a drift or a jump add to the tip, to $10 an order; a crash spills it and costs nothing else.
+- **Not built in stage 3:** stacked orders (gear, stage 5); the rating gating the best orders; "Call it a day" (stage 4).
+- **Not measured:** every number above is a first guess; nobody has played it.
+- **Next: stage 4**, the day: Call it a day, Maggie's order, home, sleep, ranks, saves.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.

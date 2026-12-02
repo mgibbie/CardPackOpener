@@ -9,6 +9,7 @@ import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
 import { makePeds, PEDS } from './peds.js';
 import { APP } from './brands.js';
+import { makePhone } from './phone.js';
 
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
@@ -17,7 +18,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 
 await startDrive({
 	hook: '__b333psCity',
-	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, spill, earn }) {
+	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx }) {
 		const json = await (await fetch('data/' + REGION + '.json?v=2')).json(), R = loadRoads(json), plan = planCity(R);
 		const colliders = buildCity(Rapier, world, R, plan);
 
@@ -142,6 +143,8 @@ await startDrive({
 		let shown = -1;
 		function showOrder(t) {
 			const n = O.now;
+			customer.visible = !!n; doors.count = P.restaurants.length + (n ? 1 : 0); bag.visible = !!n && n.got;
+			if (!n) return;
 			if (n.n !== shown) {   // a new order: its customer comes to their door
 				shown = n.n; const b = plan.buildings[n.to.b];
 				Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(custDoor, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(custDoor, col.set('#7fd6a0'));
@@ -150,10 +153,24 @@ await startDrive({
 				customer.userData.shirt.material.color.set(SHIRTS[n.n % SHIRTS.length]);
 			}
 			customer.userData.arm.rotation.z = -2.2 + Math.sin(t * 7) * 0.5; customer.userData.arm.position.y = 1.72;   // waving
-			bag.visible = n.got;
 		}
 		doors.count = P.restaurants.length + 1; doors.frustumCulled = false; scene.add(doors);
 		const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.24), flat(APP.colour)); bag.position.set(0, -0.5, 0.06); bag.visible = false; beeps.parts.foreR.add(bag);
+
+		// ---- the phone (phone.js): the offers, the order in hand, the rating. E / the right shoulder / the Phone button
+		let here = { x: plan.start.x, z: plan.start.z };
+		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop });
+		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
+		const NEAR_MISS = { IN: 3.4, OUT: 7, SPEED: 9, PAY: 0.5 }, close = new Map();
+		function nearMisses(p, v) {
+			const sp = Math.hypot(v.x, v.z);
+			for (const c of T.cars) {
+				const d = Math.hypot(c.x - p.x, c.z - p.z);
+				if (c.crash) close.delete(c.id);
+				else if (d < NEAR_MISS.IN && sp > NEAR_MISS.SPEED) close.set(c.id, true);
+				else if (d > NEAR_MISS.OUT && close.delete(c.id)) { const got = O.tip(NEAR_MISS.PAY); if (got > 0) pop('Near miss!  +$' + got.toFixed(2)); }
+			}
+		}
 
 		// ---- a landmark's name, floating over it
 		for (const b of plan.buildings) {
@@ -178,14 +195,13 @@ await startDrive({
 			{ g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
 		}
 		const mg = mapEl ? mapEl.getContext('2d') : null;
-		let mark = O.target();
+		let mark = O.target();   // (null with no order in hand: then the map shows no stop)
 		function drawMap(p, yaw) {
 			if (!mg) return;
 			const w = mapEl.width, h = mapEl.height, sx = (p.x + R.half[0]) * PX, sz = (p.z + R.half[1]) * PX;
 			mg.fillStyle = '#1b222a'; mg.fillRect(0, 0, w, h);
 			mg.drawImage(big, sx - w / 2, sz - h / 2, w, h, 0, 0, w, h);
-			const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX));
-			mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill();
+			if (mark) { const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX)); mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill(); }
 			mg.fillStyle = '#ffb347'; for (const c of T.cars) { const cx = w / 2 + (c.x - p.x) * PX, cz = h / 2 + (c.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) mg.fillRect(cx - 1.5, cz - 1.5, 3, 3); }   // the other cars
 			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
 		}
@@ -201,20 +217,29 @@ await startDrive({
 				if (!got) return '';
 				if (got.k === 'picked') return 'Picked up at ' + got.from;
 				earn(got.pay);
-				return got.rating + '!  ' + got.secs.toFixed(0) + ' s  +$' + got.pay.toFixed(2);
+				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (got.tip ? ' (tip $' + got.tip.toFixed(2) + ')' : '');
 			},
+			action(action, info) { if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => phone.isOpen(),
+			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
+				here = onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z };
 				O.tick();
+				for (const e of O.events) {
+					if (e.k === 'offer') { if (!O.now && !phone.isOpen()) pop('New order on your phone'); sfx.play('button', 1.5, 0.6); }
+					else if (e.k === 'cancelled') { earn(-e.cost); pop(e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled'); sfx.play('cancel'); }
+				}
+				if (!onFoot) nearMisses(p, v);
 				W.step(onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z, vx: v.x, vz: v.z });
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
-				for (const e of T.events) if (e.k === 'crash') { const lost = Math.min(5, Math.round(e.speed / 6)); spill(lost); pop('Crash!' + (lost ? '  -$' + lost.toFixed(2) : '')); }
+				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
+			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
