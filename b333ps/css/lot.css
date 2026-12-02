@@ -130,8 +130,11 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 	#b3-sky { top: 328px; }
 	#b3-room-btn { top: 246px; }
 	#b3-phone { top: 96px; max-height: calc(100vh - 110px); }
+	/* what the game says: under the map, in lines that fit (it was one line, wider than the screen, behind the map) */
+	#b3-pop, #b3-pop.b3-long { left: 4vw; right: 4vw; width: auto; transform: none; top: 356px; white-space: normal; font-size: 26px; line-height: 1.1; }
 }
 @media (max-height: 420px) and (min-width: 481px) {
 	#b3-task { left: 172px; right: 324px; transform: none; max-width: none; text-align: left; font-size: 16px; line-height: 1.15; top: 12px; }
 	#b3-map { top: 62px; }
+	#b3-pop, #b3-pop.b3-long { left: 172px; right: 172px; width: auto; transform: none; top: 134px; white-space: normal; font-size: 26px; line-height: 1.1; }
 }

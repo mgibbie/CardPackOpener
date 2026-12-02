@@ -90,12 +90,13 @@ try {
 		const f0 = await F(() => window.__b333psCity.frames().frames); await waitFor(() => F((f) => window.__b333psCity.frames().frames > f + 2, f0), 10000);
 		const lay = await F(() => {
 			const r = (sel) => { const q = document.querySelector(sel).getBoundingClientRect(); return { x: Math.round(q.left), y: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom) }; };
-			return { task: r('#b3-task'), map: r('#b3-map'), tips: r('#b3-tips'), back: r('#b3-back-btn'), menu: r('#b3-menu-btn'), phone: r('#b3-phone-btn'), out: r('#b3-out-btn'), wheel: r('#b3-wheel'), gas: r('.b3-tb-gas'), drift: r('.b3-tb-drift'), w: innerWidth, h: innerHeight, lines: Math.round(document.getElementById('b3-task').getBoundingClientRect().height / parseFloat(getComputedStyle(document.getElementById('b3-task')).lineHeight)), text: document.getElementById('b3-task').textContent };
+			const pop = document.getElementById('b3-pop'); pop.textContent = 'Cancelled! You eat it  -$3.50'; pop.classList.add('b3-on');   // (what the game says in the middle of the screen: a long one)
+			return { pop: r('#b3-pop'), task: r('#b3-task'), map: r('#b3-map'), tips: r('#b3-tips'), back: r('#b3-back-btn'), menu: r('#b3-menu-btn'), phone: r('#b3-phone-btn'), out: r('#b3-out-btn'), wheel: r('#b3-wheel'), gas: r('.b3-tb-gas'), drift: r('.b3-tb-drift'), w: innerWidth, h: innerHeight, lines: Math.round(document.getElementById('b3-task').getBoundingClientRect().height / parseFloat(getComputedStyle(document.getElementById('b3-task')).lineHeight)), text: document.getElementById('b3-task').textContent };
 		});
 		const apart = (a, b) => a.r <= b.x || b.r <= a.x || a.b <= b.y || b.b <= a.y, on = (q) => q.x >= 0 && q.y >= 0 && q.r <= lay.w && q.b <= lay.h;
-		const things = ['task', 'map', 'tips', 'back', 'menu', 'phone', 'out', 'wheel', 'gas', 'drift'], hits = [];
+		const things = ['pop', 'task', 'map', 'tips', 'back', 'menu', 'phone', 'out', 'wheel', 'gas', 'drift'], hits = [];
 		for (let i = 0; i < things.length; i++) for (let k = i + 1; k < things.length; k++) if (!apart(lay[things[i]], lay[things[k]])) hits.push(things[i] + ' on ' + things[k]);
-		A(hits.length === 0 && things.every((t) => on(lay[t])) && lay.lines <= 7, 'a phone ' + name + ', an order in hand: the line across the top (' + lay.lines + ' lines), the map, the money, the buttons and the pedals are all on the screen, none on another', J([hits, lay]));
+		A(hits.length === 0 && things.every((t) => on(lay[t])) && lay.lines <= 7, 'a phone ' + name + ', an order in hand: the line across the top (' + lay.lines + ' lines), what the game says, the map, the money, the buttons and the pedals are all on the screen, none on another', J([hits, lay]));
 	}
 	A(errors.length === 0, 'no page errors', J(errors.slice(0, 3)));
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
