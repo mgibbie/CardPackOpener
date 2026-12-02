@@ -8,7 +8,7 @@
 //
 //   REGIONS[id] { name, step, hello (said on arriving), city, traffic, peds, potholes, links: [{ to, says, road, back, hint }] }
 //     step      the rank step that opens it                 city      what citymap.js planCity is told about its middle
-//     traffic, peds, potholes    how many of each: the region's own hazards
+//     traffic, peds, potholes, cameras    how many of each: the region's own hazards (cameras: law.js)
 //     a link:   says = the sign over it; road = the street that leaves (back = the one that comes in, if another);
 //               hint = whereabouts on the map it leaves, as a share of the map's half size (x east, z south)
 //   regionOpen(save, id) -> bool            neededFor(id) -> the rank's name, e.g. "Regular 1"
@@ -22,7 +22,7 @@ import { rankName } from './garage.js';
 export const HOME = 'pawtucket';
 export const REGIONS = Object.freeze({
 	pawtucket: {
-		name: 'Pawtucket', step: 0, hello: 'Pawtucket. Home.', city: {}, traffic: 26, peds: 24, potholes: 10,
+		name: 'Pawtucket', step: 0, hello: 'Pawtucket. Home.', city: {}, traffic: 26, peds: 24, potholes: 10, cameras: 3,
 		links: [
 			{ to: 'providence', says: 'I-95 South', road: 'I 95', hint: [-1, 1] },
 			{ to: 'eastprov', says: 'Route 114 South', road: 'School Street', back: 'Prospect Street', hint: [0.6, 1] },
@@ -30,7 +30,7 @@ export const REGIONS = Object.freeze({
 	},
 	// the capital: tall in the middle, busy, full of people on foot, and one-way streets (the map's own)
 	providence: {
-		name: 'Providence', step: 3, hello: 'Providence. Nobody here uses a blinker either.', city: { centre: 'Kennedy Plaza', downtown: 300, tall: 9 }, traffic: 36, peds: 32, potholes: 8,
+		name: 'Providence', step: 3, hello: 'Providence. Nobody here uses a blinker either.', city: { centre: 'Kennedy Plaza', downtown: 300, tall: 9 }, traffic: 36, peds: 32, potholes: 8, cameras: 7,
 		links: [
 			{ to: 'pawtucket', says: 'I-95 North', road: 'I 95', hint: [0.1, -1] },
 			{ to: 'eastprov', says: 'I-195 East', road: 'Iway', hint: [0.95, 0.15] },
@@ -38,7 +38,7 @@ export const REGIONS = Object.freeze({
 	},
 	// across the river: wide avenues, little traffic, and roads nobody has patched
 	eastprov: {
-		name: 'East Providence', step: 6, hello: 'East Providence. Mind the potholes.', city: { centre: 'City Hall', downtown: 240, tall: 0 }, traffic: 18, peds: 14, potholes: 46,
+		name: 'East Providence', step: 6, hello: 'East Providence. Mind the potholes.', city: { centre: 'City Hall', downtown: 240, tall: 0 }, traffic: 18, peds: 14, potholes: 46, cameras: 2,
 		links: [
 			{ to: 'providence', says: 'I-195 West', road: 'Iway', hint: [-1, -0.07] },
 			{ to: 'pawtucket', says: 'Route 114 North', road: 'Pawtucket Avenue', hint: [1, -0.95] },

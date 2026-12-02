@@ -47,7 +47,7 @@ async function open(vp) {
 		window.__owFakePads = [pad]; window.__pad = pad;
 	});
 	await page.goto(`http://localhost:${PORT}/b333ps/city.html`, { waitUntil: 'domcontentloaded' });
-	await page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
+	await page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); await page.evaluate(() => window.__b333psCity.calm());   // (tickets and weather have their own test: b333ps_lawpage_test)
 	const t = { ctx, page, errors, F: (fn, ...a) => page.evaluate(fn, ...a), state: () => page.evaluate(() => window.__b333psCity.state()), shot: async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); } };
 	t.going = (v, ms = 25000) => waitFor(async () => (await t.state()).speed >= v, ms);
 	t.pad = (b, on, value) => page.evaluate((b, on, value) => { window.__pad.buttons[b] = { pressed: on, value: on ? (value == null ? 1 : value) : 0, touched: on }; window.__pad.timestamp++; }, b, on, value);
@@ -214,7 +214,7 @@ try {
 	A(d2.save.day === 2 && J(d2.stored) === J(d2.save) && d2.cash === d2.save.cash && d2.cash >= cashBefore && d2.save.xp > 0 && d2.save.delivered === de.done && d2.offers === 2 && d2.dayNo === 2 && !d2.called && !d2.over, 'Z sleeps: day 2, the money ($' + d2.cash.toFixed(2) + '), experience and rating saved in this browser, and two new offers on the phone', J([d2, cashBefore]));
 	// the page loaded again: the save is read back
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
-	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
+	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); await d.page.evaluate(() => window.__b333psCity.calm());   // (tickets and weather have their own test: b333ps_lawpage_test)
 	await waitFor(() => d.F((c) => document.getElementById('b3-tips').textContent === '$' + c.toFixed(2), d2.cash), 6000);
 	const re = await d.F(() => { const C = window.__b333psCity; return { save: C.save(), cash: C.cash(), dayNo: C.orders.dayNo, stars: C.orders.stars.slice(), shown: document.getElementById('b3-tips').textContent }; });
 	A(J(re.save) === J(d2.save) && re.cash === d2.cash && re.dayNo === 2 && J(re.stars) === J(d2.save.stars) && re.shown === '$' + d2.cash.toFixed(2), 'the page loaded again: it is still day 2, with the same money and rating', J(re));
@@ -231,7 +231,7 @@ try {
 	console.log(`      (drawing a frame took ${perf.drawMs.toFixed(1)} ms on this machine's software renderer; ${perf.slow} of ${perf.frames} frames over 12 ms)`);
 	// ---------- the garage (stage 5): a save with money and rank; the day's screen sells vehicles and gear; Sleep keeps them
 	await d.F(() => localStorage.setItem('b333ps_save_v1', JSON.stringify({ v: 1, day: 5, cash: 500, xp: 250, delivered: 20, stars: [5, 5], owned: ['hatch'], ride: 'hatch', gear: [] })));
-	const load = async () => { await d.page.reload({ waitUntil: 'domcontentloaded' }); await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); };
+	const load = async () => { await d.page.reload({ waitUntil: 'domcontentloaded' }); await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); await d.page.evaluate(() => window.__b333psCity.calm()); };
 	await load();
 	const qg0 = await d.F(() => { const C = window.__b333psCity; return { ride: C.ride(), beeps: C.beeps.group.visible, top: C.car.tune.top, gear: C.orders.gear, cash: C.cash() }; });
 	A(qg0.ride.id === 'hatch' && qg0.ride.look.kind === 'car' && !qg0.beeps && qg0.top === 38 && !qg0.gear.stack && qg0.cash === 500, 'a save in the hatchback: the car as it was, Beeps inside it out of sight', J(qg0));

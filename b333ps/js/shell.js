@@ -35,7 +35,7 @@ import * as THREE from '/battlecards/vendor/three.module.min.js';
 import RAPIER from '../vendor/rapier.mjs';
 import { startInput } from '/site/input.js';
 import { sfx } from '/site/ui/sfx.js';
-import { TUNE, DT, makeWorld, makeCar } from './car.js';
+import { TUNE, DT, makeWorld, makeCar, wetTune } from './car.js';
 import { LOT, makeRun } from './lotmap.js';
 import { WALK, makeWalker, besideCar } from './walker.js';
 import { makeBeeps } from './beeps.js';
@@ -54,11 +54,15 @@ export async function startDrive({ hook, makePlace }) {
 	// (the vehicle's own numbers lie over those: the hatchback has none, so it is the car as tuned)
 	let rideTune = {}, skin = { kind: 'car', colour: '#18b6a6' }, carRef = null, rideId = 'hatch';
 	const tuneNow = () => ({ ...TUNE, ...mine, ...rideTune });
+	// (the weather, sky.js: on a wet road the tyres hold less. It lies over whatever the numbers are, and is not one of them)
+	let wet = 1;
+	const tuneWet = () => wetTune(tuneNow(), wet);
+	function setWet(m) { m = Number.isFinite(m) && m > 0 ? m : 1; if (m === wet) return; wet = m; if (carRef) carRef.retune(tuneWet()); }
 	function setRide(v) {
 		rideTune = { ...(v.tune || {}) }; skin = v.look || skin; rideId = v.id || rideId;
 		if (!carRef) return;
 		const p = carRef.body.translation(), yaw = carRef.heading();
-		carRef.retune(tuneNow()); carRef.place(p.x, 0.9, p.z, yaw); buildRide();
+		carRef.retune(tuneWet()); carRef.place(p.x, 0.9, p.z, yaw); buildRide();
 	}
 
 	// ---------------------------------------------------------------- the world, and what is drawn in any place
@@ -75,10 +79,10 @@ export async function startDrive({ hook, makePlace }) {
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
 	let tips = 0;   // (the dollars on the dashboard. Before the place is made: a place with a save pays them in as it loads)
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide });
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide, grip: setWet });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
-	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());
+	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneWet());
 	carRef = car;
 	const run = place.marks ? makeRun(place.marks, place.start, place.par) : null;   // (a place with marks: the stop-on-the-mark game. One without says its own target and task)
 	let paused = false;
@@ -292,7 +296,7 @@ export async function startDrive({ hook, makePlace }) {
 			label.append(box); tuneBox.append(label);
 		}
 	}
-	function apply() { car.retune(tuneNow()); world.gravity = { x: 0, y: -tuneNow().gravity, z: 0 }; lsSet(KEY, JSON.stringify(mine)); }
+	function apply() { car.retune(tuneWet()); world.gravity = { x: 0, y: -tuneNow().gravity, z: 0 }; lsSet(KEY, JSON.stringify(mine)); }
 	function openPanel() { paused = true; buildTune(); panel.hidden = false; $('b3-panel-note').textContent = ''; setFocus(0); sfx.play('button'); }
 	function closePanel() { panel.hidden = true; paused = false; last = performance.now(); acc = 0; }
 	function panelAction(action) {
@@ -345,7 +349,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, wet: () => wet, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },

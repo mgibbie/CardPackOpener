@@ -285,7 +285,21 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Not built in stage 6:** hills (the maps are flat, so College Hill is not steep); an order from one region to a door in another; the highway itself (the road ends at the mark); a rotary; the save does not remember which region you were in (loading the page again is the morning in Pawtucket, and the day so far is lost, as before).
 - **Approximate:** three landmark positions were placed from memory (the mall, the arch, Weaver Library). The restaurants are put in shops by code, not at their real addresses. The restaurant list is still the draft in section 14.
 - **Not measured:** the ranks, counts, the 75 s and the pothole's cost are first guesses. Nobody has driven either region. Phone performance in Providence (2,700 buildings) is not tried.
-- **Next: stage 7**, tickets and weather.
+
+**Stage 7 is built (2026-12-02):** tickets, weather and events (law.js, sky.js).
+- **Speed cameras:** a yellow box on a pole by a main street, a yellow square on the map. Pawtucket has 3, Providence 7, East Providence 2. Past one faster than about 36 mph the screen flashes and a fine is taken: $4 plus 20 cents for each mph over 25, at most $15. One fine a pass.
+- **Parking:** a car left in the travel lanes of a main street, or on the highway, while Beeps walks: warned at once, a $8 ticket after 15 s, once. The kerb strip and every side street are free. A skateboard or bicycle is never ticketed.
+- **Fines come out of the day:** a "Tickets" row on the day's screen, off the total that is saved. Maggie's bonus is on what was earned. Money never goes below zero. Fines cross between regions with the day.
+- **Weather** runs on the day's own ticks and is decided by the day's number. Day 1 is dry; about 3 days in 10 are dry; a wet day has one kind (rain half the time, fog and snow a quarter each) in spells of 60 to 110 s with 70 to 160 s clear between.
+  - Rain: tyres hold 0.5, you see 300 m, orders pay 1.25 times, the app allows 1.1 times the drive.
+  - Fog: you see 115 m, pay 1.1 times, 1.15 times the drive.
+  - Snow: tyres hold 0.3, you see 220 m, pay 1.5 times, 1.3 times the drive.
+  - Wet tyres are measured: the stop from 56 mph is 13 m dry, 18.5 m in rain, 24 m in snow; full lock at 45 mph turns 1.57, 1.22 and 0.75 rad/s. The car's own numbers are not changed: the wet lies over them.
+- **Events**, 60 to 90 s each with 100 to 200 s between: a **dinner rush** (pay 1.5 times, the next offer in 3.2 s not 8) and a **speed trap** (a cruiser by a main street, announced with its street, blinking blue on the map; it fines like a camera).
+- **Each begins and ends cleanly:** when a spell ends the fog, light, sky colour and tyres are exactly what they were (tested); sleeping ends whatever was on.
+- **Not built in stage 7:** chases (owner: never); a rotary; road works or closed streets; traffic and people do not react to weather; no sound for rain; the cruiser is not solid; night.
+- **Not measured:** every fine, limit, length and multiplier above is a first guess. Nobody has played with any of it.
+- **Next: stage 8**, co-op.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.
