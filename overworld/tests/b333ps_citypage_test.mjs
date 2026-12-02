@@ -90,6 +90,14 @@ try {
 	A(names.has('Broadway') && names.has('East Avenue') && names.has('Exchange Street'), 'put down on Broadway, East Avenue and Exchange Street, the dashboard names each', J([...names]));
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 5000);
 	A(Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 'C puts the car back on Main Street');
+	// ---------- people on the pavements: drawn, and one leaps clear of the car and shouts
+	const pd = await d.F(() => { const C = window.__b333psCity; return { n: C.peds.peds.length, drawn: C.scene.children.filter((m) => m.isInstancedMesh && m.count === C.peds.peds.length && m.instanceMatrix.count === 32).length }; });
+	await d.F(() => { const C = window.__b333psCity, R = C.roads, p = C.peds.peds[0], E = R.edges[p.e]; const P = C.nearest(p.x, p.z, 30); let dx = P.dx, dz = P.dz; C.car.place(p.x - dx * 7, 0.9, p.z - dz * 7, Math.atan2(dx, dz)); C.car.body.setLinvel({ x: dx * 14, y: 0, z: dz * 14 }, true); });
+	const leapt = await waitFor(() => d.F(() => window.__b333psCity.peds.stats.leaps >= 1), 8000);
+	const shout = await d.F(() => document.getElementById('b3-pop').textContent);
+	A(pd.n >= 20 && pd.drawn === 3 && leapt && shout.length > 3, `${pd.n} people walk the pavements; the car driven at one makes them leap clear and shout ("${shout.trim()}")`, J([pd, leapt, shout]));
+	await d.F(() => { const C = window.__b333psCity, s = C.plan.start; C.car.place(s.x, 0.9, s.z, s.yaw); });
+
 	// ---------- an order, carried on foot from the restaurant's door to the customer's
 	const o0 = await d.F(() => { const C = window.__b333psCity, n = C.orders.now, b = C.plan.buildings[n.from.b]; return { from: n.from.name, signs: C.scene.children.filter((m) => m.isMesh && m.material.map && m.geometry.type === 'PlaneGeometry').length, restaurants: C.places.restaurants.length, door: n.from.door, yaw: b.yaw, to: n.to.door, toYaw: C.plan.buildings[n.to.b].yaw, home: C.places.home.street }; });
 	A(o0.signs === o0.restaurants + 1 && o0.restaurants >= 12 && !!o0.home, `${o0.restaurants} restaurants each have their name on a sign over the door, and Beeps and Maggie's home (on ${o0.home}) has its own`, J([o0.signs, o0.restaurants]));
