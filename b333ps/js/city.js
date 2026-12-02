@@ -5,6 +5,7 @@
 import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, buildCity, parOf, CITY } from './citymap.js';
+import { makeTraffic, TRAFFIC } from './traffic.js';
 
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
@@ -73,6 +74,21 @@ await startDrive({
 		plan.walls.forEach((w, i) => { Q.setFromAxisAngle(UP, w.yaw); walls.setMatrixAt(i, M4.compose(V.set(w.x, w.hy, w.z), Q, S3.set(w.hx * 2, w.hy * 2, w.hz * 2))); walls.setColorAt(i, col.set(w.kind === 'rail' ? '#d8dce2' : '#8b8f86')); });
 		walls.frustumCulled = false; scene.add(walls);
 
+		// ---- the other cars (traffic.js moves them): a body and a cabin each, drawn in two goes
+		const T = makeTraffic(Rapier, world, R, { count: 26, seed: 7 }); T.fill(plan.start);
+		const CAR_TONE = ['#d9d9d9', '#2f3640', '#b03a2e', '#2e6fb0', '#e0b030', '#4a7d4a', '#7a7f87', '#f2f2f2'];
+		const tBody = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 40), tCab = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 40);
+		for (const m of [tBody, tCab]) { m.frustumCulled = false; m.count = 0; scene.add(m); }
+		function drawTraffic() {
+			const n = Math.min(40, T.cars.length), [hx, hy, hz] = TRAFFIC.HALF;
+			T.cars.slice(0, n).forEach((c, i) => {
+				Q.setFromAxisAngle(UP, c.yaw);
+				tBody.setMatrixAt(i, M4.compose(V.set(c.x, 0.25 + hy * 0.6, c.z), Q, S3.set(hx * 2, hy * 1.2, hz * 2))); tBody.setColorAt(i, col.set(CAR_TONE[c.tone % 8]));
+				tCab.setMatrixAt(i, M4.compose(V.set(c.x - Math.sin(c.yaw) * 0.25, 0.25 + hy * 1.2 + 0.28, c.z - Math.cos(c.yaw) * 0.25), Q, S3.set(hx * 1.75, 0.56, hz * 1.05))); tCab.setColorAt(i, col.set('#23303d'));
+			});
+			for (const m of [tBody, tCab]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+		}
+
 		// ---- a landmark's name, floating over it
 		for (const b of plan.buildings) {
 			if (!b.name) continue;
@@ -102,6 +118,7 @@ await startDrive({
 			mg.drawImage(big, sx - w / 2, sz - h / 2, w, h, 0, 0, w, h);
 			const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX));
 			mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill();
+			mg.fillStyle = '#ffb347'; for (const c of T.cars) { const cx = w / 2 + (c.x - p.x) * PX, cz = h / 2 + (c.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) mg.fillRect(cx - 1.5, cz - 1.5, 3, 3); }   // the other cars
 			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
 		}
 		const credit = document.getElementById('b3-credit'); if (credit) credit.textContent = R.source.split('.')[0] + '.';
@@ -110,9 +127,10 @@ await startDrive({
 		return {
 			start: plan.start, marks: plan.marks, fog: [160, 520],
 			par: (from, to) => parOf(R, from, to),
-			frame(p, car) { mark = page().run.mark(); drawMap(p, car.heading()); },
+			tick(car) { const p = car.body.translation(); T.step({ x: p.x, z: p.z }); },
+			frame(p, car) { mark = page().run.mark(); drawTraffic(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 		function page() { return window.__b333psCity; }
 	},
