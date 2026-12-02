@@ -26,6 +26,7 @@
 //     label?(pose) -> text       a line for the dashboard (a street's name)
 //     act?(walker) -> text|''    Beeps pressed Act on foot, away from the car: what happened (said on the dashboard)
 //     near?(walker) -> text|''   what Act would do here (the button's word), if anything
+//     eye?() -> { x, z, yaw } | null    someone on foot the camera follows instead of the car (a watched player, walking)
 //     hook? {}                   more for the page's test hook
 //   VEHICLES (stage 5). makePlace is also given ride(vehicle): what is driven becomes that (garage.js: its `tune` laid
 //   over the car's numbers, its `look` drawn). Called while the place is being made, it is what the page starts in.
@@ -172,7 +173,13 @@ export async function startDrive({ hook, makePlace }) {
 		const m = (place.target ? place.target() : run ? run.mark() : null) || { x: p.x, z: p.z, none: true }; ring.visible = beam.visible = arrow.visible = !m.none; ring.position.set(m.x, 0.08, m.z); beam.position.set(m.x, 30, m.z);
 		{ const ax = mode === 'foot' ? walker.x : p.x, az = mode === 'foot' ? walker.z : p.z, ay = (mode === 'foot' ? walker.y - 0.2 : p.y) + 3.1; arrow.position.set(ax, ay, az); arrow.scale.setScalar(mode === 'foot' ? 0.45 : 1); arrow.lookAt(m.x, ay, m.z); }
 		// the camera sits behind where the car is GOING (so a drift shows the car's side), and pulls back with speed
-		if (mode === 'foot') {
+		const eye = mode === 'drive' && place.eye ? place.eye() : null;
+		if (eye) {
+			let d = eye.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.06;
+			camPos.lerp(look.set(eye.x - Math.sin(camYaw) * 4.6, 2.7, eye.z - Math.cos(camYaw) * 4.6), 0.12);
+			camera.position.copy(camPos); camera.fov = 60; camera.updateProjectionMatrix();
+			camera.lookAt(eye.x + Math.sin(camYaw) * 2, 1.5, eye.z + Math.cos(camYaw) * 2);
+		} else if (mode === 'foot') {
 			// on foot the camera is close behind him and a little above, looking over his shoulder
 			let d = walker.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.12;
 			camPos.lerp(look.set(walker.x - Math.sin(camYaw) * 4.6, walker.y + 2.7, walker.z - Math.cos(camYaw) * 4.6), 0.2);
@@ -361,7 +368,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },

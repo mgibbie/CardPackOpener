@@ -103,11 +103,11 @@ try {
 	const day = async (t) => t.D(() => {
 		const C = window.__b333psCity, O = C.orders, p = C.car.pose();
 		for (let k = 0; k < 2; k++) { for (let i = 0; i < 2000 && !O.offers.length; i++) O.tick({ x: p.x, z: p.z }); const n = O.accept(O.offers[0].id, { x: p.x, z: p.z }); C.place.act(n.from.door); C.place.act(n.to.door); }
-		return { earned: O.earned, done: O.done, cash: C.cash(), guard: window.mpLeaveGuard() };
+		const guard = window.mpLeaveGuard(); return { earned: O.earned, done: O.done, cash: C.cash(), guard, kept: (JSON.parse(localStorage.getItem('b333ps_day_v1') || '{}').carried || {}).done };
 	});
 	const home = async (t) => { await t.D(() => window.__b333psCity.orders.callIt()); await waitFor(() => t.D(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie; }), 20000); await t.D(() => { const C = window.__b333psCity, n = C.orders.now; C.place.act(n.from.door); C.place.act(C.places.home.door); }); return waitFor(() => t.D(() => window.__b333psCity.dayOpen()), 20000); };
 	const gd = await day(guest);
-	A(gd.done === 2 && gd.earned >= 10 && gd.guard.state === 'confirm' && /sleep/.test(gd.guard.message), 'two deliveries ($' + gd.earned.toFixed(2) + '): leaving now would lose the day, so the switcher is told to ask ("' + gd.guard.message + '")', J(gd));
+	A(gd.done === 2 && gd.earned >= 10 && gd.guard.state === 'safe' && gd.kept === 2, 'two deliveries ($' + gd.earned.toFixed(2) + '): leaving now keeps the day in this browser first, so the switcher need not ask', J(gd));
 	await home(guest);
 	const gRows = await guest.D(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent])), gTotal = await guest.D(() => window.__b333psCity.pending().cash);
 	const starRow = gRows.find((r) => /^Stars banked/.test(r[0])), dayTotal = Number(gRows.find((r) => r[0] === 'The day')[1].replace('$', '')), want = DY.starsFor(dayTotal);
@@ -152,7 +152,13 @@ try {
 	await alice.D(() => window.__b333psCity.getOut());
 	const afoot = await waitFor(() => carol.D(() => { const C = window.__b333psCity; return C.othersDrawn().figures === 1 && C.others()[0].figure === true && C.othersDrawn().bodies === 0; }), 40000);
 	A(afoot, 'alice gets out: carol sees her on foot beside the car');
+	// she walks off: carol's camera goes with her, not staying on the parked car
+	const walked = await alice.D(() => { const C = window.__b333psCity, p = C.car.pose(), h = C.car.heading(), at = { x: p.x + Math.sin(h) * 26, z: p.z + Math.cos(h) * 26 }; C.walker.put(at.x, at.z, h); return { at, car: { x: p.x, z: p.z } }; });
+	const eyed = await waitFor(() => carol.D((w) => { const C = window.__b333psCity, c = C.camera.position, e = C.eye(); return !!e && Math.hypot(e.x - w.at.x, e.z - w.at.z) < 3 && Math.hypot(c.x - w.at.x, c.z - w.at.z) < 9 && Math.hypot(c.x - w.car.x, c.z - w.car.z) > 14; }, walked), 60000);
+	A(eyed, 'alice walks 26 m from her car: on carol\'s screen the figure walks there and the camera goes with her', J(await carol.D(() => ({ eye: window.__b333psCity.eye(), cam: window.__b333psCity.camera.position }))));
+	await alice.D(() => { const C = window.__b333psCity, p = C.car.pose(); C.walker.put(p.x + 2, p.z, 0); });
 	await alice.D(() => window.__b333psCity.getIn());
+	A(await waitFor(() => carol.D(() => window.__b333psCity.eye() === null && window.__b333psCity.othersDrawn().figures === 0), 40000), 'she gets back in: the camera is on the car again');
 
 	// ---------- a stranger
 	const dave = await open('/b333ps/city.html?spectate=alice', 'dave');

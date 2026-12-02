@@ -329,6 +329,12 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - No real business name is written in either page's source: the wiki reads them from brands.js.
 - The game page's panel no longer says "send the numbers to me".
 - **Not done: tuning from play.** Nobody has played. Every price, rank, fine, pay rate, clock and count is still a first guess, and phone performance has not been tried. This is the one part of the plan that needs the owner or testers.
+
+**After the plan (2026-12-02), from the owner playing on an iPhone:**
+- **A held pedal no longer selects its word**, and the brake pedal says "Reverse" when the car is stopped (PR 1692).
+- **The day in hand is kept.** Every two seconds, when the page is hidden or left, and before another game is gone to, this browser keeps the day (`b333ps_day_v1`: the region, where the vehicle is, the money, the day's counts, the order in hand and the one stacked behind it, Maggie's order, a day's screen not yet slept on). A page that is reloaded, closed or dropped by a phone opens there. It is for the save's own day: sleeping, or a further save from another device, drops it. What was bought on the day's screen is still not kept until Sleep. On foot when it was kept, Beeps is back in the vehicle. The phone's offers are not kept: new ones come.
+- **A watcher's camera goes with the player on foot** (it stayed on the parked vehicle).
+
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.

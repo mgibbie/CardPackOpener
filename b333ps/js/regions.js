@@ -76,6 +76,17 @@ export function gatesOf(R, id) {
 	});
 }
 
+/** The day in hand, as it was a moment ago: kept in this browser, so closing the page (or a phone dropping it) loses nothing. */
+export const STAY = Object.freeze({ KEY: 'b333ps_day_v1', VERSION: 1, EVERY: 120 });
+export function makeStay(region, day, cash, at, carried) { const r2 = (v) => Math.round(v * 100) / 100; return { v: STAY.VERSION, r: region, day, cash, at: [r2(at.x), r2(at.z), r2(at.yaw)], carried }; }
+/** A kept day, if it is one, of this save's day, in a region the save has opened. */
+export function readStay(text, save) {
+	let t = null; try { t = JSON.parse(text); } catch (e) { return null; }
+	if (!t || t.v !== STAY.VERSION || !REGIONS[t.r] || t.day !== save.day || typeof t.cash !== 'number' || !(t.cash >= 0) || !(t.cash < 1e9) || !t.carried || typeof t.carried !== 'object') return null;
+	if (!Array.isArray(t.at) || t.at.length !== 3 || !t.at.every((n) => typeof n === 'number' && Number.isFinite(n))) return null;
+	if (t.r !== HOME && !regionOpen(save, t.r)) return null;
+	return { region: t.r, cash: t.cash, at: { x: t.at[0], z: t.at[1], yaw: t.at[2] }, carried: t.carried };
+}
 export function makeTrip(from, to, day, cash, carried) { return { v: TRIP.VERSION, from, to, day, cash, carried }; }
 /** A kept trip, if it is one, for this save's day, to a region the save has opened. */
 export function readTrip(text, save) {
