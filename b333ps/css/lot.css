@@ -138,3 +138,7 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 	#b3-map { top: 62px; }
 	#b3-pop, #b3-pop.b3-long { left: 172px; right: 172px; width: auto; transform: none; top: 134px; white-space: normal; font-size: 26px; line-height: 1.1; }
 }
+/* the panel's notes: short, each with its head, read from the left (they were one paragraph, 45 lines deep on a phone, above the Drive button) */
+.b3-how { text-align: left; margin: 12px 0 4px; }
+.b3-how p { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; line-height: 1.25; margin: 0 0 9px; }
+.b3-how b { color: #fff; font-weight: normal; }

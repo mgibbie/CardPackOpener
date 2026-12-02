@@ -9,6 +9,9 @@
 //                     Upright it was squeezed into half the screen's width, five lines deep, over the map, and Back to
 //                     start sat on the money; on its side it ran under Back to start. Now nothing on the dashboard is
 //                     on anything else, either way up
+//   the panel         its notes were one paragraph, 45 lines deep on a phone, with Drive under all of it. Now Drive is
+//                     the first thing on it, the notes are short with a head each, and a controller's Down brings a
+//                     button further down into view
 //   node overworld/tests/b333ps_touchpage_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -98,6 +101,21 @@ try {
 		for (let i = 0; i < things.length; i++) for (let k = i + 1; k < things.length; k++) if (!apart(lay[things[i]], lay[things[k]])) hits.push(things[i] + ' on ' + things[k]);
 		A(hits.length === 0 && things.every((t) => on(lay[t])) && lay.lines <= 7, 'a phone ' + name + ', an order in hand: the line across the top (' + lay.lines + ' lines), what the game says, the map, the money, the buttons and the pedals are all on the screen, none on another', J([hits, lay]));
 	}
+	// ---------- the panel
+	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+	await waitFor(() => F(() => innerWidth === 390), 10000);
+	await F(() => window.__b333psCity.openPanel());
+	const pan = await F(() => {
+		const r = (el) => { const q = el.getBoundingClientRect(); return { y: Math.round(q.top), b: Math.round(q.bottom), h: q.height }; };
+		const notes = [...document.querySelectorAll('#b3-how p')], lh = notes.length ? parseFloat(getComputedStyle(notes[0]).lineHeight) : 20;
+		return { drive: r(document.getElementById('b3-close')), together: r(document.getElementById('b3-coop-open')), h: innerHeight, notes: notes.length, heads: notes.filter((p) => p.firstElementChild && p.firstElementChild.tagName === 'B').length, deepest: Math.max(0, ...notes.map((p) => Math.round(r(p).h / lh))), wall: Math.max(0, ...[...document.querySelectorAll('#b3-panel .b3-note')].map((p) => Math.round(r(p).h / 20))), focus: document.querySelector('#b3-panel .b3-focus').id };
+	});
+	A(pan.drive.y >= 0 && pan.drive.b < pan.h / 2 && pan.together.b < pan.h / 2 && pan.focus === 'b3-close', 'the panel on a phone: Drive is at the top of it, in hand, with Play together under it', J(pan));
+	A(pan.notes >= 8 && pan.heads === pan.notes && pan.deepest <= 12 && pan.wall <= 6, 'its notes are ' + pan.notes + ' short ones, each with a head (the longest ' + pan.deepest + ' lines); nothing on it is a wall of words', J(pan));
+	await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await sleep(500);
+	const low = await F(() => { const box = document.querySelector('#b3-panel .b3-panel').getBoundingClientRect(), f = document.querySelector('#b3-panel .b3-focus'), q = f.getBoundingClientRect(); return { id: f.id, in: q.top >= box.top - 1 && q.bottom <= Math.min(box.bottom, innerHeight) + 1, y: q.top, b: q.bottom }; });
+	A(low.id !== 'b3-close' && low.in, 'Down moves to a button further down the panel, and the panel scrolls it into view (' + low.id + ')', J(low));
+	await F(() => window.__b333psCity.closePanel());
 	A(errors.length === 0, 'no page errors', J(errors.slice(0, 3)));
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 
