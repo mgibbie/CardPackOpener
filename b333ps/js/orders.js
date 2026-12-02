@@ -49,6 +49,13 @@
 //     O.sky     { pay, every, slow }: set by city.js from sky.js. An offer made now pays `pay` times more; the wait for
 //               the next is `every` times as long; the Speedy time allows `slow` times the drive
 //     O.fine(dollars)     a ticket: out of the day (O.fines, O.tickets), not out of any order
+//   played together (stage 8, coop.js): one browser makes a region's offers and the others follow it
+//     O.follow = true      this page does not make or age offers: O.offersIn(list) is what it shows
+//     O.offersOut() -> [{ id, f (restaurant), b (the door's building), pay, life }]      O.offersIn(list)
+//     O.askFor = (id) => ...   set while following: O.accept(id) then only ASKS (returns { asked: true, from }), and
+//     O.grant(id, ok, you) -> the order | null      is the answer: the offer is this player's, or someone else's
+//     O.pull(id) -> the offer | null                the maker gives an offer away: it leaves the phone
+//     Refusing, while following, only takes the offer off THIS phone (O.hidden)
 import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
@@ -104,18 +111,28 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		for (let tries = 0; tries < 12 && O.offers.some((o) => o.from === rest); tries++) rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
 		let b = P.homes[0];
 		for (let tries = 0; tries < 200; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
+		const far = Math.hypot(doorOf(B[b]).x - rest.door.x, doorOf(B[b]).z - rest.door.z);
+		return offerOf(nextId++, rest, b, quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1) * O.sky.pay), Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60));
+	}
+	/** An offer, from what says which it is: the restaurant, the door's building, the pay and how long it stays. */
+	function offerOf(id, rest, b, pay, life) {
 		const to = { b, door: doorOf(B[b]), street: B[b].street || '' }, far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
-		return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay: quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1) * O.sky.pay), life: Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60) };
+		return { id, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay, life };
 	}
 	const O = {
-		now: null, next: null, gear: { warm: 1, stack: false, spill: 1, pace: 1 }, sky: { pay: 1, every: 1, slow: 1 }, clock: 0, fines: 0, tickets: 0, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
+		now: null, next: null, follow: false, askFor: null, asked: null, hidden: new Set(), gear: { warm: 1, stack: false, spill: 1, pace: 1 }, sky: { pay: 1, every: 1, slow: 1 }, clock: 0, fines: 0, tickets: 0, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
 		rating() { const s = O.stars.slice(-ORDER.RATING_OVER); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 5; },
 		estimate(offer, you) { return ((you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door)) * O.gear.pace * O.sky.slow + ORDER.WALK; },
 		canAccept() { return !O.called && (!O.now || (O.gear.stack && !O.next && !O.now.maggie)); },
 		accept(id, you) {
 			const i = O.offers.findIndex((o) => o.id === id);
 			if (i < 0 || !O.canAccept()) return null;
+			if (O.follow && O.askFor) { if (O.asked) return null; O.asked = { ...O.offers[i] }; O.askFor(id); return { asked: true, from: O.asked.from }; }   // (another browser makes these offers: it is asked)
 			const [o] = O.offers.splice(i, 1);
+			return O.take(o, you);
+		},
+		/** An offer becomes the order in hand (or the one stacked behind it). */
+		take(o, you) {
 			if (O.now) {   // the second of a stack: it waits its turn, with the first order's remaining time allowed for
 				const n = O.now, left = Math.max(0, n.par - n.ticks / 60);
 				O.next = { ...o, got: false, ticks: 0, tip: 0, n: 0, par: left + O.estimate(o, n.to.door) };
@@ -124,12 +141,32 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			O.now = { ...o, got: false, ticks: 0, tip: 0, n: O.done + O.cancelled + 1, par: O.estimate(o, you) };
 			return O.now;
 		},
-		refuse(id) { const i = O.offers.findIndex((o) => o.id === id); if (i < 0) return false; O.offers.splice(i, 1); wait = Math.min(wait, 120); return true; },
+		// ---- played together
+		offersOut() { return O.offers.map((o) => ({ id: o.id, f: P.restaurants.indexOf(o.from), b: o.to.b, pay: o.pay, life: o.life })); },
+		offersIn(list) {
+			if (!Array.isArray(list)) return;
+			const out = [];
+			for (const q of list.slice(0, 12)) {
+				if (out.length >= ORDER.OFFERS) break;
+				if (q && O.hidden.has(q.id)) continue;   // (refused here: it stays on the others' phones, not on this one)
+				if (!q || !Number.isInteger(q.id) || q.id < 1 || !P.restaurants[q.f] || !Number.isInteger(q.b) || !B[q.b] || B[q.b].kind !== 'decker' || !(q.pay >= 0) || !(q.pay < 1000) || !(q.life > 0)) continue;
+				out.push(offerOf(q.id, P.restaurants[q.f], q.b, quarter(q.pay), Math.round(q.life))); nextId = Math.max(nextId, q.id + 1);
+			}
+			O.offers.length = 0; O.offers.push(...out);
+		},
+		pull(id) { const i = O.offers.findIndex((o) => o.id === id); return i < 0 ? null : O.offers.splice(i, 1)[0]; },
+		grant(id, ok, you) {
+			const o = O.asked; if (!o || o.id !== id) return null;
+			O.asked = null; O.pull(id);
+			return ok && O.canAccept() ? O.take(o, you) : null;
+		},
+		refuse(id) { const i = O.offers.findIndex((o) => o.id === id); if (i < 0) return false; O.offers.splice(i, 1); if (O.follow) { O.hidden.add(id); return true; } wait = Math.min(wait, 120); return true; },
 		tick(you) {
 			O.events = [];
 			if (O.over) return;
 			O.clock++;
 			if (O.called) return O.tickMaggie(you);
+			if (O.follow) return O.runClock();   // (the offers are another browser's to make and to age)
 			for (const o of [...O.offers]) if (--o.life <= 0) { O.offers.splice(O.offers.indexOf(o), 1); O.events.push({ k: 'gone', id: o.id }); }
 			if (O.offers.length < ORDER.OFFERS && --wait <= 0) { O.offers.push(make()); O.events.push({ k: 'offer' }); wait = Math.round(ORDER.OFFER_EVERY * 60 * O.sky.every); }
 			O.runClock();

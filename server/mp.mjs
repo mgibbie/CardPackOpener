@@ -4052,7 +4052,7 @@ export default async function handler(req, env) {
 	// a member who joins again gets the seat and ticket they had; a fifth is refused. Each write is a compare-and-set on `rev`.
 	// A room is for one game (a room made before rooms said so is Descent's). Flatlands' rooms are the same rows, so the
 	// relay checks their tickets the same way (descent-coop-check).
-	const coopGame = (g) => (g === 'flatlands' ? 'flatlands' : 'descent');
+	const coopGame = (g) => (g === 'flatlands' ? 'flatlands' : g === 'b333ps' ? 'b333ps' : 'descent');
 	// FLATLANDS co-op (Plans/FLATLANDS_PLAN.md stage 10): what a room's members hand each other before a session begins.
 	// Exact keys only, and only for a member of the room:
 	//   flcoop:<CODE>:c<seat>   {at, char}   that member's character (JSON text; the host's page checks it before it is let in)
