@@ -227,10 +227,20 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Businesses:** I propose a list (section 14) and the owner edits it.
 - **Next:** build the driving prototype (stage 0) on a hidden test page.
 
+**Made (owner, 2026-12-01, third round):**
+- **The driving: "Good, keep it."** The car's numbers stay as they are.
+- **Maggie wears blue jeans and trainers** below the sweatshirt.
+- **Beeps and Maggie live together, in Pawtucket.** One home: her order, the day's last, is the drive back to it.
+- **Hitting traffic: they crash and stop.** A car you hit spins out and sits in the road for a while, blocking it.
+- **Next: stage 2**, Beeps on foot.
+- **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
+- **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
+- **The phone:** not tried yet.
+
 **Still open:**
-1. The list of businesses (section 14), for the owner to cut and add to.
-2. Where Maggie lives, and where Beeps lives.
-3. The rate at which dollars become stars.
+1. Which street the home is on.
+2. The rate at which dollars become stars.
+3. How it runs on a real phone.
 
 ## 14. Businesses: a first list for the owner to edit
 

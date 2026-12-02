@@ -16,7 +16,7 @@ import { rng } from './rig.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
-const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], falls: null };
+const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], station: [14, 3.5, 6], armory: [11, 7, 9], school: [15, 5, 9], diner: [7, 2, 3.2], brewery: [12, 5, 8], falls: null };
 
 /** The corners of a turned rectangle (yaw: its own +Z points along (sin, cos)). */
 function corners(x, z, yaw, hx, hz) {

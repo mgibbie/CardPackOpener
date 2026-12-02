@@ -73,7 +73,7 @@ const J = JSON.stringify;
 	// and a driver can get between its landmarks, obeying the one-way streets
 	const at = R.landmarks.map((l) => RD.nodeNear(R, l.x, l.z)); let ok = 0, longest = 0;
 	for (const a of at) for (const b of at) { const r = RD.route(R, a, b); if (r) { ok++; longest = Math.max(longest, r.reduce((m, s) => m + R.edges[s.e].len, 0)); } }
-	A(R.landmarks.length >= 5 && ok === at.length * at.length && longest < 3000, `a driver can get from any of its ${R.landmarks.length} landmarks to any other (the longest drive: ${Math.round(longest)} m)`, J([ok, longest]));
+	A(R.landmarks.length === 13 && ok === at.length * at.length && longest < 3000, `a driver can get from any of its ${R.landmarks.length} landmarks to any other (the longest drive: ${Math.round(longest)} m)`, J([ok, longest]));
 	A(R.landmarks.every((l) => Math.abs(l.x) < R.half[0] && Math.abs(l.z) < R.half[1] && RD.nearest(R, l.x, l.z, 120)), 'every landmark is in the region and within 120 m of a road');
 	const one = R.edges.filter((e) => e.oneway), mw = R.edges.filter((e) => e.cls === 0);
 	A(mw.length > 5 && mw.every((e) => e.oneway) && one.length > mw.length, `the highway's two sides are one-way (${mw.length} edges), and so are ${one.length - mw.length} other stretches`);
