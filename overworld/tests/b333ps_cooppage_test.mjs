@@ -154,9 +154,11 @@ try {
 		await alice.page.keyboard.up('ArrowUp');
 		return far;
 	};
-	// (on HIS page her car is the solid thing, and it shoves his bicycle along: so she is measured against where he ends up)
+	// (on HIS page her car is the solid thing, and it shoves his bicycle along: so she is measured against where he ends up.
+	// How FAR she shoves him is not asked: on a slow machine (CI, 2026-12-02) she shoved him 9 m, past the 20 m at which the
+	// drive stops, still 2.8 m behind him. Were his bicycle not solid she would be at 20 m with him at 14: 6 m past him)
 	const along = await driveOn(), bNow = await where(bob), bAlong = (bNow.x - s0.x) * s0.dx + (bNow.z - s0.z) * s0.dz, aNow = { me: await where(alice), bob: bNow };
-	A(along > 2 && along < 19 && bAlong - along > 2 && bAlong - along < 4.5, 'the bicycle is solid: alice, with the gas held, never gets through it (she ends ' + (bAlong - along).toFixed(1) + ' m short of its middle, her bonnet against it)', J(aNow));
+	A(along > 2 && bAlong - along > 2 && bAlong - along < 4.5, 'the bicycle is solid: alice, with the gas held, never gets through it (she ends ' + (bAlong - along).toFixed(1) + ' m short of its middle, her bonnet against it)', J(aNow));
 	A(bAlong > 14.3, 'and on his page her car is solid too: it has shoved him ' + (bAlong - 14).toFixed(1) + ' m up the road');
 	await alice.D(() => { const C = window.__b333psCity; C.car.place(C.plan.start.x, 0.9, C.plan.start.z, C.plan.start.yaw); });
 	// on foot
