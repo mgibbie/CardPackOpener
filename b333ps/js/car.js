@@ -229,12 +229,17 @@ export function makeGround(R, world, half = 200, walls = true) {
 	if (walls) for (const [x, z, hx, hz] of [[half, 0, 1, half], [-half, 0, 1, half], [0, half, half, 1], [0, -half, half, 1]]) world.createCollider(R.ColliderDesc.cuboid(hx, 3, hz).setTranslation(x, 3, z).setFriction(0.1).setRestitution(0.2));
 	return floor;
 }
-/** A ramp: a slab `len` long and `wide`, rising `deg` degrees along +Z from where its low edge sits. -> its collider */
+/**
+ * A ramp: a solid wedge `wide` across, rising `deg` degrees along its own +Z from where its low edge sits, `len`
+ * long up the slope. Solid all the way down: a car that comes at it from behind or the side meets a wall, and can
+ * not get underneath (a slab left a gap there, and a car driven into it was jammed for good).
+ * -> its collider, with `.prism` = { x, z, yaw, run, wide, h } for whoever draws it
+ */
 export function makeRamp(R, world, x, z, yaw, len = 10, wide = 6, deg = 16) {
-	const a = deg * Math.PI / 180, th = 0.25;
-	// the slab's own middle, from its low edge: half its length along the slope
-	const cy = Math.sin(a) * len / 2 - Math.cos(a) * th, along = Math.cos(a) * len / 2 + Math.sin(a) * th;
-	const qy = yawQuat(yaw), qx = { x: Math.sin(-a / 2), y: 0, z: 0, w: Math.cos(-a / 2) };
-	const q = { x: qy.w * qx.x + qy.y * qx.z, y: qy.y * qx.w, z: -qy.y * qx.x, w: qy.w * qx.w };   // yaw, then the tilt about its own X
-	return world.createCollider(R.ColliderDesc.cuboid(wide / 2, th, len / 2).setTranslation(x + Math.sin(yaw) * along, cy, z + Math.cos(yaw) * along).setRotation(q).setFriction(1));
+	const a = deg * Math.PI / 180, run = Math.cos(a) * len, h = Math.sin(a) * len, w = wide / 2;
+	// in its own frame: the low edge on the ground at z = 0, the far end at z = run, as high as h
+	const pts = new Float32Array([-w, 0, 0, w, 0, 0, -w, 0, run, w, 0, run, -w, h, run, w, h, run]);
+	const collider = world.createCollider(R.ColliderDesc.convexHull(pts).setTranslation(x, 0, z).setRotation(yawQuat(yaw)).setFriction(1));
+	collider.prism = { x, z, yaw, run, wide, h };
+	return collider;
 }

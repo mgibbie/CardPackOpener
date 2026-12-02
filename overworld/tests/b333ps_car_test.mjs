@@ -89,6 +89,16 @@ const turning = (o) => { let was = o.car.heading(), tot = 0; return () => { let 
 	const o = fresh(); C.makeRamp(R, o.world, 0, 70, 0, 12, 8, 14); run(o, 30, {});
 	let top = 0, air = 0, landed = 0; run(o, 420, { gas: 1 }, () => { top = Math.max(top, o.car.pose().y); if (o.car.st.grounded === 0) air++; for (const e of o.car.events) if (e.k === 'land') landed = e.s; });
 	A(top > 2.5 && air / 60 > 0.4 && landed > 0.4 && upright(o) > 0.97 && o.car.speed > 20 && Math.abs(o.car.pose().x) < 3, `a ramp at speed: ${f(air / 60)} s in the air, ${f(top)} m up, and it lands on its wheels still going`, J([top, air, landed, upright(o)]));
+	// a ramp is solid to the ground: coming at it from behind is a wall, not a gap to be jammed in
+	// (the owner, 2026-12-01: "there was no reverse so I got stuck under the ramp": the car was wedged under a slab)
+	{
+		const b = fresh(); C.makeRamp(R, b.world, 0, 70, 0, 12, 8, 14); b.car.place(0, 0.9, 100, Math.PI); run(b, 30, {});
+		run(b, 240, { gas: 1 });
+		const hit = b.car.pose();
+		run(b, 180, { brake: 1 });
+		const out = b.car.pose();
+		A(hit.z > 80 && hit.y > 0.6 && out.z > hit.z + 8 && b.car.speed < -5, `driven flat out into the back of a ramp, it stops against it (not under it) and reverses away: ${f(out.z - hit.z)} m in 3 s`, J([hit.z, hit.y, out.z, b.car.speed]));
+	}
 	// a wall, head on, flat out: it stops, is not hurt, and drives away
 	const w = fresh(); w.world.createCollider(R.ColliderDesc.cuboid(30, 4, 1).setTranslation(0, 4, 200)); run(w, 30, {}); run(w, 500, { gas: 1 });
 	const stuck = w.car.pose();
