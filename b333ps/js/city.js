@@ -293,14 +293,16 @@ await startDrive({
 		const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FALL.N * 3), 3));
 		const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 0.16, fog: false }));
 		for (const m of [rain, snow]) { m.frustumCulled = false; m.visible = false; scene.add(m); }
-		const lights = [], look = { near: CLEAR.see[0], far: CLEAR.see[1], dim: 1, tint: new THREE.Color(CLEAR.tint), want: new THREE.Color(CLEAR.tint) };
+		const lights = [], look = { near: CLEAR.see[0], far: CLEAR.see[1], dim: 1, tint: new THREE.Color(CLEAR.tint), want: new THREE.Color(CLEAR.tint), t: 0 };
 		function drawSky(p, t) {
 			if (!scene.fog) return;
 			if (!lights.length) for (const c of scene.children) if (c.isLight) lights.push({ l: c, base: c.intensity });
 			// (ease to what the sky says; once there, be exactly there: a spell that has ended leaves nothing behind)
-			const ease = (now, want, snap) => (Math.abs(want - now) < snap ? want : now + (want - now) * 0.04);
+			// (by the clock, not by the frame: a slow phone's sky changes in the same three seconds)
+			const k = 1 - Math.pow(0.96, Math.min(30, Math.max(1, (t - look.t) * 60))); look.t = t;
+			const ease = (now, want, snap) => (Math.abs(want - now) < snap ? want : now + (want - now) * k);
 			look.near = ease(look.near, sky.see[0], 0.5); look.far = ease(look.far, sky.see[1], 0.5); look.dim = ease(look.dim, sky.dim, 0.004);
-			look.want.set(sky.tint); if (Math.abs(look.tint.r - look.want.r) + Math.abs(look.tint.g - look.want.g) + Math.abs(look.tint.b - look.want.b) < 0.006) look.tint.copy(look.want); else look.tint.lerp(look.want, 0.04);
+			look.want.set(sky.tint); if (Math.abs(look.tint.r - look.want.r) + Math.abs(look.tint.g - look.want.g) + Math.abs(look.tint.b - look.want.b) < 0.006) look.tint.copy(look.want); else look.tint.lerp(look.want, k);
 			scene.fog.near = look.near; scene.fog.far = look.far; scene.fog.color.copy(look.tint); if (scene.background && scene.background.isColor) scene.background.copy(look.tint);
 			for (const q of lights) q.l.intensity = q.base * look.dim;
 			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';

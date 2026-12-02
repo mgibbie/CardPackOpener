@@ -42,6 +42,7 @@ const PLAN = SK.planSky(DAYNO), SNOW = PLAN.spells[0], TRAP = PLAN.events.find((
 try {
 	const ctx = await browser.createBrowserContext(), page = await ctx.newPage();
 	await page.setViewport({ width: 1280, height: 720 });
+	if (process.env.SLOW) await page.emulateCPUThrottling(Number(process.env.SLOW));   // (to try it as a slow gate runner would run it)
 	const errors = [];
 	page.on('pageerror', (e) => errors.push(e.message));
 	page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
@@ -51,6 +52,8 @@ try {
 	const ready = (ms = 90000) => waitFor(() => F(() => !!window.__b333psCity && window.__b333psCity.frames().frames > 3), ms);
 	const popText = () => F(() => document.getElementById('b3-pop').textContent);
 	const chip = () => F(() => document.getElementById('b3-sky').textContent);
+	/** Wait for the game to run n more ticks (a slow machine's game runs slower than the wall clock). */
+	const ticks = async (n) => { const t0 = await F(() => window.__b333psCity.orders.clock); return waitFor(() => F((a) => window.__b333psCity.orders.clock >= a, t0 + n), 30000); };
 	const clockTo = (t) => F((t) => { window.__b333psCity.orders.clock = t; }, t);
 	const look = () => F(() => { const C = window.__b333psCity; return { ...C.look(), sky: C.sky(), wet: C.wet(), grip: C.car.tune.grip, brake: C.car.tune.brake, opay: C.orders.sky.pay, oslow: C.orders.sky.slow, oevery: C.orders.sky.every }; });
 	/** Put the car `back` metres before a spot on a road, facing along it, doing `speed`. */
@@ -74,9 +77,9 @@ try {
 	await runAt(cam, 14, 10);
 	await sleep(1500);
 	A(await F(() => window.__b333psCity.fines() === 0 && window.__b333psCity.cash() === 100), 'past the camera at about 20 mph: nothing');
-	await runAt(cam, 60, 0); await sleep(300);
+	await runAt(cam, 60, 0); await ticks(6);
 	await runAt(cam, 14, 26);
-	const flashed = await waitFor(() => F(() => window.__b333psCity.fines() > 0), 5000), said = await popText();
+	const flashed = await waitFor(() => F(() => window.__b333psCity.fines() > 0), 30000), said = await popText();
 	const f1 = await F(() => { const C = window.__b333psCity; return { fines: C.fines(), cash: C.cash(), ofines: C.orders.fines, tickets: C.orders.tickets, earned: C.orders.earned }; });
 	A(flashed && /^Flash! \d+ in a 25 {2}-\$\d+\.\d\d$/.test(said) && f1.fines >= LW.LAW.FINE && f1.fines <= LW.LAW.FINE_MAX && f1.cash === 100 - f1.fines && f1.ofines === f1.fines && f1.tickets === 1 && f1.earned === 0, 'past it fast: "' + said + '", off the dashboard and counted for the day', J(f1));
 	await sleep(1500);
@@ -89,10 +92,10 @@ try {
 	});
 	await sleep(700);
 	A(await F(() => window.__b333psCity.getOut()), 'stopped in the lane of ' + spot.street + ', Beeps gets out');
-	await waitFor(async () => /^Parked/.test(await popText()), 4000);
+	await waitFor(async () => /^Parked/.test(await popText()), 30000);
 	const warned = await popText(), counting = await chip();
 	A(warned === 'Parked in the road: a ticket in ' + LW.LAW.GRACE + ' s' && /Ticket in \d+ s/.test(counting), 'at once: "' + warned + '", and the corner counts it down', counting);
-	const ticketed = await waitFor(async () => /^Parking ticket/.test(await popText()), (LW.LAW.GRACE + 8) * 1000), tk = await popText();
+	const ticketed = await waitFor(async () => /^Parking ticket/.test(await popText()), (LW.LAW.GRACE + 75) * 1000)   /* (a slow machine's game runs slower than the clock on the wall) */, tk = await popText();
 	const f2 = await F(() => { const C = window.__b333psCity; return { fines: C.fines(), cash: C.cash(), tickets: C.orders.tickets }; });
 	A(ticketed && tk === 'Parking ticket  -$' + LW.LAW.PARKING.toFixed(2) && f2.fines === f1.fines + LW.LAW.PARKING && f2.cash === 100 - f2.fines && f2.tickets === 2 && await waitFor(async () => !/Ticket in/.test(await chip()), 2000), 'left there: "' + tk + '"', J(f2));
 	await shot('law_parking');
@@ -101,8 +104,8 @@ try {
 
 	// ---------- snow
 	await clockTo(SNOW.from - 20);
-	const began = await waitFor(() => F(() => window.__b333psCity.sky().weather === 'snow'), 5000), snowSaid = await popText();
-	await waitFor(() => F((n) => window.__b333psCity.look().far === n && Math.abs(window.__b333psCity.look().dim - 0.95) < 1e-9, SN.see[1]), 20000);
+	const began = await waitFor(() => F(() => window.__b333psCity.sky().weather === 'snow'), 30000), snowSaid = await popText();
+	await waitFor(() => F((n) => window.__b333psCity.look().far === n && Math.abs(window.__b333psCity.look().dim - 0.95) < 1e-9, SN.see[1]), 60000);
 	const chipAt = await F(() => { const r = document.getElementById('b3-sky').getBoundingClientRect(), m = document.getElementById('b3-map').getBoundingClientRect(); return r.top >= m.bottom && r.width > 20; });
 	A(chipAt, 'the line in the corner is under the map, not behind it');
 	const s1 = await look(), c1 = await chip(), dry = await F(() => ({ grip: window.__b333psCity.tune().grip, brake: window.__b333psCity.tune().brake }));
@@ -110,46 +113,46 @@ try {
 	A(s1.snow && !s1.rain && s1.near === SN.see[0] && s1.far === SN.see[1] && s1.tint === SN.tint.toLowerCase() && s1.lights.every((k) => Math.abs(k - SN.dim) < 0.01), 'it falls, the sky goes white, and you see ' + SN.see[1] + ' m', J(s1));
 	A(s1.wet === SN.grip && Math.abs(s1.grip - dry.grip * SN.grip) < 1e-9 && s1.brake < dry.brake && s1.opay === SN.pay && s1.oslow === SN.slow && /^Snow/.test(c1) && c1.includes('pay ×' + SN.pay), 'the tyres hold ' + SN.grip + ' of what they did, the app allows more time, and orders pay ' + SN.pay + ' times: "' + c1 + '"', J([s1.wet, s1.grip, s1.brake, s1.opay]));
 	const paid = await F(() => { const C = window.__b333psCity, O = C.orders; O.offers.length = 0; return true; });
-	await waitFor(() => F(() => window.__b333psCity.orders.offers.length > 0), 12000);
+	await waitFor(() => F(() => window.__b333psCity.orders.offers.length > 0), 40000);
 	await shot('law_snow');
 	// (the tune panel still shows the car's own numbers, not the wet ones)
 	A(paid && dry.grip === 2.2, 'the car\'s own numbers are untouched: its grip is still ' + dry.grip + ' on the panel');
 	await clockTo(SNOW.to - 20);
-	const over = await waitFor(() => F(() => window.__b333psCity.sky().weather === 'clear'), 5000), overSaid = await popText();
-	const back = await waitFor(() => F((c) => { const L = window.__b333psCity.look(); return L.near === c.see[0] && L.far === c.see[1] && L.tint === c.tint && L.dim === 1; }, CLEAR), 20000);
+	const over = await waitFor(() => F(() => window.__b333psCity.sky().weather === 'clear'), 30000), overSaid = await popText();
+	const back = await waitFor(() => F((c) => { const L = window.__b333psCity.look(); return L.near === c.see[0] && L.far === c.see[1] && L.tint === c.tint && L.dim === 1; }, CLEAR), 60000);
 	const s2 = await look(), c2 = await chip();
 	A(over && (overSaid === SN.ends || /Speed trap/.test(overSaid)), 'the snow stops', overSaid);
 	A(back && !s2.snow && !s2.rain && s2.lights.every((k) => k === 1) && s2.wet === 1 && s2.grip === dry.grip && s2.brake === dry.brake && s2.oslow === 1 && !/Snow/.test(c2), 'and it leaves nothing behind: the fog, the light, the sky\'s colour and the tyres are exactly what they were', J(s2));
 
 	// ---------- a speed trap
 	await clockTo(TRAP.from - 20 < SNOW.to ? Math.max(TRAP.from, SNOW.to) + 5 : TRAP.from - 20);
-	const trapped = await waitFor(() => F(() => !!window.__b333psCity.law.trap), 5000);
+	const trapped = await waitFor(() => F(() => !!window.__b333psCity.law.trap), 30000);
 	const t1 = await F(() => { const C = window.__b333psCity, t = C.law.trap; return { t, vis: C.cruiser.visible, at: [C.cruiser.position.x, C.cruiser.position.z], chip: document.getElementById('b3-sky').textContent, far: Math.min(...C.cameras.map((c) => Math.hypot(c.x - t.x, c.z - t.z))) }; });
 	A(trapped && t1.vis && t1.at[0] === t1.t.px && t1.at[1] === t1.t.pz && t1.chip.includes('Speed trap: ' + t1.t.street) && t1.far > 100, 'a speed trap: a cruiser stands by ' + t1.t.street + ', and the corner says where', J(t1));
 	const before = await F(() => window.__b333psCity.fines());
 	await runAt(t1.t, 12, 0); await sleep(1600); await shot('law_trap');
 	await runAt(t1.t, 14, 26);
-	const caught = await waitFor(() => F((b) => window.__b333psCity.fines() > b, before), 5000), trapSaid = await popText();
+	const caught = await waitFor(() => F((b) => window.__b333psCity.fines() > b, before), 30000), trapSaid = await popText();
 	A(caught && /^Speed trap! \d+ in a 25 {2}-\$/.test(trapSaid) && await F(() => window.__b333psCity.orders.tickets === 3), 'through it fast: "' + trapSaid + '"');
 	await clockTo(TRAP.to - 20);
-	const gone = await waitFor(() => F(() => window.__b333psCity.law.trap === null && !window.__b333psCity.cruiser.visible), 5000);
+	const gone = await waitFor(() => F(() => window.__b333psCity.law.trap === null && !window.__b333psCity.cruiser.visible), 30000);
 	const f3 = await F(() => window.__b333psCity.fines());
 	await runAt(t1.t, 14, 26); await sleep(1500);
 	A(gone && await F(() => window.__b333psCity.fines()) === f3 && !/Speed trap/.test(await chip()), 'it packs up: the cruiser is gone, and the same pass costs nothing');
 
 	// ---------- a dinner rush
 	await clockTo(RUSH.from - 20);
-	const rushOn = await waitFor(() => F(() => window.__b333psCity.sky().event === 'rush'), 5000), r1 = await look(), rc = await chip(), want = SK.skyAt(PLAN, RUSH.from + 5);
+	const rushOn = await waitFor(() => F(() => window.__b333psCity.sky().event === 'rush'), 30000), r1 = await look(), rc = await chip(), want = SK.skyAt(PLAN, RUSH.from + 5);
 	A(rushOn && r1.oevery === SK.SKY.EVENTS.rush.every && Math.abs(r1.opay - want.pay) < 1e-9 && r1.opay >= SK.SKY.EVENTS.rush.pay && rc.includes('Dinner rush') && rc.includes('pay ×'), 'a dinner rush: offers come sooner and pay ' + r1.opay + ' times: "' + rc + '"', J(r1));
 	await clockTo(RUSH.to - 20);
-	const rushOff = await waitFor(() => F(() => window.__b333psCity.sky().event !== 'rush'), 5000), r2 = await look(), want2 = SK.skyAt(PLAN, RUSH.to + 5);
+	const rushOff = await waitFor(() => F(() => window.__b333psCity.sky().event !== 'rush'), 30000), r2 = await look(), want2 = SK.skyAt(PLAN, RUSH.to + 5);
 	A(rushOff && r2.oevery === want2.every && Math.abs(r2.opay - want2.pay) < 1e-9 && !/Dinner rush/.test(await chip()), 'and then it is over');
 
 	// ---------- the day's end, in the snow
 	await F((t) => { const C = window.__b333psCity; C.orders.clock = t; C.orders.callIt(); }, SNOW.from + 30);
-	await waitFor(() => F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true && window.__b333psCity.sky().weather === 'snow'; }), 8000);
+	await waitFor(() => F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true && window.__b333psCity.sky().weather === 'snow'; }), 30000);
 	await F(() => { const C = window.__b333psCity, n = C.orders.now; C.place.act(n.from.door); C.place.act(C.places.home.door); });
-	await waitFor(() => F(() => window.__b333psCity.dayOpen()), 4000);
+	await waitFor(() => F(() => window.__b333psCity.dayOpen()), 30000);
 	const rows = await F(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent])), fin = await F(() => ({ fines: window.__b333psCity.fines(), pending: window.__b333psCity.pending() }));
 	const row = rows.find((r) => /^Tickets/.test(r[0])), dayRow = rows.find((r) => r[0] === 'The day');
 	A(row && row[0] === 'Tickets (3)' && row[1] === '-$' + fin.fines.toFixed(2) && dayRow[1] === '-$' + fin.fines.toFixed(2) && fin.pending.cash === 100 - fin.fines, 'the day\'s screen: "Tickets (3)  ' + (row && row[1]) + '", off the day, and off what will be saved', J([rows, fin.pending]));
@@ -157,13 +160,13 @@ try {
 	await F(() => document.getElementById('b3-day-sleep').click());
 	await waitFor(() => F(() => !window.__b333psCity.dayOpen()), 3000);
 	const morning = await popText();
-	const clean = await waitFor(() => F((c) => { const C = window.__b333psCity, L = C.look(); return C.sky().weather === 'clear' && L.near === c.see[0] && L.far === c.see[1] && L.tint === c.tint && !L.snow && C.wet() === 1; }, CLEAR), 20000);
+	const clean = await waitFor(() => F((c) => { const C = window.__b333psCity, L = C.look(); return C.sky().weather === 'clear' && L.near === c.see[0] && L.far === c.see[1] && L.tint === c.tint && !L.snow && C.wet() === 1; }, CLEAR), 60000);
 	const m = await F(() => { const C = window.__b333psCity; return { day: C.save().day, plan: C.skyPlan().day, cash: C.cash(), kept: JSON.parse(localStorage.getItem('b333ps_save_v1')).cash, fines: C.fines(), ofines: C.orders.fines, tickets: C.orders.tickets, clock: C.orders.clock, trap: C.law.trap, grip: C.car.tune.grip }; });
 	A(morning === 'Day ' + (DAYNO + 1) && clean && m.day === DAYNO + 1 && m.plan === DAYNO + 1 && m.cash === 100 - fin.fines && m.kept === m.cash && m.fines === 0 && m.ofines === 0 && m.tickets === 0 && m.clock < 3000 && m.trap === null && m.grip === dry.grip, 'slept in the snow: the morning says only "' + morning + '", and it is dry, clear and clean, with the fines paid', J(m));
 
 	// ---------- calm: what the tests of other things ask for
 	await F(() => window.__b333psCity.calm());
-	await runAt(cam, 60, 0); await sleep(300); await runAt(cam, 14, 26); await sleep(1500);
+	await runAt(cam, 60, 0); await ticks(6); await runAt(cam, 14, 26); await sleep(1500);
 	A(await F(() => { const C = window.__b333psCity; return C.fines() === 0 && C.skyPlan().spells.length === 0 && C.skyPlan().events.length === 0; }), 'calm(): no camera fines, and a sky with nothing in it');
 
 	A(errors.length === 0, 'no page errors', J(errors.slice(0, 4)));
