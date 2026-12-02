@@ -1,6 +1,7 @@
 // b333ps_citypage_test.mjs — b333ps simulator, stage 1: Pawtucket's page (b333ps/city.html), in a real browser.
 //   it loads the road map, lays the city out, draws it, and says whose map data it is
 //   the dashboard names the street you are on; the corner map shows the streets round you, with the stop on it
+//   there is traffic: other cars on the streets, moving, drawn
 //   the car drives off down Main Street on the keys, on a controller and by touch (the same shell as the test lot)
 //   the whole city is drawn in a few dozen calls, and a frame's drawing is quick
 //   it fits a phone, upright and on its side
@@ -62,6 +63,13 @@ try {
 	A(c.tones >= 4 && c.green > 20, 'the corner map shows the streets round you and the green stop', J([c.tones, c.green]));
 	A(c.f.calls < 60 && c.f.triangles > 40000, `the whole city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles)`, J(c.f));
 	await d.shot('city_start');
+
+	// ---------- the other cars
+	const t0 = await d.F(() => window.__b333psCity.traffic.cars.map((q) => [q.id, q.x, q.z]));
+	await sleep(2500);
+	const t1 = await d.F(() => { const C = window.__b333psCity, drawn = C.scene.children.filter((m) => m.isInstancedMesh && m.count > 0 && m.count <= 40 && m.instanceMatrix.count === 40).map((m) => m.count); return { cars: C.traffic.cars.map((q) => [q.id, q.x, q.z, q.v]), drawn }; });
+	const moved = t1.cars.filter((q) => { const was = t0.find((w) => w[0] === q[0]); return was && Math.hypot(q[1] - was[1], q[2] - was[2]) > 3; }).length;
+	A(t0.length >= 20 && moved >= 10 && t1.drawn.length === 2 && t1.drawn.every((n) => n === t1.cars.length), `there is traffic: ${t1.cars.length} other cars on the streets, ${moved} of them on the move in the first seconds, each drawn`, J([t0.length, moved, t1.drawn]));
 
 	// ---------- the keys: off down Main Street; the street's name changes as you go
 	const s0 = await d.state();
