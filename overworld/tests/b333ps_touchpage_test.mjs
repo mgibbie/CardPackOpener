@@ -1,0 +1,86 @@
+// b333ps_touchpage_test.mjs — b333ps simulator on a phone, by touch (b333ps/city.html; shell.js and css/lot.css).
+// Regression (owner, 2026-12-02, playing on an iPhone): "I keep selecting/highlighting the text inside the buttons...
+// also there needs to be a way to reverse." A pedal held down made the phone highlight its word and offer Copy, which
+// also let go of the pedal: so the brake, which is reverse when held with the car stopped, never got to reverse.
+//   nothing selects   no pedal, button or dashboard text can be selected; a long press brings no menu and starts no
+//                     selection; a touch on a pedal is not handed to the browser. The boxes of numbers still take typing
+//   reverse           stopped, the brake pedal says "Reverse"; held, the car backs up; moving forwards it says "Brake"
+//   node overworld/tests/b333ps_touchpage_test.mjs
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/opt/chrome/chrome'].find((p) => fs.existsSync(p));
+const PORT = 9705;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const J = JSON.stringify, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(100); } return false; }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
+const server = http.createServer((req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	if (u.startsWith('/api/')) { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+	fs.readFile(path.join(ROOT, u), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(u)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise((r) => server.listen(PORT, r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+try {
+	const page = await browser.newPage();
+	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+	const errors = [];
+	page.on('pageerror', (e) => errors.push(e.message));
+	await page.evaluateOnNewDocument(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch (e) { /* ignore */ } });
+	await page.goto(`http://localhost:${PORT}/b333ps/city.html`, { waitUntil: 'domcontentloaded' });
+	A(await waitFor(() => page.evaluate(() => !!window.__b333psCity && window.__b333psCity.frames().frames > 3), 90000), 'the page loads on a phone');
+	await page.evaluate(() => window.__b333psCity.calm());
+	const F = (fn, ...a) => page.evaluate(fn, ...a);
+	// a finger on the gas shows the touch controls
+	const gas = await page.$('.b3-tb-gas'), gb = await gas.boundingBox();
+	await page.touchscreen.touchStart(gb.x + gb.width / 2, gb.y + gb.height / 2); await sleep(200); await page.touchscreen.touchEnd();
+	A(await F(() => document.body.classList.contains('b3-touch-on')), 'a finger on Gas brings up the touch controls');
+
+	// ---------- nothing selects
+	const sel = await F(() => {
+		const ids = ['.b3-tb-gas', '.b3-tb-brake', '.b3-tb-drift', '#b3-wheel', '#b3-phone-btn', '#b3-out-btn', '#b3-menu-btn', '#b3-back-btn', '#b3-task', '#b3-tips', '#b3-mph', '#b3-credit'];
+		const out = {};
+		for (const q of ids) { const el = document.querySelector(q), cs = getComputedStyle(el); out[q] = [cs.userSelect || cs.webkitUserSelect, cs.webkitTouchCallout || '(unsupported here)']; }
+		// try to select a pedal's word, as a long press does
+		const g = document.querySelector('.b3-tb-gas'), s = getSelection(); s.removeAllRanges(); const r = document.createRange(); r.selectNodeContents(g); s.addRange(r);
+		const picked = s.toString(); s.removeAllRanges();
+		return { out, picked };
+	});
+	A(Object.values(sel.out).every((v) => v[0] === 'none') && sel.picked === '', 'no pedal, button or dashboard text can be selected (a pedal\'s word, selected by force, comes back empty)', J(sel));
+	const events = await F(() => {
+		const fire = (el, type, init) => { const e = new Event(type, { bubbles: true, cancelable: true, ...init }); el.dispatchEvent(e); return e.defaultPrevented; };
+		const g = document.querySelector('.b3-tb-brake'), box = document.querySelector('#b3-tune input') || (() => { const i = document.createElement('input'); document.body.append(i); return i; })();
+		return { menu: fire(g, 'contextmenu'), menuHud: fire(document.getElementById('b3-task'), 'contextmenu'), start: fire(g, 'selectstart'), touch: fire(g, 'touchstart'), wheel: fire(document.getElementById('b3-wheel'), 'touchstart'), inMenu: fire(box, 'contextmenu'), inStart: fire(box, 'selectstart'), inSel: getComputedStyle(box).userSelect || getComputedStyle(box).webkitUserSelect };
+	});
+	A(events.menu && events.menuHud && events.start && events.touch && events.wheel, 'a long press on a pedal brings no menu and starts no selection, and the touch is not handed to the browser', J(events));
+	A(!events.inMenu && !events.inStart && events.inSel !== 'none', 'a box of numbers still takes a selection and its menu: it is typed into', J(events));
+
+	// ---------- reverse
+	await F(() => { const C = window.__b333psCity; C.car.place(C.plan.start.x, 0.9, C.plan.start.z, C.plan.start.yaw); });
+	await waitFor(() => F(() => document.querySelector('.b3-tb-brake').textContent === 'Reverse'), 10000);
+	const stopped = await F(() => ({ word: document.querySelector('.b3-tb-brake').textContent, label: document.querySelector('.b3-tb-brake').getAttribute('aria-label'), speed: window.__b333psCity.state().speed }));
+	A(stopped.word === 'Reverse' && stopped.label === 'Reverse' && Math.abs(stopped.speed) < 0.6, 'stopped, the brake pedal says "Reverse"', J(stopped));
+	const br = await page.$('.b3-tb-brake'), bb = await br.boundingBox(), at0 = await F(() => { const C = window.__b333psCity, p = C.car.pose(), s = C.plan.start; return (p.x - s.x) * Math.sin(s.yaw) + (p.z - s.z) * Math.cos(s.yaw); });
+	await page.touchscreen.touchStart(bb.x + bb.width / 2, bb.y + bb.height / 2);
+	const backing = await waitFor(() => F(() => window.__b333psCity.state().speed < -3), 30000);
+	const held = await F(() => ({ down: document.querySelector('.b3-tb-brake').classList.contains('b3-down'), word: document.querySelector('.b3-tb-brake').textContent, picked: getSelection().toString() }));
+	await page.touchscreen.touchEnd();
+	const at1 = await F(() => { const C = window.__b333psCity, p = C.car.pose(), s = C.plan.start; return (p.x - s.x) * Math.sin(s.yaw) + (p.z - s.z) * Math.cos(s.yaw); });
+	A(backing && held.down && held.word === 'Reverse' && held.picked === '' && at1 < at0 - 1, 'a finger held on it: the car backs up (' + (at0 - at1).toFixed(1) + ' m), the pedal stays down, and nothing is selected', J([held, at0, at1]));
+	await F(() => { const C = window.__b333psCity, s = C.plan.start; C.car.place(s.x, 0.9, s.z, s.yaw); C.car.body.setLinvel({ x: Math.sin(s.yaw) * 12, y: 0, z: Math.cos(s.yaw) * 12 }, true); });
+	const fwd = await waitFor(() => F(() => window.__b333psCity.state().speed > 4 && document.querySelector('.b3-tb-brake').textContent === 'Brake'), 10000);
+	A(fwd, 'going forwards it says "Brake" again');
+	A(errors.length === 0, 'no page errors', J(errors.slice(0, 3)));
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+
+await browser.close(); server.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

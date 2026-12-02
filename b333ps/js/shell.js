@@ -192,6 +192,8 @@ export async function startDrive({ hook, makePlace }) {
 		// the buttons say what they do now
 		const word = mode === 'foot' ? (nearCar() ? 'Get in' : (place.near && place.near(walker)) || 'Act') : 'Drift', db = document.querySelector('.b3-tb-drift'), ob = $('b3-out-btn');
 		if (db.textContent !== word) db.textContent = word;
+		// (held with the car stopped, the brake is reverse: the pedal says so then, so that nobody has to be told)
+		{ const bb = document.querySelector('.b3-tb-brake'), bw = mode === 'drive' && car.speed < 0.6 ? 'Reverse' : mode === 'foot' ? 'Back up' : 'Brake'; if (bb && bb.textContent !== bw) { bb.textContent = bw; bb.setAttribute('aria-label', bw === 'Brake' ? 'Brake and reverse' : bw); } }
 		ob.hidden = mode !== 'drive';
 		const meter = $('b3-meter'), boosting = car.st.boost > 0;
 		meter.classList.toggle('b3-boost', boosting);
@@ -270,6 +272,10 @@ export async function startDrive({ hook, makePlace }) {
 			b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 		}
 		canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') touchOn(); });
+		// a long press is a pedal held, not a request for the browser's menu or a selection (the stylesheet says the same)
+		const typing = (e) => e.target && e.target.closest && e.target.closest('input, textarea');
+		for (const ev of ['contextmenu', 'selectstart']) document.addEventListener(ev, (e) => { if (!typing(e)) e.preventDefault(); });
+		for (const el of [wheel, ...document.querySelectorAll('.b3-tb[data-b]')]) el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 		$('b3-back-btn').addEventListener('click', backOnLot);
 		$('b3-out-btn').addEventListener('click', () => getOut());
 	}
