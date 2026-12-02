@@ -22,6 +22,7 @@ export const DAY = Object.freeze({
 	VERSION: 1, KEY: 'b333ps_save_v1',
 });
 const quarter = (n) => Math.round(n * 4) / 4;
+export const MOODS = Object.freeze(Object.keys(DAY.MOOD));
 
 /** Experience needed to finish step i (0-based). */
 export const stepNeeds = (i) => DAY.STEP + DAY.STEP_MORE * i;
