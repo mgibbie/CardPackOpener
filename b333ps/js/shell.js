@@ -8,7 +8,7 @@
 //   touch        a wheel under the left thumb, Drift / Brake / Gas under the right
 //
 //   const page = await startDrive({ hook: '__b333psLot', makePlace });
-//   makePlace({ THREE, R, world, scene, flat, tune }) -> a PLACE (it may be async):
+//   makePlace({ THREE, R, world, scene, flat, tune, pop(text), spill(dollars) }) -> a PLACE (it may be async):
 //     start { x, z, yaw }        where the car begins, and is put back
 //     marks [{ x, z }]           the places to stop on, in turn (lotmap.js makeRun)
 //     par?(from, mark) -> s      how long a Speedy stop may take (default: by the straight distance)
@@ -48,7 +48,8 @@ export async function startDrive({ hook, makePlace }) {
 	const sun = new THREE.DirectionalLight('#fff3d6', 1.5); sun.position.set(60, 120, 30); scene.add(sun);
 	const flat = (color) => new THREE.MeshLambertMaterial({ color, flatShading: true });
 
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow });
+	// (a place may say something on the dashboard, and take tips away: a crash spills them)
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, pop: (text) => pop(text), spill: (n) => { tips = Math.max(0, tips - n); } });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());

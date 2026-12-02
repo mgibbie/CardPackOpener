@@ -42,11 +42,11 @@ const corners = (b) => { const s = Math.sin(b.yaw), c = Math.cos(b.yaw); return 
 	// every one faces a street, set back behind the pavement
 	let faced = 0;
 	for (const b of B) { if (b.name) continue; const fx = b.x - Math.sin(b.yaw) * (b.hz + CITY.SIDEWALK + 1), fz = b.z - Math.cos(b.yaw) * (b.hz + CITY.SIDEWALK + 1), n = RD.nearest(R, fx, fz, 20); if (n && n.d < R.edges[n.e].w / 2 + 2) faced++; }
-	A(faced > (B.length - 5) * 0.97, `each faces its street from behind the pavement (${faced} of ${B.length - 5})`);
+	A(faced > (B.length - 12) * 0.97, `each faces its street from behind the pavement (${faced} of ${B.length - 12})`);
 	const deckers = B.filter((b) => b.kind === 'decker'), shops = B.filter((b) => b.kind === 'shop'), dist = (b) => Math.hypot(b.x, b.z), avg = (l, f) => l.reduce((n, b) => n + f(b), 0) / l.length;
 	A(deckers.every((b) => Math.abs(b.hy * 2 - 3 * CITY.FLOOR) < 0.01) && avg(shops, dist) < avg(deckers, dist) - 60 && Math.max(...shops.map((b) => b.hy * 2)) > 5 * CITY.FLOOR, `a triple-decker is three floors; shops gather in the middle of town (${Math.round(avg(shops, dist))} m out on average, against ${Math.round(avg(deckers, dist))}), and the tallest are there`);
 	const named = B.filter((b) => b.name), far = named.map((b) => { const l = R.landmarks.find((q) => q.name === b.name); return Math.round(Math.hypot(b.x - l.x, b.z - l.z)); });
-	A(named.length === 5 && named.some((b) => b.name === 'Slater Mill') && named.some((b) => b.name === 'City Hall') && Math.max(...far) < 100, `the landmarks stand within 100 m of their real places, by name: ${named.map((b, i) => b.name + ' (' + far[i] + ' m)').join(', ')}`);
+	A(named.length === 12 && named.some((b) => b.name === 'Slater Mill') && named.some((b) => b.name === 'Modern Diner') && Math.max(...far) < 100, `the landmarks stand within 100 m of their real places, by name: ${named.map((b, i) => b.name + ' (' + far[i] + ' m)').join(', ')}`);
 }
 // ---------------------------------------------------------------- the water
 {

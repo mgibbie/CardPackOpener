@@ -77,6 +77,30 @@ const plain = () => { const world = C.makeWorld(Rapier); C.makeGround(Rapier, wo
 	const b = setup(), car2 = put(b.T, b.world, 20), across = { x: P.x + P.dz * E.w / 4, z: P.z - P.dx * E.w / 4 };
 	for (let t = 0; t < 420; t++) { b.T.step(across); b.world.step(); }
 	A(car2.s > 75 + 10 && car2.v > TRAFFIC.PACE[E.cls] * 0.8, 'you are on the other side of the street: it goes by without slowing');
+	// hit one and it crashes: knocked on the way you were going, spinning, then sitting in the road while the car
+	// behind it queues; after a while it drives on (owner, 2026-12-01: "they crash and stop")
+	{
+		const k = setup(), front = put(k.T, k.world, 90), behind = put(k.T, k.world, 30); behind.id = 98;
+		const S = RD.pointAt(R, E.i, 70), mine = C.makeCar(Rapier, k.world, { x: S.x - S.dz * E.w / 4, z: S.z + S.dx * E.w / 4, yaw: Math.atan2(S.dx, S.dz), y: 0.9 });
+		const ev = [], yaw0 = front.yaw; let hitAt = null, through = false;
+		const tick = (gas) => { mine.step({ gas }); const p = mine.body.translation(), v = mine.body.linvel(); k.T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z }); k.world.step(); ev.push(...k.T.events); if (!hitAt && k.T.events.length) hitAt = { x: front.x, z: front.z, speed: mine.speed }; const q = mine.pose(); if (Math.hypot(q.x - front.x, q.z - front.z) < 1.2) through = true; };
+		front.v = 6; behind.v = 0;
+		for (let t = 0; t < 200 && !hitAt; t++) tick(1);
+		for (let t = 0; t < 90; t++) tick(0);
+		const slid = hitAt ? Math.hypot(front.x - hitAt.x, front.z - hitAt.z) : 0, spun = Math.abs(front.yaw - yaw0);
+		A(ev.length === 1 && ev[0].k === 'crash' && ev[0].id === 99 && hitAt.speed > 8 && k.T.stats.crashes === 1, `driven into the back of a car at ${hitAt ? Math.round(hitAt.speed * 2.237) : 0} mph: one crash, said once`, J([ev, hitAt]));
+		A(front.crash && slid > 1.5 && slid < 14 && spun > 0.5 && front.v === 0 && !through, `the car that was hit is knocked ${slid.toFixed(1)} m on, spun round, and sits there; yours did not go through it`, J([slid, spun, through]));
+		const where = { x: front.x, z: front.z };
+		for (let t = 0; t < 300; t++) { k.T.step(null); k.world.step(); }
+		A(front.crash && Math.hypot(front.x - where.x, front.z - where.z) < 0.01 && behind.v < 3 && behind.s < front.s - 4 && behind.s > 60, 'five seconds on it has not moved, and the car behind it has pulled up behind it', J([behind.s, behind.v, front.s]));
+		for (let t = 0; t < 60 * (TRAFFIC.WRECKED + 4); t++) { k.T.step(null); k.world.step(); }
+		A(!front.crash && front.v > 3 && behind.v > 3, 'after a while it finds its lane again and drives on, and so does the queue');
+		// a gentle touch is not a crash
+		const g = setup(), slow = put(g.T, g.world, 90); slow.v = 0; const hold = slow.s;
+		const S2 = RD.pointAt(R, E.i, 82), soft = C.makeCar(Rapier, g.world, { x: S2.x - S2.dz * E.w / 4, z: S2.z + S2.dx * E.w / 4, yaw: Math.atan2(S2.dx, S2.dz), y: 0.9 });
+		for (let t = 0; t < 200; t++) { slow.v = 0; slow.s = hold; soft.step({ gas: soft.speed < 2.5 ? 0.4 : 0 }); const p = soft.body.translation(), v = soft.body.linvel(); g.T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z }); g.world.step(); }
+		A(g.T.stats.crashes === 0 && !slow.crash, 'nudging one at walking pace is not a crash');
+	}
 	// it is solid: your car, driven into the back of it, is stopped by it and does not go through
 	const c = setup(), car3 = put(c.T, c.world, 80); car3.v = 0;
 	const S = RD.pointAt(R, E.i, 62), mine = C.makeCar(Rapier, c.world, { x: S.x - S.dz * E.w / 4, z: S.z + S.dx * E.w / 4, yaw: Math.atan2(S.dx, S.dz), y: 0.9 });

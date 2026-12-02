@@ -23,10 +23,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const REGIONS = {
 	pawtucket: {
 		name: 'Pawtucket', bbox: [41.862, -71.405, 41.892, -71.365], scale: 0.42,
-		// places a player should be able to find (real coordinates, from memory: approximate, for the owner to correct)
+		// places a player should be able to find: real coordinates, looked up on OpenStreetMap (Nominatim, 2026-12-01).
+		// (The falls are at the Main Street bridge beside Slater Mill: placed there by hand, as the search found no entry.)
 		landmarks: [
-			['Slater Mill', 41.8777, -71.3826, 'mill'], ['City Hall', 41.8789, -71.3832, 'hall'], ['Pawtucket Falls', 41.8771, -71.3822, 'falls'],
-			['McCoy Stadium (the old site)', 41.8733, -71.3703, 'stadium'], ['The Library', 41.8781, -71.3856, 'library'], ['Memorial Hospital', 41.8702, -71.3772, 'hospital'],
+			['Slater Mill', 41.8776039, -71.3824532, 'mill'], ['City Hall', 41.8789566, -71.3821168, 'hall'], ['Pawtucket Falls', 41.8771, -71.3826, 'falls'],
+			['McCoy Stadium (the old site)', 41.8729238, -71.3699334, 'stadium'], ['The Library', 41.8785434, -71.3841382, 'library'], ['Memorial Hospital', 41.870295, -71.3762369, 'hospital'],
+			['Pawtucket/Central Falls Station', 41.878771, -71.3919972, 'station'], ['The Armory', 41.8800349, -71.3799272, 'armory'], ['Tolman High', 41.880409, -71.3805451, 'school'],
+			['Shea High', 41.8652778, -71.3882045, 'school'], ['St. Raphael Academy', 41.8767532, -71.3765414, 'school'], ['Modern Diner', 41.8688469, -71.3869028, 'diner'], ['The Guild', 41.8770647, -71.3892081, 'brewery'],
 		],
 	},
 };

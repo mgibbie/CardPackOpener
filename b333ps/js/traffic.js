@@ -7,9 +7,12 @@
 // its way. It does not swerve and it does not hurry.
 // They live near you: a car left far behind is taken away, and new ones appear ahead, out of sight.
 // A car is a solid thing that goes where it is put (a kinematic body): you bounce off it; it does not bounce off you.
+// HIT ONE (owner, 2026-12-01: "they crash and stop") and it is knocked the way you were going, spins, and sits where
+// it ends up for a while, in the road: the cars behind it queue. Then it finds its lane again and drives on.
 //
 //   const T = makeTraffic(Rapier, world, R, { count: 26, seed: 7 });
-//   T.step(you)                 once a tick (1/60 s). you: { x, z } (your car), or null
+//   T.step(you)                 once a tick (1/60 s). you: { x, z, vx?, vz? } (your car, and how it is moving), or null
+//   T.events                    what happened this tick: [{ k: 'crash', id, speed }]
 //   T.cars [{ x, z, yaw, v, e, rev, tone, ... }]
 import { pointAt } from './roads.js';
 import { rng } from './rig.js';
@@ -22,6 +25,7 @@ export const TRAFFIC = Object.freeze({
 	HALF: Object.freeze([0.85, 0.62, 1.95]),   // a car's half sizes
 	NEAR: 95, FAR: 330,                     // metres from you: new cars appear no nearer than NEAR; a car past FAR is taken away
 	JUNCTION: 9,                            // metres from a junction at which a car asks for its turn
+	HIT: 4.5, SLIDE: 0.75, WRECKED: 9,      // m/s you must be doing for a touch to be a crash; seconds a hit car slides and spins; seconds it then sits there
 	YOU_AHEAD: 13, YOU_BESIDE: 2.3,         // you are "in its way" within this far ahead and this far to either side
 	CROSS: 11,                              // metres ahead within which a car crossing its path is given way to
 });
@@ -61,13 +65,31 @@ export function makeTraffic(Rapier, world, R, opts = {}) {
 	function remove(c) { world.removeRigidBody(c.body); for (const [n, who] of holds) if (who === c) holds.delete(n); cars.splice(cars.indexOf(c), 1); }
 
 	const T = {
-		cars, holds, stats: { spawned: 0, removed: 0 },
+		cars, holds, stats: { spawned: 0, removed: 0, crashes: 0 }, events: [],
 		step(you) {
+			T.events = [];
 			// who is where: the cars on each edge, each way, in order
 			const lanes = new Map();
 			for (const c of cars) { const k = c.e + (c.rev ? 'r' : 'f'); if (!lanes.has(k)) lanes.set(k, []); lanes.get(k).push(c); }
 			for (const list of lanes.values()) list.sort((a, b) => a.s - b.s);
 			for (const c of cars) {
+				// ---- hit by you: knocked along the way you were going, spinning; then it sits there; then it drives on
+				if (!c.crash && you && you.vx !== undefined) {
+					const sp = Math.hypot(you.vx, you.vz), fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), ax = you.x - c.x, az = you.z - c.z, along = ax * fx + az * fz, side = ax * fz - az * fx;
+					if (sp > TRAFFIC.HIT && Math.abs(along) < TRAFFIC.HALF[2] + 2.15 && Math.abs(side) < TRAFFIC.HALF[0] + 1.15 && you.vx * -ax + you.vz * -az > 0) {
+						c.crash = { t: TRAFFIC.SLIDE + TRAFFIC.WRECKED, vx: you.vx * 0.45, vz: you.vz * 0.45, spin: (side * along >= 0 ? 1 : -1) * Math.min(9, 2 + sp * 0.25) };
+						c.v = 0; T.stats.crashes++; T.events.push({ k: 'crash', id: c.id, speed: sp });
+					}
+				}
+				if (c.crash) {
+					const k = c.crash; k.t -= DT;
+					if (k.t > TRAFFIC.WRECKED) { c.x += k.vx * DT; c.z += k.vz * DT; c.yaw += k.spin * DT; k.vx *= 0.94; k.vz *= 0.94; k.spin *= 0.95; }   // sliding
+					c.v = 0; c.wait = 0; c.blocked = false;
+					if (k.t <= 0) c.crash = null;
+					c.body.setNextKinematicTranslation({ x: c.x, y: TRAFFIC.HALF[1] + 0.25, z: c.z });
+					c.body.setNextKinematicRotation({ x: 0, y: Math.sin(c.yaw / 2), z: 0, w: Math.cos(c.yaw / 2) });
+					continue;
+				}
 				const E = R.edges[c.e], list = lanes.get(c.e + (c.rev ? 'r' : 'f')), ahead = list[list.indexOf(c) + 1];
 				let want = TRAFFIC.PACE[E.cls];
 				// the car in front
