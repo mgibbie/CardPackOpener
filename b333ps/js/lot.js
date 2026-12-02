@@ -33,6 +33,8 @@ const lot = makeLot(RAPIER, world);
 const car = makeCar(RAPIER, world, { x: lot.start.x, z: lot.start.z, yaw: lot.start.yaw, y: 0.9 }, tuneNow());
 const run = makeRun(lot.marks, lot.start);
 let tips = 0, paused = false, driftTip = 0;
+// Stuck (a pedal down and going nowhere for a while): the car is put back where it was last driving freely.
+let free = { x: lot.start.x, z: lot.start.z, yaw: lot.start.yaw }, stuckFor = 0, rescues = 0;
 
 // ---------------------------------------------------------------- drawing
 const canvas = $('b3-canvas');
@@ -64,6 +66,15 @@ const flat = (color) => new THREE.MeshLambertMaterial({ color, flatShading: true
 // what stands on the lot: each solid is a box where its collider is
 const SOLID_COL = { ramp: '#f2b134', block: '#d9cbb0', wall: '#8892a0' };
 for (const s of lot.solids) {
+	if (s.collider.prism) {   // a ramp: a wedge, solid to the ground
+		const { x, z, yaw, run, wide, h } = s.collider.prism, w = wide / 2, g = new THREE.BufferGeometry();
+		g.setAttribute('position', new THREE.Float32BufferAttribute([-w, 0, 0, w, 0, 0, -w, 0, run, w, 0, run, -w, h, run, w, h, run], 3));
+		g.setIndex([0, 4, 5, 0, 5, 1, 2, 3, 5, 2, 5, 4, 0, 2, 4, 1, 5, 3]);   // the slope, the back, and the two sides
+		g.computeVertexNormals();
+		const mat = flat(SOLID_COL.ramp); mat.side = THREE.DoubleSide;
+		const m = new THREE.Mesh(g, mat); m.position.set(x, 0, z); m.rotation.y = yaw; scene.add(m);
+		continue;
+	}
 	const h = s.collider.halfExtents(), p = s.collider.translation(), q = s.collider.rotation();
 	const m = new THREE.Mesh(new THREE.BoxGeometry(h.x * 2, h.y * 2, h.z * 2), flat(SOLID_COL[s.kind]));
 	m.position.set(p.x, p.y, p.z); m.quaternion.set(q.x, q.y, q.z, q.w); scene.add(m);
@@ -186,6 +197,7 @@ if (matchMedia('(pointer: coarse)').matches) touchOn();
 		b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 	}
 	canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') touchOn(); });
+	$('b3-back-btn').addEventListener('click', backOnLot);
 }
 
 // ---------------------------------------------------------------- the panel: the car's numbers
@@ -236,6 +248,12 @@ function tick(inputNow) {
 		else if (e.k === 'driftEnd' && e.s > 0.6) { const t = Math.round(e.s * 3) / 2; tips += t; pop('Drift ' + e.s.toFixed(1) + ' s  +$' + t.toFixed(2)); }
 	}
 	if (car.st.drift) driftTip += DT;
+	{
+		const p = car.body.translation(), v = car.body.linvel(), going = Math.hypot(v.x, v.z), pedal = (inputNow.gas > 0.3 || inputNow.brake > 0.3) && car.st.rev === 0;
+		if (going > 4 && car.st.grounded === 4 && car.st.t % 30 === 0) free = { x: p.x - Math.sin(car.heading()) * 4 * Math.sign(car.speed || 1), z: p.z - Math.cos(car.heading()) * 4 * Math.sign(car.speed || 1), yaw: car.heading() };
+		stuckFor = pedal && going < 0.4 ? stuckFor + DT : 0;
+		if (stuckFor > 2.5) { stuckFor = 0; rescues++; car.place(free.x, 0.9, free.z, free.yaw); pop('Stuck: put back'); sfx.play('cancel'); }
+	}
 	const got = run.tick(car);
 	if (got) { tips += got.pay; pop(got.rating + '!  ' + got.secs.toFixed(1) + ' s  +$' + got.pay.toFixed(2)); sfx.coin(); }
 }
@@ -250,7 +268,7 @@ function frame(now) {
 }
 window.__b333psLot = {
 	car, world, lot, run, TUNE, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
-	frames: () => ({ frames, slow }),
+	frames: () => ({ frames, slow }), rescues: () => rescues, backOnLot,
 	/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 	drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
 	state: () => { const p = car.pose(); return { x: p.x, y: p.y, z: p.z, speed: car.speed, heading: car.heading(), drift: car.st.drift, charge: car.st.charge, boost: car.st.boost, rev: car.st.rev, grounded: car.st.grounded, mark: run.at, done: run.done }; },

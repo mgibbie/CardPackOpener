@@ -6,7 +6,7 @@
 	<meta name="robots" content="noindex">
 	<title>b333ps simulator — the test lot</title>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/lot.css?v=1">
+	<link rel="stylesheet" href="css/lot.css?v=2">
 </head>
 <body class="bal-page b3-page">
 	<!-- Stage 0 of Plans/B333PS_SIMULATOR_PLAN.md: one car on a lot, to find out whether the driving feels right.
@@ -22,6 +22,7 @@
 	</div>
 
 	<button id="b3-menu-btn" class="bal-btn bal-blue" aria-label="Tune the car">Tune</button>
+	<button id="b3-back-btn" class="bal-btn bal-back" aria-label="Put the car back where it started">Back to start</button>
 
 	<!-- touch: steer on the left, pedals on the right -->
 	<div id="b3-touch" aria-hidden="true">
@@ -40,10 +41,10 @@
 			<table class="b3-keys">
 				<tr><th>Steer</th><td>Left / Right, A / D · left stick · the wheel</td></tr>
 				<tr><th>Gas</th><td>Up or W · right trigger · Gas</td></tr>
-				<tr><th>Brake, reverse</th><td>Down or S, or X · left trigger or B · Brake</td></tr>
+				<tr><th>Brake, then reverse</th><td>Down or S, or X · left trigger or B · Brake. Keep holding it once you have stopped and the car backs up</td></tr>
 				<tr><th>Drift</th><td>Z or Space · A · Drift. Hold it in a turn; let go for a boost. With no gas it is the handbrake</td></tr>
 				<tr><th>Launch</th><td>Standing still, hold Brake and Gas, then let go of Brake</td></tr>
-				<tr><th>Back on the lot</th><td>C · X (top button)</td></tr>
+				<tr><th>Back to the start</th><td>C · X (top button) · the Back to start button. If you are stuck with a pedal down, the car is put back by itself</td></tr>
 				<tr><th>This panel</th><td>Enter · Start · Tune</td></tr>
 			</table>
 			<div id="b3-tune" class="b3-tune"></div>
@@ -56,6 +57,6 @@
 		</div>
 	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">The test lot needs JavaScript.</p></noscript>
-	<script type="module" src="js/lot.js?v=1"></script>
+	<script type="module" src="js/lot.js?v=2"></script>
 </body>
 </html>

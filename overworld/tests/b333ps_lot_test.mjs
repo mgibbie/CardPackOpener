@@ -101,6 +101,26 @@ try {
 	await d.page.keyboard.down('Space'); const spaceIn = await waitFor(() => d.F(() => window.__b333psLot.input().drift === true), 3000); await d.page.keyboard.up('Space');
 	A(spaceIn === true, 'keys: Space is Drift too');
 
+	// ---------- stuck, and the ways out
+	await d.F(() => { const L = window.__b333psLot; L.car.place(-61, 0.9, -110, 0); });   // nose to a block's wall
+	await sleep(300);
+	await d.page.keyboard.down('ArrowUp');
+	const rescued = await waitFor(() => d.F(() => window.__b333psLot.rescues() >= 1), 25000);
+	await d.page.keyboard.up('ArrowUp');
+	const after = await d.state(), told = await d.F(() => document.getElementById('b3-pop').textContent);
+	A(rescued && /Stuck/.test(told) && after.grounded === 4, 'gas held against a wall, going nowhere: after a moment the car is put back where it was last driving freely, and says so', J([rescued, told, after]));
+	await d.shot('lot_ramp');
+	await d.page.click('#b3-back-btn'); await waitFor(async () => Math.abs((await d.state()).z + 20) < 2, 5000);
+	const viaBtn = await d.state();
+	A(Math.abs(viaBtn.x) < 1 && Math.abs(viaBtn.z + 20) < 2, 'the Back to start button puts the car back too (a phone has no C key)', J(viaBtn));
+	await d.F(() => { const L = window.__b333psLot; L.car.place(0, 0.9, 100, Math.PI); });   // behind the first ramp's high end, facing it
+	await sleep(200);
+	await d.page.keyboard.down('ArrowUp'); await waitFor(async () => (await d.state()).z < 86, 15000); await sleep(400); await d.page.keyboard.up('ArrowUp');
+	const atRamp = await d.state();
+	await d.page.keyboard.down('ArrowDown'); const backed = await waitFor(async () => (await d.state()).z > atRamp.z + 6, 20000); await d.page.keyboard.up('ArrowDown');
+	A(atRamp.y > 0.6 && backed, 'driven into the back of a ramp, the car is stopped by it (not jammed under it), and Down held backs it away', J([atRamp, backed]));
+	await d.page.keyboard.press('KeyC'); await sleep(200);
+
 	// ---------- the panel
 	await d.page.keyboard.press('Enter');
 	const p1 = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, paused: window.__b333psLot.paused(), boxes: document.querySelectorAll('#b3-tune input').length, keys: Object.keys(window.__b333psLot.TUNE).length, focus: (document.querySelector('.b3-focus') || {}).id }));
