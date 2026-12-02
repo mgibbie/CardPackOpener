@@ -7,6 +7,10 @@
 //                X (top) back to the start, Start the panel
 //   touch        a wheel under the left thumb, Drift / Brake / Gas under the right
 //
+// ON FOOT (stage 2). Stopped, V / Y (the left face button) / the Out button gets Beeps out of the car. He walks on the
+// same controls: steer turns him, gas walks, brake backs up. Z / A / the button that was Drift is ACT: beside the car
+// it gets him back in; anywhere else it is the place's to answer (place.act). The car waits with its handbrake on.
+//
 //   const page = await startDrive({ hook: '__b333psLot', makePlace });
 //   makePlace({ THREE, R, world, scene, flat, tune, pop(text), spill(dollars) }) -> a PLACE (it may be async):
 //     start { x, z, yaw }        where the car begins, and is put back
@@ -15,6 +19,8 @@
 //     fog? [near, far]           how far the eye sees
 //     frame?(pose, car)          once a frame, before drawing: what in the place moves
 //     label?(pose) -> text       a line for the dashboard (a street's name)
+//     act?(walker) -> text|''    Beeps pressed Act on foot, away from the car: what happened (said on the dashboard)
+//     near?(walker) -> text|''   what Act would do here (the button's word), if anything
 //     hook? {}                   more for the page's test hook
 // Everything drawn is made by code (plan section 7).
 import * as THREE from '/battlecards/vendor/three.module.min.js';
@@ -23,6 +29,8 @@ import { startInput } from '/site/input.js';
 import { sfx } from '/site/ui/sfx.js';
 import { TUNE, DT, makeWorld, makeCar } from './car.js';
 import { LOT, makeRun } from './lotmap.js';
+import { WALK, makeWalker, besideCar } from './walker.js';
+import { makeBeeps } from './beeps.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'b333ps_lot_tune_v1';   // (the car's numbers are the car's: the lot and the city share them)
@@ -55,6 +63,25 @@ export async function startDrive({ hook, makePlace }) {
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());
 	const run = makeRun(place.marks, place.start, place.par);
 	let tips = 0, paused = false;
+	// Beeps: in the car (out of sight), or on foot beside it
+	const walker = makeWalker(RAPIER, world), beeps = makeBeeps(THREE);
+	beeps.group.visible = false; scene.add(beeps.group);
+	let mode = 'drive', actWas = false, walked = 0;
+	const standing = new RAPIER.Capsule(WALK.HALF, WALK.R);
+	const freeAt = (x, z) => world.intersectionWithShape({ x, y: WALK.HALF + WALK.R + 0.12, z }, { x: 0, y: 0, z: 0, w: 1 }, standing) === null;
+	const nearCar = () => { const p = car.body.translation(); return Math.hypot(walker.x - p.x, walker.z - p.z) < 3.4; };
+	function getOut() {
+		if (mode !== 'drive') return false;
+		if (Math.abs(car.speed) > 1.5) { pop('Stop the car first'); return false; }
+		const at = besideCar(RAPIER, world, car, freeAt);
+		walker.put(at.x, at.z, at.yaw); mode = 'foot'; beeps.group.visible = true; actWas = true; sfx.play('button');
+		return true;
+	}
+	function getIn() {
+		if (mode !== 'foot' || !nearCar()) return false;
+		walker.away(); mode = 'drive'; beeps.group.visible = false; camYaw = car.heading(); sfx.play('button');
+		return true;
+	}
 	// Stuck (a pedal down and going nowhere for a while): the car is put back where it was last driving freely.
 	let free = { x: place.start.x, z: place.start.z, yaw: place.start.yaw }, stuckFor = 0, rescues = 0;
 
@@ -92,24 +119,41 @@ export async function startDrive({ hook, makePlace }) {
 		const p = car.pose(), T = car.tune;
 		carMesh.position.set(p.x, p.y, p.z); qCar.set(p.qx, p.qy, p.qz, p.qw); carMesh.quaternion.copy(qCar);
 		car.wheels().forEach((w, i) => { const m = wheelMesh[i]; m.position.set(w.x, w.y, w.z); m.scale.set(1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
-		if (place.frame) place.frame(p, car);
+		if (place.frame) place.frame(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p, car);
+		if (mode === 'foot') {
+			if (Math.abs(walker.moving) > 0.3) walked += walker.moving / 60; 
+			beeps.group.position.set(walker.x, walker.y, walker.z); beeps.group.rotation.y = walker.yaw;
+			beeps.pose(Math.abs(walker.moving) > 0.3 ? 'walk' : 'stand', Math.abs(walker.moving) > 0.3 ? walked * 0.24 : performance.now() / 1000);
+		}
 		const m = run.mark(); ring.position.set(m.x, 0.08, m.z); beam.position.set(m.x, 30, m.z);
-		arrow.position.set(p.x, p.y + 3.1, p.z); arrow.lookAt(m.x, p.y + 3.1, m.z);
+		{ const ax = mode === 'foot' ? walker.x : p.x, az = mode === 'foot' ? walker.z : p.z, ay = (mode === 'foot' ? walker.y - 0.2 : p.y) + 3.1; arrow.position.set(ax, ay, az); arrow.scale.setScalar(mode === 'foot' ? 0.45 : 1); arrow.lookAt(m.x, ay, m.z); }
 		// the camera sits behind where the car is GOING (so a drift shows the car's side), and pulls back with speed
+		if (mode === 'foot') {
+			// on foot the camera is close behind him and a little above, looking over his shoulder
+			let d = walker.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.12;
+			camPos.lerp(look.set(walker.x - Math.sin(camYaw) * 4.6, walker.y + 2.7, walker.z - Math.cos(camYaw) * 4.6), 0.2);
+			camera.position.copy(camPos); camera.fov = 60; camera.updateProjectionMatrix();
+			camera.lookAt(walker.x + Math.sin(camYaw) * 2, walker.y + 1.5, walker.z + Math.cos(camYaw) * 2);
+		} else {
 		const v = car.body.linvel(), vh = Math.hypot(v.x, v.z), want = vh > 6 && car.speed > 0 ? Math.atan2(v.x, v.z) : car.heading();
 		let d = want - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.09;
 		const back = 8.5 + vh * 0.09, high = 3.4 + vh * 0.02;
 		camPos.lerp(look.set(p.x - Math.sin(camYaw) * back, p.y + high, p.z - Math.cos(camYaw) * back), 0.22);
 		camera.position.copy(camPos); camera.fov = 62 + Math.min(18, vh * 0.42) + (car.st.boost > 0 ? 6 : 0); camera.updateProjectionMatrix();
 		camera.lookAt(p.x + Math.sin(camYaw) * 4, p.y + 1.2, p.z + Math.cos(camYaw) * 4);
+		}
 		renderer.render(scene, camera);
 		// the dashboard
-		$('b3-mph').textContent = String(Math.round(Math.abs(car.speed) * 2.237));
+		$('b3-mph').textContent = String(Math.round(Math.abs(mode === 'foot' ? walker.moving : car.speed) * 2.237));
+		// the buttons say what they do now
+		const word = mode === 'foot' ? (nearCar() ? 'Get in' : (place.near && place.near(walker)) || 'Act') : 'Drift', db = document.querySelector('.b3-tb-drift'), ob = $('b3-out-btn');
+		if (db.textContent !== word) db.textContent = word;
+		ob.hidden = mode !== 'drive';
 		const meter = $('b3-meter'), boosting = car.st.boost > 0;
 		meter.classList.toggle('b3-boost', boosting);
 		$('b3-meter-fill').style.width = Math.round(100 * (boosting ? car.st.boost / (car.st.boostOf || 1) : car.st.rev > 0 ? Math.min(1, car.st.rev / T.revMin) : car.st.charge / T.chargeMax)) + '%';
 		$('b3-tips').textContent = '$' + tips.toFixed(2);
-		const where = place.label ? place.label(p) : '';
+		const where = place.label ? place.label(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p) : '';
 		$('b3-task').textContent = (where ? where + ' · ' : '') + 'Stop on the green mark · ' + (run.ticks / 60).toFixed(1) + ' s (Speedy under ' + run.par().toFixed(1) + ') · ' + run.done + ' delivered';
 	}
 	let popTimer = 0;
@@ -117,6 +161,7 @@ export async function startDrive({ hook, makePlace }) {
 
 	// ---------------------------------------------------------------- the controls: one input a tick
 	const touch = { steer: 0, gas: false, brake: false, drift: false };
+	let tapped = false;
 	const keys = new Set();
 	let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
 	const inp = startInput({
@@ -126,6 +171,8 @@ export async function startDrive({ hook, makePlace }) {
 			if (!$('b3-panel').hidden) return panelAction(action);
 			if (action === 'menu') { openPanel(); return true; }
 			if (action === 'secondary') { backOnLot(); return true; }
+			if (action === 'context') { if (mode === 'drive') getOut(); else getIn(); return true; }
+			if (action === 'confirm' && !(info && info.repeat)) tapped = true;   // (a press shorter than a tick still counts once)
 			return ['up', 'down', 'left', 'right', 'confirm', 'cancel'].includes(action);
 		},
 	});
@@ -148,10 +195,10 @@ export async function startDrive({ hook, makePlace }) {
 			steer: Math.max(-1, Math.min(1, steer)),
 			gas: Math.max(a.gas, inp.held('up') || touch.gas ? 1 : 0),
 			brake: Math.max(a.brake, inp.held('down') || inp.held('cancel') || touch.brake ? 1 : 0),
-			drift: inp.held('confirm') || keys.has('Space') || touch.drift,
+			drift: inp.held('confirm') || keys.has('Space') || touch.drift || tapped,
 		};
 	}
-	function backOnLot() { car.place(place.start.x, 0.9, place.start.z, place.start.yaw); camYaw = place.start.yaw; free = { x: place.start.x, z: place.start.z, yaw: place.start.yaw }; sfx.play('cancel'); }
+	function backOnLot() { if (mode === 'foot') { walker.away(); mode = 'drive'; beeps.group.visible = false; } car.place(place.start.x, 0.9, place.start.z, place.start.yaw); camYaw = place.start.yaw; free = { x: place.start.x, z: place.start.z, yaw: place.start.yaw }; sfx.play('cancel'); }
 
 	// touch: the wheel and the pedals
 	function touchOn() { document.body.classList.add('b3-touch-on'); }
@@ -166,12 +213,13 @@ export async function startDrive({ hook, makePlace }) {
 		wheel.addEventListener('pointerup', end); wheel.addEventListener('pointercancel', end);
 		for (const b of document.querySelectorAll('.b3-tb[data-b]')) {
 			const name = b.dataset.b;
-			const down = (e) => { e.preventDefault(); source = 'touch'; touchOn(); touch[name] = true; b.classList.add('b3-down'); };
+			const down = (e) => { e.preventDefault(); source = 'touch'; touchOn(); touch[name] = true; if (name === 'drift') tapped = true; b.classList.add('b3-down'); };
 			const up = (e) => { e.preventDefault(); touch[name] = false; b.classList.remove('b3-down'); };
 			b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 		}
 		canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') touchOn(); });
 		$('b3-back-btn').addEventListener('click', backOnLot);
+		$('b3-out-btn').addEventListener('click', () => getOut());
 	}
 
 	// ---------------------------------------------------------------- the panel: the car's numbers
@@ -215,8 +263,15 @@ export async function startDrive({ hook, makePlace }) {
 
 	// ---------------------------------------------------------------- the loop
 	function tick(inputNow) {
-		car.step(inputNow); world.step();
-		if (place.tick) place.tick(car, inputNow);
+		if (mode === 'foot') {
+			// he walks; the car waits with its handbrake on. Act (the button that is Drift in the car), pressed: get in if
+			// he is beside the car, else whatever the place makes of it
+			car.step({ drift: true }); walker.step(inputNow);
+			if (inputNow.drift && !actWas) { if (!getIn() && place.act) { const said = place.act(walker); if (said) pop(said); } }
+			actWas = !!inputNow.drift;
+		} else car.step(inputNow);
+		world.step();
+		if (place.tick) place.tick(car, inputNow, mode === 'foot' ? walker : null);
 		for (const e of car.events) {
 			if (e.k === 'boost') { pop(e.why === 'launch' ? 'Launch!' : 'Boost!'); sfx.play('chips1', 1.3, 0.5); }
 			else if (e.k === 'land' && e.s > 0.45) { const t = Math.round(e.s * 4) / 2; tips += t; pop('Air ' + e.s.toFixed(1) + ' s  +$' + t.toFixed(2)); }
@@ -225,16 +280,16 @@ export async function startDrive({ hook, makePlace }) {
 		{
 			const p = car.body.translation(), v = car.body.linvel(), going = Math.hypot(v.x, v.z), pedal = (inputNow.gas > 0.3 || inputNow.brake > 0.3) && car.st.rev === 0;
 			if (going > 4 && car.st.grounded === 4 && car.st.t % 30 === 0) free = { x: p.x - Math.sin(car.heading()) * 4 * Math.sign(car.speed || 1), z: p.z - Math.cos(car.heading()) * 4 * Math.sign(car.speed || 1), yaw: car.heading() };
-			stuckFor = pedal && going < 0.4 ? stuckFor + DT : 0;
+			stuckFor = mode === 'drive' && pedal && going < 0.4 ? stuckFor + DT : 0;
 			if (stuckFor > 2.5) { stuckFor = 0; rescues++; car.place(free.x, 0.9, free.z, free.yaw); pop('Stuck: put back'); sfx.play('cancel'); }
 		}
-		const got = run.tick(car);
+		const got = mode === 'drive' ? run.tick(car) : null;
 		if (got) { tips += got.pay; pop(got.rating + '!  ' + got.secs.toFixed(1) + ' s  +$' + got.pay.toFixed(2)); sfx.coin(); }
 	}
 	let acc = 0, last = performance.now(), frames = 0, slow = 0, drawMs = 0;
 	function frame(now) {
 		const dt = Math.min(250, now - last); last = now;
-		if (!paused) { acc += dt; let n = 0; while (acc >= DT * 1000 && n < 5) { tick(input()); acc -= DT * 1000; n++; } if (n === 5) acc = 0; }
+		if (!paused) { acc += dt; let n = 0; while (acc >= DT * 1000 && n < 5) { tick(input()); tapped = false; acc -= DT * 1000; n++; } if (n === 5) acc = 0; }
 		const t0 = performance.now();
 		draw();
 		const took = performance.now() - t0; drawMs = drawMs * 0.95 + took * 0.05;
@@ -242,11 +297,11 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, TUNE, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, TUNE, walker, beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
-		state: () => { const p = car.pose(); return { x: p.x, y: p.y, z: p.z, speed: car.speed, heading: car.heading(), drift: car.st.drift, charge: car.st.charge, boost: car.st.boost, rev: car.st.rev, grounded: car.st.grounded, mark: run.at, done: run.done }; },
+		state: () => { const p = car.pose(); return { mode, foot: walker.out ? { x: walker.x, y: walker.y, z: walker.z, yaw: walker.yaw, moving: walker.moving } : null, x: p.x, y: p.y, z: p.z, speed: car.speed, heading: car.heading(), drift: car.st.drift, charge: car.st.charge, boost: car.st.boost, rev: car.st.rev, grounded: car.st.grounded, mark: run.at, done: run.done }; },
 		...(place.hook || {}),
 	};
 	window[hook] = page;

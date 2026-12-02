@@ -54,3 +54,6 @@ body.b3-touch-on #b3-meter { bottom: 198px; }
 body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4px; white-space: nowrap; }
 @media (orientation: portrait) { #b3-map { width: 120px; height: 120px; top: 128px; } }
 @media (max-height: 420px) { #b3-map { width: 120px; height: 120px; } }
+#b3-out-btn { position: fixed; right: 228px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
+#b3-out-btn[hidden] { display: none; }
+@media (max-width: 480px) { #b3-out-btn { right: 12px; top: 52px; } }

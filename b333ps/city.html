@@ -6,7 +6,7 @@
 	<meta name="robots" content="noindex">
 	<title>b333ps simulator — Pawtucket</title>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/lot.css?v=3">
+	<link rel="stylesheet" href="css/lot.css?v=4">
 </head>
 <body class="bal-page b3-page">
 	<!-- Stage 1 of Plans/B333PS_SIMULATOR_PLAN.md: Pawtucket, to drive in. Not linked from anywhere, and not the game yet. -->
@@ -24,6 +24,7 @@
 
 	<button id="b3-menu-btn" class="bal-btn bal-blue" aria-label="Tune the car">Tune</button>
 	<button id="b3-back-btn" class="bal-btn bal-back" aria-label="Put the car back where it started">Back to start</button>
+	<button id="b3-out-btn" class="bal-btn bal-orange" aria-label="Get out of the car">Out</button>
 
 	<!-- touch: steer on the left, pedals on the right -->
 	<div id="b3-touch" aria-hidden="true">
@@ -46,6 +47,8 @@
 				<tr><th>Drift</th><td>Z or Space · A · Drift. Hold it in a turn; let go for a boost. With no gas it is the handbrake</td></tr>
 				<tr><th>Launch</th><td>Standing still, hold Brake and Gas, then let go of Brake</td></tr>
 				<tr><th>Back to the start</th><td>C · X (top button) · the Back to start button. If you are stuck with a pedal down, the car is put back by itself</td></tr>
+				<tr><th>Get out, on foot</th><td>Stopped: V · Y (the left button) · Out. Beeps walks on the same controls: steer turns him, gas walks, brake backs up</td></tr>
+				<tr><th>Act, get back in</th><td>On foot: Z · A · the button that was Drift. Beside the car it gets him in (V and Y do too)</td></tr>
 				<tr><th>This panel</th><td>Enter · Start · Tune</td></tr>
 			</table>
 			<div id="b3-tune" class="b3-tune"></div>
@@ -58,6 +61,6 @@
 		</div>
 	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">This page needs JavaScript.</p></noscript>
-	<script type="module" src="js/city.js?v=4"></script>
+	<script type="module" src="js/city.js?v=5"></script>
 </body>
 </html>
