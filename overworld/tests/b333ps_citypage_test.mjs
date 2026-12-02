@@ -2,6 +2,8 @@
 //   it loads the road map, lays the city out, draws it, and says whose map data it is
 //   the dashboard names the street you are on; the corner map shows the streets round you, with the stop on it
 //   there is traffic: other cars on the streets, moving, drawn
+//   an order: out of the car, up to the restaurant's door (its name is on a sign), Act picks it up; at the customer's
+//   door Act hands it over, it is rated and paid, and the next comes up
 //   the car drives off down Main Street on the keys, on a controller and by touch (the same shell as the test lot)
 //   the whole city is drawn in a few dozen calls, and a frame's drawing is quick
 //   it fits a phone, upright and on its side
@@ -58,8 +60,8 @@ try {
 		const gl = C.renderer.getContext();
 		return { buildings: C.plan.buildings.length, edges: C.roads.edges.length, colliders: C.colliders, task: document.getElementById('b3-task').textContent, credit: document.getElementById('b3-credit').textContent, tones: tones.size, green, lost: gl.isContextLost(), f: C.frames(), title: document.title, s: C.state() };
 	});
-	A(c.buildings > 1200 && c.edges > 300 && c.colliders === c.buildings + 5 + (await d.F(() => window.__b333psCity.plan.walls.length)) && !c.lost && c.s.grounded === 4 && d.errors.length === 0, `Pawtucket loads: ${c.edges} stretches of road, ${c.buildings} buildings, every one solid, the car on its wheels; no errors`, J([c.buildings, c.edges, c.colliders, d.errors.slice(0, 3)]));
-	A(/^Main Street · Stop on the green mark/.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street), and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
+	A(c.buildings > 1200 && c.edges > 300 && c.colliders > c.buildings + 4 + (await d.F(() => window.__b333psCity.plan.walls.length)) && !c.lost && c.s.grounded === 4 && d.errors.length === 0, `Pawtucket loads: ${c.edges} stretches of road, ${c.buildings} buildings, every one solid, the car on its wheels; no errors`, J([c.buildings, c.edges, c.colliders, d.errors.slice(0, 3)]));
+	A(/^Main Street · Uber Eats: pick up .* at /.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street) and the order to pick up, and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
 	A(c.tones >= 4 && c.green > 20, 'the corner map shows the streets round you and the green stop', J([c.tones, c.green]));
 	A(c.f.calls < 60 && c.f.triangles > 40000, `the whole city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles)`, J(c.f));
 	await d.shot('city_start');
@@ -88,11 +90,37 @@ try {
 	A(names.has('Broadway') && names.has('East Avenue') && names.has('Exchange Street'), 'put down on Broadway, East Avenue and Exchange Street, the dashboard names each', J([...names]));
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 5000);
 	A(Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 'C puts the car back on Main Street');
-	// a stop: put on the mark and standing still, it is a delivery, and the map's dot moves to the next
-	const before = await d.F(() => { const C = window.__b333psCity, m = C.run.mark(); C.car.place(m.x, 0.9, m.z, 0); return { at: C.run.at, par: C.run.par() }; });
-	const done = await waitFor(async () => (await d.state()).done === 1, 8000);
-	const pop = await d.F(() => document.getElementById('b3-pop').textContent);
-	A(done && before.par > 10 && /Speedy|Normal|Slow/.test(pop), `standing on the stop is a delivery (${pop.trim()}); par to it was ${before.par.toFixed(0)} s by road`, J([done, before, pop]));
+	// ---------- an order, carried on foot from the restaurant's door to the customer's
+	const o0 = await d.F(() => { const C = window.__b333psCity, n = C.orders.now, b = C.plan.buildings[n.from.b]; return { from: n.from.name, signs: C.scene.children.filter((m) => m.isMesh && m.material.map && m.geometry.type === 'PlaneGeometry').length, restaurants: C.places.restaurants.length, door: n.from.door, yaw: b.yaw, to: n.to.door, toYaw: C.plan.buildings[n.to.b].yaw, home: C.places.home.street }; });
+	A(o0.signs === o0.restaurants + 1 && o0.restaurants >= 12 && !!o0.home, `${o0.restaurants} restaurants each have their name on a sign over the door, and Beeps and Maggie's home (on ${o0.home}) has its own`, J([o0.signs, o0.restaurants]));
+	// (a test's clock: the car is put at the kerb by the restaurant; then he gets out and walks to the door)
+	const kerb = (door, yaw, back) => ({ x: door.x - Math.sin(yaw) * back, z: door.z - Math.cos(yaw) * back });
+	await d.F((p, yaw) => { window.__b333psCity.car.place(p.x, 0.9, p.z, yaw + Math.PI / 2); }, kerb(o0.door, o0.yaw, 9.5), o0.yaw);
+	await waitFor(async () => Math.abs((await d.state()).speed) < 0.5, 5000);
+	await d.page.keyboard.press('KeyV');
+	await waitFor(async () => (await d.state()).mode === 'foot', 4000);
+	await d.F((door, yaw) => { window.__b333psCity.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); }, o0.door, o0.yaw);   // facing the door, a few steps off
+	const farWord = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Act'), 4000);
+	await d.page.keyboard.down('ArrowUp');
+	const atDoor = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Pick up'), 10000);
+	await d.page.keyboard.up('ArrowUp');
+	await d.shot('city_pickup');
+	await d.page.keyboard.press('KeyZ');
+	const picked = await waitFor(() => d.F(() => window.__b333psCity.orders.now.got === true), 4000);
+	const p1 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, task: document.getElementById('b3-task').textContent, bag: window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.geometry.type === 'BoxGeometry' && m.material.color.getHexString() === '06c167') }));
+	A(farWord && atDoor && picked && /Picked up at /.test(p1.pop) && p1.pop.includes(o0.from) && / · Take .* to the door on /.test(p1.task) && p1.bag, `out of the car and up to ${o0.from}'s door: the button says "Pick up"; Z takes the bag (it is in his hand), and the dashboard says whose door it goes to`, J([farWord, atDoor, picked, p1]));
+	await d.F((door, yaw) => { const C = window.__b333psCity; C.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); }, o0.to, o0.toYaw);
+	await d.page.keyboard.down('ArrowUp');
+	const atCust = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Hand over'), 10000);
+	await d.page.keyboard.up('ArrowUp');
+	await d.shot('city_handover');
+	const tips0 = await d.F(() => window.__b333psCity.tips());
+	await d.page.keyboard.press('KeyZ');
+	const delivered = await waitFor(async () => (await d.state()).done === 1, 4000);
+	const p2 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, tips: window.__b333psCity.tips(), n: window.__b333psCity.orders.now.n, got: window.__b333psCity.orders.now.got, task: document.getElementById('b3-task').textContent }));
+	await waitFor(() => d.F(() => !window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.material.color && m.material.color.getHexString() === '06c167')), 3000);
+	A(atCust && delivered && /Speedy|Normal|Slow/.test(p2.pop) && p2.tips > tips0 && p2.n === 2 && !p2.got && /1 delivered/.test(p2.task), `at the customer's door the button says "Hand over"; Z delivers it (${p2.pop.trim()}), it pays, and the next order comes up`, J([atCust, delivered, p2, tips0]));
+	await d.page.keyboard.press('KeyC'); await waitFor(async () => (await d.state()).mode === 'drive', 4000);
 	// the panel is the lot's, with the city's name on it
 	await d.page.keyboard.press('Enter');
 	const p = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, title: document.getElementById('b3-panel-title').textContent, boxes: document.querySelectorAll('#b3-tune input').length }));

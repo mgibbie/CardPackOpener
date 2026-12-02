@@ -4,8 +4,10 @@
 // Everything drawn is made here by code. Test hook: window.__b333psCity.
 import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
-import { planCity, buildCity, parOf, CITY } from './citymap.js';
+import { planCity, buildCity, CITY } from './citymap.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
+import { planPlaces, makeOrders, doorOf } from './orders.js';
+import { APP } from './brands.js';
 
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
@@ -14,7 +16,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 
 await startDrive({
 	hook: '__b333psCity',
-	async makePlace({ THREE, R: Rapier, world, scene, flat, pop, spill }) {
+	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, spill, earn }) {
 		const json = await (await fetch('data/' + REGION + '.json?v=2')).json(), R = loadRoads(json), plan = planCity(R);
 		const colliders = buildCity(Rapier, world, R, plan);
 
@@ -89,6 +91,51 @@ await startDrive({
 			for (const m of [tBody, tCab]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
 		}
 
+		// ---- the restaurants, home, and the order (orders.js): a sign and a door on each restaurant, a customer at the
+		// door an order goes to, a bag in Beeps's hand while he carries one
+		const P = planPlaces(R, plan), O = makeOrders(R, plan, P);
+		const sign = (text, colour, w, h) => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
+			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
+			const g = c.getContext('2d'); g.fillStyle = colour; g.fillRect(0, 0, 512, 96); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+			let px = 58; do { g.font = 'bold ' + px + 'px sans-serif'; px -= 4; } while (g.measureText(text).width > 480 && px > 18);
+			g.fillText(text, 256, 50);
+			const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+			return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+		};
+		const doors = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), P.restaurants.length + 2);
+		const front = (b, out, up, mesh) => { mesh.position.set(b.x - Math.sin(b.yaw) * (b.hz + out), up, b.z - Math.cos(b.yaw) * (b.hz + out)); mesh.rotation.y = b.yaw + Math.PI; scene.add(mesh); return mesh; };
+		P.restaurants.forEach((q, i) => {
+			const b = plan.buildings[q.b], w = Math.min(b.hx * 1.9, 11);
+			front(b, 0.36, Math.min(b.hy * 2 - 0.8, 3.9), sign(q.name, q.colour, w, w * 96 / 512 * 1.15));
+			Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(i, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(i, col.set('#f4e9c8'));
+		});
+		{ const hb = plan.buildings[P.home.b], sp = front(hb, 0.4, hb.hy * 2 + 1.2, sign('Home', '#2e6fb0', 4.4, 0.95)); sp.userData.home = true; }
+		// the customer's door (it moves with the order), and whoever is waiting at it: a plain figure, waving
+		const custDoor = P.restaurants.length;
+		const customer = new THREE.Group(); scene.add(customer);
+		{
+			const add = (geo, colour, x, y, z) => { const m = new THREE.Mesh(geo, flat(colour)); m.position.set(x, y, z); customer.add(m); return m; };
+			add(new THREE.BoxGeometry(0.32, 0.8, 0.22), '#3b4a63', 0, 0.42, 0); customer.userData.shirt = add(new THREE.BoxGeometry(0.46, 0.62, 0.26), '#c9584a', 0, 1.12, 0);
+			add(new THREE.IcosahedronGeometry(0.19, 1), '#e3b48f', 0, 1.62, 0); add(new THREE.IcosahedronGeometry(0.2, 0), '#4a3526', 0, 1.7, -0.04);
+			customer.userData.arm = add(new THREE.BoxGeometry(0.11, 0.52, 0.11), '#e3b48f', 0.3, 1.45, 0);
+		}
+		const SHIRTS = ['#c9584a', '#4a8fc9', '#5aa86a', '#d9a53a', '#8a5ac9', '#e07a9a'];
+		let shown = -1;
+		function showOrder(t) {
+			const n = O.now;
+			if (n.n !== shown) {   // a new order: its customer comes to their door
+				shown = n.n; const b = plan.buildings[n.to.b];
+				Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(custDoor, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(custDoor, col.set('#7fd6a0'));
+				doors.instanceMatrix.needsUpdate = true; if (doors.instanceColor) doors.instanceColor.needsUpdate = true;
+				customer.position.set(n.to.door.x - Math.cos(b.yaw) * 0.9, 0, n.to.door.z + Math.sin(b.yaw) * 0.9); customer.rotation.y = b.yaw + Math.PI;
+				customer.userData.shirt.material.color.set(SHIRTS[n.n % SHIRTS.length]);
+			}
+			customer.userData.arm.rotation.z = -2.2 + Math.sin(t * 7) * 0.5; customer.userData.arm.position.y = 1.72;   // waving
+			bag.visible = n.got;
+		}
+		doors.count = P.restaurants.length + 1; doors.frustumCulled = false; scene.add(doors);
+		const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.24), flat(APP.colour)); bag.position.set(0, -0.5, 0.06); bag.visible = false; beeps.parts.foreR.add(bag);
+
 		// ---- a landmark's name, floating over it
 		for (const b of plan.buildings) {
 			if (!b.name) continue;
@@ -108,9 +155,11 @@ await startDrive({
 			for (const l of R.rivers) line(l, CITY.RIVER_HALF * 2 * PX, '#3f86c9');
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
+			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours
+			{ g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
 		}
 		const mg = mapEl ? mapEl.getContext('2d') : null;
-		let mark = plan.marks[0];
+		let mark = O.target();
 		function drawMap(p, yaw) {
 			if (!mg) return;
 			const w = mapEl.width, h = mapEl.height, sx = (p.x + R.half[0]) * PX, sz = (p.z + R.half[1]) * PX;
@@ -125,18 +174,26 @@ await startDrive({
 
 		let street = '', sinceStreet = 0;
 		return {
-			start: plan.start, marks: plan.marks, fog: [160, 520],
-			par: (from, to) => parOf(R, from, to),
+			start: plan.start, fog: [160, 520],
+			target: () => O.target(), task: () => O.task(), done: () => O.done,
+			near: (who) => O.near(who),
+			act(who) {
+				const got = O.act(who);
+				if (!got) return '';
+				if (got.k === 'picked') return 'Picked up at ' + got.from;
+				earn(got.pay);
+				return got.rating + '!  ' + got.secs.toFixed(0) + ' s  +$' + got.pay.toFixed(2);
+			},
 			tick(car, input, onFoot) {
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
+				O.tick();
 				for (const e of T.events) if (e.k === 'crash') { const lost = Math.min(5, Math.round(e.speed / 6)); spill(lost); pop('Crash!' + (lost ? '  -$' + lost.toFixed(2) : '')); }
 			},
-			frame(p, car) { mark = page().run.mark(); drawTraffic(); drawMap(p, car.heading()); },
+			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawTraffic(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, places: P, orders: O, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
-		function page() { return window.__b333psCity; }
 	},
 });

@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..');
 const imp = (f) => import(pathToFileURL(path.join(ROOT, f)).href);
-const RD = await imp('b333ps/js/roads.js'), CM = await imp('b333ps/js/citymap.js'), C = await imp('b333ps/js/car.js');
+const RD = await imp('b333ps/js/roads.js'), CM = await imp('b333ps/js/citymap.js'), C = await imp('b333ps/js/car.js'), W = await imp('b333ps/js/walker.js');
 const Rapier = (await imp('b333ps/vendor/rapier.mjs')).default; await Rapier.init();
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
@@ -72,7 +72,14 @@ const corners = (b) => { const s = Math.sin(b.yaw), c = Math.cos(b.yaw); return 
 	const fresh = (at) => { const world = C.makeWorld(Rapier), n = CM.buildCity(Rapier, world, R, plan), car = C.makeCar(Rapier, world, { ...at, y: 0.9 }); return { world, car, n }; };
 	const run = (o, k, input) => { for (let i = 0; i < k; i++) { o.car.step(typeof input === 'function' ? input(i) : input); o.world.step(); } };
 	const o = fresh(plan.start); run(o, 40, {});
-	A(o.n === 5 + plan.buildings.length + plan.walls.length && o.car.st.grounded === 4 && Math.abs(o.car.speed) < 0.2, `the city is ${o.n} solid things (the ground, the map's edge, every building, bank and rail), and the car sits on Main Street`);
+	A(o.n > 4 + plan.buildings.length + plan.walls.length && o.car.st.grounded === 4 && Math.abs(o.car.speed) < 0.2, `the city is ${o.n} solid things (the ground in tiles, the map's edge, every building, bank and rail), and the car sits on Main Street`);
+	// on foot: Beeps walks the city's ground level. (On one slab the size of the city he sank 20 cm into it as he walked.)
+	{
+		const world = C.makeWorld(Rapier); CM.buildCity(Rapier, world, R, plan);
+		const w = W.makeWalker(Rapier, world); w.put(plan.start.x, plan.start.z, plan.start.yaw);
+		let low = 0, high = 0; for (let t = 0; t < 600; t++) { w.step({ gas: 1, steer: Math.sin(t / 45) * 0.5 }); world.step(); low = Math.min(low, w.y); high = Math.max(high, w.y); }
+		A(low > -0.06 && high < 0.3 && w.grounded, `Beeps, walked about for ten seconds, keeps his feet on the ground (between ${(low * 100).toFixed(0)} and ${(high * 100).toFixed(0)} cm of it)`, J([low, high]));
+	}
 	// down the street: steering to keep to the road's middle, it gets up to speed (nothing is in the way)
 	const follow = () => { const p = o.car.pose(), n = RD.nearest(R, p.x, p.z, 40), h = o.car.heading(); if (!n) return 0; const fwd = Math.sin(h) * n.dx + Math.cos(h) * n.dz >= 0 ? 1 : -1, want = Math.atan2(n.dx * fwd, n.dz * fwd) + Math.max(-0.5, Math.min(0.5, -n.side * fwd * n.d * 0.06)); let d = want - h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return Math.max(-1, Math.min(1, -d * 2.2)); };
 	let top = 0; const from = o.car.pose();
