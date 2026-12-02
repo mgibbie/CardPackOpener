@@ -10,19 +10,34 @@
 //     P.homes [b ...]                         every triple-decker: a customer's door is one of these
 //   doorOf(building)                          where its front door is: just outside the middle of its front
 //
-//   const O = makeOrders(R, plan, P, seed)   one order at a time, for now (the phone, and choosing, are stage 3)
-//     O.now { from (a restaurant), to { b, door, street }, got (is the bag in hand), ticks, par, n }
-//     O.tick()                                once a tick while it runs: the clock
-//     O.target() -> { x, z }                  the door to go to now
+//   const O = makeOrders(R, plan, P, seed)   the phone's orders (stage 3)
+//     O.offers [{ id, from, to, what, pay, far, miles, life (ticks until it goes to someone else) }]   up to three
+//     O.estimate(offer, you) -> seconds        the Speedy time, from where you are
+//     O.accept(id, you) -> the order | null    one order in hand at a time (stacking is gear, a later stage)
+//     O.refuse(id)                             it goes, and another comes sooner
+//     O.now { from, to, got (is the bag in hand), ticks, par, tip, n }
+//     O.tick()                                 once a tick: offers age and arrive, the order's clock runs.
+//                                              O.events [{ k: 'offer' } | { k: 'gone', id } | { k: 'cancelled', cost, from }]
+//     O.phase() -> { name: 'Speedy' | 'Normal' | 'Slow', left (s) }       the countdown: past Slow it is CANCELLED
+//     O.target() -> { x, z } | null            the door to go to now
 //     O.near(who) -> '' | 'Pick up' | 'Hand over'      what Act would do where Beeps stands
-//     O.act(who) -> null | { k: 'picked', ... } | { k: 'delivered', rating, secs, par, pay, ... }
+//     O.act(who) -> null | { k: 'picked', ... } | { k: 'delivered', rating, stars, secs, par, pay, tip, ... }
+//     O.tip(dollars) -> added                  style, while the bag is in the car      O.spill() -> lost (a crash)
+//     O.rating() -> the average of the customers' stars (the last twenty)
 //     O.task() -> a line for the dashboard
 import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
 import { CHAINS, LOCAL, FARE, APP } from './brands.js';
 
-export const ORDER = Object.freeze({ REACH: 2.8, WALK: 22, BASE: 3, PER_100M: 0.9, SPREAD: 150, NEAR_HOME: [200, 480] });
+export const ORDER = Object.freeze({
+	REACH: 2.8, WALK: 22, BASE: 3, PER_100M: 0.9, SPREAD: 150, NEAR_HOME: [200, 480],
+	OFFERS: 3, OFFER_EVERY: 8, LIFE: [35, 55],          // offers on the phone at once; seconds between new ones; seconds one stays
+	NORMAL: 1.5, CANCEL: 2.2,                           // times the Speedy time at which Normal ends, and at which a Slow order is cancelled
+	MULT: Object.freeze({ Speedy: 1.5, Normal: 1, Slow: 0.6 }), STARS: Object.freeze({ Speedy: 5, Normal: 4, Slow: 2, Cancelled: 1 }),
+	TIP_MAX: 10, EAT: 0.5, RATING_OVER: 20,             // the most style can add to one tip; the share of an order's pay a cancelled bag costs you
+});
+const quarter = (n) => Math.round(n * 4) / 4;
 
 /** A building's front door: just outside the middle of its front (its front is at its own -Z). */
 export const doorOf = (b) => ({ x: b.x - Math.sin(b.yaw) * (b.hz + 0.9), z: b.z - Math.cos(b.yaw) * (b.hz + 0.9) });
@@ -52,40 +67,66 @@ export function planPlaces(R, plan, seed = 1027) {
 }
 
 export function makeOrders(R, plan, P, seed = 5) {
-	const r = rng(seed), B = plan.buildings;
+	const r = rng(seed), B = plan.buildings, metresPerMile = 1609 * (R.scale || 0.42);   // (the map is compressed: a mile on the phone is a real one)
+	let nextId = 1, wait = 0;
+	/** A new offer: a restaurant not already on the phone, and a customer's door a fair drive from it (never Beeps's own). */
+	function make() {
+		let rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
+		for (let tries = 0; tries < 12 && O.offers.some((o) => o.from === rest); tries++) rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
+		let b = P.homes[0];
+		for (let tries = 0; tries < 200; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
+		const to = { b, door: doorOf(B[b]), street: B[b].street || '' }, far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
+		return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay: quarter(ORDER.BASE + far / 100 * ORDER.PER_100M), life: Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60) };
+	}
 	const O = {
-		now: null, done: 0, earned: 0,
-		/** A new order: a restaurant, and a customer's door a fair drive from it (never Beeps's own). */
-		next(from) {
-			const rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
-			let b = P.homes[0];
-			for (let tries = 0; tries < 200; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
-			const to = { b, door: doorOf(B[b]), street: B[b].street || '' };
-			const far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
-			O.now = { from: rest, to, got: false, ticks: 0, n: O.done + 1, what: FARE[rest.kind] || 'an order',
-				par: (from ? parOf(R, from, rest.door) : 20) + parOf(R, rest.door, to.door) + ORDER.WALK,
-				pay: Math.round((ORDER.BASE + far / 100 * ORDER.PER_100M) * 4) / 4 };
+		now: null, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [],
+		rating() { const s = O.stars.slice(-ORDER.RATING_OVER); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 5; },
+		estimate(offer, you) { return (you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door) + ORDER.WALK; },
+		accept(id, you) {
+			const i = O.offers.findIndex((o) => o.id === id);
+			if (O.now || i < 0) return null;
+			const [o] = O.offers.splice(i, 1);
+			O.now = { ...o, got: false, ticks: 0, tip: 0, n: O.done + O.cancelled + 1, par: O.estimate(o, you) };
 			return O.now;
 		},
-		tick() { if (O.now) O.now.ticks++; },
+		refuse(id) { const i = O.offers.findIndex((o) => o.id === id); if (i < 0) return false; O.offers.splice(i, 1); wait = Math.min(wait, 120); return true; },
+		tick() {
+			O.events = [];
+			for (const o of [...O.offers]) if (--o.life <= 0) { O.offers.splice(O.offers.indexOf(o), 1); O.events.push({ k: 'gone', id: o.id }); }
+			if (O.offers.length < ORDER.OFFERS && --wait <= 0) { O.offers.push(make()); O.events.push({ k: 'offer' }); wait = ORDER.OFFER_EVERY * 60; }
+			const n = O.now;
+			if (n && ++n.ticks / 60 > n.par * ORDER.CANCEL) {   // too late: the customer cancels. A bag already picked up is yours to eat, and to pay for
+				const cost = n.got ? quarter(n.pay * ORDER.EAT) : 0;
+				O.cancelled++; O.earned -= cost; O.stars.push(ORDER.STARS.Cancelled); O.now = null;
+				O.events.push({ k: 'cancelled', cost, from: n.from.name, got: n.got });
+			}
+		},
+		phase() {
+			const n = O.now; if (!n) return null;
+			const s = n.ticks / 60;
+			return s <= n.par ? { name: 'Speedy', left: n.par - s } : s <= n.par * ORDER.NORMAL ? { name: 'Normal', left: n.par * ORDER.NORMAL - s } : { name: 'Slow', left: Math.max(0, n.par * ORDER.CANCEL - s) };
+		},
 		target() { return O.now ? (O.now.got ? O.now.to.door : O.now.from.door) : null; },
 		near(who) { const t = O.target(); return t && Math.hypot(who.x - t.x, who.z - t.z) < ORDER.REACH ? (O.now.got ? 'Hand over' : 'Pick up') : ''; },
 		act(who) {
 			const n = O.now, what = O.near(who);
 			if (!what) return null;
 			if (what === 'Pick up') { n.got = true; return { k: 'picked', from: n.from.name, what: n.what }; }
-			const secs = n.ticks / 60, rating = secs <= n.par ? 'Speedy' : secs <= n.par * 1.5 ? 'Normal' : 'Slow', pay = Math.round(n.pay * (rating === 'Speedy' ? 1.5 : rating === 'Normal' ? 1 : 0.6) * 4) / 4;
-			O.done++; O.earned += pay;
-			const out = { k: 'delivered', rating, secs, par: n.par, pay, from: n.from.name, street: n.to.street };
-			O.next(n.to.door);
-			return out;
+			const secs = n.ticks / 60, rating = O.phase().name, tip = rating === 'Slow' ? quarter(n.tip / 2) : n.tip, pay = quarter(n.pay * ORDER.MULT[rating]) + tip, stars = ORDER.STARS[rating];
+			O.done++; O.earned += pay; O.stars.push(stars); O.now = null;
+			return { k: 'delivered', rating, stars, secs, par: n.par, pay, tip, from: n.from.name, street: n.to.street };
 		},
+		/** Style while the bag is in the car adds to its tip; a crash spills it. */
+		tip(dollars) { const n = O.now; if (!n || !n.got) return 0; const was = n.tip; n.tip = Math.min(ORDER.TIP_MAX, quarter(n.tip + dollars)); return n.tip - was; },
+		spill() { const n = O.now; if (!n || !n.tip) return 0; const lost = n.tip; n.tip = 0; return lost; },
 		task() {
-			const n = O.now; if (!n) return '';
-			const left = Math.max(0, n.par - n.ticks / 60);
-			return (n.got ? 'Take ' + n.what + ' to the door on ' + (n.to.street || 'the green mark') : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + (left > 0 ? 'Speedy for ' + Math.ceil(left) + ' s more' : 'running late') + ' · ' + O.done + ' delivered';
+			const n = O.now;
+			if (!n) return 'No order in hand · ' + (O.offers.length ? O.offers.length + ' on your phone' : 'waiting for one') + ' · ' + O.done + ' delivered';
+			const ph = O.phase(), clock = ph.name === 'Slow' ? 'Late: cancelled in ' + Math.ceil(ph.left) + ' s' : ph.name + ' for ' + Math.ceil(ph.left) + ' s more';
+			return (n.got ? 'Take ' + n.what + ' to the door on ' + (n.to.street || 'the green mark') : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + clock + (n.tip ? ' · tip $' + n.tip.toFixed(2) : '') + ' · ' + O.done + ' delivered';
 		},
 	};
-	O.next(plan.start);
+	O.offers.push(make(), make());   // two are waiting when the day starts
+	wait = ORDER.OFFER_EVERY * 60;
 	return O;
 }

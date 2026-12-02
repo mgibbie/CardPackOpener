@@ -6,6 +6,7 @@
 //   door Act hands it over, it is rated and paid, and the next comes up
 //   the car drives off down Main Street on the keys, on a controller and by touch (the same shell as the test lot)
 //   the whole city is drawn in a few dozen calls, and a frame's drawing is quick
+//   the phone: E / right shoulder / the Phone button; offers with pay, miles and Speedy time; refuse, accept, one at a time
 //   it fits a phone, upright and on its side
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_citypage_test.mjs
 import http from 'http';
@@ -61,8 +62,8 @@ try {
 		return { buildings: C.plan.buildings.length, edges: C.roads.edges.length, colliders: C.colliders, task: document.getElementById('b3-task').textContent, credit: document.getElementById('b3-credit').textContent, tones: tones.size, green, lost: gl.isContextLost(), f: C.frames(), title: document.title, s: C.state() };
 	});
 	A(c.buildings > 1200 && c.edges > 300 && c.colliders > c.buildings + 4 + (await d.F(() => window.__b333psCity.plan.walls.length)) && !c.lost && c.s.grounded === 4 && d.errors.length === 0, `Pawtucket loads: ${c.edges} stretches of road, ${c.buildings} buildings, every one solid, the car on its wheels; no errors`, J([c.buildings, c.edges, c.colliders, d.errors.slice(0, 3)]));
-	A(/^Main Street · Uber Eats: pick up .* at /.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street) and the order to pick up, and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
-	A(c.tones >= 4 && c.green > 20, 'the corner map shows the streets round you and the green stop', J([c.tones, c.green]));
+	A(/^Main Street · No order in hand · 2 on your phone/.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street) and says two orders are on the phone, and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
+	A(c.tones >= 4 && c.green === 0, 'the corner map shows the streets round you (and no green stop: there is no order in hand yet)', J([c.tones, c.green]));
 	A(c.f.calls < 60 && c.f.triangles > 40000, `the whole city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles)`, J(c.f));
 	await d.shot('city_start');
 
@@ -98,6 +99,38 @@ try {
 	A(pd.n >= 20 && pd.drawn === 3 && leapt && shout.length > 3, `${pd.n} people walk the pavements; the car driven at one makes them leap clear and shout ("${shout.trim()}")`, J([pd, leapt, shout]));
 	await d.F(() => { const C = window.__b333psCity, s = C.plan.start; C.car.place(s.x, 0.9, s.z, s.yaw); });
 
+	// ---------- the phone: E opens it, the offers are on it, one is refused and one accepted
+	const ph = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-phone'); return { open: !el.hidden, cards: el.querySelectorAll('.b3-ph-card').length, offers: C.orders.offers.length, ids: C.orders.offers.map((o) => o.id), btn: document.getElementById('b3-phone-btn').textContent, head: el.querySelector('.b3-ph-head') ? el.querySelector('.b3-ph-head').textContent : '', nums: [...el.querySelectorAll('.b3-ph-nums')].map((e) => e.textContent), focus: [...el.querySelectorAll('button')].findIndex((b) => b.classList.contains('b3-focus')), now: C.orders.now ? C.orders.now.from.name : null, modal: C.place.modal() }; });
+	const before = await ph();
+	await d.page.keyboard.press('KeyE');
+	await waitFor(async () => (await ph()).open && (await ph()).cards > 0, 4000);
+	const p0 = await ph();
+	A(!before.open && /^Phone \(\d\)$/.test(before.btn) && p0.open && p0.cards === p0.offers && p0.cards >= 2 && /Uber Eats.*★ 5\.0/.test(p0.head) && p0.nums.every((s) => /^\$\d+\.\d\d · \d\.\d mi · Speedy inside \d+ s$/.test(s)) && p0.focus === 0 && p0.modal, `E takes the phone out: ${p0.cards} offers, each with its pay, miles and Speedy time ("${p0.nums[0]}"), and your rating`, J([before, p0]));
+	await d.shot('city_phone_open');
+	// (while it is out, the controls are the phone's: Up does not drive the car)
+	const sA = await d.state(); await d.page.keyboard.down('ArrowUp'); await sleep(500); await d.page.keyboard.up('ArrowUp'); const sB = await d.state();
+	A(Math.abs(sB.speed) < 1 && Math.hypot(sB.x - sA.x, sB.z - sA.z) < 1, 'while the phone is out the keys work the phone, not the car');
+	// refuse the first: focus is somewhere after that Up; walk it to the first card's Refuse
+	await d.F(() => {}); for (let k = 0; k < 8; k++) await d.page.keyboard.press('ArrowUp');
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ');
+	await waitFor(async () => !(await ph()).ids.includes(p0.ids[0]), 4000);
+	await waitFor(async () => { const q = await ph(); return q.cards === q.offers; }, 4000);
+	const p1r = await ph();
+	A(!p1r.ids.includes(p0.ids[0]) && p1r.open && p1r.cards === p1r.offers, 'Down to Refuse and Z: that offer is gone from the phone', J(p1r));
+	for (let k = 0; k < 8; k++) await d.page.keyboard.press('ArrowUp');
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(async () => (await ph()).now !== null && /pick up/.test(await d.F(() => document.getElementById('b3-task').textContent)), 4000);
+	await sleep(300);
+	const p2a = await ph(), acc = await d.F(() => { const map = document.getElementById('b3-map'), px = map.getContext('2d').getImageData(0, 0, map.width, map.height).data; let green = 0; for (let i = 0; i < px.length; i += 4) if (px[i] < 120 && px[i + 1] > 220 && px[i + 2] > 100 && px[i + 2] < 180) green++; return { green, task: document.getElementById('b3-task').textContent, pop: document.getElementById('b3-pop').textContent }; });
+	A(p2a.now && !p2a.open && !p2a.modal && /Accepted: /.test(acc.pop) && acc.pop.includes(p2a.now) && / · Uber Eats: pick up .* · Speedy for \d+ s more/.test(acc.task) && acc.green > 20, `Z on Accept: the order from ${p2a.now} is in hand, the phone is put away, the dashboard counts it down and the map shows the green stop`, J([p2a, acc]));
+	// a second cannot be accepted; X puts the phone away; a controller's right shoulder takes it out
+	await d.page.keyboard.press('KeyE'); await waitFor(async () => (await ph()).open, 4000);
+	const locked = await d.F(() => [...document.querySelectorAll('#b3-phone [data-do=accept]')].every((b) => b.disabled && /Finish/.test(b.textContent)));
+	await d.page.keyboard.press('KeyX'); const shut = !(await ph()).open;
+	await d.pad(5, true); await waitFor(async () => (await ph()).open, 4000); await d.pad(5, false); await sleep(500); const padOpen = (await ph()).open;   // (the game must see the button let go before it is pressed again)
+	await d.pad(5, true); await waitFor(async () => !(await ph()).open, 4000); await d.pad(5, false); await sleep(500);
+	A(locked && shut && padOpen && !(await ph()).open, 'with an order in hand the other offers say "Finish yours first"; X puts the phone away; a controller\'s right shoulder takes it out and puts it back', J([locked, shut, padOpen]));
+
 	// ---------- an order, carried on foot from the restaurant's door to the customer's
 	const o0 = await d.F(() => { const C = window.__b333psCity, n = C.orders.now, b = C.plan.buildings[n.from.b]; return { from: n.from.name, signs: C.scene.children.filter((m) => m.isMesh && m.material.map && m.geometry.type === 'PlaneGeometry').length, restaurants: C.places.restaurants.length, door: n.from.door, yaw: b.yaw, to: n.to.door, toYaw: C.plan.buildings[n.to.b].yaw, home: C.places.home.street }; });
 	A(o0.signs === o0.restaurants + 1 && o0.restaurants >= 12 && !!o0.home, `${o0.restaurants} restaurants each have their name on a sign over the door, and Beeps and Maggie's home (on ${o0.home}) has its own`, J([o0.signs, o0.restaurants]));
@@ -125,10 +158,25 @@ try {
 	const tips0 = await d.F(() => window.__b333psCity.tips());
 	await d.page.keyboard.press('KeyZ');
 	const delivered = await waitFor(async () => (await d.state()).done === 1, 4000);
-	const p2 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, tips: window.__b333psCity.tips(), n: window.__b333psCity.orders.now.n, got: window.__b333psCity.orders.now.got, task: document.getElementById('b3-task').textContent }));
+	const p2 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, tips: window.__b333psCity.tips(), none: window.__b333psCity.orders.now === null, stars: window.__b333psCity.orders.stars.slice(), task: document.getElementById('b3-task').textContent }));
 	await waitFor(() => d.F(() => !window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.material.color && m.material.color.getHexString() === '06c167')), 3000);
-	A(atCust && delivered && /Speedy|Normal|Slow/.test(p2.pop) && p2.tips > tips0 && p2.n === 2 && !p2.got && /1 delivered/.test(p2.task), `at the customer's door the button says "Hand over"; Z delivers it (${p2.pop.trim()}), it pays, and the next order comes up`, J([atCust, delivered, p2, tips0]));
+	A(atCust && delivered && /(Speedy|Normal|Slow)!  ★+  \+\$/.test(p2.pop) && p2.tips > tips0 && p2.none && p2.stars.length === 1 && /No order in hand .* 1 delivered/.test(p2.task), `at the customer's door the button says "Hand over"; Z delivers it (${p2.pop.trim()}): it pays, the customer gives stars, and there is no order in hand until the next is accepted`, J([atCust, delivered, p2, tips0]));
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => (await d.state()).mode === 'drive', 4000);
+	// ---------- tips: with the bag in the car, a close pass of another car that is not a crash adds to the tip; a crash spills it
+	await d.F(() => { const C = window.__b333psCity, O = C.orders; if (!O.offers.length) for (let k = 0; k < 600 && !O.offers.length; k++) O.tick(); const n = O.accept(O.offers[0].id, C.plan.start); O.act(n.from.door); });
+	// (a test's clock: the car is put behind and to one side of another, going its way and faster)
+	const pass = (side, i = 0) => d.F((side, i) => { const C = window.__b333psCity, moving = C.traffic.cars.filter((q) => !q.crash && q.v > 3).sort((a, b) => b.v - a.v), c = side ? moving[i % moving.length] : moving[moving.length - 1], fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), lx = Math.cos(c.yaw), lz = -Math.sin(c.yaw); C.car.place(c.x - fx * 9 + lx * side, 0.9, c.z - fz * 9 + lz * side, c.yaw); C.car.body.setLinvel({ x: fx * 22, y: 0, z: fz * 22 }, true); return c.id; }, side, i);
+	let missed = false; for (let tries = 0; tries < 10 && !missed; tries++) { await pass(tries % 2 ? -2.9 : 2.9, tries >> 1); missed = await waitFor(() => d.F(() => window.__b333psCity.orders.now && window.__b333psCity.orders.now.tip > 0), 3000); }
+	const nm = await d.F(() => ({ tip: window.__b333psCity.orders.now.tip, task: document.getElementById('b3-task').textContent }));
+	A(missed && nm.tip >= 0.5, 'a near miss with the bag in the car adds to the tip ($' + nm.tip.toFixed(2) + ')', J(nm));
+	await waitFor(() => d.F(() => / · tip \$/.test(document.getElementById('b3-task').textContent)), 3000);
+	// (every line the dashboard pops up is kept: a pedestrian's shout can replace the crash's line before it is read)
+	await d.F(() => { window.__pops = []; new MutationObserver(() => window.__pops.push(document.getElementById('b3-pop').textContent)).observe(document.getElementById('b3-pop'), { childList: true, characterData: true, subtree: true }); });
+	const crashes0 = await d.F(() => window.__b333psCity.traffic.stats.crashes);
+	let spilt = false; for (let tries = 0; tries < 4 && !spilt; tries++) { await d.F(() => { const O = window.__b333psCity.orders; if (O.now.tip === 0) O.tip(1); }); await pass(0); await d.page.keyboard.down('ArrowUp'); spilt = await waitFor(() => d.F(() => window.__b333psCity.orders.now.tip === 0 && window.__pops.some((s) => /Crash!/.test(s))), 3000); await d.page.keyboard.up('ArrowUp'); }
+	const cr = await d.F(() => ({ pop: window.__pops.find((s) => /Crash!/.test(s)) || '', cash: window.__b333psCity.tips(), crashes: window.__b333psCity.traffic.stats.crashes }));
+	A(spilt && /Crash!  Tip spilled  -\$/.test(cr.pop) && cr.cash === p2.tips && cr.crashes > crashes0, 'a crash spills the tip on the bag (' + cr.pop.trim() + '), and costs nothing else', J(cr));
+	await d.page.keyboard.press('KeyC'); await sleep(300);
 	// the panel is the lot's, with the city's name on it
 	await d.page.keyboard.press('Enter');
 	const p = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, title: document.getElementById('b3-panel-title').textContent, boxes: document.querySelectorAll('#b3-tune input').length }));
@@ -153,6 +201,15 @@ try {
 		const went = await m.going(6);
 		await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 		A(went && m.errors.length === 0, `phone ${name}: a thumb on Gas drives off; no errors`, J(m.errors.slice(0, 2)));
+		// the game's phone, by thumb: the button is on the screen and clear of the others; a tap opens it, inside the screen
+		const pb = await m.F(() => { const r = (sel) => { const q = document.querySelector(sel).getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; }; return { phone: r('#b3-phone-btn'), menu: r('#b3-menu-btn'), back: r('#b3-back-btn'), out: r('#b3-out-btn'), map: r('#b3-map'), task: r('#b3-task') }; });
+		await m.page.tap('#b3-phone-btn');
+		await waitFor(() => m.F(() => !document.getElementById('b3-phone').hidden && document.querySelectorAll('#b3-phone .b3-ph-card').length > 0), 4000);
+		const box = await m.F(() => { const q = document.getElementById('b3-phone').getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom, hidden: document.getElementById('b3-phone').hidden }; });
+		await m.shot('city_phone_app_' + (vp.width > vp.height ? 'side' : 'upright'));
+		await m.page.tap('#b3-phone [data-do=accept]');
+		const tapped = await waitFor(() => m.F(() => window.__b333psCity.orders.now !== null && document.getElementById('b3-phone').hidden), 4000);
+		A(on(pb.phone) && [pb.menu, pb.back, pb.out, pb.map, pb.task].every((q) => apart(pb.phone, q)) && apart(pb.out, pb.task) && apart(pb.map, pb.task) && !box.hidden && on(box) && tapped, `phone ${name}: the Phone button is clear of the others and of the dashboard's line; a tap opens the phone inside the screen, and a tap on Accept takes the order`, J([pb, box, tapped]));
 		await m.shot('city_phone_' + (vp.width > vp.height ? 'side' : 'upright'));
 		await m.ctx.close();
 	}

@@ -57,3 +57,31 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 #b3-out-btn { position: fixed; right: 228px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
 #b3-out-btn[hidden] { display: none; }
 @media (max-width: 480px) { #b3-out-btn { right: 12px; top: 52px; } }
+/* the phone (js/phone.js): the orders on offer */
+#b3-phone-btn { position: fixed; right: 290px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
+#b3-phone-btn.b3-ph-ring { animation: b3-ring 0.9s ease-in-out infinite; }
+@keyframes b3-ring { 50% { filter: brightness(1.45); transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { #b3-phone-btn.b3-ph-ring { animation: none; outline: 3px solid #fff; } }
+@media (max-width: 480px) { #b3-phone-btn { right: 84px; top: 52px; } }
+#b3-phone { position: fixed; right: 12px; top: 54px; z-index: 20; width: min(330px, calc(100vw - 24px)); max-height: calc(100vh - 70px); overflow: auto; background: #10161f; border: 3px solid #2b3646; border-radius: 22px; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45); color: #fff; font-family: var(--bal-font, 'm6x11plus', monospace); font-size: 17px; }
+#b3-phone[hidden] { display: none; }
+@media (max-width: 480px) { #b3-phone { top: 96px; max-height: calc(100vh - 110px); } }
+.b3-ph-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 14px; border-radius: 18px 18px 0 0; font-size: 20px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+.b3-ph-stars { font-size: 16px; white-space: nowrap; }
+.b3-ph-now { padding: 8px 14px; background: #18212d; color: #ffe066; line-height: 1.25; }
+.b3-ph-list { padding: 8px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.b3-ph-none { color: var(--bal-text-muted, #b9c4c7); margin: 6px 4px; }
+.b3-ph-card { background: #1b2532; border-left: 8px solid #888; border-radius: 10px; padding: 8px 10px; line-height: 1.25; }
+.b3-ph-what, .b3-ph-life { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; }
+.b3-ph-nums { color: #7dff8a; }
+.b3-ph-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.b3-ph-row .bal-btn, .b3-ph-close { font-size: 17px; padding: 6px 8px; min-height: 40px; }
+.b3-ph-row .bal-btn:disabled { opacity: 0.55; }
+.b3-ph-foot { padding: 10px; display: flex; }
+.b3-ph-close { flex: 1; }
+#b3-phone .bal-btn.b3-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 2px; }
+/* the buttons in two rows, so the dashboard's line has the middle of the screen: Tune and Back above, Phone and Out below */
+#b3-out-btn { right: 12px; top: 52px; }
+#b3-phone-btn { right: 84px; top: 52px; }
+#b3-phone { top: 96px; max-height: calc(100vh - 110px); }
+@media (orientation: portrait) { #b3-task { top: 98px; } #b3-phone { top: 170px; max-height: calc(100vh - 184px); } }

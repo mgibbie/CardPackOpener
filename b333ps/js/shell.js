@@ -17,6 +17,9 @@
 //     marks? [{ x, z }]          the places to stop on, in turn (lotmap.js makeRun): the test lot's game. Without them:
 //     target?() -> { x, z }|null    where the green mark is now          task?() -> text    the dashboard's line
 //     done?() -> n                  how many orders are delivered
+//     action?(action, info) -> handled     the place takes a button first (its phone)
+//     modal?() -> bool              the place's own screen has the controls now: the car and Beeps get no input
+//     style?(what, dollars) -> paid        a jump or a drift: what the place makes of it (else it is cash at once)
 //     par?(from, mark) -> s      how long a Speedy stop may take (default: by the straight distance)
 //     fog? [near, far]           how far the eye sees
 //     frame?(pose, car)          once a frame, before drawing: what in the place moves
@@ -60,7 +63,7 @@ export async function startDrive({ hook, makePlace }) {
 
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text) => pop(text), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n) => { tips += n; sfx.coin(); } });
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text) => pop(text), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n) => { tips = Math.max(0, tips + n); if (n > 0) sfx.coin(); }, sfx });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());
@@ -159,6 +162,11 @@ export async function startDrive({ hook, makePlace }) {
 		const where = place.label ? place.label(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p) : '';
 		$('b3-task').textContent = (where ? where + ' · ' : '') + (place.task ? place.task() : 'Stop on the green mark · ' + (run.ticks / 60).toFixed(1) + ' s (Speedy under ' + run.par().toFixed(1) + ') · ' + run.done + ' delivered');
 	}
+	/** A jump or a drift, worth t dollars. The lot pays it at once; a place with orders (place.style) decides what it adds to. */
+	function style(what, secs, t) {
+		const got = place.style ? place.style(what, t) : (tips += t, t);
+		if (got > 0) pop(what + ' ' + secs.toFixed(1) + ' s  +$' + got.toFixed(2));
+	}
 	let popTimer = 0;
 	function pop(text) { const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('b3-on'), 1300); }
 
@@ -172,6 +180,7 @@ export async function startDrive({ hook, makePlace }) {
 		onAction(action, info) {
 			source = info && info.source === 'pad' ? 'pad' : 'keys';
 			if (!$('b3-panel').hidden) return panelAction(action);
+			if (place.action && place.action(action, info)) return true;
 			if (action === 'menu') { openPanel(); return true; }
 			if (action === 'secondary') { backOnLot(); return true; }
 			if (action === 'context') { if (mode === 'drive') getOut(); else getIn(); return true; }
@@ -190,6 +199,7 @@ export async function startDrive({ hook, makePlace }) {
 		return { steer: 0, gas: 0, brake: 0 };
 	}
 	function input() {
+		if (place.modal && place.modal()) return { steer: 0, gas: 0, brake: 0, drift: false };   // (the place's own screen has the controls: the car coasts)
 		const a = padAnalog();
 		let steer = a.steer + touch.steer + (inp.held('right') ? 1 : 0) - (inp.held('left') ? 1 : 0);
 		// (a stick that is the d-pad's twin: site/gamepad.js already reports it as left / right; it is not counted twice)
@@ -277,8 +287,8 @@ export async function startDrive({ hook, makePlace }) {
 		if (place.tick) place.tick(car, inputNow, mode === 'foot' ? walker : null);
 		for (const e of car.events) {
 			if (e.k === 'boost') { pop(e.why === 'launch' ? 'Launch!' : 'Boost!'); sfx.play('chips1', 1.3, 0.5); }
-			else if (e.k === 'land' && e.s > 0.45) { const t = Math.round(e.s * 4) / 2; tips += t; pop('Air ' + e.s.toFixed(1) + ' s  +$' + t.toFixed(2)); }
-			else if (e.k === 'driftEnd' && e.s > 0.6) { const t = Math.round(e.s * 3) / 2; tips += t; pop('Drift ' + e.s.toFixed(1) + ' s  +$' + t.toFixed(2)); }
+			else if (e.k === 'land' && e.s > 0.45) style('Air', e.s, Math.round(e.s * 4) / 2);
+			else if (e.k === 'driftEnd' && e.s > 0.6) style('Drift', e.s, Math.round(e.s * 3) / 2);
 		}
 		{
 			const p = car.body.translation(), v = car.body.linvel(), going = Math.hypot(v.x, v.z), pedal = (inputNow.gas > 0.3 || inputNow.brake > 0.3) && car.st.rev === 0;
