@@ -118,3 +118,20 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-shop-row .bal-btn { flex: none; min-width: 108px; font-size: 15px; padding: 6px 10px; }
 .b3-shop-locked, .b3-shop-poor { opacity: 0.6; }
 .b3-shop-riding { outline: 2px solid #7dff8a; }
+/* a phone (owner's iPhone, 2026-12-02): the dashboard's line has room of its own. Upright it runs the width of the screen
+   under the buttons, with the map below it (it was squeezed into half the width, five lines deep, over the map); on its
+   side it is between the money and the buttons (it ran under Back to start). Back to start, upright, is on the second
+   row: on the first it sat on the money */
+@media (orientation: portrait) and (max-width: 480px) {
+	#b3-task { left: 4vw; right: 4vw; transform: none; max-width: none; font-size: 16px; line-height: 1.15; top: 96px; }
+	#b3-tips { line-height: 1; top: 12px; }
+	#b3-back-btn, .b3-bar #b3-back-btn { right: auto; left: 12px; top: 52px; }
+	#b3-map { top: 200px; }
+	#b3-sky { top: 328px; }
+	#b3-room-btn { top: 246px; }
+	#b3-phone { top: 96px; max-height: calc(100vh - 110px); }
+}
+@media (max-height: 420px) and (min-width: 481px) {
+	#b3-task { left: 172px; right: 324px; transform: none; max-width: none; text-align: left; font-size: 16px; line-height: 1.15; top: 12px; }
+	#b3-map { top: 62px; }
+}
