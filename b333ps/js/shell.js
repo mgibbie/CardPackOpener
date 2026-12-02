@@ -292,7 +292,7 @@ export async function startDrive({ hook, makePlace }) {
 	const panel = $('b3-panel'), tuneBox = $('b3-tune');
 	let focus = 0;
 	const panelButtons = () => [...panel.querySelectorAll('.b3-col button')];
-	const setFocus = (i) => { const b = panelButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); };
+	const setFocus = (i) => { const b = panelButtons(); focus = (i + b.length) % b.length; b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); if (b[focus] && b[focus].scrollIntoView) b[focus].scrollIntoView({ block: 'center' }); };
 	function buildTune() {
 		tuneBox.textContent = '';
 		const now = tuneNow();
