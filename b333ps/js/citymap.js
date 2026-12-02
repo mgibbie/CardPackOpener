@@ -1,0 +1,138 @@
+// b333ps/js/citymap.js — a city, laid out along a region's roads. (Plans/B333PS_SIMULATOR_PLAN.md section 3: "Buildings
+// are placed by code along the roads from a kit of parts.") No DOM and no three.js: city.js draws what this plans,
+// and a node test checks it.
+//
+//   const plan = planCity(R, seed)        R: roads.js loadRoads(). Pure: the same roads and seed give the same city.
+//   plan.buildings [{ x, z, yaw, hx, hy, hz, kind, tone, name? }]
+//                     kind: 'shop' (a flat-roofed block on a main street) | 'decker' (a Rhode Island triple-decker:
+//                     three floors of pastel siding under a pitched roof) | a landmark's kind ('mill', 'hall' ...)
+//                     yaw: its own +Z points away from its street (its front is at -Z); hx along the street, hz back
+//                     from it, hy up (all half sizes)
+//   plan.walls [{ x, z, yaw, hx, hy, hz, kind }]   'bank' along the river, 'rail' along a bridge: what keeps a car out of the water
+//   plan.marks [{ x, z }]   plan.start { x, z, yaw }   plan.riverHalf
+//   const solids = buildCity(Rapier, world, plan)   the ground, the edge of the map, and a collider for each of those
+import { nearest, pointAt, route, nodeNear } from './roads.js';
+import { rng } from './rig.js';
+
+export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
+// a landmark's building: half sizes [along, up, back], and how it is told apart
+const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], falls: null };
+
+/** The corners of a turned rectangle (yaw: its own +Z points along (sin, cos)). */
+function corners(x, z, yaw, hx, hz) {
+	const s = Math.sin(yaw), c = Math.cos(yaw), out = [];
+	for (const [lx, lz] of [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]]) out.push([x + lx * c + lz * s, z - lx * s + lz * c]);
+	return out;
+}
+/** Do two turned rectangles overlap? (separating axes) */
+export function overlaps(a, b, pad = 0) {
+	const A = corners(a.x, a.z, a.yaw, a.hx + pad, a.hz + pad), B = corners(b.x, b.z, b.yaw, b.hx, b.hz);
+	for (const P of [A, B]) for (let i = 0; i < 2; i++) {
+		const ax = P[i + 1][0] - P[i][0], az = P[i + 1][1] - P[i][1];
+		let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+		for (const p of A) { const d = p[0] * ax + p[1] * az; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+		for (const p of B) { const d = p[0] * ax + p[1] * az; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+		if (a1 < b0 || b1 < a0) return false;
+	}
+	return true;
+}
+function nearLine(x, z, pts) {
+	let best = Infinity;
+	for (let i = 1; i < pts.length; i++) { const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], dx = x1 - x0, dz = z1 - z0, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / l2)); best = Math.min(best, Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t))); }
+	return best;
+}
+
+export function planCity(R, seed = 401) {
+	const r = rng(seed), buildings = [], hash = new Map(), CELL = 28;
+	const river = (x, z) => { let d = Infinity; for (const line of R.rivers) d = Math.min(d, nearLine(x, z, line)); return d; };
+	const near = (b) => { const out = [], cx = Math.floor(b.x / CELL), cz = Math.floor(b.z / CELL); for (let gx = cx - 2; gx <= cx + 2; gx++) for (let gz = cz - 2; gz <= cz + 2; gz++) for (const o of hash.get(gx + ',' + gz) || []) out.push(o); return out; };
+	/** Is there room for it: clear of every road, the river, the map's edge and what is already built? */
+	function fits(b) {
+		if (Math.abs(b.x) + Math.max(b.hx, b.hz) > R.half[0] - CITY.EDGE || Math.abs(b.z) + Math.max(b.hx, b.hz) > R.half[1] - CITY.EDGE) return false;
+		const C = corners(b.x, b.z, b.yaw, b.hx, b.hz), pts = [[b.x, b.z], ...C, ...C.map((p, i) => [(p[0] + C[(i + 1) % 4][0]) / 2, (p[1] + C[(i + 1) % 4][1]) / 2])];
+		for (const [px, pz] of pts) {
+			const n = nearest(R, px, pz, 30);
+			if (n && n.d < R.edges[n.e].w / 2 + CITY.CLEAR) return false;
+			if (river(px, pz) < CITY.RIVER_HALF + 3) return false;
+		}
+		for (const o of near(b)) if (overlaps(b, o, CITY.GAP)) return false;
+		return true;
+	}
+	const add = (b) => { buildings.push(b); const key = Math.floor(b.x / CELL) + ',' + Math.floor(b.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(b); return b; };
+
+	// ---- the landmarks first, each as near its real place as there is room (a little further out each try)
+	for (const l of R.landmarks) {
+		const size = LANDMARK[l.kind]; if (!size) continue;
+		const n = nearest(R, l.x, l.z, 200), yaw0 = n ? Math.atan2(-n.dz * n.side, n.dx * n.side) : 0;   // (facing the nearest street)
+		search: for (let ring = 0; ring < 14; ring++) for (let k = 0; k < Math.max(1, ring * 6); k++) {
+			const a = k / Math.max(1, ring * 6) * Math.PI * 2, b = { x: l.x + Math.cos(a) * ring * 7, z: l.z + Math.sin(a) * ring * 7, yaw: yaw0, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name };
+			if (fits(b)) { add(b); break search; }
+		}
+	}
+	// ---- then along each street, both sides: shops on the main streets in the middle of town, triple-deckers elsewhere
+	for (const e of R.edges) {
+		if (e.cls === 0 || e.cls === 5 || e.bridge) continue;
+		for (const side of [1, -1]) {
+			let s = 5 + r() * 6;
+			while (s < e.len - 5) {
+				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x, mid0.z) < 330, shop = e.cls <= 2 && (downtown || r() < 0.35);
+				const wide = shop ? 10 + r() * 9 : 8 + r() * 2.5, deep = shop ? 10 + r() * 6 : 11 + r() * 3;
+				const floors = shop ? 1 + Math.floor(r() * 2) + (downtown ? Math.floor(r() * 4) : 0) : 3;
+				if (s + wide > e.len - 4) break;
+				const P = pointAt(R, e.i, s + wide / 2), off = e.w / 2 + CITY.SIDEWALK + deep / 2;
+				// (the road's right, going its way, is (-dz, dx). A building's own +Z points away from its street, so its front, at -Z, faces it)
+				const b = { x: P.x - P.dz * side * off, z: P.z + P.dx * side * off, yaw: Math.atan2(-P.dz * side, P.dx * side), hx: wide / 2, hy: floors * CITY.FLOOR / 2 + (shop ? 0.4 : 0), hz: deep / 2, kind: shop ? 'shop' : 'decker', tone: Math.floor(r() * 6), street: e.name };
+				if (fits(b)) { add(b); s += wide + 1.6 + r() * (shop && downtown ? 1.5 : 5); } else s += 4;
+			}
+		}
+	}
+
+	// ---- what keeps a car out of the river: its banks, except where a road crosses, and rails along each crossing
+	const walls = [];
+	for (const line of R.rivers) for (let i = 1; i < line.length; i++) {
+		const [x0, z0] = line[i - 1], [x1, z1] = line[i], len = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / len, dz = (z1 - z0) / len, n = Math.max(1, Math.round(len / 5)), yaw = Math.atan2(dx, dz);
+		for (let k = 0; k < n; k++) for (const side of [1, -1]) {
+			const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t - dz * side * CITY.RIVER_HALF, z = z0 + (z1 - z0) * t + dx * side * CITY.RIVER_HALF, road = nearest(R, x, z, 30);
+			if (road && road.d < R.edges[road.e].w / 2 + 1.5) continue;   // a bridge lands here
+			walls.push({ x, z, yaw, hx: 0.45, hy: 0.55, hz: len / n / 2 + 0.3, kind: 'bank' });
+		}
+	}
+	for (const e of R.edges) for (let s = 1.5; s < e.len; s += 3) {
+		const P = pointAt(R, e.i, s);
+		if (river(P.x, P.z) > CITY.RIVER_HALF + 1.5) continue;
+		for (const side of [1, -1]) {
+			const x = P.x - P.dz * side * (e.w / 2 + 0.5), z = P.z + P.dx * side * (e.w / 2 + 0.5), other = nearest(R, x, z, 12);
+			if (other && other.e !== e.i && other.d < R.edges[other.e].w / 2) continue;   // (another road beside it on the same bridge)
+			walls.push({ x, z, yaw: Math.atan2(P.dx, P.dz), hx: 0.25, hy: 0.6, hz: 1.6, kind: 'rail' });
+		}
+	}
+
+	// ---- where the car begins (the middle of Main Street), and the stops: places along the streets, spread about
+	const mid = (e) => { const P = pointAt(R, e.i, e.len / 2); return Math.hypot(P.x, P.z); };
+	const main = R.edges.filter((e) => e.name === 'Main Street' && e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 30).sort((a, b) => mid(a) - mid(b))[0] || R.edges.find((e) => e.cls >= 1 && e.cls <= 4);   // (the stretch of Main Street nearest the middle of town)
+	const S = pointAt(R, main.i, main.len / 2), start = { x: S.x - S.dz * main.w / 4, z: S.z + S.dx * main.w / 4, yaw: Math.atan2(S.dx, S.dz) };
+	const streets = R.edges.filter((e) => e.cls >= 1 && e.cls <= 4 && !e.bridge && e.len > 40), marks = [];
+	for (let tries = 0; marks.length < 12 && tries < 400; tries++) {
+		const e = streets[Math.floor(r() * streets.length)], P = pointAt(R, e.i, 12 + r() * (e.len - 24)), m = { x: P.x - P.dz * e.w / 4, z: P.z + P.dx * e.w / 4 };
+		const last = marks.length ? marks[marks.length - 1] : start, d = Math.hypot(m.x - last.x, m.z - last.z);
+		if (d > 180 && d < 620 && river(m.x, m.z) > CITY.RIVER_HALF + 8) marks.push(m);
+	}
+	return { buildings, walls, marks, start, riverHalf: CITY.RIVER_HALF, seed };
+}
+
+/** How long a Speedy drive from one place to another may take: by the road, not as the crow flies. */
+export function parOf(R, from, to) {
+	const way = route(R, nodeNear(R, from.x, from.z), nodeNear(R, to.x, to.z)), far = way ? way.reduce((n, s) => n + R.edges[s.e].len, 0) : Math.hypot(to.x - from.x, to.z - from.z) * 1.4;
+	return 6 + far / 15;
+}
+
+const yawQuat = (yaw) => ({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) });
+/** The city's physics: flat ground, a wall round the map, and a box for each building, bank and rail. -> how many colliders */
+export function buildCity(Rapier, world, R, plan) {
+	const hx = R.half[0], hz = R.half[1];
+	world.createCollider(Rapier.ColliderDesc.cuboid(hx + 40, 0.5, hz + 40).setTranslation(0, -0.5, 0).setFriction(1));
+	for (const [x, z, sx, sz] of [[hx, 0, 1, hz], [-hx, 0, 1, hz], [0, hz, hx, 1], [0, -hz, hx, 1]]) world.createCollider(Rapier.ColliderDesc.cuboid(sx, 4, sz).setTranslation(x, 4, z).setFriction(0.1).setRestitution(0.2));
+	for (const b of plan.buildings) world.createCollider(Rapier.ColliderDesc.cuboid(b.hx, b.hy, b.hz).setTranslation(b.x, b.hy, b.z).setRotation(yawQuat(b.yaw)).setFriction(0.1).setRestitution(0.2));
+	for (const w of plan.walls) world.createCollider(Rapier.ColliderDesc.cuboid(w.hx, w.hy, w.hz).setTranslation(w.x, w.hy, w.z).setRotation(yawQuat(w.yaw)).setFriction(0.05).setRestitution(0.2));
+	return 5 + plan.buildings.length + plan.walls.length;
+}

@@ -44,12 +44,13 @@ export function makeLot(R, world) {
 /**
  * The lot's one game: stop on each mark in turn, as a delivery will be. Speedy, Normal or Slow by how long it took
  * against the distance. Tips for style on the way (a drift, air) are added by the page.
- *   const run = makeRun(lot.marks);   run.tick(car) each tick -> null | { k: 'delivered', rating, secs, par, pay }
+ *   const run = makeRun(lot.marks, lot.start, parOf?);   run.tick(car) each tick -> null | { k: 'delivered', rating, secs, par, pay }
  */
-export function makeRun(marks, start) {
+export function makeRun(marks, start, parOf) {
 	const run = { at: 0, ticks: 0, done: 0, from: { x: start.x, z: start.z } };
 	run.mark = () => marks[run.at % marks.length];
-	run.par = () => { const m = run.mark(); return 4 + Math.hypot(m.x - run.from.x, m.z - run.from.z) / 16; };
+	// (a place may say how long a Speedy stop may take: a city knows how far it is by road)
+	run.par = () => { const m = run.mark(); return parOf ? parOf(run.from, m) : 4 + Math.hypot(m.x - run.from.x, m.z - run.from.z) / 16; };
 	run.tick = (car) => {
 		run.ticks++;
 		const p = car.body.translation(), m = run.mark(), v = car.body.linvel();
