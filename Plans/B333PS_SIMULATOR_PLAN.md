@@ -322,7 +322,13 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **No replays and no bets** (owner, 2026-12-01): held by `OWNER_OFF` in the house-rules test, as Flatlands is.
 - **Signed out:** none of the account's code is fetched; stars stay on the device.
 - **Not built in stage 9:** the camera stays on the parked vehicle while the watched player walks; a watcher sees their own traffic and pedestrians, not the player's; a watcher does not see the player's co-op partners; a day in progress is still lost on reloading (only slept days are saved); the Tune panel still says "send the numbers to me", which is a leftover from the prototype.
-- **Next: stage 10**, the design wiki page, Learn Magepunk, and tuning from play.
+
+**Stage 10, the pages, is built (2026-12-02):**
+- **Design wiki:** `/designwiki/#/b333ps`, built from the game's own modules: orders, regions, ranks, vehicles, gear, Maggie, tickets, weather and events, the numbers. It says the numbers are first guesses.
+- **Learn Magepunk:** a b333ps simulator section (a day, driving, trouble, the career, playing together). Its numbers are held against the game by a test.
+- No real business name is written in either page's source: the wiki reads them from brands.js.
+- The game page's panel no longer says "send the numbers to me".
+- **Not done: tuning from play.** Nobody has played. Every price, rank, fine, pay rate, clock and count is still a first guess, and phone performance has not been tried. This is the one part of the plan that needs the owner or testers.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.
