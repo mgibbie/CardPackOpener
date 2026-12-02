@@ -1,0 +1,212 @@
+// b333ps_watchpage_test.mjs — b333ps simulator, stage 9: watched live, stars and the account's save, in real browsers
+// on the real API handler.
+//   the door     /b333ps/ leads to the game's page and passes on what it was asked; the page has the site's gear
+//   signed out   none of the account's code is fetched; the game plays; a day's stars are kept on the device
+//   watched      a friend opens the Watch link: the player's car is this page's, where the player is; the dashboard's
+//                line, the money and the mark are the player's; on foot, the player is seen walking; nothing on the
+//                watcher's page can be pressed, and none of the watcher's own save is read or written
+//   a stranger   who is not a friend is told only friends can watch
+//   stars        sleeping banks a star for every $10 of the day, and the dollars are kept
+//   the account  sleeping keeps the career on the account; a second device takes it up (what it held stays one step
+//                back); a device that is further on is not written over; the account never takes an older save
+//   leaving      with a day unslept, the Games switcher is told to ask first
+//   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_watchpage_test.mjs
+import fs from 'fs';
+import os from 'os';
+import http from 'http';
+import path from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { DatabaseSync } from 'node:sqlite';
+import { buildSync } from 'esbuild';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/opt/chrome/chrome'].find((p) => fs.existsSync(p));
+const SHOTS = process.env.SHOTS || null;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const PORT = 9703;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
+const J = JSON.stringify, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(120); } return false; }
+const DY = await import(pathToFileURL(path.join(ROOT, 'b333ps/js/day.js')).href);
+
+// ---------- the real handler over sqlite, and the pages ----------
+const sqlite = new DatabaseSync(':memory:');
+sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
+const MP_DB = { prepare(sql) { const stmt = sqlite.prepare(sql), bound = []; const api = { bind(...a) { bound.length = 0; bound.push(...a); return api; }, async first() { return stmt.get(...bound) ?? null; }, async run() { return stmt.run(...bound); }, async all() { return { results: stmt.all(...bound) }; } }; return api; }, async batch(list) { const out = []; for (const s of list) out.push(await s.run()); return out; } };
+const bundle = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mp-b333ps-watch-')), 'mp.bundle.mjs');
+buildSync({ entryPoints: [path.join(ROOT, 'server/mp.mjs')], bundle: true, platform: 'node', format: 'esm', outfile: bundle, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, logLevel: 'silent' });
+const { default: handler } = await import(pathToFileURL(bundle).href);
+let ipN = 0;
+const call = async (action, body = {}, token) => (await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.5.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB })).json();
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ogg': 'audio/ogg', '.ttf': 'font/ttf' };
+const fetched = [];
+const server = http.createServer(async (req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	if (u === '/api/mp') {
+		let raw = ''; for await (const c of req) raw += c;
+		const request = new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.4.0.' + (req.socket.remotePort % 250 + 1), ...(req.headers.authorization ? { authorization: req.headers.authorization } : {}) }, body: raw });
+		try { const r = await handler(request, { MP_DB }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); } catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
+		return;
+	}
+	fetched.push(u);
+	const f = u.endsWith('/') ? u + 'index.html' : u;
+	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise((r) => server.listen(PORT, r));
+const tokens = {};
+for (const n of ['alice', 'carol', 'dave']) tokens[n] = (await call('register', { username: n, password: 'b333ps-watch-pass' })).token;
+await call('add-friend', { username: 'alice' }, tokens.carol);
+await call('add-friend', { username: 'carol' }, tokens.alice);
+
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+async function open(url, who, save) {
+	const ctx = await browser.createBrowserContext(), page = await ctx.newPage();
+	await page.setViewport({ width: 1100, height: 700 });
+	const errors = [];
+	page.on('pageerror', (e) => errors.push(e.message));
+	page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
+	const st = who ? (await call('state', {}, tokens[who])).state || { username: who } : null;
+	await page.evaluateOnNewDocument((tok, st, save) => {
+		try {
+			localStorage.setItem('micatro_sfx', '0');
+			if (tok) { localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); }
+			if (save && !localStorage.getItem('b333ps_save_v1')) localStorage.setItem('b333ps_save_v1', JSON.stringify(save));
+		} catch { /* ignore */ }
+	}, who ? tokens[who] : null, st, save || null);
+	await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
+	const t = { ctx, page, errors, who };
+	t.D = (fn, ...a) => page.evaluate(fn, ...a);
+	t.ready = () => waitFor(() => t.D(() => !!window.__b333psCity && window.__b333psCity.frames().frames > 3), 90000);
+	t.quiet = () => t.D(() => window.__b333psCity.calm());   // (tickets and weather have their own test)
+	t.chip = () => t.D(() => document.getElementById('b3-sky').textContent);
+	t.shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+	return t;
+}
+const save = (more) => ({ v: 1, day: 4, cash: 30, xp: 90, delivered: 6, stars: [5, 5, 4], owned: ['hatch'], ride: 'hatch', gear: [], ...more });
+
+try {
+	// ---------- the door, and signed out
+	fetched.length = 0;
+	const guest = await open('/b333ps/?x=1', null);
+	A(await guest.ready() && await guest.D(() => location.pathname === '/b333ps/city.html' && location.search === '?x=1'), '/b333ps/ leads to the game\'s page, and passes on what it was asked');
+	await guest.quiet();
+	const g0 = await guest.D(() => ({ gear: !!document.querySelector('[data-mp-switcher], #mp-topbar, .mp-topbar, .mp-gear'), cloud: window.__b333psCity.cloud(), wallet: window.__b333psCity.wallet(), watchers: window.__b333psCity.watchers(), guard: window.mpLeaveGuard().state, robots: !!document.querySelector('meta[name=robots]') }));
+	A(!fetched.some((u) => /b333ps\/js\/net\.js|micatro\/js\/net\.js|battlecards\/chat\.js/.test(u)) && g0.cloud === 'off' && g0.watchers === 0, 'signed out: none of the account\'s code is fetched, and nothing is sent anywhere', J(g0));
+	A(g0.gear && g0.guard === 'safe' && !g0.robots, 'the page has the site\'s gear (the Games switcher); with nothing done today, leaving is safe', J(g0));
+	// a day of two deliveries, slept, signed out: the stars are kept on this device
+	const day = async (t) => t.D(() => {
+		const C = window.__b333psCity, O = C.orders, p = C.car.pose();
+		for (let k = 0; k < 2; k++) { for (let i = 0; i < 2000 && !O.offers.length; i++) O.tick({ x: p.x, z: p.z }); const n = O.accept(O.offers[0].id, { x: p.x, z: p.z }); C.place.act(n.from.door); C.place.act(n.to.door); }
+		return { earned: O.earned, done: O.done, cash: C.cash(), guard: window.mpLeaveGuard() };
+	});
+	const home = async (t) => { await t.D(() => window.__b333psCity.orders.callIt()); await waitFor(() => t.D(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie; }), 20000); await t.D(() => { const C = window.__b333psCity, n = C.orders.now; C.place.act(n.from.door); C.place.act(C.places.home.door); }); return waitFor(() => t.D(() => window.__b333psCity.dayOpen()), 20000); };
+	const gd = await day(guest);
+	A(gd.done === 2 && gd.earned >= 10 && gd.guard.state === 'confirm' && /sleep/.test(gd.guard.message), 'two deliveries ($' + gd.earned.toFixed(2) + '): leaving now would lose the day, so the switcher is told to ask ("' + gd.guard.message + '")', J(gd));
+	await home(guest);
+	const gRows = await guest.D(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent])), gTotal = await guest.D(() => window.__b333psCity.pending().cash);
+	const starRow = gRows.find((r) => /^Stars banked/.test(r[0])), dayTotal = Number(gRows.find((r) => r[0] === 'The day')[1].replace('$', '')), want = DY.starsFor(dayTotal);
+	A(starRow && starRow[1] === '+' + want + ' ★' && want >= 1, 'the day\'s screen: $' + dayTotal.toFixed(2) + ' banks ' + want + ' star' + (want === 1 ? '' : 's') + ' on sleeping', J(gRows));
+	await guest.D(() => document.getElementById('b3-day-sleep').click());
+	await waitFor(() => guest.D(() => !window.__b333psCity.dayOpen()), 10000);
+	const g1 = await guest.D(() => ({ wallet: window.__b333psCity.wallet(), cash: window.__b333psCity.cash(), pop: document.getElementById('b3-pop').textContent, guard: window.mpLeaveGuard().state, kept: JSON.parse(localStorage.getItem('b333ps_save_v1')).cash }));
+	A(g1.wallet === g0.wallet + want && g1.cash === gTotal && g1.kept === gTotal && g1.cash >= dayTotal && g1.pop.includes('+' + want + ' ★') && g1.guard === 'safe', 'slept: ' + want + ' star' + (want === 1 ? '' : 's') + ' in the wallet, and every dollar is still there ("' + g1.pop + '")', J(g1));
+	await guest.D(() => document.getElementById('b3-day-sleep').click()); await sleep(300);
+	A(await guest.D(() => window.__b333psCity.wallet()) === g1.wallet, 'a day is slept once: pressing again pays nothing more');
+	await guest.ctx.close();
+
+	// ---------- alice, signed in, drives; carol, her friend, watches
+	const alice = await open('/b333ps/city.html', 'alice', save());
+	A(await alice.ready(), 'alice\'s page loads');
+	await alice.quiet();
+	const a0 = await alice.D(() => ({ cloud: window.__b333psCity.cloud(), cash: window.__b333psCity.cash(), day: window.__b333psCity.save().day }));
+	A(a0.cloud === 'none' && a0.cash === 30 && a0.day === 4, 'the account holds no save yet: her device\'s is the one', J(a0));
+	const carol = await open('/b333ps/?spectate=alice', 'carol', save({ day: 9, cash: 777, xp: 500 }));
+	A(await carol.ready() && await carol.D(() => location.pathname === '/b333ps/city.html' && /spectate=alice/.test(location.search)), 'carol opens the Watch link');
+	const live = await waitFor(() => carol.D(() => { const w = window.__b333psCity.watching(); return w && w.status === 'live' && w.heard > 2; }), 60000);
+	A(live && await alice.D(() => window.__b333psCity.watchers() >= 1), 'she is watching live, and alice\'s page knows someone is', J(await carol.D(() => window.__b333psCity.watching())));
+	// alice takes an order and drives
+	await alice.D(() => { const C = window.__b333psCity, p = C.car.pose(); C.orders.accept(C.orders.offers[0].id, { x: p.x, z: p.z }); });
+	await alice.page.keyboard.down('ArrowUp');
+	await waitFor(async () => { const p = await alice.D(() => { const C = window.__b333psCity, q = C.car.pose(), s = C.plan.start; return Math.hypot(q.x - s.x, q.z - s.z); }); return p > 45; }, 120000);
+	await alice.page.keyboard.up('ArrowUp');
+	await waitFor(async () => Math.abs(await alice.D(() => window.__b333psCity.state().speed)) < 0.5, 40000);
+	const aAt = await alice.D(() => { const C = window.__b333psCity, q = C.car.pose(); return { x: q.x, z: q.z, task: document.getElementById('b3-task').textContent, cash: C.cash(), mark: C.orders.target() }; });
+	const caught = await waitFor(async () => { const q = await carol.D(() => window.__b333psCity.car.pose()); return Math.hypot(q.x - aAt.x, q.z - aAt.z) < 1.5; }, 60000);
+	const c1 = await carol.D(() => { const C = window.__b333psCity, q = C.car.pose(), s = C.state(); return { x: q.x, z: q.z, y: q.y, task: document.getElementById('b3-task').textContent, cash: C.cash(), tips: document.getElementById('b3-tips').textContent, chip: document.getElementById('b3-sky').textContent, mark: C.place.target(), mode: s.mode, hidden: ['b3-phone-btn', 'b3-out-btn', 'b3-back-btn', 'b3-menu-btn'].every((id) => getComputedStyle(document.getElementById(id)).display === 'none'), own: JSON.parse(localStorage.getItem('b333ps_save_v1')), prev: localStorage.getItem('b333ps_save_prev_v1') }; });
+	A(caught && c1.y > 0.3 && c1.y < 1.3, 'alice drives off and stops: the car on carol\'s screen follows and ends where alice is, on its wheels', J([aAt, c1.x, c1.z, c1.y]));
+	const street = (s) => s.split(' · ').slice(1).join(' · ');
+	A(street(c1.task) === street(aAt.task) && c1.cash === 30 && /Watching alice/.test(c1.chip) && c1.mark && Math.hypot(c1.mark.x - aAt.mark.x, c1.mark.z - aAt.mark.z) < 1, 'the dashboard\'s line, the money and the green mark are alice\'s; the corner says "Watching alice"', J([c1.task, aAt.task, c1.cash, c1.chip]));
+	await carol.shot('watch_carol_sees_alice');
+	// nothing on the watcher's page does anything
+	await carol.page.keyboard.down('ArrowUp'); await carol.page.keyboard.press('KeyE'); await carol.page.keyboard.press('KeyV'); await sleep(900); await carol.page.keyboard.up('ArrowUp');
+	const c2 = await carol.D(() => { const C = window.__b333psCity, q = C.car.pose(); return { x: q.x, z: q.z, phone: C.phone.isOpen(), mode: C.state().mode, done: C.orders.done, now: !!C.orders.now }; });
+	A(c1.hidden && Math.hypot(c2.x - aAt.x, c2.z - aAt.z) < 1.5 && !c2.phone && c2.mode === 'drive' && !c2.now, 'the watcher\'s gas, phone and door do nothing, and their buttons are not shown', J(c2));
+	A(c1.own.day === 9 && c1.own.cash === 777 && c1.prev === null && await carol.D(() => window.__b333psCity.cloud() === 'off' && window.__b333psCity.coop() === null), 'carol\'s own career is neither read nor written while she watches', J(c1.own));
+	// on foot
+	await alice.D(() => window.__b333psCity.getOut());
+	const afoot = await waitFor(() => carol.D(() => { const C = window.__b333psCity; return C.othersDrawn().figures === 1 && C.others()[0].figure === true && C.othersDrawn().bodies === 0; }), 40000);
+	A(afoot, 'alice gets out: carol sees her on foot beside the car');
+	await alice.D(() => window.__b333psCity.getIn());
+
+	// ---------- a stranger
+	const dave = await open('/b333ps/city.html?spectate=alice', 'dave');
+	await dave.ready();
+	const no = await waitFor(async () => /only their friends can watch/.test(await dave.chip()), 40000);
+	A(no && await dave.D(() => window.__b333psCity.watching().view === null), 'dave, who is not her friend, is told only friends can watch, and sees nothing of her drive', await dave.chip());
+	await dave.ctx.close();
+	// presence: carol's friends list says where alice is
+	const fr = await call('friends', {}, tokens.carol), her = (fr.friends || []).find((f) => f.username === 'alice') || {};
+	A(/^b333ps:Pawtucket · [0-9]+ delivered$/.test(her.status || ''), 'alice is on her friends’ lists as driving: her status is "' + her.status + '"', J(her));
+	await carol.ctx.close();
+
+	// ---------- stars and the account
+	const w0 = await alice.D(() => window.__b333psCity.wallet());
+	await alice.D(() => { const C = window.__b333psCity, n = C.orders.now; C.place.act(n.from.door); C.place.act(n.to.door); });
+	const ad = await day(alice);
+	await home(alice);
+	const aTotal = Number((await alice.D(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent]))).find((r) => r[0] === 'The day')[1].replace('$', '')), aStars = DY.starsFor(aTotal);
+	await alice.D(() => document.getElementById('b3-day-sleep').click());
+	const keptOn = await waitFor(() => alice.D(() => window.__b333psCity.cloud() === 'kept'), 30000);
+	const a1 = await alice.D(() => ({ wallet: window.__b333psCity.wallet(), save: window.__b333psCity.save() }));
+	const row = await call('b333ps-save-get', {}, tokens.alice);
+	A(ad.done === 3 && aStars >= 1 && a1.wallet === w0 + aStars && a1.save.cash === 30 + aTotal, 'alice sleeps on $' + aTotal.toFixed(2) + ': ' + aStars + ' star' + (aStars === 1 ? '' : 's') + ', and $' + a1.save.cash.toFixed(2) + ' in the game', J(a1));
+	A(keptOn && row.rev === 1 && J(row.save) === J(a1.save) && a1.save.day === 5, 'and her career is on her account: day 5', J(row));
+	let onAccount = 0;
+	const sw = await waitFor(async () => { const r = await call('stars-sync', { wallet: { e: {}, s: {} } }, tokens.alice); onAccount = Object.values((r.wallet && r.wallet.e) || {}).reduce((a, b) => a + b, 0); return onAccount >= aStars; }, 20000);
+	A(sw && onAccount === a1.wallet, 'her stars are on her account’s wallet: ' + onAccount, String(onAccount));
+	// a second device: nothing on it
+	const phone = await open('/b333ps/city.html', 'alice');
+	await phone.ready();
+	const p0 = await phone.D(() => ({ cloud: window.__b333psCity.cloud(), save: window.__b333psCity.save(), cash: window.__b333psCity.cash(), prev: localStorage.getItem('b333ps_save_prev_v1') }));
+	A(p0.cloud === 'taken' && J(p0.save) === J(a1.save) && p0.cash === a1.save.cash && p0.prev === null, 'a second device with nothing on it takes up the account\'s career: day 5, the same money', J(p0));
+	await phone.ctx.close();
+	// a device with an OLDER career: it takes the account's, and what it held stays one step back
+	const old = await open('/b333ps/city.html', 'alice', save({ day: 2, xp: 10, cash: 5 }));
+	await old.ready();
+	const o0 = await old.D(() => ({ cloud: window.__b333psCity.cloud(), save: window.__b333psCity.save(), prev: JSON.parse(localStorage.getItem('b333ps_save_prev_v1')) }));
+	A(o0.cloud === 'taken' && o0.save.day === 5 && o0.prev && o0.prev.day === 2 && o0.prev.cash === 5, 'a device that is behind takes it up too, and keeps what it held one step back', J(o0));
+	await old.ctx.close();
+	// a device that is FURTHER on: it keeps its own
+	const ahead = await open('/b333ps/city.html', 'alice', save({ day: 30, xp: 5000, cash: 1 }));
+	await ahead.ready();
+	const h0 = await ahead.D(() => ({ cloud: window.__b333psCity.cloud(), save: window.__b333psCity.save(), prev: localStorage.getItem('b333ps_save_prev_v1') }));
+	A(h0.cloud === 'device' && h0.save.day === 30 && h0.prev === null, 'a device that is further on keeps its own career', J(h0));
+	await ahead.ctx.close();
+	// the account itself
+	const older = await call('b333ps-save-put', { save: save({ day: 2, xp: 10 }) }, tokens.alice), junk = await call('b333ps-save-put', { save: { v: 1, day: 'x' } }, tokens.alice), none = await call('b333ps-save-put', {}, tokens.alice);
+	const further = await call('b333ps-save-put', { save: save({ day: 31, xp: 6000, cash: 2 }) }, tokens.alice), after = await call('b333ps-save-get', {}, tokens.alice), stranger = await call('b333ps-save-get', {}, tokens.dave), anon = await call('b333ps-save-get', {});
+	const stored = JSON.parse(sqlite.prepare("SELECT value FROM mp_store WHERE key = 'b3:alice:save'").get().value);
+	A(older.ok === false && older.kept === 'further' && older.save.day === 5 && /not a save/.test(junk.error || '') && /not a save/.test(none.error || ''), 'the account does not take an older save (it sends back the one it has), nor something that is not a save', J([older, junk]));
+	A(further.ok === true && after.save.day === 31 && after.rev === 2 && stored.prev && stored.prev.day === 5 && stranger.save === null && /not logged in/.test(anon.error || ''), 'it takes one that is further on, keeping the last one step back; another account reads nothing of it; nobody reads it signed out', J([further, after.rev, stored.prev && stored.prev.day, stranger, anon]));
+
+	A(alice.errors.length === 0, 'no page errors', J(alice.errors.slice(0, 4)));
+	await alice.ctx.close();
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+
+await browser.close();
+server.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

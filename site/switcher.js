@@ -49,6 +49,7 @@ export const ENTRIES = [
 	{ id: 'rainbowpets', name: 'Rainbow Pets', icon: '🌈', href: '/rainbowpets/' },
 	{ id: 'descent', name: 'Descent', icon: '⛏️', href: '/descent/' },
 	{ id: 'flatlands', name: 'Flatlands', icon: '🌄', href: '/flatlands/' },
+	{ id: 'b333ps', name: 'b333ps simulator', icon: '🚗', href: '/b333ps/' },
 	{ id: 'collection', name: 'Collection', icon: '📚', href: '/collection/', extra: true },
 	{ id: 'designwiki', name: 'Wiki', icon: '📖', href: '/designwiki/', extra: true },
 	{ id: 'news', name: 'News', icon: '📰', href: '/magepunknews/', extra: true },

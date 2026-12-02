@@ -1,4 +1,4 @@
-// b333ps/js/city.js — a region's city, to drive in (stages 1 to 8 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
+// b333ps/js/city.js — a region's city, to drive in (stages 1 to 9 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
 // shell.js; which region is regions.js (every day starts in Pawtucket; a road out of the map leads to another, and
 // the day so far crosses with you); the roads are data/<region>.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
 // their paint, the river and its bridges, the buildings, the landmarks' names, and a map in the corner.
@@ -13,7 +13,10 @@ import { makePeds, PEDS } from './peds.js';
 import { APP } from './brands.js';
 import { makePhone } from './phone.js';
 import { makeMaggie } from './maggie.js';
-import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
+import { DAY, summarise, rankOf, loadSave, readSave, furtherSave, freshSave, starsFor, sleep } from './day.js';
+import { itemOf } from './garage.js';
+import { makeTrail, makePlayback, cleanView } from './live.js';
+import * as Stars from '/site/stars.js';   // the site's one currency: $10 of a day banks one star on sleeping (owner, 2026-12-02; the dollars are kept too)
 import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
@@ -22,8 +25,29 @@ import { startCoop } from './coopmode.js';
 // which region: Pawtucket, unless this page was loaded by driving out of another map (the trip, kept for the one load)
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const ssTake = (k) => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch (e) { return null; } }, ssSet = (k, v) => { try { sessionStorage.setItem(k, v); return true; } catch (e) { return false; } };
-const trip = readTrip(ssTake(TRIP.KEY), loadSave(lsGet(DAY.KEY)));
-const REGION = trip ? trip.to : HOME, HERE = REGIONS[REGION], AT_HOME = REGION === HOME;
+const QUERY = new URLSearchParams(location.search);
+// watching a friend drive (?spectate=<name>, stage 9): their region's map, their vehicle, their dashboard. Nothing of
+// this device's is read or written
+const WATCH = (QUERY.get('spectate') || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40);
+// the account (net.js): fetched only for a signed-in player or a watcher. Signed out, none of it is loaded
+const NET = WATCH || lsGet('magepunk_mp_token_v1') ? await import('./net.js').catch(() => null) : null;
+// the career is kept on the account as well as the device. If another device has played FURTHER ON, this one takes that
+// save up before anything reads it; what this device held stays one step back (PREV). Not in the middle of a drive
+// between regions: the day in hand is this device's
+const PREV = 'b333ps_save_prev_v1';
+let cloud = 'off';
+if (NET && !WATCH && NET.isLoggedIn()) {
+	let pending = null; try { pending = sessionStorage.getItem(TRIP.KEY); } catch (e) { pending = null; }
+	if (pending) cloud = 'driving';
+	else try {
+		const r = await Promise.race([NET.call('b333ps-save-get', {}), new Promise((res) => setTimeout(() => res(null), 3000))]);
+		const theirs = r && readSave(r.save), raw = lsGet(DAY.KEY), mine = raw ? readSave(JSON.parse(raw)) : null;
+		if (theirs && furtherSave(theirs, mine)) { if (raw) lsSet(PREV, raw); lsSet(DAY.KEY, JSON.stringify(theirs)); cloud = 'taken'; }
+		else cloud = r ? (theirs ? 'device' : 'none') : 'offline';
+	} catch (e) { cloud = 'offline'; }
+}
+const trip = WATCH ? null : readTrip(ssTake(TRIP.KEY), loadSave(lsGet(DAY.KEY)));
+const REGION = WATCH ? (REGIONS[QUERY.get('at')] ? QUERY.get('at') : HOME) : trip ? trip.to : HOME, HERE = REGIONS[REGION], AT_HOME = REGION === HOME;
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
 const SHOP = ['#a8553f', '#8c4a3a', '#b9a58a', '#7d8794', '#c7b7a0', '#9b6b4f'], DECKER = ['#e6d9a8', '#b9d1c4', '#d9b7a8', '#a8bcd9', '#e2e0d6', '#c9d6a3'];
 const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea', station: '#8fa3b8', armory: '#8a4a3a', school: '#b5825a', diner: '#7a1f2b', brewery: '#5e6a73', capitol: '#eef0ee', tower: '#c9b98f', mall: '#b9a58a', college: '#8c4a3a', bug: '#d8d2c4' };
@@ -150,8 +174,8 @@ await startDrive({
 			for (const o of others) {
 				const h = GHOST[o.kind] || GHOST.car, open = o.kind !== 'car';
 				Q.setFromAxisAngle(UP, o.yaw);
-				oBody.setMatrixAt(nb, M4.compose(V.set(o.x, 0.25 + h[1] * (open ? 1 : 0.6), o.z), Q, S3.set(h[0] * 2, h[1] * (open ? 2 : 1.2), h[2] * 2))); oBody.setColorAt(nb++, col.set(o.colour));
-				if (!open) { oCab.setMatrixAt(nc, M4.compose(V.set(o.x - Math.sin(o.yaw) * 0.25, 0.25 + h[1] * 1.2 + 0.28, o.z - Math.cos(o.yaw) * 0.25), Q, S3.set(h[0] * 1.75, 0.56, h[2] * 1.05))); oCab.setColorAt(nc++, col.set('#23303d')); }
+				if (!o.figure) oBody.setMatrixAt(nb, M4.compose(V.set(o.x, 0.25 + h[1] * (open ? 1 : 0.6), o.z), Q, S3.set(h[0] * 2, h[1] * (open ? 2 : 1.2), h[2] * 2))); if (!o.figure) oBody.setColorAt(nb++, col.set(o.colour));
+				if (!open && !o.figure) { oCab.setMatrixAt(nc, M4.compose(V.set(o.x - Math.sin(o.yaw) * 0.25, 0.25 + h[1] * 1.2 + 0.28, o.z - Math.cos(o.yaw) * 0.25), Q, S3.set(h[0] * 1.75, 0.56, h[2] * 1.05))); oCab.setColorAt(nc++, col.set('#23303d')); }
 				// themselves: on foot where they walk, or riding on anything that is not a car
 				const who = o.foot || (open ? { x: o.x, z: o.z, yaw: o.yaw } : null);
 				if (who) {
@@ -189,7 +213,7 @@ await startDrive({
 		const wayHome = AT_HOME ? null : gates.find((g) => g.to === HOME);
 		const P = planPlaces(R, plan), O = makeOrders(R, plan, P, trip ? 22 + trip.carried.done : 5, { away: wayHome ? { x: wayHome.out.x, z: wayHome.out.z, says: wayHome.says, home: REGIONS[HOME].name } : null });
 		// the save (day.js): the money, the experience, the rating and the day's number, kept in this browser on sleeping
-		let save = loadSave(lsGet(DAY.KEY)), cash = 0;
+		let save = WATCH ? freshSave() : loadSave(lsGet(DAY.KEY)), cash = 0;
 		const pay = (n, quiet) => { cash = Math.max(0, cash + n); earn(n, quiet); };
 		pay(trip ? trip.cash : save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
 		if (trip) O.resume(trip.carried);   // (the day so far came along the road with him)
@@ -318,6 +342,8 @@ await startDrive({
 
 		// ---- the sky (sky.js): the day's weather and what happens in it, on the day's own clock. Each thing begins and
 		// ends: the orders are told what they pay, the tyres what they hold, and frame() draws it
+		const watch = WATCH ? { pb: makePlayback(), view: null, status: 'connecting', ride: 'hatch', heard: 0, moving: false } : null;
+		let skyNow = { day: save.day, clock: 0 };   // (the sky's day and clock as this page has them: what a watcher is told)
 		let calmed = false;   // (a test of something else: no police, and a sky with nothing in it)
 		const NO_SKY = { day: 0, len: SKY.LOOP, spells: [], events: [] };
 		let skyPlan = planSky(save.day), sky = { ...CLEAR, weather: 'clear', event: null, seed: 0, every: 1 }, hush = false;
@@ -325,7 +351,8 @@ await startDrive({
 		let skySaid = '';
 		function atSky() {
 			// (played together, the host's day and clock are everyone's sky: it rains on all at once)
-			const co = coopMode && coopMode.coop, shared = !calmed && co ? co.sky() : null, skyDay = shared ? shared.day : save.day;
+			const co = coopMode && coopMode.coop, shared = calmed ? null : watch ? (watch.view ? { day: watch.view.day, clock: watch.view.clock } : null) : co ? co.sky() : null, skyDay = shared ? shared.day : save.day;
+			skyNow = { day: skyDay, clock: shared ? shared.clock : O.clock };
 			if (!calmed && skyPlan.day !== skyDay) { skyPlan = planSky(skyDay); hush = true; }
 			const now = skyAt(skyPlan, shared ? shared.clock : O.clock);
 			if (now.weather !== sky.weather) { if (!hush) pop(now.weather === 'clear' ? SKY.WEATHER[sky.weather].ends : SKY.WEATHER[now.weather].starts, 3600); grip(now.grip); }
@@ -340,7 +367,7 @@ await startDrive({
 				if (said && !hush) { pop(said, 3600); sfx.play('button', 1.5, 0.6); }
 			}
 			sky = now; O.sky = now; hush = false;
-			const parts = []; if (coopMode && coopMode.label()) parts.push(coopMode.label()); if (now.weather !== 'clear') parts.push(WEATHER_IS[now.weather]); if (now.event === 'rush') parts.push('Dinner rush'); if (L.trap) parts.push('Speed trap' + (L.trap.street ? ': ' + L.trap.street : ''));
+			const parts = []; if (watch) parts.push('Watching ' + WATCH + (watch.status === 'live' ? '' : ' · ' + (WATCH_SAYS[watch.status] || 'looking for them'))); if (coopMode && coopMode.label()) parts.push(coopMode.label()); if (now.weather !== 'clear') parts.push(WEATHER_IS[now.weather]); if (now.event === 'rush') parts.push('Dinner rush'); if (L.trap) parts.push('Speed trap' + (L.trap.street ? ': ' + L.trap.street : ''));
 			if (now.pay !== 1) parts.push('pay ×' + now.pay.toFixed(2).replace(/0$/, '')); if (L.parked != null) parts.push('Ticket in ' + Math.ceil(L.parked) + ' s');
 			const text = parts.join(' · '); if (skyEl && text !== skySaid) { skySaid = text; skyEl.textContent = text; }
 		}
@@ -375,7 +402,41 @@ await startDrive({
 			a.needsUpdate = true;
 		}
 		// ---- played together (coop.js): where I am is said; the others are heard; a region's offers have one maker
-		coopMode = await startCoop({ params: new URLSearchParams(location.search), pop, sfx });
+		// ---- watched live (live.js, net.js). The player's page says where it has been; a watcher's page plays it back
+		const WATCH_SAYS = { connecting: 'looking for them', 'not-live': 'not driving right now', over: 'they have stopped', forbidden: 'only their friends can watch', login: 'sign in to watch', full: 'too many are watching', offline: 'no connection' };
+		const trail = makeTrail(); let onFootNow = null, publisher = null;
+		if (NET && !WATCH && NET.isLoggedIn()) publisher = NET.startPublisher(() => {
+			const v = rideOf(save), t = trail.view(), m = O.target();
+			return { v: 1, r: REGION, n: t.n, t: t.t, ride: v.id, k: v.look.kind, c: v.look.colour, f: onFootNow || 0, task: O.task().slice(0, 200), cash, day: skyNow.day, clock: skyNow.clock, m: m ? [Math.round(m.x), Math.round(m.z)] : 0 };
+		}, () => R.name + ' · ' + O.done + ' delivered');
+		if (watch) {
+			document.body.classList.add('b3-watching'); L.off = true;
+			if (!NET) watch.status = 'offline';
+			else NET.startSpectate(WATCH, {
+				onStatus(st) { watch.status = st; },
+				onSnapshot(snap) {
+					const v = cleanView(snap, Object.keys(REGIONS)); if (!v) return;
+					if (v.r !== REGION) { if (!watch.moving) { watch.moving = true; location.replace(location.pathname + '?spectate=' + encodeURIComponent(WATCH) + '&at=' + v.r); } return; }   // (they took a road out: this page follows)
+					watch.view = v; watch.heard += watch.pb.take(v);
+					if (v.ride !== watch.ride) { watch.ride = v.ride; const it = itemOf(v.ride); if (it && it.look) ride(it); }
+				},
+			});
+		}
+		function watchTick(car) {
+			const at = watch.pb.advance(1 / 60), v = watch.view;
+			if (at) {   // (their vehicle is this page's car, put where they were: the camera follows it as it follows a player's)
+				const b = car.body, y = b.translation().y, vy = b.linvel().y;
+				b.setTranslation({ x: at.x, y, z: at.z }, true); b.setRotation({ x: 0, y: Math.sin(at.yaw / 2), z: 0, w: Math.cos(at.yaw / 2) }, true);
+				b.setLinvel({ x: 0, y: vy, z: 0 }, true); b.setAngvel({ x: 0, y: 0, z: 0 }, true);
+				here = { x: at.x, z: at.z };
+			}
+			others = v && v.foot ? [{ seat: 9, name: WATCH, figure: true, x: here.x, z: here.z, yaw: 0, foot: v.foot, kind: 'car', colour: v.colour }] : [];
+			if (v && v.cash !== cash) pay(v.cash - cash, true);
+			atSky(); T.step({ x: here.x, z: here.z }); W.step({ x: here.x, z: here.z });
+		}
+		// leaving for another game with the day unslept loses it: the Games switcher asks first (site/switcher.js)
+		window.mpLeaveGuard = () => (watch || O.over || !(O.done || O.now || O.fines || O.cancelled) ? { state: 'safe' } : { state: 'confirm', message: 'Today is not kept until you sleep. Leave and lose the day?' });
+		coopMode = WATCH ? null : await startCoop({ params: QUERY, pop, sfx });
 		{ const b = document.getElementById('b3-coop-open'); if (b) { if (coopMode) b.hidden = true; else b.addEventListener('click', () => { location.href = location.pathname + '?coop=1'; }); } }
 		let coTick = 0, askedAt = 0, offersSaid = '', offersSeen = 0;
 		function atCoop(car, p, v, onFoot) {
@@ -450,7 +511,7 @@ await startDrive({
 			const sum = summarise(O, home), before = rankOf(save.xp), after = rankOf(save.xp + sum.xp), $ = (id) => document.getElementById(id), money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 			ended = sum;
 			$('b3-day-title').textContent = 'Day ' + save.day + ' is done';
-			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ...(sum.tickets ? [['Tickets (' + sum.tickets + ')', money(-sum.fines)]] : []), ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp]];
+			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ...(sum.tickets ? [['Tickets (' + sum.tickets + ')', money(-sum.fines)]] : []), ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp], ['Stars banked when you sleep', '+' + starsFor(sum.total) + ' ★']];
 			const table = $('b3-day-rows'); table.textContent = '';
 			for (const [k, v] of rows) { const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'); th.textContent = k; td.textContent = v; tr.append(th, td); table.append(tr); }
 			$('b3-day-rank').textContent = (after.step > before.step ? 'Rank up! ' : '') + after.name + ' ' + after.tier + (after.top ? '' : ' · ' + after.into + ' / ' + after.need + ' to the next');
@@ -461,11 +522,14 @@ await startDrive({
 		}
 		function goSleep() {
 			if (!ended) return;
-			const next = pending, kept = lsSet(DAY.KEY, JSON.stringify(next));
+			const next = pending, kept = lsSet(DAY.KEY, JSON.stringify(next)), banked = starsFor(ended.total);
+			// the day's stars ($10 of it is one: day.js), and the career to the account. Once: a day is slept once
+			if (banked) Stars.earn(banked);
+			if (NET && NET.isLoggedIn()) { Stars.sync((a, b) => NET.call(a, b)).catch(() => {}); NET.call('b333ps-save-put', { save: next }).then((r) => { cloud = r && r.kept === 'further' && !r.ok ? 'behind' : r && (r.ok || r.kept === 'write') ? 'kept' : 'offline'; }).catch(() => { cloud = 'offline'; }); }
 			pay(next.cash - cash, true);   // (the bonus in, what was bought out: the screen's dollars brought to exactly what was saved)
 			save = next; ended = null; pending = null; O.newDay(); outfit(); dayEl.hidden = true;
 			skyPlan = calmed ? NO_SKY : planSky(save.day); hush = true; finesToday = 0;   // (a new day, a new sky: whatever was falling last night is over, and nothing is said of it)
-			pop(kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)', kept ? 1300 : 4200);
+			pop((kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)') + (banked ? '  ·  +' + banked + ' ★' : ''), kept ? 1800 : 4200);
 		}
 		function dayAction(action, info) {
 			if (action === 'up' || action === 'left') { setDayFocus(dayFocus - 1); sfx.play('button', 1.2, 0.5); }
@@ -541,9 +605,10 @@ await startDrive({
 		let street = '', sinceStreet = 0;
 		return {
 			start, fog: [160, 520],
-			target: () => O.target(), task: () => O.task(), done: () => O.done,
-			near: (who) => O.near(who),
+			target: () => (watch ? (watch.view && watch.view.mark) || null : O.target()), task: () => (watch ? (watch.view ? watch.view.task : WATCH + ': ' + (WATCH_SAYS[watch.status] || 'looking for them')) : O.task()), done: () => O.done,
+			near: (who) => (watch ? '' : O.near(who)),
 			act(who) {
+				if (watch) return '';
 				const got = O.act(who);
 				if (!got) return '';
 				if (got.k === 'picked') return 'Picked up at ' + got.from;
@@ -551,11 +616,13 @@ await startDrive({
 				pay(got.pay);
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (got.tip ? ' (tip $' + got.tip.toFixed(2) + ')' : '');
 			},
-			action(action, info) { if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
+			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => !!watch || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				if (leaving) return;
+				if (watch) { watchTick(car); return; }
+				{ const q = car.body.translation(); trail.tick(q.x, q.z, car.heading()); onFootNow = onFoot ? [Math.round(onFoot.x * 100) / 100, Math.round(onFoot.z * 100) / 100, Math.round(onFoot.yaw * 100) / 100] : null; }
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
 				atCoop(car, p, v, onFoot);   // (first: the traffic brakes for the other players' vehicles too)
@@ -573,9 +640,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); drawMap(p, car.heading()); },
+			frame(p, car) { mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

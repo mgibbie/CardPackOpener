@@ -7,7 +7,7 @@
 // Two shapes come in:
 //   - a `live-friends` entry: { username, kind, matchId?, label? }
 //   - a presence row (friends / presence actions): { username, status, region }
-//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | descent:<label> | flatlands:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
+//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | descent:<label> | flatlands:<label> | b333ps:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
 //     | micatropvp:lobby:<CODE> (a Micatro Multiplayer lobby with a free seat: JOIN, not watch) | micatropvp:full:<CODE>
 //     | micatropvp:match:<lobbyId>:<label> (a Multiplayer match: watched like a Micatro run)
 //     | roaming | visiting:<friend> (exploring the overworld: followed live, /overworld/?follow=<user>)
@@ -32,6 +32,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(region || st.slice('rpets:'.length)) };
 	if (st.startsWith('descent:')) return { live: true, kind: 'descent', label: descentActivityLabel(region || st.slice('descent:'.length)) };
 	if (st.startsWith('flatlands:')) return { live: true, kind: 'flatlands', label: flatlandsActivityLabel(region || st.slice('flatlands:'.length)) };
+	if (st.startsWith('b333ps:')) return { live: true, kind: 'b333ps', label: b333psActivityLabel(region || st.slice('b333ps:'.length)) };
 	// exploring the overworld: a friend can follow them (owner, 2026-11-19: "a friend can watch you walk around live")
 	if (st === 'roaming' || st.startsWith('visiting:')) return { live: true, kind: 'world', label: 'Exploring' + (region ? ' — ' + region : '') };
 	return { live: false, kind: null, label: '' };
@@ -67,6 +68,11 @@ export function descentActivityLabel(label) {
 	return 'Playing Descent' + (l ? ' — ' + l : '');
 }
 // "Playing Flatlands — The Greenreach" (the label is where the player is, and the boss they are fighting)
+// "Driving in b333ps simulator — Providence · 3 delivered" (the label is the region and the day's deliveries)
+export function b333psActivityLabel(label) {
+	const l = String(label || '').trim().replace(/^b333ps\s*(·\s*)?/i, '');
+	return 'Driving in b333ps simulator' + (l ? ' — ' + l : '');
+}
 export function flatlandsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^flatlands\s*(·\s*)?/i, '');
 	return 'Playing Flatlands' + (l ? ' — ' + l : '');
@@ -122,6 +128,7 @@ export function watchHref(f) {
 	if (kind === 'rpets') return '/rainbowpets/?spectate=' + u;
 	if (kind === 'descent') return '/descent/?spectate=' + u;
 	if (kind === 'flatlands') return '/flatlands/?spectate=' + u;
+	if (kind === 'b333ps') return '/b333ps/city.html?spectate=' + u;
 	// (a guest of a 3D co-op run: `watch` names the party's host, whose run the 3D page shows; the 2D page sends a 3D run there itself)
 	if (kind === 'micasurvivor') return f.watch && /^[a-z0-9_.-]{1,40}$/.test(f.watch) ? '/micasurvivor/m3d/?live=' + encodeURIComponent(f.watch) : '/micasurvivor/?watch=' + u;
 	return null;

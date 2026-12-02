@@ -49,6 +49,9 @@ body.b3-touch-on #b3-meter { bottom: 198px; }
 	#b3-task { font-size: 17px; top: 52px; max-width: 92vw; }
 }
 #b3-back-btn { position: fixed; right: 84px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
+/* the game's page has the site's gear and, signed in, its bell in the top right corner (site/topbar.js, compact): the top row stands clear of it */
+.b3-bar #b3-menu-btn { right: 106px; }
+.b3-bar #b3-back-btn { right: 178px; }
 /* the city (js/city.js): the map in the corner, and the map data's credit */
 #b3-map { position: absolute; left: 14px; top: 58px; width: 170px; height: 170px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
 #b3-credit { position: absolute; left: 14px; bottom: 10px; font-size: 13px; opacity: 0.85; }
@@ -61,6 +64,8 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 /* the phone (js/phone.js): the orders on offer */
 #b3-room-btn { position: fixed; left: 200px; top: 104px; z-index: 5; padding: 6px 14px; font-size: 18px; }   /* beside the map: clear of the line across the top */
 #b3-room-btn[hidden] { display: none; }
+/* watching a friend drive: nothing here is this page's to press */
+.b3-watching #b3-phone-btn, .b3-watching #b3-out-btn, .b3-watching #b3-back-btn, .b3-watching #b3-menu-btn, .b3-watching #b3-touch { display: none !important; }
 @media (orientation: portrait) { #b3-room-btn { left: 148px; top: 222px; } }
 @media (max-height: 420px) { #b3-room-btn { left: 148px; } }
 #b3-phone-btn { position: fixed; right: 290px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }

@@ -312,7 +312,17 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **The relay:** one message added, `say`: passed on as it is to the other members (at most 6,000 characters, 60 a second each). Descent and Flatlands do not use it and are unchanged. It needs its redeploy before co-op works on the live site.
 - **Not built in stage 8:** traffic and people on the pavement are each browser's own (two players do not see the same other cars); a crash between two players is felt differently on each screen (on yours the other's vehicle is the solid one, and it can shove you); no shared pot or team bonus; no chat; Beeps's model is not drawn for other players (a plain figure is).
 - **Not measured:** how it feels on a slow connection. Only two browsers on one machine have been tried.
-- **Next: stage 9**, watching live, stars, the house rules.
+
+**Stage 9 is built (2026-12-02):** watching live, stars, the account's save, the house rules.
+- **Owner, 2026-12-02:** the game goes public with the real business names as they are (the trademark point was raised once more and this was the answer). Banked stars do not spend the dollars: both are kept.
+- **Public:** in the Games switcher, on the home page and in the sitemap. `/b333ps/` is the door (it leads to `city.html` and passes on what it was asked). The page has the site's gear; leaving with a day unslept asks first.
+- **Stars:** sleeping banks one star for every $10 of the day (the day's screen says how many), and the dollars stay in the game. Signed in, the wallet goes to the account.
+- **The account's save:** signed in, sleeping keeps the career on the account (`b3:<user>:save`, with the one before it kept one step back). On loading, a device that is behind takes the account's save up and keeps what it held under `b333ps_save_prev_v1`. The account never takes an older save. Further on means more experience, then a later day.
+- **Watched live:** a signed-in player's drive is on friends' Watch lists ("Driving in b333ps simulator, Pawtucket, 3 delivered"). The watcher's page shows the player's vehicle where it was a moment ago, with the player's dashboard line, money, green mark and weather; the player on foot is a plain figure. It follows the player to another region. Friends only. Nothing on the watcher's page can be pressed, and none of the watcher's own career is touched.
+- **No replays and no bets** (owner, 2026-12-01): held by `OWNER_OFF` in the house-rules test, as Flatlands is.
+- **Signed out:** none of the account's code is fetched; stars stay on the device.
+- **Not built in stage 9:** the camera stays on the parked vehicle while the watched player walks; a watcher sees their own traffic and pedestrians, not the player's; a watcher does not see the player's co-op partners; a day in progress is still lost on reloading (only slept days are saved); the Tune panel still says "send the numbers to me", which is a leftover from the prototype.
+- **Next: stage 10**, the design wiki page, Learn Magepunk, and tuning from play.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.
