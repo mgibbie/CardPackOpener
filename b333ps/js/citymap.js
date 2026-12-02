@@ -127,12 +127,16 @@ export function parOf(R, from, to) {
 }
 
 const yawQuat = (yaw) => ({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) });
+const GROUND_TILE = 100;
 /** The city's physics: flat ground, a wall round the map, and a box for each building, bank and rail. -> how many colliders */
 export function buildCity(Rapier, world, R, plan) {
 	const hx = R.half[0], hz = R.half[1];
-	world.createCollider(Rapier.ColliderDesc.cuboid(hx + 40, 0.5, hz + 40).setTranslation(0, -0.5, 0).setFriction(1));
+	// The ground is laid in tiles, not as one slab. Against a single slab the size of a city, the walking body's
+	// collision loses its footing: Beeps sank a fifth of a metre into the pavement as he walked (the car did not mind).
+	let tiles = 0;
+	for (let x = -hx - 40; x < hx + 40; x += GROUND_TILE) for (let z = -hz - 40; z < hz + 40; z += GROUND_TILE) { world.createCollider(Rapier.ColliderDesc.cuboid(GROUND_TILE / 2, 0.5, GROUND_TILE / 2).setTranslation(x + GROUND_TILE / 2, -0.5, z + GROUND_TILE / 2).setFriction(1)); tiles++; }
 	for (const [x, z, sx, sz] of [[hx, 0, 1, hz], [-hx, 0, 1, hz], [0, hz, hx, 1], [0, -hz, hx, 1]]) world.createCollider(Rapier.ColliderDesc.cuboid(sx, 4, sz).setTranslation(x, 4, z).setFriction(0.1).setRestitution(0.2));
 	for (const b of plan.buildings) world.createCollider(Rapier.ColliderDesc.cuboid(b.hx, b.hy, b.hz).setTranslation(b.x, b.hy, b.z).setRotation(yawQuat(b.yaw)).setFriction(0.1).setRestitution(0.2));
 	for (const w of plan.walls) world.createCollider(Rapier.ColliderDesc.cuboid(w.hx, w.hy, w.hz).setTranslation(w.x, w.hy, w.z).setRotation(yawQuat(w.yaw)).setFriction(0.05).setRestitution(0.2));
-	return 5 + plan.buildings.length + plan.walls.length;
+	return tiles + 4 + plan.buildings.length + plan.walls.length;
 }
