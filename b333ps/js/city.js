@@ -7,6 +7,7 @@ import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, buildCity, CITY } from './citymap.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
+import { makePeds, PEDS } from './peds.js';
 import { APP } from './brands.js';
 
 const REGION = 'pawtucket';
@@ -89,6 +90,24 @@ await startDrive({
 				tCab.setMatrixAt(i, M4.compose(V.set(c.x - Math.sin(c.yaw) * 0.25, 0.25 + hy * 1.2 + 0.28, c.z - Math.cos(c.yaw) * 0.25), Q, S3.set(hx * 1.75, 0.56, hz * 1.05))); tCab.setColorAt(i, col.set('#23303d'));
 			});
 			for (const m of [tBody, tCab]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+		}
+
+		// ---- the people on the pavements (peds.js moves them): legs, a top and a head each, drawn in three goes
+		const W = makePeds(R, { count: 24, seed: 11 }); W.fill(plan.start);
+		const TOP_TONE = ['#c9584a', '#4a8fc9', '#5aa86a', '#d9a53a', '#8a5ac9', '#e8e4da'], SKIN_TONE = ['#f0c8a4', '#dcb08c', '#b98862', '#7d5638'];
+		const SHOUTS = ['Hey! Watch it!', 'Use ya blinkah!', 'Slow down, kid!', 'You drive like you\'re from Massachusetts!', 'Not for nothin\', but HEY!', 'Wicked rude!'];
+		const pLegs = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32), pTop = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32), pHead = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), 32);
+		for (const m of [pLegs, pTop, pHead]) { m.frustumCulled = false; m.count = 0; scene.add(m); }
+		function drawPeds() {
+			const n = Math.min(32, W.peds.length);
+			W.peds.slice(0, n).forEach((p, i) => {
+				const up = p.leap > 0 ? Math.sin(Math.PI * p.leap / PEDS.LEAP) * 0.7 : Math.abs(Math.sin(p.step)) * 0.04 * (p.v > 0.2 ? 1 : 0);   // a leap, or the bob of a walk
+				Q.setFromAxisAngle(UP, p.yaw);
+				pLegs.setMatrixAt(i, M4.compose(V.set(p.x, up + 0.42, p.z), Q, S3.set(0.32, 0.84, 0.22))); pLegs.setColorAt(i, col.set('#3b4a63'));
+				pTop.setMatrixAt(i, M4.compose(V.set(p.x, up + 1.14, p.z), Q, S3.set(0.46, 0.62, 0.26))); pTop.setColorAt(i, col.set(TOP_TONE[p.tone % 6]));
+				pHead.setMatrixAt(i, M4.compose(V.set(p.x, up + 1.62, p.z), Q, S3.set(0.3, 0.32, 0.3))); pHead.setColorAt(i, col.set(SKIN_TONE[p.skin % 4]));
+			});
+			for (const m of [pLegs, pTop, pHead]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
 		}
 
 		// ---- the restaurants, home, and the order (orders.js): a sign and a door on each restaurant, a customer at the
@@ -189,11 +208,13 @@ await startDrive({
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
 				O.tick();
+				W.step(onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z, vx: v.x, vz: v.z });
+				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = Math.min(5, Math.round(e.speed / 6)); spill(lost); pop('Crash!' + (lost ? '  -$' + lost.toFixed(2) : '')); }
 			},
-			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawTraffic(); drawMap(p, car.heading()); },
+			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, places: P, orders: O, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
