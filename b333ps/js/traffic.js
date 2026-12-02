@@ -11,7 +11,8 @@
 // it ends up for a while, in the road: the cars behind it queue. Then it finds its lane again and drives on.
 //
 //   const T = makeTraffic(Rapier, world, R, { count: 26, seed: 7 });
-//   T.step(you)                 once a tick (1/60 s). you: { x, z, vx?, vz? } (your car, and how it is moving), or null
+//   T.step(you, also?)          once a tick (1/60 s). you: { x, z, vx?, vz? } (your car, and how it is moving), or null.
+//                               also: [{ x, z }] other things of yours to brake for (your car left parked while you walk)
 //   T.events                    what happened this tick: [{ k: 'crash', id, speed }]
 //   T.cars [{ x, z, yaw, v, e, rev, tone, ... }]
 import { pointAt } from './roads.js';
@@ -66,7 +67,7 @@ export function makeTraffic(Rapier, world, R, opts = {}) {
 
 	const T = {
 		cars, holds, stats: { spawned: 0, removed: 0, crashes: 0 }, events: [],
-		step(you) {
+		step(you, also = []) {
 			T.events = [];
 			// who is where: the cars on each edge, each way, in order
 			const lanes = new Map();
@@ -116,7 +117,7 @@ export function makeTraffic(Rapier, world, R, opts = {}) {
 				}
 				// you, in its way
 				c.blocked = false;
-				if (you) { const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), ax = you.x - c.x, az = you.z - c.z, along = ax * fx + az * fz, side = Math.abs(ax * fz - az * fx); if (along > 0 && along < TRAFFIC.YOU_AHEAD + c.v * 0.5 && side < TRAFFIC.YOU_BESIDE) { want = Math.min(want, Math.max(0, (along - 6.5) * 1.5)); c.blocked = true; } }
+				for (const who of you ? [you, ...also] : also) { const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), ax = who.x - c.x, az = who.z - c.z, along = ax * fx + az * fz, side = Math.abs(ax * fz - az * fx); if (along > 0 && along < TRAFFIC.YOU_AHEAD + c.v * 0.5 && side < TRAFFIC.YOU_BESIDE) { want = Math.min(want, Math.max(0, (along - 6.5) * 1.5)); c.blocked = true; } }
 				c.v += Math.max(-TRAFFIC.BRAKE * DT, Math.min(TRAFFIC.ACC * DT, want - c.v)); if (c.v < 0) c.v = 0;
 				c.wait = c.v < 0.3 ? c.wait + DT : 0;
 				c.s += c.v * DT;

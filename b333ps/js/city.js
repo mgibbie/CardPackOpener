@@ -127,8 +127,10 @@ await startDrive({
 		return {
 			start: plan.start, marks: plan.marks, fog: [160, 520],
 			par: (from, to) => parOf(R, from, to),
-			tick(car) {
-				const p = car.body.translation(), v = car.body.linvel(); T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
+			tick(car, input, onFoot) {
+				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
+				const p = car.body.translation(), v = car.body.linvel();
+				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
 				for (const e of T.events) if (e.k === 'crash') { const lost = Math.min(5, Math.round(e.speed / 6)); spill(lost); pop('Crash!' + (lost ? '  -$' + lost.toFixed(2) : '')); }
 			},
 			frame(p, car) { mark = page().run.mark(); drawTraffic(); drawMap(p, car.heading()); },
