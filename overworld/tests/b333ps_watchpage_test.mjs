@@ -96,6 +96,9 @@ try {
 	const g0 = await guest.D(() => ({ gear: !!document.querySelector('[data-mp-switcher], #mp-topbar, .mp-topbar, .mp-gear'), cloud: window.__b333psCity.cloud(), wallet: window.__b333psCity.wallet(), watchers: window.__b333psCity.watchers(), guard: window.mpLeaveGuard().state, robots: !!document.querySelector('meta[name=robots]') }));
 	A(!fetched.some((u) => /b333ps\/js\/net\.js|micatro\/js\/net\.js|battlecards\/chat\.js/.test(u)) && g0.cloud === 'off' && g0.watchers === 0, 'signed out: none of the account\'s code is fetched, and nothing is sent anywhere', J(g0));
 	A(g0.gear && g0.guard === 'safe' && !g0.robots, 'the page has the site\'s gear (the Games switcher); with nothing done today, leaving is safe', J(g0));
+	// the Games switcher up: the game stands still and draws nothing (its controller is read once a frame, so the frames must be quick)
+	const still = await guest.D(async () => { const C = window.__b333psCity, nap = (ms) => new Promise((r) => setTimeout(r, ms)); dispatchEvent(new Event('mp-switcher-open')); await nap(150); const f0 = C.frames().frames, c0 = C.orders.clock; await nap(700); const f1 = C.frames().frames, c1 = C.orders.clock; dispatchEvent(new Event('mp-switcher-close')); await nap(900); return { away: f1 - f0, ticks: c1 - c0, back: C.frames().frames - f1, on: C.orders.clock - c1, flag: C.away() }; });
+	A(still.away === 0 && still.ticks === 0 && still.back > 0 && still.on > 0 && still.flag === false, 'while the Games switcher is up the game neither runs nor draws; when it closes, it goes on', J(still));
 	// a day of two deliveries, slept, signed out: the stars are kept on this device
 	const day = async (t) => t.D(() => {
 		const C = window.__b333psCity, O = C.orders, p = C.car.pose();
