@@ -1,0 +1,119 @@
+// b333ps/js/city.js — Pawtucket, to drive in (stage 1 of Plans/B333PS_SIMULATOR_PLAN.md). The page is shell.js; the
+// roads are data/pawtucket.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
+// their paint, the river and its bridges, the buildings, the landmarks' names, and a map in the corner.
+// Everything drawn is made here by code. Test hook: window.__b333psCity.
+import { startDrive } from './shell.js';
+import { loadRoads, nearest, streetAt } from './roads.js';
+import { planCity, buildCity, parOf, CITY } from './citymap.js';
+
+const REGION = 'pawtucket';
+// the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
+const SHOP = ['#a8553f', '#8c4a3a', '#b9a58a', '#7d8794', '#c7b7a0', '#9b6b4f'], DECKER = ['#e6d9a8', '#b9d1c4', '#d9b7a8', '#a8bcd9', '#e2e0d6', '#c9d6a3'];
+const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#b08a5a', hospital: '#dfe5ea' };
+
+await startDrive({
+	hook: '__b333psCity',
+	async makePlace({ THREE, R: Rapier, world, scene, flat }) {
+		const json = await (await fetch('data/' + REGION + '.json?v=1')).json(), R = loadRoads(json), plan = planCity(R);
+		const colliders = buildCity(Rapier, world, R, plan);
+
+		// ---- the ground
+		const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2 + 600, R.half[1] * 2 + 600), flat('#8fa37a')); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2), flat('#9ea79b')); town.rotation.x = -Math.PI / 2; scene.add(town);
+
+		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
+		const strips = { river: [], walk: [], road: [], paint: [] };
+		function ribbon(into, pts, half, y) {
+			for (let i = 1; i < pts.length; i++) {
+				const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], len = Math.hypot(x1 - x0, z1 - z0) || 1, nx = -(z1 - z0) / len * half, nz = (x1 - x0) / len * half;
+				into.push(x0 + nx, y, z0 + nz, x0 - nx, y, z0 - nz, x1 + nx, y, z1 + nz, x1 + nx, y, z1 + nz, x0 - nx, y, z0 - nz, x1 - nx, y, z1 - nz);
+			}
+		}
+		function disc(into, x, z, rad, y) { for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, b = (k + 1) / 10 * Math.PI * 2; into.push(x, y, z, x + Math.sin(b) * rad, y, z + Math.cos(b) * rad, x + Math.sin(a) * rad, y, z + Math.cos(a) * rad); } }
+		for (const line of R.rivers) { ribbon(strips.river, line, CITY.RIVER_HALF, 0.01); for (const [x, z] of line) disc(strips.river, x, z, CITY.RIVER_HALF, 0.01); }
+		for (const e of R.edges) {
+			if (e.cls !== 0 && e.cls !== 5) ribbon(strips.walk, e.pts, e.w / 2 + CITY.SIDEWALK, 0.03);
+			ribbon(strips.road, e.pts, e.w / 2, 0.05);
+			for (const [x, z] of e.pts.slice(1, -1)) disc(strips.road, x, z, e.w / 2, 0.05);
+			// paint: a dashed line down the middle of a two-way street (yellow), and down a highway's lanes (white)
+			if (e.cls <= 3 && e.len > 26) for (let s = 9; s < e.len - 9; s += 8) {
+				let k = 1; while (k < e.cum.length - 1 && e.cum[k] < s) k++;
+				const [x0, z0] = e.pts[k - 1], [x1, z1] = e.pts[k], seg = e.cum[k] - e.cum[k - 1] || 1, t = (s - e.cum[k - 1]) / seg, dx = (x1 - x0) / seg, dz = (z1 - z0) / seg, px = x0 + (x1 - x0) * t, pz = z0 + (z1 - z0) * t;
+				ribbon(strips.paint, [[px, pz], [px + dx * 3, pz + dz * 3]], 0.14, 0.07);
+			}
+		}
+		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
+		// (flat on the ground, lit the same from anywhere: plain colour, seen from either side)
+		const layer = (arr, color) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.frustumCulled = false; scene.add(m); return m; };
+		layer(strips.river, '#3f86c9'); layer(strips.walk, '#b7bbc0'); layer(strips.road, '#40444b'); layer(strips.paint, '#f0d060');
+
+		// ---- the buildings: one box each (drawn in one go), a roof on top; a triple-decker's roof is pitched
+		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+		const n = plan.buildings.length, deckers = plan.buildings.filter((b) => b.kind === 'decker').length;
+		const bodies = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), n), caps = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), n - deckers), fronts = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), n);
+		const pitch = new THREE.BufferGeometry();   // a pitched roof: a prism one unit each way, its ridge along X
+		pitch.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 1, 0, 0.5, 1, 0], 3));
+		pitch.setIndex([0, 4, 5, 0, 5, 1, 3, 2, 5, 3, 5, 4, 0, 3, 4, 1, 5, 2]); pitch.computeVertexNormals();
+		const pitched = new THREE.InstancedMesh(pitch, new THREE.MeshLambertMaterial({ flatShading: true, side: THREE.DoubleSide }), deckers);
+		let ci = 0, pi = 0;
+		plan.buildings.forEach((b, i) => {
+			Q.setFromAxisAngle(UP, b.yaw);
+			bodies.setMatrixAt(i, M4.compose(V.set(b.x, b.hy, b.z), Q, S3.set(b.hx * 2, b.hy * 2, b.hz * 2)));
+			bodies.setColorAt(i, col.set(LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6]));
+			// the front, at street level: a shop's window band, a triple-decker's porch
+			const fz = b.hz + 0.12, fh = b.kind === 'decker' ? b.hy * 2 : 2.6;
+			fronts.setMatrixAt(i, M4.compose(V.set(b.x + Math.sin(b.yaw) * -fz, fh / 2, b.z + Math.cos(b.yaw) * -fz), Q, S3.set(b.hx * (b.kind === 'decker' ? 1.1 : 1.84), fh, 0.3)));
+			fronts.setColorAt(i, col.set(b.kind === 'decker' ? '#f4f1e8' : '#2c3644'));
+			if (b.kind === 'decker') { pitched.setMatrixAt(pi, M4.compose(V.set(b.x, b.hy * 2, b.z), Q, S3.set(b.hx * 2 + 0.6, 2.2, b.hz * 2 + 0.6))); pitched.setColorAt(pi++, col.set(b.tone % 2 ? '#5b5f66' : '#6b4f43')); }
+			else { caps.setMatrixAt(ci, M4.compose(V.set(b.x, b.hy * 2 + 0.2, b.z), Q, S3.set(b.hx * 2 + 0.5, 0.4, b.hz * 2 + 0.5))); caps.setColorAt(ci++, col.set(b.name ? '#4d3a33' : '#3b3f46')); }
+		});
+		for (const m of [bodies, caps, fronts, pitched]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.frustumCulled = false; scene.add(m); }
+		// the river's banks and the bridges' rails
+		const walls = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), plan.walls.length);
+		plan.walls.forEach((w, i) => { Q.setFromAxisAngle(UP, w.yaw); walls.setMatrixAt(i, M4.compose(V.set(w.x, w.hy, w.z), Q, S3.set(w.hx * 2, w.hy * 2, w.hz * 2))); walls.setColorAt(i, col.set(w.kind === 'rail' ? '#d8dce2' : '#8b8f86')); });
+		walls.frustumCulled = false; scene.add(walls);
+
+		// ---- a landmark's name, floating over it
+		for (const b of plan.buildings) {
+			if (!b.name) continue;
+			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
+			const g = c.getContext('2d'); g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.75)'; g.strokeText(b.name, 256, 48); g.fillStyle = '#ffffff'; g.fillText(b.name, 256, 48);
+			const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+			const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, fog: false })); sp.scale.set(64, 12, 1); sp.position.set(b.x, b.hy * 2 + 9, b.z); sp.renderOrder = 5; scene.add(sp);
+		}
+
+		// ---- the map in the corner: the streets drawn once, then the part round the car each frame
+		const mapEl = document.getElementById('b3-map'), PX = 0.7, big = document.createElement('canvas');
+		big.width = Math.ceil(R.half[0] * 2 * PX); big.height = Math.ceil(R.half[1] * 2 * PX);
+		{
+			const g = big.getContext('2d'), X = (x) => (x + R.half[0]) * PX, Z = (z) => (z + R.half[1]) * PX;
+			g.fillStyle = '#26303a'; g.fillRect(0, 0, big.width, big.height); g.lineCap = 'round'; g.lineJoin = 'round';
+			const line = (pts, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); g.stroke(); };
+			for (const l of R.rivers) line(l, CITY.RIVER_HALF * 2 * PX, '#3f86c9');
+			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
+			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
+		}
+		const mg = mapEl ? mapEl.getContext('2d') : null;
+		let mark = plan.marks[0];
+		function drawMap(p, yaw) {
+			if (!mg) return;
+			const w = mapEl.width, h = mapEl.height, sx = (p.x + R.half[0]) * PX, sz = (p.z + R.half[1]) * PX;
+			mg.fillStyle = '#1b222a'; mg.fillRect(0, 0, w, h);
+			mg.drawImage(big, sx - w / 2, sz - h / 2, w, h, 0, 0, w, h);
+			const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX));
+			mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill();
+			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
+		}
+		const credit = document.getElementById('b3-credit'); if (credit) credit.textContent = R.source.split('.')[0] + '.';
+
+		let street = '', sinceStreet = 0;
+		return {
+			start: plan.start, marks: plan.marks, fog: [160, 520],
+			par: (from, to) => parOf(R, from, to),
+			frame(p, car) { mark = page().run.mark(); drawMap(p, car.heading()); },
+			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
+			hook: { roads: R, plan, colliders, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+		};
+		function page() { return window.__b333psCity; }
+	},
+});
