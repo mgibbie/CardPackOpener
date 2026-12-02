@@ -1,4 +1,4 @@
-// b333ps/js/city.js — a region's city, to drive in (stages 1 to 6 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
+// b333ps/js/city.js — a region's city, to drive in (stages 1 to 7 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
 // shell.js; which region is regions.js (every day starts in Pawtucket; a road out of the map leads to another, and
 // the day so far crosses with you); the roads are data/<region>.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
 // their paint, the river and its bridges, the buildings, the landmarks' names, and a map in the corner.
@@ -15,6 +15,8 @@ import { makePhone } from './phone.js';
 import { makeMaggie } from './maggie.js';
 import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
 import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
+import { LAW, planCameras, makeLaw } from './law.js';
+import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 
 // which region: Pawtucket, unless this page was loaded by driving out of another map (the trip, kept for the one load)
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
@@ -27,11 +29,12 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 
 await startDrive({
 	hook: '__b333psCity',
-	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx, ride }) {
+	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx, ride, grip }) {
 		const json = await (await fetch('data/' + REGION + '.json?v=3')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null, start = cameBy ? cameBy.in : plan.start;
 		const holes = planPotholes(R, HERE.potholes, 77, [start, plan.start]);
+		const cameras = planCameras(R, HERE.cameras, 91, [start, plan.start]);
 		document.title = 'b333ps simulator — ' + R.name; { const h = document.getElementById('b3-panel-title'); if (h) h.textContent = R.name; }
 		const colliders = buildCity(Rapier, world, R, plan);
 
@@ -136,7 +139,8 @@ await startDrive({
 		pay(trip ? trip.cash : save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
 		if (trip) O.resume(trip.carried);   // (the day so far came along the road with him)
 		// what he rides and carries (garage.js): the vehicle is the page's to draw and drive, the gear is the orders' rules
-		const outfit = () => { ride(rideOf(save)); O.gear = gearOf(save); };
+		let plate = true;   // (nobody tickets a skateboard or a bicycle)
+		const outfit = () => { const v = rideOf(save); ride(v); O.gear = gearOf(save); plate = v.look.kind !== 'board' && v.look.kind !== 'bike'; };
 		outfit();
 		const sign = (text, colour, w, h) => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
@@ -225,6 +229,91 @@ await startDrive({
 		}
 		let potholesHit = 0;
 		let here = { x: start.x, z: start.z };
+
+		// ---- the police (law.js): tickets only. A camera on a pole by a main street, a speed trap that comes and goes,
+		// and a ticket for a car left in the road while he walks. A fine comes out of the day
+		const L = makeLaw(R, cameras);
+		const flash = document.createElement('div'); flash.id = 'b3-flash'; flash.style.cssText = 'position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s;z-index:55'; document.body.append(flash);
+		for (const c of cameras) {
+			const grp = new THREE.Group(); grp.position.set(c.px, 0, c.pz); grp.rotation.y = c.yaw;
+			const post = new THREE.Mesh(box, flat('#8b9199')); post.scale.set(0.24, 5, 0.24); post.position.y = 2.5; grp.add(post);
+			const head = new THREE.Mesh(box, flat('#f2c230')); head.scale.set(0.7, 0.6, 1); head.position.y = 5.2; grp.add(head);
+			for (const turn of [0, Math.PI]) { const s = sign('SPEED CAMERA · ' + LAW.LIMIT, '#b03a2e', 3.4, 0.64); s.position.set(0, 3.9, turn ? -0.16 : 0.16); s.rotation.y = turn; grp.add(s); }
+			scene.add(grp);
+		}
+		const cruiser = new THREE.Group(); cruiser.visible = false; scene.add(cruiser);
+		{
+			const add = (colour, sx, sy, sz, x, y, z) => { const m = new THREE.Mesh(box, flat(colour)); m.scale.set(sx, sy, sz); m.position.set(x, y, z); cruiser.add(m); return m; };
+			add('#f2f2f2', 1.8, 0.7, 4.2, 0, 0.62, 0); add('#1f3a6b', 1.82, 0.3, 1.5, 0, 0.6, 0); add('#23303d', 1.6, 0.56, 2, 0, 1.24, -0.2);
+			cruiser.userData.red = add('#e03a3a', 0.6, 0.16, 0.3, -0.36, 1.6, -0.2); cruiser.userData.blue = add('#3a6be0', 0.6, 0.16, 0.3, 0.36, 1.6, -0.2);
+		}
+		let finesToday = 0;
+		function fined(dollars) { const d = O.fine(dollars); if (d) { finesToday += d; pay(-d); } return d; }
+		function atLaw(p, v, onFoot) {
+			L.step({ x: p.x, z: p.z, speed: Math.hypot(v.x, v.z), onFoot: !!onFoot, plate });
+			for (const e of L.events) {
+				if (e.k === 'warn') { pop('Parked ' + e.why + ': a ticket in ' + LAW.GRACE + ' s', 2600); sfx.play('cancel', 1.3, 0.5); }
+				else if (e.k === 'parking') { if (fined(e.fine)) { pop('Parking ticket  -$' + e.fine.toFixed(2), 2800); sfx.play('cancel'); } }
+				else if (fined(e.fine)) {
+					flash.style.transition = 'none'; flash.style.opacity = '0.85'; setTimeout(() => { flash.style.transition = 'opacity .45s'; flash.style.opacity = '0'; }, 70);
+					pop((e.k === 'trap' ? 'Speed trap! ' : 'Flash! ') + e.mph + ' in a ' + e.limit + '  -$' + e.fine.toFixed(2), 2800); sfx.play('cancel');
+				}
+			}
+		}
+
+		// ---- the sky (sky.js): the day's weather and what happens in it, on the day's own clock. Each thing begins and
+		// ends: the orders are told what they pay, the tyres what they hold, and frame() draws it
+		let calmed = false;   // (a test of something else: no police, and a sky with nothing in it)
+		const NO_SKY = { day: 0, len: SKY.LOOP, spells: [], events: [] };
+		let skyPlan = planSky(save.day), sky = { ...CLEAR, weather: 'clear', event: null, seed: 0, every: 1 }, hush = false;
+		const skyEl = document.getElementById('b3-sky'), WEATHER_IS = { rain: 'Rain', fog: 'Fog', snow: 'Snow' };
+		let skySaid = '';
+		function atSky() {
+			const now = skyAt(skyPlan, O.clock);
+			if (now.weather !== sky.weather) { if (!hush) pop(now.weather === 'clear' ? SKY.WEATHER[sky.weather].ends : SKY.WEATHER[now.weather].starts, 3600); grip(now.grip); }
+			if (now.event !== sky.event || now.seed !== sky.seed) {
+				let said = now.event ? SKY.EVENTS[now.event].starts : SKY.EVENTS[sky.event].ends;
+				if (sky.event === 'trap') { L.setTrap(null); cruiser.visible = false; }
+				if (now.event === 'trap') {
+					const spot = planCameras(R, 1, 500 + now.seed, [here, ...cameras])[0] || null;
+					L.setTrap(spot);
+					if (spot) { cruiser.position.set(spot.px, 0, spot.pz); cruiser.rotation.y = spot.yaw; cruiser.visible = true; said += spot.street ? ' on ' + spot.street : ''; } else said = '';
+				}
+				if (said && !hush) { pop(said, 3600); sfx.play('button', 1.5, 0.6); }
+			}
+			sky = now; O.sky = now; hush = false;
+			const parts = []; if (now.weather !== 'clear') parts.push(WEATHER_IS[now.weather]); if (now.event === 'rush') parts.push('Dinner rush'); if (L.trap) parts.push('Speed trap' + (L.trap.street ? ': ' + L.trap.street : ''));
+			if (now.pay !== 1) parts.push('pay ×' + now.pay.toFixed(2).replace(/0$/, '')); if (L.parked != null) parts.push('Ticket in ' + Math.ceil(L.parked) + ' s');
+			const text = parts.join(' · '); if (skyEl && text !== skySaid) { skySaid = text; skyEl.textContent = text; }
+		}
+		// what falls: streaks of rain, flakes of snow, in a box that stays round whoever is looked at
+		const FALL = { N: 520, S: 54, H: 24 }, fallAt = new Float32Array(FALL.N * 3); { let s = 12345; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; for (let i = 0; i < FALL.N * 3; i++) fallAt[i] = r() * (i % 3 === 1 ? FALL.H : FALL.S); }
+		const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FALL.N * 6), 3));
+		const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: '#d5e4f0', transparent: true, opacity: 0.6, fog: false }));
+		const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FALL.N * 3), 3));
+		const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 0.16, fog: false }));
+		for (const m of [rain, snow]) { m.frustumCulled = false; m.visible = false; scene.add(m); }
+		const lights = [], look = { near: CLEAR.see[0], far: CLEAR.see[1], dim: 1, tint: new THREE.Color(CLEAR.tint), want: new THREE.Color(CLEAR.tint) };
+		function drawSky(p, t) {
+			if (!scene.fog) return;
+			if (!lights.length) for (const c of scene.children) if (c.isLight) lights.push({ l: c, base: c.intensity });
+			// (ease to what the sky says; once there, be exactly there: a spell that has ended leaves nothing behind)
+			const ease = (now, want, snap) => (Math.abs(want - now) < snap ? want : now + (want - now) * 0.04);
+			look.near = ease(look.near, sky.see[0], 0.5); look.far = ease(look.far, sky.see[1], 0.5); look.dim = ease(look.dim, sky.dim, 0.004);
+			look.want.set(sky.tint); if (Math.abs(look.tint.r - look.want.r) + Math.abs(look.tint.g - look.want.g) + Math.abs(look.tint.b - look.want.b) < 0.006) look.tint.copy(look.want); else look.tint.lerp(look.want, 0.04);
+			scene.fog.near = look.near; scene.fog.far = look.far; scene.fog.color.copy(look.tint); if (scene.background && scene.background.isColor) scene.background.copy(look.tint);
+			for (const q of lights) q.l.intensity = q.base * look.dim;
+			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';
+			if (cruiser.visible) { const on = Math.floor(t * 4) % 2 === 0; cruiser.userData.red.visible = on; cruiser.userData.blue.visible = !on; }
+			if (!rain.visible && !snow.visible) return;
+			const S = FALL.S, H = FALL.H, wrap = (v, m) => ((v % m) + m) % m, a = (rain.visible ? rainGeo : snowGeo).attributes.position, out = a.array, sp = rain.visible ? 30 : 3.2;
+			for (let i = 0; i < FALL.N; i++) {
+				const x = p.x + wrap(fallAt[i * 3] - p.x + (snow.visible ? Math.sin(t * 1.3 + i) * 0.5 : 0), S) - S / 2, z = p.z + wrap(fallAt[i * 3 + 2] - p.z, S) - S / 2, y = H - wrap(fallAt[i * 3 + 1] + t * sp, H);
+				if (rain.visible) { out[i * 6] = x; out[i * 6 + 1] = y; out[i * 6 + 2] = z; out[i * 6 + 3] = x + 0.12; out[i * 6 + 4] = y + 0.95; out[i * 6 + 5] = z; }
+				else { out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z; }
+			}
+			a.needsUpdate = true;
+		}
 		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
 		const NEAR_MISS = { IN: 3.4, OUT: 7, SPEED: 9, PAY: 0.5 }, close = new Map();
@@ -275,7 +364,7 @@ await startDrive({
 			const sum = summarise(O, home), before = rankOf(save.xp), after = rankOf(save.xp + sum.xp), $ = (id) => document.getElementById(id), money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 			ended = sum;
 			$('b3-day-title').textContent = 'Day ' + save.day + ' is done';
-			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp]];
+			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ...(sum.tickets ? [['Tickets (' + sum.tickets + ')', money(-sum.fines)]] : []), ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp]];
 			const table = $('b3-day-rows'); table.textContent = '';
 			for (const [k, v] of rows) { const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'); th.textContent = k; td.textContent = v; tr.append(th, td); table.append(tr); }
 			$('b3-day-rank').textContent = (after.step > before.step ? 'Rank up! ' : '') + after.name + ' ' + after.tier + (after.top ? '' : ' · ' + after.into + ' / ' + after.need + ' to the next');
@@ -289,6 +378,7 @@ await startDrive({
 			const next = pending, kept = lsSet(DAY.KEY, JSON.stringify(next));
 			pay(next.cash - cash, true);   // (the bonus in, what was bought out: the screen's dollars brought to exactly what was saved)
 			save = next; ended = null; pending = null; O.newDay(); outfit(); dayEl.hidden = true;
+			skyPlan = calmed ? NO_SKY : planSky(save.day); hush = true; finesToday = 0;   // (a new day, a new sky: whatever was falling last night is over, and nothing is said of it)
 			pop(kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)', kept ? 1300 : 4200);
 		}
 		function dayAction(action, info) {
@@ -343,6 +433,7 @@ await startDrive({
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours
 			if (AT_HOME) { g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
+			for (const c of cameras) { g.fillStyle = '#f2c230'; g.strokeStyle = '#b03a2e'; g.lineWidth = 2; g.beginPath(); g.rect(X(c.x) - 3.5, Z(c.z) - 3.5, 7, 7); g.fill(); g.stroke(); }   // the speed cameras: yellow squares
 			for (const q of gates) { g.fillStyle = q.open ? '#39ff88' : '#8b9199'; g.strokeStyle = '#0d1117'; g.lineWidth = 2; g.beginPath(); g.arc(X(q.out.x), Z(q.out.z), 7, 0, 7); g.fill(); g.stroke(); }   // the roads out: green if you may take them
 		}
 		const mg = mapEl ? mapEl.getContext('2d') : null;
@@ -353,6 +444,7 @@ await startDrive({
 			mg.fillStyle = '#1b222a'; mg.fillRect(0, 0, w, h);
 			mg.drawImage(big, sx - w / 2, sz - h / 2, w, h, 0, 0, w, h);
 			if (mark) { const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX)); mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill(); }
+			if (L.trap && Math.floor(performance.now() / 300) % 2) { const cx = w / 2 + (L.trap.x - p.x) * PX, cz = h / 2 + (L.trap.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) { mg.fillStyle = '#5d8bff'; mg.beginPath(); mg.arc(cx, cz, 5, 0, 7); mg.fill(); } }   // a speed trap: it blinks blue
 			mg.fillStyle = '#ffb347'; for (const c of T.cars) { const cx = w / 2 + (c.x - p.x) * PX, cz = h / 2 + (c.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) mg.fillRect(cx - 1.5, cz - 1.5, 3, 3); }   // the other cars
 			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
 		}
@@ -381,20 +473,21 @@ await startDrive({
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
 				here = onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z };
-				O.tick(here);
+				atSky(); O.tick(here);
 				for (const e of O.events) {
 					if (e.k === 'offer') { if (!O.now && !phone.isOpen()) pop('New order on your phone'); sfx.play('button', 1.5, 0.6); }
 					else if (e.k === 'text') { pop(e.text, 4200); sfx.play('button', 1.5, 0.6); }
 					else if (e.k === 'cancelled') { pay(-e.cost); pop(e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled'); sfx.play('cancel'); }
 				}
 				if (!onFoot) { nearMisses(p, v); atGates(p); atHoles(car, p, v); }
+				atLaw(p, v, onFoot);
 				W.step(onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z, vx: v.x, vz: v.z });
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
+			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

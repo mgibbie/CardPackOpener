@@ -1,7 +1,8 @@
 // b333ps/js/day.js — the day's end: what it came to, the rank it earned, and the save. (Plans/B333PS_SIMULATOR_PLAN.md
 // sections 2 and 6: "Home ends the day: you sleep, rank is awarded and the game saves.") No DOM, no three.js.
 //
-//   summarise(O, home) -> { orders, cancelled, earned, bonus, total, xp, mood, rating }      the day, for its screen
+//   summarise(O, home) -> { orders, cancelled, earned, bonus, fines, tickets, total, xp, mood, rating }      the day, for its screen
+//       (tickets, stage 7: fines come off the day's total; Maggie's bonus is on what was earned, not on what was left)
 //   rankOf(xp) -> { step (0 .. 23), name, tier (1 .. 3), into, need, top }                   24 steps: 8 ranks of 3
 //   loadSave(text) -> a save (a fresh one if the text is missing or not one of ours)
 //   sleep(save, summary, stars) -> the next save (the old one is not touched)
@@ -34,7 +35,8 @@ export function summarise(O, home) {
 	const bonus = mood && earned > 0 ? quarter(earned * DAY.BONUS * DAY.MOOD[mood]) : 0;
 	let xp = home ? DAY.XP_HOME : 0;
 	for (const d of O.log) xp += DAY.XP[d.rating] + (d.tip > 0 ? DAY.XP_TIP : 0);
-	return { orders: O.done, cancelled: O.cancelled, earned, bonus, total: quarter(earned + bonus), xp, mood, rating: O.rating() };
+	const fines = O.fines || 0;
+	return { orders: O.done, cancelled: O.cancelled, earned, bonus, fines, tickets: O.tickets || 0, total: quarter(earned + bonus - fines), xp, mood, rating: O.rating() };
 }
 /** The stars a day's total would bank. */
 export const starsFor = (total) => Math.max(0, Math.floor((total || 0) / DAY.STAR_DOLLARS));

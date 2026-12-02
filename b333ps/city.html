@@ -6,7 +6,7 @@
 	<meta name="robots" content="noindex">
 	<title>b333ps simulator — Pawtucket</title>
 	<link rel="stylesheet" href="/site/ui/balatro.css">
-	<link rel="stylesheet" href="css/lot.css?v=8">
+	<link rel="stylesheet" href="css/lot.css?v=9">
 </head>
 <body class="bal-page b3-page">
 	<!-- Stage 1 of Plans/B333PS_SIMULATOR_PLAN.md: Pawtucket, to drive in. Not linked from anywhere, and not the game yet. -->
@@ -16,6 +16,7 @@
 		<div id="b3-speed"><span id="b3-mph">0</span><small>mph</small></div>
 		<div id="b3-meter"><div id="b3-meter-fill"></div></div>
 		<div id="b3-tips">$0</div>
+		<div id="b3-sky"></div>
 		<div id="b3-task"></div>
 		<div id="b3-pop"></div>
 		<canvas id="b3-map" width="170" height="170" aria-label="The map: you are the white point, the stop is the green dot, north is up"></canvas>
@@ -41,7 +42,7 @@
 	<div id="b3-panel" class="b3-overlay" hidden>
 		<div class="bal-panel b3-panel" role="dialog" aria-modal="true" aria-labelledby="b3-panel-title">
 			<h2 class="bal-h2" id="b3-panel-title">Pawtucket</h2>
-			<p class="b3-note">Real streets, compressed, to drive in. Orders come to your phone: open it, accept one, drive to the restaurant, get out, walk to the door with the green mark and press Act to pick it up; then to the customer's door the same way. Each order counts down from Speedy to Normal to Slow, and then it is cancelled. With the bag in the car, near misses, drifts and jumps add to the tip; a crash spills it. When you have had enough, press Call it a day on the phone: Maggie orders something, and bringing it home ends the day. Sleeping saves. A road with a green sign over it leaves town for the next region (Providence, then East Providence, each opened by your rank): drive onto its green mark with no order in hand. Home stays in Pawtucket, so Maggie's order always ends there. Mind the potholes. Before you sleep, the garage on that screen sells vehicles and gear: your rank puts a thing in the shop, and dollars buy it. The map in the corner has north up. Change a number and drive; the car takes it at once. When it feels right, press <b>Copy the numbers</b> and send them to me.</p>
+			<p class="b3-note">Real streets, compressed, to drive in. Orders come to your phone: open it, accept one, drive to the restaurant, get out, walk to the door with the green mark and press Act to pick it up; then to the customer's door the same way. Each order counts down from Speedy to Normal to Slow, and then it is cancelled. With the bag in the car, near misses, drifts and jumps add to the tip; a crash spills it. When you have had enough, press Call it a day on the phone: Maggie orders something, and bringing it home ends the day. Sleeping saves. A road with a green sign over it leaves town for the next region (Providence, then East Providence, each opened by your rank): drive onto its green mark with no order in hand. Home stays in Pawtucket, so Maggie's order always ends there. Mind the potholes. The police only write tickets: a yellow speed camera (a yellow square on the map) fines you if you pass it faster than about 35 mph, a speed trap comes and goes (it is announced, and blinks blue on the map), and a car left in the travel lanes of a main street or on the highway while you walk gets a parking ticket after 15 seconds: pull to the kerb or onto a side street. Nobody tickets a skateboard or a bicycle. Tickets come out of the day. Some days it rains, fogs or snows for a spell: the tyres hold less and you see less, the app allows more time, and orders pay more. A dinner rush now and then brings more orders at better pay. Before you sleep, the garage on that screen sells vehicles and gear: your rank puts a thing in the shop, and dollars buy it. The map in the corner has north up. Change a number and drive; the car takes it at once. When it feels right, press <b>Copy the numbers</b> and send them to me.</p>
 			<table class="b3-keys">
 				<tr><th>Steer</th><td>Left / Right, A / D · left stick · the wheel</td></tr>
 				<tr><th>Gas</th><td>Up or W · right trigger · Gas</td></tr>
@@ -76,6 +77,6 @@
 		</div>
 	</div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">This page needs JavaScript.</p></noscript>
-	<script type="module" src="js/city.js?v=11"></script>
+	<script type="module" src="js/city.js?v=12"></script>
 </body>
 </html>

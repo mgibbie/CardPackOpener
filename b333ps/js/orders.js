@@ -44,6 +44,11 @@
 //              once picked up, goes to that gate (city.js drives through it), and is handed over on the home map
 //     O.blocked() -> '' | why the road out cannot be taken now (an order in hand is for this region's doors)
 //     O.carry() -> what of the day crosses to the next map       O.resume(carried)   on arriving there
+//   tickets and the sky (stage 7, law.js and sky.js):
+//     O.clock   the day's ticks so far (the sky runs on it; it crosses to the next region with the day)
+//     O.sky     { pay, every, slow }: set by city.js from sky.js. An offer made now pays `pay` times more; the wait for
+//               the next is `every` times as long; the Speedy time allows `slow` times the drive
+//     O.fine(dollars)     a ticket: out of the day (O.fines, O.tickets), not out of any order
 import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
@@ -100,12 +105,12 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		let b = P.homes[0];
 		for (let tries = 0; tries < 200; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
 		const to = { b, door: doorOf(B[b]), street: B[b].street || '' }, far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
-		return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay: quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1)), life: Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60) };
+		return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay: quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1) * O.sky.pay), life: Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60) };
 	}
 	const O = {
-		now: null, next: null, gear: { warm: 1, stack: false, spill: 1, pace: 1 }, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
+		now: null, next: null, gear: { warm: 1, stack: false, spill: 1, pace: 1 }, sky: { pay: 1, every: 1, slow: 1 }, clock: 0, fines: 0, tickets: 0, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
 		rating() { const s = O.stars.slice(-ORDER.RATING_OVER); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 5; },
-		estimate(offer, you) { return ((you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door)) * O.gear.pace + ORDER.WALK; },
+		estimate(offer, you) { return ((you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door)) * O.gear.pace * O.sky.slow + ORDER.WALK; },
 		canAccept() { return !O.called && (!O.now || (O.gear.stack && !O.next && !O.now.maggie)); },
 		accept(id, you) {
 			const i = O.offers.findIndex((o) => o.id === id);
@@ -123,9 +128,10 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		tick(you) {
 			O.events = [];
 			if (O.over) return;
+			O.clock++;
 			if (O.called) return O.tickMaggie(you);
 			for (const o of [...O.offers]) if (--o.life <= 0) { O.offers.splice(O.offers.indexOf(o), 1); O.events.push({ k: 'gone', id: o.id }); }
-			if (O.offers.length < ORDER.OFFERS && --wait <= 0) { O.offers.push(make()); O.events.push({ k: 'offer' }); wait = ORDER.OFFER_EVERY * 60; }
+			if (O.offers.length < ORDER.OFFERS && --wait <= 0) { O.offers.push(make()); O.events.push({ k: 'offer' }); wait = Math.round(ORDER.OFFER_EVERY * 60 * O.sky.every); }
 			O.runClock();
 		},
 		runClock() {
@@ -157,7 +163,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			if (mood !== n.said) { n.said = mood; O.events.push({ k: 'text', mood, text: 'Maggie: ' + MAGGIE_SAYS[mood] }); }
 		},
 		mood() { const n = O.now; if (!n || !n.maggie) return null; const k = n.ticks / 60 / n.par; return k <= ORDER.MAGGIE.Annoyed ? 'Happy' : k <= ORDER.MAGGIE.Mad ? 'Annoyed' : k <= ORDER.MAGGIE.Furious ? 'Mad' : 'Furious'; },
-		newDay() { O.now = null; O.next = null; O.offers.length = 0; O.done = 0; O.cancelled = 0; O.earned = 0; O.log = []; O.called = false; O.over = false; O.dayNo++; O.offers.push(make(), make()); wait = ORDER.OFFER_EVERY * 60; },
+		newDay() { O.now = null; O.next = null; O.offers.length = 0; O.done = 0; O.cancelled = 0; O.earned = 0; O.log = []; O.called = false; O.over = false; O.clock = 0; O.fines = 0; O.tickets = 0; O.dayNo++; O.offers.push(make(), make()); wait = ORDER.OFFER_EVERY * 60; },
 		phase() {
 			const n = O.now; if (!n) return null;
 			const s = n.ticks / 60;
@@ -178,17 +184,19 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		},
 		// ---- from one region's map to the next
 		blocked() { const n = O.now; return !n ? '' : n.maggie ? (n.got ? '' : 'Pick up Maggie\'s order first') : 'Finish your order first'; },
-		carry() { const n = O.now && O.now.maggie && O.now.got ? O.now : null; return { done: O.done, cancelled: O.cancelled, earned: O.earned, stars: O.stars.slice(-ORDER.RATING_OVER), log: O.log.slice(), called: O.called, maggie: n ? { name: n.from.name, kind: n.from.kind, what: n.what, ticks: n.ticks, par: n.par, said: n.said } : null }; },
+		carry() { const n = O.now && O.now.maggie && O.now.got ? O.now : null; return { done: O.done, cancelled: O.cancelled, earned: O.earned, stars: O.stars.slice(-ORDER.RATING_OVER), log: O.log.slice(), called: O.called, clock: O.clock, fines: O.fines, tickets: O.tickets, maggie: n ? { name: n.from.name, kind: n.from.kind, what: n.what, ticks: n.ticks, par: n.par, said: n.said } : null }; },
 		resume(c) {
 			if (!c) return;
 			const int = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
-			O.done = int(c.done); O.cancelled = int(c.cancelled); O.earned = Number.isFinite(c.earned) ? c.earned : 0; O.called = !!c.called;
+			O.done = int(c.done); O.cancelled = int(c.cancelled); O.earned = Number.isFinite(c.earned) ? c.earned : 0; O.called = !!c.called; O.clock = int(c.clock); O.tickets = int(c.tickets); O.fines = Number.isFinite(c.fines) && c.fines >= 0 ? quarter(c.fines) : 0;
 			if (Array.isArray(c.stars)) O.stars = c.stars.filter((s) => Number.isInteger(s) && s >= 1 && s <= 5);
 			O.log = Array.isArray(c.log) ? c.log.filter((d) => d && ORDER.MULT[d.rating]).map((d) => ({ rating: d.rating, tip: +d.tip || 0 })) : [];
 			O.now = null; O.next = null; if (O.called) O.offers.length = 0;
 			const m = c.maggie;
 			if (O.called && m && Number.isFinite(m.ticks) && m.par > 0) O.now = { id: nextId++, from: { name: String(m.name), kind: m.kind, door: null, street: '' }, to: homeTo(), what: String(m.what), far: 0, pay: 0, miles: 0, life: 0, maggie: true, got: true, ticks: m.ticks, tip: 0, n: O.done + O.cancelled + 1, par: m.par, said: MAGGIE_SAYS[m.said] ? m.said : 'Happy' };
 		},
+		/** A ticket: it comes out of the day, whatever is or is not in hand. */
+		fine(dollars) { if (!(dollars > 0) || O.over) return 0; O.fines = quarter(O.fines + dollars); O.tickets++; return dollars; },
 		/** Style while the bag is in the car adds to its tip; a crash spills it. */
 		tip(dollars) { const n = O.now; if (!n || !n.got || n.maggie) return 0; const was = n.tip; n.tip = Math.min(ORDER.TIP_MAX, quarter(n.tip + dollars)); return n.tip - was; },
 		/** A pothole: up to `dollars` of the tip is shaken out of the bag. */

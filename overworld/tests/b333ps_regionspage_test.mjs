@@ -43,7 +43,7 @@ try {
 	await page.evaluateOnNewDocument(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch (e) { /* ignore */ } });
 	const F = (fn, ...a) => page.evaluate(fn, ...a);
 	const shot = async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
-	const ready = (region, ms = 90000) => waitFor(() => F((r) => !!window.__b333psCity && window.__b333psCity.region === r && window.__b333psCity.frames().frames > 3 && !window.__b333psCity.leaving(), region), ms);
+	const ready = (region, ms = 90000) => waitFor(() => F((r) => !!window.__b333psCity && window.__b333psCity.region === r && window.__b333psCity.frames().frames > 3 && !window.__b333psCity.leaving() && (window.__b333psCity.calm(), true), region), ms);   // (calm: tickets and weather have their own test, b333ps_lawpage_test)
 	const load = async (region = 'pawtucket') => { await page.reload({ waitUntil: 'domcontentloaded' }); return ready(region); };
 	const setSave = (s) => F((s) => localStorage.setItem('b333ps_save_v1', JSON.stringify(s)), s);
 	const popText = () => F(() => document.getElementById('b3-pop').textContent);

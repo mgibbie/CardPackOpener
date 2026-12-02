@@ -16,6 +16,10 @@
 // Axes: Y up, the car's nose along its own +Z, its right side along -X (so axle = -X).
 export const DT = 1 / 60;
 
+/** A car's numbers on a wet road (sky.js): the tyres hold `k` of what they do in the dry, so it turns wider, and its
+ *  brakes bite less, so it stops longer. Measured in b333ps_law_test. */
+export const wetTune = (T, k) => (k === 1 ? T : { ...T, grip: T.grip * k, gripRearDrift: T.gripRearDrift * k, brake: T.brake * Math.sqrt(k) });
+
 /** Every number that decides how the car feels. The page's panel edits a copy of these. */
 export const TUNE = Object.freeze({
 	gravity: 26,            // m/s^2: heavier than the world's 9.8, so jumps are short and the car feels planted
