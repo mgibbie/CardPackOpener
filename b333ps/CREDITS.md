@@ -10,4 +10,4 @@ before it was added (Plans/B333PS_SIMULATOR_PLAN.md section 7).
 
 Everything drawn on the test lot (the car, the lot, the cones) is made by code in `js/lot.js`.
 
-Beeps (`js/beeps.js`) is modelled by code from a photo the owner sent (2026-12-01). The photo is not in the repo.
+Beeps (`js/beeps.js`) and Maggie (`js/maggie.js`) are modelled by code from photos the owner sent (2026-12-01). The photos are not in the repo.
