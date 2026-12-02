@@ -163,8 +163,10 @@ try {
 	A(await waitFor(async () => (await M(() => document.body.innerText)).includes('Item: '), 3000), '6b. …and the screen names the item');
 	const fc = await M(() => { const p = window.__m3d.dive.w.room.plugs.find((q) => q.kind === 'thicket'); return p.faces[0]; });
 	await goTo(fc[0], fc[2]);
-	const opened = await waitFor(() => M(() => window.__m3d.dive.w.room.plugs.find((q) => q.kind === 'thicket').open), 4000);
-	await sleep(300);
+	// (20 s, not 4, and then a wait for the floor to be built again and the screen to say so, not 0.3 s: the thicket burns on the game's clock, which runs
+	// slow on a loaded runner. PR gate 2026-12-01, a b333ps-only change: this check failed, and again when retried alone)
+	const opened = await waitFor(() => M(() => window.__m3d.dive.w.room.plugs.find((q) => q.kind === 'thicket').open), 20000);
+	await waitFor(() => M((n) => window.__m3d.roomBuilds() > n && window.__m3d.dive.secrets === 1 && document.body.innerText.includes('thicket burns'), th.builds), 10000);
 	const th2 = await M(() => { const m = window.__m3d; return { builds: m.roomBuilds(), secrets: m.dive.secrets, text: document.body.innerText }; });
 	A(opened && th2.secrets === 1 && th2.builds === th.builds + 1 && th2.text.includes('thicket burns'), '6b. Charmander against the thicket: it burns, and the floor is built again without it', { builds: [th.builds, th2.builds], secrets: th2.secrets });
 	await M(() => { const m = window.__m3d; m.world.pl.maxHp = 1000; m.world.pl.hp = 100; });
