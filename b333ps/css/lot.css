@@ -1,5 +1,10 @@
 /* b333ps simulator — the test lot (stage 0). */
 html body.bal-page.b3-page { background: var(--bal-bg, #10151c); margin: 0; overflow: hidden; touch-action: none; }
+/* Nothing on this page is text to select: a pedal held down is HELD, and a phone must not answer that by highlighting its
+   word and offering Copy (owner, 2026-12-02, on an iPhone: "I keep selecting the text inside the buttons"). The boxes
+   of the car's numbers are the one thing typed into. */
+.b3-page, .b3-page * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.b3-page input, .b3-page textarea { -webkit-user-select: text; user-select: text; }
 #b3-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
 #b3-hud { position: fixed; inset: 0; pointer-events: none; color: #fff; font-family: var(--bal-font, 'm6x11plus', monospace); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55); }
