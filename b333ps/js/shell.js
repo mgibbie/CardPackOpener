@@ -63,12 +63,13 @@ export async function startDrive({ hook, makePlace }) {
 
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text) => pop(text), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n) => { tips = Math.max(0, tips + n); if (n > 0) sfx.coin(); }, sfx });
+	let tips = 0;   // (the dollars on the dashboard. Before the place is made: a place with a save pays them in as it loads)
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());
 	const run = place.marks ? makeRun(place.marks, place.start, place.par) : null;   // (a place with marks: the stop-on-the-mark game. One without says its own target and task)
-	let tips = 0, paused = false;
+	let paused = false;
 	// Beeps: in the car (out of sight), or on foot beside it
 	const walker = makeWalker(RAPIER, world);
 	beeps.group.visible = false; scene.add(beeps.group);
@@ -168,7 +169,8 @@ export async function startDrive({ hook, makePlace }) {
 		if (got > 0) pop(what + ' ' + secs.toFixed(1) + ' s  +$' + got.toFixed(2));
 	}
 	let popTimer = 0;
-	function pop(text) { const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('b3-on'), 1300); }
+	/** A line in the middle of the screen for a moment. ms: how long (a long one, a text message, is set smaller and may wrap). */
+	function pop(text, ms = 1300) { const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); el.classList.toggle('b3-long', ms > 2000); clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('b3-on'), ms); }
 
 	// ---------------------------------------------------------------- the controls: one input a tick
 	const touch = { steer: 0, gas: false, brake: false, drift: false };

@@ -1,0 +1,48 @@
+// b333ps/js/day.js — the day's end: what it came to, the rank it earned, and the save. (Plans/B333PS_SIMULATOR_PLAN.md
+// sections 2 and 6: "Home ends the day: you sleep, rank is awarded and the game saves.") No DOM, no three.js.
+//
+//   summarise(O, home) -> { orders, cancelled, earned, bonus, total, xp, mood, rating }      the day, for its screen
+//   rankOf(xp) -> { step (0 .. 23), name, tier (1 .. 3), into, need, top }                   24 steps: 8 ranks of 3
+//   loadSave(text) -> a save (a fresh one if the text is missing or not one of ours)
+//   sleep(save, summary, stars) -> the next save (the old one is not touched)
+//
+// The save holds dollars. Banking part of them as stars each day (owner, 2026-12-01) is NOT here yet: the rate is the
+// owner's to set.
+export const RANKS = Object.freeze(['New Driver', 'Regular', 'Reliable', 'Hustler', 'Pro', 'Top Dasher', 'Local Legend', 'King of the 401']);
+export const DAY = Object.freeze({
+	XP: Object.freeze({ Speedy: 10, Normal: 6, Slow: 3 }), XP_TIP: 2, XP_HOME: 5,      // experience for an order; more with a tip on it; for getting home
+	STEP: 40, STEP_MORE: 15,                                                           // experience the first step needs, and how much more each later one does
+	BONUS: 0.25,                                                                       // the share of the day's earnings Maggie's mood can add
+	MOOD: Object.freeze({ Happy: 1, Annoyed: 0.6, Mad: 0.3, Furious: 0 }),
+	VERSION: 1, KEY: 'b333ps_save_v1',
+});
+const quarter = (n) => Math.round(n * 4) / 4;
+
+/** Experience needed to finish step i (0-based). */
+export const stepNeeds = (i) => DAY.STEP + DAY.STEP_MORE * i;
+export function rankOf(xp) {
+	let step = 0, left = Math.max(0, Math.floor(xp || 0));
+	const last = RANKS.length * 3 - 1;
+	while (step < last && left >= stepNeeds(step)) { left -= stepNeeds(step); step++; }
+	return { step, name: RANKS[Math.floor(step / 3)], tier: step % 3 + 1, into: left, need: stepNeeds(step), top: step === last };
+}
+/** The day, added up. home: what handing Maggie her order returned ({ mood }), or null if the day is not over. */
+export function summarise(O, home) {
+	const mood = home ? home.mood : null, earned = O.earned;
+	const bonus = mood && earned > 0 ? quarter(earned * DAY.BONUS * DAY.MOOD[mood]) : 0;
+	let xp = home ? DAY.XP_HOME : 0;
+	for (const d of O.log) xp += DAY.XP[d.rating] + (d.tip > 0 ? DAY.XP_TIP : 0);
+	return { orders: O.done, cancelled: O.cancelled, earned, bonus, total: quarter(earned + bonus), xp, mood, rating: O.rating() };
+}
+export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [] });
+export function loadSave(text) {
+	try {
+		const j = JSON.parse(text || 'null');
+		if (!j || j.v !== DAY.VERSION || !Number.isInteger(j.day) || j.day < 1 || !Number.isFinite(j.cash) || !Number.isFinite(j.xp) || j.xp < 0 || !Array.isArray(j.stars)) return freshSave();
+		return { v: DAY.VERSION, day: j.day, cash: quarter(j.cash), xp: Math.floor(j.xp), delivered: Number.isInteger(j.delivered) && j.delivered >= 0 ? j.delivered : 0, stars: j.stars.filter((s) => Number.isInteger(s) && s >= 1 && s <= 5).slice(-20) };
+	} catch (e) { return freshSave(); }
+}
+/** Sleeping: the day's money and experience are kept, and it is the next day. */
+export function sleep(save, sum, stars) {
+	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total)), xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20) };
+}

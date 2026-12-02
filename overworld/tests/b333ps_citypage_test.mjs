@@ -7,6 +7,7 @@
 //   the car drives off down Main Street on the keys, on a controller and by touch (the same shell as the test lot)
 //   the whole city is drawn in a few dozen calls, and a frame's drawing is quick
 //   the phone: E / right shoulder / the Phone button; offers with pay, miles and Speedy time; refuse, accept, one at a time
+//   the day's end: Call it a day, Maggie's order, home, the day's screen, sleep; the save is read back on loading again
 //   it fits a phone, upright and on its side
 //   SHOTS=<dir> writes screenshots.   node overworld/tests/b333ps_citypage_test.mjs
 import http from 'http';
@@ -177,6 +178,45 @@ try {
 	const cr = await d.F(() => ({ pop: window.__pops.find((s) => /Crash!/.test(s)) || '', cash: window.__b333psCity.tips(), crashes: window.__b333psCity.traffic.stats.crashes }));
 	A(spilt && /Crash!  Tip spilled  -\$/.test(cr.pop) && cr.cash === p2.tips && cr.crashes > crashes0, 'a crash spills the tip on the bag (' + cr.pop.trim() + '), and costs nothing else', J(cr));
 	await d.page.keyboard.press('KeyC'); await sleep(300);
+	// ---------- the day's end: Call it a day on the phone (pressed twice), the order in hand finished, Maggie's order, home, sleep
+	const day0 = await d.F(() => ({ save: window.__b333psCity.save(), stored: localStorage.getItem('b333ps_save_v1'), head: (document.querySelector('#b3-phone .b3-ph-head b') || {}).textContent }));
+	await d.page.keyboard.press('KeyE'); await waitFor(async () => (await ph()).open, 4000);
+	for (let k = 0; k < 12; k++) await d.page.keyboard.press('ArrowDown');
+	await d.page.keyboard.press('ArrowUp');
+	const onDay = await d.F(() => { const b = [...document.querySelectorAll('#b3-phone button')].find((x) => x.classList.contains('b3-focus')); return b ? b.textContent : ''; });
+	await d.page.keyboard.press('KeyZ');
+	const asked = await d.F(() => ({ text: document.querySelector('.b3-ph-day').textContent, called: window.__b333psCity.orders.called }));
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(() => d.F(() => window.__b333psCity.orders.called), 4000);
+	const called = await d.F(() => ({ called: window.__b333psCity.orders.called, offers: window.__b333psCity.orders.offers.length, open: !document.getElementById('b3-phone').hidden, carried: !!window.__b333psCity.orders.now && !window.__b333psCity.orders.now.maggie }));
+	A(day0.save.day === 1 && day0.stored === null && onDay === 'Call it a day' && /Sure\?/.test(asked.text) && !asked.called && called.called && called.offers === 0 && !called.open && called.carried, 'the phone\'s Call it a day asks once ("' + asked.text + '") and on the second press the offers stop; the order in hand is still to finish', J([day0, onDay, asked, called]));
+	// (a test's clock: Beeps is taken to be at each door; place.act is what the Act button calls)
+	await d.F(() => { const C = window.__b333psCity; C.place.act(C.orders.now.to.door); });
+	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true && window.__pops.some((s) => /^Maggie: can you grab me/.test(s)); }), 6000);
+	await waitFor(() => d.F(() => /For Maggie: pick up/.test(document.getElementById('b3-task').textContent)), 4000);
+	const mg = await d.F(() => { const C = window.__b333psCity, n = C.orders.now; return { task: document.getElementById('b3-task').textContent, home: n.to.b === C.places.home.b, text: window.__pops.find((s) => /^Maggie: /.test(s)), long: document.getElementById('b3-pop').classList.contains('b3-long'), there: C.maggie.group.visible, parent: C.maggie.group.parent === C.scene }; });
+	A(mg.home && / · For Maggie: pick up .* · Maggie is waiting · /.test(mg.task) && mg.text.length > 30 && mg.there && mg.parent, 'with that delivered, Maggie texts her order ("' + mg.text + '"): it goes home, and she is at the door', J(mg));
+	await d.F(() => { const C = window.__b333psCity; C.place.act(C.orders.now.from.door); });
+	await d.shot('city_maggie_text');
+	const cashBefore = await d.F(() => window.__b333psCity.cash());
+	await d.F(() => { const C = window.__b333psCity; C.place.act(C.places.home.door); });
+	await waitFor(() => d.F(() => window.__b333psCity.dayOpen()), 4000);
+	const de = await d.F(() => { const C = window.__b333psCity; return { open: C.dayOpen(), title: document.getElementById('b3-day-title').textContent, rows: [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => tr.textContent), rank: document.getElementById('b3-day-rank').textContent, modal: C.place.modal(), over: C.orders.over, earned: C.orders.earned, done: C.orders.done }; });
+	await d.shot('city_day_end');
+	A(de.open && de.modal && de.over && de.title === 'Day 1 is done' && de.rows.some((r) => r === 'Delivered' + de.done) && de.rows.some((r) => /^Maggie is happy\+\$\d/.test(r)) && de.rows.some((r) => /^Experience\+\d+/.test(r)) && /New Driver \d · \d+ \/ \d+ to the next/.test(de.rank), 'bringing it home ends the day: its screen adds up the deliveries, Maggie\'s bonus, the experience and the rank (' + de.rank + ')', J(de));
+	await d.page.keyboard.press('ArrowUp'); await d.page.keyboard.press('KeyE');
+	A((await d.F(() => window.__b333psCity.dayOpen())) && !(await ph()).open, 'that screen has the controls: nothing else opens over it');
+	await d.page.keyboard.press('KeyZ');
+	await waitFor(() => d.F(() => !window.__b333psCity.dayOpen()), 4000);
+	const d2 = await d.F(() => { const C = window.__b333psCity; return { save: C.save(), stored: JSON.parse(localStorage.getItem('b333ps_save_v1')), cash: C.cash(), shown: document.getElementById('b3-tips').textContent, offers: C.orders.offers.length, dayNo: C.orders.dayNo, called: C.orders.called, over: C.orders.over, maggie: C.maggie.group.visible }; });
+	await waitFor(() => d.F((c) => document.getElementById('b3-tips').textContent === '$' + c.toFixed(2), d2.cash), 4000);
+	A(d2.save.day === 2 && J(d2.stored) === J(d2.save) && d2.cash === d2.save.cash && d2.cash >= cashBefore && d2.save.xp > 0 && d2.save.delivered === de.done && d2.offers === 2 && d2.dayNo === 2 && !d2.called && !d2.over, 'Z sleeps: day 2, the money ($' + d2.cash.toFixed(2) + '), experience and rating saved in this browser, and two new offers on the phone', J([d2, cashBefore]));
+	// the page loaded again: the save is read back
+	await d.page.reload({ waitUntil: 'domcontentloaded' });
+	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
+	await waitFor(() => d.F((c) => document.getElementById('b3-tips').textContent === '$' + c.toFixed(2), d2.cash), 6000);
+	const re = await d.F(() => { const C = window.__b333psCity; return { save: C.save(), cash: C.cash(), dayNo: C.orders.dayNo, stars: C.orders.stars.slice(), shown: document.getElementById('b3-tips').textContent }; });
+	A(J(re.save) === J(d2.save) && re.cash === d2.cash && re.dayNo === 2 && J(re.stars) === J(d2.save.stars) && re.shown === '$' + d2.cash.toFixed(2), 'the page loaded again: it is still day 2, with the same money and rating', J(re));
 	// the panel is the lot's, with the city's name on it
 	await d.page.keyboard.press('Enter');
 	const p = await d.F(() => ({ open: !document.getElementById('b3-panel').hidden, title: document.getElementById('b3-panel-title').textContent, boxes: document.querySelectorAll('#b3-tune input').length }));

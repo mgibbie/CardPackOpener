@@ -85,3 +85,12 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 #b3-phone-btn { right: 84px; top: 52px; }
 #b3-phone { top: 96px; max-height: calc(100vh - 110px); }
 @media (orientation: portrait) { #b3-task { top: 98px; } #b3-phone { top: 170px; max-height: calc(100vh - 184px); } }
+/* a text message in the middle of the screen (shell.js pop with a long time): smaller, and it may wrap */
+#b3-pop.b3-long { white-space: normal; font-size: 26px; width: min(92vw, 640px); }
+/* the day's end (js/city.js) */
+.b3-ph-foot { gap: 8px; flex-direction: column; }
+.b3-ph-day[hidden] { display: none; }
+.b3-day-rows th { color: var(--bal-text-muted, #b9c4c7); } .b3-day-rows td { color: #fff; text-align: right; font-size: 18px; }
+.b3-day-rank { font-size: 20px; color: #ffe066; margin: 8px 0 4px; }
+.b3-day-bar { height: 14px; border: 2px solid #fff; border-radius: 8px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+#b3-day-fill { height: 100%; width: 0; background: #7dff8a; }

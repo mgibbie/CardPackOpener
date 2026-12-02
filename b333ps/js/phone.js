@@ -6,21 +6,27 @@
 // presses, cancel puts it away.
 //
 //   const phone = makePhone({ el, button, app { name, colour }, orders, you() -> { x, z }, sfx, said(text) });
+//   "Call it a day" is at the foot of it (pressed twice: it cannot be undone); the day's end is orders.js
 //   phone.open() / close() / isOpen()     phone.action(action, info) -> handled     phone.frame()   once a drawn frame
 const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 
 export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
-	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away');
-	head.style.background = app.colour; head.append(title, stars); foot.append(closeBtn); el.append(head, nowBox, list, foot);
+	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day');
+	head.style.background = app.colour; head.append(title, stars); foot.append(dayBtn, closeBtn);
+	let sure = false;
+	dayBtn.addEventListener('click', () => {
+		if (!sure) { sure = true; dayBtn.textContent = 'Sure? Press again'; sfx.play('button'); return; }
+		sure = false; if (O.callIt()) { said('Day called. Maggie will text'); phone.close(); }
+	}); el.append(head, nowBox, list, foot);
 	closeBtn.addEventListener('click', () => phone.close());
 	let focus = 0, sig = '', badge = -1;
 	const buttons = () => [...el.querySelectorAll('button')];
 	const setFocus = (i) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); };
 	function build() {
 		list.textContent = '';
-		if (!O.offers.length) list.append(mk('p', 'b3-ph-none', 'No orders just now. One will come.'));
+		if (!O.offers.length) list.append(mk('p', 'b3-ph-none', O.called ? 'No more orders today.' : 'No orders just now. One will come.'));
 		for (const o of O.offers) {
 			const card = mk('div', 'b3-ph-card'), row = mk('div', 'b3-ph-row');
 			card.dataset.id = String(o.id); card.style.borderLeftColor = o.from.colour;
@@ -36,7 +42,9 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	function fill() {
 		const n = O.now, ph = O.phase();
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
-		nowBox.textContent = n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') : 'No order in hand.';
+		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
+		title.textContent = app.name + ' · day ' + O.dayNo;
+		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
 		const at = you();
 		for (const card of list.querySelectorAll('.b3-ph-card')) {
 			const o = O.offers.find((q) => String(q.id) === card.dataset.id); if (!o) continue;
@@ -46,7 +54,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	}
 	const phone = {
 		isOpen: () => !el.hidden,
-		open() { el.hidden = false; sig = ''; focus = 0; phone.frame(); sfx.play('button'); },
+		open() { el.hidden = false; sig = ''; focus = 0; sure = false; phone.frame(); sfx.play('button'); },
 		close() { el.hidden = true; },
 		action(action, info) {
 			if (el.hidden) return false;
@@ -60,7 +68,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		frame() {
 			if (badge !== O.offers.length) { badge = O.offers.length; button.textContent = badge ? 'Phone (' + badge + ')' : 'Phone'; button.classList.toggle('b3-ph-ring', badge > 0 && !O.now); }
 			if (el.hidden) return;
-			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0);
+			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0) + (O.called ? 'c' : '');
 			if (s !== sig) { sig = s; build(); }
 			fill();
 		},
