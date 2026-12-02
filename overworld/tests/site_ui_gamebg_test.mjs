@@ -29,6 +29,7 @@ const PAGES = [
 	['rainbowpets', '/rainbowpets/'],
 	['descent', '/descent/?seed=7'],
 	['flatlands', '/flatlands/?seed=7&calm=1'],
+	['b333ps', '/b333ps/city.html'],
 ];
 const STATE = { username: 'tester', friendCode: 'ABCD1234', collection: {}, decks: [], packs: 1, dust: 0 };
 const { server, port } = await startServer({ onApi: (b) => (b.action === 'state' ? { state: STATE } : null) });

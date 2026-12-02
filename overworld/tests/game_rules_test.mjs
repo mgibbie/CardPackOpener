@@ -24,7 +24,10 @@ const WAIVABLE = Object.freeze({
 	overworld: ['stars', 'controls'], factory: ['stars', 'controls'],
 });
 // What the owner has said a game does not have (a part of `watch`; live watching is never one). Only the owner adds here.
-const OWNER_OFF = Object.freeze({ flatlands: ['replay', 'bets'] });   // owner, 2026-12-01: "No betting or replays for flatlands"
+const OWNER_OFF = Object.freeze({
+	flatlands: ['replay', 'bets'],   // owner, 2026-12-01: "No betting or replays for flatlands"
+	b333ps: ['replay', 'bets'],      // owner, 2026-12-01, in Plans/B333PS_SIMULATOR_PLAN.md: "No bets. Watching live only", and no replays
+});
 const RULES = ['ui', 'controls', 'stars', 'watch', 'gate'];
 
 // ---- the registries, as the site has them

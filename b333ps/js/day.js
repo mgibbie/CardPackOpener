@@ -5,6 +5,8 @@
 //       (tickets, stage 7: fines come off the day's total; Maggie's bonus is on what was earned, not on what was left)
 //   rankOf(xp) -> { step (0 .. 23), name, tier (1 .. 3), into, need, top }                   24 steps: 8 ranks of 3
 //   loadSave(text) -> a save (a fresh one if the text is missing or not one of ours)
+//   readSave(object) -> a save, or null if it is not one of ours      furtherSave(a, b) -> is a further on than b
+//       (stage 9: the account keeps the career too. server/mp.mjs reads a save with readSave, and keeps the further)
 //   sleep(save, summary, stars) -> the next save (the old one is not touched)
 //
 // The save holds dollars, and what Beeps owns (garage.js: owned vehicles, the one ridden, gear). Banking the day as
@@ -42,15 +44,17 @@ export function summarise(O, home) {
 export const starsFor = (total) => Math.max(0, Math.floor((total || 0) / DAY.STAR_DOLLARS));
 const ids = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && s.length < 24))].slice(0, 40) : []);
 export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [] });
-export function loadSave(text) {
+export function readSave(j) {
 	try {
-		const j = JSON.parse(text || 'null');
-		if (!j || j.v !== DAY.VERSION || !Number.isInteger(j.day) || j.day < 1 || !Number.isFinite(j.cash) || !Number.isFinite(j.xp) || j.xp < 0 || !Array.isArray(j.stars)) return freshSave();
+		if (!j || typeof j !== 'object' || j.v !== DAY.VERSION || !Number.isInteger(j.day) || j.day < 1 || j.day > 1e6 || !Number.isFinite(j.cash) || j.cash < 0 || j.cash > 1e9 || !Number.isFinite(j.xp) || j.xp < 0 || j.xp > 1e9 || !Array.isArray(j.stars)) return null;
 		return { v: DAY.VERSION, day: j.day, cash: quarter(j.cash), xp: Math.floor(j.xp), delivered: Number.isInteger(j.delivered) && j.delivered >= 0 ? j.delivered : 0, stars: j.stars.filter((s) => Number.isInteger(s) && s >= 1 && s <= 5).slice(-20),
 			// (a save from before the garage has none of these: it owns the hatchback, as every save does)
 			owned: [...new Set(['hatch', ...ids(j.owned)])], ride: typeof j.ride === 'string' && ids(j.owned).includes(j.ride) ? j.ride : 'hatch', gear: ids(j.gear) };
-	} catch (e) { return freshSave(); }
+	} catch (e) { return null; }
 }
+export function loadSave(text) { let j = null; try { j = JSON.parse(text || 'null'); } catch (e) { j = null; } return readSave(j) || freshSave(); }
+/** Is save a further on than save b? More experience; then a later day; then more delivered. (Money can go down: it is not asked.) */
+export function furtherSave(a, b) { if (!a) return false; if (!b) return true; return a.xp !== b.xp ? a.xp > b.xp : a.day !== b.day ? a.day > b.day : a.delivered > b.delivered; }
 /** Sleeping: the day's money and experience are kept, and it is the next day. */
 export function sleep(save, sum, stars) {
 	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total)), xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20), owned: (save.owned || ['hatch']).slice(), ride: save.ride || 'hatch', gear: (save.gear || []).slice() };

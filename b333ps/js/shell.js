@@ -339,7 +339,13 @@ export async function startDrive({ hook, makePlace }) {
 		if (got) { tips += got.pay; pop(got.rating + '!  ' + got.secs.toFixed(1) + ' s  +$' + got.pay.toFixed(2)); sfx.coin(); }
 	}
 	let acc = 0, last = performance.now(), frames = 0, slow = 0, drawMs = 0;
+	// While the Games switcher is up (site/switcher.js) the game neither runs nor draws. The switcher reads a controller
+	// once a frame: a city that takes a tenth of a second to draw would make it miss a quick press of the d-pad.
+	let away = false;
+	addEventListener('mp-switcher-open', () => { away = true; });
+	addEventListener('mp-switcher-close', () => { away = false; last = performance.now(); acc = 0; });
 	function frame(now) {
+		if (away) { requestAnimationFrame(frame); return; }
 		const dt = Math.min(250, now - last); last = now;
 		if (!paused) { acc += dt; let n = 0; while (acc >= DT * 1000 && n < 5) { tick(input()); tapped = false; acc -= DT * 1000; n++; } if (n === 5) acc = 0; }
 		const t0 = performance.now();
@@ -349,7 +355,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, wet: () => wet, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },

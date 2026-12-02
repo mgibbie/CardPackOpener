@@ -36,6 +36,8 @@ export const GAMES = [
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },
 	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: null, bets: null, lane: 'flatlands',
 		off: { replay: 'no replays for Flatlands (owner, 2026-12-01)', bets: 'no betting on Flatlands (owner, 2026-12-01)' } },
+	{ id: 'b333ps', page: 'b333ps/city.html', src: ['b333ps/'], kind: 'b333ps', publish: 'publish-b333ps', replay: null, bets: null, lane: 'b333ps',
+		off: { replay: 'no replays for b333ps simulator (owner, 2026-12-01)', bets: 'no bets on b333ps simulator (owner, 2026-12-01)' } },
 	{ id: 'poketactica', page: 'poketactica/index.html', src: ['poketactica/'], kind: 'poketactica', publish: 'publish-poketactica', replay: 'poketactica', bets: 'poketactica', lane: 'poketactica' },
 	{ id: 'pocketenhanced', page: 'pocketenhanced/index.html', src: ['pocketenhanced/'], kind: 'pocket', publish: 'publish-pocket', replay: 'pocket', bets: 'pocket', lane: 'pocketenhanced' },
 	{ id: 'scoundrel', page: 'scoundrel/index.html', src: ['scoundrel/js/', 'scoundrel/index.html'], kind: 'scoundrel', publish: 'publish-scoundrel', replay: 'scoundrel', bets: 'scoundrel', lane: 'scoundrel',

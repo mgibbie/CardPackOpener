@@ -35,6 +35,7 @@ import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
 import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js';
 import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js';
+import { readSave as b333psReadSave, furtherSave as b333psFurther } from '../b333ps/js/day.js';   // b333ps simulator's career, kept on the account
 import { cleanWorld as flatlandsCleanWorld, decide as flatlandsDecideWorld } from '../flatlands/js/worldsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
 import { makeRank } from './pocket_rank.mjs';   // Pocket Enhanced: the ranked ladder (a rating, a monthly season, its stars) // Pocket Enhanced online: the lobby + the match referee (the server plays the match)
@@ -113,7 +114,7 @@ const SCOUNDREL_MAX_DUNGEONS = 20, SCOUNDREL_MONSTER_SUM = 208;
 const DESCENT_MAX_GOLD = 2_000_000, DESCENT_MAX_LEVEL = 12;
 // The solo card games that broadcast a run like Micatro does (publish-<game> / <game>-state): each has its own
 // state row '<game>state:<user>' and presence status '<game>:<label>'. (Micatro itself: 'micatrostate:', 'micatro:'.)
-const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:', flatlands: 'flatlandsstate:' };
+const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', descent: 'descentstate:', flatlands: 'flatlandsstate:', b333ps: 'b333psstate:' };
 /** The SOLO_LIVE game an action names: soloGameOf('publish-pears', 'publish-', '') -> 'pears' (else null). */
 function soloGameOf(action, pre, suf) {
 	if (typeof action !== 'string' || !action.startsWith(pre) || !action.endsWith(suf)) return null;
@@ -949,6 +950,8 @@ const RATE_LIMITS = {
 	// Flatlands (/flatlands/): the milestones an account has been paid stars for
 	'flatlands-marks': [30, 60_000], 'publish-flatlands': [120, 10_000], 'flatlands-state': [40, 10_000],
 	'flatlands-world-put': [30, 60_000], 'flatlands-world-get': [30, 60_000],
+	// b333ps simulator (/b333ps/): a drive shown live, and the career kept on the account
+	'publish-b333ps': [120, 10_000], 'b333ps-state': [40, 10_000], 'b333ps-save-put': [30, 60_000], 'b333ps-save-get': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -1890,7 +1893,7 @@ async function goLiveSend(store, user, username, nk, label, now) {
 	});
 	if (!to.length) return 0;
 	await store.setJSON('golivelast:' + username, now);
-	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', flatlands: 'Flatlands', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
+	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', flatlands: 'Flatlands', b333ps: 'b333ps simulator', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets' };
 	const what = String(label || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 48) || KIND_NAME[nk.kind] || 'a game';
 	const msg = { from: username, text: ('🔴 ' + username + ' is live: ' + what).slice(0, 140), emote: null, ts: now, kind: 'golive', watch: { kind: nk.kind, ...(nk.matchId ? { matchId: String(nk.matchId).slice(0, 40) } : {}) } };
 	let sent = 0;
@@ -4044,6 +4047,28 @@ export default async function handler(req, env) {
 			if (what !== 'write') return json({ ok: what === 'same', kept: what, rev, world: what === 'same' ? null : theirs });
 			const prev = theirs && theirs.id !== mine.id ? theirs : (row && row.prev) || null;
 			if (await store.setIfRev(key, { rev: rev + 1, world: mine, prev, updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1 });
+		}
+		return json({ error: 'busy' }, 409);
+	}
+
+	// B333PS SIMULATOR's career (b333ps/js/day.js). Exact key `b3:<username>:save` only: {rev, save, prev}.
+	// get -> {rev, save|null}. put {save}: the save is read field by field (readSave); it is kept iff nothing is stored or
+	// it is FURTHER ON than what is stored (more experience; then a later day), and what it replaces stays one step back
+	// in `prev`. A save that is not further is not written, and the stored one is sent back ({ok: false, kept: 'further',
+	// save}): another device has played on. Compare-and-set on `rev` (one retry). There is no clear.
+	if (action === 'b333ps-save-get') {
+		const row = await store.get('b3:' + username + ':save');
+		return json({ rev: (row && row.rev) || 0, save: (row && b333psReadSave(row.save)) || null });
+	}
+	if (action === 'b333ps-save-put') {
+		const mine = b333psReadSave(body.save);
+		if (!mine) return json({ error: 'not a save this server reads' }, 400);
+		const key = 'b3:' + username + ':save';
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, theirs = row && b333psReadSave(row.save);
+			if (row && row.save && !theirs) return json({ error: 'the stored save is of a newer format' }, 409);   // (never written over)
+			if (theirs && !b333psFurther(mine, theirs)) return json({ ok: JSON.stringify(theirs) === JSON.stringify(mine), kept: 'further', rev, save: theirs });
+			if (await store.setIfRev(key, { rev: rev + 1, save: mine, prev: theirs || (row && row.prev) || null, updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1 });
 		}
 		return json({ error: 'busy' }, 409);
 	}
