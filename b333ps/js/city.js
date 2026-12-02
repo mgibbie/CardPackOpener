@@ -12,6 +12,7 @@ import { APP } from './brands.js';
 import { makePhone } from './phone.js';
 import { makeMaggie } from './maggie.js';
 import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
+import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
@@ -20,7 +21,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 
 await startDrive({
 	hook: '__b333psCity',
-	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx }) {
+	async makePlace({ THREE, R: Rapier, world, scene, flat, beeps, pop, earn, sfx, ride }) {
 		const json = await (await fetch('data/' + REGION + '.json?v=2')).json(), R = loadRoads(json), plan = planCity(R);
 		const colliders = buildCity(Rapier, world, R, plan);
 
@@ -121,6 +122,9 @@ await startDrive({
 		let save = loadSave(lsGet(DAY.KEY)), cash = 0;
 		const pay = (n, quiet) => { cash = Math.max(0, cash + n); earn(n, quiet); };
 		pay(save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
+		// what he rides and carries (garage.js): the vehicle is the page's to draw and drive, the gear is the orders' rules
+		const outfit = () => { ride(rideOf(save)); O.gear = gearOf(save); };
+		outfit();
 		const sign = (text, colour, w, h) => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
 			const g = c.getContext('2d'); g.fillStyle = colour; g.fillRect(0, 0, 512, 96); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -185,7 +189,37 @@ await startDrive({
 
 		// ---- the day's end (day.js): its screen, the rank, the save. Sleep starts the next day
 		const dayEl = document.getElementById('b3-day'), dayOpen = () => !dayEl.hidden;
-		let ended = null;
+		let ended = null, pending = null, dayFocus = 0;
+		// the garage, on the day's screen: what the money buys, and what is ridden tomorrow. Nothing is kept until Sleep
+		const shopEl = document.getElementById('b3-shop');
+		const dayButtons = () => [document.getElementById('b3-day-sleep'), ...shopEl.querySelectorAll('button:not([disabled])')];
+		const setDayFocus = (i) => { const b = dayButtons(); dayFocus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === dayFocus)); if (b[dayFocus].scrollIntoView) b[dayFocus].scrollIntoView({ block: 'nearest' }); };
+		function buildShop(keep) {
+			const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+			shopEl.textContent = '';
+			document.getElementById('b3-shop-h').textContent = 'The garage · $' + pending.cash.toFixed(2) + ' to spend';
+			for (const row of shopFor(pending)) {
+				const it = row.item, el = mk('div', 'b3-shop-row b3-shop-' + row.state), text = mk('div', 'b3-shop-text'), b = mk('button', 'bal-btn ' + (row.state === 'buy' ? 'bal-orange' : 'bal-blue'));
+				text.append(mk('b', '', it.name), mk('span', '', it.says));
+				b.dataset.id = it.id;
+				b.textContent = row.state === 'riding' ? 'Riding' : row.state === 'owned' ? (row.kind === 'gear' ? 'Yours' : 'Ride it') : row.state === 'locked' ? 'At ' + row.needs : (row.state === 'buy' ? 'Buy ' : '') + '$' + it.price;
+				b.disabled = !(row.state === 'buy' || (row.state === 'owned' && row.kind === 'vehicle'));
+				b.addEventListener('click', () => shopDo(it.id));
+				el.append(text, b); shopEl.append(el);
+			}
+			// (the focus stays where it was: on the thing just bought or taken if it can still be pressed, else on the next that can)
+			let at = 0;
+			if (keep) { let seen = false; const on = [...shopEl.querySelectorAll('button')].find((x) => { if (x.dataset.id === keep) seen = true; return seen && !x.disabled; }); at = Math.max(0, dayButtons().indexOf(on)); }
+			setDayFocus(at);
+		}
+		function shopDo(id) {
+			if (!pending) return false;
+			const owned = pending.owned.includes(id), got = owned ? use(pending, id) : buy(pending, id);
+			document.getElementById('b3-day-note').textContent = got.ok ? (owned ? 'Tomorrow you ride it.' : 'Bought.') : got.why;
+			if (!got.ok) { sfx.play('cancel'); return false; }
+			pending = got.save; if (owned) sfx.play('button'); else sfx.coin();
+			buildShop(id); return true;
+		}
 		function endDay(home) {
 			const sum = summarise(O, home), before = rankOf(save.xp), after = rankOf(save.xp + sum.xp), $ = (id) => document.getElementById(id), money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 			ended = sum;
@@ -196,16 +230,22 @@ await startDrive({
 			$('b3-day-rank').textContent = (after.step > before.step ? 'Rank up! ' : '') + after.name + ' ' + after.tier + (after.top ? '' : ' · ' + after.into + ' / ' + after.need + ' to the next');
 			$('b3-day-fill').style.width = (after.top ? 100 : Math.round(100 * after.into / after.need)) + '%';
 			$('b3-day-note').textContent = '';
+			pending = sleep(save, sum, O.stars); buildShop();
 			phone.close(); dayEl.hidden = false; sfx.play('button');
 		}
 		function goSleep() {
 			if (!ended) return;
-			const next = sleep(save, ended, O.stars), kept = lsSet(DAY.KEY, JSON.stringify(next));
-			pay(ended.bonus, true); pay(next.cash - cash, true);   // (the bonus, and the screen's dollars brought to exactly what was saved)
-			save = next; ended = null; O.newDay(); dayEl.hidden = true;
+			const next = pending, kept = lsSet(DAY.KEY, JSON.stringify(next));
+			pay(next.cash - cash, true);   // (the bonus in, what was bought out: the screen's dollars brought to exactly what was saved)
+			save = next; ended = null; pending = null; O.newDay(); outfit(); dayEl.hidden = true;
 			pop(kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)', kept ? 1300 : 4200);
 		}
-		function dayAction(action, info) { if (action === 'confirm' && !(info && info.repeat)) goSleep(); return true; }
+		function dayAction(action, info) {
+			if (action === 'up' || action === 'left') { setDayFocus(dayFocus - 1); sfx.play('button', 1.2, 0.5); }
+			else if (action === 'down' || action === 'right') { setDayFocus(dayFocus + 1); sfx.play('button', 1.2, 0.5); }
+			else if (action === 'confirm' && !(info && info.repeat)) { const b = dayButtons()[dayFocus]; if (b) b.click(); }
+			return true;
+		}
 		document.getElementById('b3-day-sleep').addEventListener('click', goSleep);
 		sfx.wire(dayEl);
 
@@ -278,7 +318,7 @@ await startDrive({
 			},
 			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

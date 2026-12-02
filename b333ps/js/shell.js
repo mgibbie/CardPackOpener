@@ -27,6 +27,9 @@
 //     act?(walker) -> text|''    Beeps pressed Act on foot, away from the car: what happened (said on the dashboard)
 //     near?(walker) -> text|''   what Act would do here (the button's word), if anything
 //     hook? {}                   more for the page's test hook
+//   VEHICLES (stage 5). makePlace is also given ride(vehicle): what is driven becomes that (garage.js: its `tune` laid
+//   over the car's numbers, its `look` drawn). Called while the place is being made, it is what the page starts in.
+//   On an open one (a skateboard, a bicycle, a moped) Beeps is seen riding.
 // Everything drawn is made by code (plan section 7).
 import * as THREE from '/battlecards/vendor/three.module.min.js';
 import RAPIER from '../vendor/rapier.mjs';
@@ -48,7 +51,15 @@ export async function startDrive({ hook, makePlace }) {
 	// ---------------------------------------------------------------- the numbers (yours, kept on this device)
 	let mine = {};
 	try { const j = JSON.parse(lsGet(KEY) || '{}'); for (const k of Object.keys(TUNE)) if (typeof j[k] === 'number' && Number.isFinite(j[k])) mine[k] = j[k]; } catch (e) { mine = {}; }
-	const tuneNow = () => ({ ...TUNE, ...mine });
+	// (the vehicle's own numbers lie over those: the hatchback has none, so it is the car as tuned)
+	let rideTune = {}, skin = { kind: 'car', colour: '#18b6a6' }, carRef = null, rideId = 'hatch';
+	const tuneNow = () => ({ ...TUNE, ...mine, ...rideTune });
+	function setRide(v) {
+		rideTune = { ...(v.tune || {}) }; skin = v.look || skin; rideId = v.id || rideId;
+		if (!carRef) return;
+		const p = carRef.body.translation(), yaw = carRef.heading();
+		carRef.retune(tuneNow()); carRef.place(p.x, 0.9, p.z, yaw); buildRide();
+	}
 
 	// ---------------------------------------------------------------- the world, and what is drawn in any place
 	const world = makeWorld(RAPIER, tuneNow());
@@ -64,10 +75,11 @@ export async function startDrive({ hook, makePlace }) {
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
 	let tips = 0;   // (the dollars on the dashboard. Before the place is made: a place with a save pays them in as it loads)
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx });
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneNow());
+	carRef = car;
 	const run = place.marks ? makeRun(place.marks, place.start, place.par) : null;   // (a place with marks: the stop-on-the-mark game. One without says its own target and task)
 	let paused = false;
 	// Beeps: in the car (out of sight), or on foot beside it
@@ -100,11 +112,26 @@ export async function startDrive({ hook, makePlace }) {
 	const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.5, 4), new THREE.MeshBasicMaterial({ color: '#39ff88' }));
 	arrow.geometry.rotateX(Math.PI / 2); scene.add(arrow);
 
-	// the car: a small hatchback, from boxes
+	// what is driven, from boxes: a small hatchback (and the other cars are it in another colour and size), or one of the open ones
 	const carMesh = new THREE.Group(); scene.add(carMesh);
-	{
-		const T = tuneNow(), body = flat('#18b6a6'), dark = flat('#1c2430'), glass = flat('#9fd8ff');
+	function buildRide() {
+		carMesh.clear(); carMesh.scale.y = skin.low ? 0.82 : 1;
+		const T = tuneNow(), body = flat(skin.colour), dark = flat('#1c2430'), glass = flat('#9fd8ff');
 		const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); carMesh.add(m); return m; };
+		const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+		if (skin.kind === 'board') { add(B(0.5, 0.05, 1.2), body, 0, 0, 0); add(B(0.42, 0.04, 0.1), dark, 0, -0.05, T.base); add(B(0.42, 0.04, 0.1), dark, 0, -0.05, -T.base); return; }
+		if (skin.kind === 'bike') {
+			add(B(0.07, 0.07, 1.25), body, 0, 0, 0); add(B(0.07, 0.5, 0.07), body, 0, 0.12, -0.3); add(B(0.22, 0.07, 0.34), dark, 0, 0.3, -0.32);          // the frame, the seat post, the saddle
+			add(B(0.07, 0.75, 0.07), body, 0, 0.18, T.base - 0.05); add(B(0.6, 0.06, 0.06), dark, 0, 0.55, T.base - 0.05);                              // the fork, the handlebar
+			add(B(0.4, 0.34, 0.34), flat('#2ecc71'), 0, 0.2, -T.base - 0.05);                                                                           // the delivery bag, on the rack
+			return;
+		}
+		if (skin.kind === 'moped') {
+			add(B(0.42, 0.3, 1.25), body, 0, -0.15, 0); add(B(0.4, 0.14, 0.6), dark, 0, 0.14, -0.32); add(B(0.46, 0.8, 0.1), body, 0, 0.2, T.base - 0.1);   // the body, the seat, the front shield
+			add(B(0.62, 0.06, 0.06), dark, 0, 0.62, T.base - 0.12); add(B(0.2, 0.14, 0.06), new THREE.MeshBasicMaterial({ color: '#fff7c2' }), 0, 0.42, T.base - 0.04);
+			add(B(0.46, 0.4, 0.4), flat('#2ecc71'), 0, 0.3, -T.base - 0.1);
+			return;
+		}
 		add(new THREE.BoxGeometry(T.hx * 2, 0.5, T.hz * 2), body, 0, -0.02, 0);                       // the tub
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.1, 0.3, T.hz * 2 - 0.5), body, 0, 0.36, -0.1);        // the shoulders
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.3, 0.55, 1.9), glass, 0, 0.78, -0.35);                 // the cabin's glass
@@ -114,6 +141,7 @@ export async function startDrive({ hook, makePlace }) {
 		for (const sx of [-1, 1]) { add(new THREE.BoxGeometry(0.36, 0.16, 0.08), new THREE.MeshBasicMaterial({ color: '#fff7c2' }), sx * 0.55, 0.08, T.hz + 0.01); add(new THREE.BoxGeometry(0.36, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: '#ff3b30' }), sx * 0.55, 0.12, -T.hz - 0.01); }
 		add(new THREE.BoxGeometry(0.7, 0.42, 0.7), flat('#2ecc71'), 0, 1.36, -0.4);                   // the delivery bag on the roof
 	}
+	buildRide();
 	const wheelGeo = new THREE.CylinderGeometry(1, 1, 0.3, 14); wheelGeo.rotateZ(Math.PI / 2);
 	const wheelMesh = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(wheelGeo, flat('#15181d')); scene.add(m); return m; });
 	const qCar = new THREE.Quaternion(), qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
@@ -125,8 +153,13 @@ export async function startDrive({ hook, makePlace }) {
 	function draw() {
 		const p = car.pose(), T = car.tune;
 		carMesh.position.set(p.x, p.y, p.z); qCar.set(p.qx, p.qy, p.qz, p.qw); carMesh.quaternion.copy(qCar);
-		car.wheels().forEach((w, i) => { const m = wheelMesh[i]; m.position.set(w.x, w.y, w.z); m.scale.set(1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
+		const ws = car.wheels();
+		ws.forEach((w, i) => { const m = wheelMesh[i]; m.visible = !(skin.two && i % 2); if (skin.two && !(i % 2)) { const o = ws[i + 1]; w = { ...w, x: (w.x + o.x) / 2, y: (w.y + o.y) / 2, z: (w.z + o.z) / 2 }; } m.position.set(w.x, w.y, w.z); m.scale.set(skin.wheelW || 1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
 		if (place.frame) place.frame(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p, car);
+		if (mode === 'drive') {   // on an open vehicle he is seen riding it
+			beeps.group.visible = skin.seat != null;
+			if (beeps.group.visible) { const h = car.heading(); beeps.group.position.set(p.x + Math.sin(h) * skin.back, p.y + skin.seat, p.z + Math.cos(h) * skin.back); beeps.group.rotation.y = h; beeps.pose(skin.pose || 'stand', performance.now() / 1000); }
+		}
 		if (mode === 'foot') {
 			if (Math.abs(walker.moving) > 0.3) walked += walker.moving / 60; 
 			beeps.group.position.set(walker.x, walker.y, walker.z); beeps.group.rotation.y = walker.yaw;
@@ -312,7 +345,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, TUNE, walker, beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, TUNE, walker, setRide, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },

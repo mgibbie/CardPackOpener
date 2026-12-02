@@ -261,6 +261,18 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Not built in stage 4:** banking dollars as stars (the rate is the owner's to set); the save on the account; an apartment to walk into; unlocks by rank.
 - **Not measured:** all the numbers above are first guesses.
 - **Next: stage 5**, vehicles and gear.
+
+**Owner, 2026-12-02:** $10 of the day banks one star; a new save starts in the tired hatchback (the skateboard, bicycle and moped are cheap side rides, better cars come with rank); rank puts a thing in the shop and dollars buy it.
+
+**Stage 5 is built (2026-12-02):** vehicles and gear (garage.js).
+- **The garage** is on the day's screen, before Sleep: buy, or choose tomorrow's ride. Nothing is kept until Sleep.
+- **Vehicles** (rank step, price, top speed): Skateboard (New Driver 1, $20, 20 mph), Bicycle (New Driver 2, $60, 31), Moped (Regular 1, $250, 51), Tired Hatchback (yours, 85), Nana's Sedan (Reliable 1, $900, 94), Hot Hatch (Hustler 2, $2,500, 103), Cranston Cruiser (Top Dasher 1, $6,000, 116), The Quahog (Local Legend 3, $15,000, 130). Each is the same car physics with other numbers and another size. The hatchback changes no number: it is the car as approved.
+- **Open vehicles** show Beeps riding. The app allows a skateboard 2.6 times the drive time, a bicycle 1.9, a moped 1.35.
+- **Gear:** Hot Bag (New Driver 3, $80: Slow and cancelled come a quarter later), Phone Mount (Regular 2, $150: a second order may be accepted and waits behind the first), Bungee Cords (Reliable 2, $300: a crash spills half the tip).
+- **The save** now also holds what is owned, ridden and carried. A save from before the garage owns the hatchback.
+- **Not built in stage 5:** crediting stars to the account (the rate is set and `starsFor` computes it; the crediting is stage 9); the Tune panel does not edit another vehicle's own numbers; the two-wheelers are four-wheel physics drawn on two wheels and do not lean; no engine sounds.
+- **Not measured:** every price, rank and vehicle number is a first guess. Nobody has ridden any of them.
+- **Next: stage 6**, Providence and East Providence.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.

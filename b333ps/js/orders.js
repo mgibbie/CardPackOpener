@@ -32,6 +32,13 @@
 //     O.act at home with her order -> { k: 'home', mood, secs }      the day is over (O.over)
 //     O.newDay()                               the next morning: the day's counts start again; the rating carries on
 //     O.log [{ rating, tip }]                  the day's deliveries, for the experience they earn (day.js)
+//   gear and the vehicle (stage 5, garage.js gearOf): O.gear { warm, stack, spill, pace }
+//     pace     the Speedy time is this many times longer (a skateboard is not held to a car's time)
+//     warm     Normal ends, and a Slow order is cancelled, this many times later (the hot bag)
+//     stack    with an order in hand, ONE more may be accepted (the phone mount): O.next. Its clock runs from when it
+//              is accepted; its Speedy time allows for finishing the first. It becomes O.now when the first is done
+//     spill    the share of a tip a crash takes
+//     O.canAccept() -> bool
 import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
@@ -89,13 +96,19 @@ export function makeOrders(R, plan, P, seed = 5) {
 		return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay: quarter(ORDER.BASE + far / 100 * ORDER.PER_100M), life: Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60) };
 	}
 	const O = {
-		now: null, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
+		now: null, next: null, gear: { warm: 1, stack: false, spill: 1, pace: 1 }, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
 		rating() { const s = O.stars.slice(-ORDER.RATING_OVER); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 5; },
-		estimate(offer, you) { return (you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door) + ORDER.WALK; },
+		estimate(offer, you) { return ((you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door)) * O.gear.pace + ORDER.WALK; },
+		canAccept() { return !O.called && (!O.now || (O.gear.stack && !O.next && !O.now.maggie)); },
 		accept(id, you) {
 			const i = O.offers.findIndex((o) => o.id === id);
-			if (O.now || i < 0 || O.called) return null;
+			if (i < 0 || !O.canAccept()) return null;
 			const [o] = O.offers.splice(i, 1);
+			if (O.now) {   // the second of a stack: it waits its turn, with the first order's remaining time allowed for
+				const n = O.now, left = Math.max(0, n.par - n.ticks / 60);
+				O.next = { ...o, got: false, ticks: 0, tip: 0, n: 0, par: left + O.estimate(o, n.to.door) };
+				return O.next;
+			}
 			O.now = { ...o, got: false, ticks: 0, tip: 0, n: O.done + O.cancelled + 1, par: O.estimate(o, you) };
 			return O.now;
 		},
@@ -109,13 +122,16 @@ export function makeOrders(R, plan, P, seed = 5) {
 			O.runClock();
 		},
 		runClock() {
-			const n = O.now;
-			if (n && ++n.ticks / 60 > n.par * ORDER.CANCEL) {   // too late: the customer cancels. A bag already picked up is yours to eat, and to pay for
+			const n = O.now, late = ORDER.CANCEL * O.gear.warm;
+			if (O.next && ++O.next.ticks / 60 > O.next.par * late) { const q = O.next; O.next = null; O.cancelled++; O.stars.push(ORDER.STARS.Cancelled); O.events.push({ k: 'cancelled', cost: 0, from: q.from.name, got: false }); }
+			if (n && ++n.ticks / 60 > n.par * late) {   // too late: the customer cancels. A bag already picked up is yours to eat, and to pay for
 				const cost = n.got ? quarter(n.pay * ORDER.EAT) : 0;
-				O.cancelled++; O.earned -= cost; O.stars.push(ORDER.STARS.Cancelled); O.now = null;
+				O.cancelled++; O.earned -= cost; O.stars.push(ORDER.STARS.Cancelled); O.now = null; O.promote();
 				O.events.push({ k: 'cancelled', cost, from: n.from.name, got: n.got });
 			}
 		},
+		/** The stacked order's turn. */
+		promote() { if (!O.now && O.next) { O.now = O.next; O.next = null; O.now.n = O.done + O.cancelled + 1; } },
 		// ---- the day's end
 		callIt() { if (O.called || O.over) return false; O.called = true; O.offers.length = 0; return true; },
 		/** After the day is called: finish what is carried (its clock still runs); then Maggie's order, which only her mood times. */
@@ -134,12 +150,13 @@ export function makeOrders(R, plan, P, seed = 5) {
 			if (mood !== n.said) { n.said = mood; O.events.push({ k: 'text', mood, text: 'Maggie: ' + MAGGIE_SAYS[mood] }); }
 		},
 		mood() { const n = O.now; if (!n || !n.maggie) return null; const k = n.ticks / 60 / n.par; return k <= ORDER.MAGGIE.Annoyed ? 'Happy' : k <= ORDER.MAGGIE.Mad ? 'Annoyed' : k <= ORDER.MAGGIE.Furious ? 'Mad' : 'Furious'; },
-		newDay() { O.now = null; O.offers.length = 0; O.done = 0; O.cancelled = 0; O.earned = 0; O.log = []; O.called = false; O.over = false; O.dayNo++; O.offers.push(make(), make()); wait = ORDER.OFFER_EVERY * 60; },
+		newDay() { O.now = null; O.next = null; O.offers.length = 0; O.done = 0; O.cancelled = 0; O.earned = 0; O.log = []; O.called = false; O.over = false; O.dayNo++; O.offers.push(make(), make()); wait = ORDER.OFFER_EVERY * 60; },
 		phase() {
 			const n = O.now; if (!n) return null;
 			const s = n.ticks / 60;
 			if (n.maggie) { const m = O.mood(), next = m === 'Happy' ? ORDER.MAGGIE.Annoyed : m === 'Annoyed' ? ORDER.MAGGIE.Mad : ORDER.MAGGIE.Furious; return { name: m, left: Math.max(0, n.par * next - s), maggie: true }; }
-			return s <= n.par ? { name: 'Speedy', left: n.par - s } : s <= n.par * ORDER.NORMAL ? { name: 'Normal', left: n.par * ORDER.NORMAL - s } : { name: 'Slow', left: Math.max(0, n.par * ORDER.CANCEL - s) };
+			const w = O.gear.warm;
+			return s <= n.par ? { name: 'Speedy', left: n.par - s } : s <= n.par * ORDER.NORMAL * w ? { name: 'Normal', left: n.par * ORDER.NORMAL * w - s } : { name: 'Slow', left: Math.max(0, n.par * ORDER.CANCEL * w - s) };
 		},
 		target() { return O.now ? (O.now.got ? O.now.to.door : O.now.from.door) : null; },
 		near(who) { const t = O.target(); return t && Math.hypot(who.x - t.x, who.z - t.z) < ORDER.REACH ? (O.now.got ? (O.now.maggie ? 'Go home' : 'Hand over') : 'Pick up') : ''; },
@@ -149,19 +166,19 @@ export function makeOrders(R, plan, P, seed = 5) {
 			if (what === 'Pick up') { n.got = true; return { k: 'picked', from: n.from.name, what: n.what }; }
 			if (n.maggie) { const mood = O.mood(); O.now = null; O.over = true; return { k: 'home', mood, secs: n.ticks / 60, par: n.par, from: n.from.name }; }
 			const secs = n.ticks / 60, rating = O.phase().name, tip = rating === 'Slow' ? quarter(n.tip / 2) : n.tip, pay = quarter(n.pay * ORDER.MULT[rating]) + tip, stars = ORDER.STARS[rating];
-			O.done++; O.earned += pay; O.stars.push(stars); O.log.push({ rating, tip }); O.now = null;
+			O.done++; O.earned += pay; O.stars.push(stars); O.log.push({ rating, tip }); O.now = null; O.promote();
 			return { k: 'delivered', rating, stars, secs, par: n.par, pay, tip, from: n.from.name, street: n.to.street };
 		},
 		/** Style while the bag is in the car adds to its tip; a crash spills it. */
 		tip(dollars) { const n = O.now; if (!n || !n.got || n.maggie) return 0; const was = n.tip; n.tip = Math.min(ORDER.TIP_MAX, quarter(n.tip + dollars)); return n.tip - was; },
-		spill() { const n = O.now; if (!n || !n.tip) return 0; const lost = n.tip; n.tip = 0; return lost; },
+		spill() { const n = O.now; if (!n || !n.tip) return 0; const lost = quarter(n.tip * O.gear.spill); n.tip = quarter(n.tip - lost); return lost; },
 		task() {
 			const n = O.now;
 			if (O.over) return 'Home. The day is done · ' + O.done + ' delivered';
 			if (!n) return 'No order in hand · ' + (O.called ? 'Maggie is ordering' : O.offers.length ? O.offers.length + ' on your phone' : 'waiting for one') + ' · ' + O.done + ' delivered';
 			if (n.maggie) return (n.got ? 'Take Maggie ' + n.what + ': home, ' + (n.to.street || 'the green mark') : 'For Maggie: pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · Maggie is ' + MAGGIE_IS[O.mood()] + ' · ' + O.done + ' delivered';
 			const ph = O.phase(), clock = ph.name === 'Slow' ? 'Late: cancelled in ' + Math.ceil(ph.left) + ' s' : ph.name + ' for ' + Math.ceil(ph.left) + ' s more';
-			return (n.got ? 'Take ' + n.what + ' to the door on ' + (n.to.street || 'the green mark') : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + clock + (n.tip ? ' · tip $' + n.tip.toFixed(2) : '') + ' · ' + O.done + ' delivered';
+			return (n.got ? 'Take ' + n.what + ' to the door on ' + (n.to.street || 'the green mark') : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + clock + (n.tip ? ' · tip $' + n.tip.toFixed(2) : '') + (O.next ? ' · then ' + O.next.from.name : '') + ' · ' + O.done + ' delivered';
 		},
 	};
 	O.offers.push(make(), make());   // two are waiting when the day starts
