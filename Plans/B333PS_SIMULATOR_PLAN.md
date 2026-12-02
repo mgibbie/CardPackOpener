@@ -251,6 +251,16 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Not built in stage 3:** stacked orders (gear, stage 5); the rating gating the best orders; "Call it a day" (stage 4).
 - **Not measured:** every number above is a first guess; nobody has played it.
 - **Next: stage 4**, the day: Call it a day, Maggie's order, home, sleep, ranks, saves.
+
+**Stage 4 is built (2026-12-02):** the day (day.js; the rules of its end in orders.js).
+- **Call it a day** is at the foot of the phone, pressed twice. The offers stop; the order in hand is finished first; then Maggie texts her order, from a restaurant to home.
+- **Maggie:** her order is never cancelled. Her mood turns at 1, 1.5 and 2.2 times its Speedy time (Happy, Annoyed, Mad, Furious), with a text each time. The bonus is a quarter of the day's earnings times 1, 0.6, 0.3 or 0. She stands at the door of home.
+- **Home** ends the day: a screen adds it up; Sleep saves and starts the next day.
+- **Rank:** experience 10 / 6 / 3 for a Speedy / Normal / Slow delivery, 2 more with a tip, 5 for getting home; 24 steps, the first needs 40 and each later one 15 more. Rank unlocks nothing yet.
+- **The save** is in this browser only (`b333ps_save_v1`: day, dollars, experience, deliveries, the last twenty stars), written on sleeping. A day left unfinished is lost on leaving the page.
+- **Not built in stage 4:** banking dollars as stars (the rate is the owner's to set); the save on the account; an apartment to walk into; unlocks by rank.
+- **Not measured:** all the numbers above are first guesses.
+- **Next: stage 5**, vehicles and gear.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.

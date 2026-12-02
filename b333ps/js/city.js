@@ -10,6 +10,8 @@ import { planPlaces, makeOrders, doorOf } from './orders.js';
 import { makePeds, PEDS } from './peds.js';
 import { APP } from './brands.js';
 import { makePhone } from './phone.js';
+import { makeMaggie } from './maggie.js';
+import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
 
 const REGION = 'pawtucket';
 // the kit's colours: shops (brick, stone, painted), and a triple-decker's siding
@@ -114,6 +116,11 @@ await startDrive({
 		// ---- the restaurants, home, and the order (orders.js): a sign and a door on each restaurant, a customer at the
 		// door an order goes to, a bag in Beeps's hand while he carries one
 		const P = planPlaces(R, plan), O = makeOrders(R, plan, P);
+		// the save (day.js): the money, the experience, the rating and the day's number, kept in this browser on sleeping
+		const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+		let save = loadSave(lsGet(DAY.KEY)), cash = 0;
+		const pay = (n, quiet) => { cash = Math.max(0, cash + n); earn(n, quiet); };
+		pay(save.cash, true); O.stars = save.stars.slice(); O.dayNo = save.day;
 		const sign = (text, colour, w, h) => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
 			const g = c.getContext('2d'); g.fillStyle = colour; g.fillRect(0, 0, 512, 96); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -139,11 +146,15 @@ await startDrive({
 			add(new THREE.IcosahedronGeometry(0.19, 1), '#e3b48f', 0, 1.62, 0); add(new THREE.IcosahedronGeometry(0.2, 0), '#4a3526', 0, 1.7, -0.04);
 			customer.userData.arm = add(new THREE.BoxGeometry(0.11, 0.52, 0.11), '#e3b48f', 0.3, 1.45, 0);
 		}
+		// Maggie, at the door of home when the day's last order is hers
+		const maggie = makeMaggie(THREE);
+		{ const hb = plan.buildings[P.home.b]; maggie.group.position.set(P.home.door.x - Math.cos(hb.yaw) * 0.9, 0, P.home.door.z + Math.sin(hb.yaw) * 0.9); maggie.group.rotation.y = hb.yaw + Math.PI; maggie.group.visible = false; scene.add(maggie.group); }
 		const SHIRTS = ['#c9584a', '#4a8fc9', '#5aa86a', '#d9a53a', '#8a5ac9', '#e07a9a'];
 		let shown = -1;
 		function showOrder(t) {
 			const n = O.now;
-			customer.visible = !!n; doors.count = P.restaurants.length + (n ? 1 : 0); bag.visible = !!n && n.got;
+			customer.visible = !!n && !n.maggie; maggie.group.visible = (!!n && !!n.maggie) || O.over; if (maggie.group.visible) maggie.pose('stand', t);
+			doors.count = P.restaurants.length + (n ? 1 : 0); bag.visible = !!n && n.got;
 			if (!n) return;
 			if (n.n !== shown) {   // a new order: its customer comes to their door
 				shown = n.n; const b = plan.buildings[n.to.b];
@@ -171,6 +182,32 @@ await startDrive({
 				else if (d > NEAR_MISS.OUT && close.delete(c.id)) { const got = O.tip(NEAR_MISS.PAY); if (got > 0) pop('Near miss!  +$' + got.toFixed(2)); }
 			}
 		}
+
+		// ---- the day's end (day.js): its screen, the rank, the save. Sleep starts the next day
+		const dayEl = document.getElementById('b3-day'), dayOpen = () => !dayEl.hidden;
+		let ended = null;
+		function endDay(home) {
+			const sum = summarise(O, home), before = rankOf(save.xp), after = rankOf(save.xp + sum.xp), $ = (id) => document.getElementById(id), money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
+			ended = sum;
+			$('b3-day-title').textContent = 'Day ' + save.day + ' is done';
+			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp]];
+			const table = $('b3-day-rows'); table.textContent = '';
+			for (const [k, v] of rows) { const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'); th.textContent = k; td.textContent = v; tr.append(th, td); table.append(tr); }
+			$('b3-day-rank').textContent = (after.step > before.step ? 'Rank up! ' : '') + after.name + ' ' + after.tier + (after.top ? '' : ' · ' + after.into + ' / ' + after.need + ' to the next');
+			$('b3-day-fill').style.width = (after.top ? 100 : Math.round(100 * after.into / after.need)) + '%';
+			$('b3-day-note').textContent = '';
+			phone.close(); dayEl.hidden = false; sfx.play('button');
+		}
+		function goSleep() {
+			if (!ended) return;
+			const next = sleep(save, ended, O.stars), kept = lsSet(DAY.KEY, JSON.stringify(next));
+			pay(ended.bonus, true); pay(next.cash - cash, true);   // (the bonus, and the screen's dollars brought to exactly what was saved)
+			save = next; ended = null; O.newDay(); dayEl.hidden = true;
+			pop(kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)', kept ? 1300 : 4200);
+		}
+		function dayAction(action, info) { if (action === 'confirm' && !(info && info.repeat)) goSleep(); return true; }
+		document.getElementById('b3-day-sleep').addEventListener('click', goSleep);
+		sfx.wire(dayEl);
 
 		// ---- a landmark's name, floating over it
 		for (const b of plan.buildings) {
@@ -216,21 +253,23 @@ await startDrive({
 				const got = O.act(who);
 				if (!got) return '';
 				if (got.k === 'picked') return 'Picked up at ' + got.from;
-				earn(got.pay);
+				if (got.k === 'home') { endDay(got); return 'Home'; }
+				pay(got.pay);
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (got.tip ? ' (tip $' + got.tip.toFixed(2) + ')' : '');
 			},
-			action(action, info) { if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => phone.isOpen(),
+			action(action, info) { if (dayOpen()) return dayAction(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => phone.isOpen() || dayOpen(),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
 				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
 				here = onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z };
-				O.tick();
+				O.tick(here);
 				for (const e of O.events) {
 					if (e.k === 'offer') { if (!O.now && !phone.isOpen()) pop('New order on your phone'); sfx.play('button', 1.5, 0.6); }
-					else if (e.k === 'cancelled') { earn(-e.cost); pop(e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled'); sfx.play('cancel'); }
+					else if (e.k === 'text') { pop(e.text, 4200); sfx.play('button', 1.5, 0.6); }
+					else if (e.k === 'cancelled') { pay(-e.cost); pop(e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled'); sfx.play('cancel'); }
 				}
 				if (!onFoot) nearMisses(p, v);
 				W.step(onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z, vx: v.x, vz: v.z });
@@ -239,7 +278,7 @@ await startDrive({
 			},
 			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
