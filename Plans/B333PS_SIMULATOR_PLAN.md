@@ -299,7 +299,20 @@ tool: four rays for wheels, suspension and friction per wheel, on one rigid body
 - **Each begins and ends cleanly:** when a spell ends the fog, light, sky colour and tyres are exactly what they were (tested); sleeping ends whatever was on.
 - **Not built in stage 7:** chases (owner: never); a rotary; road works or closed streets; traffic and people do not react to weather; no sound for rain; the cruiser is not solid; night.
 - **Not measured:** every fine, limit, length and multiplier above is a first guess. Nobody has played with any of it.
-- **Next: stage 8**, co-op.
+
+**Stage 8 is built (2026-12-02):** played together (coop.js, coopmode.js; the relay's new `say` message).
+- **The door:** "Play together" on the panel, or `/b333ps/city.html?coop=1`. Signed-in players make a room or join one by its code or link. 2 to 4 players, each on their own screen.
+- **No "start":** whoever is in the room is in the city. Anyone comes or goes at any time. A Room button beside the map shows the code, the link and who is here.
+- **One city:** each browser runs its own vehicle and says where it is 15 times a second; the others are drawn a moment behind, smoothed. Each has a name overhead and a light blue dot on the map. Other players' vehicles are solid, and traffic brakes for them.
+- **The orders are shared:** in each region the lowest seat still taking orders makes the offers; the others see the same list and ask for one, and it is given once. "Someone else took that one" is the answer to a lost race. Refusing while following only hides the offer on your own phone.
+- **The sky is shared:** everyone has the host's day number and clock, so weather, rushes and speed traps happen for all at once.
+- **Your own:** money, rating, rank, save, tickets, and the end of your day (Maggie's order is yours alone).
+- **Regions:** driving to another region reloads the page, which joins the room again by itself. Players in other regions are not drawn; the room panel says where they are.
+- **A drop:** the page joins again by itself.
+- **The relay:** one message added, `say`: passed on as it is to the other members (at most 6,000 characters, 60 a second each). Descent and Flatlands do not use it and are unchanged. It needs its redeploy before co-op works on the live site.
+- **Not built in stage 8:** traffic and people on the pavement are each browser's own (two players do not see the same other cars); a crash between two players is felt differently on each screen (on yours the other's vehicle is the solid one, and it can shove you); no shared pot or team bonus; no chat; Beeps's model is not drawn for other players (a plain figure is).
+- **Not measured:** how it feels on a slow connection. Only two browsers on one machine have been tried.
+- **Next: stage 9**, watching live, stars, the house rules.
 - **Businesses:** build with the draft list in section 14; the owner corrects it on seeing the names in the city.
 - **Landmarks:** looked up and fixed (done: 12 of them, at their real coordinates), with more the owner would know.
 - **The phone:** not tried yet.

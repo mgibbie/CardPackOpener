@@ -33,7 +33,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 			card.append(mk('b', '', o.from.name), mk('div', 'b3-ph-what', o.what + ' to ' + (o.to.street || 'a door nearby')), mk('div', 'b3-ph-nums'), mk('div', 'b3-ph-life'));
 			const can = O.canAccept(), yes = mk('button', 'bal-btn bal-green', can ? (O.now ? 'Accept as next' : 'Accept') : 'Finish yours first'), no = mk('button', 'bal-btn bal-red', 'Refuse');
 			yes.dataset.do = 'accept'; no.dataset.do = 'refuse'; yes.disabled = !can;
-			yes.addEventListener('click', () => { const got = O.accept(o.id, you()); if (got) { sfx.play('button'); said('Accepted: ' + got.from.name); phone.close(); } else sfx.play('cancel'); });
+			yes.addEventListener('click', () => { const got = O.accept(o.id, you()); if (got) { sfx.play('button'); said(got.asked ? 'Asking for it…' : 'Accepted: ' + got.from.name); phone.close(); } else sfx.play('cancel'); });   // (played together, another browser may hold the offers: it is asked, and city.js says the answer)
 			no.addEventListener('click', () => { if (O.refuse(o.id)) { sfx.play('cancel'); phone.frame(); } });   // (redrawn at once: the next press must not land on the card that just went)
 			row.append(yes, no); card.append(row); list.append(card);
 		}

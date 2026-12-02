@@ -59,6 +59,10 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 #b3-out-btn[hidden] { display: none; }
 @media (max-width: 480px) { #b3-out-btn { right: 12px; top: 52px; } }
 /* the phone (js/phone.js): the orders on offer */
+#b3-room-btn { position: fixed; left: 200px; top: 104px; z-index: 5; padding: 6px 14px; font-size: 18px; }   /* beside the map: clear of the line across the top */
+#b3-room-btn[hidden] { display: none; }
+@media (orientation: portrait) { #b3-room-btn { left: 148px; top: 222px; } }
+@media (max-height: 420px) { #b3-room-btn { left: 148px; } }
 #b3-phone-btn { position: fixed; right: 290px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
 #b3-phone-btn.b3-ph-ring { animation: b3-ring 0.9s ease-in-out infinite; }
 @keyframes b3-ring { 50% { filter: brightness(1.45); transform: translateY(-2px); } }

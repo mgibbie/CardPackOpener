@@ -1,5 +1,6 @@
 // The Magepunk relay: a Cloudflare Worker with one Durable Object per room (Descent co-op, plan stage 10).
-// It passes players' button presses between their browsers over WebSockets. It never runs the game and stores nothing:
+// It passes players' button presses between their browsers over WebSockets (and, for b333ps simulator, what a member
+// `say`s to the others, as it is). It never runs the game and stores nothing:
 // a room lives in memory while someone is connected to it.
 //
 //   wss://<relay>/room/<CODE>      the first message must be { k: 'join', seat, key }

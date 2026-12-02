@@ -1,4 +1,4 @@
-// b333ps/js/city.js — a region's city, to drive in (stages 1 to 7 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
+// b333ps/js/city.js — a region's city, to drive in (stages 1 to 8 of Plans/B333PS_SIMULATOR_PLAN.md). The page is
 // shell.js; which region is regions.js (every day starts in Pawtucket; a road out of the map leads to another, and
 // the day so far crosses with you); the roads are data/<region>.json (roads.js); what stands along them is citymap.js. This draws it: the streets with
 // their paint, the river and its bridges, the buildings, the landmarks' names, and a map in the corner.
@@ -17,6 +17,7 @@ import { DAY, summarise, rankOf, loadSave, sleep } from './day.js';
 import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
+import { startCoop } from './coopmode.js';
 
 // which region: Pawtucket, unless this page was loaded by driving out of another map (the trip, kept for the one load)
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
@@ -109,6 +110,60 @@ await startDrive({
 				tCab.setMatrixAt(i, M4.compose(V.set(c.x - Math.sin(c.yaw) * 0.25, 0.25 + hy * 1.2 + 0.28, c.z - Math.cos(c.yaw) * 0.25), Q, S3.set(hx * 1.75, 0.56, hz * 1.05))); tCab.setColorAt(i, col.set('#23303d'));
 			});
 			for (const m of [tBody, tCab]) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+		}
+
+		// ---- the other players (coop.js says where they are; coopmode.js is the room). Each is drawn where they said they
+		// were, a moment ago: their vehicle (solid here: you bounce off it and it can shove you; on their page yours is the solid one), themselves if they are on
+		// foot or on something open, and their name over them
+		const OTHERS = 3, GHOST = { car: [0.85, 0.62, 1.95], moped: [0.34, 0.42, 0.9], bike: [0.26, 0.42, 0.85], board: [0.28, 0.08, 0.5] };
+		const oBody = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS), oCab = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS);
+		const oLegs = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS), oTop = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS), oHead = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS);
+		for (const m of [oBody, oCab, oLegs, oTop, oHead]) { m.frustumCulled = false; m.count = 0; scene.add(m); }
+		const oTags = new Map(), oSolid = new Map();   // seat -> a name over them; seat -> { body, kind }
+		let coopMode = null, others = [];             // others: who is drawn this frame [{ seat, name, x, z, yaw, foot, kind }]
+		function tagFor(p) {
+			let t = oTags.get(p.seat);
+			if (t && t.userData.name === p.name) return t;
+			if (t) { scene.remove(t); t.material.map.dispose(); }
+			const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+			const g = c.getContext('2d'); g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,0.8)'; g.strokeText(p.name, 128, 32); g.fillStyle = '#7fe3ff'; g.fillText(p.name, 128, 32);
+			const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+			t = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, fog: false })); t.scale.set(9, 2.25, 1); t.renderOrder = 6; t.userData.name = p.name; scene.add(t); oTags.set(p.seat, t);
+			return t;
+		}
+		/** Once a tick: who is in this region, and where; their vehicles are put where they are, as solid things. */
+		function placeOthers() {
+			const co = coopMode && coopMode.coop; others = [];
+			if (co) for (const p of co.peers) { if (p.region !== REGION || others.length >= OTHERS) continue; const at = co.seen(p.seat); if (at) others.push({ ...p, ...at }); }
+			for (const [seat, s] of [...oSolid]) { const o = others.find((q) => q.seat === seat); if (!o || o.kind !== s.kind) { world.removeRigidBody(s.body); oSolid.delete(seat); } }
+			for (const o of others) {
+				// (what is solid: a car as it is drawn; anything open, with its rider on it, as tall as the rider)
+				const g = GHOST[o.kind] || GHOST.car, h = o.kind === 'car' ? g : [0.42, 0.9, Math.max(0.5, g[2])], y = h[1] + 0.25, rot = { x: 0, y: Math.sin(o.yaw / 2), z: 0, w: Math.cos(o.yaw / 2) };
+				let s = oSolid.get(o.seat);
+				if (!s) { s = { kind: o.kind, body: world.createRigidBody(Rapier.RigidBodyDesc.kinematicPositionBased().setTranslation(o.x, y, o.z).setRotation(rot)) }; world.createCollider(Rapier.ColliderDesc.cuboid(...h).setFriction(0.2).setRestitution(0.3), s.body); oSolid.set(o.seat, s); }
+				s.body.setNextKinematicTranslation({ x: o.x, y, z: o.z }); s.body.setNextKinematicRotation(rot);
+			}
+		}
+		function drawOthers(t) {
+			let nb = 0, nc = 0, nf = 0;
+			for (const tag of oTags.values()) tag.visible = false;
+			for (const o of others) {
+				const h = GHOST[o.kind] || GHOST.car, open = o.kind !== 'car';
+				Q.setFromAxisAngle(UP, o.yaw);
+				oBody.setMatrixAt(nb, M4.compose(V.set(o.x, 0.25 + h[1] * (open ? 1 : 0.6), o.z), Q, S3.set(h[0] * 2, h[1] * (open ? 2 : 1.2), h[2] * 2))); oBody.setColorAt(nb++, col.set(o.colour));
+				if (!open) { oCab.setMatrixAt(nc, M4.compose(V.set(o.x - Math.sin(o.yaw) * 0.25, 0.25 + h[1] * 1.2 + 0.28, o.z - Math.cos(o.yaw) * 0.25), Q, S3.set(h[0] * 1.75, 0.56, h[2] * 1.05))); oCab.setColorAt(nc++, col.set('#23303d')); }
+				// themselves: on foot where they walk, or riding on anything that is not a car
+				const who = o.foot || (open ? { x: o.x, z: o.z, yaw: o.yaw } : null);
+				if (who) {
+					const up = o.foot ? Math.abs(Math.sin(t * 8)) * 0.04 : h[1] * 2 + 0.1; Q.setFromAxisAngle(UP, who.yaw);
+					oLegs.setMatrixAt(nf, M4.compose(V.set(who.x, up + 0.42, who.z), Q, S3.set(0.32, 0.84, 0.22))); oLegs.setColorAt(nf, col.set('#3b4a63'));
+					oTop.setMatrixAt(nf, M4.compose(V.set(who.x, up + 1.14, who.z), Q, S3.set(0.46, 0.62, 0.26))); oTop.setColorAt(nf, col.set('#2f6fd6'));
+					oHead.setMatrixAt(nf, M4.compose(V.set(who.x, up + 1.62, who.z), Q, S3.set(0.3, 0.32, 0.3))); oHead.setColorAt(nf++, col.set('#e3b48f'));
+				}
+				const tag = tagFor(o), over = o.foot || o; tag.visible = true; tag.position.set(over.x, o.foot ? 2.9 : 3.4, over.z);
+			}
+			oBody.count = nb; oCab.count = nc; for (const m of [oLegs, oTop, oHead]) m.count = nf;
+			for (const m of [oBody, oCab, oLegs, oTop, oHead]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
 		}
 
 		// ---- the people on the pavements (peds.js moves them): legs, a top and a head each, drawn in three goes
@@ -269,7 +324,10 @@ await startDrive({
 		const skyEl = document.getElementById('b3-sky'), WEATHER_IS = { rain: 'Rain', fog: 'Fog', snow: 'Snow' };
 		let skySaid = '';
 		function atSky() {
-			const now = skyAt(skyPlan, O.clock);
+			// (played together, the host's day and clock are everyone's sky: it rains on all at once)
+			const co = coopMode && coopMode.coop, shared = !calmed && co ? co.sky() : null, skyDay = shared ? shared.day : save.day;
+			if (!calmed && skyPlan.day !== skyDay) { skyPlan = planSky(skyDay); hush = true; }
+			const now = skyAt(skyPlan, shared ? shared.clock : O.clock);
 			if (now.weather !== sky.weather) { if (!hush) pop(now.weather === 'clear' ? SKY.WEATHER[sky.weather].ends : SKY.WEATHER[now.weather].starts, 3600); grip(now.grip); }
 			if (now.event !== sky.event || now.seed !== sky.seed) {
 				let said = now.event ? SKY.EVENTS[now.event].starts : SKY.EVENTS[sky.event].ends;
@@ -282,7 +340,7 @@ await startDrive({
 				if (said && !hush) { pop(said, 3600); sfx.play('button', 1.5, 0.6); }
 			}
 			sky = now; O.sky = now; hush = false;
-			const parts = []; if (now.weather !== 'clear') parts.push(WEATHER_IS[now.weather]); if (now.event === 'rush') parts.push('Dinner rush'); if (L.trap) parts.push('Speed trap' + (L.trap.street ? ': ' + L.trap.street : ''));
+			const parts = []; if (coopMode && coopMode.label()) parts.push(coopMode.label()); if (now.weather !== 'clear') parts.push(WEATHER_IS[now.weather]); if (now.event === 'rush') parts.push('Dinner rush'); if (L.trap) parts.push('Speed trap' + (L.trap.street ? ': ' + L.trap.street : ''));
 			if (now.pay !== 1) parts.push('pay ×' + now.pay.toFixed(2).replace(/0$/, '')); if (L.parked != null) parts.push('Ticket in ' + Math.ceil(L.parked) + ' s');
 			const text = parts.join(' · '); if (skyEl && text !== skySaid) { skySaid = text; skyEl.textContent = text; }
 		}
@@ -315,6 +373,32 @@ await startDrive({
 				else { out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z; }
 			}
 			a.needsUpdate = true;
+		}
+		// ---- played together (coop.js): where I am is said; the others are heard; a region's offers have one maker
+		coopMode = await startCoop({ params: new URLSearchParams(location.search), pop, sfx });
+		{ const b = document.getElementById('b3-coop-open'); if (b) { if (coopMode) b.hidden = true; else b.addEventListener('click', () => { location.href = location.pathname + '?coop=1'; }); } }
+		let coTick = 0, askedAt = 0, offersSaid = '', offersSeen = 0;
+		function atCoop(car, p, v, onFoot) {
+			const co = coopMode && coopMode.coop;
+			if (!co) { O.follow = false; O.askFor = null; placeOthers(); return; }
+			coTick++;
+			const look = rideOf(save).look;
+			co.tick({ region: REGION, x: p.x, z: p.z, yaw: car.heading(), v: Math.hypot(v.x, v.z), foot: onFoot ? { x: onFoot.x, z: onFoot.z, yaw: onFoot.yaw } : null, called: O.called || O.over, day: save.day, clock: O.clock, kind: look.kind, colour: look.colour });
+			const mine = co.maker(REGION) === co.seat;
+			O.follow = !mine; O.askFor = mine ? null : (id) => { co.ask(REGION, id); askedAt = coTick; };
+			if (mine && O.hidden.size) O.hidden.clear();
+			for (const e of coopMode.take()) {
+				if (e.k === 'hello') { pop(e.name + ' is here', 2200); sfx.play('button', 1.5, 0.6); }
+				else if (e.k === 'offers' && !mine) {
+					O.offersIn(e.list);
+					const top = Math.max(0, ...O.offers.map((o) => o.id)); if (top > offersSeen && offersSeen && !O.now && !O.called && !phone.isOpen()) { pop('New order on your phone'); sfx.play('button', 1.5, 0.6); } offersSeen = Math.max(offersSeen, top);
+				}
+				else if (e.k === 'ask' && mine) { const o = O.pull(e.id); co.grant(REGION, e.from, e.id, !!o); offersSaid = ''; }
+				else if (e.k === 'grant') { const got = O.grant(e.id, e.ok, here); if (got) { pop('Accepted: ' + got.from.name); sfx.play('button'); } else { pop('Someone else took that one'); sfx.play('cancel'); } }
+			}
+			if (O.asked && coTick - askedAt > 240) { O.asked = null; pop('No answer. Try again'); }   // (whoever held the offers has gone)
+			if (mine && !O.called) { const sig = O.offers.map((o) => o.id).join(','); if (sig !== offersSaid || coTick % 60 === 0) { offersSaid = sig; co.offers(REGION, O.offersOut()); } }
+			placeOthers();
 		}
 		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
@@ -448,6 +532,7 @@ await startDrive({
 			if (mark) { const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX)); mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill(); }
 			if (L.trap && Math.floor(performance.now() / 300) % 2) { const cx = w / 2 + (L.trap.x - p.x) * PX, cz = h / 2 + (L.trap.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) { mg.fillStyle = '#5d8bff'; mg.beginPath(); mg.arc(cx, cz, 5, 0, 7); mg.fill(); } }   // a speed trap: it blinks blue
 			mg.fillStyle = '#ffb347'; for (const c of T.cars) { const cx = w / 2 + (c.x - p.x) * PX, cz = h / 2 + (c.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) mg.fillRect(cx - 1.5, cz - 1.5, 3, 3); }   // the other cars
+			for (const o of others) { const cx = Math.max(6, Math.min(w - 6, w / 2 + (o.x - p.x) * PX)), cz = Math.max(6, Math.min(h - 6, h / 2 + (o.z - p.z) * PX)); mg.fillStyle = '#7fe3ff'; mg.strokeStyle = '#0d1117'; mg.lineWidth = 2; mg.beginPath(); mg.arc(cx, cz, 5, 0, 7); mg.fill(); mg.stroke(); }   // the other players: light blue, kept at the map's edge when they are far
 			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
 		}
 		const credit = document.getElementById('b3-credit'); if (credit) credit.textContent = R.source.split('.')[0] + '.';
@@ -466,14 +551,15 @@ await startDrive({
 				pay(got.pay);
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (got.tip ? ' (tip $' + got.tip.toFixed(2) + ')' : '');
 			},
-			action(action, info) { if (dayOpen()) return dayAction(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => phone.isOpen() || dayOpen(),
+			action(action, info) { if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				if (leaving) return;
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
-				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z });
+				atCoop(car, p, v, onFoot);   // (first: the traffic brakes for the other players' vehicles too)
+				if (onFoot) T.step({ x: onFoot.x, z: onFoot.z }, [{ x: p.x, z: p.z }, ...others]); else T.step({ x: p.x, z: p.z, vx: v.x, vz: v.z }, others);
 				here = onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z };
 				atSky(); O.tick(here);
 				for (const e of O.events) {
@@ -487,9 +573,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawMap(p, car.heading()); },
+			frame(p, car) { mark = O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
