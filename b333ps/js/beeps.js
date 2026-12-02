@@ -8,10 +8,9 @@
 //   scene.add(beeps.group);                 feet at the group's origin, facing +Z, about 2.1 units tall (hair and all)
 //   beeps.pose('stand' | 'walk' | 'drive', seconds)      each frame: how he holds himself now
 // Everything is three.js meshes with flat-shaded materials; the hoodie's print is drawn into a canvas.
-const SKIN = '#dcb08c', SKIN_DARK = '#bd8f6b', HAIR = '#3b2719', HAIR_LIGHT = '#6a4a2f', JEANS = '#5d7fa8', JEANS_DARK = '#48658a', SHOE = '#2d2f33', SOLE = '#1a1b1e', CREAM = '#ece2c6';
+import { rng, poser } from './rig.js';
 
-/** A whole number from a seed: the same every time, so the model is the same on every machine. */
-function rng(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+const SKIN = '#dcb08c', SKIN_DARK = '#bd8f6b', HAIR = '#3b2719', HAIR_LIGHT = '#6a4a2f', JEANS = '#5d7fa8', JEANS_DARK = '#48658a', SHOE = '#2d2f33', SOLE = '#1a1b1e', CREAM = '#ece2c6';
 
 /** The hoodie's print: cream, with brown branches and oak leaves in greens, olive and rust. -> a canvas */
 export function hoodiePrint(doc = document, size = 256) {
@@ -89,7 +88,7 @@ export function makeBeeps(THREE, doc = (typeof document !== 'undefined' ? docume
 	// ---- the head: big, as the style has it. Big eyes, heavy brows, no nose; a moustache and a chin beard
 	const head = parts.head = pivot(0, 1.6, 0);
 	mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 6), M.skinDark, 0, -0.05, 0, head);                 // the neck
-	const skull = mesh(ball(0.21, 1), M.skin, 0, 0.2, 0, head); skull.scale.set(0.92, 1.08, 0.95);
+	const skull = mesh(ball(0.21, 1), M.skin, 0, 0.2, 0, head); skull.scale.set(0.92, 1.08, 0.95); skull.rotation.y = 0.63;   // (turned so a flat face of the shape, not a point, is his forehead)
 	mesh(new THREE.BoxGeometry(0.2, 0.1, 0.16), M.skin, 0, 0.03, 0.06, head);                            // the jaw
 	for (const side of [-1, 1]) {
 		const eye = mesh(new THREE.CircleGeometry(0.046, 10), M.white, side * 0.078, 0.222, 0.193, head); eye.rotation.y = side * 0.25;
@@ -102,6 +101,7 @@ export function makeBeeps(THREE, doc = (typeof document !== 'undefined' ? docume
 	for (const side of [-1, 1]) mesh(new THREE.BoxGeometry(0.035, 0.06, 0.035), M.hair, side * 0.075, 0.09, 0.195, head).rotation.z = side * 0.3;
 	mesh(new THREE.BoxGeometry(0.07, 0.014, 0.02), M.skinDark, 0, 0.075, 0.2, head);                     // the mouth: a flat line
 	const beard = mesh(ball(0.07), M.hair, 0, -0.01, 0.13, head); beard.scale.set(0.9, 1.25, 0.8);      // the chin beard
+	for (const side of [-1, 1]) { const jaw = mesh(new THREE.BoxGeometry(0.03, 0.1, 0.05), M.hair, side * 0.098, 0.03, 0.135, head); jaw.rotation.z = side * 0.35; jaw.rotation.y = side * 0.5; }   // ...running up the jaw to meet the moustache
 
 	// ---- the hair: parted in the middle, long past the shoulders, curly. A cap on the skull, then clumps down each
 	// side and the back, getting lighter and looser toward the ends
@@ -120,26 +120,8 @@ export function makeBeeps(THREE, doc = (typeof document !== 'undefined' ? docume
 		parts.curls.push({ m: curl, y: curl.position.y, k, ph: r() * 6.28 });
 	}
 
-	const lerp = (a, b, t) => a + (b - a) * t;
-	/** How he holds himself now. kind: 'stand' | 'walk' | 'drive'; t: seconds. */
-	function pose(kind = 'stand', t = 0) {
-		const s = Math.sin(t * 8.5), breathe = Math.sin(t * 1.6);
-		const P = parts, walk = kind === 'walk', drive = kind === 'drive';
-		group.position.y = 0;
-		P.hips.position.y = drive ? 0.56 : 0.92 + (walk ? Math.abs(Math.cos(t * 8.5)) * 0.03 : 0);
-		P.chest.position.y = P.hips.position.y + 0.08; P.head.position.y = P.hips.position.y + 0.74 + (walk ? 0 : breathe * 0.004);
-		P.chest.rotation.set(drive ? -0.12 : walk ? 0.06 : 0, walk ? -s * 0.1 : 0, 0);
-		P.head.rotation.set(walk ? 0.02 : drive ? 0.04 : Math.sin(t * 0.5) * 0.03, walk ? s * 0.04 : Math.sin(t * 0.37) * 0.12, 0);
-		for (const [side, leg, shin, arm, fore] of [[1, P.legL, P.shinL, P.armL, P.foreL], [-1, P.legR, P.shinR, P.armR, P.foreR]]) {
-			const ph = walk ? Math.sin(t * 8.5 + (side > 0 ? 0 : Math.PI)) : 0;
-			leg.rotation.set(drive ? -1.45 : -ph * 0.6, 0, drive ? side * 0.12 : 0);
-			shin.rotation.set(drive ? 1.25 : Math.max(0, -ph) * 0.9 + (walk ? 0.12 : 0), 0, 0);
-			arm.rotation.set(drive ? -1.05 : ph * 0.55, 0, side * (drive ? -0.18 : lerp(0.16, 0.1, walk ? 1 : 0)));
-			fore.rotation.set(drive ? -0.55 : -(walk ? 0.35 + Math.max(0, ph) * 0.4 : 0.12), 0, 0);
-		}
-		// the hair has a little life: its ends sway, more when he walks
-		for (const c of P.curls) c.m.position.y = c.y + Math.sin(t * (walk ? 8.5 : 1.6) + c.ph) * 0.008 * c.k * (walk ? 2.2 : 1);
-	}
+	parts.sway = parts.curls;
+	const pose = poser(parts, { hip: 0.92, seat: 0.56, chest: 0.08, head: 0.74 });
 	pose('stand', 0);
 	return { group, parts, pose, height: 2.1, materials: M };
 }

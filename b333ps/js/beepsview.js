@@ -1,10 +1,12 @@
 // b333ps/js/beepsview.js — a turntable for the character model (b333ps/beeps.html), so the owner can look Beeps over.
 // Drag (or Left / Right) turns him, the wheel or a pinch (or Up / Down) comes closer, the buttons (or Q / E) change
-// what he is doing, Z stops and starts the spin. Test hook: window.__b333psBeeps.
+// what they are doing, Z stops and starts the spin, C or V (or the button) swaps Beeps and Maggie.
+// Test hook: window.__b333psBeeps.
 import * as THREE from '/battlecards/vendor/three.module.min.js';
 import { startInput } from '/site/input.js';
 import { sfx } from '/site/ui/sfx.js';
 import { makeBeeps } from './beeps.js';
+import { makeMaggie } from './maggie.js';
 
 const canvas = document.getElementById('bp-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -18,8 +20,14 @@ const ring = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.6, 28), new THREE.Mesh
 const seat = new THREE.Group(); scene.add(seat);
 { const m = new THREE.MeshLambertMaterial({ color: '#2a3340', flatShading: true }); const a = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.5), m); a.position.set(0, 0.36, -0.02); const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 0.1), m); b.position.set(0, 0.72, -0.3); b.rotation.x = -0.12; seat.add(a, b); }
 
-const beeps = makeBeeps(THREE);
-scene.add(beeps.group);
+// who is on the turntable: Beeps, or Maggie (?who=maggie, or the button)
+const PEOPLE = { beeps: makeBeeps(THREE), maggie: makeMaggie(THREE) }, NAMES = { beeps: 'Beeps', maggie: 'Maggie' };
+let who = new URLSearchParams(location.search).get('who') === 'maggie' ? 'maggie' : 'beeps', beeps = PEOPLE[who];
+for (const k of Object.keys(PEOPLE)) { scene.add(PEOPLE[k].group); PEOPLE[k].group.visible = k === who; }
+const whoBtn = document.getElementById('bp-who'), note = document.getElementById('bp-note');
+function setWho(k) { who = k; beeps = PEOPLE[k]; for (const q of Object.keys(PEOPLE)) PEOPLE[q].group.visible = q === k; whoBtn.textContent = 'Show ' + NAMES[k === 'beeps' ? 'maggie' : 'beeps']; note.textContent = NAMES[k] + '. Drag to turn; pinch or wheel to come closer.'; }
+whoBtn.addEventListener('click', () => setWho(who === 'beeps' ? 'maggie' : 'beeps'));
+setWho(who);
 
 const POSES = ['stand', 'walk', 'drive'];
 let kind = 'stand', yaw = 0.5, dist = 4.6, spin = true, t0 = performance.now();
@@ -53,6 +61,7 @@ const inp = startInput({
 		else if (action === 'next') setPose(POSES[(POSES.indexOf(kind) + 1) % POSES.length]);
 		else if (action === 'prev') setPose(POSES[(POSES.indexOf(kind) + POSES.length - 1) % POSES.length]);
 		else if (action === 'confirm') setSpin(!spin);
+		else if (action === 'context' || action === 'secondary') setWho(who === 'beeps' ? 'maggie' : 'beeps');
 		else return false;
 		sfx.play('button', 1.2, 0.5);
 		return true;
@@ -73,5 +82,5 @@ function frame(now) {
 	frames++;
 	requestAnimationFrame(frame);
 }
-window.__b333psBeeps = { beeps, frames: () => frames, pose: () => kind, setPose, spin: () => spin, setSpin, view: () => ({ yaw, dist }), look: (y, d) => { yaw = y; if (d) dist = d; setSpin(false); } };
+window.__b333psBeeps = { get beeps() { return PEOPLE.beeps; }, people: PEOPLE, who: () => who, setWho, frames: () => frames, pose: () => kind, setPose, spin: () => spin, setSpin, view: () => ({ yaw, dist }), look: (y, d) => { yaw = y; if (d) dist = d; setSpin(false); } };
 requestAnimationFrame(frame);

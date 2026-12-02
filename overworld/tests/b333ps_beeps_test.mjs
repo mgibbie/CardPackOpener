@@ -1,5 +1,5 @@
-// b333ps_beeps_test.mjs — b333ps simulator: Beeps, the character model made by code (b333ps/js/beeps.js), and the
-// page the owner looks him over on (b333ps/beeps.html). A browser: the model is three.js meshes.
+// b333ps_beeps_test.mjs — b333ps simulator: Beeps and Maggie, the character models made by code (b333ps/js/beeps.js,
+// maggie.js, moved by rig.js), and the page the owner looks them over on (b333ps/beeps.html). A browser: the model is three.js meshes.
 //   the model   what the owner's photo shows is there: long curly hair in many clumps, a moustache and a chin beard, a
 //               printed hoodie, forearms with tattoos, a band on the left wrist, jeans, trainers; feet on the ground
 //   the poses   standing, walking (the legs and arms swing, opposite ways), driving (seated, arms forward)
@@ -66,6 +66,29 @@ try {
 	A(m.inkL >= 2 && m.inkR >= 2 && m.inkL > m.inkR && m.bandL && !m.bandR, 'tattoos on both forearms (more on his left), and the band on his left wrist', J([m.inkL, m.inkR, m.bandL, m.bandR]));
 	await d.shot('beeps_stand');
 
+	// ---------- Maggie
+	await d.page.click('#bp-who');
+	const g = await d.F(() => {
+		const V = window.__b333psBeeps, b = V.people.maggie, P = b.parts, mats = b.materials, col = (x) => '#' + x.color.getHexString();
+		b.pose('stand', 0); b.group.updateMatrixWorld(true); V.people.beeps.pose('stand', 0); V.people.beeps.group.updateMatrixWorld(true);
+		const span = (grp) => { let lo = Infinity, hi = -Infinity, n = 0; grp.traverse((o) => { if (!o.isMesh) return; n++; o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); lo = Math.min(lo, bb.min.y); hi = Math.max(hi, bb.max.y); }); return { lo, hi, n }; };
+		const me = span(b.group), him = span(V.people.beeps.group), seen = new Set(); b.group.traverse((o) => { if (o.isMesh) seen.add(o.material); });
+		const ys = P.locks.map((m) => m.getWorldPosition(m.position.clone()).y), shoulder = P.armL.getWorldPosition(P.armL.position.clone()).y;
+		const img = mats.print && mats.print.map.image, cx = img && img.getContext('2d'), px = cx ? cx.getImageData(0, 0, img.width, img.height).data : []; let inked = 0, orange = 0; for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) { inked++; if (px[i] > 200 && px[i + 2] < 120) orange++; }
+		let freckles = 0; P.head.traverse((o) => { if (o.isMesh && o.material === mats.freckle) freckles++; });
+		return { who: V.who(), shown: b.group.visible && !V.people.beeps.group.visible, me, him, missing: ['hips', 'chest', 'head', 'hair', 'armL', 'armR', 'foreL', 'foreR', 'legL', 'legR', 'shinL', 'shinR', 'bandana', 'pendant', 'ring', 'teeth', 'print'].filter((k) => !P[k]), unused: ['hair', 'skin', 'top', 'bandana', 'gold', 'wire', 'freckle', 'lip', 'shoe'].filter((k) => !seen.has(mats[k])),
+			lenses: (P.lenses || []).length, freckles, locks: P.locks.length, below: ys.filter((y) => y < shoulder).length, inked, orange, hair: col(mats.hair), top: col(mats.top), note: document.getElementById('bp-note').textContent, btn: document.getElementById('bp-who').textContent };
+	});
+	A(g.who === 'maggie' && g.shown && /^Maggie/.test(g.note) && g.btn === 'Show Beeps', 'the Show Maggie button swaps who is on the turntable, and says so', J([g.who, g.shown, g.note, g.btn]));
+	A(g.missing.length === 0 && g.unused.length === 0 && g.me.n > 80 && Math.abs(g.me.lo) < 0.03 && g.me.hi < g.him.hi - 0.05, `Maggie is built: ${g.me.n} meshes, standing on the ground, a little shorter than Beeps (${g.me.hi.toFixed(2)} against ${g.him.hi.toFixed(2)})`, J([g.missing, g.unused, g.me, g.him]));
+	A(g.lenses === 2 && g.freckles >= 10 && g.locks >= 20 && g.below >= 8, `round glasses, ${g.freckles} freckles, long straight hair past her shoulders under the bandana`, J([g.lenses, g.freckles, g.locks, g.below]));
+	A(g.inked > 1500 && g.orange > 400, 'her sweatshirt has its lettering (arched orange capitals over white script, drawn by code)', J([g.inked, g.orange]));
+	const gp = await d.F(() => { const b = window.__b333psBeeps.people.maggie, P = b.parts; b.pose('walk', Math.PI / 2 / 8.5); const w = { legL: P.legL.rotation.x, legR: P.legR.rotation.x }; b.pose('drive', 1); return { w, hips: P.hips.position.y, leg: P.legL.rotation.x }; });
+	A(gp.w.legL * gp.w.legR < 0 && Math.abs(gp.w.legL) > 0.4 && gp.hips < 0.6 && gp.leg < -1, 'she walks and sits to drive as he does (one rig moves them both)', J(gp));
+	await d.shot('maggie_stand');
+	await d.page.keyboard.press('KeyV');
+	A((await d.F(() => window.__b333psBeeps.who())) === 'beeps', 'V (or C) swaps them from the keys');
+
 	// ---------- the poses
 	const p = await d.F(() => {
 		const b = window.__b333psBeeps.beeps, P = b.parts, at = (kind, t) => { b.pose(kind, t); return { legL: P.legL.rotation.x, legR: P.legR.rotation.x, armL: P.armL.rotation.x, armR: P.armR.rotation.x, hips: P.hips.position.y, shin: P.shinL.rotation.x, fore: P.foreL.rotation.x }; };
@@ -102,8 +125,11 @@ try {
 	const ph = await open({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 	const lay = await ph.F(() => { const bs = [...document.querySelectorAll('#bp-bar .bal-btn')].map((b) => b.getBoundingClientRect()); return { fit: bs.every((r) => r.left >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5 && r.height >= 36), rects: bs.map((r) => [Math.round(r.left), Math.round(r.right), Math.round(r.bottom), Math.round(r.height)]), n: bs.length, wide: document.documentElement.scrollWidth <= innerWidth + 1 }; });
 	await ph.page.tap('[data-pose="walk"]');
-	A(lay.fit && lay.n === 4 && lay.wide && (await ph.F(() => window.__b333psBeeps.pose())) === 'walk' && ph.errors.length === 0, 'on a phone the four buttons fit the screen and a tap works them; no errors', J([lay, ph.errors.slice(0, 2)]));
+	A(lay.fit && lay.n === 5 && lay.wide && (await ph.F(() => window.__b333psBeeps.pose())) === 'walk' && ph.errors.length === 0, 'on a phone the five buttons fit the screen and a tap works them; no errors', J([lay, ph.errors.slice(0, 2)]));
 	await ph.shot('beeps_phone');
+	const direct = await open({ width: 700, height: 700 }); await direct.page.goto(`http://localhost:${PORT}/b333ps/beeps.html?who=maggie`); await direct.page.waitForFunction(() => window.__b333psBeeps && window.__b333psBeeps.frames() > 3, { timeout: 40000 });
+	A((await direct.F(() => window.__b333psBeeps.who())) === 'maggie' && direct.errors.length === 0, '?who=maggie opens on her');
+	await direct.ctx.close();
 	await ph.ctx.close();
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 
