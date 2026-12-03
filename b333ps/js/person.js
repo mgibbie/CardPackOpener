@@ -8,6 +8,31 @@
 //     parts     how many shapes went into it (a test counts them)
 export const PERSON = Object.freeze({ HEIGHT: 1.76 });
 
+/**
+ * The people on the pavements, all drawn in four goes: each of these is one shape for every one of them, coloured
+ * per person (their trousers, their top, their skin, their hair). A figure stands on y = 0 facing +Z.
+ */
+export function pedShapes(THREE) {
+	const merge = (list) => {
+		const pos = [], nor = [], idx = [], M = new THREE.Matrix4(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();
+		for (const [g, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0] of list) {
+			M.makeRotationX(rx).scale(V.set(sx, sy, sz)); M.setPosition(x, y, z); N3.getNormalMatrix(M);
+			const at = pos.length / 3, p = g.attributes.position, n = g.attributes.normal;
+			for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).applyMatrix4(M); pos.push(V.x, V.y, V.z); V.fromBufferAttribute(n, i).applyMatrix3(N3).normalize(); nor.push(V.x, V.y, V.z); }
+			for (const i of g.index.array) idx.push(i + at); g.dispose();
+		}
+		const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
+		return geo;
+	};
+	const ball = (r) => new THREE.SphereGeometry(r, 6, 4), tube = (r0, r1, h) => new THREE.CylinderGeometry(r0, r1, h, 5, 1, true), slab = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+	return {
+		legs: merge([[tube(0.075, 0.06, 0.8), -0.085, 0.46, 0], [tube(0.075, 0.06, 0.8), 0.085, 0.46, 0], [slab(0.1, 0.07, 0.25), -0.085, 0.035, 0.035], [slab(0.1, 0.07, 0.25), 0.085, 0.035, 0.035]]),
+		top: merge([[tube(0.19, 0.16, 0.58), 0, 1.15, 0, 1, 1, 0.62], [ball(0.19), 0, 1.43, 0, 1, 0.34, 0.62], [tube(0.05, 0.045, 0.56), -0.235, 1.14, 0], [tube(0.05, 0.045, 0.56), 0.235, 1.14, 0]]),
+		head: merge([[ball(0.15), 0, 1.64, 0, 0.94, 1.1, 1], [tube(0.055, 0.06, 0.1), 0, 1.5, 0], [ball(0.05), -0.235, 0.83, 0], [ball(0.05), 0.235, 0.83, 0]]),
+		hair: merge([[new THREE.SphereGeometry(0.158, 6, 3, 0, Math.PI * 2, 0, Math.PI * 0.52), 0, 1.652, -0.012, 0.96, 1.1, 1.02, -0.22]]),
+	};
+}
+
 export function makePerson(THREE, look = {}, sex = 'm') {
 	const L = { skin: '#e8bd96', hair: '#4a3526', style: sex === 'f' ? 'long' : 'short', top: '#4a8fc9', legs: '#3b4a63', tall: 1, wide: 1, glasses: false, skirt: false, ...look };
 	const pos = [], nor = [], col = [], idx = [], c = new THREE.Color(), M = new THREE.Matrix4(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();

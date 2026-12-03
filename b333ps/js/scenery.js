@@ -3,6 +3,8 @@
 //
 //   buildTown(THREE, { buildings, walls, ... })     what stands in the town and the shadows it throws, a square of the map at a time
 //   buildGround(THREE, layers, half)                what lies flat (the streets, the river), a square at a time
+//   plantTown(R, plan, nearest, opts)               where the trees and the street lamps stand (no drawing: a plan)
+//   grassSheet(doc)                                 the ground's speckle
 //   makeBlobs(THREE, max)                           the soft shadow under each car and each person, drawn in one go
 //   makeSky(THREE)                                  a sky that is deeper overhead than at the horizon, and a few clouds
 //
@@ -29,6 +31,14 @@ export function windowSheet(doc) {
 	return cv;
 }
 
+/** The corners of the smallest outline round some points on the ground [[x, z] ...], in order. */
+function hullOf(pts) {
+	const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
+	for (const q of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 1e-9) lo.pop(); lo.push(q); }
+	for (const q of p.reverse()) { while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], q) <= 1e-9) hi.pop(); hi.push(q); }
+	return [...lo.slice(0, -1), ...hi.slice(0, -1)];
+}
+
 /** The map cut into n x n squares: which square a point is in (0 .. n*n-1). */
 const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((x + half[0]) / (half[0] * 2) * n))) + n * Math.max(0, Math.min(n - 1, Math.floor((z + half[1]) / (half[1] * 2) * n)));
 
@@ -43,7 +53,7 @@ const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
  */
-export function buildTown(THREE, { buildings, walls = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
+export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
 	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
 	let into = bins[0], ref = [0, 0, 0];
@@ -83,9 +93,37 @@ export function buildTown(THREE, { buildings, walls = [], half, look, floor, sun
 		{ const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); }
 		// its shadow: its outline, dragged along the ground away from the sun
 		const dx = kx * h, dz = kz * h, Q = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(([x, z]) => [b.x + x * c + z * s, b.z - x * s + z * c]), far = Q.map(([x, z]) => [x + dx, z + dz]);
-		const st = (a, e, f) => into.shade.push(a[0], y, a[1], e[0], y, e[1], f[0], y, f[1]);
-		st(far[0], far[1], far[2]); st(far[0], far[2], far[3]);
-		for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; st(Q[i], Q[j], far[j]); st(Q[i], far[j], far[i]); }
+		// (the outline and where it is dragged to make a six-sided patch: the hull of the eight corners, in four triangles)
+		const st = (a, e, f) => into.shade.push(a[0], y, a[1], e[0], y, e[1], f[0], y, f[1]), hull = hullOf([...Q, ...far]);
+		for (let i = 1; i + 1 < hull.length; i++) st(hull[0], hull[i], hull[i + 1]);
+	}
+	// the trees (plantTown): a trunk and a crown of a few flat faces, a pine or a round one; and its shadow
+	const TRUNK = '#6b4a32', LEAF = ['#4f8a3c', '#5d9a45', '#3f7a3a', '#6aa24a', '#477f4f'];
+	const ringOf = (cx, cy, cz, r, sides, turn) => { const out = []; for (let i = 0; i < sides; i++) { const a = turn + i / sides * Math.PI * 2; out.push([cx + Math.sin(a) * r, cy, cz + Math.cos(a) * r]); } return out; };
+	const cone = (ring, tip) => { for (let i = 0; i < ring.length; i++) tri(ring[i], ring[(i + 1) % ring.length], tip, W, W, W); };
+	for (const t of trees) {
+		into = bins[at(t.x, t.z)];
+		const s = t.s, turn = t.tone * 1.7;
+		// (few faces: there are a thousand of them. The trunk is three-sided and has no top: the crown sits on it)
+		col.set(TRUNK); { const foot = ringOf(t.x, 0, t.z, 0.2 * s, 3, turn), head = ringOf(t.x, 1.7 * s, t.z, 0.16 * s, 3, turn); ref = [t.x, 0.8 * s, t.z]; for (let i = 0; i < 3; i++) quad(foot[i], foot[(i + 1) % 3], head[(i + 1) % 3], head[i]); }
+		col.set(LEAF[t.tone % LEAF.length]);
+		if (t.tone % 3 === 0) {   // a pine: two cones, one over the other
+			ref = [t.x, 2.2 * s, t.z]; cone(ringOf(t.x, 1.3 * s, t.z, 1.7 * s, 5, turn), [t.x, 3.9 * s, t.z]);
+			ref = [t.x, 3.6 * s, t.z]; cone(ringOf(t.x, 2.9 * s, t.z, 1.2 * s, 4, turn + 0.6), [t.x, 5.2 * s, t.z]);
+		} else {                   // a round one: a ring of six, drawn up to a point above and in to one below
+			const ring = ringOf(t.x, 2.7 * s, t.z, 1.9 * s, 5, turn); ref = [t.x, 2.9 * s, t.z];
+			cone(ring, [t.x, 4.9 * s, t.z]); cone(ring, [t.x, 2.0 * s, t.z]);
+		}
+		const sh = ringOf(t.x + kx * 2.8 * s, y, t.z + kz * 2.8 * s, 1.8 * s, 5, turn);
+		for (let i = 1; i < 4; i++) into.shade.push(sh[0][0], y, sh[0][2], sh[i][0], y, sh[i][2], sh[i + 1][0], y, sh[i + 1][2]);
+	}
+	// the street lamps: a post at the kerb, an arm out over the road, the lamp at its end
+	for (const l of lamps) {
+		into = bins[at(l.x, l.z)];
+		const fx = Math.sin(l.yaw), fz = Math.cos(l.yaw);
+		col.set('#4a4f57'); { const foot = ringOf(l.x, 0, l.z, 0.11, 3, l.yaw), head = ringOf(l.x, 6.2, l.z, 0.08, 3, l.yaw); ref = [l.x, 3, l.z]; for (let i = 0; i < 3; i++) quad(foot[i], foot[(i + 1) % 3], head[(i + 1) % 3], head[i]); }
+		box(l.x + fx * 0.8, 6.15, l.z + fz * 0.8, l.yaw, 0.1, 0.1, 1.7);
+		col.set('#f6f0cf'); box(l.x + fx * 1.6, 6.05, l.z + fz * 1.6, l.yaw, 0.34, 0.14, 0.62);
 	}
 	for (const w of walls) { into = bins[at(w.x, w.z)]; col.set(look.wall(w)); box(w.x, w.hy, w.z, w.yaw, w.hx * 2, w.hy * 2, w.hz * 2); }
 	const sheet = windowSheet(doc), tex = new THREE.CanvasTexture(sheet); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
@@ -107,7 +145,7 @@ export function buildTown(THREE, { buildings, walls = [], half, look, floor, sun
 		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, buildings: buildings.length,
+		group, squares, material, shadeMaterial, sheet, buildings: buildings.length, trees: trees.length, lamps: lamps.length,
 		/** Once a frame: only the squares within `far` of (x, z) are drawn (and, of those, three.js draws the ones in view). */
 		show(x, z, far) { for (const q of squares) { const on = Math.hypot(q.x - x, q.z - z) - q.r < far; q.solid.visible = on; if (q.shade) q.shade.visible = on; } },
 	};
@@ -134,6 +172,56 @@ export function buildGround(THREE, layers, half, n = 5) {
 	return { group, squares, show(x, z, far) { for (const q of squares) q.mesh.visible = Math.hypot(q.x - x, q.z - z) - q.r < far; } };
 }
 export const SHADE = 0.3, BLOB = 0.5;
+
+/**
+ * Where the trees and the street lamps stand. A plan, not a drawing (and nothing here is solid: you can drive
+ * through a tree as through a hedge). The same town gives the same ones.
+ *   nearest: roads.js's      opts { sidewalk, riverHalf, seed, step (how far apart trees are tried), every (lamps) }
+ * -> { trees: [{ x, z, s (its size), tone }], lamps: [{ x, z, yaw (the way its arm reaches: over the road) }] }
+ * A tree stands on open ground: clear of every street and its pavement, of every building, and of the river.
+ * A lamp stands at the kerb of a main street, every so often, on alternate sides, not at a junction or on a bridge.
+ */
+export function plantTown(R, plan, nearest, { sidewalk = 3, riverHalf = 13, seed = 4711, step = 25, every = 58 } = {}) {
+	let s = seed >>> 0; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+	const CELL = 40, hash = new Map(), key = (x, z) => Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
+	for (const b of plan.buildings) { const reach = Math.hypot(b.hx, b.hz) + 3; for (let gx = Math.floor((b.x - reach) / CELL); gx <= Math.floor((b.x + reach) / CELL); gx++) for (let gz = Math.floor((b.z - reach) / CELL); gz <= Math.floor((b.z + reach) / CELL); gz++) { const k = gx + ',' + gz; if (!hash.has(k)) hash.set(k, []); hash.get(k).push(b); } }
+	const built = (x, z, room) => (hash.get(key(x, z)) || []).some((b) => { const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), dx = x - b.x, dz = z - b.z; return Math.abs(dx * c - dz * sn) < b.hx + room && Math.abs(dx * sn + dz * c) < b.hz + room; });
+	const wet = (x, z, room) => R.rivers.some((line) => { for (let i = 1; i < line.length; i++) { const [x0, z0] = line[i - 1], [x1, z1] = line[i], vx = x1 - x0, vz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (z - z0) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(x - x0 - vx * t, z - z0 - vz * t) < riverHalf + room) return true; } return false; });
+	const trees = [], lamps = [];
+	for (let gx = -R.half[0] + 12; gx < R.half[0] - 12; gx += step) for (let gz = -R.half[1] + 12; gz < R.half[1] - 12; gz += step) {
+		const x = gx + (r() - 0.5) * step * 0.7, z = gz + (r() - 0.5) * step * 0.7, size = 0.8 + r() * 0.6, tone = Math.floor(r() * 30), keep = r();
+		const road = nearest(R, x, z, 40);
+		if (road ? road.d < R.edges[road.e].w / 2 + sidewalk + 2.6 : keep < 0.45) continue;   // (far from any street: a wood, thinner)
+		if (built(x, z, 2.4) || wet(x, z, 3)) continue;
+		trees.push({ x, z, s: size, tone });
+	}
+	for (const e of R.edges) {
+		if (e.cls < 1 || e.cls > 3 || e.bridge || e.len < 40) continue;
+		let side = e.i % 2 ? 1 : -1;
+		for (let at = 16 + (e.i % 5) * 4; at < e.len - 14; at += every, side = -side) {
+			let k = 1; while (k < e.cum.length - 1 && e.cum[k] < at) k++;
+			const [x0, z0] = e.pts[k - 1], [x1, z1] = e.pts[k], seg = e.cum[k] - e.cum[k - 1] || 1, t = (at - e.cum[k - 1]) / seg, dx = (x1 - x0) / seg, dz = (z1 - z0) / seg;
+			const off = e.w / 2 + 0.9, x = x0 + (x1 - x0) * t - dz * side * off, z = z0 + (z1 - z0) * t + dx * side * off;
+			if (built(x, z, 0.6) || wet(x, z, 1)) continue;
+			// (another street's roadway here: a corner. No lamp stands in a road)
+			const other = nearest(R, x, z, 12); if (!other || other.d < R.edges[other.e].w / 2 + 0.6) continue;
+			// (and its arm must reach toward the nearest road, not away from one round the corner)
+			const yaw = Math.atan2(dz * side, -dx * side), tip = nearest(R, x + Math.sin(yaw) * 1.6, z + Math.cos(yaw) * 1.6, 12); if (!tip || tip.d > other.d) continue;
+			lamps.push({ x, z, yaw });
+		}
+	}
+	return { trees, lamps };
+}
+
+/** The ground's speckle: grass, seen from a car. White-ish, so the ground's own colour shows through it. */
+export function grassSheet(doc) {
+	const S = 128, cv = doc.createElement('canvas'); cv.width = cv.height = S;
+	const g = cv.getContext('2d'); g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, S, S);
+	let s = 77; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+	for (let i = 0; i < 900; i++) { const v = 205 + Math.floor(r() * 50); g.fillStyle = 'rgb(' + (v - 14) + ',' + v + ',' + (v - 26) + ')'; g.fillRect(Math.floor(r() * S), Math.floor(r() * S), 1 + Math.floor(r() * 3), 1 + Math.floor(r() * 3)); }
+	for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(120, 150, 90, 0.16)'; g.beginPath(); g.arc(r() * S, r() * S, 5 + r() * 10, 0, 7); g.fill(); }
+	return cv;
+}
 
 /** The soft shadow under whatever moves. begin(); put(x, z, yaw, half width, half length, y?) for each; end(). */
 export function makeBlobs(THREE, max, doc = globalThis.document) {
