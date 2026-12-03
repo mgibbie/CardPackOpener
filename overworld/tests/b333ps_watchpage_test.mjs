@@ -140,7 +140,8 @@ try {
 	const caught = await waitFor(async () => { const q = await carol.D(() => window.__b333psCity.car.pose()); return Math.hypot(q.x - aAt.x, q.z - aAt.z) < 1.5; }, 60000);
 	const c1 = await carol.D(() => { const C = window.__b333psCity, q = C.car.pose(), s = C.state(); return { x: q.x, z: q.z, y: q.y, task: document.getElementById('b3-task').textContent, cash: C.cash(), tips: document.getElementById('b3-tips').textContent, chip: document.getElementById('b3-sky').textContent, mark: C.place.target(), mode: s.mode, hidden: ['b3-phone-btn', 'b3-out-btn', 'b3-back-btn', 'b3-menu-btn'].every((id) => getComputedStyle(document.getElementById(id)).display === 'none'), own: JSON.parse(localStorage.getItem('b333ps_save_v1')), prev: localStorage.getItem('b333ps_save_prev_v1') }; });
 	A(caught && c1.y > 0.3 && c1.y < 1.3, 'alice drives off and stops: the car on carol\'s screen follows and ends where alice is, on its wheels', J([aAt, c1.x, c1.z, c1.y]));
-	const street = (s) => s.split(' · ').slice(1).join(' · ');
+	// (the line counts an order's seconds down, and alice's is read before carol's car has caught up with hers: the same line a few seconds on. So the count is left out of the comparison)
+	const street = (s) => s.split(' · ').slice(1).join(' · ').replace(/[0-9]+ s more/g, '# s more');
 	A(street(c1.task) === street(aAt.task) && c1.cash === 30 && /Watching alice/.test(c1.chip) && c1.mark && Math.hypot(c1.mark.x - aAt.mark.x, c1.mark.z - aAt.mark.z) < 1, 'the dashboard\'s line, the money and the green mark are alice\'s; the corner says "Watching alice"', J([c1.task, aAt.task, c1.cash, c1.chip]));
 	await carol.shot('watch_carol_sees_alice');
 	// nothing on the watcher's page does anything
