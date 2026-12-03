@@ -125,6 +125,24 @@ try {
 		C.setRide({ id: start, look: { kind: 'car', colour: '#c6cbd1', hood: '#16181b', own: true }, tune: {} }); await drawn();
 		return out;
 	}).catch((e) => ({ err: String(e) }));
+	// ---------- the cars he can buy: each drawn as itself
+	const fleet = await F(async () => {
+		const drawn = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+		const C = window.__b333psCity, G = await import('/b333ps/js/garage.js'), out = {}, start = G.itemOf(C.ride().id), lum = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) + (n >> 8 & 255) + (n & 255)) / 3; }, red = (h) => { const n = parseInt(h.slice(1), 16); return (n >> 16) - Math.max(n >> 8 & 255, n & 255); };
+		for (const id of ['sedan', 'hot', 'muscle', 'super']) {
+			C.setRide(G.itemOf(id)); await drawn();
+			const o = C.carMesh.userData.own, b = C.car.tune.base;
+			out[id] = o ? { model: o.model, meshes: C.carMesh.children.length, scale: C.carMesh.scale.y, caps: C.wheelMesh.filter((m) => m.children[0].visible).length, roof: Math.max(...[-1, -0.5, 0, 0.5].map((z) => o.top(z))), deck: o.top(o.back + 0.35), hood: o.top(o.front - 0.6), cabinEnds: [-2, -1.6, -1.2, -0.8, -0.4].find((z) => o.top(z) - o.belt(z) > 0.3), len: o.front - o.back, wideAt: o.wide(b), arch: lum(o.paint(b, 2.5)), door: o.paint(0.2, 4), screen: lum(o.paint((o.model === 'celica' || o.model === 'supra' ? 0.3 : 0.5), 9.5)), tail: red(o.paintEnd(1, o.model === 'supra' ? 0.53 : 0.6, o.model === 'supra' ? 0.695 : o.model === 'celica' ? 0.72 : 0.8)), nose: lum(o.paintEnd(0, 0, o.model === 'supra' ? 0.3 : o.model === 'grcorolla' ? 0.52 : 0.68)) } : null;
+		}
+		C.setRide(start); await drawn();
+		out.back = { ride: C.ride().id, model: C.carMesh.userData.own && C.carMesh.userData.own.model };
+		return out;
+	}).catch((e) => ({ err: String(e) }));
+	{
+		const f = fleet, all = f.err ? [] : [f.sedan, f.hot, f.muscle, f.super];
+		A(!f.err && all.every((c) => c && c.meshes <= 3 && c.scale === 1 && c.caps === 4 && c.arch < 40 && c.screen < 110 && c.tail > 60 && c.nose < 60) && f.sedan.model === 'camry' && f.hot.model === 'grcorolla' && f.muscle.model === 'celica' && f.super.model === 'supra' && f.back.ride === 'hatch' && f.back.model === 'yaris', 'each car he can buy is drawn as itself: a painted skin with glass, a dark grille or mouth, red tail lamps, wheel arches where its wheels are', J(f));
+		A(!f.err && f.sedan.deck < f.sedan.roof - 0.3 && f.sedan.len > 4.1 && f.hot.deck > f.hot.roof - 0.25 && f.hot.wideAt > 0.98 && f.muscle.len > 4.3 && f.muscle.roof < 1.4 && f.muscle.cabinEnds >= -1.2 && f.super.roof < 1.32 && f.super.wideAt > 1.03 && f.super.hood < 0.85 && f.super.meshes === 3, 'and has its own outline: the sedan has a trunk, the hot hatch a tall tail and swollen arches, the cruiser a long low fastback, the Quahog is the lowest and widest and carries a wing', J(f));
+	}
 	await sleep(400);
 	A(!his.err && his.ride === 'hatch' && his.own && his.door.lum > 150 && his.door.sat < 25 && his.roof.lum > 150 && his.wing.lum > 150, 'the car a new save starts in is silver: its doors, its roof, its wings (' + (his.door && his.door.c) + ')', J(his));
 	A(!his.err && his.own && his.hood.lum < 40 && his.hoodSide.lum < 40, 'with a black hood, from the windscreen\'s foot to the nose', J(his));
