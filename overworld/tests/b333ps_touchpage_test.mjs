@@ -9,8 +9,11 @@
 //                     Upright it was squeezed into half the screen's width, five lines deep, over the map, and Back to
 //                     start sat on the money; on its side it ran under Back to start. Now nothing on the dashboard is
 //                     on anything else, either way up
-//   his car           (owner, the same day: "Beeps drives a silver Yaris with a black hood") the car a new save starts
-//                     in is silver, with a black hood over its nose. It was teal
+//   his car           (owner, the same day: "Beeps drives a silver Yaris with a black hood"; the next day: "we need better
+//                     graphics on the cars I want it to be actually identifiable", and "Get rid of the green thing on
+//                     the top") the car a new save starts in is his: one smooth painted skin with that car's outline,
+//                     silver with a black hood, glass, lamps and arches where they belong; no bag on any car's roof.
+//                     It was a teal box, then a silver one
 //   the panel         its notes were one paragraph, 45 lines deep on a phone, with Drive under all of it. Now Drive is
 //                     the first thing on it, the notes are short with a head each, and a controller's Down brings a
 //                     button further down into view
@@ -107,14 +110,32 @@ try {
 		A(hits.length === 0 && things.every((t) => on(lay[t])) && lay.lines <= 7, 'a phone ' + name + ', an order in hand: the line across the top (' + lay.lines + ' lines), what the game says, the map, the money, the buttons and the pedals are all on the screen, none on another', J([hits, lay]));
 	}
 	// ---------- his car
-	const his = await F(() => {
-		const C = window.__b333psCity, hex = (m) => '#' + m.material.color.getHexString(), lum = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) + (n >> 8 & 255) + (n & 255)) / 3; }, sat = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]; return Math.max(...c) - Math.min(...c); };
-		const parts = C.carMesh.children.map((m) => ({ c: hex(m), part: m.userData.part || '', z: m.position.z, y: m.position.y, w: m.geometry.parameters.width, d: m.geometry.parameters.depth }));
-		const tub = parts[0], hood = parts.find((p) => p.part === 'hood'), top = Math.max(...parts.filter((p) => p.z > 0.6 && p.part !== 'hood' && p.w > 1).map((p) => p.y));
-		return { ride: C.ride().id, look: C.ride().look, tub: tub.c, tubLum: lum(tub.c), tubSat: sat(tub.c), hood, hoodLum: hood ? lum(hood.c) : -1, top, half: C.car.tune.hz };
-	});
-	A(his.ride === 'hatch' && his.tubLum > 150 && his.tubSat < 25, 'the car a new save starts in is silver (' + his.tub + ')', J(his));
-	A(his.hood && his.hoodLum < 40 && his.hood.w > 1.2 && his.hood.d > 0.6 && his.hood.z > 0.6 && his.hood.z < his.half && his.hood.y > his.top, 'with a black hood: over the nose, in front of the windscreen, on top of the bodywork', J(his));
+	const his = await F(async () => {
+		const drawn = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+		const C = window.__b333psCity, own = C.carMesh.userData.own, lum = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) + (n >> 8 & 255) + (n & 255)) / 3; }, sat = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]; return Math.max(...c) - Math.min(...c); };
+		const green = () => C.carMesh.children.filter((m) => m.material.color && m.material.color.getHexString() === '2ecc71' && !m.material.map).length;
+		const out = { ride: C.ride().id, own: !!own, meshes: C.carMesh.children.length, green: green(), caps: C.wheelMesh.filter((m) => m.children[0].visible).length };
+		if (own) {
+			const at = (z, lv) => { const c = own.paint(z, lv); return { c, lum: lum(c), sat: sat(c) }; };
+			Object.assign(out, { door: at(0.2, 4), roof: at(-0.5, 9.5), hood: at(1.4, 9), hoodSide: at(1.4, 7), wing: at(1.4, 5), screen: at(0.6, 9.5), sideGlass: at(0.1, 6.5), pillar: at(-1.25, 6.8), backGlass: at(-1.65, 9), lamp: at(1.72, 5.55), tail: at(-1.8, 5.6), arch: at(1.28, 2.5),
+				top: [1.85, 1.0, 0.6, -0.3, -1.5, -1.88].map((z) => own.top(z)), belt: [1.0, -0.4, -1.6].map((z) => own.belt(z)), wide: [1.9, 0, -1.9].map((z) => own.wide(z)), tris: C.carMesh.children[0].geometry.index.count / 3, smooth: !C.carMesh.children[0].material.flatShading, painted: !!C.carMesh.children[0].material.map });
+		}
+		const start = C.ride().id; C.setRide({ id: 'sedan', look: { kind: 'car', colour: '#7a1f2b' }, tune: {} }); await drawn();
+		out.other = { own: !!C.carMesh.userData.own, meshes: C.carMesh.children.length, caps: C.wheelMesh.filter((m) => m.children[0].visible).length, green: green() };
+		C.setRide({ id: start, look: { kind: 'car', colour: '#c6cbd1', hood: '#16181b', own: true }, tune: {} }); await drawn();
+		return out;
+	}).catch((e) => ({ err: String(e) }));
+	await sleep(400);
+	A(!his.err && his.ride === 'hatch' && his.own && his.door.lum > 150 && his.door.sat < 25 && his.roof.lum > 150 && his.wing.lum > 150, 'the car a new save starts in is silver: its doors, its roof, its wings (' + (his.door && his.door.c) + ')', J(his));
+	A(!his.err && his.own && his.hood.lum < 40 && his.hoodSide.lum < 40, 'with a black hood, from the windscreen\'s foot to the nose', J(his));
+	A(!his.err && his.own && his.tris > 1200 && his.smooth && his.painted && his.meshes <= 3, 'it is drawn as itself: one smooth painted skin of ' + his.tris + ' triangles, not boxes (' + his.meshes + ' meshes)', J(his));
+	{
+		const [nose, cowl, screen, roof, hatchTop, tail] = his.top || [], [b0, b1, b2] = his.belt || [], [wf, wm, wb] = his.wide || [];
+		A(!his.err && his.own && nose < cowl - 0.15 && screen > cowl + 0.2 && roof > 1.5 && roof > screen && hatchTop > 1.4 && tail < 1.05 && b2 > b0 + 0.08 && b1 > b0 && wm > wf + 0.15 && wm > wb + 0.1, 'it has the car\'s outline: a short hood falling to the nose, a long raked windscreen, a tall roof, an upright hatch, a belt line that rises to the back, rounded ends', J([his.top, his.belt, his.wide]));
+	}
+	A(!his.err && his.own && his.screen.lum < 110 && his.sideGlass.lum < 110 && his.backGlass.lum < 110 && his.pillar.lum > 150 && his.lamp.lum > 180 && his.tail.sat > 120 && his.arch.lum < 40 && his.caps === 4, 'glass all round with a thick silver pillar at the back, clear headlamps, red tail lamps, dark wheel arches and silver hubcaps', J(his));
+	A(!his.err && his.green === 0 && his.other.green === 0, 'there is no green bag on the roof, on his car or another', J([his.green, his.other]));
+	A(!his.err && !his.other.own && his.other.meshes > 5 && his.other.caps === 0, 'another car is not drawn as his', J(his.other));
 	// ---------- on foot he is not a car
 	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 	await waitFor(() => F(() => innerWidth === 390), 10000);
