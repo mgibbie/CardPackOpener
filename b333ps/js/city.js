@@ -114,17 +114,19 @@ await startDrive({
 		// ---- the other cars (traffic.js moves them): a body and a cabin each, drawn in two goes
 		const T = makeTraffic(Rapier, world, R, { count: HERE.traffic, seed: 7 }); T.fill(start);
 		const CAR_TONE = ['#d9d9d9', '#2f3640', '#b03a2e', '#2e6fb0', '#e0b030', '#4a7d4a', '#7a7f87', '#f2f2f2'];
-		// (owncar.js: each a small hatchback with its glass, lamps and wheels, in its own colour; some stand a little taller)
-		const fleet = buildFleet(THREE, 40), TALL = [1, 0.96, 1.05, 1, 1.1, 0.98, 1.02, 1.07]; scene.add(fleet.body, fleet.wheels);
+		// (owncar.js: each drawn as the model it is, with its glass, lamps and wheels, in its own colour. Owner, 2026-12-03:
+		// every one a Toyota. A car's number says which, so it is the same car for as long as it is on the road)
+		const fleet = buildFleet(THREE, 40); scene.add(...fleet.bodies, fleet.wheels);
 		// the soft shadow under every car and every person (scenery.js), and the sky over it all
 		const blobs = makeBlobs(THREE, 96), heaven = makeSky(THREE); scene.add(blobs.mesh, heaven.group);
 		function drawTraffic() {
 			const n = Math.min(40, T.cars.length), [hx, , hz] = TRAFFIC.HALF;
-			T.cars.slice(0, n).forEach((c, i) => {
-				fleet.set(i, c.x, 0.05, c.z, c.yaw, col.set(c.crash && Math.floor(c.crash.t * 3) % 2 ? '#ffb347' : CAR_TONE[c.tone % 8]), TALL[c.tone % 8]);   // (a wrecked car's hazard lights: it blinks)
+			fleet.begin();
+			T.cars.slice(0, n).forEach((c) => {
+				fleet.add(c.id, c.x, 0.05, c.z, c.yaw, col.set(c.crash && Math.floor(c.crash.t * 3) % 2 ? '#ffb347' : CAR_TONE[c.tone % 8]));   // (a wrecked car's hazard lights: it blinks)
 				blobs.put(c.x, c.z, c.yaw, hx + 0.12, hz + 0.1);
 			});
-			fleet.show(n);
+			fleet.end();
 		}
 
 		// ---- the other players (coop.js says where they are; coopmode.js is the room). Each is drawn where they said they
