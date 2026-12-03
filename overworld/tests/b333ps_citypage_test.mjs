@@ -69,12 +69,30 @@ try {
 	A(c.f.calls < 60 && c.f.triangles > 40000, `the whole city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles)`, J(c.f));
 	await d.shot('city_start');
 
+	// ---------- what the city looks like (scenery.js): windows on the walls, shadows on the ground, a sky with clouds
+	const sc = await d.F(() => {
+		const C = window.__b333psCity, S = C.scenery(), n = C.plan.buildings.length, sheet = S.blocks.material.map.image, g = sheet.getContext('2d'), at = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3), all = g.getImageData(0, 0, sheet.width, sheet.height).data; let dark = 0; for (let i = 0; i < all.length; i += 4) if (all[i] < 110 && all[i + 2] < 150) dark++;
+		const uv = S.blocks.geometry.attributes.uv, wall = [0, 1, 2, 3, 4, 5].map((i) => [uv.getX(i), uv.getY(i)]), b = C.plan.buildings[0];
+		const shadePos = S.shade.geometry.attributes.position, far = []; for (let i = 0; i < 6; i++) far.push([shadePos.getX(i), shadePos.getZ(i)]);
+		return {
+			n, wallVerts: S.blocks.geometry.attributes.position.count, glass: dark / (sheet.width * sheet.height), wallPx: at(2, 2), spanU: Math.max(...wall.map((q) => q[0])) - Math.min(...wall.map((q) => q[0])), spanV: Math.max(...wall.map((q) => q[1])) - Math.min(...wall.map((q) => q[1])), b: { hx: b.hx, hy: b.hy, x: b.x, z: b.z },
+			shadeTris: shadePos.count / 3, shadeY: shadePos.getY(0), far, stencil: C.renderer.getContext().getContextAttributes().stencil, once: S.shade.material.stencilWrite, shadeA: S.shade.material.opacity,
+			dome: '#' + S.sky.dome.material.color.getHexString(), fog: '#' + C.scene.fog.color.getHexString(), clouds: S.sky.clouds.visible && S.sky.clouds.material.opacity > 0.9, puffs: S.sky.clouds.count,
+			blobs: S.blobs.mesh.count, cars: Math.min(40, C.traffic.cars.length), peds: Math.min(32, C.peds.peds.length),
+		};
+	});
+	A(sc.wallVerts === sc.n * 30 && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && Math.abs(sc.spanU * 4 - Math.max(1, Math.round(sc.b.hx * 2 / 3.2))) < 1e-6 && Math.abs(sc.spanV * 4 - Math.max(1, Math.round(sc.b.hy * 2 / 3.3))) < 1e-6, 'every building has windows: whole ones, a row to each floor and as many across as the wall has room for', J(sc));
+	A(sc.shadeTris === sc.n * 10 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.far.every(([x, z]) => x < sc.b.x + sc.b.hx * 2 && z < sc.b.z + sc.b.hx * 2 + 30) && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground, away from the sun; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
+	A(sc.dome === sc.fog && sc.clouds && sc.puffs > 20, 'the sky is the colour of the far streets at the horizon, and there are clouds in it on a clear day', J([sc.dome, sc.fog, sc.clouds, sc.puffs]));
+	A(sc.blobs === sc.cars + sc.peds + 1, 'there is a soft shadow under his car, under every other car and under everyone on the pavement', J([sc.blobs, sc.cars, sc.peds]));
+
 	// ---------- the other cars
 	const t0 = await d.F(() => window.__b333psCity.traffic.cars.map((q) => [q.id, q.x, q.z]));
 	await sleep(2500);
-	const t1 = await d.F(() => { const C = window.__b333psCity, drawn = C.scene.children.filter((m) => m.isInstancedMesh && m.count > 0 && m.count <= 40 && m.instanceMatrix.count === 40).map((m) => m.count); return { cars: C.traffic.cars.map((q) => [q.id, q.x, q.z, q.v]), drawn }; });
+	const t1 = await d.F(() => { const C = window.__b333psCity, drawn = C.scene.children.filter((m) => m.isInstancedMesh && m.count > 0 && m.count <= 40 && m.instanceMatrix.count === 40).map((m) => m.count); const S = C.scenery(), col = S.fleet.body.instanceColor, tones = new Set(); for (let i = 0; i < S.fleet.body.count; i++) tones.add([col.getX(i), col.getY(i), col.getZ(i)].map((v) => v.toFixed(2)).join()); return { cars: C.traffic.cars.map((q) => [q.id, q.x, q.z, q.v]), drawn, wheels: S.fleet.wheels.count, tris: S.fleet.body.geometry.index.count / 3, tones: tones.size, paintOnly: typeof S.fleet.body.material.onBeforeCompile === 'function' && /vColor/.test(String(S.fleet.body.material.onBeforeCompile)) }; });
 	const moved = t1.cars.filter((q) => { const was = t0.find((w) => w[0] === q[0]); return was && Math.hypot(q[1] - was[1], q[2] - was[2]) > 3; }).length;
-	A(t0.length >= 20 && moved >= 10 && t1.drawn.length === 2 && t1.drawn.every((n) => n === t1.cars.length), `there is traffic: ${t1.cars.length} other cars on the streets, ${moved} of them on the move in the first seconds, each drawn`, J([t0.length, moved, t1.drawn]));
+	A(t0.length >= 20 && moved >= 10 && t1.drawn.length === 1 && t1.drawn.every((n) => n === t1.cars.length), `there is traffic: ${t1.cars.length} other cars on the streets, ${moved} of them on the move in the first seconds, each drawn`, J([t0.length, moved, t1.drawn]));
+	A(t1.wheels === t1.cars.length * 4 && t1.tris > 600 && t1.tones >= 4 && t1.paintOnly, 'each of them is a car with a shape, glass, lamps and four wheels, in its own colour (the colour is on its paint only)', J([t1.wheels, t1.tris, t1.tones, t1.paintOnly]));
 
 	// ---------- the keys: off down Main Street; the street's name changes as you go
 	const s0 = await d.state();

@@ -70,7 +70,7 @@ export async function startDrive({ hook, makePlace }) {
 	// ---------------------------------------------------------------- the world, and what is drawn in any place
 	const world = makeWorld(RAPIER, tuneNow());
 	const canvas = $('b3-canvas');
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
 	const scene = new THREE.Scene();
 	scene.background = new THREE.Color('#8fd3ff');
 	const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 700);
@@ -81,7 +81,7 @@ export async function startDrive({ hook, makePlace }) {
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
 	let tips = 0;   // (the dollars on the dashboard. Before the place is made: a place with a save pays them in as it loads)
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide, grip: setWet });
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, sun, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide, grip: setWet });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneWet());
