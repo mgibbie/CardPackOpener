@@ -48,7 +48,7 @@ const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((
  * banks and the bridges' rails), and its shadows on the ground. Only the squares in view and inside the fog are drawn:
  * a phone, and a test machine with no graphics card, draw a fraction of the town and not all of it.
  *   buildings [{ x, z, yaw, hx, hy, hz, tone, kind, name }]   walls [{ x, z, yaw, hx, hy, hz, kind }]   (citymap.js)
- *   look { body(b), front(b), roof(b), wall(w) } -> colours      floor: a storey's height      sun { x, y, z }
+ *   look { body(b), front(b), roof(b), wall(w), door?(b) -> a colour or null, awning?(b) } -> colours      floor: a storey's height      sun { x, y, z }
  * -> { group, squares: [{ solid, shade, x, z, r }], material, shadeMaterial, sheet, show(x, z, far) }
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
@@ -56,7 +56,7 @@ const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((
 export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
 	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
-	let into = bins[0], ref = [0, 0, 0];
+	let into = bins[0], ref = [0, 0, 0], doors = 0, awnings = 0;
 	// a triangle, facing away from `ref` (a point inside whatever it is a face of)
 	const tri = (a, b, c, ua, ub, uc) => {
 		let nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
@@ -91,6 +91,20 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 		// the front, at street level: a shop's window band, a triple-decker's porch
 		col.set(look.front(b));
 		{ const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); }
+		// a door in the middle of the front (a restaurant's is city.js's own: look.door says none); a shop also has an awning
+		// over its pavement and, if its roof has the room, a box of machinery on it
+		{
+			const door = look.door ? look.door(b) : null, fz = b.hz + 0.28, fx0 = -Math.sin(b.yaw), fz0 = -Math.cos(b.yaw);
+			if (door) { doors++; col.set(door); ref = [b.x, 1, b.z]; quad(P(-0.5, 0.04, -fz), P(0.5, 0.04, -fz), P(0.5, 2.1, -fz), P(-0.5, 2.1, -fz)); }
+			if (!decker && look.awning) {
+				awnings++; col.set(look.awning(b));
+				const w = b.hx * 0.92, y0 = 2.72, y1 = 2.98, z0 = -(b.hz + 0.2), z1 = -(b.hz + 1.35);   // (it slopes down toward the street)
+				const A = P(-w, y1, z0), B = P(w, y1, z0), C = P(w, y0, z1), D = P(-w, y0, z1), E = P(-w, y0 - 0.16, z1), F = P(w, y0 - 0.16, z1);
+				ref = [b.x + fx0 * (b.hz + 0.7), 2.5, b.z + fz0 * (b.hz + 0.7)]; quad(A, B, C, D); quad(D, C, F, E);
+				ref = [b.x + fx0 * (b.hz + 0.7), 3.4, b.z + fz0 * (b.hz + 0.7)]; quad(A, B, F, E);   // (its underside, seen from the pavement)
+				if (b.hx > 4.5 && b.hz > 4.5) { col.set('#7b8087'); box(b.x + Math.cos(b.yaw) * ((b.tone % 3) - 1) * b.hx * 0.4, h + 0.4 + 0.45, b.z + Math.cos(b.yaw + 1) * b.hz * 0.3, b.yaw, 1.7, 0.9, 1.2); }
+			}
+		}
 		// its shadow: its outline, dragged along the ground away from the sun
 		const dx = kx * h, dz = kz * h, Q = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(([x, z]) => [b.x + x * c + z * s, b.z - x * s + z * c]), far = Q.map(([x, z]) => [x + dx, z + dz]);
 		// (the outline and where it is dragged to make a six-sided patch: the hull of the eight corners, in four triangles)
@@ -145,7 +159,7 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, buildings: buildings.length, trees: trees.length, lamps: lamps.length,
+		group, squares, material, shadeMaterial, sheet, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
 		/** Once a frame: only the squares within `far` of (x, z) are drawn (and, of those, three.js draws the ones in view). */
 		show(x, z, far) { for (const q of squares) { const on = Math.hypot(q.x - x, q.z - z) - q.r < far; q.solid.visible = on; if (q.shade) q.shade.visible = on; } },
 	};

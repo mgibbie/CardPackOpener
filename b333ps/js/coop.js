@@ -38,7 +38,7 @@ export function makeCoop({ seat, name, send, now }) {
 	const mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, yaw: turn(a.yaw, b.yaw, t) });
 	const C = {
 		seat, name,
-		get peers() { return [...peers.values()].filter(live).sort((a, b) => a.seat - b.seat).map((p) => ({ seat: p.seat, name: p.name, region: p.region, called: p.called, kind: p.kind, colour: p.colour })); },
+		get peers() { return [...peers.values()].filter(live).sort((a, b) => a.seat - b.seat).map((p) => ({ seat: p.seat, name: p.name, region: p.region, called: p.called, kind: p.kind, colour: p.colour, shape: p.shape || '' })); },
 		lobby(who) {
 			const here = new Set();
 			for (const w of Array.isArray(who) ? who : []) if (w && Number.isInteger(w.seat)) { here.add(w.seat); names.set(w.seat, str(w.name, 40)); }
@@ -48,7 +48,7 @@ export function makeCoop({ seat, name, send, now }) {
 			me = { region: m.region, called: !!m.called, day: m.day, clock: m.clock };
 			if (n++ % COOP.SEND_EVERY) return;
 			const r2 = (v) => Math.round(v * 100) / 100;
-			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#c6cbd1', n: name });
+			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#c6cbd1', s: m.shape || '', n: name });
 		},
 		receive(from, d) {
 			if (!Number.isInteger(from) || from < 0 || from >= COOP.SEATS || from === seat || !d || typeof d !== 'object') return [];
@@ -59,7 +59,7 @@ export function makeCoop({ seat, name, send, now }) {
 				let p = peers.get(from); const isNew = !p, region = str(d.r, 24);
 				if (!p || p.region !== region) p = { seat: from, was: [at] };   // (a new map: nothing to glide from)
 				else { p.was.push(at); if (p.was.length > 5) p.was.shift(); }
-				Object.assign(p, { name: str(d.n, 40) || names.get(from) || 'P' + (from + 1), region, called: !!d.c, day: Number.isInteger(d.d) && d.d > 0 ? d.d : 1, clock: Number.isInteger(d.k) && d.k >= 0 ? d.k : 0, heard: t, kind: KINDS.includes(d.l) ? d.l : 'car', colour: /^#[0-9a-f]{6}$/i.test(d.o) ? d.o : '#c6cbd1' });
+				Object.assign(p, { name: str(d.n, 40) || names.get(from) || 'P' + (from + 1), region, called: !!d.c, day: Number.isInteger(d.d) && d.d > 0 ? d.d : 1, clock: Number.isInteger(d.k) && d.k >= 0 ? d.k : 0, heard: t, kind: KINDS.includes(d.l) ? d.l : 'car', colour: /^#[0-9a-f]{6}$/i.test(d.o) ? d.o : '#c6cbd1', shape: typeof d.s === 'string' && /^[a-z0-9]{2,16}$/.test(d.s) ? d.s : '' });   // (shape: which car it is drawn as, owncar.js; one this page does not know is drawn as the hatchback)
 				peers.set(from, p);
 				return isNew ? [{ k: 'hello', seat: from, name: p.name }] : [];
 			}

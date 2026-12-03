@@ -90,6 +90,11 @@ const J = JSON.stringify, { COOP } = CO;
 	A(quiet && J(C[2].peers) === before, 'nonsense from the wire, or from a seat that is not one, changes nothing');
 	C[2].receive(1, { t: 'p', r: 'pawtucket', x: 1, z: 2, y: 0, l: 'tank', o: 'red', n: 'x'.repeat(500), d: -4, k: 'q' });
 	const odd = C[2].peers.find((p) => p.seat === 1);
+	// (which car it is drawn as: a plain word is kept for the page to look up; anything else is none, and the page draws the hatchback)
+	C[2].receive(1, { t: 'p', r: 'pawtucket', x: 1, z: 2, y: 0, l: 'car', o: '#d9432f', s: 'grcorolla', n: 'bob' }); const shaped = C[2].peers.find((p) => p.seat === 1).shape;
+	C[2].receive(1, { t: 'p', r: 'pawtucket', x: 1, z: 2, y: 0, l: 'car', o: '#d9432f', s: '<img src=x>', n: 'bob' }); const junk = C[2].peers.find((p) => p.seat === 1).shape;
+	C[2].receive(1, { t: 'p', r: 'pawtucket', x: 1, z: 2, y: 0, l: 'tank', o: 'red', n: 'x'.repeat(500), d: -4, k: 'q' });
+	A(shaped === 'grcorolla' && junk === '' && C[2].peers.find((p) => p.seat === 1).shape === '', 'a player says which car theirs is drawn as; a word that is not a plain one, or none, is none');
 	A(odd.kind === 'car' && odd.colour === '#c6cbd1' && odd.name.length === 40, 'a vehicle that is not one is a car; a colour that is not one is the hatchback\'s; a name is cut to 40');
 	// silence, and a closed wire
 	t += COOP.STALE + 100; step(1, (s) => (s === 1 ? null : me(s)) || me(1));

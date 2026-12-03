@@ -41,6 +41,7 @@ import { LOT, makeRun } from './lotmap.js';
 import { WALK, makeWalker, besideCar } from './walker.js';
 import { buildOwnCar } from './owncar.js';
 import { makeBeeps } from './beeps.js';
+import { makeFx } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'b333ps_lot_tune_v1';   // (the car's numbers are the car's: the lot and the city share them)
@@ -126,8 +127,20 @@ export async function startDrive({ hook, makePlace }) {
 
 	// what is driven, from boxes: a small hatchback (and the other cars are it in another colour and size), or one of the open ones
 	const carMesh = new THREE.Group(); scene.add(carMesh);
+	// what the tyres leave (fx.js: smoke and marks), and the brake lamps: two red lights at the tail that come on with the pedal
+	const fx = makeFx(THREE, scene);
+	const stop = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#ff2414', side: THREE.DoubleSide })); stop.visible = false; stop.frustumCulled = false; scene.add(stop);
+	let lastIn = {}, stopOn = false;
+	/** The brake lamps are put where this car's tail lamps are (owncar.js says how wide and how high its tail is). */
+	function lampsFor(own) {
+		stop.geometry.dispose(); stop.geometry = new THREE.BufferGeometry(); stop.userData.fits = !!own;
+		if (!own) return;
+		const z = own.back - 0.012, y = own.belt(own.back + 0.12) + own.G - 0.13, pts = [];
+		for (const s of [-1, 1]) { const x0 = s * own.wide(own.back) * 0.5, x1 = s * own.wide(own.back) * 0.93; pts.push(x0, y - 0.07, z, x1, y - 0.07, z, x1, y + 0.07, z, x0, y - 0.07, z, x1, y + 0.07, z, x0, y + 0.07, z); }
+		stop.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+	}
 	function buildRide() {
-		for (const m of carMesh.children) { m.geometry.dispose(); if (m.material.map) m.material.map.dispose(); } carMesh.clear(); carMesh.userData.own = null; carMesh.scale.y = skin.low && !skin.shape ? 0.82 : 1;
+		for (const m of carMesh.children) { m.geometry.dispose(); if (m.material.map) m.material.map.dispose(); } carMesh.clear(); carMesh.userData.own = null; lampsFor(null); carMesh.scale.y = skin.low && !skin.shape ? 0.82 : 1;
 		const T = tuneNow(), body = flat(skin.colour), dark = flat('#1c2430'), glass = flat('#9fd8ff');
 		const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); carMesh.add(m); return m; };
 		const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -145,7 +158,7 @@ export async function startDrive({ hook, makePlace }) {
 			return;
 		}
 		// his own car, and each one he can buy, is drawn as itself (owncar.js): a smooth, painted skin, not boxes
-		if (skin.own || skin.shape) { const own = buildOwnCar(THREE, { ...skin, base: T.base }); for (const m of own.meshes) carMesh.add(m); carMesh.userData.own = own.info; return; }
+		if (skin.own || skin.shape) { const own = buildOwnCar(THREE, { ...skin, base: T.base }); for (const m of own.meshes) carMesh.add(m); carMesh.userData.own = own.info; lampsFor(own.info); return; }
 		add(new THREE.BoxGeometry(T.hx * 2, 0.5, T.hz * 2), body, 0, -0.02, 0);                       // the tub
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.1, 0.3, T.hz * 2 - 0.5), body, 0, 0.36, -0.1);        // the shoulders
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.3, 0.55, 1.9), glass, 0, 0.78, -0.35);                 // the cabin's glass
@@ -204,6 +217,10 @@ export async function startDrive({ hook, makePlace }) {
 		camera.position.copy(camPos); camera.fov = 62 + Math.min(18, vh * 0.42) + (car.st.boost > 0 ? 6 : 0); camera.updateProjectionMatrix();
 		camera.lookAt(p.x + Math.sin(camYaw) * 4, p.y + 1.2, p.z + Math.cos(camYaw) * 4);
 		}
+		// (the brake lamps: lit while the pedal is down and the car is going forward. Held at a stop the pedal is reverse)
+		stopOn = mode === 'drive' && stop.userData.fits && (lastIn.brake || 0) > 0.1 && car.speed > 0.6;
+		stop.visible = stopOn; if (stopOn) { stop.position.copy(carMesh.position); stop.quaternion.copy(carMesh.quaternion); }
+		fx.frame(camera);
 		renderer.render(scene, camera);
 		// the dashboard
 		$('b3-mph').textContent = String(Math.round(Math.abs(mode === 'foot' ? walker.moving : car.speed) * 2.237));
@@ -359,7 +376,19 @@ export async function startDrive({ hook, makePlace }) {
 			if (inputNow.drift && !actWas) { if (!getIn() && place.act) { const said = place.act(walker); if (said) pop(said); } }
 			actWas = !!inputNow.drift;
 		} else car.step(inputNow);
+		lastIn = inputNow;
 		world.step();
+		// what the back tyres leave: marks and smoke in a drift, or under hard braking; a boost blows smoke out behind
+		{
+			const drive = mode === 'drive', p = car.body.translation(), h = car.heading(), fxn = Math.sin(h), fzn = Math.cos(h);
+			const sliding = drive && car.st.grounded >= 2 && Math.abs(car.speed) > 4 && (car.st.drift || ((inputNow.brake || 0) > 0.5 && car.speed > 9));
+			car.wheels().forEach((w, i) => {
+				if ((w.x - p.x) * fxn + (w.z - p.z) * fzn > 0) return;   // (a front wheel)
+				fx.skid(i, w.x, w.z, sliding);
+				if (sliding && (car.st.t + i) % 3 === 0) fx.puff(w.x, 0.22, w.z);
+			});
+			if (drive && car.st.boost > 0 && car.st.t % 2 === 0) fx.puff(p.x - fxn * (car.tune.hz + 0.2), p.y - 0.25, p.z - fzn * (car.tune.hz + 0.2), true);
+		}
 		if (place.tick) place.tick(car, inputNow, mode === 'foot' ? walker : null);
 		for (const e of car.events) {
 			if (e.k === 'boost') { pop(e.why === 'launch' ? 'Launch!' : 'Boost!'); sfx.play('chips1', 1.3, 0.5); }
@@ -396,7 +425,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, fx, brakeLamps: () => ({ on: stopOn, fits: !!stop.userData.fits, quads: stop.geometry.attributes.position ? stop.geometry.attributes.position.count / 6 : 0 }), TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, pace, soft, sharp, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
