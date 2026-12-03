@@ -1,8 +1,10 @@
 // b333ps/js/walker.js — Beeps on foot: the body that walks. (Plans/B333PS_SIMULATOR_PLAN.md section 5, stage 2)
 // No DOM, no three.js: shell.js puts the model (beeps.js) where this says, and a node test walks it.
 //
-// On foot the controls are the car's, so nothing new is learned and a phone needs no new buttons:
-//   steer    turns him            gas    walks forward (a jog)            brake    backs up, slowly
+// On foot he goes the way the stick is pushed, as seen by the camera behind him (the owner, 2026-12-03: he is not a
+// car): step({ move: { x, y, cam } }), x right, y away from the camera, cam the camera's yaw. He turns to face that
+// way and jogs. (Without move, the first controls still work, for a caller that has no camera:
+//   steer    turns him            gas    walks forward (a jog)            brake    backs up, slowly)
 // He is a solid capsule that goes where he is put (Rapier's character controller): walls, cars and buildings stop
 // him, a kerb or a low step he walks up, and he falls to the ground if there is none under him.
 //
@@ -11,7 +13,7 @@
 //   w.step({ steer, gas, brake })     once a tick (1/60 s), before world.step()
 //   w.pose() -> { x, y, z, yaw }  (y: his feet)      w.moving (m/s, + forward)      w.out (is he on foot?)
 const DT = 1 / 60;
-export const WALK = Object.freeze({ SPEED: 5.4, BACK: 2.2, TURN: 2.9, R: 0.33, HALF: 0.52, GRAV: 22, STEP: 0.38 });
+export const WALK = Object.freeze({ SPEED: 5.4, BACK: 2.2, TURN: 2.9, R: 0.33, HALF: 0.52, GRAV: 22, STEP: 0.38, FACE: 11, DEAD: 0.18 });
 
 export function makeWalker(Rapier, world) {
 	const mid = WALK.HALF + WALK.R;   // the capsule's middle above his feet
@@ -28,8 +30,21 @@ export function makeWalker(Rapier, world) {
 		step(input = {}) {
 			if (!w.out) return;
 			const steer = Math.max(-1, Math.min(1, +input.steer || 0)), gas = Math.max(0, Math.min(1, +input.gas || 0)), brake = Math.max(0, Math.min(1, +input.brake || 0));
-			w.yaw -= steer * WALK.TURN * DT;   // (as the car: right on the stick turns him right, which is yaw going down)
-			const speed = gas * WALK.SPEED - brake * WALK.BACK;
+			let speed;
+			const mv = input.move;
+			if (mv && Number.isFinite(mv.cam)) {
+				const mx = +mv.x || 0, my = +mv.y || 0, push = Math.min(1, Math.hypot(mx, my));
+				speed = 0;
+				if (push > WALK.DEAD) {
+					// (right of the camera is yaw going down, as the car's steering is)
+					let d = mv.cam - Math.atan2(mx, my) - w.yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+					const turn = WALK.FACE * DT; w.yaw += Math.max(-turn, Math.min(turn, d));
+					speed = push * WALK.SPEED * Math.max(0, Math.cos(d));   // (he does not slide sideways while he is still turning)
+				}
+			} else {
+				w.yaw -= steer * WALK.TURN * DT;   // (as the car: right on the stick turns him right, which is yaw going down)
+				speed = gas * WALK.SPEED - brake * WALK.BACK;
+			}
 			w.vy = w.grounded ? -2 : w.vy - WALK.GRAV * DT;
 			ctl.computeColliderMovement(collider, { x: Math.sin(w.yaw) * speed * DT, y: w.vy * DT, z: Math.cos(w.yaw) * speed * DT });
 			const m = ctl.computedMovement();

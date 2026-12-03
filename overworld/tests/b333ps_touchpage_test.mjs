@@ -18,6 +18,9 @@
 //   the panel         its notes were one paragraph, 45 lines deep on a phone, with Drive under all of it. Now Drive is
 //                     the first thing on it, the notes are short with a head each, and a controller's Down brings a
 //                     button further down into view
+//   on foot           (owner, 2026-12-03, on the iPhone: "Why does he still control like a car outside the car") out of
+//                     the car there were still Gas and Back up pedals, a speedometer and a wheel that only turned him.
+//                     Now the pedals and the speed are gone, the wheel is a round stick, and he walks the way it is pushed
 //   node overworld/tests/b333ps_touchpage_test.mjs
 import http from 'http';
 import fs from 'fs';
@@ -127,6 +130,38 @@ try {
 	A(!shape.err && shape.hood.length === 1 && shape.hood[0].rx > 0.1 && shape.screen.length === 1 && shape.screen[0].rx > 0.5 && shape.hatch.length === 1 && shape.hatch[0].rx < -0.5 && shape.lip.length === 1, 'his car has a hatchback\'s shape: the hood slopes down to the nose, the windscreen leans back, the hatch leans in under the roof\'s lip', J(shape));
 	A(!shape.err && shape.bumper.length === 2 && shape.bumper.every((b) => b.c === shape.tub) && shape.mirror.length === 2 && shape.head.length === 2 && shape.tail.length === 2 && shape.tail.every((t) => t.h > t.w && Math.abs(t.x) > 0.6) && shape.caps === 4 && shape.meshes <= 10, 'silver bumpers, two mirrors, headlights on the corners, tall tail lights and four silver hubcaps (drawn as ' + shape.meshes + ' meshes)', J(shape));
 	A(!shape.err && shape.other.parts === 0 && shape.other.meshes > 5 && shape.other.caps === 0, 'another car is not drawn as his (no hubcaps, none of his parts)', J(shape.other));
+	// ---------- on foot he is not a car
+	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+	await waitFor(() => F(() => innerWidth === 390), 10000);
+	await F(() => { const C = window.__b333psCity; C.car.place(C.car.pose().x, 0.9, C.car.pose().z, C.car.heading()); });
+	await waitFor(() => F(() => Math.abs(window.__b333psCity.car.speed) < 0.5), 8000);
+	A(await F(() => window.__b333psCity.getOut()), 'Beeps gets out of the car');
+	await sleep(900);
+	const shown = (sel) => F((s) => { const el = document.querySelector(s), q = el.getBoundingClientRect(); return getComputedStyle(el).display !== 'none' && q.width > 0; }, sel);
+	const footUi = { gas: await shown('.b3-tb-gas'), brake: await shown('.b3-tb-brake'), speed: await shown('#b3-speed'), meter: await shown('#b3-meter'), act: await shown('.b3-tb-drift') };
+	A(!footUi.gas && !footUi.brake && !footUi.speed && !footUi.meter && footUi.act, 'on foot there are no pedals, no speedometer and no boost meter: only the stick and Act', J(footUi));
+	const stick = await F(() => { const q = document.getElementById('b3-wheel').getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, w: q.width, h: q.height, in: q.left >= 0 && q.bottom <= innerHeight }; });
+	A(Math.abs(stick.w - stick.h) < 2 && stick.w > 110 && stick.in, 'the wheel is a round stick now (' + Math.round(stick.w) + ' by ' + Math.round(stick.h) + ')', J(stick));
+	const seen = () => F(() => { const C = window.__b333psCity, f = C.state().foot, c = C.camera.position; return { x: f.x, z: f.z, cx: c.x, cz: c.z }; });
+	const push = async (dx, dy) => {
+		const a = await seen(), fl = Math.hypot(a.x - a.cx, a.z - a.cz), fx = (a.x - a.cx) / fl, fz = (a.z - a.cz) / fl;
+		await page.touchscreen.touchStart(stick.x, stick.y); await page.touchscreen.touchMove(stick.x + dx, stick.y + dy);
+		const t0 = await F(() => window.__b333psCity.orders.clock);
+		await waitFor(() => F((t) => window.__b333psCity.orders.clock - t >= 50, t0), 20000);
+		const b = await seen(); await page.touchscreen.touchEnd(); await sleep(300);
+		const mx = b.x - a.x, mz = b.z - a.z;
+		return { fwd: mx * fx + mz * fz, right: -mx * fz + mz * fx };
+	};
+	const wl = await push(-60, 0);
+	A(wl.right < -1.5 && Math.abs(wl.fwd) < Math.abs(wl.right), 'the stick pushed left: he walks to the left of the screen (' + (-wl.right).toFixed(1) + ' m), not round on the spot', J(wl));
+	const wd = await push(0, 60);
+	A(wd.fwd < -1.5, 'the stick pulled down: he walks back towards the camera (' + (-wd.fwd).toFixed(1) + ' m)', J(wd));
+	const wu = await push(0, -60);
+	A(wu.fwd > 1.5, 'the stick pushed up: he walks away from it (' + wu.fwd.toFixed(1) + ' m)', J(wu));
+	await F(() => { const C = window.__b333psCity, f = C.state().foot; C.car.place(f.x, 0.9, f.z + 2, C.car.heading()); });
+	await waitFor(() => F(() => window.__b333psCity.getIn()), 8000); await sleep(500);
+	const carUi = { gas: await shown('.b3-tb-gas'), brake: await shown('.b3-tb-brake'), speed: await shown('#b3-speed'), mode: await F(() => window.__b333psCity.state().mode), wheel: await F(() => { const q = document.getElementById('b3-wheel').getBoundingClientRect(); return q.width > q.height + 10; }) };
+	A(carUi.mode === 'drive' && carUi.gas && carUi.brake && carUi.speed && carUi.wheel, 'back in the car, the pedals, the speed and the wheel are back', J(carUi));
 	// ---------- the panel
 	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 	await waitFor(() => F(() => innerWidth === 390), 10000);
