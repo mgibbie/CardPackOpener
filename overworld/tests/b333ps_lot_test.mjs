@@ -198,6 +198,32 @@ try {
 		await m.shot('lot_phone_' + (vp.width > vp.height ? 'side' : 'upright'));
 		await m.ctx.close();
 	}
+	// ---------- what the tyres leave, and the brake lamps (fx.js; owner, 2026-12-03: "continue to graphically improve")
+	{
+		const d = await open({ width: 1280, height: 720 });
+		const fx0 = await d.F(() => ({ ...window.__b333psLot.fx.count(), lamps: window.__b333psLot.brakeLamps() }));
+		await d.page.keyboard.down('ArrowUp'); await waitFor(async () => (await d.state()).speed > 14, 20000);
+		const rolling = await d.F(() => window.__b333psLot.fx.count());
+		await d.page.keyboard.down('ArrowRight'); await d.page.keyboard.down('Space');
+		const drifting = await waitFor(() => d.F(() => { const L = window.__b333psLot; return L.state().drift && L.fx.count().marks > 6 && L.fx.count().puffs > 3; }), 8000);
+		const mid = await d.F(() => { const L = window.__b333psLot, c = L.fx.count(), a = L.fx.marks.geometry.attributes.position; return { ...c, y: a.getY(0), smoke: L.fx.smoke.count, calls: L.frames().calls }; });
+		await d.shot('lot_drift_smoke');
+		await d.page.keyboard.up('Space'); await d.page.keyboard.up('ArrowRight');
+		await waitFor(async () => (await d.state()).speed > 12 && !(await d.state()).drift, 20000);
+		const lit0 = await d.F(() => window.__b333psLot.brakeLamps().on);
+		await d.page.keyboard.up('ArrowUp'); await d.page.keyboard.down('KeyX');
+		const lit = await waitFor(() => d.F(() => window.__b333psLot.brakeLamps().on && window.__b333psLot.state().speed > 1), 4000);
+		await waitFor(async () => (await d.state()).speed < 0.3, 15000); await sleep(200);
+		const stopped = await d.F(() => window.__b333psLot.brakeLamps().on);
+		await d.page.keyboard.up('KeyX');
+		const gone = await waitFor(() => d.F(() => window.__b333psLot.fx.count().puffs === 0), 6000), after = await d.F(() => window.__b333psLot.fx.count());
+		A(fx0.marks === 0 && fx0.puffs === 0 && rolling.marks === 0 && rolling.puffs === 0, 'driving straight leaves nothing behind', J([fx0, rolling]));
+		A(drifting && mid.marks > 6 && mid.smoke > 0 && mid.y > 0.05 && mid.y < 0.07, 'a drift lays black marks on the ground behind the back wheels and throws up smoke (' + mid.marks + ' marks, ' + mid.puffs + ' puffs in the air)', J(mid));
+		A(gone && after.kept === Math.min(after.marks, 260) && after.kept > 6, 'the smoke clears in a moment; the marks stay on the road (the newest ' + 260 + ' of them)', J(after));
+		A(fx0.lamps.fits && fx0.lamps.quads === 2 && !fx0.lamps.on && !lit0 && lit && !stopped, 'his car has two brake lamps: dark while he drives, lit while he brakes, dark again at a stop (where the pedal is reverse)', J([fx0.lamps, lit0, lit, stopped]));
+		A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
+		await d.ctx.close();
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 
 await browser.close();

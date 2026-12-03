@@ -129,11 +129,16 @@ await startDrive({
 		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
 		// (and what stands on the open ground and along the main streets: trees and street lamps. Drawn only: not solid)
 		const planted = plantTown(R, plan, nearest, { sidewalk: CITY.SIDEWALK, riverHalf: CITY.RIVER_HALF });
+		const AWNING = ['#b03a2e', '#2e6fb0', '#3d8f5a', '#d9a53a', '#7a4a8a', '#c96a2a', '#e8e4da', '#2f3640'];
+		const eats = new Set(planPlaces(R, plan).restaurants.map((q) => plan.buildings[q.b]));
 		const built = buildTown(THREE, { buildings: plan.buildings, walls: plan.walls, trees: planted.trees, lamps: planted.lamps, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
 			body: (b) => LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6],
 			front: (b) => (b.kind === 'decker' ? '#f4f1e8' : '#2c3644'),
 			roof: (b) => (b.kind === 'decker' ? (b.tone % 2 ? '#5b5f66' : '#6b4f43') : b.name ? '#4d3a33' : '#3b3f46'),
 			wall: (w) => (w.kind === 'rail' ? '#d8dce2' : '#8b8f86'),
+			// (a restaurant's door is drawn with its sign, further down: none here)
+			door: (b) => (eats.has(b) ? null : b.kind === 'decker' ? ['#5a3a28', '#3d4a5c', '#6b2f2a', '#2f4a3a'][b.tone % 4] : b.kind === 'shop' ? '#9fb7c9' : '#4a4038'),
+			awning: (b) => AWNING[(b.tone * 5 + Math.round(Math.abs(b.x))) % AWNING.length],
 		} });
 		scene.add(built.group);
 
@@ -152,7 +157,7 @@ await startDrive({
 				fleet.add(c.id, c.x, 0.05, c.z, c.yaw, col.set(c.crash && Math.floor(c.crash.t * 3) % 2 ? '#ffb347' : CAR_TONE[c.tone % 8]));   // (a wrecked car's hazard lights: it blinks)
 				blobs.put(c.x, c.z, c.yaw, hx + 0.12, hz + 0.1);
 			});
-			fleet.end();
+			// (fleet.end() is in the page's frame, after the other players' cars have been added)
 		}
 
 		// ---- the other players (coop.js says where they are; coopmode.js is the room). Each is drawn where they said they
@@ -163,7 +168,7 @@ await startDrive({
 		const oLegs = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS), oTop = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS), oHead = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), OTHERS);
 		for (const m of [oBody, oCab, oLegs, oTop, oHead]) { m.frustumCulled = false; m.count = 0; scene.add(m); }
 		const oTags = new Map(), oSolid = new Map();   // seat -> a name over them; seat -> { body, kind }
-		let coopMode = null, others = [];             // others: who is drawn this frame [{ seat, name, x, z, yaw, foot, kind }]
+		let drawnOthers = { bodies: 0, cabs: 0 }, coopMode = null, others = [];             // others: who is drawn this frame [{ seat, name, x, z, yaw, foot, kind }]
 		function tagFor(p) {
 			let t = oTags.get(p.seat);
 			if (t && t.userData.name === p.name) return t;
@@ -188,13 +193,14 @@ await startDrive({
 			}
 		}
 		function drawOthers(t) {
-			let nb = 0, nc = 0, nf = 0;
+			let nb = 0, nc = 0, nf = 0, no = 0;
 			for (const tag of oTags.values()) tag.visible = false;
 			for (const o of others) {
 				const h = GHOST[o.kind] || GHOST.car, open = o.kind !== 'car';
 				Q.setFromAxisAngle(UP, o.yaw);
-				if (!o.figure) oBody.setMatrixAt(nb, M4.compose(V.set(o.x, 0.25 + h[1] * (open ? 1 : 0.6), o.z), Q, S3.set(h[0] * 2, h[1] * (open ? 2 : 1.2), h[2] * 2))); if (!o.figure) oBody.setColorAt(nb++, col.set(o.colour));
-				if (!open && !o.figure) { oCab.setMatrixAt(nc, M4.compose(V.set(o.x - Math.sin(o.yaw) * 0.25, 0.25 + h[1] * 1.2 + 0.28, o.z - Math.cos(o.yaw) * 0.25), Q, S3.set(h[0] * 1.75, 0.56, h[2] * 1.05))); oCab.setColorAt(nc++, col.set('#23303d')); }
+				// (a car is drawn as the car it is, with the traffic's own shapes, owncar.js; anything open is a plain body under its rider)
+				if (!o.figure && !open) { fleet.addModel(o.shape || 'yaris', o.x, 0.05, o.z, o.yaw, col.set(o.colour)); nb++; nc++; }
+				else if (!o.figure) { oBody.setMatrixAt(no, M4.compose(V.set(o.x, 0.25 + h[1], o.z), Q, S3.set(h[0] * 2, h[1] * 2, h[2] * 2))); oBody.setColorAt(no++, col.set(o.colour)); nb++; }
 				// themselves: on foot where they walk, or riding on anything that is not a car
 				const who = o.foot || (open ? { x: o.x, z: o.z, yaw: o.yaw } : null);
 				if (who) {
@@ -205,7 +211,7 @@ await startDrive({
 				}
 				const tag = tagFor(o), over = o.foot || o; tag.visible = true; tag.position.set(over.x, o.foot ? 2.9 : 3.4, over.z);
 			}
-			oBody.count = nb; oCab.count = nc; for (const m of [oLegs, oTop, oHead]) m.count = nf;
+			oBody.count = no; oCab.count = 0; drawnOthers = { bodies: nb, cabs: nc }; for (const m of [oLegs, oTop, oHead]) m.count = nf;
 			for (const m of [oBody, oCab, oLegs, oTop, oHead]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
 		}
 
@@ -495,7 +501,7 @@ await startDrive({
 			if (!co) { O.follow = false; O.askFor = null; placeOthers(); return; }
 			coTick++;
 			const look = rideOf(save).look;
-			co.tick({ region: REGION, x: p.x, z: p.z, yaw: car.heading(), v: Math.hypot(v.x, v.z), foot: onFoot ? { x: onFoot.x, z: onFoot.z, yaw: onFoot.yaw } : null, called: O.called || O.over, day: save.day, clock: O.clock, kind: look.kind, colour: look.colour });
+			co.tick({ region: REGION, x: p.x, z: p.z, yaw: car.heading(), v: Math.hypot(v.x, v.z), foot: onFoot ? { x: onFoot.x, z: onFoot.z, yaw: onFoot.yaw } : null, called: O.called || O.over, day: save.day, clock: O.clock, kind: look.kind, colour: look.colour, shape: look.shape || (look.own ? 'yaris' : '') });
 			const mine = co.maker(REGION) === co.seat;
 			O.follow = !mine; O.askFor = mine ? null : (id) => { co.ask(REGION, id); askedAt = coTick; };
 			if (mine && O.hidden.size) O.hidden.clear();
@@ -727,9 +733,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
+			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

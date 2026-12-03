@@ -420,6 +420,8 @@ export function buildFleet(THREE, max, doc = globalThis.document) {
 		bodies: kinds.map((k) => k.mesh), models: names, wheels,
 		modelOf: (n) => TRAFFIC_MODELS[((n % TRAFFIC_MODELS.length) + TRAFFIC_MODELS.length) % TRAFFIC_MODELS.length],
 		begin() { nw = 0; for (const k of kinds) k.n = 0; },
+		/** One car of a named model (someone playing with you, in the car they drive): add(n, ...) with the model said. */
+		addModel(model, x, y, z, yaw, colour) { const i = names.indexOf(model); return this.add(i < 0 ? TRAFFIC_MODELS.indexOf('yaris') : TRAFFIC_MODELS.indexOf(names[i]), x, y, z, yaw, colour); },
 		/** Car number n stands on the road at height y, facing yaw. */
 		add(n, x, y, z, yaw, colour) {
 			const k = kinds[names.indexOf(this.modelOf(n))]; if (k.n >= max) return;
