@@ -269,7 +269,7 @@ function skinOf(THREE, S, STEP) {
 	for (const s of [-1, 1]) {
 		const base = pos.length / 3;
 		for (let i = 0; i <= N; i++) {
-			const z = Math.min(F, B + i * STEP), r = ring(z), w = wide(z);
+			const z = B + (F - B) * i / N, r = ring(z), w = wide(z);
 			r.forEach(([x, h], k) => { pos.push(s * x * w, h + G, z); uv.push(px(z) / PW, py(k) / PH); if (!x) centre.push(pos.length / 3 - 1); });
 		}
 		for (let i = 0; i < N; i++) for (let k = 0; k < LEVELS; k++) {
@@ -300,9 +300,9 @@ export function buildFleet(THREE, max, doc = globalThis.document) {
 	tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
 	const mat = new THREE.MeshLambertMaterial({ map: tex });
 	mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#if defined( USE_COLOR )\n\tdiffuseColor.rgb *= mix( vec3( 1.0 ), vColor, smoothstep( 0.86, 0.97, min( diffuseColor.r, min( diffuseColor.g, diffuseColor.b ) ) ) );\n#endif'); };
-	const body = new THREE.InstancedMesh(skinOf(THREE, SH, 0.1), mat, max);
+	const body = new THREE.InstancedMesh(skinOf(THREE, SH, 0.19), mat, max)   // (cut coarser than his: there are many, seen from a way off);
 	// a wheel: the tyre, and a grey hub that shows on its outer face
-	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 12), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 8), [0.42, 0.44, 0.47]]];
+	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 10), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 6), [0.42, 0.44, 0.47]]];
 	const wp = [], wn = [], wc = [], wi = []; let at = 0;
 	for (const [g, c] of parts) { g.rotateZ(Math.PI / 2); wp.push(...g.attributes.position.array); wn.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) wc.push(...c); for (const i of g.index.array) wi.push(i + at); at += g.attributes.position.count; g.dispose(); }
 	const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(wn, 3)); wg.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); wg.setIndex(wi);

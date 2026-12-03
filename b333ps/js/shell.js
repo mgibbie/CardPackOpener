@@ -70,7 +70,13 @@ export async function startDrive({ hook, makePlace }) {
 	// ---------------------------------------------------------------- the world, and what is drawn in any place
 	const world = makeWorld(RAPIER, tuneNow());
 	const canvas = $('b3-canvas');
-	const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
+	// A machine with no graphics card draws with its processor (a test machine does; so does a browser with hardware
+	// acceleration off). There every pixel is dear: no smoothing of edges, and fewer pixels. And on anything that turns
+	// out slow, the picture is drawn smaller a step at a time until it keeps up (below, in the loop).
+	let soft = false;
+	try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'), ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); soft = /swiftshader|llvmpipe|software|basic render/i.test(ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : ''); const lose = gl && gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) { soft = false; }
+	let sharp = soft ? 0.6 : 1;   // (the share of the screen's own pixels that are drawn, each way)
+	const renderer = new THREE.WebGLRenderer({ canvas, antialias: !soft, stencil: true, powerPreference: 'high-performance' });
 	const scene = new THREE.Scene();
 	scene.background = new THREE.Color('#8fd3ff');
 	const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 700);
@@ -154,7 +160,7 @@ export async function startDrive({ hook, makePlace }) {
 	const wheelMesh = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(wheelGeo, flat('#15181d')); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.33, 10).rotateZ(Math.PI / 2), flat('#aeb4bb')); cap.visible = false; m.add(cap); scene.add(m); return m; });   // (cap: a silver hubcap, on his own car)
 	const qCar = new THREE.Quaternion(), qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
 
-	function fit() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+	function fit() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1) * sharp); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 	addEventListener('resize', fit); fit();
 
 	let camYaw = place.start.yaw; const camPos = new THREE.Vector3(place.start.x, 6, place.start.z - 30), look = new THREE.Vector3();
@@ -369,7 +375,8 @@ export async function startDrive({ hook, makePlace }) {
 		const got = mode === 'drive' && run ? run.tick(car) : null;
 		if (got) { tips += got.pay; pop(got.rating + '!  ' + got.secs.toFixed(1) + ' s  +$' + got.pay.toFixed(2)); sfx.coin(); }
 	}
-	let acc = 0, last = performance.now(), frames = 0, slow = 0, drawMs = 0;
+	let acc = 0, last = performance.now(), frames = 0, slow = 0, drawMs = 0, pace = 16, lagging = 0;
+	const SHARP = { SLOW: 45, FOR: 90, STEP: 0.15, LEAST: 0.45 };   // frames slower than SLOW ms, FOR that many running: draw a STEP smaller, never under LEAST
 	// While the Games switcher is up (site/switcher.js) the game neither runs nor draws. The switcher reads a controller
 	// once a frame: a city that takes a tenth of a second to draw would make it miss a quick press of the d-pad.
 	let away = false;
@@ -378,6 +385,9 @@ export async function startDrive({ hook, makePlace }) {
 	function frame(now) {
 		if (away) { requestAnimationFrame(frame); return; }
 		const dt = Math.min(250, now - last); last = now;
+		// (keeping up: if frames have been slow for a good while, fewer pixels from here on. It never goes back up:
+		// a picture that sharpens and blurs by turns is worse than one that stays a little soft)
+		if (!paused && dt < 250) { pace = pace * 0.9 + dt * 0.1; lagging = pace > SHARP.SLOW ? lagging + 1 : 0; if (lagging >= SHARP.FOR && sharp > SHARP.LEAST) { sharp = Math.max(SHARP.LEAST, sharp - SHARP.STEP); lagging = 0; fit(); } }
 		if (!paused) { acc += dt; let n = 0; while (acc >= DT * 1000 && n < 5) { tick(input()); tapped = false; acc -= DT * 1000; n++; } if (n === 5) acc = 0; }
 		const t0 = performance.now();
 		draw();
@@ -387,7 +397,7 @@ export async function startDrive({ hook, makePlace }) {
 	}
 	const page = {
 		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
-		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
+		frames: () => ({ frames, slow, drawMs, pace, soft, sharp, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
 		lookFrom(yaw) { camYaw = yaw; },   // (a test that puts him somewhere puts the camera behind him too)
