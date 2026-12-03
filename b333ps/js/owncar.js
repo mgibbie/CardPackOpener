@@ -108,9 +108,9 @@ function paint(doc, colour, hood) {
 }
 
 // ---------------------------------------------------------------- the skin
-export function buildOwnCar(THREE, look = {}, doc = globalThis.document) {
-	const colour = look.colour || '#c6cbd1', hood = look.hood || '#16181b';
-	const STEP = 0.05, N = Math.round((FRONT - BACK) / STEP), pos = [], uv = [], idx = [], centre = [];
+/** The skin's shape alone: { geo } (step: how far apart the rings are cut). */
+function skinOf(THREE, STEP) {
+	const N = Math.round((FRONT - BACK) / STEP), pos = [], uv = [], idx = [], centre = [];
 	// two halves (s: -1 the car's right, +1 its left), each ring 11 points; the same paint on both
 	for (const s of [-1, 1]) {
 		const base = pos.length / 3;
@@ -133,6 +133,43 @@ export function buildOwnCar(THREE, look = {}, doc = globalThis.document) {
 	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
 	geo.computeVertexNormals();
 	{ const n = geo.attributes.normal; for (const i of centre) { const y = n.getY(i), z = n.getZ(i), l = Math.hypot(y, z) || 1; n.setXYZ(i, 0, y / l, z / l); } }   // (no crease down the middle of the roof)
+	return geo;
+}
+
+/**
+ * The other cars on the road, all drawn in two goes: small hatchbacks of the same cut as his, each in its own colour
+ * (the paint is white; a car's colour is laid over the paint only, so its glass, lamps and tyres stay what they are).
+ *   buildFleet(THREE, max) -> { body, wheels (4 a car), set(i, x, y, z, yaw, colour (a THREE.Color), tall), show(n) }
+ */
+export function buildFleet(THREE, max, doc = globalThis.document) {
+	const tex = new THREE.CanvasTexture(paint(doc, '#ffffff', '#ffffff'));
+	tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+	const mat = new THREE.MeshLambertMaterial({ map: tex });
+	mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#if defined( USE_COLOR )\n\tdiffuseColor.rgb *= mix( vec3( 1.0 ), vColor, smoothstep( 0.86, 0.97, min( diffuseColor.r, min( diffuseColor.g, diffuseColor.b ) ) ) );\n#endif'); };
+	const body = new THREE.InstancedMesh(skinOf(THREE, 0.1), mat, max);
+	// a wheel: the tyre, and a grey hub that shows on its outer face
+	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 12), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 8), [0.42, 0.44, 0.47]]];
+	const wp = [], wn = [], wc = [], wi = []; let at = 0;
+	for (const [g, c] of parts) { g.rotateZ(Math.PI / 2); wp.push(...g.attributes.position.array); wn.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) wc.push(...c); for (const i of g.index.array) wi.push(i + at); at += g.attributes.position.count; g.dispose(); }
+	const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(wn, 3)); wg.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); wg.setIndex(wi);
+	const wheels = new THREE.InstancedMesh(wg, new THREE.MeshLambertMaterial({ vertexColors: true }), max * 4);
+	for (const m of [body, wheels]) { m.frustumCulled = false; m.count = 0; }
+	const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0);
+	return {
+		body, wheels,
+		/** Car i stands on the road at height y, facing yaw. tall: how much taller than his it is (1: the same). */
+		set(i, x, y, z, yaw, colour, tall = 1) {
+			Q.setFromAxisAngle(UP, yaw);
+			body.setMatrixAt(i, M.compose(V.set(x, y - G * tall, z), Q, S.set(1, tall, 1))); body.setColorAt(i, colour);
+			let k = 0; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { V.set(sx * 0.82, 0.36, sz * WHEEL_Z).applyQuaternion(Q); wheels.setMatrixAt(i * 4 + k++, M.compose(V.set(V.x + x, V.y + y, V.z + z), Q, ONE)); }
+		},
+		show(n) { body.count = n; wheels.count = n * 4; body.instanceMatrix.needsUpdate = wheels.instanceMatrix.needsUpdate = true; if (body.instanceColor) body.instanceColor.needsUpdate = true; },
+	};
+}
+
+export function buildOwnCar(THREE, look = {}, doc = globalThis.document) {
+	const colour = look.colour || '#c6cbd1', hood = look.hood || '#16181b';
+	const geo = skinOf(THREE, 0.05);
 	const canvas = paint(doc, colour, hood), tex = new THREE.CanvasTexture(canvas);
 	tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
 	const skin = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex }));
