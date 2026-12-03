@@ -1,0 +1,73 @@
+// b333ps/js/person.js — someone who ordered, standing at their door. (Owner, 2026-12-03: "generic character models to be
+// the orderers".) One plain figure, made different sixty ways by its `look` (people.js): skin, hair and how it is worn,
+// what they have on, how tall and how broad, glasses or not. Made by code from simple shapes; nothing is copied.
+//
+//   makePerson(THREE, look, sex) -> { group, wave(t), parts, dispose() }
+//     group     stands on the ground at its own origin, facing its +Z. Two meshes: the figure, and the arm that waves
+//     wave(t)   once a frame: the arm goes to and fro
+//     parts     how many shapes went into it (a test counts them)
+export const PERSON = Object.freeze({ HEIGHT: 1.76 });
+
+export function makePerson(THREE, look = {}, sex = 'm') {
+	const L = { skin: '#e8bd96', hair: '#4a3526', style: sex === 'f' ? 'long' : 'short', top: '#4a8fc9', legs: '#3b4a63', tall: 1, wide: 1, glasses: false, skirt: false, ...look };
+	const pos = [], nor = [], col = [], idx = [], c = new THREE.Color(), M = new THREE.Matrix4(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();
+	let parts = 0;
+	/** A shape, in a colour, moved to (x, y, z), scaled, and turned about X. */
+	const add = (g, colour, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0) => {
+		M.makeRotationX(rx).scale(V.set(sx, sy, sz)); M.setPosition(x, y, z); N3.getNormalMatrix(M); c.set(colour);
+		const at = pos.length / 3, p = g.attributes.position, n = g.attributes.normal;
+		for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).applyMatrix4(M); pos.push(V.x, V.y, V.z); V.fromBufferAttribute(n, i).applyMatrix3(N3).normalize(); nor.push(V.x, V.y, V.z); col.push(c.r, c.g, c.b); }
+		for (const i of g.index.array) idx.push(i + at);
+		g.dispose(); parts++;
+	};
+	const ball = (r) => new THREE.SphereGeometry(r, 10, 8), tube = (r0, r1, h) => new THREE.CylinderGeometry(r0, r1, h, 9), slab = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+	const w = L.wide, f = sex === 'f', sh = (f ? 0.17 : 0.2) * w, hip = (f ? 0.165 : 0.16) * w;
+	// the feet and legs (in a skirt the legs are bare below it)
+	for (const s of [-1, 1]) {
+		add(slab(0.1, 0.07, 0.25), '#22252b', s * 0.085, 0.035, 0.035);
+		add(tube(0.075, 0.06, 0.8), L.skirt ? L.skin : L.legs, s * 0.085, 0.46, 0);
+	}
+	if (L.skirt) add(tube(hip * 1.02, hip * 1.55, 0.44), L.legs, 0, 0.7, 0, 1, 1, 0.8);
+	// the body: broader at the shoulder than the waist, and flatter front to back than it is wide
+	add(tube(sh, hip, 0.58), L.top, 0, 1.15, 0, 1, 1, 0.62);
+	add(ball(sh * 0.98), L.top, 0, 1.43, 0, 1, 0.34, 0.62);                       // the shoulders
+	add(tube(0.055, 0.06, 0.1), L.skin, 0, 1.5, 0);                                // the neck
+	// the arm that hangs (the other one waves: it is its own mesh, below)
+	add(tube(0.052, 0.045, 0.56), L.top, -(sh + 0.045), 1.14, 0); add(ball(0.052), L.skin, -(sh + 0.045), 0.83, 0);
+	// the head, the eyes
+	const HY = 1.64;
+	add(ball(0.15), L.skin, 0, HY, 0, 0.94, 1.1, 1);
+	for (const s of [-1, 1]) add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143);
+	if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
+	// the hair: a cap of it over the top and back of the head, and then how it is worn
+	const cap = (r, colour, down = 0.5) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, -0.22);
+	const style = L.style;
+	if (style === 'cap') { cap(0.158, L.top, 0.46); add(slab(0.22, 0.02, 0.15), L.top, 0, HY + 0.075, 0.2); add(slab(0.3, 0.07, 0.1), L.hair, 0, HY - 0.04, -0.11); }
+	else if (style === 'buzz') cap(0.154, L.hair, 0.45);
+	else if (style === 'curly') { cap(0.156, L.hair, 0.5); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(ball(0.062), L.hair, Math.sin(a) * 0.115, HY + 0.11 + (i % 2) * 0.03, Math.cos(a) * 0.1 - 0.03); } add(ball(0.07), L.hair, 0, HY + 0.17, -0.02); }
+	else {
+		cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);
+		if (style === 'side') add(slab(0.2, 0.05, 0.08), L.hair, 0.04, HY + 0.13, 0.11, 1, 1, 1, 0.3);            // swept across the brow
+		if (style === 'long') { add(slab(0.3, 0.42, 0.09), L.hair, 0, HY - 0.16, -0.12); for (const s of [-1, 1]) add(slab(0.05, 0.3, 0.14), L.hair, s * 0.14, HY - 0.1, -0.04); }
+		if (style === 'bob') { add(slab(0.31, 0.2, 0.1), L.hair, 0, HY - 0.05, -0.11); for (const s of [-1, 1]) add(slab(0.05, 0.2, 0.17), L.hair, s * 0.145, HY - 0.04, -0.03); }
+		if (style === 'tail') { add(ball(0.05), L.hair, 0, HY + 0.07, -0.17); add(tube(0.04, 0.02, 0.3), L.hair, 0, HY - 0.08, -0.2, 1, 1, 1, 0.25); }
+		if (style === 'bun') add(ball(0.075), L.hair, 0, HY + 0.17, -0.09);
+	}
+	const geo = new THREE.BufferGeometry();
+	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
+	const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), body = new THREE.Mesh(geo, mat);
+	// the arm that waves: it hangs from the shoulder, so it turns about its own top
+	const ap = [], an = [], ac = [], ai = [];
+	{
+		const sleeve = tube(0.045, 0.052, 0.5), hand = ball(0.055), put = (g, colour, y) => { c.set(colour); const at = ap.length / 3, p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { ap.push(p.getX(i), p.getY(i) + y, p.getZ(i)); an.push(n.getX(i), n.getY(i), n.getZ(i)); ac.push(c.r, c.g, c.b); } for (const i of g.index.array) ai.push(i + at); g.dispose(); parts++; };
+		put(sleeve, L.top, 0.25); put(hand, L.skin, 0.54);
+	}
+	const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3)); ag.setAttribute('normal', new THREE.Float32BufferAttribute(an, 3)); ag.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3)); ag.setIndex(ai);
+	const arm = new THREE.Mesh(ag, mat); arm.position.set(sh + 0.045, 1.4, 0);
+	const group = new THREE.Group(); group.add(body, arm); group.scale.set(1, L.tall, 1); group.userData.look = L;
+	return {
+		group, parts, arm,
+		wave(t) { arm.rotation.z = -0.55 + Math.sin(t * 7) * 0.45; },
+		dispose() { geo.dispose(); ag.dispose(); mat.dispose(); },
+	};
+}
