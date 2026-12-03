@@ -48,9 +48,16 @@ body.b3-touch-on #b3-touch { display: block; }
 .b3-tb.b3-down { filter: brightness(1.5); }
 body.b3-touch-on #b3-speed { bottom: 150px; font-size: 40px; }
 body.b3-touch-on #b3-meter { bottom: 198px; }
+/* on foot he is not a car: no pedals, no speed, no boost meter, and the wheel is a round stick */
+body.b3-foot .b3-tb-gas, body.b3-foot .b3-tb-brake, body.b3-foot #b3-speed, body.b3-foot #b3-meter { display: none; }
+body.b3-foot #b3-pedals { grid-template-columns: 92px; }
+body.b3-foot .b3-tb-drift { height: 92px; }
+body.b3-foot #b3-wheel { width: 132px; height: 132px; border-radius: 50%; }
 @media (orientation: portrait) {
 	#b3-wheel { width: 128px; }
 	#b3-pedals { grid-template-columns: 58px 58px 72px; }
+	.b3-tb { font-size: 16px; padding: 0; }
+	body.b3-foot .b3-tb-drift { font-size: 20px; }
 	#b3-task { font-size: 17px; top: 52px; max-width: 92vw; }
 }
 #b3-back-btn { position: fixed; right: 84px; top: 10px; z-index: 5; padding: 6px 14px; font-size: 18px; }
