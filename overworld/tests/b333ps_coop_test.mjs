@@ -51,7 +51,7 @@ const J = JSON.stringify, { COOP } = CO;
 	for (const s of [0, 1, 2]) C.push(CO.makeCoop({ seat: s, name: ['alice', 'bob', 'carol'][s], send: send(s), now: () => t }));
 	const events = [[], [], []];
 	const flush = () => { for (const w of wires.splice(0)) for (const s of [0, 1, 2]) if (s !== w.from) events[s].push(...C[s].receive(w.from, w.d)); };
-	const me = (s, more) => ({ region: 'pawtucket', x: 10 * s, z: 0, yaw: 0, v: 0, foot: null, called: false, day: 3 + s, clock: 100 * (s + 1), kind: 'car', colour: '#18b6a6', ...more });
+	const me = (s, more) => ({ region: 'pawtucket', x: 10 * s, z: 0, yaw: 0, v: 0, foot: null, called: false, day: 3 + s, clock: 100 * (s + 1), kind: 'car', colour: '#c6cbd1', ...more });
 	let sent = 0, longest = 0;
 	const step = (n, pose) => { for (let i = 0; i < n; i++) { t += 1000 / 60; for (const s of [0, 1, 2]) C[s].tick(pose(s, i)); sent += wires.length; for (const w of wires) longest = Math.max(longest, w.len); flush(); } };
 	step(60, (s) => me(s));
@@ -90,7 +90,7 @@ const J = JSON.stringify, { COOP } = CO;
 	A(quiet && J(C[2].peers) === before, 'nonsense from the wire, or from a seat that is not one, changes nothing');
 	C[2].receive(1, { t: 'p', r: 'pawtucket', x: 1, z: 2, y: 0, l: 'tank', o: 'red', n: 'x'.repeat(500), d: -4, k: 'q' });
 	const odd = C[2].peers.find((p) => p.seat === 1);
-	A(odd.kind === 'car' && odd.colour === '#18b6a6' && odd.name.length === 40, 'a vehicle that is not one is a car; a colour that is not one is the hatchback\'s; a name is cut to 40');
+	A(odd.kind === 'car' && odd.colour === '#c6cbd1' && odd.name.length === 40, 'a vehicle that is not one is a car; a colour that is not one is the hatchback\'s; a name is cut to 40');
 	// silence, and a closed wire
 	t += COOP.STALE + 100; step(1, (s) => (s === 1 ? null : me(s)) || me(1));
 	C[0].lobby([{ seat: 0, name: 'alice' }, { seat: 1, name: 'bob' }]);

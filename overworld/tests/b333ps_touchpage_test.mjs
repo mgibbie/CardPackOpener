@@ -9,6 +9,8 @@
 //                     Upright it was squeezed into half the screen's width, five lines deep, over the map, and Back to
 //                     start sat on the money; on its side it ran under Back to start. Now nothing on the dashboard is
 //                     on anything else, either way up
+//   his car           (owner, the same day: "Beeps drives a silver Yaris with a black hood") the car a new save starts
+//                     in is silver, with a black hood over its nose. It was teal
 //   the panel         its notes were one paragraph, 45 lines deep on a phone, with Drive under all of it. Now Drive is
 //                     the first thing on it, the notes are short with a head each, and a controller's Down brings a
 //                     button further down into view
@@ -101,6 +103,15 @@ try {
 		for (let i = 0; i < things.length; i++) for (let k = i + 1; k < things.length; k++) if (!apart(lay[things[i]], lay[things[k]])) hits.push(things[i] + ' on ' + things[k]);
 		A(hits.length === 0 && things.every((t) => on(lay[t])) && lay.lines <= 7, 'a phone ' + name + ', an order in hand: the line across the top (' + lay.lines + ' lines), what the game says, the map, the money, the buttons and the pedals are all on the screen, none on another', J([hits, lay]));
 	}
+	// ---------- his car
+	const his = await F(() => {
+		const C = window.__b333psCity, hex = (m) => '#' + m.material.color.getHexString(), lum = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) + (n >> 8 & 255) + (n & 255)) / 3; }, sat = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]; return Math.max(...c) - Math.min(...c); };
+		const parts = C.carMesh.children.map((m) => ({ c: hex(m), part: m.userData.part || '', z: m.position.z, y: m.position.y, w: m.geometry.parameters.width, d: m.geometry.parameters.depth }));
+		const tub = parts[0], hood = parts.find((p) => p.part === 'hood'), top = Math.max(...parts.filter((p) => p.z > 0.6 && p.part !== 'hood' && p.w > 1).map((p) => p.y));
+		return { ride: C.ride().id, look: C.ride().look, tub: tub.c, tubLum: lum(tub.c), tubSat: sat(tub.c), hood, hoodLum: hood ? lum(hood.c) : -1, top, half: C.car.tune.hz };
+	});
+	A(his.ride === 'hatch' && his.tubLum > 150 && his.tubSat < 25, 'the car a new save starts in is silver (' + his.tub + ')', J(his));
+	A(his.hood && his.hoodLum < 40 && his.hood.w > 1.2 && his.hood.d > 0.6 && his.hood.z > 0.6 && his.hood.z < his.half && his.hood.y > his.top, 'with a black hood: over the nose, in front of the windscreen, on top of the bodywork', J(his));
 	// ---------- the panel
 	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 	await waitFor(() => F(() => innerWidth === 390), 10000);

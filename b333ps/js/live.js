@@ -66,7 +66,7 @@ export function cleanView(v, regions, kinds = ['car', 'moped', 'bike', 'board'])
 	const t = v.t.slice(-LIVE.KEEP).filter((p) => Array.isArray(p) && p.length === 3 && p.every(fin) && Math.abs(p[0]) < 1e5 && Math.abs(p[1]) < 1e5);
 	return {
 		v: 1, r: v.r, n: v.n, t,
-		ride: typeof v.ride === 'string' ? v.ride.slice(0, 24) : 'hatch', kind: kinds.includes(v.k) ? v.k : 'car', colour: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#18b6a6',
+		ride: typeof v.ride === 'string' ? v.ride.slice(0, 24) : 'hatch', kind: kinds.includes(v.k) ? v.k : 'car', colour: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#c6cbd1',
 		foot: Array.isArray(v.f) && v.f.length === 3 && v.f.every(fin) ? { x: v.f[0], z: v.f[1], yaw: v.f[2] } : null,
 		task: typeof v.task === 'string' ? v.task.slice(0, LIVE.TASK_MAX) : '', cash: fin(v.cash) && v.cash >= 0 ? v.cash : 0,
 		day: Number.isInteger(v.day) && v.day > 0 ? v.day : 1, clock: Number.isInteger(v.clock) && v.clock >= 0 ? v.clock : 0,

@@ -30,7 +30,7 @@ export const VEHICLES = F([
 		tune: F({ top: 23, reverseTop: 5, engine: 7600, hx: 0.36, hy: 0.3, hz: 0.9, track: 0.34, base: 0.65, radius: 0.26, rest: 0.26, travel: 0.2, stiffness: 65, compression: 4.6, relaxation: 6.2, low: 0.45, steerHigh: 7, boostForce: 4500, down: 0.5 }),
 		look: F({ kind: 'moped', colour: '#7fb7c9', seat: -0.36, back: -0.3, pose: 'drive', two: true, wheelW: 0.5 }) }),
 	F({ id: 'hatch', name: 'Tired Hatchback', step: 0, price: 0, pace: 1, says: 'Yours. 190,000 miles and a check-engine light with tenure.',
-		tune: F({}), look: F({ kind: 'car', colour: '#18b6a6' }) }),
+		tune: F({}), look: F({ kind: 'car', colour: '#c6cbd1', hood: '#16181b' }) }),   // (owner, 2026-12-02: Beeps's own car is a silver hatchback with a black hood)
 	F({ id: 'sedan', name: 'Nana\'s Sedan', step: 6, price: 900, pace: 1, says: 'Garage kept. Smells of butterscotch. Quicker than the hatchback.',
 		tune: F({ top: 42, engine: 10800, grip: 2.4, hz: 2.1, base: 1.42 }), look: F({ kind: 'car', colour: '#b9a58a' }) }),
 	F({ id: 'hot', name: 'Hot Hatch', step: 10, price: 2500, pace: 1, says: 'Turns in hard and charges a drift sooner.',

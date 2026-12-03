@@ -48,7 +48,7 @@ export function makeCoop({ seat, name, send, now }) {
 			me = { region: m.region, called: !!m.called, day: m.day, clock: m.clock };
 			if (n++ % COOP.SEND_EVERY) return;
 			const r2 = (v) => Math.round(v * 100) / 100;
-			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#18b6a6', n: name });
+			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#c6cbd1', n: name });
 		},
 		receive(from, d) {
 			if (!Number.isInteger(from) || from < 0 || from >= COOP.SEATS || from === seat || !d || typeof d !== 'object') return [];
@@ -59,7 +59,7 @@ export function makeCoop({ seat, name, send, now }) {
 				let p = peers.get(from); const isNew = !p, region = str(d.r, 24);
 				if (!p || p.region !== region) p = { seat: from, was: [at] };   // (a new map: nothing to glide from)
 				else { p.was.push(at); if (p.was.length > 5) p.was.shift(); }
-				Object.assign(p, { name: str(d.n, 40) || names.get(from) || 'P' + (from + 1), region, called: !!d.c, day: Number.isInteger(d.d) && d.d > 0 ? d.d : 1, clock: Number.isInteger(d.k) && d.k >= 0 ? d.k : 0, heard: t, kind: KINDS.includes(d.l) ? d.l : 'car', colour: /^#[0-9a-f]{6}$/i.test(d.o) ? d.o : '#18b6a6' });
+				Object.assign(p, { name: str(d.n, 40) || names.get(from) || 'P' + (from + 1), region, called: !!d.c, day: Number.isInteger(d.d) && d.d > 0 ? d.d : 1, clock: Number.isInteger(d.k) && d.k >= 0 ? d.k : 0, heard: t, kind: KINDS.includes(d.l) ? d.l : 'car', colour: /^#[0-9a-f]{6}$/i.test(d.o) ? d.o : '#c6cbd1' });
 				peers.set(from, p);
 				return isNew ? [{ k: 'hello', seat: from, name: p.name }] : [];
 			}
