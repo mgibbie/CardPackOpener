@@ -11,6 +11,10 @@
 //                     on anything else, either way up
 //   his car           (owner, the same day: "Beeps drives a silver Yaris with a black hood") the car a new save starts
 //                     in is silver, with a black hood over its nose. It was teal
+//                     (the next day: "Make the car look more like" it) and it has that car's shape: the hood slopes
+//                     down to the nose, the windscreen leans back, the hatch leans in under a lip, the bumpers are
+//                     silver, the tail lights are tall on the corners, and it has mirrors and silver hubcaps. It was
+//                     the same box as every other car
 //   the panel         its notes were one paragraph, 45 lines deep on a phone, with Drive under all of it. Now Drive is
 //                     the first thing on it, the notes are short with a head each, and a controller's Down brings a
 //                     button further down into view
@@ -106,12 +110,23 @@ try {
 	// ---------- his car
 	const his = await F(() => {
 		const C = window.__b333psCity, hex = (m) => '#' + m.material.color.getHexString(), lum = (h) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) + (n >> 8 & 255) + (n & 255)) / 3; }, sat = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255]; return Math.max(...c) - Math.min(...c); };
-		const parts = C.carMesh.children.map((m) => ({ c: hex(m), part: m.userData.part || '', z: m.position.z, y: m.position.y, w: m.geometry.parameters.width, d: m.geometry.parameters.depth }));
+		const parts = C.carMesh.userData.parts || C.carMesh.children.map((m) => ({ c: hex(m), part: m.userData.part || '', z: m.position.z, y: m.position.y, w: m.geometry.parameters.width, d: m.geometry.parameters.depth }));   // (his own car is drawn as one mesh a colour, and says what its boxes are)
 		const tub = parts[0], hood = parts.find((p) => p.part === 'hood'), top = Math.max(...parts.filter((p) => p.z > 0.6 && p.part !== 'hood' && p.w > 1).map((p) => p.y));
 		return { ride: C.ride().id, look: C.ride().look, tub: tub.c, tubLum: lum(tub.c), tubSat: sat(tub.c), hood, hoodLum: hood ? lum(hood.c) : -1, top, half: C.car.tune.hz };
 	});
 	A(his.ride === 'hatch' && his.tubLum > 150 && his.tubSat < 25, 'the car a new save starts in is silver (' + his.tub + ')', J(his));
 	A(his.hood && his.hoodLum < 40 && his.hood.w > 1.2 && his.hood.d > 0.6 && his.hood.z > 0.6 && his.hood.z < his.half && his.hood.y > his.top, 'with a black hood: over the nose, in front of the windscreen, on top of the bodywork', J(his));
+	const shape = await F(async () => { const drawn = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+		const C = window.__b333psCity, hex = (m) => '#' + m.material.color.getHexString(), by = (n) => (C.carMesh.userData.parts || []).filter((p) => p.part === n);
+		const start = C.ride().id; C.setRide({ id: 'sedan', look: { kind: 'car', colour: '#7a1f2b' }, tune: {} }); await drawn();
+		const other = { parts: (C.carMesh.userData.parts || []).length, meshes: C.carMesh.children.length, caps: C.wheelMesh.filter((m) => m.children[0].visible).length };
+		C.setRide({ id: start, look: { kind: 'car', colour: '#c6cbd1', hood: '#16181b', own: true }, tune: {} }); await drawn();
+		return { hood: by('hood'), screen: by('windscreen'), hatch: by('hatch'), bumper: by('bumper'), mirror: by('mirror'), head: by('headlight'), tail: by('taillight'), lip: by('lip'), caps: C.wheelMesh.filter((m) => m.children[0].visible).length, tub: C.carMesh.userData.parts[0].c, meshes: C.carMesh.children.length, other };
+	}).catch((e) => ({ err: String(e) }));
+	await sleep(400);
+	A(!shape.err && shape.hood.length === 1 && shape.hood[0].rx > 0.1 && shape.screen.length === 1 && shape.screen[0].rx > 0.5 && shape.hatch.length === 1 && shape.hatch[0].rx < -0.5 && shape.lip.length === 1, 'his car has a hatchback\'s shape: the hood slopes down to the nose, the windscreen leans back, the hatch leans in under the roof\'s lip', J(shape));
+	A(!shape.err && shape.bumper.length === 2 && shape.bumper.every((b) => b.c === shape.tub) && shape.mirror.length === 2 && shape.head.length === 2 && shape.tail.length === 2 && shape.tail.every((t) => t.h > t.w && Math.abs(t.x) > 0.6) && shape.caps === 4 && shape.meshes <= 10, 'silver bumpers, two mirrors, headlights on the corners, tall tail lights and four silver hubcaps (drawn as ' + shape.meshes + ' meshes)', J(shape));
+	A(!shape.err && shape.other.parts === 0 && shape.other.meshes > 5 && shape.other.caps === 0, 'another car is not drawn as his (no hubcaps, none of his parts)', J(shape.other));
 	// ---------- the panel
 	await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 	await waitFor(() => F(() => innerWidth === 390), 10000);

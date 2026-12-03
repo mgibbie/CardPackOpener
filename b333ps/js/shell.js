@@ -53,7 +53,7 @@ export async function startDrive({ hook, makePlace }) {
 	let mine = {};
 	try { const j = JSON.parse(lsGet(KEY) || '{}'); for (const k of Object.keys(TUNE)) if (typeof j[k] === 'number' && Number.isFinite(j[k])) mine[k] = j[k]; } catch (e) { mine = {}; }
 	// (the vehicle's own numbers lie over those: the hatchback has none, so it is the car as tuned)
-	let rideTune = {}, skin = { kind: 'car', colour: '#c6cbd1', hood: '#16181b' }, carRef = null, rideId = 'hatch';
+	let rideTune = {}, skin = { kind: 'car', colour: '#c6cbd1', hood: '#16181b', own: true }, carRef = null, rideId = 'hatch';
 	const tuneNow = () => ({ ...TUNE, ...mine, ...rideTune });
 	// (the weather, sky.js: on a wet road the tyres hold less. It lies over whatever the numbers are, and is not one of them)
 	let wet = 1;
@@ -120,7 +120,7 @@ export async function startDrive({ hook, makePlace }) {
 	// what is driven, from boxes: a small hatchback (and the other cars are it in another colour and size), or one of the open ones
 	const carMesh = new THREE.Group(); scene.add(carMesh);
 	function buildRide() {
-		carMesh.clear(); carMesh.scale.y = skin.low ? 0.82 : 1;
+		carMesh.clear(); carMesh.userData.parts = null; carMesh.scale.y = skin.low ? 0.82 : 1;
 		const T = tuneNow(), body = flat(skin.colour), dark = flat('#1c2430'), glass = flat('#9fd8ff');
 		const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); carMesh.add(m); return m; };
 		const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -137,6 +137,7 @@ export async function startDrive({ hook, makePlace }) {
 			add(B(0.46, 0.4, 0.4), flat('#2ecc71'), 0, 0.3, -T.base - 0.1);
 			return;
 		}
+		if (skin.own) { buildOwn(T, body, B); return; }
 		add(new THREE.BoxGeometry(T.hx * 2, 0.5, T.hz * 2), body, 0, -0.02, 0);                       // the tub
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.1, 0.3, T.hz * 2 - 0.5), body, 0, 0.36, -0.1);        // the shoulders
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.3, 0.55, 1.9), glass, 0, 0.78, -0.35);                 // the cabin's glass
@@ -147,9 +148,57 @@ export async function startDrive({ hook, makePlace }) {
 		for (const sx of [-1, 1]) { add(new THREE.BoxGeometry(0.36, 0.16, 0.08), new THREE.MeshBasicMaterial({ color: '#fff7c2' }), sx * 0.55, 0.08, T.hz + 0.01); add(new THREE.BoxGeometry(0.36, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: '#ff3b30' }), sx * 0.55, 0.12, -T.hz - 0.01); }
 		add(new THREE.BoxGeometry(0.7, 0.42, 0.7), flat('#2ecc71'), 0, 1.36, -0.4);                   // the delivery bag on the roof
 	}
+	/** Beeps's own car (owner, 2026-12-03: "more like" his real one): a small, tall, egg-shaped silver hatchback. A short
+	 *  black hood that slopes down to the nose and runs on up into a raked windscreen, a roof that ends in a lip over
+	 *  an upright hatch, tall tail lights on the corners, bumpers in the body's colour, black mirrors and rub strips,
+	 *  and silver hubcaps (the wheels: skin.own, in draw). Boxes still, some of them leaning: thirty of them, so
+	 *  they are drawn as one mesh a colour (carMesh.userData.parts keeps what each was, for a test to read). */
+	function buildOwn(T, body, B) {
+		const made = [];
+		const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); made.push(m); return m; };
+		const W = T.hx * 2, hz = T.hz, black = flat(skin.hood || '#16181b'), trim = flat('#101215'), glass = flat('#7fb4d6'), lamp = (c) => new THREE.MeshBasicMaterial({ color: c });
+		const lean = (m, a, part) => { m.rotation.x = a; if (part) m.userData.part = part; return m; };
+		add(B(W, 0.5, hz * 2 - 0.16), body, 0, -0.02, 0);                                            // the tub
+		add(B(W - 0.04, 0.3, 2.75), body, 0, 0.36, -0.475);                                           // the shoulders, back from the windscreen's foot
+		const slope = Math.atan2(0.23, 1.04);
+		lean(add(B(W, 0.14, 1.07), body, 0, 0.34, 1.32), slope, 'wings');                            // the front wings, falling to the nose
+		lean(add(B(W - 0.2, 0.06, 1.05), black, 0, 0.43, 1.32), slope, 'hood');                      // the black hood on them
+		for (const z of [hz - 0.05, -hz + 0.05]) add(B(W + 0.06, 0.22, 0.22), body, 0, -0.16, z).userData.part = 'bumper';   // bumpers, in the body's colour
+		add(B(0.56, 0.05, 0.04), trim, 0, 0.13, hz - 0.02); add(B(1.0, 0.13, 0.04), trim, 0, -0.16, hz + 0.07);   // the slit of a grille, and the wide intake under it
+		add(B(0.42, 0.1, 0.03), lamp('#f3f3ee'), 0, -0.17, -hz - 0.07);                              // the number plate
+		// the cabin: glass all round, pillars in the body's colour, the windscreen leaning back and the hatch leaning in
+		add(B(W - 0.3, 0.5, 1.75), glass, 0, 0.76, -0.55);
+		add(B(W - 0.34, 0.26, 0.3), glass, 0, 0.64, 0.45);
+		const rake = Math.atan2(0.52, 0.55);
+		lean(add(B(W - 0.3, 0.05, 0.76), glass, 0, 0.76, 0.575), rake, 'windscreen');
+		for (const sx of [-1, 1]) lean(add(B(0.07, 0.07, 0.78), body, sx * (T.hx - 0.14), 0.77, 0.575), rake, 'pillar');
+		lean(add(B(W - 0.34, 0.05, 0.6), glass, 0, 0.785, -1.575), -Math.atan2(0.47, 0.35), 'hatch');
+		for (const sx of [-1, 1]) {
+			add(B(0.1, 0.52, 0.34), body, sx * (T.hx - 0.14), 0.76, -1.3);                            // the thick pillar at the back
+			add(B(0.04, 0.5, 0.08), trim, sx * (T.hx - 0.14), 0.76, -0.45);                           // the post between the doors
+			add(B(0.17, 0.1, 0.1), trim, sx * (T.hx + 0.07), 0.57, 0.5).userData.part = 'mirror';
+			add(B(0.03, 0.06, 1.9), trim, sx * (T.hx + 0.005), 0.04, -0.3);                           // the rub strip along the doors
+			add(B(0.34, 0.15, 0.32), lamp('#fff7c2'), sx * (T.hx - 0.22), 0.19, hz - 0.12).userData.part = 'headlight';   // big, on the corners, up beside the hood
+			add(B(0.2, 0.42, 0.12), lamp('#ff3b30'), sx * (T.hx - 0.1), 0.46, -hz + 0.1).userData.part = 'taillight';       // tall, on the corners
+		}
+		add(B(W - 0.24, 0.08, 1.75), body, 0, 1.05, -0.55);                                           // the roof
+		add(B(W - 0.4, 0.05, 0.22), body, 0, 1.04, -1.5).userData.part = 'lip';                      // and its lip over the hatch
+		add(B(0.7, 0.42, 0.7), flat('#2ecc71'), 0, 1.3, -0.5);                                        // the delivery bag on the roof
+		// one mesh a colour
+		const by = new Map();
+		for (const m of made) { const k = m.material.type + m.material.color.getHexString(); if (!by.has(k)) by.set(k, { mat: m.material, list: [] }); m.updateMatrix(); by.get(k).list.push(m.geometry.clone().applyMatrix4(m.matrix)); }
+		for (const { mat, list } of by.values()) {
+			const pos = [], nor = [], idx = []; let base = 0;
+			for (const g of list) { pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); for (const i of g.index.array) idx.push(i + base); base += g.attributes.position.count; g.dispose(); }
+			const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+			carMesh.add(new THREE.Mesh(g, mat));
+		}
+		carMesh.userData.parts = made.map((m) => ({ part: m.userData.part || '', c: '#' + m.material.color.getHexString(), rx: m.rotation.x, x: m.position.x, y: m.position.y, z: m.position.z, w: m.geometry.parameters.width, h: m.geometry.parameters.height, d: m.geometry.parameters.depth }));
+		for (const m of made) m.geometry.dispose();
+	}
 	buildRide();
 	const wheelGeo = new THREE.CylinderGeometry(1, 1, 0.3, 14); wheelGeo.rotateZ(Math.PI / 2);
-	const wheelMesh = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(wheelGeo, flat('#15181d')); scene.add(m); return m; });
+	const wheelMesh = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(wheelGeo, flat('#15181d')); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.33, 10).rotateZ(Math.PI / 2), flat('#aeb4bb')); cap.visible = false; m.add(cap); scene.add(m); return m; });   // (cap: a silver hubcap, on his own car)
 	const qCar = new THREE.Quaternion(), qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
 
 	function fit() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
@@ -160,7 +209,7 @@ export async function startDrive({ hook, makePlace }) {
 		const p = car.pose(), T = car.tune;
 		carMesh.position.set(p.x, p.y, p.z); qCar.set(p.qx, p.qy, p.qz, p.qw); carMesh.quaternion.copy(qCar);
 		const ws = car.wheels();
-		ws.forEach((w, i) => { const m = wheelMesh[i]; m.visible = !(skin.two && i % 2); if (skin.two && !(i % 2)) { const o = ws[i + 1]; w = { ...w, x: (w.x + o.x) / 2, y: (w.y + o.y) / 2, z: (w.z + o.z) / 2 }; } m.position.set(w.x, w.y, w.z); m.scale.set(skin.wheelW || 1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
+		ws.forEach((w, i) => { const m = wheelMesh[i]; m.visible = !(skin.two && i % 2); m.children[0].visible = !!skin.own; if (skin.two && !(i % 2)) { const o = ws[i + 1]; w = { ...w, x: (w.x + o.x) / 2, y: (w.y + o.y) / 2, z: (w.z + o.z) / 2 }; } m.position.set(w.x, w.y, w.z); m.scale.set(skin.wheelW || 1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
 		if (place.frame) place.frame(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p, car);
 		if (mode === 'drive') {   // on an open vehicle he is seen riding it
 			beeps.group.visible = skin.seat != null;
@@ -369,7 +418,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, camera, carMesh, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
