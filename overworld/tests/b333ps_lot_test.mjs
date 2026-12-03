@@ -68,8 +68,8 @@ try {
 	const d = await open({ width: 1280, height: 720 });
 	await sleep(600);
 	const s0 = await d.state();
-	const drawn = await d.F(() => { const c = document.getElementById('b3-canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); return { w: c.width, h: c.height, lost: g ? g.isContextLost() : true, hud: document.getElementById('b3-mph').textContent, task: document.getElementById('b3-task').textContent, touch: document.body.classList.contains('b3-touch-on') }; });
-	A(s0.grounded === 4 && Math.abs(s0.speed) < 0.3 && drawn.w >= 1280 && !drawn.lost && drawn.hud === '0' && /Stop on the green mark/.test(drawn.task) && !drawn.touch && d.errors.length === 0, 'the lot loads: the car sits on it, the view is drawn, the dashboard reads 0 mph, and there are no errors', J([s0, drawn, d.errors.slice(0, 3)]));
+	const drawn = await d.F(() => { const c = document.getElementById('b3-canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); return { w: c.width, h: c.height, cw: c.clientWidth, sharp: window.__b333psLot.frames().sharp, soft: window.__b333psLot.frames().soft, lost: g ? g.isContextLost() : true, hud: document.getElementById('b3-mph').textContent, task: document.getElementById('b3-task').textContent, touch: document.body.classList.contains('b3-touch-on') }; });
+	A(s0.grounded === 4 && Math.abs(s0.speed) < 0.3 && drawn.cw >= 1280 && Math.abs(drawn.w - Math.floor(1280 * drawn.sharp)) <= 1 && drawn.sharp >= 0.45 && drawn.sharp <= (drawn.soft ? 0.6 : 1) && !drawn.lost && drawn.hud === '0' && /Stop on the green mark/.test(drawn.task) && !drawn.touch && d.errors.length === 0, 'the lot loads: the car sits on it, the view is drawn, the dashboard reads 0 mph, and there are no errors', J([s0, drawn, d.errors.slice(0, 3)]));
 	await d.shot('lot_start');
 
 	// ---------- keyboard alone

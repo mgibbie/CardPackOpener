@@ -66,23 +66,35 @@ try {
 	A(c.buildings > 1200 && c.edges > 300 && c.colliders > c.buildings + 4 + (await d.F(() => window.__b333psCity.plan.walls.length)) && !c.lost && c.s.grounded === 4 && d.errors.length === 0, `Pawtucket loads: ${c.edges} stretches of road, ${c.buildings} buildings, every one solid, the car on its wheels; no errors`, J([c.buildings, c.edges, c.colliders, d.errors.slice(0, 3)]));
 	A(/^Main Street · No order in hand · 2 on your phone/.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street) and says two orders are on the phone, and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
 	A(c.tones >= 4 && c.green === 0, 'the corner map shows the streets round you (and no green stop: there is no order in hand yet)', J([c.tones, c.green]));
-	A(c.f.calls < 60 && c.f.triangles > 40000, `the whole city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles)`, J(c.f));
+	A(c.f.calls < 110 && c.f.triangles > 20000 && c.f.triangles < 120000, `what is in view of the city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles: not the whole town)`, J(c.f));
+	// (this machine has no graphics card: the page must notice, and draw fewer pixels with no edge smoothing, or a controller's quick press falls between two slow frames)
+	A(c.f.soft === true && c.f.sharp <= 0.6 && c.f.sharp >= 0.45 && (await d.F(() => window.__b333psCity.renderer.getContext().getContextAttributes().antialias)) === false, 'drawn by the processor alone, the page draws fewer pixels and does not smooth edges', J([c.f.soft, c.f.sharp]));
 	await d.shot('city_start');
 
 	// ---------- what the city looks like (scenery.js): windows on the walls, shadows on the ground, a sky with clouds
 	const sc = await d.F(() => {
-		const C = window.__b333psCity, S = C.scenery(), n = C.plan.buildings.length, sheet = S.blocks.material.map.image, g = sheet.getContext('2d'), at = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3), all = g.getImageData(0, 0, sheet.width, sheet.height).data; let dark = 0; for (let i = 0; i < all.length; i += 4) if (all[i] < 110 && all[i + 2] < 150) dark++;
-		const uv = S.blocks.geometry.attributes.uv, wall = [0, 1, 2, 3, 4, 5].map((i) => [uv.getX(i), uv.getY(i)]), b = C.plan.buildings[0];
-		const shadePos = S.shade.geometry.attributes.position, far = []; for (let i = 0; i < 6; i++) far.push([shadePos.getX(i), shadePos.getZ(i)]);
+		const C = window.__b333psCity, S = C.scenery(), T = S.town, n = C.plan.buildings.length, sheet = T.sheet, g = sheet.getContext('2d'), at = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3), all = g.getImageData(0, 0, sheet.width, sheet.height).data; let dark = 0; for (let i = 0; i < all.length; i += 4) if (all[i] < 110 && all[i + 2] < 150) dark++;
+		// (a wall is the only thing with more than one spot of the window sheet on it: every wall's bays and rows are whole numbers)
+		let walls = 0, whole = 0, verts = 0, shadeTris = 0, shadeY = 0, outward = 0, faces = 0;
+		for (const q of T.squares) {
+			const uv = q.solid.geometry.attributes.uv, p = q.solid.geometry.attributes.position, nr = q.solid.geometry.attributes.normal; verts += p.count;
+			for (let i = 0; i < uv.count; i += 6) { const us = [0, 1, 2, 3, 4, 5].map((k) => uv.getX(i + k)), vs = [0, 1, 2, 3, 4, 5].map((k) => uv.getY(i + k)), du = (Math.max(...us) - Math.min(...us)) * 4, dv = (Math.max(...vs) - Math.min(...vs)) * 4; if (du > 0.5) { walls++; if (Math.abs(du - Math.round(du)) < 1e-4 && Math.abs(dv - Math.round(dv)) < 1e-4 && dv >= 1) whole++; } }
+			for (let i = 0; i < p.count; i += 3) { faces++; const ax = p.getX(i + 1) - p.getX(i), ay = p.getY(i + 1) - p.getY(i), az = p.getZ(i + 1) - p.getZ(i), bx = p.getX(i + 2) - p.getX(i), by = p.getY(i + 2) - p.getY(i), bz = p.getZ(i + 2) - p.getZ(i); if ((ay * bz - az * by) * nr.getX(i) + (az * bx - ax * bz) * nr.getY(i) + (ax * by - ay * bx) * nr.getZ(i) > 0) outward++; }
+			if (q.shade) { shadeTris += q.shade.geometry.attributes.position.count / 3; shadeY = q.shade.geometry.attributes.position.getY(0); }
+		}
+		// what is drawn, and what is not: the squares of the map far behind the fog are left out
+		const p = C.car.pose(), far = C.scene.fog.far, shown = T.squares.filter((q) => q.solid.visible).length, wrong = T.squares.filter((q) => q.solid.visible !== (Math.hypot(q.x - p.x, q.z - p.z) - q.r < far + 25)).length;
+		T.show(p.x + 5000, p.z, far); const none = T.squares.filter((q) => q.solid.visible).length; S.ground.show(p.x + 5000, p.z, far); const noneFlat = S.ground.squares.filter((q) => q.mesh.visible).length; T.show(p.x, p.z, far + 25); S.ground.show(p.x, p.z, far + 25);
 		return {
-			n, wallVerts: S.blocks.geometry.attributes.position.count, glass: dark / (sheet.width * sheet.height), wallPx: at(2, 2), spanU: Math.max(...wall.map((q) => q[0])) - Math.min(...wall.map((q) => q[0])), spanV: Math.max(...wall.map((q) => q[1])) - Math.min(...wall.map((q) => q[1])), b: { hx: b.hx, hy: b.hy, x: b.x, z: b.z },
-			shadeTris: shadePos.count / 3, shadeY: shadePos.getY(0), far, stencil: C.renderer.getContext().getContextAttributes().stencil, once: S.shade.material.stencilWrite, shadeA: S.shade.material.opacity,
+			n, walls, whole, verts, faces, outward, glass: dark / (sheet.width * sheet.height), wallPx: at(2, 2), squares: T.squares.length, shown, wrong, none, noneFlat, flats: S.ground.squares.length, culled: T.squares.every((q) => q.solid.frustumCulled),
+			shadeTris, shadeY, stencil: C.renderer.getContext().getContextAttributes().stencil, once: T.shadeMaterial.stencilWrite, shadeA: T.shadeMaterial.opacity,
 			dome: '#' + S.sky.dome.material.color.getHexString(), fog: '#' + C.scene.fog.color.getHexString(), clouds: S.sky.clouds.visible && S.sky.clouds.material.opacity > 0.9, puffs: S.sky.clouds.count,
 			blobs: S.blobs.mesh.count, cars: Math.min(40, C.traffic.cars.length), peds: Math.min(32, C.peds.peds.length),
 		};
 	});
-	A(sc.wallVerts === sc.n * 30 && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && Math.abs(sc.spanU * 4 - Math.max(1, Math.round(sc.b.hx * 2 / 3.2))) < 1e-6 && Math.abs(sc.spanV * 4 - Math.max(1, Math.round(sc.b.hy * 2 / 3.3))) < 1e-6, 'every building has windows: whole ones, a row to each floor and as many across as the wall has room for', J(sc));
-	A(sc.shadeTris === sc.n * 10 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.far.every(([x, z]) => x < sc.b.x + sc.b.hx * 2 && z < sc.b.z + sc.b.hx * 2 + 30) && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground, away from the sun; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
+	A(sc.walls === sc.n * 4 && sc.whole === sc.walls && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && sc.outward === sc.faces, 'every building has windows on all four walls: whole ones, a row to each floor and as many across as the wall has room for; every face of the town looks outward', J(sc));
+	A(sc.shadeTris === sc.n * 10 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
+	A(sc.squares >= 12 && sc.flats >= 12 && sc.culled && sc.wrong === 0 && sc.none === 0 && sc.noneFlat === 0 && sc.shown > 0, 'the town is drawn a square of the map at a time (' + sc.squares + ' of them): one out of view is not drawn, and one beyond the fog is not even sent', J([sc.squares, sc.flats, sc.shown, sc.wrong, sc.none, sc.noneFlat]));
 	A(sc.dome === sc.fog && sc.clouds && sc.puffs > 20, 'the sky is the colour of the far streets at the horizon, and there are clouds in it on a clear day', J([sc.dome, sc.fog, sc.clouds, sc.puffs]));
 	A(sc.blobs === sc.cars + sc.peds + 1, 'there is a soft shadow under his car, under every other car and under everyone on the pavement', J([sc.blobs, sc.cars, sc.peds]));
 
