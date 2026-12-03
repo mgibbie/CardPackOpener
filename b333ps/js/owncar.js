@@ -349,7 +349,7 @@ function skinOf(THREE, S, STEP, extras = []) {
 	for (const s of [-1, 1]) {
 		const base = pos.length / 3;
 		for (let i = 0; i <= N; i++) {
-			const z = Math.min(F, B + i * STEP), r = ring(z), w = wide(z);
+			const z = B + (F - B) * i / N, r = ring(z), w = wide(z);
 			r.forEach(([x, h], k) => { pos.push(s * x * w, h + G, z); uv.push(px(z) / PW, py(k) / PH); if (!x) centre.push(pos.length / 3 - 1); });
 		}
 		for (let i = 0; i < N; i++) for (let k = 0; k < LEVELS; k++) {
@@ -401,14 +401,14 @@ export function buildFleet(THREE, max, doc = globalThis.document) {
 		const small = doc.createElement('canvas'); small.width = PW / 2; small.height = PH / 2; small.getContext('2d').drawImage(full, 0, 0, PW / 2, PH / 2);
 		const tex = new THREE.CanvasTexture(small); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
 		const mat = new THREE.MeshLambertMaterial({ map: tex }); mat.onBeforeCompile = tint;
-		// (what stands off the skin is part of it here: the black bits take the paint under the floor, a wing the roof's)
+		// (the skin is cut coarser than his: there are many, seen from a way off. What stands off it is part of it here: the black bits take the paint under the floor, a wing the roof's)
 		const ex = extrasOf(THREE, S), dark = [px(0) / PW, py(0.6) / PH], own = [px(S.model.roofAt ?? -0.4) / PW, py(9.8) / PH];
-		const mesh = new THREE.InstancedMesh(skinOf(THREE, S, 0.1, [...ex.black.map((g) => [g, ...dark]), ...ex.kit.map((g) => [g, ...own])]), mat, max);
+		const mesh = new THREE.InstancedMesh(skinOf(THREE, S, 0.19, [...ex.black.map((g) => [g, ...dark]), ...ex.kit.map((g) => [g, ...own])]), mat, max);
 		mesh.frustumCulled = false; mesh.count = 0; mesh.userData.model = name;
 		return { name, S, mesh, n: 0 };
 	});
 	// a wheel: the tyre, and a grey hub that shows on its outer face
-	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 12), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 8), [0.42, 0.44, 0.47]]];
+	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 10), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 6), [0.42, 0.44, 0.47]]];
 	const wp = [], wn = [], wc = [], wi = []; let at = 0;
 	for (const [g, c] of parts) { g.rotateZ(Math.PI / 2); wp.push(...g.attributes.position.array); wn.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) wc.push(...c); for (const i of g.index.array) wi.push(i + at); at += g.attributes.position.count; g.dispose(); }
 	const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(wn, 3)); wg.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); wg.setIndex(wi);

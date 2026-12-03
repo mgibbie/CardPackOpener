@@ -21,7 +21,7 @@ import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 import { startCoop } from './coopmode.js';
-import { buildBlocks, buildShade, makeBlobs, makeSky, SHADE, BLOB } from './scenery.js';
+import { buildTown, buildGround, makeBlobs, makeSky, SHADE, BLOB } from './scenery.js';
 import { buildFleet } from './owncar.js';
 
 // which region: Pawtucket, unless this page was loaded by driving out of another map (the trip, kept for the one load)
@@ -95,38 +95,21 @@ await startDrive({
 			}
 		}
 		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
-		// (flat on the ground, lit the same from anywhere: plain colour, seen from either side)
-		const layer = (arr, color) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.frustumCulled = false; scene.add(m); return m; };
-		layer(strips.river, '#3f86c9'); layer(strips.walk, '#b7bbc0'); layer(strips.road, '#40444b'); layer(strips.paint, '#f0d060');
 		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
-		if (holes.length) layer(strips.hole, '#1d2024');
+		// (scenery.js: the map is cut into squares, and only the squares in view and inside the fog are drawn)
+		const flats = buildGround(THREE, [{ arr: strips.river, colour: '#3f86c9' }, { arr: strips.walk, colour: '#b7bbc0' }, { arr: strips.road, colour: '#40444b' }, { arr: strips.paint, colour: '#f0d060' }, { arr: strips.hole, colour: '#1d2024' }], R.half);
+		scene.add(flats.group);
 
-		// ---- the buildings: one box each (drawn in one go), a roof on top; a triple-decker's roof is pitched
-		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
-		const n = plan.buildings.length, deckers = plan.buildings.filter((b) => b.kind === 'decker').length;
-		const colourOf = (b) => LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6];
-		// (the walls are one mesh with rows of windows, scenery.js; and the shadows they throw on the ground are another)
-		const blocks = buildBlocks(THREE, plan.buildings, colourOf, CITY.FLOOR), shade = buildShade(THREE, plan.buildings, sun.position); scene.add(blocks, shade);
-		const caps = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), n - deckers), fronts = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), n);
-		const pitch = new THREE.BufferGeometry();   // a pitched roof: a prism one unit each way, its ridge along X
-		pitch.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 1, 0, 0.5, 1, 0], 3));
-		pitch.setIndex([0, 4, 5, 0, 5, 1, 3, 2, 5, 3, 5, 4, 0, 3, 4, 1, 5, 2]); pitch.computeVertexNormals();
-		const pitched = new THREE.InstancedMesh(pitch, new THREE.MeshLambertMaterial({ flatShading: true, side: THREE.DoubleSide }), deckers);
-		let ci = 0, pi = 0;
-		plan.buildings.forEach((b, i) => {
-			Q.setFromAxisAngle(UP, b.yaw);
-			// the front, at street level: a shop's window band, a triple-decker's porch
-			const fz = b.hz + 0.12, fh = b.kind === 'decker' ? b.hy * 2 : 2.6;
-			fronts.setMatrixAt(i, M4.compose(V.set(b.x + Math.sin(b.yaw) * -fz, fh / 2, b.z + Math.cos(b.yaw) * -fz), Q, S3.set(b.hx * (b.kind === 'decker' ? 1.1 : 1.84), fh, 0.3)));
-			fronts.setColorAt(i, col.set(b.kind === 'decker' ? '#f4f1e8' : '#2c3644'));
-			if (b.kind === 'decker') { pitched.setMatrixAt(pi, M4.compose(V.set(b.x, b.hy * 2, b.z), Q, S3.set(b.hx * 2 + 0.6, 2.2, b.hz * 2 + 0.6))); pitched.setColorAt(pi++, col.set(b.tone % 2 ? '#5b5f66' : '#6b4f43')); }
-			else { caps.setMatrixAt(ci, M4.compose(V.set(b.x, b.hy * 2 + 0.2, b.z), Q, S3.set(b.hx * 2 + 0.5, 0.4, b.hz * 2 + 0.5))); caps.setColorAt(ci++, col.set(b.name ? '#4d3a33' : '#3b3f46')); }
-		});
-		for (const m of [caps, fronts, pitched]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; m.frustumCulled = false; scene.add(m); }
+		// ---- the buildings (each: walls with rows of windows, a roof, a front at street level, a shadow on the ground),
 		// the river's banks and the bridges' rails
-		const walls = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ flatShading: true }), plan.walls.length);
-		plan.walls.forEach((w, i) => { Q.setFromAxisAngle(UP, w.yaw); walls.setMatrixAt(i, M4.compose(V.set(w.x, w.hy, w.z), Q, S3.set(w.hx * 2, w.hy * 2, w.hz * 2))); walls.setColorAt(i, col.set(w.kind === 'rail' ? '#d8dce2' : '#8b8f86')); });
-		walls.frustumCulled = false; scene.add(walls);
+		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+		const built = buildTown(THREE, { buildings: plan.buildings, walls: plan.walls, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
+			body: (b) => LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6],
+			front: (b) => (b.kind === 'decker' ? '#f4f1e8' : '#2c3644'),
+			roof: (b) => (b.kind === 'decker' ? (b.tone % 2 ? '#5b5f66' : '#6b4f43') : b.name ? '#4d3a33' : '#3b3f46'),
+			wall: (w) => (w.kind === 'rail' ? '#d8dce2' : '#8b8f86'),
+		} });
+		scene.add(built.group);
 
 		// ---- the other cars (traffic.js moves them): a body and a cabin each, drawn in two goes
 		const T = makeTraffic(Rapier, world, R, { count: HERE.traffic, seed: 7 }); T.fill(start);
@@ -403,8 +386,10 @@ await startDrive({
 			scene.fog.near = look.near; scene.fog.far = look.far; scene.fog.color.copy(look.tint); if (scene.background && scene.background.isColor) scene.background.copy(look.tint);
 			for (const q of lights) q.l.intensity = q.base * look.dim;
 			// (under cloud, in fog or snow, nothing throws much of a shadow, and there are no white clouds to see)
-			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); shade.material.opacity = SHADE * (0.25 + 0.75 * look.clear); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear);
+			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); built.shadeMaterial.opacity = SHADE * (0.25 + 0.75 * look.clear); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear);
 			heaven.frame(p.x, 0, p.z, look.tint, look.clear, t);
+			// (what is beyond the fog is not drawn at all: the camera is a few metres from him, so a little is allowed)
+			built.show(p.x, p.z, look.far + 25); flats.show(p.x, p.z, look.far + 25);
 			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';
 			if (cruiser.visible) { const on = Math.floor(t * 4) % 2 === 0; cruiser.userData.red.visible = on; cruiser.userData.blue.visible = !on; }
 			if (!rain.visible && !snow.visible) return;
@@ -688,7 +673,7 @@ await startDrive({
 			},
 			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), scenery: () => ({ blocks, shade, fleet, blobs, sky: heaven }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: oBody.count, cabs: oCab.count, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), scenery: () => ({ town: built, ground: flats, fleet, blobs, sky: heaven }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

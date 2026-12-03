@@ -104,6 +104,8 @@ try {
 	// he walks; the car stays; the camera follows him
 	await d.page.keyboard.down('ArrowUp'); await waitFor(async () => { const s = await d.state(); return Math.hypot(s.foot.x - out.foot.x, s.foot.z - out.foot.z) > 8; }, 15000);
 	const walking = await d.F(() => { const L = window.__b333psLot, P = L.beeps.parts; return { leg: Math.abs(P.legL.rotation.x) + Math.abs(P.legR.rotation.x), cam: Math.hypot(L.walker.x - L.scene.children.length * 0, 0), mph: document.getElementById('b3-mph').textContent, word: document.querySelector('.b3-tb-drift').textContent }; });
+	// (his legs swing through straight twice a stride: one look can land on that moment. The widest of a few looks is the swing)
+	for (let i = 0; i < 8 && walking.leg <= 0.2; i++) { await sleep(60); walking.leg = Math.max(walking.leg, await d.F(() => { const P = window.__b333psLot.beeps.parts; return Math.abs(P.legL.rotation.x) + Math.abs(P.legR.rotation.x); })); }
 	await d.page.keyboard.down('ArrowRight'); await sleep(500); await d.page.keyboard.up('ArrowRight'); await d.page.keyboard.up('ArrowUp');
 	const far = await d.state();
 	A(far.foot.moving !== undefined && Math.hypot(far.x - car0.x, far.z - car0.z) < 0.6 && walking.leg > 0.2 && walking.word === 'Act' && Number(walking.mph) > 8 && far.foot.yaw < out.foot.yaw - 0.5, 'Up walks him off (his legs swing, the dashboard reads his pace) and Right turns him; the car stays where it was left; away from it the button says "Act"', J([walking, far.x - car0.x, far.z - car0.z]));
