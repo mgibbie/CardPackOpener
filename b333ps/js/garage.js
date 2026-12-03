@@ -7,7 +7,8 @@
 //   VEHICLES [{ id, name, step (the rank step that unlocks it, day.js rankOf), price, pace, tune {}, look {}, says }]
 //     tune     the car's numbers this one changes (car.js TUNE). The hatchback changes none: it is the car as approved.
 //     pace     how much longer the app allows an order on it (a skateboard is not held to a car's Speedy time)
-//     look     how shell.js draws it: { kind: 'car' | 'moped' | 'bike' | 'board', colour, low?, and for the open ones, where
+//     look     how shell.js draws it: { kind: 'car' | 'moped' | 'bike' | 'board', colour, low?, shape? (a car drawn as
+//              itself: owncar.js MODELS. Owner, 2026-12-03: every one a Toyota), and for the open ones, where
 //              Beeps shows on it: seat (his height from its middle), back, pose; two (drawn on two wheels), wheelW }
 //   GEAR [{ id, name, step, price, says, ... }]      warm: late thresholds stretched; stack: a second order in hand;
 //                                                    spill: the share of a tip a crash takes
@@ -32,13 +33,13 @@ export const VEHICLES = F([
 	F({ id: 'hatch', name: 'Tired Hatchback', step: 0, price: 0, pace: 1, says: 'Yours. 190,000 miles and a check-engine light with tenure.',
 		tune: F({}), look: F({ kind: 'car', colour: '#c6cbd1', hood: '#16181b', own: true }) }),   // (owner, 2026-12-02: Beeps's own car is a silver hatchback with a black hood)
 	F({ id: 'sedan', name: 'Nana\'s Sedan', step: 6, price: 900, pace: 1, says: 'Garage kept. Smells of butterscotch. Quicker than the hatchback.',
-		tune: F({ top: 42, engine: 10800, grip: 2.4, hz: 2.1, base: 1.42 }), look: F({ kind: 'car', colour: '#b9a58a' }) }),
+		tune: F({ top: 42, engine: 10800, grip: 2.4, hz: 2.1, base: 1.42 }), look: F({ kind: 'car', colour: '#b9a58a', shape: 'camry' }) }),
 	F({ id: 'hot', name: 'Hot Hatch', step: 10, price: 2500, pace: 1, says: 'Turns in hard and charges a drift sooner.',
-		tune: F({ top: 46, engine: 12800, steerHigh: 4.2, chargeMax: 1.3, grip: 2.4 }), look: F({ kind: 'car', colour: '#d9432f' }) }),
+		tune: F({ top: 46, engine: 12800, steerHigh: 4.2, chargeMax: 1.3, grip: 2.4 }), look: F({ kind: 'car', colour: '#d9432f', shape: 'grcorolla' }) }),
 	F({ id: 'muscle', name: 'Cranston Cruiser', step: 15, price: 6000, pace: 1, says: 'All engine. The back end has its own opinions.',
-		tune: F({ top: 52, engine: 15500, gripRearDrift: 0.85, boostForce: 7500, hz: 2.2, base: 1.5 }), look: F({ kind: 'car', colour: '#2f3640' }) }),
+		tune: F({ top: 52, engine: 15500, gripRearDrift: 0.85, boostForce: 7500, hz: 2.2, base: 1.5 }), look: F({ kind: 'car', colour: '#2f3640', shape: 'celica' }) }),
 	F({ id: 'super', name: 'The Quahog', step: 20, price: 15000, pace: 1, says: 'Low, wide and the fastest thing on the 401.',
-		tune: F({ top: 58, engine: 18500, grip: 2.6, down: 1.1, hx: 0.95, track: 0.9 }), look: F({ kind: 'car', colour: '#f2f2f2', low: true }) }),
+		tune: F({ top: 58, engine: 18500, grip: 2.6, down: 1.1, hx: 0.95, track: 0.9 }), look: F({ kind: 'car', colour: '#f2f2f2', low: true, shape: 'supra' }) }),
 ]);
 export const GEAR = F([
 	F({ id: 'hotbag', name: 'Hot Bag', step: 2, price: 80, warm: 1.25, says: 'Food stays warm: an order goes Slow, and is cancelled, a quarter later.' }),

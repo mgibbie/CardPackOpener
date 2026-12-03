@@ -121,7 +121,7 @@ export async function startDrive({ hook, makePlace }) {
 	// what is driven, from boxes: a small hatchback (and the other cars are it in another colour and size), or one of the open ones
 	const carMesh = new THREE.Group(); scene.add(carMesh);
 	function buildRide() {
-		for (const m of carMesh.children) { m.geometry.dispose(); if (m.material.map) m.material.map.dispose(); } carMesh.clear(); carMesh.userData.own = null; carMesh.scale.y = skin.low ? 0.82 : 1;
+		for (const m of carMesh.children) { m.geometry.dispose(); if (m.material.map) m.material.map.dispose(); } carMesh.clear(); carMesh.userData.own = null; carMesh.scale.y = skin.low && !skin.shape ? 0.82 : 1;
 		const T = tuneNow(), body = flat(skin.colour), dark = flat('#1c2430'), glass = flat('#9fd8ff');
 		const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); carMesh.add(m); return m; };
 		const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -138,8 +138,8 @@ export async function startDrive({ hook, makePlace }) {
 			add(B(0.46, 0.4, 0.4), flat('#2ecc71'), 0, 0.3, -T.base - 0.1);
 			return;
 		}
-		// his own car is drawn as itself (owncar.js): a smooth, painted skin, not boxes
-		if (skin.own) { const own = buildOwnCar(THREE, skin); for (const m of own.meshes) carMesh.add(m); carMesh.userData.own = own.info; return; }
+		// his own car, and each one he can buy, is drawn as itself (owncar.js): a smooth, painted skin, not boxes
+		if (skin.own || skin.shape) { const own = buildOwnCar(THREE, { ...skin, base: T.base }); for (const m of own.meshes) carMesh.add(m); carMesh.userData.own = own.info; return; }
 		add(new THREE.BoxGeometry(T.hx * 2, 0.5, T.hz * 2), body, 0, -0.02, 0);                       // the tub
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.1, 0.3, T.hz * 2 - 0.5), body, 0, 0.36, -0.1);        // the shoulders
 		add(new THREE.BoxGeometry(T.hx * 2 - 0.3, 0.55, 1.9), glass, 0, 0.78, -0.35);                 // the cabin's glass
@@ -162,7 +162,7 @@ export async function startDrive({ hook, makePlace }) {
 		const p = car.pose(), T = car.tune;
 		carMesh.position.set(p.x, p.y, p.z); qCar.set(p.qx, p.qy, p.qz, p.qw); carMesh.quaternion.copy(qCar);
 		const ws = car.wheels();
-		ws.forEach((w, i) => { const m = wheelMesh[i]; m.visible = !(skin.two && i % 2); m.children[0].visible = !!skin.own; if (skin.two && !(i % 2)) { const o = ws[i + 1]; w = { ...w, x: (w.x + o.x) / 2, y: (w.y + o.y) / 2, z: (w.z + o.z) / 2 }; } m.position.set(w.x, w.y, w.z); m.scale.set(skin.wheelW || 1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
+		ws.forEach((w, i) => { const m = wheelMesh[i]; m.visible = !(skin.two && i % 2); m.children[0].visible = !!(skin.own || skin.shape); if (skin.two && !(i % 2)) { const o = ws[i + 1]; w = { ...w, x: (w.x + o.x) / 2, y: (w.y + o.y) / 2, z: (w.z + o.z) / 2 }; } m.position.set(w.x, w.y, w.z); m.scale.set(skin.wheelW || 1, T.radius, T.radius); qA.setFromAxisAngle(Y, w.steer); qB.setFromAxisAngle(X, w.spin); m.quaternion.copy(qCar).multiply(qA).multiply(qB); });
 		if (place.frame) place.frame(mode === 'foot' ? { ...p, x: walker.x, z: walker.z } : p, car);
 		if (mode === 'drive') {   // on an open vehicle he is seen riding it
 			beeps.group.visible = skin.seat != null;
