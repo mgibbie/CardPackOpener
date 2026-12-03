@@ -56,6 +56,13 @@
 //     O.grant(id, ok, you) -> the order | null      is the answer: the offer is this player's, or someone else's
 //     O.pull(id) -> the offer | null                the maker gives an offer away: it leaves the phone
 //     Refusing, while following, only takes the offer off THIS phone (O.hidden)
+//   who orders (people.js; owner, 2026-12-03): makeOrders(R, plan, P, seed, { people })
+//     people   the people who live on this map (people.js settle). With them, every offer is somebody's: offer.to.who
+//              (their name, their address, the restaurants they like: they order from one of those most times).
+//     O.happy  { person's number: 0..100 }, how happy each one met is (city.js puts the save's here; it crosses to the
+//              next map and is kept with the day in hand). O.happyOf(id). An order on time (Speedy, Normal) raises it;
+//              a late one (Slow) or a cancelled one lowers it. On time, they add a tip that grows with it:
+//              O.act -> { k: 'delivered', ..., who, gift (their tip), happy, was }
 //   the day in hand, kept (city.js keeps it in this browser, so a page that is closed or dropped loses nothing):
 //     O.keep(home?) -> what O.carry() says, and the order in hand and the one stacked behind it ({ here: { now, next } });
 //                      home: what handing Maggie her order returned, when the day is over and not yet slept on
@@ -64,6 +71,7 @@ import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
 import { CHAINS, LOCAL, FARE, APP } from './brands.js';
+import { PEOPLE, after, tipOf, readHappy, moodOf } from './people.js';
 
 export const ORDER = Object.freeze({
 	REACH: 2.8, WALK: 22, AWAY: 75, BASE: 3, PER_100M: 0.9, SPREAD: 150, NEAR_HOME: [200, 480],
@@ -106,24 +114,32 @@ export function planPlaces(R, plan, seed = 1027) {
 
 export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 	const away = opts.away || null;   // (the gate of the road home, on a map home is not on)
+	const people = opts.people || [], whoIs = (id, b) => people.find((p) => p.id === id && p.b === b) || null;
 	const homeTo = () => (away ? { b: -1, door: { x: away.x, z: away.z }, street: '', away: true } : { b: P.home.b, door: P.home.door, street: P.home.street });
 	const r = rng(seed), B = plan.buildings, metresPerMile = 1609 * (R.scale || 0.42);   // (the map is compressed: a mile on the phone is a real one)
 	let nextId = 1, wait = 0;
 	/** A new offer: a restaurant not already on the phone, and a customer's door a fair drive from it (never Beeps's own). */
 	function make() {
-		let rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
-		for (let tries = 0; tries < 12 && O.offers.some((o) => o.from === rest); tries++) rest = P.restaurants[Math.floor(r() * P.restaurants.length)];
-		let b = P.homes[0];
-		for (let tries = 0; tries < 200; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
+		// who is ordering: someone with no order out already. Most times it is from a place they like
+		const busy = new Set([...O.offers, O.now, O.next].filter((o) => o && o.to.who).map((o) => o.to.who.id)), free = people.filter((p) => !busy.has(p.id)), who = free.length ? free[Math.floor(r() * free.length)] : null;
+		const any = () => P.restaurants[Math.floor(r() * P.restaurants.length)], theirs = () => (who && who.favs.length && r() < PEOPLE.FAV_ODDS ? P.restaurants[who.favs[Math.floor(r() * who.favs.length)]] : any());
+		let rest = theirs();
+		for (let tries = 0; tries < 12 && O.offers.some((o) => o.from === rest); tries++) rest = theirs();
+		let b = who ? who.b : P.homes[0];
+		for (let tries = 0; tries < 200 && !who; tries++) { b = P.homes[Math.floor(r() * P.homes.length)]; const d = Math.hypot(B[b].x - rest.door.x, B[b].z - rest.door.z); if (b !== P.home.b && d > 160 && d < 650) break; }
 		const far = Math.hypot(doorOf(B[b]).x - rest.door.x, doorOf(B[b]).z - rest.door.z);
-		return offerOf(nextId++, rest, b, quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1) * O.sky.pay), Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60));
+		return offerOf(nextId++, rest, b, quarter((ORDER.BASE + far / 100 * ORDER.PER_100M) * (rest.pay || 1) * O.sky.pay), Math.round((ORDER.LIFE[0] + r() * (ORDER.LIFE[1] - ORDER.LIFE[0])) * 60), who);
 	}
 	/** An offer, from what says which it is: the restaurant, the door's building, the pay and how long it stays. */
-	function offerOf(id, rest, b, pay, life) {
-		const to = { b, door: doorOf(B[b]), street: B[b].street || '' }, far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
+	function offerOf(id, rest, b, pay, life, who = null) {
+		const to = { b, door: doorOf(B[b]), street: B[b].street || '', who, address: who ? who.address : '' }, far = Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z);
 		return { id, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay, life };
 	}
 	const O = {
+		placeIndex: (rest) => P.restaurants.indexOf(rest),
+		people, happy: {}, happyOf: (id) => (Number.isFinite(O.happy[id]) ? O.happy[id] : PEOPLE.START),
+		/** A late or a cancelled order's cost to whoever ordered it; an on-time one's gain. -> { who, was, happy } | null */
+		feels(order, rating) { const who = order && order.to && order.to.who; if (!who) return null; const was = O.happyOf(who.id), happy = after(was, rating); O.happy[who.id] = happy; return { who: who.name, was, happy }; },
 		now: null, next: null, follow: false, askFor: null, asked: null, hidden: new Set(), gear: { warm: 1, stack: false, spill: 1, pace: 1 }, sky: { pay: 1, every: 1, slow: 1 }, clock: 0, fines: 0, tickets: 0, offers: [], events: [], done: 0, cancelled: 0, earned: 0, stars: [], log: [], called: false, over: false, dayNo: 1,
 		rating() { const s = O.stars.slice(-ORDER.RATING_OVER); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 5; },
 		estimate(offer, you) { return ((you ? parOf(R, you, offer.from.door) : 20) + parOf(R, offer.from.door, offer.to.door)) * O.gear.pace * O.sky.slow + ORDER.WALK; },
@@ -146,7 +162,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			return O.now;
 		},
 		// ---- played together
-		offersOut() { return O.offers.map((o) => ({ id: o.id, f: P.restaurants.indexOf(o.from), b: o.to.b, pay: o.pay, life: o.life })); },
+		offersOut() { return O.offers.map((o) => ({ id: o.id, f: P.restaurants.indexOf(o.from), b: o.to.b, c: o.to.who ? o.to.who.id : -1, pay: o.pay, life: o.life })); },
 		offersIn(list) {
 			if (!Array.isArray(list)) return;
 			const out = [];
@@ -154,7 +170,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 				if (out.length >= ORDER.OFFERS) break;
 				if (q && O.hidden.has(q.id)) continue;   // (refused here: it stays on the others' phones, not on this one)
 				if (!q || !Number.isInteger(q.id) || q.id < 1 || !P.restaurants[q.f] || !Number.isInteger(q.b) || !B[q.b] || B[q.b].kind !== 'decker' || !(q.pay >= 0) || !(q.pay < 1000) || !(q.life > 0)) continue;
-				out.push(offerOf(q.id, P.restaurants[q.f], q.b, quarter(q.pay), Math.round(q.life))); nextId = Math.max(nextId, q.id + 1);
+				out.push(offerOf(q.id, P.restaurants[q.f], q.b, quarter(q.pay), Math.round(q.life), whoIs(q.c, q.b))); nextId = Math.max(nextId, q.id + 1);
 			}
 			O.offers.length = 0; O.offers.push(...out);
 		},
@@ -177,11 +193,11 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		},
 		runClock() {
 			const n = O.now, late = ORDER.CANCEL * O.gear.warm;
-			if (O.next && ++O.next.ticks / 60 > O.next.par * late) { const q = O.next; O.next = null; O.cancelled++; O.stars.push(ORDER.STARS.Cancelled); O.events.push({ k: 'cancelled', cost: 0, from: q.from.name, got: false }); }
+			if (O.next && ++O.next.ticks / 60 > O.next.par * late) { const q = O.next; O.next = null; O.cancelled++; O.stars.push(ORDER.STARS.Cancelled); O.events.push({ k: 'cancelled', cost: 0, from: q.from.name, got: false, felt: O.feels(q, 'Cancelled') }); }
 			if (n && ++n.ticks / 60 > n.par * late) {   // too late: the customer cancels. A bag already picked up is yours to eat, and to pay for
 				const cost = n.got ? quarter(n.pay * ORDER.EAT) : 0;
 				O.cancelled++; O.earned -= cost; O.stars.push(ORDER.STARS.Cancelled); O.now = null; O.promote();
-				O.events.push({ k: 'cancelled', cost, from: n.from.name, got: n.got });
+				O.events.push({ k: 'cancelled', cost, from: n.from.name, got: n.got, felt: O.feels(n, 'Cancelled') });
 			}
 		},
 		/** The stacked order's turn. */
@@ -219,21 +235,24 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			if (!what) return null;
 			if (what === 'Pick up') { n.got = true; return { k: 'picked', from: n.from.name, what: n.what }; }
 			if (n.maggie) { const mood = O.mood(); O.now = null; O.over = true; return { k: 'home', mood, secs: n.ticks / 60, par: n.par, from: n.from.name }; }
-			const secs = n.ticks / 60, rating = O.phase().name, tip = rating === 'Slow' ? quarter(n.tip / 2) : n.tip, pay = quarter(n.pay * ORDER.MULT[rating]) + tip, stars = ORDER.STARS[rating];
-			O.done++; O.earned += pay; O.stars.push(stars); O.log.push({ rating, tip }); O.now = null; O.promote();
-			return { k: 'delivered', rating, stars, secs, par: n.par, pay, tip, from: n.from.name, street: n.to.street };
+			// (on time, whoever ordered adds a tip of their own: the happier they are with him, the more. Then how they feel changes)
+			const secs = n.ticks / 60, rating = O.phase().name, tip = rating === 'Slow' ? quarter(n.tip / 2) : n.tip, them = n.to.who, gift = them && rating !== 'Slow' ? tipOf(n.pay, O.happyOf(them.id)) : 0, pay = quarter(n.pay * ORDER.MULT[rating]) + tip + gift, stars = ORDER.STARS[rating];
+			const felt = O.feels(n, rating);
+			O.done++; O.earned += pay; O.stars.push(stars); O.log.push({ rating, tip: tip + gift }); O.now = null; O.promote();
+			return { k: 'delivered', rating, stars, secs, par: n.par, pay, tip, gift, from: n.from.name, street: n.to.street, who: them ? them.name : '', was: felt ? felt.was : null, happy: felt ? felt.happy : null };
 		},
 		// ---- from one region's map to the next
 		blocked() { const n = O.now; return !n ? '' : n.maggie ? (n.got ? '' : 'Pick up Maggie\'s order first') : 'Finish your order first'; },
-		carry() { const n = O.now && O.now.maggie && O.now.got ? O.now : null; return { done: O.done, cancelled: O.cancelled, earned: O.earned, stars: O.stars.slice(-ORDER.RATING_OVER), log: O.log.slice(), called: O.called, clock: O.clock, fines: O.fines, tickets: O.tickets, maggie: n ? { name: n.from.name, kind: n.from.kind, what: n.what, ticks: n.ticks, par: n.par, said: n.said } : null }; },
+		carry() { const n = O.now && O.now.maggie && O.now.got ? O.now : null; return { happy: { ...O.happy }, done: O.done, cancelled: O.cancelled, earned: O.earned, stars: O.stars.slice(-ORDER.RATING_OVER), log: O.log.slice(), called: O.called, clock: O.clock, fines: O.fines, tickets: O.tickets, maggie: n ? { name: n.from.name, kind: n.from.kind, what: n.what, ticks: n.ticks, par: n.par, said: n.said } : null }; },
 		keep(home) {
-			const pack = (n) => (!n ? null : n.maggie ? (n.got ? null : { m: 1, f: P.restaurants.indexOf(n.from), ticks: n.ticks, par: n.par, said: n.said }) : { f: P.restaurants.indexOf(n.from), b: n.to.b, pay: n.pay, got: n.got ? 1 : 0, ticks: n.ticks, par: n.par, tip: n.tip });
+			const pack = (n) => (!n ? null : n.maggie ? (n.got ? null : { m: 1, f: P.restaurants.indexOf(n.from), ticks: n.ticks, par: n.par, said: n.said }) : { f: P.restaurants.indexOf(n.from), b: n.to.b, c: n.to.who ? n.to.who.id : -1, pay: n.pay, got: n.got ? 1 : 0, ticks: n.ticks, par: n.par, tip: n.tip });
 			return { ...O.carry(), here: { now: pack(O.now), next: pack(O.next) }, home: O.over && home ? { mood: home.mood } : null };
 		},
 		resume(c) {
 			if (!c) return;
 			const int = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
 			O.done = int(c.done); O.cancelled = int(c.cancelled); O.earned = Number.isFinite(c.earned) ? c.earned : 0; O.called = !!c.called; O.clock = int(c.clock); O.tickets = int(c.tickets); O.fines = Number.isFinite(c.fines) && c.fines >= 0 ? quarter(c.fines) : 0;
+			if (c.happy) O.happy = { ...O.happy, ...readHappy(c.happy) };   // (how the people met today feel: it came along)
 			if (Array.isArray(c.stars)) O.stars = c.stars.filter((s) => Number.isInteger(s) && s >= 1 && s <= 5);
 			O.log = Array.isArray(c.log) ? c.log.filter((d) => d && ORDER.MULT[d.rating]).map((d) => ({ rating: d.rating, tip: +d.tip || 0 })) : [];
 			O.now = null; O.next = null; if (O.called) O.offers.length = 0;
@@ -243,7 +262,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 				const rest = q && P.restaurants[q.f]; if (!rest || !Number.isFinite(q.ticks) || q.ticks < 0 || !(q.par > 0) || !(q.par < 1e5)) return null;
 				if (q.m) { if (!O.called) return null; const to = homeTo(); return { id: nextId++, from: rest, to, what: FARE[rest.kind] || 'an order', far: Math.hypot(to.door.x - rest.door.x, to.door.z - rest.door.z), pay: 0, miles: 0, life: 0, maggie: true, got: false, ticks: Math.floor(q.ticks), tip: 0, n, par: q.par, said: MAGGIE_SAYS[q.said] ? q.said : 'Happy' }; }
 				if (!Number.isInteger(q.b) || !B[q.b] || B[q.b].kind !== 'decker' || !(q.pay >= 0) || !(q.pay < 1000)) return null;
-				return { ...offerOf(nextId++, rest, q.b, quarter(q.pay), 0), got: !!q.got, ticks: Math.floor(q.ticks), tip: Math.max(0, Math.min(ORDER.TIP_MAX, quarter(+q.tip || 0))), n, par: q.par };
+				return { ...offerOf(nextId++, rest, q.b, quarter(q.pay), 0, whoIs(q.c, q.b)), got: !!q.got, ticks: Math.floor(q.ticks), tip: Math.max(0, Math.min(ORDER.TIP_MAX, quarter(+q.tip || 0))), n, par: q.par };
 			};
 			if (c.here) { O.now = open(c.here.now, O.done + O.cancelled + 1); if (O.now && !O.now.maggie && !O.called) O.next = open(c.here.next, 0); if (O.next && O.next.maggie) O.next = null; }
 			if (O.called && m && Number.isFinite(m.ticks) && m.par > 0) O.now = { id: nextId++, from: { name: String(m.name), kind: m.kind, door: null, street: '' }, to: homeTo(), what: String(m.what), far: 0, pay: 0, miles: 0, life: 0, maggie: true, got: true, ticks: m.ticks, tip: 0, n: O.done + O.cancelled + 1, par: m.par, said: MAGGIE_SAYS[m.said] ? m.said : 'Happy' };
@@ -261,7 +280,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 			if (!n) return 'No order in hand · ' + (O.called ? 'Maggie is ordering' : O.offers.length ? O.offers.length + ' on your phone' : 'waiting for one') + ' · ' + O.done + ' delivered';
 			if (n.maggie) return (n.got ? 'Take Maggie ' + n.what + ': home, ' + (n.to.away ? away.says + ' to ' + away.home : n.to.street || 'the green mark') : 'For Maggie: pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · Maggie is ' + MAGGIE_IS[O.mood()] + ' · ' + O.done + ' delivered';
 			const ph = O.phase(), clock = ph.name === 'Slow' ? 'Late: cancelled in ' + Math.ceil(ph.left) + ' s' : ph.name + ' for ' + Math.ceil(ph.left) + ' s more';
-			return (n.got ? 'Take ' + n.what + ' to the door on ' + (n.to.street || 'the green mark') : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + clock + (n.tip ? ' · tip $' + n.tip.toFixed(2) : '') + (O.next ? ' · then ' + O.next.from.name : '') + ' · ' + O.done + ' delivered';
+			return (n.got ? 'Take ' + n.what + ' to ' + (n.to.who ? n.to.who.name + ', ' + n.to.address : 'the door on ' + (n.to.street || 'the green mark')) : P.app + ': pick up ' + n.what + ' at ' + n.from.name + (n.from.street ? ', ' + n.from.street : '')) + ' · ' + clock + (n.tip ? ' · tip $' + n.tip.toFixed(2) : '') + (O.next ? ' · then ' + O.next.from.name : '') + ' · ' + O.done + ' delivered';
 		},
 	};
 	O.offers.push(make(), make());   // two are waiting when the day starts

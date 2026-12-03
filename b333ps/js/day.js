@@ -13,6 +13,8 @@
 // stars: the owner set the rate on 2026-12-02 ($10 of the day is one star: starsFor). Crediting them to the account is
 // stage 9; nothing here touches the site's stars.
 export const RANKS = Object.freeze(['New Driver', 'Regular', 'Reliable', 'Hustler', 'Pro', 'Top Dasher', 'Local Legend', 'King of the 401']);
+import { readHappy } from './people.js';
+
 export const DAY = Object.freeze({
 	XP: Object.freeze({ Speedy: 10, Normal: 6, Slow: 3 }), XP_TIP: 2, XP_HOME: 5,      // experience for an order; more with a tip on it; for getting home
 	STEP: 40, STEP_MORE: 15,                                                           // experience the first step needs, and how much more each later one does
@@ -44,19 +46,21 @@ export function summarise(O, home) {
 /** The stars a day's total would bank. */
 export const starsFor = (total) => Math.max(0, Math.floor((total || 0) / DAY.STAR_DOLLARS));
 const ids = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && s.length < 24))].slice(0, 40) : []);
-export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [] });
+export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {} });
 export function readSave(j) {
 	try {
 		if (!j || typeof j !== 'object' || j.v !== DAY.VERSION || !Number.isInteger(j.day) || j.day < 1 || j.day > 1e6 || !Number.isFinite(j.cash) || j.cash < 0 || j.cash > 1e9 || !Number.isFinite(j.xp) || j.xp < 0 || j.xp > 1e9 || !Array.isArray(j.stars)) return null;
 		return { v: DAY.VERSION, day: j.day, cash: quarter(j.cash), xp: Math.floor(j.xp), delivered: Number.isInteger(j.delivered) && j.delivered >= 0 ? j.delivered : 0, stars: j.stars.filter((s) => Number.isInteger(s) && s >= 1 && s <= 5).slice(-20),
 			// (a save from before the garage has none of these: it owns the hatchback, as every save does)
-			owned: [...new Set(['hatch', ...ids(j.owned)])], ride: typeof j.ride === 'string' && ids(j.owned).includes(j.ride) ? j.ride : 'hatch', gear: ids(j.gear) };
+			owned: [...new Set(['hatch', ...ids(j.owned)])], ride: typeof j.ride === 'string' && ids(j.owned).includes(j.ride) ? j.ride : 'hatch', gear: ids(j.gear),
+			// (how happy each person he has delivered to is, people.js: a save from before them has none, and they start level)
+			people: readHappy(j.people) };
 	} catch (e) { return null; }
 }
 export function loadSave(text) { let j = null; try { j = JSON.parse(text || 'null'); } catch (e) { j = null; } return readSave(j) || freshSave(); }
 /** Is save a further on than save b? More experience; then a later day; then more delivered. (Money can go down: it is not asked.) */
 export function furtherSave(a, b) { if (!a) return false; if (!b) return true; return a.xp !== b.xp ? a.xp > b.xp : a.day !== b.day ? a.day > b.day : a.delivered > b.delivered; }
 /** Sleeping: the day's money and experience are kept, and it is the next day. */
-export function sleep(save, sum, stars) {
-	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total)), xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20), owned: (save.owned || ['hatch']).slice(), ride: save.ride || 'hatch', gear: (save.gear || []).slice() };
+export function sleep(save, sum, stars, people) {
+	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total)), xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20), owned: (save.owned || ['hatch']).slice(), ride: save.ride || 'hatch', gear: (save.gear || []).slice(), people: readHappy({ ...(save.people || {}), ...(people || {}) }) };
 }

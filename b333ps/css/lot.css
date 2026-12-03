@@ -96,6 +96,16 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-ph-card { background: #1b2532; border-left: 8px solid #888; border-radius: 10px; padding: 8px 10px; line-height: 1.25; }
 .b3-ph-what, .b3-ph-life { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; }
 .b3-ph-nums { color: #7dff8a; }
+/* who is ordering: how happy they are with him, as a bar and a word */
+.b3-ph-who { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--bal-text-muted, #b9c4c7); margin: 2px 0; }
+.b3-ph-bar { flex: 0 0 72px; height: 9px; border-radius: 5px; background: #0b1016; border: 1px solid #3a4658; overflow: hidden; }
+.b3-ph-bar i { display: block; height: 100%; border-radius: 4px; }
+/* the corner map is a button: it opens the whole map */
+#b3-map { pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+#b3-bigmap { position: fixed; inset: 0; z-index: 40; background: rgba(8, 11, 16, 0.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+#b3-bigmap[hidden] { display: none; }
+#b3-bigmap canvas { border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); max-width: calc(100vw - 16px); }
+#b3-bigmap p { margin: 0; color: #fff; font-family: var(--bal-font, 'm6x11plus', monospace); font-size: 18px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55); text-align: center; padding: 0 10px; }
 .b3-ph-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
 .b3-ph-row .bal-btn, .b3-ph-close { font-size: 17px; padding: 6px 8px; min-height: 40px; }
 .b3-ph-row .bal-btn:disabled { opacity: 0.55; }

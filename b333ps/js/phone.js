@@ -10,6 +10,10 @@
 //   phone.open() / close() / isOpen()     phone.action(action, info) -> handled     phone.frame()   once a drawn frame
 const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 
+// Who is ordering (people.js): their name and address on the offer, a heart if it is from a place they like, and how
+// happy they are with him, as a bar and a word. The happier, the bigger their tip.
+import { moodOf, PEOPLE } from './people.js';
+
 export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
@@ -30,7 +34,16 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		for (const o of O.offers) {
 			const card = mk('div', 'b3-ph-card'), row = mk('div', 'b3-ph-row');
 			card.dataset.id = String(o.id); card.style.borderLeftColor = o.from.colour;
-			card.append(mk('b', '', o.from.name), mk('div', 'b3-ph-what', o.what + ' to ' + (o.to.street || 'a door nearby')), mk('div', 'b3-ph-nums'), mk('div', 'b3-ph-life'));
+			const who = o.to.who;
+			card.append(mk('b', '', o.from.name), mk('div', 'b3-ph-what', o.what + ' to ' + (who ? who.name + ', ' + o.to.address : o.to.street || 'a door nearby')));
+			if (who) {
+				const h = O.happyOf(who.id), row2 = mk('div', 'b3-ph-who'), bar = mk('span', 'b3-ph-bar'), fill = mk('i');
+				fill.style.width = Math.round(100 * h / PEOPLE.MAX) + '%'; fill.style.background = h < 40 ? '#ff6b5d' : h < 60 ? '#f2c230' : '#57e389'; bar.append(fill);
+				bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Happiness ' + h + ' of ' + PEOPLE.MAX);
+				row2.dataset.happy = String(h); row2.append(bar, mk('span', '', moodOf(h) + (who.favs.includes(O.placeIndex(o.from)) ? ' · ♥ a favourite' : '')));
+				card.append(row2);
+			}
+			card.append(mk('div', 'b3-ph-nums'), mk('div', 'b3-ph-life'));
 			const can = O.canAccept(), yes = mk('button', 'bal-btn bal-green', can ? (O.now ? 'Accept as next' : 'Accept') : 'Finish yours first'), no = mk('button', 'bal-btn bal-red', 'Refuse');
 			yes.dataset.do = 'accept'; no.dataset.do = 'refuse'; yes.disabled = !can;
 			yes.addEventListener('click', () => { const got = O.accept(o.id, you()); if (got) { sfx.play('button'); said(got.asked ? 'Asking for it…' : 'Accepted: ' + got.from.name); phone.close(); } else sfx.play('cancel'); });   // (played together, another browser may hold the offers: it is asked, and city.js says the answer)
@@ -44,7 +57,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;
-		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') + (O.next ? ' · then ' + O.next.from.name : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
+		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.who ? n.to.who.name + ', ' + n.to.address : n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') + (O.next ? ' · then ' + O.next.from.name : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
 		const at = you();
 		for (const card of list.querySelectorAll('.b3-ph-card')) {
 			const o = O.offers.find((q) => String(q.id) === card.dataset.id); if (!o) continue;
