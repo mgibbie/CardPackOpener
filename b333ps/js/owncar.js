@@ -146,7 +146,7 @@ export const MODELS = {
 	},
 	// Nana's Sedan: the family sedan of the late 1990s. Three boxes: a long flat hood, an upright cabin, a trunk
 	camry: {
-		says: 'Camry (late 1990s)', mirror: 0.72,
+		says: 'Camry (late 1990s)', mirror: 0.72, base: 1.42,
 		TOP: [[-2.1, 0.96], [-2.02, 1.05], [-1.7, 1.08], [-1.38, 1.09], [-1.1, 1.26], [-0.8, 1.41], [-0.3, 1.45], [0.2, 1.43], [0.5, 1.26], [0.85, 1.02], [1.2, 0.98], [1.7, 0.93], [2.0, 0.86], [2.1, 0.78]],
 		BELT: [[-2.1, 0.94], [-1.9, 1.02], [-1.38, 1.05], [-0.4, 1.0], [0.85, 0.96], [1.2, 0.94], [1.7, 0.89], [2.0, 0.82], [2.1, 0.75]],
 		FLOOR: FLOOR_OF(2.1),
@@ -204,7 +204,7 @@ export const MODELS = {
 	},
 	// the Cranston Cruiser: the 1970s liftback. A long hood, a short cabin far back, a fastback tail with five-bar lamps
 	celica: {
-		says: 'Celica Liftback (1970s)', mirror: 0.48,
+		says: 'Celica Liftback (1970s)', mirror: 0.48, base: 1.5,
 		TOP: [[-2.2, 0.9], [-2.14, 1.0], [-1.95, 1.03], [-1.4, 1.17], [-0.9, 1.3], [-0.45, 1.36], [-0.1, 1.35], [0.2, 1.22], [0.6, 0.98], [1.0, 0.95], [1.7, 0.92], [2.1, 0.88], [2.2, 0.8]],
 		BELT: [[-2.2, 0.88], [-2.0, 0.98], [-1.4, 0.99], [-0.4, 0.95], [0.6, 0.93], [1.0, 0.92], [1.7, 0.89], [2.1, 0.85], [2.2, 0.77]],
 		FLOOR: FLOOR_OF(2.2),
@@ -233,7 +233,7 @@ export const MODELS = {
 	},
 	// the Quahog: the big twin-turbo coupe of the 1990s. Low and wide, a long rounded nose, round tail lamps, a hoop of a wing
 	supra: {
-		says: 'Supra (1990s)', mirror: 0.5, wing: true, capH: [0.16, 1.0], capW: 0.88,
+		says: 'Supra (1990s)', mirror: 0.5, wing: true, track: 0.9, capH: [0.16, 1.0], capW: 0.88,
 		TOP: [[-1.9, 0.86], [-1.84, 0.98], [-1.6, 1.03], [-1.2, 1.16], [-0.8, 1.27], [-0.4, 1.3], [0.0, 1.25], [0.3, 1.1], [0.6, 0.93], [1.0, 0.88], [1.5, 0.8], [1.8, 0.7], [1.9, 0.6]],
 		BELT: [[-1.9, 0.84], [-1.7, 0.96], [-1.2, 0.95], [-0.4, 0.92], [0.6, 0.89], [1.0, 0.85], [1.5, 0.77], [1.8, 0.67], [1.9, 0.57]],
 		FLOOR: FLOOR_OF(1.9, 0.17),
@@ -258,11 +258,91 @@ export const MODELS = {
 			d.box(1, -0.8, 0.17, 0.8, 0.34, '#1a1c20', 6); d.capDot(1, -0.48, 0.27, 0.06, '#9aa1a8', '#3a3e44');
 		},
 	},
+	// ---- met only in traffic
+	// the hybrid everyone's neighbour has: one arc from the nose to a high, cut-off tail with a second window in it
+	prius: {
+		says: 'Prius', mirror: 0.86,
+		TOP: [[-1.95, 1.0], [-1.9, 1.14], [-1.75, 1.22], [-1.3, 1.36], [-0.7, 1.47], [-0.2, 1.49], [0.3, 1.4], [0.7, 1.2], [1.05, 1.02], [1.4, 0.93], [1.75, 0.84], [1.95, 0.74]],
+		BELT: [[-1.95, 0.98], [-1.75, 1.1], [-1.2, 1.07], [-0.4, 1.02], [0.5, 0.97], [1.05, 0.93], [1.4, 0.88], [1.75, 0.8], [1.95, 0.71]],
+		FLOOR: FLOOR_OF(1.95),
+		WIDE: [[-1.95, 0.78], [-1.7, 0.92], [-1.3, 0.95], [1.2, 0.95], [1.7, 0.9], [1.95, 0.74]],
+		draw(d) {
+			const { F, B } = d;
+			d.screen(1.02, 0.3); d.screen(-0.9, -1.74);
+			d.side([[0.92, 6.1], [0.56, 6.93], [-0.9, 6.93], [-1.45, 6.1]]); d.post(-0.2, -0.3); d.line([[0.62, 6.1], [0.62, 6.9]], TRIM, 4);
+			d.seams([[[0.8, 6], [0.78, 3.4], [0.72, 2.2]], [[-0.25, 6], [-0.25, 2.2]], [[-1.14, 6.2], [-1.04, 4.2], [-0.88, 3.2]], [[0.72, 2.2], [-0.82, 2.2]], [[1.06, 7.3], [F - 0.1, 7.4]]]);
+			d.handle(0.02); d.handle(-0.8);
+			d.poly([[F, 5.0], [F, 6.0], [F - 0.55, 6.3], [F - 0.6, 6.1], [F - 0.3, 5.3]], LENS, '#23272c', 3); d.dot(F - 0.2, 5.6, 11, '#fff3b8', '#4a5057');
+			d.poly([[B, 4.6], [B, 6.6], [B + 0.2, 6.6], [B + 0.3, 5.2]], RED, '#5a1512', 3); d.poly([[B, 6.0], [B, 6.6], [B + 0.2, 6.6], [B + 0.22, 6.1]], '#f2e8e2');
+			d.box(0, -0.8, 0.26, 0.8, 0.34, '#22252a');
+			for (const s of [-1, 1]) { d.capPoly(0, [[s * 0.8, 0.56], [s * 0.4, 0.6], [s * 0.34, 0.68], [s * 0.8, 0.72]], LENS); d.capDot(0, s * 0.58, 0.64, 0.04, '#fff3b8', '#4a5057'); d.box(0, s * 0.62, 0.36, s * 0.76, 0.42, '#eef6ff', 3); }
+			d.box(0, -0.26, 0.6, 0.26, 0.63, TRIM, 3); d.capPoly(0, [[-0.4, 0.54], [0.4, 0.54], [0.52, 0.36], [-0.52, 0.36]], TRIM); d.box(0, -0.17, 0.4, 0.17, 0.51, PLATE, 3);
+			d.box(1, -0.8, 0.28, 0.8, 0.42, '#22252a');
+			for (const s of [-1, 1]) { d.box(1, s * 0.56, 0.62, s * 0.8, 0.98, RED, 4); d.box(1, s * 0.56, 0.88, s * 0.8, 0.98, '#f2e8e2', 3); }
+			d.box(1, -0.54, 0.84, 0.54, 0.95, '#22303c', 3); d.box(1, -0.17, 0.56, 0.17, 0.68, PLATE, 3);       // the second window, low in the tail
+		},
+	},
+	// the small SUV: tall and square, black cladding round its arches and sills, rails on the roof
+	rav4: {
+		says: 'RAV4', mirror: 0.74, rails: true, capH: [0.3, 1.22],
+		TOP: [[-1.95, 1.1], [-1.9, 1.3], [-1.8, 1.55], [-1.6, 1.68], [-1.0, 1.72], [0.0, 1.72], [0.35, 1.66], [0.6, 1.45], [0.85, 1.2], [1.05, 1.1], [1.5, 1.06], [1.8, 1.0], [1.95, 0.9]],
+		BELT: [[-1.95, 1.08], [-1.75, 1.18], [-1.0, 1.16], [0, 1.12], [0.85, 1.08], [1.05, 1.05], [1.5, 1.01], [1.8, 0.95], [1.95, 0.86]],
+		FLOOR: FLOOR_OF(1.95, 0.3),
+		WIDE: [[-1.95, 0.82], [-1.7, 0.95], [-1.3, 0.97], [1.25, 0.97], [1.7, 0.94], [1.95, 0.8]],
+		draw(d) {
+			const { F, B } = d;
+			d.band(F, B, 1.35, 2.7, '#1b1d21');                                                     // the cladding along the sills
+			for (const zc of [1.28, -1.28]) { const e = []; for (let i = 0; i <= 20; i++) { const z = zc - 0.56 + 1.12 * i / 20, dz = z - zc; e.push([z, d.levelAt(z, 0.355 + Math.sqrt(Math.max(0, 0.56 * 0.56 - dz * dz)))]); } d.line(e, '#1b1d21', 16); }   // and round the arches
+			d.screen(0.85, 0.38); d.screen(-1.6, -1.88);
+			d.side([[0.78, 6.1], [0.62, 6.93], [-1.38, 6.93], [-1.52, 6.1]]); d.post(-0.24, -0.34); d.post(-1.0, -1.08);
+			d.seams([[[0.7, 6], [0.68, 3.6], [0.64, 2.8]], [[-0.29, 6], [-0.29, 2.8]], [[-1.12, 6.1], [-1.02, 4.4], [-0.9, 3.4]], [[0.88, 7.3], [F - 0.12, 7.4]]]);
+			d.handle(-0.04, '#1b1d21'); d.handle(-0.82, '#1b1d21');
+			d.poly([[F, 5.2], [F, 6.1], [F - 0.4, 6.2], [F - 0.42, 5.5]], LENS, '#23272c', 3); d.dot(F - 0.16, 5.7, 10, '#fff3b8', '#4a5057');
+			d.poly([[B, 5.3], [B, 6.4], [B + 0.42, 6.4], [B + 0.36, 5.7]], RED, '#5a1512', 3);
+			// the nose: a tall black grille with a bar across it, square lamps, a black bumper
+			d.box(0, -0.84, 0.3, 0.84, 0.5, '#1b1d21');
+			d.capPoly(0, [[-0.42, 0.84], [0.42, 0.84], [0.5, 0.54], [-0.5, 0.54]], TRIM); d.box(0, -0.44, 0.7, 0.44, 0.74, CHROME, 2); for (const h of [0.6, 0.65, 0.79]) d.box(0, -0.45, h - 0.005, 0.45, h + 0.005, '#33373d');
+			for (const s of [-1, 1]) { d.box(0, s * 0.46, 0.72, s * 0.82, 0.83, LENS, 4); d.capDot(0, s * 0.6, 0.775, 0.045, '#fff3b8', '#4a5057'); d.capDot(0, s * 0.66, 0.4, 0.05, '#eef6ff', '#4a5057'); }
+			d.box(0, -0.17, 0.36, 0.17, 0.47, PLATE, 3);
+			// the tail: a wide back window over lamps that reach in from the corners, a black bumper
+			d.box(1, -0.84, 0.3, 0.84, 0.52, '#1b1d21');
+			for (const s of [-1, 1]) { d.box(1, s * 0.36, 0.86, s * 0.84, 1.0, RED, 4); d.box(1, s * 0.36, 0.86, s * 0.5, 0.92, '#f2e8e2', 2); }
+			d.box(1, -0.36, 0.9, 0.36, 0.95, CHROME, 2); d.box(1, -0.17, 0.62, 0.17, 0.76, PLATE, 3);
+		},
+	},
+	// the pickup: a tall cab forward, an open bed behind it
+	tacoma: {
+		says: 'Tacoma', mirror: 0.78, base: 1.42, capH: [0.3, 1.2],
+		TOP: [[-2.1, 1.06], [-2.05, 1.12], [-1.2, 1.12], [-0.74, 1.12], [-0.62, 1.3], [-0.52, 1.6], [-0.3, 1.68], [0.2, 1.68], [0.45, 1.6], [0.7, 1.38], [0.95, 1.16], [1.2, 1.1], [1.7, 1.06], [1.98, 1.0], [2.1, 0.9]],
+		BELT: [[-2.1, 1.02], [-1.9, 1.08], [-0.7, 1.08], [0, 1.1], [0.95, 1.08], [1.2, 1.05], [1.7, 1.01], [1.98, 0.95], [2.1, 0.86]],
+		FLOOR: FLOOR_OF(2.1, 0.32),
+		WIDE: [[-2.1, 0.86], [-1.9, 0.95], [-1.3, 0.96], [1.3, 0.96], [1.8, 0.93], [2.1, 0.8]],
+		draw(d) {
+			const { F, B } = d;
+			d.poly([[-0.78, 7.5], [B + 0.1, 7.5], [B + 0.1, 10.2], [-0.78, 10.2]], '#17191c');    // the bed, open to the sky
+			d.line([[-0.78, 7.5], [B + 0.1, 7.5]], '#2c3035', 5);
+			d.screen(0.95, 0.42); d.poly([[-0.5, 8.2], [-0.62, 8.2], [-0.62, 10.2], [-0.5, 10.2]], '#22303c', TRIM, 4);   // the windscreen; the cab's back window
+			d.side([[0.86, 6.1], [0.64, 6.93], [-0.36, 6.93], [-0.46, 6.1]]); d.post(-0.02, -0.1);
+			d.seams([[[0.8, 6], [0.78, 3.6], [0.74, 2.4]], [[-0.06, 6], [-0.06, 2.4]], [[-0.7, 6.4], [-0.7, 2.4]], [[0.98, 7.3], [F - 0.12, 7.4]], [[B + 0.08, 3], [B + 0.08, 6.4]]]);
+			d.handle(0.2, '#1b1d21'); d.handle(-0.42, '#1b1d21');
+			d.poly([[F, 5.2], [F, 6.1], [F - 0.42, 6.15], [F - 0.44, 5.5]], LENS, '#23272c', 3); d.dot(F - 0.17, 5.7, 10, '#fff3b8', '#4a5057');
+			d.poly([[B, 4.6], [B, 6.4], [B + 0.14, 6.4], [B + 0.14, 4.6]], RED, '#5a1512', 3);
+			// the nose: a great six-sided grille, a bar across it; square lamps; a dark bumper
+			d.box(0, -0.84, 0.3, 0.84, 0.5, '#2a2d32');
+			d.capPoly(0, [[-0.4, 0.84], [0.4, 0.84], [0.5, 0.7], [0.4, 0.54], [-0.4, 0.54], [-0.5, 0.7]], TRIM); d.box(0, -0.46, 0.67, 0.46, 0.73, '#3d4249', 2);
+			for (const s of [-1, 1]) { d.box(0, s * 0.52, 0.7, s * 0.82, 0.83, LENS, 4); d.capDot(0, s * 0.66, 0.765, 0.045, '#fff3b8', '#4a5057'); d.capDot(0, s * 0.68, 0.4, 0.045, '#eef6ff', '#4a5057'); }
+			d.box(0, -0.17, 0.36, 0.17, 0.47, PLATE, 3);
+			// the tail: the tailgate between two upright lamps, a chrome bumper with the plate in it
+			for (const s of [-1, 1]) { d.box(1, s * 0.68, 0.62, s * 0.84, 1.0, RED, 3); d.box(1, s * 0.68, 0.62, s * 0.84, 0.72, '#f2e8e2', 2); }
+			d.g.strokeStyle = SEAM; d.g.lineWidth = 3; d.g.strokeRect(d.capX(1, -0.66), d.capY(1.02), d.capX(1, 0.66) - d.capX(1, -0.66), d.capY(0.58) - d.capY(1.02)); d.box(1, -0.12, 0.93, 0.12, 0.97, '#1b1d21', 3);
+			d.box(1, -0.84, 0.4, 0.84, 0.54, CHROME, 3); d.box(1, -0.17, 0.41, 0.17, 0.53, PLATE, 3);
+		},
+	},
 };
 
 // ---------------------------------------------------------------- the skin
 /** The skin's shape alone: { geo } (step: how far apart the rings are cut). */
-function skinOf(THREE, S, STEP) {
+function skinOf(THREE, S, STEP, extras = []) {
 	const { ring, wide, F, B } = S, { px, py, capX, capY } = sheet(S);
 	const N = Math.round((F - B) / STEP), pos = [], uv = [], idx = [], centre = [];
 	// two halves (s: -1 the car's right, +1 its left), each ring 11 points; the same paint on both
@@ -283,6 +363,7 @@ function skinOf(THREE, S, STEP) {
 		for (const s of [-1, 1]) r.forEach(([x, h]) => { pos.push(s * x * w, h + G, z); uv.push(capX(end, (end ? -s : s) * x * w) / PW, capY(h) / PH); });
 		for (let k = 0; k < LEVELS; k++) { const a = base + k, b = a + 1, c = base + LEVELS + 1 + k, d = c + 1; if (end) idx.push(a, b, c, b, d, c); else idx.push(a, c, b, b, c, d); }
 	}
+	for (const [g, u, v] of extras) { const at = pos.length / 3, p = g.attributes.position; for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); uv.push(u, v); } for (const i of g.index.array) idx.push(i + at); g.dispose(); }
 	const geo = new THREE.BufferGeometry();
 	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
 	geo.computeVertexNormals();
@@ -290,34 +371,63 @@ function skinOf(THREE, S, STEP) {
 	return geo;
 }
 
+/** What stands off a model's skin, as boxes: { black: [...] (the door mirrors, an aerial, a roof spoiler), kit: [...] (in the body's colour: a wing) }. */
+function extrasOf(THREE, S) {
+	const M = S.model, { top, belt, wide } = S, black = [], kit = [];
+	const put = (into, g, x, y, z, rx = 0) => { const m = new THREE.Matrix4().makeRotationX(rx); m.setPosition(x, y, z); into.push(g.applyMatrix4(m)); };
+	const mz = M.mirror;
+	for (const s of [-1, 1]) { put(black, new THREE.BoxGeometry(0.2, 0.13, 0.1), s * (wide(mz) * 0.94 + 0.09), belt(mz) + G + 0.07, mz); put(black, new THREE.BoxGeometry(0.1, 0.05, 0.06), s * (wide(mz) * 0.94 + 0.02), belt(mz) + G + 0.03, mz + 0.02); }
+	if (M.aerial) put(black, new THREE.BoxGeometry(0.02, 0.02, 0.3), 0, top(-1.25) + G + 0.08, -1.35, 0.55);
+	if (M.spoiler) put(black, new THREE.BoxGeometry(wide(-1.6) * 1.42, 0.04, 0.26), 0, top(-1.5) + G + 0.015, -1.6, -0.1);
+	if (M.rails) for (const s of [-1, 1]) put(black, new THREE.BoxGeometry(0.05, 0.05, 1.5), s * wide(-0.5) * 0.66, top(-0.5) + G + 0.03, -0.6);
+	if (M.wing) { const y0 = top(-1.68) + G, up = 0.3; for (const s of [-1, 1]) put(kit, new THREE.BoxGeometry(0.06, up, 0.2), s * 0.74, y0 + up / 2 - 0.04, -1.68, 0.25); put(kit, new THREE.BoxGeometry(1.62, 0.04, 0.28), 0, y0 + up - 0.02, -1.74); }
+	return { black, kit };
+}
+
+/** The traffic's makes, and how often each is met (a car's number picks one): mostly the everyday ones. */
+export const TRAFFIC_MODELS = ['camry', 'rav4', 'yaris', 'prius', 'camry', 'tacoma', 'grcorolla', 'rav4', 'yaris', 'prius', 'celica', 'supra'];
+
 /**
- * The other cars on the road, all drawn in two goes: small hatchbacks of the same cut as his, each in its own colour
- * (the paint is white; a car's colour is laid over the paint only, so its glass, lamps and tyres stay what they are).
- *   buildFleet(THREE, max) -> { body, wheels (4 a car), set(i, x, y, z, yaw, colour (a THREE.Color), tall), show(n) }
+ * The other cars on the road: every one a Toyota, of several models (TRAFFIC_MODELS), each model drawn in one go and
+ * all their wheels in one more. The paint is white; a car's colour is laid over the paint only, so its glass, lamps,
+ * chrome and tyres stay what they are. Each model's picture is kept at half size: there are many, seen from a way off.
+ *   buildFleet(THREE, max) -> { bodies: [a mesh per model], models: [its name], wheels (4 a car),
+ *                               begin(), add(n (the car's number), x, y, z, yaw, colour (a THREE.Color)), end() }
  */
 export function buildFleet(THREE, max, doc = globalThis.document) {
-	const SH = shapeOf(MODELS.yaris), tex = new THREE.CanvasTexture(paint(doc, SH, '#ffffff', { hood: '#ffffff' }));
-	tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-	const mat = new THREE.MeshLambertMaterial({ map: tex });
-	mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#if defined( USE_COLOR )\n\tdiffuseColor.rgb *= mix( vec3( 1.0 ), vColor, smoothstep( 0.86, 0.97, min( diffuseColor.r, min( diffuseColor.g, diffuseColor.b ) ) ) );\n#endif'); };
-	const body = new THREE.InstancedMesh(skinOf(THREE, SH, 0.1), mat, max);
+	const names = [...new Set(TRAFFIC_MODELS)], tint = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#if defined( USE_COLOR )\n\tdiffuseColor.rgb *= mix( vec3( 1.0 ), vColor, smoothstep( 0.86, 0.97, min( diffuseColor.r, min( diffuseColor.g, diffuseColor.b ) ) ) );\n#endif'); };
+	const kinds = names.map((name) => {
+		const S = shapeOf(MODELS[name]), { px, py } = sheet(S), full = paint(doc, S, '#ffffff', { hood: '#ffffff' });
+		const small = doc.createElement('canvas'); small.width = PW / 2; small.height = PH / 2; small.getContext('2d').drawImage(full, 0, 0, PW / 2, PH / 2);
+		const tex = new THREE.CanvasTexture(small); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+		const mat = new THREE.MeshLambertMaterial({ map: tex }); mat.onBeforeCompile = tint;
+		// (what stands off the skin is part of it here: the black bits take the paint under the floor, a wing the roof's)
+		const ex = extrasOf(THREE, S), dark = [px(0) / PW, py(0.6) / PH], own = [px(S.model.roofAt ?? -0.4) / PW, py(9.8) / PH];
+		const mesh = new THREE.InstancedMesh(skinOf(THREE, S, 0.1, [...ex.black.map((g) => [g, ...dark]), ...ex.kit.map((g) => [g, ...own])]), mat, max);
+		mesh.frustumCulled = false; mesh.count = 0; mesh.userData.model = name;
+		return { name, S, mesh, n: 0 };
+	});
 	// a wheel: the tyre, and a grey hub that shows on its outer face
 	const parts = [[new THREE.CylinderGeometry(0.36, 0.36, 0.3, 12), [0.05, 0.055, 0.065]], [new THREE.CylinderGeometry(0.21, 0.21, 0.33, 8), [0.42, 0.44, 0.47]]];
 	const wp = [], wn = [], wc = [], wi = []; let at = 0;
 	for (const [g, c] of parts) { g.rotateZ(Math.PI / 2); wp.push(...g.attributes.position.array); wn.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) wc.push(...c); for (const i of g.index.array) wi.push(i + at); at += g.attributes.position.count; g.dispose(); }
 	const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(wn, 3)); wg.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); wg.setIndex(wi);
 	const wheels = new THREE.InstancedMesh(wg, new THREE.MeshLambertMaterial({ vertexColors: true }), max * 4);
-	for (const m of [body, wheels]) { m.frustumCulled = false; m.count = 0; }
-	const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0);
+	wheels.frustumCulled = false; wheels.count = 0;
+	const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0);
+	let nw = 0;
 	return {
-		body, wheels,
-		/** Car i stands on the road at height y, facing yaw. tall: how much taller than his it is (1: the same). */
-		set(i, x, y, z, yaw, colour, tall = 1) {
+		bodies: kinds.map((k) => k.mesh), models: names, wheels,
+		modelOf: (n) => TRAFFIC_MODELS[((n % TRAFFIC_MODELS.length) + TRAFFIC_MODELS.length) % TRAFFIC_MODELS.length],
+		begin() { nw = 0; for (const k of kinds) k.n = 0; },
+		/** Car number n stands on the road at height y, facing yaw. */
+		add(n, x, y, z, yaw, colour) {
+			const k = kinds[names.indexOf(this.modelOf(n))]; if (k.n >= max) return;
 			Q.setFromAxisAngle(UP, yaw);
-			body.setMatrixAt(i, M.compose(V.set(x, y - G * tall, z), Q, S.set(1, tall, 1))); body.setColorAt(i, colour);
-			let k = 0; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { V.set(sx * 0.82, 0.36, sz * SH.base).applyQuaternion(Q); wheels.setMatrixAt(i * 4 + k++, M.compose(V.set(V.x + x, V.y + y, V.z + z), Q, ONE)); }
+			k.mesh.setMatrixAt(k.n, M.compose(V.set(x, y - G, z), Q, ONE)); k.mesh.setColorAt(k.n++, colour);
+			for (const sx of [-1, 1]) for (const sz of [-1, 1]) { V.set(sx * (k.S.model.track || 0.82), 0.36, sz * k.S.base).applyQuaternion(Q); wheels.setMatrixAt(nw++, M.compose(V.set(V.x + x, V.y + y, V.z + z), Q, ONE)); }
 		},
-		show(n) { body.count = n; wheels.count = n * 4; body.instanceMatrix.needsUpdate = wheels.instanceMatrix.needsUpdate = true; if (body.instanceColor) body.instanceColor.needsUpdate = true; },
+		end() { for (const k of kinds) { k.mesh.count = k.n; k.mesh.instanceMatrix.needsUpdate = true; if (k.mesh.instanceColor) k.mesh.instanceColor.needsUpdate = true; } wheels.count = nw; wheels.instanceMatrix.needsUpdate = true; },
 	};
 }
 
@@ -339,13 +449,7 @@ export function buildOwnCar(THREE, look = {}, doc = globalThis.document) {
 		const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3)); tg.setAttribute('normal', new THREE.Float32BufferAttribute(tn, 3)); tg.setIndex(ti);
 		return new THREE.Mesh(tg, new THREE.MeshLambertMaterial({ color: col }));
 	};
-	const black = [], kit = [];
-	const put = (into, g, x, y, z, rx = 0) => { const m = new THREE.Matrix4().makeRotationX(rx); m.setPosition(x, y, z); into.push(g.applyMatrix4(m)); };
-	const mz = M.mirror;
-	for (const s of [-1, 1]) { put(black, new THREE.BoxGeometry(0.2, 0.13, 0.1), s * (wide(mz) * 0.94 + 0.09), belt(mz) + G + 0.07, mz); put(black, new THREE.BoxGeometry(0.1, 0.05, 0.06), s * (wide(mz) * 0.94 + 0.02), belt(mz) + G + 0.03, mz + 0.02); }
-	if (M.aerial) put(black, new THREE.BoxGeometry(0.02, 0.02, 0.3), 0, top(-1.25) + G + 0.08, -1.35, 0.55);
-	if (M.spoiler) put(black, new THREE.BoxGeometry(wide(-1.6) * 1.42, 0.04, 0.26), 0, top(-1.5) + G + 0.015, -1.6, -0.1);
-	if (M.wing) { const y0 = top(-1.68) + G, up = 0.3; for (const s of [-1, 1]) put(kit, new THREE.BoxGeometry(0.06, up, 0.2), s * 0.74, y0 + up / 2 - 0.04, -1.68, 0.25); put(kit, new THREE.BoxGeometry(1.62, 0.04, 0.28), 0, y0 + up - 0.02, -1.74); }
+	const { black, kit } = extrasOf(THREE, S);
 	const meshes = [skin, merge(black, '#0d0f11')]; if (kit.length) meshes.push(merge(kit, colour));
 	const ctx = canvas.getContext('2d');
 	const info = {

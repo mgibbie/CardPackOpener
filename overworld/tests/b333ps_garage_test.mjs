@@ -56,7 +56,7 @@ const xpFor = (step) => { let x = 0; for (let i = 0; i < step; i++) x += DY.step
 	const upOf = (car) => { const q = car.body.rotation(); return 1 - 2 * (q.x * q.x + q.z * q.z); };
 	{   // every car he can buy is drawn as itself, and no two as the same one (owner, 2026-12-03: "only toyotas")
 		const OC = await imp('b333ps/js/owncar.js'), bought = G.VEHICLES.filter((v) => v.look.kind === 'car' && v.price > 0), shapes = bought.map((v) => v.look.shape);
-		A(bought.length === 4 && shapes.every((sh) => OC.MODELS[sh] && sh !== 'yaris') && new Set(shapes).size === 4 && Object.values(OC.MODELS).every((m) => /Yaris|Camry|Corolla|Celica|Supra/.test(m.says)), 'each of the four cars he can buy has its own shape, and every shape is a Toyota: ' + shapes.map((sh) => OC.MODELS[sh] && OC.MODELS[sh].says).join(', '), J(shapes));
+		A(bought.length === 4 && shapes.every((sh) => OC.MODELS[sh] && sh !== 'yaris') && new Set(shapes).size === 4 && Object.values(OC.MODELS).every((m) => /Yaris|Camry|Corolla|Celica|Supra|Prius|RAV4|Tacoma/.test(m.says)), 'each of the four cars he can buy has its own shape, and every shape is a Toyota: ' + shapes.map((sh) => OC.MODELS[sh] && OC.MODELS[sh].says).join(', '), J(shapes));
 		// (the car's length is the model's: where its body ends is where the thing that is solid ends, within a hand)
 		A(bought.every((v) => { const m = OC.MODELS[v.look.shape], hz = v.tune.hz || C.TUNE.hz; return Math.abs(m.TOP[m.TOP.length - 1][0] - hz) < 0.11 && Math.abs(m.TOP[0][0] + hz) < 0.11; }), 'each is as long as the car that is solid', J(bought.map((v) => [v.id, v.tune.hz || C.TUNE.hz])));
 	}
