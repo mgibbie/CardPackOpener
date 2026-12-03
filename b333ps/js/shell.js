@@ -98,12 +98,12 @@ export async function startDrive({ hook, makePlace }) {
 		if (mode !== 'drive') return false;
 		if (Math.abs(car.speed) > 1.5) { pop('Stop the car first'); return false; }
 		const at = besideCar(RAPIER, world, car, freeAt);
-		walker.put(at.x, at.z, at.yaw); mode = 'foot'; beeps.group.visible = true; actWas = true; sfx.play('button');
+		walker.put(at.x, at.z, at.yaw); mode = 'foot'; beeps.group.visible = true; actWas = true; sfx.play('button'); letGo();
 		return true;
 	}
 	function getIn() {
 		if (mode !== 'foot' || !nearCar()) return false;
-		walker.away(); mode = 'drive'; beeps.group.visible = false; camYaw = car.heading(); sfx.play('button');
+		walker.away(); mode = 'drive'; beeps.group.visible = false; camYaw = car.heading(); sfx.play('button'); letGo();
 		return true;
 	}
 	// Stuck (a pedal down and going nowhere for a while): the car is put back where it was last driving freely.
@@ -182,7 +182,9 @@ export async function startDrive({ hook, makePlace }) {
 			camera.lookAt(eye.x + Math.sin(camYaw) * 2, 1.5, eye.z + Math.cos(camYaw) * 2);
 		} else if (mode === 'foot') {
 			// on foot the camera is close behind him and a little above, looking over his shoulder
-			let d = walker.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.12;
+			// (it comes round behind him gently, and not at all while he walks straight at it: so sideways is a
+			// wide curve, and towards the camera he simply comes back)
+			let d = walker.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; camYaw += d * 0.045 * (1 + Math.cos(d)) / 2;
 			camPos.lerp(look.set(walker.x - Math.sin(camYaw) * 4.6, walker.y + 2.7, walker.z - Math.cos(camYaw) * 4.6), 0.2);
 			camera.position.copy(camPos); camera.fov = 60; camera.updateProjectionMatrix();
 			camera.lookAt(walker.x + Math.sin(camYaw) * 2, walker.y + 1.5, walker.z + Math.cos(camYaw) * 2);
@@ -203,6 +205,7 @@ export async function startDrive({ hook, makePlace }) {
 		// (held with the car stopped, the brake is reverse: the pedal says so then, so that nobody has to be told)
 		{ const bb = document.querySelector('.b3-tb-brake'), bw = mode === 'drive' && car.speed < 0.6 ? 'Reverse' : mode === 'foot' ? 'Back up' : 'Brake'; if (bb && bb.textContent !== bw) { bb.textContent = bw; bb.setAttribute('aria-label', bw === 'Brake' ? 'Brake and reverse' : bw); } }
 		ob.hidden = mode !== 'drive';
+		document.body.classList.toggle('b3-foot', mode === 'foot');   // (on foot: no pedals, no speed, a round stick)
 		const meter = $('b3-meter'), boosting = car.st.boost > 0;
 		meter.classList.toggle('b3-boost', boosting);
 		$('b3-meter-fill').style.width = Math.round(100 * (boosting ? car.st.boost / (car.st.boostOf || 1) : car.st.rev > 0 ? Math.min(1, car.st.rev / T.revMin) : car.st.charge / T.chargeMax)) + '%';
@@ -220,7 +223,9 @@ export async function startDrive({ hook, makePlace }) {
 	function pop(text, ms = 1300) { const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); el.classList.toggle('b3-long', ms > 2000); clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('b3-on'), ms); }
 
 	// ---------------------------------------------------------------- the controls: one input a tick
-	const touch = { steer: 0, gas: false, brake: false, drift: false };
+	const touch = { steer: 0, up: 0, gas: false, brake: false, drift: false };
+	/** Getting out or in: whatever was held on the glass is let go (the pedals are not there on foot to be let go of). */
+	function letGo() { touch.steer = 0; touch.up = 0; touch.gas = touch.brake = false; for (const b of document.querySelectorAll('.b3-tb.b3-down')) b.classList.remove('b3-down'); const n = $('b3-wheel-nub'); if (n) n.style.transform = ''; }
 	let tapped = false;
 	const keys = new Set();
 	let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
@@ -244,16 +249,20 @@ export async function startDrive({ hook, makePlace }) {
 	/** The controller's stick and triggers, as far as they are pushed (site/gamepad.js gives the buttons). */
 	function padAnalog() {
 		const pads = window.__owFakePads || (navigator.getGamepads ? [...navigator.getGamepads()] : []);
-		for (const p of pads) { if (!p || !p.connected) continue; const x = p.axes[0] || 0, gas = p.buttons[7] ? p.buttons[7].value || (p.buttons[7].pressed ? 1 : 0) : 0, brake = p.buttons[6] ? p.buttons[6].value || (p.buttons[6].pressed ? 1 : 0) : 0; if (Math.abs(x) > 0.12 || gas > 0.05 || brake > 0.05) source = 'pad'; return { steer: Math.abs(x) > 0.12 ? x : 0, gas, brake }; }
-		return { steer: 0, gas: 0, brake: 0 };
+		for (const p of pads) { if (!p || !p.connected) continue; const x = p.axes[0] || 0, y = -(p.axes[1] || 0), gas = p.buttons[7] ? p.buttons[7].value || (p.buttons[7].pressed ? 1 : 0) : 0, brake = p.buttons[6] ? p.buttons[6].value || (p.buttons[6].pressed ? 1 : 0) : 0; if (Math.abs(x) > 0.12 || gas > 0.05 || brake > 0.05) source = 'pad'; return { steer: Math.abs(x) > 0.12 ? x : 0, up: Math.abs(y) > 0.12 ? y : 0, gas, brake }; }
+		return { steer: 0, up: 0, gas: 0, brake: 0 };
 	}
 	function input() {
-		if (place.modal && place.modal()) return { steer: 0, gas: 0, brake: 0, drift: false };   // (the place's own screen has the controls: the car coasts)
+		if (place.modal && place.modal()) return { steer: 0, gas: 0, brake: 0, drift: false, move: { x: 0, y: 0 } };   // (the place's own screen has the controls: the car coasts)
 		const a = padAnalog();
 		let steer = a.steer + touch.steer + (inp.held('right') ? 1 : 0) - (inp.held('left') ? 1 : 0);
 		// (a stick that is the d-pad's twin: site/gamepad.js already reports it as left / right; it is not counted twice)
 		if (a.steer && (inp.held('right') || inp.held('left'))) steer = a.steer;
+		// on foot: the way the stick (or the arrows) is pushed, up being away from the camera
+		let up = a.up + touch.up + (inp.held('up') ? 1 : 0) - (inp.held('down') ? 1 : 0);
+		if (a.up && (inp.held('up') || inp.held('down'))) up = a.up;
 		return {
+			move: { x: Math.max(-1, Math.min(1, steer)), y: Math.max(-1, Math.min(1, up)) },
 			steer: Math.max(-1, Math.min(1, steer)),
 			gas: Math.max(a.gas, inp.held('up') || touch.gas ? 1 : 0),
 			brake: Math.max(a.brake, inp.held('down') || inp.held('cancel') || touch.brake ? 1 : 0),
@@ -268,10 +277,16 @@ export async function startDrive({ hook, makePlace }) {
 	{
 		const wheel = $('b3-wheel'), nub = $('b3-wheel-nub');
 		let id = null;
-		const set = (e) => { const r = wheel.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), lim = r.width / 2 - 30; touch.steer = Math.max(-1, Math.min(1, dx / lim)); nub.style.transform = `translateX(${touch.steer * lim}px)`; };
+		// (in the car it is a wheel: left and right. On foot it is a stick: any way)
+		const set = (e) => {
+			const r = wheel.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), lim = r.width / 2 - 30;
+			if (mode !== 'foot') { touch.up = 0; touch.steer = Math.max(-1, Math.min(1, dx / lim)); nub.style.transform = `translateX(${touch.steer * lim}px)`; return; }
+			const dy = e.clientY - (r.top + r.height / 2), far = Math.hypot(dx, dy), k = far > lim ? lim / far : 1;
+			touch.steer = dx * k / lim; touch.up = -dy * k / lim; nub.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+		};
 		wheel.addEventListener('pointerdown', (e) => { e.preventDefault(); source = 'touch'; touchOn(); id = e.pointerId; try { wheel.setPointerCapture(id); } catch (err) { /* older browsers */ } set(e); });
 		wheel.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e); });
-		const end = (e) => { if (e.pointerId !== id) return; id = null; touch.steer = 0; nub.style.transform = ''; };
+		const end = (e) => { if (e.pointerId !== id) return; id = null; touch.steer = 0; touch.up = 0; nub.style.transform = ''; };
 		wheel.addEventListener('pointerup', end); wheel.addEventListener('pointercancel', end);
 		for (const b of document.querySelectorAll('.b3-tb[data-b]')) {
 			const name = b.dataset.b;
@@ -332,7 +347,7 @@ export async function startDrive({ hook, makePlace }) {
 		if (mode === 'foot') {
 			// he walks; the car waits with its handbrake on. Act (the button that is Drift in the car), pressed: get in if
 			// he is beside the car, else whatever the place makes of it
-			car.step({ drift: true }); walker.step(inputNow);
+			car.step({ drift: true }); walker.step(inputNow.move ? { ...inputNow, move: { ...inputNow.move, cam: camYaw } } : inputNow);
 			if (inputNow.drift && !actWas) { if (!getIn() && place.act) { const said = place.act(walker); if (said) pop(said); } }
 			actWas = !!inputNow.drift;
 		} else car.step(inputNow);
@@ -373,6 +388,7 @@ export async function startDrive({ hook, makePlace }) {
 		frames: () => ({ frames, slow, drawMs, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
+		lookFrom(yaw) { camYaw = yaw; },   // (a test that puts him somewhere puts the camera behind him too)
 		state: () => { const p = car.pose(); return { mode, foot: walker.out ? { x: walker.x, y: walker.y, z: walker.z, yaw: walker.yaw, moving: walker.moving } : null, x: p.x, y: p.y, z: p.z, speed: car.speed, heading: car.heading(), drift: car.st.drift, charge: car.st.charge, boost: car.st.boost, rev: car.st.rev, grounded: car.st.grounded, mark: run ? run.at : -1, done: run ? run.done : (place.done ? place.done() : 0) }; },
 		...(place.hook || {}),
 	};

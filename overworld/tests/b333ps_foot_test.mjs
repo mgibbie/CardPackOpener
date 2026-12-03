@@ -134,16 +134,18 @@ try {
 	const m = await open({ width: 844, height: 390, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 	await m.page.tap('#b3-out-btn');
 	await waitFor(async () => (await m.state()).mode === 'foot', 4000);
-	const lay = await m.F(() => { const r = (s) => { const q = document.querySelector(s).getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }; return { gas: r('.b3-tb-gas'), act: r('.b3-tb-drift') }; });
+	const lay = await m.F(() => { const r = (s) => { const q = document.querySelector(s).getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }; return { gas: r('#b3-wheel'), act: r('.b3-tb-drift') }; });
 	const cdp = await m.page.createCDPSession(), s0 = await m.state();
+	// (owner, 2026-12-03: on foot there are no pedals; the stick, pushed up, walks him)
 	await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: lay.gas.x, y: lay.gas.y, id: 1 }] });
+	await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: lay.gas.x, y: lay.gas.y - 60, id: 1 }] });
 	const walked = await waitFor(async () => { const s = await m.state(); return s.foot && Math.hypot(s.foot.x - s0.foot.x, s.foot.z - s0.foot.z) > 4; }, 15000);
 	await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 	await m.F(() => { const L = window.__b333psLot, p = L.car.body.translation(); L.walker.put(p.x + 1.8, p.z, 0); }); await sleep(200);
 	await waitFor(() => m.F(() => document.querySelector('.b3-tb-drift').textContent === 'Get in'), 4000);
 	await m.page.tap('.b3-tb-drift');
 	const tapIn = await waitFor(async () => (await m.state()).mode === 'drive', 4000);
-	A(walked && tapIn && m.errors.length === 0, 'phone: Out, then a thumb on Gas walks him; beside the car a tap on "Get in" puts him in; no errors', J([walked, tapIn, m.errors.slice(0, 2)]));
+	A(walked && tapIn && m.errors.length === 0, 'phone: Out, then a thumb pushing the stick up walks him; beside the car a tap on "Get in" puts him in; no errors', J([walked, tapIn, m.errors.slice(0, 2)]));
 	await m.shot('foot_phone');
 	await m.ctx.close();
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }

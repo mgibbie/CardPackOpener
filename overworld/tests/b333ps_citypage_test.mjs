@@ -142,7 +142,7 @@ try {
 	await waitFor(async () => Math.abs((await d.state()).speed) < 0.5, 5000);
 	await d.page.keyboard.press('KeyV');
 	await waitFor(async () => (await d.state()).mode === 'foot', 4000);
-	await d.F((door, yaw) => { window.__b333psCity.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); }, o0.door, o0.yaw);   // facing the door, a few steps off
+	await d.F((door, yaw) => { window.__b333psCity.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); window.__b333psCity.lookFrom(yaw); }, o0.door, o0.yaw);   // facing the door, a few steps off
 	const farWord = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Act'), 4000);
 	await d.page.keyboard.down('ArrowUp');
 	const atDoor = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Pick up'), 10000);
@@ -152,7 +152,7 @@ try {
 	const picked = await waitFor(() => d.F(() => window.__b333psCity.orders.now.got === true), 4000);
 	const p1 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, task: document.getElementById('b3-task').textContent, bag: window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.geometry.type === 'BoxGeometry' && m.material.color.getHexString() === '06c167') }));
 	A(farWord && atDoor && picked && /Picked up at /.test(p1.pop) && p1.pop.includes(o0.from) && / · Take .* to the door on /.test(p1.task) && p1.bag, `out of the car and up to ${o0.from}'s door: the button says "Pick up"; Z takes the bag (it is in his hand), and the dashboard says whose door it goes to`, J([farWord, atDoor, picked, p1]));
-	await d.F((door, yaw) => { const C = window.__b333psCity; C.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); }, o0.to, o0.toYaw);
+	await d.F((door, yaw) => { const C = window.__b333psCity; C.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); C.lookFrom(yaw); }, o0.to, o0.toYaw);
 	await d.page.keyboard.down('ArrowUp');
 	const atCust = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Hand over'), 10000);
 	await d.page.keyboard.up('ArrowUp');

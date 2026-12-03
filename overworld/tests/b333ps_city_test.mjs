@@ -80,6 +80,17 @@ const corners = (b) => { const s = Math.sin(b.yaw), c = Math.cos(b.yaw); return 
 		let low = 0, high = 0; for (let t = 0; t < 600; t++) { w.step({ gas: 1, steer: Math.sin(t / 45) * 0.5 }); world.step(); low = Math.min(low, w.y); high = Math.max(high, w.y); }
 		A(low > -0.06 && high < 0.3 && w.grounded, `Beeps, walked about for ten seconds, keeps his feet on the ground (between ${(low * 100).toFixed(0)} and ${(high * 100).toFixed(0)} cm of it)`, J([low, high]));
 	}
+	// (owner, 2026-12-03: "Why does he still control like a car outside the car") pushed a way, he goes that way as the
+	// camera sees it: to its left is to its left, not a turn on the spot; and towards the camera he comes back
+	{
+		const world = C.makeWorld(Rapier); CM.buildCity(Rapier, world, R, plan);
+		const go = (x, y) => { const w = W.makeWalker(Rapier, world); w.put(plan.start.x, plan.start.z, plan.start.yaw); const cam = plan.start.yaw; for (let t = 0; t < 60; t++) { w.step({ move: { x, y, cam } }); world.step(); } const dx = w.x - plan.start.x, dz = w.z - plan.start.z; w.away(); return { fwd: dx * Math.sin(cam) + dz * Math.cos(cam), right: -dx * Math.cos(cam) + dz * Math.sin(cam) }; };
+		const up = go(0, 1), left = go(-1, 0), back = go(0, -1), still = go(0, 0), soft = go(0, 0.5);
+		A(up.fwd > 4 && Math.abs(up.right) < 0.3, 'on foot, pushed up, Beeps jogs away from the camera', J(up));
+		A(left.right < -2.5 && Math.abs(left.fwd) < 1.5, 'pushed left, he goes left (' + (-left.right).toFixed(1) + ' m in a second), not round on the spot', J(left));
+		A(back.fwd < -2.5, 'pushed down, he comes back towards the camera at a jog', J(back));
+		A(Math.hypot(still.fwd, still.right) < 0.05 && soft.fwd > 1.5 && soft.fwd < up.fwd - 1, 'not pushed, he stands; pushed half way, he walks slower', J([still, soft]));
+	}
 	// down the street: steering to keep to the road's middle, it gets up to speed (nothing is in the way)
 	const follow = () => { const p = o.car.pose(), n = RD.nearest(R, p.x, p.z, 40), h = o.car.heading(); if (!n) return 0; const fwd = Math.sin(h) * n.dx + Math.cos(h) * n.dz >= 0 ? 1 : -1, want = Math.atan2(n.dx * fwd, n.dz * fwd) + Math.max(-0.5, Math.min(0.5, -n.side * fwd * n.d * 0.06)); let d = want - h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return Math.max(-1, Math.min(1, -d * 2.2)); };
 	let top = 0; const from = o.car.pose();
