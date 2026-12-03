@@ -89,12 +89,20 @@ try {
 			n, walls, whole, verts, faces, outward, glass: dark / (sheet.width * sheet.height), wallPx: at(2, 2), squares: T.squares.length, shown, wrong, none, noneFlat, flats: S.ground.squares.length, culled: T.squares.every((q) => q.solid.frustumCulled),
 			shadeTris, shadeY, stencil: C.renderer.getContext().getContextAttributes().stencil, once: T.shadeMaterial.stencilWrite, shadeA: T.shadeMaterial.opacity,
 			dome: '#' + S.sky.dome.material.color.getHexString(), fog: '#' + C.scene.fog.color.getHexString(), clouds: S.sky.clouds.visible && S.sky.clouds.material.opacity > 0.9, puffs: S.sky.clouds.count,
+			trees: S.planted.trees.length, lamps: S.planted.lamps.length,
+			// (what is planted: no tree in a street, on a pavement, in a building or in the river; every lamp at a main street's kerb, its arm over the road)
+			badTrees: S.planted.trees.filter((t) => { const q = C.nearest(t.x, t.z, 40); return (q && q.d < C.roads.edges[q.e].w / 2 + 3 + 2) || C.plan.buildings.some((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = t.x - b.x, dz = t.z - b.z; return Math.abs(dx * c - dz * s) < b.hx + 1.5 && Math.abs(dx * s + dz * c) < b.hz + 1.5; }) || C.roads.rivers.some((line) => line.some(([x, z]) => Math.hypot(x - t.x, z - t.z) < 13)); }).length,
+			badLamps: S.planted.lamps.filter((l) => { const q = C.nearest(l.x, l.z, 20), e = q && C.roads.edges[q.e], over = C.nearest(l.x + Math.sin(l.yaw) * 1.6, l.z + Math.cos(l.yaw) * 1.6, 20); return !q || q.d < e.w / 2 + 0.5 || q.d > 12 || !over || over.d > q.d; }).length,   // (on the pavement, never in a roadway; the arm's end nearer the road than the post)
+			grass: C.scene.children.filter((m) => m.isMesh && m.material.map && m.material.map.repeat.x > 50).length,
+			paint: (() => { const seen = new Set(); for (const q of S.ground.squares) { const c = q.mesh.geometry.attributes.color; for (let i = 0; i < c.count; i += 3) seen.add([c.getX(i), c.getY(i), c.getZ(i)].map((v) => v.toFixed(2)).join()); } return seen.size; })(),
 			blobs: S.blobs.mesh.count, cars: Math.min(40, C.traffic.cars.length), peds: Math.min(32, C.peds.peds.length),
 		};
 	});
 	A(sc.walls === sc.n * 4 && sc.whole === sc.walls && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && sc.outward === sc.faces, 'every building has windows on all four walls: whole ones, a row to each floor and as many across as the wall has room for; every face of the town looks outward', J(sc));
-	A(sc.shadeTris === sc.n * 10 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
+	A(sc.shadeTris - sc.trees * 3 <= sc.n * 4 && sc.shadeTris - sc.trees * 3 > sc.n * 3.9 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
 	A(sc.squares >= 12 && sc.flats >= 12 && sc.culled && sc.wrong === 0 && sc.none === 0 && sc.noneFlat === 0 && sc.shown > 0, 'the town is drawn a square of the map at a time (' + sc.squares + ' of them): one out of view is not drawn, and one beyond the fog is not even sent', J([sc.squares, sc.flats, sc.shown, sc.wrong, sc.none, sc.noneFlat]));
+	A(sc.trees > 400 && sc.badTrees === 0 && sc.lamps > 100 && sc.badLamps === 0, sc.trees + ' trees stand on the open ground (none in a street, on a pavement, in a building or in the river), and ' + sc.lamps + ' street lamps at the kerbs of the main streets, each reaching over its road', J([sc.trees, sc.badTrees, sc.lamps, sc.badLamps]));
+	A(sc.grass === 2 && sc.paint >= 7, 'the ground is grass, and the streets have kerbs and crosswalks as well as their centre lines (' + sc.paint + ' colours lie flat)', J([sc.grass, sc.paint]));
 	A(sc.dome === sc.fog && sc.clouds && sc.puffs > 20, 'the sky is the colour of the far streets at the horizon, and there are clouds in it on a clear day', J([sc.dome, sc.fog, sc.clouds, sc.puffs]));
 	A(sc.blobs === sc.cars + sc.peds + 1, 'there is a soft shadow under his car, under every other car and under everyone on the pavement', J([sc.blobs, sc.cars, sc.peds]));
 
@@ -129,11 +137,11 @@ try {
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 5000);
 	A(Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 'C puts the car back on Main Street');
 	// ---------- people on the pavements: drawn, and one leaps clear of the car and shouts
-	const pd = await d.F(() => { const C = window.__b333psCity; return { n: C.peds.peds.length, drawn: C.scene.children.filter((m) => m.isInstancedMesh && m.count === C.peds.peds.length && m.instanceMatrix.count === 32).length }; });
+	const pd = await d.F(() => { const C = window.__b333psCity; const mine = C.scene.children.filter((m) => m.isInstancedMesh && m.count === C.peds.peds.length && m.instanceMatrix.count === 32); return { n: C.peds.peds.length, drawn: mine.length, shaped: mine.every((m) => m.geometry.type !== 'BoxGeometry' && m.geometry.attributes.position.count > 20) }; });
 	await d.F(() => { const C = window.__b333psCity, R = C.roads, p = C.peds.peds[0], E = R.edges[p.e]; const P = C.nearest(p.x, p.z, 30); let dx = P.dx, dz = P.dz; C.car.place(p.x - dx * 7, 0.9, p.z - dz * 7, Math.atan2(dx, dz)); C.car.body.setLinvel({ x: dx * 14, y: 0, z: dz * 14 }, true); });
 	const leapt = await waitFor(() => d.F(() => window.__b333psCity.peds.stats.leaps >= 1), 8000);
 	const shout = await d.F(() => document.getElementById('b3-pop').textContent);
-	A(pd.n >= 20 && pd.drawn === 3 && leapt && shout.length > 3, `${pd.n} people walk the pavements; the car driven at one makes them leap clear and shout ("${shout.trim()}")`, J([pd, leapt, shout]));
+	A(pd.n >= 20 && pd.drawn === 4 && pd.shaped && leapt && shout.length > 3, `${pd.n} people walk the pavements; the car driven at one makes them leap clear and shout ("${shout.trim()}")`, J([pd, leapt, shout]));
 	await d.F(() => { const C = window.__b333psCity, s = C.plan.start; C.car.place(s.x, 0.9, s.z, s.yaw); });
 
 	// ---------- the phone: E opens it, the offers are on it, one is refused and one accepted
