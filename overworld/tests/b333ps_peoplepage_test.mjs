@@ -100,6 +100,25 @@ try {
 	await d.pad(4, true); await waitFor(async () => !(await big()).open, 4000); await d.pad(4, false); await sleep(400); const m6 = await big();
 	A(m5.open && !m6.open, 'a controller\'s left shoulder opens it and puts it away', J([m5.open, m6.open]));
 	A((await d.F(() => window.__b333psCity.phone.isOpen())) === false && d.errors.length === 0, 'the phone stayed shut through all of that, and there were no errors', J(d.errors.slice(0, 3)));
+	// ---------- the Regulars screen of the phone: everyone who orders on this map, and what he has made of them
+	await d.F(() => { const C = window.__b333psCity; C.phone.open(); document.querySelector('#b3-phone .b3-ph-people').click(); });
+	const readPeople = () => d.F(() => { const C = window.__b333psCity, O = C.orders; return { up: C.phone.regulars(), open: C.phone.isOpen(), head: (document.querySelector('#b3-phone .b3-ph-none') || {}).textContent, button: document.querySelector('#b3-phone .b3-ph-people').textContent, focus: (document.querySelector('#b3-phone .b3-focus') || {}).textContent, at: [...document.querySelectorAll('#b3-phone .b3-ph-person')].findIndex((r) => r.classList.contains('b3-ph-at')), offers: document.querySelectorAll('#b3-phone .b3-ph-card:not(.b3-ph-person)').length, met: Object.keys(O.happy).length, rows: [...document.querySelectorAll('#b3-phone .b3-ph-person')].map((r) => { const p = O.people.find((q) => String(q.id) === r.dataset.id); return { id: p.id, happy: Number(r.dataset.happy), is: O.happyOf(p.id), name: r.querySelector('b').textContent === p.name, address: r.querySelector('.b3-ph-what').textContent === p.address, favs: r.querySelector('.b3-ph-favs').textContent, want: '♥ ' + p.favs.map((i) => C.places.restaurants[i].name).join(', '), says: r.querySelector('.b3-ph-who span:last-child').textContent, bar: r.querySelector('.b3-ph-bar i').style.width }; }) }; });
+	const rg = await readPeople();
+	await d.shot('people_regulars');
+	A(rg.up && rg.rows.length === 30 && rg.offers === 0 && rg.head === '30 people order here · ' + rg.met + ' you have delivered to' && rg.met >= 1 && rg.button === 'Back to the orders' && rg.focus === 'Back to the orders', 'Regulars on the phone: the thirty people of this map, and how many of them he has delivered to', J({ n: rg.rows.length, head: rg.head, button: rg.button, focus: rg.focus }));
+	A(rg.rows.every((r) => r.name && r.address && r.favs === r.want && r.favs.split(', ').length === 3 && r.happy === r.is && r.bar === r.happy + '%') && rg.rows.every((r, i) => !i || rg.rows[i - 1].happy >= r.happy), 'each has their name, their address, their three favourite places and their happiness as a bar; the happiest come first', J(rg.rows.slice(0, 3)));
+	const metRow = rg.rows.find((r) => !/^Not met yet/.test(r.says)), newRow = rg.rows.find((r) => /^Not met yet/.test(r.says));
+	A(metRow && newRow && /tips [0-9]+%$/.test(metRow.says) && newRow.says === 'Not met yet · tips 15%' && newRow.happy === 50, 'someone delivered to has a word for how they feel and what they tip; the others say "Not met yet"', J([metRow, newRow]));
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowUp');
+	const rg2 = await readPeople();
+	await d.page.keyboard.press('KeyX');
+	const rg3 = await readPeople();
+	A(rg.at === 0 && rg2.at === 1 && rg2.up && rg3.open && !rg3.up && rg3.rows.length === 0 && rg3.button === 'Regulars', 'Down and Up go through the people; cancel goes back to the orders with the phone still out', J({ at: [rg.at, rg2.at], up: rg3.up, open: rg3.open, button: rg3.button }));
+	await d.F(() => { const C = window.__b333psCity; C.phone.regulars(true); });
+	await d.page.keyboard.press('KeyZ');
+	const rg4 = await readPeople();
+	await d.F(() => window.__b333psCity.phone.close());
+	A(rg4.open && !rg4.up, 'confirm on "Back to the orders" goes back too', J({ up: rg4.up, open: rg4.open }));
 	await d.ctx.close();
 
 	// ---------- a phone: a tap on the corner map opens it, and it fits the screen; a tap puts it away
@@ -116,6 +135,7 @@ try {
 		await m.ctx.close();
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+
 
 await browser.close();
 server.close();
