@@ -286,6 +286,27 @@ try {
 	const ev0 = await d.F(() => { const C = window.__b333psCity, m = C.scenery().town.material, cv = m.emissiveMap.image, px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let panes = 0; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const o = ((j * 64 + 20) * cv.width + i * 64 + 32) * 4; if (px[o] > 100) panes++; } return { ...C.evening(), head: C.headLamps(), corner: px[0] + px[1] + px[2], panes, fog: C.look().tint, nightKids: C.scene.children.filter((m) => m.isGroup && m.children.some((k) => k.isPoints)).length }; });
 	A(ev0.eve === 0 && ev0.lit === 0 && ev0.windows === 0 && !ev0.lampsOn && ev0.pools === 0 && ev0.carLamps === 0 && ev0.sun === 1 && !ev0.head.on && !ev0.head.tail && ev0.fog === '#8fd3ff', 'by day there is no evening: no window glows, no lamp is on, no car has its lamps lit, the sun is whole', J(ev0));
 	A(ev0.corner === 0 && ev0.panes >= 4 && ev0.panes <= 11 && ev0.lamps > 50 && ev0.head.at.length === 2 && ev0.head.at[0][0] < 0 && ev0.head.at[1][0] > 0 && ev0.head.at[0][2] > 1.5, 'the glow of the windows is a sheet with some of the sixteen lit and plain wall dark; the hatchback has two headlamps at its nose', J({ corner: ev0.corner, panes: ev0.panes, lamps: ev0.lamps, at: ev0.head.at }));
+	// ---------- the river is water (water.js; owner, 2026-12-04: "your car should fall in and be submerged")
+	const wt0 = await d.F(() => {
+		const C = window.__b333psCity, W = C.water(), R = C.roads; let mid = null;
+		for (const line of R.rivers) for (let k = 1; k < line.length && !mid; k++) { const x = (line[k - 1][0] + line[k][0]) / 2, z = (line[k - 1][1] + line[k][1]) / 2; if (W.wet(x, z) && W.dist(x, z) < 1 && [[9, 0], [-9, 0], [0, 9], [0, -9]].every(([a, b]) => W.wet(x + a, z + b))) mid = { x, z }; }
+		const was = C.car.pose(), out = { mid, was: { x: was.x, z: was.z }, dunked: W.dunked, dry: W.dry, startWet: W.wet(was.x, was.z), edges: C.scenery().ground.squares.some((q) => { const k = q.mesh.geometry.attributes.kind.array; for (let i = 0; i < k.length; i++) if (k[i] > 3.5) return true; return false; }) };
+		C.car.place(mid.x, 0.9, mid.z, 0.3); return out;
+	});
+	const wtIn = await waitFor(() => d.F(() => window.__b333psCity.water().sinking), 6000), wtSplash = await waitFor(() => d.F(() => window.__b333psCity.water().splash), 1500);
+	const wtUnder = await waitFor(() => d.F(() => { const C = window.__b333psCity; return C.water().sinking && C.car.pose().y < -1.2; }), 6000), wtMid = await d.F(() => { const C = window.__b333psCity, W = C.water(); return { splash: W.splash, dunked: W.dunked, type: C.car.body.bodyType(), said: document.getElementById('b3-pop').textContent }; });
+	const wtOut = await waitFor(() => d.F(() => { const C = window.__b333psCity; return !C.water().sinking && C.car.pose().y > 0.2; }), 6000);
+	await sleep(400);
+	const wt1 = await d.F(() => { const C = window.__b333psCity, W = C.water(), p = C.car.pose(); return { x: p.x, y: p.y, z: p.z, wet: W.wet(p.x, p.z), far: W.dist(p.x, p.z), dry: W.dry, type: C.car.body.bodyType(), grounded: C.car.st.grounded, dunked: W.dunked, said: document.getElementById('b3-pop').textContent }; });
+	A(wt0.mid && !wt0.startWet && wt0.edges && wtIn && wtUnder && wtMid.dunked === wt0.dunked + 1 && wtSplash && wtMid.type === 2 && /^Splash! Into the river/.test(wtMid.said), 'a car on the river is not held up: it goes in with a splash and sinks until its roof is under', J([wt0.mid, wtMid]));
+	A(wtOut && !wt1.wet && wt1.far > 13 + 5 && Math.hypot(wt1.x - wt1.dry.x, wt1.z - wt1.dry.z) < 3 && wt1.type === 0 && wt1.dunked === wt0.dunked + 1, 'then it is fished out and put back on the road where it last stood clear of the water, and can be driven again', J(wt1));
+	const wd = await d.F(async () => {
+		const C = window.__b333psCity, tick = () => new Promise((r) => setTimeout(r, 250)), mid = C.roads.rivers.length ? null : null; C.getOut(); await tick();
+		const stood = { x: C.walker.x, z: C.walker.z }; return { stood, wetStood: C.water().wet(stood.x, stood.z) };
+	});
+	await d.F((m) => { const C = window.__b333psCity; C.walker.put(m.x, m.z, 0); }, wt0.mid);
+	const wdBack = await waitFor(() => d.F(() => { const C = window.__b333psCity; return !C.water().wet(C.walker.x, C.walker.z); }), 4000), wd1 = await d.F(() => { const C = window.__b333psCity, o = { x: C.walker.x, z: C.walker.z, said: document.getElementById('b3-pop').textContent }; C.getIn(); return o; });
+	A(!wd.wetStood && wdBack && Math.hypot(wd1.x - wd.stood.x, wd1.z - wd.stood.z) < 2 && wd1.said === 'Beeps does not swim', 'on foot he does not go in: put in the water he is back on the bank ("Beeps does not swim")', J([wd, wd1]));
 	// ---------- the surfaces and the far distance (owner, 2026-12-04: "graphical improvements ... the environment")
 	const waterT = await d.F(() => window.__b333psCity.scenery().ground.detail().time);
 	await waitFor(() => d.F((t) => window.__b333psCity.scenery().ground.detail().time > t + 0.2, waterT), 6000);
