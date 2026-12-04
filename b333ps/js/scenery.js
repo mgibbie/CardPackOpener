@@ -228,9 +228,10 @@ export function groundSheets(doc = globalThis.document) {
 export function buildGround(THREE, layers, half, n = 5, doc = globalThis.document) {
 	const at = squareOf(half, n), bins = [], col = new THREE.Color(); for (let i = 0; i < n * n; i++) bins.push({ pos: [], col: [], kind: [] });
 	const kinds = new Set();
-	for (const { arr, colour, kind = GROUND.PLAIN } of layers) {
+	for (const { arr, colour, kind = GROUND.PLAIN, edge = null } of layers) {
 		col.set(colour); if (arr.length) kinds.add(kind);
-		for (let i = 0; i + 8 < arr.length; i += 9) { const b = bins[at((arr[i] + arr[i + 3] + arr[i + 6]) / 3, (arr[i + 2] + arr[i + 5] + arr[i + 8]) / 3)]; for (let k = 0; k < 9; k++) b.pos.push(arr[i + k]); for (let k = 0; k < 3; k++) { b.col.push(col.r, col.g, col.b); b.kind.push(kind); } }
+		// (edge: for water, how near its bank each corner is, 0 in the middle to 1 at the edge. It rides in the same number)
+		for (let i = 0; i + 8 < arr.length; i += 9) { const b = bins[at((arr[i] + arr[i + 3] + arr[i + 6]) / 3, (arr[i + 2] + arr[i + 5] + arr[i + 8]) / 3)]; for (let k = 0; k < 9; k++) b.pos.push(arr[i + k]); for (let k = 0; k < 3; k++) { b.col.push(col.r, col.g, col.b); b.kind.push(kind + (edge ? 0.9 * Math.max(0, Math.min(1, edge[i / 3 + k])) : 0)); } }
 	}
 	// (flat on the ground, lit the same from anywhere: plain colour, seen from either side)
 	const material = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), group = new THREE.Group(), squares = [];
@@ -243,10 +244,18 @@ export function buildGround(THREE, layers, half, n = 5, doc = globalThis.documen
 		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uGrain;\nuniform sampler2D uSlab;\nuniform float uTime;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <color_fragment>', [
 			'#include <color_fragment>',
 			'if ( vKind > 2.5 ) {',
+			// (water: deep and dark in the middle, paler in the shallows, foam along the bank; two sets of ripples cross it,
+			// small ones ride on them, and where they pile up the light glints)
+			'	float e = clamp( ( vKind - 3.0 ) / 0.9, 0.0, 1.0 );',
 			'	vec2 p = vXZ / ' + GROUND.RIPPLE.toFixed(1) + ';',
-			'	float w = texture2D( uGrain, p + vec2( 0.011, 0.019 ) * uTime ).b + texture2D( uGrain, p * 1.7 + vec2( -0.016, 0.008 ) * uTime ).b;',
-			'	diffuseColor.rgb *= 0.8 + 0.22 * w;',
-			'	diffuseColor.rgb += vec3( 0.3 ) * smoothstep( 1.25, 1.7, w );',
+			'	float w1 = texture2D( uGrain, p + vec2( 0.011, 0.019 ) * uTime ).b, w2 = texture2D( uGrain, p * 1.7 + vec2( -0.016, 0.008 ) * uTime ).b;',
+			'	float w3 = texture2D( uGrain, p * 4.6 + vec2( 0.03, -0.022 ) * uTime ).b, w = w1 + w2;',
+			'	vec3 lit = diffuseColor.rgb;',
+			'	vec3 c = mix( lit * vec3( 0.42, 0.62, 0.82 ), lit * vec3( 0.9, 1.32, 1.12 ), smoothstep( 0.45, 1.0, e ) );',
+			'	c *= 0.68 + 0.3 * w + 0.22 * ( w3 - 0.4 );',
+			'	c += diffuse * vec3( 0.5 ) * smoothstep( 1.15, 1.6, w ) * smoothstep( 0.2, 0.65, w3 );',
+			'	float foam = smoothstep( 0.945 - 0.07 * w3, 0.99, e + 0.03 * ( w1 - 0.4 ) );',
+			'	diffuseColor.rgb = mix( c, diffuse * vec3( 0.9, 0.94, 0.95 ), foam * 0.9 );',
 			'} else if ( vKind > 1.5 ) {',
 			'	diffuseColor.rgb *= ( 0.93 + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r ) * texture2D( uSlab, vXZ / ' + GROUND.SLAB.toFixed(1) + ' ).r;',
 			'} else if ( vKind > 0.5 ) {',

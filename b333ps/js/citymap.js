@@ -12,7 +12,8 @@
 //                     three floors of pastel siding under a pitched roof) | a landmark's kind ('mill', 'hall' ...)
 //                     yaw: its own +Z points away from its street (its front is at -Z); hx along the street, hz back
 //                     from it, hy up (all half sizes)
-//   plan.walls [{ x, z, yaw, hx, hy, hz, kind }]   'bank' along the river, 'rail' along a bridge: what keeps a car out of the water
+//   plan.walls [{ x, z, yaw, hx, hy, hz, kind }]   'rail' along a bridge. (The river had banks that kept a car out of the
+//       water. Owner, 2026-12-04: a car that drives at the river goes in. water.js; the banks are gone.)
 //   plan.marks [{ x, z }]   plan.start { x, z, yaw }   plan.riverHalf
 //   const solids = buildCity(Rapier, world, plan)   the ground, the edge of the map, and a collider for each of those
 import { nearest, pointAt, route, nodeNear } from './roads.js';
@@ -93,16 +94,8 @@ export function planCity(R, seed = 401, opts = {}) {
 		}
 	}
 
-	// ---- what keeps a car out of the river: its banks, except where a road crosses, and rails along each crossing
+	// ---- rails along each road that crosses the river (nothing stands along its banks: a car driven at the water goes in)
 	const walls = [];
-	for (const line of R.rivers) for (let i = 1; i < line.length; i++) {
-		const [x0, z0] = line[i - 1], [x1, z1] = line[i], len = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / len, dz = (z1 - z0) / len, n = Math.max(1, Math.round(len / 5)), yaw = Math.atan2(dx, dz);
-		for (let k = 0; k < n; k++) for (const side of [1, -1]) {
-			const t = (k + 0.5) / n, x = x0 + (x1 - x0) * t - dz * side * CITY.RIVER_HALF, z = z0 + (z1 - z0) * t + dx * side * CITY.RIVER_HALF, road = nearest(R, x, z, 30);
-			if (road && road.d < R.edges[road.e].w / 2 + 1.5) continue;   // a bridge lands here
-			walls.push({ x, z, yaw, hx: 0.45, hy: 0.55, hz: len / n / 2 + 0.3, kind: 'bank' });
-		}
-	}
 	for (const e of R.edges) for (let s = 1.5; s < e.len; s += 3) {
 		const P = pointAt(R, e.i, s);
 		if (river(P.x, P.z) > CITY.RIVER_HALF + 1.5) continue;

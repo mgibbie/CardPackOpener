@@ -2,10 +2,10 @@
 // Node only: the plan, and the same physics the page runs.
 //   the plan     many buildings; none on a road, in the river, off the map or through another; shops in the middle of
 //                town and triple-deckers elsewhere; the landmarks stand near their real places, named; the same every time
-//   the water    banks keep a car out of the river, with a gap where each road crosses and rails along the bridge
+//   the water    nothing stands along the river (a car driven at it goes in: water.js); rails along each bridge
 //   the stops    on the streets, spread about; par is by the road, not as the crow flies
 //   driving it   the car starts on Main Street, drives off down the street, is stopped by a building, and can not
-//                get into the river, but crosses it on a bridge
+//                drive into the river from its bank (and goes under), but crosses it on a bridge
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -51,10 +51,17 @@ const corners = (b) => { const s = Math.sin(b.yaw), c = Math.cos(b.yaw); return 
 // ---------------------------------------------------------------- the water
 {
 	const banks = plan.walls.filter((w) => w.kind === 'bank'), rails = plan.walls.filter((w) => w.kind === 'rail');
-	let blocking = 0; for (const w of banks) { const n = RD.nearest(R, w.x, w.z, 30); if (n && n.d < R.edges[n.e].w / 2) blocking++; }
 	const crossings = R.edges.filter((e) => { for (let s = 0; s <= e.len; s += 4) { const P = RD.pointAt(R, e.i, s); if (riverDist(P.x, P.z) < 2) return true; } return false; });
-	A(banks.length > 200 && blocking === 0 && banks.every((w) => Math.abs(riverDist(w.x, w.z) - CITY.RIVER_HALF) < 2.5), `the river has ${banks.length} lengths of bank along both sides, and none of them stands on a road`, J([banks.length, blocking]));
+	A(banks.length === 0 && plan.walls.every((w) => w.kind === 'rail'), 'nothing stands along the river: a car driven at the water goes in (owner, 2026-12-04)', J([banks.length, plan.walls.length]));
 	A(crossings.length >= 4 && rails.length > 40 && rails.every((w) => riverDist(w.x, w.z) < CITY.RIVER_HALF + 12), `${crossings.length} stretches of road cross the water, with ${rails.length} lengths of rail along them`);
+	// where the water is (water.js): the river, but not a road's deck across it; and how a car goes down in it
+	const WT = await imp('b333ps/js/water.js'), river = WT.makeWater(R, CITY.RIVER_HALF, CITY.SIDEWALK);
+	let mid = null; for (const line of R.rivers) for (let k = 1; k < line.length && !mid; k++) { const x = (line[k - 1][0] + line[k][0]) / 2, z = (line[k - 1][1] + line[k][1]) / 2, n = RD.nearest(R, x, z, 60); if (!n || n.d > 40) mid = { x, z }; }
+	const deck = crossings.map((e) => { for (let s = 0; s <= e.len; s += 1) { const P = RD.pointAt(R, e.i, s); if (riverDist(P.x, P.z) < 1) return P; } return null; }).filter(Boolean);
+	A(mid && river.wet(mid.x, mid.z) && !river.dryLand(mid.x, mid.z) && river.dist(mid.x, mid.z) < 0.01 && deck.length >= 4 && deck.every((P) => !river.wet(P.x, P.z) && !river.wet(P.x - P.dz * (R.edges[0].w / 2), P.z + P.dx * (R.edges[0].w / 2))), 'the middle of the river is water; the deck of every road that crosses it is not', J([mid, deck.length]));
+	A(!river.wet(plan.start.x, plan.start.z) && river.dryLand(plan.start.x, plan.start.z) && plan.buildings.every((b) => !river.wet(b.x, b.z)), 'the start, and every building, is on dry land');
+	{ const s = { x: 10, y: 0.6, z: 20, yaw: 0, vx: 0, vz: 8 }, a = WT.sinkAt(s, 0), h = WT.sinkAt(s, WT.WATER.SINK / 2), z = WT.sinkAt(s, WT.WATER.SINK), past = WT.sinkAt(s, 99);
+	  A(a.y === 0.6 && a.z === 20 && !a.done && h.y < a.y && h.y > z.y && h.pitch > 0.3 && z.done && Math.abs(z.y - (0.6 - WT.WATER.DEPTH)) < 1e-9 && z.y < -1.6 && z.z > 20 && z.z < 20 + 8 * WT.WATER.DRIFT + 1e-9 && z.x === 10 && past.y === z.y, 'a car that goes in drifts on a little, tips its nose down and goes under: its roof is well below the surface when it is fished out', J([a, h, z])); }
 }
 // ---------------------------------------------------------------- the stops
 {
@@ -102,12 +109,11 @@ const corners = (b) => { const s = Math.sin(b.yaw), c = Math.cos(b.yaw); return 
 	const w = fresh(front); run(w, 20, {}); run(w, 200, { gas: 1 });
 	const p = w.car.pose(), local = (p.x - b.x) * Math.sin(b.yaw) + (p.z - b.z) * Math.cos(b.yaw);
 	A(local < -b.hz && Math.abs(w.car.speed) < 3, 'driven at a shop\'s front, the car is stopped by it', J([local, b.hz, w.car.speed]));
-	// the river: off the road it can not be driven into; on a bridge it is crossed
-	const bank = plan.walls.filter((q) => q.kind === 'bank').find((q) => { const n = RD.nearest(R, q.x, q.z, 60); return !n || n.d > 30; });
-	let rx = 0, rz = 0, best = Infinity; for (const line of R.rivers) for (const [x, z] of line) { const d = Math.hypot(x - bank.x, z - bank.z); if (d < best) { best = d; rx = x; rz = z; } }
-	const toward = Math.atan2(rx - bank.x, rz - bank.z), out = { x: bank.x - Math.sin(toward) * 10, z: bank.z - Math.cos(toward) * 10, yaw: toward };
-	const v = fresh(out); run(v, 20, {}); run(v, 240, { gas: 1 });
-	A(riverDist(v.car.pose().x, v.car.pose().z) > CITY.RIVER_HALF - 3.5, 'driven at the river from a bank, the car is stopped at the bank', J([riverDist(v.car.pose().x, v.car.pose().z)]));
+	// the river: off the road it is driven straight into (nothing stops it); on a bridge it is crossed
+	const WT2 = await imp('b333ps/js/water.js'), river2 = WT2.makeWater(R, CITY.RIVER_HALF, CITY.SIDEWALK);
+	let side = null; for (const line of R.rivers) for (let k = 1; k < line.length && !side; k++) { const x0 = line[k - 1][0], z0 = line[k - 1][1], x1 = line[k][0], z1 = line[k][1], len = Math.hypot(x1 - x0, z1 - z0) || 1, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, n = RD.nearest(R, mx, mz, 80), bx = mx - (z1 - z0) / len * (CITY.RIVER_HALF + 10), bz = mz + (x1 - x0) / len * (CITY.RIVER_HALF + 10); if ((!n || n.d > 60) && !plan.buildings.some((b) => Math.hypot(b.x - bx, b.z - bz) < 25)) side = { x: bx, z: bz, yaw: Math.atan2(mx - bx, mz - bz) }; }
+	const v = fresh(side); run(v, 20, {}); let wetAt = -1; for (let k = 0; k < 300 && wetAt < 0; k++) { run(v, 1, { gas: 1 }); const q = v.car.pose(); if (v.car.st.grounded >= 1 && river2.wet(q.x, q.z)) wetAt = k; }
+	A(wetAt > 0 && riverDist(v.car.pose().x, v.car.pose().z) < CITY.RIVER_HALF, 'driven at the river from its bank, nothing stops the car: it is in the water after ' + wetAt + ' ticks', J([wetAt, riverDist(v.car.pose().x, v.car.pose().z)]));
 	const bridge = R.edges.filter((e) => e.cls >= 1 && e.cls <= 3).map((e) => { let at = -1; for (let s = 0; s <= e.len; s += 2) { const P = RD.pointAt(R, e.i, s); if (riverDist(P.x, P.z) < 1.5) { at = s; break; } } return { e, at }; }).filter((q) => q.at > 28 && q.at < q.e.len - 28)[0];
 	const B0 = RD.pointAt(R, bridge.e.i, bridge.at - 26), over = fresh({ x: B0.x, z: B0.z, yaw: Math.atan2(B0.dx, B0.dz) });
 	const side0 = Math.sign((B0.x - RD.pointAt(R, bridge.e.i, bridge.at).x) * B0.dx + (B0.z - RD.pointAt(R, bridge.e.i, bridge.at).z) * B0.dz);
