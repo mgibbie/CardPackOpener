@@ -15,6 +15,10 @@ export function windowSheet(doc) {
 	const S = 256, C = 64, cv = doc.createElement('canvas'); cv.width = cv.height = S;
 	const g = cv.getContext('2d');
 	g.fillStyle = '#ffffff'; g.fillRect(0, 0, S, S);
+	// the wall itself: a faint line every so far up it (the boards of a triple-decker, the courses of a mill's brick),
+	// each with a little shade under it. The very corner stays plain: roofs, doors and trees are coloured from it
+	for (let y = 7; y < S; y += 8) { g.fillStyle = 'rgba(0, 0, 0, 0.1)'; g.fillRect(0, y, S, 1); g.fillStyle = 'rgba(0, 0, 0, 0.035)'; g.fillRect(0, (y + 1) % S, S, 2); }
+	g.fillStyle = '#ffffff'; g.fillRect(0, 0, 3, 3);
 	const GLASS = ['#33475c', '#2a3a4c', '#4a6580', '#33475c', '#263442', '#3d566e'];
 	let s = 9; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 	for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
@@ -193,23 +197,74 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 
 /**
  * What lies flat on the ground (the river, the pavements, the streets, their paint, the potholes), cut into the same
- * squares: one mesh a square, each thing in its own colour. layers: [{ arr (triangles: x, y, z ...), colour }].
- * -> { group, squares, show(x, z, far) }
+ * squares: one mesh a square, each thing in its own colour. layers: [{ arr (triangles: x, y, z ...), colour, kind? }].
+ * kind says what its surface is like, drawn by where on the map each point of it is (no more triangles for it):
+ *   GROUND.PLAIN as it is · ROAD the grain of tarmac, and patches of it darker and lighter · WALK paving slabs ·
+ *   WATER ripples that move, with the light on them
+ * -> { group, squares, material, show(x, z, far), tick(t) (once a frame: the water moves), detail() }
  */
-export function buildGround(THREE, layers, half, n = 5) {
-	const at = squareOf(half, n), bins = [], col = new THREE.Color(); for (let i = 0; i < n * n; i++) bins.push({ pos: [], col: [] });
-	for (const { arr, colour } of layers) {
-		col.set(colour);
-		for (let i = 0; i + 8 < arr.length; i += 9) { const b = bins[at((arr[i] + arr[i + 3] + arr[i + 6]) / 3, (arr[i + 2] + arr[i + 5] + arr[i + 8]) / 3)]; for (let k = 0; k < 9; k++) b.pos.push(arr[i + k]); for (let k = 0; k < 3; k++) b.col.push(col.r, col.g, col.b); }
+export const GROUND = Object.freeze({ PLAIN: 0, ROAD: 1, WALK: 2, WATER: 3, GRAIN: 4.8, PATCH: 34, SLAB: 3, RIPPLE: 17 });   // (the last four: metres a tile of each picture covers)
+/** The pictures the ground's detail is read from: grain (red: tarmac's speckle; green: big soft patches; blue: ripples), and paving slabs. */
+export function groundSheets(doc = globalThis.document) {
+	const N = 128, grain = doc.createElement('canvas'); grain.width = grain.height = N;
+	const g = grain.getContext('2d'), img = g.createImageData(N, N), d = img.data;
+	let s = 99; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+	// (waves that fit the tile a whole number of times: the picture meets itself at its edges)
+	const waves = (n, lo, hi) => Array.from({ length: n }, () => ({ kx: Math.round(lo + r() * (hi - lo)) * (r() < 0.5 ? -1 : 1), ky: Math.round(lo + r() * (hi - lo)) * (r() < 0.5 ? -1 : 1), ph: r() * 6.283, a: 0.6 + r() * 0.4 }));
+	const soft = waves(6, 1, 3), rip = waves(7, 2, 6), sum = (W, x, y) => { let v = 0, tot = 0; for (const w of W) { v += w.a * Math.sin(6.283 * (w.kx * x + w.ky * y) / N + w.ph); tot += w.a; } return v / tot; };
+	for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+		const o = (y * N + x) * 4, ripple = sum(rip, x, y);
+		d[o] = Math.round(255 * (0.5 + (r() - 0.5) * 0.9));
+		d[o + 1] = Math.round(255 * (0.5 + 0.5 * sum(soft, x, y)));
+		d[o + 2] = Math.round(255 * Math.pow(Math.max(0, 0.5 + 0.9 * ripple), 1.6) / Math.pow(1.4, 1.6));
+		d[o + 3] = 255;
+	}
+	g.putImageData(img, 0, 0);
+	const M = 64, slab = doc.createElement('canvas'); slab.width = slab.height = M;
+	const q = slab.getContext('2d'), tones = ['#ffffff', '#f3f3f3', '#f8f8f8', '#ededed'];
+	for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { q.fillStyle = tones[j * 2 + i]; q.fillRect(i * 32, j * 32, 32, 32); q.fillStyle = '#b4b4b4'; q.fillRect(i * 32, j * 32, 32, 2); q.fillRect(i * 32, j * 32, 2, 32); }
+	return { grain, slab };
+}
+export function buildGround(THREE, layers, half, n = 5, doc = globalThis.document) {
+	const at = squareOf(half, n), bins = [], col = new THREE.Color(); for (let i = 0; i < n * n; i++) bins.push({ pos: [], col: [], kind: [] });
+	const kinds = new Set();
+	for (const { arr, colour, kind = GROUND.PLAIN } of layers) {
+		col.set(colour); if (arr.length) kinds.add(kind);
+		for (let i = 0; i + 8 < arr.length; i += 9) { const b = bins[at((arr[i] + arr[i + 3] + arr[i + 6]) / 3, (arr[i + 2] + arr[i + 5] + arr[i + 8]) / 3)]; for (let k = 0; k < 9; k++) b.pos.push(arr[i + k]); for (let k = 0; k < 3; k++) { b.col.push(col.r, col.g, col.b); b.kind.push(kind); } }
 	}
 	// (flat on the ground, lit the same from anywhere: plain colour, seen from either side)
 	const material = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), group = new THREE.Group(), squares = [];
+	// the detail: each point of the ground reads the pictures by where on the map it is, and by what it is
+	const sheets = groundSheets(doc), tile = (cv) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
+	const uniforms = { uGrain: { value: tile(sheets.grain) }, uSlab: { value: tile(sheets.slab) }, uTime: { value: 0 } };
+	material.onBeforeCompile = (shader) => {
+		Object.assign(shader.uniforms, uniforms);
+		shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float kind;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKind = kind;\nvXZ = position.xz;');
+		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uGrain;\nuniform sampler2D uSlab;\nuniform float uTime;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <color_fragment>', [
+			'#include <color_fragment>',
+			'if ( vKind > 2.5 ) {',
+			'	vec2 p = vXZ / ' + GROUND.RIPPLE.toFixed(1) + ';',
+			'	float w = texture2D( uGrain, p + vec2( 0.011, 0.019 ) * uTime ).b + texture2D( uGrain, p * 1.7 + vec2( -0.016, 0.008 ) * uTime ).b;',
+			'	diffuseColor.rgb *= 0.8 + 0.22 * w;',
+			'	diffuseColor.rgb += vec3( 0.3 ) * smoothstep( 1.25, 1.7, w );',
+			'} else if ( vKind > 1.5 ) {',
+			'	diffuseColor.rgb *= ( 0.93 + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r ) * texture2D( uSlab, vXZ / ' + GROUND.SLAB.toFixed(1) + ' ).r;',
+			'} else if ( vKind > 0.5 ) {',
+			'	diffuseColor.rgb *= 0.8 + 0.26 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r + 0.2 * texture2D( uGrain, vXZ / ' + GROUND.PATCH.toFixed(1) + ' ).g;',
+			'}',
+		].join('\n'));
+	};
 	for (const bin of bins) {
 		if (!bin.pos.length) continue;
-		const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(bin.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(bin.col, 3)); g.computeBoundingSphere();
+		const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(bin.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(bin.col, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(bin.kind, 1)); g.computeBoundingSphere();
 		const mesh = new THREE.Mesh(g, material); group.add(mesh); squares.push({ mesh, x: g.boundingSphere.center.x, z: g.boundingSphere.center.z, r: g.boundingSphere.radius });
 	}
-	return { group, squares, material, show(x, z, far) { for (const q of squares) q.mesh.visible = Math.hypot(q.x - x, q.z - z) - q.r < far; } };
+	return {
+		group, squares, material, sheets,
+		show(x, z, far) { for (const q of squares) q.mesh.visible = Math.hypot(q.x - x, q.z - z) - q.r < far; },
+		tick(t) { uniforms.uTime.value = t % 4000; },
+		detail: () => ({ kinds: [...kinds].sort(), time: uniforms.uTime.value }),
+	};
 }
 export const SHADE = 0.3, BLOB = 0.5;
 /** The evening's colours: the sky low and high, the haze, the clouds, the low sun, what is left of the light, the ground. */
@@ -337,7 +392,8 @@ export function makeBlobs(THREE, max, doc = globalThis.document) {
  * The sky: a dome that is the horizon's colour at the horizon (so the far streets fade into it) and deeper overhead,
  * with a few clouds going slowly round. frame(x, y, z, tint (a THREE.Color: the horizon's), clear 0..1, t seconds).
  */
-export function makeSky(THREE) {
+export const SKYLINE = Object.freeze({ HILL: '#6f93a6', HILL_EVE: '#3d3350', SUN: '#fff6d8', SUN_EVE: '#ff9a4d', STARS: 260 });
+export function makeSky(THREE, sunAt = { x: 60, y: 120, z: 30 }, doc = globalThis.document) {
 	const R = 520, group = new THREE.Group();
 	const dome = new THREE.SphereGeometry(R, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), dc = [], dp = dome.attributes.position;
 	const up = [];   // (how far up the dome each corner of it is, 0 at the horizon to 1 overhead)
@@ -358,8 +414,25 @@ export function makeSky(THREE) {
 		for (let k = 0; k < PUFFS; k++) { const w = big * (0.7 + r() * 0.6); clouds.setMatrixAt(i * PUFFS + k, M.compose(V.set(Math.sin(a) * d + (k - 1.5) * big * 0.8, h + r() * 5, Math.cos(a) * d + (r() - 0.5) * big), Q, S.set(w, w * 0.34, w * 0.75))); }
 	}
 	clouds.frustumCulled = false; clouds.renderOrder = -9; group.add(clouds);
+	// what is beyond the map: low hills all the way round, hazy with distance (the town does not end at a bare edge)
+	const HN = 96, hp = [], hi = [], ridge = (a) => 15 + 9 * Math.sin(a * 3 + 1.2) + 6 * Math.sin(a * 7 + 4) + 3.5 * Math.sin(a * 17 + 2) + 2 * Math.sin(a * 31);
+	for (let i = 0; i <= HN; i++) { const a = i / HN * Math.PI * 2, x = Math.sin(a) * (R - 22), z = Math.cos(a) * (R - 22); hp.push(x, -6, z, x, ridge(a), z); if (i < HN) hi.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+	const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); hg.setIndex(hi);
+	const hills = new THREE.Mesh(hg, new THREE.MeshBasicMaterial({ color: SKYLINE.HILL, side: THREE.DoubleSide, fog: false, depthWrite: false, transparent: true }));
+	hills.frustumCulled = false; hills.renderOrder = -9.5; group.add(hills);
+	// the sun: a bright disc with a glow round it, high by day and low and orange in the evening
+	const sc = doc.createElement('canvas'); sc.width = sc.height = 128;
+	{ const g = sc.getContext('2d'), gr = g.createRadialGradient(64, 64, 2, 64, 64, 63); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.16, 'rgba(255,255,255,1)'); gr.addColorStop(0.22, 'rgba(255,255,255,0.4)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+	const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), color: SKYLINE.SUN, blending: THREE.AdditiveBlending, fog: false, depthWrite: false, depthTest: false, transparent: true }));
+	sun.renderOrder = -9.7; group.add(sun);
+	const NOON = new THREE.Vector3(sunAt.x, sunAt.y, sunAt.z).normalize(), az = Math.atan2(NOON.x, NOON.z), SET = new THREE.Vector3(Math.sin(az) * Math.cos(0.07), Math.sin(0.07), Math.cos(az) * Math.cos(0.07)), SUN_DAY = new THREE.Color(SKYLINE.SUN), SUN_EVE = new THREE.Color(SKYLINE.SUN_EVE), HILL_DAY = new THREE.Color(SKYLINE.HILL), HILL_EVE = new THREE.Color(SKYLINE.HILL_EVE), V2 = new THREE.Vector3();
+	// the stars: out as the light goes (a few hundred points, high up)
+	const sp = []; for (let i = 0; i < SKYLINE.STARS; i++) { const a = r() * Math.PI * 2, e = 0.2 + r() * 1.3; sp.push(Math.sin(a) * Math.cos(e) * (R - 30), Math.sin(e) * (R - 30), Math.cos(a) * Math.cos(e) * (R - 30)); }
+	const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+	const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#ffffff', size: 2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+	stars.frustumCulled = false; stars.renderOrder = -9.8; stars.visible = false; group.add(stars);
 	return {
-		group, dome: sky, clouds,
+		group, dome: sky, clouds, hills, sun, stars,
 		/** eve: 0 by day, 1 in the evening (the dome goes from the day's blue to an orange horizon under a dark blue). */
 		frame(x, y, z, tint, clear, t, eve = 0) {
 			group.position.set(x, 0, z); sky.material.color.copy(tint).lerp(WHITE, eve);
@@ -369,6 +442,11 @@ export function makeSky(THREE) {
 				a.needsUpdate = true; clouds.material.color.copy(WHITE).lerp(PINK, eve);
 			}
 			clouds.rotation.y = t * 0.004; clouds.material.opacity = 0.96 * clear; clouds.visible = clear > 0.02;
+			// (the hills take the colour of the air in front of them; under cloud or in fog there is no far away to see)
+			hills.material.color.copy(HILL_DAY).lerp(tint, 0.45).lerp(HILL_EVE, eve * 0.9); hills.material.opacity = clear; hills.visible = clear > 0.02;
+			V2.copy(NOON).lerp(SET, eve).normalize().multiplyScalar(R - 40); sun.position.copy(V2); const big = 70 + 60 * eve; sun.scale.set(big, big, 1);
+			sun.material.color.copy(SUN_DAY).lerp(SUN_EVE, eve); sun.material.opacity = clear; sun.visible = clear > 0.02;
+			stars.material.opacity = Math.max(0, eve - 0.55) / 0.45 * clear; stars.visible = stars.material.opacity > 0.02;
 		},
 	};
 }

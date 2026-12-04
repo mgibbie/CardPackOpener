@@ -21,7 +21,7 @@ import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 import { startCoop } from './coopmode.js';
-import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK } from './scenery.js';
+import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK, GROUND } from './scenery.js';
 import { buildFleet } from './owncar.js';
 import { roster, settle, moodOf, PEOPLE } from './people.js';
 import { makePerson, pedShapes } from './person.js';
@@ -121,7 +121,7 @@ await startDrive({
 		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
 		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
 		// (scenery.js: the map is cut into squares, and only the squares in view and inside the fog are drawn)
-		const flats = buildGround(THREE, [{ arr: strips.river, colour: '#3f86c9' }, { arr: strips.walk, colour: '#b7bbc0' }, { arr: strips.road, colour: '#40444b' }, { arr: strips.paint, colour: '#f0d060' }, { arr: strips.kerb, colour: '#cfd3d8' }, { arr: strips.zebra, colour: '#e6e8eb' }, { arr: strips.hole, colour: '#1d2024' }], R.half);
+		const flats = buildGround(THREE, [{ arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
 		scene.add(flats.group);
 
 		// ---- the buildings (each: walls with rows of windows, a roof, a front at street level, a shadow on the ground),
@@ -149,7 +149,7 @@ await startDrive({
 		// every one a Toyota. A car's number says which, so it is the same car for as long as it is on the road)
 		const fleet = buildFleet(THREE, 40); scene.add(...fleet.bodies, fleet.wheels);
 		// the soft shadow under every car and every person (scenery.js), and the sky over it all
-		const blobs = makeBlobs(THREE, 96), heaven = makeSky(THREE); scene.add(blobs.mesh, heaven.group);
+		const blobs = makeBlobs(THREE, 96), heaven = makeSky(THREE, sun.position); scene.add(blobs.mesh, heaven.group);
 		// ---- the evening (owner, 2026-12-03: "continue to improve"): once the day is called the light goes, the windows and
 		// the street lamps come on, and every car puts its lamps on for the drive home. Drawing only: the rules do not read it.
 		// One group, so that nothing here is taken for the traffic or a sign by what counts the scene's own things.
@@ -445,7 +445,7 @@ await startDrive({
 			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); built.shadeMaterial.opacity = SHADE * (0.25 + 0.75 * look.clear) * (1 - 0.7 * dusk); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear) * (1 - 0.3 * dusk);
 			heaven.frame(p.x, 0, p.z, look.tint, look.clear, t, dusk);
 			// (what is beyond the fog is not drawn at all: the camera is a few metres from him, so a little is allowed)
-			built.show(p.x, p.z, look.far + 25); flats.show(p.x, p.z, look.far + 25);
+			built.show(p.x, p.z, look.far + 25); flats.show(p.x, p.z, look.far + 25); flats.tick(t);
 			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';
 			if (cruiser.visible) { const on = Math.floor(t * 4) % 2 === 0; cruiser.userData.red.visible = on; cruiser.userData.blue.visible = !on; }
 			if (!rain.visible && !snow.visible) return;
