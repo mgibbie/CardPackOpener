@@ -286,6 +286,19 @@ try {
 	const ev0 = await d.F(() => { const C = window.__b333psCity, m = C.scenery().town.material, cv = m.emissiveMap.image, px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let panes = 0; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const o = ((j * 64 + 20) * cv.width + i * 64 + 32) * 4; if (px[o] > 100) panes++; } return { ...C.evening(), head: C.headLamps(), corner: px[0] + px[1] + px[2], panes, fog: C.look().tint, nightKids: C.scene.children.filter((m) => m.isGroup && m.children.some((k) => k.isPoints)).length }; });
 	A(ev0.eve === 0 && ev0.lit === 0 && ev0.windows === 0 && !ev0.lampsOn && ev0.pools === 0 && ev0.carLamps === 0 && ev0.sun === 1 && !ev0.head.on && !ev0.head.tail && ev0.fog === '#8fd3ff', 'by day there is no evening: no window glows, no lamp is on, no car has its lamps lit, the sun is whole', J(ev0));
 	A(ev0.corner === 0 && ev0.panes >= 4 && ev0.panes <= 11 && ev0.lamps > 50 && ev0.head.at.length === 2 && ev0.head.at[0][0] < 0 && ev0.head.at[1][0] > 0 && ev0.head.at[0][2] > 1.5, 'the glow of the windows is a sheet with some of the sixteen lit and plain wall dark; the hatchback has two headlamps at its nose', J({ corner: ev0.corner, panes: ev0.panes, lamps: ev0.lamps, at: ev0.head.at }));
+	// ---------- the surfaces and the far distance (owner, 2026-12-04: "graphical improvements ... the environment")
+	const waterT = await d.F(() => window.__b333psCity.scenery().ground.detail().time);
+	await waitFor(() => d.F((t) => window.__b333psCity.scenery().ground.detail().time > t + 0.2, waterT), 6000);
+	const env = await d.F(() => {
+		const C = window.__b333psCity, S = C.scenery(), G = S.ground, sky = S.sky, wall = S.town.sheet.getContext('2d').getImageData(0, 0, 256, 256).data, at = (x, y) => wall[(y * 256 + x) * 4];
+		const gr = G.sheets.grain.getContext('2d').getImageData(0, 0, 128, 128).data; let lo = [255, 255, 255], hi = [0, 0, 0]; for (let i = 0; i < gr.length; i += 4) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], gr[i + k]); hi[k] = Math.max(hi[k], gr[i + k]); }
+		return { detail: G.detail(), was: 0, every: G.squares.every((q) => { const k = q.mesh.geometry.attributes.kind; return k && k.count === q.mesh.geometry.attributes.position.count; }), compiled: !!G.material.onBeforeCompile && G.squares.some((q) => q.mesh.visible),
+			spread: hi.map((h, k) => h - lo[k]), corner: at(0, 0), board: at(4, 7), between: at(4, 3),
+			hills: { on: sky.hills.visible, tris: sky.hills.geometry.index.count / 3, child: sky.hills.parent === sky.group }, sun: { on: sky.sun.visible, high: sky.sun.position.y > 300 }, stars: { on: sky.stars.visible, n: sky.stars.geometry.attributes.position.count } };
+	});
+	A(JSON.stringify(env.detail.kinds) === '[1,2,3]' && env.every && env.compiled && env.detail.time > waterT && env.spread.every((x) => x > 120), 'the ground has surfaces: tarmac, paving slabs and water, each point of every square marked with which it is, read from pictures with something in them; the water moves with the clock', J({ detail: env.detail, waterT, spread: env.spread }));
+	A(env.corner === 255 && env.between === 255 && env.board < 245 && env.board > 200, 'the walls have faint boards across them, and the corner the roofs and doors are coloured from is still plain', J([env.corner, env.between, env.board]));
+	A(env.hills.on && env.hills.tris === 192 && env.hills.child && env.sun.on && env.sun.high && !env.stars.on && env.stars.n === 260, 'beyond the map there are hazy hills all the way round; the sun is high by day and there are no stars', J(env));
 	await d.F(() => { window.__b333psCity.orders.callIt(); });
 	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true; }), 6000);
 	const evRise = await waitFor(() => d.F(() => { const e = window.__b333psCity.evening(); return e.eve > 0.01 && e.eve < 1 && e.set == null; }), 8000);
@@ -295,6 +308,8 @@ try {
 	await d.shot('city_evening');
 	A(evRise && ev1.windows > 0.9 && ev1.lampsOn && ev1.pools === ev1.lamps && ev1.carLamps === ev1.cars * 4 && ev1.sun > 0.3 && ev1.sun < 0.6 && ev1.red > ev1.blue && ev1.air.every((k) => k >= 0.3 && k < 0.7), 'the day is called and the evening falls: the windows glow, every street lamp is on with its light on the ground, each car in the traffic has two lamps ahead and two behind, the sun is low and the air is warm', J(ev1));
 	A(ev1.head.on && ev1.head.n === 2 && ev1.head.tail && !ev1.brake.on && ev1.f.calls < 110, 'his own car has its headlamps on and its tail lamps lit low (not the brake lamps), and the evening is drawn in a few goes', J({ head: ev1.head, brake: ev1.brake, calls: ev1.f.calls }));
+	const envEve = await d.F(() => { const sky = window.__b333psCity.scenery().sky; return { stars: sky.stars.visible, starLight: sky.stars.material.opacity, sunY: sky.sun.position.y, sunRed: sky.sun.material.color.r > sky.sun.material.color.b * 2, hills: sky.hills.visible }; });
+	A(envEve.stars && envEve.starLight > 0.9 && envEve.sunY < 60 && envEve.sunY > 0 && envEve.sunRed && envEve.hills, 'in the evening the sun is low and orange over the hills, and the stars are out', J(envEve));
 	await d.F(() => { window.__b333psCity.evening(null); });
 	await d.F(() => { const C = window.__b333psCity; C.place.act(C.orders.now.from.door); C.place.act(C.places.home.door); });
 	await waitFor(() => d.F(() => window.__b333psCity.dayOpen()), 4000);
