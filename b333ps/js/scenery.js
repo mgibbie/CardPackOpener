@@ -31,6 +31,26 @@ export function windowSheet(doc) {
 	return cv;
 }
 
+/**
+ * The same windows after dark: black, but for the ones with a light on behind them (laid over the wall as its glow,
+ * so it must line up with windowSheet's windows, pane for pane).
+ */
+export function glowSheet(doc) {
+	const S = 256, C = 64, cv = doc.createElement('canvas'); cv.width = cv.height = S;
+	const g = cv.getContext('2d');
+	g.fillStyle = '#000000'; g.fillRect(0, 0, S, S);
+	let s = 77; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+	const WARM = ['#ffd27a', '#ffc45e', '#ffe2a6', '#ffcf70', '#ffd98c', '#bfd8ff'];   // (lamps, mostly: and here and there the blue of a television)
+	for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+		const x = i * C + 17, y = j * C + 10, w = 30, h = 38, lit = r() < 0.44, tone = WARM[Math.floor(r() * WARM.length)];
+		if (!lit) continue;
+		g.fillStyle = tone; g.fillRect(x, y, w, h);
+		g.fillStyle = 'rgba(0, 0, 0, 0.35)'; g.fillRect(x, y, 5, h); g.fillRect(x + w - 5, y, 5, h);   // the curtains, darker
+		g.fillStyle = '#000000'; g.fillRect(x, y + h / 2 - 1, w, 3);                                     // the sash, against the light
+	}
+	return cv;
+}
+
 /** The corners of the smallest outline round some points on the ground [[x, z] ...], in order. */
 function hullOf(pts) {
 	const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
@@ -141,7 +161,9 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 	}
 	for (const w of walls) { into = bins[at(w.x, w.z)]; col.set(look.wall(w)); box(w.x, w.hy, w.z, w.yaw, w.hx * 2, w.hy * 2, w.hz * 2); }
 	const sheet = windowSheet(doc), tex = new THREE.CanvasTexture(sheet); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-	const material = new THREE.MeshLambertMaterial({ map: tex, vertexColors: true });
+	// (after dark some of the windows are lit: the same sheet with only those on it, added to the wall. Black by day)
+	const lit = new THREE.CanvasTexture(glowSheet(doc)); lit.wrapS = lit.wrapT = THREE.RepeatWrapping; lit.colorSpace = THREE.SRGBColorSpace;
+	const material = new THREE.MeshLambertMaterial({ map: tex, vertexColors: true, emissive: '#000000', emissiveMap: lit });
 	const shadeMaterial = new THREE.MeshBasicMaterial({
 		color: '#0b1020', transparent: true, opacity: SHADE, depthWrite: false, side: THREE.DoubleSide,
 		stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp,
@@ -160,6 +182,10 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 	}
 	return {
 		group, squares, material, shadeMaterial, sheet, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
+		/** Where each street lamp's light is (scenery's evening hangs a glow there). */
+		heads: lamps.map((l) => ({ x: l.x + Math.sin(l.yaw) * 1.6, y: 5.92, z: l.z + Math.cos(l.yaw) * 1.6 })),
+		/** How much the windows glow, 0 (day) to 1. */
+		glow(k) { material.emissive.setScalar(Math.max(0, Math.min(1, k))); },
 		/** Once a frame: only the squares within `far` of (x, z) are drawn (and, of those, three.js draws the ones in view). */
 		show(x, z, far) { for (const q of squares) { const on = Math.hypot(q.x - x, q.z - z) - q.r < far; q.solid.visible = on; if (q.shade) q.shade.visible = on; } },
 	};
@@ -183,9 +209,60 @@ export function buildGround(THREE, layers, half, n = 5) {
 		const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(bin.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(bin.col, 3)); g.computeBoundingSphere();
 		const mesh = new THREE.Mesh(g, material); group.add(mesh); squares.push({ mesh, x: g.boundingSphere.center.x, z: g.boundingSphere.center.z, r: g.boundingSphere.radius });
 	}
-	return { group, squares, show(x, z, far) { for (const q of squares) q.mesh.visible = Math.hypot(q.x - x, q.z - z) - q.r < far; } };
+	return { group, squares, material, show(x, z, far) { for (const q of squares) q.mesh.visible = Math.hypot(q.x - x, q.z - z) - q.r < far; } };
 }
 export const SHADE = 0.3, BLOB = 0.5;
+/** The evening's colours: the sky low and high, the haze, the clouds, the low sun, what is left of the light, the ground. */
+export const DUSK = Object.freeze({ LOW: '#ffab6e', HIGH: '#2c3a78', HAZE: '#dc9478', CLOUD: '#ff9f8a', SUN: '#ff8a4a', SUN_LEFT: 0.42, AIR_LEFT: 0.6, GROUND: '#9d8b98', LAMP: '#ffd89a', HEAD: '#fff1cf', TAIL: '#ff2a18' });
+
+/**
+ * Lights that glow: one soft round dot for each, always facing the eye, added to what is behind it (so it shows only
+ * against the dark). One draw for all of them. The fog dims them as it dims everything.
+ *   makeGlows(THREE, max, size (metres across)) -> { points, begin(), put(x, y, z, colour), end(), level(k), count() }
+ */
+export function makeGlows(THREE, max, size, doc = globalThis.document) {
+	const cv = doc.createElement('canvas'); cv.width = cv.height = 64;
+	{ const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.18, 'rgba(255,255,255,0.75)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+	const geo = new THREE.BufferGeometry(), pos = new Float32Array(max * 3), col = new Float32Array(max * 3);
+	geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setDrawRange(0, 0);
+	const mat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), size, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+	mat.onBeforeCompile = dimInFog;
+	const points = new THREE.Points(geo, mat); points.frustumCulled = false; points.visible = false; points.renderOrder = 5;
+	let n = 0;
+	return {
+		points,
+		begin() { n = 0; },
+		put(x, y, z, c) { if (n >= max) return; pos[n * 3] = x; pos[n * 3 + 1] = y; pos[n * 3 + 2] = z; col[n * 3] = c.r; col[n * 3 + 1] = c.g; col[n * 3 + 2] = c.b; n++; },
+		end() { geo.setDrawRange(0, n); geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; },
+		level(k) { mat.opacity = Math.max(0, Math.min(1, k)); points.visible = k > 0.01; },
+		count: () => n,
+	};
+}
+/** A light added to what is behind it must fade to nothing in the fog, not to the fog's own colour. */
+function dimInFog(shader) { shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n\tgl_FragColor.rgb *= 1.0 - smoothstep( fogNear, fogFar, vFogDepth );\n#endif'); }
+
+/**
+ * The light a lamp throws on the ground: a soft round pool under each (and a longer one in front of a car). One draw.
+ *   makePools(THREE, max, colour) -> { mesh, begin(), put(x, z, yaw, wide, long), end(), level(k) }
+ */
+export function makePools(THREE, max, colour, doc = globalThis.document) {
+	const cv = doc.createElement('canvas'); cv.width = cv.height = 64;
+	{ const g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+	const flat = new THREE.BufferGeometry();
+	flat.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0, -0.5], 3)); flat.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 0, 1, 1, 1, 1, 0], 2)); flat.setIndex([0, 1, 2, 0, 2, 3]);
+	const mat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), color: colour, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+	mat.onBeforeCompile = dimInFog;
+	const mesh = new THREE.InstancedMesh(flat, mat, max); mesh.frustumCulled = false; mesh.count = 0; mesh.visible = false; mesh.renderOrder = 3;
+	const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+	let n = 0;
+	return {
+		mesh,
+		begin() { n = 0; },
+		put(x, z, yaw, wide, long) { if (n >= max) return; mesh.setMatrixAt(n++, M.compose(V.set(x, 0.1, z), Q.setFromAxisAngle(UP, yaw), S.set(wide, 1, long))); },
+		end() { mesh.count = n; mesh.instanceMatrix.needsUpdate = true; },
+		level(k, strength = 0.42) { mat.opacity = Math.max(0, Math.min(1, k)) * strength; mesh.visible = k > 0.01; },
+	};
+}
 
 /**
  * Where the trees and the street lamps stand. A plan, not a drawing (and nothing here is solid: you can drive
@@ -263,7 +340,9 @@ export function makeBlobs(THREE, max, doc = globalThis.document) {
 export function makeSky(THREE) {
 	const R = 520, group = new THREE.Group();
 	const dome = new THREE.SphereGeometry(R, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), dc = [], dp = dome.attributes.position;
-	for (let i = 0; i < dp.count; i++) { const t = Math.max(0, Math.min(1, dp.getY(i) / R * 1.5)), k = t * t * (3 - 2 * t); dc.push(1 - 0.5 * k, 1 - 0.3 * k, 1 - 0.04 * k); }
+	const up = [];   // (how far up the dome each corner of it is, 0 at the horizon to 1 overhead)
+	for (let i = 0; i < dp.count; i++) { const t = Math.max(0, Math.min(1, dp.getY(i) / R * 1.5)), k = t * t * (3 - 2 * t); up.push(k); dc.push(1 - 0.5 * k, 1 - 0.3 * k, 1 - 0.04 * k); }
+	const LOW = new THREE.Color(DUSK.LOW), HIGH = new THREE.Color(DUSK.HIGH), PINK = new THREE.Color(DUSK.CLOUD), WHITE = new THREE.Color('#ffffff'); let eveWas = 0;
 	dome.setAttribute('color', new THREE.Float32BufferAttribute(dc, 3));
 	const sky = new THREE.Mesh(dome, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
 	sky.frustumCulled = false; sky.renderOrder = -10; group.add(sky);
@@ -281,8 +360,14 @@ export function makeSky(THREE) {
 	clouds.frustumCulled = false; clouds.renderOrder = -9; group.add(clouds);
 	return {
 		group, dome: sky, clouds,
-		frame(x, y, z, tint, clear, t) {
-			group.position.set(x, 0, z); sky.material.color.copy(tint);
+		/** eve: 0 by day, 1 in the evening (the dome goes from the day's blue to an orange horizon under a dark blue). */
+		frame(x, y, z, tint, clear, t, eve = 0) {
+			group.position.set(x, 0, z); sky.material.color.copy(tint).lerp(WHITE, eve);
+			if (Math.abs(eve - eveWas) > 0.003 || (eve !== eveWas && (eve === 0 || eve === 1))) {
+				eveWas = eve; const a = dome.attributes.color;
+				for (let i = 0; i < up.length; i++) { const k = up[i], m = Math.sqrt(k); a.setXYZ(i, (1 - 0.5 * k) * (1 - eve) + (LOW.r + (HIGH.r - LOW.r) * m) * eve, (1 - 0.3 * k) * (1 - eve) + (LOW.g + (HIGH.g - LOW.g) * m) * eve, (1 - 0.04 * k) * (1 - eve) + (LOW.b + (HIGH.b - LOW.b) * m) * eve); }
+				a.needsUpdate = true; clouds.material.color.copy(WHITE).lerp(PINK, eve);
+			}
 			clouds.rotation.y = t * 0.004; clouds.material.opacity = 0.96 * clear; clouds.visible = clear > 0.02;
 		},
 	};
