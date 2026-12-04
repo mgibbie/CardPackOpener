@@ -122,6 +122,12 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 /* the day's end (js/city.js) */
 .b3-ph-foot { gap: 8px; flex-direction: column; }
 .b3-ph-day[hidden] { display: none; }
+/* the Regulars screen of the phone (js/phone.js): the people who order on this map */
+.b3-ph-person.b3-ph-at { outline: 3px solid #ffe066; }
+.b3-ph-favs { font-size: 14px; }
+.b3-ph-regulars .b3-ph-now, .b3-ph-regulars .b3-ph-day { display: none; }
+/* (thirty people is a long way down: the way back stays in reach under them) */
+.b3-ph-regulars .b3-ph-foot { position: sticky; bottom: 0; background: #10161f; border-top: 2px solid #2b3646; border-radius: 0 0 18px 18px; }
 .b3-day-rows th { color: var(--bal-text-muted, #b9c4c7); } .b3-day-rows td { color: #fff; text-align: right; font-size: 18px; }
 .b3-day-rank { font-size: 20px; color: #ffe066; margin: 8px 0 4px; }
 .b3-day-bar { height: 14px; border: 2px solid #fff; border-radius: 8px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }

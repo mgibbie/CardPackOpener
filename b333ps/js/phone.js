@@ -7,28 +7,50 @@
 //
 //   const phone = makePhone({ el, button, app { name, colour }, orders, you() -> { x, z }, sfx, said(text) });
 //   "Call it a day" is at the foot of it (pressed twice: it cannot be undone); the day's end is orders.js
-//   phone.open() / close() / isOpen()     phone.action(action, info) -> handled     phone.frame()   once a drawn frame
+//   "Regulars" (below it) turns the screen to the people of this map: each one's name, address, how happy they are
+//   with him and what that is worth in tips, and the places they like. Up / Down go through them; cancel goes back.
+//   phone.open() / close() / isOpen()     phone.regulars(on?) -> is that screen up     phone.action(action, info) -> handled     phone.frame()   once a drawn frame
 const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 
 // Who is ordering (people.js): their name and address on the offer, a heart if it is from a place they like, and how
 // happy they are with him, as a bar and a word. The happier, the bigger their tip.
-import { moodOf, PEOPLE } from './people.js';
+import { moodOf, tipOf, PEOPLE } from './people.js';
 
 export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
-	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day');
-	head.style.background = app.colour; head.append(title, stars); foot.append(dayBtn, closeBtn);
-	let sure = false;
+	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
+	head.style.background = app.colour; head.append(title, stars); foot.append(whoBtn, dayBtn, closeBtn);
+	let sure = false, people = false, row = 0;   // (people: the Regulars screen is up. row: which of them is looked at)
+	whoBtn.addEventListener('click', () => { phone.regulars(!people); sfx.play('button'); });
+	const bar = (h) => { const b = mk('span', 'b3-ph-bar'), fill = mk('i'); fill.style.width = Math.round(100 * h / PEOPLE.MAX) + '%'; fill.style.background = h < 40 ? '#ff6b5d' : h < 60 ? '#f2c230' : '#57e389'; b.append(fill); b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Happiness ' + h + ' of ' + PEOPLE.MAX); return b; };
+	/** The people of this map, the happiest first (then by name): what he has made of each of them. */
+	const sorted = () => (O.people || []).slice().sort((a, b) => O.happyOf(b.id) - O.happyOf(a.id) || a.name.localeCompare(b.name));
+	const setRow = (i) => { const rows = [...list.querySelectorAll('.b3-ph-person')]; if (!rows.length) return; row = Math.max(0, Math.min(rows.length - 1, i)); rows.forEach((r, k) => r.classList.toggle('b3-ph-at', k === row)); if (rows[row].scrollIntoView) rows[row].scrollIntoView({ block: 'nearest' }); };
+	function buildPeople() {
+		list.textContent = '';
+		const all = sorted(), met = all.filter((p) => Number.isFinite(O.happy[p.id])).length;
+		list.append(mk('p', 'b3-ph-none', all.length ? all.length + ' people order here · ' + met + ' you have delivered to' : 'Nobody orders here.'));
+		for (const p of all) {
+			const h = O.happyOf(p.id), known = Number.isFinite(O.happy[p.id]), card = mk('div', 'b3-ph-card b3-ph-person'), line = mk('div', 'b3-ph-who');
+			card.dataset.id = String(p.id); card.dataset.happy = String(h); card.style.borderLeftColor = p.look.top;
+			line.append(bar(h), mk('span', '', (known ? moodOf(h) : 'Not met yet') + ' · tips ' + Math.round(tipOf(100, h)) + '%'));
+			card.append(mk('b', '', p.name), mk('div', 'b3-ph-what', p.address), line, mk('div', 'b3-ph-what b3-ph-favs', '♥ ' + p.favs.map((i) => O.placeName(i)).filter(Boolean).join(', ')));
+			list.append(card);
+		}
+		setRow(row);
+	}
 	dayBtn.addEventListener('click', () => {
 		if (!sure) { sure = true; dayBtn.textContent = 'Sure? Press again'; sfx.play('button'); return; }
 		sure = false; if (O.callIt()) { said('Day called. Maggie will text'); phone.close(); }
 	}); el.append(head, nowBox, list, foot);
 	closeBtn.addEventListener('click', () => phone.close());
 	let focus = 0, sig = '', badge = -1;
-	const buttons = () => [...el.querySelectorAll('button')];
+	const buttons = () => [...el.querySelectorAll('button')].filter((b) => !(people && b === dayBtn));   // (the Regulars screen has no Call it a day)
 	const setFocus = (i) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); };
 	function build() {
+		whoBtn.textContent = people ? 'Back to the orders' : 'Regulars'; el.classList.toggle('b3-ph-regulars', people);
+		if (people) { buildPeople(); setFocus(buttons().indexOf(whoBtn)); return; }
 		list.textContent = '';
 		if (!O.offers.length) list.append(mk('p', 'b3-ph-none', O.called ? 'No more orders today.' : 'No orders just now. One will come.'));
 		for (const o of O.offers) {
@@ -37,10 +59,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 			const who = o.to.who;
 			card.append(mk('b', '', o.from.name), mk('div', 'b3-ph-what', o.what + ' to ' + (who ? who.name + ', ' + o.to.address : o.to.street || 'a door nearby')));
 			if (who) {
-				const h = O.happyOf(who.id), row2 = mk('div', 'b3-ph-who'), bar = mk('span', 'b3-ph-bar'), fill = mk('i');
-				fill.style.width = Math.round(100 * h / PEOPLE.MAX) + '%'; fill.style.background = h < 40 ? '#ff6b5d' : h < 60 ? '#f2c230' : '#57e389'; bar.append(fill);
-				bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Happiness ' + h + ' of ' + PEOPLE.MAX);
-				row2.dataset.happy = String(h); row2.append(bar, mk('span', '', moodOf(h) + (who.favs.includes(O.placeIndex(o.from)) ? ' · ♥ a favourite' : '')));
+				const h = O.happyOf(who.id), row2 = mk('div', 'b3-ph-who');
+				row2.dataset.happy = String(h); row2.append(bar(h), mk('span', '', moodOf(h) + (who.favs.includes(O.placeIndex(o.from)) ? ' · ♥ a favourite' : '')));
 				card.append(row2);
 			}
 			card.append(mk('div', 'b3-ph-nums'), mk('div', 'b3-ph-life'));
@@ -59,7 +79,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		title.textContent = app.name + ' · day ' + O.dayNo;
 		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.who ? n.to.who.name + ', ' + n.to.address : n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') + (O.next ? ' · then ' + O.next.from.name : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';
 		const at = you();
-		for (const card of list.querySelectorAll('.b3-ph-card')) {
+		for (const card of people ? [] : list.querySelectorAll('.b3-ph-card')) {   // (the Regulars screen has people on its cards, not offers)
 			const o = O.offers.find((q) => String(q.id) === card.dataset.id); if (!o) continue;
 			card.querySelector('.b3-ph-nums').textContent = money(o.pay) + ' · ' + o.miles.toFixed(1) + ' mi · Speedy inside ' + Math.round(O.estimate(o, at)) + ' s';
 			card.querySelector('.b3-ph-life').textContent = 'Goes in ' + Math.ceil(o.life / 60) + ' s';
@@ -67,12 +87,15 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 	}
 	const phone = {
 		isOpen: () => !el.hidden,
-		open() { el.hidden = false; sig = ''; focus = 0; sure = false; phone.frame(); sfx.play('button'); },
+		open() { el.hidden = false; sig = ''; focus = 0; sure = false; people = false; row = 0; phone.frame(); sfx.play('button'); },
+		regulars(on) { if (on !== undefined && !!on !== people) { people = !!on; row = 0; sig = ''; if (!people) focus = 0; if (!el.hidden) phone.frame(); el.scrollTop = 0; } return people; },
 		close() { el.hidden = true; },
 		action(action, info) {
 			if (el.hidden) return false;
 			if (info && info.repeat && !['up', 'down', 'left', 'right'].includes(action)) return true;   // (a held button presses once: held, it would open and shut the phone over and over)
-			if (action === 'up' || action === 'left') { setFocus(focus - 1); sfx.play('button', 1.2, 0.5); }
+			if (people && (action === 'up' || action === 'down')) { setRow(row + (action === 'up' ? -1 : 1)); sfx.play('button', 1.2, 0.5); }   // (through the people; Left and Right are the buttons under them)
+			else if (people && action === 'cancel') { phone.regulars(false); sfx.play('cancel'); }
+			else if (action === 'up' || action === 'left') { setFocus(focus - 1); sfx.play('button', 1.2, 0.5); }
 			else if (action === 'down' || action === 'right') { setFocus(focus + 1); sfx.play('button', 1.2, 0.5); }
 			else if (action === 'confirm') { phone.frame(); const b = buttons()[focus]; if (b && !b.disabled) b.click(); else sfx.play('cancel'); }
 			else if (action === 'cancel' || action === 'next' || action === 'menu') phone.close();
@@ -81,7 +104,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said }) {
 		frame() {
 			if (badge !== O.offers.length) { badge = O.offers.length; button.textContent = badge ? 'Phone (' + badge + ')' : 'Phone'; button.classList.toggle('b3-ph-ring', badge > 0 && !O.now); }
 			if (el.hidden) return;
-			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0) + (O.next ? 'n' : '') + (O.gear.stack ? 's' : '') + (O.called ? 'c' : '');
+			const s = O.offers.map((o) => o.id).join(',') + '|' + (O.now ? 1 : 0) + (O.next ? 'n' : '') + (O.gear.stack ? 's' : '') + (O.called ? 'c' : '') + (people ? '|p' + (O.people || []).map((p) => O.happyOf(p.id)).join('.') : '');
 			if (s !== sig) { sig = s; build(); }
 			fill();
 		},

@@ -136,7 +136,7 @@ export function makeOrders(R, plan, P, seed = 5, opts = {}) {
 		return { id, from: rest, to, what: FARE[rest.kind] || 'an order', far, miles: far / metresPerMile, pay, life };
 	}
 	const O = {
-		placeIndex: (rest) => P.restaurants.indexOf(rest),
+		placeIndex: (rest) => P.restaurants.indexOf(rest), placeName: (i) => (P.restaurants[i] ? P.restaurants[i].name : ''),
 		people, happy: {}, happyOf: (id) => (Number.isFinite(O.happy[id]) ? O.happy[id] : PEOPLE.START),
 		/** A late or a cancelled order's cost to whoever ordered it; an on-time one's gain. -> { who, was, happy } | null */
 		feels(order, rating) { const who = order && order.to && order.to.who; if (!who) return null; const was = O.happyOf(who.id), happy = after(was, rating); O.happy[who.id] = happy; return { who: who.name, was, happy }; },
