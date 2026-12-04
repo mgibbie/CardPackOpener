@@ -21,7 +21,7 @@ import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 import { startCoop } from './coopmode.js';
-import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, SHADE, BLOB } from './scenery.js';
+import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK } from './scenery.js';
 import { buildFleet } from './owncar.js';
 import { roster, settle, moodOf, PEOPLE } from './people.js';
 import { makePerson, pedShapes } from './person.js';
@@ -150,12 +150,28 @@ await startDrive({
 		const fleet = buildFleet(THREE, 40); scene.add(...fleet.bodies, fleet.wheels);
 		// the soft shadow under every car and every person (scenery.js), and the sky over it all
 		const blobs = makeBlobs(THREE, 96), heaven = makeSky(THREE); scene.add(blobs.mesh, heaven.group);
+		// ---- the evening (owner, 2026-12-03: "continue to improve"): once the day is called the light goes, the windows and
+		// the street lamps come on, and every car puts its lamps on for the drive home. Drawing only: the rules do not read it.
+		// One group, so that nothing here is taken for the traffic or a sign by what counts the scene's own things.
+		const EVE = { IN: 30, OUT: 3, LAMP: 7, CAR: 1.8, FRONT: 1.95, BACK: 2.0, SIDE: 0.56, HIGH: 0.66 };   // seconds for dusk to fall, and to lift in the morning; sizes in metres
+		const night = new THREE.Group(), lampGlow = makeGlows(THREE, Math.max(1, built.heads.length), EVE.LAMP), carGlow = makeGlows(THREE, 4 * 48, EVE.CAR), lampPool = makePools(THREE, Math.max(1, built.heads.length), DUSK.LAMP), carPool = makePools(THREE, 48, DUSK.HEAD);
+		night.add(lampPool.mesh, carPool.mesh, lampGlow.points, carGlow.points); scene.add(night);
+		{ const c = new THREE.Color(DUSK.LAMP); lampGlow.begin(); lampPool.begin(); for (const h of built.heads) { lampGlow.put(h.x, h.y, h.z, c); lampPool.put(h.x, h.z, 0, 13, 13); } lampGlow.end(); lampPool.end(); }
+		const HEAD = new THREE.Color(DUSK.HEAD), TAIL = new THREE.Color(DUSK.TAIL);
+		let eve = 0, eveSet = null, eveLit = 0;   // (eve: 0 by day to 1 in the evening. eveSet: a test says what it is. eveLit: how far the lamps are on)
+		/** A car's lamps, when it is dark enough for them: two white ahead, two red behind, and their light on the road. */
+		function carLamps(x, z, yaw) {
+			if (eveLit <= 0.01) return;
+			const fx = Math.sin(yaw), fz = Math.cos(yaw);
+			for (const s of [-1, 1]) { carGlow.put(x + fx * EVE.FRONT + fz * s * EVE.SIDE, EVE.HIGH, z + fz * EVE.FRONT - fx * s * EVE.SIDE, HEAD); carGlow.put(x - fx * EVE.BACK + fz * s * EVE.SIDE, EVE.HIGH + 0.12, z - fz * EVE.BACK - fx * s * EVE.SIDE, TAIL); }
+			carPool.put(x + fx * 6.2, z + fz * 6.2, yaw, 5, 10);
+		}
 		function drawTraffic() {
 			const n = Math.min(40, T.cars.length), [hx, , hz] = TRAFFIC.HALF;
-			fleet.begin();
+			fleet.begin(); carGlow.begin(); carPool.begin();
 			T.cars.slice(0, n).forEach((c) => {
 				fleet.add(c.id, c.x, 0.05, c.z, c.yaw, col.set(c.crash && Math.floor(c.crash.t * 3) % 2 ? '#ffb347' : CAR_TONE[c.tone % 8]));   // (a wrecked car's hazard lights: it blinks)
-				blobs.put(c.x, c.z, c.yaw, hx + 0.12, hz + 0.1);
+				blobs.put(c.x, c.z, c.yaw, hx + 0.12, hz + 0.1); carLamps(c.x, c.z, c.yaw);
 			});
 			// (fleet.end() is in the page's frame, after the other players' cars have been added)
 		}
@@ -199,7 +215,7 @@ await startDrive({
 				const h = GHOST[o.kind] || GHOST.car, open = o.kind !== 'car';
 				Q.setFromAxisAngle(UP, o.yaw);
 				// (a car is drawn as the car it is, with the traffic's own shapes, owncar.js; anything open is a plain body under its rider)
-				if (!o.figure && !open) { fleet.addModel(o.shape || 'yaris', o.x, 0.05, o.z, o.yaw, col.set(o.colour)); nb++; nc++; }
+				if (!o.figure && !open) { fleet.addModel(o.shape || 'yaris', o.x, 0.05, o.z, o.yaw, col.set(o.colour)); carLamps(o.x, o.z, o.yaw); nb++; nc++; }
 				else if (!o.figure) { oBody.setMatrixAt(no, M4.compose(V.set(o.x, 0.25 + h[1], o.z), Q, S3.set(h[0] * 2, h[1] * 2, h[2] * 2))); oBody.setColorAt(no++, col.set(o.colour)); nb++; }
 				// themselves: on foot where they walk, or riding on anything that is not a car
 				const who = o.foot || (open ? { x: o.x, z: o.z, yaw: o.yaw } : null);
@@ -406,21 +422,28 @@ await startDrive({
 		const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FALL.N * 3), 3));
 		const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 0.16, fog: false }));
 		for (const m of [rain, snow]) { m.frustumCulled = false; m.visible = false; scene.add(m); }
-		const lights = [], look = { near: CLEAR.see[0], far: CLEAR.see[1], dim: 1, clear: 1, tint: new THREE.Color(CLEAR.tint), want: new THREE.Color(CLEAR.tint), t: 0 };
+		const lights = [], look = { near: CLEAR.see[0], far: CLEAR.see[1], dim: 1, clear: 1, tint: new THREE.Color(CLEAR.tint), want: new THREE.Color(CLEAR.tint), t: 0, haze: new THREE.Color(DUSK.HAZE), low: new THREE.Color(DUSK.SUN), ground: new THREE.Color(DUSK.GROUND) };
+		eve = O.called ? 1 : 0;   // (a day already called when the page loads: it is evening already)
 		function drawSky(p, t) {
 			if (!scene.fog) return;
-			if (!lights.length) for (const c of scene.children) if (c.isLight) lights.push({ l: c, base: c.intensity });
+			if (!lights.length) for (const c of scene.children) if (c.isLight) lights.push({ l: c, base: c.intensity, colour: c.color.clone() });
+			// (the evening: it falls once the day is called, and is gone soon after the next one begins)
+			{ const want = eveSet != null ? eveSet : (watch ? !!(watch.view && watch.view.eve) : O.called) ? 1 : 0, dt = Math.min(0.5, Math.max(0, t - look.t)); eve = eveSet != null ? eveSet : want > eve ? Math.min(1, eve + dt / EVE.IN) : Math.max(0, eve - dt / EVE.OUT); }
+			const dusk = eve * eve * (3 - 2 * eve), part = (from, to) => Math.max(0, Math.min(1, (dusk - from) / (to - from)));
+			eveLit = part(0.3, 0.75);
 			// (ease to what the sky says; once there, be exactly there: a spell that has ended leaves nothing behind)
 			// (by the clock, not by the frame: a slow phone's sky changes in the same three seconds)
 			const k = 1 - Math.pow(0.96, Math.min(30, Math.max(1, (t - look.t) * 60))); look.t = t;
 			const ease = (now, want, snap) => (Math.abs(want - now) < snap ? want : now + (want - now) * k);
 			look.near = ease(look.near, sky.see[0], 0.5); look.far = ease(look.far, sky.see[1], 0.5); look.dim = ease(look.dim, sky.dim, 0.004);
 			look.want.set(sky.tint); if (Math.abs(look.tint.r - look.want.r) + Math.abs(look.tint.g - look.want.g) + Math.abs(look.tint.b - look.want.b) < 0.006) look.tint.copy(look.want); else look.tint.lerp(look.want, k);
-			scene.fog.near = look.near; scene.fog.far = look.far; scene.fog.color.copy(look.tint); if (scene.background && scene.background.isColor) scene.background.copy(look.tint);
-			for (const q of lights) q.l.intensity = q.base * look.dim;
+			scene.fog.near = look.near; scene.fog.far = look.far; scene.fog.color.copy(look.tint).lerp(look.haze, dusk * 0.9); if (scene.background && scene.background.isColor) scene.background.copy(scene.fog.color);
+			for (const q of lights) { q.l.intensity = q.base * look.dim * (1 - dusk * (1 - (q.l.isDirectionalLight ? DUSK.SUN_LEFT : DUSK.AIR_LEFT))); if (q.l.isDirectionalLight) q.l.color.copy(q.colour).lerp(look.low, dusk); }
+			built.glow(part(0.2, 0.7) * 0.95); flats.material.color.setScalar(1).lerp(look.ground, dusk);
+			lampGlow.level(eveLit * 0.9); lampPool.level(eveLit); carGlow.level(eveLit); carPool.level(eveLit, 0.3);
 			// (under cloud, in fog or snow, nothing throws much of a shadow, and there are no white clouds to see)
-			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); built.shadeMaterial.opacity = SHADE * (0.25 + 0.75 * look.clear); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear);
-			heaven.frame(p.x, 0, p.z, look.tint, look.clear, t);
+			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); built.shadeMaterial.opacity = SHADE * (0.25 + 0.75 * look.clear) * (1 - 0.7 * dusk); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear) * (1 - 0.3 * dusk);
+			heaven.frame(p.x, 0, p.z, look.tint, look.clear, t, dusk);
 			// (what is beyond the fog is not drawn at all: the camera is a few metres from him, so a little is allowed)
 			built.show(p.x, p.z, look.far + 25); flats.show(p.x, p.z, look.far + 25);
 			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';
@@ -448,7 +471,7 @@ await startDrive({
 		const trail = makeTrail(); let onFootNow = null, publisher = null;
 		if (NET && !WATCH && NET.isLoggedIn()) publisher = NET.startPublisher(() => {
 			const v = rideOf(save), t = trail.view(), m = O.target();
-			return { v: 1, r: REGION, n: t.n, t: t.t, ride: v.id, k: v.look.kind, c: v.look.colour, f: onFootNow || 0, task: O.task().slice(0, 200), cash, day: skyNow.day, clock: skyNow.clock, m: m ? [Math.round(m.x), Math.round(m.z)] : 0 };
+			return { v: 1, r: REGION, n: t.n, t: t.t, ride: v.id, k: v.look.kind, c: v.look.colour, f: onFootNow || 0, task: O.task().slice(0, 200), cash, day: skyNow.day, clock: skyNow.clock, e: O.called ? 1 : 0, m: m ? [Math.round(m.x), Math.round(m.z)] : 0 };
 		}, () => R.name + ' · ' + O.done + ' delivered');
 		if (watch) {
 			document.body.classList.add('b3-watching'); L.off = true;
@@ -694,6 +717,7 @@ await startDrive({
 		let street = '', sinceStreet = 0;
 		return {
 			start, fog: [160, 520],
+			dark: () => eveLit,   // (shell.js: the car that is driven puts its own lamps on by this)
 			target: () => (watch ? (watch.view && watch.view.mark) || null : O.target()), task: () => (watch ? (watch.view ? watch.view.task : WATCH + ': ' + (WATCH_SAYS[watch.status] || 'looking for them')) : O.task()), done: () => O.done,
 			near: (who) => (watch ? '' : O.near(who)),
 			eye: () => walkAt,   // (a watcher looks over the walking player's shoulder, not at the car they left)
@@ -733,9 +757,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
+			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawSky(p, performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

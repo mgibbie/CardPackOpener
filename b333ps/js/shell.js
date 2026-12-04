@@ -42,6 +42,7 @@ import { WALK, makeWalker, besideCar } from './walker.js';
 import { buildOwnCar } from './owncar.js';
 import { makeBeeps } from './beeps.js';
 import { makeFx } from './fx.js';
+import { makeGlows, makePools, DUSK } from './scenery.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'b333ps_lot_tune_v1';   // (the car's numbers are the car's: the lot and the city share them)
@@ -131,9 +132,14 @@ export async function startDrive({ hook, makePlace }) {
 	const fx = makeFx(THREE, scene);
 	const stop = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#ff2414', side: THREE.DoubleSide })); stop.visible = false; stop.frustumCulled = false; scene.add(stop);
 	let lastIn = {}, stopOn = false;
+	// (after dark, where the place has an evening: the headlamps, their light on the road, and the tail lamps lit low)
+	const headGlow = makeGlows(THREE, 2, 1.5), headPool = makePools(THREE, 1, DUSK.HEAD), HEAD = new THREE.Color(DUSK.HEAD), BRAKE = new THREE.Color('#ff2414'), TAIL = new THREE.Color('#8f1409'), lampAt = new THREE.Vector3();
+	scene.add(headPool.mesh, headGlow.points);
+	let dark = 0, heads = [[0, 0.95, 0.9]];   // (where this ride's headlamps are, in its own space: a bike has one)
 	/** The brake lamps are put where this car's tail lamps are (owncar.js says how wide and how high its tail is). */
 	function lampsFor(own) {
 		stop.geometry.dispose(); stop.geometry = new THREE.BufferGeometry(); stop.userData.fits = !!own;
+		heads = own ? [-1, 1].map((s) => [s * own.wide(own.front - 0.1) * 0.7, own.belt(own.front - 0.12) + own.G - 0.13, own.front + 0.04]) : [[0, 0.95, 0.9]];
 		if (!own) return;
 		const z = own.back - 0.012, y = own.belt(own.back + 0.12) + own.G - 0.13, pts = [];
 		for (const s of [-1, 1]) { const x0 = s * own.wide(own.back) * 0.5, x1 = s * own.wide(own.back) * 0.93; pts.push(x0, y - 0.07, z, x1, y - 0.07, z, x1, y + 0.07, z, x0, y - 0.07, z, x1, y + 0.07, z, x0, y + 0.07, z); }
@@ -219,7 +225,13 @@ export async function startDrive({ hook, makePlace }) {
 		}
 		// (the brake lamps: lit while the pedal is down and the car is going forward. Held at a stop the pedal is reverse)
 		stopOn = mode === 'drive' && stop.userData.fits && (lastIn.brake || 0) > 0.1 && car.speed > 0.6;
-		stop.visible = stopOn; if (stopOn) { stop.position.copy(carMesh.position); stop.quaternion.copy(carMesh.quaternion); }
+		dark = place.dark ? place.dark() : 0;
+		stop.visible = stopOn || (dark > 0.3 && !!stop.userData.fits); stop.material.color.copy(stopOn ? BRAKE : TAIL); if (stop.visible) { stop.position.copy(carMesh.position); stop.quaternion.copy(carMesh.quaternion); }
+		headGlow.level(dark); headPool.level(dark, 0.36);
+		if (dark > 0.01) {
+			headGlow.begin(); for (const h of heads) { lampAt.set(h[0], h[1], h[2]).applyQuaternion(carMesh.quaternion).add(carMesh.position); headGlow.put(lampAt.x, lampAt.y, lampAt.z, HEAD); } headGlow.end();
+			const yaw = car.heading(); headPool.begin(); headPool.put(carMesh.position.x + Math.sin(yaw) * 7, carMesh.position.z + Math.cos(yaw) * 7, yaw, 6, 12); headPool.end();
+		}
 		fx.frame(camera);
 		renderer.render(scene, camera);
 		// the dashboard
@@ -425,7 +437,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, fx, brakeLamps: () => ({ on: stopOn, fits: !!stop.userData.fits, quads: stop.geometry.attributes.position ? stop.geometry.attributes.position.count / 6 : 0 }), TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, fx, headLamps: () => ({ dark, on: headGlow.points.visible, n: headGlow.count(), tail: stop.visible && !stopOn, at: heads.map((h) => [...h]) }), brakeLamps: () => ({ on: stopOn, fits: !!stop.userData.fits, quads: stop.geometry.attributes.position ? stop.geometry.attributes.position.count / 6 : 0 }), TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, pace, soft, sharp, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },

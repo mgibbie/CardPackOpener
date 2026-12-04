@@ -72,6 +72,7 @@ const J = JSON.stringify, { LIVE } = LV, REGIONS = Object.keys(RG.REGIONS);
 	A(c && c.r === 'providence' && c.t.length === 2 && c.kind === 'bike' && c.ride === 'bike' && c.colour === '#c0392b' && c.foot.x === 4 && c.task === good.task && c.cash === 12.5 && c.day === 4 && c.clock === 900 && c.mark.x === 7, 'a good view is taken whole', J(c));
 	const bad = [null, 'x', {}, { ...good, v: 2 }, { ...good, r: 'boston' }, { ...good, n: 1.5 }, { ...good, t: 'x' }];
 	A(bad.every((b) => LV.cleanView(b, REGIONS) === null), 'no view, another version, a region there is not, or no trail: nothing');
+	A(c.eve === false && LV.cleanView({ ...good, e: 1 }, REGIONS).eve === true && LV.cleanView({ ...good, e: 'yes' }, REGIONS).eve === false, 'a view says whether the day has been called (the watcher sees the evening fall): only a plain 1 means it has');
 	const odd = LV.cleanView({ ...good, t: [[1, 2, 3], [1e9, 0, 0], ['a', 0, 0], [1, 2]].concat(Array.from({ length: 30 }, () => [0, 0, 0])), ride: 5, k: 'tank', c: 'red', f: 'x', task: 'y'.repeat(999), cash: -5, day: 0, clock: -1, m: [1] }, REGIONS);
 	A(odd && odd.t.length <= LIVE.KEEP && odd.t.every((p) => Math.abs(p[0]) < 1e5) && odd.kind === 'car' && odd.ride === 'hatch' && odd.colour === '#c6cbd1' && odd.foot === null && odd.task.length === LIVE.TASK_MAX && odd.cash === 0 && odd.day === 1 && odd.clock === 0 && odd.mark === null, 'each thing in it is checked: a place off the map is dropped, a vehicle that is not one is a car, the line is cut, the money is not negative', J({ ...odd, task: odd.task.length }));
 }

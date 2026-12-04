@@ -69,7 +69,7 @@ export function cleanView(v, regions, kinds = ['car', 'moped', 'bike', 'board'])
 		ride: typeof v.ride === 'string' ? v.ride.slice(0, 24) : 'hatch', kind: kinds.includes(v.k) ? v.k : 'car', colour: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#c6cbd1',
 		foot: Array.isArray(v.f) && v.f.length === 3 && v.f.every(fin) ? { x: v.f[0], z: v.f[1], yaw: v.f[2] } : null,
 		task: typeof v.task === 'string' ? v.task.slice(0, LIVE.TASK_MAX) : '', cash: fin(v.cash) && v.cash >= 0 ? v.cash : 0,
-		day: Number.isInteger(v.day) && v.day > 0 ? v.day : 1, clock: Number.isInteger(v.clock) && v.clock >= 0 ? v.clock : 0,
+		day: Number.isInteger(v.day) && v.day > 0 ? v.day : 1, clock: Number.isInteger(v.clock) && v.clock >= 0 ? v.clock : 0, eve: v.e === 1,
 		mark: Array.isArray(v.m) && v.m.length === 2 && v.m.every(fin) ? { x: v.m[0], z: v.m[1] } : null,
 	};
 }
