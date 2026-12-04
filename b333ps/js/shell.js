@@ -42,6 +42,7 @@ import { WALK, makeWalker, besideCar } from './walker.js';
 import { buildOwnCar } from './owncar.js';
 import { makeBeeps } from './beeps.js';
 import { makeFx } from './fx.js';
+import { makeEngine } from './engine.js';
 import { makeGlows, makePools, DUSK } from './scenery.js';
 
 const $ = (id) => document.getElementById(id);
@@ -129,7 +130,7 @@ export async function startDrive({ hook, makePlace }) {
 	// what is driven, from boxes: a small hatchback (and the other cars are it in another colour and size), or one of the open ones
 	const carMesh = new THREE.Group(); scene.add(carMesh);
 	// what the tyres leave (fx.js: smoke and marks), and the brake lamps: two red lights at the tail that come on with the pedal
-	const fx = makeFx(THREE, scene);
+	const fx = makeFx(THREE, scene), engine = makeEngine(sfx);   // (engine.js: the sound of it)
 	const stop = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#ff2414', side: THREE.DoubleSide })); stop.visible = false; stop.frustumCulled = false; scene.add(stop);
 	let lastIn = {}, stopOn = false;
 	// (after dark, where the place has an evening: the headlamps, their light on the road, and the tail lamps lit low)
@@ -399,6 +400,7 @@ export async function startDrive({ hook, makePlace }) {
 				fx.skid(i, w.x, w.z, sliding);
 				if (sliding && (car.st.t + i) % 3 === 0) fx.puff(w.x, 0.22, w.z);
 			});
+			engine.set({ kind: skin.kind, speed: car.speed, top: car.tune.top, gas: drive ? inputNow.gas || 0 : 0, boost: car.st.boost, on: drive, skid: sliding });
 			if (drive && car.st.boost > 0 && car.st.t % 2 === 0) fx.puff(p.x - fxn * (car.tune.hz + 0.2), p.y - 0.25, p.z - fzn * (car.tune.hz + 0.2), true);
 		}
 		if (place.tick) place.tick(car, inputNow, mode === 'foot' ? walker : null);
@@ -437,7 +439,7 @@ export async function startDrive({ hook, makePlace }) {
 		requestAnimationFrame(frame);
 	}
 	const page = {
-		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, fx, headLamps: () => ({ dark, on: headGlow.points.visible, n: headGlow.count(), tail: stop.visible && !stopOn, at: heads.map((h) => [...h]) }), brakeLamps: () => ({ on: stopOn, fits: !!stop.userData.fits, quads: stop.geometry.attributes.position ? stop.geometry.attributes.position.count / 6 : 0 }), TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
+		THREE, car, world, place, run, scene, renderer, camera, carMesh, wheelMesh, fx, engine: () => engine.state(), headLamps: () => ({ dark, on: headGlow.points.visible, n: headGlow.count(), tail: stop.visible && !stopOn, at: heads.map((h) => [...h]) }), brakeLamps: () => ({ on: stopOn, fits: !!stop.userData.fits, quads: stop.geometry.attributes.position ? stop.geometry.attributes.position.count / 6 : 0 }), TUNE, walker, setRide, wet: () => wet, away: () => away, ride: () => ({ id: rideId, look: skin, tune: { ...rideTune }, parts: carMesh.children.length }), beeps, mode: () => mode, getOut, getIn, nearCar, tune: tuneNow, mine: () => ({ ...mine }), input, source: () => source, tips: () => tips, paused: () => paused, openPanel, closePanel,
 		frames: () => ({ frames, slow, drawMs, pace, soft, sharp, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), rescues: () => rescues, backOnLot,
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
