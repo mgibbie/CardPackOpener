@@ -221,6 +221,15 @@ try {
 		A(drifting && mid.marks > 6 && mid.smoke > 0 && mid.y > 0.05 && mid.y < 0.07, 'a drift lays black marks on the ground behind the back wheels and throws up smoke (' + mid.marks + ' marks, ' + mid.puffs + ' puffs in the air)', J(mid));
 		A(gone && after.kept === Math.min(after.marks, 260) && after.kept > 6, 'the smoke clears in a moment; the marks stay on the road (the newest ' + 260 + ' of them)', J(after));
 		A(fx0.lamps.fits && fx0.lamps.quads === 2 && !fx0.lamps.on && !lit0 && lit && !stopped, 'his car has two brake lamps: dark while he drives, lit while he brakes, dark again at a stop (where the pedal is reverse)', J([fx0.lamps, lit0, lit, stopped]));
+		// the sound of it (engine.js): silent with the site's sounds off; on, the engine is heard and climbs with the speed
+		const quiet = await d.F(() => window.__b333psLot.engine());
+		await d.F(() => { localStorage.setItem('micatro_sfx', '1'); });
+		await d.page.keyboard.down('ArrowUp');
+		const heard = await waitFor(() => d.F(() => { const e = window.__b333psLot.engine(); return e.live && !e.muted && e.vol > 0.3 && e.hz > 60; }), 8000), loud = await d.F(() => window.__b333psLot.engine());
+		await d.page.keyboard.up('ArrowUp');
+		await d.F(() => { localStorage.setItem('micatro_sfx', '0'); });
+		const hushed = await waitFor(() => d.F(() => { const e = window.__b333psLot.engine(); return e.muted && e.vol === 0 && e.skid === 0; }), 4000);
+		A(quiet.muted && quiet.vol === 0 && !quiet.live && heard && hushed, 'the engine: silent (and not even made) with the sounds of the site off; with them on it is heard under the pedal; off again, it stops', J([quiet, loud]));
 		A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 		await d.ctx.close();
 	}
