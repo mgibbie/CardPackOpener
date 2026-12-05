@@ -100,6 +100,12 @@ const J = JSON.stringify, { COOP } = CO;
 	t += COOP.STALE + 100; step(1, (s) => (s === 1 ? null : me(s)) || me(1));
 	C[0].lobby([{ seat: 0, name: 'alice' }, { seat: 1, name: 'bob' }]);
 	A(!C[0].peers.some((p) => p.seat === 2) && C[0].seen(2) === null, 'a member whose wire has closed is gone at once');
+	{ // a car that went into the river is heard going down (water.js), and drawn so
+		let tt = 5000; const sent = [], a = CO.makeCoop({ seat: 0, name: 'alice', send: (m) => sent.push(m), now: () => tt }), b = CO.makeCoop({ seat: 1, name: 'bob', send: () => {}, now: () => tt });
+		const say = (under) => { sent.length = 0; for (let i = 0; i < 12 && !sent.some((m) => m.t === 'p'); i++) { tt += 20; a.tick({ region: 'pawtucket', x: 5, z: 6, yaw: 0, v: 0, foot: null, called: false, day: 1, clock: 0, kind: 'car', colour: '#c6cbd1', shape: 'yaris', under }); } const m = sent.find((q) => q.t === 'p'); b.receive(0, m); return m; };
+		const dry = say(0), drySeen = b.seen(0).under, wet = say(1.5); tt += 400; const seen = b.seen(0), silly = say(99); b.receive(0, { ...silly, w: 'x' }); tt += 400;
+		A(dry.w === 0 && drySeen === 0 && wet.w === 1.5 && seen.under > 0 && seen.under <= 1.5 && silly.w === 4 && b.seen(0).under >= 0 && b.seen(0).under <= 4, 'a car going down in the river says how far under it is, and the others see it there; nonsense is not believed', J([dry.w, wet.w, seen.under, silly.w]));
+	}
 	const lone = CO.makeCoop({ seat: 3, name: 'dee', send: () => {}, now: () => t }); lone.receive(0, { t: 'p', r: 'pawtucket', x: 0, z: 0, y: 0, n: 'alice' }); t += COOP.STALE + 1; lone.tick(me(3));
 	A(lone.peers.length === 0 && lone.seen(0) === null && lone.maker('pawtucket') === 3 && lone.host() === 3, 'and one who has said nothing for ' + COOP.STALE / 1000 + ' s is not shown, and decides nothing');
 }

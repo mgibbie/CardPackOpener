@@ -62,5 +62,24 @@ const spot = () => { const e = streets[Math.floor(r() * streets.length)], P = RD
 	for (let i = 0; i < G.GPS.EVERY * 2; i++) g.way(a, b);
 	A(g.made() >= 5 && g.made() <= 8, 'and it is looked at again every so often (he may have found a shorter street)', J(g.made()));
 }
+{
+	// the next turn: a made-up way that goes north, turns right (east), bends gently, then turns left (north again)
+	const pts = [[0, 0], [0, -100], [100, -100], [150, -108], [200, -100], [200, -200]];   // (north is -Z, east is +X)
+	const t0 = G.nextTurn(pts, { x: 1, z: -10 }), t1 = G.nextTurn(pts, { x: 30, z: -101 }), t2 = G.nextTurn(pts, { x: 200, z: -120 });
+	A(t0.turn === 'right' && Math.abs(t0.dist - 90) < 0.5 && t0.x === 0 && t0.z === -100, 'going north with a turn east ahead: "right", and how far to the corner', J(t0));
+	A(t1.turn === 'left' && Math.abs(t1.dist - (70 + Math.hypot(50, 8) * 2)) < 0.5 && t1.x === 200, 'the gentle bend of a street is not a turn: the next one is the left after it', J(t1));
+	A(t2.turn === 'arrive' && Math.abs(t2.dist - 80) < 0.5 && G.nextTurn(null, { x: 0, z: 0 }) === null && G.nextTurn([[0, 0]], { x: 0, z: 0 }) === null, 'with no corner left, it is how far to the door; no way, no turn', J(t2));
+	const mirror = G.nextTurn(pts.map(([x, z]) => [-x, z]), { x: -1, z: -10 });
+	A(mirror.turn === 'left', 'the same way mirrored turns the other way');
+	A(G.sayFar(10) === '50 ft' && G.sayFar(91.4) === '300 ft' && G.sayFar(280) === '900 ft' && G.sayFar(400) === '0.2 mi' && G.sayFar(1609.3) === '1.0 mi', 'distances are said as a phone says them: feet to the nearest fifty, then miles', J([G.sayFar(10), G.sayFar(91.4), G.sayFar(280), G.sayFar(400), G.sayFar(1609.3)]));
+	// on real streets: every way has a next thing to say, and its corner is on the way
+	let said = 0, on = 0;
+	for (let k = 0; k < 40; k++) {
+		const a = spot(), b = spot(), w = G.wayTo(R, a, b); if (!w) continue;
+		const t = G.nextTurn(w.pts, a); if (t && ['left', 'right', 'arrive'].includes(t.turn) && t.dist >= 0 && t.dist <= w.len + 1) said++;
+		const q = t ? G.ahead(w.pts, { x: t.x, z: t.z }, 1) : []; if (q.length && Math.hypot(q[0][0] - t.x, q[0][1] - t.z) < 0.01) on++;
+	}
+	A(said === 40 && on === 40, 'forty ways on the real streets: each has a next turn (or the door), at a point of the way', J([said, on]));
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
