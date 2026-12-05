@@ -16,7 +16,7 @@
 //   C.tick(me)                    once a tick. me: { region, x, z, yaw, v, foot: null | { x, z, yaw }, called, day, clock, kind, colour }
 //   C.receive(from, d) -> [events]     { k: 'offers', list } | { k: 'ask', from, id } | { k: 'grant', id, ok } | { k: 'hello', seat, name }
 //   C.peers -> [{ seat, name, region, called, kind, colour }]      everyone else heard from lately
-//   C.seen(seat) -> { x, z, yaw, v, foot } | null                 where to draw them now (smoothed)
+//   C.seen(seat) -> { x, z, yaw, v, foot, under (metres down in the river, if it went in) } | null                 where to draw them now (smoothed)
 //   C.maker(region) -> seat (-1: nobody)      C.host() -> seat      C.sky() -> { day, clock } | null (null: it is mine)
 //   C.offers(region, list)        the maker says what is on offer      C.ask(region, id)      C.grant(region, to, id, ok)
 export const COOP = Object.freeze({
@@ -48,14 +48,14 @@ export function makeCoop({ seat, name, send, now }) {
 			me = { region: m.region, called: !!m.called, day: m.day, clock: m.clock };
 			if (n++ % COOP.SEND_EVERY) return;
 			const r2 = (v) => Math.round(v * 100) / 100;
-			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#c6cbd1', s: m.shape || '', n: name });
+			send({ t: 'p', r: m.region, x: r2(m.x), z: r2(m.z), y: r2(m.yaw), v: r2(m.v || 0), f: m.foot ? [r2(m.foot.x), r2(m.foot.z), r2(m.foot.yaw)] : 0, c: m.called ? 1 : 0, d: m.day, k: m.clock, l: m.kind || 'car', o: m.colour || '#c6cbd1', s: m.shape || '', w: m.under > 0 ? r2(Math.min(4, m.under)) : 0, n: name });   // (w: how far under the water it is: it went into the river, water.js)
 		},
 		receive(from, d) {
 			if (!Number.isInteger(from) || from < 0 || from >= COOP.SEATS || from === seat || !d || typeof d !== 'object') return [];
 			if (d.t === 'p') {
 				if (![d.x, d.z, d.y].every(fin) || Math.abs(d.x) > 1e5 || Math.abs(d.z) > 1e5) return [];
 				const t = now(), foot = Array.isArray(d.f) && d.f.length === 3 && d.f.every(fin) ? { x: d.f[0], z: d.f[1], yaw: d.f[2] } : null;
-				const at = { t, x: d.x, z: d.z, yaw: d.y, v: fin(d.v) ? d.v : 0, foot };
+				const at = { t, x: d.x, z: d.z, yaw: d.y, v: fin(d.v) ? d.v : 0, foot, under: fin(d.w) && d.w > 0 ? Math.min(4, d.w) : 0 };
 				let p = peers.get(from); const isNew = !p, region = str(d.r, 24);
 				if (!p || p.region !== region) p = { seat: from, was: [at] };   // (a new map: nothing to glide from)
 				else { p.was.push(at); if (p.was.length > 5) p.was.shift(); }
@@ -75,7 +75,7 @@ export function makeCoop({ seat, name, send, now }) {
 			const t = now() - COOP.LAG, w = p.was; let i = w.length - 1; while (i > 1 && w[i - 1].t > t) i--;
 			const a = w[Math.max(0, i - 1)], b = w[i], span = b.t - a.t;
 			const k = span > 0 ? Math.max(0, Math.min(1.5, (t - a.t) / span)) : 1, at = mix(a, b, k);
-			return { ...at, v: b.v, foot: b.foot ? (a.foot ? mix(a.foot, b.foot, Math.min(1, k)) : { ...b.foot }) : null };
+			return { ...at, v: b.v, under: (a.under || 0) + ((b.under || 0) - (a.under || 0)) * Math.min(1, k), foot: b.foot ? (a.foot ? mix(a.foot, b.foot, Math.min(1, k)) : { ...b.foot }) : null };
 		},
 		/** Who makes a region's offers: the lowest seat in it who is still taking orders. */
 		maker(region) {

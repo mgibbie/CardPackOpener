@@ -7,7 +7,7 @@ import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
 import { WATER, makeWater, sinkAt } from './water.js';
-import { GPS, makeGps, ahead } from './gps.js';
+import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { REGIONS, HOME, TRIP, STAY, gatesOf, regionOpen, neededFor, makeTrip, readTrip, makeStay, readStay } from './regions.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
@@ -273,7 +273,7 @@ await startDrive({
 				const h = GHOST[o.kind] || GHOST.car, open = o.kind !== 'car';
 				Q.setFromAxisAngle(UP, o.yaw);
 				// (a car is drawn as the car it is, with the traffic's own shapes, owncar.js; anything open is a plain body under its rider)
-				if (!o.figure && !open) { fleet.addModel(o.shape || 'yaris', o.x, 0.05, o.z, o.yaw, col.set(o.colour)); carLamps(o.x, o.z, o.yaw); nb++; nc++; }
+				if (!o.figure && !open) { fleet.addModel(o.shape || 'yaris', o.x, 0.05 - (o.under || 0), o.z, o.yaw, col.set(o.colour)); if (!o.under) carLamps(o.x, o.z, o.yaw); /* (under: it is going down in the river) */ nb++; nc++; }
 				else if (!o.figure) { oBody.setMatrixAt(no, M4.compose(V.set(o.x, 0.25 + h[1], o.z), Q, S3.set(h[0] * 2, h[1] * 2, h[2] * 2))); oBody.setColorAt(no++, col.set(o.colour)); nb++; }
 				// themselves: on foot where they walk, or riding on anything that is not a car
 				const who = o.foot || (open ? { x: o.x, z: o.z, yaw: o.yaw } : null);
@@ -582,7 +582,7 @@ await startDrive({
 			if (!co) { O.follow = false; O.askFor = null; placeOthers(); return; }
 			coTick++;
 			const look = rideOf(save).look;
-			co.tick({ region: REGION, x: p.x, z: p.z, yaw: car.heading(), v: Math.hypot(v.x, v.z), foot: onFoot ? { x: onFoot.x, z: onFoot.z, yaw: onFoot.yaw } : null, called: O.called || O.over, day: save.day, clock: O.clock, kind: look.kind, colour: look.colour, shape: look.shape || (look.own ? 'yaris' : '') });
+			co.tick({ region: REGION, x: p.x, z: p.z, yaw: car.heading(), v: Math.hypot(v.x, v.z), foot: onFoot ? { x: onFoot.x, z: onFoot.z, yaw: onFoot.yaw } : null, called: O.called || O.over, day: save.day, clock: O.clock, kind: look.kind, colour: look.colour, shape: look.shape || (look.own ? 'yaris' : ''), under: sink ? Math.max(0, sink.y - sinkAt(sink, sink.t).y) : 0 });
 			const mine = co.maker(REGION) === co.seat;
 			O.follow = !mine; O.askFor = mine ? null : (id) => { co.ask(REGION, id); askedAt = coTick; };
 			if (mine && O.hidden.size) O.hidden.clear();
@@ -733,7 +733,7 @@ await startDrive({
 		wayGeo.setAttribute('position', new THREE.BufferAttribute(wayPos, 3)); wayGeo.setDrawRange(0, 0);
 		const wayStrip = new THREE.Mesh(wayGeo, new THREE.MeshBasicMaterial({ color: '#39ff88', transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
 		wayStrip.frustumCulled = false; wayStrip.renderOrder = 3; scene.add(wayStrip);
-		let way = null;
+		let way = null, turn = null, turnSaid = '';
 		function drawWay(p) {
 			way = mark ? gps.way(p, mark) : null;
 			const pts = way ? ahead(way.pts, p, GPS.AHEAD) : []; let n = 0;
@@ -752,11 +752,22 @@ await startDrive({
 			mg.fillStyle = '#1b222a'; mg.fillRect(0, 0, w, h);
 			mg.drawImage(big, sx - w / 2, sz - h / 2, w, h, 0, 0, w, h);
 			wayOn(mg, (x) => w / 2 + (x - p.x) * PX, (z) => h / 2 + (z - p.z) * PX, 3);
+			turn = way ? nextTurn(way.pts, p) : null;
 			if (mark) { const mx = Math.max(8, Math.min(w - 8, w / 2 + (mark.x - p.x) * PX)), mz = Math.max(8, Math.min(h - 8, h / 2 + (mark.z - p.z) * PX)); mg.fillStyle = '#39ff88'; mg.beginPath(); mg.arc(mx, mz, 6, 0, 7); mg.fill(); }
 			if (L.trap && Math.floor(performance.now() / 300) % 2) { const cx = w / 2 + (L.trap.x - p.x) * PX, cz = h / 2 + (L.trap.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) { mg.fillStyle = '#5d8bff'; mg.beginPath(); mg.arc(cx, cz, 5, 0, 7); mg.fill(); } }   // a speed trap: it blinks blue
 			mg.fillStyle = '#ffb347'; for (const c of T.cars) { const cx = w / 2 + (c.x - p.x) * PX, cz = h / 2 + (c.z - p.z) * PX; if (cx > 0 && cz > 0 && cx < w && cz < h) mg.fillRect(cx - 1.5, cz - 1.5, 3, 3); }   // the other cars
 			for (const o of others) { const cx = Math.max(6, Math.min(w - 6, w / 2 + (o.x - p.x) * PX)), cz = Math.max(6, Math.min(h - 6, h / 2 + (o.z - p.z) * PX)); mg.fillStyle = '#7fe3ff'; mg.strokeStyle = '#0d1117'; mg.lineWidth = 2; mg.beginPath(); mg.arc(cx, cz, 5, 0, 7); mg.fill(); mg.stroke(); }   // the other players: light blue, kept at the map's edge when they are far
 			mg.save(); mg.translate(w / 2, h / 2); mg.rotate(-yaw); mg.fillStyle = '#ffffff'; mg.beginPath(); mg.moveTo(0, 8); mg.lineTo(5.5, -6); mg.lineTo(-5.5, -6); mg.closePath(); mg.fill(); mg.restore();   // you: the point is the way you face (north is up)
+			// the next turn (gps.js), along the foot of the map: an arrow, and how far to it
+			if (turn) {
+				const said = sayFar(turn.dist); turnSaid = (turn.turn === 'arrive' ? 'Arrive in ' : turn.turn === 'left' ? 'Left in ' : 'Right in ') + said;
+				mg.fillStyle = 'rgba(13, 17, 23, 0.86)'; mg.fillRect(0, h - 26, w, 26);
+				mg.save(); mg.translate(17, h - 13); mg.strokeStyle = '#39ff88'; mg.fillStyle = '#39ff88'; mg.lineWidth = 3.4; mg.lineCap = 'round'; mg.lineJoin = 'round';
+				if (turn.turn === 'arrive') { mg.beginPath(); mg.arc(0, 0, 5.5, 0, 7); mg.fill(); }
+				else { const s = turn.turn === 'left' ? -1 : 1; mg.beginPath(); mg.moveTo(-5 * s, 8); mg.lineTo(-5 * s, -2); mg.lineTo(5 * s, -2); mg.stroke(); mg.beginPath(); mg.moveTo(9 * s, -2); mg.lineTo(3 * s, -7.5); mg.lineTo(3 * s, 3.5); mg.closePath(); mg.fill(); }
+				mg.restore();
+				mg.fillStyle = '#ffffff'; mg.font = '700 15px sans-serif'; mg.textAlign = 'left'; mg.textBaseline = 'middle'; mg.fillText((turn.turn === 'arrive' ? 'Arrive ' : '') + said, 34, h - 12);
+			} else turnSaid = '';
 		}
 		// ---- the whole map (owner, 2026-12-03: "a way to expand the map when I want to look at it"). Tap the corner map,
 		// or Q / the left shoulder: the whole town, with the restaurants named, home, where you are, and the order's two
@@ -838,7 +849,7 @@ await startDrive({
 			},
 			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), gps: () => ({ way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
