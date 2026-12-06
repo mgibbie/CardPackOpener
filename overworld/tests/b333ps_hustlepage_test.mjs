@@ -1,7 +1,7 @@
 // b333ps_hustlepage_test.mjs — b333ps simulator, on the page: the hustle (Plans/B333PS_HUSTLE_PLAN.md), stage by stage.
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
-//   stage 17   the songs: the YARYAR starters, the phone's Music list, a friend picked up and a song with her recorded
+//   stage 17   the songs: the YARYAR starters, the phone's Music list, a friend picked up and a song with him recorded
 //   stage 16   the studio: Dez books a session; the falling-block game by keyboard and controller; the 24th bar is a song
 //   stage 14   selling: a sample at a door, the text on Messages, a counter-offer, the hand-over, the money
 //   stage 13   the grow room at his own door: set up a pot, fill, plant, water, watch it grow, harvest, pack; sleeping
@@ -250,7 +250,7 @@ try {
 	const f1 = await readTalk(), sg1 = await d.F(() => window.__b333psCity.songs());
 	await d.page.keyboard.press('KeyX'); await d.settle();
 	const gone = await d.F(() => ({ near: window.__b333psCity.place.near(window.__b333psCity.walker), shown: window.__b333psCity.songs().artists.find((a) => a.name === 'Hearteyez').shown }));
-	A(seen && farOnes <= 3 && f0.who === 'Hearteyez' && /still got 32 to lay down/.test(f0.says) && f0.picks[0] === 'Come to the studio with me' && f1.told === 'Hearteyez is riding with you' && J(sg1.crew) === J(['Hearteyez']) && sg1.next && J(sg1.next.feat) === J(['Hearteyez']) && !gone.shown && gone.near !== 'Talk to Hearteyez', 'on foot at a friend\'s door: "Talk to Hearteyez"; asked, she rides with him and is no longer standing there; the next session would record one with her on it', J([f0.says, sg1.crew, sg1.next]));
+	A(seen && farOnes <= 3 && f0.who === 'Hearteyez' && /still got 32 to lay down/.test(f0.says) && f0.picks[0] === 'Come to the studio with me' && f1.told === 'Hearteyez is riding with you' && J(sg1.crew) === J(['Hearteyez']) && sg1.next && J(sg1.next.feat) === J(['Hearteyez']) && !gone.shown && gone.near !== 'Talk to Hearteyez', 'on foot at a friend\'s door: "Talk to Hearteyez"; asked, he rides along and is no longer standing there; the next session would record one with him on it', J([f0.says, sg1.crew, sg1.next]));
 	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'studio'); C.walker.put(s.door.x, s.door.z, 0); });
 	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Dez'), 4000);
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
@@ -262,7 +262,7 @@ try {
 	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const sg2 = await d.F(() => ({ ...window.__b333psCity.songs(), pops: window.__pops.slice() }));
 	await d.F(() => window.__b333psCity.getIn());
-	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pops.includes('Recorded: "' + sg1.next.title + '" with Hearteyez') && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 31, 'Dez sees who he brought and names the song; the session won, that song is his, and there are 31 left with her', J([dz2.says, sg2.pops.slice(-3)]));
+	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pops.includes('Recorded: "' + sg1.next.title + '" with Hearteyez') && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 31, 'Dez sees who he brought and names the song; the session won, that song is his, and there are 31 left with him', J([dz2.says, sg2.pops.slice(-3)]));
 	// ---------- kept: reload the page and it is all still there
 	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow()), dealBefore = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
