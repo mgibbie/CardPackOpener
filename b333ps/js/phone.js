@@ -16,12 +16,14 @@ const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 // happy they are with him, as a bar and a word. The happier, the bigger their tip.
 import { moodOf, tipOf, PEOPLE } from './people.js';
 
-export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null }) {
+export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
 	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
 	head.style.background = app.colour; head.append(title, stars); const bagBtn = mk('button', 'bal-btn bal-purple b3-ph-bag', 'Backpack');   // (bag(): city.js opens the Backpack screen, backpack.js)
 	if (bag) { foot.append(bagBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
+	const msgBtn = mk('button', 'bal-btn bal-green b3-ph-msgs', 'Messages');   // (msgs { open(), waiting() }: the customers' texts, messages.js)
+	if (msgs) { foot.prepend(msgBtn); msgBtn.addEventListener('click', () => { phone.close(); msgs.open(); }); }
 	foot.append(whoBtn, dayBtn, closeBtn);
 	let sure = false, people = false, row = 0;   // (people: the Regulars screen is up. row: which of them is looked at)
 	whoBtn.addEventListener('click', () => { phone.regulars(!people); sfx.play('button'); });
@@ -77,6 +79,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	function fill() {
 		const n = O.now, ph = O.phase();
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
+		if (msgs) { const w = msgs.waiting(), t = w ? 'Messages (' + w + ')' : 'Messages'; if (msgBtn.textContent !== t) msgBtn.textContent = t; }
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;
 		nowBox.textContent = n && n.maggie ? 'For Maggie: ' + n.from.name + ' → home · she is ' + ph.name.toLowerCase() : n ? (n.got ? 'Carrying: ' : 'To pick up: ') + n.from.name + ' → ' + (n.to.who ? n.to.who.name + ', ' + n.to.address : n.to.street || 'a door nearby') + ' · ' + (ph.name === 'Slow' ? 'late, cancelled in ' : ph.name + ' for ') + Math.ceil(ph.left) + ' s' + (n.tip ? ' · tip ' + money(n.tip) : '') + (O.next ? ' · then ' + O.next.from.name : '') : O.called ? 'The day is called. Maggie is ordering.' : 'No order in hand.';

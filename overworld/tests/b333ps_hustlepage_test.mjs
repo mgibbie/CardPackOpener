@@ -1,6 +1,7 @@
 // b333ps_hustlepage_test.mjs — b333ps simulator, on the page: the hustle (Plans/B333PS_HUSTLE_PLAN.md), stage by stage.
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
+//   stage 14   selling: a sample at a door, the text on Messages, a counter-offer, the hand-over, the money
 //   stage 13   the grow room at his own door: set up a pot, fill, plant, water, watch it grow, harvest, pack; sleeping
 //   stage 12   the people he buys from: the act button talks at their door; buying pays and gives; walking away
 import http from 'http';
@@ -55,7 +56,7 @@ try {
 	const ph = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent));
 	await d.F(() => document.querySelector('#b3-phone .b3-ph-bag').click());
 	const p0 = await read(), phoneShut = await d.F(() => !window.__b333psCity.phone.isOpen());
-	A(ph[0] === 'Backpack' && ph.includes('Call it a day') && ph.indexOf('Call it a day') === ph.length - 2 && p0.open && phoneShut && p0.modal && p0.heads.join('|') === 'On you · 0 of 8|In the boot · 0 of 12' && p0.notes.join('|') === 'Nothing on you.|The boot is empty.' && p0.focus === 'Put it away', 'the phone has a Backpack button; it opens the Backpack: nothing on him, an empty boot', J([ph, p0.heads, p0.notes]));
+	A(ph[0] === 'Messages' && ph[1] === 'Backpack' && ph.includes('Call it a day') && ph.indexOf('Call it a day') === ph.length - 2 && p0.open && phoneShut && p0.modal && p0.heads.join('|') === 'On you · 0 of 8|In the boot · 0 of 12' && p0.notes.join('|') === 'Nothing on you.|The boot is empty.' && p0.focus === 'Put it away', 'the phone has a Backpack button; it opens the Backpack: nothing on him, an empty boot', J([ph, p0.heads, p0.notes]));
 	// ---------- things in it: move to the boot, and back; only what fits
 	await d.F(() => { const C = window.__b333psCity; C.give('seed:ogkush', 13); C.give('soil', 2); C.give('seed:gdp', 8, 'boot'); });
 	await sleep(250);
@@ -150,12 +151,49 @@ try {
 	const g8 = await readGrow();
 	await d.F(() => window.__b333psCity.getIn());
 	A(g7.note === 'Packed 4 bags' && g7.buds.length === 0 && g7.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 4) && g7.kit.some((s) => s.id === 'baggie' && s.n === 7) && !g8.open && !g8.modal, '"Bag them all" packs the four into baggies (four baggies used); X leaves', J(g7.kit));
+	// ---------- stage 14: selling. A sample at a door wins a customer; they text; he answers; he hands it over at their door
+	const who14 = await d.F(async () => { const C = window.__b333psCity, DL = await import('/b333ps/js/deals.js'); const p = C.people().find((q) => { const t = DL.tasteOf(q); return t.prospect && t.standard <= 2; }); C.getOut(); C.walker.put(p.door.x, p.door.z, 0); return { id: p.id, first: p.first, name: p.name, address: p.address, happy: C.happy()[p.id] == null ? 50 : C.happy()[p.id], purse: C.purse() }; });
+	await waitFor(() => d.F((f) => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Knock: ' + f, who14.first), 4000);
+	const kPrompt = await d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker));
+	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
+	const k0 = await readTalk();
+	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	const k1 = await readTalk(), c1 = await d.F(() => window.__b333psCity.deals());
+	await d.page.keyboard.press('KeyZ'); await sleep(150);
+	A(kPrompt === 'Knock: ' + who14.first && k0.who === who14.name && k0.picks[0] === 'A free sample: OG Kush, a bag (Good)' && k0.picks.length === 2 && k1.told === who14.first + ' is a customer now' && c1.cust[who14.id] === 0 && k1.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 3) && !(await readTalk()).open, 'at a stranger\'s door the button says "Knock"; Z offers a bag as a free sample, and they are a customer', J([k0.picks, k1.told]));
+	// their text, on the phone's Messages
+	await d.F((id) => { const C = window.__b333psCity; C.deals({ cust: { [id]: 0 }, open: [{ id: 1, who: id, strain: 'ogkush', n: 2, min: 0, pay: 50, left: 2400 }], wait: 30000, n: 1 }); C.phone.open(); }, who14.id);
+	await sleep(250);
+	const mBtn = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent));
+	await d.F(() => document.querySelector('#b3-phone .b3-ph-msgs').click()); await sleep(250);
+	const readMsgs = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-msgs'); return { open: C.messages.isOpen(), head: el.querySelector('.b3-ph-none').textContent, rows: [...el.querySelectorAll('.b3-msg')].map((r) => [...r.querySelectorAll('.b3-pack-what > *')].map((x) => x.textContent).join('|') + '||' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, deals: C.deals(), modal: C.place.modal() }; });
+	const m0 = await readMsgs();
+	A(mBtn[0] === 'Messages (1)' && mBtn[1] === 'Backpack' && mBtn.indexOf('Call it a day') === mBtn.length - 2 && m0.open && m0.modal && m0.head === '1 customer. They text when they want something.' && m0.rows.length === 1 && m0.rows[0].startsWith(who14.name + ' · ' + who14.address + '|2 bags of OG Kush · $50.00|Answer within ') && m0.rows[0].endsWith('||Yes,Ask for more,No') && m0.focus === 'Yes', 'the phone\'s Messages button counts the texts waiting; the text says who, where, what, how much and how long he has to answer', J([mBtn, m0.rows]));
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ'); await sleep(200);
+	const m1 = await readMsgs();
+	await d.page.keyboard.press('ArrowUp'); await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(200);
+	const m2 = await readMsgs();
+	await d.page.keyboard.press('KeyX');
+	A(m1.deals.open[0].countered && (m1.deals.open[0].pay === 60 || m1.deals.open[0].pay === 50) && /They will pay|No more than/.test(m1.note) && !m1.rows[0].includes('Ask for more') && m2.deals.open[0].on && /Deliver within \d:\d\d/.test(m2.rows[0]) && m2.rows[0].includes('You have it on you.') && m2.rows[0].endsWith('||') && !(await readMsgs()).open, 'Down and Z ask for more (once: they say yes or no); the controller says Yes: it is on, with minutes to deliver, and he has it on him', J([m1.note, m2.rows]));
+	// at their door again: hand it over
+	const price = m2.deals.open[0].pay;
+	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
+	const h0 = await readTalk();
+	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	const h1 = await readTalk(), sold = await d.F((id) => { const C = window.__b333psCity; return { made: C.made(), purse: C.purse(), deals: C.deals(), happy: C.happy()[id] }; }, who14.id);
+	await d.F(() => { const C = window.__b333psCity; C.talkBox.close(); });
+	A(h0.picks[0] === 'Hand over 2 bags of OG Kush · $' + price.toFixed(2) && h1.told === 'Sold: +$' + price.toFixed(2) && sold.made === price && sold.purse === who14.purse + price && sold.deals.open.length === 0 && sold.deals.cust[who14.id] === 1 && sold.happy > who14.happy && h1.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 1), 'at their door he hands over the two bags: paid, the order done, one bag left, and they are happier', J([h0.picks, sold]));
+	// and a text comes by itself, as the day's clock runs
+	await d.F((id) => { const C = window.__b333psCity; C.deals({ cust: { [id]: 1 }, open: [], wait: 20, n: 1 }); }, who14.id);
+	const texted = await waitFor(() => d.F(() => window.__b333psCity.deals().open.length === 1), 8000), popped = await d.F(() => document.getElementById('b3-pop').textContent);
+	await d.F(() => { const C = window.__b333psCity; const g = C.deals(); g.open = []; g.wait = 90000; C.deals(g); C.getIn(); });
+	A(texted && popped.startsWith('Text from ' + who14.first + ': '), 'left to itself, a customer who lives here texts an order ("' + popped + '")');
 	// ---------- kept: reload the page and it is all still there
-	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow());
+	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow()), dealBefore = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
-	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent()), growAfter = await d.F(() => window.__b333psCity.grow());
-	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 3 && spentAfter === 48 && J(growAfter) === J(growBefore) && growAfter.pots === 4, 'the page reloaded: what he carried, what was in the boot and what he has spent today are still there', J(after));
+	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent()), growAfter = await d.F(() => window.__b333psCity.grow()), dealAfter = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
+	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 3 && spentAfter === 48 && J(growAfter) === J(growBefore) && growAfter.pots === 4 && J(dealAfter.deals.cust) === J(dealBefore.deals.cust) && dealAfter.made === dealBefore.made && dealAfter.made >= 50, 'the page reloaded: what he carried, the boot, the pots, his customers, and what he has spent and made today are still there', J(after));
 	// ---------- sleeping: the shopping comes off his money once, the pots are saved, and a watered plant grew in the night
 	await d.F(() => { const C = window.__b333psCity; C.calm(); C.grow({ pots: 3, beds: [{ strain: 'bucket', g: 100, wet: 3 * 3600, dry: 0 }, null, null] }); C.orders.now = null; C.orders.callIt(); });
 	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true; }), 30000);
@@ -164,8 +202,8 @@ try {
 	const dayRows = await d.F(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => tr.children[0].textContent + '|' + tr.children[1].textContent)), spentBefore = await d.F(() => window.__b333psCity.spent());
 	await d.F(() => document.getElementById('b3-day-sleep').click());
 	await waitFor(() => d.F(() => !window.__b333psCity.dayOpen()), 8000);
-	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
-	A(spentBefore === 48 && dayRows.includes('Spent at the shops|-$48.00') && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
+	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, deal: s.deal, made: C.made(), live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
+	A(spentBefore === 48 && dayRows.includes('Spent at the shops|-$48.00') && dayRows.some((r) => /^The hustle\|\+\$\d+\.\d\d$/.test(r)) && Object.keys(slept.deal.cust).length === 1 && slept.made === 0 && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
 	A(slept.grow.pots === 3 && slept.grow.beds[0].strain === 'bucket' && slept.grow.beds[0].g > 100 + 0.25 * 8 * 3600 && slept.live.beds[0].g >= slept.grow.beds[0].g && slept.inv === after.inv.length && slept.boot === 3, 'the save has the pots, the backpack and the boot; the watered plant grew in the night', J(slept.grow.beds[0]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
