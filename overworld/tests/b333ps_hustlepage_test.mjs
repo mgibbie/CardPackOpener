@@ -1,6 +1,7 @@
 // b333ps_hustlepage_test.mjs — b333ps simulator, on the page: the hustle (Plans/B333PS_HUSTLE_PLAN.md), stage by stage.
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
+//   stage 12   the people he buys from: the act button talks at their door; buying pays and gives; walking away
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
@@ -88,12 +89,42 @@ try {
 	const far = await read();
 	A(!shut.open && !shut.modal && near && !far.kit.byBoot && far.notes.includes('Go to the car to reach the boot.') && far.rows.length === 1 && far.rows[0] === 'inv|Baggies ×5|To the boot(off),Drop', 'X puts it away; standing by the car the boot is in reach; away from it, it is not, and nothing can be put in it', J(far));
 	await d.F(() => { const C = window.__b333psCity; C.backpack.close(); C.getIn(); });
+	// ---------- stage 12: the people he buys from. On foot at Gus's door the act button talks; buying pays and gives
+	const sh = await d.F(() => { const C = window.__b333psCity; return { shops: C.shops, wallet: C.purse(), figures: C.shops.length }; });
+	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'hardware'); C.orders.earned = 50; C.getOut(); C.walker.put(s.door.x, s.door.z, 0); });
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Gus'), 4000);
+	const prompt = await d.F(() => ({ near: window.__b333psCity.place.near(window.__b333psCity.walker), wallet: window.__b333psCity.purse() }));
+	await d.page.keyboard.press('KeyZ');
+	const talking = await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
+	const readTalk = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-talk'); return { open: C.talkBox.isOpen(), who: el.querySelector('.b3-talk-who').textContent, says: el.querySelector('.b3-talk-says').textContent, picks: [...el.querySelectorAll('.b3-talk-pick')].map((b) => b.textContent), focus: (el.querySelector('.b3-focus') || {}).textContent, told: el.querySelector('.b3-talk-told').textContent, wallet: C.purse(), spent: C.spent(), kit: C.kit().inv, modal: C.place.modal() }; });
+	const t0 = await readTalk();
+	A(sh.shops.length === 2 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 4 && t0.focus === 'Growing gear' && t0.modal, 'two people to buy from on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
+	await d.page.keyboard.press('KeyZ'); await sleep(150);
+	const t1 = await readTalk();
+	await d.page.keyboard.press('KeyZ'); await sleep(150);
+	await d.page.keyboard.press('ArrowDown'); await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(150);
+	const t2 = await readTalk();
+	A(/You have \$50/.test(t1.says) && t1.picks[0] === 'Bag of soil · $6' && t2.spent === 21 && t2.wallet === 29 && J(t2.kit.slice(-2)) === J([{ id: 'soil', n: 1 }, { id: 'pot', n: 1 }]) && t2.told === 'Bought: Plant pot' && /You have \$29/.test(t2.says) && t2.focus === 'Plant pot · $15', 'Z buys a bag of soil, Down and the controller buy a pot: $21 spent, both in the backpack, and he is still at the counter', J(t2));
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowUp'); await d.page.keyboard.press('KeyZ'); await sleep(150); await d.page.keyboard.press('KeyZ'); await sleep(150);
+	const t3 = await readTalk();
+	A(t3.spent === 36 && t3.wallet === 14 && t3.picks[1] === 'Plant pot · $15 (Not enough money)' && t3.told === 'Not enough money', 'a second pot leaves $14; the third is marked "Not enough money" and pressing it buys nothing', J(t3));
+	await d.page.keyboard.press('KeyX');
+	const t4 = await readTalk();
+	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'seeds'); C.walker.put(s.door.x, s.door.z, 0); });
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Ray-Ray'), 4000);
+	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
+	await d.F(() => document.querySelector('#b3-talk .b3-talk-pick').click()); await sleep(150);
+	const t5 = await readTalk();
+	await d.F(() => { [...document.querySelectorAll('#b3-talk .b3-talk-pick')].find((b) => /^OG Kush seed/.test(b.textContent)).click(); }); await sleep(150);
+	const t6 = await readTalk();
+	await d.F(() => { const C = window.__b333psCity; C.talkBox.close(); C.getIn(); });
+	A(!t4.open && !t4.modal && t5.who === 'Ray-Ray' && t5.picks.includes('OG Kush seed · $12') && t5.picks.includes('Bucket Haze seed · $12') && !t5.picks.some((p) => /^GG4/.test(p)) && t6.spent === 48 && t6.kit.some((s) => s.id === 'seed:ogkush' && s.n === 1), 'X walks away; Ray-Ray sells a seed of each strain a new driver may have, and a click buys one', J([t5.picks, t6.spent]));
 	// ---------- kept: reload the page and it is all still there
 	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); });
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
-	const after = await d.F(() => window.__b333psCity.kit());
-	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === 1, 'the page reloaded: what he carried and what was in the boot are still there', J(after));
+	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent());
+	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 4 && spentAfter === 48, 'the page reloaded: what he carried, what was in the boot and what he has spent today are still there', J(after));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
 	// ---------- a phone: it opens by touch and fits the screen

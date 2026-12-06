@@ -122,6 +122,16 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 /* the day's end (js/city.js) */
 .b3-ph-foot { gap: 8px; flex-direction: column; }
 .b3-ph-day[hidden] { display: none; }
+/* talking to someone (js/talkbox.js) */
+#b3-talk[hidden] { display: none; }
+#b3-talk { align-items: flex-end; }
+.b3-talk { text-align: left; }
+.b3-talk-who { color: #ffe066; margin-bottom: 4px; }
+.b3-talk-says { font-size: 20px; line-height: 1.25; margin: 4px 0 6px; }
+.b3-talk-told { min-height: 1.2em; color: #7dff8a; }
+.b3-talk-list { display: flex; flex-direction: column; gap: 6px; max-height: 44vh; overflow: auto; padding: 2px; }
+.b3-talk-pick { text-align: left; font-size: 18px; min-height: 42px; }
+.b3-talk-pick[aria-disabled="true"] { opacity: 0.6; }
 /* the Backpack screen (js/backpack.js): what he carries, and what is in the boot */
 #b3-pack[hidden] { display: none; }
 .b3-pack { text-align: left; }

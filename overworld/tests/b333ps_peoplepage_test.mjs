@@ -66,9 +66,9 @@ try {
 	const who = await d.F(() => { const C = window.__b333psCity, O = C.orders, p = C.car.pose(); const n = O.accept(O.offers[0].id, { x: p.x, z: p.z }); C.phone.close(); return { id: n.to.who.id, name: n.to.who.name, look: n.to.who.look, first: n.to.who.first, pay: n.pay }; });
 	await sleep(300);
 	const fig = await d.F(() => { const C = window.__b333psCity, a0 = C.scene.getObjectByProperty('uuid', C.scene.uuid) && C.customer(); return a0; });
-	const arm0 = await d.F(() => { const C = window.__b333psCity; let arm = null; C.scene.traverse((m) => { if (m.userData && m.userData.look && m.children.length === 2) arm = m.children[1].rotation.z; }); return arm; });
+	const arm0 = await d.F(() => { const C = window.__b333psCity; let arm = null; C.scene.traverse((m) => { if (m.userData && m.userData.look && !m.userData.shop && m.children.length === 2) arm = m.children[1].rotation.z; }); return arm; });
 	await sleep(250);
-	const arm1 = await d.F(() => { const C = window.__b333psCity; let arm = null; C.scene.traverse((m) => { if (m.userData && m.userData.look && m.children.length === 2) arm = m.children[1].rotation.z; }); return arm; });
+	const arm1 = await d.F(() => { const C = window.__b333psCity; let arm = null; C.scene.traverse((m) => { if (m.userData && m.userData.look && !m.userData.shop && m.children.length === 2) arm = m.children[1].rotation.z; }); return arm; });
 	A(fig.shown && fig.who === who.id && fig.meshes === 2 && fig.parts >= 14 && fig.look.skin === who.look.skin && fig.look.hair === who.look.hair && fig.look.style === who.look.style && fig.look.top === who.look.top, who.name + ' stands at the door as themselves: their own skin, hair and clothes, drawn in two meshes', J(fig));
 	A(arm0 !== null && arm1 !== null && arm0 !== arm1, 'and waves', J([arm0, arm1]));
 	// ---------- on time: happier, and a tip

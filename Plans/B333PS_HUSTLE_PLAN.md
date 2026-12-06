@@ -133,7 +133,7 @@ actively, and the game is public.
 **Still open:**
 8. **Which songs are starters,** and whether every upload on the channel counts as a song. Asked again at stage 17.
 
-**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`).
+**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`). Stage 12 (the dialog engine `talk.js` and its box `talkbox.js`; Gus at Bucket Hardware and Ray-Ray with the seeds, `shops.js`; what is spent comes off the day on sleeping).
 
 ## 10. Stages (one PR each, each with tests)
 
