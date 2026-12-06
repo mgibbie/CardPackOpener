@@ -131,6 +131,23 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-grow-dry { color: #f2c230 !important; }
 .b3-grow-need { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; align-self: center; }
 .b3-grow .b3-pack-acts { flex-wrap: wrap; justify-content: flex-end; }
+/* the studio's game (js/boothbox.js) */
+#b3-booth[hidden] { display: none; }
+#b3-booth { padding: 6px; }
+.b3-booth { width: auto; max-width: 100%; padding: 10px 12px; }
+.b3-booth .bal-h2 { margin: 0; font-size: 24px; }
+.b3-booth-bars { margin: 0 0 4px; color: #ffe066; font-size: 20px; }
+.b3-booth-stage { display: flex; gap: 10px; justify-content: center; align-items: flex-start; }
+.b3-booth-cv { border: 3px solid #2b3646; border-radius: 6px; background: #0d1117; touch-action: none; }
+.b3-booth-side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 96px; }
+.b3-booth-label { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; }
+.b3-booth-next { background: #0d1117; border-radius: 6px; }
+.b3-booth-name { font-size: 15px; min-height: 1.2em; }
+.b3-booth-quit { font-size: 14px; padding: 6px; margin-top: 8px; white-space: normal; }
+.b3-booth-pads { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.b3-booth-pad { font-size: 18px; padding: 4px; min-height: 48px; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (hover: hover) and (pointer: fine) { .b3-booth-pads { display: none; } }
+@media (orientation: landscape) and (max-height: 500px) { .b3-booth { display: grid; grid-template-columns: auto 190px; column-gap: 12px; align-items: start; } .b3-booth .bal-h2, .b3-booth-bars { grid-column: 2; text-align: left; } .b3-booth-stage { grid-column: 1; grid-row: 1 / span 6; } .b3-booth-pads { grid-column: 2; grid-template-columns: repeat(3, 1fr); } .b3-booth .b3-note { grid-column: 2; } }
 /* Messages (js/messages.js): it borrows the Backpack's rows */
 #b3-msgs[hidden] { display: none; }
 .b3-msg-time { color: #ffe066 !important; }

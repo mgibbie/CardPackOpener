@@ -5,6 +5,7 @@
 //   planShops(plan, P, taken?) -> [{ id, who, title, says (on the map), b (its building), door { x, z }, yaw, sex, look }]
 //       'hardware'  Gus, at a shop near home that is nobody's restaurant: soil, pots, a watering can, baggies, jars
 //       'seeds'     Ray-Ray, on the steps of a triple-decker a few streets off: a seed of every strain Beeps's rank has opened
+//       'studio'    Dez, at The Booth: a session in the studio (booth.js) for SHOP.SESSION dollars
 //   treeFor(shop) -> a tree (talk.js), written against this ctx:
 //       ctx { wallet() -> dollars he can spend, spend(n) -> paid?, step (his rank's step), room(id) -> how many more would fit, give(id, n) -> how many were taken }
 //   SHOP.PRICE { id: dollars }      seedPrice(strain) -> dollars
@@ -17,6 +18,7 @@ const F = Object.freeze;
 export const SHOP = F({
 	PRICE: F({ soil: 6, pot: 15, can: 12, baggie: 0.5, jar: 3 }),
 	LOT: F({ baggie: 10, jar: 5 }),          // (these are sold by the handful)
+	SESSION: 40,                             // an hour in the studio (booth.js)
 	SEED: 0.4,                               // a seed costs this share of what a bag of it sells for
 	NEAR: F([90, 420]),                      // how far from home the two of them are
 });
@@ -29,6 +31,7 @@ export function planShops(plan, P, taken = []) {
 	const out = [], put = (id, who, title, says, kind, sex, look) => { const b = pick(kind); if (b < 0) return; const d = doorOf(B[b]); out.push(F({ id, who, title, says, b, door: F({ x: d.x, z: d.z }), yaw: B[b].yaw, sex, look: F(look) })); };
 	put('hardware', 'Gus', 'Bucket Hardware', 'Soil, pots, bags and jars', 'shop', 'm', { skin: '#e8bd96', hair: '#b9b3a2', style: 'cap', top: '#c2452d', legs: '#3b4a63', tall: 0.97, wide: 1.14, glasses: true });
 	put('seeds', 'Ray-Ray', 'Ray-Ray', 'Seeds', 'decker', 'm', { skin: '#a9744c', hair: '#17171a', style: 'buzz', top: '#2f3640', legs: '#2a2f38', tall: 1.03, wide: 0.95, glasses: false });
+	put('studio', 'Dez', 'The Booth', 'Record a song', 'shop', 'f', { skin: '#7d5638', hair: '#17171a', style: 'bun', top: '#8a5ac9', legs: '#2a2f38', tall: 1, wide: 0.95, glasses: true });
 	return out;
 }
 
@@ -67,4 +70,20 @@ const SEEDS = F({
 	},
 });
 
-export const treeFor = (shop) => (shop && shop.id === 'hardware' ? HARDWARE : shop && shop.id === 'seeds' ? SEEDS : null);
+// (the studio: ctx also has cut() -> songs recorded so far, and record() -> the session begins, booth.js)
+const STUDIO = F({
+	who: 'Dez', start: 'hi',
+	nodes: {
+		hi: {
+			says: (c) => 'This is The Booth. ' + money(SHOP.SESSION) + ' the session, cash, and the mic stays where it is.' + (c.cut() ? ' You\'ve cut ' + c.cut() + ' in here.' : ''),
+			choices: [
+				{ text: 'Book a session · ' + money(SHOP.SESSION), needs: (c) => (c.wallet() < SHOP.SESSION ? 'Not enough money' : true), does: (c) => { if (!c.spend(SHOP.SESSION)) return 'Not enough money'; c.record(); return ''; } },
+				{ text: 'How does it work?', to: 'how' },
+				{ text: 'Not today, Dez' },
+			],
+		},
+		how: { says: 'The beat comes down in pieces. Lay them flat. Fill a line across and that\'s a bar on tape. Twenty-four bars is a song. Let the tape fill to the top and we scrap the take, and no, you don\'t get the forty back.', choices: [{ text: 'Got it', to: 'hi' }] },
+	},
+});
+
+export const treeFor = (shop) => (shop && shop.id === 'hardware' ? HARDWARE : shop && shop.id === 'seeds' ? SEEDS : shop && shop.id === 'studio' ? STUDIO : null);
