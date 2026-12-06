@@ -8,6 +8,8 @@ import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
 import { WATER, makeWater, sinkAt } from './water.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
+import { INV, makeBag, readHold, add as addTo } from './inventory.js';
+import { makeBackpack } from './backpack.js';
 import { REGIONS, HOME, TRIP, STAY, gatesOf, regionOpen, neededFor, makeTrip, readTrip, makeStay, readStay } from './regions.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
@@ -386,7 +388,7 @@ await startDrive({
 		/** Take the road to another region: the day so far is kept for the next page, which is that region's map. */
 		function travel(g) {
 			if (leaving) return false;
-			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, O.carry())))) { pop('This browser will not keep your day across the road out', 4200); return false; }
+			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, { ...O.carry(), bag: kit.out() })))) { pop('This browser will not keep your day across the road out', 4200); return false; }
 			leaving = g.to; fade.textContent = g.says + ' to ' + g.name; fade.style.opacity = '1'; sfx.play('button');
 			setTimeout(() => location.reload(), 380);
 			return true;
@@ -569,7 +571,7 @@ await startDrive({
 		function keepStay() {
 			if (watch || leaving) return stayKept;
 			const b = start, q = myCar, p = q ? q.body.translation() : b;
-			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, O.keep(homeGot)))));
+			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: kit.out() }))));
 		}
 		if (!watch) { addEventListener('pagehide', keepStay); document.addEventListener('visibilitychange', () => { if (document.hidden) keepStay(); }); }
 		// leaving for another game: the day is kept first. Only a browser that will not keep it is asked about (site/switcher.js)
@@ -599,7 +601,13 @@ await startDrive({
 			if (mine && !O.called) { const sig = O.offers.map((o) => o.id).join(','); if (sig !== offersSaid || coTick % 60 === 0) { offersSaid = sig; co.offers(REGION, O.offersOut()); } }
 			placeOthers();
 		}
-		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop });
+		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, bag: () => pack.open() });
+		// ---- the backpack and the boot (inventory.js, backpack.js): kept with the day in hand, and saved on sleeping.
+		// The boot is reached from the driving seat, or standing by the car
+		const kit = makeBag(save); { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && typeof c.bag === 'object') { kit.inv = readHold(c.bag.inv, INV.SLOTS); kit.boot = readHold(c.bag.boot, INV.BOOT); } }
+		const packEl = document.createElement('div'); packEl.id = 'b3-pack'; packEl.className = 'b3-overlay'; document.body.append(packEl);
+		let byBoot = true;
+		const pack = makeBackpack({ el: packEl, bag: kit, atBoot: () => byBoot, sfx, said: pop, changed: () => keepStay() });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
 		const NEAR_MISS = { IN: 3.4, OUT: 7, SPEED: 9, PAY: 0.5 }, close = new Map();
 		function nearMisses(p, v) {
@@ -656,7 +664,7 @@ await startDrive({
 			$('b3-day-fill').style.width = (after.top ? 100 : Math.round(100 * after.into / after.need)) + '%';
 			$('b3-day-note').textContent = '';
 			homeGot = home; keepStay();
-			pending = sleep(save, sum, O.stars, O.happy); buildShop();
+			pending = sleep(save, sum, O.stars, O.happy, kit.out()); buildShop();
 			phone.close(); dayEl.hidden = false; sfx.play('button');
 		}
 		function goSleep() {
@@ -821,14 +829,15 @@ await startDrive({
 				const tipped = (got.tip || 0) + (got.gift || 0), felt = got.who ? '  ' + got.who.split(' ')[0] + ' is ' + moodOf(got.happy).toLowerCase() + (got.happy > got.was ? ' ▲' : got.happy < got.was ? ' ▼' : '') : '';
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (tipped ? ' (tip $' + tipped.toFixed(2) + ')' : '') + felt;
 			},
-			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => !!watch || mapOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
+			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (pack.isOpen()) return pack.action(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => !!watch || mapOpen() || pack.isOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				if (leaving) return;
 				if (!watch) atWater(car, onFoot);
 				if (watch) { watchTick(car); return; }
 				myCar = car; if (stayTick++ % STAY.EVERY === STAY.EVERY - 1) keepStay();
+				{ const q = car.body.translation(); byBoot = !onFoot || Math.hypot(onFoot.x - q.x, onFoot.z - q.z) < 4.5; }
 				{ const q = car.body.translation(); trail.tick(q.x, q.z, car.heading()); onFootNow = onFoot ? [Math.round(onFoot.x * 100) / 100, Math.round(onFoot.z * 100) / 100, Math.round(onFoot.yaw * 100) / 100] : null; }
 				// (on foot, the traffic brakes for Beeps, and for the car he left parked; only the car can crash into them)
 				const p = car.body.translation(), v = car.body.linvel();
@@ -847,9 +856,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
+			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); pack.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

@@ -122,6 +122,18 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 /* the day's end (js/city.js) */
 .b3-ph-foot { gap: 8px; flex-direction: column; }
 .b3-ph-day[hidden] { display: none; }
+/* the Backpack screen (js/backpack.js): what he carries, and what is in the boot */
+#b3-pack[hidden] { display: none; }
+.b3-pack { text-align: left; }
+.b3-pack-h { margin: 10px 0 4px; font-size: 20px; color: #ffe066; }
+.b3-pack-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #1b2532; border-radius: 10px; padding: 6px 10px; margin: 4px 0; }
+.b3-pack-what { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.b3-pack-what span { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; }
+.b3-pack-acts { display: flex; gap: 6px; flex: 0 0 auto; }
+.b3-pack-acts .bal-btn { font-size: 16px; padding: 6px 8px; min-height: 40px; }
+.b3-pack-acts .bal-btn:disabled { opacity: 0.5; }
+.b3-pack-close { width: 100%; margin-top: 8px; }
+@media (max-width: 480px) { .b3-pack-row { flex-direction: column; align-items: stretch; } .b3-pack-acts .bal-btn { flex: 1; } }
 /* the Regulars screen of the phone (js/phone.js): the people who order on this map */
 .b3-ph-person.b3-ph-at { outline: 3px solid #ffe066; }
 .b3-ph-favs { font-size: 14px; }
