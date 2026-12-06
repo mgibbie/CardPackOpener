@@ -131,6 +131,10 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-grow-dry { color: #f2c230 !important; }
 .b3-grow-need { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; align-self: center; }
 .b3-grow .b3-pack-acts { flex-wrap: wrap; justify-content: flex-end; }
+/* Messages (js/messages.js): it borrows the Backpack's rows */
+#b3-msgs[hidden] { display: none; }
+.b3-msg-time { color: #ffe066 !important; }
+.b3-msg-have { color: #7dff8a !important; }
 /* talking to someone (js/talkbox.js) */
 #b3-talk[hidden] { display: none; }
 #b3-talk { align-items: flex-end; }

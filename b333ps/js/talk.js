@@ -11,7 +11,8 @@
 //
 //   makeTalk(tree, ctx) -> { who, says() -> the line now, choices() -> [{ text, ok, why }], pick(i) -> { ok, told, done }, done }
 //   checkTree(tree, ctx?) -> [problems]      a start there is not, a choice to a node there is not, a node nothing leads to,
-//       a node with no way on that is not an end (with a ctx, the trees made by functions are walked too)
+//       a node he could be stuck at (with a ctx, the nodes that make their choices as they go are walked too; a tree
+//       with such a node is not held to "nothing leads here", since what it leads to depends on how things stand)
 export function makeTalk(tree, ctx = {}) {
 	let at = tree.start, done = !tree.nodes[tree.start];
 	const node = () => tree.nodes[at], list = () => { const n = node(), c = n ? (typeof n.choices === 'function' ? n.choices(ctx) : n.choices) : null; return Array.isArray(c) ? c : []; };
@@ -42,10 +43,11 @@ export function checkTree(tree, ctx = null) {
 	const out = [], nodes = tree && tree.nodes ? tree.nodes : {};
 	if (!tree || !nodes[tree.start]) return ['no start'];
 	const seen = new Set([tree.start]), queue = [tree.start];
+	let made = false;   // (a node that makes its choices as it goes: what it leads to depends on how things stand)
 	while (queue.length) {
 		const id = queue.shift(), n = nodes[id];
 		if (typeof n.says !== 'string' && typeof n.says !== 'function') out.push(id + ': says nothing');
-		let c = n.choices; if (typeof c === 'function') { if (!ctx) continue; try { c = c(ctx); } catch (e) { out.push(id + ': its choices threw ' + e.message); continue; } }
+		let c = n.choices; if (typeof c === 'function') { made = true; if (!ctx) continue; try { c = c(ctx); } catch (e) { out.push(id + ': its choices threw ' + e.message); continue; } }
 		if (c == null) continue;
 		if (!Array.isArray(c)) { out.push(id + ': choices are not a list'); continue; }
 		for (const ch of c) {
@@ -54,6 +56,6 @@ export function checkTree(tree, ctx = null) {
 		}
 		if (c.length && !c.some((ch) => ch && !ch.needs)) out.push(id + ': every way on needs something (he could be stuck here)');
 	}
-	for (const id of Object.keys(nodes)) if (!seen.has(id)) out.push(id + ': nothing leads here');
+	if (!made) for (const id of Object.keys(nodes)) if (!seen.has(id)) out.push(id + ': nothing leads here');
 	return out;
 }

@@ -70,11 +70,11 @@ const deliver = (O, secs = 5) => { const n = O.accept(O.offers[0].id, you); O.ac
 {
 	const O = OR.makeOrders(R, plan, P); deliver(O); deliver(O, 200); O.callIt(); run(O, 1 / 60); const m = O.now; O.act(at(m.from.door)); const home = O.act(at(P.home.door)), sum = DY.summarise(O, home);
 	const s0 = DY.freshSave(), s1 = DY.sleep(s0, sum, O.stars);
-	A(J(s0) === J({ v: 1, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: { pots: 2, beds: [null, null] } }) && s1.day === 2 && s1.cash === sum.total && s1.xp === sum.xp && s1.delivered === 2 && J(s1.stars) === J(O.stars) && s0.day === 1, 'sleeping keeps the day\'s money, experience and stars, and it is day 2 (the old save is not touched)', J(s1));
+	A(J(s0) === J({ v: 1, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: { pots: 2, beds: [null, null] }, deal: { cust: {}, open: [], wait: 2700, n: 0 } }) && s1.day === 2 && s1.cash === sum.total && s1.xp === sum.xp && s1.delivered === 2 && J(s1.stars) === J(O.stars) && s0.day === 1, 'sleeping keeps the day\'s money, experience and stars, and it is day 2 (the old save is not touched)', J(s1));
 	A(J(DY.loadSave(JSON.stringify(s1))) === J(s1), 'a save read back is the same save');
 	const bad = [null, '', 'not json', '{}', '{"v":2,"day":3,"cash":5,"xp":1,"stars":[]}', '{"v":1,"day":0,"cash":5,"xp":1,"stars":[]}', '{"v":1,"day":2,"cash":"lots","xp":1,"stars":[]}', '{"v":1,"day":2,"cash":5,"xp":-4,"stars":[]}', '{"v":1,"day":2,"cash":5,"xp":1}'];
 	A(bad.every((t) => J(DY.loadSave(t)) === J(DY.freshSave())), 'a missing or broken save, or one from another version, is a fresh start (nothing throws)');
-	A(J(DY.loadSave('{"v":1,"day":2,"cash":5.1,"xp":7.9,"stars":[5,9,"x",3,0]}')) === J({ v: 1, day: 2, cash: 5, xp: 7, delivered: 0, stars: [5, 3], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: { pots: 2, beds: [null, null] } }), 'odd values in a save are tidied, not trusted');
+	A(J(DY.loadSave('{"v":1,"day":2,"cash":5.1,"xp":7.9,"stars":[5,9,"x",3,0]}')) === J({ v: 1, day: 2, cash: 5, xp: 7, delivered: 0, stars: [5, 3], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: { pots: 2, beds: [null, null] }, deal: { cust: {}, open: [], wait: 2700, n: 0 } }), 'odd values in a save are tidied, not trusted');
 	A(DY.sleep({ ...s0, cash: 2 }, { total: -5, xp: 0, orders: 0 }, []).cash === 0, 'a losing day cannot take the money below nothing');
 	// the next morning
 	const stars = O.stars.slice(); O.newDay();
