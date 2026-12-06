@@ -78,7 +78,7 @@ const J = JSON.stringify, { LIVE } = LV, REGIONS = Object.keys(RG.REGIONS);
 }
 // ---------------------------------------------------------------- the save, on the account
 {
-	const s = { v: 1, day: 6, cash: 120.25, xp: 300, delivered: 22, stars: [5, 4, 5], owned: ['hatch', 'bike'], ride: 'bike', gear: ['bag'], people: { 3: 72, 41: 15 }, inv: [{ id: 'seed:ogkush', n: 3 }], boot: [] };
+	const s = { v: 1, day: 6, cash: 120.25, xp: 300, delivered: 22, stars: [5, 4, 5], owned: ['hatch', 'bike'], ride: 'bike', gear: ['bag'], people: { 3: 72, 41: 15 }, inv: [{ id: 'seed:ogkush', n: 3 }], boot: [], grow: { pots: 3, beds: [{ strain: 'gdp', g: 500, wet: 40, dry: 0 }, null, null] } };
 	A(J(DY.readSave(JSON.parse(J(s)))) === J(s) && J(DY.loadSave(J(s))) === J(s), 'a save is read the same from the account as from the device', J(DY.readSave(s)));
 	const bad = [null, 5, 'x', [], {}, { ...s, v: 2 }, { ...s, day: 0 }, { ...s, day: 1.5 }, { ...s, cash: -1 }, { ...s, cash: 'x' }, { ...s, xp: -3 }, { ...s, xp: 1e12 }, { ...s, stars: 'x' }, { ...s, day: 1e9 }];
 	A(bad.every((b) => DY.readSave(b) === null) && J(DY.loadSave('nonsense')) === J(DY.freshSave()) && J(DY.loadSave(J({ ...s, v: 2 }))) === J(DY.freshSave()), 'what is not a save is not read (the device then starts fresh, as before)');

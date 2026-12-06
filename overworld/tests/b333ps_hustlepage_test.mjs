@@ -1,6 +1,7 @@
 // b333ps_hustlepage_test.mjs — b333ps simulator, on the page: the hustle (Plans/B333PS_HUSTLE_PLAN.md), stage by stage.
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
+//   stage 13   the grow room at his own door: set up a pot, fill, plant, water, watch it grow, harvest, pack; sleeping
 //   stage 12   the people he buys from: the act button talks at their door; buying pays and gives; walking away
 import http from 'http';
 import fs from 'fs';
@@ -119,12 +120,53 @@ try {
 	const t6 = await readTalk();
 	await d.F(() => { const C = window.__b333psCity; C.talkBox.close(); C.getIn(); });
 	A(!t4.open && !t4.modal && t5.who === 'Ray-Ray' && t5.picks.includes('OG Kush seed · $12') && t5.picks.includes('Bucket Haze seed · $12') && !t5.picks.some((p) => /^GG4/.test(p)) && t6.spent === 48 && t6.kit.some((s) => s.id === 'seed:ogkush' && s.n === 1), 'X walks away; Ray-Ray sells a seed of each strain a new driver may have, and a click buys one', J([t5.picks, t6.spent]));
+	// ---------- stage 13: the grow room. On foot at his own door the act button opens it; fill, plant, water, harvest, pack
+	const g0 = await d.F(() => { const C = window.__b333psCity, h = C.places.home.door; C.give('can', 1); C.give('baggie', 6); C.getOut(); C.walker.put(h.x, h.z, 0); return C.grow(); });
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Grow room'), 4000);
+	const gPrompt = await d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker));
+	await d.page.keyboard.press('KeyZ');
+	const gOpen = await waitFor(() => d.F(() => window.__b333psCity.growRoom.isOpen()), 4000);
+	const readGrow = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-grow'); return { open: C.growRoom.isOpen(), head: el.querySelector('.b3-grow-head span').textContent, pots: [...el.querySelectorAll('.b3-grow-pot')].map((r) => r.dataset.stage + '|' + r.querySelector('b').textContent + '|' + r.querySelector('.b3-pack-what span').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), buds: [...el.querySelectorAll('.b3-grow-buds')].map((r) => r.querySelector('b').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, grow: C.grow(), kit: C.kit().inv, modal: C.place.modal() }; });
+	const g1 = await readGrow();
+	A(g0.pots === 2 && gPrompt === 'Grow room' && gOpen && g1.modal && g1.head === 'Pots: 2 of 8' && g1.pots.length === 2 && g1.pots[0] === 'empty|Pot 1|An empty pot.|Fill with soil' && g1.focus === 'Set up a pot', 'on foot at his own door the button says "Grow room", and Z opens it: two empty pots (and the pots he bought can be set up)', J(g1.pots));
+	await d.page.keyboard.press('KeyZ'); await sleep(150); await d.page.keyboard.press('KeyZ'); await sleep(150);   // set up the two pots from Gus
+	const gSet = await readGrow(); await d.page.keyboard.press('KeyZ'); await sleep(150);                // fill pot 1 (the focus is on it)
+	const g2 = await readGrow();
+	await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(150);                       // plant (the controller): the focus stays on pot 1's button
+	const g3 = await readGrow();
+	A(gSet.focus === 'Fill with soil' && g2.head === 'Pots: 4 of 8' && g2.pots[0] === 'soil|Pot 1|Soil, waiting for a seed.|Plant OG Kush,Throw out' && g2.focus === 'Plant OG Kush' && g3.pots[0].startsWith('growing|Pot 1 · OG Kush|0% grown · dry! It wants water') && g3.grow.beds[0].strain === 'ogkush' && !g3.kit.some((s) => s.id === 'seed:ogkush' || s.id === 'soil' || s.id === 'pot'), 'Z sets up the two pots and fills pot 1 with soil; the controller plants the OG Kush seed: each thing is used up, and it wants water', J([g2.pots[0], g3.pots[0]]));
+	await d.F(() => document.querySelector('#b3-grow .b3-grow-pot[data-i="0"] button[data-do="water"]').click());
+	await waitFor(() => d.F(() => window.__b333psCity.grow().beds[0].g > 20), 6000);
+	const g4 = await readGrow();
+	A(g4.grow.beds[0].g > 20 && g4.grow.beds[0].wet < 3.2 * 3600 && /^growing\|Pot 1 · OG Kush\|\d+% grown · Good\|Throw out$/.test(g4.pots[0]), 'watered, it grows by itself as he watches (the day\'s clock), and no longer asks for water', J(g4.pots[0]));
+	await d.F(() => { const C = window.__b333psCity, g = C.grow(); g.beds[0].g = 8 * 3600; C.grow(g); }); await sleep(250);
+	const g5 = await readGrow();
+	await d.F(() => document.querySelector('#b3-grow button[data-do="harvest"]').click()); await sleep(200);
+	const g6 = await readGrow();
+	A(g5.pots[0] === 'ripe|Pot 1 · OG Kush|Ripe: Good. Cut it.|Harvest' && g6.pots[0].startsWith('empty|') && g6.note === 'Harvested: 4 of OG Kush (Good)' && g6.buds.length === 1 && g6.buds[0] === 'OG Kush buds (Good) ×4|Bag one,Bag them all' && g6.kit.some((s) => s.id === 'bud:ogkush:2' && s.n === 4), 'ripe, it is cut: four of OG Kush (Good) in the backpack, the pot empty, and the packing rows appear', J([g5.pots[0], g6.buds]));
+	await d.F(() => document.querySelector('#b3-grow button[data-do="bagall"]').click()); await sleep(200);
+	const g7 = await readGrow();
+	await d.page.keyboard.press('KeyX');
+	const g8 = await readGrow();
+	await d.F(() => window.__b333psCity.getIn());
+	A(g7.note === 'Packed 4 bags' && g7.buds.length === 0 && g7.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 4) && g7.kit.some((s) => s.id === 'baggie' && s.n === 7) && !g8.open && !g8.modal, '"Bag them all" packs the four into baggies (four baggies used); X leaves', J(g7.kit));
 	// ---------- kept: reload the page and it is all still there
-	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); });
+	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow());
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
-	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent());
-	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 4 && spentAfter === 48, 'the page reloaded: what he carried, what was in the boot and what he has spent today are still there', J(after));
+	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent()), growAfter = await d.F(() => window.__b333psCity.grow());
+	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 3 && spentAfter === 48 && J(growAfter) === J(growBefore) && growAfter.pots === 4, 'the page reloaded: what he carried, what was in the boot and what he has spent today are still there', J(after));
+	// ---------- sleeping: the shopping comes off his money once, the pots are saved, and a watered plant grew in the night
+	await d.F(() => { const C = window.__b333psCity; C.calm(); C.grow({ pots: 3, beds: [{ strain: 'bucket', g: 100, wet: 3 * 3600, dry: 0 }, null, null] }); C.orders.now = null; C.orders.callIt(); });
+	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true; }), 30000);
+	await d.F(() => { const C = window.__b333psCity, n = C.orders.now; C.place.act(n.from.door); C.place.act(C.places.home.door); });
+	await waitFor(() => d.F(() => window.__b333psCity.dayOpen()), 30000);
+	const dayRows = await d.F(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => tr.children[0].textContent + '|' + tr.children[1].textContent)), spentBefore = await d.F(() => window.__b333psCity.spent());
+	await d.F(() => document.getElementById('b3-day-sleep').click());
+	await waitFor(() => d.F(() => !window.__b333psCity.dayOpen()), 8000);
+	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
+	A(spentBefore === 48 && dayRows.includes('Spent at the shops|-$48.00') && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
+	A(slept.grow.pots === 3 && slept.grow.beds[0].strain === 'bucket' && slept.grow.beds[0].g > 100 + 0.25 * 8 * 3600 && slept.live.beds[0].g >= slept.grow.beds[0].g && slept.inv === after.inv.length && slept.boot === 3, 'the save has the pots, the backpack and the boot; the watered plant grew in the night', J(slept.grow.beds[0]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
 	// ---------- a phone: it opens by touch and fits the screen
