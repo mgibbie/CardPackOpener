@@ -33,6 +33,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 async function open(vp) {
 	const ctx = await browser.createBrowserContext(), page = await ctx.newPage();
 	await page.setViewport(vp);
+	if (process.env.SLOW) await page.emulateCPUThrottling(Number(process.env.SLOW));   // (to try the test as a slow machine would run it)
 	const errors = [];
 	page.on('pageerror', (e) => errors.push(e.message));
 	page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource|api\//i.test(m.text())) errors.push('console: ' + m.text()); });
@@ -46,11 +47,16 @@ async function open(vp) {
 	const t = { ctx, page, errors, F: (fn, ...a) => page.evaluate(fn, ...a), state: () => page.evaluate(() => window.__b333psCity.state()), shot: async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); } };
 	t.going = (v, ms = 25000) => waitFor(async () => (await t.state()).speed >= v, ms);
 	t.pad = (b, on, value) => page.evaluate((b, on, value) => { window.__pad.buttons[b] = { pressed: on, value: on ? (value == null ? 1 : value) : 0, touched: on }; window.__pad.timestamp++; }, b, on, value);
+	// (not a fixed wait: a press is taken up when the game next draws, and a slow test machine draws a few frames a second)
+	t.settle = (n = 4) => page.evaluate((n) => new Promise((done) => { const C = window.__b333psCity, f0 = C.frames().frames, t0 = performance.now(); const look = () => (C.frames().frames >= f0 + n || performance.now() - t0 > 4000 ? done() : setTimeout(look, 15)); look(); }), n);
+	// (every message the game pops up, kept: another may come over it before the test looks)
+	await page.evaluate(() => { window.__pops = []; const el = document.getElementById('b3-pop'); new MutationObserver(() => { const s = el.textContent; if (s && window.__pops[window.__pops.length - 1] !== s) window.__pops.push(s); }).observe(el, { childList: true, characterData: true, subtree: true }); });
+	t.pops = () => page.evaluate(() => window.__pops.slice());
 	return t;
 }
 try {
 	const d = await open({ width: 1280, height: 720 });
-	await sleep(300);
+	await d.settle();
 	const read = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-pack'); return { open: C.backpack.isOpen(), kit: C.kit(), heads: [...el.querySelectorAll('.b3-pack-h')].map((h) => h.textContent), rows: [...el.querySelectorAll('.b3-pack-row')].map((r) => r.closest('.b3-pack-sec').dataset.where + '|' + r.querySelector('b').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent + (b.disabled ? '(off)' : '')).join(',')), notes: [...el.querySelectorAll('.b3-ph-none')].map((p) => p.textContent), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, modal: C.place.modal() }; });
 	// ---------- from the phone
 	await d.page.keyboard.press('KeyE');
@@ -61,35 +67,35 @@ try {
 	A(ph[0] === 'Messages' && ph[1] === 'Backpack' && ph.includes('Call it a day') && ph.indexOf('Call it a day') === ph.length - 2 && p0.open && phoneShut && p0.modal && p0.heads.join('|') === 'On you · 0 of 8|In the boot · 0 of 12' && p0.notes.join('|') === 'Nothing on you.|The boot is empty.' && p0.focus === 'Put it away', 'the phone has a Backpack button; it opens the Backpack: nothing on him, an empty boot', J([ph, p0.heads, p0.notes]));
 	// ---------- things in it: move to the boot, and back; only what fits
 	await d.F(() => { const C = window.__b333psCity; C.give('seed:ogkush', 13); C.give('soil', 2); C.give('seed:gdp', 8, 'boot'); });
-	await sleep(250);
+	await d.settle();
 	const p1 = await read();
 	A(p1.rows.join(' / ') === 'inv|OG Kush seed ×10|To the boot,Drop / inv|OG Kush seed ×3|To the boot,Drop / inv|Bag of soil ×2|To the boot,Drop / boot|Granddaddy Purple seed ×8|Carry,Drop' && p1.heads[0] === 'On you · 3 of 8' && p1.kit.byBoot, 'what he has is listed by name and number, each with a way to the boot (or to him) and a way to drop it', J(p1.rows));
 	// keyboard: Down to the second row's "To the boot", Z
 	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowDown');
-	const f2 = (await read()).focus; await d.page.keyboard.press('KeyZ'); await sleep(200);
+	const f2 = (await read()).focus; await d.page.keyboard.press('KeyZ'); await d.settle();
 	const p2 = await read();
 	A(f2 === 'To the boot' && p2.kit.inv.length === 2 && J(p2.kit.boot) === J([{ id: 'seed:gdp', n: 8 }, { id: 'seed:ogkush', n: 3 }]) && p2.heads.join('|') === 'On you · 2 of 8|In the boot · 2 of 12', 'Down and Z: the three seeds go to the boot', J(p2.kit));
 	// the controller (Nintendo layout: the right face button confirms): on the first row's button now
 	await d.F(() => { const b = [...document.querySelectorAll('#b3-pack button')]; b.forEach((x) => x.classList.remove('b3-focus')); });
 	for (let i = 0; i < 12; i++) await d.page.keyboard.press('ArrowUp');
-	await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(200);
+	await d.pad(1, true); await d.settle(); await d.pad(1, false); await d.settle();
 	const p3 = await read();
 	A(p3.kit.inv.length === 1 && p3.kit.inv[0].id === 'soil' && J(p3.kit.boot) === J([{ id: 'seed:gdp', n: 8 }, { id: 'seed:ogkush', n: 10 }, { id: 'seed:ogkush', n: 3 }]), 'the controller\'s right face button presses it too: ten more seeds in the boot', J(p3.kit));
 	// drop is pressed twice
-	await d.F(() => document.querySelector('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="drop"]').click()); await sleep(150);
+	await d.F(() => document.querySelector('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="drop"]').click()); await d.settle();
 	const p4 = await read();
-	await d.F(() => document.querySelector('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="drop"]').click()); await sleep(150);
+	await d.F(() => document.querySelector('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="drop"]').click()); await d.settle();
 	const p5 = await read();
 	A(p4.kit.inv.length === 1 && p4.rows[0] === 'inv|Bag of soil ×2|To the boot,Sure?' && p5.kit.inv.length === 0 && p5.note === 'Dropped: Bag of soil ×2', 'Drop asks once ("Sure?") and the second press drops it', J([p4.rows[0], p5.note]));
 	// ---------- the boot is by the car: on foot and away from it, it cannot be reached
 	await d.page.keyboard.press('KeyX');
 	const shut = await read();
 	await d.F(() => { const C = window.__b333psCity; C.give('baggie', 5); C.getOut(); });
-	await waitFor(() => d.F(() => !!window.__b333psCity.state().foot), 4000); await sleep(300);
+	await waitFor(() => d.F(() => !!window.__b333psCity.state().foot), 4000); await d.settle();
 	const near = await d.F(() => window.__b333psCity.kit().byBoot);
 	await d.F(() => { const C = window.__b333psCity, p = C.car.pose(); C.walker.put(p.x + 12, p.z + 9, 0); });
 	await waitFor(() => d.F(() => !window.__b333psCity.kit().byBoot), 4000);
-	await d.F(() => window.__b333psCity.backpack.open()); await sleep(250);
+	await d.F(() => window.__b333psCity.backpack.open()); await d.settle();
 	const far = await read();
 	A(!shut.open && !shut.modal && near && !far.kit.byBoot && far.notes.includes('Go to the car to reach the boot.') && far.rows.length === 1 && far.rows[0] === 'inv|Baggies ×5|To the boot(off),Drop', 'X puts it away; standing by the car the boot is in reach; away from it, it is not, and nothing can be put in it', J(far));
 	await d.F(() => { const C = window.__b333psCity; C.backpack.close(); C.getIn(); });
@@ -103,13 +109,13 @@ try {
 	const readTalk = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-talk'); return { open: C.talkBox.isOpen(), who: el.querySelector('.b3-talk-who').textContent, says: el.querySelector('.b3-talk-says').textContent, picks: [...el.querySelectorAll('.b3-talk-pick')].map((b) => b.textContent), focus: (el.querySelector('.b3-focus') || {}).textContent, told: el.querySelector('.b3-talk-told').textContent, wallet: C.purse(), spent: C.spent(), kit: C.kit().inv, modal: C.place.modal() }; });
 	const t0 = await readTalk();
 	A(sh.shops.length === 3 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 4 && t0.focus === 'Growing gear' && t0.modal, 'three people to deal with on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
-	await d.page.keyboard.press('KeyZ'); await sleep(150);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const t1 = await readTalk();
-	await d.page.keyboard.press('KeyZ'); await sleep(150);
-	await d.page.keyboard.press('ArrowDown'); await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(150);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
+	await d.page.keyboard.press('ArrowDown'); await d.pad(1, true); await d.settle(); await d.pad(1, false); await d.settle();
 	const t2 = await readTalk();
 	A(/You have \$50/.test(t1.says) && t1.picks[0] === 'Bag of soil · $6' && t2.spent === 21 && t2.wallet === 29 && J(t2.kit.slice(-2)) === J([{ id: 'soil', n: 1 }, { id: 'pot', n: 1 }]) && t2.told === 'Bought: Plant pot' && /You have \$29/.test(t2.says) && t2.focus === 'Plant pot · $15', 'Z buys a bag of soil, Down and the controller buy a pot: $21 spent, both in the backpack, and he is still at the counter', J(t2));
-	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowUp'); await d.page.keyboard.press('KeyZ'); await sleep(150); await d.page.keyboard.press('KeyZ'); await sleep(150);
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('ArrowUp'); await d.page.keyboard.press('KeyZ'); await d.settle(); await d.page.keyboard.press('KeyZ'); await d.settle();
 	const t3 = await readTalk();
 	A(t3.spent === 36 && t3.wallet === 14 && t3.picks[1] === 'Plant pot · $15 (Not enough money)' && t3.told === 'Not enough money', 'a second pot leaves $14; the third is marked "Not enough money" and pressing it buys nothing', J(t3));
 	await d.page.keyboard.press('KeyX');
@@ -117,9 +123,9 @@ try {
 	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'seeds'); C.walker.put(s.door.x, s.door.z, 0); });
 	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Ray-Ray'), 4000);
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
-	await d.F(() => document.querySelector('#b3-talk .b3-talk-pick').click()); await sleep(150);
+	await d.F(() => document.querySelector('#b3-talk .b3-talk-pick').click()); await d.settle();
 	const t5 = await readTalk();
-	await d.F(() => { [...document.querySelectorAll('#b3-talk .b3-talk-pick')].find((b) => /^OG Kush seed/.test(b.textContent)).click(); }); await sleep(150);
+	await d.F(() => { [...document.querySelectorAll('#b3-talk .b3-talk-pick')].find((b) => /^OG Kush seed/.test(b.textContent)).click(); }); await d.settle();
 	const t6 = await readTalk();
 	await d.F(() => { const C = window.__b333psCity; C.talkBox.close(); C.getIn(); });
 	A(!t4.open && !t4.modal && t5.who === 'Ray-Ray' && t5.picks.includes('OG Kush seed · $12') && t5.picks.includes('Bucket Haze seed · $12') && !t5.picks.some((p) => /^GG4/.test(p)) && t6.spent === 48 && t6.kit.some((s) => s.id === 'seed:ogkush' && s.n === 1), 'X walks away; Ray-Ray sells a seed of each strain a new driver may have, and a click buys one', J([t5.picks, t6.spent]));
@@ -132,22 +138,22 @@ try {
 	const readGrow = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-grow'); return { open: C.growRoom.isOpen(), head: el.querySelector('.b3-grow-head span').textContent, pots: [...el.querySelectorAll('.b3-grow-pot')].map((r) => r.dataset.stage + '|' + r.querySelector('b').textContent + '|' + r.querySelector('.b3-pack-what span').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), buds: [...el.querySelectorAll('.b3-grow-buds')].map((r) => r.querySelector('b').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, grow: C.grow(), kit: C.kit().inv, modal: C.place.modal() }; });
 	const g1 = await readGrow();
 	A(g0.pots === 2 && gPrompt === 'Grow room' && gOpen && g1.modal && g1.head === 'Pots: 2 of 8' && g1.pots.length === 2 && g1.pots[0] === 'empty|Pot 1|An empty pot.|Fill with soil' && g1.focus === 'Set up a pot', 'on foot at his own door the button says "Grow room", and Z opens it: two empty pots (and the pots he bought can be set up)', J(g1.pots));
-	await d.page.keyboard.press('KeyZ'); await sleep(150); await d.page.keyboard.press('KeyZ'); await sleep(150);   // set up the two pots from Gus
-	const gSet = await readGrow(); await d.page.keyboard.press('KeyZ'); await sleep(150);                // fill pot 1 (the focus is on it)
+	await d.page.keyboard.press('KeyZ'); await d.settle(); await d.page.keyboard.press('KeyZ'); await d.settle();   // set up the two pots from Gus
+	const gSet = await readGrow(); await d.page.keyboard.press('KeyZ'); await d.settle();                // fill pot 1 (the focus is on it)
 	const g2 = await readGrow();
-	await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(150);                       // plant (the controller): the focus stays on pot 1's button
+	await d.pad(1, true); await d.settle(); await d.pad(1, false); await d.settle();                       // plant (the controller): the focus stays on pot 1's button
 	const g3 = await readGrow();
 	A(gSet.focus === 'Fill with soil' && g2.head === 'Pots: 4 of 8' && g2.pots[0] === 'soil|Pot 1|Soil, waiting for a seed.|Plant OG Kush,Throw out' && g2.focus === 'Plant OG Kush' && g3.pots[0].startsWith('growing|Pot 1 · OG Kush|0% grown · dry! It wants water') && g3.grow.beds[0].strain === 'ogkush' && !g3.kit.some((s) => s.id === 'seed:ogkush' || s.id === 'soil' || s.id === 'pot'), 'Z sets up the two pots and fills pot 1 with soil; the controller plants the OG Kush seed: each thing is used up, and it wants water', J([g2.pots[0], g3.pots[0]]));
 	await d.F(() => document.querySelector('#b3-grow .b3-grow-pot[data-i="0"] button[data-do="water"]').click());
 	await waitFor(() => d.F(() => window.__b333psCity.grow().beds[0].g > 20), 6000);
 	const g4 = await readGrow();
 	A(g4.grow.beds[0].g > 20 && g4.grow.beds[0].wet < 3.2 * 3600 && /^growing\|Pot 1 · OG Kush\|\d+% grown · Good\|Throw out$/.test(g4.pots[0]), 'watered, it grows by itself as he watches (the day\'s clock), and no longer asks for water', J(g4.pots[0]));
-	await d.F(() => { const C = window.__b333psCity, g = C.grow(); g.beds[0].g = 8 * 3600; C.grow(g); }); await sleep(250);
+	await d.F(() => { const C = window.__b333psCity, g = C.grow(); g.beds[0].g = 8 * 3600; C.grow(g); }); await d.settle();
 	const g5 = await readGrow();
-	await d.F(() => document.querySelector('#b3-grow button[data-do="harvest"]').click()); await sleep(200);
+	await d.F(() => document.querySelector('#b3-grow button[data-do="harvest"]').click()); await d.settle();
 	const g6 = await readGrow();
 	A(g5.pots[0] === 'ripe|Pot 1 · OG Kush|Ripe: Good. Cut it.|Harvest' && g6.pots[0].startsWith('empty|') && g6.note === 'Harvested: 4 of OG Kush (Good)' && g6.buds.length === 1 && g6.buds[0] === 'OG Kush buds (Good) ×4|Bag one,Bag them all' && g6.kit.some((s) => s.id === 'bud:ogkush:2' && s.n === 4), 'ripe, it is cut: four of OG Kush (Good) in the backpack, the pot empty, and the packing rows appear', J([g5.pots[0], g6.buds]));
-	await d.F(() => document.querySelector('#b3-grow button[data-do="bagall"]').click()); await sleep(200);
+	await d.F(() => document.querySelector('#b3-grow button[data-do="bagall"]').click()); await d.settle();
 	const g7 = await readGrow();
 	await d.page.keyboard.press('KeyX');
 	const g8 = await readGrow();
@@ -159,21 +165,21 @@ try {
 	const kPrompt = await d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker));
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const k0 = await readTalk();
-	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const k1 = await readTalk(), c1 = await d.F(() => window.__b333psCity.deals());
-	await d.page.keyboard.press('KeyZ'); await sleep(150);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	A(kPrompt === 'Knock: ' + who14.first && k0.who === who14.name && k0.picks[0] === 'A free sample: OG Kush, a bag (Good)' && k0.picks.length === 2 && k1.told === who14.first + ' is a customer now' && c1.cust[who14.id] === 0 && k1.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 3) && !(await readTalk()).open, 'at a stranger\'s door the button says "Knock"; Z offers a bag as a free sample, and they are a customer', J([k0.picks, k1.told]));
 	// their text, on the phone's Messages
 	await d.F((id) => { const C = window.__b333psCity; C.deals({ cust: { [id]: 0 }, open: [{ id: 1, who: id, strain: 'ogkush', n: 2, min: 0, pay: 50, left: 2400 }], wait: 30000, n: 1 }); C.phone.open(); }, who14.id);
-	await sleep(250);
+	await d.settle();
 	const mBtn = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent));
-	await d.F(() => document.querySelector('#b3-phone .b3-ph-msgs').click()); await sleep(250);
+	await d.F(() => document.querySelector('#b3-phone .b3-ph-msgs').click()); await d.settle();
 	const readMsgs = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-msgs'); return { open: C.messages.isOpen(), head: el.querySelector('.b3-ph-none').textContent, rows: [...el.querySelectorAll('.b3-msg')].map((r) => [...r.querySelectorAll('.b3-pack-what > *')].map((x) => x.textContent).join('|') + '||' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, deals: C.deals(), modal: C.place.modal() }; });
 	const m0 = await readMsgs();
 	A(mBtn[0] === 'Messages (1)' && mBtn[1] === 'Backpack' && mBtn.indexOf('Call it a day') === mBtn.length - 2 && m0.open && m0.modal && m0.head === '1 customer. They text when they want something.' && m0.rows.length === 1 && m0.rows[0].startsWith(who14.name + ' · ' + who14.address + '|2 bags of OG Kush · $50.00|Answer within ') && m0.rows[0].endsWith('||Yes,Ask for more,No') && m0.focus === 'Yes', 'the phone\'s Messages button counts the texts waiting; the text says who, where, what, how much and how long he has to answer', J([mBtn, m0.rows]));
-	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ'); await sleep(200);
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ'); await d.settle();
 	const m1 = await readMsgs();
-	await d.page.keyboard.press('ArrowUp'); await d.pad(1, true); await sleep(200); await d.pad(1, false); await sleep(200);
+	await d.page.keyboard.press('ArrowUp'); await d.pad(1, true); await d.settle(); await d.pad(1, false); await d.settle();
 	const m2 = await readMsgs();
 	await d.page.keyboard.press('KeyX');
 	A(m1.deals.open[0].countered && (m1.deals.open[0].pay === 60 || m1.deals.open[0].pay === 50) && /They will pay|No more than/.test(m1.note) && !m1.rows[0].includes('Ask for more') && m2.deals.open[0].on && /Deliver within \d:\d\d/.test(m2.rows[0]) && m2.rows[0].includes('You have it on you.') && m2.rows[0].endsWith('||') && !(await readMsgs()).open, 'Down and Z ask for more (once: they say yes or no); the controller says Yes: it is on, with minutes to deliver, and he has it on him', J([m1.note, m2.rows]));
@@ -181,13 +187,13 @@ try {
 	const price = m2.deals.open[0].pay;
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const h0 = await readTalk();
-	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const h1 = await readTalk(), sold = await d.F((id) => { const C = window.__b333psCity; return { made: C.made(), purse: C.purse(), deals: C.deals(), happy: C.happy()[id] }; }, who14.id);
 	await d.F(() => { const C = window.__b333psCity; C.talkBox.close(); });
 	A(h0.picks[0] === 'Hand over 2 bags of OG Kush · $' + price.toFixed(2) && h1.told === 'Sold: +$' + price.toFixed(2) && sold.made === price && sold.purse === who14.purse + price && sold.deals.open.length === 0 && sold.deals.cust[who14.id] === 1 && sold.happy > who14.happy && h1.kit.some((s) => s.id === 'bag:ogkush:2' && s.n === 1), 'at their door he hands over the two bags: paid, the order done, one bag left, and they are happier', J([h0.picks, sold]));
 	// and a text comes by itself, as the day's clock runs
 	await d.F((id) => { const C = window.__b333psCity; C.deals({ cust: { [id]: 1 }, open: [], wait: 20, n: 1 }); }, who14.id);
-	const texted = await waitFor(() => d.F(() => window.__b333psCity.deals().open.length === 1), 8000), popped = await d.F(() => document.getElementById('b3-pop').textContent);
+	const texted = await waitFor(() => d.F(() => window.__b333psCity.deals().open.length === 1), 8000), popped = (await d.pops()).filter((p) => p.startsWith('Text from ')).pop() || '';
 	await d.F(() => { const C = window.__b333psCity; const g = C.deals(); g.open = []; g.wait = 90000; C.deals(g); C.getIn(); });
 	A(texted && popped.startsWith('Text from ' + who14.first + ': '), 'left to itself, a customer who lives here texts an order ("' + popped + '")');
 	// ---------- stage 16: the studio. Dez books a session; the falling-block game; 24 bars is a song
@@ -204,8 +210,8 @@ try {
 	await d.page.keyboard.press('ArrowLeft'); await d.page.keyboard.press('ArrowLeft'); const b1 = await readBooth();
 	await d.page.keyboard.press('ArrowRight'); const b2 = await readBooth();
 	await d.page.keyboard.press('KeyZ'); const b3 = await readBooth();
-	await d.pad(1, true); await sleep(150); await d.pad(1, false); await sleep(100); const b3b = await readBooth();
-	await d.page.keyboard.press('ArrowUp'); await sleep(200); const b4 = await readBooth();
+	await d.pad(1, true); await d.settle(); await d.pad(1, false); await d.settle(); const b3b = await readBooth();
+	await d.page.keyboard.press('ArrowUp'); await d.settle(); const b4 = await readBooth();
 	A(b1.x === b0.x - 2 && b2.x === b1.x + 1 && b3.r === 1 && b3b.r === 2 && b4.filled >= 3 && b4.t > b0.t && (b4.k !== b0.k || b4.filled > 0), 'Left, Left and Right move it; Z and the controller turn it; Up drops it, and the next piece comes; the tape runs by itself', J([b0.x, b1.x, b2.x, b3.r, b3b.r, b4.filled]));
 	// cancel asks first; then a won session: the last bar is laid by a real drop
 	await d.page.keyboard.press('KeyX'); const q1 = await readBooth();
@@ -213,23 +219,23 @@ try {
 	await d.F(() => { const G = window.__b333psCity.booth.game; G.board.forEach((row) => row.fill(0)); const land = G.cells({ ...G.piece, y: G.shadow() }), low = Math.max(...land.map((c) => c[1])), holes = land.filter((c) => c[1] === low).map((c) => c[0]); G.bars = 23; G.board[19] = Array.from({ length: 10 }, (q, x) => (holes.includes(x) ? 0 : 1)); });
 	await d.page.keyboard.press('ArrowUp');
 	const wonIt = await waitFor(() => d.F(() => window.__b333psCity.booth.game && window.__b333psCity.booth.game.won && document.querySelector('#b3-booth .b3-booth-quit').textContent === 'Leave the booth' && document.querySelector('#b3-booth .b3-booth-bars').textContent === 'Bar 24 of 24'), 4000), b5 = await readBooth();
-	await d.page.keyboard.press('KeyZ'); await sleep(250);
-	const st1 = await d.F(() => ({ cut: window.__b333psCity.cut(), open: window.__b333psCity.booth.isOpen(), modal: window.__b333psCity.place.modal(), pop: document.getElementById('b3-pop').textContent }));
+	await d.page.keyboard.press('KeyZ'); await d.settle();
+	const st1 = await d.F(() => ({ cut: window.__b333psCity.cut(), open: window.__b333psCity.booth.isOpen(), modal: window.__b333psCity.place.modal(), pops: window.__pops.slice() }));
 	await d.F(() => window.__b333psCity.getIn());
-	A(wonIt && b5.bars === 'Bar 24 of 24' && /That's a wrap/.test(b5.note) && b5.quit === 'Leave the booth' && st1.cut === st0.cut + 1 && !st1.open && !st1.modal && /^Recorded: ".+"$/.test(st1.pop), 'the 24th bar: "That\'s a wrap", and leaving the booth he has a song recorded', J([b5, st1]));
+	A(wonIt && b5.bars === 'Bar 24 of 24' && /That's a wrap/.test(b5.note) && b5.quit === 'Leave the booth' && st1.cut === st0.cut + 1 && !st1.open && !st1.modal && st1.pops.some((p) => /^Recorded: ".+"$/.test(p)), 'the 24th bar: "That\'s a wrap", and leaving the booth he has a song recorded', J([b5, st1]));
 	// ---------- stage 17: the songs. The starters; the Music list; a friend is picked up and a song with them recorded
 	const sg0 = await d.F(() => window.__b333psCity.songs());
-	await d.F(() => { const C = window.__b333psCity; C.phone.open(); }); await sleep(200);
+	await d.F(() => { const C = window.__b333psCity; C.phone.open(); }); await d.settle();
 	const footNow = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent.replace(/ \(\d+\)$/, '')));
-	await d.F(() => document.querySelector('#b3-phone .b3-ph-music').click()); await sleep(250);
+	await d.F(() => document.querySelector('#b3-phone .b3-ph-music').click()); await d.settle();
 	const ml = await d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-music'); return { open: C.musicList.isOpen(), head: el.querySelector('.b3-ph-none').textContent, songs: [...el.querySelectorAll('.b3-song b')].map((b) => b.textContent), friends: [...el.querySelectorAll('.b3-friend')].map((r) => r.querySelector('b').textContent + '|' + r.querySelector('span').textContent), modal: C.place.modal() }; });
 	// the car's music: off here (the test has the site's sounds off); the switch turns it on and a song is picked
 	const r0 = await d.F(() => ({ ...window.__b333psCity.radio.state(), bar: [...document.querySelectorAll('#b3-music .b3-music-bar button')].map((b) => b.textContent), now: document.querySelector('#b3-music .b3-music-now').textContent, focus: (document.querySelector('#b3-music .b3-focus') || {}).textContent }));
-	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const r1 = await d.F(() => ({ ...window.__b333psCity.radio.state(), label: document.querySelector('#b3-music .b3-music-on').textContent }));
 	// (read in the same breath as the tap: there are no song files on a test machine, so the radio soon skips on)
 	const r2 = await d.F(() => { const C = window.__b333psCity; [...document.querySelectorAll('#b3-music .b3-song')].find((b) => /^MONEYBALL/.test(b.textContent)).click(); C.musicList.frame(); return { ...C.radio.state(), marked: [...document.querySelectorAll('#b3-music .b3-song-on b')].map((b) => b.textContent) }; });
-	await d.F(() => document.querySelector('#b3-music .b3-music-on').click()); await sleep(150);
+	await d.F(() => document.querySelector('#b3-music .b3-music-on').click()); await d.settle();
 	const r3 = await d.F(() => ({ ...window.__b333psCity.radio.state(), kept: JSON.parse(localStorage.getItem('b333ps_music_v1')), paused: window.__b333psCity.radioEl.paused }));
 	A(!r0.on && J(r0.bar) === J(['Music: off', 'Back', 'Next']) && r0.now === 'The music is off.' && r0.focus === 'Music: off' && r1.on && r1.label === 'Music: on' && r1.now && r1.have === 8 && r2.title === 'MONEYBALL' && r2.url.startsWith('/b333ps/audio/') && r2.url.endsWith('.m4a') && J(r2.marked) === J(['MONEYBALL']) && !r3.on && r3.paused && r3.kept.on === false, 'the Music screen has the switch, Back and Next: Z turns the music on, a tap on a song plays that one (marked in the list), and the switch turns it off and is kept', J([r0, r1, r2.url, r3.kept]));
 	await d.page.keyboard.press('KeyX');
@@ -240,9 +246,9 @@ try {
 	const seen = await waitFor(() => d.F(() => window.__b333psCity.songs().artists.find((a) => a.name === 'Hearteyez').shown), 4000), farOnes = await d.F(() => window.__b333psCity.songs().artists.filter((a) => a.shown).length);
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const f0 = await readTalk();
-	await d.page.keyboard.press('KeyZ'); await sleep(200);
+	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const f1 = await readTalk(), sg1 = await d.F(() => window.__b333psCity.songs());
-	await d.page.keyboard.press('KeyX'); await sleep(200);
+	await d.page.keyboard.press('KeyX'); await d.settle();
 	const gone = await d.F(() => ({ near: window.__b333psCity.place.near(window.__b333psCity.walker), shown: window.__b333psCity.songs().artists.find((a) => a.name === 'Hearteyez').shown }));
 	A(seen && farOnes <= 3 && f0.who === 'Hearteyez' && /still got 32 to lay down/.test(f0.says) && f0.picks[0] === 'Come to the studio with me' && f1.told === 'Hearteyez is riding with you' && J(sg1.crew) === J(['Hearteyez']) && sg1.next && J(sg1.next.feat) === J(['Hearteyez']) && !gone.shown && gone.near !== 'Talk to Hearteyez', 'on foot at a friend\'s door: "Talk to Hearteyez"; asked, she rides with him and is no longer standing there; the next session would record one with her on it', J([f0.says, sg1.crew, sg1.next]));
 	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'studio'); C.walker.put(s.door.x, s.door.z, 0); });
@@ -253,10 +259,10 @@ try {
 	await d.F(() => { const G = window.__b333psCity.booth.game; const land = G.cells({ ...G.piece, y: G.shadow() }), low = Math.max(...land.map((c) => c[1])), holes = land.filter((c) => c[1] === low).map((c) => c[0]); G.bars = 23; G.board[19] = Array.from({ length: 10 }, (q, x) => (holes.includes(x) ? 0 : 1)); });
 	await d.page.keyboard.press('ArrowUp');
 	await waitFor(() => d.F(() => window.__b333psCity.booth.game && window.__b333psCity.booth.game.won && document.querySelector('#b3-booth .b3-booth-quit').textContent === 'Leave the booth'), 4000);
-	await d.page.keyboard.press('KeyZ'); await sleep(250);
-	const sg2 = await d.F(() => ({ ...window.__b333psCity.songs(), pop: document.getElementById('b3-pop').textContent }));
+	await d.page.keyboard.press('KeyZ'); await d.settle();
+	const sg2 = await d.F(() => ({ ...window.__b333psCity.songs(), pops: window.__pops.slice() }));
 	await d.F(() => window.__b333psCity.getIn());
-	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pop === 'Recorded: "' + sg1.next.title + '" with Hearteyez' && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 31, 'Dez sees who he brought and names the song; the session won, that song is his, and there are 31 left with her', J([dz2.says, sg2.pop]));
+	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pops.includes('Recorded: "' + sg1.next.title + '" with Hearteyez') && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 31, 'Dez sees who he brought and names the song; the session won, that song is his, and there are 31 left with her', J([dz2.says, sg2.pops.slice(-3)]));
 	// ---------- kept: reload the page and it is all still there
 	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow()), dealBefore = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
@@ -281,11 +287,11 @@ try {
 		const m = await open(vp);
 		await m.F(() => { const C = window.__b333psCity; C.give('seed:hopest', 4); C.give('jar:gg4:3', 2); C.give('soil', 1, 'boot'); });
 		await m.page.tap('#b3-phone-btn'); await waitFor(() => m.F(() => window.__b333psCity.phone.isOpen()), 4000);
-		await m.F(() => document.querySelector('#b3-phone .b3-ph-bag').scrollIntoView({ block: 'center' })); await sleep(150);
-		await m.page.tap('#b3-phone .b3-ph-bag'); const opened = await waitFor(() => m.F(() => window.__b333psCity.backpack.isOpen()), 4000); await sleep(200);
+		await m.F(() => document.querySelector('#b3-phone .b3-ph-bag').scrollIntoView({ block: 'center' })); await m.settle();
+		await m.page.tap('#b3-phone .b3-ph-bag'); const opened = await waitFor(() => m.F(() => window.__b333psCity.backpack.isOpen()), 4000); await m.settle();
 		await m.shot('hustle_pack_' + (vp.width > vp.height ? 'side' : 'upright'));
 		const box = await m.F(() => { const r = document.querySelector('#b3-pack .b3-pack').getBoundingClientRect(), bs = [...document.querySelectorAll('#b3-pack button')].map((b) => b.getBoundingClientRect()); return { l: r.left, r: r.right, vw: innerWidth, small: bs.filter((b) => b.height < 38).length, wide: bs.every((b) => b.left >= 0 && b.right <= innerWidth + 0.5) }; });
-		await m.page.tap('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="move"]'); await sleep(250);
+		await m.page.tap('#b3-pack .b3-pack-sec[data-where="inv"] button[data-do="move"]'); await m.settle();
 		const moved = await m.F(() => window.__b333psCity.kit());
 		A(opened && box.l >= 0 && box.r <= box.vw + 0.5 && box.small === 0 && box.wide && moved.inv.length === 1 && moved.boot.length === 2 && m.errors.length === 0, 'a phone ' + name + ': the Backpack opens by touch, fits across the screen with buttons big enough to press, and a tap moves a stack to the boot', J([box, moved, m.errors.slice(0, 2)]));
 		await m.ctx.close();
