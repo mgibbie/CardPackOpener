@@ -1,0 +1,166 @@
+# b333ps simulator: the hustle, the studio and the music (plan)
+
+Owner, 2026-12-05: "We need to make it more like Schedule 1. Beeps needs an inventory and NPCs with dialog trees that
+let him grow & sell various strains of weed. Research how it works in Schedule 1 so we can replicate it. We also need
+a studio minigame that represents recording raps. It will be Tetris based and you need to clear 24 lines before losing
+to make a song. We are also going to have to pull every song by b333ps from YouTube to use a few as the standard
+music in the game and have the rest be unlockable from this Tetris rap studio game."
+
+**Status: plan only. Nothing here is built.** Section 9 lists what I need from the owner before each stage.
+
+## 1. How Schedule I does it (research)
+
+From guides and the Steam page (sources at the end). Where a line says *(from memory)* I did not find a source for it
+in this pass and it should be checked before we lean on it.
+
+- **Growing.** You buy seeds, soil and pots (a hardware store sells the gear; a supplier sells seeds). Better gear
+  grows faster: a grow tent is about 15% faster, a better pot another 15%, and an additive speeds it further. The
+  plant is planted, watered, left to grow and harvested, then packed for sale *(steps from memory)*.
+- **Strains.** Four base strains, each with one effect and a base price: about $30 Calming, $35 Refreshing, $40
+  Energizing, $45 Sedating. Dearer strains unlock later.
+- **Mixing.** At a mixing station you add everyday ingredients one at a time. **Order matters.** Each ingredient
+  adds an effect, and some change an effect already there into a different one. More and better effects raise the
+  price. The player names the result.
+- **Customers.** People around town are possible customers. You win one by giving a **free sample**; that also
+  shows what they like. Each customer has effects they prefer and a standard of quality, and standards rise in
+  later regions. Customers then **order by text message**: what, how much, for how much, and a time window. You can
+  **counter-offer**. Night deliveries pay a bonus. A higher price means fewer people can afford the product.
+- **Packaging.** Small orders want baggies; jars hold more. A customer will not always take a jar for a small order.
+- **Growth.** Ranks (11, in tiers) unlock gear and regions. One **dealer** per region can be hired; he serves up to
+  eight customers for a 20% cut. **Suppliers** unlock with regions. The end state is a chain that runs itself.
+- **Police.** Being found with product, or out after curfew, is the risk.
+
+## 2. What we take, and what we do not
+
+We take the **systems**: grow, mix, sample, text orders, counter-offers, dealers. We do **not** take Schedule I's
+names, characters, town, recipes, effect names or art. Ours are written for Rhode Island and for Beeps. That is
+both the house rule and the safer course.
+
+The same goes for the studio game: it is a **falling-block puzzle of our own**, with the same idea the owner asked
+for (clear 24 lines before the board fills). It will not be called Tetris, and it will not copy Tetris's look, its
+piece colours or its exact rules for rotation and scoring. The Tetris Company enforces its name and its look
+actively, and the game is public.
+
+## 3. Inventory
+
+- Beeps carries **8 slots**; the car's boot holds **12 more** (only reachable beside the car). Stacks: seeds 10,
+  soil 5, baggies 20, jars 5, ingredients 10.
+- One screen, opened from the phone or with a button (keyboard, controller and touch): what he carries, what is in
+  the boot, move, drop.
+- The delivery bag stays what it is: an order in hand is not an inventory item.
+- **Save:** new fields only (`inv`, `boot`, `grow`, `strains`, `met`, `songs`). An old save reads as "empty" for
+  each. Nothing existing is changed, so no migration; the save reader cleans and caps every field as it does now.
+
+## 4. Growing
+
+- **Where:** home on Cross Street. No interiors exist in the game today, so the grow room is a **screen** (as the
+  garage is), not a room you walk round. A 3D interior is a later upgrade (section 9).
+- **Gear:** pots (start with 2, buy up to 8), soil, seeds, a watering can, later a tent and a lamp. Bought from a
+  hardware shop on the map, by talking to its clerk.
+- **Steps:** soil in a pot, a seed in the soil, water. It grows on **the day's own clock** (the game has no wall
+  clock, by the owner's earlier decision), so a plant takes about a day and a half of play, less with better gear.
+  It wants water twice; a dry plant loses quality, not life.
+- **Harvest:** each plant gives buds at a **quality** (Poor, OK, Good, Top) set by its gear and its watering.
+- **Packing:** baggies (1) and jars (5).
+
+## 5. Strains and mixing
+
+- **Six base strains**, our own names, each with one effect and a base price. Two to start; the rest by rank or
+  from a supplier. Names are RI jokes (drafts: Bucket Haze, Blackstone Kush, Quahog Purple, Coffee Milk, Gansett
+  Gold, Hope Street Diesel). The owner edits the list.
+- **Effects:** about 16 of our own (drafts: Mellow, Giggly, Focused, Hungry, Sleepy, Chatty, Zooted...). Each has
+  a value.
+- **Mixing:** a mixing table at home. Add kitchen ingredients one at a time (drafts: coffee syrup, hot sauce, a
+  clam cake). Each adds an effect; some turn one effect into another, so order matters. Our own table, generated
+  from a small rule set and pinned by a test. Beeps names the result.
+
+## 6. People: dialog trees, customers, selling
+
+- **A dialog engine** (`talk.js`, no drawing): a tree of nodes, each with a line and choices; a choice can need
+  something (an item, a rank, a mood) and do something (give, take, pay, unlock, set a flag). One on-screen box,
+  worked by keyboard, controller and touch. A test walks every tree and fails on a dead end or a missing node.
+- **Who talks:** the hardware clerk, a seed supplier, a studio engineer, Maggie, and the customers.
+- **Customers:** the 60 named people already in the game are the pool (their addresses, looks and happiness are
+  there). Each gets two liked effects, a standard, and a budget. Not everyone is a prospect.
+- **Winning one:** talk to them at their door and offer a sample. A good match makes them a customer.
+- **Orders:** by text, in a new Messages screen on the phone: what, how many, how much, by when. Accept, counter
+  or refuse. Deliver by hand at their door, as an Uber Eats order is.
+- **Reward:** dollars and rank experience; a good deal raises their happiness (the meter that exists), a late or
+  poor one lowers it.
+- **Later:** one dealer per map who serves up to eight customers for a cut; suppliers who leave seeds to collect.
+
+## 7. The studio
+
+- **Where:** a studio on the Pawtucket map with an engineer at the desk. A session costs studio time (dollars).
+- **The game ("The Booth", working title):** a falling-block puzzle on a 10 by 20 board. **Clear 24 lines before
+  the board fills and the song is recorded.** Fill up first and the take is scrapped (the money is gone).
+  It gets faster as the lines add up. The lines are the bars of the song: the counter reads "bar 7 of 24".
+- **Controls:** keyboard, controller (Nintendo layout) and touch, as everywhere.
+- **Each win** unlocks one song the player does not have, and says its name.
+- The rules are a module with no drawing, with a seeded piece order, so a test can play a whole session.
+
+## 8. The music
+
+- **A player in the car:** songs play while driving, next / previous / off on the phone and on a button. It is
+  its own switch, apart from the sound-effects switch, and it stops when the page is hidden.
+- **Starter songs:** a few are there from the first day. The rest are locked, shown as "???" in the list, and
+  come from the studio.
+- **Files:** one audio file a song (about 3 to 4 MB), streamed, not loaded up front. They go in their own
+  deployed asset folder, as the other games' big assets do, with a small list in the repo (title, file, length,
+  starter or not).
+- **This breaks a house rule on purpose:** the site's kit says button sounds and no music. This game gets music
+  because the owner asked for it; I will record that as the owner's exception.
+- **Where the files come from:** see the first question below. I have not downloaded anything.
+
+## 9. What I need from the owner
+
+1. **The songs.** Are all of them yours to put in a public game (the recordings, the beats, any samples, any
+   featured artists)? And can you give me the original files? I would rather not take them off YouTube: its terms
+   forbid downloading, the audio is recompressed, and I cannot tell from a video who owns the beat.
+2. **How the hustle sits with Uber Eats.** A side business beside deliveries, the new main game, or a separate mode?
+3. **Police.** Today it is tickets only (your decision). Does carrying product add risk, and how much?
+4. **The grow room:** a screen first (weeks sooner), or a 3D room you walk round?
+5. **Real brands.** The game is public with real business names, by your decision. Adding drug dealing changes
+   what those names sit beside. I am raising it once because the facts changed; say "keep them" and I will not
+   raise it again.
+6. **Strain and effect names:** edit my drafts, or send your own.
+7. **Which songs are starters,** and how many there are in all.
+
+## 10. Stages (one PR each, each with tests)
+
+| # | Stage | Needs from the owner |
+|---|---|---|
+| 11 | Inventory, the boot, the save fields | nothing |
+| 12 | Dialog engine; the hardware clerk and the supplier | nothing |
+| 13 | Growing: pots, water, harvest, packing | question 4 |
+| 14 | Customers: samples, Messages, orders, counter-offers | questions 2, 3, 5 |
+| 15 | Strains, effects and mixing | question 6 |
+| 16 | The studio game | nothing |
+| 17 | The music player and unlocks | questions 1, 7 |
+| 18 | Dealers, suppliers, tuning from play | play |
+
+Stages 11, 12 and 16 need no answers and can start at once.
+
+## 11. Risks
+
+- **Size.** This is about as much again as the game so far. Stages keep each piece shippable.
+- **Rights:** the songs (question 1), the brands (question 5), the Tetris name and look (section 2).
+- **A public page with drug dealing in it.** It is a cartoon, and it never shows how anything is really done;
+  an age note on the title screen is cheap if wanted.
+- **Phones.** New screens are plain panels; the studio game is a small canvas. The music is streamed.
+- **Nobody has played any of it.** Every number will be a first guess, as before.
+
+## Sources
+
+- Mixing and base strains: https://www.pcgamer.com/games/sim/best-schedule-1-mixing-recipes-guide ,
+  https://dotesports.com/indies/news/schedule-1-mixing-guide-10-best-mixes ,
+  https://steamcommunity.com/app/3164500/discussions/1/599648491836279795
+- Ranks, dealers, customers, suppliers: https://dotesports.com/indies/news/schedule-1-ranks-in-order-all-ranks-listed ,
+  https://gameranx.com/features/id/534387/article/schedule-1-how-to-get-dealers/ ,
+  https://gameranx.com/features/id/533782/article/schedule-1-how-to-get-customers/ ,
+  https://www.destructoid.com/how-to-get-more-dealers-in-schedule-1/
+- Growing speed and gear: https://sportskeeda.com/esports/how-grow-plants-faster-schedule-1 ,
+  https://www.sportskeeda.com/esports/top-10-tips-beginners-schedule-1
+- Deals and counter-offers: https://gamerblurb.com/articles/schedule-1-counter-offer-guide ,
+  https://www.pcgamer.com/games/sim/you-may-act-like-walter-white-and-look-like-rick-and-morty-but-this-drug-dealer-sim-blowing-up-on-steam-isnt-just-a-goofy-meme-game
+- The game's own page: https://store.steampowered.com/app/3164500/Schedule_I/
