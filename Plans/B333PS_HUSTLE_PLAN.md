@@ -123,11 +123,17 @@ actively, and the game is public.
 3. **Police: nothing new.** Tickets only, as now. Carrying product adds no risk.
 4. **The grow room is a screen first**, like the garage. A 3D room may replace it later.
 
+**Answered (owner, 2026-12-06, second round): "Build".**
+5. **Real brands: "keep them".** Not to be raised again.
+6. **Strain names: "sounds good also include all the classic names as well the real ones".** Six of ours and the
+   classics by their real names (`b333ps/js/items.js`). Two of the classics are written as they are sold today
+   (GSC, GG4), since their longer names are other companies' trademarks.
+7. **The channel:** https://youtube.com/channel/UC8w5PNaLvLYSA6zzGe_cAkA
+
 **Still open:**
-5. **Real brands.** The game is public with real business names, by the owner's decision. Adding drug dealing
-   changes what those names sit beside. Raised once because the facts changed; on "keep them" it is not raised again.
-6. **Strain and effect names:** edit my drafts, or send your own.
-7. **The channel's address, which songs are starters,** and whether every upload counts as a song (or only some).
+8. **Which songs are starters,** and whether every upload on the channel counts as a song. Asked again at stage 17.
+
+**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`).
 
 ## 10. Stages (one PR each, each with tests)
 
