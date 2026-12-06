@@ -122,6 +122,15 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 /* the day's end (js/city.js) */
 .b3-ph-foot { gap: 8px; flex-direction: column; }
 .b3-ph-day[hidden] { display: none; }
+/* the grow room (js/growroom.js): it borrows the Backpack's rows */
+#b3-grow[hidden] { display: none; }
+.b3-grow { text-align: left; }
+.b3-grow-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; font-size: 20px; color: #ffe066; }
+.b3-grow-head .bal-btn { font-size: 16px; padding: 6px 10px; min-height: 40px; }
+.b3-grow-bar { flex: 0 0 auto; width: 120px; margin-top: 3px; }
+.b3-grow-dry { color: #f2c230 !important; }
+.b3-grow-need { color: var(--bal-text-muted, #b9c4c7); font-size: 15px; align-self: center; }
+.b3-grow .b3-pack-acts { flex-wrap: wrap; justify-content: flex-end; }
 /* talking to someone (js/talkbox.js) */
 #b3-talk[hidden] { display: none; }
 #b3-talk { align-items: flex-end; }
