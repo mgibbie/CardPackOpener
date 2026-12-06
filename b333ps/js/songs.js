@@ -1,0 +1,60 @@
+// b333ps/js/songs.js — the songs: which he has, and how the rest are got. (Plans/B333PS_HUSTLE_PLAN.md section 8; owner,
+// 2026-12-06: "Starting songs should be from the YARYAR album. And everything else gets unlocked from the studio game &
+// songs with featured artists you have to pick them up and bring them to the studio".) No DOM, no three.js: the rules.
+// The list itself is data/songs.json (the artist's own releases; every name in it is his or his friends').
+//
+//   catalogue(json) -> CAT { all [SONG], byId, starters [SONG] (the starter album), solo [SONG] (his alone, to record),
+//                            feats [SONG] (with someone on them, to record), artists [name ...] (most songs first) }
+//       A SONG: { id, title, feat [names], album, secs }
+//   have(cat, save { cut, songs }) -> Set of ids       the starters; the first `cut` solo songs (a save from before
+//       songs were told apart only counted them); and each one recorded since
+//   nextFor(cat, got, crew [names]) -> SONG | null     what a session would record now: with nobody along, his next
+//       solo song; with people along, the next song that has only people who are along on it (the one that uses
+//       the most of them first), and failing that his next solo song
+//   leftWith(cat, got, name) -> how many songs with them are still to record
+//   planArtists(cat, plan, P, taken) -> [{ name, b, door { x, z }, yaw, sex, look }]     where each friend waits to be picked up
+//   readSongs(list) -> ids, cleaned (what a save holds)          CREW (how many friends fit in the car)
+import { doorOf } from './orders.js';
+import { rng } from './rig.js';
+
+export const CREW = 3;
+const ID = /^[A-Za-z0-9_-]{11}$/;
+export const readSongs = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && ID.test(s)))].slice(0, 400) : []);
+export const readCrew = (list, cat) => (Array.isArray(list) ? [...new Set(list.filter((n) => typeof n === 'string' && cat.artists.includes(n)))].slice(0, CREW) : []);
+
+export function catalogue(json) {
+	const all = ((json && json.songs) || []).filter((s) => s && ID.test(s.id) && typeof s.title === 'string').map((s) => Object.freeze({ id: s.id, title: s.title, feat: Object.freeze((s.feat || []).map(String)), album: String(s.album || ''), secs: s.secs | 0 }));
+	const album = (json && json.starter_album) || '', starters = all.filter((s) => album && s.album === album), rest = all.filter((s) => !starters.includes(s));
+	const count = new Map(); for (const s of rest) for (const n of s.feat) count.set(n, (count.get(n) || 0) + 1);
+	return Object.freeze({ all: Object.freeze(all), byId: new Map(all.map((s) => [s.id, s])), starters: Object.freeze(starters), solo: Object.freeze(rest.filter((s) => !s.feat.length)), feats: Object.freeze(rest.filter((s) => s.feat.length)), artists: Object.freeze([...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a.localeCompare(b))) });
+}
+export function have(cat, save) {
+	const got = new Set(cat.starters.map((s) => s.id)), cut = save && Number.isInteger(save.cut) && save.cut > 0 ? save.cut : 0;
+	for (const s of cat.solo.slice(0, cut)) got.add(s.id);
+	for (const id of readSongs(save && save.songs)) if (cat.byId.has(id)) got.add(id);
+	return got;
+}
+export function nextFor(cat, got, crew = []) {
+	if (crew.length) {
+		const can = cat.feats.filter((s) => !got.has(s.id) && s.feat.every((n) => crew.includes(n)));
+		if (can.length) return can.reduce((best, s) => (s.feat.length > best.feat.length ? s : best), can[0]);
+	}
+	return cat.solo.find((s) => !got.has(s.id)) || null;
+}
+export const leftWith = (cat, got, name) => cat.feats.filter((s) => !got.has(s.id) && s.feat.includes(name)).length;
+
+const SKIN = ['#f4d3b3', '#e8bd96', '#d2a074', '#a9744c', '#7d5638'], HAIR = ['#2a1d14', '#4a3526', '#17171a', '#7a5a35', '#a2472b'], TOPS = ['#e0484d', '#3d8f8a', '#f2c230', '#8a5ac9', '#e8e4da', '#2f3640', '#ff8a3d', '#4a8fc9'], STYLE = ['short', 'buzz', 'side', 'cap', 'curly'];
+/** Each friend waits on the steps of a triple-decker of their own, some way from home. (Their looks are stand-ins: the owner is sending pictures.) */
+export function planArtists(cat, plan, P, taken = []) {
+	const B = plan.buildings, home = P.home.door, used = new Set([P.home.b, ...P.restaurants.map((q) => q.b), ...taken]), r = rng(4242), out = [];
+	const spots = B.map((b, i) => i).filter((i) => B[i].kind === 'decker' && B[i].street && !B[i].name && !used.has(i)).map((i) => ({ i, d: Math.hypot(doorOf(B[i]).x - home.x, doorOf(B[i]).z - home.z) })).filter((q) => q.d > 150 && q.d < 1100);
+	for (const name of cat.artists) {
+		// (apart from each other: nobody within 120 m of one already placed, while there is room for that)
+		let pick = null;
+		for (let tries = 0; tries < 300 && !pick; tries++) { const q = spots[Math.floor(r() * spots.length)]; if (!q || used.has(q.i)) continue; const d = doorOf(B[q.i]); if (tries < 200 && out.some((o) => Math.hypot(o.door.x - d.x, o.door.z - d.z) < 120)) continue; pick = q; }
+		if (!pick) break;
+		used.add(pick.i); const d = doorOf(B[pick.i]), pickOf = (list) => list[Math.floor(r() * list.length)];
+		out.push(Object.freeze({ name, b: pick.i, door: Object.freeze({ x: d.x, z: d.z }), yaw: B[pick.i].yaw, sex: 'm', look: Object.freeze({ skin: pickOf(SKIN), hair: pickOf(HAIR), style: pickOf(STYLE), top: pickOf(TOPS), legs: '#2a2f38', tall: 0.95 + r() * 0.12, wide: 0.92 + r() * 0.2, glasses: r() < 0.25 }) }));
+	}
+	return out;
+}

@@ -16,12 +16,14 @@ const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 // happy they are with him, as a bar and a word. The happier, the bigger their tip.
 import { moodOf, tipOf, PEOPLE } from './people.js';
 
-export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null }) {
+export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
 	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
 	head.style.background = app.colour; head.append(title, stars); const bagBtn = mk('button', 'bal-btn bal-purple b3-ph-bag', 'Backpack');   // (bag(): city.js opens the Backpack screen, backpack.js)
-	if (bag) { foot.append(bagBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
+	const musicBtn = mk('button', 'bal-btn bal-orange b3-ph-music', 'Music');   // (music(): the songs he has, musiclist.js)
+	if (music) musicBtn.addEventListener('click', () => { phone.close(); music(); });
+	if (bag) { foot.append(bagBtn); if (music) foot.append(musicBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
 	const msgBtn = mk('button', 'bal-btn bal-green b3-ph-msgs', 'Messages');   // (msgs { open(), waiting() }: the customers' texts, messages.js)
 	if (msgs) { foot.prepend(msgBtn); msgBtn.addEventListener('click', () => { phone.close(); msgs.open(); }); }
 	foot.append(whoBtn, dayBtn, closeBtn);
