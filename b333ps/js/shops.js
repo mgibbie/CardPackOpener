@@ -1,0 +1,70 @@
+// b333ps/js/shops.js — the people Beeps buys from, and what they say. (Plans/B333PS_HUSTLE_PLAN.md stage 12: "the
+// hardware clerk and the supplier".) No DOM, no three.js: where they stand, and their trees (talk.js). The shop's
+// name and both people are made up.
+//
+//   planShops(plan, P, taken?) -> [{ id, who, title, says (on the map), b (its building), door { x, z }, yaw, sex, look }]
+//       'hardware'  Gus, at a shop near home that is nobody's restaurant: soil, pots, a watering can, baggies, jars
+//       'seeds'     Ray-Ray, on the steps of a triple-decker a few streets off: a seed of every strain Beeps's rank has opened
+//   treeFor(shop) -> a tree (talk.js), written against this ctx:
+//       ctx { wallet() -> dollars he can spend, spend(n) -> paid?, step (his rank's step), room(id) -> how many more would fit, give(id, n) -> how many were taken }
+//   SHOP.PRICE { id: dollars }      seedPrice(strain) -> dollars
+// Every price is a first guess: nobody has played with any of it.
+import { doorOf } from './orders.js';
+import { STRAINS, itemOf } from './items.js';
+import { rankName } from './garage.js';
+
+const F = Object.freeze;
+export const SHOP = F({
+	PRICE: F({ soil: 6, pot: 15, can: 12, baggie: 0.5, jar: 3 }),
+	LOT: F({ baggie: 10, jar: 5 }),          // (these are sold by the handful)
+	SEED: 0.4,                               // a seed costs this share of what a bag of it sells for
+	NEAR: F([90, 420]),                      // how far from home the two of them are
+});
+export const seedPrice = (s) => Math.round(s.base * SHOP.SEED);
+const money = (n) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+
+export function planShops(plan, P, taken = []) {
+	const B = plan.buildings, home = P.home.door, used = new Set([P.home.b, ...P.restaurants.map((q) => q.b), ...taken]), far = (b) => Math.hypot(doorOf(b).x - home.x, doorOf(b).z - home.z);
+	const pick = (kind) => { let best = -1; B.forEach((b, i) => { if (b.kind !== kind || b.name || !b.street || used.has(i)) return; const d = far(b); if (d < SHOP.NEAR[0] || d > SHOP.NEAR[1]) return; if (best < 0 || d < far(B[best])) best = i; }); if (best >= 0) used.add(best); return best; };
+	const out = [], put = (id, who, title, says, kind, sex, look) => { const b = pick(kind); if (b < 0) return; const d = doorOf(B[b]); out.push(F({ id, who, title, says, b, door: F({ x: d.x, z: d.z }), yaw: B[b].yaw, sex, look: F(look) })); };
+	put('hardware', 'Gus', 'Bucket Hardware', 'Soil, pots, bags and jars', 'shop', 'm', { skin: '#e8bd96', hair: '#b9b3a2', style: 'cap', top: '#c2452d', legs: '#3b4a63', tall: 0.97, wide: 1.14, glasses: true });
+	put('seeds', 'Ray-Ray', 'Ray-Ray', 'Seeds', 'decker', 'm', { skin: '#a9744c', hair: '#17171a', style: 'buzz', top: '#2f3640', legs: '#2a2f38', tall: 1.03, wide: 0.95, glasses: false });
+	return out;
+}
+
+/** A choice that buys n of a thing for a price: it needs the money and the room, and stays where it is. */
+function buys(id, n, price, at) {
+	const item = itemOf(id);
+	return {
+		text: (n > 1 ? n + ' ' : '') + item.name + ' · ' + money(price), to: at,
+		needs: (c) => (c.wallet() < price ? 'Not enough money' : c.room(id) < n ? 'No room for it' : true),
+		does: (c) => { if (!c.spend(price)) return 'Not enough money'; c.give(id, n); return 'Bought: ' + (n > 1 ? n + ' ' : '') + item.name; },
+	};
+}
+
+const HARDWARE = F({
+	who: 'Gus', start: 'hi',
+	nodes: {
+		hi: { says: 'Bucket Hardware. If we don\'t have it, you don\'t need it. What\'ll it be?', choices: [{ text: 'Growing gear', to: 'grow' }, { text: 'Bags and jars', to: 'pack' }, { text: 'What do I need to grow a plant?', to: 'how' }, { text: 'Nothing. See you, Gus' }] },
+		grow: { says: (c) => 'For your tomatoes. Sure. You have ' + money(Math.floor(c.wallet())) + '.', choices: [buys('soil', 1, SHOP.PRICE.soil, 'grow'), buys('pot', 1, SHOP.PRICE.pot, 'grow'), buys('can', 1, SHOP.PRICE.can, 'grow'), { text: 'Something else', to: 'hi' }] },
+		pack: { says: (c) => 'Sandwich bags and jam jars. For sandwiches and jam. You have ' + money(Math.floor(c.wallet())) + '.', choices: [buys('baggie', SHOP.LOT.baggie, SHOP.PRICE.baggie * SHOP.LOT.baggie, 'pack'), buys('jar', SHOP.LOT.jar, SHOP.PRICE.jar * SHOP.LOT.jar, 'pack'), { text: 'Something else', to: 'hi' }] },
+		how: { says: 'A pot. Soil in the pot. A seed in the soil, and I don\'t sell seeds, so don\'t ask. Water it and wait. My nana grew tomatoes on a fire escape in Central Falls that way.', choices: [{ text: 'Thanks', to: 'hi' }] },
+	},
+});
+
+const SEEDS = F({
+	who: 'Ray-Ray', start: 'hi',
+	nodes: {
+		hi: { says: 'Beeps! My guy. You did not get these from me.', choices: [{ text: 'What have you got?', to: 'list' }, { text: 'When do you get more?', to: 'more' }, { text: 'Later, Ray-Ray' }] },
+		list: {
+			says: (c) => 'One seed, one plant. You have ' + money(Math.floor(c.wallet())) + '.',
+			choices: (c) => [...STRAINS.filter((s) => s.step <= c.step).map((s) => buys('seed:' + s.id, 1, seedPrice(s), 'list')), { text: 'That\'s all', to: 'hi' }],
+		},
+		more: {
+			says: (c) => { const next = STRAINS.filter((s) => s.step > c.step).sort((a, b) => a.step - b.step)[0]; return next ? 'I only hand the good stuff to people I hear good things about. Keep driving. Make ' + rankName(next.step) + ' and we\'ll talk about ' + next.name + '.' : 'You\'ve got the whole menu, big dog. There is no more.'; },
+			choices: [{ text: 'Got it', to: 'hi' }],
+		},
+	},
+});
+
+export const treeFor = (shop) => (shop && shop.id === 'hardware' ? HARDWARE : shop && shop.id === 'seeds' ? SEEDS : null);

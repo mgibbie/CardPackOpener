@@ -10,6 +10,9 @@ import { WATER, makeWater, sinkAt } from './water.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { INV, makeBag, readHold, add as addTo } from './inventory.js';
 import { makeBackpack } from './backpack.js';
+import { planShops, treeFor } from './shops.js';
+import { makeTalkBox } from './talkbox.js';
+import { room as roomIn } from './inventory.js';
 import { REGIONS, HOME, TRIP, STAY, gatesOf, regionOpen, neededFor, makeTrip, readTrip, makeStay, readStay } from './regions.js';
 import { makeTraffic, TRAFFIC } from './traffic.js';
 import { planPlaces, makeOrders, doorOf } from './orders.js';
@@ -388,7 +391,7 @@ await startDrive({
 		/** Take the road to another region: the day so far is kept for the next page, which is that region's map. */
 		function travel(g) {
 			if (leaving) return false;
-			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, { ...O.carry(), bag: kit.out() })))) { pop('This browser will not keep your day across the road out', 4200); return false; }
+			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, { ...O.carry(), bag: { ...kit.out(), spent } })))) { pop('This browser will not keep your day across the road out', 4200); return false; }
 			leaving = g.to; fade.textContent = g.says + ' to ' + g.name; fade.style.opacity = '1'; sfx.play('button');
 			setTimeout(() => location.reload(), 380);
 			return true;
@@ -571,7 +574,7 @@ await startDrive({
 		function keepStay() {
 			if (watch || leaving) return stayKept;
 			const b = start, q = myCar, p = q ? q.body.translation() : b;
-			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: kit.out() }))));
+			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: { ...kit.out(), spent } }))));
 		}
 		if (!watch) { addEventListener('pagehide', keepStay); document.addEventListener('visibilitychange', () => { if (document.hidden) keepStay(); }); }
 		// leaving for another game: the day is kept first. Only a browser that will not keep it is asked about (site/switcher.js)
@@ -604,9 +607,26 @@ await startDrive({
 		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, bag: () => pack.open() });
 		// ---- the backpack and the boot (inventory.js, backpack.js): kept with the day in hand, and saved on sleeping.
 		// The boot is reached from the driving seat, or standing by the car
-		const kit = makeBag(save); { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && typeof c.bag === 'object') { kit.inv = readHold(c.bag.inv, INV.SLOTS); kit.boot = readHold(c.bag.boot, INV.BOOT); } }
+		let spent = 0;   // (dollars paid in the shops today: off the day when he sleeps, as a ticket is)
+		const kit = makeBag(save); { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && typeof c.bag === 'object') { kit.inv = readHold(c.bag.inv, INV.SLOTS); kit.boot = readHold(c.bag.boot, INV.BOOT); if (Number.isFinite(c.bag.spent) && c.bag.spent > 0 && c.bag.spent < 1e9) spent = Math.round(c.bag.spent * 100) / 100; } }
 		const packEl = document.createElement('div'); packEl.id = 'b3-pack'; packEl.className = 'b3-overlay'; document.body.append(packEl);
 		let byBoot = true;
+		// ---- the people he buys from (shops.js), and talking to them (talk.js, talkbox.js). They stand at their doors on
+		// the home map; on foot beside one, the act button talks. What is bought is paid from all he has: the day's
+		// money and what is banked
+		const shops = AT_HOME && !WATCH ? planShops(plan, P, O.people.map((q) => q.b)) : [];
+		for (const s of shops) { const fig = makePerson(THREE, s.look, s.sex); fig.group.position.set(s.door.x - Math.cos(s.yaw) * 1.1, 0, s.door.z + Math.sin(s.yaw) * 1.1); fig.group.rotation.y = s.yaw + Math.PI; fig.group.userData.shop = s.id; scene.add(fig.group); }
+		const talkEl = document.createElement('div'); talkEl.id = 'b3-talk'; talkEl.className = 'b3-overlay'; document.body.append(talkEl);
+		const talkBox = makeTalkBox({ el: talkEl, sfx, changed: () => keepStay() });
+		const wallet = () => Math.max(0, Math.round((save.cash + O.earned - (O.fines || 0) - spent) * 100) / 100);
+		const dealing = () => ({
+			wallet, step: rankOf(save.xp).step,
+			spend(n) { if (!(n >= 0) || wallet() < n) return false; spent = Math.round((spent + n) * 100) / 100; if (cash > 0) pay(-Math.min(cash, n), true); return true; },
+			room: (id) => roomIn(kit.inv, INV.SLOTS, id),
+			give(id, n) { const got = addTo(kit.inv, INV.SLOTS, id, n); kit.inv = got.hold; return n - got.left; },
+		});
+		const shopBy = (who) => shops.find((s) => Math.hypot(who.x - s.door.x, who.z - s.door.z) < 3.4) || null;
+		const talkTo = (s) => talkBox.open(treeFor(s), dealing());
 		const pack = makeBackpack({ el: packEl, bag: kit, atBoot: () => byBoot, sfx, said: pop, changed: () => keepStay() });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
 		const NEAR_MISS = { IN: 3.4, OUT: 7, SPEED: 9, PAY: 0.5 }, close = new Map();
@@ -657,14 +677,14 @@ await startDrive({
 			const sum = summarise(O, home), before = rankOf(save.xp), after = rankOf(save.xp + sum.xp), $ = (id) => document.getElementById(id), money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 			ended = sum;
 			$('b3-day-title').textContent = 'Day ' + save.day + ' is done';
-			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ...(sum.tickets ? [['Tickets (' + sum.tickets + ')', money(-sum.fines)]] : []), ['The day', money(sum.total)], ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp], ['Stars banked when you sleep', '+' + starsFor(sum.total) + ' ★']];
+			const rows = [['Delivered', String(sum.orders)], ['Cancelled', String(sum.cancelled)], ['Earned', money(sum.earned)], ['Maggie is ' + ({ Happy: 'happy', Annoyed: 'annoyed', Mad: 'mad', Furious: 'furious' })[sum.mood], '+' + money(sum.bonus)], ...(sum.tickets ? [['Tickets (' + sum.tickets + ')', money(-sum.fines)]] : []), ['The day', money(sum.total)], ...(spent > 0 ? [['Spent at the shops', money(-spent)]] : []), ['Your rating', '★ ' + sum.rating.toFixed(1)], ['Experience', '+' + sum.xp], ['Stars banked when you sleep', '+' + starsFor(sum.total) + ' ★']];
 			const table = $('b3-day-rows'); table.textContent = '';
 			for (const [k, v] of rows) { const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'); th.textContent = k; td.textContent = v; tr.append(th, td); table.append(tr); }
 			$('b3-day-rank').textContent = (after.step > before.step ? 'Rank up! ' : '') + after.name + ' ' + after.tier + (after.top ? '' : ' · ' + after.into + ' / ' + after.need + ' to the next');
 			$('b3-day-fill').style.width = (after.top ? 100 : Math.round(100 * after.into / after.need)) + '%';
 			$('b3-day-note').textContent = '';
 			homeGot = home; keepStay();
-			pending = sleep(save, sum, O.stars, O.happy, kit.out()); buildShop();
+			pending = sleep(save, sum, O.stars, O.happy, { ...kit.out(), spent }); buildShop();
 			phone.close(); dayEl.hidden = false; sfx.play('button');
 		}
 		function goSleep() {
@@ -729,6 +749,7 @@ await startDrive({
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours
+			for (const s of shops) { g.fillStyle = '#c9a15a'; g.strokeStyle = '#0d1117'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(s.door.x), Z(s.door.z) - 5.5); g.lineTo(X(s.door.x) + 5.5, Z(s.door.z)); g.lineTo(X(s.door.x), Z(s.door.z) + 5.5); g.lineTo(X(s.door.x) - 5.5, Z(s.door.z)); g.closePath(); g.fill(); g.stroke(); }   // the people he buys from: tan diamonds
 			if (AT_HOME) { g.fillStyle = '#2e6fb0'; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.home.door.x), Z(P.home.door.z), 5, 0, 7); g.fill(); g.stroke(); }   // home
 			for (const c of cameras) { g.fillStyle = '#f2c230'; g.strokeStyle = '#b03a2e'; g.lineWidth = 2; g.beginPath(); g.rect(X(c.x) - 3.5, Z(c.z) - 3.5, 7, 7); g.fill(); g.stroke(); }   // the speed cameras: yellow squares
 			for (const q of gates) { g.fillStyle = q.open ? '#39ff88' : '#8b9199'; g.strokeStyle = '#0d1117'; g.lineWidth = 2; g.beginPath(); g.arc(X(q.out.x), Z(q.out.z), 7, 0, 7); g.fill(); g.stroke(); }   // the roads out: green if you may take them
@@ -796,6 +817,7 @@ await startDrive({
 			const label = (text, x, z, colour) => { g.font = '700 ' + Math.round(10.5 * u) + 'px sans-serif'; g.textAlign = x > w * 0.8 ? 'right' : 'left'; g.textBaseline = 'middle'; g.lineWidth = 3 * u; g.strokeStyle = 'rgba(13, 17, 23, 0.9)'; const tx = x + (g.textAlign === 'right' ? -7 : 7) * u; g.strokeText(text, tx, z); g.fillStyle = colour; g.fillText(text, tx, z); };
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5 * u; g.beginPath(); g.rect(X(q.door.x) - 4 * u, Z(q.door.z) - 4 * u, 8 * u, 8 * u); g.fill(); g.stroke(); label(q.name, X(q.door.x), Z(q.door.z), '#ffffff'); }
 			if (AT_HOME) label('Home', X(P.home.door.x), Z(P.home.door.z), '#9fd0ff');
+			for (const s of shops) label(s.title, X(s.door.x), Z(s.door.z), '#f0d9a8');
 			for (const q of gates) label(q.name, X(q.out.x), Z(q.out.z), q.open ? '#8dffb5' : '#c3c9d1');
 			// the order in hand: where the bag is to go (a ring), and where to go now (the green dot, as on the corner map)
 			const n = O.now, pulse = 1 + 0.25 * Math.sin(performance.now() / 180);
@@ -816,12 +838,12 @@ await startDrive({
 			start, fog: [160, 520],
 			dark: () => eveLit,   // (shell.js: the car that is driven puts its own lamps on by this)
 			target: () => (watch ? (watch.view && watch.view.mark) || null : O.target()), task: () => (watch ? (watch.view ? watch.view.task : WATCH + ': ' + (WATCH_SAYS[watch.status] || 'looking for them')) : O.task()), done: () => O.done,
-			near: (who) => (watch ? '' : O.near(who)),
+			near: (who) => { if (watch) return ''; const o = O.near(who); if (o) return o; const s = shopBy(who); return s ? 'Talk to ' + s.who : ''; },
 			eye: () => walkAt,   // (a watcher looks over the walking player's shoulder, not at the car they left)
 			act(who) {
 				if (watch) return '';
 				const got = O.act(who);
-				if (!got) return '';
+				if (!got) { const s = shopBy(who); if (s) talkTo(s); return ''; }
 				if (got.k === 'picked') return 'Picked up at ' + got.from;
 				if (got.k === 'home') { endDay(got); return 'Home'; }
 				pay(got.pay);
@@ -829,8 +851,8 @@ await startDrive({
 				const tipped = (got.tip || 0) + (got.gift || 0), felt = got.who ? '  ' + got.who.split(' ')[0] + ' is ' + moodOf(got.happy).toLowerCase() + (got.happy > got.was ? ' ▲' : got.happy < got.was ? ' ▼' : '') : '';
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (tipped ? ' (tip $' + tipped.toFixed(2) + ')' : '') + felt;
 			},
-			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (pack.isOpen()) return pack.action(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => !!watch || mapOpen() || pack.isOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
+			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (talkBox.isOpen()) return talkBox.action(action, info); if (pack.isOpen()) return pack.action(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => !!watch || mapOpen() || talkBox.isOpen() || pack.isOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				if (leaving) return;
@@ -858,7 +880,7 @@ await startDrive({
 			},
 			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); pack.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), shops: shops.map((s) => ({ id: s.id, who: s.who, title: s.title, b: s.b, door: { ...s.door } })), talkBox, talkTo: (id) => talkTo(shops.find((s) => s.id === id)), purse: wallet, spent: () => spent, backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });
