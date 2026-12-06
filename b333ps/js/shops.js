@@ -70,14 +70,15 @@ const SEEDS = F({
 	},
 });
 
-// (the studio: ctx also has cut() -> songs recorded so far, and record() -> the session begins, booth.js)
+// (the studio: ctx also has cut() -> songs recorded so far, record() -> the session begins (booth.js), and, with the
+// songs told apart (songs.js), next() -> the song a session would record now, and crew() -> who came with him)
 const STUDIO = F({
 	who: 'Dez', start: 'hi',
 	nodes: {
 		hi: {
-			says: (c) => 'This is The Booth. ' + money(SHOP.SESSION) + ' the session, cash, and the mic stays where it is.' + (c.cut() ? ' You\'ve cut ' + c.cut() + ' in here.' : ''),
+			says: (c) => { const s = c.next ? c.next() : null, along = c.crew ? c.crew() : []; return 'This is The Booth. ' + money(SHOP.SESSION) + ' the session, cash, and the mic stays where it is.' + (c.cut() ? ' You\'ve cut ' + c.cut() + ' in here.' : '') + (along.length ? ' I see you brought ' + along.join(' and ') + '.' : '') + (s ? ' Next on the board: "' + s.title + '"' + (s.feat.length ? ', with ' + s.feat.join(', ') : '') + '.' : c.next ? ' And there is nothing left to record. You did it all.' : ''); },
 			choices: [
-				{ text: 'Book a session · ' + money(SHOP.SESSION), needs: (c) => (c.wallet() < SHOP.SESSION ? 'Not enough money' : true), does: (c) => { if (!c.spend(SHOP.SESSION)) return 'Not enough money'; c.record(); return ''; } },
+				{ text: 'Book a session · ' + money(SHOP.SESSION), needs: (c) => (c.next && !c.next() ? 'Nothing left to record' : c.wallet() < SHOP.SESSION ? 'Not enough money' : true), does: (c) => { if (!c.spend(SHOP.SESSION)) return 'Not enough money'; c.record(); return ''; } },
 				{ text: 'How does it work?', to: 'how' },
 				{ text: 'Not today, Dez' },
 			],

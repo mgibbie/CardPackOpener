@@ -18,6 +18,9 @@ import { DEAL, readDeals, tick as dealTick, sayOrder } from './deals.js';
 import { knockTree } from './knock.js';
 import { makeMessages } from './messages.js';
 import { makeBoothBox } from './boothbox.js';
+import { CREW, catalogue, have as songsHave, nextFor, leftWith, planArtists, readSongs, readCrew } from './songs.js';
+import { friendTree } from './friends.js';
+import { makeMusicList } from './musiclist.js';
 import { rng as seeded } from './rig.js';
 import { room as roomIn } from './inventory.js';
 import { REGIONS, HOME, TRIP, STAY, gatesOf, regionOpen, neededFor, makeTrip, readTrip, makeStay, readStay } from './regions.js';
@@ -398,7 +401,7 @@ await startDrive({
 		/** Take the road to another region: the day so far is kept for the next page, which is that region's map. */
 		function travel(g) {
 			if (leaving) return false;
-			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, { ...O.carry(), bag: { ...kit.out(), spent, made, cut, grow: growNow, deal: dealsNow } })))) { pop('This browser will not keep your day across the road out', 4200); return false; }
+			if (!ssSet(TRIP.KEY, JSON.stringify(makeTrip(REGION, g.to, save.day, cash, { ...O.carry(), bag: { ...kit.out(), spent, made, cut, songs: songsGot, crew, grow: growNow, deal: dealsNow } })))) { pop('This browser will not keep your day across the road out', 4200); return false; }
 			leaving = g.to; fade.textContent = g.says + ' to ' + g.name; fade.style.opacity = '1'; sfx.play('button');
 			setTimeout(() => location.reload(), 380);
 			return true;
@@ -581,7 +584,7 @@ await startDrive({
 		function keepStay() {
 			if (watch || leaving) return stayKept;
 			const b = start, q = myCar, p = q ? q.body.translation() : b;
-			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: { ...kit.out(), spent, made, cut, grow: growNow, deal: dealsNow } }))));
+			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: { ...kit.out(), spent, made, cut, songs: songsGot, crew, grow: growNow, deal: dealsNow } }))));
 		}
 		if (!watch) { addEventListener('pagehide', keepStay); document.addEventListener('visibilitychange', () => { if (document.hidden) keepStay(); }); }
 		// leaving for another game: the day is kept first. Only a browser that will not keep it is asked about (site/switcher.js)
@@ -611,7 +614,7 @@ await startDrive({
 			if (mine && !O.called) { const sig = O.offers.map((o) => o.id).join(','); if (sig !== offersSaid || coTick % 60 === 0) { offersSaid = sig; co.offers(REGION, O.offersOut()); } }
 			placeOthers();
 		}
-		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, bag: () => pack.open(), msgs: { open: () => msgs.open(), waiting: () => dealsNow.open.filter((o) => !o.on).length } });
+		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, music: () => music.open(), bag: () => pack.open(), msgs: { open: () => msgs.open(), waiting: () => dealsNow.open.filter((o) => !o.on).length } });
 		// ---- the backpack and the boot (inventory.js, backpack.js): kept with the day in hand, and saved on sleeping.
 		// The boot is reached from the driving seat, or standing by the car
 		// ---- the pots at home (grow.js): they grow on the day's clock wherever he is, and are tended at his own door
@@ -620,6 +623,11 @@ await startDrive({
 		let dealsNow = readDeals(save.deal), made = 0; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { if (c.bag.deal) dealsNow = readDeals(c.bag.deal); if (Number.isFinite(c.bag.made) && c.bag.made > 0 && c.bag.made < 1e9) made = Math.round(c.bag.made * 100) / 100; } }
 		// ---- the studio (booth.js, boothbox.js): songs recorded so far. A session is bought from Dez (shops.js)
 		let cut = save.cut || 0; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && Number.isInteger(c.bag.cut) && c.bag.cut > cut && c.bag.cut < 1e4) cut = c.bag.cut; }
+		// ---- the songs (songs.js): which he has recorded, and which friends are riding with him to the studio
+		const CAT = catalogue(await (await fetch('data/songs.json?v=1')).json().catch(() => ({ songs: [] })));
+		let songsGot = readSongs(save.songs), crew = []; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { songsGot = readSongs([...songsGot, ...(Array.isArray(c.bag.songs) ? c.bag.songs : [])]); crew = readCrew(c.bag.crew, CAT); } }
+		const gotSongs = () => songsHave(CAT, { cut, songs: songsGot });
+		let taping = null;   // (the song the session in hand would record)
 		const dealR = seeded(7001 + save.day * 31 + (Date.now() % 100000));
 		let spent = 0;   // (dollars paid in the shops today: off the day when he sleeps, as a ticket is)
 		const kit = makeBag(save); { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && typeof c.bag === 'object') { kit.inv = readHold(c.bag.inv, INV.SLOTS); kit.boot = readHold(c.bag.boot, INV.BOOT); if (Number.isFinite(c.bag.spent) && c.bag.spent > 0 && c.bag.spent < 1e9) spent = Math.round(c.bag.spent * 100) / 100; } }
@@ -638,10 +646,21 @@ await startDrive({
 			spend(n) { if (!(n >= 0) || wallet() < n) return false; spent = Math.round((spent + n) * 100) / 100; if (cash > 0) pay(-Math.min(cash, n), true); return true; },
 			room: (id) => roomIn(kit.inv, INV.SLOTS, id),
 			give(id, n) { const got = addTo(kit.inv, INV.SLOTS, id, n); kit.inv = got.hold; return n - got.left; },
-			cut: () => cut, record: () => boothBox.open((Date.now() ^ (save.day * 7919)) >>> 0),
+			cut: () => gotSongs().size - CAT.starters.length, next: () => nextFor(CAT, gotSongs(), crew), crew: () => crew.slice(),
+			record: () => { taping = nextFor(CAT, gotSongs(), crew); boothBox.open((Date.now() ^ (save.day * 7919)) >>> 0); },
 		});
 		const boothEl = document.createElement('div'); boothEl.id = 'b3-booth'; boothEl.className = 'b3-overlay'; document.body.append(boothEl);
-		const boothBox = makeBoothBox({ el: boothEl, sfx, done: (won) => { if (won) { cut++; pop('Song recorded! That is ' + cut + ' in the can', 3600); } else pop('No song this time', 2600); keepStay(); } });
+		const boothBox = makeBoothBox({ el: boothEl, sfx, done: (won) => { if (won && taping) { songsGot = readSongs([...songsGot, taping.id]); pop('Recorded: "' + taping.title + '"' + (taping.feat.length ? ' with ' + taping.feat.join(', ') : ''), 4200); } else if (won) { cut++; pop('Song recorded!', 3600); } else pop('No song this time', 2600); taping = null; keepStay(); } });
+		// (the friends on his songs, friends.js: each waits at a door of their own on the home map until they are asked along.
+		// Only the ones near enough to see are drawn. Their looks are stand-ins until the owner's pictures come)
+		const artists = AT_HOME && !WATCH ? planArtists(CAT, plan, P, [...O.people.map((q) => q.b), ...shops.map((s) => s.b)]) : [], artistFigs = new Map();
+		for (const a of artists) { const fig = makePerson(THREE, a.look, a.sex); fig.group.position.set(a.door.x - Math.cos(a.yaw) * 1.1, 0, a.door.z + Math.sin(a.yaw) * 1.1); fig.group.rotation.y = a.yaw + Math.PI; fig.group.userData.shop = 'artist'; fig.group.visible = false; scene.add(fig.group); artistFigs.set(a.name, fig); }
+		const waiting = (a) => !crew.includes(a.name) && leftWith(CAT, gotSongs(), a.name) > 0;
+		const artistBy = (who) => artists.find((a) => !crew.includes(a.name) && Math.hypot(who.x - a.door.x, who.z - a.door.z) < 3.4) || null;
+		const friendCtx = { room: CREW, left: (n) => leftWith(CAT, gotSongs(), n), crew: () => crew.slice(), join: (n) => { if (!crew.includes(n) && crew.length < CREW) crew.push(n); keepStay(); }, leave: (n) => { crew = crew.filter((q) => q !== n); keepStay(); } };
+		function drawArtists(p) { const G = gotSongs(); for (const a of artists) artistFigs.get(a.name).group.visible = !crew.includes(a.name) && Math.hypot(p.x - a.door.x, p.z - a.door.z) < 150 && leftWith(CAT, G, a.name) > 0; }
+		const musicEl = document.createElement('div'); musicEl.id = 'b3-music'; musicEl.className = 'b3-overlay'; document.body.append(musicEl);
+		const music = makeMusicList({ el: musicEl, cat: CAT, got: gotSongs, crew: () => crew.slice(), sfx });
 		const shopBy = (who) => shops.find((s) => Math.hypot(who.x - s.door.x, who.z - s.door.z) < 3.4) || null;
 		const talkTo = (s) => talkBox.open(treeFor(s), dealing());
 		const growEl = document.createElement('div'); growEl.id = 'b3-grow'; growEl.className = 'b3-overlay'; document.body.append(growEl);
@@ -710,7 +729,7 @@ await startDrive({
 			$('b3-day-fill').style.width = (after.top ? 100 : Math.round(100 * after.into / after.need)) + '%';
 			$('b3-day-note').textContent = '';
 			homeGot = home; keepStay();
-			pending = sleep(save, sum, O.stars, O.happy, { ...kit.out(), spent, made, cut, grow: growNight(readGrow(growNow)), deal: dealsNow })   /* (the plants grow on overnight) */; buildShop();
+			pending = sleep(save, sum, O.stars, O.happy, { ...kit.out(), spent, made, cut, songs: songsGot, grow: growNight(readGrow(growNow)), deal: dealsNow })   /* (the plants grow on overnight) */; buildShop();
 			phone.close(); dayEl.hidden = false; sfx.play('button');
 		}
 		function goSleep() {
@@ -720,7 +739,7 @@ await startDrive({
 			if (banked) Stars.earn(banked);
 			if (NET && NET.isLoggedIn()) { Stars.sync((a, b) => NET.call(a, b)).catch(() => {}); NET.call('b333ps-save-put', { save: next }).then((r) => { cloud = r && r.kept === 'further' && !r.ok ? 'behind' : r && (r.ok || r.kept === 'write') ? 'kept' : 'offline'; }).catch(() => { cloud = 'offline'; }); }
 			pay(next.cash - cash, true);   // (the bonus in, what was bought out: the screen's dollars brought to exactly what was saved)
-			save = next; growNow = readGrow(next.grow); dealsNow = readDeals(next.deal); spent = 0; made = 0; ended = null; pending = null; homeGot = null; O.newDay(); outfit(); dayEl.hidden = true; keepStay();
+			save = next; growNow = readGrow(next.grow); dealsNow = readDeals(next.deal); songsGot = readSongs(next.songs); crew = []; spent = 0; made = 0;   /* (his friends go home for the night) */ ended = null; pending = null; homeGot = null; O.newDay(); outfit(); dayEl.hidden = true; keepStay();
 			skyPlan = calmed ? NO_SKY : planSky(save.day); hush = true; finesToday = 0;   // (a new day, a new sky: whatever was falling last night is over, and nothing is said of it)
 			pop((kept ? 'Day ' + save.day : 'Day ' + save.day + ' (this browser would not keep the save)') + (banked ? '  ·  +' + banked + ' ★' : ''), kept ? 1800 : 4200);
 		}
@@ -844,6 +863,7 @@ await startDrive({
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5 * u; g.beginPath(); g.rect(X(q.door.x) - 4 * u, Z(q.door.z) - 4 * u, 8 * u, 8 * u); g.fill(); g.stroke(); label(q.name, X(q.door.x), Z(q.door.z), '#ffffff'); }
 			if (AT_HOME) label('Home', X(P.home.door.x), Z(P.home.door.z), '#9fd0ff');
 			for (const s of shops) label(s.title, X(s.door.x), Z(s.door.z), '#f0d9a8');
+			for (const a of artists) { if (!waiting(a)) continue; g.fillStyle = '#ff7ac8'; g.strokeStyle = '#0d1117'; g.lineWidth = 1.5 * u; g.beginPath(); g.arc(X(a.door.x), Z(a.door.z), 5 * u, 0, 7); g.fill(); g.stroke(); label(a.name, X(a.door.x), Z(a.door.z), '#ffc4e6'); }   // a friend with songs still to record: a pink dot
 			for (const o of dealsNow.open) { if (!o.on) continue; const q = O.people.find((x) => x.id === o.who); if (!q) continue; g.strokeStyle = '#c38bff'; g.lineWidth = 2.5 * u; g.beginPath(); g.arc(X(q.door.x), Z(q.door.z), 7 * u, 0, 7); g.stroke(); label(q.first + ': ' + sayOrder(o), X(q.door.x), Z(q.door.z), '#e2c9ff'); }   // a deal that is on: a purple ring at their door
 			for (const q of gates) label(q.name, X(q.out.x), Z(q.out.z), q.open ? '#8dffb5' : '#c3c9d1');
 			// the order in hand: where the bag is to go (a ring), and where to go now (the green dot, as on the corner map)
@@ -865,12 +885,12 @@ await startDrive({
 			start, fog: [160, 520],
 			dark: () => eveLit,   // (shell.js: the car that is driven puts its own lamps on by this)
 			target: () => (watch ? (watch.view && watch.view.mark) || null : O.target()), task: () => (watch ? (watch.view ? watch.view.task : WATCH + ': ' + (WATCH_SAYS[watch.status] || 'looking for them')) : O.task()), done: () => O.done,
-			near: (who) => { if (watch) return ''; const o = O.near(who); if (o) return o; if (atHomeDoor(who)) return 'Grow room'; const s = shopBy(who); if (s) return 'Talk to ' + s.who; const k = doorBy(who); return k ? 'Knock: ' + k.first : ''; },
+			near: (who) => { if (watch) return ''; const o = O.near(who); if (o) return o; if (atHomeDoor(who)) return 'Grow room'; const s = shopBy(who); if (s) return 'Talk to ' + s.who; const f = artistBy(who); if (f) return 'Talk to ' + f.name; const k = doorBy(who); return k ? 'Knock: ' + k.first : ''; },
 			eye: () => walkAt,   // (a watcher looks over the walking player's shoulder, not at the car they left)
 			act(who) {
 				if (watch) return '';
 				const got = O.act(who);
-				if (!got) { if (atHomeDoor(who)) { growRoom.open(); return ''; } const s = shopBy(who); if (s) { talkTo(s); return ''; } const k = doorBy(who); if (k) knock(k); return ''; }
+				if (!got) { if (atHomeDoor(who)) { growRoom.open(); return ''; } const s = shopBy(who); if (s) { talkTo(s); return ''; } const f = artistBy(who); if (f) { talkBox.open(friendTree(f.name, friendCtx), {}); return ''; } const k = doorBy(who); if (k) knock(k); return ''; }
 				if (got.k === 'picked') return 'Picked up at ' + got.from;
 				if (got.k === 'home') { endDay(got); return 'Home'; }
 				pay(got.pay);
@@ -878,8 +898,8 @@ await startDrive({
 				const tipped = (got.tip || 0) + (got.gift || 0), felt = got.who ? '  ' + got.who.split(' ')[0] + ' is ' + moodOf(got.happy).toLowerCase() + (got.happy > got.was ? ' ▲' : got.happy < got.was ? ' ▼' : '') : '';
 				return got.rating + '!  ' + '★'.repeat(got.stars) + '  +$' + got.pay.toFixed(2) + (tipped ? ' (tip $' + tipped.toFixed(2) + ')' : '') + felt;
 			},
-			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (boothBox.isOpen()) return boothBox.action(action, info); if (msgs.isOpen()) return msgs.action(action, info); if (growRoom.isOpen()) return growRoom.action(action, info); if (talkBox.isOpen()) return talkBox.action(action, info); if (pack.isOpen()) return pack.action(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
-			modal: () => !!watch || mapOpen() || boothBox.isOpen() || msgs.isOpen() || growRoom.isOpen() || talkBox.isOpen() || pack.isOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
+			action(action, info) { if (watch) return true; if (coopMode && coopMode.modal()) return coopMode.action(action); if (dayOpen()) return dayAction(action, info); if (mapOpen()) { if (['cancel', 'prev', 'confirm', 'menu', 'next'].includes(action) && !(info && info.repeat)) closeMap(); return true; } if (boothBox.isOpen()) return boothBox.action(action, info); if (music.isOpen()) return music.action(action, info); if (msgs.isOpen()) return msgs.action(action, info); if (growRoom.isOpen()) return growRoom.action(action, info); if (talkBox.isOpen()) return talkBox.action(action, info); if (pack.isOpen()) return pack.action(action, info); if (phone.isOpen()) return phone.action(action, info); if (action === 'prev') { if (!(info && info.repeat)) openMap(); return true; } if (action === 'next') { if (!(info && info.repeat)) phone.open(); return true; } return false; },
+			modal: () => !!watch || mapOpen() || music.isOpen() || boothBox.isOpen() || msgs.isOpen() || growRoom.isOpen() || talkBox.isOpen() || pack.isOpen() || phone.isOpen() || dayOpen() || (!!coopMode && coopMode.modal()),
 			style: (what, dollars) => O.tip(dollars),   // (a jump or a drift counts only with the bag in the car)
 			tick(car, input, onFoot) {
 				if (leaving) return;
@@ -912,9 +932,9 @@ await startDrive({
 				for (const e of W.events) if (e.k === 'leap') pop(SHOUTS[e.id % SHOUTS.length]);   // nobody is hurt: they jump clear and shout
 				for (const e of T.events) if (e.k === 'crash') { const lost = O.spill(); pop('Crash!' + (lost ? '  Tip spilled  -$' + lost.toFixed(2) : '')); }   // (a crash costs the tip on the bag, nothing more)
 			},
-			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); pack.frame(); growRoom.frame(); msgs.frame(); boothBox.frame(); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
+			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); pack.frame(); growRoom.frame(); msgs.frame(); boothBox.frame(); music.frame(); drawArtists(p); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), booth: boothBox, cut: () => cut, deals: (set) => { if (set !== undefined) dealsNow = readDeals(set); return JSON.parse(JSON.stringify(dealsNow)); }, dealsOn: (n) => dealTick(dealsNow, O.people, rankOf(save.xp).step, dealR, n), made: () => made, knock: (id) => { const p = O.people.find((q) => q.id === id); return p ? knock(p) : false; }, messages: msgs, grow: (set) => { if (set !== undefined) growNow = readGrow(set); return JSON.parse(JSON.stringify(growNow)); }, growOn: (n) => { growTick(growNow, n); }, growRoom, shops: shops.map((s) => ({ id: s.id, who: s.who, title: s.title, b: s.b, door: { ...s.door } })), talkBox, talkTo: (id) => talkTo(shops.find((s) => s.id === id)), purse: wallet, spent: () => spent, backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), songs: () => ({ got: [...gotSongs()], recorded: songsGot.slice(), crew: crew.slice(), next: nextFor(CAT, gotSongs(), crew), all: CAT.all.length, starters: CAT.starters.map((s) => s.title), artists: artists.map((a) => ({ name: a.name, door: { ...a.door }, shown: artistFigs.get(a.name).group.visible, left: leftWith(CAT, gotSongs(), a.name) })) }), musicList: music, booth: boothBox, cut: () => gotSongs().size - CAT.starters.length, deals: (set) => { if (set !== undefined) dealsNow = readDeals(set); return JSON.parse(JSON.stringify(dealsNow)); }, dealsOn: (n) => dealTick(dealsNow, O.people, rankOf(save.xp).step, dealR, n), made: () => made, knock: (id) => { const p = O.people.find((q) => q.id === id); return p ? knock(p) : false; }, messages: msgs, grow: (set) => { if (set !== undefined) growNow = readGrow(set); return JSON.parse(JSON.stringify(growNow)); }, growOn: (n) => { growTick(growNow, n); }, growRoom, shops: shops.map((s) => ({ id: s.id, who: s.who, title: s.title, b: s.b, door: { ...s.door } })), talkBox, talkTo: (id) => talkTo(shops.find((s) => s.id === id)), purse: wallet, spent: () => spent, backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

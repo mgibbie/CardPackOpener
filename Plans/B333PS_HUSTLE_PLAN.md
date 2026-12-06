@@ -130,10 +130,20 @@ actively, and the game is public.
    (GSC, GG4), since their longer names are other companies' trademarks.
 7. **The channel:** https://youtube.com/channel/UC8w5PNaLvLYSA6zzGe_cAkA
 
-**Still open:**
-8. **Which songs are starters,** and whether every upload on the channel counts as a song. Asked again at stage 17.
+**Answered (owner, 2026-12-06, third round):**
+8. **Starters: the YARYAR album** (its seven songs). **Everything else is unlocked in the studio game.**
+9. **Songs with featured artists: the friend has to be picked up and brought to the studio**, and the game played, to
+   unlock that song. A song with several friends on it wants all of them in the car (three fit). The owner will send
+   pictures of the friends for their models; until then they are stand-in figures.
 
-**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`). Stage 12 (the dialog engine `talk.js` and its box `talkbox.js`; Gus at Bucket Hardware and Ray-Ray with the seeds, `shops.js`; what is spent comes off the day on sleeping). Stage 13 (growing: `grow.js`, the grow room screen `growroom.js` at his own door; pots, soil, seeds, water, harvest, baggies and jars; plants grow on the day's clock and overnight). Stage 14 (selling: `deals.js`, the door `knock.js`, the phone's Messages `messages.js`; a free sample wins a customer, they text, he answers or counters, and hands it over at their door). Stage 16 (the studio: Dez at The Booth, `booth.js` and its screen `boothbox.js`; a falling-block game of our own with nine pieces, 24 bars to a song; the save counts songs recorded as `cut`, which stage 17 turns into unlocked songs).
+**What the channel is:** an auto-generated topic channel, with no upload list. Its tracks were found by search: 127
+songs (`b333ps/data/songs.json`), 44 of them with friends on them (ten friends). The search may have missed some.
+
+**Still open:**
+10. **Where the audio is kept.** 127 songs is about 400 MB: too big for the repository. It wants its own deployed
+    asset folder, as the other games' big files have. Not yet agreed, so nothing is downloaded and nothing plays.
+
+**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`). Stage 12 (the dialog engine `talk.js` and its box `talkbox.js`; Gus at Bucket Hardware and Ray-Ray with the seeds, `shops.js`; what is spent comes off the day on sleeping). Stage 13 (growing: `grow.js`, the grow room screen `growroom.js` at his own door; pots, soil, seeds, water, harvest, baggies and jars; plants grow on the day's clock and overnight). Stage 14 (selling: `deals.js`, the door `knock.js`, the phone's Messages `messages.js`; a free sample wins a customer, they text, he answers or counters, and hands it over at their door). Stage 16 (the studio: Dez at The Booth, `booth.js` and its screen `boothbox.js`; a falling-block game of our own with nine pieces, 24 bars to a song; the save counts songs recorded as `cut`, which stage 17 turns into unlocked songs). Stage 17, first half (the songs told apart: `songs.js`, `data/songs.json`; the friends, `friends.js`; the phone's Music list, `musiclist.js`; Dez names the song a session records). Playing them waits on answer 10.
 
 ## 10. Stages (one PR each, each with tests)
 
