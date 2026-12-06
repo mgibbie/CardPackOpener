@@ -45,6 +45,7 @@ export const leftWith = (cat, got, name) => cat.feats.filter((s) => !got.has(s.i
 
 /** A friend made from the owner's picture of them (the pictures themselves are not kept here). The others are stand-ins. */
 const LOOKS = Object.freeze({
+	Hiker: Object.freeze({ sex: 'm', look: Object.freeze({ skin: '#e6b8a0', hair: '#3a2a22', style: 'fringe', beard: '#2f221c', eyes: '#5a3d28', glasses: 'frames', top: '#9db4dc', hood: '#b9bcc9', print: '#e8553a', legs: '#2f3848', tall: 1.02, wide: 1.02 }) }),
 	Hearteyez: Object.freeze({ sex: 'm', look: Object.freeze({ skin: '#d9a57c', hair: '#1c1d21', style: 'cathat', hat: '#efede6', eyes: '#6b4423', mask: '#17181c', top: '#f2f0ea', legs: '#b3a47c', short: true, pendant: '#d8322a', tall: 1.04, wide: 1.08, glasses: false }) }),
 });
 const SKIN = ['#f4d3b3', '#e8bd96', '#d2a074', '#a9744c', '#7d5638'], HAIR = ['#2a1d14', '#4a3526', '#17171a', '#7a5a35', '#a2472b'], TOPS = ['#e0484d', '#3d8f8a', '#f2c230', '#8a5ac9', '#e8e4da', '#2f3640', '#ff8a3d', '#4a8fc9'], STYLE = ['short', 'buzz', 'side', 'cap', 'curly'];
