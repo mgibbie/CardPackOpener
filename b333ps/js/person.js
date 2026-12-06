@@ -69,6 +69,13 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	const style = L.style;
 	if (style === 'cap') { cap(0.158, L.top, 0.46); add(slab(0.22, 0.02, 0.15), L.top, 0, HY + 0.075, 0.2); add(slab(0.3, 0.07, 0.1), L.hair, 0, HY - 0.04, -0.11); }
 	else if (style === 'buzz') cap(0.154, L.hair, 0.45);
+	else if (style === 'cathat') {
+		// a crocheted hat of squares, pulled down, with two ears: pale, with dark and grey squares worked round it
+		const pale = L.hat || '#efede6';
+		cap(0.17, pale, 0.6);
+		for (let ring = 0; ring < 3; ring++) for (let i = 0; i < 9; i++) { const a = (i + ring * 0.5) / 9 * Math.PI * 2, y = HY + 0.015 + ring * 0.062, rad = 0.166 - ring * 0.022 - (ring === 2 ? 0.03 : 0); add(ball(0.034), (i + ring) % 3 === 0 ? '#8e9096' : (i + ring) % 3 === 1 ? '#1c1d21' : pale, Math.sin(a) * rad * 0.96, y, Math.cos(a) * rad - 0.012, 1, 0.8, 1); }
+		for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(0.004, 0.055, 0.12, 6), pale, s * 0.098, HY + 0.215, -0.012); add(ball(0.03), '#1c1d21', s * 0.098, HY + 0.2, 0.012, 1, 1, 0.5); }
+	}
 	else if (style === 'curly') { cap(0.156, L.hair, 0.5); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(ball(0.062), L.hair, Math.sin(a) * 0.115, HY + 0.11 + (i % 2) * 0.03, Math.cos(a) * 0.1 - 0.03); } add(ball(0.07), L.hair, 0, HY + 0.17, -0.02); }
 	else {
 		cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);
@@ -78,6 +85,19 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 		if (style === 'tail') { add(ball(0.05), L.hair, 0, HY + 0.07, -0.17); add(tube(0.04, 0.02, 0.3), L.hair, 0, HY - 0.08, -0.2, 1, 1, 1, 0.25); }
 		if (style === 'bun') add(ball(0.075), L.hair, 0, HY + 0.17, -0.09);
 	}
+	// a covering over the nose, mouth and neck (a knitted one: a few pale stitches worked into it)
+	if (L.mask) {
+		add(ball(0.158), L.mask, 0, HY - 0.075, 0.006, 0.97, 0.5, 1.03); add(tube(0.085, 0.105, 0.15), L.mask, 0, 1.5, 0);
+		for (const [x, y] of [[-0.06, -0.06], [0.055, -0.085], [0, -0.03], [0.02, -0.12]]) add(ball(0.016), '#f1efe8', x, HY + y, 0.156 - Math.abs(x) * 0.35, 1, 1, 0.5);
+	}
+	// short sleeves: the arm that hangs is bare below the elbow
+	if (L.short) add(tube(0.047, 0.042, 0.3), L.skin, -(sh + 0.045), 1.0, 0, 1.06, 1, 1.06);
+	// something hung round the neck on a strap
+	if (L.pendant) {
+		const front = hip * 0.62 + 0.03;
+		for (const s of [-1, 1]) add(slab(0.016, 0.36, 0.012), '#1c1d21', s * 0.03, 1.31, front - 0.012);
+		add(slab(0.1, 0.15, 0.035), L.pendant, 0, 1.08, front + 0.01); add(slab(0.07, 0.03, 0.01), '#b9c2c9', 0, 1.045, front + 0.03); add(slab(0.035, 0.06, 0.02), '#1c1d21', 0.075, 1.13, front);
+	}
 	const geo = new THREE.BufferGeometry();
 	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
 	const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), body = new THREE.Mesh(geo, mat);
@@ -86,6 +106,7 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	{
 		const sleeve = tube(0.045, 0.052, 0.5), hand = ball(0.055), put = (g, colour, y) => { c.set(colour); const at = ap.length / 3, p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { ap.push(p.getX(i), p.getY(i) + y, p.getZ(i)); an.push(n.getX(i), n.getY(i), n.getZ(i)); ac.push(c.r, c.g, c.b); } for (const i of g.index.array) ai.push(i + at); g.dispose(); parts++; };
 		put(sleeve, L.top, 0.25); put(hand, L.skin, 0.54);
+		if (L.short) { const fore = new THREE.CylinderGeometry(0.047, 0.05, 0.28, 9); fore.scale(1.06, 1, 1.06); put(fore, L.skin, 0.37); }   // (bare below the elbow)
 	}
 	const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3)); ag.setAttribute('normal', new THREE.Float32BufferAttribute(an, 3)); ag.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3)); ag.setIndex(ai);
 	const arm = new THREE.Mesh(ag, mat); arm.position.set(sh + 0.045, 1.4, 0);

@@ -43,6 +43,10 @@ export function nextFor(cat, got, crew = []) {
 }
 export const leftWith = (cat, got, name) => cat.feats.filter((s) => !got.has(s.id) && s.feat.includes(name)).length;
 
+/** A friend made from the owner's picture of them (the pictures themselves are not kept here). The others are stand-ins. */
+const LOOKS = Object.freeze({
+	Hearteyez: Object.freeze({ sex: 'm', look: Object.freeze({ skin: '#d9a57c', hair: '#1c1d21', style: 'cathat', hat: '#efede6', mask: '#17181c', top: '#f2f0ea', legs: '#b3a47c', short: true, pendant: '#d8322a', tall: 1.04, wide: 1.08, glasses: false }) }),
+});
 const SKIN = ['#f4d3b3', '#e8bd96', '#d2a074', '#a9744c', '#7d5638'], HAIR = ['#2a1d14', '#4a3526', '#17171a', '#7a5a35', '#a2472b'], TOPS = ['#e0484d', '#3d8f8a', '#f2c230', '#8a5ac9', '#e8e4da', '#2f3640', '#ff8a3d', '#4a8fc9'], STYLE = ['short', 'buzz', 'side', 'cap', 'curly'];
 /** Each friend waits on the steps of a triple-decker of their own, some way from home. (Their looks are stand-ins: the owner is sending pictures.) */
 export function planArtists(cat, plan, P, taken = []) {
@@ -54,7 +58,8 @@ export function planArtists(cat, plan, P, taken = []) {
 		for (let tries = 0; tries < 300 && !pick; tries++) { const q = spots[Math.floor(r() * spots.length)]; if (!q || used.has(q.i)) continue; const d = doorOf(B[q.i]); if (tries < 200 && out.some((o) => Math.hypot(o.door.x - d.x, o.door.z - d.z) < 120)) continue; pick = q; }
 		if (!pick) break;
 		used.add(pick.i); const d = doorOf(B[pick.i]), pickOf = (list) => list[Math.floor(r() * list.length)];
-		out.push(Object.freeze({ name, b: pick.i, door: Object.freeze({ x: d.x, z: d.z }), yaw: B[pick.i].yaw, sex: 'm', look: Object.freeze({ skin: pickOf(SKIN), hair: pickOf(HAIR), style: pickOf(STYLE), top: pickOf(TOPS), legs: '#2a2f38', tall: 0.95 + r() * 0.12, wide: 0.92 + r() * 0.2, glasses: r() < 0.25 }) }));
+		const standIn = Object.freeze({ skin: pickOf(SKIN), hair: pickOf(HAIR), style: pickOf(STYLE), top: pickOf(TOPS), legs: '#2a2f38', tall: 0.95 + r() * 0.12, wide: 0.92 + r() * 0.2, glasses: r() < 0.25 });   // (worked out even for someone with a look of their own: so that the others' stay as they were)
+		out.push(Object.freeze({ name, b: pick.i, door: Object.freeze({ x: d.x, z: d.z }), yaw: B[pick.i].yaw, sex: LOOKS[name] ? LOOKS[name].sex : 'm', made: !!LOOKS[name], look: LOOKS[name] ? LOOKS[name].look : standIn }));
 	}
 	return out;
 }
