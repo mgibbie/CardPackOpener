@@ -33,6 +33,11 @@ export function pedShapes(THREE) {
 	};
 }
 
+// A look may also say, for the friends on his songs (each made from the owner's picture of them): style 'cathat' (a
+// crocheted hat with ears; hat: its colour) or 'fringe' (hair cut straight across the brow); eyes (their colour);
+// glasses 'frames' (dark frames, clear lenses); beard (its colour); mask (a covering over nose, mouth and neck);
+// short (short sleeves); pendant (something hung round the neck); hood (a hooded top's hood, strings and pocket);
+// print (blossoms of that colour across the chest).
 export function makePerson(THREE, look = {}, sex = 'm') {
 	const L = { skin: '#e8bd96', hair: '#4a3526', style: sex === 'f' ? 'long' : 'short', top: '#4a8fc9', legs: '#3b4a63', tall: 1, wide: 1, glasses: false, skirt: false, ...look };
 	const pos = [], nor = [], col = [], idx = [], c = new THREE.Color(), M = new THREE.Matrix4(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();
@@ -64,7 +69,8 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	add(ball(0.15), L.skin, 0, HY, 0, 0.94, 1.1, 1);
 	// (the eyes: dark dots; or, where a look says their colour, the white of the eye with that colour in it)
 	for (const s of [-1, 1]) { if (L.eyes) { add(slab(0.044, 0.03, 0.016), '#f3f1ec', s * 0.052, HY + 0.02, 0.14); add(slab(0.024, 0.026, 0.016), L.eyes, s * 0.052, HY + 0.02, 0.146); add(slab(0.01, 0.012, 0.016), '#141416', s * 0.052, HY + 0.02, 0.149); } else add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143); }
-	if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
+	if (L.glasses === 'frames') { for (const s of [-1, 1]) { add(slab(0.092, 0.066, 0.012), '#141416', s * 0.056, HY + 0.02, 0.15); add(slab(0.07, 0.044, 0.014), '#cfdbe6', s * 0.056, HY + 0.02, 0.151); add(slab(0.022, 0.024, 0.016), L.eyes || '#3a2a1c', s * 0.056, HY + 0.02, 0.153); } add(slab(0.03, 0.012, 0.012), '#141416', 0, HY + 0.03, 0.15); }   // (dark frames round clear lenses: the eyes show through)
+	else if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
 	// the hair: a cap of it over the top and back of the head, and then how it is worn
 	const cap = (r, colour, down = 0.5) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, -0.22);
 	const style = L.style;
@@ -81,12 +87,27 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	else {
 		cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);
 		if (style === 'side') add(slab(0.2, 0.05, 0.08), L.hair, 0.04, HY + 0.13, 0.11, 1, 1, 1, 0.3);            // swept across the brow
+		if (style === 'fringe') { add(slab(0.24, 0.05, 0.07), L.hair, 0, HY + 0.105, 0.115, 1, 1, 1, 0.25); for (const s of [-1, 1]) add(slab(0.03, 0.09, 0.12), L.hair, s * 0.135, HY + 0.07, 0.03); }   // cut straight across the brow, and short at the sides
 		if (style === 'long') { add(slab(0.3, 0.42, 0.09), L.hair, 0, HY - 0.16, -0.12); for (const s of [-1, 1]) add(slab(0.05, 0.3, 0.14), L.hair, s * 0.14, HY - 0.1, -0.04); }
 		if (style === 'bob') { add(slab(0.31, 0.2, 0.1), L.hair, 0, HY - 0.05, -0.11); for (const s of [-1, 1]) add(slab(0.05, 0.2, 0.17), L.hair, s * 0.145, HY - 0.04, -0.03); }
 		if (style === 'tail') { add(ball(0.05), L.hair, 0, HY + 0.07, -0.17); add(tube(0.04, 0.02, 0.3), L.hair, 0, HY - 0.08, -0.2, 1, 1, 1, 0.25); }
 		if (style === 'bun') add(ball(0.075), L.hair, 0, HY + 0.17, -0.09);
 	}
 	// a covering over the nose, mouth and neck (a knitted one: a few pale stitches worked into it)
+	// a full beard: along the jaw from ear to ear, over the chin and the lip
+	if (L.beard) {
+		add(ball(0.152), L.beard, 0, HY - 0.085, 0.012, 0.98, 0.52, 1.02); add(slab(0.11, 0.022, 0.02), L.beard, 0, HY - 0.035, 0.142);
+		for (const s of [-1, 1]) add(slab(0.03, 0.12, 0.1), L.beard, s * 0.133, HY - 0.03, 0.035);
+		add(slab(0.06, 0.018, 0.02), '#b9836a', 0, HY - 0.062, 0.15);   // (the mouth, in the middle of it)
+	}
+	// a hood down behind the neck, its strings in front, and a pocket across the front (a hooded top)
+	if (L.hood) {
+		add(ball(0.17), L.hood, 0, 1.47, -0.1, 1.05, 0.5, 0.8); add(tube(0.1, 0.13, 0.07), L.hood, 0, 1.5, 0, 1.25, 1, 1.1);
+		for (const s of [-1, 1]) add(slab(0.012, 0.16, 0.012), '#e9eaee', s * 0.045, 1.36, hip * 0.62 + 0.03);
+		add(slab(sh * 1.1, 0.1, 0.03), L.hood, 0, 0.95, hip * 0.62 + 0.012);
+	}
+	// a print across the chest: blossoms of that colour on a dark branch
+	if (L.print) { const front = sh * 0.62 + 0.004; for (const [x, y, r] of [[-0.02, 1.2, 0.03], [0.05, 1.27, 0.026], [0.09, 1.16, 0.03], [0.0, 1.1, 0.024], [0.07, 1.05, 0.028], [-0.06, 1.13, 0.02], [0.03, 1.33, 0.02]]) add(ball(r), L.print, x, y, front - Math.abs(x) * 0.12, 1, 1, 0.35); add(slab(0.012, 0.3, 0.01), '#3b3f4c', 0.035, 1.17, front); }
 	if (L.mask) {
 		add(ball(0.158), L.mask, 0, HY - 0.075, 0.006, 0.97, 0.5, 1.03); add(tube(0.085, 0.105, 0.15), L.mask, 0, 1.5, 0);
 		for (const [x, y] of [[-0.06, -0.06], [0.055, -0.085], [0, -0.03], [0.02, -0.12]]) add(ball(0.016), '#f1efe8', x, HY + y, 0.156 - Math.abs(x) * 0.35, 1, 1, 0.5);
