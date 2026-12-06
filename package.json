@@ -19,6 +19,7 @@
     "normalize-cards": "node tools/normalize-cards.mjs",
     "prepare": "git config core.hooksPath tools/githooks || true",
     "deploy-micatro-mods": "node tools/micatro/stage_mod_assets.mjs && cd .micatromods && npx wrangler pages deploy . --project-name magepunk-micatromods --branch main --commit-dirty=true",
+    "deploy-b333ps-audio": "cd b333ps/audio && npx wrangler pages deploy . --project-name magepunk-b333ps-audio --branch main --commit-dirty=true",
     "deploy-micasurvivor": "node tools/micasurvivor/stage_assets.mjs && cd .micasurvivor && npx wrangler pages deploy . --project-name magepunk-micasurvivor --branch main --commit-dirty=true"
   }
 }
