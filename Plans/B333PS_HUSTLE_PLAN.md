@@ -28,7 +28,7 @@ in this pass and it should be checked before we lean on it.
 - **Packaging.** Small orders want baggies; jars hold more. A customer will not always take a jar for a small order.
 - **Growth.** Ranks (11, in tiers) unlock gear and regions. One **dealer** per region can be hired; he serves up to
   eight customers for a 20% cut. **Suppliers** unlock with regions. The end state is a chain that runs itself.
-- **Police.** Being found with product, or out after curfew, is the risk.
+- **Police.** Being found with product, or out after curfew, is the risk. (We do not take this: section 9, answer 3.)
 
 ## 2. What we take, and what we do not
 
@@ -110,21 +110,24 @@ actively, and the game is public.
   starter or not).
 - **This breaks a house rule on purpose:** the site's kit says button sounds and no music. This game gets music
   because the owner asked for it; I will record that as the owner's exception.
-- **Where the files come from:** see the first question below. I have not downloaded anything.
+- **Where the files come from:** the owner's own YouTube channel (section 9, answer 1). Nothing is downloaded yet.
 
-## 9. What I need from the owner
+## 9. Decisions
 
-1. **The songs.** Are all of them yours to put in a public game (the recordings, the beats, any samples, any
-   featured artists)? And can you give me the original files? I would rather not take them off YouTube: its terms
-   forbid downloading, the audio is recompressed, and I cannot tell from a video who owns the beat.
-2. **How the hustle sits with Uber Eats.** A side business beside deliveries, the new main game, or a separate mode?
-3. **Police.** Today it is tickets only (your decision). Does carrying product add risk, and how much?
-4. **The grow room:** a screen first (weeks sooner), or a 3D room you walk round?
-5. **Real brands.** The game is public with real business names, by your decision. Adding drug dealing changes
-   what those names sit beside. I am raising it once because the facts changed; say "keep them" and I will not
-   raise it again.
+**Answered (owner, 2026-12-06):**
+1. **The songs are all the owner's** (recordings, beats, samples), and they are to be taken from his own YouTube
+   channel. I said that YouTube's terms forbid downloading even one's own uploads and that the audio is
+   recompressed; this was the answer. I still need the channel's address.
+2. **A side hustle.** Deliveries stay the main loop; weed is a second income run from home, with the same
+   customers, phone and day.
+3. **Police: nothing new.** Tickets only, as now. Carrying product adds no risk.
+4. **The grow room is a screen first**, like the garage. A 3D room may replace it later.
+
+**Still open:**
+5. **Real brands.** The game is public with real business names, by the owner's decision. Adding drug dealing
+   changes what those names sit beside. Raised once because the facts changed; on "keep them" it is not raised again.
 6. **Strain and effect names:** edit my drafts, or send your own.
-7. **Which songs are starters,** and how many there are in all.
+7. **The channel's address, which songs are starters,** and whether every upload counts as a song (or only some).
 
 ## 10. Stages (one PR each, each with tests)
 
@@ -132,14 +135,14 @@ actively, and the game is public.
 |---|---|---|
 | 11 | Inventory, the boot, the save fields | nothing |
 | 12 | Dialog engine; the hardware clerk and the supplier | nothing |
-| 13 | Growing: pots, water, harvest, packing | question 4 |
-| 14 | Customers: samples, Messages, orders, counter-offers | questions 2, 3, 5 |
+| 13 | Growing: pots, water, harvest, packing | nothing (a screen) |
+| 14 | Customers: samples, Messages, orders, counter-offers | question 5 |
 | 15 | Strains, effects and mixing | question 6 |
 | 16 | The studio game | nothing |
-| 17 | The music player and unlocks | questions 1, 7 |
+| 17 | The music player and unlocks | question 7 |
 | 18 | Dealers, suppliers, tuning from play | play |
 
-Stages 11, 12 and 16 need no answers and can start at once.
+Stages 11, 12, 13 and 16 need no more answers and can start when the owner says build.
 
 ## 11. Risks
 
