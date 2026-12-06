@@ -34,3 +34,5 @@ tools/micasurvivor/__pycache__/
 
 # test screenshots written next to the suites (never commit)
 overworld/tests/*.png
+# b333ps simulator: the songs (deployed to their own Pages project, magepunk-b333ps-audio: npm run deploy-b333ps-audio)
+b333ps/audio/
