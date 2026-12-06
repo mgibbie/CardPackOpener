@@ -1,6 +1,7 @@
 // b333ps_hustlepage_test.mjs — b333ps simulator, on the page: the hustle (Plans/B333PS_HUSTLE_PLAN.md), stage by stage.
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
+//   stage 16   the studio: Dez books a session; the falling-block game by keyboard and controller; the 24th bar is a song
 //   stage 14   selling: a sample at a door, the text on Messages, a counter-offer, the hand-over, the money
 //   stage 13   the grow room at his own door: set up a pot, fill, plant, water, watch it grow, harvest, pack; sleeping
 //   stage 12   the people he buys from: the act button talks at their door; buying pays and gives; walking away
@@ -100,7 +101,7 @@ try {
 	const talking = await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const readTalk = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-talk'); return { open: C.talkBox.isOpen(), who: el.querySelector('.b3-talk-who').textContent, says: el.querySelector('.b3-talk-says').textContent, picks: [...el.querySelectorAll('.b3-talk-pick')].map((b) => b.textContent), focus: (el.querySelector('.b3-focus') || {}).textContent, told: el.querySelector('.b3-talk-told').textContent, wallet: C.purse(), spent: C.spent(), kit: C.kit().inv, modal: C.place.modal() }; });
 	const t0 = await readTalk();
-	A(sh.shops.length === 2 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 4 && t0.focus === 'Growing gear' && t0.modal, 'two people to buy from on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
+	A(sh.shops.length === 3 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 4 && t0.focus === 'Growing gear' && t0.modal, 'three people to deal with on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
 	await d.page.keyboard.press('KeyZ'); await sleep(150);
 	const t1 = await readTalk();
 	await d.page.keyboard.press('KeyZ'); await sleep(150);
@@ -188,12 +189,39 @@ try {
 	const texted = await waitFor(() => d.F(() => window.__b333psCity.deals().open.length === 1), 8000), popped = await d.F(() => document.getElementById('b3-pop').textContent);
 	await d.F(() => { const C = window.__b333psCity; const g = C.deals(); g.open = []; g.wait = 90000; C.deals(g); C.getIn(); });
 	A(texted && popped.startsWith('Text from ' + who14.first + ': '), 'left to itself, a customer who lives here texts an order ("' + popped + '")');
+	// ---------- stage 16: the studio. Dez books a session; the falling-block game; 24 bars is a song
+	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'studio'); C.orders.earned += 100; C.getOut(); C.walker.put(s.door.x, s.door.z, 0); });
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Dez'), 4000);
+	const st0 = await d.F(() => ({ cut: window.__b333psCity.cut(), spent: window.__b333psCity.spent() }));
+	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
+	const dz = await readTalk();
+	await d.page.keyboard.press('KeyZ');
+	const inBooth = await waitFor(() => d.F(() => window.__b333psCity.booth.isOpen() && !window.__b333psCity.talkBox.isOpen()), 4000);
+	const readBooth = () => d.F(() => { const C = window.__b333psCity, G = C.booth.game, el = document.getElementById('b3-booth'); return { open: C.booth.isOpen(), bars: el.querySelector('.b3-booth-bars').textContent, note: el.querySelector('.b3-note').textContent, quit: el.querySelector('.b3-booth-quit').textContent, x: G && G.piece ? G.piece.x : null, r: G && G.piece ? G.piece.r : null, k: G && G.piece ? G.piece.k : null, t: G ? G.t : 0, filled: G ? G.board.flat().filter(Boolean).length : 0, won: !!(G && G.won), over: !!(G && G.over), modal: C.place.modal(), drawn: (() => { const cv = el.querySelector('.b3-booth-cv'), px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 0; i < px.length; i += 16) if (px[i] > 120 || px[i + 1] > 120 || px[i + 2] > 120) n++; return n; })() }; });
+	const b0 = await readBooth();
+	A(dz.who === 'Dez' && dz.picks[0] === 'Book a session · $40' && inBooth && b0.modal && b0.bars === 'Bar 0 of 24' && b0.x !== null && b0.drawn > 20 && (await d.F(() => window.__b333psCity.spent())) === st0.spent + 40, 'Dez books a session for $40 and The Booth opens: an empty tape, a piece falling, "Bar 0 of 24"', J(b0));
+	await d.page.keyboard.press('ArrowLeft'); await d.page.keyboard.press('ArrowLeft'); const b1 = await readBooth();
+	await d.page.keyboard.press('ArrowRight'); const b2 = await readBooth();
+	await d.page.keyboard.press('KeyZ'); const b3 = await readBooth();
+	await d.pad(1, true); await sleep(150); await d.pad(1, false); await sleep(100); const b3b = await readBooth();
+	await d.page.keyboard.press('ArrowUp'); await sleep(200); const b4 = await readBooth();
+	A(b1.x === b0.x - 2 && b2.x === b1.x + 1 && b3.r === 1 && b3b.r === 2 && b4.filled >= 3 && b4.t > b0.t && (b4.k !== b0.k || b4.filled > 0), 'Left, Left and Right move it; Z and the controller turn it; Up drops it, and the next piece comes; the tape runs by itself', J([b0.x, b1.x, b2.x, b3.r, b3b.r, b4.filled]));
+	// cancel asks first; then a won session: the last bar is laid by a real drop
+	await d.page.keyboard.press('KeyX'); const q1 = await readBooth();
+	A(q1.open && q1.quit === 'Sure? The take is lost', 'X asks before walking out: the take would be lost');
+	await d.F(() => { const G = window.__b333psCity.booth.game; G.board.forEach((row) => row.fill(0)); const land = G.cells({ ...G.piece, y: G.shadow() }), low = Math.max(...land.map((c) => c[1])), holes = land.filter((c) => c[1] === low).map((c) => c[0]); G.bars = 23; G.board[19] = Array.from({ length: 10 }, (q, x) => (holes.includes(x) ? 0 : 1)); });
+	await d.page.keyboard.press('ArrowUp');
+	const wonIt = await waitFor(() => d.F(() => window.__b333psCity.booth.game && window.__b333psCity.booth.game.won && document.querySelector('#b3-booth .b3-booth-quit').textContent === 'Leave the booth' && document.querySelector('#b3-booth .b3-booth-bars').textContent === 'Bar 24 of 24'), 4000), b5 = await readBooth();
+	await d.page.keyboard.press('KeyZ'); await sleep(250);
+	const st1 = await d.F(() => ({ cut: window.__b333psCity.cut(), open: window.__b333psCity.booth.isOpen(), modal: window.__b333psCity.place.modal(), pop: document.getElementById('b3-pop').textContent }));
+	await d.F(() => window.__b333psCity.getIn());
+	A(wonIt && b5.bars === 'Bar 24 of 24' && /That's a wrap/.test(b5.note) && b5.quit === 'Leave the booth' && st1.cut === st0.cut + 1 && !st1.open && !st1.modal && /^Song recorded! That is 1 in the can/.test(st1.pop), 'the 24th bar: "That\'s a wrap", and leaving the booth he has a song recorded', J([b5, st1]));
 	// ---------- kept: reload the page and it is all still there
 	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow()), dealBefore = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
-	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent()), growAfter = await d.F(() => window.__b333psCity.grow()), dealAfter = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
-	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 3 && spentAfter === 48 && J(growAfter) === J(growBefore) && growAfter.pots === 4 && J(dealAfter.deals.cust) === J(dealBefore.deals.cust) && dealAfter.made === dealBefore.made && dealAfter.made >= 50, 'the page reloaded: what he carried, the boot, the pots, his customers, and what he has spent and made today are still there', J(after));
+	const after = await d.F(() => window.__b333psCity.kit()), spentAfter = await d.F(() => window.__b333psCity.spent()), cutAfter = await d.F(() => window.__b333psCity.cut()), growAfter = await d.F(() => window.__b333psCity.grow()), dealAfter = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));
+	A(J(after.inv) === J(before.inv) && J(after.boot) === J(before.boot) && after.boot.length === 3 && after.inv.length === before.inv.length && after.inv.length >= 3 && spentAfter === 88 && cutAfter === 1 && J(growAfter) === J(growBefore) && growAfter.pots === 4 && J(dealAfter.deals.cust) === J(dealBefore.deals.cust) && dealAfter.made === dealBefore.made && dealAfter.made >= 50, 'the page reloaded: what he carried, the boot, the pots, his customers, and what he has spent and made today are still there', J(after));
 	// ---------- sleeping: the shopping comes off his money once, the pots are saved, and a watered plant grew in the night
 	await d.F(() => { const C = window.__b333psCity; C.calm(); C.grow({ pots: 3, beds: [{ strain: 'bucket', g: 100, wet: 3 * 3600, dry: 0 }, null, null] }); C.orders.now = null; C.orders.callIt(); });
 	await waitFor(() => d.F(() => { const n = window.__b333psCity.orders.now; return !!n && n.maggie === true; }), 30000);
@@ -202,8 +230,8 @@ try {
 	const dayRows = await d.F(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => tr.children[0].textContent + '|' + tr.children[1].textContent)), spentBefore = await d.F(() => window.__b333psCity.spent());
 	await d.F(() => document.getElementById('b3-day-sleep').click());
 	await waitFor(() => d.F(() => !window.__b333psCity.dayOpen()), 8000);
-	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, deal: s.deal, made: C.made(), live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
-	A(spentBefore === 48 && dayRows.includes('Spent at the shops|-$48.00') && dayRows.some((r) => /^The hustle\|\+\$\d+\.\d\d$/.test(r)) && Object.keys(slept.deal.cust).length === 1 && slept.made === 0 && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
+	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, deal: s.deal, cut: s.cut, made: C.made(), live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
+	A(spentBefore === 88 && dayRows.includes('Spent at the shops|-$88.00') && slept.cut === 1 && dayRows.some((r) => /^The hustle\|\+\$\d+\.\d\d$/.test(r)) && Object.keys(slept.deal.cust).length === 1 && slept.made === 0 && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
 	A(slept.grow.pots === 3 && slept.grow.beds[0].strain === 'bucket' && slept.grow.beds[0].g > 100 + 0.25 * 8 * 3600 && slept.live.beds[0].g >= slept.grow.beds[0].g && slept.inv === after.inv.length && slept.boot === 3, 'the save has the pots, the backpack and the boot; the watered plant grew in the night', J(slept.grow.beds[0]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();

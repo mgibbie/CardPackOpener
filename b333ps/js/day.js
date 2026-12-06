@@ -50,7 +50,7 @@ export function summarise(O, home) {
 /** The stars a day's total would bank. */
 export const starsFor = (total) => Math.max(0, Math.floor((total || 0) / DAY.STAR_DOLLARS));
 const ids = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && s.length < 24))].slice(0, 40) : []);
-export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: freshGrow(), deal: freshDeals() });
+export const freshSave = () => ({ v: DAY.VERSION, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], grow: freshGrow(), deal: freshDeals(), cut: 0 });
 export function readSave(j) {
 	try {
 		if (!j || typeof j !== 'object' || j.v !== DAY.VERSION || !Number.isInteger(j.day) || j.day < 1 || j.day > 1e6 || !Number.isFinite(j.cash) || j.cash < 0 || j.cash > 1e9 || !Number.isFinite(j.xp) || j.xp < 0 || j.xp > 1e9 || !Array.isArray(j.stars)) return null;
@@ -64,7 +64,9 @@ export function readSave(j) {
 			// (the pots at home, grow.js: a save from before them has two empty pots)
 			grow: readGrow(j.grow),
 			// (his customers and what they have asked for, deals.js: a save from before them has none)
-			deal: readDeals(j.deal) };
+			deal: readDeals(j.deal),
+			// (songs recorded in the studio, booth.js: a save from before it has none)
+			cut: Number.isInteger(j.cut) && j.cut > 0 ? Math.min(9999, j.cut) : 0 };
 	} catch (e) { return null; }
 }
 export function loadSave(text) { let j = null; try { j = JSON.parse(text || 'null'); } catch (e) { j = null; } return readSave(j) || freshSave(); }
@@ -72,5 +74,5 @@ export function loadSave(text) { let j = null; try { j = JSON.parse(text || 'nul
 export function furtherSave(a, b) { if (!a) return false; if (!b) return true; return a.xp !== b.xp ? a.xp > b.xp : a.day !== b.day ? a.day > b.day : a.delivered > b.delivered; }
 /** Sleeping: the day's money and experience are kept, and it is the next day. */
 export function sleep(save, sum, stars, people, bag) {
-	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total - Math.max(0, (bag && bag.spent) || 0) + Math.max(0, (bag && bag.made) || 0))),   /* (spent: what he paid in the shops today, shops.js) */ xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20), owned: (save.owned || ['hatch']).slice(), ride: save.ride || 'hatch', gear: (save.gear || []).slice(), people: readHappy({ ...(save.people || {}), ...(people || {}) }), inv: readHold((bag || save).inv, INV.SLOTS), boot: readHold((bag || save).boot, INV.BOOT), grow: readGrow((bag && bag.grow) || save.grow), deal: readDeals((bag && bag.deal) || save.deal) };
+	return { v: DAY.VERSION, day: save.day + 1, cash: quarter(Math.max(0, save.cash + sum.total - Math.max(0, (bag && bag.spent) || 0) + Math.max(0, (bag && bag.made) || 0))),   /* (spent: what he paid in the shops today, shops.js) */ xp: save.xp + sum.xp, delivered: save.delivered + sum.orders, stars: (stars || []).slice(-20), owned: (save.owned || ['hatch']).slice(), ride: save.ride || 'hatch', gear: (save.gear || []).slice(), people: readHappy({ ...(save.people || {}), ...(people || {}) }), inv: readHold((bag || save).inv, INV.SLOTS), boot: readHold((bag || save).boot, INV.BOOT), grow: readGrow((bag && bag.grow) || save.grow), deal: readDeals((bag && bag.deal) || save.deal), cut: Math.max(save.cut || 0, bag && Number.isInteger(bag.cut) && bag.cut > 0 ? Math.min(9999, bag.cut) : 0) };
 }

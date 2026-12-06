@@ -133,7 +133,7 @@ actively, and the game is public.
 **Still open:**
 8. **Which songs are starters,** and whether every upload on the channel counts as a song. Asked again at stage 17.
 
-**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`). Stage 12 (the dialog engine `talk.js` and its box `talkbox.js`; Gus at Bucket Hardware and Ray-Ray with the seeds, `shops.js`; what is spent comes off the day on sleeping). Stage 13 (growing: `grow.js`, the grow room screen `growroom.js` at his own door; pots, soil, seeds, water, harvest, baggies and jars; plants grow on the day's clock and overnight). Stage 14 (selling: `deals.js`, the door `knock.js`, the phone's Messages `messages.js`; a free sample wins a customer, they text, he answers or counters, and hands it over at their door).
+**Built:** stage 11 (inventory, the boot, the save fields: `items.js`, `inventory.js`, `backpack.js`). Stage 12 (the dialog engine `talk.js` and its box `talkbox.js`; Gus at Bucket Hardware and Ray-Ray with the seeds, `shops.js`; what is spent comes off the day on sleeping). Stage 13 (growing: `grow.js`, the grow room screen `growroom.js` at his own door; pots, soil, seeds, water, harvest, baggies and jars; plants grow on the day's clock and overnight). Stage 14 (selling: `deals.js`, the door `knock.js`, the phone's Messages `messages.js`; a free sample wins a customer, they text, he answers or counters, and hands it over at their door). Stage 16 (the studio: Dez at The Booth, `booth.js` and its screen `boothbox.js`; a falling-block game of our own with nine pieces, 24 bars to a song; the save counts songs recorded as `cut`, which stage 17 turns into unlocked songs).
 
 ## 10. Stages (one PR each, each with tests)
 
