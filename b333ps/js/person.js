@@ -4,7 +4,7 @@
 //
 //   makePerson(THREE, look, sex) -> { group, wave(t), parts, dispose() }
 //     group     stands on the ground at its own origin, facing its +Z. Two meshes: the figure, and the arm that waves
-//     wave(t)   once a frame: the arm goes to and fro
+//     wave(t)   once a frame: the arm goes to and fro          rest()   the arm hangs at their side (it is made raised)
 //     parts     how many shapes went into it (a test counts them)
 export const PERSON = Object.freeze({ HEIGHT: 1.76 });
 
@@ -62,7 +62,8 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	// the head, the eyes
 	const HY = 1.64;
 	add(ball(0.15), L.skin, 0, HY, 0, 0.94, 1.1, 1);
-	for (const s of [-1, 1]) add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143);
+	// (the eyes: dark dots; or, where a look says their colour, the white of the eye with that colour in it)
+	for (const s of [-1, 1]) { if (L.eyes) { add(slab(0.044, 0.03, 0.016), '#f3f1ec', s * 0.052, HY + 0.02, 0.14); add(slab(0.024, 0.026, 0.016), L.eyes, s * 0.052, HY + 0.02, 0.146); add(slab(0.01, 0.012, 0.016), '#141416', s * 0.052, HY + 0.02, 0.149); } else add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143); }
 	if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
 	// the hair: a cap of it over the top and back of the head, and then how it is worn
 	const cap = (r, colour, down = 0.5) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, -0.22);
@@ -72,8 +73,8 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	else if (style === 'cathat') {
 		// a crocheted hat of squares, pulled down, with two ears: pale, with dark and grey squares worked round it
 		const pale = L.hat || '#efede6';
-		cap(0.17, pale, 0.6);
-		for (let ring = 0; ring < 3; ring++) for (let i = 0; i < 9; i++) { const a = (i + ring * 0.5) / 9 * Math.PI * 2, y = HY + 0.015 + ring * 0.062, rad = 0.166 - ring * 0.022 - (ring === 2 ? 0.03 : 0); add(ball(0.034), (i + ring) % 3 === 0 ? '#8e9096' : (i + ring) % 3 === 1 ? '#1c1d21' : pale, Math.sin(a) * rad * 0.96, y, Math.cos(a) * rad - 0.012, 1, 0.8, 1); }
+		cap(0.17, pale, 0.52);   // (down to the brow: his eyes show under it)
+		for (let ring = 0; ring < 3; ring++) for (let i = 0; i < 9; i++) { const a = (i + ring * 0.5) / 9 * Math.PI * 2, y = HY + 0.062 + ring * 0.05, rad = 0.166 - ring * 0.022 - (ring === 2 ? 0.03 : 0); add(ball(0.034), (i + ring) % 3 === 0 ? '#8e9096' : (i + ring) % 3 === 1 ? '#1c1d21' : pale, Math.sin(a) * rad * 0.96, y, Math.cos(a) * rad - 0.012, 1, 0.8, 1); }
 		for (const s of [-1, 1]) { add(new THREE.CylinderGeometry(0.004, 0.055, 0.12, 6), pale, s * 0.098, HY + 0.215, -0.012); add(ball(0.03), '#1c1d21', s * 0.098, HY + 0.2, 0.012, 1, 1, 0.5); }
 	}
 	else if (style === 'curly') { cap(0.156, L.hair, 0.5); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(ball(0.062), L.hair, Math.sin(a) * 0.115, HY + 0.11 + (i % 2) * 0.03, Math.cos(a) * 0.1 - 0.03); } add(ball(0.07), L.hair, 0, HY + 0.17, -0.02); }
@@ -114,6 +115,8 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	return {
 		group, parts, arm,
 		wave(t) { arm.rotation.z = -0.55 + Math.sin(t * 7) * 0.45; },
+		/** The arm hangs at their side (someone who only stands: the wave is for a customer at their door). */
+		rest() { arm.rotation.z = Math.PI; arm.position.y = 1.4; return this; },
 		dispose() { geo.dispose(); ag.dispose(); mat.dispose(); },
 	};
 }

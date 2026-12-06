@@ -638,7 +638,7 @@ await startDrive({
 		// the home map; on foot beside one, the act button talks. What is bought is paid from all he has: the day's
 		// money and what is banked
 		const shops = AT_HOME && !WATCH ? planShops(plan, P, O.people.map((q) => q.b)) : [];
-		for (const s of shops) { const fig = makePerson(THREE, s.look, s.sex); fig.group.position.set(s.door.x - Math.cos(s.yaw) * 1.1, 0, s.door.z + Math.sin(s.yaw) * 1.1); fig.group.rotation.y = s.yaw + Math.PI; fig.group.userData.shop = s.id; scene.add(fig.group); }
+		for (const s of shops) { const fig = makePerson(THREE, s.look, s.sex).rest(); fig.group.position.set(s.door.x - Math.cos(s.yaw) * 1.1, 0, s.door.z + Math.sin(s.yaw) * 1.1); fig.group.rotation.y = s.yaw + Math.PI; fig.group.userData.shop = s.id; scene.add(fig.group); }
 		const talkEl = document.createElement('div'); talkEl.id = 'b3-talk'; talkEl.className = 'b3-overlay'; document.body.append(talkEl);
 		const talkBox = makeTalkBox({ el: talkEl, sfx, changed: () => keepStay() });
 		const wallet = () => Math.max(0, Math.round((save.cash + O.earned - (O.fines || 0) - spent + made) * 100) / 100);
@@ -655,7 +655,7 @@ await startDrive({
 		// (the friends on his songs, friends.js: each waits at a door of their own on the home map until they are asked along.
 		// Only the ones near enough to see are drawn. Their looks are stand-ins until the owner's pictures come)
 		const artists = AT_HOME && !WATCH ? planArtists(CAT, plan, P, [...O.people.map((q) => q.b), ...shops.map((s) => s.b)]) : [], artistFigs = new Map();
-		for (const a of artists) { const fig = makePerson(THREE, a.look, a.sex); fig.group.position.set(a.door.x - Math.cos(a.yaw) * 1.1, 0, a.door.z + Math.sin(a.yaw) * 1.1); fig.group.rotation.y = a.yaw + Math.PI; fig.group.userData.shop = 'artist'; fig.group.visible = false; scene.add(fig.group); artistFigs.set(a.name, fig); }
+		for (const a of artists) { const fig = makePerson(THREE, a.look, a.sex).rest(); fig.group.position.set(a.door.x - Math.cos(a.yaw) * 1.1, 0, a.door.z + Math.sin(a.yaw) * 1.1); fig.group.rotation.y = a.yaw + Math.PI; fig.group.userData.shop = 'artist'; fig.group.visible = false; scene.add(fig.group); artistFigs.set(a.name, fig); }
 		const waiting = (a) => !crew.includes(a.name) && leftWith(CAT, gotSongs(), a.name) > 0;
 		const artistBy = (who) => artists.find((a) => !crew.includes(a.name) && Math.hypot(who.x - a.door.x, who.z - a.door.z) < 3.4) || null;
 		const friendCtx = { room: CREW, left: (n) => leftWith(CAT, gotSongs(), n), crew: () => crew.slice(), join: (n) => { if (!crew.includes(n) && crew.length < CREW) crew.push(n); keepStay(); }, leave: (n) => { crew = crew.filter((q) => q !== n); keepStay(); } };
