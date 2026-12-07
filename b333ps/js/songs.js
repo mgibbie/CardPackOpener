@@ -19,12 +19,13 @@
 // plug) treat their songs like solo songs for beeps". SOLO_ONLY: those names are taken off every song as the list is
 // read, so they are nobody to pick up, and are not named on the song. A song with only them on it is his own (it comes
 // after the songs that always were: a save that counted its solo songs, `cut`, still means the same ones); a song with
-// one of them and a friend who is in the game needs that friend alone.
+// one of them and a friend who is in the game needs that friend alone. (And of Nate@Nite, the same day: "get rid of
+// him too".)
 import { doorOf } from './orders.js';
 import { rng } from './rig.js';
 
 export const CREW = 3;
-export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug']);
+export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug', 'Nate@Nite']);
 const ID = /^[A-Za-z0-9_-]{11}$/;
 export const readSongs = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && ID.test(s)))].slice(0, 400) : []);
 export const readCrew = (list, cat) => (Array.isArray(list) ? [...new Set(list.filter((n) => typeof n === 'string' && cat.artists.includes(n)))].slice(0, CREW) : []);
