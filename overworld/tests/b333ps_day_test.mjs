@@ -57,6 +57,7 @@ const deliver = (O, secs = 5) => { const n = O.accept(O.offers[0].id, you); O.ac
 	const good = day(0.5), bad = day(4), fair = day(1.2);
 	A(good.sum.orders === 2 && good.sum.earned === good.O.earned && good.sum.bonus === Math.round(good.sum.earned * DAY.BONUS * 4) / 4 && good.sum.total === good.sum.earned + good.sum.bonus && good.sum.mood === 'Happy', 'a happy Maggie adds a quarter of the day\'s earnings ($' + good.sum.earned.toFixed(2) + ' + $' + good.sum.bonus.toFixed(2) + ')', J(good.sum));
 	A(bad.sum.bonus === 0 && bad.sum.total === bad.sum.earned && fair.sum.bonus > 0 && fair.sum.bonus < good.sum.bonus, 'an annoyed one adds less, and a furious one nothing');
+	A(DAY.XP_DEAL === 4 && DY.summarise(good.O, null, 3).xp === 2 * DAY.XP.Speedy + 3 * DAY.XP_DEAL && DY.summarise(good.O, null, -2).xp === 2 * DAY.XP.Speedy && DY.summarise(good.O, null, 'x').xp === 2 * DAY.XP.Speedy, 'experience: ' + DAY.XP_DEAL + ' more for each order handed to a customer of his own (and nothing for a count that is not one)');
 	A(good.sum.xp === 2 * DAY.XP.Speedy + DAY.XP_HOME && DY.summarise(good.O, null).xp === 2 * DAY.XP.Speedy && DY.summarise(good.O, null).bonus === 0, 'experience: ' + DAY.XP.Speedy + ' for each Speedy delivery and ' + DAY.XP_HOME + ' for getting home');
 	{ const O = OR.makeOrders(R, plan, P); const n = O.accept(O.offers[0].id, you); O.act(at(n.from.door)); O.tip(1); run(O, n.par * 1.2); O.act(at(n.to.door)); A(DY.summarise(O, null).xp === DAY.XP.Normal + DAY.XP_TIP, 'a Normal one earns less, and a tip on it a little more'); }
 	// rank

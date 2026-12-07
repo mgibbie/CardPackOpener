@@ -1,7 +1,7 @@
 // b333ps/js/day.js — the day's end: what it came to, the rank it earned, and the save. (Plans/B333PS_SIMULATOR_PLAN.md
 // sections 2 and 6: "Home ends the day: you sleep, rank is awarded and the game saves.") No DOM, no three.js.
 //
-//   summarise(O, home) -> { orders, cancelled, earned, bonus, fines, tickets, total, xp, mood, rating }      the day, for its screen
+//   summarise(O, home, sold) -> { orders, cancelled, earned, bonus, fines, tickets, total, xp, mood, rating }      the day, for its screen
 //       (tickets, stage 7: fines come off the day's total; Maggie's bonus is on what was earned, not on what was left)
 //   rankOf(xp) -> { step (0 .. 23), name, tier (1 .. 3), into, need, top }                   24 steps: 8 ranks of 3
 //   loadSave(text) -> a save (a fresh one if the text is missing or not one of ours)
@@ -21,7 +21,7 @@ import { readDeals, freshDeals } from './deals.js';
 import { readSongs } from './songs.js';   // (the songs he has recorded, by which they are: stage 17)   // (his customers and their orders: stage 14)   // (the pots at home, and what is in them: stage 13)   // (what he carries and what is in the boot: Plans/B333PS_HUSTLE_PLAN.md stage 11)
 
 export const DAY = Object.freeze({
-	XP: Object.freeze({ Speedy: 10, Normal: 6, Slow: 3 }), XP_TIP: 2, XP_HOME: 5,      // experience for an order; more with a tip on it; for getting home
+	XP: Object.freeze({ Speedy: 10, Normal: 6, Slow: 3 }), XP_TIP: 2, XP_HOME: 5, XP_DEAL: 4,      // experience for an order; more with a tip on it; for getting home
 	STEP: 40, STEP_MORE: 15,                                                           // experience the first step needs, and how much more each later one does
 	BONUS: 0.25,                                                                       // the share of the day's earnings Maggie's mood can add
 	MOOD: Object.freeze({ Happy: 1, Annoyed: 0.6, Mad: 0.3, Furious: 0 }),
@@ -40,10 +40,10 @@ export function rankOf(xp) {
 	return { step, name: RANKS[Math.floor(step / 3)], tier: step % 3 + 1, into: left, need: stepNeeds(step), top: step === last };
 }
 /** The day, added up. home: what handing Maggie her order returned ({ mood }), or null if the day is not over. */
-export function summarise(O, home) {
+export function summarise(O, home, sold = 0) {
 	const mood = home ? home.mood : null, earned = O.earned;
 	const bonus = mood && earned > 0 ? quarter(earned * DAY.BONUS * DAY.MOOD[mood]) : 0;
-	let xp = home ? DAY.XP_HOME : 0;
+	let xp = (home ? DAY.XP_HOME : 0) + DAY.XP_DEAL * (Number.isInteger(sold) && sold > 0 ? Math.min(sold, 999) : 0);   // (sold: the orders he handed to his own customers today, deals.js: they count toward his rank too)
 	for (const d of O.log) xp += DAY.XP[d.rating] + (d.tip > 0 ? DAY.XP_TIP : 0);
 	const fines = O.fines || 0;
 	return { orders: O.done, cancelled: O.cancelled, earned, bonus, fines, tickets: O.tickets || 0, total: quarter(earned + bonus - fines), xp, mood, rating: O.rating() };
