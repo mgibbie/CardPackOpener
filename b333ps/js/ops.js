@@ -18,6 +18,10 @@
 //   upgrades(ops) -> [{ id, name, says, level, max, cost (null at the top) }]
 //   buy(ops, id, wallet) -> { ok, why, cost }        (the caller takes the money)
 //   collect(ops, room) -> dollars taken from the safe (no more than room: what his pocket can still hold)
+//   THE BUZZ: his own work speeds theirs. Each order he delivers and each sale he makes by hand adds minutes of buzz, and
+//   while there is buzz the growers and dealers work at OPS.BUZZ times their pace (the stash and safe hold what they did).
+//   buzz(ops, now, what ('delivery' | 'sale')) -> minutes of buzz now left (call advance first)      buzzLeft(ops, now) -> ms
+//   rates(ops, step, now) with a now: the pace as it is at that moment, buzz and all
 //   TOWNS: the towns the operation can move into after Pawtucket, in order. Each one makes everything a quarter bigger
 //   (what is grown, what is sold, the stash, the safe), so the time the safe takes to fill stays the same.
 //   townOf(ops) -> { name, cost, n (which town it would be, 2 = the first), of } | null (he is in all of them)
@@ -39,6 +43,9 @@ export const OPS = F({
 	TOWN: 3000, TOWN_BY: 1.4,   // the first town moved into, and how much dearer each next one is
 	TOWN_MORE: 1.25,            // what each town multiplies the whole operation by
 	HOME: 'Pawtucket',
+	BUZZ: 2,                    // how much faster they all work while there is buzz
+	BUZZ_MIN: F({ delivery: 3, sale: 2 }),   // minutes of buzz for an order delivered, and for a sale by hand
+	BUZZ_MAX: 30,               // the most minutes of buzz he can have ahead of him
 	UP: F({
 		growers: F({ name: 'Hire a grower', says: 'One more person growing for you.', max: 12, cost: 300, by: 1.7 }),
 		pots: F({ name: 'More pots', says: 'One more pot for every grower.', max: 6, cost: 150, by: 1.6 }),
@@ -53,14 +60,14 @@ export const OPS = F({
 export const TOWNS = F(['Central Falls', 'Providence', 'East Providence', 'North Providence', 'Lincoln', 'Cumberland', 'Johnston', 'Cranston', 'Smithfield', 'Woonsocket', 'North Smithfield', 'Barrington', 'Warren', 'Bristol', 'Warwick', 'West Warwick', 'Scituate', 'Glocester', 'Burrillville', 'Foster', 'Coventry', 'East Greenwich', 'West Greenwich', 'North Kingstown', 'Exeter', 'Jamestown', 'Portsmouth', 'Middletown', 'Newport', 'Tiverton', 'Little Compton', 'South Kingstown', 'Narragansett', 'Richmond', 'Hopkinton', 'Charlestown', 'Westerly', 'New Shoreham']);
 const IDS = Object.keys(OPS.UP), cents = (n) => Math.round(n * 100) / 100;
 
-export const freshOps = () => ({ lv: Object.fromEntries(IDS.map((id) => [id, 0])), towns: 0, stash: 0, safe: 0, at: 0, total: 0 });
+export const freshOps = () => ({ lv: Object.fromEntries(IDS.map((id) => [id, 0])), towns: 0, buzz: 0, stash: 0, safe: 0, at: 0, total: 0 });
 export function readOps(j) {
 	const out = freshOps();
 	if (!j || typeof j !== 'object' || Array.isArray(j)) return out;
 	const num = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
 	if (j.lv && typeof j.lv === 'object') for (const id of IDS) out.lv[id] = Math.floor(num(j.lv[id], 0, OPS.UP[id].max));
 	out.towns = Math.floor(num(j.towns, 0, TOWNS.length));
-	out.at = Math.floor(num(j.at, 0, 1e14)); out.total = cents(num(j.total, 0, 1e12));
+	out.at = Math.floor(num(j.at, 0, 1e14)); out.buzz = Math.floor(num(j.buzz, 0, 1e14)); out.total = cents(num(j.total, 0, 1e12));
 	const caps = capsOf(out); out.stash = Math.round(num(j.stash, 0, caps.stashCap) * 1000) / 1000; out.safe = cents(num(j.safe, 0, caps.safeCap));
 	return out;
 }
@@ -71,19 +78,34 @@ export const salesOf = (deals) => Object.values((deals && deals.cust) || {}).red
 export const unlocked = (deals) => salesOf(deals) >= OPS.UNLOCK;
 export const strainFor = (step) => STRAINS.filter((s) => s.step <= step).reduce((best, s) => (!best || s.base > best.base ? s : best), null) || STRAINS[0];
 
-export function rates(ops, step) {
+export const buzzLeft = (ops, now) => (Number.isFinite(now) ? Math.max(0, Math.min(OPS.BUZZ_MAX * 60000, (ops.buzz || 0) - now)) : 0);
+export function buzz(ops, now, what) {
+	const add = OPS.BUZZ_MIN[what] || 0;
+	if (!(add > 0) || !Number.isFinite(now) || now <= 0) return buzzLeft(ops, now) / 60000;
+	ops.buzz = Math.floor(Math.min(now + OPS.BUZZ_MAX * 60000, now + buzzLeft(ops, now) + add * 60000));
+	return buzzLeft(ops, now) / 60000;
+}
+
+export function rates(ops, step, now = 0, pace = now > 0 && buzzLeft(ops, now) > 0 ? OPS.BUZZ : 1) {
 	const L = ops.lv, strain = strainFor(step), quality = L.skill, mult = multOf(ops);
-	const grown = L.growers * (OPS.POTS + L.pots) * OPS.POT * mult, sold = L.dealers * OPS.REACH * (1 + 0.5 * L.reach) * mult;
+	const grown = L.growers * (OPS.POTS + L.pots) * OPS.POT * mult * pace, sold = L.dealers * OPS.REACH * (1 + 0.5 * L.reach) * mult * pace;
 	const price = priceOf(strain, quality), cut = Math.max(0, OPS.CUT - OPS.CUT_LESS * L.terms), through = Math.min(grown, sold);
-	return { grown, sold, price, cut, mult, perMin: cents(through * price * (1 - cut)), ...capsOf(ops), strain, quality, short: grown === sold || !L.growers || !L.dealers ? (!L.growers ? 'growers' : !L.dealers ? 'dealers' : '') : grown < sold ? 'growers' : 'dealers' };
+	return { grown, sold, price, cut, mult, pace, perMin: cents(through * price * (1 - cut)), ...capsOf(ops), strain, quality, short: grown === sold || !L.growers || !L.dealers ? (!L.growers ? 'growers' : !L.dealers ? 'dealers' : '') : grown < sold ? 'growers' : 'dealers' };
 }
 
 /** What happened between ops.at and now: the growers fill the stash, the dealers sell from it into the safe. */
 export function advance(ops, step, now) {
 	if (!Number.isFinite(now) || now <= 0) return { bags: 0, earned: 0 };
 	if (!ops.at || now < ops.at) { ops.at = Math.floor(now); return { bags: 0, earned: 0 }; }   // (the first look, or a clock put back: nothing is owed)
-	const min = Math.min(OPS.AWAY_MS, now - ops.at) / 60000, R = rates(ops, step), each = R.price * (1 - R.cut);
+	// two stretches: the part of it with buzz (they work faster), then the rest
+	const span = Math.min(OPS.AWAY_MS, now - ops.at), hot = Math.max(0, Math.min(span, (ops.buzz || 0) - ops.at, OPS.BUZZ_MAX * 60000));
 	ops.at = Math.floor(now);
+	let bags = 0, earned = 0;
+	for (const [ms, pace] of [[hot, OPS.BUZZ], [span - hot, 1]]) if (ms > 0) { const g = stretch(ops, step, ms / 60000, pace); bags += g.bags; earned = cents(earned + g.earned); }
+	return { bags, earned };
+}
+function stretch(ops, step, min, pace) {
+	const R = rates(ops, step, 0, pace), each = R.price * (1 - R.cut);
 	if (min <= 0 || (!R.grown && !ops.stash)) return { bags: 0, earned: 0 };
 	// Selling stops when the safe is full; growing stops when the stash is. Worked out in two stretches: while the
 	// stash still has room or bags to spare (it moves at grown - sold), and after it has settled (full or empty).

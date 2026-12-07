@@ -309,6 +309,10 @@ try {
 	clock += 24 * 3600000; await d.F((t) => { window.__opsT = t; window.__b333psCity.opsWork(); }, clock); await d.settle();
 	const op4 = await d.F(() => ({ safe: window.__b333psCity.ops().safe, says: document.querySelector('#b3-ops .b3-ops-safe').textContent, stash: document.querySelector('#b3-ops .b3-ops-stash').textContent }));
 	A(op3.safe > 5 && op3.safe < 250 && op3.says === 'Safe: $' + op3.safe.toFixed(2) + ' of $250.00' && op4.safe === 250 && /full: the dealers have stopped/.test(op4.says) && /^Stash: 40 of 40 bags \(full: the growers have stopped\)$/.test(op4.stash), 'ten minutes on, there is money in the safe; a day on, the safe is full and the dealers have stopped, then the stash and the growers', J([op3, op4]));
+	// the buzz: his own work speeds theirs
+	const bz = await d.F(() => { const C = window.__b333psCity, q = (s) => document.querySelector('#b3-ops ' + s).textContent, r0 = q('.b3-ops-rate'), none = q('.b3-ops-buzz'); const left = C.opsBuzz('delivery'); C.opsBox.frame(); return { r0, none, left, r1: q('.b3-ops-rate'), says: q('.b3-ops-buzz'), buzz: C.ops().buzz - window.__opsT }; });
+	const perMin = (t) => Number(t.replace('Earning $', '').replace(' a minute', ''));
+	A(bz.none.startsWith('No buzz.') && bz.left === 3 && bz.buzz === 180000 && bz.says === 'Buzz: everyone works at double speed for 3 more minutes' && Math.abs(perMin(bz.r1) - 2 * perMin(bz.r0)) < 0.011 && perMin(bz.r0) > 0, 'an order delivered: three minutes of buzz, and the screen shows the operation earning double', J(bz));
 	// the safe is full: the phone says so. Then the next town: everything a quarter bigger
 	const town = await d.F(() => {
 		const C = window.__b333psCity; C.opsBox.close(); C.phone.open(); C.phone.frame(); const label = document.querySelector('#b3-phone .b3-ph-ops').textContent; C.phone.close(); C.opsBox.open();

@@ -210,3 +210,8 @@ town makes the whole operation a quarter bigger (grown, sold, stash, safe), so t
 before. Needs one grower and one dealer. The phone's button reads "Operation (safe full)" when the dealers have
 stopped, and the game says so once when it happens during play. His pocket tops out just under a billion (a save holds
 no more): the safe keeps what he cannot carry. Money from the operation banks no stars (stars come from deliveries).
+
+**The buzz (2026-12-07, third pass).** His own work speeds theirs: each order he delivers adds 3 minutes of buzz and
+each sale by hand 2, up to 30 minutes ahead. While there is buzz the growers and dealers work at double speed (the
+stash and the safe hold what they did). So playing the game is the fastest way to grow the idle earnings. Kept in the
+save (`ops.buzz`, the time it ends).
