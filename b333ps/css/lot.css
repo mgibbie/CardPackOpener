@@ -226,3 +226,9 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-how { text-align: left; margin: 12px 0 4px; }
 .b3-how p { color: var(--bal-text-muted, #b9c4c7); font-size: 16px; line-height: 1.25; margin: 0 0 9px; }
 .b3-how b { color: #fff; font-weight: normal; }
+
+/* the operation (opsbox.js): what it earns, the stash and the safe, and the upgrades */
+.b3-ops-rate { color: #7be08a; font-size: 20px; }
+.b3-ops-short { color: #ffb86b !important; }
+.b3-ops-safe, .b3-ops-stash { color: #ffe066 !important; }
+.b3-ops-body { max-height: 62vh; overflow-y: auto; }

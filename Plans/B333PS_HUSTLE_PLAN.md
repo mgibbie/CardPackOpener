@@ -181,3 +181,25 @@ Stages 11, 12, 13 and 16 need no more answers and can start when the owner says 
 - Deals and counter-offers: https://gamerblurb.com/articles/schedule-1-counter-offer-guide ,
   https://www.pcgamer.com/games/sim/you-may-act-like-walter-white-and-look-like-rick-and-morty-but-this-drug-dealer-sim-blowing-up-on-steam-isnt-just-a-goofy-meme-game
 - The game's own page: https://store.steampowered.com/app/3164500/Schedule_I/
+
+## 19. The operation: the idle phase (owner, 2026-12-07)
+
+Owner: "once you have growers & dealers I want to transition into almost like an idle game post game phase where you
+keep working to upgrade your idle earnings from the growing/dealing". Built in one go (rules `b333ps/js/ops.js`,
+screen `opsbox.js`, tests `b333ps_ops_test`, `b333ps_hustlepage_test`). This replaces the old stage 18 (dealers).
+
+- **When it opens:** after 10 sales made by hand (`OPS.UNLOCK`). Then "Operation" is on the phone.
+- **Growers** fill a stash with bags (each: 2 pots, a quarter of a bag a minute per pot). They grow the dearest strain
+  his rank can grow, so delivering (which raises rank) still raises what the operation earns.
+- **Dealers** sell from the stash (half a bag a minute each) and put the money, less their cut (30%), in a safe.
+- **The real clock:** it runs whether the game is open or not, up to 12 hours at a go. A full safe stops the dealers;
+  a full stash stops the growers. So the loop is: come back, collect, spend it on the next upgrade.
+- **Seven upgrades**, each dearer than the last: hire a grower (12), more pots (6), train the growers (3: better
+  bags, dearer), hire a dealer (12), more customers per dealer (8), better terms (5: the cut falls 4% each), a bigger
+  safe (10: doubles).
+- The screen says which side holds the other back ("More is grown than your dealers can sell").
+- Money collected counts as the day's hustle money (in his pocket at once, banked on sleeping). No experience for it.
+- Kept in the save (`ops`), in the kept day, and across maps.
+
+Not built: named growers and dealers (they are numbers), anything that can go wrong (a bust, a thief: the owner said
+police stay tickets only), prestige. Every number is a first guess.

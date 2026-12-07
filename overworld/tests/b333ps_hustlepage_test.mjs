@@ -61,7 +61,7 @@ try {
 	// ---------- from the phone
 	await d.page.keyboard.press('KeyE');
 	await waitFor(() => d.F(() => window.__b333psCity.phone.isOpen()), 4000);
-	const ph = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent));
+	const ph = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].filter((x) => !x.hidden).map((b) => b.textContent));
 	await d.F(() => document.querySelector('#b3-phone .b3-ph-bag').click());
 	const p0 = await read(), phoneShut = await d.F(() => !window.__b333psCity.phone.isOpen());
 	A(ph[0] === 'Messages' && ph[1] === 'Backpack' && ph.includes('Call it a day') && ph.indexOf('Call it a day') === ph.length - 2 && p0.open && phoneShut && p0.modal && p0.heads.join('|') === 'On you · 0 of 8|In the boot · 0 of 12' && p0.notes.join('|') === 'Nothing on you.|The boot is empty.' && p0.focus === 'Put it away', 'the phone has a Backpack button; it opens the Backpack: nothing on him, an empty boot', J([ph, p0.heads, p0.notes]));
@@ -172,7 +172,7 @@ try {
 	// their text, on the phone's Messages
 	await d.F((id) => { const C = window.__b333psCity; C.deals({ cust: { [id]: 0 }, open: [{ id: 1, who: id, strain: 'ogkush', n: 2, min: 0, pay: 50, left: 2400 }], wait: 30000, n: 1 }); C.phone.open(); }, who14.id);
 	await d.settle();
-	const mBtn = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent));
+	const mBtn = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].filter((x) => !x.hidden).map((b) => b.textContent));
 	await d.F(() => document.querySelector('#b3-phone .b3-ph-msgs').click()); await d.settle();
 	const readMsgs = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-msgs'); return { open: C.messages.isOpen(), head: el.querySelector('.b3-ph-none').textContent, rows: [...el.querySelectorAll('.b3-msg')].map((r) => [...r.querySelectorAll('.b3-pack-what > *')].map((x) => x.textContent).join('|') + '||' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), note: el.querySelector('.b3-note').textContent, focus: (el.querySelector('.b3-focus') || {}).textContent, deals: C.deals(), modal: C.place.modal() }; });
 	const m0 = await readMsgs();
@@ -226,7 +226,7 @@ try {
 	// ---------- stage 17: the songs. The starters; the Music list; a friend is picked up and a song with them recorded
 	const sg0 = await d.F(() => window.__b333psCity.songs());
 	await d.F(() => { const C = window.__b333psCity; C.phone.open(); }); await d.settle();
-	const footNow = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].map((b) => b.textContent.replace(/ \(\d+\)$/, '')));
+	const footNow = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].filter((x) => !x.hidden).map((b) => b.textContent.replace(/ \(\d+\)$/, '')));
 	await d.F(() => document.querySelector('#b3-phone .b3-ph-music').click()); await d.settle();
 	const ml = await d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-music'); return { open: C.musicList.isOpen(), head: el.querySelector('.b3-ph-none').textContent, songs: [...el.querySelectorAll('.b3-song b')].map((b) => b.textContent), friends: [...el.querySelectorAll('.b3-friend')].map((r) => r.querySelector('b').textContent + '|' + r.querySelector('span').textContent), modal: C.place.modal() }; });
 	// the car's music: off here (the test has the site's sounds off); the switch turns it on and a song is picked
@@ -284,6 +284,38 @@ try {
 	const slept = await d.F(() => { const C = window.__b333psCity, s = JSON.parse(localStorage.getItem('b333ps_save_v1')); return { spent: C.spent(), purse: C.purse(), cash: s.cash, day: s.day, grow: s.grow, deal: s.deal, songs: s.songs, crew: C.songs().crew, made: C.made(), sold: C.sold(), xp: s.xp, live: C.grow(), inv: s.inv.length, boot: s.boot.length }; });
 	A(spentBefore === 128 && dayRows.includes('Spent at the shops|-$128.00') && slept.songs.length === 2 && slept.crew.length === 0 && dayRows.some((r) => /^The hustle \(1 sale\)\|\+\$\d+\.\d\d$/.test(r)) && dayRows.some((r) => /^Experience\|\+\d+$/.test(r) && +r.split('+')[1] === slept.xp && slept.xp >= 4) && slept.sold === 0 && Object.keys(slept.deal.cust).length === 1 && slept.made === 0 && slept.spent === 0 && slept.day === 2 && slept.purse === slept.cash && slept.cash >= 0, 'the day\'s screen shows what was spent at the shops; slept on, it is taken off once and tomorrow starts with nothing spent', J([dayRows, slept]));
 	A(slept.grow.pots === 3 && slept.grow.beds[0].strain === 'bucket' && slept.grow.beds[0].g > 100 + 0.25 * 8 * 3600 && slept.live.beds[0].g >= slept.grow.beds[0].g && slept.inv === after.inv.length && slept.boot === 3, 'the save has the pots, the backpack and the boot; the watered plant grew in the night', J(slept.grow.beds[0]));
+	// ---------- the operation (ops.js): once he has sold ten times by hand, growers and dealers work for him on the clock
+	const op0 = await d.F(() => { const C = window.__b333psCity; C.phone.open(); C.phone.frame(); const b = document.querySelector('#b3-phone .b3-ph-ops'), foot = [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].filter((x) => !x.hidden).map((x) => x.textContent.replace(/ \(\d+\)$/, '')); C.phone.close(); C.opsBox.open(); const locked = document.querySelector('#b3-ops .b3-ops-body').textContent; C.opsBox.close(); return { hidden: b.hidden, foot, locked, ups: document.querySelectorAll('#b3-ops .b3-ops-up').length }; });
+	A(op0.hidden && !op0.foot.includes('Operation') && /Make 10 sales by hand first: 1 so far/.test(op0.locked) && op0.ups === 0, 'with one sale made, nobody works for him yet: no Operation on the phone, and its screen says how many sales to go', J(op0));
+	let clock = 1800000000000;
+	await d.F((t) => { const C = window.__b333psCity, D = C.deals(); for (const k of Object.keys(D.cust)) D.cust[k] = 10; C.deals(D); window.__opsT = t; C.opsClock(() => window.__opsT); C.opsWork(); C.ops().safe = 900; }, clock);
+	const purse0 = await d.F(() => window.__b333psCity.purse());
+	await d.F(() => { const C = window.__b333psCity; C.phone.open(); C.phone.frame(); }); await d.settle();
+	const foot1 = await d.F(() => [...document.querySelectorAll('#b3-phone .b3-ph-foot button')].filter((x) => !x.hidden).map((x) => x.textContent.replace(/ \(\d+\)$/, '')));
+	await d.F(() => document.querySelector('#b3-phone .b3-ph-ops').click()); await d.settle();
+	const op1 = await d.F(() => ({ open: window.__b333psCity.opsBox.isOpen(), modal: window.__b333psCity.place.modal(), rate: document.querySelector('#b3-ops .b3-ops-rate').textContent, safe: document.querySelector('#b3-ops .b3-ops-safe').textContent, ups: [...document.querySelectorAll('#b3-ops .b3-ops-up')].map((r) => r.dataset.id + ':' + r.querySelector('button').textContent) }));
+	A(J(foot1.slice(-4)) === J(['Operation', 'Regulars', 'Call it a day', 'Put it away']) && op1.open && op1.modal && op1.rate === 'Hire a grower and a dealer to start' && J(op1.ups) === J(['growers:$300', 'pots:$150', 'skill:$500', 'dealers:$300', 'reach:$200', 'terms:$400', 'safe:$200']), 'ten sales made: Operation is on the phone (Call it a day still second to last), and its screen lists seven things to spend on', J([foot1, op1]));
+	// the keys work it: Z collects the safe (the first button); Down to "Hire a grower", Z; three more Down to "Hire a dealer", Z
+	await d.page.keyboard.press('KeyZ'); await d.settle();
+	const purse1 = await d.F(() => window.__b333psCity.purse());
+	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ'); await d.settle();
+	for (let k = 0; k < 3; k++) await d.page.keyboard.press('ArrowDown');
+	await d.page.keyboard.press('KeyZ'); await d.settle();
+	const op2 = await d.F(() => ({ lv: window.__b333psCity.ops().lv, purse: window.__b333psCity.purse(), rate: document.querySelector('#b3-ops .b3-ops-rate').textContent, short: document.querySelector('#b3-ops .b3-ops-short').textContent, ups: [...document.querySelectorAll('#b3-ops .b3-ops-up')].map((r) => r.querySelector('button').textContent), made: window.__b333psCity.made(), sold: window.__b333psCity.sold() }));
+	A(purse1 === purse0 + 900 && op2.lv.growers === 1 && op2.lv.dealers === 1 && op2.purse === purse1 - 600 && /^Earning \$\d+\.\d\d a minute$/.test(op2.rate) && op2.rate !== 'Earning $0.00 a minute' && op2.short === 'Growers and dealers are matched.' && op2.ups[0] === '$510' && op2.ups[3] === '$510' && op2.made === 900 && op2.sold === 0, 'Z empties the safe into his pocket; a grower and a dealer hired with the keys: it earns by the minute, and the next of each costs more', J(op2));
+	// ten minutes of the clock: bags grown and sold, money in the safe; a day of it: the safe is full and they stop
+	clock += 10 * 60000; await d.F((t) => { window.__opsT = t; window.__b333psCity.opsWork(); }, clock); await d.settle();
+	const op3 = await d.F(() => ({ safe: window.__b333psCity.ops().safe, says: document.querySelector('#b3-ops .b3-ops-safe').textContent }));
+	clock += 24 * 3600000; await d.F((t) => { window.__opsT = t; window.__b333psCity.opsWork(); }, clock); await d.settle();
+	const op4 = await d.F(() => ({ safe: window.__b333psCity.ops().safe, says: document.querySelector('#b3-ops .b3-ops-safe').textContent, stash: document.querySelector('#b3-ops .b3-ops-stash').textContent }));
+	A(op3.safe > 5 && op3.safe < 250 && op3.says === 'Safe: $' + op3.safe.toFixed(2) + ' of $250.00' && op4.safe === 250 && /full: the dealers have stopped/.test(op4.says) && /^Stash: 40 of 40 bags \(full: the growers have stopped\)$/.test(op4.stash), 'ten minutes on, there is money in the safe; a day on, the safe is full and the dealers have stopped, then the stash and the growers', J([op3, op4]));
+	// X shuts it; a reload keeps it all (and counts the time the page was away)
+	await d.page.keyboard.press('KeyX'); await d.settle();
+	const shutOps = await d.F(() => { const C = window.__b333psCity; C.ops().safe = 100; C.keepStay(); return !C.opsBox.isOpen() && !C.place.modal(); });
+	await d.page.reload({ waitUntil: 'domcontentloaded' });
+	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
+	const op5 = await d.F(() => window.__b333psCity.ops());
+	A(shutOps && op5.lv.growers === 1 && op5.lv.dealers === 1 && op5.safe === 100 && op5.stash === 40 && op5.at > 0 && op5.at < 1800000000000 + 26 * 3600000 && d.errors.length === 0, 'X shuts it; reloaded, the operation is as it was left (a clock that reads earlier than its last look owes nothing)', J([op5, d.errors]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
 	// ---------- a phone: it opens by touch and fits the screen

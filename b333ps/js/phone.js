@@ -16,7 +16,7 @@ const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 // happy they are with him, as a bar and a word. The happier, the bigger their tip.
 import { moodOf, tipOf, PEOPLE } from './people.js';
 
-export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null }) {
+export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null, ops = null }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
 	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
@@ -26,6 +26,9 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	if (bag) { foot.append(bagBtn); if (music) foot.append(musicBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
 	const msgBtn = mk('button', 'bal-btn bal-green b3-ph-msgs', 'Messages');   // (msgs { open(), waiting() }: the customers' texts, messages.js)
 	if (msgs) { foot.prepend(msgBtn); msgBtn.addEventListener('click', () => { phone.close(); msgs.open(); }); }
+	const opsBtn = mk('button', 'bal-btn bal-purple b3-ph-ops', 'Operation');   // (ops { open(), on() }: the growers and dealers who work for him, ops.js; there once he can hire)
+	opsBtn.hidden = true;
+	if (ops) { foot.append(opsBtn); opsBtn.addEventListener('click', () => { phone.close(); ops.open(); }); }
 	foot.append(whoBtn, dayBtn, closeBtn);
 	let sure = false, people = false, row = 0;   // (people: the Regulars screen is up. row: which of them is looked at)
 	whoBtn.addEventListener('click', () => { phone.regulars(!people); sfx.play('button'); });
@@ -52,7 +55,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	}); el.append(head, nowBox, list, foot);
 	closeBtn.addEventListener('click', () => phone.close());
 	let focus = 0, sig = '', badge = -1;
-	const buttons = () => [...el.querySelectorAll('button')].filter((b) => !(people && b === dayBtn));   // (the Regulars screen has no Call it a day)
+	const buttons = () => [...el.querySelectorAll('button')].filter((b) => !(people && b === dayBtn) && !b.hidden);   // (the Regulars screen has no Call it a day)
 	const setFocus = (i) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); };
 	function build() {
 		whoBtn.textContent = people ? 'Back to the orders' : 'Regulars'; el.classList.toggle('b3-ph-regulars', people);
@@ -81,6 +84,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	function fill() {
 		const n = O.now, ph = O.phase();
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
+		if (ops) { const on = !!ops.on(); if (opsBtn.hidden === on) opsBtn.hidden = !on; }
 		if (msgs) { const w = msgs.waiting(), t = w ? 'Messages (' + w + ')' : 'Messages'; if (msgBtn.textContent !== t) msgBtn.textContent = t; }
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;
