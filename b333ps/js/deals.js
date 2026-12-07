@@ -8,8 +8,9 @@
 //   An ORDER: { id, who (person id), strain ('' : anything), n (bags), min (quality), pay ($), left (ticks), on (accepted), countered }
 //   sample(deals, person, itemId) -> { ok, won, said }     a bag given away at their door: a prospect who is given
 //       something good enough becomes a customer (the caller takes the bag from him when ok)
-//   tick(deals, people, step, r, n = 1) -> [{ k: 'text' | 'gone', order }]     n ticks pass: a customer who lives on this map
-//       may text an order; an order nobody answered, or an accepted one that ran out of time, goes (and they mind)
+//   tick(deals, people, step, r, n = 1, at = '') -> [{ k: 'text' | 'gone', order }]     n ticks pass: a customer (of the
+//       people given: all sixty, since 2026-12-07) may text an order; one who lives on another map than `at` gets an
+//       order marked away, with DEAL.AWAY times as long to deliver; an order nobody answered, or an accepted one that ran out of time, goes (and they mind)
 //   answer(deals, id, 'yes' | 'no' | 'counter', r) -> { ok, said, order }      counter: ask DEAL.COUNTER times the money, once
 //   fits(order, hold) -> [{ id, n }] | null       what of his would fill it (the least good that is good enough first)
 //   handOver(deals, order, hold) -> { ok, why, hold, pay }        at their door: the bags go, the money comes
@@ -29,6 +30,7 @@ export const DEAL = F({
 	ASK: 40 * 60,                      // ticks a text waits for an answer
 	WINDOW: F([170 * 60, 280 * 60]),   // ticks to deliver an accepted order
 	COUNTER: 1.2, COUNTER_ODDS: 0.55,  // a counter-offer asks this much more, and is taken this often (more by an old customer)
+	AWAY: 2,                           // an order from another map has this many times as long to deliver
 	LIKED: 1.15,                       // they pay this much more for a strain they like
 	HAPPY: F({ sample: 4, done: 6, gone: -8, refused: -1 }),
 });
@@ -49,7 +51,7 @@ export function readDeals(j) {
 	const int = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.floor(v))) : lo);
 	if (Array.isArray(j.open)) for (const o of j.open.slice(0, DEAL.OPEN)) {
 		if (!o || typeof o !== 'object' || !Number.isInteger(o.who) || out.cust[o.who] == null || (o.strain !== '' && !strainOf(o.strain)) || !(o.pay > 0) || !(o.pay < 1e5)) continue;
-		out.open.push({ id: int(o.id, 1, 1e9), who: o.who, strain: o.strain, n: int(o.n, 1, 5), min: int(o.min, 0, 3), pay: quarter(o.pay), left: int(o.left, 0, DEAL.WINDOW[1]), on: !!o.on, countered: !!o.countered });
+		out.open.push({ id: int(o.id, 1, 1e9), who: o.who, strain: o.strain, n: int(o.n, 1, 5), min: int(o.min, 0, 3), pay: quarter(o.pay), left: int(o.left, 0, DEAL.WINDOW[1] * (o.away ? DEAL.AWAY : 1)), on: !!o.on, countered: !!o.countered, ...(o.away ? { away: true } : {}) });
 	}
 	out.wait = int(j.wait, 0, DEAL.EVERY[1]); out.n = int(j.n, 0, 1e9);
 	return out;
@@ -65,7 +67,7 @@ export function sample(deals, person, itemId) {
 	return { ok: true, won: true, said: (t.likes.includes(it.strain) ? strainOf(it.strain).name + '? That\'s my favourite. ' : 'Okay, that\'s nice. ') + 'I\'ll text you.' };
 }
 
-export function tick(deals, people, step, r, n = 1) {
+export function tick(deals, people, step, r, n = 1, at = '') {
 	const out = [];
 	for (const o of deals.open.slice()) { o.left -= n; if (o.left <= 0) { deals.open.splice(deals.open.indexOf(o), 1); out.push({ k: 'gone', order: o }); } }
 	deals.wait -= n;
@@ -77,7 +79,7 @@ export function tick(deals, people, step, r, n = 1) {
 	// (what they ask for: a strain they like, if he could grow it; else whatever he has)
 	const liked = t.likes.filter((id) => can.some((s) => s.id === id)), strain = liked.length && r() < 0.6 ? liked[Math.floor(r() * liked.length)] : '';
 	const bags = 1 + Math.floor(r() * (2 + Math.min(2, deals.cust[p.id] / 3))), base = strain ? strainOf(strain).base * DEAL.LIKED : can.reduce((m, s) => Math.min(m, s.base), Infinity);
-	const order = { id: ++deals.n, who: p.id, strain, n: bags, min: t.standard, pay: quarter(base * DEAL.QUALITY[Math.max(1, t.standard)] * bags * t.budget), left: DEAL.ASK, on: false, countered: false };
+	const order = { id: ++deals.n, who: p.id, strain, n: bags, min: t.standard, pay: quarter(base * DEAL.QUALITY[Math.max(1, t.standard)] * bags * t.budget), left: DEAL.ASK, on: false, countered: false, ...(at && p.region && p.region !== at ? { away: true } : {}) };
 	deals.open.push(order); out.push({ k: 'text', order });
 	return out;
 }
@@ -92,7 +94,7 @@ export function answer(deals, id, what, r) {
 		if (r() < Math.min(0.9, DEAL.COUNTER_ODDS + 0.05 * (deals.cust[o.who] || 0))) { o.pay = quarter(o.pay * DEAL.COUNTER); return { ok: true, said: 'They will pay $' + o.pay.toFixed(2) + '.', order: o }; }
 		return { ok: true, said: 'No more than they said.', order: o };
 	}
-	if (what === 'yes') { o.on = true; o.left = Math.round(DEAL.WINDOW[0] + r() * (DEAL.WINDOW[1] - DEAL.WINDOW[0])); return { ok: true, said: 'On. Take it to their door.', order: o }; }
+	if (what === 'yes') { o.on = true; o.left = Math.round((DEAL.WINDOW[0] + r() * (DEAL.WINDOW[1] - DEAL.WINDOW[0])) * (o.away ? DEAL.AWAY : 1)); return { ok: true, said: 'On. Take it to their door.', order: o }; }
 	return { ok: false, said: '', order: o };
 }
 

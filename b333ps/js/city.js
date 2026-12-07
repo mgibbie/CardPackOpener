@@ -678,7 +678,7 @@ await startDrive({
 		const doorBy = (who) => (WATCH ? null : O.people.find((q) => Math.hypot(who.x - q.door.x, who.z - q.door.z) < 3) || null);
 		const knock = (person) => talkBox.open(knockTree(person, { app: APP.name, deals: dealsNow, hold: () => kit.inv, took: (hold) => { kit.inv = hold; }, paid: (n) => { made = Math.round((made + n) * 100) / 100; sold++; pay(n); }, feels }), {});
 		const msgEl = document.createElement('div'); msgEl.id = 'b3-msgs'; msgEl.className = 'b3-overlay'; document.body.append(msgEl);
-		const msgs = makeMessages({ el: msgEl, deals: () => dealsNow, people: [...O.people, ...roster().filter((q) => !O.people.some((p) => p.id === q.id))], hold: () => kit.inv, r: dealR, sfx, changed: () => keepStay(), refused: (o) => { const p = roster().find((q) => q.id === o.who); if (p) feels(p, DEAL.HAPPY.refused); } });
+		const msgs = makeMessages({ el: msgEl, deals: () => dealsNow, people: [...O.people, ...roster().filter((q) => !O.people.some((p) => p.id === q.id))], hold: () => kit.inv, r: dealR, sfx, whereIs: (p) => (p.region !== REGION && REGIONS[p.region] ? REGIONS[p.region].name : ''), changed: () => keepStay(), refused: (o) => { const p = roster().find((q) => q.id === o.who); if (p) feels(p, DEAL.HAPPY.refused); } });
 		const atHomeDoor = (who) => AT_HOME && Math.hypot(who.x - P.home.door.x, who.z - P.home.door.z) < 3.2;
 		const pack = makeBackpack({ el: packEl, bag: kit, atBoot: () => byBoot, sfx, said: pop, changed: () => keepStay() });
 		// style with the bag in the car: a pass close by another car that is not a crash is a near miss
@@ -913,9 +913,9 @@ await startDrive({
 				if (leaving) return;
 				if (!watch) {
 					atWater(car, onFoot); growTick(growNow, 1); boothBox.tick(); radio.drive(!onFoot && !boothBox.isOpen(), document.hidden);
-					for (const e of dealTick(dealsNow, O.people, rankOf(save.xp).step, dealR, 1)) {
+					for (const e of dealTick(dealsNow, roster(), rankOf(save.xp).step, dealR, 1, REGION)) {
 						const p = roster().find((q) => q.id === e.order.who), first = p ? p.first : 'Someone';
-						if (e.k === 'text') { pop('Text from ' + first + ': ' + sayOrder(e.order), 3200); sfx.play('button', 1.5, 0.6); }
+						if (e.k === 'text') { pop('Text from ' + first + (e.order.away && p && REGIONS[p.region] ? ' in ' + REGIONS[p.region].name : '') + ': ' + sayOrder(e.order), 3200); sfx.play('button', 1.5, 0.6); }
 						else if (e.order.on) { if (p) feels(p, DEAL.HAPPY.gone); pop(first + ' gave up waiting ▼', 2800); sfx.play('cancel'); }
 					}
 				}
