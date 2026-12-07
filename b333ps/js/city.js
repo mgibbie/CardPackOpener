@@ -585,7 +585,7 @@ await startDrive({
 		function keepStay() {
 			if (watch || leaving) return stayKept;
 			const b = start, q = myCar, p = q ? q.body.translation() : b;
-			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: { ...kit.out(), spent, made, sold, cut, songs: songsGot, crew, grow: growNow, deal: dealsNow } }))));
+			return (stayKept = lsSet(STAY.KEY, JSON.stringify(makeStay(REGION, save.day, cash, { x: p.x, z: p.z, yaw: q ? q.heading() : b.yaw }, { ...O.keep(homeGot), bag: { ...kit.out(), spent, made, sold, cut, songs: songsGot, crew, grow: growNow, deal: dealsNow, tape: tapeOf() } }))));
 		}
 		if (!watch) { addEventListener('pagehide', keepStay); document.addEventListener('visibilitychange', () => { if (document.hidden) keepStay(); }); }
 		// leaving for another game: the day is kept first. Only a browser that will not keep it is asked about (site/switcher.js)
@@ -628,6 +628,7 @@ await startDrive({
 		const CAT = catalogue(await (await fetch('data/songs.json?v=1')).json().catch(() => ({ songs: [] })));
 		let songsGot = readSongs(save.songs), crew = []; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { songsGot = readSongs([...songsGot, ...(Array.isArray(c.bag.songs) ? c.bag.songs : [])]); crew = readCrew(c.bag.crew, CAT); } }
 		const gotSongs = () => songsHave(CAT, { cut, songs: songsGot });
+		let tapeOf = () => null;   // (the studio session in hand, for the kept day: a reload goes on with it)
 		let taping = null;   // (the song the session in hand would record)
 		const dealR = seeded(7001 + save.day * 31 + (Date.now() % 100000));
 		let spent = 0;   // (dollars paid in the shops today: off the day when he sleeps, as a ticket is)
@@ -652,6 +653,8 @@ await startDrive({
 		});
 		const boothEl = document.createElement('div'); boothEl.id = 'b3-booth'; boothEl.className = 'b3-overlay'; document.body.append(boothEl);
 		const boothBox = makeBoothBox({ el: boothEl, sfx, done: (won) => { if (won && taping) { songsGot = readSongs([...songsGot, taping.id]); pop('Recorded: "' + taping.title + '"' + (taping.feat.length ? ' with ' + taping.feat.join(', ') : ''), 4200); } else if (won) { cut++; pop('Song recorded!', 3600); } else pop('No song this time', 2600); taping = null; keepStay(); } });
+		tapeOf = () => { const g = boothBox.keep(); return g ? { song: taping ? taping.id : '', g } : null; };
+		{ const t = stay && stay.carried && stay.carried.bag && stay.carried.bag.tape; if (t && t.g && typeof t.g === 'object' && Number.isInteger(t.g.seed)) setTimeout(() => { taping = (typeof t.song === 'string' && CAT.byId.get(t.song)) || null; if (taping && gotSongs().has(taping.id)) taping = nextFor(CAT, gotSongs(), crew); boothBox.open(t.g.seed >>> 0, t.g); pop('Back in the booth, where you left it', 3200); }, 900); }
 		// (the friends on his songs, friends.js: each waits at a door of their own on the home map until they are asked along.
 		// Only the ones near enough to see are drawn. Their looks are stand-ins until the owner's pictures come)
 		const artists = AT_HOME && !WATCH ? planArtists(CAT, plan, P, [...O.people.map((q) => q.b), ...shops.map((s) => s.b)]) : [], artistFigs = new Map();

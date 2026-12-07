@@ -12,6 +12,7 @@
 //       shadow() -> y                          where it would land if dropped now
 //       press('left' | 'right' | 'turn' | 'down' | 'drop') -> did it          tick() -> [events]   one 60th of a second
 //       events: { k: 'lock' } · { k: 'bars', n (cleared at once), bars } · { k: 'won' } · { k: 'over' }
+//       keep() -> the session as plain data (a reload goes on with it: makeBooth(seed, kept)); null once it is won or over
 //   The pieces come in a shuffled bag (every piece once before any comes twice), so a seed is a whole session.
 // Every number here is a first guess: nobody has played with any of it.
 import { rng } from './rig.js';
@@ -37,10 +38,10 @@ export const BOOTH = F({
 const TURNS = BOOTH.PIECES.map((p) => { const out = []; let cells = p.cells.map((c) => [c[0], c[1]]); for (let r = 0; r < 4; r++) { const mx = Math.min(...cells.map((c) => c[0])), my = Math.min(...cells.map((c) => c[1])); out.push(cells.map((c) => [c[0] - mx, c[1] - my])); cells = cells.map(([x, y]) => [-y, x]); } return out; });
 export const fallEvery = (bars) => Math.max(BOOTH.FASTEST, BOOTH.FALL - BOOTH.FASTER * Math.floor(bars / BOOTH.EVERY));
 
-export function makeBooth(seed = 1) {
+export function makeBooth(seed = 1, kept = null) {
 	const r = rng(seed >>> 0), W = BOOTH.W, H = BOOTH.H;
-	let bag = [];
-	const draw = () => { if (!bag.length) { bag = BOOTH.PIECES.map((p, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } } return bag.pop(); };
+	let bag = [], drawn = 0;
+	const draw = () => { drawn++; if (!bag.length) { bag = BOOTH.PIECES.map((p, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } } return bag.pop(); };
 	const B = { board: Array.from({ length: H }, () => new Array(W).fill(0)), piece: null, next: draw(), bars: 0, won: false, over: false, t: 0, since: 0 };
 	const squares = (p) => TURNS[p.k][p.r].map(([x, y]) => [x + p.x, y + p.y]);
 	const free = (p) => squares(p).every(([x, y]) => x >= 0 && x < W && y >= 0 && y < H && !B.board[y][x]);
@@ -85,6 +86,16 @@ export function makeBooth(seed = 1) {
 		B.since = 0;
 		return out.concat(move(0, 1) ? [] : lock());
 	};
+	B.keep = () => (B.won || B.over || !B.piece ? null : { seed: seed >>> 0, drawn, board: B.board.map((row) => row.join('')), piece: { ...B.piece }, next: B.next, bars: B.bars, t: B.t, since: B.since });
+	// (a kept session: the bag is drawn down to where it was, so the same pieces come; anything that does not add up starts a fresh one)
+	const K = kept, int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, np = BOOTH.PIECES.length;
+	if (K && typeof K === 'object' && K.seed === seed >>> 0 && int(K.drawn, 2, 5000) && int(K.bars, 0, BOOTH.BARS - 1) && int(K.t, 0, 1e7) && int(K.since, 0, 1e4) && int(K.next, 0, np - 1) && Array.isArray(K.board) && K.board.length === H && K.board.every((row) => typeof row === 'string' && new RegExp('^[0-' + np + ']{' + W + '}$').test(row)) && K.piece && int(K.piece.k, 0, np - 1) && int(K.piece.r, 0, 3) && int(K.piece.x, -4, W) && int(K.piece.y, -4, H)) {
+		while (drawn < K.drawn) draw();
+		const board = K.board.map((row) => [...row].map(Number)), was = B.board; B.board = board;
+		const p = { k: K.piece.k, r: K.piece.r, x: K.piece.x, y: K.piece.y };
+		if (free(p) && !board.some((row) => row.every((c) => c))) { B.piece = p; B.next = K.next; B.bars = K.bars; B.t = K.t; B.since = K.since; return B; }
+		B.board = was; return makeBooth(seed);
+	}
 	spawn();
 	return B;
 }

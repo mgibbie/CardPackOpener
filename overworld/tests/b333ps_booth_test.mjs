@@ -16,6 +16,17 @@ const J = JSON.stringify, B = BT.BOOTH;
 	A(BT.fallEvery(0) === B.FALL && BT.fallEvery(3) === B.FALL && BT.fallEvery(4) === B.FALL - B.FASTER && BT.fallEvery(23) < BT.fallEvery(8) && BT.fallEvery(999) === B.FASTEST, 'it falls faster every four bars, and never faster than its fastest');
 }
 {
+	// kept part-way and gone on with (a reload): the same board, the same piece, and the same pieces to come
+	const a = BT.makeBooth(4242); const moves = ['left', 'drop', 'turn', 'right', 'right', 'drop', 'left', 'left', 'left', 'drop', 'turn', 'drop', 'right', 'drop'];
+	for (const m of moves) { a.press(m); for (let i = 0; i < 20; i++) a.tick(); }
+	const kept = JSON.parse(J(a.keep())), b = BT.makeBooth(4242, kept), same = () => J([a.board, a.piece, a.next, a.bars, a.t, a.since]) === J([b.board, b.piece, b.next, b.bars, b.t, b.since]);
+	const first = same(); let all = true, locks = 0;
+	for (let i = 0; i < 4000 && !a.over && !a.won; i++) { const m = ['left', 'right', 'turn', 'drop', 'down'][(i * 7) % 5]; if (i % 9 === 0) { a.press(m); b.press(m); } const ea = a.tick(), eb = b.tick(); locks += ea.filter((e) => e.k === 'lock').length; if (J(ea) !== J(eb) || !same()) { all = false; break; } }
+	A(kept && kept.seed === 4242 && kept.board.length === B.H && first && all && locks > 3, 'a session kept part-way goes on as it would have: the same board and piece, and the same pieces after (' + locks + ' more locked, alike)');
+	const fresh = J(BT.makeBooth(4242).keep()), bad = [{ ...kept, seed: 1 }, { ...kept, board: kept.board.slice(1) }, { ...kept, board: kept.board.map(() => '1'.repeat(B.W)) }, { ...kept, piece: { ...kept.piece, k: 99 } }, { ...kept, bars: 24 }, { ...kept, drawn: -1 }, 'x', { seed: 4242 }];
+	A(bad.every((k) => J(BT.makeBooth(4242, k).keep()) === fresh) && (() => { const w = BT.makeBooth(5); w.over = true; return w.keep() === null; })(), 'a kept session that does not add up starts a fresh one; one that has ended is not kept');
+}
+{
 	// a session begins with a piece at the top and one to come; left alone the piece falls and locks, and the next comes
 	const g = BT.makeBooth(7), k0 = g.piece.k, n0 = g.next, y0 = Math.min(...g.cells().map((c) => c[1]));
 	A(g.piece && y0 === 0 && g.cells().length === B.PIECES[k0].cells.length && g.bars === 0 && !g.won && !g.over && g.board.every((r) => r.every((c) => c === 0)), 'a session starts with an empty tape, a piece at the top and another to come');
