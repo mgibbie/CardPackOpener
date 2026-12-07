@@ -225,3 +225,14 @@ Owner: "Continue improving the game". This was the one stage of the plan left un
 - **A mixed bag** is `bag:<strain>:<quality>:<effects>` (letters in order, four at most). Unmixed bags are as they were, and pay as they did.
 - **What it pays:** at the door, the agreed money and, for each mixed bag, its price times the worth of what is in it. Each person likes two effects (`tasteOf().fx`, shown in their text): one of those counts twice. A sample with a liked effect in it is taken a grade worse.
 - **Not done:** the operation's growers and dealers do not mix. Jars cannot be mixed. Beeps does not name a mix. Every number is a first guess.
+
+## 21. Buying from the phone, and the box (owner, 2026-12-07)
+
+Owner: "be able to buy anything from my phone and it arrives in a box instantly outside beeps house for him to go pick up. the phone needs to be able to access all buying of things so i would like additional focus on improving the phone".
+
+- **The phone's Shop** (`store.js` rules, `storebox.js` screen, a tile on the phone): six shelves. Growing gear, bags and jars, things to mix in and seeds are the shops' own stock at the shops' own prices (a test walks every shop's tree and compares). Vehicles and delivery gear are the garage's.
+- **The box:** a hold of its own (`INV.BOX` 24 slots, the save's `box`). What he buys is in it at once, wherever he is; it stands by his door on the home map while there is anything in it. On foot beside it, Act empties it into his backpack; what does not fit stays.
+- **Vehicles and gear** are not boxed. They are his at once (`bought`, kept with the day until he sleeps on it); gear works from then, a vehicle is chosen in the garage that night as before.
+- **Same price as the shops, no delivery charge:** my choice, not the owner's. The shops' use is that the thing is in his hands there and then.
+- **Not on the phone:** a studio session (it is an hour at The Booth, not a thing).
+- Also fixed: an offer that came or went while the phone was out moved the focus to another button.
