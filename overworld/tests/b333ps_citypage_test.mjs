@@ -159,18 +159,27 @@ try {
 	const p0 = await ph();
 	A(!before.open && /^Phone \(\d\)$/.test(before.btn) && p0.open && p0.cards === p0.offers && p0.cards >= 2 && /Uber Eats.*★ 5\.0/.test(p0.head) && p0.nums.every((s) => /^\$\d+\.\d\d · \d\.\d mi · Speedy inside \d+ s$/.test(s)) && p0.focus === 0 && p0.modal, `E takes the phone out: ${p0.cards} offers, each with its pay, miles and Speedy time ("${p0.nums[0]}"), and your rating`, J([before, p0]));
 	await d.shot('city_phone_open');
+	// (the phone as a phone: his rank, the apps as tiles that stay under the offers, and Up / Down going row to row)
+	const look = await d.F(() => { const el = document.getElementById('b3-phone'), r = (e) => { const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, r: q.right, b: q.bottom }; }, tiles = [...el.querySelectorAll('.b3-ph-app')].filter((b) => !b.hidden); return { box: r(el), foot: r(el.querySelector('.b3-ph-foot')), list: r(el.querySelector('.b3-ph-list')), h: innerHeight, tiles: tiles.map((b) => b.textContent), icons: tiles.map((b) => getComputedStyle(b, '::before').getPropertyValue('--b3-icon').length > 40 && getComputedStyle(b, '::before').width), at: tiles.map((b) => r(b)), rank: el.querySelector('.b3-ph-rank').textContent, bar: el.querySelector('.b3-ph-rank .b3-ph-bar i').style.width, clock: el.querySelector('.b3-ph-clock').hidden, dots: el.querySelectorAll('.b3-ph-alert').length }; });
+	A(J(look.tiles) === J(['Messages', 'Backpack', 'Music', 'Map', 'Regulars']) && look.icons.every((w) => w === '24px') && look.at.every((q) => q.x >= look.foot.x && q.r <= look.foot.r && q.y >= look.foot.y && q.b <= look.foot.b) && look.at[0].y === look.at[2].y && look.at[3].y > look.at[0].b && look.foot.b <= look.box.b + 1 && look.box.b <= look.h && look.list.b <= look.foot.y + 1 && look.dots === 0, 'the phone\'s apps are tiles with a picture each, three to a row, under the offers and inside the screen; nothing waits in any of them', J(look));
+	A(look.rank === 'New Driver 10 / 40 XP' && look.bar === '0%' && look.clock, 'the phone says his rank and how far into it he is; with no order in hand there is no clock', J([look.rank, look.bar, look.clock]));
+	const at = () => d.F(() => { const b = [...document.querySelectorAll('#b3-phone button')].filter((x) => !x.hidden), f = b.find((x) => x.classList.contains('b3-focus')); return f ? [b.indexOf(f), f.textContent] : null; });
+	const walk = [await at()]; for (const key of ['ArrowDown', 'ArrowRight', 'ArrowUp']) { await d.page.keyboard.press(key); walk.push(await at()); }
+	let tile = null; for (let k = 0; k < 5 && !tile; k++) { await d.page.keyboard.press('ArrowDown'); tile = await d.F(() => { const f = document.querySelector('#b3-phone .b3-focus'); return f && f.classList.contains('b3-ph-app') ? f.textContent : null; }); }
+	await d.page.keyboard.press('ArrowDown'); const tile2 = (await at())[1];
+	A(J(walk) === J([[0, 'Accept'], [2, 'Accept'], [3, 'Refuse'], [1, 'Refuse']]) && tile === 'Music' && tile2 === 'Regulars', 'Down goes from one card\'s Accept to the next card\'s, Right to its Refuse, Up to the Refuse over it; Down from the cards comes to the tile under, then the row of tiles below', J([walk, tile, tile2]));
 	// (while it is out, the controls are the phone's: Up does not drive the car)
 	const sA = await d.state(); await d.page.keyboard.down('ArrowUp'); await sleep(500); await d.page.keyboard.up('ArrowUp'); const sB = await d.state();
 	A(Math.abs(sB.speed) < 1 && Math.hypot(sB.x - sA.x, sB.z - sA.z) < 1, 'while the phone is out the keys work the phone, not the car');
 	// refuse the first: focus is somewhere after that Up; walk it to the first card's Refuse
 	await d.F(() => {}); for (let k = 0; k < 8; k++) await d.page.keyboard.press('ArrowUp');
-	await d.page.keyboard.press('ArrowDown'); await d.page.keyboard.press('KeyZ');
+	await d.page.keyboard.press('ArrowLeft'); await d.page.keyboard.press('ArrowRight'); await d.page.keyboard.press('KeyZ');
 	await waitFor(async () => !(await ph()).ids.includes(p0.ids[0]), 4000);
 	await waitFor(async () => { const q = await ph(); return q.cards === q.offers; }, 4000);
 	const p1r = await ph();
-	A(!p1r.ids.includes(p0.ids[0]) && p1r.open && p1r.cards === p1r.offers, 'Down to Refuse and Z: that offer is gone from the phone', J(p1r));
+	A(!p1r.ids.includes(p0.ids[0]) && p1r.open && p1r.cards === p1r.offers, 'Right to Refuse and Z: that offer is gone from the phone', J(p1r));
 	for (let k = 0; k < 8; k++) await d.page.keyboard.press('ArrowUp');
-	await d.page.keyboard.press('KeyZ');
+	await d.page.keyboard.press('ArrowLeft'); await d.page.keyboard.press('KeyZ');
 	await waitFor(async () => (await ph()).now !== null && /pick up/.test(await d.F(() => document.getElementById('b3-task').textContent)), 4000);
 	await sleep(300);
 	const p2a = await ph(), acc = await d.F(() => { const map = document.getElementById('b3-map'), px = map.getContext('2d').getImageData(0, 0, map.width, map.height).data; let green = 0; for (let i = 0; i < px.length; i += 4) if (px[i] < 120 && px[i + 1] > 220 && px[i + 2] > 100 && px[i + 2] < 180) green++; return { green, task: document.getElementById('b3-task').textContent, pop: document.getElementById('b3-pop').textContent }; });
@@ -178,6 +187,10 @@ try {
 	// a second cannot be accepted; X puts the phone away; a controller's right shoulder takes it out
 	await d.page.keyboard.press('KeyE'); await waitFor(async () => (await ph()).open, 4000);
 	const locked = await d.F(() => [...document.querySelectorAll('#b3-phone [data-do=accept]')].every((b) => b.disabled && /Finish/.test(b.textContent)));
+	// (the order in hand has its clock as a bar; the Map tile puts the phone away and opens the whole map)
+	const clk = await d.F(() => { const c = document.querySelector('#b3-phone .b3-ph-clock'); return { hidden: c.hidden, phase: c.dataset.phase, w: parseInt(c.firstChild.style.width, 10), text: document.querySelector('#b3-phone .b3-ph-nowtext').textContent }; });
+	const mapped = await d.F(() => { const C = window.__b333psCity; document.querySelector('#b3-phone .b3-ph-map').click(); const out = { map: C.bigMap.isOpen(), phone: C.phone.isOpen() }; C.bigMap.close(); C.phone.open(); return out; });
+	A(!clk.hidden && clk.phase === 'Speedy' && clk.w > 50 && clk.w <= 100 && /^To pick up: .* · Speedy for \d+ s/.test(clk.text) && mapped.map && !mapped.phone, 'the order in hand has a clock on the phone, nearly full and Speedy; the Map tile opens the whole map', J([clk, mapped]));
 	await d.page.keyboard.press('KeyX'); const shut = !(await ph()).open;
 	await d.pad(5, true); await waitFor(async () => (await ph()).open, 4000); await d.pad(5, false); await sleep(500); const padOpen = (await ph()).open;   // (the game must see the button let go before it is pressed again)
 	await d.pad(5, true); await waitFor(async () => !(await ph()).open, 4000); await d.pad(5, false); await sleep(500);
@@ -239,7 +252,7 @@ try {
 	const day0 = await d.F(() => ({ save: window.__b333psCity.save(), stored: localStorage.getItem('b333ps_save_v1'), head: (document.querySelector('#b3-phone .b3-ph-head b') || {}).textContent }));
 	await d.page.keyboard.press('KeyE'); await waitFor(async () => (await ph()).open, 4000);
 	for (let k = 0; k < 12; k++) await d.page.keyboard.press('ArrowDown');
-	await d.page.keyboard.press('ArrowUp');
+	await d.page.keyboard.press('ArrowRight'); await d.page.keyboard.press('ArrowRight'); await d.page.keyboard.press('ArrowLeft');   // (the foot of it: Call it a day, then Put it away)
 	const onDay = await d.F(() => { const b = [...document.querySelectorAll('#b3-phone button')].find((x) => x.classList.contains('b3-focus')); return b ? b.textContent : ''; });
 	await d.page.keyboard.press('KeyZ');
 	const asked = await d.F(() => ({ text: document.querySelector('.b3-ph-day').textContent, called: window.__b333psCity.orders.called }));

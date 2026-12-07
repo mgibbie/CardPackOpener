@@ -235,3 +235,45 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-ops-buzz { color: #9fb3c8 !important; }
 .b3-ops-buzz.b3-ops-buzzing { color: #ff9d5c !important; font-weight: bold; }
 .b3-ops-towns { color: #c9a6ff !important; }
+
+/* the phone, as a phone (js/phone.js): the offers scroll between the top of it and the apps, which stay in reach under them */
+#b3-phone { display: flex; flex-direction: column; overflow: hidden; }
+#b3-phone[hidden] { display: none; }
+#b3-phone .b3-ph-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 8px; overscroll-behavior: contain; }
+#b3-phone .b3-ph-head, #b3-phone .b3-ph-rank, #b3-phone .b3-ph-now, #b3-phone .b3-ph-foot { flex: 0 0 auto; }
+.b3-ph-rank { display: flex; align-items: center; gap: 8px; padding: 6px 14px; background: #0b1016; font-size: 15px; color: var(--bal-text-muted, #b9c4c7); }
+.b3-ph-rank[hidden] { display: none; }
+.b3-ph-rank b { color: #fff; white-space: nowrap; }
+.b3-ph-rank .b3-ph-bar { flex: 1 1 40px; }
+.b3-ph-rank .b3-ph-bar i { background: #5db7ff; }
+.b3-ph-rank > span:last-child { white-space: nowrap; }
+.b3-ph-regulars .b3-ph-rank { display: none; }
+.b3-ph-clock { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: #0b1016; border: 1px solid #3a4658; overflow: hidden; }
+.b3-ph-clock[hidden] { display: none; }
+.b3-ph-clock i { display: block; height: 100%; background: #57e389; }
+.b3-ph-clock[data-phase=Normal] i { background: #f2c230; }
+.b3-ph-clock[data-phase=Slow] i { background: #ff6b5d; }
+#b3-phone .b3-ph-foot { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 10px; background: #10161f; border-top: 2px solid #2b3646; border-radius: 0 0 18px 18px; position: static; }
+#b3-phone .b3-ph-app { grid-column: span 2; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 6px 2px; font-size: 14px; line-height: 1.05; }
+#b3-phone .b3-ph-app[hidden] { display: none; }
+#b3-phone .b3-ph-app::before { content: ''; flex: 0 0 auto; width: 24px; height: 24px; background: #fff; -webkit-mask: var(--b3-icon) center / contain no-repeat; mask: var(--b3-icon) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
+.b3-ph-app[data-icon=msgs] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M3%204h18v12H10l-5%204v-4H3z'%2F%3E%3C%2Fsvg%3E"); }
+.b3-ph-app[data-icon=bag] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M9%203h6v3h2a2%202%200%200%201%202%202v13H5V8a2%202%200%200%201%202-2h2zm2%202v1h2V5zM8%2013v5h8v-5z'%2F%3E%3C%2Fsvg%3E"); }
+.b3-ph-app[data-icon=music] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M9%204h11v3h-8v10.5a3.5%203.5%200%201%201-3-3.46z'%2F%3E%3C%2Fsvg%3E"); }
+.b3-ph-app[data-icon=map] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M12%202a7%207%200%200%201%207%207c0%205-7%2013-7%2013S5%2014%205%209a7%207%200%200%201%207-7zm0%204.5a2.5%202.5%200%201%200%200%205%202.5%202.5%200%200%200%200-5z'%2F%3E%3C%2Fsvg%3E"); }
+.b3-ph-app[data-icon=ops] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M3%204h18v15h-3v2h-3v-2H9v2H6v-2H3zm9%204a3.5%203.5%200%201%200%200%207%203.5%203.5%200%200%200%200-7z'%2F%3E%3C%2Fsvg%3E"); }
+.b3-ph-app[data-icon=people] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M12%203a4%204%200%201%201%200%208%204%204%200%200%201%200-8zM4%2021c0-5%203.5-8%208-8s8%203%208%208z'%2F%3E%3C%2Fsvg%3E"); }
+/* something is waiting in that app: a text to answer, a full safe */
+#b3-phone .b3-ph-app.b3-ph-alert::after { content: ''; position: absolute; right: 6px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #ff4d4d; border: 2px solid #fff; }
+#b3-phone .b3-ph-day, #b3-phone .b3-ph-close { grid-column: span 3; font-size: 16px; padding: 6px 4px; min-height: 40px; }
+#b3-phone .b3-ph-day[hidden] + .b3-ph-close, .b3-ph-regulars .b3-ph-close { grid-column: span 6; }
+/* a screen too short for that (a phone on its side): the whole of it scrolls, as it did, with the tiles six to a row */
+@media (max-height: 480px) {
+	#b3-phone { display: block; overflow: auto; }
+	#b3-phone[hidden] { display: none; }
+	#b3-phone .b3-ph-list { overflow: visible; }
+	#b3-phone .b3-ph-foot { grid-template-columns: repeat(12, 1fr); }
+	#b3-phone .b3-ph-app { min-height: 50px; font-size: 12px; }
+	#b3-phone .b3-ph-day, #b3-phone .b3-ph-close { grid-column: span 6; }
+	#b3-phone .b3-ph-day[hidden] + .b3-ph-close, .b3-ph-regulars .b3-ph-close { grid-column: span 12; }
+}
