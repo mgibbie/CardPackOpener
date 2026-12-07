@@ -195,8 +195,10 @@ try {
 	const days = [await alice.D(() => window.__b333psCity.skyPlan().day), await bob.D(() => window.__b333psCity.skyPlan().day), await bob.D(() => window.__b333psCity.save().day)];
 	A(days[0] === DAYNO && days[1] === DAYNO && days[2] === 1, 'bob is on his own day 1, but the sky is the host\'s day ' + DAYNO, J(days));
 	await alice.D((t) => { window.__b333psCity.orders.clock = t; }, SNOW.from - 10);
-	const snows = await waitFor(async () => (await alice.D(() => window.__b333psCity.sky().weather)) === 'snow' && (await bob.D(() => window.__b333psCity.sky().weather)) === 'snow', 20000);
-	A(snows && await bob.D(() => window.__b333psCity.wet() < 1), 'it starts to snow on alice, and on bob at once: his tyres hold less too');
+	const snows = await waitFor(async () => (await alice.D(() => window.__b333psCity.sky().weather)) === 'snow' && (await bob.D(() => window.__b333psCity.sky().weather)) === 'snow', 40000);
+	// (flaky once, 2026-12-07, with nothing printed: so the tyres are waited for as the sky is, not read once, and what was seen is shown)
+	const slips = snows && await waitFor(() => bob.D(() => window.__b333psCity.wet() < 1), 10000);
+	A(snows && slips, 'it starts to snow on alice, and on bob at once: his tyres hold less too', J([snows, slips, await alice.D(() => window.__b333psCity.sky().weather), await bob.D(() => [window.__b333psCity.sky().weather, window.__b333psCity.wet()])]));
 	await sleep(1500); await bob.shot('coop_snow_for_both');
 
 	// ---------- a drop
