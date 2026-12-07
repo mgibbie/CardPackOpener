@@ -7,7 +7,7 @@
 //
 // The screen: the app's bar (name, day, rating, the day's money), his rank and how far into it he is, the order in
 // hand with its clock as a bar, the offers (they scroll), and under them, always in reach, the apps as a grid of tiles
-// (Messages, Backpack, Music, Shop, Map, Operation, Regulars: a tile with something waiting has a dot), then Call it a day
+// (Messages, Backpack, Music, Shop, Inventory, Map, Operation, Regulars: a tile with something waiting has a dot), then Call it a day
 // and Put it away. Left / Right go button to button; Up / Down go row to row (card to card, tile row to tile row).
 //
 //   const phone = makePhone({ el, button, app { name, colour }, orders, you() -> { x, z }, sfx, said(text),
@@ -23,7 +23,7 @@ const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 import { moodOf, tipOf, PEOPLE } from './people.js';
 import { ORDER } from './orders.js';
 
-export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null, ops = null, map = null, rank = null, shop = null }) {
+export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null, ops = null, map = null, rank = null, shop = null, inv = null }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
 	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
@@ -35,6 +35,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	if (bag) { foot.append(bagBtn); if (music) foot.append(musicBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
 	const shopBtn = mk('button', 'bal-btn bal-red b3-ph-shop', 'Shop');   // (shop { open(), waiting() -> things in the box at his door }: buying, storebox.js)
 	if (shop) { foot.append(shopBtn); shopBtn.addEventListener('click', () => { phone.close(); shop.open(); }); }
+	const invBtn = mk('button', 'bal-btn bal-green b3-ph-inv', 'Inventory');   // (inv { open() }: his things on the account, and the parcel going there, lockerbox.js)
+	if (inv) { foot.append(invBtn); invBtn.addEventListener('click', () => { phone.close(); inv.open(); }); }
 	if (map) foot.append(mapBtn);
 	const msgBtn = mk('button', 'bal-btn bal-green b3-ph-msgs', 'Messages');   // (msgs { open(), waiting() }: the customers' texts, messages.js)
 	if (msgs) { foot.prepend(msgBtn); msgBtn.addEventListener('click', () => { phone.close(); msgs.open(); }); }
@@ -42,7 +44,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	opsBtn.hidden = true;
 	if (ops) { foot.append(opsBtn); opsBtn.addEventListener('click', () => { phone.close(); ops.open(); }); }
 	foot.append(whoBtn, dayBtn, closeBtn);
-	for (const [b, icon] of [[msgBtn, 'msgs'], [bagBtn, 'bag'], [musicBtn, 'music'], [shopBtn, 'shop'], [mapBtn, 'map'], [opsBtn, 'ops'], [whoBtn, 'people']]) { b.classList.add('b3-ph-app'); b.dataset.icon = icon; }
+	for (const [b, icon] of [[msgBtn, 'msgs'], [bagBtn, 'bag'], [musicBtn, 'music'], [shopBtn, 'shop'], [invBtn, 'inv'], [mapBtn, 'map'], [opsBtn, 'ops'], [whoBtn, 'people']]) { b.classList.add('b3-ph-app'); b.dataset.icon = icon; }
 	// his rank, and the order in hand: a line of words and its clock as a bar (green while Speedy, yellow Normal, red late)
 	const rankBox = mk('div', 'b3-ph-rank'), rankName = mk('b'), rankBar = mk('span', 'b3-ph-bar'), rankFill = mk('i'), rankNums = mk('span');
 	rankBar.append(rankFill); rankBox.append(rankName, rankBar, rankNums); rankBox.hidden = !rank;
