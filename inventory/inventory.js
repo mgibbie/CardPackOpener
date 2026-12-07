@@ -27,7 +27,8 @@ import { ITEMS as PT_MM } from '../poketactica/js/mm/items.js';
 import { goodIconImg } from '../poketactica/js/goodicons.js';
 import { initSell } from './sell.js';   // the sell ribbon (owner, 2026-11-25)
 import * as HO from '../overworld/ow_handover.js';
-import { starValue, offerWorth, starText, itemTradeable, ptValue } from '/site/values.js';   // every tradeable thing's worth in stars (owner, 2026-11-19)
+import { starValue, offerWorth, starText, itemTradeable, ptValue, b3Value } from '/site/values.js';
+import { itemOf as b3ItemOf } from '/b333ps/js/items.js';   // b333ps simulator's things: what each is called   // every tradeable thing's worth in stars (owner, 2026-11-19)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,7 +38,7 @@ const call = async (a, b) => { try { return await MP.call(a, b || {}); } catch (
 const readLS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 
 // ------------------------------------------------------------------ what I own
-const INV = { signedIn: false, name: '', stars: 0, bc: { cards: {}, packs: 0, dust: 0, gold: 0 }, pk: null, ms: null, fg: null, ow: { money: 0, coins: 0, bag: {}, party: [], box: [] } };
+const INV = { signedIn: false, name: '', stars: 0, bc: { cards: {}, packs: 0, dust: 0, gold: 0 }, pk: null, ms: null, fg: null, b3: [], b3held: 0, b3dev: [], ow: { money: 0, coins: 0, bag: {}, party: [], box: [] } };
 let PKC = null, PKD = null, BCNAMES = null, BCRAR = {};   // Pocket's modules and the Battlecards card names: loaded when first needed
 async function pocketMods() { if (!PKC) [PKC, PKD] = await Promise.all([import('../pocketenhanced/js/collection.js'), import('../pocketenhanced/js/data/cards.js')]); return PKC; }
 async function bcNames() { if (!BCNAMES) { BCNAMES = {}; try { const j = await (await fetch('/battlecards/cards.json')).json(); for (const c of (j.cards || j)) { BCNAMES[c.id] = c.name; BCRAR[c.id] = c.rarity; } } catch (e) { /* ids are shown instead */ } } return BCNAMES; }
@@ -86,13 +87,27 @@ export function ptThings(col) {
 }
 const boosterName = id => { const b = PKC && PKC.BOOSTERS.find(x => x.id === id); return b ? b.name : id; };
 
+// B333PS SIMULATOR'S THINGS (owner, 2026-12-07: "all of the items synced with the overall inventory of the game and made
+// to be tradeable and bettable"). What is ON THE ACCOUNT (the locker, server/b3locker.mjs: sent from the phone in the
+// game, with a day slept on) is traded, bet and sold from here; key b3:<item id>. What is still IN THE GAME on this
+// device (the save, or the day in hand over it) is listed too, to be seen: the game sends it. Only what he grew is
+// worth stars (owner: "Only what he grew"); the rest is traded.
+const b3Name = id => (b3ItemOf(id) || {}).name || id, b3Grown = id => b3Value(id, 1) != null;
+/** What is in the game on this device: the backpack, the boot, the box and the parcel, added up. */
+function b3Device() {
+	const save = readLS('b333ps_save_v1'), stay = readLS('b333ps_day_v1'), bag = stay && stay.carried && stay.carried.bag && typeof stay.carried.bag === 'object' ? stay.carried.bag : save, map = new Map();
+	if (!bag || typeof bag !== 'object') return [];
+	for (const hold of [bag.inv, bag.boot, bag.box, bag.send, bag.posted && bag.posted.hold]) for (const s of Array.isArray(hold) ? hold : []) if (s && b3ItemOf(s.id) && s.n > 0) map.set(s.id, (map.get(s.id) || 0) + Math.floor(s.n));
+	return [...map].map(([id, n]) => ({ id, n })).sort((a, b) => b3Name(a.id).localeCompare(b3Name(b.id)));
+}
 export async function loadInventory() {
-	INV.signedIn = MP.hasToken();
+	INV.signedIn = MP.hasToken(); INV.b3dev = b3Device(); INV.b3 = []; INV.b3held = 0;
 	INV.ow = { money: getMoney() || 0, coins: (typeof getCoins === 'function' && getCoins()) || 0, bag: getBag() || {}, party: readLS('magepunk_party_v1') || [], box: readLS('magepunk_box_v1') || [] };
 	if (!INV.signedIn) { const d = readLS('magepunk_poketactica_figs_v1'); INV.fgDev = d && d.figs ? d : null; INV.stars = Stars.stars(); return INV; }
 	let s = null; try { s = await MP.freshState(); } catch (e) { s = MP.cachedState(); }
 	if (s) { INV.name = s.username || ''; INV.bc = { cards: s.collection || {}, packs: s.packs || 0, dust: s.dust || 0, gold: s.gold || 0 }; }
-	const [, pk, ms, fg] = await Promise.all([Stars.sync((a, b) => MP.call(a, b)), call('pkcol-get'), call('micasurvivor-save-get'), call('ptfig-get'), pocketMods()]);
+	const [, pk, ms, fg, b3] = await Promise.all([Stars.sync((a, b) => MP.call(a, b)), call('pkcol-get'), call('micasurvivor-save-get'), call('ptfig-get'), call('b333ps-save-get'), pocketMods()]);
+	if (b3 && b3.locker) { INV.b3 = (b3.locker.hold || []).filter(x => x && b3ItemOf(x.id) && x.n > 0).sort((a, c) => (b3Value(c.id, c.n) || 0) - (b3Value(a.id, a.n) || 0) || b3Name(a.id).localeCompare(b3Name(c.id))); INV.b3held = b3.locker.held || 0; }
 	INV.fg = fg && fg.figs && fg.figs.figs ? fg.figs : null;   // (the account's figurines: what a trade or a bet can move)
 	INV.stars = Stars.stars();
 	INV.pk = pk && pk.col ? PKC.cleanCollection(pk.col) : null;
@@ -149,6 +164,7 @@ function worth() {
 	W.figs = {}; for (const f of myFigs()) { const v = starValue({ kind: 'figurine', fig: f }); W.figs[f.id] = v; W.total += v || 0; }
 	W.pt = 0; if (INV.fg) for (const g of ptThings(INV.fg)) for (const r of g.rows) W.pt += r.v || 0;   // (Poketactica's goods: what is loose in the bag)
 	W.total += W.pt;
+	W.b3 = {}; for (const x of INV.b3) { const v = b3Value(x.id, x.n); W.b3[x.id] = v; W.total += v || 0; }   // (b333ps: what is on the account; what he grew has a worth)
 	if (INV.ms) { put('mscoins', starValue({ kind: 'ms-coins', n: INV.ms.coins })); put('mst1', starValue({ kind: 'ms-t1', n: INV.ms.t1 })); put('mst10', starValue({ kind: 'ms-t10', n: INV.ms.t10 })); }
 	put('money', starValue({ kind: 'money', n: INV.ow.money })); put('coins', starValue({ kind: 'coins', n: INV.ow.coins }));
 	W.party = INV.ow.party.map(m => starValue({ kind: 'pokemon', mon: m })); W.box = INV.ow.box.map(m => starValue({ kind: 'pokemon', mon: m }));
@@ -199,6 +215,26 @@ export function render() {
 		const g = h('div', 'grid');
 		g.innerHTML = tile('◉', `${num(INV.ms.coins)} coins`, '', W.mscoins) + tile('🎟', `${num(INV.ms.t1)} tickets`, 'one pull each', W.mst1) + tile('🎟', `${num(INV.ms.t10)} 10-pull tickets`, '', W.mst10) + tile('◓', `${num(INV.ms.owned)} Pokémon`, 'partners owned');
 		root.appendChild(section('micasurvivor', 'MicaSurvivor', ACC, ['/micasurvivor/', 'Play'], g));
+	}
+	// ---- b333ps simulator: what is on the account (traded, bet, sold), then what is still in the game on this device
+	if (INV.b3.length || INV.b3dev.length || INV.b3held) {
+		const wrap = h('div', ''), ico = id => { const it = b3ItemOf(id) || {}; return it.kind === 'product' || it.kind === 'bud' ? '🌿' : it.kind === 'seed' ? '🌱' : it.kind === 'mixer' ? '🍯' : '📦'; };
+		if (INV.signedIn) {
+			wrap.appendChild(h('div', 'pocket-label', `On your account · ${INV.b3.length}`));
+			const g = h('div', 'grid');
+			for (const x of INV.b3) { const t = h('div', 'item'); t.dataset.b3 = x.id; t.dataset.sell = 'b3:' + x.id; t.tabIndex = 0; t.setAttribute('role', 'button'); t.innerHTML = `<div class="ico">${ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)}${W.b3[x.id] != null ? valTag(W.b3[x.id]) : ' · <span class="cv untr">trade only</span>'}</div></div>`; g.appendChild(t); }
+			if (!INV.b3.length) g.appendChild(h('p', 'note', 'Nothing yet. In the game, open the phone\'s Inventory, send a thing, then sleep.'));
+			if (INV.b3held) g.appendChild(h('p', 'note b3-held', `${num(INV.b3held)} more held for a trade, a bet or a sale.`));
+			wrap.appendChild(g);
+		}
+		if (INV.b3dev.length) {
+			wrap.appendChild(h('div', 'pocket-label', `Still in the game on this device · ${INV.b3dev.length}`));
+			const g = h('div', 'grid');
+			g.appendChild(h('p', 'note b3-how', INV.signedIn ? 'To trade these, send them from the phone\'s Inventory in the game, then sleep.' : 'Sign in, then send these from the phone\'s Inventory in the game, to trade them.'));
+			for (const x of INV.b3dev.slice(0, 60)) { const t = h('div', 'item'); t.dataset.b3dev = x.id; t.innerHTML = `<div class="ico">${ico(x.id)}</div><div><div class="nm">${esc(b3Name(x.id))}</div><div class="ct">×${num(x.n)} · <span class="cv untr">in the game</span></div></div>`; g.appendChild(t); }
+			wrap.appendChild(g);
+		}
+		root.appendChild(section('b333ps', 'b333ps simulator', INV.signedIn ? ACC : 'in your game on this device', ['/b333ps/', 'Play'], wrap));
 	}
 	// ---- Poketactica: the figurines, then everything else it keeps (held items, evolution items, polish, the Mystery Maze
 	// storage), each with its own picture (poketactica/js/goodicons.js: never the overworld's item icons)
@@ -264,6 +300,7 @@ export function pickables() {
 		for (const id of Object.keys(INV.pk.prints || {})) row('pk:' + id, 'pk', printName(id), 'Pocket Enhanced', starValue({ kind: 'pk-card', id }));
 	}
 	for (const f of myFigs()) row('fig:' + f.id, 'fig', figName(f), 'Poketactica', starValue({ kind: 'figurine', fig: f }));
+	for (const x of INV.b3) if (b3Grown(x.id)) row('b3:' + x.id, 'b3', b3Name(x.id), 'b333ps simulator', b3Value(x.id, 100) / 100);   // (only what he grew is worth stars, so only that is bet)
 	if (INV.ms) for (const m of MS) row(m[0], 'money', m[4] + (m[1] === 'coins' ? '' : 's'), 'MicaSurvivor', starValue({ kind: 'ms-' + m[1], n: m[1] === 'coins' ? 2 : 1 }) / (m[1] === 'coins' ? 2 : 1), m[1] === 'coins');
 	row('owmoney', 'ow', 'Overworld money', 'in your overworld game', starValue({ kind: 'money', n: 100 }) / 100, true);
 	row('owcoins', 'ow', 'Game Corner coins', 'in your overworld game', starValue({ kind: 'coins', n: 5 }) / 5, true);
@@ -280,6 +317,7 @@ export function offerOf(picks) {
 		if (k === 'owmoney') o.money = n; else if (k === 'owcoins') o.coins = n; else if (k === 'item') o.items.push({ id, count: n });
 		else if (k === 'mon') { const [z, i] = id.split(':'), mon = (z === 'party' ? INV.ow.party : INV.ow.box)[+i]; if (mon) o.pokemon.push({ ...JSON.parse(JSON.stringify(mon)), _src: id }); }
 		else if (k === 'fig') { if (INV.fg && INV.fg.figs[id] && o.fg.length < 6) o.fg.push(figSum(INV.fg.figs[id])); }
+		else if (k === 'b3') { if (o.b3.length < 20) o.b3.push({ id, n }); }
 		else if (msOf(k)) o.ms[msOf(k)[1]] = n; else if (k === 'dust') o.dust = n; else if (k === 'gold') o.gold = n; else if (k === 'bcpacks') o.packs = n;
 		else if (k === 'bc') o.cards[id] = n; else if (k === 'pkpacks') o.pk.packs = n; else if (k === 'own') o.pk.own[id] = n; else if (k === 'pk') o.pk.prints[id] = n;
 	}
@@ -296,7 +334,7 @@ export function goodsText(list) {
 	return (Array.isArray(list) ? list : []).map(g => {
 		const name = g.k === 'bc-card' ? (BCNAMES && BCNAMES[g.id]) || g.id : g.k === 'pk-card' ? (PKC ? printName(g.id) : g.id) : g.k === 'pk-booster' ? (PKC ? boosterName(g.id) : g.id) + ' pack'
 			: g.k === 'item' ? nameOf(g.id) : g.k === 'figurine' ? `${spName(g.sp)} figurine Lv ${g.lv || '?'}${g.shiny ? ' ✦' : ''}` : g.k === 'pokemon' ? `${g.name || 'Pokémon'} Lv ${g.lv || '?'}${g.shiny ? ' ✦' : ''}` : g.k === 'bc-pack' ? 'Battlecards pack' : g.k === 'pk-pack' ? 'Pocket pack'
-			: g.k === 'dust' ? 'Dust' : g.k === 'gold' ? 'Gold' : g.k === 'money' ? 'Overworld money' : g.k === 'coins' ? 'Game Corner coins' : MSN[g.k] || g.k;
+			: g.k === 'b3' ? b3Name(g.id) : g.k === 'dust' ? 'Dust' : g.k === 'gold' ? 'Gold' : g.k === 'money' ? 'Overworld money' : g.k === 'coins' ? 'Game Corner coins' : MSN[g.k] || g.k;
 		return `${name}${g.n > 1 ? ' ×' + num(g.n) : ''} (${starText(g.v || 0)})`;
 	});
 }
@@ -309,7 +347,7 @@ const tile = (ico, name, sub, v, k) => `<div class="item"${k ? ` data-k="${k}"` 
 const T = { id: null, role: 'a', other: '', trade: null, mine: null, timer: 0, sendT: 0, sending: false, lobbyT: 0, tab: 'money', q: '', scene: false, goAt: 0, tickT: 0, owWhy: null, handing: false, handed: false, stamp: '', screen: 'closed' };   // (screen: which of the window's four faces is drawn, said outright)
 const monName = m => `${m.name || m.speciesId || 'Pokémon'} Lv ${m.level || '?'}`;
 const owes = o => !!o && ((o.pokemon || []).length > 0 || (o.items || []).length > 0 || o.money > 0 || o.coins > 0);
-const emptyOffer = () => ({ cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], pokemon: [], items: [], money: 0, coins: 0 });
+const emptyOffer = () => ({ cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], b3: [], pokemon: [], items: [], money: 0, coins: 0 });
 // POKETACTICA GOODS IN A TRADE (owner, 2026-11-25: "the only thing that shouldn't be tradeable is the overworld key
 // items"). Each is one of a kind, as a figurine is: a held item (with its level and gemstones), an evolution item,
 // polish, a kit, a loose gemstone, a Mystery Maze storage item. Its key in the window is pt:<kind>:<uid>. One a
@@ -402,6 +440,7 @@ function offerRows(o) {
 	if (o.coins) out.push({ key: 'owcoins', icon: '◎', name: 'Game Corner coins', n: o.coins, v: W.coins });
 	(o.fg || []).forEach((f, i) => out.push({ key: 'fig:' + f.id, icon: figIco(f.species), name: figName(f), n: 1, sub: 'Poketactica', v: W.fg[i] }));
 	(o.pt || []).forEach((x, i) => out.push({ key: 'pt:' + x.k + ':' + x.uid, icon: ptIcon(x), name: ptName(x), n: 1, sub: ptSub(x), v: (W.pt || [])[i] }));
+	(o.b3 || []).forEach((x, i) => out.push({ key: 'b3:' + x.id, icon: '🌿', name: b3Name(x.id), n: x.n, sub: 'b333ps simulator', v: (W.b3 || [])[i] || null }));
 	(o.pokemon || []).forEach((m, i) => out.push({ key: 'mon:' + (m._src || ''), icon: '◓', name: monName(m), n: 1, sub: 'Overworld', fixed: !m._src, v: W.pokemon[i] }));
 	for (const it of o.items || []) out.push({ key: 'item:' + it.id, icon: '◇', name: nameOf(it.id), n: it.count, sub: 'Overworld', v: W.items[it.id] });
 	out.total = W.total;
@@ -414,17 +453,19 @@ function have(key) {
 	if (k === 'owmoney') return INV.ow.money; if (k === 'owcoins') return INV.ow.coins; if (k === 'item') return INV.ow.bag[id] || 0;
 	if (k === 'mon') { const [z, i] = id.split(':'); return (z === 'party' ? INV.ow.party : INV.ow.box)[+i] ? 1 : 0; }
 	if (k === 'fig') return INV.fg && INV.fg.figs[id] ? 1 : 0;
+	if (k === 'b3') return (INV.b3.find(x => x.id === id) || {}).n || 0;
 	if (k === 'pt') { const [pk, uid] = id.split(/:(.*)/s); return ptSum(pk, uid) ? 1 : 0; }
 	return k === 'stars' ? INV.stars : k === 'dust' ? INV.bc.dust : k === 'gold' ? INV.bc.gold : k === 'bcpacks' ? INV.bc.packs : k === 'bc' ? INV.bc.cards[id] || 0 : !INV.pk ? 0 : k === 'pkpacks' ? INV.pk.packs : k === 'own' ? PKC.packsOf(INV.pk, id) : k === 'pk' ? INV.pk.prints[id] || 0 : 0;
 }
-function put(key) { const [k, id] = key.split(/:(.*)/s), o = T.mine; if (k === 'pt') return (o.pt || []).some(x => x.k + ':' + x.uid === id) ? 1 : 0; if (msOf(k)) return o.ms[msOf(k)[1]] || 0; if (k === 'owmoney') return o.money; if (k === 'owcoins') return o.coins; if (k === 'item') return (o.items.find(it => it.id === id) || {}).count || 0; if (k === 'mon') return o.pokemon.some(m => m._src === id) ? 1 : 0; if (k === 'fig') return (o.fg || []).some(f => f.id === id) ? 1 : 0; return k === 'stars' ? o.stars : k === 'dust' ? o.dust : k === 'gold' ? o.gold : k === 'bcpacks' ? o.packs : k === 'bc' ? o.cards[id] || 0 : k === 'pkpacks' ? o.pk.packs : k === 'own' ? o.pk.own[id] || 0 : k === 'pk' ? o.pk.prints[id] || 0 : 0; }
+function put(key) { const [k, id] = key.split(/:(.*)/s), o = T.mine; if (k === 'b3') return ((o.b3 || []).find(x => x.id === id) || {}).n || 0; if (k === 'pt') return (o.pt || []).some(x => x.k + ':' + x.uid === id) ? 1 : 0; if (msOf(k)) return o.ms[msOf(k)[1]] || 0; if (k === 'owmoney') return o.money; if (k === 'owcoins') return o.coins; if (k === 'item') return (o.items.find(it => it.id === id) || {}).count || 0; if (k === 'mon') return o.pokemon.some(m => m._src === id) ? 1 : 0; if (k === 'fig') return (o.fg || []).some(f => f.id === id) ? 1 : 0; return k === 'stars' ? o.stars : k === 'dust' ? o.dust : k === 'gold' ? o.gold : k === 'bcpacks' ? o.packs : k === 'bc' ? o.cards[id] || 0 : k === 'pkpacks' ? o.pk.packs : k === 'own' ? o.pk.own[id] || 0 : k === 'pk' ? o.pk.prints[id] || 0 : 0; }
 function setPut(key, n) {
-	const [k, id] = key.split(/:(.*)/s), o = T.mine, cap = k === 'stars' || k === 'dust' || k === 'gold' || k === 'mscoins' || k === 'owmoney' ? 10_000_000 : msOf(k) || k === 'owcoins' ? 9999 : k === 'item' ? 999 : 99; n = Math.max(0, Math.min(have(key), cap, Math.floor(+n) || 0));
+	const [k, id] = key.split(/:(.*)/s), o = T.mine, cap = k === 'stars' || k === 'dust' || k === 'gold' || k === 'mscoins' || k === 'owmoney' ? 10_000_000 : msOf(k) || k === 'owcoins' || k === 'b3' ? 9999 : k === 'item' ? 999 : 99; n = Math.max(0, Math.min(have(key), cap, Math.floor(+n) || 0));
 	const m = (map, i) => { if (n) map[i] = n; else delete map[i]; };
 	if (k === 'owmoney') o.money = n; else if (k === 'owcoins') o.coins = n;
 	else if (k === 'item') { o.items = o.items.filter(it => it.id !== id); if (n && (o.items.length < 20)) o.items.push({ id, count: n }); else if (n) toast('That is as many kinds of item as one trade holds.'); }
 	else if (k === 'mon') { o.pokemon = o.pokemon.filter(m => m._src !== id); const [z, i] = id.split(':'), mon = (z === 'party' ? INV.ow.party : INV.ow.box)[+i]; if (n && mon) { if (o.pokemon.length >= 6) toast('A trade holds six Pokémon at most.'); else if (z === 'party' && o.pokemon.filter(m => String(m._src).startsWith('party:')).length >= INV.ow.party.length - 1) toast('You cannot trade away your whole party.'); else o.pokemon.push({ ...JSON.parse(JSON.stringify(mon)), _src: id }); } }
 	else if (k === 'pt') { o.pt = (o.pt || []).filter(x => x.k + ':' + x.uid !== id); const [pk, uid] = id.split(/:(.*)/s), x = ptSum(pk, uid); if (n && x) { if (o.pt.length >= 20) toast('A trade holds twenty Poketactica items at most.'); else o.pt.push(x); } }
+	else if (k === 'b3') { const had = (o.b3 || []).some(x => x.id === id); o.b3 = (o.b3 || []).filter(x => x.id !== id); if (n) { if (!had && o.b3.length >= 20) toast('A trade holds twenty kinds of b333ps thing at most.'); else o.b3.push({ id, n }); } }
 	else if (k === 'fig') { o.fg = (o.fg || []).filter(f => f.id !== id); if (n && INV.fg && INV.fg.figs[id]) { if (o.fg.length >= 6) toast('A trade holds six figurines at most.'); else o.fg.push(figSum(INV.fg.figs[id])); } }
 	else if (msOf(k)) o.ms[msOf(k)[1]] = n; else if (k === 'stars') o.stars = n; else if (k === 'dust') o.dust = n; else if (k === 'gold') o.gold = n; else if (k === 'bcpacks') o.packs = n; else if (k === 'bc') m(o.cards, id); else if (k === 'pkpacks') o.pk.packs = n; else if (k === 'own') m(o.pk.own, id); else if (k === 'pk') m(o.pk.prints, id);
 	clearTimeout(T.sendT); T.sendT = setTimeout(sendOffer, 250); drawWindow();
@@ -437,7 +478,7 @@ async function openWindow(id, role, other, trade) {
 	HO.whyNot().then(w => { T.owWhy = w; if (T.id === id && T.tab === 'ow' && !T.scene) drawWindow(); });
 	layer().hidden = false; document.body.classList.add('trading');
 	await Promise.all([pocketMods(), bcNames()]);
-	if (trade) { const o = role === 'a' ? trade.offerA : trade.offerB; T.mine = { ...emptyOffer(), ...o, pk: { ...emptyOffer().pk, ...(o.pk || {}) }, ms: { ...emptyOffer().ms, ...(o.ms || {}) }, fg: (o.fg || []).slice(), pt: (o.pt || []).slice(), pokemon: (o.pokemon || []).slice(), items: (o.items || []).map(it => ({ ...it })) }; take(trade); } else drawWindow();
+	if (trade) { const o = role === 'a' ? trade.offerA : trade.offerB; T.mine = { ...emptyOffer(), ...o, pk: { ...emptyOffer().pk, ...(o.pk || {}) }, ms: { ...emptyOffer().ms, ...(o.ms || {}) }, fg: (o.fg || []).slice(), pt: (o.pt || []).slice(), b3: (o.b3 || []).map(x => ({ ...x })), pokemon: (o.pokemon || []).slice(), items: (o.items || []).map(it => ({ ...it })) }; take(trade); } else drawWindow();
 	const poll = async () => { if (!T.id) return; const r = await call('trade-poll', { id: T.id }); if (!T.id) return; if (r && r.gone) { toast('That trade is over.'); closeTrade(); return; } if (r && r.trade) take(r.trade); T.timer = setTimeout(poll, 1000); };
 	clearTimeout(T.timer); T.timer = setTimeout(poll, 600);
 	clearInterval(T.tickT); T.tickT = setInterval(() => { const c = $('tcount'); if (c && T.goAt) { const left = Math.max(0, T.goAt - Date.now()); c.textContent = String(Math.max(1, Math.ceil(left / 1000))); } }, 100);
@@ -493,7 +534,7 @@ function drawWindowNow() {
 /** My things, to put up: currencies by amount, cards and packs one press at a time. */
 function drawPicker(lockedIn) {
 	const p = $('tpick'); if (!p) return;
-	const tabs = [['money', 'Currencies'], ['packs', 'Packs'], ['bc', 'Battlecards cards'], ['pk', 'Pocket cards'], ['fig', 'Poketactica'], ['ow', 'Overworld']];
+	const tabs = [['money', 'Currencies'], ['packs', 'Packs'], ['bc', 'Battlecards cards'], ['pk', 'Pocket cards'], ['fig', 'Poketactica'], ['b3', 'b333ps'], ['ow', 'Overworld']];
 	const amount = x => { const [k, ico, l] = x.split(':'); return `<label class="amt"><span class="si">${ico}</span><span>${l} <small>you have ${num(have(k))}</small></span><input type="number" inputmode="numeric" min="0" max="${have(k)}" value="${put(k) || ''}" placeholder="0" data-amt="${k}" aria-label="${l} to offer"></label>`; };
 	let html = `<div class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab${T.tab === k ? ' on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
 	if (lockedIn) html += '<p class="note">You are locked in. Unlock to change your offer.</p>';
@@ -509,6 +550,7 @@ function drawPicker(lockedIn) {
 		}
 		else if (T.tab === 'packs') { rows.push(['bcpacks', 'Battlecards pack', 'Battlecards']); if (INV.pk) { rows.push(['pkpacks', 'Pocket pack (any booster)', 'Pocket Enhanced']); for (const id of Object.keys(INV.pk.own || {})) rows.push(['own:' + id, boosterName(id) + ' pack', 'Pocket Enhanced']); } }
 		else if (T.tab === 'fig') rows = [...myFigs().map(f => ['fig:' + f.id, figName(f), 'figurine']), ...myPt().map(x => ['pt:' + x.k + ':' + x.uid, ptName(x), ptSub(x)])];   // (figurines, then every good in the bag: one a figurine wears comes off first)
+		else if (T.tab === 'b3') { html += '<p class="note">What is on your account. To add more, send it from the phone\'s Inventory in the game, then sleep.</p>'; rows = INV.b3.map(x => ['b3:' + x.id, b3Name(x.id), b3Grown(x.id) ? '' : 'trade only']); }
 		else if (T.tab === 'bc') rows = Object.keys(INV.bc.cards).map(id => ['bc:' + id, (BCNAMES && BCNAMES[id]) || id, '']);
 		else if (INV.pk) rows = Object.keys(INV.pk.prints).map(id => ['pk:' + id, printName(id), id]);
 		const q = T.q.trim().toLowerCase();
@@ -585,6 +627,8 @@ function toast(msg) { const e = $('toast'); e.textContent = msg; e.hidden = fals
  */
 function sellableOf(key) {
 	const [k, id] = String(key || '').split(/:(.*)/s);
+	// (b333ps: what he grew sells; what a shop sold him is traded, and says so)
+	if (k === 'b3') { const n = have(key); return { name: b3Name(id), n, why: !n ? 'It is not on your account.' : b3Grown(id) ? '' : 'It was bought in a shop: it can be traded, not sold for stars.', lose: [], offer: c => ({ b3: [{ id, n: c }] }), value: c => b3Value(id, c) || 0 }; }
 	if (k === 'fig') {
 		const f = INV.fg && INV.fg.figs[id]; if (!f) return null;
 		const worn = f.held && PT_HELD[f.held] ? PT_HELD[f.held].name : '';

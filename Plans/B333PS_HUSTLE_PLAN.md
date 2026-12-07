@@ -238,3 +238,15 @@ Owner: "be able to buy anything from my phone and it arrives in a box instantly 
 - Also fixed: an offer that came or went while the phone was out moved the focus to another button.
 
 **Shops spread over the maps (owner, same message: "a bunch of shops spread out over the map").** `shops.js planStores`: five more on each of the three maps (two variety stores, a garden supply, a hardware store, a seed seller on a triple-decker's steps), placed as far from each other and from the first three as the map allows, the same every time. Each sells what the phone has on those shelves at the same price (a test compares). Names and people are made up. Their figures and name boards are only drawn from within 160 m.
+
+## 22. His things on the account: traded, bet, sold (owner, 2026-12-07)
+
+Owner: "i want all of the items synced with the overall inventory of the game and made to be tradeable and bettable". Asked which should be worth stars, since the Operation makes money without limit and money buys shop goods: **"Only what he grew"**.
+
+- **The save is the device's** (it reaches the account when a day is slept on), so the server never takes a thing out of a save. The account's own hold is **the locker**, on the save's row (`server/b3locker.mjs`), so a save and what left it are one guarded write.
+- **Out of the game:** the phone's Inventory app (`locker.js`, `lockerbox.js`). Send puts a thing in a parcel (`send`); the parcel leaves with the day he sleeps on (`posted`, with an id) and is put in the locker once. Until the account says it has it, it stays posted and goes again with each save.
+- **Into the game:** Bring to my door asks the account (`b333ps-locker-take`); the things are set aside (`out[id]`) and put in the box at his door at once. `took` remembers the parcels in his box; the next save slept on tells the account, which lets them go. A parcel set aside that the game does not remember is put in the box when it next looks.
+- **On the account** they are a kind of the trade system (`offer.b3`), held as every kind is, and can be bet and sold the same way.
+- **Worth** (`site/values.js b3Value`): buds, bags and jars, plain or mixed, at $100 of what a bag sells for = 1 star. Everything a shop sells has no star value: it can be traded, not bet or sold. Vehicles and gear are not things and stay his.
+- **Why at the day's end, not at once:** the account's copy of a save is a day behind the device. A thing taken out of the game in the middle of a day would still be in the account's copy, and a second device that took that copy up would have it again. Leaving with the save closes that.
+- **The Inventory page** (inventory/inventory.js): a b333ps section with what is on the account (each with its worth, or "trade only"), what is held, and what is still in the game on this device (read from the day in hand, shown only: the game sends it). The trade window has a b333ps tab; the sell ribbon and a stake's picker take what he grew.
