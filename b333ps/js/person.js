@@ -88,12 +88,21 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	else if (L.glasses === 'hearts') {
 		// two hearts, rimmed, joined over the nose: each is two rounds side by side over a square stood on its corner
 		const heart = (x, y, z, k, colour) => { for (const q of [-1, 1]) add(ball(0.021 * k), colour, x + q * 0.017 * k, y + 0.012 * k, z, 1, 1, 0.25); add(slab(0.036 * k, 0.036 * k, 0.008), colour, x, y - 0.008 * k, z, 1, 1, 1, 0, Math.PI / 4); };
-		for (const s of [-1, 1]) { heart(s * 0.058, HY + 0.02, 0.147, 1.22, L.gold || '#d9b25a'); heart(s * 0.058, HY + 0.02, 0.153, 1, L.lens || '#ff5a4a'); }
-		add(slab(0.04, 0.008, 0.008), L.gold || '#d9b25a', 0, HY + 0.035, 0.15);
+		const GY = HY + (L.brows ? -0.005 : 0.02);   // (worn a little down the nose where there are brows to show over them)
+		for (const s of [-1, 1]) { heart(s * 0.058, GY, 0.147, 1.22, L.gold || '#d9b25a'); heart(s * 0.058, GY, 0.153, 1, L.lens || '#ff5a4a'); }
+		add(slab(0.04, 0.008, 0.008), L.gold || '#d9b25a', 0, GY + 0.015, 0.15);
 	}
 	else if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
+	// more of a face, where a look asks for it: brows (their colour), a nose, lips (their colour)
+	if (L.brows) for (const s of [-1, 1]) add(slab(0.06, 0.012, 0.012), L.brows, s * 0.056, HY + 0.058, 0.136, 1, 1, 1, -0.2, s * -0.14);
+	if (L.lips) {
+		const shade = '#' + new THREE.Color(L.skin).multiplyScalar(0.84).getHexString();
+		add(ball(0.015), L.skin, 0, HY - 0.03, 0.147, 0.9, 1.3, 0.8); add(ball(0.012), shade, 0, HY - 0.046, 0.143, 1.5, 0.5, 0.6);   // (the nose, and the shadow under it)
+		for (const s of [-1, 1]) { add(ball(0.019), L.lips, s * 0.014, HY - 0.071, 0.136, 1.2, 0.5, 0.6); }   // (the top lip, in two)
+		add(ball(0.026), L.lips, 0, HY - 0.086, 0.131, 1.25, 0.5, 0.6); add(slab(0.05, 0.005, 0.01), '#5a2a2e', 0, HY - 0.078, 0.14); add(ball(0.008), '#ffe3e0', 0.008, HY - 0.089, 0.146, 1.6, 0.6, 0.5);   // (the fuller lower lip, the line between them, a shine on it)
+	}
 	// the hair: a cap of it over the top and back of the head, and then how it is worn
-	const cap = (r, colour, down = 0.5) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, -0.22);
+	const cap = (r, colour, down = 0.5, tilt = -0.22) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, tilt);
 	const style = L.style;
 	if (style === 'cap') { cap(0.158, L.top, 0.46); add(slab(0.22, 0.02, 0.15), L.top, 0, HY + 0.075, 0.2); add(slab(0.3, 0.07, 0.1), L.hair, 0, HY - 0.04, -0.11); }
 	else if (style === 'buzz') cap(0.154, L.hair, 0.45);
@@ -106,7 +115,7 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	}
 	else if (style === 'curly') { cap(0.156, L.hair, 0.5); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(ball(0.062), L.hair, Math.sin(a) * 0.115, HY + 0.11 + (i % 2) * 0.03, Math.cos(a) * 0.1 - 0.03); } add(ball(0.07), L.hair, 0, HY + 0.17, -0.02); }
 	else {
-		cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);
+		if (style === 'braids') cap(0.163, L.hair, 0.54, -0.56); else cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);   // (plaited back off the brow: the hairline is higher)
 		if (style === 'side') add(slab(0.2, 0.05, 0.08), L.hair, 0.04, HY + 0.13, 0.11, 1, 1, 1, 0.3);            // swept across the brow
 		if (style === 'fringe') { add(slab(0.24, 0.05, 0.07), L.hair, 0, HY + 0.105, 0.115, 1, 1, 1, 0.25); for (const s of [-1, 1]) add(slab(0.03, 0.09, 0.12), L.hair, s * 0.135, HY + 0.07, 0.03); }   // cut straight across the brow, and short at the sides
 		if (style === 'braids') { for (const s of [-1, 1]) for (let k = 0; k < 10; k++) { const y = HY - 0.03 - k * 0.048, t = Math.max(0, Math.min(1, (k - 2) / 3)); add(ball(0.034 - k * 0.0012), L.hair, s * (0.132 - t * 0.012), y, -0.035 + t * (onChest(0.12, Math.min(y, 1.42)) + 0.032), 1, 1.15, 1); } }   // (a plait from behind each ear, over the shoulder and down the front)
