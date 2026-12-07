@@ -16,7 +16,7 @@ import { rankName } from './garage.js';
 
 const F = Object.freeze;
 export const SHOP = F({
-	PRICE: F({ soil: 6, pot: 15, can: 12, baggie: 0.5, jar: 3 }),
+	PRICE: F({ soil: 6, pot: 15, can: 12, baggie: 0.5, jar: 3, syrup: 4, hotsauce: 3, clamcake: 5, lemonade: 4, honey: 6, johnny: 3 }),   // (the last six: things to mix in, mix.js)
 	LOT: F({ baggie: 10, jar: 5 }),          // (these are sold by the handful)
 	SESSION: 40,                             // an hour in the studio (booth.js)
 	SEED: 0.4,                               // a seed costs this share of what a bag of it sells for
@@ -48,9 +48,10 @@ function buys(id, n, price, at) {
 const HARDWARE = F({
 	who: 'Gus', start: 'hi',
 	nodes: {
-		hi: { says: 'Bucket Hardware. If we don\'t have it, you don\'t need it. What\'ll it be?', choices: [{ text: 'Growing gear', to: 'grow' }, { text: 'Bags and jars', to: 'pack' }, { text: 'What do I need to grow a plant?', to: 'how' }, { text: 'Nothing. See you, Gus' }] },
+		hi: { says: 'Bucket Hardware. If we don\'t have it, you don\'t need it. What\'ll it be?', choices: [{ text: 'Growing gear', to: 'grow' }, { text: 'Bags and jars', to: 'pack' }, { text: 'The snack shelf', to: 'snacks' }, { text: 'What do I need to grow a plant?', to: 'how' }, { text: 'Nothing. See you, Gus' }] },
 		grow: { says: (c) => 'For your tomatoes. Sure. You have ' + money(Math.floor(c.wallet())) + '.', choices: [buys('soil', 1, SHOP.PRICE.soil, 'grow'), buys('pot', 1, SHOP.PRICE.pot, 'grow'), buys('can', 1, SHOP.PRICE.can, 'grow'), { text: 'Something else', to: 'hi' }] },
 		pack: { says: (c) => 'Sandwich bags and jam jars. For sandwiches and jam. You have ' + money(Math.floor(c.wallet())) + '.', choices: [buys('baggie', SHOP.LOT.baggie, SHOP.PRICE.baggie * SHOP.LOT.baggie, 'pack'), buys('jar', SHOP.LOT.jar, SHOP.PRICE.jar * SHOP.LOT.jar, 'pack'), { text: 'Something else', to: 'hi' }] },
+		snacks: { says: (c) => 'Coffee syrup, hot sauce, clam cakes from this morning. Some of the kids stir them into their, uh, baking. One goes in at a time, and it matters which goes in first. You have ' + money(Math.floor(c.wallet())) + '.', choices: [...['syrup', 'hotsauce', 'clamcake', 'lemonade', 'honey', 'johnny'].map((id) => buys(id, 1, SHOP.PRICE[id], 'snacks')), { text: 'Something else', to: 'hi' }] },
 		how: { says: 'A pot. Soil in the pot. A seed in the soil, and I don\'t sell seeds, so don\'t ask. Water it and wait. My nana grew tomatoes on a fire escape in Central Falls that way.', choices: [{ text: 'Thanks', to: 'hi' }] },
 	},
 });

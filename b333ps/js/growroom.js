@@ -1,12 +1,15 @@
 // b333ps/js/growroom.js — the grow room at home, as a screen. (Plans/B333PS_HUSTLE_PLAN.md section 4; owner, 2026-12-06:
 // "a screen first".) The rules are grow.js; this is only their screen, worked like the phone: Up / Down move, confirm
 // presses, cancel leaves. The world does not stop while it is up, and the plants grow as he looks at them.
+// Under the pots and the packing: the mixing (mix.js). Each kind of bag on him is a row; each thing he has to mix in
+// is a button on it that says what the bag would become, and mixes as many as he has of both.
 //
 //   const room = makeGrowRoom({ el, grow() -> the live grow, bag { inv }, sfx, changed() });
 //   room.open() / close() / isOpen()      room.action(action, info) -> handled      room.frame()   once a drawn frame
 import { GROW, look, act, pack } from './grow.js';
 import { INV, count } from './inventory.js';
 import { itemOf, strainOf, QUALITY } from './items.js';
+import { MIXERS, mixOne, mixIn, effectsOf, worthOf, sayFx } from './mix.js';
 
 export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -63,6 +66,18 @@ export function makeGrowRoom({ el, grow, bag, sfx, changed = () => {} }) {
 				acts.append(doing('Bag one', 'bal-purple', () => pack(bag.inv, INV.SLOTS, id, 'baggie'), 'bag'));
 				acts.append(doing('Bag them all', 'bal-purple', () => { let hold = bag.inv, k = 0, last = null; for (let q = 0; q < 40; q++) { const r = pack(hold, INV.SLOTS, id, 'baggie'); if (!r.ok) { last = r; break; } hold = r.hold; k++; } return k ? { ok: true, why: '', hold, said: 'Packed ' + k + ' bag' + (k === 1 ? '' : 's') } : last; }, 'bagall'));
 				if (n >= GROW.JAR) acts.append(doing('Jar five', 'bal-purple', () => pack(bag.inv, INV.SLOTS, id, 'jar'), 'jar'));
+				row.append(text, acts); body.append(row);
+			}
+		}
+		// mixing: a bag, and something from the kitchen stirred into it (one thing at a time: the order matters)
+		const bags = [...new Set(bag.inv.map((s) => s.id).filter((id) => id.startsWith('bag:') && itemOf(id)))], have = MIXERS.filter((m) => count(bag.inv, m.id));
+		if (bags.length) {
+			body.append(mk('h3', 'b3-pack-h', 'Mixing' + (have.length ? ' · ' + have.map((m) => count(bag.inv, m.id) + ' ' + itemOf(m.id).name.toLowerCase()).join(', ') : '')));
+			if (!have.length) body.append(mk('p', 'b3-ph-none b3-grow-nomix', 'Nothing to mix in. Gus has a snack shelf.'));
+			for (const id of bags) {
+				const n = count(bag.inv, id), it = itemOf(id), row = mk('div', 'b3-pack-row b3-grow-mix'), text = mk('div', 'b3-pack-what'), acts = mk('div', 'b3-pack-acts');
+				row.dataset.id = id; text.append(mk('b', '', strainOf(it.strain).name + ' (' + QUALITY[it.quality] + ') ×' + n), mk('span', '', it.fx ? sayFx(effectsOf(id)) + ' · sells for ' + Math.round(worthOf(id) * 100) + '% more' : 'Unmixed. In it: ' + sayFx(effectsOf(id))));
+				for (const m of have) { const to = mixOne(id, m.id); if (!to) continue; const b = doing(itemOf(m.id).name + ' → ' + sayFx(effectsOf(to)), 'bal-orange', () => mixIn(bag.inv, INV.SLOTS, id, m.id), 'mix'); b.dataset.mixer = m.id; acts.append(b); }
 				row.append(text, acts); body.append(row);
 			}
 		}

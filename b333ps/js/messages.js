@@ -4,7 +4,8 @@
 //
 //   const msgs = makeMessages({ el, deals() -> the live deals, people (the sixty), hold() -> what he carries, r, sfx, said(text), changed(), refused(order) });
 //   msgs.open() / close() / isOpen()      msgs.action(action, info) -> handled      msgs.frame()   once a drawn frame
-import { answer, fits, sayOrder } from './deals.js';
+import { sayFx } from './mix.js';
+import { answer, fits, sayOrder, tasteOf } from './deals.js';
 
 export function makeMessages({ el, deals, people, hold, r, sfx, said = () => {}, changed = () => {}, refused = () => {}, whereIs = () => '' }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -29,6 +30,7 @@ export function makeMessages({ el, deals, people, hold, r, sfx, said = () => {},
 			const p = people.find((q) => q.id === o.who), row = mk('div', 'b3-pack-row b3-msg'), text = mk('div', 'b3-pack-what'), acts = mk('div', 'b3-pack-acts');
 			row.dataset.id = String(o.id); row.dataset.on = o.on ? '1' : '0';
 			text.append(mk('b', '', (p ? p.name : 'Someone') + (p && p.address ? ' · ' + p.address : p && whereIs(p) ? ' · in ' + whereIs(p) : '')), mk('span', '', sayOrder(o) + ' · $' + o.pay.toFixed(2)), mk('span', 'b3-msg-time', ''));
+			if (p) text.append(mk('span', 'b3-msg-likes', 'Likes it ' + sayFx(tasteOf(p).fx).replace(', ', ' or ')));   // (what to mix in for them: mix.js)
 			if (o.on) text.append(mk('span', fits(o, hold()) ? 'b3-msg-have' : 'b3-grow-dry', fits(o, hold()) ? 'You have it on you.' : 'You do not have it on you.'));
 			else { acts.append(reply(o, 'yes', 'Yes', 'bal-green')); if (!o.countered) acts.append(reply(o, 'counter', 'Ask for more', 'bal-orange')); acts.append(reply(o, 'no', 'No', 'bal-red')); }
 			row.append(text, acts); body.append(row);
