@@ -12,6 +12,7 @@ import { INV, makeBag, readHold, add as addTo } from './inventory.js';
 import { makeBackpack } from './backpack.js';
 import { planShops, treeFor } from './shops.js';
 import { signAt } from './fronts.js';
+import { paintSign } from './marks.js';
 import { makeTalkBox } from './talkbox.js';
 import { readGrow, tick as growTick, night as growNight } from './grow.js';
 import { makeGrowRoom } from './growroom.js';
@@ -347,11 +348,11 @@ await startDrive({
 		let plate = true;   // (nobody tickets a skateboard or a bicycle)
 		const outfit = () => { const v = rideOf(save); ride(v); O.gear = gearOf(save); plate = v.look.kind !== 'board' && v.look.kind !== 'bike'; };
 		outfit();
-		const sign = (text, colour, w, h, ink = '#ffffff') => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
+		const sign = (text, colour, w, h, ink = '#ffffff', look = null) => {   // a name, in plain letters on a band of the place's colour (no logo is copied: brands.js)
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
-			const g = c.getContext('2d'); g.fillStyle = colour; g.fillRect(0, 0, 512, 96); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+			const g = c.getContext('2d'); if (look) paintSign(g, 512, 96, text, look); else { g.fillStyle = colour; g.fillRect(0, 0, 512, 96); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
 			let px = 58; do { g.font = 'bold ' + px + 'px sans-serif'; px -= 4; } while (g.measureText(text).width > 480 && px > 18);
-			g.fillText(text, 256, 50);
+			g.fillText(text, 256, 50); }
 			const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
 			return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
 		};
@@ -360,7 +361,7 @@ await startDrive({
 		P.restaurants.forEach((q, i) => {
 			const b = plan.buildings[q.b], w = Math.min(b.hx * 1.9, 11);
 			const L = q.look || null, at = signAt(L, b), sh = Math.min(w * 96 / 512 * 1.15, L ? at.tall || 1.05 : 9), sw = L ? sh / (96 / 512 * 1.15) : w;
-			front(b, at.out, at.up, sign(q.name, (L && L.sign) || q.colour, sw, sh, (L && L.ink) || '#ffffff'));
+			front(b, at.out, at.up, sign(q.name, (L && L.sign) || q.colour, sw, sh, (L && L.ink) || '#ffffff', L));
 			Q.setFromAxisAngle(UP, b.yaw); doors.setMatrixAt(i, M4.compose(V.set(b.x - Math.sin(b.yaw) * (b.hz + 0.3), 1.05, b.z - Math.cos(b.yaw) * (b.hz + 0.3)), Q, S3.set(1.1, 2.1, 0.12))); doors.setColorAt(i, col.set('#f4e9c8'));
 		});
 		if (AT_HOME) { const hb = plan.buildings[P.home.b], sp = front(hb, 0.4, hb.hy * 2 + 1.2, sign('Home', '#2e6fb0', 4.4, 0.95)); sp.userData.home = true; }
