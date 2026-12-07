@@ -23,6 +23,9 @@ import { SPECIES_BASE } from './values_species.js';
 import { isGood, goodStars } from '../poketactica/js/goods.js';
 import { parseGem, cleanGear } from '../poketactica/js/gear.js';
 import { ITEMS as MM_ITEMS } from '../poketactica/js/mm/items.js';
+import { itemOf as b3ItemOf } from '../b333ps/js/items.js';
+import { priceOf as b3PriceOf } from '../b333ps/js/deals.js';
+import { worthOf as b3MixWorth } from '../b333ps/js/mix.js';
 
 // ---------------------------------------------------------------- the owner's ratios
 export const STAR_PER_P = 1 / 100;            // 1 ★ = 100 P (overworld money)
@@ -175,6 +178,24 @@ export function ptValue(t) {
 	return null;
 }
 
+// ---------------------------------------------------------------- b333ps simulator's things
+// Owner, 2026-12-07 (asked which of them should be worth stars, the Operation making money without limit): "Only what he
+// grew". Buds, bags and jars (plain or mixed) are worth stars, at $100 of what a bag sells for in the game = 1 star (a
+// tenth of what delivery money banks at: growing is quicker money than driving). A jar is five bags; a mixed bag is
+// worth its mix on top (mix.js worthOf). Everything bought in a shop (soil, pots, seeds, baggies, jars, things to mix in)
+// has NO star value: it can be traded, not bet or sold, so money cannot be turned into stars through a shop.
+export const B3_DOLLARS_PER_STAR = 100;
+/** n of a b333ps thing, in whole stars (at least 1); null: not a thing, or one with no star value (trade only). */
+export function b3Value(id, n = 1) {
+	const it = b3ItemOf(id); n = Math.floor(+n) || 0;
+	if (!it || (it.kind !== 'bud' && it.kind !== 'product')) return null;
+	if (n <= 0) return 0;
+	const dollars = b3PriceOf(it.strain, it.quality) * (String(id).startsWith('jar:') ? 5 : 1) * (1 + b3MixWorth(id));
+	return Math.max(1, Math.round(n * dollars / B3_DOLLARS_PER_STAR));
+}
+/** Can it be traded? (Everything of b333ps's that is a thing can.) */
+export const b3Tradeable = (id) => !!b3ItemOf(id);
+
 // ---------------------------------------------------------------- one call for everything
 const amt = (n, per) => { n = Math.floor(+n) || 0; return n > 0 ? Math.max(1, Math.round(n * per)) : 0; };
 /**
@@ -206,6 +227,7 @@ export function starValue(t) {
 		case 'pokemon': return monValue(t.mon);
 		case 'figurine': return figValue(t.fig);
 		case 'pt': return ptValue(t.thing);
+		case 'b3': return b3Value(t.id, n);
 		default: return null;
 	}
 }
@@ -215,7 +237,7 @@ export function starValue(t) {
  *  ms:{coins,t1,t10}, fg:[★], pokemon:[★], items:{id:★}, money, coins } (each the worth of all of it that is offered). */
 export function offerWorth(o, bcRarity = () => null) {
 	o = o || {};
-	const w = { total: 0, cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], pokemon: [], items: {}, money: 0, coins: 0 };
+	const w = { total: 0, cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], b3: [], pokemon: [], items: {}, money: 0, coins: 0 };
 	const add = v => { w.total += v || 0; return v || 0; };
 	for (const [id, n] of Object.entries(o.cards || {})) w.cards[id] = add(starValue({ kind: 'bc-card', id, rarity: bcRarity(id), n }));
 	w.packs = add(starValue({ kind: 'bc-pack', n: o.packs || 0 }));
@@ -231,7 +253,8 @@ export function offerWorth(o, bcRarity = () => null) {
 	w.ms.t1 = add(starValue({ kind: 'ms-t1', n: ms.t1 || 0 }));
 	w.ms.t10 = add(starValue({ kind: 'ms-t10', n: ms.t10 || 0 }));
 	for (const f of o.fg || []) w.fg.push(add(starValue({ kind: 'figurine', fig: f })));
-	for (const x of o.pt || []) w.pt.push(add(ptValue(x)));   // (Poketactica goods: each one's worth, in the offer's order)
+	for (const x of o.pt || []) w.pt.push(add(ptValue(x)));
+	for (const x of o.b3 || []) w.b3.push(add(b3Value(x.id, x.n)));   // (b333ps things: what he grew has a worth; the rest counts for nothing)   // (Poketactica goods: each one's worth, in the offer's order)
 	for (const m of o.pokemon || []) w.pokemon.push(add(starValue({ kind: 'pokemon', mon: m })));
 	for (const it of o.items || []) w.items[it.id] = add(starValue({ kind: 'item', id: it.id, n: it.count }));
 	w.money = add(starValue({ kind: 'money', n: o.money || 0 }));
