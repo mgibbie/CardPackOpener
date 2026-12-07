@@ -151,7 +151,7 @@ songs (`b333ps/data/songs.json`), 44 of them with friends on them (ten friends).
 | 12 | Dialog engine; the hardware clerk and the supplier | nothing |
 | 13 | Growing: pots, water, harvest, packing | nothing (a screen) |
 | 14 | Customers: samples, Messages, orders, counter-offers | question 5 |
-| 15 | Strains, effects and mixing | question 6 |
+| 15 | Strains, effects and mixing | built 2026-12-07 (below) |
 | 16 | The studio game | nothing |
 | 17 | The music player and unlocks | question 7 |
 | 18 | Dealers, suppliers, tuning from play | play |
@@ -215,3 +215,13 @@ no more): the safe keeps what he cannot carry. Money from the operation banks no
 each sale by hand 2, up to 30 minutes ahead. While there is buzz the growers and dealers work at double speed (the
 stash and the safe hold what they did). So playing the game is the fastest way to grow the idle earnings. Kept in the
 save (`ops.buzz`, the time it ends).
+
+## 20. Effects and mixing (stage 15, built 2026-12-07)
+
+Owner: "Continue improving the game". This was the one stage of the plan left unbuilt. `b333ps/js/mix.js` has the rules; `items.js` the twelve effects (`EFFECTS`) and the six things to mix in; the grow room screen has the mixing under the packing.
+
+- **Effects:** Mellow, Giggly, Locked In, Hungry, Sleepy, Chatty, Zooted, Wired, Cozy, Zesty, Dreamy, Bold. Each has a worth (8% to 30% of a bag's price). Every strain has one of its own in it.
+- **Things to mix in** (Gus's snack shelf, $3 to $6): coffee syrup, hot sauce, a clam cake, frozen lemonade, honey, a johnnycake. Each adds one effect and turns three others into something else, so the order matters. The table is hand-written, ours, and pinned by `b333ps_mix_test`. The dearest effects (Zooted, Dreamy, Locked In) are only reached by a turn or by the strain.
+- **A mixed bag** is `bag:<strain>:<quality>:<effects>` (letters in order, four at most). Unmixed bags are as they were, and pay as they did.
+- **What it pays:** at the door, the agreed money and, for each mixed bag, its price times the worth of what is in it. Each person likes two effects (`tasteOf().fx`, shown in their text): one of those counts twice. A sample with a liked effect in it is taken a grade worse.
+- **Not done:** the operation's growers and dealers do not mix. Jars cannot be mixed. Beeps does not name a mix. Every number is a first guess.

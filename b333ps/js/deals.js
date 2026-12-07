@@ -3,7 +3,8 @@
 // the rules. The people are the game's sixty (people.js); what is sold is items.js; a node test reads all of it.
 //
 //   tasteOf(person) -> { prospect (would they ever buy), standard (the least quality they take, 0..2), budget (what they
-//       pay, of the going price), likes [strain, strain] }        the same for a person every time
+//       pay, of the going price), likes [strain, strain], fx [effect, effect] (the effects they like: a mixed bag
+//       with one in it is worth MIX.LIKED times as much more to them, mix.js) }        the same for a person every time
 //   freshDeals() / readDeals(j) -> DEALS { cust: { personId: deals done }, open: [ORDER], wait (ticks to the next text), n (orders ever) }
 //   An ORDER: { id, who (person id), strain ('' : anything), n (bags), min (quality), pay ($), left (ticks), on (accepted), countered }
 //   sample(deals, person, itemId) -> { ok, won, said }     a bag given away at their door: a prospect who is given
@@ -13,13 +14,17 @@
 //       order marked away, with DEAL.AWAY times as long to deliver; an order nobody answered, or an accepted one that ran out of time, goes (and they mind)
 //   answer(deals, id, 'yes' | 'no' | 'counter', r) -> { ok, said, order }      counter: ask DEAL.COUNTER times the money, once
 //   fits(order, hold) -> [{ id, n }] | null       what of his would fill it (the least good that is good enough first)
-//   handOver(deals, order, hold) -> { ok, why, hold, pay }        at their door: the bags go, the money comes
+//   handOver(deals, order, hold) -> { ok, why, hold, pay, extra, loved }        at their door: the bags go, the money comes.
+//       pay is what was agreed and, on top (extra), what the mixing in the bags is worth to them (mix.js worthOf);
+//       loved: the effects in what they got that they like, by name
 //   priceOf(strain, quality) -> what a bag of it sells for
 // DEALS is changed in place by sample / tick / answer / handOver (it is the live thing); a hold never is.
 // Every number here is a first guess: nobody has played with any of it.
 import { rng } from './rig.js';
 import { STRAINS, strainOf, itemOf, QUALITY } from './items.js';
 import { count, take } from './inventory.js';
+import { EFFECTS, effectOf } from './items.js';
+import { worthOf } from './mix.js';
 
 const F = Object.freeze;
 export const DEAL = F({
@@ -40,7 +45,8 @@ export const priceOf = (strain, q) => { const s = typeof strain === 'string' ? s
 export function tasteOf(person) {
 	const r = rng(9001 + person.id * 131), prospect = r() < DEAL.PROSPECT, standard = Math.min(2, Math.floor(r() * 3 * (0.5 + person.id % 3 * 0.25))), budget = Math.round((0.85 + r() * 0.4) * 20) / 20;
 	const a = STRAINS[Math.floor(r() * STRAINS.length)]; let b = a; while (b === a) b = STRAINS[Math.floor(r() * STRAINS.length)];
-	return F({ prospect, standard, budget, likes: F([a.id, b.id]) });
+	const x = EFFECTS[Math.floor(r() * EFFECTS.length)]; let y = x; while (y === x) y = EFFECTS[Math.floor(r() * EFFECTS.length)];   // (drawn after the rest: who buys, and what they like to smoke, are as they were)
+	return F({ prospect, standard, budget, likes: F([a.id, b.id]), fx: F([x.id, y.id]) });
 }
 
 export const freshDeals = () => ({ cust: {}, open: [], wait: DEAL.EVERY[0], n: 0 });
@@ -62,9 +68,10 @@ export function sample(deals, person, itemId) {
 	if (!it || it.kind !== 'product' || !itemId.startsWith('bag:')) return { ok: false, won: false, said: 'That is not a sample.' };
 	if (deals.cust[person.id] != null) return { ok: false, won: false, said: 'I\'m already buying from you. Text me.' };
 	if (!t.prospect) return { ok: true, won: false, said: 'Free? Sure. But I\'m not looking to buy, kid.' };
-	if (it.quality < t.standard) return { ok: true, won: false, said: 'Hm. This is ' + QUALITY[it.quality].toLowerCase() + '. Come back with something better.' };
+	const loved = [...(it.fx || '')].filter((e) => t.fx.includes(e));   // (something in it they like: they will take it a grade worse)
+	if (it.quality < t.standard - (loved.length ? 1 : 0)) return { ok: true, won: false, said: 'Hm. This is ' + QUALITY[it.quality].toLowerCase() + '. Come back with something better.' };
 	deals.cust[person.id] = 0;
-	return { ok: true, won: true, said: (t.likes.includes(it.strain) ? strainOf(it.strain).name + '? That\'s my favourite. ' : 'Okay, that\'s nice. ') + 'I\'ll text you.' };
+	return { ok: true, won: true, said: (loved.length ? 'Ooh. ' + effectOf(loved[0]).name + '. That is my kind of thing. ' : '') + (t.likes.includes(it.strain) ? strainOf(it.strain).name + '? That\'s my favourite. ' : 'Okay, that\'s nice. ') + 'I\'ll text you.' };
 }
 
 export function tick(deals, people, step, r, n = 1, at = '') {
@@ -101,20 +108,23 @@ export function answer(deals, id, what, r) {
 export function fits(order, hold) {
 	// bags of the strain asked for (or of any, the cheapest first), the least good that is good enough first
 	const stacks = hold.map((s) => ({ s, it: itemOf(s.id) })).filter((q) => q.it && q.it.kind === 'product' && q.s.id.startsWith('bag:') && q.it.quality >= order.min && (!order.strain || q.it.strain === order.strain));
-	const kinds = [...new Set(stacks.map((q) => q.s.id))].sort((a, b) => { const A = itemOf(a), B = itemOf(b); return strainOf(A.strain).base - strainOf(B.strain).base || A.quality - B.quality; });
+	const kinds = [...new Set(stacks.map((q) => q.s.id))].sort((a, b) => { const A = itemOf(a), B = itemOf(b); return strainOf(A.strain).base - strainOf(B.strain).base || A.quality - B.quality || worthOf(b) - worthOf(a) || (a < b ? -1 : 1); });   // (and of two alike, the better mixed first: the mixing is paid for)
 	const out = []; let need = order.n;
 	for (const id of kinds) { if (!need) break; const n = Math.min(need, count(hold, id)); if (n) { out.push({ id, n }); need -= n; } }
 	return need ? null : out;
 }
 
+const people60 = (id) => (Number.isInteger(id) && id >= 0 ? { id } : null);   // (a taste needs only who it is)
 export function handOver(deals, order, hold) {
 	const o = deals.open.find((q) => q.id === order.id);
 	if (!o || !o.on) return { ok: false, why: 'They are not waiting on anything', hold, pay: 0 };
 	const give = fits(o, hold);
 	if (!give) return { ok: false, why: 'You do not have what they asked for', hold, pay: 0 };
 	let left = hold; for (const g of give) left = take(left, g.id, g.n).hold;
+	const p = people60(o.who), likes = p ? tasteOf(p).fx : [], extra = quarter(give.reduce((sum, g) => sum + priceOf(itemOf(g.id).strain, itemOf(g.id).quality) * worthOf(g.id, likes) * g.n, 0));
+	const loved = [...new Set(give.flatMap((g) => [...(itemOf(g.id).fx || '')]))].filter((e) => likes.includes(e)).map((e) => effectOf(e).name);
 	deals.open.splice(deals.open.indexOf(o), 1); deals.cust[o.who] = (deals.cust[o.who] || 0) + 1;
-	return { ok: true, why: '', hold: left, pay: o.pay };
+	return { ok: true, why: '', hold: left, pay: quarter(o.pay + extra), extra, loved };
 }
 
 /** An order, as a text reads: "2 bags of OG Kush (OK or better)". */

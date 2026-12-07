@@ -108,7 +108,7 @@ try {
 	const talking = await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const readTalk = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-talk'); return { open: C.talkBox.isOpen(), who: el.querySelector('.b3-talk-who').textContent, says: el.querySelector('.b3-talk-says').textContent, picks: [...el.querySelectorAll('.b3-talk-pick')].map((b) => b.textContent), focus: (el.querySelector('.b3-focus') || {}).textContent, told: el.querySelector('.b3-talk-told').textContent, wallet: C.purse(), spent: C.spent(), kit: C.kit().inv, modal: C.place.modal() }; });
 	const t0 = await readTalk();
-	A(sh.shops.length === 3 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 4 && t0.focus === 'Growing gear' && t0.modal, 'three people to deal with on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
+	A(sh.shops.length === 3 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 5 && t0.focus === 'Growing gear' && t0.modal, 'three people to deal with on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
 	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const t1 = await readTalk();
 	await d.page.keyboard.press('KeyZ'); await d.settle();
@@ -332,6 +332,21 @@ try {
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
 	const op5 = await d.F(() => window.__b333psCity.ops());
 	A(shutOps && op5.lv.growers === 1 && op5.lv.dealers === 1 && op5.towns === 1 && op5.safe === 100 && op5.stash === 40 && op5.at > 0 && op5.at < 1800000000000 + 26 * 3600000 && d.errors.length === 0, 'X shuts it; reloaded, the operation is as it was left (a clock that reads earlier than its last look owes nothing)', J([op5, d.errors]));
+	// ---------- stage 15: mixing, in the grow room (mix.js): a bag, and what is stirred into it
+	const mx = await d.F(() => {
+		const C = window.__b333psCity, el = document.getElementById('b3-grow'), row = (id) => el.querySelector('.b3-grow-mix[data-id="' + id + '"]'), has = (id) => (C.kit().inv.find((q) => q.id === id) || { n: 0 }).n;
+		const gave = C.give('bag:gdp:2', 3); C.growRoom.open(); C.growRoom.frame();
+		const none = !!el.querySelector('.b3-grow-nomix'), plain = row('bag:gdp:2').querySelector('.b3-pack-what span').textContent, noBtn = row('bag:gdp:2').querySelectorAll('button').length;
+		const got = [C.give('honey', 2), C.give('syrup', 1)]; C.growRoom.frame();
+		const btns = [...row('bag:gdp:2').querySelectorAll('button')].map((b) => b.textContent), head = [...el.querySelectorAll('.b3-pack-h')].map((h) => h.textContent).find((t) => /^Mixing/.test(t));
+		row('bag:gdp:2').querySelector('button[data-mixer=honey]').click(); C.growRoom.frame();
+		const note = el.querySelector('.b3-note').textContent, after = [has('bag:gdp:2'), has('bag:gdp:2:ak'), has('honey')], mixed = row('bag:gdp:2:ak'), says = mixed.querySelector('.b3-pack-what').textContent, next = [...mixed.querySelectorAll('button')].map((b) => b.textContent);
+		mixed.querySelector('button[data-mixer=syrup]').click(); C.growRoom.frame();
+		const last = [has('bag:gdp:2:ak'), has('bag:gdp:2:fhk'), has('syrup')], focus = !!el.querySelector('.b3-focus'); C.growRoom.close();
+		return { gave, none, plain, noBtn, got, btns, head, note, after, says, next, last, focus };
+	});
+	A(mx.gave === 3 && mx.none && mx.noBtn === 0 && mx.plain === 'Unmixed. In it: Dreamy' && J(mx.got) === J([2, 1]) && J(mx.btns) === J(['Coffee syrup → Wired, Dreamy', 'Honey → Mellow, Dreamy']) && mx.head === 'Mixing · 1 coffee syrup, 2 honey', 'the grow room lists his bags to mix: with nothing to mix in it says where to get it; with honey and syrup, each is a button that says what the bag would become', J(mx));
+	A(mx.note === 'Mixed 2: Mellow, Dreamy' && J(mx.after) === J([1, 2, 0]) && mx.says === 'Granddaddy Purple (Good) ×2Mellow, Dreamy · sells for 36% more' && J(mx.next) === J(['Coffee syrup → Chatty, Wired, Dreamy']) && J(mx.last) === J([1, 1, 0]) && mx.focus, 'honey goes into as many bags as there is honey for; syrup on top of it turns the Mellow to Chatty', J([mx.note, mx.after, mx.says, mx.next, mx.last]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
 	// ---------- a phone: it opens by touch and fits the screen
