@@ -11,50 +11,52 @@
 // today's listings. The owner corrects it on seeing the names in the city.
 export const APP = Object.freeze({ name: 'Uber Eats', colour: '#06c167' });
 
-/** kind: what its sign and its order look like. n: how many of them a region has. */
+/** look: what its building looks like (fronts.js has the forms; sign and ink are its name board's colours). The
+ * colours and shapes are ours, drawn after the kind of building each place is known for: no logo is copied.
+ * kind: what its order looks like. n: how many of them a region has. */
 export const CHAINS = Object.freeze([
-	{ name: "Dunkin'", kind: 'coffee', n: 3, colour: '#ff671f' },
-	{ name: "McDonald's", kind: 'burgers', n: 1, colour: '#da291c' },
-	{ name: "Wendy's", kind: 'burgers', n: 1, colour: '#e2203d' },
-	{ name: 'Taco Bell', kind: 'tacos', n: 1, colour: '#702082' },
-	{ name: 'Popeyes', kind: 'chicken', n: 1, colour: '#f15c22' },
-	{ name: 'Chipotle', kind: 'burritos', n: 1, colour: '#a81612' },
-	{ name: "Domino's", kind: 'pizza', n: 1, colour: '#006491' },
-	{ name: 'Honey Dew Donuts', kind: 'coffee', n: 1, colour: '#f2a900' },
-	{ name: 'Newport Creamery', kind: 'ice cream', n: 1, colour: '#1f5aa6' },
+	{ name: "Dunkin'", look: { form: 'box', wall: '#f4efe6', trim: '#ff671f', stripe: '#e11383', awning: ['#ff671f', '#e11383'], sign: '#ffffff', ink: '#ff671f', post: '#6b4a32' }, kind: 'coffee', n: 3, colour: '#ff671f' },
+	{ name: "McDonald's", look: { form: 'mansard', wall: '#b08f6e', trim: '#ffc72c', roof: '#da291c', stripe: '#ffc72c', sign: '#da291c', ink: '#ffc72c', post: '#f4efe6' }, kind: 'burgers', n: 1, colour: '#da291c' },
+	{ name: "Wendy's", look: { form: 'tower', wall: '#4a4f57', trim: '#6b7079', blade: '#e2203d', stripe: '#e2203d', sign: '#e2203d', post: '#d8dce2' }, kind: 'burgers', n: 1, colour: '#e2203d' },
+	{ name: 'Taco Bell', look: { form: 'mission', wall: '#d9c3a0', roof: '#a8502f', stripe: '#702082', awning: '#702082', sign: '#702082' }, kind: 'tacos', n: 1, colour: '#702082' },
+	{ name: 'Popeyes', look: { form: 'mission', wall: '#f1e3c6', roof: '#c2451e', stripe: '#f15c22', awning: '#f15c22', shutters: '#1f6e5a', sign: '#f15c22' }, kind: 'chicken', n: 1, colour: '#f15c22' },
+	{ name: 'Chipotle', look: { form: 'front', wall: '#8b9096', trim: '#a81612', awning: '', sign: '#a81612' }, kind: 'burritos', n: 1, colour: '#a81612' },
+	{ name: "Domino's", look: { form: 'front', wall: '#f2f4f6', trim: '#e31837', awning: ['#006491', '#e31837'], sign: '#006491' }, kind: 'pizza', n: 1, colour: '#006491' },
+	{ name: 'Honey Dew Donuts', look: { form: 'gable', wall: '#f6ecd0', trim: '#f2a900', roof: '#6b4423', awning: ['#f2a900', '#6b4423'], sign: '#f2a900', ink: '#4a2f17' }, kind: 'coffee', n: 1, colour: '#f2a900' },
+	{ name: 'Newport Creamery', look: { form: 'gable', cupola: true, wall: '#f4f6f8', trim: '#1f5aa6', roof: '#3d4650', awning: ['#1f5aa6', '#f4f6f8'], sign: '#1f5aa6' }, kind: 'ice cream', n: 1, colour: '#1f5aa6' },
 ]);
 /** The places only this region has. at: a landmark of that name on the map (roads data), else it is given a shop. */
 export const LOCAL = Object.freeze({
 	pawtucket: [
-		{ name: 'Modern Diner', kind: 'diner', colour: '#7a1f2b', at: 'Modern Diner' },
-		{ name: 'The Guild', kind: 'brewery', colour: '#5e6a73', at: 'The Guild' },
-		{ name: "Stanley's Famous Hamburgers", kind: 'burgers', colour: '#b5121b' },
+		{ name: 'Modern Diner', look: { form: 'diner', wall: '#efe2c0', trim: '#7a1f2b', stripe: '#efe2c0', roof: '#cfc6ae', sign: '#7a1f2b', ink: '#efe2c0' }, kind: 'diner', colour: '#7a1f2b', at: 'Modern Diner' },
+		{ name: 'The Guild', look: { form: 'mill', body: '#9a4b35', wall: '#2f3338', trim: '#5e6a73', awning: '', sign: '#2f3338' }, kind: 'brewery', colour: '#5e6a73', at: 'The Guild' },
+		{ name: "Stanley's Famous Hamburgers", look: { form: 'box', wall: '#f4f4f0', trim: '#b5121b', stripe: '#f4f4f0', awning: ['#b5121b', '#f4f4f0'], sign: '#b5121b' }, kind: 'burgers', colour: '#b5121b' },
 	],
 	// (stage 6. pay: this place's orders pay that many times the usual: the fancy order with the big tip)
 	providence: [
-		{ name: 'Olneyville New York System', kind: 'wieners', colour: '#c8102e' },
-		{ name: 'Haven Brothers', kind: 'diner', colour: '#9aa3ad' },
-		{ name: 'Caserta Pizzeria', kind: 'pizza', colour: '#1f6e43' },
-		{ name: "Angelo's", kind: 'italian', colour: '#8a1c1c' },
-		{ name: "Antonio's Pizza", kind: 'pizza', colour: '#b3261e' },
-		{ name: 'East Side Pockets', kind: 'falafel', colour: '#2a7f62' },
-		{ name: "Baja's", kind: 'tacos', colour: '#e07b00' },
-		{ name: "Harry's Bar & Burger", kind: 'burgers', colour: '#22262b' },
-		{ name: 'PVDonuts', kind: 'donuts', colour: '#e75480' },
-		{ name: 'Knead Doughnuts', kind: 'donuts', colour: '#3d3d3d' },
-		{ name: 'Seven Stars Bakery', kind: 'bakery', colour: '#6b4a2b' },
-		{ name: 'Den Den Korean Fried Chicken', kind: 'chicken', colour: '#d6452b' },
-		{ name: 'Kabob and Curry', kind: 'curry', colour: '#b5651d' },
-		{ name: "Wes' Rib House", kind: 'ribs', colour: '#5a2d0c' },
-		{ name: 'Al Forno', kind: 'fancy', colour: '#2b2b2b', pay: 2.5 },
+		{ name: 'Olneyville New York System', look: { form: 'front', wall: '#c8102e', trim: '#f4f4f0', awning: '', sign: '#f4f4f0', ink: '#c8102e' }, kind: 'wieners', colour: '#c8102e' },
+		{ name: 'Haven Brothers', look: { form: 'diner', wall: '#c9ced4', trim: '#9aa3ad', stripe: '#b3261e', roof: '#dfe3e8', sign: '#9aa3ad', ink: '#1d2024' }, kind: 'diner', colour: '#9aa3ad' },
+		{ name: 'Caserta Pizzeria', look: { form: 'front', wall: '#f4f1e8', trim: '#1f6e43', awning: ['#1f6e43', '#f4f1e8', '#b3261e'], sign: '#1f6e43' }, kind: 'pizza', colour: '#1f6e43' },
+		{ name: "Angelo's", look: { form: 'front', wall: '#6b2a22', trim: '#d9b25a', awning: '#8a1c1c', sign: '#8a1c1c', ink: '#f0d9a8' }, kind: 'italian', colour: '#8a1c1c' },
+		{ name: "Antonio's Pizza", look: { form: 'front', wall: '#b3261e', trim: '#f4f1e8', awning: ['#b3261e', '#f4f1e8'], sign: '#b3261e' }, kind: 'pizza', colour: '#b3261e' },
+		{ name: 'East Side Pockets', look: { form: 'front', wall: '#e9e2cf', trim: '#2a7f62', awning: '#2a7f62', sign: '#2a7f62' }, kind: 'falafel', colour: '#2a7f62' },
+		{ name: "Baja's", look: { form: 'front', wall: '#f2c14e', trim: '#e07b00', awning: ['#e07b00', '#2a9d8f'], sign: '#e07b00' }, kind: 'tacos', colour: '#e07b00' },
+		{ name: "Harry's Bar & Burger", look: { form: 'front', wall: '#22262b', trim: '#d9a53a', awning: '#22262b', sign: '#22262b', ink: '#f0d9a8' }, kind: 'burgers', colour: '#22262b' },
+		{ name: 'PVDonuts', look: { form: 'front', wall: '#fbe3ec', trim: '#e75480', awning: ['#e75480', '#ffffff'], sign: '#e75480' }, kind: 'donuts', colour: '#e75480' },
+		{ name: 'Knead Doughnuts', look: { form: 'front', wall: '#f2f0ea', trim: '#3d3d3d', awning: '', sign: '#3d3d3d' }, kind: 'donuts', colour: '#3d3d3d' },
+		{ name: 'Seven Stars Bakery', look: { form: 'front', wall: '#6b4a2b', trim: '#e9dcc0', awning: '#e9dcc0', sign: '#6b4a2b', ink: '#f0e6cf' }, kind: 'bakery', colour: '#6b4a2b' },
+		{ name: 'Den Den Korean Fried Chicken', look: { form: 'front', wall: '#2b2b2b', trim: '#d6452b', awning: '#d6452b', sign: '#d6452b' }, kind: 'chicken', colour: '#d6452b' },
+		{ name: 'Kabob and Curry', look: { form: 'front', wall: '#e7c98a', trim: '#b5651d', awning: ['#b5651d', '#7a1f2b'], sign: '#b5651d' }, kind: 'curry', colour: '#b5651d' },
+		{ name: "Wes' Rib House", look: { form: 'gable', wall: '#7a4a2a', trim: '#e9dcc0', roof: '#3b2a1e', awning: '', sign: '#5a2d0c', ink: '#f0d9a8' }, kind: 'ribs', colour: '#5a2d0c' },
+		{ name: 'Al Forno', look: { form: 'mill', body: '#7d4636', wall: '#2b2b2b', trim: '#b8a67a', awning: '', sign: '#2b2b2b', ink: '#e9dcc0' }, kind: 'fancy', colour: '#2b2b2b', pay: 2.5 },
 	],
 	eastprov: [
-		{ name: 'Madeira', kind: 'portuguese', colour: '#006a4e' },
-		{ name: 'O Dinis', kind: 'portuguese', colour: '#a4161a' },
-		{ name: "Uncle Tony's Pizza", kind: 'pizza', colour: '#c1121f' },
-		{ name: "Miller's Roast Beef", kind: 'roast beef', colour: '#7f4f24' },
-		{ name: "Chelo's", kind: 'diner', colour: '#1d3557' },
-		{ name: 'Avenue N', kind: 'fancy', colour: '#343a40', pay: 2 },
+		{ name: 'Madeira', look: { form: 'mission', wall: '#f4f1e8', roof: '#b5482a', stripe: '#006a4e', awning: '#006a4e', shutters: '#006a4e', sign: '#006a4e' }, kind: 'portuguese', colour: '#006a4e' },
+		{ name: 'O Dinis', look: { form: 'mission', wall: '#f7f3e6', roof: '#a4161a', stripe: '#1d3557', awning: '', shutters: '#1d3557', sign: '#a4161a' }, kind: 'portuguese', colour: '#a4161a' },
+		{ name: "Uncle Tony's Pizza", look: { form: 'gable', wall: '#f4f1e8', trim: '#c1121f', roof: '#2f5d3a', awning: ['#c1121f', '#f4f1e8', '#2f5d3a'], sign: '#c1121f' }, kind: 'pizza', colour: '#c1121f' },
+		{ name: "Miller's Roast Beef", look: { form: 'box', wall: '#e9dcc0', trim: '#7f4f24', stripe: '#f2a900', awning: ['#7f4f24', '#f2a900'], sign: '#7f4f24', ink: '#ffe9a8' }, kind: 'roast beef', colour: '#7f4f24' },
+		{ name: "Chelo's", look: { form: 'gable', cupola: true, wall: '#eef0f2', trim: '#1d3557', roof: '#1d3557', awning: '#1d3557', sign: '#1d3557' }, kind: 'diner', colour: '#1d3557' },
+		{ name: 'Avenue N', look: { form: 'mill', body: '#8c4a3a', wall: '#343a40', trim: '#c9a15a', awning: '', sign: '#343a40' }, kind: 'fancy', colour: '#343a40', pay: 2 },
 	],
 });
 /** What a kind of place sends out (a line for the phone and the dashboard). */

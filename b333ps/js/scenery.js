@@ -66,6 +66,7 @@ function hullOf(pts) {
 /** The map cut into n x n squares: which square a point is in (0 .. n*n-1). */
 const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((x + half[0]) / (half[0] * 2) * n))) + n * Math.max(0, Math.min(n - 1, Math.floor((z + half[1]) / (half[1] * 2) * n)));
 
+import { alone, heightOf, dress, stripes } from './fronts.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -96,37 +97,47 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 		const A = P(-hx, -hy, -hz), B = P(hx, -hy, -hz), C = P(hx, -hy, hz), D = P(-hx, -hy, hz), E = P(-hx, hy, -hz), F = P(hx, hy, -hz), G = P(hx, hy, hz), H = P(-hx, hy, hz);
 		quad(A, B, F, E); quad(B, C, G, F); quad(C, D, H, G); quad(D, A, E, H); quad(E, F, G, H);
 	};
+	const kit = { col, box, quad, tri, ref: (x, yy, z) => { ref = [x, yy, z]; } };
 	for (const b of buildings) {
 		into = bins[at(b.x, b.z)];
-		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), P = (x, yy, z) => [b.x + x * c + z * s, yy, b.z - x * s + z * c], h = b.hy * 2, decker = b.kind === 'decker';
+		// (a restaurant has a look of its own, fronts.js: one that stands alone is one storey with its own roof and plain walls)
+		const sty = look.style ? look.style(b) : null, own = alone(sty);
+		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), P = (x, yy, z) => [b.x + x * c + z * s, yy, b.z - x * s + z * c], h = heightOf(sty, b), decker = b.kind === 'decker';
 		// the walls, with their windows
-		col.set(look.body(b)); ref = [b.x, b.hy, b.z];
-		const rows = Math.max(1, Math.round(h / floor)), u0 = (b.tone % 4) / 4, v0 = ((b.tone * 3) % 4) / 4;
+		col.set(own ? sty.wall || '#d8d2c4' : sty && sty.body ? sty.body : look.body(b)); ref = [b.x, h / 2, b.z];
+		const rows = own ? 0 : Math.max(1, Math.round(h / floor)), u0 = (b.tone % 4) / 4, v0 = ((b.tone * 3) % 4) / 4;
 		for (const [x0, z0, x1, z1] of [[b.hx, -b.hz, -b.hx, -b.hz], [-b.hx, b.hz, b.hx, b.hz], [-b.hx, -b.hz, -b.hx, b.hz], [b.hx, b.hz, b.hx, -b.hz]]) {
-			const bays = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / BAY));
+			const bays = own ? 0 : Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / BAY));
 			quad(P(x0, 0, z0), P(x1, 0, z1), P(x1, h, z1), P(x0, h, z0), [u0, v0], [u0 + bays / 4, v0], [u0 + bays / 4, v0 + rows / 4], [u0, v0 + rows / 4]);
 		}
 		// the roof: a triple-decker's is pitched (its ridge along the building), any other is a flat cap that overhangs
 		col.set(look.roof(b));
-		if (decker) {
+		if (own) { /* (fronts.js draws it) */ } else if (decker) {
 			const rx = b.hx + 0.3, rz = b.hz + 0.3, A = P(-rx, h, -rz), B = P(rx, h, -rz), C = P(rx, h, rz), D = P(-rx, h, rz), E = P(-rx, h + 2.2, 0), F = P(rx, h + 2.2, 0);
 			ref = [b.x, h + 0.5, b.z]; quad(A, B, F, E); quad(D, C, F, E); tri(A, D, E, W, W, W); tri(B, C, F, W, W, W);
 		} else box(b.x, h + 0.2, b.z, b.yaw, b.hx * 2 + 0.5, 0.4, b.hz * 2 + 0.5);
 		// the front, at street level: a shop's window band, a triple-decker's porch
 		col.set(look.front(b));
-		{ const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); }
+		if (sty) dress(kit, b, sty, h);
+		else { const fz = b.hz + 0.12, fh = decker ? h : 2.6; box(b.x - Math.sin(b.yaw) * fz, fh / 2, b.z - Math.cos(b.yaw) * fz, b.yaw, b.hx * (decker ? 1.1 : 1.84), fh, 0.3); }
 		// a door in the middle of the front (a restaurant's is city.js's own: look.door says none); a shop also has an awning
 		// over its pavement and, if its roof has the room, a box of machinery on it
 		{
 			const door = look.door ? look.door(b) : null, fz = b.hz + 0.28, fx0 = -Math.sin(b.yaw), fz0 = -Math.cos(b.yaw);
 			if (door) { doors++; col.set(door); ref = [b.x, 1, b.z]; quad(P(-0.5, 0.04, -fz), P(0.5, 0.04, -fz), P(0.5, 2.1, -fz), P(-0.5, 2.1, -fz)); }
-			if (!decker && look.awning) {
-				awnings++; col.set(look.awning(b));
+			const bands = sty ? stripes(sty) : null;
+			if (!decker && look.awning && (!sty || bands.length)) {
+				awnings++; col.set(sty ? bands[0] : look.awning(b));
 				const w = b.hx * 0.92, y0 = 2.72, y1 = 2.98, z0 = -(b.hz + 0.2), z1 = -(b.hz + 1.35);   // (it slopes down toward the street)
 				const A = P(-w, y1, z0), B = P(w, y1, z0), C = P(w, y0, z1), D = P(-w, y0, z1), E = P(-w, y0 - 0.16, z1), F = P(w, y0 - 0.16, z1);
-				ref = [b.x + fx0 * (b.hz + 0.7), 2.5, b.z + fz0 * (b.hz + 0.7)]; quad(A, B, C, D); quad(D, C, F, E);
+				ref = [b.x + fx0 * (b.hz + 0.7), 2.5, b.z + fz0 * (b.hz + 0.7)];
+				if (bands && bands.length > 1) {   // (a striped awning: bands of its colours, each about a metre)
+					const n = Math.max(bands.length, Math.round(w * 2 / 1.1)), L = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1], p[2] + (q[2] - p[2]) * t];
+					for (let k = 0; k < n; k++) { col.set(bands[k % bands.length]); const t0 = k / n, t1 = (k + 1) / n; quad(L(A, B, t0), L(A, B, t1), L(D, C, t1), L(D, C, t0)); quad(L(D, C, t0), L(D, C, t1), L(E, F, t1), L(E, F, t0)); }
+					col.set(bands[0]);
+				} else { quad(A, B, C, D); quad(D, C, F, E); }
 				ref = [b.x + fx0 * (b.hz + 0.7), 3.4, b.z + fz0 * (b.hz + 0.7)]; quad(A, B, F, E);   // (its underside, seen from the pavement)
-				if (b.hx > 4.5 && b.hz > 4.5) { col.set('#7b8087'); box(b.x + Math.cos(b.yaw) * ((b.tone % 3) - 1) * b.hx * 0.4, h + 0.4 + 0.45, b.z + Math.cos(b.yaw + 1) * b.hz * 0.3, b.yaw, 1.7, 0.9, 1.2); }
+				if (!own && b.hx > 4.5 && b.hz > 4.5) { col.set('#7b8087'); box(b.x + Math.cos(b.yaw) * ((b.tone % 3) - 1) * b.hx * 0.4, h + 0.4 + 0.45, b.z + Math.cos(b.yaw + 1) * b.hz * 0.3, b.yaw, 1.7, 0.9, 1.2); }
 			}
 		}
 		// its shadow: its outline, dragged along the ground away from the sun

@@ -75,6 +75,7 @@ try {
 	const sc = await d.F(() => {
 		const C = window.__b333psCity, S = C.scenery(), T = S.town, n = C.plan.buildings.length, sheet = T.sheet, g = sheet.getContext('2d'), at = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3), all = g.getImageData(0, 0, sheet.width, sheet.height).data; let dark = 0; for (let i = 0; i < all.length; i += 4) if (all[i] < 110 && all[i + 2] < 150) dark++;
 		// (a wall is the only thing with more than one spot of the window sheet on it: every wall's bays and rows are whole numbers)
+		const own = C.places.restaurants.filter((q) => q.look && ['box', 'mansard', 'gable', 'mission', 'tower', 'diner'].includes(q.look.form)).length;   // (a restaurant that stands alone has plain walls and a shopfront of its own: fronts.js)
 		let walls = 0, whole = 0, verts = 0, shadeTris = 0, shadeY = 0, outward = 0, faces = 0;
 		for (const q of T.squares) {
 			const uv = q.solid.geometry.attributes.uv, p = q.solid.geometry.attributes.position, nr = q.solid.geometry.attributes.normal; verts += p.count;
@@ -85,7 +86,7 @@ try {
 		// what is drawn, and what is not: the squares of the map far behind the fog are left out
 		const p = C.car.pose(), far = C.scene.fog.far, shown = T.squares.filter((q) => q.solid.visible).length, wrong = T.squares.filter((q) => q.solid.visible !== (Math.hypot(q.x - p.x, q.z - p.z) - q.r < far + 25)).length;
 		T.show(p.x + 5000, p.z, far); const none = T.squares.filter((q) => q.solid.visible).length; S.ground.show(p.x + 5000, p.z, far); const noneFlat = S.ground.squares.filter((q) => q.mesh.visible).length; T.show(p.x, p.z, far + 25); S.ground.show(p.x, p.z, far + 25);
-		return {
+		return { own,
 			n, walls, whole, verts, faces, outward, glass: dark / (sheet.width * sheet.height), wallPx: at(2, 2), squares: T.squares.length, shown, wrong, none, noneFlat, flats: S.ground.squares.length, culled: T.squares.every((q) => q.solid.frustumCulled),
 			shadeTris, shadeY, stencil: C.renderer.getContext().getContextAttributes().stencil, once: T.shadeMaterial.stencilWrite, shadeA: T.shadeMaterial.opacity,
 			dome: '#' + S.sky.dome.material.color.getHexString(), fog: '#' + C.scene.fog.color.getHexString(), clouds: S.sky.clouds.visible && S.sky.clouds.material.opacity > 0.9, puffs: S.sky.clouds.count,
@@ -99,7 +100,7 @@ try {
 			blobs: S.blobs.mesh.count, cars: Math.min(40, C.traffic.cars.length), peds: Math.min(32, C.peds.peds.length),
 		};
 	});
-	A(sc.walls === sc.n * 4 && sc.whole === sc.walls && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && sc.outward === sc.faces, 'every building has windows on all four walls: whole ones, a row to each floor and as many across as the wall has room for; every face of the town looks outward', J(sc));
+	A(sc.own >= 8 && sc.walls === (sc.n - sc.own) * 4 && sc.whole === sc.walls && sc.glass > 0.12 && sc.glass < 0.4 && sc.wallPx.every((v) => v === 255) && sc.outward === sc.faces, 'every building (but the ' + sc.own + ' restaurants that stand alone, drawn as the places they are) has windows on all four walls: whole ones, a row to each floor and as many across as the wall has room for; every face of the town looks outward', J(sc));
 	A(sc.shadeTris - sc.trees * 3 <= sc.n * 4 && sc.shadeTris - sc.trees * 3 > sc.n * 3.9 && sc.stencil && sc.once && sc.shadeA > 0.2 && sc.shadeY > 0.07 && sc.shadeY < 0.1, 'every building throws a shadow on the ground; where two cross, the ground is darkened once', J([sc.shadeTris, sc.stencil, sc.once, sc.shadeA]));
 	A(sc.squares >= 12 && sc.flats >= 12 && sc.culled && sc.wrong === 0 && sc.none === 0 && sc.noneFlat === 0 && sc.shown > 0, 'the town is drawn a square of the map at a time (' + sc.squares + ' of them): one out of view is not drawn, and one beyond the fog is not even sent', J([sc.squares, sc.flats, sc.shown, sc.wrong, sc.none, sc.noneFlat]));
 	A(sc.trees > 400 && sc.badTrees === 0 && sc.lamps > 100 && sc.badLamps === 0, sc.trees + ' trees stand on the open ground (none in a street, on a pavement, in a building or in the river), and ' + sc.lamps + ' street lamps at the kerbs of the main streets, each reaching over its road', J([sc.trees, sc.badTrees, sc.lamps, sc.badLamps]));
