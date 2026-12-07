@@ -131,9 +131,13 @@ try {
 	const names = new Set([await d.F(() => window.__b333psCity.street())]);
 	// (a test's clock: put down on three other streets, the dashboard says each)
 	for (const name of ['Broadway', 'East Avenue', 'Exchange Street']) {
-		await d.F((name) => { const C = window.__b333psCity, e = C.roads.edges.find((q) => q.name === name && q.len > 30), p = e.pts[Math.floor(e.pts.length / 2)]; C.car.place(p[0], 0.9, p[1], 0); }, name);
-		await waitFor(() => d.F((name) => document.getElementById('b3-task').textContent.startsWith(name + ' ·'), name), 6000);
-		names.add(await d.F(() => document.getElementById('b3-task').textContent.split(' · ')[0]));
+		// (flaky, 2026-12-07: twice the last of these read the town's name, 'Pawtucket', which the dashboard says when the car is
+		// more than 16 m from any street: it had not stayed where it was put. And Broadway's middle point is a junction, as
+		// near Exchange Street as Broadway. So: a point of the street that is nearest that street, the car put back there on
+		// every look until the dashboard says so, and the name taken in that same look.)
+		const put = (name) => { const C = window.__b333psCity, R = C.roads, e = R.edges.find((q) => q.name === name && q.len > 30), near = (p) => { let best = '', far = Infinity; for (const q of R.edges) for (const s of q.pts) { const d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < far - 0.01 || (d < far + 0.01 && q.name === name)) { far = d; best = q.name; } } return best; }, mid = Math.floor(e.pts.length / 2), p = [...e.pts.keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid)).map((k) => e.pts[k]).find((p) => near(p) === name) || e.pts[mid]; C.car.place(p[0], 0.9, p[1], 0); const says = document.getElementById('b3-task').textContent.split(' · ')[0]; return says === name ? says : ''; };
+		let said = ''; await waitFor(async () => { said = await d.F(put, name); return !!said; }, 9000);
+		names.add(said || await d.F(() => document.getElementById('b3-task').textContent.split(' · ')[0]));
 	}
 	A(names.has('Broadway') && names.has('East Avenue') && names.has('Exchange Street'), 'put down on Broadway, East Avenue and Exchange Street, the dashboard names each', J([...names]));
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => Math.hypot((await d.state()).x - s0.x, (await d.state()).z - s0.z) < 3, 5000);
