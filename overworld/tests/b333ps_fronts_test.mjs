@@ -22,7 +22,7 @@ function kitOf() {
 const B = { x: 40, z: -25, yaw: 0.7, hx: 6, hy: 5, hz: 5, tone: 3, kind: 'shop' };
 
 {
-	const bad = all.filter((q) => !q.look || !FR.FORMS.includes(q.look.form) || !HEX.test(q.look.sign || '') || Object.entries(q.look).some(([k, v]) => !['form', 'cupola'].includes(k) && v !== '' && ![].concat(v).every((c) => HEX.test(c))));
+	const bad = all.filter((q) => !q.look || !FR.FORMS.includes(q.look.form) || !HEX.test(q.look.sign || '') || Object.entries(q.look).some(([k, v]) => !['form', 'cupola', 'mark', 'font', 'caps'].includes(k) && v !== '' && ![].concat(v).every((c) => HEX.test(c))));
 	A(all.length >= 30 && bad.length === 0, 'every one of the ' + all.length + ' restaurants has a look: a form there is, a name board, and colours that are colours', J(bad.map((q) => q.name)));
 	const forms = new Set(all.map((q) => q.look.form)), looks = new Set(all.map((q) => J(q.look)));
 	A(FR.FORMS.every((f) => forms.has(f)) && looks.size === all.length, 'all eight forms are used, and no two places look the same', J([[...forms], looks.size]));
