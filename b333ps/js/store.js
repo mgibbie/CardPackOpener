@@ -15,14 +15,14 @@
 //   orderIn(box, id, n) -> { ok, why, box }        into the box (a new hold; the one given is not changed)
 //   collect(box, inv, slots) -> { box, inv, took, left }      out of the box into his hands: as much as he can carry
 //   countIn(box) -> how many things are in it
-import { SHOP, seedPrice } from './shops.js';
+import { SHOP, STOCK, seedPrice } from './shops.js';
 import { STRAINS, itemOf } from './items.js';
 import { shopFor } from './garage.js';
 import { INV, add } from './inventory.js';
 import { rankOf } from './day.js';
 
 const F = Object.freeze;
-const SHELF = F([['grow', 'Growing gear', ['soil', 'pot', 'can']], ['pack', 'Bags and jars', ['baggie', 'jar']], ['mix', 'To mix in', ['syrup', 'hotsauce', 'clamcake', 'lemonade', 'honey', 'johnny']]]);
+const SHELF = F([['grow', 'Growing gear', STOCK.grow], ['pack', 'Bags and jars', STOCK.pack], ['mix', 'To mix in', STOCK.mix]]);
 
 export function shelves(save, wallet) {
 	const cash = Number.isFinite(wallet) ? wallet : 0, step = rankOf(save.xp).step;

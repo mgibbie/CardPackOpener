@@ -6,6 +6,12 @@
 //       'hardware'  Gus, at a shop near home that is nobody's restaurant: soil, pots, a watering can, baggies, jars
 //       'seeds'     Ray-Ray, on the steps of a triple-decker a few streets off: a seed of every strain Beeps's rank has opened
 //       'studio'    Dez, at The Booth: a session in the studio (booth.js) for SHOP.SESSION dollars
+//   planStores(plan, P, taken, region, near [{ x, z }] (the doors of the shops already there)) -> more of the same shape, with { kind, stock [shelf ids] }: the shops spread over
+//       each map (owner, 2026-12-07: "a bunch of shops spread out over the map"). Five a map: two variety stores
+//       (things to mix in, bags and jars), a garden supply (growing gear), a hardware store (all of those) and someone
+//       on a triple-decker's steps with seeds. Each is as far from the others, and from the first three, as the map
+//       allows. Every name and every person is made up. The phone's Shop (store.js) sells the same at the same price.
+//   STOCK { grow, pack, mix: [item ids] }        the shelves, by what is on them
 //   treeFor(shop) -> a tree (talk.js), written against this ctx:
 //       ctx { wallet() -> dollars he can spend, spend(n) -> paid?, step (his rank's step), room(id) -> how many more would fit, give(id, n) -> how many were taken }
 //   SHOP.PRICE { id: dollars }      seedPrice(strain) -> dollars
@@ -13,6 +19,7 @@
 import { doorOf } from './orders.js';
 import { STRAINS, itemOf } from './items.js';
 import { rankName } from './garage.js';
+import { rng } from './rig.js';
 
 const F = Object.freeze;
 export const SHOP = F({
@@ -23,6 +30,7 @@ export const SHOP = F({
 	NEAR: F([90, 420]),                      // how far from home the two of them are
 });
 export const seedPrice = (s) => Math.round(s.base * SHOP.SEED);
+export const STOCK = F({ grow: F(['soil', 'pot', 'can']), pack: F(['baggie', 'jar']), mix: F(['syrup', 'hotsauce', 'clamcake', 'lemonade', 'honey', 'johnny']) });
 const money = (n) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
 export function planShops(plan, P, taken = []) {
@@ -32,6 +40,34 @@ export function planShops(plan, P, taken = []) {
 	put('hardware', 'Gus', 'Bucket Hardware', 'Soil, pots, bags and jars', 'shop', 'm', { skin: '#e8bd96', hair: '#b9b3a2', style: 'cap', top: '#c2452d', legs: '#3b4a63', tall: 0.97, wide: 1.14, glasses: true });
 	put('seeds', 'Ray-Ray', 'Ray-Ray', 'Seeds', 'decker', 'm', { skin: '#a9744c', hair: '#17171a', style: 'buzz', top: '#2f3640', legs: '#2a2f38', tall: 1.03, wide: 0.95, glasses: false });
 	put('studio', 'Dez', 'The Booth', 'Record a song', 'shop', 'f', { skin: '#7d5638', hair: '#17171a', style: 'bun', top: '#8a5ac9', legs: '#2a2f38', tall: 1, wide: 0.95, glasses: true });
+	return out;
+}
+
+// ---- the shops spread over each map
+const KIND = F({
+	variety: F({ stock: F(['mix', 'pack']), says: 'Snacks, bags and jars', on: 'shop', hi: (s) => s.title + '. Coffee milk is in the cooler, lottery is at the counter. What do you need?' }),
+	garden: F({ stock: F(['grow']), says: 'Soil, pots, a watering can', on: 'shop', hi: (s) => s.title + '. Tomatoes or peppers this year?' }),
+	hardware: F({ stock: F(['grow', 'pack', 'mix']), says: 'Soil, pots, bags, jars, snacks', on: 'shop', hi: (s) => s.title + '. Aisle two if it is a thing, aisle three if it is a different thing.' }),
+	seeds: F({ stock: F(['seeds']), says: 'Seeds', on: 'decker', hi: () => 'You are the delivery kid. Ray-Ray said you were all right. One seed, one plant, and you did not get it here.' }),
+});
+const STORES = F({
+	pawtucket: [['variety', 'Marisol', 'Slater Variety', 'f'], ['garden', 'Walt', 'Darlington Garden Supply', 'm'], ['hardware', 'Deb', 'Fairlawn Hardware', 'f'], ['variety', 'Tino', 'Pleasant View Variety', 'm'], ['seeds', 'Lil Manny', 'Lil Manny', 'm']],
+	providence: [['variety', 'Gina', 'Atwells Variety', 'f'], ['garden', 'Pat', 'Smith Hill Garden Supply', 'm'], ['hardware', 'Ozzie', 'Broad Street Hardware', 'm'], ['variety', 'Rui', 'Fox Point Variety', 'm'], ['seeds', 'Big Steve', 'Big Steve', 'm']],
+	eastprov: [['variety', 'Lucia', 'Riverside Variety', 'f'], ['garden', 'Hal', 'Rumford Garden Supply', 'm'], ['hardware', 'Bev', 'Six Corners Hardware', 'f'], ['variety', 'Manny', 'Kent Heights Variety', 'm'], ['seeds', 'Tall Paul', 'Tall Paul', 'm']],
+});
+const SKIN = ['#f4d3b3', '#e8bd96', '#d2a074', '#a9744c', '#7d5638'], HAIR = ['#2a1d14', '#4a3526', '#17171a', '#7a5a35', '#b9b3a2'], TOPS = ['#3d8f8a', '#c2452d', '#8a5ac9', '#e8e4da', '#2f3640', '#4a8fc9', '#5c7a3a'];
+export function planStores(plan, P, taken = [], region = 'pawtucket', near = []) {
+	const list = STORES[region] || [], B = plan.buildings, used = new Set([P.home.b, ...P.restaurants.map((q) => q.b), ...taken]), r = rng(8800 + region.length * 97 + list.length), out = [];
+	// (spread: each goes where it is furthest from home, from the shops already there and from each other; not on the map's rim, where nobody lives)
+	const anchors = [P.home.door, ...near], reach = B.map((b) => Math.hypot(b.x, b.z)).sort((a, b) => a - b)[Math.floor(B.length * 0.8)] || Infinity;
+	list.forEach(([kind, who, title, sex], n) => {
+		const K = KIND[kind]; let best = -1, bestD = -1;
+		B.forEach((b, i) => { if (b.kind !== K.on || b.name || !b.street || used.has(i) || Math.hypot(b.x, b.z) > reach) return; const d = doorOf(b), near = Math.min(...anchors.map((a) => Math.hypot(a.x - d.x, a.z - d.z))); if (near > bestD) { bestD = near; best = i; } });
+		const pick = (l) => l[Math.floor(r() * l.length)], look = F({ skin: pick(SKIN), hair: pick(HAIR), style: sex === 'f' ? pick(['bun', 'side', 'curly']) : pick(['short', 'buzz', 'cap', 'side']), top: pick(TOPS), legs: '#2a2f38', tall: 0.95 + r() * 0.1, wide: 0.94 + r() * 0.2, glasses: r() < 0.3 });
+		if (best < 0) return;
+		used.add(best); const d = doorOf(B[best]); anchors.push(d);
+		out.push(F({ id: 'store:' + region + ':' + n, kind, stock: K.stock, who, title, says: K.says, b: best, door: F({ x: d.x, z: d.z }), yaw: B[best].yaw, sex, look }));
+	});
 	return out;
 }
 
@@ -88,4 +124,17 @@ const STUDIO = F({
 	},
 });
 
-export const treeFor = (shop) => (shop && shop.id === 'hardware' ? HARDWARE : shop && shop.id === 'seeds' ? SEEDS : shop && shop.id === 'studio' ? STUDIO : null);
+// one of the shops spread over the map: a shelf a choice, and on a shelf what store.js lists on it
+const SHELF_SAYS = F({ grow: 'Growing gear', pack: 'Bags and jars', mix: 'The snack shelf', seeds: 'What have you got?' });
+const trees = new Map();
+function storeTree(shop) {
+	if (trees.has(shop.id)) return trees.get(shop.id);
+	const K = KIND[shop.kind], first = shop.who.split(' ').pop(), nodes = { hi: { says: K.hi(shop), choices: [...shop.stock.map((id) => ({ text: SHELF_SAYS[id], to: id })), { text: 'Nothing. See you, ' + first }] } };
+	for (const id of shop.stock) {
+		nodes[id] = id === 'seeds'
+			? { says: (c) => 'What your rank has earned you. You have ' + money(Math.floor(c.wallet())) + '.', choices: (c) => [...STRAINS.filter((s) => s.step <= c.step).map((s) => buys('seed:' + s.id, 1, seedPrice(s), 'seeds')), { text: 'That\'s all', to: 'hi' }] }
+			: { says: (c) => 'You have ' + money(Math.floor(c.wallet())) + '.', choices: [...STOCK[id].map((q) => { const n = SHOP.LOT[q] || 1; return buys(q, n, Math.round(SHOP.PRICE[q] * n * 100) / 100, id); }), { text: 'Something else', to: 'hi' }] };
+	}
+	const tree = F({ who: shop.who, start: 'hi', nodes }); trees.set(shop.id, tree); return tree;
+}
+export const treeFor = (shop) => (shop && shop.stock && KIND[shop.kind] ? storeTree(shop) : shop && shop.id === 'hardware' ? HARDWARE : shop && shop.id === 'seeds' ? SEEDS : shop && shop.id === 'studio' ? STUDIO : null);
