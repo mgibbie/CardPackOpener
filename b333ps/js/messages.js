@@ -6,7 +6,7 @@
 //   msgs.open() / close() / isOpen()      msgs.action(action, info) -> handled      msgs.frame()   once a drawn frame
 import { answer, fits, sayOrder } from './deals.js';
 
-export function makeMessages({ el, deals, people, hold, r, sfx, said = () => {}, changed = () => {}, refused = () => {} }) {
+export function makeMessages({ el, deals, people, hold, r, sfx, said = () => {}, changed = () => {}, refused = () => {}, whereIs = () => '' }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = ''; el.hidden = true;
 	const panel = mk('div', 'bal-panel b3-panel b3-pack b3-msgs'), title = mk('h2', 'bal-h2', 'Messages'), body = mk('div', 'b3-msgs-body'), note = mk('p', 'b3-note'), shut = mk('button', 'bal-btn bal-back b3-pack-close', 'Put it away');
@@ -28,7 +28,7 @@ export function makeMessages({ el, deals, people, hold, r, sfx, said = () => {},
 		for (const o of D.open) {
 			const p = people.find((q) => q.id === o.who), row = mk('div', 'b3-pack-row b3-msg'), text = mk('div', 'b3-pack-what'), acts = mk('div', 'b3-pack-acts');
 			row.dataset.id = String(o.id); row.dataset.on = o.on ? '1' : '0';
-			text.append(mk('b', '', (p ? p.name : 'Someone') + (p && p.address ? ' · ' + p.address : '')), mk('span', '', sayOrder(o) + ' · $' + o.pay.toFixed(2)), mk('span', 'b3-msg-time', ''));
+			text.append(mk('b', '', (p ? p.name : 'Someone') + (p && p.address ? ' · ' + p.address : p && whereIs(p) ? ' · in ' + whereIs(p) : '')), mk('span', '', sayOrder(o) + ' · $' + o.pay.toFixed(2)), mk('span', 'b3-msg-time', ''));
 			if (o.on) text.append(mk('span', fits(o, hold()) ? 'b3-msg-have' : 'b3-grow-dry', fits(o, hold()) ? 'You have it on you.' : 'You do not have it on you.'));
 			else { acts.append(reply(o, 'yes', 'Yes', 'bal-green')); if (!o.countered) acts.append(reply(o, 'counter', 'Ask for more', 'bal-orange')); acts.append(reply(o, 'no', 'No', 'bal-red')); }
 			row.append(text, acts); body.append(row);

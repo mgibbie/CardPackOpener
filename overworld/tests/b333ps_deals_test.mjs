@@ -39,7 +39,12 @@ const tastes = people.map((p) => D.tasteOf(p)), buyer = people.find((p, i) => ta
 	const d2 = D.freshDeals(); for (const p of custs) d2.cust[p.id] = 0; let most = 0, dup = 0; for (let i = 0; i < 300; i++) { D.tick(d2, here, 0, r, 200); for (const o of d2.open) o.left = 1e6; most = Math.max(most, d2.open.length); if (new Set(d2.open.map((o) => o.who)).size !== d2.open.length) dup++; }
 	A(most === D.DEAL.OPEN && dup === 0, 'three orders wait at most, and nobody has two at once');
 	const away = D.freshDeals(); away.cust[custs[0].id] = 0; let got = 0; for (let i = 0; i < 100; i++) got += D.tick(away, people.filter((p) => p.region === 'providence'), 0, r, 3000).length;
-	A(got === 0, 'on another map, a customer who lives here does not text');
+	A(got === 0, 'given only another map\'s people, a customer who lives here does not text');
+	// (owner's list, 2026-12-07: customers text wherever he is. Given everyone, with where he is: an order from another map is marked, and has twice as long)
+	const far = D.freshDeals(); far.cust[custs[0].id] = 0; let order = null; for (let i = 0; i < 100 && !order; i++) for (const e of D.tick(far, people, 0, r, 3000, 'providence')) if (e.k === 'text') order = e.order;
+	const near = D.freshDeals(); near.cust[custs[0].id] = 0; let order2 = null; for (let i = 0; i < 100 && !order2; i++) for (const e of D.tick(near, people, 0, r, 3000, 'pawtucket')) if (e.k === 'text') order2 = e.order;
+	const yes = order && D.answer(far, order.id, 'yes', () => 0.5), yes2 = order2 && D.answer(near, order2.id, 'yes', () => 0.5), mid = (D.DEAL.WINDOW[0] + D.DEAL.WINDOW[1]) / 2;
+	A(D.DEAL.AWAY === 2 && order && order.away === true && order.who === custs[0].id && order2 && order2.away === undefined && yes.ok && order.left === Math.round(mid * 2) && yes2.ok && order2.left === Math.round(mid) && D.readDeals(JSON.parse(J(far))).open[0].away === true && D.readDeals(JSON.parse(J(far))).open[0].left === order.left && D.readDeals(JSON.parse(J(near))).open[0].away === undefined, 'in Providence, a Pawtucket customer still texts: the order is marked away and has twice as long to deliver (and a save keeps both)', J([order, order2]));
 	const say = D.sayOrder({ n: 2, strain: 'ogkush', min: 1 }), any = D.sayOrder({ n: 1, strain: '', min: 0 });
 	A(say === '2 bags of OG Kush (OK or better)' && any === '1 bag of anything', 'an order reads as a text does');
 }
