@@ -13,7 +13,7 @@
 // A hold is never changed in place: each of these gives a new one (a save is not touched until the day is slept on).
 import { itemOf } from './items.js';
 
-export const INV = Object.freeze({ SLOTS: 8, BOOT: 12, BOX: 24 });
+export const INV = Object.freeze({ SLOTS: 8, BOOT: 12, BOX: 24, SEND: 24 });   // (SEND: the parcel for his Inventory on the account, locker.js)
 
 export function readHold(list, slots) {
 	const out = [];

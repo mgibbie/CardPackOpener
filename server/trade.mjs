@@ -49,7 +49,8 @@ import * as PK from '../pocketenhanced/js/trade.js';
 import { cleanWallet, balance, walletNotes } from '../site/stars.js';
 import { cleanFig, cleanFigs, newFigs, cleanThings, cleanMm, MM_STORE_MAX, MAX_ITEMS, MAX_GEMS } from '../poketactica/js/figcol.js';
 import { cleanGear } from '../poketactica/js/gear.js';
-import { offerWorth, itemTradeable } from '../site/values.js';   // what each thing is worth in stars (owner, 2026-11-19), and which items may be traded
+import { offerWorth, itemTradeable } from '../site/values.js';
+import { b3Items, cleanLocker, has as b3Has, add as b3Add, sub as b3Sub, mapOf as b3Map, listOf as b3List, roomFor as b3Room } from './b3locker.mjs';   // b333ps simulator's things on the account   // what each thing is worth in stars (owner, 2026-11-19), and which items may be traded
 
 export const WAIT_MS = 90_000;          // how long a side has to hand over its Pokémon/items once both accepted
 export const COUNTDOWN_MS = 4_000;      // a window that asks for it: how long after both lock in before the trade is carried out (either can still back out)
@@ -57,7 +58,7 @@ const STAR_DEVICE = 'trades0', MS_DEVICE = 'trades0';          // the star walle
 export const TRADE_IDLE_MS = 10 * 60_000;   // a window nobody has touched for this long is cancelled
 const LIMITS = { kinds: 60, each: 99, packs: 99, pokemon: 6, items: 20, monChars: 20_000, money: 10_000_000, figs: 6, pt: 20 };
 
-const emptyOffer = () => ({ cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], pokemon: [], items: [], money: 0, coins: 0 });
+const emptyOffer = () => ({ cards: {}, packs: 0, dust: 0, gold: 0, stars: 0, pk: { prints: {}, packs: 0, own: {} }, ms: { coins: 0, t1: 0, t10: 0 }, fg: [], pt: [], b3: [], pokemon: [], items: [], money: 0, coins: 0 });
 const int = (v, max) => Math.max(0, Math.min(max, Math.floor(+v) || 0));
 const bag = (o, max) => { const out = {}; let n = 0; for (const [id, c] of Object.entries(o && typeof o === 'object' ? o : {})) { const k = int(c, max); if (k > 0 && n < LIMITS.kinds && typeof id === 'string' && id.length <= 64) { out[id] = k; n++; } } return out; };
 const FIG_ID = /^[a-z0-9_-]{3,60}$/;
@@ -82,7 +83,7 @@ export function sanitizeOffer(o) {
 	const items = (Array.isArray(o.items) ? o.items : []).map(it => ({ id: String((it && it.id) || '').slice(0, 64), count: int(it && it.count, 999) })).filter(it => it.id && it.count > 0).slice(0, LIMITS.items);
 	return { cards: bag(o.cards, LIMITS.each), packs: int(o.packs, LIMITS.packs), dust: int(o.dust, LIMITS.money), gold: int(o.gold, LIMITS.money), stars: int(o.stars, LIMITS.money),
 		pk: { prints: bag(o.pk && o.pk.prints, LIMITS.each), packs: int(o.pk && o.pk.packs, LIMITS.packs), own: bag(o.pk && o.pk.own, LIMITS.packs) },
-		ms: { coins: int(o.ms && o.ms.coins, LIMITS.money), t1: int(o.ms && o.ms.t1, 9999), t10: int(o.ms && o.ms.t10, 9999) }, fg: figIds(o.fg).map(id => ({ id })), pt: ptIds(o.pt), pokemon, items, money: int(o.money, LIMITS.money), coins: int(o.coins, 9999) };
+		ms: { coins: int(o.ms && o.ms.coins, LIMITS.money), t1: int(o.ms && o.ms.t1, 9999), t10: int(o.ms && o.ms.t10, 9999) }, fg: figIds(o.fg).map(id => ({ id })), pt: ptIds(o.pt), b3: b3Items(o.b3), pokemon, items, money: int(o.money, LIMITS.money), coins: int(o.coins, 9999) };
 }
 export const hasBc = o => o.packs > 0 || o.dust > 0 || o.gold > 0 || Object.keys(o.cards).length > 0;
 export const hasPk = o => o.pk.packs > 0 || Object.keys(o.pk.prints).length > 0 || Object.keys(o.pk.own || {}).length > 0;
@@ -90,8 +91,9 @@ const hasSt = o => o.stars > 0;
 export const hasMs = o => !!o.ms && (o.ms.coins > 0 || o.ms.t1 > 0 || o.ms.t10 > 0);
 export const hasFg = o => !!o.fg && o.fg.length > 0;
 export const hasPt = o => !!o.pt && o.pt.length > 0;
+export const hasB3 = o => !!o.b3 && o.b3.length > 0;   // (b333ps simulator's things: [{ id, n }], held in the locker beside its save, server/b3locker.mjs)
 export const hasOw = o => o.pokemon.length > 0 || o.items.length > 0 || o.money > 0 || o.coins > 0;
-export const offerEmpty = o => !hasBc(o) && !hasPk(o) && !hasSt(o) && !hasMs(o) && !hasFg(o) && !hasPt(o) && !hasOw(o);
+export const offerEmpty = o => !hasBc(o) && !hasPk(o) && !hasSt(o) && !hasMs(o) && !hasFg(o) && !hasPt(o) && !hasB3(o) && !hasOw(o);
 
 /** The hold / give-back paths of the kinds the server keeps, each on the player's OWN row and under any holder id: a
  *  trade's id, or a spectator bet's ('bet:<bid>', server/bets.mjs: a staked thing is held the same way until the bet lands,
@@ -262,7 +264,26 @@ export function makeHolds({ store, now, maxOwned = 999, setWhy = () => {} }) {
 		const row = await store.get('ptfig:' + user), c = row && cleanFigs(row.figs); if (!c) return null;
 		return ids.every(fid => c.figs[fid]) ? ids.map(fid => figSummary(c.figs[fid])) : null;
 	};
-	return { account, pocket, starRow, msRow, figRow, deliver, bcHold, bcOut, pkHold, pkOut, stHold, stOut, msHold, msOut, fgHold, fgOut, fgHeld, figsOf, ptHeld, ptOf };
+	// b333ps simulator's things (owner, 2026-12-07): they are in the LOCKER on the save's row (server/b3locker.mjs), and a
+	// hold moves them from its `hold` to its `esc[id]`, on the row's rev. The save beside it is never touched: the game
+	// puts things in the locker itself (a parcel, with a day slept on), and asks for them back. A player who has never
+	// played may still receive: the row is made, with no save on it.
+	const b3Row = async (user, fn) => {
+		for (let i = 0; i < 6; i++) {
+			const key = 'b3:' + user + ':save', row = await store.get(key), L = cleanLocker(row && row.locker);
+			const r = fn(L); if (r === 'done') return true; if (!r) return false;
+			if (await store.setIfRev(key, { ...(row || { save: null, prev: null }), rev: ((row && row.rev) || 0) + 1, locker: L, updated_at: now }, (row && row.rev) || 0)) return true;
+		}
+		return false;
+	};
+	const b3Hold = (user, id, list) => b3Row(user, L => { if (L.esc[id]) return 'done'; list = b3Items(list); if (!b3Has(L, list)) { setWhy(`${user} no longer has a b333ps thing they offered`); return false; } b3Sub(L, list); L.esc[id] = b3Map(list); return true; });
+	// get: null (what was held comes back), or a list (it is swapped for that: an empty one, and it is gone)
+	const b3Out = (user, id, get) => b3Row(user, L => { if (!L.esc[id]) return 'done'; b3Add(L, get == null ? b3List(L.esc[id]) : b3Items(get)); delete L.esc[id]; return true; });
+	/** The things a player names, if their locker has them all: the list, cleaned; or null. */
+	const b3Of = async (user, list) => { list = b3Items(list); if (!list.length) return []; const row = await store.get('b3:' + user + ':save'), L = cleanLocker(row && row.locker); return b3Has(L, list) ? list : null; };
+	/** Has this player's locker room for these kinds of thing? (It is bounded.) */
+	const b3Fits = async (user, list) => { const row = await store.get('b3:' + user + ':save'); return b3Room(cleanLocker(row && row.locker), b3Items(list)); };
+	return { account, pocket, starRow, msRow, figRow, deliver, bcHold, bcOut, pkHold, pkOut, stHold, stOut, msHold, msOut, fgHold, fgOut, fgHeld, figsOf, ptHeld, ptOf, b3Hold, b3Out, b3Of, b3Fits };
 }
 
 export async function handleTrade(ctx) {
@@ -281,6 +302,8 @@ export async function handleTrade(ctx) {
 	const stHold = (t, s) => H.stHold(who(t, s), t.id, t['offer' + s].stars), stOut = (t, s, get) => H.stOut(who(t, s), t.id, get);
 	const msHold = (t, s) => H.msHold(who(t, s), t.id, t['offer' + s].ms), msOut = (t, s, get) => H.msOut(who(t, s), t.id, get);
 	const anyMs = t => hasMs(t.offerA) || hasMs(t.offerB);
+	const anyB3 = t => hasB3(t.offerA) || hasB3(t.offerB);
+	const b3Hold = (t, s) => H.b3Hold(who(t, s), t.id, t['offer' + s].b3 || []), b3Out = (t, s, get) => H.b3Out(who(t, s), t.id, get);
 	const anyFg = t => hasFg(t.offerA) || hasFg(t.offerB) || hasPt(t.offerA) || hasPt(t.offerB);   // (figurines or goods: one hold on the collection's row)
 	const ptCount = o => { const n = { items: 0, gems: 0, store: 0 }; for (const x of o.pt || []) n[x.k === 'item' ? 'items' : x.k === 'gem' ? 'gems' : 'store']++; return n; };
 	const fgHold = (t, s) => H.fgHold(who(t, s), t.id, t['offer' + s].fg, t['offer' + s].pt || [], ptCount(t['offer' + other(s)])), fgOut = (t, s, get) => H.fgOut(who(t, s), t.id, get);
@@ -298,6 +321,7 @@ export async function handleTrade(ctx) {
 					if (ok && touches(t, s, 'st')) ok = await stHold(t, s);
 					if (ok && anyMs(t)) ok = await msHold(t, s);
 					if (ok && anyFg(t)) ok = await fgHold(t, s);
+					if (ok && anyB3(t)) ok = await b3Hold(t, s);
 				}
 				// (the figurines held, whole, noted on the trade: each side receives the other's, and a row swapped first no longer has them)
 				const figs = {}; if (ok && anyFg(t)) for (const s of ['A', 'B']) { figs['fgHeld' + s] = (await H.fgHeld(who(t, s), t.id)) || []; const th = await H.ptHeld(who(t, s), t.id); if (th) figs['ptHeld' + s] = th; }
@@ -316,6 +340,7 @@ export async function handleTrade(ctx) {
 					if (ok && touches(t, s, 'st')) ok = await stOut(t, s, got.stars);
 					if (ok && anyMs(t)) ok = await msOut(t, s, got.ms);
 					if (ok && anyFg(t)) ok = await fgOut(t, s, { figs: t['fgHeld' + other(s)] || [], things: t['ptHeld' + other(s)] || null });
+					if (ok && anyB3(t)) ok = await b3Out(t, s, got.b3 || []);
 					if (ok && hasOw(got)) ok = await deliver(who(t, s), { id: t.id, from: who(t, other(s)), pokemon: got.pokemon, items: got.items, ...(got.money ? { money: got.money } : {}), ...(got.coins ? { coins: got.coins } : {}), at: now });
 				}
 				if (!ok) return t;   // (a row was busy: the next call carries on)
@@ -328,6 +353,7 @@ export async function handleTrade(ctx) {
 					if (ok) ok = await stOut(t, s, null);
 					if (ok && anyMs(t)) ok = (await store.get('micasurvivor:' + who(t, s))) ? await msOut(t, s, null) : true;   // (no save: nothing of theirs was ever held)
 					if (ok && anyFg(t)) ok = await fgOut(t, s, null);
+					if (ok && anyB3(t)) ok = await b3Out(t, s, null);
 					// Pokémon and items a side had already handed over come back to that side's own delivery box
 					if (ok && t['depo' + s] && hasOw(t['offer' + s])) ok = await deliver(who(t, s), { id: t.id + ':back', from: who(t, s), back: true, pokemon: t['offer' + s].pokemon, items: t['offer' + s].items, ...(t['offer' + s].money ? { money: t['offer' + s].money } : {}), ...(t['offer' + s].coins ? { coins: t['offer' + s].coins } : {}), at: now });
 				}
@@ -338,7 +364,7 @@ export async function handleTrade(ctx) {
 		return t;
 	};
 	const view = t => (t ? { id: t.id, a: t.a, b: t.b, offerA: t.offerA, offerB: t.offerB, acceptA: !!t.acceptA, acceptB: !!t.acceptB, goIn: t.phase === 'talk' && t.goAt && t.acceptA && t.acceptB ? Math.max(0, t.goAt - now) : null, phase: t.phase, done: t.phase === 'done', cancelled: t.phase === 'cancelled', why: t.why || null, depoA: !!t.depoA, depoB: !!t.depoB, waitLeft: t.phase === 'wait' ? Math.max(0, WAIT_MS - (now - (t.waitAt || 0))) : null, worthA: offerWorth(t.offerA, bcRarity), worthB: offerWorth(t.offerB, bcRarity) } : null);
-	const load = async id => { const t = /^[A-Za-z0-9]{6,40}$/.test(String(id || '')) ? await store.get(TKEY(id)) : null; if (!t || !t.rev) return null; for (const k of ['offerA', 'offerB']) { const o = t[k] || {}; o.dust = o.dust || 0; o.gold = o.gold || 0; o.stars = o.stars || 0; o.pk = o.pk || { prints: {}, packs: 0 }; o.pk.own = o.pk.own || {}; o.ms = o.ms || { coins: 0, t1: 0, t10: 0 }; o.fg = o.fg || []; o.pt = o.pt || []; o.money = o.money || 0; o.coins = o.coins || 0; t[k] = o; } return t; };   // (a window opened before dust, gold, stars and booster packs could be offered has none)
+	const load = async id => { const t = /^[A-Za-z0-9]{6,40}$/.test(String(id || '')) ? await store.get(TKEY(id)) : null; if (!t || !t.rev) return null; for (const k of ['offerA', 'offerB']) { const o = t[k] || {}; o.dust = o.dust || 0; o.gold = o.gold || 0; o.stars = o.stars || 0; o.pk = o.pk || { prints: {}, packs: 0 }; o.pk.own = o.pk.own || {}; o.ms = o.ms || { coins: 0, t1: 0, t10: 0 }; o.fg = o.fg || []; o.pt = o.pt || []; o.b3 = o.b3 || []; o.money = o.money || 0; o.coins = o.coins || 0; t[k] = o; } return t; };   // (a window opened before dust, gold, stars and booster packs could be offered has none)
 	const closePtr = async t => { for (const u of [t.a, t.b]) { const p = await store.get('tradeptr:' + u); if (p && p.id === t.id) await store.delete('tradeptr:' + u); } };
 
 	// ---------- the delivery box (the overworld game empties it) ----------
@@ -370,10 +396,11 @@ export async function handleTrade(ctx) {
 		// swept: with no trade left to belong to, what I put up comes back to me)
 		const acct = await store.get(username), pkrow = await store.get('pkcol:' + username), pkc = pkrow ? cleanCollection(pkrow.col) : null;
 		const strow = await store.get('stars:' + username), msrow = await store.get('micasurvivor:' + username), fgrow = await store.get('ptfig:' + username), fgc = fgrow ? cleanFigs(fgrow.figs) : null;
-		for (const tid of new Set([...Object.keys((acct && acct.tradeHeld) || {}), ...Object.keys((pkc && pkc.escrow) || {}), ...Object.keys((strow && strow.th) || {}), ...Object.keys((msrow && msrow.th) || {}), ...Object.keys((fgc && fgc.escrow) || {})].filter(id => !id.startsWith('bet:') && !id.startsWith('sell:') && !id.startsWith('sellback:')))) {   // (a spectator bet's holds are the bet's to finish: server/bets.mjs)
+		const b3row = await store.get('b3:' + username + ':save'), b3l = cleanLocker(b3row && b3row.locker);
+		for (const tid of new Set([...Object.keys((acct && acct.tradeHeld) || {}), ...Object.keys((pkc && pkc.escrow) || {}), ...Object.keys((strow && strow.th) || {}), ...Object.keys((msrow && msrow.th) || {}), ...Object.keys((fgc && fgc.escrow) || {}), ...Object.keys(b3l.esc)].filter(id => !id.startsWith('bet:') && !id.startsWith('sell:') && !id.startsWith('sellback:')))) {   // (a spectator bet's holds are the bet's to finish: server/bets.mjs)
 			const lt = await load(tid);
 			if (lt) await settle(lt);
-			else { const ghost = { id: tid, a: username, b: username }; await bcOut(ghost, 'A', null); await pkOut(ghost, 'A', null); await stOut(ghost, 'A', null); if (msrow) await msOut(ghost, 'A', null); if (fgc) await fgOut(ghost, 'A', null); }
+			else { const ghost = { id: tid, a: username, b: username }; await bcOut(ghost, 'A', null); await pkOut(ghost, 'A', null); await stOut(ghost, 'A', null); if (msrow) await msOut(ghost, 'A', null); if (fgc) await fgOut(ghost, 'A', null); await b3Out(ghost, 'A', null); }
 		}
 		const ptr = await store.get('tradeptr:' + username); if (!ptr) return json({ tradeId: null });
 		let t = await load(ptr.id);
@@ -414,6 +441,8 @@ export async function handleTrade(ctx) {
 		if (hasFg(offer)) { const fg = await H.figsOf(username, offer.fg); if (!fg) return json({ error: 'that figurine is not yours to trade', trade: view(t) }, 400); offer.fg = fg; }
 		// (Poketactica goods: only my own, in my bag: one a figurine wears is not in it)
 		if (hasPt(offer)) { const pt = await H.ptOf(username, offer.pt); if (!pt) return json({ error: 'that item is not yours to trade (one a figurine is wearing comes off first)', trade: view(t) }, 400); offer.pt = pt; }
+		// (b333ps things: only what my locker has; and only what the other's has room for is the hold's to say)
+		if (hasB3(offer)) { const b3 = await H.b3Of(username, offer.b3); if (!b3) return json({ error: 'that is not in your b333ps Inventory (send it from the phone in the game first)', trade: view(t) }, 400); offer.b3 = b3; }
 		for (let i = 0; i < 5 && !next; i++) {
 			if (i) { t = await load(t.id); if (!t || t.phase !== 'talk') return json({ error: 'the trade is being carried out', trade: view(t) }, 409); }
 			next = await step(t, { ['offer' + side]: offer, acceptA: false, acceptB: false, goAt: 0 });

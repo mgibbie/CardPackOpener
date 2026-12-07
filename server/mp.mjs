@@ -35,6 +35,7 @@ import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
 import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js';
 import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js';
+import { cleanLocker as b3CleanLocker, lockerEmpty as b3LockerEmpty, lockerView as b3LockerView, post as b3Post, take as b3Take, took as b3Took } from './b3locker.mjs';   // its things on the account (traded, bet, sold)
 import { readSave as b333psReadSave, furtherSave as b333psFurther } from '../b333ps/js/day.js';   // b333ps simulator's career, kept on the account
 import { cleanWorld as flatlandsCleanWorld, decide as flatlandsDecideWorld } from '../flatlands/js/worldsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
 import { replay as scoundrelReplay } from '../scoundrel/js/engine.js'; // Scoundrel's pure engine: a board row's replay is re-simulated before it is kept
@@ -951,7 +952,7 @@ const RATE_LIMITS = {
 	'flatlands-marks': [30, 60_000], 'publish-flatlands': [120, 10_000], 'flatlands-state': [40, 10_000],
 	'flatlands-world-put': [30, 60_000], 'flatlands-world-get': [30, 60_000],
 	// b333ps simulator (/b333ps/): a drive shown live, and the career kept on the account
-	'publish-b333ps': [120, 10_000], 'b333ps-state': [40, 10_000], 'b333ps-save-put': [30, 60_000], 'b333ps-save-get': [30, 60_000],
+	'publish-b333ps': [120, 10_000], 'b333ps-state': [40, 10_000], 'b333ps-save-put': [30, 60_000], 'b333ps-save-get': [30, 60_000], 'b333ps-locker-take': [30, 60_000],
 	// Rainbow Pets online (server/rpets_pvp.mjs): a page syncs ~1/1.5 s while others play; an action is one request
 	'rpvp-create': [10, 60_000], 'rpvp-join': [20, 60_000], 'rpvp-mine': [30, 60_000], 'rpvp-update': [60, 60_000], 'rpvp-start': [20, 60_000], 'rpvp-sync': [60, 10_000], 'rpvp-act': [80, 10_000], 'rpvp-leave': [20, 60_000],
 	// Pocket Enhanced (/pocketenhanced/) broadcasts a match's spectator view the same way (publish-pocket / pocket-state)
@@ -4056,9 +4057,24 @@ export default async function handler(req, env) {
 	// it is FURTHER ON than what is stored (more experience; then a later day), and what it replaces stays one step back
 	// in `prev`. A save that is not further is not written, and the stored one is sent back ({ok: false, kept: 'further',
 	// save}): another device has played on. Compare-and-set on `rev` (one retry). There is no clear.
+	// THE LOCKER (server/b3locker.mjs) is on the same row: his things on the account, which the trade, bet and sell systems
+	// hold from. A save put with a parcel (`posted`) puts it in the locker in the SAME write, once; the save is stored
+	// without it. `took` (parcels the game brought to his door) clears them off the account, in the same write too.
+	// b333ps-locker-take {id, items}: the game asks for things from the locker; they wait in `out[id]` until a save says
+	// it took them (asked again with the same id, the same answer: a reply that was lost loses nothing).
 	if (action === 'b333ps-save-get') {
 		const row = await store.get('b3:' + username + ':save');
-		return json({ rev: (row && row.rev) || 0, save: (row && b333psReadSave(row.save)) || null });
+		return json({ rev: (row && row.rev) || 0, save: (row && b333psReadSave(row.save)) || null, locker: b3LockerView(b3CleanLocker(row && row.locker)) });
+	}
+	if (action === 'b333ps-locker-take') {
+		const key = 'b3:' + username + ':save';
+		for (let attempt = 0; attempt < 3; attempt++) {
+			const row = await store.get(key), rev = (row && row.rev) || 0, L = b3CleanLocker(row && row.locker), had = !!L.out[String(body.id || '')], got = b3Take(L, body.id, body.items);
+			if (!got.ok) return json({ error: got.why, locker: b3LockerView(L) }, 400);
+			if (had) return json({ ok: true, id: body.id, items: got.items, locker: b3LockerView(L) });
+			if (await store.setIfRev(key, { ...(row || { save: null, prev: null }), rev: rev + 1, locker: L, updated_at: Date.now() }, rev)) return json({ ok: true, id: body.id, items: got.items, locker: b3LockerView(L) });
+		}
+		return json({ error: 'busy' }, 409);
 	}
 	if (action === 'b333ps-save-put') {
 		const mine = b333psReadSave(body.save);
@@ -4067,8 +4083,11 @@ export default async function handler(req, env) {
 		for (let attempt = 0; attempt < 2; attempt++) {
 			const row = await store.get(key), rev = (row && row.rev) || 0, theirs = row && b333psReadSave(row.save);
 			if (row && row.save && !theirs) return json({ error: 'the stored save is of a newer format' }, 409);   // (never written over)
-			if (theirs && !b333psFurther(mine, theirs)) return json({ ok: JSON.stringify(theirs) === JSON.stringify(mine), kept: 'further', rev, save: theirs });
-			if (await store.setIfRev(key, { rev: rev + 1, save: mine, prev: theirs || (row && row.prev) || null, updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1 });
+			// (as it is stored: the parcel has gone to the locker, and the parcels it took in are off the account)
+			const L = b3CleanLocker(row && row.locker), keep = { ...mine, posted: { id: '', hold: [] }, took: [] };
+			if (theirs && !b333psFurther(mine, theirs)) return json({ ok: JSON.stringify(theirs) === JSON.stringify(keep), kept: 'further', rev, save: theirs, locker: b3LockerView(L) });
+			b3Post(L, mine.posted); b3Took(L, mine.took);
+			if (await store.setIfRev(key, { rev: rev + 1, save: keep, prev: theirs || (row && row.prev) || null, ...(b3LockerEmpty(L) ? {} : { locker: L }), updated_at: Date.now() }, rev)) return json({ ok: true, kept: 'write', rev: rev + 1, locker: b3LockerView(L) });
 		}
 		return json({ error: 'busy' }, 409);
 	}

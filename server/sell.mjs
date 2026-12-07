@@ -36,8 +36,8 @@
 //   inv-sell-deposit { id, cancel? } -> { landed, stars, sale } | { cancelled } | { gone }
 //   inv-sell-undo  {}          -> { ok, sale }          | { error }
 //   inv-sale       {}          -> { sale }              (the newest sale, carried on if unfinished; undoLeft in ms)
-import { makeHolds, sanitizeOffer, hasBc, hasPk, hasMs, hasFg, hasPt, hasOw } from './trade.mjs';
-import { offerWorth, itemTradeable } from '../site/values.js';
+import { makeHolds, sanitizeOffer, hasBc, hasPk, hasMs, hasFg, hasPt, hasB3, hasOw } from './trade.mjs';
+import { offerWorth, itemTradeable, b3Value } from '../site/values.js';
 
 export const UNDO_MS = 10 * 60_000;
 const KEY = u => 'sale:' + u, HOLD = id => 'sell:' + id, BACK = id => 'sellback:' + id;
@@ -63,6 +63,7 @@ export async function handleSell(ctx) {
 				if (ok && hasPk(o)) ok = await H.pkHold(username, HOLD(s.id), o.pk);
 				if (ok && hasMs(o)) ok = await H.msHold(username, HOLD(s.id), o.ms);
 				if (ok && (hasFg(o) || hasPt(o))) ok = await H.fgHold(username, HOLD(s.id), o.fg, o.pt);
+				if (ok && hasB3(o)) ok = await H.b3Hold(username, HOLD(s.id), o.b3);
 				if (!ok) { s = await step(s, { phase: 'refused', why: why || 'you no longer have that' }) || await store.get(KEY(username)); continue; }
 				// (what was held, whole, kept on the sale: taking it back puts exactly this back)
 				const figs = hasFg(o) ? (await H.fgHeld(username, HOLD(s.id))) || [] : [], things = hasPt(o) ? await H.ptHeld(username, HOLD(s.id)) : null;
@@ -73,6 +74,7 @@ export async function handleSell(ctx) {
 				if (ok && hasPk(o)) ok = await H.pkOut(username, HOLD(s.id), NO_PK);
 				if (ok && hasMs(o)) ok = await H.msOut(username, HOLD(s.id), NO_MS);
 				if (ok && (hasFg(o) || hasPt(o))) ok = await H.fgOut(username, HOLD(s.id), { figs: [], things: null });
+				if (ok && hasB3(o)) ok = await H.b3Out(username, HOLD(s.id), []);
 				if (ok) ok = await H.stHold(username, HOLD(s.id), 0);   // (the place the stars will come through: made here, used in the next phase)
 				if (!ok) return s;   // (a row was busy: the next call carries on)
 				s = await step(s, { phase: 'pay2' }) || await store.get(KEY(username));
@@ -84,6 +86,7 @@ export async function handleSell(ctx) {
 				let ok = (await H.bcOut(username, HOLD(s.id), null)) && (await H.pkOut(username, HOLD(s.id), null));
 				if (ok && hasMs(o)) ok = (await store.get('micasurvivor:' + username)) ? await H.msOut(username, HOLD(s.id), null) : true;
 				if (ok) ok = await H.fgOut(username, HOLD(s.id), null);
+				if (ok) ok = await H.b3Out(username, HOLD(s.id), null);
 				if (!ok) return s;
 				s = await step(s, { released: true }) || await store.get(KEY(username));
 			} else if (s.phase === 'undo') {
@@ -94,6 +97,7 @@ export async function handleSell(ctx) {
 				if (ok && hasPk(o)) ok = await H.pkHold(username, BACK(s.id), NO_PK);
 				if (ok && hasMs(o)) ok = await H.msHold(username, BACK(s.id), NO_MS);
 				if (ok && (hasFg(o) || hasPt(o))) ok = await H.fgHold(username, BACK(s.id), [], []);
+				if (ok && hasB3(o)) ok = await H.b3Hold(username, BACK(s.id), []);
 				if (!ok) return s;
 				s = await step(s, { phase: 'undo2' }) || await store.get(KEY(username));
 			} else if (s.phase === 'undo2') {
@@ -102,6 +106,7 @@ export async function handleSell(ctx) {
 				if (ok && hasPk(o)) ok = await H.pkOut(username, BACK(s.id), o.pk);
 				if (ok && hasMs(o)) ok = await H.msOut(username, BACK(s.id), o.ms);
 				if (ok && (hasFg(o) || hasPt(o))) ok = await H.fgOut(username, BACK(s.id), { figs: s.figs || [], things: s.things || null });
+				if (ok && hasB3(o)) ok = await H.b3Out(username, BACK(s.id), o.b3);
 				// (the overworld's things come back through the delivery box, which the game empties into the save; one entry, by its id)
 				if (ok && s.ow) ok = await H.deliver(username, { id: HOLD(s.id) + ':back', from: username, back: true, ...owOf(o), at: now });
 				if (!ok) return s;
@@ -113,7 +118,7 @@ export async function handleSell(ctx) {
 	const load = async () => {
 		const s = await store.get(KEY(username)); if (!s || !s.rev) return null;
 		// (an undo that died before it began left its stars, and its empty place for the goods, held: they come back)
-		if (s.phase === 'paid') { await H.stOut(username, BACK(s.id), null); if (hasFg(s.offer) || hasPt(s.offer)) await H.fgOut(username, BACK(s.id), null); }
+		if (s.phase === 'paid') { await H.stOut(username, BACK(s.id), null); if (hasFg(s.offer) || hasPt(s.offer)) await H.fgOut(username, BACK(s.id), null); if (hasB3(s.offer)) await H.b3Out(username, BACK(s.id), null); }
 		return settle(s);
 	};
 
@@ -128,7 +133,7 @@ export async function handleSell(ctx) {
 		offer.stars = 0;
 		if (hasOw(offer)) {
 			// THE OVERWORLD'S: sold on their own (their game hands them over), asked for here and paid for at the deposit
-			if (hasBc(offer) || hasPk(offer) || hasMs(offer) || hasFg(offer) || hasPt(offer)) return json({ error: 'things from the overworld are sold on their own' }, 400);
+			if (hasBc(offer) || hasPk(offer) || hasMs(offer) || hasFg(offer) || hasPt(offer) || hasB3(offer)) return json({ error: 'things from the overworld are sold on their own' }, 400);
 			const keyItems = offer.items.filter(it => !itemTradeable(it.id)).map(it => it.id);
 			if (keyItems.length) return json({ error: `key items cannot be sold: ${keyItems.join(', ')}`, untradeable: keyItems }, 400);
 			const ow = { ...offer, ...owOf(offer), money: offer.money || 0, coins: offer.coins || 0 };
@@ -142,7 +147,9 @@ export async function handleSell(ctx) {
 		}
 		if (hasFg(offer)) { const fg = await H.figsOf(username, offer.fg); if (!fg) return json({ error: 'that figurine is not yours to sell' }, 400); offer.fg = fg; }
 		if (hasPt(offer)) { const pt = await H.ptOf(username, offer.pt); if (!pt) return json({ error: 'that item is not yours to sell (one a figurine is wearing comes off first)' }, 400); offer.pt = pt; }
-		if (!hasBc(offer) && !hasPk(offer) && !hasMs(offer) && !hasFg(offer) && !hasPt(offer)) return json({ error: 'nothing to sell' }, 400);
+		// (b333ps: only what he grew is worth stars, owner 2026-12-07; and only what his locker has)
+		if (hasB3(offer)) { if (offer.b3.some(x => b3Value(x.id, x.n) == null)) return json({ error: 'only what he grew (buds, bags, jars) is sold for stars: the rest can be traded' }, 400); const b3 = await H.b3Of(username, offer.b3); if (!b3) return json({ error: 'that is not in your b333ps Inventory' }, 400); offer.b3 = b3; }
+		if (!hasBc(offer) && !hasPk(offer) && !hasMs(offer) && !hasFg(offer) && !hasPt(offer) && !hasB3(offer)) return json({ error: 'nothing to sell' }, 400);
 		const stars = offerWorth(offer, () => null).total;
 		if (!(stars > 0)) return json({ error: 'that has no star value' }, 400);
 		const id = randCode() + randCode();

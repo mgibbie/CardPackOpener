@@ -80,8 +80,8 @@
 // riding on this game" badge), betmine:<user> {rev, list} (the markets a bettor has stakes in, so a payout reaches them
 // even if they stop watching). Swept by the lazy GC long after they settle (GC_TABLE in server/mp.mjs).
 import * as W from '../site/stars.js';
-import { makeHolds, sanitizeOffer, hasBc, hasPk, hasMs, hasFg, hasOw } from './trade.mjs';   // the trade system's hold paths (goods staked)
-import { offerWorth, itemTradeable } from '../site/values.js';                       // what each thing is worth in stars
+import { makeHolds, sanitizeOffer, hasBc, hasPk, hasMs, hasFg, hasB3, hasOw } from './trade.mjs';   // the trade system's hold paths (goods staked)
+import { offerWorth, itemTradeable, b3Value } from '../site/values.js';                       // what each thing is worth in stars
 
 export const BET = Object.freeze({
 	WINDOW_MS: 3 * 60_000,       // betting closes this long after the game started, if its milestone has not closed it first
@@ -273,6 +273,7 @@ export function makeBets({ store, now, stateKey, bcRarity = () => null, maxOwned
 		holdWhy = '';
 		if (hasMs(g) && !(await H.msHold(user, HOLD(bid), g.ms))) return holdWhy ? 'you have not played MicaSurvivor yet' : 'you no longer have the MicaSurvivor coins or tickets you picked';
 		if (hasFg(g) && !(await H.fgHold(user, HOLD(bid), g.fg))) return 'you no longer have the figurine you picked';
+		if (hasB3(g) && !(await H.b3Hold(user, HOLD(bid), g.b3))) return 'you no longer have the b333ps things you picked';
 		return null;
 	}
 	/** Every hold of a stake: given back (sell false) or dropped, the bank having bought them (sell true). -> all done? */
@@ -282,6 +283,7 @@ export function makeBets({ store, now, stateKey, bcRarity = () => null, maxOwned
 		if (hasPk(g)) ok = (await H.pkOut(user, HOLD(bid), sell ? { prints: {}, packs: 0, own: {} } : null)) && ok;
 		if (hasMs(g) && (await store.get('micasurvivor:' + user))) ok = (await H.msOut(user, HOLD(bid), sell ? { coins: 0, t1: 0, t10: 0 } : null)) && ok;
 		if (hasFg(g)) ok = (await H.fgOut(user, HOLD(bid), sell ? [] : null)) && ok;
+		if (hasB3(g)) ok = (await H.b3Out(user, HOLD(bid), sell ? [] : null)) && ok;
 		return ok;
 	}
 	/** Give back a stake that never reached its market: only while bq still holds it (whoever gets there first). Its goods
@@ -322,6 +324,7 @@ export function makeBets({ store, now, stateKey, bcRarity = () => null, maxOwned
 		if (o.pk.packs) put({ k: 'pk-pack', n: o.pk.packs }, gw.pk.packs);
 		for (const [id, n] of Object.entries(o.pk.own || {})) put({ k: 'pk-booster', id, n }, gw.pk.own[id]);
 		for (const [f, k] of [['coins', 'ms-coins'], ['t1', 'ms-t1'], ['t10', 'ms-t10']]) if (o.ms[f]) put({ k, n: o.ms[f] }, gw.ms[f]);
+		(o.b3 || []).forEach((x, i) => put({ k: 'b3', id: x.id, n: x.n }, gw.b3[i]));
 		(o.fg || []).forEach((f, i) => put({ k: 'figurine', sp: f.species, lv: f.level, ...(f.shiny ? { shiny: 1 } : {}) }, gw.fg[i]));
 		o.pokemon.forEach((m, i) => put({ k: 'pokemon', name: String(m.name || m.speciesId || 'Pokémon').slice(0, 24), sp: String(m.speciesId || '').slice(0, 32), lv: Math.floor(+m.level) || 1, ...(m.shiny ? { shiny: 1 } : {}) }, gw.pokemon[i]));
 		for (const it of o.items) put({ k: 'item', id: it.id, n: it.count }, gw.items[it.id]);
@@ -688,11 +691,13 @@ export function makeBets({ store, now, stateKey, bcRarity = () => null, maxOwned
 					if (!fg) return { error: 'that figurine is not yours to bet', status: 400 };
 					goods.fg = fg;
 				}
-				if (!hasBc(goods) && !hasPk(goods) && !hasMs(goods) && !hasFg(goods) && !hasOw(goods)) goods = null;
+				// (b333ps: only what he grew is worth stars, so only that is bet; owner, 2026-12-07)
+				if (hasB3(goods) && goods.b3.some(x => b3Value(x.id, x.n) == null)) return { error: 'only what he grew (buds, bags, jars) can be bet: the rest can be traded', status: 400 };
+				if (!hasBc(goods) && !hasPk(goods) && !hasMs(goods) && !hasFg(goods) && !hasB3(goods) && !hasOw(goods)) goods = null;
 				else {
 					gw = offerWorth(goods, bcRarity);
 					if (Object.values(gw.pk.prints).some(v => !v)) return { error: 'there is no such card', status: 400 };
-					if (hasOw(goods) && (n > 0 || hasBc(goods) || hasPk(goods) || hasMs(goods) || hasFg(goods))) return { error: 'things from the overworld are bet on their own', status: 400 };
+					if (hasOw(goods) && (n > 0 || hasBc(goods) || hasPk(goods) || hasMs(goods) || hasFg(goods) || hasB3(goods))) return { error: 'things from the overworld are bet on their own', status: 400 };
 					gl = goodsList(goods, gw);
 				}
 			}
