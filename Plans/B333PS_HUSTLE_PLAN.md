@@ -236,3 +236,5 @@ Owner: "be able to buy anything from my phone and it arrives in a box instantly 
 - **Same price as the shops, no delivery charge:** my choice, not the owner's. The shops' use is that the thing is in his hands there and then.
 - **Not on the phone:** a studio session (it is an hour at The Booth, not a thing).
 - Also fixed: an offer that came or went while the phone was out moved the focus to another button.
+
+**Shops spread over the maps (owner, same message: "a bunch of shops spread out over the map").** `shops.js planStores`: five more on each of the three maps (two variety stores, a garden supply, a hardware store, a seed seller on a triple-decker's steps), placed as far from each other and from the first three as the map allows, the same every time. Each sells what the phone has on those shelves at the same price (a test compares). Names and people are made up. Their figures and name boards are only drawn from within 160 m.

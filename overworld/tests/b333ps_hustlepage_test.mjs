@@ -108,7 +108,7 @@ try {
 	const talking = await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const readTalk = () => d.F(() => { const C = window.__b333psCity, el = document.getElementById('b3-talk'); return { open: C.talkBox.isOpen(), who: el.querySelector('.b3-talk-who').textContent, says: el.querySelector('.b3-talk-says').textContent, picks: [...el.querySelectorAll('.b3-talk-pick')].map((b) => b.textContent), focus: (el.querySelector('.b3-focus') || {}).textContent, told: el.querySelector('.b3-talk-told').textContent, wallet: C.purse(), spent: C.spent(), kit: C.kit().inv, modal: C.place.modal() }; });
 	const t0 = await readTalk();
-	A(sh.shops.length === 3 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 5 && t0.focus === 'Growing gear' && t0.modal, 'three people to deal with on the home map; on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
+	A(sh.shops.length === 8 && sh.shops.filter((q) => /^store:pawtucket:/.test(q.id)).length === 5 && sh.wallet === 0 && prompt.near === 'Talk to Gus' && prompt.wallet === 50 && talking && t0.who === 'Gus' && /Bucket Hardware/.test(t0.says) && t0.picks.length === 5 && t0.focus === 'Growing gear' && t0.modal, 'eight people to deal with on the home map (the first three, and five shops spread over it); on foot at Gus\'s door the button says "Talk to Gus", and Z talks to him', J([prompt, t0]));
 	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const t1 = await readTalk();
 	await d.page.keyboard.press('KeyZ'); await d.settle();

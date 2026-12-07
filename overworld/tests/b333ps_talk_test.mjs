@@ -80,5 +80,25 @@ const shops = SH.planShops(plan, P);
 	const save = { ...DY.freshSave(), cash: 100 }, sum = { total: 20, xp: 0, orders: 0 };
 	A(DY.sleep(save, sum, [], {}, { inv: [], boot: [], spent: 33 }).cash === 87 && DY.sleep(save, sum, [], {}, { inv: [], boot: [] }).cash === 120 && DY.sleep(save, sum, [], {}, { inv: [], boot: [], spent: 999 }).cash === 0 && DY.sleep(save, sum, [], {}, { inv: [], boot: [], spent: -50 }).cash === 120, 'sleeping takes the day\'s shopping off his money (never below nothing, and a negative bill is not believed)');
 }
+{
+	// the shops spread over each map (owner, 2026-12-07: "a bunch of shops spread out over the map")
+	const ST = await imp('b333ps/js/store.js'), ctxOf = (cash) => ({ wallet: () => cash, step: cash ? 23 : 0, spend: (n) => cash >= n, room: () => (cash ? 99 : 0), give: (id, n) => n });
+	for (const region of ['pawtucket', 'providence', 'eastprov']) {
+		const R2 = RD.loadRoads(JSON.parse(fs.readFileSync(path.join(ROOT, 'b333ps/data/' + region + '.json'), 'utf8'))), plan2 = CM.planCity(R2), P2 = OR.planPlaces(R2, plan2), first = region === 'pawtucket' ? SH.planShops(plan2, P2) : [];
+		const st = SH.planStores(plan2, P2, first.map((q) => q.b), region, first.map((q) => q.door)), again = SH.planStores(plan2, P2, first.map((q) => q.b), region, first.map((q) => q.door));
+		const apart = Math.min(...st.flatMap((a, i) => [...st.filter((b, k) => k !== i), ...first, { door: P2.home.door }].map((b) => Math.hypot(a.door.x - b.door.x, a.door.z - b.door.z))));
+		A(st.length === 5 && J(st.map((q) => q.kind)) === J(['variety', 'garden', 'hardware', 'variety', 'seeds']) && new Set(st.map((q) => q.b)).size === 5 && new Set(st.map((q) => q.title)).size === 5 && st.every((q) => q.id.startsWith('store:' + region + ':') && plan2.buildings[q.b].kind === (q.kind === 'seeds' ? 'decker' : 'shop') && !plan2.buildings[q.b].name && q.b !== P2.home.b && !P2.restaurants.some((x) => x.b === q.b) && !first.some((x) => x.b === q.b)) && apart > 250 && J(again.map((q) => q.b)) === J(st.map((q) => q.b)), region + ': five more shops (two variety stores, a garden supply, a hardware store, a seed seller), each in a building of its own and ' + Math.round(apart) + ' m or more from every other, the same every time', J(st.map((q) => [q.title, q.b])));
+		// what each sells is what the phone sells on those shelves, at the same price; every line can be reached and left
+		let ok = true, shown = '';
+		for (const q of st) {
+			const bought = new Map(), g = {}, ctx = { wallet: () => 1e6, spend: (n) => { g.last = n; return true; }, step: 23, room: () => 99, give: (id, n) => { bought.set(id, [n, g.last]); return n; } }, tree = SH.treeFor(q);
+			for (const k of Object.keys(tree.nodes)) { const node = tree.nodes[k], list = typeof node.choices === 'function' ? node.choices(ctx) : node.choices; for (const c of list) if (c.does) c.does(ctx); }
+			const want = ST.shelves({ ...DY.freshSave(), xp: 1e6 }, 1e6).filter((sh) => q.stock.includes(sh.id)).flatMap((sh) => sh.rows);
+			if (T.checkTree(tree, ctxOf(1e6)).length || T.checkTree(tree, ctxOf(0)).length || bought.size !== want.length || want.some((r) => !bought.has(r.id) || bought.get(r.id)[0] !== r.n || bought.get(r.id)[1] !== r.price) || SH.treeFor(q) !== tree) { ok = false; shown += J([q.title, bought.size, want.length]); }
+		}
+		A(ok, region + ': each sells what the phone has on those shelves, in the same lots at the same price; every line of each can be reached and left', shown);
+	}
+	A(SH.planStores(plan, P, [], 'nowhere').length === 0, 'a map with no list has none');
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
