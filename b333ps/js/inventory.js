@@ -1,7 +1,7 @@
 // b333ps/js/inventory.js — what Beeps has on him, and what is in the car's boot. (Plans/B333PS_HUSTLE_PLAN.md section 3.)
 // No DOM, no three.js: the rules of carrying. city.js shows them (the Backpack screen) and keeps them with the day.
 //
-//   INV { SLOTS (on him), BOOT (in the car) }
+//   INV { SLOTS (on him), BOOT (in the car), BOX (the box at his door: what he bought on the phone, store.js) }
 //   readHold(list, slots) -> a hold: [{ id, n }]      cleaned: only things there are (items.js), no more than a stack in
 //       a slot, no more slots than there is room for. What a save holds, and what is read back from one.
 //   count(hold, id) -> how many      room(hold, slots, id) -> how many more of it would fit
@@ -13,7 +13,7 @@
 // A hold is never changed in place: each of these gives a new one (a save is not touched until the day is slept on).
 import { itemOf } from './items.js';
 
-export const INV = Object.freeze({ SLOTS: 8, BOOT: 12 });
+export const INV = Object.freeze({ SLOTS: 8, BOOT: 12, BOX: 24 });
 
 export function readHold(list, slots) {
 	const out = [];
@@ -57,6 +57,6 @@ export function drop(hold, i) {
 	return { hold: hold.filter((q, k) => k !== i).map((q) => ({ ...q })), dropped: { ...hold[i] } };
 }
 export function makeBag(save) {
-	const bag = { inv: readHold(save && save.inv, INV.SLOTS), boot: readHold(save && save.boot, INV.BOOT), out: () => ({ inv: bag.inv.map((s) => ({ ...s })), boot: bag.boot.map((s) => ({ ...s })) }) };
+	const bag = { inv: readHold(save && save.inv, INV.SLOTS), boot: readHold(save && save.boot, INV.BOOT), box: readHold(save && save.box, INV.BOX), out: () => ({ inv: bag.inv.map((s) => ({ ...s })), boot: bag.boot.map((s) => ({ ...s })), box: bag.box.map((s) => ({ ...s })) }) };
 	return bag;
 }

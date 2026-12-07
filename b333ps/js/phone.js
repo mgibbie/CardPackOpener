@@ -7,7 +7,7 @@
 //
 // The screen: the app's bar (name, day, rating, the day's money), his rank and how far into it he is, the order in
 // hand with its clock as a bar, the offers (they scroll), and under them, always in reach, the apps as a grid of tiles
-// (Messages, Backpack, Music, Map, Operation, Regulars: a tile with something waiting has a dot), then Call it a day
+// (Messages, Backpack, Music, Shop, Map, Operation, Regulars: a tile with something waiting has a dot), then Call it a day
 // and Put it away. Left / Right go button to button; Up / Down go row to row (card to card, tile row to tile row).
 //
 //   const phone = makePhone({ el, button, app { name, colour }, orders, you() -> { x, z }, sfx, said(text),
@@ -23,7 +23,7 @@ const money = (n) => (n < 0 ? '-$' + (-n).toFixed(2) : '$' + n.toFixed(2));
 import { moodOf, tipOf, PEOPLE } from './people.js';
 import { ORDER } from './orders.js';
 
-export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null, ops = null, map = null, rank = null }) {
+export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = null, msgs = null, music = null, ops = null, map = null, rank = null, shop = null }) {
 	const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 	el.textContent = '';
 	const head = mk('div', 'b3-ph-head'), title = mk('b', '', app.name), stars = mk('span', 'b3-ph-stars'), nowBox = mk('div', 'b3-ph-now'), list = mk('div', 'b3-ph-list'), foot = mk('div', 'b3-ph-foot'), closeBtn = mk('button', 'bal-btn bal-back b3-ph-close', 'Put it away'), dayBtn = mk('button', 'bal-btn bal-orange b3-ph-day', 'Call it a day'), whoBtn = mk('button', 'bal-btn bal-blue b3-ph-people', 'Regulars');
@@ -33,6 +33,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	const mapBtn = mk('button', 'bal-btn bal-blue b3-ph-map', 'Map');   // (map(): the whole map, city.js)
 	if (map) mapBtn.addEventListener('click', () => { phone.close(); map(); });
 	if (bag) { foot.append(bagBtn); if (music) foot.append(musicBtn); bagBtn.addEventListener('click', () => { phone.close(); bag(); }); }
+	const shopBtn = mk('button', 'bal-btn bal-red b3-ph-shop', 'Shop');   // (shop { open(), waiting() -> things in the box at his door }: buying, storebox.js)
+	if (shop) { foot.append(shopBtn); shopBtn.addEventListener('click', () => { phone.close(); shop.open(); }); }
 	if (map) foot.append(mapBtn);
 	const msgBtn = mk('button', 'bal-btn bal-green b3-ph-msgs', 'Messages');   // (msgs { open(), waiting() }: the customers' texts, messages.js)
 	if (msgs) { foot.prepend(msgBtn); msgBtn.addEventListener('click', () => { phone.close(); msgs.open(); }); }
@@ -40,7 +42,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	opsBtn.hidden = true;
 	if (ops) { foot.append(opsBtn); opsBtn.addEventListener('click', () => { phone.close(); ops.open(); }); }
 	foot.append(whoBtn, dayBtn, closeBtn);
-	for (const [b, icon] of [[msgBtn, 'msgs'], [bagBtn, 'bag'], [musicBtn, 'music'], [mapBtn, 'map'], [opsBtn, 'ops'], [whoBtn, 'people']]) { b.classList.add('b3-ph-app'); b.dataset.icon = icon; }
+	for (const [b, icon] of [[msgBtn, 'msgs'], [bagBtn, 'bag'], [musicBtn, 'music'], [shopBtn, 'shop'], [mapBtn, 'map'], [opsBtn, 'ops'], [whoBtn, 'people']]) { b.classList.add('b3-ph-app'); b.dataset.icon = icon; }
 	// his rank, and the order in hand: a line of words and its clock as a bar (green while Speedy, yellow Normal, red late)
 	const rankBox = mk('div', 'b3-ph-rank'), rankName = mk('b'), rankBar = mk('span', 'b3-ph-bar'), rankFill = mk('i'), rankNums = mk('span');
 	rankBar.append(rankFill); rankBox.append(rankName, rankBar, rankNums); rankBox.hidden = !rank;
@@ -70,7 +72,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 		sure = false; if (O.callIt()) { said('Day called. Maggie will text'); phone.close(); }
 	}); nowBox.append(nowText, clock); el.append(head, rankBox, nowBox, list, foot);
 	closeBtn.addEventListener('click', () => phone.close());
-	let focus = 0, sig = '', badge = -1;
+	let focus = 0, sig = '', badge = -1, fresh = true;   // (fresh: just taken out, so the focus starts at the top)
 	const buttons = () => [...el.querySelectorAll('button')].filter((b) => !(people && b === dayBtn) && !b.hidden);   // (the Regulars screen has no Call it a day)
 	const setFocus = (i, show) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); if (show && b[focus].scrollIntoView) b[focus].scrollIntoView({ block: 'nearest' }); };
 	// Up / Down: to the row above or below, and in it the button most nearly over or under this one. A row is a card's
@@ -88,6 +90,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	function build() {
 		whoBtn.textContent = people ? 'Back to the orders' : 'Regulars'; el.classList.toggle('b3-ph-regulars', people);
 		if (people) { buildPeople(); setFocus(buttons().indexOf(whoBtn)); return; }
+		// (the focus stays on the button it was on: an offer that goes, or comes, must not move it to another)
+		const was = fresh ? null : buttons()[focus] || null, card = was && was.closest('.b3-ph-card'), keep = card ? [card.dataset.id, was.dataset.do] : was;
 		list.textContent = '';
 		if (!O.offers.length) list.append(mk('p', 'b3-ph-none', O.called ? 'No more orders today.' : 'No orders just now. One will come.'));
 		for (const o of O.offers) {
@@ -107,13 +111,15 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 			no.addEventListener('click', () => { if (O.refuse(o.id)) { sfx.play('cancel'); phone.frame(); } });   // (redrawn at once: the next press must not land on the card that just went)
 			row.append(yes, no); card.append(row); list.append(card);
 		}
-		setFocus(focus);
+		const now = buttons(), at = Array.isArray(keep) ? now.findIndex((x) => x.dataset.do === keep[1] && x.closest('.b3-ph-card') && x.closest('.b3-ph-card').dataset.id === keep[0]) : keep ? now.indexOf(keep) : -1;
+		setFocus(at >= 0 ? at : focus); fresh = false;
 	}
 	function fill() {
 		const n = O.now, ph = O.phase();
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
 		if (ops) { const on = !!ops.on(), t = on && ops.full && ops.full() ? 'Operation (safe full)' : 'Operation'; if (opsBtn.hidden === on) opsBtn.hidden = !on; if (opsBtn.textContent !== t) opsBtn.textContent = t; opsBtn.classList.toggle('b3-ph-alert', t !== 'Operation'); }
 		if (msgs) { const w = msgs.waiting(), t = w ? 'Messages (' + w + ')' : 'Messages'; if (msgBtn.textContent !== t) msgBtn.textContent = t; msgBtn.classList.toggle('b3-ph-alert', w > 0); }
+		if (shop) shopBtn.classList.toggle('b3-ph-alert', shop.waiting() > 0);
 		if (rank) { const r = rank(); put(rankName, r.name + ' ' + r.tier); wide(rankFill, r.top ? 1 : r.into / r.need); put(rankNums, (r.top ? 'Top rank' : r.into + ' / ' + r.need + ' XP') + (r.today > 0 ? ' · +' + r.today + ' today' : '')); }
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;
@@ -130,8 +136,8 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	}
 	const phone = {
 		isOpen: () => !el.hidden,
-		open() { el.hidden = false; sig = ''; focus = 0; sure = false; people = false; row = 0; phone.frame(); sfx.play('button'); },
-		regulars(on) { if (on !== undefined && !!on !== people) { people = !!on; row = 0; sig = ''; if (!people) focus = 0; if (!el.hidden) phone.frame(); list.scrollTop = 0; } return people; },
+		open() { el.hidden = false; sig = ''; focus = 0; fresh = true; sure = false; people = false; row = 0; phone.frame(); sfx.play('button'); },
+		regulars(on) { if (on !== undefined && !!on !== people) { people = !!on; row = 0; sig = ''; if (!people) { focus = 0; fresh = true; } if (!el.hidden) phone.frame(); list.scrollTop = 0; } return people; },
 		close() { el.hidden = true; },
 		action(action, info) {
 			if (el.hidden) return false;
