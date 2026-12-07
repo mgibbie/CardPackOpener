@@ -212,6 +212,52 @@ try {
 	A(older.ok === false && older.kept === 'further' && older.save.day === 5 && /not a save/.test(junk.error || '') && /not a save/.test(none.error || ''), 'the account does not take an older save (it sends back the one it has), nor something that is not a save', J([older, junk]));
 	A(further.ok === true && after.save.day === 31 && after.rev === 2 && stored.prev && stored.prev.day === 5 && stranger.save === null && /not logged in/.test(anon.error || ''), 'it takes one that is further on, keeping the last one step back; another account reads nothing of it; nobody reads it signed out', J([further, after.rev, stored.prev && stored.prev.day, stranger, anon]));
 
+	// ---------- his Inventory on the account (locker.js; owner, 2026-12-07: "all of the items synced with the overall
+	// inventory of the game"): a parcel sent from the phone leaves with the day slept on; what he asks back is in the box
+	{
+		const BAG = 'bag:ogkush:2', dave = await open('/b333ps/city.html', 'dave', save({ day: 3, xp: 50, inv: [{ id: BAG, n: 5 }, { id: 'soil', n: 2 }] }));
+		await dave.ready(); await dave.quiet();
+		const locker = () => { const r = sqlite.prepare("SELECT value FROM mp_store WHERE key = 'b3:dave:save'").get(); return r ? JSON.parse(r.value) : null; };
+		const scr = () => dave.D(() => { const C = window.__b333psCity, el = document.getElementById('b3-locker'); return { open: C.locker.isOpen(), modal: C.place.modal(), heads: [...el.querySelectorAll('.b3-pack-h')].map((h) => h.textContent), rows: [...el.querySelectorAll('.b3-locker-row')].map((r) => r.closest('.b3-pack-sec').dataset.where + '|' + r.querySelector('b').textContent + '|' + r.querySelector('span').textContent + '|' + [...r.querySelectorAll('button')].map((b) => b.textContent).join(',')), notes: [...el.querySelectorAll('.b3-ph-none')].map((p) => p.textContent), note: el.querySelector('.b3-note').textContent, parcels: C.parcels(), inv: C.kit().inv, box: C.box().hold }; });
+		await dave.D(() => { const C = window.__b333psCity; C.phone.open(); C.phone.frame(); document.querySelector('#b3-phone .b3-ph-inv').click(); });
+		await waitFor(async () => (await scr()).notes.some((t) => /Nothing there yet/.test(t)), 15000);
+		const l0 = await scr();
+		A(l0.open && l0.modal && l0.heads[0] === 'On your account · 0' && l0.heads[1] === 'On you · 2 of 8' && J(l0.rows) === J(['inv|OG Kush, a bag (Good) ×5|Can be traded, staked or sold for stars.|Send', 'inv|Bag of soil ×2|Can be traded.|Send']), 'the phone has an Inventory: nothing on the account yet, and what is on him can be sent (what he grew is worth stars; soil is only traded)', l0);
+		await dave.D(() => document.querySelector('#b3-locker .b3-locker-row[data-id="bag:ogkush:2"] button').click());
+		await dave.D(() => document.querySelector('#b3-locker .b3-pack-sec[data-where=inv] .b3-locker-row[data-id=soil] button').click());
+		const l1 = await scr();
+		await dave.D(() => document.querySelector('#b3-locker .b3-pack-sec[data-where=send] .b3-locker-row[data-id=soil] button').click());
+		const l2 = await scr();
+		A(l1.heads.includes('Leaving when you sleep') && l1.inv.length === 0 && J(l1.parcels.send) === J([{ id: BAG, n: 5 }, { id: 'soil', n: 2 }]) && l1.note === 'In the parcel. It leaves when you sleep.' && J(l2.parcels.send) === J([{ id: BAG, n: 5 }]) && J(l2.inv) === J([{ id: 'soil', n: 2 }]) && (locker() || {}).locker === undefined, 'Send puts a thing in the parcel, Take back takes it out again; nothing has gone to the account yet', [l1.parcels, l2.parcels, l2.inv]);
+		await dave.page.keyboard.press('KeyX');
+		// he sleeps on it
+		await home(dave);
+		await dave.D(() => document.getElementById('b3-day-sleep').click());
+		await waitFor(() => dave.D(() => window.__b333psCity.cloud() === 'kept' && window.__b333psCity.parcels().posted.id === ''), 30000);
+		const l3 = await dave.D(() => ({ parcels: window.__b333psCity.parcels(), day: window.__b333psCity.save().day })), acct = locker();
+		A(l3.day === 4 && l3.parcels.send.length === 0 && l3.parcels.posted.id === '' && acct.locker.hold[BAG] === 5 && acct.locker.sent.length === 1 && acct.save.day === 4 && acct.save.posted.id === '' && J(acct.save.inv) === J([{ id: 'soil', n: 2 }]), 'slept on: the five bags are on his account, the save there is without them, and the game knows the parcel arrived', [l3, acct.locker]);
+		// and brings three... all five back to his door
+		await dave.D(() => window.__b333psCity.locker.open());
+		await waitFor(async () => (await scr()).rows.some((r) => r.startsWith('account|')), 15000);
+		const l4 = await scr();
+		await dave.D(() => document.querySelector('#b3-locker .b3-pack-sec[data-where=account] button').click());
+		await waitFor(() => dave.D(() => window.__b333psCity.box().hold.length > 0), 15000);
+		await waitFor(async () => (await scr()).notes.some((t) => /Nothing there yet/.test(t)), 15000);
+		const l5 = await scr(), acct2 = locker();
+		A(J(l4.rows.filter((r) => r.startsWith('account|'))) === J(['account|OG Kush, a bag (Good) ×5|Can be traded, staked or sold for stars.|Bring to my door']) && l4.heads[0] === 'On your account · 5' && J(l5.box) === J([{ id: BAG, n: 5 }]) && l5.parcels.took.length === 1 && l5.note === 'It is in the box at your door.' && !acct2.locker.hold[BAG] && acct2.locker.out[l5.parcels.took[0]][BAG] === 5, 'the Inventory lists them on his account; "Bring to my door" puts them in the box at once (the account sets them aside until a save says it has them)', [l4.rows, l5.box, acct2.locker]);
+		// the account is asked again before he has slept on it (a page loaded again): they are not put in the box twice
+		const again = await dave.D(async () => { const C = window.__b333psCity; await C.lockerNet.get(); return { box: C.box().hold, took: C.parcels().took }; });
+		A(J(again.box) === J([{ id: BAG, n: 5 }]) && again.took.length === 1, 'asked again, the account still has them set aside, and they are not put in the box a second time', again);
+		await dave.D(() => window.__b333psCity.locker.close());
+		await home(dave);
+		await dave.D(() => document.getElementById('b3-day-sleep').click());
+		await waitFor(() => { const r = locker(); return r && r.save.day === 5 && !Object.keys((r.locker || {}).out || {}).length; }, 30000);
+		await waitFor(() => dave.D(() => window.__b333psCity.parcels().took.length === 0), 15000);
+		const acct3 = locker();
+		A(J(acct3.save.box) === J([{ id: BAG, n: 5 }]) && !Object.keys((acct3.locker || {}).out || {}).length && !((acct3.locker || {}).hold || {})[BAG], 'slept on again: the save on the account has them in his box, and the account has let them go', acct3);
+		A(dave.errors.length === 0, 'no page errors in any of that', J(dave.errors.slice(0, 4)));
+		await dave.ctx.close();
+	}
 	A(alice.errors.length === 0, 'no page errors', J(alice.errors.slice(0, 4)));
 	await alice.ctx.close();
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }

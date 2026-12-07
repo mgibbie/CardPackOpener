@@ -310,3 +310,9 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-store-row[data-state=locked] b, .b3-store-row[data-state=owned] b { color: var(--bal-text-muted, #b9c4c7); }
 .b3-store .b3-store-buy { min-width: 84px; }
 .b3-store .b3-store-buy.b3-focus { outline: 3px solid var(--bal-attn, #ff9a00); outline-offset: 2px; }
+
+/* the phone's Inventory (js/lockerbox.js): what is on the account, the parcel going there, and what is on him */
+.b3-ph-app[data-icon=inv] { --b3-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill-rule%3D'evenodd'%20d%3D'M3%204h18v5H3zM5%2010h14v10H5zM9%2012v2h6v-2z'%2F%3E%3C%2Fsvg%3E"); }
+#b3-locker[hidden] { display: none; }
+.b3-locker { width: min(560px, calc(100vw - 16px)); }
+.b3-locker-how { font-size: 14px; margin-top: 10px; }

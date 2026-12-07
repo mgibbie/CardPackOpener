@@ -9,7 +9,8 @@
 //   take(hold, id, n) -> { hold, got }                from the last stack of it first
 //   move(from, to, toSlots, i, n?) -> { from, to, moved }       slot i of one into the other, as many as fit (all, or n)
 //   drop(hold, i) -> { hold, dropped { id, n } | null }
-//   makeBag(save) -> { inv, boot, out() -> { inv, boot } }      the two holds of a save, to be changed in play
+//   makeBag(save) -> { inv, boot, box, send, posted, took, out() -> the same, copied }      a save's holds, to be changed in
+//       play (box: store.js; send / posted / took: the parcels to and from his Inventory on the account, locker.js)
 // A hold is never changed in place: each of these gives a new one (a save is not touched until the day is slept on).
 import { itemOf } from './items.js';
 
@@ -57,6 +58,8 @@ export function drop(hold, i) {
 	return { hold: hold.filter((q, k) => k !== i).map((q) => ({ ...q })), dropped: { ...hold[i] } };
 }
 export function makeBag(save) {
-	const bag = { inv: readHold(save && save.inv, INV.SLOTS), boot: readHold(save && save.boot, INV.BOOT), box: readHold(save && save.box, INV.BOX), out: () => ({ inv: bag.inv.map((s) => ({ ...s })), boot: bag.boot.map((s) => ({ ...s })), box: bag.box.map((s) => ({ ...s })) }) };
+	const bag = { inv: readHold(save && save.inv, INV.SLOTS), boot: readHold(save && save.boot, INV.BOOT), box: readHold(save && save.box, INV.BOX), send: readHold(save && save.send, INV.SEND),
+		posted: { id: (save && save.posted && typeof save.posted.id === 'string' && save.posted.id) || '', hold: readHold(save && save.posted && save.posted.hold, INV.SEND) }, took: (save && Array.isArray(save.took) ? save.took : []).filter((s) => typeof s === 'string'),
+		out: () => ({ inv: bag.inv.map((s) => ({ ...s })), boot: bag.boot.map((s) => ({ ...s })), box: bag.box.map((s) => ({ ...s })), send: bag.send.map((s) => ({ ...s })), posted: { id: bag.posted.id, hold: bag.posted.hold.map((s) => ({ ...s })) }, took: bag.took.slice() }) };
 	return bag;
 }
