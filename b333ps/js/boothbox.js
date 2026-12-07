@@ -47,7 +47,9 @@ export function makeBoothBox({ el, sfx, done = () => {} }) {
 	const box = {
 		get game() { return G; },
 		isOpen: () => !el.hidden,
-		open(seed) { G = makeBooth(seed); sure = false; ended = 0; hold = null; shown = ''; quit.textContent = 'Walk out'; note.textContent = 'Clear ' + BOOTH.BARS + ' bars before the tape fills up.'; el.hidden = false; draw(); sfx.play('button'); },
+		open(seed, kept = null) { G = makeBooth(seed, kept); sure = false; ended = 0; hold = null; shown = ''; quit.textContent = 'Walk out'; note.textContent = 'Clear ' + BOOTH.BARS + ' bars before the tape fills up.'; el.hidden = false; draw(); sfx.play('button'); },
+		/** The session in hand, to go on with after a reload (null when there is none, or it has ended). */
+		keep: () => (G && !el.hidden ? G.keep() : null),
 		close() { el.hidden = true; G = null; hold = null; },
 		/** The session is over (or walked out of): tell whoever opened it, and shut. */
 		finish() { const won = !!(G && G.won); box.close(); done(won); },
