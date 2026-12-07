@@ -83,23 +83,23 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	const HY = 1.64;
 	add(ball(0.15), L.skin, 0, HY, 0, 0.94, 1.1, 1);
 	// (the eyes: dark dots; or, where a look says their colour, the white of the eye with that colour in it)
-	for (const s of [-1, 1]) { if (L.eyes) { add(slab(0.044, 0.03, 0.016), '#f3f1ec', s * 0.052, HY + 0.02, 0.14); add(slab(0.024, 0.026, 0.016), L.eyes, s * 0.052, HY + 0.02, 0.146); add(slab(0.01, 0.012, 0.016), '#141416', s * 0.052, HY + 0.02, 0.149); } else add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143); }
+	for (const s of [-1, 1]) { if (L.glasses === 'hearts') continue; if (L.eyes) { add(slab(0.044, 0.03, 0.016), '#f3f1ec', s * 0.052, HY + 0.02, 0.14); add(slab(0.024, 0.026, 0.016), L.eyes, s * 0.052, HY + 0.02, 0.146); add(slab(0.01, 0.012, 0.016), '#141416', s * 0.052, HY + 0.02, 0.149); } else add(slab(0.03, 0.03, 0.02), '#1c1c20', s * 0.052, HY + 0.02, 0.143); }
 	if (L.glasses === 'frames') { for (const s of [-1, 1]) { add(slab(0.092, 0.066, 0.012), '#141416', s * 0.056, HY + 0.02, 0.15); add(slab(0.07, 0.044, 0.014), '#cfdbe6', s * 0.056, HY + 0.02, 0.151); add(slab(0.022, 0.024, 0.016), L.eyes || '#3a2a1c', s * 0.056, HY + 0.02, 0.153); } add(slab(0.03, 0.012, 0.012), '#141416', 0, HY + 0.03, 0.15); }   // (dark frames round clear lenses: the eyes show through)
 	else if (L.glasses === 'hearts') {
 		// two hearts, rimmed, joined over the nose: each is two rounds side by side over a square stood on its corner
 		const heart = (x, y, z, k, colour) => { for (const q of [-1, 1]) add(ball(0.021 * k), colour, x + q * 0.017 * k, y + 0.012 * k, z, 1, 1, 0.25); add(slab(0.036 * k, 0.036 * k, 0.008), colour, x, y - 0.008 * k, z, 1, 1, 1, 0, Math.PI / 4); };
-		const GY = HY + (L.brows ? -0.005 : 0.02);   // (worn a little down the nose where there are brows to show over them)
-		for (const s of [-1, 1]) { heart(s * 0.058, GY, 0.147, 1.22, L.gold || '#d9b25a'); heart(s * 0.058, GY, 0.153, 1, L.lens || '#ff5a4a'); }
+		const GY = HY + 0.022;
+		for (const s of [-1, 1]) { heart(s * 0.06, GY - 0.006, 0.146, 1.26, L.gold || '#d9b25a'); heart(s * 0.06, GY - 0.006, 0.151, 1.09, L.lens || '#ff5a4a'); }
 		add(slab(0.04, 0.008, 0.008), L.gold || '#d9b25a', 0, GY + 0.015, 0.15);
 	}
 	else if (L.glasses) { add(slab(0.25, 0.014, 0.02), '#1c1c20', 0, HY + 0.045, 0.148); for (const s of [-1, 1]) add(slab(0.075, 0.05, 0.012), '#8fa7ba', s * 0.055, HY + 0.02, 0.134); }   // (the lenses sit just behind the eyes' dots, so the eyes show)
 	// more of a face, where a look asks for it: brows (their colour), a nose, lips (their colour)
-	if (L.brows) for (const s of [-1, 1]) add(slab(0.06, 0.012, 0.012), L.brows, s * 0.056, HY + 0.058, 0.136, 1, 1, 1, -0.2, s * -0.14);
+	if (L.brows) for (const s of [-1, 1]) { add(slab(0.034, 0.008, 0.008), L.brows, s * 0.046, HY + 0.074, 0.131, 1, 1, 1, -0.4, s * -0.22); add(slab(0.026, 0.007, 0.008), L.brows, s * 0.074, HY + 0.075, 0.119, 1, 1, 1, -0.4, s * 0.2); }   // (thin, and arched: each in two)
 	if (L.lips) {
 		const shade = '#' + new THREE.Color(L.skin).multiplyScalar(0.84).getHexString();
-		add(ball(0.015), L.skin, 0, HY - 0.03, 0.147, 0.9, 1.3, 0.8); add(ball(0.012), shade, 0, HY - 0.046, 0.143, 1.5, 0.5, 0.6);   // (the nose, and the shadow under it)
-		for (const s of [-1, 1]) { add(ball(0.019), L.lips, s * 0.014, HY - 0.071, 0.136, 1.2, 0.5, 0.6); }   // (the top lip, in two)
-		add(ball(0.026), L.lips, 0, HY - 0.086, 0.131, 1.25, 0.5, 0.6); add(slab(0.05, 0.005, 0.01), '#5a2a2e', 0, HY - 0.078, 0.14); add(ball(0.008), '#ffe3e0', 0.008, HY - 0.089, 0.146, 1.6, 0.6, 0.5);   // (the fuller lower lip, the line between them, a shine on it)
+		add(ball(0.008), shade, 0, HY - 0.038, 0.1445, 1.7, 0.5, 0.5);   // (the nose: only the shadow under it)
+		add(ball(0.02), L.lips, 0, HY - 0.08, 0.1315, 1.25, 0.42, 0.35); add(slab(0.036, 0.004, 0.006), '#6a2f36', 0, HY - 0.079, 0.1375);   // (the lips, small and flat to the face, and the line between them)
+		for (const s of [-1, 1]) add(slab(0.008, 0.004, 0.006), '#6a2f36', s * 0.021, HY - 0.0765, 0.1345, 1, 1, 1, 0, s * 0.5);   // (turned up at the corners)
 	}
 	// the hair: a cap of it over the top and back of the head, and then how it is worn
 	const cap = (r, colour, down = 0.5, tilt = -0.22) => add(new THREE.SphereGeometry(r, 10, 6, 0, Math.PI * 2, 0, Math.PI * down), colour, 0, HY + 0.012, -0.012, 0.96, 1.1, 1.02, tilt);
