@@ -622,7 +622,7 @@ await startDrive({
 			if (mine && !O.called) { const sig = O.offers.map((o) => o.id).join(','); if (sig !== offersSaid || coTick % 60 === 0) { offersSaid = sig; co.offers(REGION, O.offersOut()); } }
 			placeOthers();
 		}
-		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, music: () => music.open(), bag: () => pack.open(), msgs: { open: () => msgs.open(), waiting: () => dealsNow.open.filter((o) => !o.on).length }, ops: { open: () => opsBox.open(), on: () => opsUnlocked(dealsNow), full: () => opsFull() } });
+		const phone = makePhone({ el: document.getElementById('b3-phone'), button: document.getElementById('b3-phone-btn'), app: APP, orders: O, you: () => here, sfx, said: pop, music: () => music.open(), map: () => openMap(), rank: () => ({ ...rankOf(save.xp), today: summarise(O, null, sold).xp }), bag: () => pack.open(), msgs: { open: () => msgs.open(), waiting: () => dealsNow.open.filter((o) => !o.on).length }, ops: { open: () => opsBox.open(), on: () => opsUnlocked(dealsNow), full: () => opsFull() } });
 		// ---- the backpack and the boot (inventory.js, backpack.js): kept with the day in hand, and saved on sleeping.
 		// The boot is reached from the driving seat, or standing by the car
 		// ---- the pots at home (grow.js): they grow on the day's clock wherever he is, and are tended at his own door
