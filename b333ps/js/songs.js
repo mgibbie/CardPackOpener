@@ -14,19 +14,27 @@
 //   leftWith(cat, got, name) -> how many songs with them are still to record
 //   planArtists(cat, plan, P, taken) -> [{ name, b, door { x, z }, yaw, sex, look }]     where each friend waits to be picked up
 //   readSongs(list) -> ids, cleaned (what a save holds)          CREW (how many friends fit in the car)
+//
+// Owner, 2026-12-07: "I don't want to include the other collaborators (professor, jd1, ani morrissey, Nuly, YBJ, hair
+// plug) treat their songs like solo songs for beeps". SOLO_ONLY: those names are taken off every song as the list is
+// read, so they are nobody to pick up, and are not named on the song. A song with only them on it is his own (it comes
+// after the songs that always were: a save that counted its solo songs, `cut`, still means the same ones); a song with
+// one of them and a friend who is in the game needs that friend alone.
 import { doorOf } from './orders.js';
 import { rng } from './rig.js';
 
 export const CREW = 3;
+export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug']);
 const ID = /^[A-Za-z0-9_-]{11}$/;
 export const readSongs = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && ID.test(s)))].slice(0, 400) : []);
 export const readCrew = (list, cat) => (Array.isArray(list) ? [...new Set(list.filter((n) => typeof n === 'string' && cat.artists.includes(n)))].slice(0, CREW) : []);
 
 export function catalogue(json) {
-	const all = ((json && json.songs) || []).filter((s) => s && ID.test(s.id) && typeof s.title === 'string').map((s) => Object.freeze({ id: s.id, title: s.title, feat: Object.freeze((s.feat || []).map(String)), album: String(s.album || ''), secs: s.secs | 0 }));
+	const all = ((json && json.songs) || []).filter((s) => s && ID.test(s.id) && typeof s.title === 'string').map((s) => Object.freeze({ id: s.id, title: s.title, feat: Object.freeze((s.feat || []).map(String).filter((n) => !SOLO_ONLY.includes(n))), album: String(s.album || ''), secs: s.secs | 0 }));
+	const was = new Set(((json && json.songs) || []).filter((s) => s && (s.feat || []).length).map((s) => s.id));   // (the songs that had someone on them, whoever it was)
 	const album = (json && json.starter_album) || '', starters = all.filter((s) => album && s.album === album), rest = all.filter((s) => !starters.includes(s));
 	const count = new Map(); for (const s of rest) for (const n of s.feat) count.set(n, (count.get(n) || 0) + 1);
-	return Object.freeze({ all: Object.freeze(all), byId: new Map(all.map((s) => [s.id, s])), starters: Object.freeze(starters), solo: Object.freeze(rest.filter((s) => !s.feat.length)), feats: Object.freeze(rest.filter((s) => s.feat.length)), artists: Object.freeze([...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a.localeCompare(b))) });
+	return Object.freeze({ all: Object.freeze(all), byId: new Map(all.map((s) => [s.id, s])), starters: Object.freeze(starters), solo: Object.freeze([...rest.filter((s) => !s.feat.length && !was.has(s.id)), ...rest.filter((s) => !s.feat.length && was.has(s.id))]), feats: Object.freeze(rest.filter((s) => s.feat.length)), artists: Object.freeze([...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a.localeCompare(b))) });
 }
 export function have(cat, save) {
 	const got = new Set(cat.starters.map((s) => s.id)), cut = save && Number.isInteger(save.cut) && save.cut > 0 ? save.cut : 0;

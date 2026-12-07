@@ -137,7 +137,7 @@ actively, and the game is public.
    pictures of the friends for their models; until then they are stand-in figures.
 
 **What the channel is:** an auto-generated topic channel, with no upload list. Its tracks were found by search: 127
-songs (`b333ps/data/songs.json`), 44 of them with friends on them (ten friends). The search may have missed some.
+songs (`b333ps/data/songs.json`), 44 of them with friends on them (ten friends). The search may have missed some. Owner, 2026-12-07: six of the ten (Pro_fess0r, JD1, Ani Morrissey, Nuly, YBJ, The Hair Plug) are not in the game; `SOLO_ONLY` in songs.js takes them off every song as the list is read, so their songs are his own to record (83 solo, 37 with the four friends who are in it: Hearteyez, Hiker, Nel Fuoco, Nate@Nite).
 
 10. **Where the audio is kept: its own Pages project** (owner, 2026-12-06: "Yes"). `magepunk-b333ps-audio`, one `<id>.m4a` a song; `npm run deploy-b333ps-audio` from the git-ignored `b333ps/audio/`.
 
