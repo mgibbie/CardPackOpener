@@ -17,8 +17,15 @@ const J = JSON.stringify;
 	const ids = new Set(cat.all.map((s) => s.id));
 	A(cat.all.length === 127 && ids.size === 127 && cat.all.every((s) => /^[A-Za-z0-9_-]{11}$/.test(s.id) && s.title && s.secs > 30 && s.secs < 900 && !/\(feat\./.test(s.title)), '127 songs, each with its own id, a title (the featured names kept apart from it) and a length');
 	A(json.starter_album === 'YARYAR' && cat.starters.length === 7 && cat.starters.every((s) => s.album === 'YARYAR' && !s.feat.length) && J(cat.starters.map((s) => s.title).sort()) === J(['BigHeadEvilGenius', 'HighwayAnxiety', 'IMAGOOFYGOOBER', 'MONEYBALL', 'SchittsCreek', 'SecondCuppa', 'TheFiverDriver']), 'the starting songs are the seven of the YARYAR album (owner, 2026-12-06)', J(cat.starters.map((s) => s.title)));
-	A(cat.solo.length + cat.feats.length + cat.starters.length === 127 && cat.solo.length === 76 && cat.feats.length === 44 && cat.solo.every((s) => !s.feat.length) && cat.feats.every((s) => s.feat.length >= 1 && s.feat.length <= SG.CREW), 'the rest are to record: 76 of his own, and 44 with friends on them (never more friends than fit in the car)');
-	A(cat.artists.length === 10 && cat.artists[0] === 'Hearteyez' && cat.artists[1] === 'Hiker' && cat.feats.every((s) => s.feat.every((n) => cat.artists.includes(n))), 'ten friends are on his songs, Hearteyez on the most', J(cat.artists));
+	A(cat.solo.length + cat.feats.length + cat.starters.length === 127 && cat.solo.length === 83 && cat.feats.length === 37 && cat.solo.every((s) => !s.feat.length) && cat.feats.every((s) => s.feat.length >= 1 && s.feat.length <= SG.CREW), 'the rest are to record: 83 of his own, and 37 with friends on them (never more friends than fit in the car)');
+	{
+		// owner, 2026-12-07: six collaborators are not in the game; their songs are his own
+		const raw = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../b333ps/data/songs.json'), 'utf8')).songs, theirs = raw.filter((s) => (s.feat || []).some((n) => SG.SOLO_ONLY.includes(n))), named = cat.all.filter((s) => s.feat.some((n) => SG.SOLO_ONLY.includes(n)));
+		const only = theirs.filter((s) => s.feat.every((n) => SG.SOLO_ONLY.includes(n))).map((s) => s.id), jag = cat.all.find((s) => s.title === 'Jaguar'), hadSomeone = new Set(raw.filter((s) => (s.feat || []).length).map((s) => s.id));
+		A(SG.SOLO_ONLY.length === 6 && theirs.length === 8 && named.length === 0 && !cat.artists.some((n) => SG.SOLO_ONLY.includes(n)) && only.length === 7 && only.every((id) => cat.solo.some((s) => s.id === id)) && J(jag.feat) === J(['Hearteyez']), 'the six collaborators who are not in the game are named on no song and are nobody to pick up: the seven songs with only them are his own, and Jaguar needs Hearteyez alone', J([theirs.length, named.map((s) => s.title), only.length, jag.feat]));
+		A(cat.solo.slice(0, 76).every((s) => !hadSomeone.has(s.id)) && J(cat.solo.slice(76).map((s) => s.id)) === J(only) && SG.nextFor(cat, new Set([...cat.starters, ...cat.solo.slice(0, 76)].map((s) => s.id)), []).id === only[0], 'those seven come after the songs that were always his own (a save that counted its solo songs still means the same ones), and are recorded alone', J(cat.solo.slice(74).map((s) => s.title)));
+	}
+	A(cat.artists.length === 4 && cat.artists[0] === 'Hearteyez' && cat.artists[1] === 'Hiker' && cat.feats.every((s) => s.feat.every((n) => cat.artists.includes(n))), 'four friends are on his songs, Hearteyez on the most', J(cat.artists));
 }
 {
 	// what he has: the starters; then one more for each session won
@@ -41,20 +48,20 @@ const J = JSON.stringify;
 	A(part === null && whole && whole.id === three.id, '"' + three.title + '" has three friends on it: two of them are not enough, all three are');
 	const nate = SG.nextFor(cat, new Set([...got, ...cat.feats.filter((s) => s.feat.includes('Nate@Nite')).map((s) => s.id)]), ['Nate@Nite']);
 	A(nate && !nate.feat.length, 'a friend with nothing left to record does not stop a session: it is one of his own');
-	A(SG.leftWith(cat, got, 'Hearteyez') === 32 && SG.leftWith(cat, got, 'Nuly') === 1 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 32 with Hearteyez, one with Nuly');
+	A(SG.leftWith(cat, got, 'Hearteyez') === 32 && SG.leftWith(cat, got, 'Nate@Nite') === 1 && SG.leftWith(cat, got, 'Nuly') === 0 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 32 with Hearteyez, one with Nate@Nite, none with someone who is not in the game');
 	// every featured song can be recorded by bringing its friends
 	let g = new Set(got), n = 0; for (const s of cat.feats) { const next = SG.nextFor(cat, g, s.feat); if (next && next.feat.length) { g.add(next.id); n++; } }
-	for (let i = 0; i < 80; i++) { const next = SG.nextFor(cat, g, []); if (next) g.add(next.id); }
+	for (let i = 0; i < 90; i++) { const next = SG.nextFor(cat, g, []); if (next) g.add(next.id); }
 	A(g.size === 127, 'bringing the right friends, and coming alone, every one of the 127 can be recorded', J([n, g.size]));
 }
 {
 	// where the friends wait, and what they say
 	const R = RD.loadRoads(JSON.parse(fs.readFileSync(path.join(ROOT, 'b333ps/data/pawtucket.json'), 'utf8'))), plan = CM.planCity(R), P = OR.planPlaces(R, plan), shops = SH.planShops(plan, P);
 	const at = SG.planArtists(cat, plan, P, shops.map((s) => s.b)), far = (a, b) => Math.hypot(a.door.x - b.door.x, a.door.z - b.door.z);
-	A(at.length === 10 && new Set(at.map((a) => a.b)).size === 10 && at.every((a) => plan.buildings[a.b].kind === 'decker' && a.b !== P.home.b && !shops.some((s) => s.b === a.b) && !P.restaurants.some((q) => q.b === a.b)) && at.every((a, i) => at.every((b, k) => k === i || far(a, b) >= 120)) && J(SG.planArtists(cat, plan, P, shops.map((s) => s.b)).map((a) => a.b)) === J(at.map((a) => a.b)), 'each of the ten waits at a triple-decker of their own on the home map, apart from the others, the same every time');
+	A(at.length === 4 && new Set(at.map((a) => a.b)).size === 4 && at.every((a) => plan.buildings[a.b].kind === 'decker' && a.b !== P.home.b && !shops.some((s) => s.b === a.b) && !P.restaurants.some((q) => q.b === a.b)) && at.every((a, i) => at.every((b, k) => k === i || far(a, b) >= 120)) && J(SG.planArtists(cat, plan, P, shops.map((s) => s.b)).map((a) => a.b)) === J(at.map((a) => a.b)), 'each of the four waits at a triple-decker of their own on the home map, apart from the others, the same every time');
 	const he = at.find((a) => a.name === 'Hearteyez'), hk = at.find((a) => a.name === 'Hiker'), nel = at.find((a) => a.name === 'Nel Fuoco'), rest = at.filter((a) => !['Hearteyez', 'Hiker', 'Nel Fuoco'].includes(a.name));
 	A(nel && nel.made && nel.look.style === 'braids' && nel.look.glasses === 'hearts' && nel.look.bare && nel.look.crop && nel.look.shorts && nel.look.badge && nel.look.ink && nel.look.brows && nel.look.lips, 'Nel Fuoco is made from the picture the owner sent (the plaits, the heart-shaped glasses, the sleeveless top and shorts)');
-	A(he.made && he.sex === 'm' && he.look.eyes === '#6b4423' && he.look.style === 'cathat' && he.look.mask && he.look.pendant && he.look.short && hk.made && hk.sex === 'm' && hk.look.style === 'fringe' && hk.look.beard && hk.look.glasses === 'frames' && hk.look.hood && hk.look.print && rest.length === 7 && rest.every((a) => !a.made && a.look.style !== 'cathat' && !a.look.mask && !a.look.beard), 'Hearteyez and Hiker are made from the pictures the owner sent of them (the hat with ears and the face covering; the fringe, the beard, the glasses and the hooded top); the other seven are stand-ins until theirs come');
+	A(he.made && he.sex === 'm' && he.look.eyes === '#6b4423' && he.look.style === 'cathat' && he.look.mask && he.look.pendant && he.look.short && hk.made && hk.sex === 'm' && hk.look.style === 'fringe' && hk.look.beard && hk.look.glasses === 'frames' && hk.look.hood && hk.look.print && rest.length === 1 && rest.every((a) => !a.made && a.look.style !== 'cathat' && !a.look.mask && !a.look.beard), 'Hearteyez and Hiker are made from the pictures the owner sent of them (the hat with ears and the face covering; the fringe, the beard, the glasses and the hooded top); the one other is a stand-in until theirs comes');
 	const st = { crew: [] }, ctx = { room: SG.CREW, left: (n) => (n === 'Nuly' ? 0 : 5), crew: () => st.crew.slice(), join: (n) => st.crew.push(n), leave: (n) => { st.crew = st.crew.filter((q) => q !== n); } };
 	const t = T.makeTalk(FR.friendTree('Hearteyez', ctx), {});
 	A(T.checkTree(FR.friendTree('Hearteyez', ctx), {}).length === 0 && /still got 5 to lay down/.test(t.says()) && t.choices()[0].text === 'Come to the studio with me', 'a friend with songs left can be asked to the studio');
@@ -66,7 +73,7 @@ const J = JSON.stringify;
 	A(!full.choices()[0].ok && full.choices()[0].why === 'The car is full' && T.checkTree(FR.friendTree('Hiker', ctx), {}).length === 0, 'three is all the car takes');
 	const done = T.makeTalk(FR.friendTree('Nuly', ctx), {});
 	A(/cut everything/.test(done.says()) && done.choices().length === 1, 'a friend with nothing left to record says so');
-	A(J(SG.readCrew(['Hearteyez', 'Nobody', 'Hiker', 'Hearteyez', 'JD1', 'Nuly', 5], cat)) === J(['Hearteyez', 'Hiker', 'JD1']) && SG.readCrew('x', cat).length === 0, 'who is riding with him is read back cleaned: real friends, three at most');
+	A(J(SG.readCrew(['Hearteyez', 'Nobody', 'Hiker', 'Hearteyez', 'JD1', 'Nuly', 5], cat)) === J(['Hearteyez', 'Hiker']) && SG.readCrew('x', cat).length === 0, 'who is riding with him is read back cleaned: real friends, three at most');
 }
 {
 	// Dez knows what is next, and the save keeps which songs
