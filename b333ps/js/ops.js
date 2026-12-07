@@ -17,7 +17,11 @@
 //   advance(ops, step, now) -> { bags, earned }      works out what happened since ops.at (changes ops)
 //   upgrades(ops) -> [{ id, name, says, level, max, cost (null at the top) }]
 //   buy(ops, id, wallet) -> { ok, why, cost }        (the caller takes the money)
-//   collect(ops) -> dollars taken from the safe
+//   collect(ops, room) -> dollars taken from the safe (no more than room: what his pocket can still hold)
+//   TOWNS: the towns the operation can move into after Pawtucket, in order. Each one makes everything a quarter bigger
+//   (what is grown, what is sold, the stash, the safe), so the time the safe takes to fill stays the same.
+//   townOf(ops) -> { name, cost, n (which town it would be, 2 = the first), of } | null (he is in all of them)
+//   moveIn(ops, wallet) -> { ok, why, cost, name }   (the caller takes the money)      townsOf(ops) -> the names he works, Pawtucket first
 // Every number here is a first guess: nobody has played with any of it.
 import { STRAINS } from './items.js';
 import { DEAL, priceOf } from './deals.js';
@@ -32,6 +36,9 @@ export const OPS = F({
 	CUT: 0.3, CUT_LESS: 0.04,   // the dealers' share, and what each level of better terms takes off it
 	STASH: 40,                  // bags the stash holds for each grower (and this many with none)
 	SAFE: 250,                  // dollars the safe holds, doubled by each level
+	TOWN: 3000, TOWN_BY: 1.4,   // the first town moved into, and how much dearer each next one is
+	TOWN_MORE: 1.25,            // what each town multiplies the whole operation by
+	HOME: 'Pawtucket',
 	UP: F({
 		growers: F({ name: 'Hire a grower', says: 'One more person growing for you.', max: 12, cost: 300, by: 1.7 }),
 		pots: F({ name: 'More pots', says: 'One more pot for every grower.', max: 6, cost: 150, by: 1.6 }),
@@ -42,29 +49,33 @@ export const OPS = F({
 		safe: F({ name: 'A bigger safe', says: 'It holds twice as much before the dealers stop.', max: 10, cost: 200, by: 2 }),
 	}),
 });
+// Rhode Island's other 38 cities and towns, roughly outward from Pawtucket.
+export const TOWNS = F(['Central Falls', 'Providence', 'East Providence', 'North Providence', 'Lincoln', 'Cumberland', 'Johnston', 'Cranston', 'Smithfield', 'Woonsocket', 'North Smithfield', 'Barrington', 'Warren', 'Bristol', 'Warwick', 'West Warwick', 'Scituate', 'Glocester', 'Burrillville', 'Foster', 'Coventry', 'East Greenwich', 'West Greenwich', 'North Kingstown', 'Exeter', 'Jamestown', 'Portsmouth', 'Middletown', 'Newport', 'Tiverton', 'Little Compton', 'South Kingstown', 'Narragansett', 'Richmond', 'Hopkinton', 'Charlestown', 'Westerly', 'New Shoreham']);
 const IDS = Object.keys(OPS.UP), cents = (n) => Math.round(n * 100) / 100;
 
-export const freshOps = () => ({ lv: Object.fromEntries(IDS.map((id) => [id, 0])), stash: 0, safe: 0, at: 0, total: 0 });
+export const freshOps = () => ({ lv: Object.fromEntries(IDS.map((id) => [id, 0])), towns: 0, stash: 0, safe: 0, at: 0, total: 0 });
 export function readOps(j) {
 	const out = freshOps();
 	if (!j || typeof j !== 'object' || Array.isArray(j)) return out;
 	const num = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
 	if (j.lv && typeof j.lv === 'object') for (const id of IDS) out.lv[id] = Math.floor(num(j.lv[id], 0, OPS.UP[id].max));
+	out.towns = Math.floor(num(j.towns, 0, TOWNS.length));
 	out.at = Math.floor(num(j.at, 0, 1e14)); out.total = cents(num(j.total, 0, 1e12));
 	const caps = capsOf(out); out.stash = Math.round(num(j.stash, 0, caps.stashCap) * 1000) / 1000; out.safe = cents(num(j.safe, 0, caps.safeCap));
 	return out;
 }
-const capsOf = (ops) => ({ stashCap: OPS.STASH * Math.max(1, ops.lv.growers), safeCap: OPS.SAFE * 2 ** ops.lv.safe });
+const multOf = (ops) => OPS.TOWN_MORE ** (ops.towns || 0);
+const capsOf = (ops) => ({ stashCap: Math.round(OPS.STASH * Math.max(1, ops.lv.growers) * multOf(ops)), safeCap: cents(OPS.SAFE * 2 ** ops.lv.safe * multOf(ops)) });
 
 export const salesOf = (deals) => Object.values((deals && deals.cust) || {}).reduce((n, v) => n + (Number.isInteger(v) && v > 0 ? v : 0), 0);
 export const unlocked = (deals) => salesOf(deals) >= OPS.UNLOCK;
 export const strainFor = (step) => STRAINS.filter((s) => s.step <= step).reduce((best, s) => (!best || s.base > best.base ? s : best), null) || STRAINS[0];
 
 export function rates(ops, step) {
-	const L = ops.lv, strain = strainFor(step), quality = L.skill;
-	const grown = L.growers * (OPS.POTS + L.pots) * OPS.POT, sold = L.dealers * OPS.REACH * (1 + 0.5 * L.reach);
+	const L = ops.lv, strain = strainFor(step), quality = L.skill, mult = multOf(ops);
+	const grown = L.growers * (OPS.POTS + L.pots) * OPS.POT * mult, sold = L.dealers * OPS.REACH * (1 + 0.5 * L.reach) * mult;
 	const price = priceOf(strain, quality), cut = Math.max(0, OPS.CUT - OPS.CUT_LESS * L.terms), through = Math.min(grown, sold);
-	return { grown, sold, price, cut, perMin: cents(through * price * (1 - cut)), ...capsOf(ops), strain, quality, short: grown === sold || !L.growers || !L.dealers ? (!L.growers ? 'growers' : !L.dealers ? 'dealers' : '') : grown < sold ? 'growers' : 'dealers' };
+	return { grown, sold, price, cut, mult, perMin: cents(through * price * (1 - cut)), ...capsOf(ops), strain, quality, short: grown === sold || !L.growers || !L.dealers ? (!L.growers ? 'growers' : !L.dealers ? 'dealers' : '') : grown < sold ? 'growers' : 'dealers' };
 }
 
 /** What happened between ops.at and now: the growers fill the stash, the dealers sell from it into the safe. */
@@ -104,4 +115,15 @@ export function buy(ops, id, wallet) {
 	ops.lv[id]++;
 	return { ok: true, why: '', cost };
 }
-export function collect(ops) { const n = cents(ops.safe); ops.safe = 0; ops.total = cents(ops.total + n); return n; }
+export function collect(ops, room = Infinity) { const n = cents(Math.max(0, Math.min(ops.safe, room))); ops.safe = cents(ops.safe - n); ops.total = cents(ops.total + n); return n; }
+
+export const townsOf = (ops) => [OPS.HOME, ...TOWNS.slice(0, ops.towns || 0)];
+export const townOf = (ops) => { const k = ops.towns || 0; return k >= TOWNS.length ? null : { name: TOWNS[k], cost: Math.round(OPS.TOWN * OPS.TOWN_BY ** k / 50) * 50, n: k + 2, of: TOWNS.length + 1 }; };
+export function moveIn(ops, wallet) {
+	const t = townOf(ops);
+	if (!t) return { ok: false, why: 'You are in every town in the state', cost: 0, name: '' };
+	if (!ops.lv.growers || !ops.lv.dealers) return { ok: false, why: 'Hire a grower and a dealer first', cost: 0, name: t.name };
+	if (!(wallet >= t.cost)) return { ok: false, why: 'Not enough money', cost: t.cost, name: t.name };
+	ops.towns = (ops.towns || 0) + 1;
+	return { ok: true, why: '', cost: t.cost, name: t.name };
+}

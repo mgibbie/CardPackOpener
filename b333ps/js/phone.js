@@ -84,7 +84,7 @@ export function makePhone({ el, button, app, orders: O, you, sfx, said, bag = nu
 	function fill() {
 		const n = O.now, ph = O.phase();
 		stars.textContent = '★ ' + O.rating().toFixed(1) + ' · ' + money(O.earned) + ' today';
-		if (ops) { const on = !!ops.on(); if (opsBtn.hidden === on) opsBtn.hidden = !on; }
+		if (ops) { const on = !!ops.on(), t = on && ops.full && ops.full() ? 'Operation (safe full)' : 'Operation'; if (opsBtn.hidden === on) opsBtn.hidden = !on; if (opsBtn.textContent !== t) opsBtn.textContent = t; }
 		if (msgs) { const w = msgs.waiting(), t = w ? 'Messages (' + w + ')' : 'Messages'; if (msgBtn.textContent !== t) msgBtn.textContent = t; }
 		dayBtn.hidden = O.called || O.over; if (!sure && !dayBtn.hidden && dayBtn.textContent !== 'Call it a day') dayBtn.textContent = 'Call it a day';
 		title.textContent = app.name + ' · day ' + O.dayNo;

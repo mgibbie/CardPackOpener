@@ -203,3 +203,10 @@ screen `opsbox.js`, tests `b333ps_ops_test`, `b333ps_hustlepage_test`). This rep
 
 Not built: named growers and dealers (they are numbers), anything that can go wrong (a bust, a thief: the owner said
 police stay tickets only), prestige. Every number is a first guess.
+
+**Towns (2026-12-07, second pass).** The part with no top: after Pawtucket the operation moves into Rhode Island's
+other 38 cities and towns, in order (`TOWNS` in ops.js), Central Falls first for $3,000, each 1.4 times dearer. Each
+town makes the whole operation a quarter bigger (grown, sold, stash, safe), so the safe takes as long to fill as
+before. Needs one grower and one dealer. The phone's button reads "Operation (safe full)" when the dealers have
+stopped, and the game says so once when it happens during play. His pocket tops out just under a billion (a save holds
+no more): the safe keeps what he cannot carry. Money from the operation banks no stars (stars come from deliveries).
