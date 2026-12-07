@@ -91,7 +91,7 @@ export const doorOf = (b) => ({ x: b.x - Math.sin(b.yaw) * (b.hz + 0.9), z: b.z 
 export function planPlaces(R, plan, seed = 1027) {
 	const r = rng(seed), B = plan.buildings, restaurants = [];
 	const streetOf = (b) => b.street || ((nearest(R, doorOf(b).x, doorOf(b).z, 40) || {}).e != null ? R.edges[nearest(R, doorOf(b).x, doorOf(b).z, 40).e].name : '');
-	const take = (brand, i) => { const b = B[i]; restaurants.push({ name: brand.name, kind: brand.kind, colour: brand.colour, pay: brand.pay || 1, b: i, door: doorOf(b), street: streetOf(b) }); };
+	const take = (brand, i) => { const b = B[i]; restaurants.push({ name: brand.name, kind: brand.kind, colour: brand.colour, look: brand.look || null, pay: brand.pay || 1, b: i, door: doorOf(b), street: streetOf(b) }); };
 	// the places that are a landmark of their own first; then the rest, each given a shop of its own, spread about town
 	const want = [];
 	for (const brand of LOCAL[R.region] || []) { const i = brand.at ? B.findIndex((b) => b.name === brand.at) : -1; if (i >= 0) take(brand, i); else want.push(brand); }
