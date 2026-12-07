@@ -5,7 +5,7 @@
 //   const box = makeOpsBox({ el, ops() -> the live operation, step() -> his rank's step, deals() -> the live deals,
 //       wallet() -> dollars he has, spend(n) -> did it, took(n) (money out of the safe), now() -> ms, sfx, changed() });
 //   box.open() / close() / isOpen()      box.action(action, info) -> handled      box.frame()   once a drawn frame
-import { OPS, rates, advance, upgrades, buy, collect, unlocked, salesOf, townOf, townsOf, moveIn } from './ops.js';
+import { OPS, rates, advance, upgrades, buy, collect, unlocked, salesOf, townOf, townsOf, moveIn, buzzLeft } from './ops.js';
 import { QUALITY } from './items.js';
 
 export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = () => Date.now(), sfx, changed = () => {} }) {
@@ -21,13 +21,14 @@ export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = ()
 	function build() {
 		const P = ops(); body.textContent = '';
 		if (!unlocked(deals())) { body.append(mk('p', 'b3-ph-none', 'Nobody works for you yet. Make ' + OPS.UNLOCK + ' sales by hand first: ' + salesOf(deals()) + ' so far.')); setFocus(0); return; }
-		const R = rates(P, step()), L = P.lv;
+		const R = rates(P, step(), now()), L = P.lv;
 		const say = mk('div', 'b3-pack-what b3-ops-say');
 		say.append(
 			mk('b', 'b3-ops-rate', L.growers && L.dealers ? 'Earning ' + $(R.perMin) + ' a minute' : !L.growers && !L.dealers ? 'Hire a grower and a dealer to start' : !L.growers ? 'No growers: nothing to sell' : 'No dealers: nobody to sell it'),
 			mk('span', 'b3-ops-grow', L.growers + (L.growers === 1 ? ' grower' : ' growers') + ' · ' + rate(R.grown) + ' of ' + R.strain.name + ' (' + QUALITY[R.quality] + ')'),
 			mk('span', 'b3-ops-deal', L.dealers + (L.dealers === 1 ? ' dealer' : ' dealers') + ' · can sell ' + rate(R.sold) + ' at ' + $(R.price) + ', keeping ' + Math.round(R.cut * 100) + '%'),
 			mk('span', 'b3-ops-short', L.growers && L.dealers ? (R.short === 'growers' ? 'Your dealers could sell more than is grown.' : R.short === 'dealers' ? 'More is grown than your dealers can sell.' : 'Growers and dealers are matched.') : ''),
+			mk('span', 'b3-ops-buzz', ''),
 			mk('span', 'b3-ops-towns', P.towns ? 'Working ' + (P.towns + 1) + ' towns, the newest ' + townsOf(P)[P.towns] : 'Working one town: ' + OPS.HOME),
 			mk('span', 'b3-ops-stash', ''), mk('span', 'b3-ops-safe', ''));
 		const top = mk('div', 'b3-pack-row b3-ops-top'), acts = mk('div', 'b3-pack-acts'), take = mk('button', 'bal-btn bal-green b3-ops-collect', 'Collect');
@@ -77,10 +78,12 @@ export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = ()
 		},
 		frame() {
 			if (el.hidden) return;
-			const P = ops(), s = JSON.stringify([P.lv, P.towns, unlocked(deals()), salesOf(deals()), step()]);
+			const P = ops(), s = JSON.stringify([P.lv, P.towns, buzzLeft(P, now()) > 0, unlocked(deals()), salesOf(deals()), step()]);
 			if (s !== sig) { sig = s; build(); }
 			const st = body.querySelector('.b3-ops-stash'), sf = body.querySelector('.b3-ops-safe');
-			if (st && sf) { const R = rates(P, step()), a = 'Stash: ' + Math.floor(P.stash) + ' of ' + R.stashCap + ' bags' + (P.stash >= R.stashCap ? ' (full: the growers have stopped)' : ''), b = 'Safe: ' + $(P.safe) + ' of ' + $(R.safeCap) + (P.safe >= R.safeCap ? ' (full: the dealers have stopped)' : ''); if (st.textContent !== a) st.textContent = a; if (sf.textContent !== b) sf.textContent = b; }
+			const bz = body.querySelector('.b3-ops-buzz');
+		if (bz) { const m = Math.ceil(buzzLeft(P, now()) / 60000), t = m > 0 ? 'Buzz: everyone works at double speed for ' + m + (m === 1 ? ' more minute' : ' more minutes') : 'No buzz. Deliver an order or sell by hand, and they all work at double speed for a while.'; if (bz.textContent !== t) bz.textContent = t; bz.classList.toggle('b3-ops-buzzing', m > 0); }
+		if (st && sf) { const R = rates(P, step()), a = 'Stash: ' + Math.floor(P.stash) + ' of ' + R.stashCap + ' bags' + (P.stash >= R.stashCap ? ' (full: the growers have stopped)' : ''), b = 'Safe: ' + $(P.safe) + ' of ' + $(R.safeCap) + (P.safe >= R.safeCap ? ' (full: the dealers have stopped)' : ''); if (st.textContent !== a) st.textContent = a; if (sf.textContent !== b) sf.textContent = b; }
 		},
 	};
 	shut.addEventListener('click', () => { box.close(); sfx.play('cancel'); });

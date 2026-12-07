@@ -80,6 +80,20 @@ const near = (a, b, by = 0.02) => Math.abs(a - b) <= by;
 	A(back.towns === 5 && J(back) === J(b) && dirty.towns === 38 && dirty.safe === OP.rates(dirty, 0).safeCap && dirty.stash === OP.rates(dirty, 0).stashCap && old.towns === 0, 'a save keeps the towns (one from before them has only Pawtucket)');
 }
 {
+	// the buzz: his own work speeds theirs
+	const o = made({ growers: 2, dealers: 2, safe: 6 }), plain = made({ growers: 2, dealers: 2, safe: 6 }), r0 = OP.rates(o, 0, T0);
+	const m1 = OP.buzz(o, T0, 'delivery'), m2 = OP.buzz(o, T0, 'sale'), none = OP.buzz(o, T0, 'nothing'), r1 = OP.rates(o, 0, T0), later = OP.rates(o, 0, T0 + 6 * MIN), still = OP.rates(o, 0);
+	A(O.BUZZ === 2 && m1 === 3 && m2 === 5 && none === 5 && OP.buzzLeft(o, T0) === 5 * MIN && OP.buzzLeft(o, T0 + 6 * MIN) === 0 && r0.pace === 1 && r1.pace === 2 && r1.grown === r0.grown * 2 && r1.sold === r0.sold * 2 && r1.perMin === r0.perMin * 2 && r1.safeCap === r0.safeCap && r1.stashCap === r0.stashCap && later.pace === 1 && still.pace === 1, 'an order delivered is three minutes of buzz, a sale by hand two more: while it lasts they grow and sell twice as fast (the stash and the safe hold what they did)', J([m1, m2, r1.pace]));
+	OP.advance(o, 0, T0 + 20 * MIN); OP.advance(plain, 0, T0 + 20 * MIN);
+	A(near(o.safe, plain.safe * 25 / 20, 0.05) && plain.safe > 0, 'twenty minutes with five of buzz at the start earn what twenty-five would', J([o.safe, plain.safe]));
+	const a = made({ growers: 2, dealers: 2, safe: 6 }), b = made({ growers: 2, dealers: 2, safe: 6 }); OP.buzz(a, T0, 'delivery'); OP.buzz(b, T0, 'delivery');
+	OP.advance(a, 0, T0 + MIN); OP.advance(a, 0, T0 + 2 * MIN); OP.advance(a, 0, T0 + 9 * MIN); OP.advance(b, 0, T0 + 9 * MIN);
+	A(near(a.safe, b.safe, 0.03), 'looked at during the buzz or only after, the same has been earned', J([a.safe, b.safe]));
+	const cap = made({ growers: 1, dealers: 1 }); let most = 0; for (let i = 0; i < 40; i++) most = OP.buzz(cap, T0, 'delivery');
+	const back = OP.readOps(JSON.parse(J(cap))), dirty = OP.readOps({ buzz: -5 }), far = OP.readOps({ buzz: T0 + 1e9 });
+	A(most === O.BUZZ_MAX && OP.buzzLeft(cap, T0) === 30 * MIN && back.buzz === cap.buzz && dirty.buzz === 0 && OP.buzzLeft(far, T0) === 30 * MIN && OP.buzz(made({}), NaN, 'sale') === 0, 'no more than half an hour of buzz lies ahead of him, whatever a save says; a save keeps it');
+}
+{
 	// his pocket has a top: the safe keeps what he cannot carry, and sleeping never banks more than a save can hold
 	const c = made({ growers: 1, dealers: 1 }, { safe: 200 }), some = OP.collect(c, 150), none = OP.collect(c, 0);
 	A(some === 150 && c.safe === 50 && none === 0 && c.total === 150, 'emptying the safe takes no more than he can carry; the rest stays in it');
