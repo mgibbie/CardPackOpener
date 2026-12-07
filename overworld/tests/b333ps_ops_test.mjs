@@ -66,5 +66,25 @@ const near = (a, b, by = 0.02) => Math.abs(a - b) <= by;
 	const sum = { total: 0, xp: 0 }, slept = DY.sleep(read, sum, [], {}, { inv: [], boot: [], ops: made({ growers: 4 }, { safe: 7 }) }), kept = DY.sleep(read, sum, [], {}, { inv: [], boot: [] });
 	A(J(s0.ops) === J(OP.freshOps()) && J(read.ops) === J(o) && J(old.ops) === J(OP.freshOps()) && slept.ops.lv.growers === 4 && slept.ops.safe === 7 && J(kept.ops) === J(o), 'a save keeps the operation (a save from before it has none yet); sleeping keeps the day\'s');
 }
+{
+	// towns: the part with no top. Each makes the whole operation a quarter bigger
+	const o = made({ growers: 2, pots: 1, dealers: 3, safe: 2 }), r0 = OP.rates(o, 3), t1 = OP.townOf(o);
+	const none = OP.moveIn(made({}), 1e9), poor = OP.moveIn(o, 2999), got = OP.moveIn(o, 3000), r1 = OP.rates(o, 3), t2 = OP.townOf(o);
+	A(OP.TOWNS.length === 38 && new Set(OP.TOWNS).size === 38 && !OP.TOWNS.includes('Pawtucket') && t1.name === 'Central Falls' && t1.cost === 3000 && t1.n === 2 && t1.of === 39 && !none.ok && none.why === 'Hire a grower and a dealer first' && !poor.ok && poor.cost === 3000 && got.ok && got.cost === 3000 && got.name === 'Central Falls' && o.towns === 1 && t2.name === 'Providence' && t2.cost === 4200 && J(OP.townsOf(o)) === J(['Pawtucket', 'Central Falls']), 'the first town is Central Falls, for $3000, once he has a grower and a dealer; the next is dearer', J([t1, t2, none, poor]));
+	A(near(r1.grown, r0.grown * 1.25, 1e-9) && near(r1.sold, r0.sold * 1.25, 1e-9) && r1.price === r0.price && r1.cut === r0.cut && r1.safeCap === r0.safeCap * 1.25 && r1.stashCap === r0.stashCap * 1.25 && r1.mult === 1.25 && r0.mult === 1 && near(r1.perMin, r0.perMin * 1.25, 0.011), 'a town more: a quarter more grown, sold, stashed and kept; the price and the cut are as they were', J([r0.perMin, r1.perMin]));
+	const a = made({ growers: 2, dealers: 2 }), b = made({ growers: 2, dealers: 2 }, { towns: 5 }); OP.advance(a, 0, T0 + 20 * MIN); OP.advance(b, 0, T0 + 20 * MIN);
+	A(near(b.safe, a.safe * 1.25 ** 5, 0.05) && a.safe > 0, 'and it earns that much more over a stretch of time', J([a.safe, b.safe]));
+	const all = made({ growers: 1, dealers: 1 }); let last = 0, rising = true, n = 0; while (OP.townOf(all) && n < 99) { const c = OP.townOf(all).cost; if (c <= last) rising = false; last = c; OP.moveIn(all, 1e12); n++; }
+	A(n === 38 && rising && last < 1e9 && OP.townOf(all) === null && !OP.moveIn(all, 1e12).ok && all.towns === 38 && OP.townsOf(all).length === 39, 'thirty-eight towns, each dearer, the last still under what a save can hold; then the state has run out', J([n, last]));
+	const back = OP.readOps(JSON.parse(J(b))), dirty = OP.readOps({ towns: 99, lv: { growers: 1 }, stash: 1e9, safe: 1e9 }), old = OP.readOps({ lv: { growers: 1 } });
+	A(back.towns === 5 && J(back) === J(b) && dirty.towns === 38 && dirty.safe === OP.rates(dirty, 0).safeCap && dirty.stash === OP.rates(dirty, 0).stashCap && old.towns === 0, 'a save keeps the towns (one from before them has only Pawtucket)');
+}
+{
+	// his pocket has a top: the safe keeps what he cannot carry, and sleeping never banks more than a save can hold
+	const c = made({ growers: 1, dealers: 1 }, { safe: 200 }), some = OP.collect(c, 150), none = OP.collect(c, 0);
+	A(some === 150 && c.safe === 50 && none === 0 && c.total === 150, 'emptying the safe takes no more than he can carry; the rest stays in it');
+	const rich = DY.sleep({ ...DY.freshSave(), cash: 999999000 }, { total: 500, xp: 0 }, [], {}, { inv: [], boot: [], made: 5e9 });
+	A(rich.cash === DY.DAY.CASH_MAX && DY.readSave(JSON.parse(J(rich))) !== null && DY.readSave({ ...rich, cash: 1e9 + 1 }) === null, 'a day that would bank over a billion banks the most a save can hold: the save still reads', J(rich.cash));
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

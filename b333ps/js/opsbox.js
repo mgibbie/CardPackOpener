@@ -5,7 +5,7 @@
 //   const box = makeOpsBox({ el, ops() -> the live operation, step() -> his rank's step, deals() -> the live deals,
 //       wallet() -> dollars he has, spend(n) -> did it, took(n) (money out of the safe), now() -> ms, sfx, changed() });
 //   box.open() / close() / isOpen()      box.action(action, info) -> handled      box.frame()   once a drawn frame
-import { OPS, rates, advance, upgrades, buy, collect, unlocked, salesOf } from './ops.js';
+import { OPS, rates, advance, upgrades, buy, collect, unlocked, salesOf, townOf, townsOf, moveIn } from './ops.js';
 import { QUALITY } from './items.js';
 
 export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = () => Date.now(), sfx, changed = () => {} }) {
@@ -17,7 +17,7 @@ export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = ()
 	let focus = 0, sig = '';
 	const buttons = () => [...panel.querySelectorAll('button')];
 	const setFocus = (i) => { const b = buttons(); if (!b.length) return; focus = Math.max(0, Math.min(b.length - 1, i)); b.forEach((x, k) => x.classList.toggle('b3-focus', k === focus)); if (b[focus].scrollIntoView) b[focus].scrollIntoView({ block: 'nearest' }); };
-	const $ = (n) => '$' + (Math.round(n * 100) / 100).toFixed(2), rate = (n) => (Math.round(n * 100) / 100) + ' a minute';
+	const $ = (n) => '$' + (Math.round(n * 100) / 100).toFixed(2), rate = (n) => (Math.round(n * 100) / 100) + ' a minute', big = (n) => '$' + Math.round(n).toLocaleString('en-US');
 	function build() {
 		const P = ops(); body.textContent = '';
 		if (!unlocked(deals())) { body.append(mk('p', 'b3-ph-none', 'Nobody works for you yet. Make ' + OPS.UNLOCK + ' sales by hand first: ' + salesOf(deals()) + ' so far.')); setFocus(0); return; }
@@ -28,20 +28,35 @@ export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = ()
 			mk('span', 'b3-ops-grow', L.growers + (L.growers === 1 ? ' grower' : ' growers') + ' · ' + rate(R.grown) + ' of ' + R.strain.name + ' (' + QUALITY[R.quality] + ')'),
 			mk('span', 'b3-ops-deal', L.dealers + (L.dealers === 1 ? ' dealer' : ' dealers') + ' · can sell ' + rate(R.sold) + ' at ' + $(R.price) + ', keeping ' + Math.round(R.cut * 100) + '%'),
 			mk('span', 'b3-ops-short', L.growers && L.dealers ? (R.short === 'growers' ? 'Your dealers could sell more than is grown.' : R.short === 'dealers' ? 'More is grown than your dealers can sell.' : 'Growers and dealers are matched.') : ''),
+			mk('span', 'b3-ops-towns', P.towns ? 'Working ' + (P.towns + 1) + ' towns, the newest ' + townsOf(P)[P.towns] : 'Working one town: ' + OPS.HOME),
 			mk('span', 'b3-ops-stash', ''), mk('span', 'b3-ops-safe', ''));
 		const top = mk('div', 'b3-pack-row b3-ops-top'), acts = mk('div', 'b3-pack-acts'), take = mk('button', 'bal-btn bal-green b3-ops-collect', 'Collect');
-		take.addEventListener('click', () => { advance(P, step(), now()); const n = collect(P); if (!(n > 0)) { note.textContent = 'The safe is empty.'; sfx.play('cancel'); return; } took(n); note.textContent = 'Collected ' + $(n) + '.'; sfx.win ? sfx.win() : sfx.play('button'); sig = ''; box.frame(); changed(); });
+		take.addEventListener('click', () => { advance(P, step(), now()); const n = collect(P, Math.max(0, 999999999 - wallet())); if (!(n > 0)) { note.textContent = P.safe > 0 ? 'You cannot carry any more money.' : 'The safe is empty.'; sfx.play('cancel'); return; } took(n); note.textContent = 'Collected ' + $(n) + '.'; sfx.win ? sfx.win() : sfx.play('button'); sig = ''; box.frame(); changed(); });
 		acts.append(take); top.append(say, acts); body.append(top);
 		for (const u of upgrades(P)) {
-			const row = mk('div', 'b3-pack-row b3-ops-up'), text = mk('div', 'b3-pack-what'), a = mk('div', 'b3-pack-acts'), b = mk('button', 'bal-btn ' + (u.cost == null ? 'bal-back' : 'bal-orange'), u.cost == null ? 'Done' : '$' + u.cost);
+			const row = mk('div', 'b3-pack-row b3-ops-up'), text = mk('div', 'b3-pack-what'), a = mk('div', 'b3-pack-acts'), b = mk('button', 'bal-btn ' + (u.cost == null ? 'bal-back' : 'bal-orange'), u.cost == null ? 'Done' : big(u.cost));
 			row.dataset.id = u.id; b.dataset.id = u.id; b.disabled = u.cost == null;
 			text.append(mk('b', '', u.name + ' · ' + u.level + ' of ' + u.max), mk('span', '', u.says));
 			b.addEventListener('click', () => {
 				advance(P, step(), now());   // (what was earned so far was earned at the old rates)
 				const got = buy(P, u.id, wallet());
-				if (!got.ok) { note.textContent = got.why + (got.cost ? ': it is $' + got.cost + ', you have ' + $(wallet()) : ''); sfx.play('cancel'); return; }
+				if (!got.ok) { note.textContent = got.why + (got.cost ? ': it is ' + big(got.cost) + ', you have ' + $(wallet()) : ''); sfx.play('cancel'); return; }
 				if (!spend(got.cost)) { P.lv[u.id]--; note.textContent = 'Not enough money'; sfx.play('cancel'); return; }
 				note.textContent = u.name + ': done.'; sfx.play('button'); sig = ''; box.frame(); changed();
+			});
+			a.append(b); row.append(text, a); body.append(row);
+		}
+		{
+			// the next town: the part with no top (until the state runs out)
+			const t = townOf(P), row = mk('div', 'b3-pack-row b3-ops-town'), text = mk('div', 'b3-pack-what'), a = mk('div', 'b3-pack-acts'), b = mk('button', 'bal-btn ' + (t ? 'bal-purple' : 'bal-back'), t ? big(t.cost) : 'Done');
+			b.dataset.id = 'town'; b.disabled = !t;
+			text.append(mk('b', '', t ? 'Move into ' + t.name + ' · town ' + t.n + ' of ' + t.of : 'Every town in Rhode Island is yours'), mk('span', '', t ? 'A quarter more of everything: grown, sold, stashed and kept in the safe.' : 'There is nowhere left to move into.'));
+			b.addEventListener('click', () => {
+				advance(P, step(), now());
+				const got = moveIn(P, wallet());
+				if (!got.ok) { note.textContent = got.why + (got.cost ? ': it is ' + big(got.cost) + ', you have ' + $(wallet()) : ''); sfx.play('cancel'); return; }
+				if (!spend(got.cost)) { P.towns--; note.textContent = 'Not enough money'; sfx.play('cancel'); return; }
+				note.textContent = 'You are in ' + got.name + ' now.'; sfx.win ? sfx.win() : sfx.play('button'); sig = ''; box.frame(); changed();
 			});
 			a.append(b); row.append(text, a); body.append(row);
 		}
@@ -62,7 +77,7 @@ export function makeOpsBox({ el, ops, step, deals, wallet, spend, took, now = ()
 		},
 		frame() {
 			if (el.hidden) return;
-			const P = ops(), s = JSON.stringify([P.lv, unlocked(deals()), salesOf(deals()), step()]);
+			const P = ops(), s = JSON.stringify([P.lv, P.towns, unlocked(deals()), salesOf(deals()), step()]);
 			if (s !== sig) { sig = s; build(); }
 			const st = body.querySelector('.b3-ops-stash'), sf = body.querySelector('.b3-ops-safe');
 			if (st && sf) { const R = rates(P, step()), a = 'Stash: ' + Math.floor(P.stash) + ' of ' + R.stashCap + ' bags' + (P.stash >= R.stashCap ? ' (full: the growers have stopped)' : ''), b = 'Safe: ' + $(P.safe) + ' of ' + $(R.safeCap) + (P.safe >= R.safeCap ? ' (full: the dealers have stopped)' : ''); if (st.textContent !== a) st.textContent = a; if (sf.textContent !== b) sf.textContent = b; }

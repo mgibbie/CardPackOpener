@@ -309,13 +309,23 @@ try {
 	clock += 24 * 3600000; await d.F((t) => { window.__opsT = t; window.__b333psCity.opsWork(); }, clock); await d.settle();
 	const op4 = await d.F(() => ({ safe: window.__b333psCity.ops().safe, says: document.querySelector('#b3-ops .b3-ops-safe').textContent, stash: document.querySelector('#b3-ops .b3-ops-stash').textContent }));
 	A(op3.safe > 5 && op3.safe < 250 && op3.says === 'Safe: $' + op3.safe.toFixed(2) + ' of $250.00' && op4.safe === 250 && /full: the dealers have stopped/.test(op4.says) && /^Stash: 40 of 40 bags \(full: the growers have stopped\)$/.test(op4.stash), 'ten minutes on, there is money in the safe; a day on, the safe is full and the dealers have stopped, then the stash and the growers', J([op3, op4]));
+	// the safe is full: the phone says so. Then the next town: everything a quarter bigger
+	const town = await d.F(() => {
+		const C = window.__b333psCity; C.opsBox.close(); C.phone.open(); C.phone.frame(); const label = document.querySelector('#b3-phone .b3-ph-ops').textContent; C.phone.close(); C.opsBox.open();
+		const row = () => document.querySelector('#b3-ops .b3-ops-town'), before = row().textContent, towns0 = document.querySelector('#b3-ops .b3-ops-towns').textContent;
+		row().querySelector('button').click(); const poor = C.ops().towns, said = document.querySelector('#b3-ops .b3-note').textContent;
+		C.ops().safe = 4000; document.querySelector('#b3-ops .b3-ops-collect').click(); const purse = C.purse();
+		row().querySelector('button').click(); C.opsBox.frame();
+		return { label, before, towns0, poor, said, towns: C.ops().towns, paid: purse - C.purse(), after: row().textContent, towns1: document.querySelector('#b3-ops .b3-ops-towns').textContent, safe: document.querySelector('#b3-ops .b3-ops-safe').textContent, stash: document.querySelector('#b3-ops .b3-ops-stash').textContent };
+	});
+	A(town.label === 'Operation (safe full)' && town.before.startsWith('Move into Central Falls · town 2 of 39') && town.before.endsWith('$3,000') && town.towns0 === 'Working one town: Pawtucket' && town.poor === 0 && town.said.startsWith('Not enough money: it is $3,000') && town.towns === 1 && town.paid === 3000 && town.after.startsWith('Move into Providence · town 3 of 39') && town.after.endsWith('$4,200') && town.towns1 === 'Working 2 towns, the newest Central Falls' && town.safe.endsWith(' of $312.50') && town.stash.endsWith(' of 50 bags'), 'a full safe shows on the phone; the next town cannot be had without the money, and with it the operation is in Central Falls: the safe and the stash hold a quarter more, and Providence is next', J(town));
 	// X shuts it; a reload keeps it all (and counts the time the page was away)
 	await d.page.keyboard.press('KeyX'); await d.settle();
 	const shutOps = await d.F(() => { const C = window.__b333psCity; C.ops().safe = 100; C.keepStay(); return !C.opsBox.isOpen() && !C.place.modal(); });
 	await d.page.reload({ waitUntil: 'domcontentloaded' });
 	await d.page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 });
 	const op5 = await d.F(() => window.__b333psCity.ops());
-	A(shutOps && op5.lv.growers === 1 && op5.lv.dealers === 1 && op5.safe === 100 && op5.stash === 40 && op5.at > 0 && op5.at < 1800000000000 + 26 * 3600000 && d.errors.length === 0, 'X shuts it; reloaded, the operation is as it was left (a clock that reads earlier than its last look owes nothing)', J([op5, d.errors]));
+	A(shutOps && op5.lv.growers === 1 && op5.lv.dealers === 1 && op5.towns === 1 && op5.safe === 100 && op5.stash === 40 && op5.at > 0 && op5.at < 1800000000000 + 26 * 3600000 && d.errors.length === 0, 'X shuts it; reloaded, the operation is as it was left (a clock that reads earlier than its last look owes nothing)', J([op5, d.errors]));
 	A(d.errors.length === 0, 'and no errors', J(d.errors.slice(0, 3)));
 	await d.ctx.close();
 	// ---------- a phone: it opens by touch and fits the screen

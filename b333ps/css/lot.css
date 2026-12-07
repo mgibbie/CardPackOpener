@@ -232,3 +232,4 @@ body.b3-touch-on #b3-credit { left: 50%; transform: translateX(-50%); bottom: 4p
 .b3-ops-short { color: #ffb86b !important; }
 .b3-ops-safe, .b3-ops-stash { color: #ffe066 !important; }
 .b3-ops-body { max-height: 62vh; overflow-y: auto; }
+.b3-ops-towns { color: #c9a6ff !important; }
