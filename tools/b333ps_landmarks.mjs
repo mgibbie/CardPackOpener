@@ -49,6 +49,7 @@ export const MORE = {
 		['The Bridge Mill power station', 41.87605, -71.38410, 'land', { m: 'bridgemill' }],
 		['Cogswell Tower', 41.88786, -71.38906, 'monument', { m: 'cogswelltower' }],
 		['The stadium at Tidewater Landing', 41.86929, -71.38295, 'land', { m: 'tidewaterstadium' }],
+		['The Apex pyramid', 41.8752, -71.3817, 'land', { m: 'apexstore' }] /* approximate: the lot between Main Street and I-95 */,
 		['Fire Station No. 4', 41.88634, -71.37571, 'land', { m: 'firestation4' }],
 		['The castle gas station', 41.86861, -71.39889, 'land', { m: 'castlestation' }],
 		['The stepped tower on Pawtucket Avenue', 41.86917, -71.38917, 'land', { m: 'steppedtower' }],

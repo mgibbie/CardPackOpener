@@ -16,14 +16,15 @@
 //   plan.props [{ x, z, yaw, hx, hy, hz, name, model }]   landmarks nothing can hit (a bridge's arches): drawn, named, not solid
 //   plan.walls [{ x, z, yaw, hx, hy, hz, kind }]   'rail' along a bridge. (The river had banks that kept a car out of the
 //       water. Owner, 2026-12-04: a car that drives at the river goes in. water.js; the banks are gone.)
-//   plan.marks [{ x, z }]   plan.start { x, z, yaw }   plan.riverHalf
+//   plan.marks [{ x, z }]   plan.start { x, z, yaw }   plan.riverHalf (where a map has no measure of its rivers)
 //   const solids = buildCity(Rapier, world, plan)   the ground, the edge of the map, and a collider for each of those
-import { nearest, pointAt, route, nodeNear } from './roads.js';
+import { nearest, pointAt, route, nodeNear, RIVER_HALF } from './roads.js';
+import { bankDist } from './water.js';
 import { rng } from './rig.js';
 import { MODELS } from './landmarks.js';
 import { STOCK, styleAt, sizeOf } from './homes.js';
 
-export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
+export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
 const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], station: [14, 3.5, 6], armory: [11, 7, 9], school: [15, 5, 9], diner: [7, 2, 3.2], brewery: [12, 5, 8], falls: null,
 	capitol: [18, 9, 11], tower: [9, 34, 9], mall: [30, 8, 16], college: [15, 6, 9], bug: [11, 3.5, 7], plaza: null, arch: null };   // (a plaza and the arch are places, not buildings: city.js names them)
@@ -46,16 +47,11 @@ export function overlaps(a, b, pad = 0) {
 	}
 	return true;
 }
-function nearLine(x, z, pts) {
-	let best = Infinity;
-	for (let i = 1; i < pts.length; i++) { const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], dx = x1 - x0, dz = z1 - z0, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / l2)); best = Math.min(best, Math.hypot(x - (x0 + dx * t), z - (z0 + dz * t))); }
-	return best;
-}
 
 export function planCity(R, seed = 401, opts = {}) {
 	const r = rng(seed), buildings = [], hash = new Map(), CELL = 28, stock = STOCK[R.region] || null;
 	const mid = (opts.centre && R.landmarks.find((l) => l.name === opts.centre)) || { x: 0, z: 0 }, townR = opts.downtown || 330, tall = opts.tall == null ? 4 : opts.tall;
-	const river = (x, z) => { let d = Infinity; for (const line of R.rivers) d = Math.min(d, nearLine(x, z, line)); return d; };
+	const river = (x, z) => bankDist(R, x, z);   // (metres to the water's edge: the rivers are as wide as the real ones, water.js)
 	const near = (b) => { const out = [], cx = Math.floor(b.x / CELL), cz = Math.floor(b.z / CELL); for (let gx = cx - 2; gx <= cx + 2; gx++) for (let gz = cz - 2; gz <= cz + 2; gz++) for (const o of hash.get(gx + ',' + gz) || []) out.push(o); return out; };
 	/** Is there room for it: clear of every road, the river, the map's edge and what is already built? */
 	function fits(b) {
@@ -64,7 +60,7 @@ export function planCity(R, seed = 401, opts = {}) {
 		for (const [px, pz] of pts) {
 			const n = nearest(R, px, pz, 30);
 			if (n && n.d < R.edges[n.e].w / 2 + CITY.CLEAR) return false;
-			if (river(px, pz) < CITY.RIVER_HALF + 3) return false;
+			if (river(px, pz) < 3) return false;
 		}
 		for (const o of near(b)) if (overlaps(b, o, CITY.GAP)) return false;
 		return true;
@@ -110,7 +106,7 @@ export function planCity(R, seed = 401, opts = {}) {
 	const walls = [];
 	for (const e of R.edges) for (let s = 1.5; s < e.len; s += 3) {
 		const P = pointAt(R, e.i, s);
-		if (river(P.x, P.z) > CITY.RIVER_HALF + 1.5) continue;
+		if (river(P.x, P.z) > 1.5) continue;
 		for (const side of [1, -1]) {
 			const x = P.x - P.dz * side * (e.w / 2 + 0.5), z = P.z + P.dx * side * (e.w / 2 + 0.5), other = nearest(R, x, z, 12);
 			if (other && other.e !== e.i && other.d < R.edges[other.e].w / 2) continue;   // (another road beside it on the same bridge)
@@ -126,7 +122,7 @@ export function planCity(R, seed = 401, opts = {}) {
 	for (let tries = 0; marks.length < 12 && tries < 400; tries++) {
 		const e = streets[Math.floor(r() * streets.length)], P = pointAt(R, e.i, 12 + r() * (e.len - 24)), m = { x: P.x - P.dz * e.w / 4, z: P.z + P.dx * e.w / 4 };
 		const last = marks.length ? marks[marks.length - 1] : start, d = Math.hypot(m.x - last.x, m.z - last.z);
-		if (d > 180 && d < 620 && river(m.x, m.z) > CITY.RIVER_HALF + 8) marks.push(m);
+		if (d > 180 && d < 620 && river(m.x, m.z) > 8) marks.push(m);
 	}
 	return { buildings, props, walls, marks, start, riverHalf: CITY.RIVER_HALF, seed };
 }

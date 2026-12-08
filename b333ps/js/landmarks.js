@@ -227,6 +227,17 @@ export const MODELS = {
 		S.paint('#26292d').slab(-29.2, 6, 0, 0.3, 4.2, 5.5).slab(29.2, 5, -4, 0.3, 3, 3.6); S.paint('#3b3f46'); for (const z of [-4, 4]) S.beam([-29.2, 0, z], [-29.2, 6, z], 0.3); S.beam([29.2, 0, -4], [29.2, 5, -4], 0.3);
 		S.paint('#d8dce2'); for (const sx of [-1, 1]) for (const sz of [-1, 1]) { S.cyl(sx * 28.6, 0, sz * 21.6, 0.22, 15, 5); S.slab(sx * 28.6, 14.6, sz * 21.6, 1.3, 1, 0.2); }
 	} },
+	// The Apex store, 1969 (Andrew Geller): a low flat-roofed box of brick-faced block in a great car park, its entrance
+	// pavilions between tapered columns, and on its roof the stepped pyramid of six white tiers with the upright
+	// trapezoid that carried the red letters, set to be read from I-95. (The pyramid and sign were taken down in March
+	// 2025. Owner, 2026-12-08: "Put the apex pyramid back". It stands here as it stood.)
+	apexstore: { size: [22, 5, 14], top: 16, draw(S) {
+		S.paint('#3b3f46').slab(0, 0, 0, 22, 0.5, 14); S.paint('#b08a6e').slab(0, 0.5, 0, 22, 3.3, 14); S.paint('#ece8de').slab(0, 3.8, 0, 22.3, 0.7, 14.3);
+		for (const x of [-11, 11]) { S.paint('#ece8de').slab(x, 0, -14.9, 4.2, 4.9, 1); S.paint('#2a3038').pane(x, 0.3, -15.92, 2.4, 2.9, 0, -1); S.paint('#d9d4c8'); for (const sx of [-1, 1]) S.taper(x + sx * 5, 0, -15, 0.75, 0.75, 5.2, 0.4, 0.4); }
+		S.paint('#ffffff'); for (let i = 0; i < 6; i++) S.slab(0, 4.5 + i * 1.15, 0, 9 - i * 1.25, 1.15, 7.4 - i * 1.02);
+		S.taper(0, 11.4, 0, 3.4, 0.7, 4.4, 2.3, 0.5);
+		S.paint('#f0303a'); for (const nz of [-1, 1]) S.pane(0, 12.4, nz * 0.68, 2.2, 2.2, 0, nz);
+	} },
 	// Fire Station No. 4, 1890: Queen Anne in red brick and sandstone, a steep hipped roof, and at the back the tall
 	// tower the hoses were hung in to dry
 	firestation4: { size: [7, 5, 8], top: 20, draw(S) {

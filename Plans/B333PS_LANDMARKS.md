@@ -8,7 +8,7 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - Where each stands is `tools/b333ps_landmarks.mjs`, in real latitude and longitude; `node tools/b333ps_roads.mjs <region> --landmarks` writes them into the region's map without touching its streets.
 - The city's plan (`citymap.js`) puts each as near its real place as there is room, the biggest first; one with a `face` looks the way the real one does. A bridge, the barrier and the arch are *props*: they stand exactly where they are, over the road or in the river, and nothing can hit them.
 - **Scale.** The map is the real one at 0.42 of its size, but a car is a car. So a landmark is drawn at about half its real footprint and about six tenths of its real height (downtown Providence, where there is least room, a little smaller on the ground). What is kept true is its shape, its colours and what it is known by.
-- **The rivers are still 26 m wide everywhere.** The Seekonk and the Providence River are really hundreds of metres across; a bridge's model is sized to the river the game has. Making the wide rivers wide is the next step for fidelity, and a big one (water, bridges, the banks).
+- **The rivers are as wide as the real ones** (owner, 2026-12-08: "Fix it"; they were all 26 m). `tools/b333ps_rivers.mjs` reads OpenStreetMap's outlines of the water and the coast, moves each river's line to the middle of its water and measures half the width every 20 m; the map file keeps it as `banks`, and `water.js bankDist` is how far a point is from the water's edge. At the maps' 0.42 scale: the Seekonk is about 100 to 150 m across, the harbour off India Point up to 250 m, the Blackstone at Slater Mill about 15 to 20 m, the Woonasquatucket and Moshassuck 8 m. What it does not do: the water is drawn evenly either side of one line, so a cove or a ragged bank is smoothed to what fits inside it (the rivers come out a little narrower than true, never wider); ponds that no river runs through are not drawn (Scott Pond, Mashapaug Pond); a river with no water outlined on the map is 8 m. The bridge models were sized for the old river: the stone arches of the old Washington Bridge and the Crook Point trestle do not reach bank to bank.
 - A name floats over each, shown only from near by (a building from 260 m, a statue from 110 m), and hidden behind whatever stands in front of it.
 
 ## The ordinary buildings (built after the landmarks, the same day)
@@ -23,7 +23,8 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - **McCoy Stadium** came down in spring 2025: the site is the new Pawtucket High School going up (steel frame, crane, fence).
 - **The westbound Washington Bridge** was demolished by December 2025: the new one is piers and a crane on a barge beside the one bridge that carries everything. The 1930 arches beside it are the George Redman Linear Park.
 - **Crook Point** is still stuck up at 64 degrees. **Memorial Hospital** is shut and boarded. **The old Pawtucket railway station** is derelict.
-- **Left out because they are gone or could not be confirmed standing:** the Apex store (its white pyramid and sign came down in March 2025; the box may follow), the Leroy Theatre (1997), Trinity Church in Pawtucket (burned 2005), the Conant Thread mills (burned 2020), the India Point railway bridge (2023).
+- **Left out because they are gone or could not be confirmed standing:** the Leroy Theatre (1997), Trinity Church in Pawtucket (burned 2005), the Conant Thread mills (burned 2020), the India Point railway bridge (2023).
+- **The Apex pyramid is back** (owner, 2026-12-08: "Put the apex pyramid back"). The white pyramid and red sign came down in March 2025; it is modelled as it stood before, on the lot between Main Street and I-95 (its place is approximate), and named as the owner named it.
 - **A real business's name is not used for a landmark** (the game keeps every real brand in brands.js): the comedy club is "the old bank at the bridge", the soccer ground "the stadium at Tidewater Landing", the hotel "the hotel tower".
 
 ## What rests on memory, not on a source
@@ -32,10 +33,11 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 
 ## The list
 
-### Pawtucket (40)
+### Pawtucket (41)
 
 | Landmark | Model | Kind |
 |---|---|---|
+| The Apex pyramid | `apexstore` | land |
 | Slater Mill | `slatermill` | mill |
 | City Hall | `pawtcityhall` | hall |
 | Pawtucket Falls | (a place: its name only) | falls |
