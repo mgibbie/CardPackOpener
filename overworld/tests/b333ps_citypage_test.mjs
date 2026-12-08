@@ -66,7 +66,8 @@ try {
 	A(c.buildings > 1200 && c.edges > 300 && c.colliders > c.buildings + 4 + (await d.F(() => window.__b333psCity.plan.walls.length)) && !c.lost && c.s.grounded === 4 && d.errors.length === 0, `Pawtucket loads: ${c.edges} stretches of road, ${c.buildings} buildings, every one solid, the car on its wheels; no errors`, J([c.buildings, c.edges, c.colliders, d.errors.slice(0, 3)]));
 	A(/^Main Street · No order in hand · 2 on your phone/.test(c.task) && /OpenStreetMap contributors/.test(c.credit) && /Pawtucket/.test(c.title), 'the dashboard names the street (Main Street) and says two orders are on the phone, and the page credits the map data to OpenStreetMap contributors', J([c.task, c.credit]));
 	A(c.tones >= 4 && c.green === 0, 'the corner map shows the streets round you (and no green stop: there is no order in hand yet)', J([c.tones, c.green]));
-	A(c.f.calls < 110 && c.f.triangles > 20000 && c.f.triangles < 120000, `what is in view of the city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles: not the whole town)`, J(c.f));
+	A(c.f.calls < 110 && c.f.triangles > 20000 && c.f.triangles < 160000,   /* (the cap was 120,000 before the houses had porches and roofs of their own, homes.js: the gate's machine counted 138,000 with them, this one 112,000) */ `what is in view of the city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles: not the whole town)`, J(c.f));
+	console.log('      (' + c.f.triangles + ' triangles in view)');
 	// (this machine has no graphics card: the page must notice, and draw fewer pixels with no edge smoothing, or a controller's quick press falls between two slow frames)
 	A(c.f.soft === true && c.f.sharp <= 0.6 && c.f.sharp >= 0.45 && (await d.F(() => window.__b333psCity.renderer.getContext().getContextAttributes().antialias)) === false, 'drawn by the processor alone, the page draws fewer pixels and does not smooth edges', J([c.f.soft, c.f.sharp]));
 	await d.shot('city_start');

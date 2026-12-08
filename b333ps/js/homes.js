@@ -115,14 +115,17 @@ export function sizeOf(style, r, { downtown = false, tall = 4 } = {}) {
 /** How high its walls are (its roof is above that): what scenery.js throws its shadow by. */
 export const tallOf = (b) => b.hy * 2;
 
-const post = (S, x, z, y0, h, w = 0.16) => S.slab(x, y0, z, w / 2, h, w / 2);
+// (few faces: there are a thousand porches. A post is two flat faces, seen from the street and from the side; a deck
+// is its top, its underside and its front edge)
+const post = (S, x, z, y0, h, w = 0.16) => S.pane(x, y0, z - w / 2, w / 2, h).pane(x + (x < 0 ? -w / 2 : w / 2), y0, z, w / 2, h, x < 0 ? -1 : 1, 0);
+const deckOf = (S, cx, y, cz, hx, t, hz) => S.plate([[cx - hx, cz - hz], [cx + hx, cz - hz], [cx + hx, cz + hz], [cx - hx, cz + hz]], y + t).plate([[cx - hx, cz - hz], [cx + hx, cz - hz], [cx + hx, cz + hz], [cx - hx, cz + hz]], y, true).pane(cx, y, cz - hz, hx, t);
 /** A porch: a deck and its roof on posts, across x0..x1, from the wall at z = zw out to z = zw - deep. */
 function porch(S, x0, x1, zw, deep, y, h, { rail = true, roof = true, posts = true, col = TRIM, deck = '#9a968c' } = {}) {
 	const cx = (x0 + x1) / 2, hx = (x1 - x0) / 2, cz = zw - deep / 2;
-	S.paint(deck).slab(cx, y, cz, hx, 0.18, deep / 2);
+	S.paint(deck); deckOf(S, cx, y, cz, hx, 0.18, deep / 2);
 	S.paint(col); if (posts) { post(S, x0 + 0.1, zw - deep + 0.1, y, h); post(S, x1 - 0.1, zw - deep + 0.1, y, h); }
 	if (rail) S.pane(cx, y + 0.18, zw - deep + 0.02, hx, 0.75);
-	if (roof) S.slab(cx, y + h, cz, hx + 0.12, 0.16, deep / 2 + 0.12);
+	if (roof) deckOf(S, cx, y + h, cz, hx + 0.12, 0.16, deep / 2 + 0.12);
 }
 
 /** Draws an ordinary building in its style. -> { door: did it draw a front door } */
@@ -158,7 +161,7 @@ export function drawHome(S, b) {
 			// a broad front gable, drawn forward over the porch
 			const wall = VINYL[(t * 7 + t2) % VINYL.length], d = 2.1, up = hx * 0.62;
 			S.paint(wall).block(0, 0, d / 2, hx, h, hz - d / 2, win); S.paint(roof).gable(0, h, 0, hx, hz, up, { along: 'z', over: 0.5, wall });
-			S.paint('#9a968c').slab(0, 0, -hz + d / 2, hx, 0.3, d / 2); S.paint(TRIM); for (const sx of [-1, 1]) { S.slab(sx * (hx - 0.3), 0.3, -hz + 0.3, 0.26, 0.9, 0.26); post(S, sx * (hx - 0.3), -hz + 0.3, 1.2, h - 1.2, 0.2); } S.pane(0, 0.3, -hz + 0.06, hx - 0.5, 0.7);
+			S.paint('#9a968c').slab(0, 0, -hz + d / 2, hx, 0.3, d / 2); S.paint(TRIM); for (const sx of [-1, 1]) post(S, sx * (hx - 0.3), -hz + 0.3, 0.3, h - 0.3, 0.44); S.pane(0, 0.3, -hz + 0.06, hx - 0.5, 0.7);
 			S.paint('#8c4a3a').slab(hx * 0.5, h, hz * 0.3, 0.35, up * 0.5 + 0.9, 0.35);
 			doorAt(0, -hz + d); return { door: 1 };
 		}

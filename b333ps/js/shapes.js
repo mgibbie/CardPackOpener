@@ -21,7 +21,8 @@
 //   S.arc(x, y0, z, span, rise, w, t, { along, n })      an arch of beams: span wide, rise high, standing on y0
 //   S.disc(x, y, z, r, nx, nz, n = 10)                   a round face standing upright, facing (nx, nz): a clock, a rose window
 //   S.pane(x, y0, z, half, h, nx, nz)                    a flat upright face, seen from the side (nx, nz) only: a door, a rail, a pane of glass
-//   S.plate(pts, y)                                      a flat patch at height y (pts: [[x, z] ...] in order, convex)
+//   S.plate(pts, y, under)                               a flat patch at height y (pts: [[x, z] ...] in order, convex),
+//                                                        seen from above (or, under: from below)
 //   S.figure(x, y0, z, h, colour)                        a standing figure, h tall (a statue)
 //   S.P(x, y, z) -> the point in the world
 
@@ -91,7 +92,7 @@ export function shaper(kit, b, k = 1) {
 			for (let i = 0; i <= n; i++) { const a = Math.PI * i / n, u = -Math.cos(a) * span / 2, p = along === 'x' ? [x + u, y0 + Math.sin(a) * rise, z] : [x, y0 + Math.sin(a) * rise, z + u]; if (last) S.beam(last, p, w, t); last = p; }
 			return S;
 		},
-		plate(pts, y) { const Q = pts.map(([px, pz]) => P(px, y, pz)), m = mid(Q); ref(m[0], y - 1, m[2]); for (let i = 1; i + 1 < Q.length; i++) tri(Q[0], Q[i], Q[i + 1], W, W, W); return S; },
+		plate(pts, y, under = false) { const Q = pts.map(([px, pz]) => P(px, y, pz)), m = mid(Q); ref(m[0], y + (under ? 1 : -1), m[2]); for (let i = 1; i + 1 < Q.length; i++) tri(Q[0], Q[i], Q[i + 1], W, W, W); return S; },
 		disc(x, y, z, r, nx = 0, nz = -1, n = 10) {
 			const l = Math.hypot(nx, nz) || 1, ax = -nz / l, az = nx / l, pts = []; ref(...P(x - nx / l, y, z - nz / l));
 			for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; pts.push(P(x + ax * Math.cos(a) * r, y + Math.sin(a) * r, z + az * Math.cos(a) * r)); }
