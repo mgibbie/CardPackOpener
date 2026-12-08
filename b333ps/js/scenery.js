@@ -71,6 +71,7 @@ import { shaper } from './shapes.js';
 import { modelOf } from './landmarks.js';
 import { drawHome } from './homes.js';
 import { bankDist } from './water.js';
+import { dressLand, greenAt } from './land.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -82,7 +83,7 @@ import { bankDist } from './water.js';
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
  */
-export function buildTown(THREE, { buildings, props = [], walls = [], trees = [], lamps = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
+export function buildTown(THREE, { buildings, props = [], walls = [], trees = [], lamps = [], bits = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
 	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
 	let into = bins[0], ref = [0, 0, 0], doors = 0, awnings = 0;
@@ -191,6 +192,56 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		box(l.x + fx * 0.8, 6.15, l.z + fz * 0.8, l.yaw, 0.1, 0.1, 1.7);
 		col.set('#f6f0cf'); box(l.x + fx * 1.6, 6.05, l.z + fz * 1.6, l.yaw, 0.34, 0.14, 0.62);
 	}
+	// what stands on the land (land.js): a cemetery's headstones, a park's benches, the reeds and rocks at a pond's
+	// edge, a playing field's goals. Small things, a few faces each
+	const STONE = ['#b9bbb6', '#9ea19c', '#c9c6ba', '#8f928e'];
+	for (const q of bits) {
+		into = bins[at(q.x, q.z)];
+		const s = q.s || 1, fx = Math.sin(q.yaw), fz = Math.cos(q.yaw), rx = Math.cos(q.yaw), rz = -Math.sin(q.yaw);   // (f: the way it faces; r: to its right)
+		if (q.k === 'stone') {
+			col.set(STONE[(q.v || 0) % 4]);
+			if (q.v === 2) { box(q.x, 0.65 * s, q.z, q.yaw, 0.16, 1.3 * s, 0.16); box(q.x, 0.95 * s, q.z, q.yaw, 0.62 * s, 0.15, 0.15); }   // a cross
+			else if (q.v === 3) { box(q.x, 0.2, q.z, q.yaw, 0.7, 0.4, 0.7); box(q.x, 0.4 + 0.9 * s, q.z, q.yaw, 0.36, 1.8 * s, 0.36); }           // a pillar on a block
+			else { box(q.x, 0.42 * s, q.z, q.yaw, 0.72 * s, 0.84 * s, 0.2); if (q.v === 1) box(q.x, 0.9 * s, q.z, q.yaw, 0.44 * s, 0.14, 0.2); }  // a slab (one with a shoulder)
+		} else if (q.k === 'bench') {
+			col.set('#7a5a3c'); box(q.x, 0.46, q.z, q.yaw, 1.7, 0.08, 0.46); box(q.x - fx * 0.24, 0.8, q.z - fz * 0.24, q.yaw, 1.7, 0.36, 0.07);
+			col.set('#3b3f46'); for (const e of [-0.7, 0.7]) box(q.x + rx * e, 0.22, q.z + rz * e, q.yaw, 0.08, 0.44, 0.42);
+		} else if (q.k === 'reed') {
+			for (let k = 0; k < 5; k++) {
+				const a = q.yaw + k * 1.26, d = 0.28 * s * (k % 2 ? 1 : 0.5), bx = q.x + Math.sin(a) * d, bz = q.z + Math.cos(a) * d, h = (1.1 + ((k * 7) % 5) * 0.2) * s, tx = bx + Math.sin(a) * 0.22 * s, tz = bz + Math.cos(a) * 0.22 * s;
+				col.set(k % 2 ? '#7c9a4c' : '#6a8a42'); ref = [bx, h / 2, bz]; cone(ringOf(bx, 0, bz, 0.07, 3, a), [tx, h, tz]);
+				if (k % 2 === 0) { col.set('#6b4a2c'); box(tx, h + 0.1, tz, a, 0.1, 0.3, 0.1); }   // (a cattail's head)
+			}
+		} else if (q.k === 'rock') {
+			col.set(STONE[Math.floor(s * 10) % 4]); ref = [q.x, 0.1, q.z]; cone(ringOf(q.x, 0, q.z, 0.85 * s, 5, q.yaw), [q.x + fx * 0.2, 0.62 * s, q.z + fz * 0.2]);
+			ref = [q.x + rx * 0.8 * s, 0.1, q.z + rz * 0.8 * s]; cone(ringOf(q.x + rx * 0.8 * s, 0, q.z + rz * 0.8 * s, 0.45 * s, 4, q.yaw + 1), [q.x + rx * 0.8 * s, 0.34 * s, q.z + rz * 0.8 * s]);
+		} else if (q.k === 'goal') {
+			col.set('#f1f2ee'); for (const e of [-1.7, 1.7]) { box(q.x + rx * e, 1, q.z + rz * e, q.yaw, 0.1, 2, 0.1); box(q.x + rx * e - fx * 0.5, 0.5, q.z + rz * e - fz * 0.5, q.yaw, 0.06, 1, 0.06); }
+			box(q.x, 2, q.z, q.yaw, 3.5, 0.1, 0.1); box(q.x - fx * 0.5, 1, q.z - fz * 0.5, q.yaw, 3.5, 0.06, 0.06);
+		} else if (q.k === 'uprights') {
+			col.set('#e8c93a'); box(q.x - fx * 0.6, 1.5, q.z - fz * 0.6, q.yaw, 0.16, 3, 0.16); box(q.x - fx * 0.6, 3, q.z - fz * 0.6, q.yaw, 3.6, 0.14, 0.14);
+			for (const e of [-1.75, 1.75]) box(q.x + rx * e - fx * 0.6, 5, q.z + rz * e - fz * 0.6, q.yaw, 0.12, 4, 0.12);
+		} else if (q.k === 'hoop') {
+			col.set('#5f656d'); box(q.x - fx * 0.5, 1.6, q.z - fz * 0.5, q.yaw, 0.14, 3.2, 0.14);
+			col.set('#f1f2ee'); box(q.x - fx * 0.3, 3.2, q.z - fz * 0.3, q.yaw, 1.5, 0.95, 0.06);
+			col.set('#e2622b'); box(q.x + fx * 0.02, 2.95, q.z + fz * 0.02, q.yaw, 0.46, 0.05, 0.46);
+		} else if (q.k === 'stop') {
+			// a backstop: a tall fence behind home plate, a wing to each side
+			col.set('#9aa0a6'); box(q.x - fx * 1.6, 1.9, q.z - fz * 1.6, q.yaw, 3.2, 3.8, 0.08);
+			for (const e of [-1, 1]) box(q.x + rx * e * 2.6 - fx * 0.75, 1.9, q.z + rz * e * 2.6 - fz * 0.75, q.yaw - e * 0.9, 2.8, 3.8, 0.08);
+		} else if (q.k === 'fence') {
+			// a length of iron fence (q.yaw: the way it runs), a stone post at its far end
+			col.set('#2b2f33'); box(q.x, 1.05, q.z, q.yaw, 0.05, 0.07, s); box(q.x, 0.25, q.z, q.yaw, 0.05, 0.07, s);
+			for (let k = 0, n = Math.max(2, Math.round(s / 0.9)); k < n; k++) { const o = (k + 0.5) / n * s - s / 2; box(q.x + fx * o, 0.6, q.z + fz * o, q.yaw, 0.05, 1.2, 0.05); }
+			col.set('#a9a59b'); box(q.x + fx * s / 2, 0.7, q.z + fz * s / 2, q.yaw, 0.34, 1.4, 0.34);
+		} else if (q.k === 'duck') {
+			col.set(q.v ? '#6f6a5c' : '#8a6f4e'); box(q.x, 0.13, q.z, q.yaw, 0.26, 0.2, 0.5); box(q.x - fx * 0.27, 0.2, q.z - fz * 0.27, q.yaw, 0.16, 0.14, 0.12);
+			col.set(q.v ? '#2f6b4a' : '#7a6044'); box(q.x + fx * 0.24, 0.34, q.z + fz * 0.24, q.yaw, 0.15, 0.26, 0.16);
+			col.set('#e0a030'); box(q.x + fx * 0.37, 0.36, q.z + fz * 0.37, q.yaw, 0.09, 0.05, 0.1);
+		} else if (q.k === 'net') {
+			col.set('#2f3640'); box(q.x, 0.45, q.z, q.yaw, s * 2 + 0.6, 0.9, 0.05); col.set('#f1f2ee'); box(q.x, 0.93, q.z, q.yaw, s * 2 + 0.6, 0.07, 0.07);
+		}
+	}
 	for (const w of walls) { into = bins[at(w.x, w.z)]; col.set(look.wall(w)); box(w.x, w.hy, w.z, w.yaw, w.hx * 2, w.hy * 2, w.hz * 2); }
 	const sheet = windowSheet(doc), tex = new THREE.CanvasTexture(sheet); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
 	// (after dark some of the windows are lit: the same sheet with only those on it, added to the wall. Black by day)
@@ -213,7 +264,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, models, homes, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
+		group, squares, material, shadeMaterial, sheet, models, homes, buildings: buildings.length, trees: trees.length, lamps: lamps.length, bits: bits.length, doors, awnings,
 		/** Where each street lamp's light is (scenery's evening hangs a glow there). */
 		heads: lamps.map((l) => ({ x: l.x + Math.sin(l.yaw) * 1.6, y: 5.92, z: l.z + Math.cos(l.yaw) * 1.6 })),
 		/** How much the windows glow, 0 (day) to 1. */
@@ -227,11 +278,11 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
  * What lies flat on the ground (the river, the pavements, the streets, their paint, the potholes), cut into the same
  * squares: one mesh a square, each thing in its own colour. layers: [{ arr (triangles: x, y, z ...), colour, kind? }].
  * kind says what its surface is like, drawn by where on the map each point of it is (no more triangles for it):
- *   GROUND.PLAIN as it is · ROAD the grain of tarmac, and patches of it darker and lighter · WALK paving slabs ·
+ *   GROUND.PLAIN as it is · GRASS a lawn's speckle, and patches of it paler · ROAD the grain of tarmac, and patches of it darker and lighter · WALK paving slabs ·
  *   WATER ripples that move, with the light on them
  * -> { group, squares, material, show(x, z, far), tick(t) (once a frame: the water moves), detail() }
  */
-export const GROUND = Object.freeze({ PLAIN: 0, ROAD: 1, WALK: 2, WATER: 3, GRAIN: 4.8, PATCH: 34, SLAB: 3, RIPPLE: 17 });   // (the last four: metres a tile of each picture covers)
+export const GROUND = Object.freeze({ PLAIN: 0, GRASS: 0.3, ROAD: 1, WALK: 2, WATER: 3, GRAIN: 4.8, PATCH: 34, SLAB: 3, RIPPLE: 17 });   // (the last four: metres a tile of each picture covers)
 /** The pictures the ground's detail is read from: grain (red: tarmac's speckle; green: big soft patches; blue: ripples), and paving slabs. */
 export function groundSheets(doc = globalThis.document) {
 	const N = 128, grain = doc.createElement('canvas'); grain.width = grain.height = N;
@@ -288,6 +339,8 @@ export function buildGround(THREE, layers, half, n = 5, doc = globalThis.documen
 			'	diffuseColor.rgb *= ( 0.93 + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r ) * texture2D( uSlab, vXZ / ' + GROUND.SLAB.toFixed(1) + ' ).r;',
 			'} else if ( vKind > 0.5 ) {',
 			'	diffuseColor.rgb *= 0.8 + 0.26 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r + 0.2 * texture2D( uGrain, vXZ / ' + GROUND.PATCH.toFixed(1) + ' ).g;',
+			'} else if ( vKind > 0.15 ) {',
+			'	diffuseColor.rgb *= 0.84 + 0.2 * texture2D( uGrain, vXZ / 2.6 ).r + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.PATCH.toFixed(1) + ' ).g;',
 			'}',
 		].join('\n'));
 	};
@@ -360,7 +413,8 @@ export function makePools(THREE, max, colour, doc = globalThis.document) {
  * Where the trees and the street lamps stand. A plan, not a drawing (and nothing here is solid: you can drive
  * through a tree as through a hedge). The same town gives the same ones.
  *   nearest: roads.js's      opts { sidewalk, seed, step (how far apart trees are tried), every (lamps) }
- * -> { trees: [{ x, z, s (its size), tone }], lamps: [{ x, z, yaw (the way its arm reaches: over the road) }] }
+ * -> { trees: [{ x, z, s (its size), tone }], lamps: [{ x, z, yaw (the way its arm reaches: over the road) }],
+ *      bits: [{ k, x, z, yaw, s }] (land.js: headstones, benches, reeds and rocks at a pond's edge, goals) }
  * A tree stands on open ground: clear of every street and its pavement, of every building, and of the river.
  * A lamp stands at the kerb of a main street, every so often, on alternate sides, not at a junction or on a bridge.
  */
@@ -376,8 +430,12 @@ export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 
 		const road = nearest(R, x, z, 40);
 		if (road ? road.d < R.edges[road.e].w / 2 + sidewalk + 2.6 : keep < 0.45) continue;   // (far from any street: a wood, thinner)
 		if (built(x, z, 2.4) || wet(x, z, 3)) continue;
+		const on = greenAt(R, x, z); if (on && on.k === 'pitch') continue;   // (nothing grows on a playing field)
 		trees.push({ x, z, s: size, tone });
 	}
+	// (and what the parks, the cemeteries, the woods, the playing fields and the ponds' edges have of their own: land.js)
+	const taken = (x, z, room) => { const road = nearest(R, x, z, 40); return (!!road && road.d < R.edges[road.e].w / 2 + sidewalk + room) || built(x, z, room); };
+	const land = dressLand(R, taken, wet, seed + 1); for (const t of land.trees) trees.push(t);
 	for (const e of R.edges) {
 		if (e.cls < 1 || e.cls > 3 || e.bridge || e.len < 40) continue;
 		let side = e.i % 2 ? 1 : -1;
@@ -393,7 +451,7 @@ export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 
 			lamps.push({ x, z, yaw });
 		}
 	}
-	return { trees, lamps };
+	return { trees, lamps, bits: land.bits };
 }
 
 /** The ground's speckle: grass, seen from a car. White-ish, so the ground's own colour shows through it. */

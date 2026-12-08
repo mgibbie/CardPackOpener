@@ -2,7 +2,7 @@
 // in and be submerged".) No DOM, no three.js, no physics: where the water is, and how a car goes down in it. city.js
 // asks this each tick and moves the car; a node test reads it.
 //
-//   bankDist(R, x, z) -> metres from (x, z) to the water's edge: less than 0 in the river, by how far in it is.
+//   bankDist(R, x, z) -> metres from (x, z) to the water's edge: less than 0 in the river or a pond, by how far in it is.
 //       (The rivers are as wide as the real ones, owner 2026-12-07: each point of a river's line has its own half width,
 //       roads.js. The water is everything within that of the line, the width running evenly from point to point.)
 //   makeWater(R, sidewalk) -> { dist(x, z) (metres to the river's middle line), edge(x, z) (bankDist), wet(x, z), dryLand(x, z) }
@@ -12,6 +12,7 @@
 //       it drifts on a little the way it was going, tips nose down, and goes under
 // Every number here is a first guess: nobody has played with any of it.
 import { nearest } from './roads.js';
+import { pondDist } from './land.js';
 
 export const WATER = Object.freeze({
 	SINK: 1.9,          // seconds from going in to being fished out
@@ -29,7 +30,7 @@ function nearLine(x, z, line) {
 }
 
 export function bankDist(R, x, z) {
-	let best = Infinity;
+	let best = R.ponds && R.ponds.length ? pondDist(R, x, z) : Infinity;   // (a pond is water too: land.js has their outlines)
 	for (const line of R.rivers) {
 		// (a river nowhere near is not walked along: it is at least as far off as the box round all its water)
 		if (!line.box) { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const [px, pz, h] of line) { x0 = Math.min(x0, px - h); x1 = Math.max(x1, px + h); z0 = Math.min(z0, pz - h); z1 = Math.max(z1, pz + h); } line.box = [x0, z0, x1, z1]; }

@@ -342,7 +342,7 @@ try {
 			spread: hi.map((h, k) => h - lo[k]), corner: at(0, 0), board: at(4, 7), between: at(4, 3),
 			hills: { on: sky.hills.visible, tris: sky.hills.geometry.index.count / 3, child: sky.hills.parent === sky.group }, sun: { on: sky.sun.visible, high: sky.sun.position.y > 300 }, stars: { on: sky.stars.visible, n: sky.stars.geometry.attributes.position.count } };
 	});
-	A(JSON.stringify(env.detail.kinds) === '[1,2,3]' && env.every && env.compiled && env.detail.time > waterT && env.spread.every((x) => x > 120), 'the ground has surfaces: tarmac, paving slabs and water, each point of every square marked with which it is, read from pictures with something in them; the water moves with the clock', J({ detail: env.detail, waterT, spread: env.spread }));
+	A(JSON.stringify(env.detail.kinds) === '[0,0.3,1,2,3]' && env.every && env.compiled && env.detail.time > waterT && env.spread.every((x) => x > 120), 'the ground has surfaces: the white lines of a playing field, lawns, tarmac, paving slabs and water, each point of every square marked with which it is, read from pictures with something in them; the water moves with the clock', J({ detail: env.detail, waterT, spread: env.spread }));
 	A(env.corner === 255 && env.between === 255 && env.board < 245 && env.board > 200, 'the walls have faint boards across them, and the corner the roofs and doors are coloured from is still plain', J([env.corner, env.between, env.board]));
 	A(env.hills.on && env.hills.tris === 192 && env.hills.child && env.sun.on && env.sun.high && !env.stars.on && env.stars.n === 260, 'beyond the map there are hazy hills all the way round; the sun is high by day and there are no stars', J(env));
 	await d.F(() => { window.__b333psCity.orders.callIt(); });

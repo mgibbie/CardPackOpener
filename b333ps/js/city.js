@@ -8,6 +8,7 @@ import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
 import { modelOf } from './landmarks.js';
 import { WATER, makeWater, sinkAt, bankDist } from './water.js';
+import { triangles, finer, marksOf } from './land.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { INV, makeBag, readHold, add as addTo } from './inventory.js';
 import { makeBackpack } from './backpack.js';
@@ -91,7 +92,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, sun, beeps, pop, earn, sfx, ride, grip }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=6')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		const json = await (await fetch('data/' + REGION + '.json?v=7')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null;
 		// (a kept day begins where the vehicle was left, if that is on this map)
@@ -103,11 +104,11 @@ await startDrive({
 
 		// ---- the ground: grass, speckled (scenery.js)
 		const grassOf = (colour, across) => { const tex = new THREE.CanvasTexture(grassSheet(document)); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(across / 9, across / 9); tex.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ color: colour, map: tex }); };
-		const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2 + 600, R.half[1] * 2 + 600).toNonIndexed(), grassOf('#8fa37a', R.half[0] * 2 + 600)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
-		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf('#a3b192', R.half[0] * 2)); town.rotation.x = -Math.PI / 2; scene.add(town);
+		const ground = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2 + 600, R.half[1] * 2 + 600).toNonIndexed(), grassOf('#8fa37a', R.half[0] * 2 + 600)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; scene.add(ground);
+		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf('#a3b192', R.half[0] * 2)); town.rotation.x = -Math.PI / 2; town.position.y = -0.04; scene.add(town);   // (a little under everything laid on it: a lawn a hair over it flickered into it from far off)
 
 		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
-		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [] };
+		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [] };
 		/** A line of points moved sideways by d (to its right, going along it). */
 		const beside = (pts, d) => pts.map(([x, z], i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / l * d, z + (b[0] - a[0]) / l * d]; });
 		function ribbon(into, pts, half, y) {
@@ -131,8 +132,8 @@ await startDrive({
 			return [x + mx / ml * far / cos, z + mz / ml * far / cos];
 		});
 		const nearEdge = (p) => Math.max(0, Math.min(1, 1 + bankDist(R, p[0], p[1]) / SHALLOWS));
-		const wet3 = (a, b, c) => { const y = 0.01; strips.river.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); riverEdge.push(nearEdge(a), nearEdge(b), nearEdge(c)); };
-		const mud3 = (a, b, c) => { const y = 0.004; strips.shore.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); };
+		const wet3 = (a, b, c) => { const y = 0.017; strips.river.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); riverEdge.push(nearEdge(a), nearEdge(b), nearEdge(c)); };
+		const mud3 = (a, b, c) => { const y = 0.011; strips.shore.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); };
 		const round = (c, from, rad) => {
 			const n = rad > 40 ? 16 : 8, inn = Math.max(0, rad - SHALLOWS), at = (a, r) => [c[0] + Math.sin(a) * r, c[1] + Math.cos(a) * r];
 			for (let k = 0; k < n; k++) {
@@ -152,6 +153,23 @@ await startDrive({
 					mud3(M[i - 1], line[i - 1], M[i]); mud3(M[i], line[i - 1], line[i]);
 				}
 			}
+		}
+		// the ponds and the greens (land.js; owner, 2026-12-08): each real outline cut into triangles. A pond's are cut
+		// small, so its middle has corners of its own and is drawn deep; a park, a cemetery and a wood are each their
+		// own green; a playing field is mown, and marked out for its sport (a diamond has its infield of dirt).
+		// (Each lies a little over the last, far enough apart that they do not flicker into each other from far off.)
+		const lawns = new Map(), lay = (colour, tris, y) => { if (!lawns.has(colour)) lawns.set(colour, []); const arr = lawns.get(colour); for (const [a, b, c] of tris) arr.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); };
+		const GREEN = { park: '#94bd7a', grave: '#a2b48c', wood: '#7f9c6a' };
+		for (const g of R.greens) {
+			if (g.k !== 'pitch') { lay(GREEN[g.k], triangles(g.pts), -0.02); continue; }
+			const m = marksOf(g); lay(m.turf, triangles(g.pts), -0.004);
+			if (m.dirt) lay('#c9a57a', triangles(m.dirt), 0.011);
+			for (const l of m.lines) ribbon(strips.mark, l, 0.09, 0.026);
+			for (const b of m.bases || []) disc(strips.mark, b[0], b[1], 0.32, 0.027);
+		}
+		for (const pts of R.ponds) {
+			for (const [a, b, c] of finer(triangles(pts), 11)) wet3(a, b, c);
+			ribbon(strips.shore, [...pts, pts[0]], 1.7, 0.011);
 		}
 		for (const e of R.edges) {
 			if (e.cls !== 0 && e.cls !== 5) ribbon(strips.walk, e.pts, e.w / 2 + CITY.SIDEWALK, 0.03);
@@ -186,7 +204,7 @@ await startDrive({
 		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
 		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
 		// (scenery.js: the map is cut into squares, and only the squares in view and inside the fog are drawn)
-		const flats = buildGround(THREE, [{ arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
+		const flats = buildGround(THREE, [...[...lawns].map(([colour, arr]) => ({ arr, colour, kind: GROUND.GRASS })), { arr: strips.mark, colour: '#eef0ea', kind: GROUND.PLAIN }, { arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
 		scene.add(flats.group);
 
 		// ---- the buildings (each: walls with rows of windows, a roof, a front at street level, a shadow on the ground),
@@ -197,7 +215,7 @@ await startDrive({
 		const AWNING = ['#b03a2e', '#2e6fb0', '#3d8f5a', '#d9a53a', '#7a4a8a', '#c96a2a', '#e8e4da', '#2f3640'];
 		// (fronts.js: each restaurant's building is drawn as the kind of place it is; brands.js says which)
 		const eatLook = new Map(planPlaces(R, plan).restaurants.map((q) => [plan.buildings[q.b], q.look || null])), eats = new Set(eatLook.keys());
-		const built = buildTown(THREE, { buildings: plan.buildings, props: plan.props, walls: plan.walls, trees: planted.trees, lamps: planted.lamps, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
+		const built = buildTown(THREE, { buildings: plan.buildings, props: plan.props, walls: plan.walls, trees: planted.trees, lamps: planted.lamps, bits: planted.bits, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
 			style: (b) => eatLook.get(b) || null,
 			body: (b) => LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6],
 			front: (b) => (b.kind === 'decker' ? '#f4f1e8' : '#2c3644'),
@@ -867,6 +885,9 @@ await startDrive({
 			const g = big.getContext('2d'), X = (x) => (x + R.half[0]) * PX, Z = (z) => (z + R.half[1]) * PX;
 			g.fillStyle = '#26303a'; g.fillRect(0, 0, big.width, big.height); g.lineCap = 'round'; g.lineJoin = 'round';
 			const line = (pts, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); g.stroke(); };
+			const patch = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); g.closePath(); g.fill(); };
+			for (const q of R.greens) patch(q.pts, q.k === 'pitch' ? '#3f6b47' : q.k === 'wood' ? '#2c4a39' : '#34573f');   // (the greens, then the water over them)
+			for (const pts of R.ponds) patch(pts, '#3f86c9');
 			for (const l of R.rivers) for (let k = 1; k < l.length; k++) line([l[k - 1], l[k]], (l[k - 1][2] + l[k][2]) * PX, '#3f86c9');   // (each stretch as wide as the water is there)
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
