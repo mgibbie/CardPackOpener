@@ -7,7 +7,7 @@ import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
 import { modelOf } from './landmarks.js';
-import { WATER, makeWater, sinkAt } from './water.js';
+import { WATER, makeWater, sinkAt, bankDist } from './water.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { INV, makeBag, readHold, add as addTo } from './inventory.js';
 import { makeBackpack } from './backpack.js';
@@ -91,7 +91,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, sun, beeps, pop, earn, sfx, ride, grip }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=4')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		const json = await (await fetch('data/' + REGION + '.json?v=5')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null;
 		// (a kept day begins where the vehicle was left, if that is on this map)
@@ -117,28 +117,41 @@ await startDrive({
 			}
 		}
 		function disc(into, x, z, rad, y) { for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, b = (k + 1) / 10 * Math.PI * 2; into.push(x, y, z, x + Math.sin(b) * rad, y, z + Math.cos(b) * rad, x + Math.sin(a) * rad, y, z + Math.cos(a) * rad); } }
-		// the river: from each bank to the middle, each corner marked with how near the bank it is (the water is drawn
-		// deep in the middle and foaming at its edge by that); and the mud of its shore under it, a little wider
-		// (the banks keep their distance round a bend: each corner of a bank is pushed out along the bend's own middle
-		// line, far enough to stay that far from both stretches; and each end of a river is rounded off)
-		const riverEdge = [];
+		// the river, as wide as the real one at each point along it (owner, 2026-12-07; roads.js, water.js): from each
+		// bank to the middle, each corner marked with how near the water's edge it is (the water is drawn deep in the
+		// middle and foaming at its edge by that: the shallows are the last SHALLOWS metres, however wide the river, so
+		// a second line of corners runs that far inside each bank); and the mud of its shore under it, a little wider.
+		// (The banks keep their distance round a bend: each corner of a bank is pushed out along the bend's own middle
+		// line, far enough to stay that far from both stretches; and each end of a river is rounded off. Where one
+		// river runs into another, a corner that is out in the other's water is marked as deep as it is there.)
+		const riverEdge = [], SHALLOWS = 13;
 		const banked = (pts, d) => pts.map(([x, z], i) => {
 			const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], unit = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; };
-			const u = i > 0 ? unit(a, [x, z]) : unit([x, z], b), w = i < pts.length - 1 ? unit([x, z], b) : u, mx = -(u[1] + w[1]), mz = u[0] + w[0], ml = Math.hypot(mx, mz) || 1, cos = Math.max(0.5, (mx / ml) * -u[1] + (mz / ml) * u[0]);
-			return [x + mx / ml * d / cos, z + mz / ml * d / cos];
+			const u = i > 0 ? unit(a, [x, z]) : unit([x, z], b), w = i < pts.length - 1 ? unit([x, z], b) : u, mx = -(u[1] + w[1]), mz = u[0] + w[0], ml = Math.hypot(mx, mz) || 1, cos = Math.max(0.5, (mx / ml) * -u[1] + (mz / ml) * u[0]), far = d(i);
+			return [x + mx / ml * far / cos, z + mz / ml * far / cos];
 		});
-		const cap = (into, edge, c, from, rad, y, n = 8) => { for (let k = 0; k < n; k++) { const a = from + k / n * Math.PI, b = from + (k + 1) / n * Math.PI; into.push(c[0], y, c[1], c[0] + Math.sin(a) * rad, y, c[1] + Math.cos(a) * rad, c[0] + Math.sin(b) * rad, y, c[1] + Math.cos(b) * rad); if (edge) edge.push(0, 1, 1); } };
-		for (const line of R.rivers) {
-			const L = banked(line, CITY.RIVER_HALF), Rt = banked(line, -CITY.RIVER_HALF), y = 0.01, last = line.length - 1;
-			const out0 = Math.atan2(line[0][0] - line[1][0], line[0][1] - line[1][1]), out1 = Math.atan2(line[last][0] - line[last - 1][0], line[last][1] - line[last - 1][1]);
-			cap(strips.river, riverEdge, line[0], out0 - Math.PI / 2, CITY.RIVER_HALF, y); cap(strips.river, riverEdge, line[last], out1 - Math.PI / 2, CITY.RIVER_HALF, y);
-			cap(strips.shore, null, line[0], out0 - Math.PI / 2, CITY.RIVER_HALF + 1.7, 0.004); cap(strips.shore, null, line[last], out1 - Math.PI / 2, CITY.RIVER_HALF + 1.7, 0.004);
-			for (let i = 1; i < line.length; i++) for (const S of [L, Rt]) {
-				const a = S[i - 1], b = S[i], c0 = line[i - 1], c1 = line[i];
-				strips.river.push(a[0], y, a[1], c0[0], y, c0[1], b[0], y, b[1], b[0], y, b[1], c0[0], y, c0[1], c1[0], y, c1[1]); riverEdge.push(1, 0, 1, 1, 0, 0);
+		const nearEdge = (p) => Math.max(0, Math.min(1, 1 + bankDist(R, p[0], p[1]) / SHALLOWS));
+		const wet3 = (a, b, c) => { const y = 0.01; strips.river.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); riverEdge.push(nearEdge(a), nearEdge(b), nearEdge(c)); };
+		const mud3 = (a, b, c) => { const y = 0.004; strips.shore.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); };
+		const round = (c, from, rad) => {
+			const n = rad > 40 ? 16 : 8, inn = Math.max(0, rad - SHALLOWS), at = (a, r) => [c[0] + Math.sin(a) * r, c[1] + Math.cos(a) * r];
+			for (let k = 0; k < n; k++) {
+				const a = from + k / n * Math.PI, b = from + (k + 1) / n * Math.PI;
+				if (inn > 0) { wet3(c, at(a, inn), at(b, inn)); wet3(at(a, inn), at(a, rad), at(b, rad)); wet3(at(a, inn), at(b, rad), at(b, inn)); } else wet3(c, at(a, rad), at(b, rad));
+				mud3(c, at(a, rad + 1.7), at(b, rad + 1.7));
 			}
-			const wide = CITY.RIVER_HALF + 1.7, ML = banked(line, wide), MR = banked(line, -wide);
-			for (let i = 1; i < line.length; i++) strips.shore.push(ML[i - 1][0], 0.004, ML[i - 1][1], MR[i - 1][0], 0.004, MR[i - 1][1], ML[i][0], 0.004, ML[i][1], ML[i][0], 0.004, ML[i][1], MR[i - 1][0], 0.004, MR[i - 1][1], MR[i][0], 0.004, MR[i][1]);
+		};
+		for (const line of R.rivers) {
+			const last = line.length - 1, out0 = Math.atan2(line[0][0] - line[1][0], line[0][1] - line[1][1]), out1 = Math.atan2(line[last][0] - line[last - 1][0], line[last][1] - line[last - 1][1]);
+			round(line[0], out0 - Math.PI / 2, line[0][2]); round(line[last], out1 - Math.PI / 2, line[last][2]);
+			for (const side of [1, -1]) {
+				const O = banked(line, (i) => side * line[i][2]), I = banked(line, (i) => side * Math.max(0, line[i][2] - SHALLOWS)), M = banked(line, (i) => side * (line[i][2] + 1.7));
+				for (let i = 1; i < line.length; i++) {
+					if (line[i - 1][2] > SHALLOWS || line[i][2] > SHALLOWS) { wet3(I[i - 1], line[i - 1], I[i]); wet3(I[i], line[i - 1], line[i]); }
+					wet3(O[i - 1], I[i - 1], O[i]); wet3(O[i], I[i - 1], I[i]);
+					mud3(M[i - 1], line[i - 1], M[i]); mud3(M[i], line[i - 1], line[i]);
+				}
+			}
 		}
 		for (const e of R.edges) {
 			if (e.cls !== 0 && e.cls !== 5) ribbon(strips.walk, e.pts, e.w / 2 + CITY.SIDEWALK, 0.03);
@@ -180,7 +193,7 @@ await startDrive({
 		// the river's banks and the bridges' rails
 		const box = new THREE.BoxGeometry(1, 1, 1), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
 		// (and what stands on the open ground and along the main streets: trees and street lamps. Drawn only: not solid)
-		const planted = plantTown(R, plan, nearest, { sidewalk: CITY.SIDEWALK, riverHalf: CITY.RIVER_HALF });
+		const planted = plantTown(R, plan, nearest, { sidewalk: CITY.SIDEWALK });
 		const AWNING = ['#b03a2e', '#2e6fb0', '#3d8f5a', '#d9a53a', '#7a4a8a', '#c96a2a', '#e8e4da', '#2f3640'];
 		// (fronts.js: each restaurant's building is drawn as the kind of place it is; brands.js says which)
 		const eatLook = new Map(planPlaces(R, plan).restaurants.map((q) => [plan.buildings[q.b], q.look || null])), eats = new Set(eatLook.keys());
@@ -208,7 +221,7 @@ await startDrive({
 		// ---- the river is water (water.js; owner, 2026-12-04): a car driven into it goes under, and is fished out and put
 		// back where it was last on dry road, the tip on the bag spilled as in a crash. Beeps does not swim: he is stopped at
 		// the edge. While it sinks the car is not the physics' to move: it is put where water.js says, tick by tick.
-		const river = makeWater(R, CITY.RIVER_HALF, CITY.SIDEWALK), splash = new THREE.Group(), SQ = new THREE.Quaternion(), SE = new THREE.Euler(0, 0, 0, 'YXZ');
+		const river = makeWater(R, CITY.SIDEWALK), splash = new THREE.Group(), SQ = new THREE.Quaternion(), SE = new THREE.Euler(0, 0, 0, 'YXZ');
 		{ const m = () => new THREE.MeshBasicMaterial({ color: '#f2f8fb', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }); for (let i = 0; i < 3; i++) { const ring = new THREE.Mesh(i === 2 ? new THREE.CircleGeometry(1, 20) : new THREE.RingGeometry(0.82, 1, 28), m()); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 3; splash.add(ring); } splash.visible = false; scene.add(splash); }
 		let sink = null, dunked = 0, waded = 0, splashT = -1, dry = { x: start.x, z: start.z, yaw: start.yaw || 0 }, dryFoot = null, dryTick = 0;
 		function atWater(car, onFoot) {
@@ -854,7 +867,7 @@ await startDrive({
 			const g = big.getContext('2d'), X = (x) => (x + R.half[0]) * PX, Z = (z) => (z + R.half[1]) * PX;
 			g.fillStyle = '#26303a'; g.fillRect(0, 0, big.width, big.height); g.lineCap = 'round'; g.lineJoin = 'round';
 			const line = (pts, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); g.stroke(); };
-			for (const l of R.rivers) line(l, CITY.RIVER_HALF * 2 * PX, '#3f86c9');
+			for (const l of R.rivers) for (let k = 1; k < l.length; k++) line([l[k - 1], l[k]], (l[k - 1][2] + l[k][2]) * PX, '#3f86c9');   // (each stretch as wide as the water is there)
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours
@@ -998,7 +1011,7 @@ await startDrive({
 			},
 			frame(p0, car) { const p = walkAt ? { ...p0, x: walkAt.x, z: walkAt.z } : p0; mark = watch ? (watch.view && watch.view.mark) || null : O.target(); showOrder(performance.now() / 1000); drawWay(p); drawSky(p, performance.now() / 1000); drawSplash(performance.now() / 1000); phone.frame(); pack.frame(); growRoom.frame(); msgs.frame(); opsBox.frame(); storeBox.frame(); lockerBox.frame(); for (const f of storeFigs) { const on = Math.hypot(p.x - f.x, p.z - f.z) < 160; if (f.fig.visible !== on) { f.fig.visible = on; if (f.name) f.name.visible = on; } } if (crate.visible !== (AT_HOME && kit.box.length > 0)) crate.visible = AT_HOME && kit.box.length > 0; boothBox.frame(); music.frame(); drawArtists(p); blobs.begin(); drawTraffic(); drawPeds(); drawOthers(performance.now() / 1000); fleet.end(); carGlow.end(); carPool.end(); drawOwnShadow(p0, car); blobs.end(); drawMap(p, car.heading()); if (mapOpen()) drawWide(p, car.heading()); },
 			label(p) { if (sinceStreet-- <= 0) { sinceStreet = 12; street = streetAt(R, p.x, p.z, 16); } return street || R.name; },
-			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), songs: () => ({ got: [...gotSongs()], recorded: songsGot.slice(), crew: crew.slice(), next: nextFor(CAT, gotSongs(), crew), all: CAT.all.length, starters: CAT.starters.map((s) => s.title), artists: artists.map((a) => ({ name: a.name, door: { ...a.door }, shown: artistFigs.get(a.name).group.visible, left: leftWith(CAT, gotSongs(), a.name) })) }), musicList: music, radio, radioEl, booth: boothBox, cut: () => gotSongs().size - CAT.starters.length, deals: (set) => { if (set !== undefined) dealsNow = readDeals(set); return JSON.parse(JSON.stringify(dealsNow)); }, dealsOn: (n) => dealTick(dealsNow, O.people, rankOf(save.xp).step, dealR, n), made: () => made, sold: () => sold, ops: () => opsNow, opsBox, locker: lockerBox, lockerSync: (v) => lockerSync(v), lockerNet, parcels: () => ({ send: kit.send.map((s) => ({ ...s })), posted: { id: kit.posted.id, hold: kit.posted.hold.map((s) => ({ ...s })) }, took: kit.took.slice() }), store: storeBox, storeBuy: (id) => storeBuy({ id }), box: () => ({ hold: kit.box.map((s) => ({ ...s })), shown: crate.visible, at: { x: crate.position.x, z: crate.position.z } }), emptyBox: () => emptyBox(), bought: () => bought.slice(), opsClock: (fn) => { opsClock = fn; }, opsWork: () => opsWork(), opsBuzz: (what) => opsBuzz(what), knock: (id) => { const p = O.people.find((q) => q.id === id); return p ? knock(p) : false; }, messages: msgs, grow: (set) => { if (set !== undefined) growNow = readGrow(set); return JSON.parse(JSON.stringify(growNow)); }, growOn: (n) => { growTick(growNow, n); }, growRoom, shops: shops.map((s) => ({ id: s.id, kind: s.kind || s.id, who: s.who, title: s.title, b: s.b, door: { ...s.door } })), talkBox, talkTo: (id) => talkTo(shops.find((s) => s.id === id)), purse: wallet, spent: () => spent, backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
+			hook: { region: REGION, wallet: () => Stars.stars(), cloud: () => cloud, resumed, keepStay, stayKept: () => stayKept, eye: () => (walkAt ? { ...walkAt } : null), watching: () => (watch ? { who: WATCH, status: watch.status, heard: watch.heard, ahead: watch.pb.ahead, view: watch.view } : null), watchers: () => (publisher ? publisher.watchers : 0), trail: () => trail.view(), coop: () => coopMode, others: () => others.map((o) => ({ ...o })), othersDrawn: () => ({ bodies: drawnOthers.bodies, cabs: drawnOthers.cabs, figures: oLegs.count, tags: [...oTags.values()].filter((t) => t.visible).length, solid: oSolid.size }), people: () => O.people, happy: () => ({ ...O.happy }), customer: () => ({ shown: customer.visible, who: figure.who, parts: figure.parts, look: figure.group.userData.look, meshes: figure.group.children.length }), bigMap: { open: openMap, close: closeMap, isOpen: mapOpen, canvas: wideCv }, scenery: () => ({ planted, town: built, ground: flats, fleet, blobs, sky: heaven }), songs: () => ({ got: [...gotSongs()], recorded: songsGot.slice(), crew: crew.slice(), next: nextFor(CAT, gotSongs(), crew), all: CAT.all.length, starters: CAT.starters.map((s) => s.title), artists: artists.map((a) => ({ name: a.name, door: { ...a.door }, shown: artistFigs.get(a.name).group.visible, left: leftWith(CAT, gotSongs(), a.name) })) }), musicList: music, radio, radioEl, booth: boothBox, cut: () => gotSongs().size - CAT.starters.length, deals: (set) => { if (set !== undefined) dealsNow = readDeals(set); return JSON.parse(JSON.stringify(dealsNow)); }, dealsOn: (n) => dealTick(dealsNow, O.people, rankOf(save.xp).step, dealR, n), made: () => made, sold: () => sold, ops: () => opsNow, opsBox, locker: lockerBox, lockerSync: (v) => lockerSync(v), lockerNet, parcels: () => ({ send: kit.send.map((s) => ({ ...s })), posted: { id: kit.posted.id, hold: kit.posted.hold.map((s) => ({ ...s })) }, took: kit.took.slice() }), store: storeBox, storeBuy: (id) => storeBuy({ id }), box: () => ({ hold: kit.box.map((s) => ({ ...s })), shown: crate.visible, at: { x: crate.position.x, z: crate.position.z } }), emptyBox: () => emptyBox(), bought: () => bought.slice(), opsClock: (fn) => { opsClock = fn; }, opsWork: () => opsWork(), opsBuzz: (what) => opsBuzz(what), knock: (id) => { const p = O.people.find((q) => q.id === id); return p ? knock(p) : false; }, messages: msgs, grow: (set) => { if (set !== undefined) growNow = readGrow(set); return JSON.parse(JSON.stringify(growNow)); }, growOn: (n) => { growTick(growNow, n); }, growRoom, shops: shops.map((s) => ({ id: s.id, kind: s.kind || s.id, who: s.who, title: s.title, b: s.b, door: { ...s.door } })), talkBox, talkTo: (id) => talkTo(shops.find((s) => s.id === id)), purse: wallet, spent: () => spent, backpack: pack, kit: () => ({ ...kit.out(), byBoot }), give: (id, n = 1, where = 'inv') => { const got = addTo(kit[where], where === 'inv' ? INV.SLOTS : INV.BOOT, id, n); kit[where] = got.hold; keepStay(); return n - got.left; }, gps: () => ({ turn: turn ? { ...turn } : null, says: turnSaid, way: way ? { len: way.len, pts: way.pts.map((q) => q.slice()) } : null, made: gps.made(), strip: wayStrip.visible ? wayGeo.drawRange.count / 6 : 0 }), water: () => ({ sinking: !!sink, dunked, dry: { ...dry }, splash: splash.visible, wet: (x, z) => river.wet(x, z), dist: (x, z) => river.dist(x, z), edge: (x, z) => river.edge(x, z) }), evening: (set) => { if (set !== undefined) eveSet = set; return { eve, lit: eveLit, set: eveSet, windows: built.material.emissive.r, lamps: built.heads.length, lampsOn: lampGlow.points.visible, pools: lampPool.mesh.visible ? lampPool.mesh.count : 0, carLamps: carGlow.points.visible ? carGlow.count() : 0, sun: lights.filter((q) => q.l.isDirectionalLight).map((q) => q.l.intensity / q.base)[0] }; }, calm() { calmed = true; L.off = true; skyPlan = NO_SKY; hush = true; }, law: L, cameras, cruiser, sky: () => ({ ...sky }), skyPlan: () => skyPlan, fines: () => finesToday, look: () => ({ near: scene.fog.near, far: scene.fog.far, tint: '#' + scene.fog.color.getHexString(), dim: look.dim, rain: rain.visible, snow: snow.visible, lights: lights.map((q) => q.l.intensity / q.base) }), gates, holes, potholesHit: () => potholesHit, leaving: () => leaving, cameBy: trip ? trip.from : null, roads: R, plan, colliders, traffic: T, peds: W, places: P, orders: O, phone, maggie, save: () => ({ ...save }), cash: () => cash, dayOpen, shop: () => shopFor(pending || save).map((r) => ({ id: r.item.id, state: r.state })), shopDo, pending: () => (pending ? { ...pending } : null), doorOf, nearest: (x, z, max) => nearest(R, x, z, max), street: () => street, mapCanvas: () => big },
 		};
 	},
 });

@@ -7,7 +7,7 @@
 //   R.edges [{ a, b, name, cls, oneway, bridge, w, pts: [[x, z]...], cum: [...], len }]
 //                                                 a road between two junctions. cls: 0 motorway .. 5 link (R.classes);
 //                                                 w: its width in metres; oneway: only from a to b
-//   R.half [hx, hz]  R.rivers [[[x, z]...]]  R.landmarks [{ name, kind, x, z }]  R.source (the map's credit: show it)
+//   R.half [hx, hz]  R.rivers [[[x, z, half its width there]...]]  R.landmarks [{ name, kind, x, z }]  R.source (the map's credit: show it)
 //   nearest(R, x, z, max)   -> { e, d, at, x, z, dx, dz, side } | null    the closest point of any road within max metres
 //                              (at: metres along edge e from its a end; dx, dz: which way the road runs there;
 //                               side: +1 if the point is on the road's right, going from a to b)
@@ -18,6 +18,7 @@
 // North is -Z and east is +X.
 const CELL = 48;
 
+export const RIVER_HALF = 13;   // half a river's width, in metres, where the map has no measure of it
 export function loadRoads(json) {
 	if (!json || json.v !== 1) throw new Error('b333ps roads: a map of format ' + (json && json.v));
 	const nodes = json.nodes.map(([x, z]) => ({ x, z, out: [] }));
@@ -33,7 +34,9 @@ export function loadRoads(json) {
 		const [x0, z0] = e.pts[k - 1], [x1, z1] = e.pts[k], steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / (CELL / 2)));
 		for (let s = 0; s <= steps; s++) { const key = cellOf(x0 + (x1 - x0) * s / steps, z0 + (z1 - z0) * s / steps); if (!grid.has(key)) grid.set(key, new Set()); grid.get(key).add(e.i); }
 	}
-	const rivers = (json.rivers || []).map((r) => { const pts = []; for (let k = 0; k < r.length; k += 2) pts.push([r[k], r[k + 1]]); return pts; });
+	// (each point of a river: [x, z, half the water's width there]. tools/b333ps_rivers.mjs measured the widths from the
+	// real banks; a map without them has every river RIVER_HALF either side of its line, as they all once were)
+	const rivers = (json.rivers || []).map((r, i) => { const pts = [], wide = (json.banks || [])[i] || []; for (let k = 0; k < r.length; k += 2) pts.push([r[k], r[k + 1], wide[k / 2] || RIVER_HALF]); return pts; });
 	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
 }
 

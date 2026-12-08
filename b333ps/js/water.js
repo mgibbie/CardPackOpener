@@ -2,7 +2,10 @@
 // in and be submerged".) No DOM, no three.js, no physics: where the water is, and how a car goes down in it. city.js
 // asks this each tick and moves the car; a node test reads it.
 //
-//   makeWater(R, half, sidewalk) -> { dist(x, z) (metres to the river's middle line), wet(x, z), dryLand(x, z) }
+//   bankDist(R, x, z) -> metres from (x, z) to the water's edge: less than 0 in the river, by how far in it is.
+//       (The rivers are as wide as the real ones, owner 2026-12-07: each point of a river's line has its own half width,
+//       roads.js. The water is everything within that of the line, the width running evenly from point to point.)
+//   makeWater(R, sidewalk) -> { dist(x, z) (metres to the river's middle line), edge(x, z) (bankDist), wet(x, z), dryLand(x, z) }
 //       wet       in the river, and not on a road's deck across it (the roadway and the pavements beside it)
 //       dryLand   well clear of the water: somewhere a car fished out can be put back
 //   sinkAt(sink, t) -> { x, y, z, pitch, done }    where a car that went in at `sink` { x, y, z, yaw, vx, vz } is, t seconds on:
@@ -25,13 +28,29 @@ function nearLine(x, z, line) {
 	return best;
 }
 
-export function makeWater(R, half, sidewalk = 3) {
+export function bankDist(R, x, z) {
+	let best = Infinity;
+	for (const line of R.rivers) {
+		// (a river nowhere near is not walked along: it is at least as far off as the box round all its water)
+		if (!line.box) { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const [px, pz, h] of line) { x0 = Math.min(x0, px - h); x1 = Math.max(x1, px + h); z0 = Math.min(z0, pz - h); z1 = Math.max(z1, pz + h); } line.box = [x0, z0, x1, z1]; }
+		const B = line.box, off = Math.max(B[0] - x, x - B[2], B[1] - z, z - B[3]);
+		if (off > 60) { best = Math.min(best, off); continue; }
+		for (let i = 1; i < line.length; i++) {
+			const [x0, z0, h0] = line[i - 1], [x1, z1, h1] = line[i], vx = x1 - x0, vz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (z - z0) * vz) / (vx * vx + vz * vz || 1)));
+			best = Math.min(best, Math.hypot(x - x0 - vx * t, z - z0 - vz * t) - (h0 + (h1 - h0) * t));
+		}
+	}
+	return best;
+}
+
+export function makeWater(R, sidewalk = 3) {
 	const dist = (x, z) => { let d = Infinity; for (const line of R.rivers) d = Math.min(d, nearLine(x, z, line)); return d; };
 	const onDeck = (x, z) => { const road = nearest(R, x, z, 30); return !!road && road.d < R.edges[road.e].w / 2 + sidewalk + 0.3; };
 	return {
 		dist,
-		wet: (x, z) => dist(x, z) < half - WATER.SHORE && !onDeck(x, z),
-		dryLand: (x, z) => dist(x, z) > half + WATER.CLEAR,
+		edge: (x, z) => bankDist(R, x, z),
+		wet: (x, z) => bankDist(R, x, z) < -WATER.SHORE && !onDeck(x, z),
+		dryLand: (x, z) => bankDist(R, x, z) > WATER.CLEAR,
 	};
 }
 

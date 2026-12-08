@@ -70,6 +70,7 @@ import { alone, heightOf, dress, stripes } from './fronts.js';
 import { shaper } from './shapes.js';
 import { modelOf } from './landmarks.js';
 import { drawHome } from './homes.js';
+import { bankDist } from './water.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -358,17 +359,17 @@ export function makePools(THREE, max, colour, doc = globalThis.document) {
 /**
  * Where the trees and the street lamps stand. A plan, not a drawing (and nothing here is solid: you can drive
  * through a tree as through a hedge). The same town gives the same ones.
- *   nearest: roads.js's      opts { sidewalk, riverHalf, seed, step (how far apart trees are tried), every (lamps) }
+ *   nearest: roads.js's      opts { sidewalk, seed, step (how far apart trees are tried), every (lamps) }
  * -> { trees: [{ x, z, s (its size), tone }], lamps: [{ x, z, yaw (the way its arm reaches: over the road) }] }
  * A tree stands on open ground: clear of every street and its pavement, of every building, and of the river.
  * A lamp stands at the kerb of a main street, every so often, on alternate sides, not at a junction or on a bridge.
  */
-export function plantTown(R, plan, nearest, { sidewalk = 3, riverHalf = 13, seed = 4711, step = 25, every = 58 } = {}) {
+export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 25, every = 58 } = {}) {
 	let s = seed >>> 0; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 	const CELL = 40, hash = new Map(), key = (x, z) => Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
 	for (const b of plan.buildings) { const reach = Math.hypot(b.hx, b.hz) + 3; for (let gx = Math.floor((b.x - reach) / CELL); gx <= Math.floor((b.x + reach) / CELL); gx++) for (let gz = Math.floor((b.z - reach) / CELL); gz <= Math.floor((b.z + reach) / CELL); gz++) { const k = gx + ',' + gz; if (!hash.has(k)) hash.set(k, []); hash.get(k).push(b); } }
 	const built = (x, z, room) => (hash.get(key(x, z)) || []).some((b) => { const c = Math.cos(b.yaw), sn = Math.sin(b.yaw), dx = x - b.x, dz = z - b.z; return Math.abs(dx * c - dz * sn) < b.hx + room && Math.abs(dx * sn + dz * c) < b.hz + room; });
-	const wet = (x, z, room) => R.rivers.some((line) => { for (let i = 1; i < line.length; i++) { const [x0, z0] = line[i - 1], [x1, z1] = line[i], vx = x1 - x0, vz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (z - z0) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(x - x0 - vx * t, z - z0 - vz * t) < riverHalf + room) return true; } return false; });
+	const wet = (x, z, room) => bankDist(R, x, z) < room;
 	const trees = [], lamps = [];
 	for (let gx = -R.half[0] + 12; gx < R.half[0] - 12; gx += step) for (let gz = -R.half[1] + 12; gz < R.half[1] - 12; gz += step) {
 		const x = gx + (r() - 0.5) * step * 0.7, z = gz + (r() - 0.5) * step * 0.7, size = 0.8 + r() * 0.6, tone = Math.floor(r() * 30), keep = r();
