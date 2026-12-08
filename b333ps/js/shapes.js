@@ -20,6 +20,7 @@
 //   S.beam(a, c, w, t = w)                               a straight bar from point a [x, y, z] to c, w wide and t thick
 //   S.arc(x, y0, z, span, rise, w, t, { along, n })      an arch of beams: span wide, rise high, standing on y0
 //   S.disc(x, y, z, r, nx, nz, n = 10)                   a round face standing upright, facing (nx, nz): a clock, a rose window
+//   S.pane(x, y0, z, half, h, nx, nz)                    a flat upright face, seen from the side (nx, nz) only: a door, a rail, a pane of glass
 //   S.plate(pts, y)                                      a flat patch at height y (pts: [[x, z] ...] in order, convex)
 //   S.figure(x, y0, z, h, colour)                        a standing figure, h tall (a statue)
 //   S.P(x, y, z) -> the point in the world
@@ -96,6 +97,10 @@ export function shaper(kit, b, k = 1) {
 			for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; pts.push(P(x + ax * Math.cos(a) * r, y + Math.sin(a) * r, z + az * Math.cos(a) * r)); }
 			for (let i = 1; i + 1 < n; i++) tri(pts[0], pts[i], pts[i + 1], W, W, W);
 			return S;
+		},
+		pane(x, y0, z, half, h, nx = 0, nz = -1) {
+			const l = Math.hypot(nx, nz) || 1, ax = -nz / l * half, az = nx / l * half; ref(...P(x - nx / l, y0 + h / 2, z - nz / l));
+			quad(P(x - ax, y0, z - az), P(x + ax, y0, z + az), P(x + ax, y0 + h, z + az), P(x - ax, y0 + h, z - az)); return S;
 		},
 		figure(x, y0, z, h, colour) {
 			col.set(colour); const u = h / 6;

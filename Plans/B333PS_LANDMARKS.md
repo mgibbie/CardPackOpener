@@ -11,6 +11,13 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - **The rivers are still 26 m wide everywhere.** The Seekonk and the Providence River are really hundreds of metres across; a bridge's model is sized to the river the game has. Making the wide rivers wide is the next step for fidelity, and a big one (water, bridges, the banks).
 - A name floats over each, shown only from near by (a building from 260 m, a statue from 110 m), and hidden behind whatever stands in front of it.
 
+## The ordinary buildings (built after the landmarks, the same day)
+
+- Every house and shop that is not a landmark has a *style*: what really stands in that part of that town (`b333ps/js/homes.js`, from the "ordinary building stock" sections of the research below). Its *kind* is unchanged, and is all the game's rules read: a `decker` is somewhere people live, a `shop` a place of business.
+- Homes: a triple-decker with its three stacked porches and its bay, a two-family with its gable to the street, a workers' cottage, a bungalow, a Cape, a ranch, a clapboard colonial, a Victorian with a tower, a brick or Tudor house. Shops: the brick block (as it was drawn before), a one-storey plaza set back behind its parking, a downtown office of stone or glass, a brick loft.
+- Each region has its own mix, and neighbourhoods about a landmark have theirs: Kent Heights is Capes and ranches; Watchemoket two-families and cottages; Benefit Street colonials; Broadway Victorians; Federal Hill three-deckers; Quality Hill big old houses; Oak Hill brick and Tudor; the Jewelry District lofts; downtown Providence offices.
+- The siding colours are the researchers' general knowledge, not surveyed (they said so).
+
 ## What is modelled as it stands in December 2026, not as people remember it
 
 - **McCoy Stadium** came down in spring 2025: the site is the new Pawtucket High School going up (steel frame, crane, fence).
