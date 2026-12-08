@@ -8,7 +8,7 @@ import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
 import { modelOf } from './landmarks.js';
 import { WATER, makeWater, sinkAt, bankDist } from './water.js';
-import { triangles, finer, marksOf } from './land.js';
+import { triangles, finer, marksOf, bedOf } from './land.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { INV, makeBag, readHold, add as addTo } from './inventory.js';
 import { makeBackpack } from './backpack.js';
@@ -92,7 +92,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, sun, beeps, pop, earn, sfx, ride, grip }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=8')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		const json = await (await fetch('data/' + REGION + '.json?v=9')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null;
 		// (a kept day begins where the vehicle was left, if that is on this map)
@@ -108,7 +108,7 @@ await startDrive({
 		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf('#a3b192', R.half[0] * 2)); town.rotation.x = -Math.PI / 2; town.position.y = -0.04; scene.add(town);   // (a little under everything laid on it: a lawn a hair over it flickered into it from far off)
 
 		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
-		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [] };
+		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [], bed: [], rail: [], path: [] };
 		/** A line of points moved sideways by d (to its right, going along it). */
 		const beside = (pts, d) => pts.map(([x, z], i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / l * d, z + (b[0] - a[0]) / l * d]; });
 		function ribbon(into, pts, half, y) {
@@ -167,6 +167,13 @@ await startDrive({
 			for (const l of m.lines) ribbon(strips.mark, l, 0.09, 0.026);
 			for (const b of m.bases || []) disc(strips.mark, b[0], b[1], 0.32, 0.027);
 		}
+		// the railway (land.js): each line's bed of stone, and the two rails of each of its tracks, over the water and
+		// under the streets; and the paths of the parks and the cycle paths
+		for (const q of R.rails) {
+			ribbon(strips.bed, q.pts, bedOf(q), 0.023);
+			for (const mid of q.n === 2 ? [-1.25, 1.25] : [0]) for (const off of [-0.36, 0.36]) ribbon(strips.rail, beside(q.pts, mid + off), 0.055, 0.0365);
+		}
+		for (const pts of R.paths) ribbon(strips.path, pts, 0.75, 0.0235);
 		for (const pts of R.ponds) {
 			for (const [a, b, c] of finer(triangles(pts), 11)) wet3(a, b, c);
 			ribbon(strips.shore, [...pts, pts[0]], 1.7, 0.011);
@@ -204,7 +211,7 @@ await startDrive({
 		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
 		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
 		// (scenery.js: the map is cut into squares, and only the squares in view and inside the fog are drawn)
-		const flats = buildGround(THREE, [...[...lawns].map(([colour, arr]) => ({ arr, colour, kind: GROUND.GRASS })), { arr: strips.mark, colour: '#eef0ea', kind: GROUND.PLAIN }, { arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
+		const flats = buildGround(THREE, [...[...lawns].map(([colour, arr]) => ({ arr, colour, kind: GROUND.GRASS })), { arr: strips.mark, colour: '#eef0ea', kind: GROUND.PLAIN }, { arr: strips.bed, colour: '#8f887b', kind: GROUND.ROAD }, { arr: strips.rail, colour: '#4a4540', kind: GROUND.PLAIN }, { arr: strips.path, colour: '#c2b9a2', kind: GROUND.ROAD }, { arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
 		scene.add(flats.group);
 
 		// ---- the buildings (each: walls with rows of windows, a roof, a front at street level, a shadow on the ground),
@@ -888,7 +895,9 @@ await startDrive({
 			const patch = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); g.closePath(); g.fill(); };
 			for (const q of R.greens) patch(q.pts, q.k === 'pitch' ? '#3f6b47' : q.k === 'wood' ? '#2c4a39' : '#34573f');   // (the greens, then the water over them)
 			for (const pts of R.ponds) patch(pts, '#3f86c9');
+			for (const pts of R.paths) line(pts, 1, '#6f7a6a');
 			for (const l of R.rivers) for (let k = 1; k < l.length; k++) line([l[k - 1], l[k]], (l[k - 1][2] + l[k][2]) * PX, '#3f86c9');   // (each stretch as wide as the water is there)
+			g.setLineDash([5, 3]); for (const q of R.rails) line(q.pts, q.n === 2 ? 2.4 : 1.6, '#7d848b'); g.setLineDash([]);   // (the railway: a dashed grey line)
 			for (const e of [...R.edges].reverse()) line(e.pts, Math.max(1.5, e.w * PX * 0.7), e.cls === 0 ? '#e8a23a' : e.cls === 1 ? '#f4d35e' : e.cls <= 3 ? '#f2f4f6' : '#aab2bb');
 			g.fillStyle = '#ff5d7a'; for (const b of plan.buildings) if (b.name) { g.beginPath(); g.arc(X(b.x), Z(b.z), 4, 0, 7); g.fill(); }
 			for (const q of P.restaurants) { g.fillStyle = q.colour; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.rect(X(q.door.x) - 3, Z(q.door.z) - 3, 6, 6); g.fill(); g.stroke(); }   // the restaurants: squares in their colours

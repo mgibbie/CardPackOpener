@@ -7,9 +7,12 @@
 //
 //   node tools/b333ps_land.mjs <region> --fetch        ask Overpass for them, then rewrite the map's ponds and greens
 //   node tools/b333ps_land.mjs <region> --raw <file>   the same from a file already fetched
-// Only `ponds` and `greens` in b333ps/data/<region>.json are written:
+// Only `ponds`, `greens`, `rails` and `paths` in b333ps/data/<region>.json are written:
 //   ponds  [[x, z, x, z ...] ...]                 each an outline, not closed (its last point joins its first)
 //   greens [{ k: 'park' | 'grave' | 'pitch' | 'wood', p: [x, z ...], s?: the sport } ...]   (no names: some parks are named for a business)
+//   rails  [{ p: [x, z ...], n: 1 | 2 (two: tracks side by side, drawn as one bed), e?: 1 (wires overhead) } ...]
+//          the running lines, not the yards and sidings, nor what is in a tunnel
+//   paths  [[x, z ...] ...]   the footpaths and cycle paths of the greens, and every cycle path (no pavements)
 // Run it after tools/b333ps_rivers.mjs (it asks the map where its rivers are). Pure: the same raw data and the same
 // rivers give the same land. overworld/tests/b333ps_land_test.mjs.
 import fs from 'fs';
@@ -20,13 +23,16 @@ import { REGIONS } from './b333ps_roads.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const LAND = Object.freeze({
+	PATH: 30,        // metres: a shorter path is left out
+	PATHS: 140,      // and no more paths than this in one map (the longest are kept)
+	TWIN: 4.5,       // metres: a track this near a longer one, most of its length, is that line's second track
 	POND: 70,        // square metres of game world: a smaller piece of water is a puddle, and is left out
 	GREEN: { park: 260, grave: 260, pitch: 110, wood: 500 },   // the same, for each kind of green
 	FINE: 1.2,       // metres: an outline's corners nearer than this to the line between their neighbours are dropped
 	MAX: 90,         // an outline has no more corners than this (the fineness is doubled until it has)
 });
 
-const query = (b) => { const box = b.join(','); return `[out:json][timeout:120];(way["natural"="water"](${box});relation["natural"="water"](${box});way["leisure"~"^(park|pitch|golf_course|playground|garden|recreation_ground)$"](${box});relation["leisure"~"^(park|golf_course|recreation_ground)$"](${box});way["landuse"~"^(cemetery|forest|recreation_ground)$"](${box});relation["landuse"~"^(cemetery|forest)$"](${box});way["natural"="wood"](${box});relation["natural"="wood"](${box}););out geom;`; };
+const query = (b) => { const box = b.join(','); return `[out:json][timeout:120];(way["natural"="water"](${box});relation["natural"="water"](${box});way["leisure"~"^(park|pitch|golf_course|playground|garden|recreation_ground)$"](${box});relation["leisure"~"^(park|golf_course|recreation_ground)$"](${box});way["landuse"~"^(cemetery|forest|recreation_ground)$"](${box});relation["landuse"~"^(cemetery|forest)$"](${box});way["natural"="wood"](${box});relation["natural"="wood"](${box});way["railway"~"^(rail|light_rail)$"](${box});way["highway"~"^(footway|path|cycleway|pedestrian)$"](${box}););out geom;`; };
 async function fetchRaw(region, file) {
 	const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'b333ps-road-tool/0.1' }, body: 'data=' + encodeURIComponent(query(REGIONS[region].bbox)) });
 	if (!r.ok) throw new Error('Overpass answered ' + r.status);
@@ -112,10 +118,34 @@ export function measure(region, raw, rivers = []) {
 			greens.push({ k, p: pts.flat(), ...(sport ? { s: sport } : {}) });
 		}
 	}
+	// ---- the railway: each running line, cut off at the map's edge; a track beside a longer one is its second track
+	const inMap = (p) => Math.abs(p[0]) <= hx - 1 && Math.abs(p[1]) <= hz - 1;
+	/** Where the stretch from a (on the map) to b (off it) leaves the map. */
+	const edgeAt = (a, b) => { let t = 1; for (const [k, lim] of [[0, hx - 1], [1, hz - 1]]) { const d = b[k] - a[k]; if (d > 0) t = Math.min(t, (lim - a[k]) / d); else if (d < 0) t = Math.min(t, (-lim - a[k]) / d); } return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+	const line = (g, tol) => { const runs = []; let run = [], was = null; for (const q of g) { const p = place(q), on = inMap(p); if (on) { if (was && !inMap(was)) run.push(edgeAt(p, was)); run.push(p); } else { if (was && inMap(was)) run.push(edgeAt(was, p)); if (run.length > 1) runs.push(run); run = []; } was = p; } if (run.length > 1) runs.push(run); return runs.map((r) => thin(r, tol)); };
+	const thin = (L, tol) => { const keep = new Uint8Array(L.length); keep[0] = keep[L.length - 1] = 1; const stack = [[0, L.length - 1]]; while (stack.length) { const [a, b] = stack.pop(), A = L[a], B = L[b], dx = B[0] - A[0], dz = B[1] - A[1], len = Math.hypot(dx, dz) || 1; let worst = 0, k = -1; for (let i = a + 1; i < b; i++) { const d = Math.abs((L[i][0] - A[0]) * dz - (L[i][1] - A[1]) * dx) / len; if (d > worst) { worst = d; k = i; } } if (worst > tol) { keep[k] = 1; stack.push([a, k], [k, b]); } } return L.filter((p, i) => keep[i]); };
+	const lengthOf = (L) => { let s = 0; for (let i = 1; i < L.length; i++) s += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); return s; };
+	const toLine = (L, p) => { let best = Infinity; for (let i = 1; i < L.length; i++) { const [x0, z0] = L[i - 1], [x1, z1] = L[i], vx = x1 - x0, vz = z1 - z0, t = Math.max(0, Math.min(1, ((p[0] - x0) * vx + (p[1] - z0) * vz) / (vx * vx + vz * vz || 1))); best = Math.min(best, Math.hypot(p[0] - x0 - vx * t, p[1] - z0 - vz * t)); } return best; };
+	const walk = (L, step) => { const out = [L[0]]; for (let i = 1; i < L.length; i++) { const l = Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]), n = Math.max(1, Math.ceil(l / step)); for (let k = 1; k <= n; k++) out.push([L[i - 1][0] + (L[i][0] - L[i - 1][0]) * k / n, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k / n]); } return out; };
+	const ways = raw.elements.filter((e) => e.type === 'way' && e.geometry && e.tags).sort((a, b) => a.id - b.id);
+	const tracks = []; for (const e of ways) { const t = e.tags; if (!/^(rail|light_rail)$/.test(t.railway || '') || t.tunnel || /^(yard|siding|spur|crossover)$/.test(t.service || '')) continue; for (const L of line(e.geometry, 0.8)) if (lengthOf(L) > 12) tracks.push({ L, len: lengthOf(L), e: /contact_line|yes/.test(t.electrified || '') }); }
+	tracks.sort((a, b) => b.len - a.len);
+	const rails = [];
+	for (const t of tracks) {
+		const pts = walk(t.L, 6); let twin = null;
+		for (const r of rails) if (pts.filter((p) => toLine(r.L, p) < LAND.TWIN).length > pts.length * 0.6) { twin = r; break; }
+		if (twin) { twin.n = 2; twin.e = twin.e || t.e; } else rails.push({ L: t.L, n: 1, e: t.e });
+	}
+	// ---- the paths: a footpath or cycle path that is mostly on a green, and every cycle path. Not the pavements
+	const onGreen = (p) => greens.some((q) => { const o = []; for (let i = 0; i < q.p.length; i += 2) o.push([q.p[i], q.p[i + 1]]); return within(o, p[0], p[1]); });
+	let paths = [];
+	for (const e of ways) { const t = e.tags; if (!/^(footway|path|cycleway|pedestrian)$/.test(t.highway || '') || /^(sidewalk|crossing)$/.test(t.footway || '') || t.tunnel || t.area === 'yes') continue; for (const L of line(e.geometry, 0.7)) { const len = lengthOf(L); if (len < LAND.PATH) continue; const pts = walk(L, 8); if (t.highway === 'cycleway' || pts.filter(onGreen).length > pts.length * 0.5) paths.push({ L, len }); } }
+	paths = paths.sort((a, b) => b.len - a.len).slice(0, LAND.PATHS);
+	const flat = (L) => L.map((p) => [r1(p[0]), r1(p[1])]).flat();
 	// (the biggest first: a ball field in a park is laid over the park, not under it)
 	const size = (p) => { const pts = []; for (let i = 0; i < p.length; i += 2) pts.push([p[i], p[i + 1]]); return Math.abs(areaOf(pts)); };
 	greens.sort((a, b) => (a.k === 'pitch') - (b.k === 'pitch') || size(b.p) - size(a.p));
-	return { ponds, greens };
+	return { ponds, greens, rails: rails.map((r) => ({ p: flat(r.L), n: r.n, ...(r.e ? { e: 1 } : {}) })), paths: paths.map((q) => flat(q.L)) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -124,7 +154,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 	const rawAt = process.argv.indexOf('--raw'), file = rawAt > 0 ? process.argv[rawAt + 1] : path.join(os.tmpdir(), 'b333ps-land-' + region + '.json');
 	if (process.argv.includes('--fetch')) await fetchRaw(region, file);
 	const f = path.join(ROOT, 'b333ps/data', region + '.json'), map = JSON.parse(fs.readFileSync(f, 'utf8')), got = measure(region, JSON.parse(fs.readFileSync(file, 'utf8')), map.rivers || []);
-	map.ponds = got.ponds; map.greens = got.greens; fs.writeFileSync(f, JSON.stringify(map));
+	map.ponds = got.ponds; map.greens = got.greens; map.rails = got.rails; map.paths = got.paths; fs.writeFileSync(f, JSON.stringify(map));
 	const n = (k) => got.greens.filter((g) => g.k === k).length;
-	console.log(map.name + ': ' + got.ponds.length + ' ponds, ' + n('park') + ' parks, ' + n('grave') + ' cemeteries, ' + n('pitch') + ' playing fields, ' + n('wood') + ' woods -> ' + path.relative(ROOT, f) + ' (' + Math.round(fs.statSync(f).size / 1024) + ' kB)');
+	console.log(map.name + ': ' + got.ponds.length + ' ponds, ' + n('park') + ' parks, ' + n('grave') + ' cemeteries, ' + n('pitch') + ' playing fields, ' + n('wood') + ' woods, ' + got.rails.length + ' lines of railway (' + got.rails.filter((r) => r.e).length + ' under wires), ' + got.paths.length + ' paths -> ' + path.relative(ROOT, f) + ' (' + Math.round(fs.statSync(f).size / 1024) + ' kB)');
 }

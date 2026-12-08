@@ -23,7 +23,7 @@ import { bankDist } from './water.js';
 import { rng } from './rig.js';
 import { MODELS } from './landmarks.js';
 import { STOCK, styleAt, sizeOf } from './homes.js';
-import { greenAt } from './land.js';
+import { greenAt, railDist } from './land.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
@@ -60,17 +60,17 @@ export function planCity(R, seed = 401, opts = {}) {
 	function fits(b, green = false) {
 		if (Math.abs(b.x) + Math.max(b.hx, b.hz) > R.half[0] - CITY.EDGE || Math.abs(b.z) + Math.max(b.hx, b.hz) > R.half[1] - CITY.EDGE) return false;
 		const C = corners(b.x, b.z, b.yaw, b.hx, b.hz), pts = [[b.x, b.z], ...C, ...C.map((p, i) => [(p[0] + C[(i + 1) % 4][0]) / 2, (p[1] + C[(i + 1) % 4][1]) / 2])];
-		// (a big one is looked at all over, every 5 m or so: a street can pass between the corners of a mill 40 m long.
-		// Eight landmarks stood across a street until 2026-12-08, and the traffic drove through them Only the
-		// roadway itself is asked about here: its corners and sides keep the full distance from the street)
-		if (b.hx > 5 || b.hz > 5) { const nu = Math.ceil(b.hx / 2.5), nv = Math.ceil(b.hz / 2.5), s = Math.sin(b.yaw), c = Math.cos(b.yaw); for (let i = -nu; i <= nu; i++) for (let k = -nv; k <= nv; k++) { const lx = b.hx * i / nu, lz = b.hz * k / nv; const n = nearest(R, b.x + lx * c + lz * s, b.z - lx * s + lz * c, 30); if (n && n.d < R.edges[n.e].w / 2 + 0.3) return false; } }
 		for (const [px, pz] of pts) {
 			const n = nearest(R, px, pz, 30);
 			if (n && n.d < R.edges[n.e].w / 2 + CITY.CLEAR) return false;
 			if (river(px, pz) < 3) return false;
-			if (green && greenAt(R, px, pz)) return false;
+			if (green && (greenAt(R, px, pz) || railDist(R, px, pz) < 2)) return false;   // (nor on the railway)
 		}
 		for (const o of near(b)) if (overlaps(b, o, CITY.GAP)) return false;
+		// (last, as it is the most to ask: a big one is looked at all over, every 5 m or less: a street can pass between the corners of a mill 40 m long.
+		// Eight landmarks stood across a street until 2026-12-08, and the traffic drove through them. Only the
+		// roadway itself is asked about here: its corners and sides keep the full distance from the street)
+		if (b.hx > 5 || b.hz > 5) { const nu = Math.ceil(b.hx / 5), nv = Math.ceil(b.hz / 5), s = Math.sin(b.yaw), c = Math.cos(b.yaw); for (let i = -nu; i <= nu; i++) for (let k = -nv; k <= nv; k++) { const lx = b.hx * i / nu, lz = b.hz * k / nv; const n = nearest(R, b.x + lx * c + lz * s, b.z - lx * s + lz * c, 30); if (n && n.d < R.edges[n.e].w / 2 + 0.3) return false; } }
 		return true;
 	}
 	const add = (b) => { buildings.push(b); const key = Math.floor(b.x / CELL) + ',' + Math.floor(b.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(b); return b; };
