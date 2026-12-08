@@ -6,6 +6,7 @@
 import { startDrive } from './shell.js';
 import { loadRoads, nearest, streetAt } from './roads.js';
 import { planCity, planPotholes, buildCity, CITY } from './citymap.js';
+import { modelOf } from './landmarks.js';
 import { WATER, makeWater, sinkAt } from './water.js';
 import { GPS, makeGps, ahead, nextTurn, sayFar } from './gps.js';
 import { INV, makeBag, readHold, add as addTo } from './inventory.js';
@@ -90,7 +91,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, sun, beeps, pop, earn, sfx, ride, grip }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=3')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		const json = await (await fetch('data/' + REGION + '.json?v=4')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null;
 		// (a kept day begins where the vehicle was left, if that is on this map)
@@ -183,7 +184,7 @@ await startDrive({
 		const AWNING = ['#b03a2e', '#2e6fb0', '#3d8f5a', '#d9a53a', '#7a4a8a', '#c96a2a', '#e8e4da', '#2f3640'];
 		// (fronts.js: each restaurant's building is drawn as the kind of place it is; brands.js says which)
 		const eatLook = new Map(planPlaces(R, plan).restaurants.map((q) => [plan.buildings[q.b], q.look || null])), eats = new Set(eatLook.keys());
-		const built = buildTown(THREE, { buildings: plan.buildings, walls: plan.walls, trees: planted.trees, lamps: planted.lamps, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
+		const built = buildTown(THREE, { buildings: plan.buildings, props: plan.props, walls: plan.walls, trees: planted.trees, lamps: planted.lamps, half: R.half, floor: CITY.FLOOR, sun: sun.position, look: {
 			style: (b) => eatLook.get(b) || null,
 			body: (b) => LAND[b.kind] || (b.kind === 'shop' ? SHOP : DECKER)[b.tone % 6],
 			front: (b) => (b.kind === 'decker' ? '#f4f1e8' : '#2c3644'),
@@ -194,6 +195,7 @@ await startDrive({
 			awning: (b) => AWNING[(b.tone * 5 + Math.round(Math.abs(b.x))) % AWNING.length],
 		} });
 		scene.add(built.group);
+		const nameTags = [];   // (the landmarks' names, further down: each shows only from near by)
 
 		// ---- the other cars (traffic.js moves them): a body and a cabin each, drawn in two goes
 		const T = makeTraffic(Rapier, world, R, { count: HERE.traffic, seed: 7 }); T.fill(start);
@@ -533,7 +535,7 @@ await startDrive({
 			look.clear = ease(look.clear, sky.weather === 'clear' ? 1 : 0, 0.004); built.shadeMaterial.opacity = SHADE * (0.25 + 0.75 * look.clear) * (1 - 0.7 * dusk); blobs.mesh.material.opacity = BLOB * (0.5 + 0.5 * look.clear) * (1 - 0.3 * dusk);
 			heaven.frame(p.x, 0, p.z, look.tint, look.clear, t, dusk);
 			// (what is beyond the fog is not drawn at all: the camera is a few metres from him, so a little is allowed)
-			built.show(p.x, p.z, look.far + 25); flats.show(p.x, p.z, look.far + 25); flats.tick(t);
+			built.show(p.x, p.z, look.far + 25); { let n = 0; for (const q of nameTags) { q.d = Math.hypot(q.x - p.x, q.z - p.z); q.sp.visible = false; } for (const q of nameTags.sort((a, b) => a.d - b.d)) { if (n >= 5 || q.d > q.far) continue; q.sp.visible = true; n++; } }   /* (the five nearest that are near enough: a name is a draw each) */ flats.show(p.x, p.z, look.far + 25); flats.tick(t);
 			rain.visible = sky.fall === 'rain'; snow.visible = sky.fall === 'snow';
 			if (cruiser.visible) { const on = Math.floor(t * 4) % 2 === 0; cruiser.userData.red.visible = on; cruiser.userData.blue.visible = !on; }
 			if (!rain.visible && !snow.visible) return;
@@ -834,35 +836,15 @@ await startDrive({
 		document.getElementById('b3-day-sleep').addEventListener('click', goSleep);
 		sfx.wire(dayEl);
 
-		// ---- what tells a landmark apart: the State House's dome, the bug on its roof, the tower's stepped top, the arch
-		{
-			const part = (geo, colour, x, y, z, yaw, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, flat(colour)); m.position.set(x, y, z); m.rotation.y = yaw || 0; m.scale.set(sx, sy, sz); scene.add(m); return m; };
-			const ball = new THREE.SphereGeometry(1, 14, 10);
-			for (const b of plan.buildings) {
-				const top = b.hy * 2;
-				if (b.kind === 'capitol') { part(new THREE.CylinderGeometry(5.2, 5.6, 4, 16), '#e6e8e4', b.x, top + 2, b.z, 0); part(ball, '#f4f5f2', b.x, top + 4, b.z, 0, 5, 5.4, 5); part(box, '#d8b64a', b.x, top + 10.2, b.z, 0, 0.5, 1.8, 0.5); }
-				else if (b.kind === 'tower') { part(box, '#c9b98f', b.x, top + 4, b.z, b.yaw, b.hx * 1.3, 8, b.hz * 1.3); part(box, '#b8a67c', b.x, top + 11, b.z, b.yaw, b.hx * 0.7, 6, b.hz * 0.7); part(box, '#3fae6a', b.x, top + 15, b.z, b.yaw, 1.2, 2, 1.2); }
-				else if (b.kind === 'bug') {   // a big blue bug on the roof
-					part(ball, '#2f6fd6', b.x, top + 2.1, b.z, b.yaw, 4.6, 1.7, 2.1); part(ball, '#2a5fc0', b.x + Math.cos(b.yaw) * 4.6, top + 2.3, b.z - Math.sin(b.yaw) * 4.6, b.yaw, 1.3, 1.2, 1.3);
-					for (const k of [-1, 0, 1]) for (const s of [-1, 1]) part(box, '#1f4fa8', b.x + Math.cos(b.yaw) * k * 2.2 + Math.sin(b.yaw) * s * 2.2, top + 0.9, b.z - Math.sin(b.yaw) * k * 2.2 + Math.cos(b.yaw) * s * 2.2, b.yaw, 0.25, 1.8, 0.25);
-				}
-			}
-			for (const l of R.landmarks) {
-				if (l.kind !== 'arch') continue;   // the arch over the avenue: a post on each pavement, a span, and the pine cone hung from its middle
-				const n = nearest(R, l.x, l.z, 120); if (!n) continue;
-				const w = R.edges[n.e].w / 2 + 1.6, yaw = Math.atan2(n.dx, n.dz);
-				for (const s of [-1, 1]) part(box, '#c9c2b0', n.x - n.dz * s * w, 3.6, n.z + n.dx * s * w, yaw, 1.1, 7.2, 1.1);
-				part(box, '#c9c2b0', n.x, 7.6, n.z, yaw, w * 2 + 1.4, 0.9, 1.1); part(ball, '#b08a3a', n.x, 6.5, n.z, 0, 0.7, 1, 0.7);
-			}
-		}
-		// ---- a landmark's name, floating over it (a plaza, a bridge or the arch has no building: its name is over the place)
-		const named = [...plan.buildings, ...R.landmarks.filter((l) => l.kind === 'plaza' || l.kind === 'arch').map((l) => ({ name: l.name, x: l.x, z: l.z, hy: 2 }))];
+		// ---- a landmark's name, floating over it (a plaza has no building: its name is over the place). There are many
+		// (landmarks.js), so a name shows only from near by: a big one from further off than a statue
+		const named = [...plan.buildings, ...plan.props, ...R.landmarks.filter((l) => l.kind === 'plaza').map((l) => ({ name: l.name, x: l.x, z: l.z, hy: 2 }))];
 		for (const b of named) {
 			if (!b.name) continue;
 			const c = document.createElement('canvas'); c.width = 512; c.height = 96;
 			const g = c.getContext('2d'); g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.75)'; g.strokeText(b.name, 256, 48); g.fillStyle = '#ffffff'; g.fillText(b.name, 256, 48);
 			const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-			const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, fog: false })); sp.scale.set(64, 12, 1); sp.position.set(b.x, b.hy * 2 + 9, b.z); sp.renderOrder = 5; scene.add(sp);
+			const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, fog: false })); const M = modelOf(b), big = Math.max(b.hx || 6, b.hz || 6) > 7, k = big ? 0.55 : 0.32; sp.scale.set(64 * k, 12 * k, 1); sp.position.set(b.x, (M && M.top ? M.top : b.hy * 2) + (big ? 5 : 2.4), b.z); sp.renderOrder = 5; sp.visible = false; scene.add(sp); nameTags.push({ sp, x: b.x, z: b.z, far: big ? 260 : 110 });
 		}
 
 		// ---- the map in the corner: the streets drawn once, then the part round the car each frame

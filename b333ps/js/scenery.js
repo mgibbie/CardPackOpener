@@ -67,6 +67,8 @@ function hullOf(pts) {
 const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((x + half[0]) / (half[0] * 2) * n))) + n * Math.max(0, Math.min(n - 1, Math.floor((z + half[1]) / (half[1] * 2) * n)));
 
 import { alone, heightOf, dress, stripes } from './fronts.js';
+import { shaper } from './shapes.js';
+import { modelOf } from './landmarks.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -78,7 +80,7 @@ import { alone, heightOf, dress, stripes } from './fronts.js';
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
  */
-export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
+export function buildTown(THREE, { buildings, props = [], walls = [], trees = [], lamps = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
 	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
 	let into = bins[0], ref = [0, 0, 0], doors = 0, awnings = 0;
@@ -98,7 +100,21 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 		quad(A, B, F, E); quad(B, C, G, F); quad(C, D, H, G); quad(D, A, E, H); quad(E, F, G, H);
 	};
 	const kit = { col, box, quad, tri, ref: (x, yy, z) => { ref = [x, yy, z]; } };
+	const shadeOf = (b, h) => {   // its shadow: its outline, dragged along the ground away from the sun
+		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = kx * h, dz = kz * h, Q = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(([x, z]) => [b.x + x * c + z * s, b.z - x * s + z * c]), far = Q.map(([x, z]) => [x + dx, z + dz]);
+		// (the outline and where it is dragged to make a six-sided patch: the hull of the eight corners, in four triangles)
+		const st = (a, e, f) => into.shade.push(a[0], y, a[1], e[0], y, e[1], f[0], y, f[1]), hull = hullOf([...Q, ...far]);
+		for (let i = 1; i + 1 < hull.length; i++) st(hull[0], hull[i], hull[i + 1]);
+	};
+	let models = 0;
+	// (a landmark that has a model of its own, landmarks.js: drawn as what it is, not as a block. props: the ones nothing can hit)
+	for (const b of [...buildings, ...props]) {
+		const M = modelOf(b); if (!M) continue;
+		into = bins[at(b.x, b.z)]; M.draw(shaper(kit, b, M.shrink || 1), b); models++;
+		for (const sh of M.shade ? M.shade(b) : [{ ...b, h: b.hy * 2 }]) shadeOf(sh, sh.h);
+	}
 	for (const b of buildings) {
+		if (modelOf(b)) continue;
 		into = bins[at(b.x, b.z)];
 		// (a restaurant has a look of its own, fronts.js: one that stands alone is one storey with its own roof and plain walls)
 		const sty = look.style ? look.style(b) : null, own = alone(sty);
@@ -140,11 +156,7 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 				if (!own && b.hx > 4.5 && b.hz > 4.5) { col.set('#7b8087'); box(b.x + Math.cos(b.yaw) * ((b.tone % 3) - 1) * b.hx * 0.4, h + 0.4 + 0.45, b.z + Math.cos(b.yaw + 1) * b.hz * 0.3, b.yaw, 1.7, 0.9, 1.2); }
 			}
 		}
-		// its shadow: its outline, dragged along the ground away from the sun
-		const dx = kx * h, dz = kz * h, Q = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(([x, z]) => [b.x + x * c + z * s, b.z - x * s + z * c]), far = Q.map(([x, z]) => [x + dx, z + dz]);
-		// (the outline and where it is dragged to make a six-sided patch: the hull of the eight corners, in four triangles)
-		const st = (a, e, f) => into.shade.push(a[0], y, a[1], e[0], y, e[1], f[0], y, f[1]), hull = hullOf([...Q, ...far]);
-		for (let i = 1; i + 1 < hull.length; i++) st(hull[0], hull[i], hull[i + 1]);
+		shadeOf(b, h);
 	}
 	// the trees (plantTown): a trunk and a crown of a few flat faces, a pine or a round one; and its shadow
 	const TRUNK = '#6b4a32', LEAF = ['#4f8a3c', '#5d9a45', '#3f7a3a', '#6aa24a', '#477f4f'];
@@ -196,7 +208,7 @@ export function buildTown(THREE, { buildings, walls = [], trees = [], lamps = []
 		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
+		group, squares, material, shadeMaterial, sheet, models, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
 		/** Where each street lamp's light is (scenery's evening hangs a glow there). */
 		heads: lamps.map((l) => ({ x: l.x + Math.sin(l.yaw) * 1.6, y: 5.92, z: l.z + Math.cos(l.yaw) * 1.6 })),
 		/** How much the windows glow, 0 (day) to 1. */

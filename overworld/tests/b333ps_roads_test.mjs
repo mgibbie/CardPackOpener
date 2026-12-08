@@ -48,7 +48,7 @@ const J = JSON.stringify;
 	A(R.nodes.every((n) => n.out.length >= 1) && map.rivers.length === 1 && map.rivers[0].length === 4, 'every junction has a road; the river is there as a line');
 	// north is -Z, east is +X: the map is not mirrored
 	const north = R.edges.find((e) => e.name === 'Broad Street' && e.pts.some((p) => p[1] < -100)), east = main.find((e) => e.pts.some((p) => p[0] > 100));
-	A(!!north && !!east && map.landmarks.length === T.REGIONS.pawtucket.landmarks.length, 'north is -Z and east is +X (Broad Street runs to -Z going north, Main Street to +X going east)');
+	A(!!north && !!east && map.landmarks.length === T.landmarksOf('pawtucket').length && map.landmarks.length > T.REGIONS.pawtucket.landmarks.length, 'north is -Z and east is +X (Broad Street runs to -Z going north, Main Street to +X going east)');
 	// a route obeys the one-way streets
 	const at = (x, n) => RD.nodeNear(R, x * S, -n * S), a = at(0, 250), b = at(200, 250);
 	const there = RD.route(R, a, b), back = RD.route(R, b, a), len = (r) => r.reduce((n, s) => n + R.edges[s.e].len, 0);
@@ -71,9 +71,10 @@ const J = JSON.stringify;
 	while (stack.length) { const x = stack.pop(); n++; for (const i of R.nodes[x].out) { const e = R.edges[i], y = e.a === x ? e.b : e.a; if (!seen[y]) { seen[y] = 1; stack.push(y); } } }
 	A(n === R.nodes.length, 'it is one connected city: no island of streets');
 	// and a driver can get between its landmarks, obeying the one-way streets
-	const at = R.landmarks.map((l) => RD.nodeNear(R, l.x, l.z)); let ok = 0, longest = 0;
+	const street = R.nodes.map((n, i) => i).filter((i) => R.nodes[i].out.some((e) => R.edges[e].cls >= 1 && R.edges[e].cls <= 4)), nearStreet = (l) => street.reduce((best, i) => (Math.hypot(R.nodes[i].x - l.x, R.nodes[i].z - l.z) < Math.hypot(R.nodes[best].x - l.x, R.nodes[best].z - l.z) ? i : best), street[0]);
+	const at = R.landmarks.filter((l) => !l.prop).map(nearStreet); let ok = 0, longest = 0;   // (from the junction of streets nearest each: not one out on the highway, which a church beside it is nearer to. And not the bridges' own)
 	for (const a of at) for (const b of at) { const r = RD.route(R, a, b); if (r) { ok++; longest = Math.max(longest, r.reduce((m, s) => m + R.edges[s.e].len, 0)); } }
-	A(R.landmarks.length === 13 && ok === at.length * at.length && longest < 3000, `a driver can get from any of its ${R.landmarks.length} landmarks to any other (the longest drive: ${Math.round(longest)} m)`, J([ok, longest]));
+	A(R.landmarks.length >= 40 && ok === at.length * at.length && longest < 3000, `a driver can get from any of its ${R.landmarks.length} landmarks to any other (the longest drive: ${Math.round(longest)} m)`, J([ok, longest]));
 	A(R.landmarks.every((l) => Math.abs(l.x) < R.half[0] && Math.abs(l.z) < R.half[1] && RD.nearest(R, l.x, l.z, 120)), 'every landmark is in the region and within 120 m of a road');
 	const one = R.edges.filter((e) => e.oneway), mw = R.edges.filter((e) => e.cls === 0);
 	A(mw.length > 5 && mw.every((e) => e.oneway) && one.length > mw.length, `the highway's two sides are one-way (${mw.length} edges), and so are ${one.length - mw.length} other stretches`);
