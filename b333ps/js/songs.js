@@ -27,7 +27,8 @@ import { rng } from './rig.js';
 export const CREW = 3;
 // (2026-12-08: the 45 songs he is on from Hearteyez's own releases were added. Owner, the same day: "All of those songs
 // can be treated as Hearteyez b333ps songs we can not worry about the other people": each has Hearteyez alone on it in
-// the list, whoever else is on the record.)
+// the list, whoever else is on the record. And then: "The ones that need Nel & hiker should still need Nel & hiker": a
+// song with Hiker or Nel Fuoco on it has them too. It is the others, who are not in the game, that are left off.)
 export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug', 'Nate@Nite']);
 const ID = /^[A-Za-z0-9_-]{11}$/;
 export const readSongs = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && ID.test(s)))].slice(0, 400) : []);
