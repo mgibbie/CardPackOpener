@@ -8,6 +8,8 @@
 //   inside(pts, x, z)        is the point within the outline?
 //   edgeDist(pts, x, z)      metres from it to the outline: less than 0 inside, by how far in
 //   pondDist(R, x, z)        metres to the nearest pond's edge (less than 0: in one); Infinity where there are none
+//   railDist(R, x, z)        metres to the edge of the nearest railway's bed (less than 0: on it); Infinity where there is none.
+//                            R.rails [{ pts, n (1, or 2: two tracks side by side on one bed), e (wires overhead) }]; bedOf(rail): half its bed's width
 //   greenAt(R, x, z)         the green the point is on (a field before the park it is in), or null
 //   triangles(pts)           the outline cut into triangles [[a, b, c] ...] (ears, clipped)
 //   finer(tris, max)         the same ground in triangles with no side longer than max (so the middle of a pond has
@@ -19,6 +21,7 @@
 //       k: 'stone' a headstone · 'bench' · 'reed' a clump at the water's edge · 'rock' · 'goal' · 'hoop' · 'stop' a backstop
 //       k also: 'fence' (a length of a cemetery's iron fence, s long, a stone post at its end) · 'duck' (on a pond) ·
 //       'uprights' (a football field's) · 'net' (a tennis court's)
+//       'mast' (a post of the railway's overhead wires, its arm reaching s over the track, the wire going on to `to`)
 //       taken(x, z, room) -> true where a street, a pavement or a building is; wet(x, z, room) -> where water is
 
 export const LAND = Object.freeze({
@@ -29,7 +32,8 @@ export const LAND = Object.freeze({
 	EDGE: 8,         // between what stands along a pond's edge
 	BANK: 15,        // between what stands along a river's bank
 	FENCE: 5,        // metres to a length of a cemetery's fence
-	MOST: { trees: 1500, stone: 520, bench: 90, shore: 420, bank: 380, fence: 420, duck: 40 },   // no more of each than this in one town (a phone draws them all)
+	MAST: 42,        // between the posts of the railway's overhead wires
+	MOST: { trees: 1500, stone: 520, bench: 90, shore: 420, bank: 380, fence: 420, duck: 40, mast: 260 },   // no more of each than this in one town (a phone draws them all)
 });
 
 function boxed(pts) { if (!pts.box) { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const [x, z] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } pts.box = [x0, z0, x1, z1]; } return pts.box; }
@@ -50,6 +54,16 @@ export function pondDist(R, x, z) {
 		const B = boxed(pts), off = Math.max(B[0] - x, x - B[2], B[1] - z, z - B[3]);
 		if (off > 40) { best = Math.min(best, off); continue; }
 		best = Math.min(best, edgeDist(pts, x, z));
+	}
+	return best;
+}
+export const bedOf = (rail) => (rail.n === 2 ? 2.6 : 1.4);
+export function railDist(R, x, z) {
+	let best = Infinity;
+	for (const rail of R.rails || []) {
+		const pts = rail.pts, B = boxed(pts), off = Math.max(B[0] - x, x - B[2], B[1] - z, z - B[3]);
+		if (off > 30) { best = Math.min(best, off); continue; }
+		for (let i = 1; i < pts.length; i++) { const [x0, z0] = pts[i - 1], [x1, z1] = pts[i], vx = x1 - x0, vz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * vx + (z - z0) * vz) / (vx * vx + vz * vz || 1))); best = Math.min(best, Math.hypot(x - x0 - vx * t, z - z0 - vz * t) - bedOf(rail)); }
 	}
 	return best;
 }
@@ -135,7 +149,7 @@ export function marksOf(g) {
 
 export function dressLand(R, taken, wet, seed = 9151) {
 	let s = seed >>> 0; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-	const greens = R.greens || [], ponds = R.ponds || [], trees = [], bits = [], count = { stone: 0, bench: 0, shore: 0, fence: 0, duck: 0, bank: 0 };
+	const greens = R.greens || [], ponds = R.ponds || [], trees = [], bits = [], count = { stone: 0, bench: 0, shore: 0, fence: 0, duck: 0, bank: 0, mast: 0 };
 	const size = { wood: 0, park: 0, grave: 0 }; for (const g of greens) if (size[g.k] != null) size[g.k] += areaOf(g.pts);
 	// (a town with a great deal of wood has its trees further apart, not more of them than a phone can draw)
 	const want = size.wood / LAND.WOOD ** 2 + size.park / LAND.PARK ** 2 + size.grave / LAND.GRAVE ** 2, thin = Math.max(1, Math.sqrt(want / LAND.MOST.trees));
@@ -216,6 +230,22 @@ export function dressLand(R, taken, wet, seed = 9151) {
 				if (what < 0.3 || taken(x, z, 7) || Math.abs(x) > R.half[0] - 4 || Math.abs(z) > R.half[1] - 4) continue;
 				if (reed ? !wet(x, z, 0) || wet(x, z, -2.6) : wet(x, z, 0.2) || !wet(x, z, 3)) continue;
 				bits.push({ k: reed ? 'reed' : 'rock', x, z, yaw: turn, s: big });
+			}
+			carry -= l;
+		}
+	}
+	// the railway's overhead wires: a post beside each line that has them, every so far, its arm out over the track
+	// and the wire going on to the next (not where a street is: the wire carries over)
+	const wired = (R.rails || []).filter((q) => q.e), far = wired.reduce((n, q) => n + q.pts.reduce((m, p, i) => m + (i ? Math.hypot(p[0] - q.pts[i - 1][0], p[1] - q.pts[i - 1][1]) : 0), 0), 0), gap = Math.max(LAND.MAST, far / LAND.MOST.mast);
+	for (const rail of wired) {
+		const pts = rail.pts, reach = bedOf(rail) + 0.7; let carry = gap / 2, last = null;
+		for (let i = 1; i < pts.length; i++) {
+			const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l;
+			for (; carry < l; carry += gap) {
+				const cx = a[0] + (b[0] - a[0]) * carry / l, cz = a[1] + (b[1] - a[1]) * carry / l, x = cx + nx * reach, z = cz + nz * reach;
+				if (last) last.to = [cx, cz];
+				if (taken(x, z, 0.3) || wet(x, z, 0.5)) { last = null; continue; }
+				last = { k: 'mast', x, z, yaw: Math.atan2(-nx, -nz), s: reach, to: null }; bits.push(last);
 			}
 			carry -= l;
 		}

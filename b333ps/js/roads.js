@@ -40,7 +40,9 @@ export function loadRoads(json) {
 	// (the ponds and the greens, land.js: each outline as its points. tools/b333ps_land.mjs put them in the map)
 	const outline = (p) => { const pts = []; for (let k = 0; k < p.length; k += 2) pts.push([p[k], p[k + 1]]); return pts; };
 	const ponds = (json.ponds || []).map(outline), greens = (json.greens || []).map((g) => ({ k: g.k, s: g.s || '', pts: outline(g.p) }));
-	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, ponds, greens, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
+	// (the railway's running lines and the paths of the greens, land.js)
+	const rails = (json.rails || []).map((q) => ({ pts: outline(q.p), n: q.n === 2 ? 2 : 1, e: !!q.e })), paths = (json.paths || []).map(outline);
+	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, ponds, greens, rails, paths, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
 }
 
 export function nearest(R, x, z, max = 60) {

@@ -55,6 +55,14 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - **Left out:** the Hope Block (no room near its place: it landed 150 real metres off, in the national memorial's park); the home plate marker at McCoy (the school's building site is on it); the Lonsdale Avenue railway bridge, East Providence's Masonic Temple and Second Baptist Church, the Portuguese and Cape Verdean clubs (standing or look unconfirmed); things named for a business (the hotels, the plazas, the brewery, the children's hospital).
 - The business that runs the lunch wagon is not named.
 
+## The railway, the paths and the side streets (owner, 2026-12-08: "Let's make some more improvements")
+
+- **The railway.** `tools/b333ps_land.mjs` now reads OpenStreetMap's running lines too (`rails` in each map: 10 in Pawtucket, 11 in Providence, 2 in East Providence; not the yards and sidings, nor what is in a tunnel). A track beside a longer one is drawn as that line's second track, on one bed. Each line is a bed of stone with its rails, drawn over the water and under the streets. The lines that have overhead wires (the main line through Pawtucket and Providence) have a mast every 42 m with the wire going on to the next. No house or shop is built on the railway and no tree grows on it; it is a dashed grey line on the corner map. It is drawn only: a car drives over it, and no train runs.
+- **The paths.** The footpaths and cycle paths of the greens, and every cycle path (`paths`: 8, 92, 61; the longest 140 of a map). Not the pavements.
+- **The side streets.** A wooden pole every 36 m or so down one side of each residential street, its two wires going on to the next, a transformer on one pole in four; and a fire hydrant at the kerb here and there. Drawn only.
+- **What it cost.** The start of Pawtucket draws 120,639 triangles (120,948 before): a cemetery's fence has fewer rails to pay for it. Laying out a town takes a third longer than it did two days ago (Providence: about 0.56 s on this machine, 0.4 s before), which is the check that no landmark lies across a street.
+- **Not done:** traffic lights and stop signs (the other cars would not obey them, and a light that means nothing is worse than none); trains; stations' platforms; level crossings' gates; sleepers under the rails.
+
 ## What rests on memory, not on a source
 
 The three references below mark each fact [V] (read in a source that day) or [M] (the researcher's own knowledge). Coordinates, sizes, dates and materials are mostly [V]; paint colours, roof colours and which way a front faces are often [M]. The ones to check against a photograph first: East Providence City Hall (no description found at all), the new East Providence High School's colours, Tockwotton, the Point Street Bridge's green, Hope High School, the Kennedy Plaza bus terminal, the Federal Hill arch's span.

@@ -71,7 +71,7 @@ import { shaper } from './shapes.js';
 import { modelOf } from './landmarks.js';
 import { drawHome } from './homes.js';
 import { bankDist } from './water.js';
-import { dressLand, greenAt } from './land.js';
+import { dressLand, greenAt, railDist } from './land.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -232,12 +232,28 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		} else if (q.k === 'fence') {
 			// a length of iron fence (q.yaw: the way it runs), a stone post at its far end
 			col.set('#2b2f33'); box(q.x, 1.05, q.z, q.yaw, 0.05, 0.07, s); box(q.x, 0.25, q.z, q.yaw, 0.05, 0.07, s);
-			for (let k = 0, n = Math.max(2, Math.round(s / 0.9)); k < n; k++) { const o = (k + 0.5) / n * s - s / 2; box(q.x + fx * o, 0.6, q.z + fz * o, q.yaw, 0.05, 1.2, 0.05); }
+			for (let k = 0, n = Math.max(2, Math.round(s / 1.7)); k < n; k++) { const o = (k + 0.5) / n * s - s / 2; box(q.x + fx * o, 0.6, q.z + fz * o, q.yaw, 0.05, 1.2, 0.05); }
 			col.set('#a9a59b'); box(q.x + fx * s / 2, 0.7, q.z + fz * s / 2, q.yaw, 0.34, 1.4, 0.34);
 		} else if (q.k === 'duck') {
 			col.set(q.v ? '#6f6a5c' : '#8a6f4e'); box(q.x, 0.13, q.z, q.yaw, 0.26, 0.2, 0.5); box(q.x - fx * 0.27, 0.2, q.z - fz * 0.27, q.yaw, 0.16, 0.14, 0.12);
 			col.set(q.v ? '#2f6b4a' : '#7a6044'); box(q.x + fx * 0.24, 0.34, q.z + fz * 0.24, q.yaw, 0.15, 0.26, 0.16);
 			col.set('#e0a030'); box(q.x + fx * 0.37, 0.36, q.z + fz * 0.37, q.yaw, 0.09, 0.05, 0.1);
+		} else if (q.k === 'pole' || q.k === 'mast') {
+			// a wire: a thin strip seen from either side, from (ax, az) to (bx, bz) at height h
+			const wire = (ax, az, bx, bz, h, sag = 0) => { const mx = (ax + bx) / 2, mz = (az + bz) / 2, A0 = [ax, h, az], A1 = [ax, h + 0.05, az], M0 = [mx, h - sag, mz], M1 = [mx, h - sag + 0.05, mz], B0 = [bx, h, bz], B1 = [bx, h + 0.05, bz]; for (const o of [1, -1]) { ref = [mx + rx * o, h, mz + rz * o]; quad(A0, M0, M1, A1); quad(M0, B0, B1, M1); } };
+			if (q.k === 'pole') {
+				// (q.yaw: the way its street runs; its arm lies across that)
+				col.set('#6b5440'); { const foot = ringOf(q.x, 0, q.z, 0.14, 3, q.yaw), head = ringOf(q.x, 8.3, q.z, 0.1, 3, q.yaw); ref = [q.x, 4, q.z]; for (let i = 0; i < 3; i++) quad(foot[i], foot[(i + 1) % 3], head[(i + 1) % 3], head[i]); }
+				box(q.x, 7.7, q.z, q.yaw, 1.9, 0.1, 0.1);
+				if (q.v === 0) { col.set('#8d939a'); box(q.x + rx * 0.4, 6.7, q.z + rz * 0.4, q.yaw, 0.42, 0.8, 0.42); }   // (a transformer on one pole in four)
+				if (q.to) { col.set('#22252a'); for (const o of [-0.85, 0.85]) wire(q.x + rx * o, q.z + rz * o, q.to[0] + rx * o, q.to[1] + rz * o, 7.78, 0.45); }
+			} else {
+				// (q.yaw: towards the track; the arm reaches q.s over it)
+				col.set('#7d848b'); box(q.x, 3.9, q.z, q.yaw, 0.22, 7.8, 0.22); box(q.x + fx * q.s / 2, 7, q.z + fz * q.s / 2, q.yaw, 0.1, 0.1, q.s + 0.6); box(q.x + fx * q.s / 2, 7.5, q.z + fz * q.s / 2, q.yaw, 0.06, 0.06, q.s + 0.2);
+				if (q.to) { col.set('#22252a'); wire(q.x + fx * q.s, q.z + fz * q.s, q.to[0], q.to[1], 6.5, 0.2); }
+			}
+		} else if (q.k === 'hydrant') {
+			col.set('#c23b2e'); box(q.x, 0.33, q.z, q.yaw, 0.26, 0.66, 0.26); box(q.x, 0.45, q.z, q.yaw, 0.5, 0.14, 0.14); col.set('#e9e4d6'); box(q.x, 0.72, q.z, q.yaw, 0.2, 0.12, 0.2);
 		} else if (q.k === 'net') {
 			col.set('#2f3640'); box(q.x, 0.45, q.z, q.yaw, s * 2 + 0.6, 0.9, 0.05); col.set('#f1f2ee'); box(q.x, 0.93, q.z, q.yaw, s * 2 + 0.6, 0.07, 0.07);
 		}
@@ -414,10 +430,12 @@ export function makePools(THREE, max, colour, doc = globalThis.document) {
  * through a tree as through a hedge). The same town gives the same ones.
  *   nearest: roads.js's      opts { sidewalk, seed, step (how far apart trees are tried), every (lamps) }
  * -> { trees: [{ x, z, s (its size), tone }], lamps: [{ x, z, yaw (the way its arm reaches: over the road) }],
- *      bits: [{ k, x, z, yaw, s }] (land.js: headstones, benches, reeds and rocks at a pond's edge, goals) }
+ *      bits: [{ k, x, z, yaw, s }] (land.js: headstones, benches, reeds and rocks at a pond's edge, goals, the railway's
+ *      masts; and from here the side streets' poles with their wires, and hydrants) }
  * A tree stands on open ground: clear of every street and its pavement, of every building, and of the river.
  * A lamp stands at the kerb of a main street, every so often, on alternate sides, not at a junction or on a bridge.
  */
+export const STREET = Object.freeze({ POLE: 36, POLES: 950, HYDRANTS: 240 });   // (metres between a side street's poles; no more poles, nor hydrants, than this in one town)
 export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 25, every = 58 } = {}) {
 	let s = seed >>> 0; const r = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
 	const CELL = 40, hash = new Map(), key = (x, z) => Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
@@ -430,11 +448,11 @@ export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 
 		const road = nearest(R, x, z, 40);
 		if (road ? road.d < R.edges[road.e].w / 2 + sidewalk + 2.6 : keep < 0.45) continue;   // (far from any street: a wood, thinner)
 		if (built(x, z, 2.4) || wet(x, z, 3)) continue;
-		const on = greenAt(R, x, z); if (on && on.k === 'pitch') continue;   // (nothing grows on a playing field)
+		const on = greenAt(R, x, z); if ((on && on.k === 'pitch') || railDist(R, x, z) < 2.5) continue;   // (nothing grows on a playing field, nor on the railway)
 		trees.push({ x, z, s: size, tone });
 	}
 	// (and what the parks, the cemeteries, the woods, the playing fields and the ponds' edges have of their own: land.js)
-	const taken = (x, z, room) => { const road = nearest(R, x, z, 40); return (!!road && road.d < R.edges[road.e].w / 2 + sidewalk + room) || built(x, z, room); };
+	const taken = (x, z, room) => { const road = nearest(R, x, z, 40); return (!!road && road.d < R.edges[road.e].w / 2 + sidewalk + room) || built(x, z, room) || railDist(R, x, z) < room - 0.2; };
 	const land = dressLand(R, taken, wet, seed + 1); for (const t of land.trees) trees.push(t);
 	for (const e of R.edges) {
 		if (e.cls < 1 || e.cls > 3 || e.bridge || e.len < 40) continue;
@@ -451,7 +469,26 @@ export function plantTown(R, plan, nearest, { sidewalk = 3, seed = 4711, step = 
 			lamps.push({ x, z, yaw });
 		}
 	}
-	return { trees, lamps, bits: land.bits };
+	// the side streets' poles and their wires (a pole every so far down one side, the wire going on to the next), and a
+	// fire hydrant at the kerb here and there. Drawn only, like the trees
+	const bits = land.bits, side4 = R.edges.filter((e) => e.cls === 4 && !e.bridge && e.len > 46), total = side4.reduce((n, e) => n + e.len, 0), span = Math.max(STREET.POLE, total / STREET.POLES);
+	const along = (e, at) => { let k = 1; while (k < e.cum.length - 1 && e.cum[k] < at) k++; const [x0, z0] = e.pts[k - 1], [x1, z1] = e.pts[k], seg = e.cum[k] - e.cum[k - 1] || 1, t = (at - e.cum[k - 1]) / seg; return { x: x0 + (x1 - x0) * t, z: z0 + (z1 - z0) * t, dx: (x1 - x0) / seg, dz: (z1 - z0) / seg }; };
+	const clear = (e, x, z) => { if (built(x, z, 0.5) || wet(x, z, 0.8) || railDist(R, x, z) < 0.5) return false; const o = nearest(R, x, z, 12); return !!o && o.d >= R.edges[o.e].w / 2 + 0.5; };
+	for (const e of side4) {
+		const sd = e.i % 2 ? 1 : -1, n = Math.max(1, Math.floor((e.len - 20) / span)); let last = null;
+		for (let k = 0; k <= n; k++) {
+			const P = along(e, 10 + (e.len - 20) * k / n), off = e.w / 2 + 1.15, x = P.x - P.dz * sd * off, z = P.z + P.dx * sd * off;
+			if (!clear(e, x, z)) { last = null; continue; }
+			const pole = { k: 'pole', x, z, yaw: Math.atan2(P.dx, P.dz), s: 1, to: null, v: (e.i + k) % 4 }; if (last) last.to = [x, z]; bits.push(pole); last = pole;
+		}
+	}
+	let hyd = 0;
+	for (const e of R.edges) {
+		if (e.cls < 2 || e.cls > 4 || e.bridge || e.len < 60 || e.i % 3 !== 0 || hyd >= STREET.HYDRANTS) continue;
+		const sd = e.i % 2 ? -1 : 1, P = along(e, e.len * 0.5 + 7), off = e.w / 2 + 0.75, x = P.x - P.dz * sd * off, z = P.z + P.dx * sd * off;
+		if (clear(e, x, z)) { bits.push({ k: 'hydrant', x, z, yaw: Math.atan2(P.dx, P.dz), s: 1 }); hyd++; }
+	}
+	return { trees, lamps, bits };
 }
 
 /** The ground's speckle: grass, seen from a car. White-ish, so the ground's own colour shows through it. */
