@@ -39,8 +39,10 @@ export function planShops(plan, P, taken = []) {
 	const out = [], put = (id, who, title, says, kind, sex, look) => { const b = pick(kind); if (b < 0) return; const d = doorOf(B[b]); out.push(F({ id, who, title, says, b, door: F({ x: d.x, z: d.z }), yaw: B[b].yaw, sex, look: F(look) })); };
 	put('hardware', 'Gus', 'Bucket Hardware', 'Soil, pots, bags and jars', 'shop', 'm', { skin: '#e8bd96', hair: '#b9b3a2', style: 'cap', top: '#c2452d', legs: '#3b4a63', tall: 0.97, wide: 1.14, glasses: true });
 	put('seeds', 'Ray-Ray', 'Ray-Ray', 'Seeds', 'decker', 'm', { skin: '#a9744c', hair: '#17171a', style: 'buzz', top: '#2f3640', legs: '#2a2f38', tall: 1.03, wide: 0.95, glasses: false });
-	// (owner, 2026-12-08: the engineer at the studio is Sokin, not Sokin. His pictures are to come: a plain stand-in until then)
-	put('studio', 'Sokin', 'The Booth', 'Record a song', 'shop', 'm', { skin: '#c99a78', hair: '#2a2320', style: 'buzz', top: '#2f3640', legs: '#3b4a63', tall: 1, wide: 1, glasses: false });
+	// (owner, 2026-12-08: the engineer at the studio is Sokin, not Dez. Made from the owner's pictures of him: long curls
+	// of auburn hair parted in the middle, brown eyes, a white long-sleeved top with a line of small dark lettering on
+	// its chest, blue jeans. The pictures are not kept here)
+	put('studio', 'Sokin', 'The Booth', 'Record a song', 'shop', 'm', { skin: '#e3b596', hair: '#8a4f2c', style: 'curls', eyes: '#5a3d28', brows: '#6b4a30', top: '#eef0f3', word: '#4a3038', legs: '#3f5f8f', shoes: '#e9e6df', tall: 1.03, wide: 0.98, glasses: false });
 	return out;
 }
 

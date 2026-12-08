@@ -40,7 +40,8 @@ export function pedShapes(THREE) {
 // print (blossoms of that colour across the chest); style 'braids' (two long plaits down the
 // front); glasses 'hearts' (heart-shaped tinted ones; lens: their colour); bare (no sleeves at all); crop (the top stops
 // above the waist); shorts; shoes (their colour); badge (an oval mark on the chest); gold (earrings and a bracelet);
-// ink (a tattoo on the upper arm).
+// ink (a tattoo on the upper arm); style 'curls' (long curls parted in the middle, down the back and over each
+// shoulder); word (a line of small lettering across the chest, its colour).
 export function makePerson(THREE, look = {}, sex = 'm') {
 	const L = { skin: '#e8bd96', hair: '#4a3526', style: sex === 'f' ? 'long' : 'short', top: '#4a8fc9', legs: '#3b4a63', tall: 1, wide: 1, glasses: false, skirt: false, ...look };
 	const pos = [], nor = [], col = [], idx = [], c = new THREE.Color(), M = new THREE.Matrix4(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();
@@ -77,6 +78,7 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	const onChest = (x, y) => { const r = hip + (sh - hip) * Math.max(0, Math.min(1, (y - 0.86) / 0.58)); return r * 0.62 * Math.sqrt(Math.max(0.08, 1 - (x / r) * (x / r))) + 0.006; };
 	if (L.crop) add(tube(hip + 0.004, hip + 0.004, 0.1), L.skin, 0, 0.93, 0, 1, 1, 0.62);   // (a band of skin between the top and the waist)
 	if (L.shorts) add(tube(hip + 0.006, hip + 0.004, 0.06), L.legs, 0, 0.87, 0, 1, 1, 0.64);
+	if (L.word) add(slab(0.105, 0.016, 0.006), L.word, 0, 1.3, onChest(0, 1.3) + 0.003);   // (a line of small lettering across the chest: a bar of its colour, no words)
 	if (L.badge) { add(ball(0.08), L.badge, 0, 1.24, onChest(0, 1.24) - 0.004, 1, 0.5, 0.12); add(ball(0.066), L.top, 0, 1.24, onChest(0, 1.24) - 0.001, 1, 0.42, 0.12); add(slab(0.1, 0.022, 0.008), L.badge, 0, 1.24, onChest(0, 1.24) + 0.006); }   // (an oval ring with a bar of the same colour across it: no words)
 	if (L.gold) { for (const s of [-1, 1]) add(ball(0.016), L.gold, s * 0.143, 1.595, 0.005); add(tube(0.05, 0.05, 0.022), L.gold, -AX, 0.885, 0); }
 	// the head, the eyes
@@ -115,11 +117,22 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	}
 	else if (style === 'curly') { cap(0.156, L.hair, 0.5); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; add(ball(0.062), L.hair, Math.sin(a) * 0.115, HY + 0.11 + (i % 2) * 0.03, Math.cos(a) * 0.1 - 0.03); } add(ball(0.07), L.hair, 0, HY + 0.17, -0.02); }
 	else {
-		if (style === 'braids') cap(0.163, L.hair, 0.54, -0.56); else cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);   // (plaited back off the brow: the hairline is higher)
+		if (style === 'braids' || style === 'curls') cap(0.163, L.hair, 0.54, -0.56); else cap(0.158, L.hair, style === 'short' ? 0.5 : 0.55);   // (plaited back off the brow: the hairline is higher)
 		if (style === 'side') add(slab(0.2, 0.05, 0.08), L.hair, 0.04, HY + 0.13, 0.11, 1, 1, 1, 0.3);            // swept across the brow
 		if (style === 'fringe') { add(slab(0.24, 0.05, 0.07), L.hair, 0, HY + 0.105, 0.115, 1, 1, 1, 0.25); for (const s of [-1, 1]) add(slab(0.03, 0.09, 0.12), L.hair, s * 0.135, HY + 0.07, 0.03); }   // cut straight across the brow, and short at the sides
 		if (style === 'braids') { for (const s of [-1, 1]) for (let k = 0; k < 10; k++) { const y = HY - 0.03 - k * 0.048, t = Math.max(0, Math.min(1, (k - 2) / 3)); add(ball(0.034 - k * 0.0012), L.hair, s * (0.132 - t * 0.012), y, -0.035 + t * (onChest(0.12, Math.min(y, 1.42)) + 0.032), 1, 1.15, 1); } }   // (a plait from behind each ear, over the shoulder and down the front)
 		if (style === 'long') { add(slab(0.3, 0.42, 0.09), L.hair, 0, HY - 0.16, -0.12); for (const s of [-1, 1]) add(slab(0.05, 0.3, 0.14), L.hair, s * 0.14, HY - 0.1, -0.04); }
+		if (style === 'curls') {
+			// long curls, parted in the middle: a mass of them down the back to the shoulder blades, and a fall in front of
+			// each shoulder down onto the chest. Each curl is a round, turn about in the hair's colour and a lighter one
+			const light = '#' + new THREE.Color(L.hair).lerp(new THREE.Color('#e8b07a'), 0.3).getHexString(), tone = (k) => (k % 2 ? light : L.hair);
+			for (let k = 0; k < 10; k++) for (const s of [-1, 0, 1]) add(ball(0.062), tone(k + s + 1), s * 0.1 + Math.sin(k * 2.1 + s) * 0.012, HY + 0.03 - k * 0.056, -0.125 - (s ? 0 : 0.02) + Math.min(k, 4) * 0.004, 1.05, 1, 0.8);
+			for (const s of [-1, 1]) for (let k = 0; k < 11; k++) {
+				const y = HY + 0.07 - k * 0.054, t = Math.max(0, Math.min(1, (k - 3) / 2)), wob = Math.sin(k * 1.7 + s) * 0.012;
+				add(ball(0.05 - Math.max(0, k - 7) * 0.004), tone(k), s * (0.148 + wob - t * 0.012), y, 0.005 + t * (onChest(0.14, Math.min(y, 1.42)) + 0.012), 0.9, 1.08, 0.95);
+				if (k > 1 && k < 9) add(ball(0.04), tone(k + 1), s * (0.176 + wob), y - 0.02, -0.045, 1, 1.1, 1);   // (and outside it, behind: the hair is wide)
+			}
+		}
 		if (style === 'bob') { add(slab(0.31, 0.2, 0.1), L.hair, 0, HY - 0.05, -0.11); for (const s of [-1, 1]) add(slab(0.05, 0.2, 0.17), L.hair, s * 0.145, HY - 0.04, -0.03); }
 		if (style === 'tail') { add(ball(0.05), L.hair, 0, HY + 0.07, -0.17); add(tube(0.04, 0.02, 0.3), L.hair, 0, HY - 0.08, -0.2, 1, 1, 1, 0.25); }
 		if (style === 'bun') add(ball(0.075), L.hair, 0, HY + 0.17, -0.09);

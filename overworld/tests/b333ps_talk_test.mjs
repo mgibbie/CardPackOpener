@@ -43,6 +43,7 @@ const shops = SH.planShops(plan, P);
 {
 	const far = (s) => Math.hypot(s.door.x - P.home.door.x, s.door.z - P.home.door.z), hw = shops.find((s) => s.id === 'hardware'), sd = shops.find((s) => s.id === 'seeds');
 	A(shops.length === 3 && shops.some((s) => s.id === 'studio' && s.who === 'Sokin' && plan.buildings[s.b].kind === 'shop' && s.b !== hw.b) && hw && sd && hw.who === 'Gus' && sd.who === 'Ray-Ray' && hw.b !== sd.b && plan.buildings[hw.b].kind === 'shop' && plan.buildings[sd.b].kind === 'decker', 'two people to buy from: Gus at a shop, Ray-Ray on a triple-decker\'s steps');
+	{ const sk = shops.find((s) => s.id === 'studio'); A(sk.sex === 'm' && sk.look.style === 'curls' && sk.look.eyes && sk.look.word && /^#[ef]/.test(sk.look.top) && sk.title === 'The Booth', 'the studio’s engineer is Sokin, made from the owner’s pictures of him (2026-12-08): long curls, a white top with a line of lettering on it', JSON.stringify(sk.look)); }
 	A(shops.every((s) => far(s) >= SH.SHOP.NEAR[0] && far(s) <= SH.SHOP.NEAR[1] && s.b !== P.home.b && !P.restaurants.some((q) => q.b === s.b) && !plan.buildings[s.b].name), 'both a walk from home, and neither at home, at a restaurant or at a landmark', J(shops.map((s) => [s.id, Math.round(far(s))])));
 	const again = SH.planShops(plan, P), moved = SH.planShops(plan, P, [hw.b, sd.b]);
 	A(J(again.map((s) => s.b)) === J(shops.map((s) => s.b)) && moved.every((s) => s.b !== hw.b && s.b !== sd.b), 'the same every time; and never in a building someone lives in');
