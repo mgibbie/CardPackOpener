@@ -179,7 +179,8 @@ export function makePerson(THREE, look = {}, sex = 'm') {
 	{
 		const sleeve = tube(0.045, 0.052, 0.5), hand = ball(0.055), put = (g, colour, y) => { c.set(colour); const at = ap.length / 3, p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { ap.push(p.getX(i), p.getY(i) + y, p.getZ(i)); an.push(n.getX(i), n.getY(i), n.getZ(i)); ac.push(c.r, c.g, c.b); } for (const i of g.index.array) ai.push(i + at); g.dispose(); parts++; };
 		put(sleeve, L.bare ? L.skin : L.top, 0.25);
-		if (L.ink) for (const [x, y, z, r] of [[-0.046, 0.1, 0.012, 0.016], [-0.05, 0.14, -0.004, 0.02], [-0.047, 0.185, 0.014, 0.017], [-0.04, 0.16, 0.03, 0.013], [-0.045, 0.225, 0, 0.012]]) { const g = ball(r); g.scale(0.5, 1, 1); g.translate(x, 0, z); put(g, L.ink, y); }   // (marks on the outside of the upper arm) put(hand, L.skin, 0.54);
+		if (L.ink) for (const [x, y, z, r] of [[-0.046, 0.1, 0.012, 0.016], [-0.05, 0.14, -0.004, 0.02], [-0.047, 0.185, 0.014, 0.017], [-0.04, 0.16, 0.03, 0.013], [-0.045, 0.225, 0, 0.012]]) { const g = ball(r); g.scale(0.5, 1, 1); g.translate(x, 0, z); put(g, L.ink, y); }   // (marks on the outside of the upper arm)
+		put(hand, L.skin, 0.54);   // (its hand. It was lost into the end of the comment above from 2026-12-07 to 2026-12-09: everyone had one hand)
 		if (L.short) { const fore = new THREE.CylinderGeometry(0.047, 0.05, 0.28, 9); fore.scale(1.06, 1, 1.06); put(fore, L.skin, 0.37); }   // (bare below the elbow)
 	}
 	const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.Float32BufferAttribute(ap, 3)); ag.setAttribute('normal', new THREE.Float32BufferAttribute(an, 3)); ag.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3)); ag.setIndex(ai);
