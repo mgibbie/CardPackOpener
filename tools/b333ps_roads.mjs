@@ -3,6 +3,7 @@
 //
 //   node tools/b333ps_roads.mjs pawtucket --fetch            downloads the raw data (Overpass API) to the temp folder, then builds
 //   node tools/b333ps_roads.mjs pawtucket --raw <file.json>  builds from raw data already downloaded
+//   node tools/b333ps_roads.mjs pawtucket --landmarks        writes only the landmarks again, into the map there is
 //   -> b333ps/data/<region>.json   (see b333ps/js/roads.js for its shape)
 //
 // What it does to the real map:
@@ -52,6 +53,9 @@ export const REGIONS = {
 		],
 	},
 };
+// (owner, 2026-12-07: "look up all the landmarks & monuments in these areas so you can model them correctly". The rest
+// of them, looked up: tools/b333ps_landmarks.mjs, with where each fact came from in Plans/B333PS_LANDMARKS.md.)
+import { MORE, MODEL } from './b333ps_landmarks.mjs';
 // class: how big a road is. width in metres of game world (not compressed: a car is a car)
 export const CLASSES = ['motorway', 'primary', 'secondary', 'tertiary', 'residential', 'link'];
 const CLASS_OF = { motorway: 0, trunk: 0, primary: 1, secondary: 2, tertiary: 3, unclassified: 4, residential: 4, motorway_link: 5, trunk_link: 5, primary_link: 5 };
@@ -91,6 +95,18 @@ function nearLine(p, pts) {
 		if (d < best) { best = d; const l = Math.sqrt(l2); dir = [dx / l, dz / l]; }
 	}
 	return { d: best, dir };
+}
+
+/** Where a region's coordinates fall on its map: [x, z] in metres of game world. */
+function placer(region) {
+	const R = REGIONS[region], [lat0, lon0, lat1, lon1] = R.bbox, latC = (lat0 + lat1) / 2, lonC = (lon0 + lon1) / 2, S = R.scale;
+	return (lat, lon) => [(lon - lonC) * Math.cos(latC * Math.PI / 180) * 111320 * S, -(lat - latC) * 110540 * S];
+}
+/** A region's landmarks, as the map file has them: { name, kind, x, z } and whatever else its row says (m: its model,
+ * landmarks.js; face: the way its front faces, a compass bearing; prop / along: citymap.js). */
+export function landmarksOf(region) {
+	const place = placer(region), r1 = (v) => Math.round(v * 10) / 10;
+	return [...REGIONS[region].landmarks, ...(MORE[region] || [])].map(([name, lat, lon, kind, more]) => { const p = place(lat, lon); return { name, kind, x: r1(p[0]), z: r1(p[1]), ...(more || {}), ...((MODEL[region] || {})[name] || {}) }; });
 }
 
 /** Raw OpenStreetMap JSON -> our map of the region. Pure: the same raw data gives the same map. */
@@ -169,13 +185,15 @@ export function build(region, raw) {
 		source: '© OpenStreetMap contributors. Made from OpenStreetMap data, available under the Open Database License (ODbL): openstreetmap.org/copyright',
 		classes: CLASSES, width: WIDTH, nodes, edges: out,
 		rivers: rivers.map((p) => p.map((q) => [r1(q[0]), r1(q[1])]).flat()),
-		landmarks: R.landmarks.map(([name, lat, lon, kind]) => { const p = place(lat, lon); return { name, kind, x: r1(p[0]), z: r1(p[1]) }; }),
+		landmarks: landmarksOf(region),
 	};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const region = process.argv[2];
-	if (!REGIONS[region]) { console.error('usage: node tools/b333ps_roads.mjs <' + Object.keys(REGIONS).join('|') + '> --fetch | --raw <file>'); process.exit(2); }
+	// --landmarks: only the landmarks are written again (the streets in the file are left exactly as they are)
+	if (REGIONS[region] && process.argv.includes('--landmarks')) { const f = path.join(ROOT, 'b333ps/data', region + '.json'), map = JSON.parse(fs.readFileSync(f, 'utf8')); map.landmarks = landmarksOf(region); fs.writeFileSync(f, JSON.stringify(map)); console.log(map.name + ': ' + map.landmarks.length + ' landmarks -> ' + path.relative(ROOT, f)); process.exit(0); }
+	if (!REGIONS[region]) { console.error('usage: node tools/b333ps_roads.mjs <' + Object.keys(REGIONS).join('|') + '> --fetch | --raw <file> | --landmarks'); process.exit(2); }
 	const rawAt = process.argv.indexOf('--raw'), file = rawAt > 0 ? process.argv[rawAt + 1] : path.join(os.tmpdir(), 'b333ps-osm-' + region + '.json');
 	if (process.argv.includes('--fetch')) await fetchRaw(region, file);
 	const map = build(region, JSON.parse(fs.readFileSync(file, 'utf8')));

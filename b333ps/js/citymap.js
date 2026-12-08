@@ -12,12 +12,14 @@
 //                     three floors of pastel siding under a pitched roof) | a landmark's kind ('mill', 'hall' ...)
 //                     yaw: its own +Z points away from its street (its front is at -Z); hx along the street, hz back
 //                     from it, hy up (all half sizes)
+//   plan.props [{ x, z, yaw, hx, hy, hz, name, model }]   landmarks nothing can hit (a bridge's arches): drawn, named, not solid
 //   plan.walls [{ x, z, yaw, hx, hy, hz, kind }]   'rail' along a bridge. (The river had banks that kept a car out of the
 //       water. Owner, 2026-12-04: a car that drives at the river goes in. water.js; the banks are gone.)
 //   plan.marks [{ x, z }]   plan.start { x, z, yaw }   plan.riverHalf
 //   const solids = buildCity(Rapier, world, plan)   the ground, the edge of the map, and a collider for each of those
 import { nearest, pointAt, route, nodeNear } from './roads.js';
 import { rng } from './rig.js';
+import { MODELS } from './landmarks.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
@@ -68,11 +70,19 @@ export function planCity(R, seed = 401, opts = {}) {
 	const add = (b) => { buildings.push(b); const key = Math.floor(b.x / CELL) + ',' + Math.floor(b.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(b); return b; };
 
 	// ---- the landmarks first, each as near its real place as there is room (a little further out each try)
-	for (const l of R.landmarks) {
-		const size = LANDMARK[l.kind]; if (!size) continue;
-		const n = nearest(R, l.x, l.z, 200), yaw0 = n ? Math.atan2(-n.dz * n.side, n.dx * n.side) : 0;   // (facing the nearest street)
-		search: for (let ring = 0; ring < 14; ring++) for (let k = 0; k < Math.max(1, ring * 6); k++) {
-			const a = k / Math.max(1, ring * 6) * Math.PI * 2, b = { x: l.x + Math.cos(a) * ring * 7, z: l.z + Math.sin(a) * ring * 7, yaw: yaw0, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name };
+	// (one with a model of its own, landmarks.js, is that model's size. `face`: the way its front really faces, as a compass
+	// bearing; else it faces the nearest street. A `prop` is a thing nothing can hit, which stands exactly where it really
+	// is, in the river or over a road: a bridge's arches, a drawbridge left open. `along`: a prop that lies along its road;
+	// `beside`: one that lies beside its road, that many metres from its edge, on the side it really is)
+	const props = [];
+	// (the biggest first: a statue finds room where a stadium has been put, not the other way about)
+	const areaOf = (l) => { const z = l.m && MODELS[l.m] ? MODELS[l.m].size : LANDMARK[l.kind]; return z ? z[0] * z[2] : 0; };
+	for (const l of R.landmarks.map((q, i) => ({ q, i })).sort((a, b) => areaOf(b.q) - areaOf(a.q) || a.i - b.i).map((o) => o.q)) {
+		const M = l.m ? MODELS[l.m] : null, size = M ? M.size : LANDMARK[l.kind]; if (!size) continue;
+		const n = nearest(R, l.x, l.z, 200), yaw0 = l.face != null ? -l.face * Math.PI / 180 : n ? (l.along || l.beside != null ? Math.atan2(n.dx, n.dz) + Math.PI / 2 : Math.atan2(-n.dz * n.side, n.dx * n.side)) : 0;   // (facing the nearest street)
+		if (l.prop) { const sgn = n && (l.x - n.x) * -n.dz + (l.z - n.z) * n.dx < 0 ? -1 : 1, off = l.beside != null && n ? R.edges[n.e].w / 2 + l.beside + size[2] : 0, at = l.along && n ? { x: n.x, z: n.z } : off ? { x: n.x - n.dz * sgn * off, z: n.z + n.dx * sgn * off } : l, p = { x: at.x, z: at.z, yaw: yaw0, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name, model: l.m }; props.push(p); if (M && M.keep !== false) { const key = Math.floor(p.x / CELL) + ',' + Math.floor(p.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(p); } continue; }
+		search: for (let ring = 0; ring < 15; ring++) for (const turn of ring < 3 || l.face != null ? [0] : [0, Math.PI / 2, -Math.PI / 2]) for (let k = 0; k < Math.max(1, ring * 6); k++) {
+			const a = k / Math.max(1, ring * 6) * Math.PI * 2, b = { x: l.x + Math.cos(a) * ring * 7, z: l.z + Math.sin(a) * ring * 7, yaw: yaw0 + turn, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name, ...(M ? { model: l.m } : {}) };
 			if (fits(b)) { add(b); break search; }
 		}
 	}
@@ -116,7 +126,7 @@ export function planCity(R, seed = 401, opts = {}) {
 		const last = marks.length ? marks[marks.length - 1] : start, d = Math.hypot(m.x - last.x, m.z - last.z);
 		if (d > 180 && d < 620 && river(m.x, m.z) > CITY.RIVER_HALF + 8) marks.push(m);
 	}
-	return { buildings, walls, marks, start, riverHalf: CITY.RIVER_HALF, seed };
+	return { buildings, props, walls, marks, start, riverHalf: CITY.RIVER_HALF, seed };
 }
 
 /** Potholes: in a lane of an ordinary street, apart from each other, and none near the points in `clear`. */
