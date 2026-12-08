@@ -1,6 +1,6 @@
 {
  "v": 1,
- "source": "The artist's own releases, as listed on his YouTube topic channel (2026-12-06).",
+ "source": "The artist's own releases, as listed on his YouTube topic channel (2026-12-06), and the songs he is on from Hearteyez's (2026-12-08).",
  "starter_album": "YARYAR",
  "songs": [
   {
@@ -1119,6 +1119,485 @@
    ],
    "album": "JAGUAR",
    "secs": 96,
+   "date": "20261203"
+  },
+  {
+   "id": "6QITmqAVx9g",
+   "title": "Batman or Halo",
+   "feat": [
+    "Hearteyez",
+    "Sokin",
+    "Big Backwoods"
+   ],
+   "album": "Grove",
+   "secs": 262,
+   "date": "20260331"
+  },
+  {
+   "id": "udJhGftSoxk",
+   "title": "Different Kinda Lost",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Grove",
+   "secs": 114,
+   "date": "20260331"
+  },
+  {
+   "id": "B_Sjtn68Rsc",
+   "title": "Master Plan",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Grove",
+   "secs": 221,
+   "date": "20260331"
+  },
+  {
+   "id": "WxGOPGVMWBw",
+   "title": "Top Speed",
+   "feat": [
+    "Hearteyez",
+    "Nate@Nite"
+   ],
+   "album": "Grove",
+   "secs": 111,
+   "date": "20260331"
+  },
+  {
+   "id": "8TWbvHIJFRk",
+   "title": "Forest for the Trees",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Forest for the Trees",
+   "secs": 142,
+   "date": "20260615"
+  },
+  {
+   "id": "hK42cKao33I",
+   "title": "Fully Executable Poetry",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Fully Executable Poetry",
+   "secs": 114,
+   "date": "20260625"
+  },
+  {
+   "id": "JAAt_AHDiNY",
+   "title": "Close Enough",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Real Life",
+   "secs": 181,
+   "date": "20260731"
+  },
+  {
+   "id": "I9yYHmoK4hs",
+   "title": "Old Crib",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Real Life",
+   "secs": 130,
+   "date": "20260731"
+  },
+  {
+   "id": "5HhqNERJZNo",
+   "title": "Real Life",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Real Life",
+   "secs": 205,
+   "date": "20260731"
+  },
+  {
+   "id": "_JIWkRLwo9w",
+   "title": "Road Rash",
+   "feat": [
+    "Hearteyez",
+    "Nel Fuoco"
+   ],
+   "album": "Real Life",
+   "secs": 244,
+   "date": "20260731"
+  },
+  {
+   "id": "6A23IKkO3EM",
+   "title": "Malarkey",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Malarkey",
+   "secs": 155,
+   "date": "20260801"
+  },
+  {
+   "id": "wQstkEbrTw0",
+   "title": "Mega Fried",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Mega Fried",
+   "secs": 232,
+   "date": "20260802"
+  },
+  {
+   "id": "TWjDHcYxBAY",
+   "title": "geek lore mp3",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "geek lore mp3",
+   "secs": 209,
+   "date": "20260803"
+  },
+  {
+   "id": "TH4ALalm1JY",
+   "title": "Wheel of Fortune",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Wheel of Fortune",
+   "secs": 181,
+   "date": "20260805"
+  },
+  {
+   "id": "GoouXArMjBc",
+   "title": "Splash",
+   "feat": [
+    "Hearteyez",
+    "HimLahey"
+   ],
+   "album": "Splash",
+   "secs": 151,
+   "date": "20260806"
+  },
+  {
+   "id": "IfeumBYYWLg",
+   "title": "1939",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "1939",
+   "secs": 155,
+   "date": "20260809"
+  },
+  {
+   "id": "33uuxlpbt3E",
+   "title": "Ron Swanson",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Ron Swanson",
+   "secs": 150,
+   "date": "20260810"
+  },
+  {
+   "id": "fvhp1pwxzbk",
+   "title": "100 Ways 2 Moe",
+   "feat": [
+    "Hearteyez",
+    "HimLahey",
+    "Hiker"
+   ],
+   "album": "Feel Like I'm HimLahey",
+   "secs": 113,
+   "date": "20261203"
+  },
+  {
+   "id": "95KuonDUaiE",
+   "title": "Bouyant Shaboing",
+   "feat": [
+    "Hearteyez",
+    "HimLahey"
+   ],
+   "album": "Feel Like I'm HimLahey",
+   "secs": 97,
+   "date": "20261203"
+  },
+  {
+   "id": "6nhdk2TcVJI",
+   "title": "I'm Fine",
+   "feat": [
+    "Hearteyez",
+    "HimLahey",
+    "Hiker"
+   ],
+   "album": "Feel Like I'm HimLahey",
+   "secs": 176,
+   "date": "20261203"
+  },
+  {
+   "id": "mWkJiWcPNec",
+   "title": "In My iMessage",
+   "feat": [
+    "Hearteyez",
+    "HimLahey",
+    "Big Backwoods"
+   ],
+   "album": "Feel Like I'm HimLahey",
+   "secs": 258,
+   "date": "20261203"
+  },
+  {
+   "id": "vRiJHuADzHE",
+   "title": "Party Rockers",
+   "feat": [
+    "Hearteyez",
+    "HimLahey",
+    "Hiker"
+   ],
+   "album": "Feel Like I'm HimLahey",
+   "secs": 230,
+   "date": "20261203"
+  },
+  {
+   "id": "En7td4G51-g",
+   "title": "Ancient Geek Lore Prophecy",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 155,
+   "date": "20261203"
+  },
+  {
+   "id": "QbjNTzfXqoc",
+   "title": "Dead Plants",
+   "feat": [
+    "Hearteyez",
+    "Lil Grand"
+   ],
+   "album": "Forte",
+   "secs": 195,
+   "date": "20261203"
+  },
+  {
+   "id": "574vXQtR8MM",
+   "title": "Extra Rare",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 134,
+   "date": "20261203"
+  },
+  {
+   "id": "sY9bPQ1MvNk",
+   "title": "Glitchin Thru Da Wall",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 116,
+   "date": "20261203"
+  },
+  {
+   "id": "8mbMpHmtKKw",
+   "title": "Nothing Into Something",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 110,
+   "date": "20261203"
+  },
+  {
+   "id": "X8zOBrJDExA",
+   "title": "Safari Mode",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 107,
+   "date": "20261203"
+  },
+  {
+   "id": "ZPbB1-rRvVc",
+   "title": "Screw Loose",
+   "feat": [
+    "Hearteyez",
+    "Sokin",
+    "Nel Fuoco"
+   ],
+   "album": "Forte",
+   "secs": 205,
+   "date": "20261203"
+  },
+  {
+   "id": "MflRefZbaKM",
+   "title": "Start Trippin",
+   "feat": [
+    "Hearteyez",
+    "Drizx"
+   ],
+   "album": "Forte",
+   "secs": 126,
+   "date": "20261203"
+  },
+  {
+   "id": "_8SIBg320AM",
+   "title": "Still Got More 2 Say",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 130,
+   "date": "20261203"
+  },
+  {
+   "id": "TKnpd723Vec",
+   "title": "Trogdor",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Forte",
+   "secs": 130,
+   "date": "20261203"
+  },
+  {
+   "id": "Kjurwi9e2b4",
+   "title": "Art Dimension",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Worst Guys",
+   "secs": 88,
+   "date": "20261203"
+  },
+  {
+   "id": "AR45l-stR8A",
+   "title": "Artemis",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 101,
+   "date": "20261203"
+  },
+  {
+   "id": "I0e_GiSrTRM",
+   "title": "Artillery",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 99,
+   "date": "20261203"
+  },
+  {
+   "id": "0966E5le1GM",
+   "title": "Culdesac",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 125,
+   "date": "20261203"
+  },
+  {
+   "id": "NkU3t4jrmkc",
+   "title": "Empire Earth",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Worst Guys",
+   "secs": 159,
+   "date": "20261203"
+  },
+  {
+   "id": "doF-h7_Me0I",
+   "title": "Everything Will Change",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 143,
+   "date": "20261203"
+  },
+  {
+   "id": "DTQyF1QNacM",
+   "title": "Myriad",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 167,
+   "date": "20261203"
+  },
+  {
+   "id": "y0-4H_rUoHs",
+   "title": "Mystified",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Worst Guys",
+   "secs": 104,
+   "date": "20261203"
+  },
+  {
+   "id": "oUHSdvWCB1I",
+   "title": "Stadiums",
+   "feat": [
+    "Hearteyez",
+    "Hiker"
+   ],
+   "album": "Worst Guys",
+   "secs": 131,
+   "date": "20261203"
+  },
+  {
+   "id": "Rpj9MT9zIDw",
+   "title": "Star Fox",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 121,
+   "date": "20261203"
+  },
+  {
+   "id": "oD8EzC-SMZU",
+   "title": "Symphony",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 119,
+   "date": "20261203"
+  },
+  {
+   "id": "c65tzMnHTUI",
+   "title": "Tweaking For A Week",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 128,
+   "date": "20261203"
+  },
+  {
+   "id": "5f77WOVmlAg",
+   "title": "Worst Guys",
+   "feat": [
+    "Hearteyez"
+   ],
+   "album": "Worst Guys",
+   "secs": 110,
    "date": "20261203"
   }
  ]

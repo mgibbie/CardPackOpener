@@ -15,14 +15,14 @@ const J = JSON.stringify;
 
 {
 	const ids = new Set(cat.all.map((s) => s.id));
-	A(cat.all.length === 127 && ids.size === 127 && cat.all.every((s) => /^[A-Za-z0-9_-]{11}$/.test(s.id) && s.title && s.secs > 30 && s.secs < 900 && !/\(feat\./.test(s.title)), '127 songs, each with its own id, a title (the featured names kept apart from it) and a length');
+	A(cat.all.length === 172 && ids.size === 172 && cat.all.every((s) => /^[A-Za-z0-9_-]{11}$/.test(s.id) && s.title && s.secs > 30 && s.secs < 900 && !/\(feat\./.test(s.title)), '172 songs (127 of his own releases, and the 45 he is on from the releases of Hearteyez, owner 2026-12-08), each with its own id, a title (the featured names kept apart from it) and a length');
 	A(json.starter_album === 'YARYAR' && cat.starters.length === 7 && cat.starters.every((s) => s.album === 'YARYAR' && !s.feat.length) && J(cat.starters.map((s) => s.title).sort()) === J(['BigHeadEvilGenius', 'HighwayAnxiety', 'IMAGOOFYGOOBER', 'MONEYBALL', 'SchittsCreek', 'SecondCuppa', 'TheFiverDriver']), 'the starting songs are the seven of the YARYAR album (owner, 2026-12-06)', J(cat.starters.map((s) => s.title)));
-	A(cat.solo.length + cat.feats.length + cat.starters.length === 127 && cat.solo.length === 84 && cat.feats.length === 36 && cat.solo.every((s) => !s.feat.length) && cat.feats.every((s) => s.feat.length >= 1 && s.feat.length <= SG.CREW), 'the rest are to record: 84 of his own, and 36 with friends on them (never more friends than fit in the car)');
+	A(cat.solo.length + cat.feats.length + cat.starters.length === 172 && cat.solo.length === 84 && cat.feats.length === 81 && cat.solo.every((s) => !s.feat.length) && cat.feats.every((s) => s.feat.length >= 1 && s.feat.length <= SG.CREW), 'the rest are to record: 84 of his own, and 81 with friends on them (never more friends than fit in the car)');
 	{
 		// owner, 2026-12-07: seven collaborators (six, then Nate@Nite: "get rid of him too") are not in the game; their songs are his own
 		const raw = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../b333ps/data/songs.json'), 'utf8')).songs, theirs = raw.filter((s) => (s.feat || []).some((n) => SG.SOLO_ONLY.includes(n))), named = cat.all.filter((s) => s.feat.some((n) => SG.SOLO_ONLY.includes(n)));
 		const only = theirs.filter((s) => s.feat.every((n) => SG.SOLO_ONLY.includes(n))).map((s) => s.id), jag = cat.all.find((s) => s.title === 'Jaguar'), hadSomeone = new Set(raw.filter((s) => (s.feat || []).length).map((s) => s.id));
-		A(SG.SOLO_ONLY.length === 7 && SG.SOLO_ONLY.includes('Nate@Nite') && theirs.length === 9 && named.length === 0 && !cat.artists.some((n) => SG.SOLO_ONLY.includes(n)) && only.length === 8 && only.every((id) => cat.solo.some((s) => s.id === id)) && J(jag.feat) === J(['Hearteyez']), 'the seven collaborators who are not in the game are named on no song and are nobody to pick up: the eight songs with only them are his own, and Jaguar needs Hearteyez alone', J([theirs.length, named.map((s) => s.title), only.length, jag.feat]));
+		A(SG.SOLO_ONLY.length === 12 && SG.SOLO_ONLY.includes('Nate@Nite') && SG.SOLO_ONLY.includes('HimLahey') && theirs.length === 20 && named.length === 0 && !cat.artists.some((n) => SG.SOLO_ONLY.includes(n)) && only.length === 8 && only.every((id) => cat.solo.some((s) => s.id === id)) && J(jag.feat) === J(['Hearteyez']), 'the twelve collaborators who are not in the game (seven, and the five on the songs of Hearteyez) are named on no song and are nobody to pick up: the eight songs with only them are his own, and Jaguar needs Hearteyez alone', J([theirs.length, named.map((s) => s.title), only.length, jag.feat]));
 		A(cat.solo.slice(0, 76).every((s) => !hadSomeone.has(s.id)) && J(cat.solo.slice(76).map((s) => s.id)) === J(only) && SG.nextFor(cat, new Set([...cat.starters, ...cat.solo.slice(0, 76)].map((s) => s.id)), []).id === only[0], 'those eight come after the songs that were always his own (a save that counted its solo songs still means the same ones), and are recorded alone', J(cat.solo.slice(74).map((s) => s.title)));
 	}
 	A(J(cat.artists) === J(['Hearteyez', 'Hiker', 'Nel Fuoco']) && cat.artists[0] === 'Hearteyez' && cat.artists[1] === 'Hiker' && cat.feats.every((s) => s.feat.every((n) => cat.artists.includes(n))), 'three friends are on his songs, Hearteyez on the most', J(cat.artists));
@@ -48,11 +48,11 @@ const J = JSON.stringify;
 	A(part === null && whole && whole.id === three.id, '"' + three.title + '" has three friends on it: two of them are not enough, all three are');
 	const nate = SG.nextFor(cat, new Set([...got, ...cat.feats.filter((s) => s.feat.includes('Nel Fuoco')).map((s) => s.id)]), ['Nel Fuoco']);
 	A(nate && !nate.feat.length, 'a friend with nothing left to record does not stop a session: it is one of his own');
-	A(SG.leftWith(cat, got, 'Hearteyez') === 32 && SG.leftWith(cat, got, 'Nel Fuoco') === 5 && SG.leftWith(cat, got, 'Nate@Nite') === 0 && SG.leftWith(cat, got, 'Nuly') === 0 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 32 with Hearteyez, five with Nel Fuoco, none with someone who is not in the game');
+	A(SG.leftWith(cat, got, 'Hearteyez') === 77 && SG.leftWith(cat, got, 'Nel Fuoco') === 7 && SG.leftWith(cat, got, 'Nate@Nite') === 0 && SG.leftWith(cat, got, 'Nuly') === 0 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 77 with Hearteyez, seven with Nel Fuoco, none with someone who is not in the game');
 	// every featured song can be recorded by bringing its friends
 	let g = new Set(got), n = 0; for (const s of cat.feats) { const next = SG.nextFor(cat, g, s.feat); if (next && next.feat.length) { g.add(next.id); n++; } }
 	for (let i = 0; i < 90; i++) { const next = SG.nextFor(cat, g, []); if (next) g.add(next.id); }
-	A(g.size === 127, 'bringing the right friends, and coming alone, every one of the 127 can be recorded', J([n, g.size]));
+	A(g.size === 172, 'bringing the right friends, and coming alone, every one of the 172 can be recorded', J([n, g.size]));
 }
 {
 	// where the friends wait, and what they say
