@@ -7,7 +7,7 @@
 //   R.edges [{ a, b, name, cls, oneway, bridge, w, pts: [[x, z]...], cum: [...], len }]
 //                                                 a road between two junctions. cls: 0 motorway .. 5 link (R.classes);
 //                                                 w: its width in metres; oneway: only from a to b
-//   R.half [hx, hz]  R.rivers [[[x, z, half its width there]...]]  R.landmarks [{ name, kind, x, z }]  R.source (the map's credit: show it)
+//   R.half [hx, hz]  R.rivers [[[x, z, half its width there]...]]  R.ponds, R.greens (land.js)  R.landmarks [{ name, kind, x, z }]  R.source (the map's credit: show it)
 //   nearest(R, x, z, max)   -> { e, d, at, x, z, dx, dz, side } | null    the closest point of any road within max metres
 //                              (at: metres along edge e from its a end; dx, dz: which way the road runs there;
 //                               side: +1 if the point is on the road's right, going from a to b)
@@ -37,7 +37,10 @@ export function loadRoads(json) {
 	// (each point of a river: [x, z, half the water's width there]. tools/b333ps_rivers.mjs measured the widths from the
 	// real banks; a map without them has every river RIVER_HALF either side of its line, as they all once were)
 	const rivers = (json.rivers || []).map((r, i) => { const pts = [], wide = (json.banks || [])[i] || []; for (let k = 0; k < r.length; k += 2) pts.push([r[k], r[k + 1], wide[k / 2] || RIVER_HALF]); return pts; });
-	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
+	// (the ponds and the greens, land.js: each outline as its points. tools/b333ps_land.mjs put them in the map)
+	const outline = (p) => { const pts = []; for (let k = 0; k < p.length; k += 2) pts.push([p[k], p[k + 1]]); return pts; };
+	const ponds = (json.ponds || []).map(outline), greens = (json.greens || []).map((g) => ({ k: g.k, s: g.s || '', pts: outline(g.p) }));
+	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, ponds, greens, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
 }
 
 export function nearest(R, x, z, max = 60) {

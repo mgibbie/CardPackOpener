@@ -23,6 +23,7 @@ import { bankDist } from './water.js';
 import { rng } from './rig.js';
 import { MODELS } from './landmarks.js';
 import { STOCK, styleAt, sizeOf } from './homes.js';
+import { greenAt } from './land.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
@@ -54,13 +55,16 @@ export function planCity(R, seed = 401, opts = {}) {
 	const river = (x, z) => bankDist(R, x, z);   // (metres to the water's edge: the rivers are as wide as the real ones, water.js)
 	const near = (b) => { const out = [], cx = Math.floor(b.x / CELL), cz = Math.floor(b.z / CELL); for (let gx = cx - 2; gx <= cx + 2; gx++) for (let gz = cz - 2; gz <= cz + 2; gz++) for (const o of hash.get(gx + ',' + gz) || []) out.push(o); return out; };
 	/** Is there room for it: clear of every road, the river, the map's edge and what is already built? */
-	function fits(b) {
+	// (green: a house or a shop is not built in a park, a cemetery, a playing field or a wood, land.js. A landmark may
+	// stand in one: the mill in its park, the statue on its green)
+	function fits(b, green = false) {
 		if (Math.abs(b.x) + Math.max(b.hx, b.hz) > R.half[0] - CITY.EDGE || Math.abs(b.z) + Math.max(b.hx, b.hz) > R.half[1] - CITY.EDGE) return false;
 		const C = corners(b.x, b.z, b.yaw, b.hx, b.hz), pts = [[b.x, b.z], ...C, ...C.map((p, i) => [(p[0] + C[(i + 1) % 4][0]) / 2, (p[1] + C[(i + 1) % 4][1]) / 2])];
 		for (const [px, pz] of pts) {
 			const n = nearest(R, px, pz, 30);
 			if (n && n.d < R.edges[n.e].w / 2 + CITY.CLEAR) return false;
 			if (river(px, pz) < 3) return false;
+			if (green && greenAt(R, px, pz)) return false;
 		}
 		for (const o of near(b)) if (overlaps(b, o, CITY.GAP)) return false;
 		return true;
@@ -108,7 +112,7 @@ export function planCity(R, seed = 401, opts = {}) {
 				const P = pointAt(R, e.i, s + wide / 2), off = e.w / 2 + CITY.SIDEWALK + back + deep / 2;
 				// (the road's right, going its way, is (-dz, dx). A building's own +Z points away from its street, so its front, at -Z, faces it)
 				const b = { x: P.x - P.dz * side * off, z: P.z + P.dx * side * off, yaw: Math.atan2(-P.dz * side, P.dx * side), hx: wide / 2, hy: floors * CITY.FLOOR / 2 + (shop ? 0.4 : 0), hz: deep / 2, kind: shop ? 'shop' : 'decker', style, tone: Math.floor(r() * 6), street: e.name, ...(back ? { back: Math.round(back * 100) / 100 } : {}) };
-				if (fits(b)) { add(b); s += wide + gap; } else s += 4;
+				if (fits(b, true)) { add(b); s += wide + gap; } else s += 4;
 			}
 		}
 	}

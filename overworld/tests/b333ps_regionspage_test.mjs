@@ -166,7 +166,7 @@ try {
 	A(J(g2) === J([true, true]) && await ready('eastprov'), 'at Reliable 1 both roads are open; Route 114 South loads East Providence');
 	await sleep(600);
 	const ep = await F(() => { const C = window.__b333psCity, p = C.car.pose(); return { came: C.cameBy, title: document.title, holes: C.holes.length, rest: C.places.restaurants.map((q) => q.name), buildings: C.plan.buildings.length, gates: C.gates.map((q) => q.to + ':' + q.says), y: p.y, traffic: C.traffic.cars.length, calls: C.frames().calls }; });
-	A(ep.came === 'pawtucket' && /East Providence/.test(ep.title) && ep.holes === 46 && ep.rest.length === 17 && ep.rest.includes("Miller's Roast Beef") && ep.buildings > 1500 && J(ep.gates) === J(['providence:I-195 West', 'pawtucket:Route 114 North']) && ep.y < 1.2 && ep.traffic <= 18, 'East Providence: its 17 restaurants, 46 potholes, little traffic, and roads to Providence and back to Pawtucket', J(ep));
+	A(ep.came === 'pawtucket' && /East Providence/.test(ep.title) && ep.holes === 46 && ep.rest.length === 17 && ep.rest.includes("Miller's Roast Beef") && ep.buildings > 1400 && J(ep.gates) === J(['providence:I-195 West', 'pawtucket:Route 114 North']) && ep.y < 1.2 && ep.traffic <= 18, 'East Providence: its 17 restaurants, 46 potholes, little traffic, and roads to Providence and back to Pawtucket', J(ep));
 	await shot('regions_eastprov');
 	await toGate('providence');
 	A(await ready('providence') && await F(() => window.__b333psCity.cameBy === 'eastprov' && window.__b333psCity.gates.every((g) => g.open)), 'I-195 West: from East Providence into Providence, where the bridge comes in');

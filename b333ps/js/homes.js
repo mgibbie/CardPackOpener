@@ -55,7 +55,7 @@ export const STOCK = Object.freeze({
 		zones: [
 			{ at: 'Kennedy Plaza', r: 300, shops: [['office', 5], ['block', 3]] },
 			{ at: 'Grace Church', r: 170, shops: [['block', 6], ['office', 1]] },
-			{ at: 'The Innovation Center', r: 230, homes: [['two', 2], ['decker', 2]], shops: [['loft', 6], ['block', 1]] },
+			{ at: 'The Innovation Center', r: 230, homes: [['two', 2], ['decker', 2]], shops: [['loft', 1]] },   // (all lofts: the district's new parks, land.js, took a good many of the sites a loft had room on)
 			{ at: 'The Old State House', r: 210, homes: [['colonial', 8], ['victorian', 1]] },
 			{ at: 'The Athenaeum', r: 200, homes: [['colonial', 7], ['brick', 2]] },
 			{ at: 'Brown University', r: 300, homes: [['colonial', 4], ['victorian', 3], ['brick', 2]] },

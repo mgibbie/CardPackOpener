@@ -40,7 +40,7 @@ for (const id of ['providence', 'eastprov']) {
 	const want = R.landmarks.filter((l) => !['plaza', 'arch', 'falls'].includes(l.kind) && !l.prop), placed = want.filter((l) => plan.buildings.some((b) => b.name === l.name && Math.hypot(b.x - l.x, b.z - l.z) < 110));
 	A(want.length >= 4 && placed.length === want.length, name + ': every landmark that is a building stands within 110 m of its real place (' + placed.length + ' of ' + want.length + ')', J(want.filter((l) => !placed.includes(l)).map((l) => l.name)));
 	const hit = plan.buildings.filter((b) => { const n = RD.nearest(R, b.x, b.z, 30); return n && n.d < R.edges[n.e].w / 2; }).length;
-	A(plan.buildings.length > 1500 && hit === 0, name + ': ' + plan.buildings.length + ' buildings, none standing in a road', String(hit));
+	A(plan.buildings.length > 1400 && hit === 0, name + ': ' + plan.buildings.length + ' buildings, none standing in a road', String(hit));
 }
 {
 	const names = (id) => new Set(W[id].R.edges.map((e) => e.name));
@@ -173,7 +173,7 @@ A(IDS.every((a) => W[a].gates.every((g) => W[g.to].gates.some((h) => h.to === a)
 // ---------------------------------------------------------------- Pawtucket is as it was
 {
 	const { R, plan, P } = W.pawtucket, old = CM.planCity(R), oldP = OR.planPlaces(R, old);
-	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 2032 && P.restaurants.length === 14, 'Pawtucket: the same 2,032 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
+	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 1898 && P.restaurants.length === 14, 'Pawtucket: the same 1,898 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
