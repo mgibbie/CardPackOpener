@@ -679,7 +679,7 @@ await startDrive({
 		// ---- the studio (booth.js, boothbox.js): songs recorded so far. A session is bought from Dez (shops.js)
 		let cut = save.cut || 0; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && Number.isInteger(c.bag.cut) && c.bag.cut > cut && c.bag.cut < 1e4) cut = c.bag.cut; }
 		// ---- the songs (songs.js): which he has recorded, and which friends are riding with him to the studio
-		const CAT = catalogue(await (await fetch('data/songs.json?v=1')).json().catch(() => ({ songs: [] })));
+		const CAT = catalogue(await (await fetch('data/songs.json?v=2')).json().catch(() => ({ songs: [] })));
 		let songsGot = readSongs(save.songs), crew = []; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { songsGot = readSongs([...songsGot, ...(Array.isArray(c.bag.songs) ? c.bag.songs : [])]); crew = readCrew(c.bag.crew, CAT); } }
 		const gotSongs = () => songsHave(CAT, { cut, songs: songsGot });
 		let tapeOf = () => null;   // (the studio session in hand, for the kept day: a reload goes on with it)

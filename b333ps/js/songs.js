@@ -25,7 +25,9 @@ import { doorOf } from './orders.js';
 import { rng } from './rig.js';
 
 export const CREW = 3;
-export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug', 'Nate@Nite']);
+// (2026-12-08: the songs he is on from Hearteyez's own releases were added. The people on those who are not in the game
+// are treated the same way: Sokin, Big Backwoods, HimLahey, Drizx, Lil Grand. Hearteyez is on every one of them.)
+export const SOLO_ONLY = Object.freeze(['Pro_fess0r', 'JD1', 'Ani Morrissey', 'Nuly', 'YBJ', 'The Hair Plug', 'Nate@Nite', 'Sokin', 'Big Backwoods', 'HimLahey', 'Drizx', 'Lil Grand']);
 const ID = /^[A-Za-z0-9_-]{11}$/;
 export const readSongs = (list) => (Array.isArray(list) ? [...new Set(list.filter((s) => typeof s === 'string' && ID.test(s)))].slice(0, 400) : []);
 export const readCrew = (list, cat) => (Array.isArray(list) ? [...new Set(list.filter((n) => typeof n === 'string' && cat.artists.includes(n)))].slice(0, CREW) : []);
