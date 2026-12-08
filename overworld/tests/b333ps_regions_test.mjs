@@ -173,7 +173,7 @@ A(IDS.every((a) => W[a].gates.every((g) => W[g.to].gates.some((h) => h.to === a)
 // ---------------------------------------------------------------- Pawtucket is as it was
 {
 	const { R, plan, P } = W.pawtucket, old = CM.planCity(R), oldP = OR.planPlaces(R, old);
-	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 2001 && P.restaurants.length === 14, 'Pawtucket: the same 2,001 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
+	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 2039 && P.restaurants.length === 14, 'Pawtucket: the same 2,039 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

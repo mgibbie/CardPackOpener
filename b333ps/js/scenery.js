@@ -69,6 +69,7 @@ const squareOf = (half, n) => (x, z) => Math.max(0, Math.min(n - 1, Math.floor((
 import { alone, heightOf, dress, stripes } from './fronts.js';
 import { shaper } from './shapes.js';
 import { modelOf } from './landmarks.js';
+import { drawHome } from './homes.js';
 /**
  * Everything that stands in the town, and the shadows it throws. The map is cut into squares, and each square is two
  * meshes: what is solid in it (the walls with their rows of windows, the roofs, the shop fronts and porches, the river's
@@ -106,7 +107,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		const st = (a, e, f) => into.shade.push(a[0], y, a[1], e[0], y, e[1], f[0], y, f[1]), hull = hullOf([...Q, ...far]);
 		for (let i = 1; i + 1 < hull.length; i++) st(hull[0], hull[i], hull[i + 1]);
 	};
-	let models = 0;
+	let models = 0, homes = 0;
 	// (a landmark that has a model of its own, landmarks.js: drawn as what it is, not as a block. props: the ones nothing can hit)
 	for (const b of [...buildings, ...props]) {
 		const M = modelOf(b); if (!M) continue;
@@ -116,6 +117,9 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 	for (const b of buildings) {
 		if (modelOf(b)) continue;
 		into = bins[at(b.x, b.z)];
+		// (an ordinary building with a style of its own, homes.js: a triple-decker with its porches, a Cape, a plaza. A
+		// restaurant keeps the look of the place it is, fronts.js)
+		if (b.style && !(look.style && look.style(b))) { const got = drawHome(shaper(kit, b), b); if (got) { doors += got.door; homes++; shadeOf(b, b.hy * 2); continue; } }
 		// (a restaurant has a look of its own, fronts.js: one that stands alone is one storey with its own roof and plain walls)
 		const sty = look.style ? look.style(b) : null, own = alone(sty);
 		const c = Math.cos(b.yaw), s = Math.sin(b.yaw), P = (x, yy, z) => [b.x + x * c + z * s, yy, b.z - x * s + z * c], h = heightOf(sty, b), decker = b.kind === 'decker';
@@ -208,7 +212,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		const bs = geo.boundingSphere; squares.push({ solid, shade, x: bs.center.x, z: bs.center.z, r: bs.radius + (shade ? 20 : 0) });
 	}
 	return {
-		group, squares, material, shadeMaterial, sheet, models, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
+		group, squares, material, shadeMaterial, sheet, models, homes, buildings: buildings.length, trees: trees.length, lamps: lamps.length, doors, awnings,
 		/** Where each street lamp's light is (scenery's evening hangs a glow there). */
 		heads: lamps.map((l) => ({ x: l.x + Math.sin(l.yaw) * 1.6, y: 5.92, z: l.z + Math.cos(l.yaw) * 1.6 })),
 		/** How much the windows glow, 0 (day) to 1. */

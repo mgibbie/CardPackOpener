@@ -8,8 +8,9 @@
 //                     a building there may have
 //   planPotholes(R, n, seed, clear) -> [{ x, z }]   holes in the streets' lanes, none within 120 m of a `clear` point
 //   plan.buildings [{ x, z, yaw, hx, hy, hz, kind, tone, name? }]
-//                     kind: 'shop' (a flat-roofed block on a main street) | 'decker' (a Rhode Island triple-decker:
-//                     three floors of pastel siding under a pitched roof) | a landmark's kind ('mill', 'hall' ...)
+//                     kind: 'shop' (a place of business) | 'decker' (somewhere people live) | a landmark's kind.
+//                     style: what it looks like (homes.js: a triple-decker, a Cape, a brick block, a plaza ...);
+//                     back: how far behind the pavement it stands, when it does
 //                     yaw: its own +Z points away from its street (its front is at -Z); hx along the street, hz back
 //                     from it, hy up (all half sizes)
 //   plan.props [{ x, z, yaw, hx, hy, hz, name, model }]   landmarks nothing can hit (a bridge's arches): drawn, named, not solid
@@ -20,6 +21,7 @@
 import { nearest, pointAt, route, nodeNear } from './roads.js';
 import { rng } from './rig.js';
 import { MODELS } from './landmarks.js';
+import { STOCK, styleAt, sizeOf } from './homes.js';
 
 export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF: 13, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
@@ -51,7 +53,7 @@ function nearLine(x, z, pts) {
 }
 
 export function planCity(R, seed = 401, opts = {}) {
-	const r = rng(seed), buildings = [], hash = new Map(), CELL = 28;
+	const r = rng(seed), buildings = [], hash = new Map(), CELL = 28, stock = STOCK[R.region] || null;
 	const mid = (opts.centre && R.landmarks.find((l) => l.name === opts.centre)) || { x: 0, z: 0 }, townR = opts.downtown || 330, tall = opts.tall == null ? 4 : opts.tall;
 	const river = (x, z) => { let d = Infinity; for (const line of R.rivers) d = Math.min(d, nearLine(x, z, line)); return d; };
 	const near = (b) => { const out = [], cx = Math.floor(b.x / CELL), cz = Math.floor(b.z / CELL); for (let gx = cx - 2; gx <= cx + 2; gx++) for (let gz = cz - 2; gz <= cz + 2; gz++) for (const o of hash.get(gx + ',' + gz) || []) out.push(o); return out; };
@@ -93,13 +95,13 @@ export function planCity(R, seed = 401, opts = {}) {
 			let s = 5 + r() * 6;
 			while (s < e.len - 5) {
 				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x - mid.x, mid0.z - mid.z) < townR, shop = e.cls <= 2 && (downtown || r() < 0.35);
-				const wide = shop ? 10 + r() * 9 : 8 + r() * 2.5, deep = shop ? 10 + r() * 6 : 11 + r() * 3;
-				const floors = shop ? 1 + Math.floor(r() * 2) + (downtown ? Math.floor(r() * tall) : 0) : 3;
+				// (what stands here, and how big: homes.js knows what each part of each town is built of)
+				const style = styleAt(R, stock, shop ? 'shop' : 'decker', mid0.x, mid0.z, r()), { wide, deep, floors, gap, back } = sizeOf(style, r, { downtown, tall });
 				if (s + wide > e.len - 4) break;
-				const P = pointAt(R, e.i, s + wide / 2), off = e.w / 2 + CITY.SIDEWALK + deep / 2;
+				const P = pointAt(R, e.i, s + wide / 2), off = e.w / 2 + CITY.SIDEWALK + back + deep / 2;
 				// (the road's right, going its way, is (-dz, dx). A building's own +Z points away from its street, so its front, at -Z, faces it)
-				const b = { x: P.x - P.dz * side * off, z: P.z + P.dx * side * off, yaw: Math.atan2(-P.dz * side, P.dx * side), hx: wide / 2, hy: floors * CITY.FLOOR / 2 + (shop ? 0.4 : 0), hz: deep / 2, kind: shop ? 'shop' : 'decker', tone: Math.floor(r() * 6), street: e.name };
-				if (fits(b)) { add(b); s += wide + 1.6 + r() * (shop && downtown ? 1.5 : 5); } else s += 4;
+				const b = { x: P.x - P.dz * side * off, z: P.z + P.dx * side * off, yaw: Math.atan2(-P.dz * side, P.dx * side), hx: wide / 2, hy: floors * CITY.FLOOR / 2 + (shop ? 0.4 : 0), hz: deep / 2, kind: shop ? 'shop' : 'decker', style, tone: Math.floor(r() * 6), street: e.name, ...(back ? { back: Math.round(back * 100) / 100 } : {}) };
+				if (fits(b)) { add(b); s += wide + gap; } else s += 4;
 			}
 		}
 	}
