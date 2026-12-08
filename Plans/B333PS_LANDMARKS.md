@@ -43,13 +43,25 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - **What it cost.** Pawtucket has 1,898 buildings (2,032 before: the cemeteries and parks had been streets of houses), Providence 2,525, East Providence 1,478. The towns' layouts shifted again; saves are not touched.
 - **Not done:** an island in a pond or a clearing in a wood (a hole in an outline is not cut out); the paths inside a park; a pond cut off by the map's edge has a shore along the cut. The marking of a field is by its sport and its outline, not from a photograph of it.
 
+## The third wave (owner, 2026-12-08: "Do another pass for more monuments and landmarks")
+
+- **39 more models, 40 more landmarks** (251 in all: Pawtucket 69, Providence 134, East Providence 48), from what the research below still had unbuilt.
+  - Pawtucket: the Kinyon-McDevitt and Beswick buildings, the Summer Street stables, the old Boys Club, the Kennedy tower, the Unknown Soldier's Monument, St. Joseph's church and school, the Slater Cotton, Union Wadding and Gage mills, the burned Conant Thread mills, the paper box factory, the Fifth Ward Wardroom, the Foster-Payne House.
+  - Providence: the Brick Schoolhouse, the Candace Allen House, the Granoff Center, the Engineering Research Center, Wheeler School, the Fox Point Veterans Memorial, the Community Boating Center, the Public Safety Complex, the Purifier House, the rubber works lofts and the arts center on Valley Street, the Richmond Fountain, the lunch wagon by City Hall, the stone machine shop, and three statues (Ebenezer Knight Dexter, Marcus Aurelius, Mayor Doyle).
+  - East Providence: the Red Bridge's east abutment, the gatehouse on its west one, Crook Point's approach viaduct, the empty pedestal in Witherby Park, the parkway overlook, the disused track by the tanks, Providence Country Day School, Whiteknact and Orlo Avenue schools.
+- **From memory, not from a source** (said in each model's comment): the three statues (that they exist, what they are, and where); the look of the Granoff Center, the Engineering Research Center, the Community Boating Center and the Public Safety Complex.
+- **The look was not found, so a plain stand-in was built:** St. Joseph's church (its school is sourced), the Fox Point Veterans Memorial, Providence Country Day School, the two elementary schools (one model for both). Which of the Conant Thread mills still stand was not found either.
+- **Approximate places:** the stables, the Kennedy tower, the Unknown Soldier's Monument, the Slater Cotton, Union Wadding and Gage mills, the stone machine shop, the three statues, the Red Bridge's abutment.
+- **Left out:** the Hope Block (no room near its place: it landed 150 real metres off, in the national memorial's park); the home plate marker at McCoy (the school's building site is on it); the Lonsdale Avenue railway bridge, East Providence's Masonic Temple and Second Baptist Church, the Portuguese and Cape Verdean clubs (standing or look unconfirmed); things named for a business (the hotels, the plazas, the brewery, the children's hospital).
+- The business that runs the lunch wagon is not named.
+
 ## What rests on memory, not on a source
 
 The three references below mark each fact [V] (read in a source that day) or [M] (the researcher's own knowledge). Coordinates, sizes, dates and materials are mostly [V]; paint colours, roof colours and which way a front faces are often [M]. The ones to check against a photograph first: East Providence City Hall (no description found at all), the new East Providence High School's colours, Tockwotton, the Point Street Bridge's green, Hope High School, the Kennedy Plaza bus terminal, the Federal Hill arch's span.
 
 ## The list
 
-### Pawtucket (55)
+### Pawtucket (69)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -108,8 +120,22 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | The Fuller Houses | `fullerhouses` | land |
 | The Phillips wire works | `phillipswire` | land |
 | The First Ward Wardroom | `wardroom` | land |
+| The Kinyon-McDevitt Building | `kinyon` | land |
+| The Beswick Building | `beswick` | land |
+| The Summer Street stables | `stables` | land |
+| The old Boys Club | `boysclub` | land |
+| The Kennedy tower | `kennedytower` | land |
+| The Unknown Soldier's Monument | `unknownsoldier` | monument |
+| St. Joseph's Church and School | `stjosephpawt` | church |
+| The Slater Cotton mill | `slatercotton` | land |
+| The Union Wadding mills | `unionwadding` | land |
+| The Conant Thread mills | `conantruins` | land |
+| The Gage Mill | `gagemill` | land |
+| The paper box factory | `paperbox` | land |
+| The Fifth Ward Wardroom | `wardroom` | land |
+| The Foster-Payne House | `fosterpayne` | land |
 
-### Providence (117)
+### Providence (134)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -230,8 +256,25 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | The Foundry | `foundry` | land |
 | The Sons of Jacob Synagogue | `sonsofjacob` | land |
 | Women & Infants Hospital | `womeninfants` | land |
+| The Brick Schoolhouse | `brickschool` | land |
+| The Candace Allen House | `candaceallen` | land |
+| The Granoff Center | `granoff` | land |
+| The Engineering Research Center | `engineering` | land |
+| Wheeler School | `wheeler` | land |
+| The Fox Point Veterans Memorial | `foxpointvets` | monument |
+| The Community Boating Center | `boatingcenter` | land |
+| The Public Safety Complex | `publicsafety` | land |
+| The Purifier House | `purifierhouse` | land |
+| The rubber works lofts | `rubberlofts` | land |
+| The arts center on Valley Street | `artscenter` | land |
+| The Richmond Fountain | `richmondfountain` | monument |
+| The lunch wagon by City Hall | `lunchwagon` | prop |
+| Ebenezer Knight Dexter | `dexterstatue` | monument |
+| Marcus Aurelius | `marcusaurelius` | monument |
+| Mayor Doyle | `doylestatue` | monument |
+| The stone machine shop | `stoneshop` | land |
 
-### East Providence (39)
+### East Providence (48)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -274,6 +317,15 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | The Narragansett Boat Club | `nbcboathouse` | land |
 | Temple Beth-El | `templebethel` | land |
 | Lincoln School | `lincolnschool` | land |
+| The Red Bridge's abutment | `redbridge` | bridge |
+| The gatehouse at Richmond Square | `gatehouse` | land |
+| Crook Point's viaduct | `crookviaduct` | prop |
+| The empty pedestal in Witherby Park | `witherbybase` | monument |
+| The parkway overlook | `overlook` | monument |
+| The old railway by the tanks | `oldtrack` | prop |
+| Providence Country Day School | `countryday` | land |
+| Whiteknact School | `gradeschool` | land |
+| Orlo Avenue School | `gradeschool` | land |
 
 ---
 

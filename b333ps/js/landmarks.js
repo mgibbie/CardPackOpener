@@ -1132,6 +1132,200 @@ export const MODELS = {
 	} },
 	// Lincoln School: the girls' school's long brick main building (its look is from memory)
 	lincolnschool: { size: [20, 5, 7], top: 16, draw(S) { civic(S, { body: { hx: 20, hz: 6.6, h: 9.6 }, wall: '#a85e48', trim: '#f1efe8', win: { bay: 2.6, floor: 3.2 }, roof: 'hip', up: 2.4, roofCol: SLATE, cupola: { w: 2, h: 2.2, spire: 1.6, cap: 'dome', top: COPPER }, portico: { n: 4, w: 6, h: 5, deep: 1.8, r: 0.28, pedUp: 1.1 } }); } },
+	// ================================================================ the third wave (owner, 2026-12-08: "Do another pass
+	// for more monuments and landmarks"): what the research in Plans/B333PS_LANDMARKS.md still had that was not built,
+	// and a few statues the research had missed (those say "from memory")
+	// ---- Pawtucket
+	// The Kinyon-McDevitt Building, Broad Street at Main: three storeys of brick with sandstone lintels, eleven bays, a
+	// corner tower that has lost its cupola, an Art Deco shop front
+	kinyon: { size: [13, 5, 6], top: 14, draw(S) {
+		S.paint('#9c5540').block(0, 0, 0, 13, 10.2, 6, { bay: 2.3, floor: 3.4 }); S.paint('#c9b89a').slab(0, 10.2, 0, 13.2, 0.45, 6.2); S.paint('#2c3644').slab(0, 0.3, -6.06, 12.4, 2.6, 0.06); S.paint('#d9d2bf').slab(0, 2.9, -6.1, 13, 0.5, 0.1);
+		S.paint('#9c5540').block(-11.6, 0, -4.6, 2.2, 12.6, 2.2, { bay: 2.2, floor: 3.4 }); S.paint('#c9b89a').slab(-11.6, 12.6, -4.6, 2.4, 0.4, 2.4); S.paint('#4a4d52').slab(-11.6, 13, -4.6, 1.9, 0.3, 1.9);
+	} },
+	// The Beswick Building, 1891, on a five-sided lot at the foot of Exchange Street: granite below, brick above
+	beswick: { size: [7, 5, 6], top: 12, draw(S) {
+		const five = [[-7, 5.5], [-7, -3], [-2, -6], [7, -4], [7, 5.5]], side = (i) => [five[i], five[(i + 1) % 5]];
+		S.paint('#3b3f46').plate(five, 10.9); S.paint('#b9b7b0'); for (let i = 0; i < 5; i++) { const [a, b] = side(i); S.beam([a[0], 1.8, a[1]], [b[0], 1.8, b[1]], 0.5, 3.6); }
+		S.paint('#a25a44'); for (let i = 0; i < 5; i++) { const [a, b] = side(i); S.beam([a[0], 7.3, a[1]], [b[0], 7.3, b[1]], 0.5, 7.4); }
+		S.paint('#33475c'); for (let i = 0; i < 5; i++) { const [a, b] = side(i); for (const y of [5.6, 8.9]) S.beam([a[0], y, a[1]], [b[0], y, b[1]], 0.58, 1.1); S.beam([a[0], 1.6, a[1]], [b[0], 1.6, b[1]], 0.58, 2); }
+		S.paint('#b9b7b0'); for (const [x, z] of five) S.slab(x, 0, z, 0.45, 11, 0.45); S.paint('#d6d2c6'); for (let i = 0; i < 5; i++) { const [a, b] = side(i); S.beam([a[0], 11.1, a[1]], [b[0], 11.1, b[1]], 0.8, 0.4); }
+	} },
+	// The Summer Street stables, 21-23 Summer Street: three storeys of red brick under a heavy bracketed metal cornice,
+	// a terracotta band across the front ("How Do The Beasts Groan")
+	stables: { size: [7, 5, 9], top: 12, draw(S) {
+		S.paint('#964a36').block(0, 0, 0, 7, 10.4, 9, { bay: 2.4, floor: 3.4 }); S.paint('#5f6b63').slab(0, 10.4, 0, 7.5, 0.7, 9.4); for (let i = -6; i <= 6; i += 2) S.slab(i, 9.8, -9.2, 0.18, 0.6, 0.3);
+		S.paint('#c98a5c').slab(0, 3.5, -9.05, 5.6, 0.6, 0.05); S.paint('#3a2a20').slab(0, 0, -9.06, 1.8, 3.1, 0.06); S.paint('#4a4d52').slab(0, 11.1, 0, 6.6, 0.15, 8.6);
+	} },
+	// The old Boys Club, 53 East Avenue, 1902: three storeys of flat-roofed brick, plain Georgian Revival (what it is used for now was not found)
+	boysclub: { size: [9, 5, 7], top: 12, draw(S) { civic(S, { body: { hx: 9, hz: 7, h: 10.4 }, wall: '#a4553d', trim: '#e2dccb', win: { bay: 2.6, floor: 3.4 }, base: '#b9b7b0' }); S.paint('#e2dccb').slab(0, 0.9, -7.2, 1.7, 3.6, 0.2).slab(0, 4.5, -7.3, 2.1, 0.35, 0.3); S.paint('#3a2a20').slab(0, 0.9, -7.42, 0.9, 2.6, 0.03); } },
+	// The John F. Kennedy tower, Broad Street, 1963: a nine-storey slab and a five-storey wing; the end walls are poured
+	// concrete, the sides glass and brick (its place is approximate)
+	kennedytower: { size: [16, 13, 6], top: 30, draw(S) {
+		S.paint('#a8674e').block(-4, 0, 0, 11, 27, 5, { bay: 2.8, floor: 3 }); S.paint(CONCRETE); for (const x of [-15.1, 7.1]) S.slab(x, 0, 0, 0.25, 27.6, 5.3); S.slab(-4, 27, 0, 11.3, 0.5, 5.3); S.paint('#7b8087').slab(-4, 27.5, 0, 3, 2, 2);
+		S.paint('#a8674e').block(11.5, 0, 1, 4.5, 15, 4, { bay: 2.8, floor: 3 }); S.paint(CONCRETE).slab(11.5, 15, 1, 4.7, 0.4, 4.2).slab(-4, 0, -5.3, 2.6, 3.2, 0.5);
+	} },
+	// The Unknown Soldier's Monument, Mineral Spring Cemetery, 1902: a bronze Union infantryman at parade rest on a granite shaft
+	unknownsoldier: { size: [1.6, 2, 1.6], top: 7, draw(S) { column(S, { h: 3.2, r: 0.62, base: 1.1, stone: GRANITE, figure: BRONZE, sides: 4, taper: 0.8, figH: 2.1, steps: 2 }); S.paint('#3b3f46').beam([0.3, 5.3, -0.2], [0.34, 7.1, -0.2], 0.05); } },
+	// St. Joseph's, Walcott Street: the church (how it looks was not found: a brick church with a corner tower here) and
+	// beside it the school of 1894, three storeys of hip-roofed brick with terracotta trim
+	stjosephpawt: { size: [17, 6, 10], top: 30, draw(S) {
+		S.paint('#a65a44').block(10, 0, 1, 6.4, 10.2, 7, { bay: 2.6, floor: 3.4 }); S.paint('#c98a5c').slab(10, 3.4, 1, 6.5, 0.25, 7.1).slab(10, 10.2, 1, 6.6, 0.4, 7.2); S.paint(SLATE).hip(10, 10.6, 1, 6.4, 7, 3, 0.5, 0.4); S.paint('#3a2a20').slab(10, 0, -6.06, 1, 2.8, 0.06);
+		S.paint('#a65a44').slab(-6.5, 0, 0, 6, 9, 10); S.paint(SLATE).gable(-6.5, 9, 0, 6, 10, 5.4, { along: 'z', over: 0.4, wall: '#a65a44' }); S.paint('#3d4f7a'); for (let i = 0; i < 5; i++) for (const sx of [-1, 1]) S.slab(-6.5 + sx * 6, 2.2, -8 + i * 4, 0.06, 5, 0.55); S.disc(-6.5, 8.6, -10.05, 1.5, 0, -1);
+		S.paint('#a65a44').block(-11, 0, -9.4, 2.2, 15, 2.2, { bay: 4.4, floor: 5 }); S.paint('#d8d2c4').slab(-11, 15, -9.4, 2.4, 0.3, 2.4); S.paint('#a65a44').slab(-11, 15.3, -9.4, 1.9, 3.2, 1.9); S.paint('#3b3f46'); for (const [dx, dz] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) S.slab(-11 + dx * 1.9, 15.9, -9.4 + dz * 1.9, dx ? 0.06 : 0.8, 2, dz ? 0.06 : 0.8);
+		S.paint(COPPER).cone(-11, 18.5, -9.4, 2.3, 7, 8); S.paint('#5a3a28').slab(-6.5, 0, -10.06, 1.1, 3, 0.06);
+	} },
+	// The Slater Cotton mill (the American File Company's, 1863), Church Hill: two and a half storeys of gable-roofed
+	// brick with a short wing at each end (its place is approximate: the district's middle is what was found)
+	slatercotton: { size: [19, 4, 6], top: 12, draw(S) {
+		mill(S, { hx: 14, hz: 4.6, floors: 2, floor: 3.6, wall: '#964a36', roof: 'gable', up: 3.2, roofCol: SLATE, tower: { x: 0, w: 3.6, h: 3.4, top: SLATE } });
+		for (const sx of [-1, 1]) { S.paint('#964a36').block(sx * 16.4, 0, 2.6, 2.6, 7.2, 5.4, { bay: 2.6, floor: 3.6 }); S.paint(SLATE).gable(sx * 16.4, 7.2, 2.6, 2.6, 5.4, 2.2, { along: 'z', over: 0.3, wall: '#964a36' }); }
+	} },
+	// The Union Wadding mills, off Goff Avenue: two- and three-storey brick blocks joined one to the next, about ten of
+	// them (five here, and a stack; their place is approximate)
+	unionwadding: { size: [22, 5, 10], top: 24, draw(S) {
+		for (const [x, z, hx, hz, fl, c] of [[-13, -3, 8, 5, 3, '#964a36'], [2, -4, 7, 4, 2, '#a25a44'], [15, -2, 6, 6, 3, '#8f4a38'], [-8, 6.5, 10, 3.5, 2, '#a25a44'], [10, 7, 8, 3, 2, '#964a36']]) { S.paint(c).block(x, 0, z, hx, fl * 3.5, hz, { bay: 2.6, floor: 3.5 }); S.paint('#d8d2c4').slab(x, fl * 3.5, z, hx + 0.15, 0.3, hz + 0.15); S.paint('#3b3f46').slab(x, fl * 3.5 + 0.3, z, hx - 0.3, 0.12, hz - 0.3); }
+		stack(S, 3, 2, 23, 1.3, '#9a4b35'); S.paint('#964a36').block(-21, 0, -5.4, 1.8, 13.4, 1.8, { bay: 3.6, floor: 3.5 }); S.paint(SLATE).hip(-21, 13.4, -5.4, 1.8, 1.8, 2.2, 0, 0.25);
+	} },
+	// The Conant Thread mills: most of them burned in March 2020. Cleared lots and heaps of brick, the broken walls of
+	// one mill, and a mill of 1919 that stands yet, its towers castellated (which mills stand was not found)
+	conantruins: { size: [26, 4, 12], top: 19, draw(S) {
+		S.paint('#8a8377').slab(0, 0, 0, 26, 0.08, 12); S.paint('#964a36').block(-14, 0, 3, 10, 13.2, 5.4, { bay: 2.8, floor: 3.3 }); S.paint('#d8d2c4').slab(-14, 13.2, 3, 10.2, 0.3, 5.6);
+		for (const sx of [-1, 1]) { const x = -14 + sx * 9.2; S.paint('#964a36').block(x, 0, -3.6, 2.2, 16.6, 2.2, { bay: 2.2, floor: 3.3 }); S.paint('#d8d2c4'); for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) S.slab(x + dx * 1.8, 16.6, -3.6 + dz * 1.8, 0.4, 0.9, 0.4); }
+		// (the burned mill: its walls stand to different heights, with holes where its windows were)
+		S.paint('#7d4534'); for (const [x, h] of [[4, 6.5], [8, 9.5], [12, 4], [16, 7.5], [20, 2.6]]) S.slab(x, 0, -6, 1.9, h, 0.35); S.slab(22.5, 0, -1, 0.35, 5, 5).slab(3, 0, 2, 0.35, 3, 3);
+		S.paint('#8f5a48'); for (const [x, z, r, h] of [[9, 0, 4, 1.6], [16, 4, 5, 2.1], [6, 7, 3, 1.1], [21, 8, 3.4, 1.3]]) S.cone(x, 0, z, r, h, 6);
+		S.paint('#8d939a'); for (let x = -25.8; x <= 25.8; x += 3.2) S.cyl(x, 0, -11.8, 0.05, 2, 4); for (const y of [0.9, 1.95]) S.beam([-25.8, y, -11.8], [25.8, y, -11.8], 0.04);   // (a fence along the street)
+	} },
+	// The Gage Mill, 80 Fountain Street, 1868: three and a half storeys of gable-roofed brick, a small tower in the middle of its front (its place is approximate)
+	gagemill: { size: [13, 5, 5], top: 17, draw(S) { mill(S, { hx: 13, hz: 4.8, floors: 3, floor: 3.5, wall: '#9a4b35', roof: 'gable', up: 3.6, roofCol: SLATE, tower: { x: 0, w: 3, h: 2.4, top: SLATE } }); } },
+	// The paper box factory, Kenyon Avenue, 1914 on: two storeys of brick, long, added to more than once
+	paperbox: { size: [22, 4, 8], top: 9, draw(S) {
+		S.paint('#a25a44').block(-6, 0, 0, 16, 7.6, 8, { bay: 3, floor: 3.8 }); S.paint('#d8d2c4').slab(-6, 7.6, 0, 16.2, 0.35, 8.2); S.paint('#9a5440').block(16, 0, 1.5, 6, 6, 6.5, { bay: 3, floor: 3 }); S.paint('#d8d2c4').slab(16, 6, 1.5, 6.2, 0.3, 6.7);
+		S.paint('#5f656d').slab(-14, 0, -8.06, 1.8, 3.4, 0.06).slab(-9, 0, -8.06, 1.8, 3.4, 0.06); S.paint('#7b8087').slab(-2, 7.95, 2, 2, 1.2, 1.4);
+	} },
+	// The Foster-Payne House, Belmont Street, 1878: two storeys of clapboard under many gables, and its carriage house with a cupola
+	fosterpayne: { size: [10, 3, 6], top: 11, draw(S) {
+		S.paint('#c9bf9f').block(-3, 0, 0, 4.6, 6.2, 4.2, { bay: 2.3, floor: 3.1 }); S.paint('#5a4a42').gable(-3, 6.2, 0, 4.6, 4.2, 3.2, { along: 'x', wall: '#c9bf9f' }).gable(-3, 6.2, -1.6, 2.2, 3, 3, { along: 'z', over: 0.3, wall: '#c9bf9f' }).gable(-5.6, 6.2, 2.2, 1.8, 2.4, 2.4, { along: 'z', over: 0.3, wall: '#c9bf9f' });
+		S.paint('#8c4a3a').slab(-1, 6.2, 1, 0.45, 4.4, 0.45); portico(S, { x: -3, z: -4.2, w: 5, h: 3, n: 4, col: '#f1efe8', ped: false, deep: 1.8, r: 0.16, steps: false });
+		S.paint('#bfb594').block(6.5, 0, 2, 3, 4.4, 3.4, { bay: 3, floor: 4.4 }); S.paint('#5a4a42').gable(6.5, 4.4, 2, 3, 3.4, 2.2, { along: 'x', wall: '#bfb594' }); S.paint('#f1efe8').slab(6.5, 6, 2, 0.6, 1.2, 0.6); S.paint('#5a4a42').hip(6.5, 7.2, 2, 0.6, 0.6, 0.8, 0, 0.2); S.paint('#3a2a20').slab(6.5, 0, -1.46, 1.4, 2.8, 0.06);
+	} },
+	// ---- Providence
+	// The Brick Schoolhouse, 24 Meeting Street: a small brick school of the 18th century, two storeys under a gable
+	brickschool: { size: [6, 3, 4], top: 10, draw(S) { house(S, { hx: 5.6, hz: 3.8, floors: 2, wall: '#a04f3a', roof: 'gable', roofCol: SLATE, trim: '#f1efe8', chimneys: 2, bay: 2.2 }); S.paint('#f1efe8').gable(0, 6, -3.8, 1.6, 0.3, 1.1, { along: 'z', over: 0.1, wall: '#a04f3a' }); } },
+	// The Candace Allen House, 12 Benevolent Street: a brick Federal house of two storeys and five bays, a hip roof with
+	// a small monitor on it, a portico of Corinthian columns
+	candaceallen: { size: [7, 3, 6], top: 11, draw(S) {
+		S.paint('#a8563f').block(0, 0, 0, 6.6, 6.8, 5.4, { bay: 2.6, floor: 3.4 }); S.paint('#f1efe8').slab(0, 6.8, 0, 6.8, 0.35, 5.6); S.paint(SLATE).hip(0, 7.15, 0, 6.6, 5.4, 2, 0.4, 0.3); S.paint('#f1efe8').slab(0, 8.6, 0, 1.8, 1, 1.4); S.paint(SLATE).hip(0, 9.6, 0, 1.8, 1.4, 0.6, 0.5, 0.2);
+		for (const sx of [-1, 1]) { S.paint('#8c4a3a').slab(sx * 4.6, 7.2, 0, 0.5, 3, 0.5); } portico(S, { z: -5.4, w: 3.6, h: 3.4, n: 4, col: '#f1efe8', ped: false, deep: 1.6, r: 0.18 });
+	} },
+	// The Granoff Center for the Creative Arts, Angell Street, 2011: a box clad in grey zinc, cut down its middle, one
+	// half half a floor higher than the other, the cut all glass (from memory)
+	granoff: { size: [8, 5, 7], top: 14, draw(S) {
+		S.paint('#6f757b').slab(-4, 1.4, 0, 3.9, 11, 7); S.paint('#7d848b').slab(4, 0, 0, 3.9, 11, 7); S.paint(GLASS).slab(0, 0.2, 0, 0.25, 12, 6.9).slab(-4, 0, -6.9, 3.6, 1.4, 0.1);
+		S.paint('#4a4d52'); for (const y of [3.6, 7.2, 10.6]) S.slab(-4, y, -7.02, 3.9, 0.12, 0.04); for (const y of [2.2, 5.8, 9.2]) S.slab(4, y, -7.02, 3.9, 0.12, 0.04); S.paint(GLASS).slab(4, 3, -7.03, 2.6, 2.2, 0.03).slab(-4, 4.4, -7.03, 2.6, 2.2, 0.03);
+	} },
+	// Brown's Engineering Research Center, 2018: four floors of glass behind upright fins the colour of terracotta (from memory)
+	engineering: { size: [13, 5, 11], top: 17, draw(S) {
+		S.paint('#6f8fa6').slab(0, 0, 0, 12.6, 15, 10.6); S.paint('#b9785c'); for (let i = -12; i <= 12; i += 1.6) for (const sz of [-1, 1]) S.slab(i, 3.8, sz * 10.8, 0.12, 11.2, 0.25); for (let i = -10; i <= 10; i += 1.6) for (const sx of [-1, 1]) S.slab(sx * 12.8, 3.8, i, 0.25, 11.2, 0.12);
+		S.paint('#d6d2c6').slab(0, 15, 0, 12.9, 0.4, 10.9).slab(0, 3.5, 0, 12.9, 0.3, 10.9); S.paint('#8d99a3').slab(0, 15.4, 0, 7, 1.6, 5);
+	} },
+	// Wheeler School, 216 Hope Street: a cluster of three-storey red brick buildings (three of them here)
+	wheeler: { size: [15, 5, 9], top: 14, draw(S) {
+		for (const [x, z, hx, hz, roof] of [[-8, -3, 6, 3.2, 'hip'], [7, -4, 5, 4.6, 'flat'], [2, 5, 9, 3.2, 'gable']]) { S.paint('#a4553d').block(x, 0, z, hx, 10, hz, { bay: 2.5, floor: 3.3 }); if (roof === 'flat') { S.paint('#e2dccb').slab(x, 10, z, hx + 0.2, 0.4, hz + 0.2); } else if (roof === 'hip') { S.paint(SLATE).hip(x, 10, z, hx, hz, 2.6, 0.5, 0.4); } else { S.paint(SLATE).gable(x, 10, z, hx, hz, 2.6, { along: 'x', wall: '#a4553d' }); } }
+		S.paint('#f1efe8').slab(-8, 0, -6.3, 1.2, 3, 0.1).slab(-8, 12.2, -3, 0.8, 1.6, 0.8); S.paint(COPPER).cone(-8, 13.8, -3, 0.9, 1.2, 6);
+	} },
+	// The Fox Point Veterans Memorial (what it looks like was not found: a granite stone with a bronze plate here, and a flag)
+	foxpointvets: { size: [2, 0.8, 1.2], top: 6.4, draw(S) {
+		S.paint(GRANITE).slab(0, 0, 0, 1.6, 0.25, 0.8).taper(0, 0.25, 0, 1.1, 0.4, 1.7, 0.95, 0.3); S.paint(BRONZE).slab(0, 0.7, -0.42, 0.7, 0.9, 0.03);
+		S.paint('#d8dce2').cyl(1.7, 0, 0.6, 0.06, 6.2, 5); S.paint('#b3261e').slab(2.3, 5.2, 0.6, 0.55, 0.7, 0.02); S.paint('#3d8f5a').cyl(-1.6, 0, 0.5, 0.4, 0.5, 6);
+	} },
+	// The Community Boating Center, India Point: a shingled boathouse with a deck, a ramp to its dock, small sailing boats tied up (from memory)
+	boatingcenter: { size: [9, 3, 8], top: 9, draw(S) {
+		S.paint('#9c8f7c').block(-2, 0, -2, 6, 3.6, 4, { bay: 3, floor: 3.6 }); S.paint('#4a4d52').gable(-2, 3.6, -2, 6, 4, 2.4, { along: 'x', wall: '#9c8f7c' }); S.paint('#8a6a4a').slab(-2, 0, 3, 6.6, 0.5, 1.2).slab(5.6, 0, 5, 0.8, 0.3, 3.2).slab(3, 0, 7.6, 5, 0.3, 0.7);
+		for (const [x, c] of [[0, '#f4f2ea'], [2.4, '#f4f2ea'], [4.8, '#2e6fb0'], [6.6, '#f4f2ea']]) { S.paint(c).slab(x, 0.1, 6.4, 0.45, 0.4, 1.1); S.paint('#d8dce2').cyl(x, 0.5, 6.2, 0.04, 4.2, 4); S.paint('#f1efe8').beam([x, 4.4, 6.25], [x, 1.2, 7.3], 0.03, 0.03); }
+	} },
+	// The Public Safety Complex, by I-95, 2002: the police and fire headquarters, brick and glass, its entrance a round
+	// drum of glass at the corner (its look is from memory)
+	publicsafety: { size: [19, 5, 13], top: 16, draw(S) {
+		S.paint('#a8674e').block(2, 0, 1, 17, 12, 12, { bay: 2.8, floor: 4 }); S.paint('#d6d2c6').slab(2, 12, 1, 17.2, 0.45, 12.2).slab(2, 4, 1, 17.1, 0.25, 12.1); S.paint(GLASS).cyl(-14, 0, -10, 4.4, 14, 12); S.paint('#d6d2c6').cyl(-14, 14, -10, 4.7, 0.5, 12);
+		S.paint('#8d99a3').slab(4, 12.45, 3, 6, 1.8, 4); S.paint('#d8dce2').cyl(12, 12.4, 8, 0.12, 9, 5, 0.04);
+	} },
+	// The Gas Company's Purifier House, Allens Avenue, 1900: four storeys of steel and concrete, long, with tall round-headed windows
+	purifierhouse: { size: [16, 7, 7], top: 17, draw(S) {
+		S.paint('#b3a892').block(0, 0, 0, 16, 14.4, 7, { bay: 3.2, floor: 3.6 }); S.paint('#8f8676').slab(0, 14.4, 0, 16.3, 0.5, 7.3); S.paint('#4a4d52').gable(0, 14.9, 0, 15.6, 6.6, 1.6, { along: 'x', over: 0.2, wall: '#b3a892' });
+		S.paint('#8f8676'); for (let i = -4; i <= 4; i++) S.slab(i * 3.6, 0, -7.1, 0.28, 14.4, 0.14);
+	} },
+	// The rubber works lofts, Valley Street: the long brick ranges of a rubber mill, four storeys, with stair towers and a stack; flats now
+	rubberlofts: { size: [30, 7, 12], top: 28, draw(S) {
+		mill(S, { hx: 30, hz: 5.4, floors: 4, floor: 3.5, wall: '#964a36', roof: 'flat', tower: { x: -12, w: 4.6, h: 3.6, cap: 'flat' } }); S.paint('#964a36').block(14, 0, -6.4, 2.2, 17, 1.6, { bay: 4.4, floor: 3.5 }); S.paint('#d8d2c4').slab(14, 17, -6.4, 2.4, 0.4, 1.8);
+		S.paint('#9a5440').block(-14, 0, 9, 12, 10.5, 3.2, { bay: 2.6, floor: 3.5 }); S.paint('#d8d2c4').slab(-14, 10.5, 9, 12.2, 0.3, 3.4); stack(S, 18, 9, 27, 1.4, '#9a4b35');
+	} },
+	// The arts center on Valley Street: one great room of a rubber mill, brick below and glass above under a long monitor roof
+	artscenter: { size: [13, 5, 9], top: 13, draw(S) {
+		S.paint('#964a36').slab(0, 0, 0, 13, 5, 9); S.paint('#5d7f99').slab(0, 5, 0, 13.02, 3.4, 9.02); S.paint('#3b3f46'); for (let i = -12; i <= 12; i += 3) for (const sz of [-1, 1]) S.slab(i, 5, sz * 9.06, 0.12, 3.4, 0.05);
+		S.paint('#4a4d52').gable(0, 8.4, 0, 13, 9, 1.6, { along: 'x', over: 0.3, wall: '#964a36' }); S.paint('#5d7f99').slab(0, 9.4, 0, 11, 1.3, 2.6); S.paint('#4a4d52').gable(0, 10.7, 0, 11, 2.6, 0.7, { along: 'x', over: 0.2, wall: '#4a4d52' }); S.paint('#3a2a20').slab(0, 0, -9.06, 2, 3.6, 0.06);
+	} },
+	// The Richmond Fountain, 1873, at the foot of the Athenaeum's steps: a small Gothic house of granite over a basin
+	richmondfountain: { size: [1.3, 1.3, 0.9], top: 3.6, draw(S) {
+		S.paint(GRANITE).slab(0, 0, 0, 1.3, 0.3, 0.9).slab(0, 0.3, 0.3, 1, 1.9, 0.4); for (const sx of [-1, 1]) S.cyl(sx * 0.8, 0.3, -0.3, 0.13, 1.6, 6); S.gable(0, 2.2, 0, 1.1, 0.75, 1.1, { along: 'z', over: 0.1, wall: GRANITE });
+		S.paint('#8a8377').slab(0, 0.3, -0.35, 0.6, 0.55, 0.35); S.paint('#6fb3d9').slab(0, 0.85, -0.35, 0.5, 0.04, 0.27); S.paint('#3b3f46').slab(0, 1.2, -0.11, 0.3, 0.5, 0.02);
+	} },
+	// The lunch wagon by City Hall: a diner on wheels, bright aluminium, hauled to the kerb of an evening since 1893
+	// (the name of the business is not used). The trailer, and the cab of the truck that hauls it
+	lunchwagon: { size: [7, 1.6, 1.5], top: 3.6, keep: false, draw(S) {
+		S.paint('#c9ced3').slab(-1.2, 0.7, 0, 4.6, 2.5, 1.3); S.paint('#e8ecef').slab(-1.2, 3.2, 0, 4.7, 0.22, 1.4); S.paint('#ffd27a').slab(-1.2, 1.9, -1.32, 3.9, 0.75, 0.03); S.paint('#b03a2e').slab(-1.2, 2.85, -1.33, 4.4, 0.22, 0.03); S.paint('#3b3f46').slab(2.6, 0.7, -1.32, 0.45, 1.9, 0.03);
+		S.paint('#2a2d31'); for (const x of [-4.2, -3.2, 1.6]) for (const sz of [-1, 1]) S.disc(x, 0.42, sz * 1.32, 0.42, 0, sz, 8); S.paint('#8a2e24').slab(5.3, 0.6, 0, 1.2, 1.9, 1.2); S.paint(GLASS).slab(6.1, 1.6, 0, 0.45, 0.8, 1.1); S.paint('#2a2d31'); for (const sz of [-1, 1]) S.disc(5.6, 0.42, sz * 1.22, 0.42, 0, sz, 8);
+	} },
+	// Ebenezer Knight Dexter, 1893, at the head of the training ground he left the town: a bronze figure on a tall granite pedestal (from memory)
+	dexterstatue: { size: [1.6, 2.4, 1.6], top: 7.6, draw(S) { statue(S, { plinth: [1, 3.6, 1], stone: GRANITE, figure: BRONZE, figH: 2.9, steps: 2 }); S.paint(BRONZE).slab(0, 2.2, -1.02, 0.6, 0.8, 0.03); } },
+	// Marcus Aurelius, on the green behind Sayles Hall: a bronze rider, cast in 1908 from the one on the Capitoline (from memory)
+	marcusaurelius: { size: [2.4, 2.6, 1.4], top: 8, draw(S) { statue(S, { plinth: [2, 2.6, 1.1], stone: '#cfc8b6', figure: BRONZE, figH: 4.4, horse: true, steps: 1 }); } },
+	// Mayor Thomas A. Doyle, 1889: a bronze figure on a granite pedestal (from memory; it has been moved more than once, and its place is approximate)
+	doylestatue: { size: [1.4, 2, 1.4], top: 6.6, draw(S) { statue(S, { plinth: [0.9, 3, 0.9], stone: GRANITE, figure: BRONZE, figH: 2.7, steps: 2 }); } },
+	// The stone machine shop, 116 Elm Street, 1848: the oldest works in the Jewelry District, two and a half storeys of stone under a gable (its place is approximate)
+	stoneshop: { size: [11, 4, 5], top: 12, draw(S) { mill(S, { hx: 11, hz: 4.6, floors: 2, floor: 3.6, wall: '#9a958a', roof: 'gable', up: 3.4, roofCol: SLATE, trim: '#cfc8b6' }); S.paint('#3a2a20').slab(-6, 0, -4.66, 1.2, 3, 0.06); } },
+	// ---- East Providence
+	// The Red Bridge's east abutment: the swing bridge of 1895 came down in 1977. Its stone abutment stands on the bank,
+	// and the stone wall that carried its road up from Massasoit Avenue
+	redbridge: { size: [9, 1.5, 4], top: 4.4, draw(S) {
+		S.paint('#8f8a80').taper(3, 0, 0, 4.6, 3.6, 3.6, 4.2, 3.2); S.paint('#a39d92').slab(3, 3.6, 0, 4.4, 0.3, 3.4); S.paint('#8f8a80'); for (const sz of [-1, 1]) S.taper(-4.5, 0, sz * 2.6, 4.4, 0.5, 2.6, 4.4, 0.4); S.paint('#6f8a4f').slab(-4.5, 0, 0, 4.4, 2, 2.2);
+		S.paint('#3b3f46'); for (const sz of [-1, 1]) S.beam([-1, 4.4, sz * 3], [7.4, 4.4, sz * 3], 0.06, 0.06); for (let x = -1; x <= 7.4; x += 1.4) for (const sz of [-1, 1]) S.slab(x, 3.9, sz * 3, 0.04, 0.5, 0.04);
+	} },
+	// The gatehouse at Richmond Square: a small brick house on the Red Bridge's west abutment, over the water
+	gatehouse: { size: [6, 2.5, 5], top: 9, draw(S) {
+		S.paint('#8f8a80').taper(0, 0, 0, 6, 5, 1.8, 5.6, 4.6); S.paint('#a4553d').block(0, 1.8, 0, 4.6, 3.6, 3.6, { bay: 2.3, floor: 3.6 }); S.paint(SLATE).hip(0, 5.4, 0, 4.6, 3.6, 2.4, 0.3, 0.5); S.paint('#8c4a3a').slab(2.6, 6.4, 0, 0.4, 2.2, 0.4); S.paint('#3a2a20').slab(0, 1.8, -3.66, 0.6, 2.2, 0.06);
+	} },
+	// Crook Point's east approach: the viaduct that carried the railway out to the bridge. Stone piers and rusted
+	// girders, the track gone
+	crookviaduct: { size: [22, 2, 2], top: 5.6, over: true, draw(S) {
+		S.paint('#8f8a80'); for (let x = -20; x <= 20; x += 8) S.taper(x, 0, 0, 1, 2.2, 4, 0.8, 1.9); S.paint('#7a4a36'); for (const sz of [-1, 1]) S.slab(0, 4, sz * 1.3, 22, 1.1, 0.16); S.paint('#5a4636'); for (let x = -21; x <= 21; x += 1.5) S.slab(x, 5.05, 0, 0.14, 0.14, 1.5);
+		S.paint('#6f8a4f'); for (const x of [-15, -3, 9, 17]) S.cone(x, 5.1, 0.3, 0.7, 1 + (x % 2 ? 0.4 : 0), 5);   // (brush growing where the track was)
+	} },
+	// The empty pedestal in Constance Witherby Park: the bronze was taken away, and its stone base is what there is
+	witherbybase: { size: [1.2, 0.8, 1.2], top: 1.7, draw(S) { S.paint(GRANITE).slab(0, 0, 0, 1.2, 0.3, 1.2).taper(0, 0.3, 0, 0.9, 0.9, 1.1, 0.8, 0.8).slab(0, 1.4, 0, 0.9, 0.15, 0.9); S.paint('#8a8377').slab(0, 1.55, 0, 0.3, 0.06, 0.3); } },
+	// The parkway overlook: the edge of the bluff on Veterans Memorial Parkway (Olmsted Brothers, from 1910), a picnic
+	// table and a rail, the river and the city beyond
+	overlook: { size: [5, 0.6, 2], top: 1.2, draw(S) {
+		S.paint('#7a5a3c').slab(-2, 0.7, 0, 1, 0.08, 0.4).slab(-2, 0.4, -0.7, 1, 0.07, 0.16).slab(-2, 0.4, 0.7, 1, 0.07, 0.16); for (const sx of [-1, 1]) S.beam([-2 + sx * 0.8, 0, -0.75], [-2 + sx * 0.8, 0.72, 0.2], 0.08).beam([-2 + sx * 0.8, 0, 0.75], [-2 + sx * 0.8, 0.72, -0.2], 0.08);
+		S.paint('#6b4a32'); for (let x = -4.6; x <= 4.6; x += 2.3) S.cyl(x, 0, 1.8, 0.1, 1.05, 5); S.beam([-4.6, 0.95, 1.8], [4.6, 0.95, 1.8], 0.1).beam([-4.6, 0.5, 1.8], [4.6, 0.5, 1.8], 0.08); S.paint('#7a5a3c').slab(2.6, 0.45, 0, 0.85, 0.07, 0.22).slab(2.6, 0.75, 0.2, 0.85, 0.22, 0.04); S.paint('#3b3f46'); for (const sx of [-1, 1]) S.slab(2.6 + sx * 0.7, 0, 0, 0.04, 0.45, 0.2);
+	} },
+	// The East Junction track, by the tanks: a railway nobody runs on. Rusted rails on their sleepers, weeds, a buffer stop
+	oldtrack: { size: [14, 0.5, 1.2], top: 1.5, over: true, draw(S) {
+		S.paint('#8a8377').slab(0, 0, 0, 14, 0.1, 1.2); S.paint('#5a4636'); for (let x = -13.6; x <= 13.6; x += 0.9) S.slab(x, 0.1, 0, 0.12, 0.08, 1); S.paint('#7a4a36'); for (const sz of [-1, 1]) S.slab(0, 0.18, sz * 0.6, 14, 0.08, 0.04);
+		S.paint('#7a4a36').beam([12.6, 0.2, -0.6], [13.6, 1.2, -0.6], 0.1).beam([12.6, 0.2, 0.6], [13.6, 1.2, 0.6], 0.1); S.paint('#5a4636').slab(13.6, 1, 0, 0.12, 0.2, 0.8); S.paint('#6f8a4f'); for (const x of [-9, -2, 5]) S.cone(x, 0.1, (x % 2) * 0.4, 0.45, 0.8, 5);
+	} },
+	// Providence Country Day School, Waterman Avenue (founded 1923; how its buildings look was not found: a brick main
+	// building with a cupola here, and the field house behind it)
+	countryday: { size: [16, 5, 12], top: 15, draw(S) {
+		civic(S, { body: { hx: 12, hz: 4.6, h: 7 }, wall: '#a85e48', trim: '#f1efe8', win: { bay: 2.6, floor: 3.5 }, roof: 'gable', up: 3, roofCol: SLATE, cupola: { w: 1.8, h: 2, spire: 1.6 }, portico: { w: 5, h: 5, n: 4, r: 0.26, deep: 1.8 } });
+		S.paint('#b9b7b0').slab(3, 0, 10.4, 12, 8, 5); S.paint('#8d99a3').arc(3, 8, 10.4, 10, 2, 24, 0.25, { along: 'z', n: 5 });
+	} },
+	// An elementary school of the 1950s: one storey of brick with bands of windows, its hall standing higher (how
+	// Whiteknact School and Orlo Avenue School look was not found: both are this)
+	gradeschool: { size: [16, 3, 8], top: 8, draw(S) {
+		S.paint('#b0664c').block(-3, 0, 0, 13, 4, 6, { bay: 2.2, floor: 4 }); S.paint('#d6d2c6').slab(-3, 4, 0, 13.3, 0.35, 6.3); S.paint('#b0664c').slab(13, 0, 1, 3.6, 7, 7); S.paint('#d6d2c6').slab(13, 7, 1, 3.8, 0.35, 7.2);
+		S.paint('#d6d2c6').slab(-3, 3, -7, 2.6, 0.2, 1); S.paint('#5f656d'); for (const x of [-5.2, -0.8]) S.cyl(x, 0, -7.7, 0.08, 3, 5); S.paint('#2e6fb0').slab(-3, 0, -6.06, 1.4, 2.6, 0.06); S.paint('#d8dce2').cyl(-12, 0, -7.6, 0.06, 6.4, 5); S.paint('#b3261e').slab(-11.4, 5.4, -7.6, 0.55, 0.7, 0.02);
+	} },
 };
 // (each model's block is measured from what it draws, so the two can not disagree: as wide and as deep as the model
 // is about its middle, less the eaves; its top is its highest point. Only how high its bulk is, size[1], is given by hand)

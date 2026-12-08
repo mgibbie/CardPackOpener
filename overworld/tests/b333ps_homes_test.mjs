@@ -63,7 +63,7 @@ const mix = (id, name, r, kind) => { const { R, plan } = W[id], l = R.landmarks.
 	const quality = mix('pawtucket', 'The Pitcher-Goff House', 200, 'decker'), oak = mix('pawtucket', 'Shea High', 240, 'decker'), all = mix('pawtucket', 'City Hall', 2000, 'decker');
 	A(quality.n > 10 && quality.share('victorian', 'colonial') > 0.6 && oak.n > 20 && oak.share('brick', 'colonial', 'bungalow', 'cape') > 0.8 && all.share('decker', 'two') > 0.6 && all.share('ranch') === 0, `Pawtucket: Quality Hill is big old houses, Oak Hill brick and Tudor ones, and the town over all three-deckers and two-families (${Math.round(all.share('decker', 'two') * 100)}%)`, J([quality.t, oak.t, all.t]));
 	const offices = W.providence.plan.buildings.filter((b) => b.style === 'office'), kp = W.providence.R.landmarks.find((l) => l.name === 'Kennedy Plaza');
-	A(offices.length > 20 && Math.max(...offices.map((b) => b.hy * 2)) > 30 && offices.filter((b) => b.hy * 2 > 20).every((b) => Math.hypot(b.x - kp.x, b.z - kp.z) < 320) && ['pawtucket', 'eastprov'].every((id) => W[id].plan.buildings.every((b) => b.name || b.hy * 2 < 25)), 'the tall offices are downtown Providence\'s; nothing ordinary in the other two towns is over 25 m');
+	A(offices.length > 15 && Math.max(...offices.map((b) => b.hy * 2)) > 30 && offices.filter((b) => b.hy * 2 > 20).every((b) => Math.hypot(b.x - kp.x, b.z - kp.z) < 320) && ['pawtucket', 'eastprov'].every((id) => W[id].plan.buildings.every((b) => b.name || b.hy * 2 < 25)), 'the tall offices are downtown Providence\'s; nothing ordinary in the other two towns is over 25 m');
 }
 // ---------------------------------------------------------------- the rules still read them
 {

@@ -41,6 +41,9 @@ for (const id of ['providence', 'eastprov']) {
 	A(want.length >= 4 && placed.length === want.length, name + ': every landmark that is a building stands within 110 m of its real place (' + placed.length + ' of ' + want.length + ')', J(want.filter((l) => !placed.includes(l)).map((l) => l.name)));
 	const hit = plan.buildings.filter((b) => { const n = RD.nearest(R, b.x, b.z, 30); return n && n.d < R.edges[n.e].w / 2; }).length;
 	A(plan.buildings.length > 1400 && hit === 0, name + ': ' + plan.buildings.length + ' buildings, none standing in a road', String(hit));
+	// (and no part of one: a big landmark's corners can all be clear of a street that runs through its middle)
+	const across = plan.buildings.filter((b) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw); for (let u = -b.hx; u <= b.hx; u += 1) for (let v = -b.hz; v <= b.hz; v += 1) { const n = RD.nearest(R, b.x + u * c + v * s, b.z - u * s + v * c, 30); if (n && n.d < R.edges[n.e].w / 2) return true; } return false; }).map((b) => b.name || b.style);
+	A(across.length === 0, name + ': no building lies across a street, however big it is', J(across));
 }
 {
 	const names = (id) => new Set(W[id].R.edges.map((e) => e.name));
@@ -173,7 +176,7 @@ A(IDS.every((a) => W[a].gates.every((g) => W[g.to].gates.some((h) => h.to === a)
 // ---------------------------------------------------------------- Pawtucket is as it was
 {
 	const { R, plan, P } = W.pawtucket, old = CM.planCity(R), oldP = OR.planPlaces(R, old);
-	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 1898 && P.restaurants.length === 14, 'Pawtucket: the same 1,898 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
+	A(J(old.buildings) === J(plan.buildings) && J(old.start) === J(plan.start) && J(oldP.home) === J(P.home) && plan.buildings.length === 1912 && P.restaurants.length === 14, 'Pawtucket: the same 1,912 buildings, the same start, the same home and the same 14 restaurants whether or not it is told about the regions');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -62,7 +62,7 @@ export const STOCK = Object.freeze({
 			{ at: 'Central Congregational Church', r: 260, homes: [['victorian', 4], ['colonial', 3], ['brick', 2]] },
 			{ at: 'Hope High', r: 260, homes: [['victorian', 3], ['colonial', 3], ['two', 2]] },
 			{ at: "St. Joseph's Church", r: 250, homes: [['colonial', 3], ['two', 4], ['decker', 2], ['cottage', 2]] },
-			{ at: 'Barnaby Castle', r: 170, homes: [['victorian', 7], ['decker', 2]] },
+			{ at: 'Barnaby Castle', r: 210, homes: [['victorian', 7], ['decker', 2]] },
 			{ at: 'The fountain in DePasquale Square', r: 200, homes: [['decker', 7], ['two', 3]] },
 			{ at: 'The Church of the Holy Ghost', r: 220, homes: [['decker', 7], ['two', 3]] },
 			{ at: 'The Cranston Street Armory', r: 250, homes: [['victorian', 4], ['decker', 4], ['two', 2]] },
