@@ -5,7 +5,7 @@
 //   planShops(plan, P, taken?) -> [{ id, who, title, says (on the map), b (its building), door { x, z }, yaw, sex, look }]
 //       'hardware'  Gus, at a shop near home that is nobody's restaurant: soil, pots, a watering can, baggies, jars
 //       'seeds'     Ray-Ray, on the steps of a triple-decker a few streets off: a seed of every strain Beeps's rank has opened
-//       'studio'    Dez, at The Booth: a session in the studio (booth.js) for SHOP.SESSION dollars
+//       'studio'    Sokin, at The Booth: a session in the studio (booth.js) for SHOP.SESSION dollars
 //   planStores(plan, P, taken, region, near [{ x, z }] (the doors of the shops already there)) -> more of the same shape, with { kind, stock [shelf ids] }: the shops spread over
 //       each map (owner, 2026-12-07: "a bunch of shops spread out over the map"). Five a map: two variety stores
 //       (things to mix in, bags and jars), a garden supply (growing gear), a hardware store (all of those) and someone
@@ -39,7 +39,8 @@ export function planShops(plan, P, taken = []) {
 	const out = [], put = (id, who, title, says, kind, sex, look) => { const b = pick(kind); if (b < 0) return; const d = doorOf(B[b]); out.push(F({ id, who, title, says, b, door: F({ x: d.x, z: d.z }), yaw: B[b].yaw, sex, look: F(look) })); };
 	put('hardware', 'Gus', 'Bucket Hardware', 'Soil, pots, bags and jars', 'shop', 'm', { skin: '#e8bd96', hair: '#b9b3a2', style: 'cap', top: '#c2452d', legs: '#3b4a63', tall: 0.97, wide: 1.14, glasses: true });
 	put('seeds', 'Ray-Ray', 'Ray-Ray', 'Seeds', 'decker', 'm', { skin: '#a9744c', hair: '#17171a', style: 'buzz', top: '#2f3640', legs: '#2a2f38', tall: 1.03, wide: 0.95, glasses: false });
-	put('studio', 'Dez', 'The Booth', 'Record a song', 'shop', 'f', { skin: '#7d5638', hair: '#17171a', style: 'bun', top: '#8a5ac9', legs: '#2a2f38', tall: 1, wide: 0.95, glasses: true });
+	// (owner, 2026-12-08: the engineer at the studio is Sokin, not Sokin. His pictures are to come: a plain stand-in until then)
+	put('studio', 'Sokin', 'The Booth', 'Record a song', 'shop', 'm', { skin: '#c99a78', hair: '#2a2320', style: 'buzz', top: '#2f3640', legs: '#3b4a63', tall: 1, wide: 1, glasses: false });
 	return out;
 }
 
@@ -110,14 +111,14 @@ const SEEDS = F({
 // (the studio: ctx also has cut() -> songs recorded so far, record() -> the session begins (booth.js), and, with the
 // songs told apart (songs.js), next() -> the song a session would record now, and crew() -> who came with him)
 const STUDIO = F({
-	who: 'Dez', start: 'hi',
+	who: 'Sokin', start: 'hi',
 	nodes: {
 		hi: {
 			says: (c) => { const s = c.next ? c.next() : null, along = c.crew ? c.crew() : []; return 'This is The Booth. ' + money(SHOP.SESSION) + ' the session, cash, and the mic stays where it is.' + (c.cut() ? ' You\'ve cut ' + c.cut() + ' in here.' : '') + (along.length ? ' I see you brought ' + along.join(' and ') + '.' : '') + (s ? ' Next on the board: "' + s.title + '"' + (s.feat.length ? ', with ' + s.feat.join(', ') : '') + '.' : c.next ? ' And there is nothing left to record. You did it all.' : ''); },
 			choices: [
 				{ text: 'Book a session · ' + money(SHOP.SESSION), needs: (c) => (c.next && !c.next() ? 'Nothing left to record' : c.wallet() < SHOP.SESSION ? 'Not enough money' : true), does: (c) => { if (!c.spend(SHOP.SESSION)) return 'Not enough money'; c.record(); return ''; } },
 				{ text: 'How does it work?', to: 'how' },
-				{ text: 'Not today, Dez' },
+				{ text: 'Not today, Sokin' },
 			],
 		},
 		how: { says: 'The beat comes down in pieces. Lay them flat. Fill a line across and that\'s a bar on tape. Twenty-four bars is a song. Let the tape fill to the top and we scrap the take, and no, you don\'t get the forty back.', choices: [{ text: 'Got it', to: 'hi' }] },

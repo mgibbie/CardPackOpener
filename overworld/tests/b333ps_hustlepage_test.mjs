@@ -2,7 +2,7 @@
 //   stage 11   the Backpack screen: from the phone; what he carries and what is in the boot; move, drop (twice);
 //              keyboard, controller and touch; the boot only by the car; kept when the page is reloaded
 //   stage 17   the songs: the YARYAR starters, the phone's Music list, a friend picked up and a song with him recorded
-//   stage 16   the studio: Dez books a session; the falling-block game by keyboard and controller; the 24th bar is a song
+//   stage 16   the studio: Sokin books a session; the falling-block game by keyboard and controller; the 24th bar is a song
 //   stage 14   selling: a sample at a door, the text on Messages, a counter-offer, the hand-over, the money
 //   stage 13   the grow room at his own door: set up a pot, fill, plant, water, watch it grow, harvest, pack; sleeping
 //   stage 12   the people he buys from: the act button talks at their door; buying pays and gives; walking away
@@ -198,9 +198,9 @@ try {
 	const texted = await waitFor(() => d.F(() => window.__b333psCity.deals().open.length === 1), 8000), popped = (await d.pops()).filter((p) => p.startsWith('Text from ')).pop() || '';
 	await d.F(() => { const C = window.__b333psCity; const g = C.deals(); g.open = []; g.wait = 90000; C.deals(g); C.getIn(); });
 	A(texted && popped.startsWith('Text from ' + who14.first + ': '), 'left to itself, a customer who lives here texts an order ("' + popped + '")');
-	// ---------- stage 16: the studio. Dez books a session; the falling-block game; 24 bars is a song
+	// ---------- stage 16: the studio. Sokin books a session; the falling-block game; 24 bars is a song
 	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'studio'); C.orders.earned += 100; C.getOut(); C.walker.put(s.door.x, s.door.z, 0); });
-	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Dez'), 4000);
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Sokin'), 4000);
 	const st0 = await d.F(() => ({ cut: window.__b333psCity.cut(), spent: window.__b333psCity.spent() }));
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const dz = await readTalk();
@@ -208,7 +208,7 @@ try {
 	const inBooth = await waitFor(() => d.F(() => window.__b333psCity.booth.isOpen() && !window.__b333psCity.talkBox.isOpen()), 4000);
 	const readBooth = () => d.F(() => { const C = window.__b333psCity, G = C.booth.game, el = document.getElementById('b3-booth'); return { open: C.booth.isOpen(), bars: el.querySelector('.b3-booth-bars').textContent, note: el.querySelector('.b3-note').textContent, quit: el.querySelector('.b3-booth-quit').textContent, x: G && G.piece ? G.piece.x : null, r: G && G.piece ? G.piece.r : null, k: G && G.piece ? G.piece.k : null, t: G ? G.t : 0, filled: G ? G.board.flat().filter(Boolean).length : 0, won: !!(G && G.won), over: !!(G && G.over), modal: C.place.modal(), drawn: (() => { const cv = el.querySelector('.b3-booth-cv'), px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 0; i < px.length; i += 16) if (px[i] > 120 || px[i + 1] > 120 || px[i + 2] > 120) n++; return n; })() }; });
 	const b0 = await readBooth();
-	A(dz.who === 'Dez' && dz.picks[0] === 'Book a session · $40' && inBooth && b0.modal && b0.bars === 'Bar 0 of 24' && b0.x !== null && b0.drawn > 20 && (await d.F(() => window.__b333psCity.spent())) === st0.spent + 40, 'Dez books a session for $40 and The Booth opens: an empty tape, a piece falling, "Bar 0 of 24"', J(b0));
+	A(dz.who === 'Sokin' && dz.picks[0] === 'Book a session · $40' && inBooth && b0.modal && b0.bars === 'Bar 0 of 24' && b0.x !== null && b0.drawn > 20 && (await d.F(() => window.__b333psCity.spent())) === st0.spent + 40, 'Sokin books a session for $40 and The Booth opens: an empty tape, a piece falling, "Bar 0 of 24"', J(b0));
 	await d.page.keyboard.press('ArrowLeft'); await d.page.keyboard.press('ArrowLeft'); const b1 = await readBooth();
 	await d.page.keyboard.press('ArrowRight'); const b2 = await readBooth();
 	await d.page.keyboard.press('KeyZ'); const b3 = await readBooth();
@@ -254,7 +254,7 @@ try {
 	const gone = await d.F(() => ({ near: window.__b333psCity.place.near(window.__b333psCity.walker), shown: window.__b333psCity.songs().artists.find((a) => a.name === 'Hearteyez').shown }));
 	A(seen && farOnes <= 3 && f0.who === 'Hearteyez' && /still got 77 to lay down/.test(f0.says) && f0.picks[0] === 'Come to the studio with me' && f1.told === 'Hearteyez is riding with you' && J(sg1.crew) === J(['Hearteyez']) && sg1.next && J(sg1.next.feat) === J(['Hearteyez']) && !gone.shown && gone.near !== 'Talk to Hearteyez', 'on foot at a friend\'s door: "Talk to Hearteyez"; asked, he rides along and is no longer standing there; the next session would record one with him on it', J([f0.says, sg1.crew, sg1.next]));
 	await d.F(() => { const C = window.__b333psCity, s = C.shops.find((q) => q.id === 'studio'); C.walker.put(s.door.x, s.door.z, 0); });
-	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Dez'), 4000);
+	await waitFor(() => d.F(() => window.__b333psCity.place.near(window.__b333psCity.walker) === 'Talk to Sokin'), 4000);
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.talkBox.isOpen()), 4000);
 	const dz2 = await readTalk();
 	await d.page.keyboard.press('KeyZ'); await waitFor(() => d.F(() => window.__b333psCity.booth.isOpen()), 4000);
@@ -264,7 +264,7 @@ try {
 	await d.page.keyboard.press('KeyZ'); await d.settle();
 	const sg2 = await d.F(() => ({ ...window.__b333psCity.songs(), pops: window.__pops.slice() }));
 	await d.F(() => window.__b333psCity.getIn());
-	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pops.includes('Recorded: "' + sg1.next.title + '" with Hearteyez') && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 76, 'Dez sees who he brought and names the song; the session won, that song is his, and there are 76 left with him', J([dz2.says, sg2.pops.slice(-3)]));
+	A(dz2.says.includes('I see you brought Hearteyez.') && dz2.says.includes('Next on the board: "' + sg1.next.title + '", with Hearteyez.') && sg2.got.length === 9 && sg2.recorded.includes(sg1.next.id) && sg2.pops.includes('Recorded: "' + sg1.next.title + '" with Hearteyez') && J(sg2.crew) === J(['Hearteyez']) && sg2.artists.find((a) => a.name === 'Hearteyez').left === 76, 'Sokin sees who he brought and names the song; the session won, that song is his, and there are 76 left with him', J([dz2.says, sg2.pops.slice(-3)]));
 	// ---------- kept: reload the page and it is all still there
 	const tape0 = await d.F(() => { const C = window.__b333psCity; C.booth.open(777); const G = C.booth.game; G.press('left'); G.press('drop'); for (let i = 0; i < 30; i++) G.tick(); G.press('drop'); for (let i = 0; i < 30; i++) G.tick(); return JSON.stringify([G.board, G.piece.k, G.next, G.bars]); });
 	const before = await d.F(() => { const C = window.__b333psCity; C.keepStay(); return C.kit(); }), growBefore = await d.F(() => window.__b333psCity.grow()), dealBefore = await d.F(() => ({ deals: window.__b333psCity.deals(), made: window.__b333psCity.made() }));

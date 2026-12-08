@@ -22,7 +22,7 @@ const J = JSON.stringify;
 		// owner, 2026-12-07: seven collaborators (six, then Nate@Nite: "get rid of him too") are not in the game; their songs are his own
 		const raw = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../b333ps/data/songs.json'), 'utf8')).songs, theirs = raw.filter((s) => (s.feat || []).some((n) => SG.SOLO_ONLY.includes(n))), named = cat.all.filter((s) => s.feat.some((n) => SG.SOLO_ONLY.includes(n)));
 		const only = theirs.filter((s) => s.feat.every((n) => SG.SOLO_ONLY.includes(n))).map((s) => s.id), jag = cat.all.find((s) => s.title === 'Jaguar'), hadSomeone = new Set(raw.filter((s) => (s.feat || []).length).map((s) => s.id));
-		A(SG.SOLO_ONLY.length === 12 && SG.SOLO_ONLY.includes('Nate@Nite') && SG.SOLO_ONLY.includes('HimLahey') && theirs.length === 20 && named.length === 0 && !cat.artists.some((n) => SG.SOLO_ONLY.includes(n)) && only.length === 8 && only.every((id) => cat.solo.some((s) => s.id === id)) && J(jag.feat) === J(['Hearteyez']), 'the twelve collaborators who are not in the game (seven, and the five on the songs of Hearteyez) are named on no song and are nobody to pick up: the eight songs with only them are his own, and Jaguar needs Hearteyez alone', J([theirs.length, named.map((s) => s.title), only.length, jag.feat]));
+		A(SG.SOLO_ONLY.length === 7 && SG.SOLO_ONLY.includes('Nate@Nite') && theirs.length === 9 && named.length === 0 && !cat.artists.some((n) => SG.SOLO_ONLY.includes(n)) && only.length === 8 && only.every((id) => cat.solo.some((s) => s.id === id)) && J(jag.feat) === J(['Hearteyez']), 'the seven collaborators who are not in the game are named on no song and are nobody to pick up: the eight songs with only them are his own, and Jaguar needs Hearteyez alone', J([theirs.length, named.map((s) => s.title), only.length, jag.feat]));
 		A(cat.solo.slice(0, 76).every((s) => !hadSomeone.has(s.id)) && J(cat.solo.slice(76).map((s) => s.id)) === J(only) && SG.nextFor(cat, new Set([...cat.starters, ...cat.solo.slice(0, 76)].map((s) => s.id)), []).id === only[0], 'those eight come after the songs that were always his own (a save that counted its solo songs still means the same ones), and are recorded alone', J(cat.solo.slice(74).map((s) => s.title)));
 	}
 	A(J(cat.artists) === J(['Hearteyez', 'Hiker', 'Nel Fuoco']) && cat.artists[0] === 'Hearteyez' && cat.artists[1] === 'Hiker' && cat.feats.every((s) => s.feat.every((n) => cat.artists.includes(n))), 'three friends are on his songs, Hearteyez on the most', J(cat.artists));
@@ -48,7 +48,10 @@ const J = JSON.stringify;
 	A(part === null && whole && whole.id === three.id, '"' + three.title + '" has three friends on it: two of them are not enough, all three are');
 	const nate = SG.nextFor(cat, new Set([...got, ...cat.feats.filter((s) => s.feat.includes('Nel Fuoco')).map((s) => s.id)]), ['Nel Fuoco']);
 	A(nate && !nate.feat.length, 'a friend with nothing left to record does not stop a session: it is one of his own');
-	A(SG.leftWith(cat, got, 'Hearteyez') === 77 && SG.leftWith(cat, got, 'Nel Fuoco') === 7 && SG.leftWith(cat, got, 'Nate@Nite') === 0 && SG.leftWith(cat, got, 'Nuly') === 0 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 77 with Hearteyez, seven with Nel Fuoco, none with someone who is not in the game');
+	// owner, 2026-12-08: the 45 songs from the releases of Hearteyez are his and Hearteyez's alone, whoever else is on the record
+	{ const theirs45 = cat.all.filter((q) => ['Grove', 'Forte', 'Worst Guys', 'Real Life'].includes(q.album) || /HimLahey/.test(q.album)), named = new Set(json.songs.flatMap((q) => q.feat));
+		A(theirs45.length === 36 && theirs45.every((q) => J(q.feat) === J(['Hearteyez'])) && cat.feats.filter((q) => J(q.feat) === J(['Hearteyez'])).length >= 45 && !['Sokin', 'HimLahey', 'Big Backwoods', 'Drizx', 'Lil Grand'].some((n) => named.has(n)), 'the songs from the releases of Hearteyez need him alone: nobody else is named on them, and the five who are not in the game are named nowhere', J([theirs45.length, theirs45.filter((q) => q.feat.length !== 1).map((q) => q.title)])); }
+	A(SG.leftWith(cat, got, 'Hearteyez') === 77 && SG.leftWith(cat, got, 'Nel Fuoco') === 5 && SG.leftWith(cat, got, 'Nate@Nite') === 0 && SG.leftWith(cat, got, 'Nuly') === 0 && SG.leftWith(cat, new Set(cat.all.map((s) => s.id)), 'Hearteyez') === 0 && SG.leftWith(cat, got, 'Nobody') === 0, 'how many are left with each: 77 with Hearteyez, five with Nel Fuoco, none with someone who is not in the game');
 	// every featured song can be recorded by bringing its friends
 	let g = new Set(got), n = 0; for (const s of cat.feats) { const next = SG.nextFor(cat, g, s.feat); if (next && next.feat.length) { g.add(next.id); n++; } }
 	for (let i = 0; i < 90; i++) { const next = SG.nextFor(cat, g, []); if (next) g.add(next.id); }
@@ -76,10 +79,10 @@ const J = JSON.stringify;
 	A(J(SG.readCrew(['Hearteyez', 'Nobody', 'Hiker', 'Hearteyez', 'JD1', 'Nuly', 5], cat)) === J(['Hearteyez', 'Hiker']) && SG.readCrew('x', cat).length === 0, 'who is riding with him is read back cleaned: real friends, three at most');
 }
 {
-	// Dez knows what is next, and the save keeps which songs
+	// Sokin knows what is next, and the save keeps which songs
 	const st = { cash: 100, spent: 0, rec: 0 }, next = { title: 'Lil Toyota', feat: ['Hearteyez'] }, ctx = { wallet: () => st.cash - st.spent, spend(n) { st.spent += n; return true; }, step: 0, room: () => 9, give: () => 1, cut: () => 2, record: () => { st.rec++; }, next: () => next, crew: () => ['Hearteyez'] };
 	const t = T.makeTalk(SH.treeFor({ id: 'studio' }), ctx);
-	A(/I see you brought Hearteyez\./.test(t.says()) && /Next on the board: "Lil Toyota", with Hearteyez\./.test(t.says()) && t.choices()[0].ok, 'Dez says who he brought and what the session would record', t.says());
+	A(/I see you brought Hearteyez\./.test(t.says()) && /Next on the board: "Lil Toyota", with Hearteyez\./.test(t.says()) && t.choices()[0].ok, 'Sokin says who he brought and what the session would record', t.says());
 	const none = T.makeTalk(SH.treeFor({ id: 'studio' }), { ...ctx, next: () => null, crew: () => [] });
 	A(/nothing left to record/.test(none.says()) && !none.choices()[0].ok && none.choices()[0].why === 'Nothing left to record' && T.checkTree(SH.treeFor({ id: 'studio' }), { ...ctx, next: () => null }).length === 0, 'with everything recorded there is no session to book');
 	const old = { v: 1, day: 3, cash: 100, xp: 40, delivered: 6, stars: [5], owned: ['hatch'], ride: 'hatch', gear: [], cut: 2 }, read = DY.readSave(old), sum = { total: 0, xp: 0, orders: 0 }, a = cat.solo[5].id, b = cat.feats[0].id;

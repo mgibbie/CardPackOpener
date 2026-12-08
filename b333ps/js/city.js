@@ -676,10 +676,10 @@ await startDrive({
 		let growNow = readGrow(save.grow); { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && c.bag.grow) growNow = readGrow(c.bag.grow); }
 		// ---- his customers (deals.js): who buys, what they have asked for, and what he has made of it today
 		let dealsNow = readDeals(save.deal), made = 0, sold = 0; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { if (c.bag.deal) dealsNow = readDeals(c.bag.deal); if (Number.isFinite(c.bag.made) && c.bag.made > 0 && c.bag.made < 1e9) made = Math.round(c.bag.made * 100) / 100; if (Number.isInteger(c.bag.sold) && c.bag.sold > 0 && c.bag.sold < 1000) sold = c.bag.sold; } }
-		// ---- the studio (booth.js, boothbox.js): songs recorded so far. A session is bought from Dez (shops.js)
+		// ---- the studio (booth.js, boothbox.js): songs recorded so far. A session is bought from Sokin (shops.js)
 		let cut = save.cut || 0; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag && Number.isInteger(c.bag.cut) && c.bag.cut > cut && c.bag.cut < 1e4) cut = c.bag.cut; }
 		// ---- the songs (songs.js): which he has recorded, and which friends are riding with him to the studio
-		const CAT = catalogue(await (await fetch('data/songs.json?v=2')).json().catch(() => ({ songs: [] })));
+		const CAT = catalogue(await (await fetch('data/songs.json?v=3')).json().catch(() => ({ songs: [] })));
 		let songsGot = readSongs(save.songs), crew = []; { const c = trip ? trip.carried : stay ? stay.carried : null; if (c && c.bag) { songsGot = readSongs([...songsGot, ...(Array.isArray(c.bag.songs) ? c.bag.songs : [])]); crew = readCrew(c.bag.crew, CAT); } }
 		const gotSongs = () => songsHave(CAT, { cut, songs: songsGot });
 		let tapeOf = () => null;   // (the studio session in hand, for the kept day: a reload goes on with it)
