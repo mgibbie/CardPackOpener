@@ -80,10 +80,10 @@ const J = JSON.stringify, B = BT.BOOTH;
 	A(new Set(first9).size === 9 && J(again.bags) === J(runs[0].bags) && J(play(2).bags) !== J(runs[0].bags), 'every piece comes once before any comes twice; the same seed is the same session, another seed another');
 }
 {
-	// Dez, and the save
+	// Sokin, and the save
 	const st = { cash: 100, spent: 0, cut: 2, rec: 0 }, ctx = { wallet: () => st.cash - st.spent, spend(n) { if (st.cash - st.spent < n) return false; st.spent += n; return true; }, step: 0, room: () => 9, give: () => 1, cut: () => st.cut, record: () => { st.rec++; } };
 	const tree = SH.treeFor({ id: 'studio' }), t = T.makeTalk(tree, ctx);
-	A(T.checkTree(tree, ctx).length === 0 && T.checkTree(tree, { ...ctx, wallet: () => 0, cut: () => 0 }).length === 0 && /\$40 the session/.test(t.says()) && /cut 2 in here/.test(t.says()) && t.choices()[0].text === 'Book a session · $40', 'Dez at The Booth: $40 a session, and she knows how many he has cut', t.says());
+	A(T.checkTree(tree, ctx).length === 0 && T.checkTree(tree, { ...ctx, wallet: () => 0, cut: () => 0 }).length === 0 && /\$40 the session/.test(t.says()) && /cut 2 in here/.test(t.says()) && t.choices()[0].text === 'Book a session · $40', 'Sokin at The Booth: $40 a session, and she knows how many he has cut', t.says());
 	const booked = t.pick(0);
 	A(booked.ok && booked.done && st.spent === 40 && st.rec === 1, 'booking pays the forty and the session begins');
 	const broke = T.makeTalk(tree, { ...ctx, wallet: () => 10 });

@@ -42,7 +42,7 @@ const R = RD.loadRoads(JSON.parse(fs.readFileSync(path.join(ROOT, 'b333ps/data/p
 const shops = SH.planShops(plan, P);
 {
 	const far = (s) => Math.hypot(s.door.x - P.home.door.x, s.door.z - P.home.door.z), hw = shops.find((s) => s.id === 'hardware'), sd = shops.find((s) => s.id === 'seeds');
-	A(shops.length === 3 && shops.some((s) => s.id === 'studio' && s.who === 'Dez' && plan.buildings[s.b].kind === 'shop' && s.b !== hw.b) && hw && sd && hw.who === 'Gus' && sd.who === 'Ray-Ray' && hw.b !== sd.b && plan.buildings[hw.b].kind === 'shop' && plan.buildings[sd.b].kind === 'decker', 'two people to buy from: Gus at a shop, Ray-Ray on a triple-decker\'s steps');
+	A(shops.length === 3 && shops.some((s) => s.id === 'studio' && s.who === 'Sokin' && plan.buildings[s.b].kind === 'shop' && s.b !== hw.b) && hw && sd && hw.who === 'Gus' && sd.who === 'Ray-Ray' && hw.b !== sd.b && plan.buildings[hw.b].kind === 'shop' && plan.buildings[sd.b].kind === 'decker', 'two people to buy from: Gus at a shop, Ray-Ray on a triple-decker\'s steps');
 	A(shops.every((s) => far(s) >= SH.SHOP.NEAR[0] && far(s) <= SH.SHOP.NEAR[1] && s.b !== P.home.b && !P.restaurants.some((q) => q.b === s.b) && !plan.buildings[s.b].name), 'both a walk from home, and neither at home, at a restaurant or at a landmark', J(shops.map((s) => [s.id, Math.round(far(s))])));
 	const again = SH.planShops(plan, P), moved = SH.planShops(plan, P, [hw.b, sd.b]);
 	A(J(again.map((s) => s.b)) === J(shops.map((s) => s.b)) && moved.every((s) => s.b !== hw.b && s.b !== sd.b), 'the same every time; and never in a building someone lives in');
