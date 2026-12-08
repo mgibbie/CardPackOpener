@@ -14,7 +14,7 @@ import { bankDist } from './water.js';
 import { greenAt, railDist } from './land.js';
 
 /** Metres. YARD, LOT: how far back a plot is tried (the deepest that fits is taken). */
-export const LOTS = Object.freeze({ YARD: [11, 7, 4], LOT: [16, 11, 6.5], SIDE: 0.5, TALL: 11, REACH: [7, 4, 2], FRONT: 9, DRIVE: 2.6, WALK: 0.55, BAY: 2.7, BAY_LONG: 5, STEP: 2.4 });
+export const LOTS = Object.freeze({ YARD: [11, 7, 4], LOT: [16, 11, 6.5], SIDE: 0.5, TALL: 11, REACH: [7, 4, 2], FRONT: 9, DRIVE: 2.6, WALK: 0.55, BAY: 2.7, BAY_LONG: 5, STEP: 1.5 });
 
 const BARE = ['monument', 'bridge', 'stadium'];   // (these stand on grass, or over water)
 export function planLots(R, plan, { sidewalk = 3 } = {}) {

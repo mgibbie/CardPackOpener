@@ -71,9 +71,11 @@ import { nearest } from './roads.js';
 import { parOf } from './citymap.js';
 import { rng } from './rig.js';
 import { CHAINS, LOCAL, FARE, APP } from './brands.js';
+import { same } from './business.js';
 import { PEOPLE, after, tipOf, readHappy, moodOf } from './people.js';
 
 export const ORDER = Object.freeze({
+	REAL: 90,   // (a restaurant stands in the shop nearest its real spot, if one is within this many metres)
 	REACH: 2.8, WALK: 22, AWAY: 75, BASE: 3, PER_100M: 0.9, SPREAD: 150, NEAR_HOME: [200, 480],
 	OFFERS: 3, OFFER_EVERY: 8, LIFE: [35, 55],          // offers on the phone at once; seconds between new ones; seconds one stays
 	NORMAL: 1.5, CANCEL: 2.2,                           // times the Speedy time at which Normal ends, and at which a Slow order is cancelled
@@ -103,6 +105,23 @@ export function planPlaces(R, plan, seed = 1027) {
 			const i = shops[Math.floor(r() * shops.length)], d = doorOf(B[i]);
 			if (restaurants.some((q) => q.b === i || Math.hypot(q.door.x - d.x, q.door.z - d.z) < spread)) continue;
 			take(brand, i); break;
+		}
+	}
+	// a place the map knows the real spot of (R.shops: tools/b333ps_shops.mjs) stands there, in the shop nearest it, not
+	// where it was dealt (owner, 2026-12-08: "Make sure all the stores & businesses are accurate"). One with no real
+	// spot on this map, or no shop near its spot, stays where it was dealt. (Done after the dealing: who lives where,
+	// and where the others were dealt, is as it was)
+	{
+		const spots = R.shops || [], gone = new Set(), at = new Set(restaurants.map((q) => q.b));
+		for (const q of restaurants) {
+			if (B[q.b].name) continue;   // (a landmark of its own: it is where it is)
+			for (let s = 0; s < spots.length; s++) {
+				if (gone.has(s) || !same(spots[s].name, q.name)) continue;
+				let best = -1, far = ORDER.REAL;
+				for (const i of shops) { if (B[i].name || (at.has(i) && i !== q.b)) continue; const d = Math.hypot(doorOf(B[i]).x - spots[s].x, doorOf(B[i]).z - spots[s].z); if (d < far) { far = d; best = i; } }
+				if (best < 0) continue;
+				at.delete(q.b); at.add(best); gone.add(s); q.b = best; q.door = doorOf(B[best]); q.street = streetOf(B[best]); q.spot = s; break;
+			}
 		}
 	}
 	const homes = B.map((b, i) => i).filter((i) => B[i].kind === 'decker');
