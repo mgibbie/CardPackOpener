@@ -83,6 +83,8 @@ import { dressLand, greenAt, railDist } from './land.js';
  * A wall has whole windows: as many bays as fit, a row a floor. Where two shadows cross the ground is darkened once
  * (the stencil: the page's renderer is made with one).
  */
+/** Whatever stands on the ground is darker where it meets it (each corner under UNDER metres up is SHADE as bright): a wall, a trunk, a post. */
+export const FOOT = Object.freeze({ UNDER: 0.3, SHADE: 0.78 });
 export function buildTown(THREE, { buildings, props = [], walls = [], trees = [], lamps = [], bits = [], half, look, floor, sun, n = 5, y = 0.085 }, doc = globalThis.document) {
 	const BAY = 3.2, W = [0, 0], col = new THREE.Color(), at = squareOf(half, n), kx = -sun.x / sun.y, kz = -sun.z / sun.y;
 	const bins = []; for (let i = 0; i < n * n; i++) bins.push({ pos: [], nor: [], uv: [], col: [], shade: [] });
@@ -92,7 +94,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
 		let nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 		const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
 		if (nx * ((a[0] + b[0] + c[0]) / 3 - ref[0]) + ny * ((a[1] + b[1] + c[1]) / 3 - ref[1]) + nz * ((a[2] + b[2] + c[2]) / 3 - ref[2]) < 0) { [b, c] = [c, b]; [ub, uc] = [uc, ub]; nx = -nx; ny = -ny; nz = -nz; }
-		for (const [p, u] of [[a, ua], [b, ub], [c, uc]]) { into.pos.push(p[0], p[1], p[2]); into.nor.push(nx, ny, nz); into.uv.push(u[0], u[1]); into.col.push(col.r, col.g, col.b); }
+		for (const [p, u] of [[a, ua], [b, ub], [c, uc]]) { into.pos.push(p[0], p[1], p[2]); into.nor.push(nx, ny, nz); into.uv.push(u[0], u[1]); const k = p[1] < FOOT.UNDER ? FOOT.SHADE : 1; into.col.push(col.r * k, col.g * k, col.b * k); }
 	};
 	const quad = (a, b, c, d, ua = W, ub = W, uc = W, ud = W) => { tri(a, b, c, ua, ub, uc); tri(a, c, d, ua, uc, ud); };
 	/** A box (no underside), its middle at (cx, cy, cz), turned by yaw. */
@@ -298,7 +300,7 @@ export function buildTown(THREE, { buildings, props = [], walls = [], trees = []
  *   WATER ripples that move, with the light on them
  * -> { group, squares, material, show(x, z, far), tick(t) (once a frame: the water moves), detail() }
  */
-export const GROUND = Object.freeze({ PLAIN: 0, GRASS: 0.3, ROAD: 1, WALK: 2, WATER: 3, GRAIN: 4.8, PATCH: 34, SLAB: 3, RIPPLE: 17 });   // (the last four: metres a tile of each picture covers)
+export const GROUND = Object.freeze({ PLAIN: 0, GRASS: 0.3, ROAD: 1, WALK: 2, WATER: 3, GRAIN: 4.8, PATCH: 34, SLAB: 3, RIPPLE: 17, CRACK: 19, STAIN: 31 });   // (the last six: metres a tile of each picture covers)
 /** The pictures the ground's detail is read from: grain (red: tarmac's speckle; green: big soft patches; blue: ripples), and paving slabs. */
 export function groundSheets(doc = globalThis.document) {
 	const N = 128, grain = doc.createElement('canvas'); grain.width = grain.height = N;
@@ -318,7 +320,20 @@ export function groundSheets(doc = globalThis.document) {
 	const M = 64, slab = doc.createElement('canvas'); slab.width = slab.height = M;
 	const q = slab.getContext('2d'), tones = ['#ffffff', '#f3f3f3', '#f8f8f8', '#ededed'];
 	for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { q.fillStyle = tones[j * 2 + i]; q.fillRect(i * 32, j * 32, 32, 32); q.fillStyle = '#b4b4b4'; q.fillRect(i * 32, j * 32, 32, 2); q.fillRect(i * 32, j * 32, 2, 32); }
-	return { grain, slab };
+	// wear (red: cracks, thin wandering lines; green: stains, soft dark spots). It meets itself at its edges too
+	const wear = doc.createElement('canvas'); wear.width = wear.height = N;
+	const w = wear.getContext('2d'); w.fillStyle = '#000000'; w.fillRect(0, 0, N, N); w.globalCompositeOperation = 'lighter';
+	const wrapped = (draw) => { for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { w.save(); w.translate(ox, oy); draw(); w.restore(); } };
+	for (let i = 0; i < 9; i++) {
+		let x = r() * N, y = r() * N, a = r() * 6.283; const pts = [[x, y]];
+		for (let k = 0, n = 6 + Math.floor(r() * 9); k < n; k++) { a += (r() - 0.5) * 1.5; x += Math.cos(a) * (4 + r() * 7); y += Math.sin(a) * (4 + r() * 7); pts.push([x, y]); }
+		wrapped(() => { w.strokeStyle = '#ff0000'; w.lineWidth = 1; w.beginPath(); w.moveTo(pts[0][0], pts[0][1]); for (const p of pts) w.lineTo(p[0], p[1]); w.stroke(); });
+	}
+	for (let i = 0; i < 11; i++) {
+		const x = r() * N, y = r() * N, rad = 4 + r() * 11, deep = 0.35 + r() * 0.5;
+		wrapped(() => { const gr = w.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(0,255,0,' + deep.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(0,255,0,0)'); w.fillStyle = gr; w.fillRect(x - rad, y - rad, rad * 2, rad * 2); });
+	}
+	return { grain, slab, wear };
 }
 export function buildGround(THREE, layers, half, n = 5, doc = globalThis.document) {
 	const at = squareOf(half, n), bins = [], col = new THREE.Color(); for (let i = 0; i < n * n; i++) bins.push({ pos: [], col: [], kind: [] });
@@ -332,11 +347,11 @@ export function buildGround(THREE, layers, half, n = 5, doc = globalThis.documen
 	const material = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), group = new THREE.Group(), squares = [];
 	// the detail: each point of the ground reads the pictures by where on the map it is, and by what it is
 	const sheets = groundSheets(doc), tile = (cv) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
-	const uniforms = { uGrain: { value: tile(sheets.grain) }, uSlab: { value: tile(sheets.slab) }, uTime: { value: 0 } };
+	const uniforms = { uGrain: { value: tile(sheets.grain) }, uSlab: { value: tile(sheets.slab) }, uWear: { value: tile(sheets.wear) }, uTime: { value: 0 } };
 	material.onBeforeCompile = (shader) => {
 		Object.assign(shader.uniforms, uniforms);
 		shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float kind;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKind = kind;\nvXZ = position.xz;');
-		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uGrain;\nuniform sampler2D uSlab;\nuniform float uTime;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <color_fragment>', [
+		shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uGrain;\nuniform sampler2D uSlab;\nuniform sampler2D uWear;\nuniform float uTime;\nvarying float vKind;\nvarying vec2 vXZ;').replace('#include <color_fragment>', [
 			'#include <color_fragment>',
 			'if ( vKind > 2.5 ) {',
 			// (water: deep and dark in the middle, paler in the shallows, foam along the bank; two sets of ripples cross it,
@@ -353,7 +368,11 @@ export function buildGround(THREE, layers, half, n = 5, doc = globalThis.documen
 			'	diffuseColor.rgb = mix( c, diffuse * vec3( 0.9, 0.94, 0.95 ), foam * 0.9 );',
 			'} else if ( vKind > 1.5 ) {',
 			'	diffuseColor.rgb *= ( 0.93 + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r ) * texture2D( uSlab, vXZ / ' + GROUND.SLAB.toFixed(1) + ' ).r;',
+			// (a pavement is cracked here and there, and stained)
+			'	diffuseColor.rgb *= 1.0 - 0.22 * texture2D( uWear, vXZ / ' + GROUND.CRACK.toFixed(1) + ' + 0.31 ).r * smoothstep( 0.45, 0.7, texture2D( uGrain, vXZ / 53.0 ).g ) - 0.1 * texture2D( uWear, vXZ / ' + GROUND.STAIN.toFixed(1) + ' ).g;',
 			'} else if ( vKind > 0.5 ) {',
+			// (tarmac cracks in patches, not everywhere, and is stained with oil)
+			'	diffuseColor.rgb *= 1.0 - 0.34 * texture2D( uWear, vXZ / ' + GROUND.CRACK.toFixed(1) + ' ).r * smoothstep( 0.5, 0.72, texture2D( uGrain, vXZ / 61.0 ).g ) - 0.13 * texture2D( uWear, vXZ / ' + GROUND.STAIN.toFixed(1) + ' + 0.37 ).g;',
 			'	diffuseColor.rgb *= 0.8 + 0.26 * texture2D( uGrain, vXZ / ' + GROUND.GRAIN.toFixed(1) + ' ).r + 0.2 * texture2D( uGrain, vXZ / ' + GROUND.PATCH.toFixed(1) + ' ).g;',
 			'} else if ( vKind > 0.15 ) {',
 			'	diffuseColor.rgb *= 0.84 + 0.2 * texture2D( uGrain, vXZ / 2.6 ).r + 0.14 * texture2D( uGrain, vXZ / ' + GROUND.PATCH.toFixed(1) + ' ).g;',

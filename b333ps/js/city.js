@@ -51,6 +51,7 @@ import { shopFor, buy, use, rideOf, gearOf } from './garage.js';
 import { LAW, planCameras, makeLaw } from './law.js';
 import { SKY, CLEAR, planSky, skyAt } from './sky.js';
 import { startCoop } from './coopmode.js';
+import { planLots } from './lots.js';
 import { buildTown, buildGround, plantTown, grassSheet, makeBlobs, makeSky, makeGlows, makePools, SHADE, BLOB, DUSK, GROUND } from './scenery.js';
 import { buildFleet } from './owncar.js';
 import { roster, settle, moodOf, PEOPLE } from './people.js';
@@ -108,7 +109,7 @@ await startDrive({
 		const town = new THREE.Mesh(new THREE.PlaneGeometry(R.half[0] * 2, R.half[1] * 2).toNonIndexed(), grassOf('#a3b192', R.half[0] * 2)); town.rotation.x = -Math.PI / 2; town.position.y = -0.04; scene.add(town);   // (a little under everything laid on it: a lawn a hair over it flickered into it from far off)
 
 		// ---- ribbons: a strip of a given half width along a line of points, lying flat at height y
-		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [], bed: [], rail: [], path: [] };
+		const strips = { river: [], shore: [], walk: [], road: [], paint: [], hole: [], kerb: [], zebra: [], mark: [], bed: [], rail: [], path: [], lot: [], apron: [], bay: [] };
 		/** A line of points moved sideways by d (to its right, going along it). */
 		const beside = (pts, d) => pts.map(([x, z], i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - (b[1] - a[1]) / l * d, z + (b[0] - a[0]) / l * d]; });
 		function ribbon(into, pts, half, y) {
@@ -174,6 +175,15 @@ await startDrive({
 			for (const mid of q.n === 2 ? [-1.25, 1.25] : [0]) for (const off of [-0.36, 0.36]) ribbon(strips.rail, beside(q.pts, mid + off), 0.055, 0.0365);
 		}
 		for (const pts of R.paths) ribbon(strips.path, pts, 0.75, 0.0235);
+		// the ground each building stands on (lots.js): a house's lawn, the path from its door and its drive; the paving
+		// round a shop and the car park behind it, its bays marked
+		{
+			const L = planLots(R, plan, { sidewalk: CITY.SIDEWALK }), YARD = ['#7c9462', '#869a68', '#768f5d', '#84906c', '#7a9666'], two = (q) => [[q[0], q[1], q[2]], [q[0], q[2], q[3]]];
+			const flat = (into, q, y) => { for (const [a, b, c] of two(q)) into.push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]); };
+			for (const yd of L.yards) lay(YARD[yd.tone % YARD.length], two(yd.q), -0.012);
+			for (const q of L.drives) flat(strips.lot, q, 0.002); for (const l of L.lots) { flat(strips.lot, l.q, 0.002); for (const ln of l.lines) ribbon(strips.bay, ln, 0.07, 0.0145); }
+			for (const q of L.aprons) flat(strips.apron, q, 0.0065); for (const q of L.walks) flat(strips.apron, q, 0.0065);
+		}
 		for (const pts of R.ponds) {
 			for (const [a, b, c] of finer(triangles(pts), 11)) wet3(a, b, c);
 			ribbon(strips.shore, [...pts, pts[0]], 1.7, 0.011);
@@ -211,7 +221,7 @@ await startDrive({
 		for (const n of R.nodes) { const w = Math.max(...n.out.map((i) => R.edges[i].w)); disc(strips.road, n.x, n.z, w / 2, 0.05); if (n.out.some((i) => R.edges[i].cls !== 0 && R.edges[i].cls !== 5)) disc(strips.walk, n.x, n.z, w / 2 + CITY.SIDEWALK, 0.03); }
 		for (const h of holes) disc(strips.hole, h.x, h.z, 1.25, 0.075);
 		// (scenery.js: the map is cut into squares, and only the squares in view and inside the fog are drawn)
-		const flats = buildGround(THREE, [...[...lawns].map(([colour, arr]) => ({ arr, colour, kind: GROUND.GRASS })), { arr: strips.mark, colour: '#eef0ea', kind: GROUND.PLAIN }, { arr: strips.bed, colour: '#8f887b', kind: GROUND.ROAD }, { arr: strips.rail, colour: '#4a4540', kind: GROUND.PLAIN }, { arr: strips.path, colour: '#c2b9a2', kind: GROUND.ROAD }, { arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
+		const flats = buildGround(THREE, [...[...lawns].map(([colour, arr]) => ({ arr, colour, kind: GROUND.GRASS })), { arr: strips.mark, colour: '#eef0ea', kind: GROUND.PLAIN }, { arr: strips.lot, colour: '#5a5e64', kind: GROUND.ROAD }, { arr: strips.apron, colour: '#aeb1b3', kind: GROUND.WALK }, { arr: strips.bay, colour: '#d5d8d2', kind: GROUND.ROAD }, { arr: strips.bed, colour: '#8f887b', kind: GROUND.ROAD }, { arr: strips.rail, colour: '#4a4540', kind: GROUND.PLAIN }, { arr: strips.path, colour: '#c2b9a2', kind: GROUND.ROAD }, { arr: strips.shore, colour: '#8d8669', kind: GROUND.ROAD }, { arr: strips.river, colour: '#3f86c9', kind: GROUND.WATER, edge: riverEdge }, { arr: strips.walk, colour: '#b7bbc0', kind: GROUND.WALK }, { arr: strips.road, colour: '#40444b', kind: GROUND.ROAD }, { arr: strips.paint, colour: '#f0d060', kind: GROUND.ROAD }, { arr: strips.kerb, colour: '#cfd3d8', kind: GROUND.ROAD }, { arr: strips.zebra, colour: '#e6e8eb', kind: GROUND.ROAD }, { arr: strips.hole, colour: '#1d2024', kind: GROUND.ROAD }], R.half);
 		scene.add(flats.group);
 
 		// ---- the buildings (each: walls with rows of windows, a roof, a front at street level, a shadow on the ground),
