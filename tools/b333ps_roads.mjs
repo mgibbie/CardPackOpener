@@ -49,7 +49,7 @@ export const REGIONS = {
 		landmarks: [
 			['City Hall', 41.819436, -71.376262, 'hall'], ['East Providence High', 41.819175, -71.353659, 'school'], ['Pierce Field', 41.809973, -71.382257, 'stadium'],
 			['Weaver Library', 41.8183, -71.3745, 'library'] /* by hand */, ['Bold Point Park', 41.81535, -71.390448, 'plaza'], ['Six Corners', 41.820137, -71.368033, 'plaza'],
-			['The Henderson Bridge', 41.829291, -71.3795, 'plaza'], ['The Washington Bridge', 41.818939, -71.3865, 'plaza'],
+			['The Henderson Bridge', 41.82925, -71.37783, 'plaza'], ['The Washington Bridge', 41.818939, -71.3865, 'plaza'],
 		],
 	},
 };

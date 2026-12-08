@@ -10,6 +10,8 @@
 //       top    how high its highest point is (its name floats over that)
 //       shrink how much smaller on the ground it is drawn than its numbers say (downtown Providence has little room)
 //       over   a road or the river runs under or through it (a bridge, an arch): buildings may stand near it
+//       span   a bridge: the city's plan moves it to the middle of its water and tells it how wide that is (draw's b.span:
+//              half the water's width along it; b.road: how wide its road is), so it reaches from bank to bank
 //       draw   S: shapes.js's shaper, in its own space (x along its street, z back from it, its front at -z)
 //   modelOf(b) -> the model of a building or a prop the city's plan made from a landmark (b.model), or null
 // The map is the real one at 0.42 of its size, but a car is a car: so a landmark is drawn at about half its real
@@ -18,6 +20,22 @@ import { shaper } from './shapes.js';
 import { portico, church, mill, tiers, civic, house, column, statue, fountain, stack, DARK } from './landparts.js';
 
 const MARBLE = '#eef0ee', LIME = '#d6ccb0', GRANITE = '#b9b7b0', BRICK = '#9a4b35', BROWN = '#7a5a48', BUFF = '#cdb383', COPPER = '#6fa392', SLATE = '#4a4d52', WHITE = '#f4f2ea', GOLD = '#d8b64a', BRONZE = '#5f7a6c', STEEL = '#8d99a3', GLASS = '#5d7f99', CONCRETE = '#c9c7bf';
+
+/** A road bridge, seen from the road that runs over it (the road is the map's): its parapets either side, the heads of
+ * its piers or the crowns of its arches outside them, its lamps. b.span: half the water it crosses, b.road: how wide
+ * its road is (citymap.js; without them, as long and as wide as o says). -> { L, hw }: half its length and half its width */
+function roadBridge(S, b, o) {
+	const L = Math.max(o.L0, (b && b.span) || 0), hw = b && b.road ? b.road / 2 + 0.5 : o.hw0 || 6, low = o.low || 1;
+	for (const sz of [-1, 1]) {
+		const z = sz * hw;
+		S.paint(o.stone).slab(0, 0, z, L, low, 0.3); S.paint(o.cap).slab(0, low, z, L, 0.14, 0.4);
+		if (o.rail) { S.paint(o.rail).slab(0, low + 0.5, z, L, 0.06, 0.05); for (let i = 0; i <= 8; i++) S.slab(-L + i * L / 4, low + 0.14, z, 0.06, 0.4, 0.06); }
+		if (o.arches) { const w = 2 * L / o.arches; S.paint(o.stone); for (let i = 0; i <= o.arches; i++) S.slab(-L + i * w, 0, z + sz * 0.45, 0.7, low + 0.5, 0.5); S.paint(DARK); for (let i = 0; i < o.arches; i++) S.arc(-L + (i + 0.5) * w, 0.05, z + sz * 0.5, w * 0.78, Math.min(0.9, low), 0.4, 0.12, { n: 4 }); }
+		if (o.piers) { S.paint(o.stone); for (let i = 0; i < o.piers; i++) S.slab(-L + (i + 0.5) * 2 * L / o.piers, 0, z + sz * 0.7, 0.9, 0.7, 0.5); }
+		if (o.lamps) for (let i = 0; i < o.lamps; i++) { const x = -L + (i + 0.5) * 2 * L / o.lamps; if ((i % 2 ? 1 : -1) !== sz && o.lamps > 2) continue; S.paint(o.lamp || '#2f3338').cyl(x, low, z, 0.1, 3.3, 5).beam([x, low + 3.2, z], [x, low + 3.5, z - sz * 0.9], 0.08); S.paint('#f4ecc8').slab(x, low + 3.3, z - sz * 0.9, 0.22, 0.16, 0.22); }
+	}
+	return { L, hw };
+}
 
 export const MODELS = {
 	// ================================================================ Pawtucket
@@ -111,12 +129,12 @@ export const MODELS = {
 	} },
 	// The Division Street Bridge, 1877: nine arches of grey granite over the Seekonk (its road is the map's: these are its
 	// parapets and the tops of its piers)
-	divisionbridge: { size: [30, 1, 6.5], top: 2.4, over: true, draw(S) {
+	divisionbridge: { size: [30, 1, 6.5], top: 2.4, over: true, span: true, draw(S) {
 		for (const sz of [-1, 1]) { S.paint('#a9a59b').slab(0, 0, sz * 6.1, 30, 1.2, 0.35); S.paint('#bdb9ae').slab(0, 1.2, sz * 6.1, 30, 0.15, 0.45); S.paint('#a9a59b'); for (let i = 0; i <= 9; i++) S.slab(-30 + i * 6.66, 0, sz * 6.4, 0.7, 1.9, 0.55); S.paint('#3b3f46'); for (let i = 0; i < 9; i++) S.arc(-26.67 + i * 6.66, 0.1, sz * 6.5, 5, 0.9, 0.5, 0.12, { n: 4 }); }
 	} },
 	// The Pawtucket River Bridge, 2013: I-95 over the Seekonk. Art Deco pylons at its ends after City Hall's tower, with
 	// lights that change colour after dark
-	riverbridge: { size: [30, 5, 11], top: 12.6, over: true, draw(S) {
+	riverbridge: { size: [30, 5, 11], top: 12.6, over: true, span: true, draw(S) {
 		for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * 28, z = sz * 10; S.paint('#d6ccb0').slab(x, 0, z, 1.4, 5, 1.4).slab(x, 5, z, 1.1, 4, 1.1).slab(x, 9, z, 0.8, 2, 0.8); S.paint(sx * sz > 0 ? '#4fb3e8' : '#e86fb0').slab(x, 11, z, 0.5, 1.2, 0.5); S.paint(BRONZE).slab(x, 3, z - sz * 1.45, 0.6, 1.4, 0.06); }
 		for (const sz of [-1, 1]) { S.paint('#d8dce2').slab(0, 0, sz * 10, 26.5, 1, 0.2); S.paint('#8d99a3').arc(0, 0.2, sz * 10.6, 50, 0.9, 0.5, 0.3, { n: 8 }); }
 	} },
@@ -435,7 +453,7 @@ export const MODELS = {
 	} },
 	// The Point Street Bridge, 1927: a green steel swing bridge, its truss humped over the pier in the middle
 	// (laid along its road: nothing can hit it, the road runs through it)
-	pointstbridge: { size: [34, 5, 6.5], top: 11.5, over: true, draw(S) {
+	pointstbridge: { size: [34, 5, 6.5], top: 11.5, over: true, span: true, draw(S) {
 		S.paint('#5f8f6e');
 		for (const sz of [-1, 1]) {
 			const z = sz * 6, top = (x) => 4.6 + 6 * Math.max(0, 1 - Math.abs(x) / 30) ** 1.15, N = 12;
@@ -452,19 +470,19 @@ export const MODELS = {
 	} },
 	// The Fox Point Hurricane Barrier, 1966: a concrete dam across the river mouth, three great gates between four
 	// towers. (Across the water: nothing can hit it.)
-	hurricanebarrier: { size: [26, 5, 3], top: 13, over: true, draw(S) {
+	hurricanebarrier: { size: [26, 5, 3], top: 13, over: true, span: true, draw(S) {
 		S.paint(CONCRETE); for (const x of [-21, -7, 7, 21]) { S.slab(x, 0, 0, 2.6, 10.5, 3); S.paint('#9aa39f').slab(x, 10.5, 0, 2.9, 0.4, 3.3); S.paint('#e4e2da').slab(x, 10.9, 0, 1.8, 2, 2.2); S.paint(CONCRETE); }
 		S.paint('#56707a'); for (const x of [-14, 0, 14]) { S.slab(x, 4.6, 0.4, 4.6, 4.4, 0.25); S.beam([x - 4, 8.8, 0.4], [x - 4, 6, -2.2], 0.4).beam([x + 4, 8.8, 0.4], [x + 4, 6, -2.2], 0.4); }
 		S.paint(CONCRETE).slab(0, 9, -0.9, 23, 0.5, 1.1);
 	} },
 	// The Providence River Pedestrian Bridge, 2019: a low, wide deck of wood on dark piers, curving between the parks
-	pedbridge: { size: [30, 1.5, 4], top: 3.4, over: true, draw(S) {
+	pedbridge: { size: [30, 1.5, 4], top: 3.4, over: true, span: true, draw(S) {
 		S.paint('#3b3f46'); for (const x of [-20, 0, 20]) S.taper(x, 0, 0, 1.2, 1.6, 1.6, 3.4, 3.2);
 		S.paint('#a67c52').slab(0, 1.6, 0, 30, 0.5, 3.6).slab(0, 1.6, -4.4, 12, 0.5, 1.2);
 		S.paint('#d8dce2'); for (const sz of [-1, 1]) S.slab(0, 3.0, sz * 3.55, 30, 0.08, 0.05); S.paint('#6b4a32'); for (const x of [-9, 9]) S.slab(x, 2.1, -4.6, 2.2, 0.45, 0.5);
 	} },
 	// The Iway bridge, 2007: I-195 over the Providence River. A white steel network arch, 400 feet, tilted in over the road
-	iwaybridge: { size: [36, 6, 10], top: 17.5, over: true, draw(S) {
+	iwaybridge: { size: [36, 6, 10], top: 17.5, over: true, span: true, draw(S) {
 		S.paint('#f1f3f5');
 		for (const sz of [-1, 1, 0]) { const z = sz * 9.5, lean = sz * -1.6; let last = null; for (let i = 0; i <= 14; i++) { const a = Math.PI * i / 14, p = [-Math.cos(a) * 35, 1.2 + Math.sin(a) * 16, z + lean * Math.sin(a)]; if (last) S.beam(last, p, 1.1, 1.1); last = p; if (i > 0 && i < 14 && i % 1 === 0) { S.paint('#dfe3e8').beam(p, [p[0] + (i % 2 ? 3.4 : -3.4), 1.4, z], 0.14); S.paint('#f1f3f5'); } } }
 		S.paint('#c9c7bf'); for (const sz of [-1, 1]) for (const sx of [-1, 1]) S.slab(sx * 35.4, 0, sz * 9.5, 1.3, 1.6, 1.3);
@@ -706,9 +724,10 @@ export const MODELS = {
 	weaverlibrary: { size: [11, 3, 7], top: 12.4, draw(S) { civic(S, { body: { hx: 11, hz: 7, h: 5 }, wall: '#a85e48', trim: '#f1efe8', win: { bay: 2.8, floor: 5 }, roof: 'hip', up: 3.4, roofCol: '#5a5d62', cupola: { w: 2, h: 2.2, spire: 1.6, cap: 'dome', top: '#5a5d62' }, portico: { n: 4, w: 5, h: 4.6, deep: 1.6, r: 0.22, pedUp: 1 } }); } },
 	// The Crook Point Bascule Bridge, 1908: the "Stuck-Up Bridge". A railway drawbridge left open since 1976, its rusty
 	// truss locked at 64 degrees over the Seekonk, its low trestle on stone piers either side. (In the river: nothing can hit it.)
-	crookpoint: { size: [24, 14, 3], top: 30, over: true, draw(S) {
-		S.paint('#8f8a80'); for (const x of [-21, -12, 12, 21]) S.taper(x, 0, 0, 1.5, 2.8, 2.6, 1.1, 2.4); S.taper(-3.5, 0, 0, 2.6, 3, 3, 2.2, 2.6); S.taper(4, 0, 0, 2, 3, 2.6, 1.6, 2.6);
-		S.paint('#5a3a2c'); for (const [x0, x1] of [[-24, -5.5], [5, 24]]) for (const sz of [-1, 1]) S.beam([x0, 3.1, sz * 1.5], [x1, 3.1, sz * 1.5], 0.4, 1);
+	crookpoint: { size: [24, 14, 3], top: 30, over: true, span: true, draw(S, b) {
+		const W = Math.max(24, (b && b.span) || 0), piers = []; for (const sx of [-1, 1]) for (let x = 12; x < W - 1; x += 9) piers.push(sx * x);   // (its low trestle, a stone pier each 9 m out to each bank)
+		S.paint('#8f8a80'); for (const x of piers) S.taper(x, 0, 0, 1.5, 2.8, 2.6, 1.1, 2.4); S.taper(-3.5, 0, 0, 2.6, 3, 3, 2.2, 2.6); S.taper(4, 0, 0, 2, 3, 2.6, 1.6, 2.6);
+		S.paint('#5a3a2c'); for (const [x0, x1] of [[-W, -5.5], [5, W]]) for (const sz of [-1, 1]) S.beam([x0, 3.1, sz * 1.5], [x1, 3.1, sz * 1.5], 0.4, 1);
 		const A = 64 * Math.PI / 180, ux = Math.cos(A), uy = Math.sin(A), nx = -uy, ny = ux, L = 27, D = 4.4, at = (s, d, z) => [-3 + ux * s + nx * d, 3.6 + uy * s + ny * d, z];
 		S.paint('#6b4433');
 		for (const sz of [-1, 1]) { const z = sz * 1.9; S.beam(at(0, 0, z), at(L, 0, z), 0.5).beam(at(0, D, z), at(L, D * 0.6, z), 0.5); for (let i = 0; i <= 6; i++) { const s = i * L / 6, d = D - (D * 0.4) * i / 6; S.beam(at(s, 0, z), at(s, d, z), 0.3); if (i < 6) S.beam(i % 2 ? at(s, d, z) : at(s, 0, z), i % 2 ? at(s + L / 6, 0, z) : at(s + L / 6, D - (D * 0.4) * (i + 1) / 6, z), 0.24); } }
@@ -717,11 +736,12 @@ export const MODELS = {
 	} },
 	// George Redman Linear Park, 2015: the stone-faced arches of the 1930 Washington Bridge, kept as a park beside the
 	// highway, with its stone pylons at the ends
-	redmanpark: { size: [30, 3, 3.4], top: 9.5, over: true, draw(S) {
-		S.paint('#b3ad9e').slab(0, 3.6, 0, 30, 1.1, 3.2); S.paint('#9a9488'); for (let i = 0; i < 4; i++) { const x = -22.5 + i * 15; S.arc(x, 0.4, -3, 12.4, 3.4, 1.3, 0.7, { n: 6 }).arc(x, 0.4, 3, 12.4, 3.4, 1.3, 0.7, { n: 6 }); }
-		for (let i = 0; i <= 4; i++) S.slab(-30 + i * 15, 0, 0, 1.2, 3.8, 3.3);
-		S.paint('#c9c4b6'); for (const x of [-28.6, 28.6]) for (const sz of [-1, 1]) { S.slab(x, 4.7, sz * 3, 1.2, 3.8, 0.45); S.slab(x, 8.5, sz * 3, 0.9, 0.5, 0.36); S.paint(BRONZE).slab(x, 5.6, sz * 3.47, 0.6, 1, 0.02); S.paint('#c9c4b6'); }
-		S.paint('#d8dce2'); for (const sz of [-1, 1]) S.slab(0, 5.6, sz * 3.1, 27, 0.07, 0.05); S.paint('#4f8a3c'); for (const x of [-15, 0, 15]) S.slab(x, 4.7, 1.6, 1.6, 0.5, 0.6);
+	redmanpark: { size: [30, 3, 3.4], top: 9.5, over: true, span: true, draw(S, b) {
+		const L = Math.max(30, (b && b.span) || 0), n = Math.max(4, Math.round(L / 7.5)), w = 2 * L / n;   // (as many arches as reach from bank to bank)
+		S.paint('#b3ad9e').slab(0, 3.6, 0, L, 1.1, 3.2); S.paint('#9a9488'); for (let i = 0; i < n; i++) { const x = -L + (i + 0.5) * w; S.arc(x, 0.4, -3, w - 2.6, 3.4, 1.3, 0.7, { n: 6 }).arc(x, 0.4, 3, w - 2.6, 3.4, 1.3, 0.7, { n: 6 }); }
+		for (let i = 0; i <= n; i++) S.slab(-L + i * w, 0, 0, 1.2, 3.8, 3.3);
+		S.paint('#c9c4b6'); for (const x of [-L + 1.4, L - 1.4]) for (const sz of [-1, 1]) { S.slab(x, 4.7, sz * 3, 1.2, 3.8, 0.45); S.slab(x, 8.5, sz * 3, 0.9, 0.5, 0.36); S.paint(BRONZE).slab(x, 5.6, sz * 3.47, 0.6, 1, 0.02); S.paint('#c9c4b6'); }
+		S.paint('#d8dce2'); for (const sz of [-1, 1]) S.slab(0, 5.6, sz * 3.1, L - 3, 0.07, 0.05); S.paint('#4f8a3c'); for (let i = 1; i < n; i += 2) S.slab(-L + i * w, 4.7, 1.6, 1.6, 0.5, 0.6);
 	} },
 	// The new westbound Washington Bridge, being built (the 1968 span came down in 2025; this one is due in 2028): a
 	// crane on a barge, and the first piers standing in the river
@@ -817,6 +837,301 @@ export const MODELS = {
 		S.paint('#d9d5c8').block(0, 0, 0, 10, 9, 7, { bay: 3.3, floor: 4.5 }); S.paint('#5a5d62').gable(0, 9, 0, 10, 7, 3, { wall: '#d9d5c8' });
 		S.paint('#4e3629'); for (const x of [-6.6, -2.2, 2.2, 6.6]) S.slab(x, 0, 7.05, 1.7, 3.4, 0.05); S.paint('#8a6a4a').slab(0, 0, 9, 9, 0.3, 2); S.paint('#4e3629').slab(0, 5.6, -7.05, 3, 1, 0.05); S.paint('#b3261e').slab(0, 5.8, -7.1, 0.5, 0.6, 0.04);
 	} },
+	// ================================================================ the second wave (owner, 2026-12-08: "another wave
+	// of landmark focused improvement"): what the research had looked up and the first wave left out. Where a look could
+	// not be sourced at all it is said here; the plan's notes say what rests on a researcher's memory
+	// ---------------------------------------------------------------- Pawtucket
+	// The Main Street Bridge, 1858: two flattened arches of granite ashlar over the falls, the oldest road bridge in use in the state
+	mainstbridge: { size: [9, 1, 6.5], top: 2, over: true, span: true, draw(S, b) { roadBridge(S, b, { L0: 9, stone: '#a9a59b', cap: '#bdb9ae', arches: 2 }); } },
+	// The Roosevelt Avenue Bridge, 1910, at the Central Falls line: three low arches of concrete faced in stone
+	rooseveltbridge: { size: [12, 1, 6.5], top: 5, over: true, span: true, draw(S, b) { roadBridge(S, b, { L0: 12, stone: '#c2beb2', cap: '#d6d2c6', arches: 3, lamps: 2 }); } },
+	// The Pacific National Bank (the Safe Deposit Building), Main Street: five storeys of red brick, High Victorian Gothic,
+	// a copper cornice over the fourth floor
+	safedeposit: { size: [6, 9, 7], top: 20, draw(S) {
+		S.paint('#a4553d').block(0, 0, 0, 6, 17, 7, { bay: 2.4, floor: 3.4 }); S.paint(COPPER).slab(0, 13.6, 0, 6.3, 0.5, 7.3); S.paint('#7a3c2e').slab(0, 17, 0, 6.2, 0.5, 7.2);
+		S.paint(SLATE).hip(0, 17.5, 0, 6, 7, 1.4, 0.7, 0); S.paint('#a4553d'); for (const x of [-3.6, 0, 3.6]) S.gable(x, 17.5, -6.4, 1.1, 0.6, 1.5, { along: 'z', over: 0, wall: '#a4553d' });
+		S.paint('#2c3644').slab(0, 0.3, -7.05, 5.4, 2.8, 0.06); S.paint('#e9e4d6').slab(0, 3.3, -7.08, 6.1, 0.35, 0.1);
+	} },
+	// Church Hill Grammar School, 1889 (flats now): tall red brick trimmed in granite, a cross-gabled slate roof, and a
+	// bell tower under a pyramid roof
+	churchhillschool: { size: [8, 5, 6], top: 19, draw(S) {
+		S.paint('#a4553d').block(0, 0, 0, 7.5, 9.6, 5.5, { bay: 2.5, floor: 3.2 }); S.paint('#b9b7b0').slab(0, 0, 0, 7.6, 0.9, 5.6);
+		S.paint(SLATE).gable(0, 9.6, 0, 7.5, 5.5, 3.2, { along: 'x', over: 0.3, wall: '#a4553d' }).gable(0, 9.6, -0.6, 3, 5.6, 3.6, { along: 'z', over: 0.3, wall: '#a4553d' });
+		S.paint('#a4553d').block(-5.4, 0, -5.2, 1.7, 14, 1.7, { bay: 3.4, floor: 3.5 }); S.paint('#b9b7b0').slab(-5.4, 14, -5.2, 1.9, 0.3, 1.9); S.paint(SLATE).hip(-5.4, 14.3, -5.2, 1.9, 1.9, 4, 0, 0.2);
+	} },
+	// St. Mary Antiochian Orthodox Church, 1917: a small church of patterned brick with two towers to its front
+	stmaryorthodox: { size: [5, 4, 9], top: 15, draw(S) { church(S, { nave: { hx: 4.6, hz: 9, h: 7, up: 3 }, tower: { at: 'twin', w: 2.8, h: 9.5, belfry: 2, spire: 2.2, cap: 'dome' }, wall: '#b46a4c', roof: SLATE, trim: '#e9e4d6', top: GOLD, rose: true }); } },
+	// Our Lady of Consolation, 1922, Pleasant View: Lombard Romanesque, with a campanile that towers over the streets
+	// about (what it is built of was not found: buff brick here)
+	consolation: { size: [8, 5, 13], top: 28, draw(S) { church(S, { nave: { hx: 6, hz: 13, h: 9, up: 3.6 }, tower: { at: 'right', w: 3.6, h: 20, belfry: 3.4, spire: 3, cap: 'pyramid' }, wall: '#cdb383', roof: '#a8502f', trim: '#e9e0c8', rose: true, apse: true }); } },
+	// The James S. Brown machine shop, 1846: a brick shop under a pitched roof, 400 feet long and 60 wide, along Pine Street
+	brownmachine: { size: [26, 4, 4.5], top: 12, draw(S) {
+		mill(S, { hx: 26, hz: 4.5, floors: 2, floor: 3.4, wall: '#9a4b35', roof: 'gable', up: 2.6, roofCol: SLATE, win: { bay: 2.4, floor: 3.4 } });
+		S.paint('#e9e4d6').slab(0, 0, -4.56, 1.4, 3.2, 0.06); stack(S, 20, 2.6, 12, 0.9);
+	} },
+	// Lebanon Mill, about 1900: four and five storeys of flat-roofed red brick rising straight out of the river opposite City Hall
+	lebanonmill: { size: [13, 8, 6], top: 22, draw(S) { mill(S, { hx: 13, hz: 6, floors: 5, floor: 3.4, wall: '#964a36', roof: 'flat', tower: { x: -6, w: 4.6, h: 4, cap: 'flat' } }); S.paint('#964a36').block(9, 0, -7.6, 4, 13.6, 1.8, { bay: 2.6, floor: 3.4 }); S.paint('#d8d2c4').slab(9, 13.6, -7.6, 4.2, 0.35, 2); } },
+	// The Central Falls mills, 1825 to 1910: brick and stone mills set with their short ends to the river and to Roosevelt
+	// Avenue, like the teeth of a comb
+	cfmills: { size: [19, 7, 12], top: 19, draw(S) {
+		for (const [x, wall, f, hz] of [[-14, '#8f8a80', 4, 11], [-4.6, '#9a4b35', 5, 12], [4.8, '#a4553d', 4, 10], [14, '#9a4b35', 5, 12]]) { const h = f * 3.3; S.paint(wall).block(x, 0, 0, 4.2, h, hz, { bay: 2.6, floor: 3.3 }); S.paint(SLATE).gable(x, h, 0, 4.2, hz, 2, { along: 'z', over: 0.2, wall }); }
+		S.paint('#9a4b35').block(-4.6, 0, -12.9, 1.7, 19, 1.7, { bay: 3.4, floor: 3.3 }); S.paint('#d8d2c4').slab(-4.6, 19, -12.9, 1.9, 0.4, 1.9);
+	} },
+	// Veterans Memorial Park: the open-air amphitheatre on the river beside City Hall, 225 seats facing a covered stage,
+	// and the veterans' monument (what the monument looks like was not found: a granite slab and a flag here)
+	vetsamphi: { size: [10, 2, 9], top: 9, draw(S) {
+		S.paint('#b9b7b0').slab(0, 0, 5.4, 6, 0.9, 3); S.paint('#6b4a32'); for (const sx of [-1, 1]) for (const z of [3, 7.8]) S.cyl(sx * 5.5, 0.9, z, 0.2, 3.8, 6); S.paint('#7d8f86').beam([0, 5.4, 2.4], [0, 4.6, 8.4], 12, 0.25);
+		S.paint('#c9c7bf'); for (let i = 0; i < 4; i++) S.slab(0, 0, -1 - i * 1.7, 7 + i * 0.9, 0.35 + i * 0.4, 0.7);
+		S.paint(GRANITE).slab(-8.4, 0, -7.6, 1.3, 2.4, 0.4); S.paint(BRONZE).slab(-8.4, 0.8, -8.02, 0.8, 1, 0.03); S.paint('#d8dce2').cyl(8.6, 0, -7.6, 0.09, 8.6, 5); S.paint('#b3261e').slab(9.4, 7.4, -7.6, 0.8, 1, 0.03);
+	} },
+	// The 1932 Post Office on Montgomery Street: two storeys of brick, Colonial Revival, a porch of two columns
+	postoffice1932: { size: [9, 4, 6], top: 10, draw(S) { civic(S, { body: { hx: 9, hz: 6, h: 7 }, wall: '#a85e48', trim: '#ece6d6', win: { bay: 2.6, floor: 3.5 }, roof: 'hip', up: 2, roofCol: SLATE, portico: { n: 2, w: 3.6, h: 4.2, deep: 1.6, r: 0.3, pedUp: 0.9 } }); } },
+	// The Fuller Houses, Broadway: twin Queen Anne tenements, each with a round two-storey porch at its corner under a cone
+	fullerhouses: { size: [11, 4.5, 6], top: 12.4, draw(S) {
+		for (const sx of [-1, 1]) { const x = sx * 5.6, wall = sx < 0 ? '#c2a868' : '#8fa08a'; S.paint(wall).block(x, 0, 0.6, 4.2, 7.6, 5.2, { bay: 2.2, floor: 3.1 }); S.paint(SLATE).gable(x, 7.6, 0.6, 4.2, 5.2, 3.6, { along: 'z', over: 0.3, wall }); S.paint('#f1efe8').cyl(x + sx * 3.9, 0, -4.4, 1.9, 6.4, 8); S.paint(DARK); for (const y of [1.1, 4.2]) S.cyl(x + sx * 3.9, y, -4.4, 1.94, 1.2, 8); S.paint(SLATE).cone(x + sx * 3.9, 6.4, -4.4, 2.3, 2.6, 8); S.paint('#8c4a3a').slab(x, 7.6, 2, 0.45, 4.6, 0.45); }
+	} },
+	// The Phillips Insulated Wire works, 1898 to 1927: fourteen brick buildings over three blocks (its biggest range, a
+	// lower one before it, the stack and the water tank on its legs)
+	phillipswire: { size: [22, 6, 9], top: 24, draw(S) {
+		S.paint('#9a4b35').block(0, 0, 3.6, 22, 13.2, 5.2, { bay: 2.6, floor: 3.3 }); S.paint('#d8d2c4').slab(0, 13.2, 3.6, 22.2, 0.35, 5.4); S.paint('#a4553d').block(-8, 0, -5, 13, 6.6, 3.6, { bay: 2.6, floor: 3.3 }); S.paint(SLATE).gable(-8, 6.6, -5, 13, 3.6, 1.6, { along: 'x', over: 0.2, wall: '#a4553d' });
+		stack(S, 17, -5, 23, 1.2); S.paint('#4a4f57'); for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) S.beam([10 + dx * 1.4, 13.5, 3.6 + dz * 1.4], [10 + dx * 1.1, 18, 3.6 + dz * 1.1], 0.16); S.paint('#6b7079').cyl(10, 18, 3.6, 1.8, 2.6, 8).cone(10, 20.6, 3.6, 1.9, 1, 8);
+	} },
+	// The First Ward Wardroom, Fountain Street: a one-storey hall of red brick under a low hipped roof, its entry standing forward
+	wardroom: { size: [5, 2.4, 7], top: 7, draw(S) { S.paint('#a4553d').block(0, 0, 0.6, 5, 4.4, 6.4, { bay: 2.4, floor: 4.4 }).slab(0, 0, -6.4, 2, 3.8, 0.9); S.paint(SLATE).hip(0, 4.4, 0.6, 5, 6.4, 2.2, 0.5, 0.3).gable(0, 3.8, -6.4, 2, 0.9, 1.1, { along: 'z', over: 0.15, wall: '#a4553d' }); S.paint('#e9e4d6').slab(0, 0, -7.34, 0.8, 2.6, 0.05); } },
+	// ---------------------------------------------------------------- Providence
+	// The Custom House, 1857: three storeys of Quincy granite with quoined corners, a hipped roof and a metal dome
+	customhouse: { shrink: 0.85, size: [9, 5, 5], top: 19, draw(S) { civic(S, { body: { hx: 9, hz: 4.8, h: 10.5 }, wall: GRANITE, trim: '#cfcdc6', win: { bay: 2.6, floor: 3.5 }, roof: 'hip', up: 1.8, roofCol: SLATE, dome: { r: 2.5, h: 2.6, drumH: 1.6, col: '#8d99a3', lantern: 1 } }); } },
+	// The Banigan Building, 1896: ten storeys of granite, the city's first tall steel-framed building
+	banigan: { shrink: 0.85, size: [8, 14, 6], top: 30, draw(S) { tiers(S, { wall: '#bdb6a6', win: { bay: 2.2, floor: 2.9 }, tiers: [{ hx: 8, hz: 6, h: 5.4, wall: '#a9a59b', band: '#d2ccbc' }, { hx: 7.8, hz: 5.8, h: 20, band: '#d2ccbc' }, { hx: 7.8, hz: 5.8, h: 2.9 }], cap: 'flat', top: '#d2ccbc' }); S.paint('#d2ccbc').slab(0, 28.7, 0, 8.6, 0.5, 6.6); } },
+	// The Union Trust Building, 1901: twelve storeys of brick and stone with marble trim, round-arched windows with great
+	// keystones along its second floor
+	uniontrust: { shrink: 0.85, size: [7, 16, 5.5], top: 35, draw(S) {
+		S.paint('#e2dccb').block(0, 0, 0, 7, 6.6, 5.4, { bay: 2.3, floor: 6.6 }); S.paint('#2c3644'); for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) { S.slab(x, 3.4, -5.44, 0.7, 1.9, 0.04); S.disc(x, 5.3, -5.46, 0.7); }
+		S.paint('#b06a4c').block(0, 6.6, 0, 6.8, 21, 5.2, { bay: 2.3, floor: 3 }); S.paint('#e2dccb').block(0, 27.6, 0, 6.9, 5.4, 5.3, { bay: 2.3, floor: 2.7 }).slab(0, 33, 0, 7.6, 0.7, 6); S.paint(COPPER).slab(0, 33.7, 0, 6.6, 0.5, 5);
+	} },
+	// The downtown river bridges of 1996 (Crawford, College, Steeple and Exchange Streets), built when the river was
+	// uncovered: low arches faced in granite-coloured stone, iron railings and lamp posts
+	citybridge: { size: [7, 1, 5.5], top: 5, over: true, span: true, draw(S, b) { roadBridge(S, b, { L0: 7, hw0: 5.5, stone: '#b9b3a4', cap: '#d2ccbc', arches: 1, lamps: 2, low: 0.6, rail: '#2f3338' }); } },
+	// The old Journal Building, 1906, Westminster Street: Beaux-Arts, giant Corinthian columns across its front under a mansard
+	oldjournal: { shrink: 0.85, size: [13, 6, 7], top: 14, draw(S) {
+		S.paint('#e6dfcc').block(0, 0, 0.6, 13, 10.4, 6.4, { bay: 2.9, floor: 5.2 }); S.paint('#d6cfba').slab(0, 0, -6.3, 13, 2.2, 0.5); for (let i = 0; i < 9; i++) S.cyl(-11.6 + i * 2.9, 2.2, -6.3, 0.45, 7.4, 6, 0.38); S.slab(0, 9.6, -6.2, 13.2, 0.9, 0.7);
+		S.paint('#56605c').taper(0, 10.5, 0.6, 13.1, 6.5, 2.8, 12, 5.4); S.paint('#e6dfcc'); for (const x of [-8.7, -2.9, 2.9, 8.7]) S.slab(x, 10.5, -5.7, 0.8, 1.9, 0.5);
+	} },
+	// Trinity Rep (the Majestic Theatre of 1917): a white glazed terracotta front of arched windows between pilasters,
+	// on the brick theatre behind
+	trinityrep: { shrink: 0.85, size: [11, 6, 9], top: 15, draw(S) {
+		S.paint('#a4553d').block(0, 0, 1, 11, 12, 8, { bay: 5.5, floor: 12 }); S.paint('#8a4636').slab(0, 12, 4, 9, 2.6, 4.6);
+		S.paint('#f1efe8').slab(0, 0, -7.6, 11, 13, 0.6).slab(0, 13, -7.6, 11.3, 0.7, 0.8); S.paint('#3d4f7a'); for (const x of [-7.2, -3.6, 0, 3.6, 7.2]) { S.slab(x, 4.6, -8.24, 1.1, 5, 0.04); S.disc(x, 9.6, -8.26, 1.1); }
+		S.paint('#d8d2c0'); for (const x of [-9, -5.4, -1.8, 1.8, 5.4, 9]) S.slab(x, 0, -8.3, 0.4, 12.6, 0.12); S.paint('#2f2a26').slab(0, 3.2, -9.2, 5, 0.5, 1); S.paint('#3b3226').slab(0, 0, -8.26, 3.4, 3, 0.05);
+	} },
+	// The Shepard Building: the department store that grew from the 1870s until it filled its block (the state's now, and
+	// the university's): brick and stone fronts, six storeys, a rounded corner
+	shepard: { shrink: 0.85, size: [14, 10, 10], top: 21, draw(S) {
+		S.paint('#b9785c').block(1, 0, 0, 13, 19.8, 10, { bay: 2.6, floor: 3.3 }).cyl(-11.6, 0, -9.6, 3, 19.8, 10, 3, { bay: 2, floor: 3.3 }); S.paint('#e2dccb').slab(1, 19.8, 0, 13.3, 0.6, 10.3).cyl(-11.6, 19.8, -9.6, 3.3, 0.6, 10).slab(1, 3.6, -10.06, 13, 0.4, 0.08);
+		S.paint('#2c3644').slab(1.5, 0.3, -10.05, 12, 3, 0.05); S.paint(COPPER).dome(-11.6, 20.4, -9.6, 2.6, 0.6, 10, 2);
+	} },
+	// Shepard's clock: the Victorian cast-iron street clock on Westminster Street ("meet me under the Shepard's clock")
+	shepardclock: { size: [1, 2.4, 1], top: 5.4, draw(S) {
+		S.paint('#2f4a3c').slab(0, 0, 0, 0.5, 0.5, 0.5).cyl(0, 0.5, 0, 0.2, 3, 6, 0.14).slab(0, 3.5, 0, 0.32, 0.2, 0.32).slab(0, 3.7, 0, 0.75, 1.5, 0.28); S.paint('#f4f1e4').disc(0, 4.45, -0.3, 0.62, 0, -1).disc(0, 4.45, 0.3, 0.62, 0, 1); S.paint(GOLD).cone(0, 5.2, 0, 0.2, 0.4, 5);
+		S.paint('#2f4a3c'); for (const sx of [-1, 1]) S.beam([sx * 0.2, 3.1, 0], [sx * 0.7, 3.7, 0], 0.08);
+	} },
+	// The Public Library, 1900: a Venetian Renaissance palace of pale stone with arched windows on Washington Street, and
+	// the plain 1954 block joined to it on Empire Street
+	publiclibrary: { shrink: 0.85, size: [15, 6, 10], top: 15, draw(S) {
+		S.paint('#d9d0b8').block(0, 0, -3, 14, 12, 6, { bay: 3.4, floor: 6 }); S.paint('#cabf9f').slab(0, 0, -3, 14.2, 1.6, 6.2); S.paint('#ebe4d0').slab(0, 12, -3, 14.5, 0.7, 6.5); S.paint('#a8583a').hip(0, 12.7, -3, 14, 6, 1.6, 0.7, 0);
+		S.paint('#3d4f7a'); for (let i = 0; i < 7; i++) { const x = -10.2 + i * 3.4; S.slab(x, 6.6, -9.04, 0.9, 2.8, 0.04); S.disc(x, 9.4, -9.06, 0.9); } S.paint('#4a4038').slab(0, 1.6, -9.26, 1.3, 3.4, 0.05); S.paint('#ebe4d0').slab(0, 0, -9.9, 3, 1.6, 0.9);
+		S.paint('#c9c2b0').block(-2, 0, 6.5, 12, 11, 3.6, { bay: 2.6, floor: 3.6 }); S.paint('#aeb3b8').slab(-2, 11, 6.5, 12.2, 0.4, 3.8);
+	} },
+	// WaterFire: the braziers down the middle of the river, eighty-six of them in all, lit on summer and autumn nights
+	// (in the river: nothing can hit them). Black iron baskets of wood on low floats
+	waterfire: { size: [25, 1, 1], top: 2.6, over: true, draw(S) {
+		for (let i = 0; i < 7; i++) { const x = -24 + i * 8; S.paint('#2a2c30').cyl(x, 0, 0, 0.75, 0.3, 8).cyl(x, 0.3, 0, 0.12, 0.5, 5).cyl(x, 0.8, 0, 0.45, 0.5, 8, 0.7); S.paint('#6b4a32').cyl(x, 1.3, 0, 0.6, 0.25, 6); S.paint('#f0762c').cone(x, 1.5, 0, 0.5, 1.1, 6); S.paint('#f7c948').cone(x, 1.5, 0, 0.26, 0.7, 5); }
+	} },
+	// Veterans Memorial Auditorium, begun 1927 and finished 1950: pale limestone, tall arched windows, the stage house behind
+	vetsauditorium: { shrink: 0.85, size: [15, 7, 8], top: 19, draw(S) {
+		S.paint('#dcd6c4').block(0, 0, -1, 15, 13, 6.4, { bay: 15, floor: 13 }).slab(0, 13, -1, 15.3, 0.6, 6.7); S.paint('#cfc8b6').block(0, 0, 5.6, 9, 18, 2.6, { bay: 9, floor: 18 });
+		S.paint('#3d4f7a'); for (const x of [-9, -4.5, 0, 4.5, 9]) { S.slab(x, 3.4, -7.44, 1.2, 5.6, 0.04); S.disc(x, 9, -7.46, 1.2); } S.paint('#cfc8b6'); for (const x of [-11.3, -6.8, -2.3, 2.3, 6.8, 11.3]) S.slab(x, 0, -7.5, 0.45, 12.6, 0.14); S.slab(0, 0, -8.2, 12, 1, 0.8);
+	} },
+	// Gloria Dei Lutheran Church, 1928: patterned brick, Swedish in character; a tower with a stepped gable, corner turrets
+	gloriadei: { size: [6, 4, 10], top: 20, draw(S) {
+		church(S, { nave: { hx: 4.6, hz: 9.4, h: 6.6, up: 3.6 }, tower: { at: 'none' }, wall: '#a85e48', roof: '#5a5d62', glass: '#3d4f7a' });
+		S.paint('#a85e48').block(0, 0, -9.6, 2.6, 12.6, 2.2, { bay: 5.2, floor: 6.3 }); for (let i = 0; i < 4; i++) S.slab(0, 12.6 + i * 1.1, -9.6, 2.6 - i * 0.62, 1.1, 2.2);   // (the stepped gable)
+		S.paint('#e9e4d6').slab(0, 17, -9.6, 0.5, 0.3, 2.3); S.paint('#a85e48'); for (const sx of [-1, 1]) S.cyl(sx * 4.2, 0, -9.6, 0.9, 8.4, 6); S.paint(COPPER).cone(-4.2, 8.4, -9.6, 1, 3.4, 6).cone(4.2, 8.4, -9.6, 0.5, 5.6, 6); S.paint(GOLD).slab(0, 17.3, -9.6, 0.06, 1.6, 0.06);
+	} },
+	// The Rhode Island Holocaust Memorial, 2015: six dark granite columns of different heights, stone rails inlaid in the
+	// pale walk that narrow as they go, and a round white "life stone"
+	holocaustmemorial: { size: [3.4, 1.2, 2.4], top: 3.2, draw(S) {
+		S.paint('#d6d2c6').slab(0, 0, 0, 3.4, 0.1, 2.4); S.paint('#4a4d52'); [1, 1.5, 1.9, 2.3, 2.7, 3.1].forEach((h, i) => S.slab(-2.6 + i * 1.04, 0.1, 1.4 - i * 0.12, 0.26, h, 0.26));
+		S.paint('#8d8a82').beam([-3, 0.12, -1.4], [3, 0.12, -0.9], 0.08, 0.04).beam([-3, 0.12, -0.6], [3, 0.12, -0.8], 0.08, 0.04); S.paint('#f4f2ea').dome(2.4, 0.1, -1.7, 0.5, 0.4, 8, 2);
+	} },
+	// The World War II Memorial, 2007: a ring of tall granite pillars about a round floor laid as a map
+	ww2memorial: { size: [4.4, 2, 4.4], top: 4.8, draw(S) {
+		S.paint('#c9c4b6').cyl(0, 0, 0, 4.4, 0.16, 14); S.paint('#7fa8c4').cyl(0, 0.16, 0, 2.6, 0.03, 12); S.paint(GRANITE); for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; S.slab(Math.sin(a) * 3.7, 0.16, Math.cos(a) * 3.7, 0.42, 4.2, 0.42); } S.paint('#d6d2c6'); for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; S.slab(Math.sin(a) * 3.7, 4.36, Math.cos(a) * 3.7, 0.5, 0.2, 0.5); }
+	} },
+	// The Korean War Memorial: one bronze soldier in a poncho on a low base
+	koreanwar: { size: [1.4, 1.2, 1.4], top: 3.3, draw(S) { S.paint('#8d8a82').slab(0, 0, 0, 1.4, 0.2, 1.4); statue(S, { plinth: [0.8, 0.5, 0.8], stone: GRANITE, figure: '#4f5f52', figH: 2.3, steps: 1 }); } },
+	// The Antram-Gray House, 1736: the small wooden house that is the Roger Williams National Memorial's visitor centre
+	antramgray: { size: [3.8, 3, 3.5], top: 9, draw(S) { house(S, { hx: 3.8, hz: 3.5, floors: 2, wall: '#a39a86', roof: 'gable', roofCol: '#4a3a30', trim: '#e9e2cf', chimneys: 1, bay: 2.4 }); } },
+	// Roger Williams's spring (the Hahn Memorial): a stone-curbed well in a small sunken court
+	rwspring: { size: [3, 0.6, 3], top: 2.6, draw(S) {
+		S.paint('#b9b3a4'); for (const [x, z, hx, hz] of [[0, -2.8, 3, 0.25], [0, 2.8, 3, 0.25], [-2.8, 0, 0.25, 3], [2.8, 0, 0.25, 3]]) S.slab(x, 0, z, hx, 0.9, hz); S.paint('#8f8a80').cyl(0, 0, 0, 1, 0.8, 10); S.paint('#3f6f86').cyl(0, 0.8, 0, 0.75, 0.03, 10);
+		S.paint('#2f3338'); for (const sx of [-1, 1]) S.beam([sx * 0.95, 0.8, 0], [sx * 0.5, 2.3, 0], 0.07); S.beam([-0.5, 2.3, 0], [0.5, 2.3, 0], 0.07).beam([0, 2.3, 0], [0, 2.6, 0], 0.05);
+	} },
+	// The Stephen Hopkins House, 1707 and 1742: dark red clapboard, two and a half storeys, laid out as an L
+	hopkinshouse: { size: [5, 3, 5], top: 9.6, draw(S) { house(S, { hx: 4.6, hz: 2.8, floors: 2, wall: '#7a2f28', roof: 'gable', roofCol: '#3f3a36', trim: '#e9e2cf', chimneys: 1, bay: 2.3 }); S.paint('#7a2f28').block(2.4, 0, 3.4, 2.2, 6, 1.6, { bay: 2.2, floor: 3 }); S.paint('#3f3a36').gable(2.4, 6, 3.4, 2.2, 1.6, 1.8, { along: 'z', over: 0.2, wall: '#7a2f28' }); } },
+	// The Nightingale-Brown House, 1791: a great wooden house of three storeys, pale yellow, five bays with a pedimented
+	// middle standing forward, a hipped roof with a low balustrade
+	nightingalebrown: { size: [7.5, 5, 6], top: 14, draw(S) {
+		S.paint('#e6d79a').block(0, 0, 0.4, 7.4, 9.6, 5.4, { bay: 2.9, floor: 3.2 }).block(0, 0, -5.2, 2.4, 9.6, 0.5, { bay: 2.4, floor: 3.2 }); S.paint('#f4f2ea').slab(0, 9.6, 0.4, 7.7, 0.4, 5.7).gable(0, 9.6, -5.2, 2.6, 0.6, 1.3, { along: 'z', over: 0.1, wall: '#f4f2ea' });
+		S.paint(SLATE).hip(0, 10, 0.4, 7.4, 5.4, 2.2, 0.5, 0); S.paint('#f4f2ea'); for (const [x, z, hx, hz] of [[0, -2, 3.6, 0.06], [0, 2.8, 3.6, 0.06], [-3.6, 0.4, 0.06, 2.4], [3.6, 0.4, 0.06, 2.4]]) S.slab(x, 11.6, z, hx, 0.7, hz);
+		S.paint('#8c4a3a'); for (const sx of [-1, 1]) S.slab(sx * 4.6, 10, 0.4, 0.5, 3.4, 0.5); portico(S, { z: -5.7, w: 3.4, h: 3, n: 2, col: '#f4f2ea', ped: false, deep: 1.4, r: 0.2 });
+	} },
+	// The Woods-Gerry House, 1860 (Upjohn): a three-storey brick Italianate mansion on Prospect Street
+	woodsgerry: { size: [7, 5, 5.5], top: 13, draw(S) { S.paint('#9c5540').block(0, 0, 0, 6.6, 10.4, 5.2, { bay: 2.6, floor: 3.4 }); S.paint('#6b4a3a').slab(0, 0, 0, 6.7, 0.8, 5.3).slab(0, 10.4, 0, 7.2, 0.5, 5.8); S.paint(SLATE).hip(0, 10.9, 0, 6.8, 5.4, 1.5, 0.6, 0); S.paint('#8c4a3a'); for (const sx of [-1, 1]) S.slab(sx * 3.6, 10.9, 0, 0.5, 2.2, 0.5); portico(S, { z: -5.2, w: 3.4, h: 3.2, n: 2, col: '#6b4a3a', ped: false, deep: 1.6, r: 0.24 }); } },
+	// Memorial Hall, 1856 (the school of design's; built as the Central Congregational Church): brownstone Romanesque, two
+	// towers to Benefit Street that lost their spires long ago
+	memorialhall: { size: [6, 5, 9], top: 15, draw(S) { church(S, { nave: { hx: 5.6, hz: 9, h: 9, up: 3.4 }, tower: { at: 'twin', w: 3.2, h: 12.6, cap: 'flat', spire: 0.9 }, wall: '#6b4a3a', roof: SLATE, trim: '#7d5a48', rose: true }); } },
+	// The List Art Building, 1971 (Philip Johnson): bare concrete, a colonnade along its foot and a row of sawtooth skylights on its roof
+	listart: { size: [13, 7, 5], top: 17, draw(S) {
+		S.paint(CONCRETE).block(0, 3.6, 0, 13, 10.8, 5, { bay: 3.2, floor: 3.6 }).slab(0, 0, 1, 12, 3.6, 4); for (let i = 0; i < 9; i++) S.slab(-12.4 + i * 3.1, 0, -4.5, 0.4, 3.6, 0.4);
+		for (let i = 0; i < 6; i++) { const x = -10.5 + i * 4.2; S.paint('#aeb0a8').beam([x - 1.9, 14.5, 0], [x + 1.6, 16.5, 0], 9.2, 0.2); S.paint('#5d7f99').slab(x + 1.7, 14.4, 0, 0.06, 2.1, 4.6); }
+	} },
+	// The Rockefeller Library ("the Rock"), 1964: four floors of concrete, each standing out over the one beneath
+	therock: { size: [15, 6, 11], top: 14, draw(S) {
+		for (let i = 0; i < 4; i++) { S.paint('#33475c').slab(0, i * 3.3, 0, 13.4 + i * 0.3, 2, 9.6 + i * 0.3); S.paint(i % 2 ? '#c9c7bf' : '#d6d2c6').slab(0, i * 3.3 + 2, 0, 14 + i * 0.3, 1.3, 10.2 + i * 0.3); }
+		S.paint('#b9b7b0').slab(0, 13.2, 0, 8, 0.7, 6); S.paint(CONCRETE); for (const sx of [-1, 1]) for (const sz of [-1, 1]) S.slab(sx * 13.6, 0, sz * 9.8, 0.5, 13.2, 0.5);
+	} },
+	// The Annmary Brown Memorial, 1907: a granite temple with no windows at all, and bronze doors
+	annmarybrown: { size: [8.5, 3, 3], top: 8, draw(S) { S.paint(GRANITE).slab(0, 0, 0, 8.5, 6, 2.8); S.paint('#cfcdc6').slab(0, 6, 0, 8.7, 0.5, 3).slab(0, 0, 0, 8.7, 0.7, 3); S.paint('#8d8a82').hip(0, 6.5, 0, 8.5, 2.8, 1.1, 0.8, 0); S.paint(BRONZE).slab(0, 0.7, -3.04, 0.9, 3, 0.05); S.paint('#cfcdc6').slab(0, 3.7, -3.06, 1.3, 0.35, 0.1).slab(0, 0, -3.3, 1.6, 0.35, 0.5); } },
+	// S. Stephen's Church, 1862 (Upjohn): a great stone Gothic church on George Street
+	sstephens: { size: [8, 6, 13], top: 24, draw(S) { church(S, { nave: { hx: 7, hz: 13, h: 10, up: 5.4 }, tower: { at: 'left', w: 4.2, h: 17, belfry: 3, cap: 'flat', spire: 1.4 }, wall: '#8f8a80', roof: SLATE, trim: '#a39e92', rose: true, transept: 1.6 }); } },
+	// The Lindemann Performing Arts Center, 2023: a ribbed box of silver aluminium lifted over a band of glass
+	lindemann: { size: [14.5, 7, 7.2], top: 15, draw(S) {
+		S.paint('#5d7f99').slab(0, 0, 0, 13, 3.4, 6); S.paint('#c9ced4').slab(0, 3.4, 0, 14.5, 11, 7.2); S.paint('#aeb5bc'); for (let i = 0; i < 15; i++) { const x = -14 + i * 2; S.slab(x, 3.4, -7.26, 0.14, 11, 0.08); S.slab(x, 3.4, 7.26, 0.14, 11, 0.08); }
+		S.paint('#8d99a3').slab(0, 14.4, 0, 6, 0.5, 3);
+	} },
+	// Meehan Auditorium, 1961 (the hockey rink): round, under a low dome
+	meehan: { size: [16, 3, 16], top: 9.6, draw(S) { S.paint('#b06a4c').cyl(0, 0, 0, 16, 4.6, 16); S.paint('#5d7f99').cyl(0, 2.2, 0, 16.08, 1.5, 16); S.paint('#e2e4e0').cyl(0, 4.6, 0, 16.4, 0.5, 16); S.paint('#c9ced4').dome(0, 5.1, 0, 15.6, 4.2, 16, 3); S.paint('#3b3226').slab(0, 0, -16.1, 2.2, 2.8, 0.2); } },
+	// Pembroke Hall, 1897: red brick, a stepped gable at each end
+	pembroke: { size: [6.5, 5, 5], top: 14, draw(S) {
+		S.paint('#a4553d').block(0, 0, 0, 6.5, 9, 5, { bay: 2.6, floor: 3 }); S.paint(SLATE).gable(0, 9, 0, 6.3, 5, 3.6, { along: 'x', over: 0, wall: '#a4553d' });
+		S.paint('#a4553d'); for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) S.slab(sx * 6.4, 9 + i * 1.1, 0, 0.3, 1.2, 5 - i * 1.25); S.paint('#e9e4d6'); for (const sx of [-1, 1]) S.slab(sx * 6.4, 13.5, 0, 0.36, 0.2, 1.3); S.slab(0, 0, -5.06, 1, 2.8, 0.06);
+	} },
+	// Moses Brown School (Middle House, 1819): a long brick school of three and four storeys with a white cupola, far
+	// back behind its lawn
+	mosesbrown: { size: [18, 6, 5.5], top: 20, draw(S) { civic(S, { body: { hx: 18, hz: 5.2, h: 11 }, wall: '#a85e48', trim: '#f1efe8', win: { bay: 2.6, floor: 3.5 }, roof: 'hip', up: 2.6, roofCol: SLATE, cupola: { w: 2.4, h: 3, spire: 2.4, cap: 'dome', top: COPPER }, portico: { n: 4, w: 6, h: 4, deep: 1.8, r: 0.26, pedUp: 1 } }); } },
+	// The Governor Henry Lippitt House, 1865: three storeys of brick on a brownstone foot, brownstone quoins and bands, a
+	// hipped roof with a gable to the front, an ornate porch
+	lippitthouse: { size: [7.5, 5.5, 5], top: 14, draw(S) {
+		S.paint('#8f4a38').block(0, 0, 0, 7.2, 10.6, 4.8, { bay: 2.4, floor: 3.4 }); S.paint('#6b4a3a').slab(0, 0, 0, 7.3, 1, 4.9).slab(0, 3.9, 0, 7.3, 0.25, 4.9).slab(0, 7.3, 0, 7.3, 0.25, 4.9).slab(0, 10.6, 0, 7.7, 0.5, 5.3); for (const sx of [-1, 1]) for (const sz of [-1, 1]) S.slab(sx * 7.1, 0, sz * 4.7, 0.3, 10.6, 0.3);
+		S.paint(SLATE).hip(0, 11.1, 0, 7.3, 4.9, 1.8, 0.6, 0); S.paint('#8f4a38').gable(0, 11.1, -4.4, 2, 0.6, 1.6, { along: 'z', over: 0.1, wall: '#8f4a38' }); portico(S, { z: -4.8, w: 3.6, h: 3.3, n: 4, col: '#6b4a3a', ped: false, deep: 1.8, r: 0.2 });
+	} },
+	// Davol Square (the Davol Rubber works, 1880 to 1913): brick factory blocks of four floors, joined overhead by a bridge
+	davolsquare: { size: [21, 7, 9], top: 15, draw(S) {
+		S.paint('#9a4b35').block(-10, 0, 0, 10.6, 13.6, 9, { bay: 2.6, floor: 3.4 }); S.paint('#a4553d').block(13.4, 0, 2, 7.4, 13.6, 7, { bay: 2.6, floor: 3.4 }); S.paint('#d8d2c4').slab(-10, 13.6, 0, 10.8, 0.4, 9.2).slab(13.4, 13.6, 2, 7.6, 0.4, 7.2);
+		S.paint('#7b8087').slab(3.3, 6.8, 1, 2.8, 2.8, 1.2); S.paint('#5d7f99').slab(3.3, 7.6, -0.22, 2.6, 1.2, 0.04); stack(S, -17, 6, 15, 1, '#8a4636');
+	} },
+	// Holy Rosary Church, Fox Point's Portuguese parish: brick, with a tower
+	holyrosary: { size: [7, 5, 10.5], top: 22, draw(S) { church(S, { nave: { hx: 6, hz: 10.5, h: 9, up: 4 }, tower: { at: 'left', w: 3.6, h: 15, belfry: 2.6, spire: 3.4, cap: 'pyramid' }, wall: '#a4553d', roof: SLATE, trim: '#e9e4d6', rose: true }); } },
+	// The George M. Cohan monument, Wickenden Street (he was born on it): the song-and-dance man in bronze, hat and cane
+	cohan: { size: [1.3, 1.6, 1.3], top: 4, draw(S) { statue(S, { plinth: [0.8, 1.1, 0.8], stone: GRANITE, figure: '#5f6f5c', figH: 2.3, steps: 1 }); S.paint('#5f6f5c').beam([0.5, 2.6, -0.2], [0.75, 1.7, -0.4], 0.06).slab(0, 3.86, 0, 0.3, 0.1, 0.3); } },
+	// The Columbus Theatre, 1926, Broadway: a narrow front with its upright sign and marquee, the long hall behind
+	columbus: { size: [5, 5, 15], top: 14.4, draw(S) {
+		S.paint('#b9785c').block(0, 0, 1, 4.6, 9, 14, { bay: 4.6, floor: 9 }); S.paint('#e6dfcc').slab(0, 0, -13.4, 4.8, 10.4, 0.5).slab(0, 10.4, -13.4, 5, 0.5, 0.7); S.paint('#3d4f7a'); for (const x of [-2.6, 0, 2.6]) S.slab(x, 5, -13.94, 0.7, 3.4, 0.04);
+		S.paint('#b3261e').slab(-3.6, 5.4, -14.5, 0.25, 8.6, 0.6); S.paint('#f7c948').slab(-3.6, 5.8, -15.12, 0.2, 7.8, 0.03); S.paint('#2f2a26').slab(0, 3.3, -14.7, 3.2, 0.6, 1); S.paint('#f4f1e4').slab(0, 3.4, -15.72, 3, 0.4, 0.03);
+	} },
+	// The Wedding Cake House, 1867, Broadway: an Italianate house under so much white trim it is named for the icing
+	weddingcake: { size: [5.4, 5, 5], top: 16, draw(S) {
+		S.paint('#d9c9a0').block(0, 0, 0.4, 5, 9.6, 4.4, { bay: 2.4, floor: 3.2 }); S.paint('#f4f2ea').slab(0, 3.1, 0.4, 5.15, 0.3, 4.55).slab(0, 6.3, 0.4, 5.15, 0.3, 4.55).slab(0, 9.6, 0.4, 5.5, 0.6, 4.9); for (const sx of [-1, 1]) for (const sz of [-1, 1]) S.slab(sx * 4.95, 0, 0.4 + sz * 4.35, 0.22, 9.6, 0.22);
+		S.paint('#56605c').taper(0, 10.2, 0.4, 5.1, 4.5, 2, 4.2, 3.6); S.paint('#d9c9a0').block(0, 0, -4.4, 1.6, 13, 1.2, { bay: 3.2, floor: 3.2 }); S.paint('#f4f2ea').slab(0, 13, -4.4, 1.85, 0.4, 1.45); S.paint('#56605c').taper(0, 13.4, -4.4, 1.7, 1.3, 1.9, 0.9, 0.6); S.paint('#f4f2ea').slab(0, 15.3, -4.4, 1, 0.25, 0.7);
+		portico(S, { z: -5.6, w: 4.4, h: 3, n: 4, col: '#f4f2ea', ped: false, deep: 1.6, r: 0.16 });
+	} },
+	// All Saints Memorial Church, Westminster Street: brownstone Gothic with a square tower
+	allsaints: { size: [7, 5, 11], top: 20, draw(S) { church(S, { nave: { hx: 6, hz: 11, h: 9.6, up: 4.6 }, tower: { at: 'right', w: 4, h: 15.6, belfry: 2.6, cap: 'flat', spire: 1.2 }, wall: '#7a5a48', roof: SLATE, trim: '#8c6a56', rose: true }); } },
+	// The state office buildings on Smith Hill, behind the State House (Administration, Transportation, Health): modern
+	// office blocks of the 1960s and 70s in precast concrete
+	stateoffices: { size: [16, 9, 12], top: 23, draw(S) {
+		S.paint('#bdb9ae').slab(0, 0, 0, 16, 3.6, 12); S.paint('#33475c').slab(0, 0.4, -12.04, 14, 2.6, 0.04); S.paint('#d6d2c6').block(0, 3.6, 0, 14.6, 18, 10.6, { bay: 1.9, floor: 3 });
+		S.paint('#c2beb2'); for (let i = 0; i < 12; i++) { const x = -13.8 + i * 2.5; S.slab(x, 3.6, -10.7, 0.22, 18, 0.2); S.slab(x, 3.6, 10.7, 0.22, 18, 0.2); } S.slab(0, 21.6, 0, 14.9, 0.5, 10.9); S.paint('#7b8087').slab(2, 22.1, 0, 5, 1, 4);
+	} },
+	// The Foundry (the Brown & Sharpe works): long brick factory ranges of five and six floors along the Woonasquatucket
+	foundry: { size: [24, 9, 10], top: 28, draw(S) {
+		S.paint('#9a4b35').block(0, 0, -5.4, 24, 19.8, 4.4, { bay: 2.6, floor: 3.3 }); S.paint('#a4553d').block(-4, 0, 5.4, 20, 16.5, 4.4, { bay: 2.6, floor: 3.3 }); S.paint('#d8d2c4').slab(0, 19.8, -5.4, 24.2, 0.4, 4.6).slab(-4, 16.5, 5.4, 20.2, 0.4, 4.6);
+		S.paint('#9a4b35').block(-12, 0, 0, 2.6, 13.2, 1.2, { bay: 2.6, floor: 3.3 }).block(-12, 0, -10.6, 2.4, 24, 1, { bay: 4.8, floor: 3.3 }); S.paint(SLATE).hip(-12, 24, -10.6, 2.6, 1.2, 2.4, 0.4, 0); stack(S, 20, 5.4, 27, 1.3);
+	} },
+	// The Sons of Jacob Synagogue, 1906, Douglas Avenue (a museum now too): two storeys of brick, round-arched windows
+	sonsofjacob: { size: [5.4, 4, 8.5], top: 12.4, draw(S) {
+		S.paint('#a85e48').block(0, 0, 0, 5.2, 8, 8.4, { bay: 5.2, floor: 8 }); S.paint('#5a5d62').gable(0, 8, 0, 5.2, 8.4, 2.6, { along: 'z', over: 0.2, wall: '#a85e48' });
+		S.paint('#3d4f7a'); for (const x of [-3, 3]) { S.slab(x, 4, -8.44, 0.7, 2.2, 0.04); S.disc(x, 6.2, -8.46, 0.7); } S.disc(0, 8.4, -8.46, 0.9); for (const sx of [-1, 1]) for (const z of [-5, 0, 5]) S.slab(sx * 5.24, 3.6, z, 0.04, 2.4, 0.7);
+		S.paint('#e9e4d6').slab(0, 0, -9, 2.2, 0.9, 0.7).slab(0, 3.6, -8.5, 1.6, 0.3, 0.12); S.paint('#4a4038').slab(0, 0.9, -8.46, 1.1, 2.7, 0.05); S.paint(GOLD).slab(0, 10.6, -8.4, 0.06, 1.6, 0.06);
+	} },
+	// Women & Infants Hospital: brown-brick blocks of six to eight floors of the 1980s, and a newer glass pavilion
+	// (no description of it was found: this is from memory)
+	womeninfants: { size: [16, 10, 10], top: 28, draw(S) {
+		S.paint('#8f6a52').block(-5, 0, 2, 10.6, 23, 7.6, { bay: 2.4, floor: 3.3 }).block(9, 0, 3, 6.6, 19.8, 6.6, { bay: 2.4, floor: 3.3 }); S.paint('#cfc8b6').slab(-5, 23, 2, 10.8, 0.4, 7.8).slab(9, 19.8, 3, 6.8, 0.4, 6.8).slab(-5, 23.4, 2, 4, 3.4, 3);
+		S.paint('#6fa3c0').block(4, 0, -7, 9, 8, 2.8, { bay: 1.8, floor: 4 }); S.paint('#d8dce2').slab(4, 8, -7, 9.2, 0.3, 3).slab(-9, 3.4, -7.4, 4, 0.3, 2.4); for (const x of [-12.4, -5.6]) S.cyl(x, 0, -9.2, 0.16, 3.4, 5);
+	} },
+	// ---------------------------------------------------------------- East Providence
+	// The Henderson Bridge, 2023 (the old one of 1969 was six lanes, a road to a highway never built): a plain girder
+	// bridge of many spans on concrete piers. (Its girders' colour and how many spans it has were not found)
+	hendersonbridge: { size: [40, 1, 6.5], top: 6, over: true, span: true, draw(S, b) { roadBridge(S, b, { L0: 40, stone: CONCRETE, cap: '#aeb3b8', piers: 12, lamps: 12, lamp: '#8d99a3' }); } },
+	// The Washington Bridge: the steel span of 2008 that carries both ways of I-195 since the other was shut in 2023
+	washingtonbridge: { size: [42, 1, 9], top: 9, over: true, span: true, draw(S, b) {
+		const { L, hw } = roadBridge(S, b, { L0: 42, hw0: 9, stone: '#c9c7bf', cap: '#8d99a3', piers: 12, lamps: 14, lamp: '#8d99a3' });
+		for (const x of [-L * 0.45, L * 0.45]) { S.paint('#8d99a3').beam([x, 0, -hw - 0.6], [x, 7.6, -hw - 0.6], 0.4).beam([x, 0, hw + 0.6], [x, 7.6, hw + 0.6], 0.4).beam([x, 7.3, -hw - 0.6], [x, 7.3, hw + 0.6], 0.4, 0.6); S.paint('#2f7d4f').slab(x, 6.2, -hw * 0.45, 0.08, 2.4, hw * 0.4).slab(x, 6.2, hw * 0.45, 0.08, 2.4, hw * 0.4); }
+	} },
+	// The old dock pilings off Watchemoket: fields of rotted piles along the shore where the docks and the railway trestle
+	// were, and a hulk's ribs breaking the water (Green Jacket Shoal, the ships' graveyard, is just down river)
+	pilings: { size: [13, 1, 5], top: 2.6, over: true, draw(S) {
+		S.paint('#4a3a2e'); for (let i = 0; i < 9; i++) for (let k = 0; k < 3; k++) { const x = -12.6 + i * 3 + (k % 2) * 0.8, z = -4.4 + k * 2.2, h = 0.7 + ((i * 7 + k * 5) % 6) * 0.26; if ((i + k * 2) % 5 === 4) continue; S.cyl(x, 0, z, 0.17, h, 5); }
+		S.paint('#5a4636').beam([-3, 0.3, 3.6], [7, 0.5, 4.4], 0.3, 0.5); for (let i = 0; i < 7; i++) { const x = -2.4 + i * 1.5; S.beam([x, 0.3, 3.7 + i * 0.12], [x + 0.2, 1.5 + (i % 3) * 0.3, 2.5 + i * 0.12], 0.14); } S.paint('#8f8a80').slab(10, 0, 4, 1.6, 0.5, 0.9);
+	} },
+	// Fort Hill: the bluff where four cannon stood in an earthwork in 1775. A stone marker was set up in 1975 (what it
+	// looks like was not found: a boulder with a bronze plate here, and a gun)
+	forthill: { size: [2.6, 0.8, 1.6], top: 4.6, draw(S) {
+		S.paint('#8f8a80').taper(-1.2, 0, 0, 1.1, 0.9, 1.5, 0.7, 0.5); S.paint(BRONZE).slab(-1.2, 0.5, -0.86, 0.5, 0.6, 0.03);
+		S.paint('#3b3f46').beam([0.6, 0.75, 0], [2.4, 1.05, 0], 0.32); S.paint('#5a4636').slab(1.2, 0, 0, 0.7, 0.6, 0.5); for (const sz of [-1, 1]) S.disc(1.2, 0.5, sz * 0.62, 0.5, 0, sz); S.paint('#d8dce2').cyl(-2.3, 0, 1.2, 0.06, 4.6, 5); S.paint('#b3261e').slab(-1.8, 3.8, 1.2, 0.5, 0.6, 0.02);
+	} },
+	// The Central Fire Station, Broadway (how it looks was not found: a brick station of four engine doors and a hose tower here)
+	epfirestation: { size: [9, 3.5, 8], top: 13, draw(S) {
+		S.paint('#a85e48').block(0, 0, 0.6, 9, 6.4, 7.4, { bay: 3, floor: 6.4 }); S.paint('#d6d2c6').slab(0, 6.4, 0.6, 9.2, 0.4, 7.6); S.paint('#b3261e'); for (const x of [-6.3, -2.1, 2.1, 6.3]) S.slab(x, 0, -6.86, 1.7, 4.2, 0.06); S.paint('#f1efe8'); for (const x of [-6.3, -2.1, 2.1, 6.3]) S.slab(x, 2.4, -6.94, 1.5, 0.9, 0.03);
+		S.paint('#a85e48').block(7, 6.8, 5.6, 1.5, 5.4, 1.5, { bay: 3, floor: 2.7 }); S.paint('#d6d2c6').slab(7, 12.2, 5.6, 1.7, 0.35, 1.7);
+	} },
+	// Agnes B. Hennessey School, 1950s: a long low modern school of brick with bands of windows, its hall standing higher
+	hennessey: { size: [22, 3, 9], top: 9, draw(S) {
+		S.paint('#b9785c').block(-4, 0, -2, 18, 4.6, 5, { bay: 2.2, floor: 4.6 }); S.paint('#d6d2c6').slab(-4, 4.6, -2, 18.3, 0.35, 5.3); S.paint('#c2a37a').block(15, 0, 1, 7, 8.2, 8, { bay: 7, floor: 8.2 }); S.paint('#d6d2c6').slab(15, 8.2, 1, 7.2, 0.4, 8.2);
+		S.paint('#5d7f99').slab(-4, 1.3, -7.04, 16, 2.2, 0.04); S.paint('#d6d2c6').slab(4, 3.2, -8, 3, 0.25, 1); S.paint('#b9785c').block(-12, 0, 5.4, 9, 4.6, 3, { bay: 2.2, floor: 4.6 });
+	} },
+	// Martin Middle School: the new one, opened on the old one's campus in Kent Heights (what it looks like was not
+	// read: three floors of brick, metal panel and glass here, as the city's other new schools)
+	martinmiddle: { size: [20, 6, 9], top: 15, draw(S) {
+		S.paint('#a65a44').block(-6, 0, 0, 14, 11.4, 7, { bay: 2.6, floor: 3.8 }); S.paint('#c9ced4').block(11, 0, 1.4, 9, 9, 7.6, { bay: 9, floor: 9 }); S.paint('#5d7f99').block(4, 0, -7.4, 4, 13.6, 1.6, { bay: 1.6, floor: 3.4 });
+		S.paint('#d6d2c6').slab(-6, 11.4, 0, 14.2, 0.4, 7.2).slab(11, 9, 1.4, 9.2, 0.4, 7.8).slab(4, 13.6, -7.4, 4.3, 0.4, 1.9); S.paint('#e8a23a').slab(4, 3.6, -9.8, 4.4, 0.3, 0.9);
+	} },
+	// The Police Department, Waterman Avenue, and the radio mast beside it
+	eppolice: { size: [11, 3.5, 7], top: 30, draw(S) {
+		S.paint('#a85e48').block(-1.5, 0, 0, 9.4, 7, 6.6, { bay: 2.6, floor: 3.5 }); S.paint('#d6d2c6').slab(-1.5, 7, 0, 9.6, 0.4, 6.8).slab(-1.5, 0, -7.1, 2.4, 3.4, 0.5); S.paint('#2c3644').slab(-1.5, 0, -7.64, 1.2, 2.6, 0.04);
+		for (let i = 0; i < 7; i++) { const y = i * 4.2, w = 1 - i * 0.12, w1 = 1 - (i + 1) * 0.12; S.paint(i % 2 ? '#f1efe8' : '#b3261e'); for (const [dx, dz] of [[-1, -1], [1, -1], [0, 1]]) S.beam([9.4 + dx * w, y, 4 + dz * w], [9.4 + dx * w1, y + 4.2, 4 + dz * w1], 0.1); S.beam([9.4 - w1, y + 4.2, 4 - w1], [9.4 + w1, y + 4.2, 4 - w1], 0.07).beam([9.4 - w, y, 4 - w], [9.4 + w1, y + 4.2, 4 - w1], 0.06); }
+	} },
+	// Agawam Hunt, 1893: the golf club's house, a Greek Revival house of the 1840s with its gable to the front, much built on to
+	agawam: { size: [13, 4, 6], top: 10.4, draw(S) {
+		S.paint('#f2efe6').block(0, 0, 0, 4.6, 6.6, 5.6, { bay: 2.3, floor: 3.2 }); S.paint('#3f4a44').gable(0, 6.6, 0, 4.6, 5.6, 3.4, { along: 'z', over: 0.3, wall: '#f2efe6' }); portico(S, { z: -5.6, w: 8, h: 5.6, n: 4, col: '#f2efe6', ped: false, deep: 1.8, r: 0.3 });
+		for (const sx of [-1, 1]) { S.paint('#f2efe6').block(sx * 8.8, 0, 1, 4.2, 3.6, 4.2, { bay: 2.3, floor: 3.6 }); S.paint('#3f4a44').hip(sx * 8.8, 3.6, 1, 4.2, 4.2, 1.9, 0.6, 0.3); } S.paint('#8c4a3a').slab(-8.8, 3.6, 1, 0.5, 3.4, 0.5);
+	} },
+	// The Narragansett Boat Club, on the Seekonk: a long narrow boathouse of two floors, its docks on the water
+	// (what it is clad in was not found: shingle and white trim here)
+	nbcboathouse: { size: [10, 3, 8], top: 9, draw(S) {
+		S.paint('#7a6a58').block(0, 0, 1.6, 9.4, 6, 2.4, { bay: 2.4, floor: 3 }); S.paint('#3f4a44').gable(0, 6, 1.6, 9.4, 2.4, 2.4, { along: 'x', over: 0.3, wall: '#7a6a58' }); S.paint('#f1efe8'); for (const x of [-6.3, -2.1, 2.1, 6.3]) S.slab(x, 0, 4.04, 1.5, 2.6, 0.05); S.slab(0, 3, 4.6, 9.4, 0.2, 0.6); S.slab(0, 0, -0.86, 0.7, 2.4, 0.05);
+		S.paint('#a67c52').slab(0, 0, 6.2, 8.4, 0.3, 1.6); for (const x of [-5, 5]) S.slab(x, 0, 7.6, 0.7, 0.3, 0.9); S.paint('#d8dce2').cyl(8.6, 0, 6.8, 0.06, 5, 5);   // (the boat bays and the docks are at its back, on the water)
+	} },
+	// Temple Beth-El, 1954 (Percival Goodman): modern, of brick; the sanctuary under a shallow vault (the roof's form was
+	// not found: from memory)
+	templebethel: { size: [15, 4, 8], top: 12, draw(S) {
+		S.paint('#b9785c').block(4, 0, 1, 11, 5, 7, { bay: 2.8, floor: 5 }); S.paint('#d6d2c6').slab(4, 5, 1, 11.2, 0.35, 7.2); S.paint('#c2a37a').slab(-9, 0, 0, 6, 8, 8); S.paint('#7d8f86').arc(-9, 8, 0, 12, 3.2, 15.8, 0.3, { n: 6 });
+		S.paint('#3d4f7a').slab(-9, 1, -8.04, 3, 6, 0.04); S.paint(GOLD).slab(-9, 3.6, -8.1, 1.3, 0.1, 0.03).slab(-9, 2.6, -8.1, 0.08, 1, 0.03); for (let i = -3; i <= 3; i++) S.slab(-9 + i * 0.42, 3.7, -8.1, 0.06, 0.9, 0.03);   // (a menorah on the glass)
+	} },
+	// Lincoln School: the girls' school's long brick main building (its look is from memory)
+	lincolnschool: { size: [20, 5, 7], top: 16, draw(S) { civic(S, { body: { hx: 20, hz: 6.6, h: 9.6 }, wall: '#a85e48', trim: '#f1efe8', win: { bay: 2.6, floor: 3.2 }, roof: 'hip', up: 2.4, roofCol: SLATE, cupola: { w: 2, h: 2.2, spire: 1.6, cap: 'dome', top: COPPER }, portico: { n: 4, w: 6, h: 5, deep: 1.8, r: 0.28, pedUp: 1.1 } }); } },
 };
 // (each model's block is measured from what it draws, so the two can not disagree: as wide and as deep as the model
 // is about its middle, less the eaves; its top is its highest point. Only how high its bulk is, size[1], is given by hand)
