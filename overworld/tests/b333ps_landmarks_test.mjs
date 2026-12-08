@@ -10,6 +10,7 @@
 //   the list       every landmark of every region names a model there is, every model is somebody's, each is inside its
 //                  region; what the tool would write is what the map files have
 //   the plan       each stands near its real place, the things nothing can hit exactly on it, and no house on top of one
+//   the bridges    each is in the middle of its water, and as long as that water is wide
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -96,7 +97,7 @@ const ids = Object.keys(LM.MODELS);
 
 // ---------------------------------------------------------------- the list, and the plan
 {
-	const used = new Set(), bad = [];
+	const used = new Set(), bad = [], spans = [], WT = await imp('b333ps/js/water.js');
 	for (const region of Object.keys(TOOL.REGIONS)) {
 		const json = JSON.parse(fs.readFileSync(path.join(ROOT, 'b333ps/data', region + '.json'), 'utf8')), want = TOOL.landmarksOf(region);
 		if (J(json.landmarks) !== J(want)) bad.push(region + ': the map file\'s landmarks are not what the tool would write (node tools/b333ps_roads.mjs ' + region + ' --landmarks)');
@@ -113,11 +114,25 @@ const ids = Object.keys(LM.MODELS);
 		for (const l of solid) { const b = plan.buildings.find((q) => q.name === l.name); if (!b) { missing.push(l.name); continue; } const d = Math.hypot(b.x - l.x, b.z - l.z); if (d > far[1]) far = [l.name, Math.round(d)]; if (b.model !== l.m) bad.push(region + ': ' + l.name + ' was not given its model'); }
 		if (missing.length) bad.push(region + ': no room was found for ' + missing.join(', '));
 		if (far[1] > 110) bad.push(region + ': ' + far[0] + ' stands ' + far[1] + ' m from its real place');
-		if (plan.props.length !== props.length || !props.every((l) => plan.props.some((p) => p.name === l.name && p.model === l.m && (l.along || l.beside != null ? Math.hypot(p.x - l.x, p.z - l.z) < 60 : p.x === l.x && p.z === l.z)))) bad.push(region + ': a thing nothing can hit is not where it really is');
+		if (plan.props.length !== props.length || !props.every((l) => plan.props.some((p) => p.name === l.name && p.model === l.m && (l.along || l.beside != null || LM.MODELS[l.m].span ? Math.hypot(p.x - l.x, p.z - l.z) < 60 : p.x === l.x && p.z === l.z)))) bad.push(region + ': a thing nothing can hit is not where it really is');
 		let hits = 0; for (const p of plan.props) for (const b of plan.buildings) if (!LM.MODELS[p.model].over && CM.overlaps(p, b)) hits++;
 		if (hits) bad.push(region + ': ' + hits + ' buildings stand in one');
+		// a bridge reaches from bank to bank (owner, 2026-12-08: the rivers were made as wide as the real ones, and the
+		// bridges were left as long as they had been: the Crook Point trestle stood 47 m long in 160 m of water). Its middle
+		// is in the middle of its water, both its ends are at the water's edge, and it is drawn at least that long
+		for (const p of plan.props) {
+			const M = LM.MODELS[p.model]; if (!M.span) continue;
+			const c = Math.cos(p.yaw), s = Math.sin(p.yaw), at = (t) => WT.bankDist(R, p.x + t * c, p.z - t * s), K = fakeKit();
+			M.draw(SH.shaper(K, { x: 0, z: 0, yaw: 0 }, 1), { ...p, x: 0, z: 0, yaw: 0 }); const B = boundsOf(K.tris), drawn = Math.min(-B.lo[0], B.hi[0]);
+			spans.push(`${p.name} ${Math.round(((p.span || 2) - 2) * 2)} m`);
+			if (!(p.span > 2)) { bad.push(region + ': ' + p.name + ' was not fitted to its water'); continue; }
+			if (!(at(0) < 0 && at(p.span - 4) < 0 && at(-(p.span - 4)) < 0)) bad.push(region + ': ' + p.name + ' is not over its water from end to end');
+			if (!(at(p.span + 2) > -2 && at(-(p.span + 2)) > -2)) bad.push(region + ': ' + p.name + ' is not in the middle of its water ' + J([at(p.span + 2), at(-(p.span + 2))]));
+			if (drawn < p.span - 2.6) bad.push(region + ': ' + p.name + ' is drawn ' + Math.round(drawn * 2) + ' m long over ' + Math.round((p.span - 2) * 2) + ' m of water');
+		}
 		console.log(`      ${R.name}: ${R.landmarks.length} landmarks (${solid.length} built, ${props.length} that nothing can hit, the furthest from its place ${far[0]} at ${far[1]} m)`);
 	}
+	A(spans.length >= 16 && bad.every((b) => !/water/.test(b)), `${spans.length} bridges, each in the middle of its own water and reaching from bank to bank (${spans.join('; ')})`, bad.filter((b) => /water/.test(b)).join('\n      '));
 	const orphans = ids.filter((id) => !used.has(id));
 	A(bad.length === 0, 'every landmark names a model there is, is on its map and stands near its real place; the map files are what the tool writes', bad.join('\n      '));
 	A(orphans.length === 0, 'every model is some landmark\'s', orphans.join(', '));

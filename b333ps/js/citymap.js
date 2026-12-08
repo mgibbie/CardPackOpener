@@ -73,12 +73,23 @@ export function planCity(R, seed = 401, opts = {}) {
 	// is, in the river or over a road: a bridge's arches, a drawbridge left open. `along`: a prop that lies along its road;
 	// `beside`: one that lies beside its road, that many metres from its edge, on the side it really is)
 	const props = [];
+	// (a bridge is as long as its water is wide: its middle is moved to the middle of the water along its own length,
+	// and it is told half that width, `span`, and how wide its road is, `road`. landmarks.js draws it that long)
+	const spanOf = (p, road) => {
+		const c = Math.cos(p.yaw), s = Math.sin(p.yaw), runs = [];
+		for (let t = -300; t <= 300; t += 2) if (river(p.x + t * c, p.z - t * s) < 0) { const r = runs[runs.length - 1]; if (r && t - r[1] <= 2) r[1] = t; else runs.push([t, t]); }
+		const far = (r) => (r[0] <= 0 && r[1] >= 0 ? 0 : Math.min(Math.abs(r[0]), Math.abs(r[1]))), run = runs.sort((a, b) => far(a) - far(b))[0];
+		if (road) p.road = road;
+		if (!run || far(run) > 60) return;
+		const mid = (run[0] + run[1]) / 2, half = (run[1] - run[0]) / 2 + 2;
+		p.x = Math.round((p.x + mid * c) * 10) / 10; p.z = Math.round((p.z - mid * s) * 10) / 10; p.span = half; p.hx = Math.max(p.hx, half);
+	};
 	// (the biggest first: a statue finds room where a stadium has been put, not the other way about)
 	const areaOf = (l) => { const z = l.m && MODELS[l.m] ? MODELS[l.m].size : LANDMARK[l.kind]; return z ? z[0] * z[2] : 0; };
 	for (const l of R.landmarks.map((q, i) => ({ q, i })).sort((a, b) => areaOf(b.q) - areaOf(a.q) || a.i - b.i).map((o) => o.q)) {
 		const M = l.m ? MODELS[l.m] : null, size = M ? M.size : LANDMARK[l.kind]; if (!size) continue;
 		const n = nearest(R, l.x, l.z, 200), yaw0 = l.face != null ? -l.face * Math.PI / 180 : n ? (l.along || l.beside != null ? Math.atan2(n.dx, n.dz) + Math.PI / 2 : Math.atan2(-n.dz * n.side, n.dx * n.side)) : 0;   // (facing the nearest street)
-		if (l.prop) { const sgn = n && (l.x - n.x) * -n.dz + (l.z - n.z) * n.dx < 0 ? -1 : 1, off = l.beside != null && n ? R.edges[n.e].w / 2 + l.beside + size[2] : 0, at = l.along && n ? { x: n.x, z: n.z } : off ? { x: n.x - n.dz * sgn * off, z: n.z + n.dx * sgn * off } : l, p = { x: at.x, z: at.z, yaw: yaw0, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name, model: l.m }; props.push(p); if (M && M.keep !== false) { const key = Math.floor(p.x / CELL) + ',' + Math.floor(p.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(p); } continue; }
+		if (l.prop) { const sgn = n && (l.x - n.x) * -n.dz + (l.z - n.z) * n.dx < 0 ? -1 : 1, off = l.beside != null && n ? R.edges[n.e].w / 2 + l.beside + size[2] : 0, at = l.along && n ? { x: n.x, z: n.z } : off ? { x: n.x - n.dz * sgn * off, z: n.z + n.dx * sgn * off } : l, p = { x: at.x, z: at.z, yaw: yaw0, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name, model: l.m }; if (M && M.span) spanOf(p, l.along && n ? R.edges[n.e].w : 0); props.push(p); if (M && M.keep !== false) { const key = Math.floor(p.x / CELL) + ',' + Math.floor(p.z / CELL); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(p); } continue; }
 		search: for (let ring = 0; ring < 15; ring++) for (const turn of ring < 3 || l.face != null ? [0] : [0, Math.PI / 2, -Math.PI / 2]) for (let k = 0; k < Math.max(1, ring * 6); k++) {
 			const a = k / Math.max(1, ring * 6) * Math.PI * 2, b = { x: l.x + Math.cos(a) * ring * 7, z: l.z + Math.sin(a) * ring * 7, yaw: yaw0 + turn, hx: size[0], hy: size[1], hz: size[2], kind: l.kind, tone: 0, name: l.name, ...(M ? { model: l.m } : {}) };
 			if (fits(b)) { add(b); break search; }

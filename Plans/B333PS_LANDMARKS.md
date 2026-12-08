@@ -27,13 +27,21 @@ Owner, 2026-12-07: "I want to improve the game by giving it greater fidelity to 
 - **The Apex pyramid is back** (owner, 2026-12-08: "Put the apex pyramid back"). The white pyramid and red sign came down in March 2025; it is modelled as it stood before, on the lot between Main Street and I-95 (its place is approximate), and named as the owner named it.
 - **A real business's name is not used for a landmark** (the game keeps every real brand in brands.js): the comedy club is "the old bank at the bridge", the soccer ground "the stadium at Tidewater Landing", the hotel "the hotel tower".
 
+## The second wave (owner, 2026-12-08: "Continue with another wave of landmark focused improvement")
+
+- **Every bridge reaches from bank to bank.** The rivers had been made as wide as the real ones and the bridges left as long as they were: the Crook Point trestle stood 47 m long in 160 m of water, the old Washington Bridge's arches 60 m in 84 m, the Hurricane Barrier 19 m to one side of its river. A model marked `span` is now moved by the city's plan (`citymap.js spanOf`) to the middle of its water, measured along its own length, and told half that width (`b.span`) and how wide its road is (`b.road`); the ones that can be longer draw themselves that long (the Redman park gets as many arches as it needs, Crook Point a stone pier every 9 m out to each bank). A bridge longer than its water stays as long as it was: the real ones run on over their banks.
+- **Six more bridges.** The Henderson Bridge and the Washington Bridge were only names: they are parapets, piers' heads, lamps and (on I-195) sign gantries now. In Pawtucket the Main Street Bridge (1858, two granite arches) and the Roosevelt Avenue Bridge; in Providence the four downtown river bridges of 1996 (Crawford, College, Steeple, Exchange Streets), one model. A road bridge's road is the map's, level with the land: what is modelled is what is seen from the road and from the bank.
+- **66 more models, 71 more landmarks** (211 in all: 55, 117, 39), all from the research below that the first wave had left out: Pawtucket's mills north and south (Lebanon Mill, the Central Falls mills, the Brown machine shop, the Phillips wire works), churches, the amphitheatre; Providence's financial district (the Custom House, the Banigan and Union Trust buildings), Downcity (the Shepard store and its clock, Trinity Rep, the Public Library, the old Journal Building), Memorial Park's three other memorials, the WaterFire braziers in the river, Benefit Street's houses, Brown's buildings (List, the Rock, Annmary Brown, the Lindemann, Meehan, Pembroke), Broadway, Smith Hill; East Providence's schools, fire and police stations, the boat club, the old dock pilings, Fort Hill.
+- **What was left out, and why:** a thing whose look and standing were both unconfirmed (the Blackstone Valley Visitor Center, East Providence's Masonic Temple, St. Patrick's and Our Lady of Loreto, the Met Links club house); a thing named for a business (the brewery by India Point, the YMCA, the insurance and lottery towers of Capital Center, the children's hospital); St. Mary's on Broadway (10 m from the map's edge); Bold Point's stage (a summer one, and the game's day is in December); the Red Bridge's abutments.
+- **Modelled though the look was not sourced** (said in each model's comment too): Our Lady of Consolation's materials, the veterans' monument, the Fort Hill marker, East Providence's Central Fire Station, the new Martin Middle School, the Narragansett Boat Club's cladding, Temple Beth-El's roof, Lincoln School, Women & Infants Hospital, the Henderson Bridge's spans. Approximate places: the Safe Deposit Building, Veterans Memorial Park, Shepard's clock, the WaterFire braziers (one run of seven between College and Crawford Streets, of 86 in all), Agawam Hunt's club house, the pilings.
+
 ## What rests on memory, not on a source
 
 The three references below mark each fact [V] (read in a source that day) or [M] (the researcher's own knowledge). Coordinates, sizes, dates and materials are mostly [V]; paint colours, roof colours and which way a front faces are often [M]. The ones to check against a photograph first: East Providence City Hall (no description found at all), the new East Providence High School's colours, Tockwotton, the Point Street Bridge's green, Hope High School, the Kennedy Plaza bus terminal, the Federal Hill arch's span.
 
 ## The list
 
-### Pawtucket (41)
+### Pawtucket (55)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -78,8 +86,22 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | The castle gas station | `castlestation` | land |
 | The stepped tower on Pawtucket Avenue | `steppedtower` | land |
 | The Pitcher-Goff House | `pitchergoff` | land |
+| The Main Street Bridge | `mainstbridge` | prop |
+| The Roosevelt Avenue Bridge | `rooseveltbridge` | prop |
+| The Safe Deposit Building | `safedeposit` | land |
+| Church Hill Grammar School | `churchhillschool` | land |
+| St. Mary Orthodox Church | `stmaryorthodox` | church |
+| Our Lady of Consolation | `consolation` | church |
+| The James S. Brown machine shop | `brownmachine` | land |
+| Lebanon Mill | `lebanonmill` | land |
+| The Central Falls mills | `cfmills` | land |
+| Veterans Memorial Park | `vetsamphi` | monument |
+| The 1932 Post Office | `postoffice1932` | land |
+| The Fuller Houses | `fullerhouses` | land |
+| The Phillips wire works | `phillipswire` | land |
+| The First Ward Wardroom | `wardroom` | land |
 
-### Providence (74)
+### Providence (117)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -157,8 +179,51 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | The fountain in DePasquale Square | `depasquale` | monument |
 | The Cranston Street Armory | `cranstonarmory` | land |
 | Barnaby Castle | `barnabycastle` | land |
+| The Custom House | `customhouse` | land |
+| The Banigan Building | `banigan` | land |
+| The Union Trust Building | `uniontrust` | land |
+| The Crawford Street Bridge | `citybridge` | prop |
+| The College Street Bridge | `citybridge` | prop |
+| The Steeple Street Bridge | `citybridge` | prop |
+| The Exchange Street Bridge | `citybridge` | prop |
+| The old Journal Building | `oldjournal` | land |
+| Trinity Rep | `trinityrep` | land |
+| The Shepard Building | `shepard` | land |
+| Shepard's clock | `shepardclock` | monument |
+| The Public Library | `publiclibrary` | land |
+| The WaterFire braziers | `waterfire` | prop |
+| Veterans Memorial Auditorium | `vetsauditorium` | land |
+| Gloria Dei Church | `gloriadei` | church |
+| The Holocaust Memorial | `holocaustmemorial` | monument |
+| The World War II Memorial | `ww2memorial` | monument |
+| The Korean War Memorial | `koreanwar` | monument |
+| The Roger Williams National Memorial | `antramgray` | land |
+| Roger Williams's spring | `rwspring` | monument |
+| The Stephen Hopkins House | `hopkinshouse` | land |
+| The Nightingale-Brown House | `nightingalebrown` | land |
+| The Woods-Gerry House | `woodsgerry` | land |
+| Memorial Hall | `memorialhall` | church |
+| The List Art Building | `listart` | land |
+| The Rockefeller Library | `therock` | land |
+| The Annmary Brown Memorial | `annmarybrown` | land |
+| S. Stephen's Church | `sstephens` | church |
+| The Lindemann Center | `lindemann` | land |
+| Meehan Auditorium | `meehan` | land |
+| Pembroke Hall | `pembroke` | land |
+| Moses Brown School | `mosesbrown` | land |
+| The Lippitt House | `lippitthouse` | land |
+| Davol Square | `davolsquare` | land |
+| Holy Rosary Church | `holyrosary` | church |
+| George M. Cohan | `cohan` | monument |
+| The Columbus Theatre | `columbus` | land |
+| The Wedding Cake House | `weddingcake` | land |
+| All Saints Memorial Church | `allsaints` | church |
+| The state office buildings | `stateoffices` | land |
+| The Foundry | `foundry` | land |
+| The Sons of Jacob Synagogue | `sonsofjacob` | land |
+| Women & Infants Hospital | `womeninfants` | land |
 
-### East Providence (29)
+### East Providence (39)
 
 | Landmark | Model | Kind |
 |---|---|---|
@@ -168,8 +233,8 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | Weaver Library | `weaverlibrary` | library |
 | Bold Point Park | (a place: its name only) | plaza |
 | Six Corners | (a place: its name only) | plaza |
-| The Henderson Bridge | (a place: its name only) | plaza |
-| The Washington Bridge | (a place: its name only) | plaza |
+| The Henderson Bridge | `hendersonbridge` | prop |
+| The Washington Bridge | `washingtonbridge` | prop |
 | The Crook Point Bascule Bridge | `crookpoint` | prop |
 | George Redman Linear Park | `redmanpark` | prop |
 | The new Washington Bridge (being built) | `bridgeworks` | prop |
@@ -191,6 +256,16 @@ The three references below mark each fact [V] (read in a source that day) or [M]
 | St. Martin's Church | `stmartins` | church |
 | Wayland Manor | `waylandmanor` | land |
 | Brown's boathouse | `boathouse` | land |
+| The old dock pilings | `pilings` | prop |
+| Fort Hill | `forthill` | monument |
+| The Central Fire Station | `epfirestation` | land |
+| Hennessey School | `hennessey` | land |
+| Martin Middle School | `martinmiddle` | land |
+| The Police Department | `eppolice` | land |
+| Agawam Hunt | `agawam` | land |
+| The Narragansett Boat Club | `nbcboathouse` | land |
+| Temple Beth-El | `templebethel` | land |
+| Lincoln School | `lincolnschool` | land |
 
 ---
 

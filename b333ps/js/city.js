@@ -91,7 +91,7 @@ const LAND = { mill: '#9a4b35', hall: '#c9c2b0', stadium: '#6f8f6a', library: '#
 await startDrive({
 	hook: '__b333psCity',
 	async makePlace({ THREE, R: Rapier, world, scene, flat, sun, beeps, pop, earn, sfx, ride, grip }) {
-		const json = await (await fetch('data/' + REGION + '.json?v=5')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
+		const json = await (await fetch('data/' + REGION + '.json?v=6')).json(), R = loadRoads(json), plan = planCity(R, 401, HERE.city);
 		// the roads out (regions.js), and where this drive begins: where the road from the last map comes in, else the middle of town
 		const gates = gatesOf(R, REGION), cameBy = trip ? gates.find((g) => g.to === trip.from) : null;
 		// (a kept day begins where the vehicle was left, if that is on this map)

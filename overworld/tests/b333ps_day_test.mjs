@@ -69,7 +69,7 @@ const deliver = (O, secs = 5) => { const n = O.accept(O.offers[0].id, you); O.ac
 }
 // ---------------------------------------------------------------- the save, and the next day
 {
-	const O = OR.makeOrders(R, plan, P); deliver(O); deliver(O, 200); O.callIt(); run(O, 1 / 60); const m = O.now; O.act(at(m.from.door)); const home = O.act(at(P.home.door)), sum = DY.summarise(O, home);
+	const O = OR.makeOrders(R, plan, P); deliver(O); { const n = O.accept(O.offers[0].id, you); O.act(at(n.from.door)); run(O, Math.min(200, n.par * 1.2)); O.act(at(n.to.door)); }   /* (a slow one, but not so slow it is cancelled: how long that is depends on how far the town's plan put it) */ O.callIt(); run(O, 1 / 60); const m = O.now; O.act(at(m.from.door)); const home = O.act(at(P.home.door)), sum = DY.summarise(O, home);
 	const s0 = DY.freshSave(), s1 = DY.sleep(s0, sum, O.stars);
 	A(J(s0) === J({ v: 1, day: 1, cash: 0, xp: 0, delivered: 0, stars: [], owned: ['hatch'], ride: 'hatch', gear: [], people: {}, inv: [], boot: [], box: [], send: [], posted: { id: '', hold: [] }, took: [], grow: { pots: 2, beds: [null, null] }, deal: { cust: {}, open: [], wait: 2700, n: 0 }, ops: { lv: { growers: 0, pots: 0, skill: 0, dealers: 0, reach: 0, terms: 0, safe: 0 }, towns: 0, buzz: 0, stash: 0, safe: 0, at: 0, total: 0 }, cut: 0, songs: [] }) && s1.day === 2 && s1.cash === sum.total && s1.xp === sum.xp && s1.delivered === 2 && J(s1.stars) === J(O.stars) && s0.day === 1, 'sleeping keeps the day\'s money, experience and stars, and it is day 2 (the old save is not touched)', J(s1));
 	A(J(DY.loadSave(JSON.stringify(s1))) === J(s1), 'a save read back is the same save');
