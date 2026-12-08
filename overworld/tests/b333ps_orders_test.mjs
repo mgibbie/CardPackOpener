@@ -37,8 +37,8 @@ const P = OR.planPlaces(R, plan);
 	A(rs.length === want && new Set(rs.map((q) => q.b)).size === want, `${rs.length} restaurants, each in a building of its own`, J(rs.map((q) => q.name)));
 	A(rs.filter((q) => q.name === "Dunkin'").length === 3 && rs.find((q) => q.name === 'Modern Diner') && B[rs.find((q) => q.name === 'Modern Diner').b].name === 'Modern Diner' && B[rs.find((q) => q.name === 'The Guild').b].kind === 'brewery', 'three Dunkin\'s; the Modern Diner and The Guild are in their own landmark buildings');
 	A(rs.every((q) => B[q.b].kind === 'shop' || B[q.b].name), 'the rest are each given a shop');
-	let close = Infinity; for (let i = 0; i < rs.length; i++) for (let k = i + 1; k < rs.length; k++) close = Math.min(close, Math.hypot(rs[i].door.x - rs[k].door.x, rs[i].door.z - rs[k].door.z));
-	A(close > 60, `they are spread about town: no two doors nearer than ${Math.round(close)} m`);
+	let close = Infinity; for (let i = 0; i < rs.length; i++) for (let k = i + 1; k < rs.length; k++) if (rs[i].spot == null && rs[k].spot == null) close = Math.min(close, Math.hypot(rs[i].door.x - rs[k].door.x, rs[i].door.z - rs[k].door.z));
+	A(close > 60, `the ones the map has no real spot for are spread about town (the others stand where the real ones do, business.js): no two doors nearer than ${Math.round(close)} m`);
 	// a door is outside its building, in no other, and by a road
 	const inside = (p, b) => { const dx = p.x - b.x, dz = p.z - b.z, lx = dx * Math.cos(b.yaw) - dz * Math.sin(b.yaw), lz = dx * Math.sin(b.yaw) + dz * Math.cos(b.yaw); return Math.abs(lx) < b.hx && Math.abs(lz) < b.hz; };
 	const doors = [...rs.map((q) => q.door), P.home.door, ...P.homes.slice(0, 300).map((i) => OR.doorOf(B[i]))];

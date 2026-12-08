@@ -63,3 +63,24 @@ export const LOCAL = Object.freeze({
 /** What a kind of place sends out (a line for the phone and the dashboard). */
 export const FARE = Object.freeze({ coffee: 'an iced coffee and a dozen donuts', burgers: 'two burgers and fries', tacos: 'a box of tacos', chicken: 'a bucket of chicken', burritos: 'a burrito bowl', pizza: 'a large pizza', 'ice cream': 'an Awful Awful', diner: 'a breakfast special', brewery: 'a growler and pretzels',
 	wieners: 'three all the way and a coffee milk', italian: 'a tray of baked ziti', falafel: 'two falafel pockets', donuts: 'a box of fancy doughnuts', bakery: 'a loaf and six croissants', curry: 'a chicken tikka masala', ribs: 'a rack of ribs', fancy: 'a grilled pizza and a baked pasta, on real plates somehow', portuguese: 'a shrimp Mozambique', 'roast beef': 'a large roast beef with sauce' });
+
+/**
+ * The name boards of the stores and businesses that are not places to order from (owner, 2026-12-08: "Make sure all
+ * the stores & businesses are accurate with proper signage even if they are not restaurants"). Where each one stands
+ * and what it is called comes from the map (tools/b333ps_shops.mjs, from OpenStreetMap); this says what the board of
+ * a known chain looks like: its colours and its lettering, after the real one, no logo copied. is: the start of its
+ * name, in small letters with nothing but letters and digits. Any other place has a board by the kind of place it
+ * is (business.js).
+ */
+const S = (is, sign, ink, font = 'plain', caps = false, tick = '') => Object.freeze({ is: Object.freeze([].concat(is)), look: Object.freeze({ sign, ink, font, caps, ...(tick ? { tick } : {}) }) });
+export const SIGNS = Object.freeze([
+	S('walgreens', '#ffffff', '#e31837', 'script'), S('cvs', '#cc0000', '#ffffff', 'heavy'), S('riteaid', '#003b7a', '#ffffff', 'heavy', true),
+	S('shell', '#fbce07', '#dd1d21', 'heavy'), S('sunoco', '#0054a6', '#ffd200', 'heavy', true), S('gulf', '#f26522', '#0b2a6f', 'heavy'), S('mobil', '#ffffff', '#0c479d', 'heavy'), S('marathon', '#ffffff', '#c8102e', 'heavy', true), S('speedway', '#e4002b', '#ffffff', 'heavy'), S('cumberlandfarms', '#00704a', '#ffffff', 'plain'), S('neon', '#1d1d1f', '#39ff88', 'round'),
+	S('citizens', '#00875a', '#ffffff', 'plain'), S('tdbank', '#2a8a2a', '#ffffff', 'heavy'), S('chase', '#117aca', '#ffffff', 'plain', true), S('bankofamerica', '#012169', '#ffffff', 'plain'), S('santander', '#ec0000', '#ffffff', 'plain'), S(['banknewport', 'bankri', 'washingtontrust', 'harborone', 'centreville'], '#12305c', '#ffffff', 'serif'), S(['navigant', 'pawtucketcredit', 'rhodeislandcredit', 'coastal1'], '#0b5c8a', '#ffffff', 'plain'),
+	S('starbucks', '#00704a', '#ffffff', 'plain', true), S('burgerking', '#f5ebdc', '#d62300', 'round'), S('littlecaesars', '#ff6000', '#ffffff', 'heavy'), S('kfc', '#a3080c', '#ffffff', 'heavy'), S('subway', '#008c15', '#ffc600', 'heavy', true), S('papagino', '#c8102e', '#ffffff', 'script'), S('fiveguys', '#ffffff', '#da291c', 'heavy', true), S('panera', '#5a6f2c', '#ffffff', 'serif'),
+	S('stopandshop', '#5a2d82', '#ffffff', 'heavy'), S('shaws', '#e4002b', '#ffffff', 'heavy'), S('aldi', '#00205b', '#ffffff', 'heavy', true), S('traderjoe', '#ba2228', '#ffffff', 'serif', true), S('wholefoods', '#00674b', '#ffffff', 'serif', true), S('pricerite', '#e31837', '#ffe600', 'heavy'), S('seasons', '#1f6e43', '#ffffff', 'serif'), S('7eleven', '#ffffff', '#008163', 'heavy', true, '#f4811f'),
+	S('familydollar', '#e8452c', '#ffffff', 'heavy', true), S('dollartree', '#3a8f3a', '#ffffff', 'heavy', true), S('fivebelow', '#0033a0', '#ffffff', 'round'), S('marshalls', '#002f87', '#ffffff', 'serif'), S('macys', '#ffffff', '#1d1d1f', 'plain'), S('boscov', '#7a1f2b', '#ffffff', 'serif'), S('westelm', '#ffffff', '#1d1d1f', 'plain'),
+	S('autozone', '#d52b1e', '#ffffff', 'heavy'), S('advanceauto', '#1d1d1f', '#ffd200', 'heavy'), S('oreilly', '#00843d', '#ffffff', 'heavy'), S('monro', '#ffd200', '#1d1d1f', 'heavy', true), S('harleydavidson', '#1d1d1f', '#f26522', 'slab', true), S('uhaul', '#f26522', '#ffffff', 'heavy', true), S('avis', '#d4002a', '#ffffff', 'heavy', true), S('grieco', '#1d1d1f', '#ffffff', 'plain', true),
+	S('tmobile', '#e20074', '#ffffff', 'plain'), S('metrobytmobile', '#46196e', '#ffffff', 'plain'), S('verizon', '#ffffff', '#1d1d1f', 'plain', false, '#cd040b'), S('att', '#00a8e0', '#ffffff', 'plain'), S('boostmobile', '#f47b20', '#ffffff', 'heavy'),
+	S('snipes', '#1d1d1f', '#ffffff', 'heavy', true), S('comfortinn', '#f7a800', '#1d1d1f', 'plain'), S(['hilton', 'marriott', 'omni', 'courtyard', 'residenceinn', 'homewood', 'aloft', 'graduate'], '#23272e', '#e9dcc0', 'serif', true),
+]);

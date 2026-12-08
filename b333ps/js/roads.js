@@ -42,7 +42,7 @@ export function loadRoads(json) {
 	const ponds = (json.ponds || []).map(outline), greens = (json.greens || []).map((g) => ({ k: g.k, s: g.s || '', pts: outline(g.p) }));
 	// (the railway's running lines and the paths of the greens, land.js)
 	const rails = (json.rails || []).map((q) => ({ pts: outline(q.p), n: q.n === 2 ? 2 : 1, e: !!q.e })), paths = (json.paths || []).map(outline);
-	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, ponds, greens, rails, paths, landmarks: (json.landmarks || []).map((l) => ({ ...l })), grid };
+	return { region: json.region, name: json.name, scale: json.scale, half: json.half.slice(), classes: json.classes.slice(), source: json.source, nodes, edges, rivers, ponds, greens, rails, paths, landmarks: (json.landmarks || []).map((l) => ({ ...l })), shops: (json.shops || []).map(([x, z, name, kind]) => ({ x, z, name, kind })), grid };
 }
 
 export function nearest(R, x, z, max = 60) {

@@ -25,7 +25,7 @@ import { MODELS } from './landmarks.js';
 import { STOCK, styleAt, sizeOf } from './homes.js';
 import { greenAt, railDist } from './land.js';
 
-export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8 });
+export const CITY = Object.freeze({ SIDEWALK: 3, RIVER_HALF, FLOOR: 3.3, CLEAR: 2.2, GAP: 1.4, EDGE: 8, SPOT: 28 });
 // a landmark's building: half sizes [along, up, back], and how it is told apart
 const LANDMARK = { mill: [12, 6, 6], hall: [10, 8, 8], stadium: [26, 5, 22], library: [10, 5, 7], hospital: [16, 10, 10], station: [14, 3.5, 6], armory: [11, 7, 9], school: [15, 5, 9], diner: [7, 2, 3.2], brewery: [12, 5, 8], falls: null,
 	capitol: [18, 9, 11], tower: [9, 34, 9], mall: [30, 8, 16], college: [15, 6, 9], bug: [11, 3.5, 7], plaza: null, arch: null };   // (a plaza and the arch are places, not buildings: city.js names them)
@@ -104,12 +104,13 @@ export function planCity(R, seed = 401, opts = {}) {
 		}
 	}
 	// ---- then along each street, both sides: shops on the main streets in the middle of town, triple-deckers elsewhere
+	const spots = R.shops || [], real = (x, z) => spots.some((q) => Math.hypot(q.x - x, q.z - z) < CITY.SPOT);
 	for (const e of R.edges) {
 		if (e.cls === 0 || e.cls === 5 || e.bridge) continue;
 		for (const side of [1, -1]) {
 			let s = 5 + r() * 6;
 			while (s < e.len - 5) {
-				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x - mid.x, mid0.z - mid.z) < townR, shop = e.cls <= 2 && (downtown || r() < 0.35);
+				const mid0 = pointAt(R, e.i, s), downtown = Math.hypot(mid0.x - mid.x, mid0.z - mid.z) < townR, shop = (e.cls <= 2 && (downtown || r() < 0.35)) || real(mid0.x, mid0.z);   // (and where the map has a real store or business, whatever the street: tools/b333ps_shops.mjs)
 				// (what stands here, and how big: homes.js knows what each part of each town is built of)
 				const style = styleAt(R, stock, shop ? 'shop' : 'decker', mid0.x, mid0.z, r()), { wide, deep, floors, gap, back } = sizeOf(style, r, { downtown, tall });
 				if (s + wide > e.len - 4) break;

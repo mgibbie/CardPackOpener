@@ -68,6 +68,9 @@ try {
 	A(c.tones >= 4 && c.green === 0, 'the corner map shows the streets round you (and no green stop: there is no order in hand yet)', J([c.tones, c.green]));
 	A(c.f.calls < 110 && c.f.triangles > 20000 && c.f.triangles < 160000,   /* (the cap was 120,000 before the houses had porches and roofs of their own, homes.js: the gate's machine counted 138,000 with them, this one 112,000) */ `what is in view of the city is drawn in ${c.f.calls} calls (${c.f.triangles} triangles: not the whole town)`, J(c.f));
 	console.log('      (' + c.f.triangles + ' triangles in view)');
+	// the town's real stores and businesses (business.js): every board is on one picture, drawn as one thing
+	const bz = await d.F(() => { const Z = window.__b333psCity.businesses(), m = Z.mesh; return { n: Z.list.length, corners: m ? m.geometry.attributes.position.count : 0, sheet: m ? m.material.map.image.width : 0, shown: !!m && m.visible && m.parent === window.__b333psCity.scene, names: Z.list.slice(0, 3).map((q) => q.name) }; });
+	A(bz.n >= 30 && bz.corners === bz.n * 6 && bz.sheet === 2048 && bz.shown, `${bz.n} real stores and businesses have their names over their doors (${bz.names.join(', ')} ...): one picture, one thing to draw`, J(bz));
 	// (this machine has no graphics card: the page must notice, and draw fewer pixels with no edge smoothing, or a controller's quick press falls between two slow frames)
 	A(c.f.soft === true && c.f.sharp <= 0.6 && c.f.sharp >= 0.45 && (await d.F(() => window.__b333psCity.renderer.getContext().getContextAttributes().antialias)) === false, 'drawn by the processor alone, the page draws fewer pixels and does not smooth edges', J([c.f.soft, c.f.sharp]));
 	await d.shot('city_start');
