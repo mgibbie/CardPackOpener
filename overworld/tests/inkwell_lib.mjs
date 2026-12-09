@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import * as E from '../../inkwell/js/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
-export const WORDS = fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + E.DICT_VERSION + '.txt'), 'utf8').split('\n').filter(Boolean);
+export const WORDS = fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + E.DICT_VERSION + '.txt'), 'utf8').split(/\r?\n/).filter(Boolean);   // (either line ending: a Windows checkout may hold the file with CRLF)
 E.setWords(WORDS, E.DICT_VERSION);
 export { E };
 const UP = WORDS.map((w) => w.toUpperCase());

@@ -51,6 +51,21 @@ const setupOf = (step, cpuB = true) => { const s = { ...arenaSetup(arenaById('du
 	let capped = 0, all = 0;
 	for (let g = 0; g < 30; g++) { const X = B.newBattle('cap' + g, setupOf(true), data); let k = 0; while (!X.over && k < 200) { B.act(X, { t: 'cpu' }, data); k++; } all += X.over ? 1 : 0; if (X.turn > B.PVP_ROUNDS) capped++; }
 	A(all === 30, '30 watched matches all end (after ' + B.PVP_ROUNDS + ' rounds a match is called on the HP left)', [all, capped]);
+	// a team of up to 10 (Shadow Circuit, owner 2026-12-09: "up to 10 pokemon"): all of it is in a watched match, 6 on the map at a time
+	{
+		const sp = ['pikachu', 'squirtle', 'geodude', 'charmander', 'bulbasaur', 'abra', 'machop', 'gastly', 'eevee', 'oddish', 'onix', 'cubone'];
+		const big = (tag, n) => sp.slice(0, n).map((x, i) => fig(x, 25, tag + i));
+		const mk = (step) => { const st = { ...arenaSetup(arenaById('duel-moat'), [{ team: big('a', 12), cpu: true }, { team: big('b', 10), cpu: true }]), rev: B.RULES_REV }; if (step) st.pvp.step = true; return st; };
+		const W = B.newBattle('ten', mk(true), data);
+		A(W.units.filter((u) => u.side === 'a').length === B.STEP_TEAM && B.STEP_TEAM === 10 && W.units.filter((u) => u.side === 'b').length === 10, 'a watched match takes up to 10 figurines a seat (an 11th and 12th are left out)');
+		let most = 0, k = 0, fielded = new Set();
+		while (!W.over && k < 200) { B.act(W, { t: 'cpu' }, data); k++; const on = W.units.filter((u) => u.side === 'a' && u.hp > 0 && u.x != null); most = Math.max(most, on.length); for (const u of W.units) if (u.side === 'a' && u.x != null) fielded.add(u.uid); }
+		A(W.over && most <= B.MAX_DEPLOYED && most >= 4 && fielded.size > B.MAX_DEPLOYED, 'no more than 6 of a seat are on the map at once; the rest come on as room is made (' + fielded.size + ' of 10 took the field)', [most, fielded.size]);
+		A(B.newBattle('ten', mk(false), data).units.filter((u) => u.side === 'a').length === B.MAX_DEPLOYED, 'an ordinary match still takes 6 a seat');
+		const r10 = recipeOf('ten', mk(true), []), r6 = recipeOf('ten', mk(false), []);
+		r10.setup.pvp.seats[0].team = r10.setup.pvp.seats[0].team.slice(0, 10);
+		A(validRecipe(r10) && !validRecipe(r6) && r10.setup.pvp.seats[1].team.length === 10, 'and so its recipe may hold 10 a seat (an ordinary one, 6)');
+	}
 	// the recipe
 	const rec = recipeOf('auto-1', setupOf(true), Array.from({ length: n }, () => ({ t: 'cpu' })), { label: 'A watched match' });
 	A(validRecipe(rec) && rec.setup.pvp.step === true && rec.setup.pvp.seats.every((s) => s.cpu) && !recipeOf('x', setupOf(false), []).setup.pvp.step, 'its recipe keeps the flag (and a match without it has none)');

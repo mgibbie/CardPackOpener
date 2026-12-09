@@ -180,7 +180,7 @@ ctx = await startSolo({
 	async load() {
 		const res = await fetch('/inkwell/data/words_v' + E.DICT_VERSION + '.txt');
 		if (!res.ok) throw new Error('the dictionary did not load');
-		E.setWords((await res.text()).split('\n').filter(Boolean), E.DICT_VERSION);
+		E.setWords((await res.text()).split(/\r?\n/).filter(Boolean), E.DICT_VERSION);   // (either line ending: a Windows checkout may hold the file with CRLF)
 	},
 	howTo: () => `
 		<li>Pick tiles from your hand, in order, to spell a word of ${E.MIN_WORD} to ${E.MAX_WORD} letters, and play it.</li>

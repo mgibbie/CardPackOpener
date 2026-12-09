@@ -12,13 +12,13 @@ export const ROWS = J('shadowcircuit/data/roster_v' + E.ROSTER_VERSION + '.json'
 E.setData(DATA, ROWS, E.ROSTER_VERSION);
 export { E };
 export const byKey = (key) => ROWS.findIndex((r) => r[0] === key);
-export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, r: v.round, w: v.wins, lo: v.losses, h: v.hearts, c: v.coins, t: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), o: v.offers.map((o) => (o ? o.r : '-')).join(','), n: v.n, last: v.last ? [v.last.n, v.last.win, v.last.bseed, v.last.steps] : null });
+export const sig = (v) => JSON.stringify({ l: v.level, p: v.phase, r: v.round, w: v.wins, lo: v.losses, h: v.hearts, c: v.coins, t: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), tr: v.trainers.join(), o: v.offers.map((o) => (o ? o.r : '-')).join(','), hi: v.hire.map((o) => (o ? o.id : '-')).join(','), n: v.n, last: v.last ? [v.last.n, v.last.win, v.last.bseed, v.last.steps] : null });
 /** A team the run's own team beats (want = true) or loses to (false) in its next fight, by the engine's word. */
 export function foeFor(S, want) {
 	const mine = E.teamOf(S), bseed = E.fightSeed(S);
 	const weak = ['caterpie', 'magikarp', 'weedle', 'wurmple', 'sunkern', 'metapod', 'kakuna'].map((k) => [{ r: byKey(k), lv: 1 }]);
 	const strong = ['mewtwo', 'rayquaza', 'kyogre', 'groudon', 'dialga'].map((k) => [1, 2, 3, 4, 5].map(() => ({ r: byKey(k), lv: 3 })));
-	for (const foe of want ? weak : strong) if (foe.every((u) => u.r >= 0) && E.simulate(mine, foe, bseed, S.round).win === want) return foe;
+	for (const foe of want ? weak : strong) if (foe.every((u) => u.r >= 0) && E.simulate(mine, foe, bseed, { ...E.fightOf(S), ft: [] }).win === want) return foe;
 	return null;
 }
 // ---- in the page ----
@@ -36,7 +36,7 @@ export const step = (G, how) => {
 	const at = (k) => { for (let r = 0; r < E.rosterSize(); r++) if (E.mon(r).key === k) return r; return -1; };
 	const want = how === 'best', mine = E.teamOf(G.S), bseed = E.fightSeed(G.S);
 	const pool = want ? ['caterpie', 'magikarp', 'weedle', 'wurmple', 'sunkern', 'metapod', 'kakuna'].map((k) => [{ r: at(k), lv: 1 }]) : ['mewtwo', 'rayquaza', 'kyogre', 'groudon', 'dialga'].map((k) => [1, 2, 3, 4, 5].map(() => ({ r: at(k), lv: 3 })));
-	const foe = pool.find((f) => f.every((u) => u.r >= 0) && E.simulate(mine, f, bseed, G.S.round).win === want) || pool[0];
+	const foe = pool.find((f) => f.every((u) => u.r >= 0) && E.simulate(mine, f, bseed, { ...E.fightOf(G.S), ft: [] }).win === want) || pool[0];
 	G.act({ t: 'fight', foe }); G.skip();
 	const ph = G.S.phase;
 	if (ph !== 'shop') return ph;

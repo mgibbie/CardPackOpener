@@ -143,7 +143,7 @@ export async function spectateSuite(o) {
 		A(!(await bob.has('.b-next')) && !(await bob.has('.b-reroll')) && await bob.ev(() => !!document.querySelector('.bal-panel[class*="-shop"]') && [...document.querySelectorAll('.b-offer')].every((b) => b.disabled)), "bob sees alice's shop, read-only (what is left on its shelves cannot be bought from his page)");
 		await hook(alice, (G) => G.act({ t: 'next' }));
 		await conv('level 2');
-		A(await waitFor(async () => ((await call('live-friends', {}, tokens.bob)).live || []).some((f) => f.username === 'alice' && /^Level 2\/8/.test(f.label)), 12000), 'the live list follows her to level 2');
+		A(await waitFor(async () => ((await call('live-friends', {}, tokens.bob)).live || []).some((f) => f.username === 'alice' && f.label.startsWith('Level 2/' + E.LEVELS + ' ')), 12000), 'the live list follows her to level 2');
 		A(await waitFor(() => bets().some((b) => b.prog === 2), 12000), 'and so does the bet report (level 2: betting closes there, server/bets.mjs MARK)');
 
 		const hub = await openGame(browser, port, 'battlecards', 'start.html', { account: await account('bob') });
@@ -164,7 +164,7 @@ export async function spectateSuite(o) {
 		const last = log.filter((h) => h.action === PUB && h.auth === 'Bearer ' + tokens.alice && h.body.over).pop();
 		const R = last && last.body.replay && E.replay(last.body.replay.split('.')[0], last.body.replay.split('.')[1]);
 		A(last && last.body.bet && last.body.bet.res === 'lose' && R && R.phase === 'lost' && R.level === 2, 'the last push: the bet result (lose) and a replay that plays to the same end', last && last.body.bet);
-		A(await hook(alice, (G) => G.wallet()) === E.STARS.PER_LEVEL, 'alice is paid her 5 stars');
+		A(await hook(alice, (G) => G.wallet()) === E.STARS.PER_LEVEL, 'alice is paid the stars of her 1 level (' + E.STARS.PER_LEVEL + ')');
 		A(await waitFor(async () => !((await call('live-friends', {}, tokens.bob)).live || []).some((f) => f.username === 'alice'), 15000), "a finished run drops off bob's live list");
 		for (const [n, p] of [['alice', alice], ['bob', bob]]) A(!p.errors.length, n + ': no page errors', p.errors);
 	} finally {

@@ -14,7 +14,7 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 const J = JSON.stringify;
 
 A(E.create('early') === null, 'no run without a dictionary');
-const WORDS = fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + E.DICT_VERSION + '.txt'), 'utf8').split('\n').filter(Boolean);
+const WORDS = fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + E.DICT_VERSION + '.txt'), 'utf8').split(/\r?\n/).filter(Boolean);   // (either line ending: a Windows checkout may hold the file with CRLF)
 E.setWords(WORDS, E.DICT_VERSION);
 {
 	A(WORDS.length > 70000 && WORDS.every((w) => /^[a-z]{2,8}$/.test(w)) && J(WORDS) === J([...new Set(WORDS)].sort()), 'the dictionary: ' + WORDS.length + ' words of 2 to 8 letters, sorted, none twice');
