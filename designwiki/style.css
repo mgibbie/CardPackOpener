@@ -609,3 +609,17 @@ html, body { overscroll-behavior-x: none; }
 .rp-wiki-tf { color: #f5d02f; white-space: nowrap; }
 .rp-wiki-powers td:nth-child(5) { min-width: 240px; }
 .rp-wiki-assumed { font-style: italic; opacity: .85; border-bottom: 1px dotted rgba(255,255,255,.45); cursor: help; }
+
+/* Rainbow Pets: the maker's mats and the cards themselves (2026-12-09) */
+.rp-wiki-mats { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 14px; align-items: flex-end; }
+.rp-wiki-mats figure { margin: 0; flex: 1 1 260px; max-width: 420px; }
+.rp-wiki-mats img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.35); background: #f4f1ea; }
+.rp-wiki-mats figcaption, .rp-wiki-card figcaption { font-size: 15px; margin-top: 6px; text-align: center; }
+.rp-wiki-cards { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 10px 0 16px; }
+.rp-wiki-card { margin: 0; }
+
+.rp-wiki-card-imgs { display: flex; gap: 8px; justify-content: center; }
+.rp-wiki-card-imgs img { display: block; width: 150px; height: auto; aspect-ratio: 716 / 1000; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 0 rgba(0,0,0,.35); background: #f4f1ea; transition: transform .12s; }
+.rp-wiki-card-imgs img:hover { transform: translateY(-4px) scale(1.03); }
+@media (max-width: 520px) { .rp-wiki-cards { gap: 12px; justify-content: center; } .rp-wiki-card-imgs img { width: 41vw; max-width: 160px; } }
+@media (prefers-reduced-motion: reduce) { .rp-wiki-card-imgs img { transition: none; } }

@@ -3361,7 +3361,7 @@ async function rainbowPetsView() {
     h('h1', null, 'Rainbow Pets'),
     h('p', null, 'A color-mixing card game by ', b('Daniel Espinoza'), ', for 2 to 4 players. Paint your Pets with Color Cards, move them onto the Canvas when their color matches a spot, and throw colors at your Rivals\' Pets. Every Pet was drawn by a young artist, named on its card. ',
       h('a', { href: '../rainbowpets/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#rainbow-pets' }, 'Learn it →')),
-    h('p', { class: 'muted' }, 'On this page: ', ...[['match', 'a match'], ['turn', 'a turn'], ['colors', 'colors'], ['options', 'optional rules'], ['tagteam', 'Tag-Team'], ['powers', 'Pet Powers'], ['pets', 'the ' + R.PETS.length + ' Pets'], ['path', 'Painter\'s Path'], ['stars', 'stars'], ['choices', 'engine choices']]
+    h('p', { class: 'muted' }, 'On this page: ', ...[['match', 'a match'], ['turn', 'a turn'], ['colors', 'colors'], ['options', 'optional rules'], ['tagteam', 'Tag-Team'], ['powers', 'Pet Powers'], ['pets', 'the ' + R.ROSTER.length + ' Pets'], ['path', 'Painter\'s Path'], ['stars', 'stars'], ['choices', 'engine choices']]
       .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#rp-' + id, onclick: ppJump }, t)])),
     section('match', 'A match', null,
       list(
@@ -3369,6 +3369,9 @@ async function rainbowPetsView() {
         [b('The Canvas, shared: '), R.WHEEL.length + ' spots round a color wheel: ' + R.WHEEL.map(cname).join(', ') + '. Opposites sit across from each other.'],
         [b('Win: '), '3 of your Pets on the Canvas at the same time, or every Rival\'s Pets wiped out.'],
         [b('Who goes first '), 'is drawn from the match\'s seed (the rulebook: the painter with the most colorful socks).']),
+      h('div', { class: 'rp-wiki-mats' },
+        h('figure', null, h('img', { src: A.matUrl('canvas_mat'), alt: 'The Canvas mat: 6 card spots round a wheel', loading: 'lazy' }), h('figcaption', null, 'The Canvas, shared by every painter')),
+        h('figure', null, h('img', { src: A.matUrl('palette_mat'), alt: 'A Palette mat: 3 card spots', loading: 'lazy' }), h('figcaption', null, 'A Palette: each painter has one'))),
       table(['Color Card', 'In each deck'], [...deckRows, [b('Total'), b(String(deckTotal))]], 'rp-wiki-deck')),
     section('turn', 'A turn', 'Draw 1 card, then up to 3 actions, each once, in any order. The turn ends after all 3, or when you pass.',
       list(
@@ -3408,6 +3411,12 @@ async function rainbowPetsView() {
         [b('From the sheet, or assumed: '), 'a power\'s banner and type come from the owner\'s sheet where it gives them. Where it does not, the game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color), shown in ', h('i', null, 'italics'), '. Now: ' + assumedCount(R) + '.']),
       h('div', { class: 'rp-wiki-scroll' }, table(['Pet', 'Power', 'Type', 'Banner', 'Effect'], powerRows, 'rp-wiki-powers'))),
     section('pets', 'The ' + R.ROSTER.length + ' Pets', 'The Pets in the game: the ones whose card is finished. Each with its artist, its 2 printed swatches and the blend they make.',
+      // (the cards themselves, as the game's maker printed them: a 2-sided Pet shows both sides)
+      h('div', { class: 'rp-wiki-cards' }, ...R.ROSTER.map(p => h('figure', { class: 'rp-wiki-card' + (p.alt ? ' two' : ''), 'data-card': p.id },
+        h('div', { class: 'rp-wiki-card-imgs' },
+          h('img', { src: A.cardUrl(p.id, 0), alt: p.name + ': its card', loading: 'lazy' }),
+          p.alt && A.cardUrl(p.id, 1) ? h('img', { src: A.cardUrl(p.id, 1), alt: p.alt.name + ': the other side of ' + p.name, loading: 'lazy' }) : null),
+        h('figcaption', null, b(p.name), p.alt ? ' / ' + p.alt.name : '', h('span', { class: 'muted' }, ' by ' + p.by))))),
       h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Innate swatches', 'Blend', 'Powers'], pets, 'rp-wiki-pets'))),
     section('path', 'The Painter\'s Path', S.PATH.length + ' matches against named painters, each a little harder. A first win pays the stage\'s stars; a win after that pays ' + S.PATH_REPEAT + '.',
       h('div', { class: 'rp-wiki-scroll' }, table(['', 'Stage', 'What to expect', 'Rivals', 'Rules', 'Stars'], stages, 'rp-wiki-path'))),

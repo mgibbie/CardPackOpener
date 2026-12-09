@@ -68,6 +68,15 @@ try {
 			overflow: document.documentElement.scrollWidth - innerWidth,
 		}));
 		A(W.h1 === 'Rainbow Pets' && W.nav, `${name}: the page and its sidebar link`, J([W.h1, W.nav]));
+		// (polish, 2026-12-09: the cards themselves and the maker's mats are on the page; the contents line said "the 49 Pets")
+		const pics = await page.evaluate(async () => {
+			const load = (im) => new Promise((res) => { im.loading = 'eager'; if (im.complete && im.naturalWidth) return res(im.naturalWidth); im.onload = () => res(im.naturalWidth); im.onerror = () => res(0); });
+			const cards = [...document.querySelectorAll('.rp-wiki-card')], imgs = [...document.querySelectorAll('.rp-wiki-card img')], mats = [...document.querySelectorAll('.rp-wiki-mats img')];
+			return { cards: cards.map(c => c.dataset.card), two: cards.filter(c => c.querySelectorAll('img').length === 2).length, widths: await Promise.all(imgs.map(load)), mats: await Promise.all(mats.map(load)), toc: document.querySelector('a[href="#rp-pets"]').textContent };
+		});
+		A(pics.cards.join() === R.ROSTER.map(p => p.id).join() && pics.two === R.ROSTER.filter(p => p.alt).length && pics.widths.length === R.ROSTER.length + pics.two && pics.widths.every(w => w > 200), `${name}: every Pet's card is pictured (loaded), a 2-sided Pet with both sides`, J(pics));
+		A(pics.mats.length === 2 && pics.mats.every(w => w > 300), `${name}: the Canvas mat and a Palette mat are pictured`, J(pics.mats));
+		A(pics.toc === 'the ' + R.ROSTER.length + ' Pets', `${name}: the contents line counts the Pets in the game (${R.ROSTER.length})`, pics.toc);
 		const petsOk = W.pets.length === R.ROSTER.length && R.ROSTER.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
 		A(petsOk, `${name}: the ${R.ROSTER.length} Pets in the game (the ones whose card is done), each with its number, name, artist and true color`, J(W.pets.slice(0, 2)));
 		const powOk = W.powers.length === powersAll.length && powersAll.every((x, i) => { const c = W.powers[i].cells; return W.powers[i].key === x.key && c[0].startsWith(x.pet) && c[1].startsWith(x.name) && c[2] === TYPE[x.type] && c[3] === (x.banner ? R.BLEND[x.banner] + ' (' + (x.banner[0] === x.banner[1] ? '2 ' + R.COLOR_NAME[x.banner[0]] : R.COLOR_NAME[x.banner[0]] + ' + ' + R.COLOR_NAME[x.banner[1]]) + ')' : 'none (always on)') && c[4] === x.text && (!!x.transform === /transform/.test(c[1])) && J(W.powers[i].assumed) === J((x.assumed || []).slice().sort()); });
