@@ -33,6 +33,7 @@
 export const GAMES = [
 	{ id: 'pairofpears', page: 'pairofpears/index.html', src: ['pairofpears/'], kind: 'pears', publish: 'publish-pears', replay: 'pears', bets: 'pears', lane: 'pairofpears' },   // THE REFERENCE: all rules, no waivers
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
+	{ id: 'marblefall', page: 'marblefall/index.html', src: ['marblefall/'], kind: 'marblefall', publish: 'publish-marblefall', replay: 'marblefall', bets: 'marblefall', lane: 'marblefall' },
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },
 	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: null, bets: null, lane: 'flatlands',
 		off: { replay: 'no replays for Flatlands (owner, 2026-12-01)', bets: 'no betting on Flatlands (owner, 2026-12-01)' } },

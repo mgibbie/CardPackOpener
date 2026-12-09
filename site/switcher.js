@@ -47,6 +47,7 @@ export const ENTRIES = [
 	{ id: 'pocketenhanced', name: 'Pocket Enhanced', icon: '⚡', href: '/pocketenhanced/' },
 	{ id: 'poketactica', name: 'Poketactica', icon: '🛡️', href: '/poketactica/' },
 	{ id: 'rainbowpets', name: 'Rainbow Pets', icon: '🌈', href: '/rainbowpets/' },
+	{ id: 'marblefall', name: 'Marblefall', icon: '🔵', href: '/marblefall/' },
 	{ id: 'descent', name: 'Descent', icon: '⛏️', href: '/descent/' },
 	{ id: 'flatlands', name: 'Flatlands', icon: '🌄', href: '/flatlands/' },
 	{ id: 'b333ps', name: 'b333ps simulator', icon: '🚗', href: '/b333ps/' },

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- first, before any game code reads storage: per-account local data (site/account_silo.js) -->
+<script src="/site/account_silo.js"></script>
+	<title>Marblefall — Magepunk</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="mp-topbar" content="compact">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%B5%3C/text%3E%3C/svg%3E">
+	<meta name="description" content="Marblefall: drop marbles down a board of pegs, score Chips x Mult, and spend your coins on new pegs and charms to beat 8 rising targets. Friends can watch your run live.">
+	<link rel="canonical" href="https://www.michaelgibalerio.com/marblefall/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Magepunk">
+	<meta property="og:title" content="Marblefall — Magepunk">
+	<meta property="og:description" content="A peg-board run: drop marbles, build your board, beat 8 targets.">
+	<meta property="og:url" content="https://www.michaelgibalerio.com/marblefall/">
+	<meta property="og:image" content="https://www.michaelgibalerio.com/og-image.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="theme-color" content="#1f2a2c">
+	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/marblefall.css?v=1">
+</head>
+<body class="bal-page mf-page">
+	<div id="app"></div>
+	<div class="mf-loading" id="boot-loading">Marblefall…</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Marblefall needs JavaScript.</p></noscript>
+	<script type="module" src="js/main.js?v=1"></script>
+	<script type="module" src="/site/topbar.js"></script>
+	<script type="module" src="/site/zoomfix.js"></script>
+</body>
+</html>

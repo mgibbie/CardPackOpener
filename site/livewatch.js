@@ -30,6 +30,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('pokechess:')) return { live: true, kind: 'pokechess', label: pokechessActivityLabel(region || st.slice('pokechess:'.length)) };
 	if (st.startsWith('poketactica:')) return { live: true, kind: 'poketactica', label: poketacticaActivityLabel(region || st.slice('poketactica:'.length)) };
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(region || st.slice('rpets:'.length)) };
+	if (st.startsWith('marblefall:')) return { live: true, kind: 'marblefall', label: marblefallActivityLabel(region || st.slice('marblefall:'.length)) };
 	if (st.startsWith('descent:')) return { live: true, kind: 'descent', label: descentActivityLabel(region || st.slice('descent:'.length)) };
 	if (st.startsWith('flatlands:')) return { live: true, kind: 'flatlands', label: flatlandsActivityLabel(region || st.slice('flatlands:'.length)) };
 	if (st.startsWith('b333ps:')) return { live: true, kind: 'b333ps', label: b333psActivityLabel(region || st.slice('b333ps:'.length)) };
@@ -76,6 +77,10 @@ export function b333psActivityLabel(label) {
 export function flatlandsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^flatlands\s*(·\s*)?/i, '');
 	return 'Playing Flatlands' + (l ? ' — ' + l : '');
+}
+export function marblefallActivityLabel(label) {
+	const l = String(label || '').trim();
+	return 'Playing Marblefall' + (l ? ' — ' + l : '');
 }
 export function rpetsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^rainbow pets\s*(·\s*)?/i, '');
@@ -126,6 +131,7 @@ export function watchHref(f) {
 	if (kind === 'pokechess') return '/overworld/pokechess.html?spectate=' + u;
 	if (kind === 'poketactica') return '/poketactica/?spectate=' + u;
 	if (kind === 'rpets') return '/rainbowpets/?spectate=' + u;
+	if (kind === 'marblefall') return '/marblefall/?spectate=' + u;
 	if (kind === 'descent') return '/descent/?spectate=' + u;
 	if (kind === 'flatlands') return '/flatlands/?spectate=' + u;
 	if (kind === 'b333ps') return '/b333ps/city.html?spectate=' + u;
