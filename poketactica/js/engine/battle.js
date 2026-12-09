@@ -71,6 +71,11 @@ export function newBattle(seed, setup, data) {
 		// every seat deploys from its own base; a computer seat plays the enemy AI (aggro). No Bonus Gauge, EXP or capture.
 		const seats = setup.pvp.seats.slice(0, PVP_SIDES.length);
 		S.pvp = { sides: seats.map((_, i) => PVP_SIDES[i]), bases: {}, cpu: {}, cur: 0, out: [], winner: null };
+		// A WATCHED MATCH (setup.pvp.step; Shadow Circuit, owner 2026-12-09: an auto-battle in Poketactica's setting): every seat
+		// may be a computer, and a computer's phase is played only when the action { t: 'cpu' } asks for it, one phase an
+		// action, so a page can show each phase as it happens and a recipe (seed + actions) replays it. Without the flag
+		// nothing here changes: a computer in the first seat plays at once, and a match with only computers left is called.
+		if (setup.pvp.step) S.pvp.step = 1;
 		seats.forEach((st, i) => {
 			const sd = PVP_SIDES[i];
 			S.pvp.bases[sd] = { x: st.base.x, y: st.base.y };
@@ -95,7 +100,7 @@ export function newBattle(seed, setup, data) {
 	// the BONUS GAUGE's reward list, rolled from the seed
 	const foeLv = S.units.filter((u) => u.side === 'e').reduce((a, u) => a + u.level, 0) / Math.max(1, S.units.filter((u) => u.side === 'e').length);
 	S.bonus = S.pvp || setup.noBonus ? null : { points: 0, level: 0, rewards: Geo.rollBonus(rngOf(S), foeLv) };   // (noBonus: a made map pays no gauge)
-	if (S.pvp && S.pvp.cpu.a) { Object.defineProperty(S, '_data', { value: data, enumerable: false, configurable: true }); cpuPhase(S, 'a', data); if (!S.over) pvpPass(S, data); }   // (a computer in the first seat plays its phase at once)
+	if (S.pvp && S.pvp.cpu.a && !S.pvp.step) { Object.defineProperty(S, '_data', { value: data, enumerable: false, configurable: true }); cpuPhase(S, 'a', data); if (!S.over) pvpPass(S, data); }   // (a computer in the first seat plays its phase at once)
 	for (const u of S.units) if (u.side === 'e' && u.x != null) Ab.onEnter(S, u, data, abHooks(S, data));
 	return S;
 }
@@ -215,6 +220,14 @@ export function act(S, a, data) {
 		}
 		// the server's clock: the seat whose phase it is took too long; its phase ends (what it queued still lands)
 		if (a.t === 'idle') { ev(S, { t: 'idle', side: curSide(S) }); endPlayerPhase(S, data); return done(true); }
+		// (a watched match: the computer whose phase it is plays it, then the turn passes on)
+		if (a.t === 'cpu') {
+			if (!S.pvp.step || !S.pvp.cpu[curSide(S)]) return done(false, 'not a computer to play');
+			cpuPhase(S, curSide(S), data);
+			if (!S.over) pvpPass(S, data);
+			return done(true);
+		}
+		if (S.pvp.step && S.pvp.cpu[curSide(S)]) return done(false, 'a computer plays this seat');   // (nobody plays a computer's phase by hand)
 		if (a.by !== curSide(S)) return done(false, 'not your turn');
 	}
 	if (a.t === 'execute') { execute(S, data); return done(true); }
@@ -1080,7 +1093,7 @@ function checkOver(S) {
 		// the last side standing wins; with only computer seats left (every player gone), or past the round limit, the side
 		// with the most HP left (as a share of its figurines' max HP) wins
 		if (alive.length <= 1) return pvpOver(S, alive[0] || null);
-		if (alive.every((sd) => P.cpu[sd]) || S.turn > PVP_ROUNDS) return pvpOver(S, hpLead(S, alive));
+		if ((alive.every((sd) => P.cpu[sd]) && !P.step) || S.turn > PVP_ROUNDS) return pvpOver(S, hpLead(S, alive));
 		return;
 	}
 	const foes = S.units.filter((x) => x.side === 'e' && x.hp > 0);
@@ -1248,7 +1261,7 @@ function pvpPass(S, data, skipEnd) {
 		const sd = P.sides[i];
 		for (const u of S.units) if (u.side === sd) { u.moved = false; u.acted = false; u.origin = null; u.pivot = 0; turnStart(S, u); }
 		ev(S, { t: 'phase', phase: 'player', side: sd, turn: S.turn });
-		if (!P.cpu[sd]) return;
+		if (!P.cpu[sd] || P.step) return;
 		cpuPhase(S, sd, data);
 	}
 }

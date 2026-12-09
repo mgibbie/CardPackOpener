@@ -102,6 +102,8 @@ html body.bal-page { background: var(--bal-bg); touch-action: none; user-select:
 
 /* watching (?spectate= / ?replay=): no play controls; a replay has its own bar above the camera buttons */
 .pt-watch #b-exec, .pt-watch #b-end, .pt-watch #b-back, .pt-watch #hint { display: none !important; }
+/* a watched match in another page's frame (?auto=): only the board, the turn line and the log */
+.pt-auto #rp-bar, .pt-auto #mp-topbar { display: none !important; }
 .pt-rpbar { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 32px); padding: 6px 8px; z-index: 6; }
 
 /* ---------------------------------------------------------------- the camp (js/hub.js) */

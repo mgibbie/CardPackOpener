@@ -38,7 +38,7 @@ import * as MP from '/battlecards/mpmode.js';
 import * as Stars from '/site/stars.js';
 import { goodName } from './goods.js';
 import * as Net from './net.js';
-import { recipeOf, replayTo, validRecipe } from './replay.js';
+import { recipeOf, replayTo, validRecipe, unpackRecipe } from './replay.js';
 import { clipStart, copyClip } from '/site/clip.js';
 import { arenaById, matchSetup } from './arenas.js';
 import { asPlayable, asArena } from './editor.js';
@@ -86,10 +86,14 @@ window.__poketactica = { ready: false, P, B, Geo, wallet: () => Stars.stars() };
 //   normal              play (a signed-in player's battle is live for friends; a finished one becomes a replay)
 //   ?spectate=<user>    read-only: a friend's battle, drawn from the views they publish (engine view(): no seed)
 //   ?replay=<id>[&t=k]  read-only: a finished battle re-run from its recipe (replay.js), step by step; clip links
+//   ?auto=<packed recipe>[&speed=1|2|4]  read-only: a WATCHED MATCH (computers on every seat, battle.js setup.pvp.step)
+//                       played by itself from the recipe in the link, for another page to show in a frame (Shadow Circuit:
+//                       owner, 2026-12-09). It tells its parent page when it is ready and when the match is over.
 const params = new URLSearchParams(location.search);
 const SPECTATE = (params.get('spectate') || '').trim().toLowerCase();
 const REPLAY_ID = (params.get('replay') || '').trim();
-const MODE = REPLAY_ID ? 'replay' : SPECTATE ? 'spectate' : 'normal';
+const AUTO = (params.get('auto') || '').trim();
+const MODE = REPLAY_ID || AUTO ? 'replay' : SPECTATE ? 'spectate' : 'normal';
 window.__poketactica.mode = MODE;
 
 // ---------------------------------------------------------------- the scene
@@ -274,7 +278,7 @@ function stepAnims(dt) {
 	}
 	// a press while it plays speeds the rest up (P.skip); the "fast" setting plays every enemy phase at three times
 	// (plan item A7: Settings' "Animation speed" slows or speeds every battle animation; cam.js animSpeed)
-	dt *= (P.skip ? 8 : P.fast && P.S && !myTurn() ? 3 : 1) * animSpeed(P.animSpeed);
+	dt *= (P.skip ? 8 : P.fast && P.S && !myTurn() ? 3 : 1) * animSpeed(P.animSpeed) * (P.auto || 1);   // (P.auto: a watched match's own speed, ?auto=)
 	if (!cur) { cur = P.anims.shift(); animT = 0; startAnim(cur); }
 	animT += dt;
 	const dur = cur.t === 'move' ? DUR.move * Math.max(1, (cur.path || []).length - 1) : DUR[cur.t] || 0;
@@ -2003,7 +2007,7 @@ P.rp = { k: 0, playing: false, rec: null, t: 0 };
 async function startReplay() {
 	P.screen = 'replay';
 	document.body.classList.add('pt-watch');
-	const got = await Net.fetchReplay(REPLAY_ID);
+	const got = AUTO ? await autoRecipe() : await Net.fetchReplay(REPLAY_ID);
 	if (!got.recipe) { $('queue').textContent = 'Replay: ' + got.error; toast('This replay could not be opened (' + got.error + ')'); return; }
 	if (got.recipe.kind === 'mm') {   // (a Mystery Maze run: mmmode.js is its viewer; ?t=<floor> starts there)
 		if (!mm.watch(got.recipe, { floor: clipStart(1e6) || 0 })) { $('queue').textContent = 'Replay: this run could not be read'; return; }
@@ -2022,6 +2026,23 @@ async function startReplay() {
 	$('rp-bar').hidden = false;
 	banner(rec.label || 'Replay');
 	window.__poketactica.replayTotal = rec.actions.length;
+	if (AUTO) {   // (a watched match: no replay bar, it plays by itself at once)
+		document.body.classList.add('pt-auto');
+		$('rp-bar').hidden = true;
+		P.auto = [1, 2, 4].includes(+params.get('speed')) ? +params.get('speed') : 1;
+		addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.t === 'poketactica-auto-speed' && [1, 2, 4, 8].includes(e.data.speed)) P.auto = e.data.speed; });
+		rpPlay(true);
+		autoTell({ ready: true, steps: rec.actions.length });
+	}
+}
+/** ?auto=: the recipe in the link (gzip + base64url, replay.js), if it is a watched match this page can play. */
+async function autoRecipe() {
+	try { const r = await unpackRecipe(AUTO); return r && validRecipe(r) && r.setup.pvp && r.setup.pvp.step ? { recipe: r } : { error: 'this battle could not be read' }; } catch { return { error: 'this battle could not be read' }; }
+}
+/** ?auto=: tell the page that framed this one (same site only), and the tests. */
+function autoTell(o) {
+	window.__poketactica.auto = { ...(window.__poketactica.auto || {}), ...o };
+	try { if (window.parent && window.parent !== window) window.parent.postMessage({ t: 'poketactica-auto', ...o }, location.origin); } catch { /* not framed by this site */ }
 }
 /** Jump to action k (no animation). */
 function rpJump(k) {
@@ -2081,6 +2102,8 @@ function onWatchAction(action, o) {
 }
 /** (every frame) a playing replay steps on once the last step's animation is done */
 function rpTick(dt) {
+	// (a watched match that has played its last phase and shown it: say so, once)
+	if (AUTO && P.rp.rec && !P.busy && (P.rp.k >= P.rp.rec.actions.length || (P.S && P.S.over)) && !P.autoDone) { P.autoDone = true; autoTell({ done: true, winner: P.S && P.S.pvp ? P.S.pvp.winner : null, turn: P.S ? P.S.turn : 0 }); }
 	if (MODE !== 'replay' || !P.rp.playing || P.busy) return;
 	P.rp.t += dt;
 	if (P.rp.t >= 0.25) { P.rp.t = 0; rpStep(); }
