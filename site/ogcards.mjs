@@ -18,7 +18,7 @@ export const CARDS = [
 	{ id: 'overworld', name: 'Overworld', tagline: 'A monster-catching RPG across four regions.', color: '#33906b', boot: 'overworld',
 		pages: ['overworld/index.html'], replay: { paths: ['/overworld/'], params: ['owreplay', 'journey'] } },
 	{ id: 'pokechess', name: 'PokéChess', tagline: 'Chess, where every capture is a battle.', color: '#5f7377', boot: 'pokechess',
-		pages: ['overworld/pokechess.html'], replay: { paths: ['/overworld/pokechess.html'], params: ['replay'] } },
+		pages: ['overworld/pokechess.html'], replay: { paths: ['/overworld/pokechess.html', '/overworld/pokechess'], params: ['replay'] } },   // (the site redirects the .html to the bare path)
 	{ id: 'micatro', name: 'Micatro', tagline: 'Poker hands, jokers and very big numbers.', color: '#fe5f55', boot: 'micatro',
 		pages: ['micatro/index.html'], replay: { paths: ['/micatro/'], params: ['replay'] } },
 	{ id: 'micasurvivor', name: 'MicaSurvivor', tagline: 'One monster against the horde.', color: '#fda200', boot: 'micasurvivor',
