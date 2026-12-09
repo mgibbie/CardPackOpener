@@ -33,6 +33,7 @@
 export const GAMES = [
 	{ id: 'pairofpears', page: 'pairofpears/index.html', src: ['pairofpears/'], kind: 'pears', publish: 'publish-pears', replay: 'pears', bets: 'pears', lane: 'pairofpears' },   // THE REFERENCE: all rules, no waivers
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
+	{ id: 'inkwell', page: 'inkwell/index.html', src: ['inkwell/', 'site/solorun.js'], kind: 'inkwell', publish: 'publish-inkwell', replay: 'inkwell', bets: 'inkwell', lane: 'inkwell' },
 	{ id: 'marblefall', page: 'marblefall/index.html', src: ['marblefall/'], kind: 'marblefall', publish: 'publish-marblefall', replay: 'marblefall', bets: 'marblefall', lane: 'marblefall' },
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },
 	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: null, bets: null, lane: 'flatlands',

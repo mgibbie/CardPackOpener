@@ -1,0 +1,57 @@
+/* Inkwell — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
+.iw-table { height: 100%; display: grid; grid-template-columns: minmax(190px, 260px) minmax(0, 1fr) minmax(210px, 300px); gap: 8px; }
+.iw-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+.iw-side .bal-panel { padding: 8px 10px; }
+.iw-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0; --tw: min(72px, calc((100vw - 560px) / 9.6)); }
+.iw-calc { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 26px; }
+.iw-calc .iw-chips { background: var(--bal-blue); border-radius: 8px; padding: 2px 10px; min-width: 64px; text-align: right; }
+.iw-calc .iw-mult { background: var(--bal-red); border-radius: 8px; padding: 2px 10px; min-width: 48px; }
+.iw-word { min-height: calc(var(--tw) * 1.25 + 34px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.iw-row { display: flex; gap: calc(var(--tw) * 0.09); justify-content: center; min-height: calc(var(--tw) * 1.25); align-items: center; }
+.iw-verdict { font-size: 20px; min-height: 24px; text-align: center; }
+.iw-tile { position: relative; width: var(--tw); height: calc(var(--tw) * 1.2); border-radius: calc(var(--tw) * 0.16); border: 0; background: #f2ead8; color: #2a3739; font-family: var(--bal-font); font-size: calc(var(--tw) * 0.72); line-height: 1; padding: 0; cursor: pointer;
+	box-shadow: 0 calc(var(--tw) * 0.08) 0 #b9ad92; display: flex; align-items: center; justify-content: center; flex: none; }
+.iw-tile small { position: absolute; right: 8%; bottom: 5%; font-size: calc(var(--tw) * 0.26); color: #0076c2; }
+.iw-tile.is-g { background: #f3d77a; box-shadow: 0 calc(var(--tw) * 0.08) 0 #b48f34; }
+.iw-tile.is-h { background: #c9d3e6; box-shadow: 0 calc(var(--tw) * 0.08) 0 #7f8aa3; }
+.iw-tile.is-used { opacity: .28; }
+.iw-tile.is-cursor { outline: 3px solid #fff; outline-offset: 2px; }
+.iw-tile[disabled] { cursor: default; }
+.iw-tile.is-pop { animation: iw-pop .5s both; }
+@keyframes iw-pop { 0% { transform: translateY(20px) scale(.6); opacity: 0; } 60% { transform: translateY(-6px) scale(1.1); opacity: 1; } 100% { transform: none; } }
+.iw-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.iw-acts .bal-btn { min-width: 96px; }
+.iw-lines { font-size: 15px; line-height: 1.25; color: var(--bal-text-soft, #d0d8dc); }
+.iw-lines b { font-weight: normal; color: var(--bal-attn); font-size: 22px; display: block; }
+.iw-charms { display: flex; flex-direction: column; gap: 4px; }
+.iw-charm { text-align: left; font-size: 15px; line-height: 1.15; padding: 5px 8px; border-radius: 8px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; width: 100%; box-sizing: border-box; }
+button.iw-charm { cursor: pointer; }
+.iw-charm b { font-weight: normal; color: var(--bal-attn); display: block; font-size: 17px; }
+.iw-offer { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; border-radius: 10px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; font-size: 15px; line-height: 1.15; width: 100%; cursor: pointer; margin-top: 4px; }
+.iw-offer b { font-weight: normal; display: block; font-size: 18px; }
+.iw-offer[disabled] { opacity: .5; cursor: default; }
+.iw-offer.is-sold { visibility: hidden; }
+.iw-ico { width: 30px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: var(--bal-purple); }
+.iw-ico.is-tile { background: #f2ead8; color: #2a3739; } .iw-ico.is-g { background: #f3d77a; color: #2a3739; } .iw-ico.is-h { background: #c9d3e6; color: #2a3739; } .iw-ico.is-quill { background: var(--bal-blue); }
+.iw-price { color: var(--bal-money); font-size: 20px; white-space: nowrap; }
+.iw-shop-acts { display: flex; gap: 6px; margin-top: 6px; } .iw-shop-acts .bal-btn { flex: 1; }
+.iw-hint { font-size: 14px; color: var(--bal-text-muted); text-align: center; }
+.iw-big { font-size: 34px; text-align: center; }
+/* a phone held upright, or a narrow window: the tiles on top, the numbers under them */
+@media (max-width: 820px) {
+	.iw-table { display: flex; flex-direction: column; height: auto; }
+	.iw-mid { order: 0; --tw: min(64px, calc((100vw - 24px) / 9.9)); gap: 8px; padding: 6px 0; }
+	.iw-left { order: 1; flex-direction: row; flex-wrap: wrap; overflow: visible; } .iw-left > * { flex: 1 1 150px; }
+	.iw-right { order: 2; overflow: visible; }
+	.iw-acts .bal-btn { min-width: 74px; }
+}
+/* a phone on its side */
+@media (max-height: 520px) and (min-width: 600px) {
+	.iw-table { display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) minmax(170px, 240px); height: 100%; }
+	.iw-mid { --tw: min(44px, calc((100vw - 420px) / 9.8)); gap: 6px; order: 0; padding: 0; }
+	.iw-left { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; order: 0; } .iw-left > * { flex: none; }
+	.iw-right { order: 0; overflow-y: auto; }
+	.iw-side .bal-panel { padding: 4px 8px; }
+	.iw-calc { font-size: 19px; } .iw-verdict { font-size: 15px; min-height: 18px; } .iw-big { font-size: 22px; }
+	.iw-word { min-height: calc(var(--tw) * 1.25 + 24px); gap: 3px; }
+}

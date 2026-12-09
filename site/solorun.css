@@ -1,0 +1,35 @@
+/* site/solorun.css — the shell around a single-player run game (site/solorun.js): the bar, the menu, dialogs, the replay
+   row, the focus ring. The kit (site/ui/balatro.css) draws the buttons and panels; each game styles its own table. */
+html body.bal-page.sr-page { margin: 0; overflow: hidden; height: 100dvh; -webkit-user-select: none; user-select: none; }
+.sr-loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; z-index: 5; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; font-size: 18px;
+	padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+.sr-bar { display: flex; align-items: center; gap: 8px; flex: none; padding-right: 96px; min-height: 36px; }
+.sr-bar .sr-title { font-size: 24px; }
+.sr-bar .bal-btn { white-space: nowrap; }
+.sr-bar-extra { display: flex; gap: 6px; }
+.sr-bar .sr-wallet { margin-left: auto; white-space: nowrap; }
+.sr-banner { flex: none; text-align: center; }
+.sr-table { flex: 1; min-height: 0; }
+.sr-stat { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sr-stat b { font-weight: normal; font-size: 26px; }
+.sr-menu { margin: auto; display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: min(420px, 94vw); max-height: 100%; overflow-y: auto; }
+.sr-menu .bal-logo { text-align: center; font-size: 56px; }
+.sr-menu p { margin: 0; text-align: center; }
+.sr-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 4px 0; }
+.sr-howto { text-align: left; font-size: 17px; line-height: 1.25; max-width: 520px; margin: 0; padding-left: 20px; }
+.sr-howto li { margin-bottom: 4px; }
+.sr-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 1200; padding: 6px 14px; border-radius: 8px; background: var(--bal-red); color: #fff; pointer-events: none; max-width: 90vw; text-align: center; }
+.sr-rp { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; flex: none; }
+.is-focus { outline: 3px solid #fff; outline-offset: 1px; }
+.sr-touch { display: none; }
+@media (pointer: coarse) { .sr-touch { display: flex; } }
+@media (max-width: 820px) {
+	#app { font-size: 16px; overflow-y: auto; }
+	.sr-bar .sr-title { font-size: 20px; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+	#app { font-size: 14px; gap: 3px; }
+	.sr-bar { min-height: 28px; }
+	.sr-stat b { font-size: 19px; }
+}
