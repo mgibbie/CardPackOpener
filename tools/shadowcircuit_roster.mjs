@@ -1,7 +1,7 @@
-// ghostleague_roster.mjs — builds Ghost League's roster (ghostleague/data/roster_v1.json) from the overworld's species
+// shadowcircuit_roster.mjs — builds Shadow Circuit's roster (shadowcircuit/data/roster_v1.json) from the overworld's species
 // data (overworld/data/species_battle.json, gitignored, deployed to its own Pages project): every species with a sprite,
 // as [key, name, sprite, types, hp, atk, def, spe, tier].
-//   node tools/ghostleague_roster.mjs
+//   node tools/shadowcircuit_roster.mjs
 // atk is the better of Attack and Sp. Atk; def the mean of Defense and Sp. Def. tier (1 to 5) is where the species'
 // stat total falls among them all: 30% / 25% / 20% / 15% / 10%. The file is versioned by name: a run records the roster
 // it was played with, and a unit is named in a run's recipe by its place in this list, so the ORDER is part of the
@@ -20,6 +20,6 @@ for (const key of Object.keys(src).sort()) {
 const sorted = rows.map((r) => r.total).sort((a, b) => a - b);
 const cut = [0.30, 0.55, 0.75, 0.90].map((q) => sorted[Math.floor(q * sorted.length)]);
 const out = rows.map((r) => [r.key, r.name, r.sprite, r.types, r.hp, r.atk, r.def, r.spe, 1 + cut.filter((c) => r.total >= c).length]);
-fs.writeFileSync(path.join(ROOT, 'ghostleague/data/roster_v1.json'), '[\n' + out.map((r) => JSON.stringify(r)).join(',\n') + '\n]\n');
+fs.writeFileSync(path.join(ROOT, 'shadowcircuit/data/roster_v1.json'), '[\n' + out.map((r) => JSON.stringify(r)).join(',\n') + '\n]\n');
 const tiers = {}; for (const r of out) tiers[r[8]] = (tiers[r[8]] || 0) + 1;
 console.log(out.length + ' species', JSON.stringify(tiers), 'cuts', cut.join('/'));

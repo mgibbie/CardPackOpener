@@ -1,4 +1,4 @@
-// engine.js — Ghost League's rules (owner, 2026-12-09: a single-player auto-battler against "ghost" teams saved from
+// engine.js — Shadow Circuit's rules (owner, 2026-12-09: a single-player auto-battler against "shadow" teams saved from
 // other players' runs, watched live, replayed, in the Balatro look). Pure and deterministic from a seed, the roster it
 // is given and the teams it is told to fight: no DOM, no clock, no Math.random.
 //
@@ -6,10 +6,10 @@
 // fielded at the same point of their own run (or, when there is none, a house team). The fight plays itself. Win 8
 // fights before you lose 3 and the run is cleared.
 //
-//   setRoster(rows, version)   the monsters (ghostleague/data/roster_v<version>.json); a run records its version
+//   setRoster(rows, version)   the monsters (shadowcircuit/data/roster_v<version>.json); a run records its version
 //   create(seed) -> S          act(S, action) -> {ok, error?, battle?}     view(S) / label(S)
 //   simulate(mine, foe, bseed) -> a whole fight, the same every time for the same teams and number
-//   houseTeam(seed, round) -> the team met when no ghost is on hand
+//   houseTeam(seed, round) -> the team met when no shadow is on hand
 //   serialize(S) / restore(o)  replay(seed, actions, upTo?) -> S
 //
 // An action: {t:'buy', i, at?} {t:'sell', at} {t:'move', a, b} {t:'train', at} {t:'reroll'} {t:'fight', foe:[{r, lv}], by?}
@@ -69,7 +69,7 @@ export function setRoster(rows, version) {
 	BY_TIER = [[], [], [], [], [], []]; for (const m of ROSTER) BY_TIER[m.tier].push(m.i);
 }
 export const rosterVersion = () => ROSTER_V;
-export const ROSTER_VERSION = 1;   // the file this build ships: ghostleague/data/roster_v1.json
+export const ROSTER_VERSION = 1;   // the file this build ships: shadowcircuit/data/roster_v1.json
 export const mon = (r) => (ROSTER && ROSTER[r]) || null;
 export const rosterSize = () => (ROSTER ? ROSTER.length : 0);
 
@@ -169,7 +169,7 @@ export const capFor = (round) => Math.min(SLOTS, 3 + ((round - 1) >> 1));   // 3
 const pickTier = (rnd, round) => { const w = oddsFor(round); let x = rnd() * 100; for (let t = 0; t < 5; t++) { x -= w[t]; if (x < 0) return t + 1; } return 1; };
 const pickMon = (rnd, round) => { const pool = BY_TIER[pickTier(rnd, round)]; return pool[Math.floor(rnd() * pool.length)]; };
 function makeOffers(S) { const out = []; for (let i = 0; i < OFFERS; i++) { const r = pickMon(() => roll(S), S.round); out.push({ r, price: ROSTER[r].price }); } return out; }
-/** The team met in a round when no ghost is on hand: the same for the same seed and round, and worth what a player could field by then. */
+/** The team met in a round when no shadow is on hand: the same for the same seed and round, and worth what a player could field by then. */
 export function houseTeam(seed, round) {
 	const rnd = rngFrom(hash('house:' + seed + ':' + round));
 	let budget = 3 + 6 * round;
@@ -183,7 +183,7 @@ export function create(seed) {
 	const s = cleanSeed(seed);
 	if (!s || !ROSTER) return null;
 	const S = { v: 1, rev: RULES_REV, roster: ROSTER_V, seed: s, level: 1, phase: 'shop', round: 1, wins: 0, losses: 0, hearts: HEARTS, coins: START_COINS, team: Array(SLOTS).fill(null),
-		offers: [], rerolls: 0, total: 0, n: 0, rs: hash('ghostleague:' + s), acts: '', last: null };
+		offers: [], rerolls: 0, total: 0, n: 0, rs: hash('shadowcircuit:' + s), acts: '', last: null };
 	S.offers = makeOffers(S);
 	return S;
 }
@@ -268,7 +268,7 @@ export function restore(o) {
 	if (!o || typeof o !== 'object' || o.v !== 1 || !cleanSeed(o.seed) || typeof o.acts !== 'string' || o.roster !== ROSTER_V) return null;
 	const S = replay(o.seed, o.acts);   // a save is trusted only as far as its recipe replays
 	if (!S || S.phase !== o.phase || S.level !== o.level || S.round !== o.round || S.coins !== o.coins) return null;
-	if (S.last && o.last && typeof o.last.by === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(o.last.by)) S.last.by = o.last.by;   // (whose ghost it was is not in the recipe)
+	if (S.last && o.last && typeof o.last.by === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(o.last.by)) S.last.by = o.last.by;   // (whose shadow it was is not in the recipe)
 	return S;
 }
 export function replay(seed, acts, upTo = Infinity) {

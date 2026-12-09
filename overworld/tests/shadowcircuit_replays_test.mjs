@@ -1,8 +1,8 @@
-// ghostleague_replays_test.mjs — a finished Ghost League run watched again (/ghostleague/?replay=<seed>.<actions>,
+// shadowcircuit_replays_test.mjs — a finished Shadow Circuit run watched again (/shadowcircuit/?replay=<seed>.<actions>,
 // moment links, the replay library). The teams fought are in the recipe, so the replay asks the server for nothing.
 // The suite itself is solo_game_suites.mjs replaySuite.
-//   node overworld/tests/ghostleague_replays_test.mjs
-import { E, sig, byKey } from './ghostleague_lib.mjs';
+//   node overworld/tests/shadowcircuit_replays_test.mjs
+import { E, sig, byKey } from './shadowcircuit_lib.mjs';
 import { replaySuite } from './solo_game_suites.mjs';
 
 // a run: a team bought, trained and moved; a win against a house team; three losses to a team it cannot beat
@@ -14,4 +14,4 @@ E.act(S, { t: 'reroll' });
 E.act(S, { t: 'train', at: S.team.findIndex(Boolean) });
 const wall = [1, 2, 3, 4, 5].map(() => ({ r: byKey('mewtwo'), lv: 3 }));
 while (S.phase === 'shop') E.act(S, { t: 'fight', foe: wall });
-await replaySuite({ id: 'ghostleague', name: 'Ghost League', port: 9902, E, run: { seed: S.seed, acts: S.acts }, sig, refuse: { t: 'reroll' } });
+await replaySuite({ id: 'shadowcircuit', name: 'Shadow Circuit', port: 9902, E, run: { seed: S.seed, acts: S.acts }, sig, refuse: { t: 'reroll' } });

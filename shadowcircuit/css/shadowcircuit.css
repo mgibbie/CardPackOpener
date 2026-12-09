@@ -1,4 +1,4 @@
-/* Ghost League — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
+/* Shadow Circuit — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
 .gl-table { height: 100%; display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr) minmax(220px, 300px); gap: 8px; }
 .gl-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
 .gl-side .bal-panel { padding: 8px 10px; }
