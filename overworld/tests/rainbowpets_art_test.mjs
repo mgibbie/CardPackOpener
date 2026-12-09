@@ -50,5 +50,9 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 	const want = { R: 'diamond', O: 'arrowhead', Y: 'circle', G: 'clover', B: 'moon', P: 'drop', W: 'bell', K: 'fan' };
 	A(J(ARTJS.SWATCH_SHAPE_NAME) === J(want) && Object.keys(want).every((c) => ARTJS.SWATCH_SHAPE[c] && new RegExp(`data-shape="${want[c]}"`).test(ARTJS.shapeSvg(c)) && /^<svg class="rp-shape"/.test(ARTJS.shapeSvg(c))) && new Set(Object.values(ARTJS.SWATCH_SHAPE)).size === 8 && ARTJS.shapeSvg('N') === '', 'each of the 8 swatches has a shape of its own: diamond, arrowhead, circle, clover, moon, drop, bell, fan (a Newspaper has none)');
 }
+// ---------- the mats are the table (owner, 2026-12-08: yes to the maker's Palette and Canvas mats as the table)
+{
+	A(has('mats/canvas_mat.webp') && has('mats/palette_mat.webp') && T.MAT_CUT.canvas.length === 4 && T.MAT_CUT.palette.every((v) => v > 0 && v < 1) && /mats\/canvas_mat\.webp$/.test(ARTJS.matUrl('canvas_mat')), 'the cuts of the 2 mats the table shows are there: the Canvas mat without its surround, the palette of the Palette mat with its 3 card slots');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
