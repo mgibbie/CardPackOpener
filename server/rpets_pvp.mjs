@@ -39,7 +39,7 @@ const KINDS = new Set(['paint', 'move', 'throw', 'extra', 'heal', 'pass', 'let',
 export function cleanTeam(t) {
 	if (!Array.isArray(t)) return null;
 	const team = t.map(String).slice(0, R.TEAM_MAX);
-	return team.length >= R.TEAM_MIN && new Set(team).size === team.length && team.every((id) => R.petById(id)) ? team : null;
+	return team.length >= R.TEAM_MIN && new Set(team).size === team.length && team.every((id) => R.playable(id)) ? team : null;   // (only the Pets in the game: pets.js ROSTER)
 }
 /** An action a player sends, kept to the fields the engine reads (and their types). */
 export function cleanAction(a) {
@@ -198,8 +198,8 @@ export async function handleRpvp(ctx) {
 			const humans = lb.players.length, seats = humans + lb.cpus;
 			if (seats < 2) return fail('a match needs 2 players: add a computer player, or wait for a friend');
 			if (!lb.players.every((p) => p.ready || p.name === lb.host)) return fail('not everyone is ready');
-			const pool = R.PETS.map((p) => p.id), taken = new Set(lb.players.flatMap((p) => p.team));
-			const cpuTeam = (k) => { const free = pool.filter((x) => !taken.has(x)); const out = []; for (let j = 0; j < R.TEAM_SIZE && free.length; j++) out.push(free.splice(Math.floor(ctx.rnd() * free.length), 1)[0]); out.forEach((x) => taken.add(x)); return out; };
+			const taken = new Set(lb.players.flatMap((p) => p.team));
+			const cpuTeam = () => R.dealTeam(() => ctx.rnd(), taken);   // (Pets nobody has yet, while there are any)
 			const people = lb.players.map((p) => ({ name: p.name, pets: p.team.slice() })), computers = Array.from({ length: lb.cpus }, (_, k) => ({ name: CPU_NAMES[k], pets: cpuTeam(k), cpu: lb.level }));
 			if (lb.tag && seats !== 4) return fail('Tag-Team needs 4 players: add computer players, or wait for friends');
 			const setup = { seed: ctx.randomHex(8), rev: R.RP_RULES_REV, opts: { ...lb.opts }, seats: lb.tag ? tagSeats(people, computers, lb.split) : [...people, ...computers], ...(lb.tag ? { tagTeam: true } : {}) };

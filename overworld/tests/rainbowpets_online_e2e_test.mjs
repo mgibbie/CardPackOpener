@@ -108,7 +108,7 @@ try {
 	{
 		const alice = await open('alice', '/rainbowpets/');
 		A(await alice.ready(), 'alice: the page is ready (signed in)');
-		await alice.page.evaluate(() => window.__rpets.startLocal({ seed: 'e2e-watch', seats: [{ name: 'alice', pets: ['p10', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p2', 'p6', 'p11'], cpu: 'easy' }] }, { mode: 'quick' }));
+		await alice.page.evaluate(() => window.__rpets.startLocal({ seed: 'e2e-watch', seats: [{ name: 'alice', pets: ['p10', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p12', 'p6', 'p11'], cpu: 'easy' }] }, { mode: 'quick' }));
 		const listed = await waitFor(async () => ((await call('live-friends', {}, tokens.bob)).live || []).some((f) => f.username === 'alice' && f.kind === 'rpets'), 12000);
 		A(listed, "bob's live list shows alice playing Rainbow Pets (kind 'rpets')");
 		const fr = (await call('friends', {}, tokens.bob)).friends.find((f) => f.username === 'alice');
@@ -156,7 +156,7 @@ try {
 		await alice.click('.b-start');
 		A(await waitFor(() => alice.page.evaluate(() => /Code: [A-Z2-9]{5}/.test(document.body.innerText)), 8000), 'her lobby shows its code');
 		const code = await alice.page.evaluate(() => document.body.innerText.match(/Code: ([A-Z2-9]{5})/)[1]);
-		const j = await call('rpvp-join', { pv: RPVP_PROTOCOL, code, team: ['p20', 'p21', 'p22'] }, tokens.bob);
+		const j = await call('rpvp-join', { pv: RPVP_PROTOCOL, code, team: ['p13', 'p18', 'p26'] }, tokens.bob);
 		A(j.lobby && j.lobby.players.length === 2, 'bob joins with the code', j);
 		await bob.click('.b-online');
 		A(await bob.click('.b-ready'), "bob's page finds his lobby again, and he is ready");
@@ -201,7 +201,7 @@ try {
 		await alice.click('.b-create'); await alice.click('.b-random'); await alice.click('.b-start');
 		A(await waitFor(() => alice.page.evaluate(() => /Tag-Team 2v2 \(friends against each other\)/.test(document.body.innerText) && /Team 1: alice & a computer · Team 2: an open seat & a computer/.test(document.body.innerText)), 8000), 'her lobby: Tag-Team, and who partners whom', await alice.text());
 		const code = await alice.page.evaluate(() => document.body.innerText.match(/Code: ([A-Z2-9]{5})/)[1]);
-		const j = await call('rpvp-join', { pv: RPVP_PROTOCOL, code, team: ['p30', 'p31', 'p32'] }, tokens.bob);
+		const j = await call('rpvp-join', { pv: RPVP_PROTOCOL, code, team: ['p13', 'p18', 'p26'] }, tokens.bob);
 		A(j.lobby && j.lobby.tag && j.lobby.players.length === 2, 'bob joins with the code', j);
 		await bob.click('.b-online');
 		await bob.click('.b-ready');

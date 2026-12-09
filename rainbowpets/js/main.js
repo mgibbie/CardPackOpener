@@ -185,11 +185,11 @@ function howTo(back = menu) {
 // ------------------------------------------------------------------ choosing a team
 /** The team picker: a team of 6 Pets (the first 3 start on the Palette, the other 3 are Extra Pets). go(team) when ready. */
 function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start' } = {}) {
-	let team = SV.lastTeam().filter((id) => R.petById(id)).slice(0, R.TEAM_SIZE);
+	let team = SV.lastTeam().filter((id) => R.playable(id)).slice(0, R.TEAM_SIZE);   // (a Pet no longer in the game drops out of a saved team)
 	const grid = h('div', 'rp-picker'), count = h('div', 'rp-banner');
 	const draw = () => {
 		grid.innerHTML = '';
-		for (const p of R.PETS) {
+		for (const p of R.ROSTER) {
 			const k = team.indexOf(p.id), m = R.mix(p.c[0], p.c[1]);
 			const b = petCard({ uid: p.id, id: p.id, name: p.name, by: p.by, colors: p.c.slice(), stacks: [0, 0], color: m.c, hue: m.hex, shade: m.name }, 'sm rp-nav rp-pick' + (k >= 0 ? ' is-sel' : ''), () => {
 				team = k >= 0 ? team.filter((x) => x !== p.id) : team.length < R.TEAM_SIZE ? [...team, p.id] : team;
@@ -204,7 +204,7 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 	};
 	const startB = btn(startLabel, 'green b-start', () => { if (team.length !== R.TEAM_SIZE) return; SV.saveTeam(team); go(team); });
 	const row = h('div', 'rp-row');
-	row.append(btn('Random', 'orange b-random', () => { const pool = R.PETS.map((p) => p.id); team = []; while (team.length < R.TEAM_SIZE) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; team.push(x); } draw(); }), btn('Back', 'grey b-back', back), startB);
+	row.append(btn('Random', 'orange b-random', () => { team = R.dealTeam(Math.random); draw(); }), btn('Back', 'grey b-back', back), startB);
 	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
 	screen(title, [extra, pickBar, grid]);
 	draw();
@@ -234,11 +234,8 @@ function quickSetup() {
 		startLocal({ seed: 'q' + Date.now().toString(36), seats, opts: { ...quick.opts }, ...(tag ? { tagTeam: true } : {}) }, { mode: 'quick' });
 	}, { extra: box });
 }
-function randomTeam(used, n = R.TEAM_SIZE) {
-	const pool = R.PETS.map((p) => p.id).filter((x) => !used.has(x)), out = [];
-	while (out.length < n && pool.length) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(x); used.add(x); }
-	return out;
-}
+/** A computer painter's team: Pets nobody at the table has yet, while there are any (rules.js dealTeam). */
+function randomTeam(used, n = R.TEAM_SIZE) { return R.dealTeam(Math.random, used, n); }
 const myName = () => (net && net.myName && net.myName()) || 'You';
 
 // ------------------------------------------------------------------ the Painter's Path

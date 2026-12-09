@@ -3310,7 +3310,7 @@ function loadRainbowPets() {
 }
 /** "12 of 35 banners and 30 of 35 types are assumed", from pets.js's `assumed` marks. */
 function assumedCount(R) {
-  const all = R.PETS.flatMap(p => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
+  const all = R.ROSTER.flatMap(p => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
   const n = what => all.filter(x => x.assumed && x.assumed.includes(what)).length;
   if (!n('banner') && !n('type')) return 'every banner and type is the sheet\'s';
   return n('banner') + ' of ' + all.length + ' banners and ' + n('type') + ' of ' + all.length + ' types are assumed';
@@ -3344,13 +3344,13 @@ async function rainbowPetsView() {
     h('tbody', null, ...R.COLORS.map(a => h('tr', null, h('th', null, dot(a, true)), ...R.COLORS.map(c => h('td', { 'data-mix': a + c }, swatch(R.mix(a, c, opts))))))));
   const deckRows = Object.entries(R.DECK).map(([c, n]) => [c === 'N' ? h('span', null, '📰 ', b('Newspaper')) : h('span', null, dot(c), ' ', b(cname(c))), String(n)]);
   const deckTotal = Object.values(R.DECK).reduce((x, y) => x + y, 0);
-  const pets = R.PETS.map(p => {
+  const pets = R.ROSTER.map(p => {
     const m = R.mix(p.c[0], p.c[1]);
     return { attrs: { 'data-pet': p.id }, cells: [String(p.n), h('span', { class: 'rp-wiki-name' }, art(p), ' ', b(p.name)), p.by, h('span', null, dot(p.c[0]), ' ', dot(p.c[1])), swatch(m),
       p.powers ? h('span', null, p.powers.map(x => x.name).join(' · '), p.alt ? h('span', { class: 'muted' }, ' · transforms into ' + p.alt.name) : null) : h('span', { class: 'muted' }, '—')] };
   });
   const powerRows = [];
-  for (const p of R.PETS) {
+  for (const p of R.ROSTER) {
     if (!p.powers) continue;
     for (const [form, d] of [[p.name, p], ...(p.alt ? [[p.alt.name + ' (' + p.name + ' transformed)', p.alt]] : [])])
       for (const x of d.powers || []) powerRows.push({ attrs: { 'data-power': x.key }, cells: [b(form), h('span', null, b(x.name), x.transform ? h('span', { class: 'rp-wiki-tf' }, ' ✨ transform') : null), guess(x, 'type', h('span', null, TYPE[x.type])), banner(x), x.text] });
@@ -3405,7 +3405,7 @@ async function rainbowPetsView() {
         [b('Transform: '), 'some Pets turn into their other side; the cards on them are scrapped.'],
         [b('From the sheet, or assumed: '), 'a power\'s banner and type come from the owner\'s sheet where it gives them. Where it does not, the game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color), shown in ', h('i', null, 'italics'), '. Now: ' + assumedCount(R) + '.']),
       h('div', { class: 'rp-wiki-scroll' }, table(['Pet', 'Power', 'Type', 'Banner', 'Effect'], powerRows, 'rp-wiki-powers'))),
-    section('pets', 'The ' + R.PETS.length + ' Pets', 'Each with its artist, its 2 printed symbols and the true color they make.',
+    section('pets', 'The ' + R.ROSTER.length + ' Pets', 'The Pets in the game: the ones whose card is finished. Each with its artist, its 2 printed swatches and the blend they make.',
       h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Symbols', 'True color', 'Powers'], pets, 'rp-wiki-pets'))),
     section('path', 'The Painter\'s Path', S.PATH.length + ' matches against named painters, each a little harder. A first win pays the stage\'s stars; a win after that pays ' + S.PATH_REPEAT + '.',
       h('div', { class: 'rp-wiki-scroll' }, table(['', 'Stage', 'What to expect', 'Rivals', 'Rules', 'Stars'], stages, 'rp-wiki-path'))),

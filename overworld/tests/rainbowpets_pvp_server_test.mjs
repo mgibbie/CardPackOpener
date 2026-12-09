@@ -39,12 +39,14 @@ try {
 		P[name] = { tok, call: (a, b = {}) => api(a, { pv: RPVP_PROTOCOL, ...b }, tok) };
 	}
 	const { rpann: ann, rpbob: bob, rpcyd: cyd } = P;
-	const TEAM = { ann: ['p1', 'p2', 'p3', 'p4'], bob: ['p10', 'p11', 'p12'], cyd: ['p20', 'p21', 'p22'] };
+	const TEAM = { ann: ['p1', 'p3', 'p4', 'p5'], bob: ['p10', 'p11', 'p12'], cyd: ['p13', 'p18', 'p26'] };   // (Pets of the roster: the 12 in the game)
 
 	// ---------- what the page may send
-	A(cleanTeam(['p1', 'p2', 'p3']) && !cleanTeam(['p1', 'p2']) && !cleanTeam(['p1', 'p1', 'p2']) && !cleanTeam(['p1', 'p2', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 6 Pets, none twice');
+	A(cleanTeam(['p1', 'p3', 'p4']) && !cleanTeam(['p1', 'p3']) && !cleanTeam(['p1', 'p1', 'p3']) && !cleanTeam(['p1', 'p3', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 6 Pets, none twice');
+	// (the owner with the game's maker, 2026-12-08: "lets just do 12"; the Pets with no finished card are not in the game)
+	A(R.ROSTER.length === 12 && R.petById('p2') && R.petById('p48') && !cleanTeam(['p1', 'p3', 'p2']) && !cleanTeam(['p1', 'p3', 'p48']) && !cleanTeam(['p7', 'p8', 'p9']), 'only the 12 Pets of the roster: a team with a Pet whose card is not done (Watermelon Friends, Mega Dino, Chicky) is refused');
 	// (the game's maker, 2026-12-08: a team is 6 Pets)
-	A(R.TEAM_SIZE === 6 && cleanTeam(['p1', 'p2', 'p3', 'p4', 'p5', 'p6']).length === 6 && cleanTeam(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']).length === 6, 'a team of 6 is taken whole (a 7th Pet is dropped)');
+	A(R.TEAM_SIZE === 6 && cleanTeam(['p1', 'p3', 'p4', 'p5', 'p6', 'p10']).length === 6 && cleanTeam(['p1', 'p3', 'p4', 'p5', 'p6', 'p10', 'p11']).length === 6, 'a team of 6 is taken whole (a 7th Pet is dropped)');
 	A((({ t, pet, slot, card, evil }) => t === 'paint' && pet === 'a0' && slot === 1 && card === 'a12' && evil === undefined)(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })) && Object.keys(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })).length === 4 && cleanAction({ t: 'nuke' }) === null && cleanAction({ t: 'paint', slot: 99 }).slot === undefined, 'an action is kept to the fields the engine reads');
 
 	// ---------- the lobby
@@ -65,7 +67,7 @@ try {
 	r = await ann.call('rpvp-start', { id: lid });
 	A(r.lobby && r.lobby.started, 'everyone ready: the match starts', r);
 	const m = row('rpvp:' + lid).m;
-	A(m.setup.seats.length === 3 && m.setup.seats[2].cpu === 'easy' && m.setup.seats[2].pets.length === R.TEAM_SIZE && m.setup.seats[2].pets.every((p) => !TEAM.ann.includes(p) && !TEAM.bob.includes(p)), 'the computer painter gets a team of 6 Pets nobody else has');
+	A(m.setup.seats.length === 3 && m.setup.seats[2].cpu === 'easy' && m.setup.seats[2].pets.length === R.TEAM_SIZE && new Set(m.setup.seats[2].pets).size === R.TEAM_SIZE && m.setup.seats[2].pets.every((p) => R.playable(p)) && m.setup.seats[2].pets.filter((p) => !TEAM.ann.includes(p) && !TEAM.bob.includes(p)).length === 12 - TEAM.ann.length - TEAM.bob.length, 'the computer painter gets a team of 6 of the roster: every Pet nobody else has (5 of the 12 are left), then 1 another painter has too');
 
 	// ---------- the match the server plays
 	const sa = (await ann.call('rpvp-sync', { id: lid, n: -1 })).match, sb = (await bob.call('rpvp-sync', { id: lid, n: -1 })).match;
@@ -163,13 +165,14 @@ try {
 	}
 	// ---------- Pet Powers online: the option reaches the match; a power's question goes to its owner, answered with 'choose'
 	{
-		// (the deal is random on the server: up to 4 matches, until one asks a question)
+		// (the deal is random on the server: up to 12 matches, until one asks a question. Only 3 of the roster's Pets have their
+		// powers built yet, so a question is rarer than it was.)
 		let res = null;
-		for (let g = 0; g < 4 && !(res && res.asked); g++) {
+		for (let g = 0; g < 12 && !(res && res.asked); g++) {
 			r = await ann.call('rpvp-create', { size: 2, cpus: 0, opts: { powers: true, bogus: true }, team: ['p1', 'p10', 'p11'] });
 			if (g === 0) A(r.lobby && r.lobby.opts.powers === true && !('bogus' in r.lobby.opts), 'a lobby with Pet Powers (and nothing that is not an option)', r.lobby && r.lobby.opts);
 			const lp = r.lobby.id;
-			await bob.call('rpvp-join', { code: r.lobby.code, team: ['p43', 'p45', 'p48'] }); await bob.call('rpvp-update', { id: lp, ready: true });
+			await bob.call('rpvp-join', { code: r.lobby.code, team: ['p11', 'p10', 'p1'] }); await bob.call('rpvp-update', { id: lp, ready: true });
 			r = await ann.call('rpvp-start', { id: lp });
 			if (g === 0) A(r.lobby && r.lobby.started && row('rpvp:' + lp).m.setup.opts.powers === true, 'the match is the full game');
 			const LP = () => R.replay({ setup: row('rpvp:' + lp).m.setup, actions: row('rpvp:' + lp).m.actions });
