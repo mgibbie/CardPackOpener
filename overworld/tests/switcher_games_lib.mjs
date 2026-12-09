@@ -115,8 +115,12 @@ export async function runViewport(vpName, { shots } = {}) {
 		// the old page's context is gone — CI 2026-11-10, "Execution context was destroyed" after
 		// "pad: back on Home" in all three viewports. The new page starts with every button up.)
 		t.hold = (b, on) => page.evaluate((b, on) => { window.__pad.buttons[b] = { pressed: on, value: on ? 1 : 0 }; }, b, on).catch(e => { if (!/context was destroyed|navigation|Target closed/i.test(e.message)) throw e; });
-		t.tap = async b => { await t.hold(b, true); await sleep(80); await t.hold(b, false); await sleep(130); };
-		t.combo = async () => { await t.hold(BTN.start, true); await sleep(60); await t.hold(BTN.select, true); await sleep(140); await t.hold(BTN.start, false); await t.hold(BTN.select, false); await sleep(160); };
+		// (a pad is read once a frame. On a CI runner the b333ps city draws a frame slower than a fixed 80 ms press: the press
+		// began and ended between two reads and was never seen — main's gate, 2026-12-09, "b333ps: pad: Start + Select open it"
+		// and the 4 checks after it. A press is now held until the page has drawn 2 frames, however long they take.)
+		t.frames = () => page.evaluate(() => Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), new Promise(r => setTimeout(r, 2500))])).catch(() => {});
+		t.tap = async b => { await t.hold(b, true); await sleep(80); await t.frames(); await t.hold(b, false); await sleep(130); await t.frames(); };
+		t.combo = async () => { await t.hold(BTN.start, true); await sleep(60); await t.hold(BTN.select, true); await sleep(140); await t.frames(); await t.hold(BTN.start, false); await t.hold(BTN.select, false); await sleep(160); await t.frames(); };
 		t.press = async k => { await page.keyboard.press(k); await sleep(70); };
 		t.isOpen = () => page.evaluate(() => !!document.getElementById('mpsw'));
 		t.focused = () => page.evaluate(() => window.__mpSwitcher?.nav?.focused?.dataset.entry || null);
@@ -134,7 +138,9 @@ export async function runViewport(vpName, { shots } = {}) {
 	};
 
 	try {
+		const ONLY = (process.env.SWITCHER_ONLY || '').split(',').filter(Boolean);   // (a few games only: SWITCHER_ONLY=b333ps,descent)
 		for (const spec of PAGES) {
+			if (ONLY.length && !ONLY.includes(spec.id)) continue;
 			const tag = `[${vpName}] ${spec.id}:`;
 			// ---------- keyboard only (and touch on a phone) ----------
 			{
@@ -171,7 +177,9 @@ export async function runViewport(vpName, { shots } = {}) {
 					}
 				}
 				// hold Esc opens; the page is untouched
-				await t.page.keyboard.down('Escape'); await sleep(850); await t.page.keyboard.up('Escape'); await sleep(100);
+				// (the hold is timed by the page: on a slow frame its timer fires late, so Esc is held until the switcher is up —
+				// 850 ms as before on a quick page, up to 5 s on a slow one. Same gate, "b333ps: holding Esc opens the switcher".)
+				await t.page.keyboard.down('Escape'); await sleep(850); await waitFor(() => t.isOpen(), 4150); await t.page.keyboard.up('Escape'); await sleep(100);
 				A(await t.isOpen(), `${tag} holding Esc opens the switcher`);
 				await t.press('Escape');
 				A(!(await t.isOpen()) && t.path() === before, `${tag} Esc closes it, still on the page`, t.path());
