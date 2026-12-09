@@ -319,9 +319,9 @@ try {
 		A(pics.cards > 0 && pics.bg === pics.cards, 'the cards in my hand are the Color Cards of the maker', pics);
 		A(await t.page.evaluate(() => /Blend guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Clashes/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
-		// (polish, 2026-12-09: on a laptop window the guide and the log were under my board, below the fold; they sit under the Canvas now)
-		const side = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), s = b('.rp-side'), c = b('.rp-canvas'), i = b('.rp-info'), f = b('.rp-feed'); return { under: s.top >= c.bottom - 1, inView: s.top >= 0 && s.bottom <= innerHeight + 1, left: Math.abs((s.left + s.width / 2) - (c.left + c.width / 2)) < c.width / 2, info: Math.round(i.height), feed: Math.round(f.height), canvasW: Math.round(c.width), scroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
-		A(side.under && side.inView && side.left && side.info >= 100 && side.feed >= 100 && side.canvasW >= 380 && !side.scroll, 'a 1280 x 760 window: the guide and the log sit under the Canvas, all of them on screen at once', side);
+		// (owner, 2026-12-09: "Canvas should go between the palettes". On a laptop window it was at the left, at full height.)
+		const lay = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), rv = b('.rp-rivals .rp-palette'), c = b('.rp-canvas'), me = b('.rp-me .rp-palette'), s = b('.rp-side'), mid = (r) => r.left + r.width / 2; return { order: rv.bottom <= c.top + 1 && c.bottom <= me.top + 1, line: Math.abs(mid(rv) - mid(c)) < c.width / 2 && Math.abs(mid(me) - mid(c)) < c.width / 2, onScreen: rv.top >= 0 && me.bottom <= innerHeight + 1, canvasW: Math.round(c.width), sideRight: s.left >= c.right, scroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
+		A(lay.order && lay.line && lay.onScreen && lay.canvasW >= 230 && lay.sideRight && !lay.scroll, 'a 1280 x 760 window: the Canvas is between the Palette of my Rival (above it) and mine (below it), in one line, all on screen; the guide is at the side', lay);
 		await t.click('.rp-pet[data-uid="a0"]');
 		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');
 		await t.click('.b-move-here');
@@ -490,6 +490,10 @@ try {
 		const t = await open(vp);
 		await t.ready(); await start(t); await sleep(500);
 		A(!(await t.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), `${name}: no sideways scroll`);
+		if (name === 'portrait') {   // (owner, 2026-12-09: the Canvas between the palettes; on a phone it was half under my board)
+			const ph = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), rv = b('.rp-rivals'), c = b('.rp-canvas'), me = b('.rp-me'); return { top: Math.round(c.top - rv.bottom), bottom: Math.round(me.top - c.bottom), w: Math.round(c.width) }; });
+			A(ph.top >= -1 && ph.bottom >= -1 && ph.w >= 250, 'portrait: all of the Canvas shows, between the board of my Rival and mine (none of it under my board)', ph);
+		}
 		if (name === 'portrait') {   // (polish, 2026-12-09: the Menu button took a line of its own on a phone)
 			const top = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), m = b('.rp-top .b-menu'), ti = b('.rp-title'); return { row: Math.abs((m.top + m.height / 2) - (ti.top + ti.height / 2)) < 14, right: Math.round(m.right), w: innerWidth }; });
 			A(top.row && top.right <= top.w - 50, 'portrait: the Menu button is on the title line, clear of the settings gear', top);

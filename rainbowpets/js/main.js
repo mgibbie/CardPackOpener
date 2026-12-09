@@ -435,6 +435,21 @@ function refresh(instant) {
 	inkPlay(); shownV = V;
 	afterChange(V);
 }
+/**
+ * The Canvas goes between the palettes (owner, 2026-12-09). In the one-column table (a phone held upright) it takes the
+ * room between the Rivals' boards and yours, so all of it shows; when they leave too little it keeps a least height and
+ * the table scrolls.
+ */
+function fitCanvas() {
+	const T = app.querySelector('.rp-table'), cw = T && T.querySelector('.rp-canvas-wrap');
+	if (!cw) return;
+	cw.style.height = '';
+	if (getComputedStyle(T).display !== 'flex') return;
+	const rv = T.querySelector('.rp-rivals'), me = T.querySelector('.rp-me');
+	const room = T.clientHeight - (rv ? rv.offsetHeight : 0) - (me ? me.offsetHeight : 0) - 22;
+	cw.style.height = Math.max(190, Math.min(room, 352)) + 'px';
+}
+addEventListener('resize', fitCanvas);
 function render(V) {
 	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0;
 	app.innerHTML = '';
@@ -517,6 +532,7 @@ function render(V) {
 	app.appendChild(T);
 	// The table is its own scroll box (a phone, a short window) and is built anew on every change: keep where the
 	// player had scrolled it, or every move by anyone would throw the view back to the top (Dan, 2026-11-29).
+	fitCanvas();
 	if (keepScroll) T.scrollTop = keepScroll;
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	if (bg) bg.set(V.over ? { new_colour: iWon(V) ? BGC.GOLD : hex('3a2430'), special_colour: BGC.GREEN, contrast: 1.8 } : V.cur === V.me ? { new_colour: hex('3b2d5c'), special_colour: BGC.GREEN, contrast: 1.4 } : { new_colour: hex('2c2a45'), special_colour: BGC.BLUE, contrast: 1.1 });
