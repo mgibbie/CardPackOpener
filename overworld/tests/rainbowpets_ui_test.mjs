@@ -468,6 +468,32 @@ try {
 		await t.click('.b-paper');
 		const v = await t.V();
 		A(!v.pending && v.pets.a0.colors.join() === 'R,Y', 'Not so fast!: my Sunset is not splatted');
+		// (the game's maker, 2026-12-08: the painter holding a Newspaper has 4 seconds; then the throw lands. And a Newspaper
+		// counters a throw, never a paint.)
+
+		const window4 = await t.page.evaluate(() => {
+			const { M, R } = window.__rpets, S = M.S, me = R.playerOf(S, 'a'), them = R.playerOf(S, 'b');
+			const n = me.deck.findIndex((c) => S.cards[c].c === 'N'); me.hand.push(me.deck.splice(n, 1)[0]);
+			const red = them.deck.findIndex((c) => S.cards[c].c === 'R'); S.pets.b0.slots[0].push(them.deck.splice(red, 1)[0]);
+			S.cur = 1; S.used = {};
+			window.__rpets.newsMs = 900;
+			R.act(S, 'b', { t: 'throw', from: 'b0', slot: 0, to: 'a0', toSlot: 1 });
+			window.__rpets.refresh();
+			return { pending: !!S.pending, news: me.hand.filter((c) => S.cards[c].c === 'N').length };
+		});
+		A(window4.pending && await waitFor(() => t.has('.b-paper'), 3000) && await t.page.evaluate(() => !!document.querySelector('.rp-news-time i') && /seconds? to answer/.test(document.querySelector('.rp-modal').textContent)), 'a second throw: I am asked again, with the time I have shown');
+		A(await waitFor(async () => !(await t.has('.rp-modal-bg')) && !(await t.V()).pending, 4000), 'I do nothing: when the time is up the question goes and the throw lands by itself');
+		const v4 = await t.page.evaluate(() => { const { M, R } = window.__rpets, S = M.S; return { colors: R.colorsOf(S, 'a0').join(), news: R.playerOf(S, 'a').hand.filter((c) => S.cards[c].c === 'N').length, where: R.whereIs(S, 'a0').zone }; });
+		A(v4.colors === 'R,R' && v4.news === window4.news, 'my Sunset is splatted red, and my Newspaper is still in my hand', v4);
+		await t.page.evaluate(() => {   // (a paint is never asked about: the Rival paints its own Pet while I hold a Newspaper)
+			const { M, R } = window.__rpets, S = M.S, them = R.playerOf(S, 'b');
+			const g = them.deck.findIndex((c) => S.cards[c].c === 'Y'); them.hand.push(them.deck.splice(g, 1)[0]);
+			S.cur = 1; S.used = {};
+			window.__rpets.painted = R.act(S, 'b', { t: 'paint', pet: 'b1', slot: 0, card: them.hand[them.hand.length - 1] }) === null && !S.pending;
+			S.cur = 0; S.used = {}; window.__rpets.refresh();
+		});
+		A(await t.page.evaluate(() => window.__rpets.painted) && !(await t.has('.rp-modal-bg')), 'a Rival PAINTING a Pet is not something a Newspaper answers: nothing is asked');
+		await t.page.evaluate(() => { window.__rpets.newsMs = 0; });
 		// a win: two of mine on the Canvas, the third moves
 		await t.page.evaluate(() => {
 			const { M, R } = window.__rpets, S = M.S, me = R.playerOf(S, 'a');
