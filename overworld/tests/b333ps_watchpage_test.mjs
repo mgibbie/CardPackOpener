@@ -129,7 +129,11 @@ try {
 	const carol = await open('/b333ps/?spectate=alice', 'carol', save({ day: 9, cash: 777, xp: 500 }));
 	A(await carol.ready() && await carol.D(() => location.pathname === '/b333ps/city.html' && /spectate=alice/.test(location.search)), 'carol opens the Watch link');
 	const live = await waitFor(() => carol.D(() => { const w = window.__b333psCity.watching(); return w && w.status === 'live' && w.heard > 2; }), 60000);
-	A(live && await alice.D(() => window.__b333psCity.watchers() >= 1), 'she is watching live, and alice\'s page knows someone is', J(await carol.D(() => window.__b333psCity.watching())));
+	// (alice's page learns it has a watcher from the answer to its NEXT push, and with nobody watching it pushes only every
+	// ~10 s: asked the instant carol went live it could still say 0. PR 1785's gate, 2026-12-09, failed here twice with carol
+	// live and 23 views heard. It is given the time of a push or two.)
+	const known = live && await waitFor(() => alice.D(() => window.__b333psCity.watchers() >= 1), 25000);
+	A(live && known, 'she is watching live, and alice\'s page knows someone is', J([await carol.D(() => window.__b333psCity.watching()), await alice.D(() => window.__b333psCity.watchers())]));
 	// alice takes an order and drives
 	await alice.D(() => { const C = window.__b333psCity, p = C.car.pose(); C.orders.accept(C.orders.offers[0].id, { x: p.x, z: p.z }); });
 	await alice.page.keyboard.down('ArrowUp');
