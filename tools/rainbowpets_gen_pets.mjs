@@ -11,8 +11,14 @@
 // "Pet Name" for the transformed side), a filled cell is used as it is. Only where the sheet says nothing is the value
 // taken from ASSUMED below (owner 2026-11-28: "make assumptions for color banner and type"; then "if the sheet gives each
 // power's colour and type use that"). Each power records which of its two it had to assume: `assumed: ['banner', 'type']`.
-// Banner cells: a color letter or name (R, red, …), or "none" / "any" / "always" for no banner. Type cells: Quick,
-// Constant, If/Then.
+// Banner cells: a BLEND's name (Saffron, Sky, …), its two swatches ("OY", "orange + yellow"), one color (red = 2 reds),
+// or "none" / "any" / "always" for no banner. Type cells: Quick, Constant, If/Then.
+//
+// A BANNER IS A BLEND (the game's maker, 2026-12-08): both of the Pet's swatches, exactly. It is written as the two
+// swatch letters in R O Y G B P W K order ('OY' Saffron, 'BW' Sky, 'YY' Yellow), or null for no banner.
+//
+// THE PRINTED CARDS WIN over the sheet and over ASSUMED (the maker, same day: the card images are the final word where
+// they differ): CARDS below is what the Starter cards print for the powers this game has. Nothing of theirs is assumed.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -22,7 +28,17 @@ const SHEET = '12Q740cV8ZELmOIAugUmjp2mAscBjWrmmuJEJGmDLOOI';
 const TABS = { starters: 1329886457, gen3: 390341559 };
 const OUT = path.join(ROOT, 'rainbowpets/js/pets.js');
 
-// power name -> [type, banner]. type: quick | constant | ifthen. banner: a Canvas color, or null (always on).
+// What the printed Starter cards say (the maker's card images, read 2026-12-08): power name -> [type, banner, text].
+export const CARDS = {
+	'Healing Sting': ['quick', 'BW', 'Heal 1 wiped-out pet.'], 'Health Care': ['constant', 'YW', "Pets can't be wiped out."],
+	'Colorful Light': ['quick', 'OY', 'Move 1 of your wiped-out pets onto your Palette, then paint that pet.'], 'Sundown': ['quick', 'BP', 'Transform Sunset into Luna!'],
+	'Shadow Sneak': ['constant', null, 'Luna can move to the Canvas at any time, if possible.'], 'Dark Star Pattern': ['constant', null, "Your pets that are painted with black can't be wiped out."],
+	'Electric Force Field': ['ifthen', 'YW', 'If a pet throws a color at Narbubble: scrap that color.'], 'Lightning Strike': ['quick', 'PW', 'Scrap 1 color from a pet, then transform Narbubble!'],
+	'Bubble Charge': ['quick', 'PW', "Take all the colors from each Rival's scrap pile and paint Bubbleshield with them."], 'Lightning Shield': ['ifthen', null, 'If Bubbleshield is wiped out: throw all of his colors at other pets.'],
+};
+
+// power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
+// (These were guessed before the maker said a banner is a blend; they stand, as 2 of the color, until each card is printed.)
 // How they were picked: a Quick power's banner is a color 1 paint away and NOT the Pet's printed color (so it does not go
 // off at the start); a power whose text already has its own condition ("If ... :") or that only makes sense at once
 // after a transform has no banner; If/Then = the text has "If ...:", Constant = a lasting "can't" / "can", else Quick.
@@ -58,16 +74,32 @@ export function parseCsv(text) {
 	return rows;
 }
 
-const COLOR_WORD = { r: 'R', red: 'R', o: 'O', orange: 'O', y: 'Y', yellow: 'Y', g: 'G', green: 'G', b: 'B', blue: 'B', p: 'P', purple: 'P', violet: 'P' };
+const ORDER = 'ROYGBPWK';
+export const pairOf = (a, b) => (ORDER.indexOf(a) <= ORDER.indexOf(b) ? a + b : b + a);
+// (the maker's chart, Color.Combos: every pair of swatches has a name. Orange, Green and Purple are each TWO blends: the
+// chart's red + yellow, and 2 oranges; the cards print both (Seven Sisters' Green is 2 greens, Baaz's Purple is red +
+// blue). So those three names alone are not read: the cell must say which.)
+const TWO_WAYS = { orange: 'red + yellow', green: 'yellow + blue', purple: 'red + blue' };
+export const BLENDS = { red: 'RR', yellow: 'YY', blue: 'BB', white: 'WW', black: 'KK',
+	scarlet: 'RO', saffron: 'OY', lime: 'YG', turquoise: 'GB', indigo: 'BP', magenta: 'RP', russet: 'OP', olive: 'OG', slate: 'GP',
+	pink: 'RW', peach: 'OW', buttermilk: 'YW', celadon: 'GW', sky: 'BW', lavender: 'PW',
+	maroon: 'RK', brown: 'OK', hazel: 'YK', forest: 'GK', midnight: 'BK', eggplant: 'PK', grey: 'WK', gray: 'WK' };
+const COLOR_WORD = { r: 'R', red: 'R', o: 'O', orange: 'O', y: 'Y', yellow: 'Y', g: 'G', green: 'G', b: 'B', blue: 'B', p: 'P', purple: 'P', violet: 'P', w: 'W', white: 'W', k: 'K', black: 'K' };
 const NO_BANNER = /^(none|no|any|always|no colou?r|any colou?r|-|—)$/i;
-/** A banner cell: undefined (says nothing), null (no banner), or a Canvas color letter. A cell it cannot read throws. */
+/** A banner cell: undefined (says nothing), null (no banner), or a blend ('OY'). A cell it cannot read throws.
+ *  "Orange", "Green" and "Purple" alone are not read (each is 2 blends): write "orange + orange" or "red + yellow". */
 export function readBanner(cell) {
 	const s = String(cell || '').trim();
 	if (!s) return undefined;
 	if (NO_BANNER.test(s)) return null;
-	const c = COLOR_WORD[s.toLowerCase()];
-	if (!c) throw new Error(`a banner the generator cannot read: "${s}" (use a Canvas color, or "none")`);
-	return c;
+	const low = s.toLowerCase();
+	if (TWO_WAYS[low]) throw new Error(`a banner the generator cannot read: "${s}" is 2 blends (say "${low} + ${low}" or "${TWO_WAYS[low]}")`);
+	if (BLENDS[low]) return pairOf(BLENDS[low][0], BLENDS[low][1]);
+	const two = low.split(/\s*(?:\+|&|\/|,|\band\b)\s*/).filter(Boolean);
+	if (two.length === 2 && two.every((w) => COLOR_WORD[w])) return pairOf(COLOR_WORD[two[0]], COLOR_WORD[two[1]]);
+	if (/^[roygbpwk]{2}$/.test(low)) return pairOf(low[0].toUpperCase(), low[1].toUpperCase());
+	if (COLOR_WORD[low]) return COLOR_WORD[low] + COLOR_WORD[low];
+	throw new Error(`a banner the generator cannot read: "${s}" (use a blend's name, 2 colors, or "none")`);
 }
 /** A type cell: undefined (says nothing), or quick | constant | ifthen. A cell it cannot read throws. */
 export function readType(cell) {
@@ -88,7 +120,7 @@ export function layout(header) {
 		const find = (re) => { for (let i = start; i < end; i++) if (re.test(H[i])) return i; return -1; };
 		const col = (re) => find(re);
 		return {
-			name: start, form: col(/^form$/i), c1: col(/^colou?r 1$/i), c2: col(/^colou?r 2$/i), desc: col(/^description$/i),
+			name: start, form: col(/^form$/i), c1: col(/^(?:colou?r|swatch) 1$/i), c2: col(/^(?:colou?r|swatch) 2$/i), desc: col(/^description$/i),
 			by: s === 0 ? col(/^creator$/i) : -1,
 			powers: [1, 2].map((k) => ({
 				name: col(new RegExp(`^power ${k}$`, 'i')), text: col(new RegExp(`^p(?:ower)? ?${k} effect$`, 'i')),
@@ -110,7 +142,9 @@ function powersOf(r, side, from) {
 		const name = clean(at(r, pc.name)), text = clean(at(r, pc.text));
 		if (!name) continue;
 		const sheetBanner = readBanner(at(r, pc.banner)), sheetType = readType(at(r, pc.type));
-		const guess = ASSUMED[name];
+		const card = CARDS[name];
+		if (card) { const p = { key: keyOf(name), name, text: card[2] || text, type: card[0], banner: card[1] }; if (/transform/i.test(p.text)) p.transform = true; out.push(p); continue; }
+		const guess = ASSUMED[name] && [ASSUMED[name][0], ASSUMED[name][1] && ASSUMED[name][1] + ASSUMED[name][1]];
 		if ((sheetBanner === undefined || sheetType === undefined) && !guess) throw new Error(`${from}: the sheet has no banner/type for "${name}" and ASSUMED has none either`);
 		const p = { key: keyOf(name), name, text, type: sheetType !== undefined ? sheetType : guess[0], banner: sheetBanner !== undefined ? sheetBanner : guess[1] };
 		if (/transform/i.test(text)) p.transform = true;
@@ -120,9 +154,13 @@ function powersOf(r, side, from) {
 	}
 	return out;
 }
+// Pets whose printed powers this game does not play yet (their effects are not built): they are dealt without powers,
+// as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
+export const NOT_BUILT = ['Furball', 'Mia', 'Poppy', 'Seven Sisters', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle', 'Banini'];
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
+	if (NOT_BUILT.includes(p.name)) return p;
 	const pw = powersOf(r, a, p.name);
 	if (pw.length) p.powers = pw;
 	if (clean(at(r, a.desc))) p.blurb = clean(at(r, a.desc));
@@ -134,8 +172,13 @@ function petOf(r, L) {
 	return p;
 }
 
-/** The two tabs (rows, header first) -> { pets, notes }. */
-export function buildPets(starterRows, gen3Rows) {
+/**
+ * The two tabs (rows, header first) -> { pets, notes }.
+ * `was`: the Pets as last shipped ([{ n, name, … }]). A PET KEEPS ITS NUMBER FOR EVER (teams, replays and saves hold
+ * 'p' + n): one already known keeps the number it had, wherever its row now is; a new one takes the next free number; one
+ * the sheet no longer has stays as it was (noted), till the owner says to drop it. Without `was`: numbered in sheet order.
+ */
+export function buildPets(starterRows, gen3Rows, was = null) {
 	const LS = layout(starterRows[0]), L3 = layout(gen3Rows[0]);
 	const starters = starterRows.slice(1).filter((r) => clean(at(r, LS[0].name))).map((r) => petOf(r, LS));
 	const gen3 = gen3Rows.slice(1).filter((r) => clean(at(r, L3[0].name)) && clean(at(r, L3[0].powers[0].name))).map((r) => petOf(r, L3));
@@ -150,7 +193,12 @@ export function buildPets(starterRows, gen3Rows) {
 		if (g.blurb) s.blurb = g.blurb;
 	}
 	for (const p of starters) for (const c of [...p.c, ...(p.alt ? p.alt.c : [])]) if (!/^[ROYGBPWK]$/.test(c)) throw new Error(`${p.name}: a bad color ${JSON.stringify(c)}`);
-	return { pets: starters.map((p, i) => ({ n: i + 1, ...p })), notes };
+	if (!was) return { pets: starters.map((p, i) => ({ n: i + 1, ...p })), notes };
+	const old = new Map(was.map((p) => [p.name, p])); let next = Math.max(0, ...was.map((p) => p.n)) + 1;
+	const pets = starters.map((p) => ({ n: old.has(p.name) ? old.get(p.name).n : next++, ...p }));
+	for (const p of pets) if (!old.has(p.name)) notes.push(`${p.name}: new, number ${p.n}`);
+	for (const o of was) if (!pets.some((p) => p.name === o.name)) { const { id, ...keep } = o; pets.push(JSON.parse(JSON.stringify(keep))); notes.push(`${o.name} (number ${o.n}): not on the sheet any more; kept as it was`); }
+	return { pets: pets.sort((a, b) => a.n - b.n), notes };
 }
 
 // (the same text the Python generator wrote: ", " and ": " between items, so a regeneration diffs only what changed)
@@ -161,9 +209,9 @@ export function petsJs(pets) {
 	const head = `// pets.js — the Rainbow Pets (game by Daniel Espinoza). One row of the owner's sheet each: its number, its name, the
 // young artist who made it (\`by\`), and its two printed color symbols. R O Y G B P are the rainbow; W is white, K black.
 // \`powers\` are the full game's Pet Powers (played with the Pet Powers option): { key, name, text, type: quick | constant |
-// ifthen, banner: the color that turns it on (null: always on), transform?, assumed? }. \`alt\` is a 2-sided Pet's other form.
-// A power's banner and type are the sheet's where it gives them; where it does not, they are ASSUMED and \`assumed\` says
-// which (['banner', 'type']). GENERATED by tools/rainbowpets_gen_pets.mjs from the sheet (Starters + Gen 3 tabs); never
+// ifthen, banner: the BLEND that turns it on, its 2 swatches ('OY'; null: always on), transform?, assumed? }. \`alt\` is a
+// 2-sided Pet's other form. A power's banner and type are the printed card's where there is one, else the sheet's; where
+// neither says, they are ASSUMED and \`assumed\` says which (['banner', 'type']). (pets_rev2.js: the Pets as they were.) GENERATED by tools/rainbowpets_gen_pets.mjs from the sheet (Starters + Gen 3 tabs); never
 // edit a row by hand.
 `;
 	return head + 'export const PETS = Object.freeze([\n' + pets.map((p) => '\t' + pyJson(p) + ',').join('\n')
@@ -174,7 +222,8 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
 	const tab = async (gid) => { const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=${gid}`); if (!r.ok) throw new Error('the sheet: ' + r.status); return parseCsv(await r.text()); };
 	const [st, g3] = [await tab(TABS.starters), await tab(TABS.gen3)];
-	const { pets, notes } = buildPets(st, g3);
+	const { PETS_REV2 } = await import('../rainbowpets/js/pets_rev2.js');   // (the numbers every Pet has had since it shipped)
+	const { pets, notes } = buildPets(st, g3, PETS_REV2);
 	const text = petsJs(pets), old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
 	const all = pets.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
 	const fromSheet = all.filter((x) => !x.assumed).length, partly = all.filter((x) => x.assumed && x.assumed.length === 1).length;

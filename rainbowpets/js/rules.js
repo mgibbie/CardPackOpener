@@ -9,7 +9,8 @@
 //   * a turn: draw 1, then up to 3 actions, each once: PAINT 1 of your Pets with a card from your Hand, MOVE 1 of your
 //     Pets from your Palette to the Canvas spot of its true color (covering whoever is there), let 1 of your Pets THROW
 //     the top card of one of its symbols at another Pet. The turn ends after all 3, or on "pass".
-//   * OPPOSITE COLORS (across the wheel: R-G, O-B, Y-P; and white-black) on one Pet's 2 symbols WIPE IT OUT: it leaves
+//   * OPPOSITE COLORS (across the wheel: R-G, O-B, Y-P; and white-black; and, the maker 2026-12-08, 2 whites or 2 blacks:
+//     rules rev 3) on one Pet's 2 symbols WIPE IT OUT: it leaves
 //     play and the cards on it go to their owners' Scrap Piles.
 //   * a Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette if it has none.
 //   * a NEWSPAPER (in the deck) is played on any player's turn, onto a Pet about to be splatted: the throw is stopped and
@@ -19,8 +20,12 @@
 // WHERE THE RULEBOOK IS SILENT, these are this engine's choices (MIX and the rest are exported so a page can say them):
 //   * mixing: the same color is itself; two PRIMARIES make the secondary between them (R+Y = O, Y+B = G, R+B = P). A
 //     primary is made only by 2 of the same (the game's maker, 2026-11-29). Two secondaries (O+G, G+P, O+P) make no
-//     single color: the Pet may go to the spot of EITHER of them (the maker, same day); it is both colors off the Canvas,
-//     and its spot's color on it. Colors next to each other (R+O) make an in-between shade that is no Canvas color; white or black with a color makes a
+//     single color and no Canvas color: Olive, Russet and Slate go back to the Palette (the maker, 2026-12-08: "if it was
+//     green in the green spot but you add orange it becomes olive and moves back to the palette"; rules rev 3. Under rev 2
+//     such a Pet could go to the spot of EITHER of its colors).
+//   * SWATCHES AND BLENDS (the maker's words, 2026-12-08): one color is a swatch, a Pet's two swatches together are a
+//     BLEND, and every blend has a name (BLEND: Saffron is orange + yellow, Sky is white + blue ...). Only the blends
+//     named for a Canvas color go to the Canvas: 2 of the same, and Orange (R+Y), Green (Y+B), Purple (R+B). Colors next to each other (R+O) make an in-between shade that is no Canvas color; white or black with a color makes a
 //     tint or shade that is no Canvas color (unless the White = No Color option is on).
 //   * a Pet is checked for a wipe-out when its colors CHANGE (a Pet printed with 2 opposites, like Love, plays until then).
 //   * a Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).
@@ -43,8 +48,13 @@
 //     left); still level, it is a draw. (Without it a match whose decks are spent can go on for ever.)
 import { makeRng } from '../../overworld/rules/rng.js';
 import { PETS, petById } from './pets.js';
+import { petByIdRev2 } from './pets_rev2.js';
 
-export const RP_RULES_REV = 2;   // 2 (2026-11-29): two secondaries no longer mix to a primary (mix(); a match keeps the rev it began on)
+// 2 (2026-11-29): two secondaries no longer mix to a primary (mix(); a match keeps the rev it began on).
+// 3 (2026-12-08, the maker on a call + his printed cards): a power's banner is a BLEND (both swatches, exactly), the
+//   printed Starter cards give banners and types (pets.js), two secondaries have no Canvas spot, and 2 whites or 2
+//   blacks wipe a Pet out.
+export const RP_RULES_REV = 3;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -55,7 +65,7 @@ export const PALETTE = 3, HAND_START = 3, ACTIONS = Object.freeze(['paint', 'mov
 export const TEAM_MIN = 3, TEAM_MAX = 5, STALL_ROUNDS = 2, LATE_ROUNDS = 10;
 export const DECK = Object.freeze({ R: 4, O: 4, Y: 4, G: 4, B: 4, P: 4, W: 2, K: 2, N: 2 });   // N: a Newspaper
 export const OPTIONS = Object.freeze({
-	powers: { name: 'Pet Powers', say: 'The full game: a Pet\'s powers turn on when it is the color on their banner.' },
+	powers: { name: 'Pet Powers', say: 'The full game: a Pet\'s powers turn on when it is the blend on their banner.' },
 	whiteClear: { name: 'White = No Color', say: 'Any color + white is that color (black + white is still a wipe-out).' },
 	whiteHeal: { name: 'White Card Healing', say: 'On your turn, a white card from your Hand heals 1 of your wiped-out Pets (to your Extra Pets). Free.' },
 	deckOut: { name: 'Deck-Out', say: 'If you cannot draw at the start of your turn, you lose.' },
@@ -64,6 +74,19 @@ export const OPTIONS = Object.freeze({
 export const OPTION_KEYS = Object.freeze(Object.keys(OPTIONS));
 
 // ---------------------------------------------------------------- colors
+/** A blend's key: its two swatches in COLORS order ('OY', 'BW'). */
+export const blendKey = (a, b) => (COLORS.indexOf(a) <= COLORS.indexOf(b) ? a + b : b + a);
+/** Every blend's name, as the maker's chart has it (Color.Combos). Grey (W+K), White (W+W) and Black (K+K) are on the
+ *  chart, and wipe a Pet out (the maker, 2026-12-08). */
+export const BLEND = Object.freeze({
+	RR: 'Red', OO: 'Orange', YY: 'Yellow', GG: 'Green', BB: 'Blue', PP: 'Purple', WW: 'White', KK: 'Black',
+	RY: 'Orange', YB: 'Green', RB: 'Purple',
+	RO: 'Scarlet', OY: 'Saffron', YG: 'Lime', GB: 'Turquoise', BP: 'Indigo', RP: 'Magenta',
+	OP: 'Russet', OG: 'Olive', GP: 'Slate',
+	RW: 'Pink', OW: 'Peach', YW: 'Buttermilk', GW: 'Celadon', BW: 'Sky', PW: 'Lavender',
+	RK: 'Maroon', OK: 'Brown', YK: 'Hazel', GK: 'Forest', BK: 'Midnight', PK: 'Eggplant', WK: 'Grey',
+});
+export const blendName = (a, b) => BLEND[blendKey(a, b)] || null;
 const wheelAt = (c) => WHEEL.indexOf(c);
 /** Red, yellow and blue: no mix makes them, only 2 of the same. */
 export const PRIMARY = Object.freeze(new Set(['R', 'Y', 'B']));
@@ -73,15 +96,19 @@ export const PRIMARY = Object.freeze(new Set(['R', 'Y', 'B']));
  * opts.whiteClear: any color + white is that color (black + white still wipes).
  * Rules rev 2 (the game's maker, 2026-11-29): red, yellow and blue come only from 2 of the same; two SECONDARIES (orange,
  * green, purple) make no single color, and the Pet may go to the spot of EITHER of them (c: null, cs: both).
+ * Rules rev 3 (the maker, 2026-12-08): two secondaries have NO spot (cs: []), and a mix is called by its blend's name.
  */
 export function mix(a, b, opts = {}, rev = RP_RULES_REV) {
 	const m = mix1(a, b, opts, rev);
+	if (rev >= 3) { delete m.either; if (!m.wipe && !(opts.whiteClear && (a === 'W' || b === 'W') && a !== b)) m.name = blendName(a, b); }
 	m.cs = m.either || (m.c ? [m.c] : []);
 	delete m.either;
 	return m;
 }
 function mix1(a, b, opts, rev) {
 	if (OPPOSITE[a] === b) return { c: null, wipe: true, name: 'a muddy mess', hex: '#6b5a4a' };
+	// (the maker, 2026-12-08: "black/black or white/white also wipe out the pet"; rules rev 3)
+	if (rev >= 3 && a === b && (a === 'W' || a === 'K')) return { c: null, wipe: true, name: 'all ' + COLOR_NAME[a], hex: COLOR_HEX[a] };
 	if (a === b) return { c: WHEEL.includes(a) ? a : null, wipe: false, name: COLOR_NAME[a], hex: COLOR_HEX[a] };
 	if (opts.whiteClear && (a === 'W' || b === 'W')) { const o = a === 'W' ? b : a; return { c: WHEEL.includes(o) ? o : null, wipe: false, name: COLOR_NAME[o], hex: COLOR_HEX[o] }; }
 	const blend = (x, y, t = 0.5) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(COLOR_HEX[x].slice(i, i + 2), 16) * (1 - t) + parseInt(COLOR_HEX[y].slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
@@ -156,7 +183,9 @@ const sides = (S) => S.teams || S.players.map((p) => [p.seat]);
 /** Did `seat` win this finished match (alone, or with its team). */
 export const wonBy = (over, seat) => !!over && !!seat && (Array.isArray(over.winners) ? over.winners.includes(seat) : over.winner === seat);
 const topOf = (stack) => (stack.length ? stack[stack.length - 1] : null);
-const slotColor = (S, pet, k) => { const st = pet.slots[k]; if (st.length) return S.cards[st[st.length - 1]].c; const d = petById(pet.id); return (pet.f && d.alt ? d.alt : d).c[k]; };
+/** A Pet's card for this match: today's, or (a match begun under rules rev 1 or 2) the card as it was then. */
+const dataOf = (S, id) => (S.rev < 3 ? petByIdRev2(id) : petById(id));
+const slotColor = (S, pet, k) => { const st = pet.slots[k]; if (st.length) return S.cards[st[st.length - 1]].c; const d = dataOf(S, pet.id); return (pet.f && d.alt ? d.alt : d).c[k]; };
 /** The two colors a Pet shows now (the top card on each symbol, or the printed symbol). */
 export const colorsOf = (S, uid) => { const p = S.pets[uid]; return [slotColor(S, p, 0), slotColor(S, p, 1)]; };
 /** A Pet's true color now: mix() of its two. */
@@ -296,7 +325,8 @@ function settle(S, uid, prefer) {
 }
 
 // ---------------------------------------------------------------- Pet Powers (the full game: opts.powers)
-// The rulebook: a power has a name, an effect, a TYPE and a COLOR BANNER; it is on while its Pet is the banner's color
+// The rulebook: a power has a name, an effect, a TYPE and a COLOR BANNER; it is on while its Pet is the banner's BLEND:
+// both of its swatches, exactly (Saffron: one orange and one yellow; the maker, 2026-12-08)
 // (no banner: always on). QUICK powers go off once, when the Pet BECOMES that color; CONSTANT powers last while it is;
 // IF/THEN powers act each time their cause happens. pets.js has the sheet's banners and types where it gives them, and
 // this game's assumptions where it does not (`assumed`; tools/rainbowpets_gen_pets.mjs). This engine's readings, where the rulebook is silent:
@@ -310,14 +340,21 @@ function settle(S, uid, prefer) {
 //   * "can't be wiped out": opposite colors do not wipe it; on the Canvas it goes back to its Palette (no Canvas color).
 const PW = (S) => !!(S.opts.powers && S.pw);
 /** A Pet's card as it is now: its printed side, or (transformed) its other form. */
-export const petData = (S, uid) => { const p = S.pets[uid], d = petById(p.id); return p.f && d.alt ? d.alt : d; };
+export const petData = (S, uid) => { const p = S.pets[uid], d = dataOf(S, p.id); return p.f && d.alt ? d.alt : d; };
 const powerOf = (S, uid, key) => (petData(S, uid).powers || []).find((p) => p.key === key) || null;
 /** Is this Pet's power on now: powers played, the Pet in play, its owner's Pets not frozen, the Pet the banner's color. */
 export function powerOn(S, uid, key) {
 	if (!PW(S) || !S.pets[uid]) return false;
 	const p = powerOf(S, uid, key);
 	if (!p || S.pw.muted[S.pets[uid].owner] || !inPlay(S, uid)) return false;
-	return !p.banner || isColor(S, uid, p.banner);
+	return bannerOn(S, uid, p);
+}
+/** Is the Pet what this power's banner asks: no banner, always; a BLEND ('OY'), its two swatches exactly, either way
+ *  round; (rules rev 1 and 2) one color, the Pet's true color. */
+function bannerOn(S, uid, p) {
+	if (!p.banner) return true;
+	if (p.banner.length === 1) return isColor(S, uid, p.banner);
+	const [a, b] = colorsOf(S, uid); return blendKey(a, b) === p.banner;
 }
 const withPower = (S, key) => Object.keys(S.pets).filter((u) => powerOf(S, u, key) && powerOn(S, u, key));
 const WARM = ['R', 'O', 'Y'];
@@ -354,7 +391,7 @@ function redirect(S, seat, to) {
 	return n;
 }
 function transform(S, uid) {
-	const pet = S.pets[uid], d = petById(pet.id);
+	const pet = S.pets[uid], d = dataOf(S, pet.id);
 	if (!d.alt || pet.f) return;
 	for (const st of pet.slots) { for (const cid of st) P_(S, S.cards[cid].owner).scrap.push(cid); st.length = 0; }
 	pet.f = 1; S.pw.prev[uid] = 0;
@@ -373,7 +410,7 @@ function sweep(S, prime = false) {
 	for (const u of Object.keys(S.pets)) {
 		const pw = petData(S, u).powers; if (!pw) continue;
 		const ip = inPlay(S, u), owner = S.pets[u].owner;
-		let now = 0; pw.forEach((p, k) => { if (ip && (!p.banner || isColor(S, u, p.banner))) now |= 1 << k; });
+		let now = 0; pw.forEach((p, k) => { if (ip && bannerOn(S, u, p)) now |= 1 << k; });
 		const was = S.pw.prev[u] || 0; S.pw.prev[u] = now;
 		if (prime || S.pw.muted[owner] || P_(S, owner).out) continue;
 		pw.forEach((p, k) => { if (p.type === 'quick' && (now & (1 << k)) && !(was & (1 << k))) S.q.push({ key: p.key, name: p.name, uid: u, who: owner }); });

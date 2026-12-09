@@ -26,32 +26,33 @@ const act = (S, s, a) => R.act(S, s, a);
 // ---------- the pets and colors
 {
 	A(R.PETS.length === 49 && R.PETS[41].name === 'Skyshell' && R.PETS[0].name === 'Beeza' && R.PETS[0].by === 'Kai' && R.PETS.every((p) => p.c.length === 2 && p.c.every((c) => R.COLORS.includes(c)) && p.by && p.name), '49 Pets from the sheet (the 42 Starters, then the 7 new Gen 3 Pets), each with its artist and 2 colors of the 8');
-	const m = (a, b, o) => R.mix(a, b, o || {});
+	const m = (a, b, o) => R.mix(a, b, o || {}), m2 = (a, b) => R.mix(a, b, {}, 2);
 	A(m('R', 'Y').c === 'O' && m('Y', 'B').c === 'G' && m('R', 'B').c === 'P' && m('R', 'R').c === 'R', 'the rulebook\'s mixes: red + yellow = orange, yellow + blue = green, red + red = red');
 	// (regression, the game's maker 2026-11-29: "there's no way to mix red, yellow or blue; the Pet must have both of its
 	// colors matching". Rules rev 1 let two secondaries make the primary between them.)
 	A(['OG', 'GP', 'OP', 'GO', 'PG', 'PO'].every((x) => m(x[0], x[1]).c === null && !m(x[0], x[1]).wipe), 'two secondaries make no Canvas color: orange + green is not yellow, green + purple is not blue, orange + purple is not red');
 	A(['R', 'Y', 'B'].every((p) => R.COLORS.filter((a) => R.COLORS.filter((b) => m(a, b).c === p).length).join('') === p), 'red, yellow and blue come only from 2 of the same');
-	A(R.RP_RULES_REV === 2 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
+	A(R.RP_RULES_REV === 3 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
 	{
 		const palee = R.PETS.find((p) => p.name === 'Palee'), mates = R.PETS.filter((p) => p !== palee).slice(0, 2).map((p) => p.id);
 		A(palee.c.slice().sort().join('') === 'OP', 'Palee is printed orange + purple');
 		const setupOf = () => ({ seed: 'rev', seats: [{ name: 'A', pets: [palee.id, ...mates] }, { name: 'B', pets: R.PETS.slice(10, 13).map((p) => p.id) }] });
 		const fresh = setupOf(), now = R.newMatch(fresh), uid = Object.keys(now.pets).find((u) => now.pets[u].id === palee.id);
 		const old = R.replay({ setup: setupOf(), actions: [] }), stamped = R.replay({ setup: { ...setupOf(), rev: 2 }, actions: [] });
-		A(now.rev === 2 && fresh.rev === 2 && R.trueColor(now, uid).c === null, 'a new match is stamped rev 2 (so its recipe replays on it): Palee (orange + purple) has no Canvas color');
+		A(now.rev === 3 && fresh.rev === 3 && R.trueColor(now, uid).c === null, 'a new match is stamped rev 3 (so its recipe replays on it): Palee (orange + purple) has no Canvas color');
 		A(old.rev === 1 && R.trueColor(old, uid).c === 'R' && stamped.rev === 2 && R.trueColor(stamped, uid).c === null, 'a recorded match with no rules rev replays on rev 1 (Palee red, as it was played); one stamped rev 2 replays on rev 2');
 		A(R.fromView(R.view(old, null)).rev === 1, 'a match keeps its rev through view / fromView (spectating, online)');
 	}
-	// (the game's maker, 2026-11-29: two secondaries "can go in the spot of either of their colors")
-	A(J(m('O', 'P').cs) === J(['O', 'P']) && J(m('P', 'O').cs) === J(['O', 'P']) && J(m('G', 'O').cs) === J(['O', 'G']) && J(m('P', 'G').cs) === J(['G', 'P']) && /orange or purple/.test(m('O', 'P').name), 'two secondaries: either spot (cs lists both, in wheel order)');
+	// (rules rev 2, the game's maker 2026-11-29: two secondaries "can go in the spot of either of their colors". A match
+	// recorded then still plays so.)
+	A(J(m2('O', 'P').cs) === J(['O', 'P']) && J(m2('P', 'O').cs) === J(['O', 'P']) && J(m2('G', 'O').cs) === J(['O', 'G']) && J(m2('P', 'G').cs) === J(['G', 'P']) && /orange or purple/.test(m2('O', 'P').name), 'rules rev 2: two secondaries, either spot (cs lists both, in wheel order)');
 	A(J(m('R', 'Y').cs) === J(['O']) && J(m('R', 'O').cs) === J([]) && J(m('Y', 'Y').cs) === J(['Y']) && J(m('R', 'G').cs) === J([]) && J(R.mix('O', 'P', {}, 1).cs) === J(['R']), 'every other mix: its one spot, or none; rev 1: the old single color');
 	{
-		const S = match(['Palee', 'Mia', 'Poppy'], ['Beeza', 'Sunset', 'Cosmo']);
+		const S = R.newMatch({ seed: 't', rev: 2, seats: [{ name: 'Ann', pets: ['Palee', 'Mia', 'Poppy'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Sunset', 'Cosmo'].map(id) }] });
 		const kO = R.PETS.find((p) => p.name === 'Palee').c.indexOf('O'), kP = 1 - kO;
 		turnOf(S, 'a', ['G']);
 		const moves = R.legal(S, 'a').filter((a) => a.t === 'move' && a.pet === 'a0');
-		A(J(moves) === J([{ t: 'move', pet: 'a0', to: 'O' }, { t: 'move', pet: 'a0', to: 'P' }]), 'Palee (orange + purple) has 2 moves: to the orange spot and to the purple spot', moves);
+		A(S.rev === 2 && J(moves) === J([{ t: 'move', pet: 'a0', to: 'O' }, { t: 'move', pet: 'a0', to: 'P' }]), 'a rev 2 match: Palee (orange + purple) has 2 moves, to the orange spot and to the purple spot', moves);
 		A(/choose its spot/.test(act(S, 'a', { t: 'move', pet: 'a0' }) || '') && /can't go/.test(act(S, 'a', { t: 'move', pet: 'a0', to: 'R' }) || ''), 'a move must say which of the 2 (and not some other spot)');
 		A(R.isColor(S, 'a0', 'O') && R.isColor(S, 'a0', 'P') && !R.isColor(S, 'a0', 'R'), 'off the Canvas it counts as both of its colors');
 		A(act(S, 'a', { t: 'move', pet: 'a0', to: 'P' }) === null && S.canvas.P.includes('a0') && R.isColor(S, 'a0', 'P') && !R.isColor(S, 'a0', 'O'), 'moved to purple: it sits on the purple spot and counts as purple');
@@ -62,8 +63,35 @@ const act = (S, s, a) => R.act(S, s, a);
 		const V = R.view(S, 'a');
 		A(J(V.pets.a0.spots) === J(['O', 'G']) && V.pets.a0.color === null, 'the view lists its 2 spots');
 	}
+	// (RULES REV 3, the game's maker on a call 2026-12-08: only the blends "in the right colors" go to the Canvas; "if it
+	// was green in the green spot but you add orange it becomes olive and moves back to the palette". And his words:
+	// one color is a swatch, two together are a blend, each with a name.)
+	A(['OP', 'OG', 'GP'].every((x) => J(m(x[0], x[1]).cs) === J([]) && J(m(x[1], x[0]).cs) === J([]) && m(x[0], x[1]).c === null && !m(x[0], x[1]).wipe), 'rules rev 3: two secondaries have no Canvas spot at all');
+	A(m('O', 'G').name === 'Olive' && m('P', 'O').name === 'Russet' && m('G', 'P').name === 'Slate' && m('O', 'Y').name === 'Saffron' && m('W', 'B').name === 'Sky' && m('K', 'B').name === 'Midnight' && m('R', 'Y').name === 'Orange' && m('Y', 'Y').name === 'Yellow', 'a mix is called by its blend\'s name (Olive, Russet, Slate, Saffron, Sky, Midnight; red + yellow is Orange)');
+	{
+		const all = R.COLORS.flatMap((a) => R.COLORS.map((b) => [a, b])), named = all.filter(([a, b]) => R.blendName(a, b));
+		const toCanvas = Object.keys(R.BLEND).filter((k) => !R.mix(k[0], k[1]).wipe && R.mix(k[0], k[1]).c).sort();
+		A(named.length === 64 - 6 && R.blendName('W', 'W') === 'White' && Object.keys(R.BLEND).length === 33 && all.every(([a, b]) => R.blendName(a, b) === R.blendName(b, a)) && R.blendKey('W', 'B') === 'BW' && R.blendKey('Y', 'O') === 'OY', 'every pair of swatches but the 3 rainbow opposites has a blend name, either way round (33 blends)', [named.length, Object.keys(R.BLEND).length]);
+		A(J(toCanvas) === J(['BB', 'GG', 'OO', 'PP', 'RB', 'RR', 'RY', 'YB', 'YY']) && toCanvas.every((k) => R.WHEEL.map((c) => R.COLOR_NAME[c]).includes(R.BLEND[k].toLowerCase())), 'only the 9 blends named for a Canvas color go to the Canvas: 2 of the same, and Orange, Green, Purple', toCanvas);
+	}
+	{
+		const S = match(['Palee', 'Cookie Man', 'Poppy'], ['Beeza', 'Sunset', 'Cosmo']);
+		turnOf(S, 'a', ['G', 'G', 'O']);
+		A(S.rev === 3 && R.legal(S, 'a').filter((a) => a.t === 'move' && a.pet === 'a0').length === 0 && /Russet/.test(act(S, 'a', { t: 'move', pet: 'a0', to: 'O' }) || ''), 'Palee (orange + purple: Russet) cannot move to the Canvas, to either spot');
+		A(!R.isColor(S, 'a0', 'O') && !R.isColor(S, 'a0', 'P'), 'and is neither orange nor purple');
+		// the maker's own example: a green Pet in the green spot gets an orange
+		act(S, 'a', { t: 'paint', pet: 'a1', slot: 0, card: card(S, 'a', 'G') }); turnOf(S, 'a', ['G', 'O']);
+		act(S, 'a', { t: 'paint', pet: 'a1', slot: 1, card: card(S, 'a', 'G') });
+		A(act(S, 'a', { t: 'move', pet: 'a1' }) === null && S.canvas.G.includes('a1'), 'Cookie Man painted green + green moves to the green spot');
+		turnOf(S, 'a', ['O']); act(S, 'a', { t: 'paint', pet: 'a1', slot: 0, card: card(S, 'a', 'O') });
+		const w = R.whereIs(S, 'a1'), V = R.view(S, 'a');
+		A(!S.canvas.G.includes('a1') && !S.canvas.O.includes('a1') && w.zone === 'palette' && R.trueColor(S, 'a1').name === 'Olive', 'then painted orange: it is Olive, and goes back to its Palette (not to the orange spot)', w);
+		A(J(V.pets.a1.spots) === J([]) && V.pets.a1.color === null, 'the view gives it no spot');
+	}
 	A(['RG', 'OB', 'YP', 'WK'].every((x) => m(x[0], x[1]).wipe && m(x[1], x[0]).wipe), 'Opposite Colors (R-G, O-B, Y-P, white-black) mix to a wipe-out');
-	A(m('R', 'O').c === null && !m('R', 'O').wipe && /red-orange/.test(m('R', 'O').name) && m('R', 'W').c === null && m('W', 'W').c === null && m('K', 'K').c === null, 'next to each other, or with white or black: no Canvas color');
+	// (regression, the game's maker 2026-12-08: "black/black or white/white also wipe out the pet")
+	A(m('W', 'W').wipe && m('K', 'K').wipe && !m2('W', 'W').wipe && !m2('K', 'K').wipe && R.COLORS.flatMap((a) => R.COLORS.map((b) => a + b)).filter((x) => m(x[0], x[1]).wipe).length === 10, 'rules rev 3: 2 whites and 2 blacks wipe too (10 wiping pairs in all); a rev 2 match plays them as it did');
+	A(m('R', 'O').c === null && !m('R', 'O').wipe && m('R', 'O').name === 'Scarlet' && m('R', 'W').c === null && m('K', 'R').c === null, 'next to each other, or with white or black: no Canvas color');
 	A(m('R', 'W', { whiteClear: true }).c === 'R' && m('W', 'K', { whiteClear: true }).wipe, 'White = No Color: red + white = red; black + white still wipes');
 }
 // ---------- set-up
@@ -83,7 +111,7 @@ const act = (S, s, a) => R.act(S, s, a);
 	const S = match(['Mia', 'Furball', 'Poppy'], ['Chicky', 'Perica', 'Fuki']);   // Mia: yellow + white
 	turnOf(S, 'a', ['B', 'Y', 'N']);
 	const mia = 'a0';
-	A(R.trueColor(S, mia).c === null && /light yellow/.test(R.trueColor(S, mia).name), 'Mia (yellow + white) is light yellow: no Canvas color');
+	A(R.trueColor(S, mia).c === null && R.trueColor(S, mia).name === 'Buttermilk', 'Mia (yellow + white) is Buttermilk: no Canvas color');
 	A(act(S, 'a', { t: 'paint', pet: 'b0', slot: 0, card: card(S, 'a', 'B') }) === 'you can only paint your own Pets', 'you can only paint your own Pets');
 	A(act(S, 'a', { t: 'paint', pet: mia, slot: 0, card: card(S, 'a', 'N') }) === 'a Newspaper is not a color', 'a Newspaper is not a color');
 	A(act(S, 'b', { t: 'paint', pet: 'b0', slot: 0, card: R.playerOf(S, 'b').hand[0] }) === 'it is not your turn', 'not on another player\'s turn');
@@ -141,9 +169,9 @@ const act = (S, s, a) => R.act(S, s, a);
 	turnOf(T, 'a', []); act(T, 'a', { t: 'move', pet: 'a0' }); act(T, 'a', { t: 'extra', pet: 'a3', spot: 0 });
 	turnOf(T, 'b', ['O']); act(T, 'b', { t: 'paint', pet: 'b1', slot: 0, card: card(T, 'b', 'O') });   // Perica: an orange card on her green: orange + blue... (a wipe for her?)
 	A(R.whereIs(T, 'b1').zone === 'wiped' && R.playerOf(T, 'b').scrap.length === 1, 'painting orange over Perica\'s green makes her orange + blue: Opposite Colors, she is wiped out and the card is scrapped');
-	turnOf(T, 'b', ['W']); act(T, 'b', { t: 'paint', pet: 'b2', slot: 0, card: card(T, 'b', 'W') });   // Fuki: blue + white, white on blue: white + white
+	turnOf(T, 'b', ['W']); act(T, 'b', { t: 'paint', pet: 'b0', slot: 0, card: card(T, 'b', 'W') });   // Fluffy: white over her red (Fuki, blue + white, would be 2 whites: a wipe-out since rules rev 3)
 	turnOf(T, 'b', []);
-	A(act(T, 'b', { t: 'throw', from: 'b2', slot: 0, to: 'a0', toSlot: 0 }) === null && R.whereIs(T, 'a0').zone === 'palette' && T.players[0].palette.map((s) => s.length).join() === '2,1,1' && T.players[0].palette[0].join() === 'a3,a0', 'Sunset splatted white (light orange: no spot) goes back to a full Palette and covers a spot (all level: the leftmost)', T.players[0].palette);
+	A(act(T, 'b', { t: 'throw', from: 'b0', slot: 0, to: 'a0', toSlot: 0 }) === null && R.whereIs(T, 'a0').zone === 'palette' && T.players[0].palette.map((s) => s.length).join() === '2,1,1' && T.players[0].palette[0].join() === 'a3,a0', 'Sunset splatted white (Buttermilk: no spot) goes back to a full Palette and covers a spot (all level: the leftmost)', T.players[0].palette);
 }
 // ---------- wipe-outs: whose scrap pile
 {
