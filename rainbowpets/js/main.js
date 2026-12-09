@@ -10,7 +10,7 @@ import * as R from './rules.js';
 import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
-import { petSvg, petPic, cardUrl, colorUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
+import { petSvg, petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
@@ -358,6 +358,9 @@ const spotsOf = (pv) => pv.spots || (pv.color ? [pv.color] : []);
 // give your opponent time to respond by playing newspaper"). A throw is announced and the table is held as it was for
 // THROW_MS; then what came of it is shown. It is the same wait whether or not anybody holds a Newspaper, so the wait
 // tells the thrower nothing. The painter who IS asked sees the question at once, with the same time on it (newspaperAsk).
+// Where each Canvas spot is on the maker's Canvas mat: its middle (% across, % down) and how its card slot is turned.
+// (his slots at the sides lie 60 degrees over, their feet toward the middle of the mat)
+const MAT_SPOT = Object.freeze({ R: [50, 20.1, 0], O: [81.4, 27.8, 60], Y: [81.4, 71.9, -60], G: [50, 80, 0], B: [18.6, 71.9, 60], P: [18.6, 27.8, -60] });
 const THROW_MS = 4000;
 const throwMs = () => (window.__rpets && window.__rpets.newsMs) || window.__rpThrowMs || THROW_MS;   // (the tests shorten it)
 let flightUntil = 0, flightTimer = null, flownN = -1;
@@ -413,12 +416,13 @@ function render(V) {
 	for (const P of others) rivals.appendChild(board(V, P, legal, true));
 	T.appendChild(rivals);
 	// the Canvas
-	const cw = h('div', 'rp-canvas-wrap'), cv = h('div', 'rp-canvas');
-	cv.appendChild(h('div', 'rp-wheel'));
-	R.WHEEL.forEach((c, i) => {
-		const ang = (-90 + i * 60) * Math.PI / 180, x = 50 + Math.cos(ang) * 34, y = 50 + Math.sin(ang) * 34;   // (radius 34%: six spots 24% wide fit inside the square)
+	// (the maker's Canvas mat is the Canvas: each spot sits on its card slot there, turned as he drew it)
+	const cw = h('div', 'rp-canvas-wrap'), cv = h('div', 'rp-canvas mat');
+	cv.style.backgroundImage = `url("${matUrl('canvas_mat')}")`;
+	R.WHEEL.forEach((c) => {
+		const [x, y, turn] = MAT_SPOT[c];
 		const spot = h('div', 'rp-cspot');
-		spot.style.left = x + '%'; spot.style.top = y + '%'; spot.style.setProperty('--spot', CH[c]);
+		spot.style.left = x + '%'; spot.style.top = y + '%'; spot.style.setProperty('--spot', CH[c]); spot.style.setProperty('--turn', turn + 'deg');
 		spot.dataset.spot = c;
 		const stack = V.canvas[c], topUid = stack[stack.length - 1];
 		if (topUid) { spot.classList.add('has-pet'); spot.appendChild(petNode(V, topUid, legal, 'sm')); }
@@ -510,7 +514,8 @@ function board(V, P, legal, small) {
 	if (P.shown && !isYou(V, P.seat)) head.appendChild(h('span', 'rp-shown', '<span class="muted">hand shown:</span> ' + (P.shown.length ? P.shown.map((c) => (c === 'N' ? '📰' : dot(c))).join('') : 'empty')));
 	b.appendChild(head);
 	if (!small || true) {
-		const pal = h('div', 'rp-palette');
+		const pal = h('div', 'rp-palette mat');   // (the maker's Palette mat lies under the 3 spots, on a screen with room for it)
+		pal.style.setProperty('--mat', `url("${matUrl('palette_mat')}")`);
 		P.palette.forEach((st, i) => {
 			const box = h('div', 'rp-spotbox');
 			if (st.length) { box.appendChild(petNode(V, st[st.length - 1], legal, small ? 'sm' : '')); if (st.length > 1) box.appendChild(h('span', 'rp-under', '+' + (st.length - 1))); }

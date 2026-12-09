@@ -19,6 +19,8 @@ export const FILE_NAME = { lightningball: 'Lightning Ball', sevensister: 'Seven 
 export const COLOR_FILE = { Red: 'R', Orange: 'O', Yellow: 'Y', Green: 'G', Blue: 'B', Purple: 'P', White: 'W', Black: 'K', Newspaper: 'N', 'Color.Back': 'back' };
 export const CARD_W = 420, ART_W = 260, COLOR_W = CARD_W / 2;
 // (where the drawing is on a 825 x 1125 card: inside its frame)
+// (the part of each mat the table shows: left, top, width, height, as fractions of the file)
+export const MAT_CUT = { canvas: [268 / 2000, 58 / 1294, 1464 / 2000, 1178 / 1294], palette: [470 / 2000, 40 / 1294, 1250 / 2000, 660 / 1294] };
 export const ART_BOX = { left: 100, top: 186, width: 626, height: 364 };
 
 /** "Banini.2.jpg" -> { name: 'banini', form: 2 }; "Beeza.jpg" -> { name: 'beeza', form: 1 }; not a card -> null. */
@@ -60,6 +62,13 @@ if (isMain) {
 	for (const f of fs.readdirSync(path.join(SRC, 'colors')).sort()) {
 		const c = COLOR_FILE[f.replace(/\.png$/i, '')];
 		if (c) await put(sharp(path.join(SRC, 'colors', f)).resize({ width: COLOR_W }), path.join(OUT, 'colors', c + '.webp'), 82);
+	}
+	// the table's own cuts of the mats (fractions of the file): the Canvas mat without its black surround, and the Palette
+	// mat's palette, from its name down to the foot of its 3 card slots
+	for (const [f, to, w, box] of [['Canvas.png', 'canvas_mat.webp', 1100, MAT_CUT.canvas], ['Palette.jpg', 'palette_mat.webp', 900, MAT_CUT.palette]]) {
+		const src = path.join(SRC, 'mats', f); if (!fs.existsSync(src)) continue;
+		const m = await sharp(src).metadata();
+		await put(sharp(src).extract({ left: Math.round(box[0] * m.width), top: Math.round(box[1] * m.height), width: Math.round(box[2] * m.width), height: Math.round(box[3] * m.height) }).resize({ width: w }), path.join(OUT, 'mats', to), 74);
 	}
 	for (const [f, to, w] of [['Canvas.png', 'canvas.webp', 1200], ['Palette.jpg', 'palette.webp', 1200]]) if (fs.existsSync(path.join(SRC, 'mats', f))) await put(sharp(path.join(SRC, 'mats', f)).resize({ width: w }), path.join(OUT, 'mats', to), 72);
 	const sorted = Object.fromEntries(Object.keys(list).sort((a, b) => +a.slice(1) - +b.slice(1)).map((k) => [k, list[k]]));
