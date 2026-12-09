@@ -111,8 +111,15 @@ try {
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		await t.click('.b-quick');
 		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 49, 'Quick Match: the 49 Pets to pick from');
+		// (the game's maker, 2026-12-08: "it lets him pick 5 pets but it is supposed to be a team of 6")
+		for (let i = 0; i < 5; i++) await t.page.evaluate((k) => document.querySelectorAll('.rp-pick')[k].click(), i);
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 5 && document.querySelector('.b-start').disabled && /5 of 6 picked/.test(document.querySelector('.rp-pickbar').textContent)), '5 Pets picked: Start is not ready, a team is 6');
+		await t.page.evaluate(() => document.querySelectorAll('.rp-pick')[5].click());
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 6 && !document.querySelector('.b-start').disabled), 'the 6th picked: Start is ready');
+		await t.page.evaluate(() => document.querySelectorAll('.rp-pick')[6].click());
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 6), 'a 7th cannot be added');
 		await t.click('.b-random');
-		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 4 && !document.querySelector('.b-start').disabled), 'Random picks 4; Start is ready');
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 6 && !document.querySelector('.b-start').disabled), 'Random picks 6; Start is ready');
 		await t.click('.b-start');
 		A(await waitFor(() => t.has('.rp-canvas'), 4000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-cspot').length)) === 6, 'the table: the Canvas with its 6 spots');
 		A(await t.page.evaluate(() => window.__rpets.view().players.length === 2 && window.__rpets.view().players[1].cpu === 'normal'), 'against 1 computer painter (normal), as chosen');
@@ -199,6 +206,30 @@ try {
 		const d = await t.page.evaluate(() => ({ here: document.querySelectorAll('.b-move-here').length, btns: document.querySelectorAll('.b-move').length, info: document.querySelector('.rp-info').textContent }));
 		A(d.here === 0 && d.btns === 0 && /Russet/.test(d.info) && /No Canvas spot is that blend/.test(d.info), 'Palee picked: no spot says "Move here", no Move button, and its card says Russet has no spot', d);
 		A(!t.errors.length, 'no page errors (rev 3)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// ---------------- 2 cards of one color in hand: either can be painted (the game's maker, 2026-12-08: he picked a card
+	// and was told it could not be painted, before he had painted. legal() names a paint once for each color.)
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		const reds = await t.page.evaluate(() => {
+			const S = window.__rpets.M.S, P = S.players[0];
+			for (const c of P.hand.slice()) { P.hand.splice(P.hand.indexOf(c), 1); P.deck.unshift(c); }
+			for (let i = 0; i < 2; i++) { const k = P.deck.findIndex((c) => S.cards[c].c === 'R'); P.hand.push(P.deck.splice(k, 1)[0]); }
+			window.__rpets.refresh();
+			return P.hand.slice();
+		});
+		for (const [i, id] of reds.entries()) {
+			await t.click(`.rp-card[data-card="${id}"]`);
+			const d = await t.page.evaluate(() => ({ hint: document.querySelector('.rp-hint').textContent, rings: document.querySelectorAll('.rp-sym.is-target').length }));
+			A(/color symbol/.test(d.hint) && !/cannot be painted/.test(d.hint) && d.rings > 0, `2 reds in hand, the ${i ? 'second' : 'first'} picked: its symbols are ringed and the hint says to pick one`, d);
+			if (!i) await t.click(`.rp-card[data-card="${id}"]`);   // (put it down again)
+		}
+		await t.click('.rp-sym[data-sym="a0:0"]');
+		const after = await t.page.evaluate((id) => { const S = window.__rpets.M.S; return { used: !!S.used.paint, on: S.pets.a0.slots[0].includes(id), hand: S.players[0].hand.length }; }, reds[1]);
+		A(after.used && after.on && after.hand === 1, 'and the second red is the card that is painted (the first stays in hand)', after);
+		A(!t.errors.length, 'no page errors (2 of a color)', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- the table's help: what a paint would make, where a Pet can go, whose Pet is on the Canvas, the color guide

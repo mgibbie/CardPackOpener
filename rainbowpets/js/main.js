@@ -183,28 +183,28 @@ function howTo(back = menu) {
 }
 
 // ------------------------------------------------------------------ choosing a team
-/** The team picker: 3 to 5 Pets (the first 3 start on the Palette). go(team) when ready. */
+/** The team picker: a team of 6 Pets (the first 3 start on the Palette, the other 3 are Extra Pets). go(team) when ready. */
 function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start' } = {}) {
-	let team = SV.lastTeam().filter((id) => R.petById(id));
+	let team = SV.lastTeam().filter((id) => R.petById(id)).slice(0, R.TEAM_SIZE);
 	const grid = h('div', 'rp-picker'), count = h('div', 'rp-banner');
 	const draw = () => {
 		grid.innerHTML = '';
 		for (const p of R.PETS) {
 			const k = team.indexOf(p.id), m = R.mix(p.c[0], p.c[1]);
 			const b = petCard({ uid: p.id, id: p.id, name: p.name, by: p.by, colors: p.c.slice(), stacks: [0, 0], color: m.c, hue: m.hex, shade: m.name }, 'sm rp-nav rp-pick' + (k >= 0 ? ' is-sel' : ''), () => {
-				team = k >= 0 ? team.filter((x) => x !== p.id) : team.length < R.TEAM_MAX ? [...team, p.id] : team;
+				team = k >= 0 ? team.filter((x) => x !== p.id) : team.length < R.TEAM_SIZE ? [...team, p.id] : team;
 				draw();
 			});
 			if (k >= 0) b.appendChild(h('span', 'rp-order', String(k + 1)));
 			if (p.powers) { b.appendChild(h('span', 'rp-bolt', '⚡')); b.title += ' · powers: ' + p.powers.map((x) => x.name).join(', ') + (p.alt ? ' · transforms into ' + p.alt.name : ''); }
 			grid.appendChild(b);
 		}
-		count.textContent = `${team.length} picked · ${R.TEAM_MIN} to ${R.TEAM_MAX}: the first 3 start on your Palette, the rest wait as Extra Pets`;
-		startB.disabled = team.length < R.TEAM_MIN;
+		count.textContent = `${team.length} of ${R.TEAM_SIZE} picked · a team is ${R.TEAM_SIZE} Pets: the first 3 start on your Palette, the other 3 wait as Extra Pets`;
+		startB.disabled = team.length !== R.TEAM_SIZE;
 	};
-	const startB = btn(startLabel, 'green b-start', () => { if (team.length < R.TEAM_MIN) return; SV.saveTeam(team); go(team); });
+	const startB = btn(startLabel, 'green b-start', () => { if (team.length !== R.TEAM_SIZE) return; SV.saveTeam(team); go(team); });
 	const row = h('div', 'rp-row');
-	row.append(btn('Random', 'orange b-random', () => { const pool = R.PETS.map((p) => p.id); team = []; while (team.length < 4) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; team.push(x); } draw(); }), btn('Back', 'grey b-back', back), startB);
+	row.append(btn('Random', 'orange b-random', () => { const pool = R.PETS.map((p) => p.id); team = []; while (team.length < R.TEAM_SIZE) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; team.push(x); } draw(); }), btn('Back', 'grey b-back', back), startB);
 	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
 	screen(title, [extra, pickBar, grid]);
 	draw();
@@ -234,7 +234,7 @@ function quickSetup() {
 		startLocal({ seed: 'q' + Date.now().toString(36), seats, opts: { ...quick.opts }, ...(tag ? { tagTeam: true } : {}) }, { mode: 'quick' });
 	}, { extra: box });
 }
-function randomTeam(used, n = 4) {
+function randomTeam(used, n = R.TEAM_SIZE) {
 	const pool = R.PETS.map((p) => p.id).filter((x) => !used.has(x)), out = [];
 	while (out.length < n && pool.length) { const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; out.push(x); used.add(x); }
 	return out;
@@ -491,9 +491,20 @@ function board(V, P, legal, small) {
 	}
 	return b;
 }
+/**
+ * The legal paint / heal for the card that is PICKED. rules.js legal() lists a paint once for each COLOR in the hand (the
+ * first card of it), so with 2 reds in hand only one of them is named: the other red is as good, and is the one played.
+ * (Bug, the game's maker 2026-12-08: he picked his second card of a color and was told it "cannot be painted now".)
+ */
+function forPicked(V, legal, test) {
+	if (!sel || sel.k !== 'card') return null;
+	const me = V.players.find((p) => p.seat === V.me), col = (id) => ((me && me.hand || []).find((c) => c.id === id) || {}).c;
+	const a = legal.find((x) => test(x) && (x.card === sel.card || (col(x.card) && col(x.card) === col(sel.card))));
+	return a ? { ...a, card: sel.card } : null;
+}
 function chip(V, u, legal, wiped) {
 	const pv = V.pets[u], mine = isAlly(V, pv.owner);
-	const healCard = sel && sel.k === 'card' && legal.find((a) => a.t === 'heal' && a.pet === u && a.card === sel.card);
+	const healCard = forPicked(V, legal, (a) => a.t === 'heal' && a.pet === u);
 	const c = h('button', 'rp-chip rp-nav' + (wiped ? ' wiped' : '') + (sel && sel.k === 'extra' && sel.uid === u ? ' is-sel' : '') + (healCard ? ' is-target' : ''), petSvg(R.petById(pv.id).n, pv.hue, { wiped, size: 26 }) + esc(pv.name));
 	c.type = 'button'; c.dataset.uid = u;
 	c.addEventListener('click', () => {
@@ -508,7 +519,7 @@ function chip(V, u, legal, wiped) {
 /** A Pet on the table: a card whose symbols are buttons when they can be painted, thrown from or thrown at. */
 function petNode(V, uid, legal, size) {
 	const pv = V.pets[uid], mine = isAlly(V, pv.owner);
-	const paintTo = (k) => sel && sel.k === 'card' && legal.find((a) => a.t === 'paint' && a.pet === uid && a.slot === k && a.card === sel.card);
+	const paintTo = (k) => forPicked(V, legal, (a) => a.t === 'paint' && a.pet === uid && a.slot === k);
 	const throwTo = (k) => sel && sel.k === 'throw' && legal.find((a) => a.t === 'throw' && a.from === sel.from && a.slot === sel.slot && a.to === uid && a.toSlot === k);
 	const throwFrom = (k) => mine && legal.some((a) => a.t === 'throw' && a.from === uid && a.slot === k);
 	// (the color in hand, or about to be thrown: each ringed symbol shows what the Pet would become, a wipe-out in red)
@@ -580,7 +591,7 @@ function hint(V, legal) {
 	if (V.choice) return V.choice.seat === V.me ? V.choice.prompt : `Waiting: ${seatName(V, V.choice.seat)} is choosing for ${V.choice.name}`;
 	if (V.pending) return V.pending.ask === V.me ? 'A throw is coming: use a Newspaper?' : `Waiting: ${seatName(V, V.pending.ask)} may block a throw`;
 	if (V.cur !== V.me) return isPartner(V, V.cur) ? `Your partner ${seatName(V, V.cur)} is playing…` : `${seatName(V, V.cur)} is playing…`;
-	if (sel && sel.k === 'card') return legal.some((a) => (a.t === 'paint' || a.t === 'heal') && a.card === sel.card) ? 'Now pick a color symbol on 1 of your Pets (green rings).' : 'That card cannot be painted now.';
+	if (sel && sel.k === 'card') return forPicked(V, legal, (a) => a.t === 'paint' || a.t === 'heal') ? 'Now pick a color symbol on 1 of your Pets (green rings).' : 'That card cannot be painted now.';
 	if (sel && sel.k === 'throw') return 'Throw it at which symbol? (green rings)';
 	if (sel && sel.k === 'extra') return 'Put it on an open Palette spot.';
 	if (sel && sel.k === 'pet') return legal.some((a) => a.t === 'move' && a.pet === sel.uid) ? 'Move it to the Canvas, or pick a yellow-ringed symbol to throw from.' : 'A yellow-ringed symbol can throw its color.';
@@ -705,7 +716,7 @@ const RPVP = 1;   // (server/rpets_pvp.mjs RPVP_PROTOCOL)
 let lobby = null, pollT = null;
 function stopOnline() { clearTimeout(pollT); pollT = null; }
 async function onlineScreen() {
-	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-credit', 'Sign in with the top bar to play friends online. Each player brings 3 to 5 Pets; the server deals, keeps everyone\'s hand secret, and plays any computer seats.'), btn('Back', 'grey b-back', menu)]); return; }
+	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-credit', 'Sign in with the top bar to play friends online. Each player brings a team of 6 Pets; the server deals, keeps everyone\'s hand secret, and plays any computer seats.'), btn('Back', 'grey b-back', menu)]); return; }
 	const r = await net.call('rpvp-mine', { pv: RPVP }).catch(() => ({}));
 	if (r && r.lobby) { lobby = r.lobby; lobbyScreen(); return; }
 	const o = { size: 2, cpus: 0, level: 'normal', opts: {}, tag: false, split: 'together' };

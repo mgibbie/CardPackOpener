@@ -42,7 +42,9 @@ try {
 	const TEAM = { ann: ['p1', 'p2', 'p3', 'p4'], bob: ['p10', 'p11', 'p12'], cyd: ['p20', 'p21', 'p22'] };
 
 	// ---------- what the page may send
-	A(cleanTeam(['p1', 'p2', 'p3']) && !cleanTeam(['p1', 'p2']) && !cleanTeam(['p1', 'p1', 'p2']) && !cleanTeam(['p1', 'p2', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 5 Pets of the 42, none twice');
+	A(cleanTeam(['p1', 'p2', 'p3']) && !cleanTeam(['p1', 'p2']) && !cleanTeam(['p1', 'p1', 'p2']) && !cleanTeam(['p1', 'p2', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 6 Pets, none twice');
+	// (the game's maker, 2026-12-08: a team is 6 Pets)
+	A(R.TEAM_SIZE === 6 && cleanTeam(['p1', 'p2', 'p3', 'p4', 'p5', 'p6']).length === 6 && cleanTeam(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']).length === 6, 'a team of 6 is taken whole (a 7th Pet is dropped)');
 	A((({ t, pet, slot, card, evil }) => t === 'paint' && pet === 'a0' && slot === 1 && card === 'a12' && evil === undefined)(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })) && Object.keys(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })).length === 4 && cleanAction({ t: 'nuke' }) === null && cleanAction({ t: 'paint', slot: 99 }).slot === undefined, 'an action is kept to the fields the engine reads');
 
 	// ---------- the lobby
@@ -63,7 +65,7 @@ try {
 	r = await ann.call('rpvp-start', { id: lid });
 	A(r.lobby && r.lobby.started, 'everyone ready: the match starts', r);
 	const m = row('rpvp:' + lid).m;
-	A(m.setup.seats.length === 3 && m.setup.seats[2].cpu === 'easy' && m.setup.seats[2].pets.length === 4 && m.setup.seats[2].pets.every((p) => !TEAM.ann.includes(p) && !TEAM.bob.includes(p)), 'the computer painter gets 4 Pets nobody else has');
+	A(m.setup.seats.length === 3 && m.setup.seats[2].cpu === 'easy' && m.setup.seats[2].pets.length === R.TEAM_SIZE && m.setup.seats[2].pets.every((p) => !TEAM.ann.includes(p) && !TEAM.bob.includes(p)), 'the computer painter gets a team of 6 Pets nobody else has');
 
 	// ---------- the match the server plays
 	const sa = (await ann.call('rpvp-sync', { id: lid, n: -1 })).match, sb = (await bob.call('rpvp-sync', { id: lid, n: -1 })).match;

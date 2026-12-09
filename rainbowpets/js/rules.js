@@ -62,7 +62,11 @@ export const COLOR_HEX = Object.freeze({ R: '#e8403a', O: '#f28c28', Y: '#f5d02f
 export const OPPOSITE = Object.freeze({ R: 'G', G: 'R', O: 'B', B: 'O', Y: 'P', P: 'Y', W: 'K', K: 'W' });
 export const SEATS = Object.freeze(['a', 'b', 'c', 'd']);
 export const PALETTE = 3, HAND_START = 3, ACTIONS = Object.freeze(['paint', 'move', 'throw']);
-export const TEAM_MIN = 3, TEAM_MAX = 5, STALL_ROUNDS = 2, LATE_ROUNDS = 10;
+// A TEAM IS 6 PETS (the game's maker, 2026-12-08: "it lets him pick 5 pets but it is supposed to be a team of 6"): 3 on the
+// Palette, 3 Extra Pets, as the Palette mat draws them. TEAM_SIZE is what a player picks; the engine still takes 3 to 6
+// (the Painter's Path's small teams, and matches recorded with 3 to 5).
+export const TEAM_SIZE = 6;
+export const TEAM_MIN = 3, TEAM_MAX = 6, STALL_ROUNDS = 2, LATE_ROUNDS = 10;
 export const DECK = Object.freeze({ R: 4, O: 4, Y: 4, G: 4, B: 4, P: 4, W: 2, K: 2, N: 2 });   // N: a Newspaper
 export const OPTIONS = Object.freeze({
 	powers: { name: 'Pet Powers', say: 'The full game: a Pet\'s powers turn on when it is the blend on their banner.' },
@@ -125,7 +129,7 @@ function mix1(a, b, opts, rev) {
 
 // ---------------------------------------------------------------- a match
 /**
- * setup: { seed, seats: [{ name, pets: [pet id] (3 to 5; the first 3 start on the Palette), cpu?: 'easy' | 'normal' }]
+ * setup: { seed, seats: [{ name, pets: [pet id] (3 to 6, a player's own team is 6; the first 3 start on the Palette), cpu?: 'easy' | 'normal' }]
  *          (2 to 4), opts?: { whiteClear, whiteHeal, deckOut, tempWipe } }
  * -> the state. A setup that cannot be played -> null (setupProblems says why).
  */

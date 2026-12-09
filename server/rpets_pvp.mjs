@@ -35,7 +35,7 @@ export const RP_CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
 export const CPU_NAMES = Object.freeze(['CPU Pip', 'CPU Wren', 'CPU Ivy']);
 const KINDS = new Set(['paint', 'move', 'throw', 'extra', 'heal', 'pass', 'let', 'paper', 'concede', 'choose', 'retreat']);   // (choose, retreat: Pet Powers)
 
-/** A team a player sends: 3 to 5 Pets of the 42, none twice. -> the team, or null. */
+/** A team a player sends: 6 Pets (the page asks for 6; 3 to 6 are taken), none twice. -> the team, or null. */
 export function cleanTeam(t) {
 	if (!Array.isArray(t)) return null;
 	const team = t.map(String).slice(0, R.TEAM_MAX);
@@ -123,7 +123,7 @@ export async function handleRpvp(ctx) {
 	const optsOf = (o) => { const out = {}; for (const k of R.OPTION_KEYS) if (o && o[k] === true) out[k] = true; return out; };
 
 	if (action === 'rpvp-create') {
-		const team = cleanTeam(body.team); if (!team) return json({ error: `pick ${R.TEAM_MIN} to ${R.TEAM_MAX} Pets` }, 400);
+		const team = cleanTeam(body.team); if (!team) return json({ error: `pick a team of ${R.TEAM_SIZE} Pets` }, 400);
 		const tag = body.tag === true, size = tag ? 4 : [2, 3, 4].includes(body.size) ? body.size : 2, cpus = Math.max(0, Math.min(size - 1, Math.floor(+body.cpus) || 0));
 		const live = await leaveOld();
 		if (live) return json({ error: 'you are in a match: rejoin or leave it first', id: live.id, code: live.code }, 409);
@@ -152,7 +152,7 @@ export async function handleRpvp(ctx) {
 	if (action === 'rpvp-join') {
 		const code = String(body.code || '').trim().toUpperCase();
 		if (!RP_CODE_RE.test(code)) return json({ error: 'a code is 5 letters and numbers' }, 400);
-		const team = cleanTeam(body.team); if (!team) return json({ error: `pick ${R.TEAM_MIN} to ${R.TEAM_MAX} Pets` }, 400);
+		const team = cleanTeam(body.team); if (!team) return json({ error: `pick a team of ${R.TEAM_SIZE} Pets` }, 400);
 		const c = await store.get(CKEY(code));
 		const lid = c && ID_RE.test(String(c.id)) ? c.id : '';
 		const peek = lid ? await store.get(LKEY(lid)) : null;
@@ -175,7 +175,7 @@ export async function handleRpvp(ctx) {
 			if (!member(lb, username)) return fail('you are not in that match', 403);
 			if (lb.m && !lb.m.over) return fail('the match has started', 409);
 			const p = lb.players.find((x) => x.name === username);
-			if (body.team !== undefined) { const t = cleanTeam(body.team); if (!t) return fail(`pick ${R.TEAM_MIN} to ${R.TEAM_MAX} Pets`); p.team = t; }
+			if (body.team !== undefined) { const t = cleanTeam(body.team); if (!t) return fail(`pick a team of ${R.TEAM_SIZE} Pets`); p.team = t; }
 			if (typeof body.ready === 'boolean') p.ready = body.ready;
 			if (username === lb.host) {
 				if ([2, 3, 4].includes(body.size)) lb.size = Math.max(body.size, lb.players.length);
@@ -199,7 +199,7 @@ export async function handleRpvp(ctx) {
 			if (seats < 2) return fail('a match needs 2 players: add a computer player, or wait for a friend');
 			if (!lb.players.every((p) => p.ready || p.name === lb.host)) return fail('not everyone is ready');
 			const pool = R.PETS.map((p) => p.id), taken = new Set(lb.players.flatMap((p) => p.team));
-			const cpuTeam = (k) => { const free = pool.filter((x) => !taken.has(x)); const out = []; for (let j = 0; j < 4 && free.length; j++) out.push(free.splice(Math.floor(ctx.rnd() * free.length), 1)[0]); out.forEach((x) => taken.add(x)); return out; };
+			const cpuTeam = (k) => { const free = pool.filter((x) => !taken.has(x)); const out = []; for (let j = 0; j < R.TEAM_SIZE && free.length; j++) out.push(free.splice(Math.floor(ctx.rnd() * free.length), 1)[0]); out.forEach((x) => taken.add(x)); return out; };
 			const people = lb.players.map((p) => ({ name: p.name, pets: p.team.slice() })), computers = Array.from({ length: lb.cpus }, (_, k) => ({ name: CPU_NAMES[k], pets: cpuTeam(k), cpu: lb.level }));
 			if (lb.tag && seats !== 4) return fail('Tag-Team needs 4 players: add computer players, or wait for friends');
 			const setup = { seed: ctx.randomHex(8), rev: R.RP_RULES_REV, opts: { ...lb.opts }, seats: lb.tag ? tagSeats(people, computers, lb.split) : [...people, ...computers], ...(lb.tag ? { tagTeam: true } : {}) };
