@@ -60,7 +60,7 @@ const J = JSON.stringify;
 }
 
 // ---------------------------------------------------------------- the maps, and the town
-const WANT = { pawtucket: [30, 0.75], providence: [300, 0.65], eastprov: [90, 0.8] };
+const WANT = { pawtucket: [30, 0.75], providence: [380, 0.8], eastprov: [95, 0.85] };
 for (const reg of ['pawtucket', 'providence', 'eastprov']) {
 	const R = RD.loadRoads(JSON.parse(fs.readFileSync(path.join(ROOT, 'b333ps/data', reg + '.json'), 'utf8'))), plan = CM.planCity(R, 401, RG.REGIONS[reg].city), B = plan.buildings;
 	A(R.shops.length >= 40 && R.shops.every((s) => Math.abs(s.x) <= R.half[0] && Math.abs(s.z) <= R.half[1] && s.name && s.name.length <= T.SHOPS.NAME && T.KINDS.includes(s.kind)), `${R.name}: the map has ${R.shops.length} real places, each on the map, named, and of a known kind`);
@@ -74,11 +74,20 @@ for (const reg of ['pawtucket', 'providence', 'eastprov']) {
 		if (b.kind !== 'shop' || b.name || b.model) bad.kind++; if (taken.includes(q.b)) bad.taken++;
 		if (Math.hypot(b.x - Math.sin(b.yaw) * b.hz - s.x, b.z - Math.cos(b.yaw) * b.hz - s.z) > BZ.BIZ.REACH) bad.far++;
 		if (q.name !== s.name || q.kind !== s.kind || !q.look) bad.name++; if (spots.has(q.spot)) bad.twice++; spots.add(q.spot);
-		per.set(q.b, (per.get(q.b) || 0) + 1); if (per.get(q.b) > (b.hx * 2 >= BZ.BIZ.WIDE ? 2 : 1) || q.slot >= q.of) bad.full++;
+		per.set(q.b, (per.get(q.b) || 0) + 1); const h = BZ.holds(b); if (per.get(q.b) > h.cols * h.rows || q.slot >= q.of || q.of > h.cols || q.row >= h.rows) bad.full++;
 	}
 	A(Object.values(bad).every((v) => v === 0), R.name + ': each is in a shop building within ' + BZ.BIZ.REACH + ' m of where it really is, under its own name, none in a building the game has its own use for, none twice, and no building holds more than it has room for', J(bad));
-	const alone = biz.filter((q) => per.get(q.b) === 1), pairs = biz.filter((q) => per.get(q.b) === 2);
-	A(alone.every((q) => q.of === 1) && pairs.every((q) => q.of === 2) && pairs.length > 4, `${R.name}: ${pairs.length / 2} wide buildings hold two side by side; a place alone in its building has the middle of it`, J([alone.filter((q) => q.of !== 1).length, pairs.length]));
+	// a building holds one for every PER metres of its front (three at most), and as many again upstairs if it has one
+	const rowsOf = new Map(); for (const q of biz) { const k = q.b + ':' + q.row; rowsOf.set(k, [...(rowsOf.get(k) || []), q]); }
+	const alone = biz.filter((q) => per.get(q.b) === 1), rows = [...rowsOf.values()], shared = rows.filter((g) => g.length > 1);
+	const wrong = rows.filter((g) => g.some((q) => q.of !== g.length) || new Set(g.map((q) => q.slot)).size !== g.length), early = biz.filter((q) => q.row === 1 && (rowsOf.get(q.b + ':0') || []).length < BZ.holds(B[q.b]).cols);
+	A(alone.every((q) => q.of === 1 && q.row === 0) && wrong.length === 0 && early.length === 0 && shared.length > 2, `${R.name}: ${shared.length} fronts hold two or three side by side, each row spread over the whole front; a place alone in its building has the middle of it; nobody is upstairs while the street floor has room`, J([alone.filter((q) => q.of !== 1).length, wrong.length, early.length, shared.length]));
+	if (reg === 'providence') {
+		const up = biz.filter((q) => q.row === 1), three = rows.filter((g) => g.length === 3);
+		A(up.length > 20 && three.length > 10 && up.every((q) => B[q.b].hy * 2 >= BZ.BIZ.TALL), `${R.name}: ${three.length} fronts hold three, and ${up.length} places are upstairs, each in a building with an upstairs (the centre of a town has more places than doors)`, J([up.length, three.length]));
+		const low = B.findIndex((b) => b.hy * 2 < BZ.BIZ.TALL && b.hx * 2 >= BZ.BIZ.PER * 2 && b.hx * 2 < BZ.BIZ.PER * 3), big = B.findIndex((b) => b.hy * 2 >= BZ.BIZ.TALL && b.hx * 2 >= BZ.BIZ.PER * 4), thin = { hx: BZ.BIZ.PER / 2 - 0.2, hy: 2 };
+		A(J(BZ.holds(B[low])) === J({ cols: 2, rows: 1 }) && J(BZ.holds(B[big])) === J({ cols: BZ.BIZ.COLS, rows: 2 }) && J(BZ.holds(thin)) === J({ cols: 1, rows: 1 }), 'a low building two fronts wide holds two, a tall wide one holds ' + BZ.BIZ.COLS * 2 + ', the thinnest holds one');
+	}
 	// the restaurants the map knows the real spot of
 	const real = P.restaurants.filter((q) => q.spot != null), off = real.filter((q) => !BZ.same(q.name, R.shops[q.spot].name) || Math.hypot(q.door.x - R.shops[q.spot].x, q.door.z - R.shops[q.spot].z) > OR.ORDER.REAL || B[q.b].kind !== 'shop');
 	const doubled = biz.filter((q) => real.some((e) => e.spot === q.spot) || P.restaurants.some((e) => BZ.same(e.name, q.name) && Math.hypot(B[e.b].x - R.shops[q.spot].x, B[e.b].z - R.shops[q.spot].z) < BZ.BIZ.SAME));
@@ -88,10 +97,10 @@ for (const reg of ['pawtucket', 'providence', 'eastprov']) {
 	let loose = 0, lapped = 0;
 	for (const q of biz) {
 		const b = B[q.b], at = BZ.signBox(b, q), c = Math.cos(b.yaw), s = Math.sin(b.yaw), dx = at.x - b.x, dz = at.z - b.z, lx = dx * c - dz * s, lz = dx * s + dz * c;
-		if (Math.abs(lz + b.hz + BZ.BIZ.OUT) > 1e-6 || Math.abs(lx) + at.w / 2 > b.hx + 1e-6 || at.y - at.h / 2 < 2 || at.w <= 1 || Math.abs(at.h / at.w - BZ.BIZ.CELL[1] / BZ.BIZ.CELL[0]) > 1e-9) loose++;
-		if (q.of === 2 && Math.abs(lx) < at.w / 2) lapped++;
+		if (Math.abs(lz + b.hz + BZ.BIZ.OUT) > 1e-6 || Math.abs(lx) + at.w / 2 > b.hx + 1e-6 || at.y - at.h / 2 < 2 || at.w <= 1 || at.y + at.h / 2 > b.hy * 2 || Math.abs(at.h / at.w - BZ.BIZ.CELL[1] / BZ.BIZ.CELL[0]) > 1e-9) loose++;
+		for (const o of biz) { if (o === q || o.b !== q.b) continue; const ot = BZ.signBox(b, o); if (Math.hypot(ot.x - at.x, ot.z - at.z) < (at.w + ot.w) / 2 - 1e-6 && Math.abs(ot.y - at.y) < (at.h + ot.h) / 2 - 1e-6) lapped++; }
 	}
-	A(loose === 0 && lapped === 0 && biz.length <= BZ.roomFor(), R.name + ': each board hangs flat on the front of its own building, inside its width and over head height, the shape of its picture; two on one building do not overlap; and the picture has room for them all (' + BZ.roomFor() + ')', J([loose, lapped]));
+	A(loose === 0 && lapped === 0 && biz.length <= BZ.roomFor(), R.name + ': each board hangs flat on the front of its own building, inside its width and over head height, the shape of its picture; no two on one building overlap, side by side or one over the other; and the picture has room for them all (' + BZ.roomFor() + ')', J([loose, lapped]));
 	if (reg === 'providence') {
 		const calls = [], ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'measureText' ? (x) => ({ width: String(x).length * 9 }) : (...a) => { calls.push([k, ...a]); }), set: (t, k, v) => { t[k] = v; return true; } });
 		const cv = BZ.paintSheet({ createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) }, biz), cells = calls.filter((c) => c[0] === 'translate').map((c) => c[1] + ',' + c[2]);

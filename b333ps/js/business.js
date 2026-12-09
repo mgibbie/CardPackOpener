@@ -6,17 +6,21 @@
 //   same(a, b)                              are two names one place's? (one may be the start of the other)
 //   lookOf(name, kind)                      its name board: a chain's own (brands.js), else one for its kind of place
 //   planBusinesses(R, plan, taken, eats)    which shop building each one is given: the nearest to where it really is
-//                                           -> [{ b, slot, of, name, kind, look }]
+//                                           -> [{ b, row, slot, of, name, kind, look }]
 //   paintSheet(doc, list)                   one picture with every name board on it -> canvas
+//   holds(b)                                how many a building has room for -> { cols, rows }
 //   signBox(b, q)                           where on its building a board hangs -> { x, y, z, yaw, w, h }
 //
-// A building has one business, or two side by side if it is wide. A place whose spot has no shop building near it
+// A building has a business for every PER metres of its front, three at most, and as many again upstairs if it has
+// an upstairs (a town centre has more places than doors: 103 of Providence's were left out for want of room when a
+// building held two at most). A place whose spot has no shop building near it
 // is left out, and so is one the game already has there (a restaurant of that name, a landmark of that name): no
 // name is put on a building that is not that place. A shop building no real place is near keeps a bare front.
 import { CHAINS, LOCAL, SIGNS } from './brands.js';
 import { paintSign } from './marks.js';
 
-export const BIZ = Object.freeze({ REACH: 75, WIDE: 11, CELL: Object.freeze([256, 40]), SHEET: 2048, UP: 3.9, OUT: 0.36, MAX_W: 6.6, SAME: 130 });
+export const BIZ = Object.freeze({ REACH: 75, PER: 4.8, COLS: 3, TALL: 7, RISE: 2.9, CELL: Object.freeze([204, 32]), SHEET: 2048, UP: 3.9, OUT: 0.36, MAX_W: 6.6, SAME: 130 });
+export const holds = (b) => ({ cols: Math.max(1, Math.min(BIZ.COLS, Math.floor(b.hx * 2 / BIZ.PER))), rows: b.hy * 2 >= BIZ.TALL ? 2 : 1 });
 
 export const norm = (s) => String(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 export function same(a, b) { const x = norm(a), y = norm(b); return !!x && !!y && (x === y || (Math.min(x.length, y.length) >= 5 && (x.startsWith(y) || y.startsWith(x)))); }
@@ -55,7 +59,7 @@ export function lookOf(name, kind) {
 /**
  * taken: the buildings (their numbers in plan.buildings) the game has its own use for. eats: orders.js's restaurants.
  * The nearest pairs first: a place goes to the shop building nearest where it really is, if that is within REACH and
- * still has room.
+ * still has room. The street floor fills first.
  */
 export function planBusinesses(R, plan, taken = [], eats = []) {
 	const Bs = plan.buildings, used = new Set(taken), spots = R.shops || [], pairs = [];
@@ -71,20 +75,20 @@ export function planBusinesses(R, plan, taken = [], eats = []) {
 	const room = new Map(), placed = new Set(), out = [];
 	for (const [, i, k] of pairs) {
 		if (placed.has(i)) continue;
-		const of = Bs[k].hx * 2 >= BIZ.WIDE ? 2 : 1, n = room.get(k) || 0; if (n >= of) continue;
+		const { cols, rows } = holds(Bs[k]), n = room.get(k) || 0; if (n >= cols * rows) continue;
 		room.set(k, n + 1); placed.add(i);
-		out.push({ b: k, slot: n, of, name: spots[i].name, kind: spots[i].kind, look: lookOf(spots[i].name, spots[i].kind), spot: i });
+		out.push({ b: k, row: Math.floor(n / cols), slot: n % cols, of: cols, name: spots[i].name, kind: spots[i].kind, look: lookOf(spots[i].name, spots[i].kind), spot: i });
 	}
-	// (a wide building that got only one has it in the middle)
-	for (const q of out) if (q.of === 2 && room.get(q.b) === 1) q.of = 1;
-	return out.sort((a, b) => a.b - b.b || a.slot - b.slot);
+	// (a row that is not full is spread over the whole front: one alone has the middle)
+	for (const q of out) { const n = room.get(q.b) - q.row * q.of; if (n < q.of) q.of = n; }
+	return out.sort((a, b) => a.b - b.b || a.row - b.row || a.slot - b.slot);
 }
 
-/** Where on its building a board hangs: over the door, or one of two side by side. */
+/** Where on its building a board hangs: over the door, or one of a row side by side; the upstairs row over that. */
 export function signBox(b, q) {
-	const w = Math.min(BIZ.MAX_W, (b.hx * 2 / q.of) * 0.9), h = w * BIZ.CELL[1] / BIZ.CELL[0], off = q.of === 2 ? (q.slot ? 1 : -1) * b.hx / 2 : 0;
+	const w = Math.min(BIZ.MAX_W, (b.hx * 2 / q.of) * 0.9), h = w * BIZ.CELL[1] / BIZ.CELL[0], off = (q.slot - (q.of - 1) / 2) * b.hx * 2 / q.of;
 	const c = Math.cos(b.yaw), s = Math.sin(b.yaw), z = -(b.hz + BIZ.OUT);
-	return { x: b.x + off * c + z * s, y: Math.max(h / 2 + 2.2, Math.min(b.hy * 2 - 0.8, BIZ.UP)), z: b.z - off * s + z * c, yaw: b.yaw, w, h };
+	return { x: b.x + off * c + z * s, y: q.row ? Math.min(b.hy * 2 - 0.7, BIZ.UP + BIZ.RISE) : Math.max(h / 2 + 2.2, Math.min(b.hy * 2 - 0.8, BIZ.UP)), z: b.z - off * s + z * c, yaw: b.yaw, w, h };
 }
 
 /** Every board on one picture, in rows: list[i] is in cell i (cellOf). */
