@@ -265,3 +265,12 @@ html body { background: #2b2340; color: #fff; font-family: m6x11, monospace; -we
 	.rp-hero-pet { width: 46px; height: 46px; }
 	.rp-bigbanner { font-size: 38px; }
 }
+
+/* ---- the maker's pictures (rainbowpets/art, tools/rainbowpets_art.mjs): the drawing on a Pet's card, the whole card in
+   the side panel, the Color Cards in the hand (a Color Card is a quarter of a Pet card: half its width, half its height) */
+.rp-pet .rp-art img.rp-pet-img { width: 94%; height: auto; max-height: 100%; aspect-ratio: 626 / 364; object-fit: cover; border-radius: 7px; border: 2px solid rgba(0,0,0,.4); background: #fff; display: block; }
+.rp-chip img.rp-pet-img { width: 30px; height: 22px; object-fit: cover; border-radius: 5px; border: 1px solid rgba(0,0,0,.4); }
+img.rp-pet-img.wiped { filter: grayscale(1) brightness(.65); }
+.rp-card-img { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto; border-radius: 14px; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.rp-card.pic, .rp-card.pic.news { background-color: var(--c); background-size: cover; background-position: center; color: transparent; text-shadow: none; border-width: 2px; font-size: 0; }
+.rp-card.pic.news::before { content: none; }

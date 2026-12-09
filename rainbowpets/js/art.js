@@ -1,6 +1,23 @@
 // art.js — the Pets drawn in code. The sheet has each Pet's name, artist and colors but no picture, so each is a small
 // creature whose body shape, ears, eyes and mouth come from its number (the same Pet always looks the same), filled with
 // its TRUE COLOR as it is now: paint it and it changes. When the artists' drawings exist, they replace this.
+import { ART } from './artlist.js';
+// THE MAKER'S OWN PICTURES (Daniel Espinoza's card images, Color Cards and playmats; he said the game may use them,
+// 2026-12-08; made into rainbowpets/art/ by tools/rainbowpets_art.mjs). A Pet with a card image shows the child's
+// drawing from it; one without is still drawn in code, below.
+const BASE = new URL('../art/', import.meta.url).href;
+/** Has this Pet (its second form, f) a card image? */
+export const hasArt = (id, f) => (ART[id] || 0) >= (f ? 2 : 1);
+/** The whole card's picture, or null. */
+export const cardUrl = (id, f) => (hasArt(id, f) ? `${BASE}pets/${id}${f ? '_2' : ''}.webp` : null);
+/** A Color Card's picture (R O Y G B P W K, N the Newspaper, 'back'). */
+export const colorUrl = (c) => `${BASE}colors/${c}.webp`;
+export const matUrl = (which) => `${BASE}mats/${which}.webp`;
+/** A Pet's picture as HTML: the drawing on its card, or (no card image) the creature drawn in code. n: its number. */
+export function petPic(id, n, f, hue, { wiped = false, size = 100 } = {}) {
+	if (!hasArt(id, f)) return petSvg(n + (f ? 500 : 0), hue, { wiped, size });
+	return `<img class="rp-pet-img${wiped ? ' wiped' : ''}" src="${BASE}pets/${id}${f ? '_2' : ''}_art.webp" alt="" width="${size}" height="${Math.round(size * 0.58)}" draggable="false">`;
+}
 const SHAPES = [
 	'M50 18 C76 18 88 38 88 60 C88 84 72 96 50 96 C28 96 12 84 12 60 C12 38 24 18 50 18 Z',   // round
 	'M50 12 C70 12 80 30 80 56 C80 86 68 98 50 98 C32 98 20 86 20 56 C20 30 30 12 50 12 Z',   // tall

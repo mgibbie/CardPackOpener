@@ -3333,7 +3333,7 @@ async function rainbowPetsView() {
   const blendSay = k => R.BLEND[k] + ' (' + (k[0] === k[1] ? '2 ' + cname(k[0]) : cname(k[0]) + ' + ' + cname(k[1])) + ')';
   const either = m => m.cs && m.cs.length > 1;   // (2 secondaries: either spot)
   const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : either(m) ? ' either' : ''), style: m.wipe ? '' : 'background:' + (either(m) ? 'linear-gradient(90deg, ' + R.COLOR_HEX[m.cs[0]] + ' 50%, ' + R.COLOR_HEX[m.cs[1]] + ' 50%)' : m.hex), title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
-  const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petSvg(p.n + (alt ? 500 : 0), R.mix(p.c[0], p.c[1]).hex, { size: 40 }) });
+  const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petPic(p.id, p.n, alt ? 1 : 0, R.mix(p.c[0], p.c[1]).hex, { size: 56 }) });   // (the drawing on its card)
   const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
   // (a value the sheet does not give is the game's assumption: drawn in italics, with a note on hover)
   const guess = (x, what, el) => (x.assumed && x.assumed.includes(what) ? h('span', { class: 'rp-wiki-assumed', 'data-assumed': what, title: 'Assumed: the sheet does not give this power\'s ' + what }, el) : el);
