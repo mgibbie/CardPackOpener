@@ -27,6 +27,7 @@ const PAGES = [
 	['micasurvivor 3D', '/micasurvivor/m3d/'],
 	['poketactica', '/poketactica/'],
 	['rainbowpets', '/rainbowpets/'],
+	['marblefall', '/marblefall/?replay=bg.dQ'],   // (its board: the plain address is the menu)
 	['descent', '/descent/?seed=7'],
 	['flatlands', '/flatlands/?seed=7&calm=1'],
 	['b333ps', '/b333ps/city.html'],
