@@ -50,6 +50,13 @@ export const CARDS = {
 	'Super Lightning Strike': ['quick', 'RY', 'Choose 1 player. Scrap 1 color from 2 of their pets.', 5], 'Thunder Clouds': ['quick', 'BK', 'Transform Lightning Ball into Rainbow Star!', 5],
 	'Make Hearts': ['quick', 'RO', 'Take 1 color from your scrap pile and paint a pet with it.', 5],
 	'Rainbow World': ['constant', null, 'If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!', 5],
+	// (since rules rev 6: Furball / Rockball, Cosmo / Baaz, Crinkle / Crokle. The card prints "ROCK STAR!"; the sheet, "Rock Star".)
+	'Shy Smile': ['quick', 'YG', "Draw 1 card and reveal it. Your Rivals can't paint with that color until your next turn.", 6], 'Rock Star': ['quick', 'OY', 'Transform Furball into Rockball!', 6],
+	'Thud': ['constant', null, 'Rockball can only be wiped out by being splatted with orange.', 6], 'Coast is Clear': ['quick', 'GB', 'Transform Rockball into Furball!', 6],
+	'Hide Away': ['constant', null, "Cosmo can't move or throw colors.", 6], 'Found You!': ['ifthen', null, 'If Cosmo is splatted: transform Cosmo into Baaz!', 6],
+	'Throw Hands': ['quick', 'RB', 'Move 1 pet off the Canvas. If that pet has any color cards on it, it is wiped out.', 6], 'Car Crash': ['ifthen', null, 'If Baaz moves to the Canvas: move 1 other pet off the Canvas.', 6],
+	'Switchmo': ['quick', 'OP', 'Choose 2 pets. They swap colors with each other.', 6], 'Painto': ['quick', 'RP', 'Paint 1 pet, then transform Crinkle into Crokle!', 6],
+	'Blowboom': ['quick', 'RP', 'Move all pets off the Canvas.', 6], 'Topow': ['ifthen', null, 'If another pet tries to cover Crokle: Crokle covers that pet instead.', 6],
 };
 
 /** A printed power by its name, however the sheet cases it -> [the card's name for it, its entry] or [name, undefined]. */
@@ -58,6 +65,10 @@ export const cardOf = (name) => { const k = Object.keys(CARDS).find((x) => x.toL
 export const PRINTED = {
 	'Lightning Ball': { powers: ['Super Lightning Strike', 'Thunder Clouds'], blurb: 'Lightning forms in its hands. It can make stormy weather to play around in.',
 		alt: { name: 'Rainbow Star', c: ['R', 'B'], powers: ['Make Hearts', 'Rainbow World'], blurb: 'It makes bright colors and sends them flying all around, making people feel happy.' } },
+	'Cosmo': { powers: ['Hide Away', 'Found You!'], blurb: 'This scaredy-cat hides from everyone, but if someone finds him, he transforms.',
+		alt: { name: 'Baaz', c: ['R', 'B'], powers: ['Throw Hands', 'Car Crash'], blurb: 'This guy is super aggro.' } },
+	'Crinkle': { powers: ['Switchmo', 'Painto'], blurb: 'Crinkle is a cute pet, but give it plenty of space or else it gets aggressive.',
+		alt: { name: 'Crokle', c: ['R', 'P'], powers: ['Blowboom', 'Topow'], blurb: 'This pet is super powerful. It can fly up to space, then dive down at extreme speeds.' } },
 };
 
 // power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
@@ -181,7 +192,7 @@ function powersOf(r, side, from) {
 }
 // Pets whose printed powers this game does not play yet (their effects are not built): they are dealt without powers,
 // as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
-export const NOT_BUILT = ['Furball', 'Cosmo', 'Crinkle'];
+export const NOT_BUILT = [];   // (all 12 are built)
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
