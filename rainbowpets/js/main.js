@@ -11,6 +11,7 @@ import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
 import { petSvg, petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
+import { inkBurst, inkSplat, inkClash, inkFly, inkRain, inkStats, inkSet } from './ink.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
@@ -117,12 +118,45 @@ let lastLogN = -1;
 // (what just happened to which Pet: drawn on the next render as a short animation; FX_OF maps log events to effects)
 const FX_OF = { paint: 'paint', splat: 'splat', move: 'move', shift: 'move', back: 'move', extra: 'move', heal: 'heal', transform: 'transform', power: 'power', zap: 'zap', reveal: 'move', saved: 'power' };
 let fx = {};
+// THE PAINT (ink.js; owner 2026-12-08: particle effects and paint animations). What just happened is queued here with
+// where its Pet stood, and played once the table is drawn again: a paint or a splat is a blot with flung drops in its
+// swatch's color, a wipe-out is the Pet's 2 swatches bursting apart, a move a puff, a transform a small rainbow.
+let inkQueue = [], shownV = null;
+/** The middle of a Pet's card on the page now, or null if it is not drawn. */
+function petSpot(uid) {
+	const el = document.querySelector(`.rp-pet[data-uid="${uid}"]`) || document.querySelector(`.rp-chip[data-uid="${uid}"]`);
+	if (!el) return null;
+	const r = el.getBoundingClientRect();
+	return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width } : null;
+}
+function inkPlay() {
+	const q = inkQueue; inkQueue = [];
+	const gone = new Set(q.filter((it) => it.e.t === 'wipe').map((it) => it.e.uid));   // (a Pet wiped out just now: its paint is shown where it stood)
+	for (const it of q) {
+		const e = it.e, now = petSpot(e.uid), p = gone.has(e.uid) ? it.was || now : now || it.was;
+		if (e.t === 'boom') { const cv = document.querySelector('.rp-canvas'), r = cv && cv.getBoundingClientRect(); if (r) R.WHEEL.forEach((c, i) => inkSplat(r.left + r.width * (0.2 + 0.12 * i), r.top + r.height * (0.3 + 0.4 * (i % 2)), CH[c], r.width * 0.11, { drops: 10, power: 1.4 })); continue; }
+		if (!p) continue;
+		const size = Math.max(22, p.w * 0.5);
+		if (e.t === 'paint') inkSplat(p.x, p.y, CH[e.c], size * 0.8, { drops: 12 });
+		else if (e.t === 'splat') inkSplat(p.x, p.y, CH[e.c], size * 1.15, { drops: 20, power: 1.3 });
+		else if (e.t === 'wipe') { const cs = it.colors || ['K', 'W']; inkClash(p.x, p.y, CH[cs[0]], CH[cs[1]], size); }
+		else if (e.t === 'move' || e.t === 'shift' || e.t === 'back' || e.t === 'extra') inkBurst(p.x, p.y + p.w * 0.4, it.hue || '#fff', { n: 9, power: 0.55, up: 0.1 });
+		else if (e.t === 'transform') ['R', 'Y', 'B'].forEach((c, i) => inkSplat(p.x + (i - 1) * size * 0.5, p.y, CH[c], size * 0.55, { drops: 7 }));
+		else if (e.t === 'zap' || e.t === 'warded') inkBurst(p.x, p.y, CH[e.c] || '#fff', { n: 14, power: 0.9 });
+		else if (e.t === 'heal') inkBurst(p.x, p.y, '#ffffff', { n: 12, power: 0.6, up: 0.9 });
+	}
+}
+const INK_OF = new Set(['paint', 'splat', 'wipe', 'move', 'shift', 'back', 'extra', 'transform', 'zap', 'warded', 'heal', 'boom']);
 function playLog(V, quiet) {
 	if (lastLogN < 0) { lastLogN = V.n; return; }
+	const swatches = {};   // (each Pet's 2 swatches as this batch of events changes them: a wipe-out bursts in the 2 that clashed)
+	const now2 = (uid) => swatches[uid] || (swatches[uid] = shownV && shownV.pets[uid] ? shownV.pets[uid].colors.slice() : null);
 	for (const e of V.log) {
 		if (e.n <= lastLogN) continue;
+		if ((e.t === 'paint' || e.t === 'splat') && e.uid && (e.slot === 0 || e.slot === 1) && now2(e.uid)) swatches[e.uid][e.slot] = e.c;
 		const line = say(V, e); if (line) { feedLines.unshift(line); if (feedLines.length > 40) feedLines.pop(); }
 		if (quiet) continue;
+		if (INK_OF.has(e.t) && (e.uid || e.t === 'boom')) { const cs = e.uid ? now2(e.uid) : null; inkQueue.push({ e, was: e.uid ? petSpot(e.uid) : null, colors: cs ? cs.slice() : null, hue: V.pets[e.uid] ? V.pets[e.uid].hue : null }); }
 		if (FX_OF[e.t] && e.uid) fx[e.uid] = { t: FX_OF[e.t], c: e.c ? CH[e.c] : null };
 		if (SOUND_OF[e.t]) sound.play(SOUND_OF[e.t]);
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
@@ -373,6 +407,8 @@ function startFlight(V, e) {
 	b.lastChild.style.animationDuration = ms + 'ms';
 	document.body.appendChild(b);
 	sound.play('whoosh1');
+	// (the paint itself: it gathers over the thrower, then flies to the Pet it was thrown at)
+	const from = petSpot(e.uid), to = petSpot(e.to); if (from && to) inkFly(from, to, CH[e.c], ms);
 	clearTimeout(flightTimer);
 	flightTimer = setTimeout(endFlight, ms);
 }
@@ -396,6 +432,7 @@ function refresh(instant) {
 	if (thrown && !(V.pending && V.pending.ask === V.me) && app.querySelector('.rp-table')) { startFlight(V, thrown); return; }
 	playLog(V, instant);
 	render(V);
+	inkPlay(); shownV = V;
 	afterChange(V);
 }
 function render(V) {
@@ -651,7 +688,7 @@ function afterChange(V) {
 	if (publisher && publisher.touch) publisher.touch();
 	if (V.pending && V.pending.ask === V.me && (M.kind === 'local' || M.kind === 'online')) newspaperAsk(V);
 	choiceAsk(V);
-	if (V.over && !overShown && M.kind !== 'replay') { overShown = true; setTimeout(() => endScreen(V), 900); }
+	if (V.over && !overShown && M.kind !== 'replay') { overShown = true; inkRain(R.WHEEL.map((c) => CH[c])); setTimeout(() => endScreen(V), 900); }
 }
 /** A Pet Power asks its owner something: every answer is a button (the last is often "Skip"). */
 function choiceAsk(V) {
@@ -959,7 +996,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; } };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; } };
 let last = performance.now() / 1000;
 function frame() { requestAnimationFrame(frame); const now = performance.now() / 1000, dt = Math.min(0.1, now - last); last = now; if (bg) bg.draw(now, dt); }
 (async function boot() {
