@@ -110,6 +110,9 @@ try {
 		const labels = await t.page.evaluate(() => [...document.querySelectorAll('.rp-menu .btn')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
 		A(labels.length === 5 && /^Quick Match/.test(labels[0]) && /^Painter's Path/.test(labels[1]) && /^Play Online.*sign in/.test(labels[2]) && /^Replays/.test(labels[3]) && /^How to Play/.test(labels[4]), 'the menu: Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
+		// (polish, 2026-12-09: the menu shows the maker's own cards, not creatures drawn in code)
+		const hero = await t.page.evaluate(async () => { const cs = [...document.querySelectorAll('.rp-hero .rp-hero-card')]; const ok = await Promise.all(cs.map((c) => new Promise((res) => { const u = (/url\("?([^")]+)"?\)/.exec(c.style.backgroundImage) || [])[1], i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; }))); return { n: cs.length, ok: ok.filter(Boolean).length, svg: document.querySelectorAll('.rp-hero svg').length, names: cs.map((c) => c.title) }; });
+		A(hero.n === 6 && hero.ok === 6 && hero.svg === 0 && new Set(hero.names).size === 6, 'the menu fans out 6 of the cards of the maker (each loaded), none drawn in code', hero);
 		await t.click('.b-quick');
 		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 12 && await t.page.evaluate(() => [...document.querySelectorAll('.rp-pick .rp-name')].map((e) => e.textContent).join('|') === window.__rpets.R.ROSTER.map((p) => p.name).join('|') && !/Watermelon|Mega Dino|Chicky/.test(document.querySelector('.rp-picker').textContent)), 'Quick Match: the 12 Pets of the roster to pick from (the ones whose card is done; no Watermelon Friends)');
 		// (the game's maker, 2026-12-08: "it lets him pick 5 pets but it is supposed to be a team of 6")
@@ -316,6 +319,9 @@ try {
 		A(pics.cards > 0 && pics.bg === pics.cards, 'the cards in my hand are the Color Cards of the maker', pics);
 		A(await t.page.evaluate(() => /Blend guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Clashes/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
+		// (polish, 2026-12-09: on a laptop window the guide and the log were under my board, below the fold; they sit under the Canvas now)
+		const side = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), s = b('.rp-side'), c = b('.rp-canvas'), i = b('.rp-info'), f = b('.rp-feed'); return { under: s.top >= c.bottom - 1, inView: s.top >= 0 && s.bottom <= innerHeight + 1, left: Math.abs((s.left + s.width / 2) - (c.left + c.width / 2)) < c.width / 2, info: Math.round(i.height), feed: Math.round(f.height), canvasW: Math.round(c.width), scroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
+		A(side.under && side.inView && side.left && side.info >= 100 && side.feed >= 100 && side.canvasW >= 380 && !side.scroll, 'a 1280 x 760 window: the guide and the log sit under the Canvas, all of them on screen at once', side);
 		await t.click('.rp-pet[data-uid="a0"]');
 		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');
 		await t.click('.b-move-here');
@@ -484,6 +490,10 @@ try {
 		const t = await open(vp);
 		await t.ready(); await start(t); await sleep(500);
 		A(!(await t.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), `${name}: no sideways scroll`);
+		if (name === 'portrait') {   // (polish, 2026-12-09: the Menu button took a line of its own on a phone)
+			const top = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), m = b('.rp-top .b-menu'), ti = b('.rp-title'); return { row: Math.abs((m.top + m.height / 2) - (ti.top + ti.height / 2)) < 14, right: Math.round(m.right), w: innerWidth }; });
+			A(top.row && top.right <= top.w - 50, 'portrait: the Menu button is on the title line, clear of the settings gear', top);
+		}
 		const v = await t.V(), card = v.hand.find((c) => c.c !== 'N');
 		await t.click(`.rp-card[data-card="${card.id}"]`);
 		const tg = await t.page.evaluate(() => [...document.querySelectorAll('.rp-sym.is-target')].map((s) => s.dataset.sym).filter((x) => !x.startsWith('a0:')));   // (not on Sunset: it moves next)
