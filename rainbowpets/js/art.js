@@ -18,6 +18,22 @@ export function petPic(id, n, f, hue, { wiped = false, size = 100 } = {}) {
 	if (!hasArt(id, f)) return petSvg(n + (f ? 500 : 0), hue, { wiped, size });
 	return `<img class="rp-pet-img${wiped ? ' wiped' : ''}" src="${BASE}pets/${id}${f ? '_2' : ''}_art.webp" alt="" width="${size}" height="${Math.round(size * 0.58)}" draggable="false">`;
 }
+// EVERY SWATCH HAS ITS SHAPE, as on the maker's cards and Canvas mat: red a diamond, orange an arrowhead, yellow a
+// circle, green a clover, blue a crescent moon, purple a drop, white a bell, black a fan. Drawn here (not copied from
+// his files), so a swatch can be told by its shape as well as its color.
+export const SWATCH_SHAPE = Object.freeze({
+	R: '<path d="M12 2 L21 12 L12 22 L3 12 Z"/>',
+	O: '<path d="M4 3 L21 12 L4 21 L9.5 12 Z"/>',
+	Y: '<circle cx="12" cy="12" r="9"/>',
+	G: '<path d="M12 12 m-3 -3 a4.6 4.6 0 1 1 6 0 a4.6 4.6 0 1 1 0 6 a4.6 4.6 0 1 1 -6 0 a4.6 4.6 0 1 1 0 -6 Z"/>',
+	B: '<path d="M15.5 2.5 A10 10 0 1 0 21.5 15 A7.6 7.6 0 1 1 15.5 2.5 Z"/>',
+	P: '<path d="M12 2 C12 2 5 10.5 5 15 A7 7 0 0 0 19 15 C19 10.5 12 2 12 2 Z"/>',
+	W: '<path d="M4.5 20.5 Q3.5 8 12 3 Q20.5 8 19.5 20.5 Q15.8 17.6 12 20.5 Q8.2 17.6 4.5 20.5 Z"/>',
+	K: '<path d="M12 21.5 L2.5 10.5 A10.5 9 0 0 1 21.5 10.5 Z"/>',
+});
+export const SWATCH_SHAPE_NAME = Object.freeze({ R: 'diamond', O: 'arrowhead', Y: 'circle', G: 'clover', B: 'moon', P: 'drop', W: 'bell', K: 'fan' });
+/** A swatch's shape as an SVG string (white with a dark edge, to sit on the swatch's own color). */
+export const shapeSvg = (c, size = 16) => (SWATCH_SHAPE[c] ? `<svg class="rp-shape" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" data-shape="${SWATCH_SHAPE_NAME[c]}"><g fill="rgba(255,255,255,.92)" stroke="rgba(0,0,0,.55)" stroke-width="1.6" stroke-linejoin="round">${SWATCH_SHAPE[c]}</g></svg>` : '');
 const SHAPES = [
 	'M50 18 C76 18 88 38 88 60 C88 84 72 96 50 96 C28 96 12 84 12 60 C12 38 24 18 50 18 Z',   // round
 	'M50 12 C70 12 80 30 80 56 C80 86 68 98 50 98 C32 98 20 86 20 56 C20 30 30 12 50 12 Z',   // tall
