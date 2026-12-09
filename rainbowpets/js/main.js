@@ -10,7 +10,7 @@ import * as R from './rules.js';
 import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
-import { petSvg } from './art.js';
+import { petSvg, petPic, cardUrl, colorUrl } from './art.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
@@ -334,7 +334,7 @@ function petCard(pv, cls, onClick, more = {}) {
 		syms.appendChild(s);
 	}
 	b.appendChild(syms);
-	b.appendChild(h('div', 'rp-art', petSvg((R.petById(pv.id) ? R.petById(pv.id).n : 0) + (pv.f ? 500 : 0), pv.hue)));   // (a transformed Pet looks different)
+	b.appendChild(h('div', 'rp-art', petPic(pv.id, R.petById(pv.id) ? R.petById(pv.id).n : 0, pv.f, pv.hue)));   // (the drawing on its card; a transformed Pet shows its second form's)
 	if (pv.powers && pv.powers.some((x) => x.on)) b.appendChild(h('span', 'rp-bolt on', '⚡'));
 	if (more.preview && more.preview.some(Boolean)) {   // (paint or throw picked: what each ringed symbol would make)
 		const row = h('div', 'rp-prev');
@@ -414,6 +414,7 @@ function render(V) {
 		for (const c of mine.hand) {
 			const b = h('button', 'rp-card rp-nav' + (c.c === 'N' ? ' news' : '') + (sel && sel.k === 'card' && sel.card === c.id ? ' is-sel' : ''), c.c === 'N' ? 'News' : CN[c.c]);
 			b.type = 'button'; b.dataset.card = c.id; b.style.setProperty('--c', CH[c.c] || '#999');
+			b.classList.add('pic'); b.style.backgroundImage = `url("${colorUrl(c.c)}")`; b.title = c.c === 'N' ? 'Newspaper' : CN[c.c];   // (the maker's Color Cards: a quarter of a Pet card)
 			if (c.c === 'W') b.style.color = '#2a2530';
 			b.addEventListener('click', () => { sound.play('cardSlide1'); sel = sel && sel.card === c.id ? null : { k: 'card', card: c.id }; render(V); focusEl(`.rp-card[data-card="${c.id}"]`); });
 			hand.appendChild(b);
@@ -511,7 +512,7 @@ function forPicked(V, legal, test) {
 function chip(V, u, legal, wiped) {
 	const pv = V.pets[u], mine = isAlly(V, pv.owner);
 	const healCard = forPicked(V, legal, (a) => a.t === 'heal' && a.pet === u);
-	const c = h('button', 'rp-chip rp-nav' + (wiped ? ' wiped' : '') + (sel && sel.k === 'extra' && sel.uid === u ? ' is-sel' : '') + (healCard ? ' is-target' : ''), petSvg(R.petById(pv.id).n, pv.hue, { wiped, size: 26 }) + esc(pv.name));
+	const c = h('button', 'rp-chip rp-nav' + (wiped ? ' wiped' : '') + (sel && sel.k === 'extra' && sel.uid === u ? ' is-sel' : '') + (healCard ? ' is-target' : ''), petPic(pv.id, R.petById(pv.id).n, pv.f, pv.hue, { wiped, size: 26 }) + esc(pv.name));
 	c.type = 'button'; c.dataset.uid = u;
 	c.addEventListener('click', () => {
 		sound.play('button');
@@ -573,7 +574,7 @@ function infoHtml(V) {
 	const u = info && V.pets[info] ? info : sel && (sel.uid || sel.from);
 	if (!u || !V.pets[u]) return colorGuide(V);
 	const p = V.pets[u], d0 = R.petById(p.id), d = p.f && d0.alt ? d0.alt : d0;
-	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>
+	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>${cardUrl(p.id, p.f) ? `<img class="rp-card-img" src="${cardUrl(p.id, p.f)}" alt="${esc(p.name)}: its card" draggable="false">` : ''}
 		<div>Printed: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
 		<div class="muted">${spotsOf(p).length > 1 ? 'Two secondaries: it can go to the ' + spotsOf(p).map((c) => CN[c]).join(' or ') + ' spot.' : spotsOf(p).length ? 'It can go to the ' + CN[spotsOf(p)[0]] + ' spot.' : 'No Canvas spot is that blend.'}</div>${powersHtml(V, p, d0)}${d.blurb ? '<div class="muted">' + esc(d.blurb) + '</div>' : ''}`;
 }

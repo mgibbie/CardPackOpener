@@ -236,6 +236,11 @@ try {
 	{
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		await t.ready(); await start(t); await sleep(400);
+		// (the maker's pictures: owner with the game's maker, 2026-12-08)
+		await sleep(600);
+		const pics = await t.page.evaluate(() => { const im = [...document.querySelectorAll('.rp-pet .rp-art img.rp-pet-img')]; const cards = [...document.querySelectorAll('.rp-me .rp-card, .rp-hand .rp-card')].filter((c) => c.dataset.card); const pet = document.querySelector('.rp-pet').getBoundingClientRect(), cd = cards[0] && cards[0].getBoundingClientRect(); return { n: im.length, loaded: im.filter((i) => i.complete && i.naturalWidth > 100).length, svg: document.querySelectorAll('.rp-pet .rp-art svg').length, cards: cards.length, bg: cards.filter((c) => /art\/colors\/[A-Z]\.webp/.test(c.style.backgroundImage)).length, ratio: cd ? (cd.width * cd.height) / (pet.width * pet.height) : 0 }; });
+		A(pics.n >= 6 && pics.loaded === pics.n && pics.svg === 0, 'every Pet on the table shows the drawing from its card (loaded), none is drawn in code', pics);
+		A(pics.cards > 0 && pics.bg === pics.cards, 'the cards in my hand are the Color Cards of the maker', pics);
 		A(await t.page.evaluate(() => /Color guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Opposites/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
 		await t.click('.rp-pet[data-uid="a0"]');
