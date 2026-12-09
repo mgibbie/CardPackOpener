@@ -36,7 +36,17 @@ try {
 	const P = {};
 	for (const name of ['rpann', 'rpbob', 'rpcyd']) {
 		const tok = (await api('register', { username: name, password: 'rp-pass-' + name })).token;
-		P[name] = { tok, call: (a, b = {}) => api(a, { pv: RPVP_PROTOCOL, ...b }, tok) };
+		// (flake, 2026-12-08: the server allows a user 60 rpvp-sync and 80 rpvp-act calls in a 10 second window. A match
+		// that happens to run long (teams are 6 Pets now) passed that, was told "slow down" for the rest of the window, and
+		// the loop driving it gave up before the match ended: "it plays to the end" failed about 1 run in 30. A refused
+		// call now waits for the next window and is sent again.)
+		P[name] = { tok, call: async (a, b = {}) => {
+			for (let i = 0; ; i++) {
+				const r = await api(a, { pv: RPVP_PROTOCOL, ...b }, tok);
+				if (!r || r.error !== 'slow down' || i >= 3) return r;
+				await new Promise((res) => setTimeout(res, 10_000 - (Date.now() % 10_000) + 150));
+			}
+		} };
 	}
 	const { rpann: ann, rpbob: bob, rpcyd: cyd } = P;
 	const TEAM = { ann: ['p1', 'p3', 'p4', 'p5'], bob: ['p10', 'p11', 'p12'], cyd: ['p13', 'p18', 'p26'] };   // (Pets of the roster: the 12 in the game)
