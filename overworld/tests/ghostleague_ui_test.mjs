@@ -1,0 +1,174 @@
+// ghostleague_ui_test.mjs — GHOST LEAGUE in a real browser, as a GUEST (every account call refused, so every fight is
+// against the house team): the menu, a monster bought, trained, moved and sold, a fight shown blow by blow and ending as
+// the engine says, played four ways: with the MOUSE on a desktop, by TOUCH on a phone held upright and on its side, with
+// the KEYBOARD only and with a CONTROLLER only. Then a finished run paying stars once, its replay kept, a run given up,
+// and a reload resuming a run where it stood.
+//   node overworld/tests/ghostleague_ui_test.mjs
+import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
+import { E, step } from './ghostleague_lib.mjs';
+
+const PORT = 9901;
+const T = counter(), A = T.A;
+const server = await guestServer(PORT);
+const browser = await launch();
+const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__ghostleague, ...args)'), args);
+const view = (t) => G(t, (g) => { const v = g.view(); return v && { level: v.level, phase: v.phase, round: v.round, wins: v.wins, hearts: v.hearts, coins: v.coins, team: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), offers: v.offers.map((o) => (o ? o.r : '-')).join(','), n: v.n, win: v.last ? v.last.win : null }; });
+const viewOf = (S) => { const v = E.view(S); return { level: v.level, phase: v.phase, round: v.round, wins: v.wins, hearts: v.hearts, coins: v.coins, team: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), offers: v.offers.map((o) => (o ? o.r : '-')).join(','), n: v.n, win: v.last ? v.last.win : null }; };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const cheapest = (S) => S.offers.map((o, i) => [o, i]).filter((x) => x[0]).sort((a, b) => a[0].price - b[0].price);
+const idle = (t) => waitFor(() => G(t, (g) => !g.busy() && !g.table.asking), 30000);
+
+try {
+	// ================= the mouse, on a desktop =================
+	{
+		const S = E.create('ui-mouse');
+		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-mouse');
+		A(await t.ready(), 'the page is ready (the roster loaded)');
+		A(await t.has('.b-new') && await t.has('.b-howto') && await t.has('.b-replays') && !(await t.has('.b-continue')) && await t.ev(() => document.getElementById('sr-stars').textContent === '0'), 'the menu: New Run, Replays, How to Play, the star wallet (no Continue yet)');
+		A(await t.ev(() => getComputedStyle(document.querySelector('.b-new')).fontFamily.includes('m6x11') && document.body.classList.contains('bal-page')), 'it is drawn with the Balatro kit');
+		await t.click('.b-howto');
+		A(await t.ev(() => /ghost/.test(document.querySelector('.bal-modal').textContent) && /trait/.test(document.querySelector('.bal-modal').textContent)), 'How to Play explains ghosts, the line and traits');
+		await t.click('.bal-modal .bal-back');
+		await t.click('.b-new');
+		A(await waitFor(() => t.has('.gl-shop'), 3000) && same(await view(t), viewOf(S)) && await t.ev(() => document.querySelectorAll('.b-offer').length) === 5, 'New Run opens the shop the engine opens for that seed: 5 monsters');
+		A(await waitFor(() => t.ev(() => [...document.querySelectorAll('.b-offer img')].every((i) => i.complete && i.naturalWidth > 0)), 8000), 'each is drawn with its own sprite');
+		A(await t.ev((n) => document.querySelector('.b-offer[data-i="0"] .gl-name').textContent === n, E.mon(S.offers[0].r).name) && await t.ev(() => document.querySelectorAll('.b-slot.is-locked').length) === 2 && await t.ev(() => document.querySelector('.b-fight').disabled), 'it is named; 2 of the 5 places are locked for now; with no team, Fight waits');
+		// pick, read, buy
+		const [[o0, i0], [o1, i1]] = cheapest(S);
+		await t.click(`.b-offer[data-i="${i0}"]`);
+		const m0 = E.mon(o0.r);
+		A(await t.ev((n, tr) => { const p = document.querySelector('.gl-right .gl-info').textContent; return p.includes(n) && p.includes(tr); }, m0.name, E.TRAITS[m0.types[0]].name) && await t.has('.b-buy') && (await view(t)).team === '-,-,-,-,-', 'a click picks a monster: its numbers and its trait are shown, and nothing is bought yet');
+		await t.click('.b-buy'); E.act(S, { t: 'buy', i: i0 });
+		A(same(await view(t), viewOf(S)) && await t.ev((n) => document.querySelector('.b-slot[data-i="0"] .gl-name').textContent === n, m0.name), 'Buy puts it at the front of the team and takes its price');
+		await t.click(`.b-offer[data-i="${i1}"]`); await t.click('.b-buy'); E.act(S, { t: 'buy', i: i1 });
+		// move, train, sell
+		await t.click('.b-slot[data-i="0"]');
+		A(await t.has('.b-train') && await t.has('.b-sell') && await t.has('.b-right') && await t.ev(() => document.querySelector('.b-left').disabled), 'a click on a team monster offers Train, Sell and the 2 ways to move it');
+		await t.click('.b-right'); E.act(S, { t: 'move', a: 0, b: 1 });
+		A(same(await view(t), viewOf(S)) && (await G(t, (g) => g.table.sel.i)) === 1, 'Move swaps it with its neighbour (it stays picked)');
+		if (S.coins >= E.trainCost(S.team[1])) {
+			await t.click('.b-train'); E.act(S, { t: 'train', at: 1 });
+			A(same(await view(t), viewOf(S)) && await t.ev(() => document.querySelector('.b-slot[data-i="1"] .gl-lv').textContent === '★★'), 'Train raises its level: 2 stars');
+		}
+		await t.click('.b-slot[data-i="0"]'); await t.click('.b-slot[data-i="2"]'); E.act(S, { t: 'move', a: 0, b: 2 });
+		A(same(await view(t), viewOf(S)), 'with a monster picked, a click on an empty place moves it there');
+		const c0 = S.coins;
+		await t.click('.b-reroll'); E.act(S, { t: 'reroll' });
+		A(same(await view(t), viewOf(S)) && S.coins === c0 - 1, 'Reroll restocks the shop for 1 coin');
+		// fight: a guest meets the house team
+		const foe = E.houseTeam(S.seed, S.round);
+		await t.click('.b-fight');
+		const res = E.act(S, { t: 'fight', foe });
+		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.ev((n) => document.querySelectorAll('.gl-side-1 .b-fighter').length === n && document.querySelectorAll('.gl-side-0 .b-fighter').length > 0 && /house team/.test(document.querySelector('.gl-head').textContent), foe.length), 'Fight: both lines are shown, against the house team (nobody is signed in)');
+		A(await waitFor(() => t.ev(() => !!document.querySelector('.gl-float') && /strikes/.test(document.querySelector('.gl-say').textContent)), 6000) && await waitFor(() => t.ev(() => [...document.querySelectorAll('.b-fighter')].some((e) => { const i = e.querySelector('.gl-hp i'); return i && parseFloat(i.style.width) < 100; })), 6000), 'the fight plays blow by blow: who strikes whom, the damage, the HP bars going down');
+		await t.click('.b-speed'); await t.click('.b-speed');
+		A(await waitFor(() => t.ev(() => !!document.getElementById('gl-result')), 60000) && await t.ev((w) => document.getElementById('gl-result').textContent === (w ? 'You win!' : 'You lose'), res.battle.win), 'left alone it plays to its end, and ends as the engine says: ' + (res.battle.win ? 'a win' : 'a loss'));
+		A(await idle(t) && same(await view(t), viewOf(S)) && await t.ev((w) => document.getElementById('gl-last').textContent.startsWith(w ? 'Won' : 'Lost'), res.battle.win), 'then the next round: the wins, the hearts and the coins are the engine\'s, and the fight is summed up beside the table', [await view(t), viewOf(S)]);
+		await t.click('.b-slot:not([disabled])'); await t.click('.b-sell');
+		A((await view(t)).coins > S.coins, 'Sell gives coins back');
+		A(!t.errors.length, 'mouse: no page errors', t.errors);
+		await t.close();
+	}
+
+	// ================= the keyboard only, then a controller only =================
+	for (const how of ['key', 'pad']) {
+		const name = how === 'pad' ? 'controller' : 'keyboard';
+		const S = E.create('ui-' + how);
+		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-' + how, { pad: how === 'pad' });
+		await t.ready(); await sleep(300);
+		await t.press('down', how); await t.press('up', how);
+		A(await t.ev(() => document.querySelector('.is-focus') && document.querySelector('.is-focus').classList.contains('b-new')), `${name}: the menu has a focus ring, on New Run`);
+		await t.press('confirm', how);
+		A(await waitFor(() => t.has('.gl-shop'), 3000), `${name}: confirm starts a run`);
+		// walk the ring to an offer, pick it, buy it
+		const walkTo = async (sel) => { for (let i = 0; i < 24; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press('right', how); } return false; };
+		const [[o0, i0]] = cheapest(S);
+		await t.press('right', how);
+		A(await walkTo(`.b-offer[data-i="${i0}"]`), `${name}: the ring walks the buttons, to any monster in the shop`);
+		await t.press('confirm', how);
+		A((await G(t, (g) => g.table.sel)) && await t.ev(() => { const f = document.querySelector('.is-focus'); return !!f && f.classList.contains('b-buy'); }), `${name}: confirm picks it, and the ring goes to Buy`);
+		await t.press('confirm', how); E.act(S, { t: 'buy', i: i0 });
+		A(same(await view(t), viewOf(S)), `${name}: confirm buys it`);
+		A(await walkTo('.b-slot[data-i="0"]'), `${name}: the ring reaches the team`);
+		await t.press('confirm', how);
+		A((await G(t, (g) => g.table.sel.k)) === 'team', `${name}: confirm picks a team monster`);
+		await t.press('cancel', how);
+		A((await G(t, (g) => g.table.sel)) === null, `${name}: cancel lets it go`);
+		const c0 = S.coins;
+		if (c0 >= 1) { await t.press('context', how); E.act(S, { t: 'reroll' }); A(same(await view(t), viewOf(S)), `${name}: the reroll button restocks the shop`); }
+		await t.press('menu', how);
+		A(await t.has('.bal-modal .b-resume'), `${name}: menu pauses`);
+		await t.press('cancel', how);
+		A(!(await t.has('.bal-modal')), `${name}: cancel closes it`);
+		const res = E.act(S, { t: 'fight', foe: E.houseTeam(S.seed, S.round) });
+		await t.press('secondary', how);
+		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000), `${name}: the fight button fights`);
+		await t.press('confirm', how);
+		A(await idle(t) && same(await view(t), viewOf(S)) && (await view(t)).win === res.battle.win, `${name}: confirm skips the showing; the fight ends as the engine says`, [await view(t), viewOf(S)]);
+		A(!t.errors.length, `${name}: no page errors`, t.errors);
+		await t.close();
+	}
+
+	// ================= touch: a phone upright, and on its side =================
+	for (const [name, vp] of [['phone upright', PORTRAIT], ['phone on its side', LANDSCAPE]]) {
+		const S = E.create('ui-touch');
+		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-touch', { vp });
+		await t.ready();
+		A(await t.inView('.b-new'), `${name}: the menu fits`);
+		await t.click('.b-new'); await sleep(400);
+		A(await t.inView('.gl-team') && await t.inView('.gl-shop') && await t.inView('.b-fight') && await t.inView('.b-reroll') && await t.inView('.b-menu') && await t.ev(() => [...document.querySelectorAll('.b-offer, .b-slot')].every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.width >= 44; })), `${name}: the team, the shop, Reroll and Fight are on the screen without scrolling, every monster big enough to tap`);
+		const [[o0, i0]] = cheapest(S);
+		await t.click(`.b-offer[data-i="${i0}"]`);
+		A(await t.inView('.b-buy'), `${name}: a tap picks a monster and shows Buy`);
+		await t.click('.b-buy'); E.act(S, { t: 'buy', i: i0 });
+		A(same(await view(t), viewOf(S)), `${name}: Buy buys it`);
+		await t.click('.b-slot[data-i="0"]');
+		A(await t.inView('.b-sell') && await t.inView('.b-train'), `${name}: a tap on a team monster shows Train and Sell`);
+		const res = E.act(S, { t: 'fight', foe: E.houseTeam(S.seed, S.round) });
+		await t.click('.b-fight');
+		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.inView('.gl-side-0') && await t.inView('.gl-side-1'), `${name}: Fight shows both lines on the screen`);
+		A(await t.ev(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: nothing spills off the side`);
+		await G(t, (g) => g.skip());
+		A(await idle(t) && same(await view(t), viewOf(S)) && (await view(t)).win === res.battle.win, `${name}: the fight ends as the engine says`);
+		// (the shell's panels must not lie over each other: site/solorun.css)
+		A(await t.ev(() => { const boxes = [...document.querySelectorAll('.gl-left > *, .gl-right > *, .gl-mid')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2); const apart = (p, q) => p.bottom <= q.top + 1 || q.bottom <= p.top + 1 || p.right <= q.left + 1 || q.right <= p.left + 1; return boxes.length >= 3 && boxes.every((p, i) => boxes.every((q, j) => j <= i || apart(p, q))); }), `${name}: no panel lies over another`);
+		A(!t.errors.length, `${name}: no page errors`, t.errors);
+		await t.close();
+	}
+
+	// ================= a finished run: stars once, a replay, no run left over =================
+	{
+		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-end');
+		await t.ready(); await t.click('.b-new');
+		for (let i = 0; i < 6 && (await G(t, step, 'best')) === 'play'; i++) { /* to the first win */ }
+		A((await view(t)).wins === 1, '(a first win)');
+		const before = await view(t);
+		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
+		A(await t.has('.b-continue') && await t.ev(() => /Level 2/.test(document.querySelector('.b-continue').textContent)), 'after a reload the menu offers Continue, at level 2');
+		await t.click('.b-continue');
+		A(same(await view(t), before), 'Continue puts the run back exactly as it was (the team, the shop, the coins)');
+		let ph = 'play';
+		for (let i = 0; i < 6 && ph === 'play'; i++) ph = await G(t, step, 'worst');
+		A(ph === 'lost' && await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Out of hearts/.test(document.querySelector('.sr-over').textContent) && /third loss/.test(document.querySelector('.sr-over').textContent)), 'the third loss: the end screen', ph);
+		A(await G(t, (g) => g.wallet()) === E.STARS.PER_LEVEL && await t.ev(() => /\+5/.test(document.getElementById('sr-over-stars').textContent) && document.getElementById('sr-over-wallet').textContent === '5'), 'the run pays 5 stars for its 1 win, into the star wallet');
+		A(await t.has('.b-watch-replay') && await t.has('.b-copy') && await t.has('.b-again'), 'the end screen offers New Run, Watch replay, Copy replay link');
+		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_ghostleague_replays_v1')));
+		const R = list && list[0] && E.replay(list[0].seed, list[0].actions);
+		A(list.length === 1 && R && R.phase === 'lost' && R.wins === 1 && list[0].stars === 5, 'its replay is kept on this device, and replays to the same end (the teams fought are in it)');
+		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
+		A(!(await t.has('.b-continue')) && await G(t, (g) => g.wallet()) === 5 && await t.ev(() => /Runs 1/.test(document.querySelector('.sr-stats').textContent) && /Most wins 1/.test(document.querySelector('.sr-stats').textContent)), 'a finished run is not offered again, is counted, and is paid only once');
+		await t.click('.b-new');
+		for (let i = 0; i < 6 && (await G(t, step, 'best')) === 'play'; i++) { /* a win */ }
+		await G(t, (g) => g.toMenu());
+		await t.click('.b-new');
+		A(await t.has('.b-new-yes'), 'New Run over a run in progress asks first');
+		await t.click('.b-new-yes');
+		A(await G(t, (g) => g.wallet()) === 10 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_ghostleague_replays_v1')).length) === 2, 'giving a run up pays the stars for the fights it won, and keeps its replay');
+		A(!t.errors.length, 'end of run: no page errors', t.errors);
+		await t.close();
+	}
+} finally {
+	await browser.close();
+	server.close();
+}
+T.done();

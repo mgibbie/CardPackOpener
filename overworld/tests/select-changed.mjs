@@ -80,6 +80,8 @@ export const LANES = [
 	{ name: 'pairofpears', paths: /^pairofpears\//, suites: /^pairofpears_/, smoke: ['pairofpears_engine_test.mjs', 'pairofpears_ui_test.mjs'] },
 	// Rainbow Pets (/rainbowpets/, Daniel Espinoza's color-mixing card game; online through server/rpets_pvp.mjs)
 	{ name: 'rainbowpets', paths: /^rainbowpets\/|^server\/rpets_pvp\.mjs$/, suites: /^rainbowpets_/, smoke: ['rainbowpets_rules_test.mjs', 'rainbowpets_ui_test.mjs'] },
+	// Ghost League (/ghostleague/, a solo run game: owner, 2026-12-09)
+	{ name: 'ghostleague', paths: /^ghostleague\/|^site\/solorun\.|^server\/ghosts\.mjs$/, suites: /^ghostleague_/, smoke: ['ghostleague_engine_test.mjs', 'ghostleague_ui_test.mjs'] },
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)
 	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
