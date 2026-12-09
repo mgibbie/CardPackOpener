@@ -1,0 +1,62 @@
+/* Ghost League — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
+.gl-table { height: 100%; display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr) minmax(220px, 300px); gap: 8px; }
+.gl-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+.gl-side .bal-panel { padding: 8px 10px; }
+.gl-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; --us: min(128px, calc((100vw - 560px) / 5.5)); }
+.gl-hearts { letter-spacing: 2px; font-size: 22px; color: var(--bal-red); } .gl-hearts .off { opacity: .22; }
+.gl-head { font-size: 22px; text-align: center; min-height: 26px; }
+.gl-row { display: flex; gap: calc(var(--us) * 0.07); justify-content: center; }
+.gl-unit { position: relative; width: var(--us); min-height: calc(var(--us) * 1.32); box-sizing: border-box; border: 0; border-radius: 12px; background: var(--bal-panel-d); color: inherit; font-family: inherit; padding: 4px 4px 6px; cursor: pointer;
+	display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 5px 0 var(--bal-panel-dd); font-size: calc(var(--us) * 0.125); line-height: 1.1; }
+.gl-unit img { width: calc(var(--us) * 0.62); height: calc(var(--us) * 0.62); image-rendering: pixelated; object-fit: contain; pointer-events: none; }
+.gl-unit .gl-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-size: calc(var(--us) * 0.14); }
+.gl-unit .gl-nums { color: var(--bal-text-muted); white-space: nowrap; font-size: calc(var(--us) * 0.105); }
+.gl-say { font-size: 18px; color: var(--bal-text); min-height: 22px; }
+.gl-unit .gl-lv { position: absolute; left: 6px; top: 4px; color: var(--bal-attn); font-size: calc(var(--us) * 0.15); letter-spacing: -1px; }
+.gl-unit .gl-price { position: absolute; right: 6px; top: 4px; color: var(--bal-money); font-size: calc(var(--us) * 0.18); }
+.gl-unit .gl-pack { position: absolute; right: 6px; top: 4px; color: var(--bal-green); font-size: calc(var(--us) * 0.13); }
+.gl-unit.is-empty { background: var(--bal-panel-dd); box-shadow: none; cursor: default; justify-content: center; color: var(--bal-text-muted); }
+.gl-unit.is-locked { opacity: .45; }
+.gl-unit.is-sel { outline: 4px solid var(--bal-attn); outline-offset: 1px; }
+.gl-unit.is-sold { visibility: hidden; }
+.gl-unit[disabled] { cursor: default; }
+.gl-types { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; }
+.gl-type { border-radius: 5px; padding: 0 5px; font-size: calc(var(--us) * 0.105); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
+.gl-hp { width: 86%; height: 7px; border-radius: 4px; background: #1f2a2c; overflow: hidden; }
+.gl-hp i { display: block; height: 100%; background: var(--bal-green); transition: width .18s; }
+.gl-unit.is-down { opacity: .28; filter: grayscale(1); }
+.gl-unit.is-acting { transform: translateY(-8px) scale(1.06); outline: 3px solid #fff; }
+.gl-unit.is-hit { animation: gl-hit .3s; }
+@keyframes gl-hit { 30% { transform: translateX(6px); filter: brightness(2.2); } 60% { transform: translateX(-4px); } }
+.gl-float { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); font-size: calc(var(--us) * 0.26); color: #fff; text-shadow: 0 2px 0 #000; pointer-events: none; animation: gl-float .7s both; white-space: nowrap; z-index: 3; }
+.gl-float.is-heal { color: var(--bal-green); } .gl-float.is-big { color: var(--bal-attn); } .gl-float.is-weak { color: var(--bal-text-muted); }
+@keyframes gl-float { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -26px; } }
+.gl-label { font-size: 15px; color: var(--bal-text-muted); text-align: center; }
+.gl-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
+.gl-info b { font-weight: normal; color: var(--bal-attn); font-size: 22px; display: block; }
+.gl-info { font-size: 15px; line-height: 1.25; }
+.gl-info .gl-trait { color: var(--bal-text); margin-top: 4px; }
+.gl-hint { font-size: 14px; color: var(--bal-text-muted); text-align: center; }
+.gl-result { font-size: 34px; text-align: center; }
+@media (max-width: 820px) {
+	.gl-table { display: flex; flex-direction: column; height: auto; }
+	.gl-mid { order: 0; --us: min(96px, calc((100vw - 22px) / 5.45)); gap: 6px; padding: 2px 0; }
+	.gl-left { order: 2; flex-direction: row; flex-wrap: wrap; overflow: visible; } .gl-left > * { flex: 1 1 150px; }
+	.gl-right { order: 1; overflow: visible; }
+	.gl-unit .gl-nums { display: none; }
+	.gl-head { font-size: 18px; min-height: 22px; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+	.gl-table { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr) minmax(150px, 210px); height: 100%; }
+	.gl-mid { --us: min(84px, calc((100vw - 330px) / 5.5), calc((100dvh - 172px) / 2.3)); gap: 3px; order: 0; padding: 0; }
+	.gl-acts .bal-btn { font-size: 13px; padding: 3px 9px; min-height: 0; }
+	.gl-say { font-size: 13px; min-height: 15px; }
+	.gl-left { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; order: 0; } .gl-left > * { flex: none; }
+	.gl-right { order: 0; overflow-y: auto; }
+	.gl-side .bal-panel { padding: 4px 8px; }
+	.gl-unit .gl-nums, .gl-unit .gl-types { display: none; }
+	.gl-unit { min-height: calc(var(--us) * 1.02); }
+	.gl-head { font-size: 15px; min-height: 17px; } .gl-label { font-size: 12px; } .gl-hearts { font-size: 16px; } .gl-result { font-size: 22px; }
+	.gl-acts { min-height: 34px; gap: 5px; } .gl-mid .gl-hint { display: none; }
+	.gl-info { font-size: 13px; } .gl-info b { font-size: 17px; }
+}
