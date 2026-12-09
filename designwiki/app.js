@@ -3329,13 +3329,15 @@ async function rainbowPetsView() {
   const b = t => h('b', null, t);
   const dot = (c, big) => h('span', { class: 'rp-wiki-dot' + (big ? ' big' : ''), style: 'background:' + R.COLOR_HEX[c], title: R.COLOR_NAME[c] });
   const cname = c => R.COLOR_NAME[c];
+  // a banner is a BLEND, written as its 2 swatches ('OY'): "Saffron (orange + yellow)"
+  const blendSay = k => R.BLEND[k] + ' (' + (k[0] === k[1] ? '2 ' + cname(k[0]) : cname(k[0]) + ' + ' + cname(k[1])) + ')';
   const either = m => m.cs && m.cs.length > 1;   // (2 secondaries: either spot)
   const swatch = m => h('span', { class: 'rp-wiki-mix' + (m.wipe ? ' wipe' : m.c ? ' canvas' : either(m) ? ' either' : ''), style: m.wipe ? '' : 'background:' + (either(m) ? 'linear-gradient(90deg, ' + R.COLOR_HEX[m.cs[0]] + ' 50%, ' + R.COLOR_HEX[m.cs[1]] + ' 50%)' : m.hex), title: m.name }, m.wipe ? '💥' : m.c ? cname(m.c) : m.name);
   const art = (p, alt) => h('span', { class: 'rp-wiki-art', html: A.petSvg(p.n + (alt ? 500 : 0), R.mix(p.c[0], p.c[1]).hex, { size: 40 }) });
   const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
   // (a value the sheet does not give is the game's assumption: drawn in italics, with a note on hover)
   const guess = (x, what, el) => (x.assumed && x.assumed.includes(what) ? h('span', { class: 'rp-wiki-assumed', 'data-assumed': what, title: 'Assumed: the sheet does not give this power\'s ' + what }, el) : el);
-  const banner = x => guess(x, 'banner', x.banner ? h('span', { class: 'rp-wiki-banner' }, dot(x.banner), ' ', cname(x.banner)) : h('span', { class: 'muted' }, 'none (always on)'));
+  const banner = x => guess(x, 'banner', x.banner ? h('span', { class: 'rp-wiki-banner' }, dot(x.banner[0]), dot(x.banner[1]), ' ', blendSay(x.banner)) : h('span', { class: 'muted' }, 'none (always on)'));
   // the mixing table: every pair of the 8 colors, through the engine's own mix()
   const mixTable = (opts) => h('table', { class: 'rp-wiki-mixtable' },
     h('thead', null, h('tr', null, h('th', null, ''), ...R.COLORS.map(c => h('th', null, dot(c, true))))),
@@ -3394,10 +3396,10 @@ async function rainbowPetsView() {
         [b('Each partner '), 'paints once and throws once; the team moves only 1 Pet a team turn.'],
         [b('Work together: '), 'you paint, move and throw with your partner\'s Pets as your own.'],
         [b('Win: '), '3 of the team\'s Pets on the Canvas, or every Rival Pet wiped out. A partner who leaves is out; their Pets stay with the team.'])),
-    section('powers', 'Pet Powers (the full game)', 'Turn on the Pet Powers option. A power works while its Pet is the color on its banner (no banner: always).',
+    section('powers', 'Pet Powers (the full game)', 'Turn on the Pet Powers option. A power works while its Pet is the BLEND on its banner: both of its 2 swatches, exactly (no banner: always).',
       list(
-        [b('Quick '), 'powers go off once, when the Pet BECOMES the banner\'s color (not when it already is at the start). Leave the color and come back: it goes off again.'],
-        [b('Constant '), 'powers last while the Pet is that color, on everyone\'s turn.'],
+        [b('Quick '), 'powers go off once, when the Pet BECOMES the banner\'s blend (not when it already is at the start). Leave the blend and come back: it goes off again.'],
+        [b('Constant '), 'powers last while the Pet is that blend, on everyone\'s turn.'],
         [b('If/Then '), 'powers act each time their cause happens ("If …: …").'],
         [b('Only a Pet in play '), '(showing on a Palette or the Canvas) has its powers. A power that asks something asks its owner.'],
         [b('Transform: '), 'some Pets turn into their other side; the cards on them are scrapped.'],

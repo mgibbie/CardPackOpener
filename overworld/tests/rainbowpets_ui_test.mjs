@@ -154,7 +154,7 @@ try {
 		await t.ctx.close();
 	}
 
-	// ---------------- an "either" Pet (two secondaries: the game's maker, 2026-11-29): both of its spots offer "Move here"
+	// ---------------- a match begun under rules rev 2 (watched again, or resumed): an "either" Pet, both of its spots offer "Move here"
 	{
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		await t.ready();
@@ -162,7 +162,7 @@ try {
 			localStorage.removeItem('magepunk_rpets_v1');
 			const palee = window.__rpets.R.PETS.find((p) => p.name === 'Palee').id;
 			const seats = setup.seats.map((s, i) => (i ? s : { ...s, pets: [palee, ...s.pets.filter((x) => x !== palee).slice(1)] }));
-			window.__rpets.startLocal({ ...setup, seats }, { mode: 'quick' });
+			window.__rpets.startLocal({ ...setup, seats }, { mode: 'quick', rev: 2 });
 		}, SETUP);
 		await sleep(400);
 		A((await t.V()).cur === 'a', 'either: my turn, Palee (orange + purple) first on my Palette');
@@ -176,6 +176,29 @@ try {
 		const v = await t.V();
 		A(v.used.move && v.canvas.P.join() === 'a0' && !v.canvas.O.length, 'I pick purple: Palee goes to the purple spot');
 		A(!t.errors.length, 'no page errors (either)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// ---------------- rules rev 3 (the game's maker, 2026-12-08): two secondaries are a blend with no Canvas spot
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready();
+		await t.page.evaluate((setup) => {
+			localStorage.removeItem('magepunk_rpets_v1');
+			const palee = window.__rpets.R.PETS.find((p) => p.name === 'Palee').id;
+			const seats = setup.seats.map((s, i) => (i ? s : { ...s, pets: [palee, ...s.pets.filter((x) => x !== palee).slice(1)] }));
+			window.__rpets.startLocal({ ...setup, seats }, { mode: 'quick' });
+		}, SETUP);
+		await sleep(400);
+		const v0 = await t.page.evaluate(() => { const V = window.__rpets.view(); return { cur: V.cur, rev: V.rev }; });
+		A(v0.cur === 'a' && v0.rev === 3, 'a new match is on rules rev 3: my turn, Palee (orange + purple) first on my Palette');
+		const guide = await t.page.evaluate(() => [...document.querySelectorAll('.rp-guide .rp-mix .rp-dot:last-child')].map((d) => d.title));
+		A(guide.join('|') === 'orange|green|purple|Olive: no Canvas spot|Slate: no Canvas spot|Russet: no Canvas spot', 'the color guide: two primaries make the one between; Olive, Slate and Russet have no spot', guide);
+		A(await t.page.evaluate(() => /Olive, Slate and Russet/.test(document.querySelector('.rp-guide-note').textContent) && document.querySelectorAll('.rp-guide-opp > span').length === 6), 'and it shows the 6 clashes that wipe a Pet out (2 whites and 2 blacks too)');
+		A(await t.page.evaluate(() => !document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Palee wears no ➜: Russet cannot go to the Canvas');
+		await t.click('.rp-pet[data-uid="a0"]');
+		const d = await t.page.evaluate(() => ({ here: document.querySelectorAll('.b-move-here').length, btns: document.querySelectorAll('.b-move').length, info: document.querySelector('.rp-info').textContent }));
+		A(d.here === 0 && d.btns === 0 && /Russet/.test(d.info) && /No Canvas spot is that blend/.test(d.info), 'Palee picked: no spot says "Move here", no Move button, and its card says Russet has no spot', d);
+		A(!t.errors.length, 'no page errors (rev 3)', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- the table's help: what a paint would make, where a Pet can go, whose Pet is on the Canvas, the color guide
@@ -282,17 +305,17 @@ try {
 		for (let i = 0; i < 200 && !PSEED; i++) if (R.newMatch(PSET('pp' + i)).cur === 0) PSEED = 'pp' + i;
 		await t.page.evaluate((setup) => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLocal(setup, { mode: 'quick' }); }, PSET(PSEED));
 		await sleep(300);
-		const red = await t.page.evaluate(() => {   // (2 of my Pets wiped out, a red card in my hand)
+		const red = await t.page.evaluate(() => {   // (2 of my Pets wiped out, a white card in my hand: Beeza's Healing Sting is Sky, white + blue, on her card)
 			const S = window.__rpets.M.S, P = S.players[0];
 			for (const u of ['a1', 'a2']) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } P.wiped.push(u); }
 			for (const c of P.hand.slice()) { P.hand.splice(P.hand.indexOf(c), 1); P.deck.unshift(c); }
-			const k = P.deck.findIndex((c) => S.cards[c].c === 'R'); P.hand.push(P.deck.splice(k, 1)[0]);
+			const k = P.deck.findIndex((c) => S.cards[c].c === 'W'); P.hand.push(P.deck.splice(k, 1)[0]);
 			window.__rpets.refresh();
 			return P.hand[0];
 		});
 		await t.click(`.rp-card[data-card="${red}"]`);
-		await t.click('.rp-sym[data-sym="a0:1"]');
-		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 2 && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted red: Healing Sting asks which of my 2 wiped-out Pets to heal');
+		await t.click('.rp-sym[data-sym="a0:0"]');
+		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 2 && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted Sky (white over her red): Healing Sting asks which of my 2 wiped-out Pets to heal');
 		await t.key('KeyX', 200);
 		A(await t.has('.rp-choice-bg'), 'X does not dismiss the question');
 		A(await t.walkTo((f) => /b-choose-1/.test(f.cls)), 'the keyboard ring reaches the second answer');
@@ -301,7 +324,7 @@ try {
 		A(!v.choice && v.extra.length === 2 && v.wiped.length === 1 && !(await t.has('.rp-choice-bg')), 'Z answers: that Pet is healed (to my Extra Pets)', v);
 		await t.click('.rp-pet[data-uid="a0"]');
 		const info = await t.page.evaluate(() => [...document.querySelectorAll('.rp-info .rp-power')].map((e) => e.textContent.replace(/\s+/g, ' ')));
-		A(info.length === 2 && /Healing Sting.*Quick · red · ON · assumed banner \+ type/.test(info[0]) && /Health Care.*Constant · blue/.test(info[1]), 'Beeza\'s card shows her 2 powers: banner color, type, on or off, and that its banner and type are assumed (the sheet has none)', info);
+		A(info.length === 2 && /Healing Sting.*Quick · Sky \(blue \+ white\) · ON/.test(info[0]) && /Health Care.*Constant · Buttermilk \(yellow \+ white\)/.test(info[1]) && !/assumed|ON/.test(info[1]) && !/assumed/.test(info[0]), 'Beeza\'s card shows her 2 powers as printed: the banner\'s blend and its 2 swatches, the type, on or off; nothing assumed', info);
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-bolt.on')), 'a Pet with a power on wears a lit ⚡');
 		A(!t.errors.length, 'no page errors (Pet Powers)', t.errors.slice(0, 3));
 		await t.ctx.close();

@@ -18,6 +18,7 @@ const { PETS } = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/pets
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
 const J = JSON.stringify;
+const two = (c) => (c ? c + c : c);   // (an assumed banner is one color: the blend of 2 of it)
 const throws = (f) => { try { f(); return null; } catch (e) { return e.message; } };
 
 // the sheet's real header (both tabs), and the same with banner / type columns added after each effect
@@ -26,13 +27,13 @@ const HEAD = ['#', 'Pet Name', 'Creator', ...SIDE.slice(1), ...SIDE];
 const SIDE_B = ['Pet Name', 'Form', 'Color 1', 'Color 2', 'Power 1', 'P1 Effect', 'P1 Banner', 'P1 Type', 'Power 2', 'P2 Effect', 'Power 2 Colour', 'Power 2 Type', 'Description'];
 const HEAD_B = ['#', 'Pet Name', 'Creator', ...SIDE_B.slice(1), ...SIDE_B];
 const STARTERS = [HEAD, ['1', 'Beeza', 'Kai', '1', 'R', 'B', 'Healing Sting', 'Heal 1 wiped-out Pet.', 'Health Care', "Pets can't be wiped out.", 'A bee.', '', '', '', '', '', '', '', '', ''],
-	['2', 'Sunset', 'Martin', '1', 'R', 'Y', '', '', '', '', '', '', '', '', '', '', '', '', '', '']];
-// Gen 3 with the columns: Sunset gives both of Colorful Light's, only Sundown's type, and Luna's side gives Shadow Sneak "none"
-const sunsetB = ['12', 'Sunset', 'Martin', '1', 'R', 'Y', 'Colorful Light', 'Move 1 of your wiped-out pets onto your palette, then paint that pet.', 'Purple', 'If/Then', 'Sundown', 'Transform!', '', 'constant', 'A sea serpent.',
-	'Luna', '2', 'B', 'P', 'Shadow Sneak', 'Luna can move to the Canvas at any time, if possible.', 'none', '', 'Dark Star Pattern', "Your pets that painted with black can't be wiped out.", 'G', 'Quick', 'At night.'];
-const GEN3_B = [HEAD_B, sunsetB];
-const GEN3 = [HEAD, ['12', 'Sunset', 'Martin', '1', 'R', 'Y', 'Colorful Light', 'Move 1 of your wiped-out pets onto your palette, then paint that pet.', 'Sundown', 'Transform!', 'A sea serpent.',
-	'Luna', '2', 'B', 'P', 'Shadow Sneak', 'Luna can move to the Canvas at any time, if possible.', 'Dark Star Pattern', "Your pets that painted with black can't be wiped out.", 'At night.']];
+	['2', 'Sushpan', 'Claire', '1', 'R', 'Y', '', '', '', '', '', '', '', '', '', '', '', '', '', '']];
+// Gen 3 with the columns: Sushpan gives both of Love Bomb's, only Teleportation's type, and Sushfang's side gives Sushi Bomb "none"
+const sushB = ['12', 'Sushpan', 'Claire', '1', 'R', 'Y', 'Love Bomb', 'Move 1 of your wiped-out pets onto your palette, then paint that pet.', 'Magenta', 'If/Then', 'Teleportation', 'Transform!', '', 'constant', 'A sea serpent.',
+	'Sushfang', '2', 'B', 'P', 'Sushi Bomb', 'Luna can move to the Canvas at any time, if possible.', 'none', '', 'Bamboo Sword', "Your pets that painted with black can't be wiped out.", 'G', 'Quick', 'At night.'];
+const GEN3_B = [HEAD_B, sushB];
+const GEN3 = [HEAD, ['12', 'Sushpan', 'Claire', '1', 'R', 'Y', 'Love Bomb', 'Move 1 of your wiped-out pets onto your palette, then paint that pet.', 'Teleportation', 'Transform!', 'A sea serpent.',
+	'Sushfang', '2', 'B', 'P', 'Sushi Bomb', 'Luna can move to the Canvas at any time, if possible.', 'Bamboo Sword', "Your pets that painted with black can't be wiped out.", 'At night.']];
 
 // ---------- the CSV reader
 {
@@ -42,35 +43,57 @@ const GEN3 = [HEAD, ['12', 'Sunset', 'Martin', '1', 'R', 'Y', 'Colorful Light', 
 // ---------- no banner / type columns (the sheet today): every one assumed, and marked
 {
 	const { pets } = G.buildPets(STARTERS, GEN3);
-	const sun = pets.find((p) => p.name === 'Sunset'), all = [...sun.powers, ...sun.alt.powers];
-	A(all.every((x) => J(x.assumed) === J(['banner', 'type']) && x.type === G.ASSUMED[x.name][0] && x.banner === G.ASSUMED[x.name][1]), 'no columns: each banner and type is the assumption, marked assumed: [banner, type]', all);
-	A(J(sun.c) === J(['R', 'Y']) && sun.alt.name === 'Luna' && J(sun.alt.c) === J(['B', 'P']), 'the Pet\'s printed symbols (Color 1, Color 2) and its other side are read as before');
+	const sun = pets.find((p) => p.name === 'Sushpan'), all = [...sun.powers, ...sun.alt.powers];
+	A(all.every((x) => J(x.assumed) === J(['banner', 'type']) && x.type === G.ASSUMED[x.name][0] && x.banner === two(G.ASSUMED[x.name][1])), 'no columns: each banner and type is the assumption (its one color, twice), marked assumed: [banner, type]', all);
+	A(J(sun.c) === J(['R', 'Y']) && sun.alt.name === 'Sushfang' && J(sun.alt.c) === J(['B', 'P']), 'the Pet\'s printed symbols (Color 1, Color 2) and its other side are read as before');
 }
 // ---------- with the columns: the sheet wins
 {
 	const { pets } = G.buildPets(STARTERS, GEN3_B);
-	const sun = pets.find((p) => p.name === 'Sunset'), [cl, sd] = sun.powers, [ss, ds] = sun.alt.powers;
-	A(cl.banner === 'P' && cl.type === 'ifthen' && !cl.assumed, 'both filled ("Purple", "If/Then"): the sheet\'s banner and type are used, nothing assumed (the assumption was red, Quick)', cl);
-	A(sd.type === 'constant' && sd.banner === G.ASSUMED.Sundown[1] && J(sd.assumed) === J(['banner']), 'only the type filled ("Power 2 Type"): the sheet\'s type; the banner assumed, and marked so', sd);
-	A(ss.banner === null && ss.type === G.ASSUMED['Shadow Sneak'][0] && J(ss.assumed) === J(['type']), '"none" is the sheet saying "no banner" (not assumed); the empty type is assumed', ss);
-	A(ds.banner === 'G' && ds.type === 'quick' && !ds.assumed, 'the transformed side reads its own columns ("G", "Quick")', ds);
-	A(sd.transform === true && cl.key === 'colorfulLight', 'the rest of the power is read as before (its key, a transform)');
+	const sun = pets.find((p) => p.name === 'Sushpan'), [cl, sd] = sun.powers, [ss, ds] = sun.alt.powers;
+	A(cl.banner === 'RP' && cl.type === 'ifthen' && !cl.assumed, 'both filled ("Magenta", "If/Then"): the sheet\'s banner and type are used, nothing assumed (Magenta is the blend red + purple; the assumption was green, Quick)', cl);
+	A(sd.type === 'constant' && sd.banner === G.ASSUMED.Teleportation[1] + G.ASSUMED.Teleportation[1] && J(sd.assumed) === J(['banner']), 'only the type filled ("Power 2 Type"): the sheet\'s type; the banner assumed, and marked so', sd);
+	A(ss.banner === null && ss.type === G.ASSUMED['Sushi Bomb'][0] && J(ss.assumed) === J(['type']), '"none" is the sheet saying "no banner" (not assumed); the empty type is assumed', ss);
+	A(ds.banner === 'GG' && ds.type === 'quick' && !ds.assumed, 'the transformed side reads its own columns ("G", "Quick")', ds);
+	A(sd.transform === true && cl.key === 'loveBomb', 'the rest of the power is read as before (its key, a transform)');
 }
 // ---------- what the reader accepts, and what stops it
 {
-	A(['R', 'red', 'RED', ' Orange ', 'y', 'green', 'Blue', 'violet', 'purple'].map(G.readBanner).join('') === 'RRROYGBPP', 'a banner: a letter or a color name, any case');
+	A(['R', 'red', 'RED', ' o ', 'y', 'Blue', 'violet', 'p'].map(G.readBanner).join(' ') === 'RR RR RR OO YY BB PP PP', 'a banner: one swatch (a letter, or red / yellow / blue / violet) is 2 of it, any case');
+	A(['Orange', 'green', 'PURPLE'].every((w) => /is 2 blends/.test(throws(() => G.readBanner(w)) || '')), '"Orange", "Green", "Purple" alone stop it: each is 2 blends on the cards (red + yellow, or 2 oranges), the cell must say which');
+	// (the game's maker, 2026-12-08: a banner is a blend; his sheet now writes them by name: "sky", "buttermilk", "celadon")
+	A(['sky', 'Buttermilk', 'CELADON', 'Saffron', 'indigo', 'lavender', 'midnight', 'grey'].map(G.readBanner).join(' ') === 'BW YW GW OY BP PW BK WK' && ['OY', 'yo', 'orange + yellow', 'Yellow & Orange', 'white/blue', 'OO'].map(G.readBanner).join(' ') === 'OY OY OY OY BW OO', 'a blend by its name, or by its 2 swatches in either order (always written in R O Y G B P W K order)');
+	A(Object.keys(G.BLENDS).length === 28 && new Set(Object.values(G.BLENDS).map((x) => G.pairOf(x[0], x[1]))).size === 27 && G.pairOf('W', 'B') === 'BW', 'the generator knows the 27 blends with a name of their own, from the maker\'s chart (grey spelt both ways)');
 	A(['none', 'Any', 'always', 'no color', 'any colour', '-'].every((s) => G.readBanner(s) === null) && G.readBanner('') === undefined && G.readBanner('  ') === undefined, 'no banner: "none", "any", "always"…; an empty cell says nothing');
 	A(G.readType('Quick') === 'quick' && G.readType('constant') === 'constant' && G.readType('If/Then') === 'ifthen' && G.readType('if then') === 'ifthen' && G.readType('IF-THEN') === 'ifthen' && G.readType('') === undefined, 'a type: Quick, Constant, If/Then (any spelling of it)');
 	A(/cannot read: "teal"/.test(throws(() => G.readBanner('teal')) || '') && /cannot read: "Sometimes"/.test(throws(() => G.readType('Sometimes')) || ''), 'a cell it cannot read stops the generator, naming it (no silent guess)');
-	const bad = [HEAD_B, sunsetB.map((c, i) => (i === 8 ? 'White' : c))];
-	A(/cannot read: "White"/.test(throws(() => G.buildPets(STARTERS, bad)) || ''), '...a white banner too: only the 6 Canvas colors can be a banner');
+	const bad = [HEAD_B, sushB.map((c, i) => (i === 8 ? 'White' : c))];
+	A(G.buildPets(STARTERS, bad).pets.find((p) => p.name === 'Sushpan').powers[0].banner === 'WW' && /cannot read: "teal"/.test(throws(() => G.buildPets(STARTERS, [HEAD_B, sushB.map((c, i) => (i === 8 ? 'teal' : c))])) || ''), 'white and black can be on a banner now; a word that is no blend still stops it');
 	const novel = [HEAD, ['50', 'Newpet', 'Kid', '0', 'R', 'Y', 'Brand New Power', 'Does a thing.', '', '', '', '', '', '', '', '', '', '', '', '']];
 	A(/no banner\/type for "Brand New Power" and ASSUMED has none/.test(throws(() => G.buildPets(STARTERS, novel)) || ''), 'a new power with no columns and no assumption stops it too');
-	const given = [HEAD_B, ['50', 'Newpet', 'Kid', '0', 'R', 'Y', 'Brand New Power', 'Does a thing.', 'orange', 'quick', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']];
+	const given = [HEAD_B, ['50', 'Newpet', 'Kid', '0', 'R', 'Y', 'Brand New Power', 'Does a thing.', 'saffron', 'quick', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']];
 	const np = G.buildPets(STARTERS, given).pets.find((p) => p.name === 'Newpet');
-	A(np && np.n === 3 && np.powers[0].banner === 'O' && np.powers[0].type === 'quick' && !np.powers[0].assumed, '...but one the sheet fully describes needs no assumption', np);
+	A(np && np.n === 3 && np.powers[0].banner === 'OY' && np.powers[0].type === 'quick' && !np.powers[0].assumed, '...but one the sheet fully describes needs no assumption', np);
 	const L = G.layout(HEAD_B);
 	A(L[0].c1 === 4 && L[0].powers[0].banner === 8 && L[0].powers[1].banner === 12 && L[1].powers[0].banner > L[1].name, 'the banner columns are found per side, and "Color 1" stays the Pet\'s symbol', L);
+}
+// ---------- the printed cards win; a Pet keeps its number; the Pets not built yet
+{
+	// (the maker, 2026-12-08: the card images are the final word where they differ from the sheet)
+	const head = ['#', 'Pet Name', '', 'Creator', 'Form', 'Swatch 1', 'Swatch 2', 'Power 1', 'P1 Color', 'P1 Effect', 'Power 2', 'P2 Color', 'P2 Effect', 'Description', 'Pet Name', 'Form', 'Color 1', 'Color 2', 'Power 1', 'P1 Color', 'P1 Effect', 'Power 2', 'P2 Color', 'P2 Effect', 'Description'];
+	const pad = (r) => [...r, ...Array(head.length - r.length).fill('')];
+	const live = [head, pad(['1', 'Beeza', 'D', 'Kai', '1', 'R', 'B', 'Healing Sting', 'celadon', 'Heal 1 wiped-out Pet.', 'Health Care', '', "Pets can't be wiped out.", 'A bee.']),
+		pad(['3', 'Furball', 'D', 'Izzy', '1', 'G', 'B', 'Shy Smile', 'celadon', 'Draw 1 card and reveal it.', 'Rock Star', '', 'Transform Furball into Rockball!', 'A ball.', 'Rockball', '2', 'K', 'W', 'Thud', '', 'Only orange.', 'Coast is Clear', '', 'Transform Rockball into Furball!', 'A rock.']),
+		pad(['', 'Brandnew', '', 'Kid', '0', 'R', 'Y'])];
+	const was = [{ n: 1, name: 'Beeza', c: ['R', 'B'] }, { n: 2, name: 'Gone Pet', by: 'Kid', form: 0, c: ['G', 'P'], id: 'p2' }, { n: 3, name: 'Furball', c: ['G', 'B'] }, { n: 9, name: 'Sushpan', c: ['G', 'W'] }];
+	const { pets, notes } = G.buildPets(live, GEN3, was), by = (n) => pets.find((p) => p.name === n);
+	const [hs, hc] = by('Beeza').powers;
+	A(J(by('Beeza').c) === J(['R', 'B']) && hs.banner === 'BW' && hs.type === 'quick' && !hs.assumed && hc.banner === 'YW' && hc.type === 'constant' && !hc.assumed && hs.text === 'Heal 1 wiped-out pet.', 'the sheet as it is now ("Swatch 1", a "P1 Color" column): Beeza\'s powers are the printed card\'s (Sky, Buttermilk), whatever the sheet says ("celadon")', [hs, hc]);
+	A(Object.entries(G.CARDS).every(([, v]) => ['quick', 'constant', 'ifthen'].includes(v[0]) && (v[1] === null || G.pairOf(v[1][0], v[1][1]) === v[1]) && v[2]), 'every printed power has its type, its blend (or none) and its text');
+	A(by('Beeza').n === 1 && by('Furball').n === 3 && by('Sushpan').n === 9 && by('Brandnew').n === 10 && by('Gone Pet').n === 2 && !('id' in by('Gone Pet')) && J(pets.map((p) => p.n)) === J([1, 2, 3, 9, 10]), 'a Pet keeps its number for ever (teams and replays hold it): known ones theirs, a new one the next free, one gone from the sheet stays as it was', pets.map((p) => p.n + ' ' + p.name));
+	A(notes.some((x) => /Gone Pet \(number 2\): not on the sheet any more/.test(x)) && notes.some((x) => /Brandnew: new, number 10/.test(x)), 'and the generator says so', notes);
+	A(G.NOT_BUILT.includes('Furball') && !by('Furball').powers && !by('Furball').alt && J(by('Furball').c) === J(['G', 'B']), 'a Pet whose printed powers are not built yet is dealt without them (no power the game cannot play)');
+	A(J(G.buildPets(STARTERS, GEN3).pets.map((p) => p.n)) === J([1, 2]), 'without the old list: numbered in sheet order, as before');
 }
 // ---------- the committed pets.js
 {
@@ -78,8 +101,9 @@ const GEN3 = [HEAD, ['12', 'Sunset', 'Martin', '1', 'R', 'Y', 'Colorful Light', 
 	const plain = PETS.map(({ id, ...p }) => p);
 	A(G.petsJs(plain) === src, 'pets.js is exactly the generator\'s output (it was not edited by hand)');
 	const all = PETS.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
-	A(all.length === 35 && all.every((x) => !x.assumed || (x.assumed.length && x.assumed.every((w) => w === 'banner' || w === 'type'))), `every one of its ${all.length} powers says which of its banner and type is assumed (${all.filter((x) => x.assumed).length} today)`);
-	A(all.every((x) => !x.assumed || (x.assumed.includes('type') ? x.type === G.ASSUMED[x.name][0] : true) && (x.assumed.includes('banner') ? x.banner === G.ASSUMED[x.name][1] : true)), 'and each assumed value is the generator\'s ASSUMED table');
+	A(PETS.length === 49 && PETS.every((p, i) => p.n === i + 1) && PETS[1].name === 'Watermelon Friends' && PETS.filter((p) => G.NOT_BUILT.includes(p.name)).every((p) => !p.powers && !p.alt), 'all 49 Pets are still there under their own numbers (Watermelon Friends, gone from the sheet, too); the 9 not built yet have no powers');
+	A(all.length === 35 && all.filter((x) => !x.assumed).length === 10 && all.filter((x) => !x.assumed).every((x) => G.CARDS[x.name] && x.type === G.CARDS[x.name][0] && x.banner === G.CARDS[x.name][1] && x.text === G.CARDS[x.name][2]) && all.every((x) => !x.assumed || (x.assumed.length && x.assumed.every((w) => w === 'banner' || w === 'type'))), `every one of its ${all.length} powers says which of its banner and type is assumed (${all.filter((x) => x.assumed).length} today)`);
+	A(all.every((x) => !x.assumed || (x.assumed.includes('type') ? x.type === G.ASSUMED[x.name][0] : true) && (x.assumed.includes('banner') ? x.banner === two(G.ASSUMED[x.name][1]) : true)), 'and each assumed value is the generator\'s ASSUMED table');
 }
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
