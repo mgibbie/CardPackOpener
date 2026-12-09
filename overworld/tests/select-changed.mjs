@@ -80,6 +80,8 @@ export const LANES = [
 	{ name: 'pairofpears', paths: /^pairofpears\//, suites: /^pairofpears_/, smoke: ['pairofpears_engine_test.mjs', 'pairofpears_ui_test.mjs'] },
 	// Rainbow Pets (/rainbowpets/, Daniel Espinoza's color-mixing card game; online through server/rpets_pvp.mjs)
 	{ name: 'rainbowpets', paths: /^rainbowpets\/|^server\/rpets_pvp\.mjs$/, suites: /^rainbowpets_/, smoke: ['rainbowpets_rules_test.mjs', 'rainbowpets_ui_test.mjs'] },
+	// Inkwell (/inkwell/, a solo run game: owner, 2026-12-09)
+	{ name: 'inkwell', paths: /^inkwell\/|^site\/solorun\./, suites: /^inkwell_/, smoke: ['inkwell_engine_test.mjs', 'inkwell_ui_test.mjs'] },
 	// Marblefall (/marblefall/, a solo run game: owner, 2026-12-09)
 	{ name: 'marblefall', paths: /^marblefall\//, suites: /^marblefall_/, smoke: ['marblefall_engine_test.mjs', 'marblefall_ui_test.mjs'] },
 	// Pocket Enhanced (/pocketenhanced/, the 2-4 player Pokémon TCG Pocket battle simulator): its rules engine, card
