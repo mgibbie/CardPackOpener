@@ -1,0 +1,62 @@
+/* Deepvein — the table. The shell is site/solorun.css; the kit draws the buttons and panels. */
+.dv-table { height: 100%; display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(210px, 290px); gap: 8px; }
+.dv-side { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; }
+.dv-side .bal-panel { padding: 8px 10px; }
+.dv-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; --cs: min(74px, calc((100vw - 590px) / 9.5), calc((100dvh - 190px) / 7.4)); }
+.dv-calc { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 24px; }
+.dv-calc .dv-mult { background: var(--bal-red); border-radius: 8px; padding: 2px 10px; min-width: 48px; text-align: center; }
+.dv-lamps { letter-spacing: 2px; font-size: 22px; } .dv-lamps .off { opacity: .22; }
+.dv-wall { display: grid; grid-template-columns: repeat(9, var(--cs)); grid-auto-rows: var(--cs); gap: calc(var(--cs) * 0.06); padding: calc(var(--cs) * 0.1); background: #1b1512; border-radius: 12px; box-shadow: inset 0 0 0 3px #3b2c22; touch-action: manipulation; }
+.dv-cell { position: relative; border: 0; padding: 0; border-radius: calc(var(--cs) * 0.14); font-family: var(--bal-font); cursor: pointer; color: #fff; font-size: calc(var(--cs) * 0.5); line-height: 1;
+	background: linear-gradient(145deg, #8a6a4f, #6b4f3a 60%, #574030); box-shadow: inset 0 calc(var(--cs) * -0.07) 0 rgba(0, 0, 0, .28), inset 0 2px 0 rgba(255, 255, 255, .14); display: flex; align-items: center; justify-content: center; }
+.dv-cell.is-open { background: #2a211b; box-shadow: inset 0 0 0 1px #3b2c22; cursor: default; }
+.dv-cell.is-ore { background: #332a1f; }
+.dv-cell.is-gas { background: #5a1f1c; }
+.dv-cell.is-hid { opacity: .55; }
+.dv-cell .n-gas, .dv-cell .n-ore { position: absolute; font-size: calc(var(--cs) * 0.42); }
+.dv-cell .n-gas { left: 12%; top: 8%; color: #ff7b70; }
+.dv-cell .n-ore { right: 12%; bottom: 6%; color: #f3b958; }
+.dv-cell.is-ore .n-gas, .dv-cell.is-ore .n-ore { font-size: calc(var(--cs) * 0.3); }
+.dv-gem { width: 46%; height: 46%; transform: rotate(45deg); border-radius: 12%; box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .3), inset 2px 2px 0 rgba(255, 255, 255, .45); }
+.dv-cell.is-new { animation: dv-pop .32s both; }
+@keyframes dv-pop { 0% { transform: scale(.55); filter: brightness(2.4); } 100% { transform: none; filter: none; } }
+.dv-cell.is-cursor { outline: 3px solid #fff; outline-offset: 1px; z-index: 2; }
+.dv-cell.is-blast { box-shadow: inset 0 0 0 3px var(--bal-attn); }
+.dv-cell.is-last { box-shadow: inset 0 0 0 2px #fff; }
+.dv-mark-g { color: #ff7b70; } .dv-mark-o { color: #f3b958; }
+.dv-modes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.dv-modes .bal-btn { min-width: 92px; }
+.dv-modes .bal-btn.is-on { outline: 3px solid #fff; outline-offset: 1px; }
+.dv-say { min-height: 24px; font-size: 19px; text-align: center; }
+.dv-legend { display: grid; grid-template-columns: 22px 1fr; gap: 3px 8px; font-size: 15px; line-height: 1.15; align-items: center; }
+.dv-legend .dv-gem { width: 14px; height: 14px; margin: auto; }
+.dv-charms { display: flex; flex-direction: column; gap: 4px; }
+.dv-charm { text-align: left; font-size: 15px; line-height: 1.15; padding: 5px 8px; border-radius: 8px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; width: 100%; box-sizing: border-box; }
+button.dv-charm { cursor: pointer; }
+.dv-charm b { font-weight: normal; color: var(--bal-attn); display: block; font-size: 17px; }
+.dv-offer { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; border-radius: 10px; background: var(--bal-panel-d); border: 0; color: inherit; font-family: inherit; font-size: 15px; line-height: 1.15; width: 100%; cursor: pointer; margin-top: 4px; }
+.dv-offer b { font-weight: normal; display: block; font-size: 18px; }
+.dv-offer[disabled] { opacity: .5; cursor: default; }
+.dv-offer.is-sold { visibility: hidden; }
+.dv-ico { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--bal-purple); }
+.dv-ico.is-good { background: var(--bal-orange); }
+.dv-price { color: var(--bal-money); font-size: 20px; white-space: nowrap; }
+.dv-shop-acts { display: flex; gap: 6px; margin-top: 6px; } .dv-shop-acts .bal-btn { flex: 1; }
+.dv-hint { font-size: 14px; color: var(--bal-text-muted); text-align: center; }
+@media (max-width: 820px) {
+	.dv-table { display: flex; flex-direction: column; height: auto; }
+	.dv-mid { order: 0; --cs: min(58px, calc((100vw - 22px) / 9.75)); gap: 8px; padding: 4px 0; }
+	.dv-left { order: 1; flex-direction: row; flex-wrap: wrap; overflow: visible; } .dv-left > * { flex: 1 1 150px; }
+	.dv-right { order: 2; overflow: visible; }
+	.dv-modes .bal-btn { min-width: 80px; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+	.dv-table { display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) minmax(150px, 220px); height: 100%; }
+	.dv-mid { --cs: min(48px, calc((100vw - 370px) / 9.75), calc((100dvh - 128px) / 7.5)); gap: 4px; order: 0; padding: 0; }
+	.dv-left { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; order: 0; } .dv-left > * { flex: none; }
+	.dv-right { order: 0; overflow-y: auto; }
+	.dv-side .bal-panel { padding: 4px 8px; }
+	.dv-calc { font-size: 18px; } .dv-say { font-size: 14px; min-height: 16px; } .dv-lamps { font-size: 16px; }
+	.dv-modes .bal-btn { min-width: 70px; }
+	.dv-mid .dv-hint { display: none; }
+}
