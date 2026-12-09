@@ -32,14 +32,14 @@ const act = (S, s, a) => R.act(S, s, a);
 	// colors matching". Rules rev 1 let two secondaries make the primary between them.)
 	A(['OG', 'GP', 'OP', 'GO', 'PG', 'PO'].every((x) => m(x[0], x[1]).c === null && !m(x[0], x[1]).wipe), 'two secondaries make no Canvas color: orange + green is not yellow, green + purple is not blue, orange + purple is not red');
 	A(['R', 'Y', 'B'].every((p) => R.COLORS.filter((a) => R.COLORS.filter((b) => m(a, b).c === p).length).join('') === p), 'red, yellow and blue come only from 2 of the same');
-	A(R.RP_RULES_REV === 4 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
+	A(R.RP_RULES_REV === 5 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
 	{
 		const palee = R.PETS.find((p) => p.name === 'Palee'), mates = R.PETS.filter((p) => p !== palee).slice(0, 2).map((p) => p.id);
 		A(palee.c.slice().sort().join('') === 'OP', 'Palee is printed orange + purple');
 		const setupOf = () => ({ seed: 'rev', seats: [{ name: 'A', pets: [palee.id, ...mates] }, { name: 'B', pets: R.PETS.slice(10, 13).map((p) => p.id) }] });
 		const fresh = setupOf(), now = R.newMatch(fresh), uid = Object.keys(now.pets).find((u) => now.pets[u].id === palee.id);
 		const old = R.replay({ setup: setupOf(), actions: [] }), stamped = R.replay({ setup: { ...setupOf(), rev: 2 }, actions: [] });
-		A(now.rev === 4 && fresh.rev === 4 && R.trueColor(now, uid).c === null, 'a new match is stamped rev 4 (so its recipe replays on it): Palee (orange + purple) has no Canvas color');
+		A(now.rev === R.RP_RULES_REV && fresh.rev === R.RP_RULES_REV && R.trueColor(now, uid).c === null, 'a new match is stamped with the rev of today (so its recipe replays on it): Palee (orange + purple) has no Canvas color');
 		A(old.rev === 1 && R.trueColor(old, uid).c === 'R' && stamped.rev === 2 && R.trueColor(stamped, uid).c === null, 'a recorded match with no rules rev replays on rev 1 (Palee red, as it was played); one stamped rev 2 replays on rev 2');
 		A(R.fromView(R.view(old, null)).rev === 1, 'a match keeps its rev through view / fromView (spectating, online)');
 	}
@@ -77,7 +77,7 @@ const act = (S, s, a) => R.act(S, s, a);
 	{
 		const S = match(['Palee', 'Cookie Man', 'Poppy'], ['Beeza', 'Sunset', 'Cosmo']);
 		turnOf(S, 'a', ['G', 'G', 'O']);
-		A(S.rev === 4 && R.legal(S, 'a').filter((a) => a.t === 'move' && a.pet === 'a0').length === 0 && /Russet/.test(act(S, 'a', { t: 'move', pet: 'a0', to: 'O' }) || ''), 'Palee (orange + purple: Russet) cannot move to the Canvas, to either spot');
+		A(S.rev === R.RP_RULES_REV && R.legal(S, 'a').filter((a) => a.t === 'move' && a.pet === 'a0').length === 0 && /Russet/.test(act(S, 'a', { t: 'move', pet: 'a0', to: 'O' }) || ''), 'Palee (orange + purple: Russet) cannot move to the Canvas, to either spot');
 		A(!R.isColor(S, 'a0', 'O') && !R.isColor(S, 'a0', 'P'), 'and is neither orange nor purple');
 		// the maker's own example: a green Pet in the green spot gets an orange
 		act(S, 'a', { t: 'paint', pet: 'a1', slot: 0, card: card(S, 'a', 'G') }); turnOf(S, 'a', ['G', 'O']);

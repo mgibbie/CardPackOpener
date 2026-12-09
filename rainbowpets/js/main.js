@@ -586,7 +586,7 @@ function powersHtml(V, p, d0) {
 	return `<div class="rp-powers">${list.map(one).join('')}${d0.alt && !p.f ? `<div class="muted">Transforms into ${esc(d0.alt.name)}.</div>` : ''}</div>`;
 }
 /** Would this Pet's move be free now (Shadow Sneak, Fly Around). */
-const freeMoveV = (V, uid) => { const p = V.pets[uid]; return !!(p && p.powers && p.powers.some((x) => x.on && (x.key === 'shadowSneak' || x.key === 'flyAround')) && !((V.used.free || []).includes(uid))); };
+const freeMoveV = (V, uid) => { const p = V.pets[uid]; return !!(p && p.powers && p.powers.some((x) => x.on && (x.key === 'shadowSneak' || x.key === 'flyAround' || (x.key === 'petalFly' && p.stacks.some((n) => n > 0)))) && !((V.used.free || []).includes(uid))); };
 function hint(V, legal) {
 	if (V.over) return V.over.winner ? (iWon(V) && playing() ? 'You win!' : winnerName(V) + ' ' + winVerb(V) + '.') : 'A draw.';
 	if (M.kind === 'replay' || M.kind === 'spectate') return '';
@@ -664,7 +664,7 @@ function endScreen(V) {
 	const param = recipe ? SV.packReplay(recipe) : M.kind === 'spectate' ? M.replay || null : null;
 	if (param && (M.kind === 'local' || M.kind === 'online')) SV.addReplay({ p: param, won, how: V.over.how, players: V.players.map((p) => p.name), turns: V.turn });
 	if (publisher) { const p = publisher; publisher = null; if (p.endRun) p.endRun(); setTimeout(() => p.finish({ won, replay: param }).catch(() => {}), 1200); }
-	const how = { canvas: '3 Pets on the Canvas', wipe: V.teams ? 'every Rival Pet wiped out' : 'every Rival wiped out', deck: 'a Rival ran out of cards', stalemate: 'a stalemate', concede: 'a Rival left' }[V.over.how] || V.over.how;
+	const how = { canvas: '3 Pets on the Canvas', wipe: V.teams ? 'every Rival Pet wiped out' : 'every Rival wiped out', deck: 'a Rival ran out of cards', stalemate: 'a stalemate', concede: 'a Rival left', rainbow: 'Rainbow World: all 6 rainbow colors in hand' }[V.over.how] || V.over.how;
 	const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal');
 	m.append(h('h3', '', V.over.winner ? (won && playing() ? (V.teams ? 'You and ' + esc(teamName(V, V.over.winners.filter((s) => s !== V.me))) + ' win!' : 'You win!') : esc(winnerName(V)) + ' ' + winVerb(V)) : 'A draw'), h('div', 'muted', esc(how) + ` · turn ${V.turn}`));
 	if (earned) m.appendChild(h('div', 'gold', `+${earned} ★ · ${Stars.stars()} in your star wallet`));

@@ -42,6 +42,22 @@ export const CARDS = {
 	'Boiling Water': ['ifthen', null, 'If Blob is on the Canvas and another pet moves to the Canvas: that pet is wiped out.', 4],
 	'Flutter By': ['quick', 'YG', "Draw 1 card and reveal it. Your pets can't be splatted by that color until your next turn.", 4], 'Peel Press': ['quick', 'YY', 'Transform Banini into Golden Banini!', 4],
 	'Solid Gold Armor': ['ifthen', 'YY', 'If a pet throws a color at Banini: scrap that color.', 4],
+	// (since rules rev 5: Poppy / Sunshine Poppy, Palee, Lightning Ball / Rainbow Star)
+	'Playtime': ['quick', 'RO', 'Move a color from 1 pet to another pet.', 5], 'Here Comes the Sun': ['quick', 'OY', 'Transform Poppy into Sunshine Poppy!', 5],
+	'Flower Shield': ['constant', null, "Rival pets can't make you or your pets scrap any cards.", 5],
+	'Petal Fly': ['ifthen', null, 'If Palee is painted: she can move to the Canvas at any time, if possible.', 5],
+	'Soak Up the Sun': ['ifthen', null, 'If Palee is not painted at the end of your turn: take 1 color from your scrap pile and paint Palee with it.', 5],
+	'Super Lightning Strike': ['quick', 'RY', 'Choose 1 player. Scrap 1 color from 2 of their pets.', 5], 'Thunder Clouds': ['quick', 'BK', 'Transform Lightning Ball into Rainbow Star!', 5],
+	'Make Hearts': ['quick', 'RO', 'Take 1 color from your scrap pile and paint a pet with it.', 5],
+	'Rainbow World': ['constant', null, 'If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!', 5],
+};
+
+/** A printed power by its name, however the sheet cases it -> [the card's name for it, its entry] or [name, undefined]. */
+export const cardOf = (name) => { const k = Object.keys(CARDS).find((x) => x.toLowerCase() === String(name).toLowerCase()); return k ? [k, CARDS[k]] : [name, undefined]; };
+// A printed card whose row the sheet does not have yet: the Pet's powers, and its second side, as the card images read.
+export const PRINTED = {
+	'Lightning Ball': { powers: ['Super Lightning Strike', 'Thunder Clouds'], blurb: 'Lightning forms in its hands. It can make stormy weather to play around in.',
+		alt: { name: 'Rainbow Star', c: ['R', 'B'], powers: ['Make Hearts', 'Rainbow World'], blurb: 'It makes bright colors and sends them flying all around, making people feel happy.' } },
 };
 
 // power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
@@ -133,7 +149,7 @@ export function layout(header) {
 			done: s === 0 && H[start + 1] === '' ? start + 1 : -1,
 			powers: [1, 2].map((k) => ({
 				name: col(new RegExp(`^power ${k}$`, 'i')), text: col(new RegExp(`^p(?:ower)? ?${k} effect$`, 'i')),
-				banner: col(new RegExp(`^p(?:ower)? ?${k} (?:banner|colou?r)$`, 'i')), type: col(new RegExp(`^p(?:ower)? ?${k} type$`, 'i')),
+				banner: col(new RegExp(`^p(?:ower)? ?${k} (?:banner|colou?r|blend)$`, 'i')), type: col(new RegExp(`^p(?:ower)? ?${k} type$`, 'i')),
 			})),
 		};
 	});
@@ -150,9 +166,9 @@ function powersOf(r, side, from) {
 	for (const pc of side.powers) {
 		const name = clean(at(r, pc.name)), text = clean(at(r, pc.text));
 		if (!name) continue;
+		const [cardName, card] = cardOf(name);   // (the sheet may spell it "Soak up the Sun")
+		if (card) { const p = { key: keyOf(cardName), name: cardName, text: card[2] || text, type: card[0], banner: card[1] }; if (/transform/i.test(p.text)) p.transform = true; if (card[3]) p.since = card[3]; out.push(p); continue; }
 		const sheetBanner = readBanner(at(r, pc.banner)), sheetType = readType(at(r, pc.type));
-		const card = CARDS[name];
-		if (card) { const p = { key: keyOf(name), name, text: card[2] || text, type: card[0], banner: card[1] }; if (/transform/i.test(p.text)) p.transform = true; if (card[3]) p.since = card[3]; out.push(p); continue; }
 		const guess = ASSUMED[name] && [ASSUMED[name][0], ASSUMED[name][1] && ASSUMED[name][1] + ASSUMED[name][1]];
 		if ((sheetBanner === undefined || sheetType === undefined) && !guess) throw new Error(`${from}: the sheet has no banner/type for "${name}" and ASSUMED has none either`);
 		const p = { key: keyOf(name), name, text, type: sheetType !== undefined ? sheetType : guess[0], banner: sheetBanner !== undefined ? sheetBanner : guess[1] };
@@ -165,14 +181,23 @@ function powersOf(r, side, from) {
 }
 // Pets whose printed powers this game does not play yet (their effects are not built): they are dealt without powers,
 // as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
-export const NOT_BUILT = ['Furball', 'Poppy', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle'];
+export const NOT_BUILT = ['Furball', 'Cosmo', 'Crinkle'];
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
-	if (/^d$/i.test(String(at(r, a.done)).trim())) p.done = true;
+	if (String(at(r, a.done)).trim()) p.done = true;   // (any mark: the maker writes "D" done, "C" checked, "i" in progress; all 12 are the game)
 	if (NOT_BUILT.includes(p.name)) return p;
 	const pw = powersOf(r, a, p.name);
 	if (pw.length) p.powers = pw;
+	// (a Pet whose card is printed but whose row the sheet has not filled in yet: its powers, and its other side, from PRINTED)
+	const pr = !pw.length && PRINTED[p.name];
+	if (pr) {
+		const made = (names) => names.map((n) => { const c = CARDS[n], x = { key: keyOf(n), name: n, text: c[2], type: c[0], banner: c[1] }; if (/transform/i.test(x.text)) x.transform = true; if (c[3]) x.since = c[3]; return x; });
+		p.powers = made(pr.powers);
+		if (pr.alt) { p.alt = { name: pr.alt.name, c: pr.alt.c.slice(), powers: made(pr.alt.powers), blurb: pr.alt.blurb }; p.alt.since = Math.min(...p.alt.powers.map((x) => x.since)); }
+		if (pr.blurb && !p.blurb) p.blurb = pr.blurb;
+		return p;
+	}
 	if (clean(at(r, a.desc))) p.blurb = clean(at(r, a.desc));
 	if (b && clean(at(r, b.name))) {
 		const alt = { name: clean(at(r, b.name)), c: [at(r, b.c1).trim(), at(r, b.c2).trim()], powers: powersOf(r, b, clean(at(r, b.name))) };
@@ -238,7 +263,7 @@ if (isMain) {
 	const [st, g3] = [await tab(TABS.starters), await tab(TABS.gen3)];
 	const { PETS_REV2 } = await import('../rainbowpets/js/pets_rev2.js');   // (the numbers every Pet has had since it shipped)
 	const { pets, notes } = buildPets(st, g3, PETS_REV2);
-	if (pets.filter((p) => p.done).length < 6) throw new Error('the sheet marks fewer than 6 Pets as done ("D" beside the name): not enough for one team');
+	if (pets.filter((p) => p.done).length < 6) throw new Error('the sheet marks fewer than 6 Pets (a letter beside the name): not enough for one team');
 	const text = petsJs(pets), old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
 	const all = pets.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
 	const fromSheet = all.filter((x) => !x.assumed).length, partly = all.filter((x) => x.assumed && x.assumed.length === 1).length;

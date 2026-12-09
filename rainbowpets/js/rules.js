@@ -56,7 +56,8 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   blacks wipe a Pet out.
 // 4 (2026-12-08): the printed powers of Mia, Seven Sisters / Blob and Banini / Golden Banini (pets.js `since: 4`; a match
 //   begun on rev 3 plays those Pets without them, as it was dealt).
-export const RP_RULES_REV = 4;
+// 5 (2026-12-08): the printed powers of Poppy / Sunshine Poppy, Palee and Lightning Ball / Rainbow Star (`since: 5`).
+export const RP_RULES_REV = 5;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -241,6 +242,7 @@ function startTurn(S) {
 	if (P.deck.length) { P.hand.push(P.deck.pop()); ev(S, { t: 'draw', seat: P.seat }); }
 	else if (S.opts.deckOut) { knockOut(S, P, 'deck'); return; }
 	ev(S, { t: 'turn', seat: P.seat, turn: S.turn });
+	rainbowWin(S, [P]);   // (the card just drawn may be the sixth color)
 }
 function endTurn(S) {
 	if (S.over) return;
@@ -284,10 +286,18 @@ function finish(S, seat, how) {
 	ev(S, { t: 'over', seat, how, ...(S.teams ? { team: seat ? sideOf(S, seat).slice() : [] } : {}) });
 }
 /** Has anyone won: 3 on the Canvas (the side whose turn it is first), or the last side with Pets. */
+/** Rainbow World: the first of these players (in turn order) who holds all 6 rainbow colors with Rainbow Star in play wins. */
+function rainbowWin(S, order) {
+	if (!PW(S) || S.over) return false;
+	for (const P of order) if (!P.out && withPower(S, 'rainbowWorld').some((u) => S.pets[u].owner === P.seat) && WHEEL.every((c) => P.hand.some((x) => S.cards[x].c === c))) { finish(S, P.seat, 'rainbow'); return true; }
+	return false;
+}
 function checkWin(S) {
 	if (S.over) return;
 	const order = [...S.players.slice(S.cur), ...S.players.slice(0, S.cur)].filter((p) => !p.out);
 	for (const P of order) if (sideOnCanvas(S, P.seat).length >= 3) return finish(S, P.seat, 'canvas');
+	// Rainbow World (Rainbow Star): "If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!"
+	if (rainbowWin(S, order)) return;
 	if (S.teams) {   // (a team with no Pets left is out together: its partners leave at once, not turn by turn)
 		for (const sd of S.teams) if (sideLive(S, sd) && !sideAlive(S, sd[0]).length) for (const s of sd) { const P = P_(S, s); if (!P.out) { P.out = true; ev(S, { t: 'out', seat: s, why: 'wipe' }); } }
 		const live = S.teams.filter((sd) => sideLive(S, sd));
@@ -379,7 +389,11 @@ const WARM = ['R', 'O', 'Y'];
 const throwable = (S, c) => c !== 'N' && (!PW(S) || WARM.includes(c) || !withPower(S, 'sunnyDay').length);
 /** Sweet Scent (Flowerbun on the Canvas): 2 Moves a turn. */
 const moveLimit = (S) => (PW(S) && withPower(S, 'sweetScent').some((u) => whereIs(S, u).zone === 'canvas') ? 2 : 1);
-const freeMove = (S, uid) => PW(S) && (powerOn(S, uid, 'shadowSneak') || powerOn(S, uid, 'flyAround')) && !(S.used.free || []).includes(uid);
+const painted = (S, uid) => S.pets[uid].slots.some((st) => st.length > 0);
+// (Petal Fly: "If Palee is painted: she can move to the Canvas at any time, if possible", read as Shadow Sneak is)
+const freeMove = (S, uid) => PW(S) && (powerOn(S, uid, 'shadowSneak') || powerOn(S, uid, 'flyAround') || (powerOn(S, uid, 'petalFly') && painted(S, uid))) && !(S.used.free || []).includes(uid);
+/** Flower Shield (Sunshine Poppy): "Rival pets can't make you or your pets scrap any cards." Is `uid` kept from a power of `seat`'s? */
+const flowered = (S, seat, uid) => PW(S) && !allies(S, seat, S.pets[uid].owner) && withPower(S, 'flowerShield').some((f) => allies(S, S.pets[f].owner, S.pets[uid].owner));
 const blockedFor = (S, spot, uid) => PW(S) && !!S.pw.blocked[spot] && S.pw.blocked[spot] !== uid;
 /** Can't this Pet be wiped out now. */
 function shielded(S, uid) {
@@ -520,6 +534,19 @@ function bestSlot(S, uid, c) {   // (Bubble Charge: each card goes where it does
 	return val(1) > val(0) ? 1 : 0;
 }
 function stackOf(S, uid) { const P = P_(S, S.pets[uid].owner); return [...P.palette, ...WHEEL.map((c) => S.canvas[c])].find((st) => st.includes(uid)) || null; }
+/** A power that paints with a color out of its painter's scrap pile: which color, then which Pet and symbol. */
+function fromScrap(S, e, pets) {
+	const P = P_(S, e.who);
+	if (e.card == null) {
+		if (!('pick' in e)) { const seen = new Set(), o = []; for (const cid of P.scrap) { const c = S.cards[cid].c; if (c === 'N' || seen.has(c)) continue; seen.add(c); o.push({ label: COLOR_NAME[c], v: cid }); } return ask(`${e.name}: take which color from your scrap pile?`, o, 'None'); }
+		const cid = take(e); if (!cid || !P.scrap.includes(cid)) return null;
+		e.card = cid;
+		return ask(`${e.name}: paint with the ${COLOR_NAME[S.cards[cid].c]}`, pets.filter((u) => inPlay(S, u)).flatMap((u) => [0, 1].map((k) => ({ label: `${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } }))), 'None');
+	}
+	const v = take(e), cid = e.card;
+	if (v && P.scrap.includes(cid) && inPlay(S, v.uid)) { P.scrap.splice(P.scrap.indexOf(cid), 1); S.pets[v.uid].slots[v.slot].push(cid); ev(S, { t: 'paint', seat: e.who, uid: v.uid, slot: v.slot, c: S.cards[cid].c, power: true }); settle(S, v.uid, S.cards[cid].c); }
+	return null;
+}
 const transformStep = (S, e) => { if (notWiped(S, e.uid)) transform(S, e.uid); return null; };
 /** Flutter By: the color this player's Pets can't be splatted by now, or null. */
 const wardOf = (S, seat) => (PW(S) && S.pw.ward && S.pw.ward[seat]) || null;
@@ -543,10 +570,26 @@ const EFFECT = {
 		return ask("Normal Fire: scrap 1 color from a Rival's Pet", scrapOpts(S, allInPlay(S).filter((u) => !allies(S, e.who, S.pets[u].owner) && !guardedFrom(S, e.who, u, false))));
 	},
 	magicFire: (S, e) => { if (!e.st) { const r = healOne(S, e); if (r) return r; e.st = 1; } return transformStep(S, e); },
-	teleportation: transformStep, sundown: transformStep, rainySeason: transformStep, peelPress: transformStep,
+	teleportation: transformStep, sundown: transformStep, rainySeason: transformStep, peelPress: transformStep, hereComesTheSun: transformStep, thunderClouds: transformStep,
+	// (Lightning Ball) "Choose 1 player. Scrap 1 color from 2 of their pets." A Rival; 2 different Pets, while they have colors.
+	superLightningStrike: (S, e) => {
+		if (!e.rival) {
+			const rs = rivalsOf(S, e.who);
+			if ('pick' in e) e.rival = take(e); else if (rs.length === 1) e.rival = rs[0]; else return ask('Super Lightning Strike: whose Pets?', rs.map((r) => ({ label: P_(S, r).name, v: r })));
+			if (!e.rival) return null;
+			e.hit = [];
+		}
+		if ('pick' in e) { const v = take(e); if (!v) return null; if (S.pets[v.uid].slots[v.slot].length) scrapTop(S, v.uid, v.slot); e.hit.push(v.uid); }
+		if (e.hit.length >= 2) return null;
+		const pets = allInPlay(S).filter((u) => S.pets[u].owner === e.rival && !e.hit.includes(u) && !guardedFrom(S, e.who, u, false) && !flowered(S, e.who, u));
+		return ask(`Super Lightning Strike: scrap 1 color (${e.hit.length + 1} of 2)`, scrapOpts(S, pets), 'None');
+	},
+	// (Rainbow Star) "Take 1 color from your scrap pile and paint a pet with it."  (Palee) "... paint Palee with it."
+	makeHearts: (S, e) => fromScrap(S, e, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))),
+	soakUpTheSun: (S, e) => (inPlay(S, e.uid) && !painted(S, e.uid) ? fromScrap(S, e, [e.uid]) : null),
 	lightningStrike: (S, e) => {
 		if (!e.st) {
-			if (!('pick' in e)) { const r = ask('Lightning Strike: scrap 1 color from a Pet', scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))), 'None'); if (r) return r; }
+			if (!('pick' in e)) { const r = ask('Lightning Strike: scrap 1 color from a Pet', scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false) && !flowered(S, e.who, u))), 'None'); if (r) return r; }
 			else { const v = take(e); if (v && S.pets[v.uid].slots[v.slot].length) scrapTop(S, v.uid, v.slot); }
 			e.st = 1;
 		}
@@ -649,9 +692,9 @@ const EFFECT = {
 	},
 	floatingCarrot: (S, e) => {
 		if (!e.src) {
-			if (!('pick' in e)) return ask('Floating Carrot: move a color from which Pet?', scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))), 'None');
+			if (!('pick' in e)) return ask(`${e.name}: move a color from which Pet?`, scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))), 'None');
 			const v = take(e); if (!v) return null; e.src = v;
-			return ask(`Floating Carrot: put the ${topC(S, v.uid, v.slot)} on which Pet?`, allInPlay(S).filter((u) => u !== v.uid && !guardedFrom(S, e.who, u, false)).flatMap((u) => [0, 1].map((k) => ({ label: `${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } }))), 'None');
+			return ask(`${e.name}: put the ${topC(S, v.uid, v.slot)} on which Pet?`, allInPlay(S).filter((u) => u !== v.uid && !guardedFrom(S, e.who, u, false)).flatMap((u) => [0, 1].map((k) => ({ label: `${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } }))), 'None');
 		}
 		const v = take(e), s = e.src;
 		if (v && S.pets[s.uid].slots[s.slot].length && inPlay(S, v.uid)) {
@@ -685,6 +728,21 @@ const EFFECT = {
 		return null;
 	},
 };
+EFFECT.playtime = EFFECT.floatingCarrot;   // (Poppy: "Move a color from 1 pet to another pet", the same words as Floating Carrot)
+/**
+ * The end of a turn. Soak Up the Sun (Palee): "If Palee is not painted at the end of your turn: take 1 color from your scrap
+ * pile and paint Palee with it." It is asked before the turn passes; the turn passes when it is answered (S.ending).
+ */
+function closeTurn(S) {
+	if (S.over) return;
+	if (PW(S) && !S.ending) {
+		const seat = curPlayer(S).seat, P = P_(S, seat);
+		for (const u of withPower(S, 'soakUpTheSun')) if (S.pets[u].owner === seat && !painted(S, u) && P.scrap.some((c) => S.cards[c].c !== 'N')) S.q.push({ key: 'soakUpTheSun', name: 'Soak Up the Sun', uid: u, who: seat });
+		if (S.q.length) { S.ending = true; resolve(S); checkWin(S); if (S.choice || S.pending || S.over) return; }
+	}
+	delete S.ending;
+	endTurn(S);
+}
 /** What to do when a seat must act and will not (a computer with nothing better, a player out of time). */
 export const idleAction = (S) => (S.choice ? { t: 'choose', i: S.choice.opts.length - 1 } : S.pending ? { t: 'let' } : { t: 'pass' });
 
@@ -797,9 +855,9 @@ export function act(S, seat, a) {
 	if (a.t !== 'pass' && a.t !== 'let') S.idle = 0;
 	const P = P_(S, seat);
 	if (a.t === 'concede') { ev(S, { t: 'concede', seat }); if (PW(S)) { if (S.choice && S.choice.seat === seat) S.choice = null; S.q = S.q.filter((e) => e.who !== seat); } knockOut(S, P, 'concede'); post(S); return null; }
-	if (a.t === 'choose') { const e = S.q[0]; e.pick = S.choice.opts[a.i].v; S.choice = null; resolve(S); post(S); checkWin(S); afterAction(S); return null; }
+	if (a.t === 'choose') { const e = S.q[0]; e.pick = S.choice.opts[a.i].v; S.choice = null; resolve(S); post(S); checkWin(S); if (S.ending && !S.choice && !S.pending && !S.over) closeTurn(S); else afterAction(S); return null; }
 	if (a.t === 'let' || a.t === 'paper') { answer(S, seat, a); return null; }
-	if (a.t === 'pass') { ev(S, { t: 'pass', seat }); if (!Object.keys(S.used).length) stallTick(S); else S.idle = 0; if (!S.over) endTurn(S); return null; }
+	if (a.t === 'pass') { ev(S, { t: 'pass', seat }); if (!Object.keys(S.used).length) stallTick(S); else S.idle = 0; if (!S.over) closeTurn(S); return null; }
 	if (a.t === 'extra') { takeOut(S, a.pet); P_(S, S.pets[a.pet].owner).palette[a.spot].push(a.pet); ev(S, { t: 'extra', uid: a.pet, spot: a.spot }); post(S); return null; }
 	if (a.t === 'heal') { P.hand.splice(P.hand.indexOf(a.card), 1); P.scrap.push(a.card); const O = P_(S, S.pets[a.pet].owner); O.wiped.splice(O.wiped.indexOf(a.pet), 1); O.extra.push(a.pet); ev(S, { t: 'heal', uid: a.pet }); post(S); return null; }
 	if (a.t === 'retreat') { (S.used.free = S.used.free || []).push(a.pet); ev(S, { t: 'retreat', uid: a.pet }); toPalette(S, a.pet); checkWin(S); post(S); afterAction(S); return null; }
@@ -866,7 +924,8 @@ function answer(S, seat, a) {
 function afterAction(S) {
 	if (S.over || S.pending || S.choice) return;
 	if (curPlayer(S).out) return;
-	if (ACTIONS.every((k) => S.used[k])) { ev(S, { t: 'pass', seat: curPlayer(S).seat, auto: true }); endTurn(S); }
+	if (S.ending) return;
+	if (ACTIONS.every((k) => S.used[k])) { ev(S, { t: 'pass', seat: curPlayer(S).seat, auto: true }); closeTurn(S); }
 }
 
 // ---------------------------------------------------------------- every legal action (the computer players and tests)
