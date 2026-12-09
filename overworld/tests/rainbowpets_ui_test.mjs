@@ -424,7 +424,7 @@ try {
 		});
 		await t.click(`.rp-card[data-card="${red}"]`);
 		await t.click('.rp-sym[data-sym="a0:0"]');
-		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 2 && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted Sky (white over her red): Healing Sting asks which of my 2 wiped-out Pets to heal');
+		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 3 && /None/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)) && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted Sky (white over her red): Healing Sting asks which of my 2 wiped-out Pets to heal, or none (rev 7: any painter may be healed, so it is asked)');
 		await t.key('KeyX', 200);
 		A(await t.has('.rp-choice-bg'), 'X does not dismiss the question');
 		A(await t.walkTo((f) => /b-choose-1/.test(f.cls)), 'the keyboard ring reaches the second answer');
