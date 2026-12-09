@@ -32,7 +32,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 // ---------- the data, and the option
 {
 	const withP = R.PETS.filter((p) => p.powers);
-	A(withP.length === 14 && withP.every((p) => p.powers.length === 2 && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), '14 Pets have 2 powers each: a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)');
+	A(withP.length === 17 && withP.every((p) => p.powers.length === 2 && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), '17 Pets have 2 powers each: a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)');
 	A(['Sunset', 'Narbubble', 'Flame', 'Sushpan'].every((n) => R.PETS.find((p) => p.name === n).alt) && R.PETS.find((p) => p.name === 'Sunset').alt.name === 'Luna', 'the 2-sided Pets: Sunset/Luna, Narbubble/Bubbleshield, Flame/Lava, Sushpan/Sushfang');
 	A(R.OPTION_KEYS.includes('powers') && /banner/.test(R.OPTIONS.powers.say), 'Pet Powers is an option (the full game)');
 	const quickBanners = withP.flatMap((p) => p.powers.filter((x) => x.type === 'quick' && x.banner && x.assumed && x.assumed.includes('banner')).map((x) => [p, x]));
@@ -237,6 +237,63 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	A(S.pw.guard.a0 && R.curPlayer(S).seat === 'b', 'Sushfang guarded through the Rival\'s turn');
 	act(S, 'b', { t: 'pass' });
 	A(!S.pw.guard.a0, 'and not after');
+}
+// ---------- RULES REV 4: the printed powers of Mia, Seven Sisters / Blob and Banini / Golden Banini (the maker's cards)
+{   // Mia (yellow + white): Flying Friend (Quick, Sky) heals; Lightning Glow (Constant, Yellow) shows her Rivals' hands
+	const S = match(['Mia', 'Furball', 'Poppy', 'Cosmo'], ['Palee', 'Poppy', 'Cosmo']);
+	A(pw(S, 'a0', 'flyingFriend').banner === 'BW' && pw(S, 'a0', 'lightningGlow').banner === 'YY' && !pw(S, 'a0', 'flyingFriend').assumed && !R.view(S, null).players[1].shown, 'Mia as printed: Flying Friend is Sky, Lightning Glow is Yellow (2 yellows); nobody plays with a hand shown');
+	wipeOut(S, 'a1'); turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');
+	A(fired(S, 'Flying Friend') === 1 && R.playerOf(S, 'a').extra.includes('a1'), 'Mia Sky (blue over her yellow): Flying Friend heals her wiped-out Pet');
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y'); turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 1, 'Y');
+	const hb = R.playerOf(S, 'b').hand.map((c) => S.cards[c].c), va = R.view(S, 'a'), vb = R.view(S, 'b'), vn = R.view(S, null);
+	A(pw(S, 'a0', 'lightningGlow').on && J(va.players[1].shown) === J(hb) && J(vn.players[1].shown) === J(hb) && !va.players[0].shown && !vb.players[0].shown && vb.players[0].hand === null, 'Mia yellow + yellow: her Rival plays with their hand shown to everybody; her own painter does not', [va.players[1].shown, hb]);
+	turnOf(S, 'a', ['R']); paint(S, 'a', 'a0', 1, 'R');
+	A(!R.view(S, 'a').players[1].shown, 'no longer Yellow: the hand is hidden again');
+}
+{   // Seven Sisters (orange + green): Four Seasons (Quick, Green = 2 greens), Rainy Season (Quick, Turquoise) -> Blob
+	const S = match(['Seven Sisters', 'Furball', 'Poppy'], ['Poppy', 'Narbubble', 'Cosmo']);
+	const kO = R.PETS.find((p) => p.name === 'Seven Sisters').c.indexOf('O');
+	turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', kO, 'G');
+	A(fired(S, 'Four Seasons') === 1 && R.playerOf(S, 'a').hand.length === 4, 'Seven Sisters green + green: Four Seasons draws until 4 cards are in hand (0 held: 4 drawn)');
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', kO, 'B');
+	const v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Rainy Season') === 1 && v.name === 'Blob' && v.printed.join() === 'G,B' && v.powers.length === 1 && v.powers[0].key === 'boilingWater' && v.powers[0].on, 'blue + green (Turquoise): Rainy Season, she transforms into Blob, whose Boiling Water has no banner');
+	// Blob on the Canvas: another Pet that moves to the Canvas is wiped out; one that covers Blob is not
+	place(S, 'a0', 'G');
+	turnOf(S, 'b', []);
+	A(act(S, 'b', { t: 'move', pet: 'b0' }) === null && R.playerOf(S, 'b').wiped.includes('b0') && S.log.some((e) => e.t === 'boil' && e.uid === 'a0' && e.hit === 'b0') && !S.canvas.P.length, 'Blob on the Canvas: a Rival' + "'" + 's Poppy moves to the purple spot and is wiped out (Boiling Water)');
+	turnOf(S, 'b', []);
+	A(act(S, 'b', { t: 'move', pet: 'b1' }) === null && S.canvas.G.join() === 'a0,b1' && !R.playerOf(S, 'b').wiped.includes('b1') && !R.inPlay(S, 'a0'), 'Narbubble (Green) moves onto Blob' + "'" + 's own spot: Blob is covered, out of play, and boils nobody');
+}
+{   // Banini (green + white): Flutter By (Quick, Lime), Peel Press (Quick, Yellow) -> Golden Banini: Solid Gold Armor
+	const S = match(['Banini', 'Furball', 'Poppy'], ['Poppy', 'Narbubble', 'Cosmo']);
+	const A_ = R.playerOf(S, 'a');
+	turnOf(S, 'a', ['Y']);
+	{ const k = A_.deck.findIndex((c) => S.cards[c].c === 'R'); A_.deck.push(A_.deck.splice(k, 1)[0]); }   // (a red on top of her deck)
+	const n0 = A_.hand.length;
+	paint(S, 'a', 'a0', 1, 'Y');
+	A(fired(S, 'Flutter By') === 1 && A_.hand.length === n0 && S.pw.ward.a === 'R' && S.log.some((e) => e.t === 'show' && e.c === 'R') && R.view(S, 'b').pw.ward.a === 'R', 'Banini green + yellow (Lime): Flutter By draws 1 card and shows it (red): her painter' + "'" + 's Pets are warded from red', S.pw.ward);
+	turnOf(S, 'b', ['R', 'B']); place(S, 'a1', 'G'); paint(S, 'b', 'b0', 0, 'R');
+	A(/Flutter By/.test(act(S, 'b', { t: 'throw', from: 'b0', slot: 0, to: 'a1', toSlot: 0 }) || '') && !R.legal(S, 'b').some((x) => x.t === 'throw' && x.from === 'b0' && x.slot === 0 && S.pets[x.to].owner === 'a') && !R.legal(R.fromView(R.view(S, 'b')), 'b').some((x) => x.t === 'throw' && x.slot === 0 && x.from === 'b0' && x.to === 'a1'), 'a Rival cannot splat her Pets with red (the engine and an online page both say so)');
+	turnOf(S, 'b', ['B']); paint(S, 'b', 'b1', 0, 'B');
+	A(act(S, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a1', toSlot: 0 }) === null, 'another color still lands');
+	S.cur = 1; act(S, 'b', { t: 'pass' });
+	A(R.curPlayer(S).seat === 'a' && !S.pw.ward, 'it ends when her painter' + "'" + 's next turn starts');
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y');
+	const v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Peel Press') === 1 && v.name === 'Golden Banini' && v.printed.join() === 'Y,Y' && v.powers[0].key === 'solidGoldArmor' && v.powers[0].on, 'yellow + yellow: Peel Press, she transforms into Golden Banini (printed 2 yellows: Solid Gold Armor is on)');
+	place(S, 'a0', 'Y'); turnOf(S, 'b', ['B']); paint(S, 'b', 'b2', 0, 'B');
+	const sb = R.playerOf(S, 'b').scrap.length;
+	A(act(S, 'b', { t: 'throw', from: 'b2', slot: 0, to: 'a0', toSlot: 0 }) === null && R.colorsOf(S, 'a0').join() === 'Y,Y' && S.log.some((e) => e.t === 'zap' && e.uid === 'a0') && R.playerOf(S, 'b').scrap.length === sb + 1, 'a color thrown at Golden Banini is scrapped (Solid Gold Armor)');
+}
+{   // a match begun on rules rev 3 (before these powers were built) plays those Pets as it was dealt: without them
+	const setup = { seed: 'r3', rev: 3, seats: [{ name: 'Ann', pets: ['Mia', 'Seven Sisters', 'Banini'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Sunset', 'Cosmo'].map(id) }], opts: { powers: true } };
+	const S = R.newMatch(setup), V = R.view(S, 'a');
+	A(S.rev === 3 && !V.pets.a0.powers && !V.pets.a1.powers && !V.pets.a2.powers && V.pets.b0.powers.length === 2, 'a rev 3 match: Mia, Seven Sisters and Banini have no powers (Beeza keeps hers)');
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a2', 1, 'Y'); turnOf(S, 'a', ['Y']); paint(S, 'a', 'a2', 0, 'Y');
+	A(!S.pets.a2.f && !S.log.some((e) => e.t === 'power') && R.view(S, 'a').pets.a2.name === 'Banini', 'and Banini painted yellow + yellow does not transform in it');
+	const now = R.newMatch({ ...setup, rev: undefined }), Vn = R.view(now, 'a');
+	A(now.rev === 4 && Vn.pets.a0.powers.length === 2 && Vn.pets.a1.powers.length === 2 && Vn.pets.a2.powers.length === 2, 'a new match (rev 4) has them');
 }
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it
 {

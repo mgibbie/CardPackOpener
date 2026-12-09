@@ -54,7 +54,9 @@ import { petByIdRev2 } from './pets_rev2.js';
 // 3 (2026-12-08, the maker on a call + his printed cards): a power's banner is a BLEND (both swatches, exactly), the
 //   printed Starter cards give banners and types (pets.js), two secondaries have no Canvas spot, and 2 whites or 2
 //   blacks wipe a Pet out.
-export const RP_RULES_REV = 3;
+// 4 (2026-12-08): the printed powers of Mia, Seven Sisters / Blob and Banini / Golden Banini (pets.js `since: 4`; a match
+//   begun on rev 3 plays those Pets without them, as it was dealt).
+export const RP_RULES_REV = 4;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -188,7 +190,18 @@ const sides = (S) => S.teams || S.players.map((p) => [p.seat]);
 export const wonBy = (over, seat) => !!over && !!seat && (Array.isArray(over.winners) ? over.winners.includes(seat) : over.winner === seat);
 const topOf = (stack) => (stack.length ? stack[stack.length - 1] : null);
 /** A Pet's card for this match: today's, or (a match begun under rules rev 1 or 2) the card as it was then. */
-const dataOf = (S, id) => (S.rev < 3 ? petByIdRev2(id) : petById(id));
+const dataOf = (S, id) => (S.rev < 3 ? petByIdRev2(id) : S.rev >= RP_RULES_REV ? petById(id) : asOf(petById(id), S.rev));
+/** A Pet's card as a match begun on an earlier rev has it: without the powers (and the second form) that came later. */
+const AS_OF = new Map();
+function asOf(d, rev) {
+	if (!d) return d;
+	const key = d.id + ':' + rev; if (AS_OF.has(key)) return AS_OF.get(key);
+	const cut = (f) => { const o = { ...f }, pw = (f.powers || []).filter((x) => !x.since || x.since <= rev); if (pw.length) o.powers = pw; else delete o.powers; return o; };
+	const o = cut(d);
+	if (d.alt) { if (d.alt.since > rev) delete o.alt; else o.alt = Object.freeze(cut(d.alt)); }
+	AS_OF.set(key, Object.freeze(o));
+	return o;
+}
 const slotColor = (S, pet, k) => { const st = pet.slots[k]; if (st.length) return S.cards[st[st.length - 1]].c; const d = dataOf(S, pet.id); return (pet.f && d.alt ? d.alt : d).c[k]; };
 /** The two colors a Pet shows now (the top card on each symbol, or the printed symbol). */
 export const colorsOf = (S, uid) => { const p = S.pets[uid]; return [slotColor(S, p, 0), slotColor(S, p, 1)]; };
@@ -222,6 +235,7 @@ function startTurn(S) {
 	if (PW(S)) {   // (Ice Power and Bamboo Sword last until their owner's next turn)
 		for (const k of Object.keys(S.pw.muted)) if (S.pw.muted[k] === P.seat) { delete S.pw.muted[k]; ev(S, { t: 'thaw', seat: k }); }
 		for (const k of Object.keys(S.pw.guard)) if (S.pw.guard[k] === P.seat) delete S.pw.guard[k];
+		if (S.pw.ward && S.pw.ward[P.seat]) { delete S.pw.ward[P.seat]; if (!Object.keys(S.pw.ward).length) delete S.pw.ward; }   // (Flutter By: until its owner's next turn)
 	}
 	if (S.opts.tempWipe && P.wiped.length) { for (const u of P.wiped) P.extra.push(u); ev(S, { t: 'healall', seat: P.seat, n: P.wiped.length }); P.wiped = []; }
 	if (P.deck.length) { P.hand.push(P.deck.pop()); ev(S, { t: 'draw', seat: P.seat }); }
@@ -490,6 +504,7 @@ const throwOpts = (S, seat, from) => allInPlay(S).filter((u) => u !== from && !g
 function powerThrow(S, seat, from, cid, to, k) {
 	if (!inPlay(S, to) || !throwable(S, S.cards[cid].c)) { P_(S, S.cards[cid].owner).scrap.push(cid); return; }
 	to = redirect(S, seat, to);
+	if (wardOf(S, S.pets[to].owner) === S.cards[cid].c) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'warded', uid: to, c: S.cards[cid].c }); return; }   // (Flutter By)
 	ev(S, { t: 'throw', seat, uid: from, to, toSlot: k, c: S.cards[cid].c, power: true });
 	land(S, cid, to, k);
 }
@@ -506,8 +521,21 @@ function bestSlot(S, uid, c) {   // (Bubble Charge: each card goes where it does
 }
 function stackOf(S, uid) { const P = P_(S, S.pets[uid].owner); return [...P.palette, ...WHEEL.map((c) => S.canvas[c])].find((st) => st.includes(uid)) || null; }
 const transformStep = (S, e) => { if (notWiped(S, e.uid)) transform(S, e.uid); return null; };
+/** Flutter By: the color this player's Pets can't be splatted by now, or null. */
+const wardOf = (S, seat) => (PW(S) && S.pw.ward && S.pw.ward[seat]) || null;
 const EFFECT = {
-	healingSting: healOne, healingPowers: healOne,
+	healingSting: healOne, healingPowers: healOne, flyingFriend: healOne,
+	// (Seven Sisters) "Draw cards until you have 4 in your hand."
+	fourSeasons: (S, e) => { const n = 4 - P_(S, e.who).hand.length; if (n > 0) drawN(S, e.who, n); return null; },
+	// (Banini) "Draw 1 card and reveal it. Your pets can't be splatted by that color until your next turn." A Newspaper
+	// drawn is shown and wards nothing; an empty deck draws nothing.
+	flutterBy: (S, e) => {
+		const P = P_(S, e.who); if (!P.deck.length) return null;
+		const c = S.cards[topOf(P.deck)].c; drawN(S, e.who, 1);
+		ev(S, { t: 'show', seat: e.who, c, name: 'Flutter By' });
+		if (c !== 'N') (S.pw.ward = S.pw.ward || {})[e.who] = c;
+		return null;
+	},
 	helpingSpores: (S, e) => { healAll(S, e.who); return null; },
 	magicForceField: (S, e) => { healAll(S, e.who); if (!S.pw.noWipe) { S.pw.noWipe = true; ev(S, { t: 'nowipe', uid: e.uid }); } return null; },
 	normalFire: (S, e) => {
@@ -515,7 +543,7 @@ const EFFECT = {
 		return ask("Normal Fire: scrap 1 color from a Rival's Pet", scrapOpts(S, allInPlay(S).filter((u) => !allies(S, e.who, S.pets[u].owner) && !guardedFrom(S, e.who, u, false))));
 	},
 	magicFire: (S, e) => { if (!e.st) { const r = healOne(S, e); if (r) return r; e.st = 1; } return transformStep(S, e); },
-	teleportation: transformStep, sundown: transformStep,
+	teleportation: transformStep, sundown: transformStep, rainySeason: transformStep, peelPress: transformStep,
 	lightningStrike: (S, e) => {
 		if (!e.st) {
 			if (!('pick' in e)) { const r = ask('Lightning Strike: scrap 1 color from a Pet', scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))), 'None'); if (r) return r; }
@@ -740,6 +768,8 @@ export function why(S, seat, a) {
 		if (PW(S)) {
 			if (!throwable(S, S.cards[topOf(S.pets[a.from].slots[a.slot])].c)) return 'only warm colors can be thrown (Sunny Day)';
 			const g = guardedFrom(S, seat, a.to); if (g) return g;
+			const tc = S.cards[topOf(S.pets[a.from].slots[a.slot])].c;
+			if (wardOf(S, S.pets[a.to].owner) === tc) return `${P_(S, S.pets[a.to].owner).name}'s Pets can't be splatted by ${COLOR_NAME[tc]} until their next turn (Flutter By)`;
 		}
 		return null;
 	}
@@ -787,6 +817,9 @@ export function act(S, seat, a) {
 		else { S.used.moves = (S.used.moves || 0) + 1; if (S.used.moves >= moveLimit(S)) S.used.move = true; if (S.teams) S.tmove = S.used.moves; }
 		ev(S, { t: 'move', seat, uid: a.pet, to: c, ...(under ? { covers: under } : {}), ...(free ? { free: true } : {}) });
 		if (powerOn(S, a.pet, 'littleFootprints') && !S.pw.blocked[c]) { S.pw.blocked[c] = a.pet; ev(S, { t: 'footprints', uid: a.pet, spot: c }); }
+		// Boiling Water: "If Blob is on the Canvas and another pet moves to the Canvas: that pet is wiped out." (A Blob the
+		// mover has just covered is not in play, so it boils nobody. Any painter's Pet, its own owner's too.)
+		if (PW(S)) { const blob = withPower(S, 'boilingWater').find((u) => u !== a.pet && whereIs(S, u).zone === 'canvas'); if (blob) { ev(S, { t: 'boil', uid: blob, hit: a.pet }); if (shielded(S, a.pet)) ev(S, { t: 'saved', uid: a.pet }); else wipe(S, a.pet, 'power'); } }
 	} else if (a.t === 'throw') {
 		S.used.throw = true;
 		const cid = S.pets[a.from].slots[a.slot].pop();
@@ -808,7 +841,7 @@ export function act(S, seat, a) {
 }
 function land(S, cid, to, toSlot) {
 	if (!inPlay(S, to)) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'miss', c: S.cards[cid].c }); return; }   // (the target left play meanwhile)
-	if (powerOn(S, to, 'electricForceField')) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'zap', uid: to, c: S.cards[cid].c }); return; }
+	if (powerOn(S, to, 'electricForceField') || powerOn(S, to, 'solidGoldArmor')) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'zap', uid: to, c: S.cards[cid].c }); return; }
 	S.pets[to].slots[toSlot].push(cid);
 	ev(S, { t: 'splat', uid: to, slot: toSlot, c: S.cards[cid].c });
 	settle(S, to, S.cards[cid].c);
@@ -866,14 +899,17 @@ export function legal(S, seat) {
 export function view(S, seat = null) {
 	const petView = (u) => { const p = S.pets[u], d = petData(S, u), m = trueColor(S, u); return { uid: u, id: p.id, name: d.name, by: petById(p.id).by, owner: p.owner, printed: d.c.slice(), colors: colorsOf(S, u), stacks: p.slots.map((st) => st.length), color: m.c, spots: m.cs.slice(), wipeRisk: m.wipe, hue: m.hex, shade: m.name,
 		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
+	// Lightning Glow (Mia): "Your Rivals play with their hands revealed." Those hands' colors are shown to everybody.
+	const glow = PW(S) ? withPower(S, 'lightningGlow').map((u) => S.pets[u].owner) : [];
+	const bared = (P) => glow.some((o) => !allies(S, o, P.seat));
 	return {
 		game: 'rpets', rev: S.rev, seed: S.seed, opts: { ...S.opts }, turn: S.turn, cur: curPlayer(S).seat, used: { ...S.used, ...(S.used.free ? { free: S.used.free.slice() } : {}) }, phase: S.phase, over: S.over ? JSON.parse(JSON.stringify(S.over)) : null, n: S.n, me: seat,
 		teams: S.teams ? S.teams.map((t) => t.slice()) : null,
-		pw: PW(S) ? { muted: { ...S.pw.muted }, blocked: { ...S.pw.blocked }, guard: { ...S.pw.guard }, hidden: { ...S.pw.hidden }, noWipe: S.pw.noWipe } : null,
+		pw: PW(S) ? { muted: { ...S.pw.muted }, blocked: { ...S.pw.blocked }, guard: { ...S.pw.guard }, hidden: { ...S.pw.hidden }, noWipe: S.pw.noWipe, ...(S.pw.ward ? { ward: { ...S.pw.ward } } : {}) } : null,
 		choice: S.choice ? { seat: S.choice.seat, uid: S.choice.uid, name: S.choice.name, prompt: S.choice.prompt, n: S.choice.opts.length, opts: S.choice.seat === seat ? S.choice.opts.map((o) => o.label) : null } : null,
 		toAct: toAct(S), pending: S.pending ? { by: S.pending.by, to: S.pending.to, toSlot: S.pending.toSlot, c: S.cards[S.pending.card].c, ask: S.pending.ask[0] } : null,
 		canvas: Object.fromEntries(WHEEL.map((c) => [c, S.canvas[c].slice()])),
-		players: S.players.map((P) => ({ seat: P.seat, name: P.name, cpu: P.cpu, out: P.out, deck: P.deck.length, scrap: P.scrap.map((c) => S.cards[c].c), handN: P.hand.length,
+		players: S.players.map((P) => ({ seat: P.seat, name: P.name, cpu: P.cpu, out: P.out, deck: P.deck.length, scrap: P.scrap.map((c) => S.cards[c].c), handN: P.hand.length, ...(bared(P) ? { shown: P.hand.map((c) => S.cards[c].c) } : {}),
 			hand: P.seat === seat ? P.hand.map((c) => ({ id: c, c: S.cards[c].c })) : null, palette: P.palette.map((st) => st.slice()), extra: P.extra.slice(), wiped: P.wiped.slice(), onCanvas: onCanvas(S, P.seat).length,
 			sideOnCanvas: sideOnCanvas(S, P.seat).length })),
 		pets: Object.fromEntries(Object.keys(S.pets).map((u) => [u, petView(u)])),
@@ -888,7 +924,7 @@ export function view(S, seat = null) {
 export function fromView(V) {
 	const S = { v: 1, rev: V.rev, seed: V.seed, opts: { ...V.opts }, players: [], pets: {}, cards: {}, canvas: {}, turn: V.turn, cur: 0, used: { ...V.used }, phase: V.phase,
 		...(V.teams ? { teams: V.teams.map((t) => t.slice()), tmove: V.used.moves || !!V.used.move } : {}),
-		...(V.pw ? { pw: { prev: {}, alone: {}, muted: { ...V.pw.muted }, blocked: { ...V.pw.blocked }, guard: { ...V.pw.guard }, hidden: { ...V.pw.hidden }, noWipe: !!V.pw.noWipe }, q: [] } : {}),
+		...(V.pw ? { pw: { prev: {}, alone: {}, muted: { ...V.pw.muted }, blocked: { ...V.pw.blocked }, guard: { ...V.pw.guard }, hidden: { ...V.pw.hidden }, noWipe: !!V.pw.noWipe, ...(V.pw.ward ? { ward: { ...V.pw.ward } } : {}) }, q: [] } : {}),
 		choice: V.choice ? { seat: V.choice.seat, uid: V.choice.uid, name: V.choice.name, prompt: V.choice.prompt, opts: Array.from({ length: V.choice.n }, (_, i) => ({ label: V.choice.opts ? V.choice.opts[i] : '', v: null })) } : null,
 		pending: V.pending ? { by: V.pending.by, to: V.pending.to, toSlot: V.pending.toSlot, card: 'pend', ask: [V.pending.ask] } : null, over: V.over, n: V.n, log: [] };
 	if (V.pending) S.cards.pend = { id: 'pend', c: V.pending.c, owner: V.pending.by };

@@ -35,6 +35,13 @@ export const CARDS = {
 	'Shadow Sneak': ['constant', null, 'Luna can move to the Canvas at any time, if possible.'], 'Dark Star Pattern': ['constant', null, "Your pets that are painted with black can't be wiped out."],
 	'Electric Force Field': ['ifthen', 'YW', 'If a pet throws a color at Narbubble: scrap that color.'], 'Lightning Strike': ['quick', 'PW', 'Scrap 1 color from a pet, then transform Narbubble!'],
 	'Bubble Charge': ['quick', 'PW', "Take all the colors from each Rival's scrap pile and paint Bubbleshield with them."], 'Lightning Shield': ['ifthen', null, 'If Bubbleshield is wiped out: throw all of his colors at other pets.'],
+	// (since rules rev 4: the powers of Mia, Seven Sisters / Blob and Banini / Golden Banini, as their cards print them. The
+	// 4th item is the rev a power is played from: a match begun before it replays without it.)
+	'Flying Friend': ['quick', 'BW', 'Heal 1 wiped-out pet.', 4], 'Lightning Glow': ['constant', 'YY', 'Your Rivals play with their hands revealed.', 4],
+	'Four Seasons': ['quick', 'GG', 'Draw cards until you have 4 in your hand.', 4], 'Rainy Season': ['quick', 'GB', 'Transform Seven Sisters into Blob!', 4],
+	'Boiling Water': ['ifthen', null, 'If Blob is on the Canvas and another pet moves to the Canvas: that pet is wiped out.', 4],
+	'Flutter By': ['quick', 'YG', "Draw 1 card and reveal it. Your pets can't be splatted by that color until your next turn.", 4], 'Peel Press': ['quick', 'YY', 'Transform Banini into Golden Banini!', 4],
+	'Solid Gold Armor': ['ifthen', 'YY', 'If a pet throws a color at Banini: scrap that color.', 4],
 };
 
 // power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
@@ -145,7 +152,7 @@ function powersOf(r, side, from) {
 		if (!name) continue;
 		const sheetBanner = readBanner(at(r, pc.banner)), sheetType = readType(at(r, pc.type));
 		const card = CARDS[name];
-		if (card) { const p = { key: keyOf(name), name, text: card[2] || text, type: card[0], banner: card[1] }; if (/transform/i.test(p.text)) p.transform = true; out.push(p); continue; }
+		if (card) { const p = { key: keyOf(name), name, text: card[2] || text, type: card[0], banner: card[1] }; if (/transform/i.test(p.text)) p.transform = true; if (card[3]) p.since = card[3]; out.push(p); continue; }
 		const guess = ASSUMED[name] && [ASSUMED[name][0], ASSUMED[name][1] && ASSUMED[name][1] + ASSUMED[name][1]];
 		if ((sheetBanner === undefined || sheetType === undefined) && !guess) throw new Error(`${from}: the sheet has no banner/type for "${name}" and ASSUMED has none either`);
 		const p = { key: keyOf(name), name, text, type: sheetType !== undefined ? sheetType : guess[0], banner: sheetBanner !== undefined ? sheetBanner : guess[1] };
@@ -158,7 +165,7 @@ function powersOf(r, side, from) {
 }
 // Pets whose printed powers this game does not play yet (their effects are not built): they are dealt without powers,
 // as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
-export const NOT_BUILT = ['Furball', 'Mia', 'Poppy', 'Seven Sisters', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle', 'Banini'];
+export const NOT_BUILT = ['Furball', 'Poppy', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle'];
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
@@ -170,6 +177,7 @@ function petOf(r, L) {
 	if (b && clean(at(r, b.name))) {
 		const alt = { name: clean(at(r, b.name)), c: [at(r, b.c1).trim(), at(r, b.c2).trim()], powers: powersOf(r, b, clean(at(r, b.name))) };
 		if (clean(at(r, b.desc))) alt.blurb = clean(at(r, b.desc));
+		if (alt.powers.length && alt.powers.every((x) => x.since)) alt.since = Math.min(...alt.powers.map((x) => x.since));   // (a second form that came with its powers)
 		p.alt = alt;
 	}
 	return p;

@@ -89,6 +89,9 @@ function say(V, e) {
 		case 'zap': return `⚡ ${petName(V, e.uid)}'s force field scrapped the ${c}`;
 		case 'upstander': return `${petName(V, e.uid)} stood up for ${petName(V, e.from)}: the throw goes at ${petName(V, e.uid)}`;
 		case 'saved': return `${petName(V, e.uid)} can't be wiped out!`;
+		case 'show': return `${seatName(V, e.seat)} drew and showed ${e.c === 'N' ? 'a Newspaper' : CN[e.c]}${e.name ? ' (' + e.name + ')' : ''}`;
+		case 'warded': return `${petName(V, e.uid)} can't be splatted by ${CN[e.c]} now (Flutter By): the color is scrapped`;
+		case 'boil': return `♨ ${petName(V, e.uid)}'s boiling water wipes out ${petName(V, e.hit)}`;
 		case 'scrap': return `The ${c} on ${petName(V, e.uid)} was scrapped`;
 		case 'float': return `The ${c} floated from ${petName(V, e.from)} to ${petName(V, e.uid)}`;
 		case 'charge': return `${petName(V, e.uid)} took ${e.k} color${e.k === 1 ? '' : 's'} from the Rivals' scrap piles`;
@@ -461,6 +464,8 @@ function board(V, P, legal, small) {
 	b.style.setProperty('--seat', seatHue(P.seat));
 	const head = h('div', 'rp-board-head', `<b class="rp-seatname">${esc(isYou(V, P.seat) ? 'You' : P.name)}</b>${isPartner(V, P.seat) ? ' <span class="rp-tag">your partner</span>' : ''}${P.cpu ? ' <span class="muted">(computer' + (P.cpu === 'easy' ? ', easy' : '') + ')</span>' : ''}`);
 	head.appendChild(h('span', 'rp-counts', `🖼 ${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'} · 🂠 ${P.deck} · ✋ ${P.handN} · 🗑 ${P.scrap.length}${P.out ? ' · OUT' : ''}`));
+	// (Lightning Glow: a Rival of Mia's painter plays with their hand shown to everybody)
+	if (P.shown && !isYou(V, P.seat)) head.appendChild(h('span', 'rp-shown', '<span class="muted">hand shown:</span> ' + (P.shown.length ? P.shown.map((c) => (c === 'N' ? '📰' : dot(c))).join('') : 'empty')));
 	b.appendChild(head);
 	if (!small || true) {
 		const pal = h('div', 'rp-palette');
