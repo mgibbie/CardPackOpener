@@ -46,6 +46,7 @@ async function open(vp, { pad = false } = {}) {
 		try { localStorage.setItem('micatro_sfx', '0'); localStorage.setItem('micatro_music', '0'); } catch { /* ignore */ }
 		const p = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
 		window.__owFakePads = pad ? [p] : []; window.__pad = p;
+		window.__rpThrowMs = 40;   // (a throw is held on the table for 4 seconds: 40 ms here, but for the block that tests it)
 		window.__mouse = 0;
 		for (const t of ['mousedown', 'click']) addEventListener(t, (e) => { if (e.isTrusted && e.pointerType !== 'touch' && !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) window.__mouse++; }, true);
 	}, pad);
@@ -206,6 +207,31 @@ try {
 		const d = await t.page.evaluate(() => ({ here: document.querySelectorAll('.b-move-here').length, btns: document.querySelectorAll('.b-move').length, info: document.querySelector('.rp-info').textContent }));
 		A(d.here === 0 && d.btns === 0 && /Russet/.test(d.info) && /No Canvas spot is that blend/.test(d.info), 'Palee picked: no spot says "Move here", no Move button, and its card says Russet has no spot', d);
 		A(!t.errors.length, 'no page errors (rev 3)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// ---------------- every throw takes its time (the game's maker, 2026-12-08: "slow down the animation of using a color
+	// to be 4 seconds to give your opponent time to respond by playing newspaper"): the table is held, then the result shown
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		const set = await t.page.evaluate(() => {   // (a red card on my Furball; nobody holds a Newspaper)
+			const { M, R } = window.__rpets, S = M.S, me = R.playerOf(S, 'a');
+			for (const Q of S.players) for (const c of Q.hand.slice()) if (S.cards[c].c === 'N') { Q.hand.splice(Q.hand.indexOf(c), 1); Q.deck.unshift(c); }
+			const k = me.deck.findIndex((c) => S.cards[c].c === 'R'); S.pets.a1.slots[0].push(me.deck.splice(k, 1)[0]);
+			S.canvas.O = ['a0']; me.palette[0] = []; S.cur = 0; S.used = {};
+			window.__rpThrowMs = 1500; window.__rpets.refresh();
+			return { n: S.n };
+		});
+		await t.page.evaluate(() => window.__rpets.act({ t: 'throw', from: 'a1', slot: 0, to: 'a0', toSlot: 0 }));
+		await sleep(250);
+		const mid = await t.page.evaluate(() => { const S = window.__rpets.M.S; return { banner: !!document.querySelector('.rp-flight'), text: (document.querySelector('.rp-flight') || {}).textContent || '', landed: S.pets.a0.slots[0].length, shown: +(document.querySelector('.rp-sym[data-sym="a0:0"] .n') || { textContent: '0' }).textContent, pending: !!S.pending }; });
+		A(mid.banner && /throws red at/.test(mid.text) && mid.landed === 1 && mid.shown === 0 && !mid.pending, 'I throw a red: it is announced, and the table is held as it was (nobody holds a Newspaper, the card has landed in the rules, the table does not show it yet)', mid);
+		await t.page.evaluate(() => window.__rpets.act({ t: 'pass' }));
+		await sleep(150);
+		A((await t.page.evaluate(() => window.__rpets.M.S.n)) === set.n + 1 && (await t.V()).cur === 'a', 'while the throw is in the air nothing else can be done (my pass is not taken)');
+		A(await waitFor(async () => !(await t.has('.rp-flight')) && (await t.page.evaluate(() => +(document.querySelector('.rp-sym[data-sym="a0:0"] .n') || { textContent: '0' }).textContent)) === 1, 4000), 'when its time is up the banner goes and the table shows the red on Sunset');
+		await t.page.evaluate(() => { window.__rpThrowMs = 40; });
+		A(!t.errors.length, 'no page errors (a throw in the air)', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- 2 cards of one color in hand: either can be painted (the game's maker, 2026-12-08: he picked a card

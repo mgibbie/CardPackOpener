@@ -274,3 +274,8 @@ img.rp-pet-img.wiped { filter: grayscale(1) brightness(.65); }
 .rp-card-img { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto; border-radius: 14px; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
 .rp-card.pic, .rp-card.pic.news { background-color: var(--c); background-size: cover; background-position: center; color: transparent; text-shadow: none; border-width: 2px; font-size: 0; }
 .rp-card.pic.news::before { content: none; }
+
+/* a throw in the air: the table is held for the time a Newspaper could answer it (main.js startFlight) */
+.rp-flight { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 40; background: rgba(20, 18, 28, .92); color: #fff; border: 3px solid #ffe066; border-radius: 14px; padding: 8px 16px 12px; font-size: 20px; text-align: center; max-width: min(92vw, 640px); box-shadow: 0 4px 0 rgba(0,0,0,.35); pointer-events: none; }
+.rp-flight i { position: absolute; left: 10px; right: 10px; bottom: 5px; height: 4px; border-radius: 3px; background: #ffe066; transform-origin: left center; animation: rp-news-run 4s linear forwards; }
+@media (prefers-reduced-motion: reduce) { .rp-flight i { animation: none; } }

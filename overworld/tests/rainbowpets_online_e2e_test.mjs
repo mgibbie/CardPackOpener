@@ -92,6 +92,7 @@ try {
 		page.on('pageerror', (e) => errors.push(e.message));
 		const st = await stateOf(who);
 		await page.evaluateOnNewDocument((tok, st) => {
+			window.__rpThrowMs = 40;   // (a throw is held on the table for 4 seconds; 40 ms here)
 			try { localStorage.setItem('micatro_sfx', '0'); localStorage.setItem('micatro_music', '0'); localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); } catch { /* ignore */ }
 		}, tokens[who], st);
 		await page.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'domcontentloaded' });
