@@ -45,5 +45,10 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 	A(/^<svg/.test(none) && /^<svg/.test(gone) && !ARTJS.hasArt('p2', 0) && !ARTJS.hasArt('p1', 1) && ARTJS.hasArt('p41', 1), 'one with no card image (Watermelon Friends; a form it does not have) is still drawn in code');
 	A(/wiped/.test(ARTJS.petPic('p3', 3, 0, '#888', { wiped: true })) && /art\/pets\/p13_2\.webp$/.test(ARTJS.cardUrl('p13', 1)) && ARTJS.cardUrl('p2', 0) === null && /art\/colors\/N\.webp$/.test(ARTJS.colorUrl('N')), 'a wiped-out Pet is marked; the whole card and a Color Card have their own pictures');
 }
+// ---------- every swatch has its shape (as on the maker's cards and Canvas mat)
+{
+	const want = { R: 'diamond', O: 'arrowhead', Y: 'circle', G: 'clover', B: 'moon', P: 'drop', W: 'bell', K: 'fan' };
+	A(J(ARTJS.SWATCH_SHAPE_NAME) === J(want) && Object.keys(want).every((c) => ARTJS.SWATCH_SHAPE[c] && new RegExp(`data-shape="${want[c]}"`).test(ARTJS.shapeSvg(c)) && /^<svg class="rp-shape"/.test(ARTJS.shapeSvg(c))) && new Set(Object.values(ARTJS.SWATCH_SHAPE)).size === 8 && ARTJS.shapeSvg('N') === '', 'each of the 8 swatches has a shape of its own: diamond, arrowhead, circle, clover, moon, drop, bell, fan (a Newspaper has none)');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -10,7 +10,7 @@ import * as R from './rules.js';
 import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
-import { petSvg, petPic, cardUrl, colorUrl } from './art.js';
+import { petSvg, petPic, cardUrl, colorUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
@@ -332,6 +332,7 @@ function petCard(pv, cls, onClick, more = {}) {
 	for (const k of [0, 1]) {
 		const s = h('span', 'rp-sym', pv.stacks[k] ? `<span class="n">${pv.stacks[k]}</span>` : '');
 		s.style.background = CH[pv.colors[k]];
+		s.insertAdjacentHTML('afterbegin', shapeSvg(pv.colors[k], 18)); s.title = `${CN[pv.colors[k]]} (${SWATCH_SHAPE_NAME[pv.colors[k]]})`;   // (every swatch has its shape, as on the cards)
 		s.dataset.slot = k; s.dataset.sym = pv.uid + ':' + k;
 		syms.appendChild(s);
 	}
@@ -421,7 +422,7 @@ function render(V) {
 		spot.dataset.spot = c;
 		const stack = V.canvas[c], topUid = stack[stack.length - 1];
 		if (topUid) { spot.classList.add('has-pet'); spot.appendChild(petNode(V, topUid, legal, 'sm')); }
-		else spot.appendChild(h('span', 'rp-cspot-empty', CN[c]));
+		else spot.appendChild(h('span', 'rp-cspot-empty', shapeSvg(c, 44) + `<span>${CN[c]}</span>`));   // (the Canvas mat marks each spot with its swatch's shape)
 		// (a Pet picked that can move here: the spot glows, and is itself a button)
 		const goes = sel && sel.k === 'pet' && V.pets[sel.uid] && spotsOf(V.pets[sel.uid]).includes(c);   // (an "either" Pet: both of its spots)
 		const mv = goes && legal.find((a) => a.t === 'move' && a.pet === sel.uid && (a.to === undefined || a.to === c));
@@ -595,7 +596,7 @@ function petNode(V, uid, legal, size) {
 	});
 	return card;
 }
-const dot = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}"></span>`;
+const dot = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}">${shapeSvg(c, 10)}</span>`;
 /** The colors at a glance: the six mixes that make a Canvas color, and the opposites that wipe a Pet out. */
 function colorGuide(V) {
 	// (the match's own rules rev: from 2, two secondaries go to either spot, and red / yellow / blue come only from 2 of the same)
