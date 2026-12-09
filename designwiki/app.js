@@ -3419,7 +3419,7 @@ async function rainbowPetsView() {
     section('choices', 'Where the rulebook is silent', 'The choices this game makes (rules.js says them in its header).',
       list(
         'The game\'s maker settled the blends on 2026-12-08 (see Swatches and blends). A match recorded before then replays on the rules it was played on: until 2026-12-08 two secondaries could go to either one\'s spot.',
-        'When a color lands: the blend changes, then powers, then wipe-outs, then moves (the game\'s maker). Every throw takes 4 seconds on the table, the time there is to answer it with a Newspaper; a Newspaper answers a throw, never a painter painting a Pet.',
+        'When a color lands: the blend changes, then powers, then wipe-outs, then moves (the game\'s maker). Every throw takes 4 seconds on the table, the time there is to answer it with a Newspaper; a Newspaper answers a throw (one a Pet makes itself, or one a power makes), never a painter painting a Pet. Online the referee holds the table for those 4 seconds too.',
         'A Pet is checked for a wipe-out when its swatches change.',
         'A Pet sent back to a full Palette covers the spot with the fewest Pets (leftmost on a tie).',
         'The deck: 4 of each rainbow color, 2 white, 2 black and 2 Newspapers.',

@@ -60,10 +60,10 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');
 	A(R.trueColor(S, 'a0').c === 'B' && fired(S, 'Healing Sting') === 1 && !pw(S, 'a0', 'healingSting').on, '2 blues is Blue, not Sky: a banner needs BOTH of its swatches (off)');
 	turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 1, 'W');
-	A(fired(S, 'Healing Sting') === 2 && S.choice && S.choice.seat === 'a' && R.toAct(S) === 'a' && S.choice.opts.length === 2, 'Sky again (blue + white, the other way round): it goes off again, and with 2 wiped-out Pets it asks which', S.choice);
+	A(fired(S, 'Healing Sting') === 2 && S.choice && S.choice.seat === 'a' && R.toAct(S) === 'a' && S.choice.opts.length === 3 && S.choice.opts[2].v === null, 'Sky again (blue + white, the other way round): it goes off again, and with 2 wiped-out Pets it asks which (or none)', S.choice);
 	const va = R.view(S, 'a'), vb = R.view(S, 'b');
-	A(va.choice.opts.length === 2 && va.choice.opts.every((l) => typeof l === 'string') && vb.choice.opts === null && vb.choice.n === 2 && /Heal which/.test(vb.choice.prompt), 'its owner sees the answers; a Rival sees only the question');
-	A(J(R.legal(S, 'a')) === J([{ t: 'choose', i: 0 }, { t: 'choose', i: 1 }]) && R.act(S, 'a', { t: 'pass' }) === 'answer the power first' && R.act(S, 'b', { t: 'choose', i: 0 }) === 'waiting on another player', 'until it is answered nothing else can be done');
+	A(va.choice.opts.length === 3 && va.choice.opts.every((l) => typeof l === 'string') && vb.choice.opts === null && vb.choice.n === 3 && /Heal which/.test(vb.choice.prompt), 'its owner sees the answers; a Rival sees only the question');
+	A(J(R.legal(S, 'a')) === J([{ t: 'choose', i: 0 }, { t: 'choose', i: 1 }, { t: 'choose', i: 2 }]) && R.act(S, 'a', { t: 'pass' }) === 'answer the power first' && R.act(S, 'b', { t: 'choose', i: 0 }) === 'waiting on another player', 'until it is answered nothing else can be done');
 	A(J(R.legal(R.fromView(va), 'a')) === J(R.legal(S, 'a')), 'an online page reads the same answers from its view');
 	const which = S.choice.opts[1].v;
 	A(act(S, 'a', { t: 'choose', i: 1 }) === null && R.playerOf(S, 'a').extra.includes(which) && R.playerOf(S, 'a').wiped.length === 1 && !S.choice, 'answered: that Pet is healed');
@@ -330,7 +330,10 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	for (const [u, c] of [['b0', 'G'], ['b1', 'P'], ['b2', 'O']]) { turnOf(S, 'b', [c]); paint(S, 'b', u, 0, c); }
 	const kB = R.PETS.find((p) => p.name === 'Lightning Ball').c.indexOf('B');
 	turnOf(S, 'a', ['R']); paint(S, 'a', 'a0', kB, 'R');
-	A(fired(S, 'Super Lightning Strike') === 1 && S.choice && /scrap 1 color \(1 of 2\)/.test(S.choice.prompt) && S.choice.opts.every((o) => !o.v || S.pets[o.v.uid].owner === 'b'), 'Lightning Ball red + yellow (the blend Orange): Super Lightning Strike (1 Rival: theirs), scrap 1 color, 1 of 2', S.choice && S.choice.prompt);
+	// (the maker, 2026-12-09: "choose 1 player" is any painter, yourself too)
+	A(fired(S, 'Super Lightning Strike') === 1 && S.choice && /whose Pets/.test(S.choice.prompt) && S.choice.opts.map((o) => o.v).join() === 'a,b', 'Lightning Ball red + yellow (the blend Orange): Super Lightning Strike asks which painter, me or my Rival', S.choice && S.choice.prompt);
+	act(S, 'a', { t: 'choose', i: 1 });
+	A(S.choice && /scrap 1 color \(1 of 2\)/.test(S.choice.prompt) && S.choice.opts.every((o) => !o.v || S.pets[o.v.uid].owner === 'b'), 'my Rival: scrap 1 color from 1 of their Pets, 1 of 2', S.choice && S.choice.prompt);
 	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b0') });
 	A(S.choice && /2 of 2/.test(S.choice.prompt) && !S.choice.opts.some((o) => o.v && o.v.uid === 'b0'), 'then a second color, from another of their Pets');
 	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b2') });
@@ -414,7 +417,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	A(!S.choice && R.view(S, 'a').pets.a1.stacks.join() === '0,0' && R.colorsOf(S, 'b0').join() === 'G,B' && S.log.some((e) => e.t === 'swap'), 'my Mia and the Rival' + "'" + 's Poppy swap colors: the green card is on Poppy now, Mia has none');
 	place(S, 'b1', 'G'); place(S, 'a2', 'O');
 	turnOf(S, 'a', ['R', 'Y']); paint(S, 'a', 'a0', 0, 'R');
-	A(fired(S, 'Painto') === 1 && S.choice && /Painto: paint 1 of your Pets/.test(S.choice.prompt) && !S.pets.a0.f, 'red + purple (Magenta): Painto first asks to paint 1 of my Pets');
+	A(fired(S, 'Painto') === 1 && S.choice && /Painto: paint 1 Pet/.test(S.choice.prompt) && S.choice.opts.some((o) => o.v && S.pets[o.v.uid].owner === 'b') && S.choice.opts.some((o) => o.v && S.pets[o.v.uid].owner === 'a') && !S.pets.a0.f, 'red + purple (Magenta): Painto first asks to paint 1 Pet, mine or a Rival\'s (the maker, 2026-12-09)');
 	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'a1' && o.v.slot === 1) });
 	const v = R.view(S, 'a').pets.a0;
 	A(v.name === 'Crokle' && R.colorsOf(S, 'a1').join() === 'Y,Y' && v.powers.map((x) => x.key).join() === 'blowboom,topow', 'my Mia is painted yellow, then Crinkle transforms into Crokle');
@@ -438,6 +441,64 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	const s5 = R.newMatch({ seed: 'r5', rev: 5, seats: [{ name: 'Ann', pets: ['Furball', 'Cosmo', 'Crinkle'].map(id) }, { name: 'Bo', pets: ['Poppy', 'Palee', 'Mia'].map(id) }], opts: { powers: true } }), V5 = R.view(s5, 'a');
 	A(s5.rev === 5 && !V5.pets.a0.powers && !V5.pets.a1.powers && !V5.pets.a2.powers && V5.pets.b0.powers.length === 2, 'a rev 5 match: Furball, Cosmo and Crinkle have no powers yet; Poppy has hers');
 	A(now.rev === R.RP_RULES_REV && Vn.pets.a0.powers.length === 2 && Vn.pets.a1.powers.length === 2 && Vn.pets.a2.powers.length === 2, 'a new match has them');
+}
+// ---------- rules rev 7 (the maker's answers, 2026-12-09), and a rev 6 match that keeps the readings it was played on
+{
+	const mk = (rev, a, b) => R.newMatch({ seed: 'r7', rev, seats: [{ name: 'Ann', pets: a.map(id) }, { name: 'Bo', pets: b.map(id) }], opts: { powers: true } });
+	const kOf = (name, col) => R.PETS.find((p) => p.name === name).c.indexOf(col);
+	// a heal: any painter's wiped-out Pet
+	for (const rev of [7, 6]) {
+		const S = mk(rev, ['Beeza', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Cosmo']);
+		wipeOut(S, 'b1'); turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 0, 'W');
+		if (rev === 7) {
+			A(fired(S, 'Healing Sting') === 1 && S.choice && S.choice.opts.length === 2 && S.choice.opts[0].v === 'b1' && /Poppy \(Bo\)/.test(S.choice.opts[0].label) && S.choice.opts[1].v === null, 'rev 7: Healing Sting with only a Rival' + "'" + 's Pet wiped out asks (heal Poppy, or none): it is not done unasked', S.choice);
+			act(S, 'a', { t: 'choose', i: 0 });
+			A(!S.choice && R.playerOf(S, 'b').extra.includes('b1') && !R.playerOf(S, 'b').wiped.length && S.log.some((e) => e.t === 'heal' && e.uid === 'b1'), 'answered: the Rival' + "'" + 's Poppy is healed, to her own painter' + "'" + 's Extra Pets');
+		} else A(fired(S, 'Healing Sting') === 1 && !S.choice && R.playerOf(S, 'b').wiped.join() === 'b1', 'a rev 6 match: Healing Sting heals only its own painter' + "'" + 's Pets (the Rival' + "'" + 's stays wiped out, nothing is asked)');
+	}
+	// Super Lightning Strike: any painter, yourself too
+	for (const rev of [7, 6]) {
+		const S = mk(rev, ['Lightning Ball', 'Furball', 'Mia'], ['Narbubble', 'Seven Sisters', 'Cosmo']);
+		for (const [u, c] of [['a1', 'G'], ['a2', 'P']]) { turnOf(S, 'a', [c]); paint(S, 'a', u, 0, c); }
+		turnOf(S, 'b', ['G']); paint(S, 'b', 'b0', 0, 'G');
+		turnOf(S, 'a', ['R']); paint(S, 'a', 'a0', kOf('Lightning Ball', 'B'), 'R');
+		if (rev === 7) {
+			act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === 'a') });
+			A(S.choice && /1 of 2/.test(S.choice.prompt) && S.choice.opts.some((o) => o.v) && S.choice.opts.every((o) => !o.v || S.pets[o.v.uid].owner === 'a'), 'rev 7: Super Lightning Strike on myself: the colors come off my own Pets', S.choice && S.choice.opts.map((o) => o.label));
+			act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'a1') });
+			A(!S.pets.a1.slots[0].length && S.pets.b0.slots[0].length === 1, 'my Furball loses its green; the Rival' + "'" + 's Pet keeps its own');
+		} else A(S.choice && /1 of 2/.test(S.choice.prompt) && S.choice.opts.every((o) => !o.v || S.pets[o.v.uid].owner === 'b'), 'a rev 6 match: Super Lightning Strike is still on the Rival, nobody is asked whose', S.choice && S.choice.prompt);
+	}
+	// Painto: any Pet in play
+	for (const rev of [7, 6]) {
+		const S = mk(rev, ['Crinkle', 'Mia', 'Cosmo'], ['Poppy', 'Palee', 'Furball']);
+		turnOf(S, 'a', ['R', 'Y']); paint(S, 'a', 'a0', kOf('Crinkle', 'P') < 0 ? 0 : 1 - kOf('Crinkle', 'P'), 'R');
+		if (!fired(S, 'Painto')) { turnOf(S, 'a', ['P', 'Y']); paint(S, 'a', 'a0', S.pets.a0.slots[0].length ? 1 : 0, 'P'); }
+		if (rev === 7) {
+			const i = S.choice ? S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b0' && o.v.slot === 0) : -1;
+			A(fired(S, 'Painto') === 1 && i >= 0, 'rev 7: Painto may paint a Rival' + "'" + 's Pet', S.choice && S.choice.prompt);
+			act(S, 'a', { t: 'choose', i });
+			A(S.pets.b0.slots[0].length === 1 && S.cards[S.pets.b0.slots[0][0]].c === 'Y' && S.pets.a0.f === 1, 'the Rival' + "'" + 's Poppy is painted yellow from my hand, then Crinkle transforms');
+		} else A(fired(S, 'Painto') === 1 && S.choice && /of your Pets/.test(S.choice.prompt) && S.choice.opts.every((o) => !o.v || S.pets[o.v.uid].owner === 'a'), 'a rev 6 match: Painto paints only its own painter' + "'" + 's Pets', S.choice && S.choice.prompt);
+	}
+	// a color a POWER throws can be stopped by a Newspaper
+	for (const rev of [7, 6]) {
+		const S = mk(rev, ['Narbubble', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Furball']);
+		S.pets.a0.f = 1; S.pw.prev.a0 = 3; place(S, 'b0', 'P');
+		turnOf(S, 'a', ['R', 'Y']); paint(S, 'a', 'a0', 1, 'R'); turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y'); turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B'); turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 0, 'G');
+		const B = R.playerOf(S, 'b'), news = B.deck.find((c) => S.cards[c].c === 'N'); B.deck.splice(B.deck.indexOf(news), 1); B.hand.push(news);
+		const on0 = S.pets.b0.slots[0].length + S.pets.b0.slots[1].length, scrap0 = R.playerOf(S, 'a').scrap.length;
+		act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b0') });
+		if (rev === 7) {
+			A(S.pending && S.pending.ask.join() === 'b' && R.toAct(S) === 'b' && !S.choice && S.phase === 'react' && S.log.some((e) => e.t === 'throw' && e.power) && S.pets.b0.slots[0].length + S.pets.b0.slots[1].length === on0, 'rev 7: Lightning Shield throws a color at Palee: the Rival holding a Newspaper is asked first, the power waits', { pending: S.pending, choice: S.choice });
+			A(act(S, 'a', { t: 'pass' }) !== null && J(R.legal(S, 'b').map((a) => a.t)) === J(['let', 'paper']), 'until it is answered nothing else can be done; the Rival may let it land or play the Newspaper');
+			A(act(S, 'b', { t: 'paper', card: news }) === null && !S.pending && S.pets.b0.slots[0].length + S.pets.b0.slots[1].length === on0 && R.playerOf(S, 'a').scrap.length === scrap0 + 1 && B.scrap.includes(news) && S.log.some((e) => e.t === 'paper'), 'the Newspaper stops it: the color is scrapped, Palee is not splatted');
+			A(S.choice && /Lightning Shield: throw/.test(S.choice.prompt) && R.toAct(S) === 'a', 'and the power goes on: the next color is asked about');
+			act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b1') });
+			A(!S.pending && S.pets.b1.slots[0].length + S.pets.b1.slots[1].length === 1, 'nobody holds a Newspaper now: the next throw lands at once');
+		} else A(!S.pending && (S.pets.b0.slots[0].length + S.pets.b0.slots[1].length === on0 + 1 || R.whereIs(S, 'b0').zone === 'wiped') && B.hand.includes(news), 'a rev 6 match: a power' + "'" + 's throw cannot be answered with a Newspaper, it lands');
+	}
+	A(R.RP_RULES_REV === 7 && mk(undefined, ['Beeza', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Cosmo']).rev === 7, 'a new match is played on rules rev 7');
 }
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it
 {

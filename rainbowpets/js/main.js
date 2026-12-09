@@ -428,7 +428,7 @@ function refresh(instant) {
 	if (inFlight()) return;   // (the table is held until the throw has had its time: endFlight shows it)
 	// a new throw in a match being played: hold the table (unless it is this painter who is asked: they get the question)
 	const live = !instant && (M.kind === 'local' || M.kind === 'online') && lastLogN >= 0 && V.n > flownN;
-	const thrown = live && V.log.find((e) => e.n > lastLogN && e.t === 'throw' && !e.power);
+	const thrown = live && V.log.find((e) => e.n > lastLogN && e.t === 'throw' && (!e.power || V.rev >= 7));   // (rev 7: a power's throw takes its 4 seconds too)
 	if (thrown && !(V.pending && V.pending.ask === V.me) && app.querySelector('.rp-table')) { startFlight(V, thrown); return; }
 	playLog(V, instant);
 	render(V);
