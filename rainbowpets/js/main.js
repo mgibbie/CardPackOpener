@@ -181,7 +181,7 @@ function howTo(back = menu) {
 		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a Color Card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a swatch.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
 		<h3>Swatches and blends</h3><ul><li>One color is a <b>swatch</b>. A Pet has 2: the ones printed on its card are its <b>innate swatches</b>; a Color Card laid over one is a <b>throwable swatch</b> (the top card is the one that shows, and the one its Pet can throw).</li><li>A Pet's 2 swatches together are its <b>blend</b>, and every blend has a name (orange + yellow is Saffron, white + blue is Sky).</li><li>Red + yellow is the blend Orange, yellow + blue is Green, red + blue is Purple; 2 of the same swatch is that color. <b>Red, yellow and blue can't be blended:</b> a Pet is red, yellow or blue only when both its swatches are.</li><li><b>Only the blends named for a Canvas color go to the Canvas.</b> Two of orange, green and purple (Olive, Russet, Slate) have no spot: a green Pet on the Canvas that gets an orange becomes Olive and goes back to its Palette.</li><li>A Pet can move to the Canvas spot of its blend's color, covering whoever is there. A covered Pet is not wiped out: it is out of play until the Pet on top of it moves or is wiped out.</li><li><b>Clashes</b> on one Pet wipe it out: red-green, orange-blue, yellow-purple, white-black, and 2 whites or 2 blacks.</li></ul>
-		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). You have 4 seconds to play it; then the throw lands.</li></ul>
+		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
@@ -266,7 +266,7 @@ function startLocal(setup, more) {
 	const S = R.newMatch(setup);
 	if (!S) { toast('That match could not be set up'); return; }
 	M = { kind: 'local', S, setup, actions: [], seat: 'a', mode: more.mode, stage: more.stage || null };
-	lastLogN = -1; feedLines.length = 0; overShown = false; paid = false;
+	lastLogN = -1; flownN = -1; feedLines.length = 0; overShown = false; paid = false;
 	SV.saveRun({ setup, actions: [], mode: M.mode, stage: M.stage });
 	refresh();
 	startBroadcast();
@@ -276,7 +276,7 @@ function resumeLocal(run) {
 	const S = R.replay({ setup: run.setup, actions: run.actions });
 	if (!S || S.over) { SV.clearRun(); menu(); return; }
 	M = { kind: 'local', S, setup: run.setup, actions: run.actions.slice(), seat: 'a', mode: run.mode || 'quick', stage: run.stage || null };
-	lastLogN = -1; feedLines.length = 0; overShown = false; paid = false;
+	lastLogN = -1; flownN = -1; feedLines.length = 0; overShown = false; paid = false;
 	refresh(true);
 	startBroadcast();
 	cpuSoon();
@@ -291,6 +291,7 @@ function cpuSoon() {
 		if (!M || M.kind !== 'local') return;
 		const s2 = R.toAct(M.S), Q = s2 && R.playerOf(M.S, s2);
 		if (!Q || !Q.cpu) return;
+		if (inFlight()) return;   // (endFlight calls cpuSoon again)
 		const a = choose(M.S, s2, Q.cpu) || R.idleAction(M.S);
 		localAct(s2, a);
 	}, CPU_STEP_MS);
@@ -308,6 +309,7 @@ function localAct(seat, a) {
 // ------------------------------------------------------------------ an action from the player
 async function doAct(a) {
 	if (!M || (M.kind !== 'local' && M.kind !== 'online')) return;
+	if (inFlight() && a.t !== 'paper' && a.t !== 'let') return;   // (a throw is in the air: nothing else until it has landed)
 	sel = null;
 	const why = M.kind === 'local' ? localAct(M.seat, a) : await onlineAct(a);
 	if (why) { toast(why[0].toUpperCase() + why.slice(1)); sound.play('cancel'); refresh(); }
@@ -351,9 +353,43 @@ function petCard(pv, cls, onClick, more = {}) {
 }
 /** The Canvas spots a Pet (its view) may go to: 1, none, or the 2 of an "either" Pet (2 secondaries). */
 const spotsOf = (pv) => pv.spots || (pv.color ? [pv.color] : []);
+// EVERY THROW TAKES ITS TIME (the game's maker, 2026-12-08: "slow down the animation of using a color to be 4 seconds to
+// give your opponent time to respond by playing newspaper"). A throw is announced and the table is held as it was for
+// THROW_MS; then what came of it is shown. It is the same wait whether or not anybody holds a Newspaper, so the wait
+// tells the thrower nothing. The painter who IS asked sees the question at once, with the same time on it (newspaperAsk).
+const THROW_MS = 4000;
+const throwMs = () => (window.__rpets && window.__rpets.newsMs) || window.__rpThrowMs || THROW_MS;   // (the tests shorten it)
+let flightUntil = 0, flightTimer = null, flownN = -1;
+const inFlight = () => Date.now() < flightUntil;
+function startFlight(V, e) {
+	const ms = throwMs();
+	flightUntil = Date.now() + ms; flownN = V.n;
+	const old = document.querySelector('.rp-flight'); if (old) old.remove();
+	const tgt = V.pets[e.to], b = h('div', 'rp-flight', `<span>${esc(seatName(V, e.seat))}'s ${esc(petName(V, e.uid))} throws <b style="color:${CH[e.c]}">${CN[e.c]}</b> at ${esc(tgt ? whose(V, e.to) + ' ' + tgt.name : 'a Pet')}…</span><i></i>`);
+	b.lastChild.style.animationDuration = ms + 'ms';
+	document.body.appendChild(b);
+	sound.play('whoosh1');
+	clearTimeout(flightTimer);
+	flightTimer = setTimeout(endFlight, ms);
+}
+function endFlight() {
+	flightUntil = 0; clearTimeout(flightTimer); flightTimer = null;
+	const b = document.querySelector('.rp-flight'); if (b) b.remove();
+	if (!M) return;
+	// (a computer painter who was asked answers now, before the table is shown: its thinking adds nothing to the wait)
+	if (M.kind === 'local') for (let g = 0; g < 8 && M.S.pending && !M.S.over; g++) { const s = R.toAct(M.S), Q = s && R.playerOf(M.S, s); if (!Q || !Q.cpu) break; const a = choose(M.S, s, Q.cpu) || R.idleAction(M.S); if (R.act(M.S, s, a)) break; M.actions.push([s, a]); }
+	if (M.kind === 'local' && !M.S.over) SV.saveRun({ setup: M.setup, actions: M.actions, mode: M.mode, stage: M.stage });
+	refresh();
+	cpuSoon();
+}
 function refresh(instant) {
 	const V = V_();
 	if (!V) return;
+	if (inFlight()) return;   // (the table is held until the throw has had its time: endFlight shows it)
+	// a new throw in a match being played: hold the table (unless it is this painter who is asked: they get the question)
+	const live = !instant && (M.kind === 'local' || M.kind === 'online') && lastLogN >= 0 && V.n > flownN;
+	const thrown = live && V.log.find((e) => e.n > lastLogN && e.t === 'throw' && !e.power);
+	if (thrown && !(V.pending && V.pending.ask === V.me) && app.querySelector('.rp-table')) { startFlight(V, thrown); return; }
 	playLog(V, instant);
 	render(V);
 	afterChange(V);
@@ -803,7 +839,7 @@ async function poll() {
 let lobbyStamp = '';
 function redrawLobby() { const s = JSON.stringify(lobby); if (s === lobbyStamp) return; lobbyStamp = s; if (!M) { clearTimeout(pollT); lobbyScreen(); } }
 function takeMatch(m) {
-	if (!M || M.kind !== 'online' || M.mid !== m.mid) { M = { kind: 'online', lid: lobby.id, mid: m.mid, seat: m.seat, V: null, n: -1, recipe: null }; lastLogN = -1; feedLines.length = 0; overShown = false; paid = false; startBroadcast(); }
+	if (!M || M.kind !== 'online' || M.mid !== m.mid) { M = { kind: 'online', lid: lobby.id, mid: m.mid, seat: m.seat, V: null, n: -1, recipe: null }; lastLogN = -1; flownN = -1; feedLines.length = 0; overShown = false; paid = false; startBroadcast(); }
 	M.n = m.n;
 	if (m.recipe) M.recipe = m.recipe;
 	if (m.view) { M.V = m.view; refresh(); }
@@ -835,7 +871,7 @@ function startReplay() {
 function goReplay(k) {
 	RP.k = Math.max(0, Math.min(RP.total, k));
 	M.S = R.replay({ setup: REPLAY.setup, actions: REPLAY.actions }, RP.k);
-	lastLogN = -1; feedLines.length = 0;
+	lastLogN = -1; flownN = -1; feedLines.length = 0;
 	const V = R.view(M.S, null);
 	for (const e of V.log) { const l = say(V, e); if (l) feedLines.unshift(l); }
 	lastLogN = V.n;
@@ -872,7 +908,7 @@ function startSpectating() {
 			onSnapshot: (snap, meta) => {
 				if (!snap || snap.game !== 'rpets') return;
 				// (a new match by the same player: its own feed, and its own end screen)
-				if (!M.V || M.V.seed !== snap.seed) { lastLogN = -1; feedLines.length = 0; overShown = false; M.replay = null; const m = document.querySelector('.rp-modal-bg'); if (m) m.remove(); }
+				if (!M.V || M.V.seed !== snap.seed) { lastLogN = -1; flownN = -1; feedLines.length = 0; overShown = false; M.replay = null; const m = document.querySelector('.rp-modal-bg'); if (m) m.remove(); }
 				if (meta && meta.replay) { M.replay = meta.replay; offerWatch(); }
 				M.V = snap; refresh();
 			},
