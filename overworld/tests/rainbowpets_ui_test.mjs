@@ -136,7 +136,7 @@ try {
 		const card = v.hand.find((c) => c.c !== 'N');
 		await t.click(`.rp-card[data-card="${card.id}"]`);
 		const targets = await t.page.evaluate(() => [...document.querySelectorAll('.rp-sym.is-target')].map((s) => s.dataset.sym));
-		A(targets.length > 0 && await t.page.evaluate(() => /color symbol/.test(document.querySelector('.rp-hint').textContent)), 'a card picked: the symbols it can be painted on are ringed, and the hint says so', targets);
+		A(targets.length > 0 && await t.page.evaluate(() => /pick a swatch/.test(document.querySelector('.rp-hint').textContent)), 'a card picked: the symbols it can be painted on are ringed, and the hint says so', targets);
 		const tgt = targets.find((x) => x.startsWith('a1')) || targets[0];
 		await t.click(`.rp-sym[data-sym="${tgt}"]`);
 		v = await t.V();
@@ -223,7 +223,7 @@ try {
 		for (const [i, id] of reds.entries()) {
 			await t.click(`.rp-card[data-card="${id}"]`);
 			const d = await t.page.evaluate(() => ({ hint: document.querySelector('.rp-hint').textContent, rings: document.querySelectorAll('.rp-sym.is-target').length }));
-			A(/color symbol/.test(d.hint) && !/cannot be painted/.test(d.hint) && d.rings > 0, `2 reds in hand, the ${i ? 'second' : 'first'} picked: its symbols are ringed and the hint says to pick one`, d);
+			A(/pick a swatch/.test(d.hint) && !/cannot be painted/.test(d.hint) && d.rings > 0, `2 reds in hand, the ${i ? 'second' : 'first'} picked: its symbols are ringed and the hint says to pick one`, d);
 			if (!i) await t.click(`.rp-card[data-card="${id}"]`);   // (put it down again)
 		}
 		await t.click('.rp-sym[data-sym="a0:0"]');
@@ -241,7 +241,7 @@ try {
 		const pics = await t.page.evaluate(() => { const im = [...document.querySelectorAll('.rp-pet .rp-art img.rp-pet-img')]; const cards = [...document.querySelectorAll('.rp-me .rp-card, .rp-hand .rp-card')].filter((c) => c.dataset.card); const pet = document.querySelector('.rp-pet').getBoundingClientRect(), cd = cards[0] && cards[0].getBoundingClientRect(); return { n: im.length, loaded: im.filter((i) => i.complete && i.naturalWidth > 100).length, svg: document.querySelectorAll('.rp-pet .rp-art svg').length, cards: cards.length, bg: cards.filter((c) => /art\/colors\/[A-Z]\.webp/.test(c.style.backgroundImage)).length, ratio: cd ? (cd.width * cd.height) / (pet.width * pet.height) : 0 }; });
 		A(pics.n >= 6 && pics.loaded === pics.n && pics.svg === 0, 'every Pet on the table shows the drawing from its card (loaded), none is drawn in code', pics);
 		A(pics.cards > 0 && pics.bg === pics.cards, 'the cards in my hand are the Color Cards of the maker', pics);
-		A(await t.page.evaluate(() => /Color guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Opposites/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
+		A(await t.page.evaluate(() => /Blend guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Clashes/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
 		await t.click('.rp-pet[data-uid="a0"]');
 		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');

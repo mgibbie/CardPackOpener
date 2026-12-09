@@ -492,7 +492,7 @@ function post(S) {
 // back as e.pick and the effect is called again. e keeps its own progress.)
 const nameOf = (S, uid) => petData(S, uid).name;
 const petLabel = (S, uid) => `${nameOf(S, uid)} (${P_(S, S.pets[uid].owner).name})`;
-const SYM = ['left symbol', 'right symbol'];
+const SYM = ['left swatch', 'right swatch'];   // (the maker's word for 1 color on a Pet, 2026-12-08)
 const topC = (S, uid, k) => COLOR_NAME[S.cards[topOf(S.pets[uid].slots[k])].c];
 const take = (e) => { const v = e.pick; delete e.pick; return v; };
 const ask = (prompt, opts, skip) => (opts.length ? { prompt, opts: skip ? [...opts, { label: skip, v: null }] : opts } : null);
@@ -860,7 +860,7 @@ export function why(S, seat, a) {
 		if (barred(S, seat, S.cards[a.card].c)) return `you can't paint with ${COLOR_NAME[S.cards[a.card].c]} until your Rival's next turn (Shy Smile)`;
 		if (!isMine(S, seat, a.pet)) return 'you can only paint your own Pets';
 		if (!inPlay(S, a.pet)) return 'that Pet is not in play';
-		if (a.slot !== 0 && a.slot !== 1) return 'choose a color symbol';
+		if (a.slot !== 0 && a.slot !== 1) return 'choose a swatch';
 		return null;
 	}
 	if (a.t === 'move') {
@@ -888,11 +888,11 @@ export function why(S, seat, a) {
 		if (S.used.throw) return 'a Pet has thrown this turn';
 		if (!isMine(S, seat, a.from) || !inPlay(S, a.from)) return 'choose 1 of your Pets in play';
 		if (PW(S) && powerOn(S, a.from, 'hideAway')) return `${nameOf(S, a.from)} can't move or throw colors (Hide Away)`;
-		if (a.slot !== 0 && a.slot !== 1) return 'choose a color symbol';
-		if (!S.pets[a.from].slots[a.slot].length) return 'there is no Color Card on that symbol to throw';
+		if (a.slot !== 0 && a.slot !== 1) return 'choose a swatch';
+		if (!S.pets[a.from].slots[a.slot].length) return 'there is no throwable swatch (a Color Card) there to throw';
 		if (!S.pets[a.to] || !inPlay(S, a.to)) return 'choose a Pet in play to throw at';
 		if (a.to === a.from) return 'a Pet cannot throw at itself';
-		if (a.toSlot !== 0 && a.toSlot !== 1) return 'choose which symbol it lands on';
+		if (a.toSlot !== 0 && a.toSlot !== 1) return 'choose which swatch it lands on';
 		const fw = whereIs(S, a.from), tw = whereIs(S, a.to);
 		if (fw.zone === 'palette' && !(tw.zone === 'canvas' || (tw.zone === 'palette' && allies(S, seat, S.pets[a.to].owner)))) return 'from your Palette a Pet can only throw at the Canvas or your own Palette';
 		if (PW(S)) {
