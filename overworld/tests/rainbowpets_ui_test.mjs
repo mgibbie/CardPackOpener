@@ -330,7 +330,7 @@ try {
 		await t.ready();
 		await t.click('.b-quick');
 		A(await t.has('.b-opt-powers') && /Pet Powers/.test(await t.page.evaluate(() => document.querySelector('.b-opt-powers').textContent)), 'Quick Match offers the Pet Powers option');
-		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 9), 'the picker marks the 9 Pets whose printed powers are built (all but Furball, Cosmo and Crinkle)');
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 12), 'the picker marks all 12 Pets: every one plays its printed powers');
 		const PSET = (seed) => ({ seed, opts: { powers: true }, seats: [{ name: 'You', pets: ['p1', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p12', 'p6', 'p13'], cpu: 'easy' }] });
 		let PSEED = null;
 		for (let i = 0; i < 200 && !PSEED; i++) if (R.newMatch(PSET('pp' + i)).cur === 0) PSEED = 'pp' + i;

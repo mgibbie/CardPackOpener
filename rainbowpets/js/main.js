@@ -91,6 +91,10 @@ function say(V, e) {
 		case 'saved': return `${petName(V, e.uid)} can't be wiped out!`;
 		case 'show': return `${seatName(V, e.seat)} drew and showed ${e.c === 'N' ? 'a Newspaper' : CN[e.c]}${e.name ? ' (' + e.name + ')' : ''}`;
 		case 'warded': return `${petName(V, e.uid)} can't be splatted by ${CN[e.c]} now (Flutter By): the color is scrapped`;
+		case 'shove': return `${petName(V, e.uid)} moves ${petName(V, e.hit)} off the Canvas`;
+		case 'swap': return `${petName(V, e.uid)} and ${petName(V, e.with)} swap colors`;
+		case 'boom': return `💥 ${petName(V, e.uid)}: every Pet is moved off the Canvas`;
+		case 'topow': return `${petName(V, e.uid)} covers ${petName(V, e.under)} instead (Topow)`;
 		case 'boil': return `♨ ${petName(V, e.uid)}'s boiling water wipes out ${petName(V, e.hit)}`;
 		case 'scrap': return `The ${c} on ${petName(V, e.uid)} was scrapped`;
 		case 'float': return `The ${c} floated from ${petName(V, e.from)} to ${petName(V, e.uid)}`;
