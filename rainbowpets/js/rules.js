@@ -47,7 +47,7 @@
 //     LATE_ROUNDS rounds go by whatever is done, the player with the most Pets on the Canvas wins (then the most Pets
 //     left); still level, it is a draw. (Without it a match whose decks are spent can go on for ever.)
 import { makeRng } from '../../overworld/rules/rng.js';
-import { PETS, petById } from './pets.js';
+import { PETS, petById, ROSTER } from './pets.js';
 import { petByIdRev2 } from './pets_rev2.js';
 
 // 2 (2026-11-29): two secondaries no longer mix to a primary (mix(); a match keeps the rev it began on).
@@ -923,4 +923,18 @@ export function replay(recipe, k = Infinity) {
 	return S;
 }
 export const clone = (S) => JSON.parse(JSON.stringify(S));
-export { PETS, petById };
+export { PETS, petById, ROSTER };
+/** Is this Pet in the game (its card is done: pets.js ROSTER)? A team a painter picks, or a computer is dealt, is of these. */
+export const playable = (id) => ROSTER.some((p) => p.id === id);
+/**
+ * A team of n Pets of the roster, none twice, by rnd() (0..1). `used` (a Set of ids, added to): Pets other painters
+ * already have are left for last, so with 12 Pets and teams of 6 two painters share none, and a third or fourth painter
+ * has some Pets another painter also has (each has their own cards; only a team may not hold one twice).
+ */
+export function dealTeam(rnd, used = new Set(), n = TEAM_SIZE) {
+	const pick = (pool, out) => { while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]); return out; };
+	const ids = ROSTER.map((p) => p.id), out = pick(ids.filter((x) => !used.has(x)), []);
+	pick(ids.filter((x) => !out.includes(x)), out);
+	for (const x of out) used.add(x);
+	return out;
+}

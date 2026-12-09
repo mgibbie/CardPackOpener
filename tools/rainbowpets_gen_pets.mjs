@@ -122,6 +122,8 @@ export function layout(header) {
 		return {
 			name: start, form: col(/^form$/i), c1: col(/^(?:colou?r|swatch) 1$/i), c2: col(/^(?:colou?r|swatch) 2$/i), desc: col(/^description$/i),
 			by: s === 0 ? col(/^creator$/i) : -1,
+			// (the maker's mark, in the unnamed column beside the name: "D" = this Pet's card is done)
+			done: s === 0 && H[start + 1] === '' ? start + 1 : -1,
 			powers: [1, 2].map((k) => ({
 				name: col(new RegExp(`^power ${k}$`, 'i')), text: col(new RegExp(`^p(?:ower)? ?${k} effect$`, 'i')),
 				banner: col(new RegExp(`^p(?:ower)? ?${k} (?:banner|colou?r)$`, 'i')), type: col(new RegExp(`^p(?:ower)? ?${k} type$`, 'i')),
@@ -160,6 +162,7 @@ export const NOT_BUILT = ['Furball', 'Mia', 'Poppy', 'Seven Sisters', 'Palee', '
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
+	if (/^d$/i.test(String(at(r, a.done)).trim())) p.done = true;
 	if (NOT_BUILT.includes(p.name)) return p;
 	const pw = powersOf(r, a, p.name);
 	if (pw.length) p.powers = pw;
@@ -215,7 +218,10 @@ export function petsJs(pets) {
 // edit a row by hand.
 `;
 	return head + 'export const PETS = Object.freeze([\n' + pets.map((p) => '\t' + pyJson(p) + ',').join('\n')
-		+ "\n].map((p) => Object.freeze({ ...p, id: 'p' + p.n })));\nexport const petById = (id) => PETS.find((p) => p.id === id) || null;\n";
+		+ "\n].map((p) => Object.freeze({ ...p, id: 'p' + p.n })));\nexport const petById = (id) => PETS.find((p) => p.id === id) || null;\n"
+		// (`done`: the maker's mark on the sheet, this Pet's card is finished. ROSTER, the Pets with it, is THE GAME: the owner
+		// with the maker, 2026-12-08, "lets just do 12"; the Pets with no finished card, and their assumed powers, are off.)
+		+ "// THE GAME'S PETS: the ones whose card is done. The picker, the computers and the server deal only from these; PETS keeps\n// every Pet under its number, for the matches recorded with them.\nexport const ROSTER = Object.freeze(PETS.filter((p) => p.done));\n";
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -224,6 +230,7 @@ if (isMain) {
 	const [st, g3] = [await tab(TABS.starters), await tab(TABS.gen3)];
 	const { PETS_REV2 } = await import('../rainbowpets/js/pets_rev2.js');   // (the numbers every Pet has had since it shipped)
 	const { pets, notes } = buildPets(st, g3, PETS_REV2);
+	if (pets.filter((p) => p.done).length < 6) throw new Error('the sheet marks fewer than 6 Pets as done ("D" beside the name): not enough for one team');
 	const text = petsJs(pets), old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
 	const all = pets.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
 	const fromSheet = all.filter((x) => !x.assumed).length, partly = all.filter((x) => x.assumed && x.assumed.length === 1).length;

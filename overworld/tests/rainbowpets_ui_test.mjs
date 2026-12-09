@@ -30,7 +30,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(PORT, r));
 
 // a seed where I (seat a) go first, with my Sunset (red + yellow = orange) able to move at once
-const MINE = ['p10', 'p3', 'p5', 'p4'], THEIRS = ['p2', 'p6', 'p11'];
+const MINE = ['p10', 'p3', 'p5', 'p4'], THEIRS = ['p12', 'p6', 'p11'];
 let SEED = null;
 for (let i = 0; i < 200 && !SEED; i++) { const S = R.newMatch({ seed: 'ui' + i, seats: [{ pets: MINE }, { pets: THEIRS, cpu: 'easy' }] }); if (S.cur === 0 && S.players[0].hand.some((c) => S.cards[c].c !== 'N')) SEED = 'ui' + i; }
 const SETUP = { seed: SEED, seats: [{ name: 'You', pets: MINE }, { name: 'Pip', pets: THEIRS, cpu: 'easy' }] };
@@ -110,7 +110,7 @@ try {
 		A(labels.length === 5 && /^Quick Match/.test(labels[0]) && /^Painter's Path/.test(labels[1]) && /^Play Online.*sign in/.test(labels[2]) && /^Replays/.test(labels[3]) && /^How to Play/.test(labels[4]), 'the menu: Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		await t.click('.b-quick');
-		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 49, 'Quick Match: the 49 Pets to pick from');
+		A(await t.has('.rp-picker') && (await t.page.evaluate(() => document.querySelectorAll('.rp-pick').length)) === 12 && await t.page.evaluate(() => [...document.querySelectorAll('.rp-pick .rp-name')].map((e) => e.textContent).join('|') === window.__rpets.R.ROSTER.map((p) => p.name).join('|') && !/Watermelon|Mega Dino|Chicky/.test(document.querySelector('.rp-picker').textContent)), 'Quick Match: the 12 Pets of the roster to pick from (the ones whose card is done; no Watermelon Friends)');
 		// (the game's maker, 2026-12-08: "it lets him pick 5 pets but it is supposed to be a team of 6")
 		for (let i = 0; i < 5; i++) await t.page.evaluate((k) => document.querySelectorAll('.rp-pick')[k].click(), i);
 		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick.is-sel').length === 5 && document.querySelector('.b-start').disabled && /5 of 6 picked/.test(document.querySelector('.rp-pickbar').textContent)), '5 Pets picked: Start is not ready, a team is 6');
@@ -330,8 +330,8 @@ try {
 		await t.ready();
 		await t.click('.b-quick');
 		A(await t.has('.b-opt-powers') && /Pet Powers/.test(await t.page.evaluate(() => document.querySelector('.b-opt-powers').textContent)), 'Quick Match offers the Pet Powers option');
-		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 14), 'the picker marks the 14 Pets with powers');
-		const PSET = (seed) => ({ seed, opts: { powers: true }, seats: [{ name: 'You', pets: ['p1', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p2', 'p6', 'p13'], cpu: 'easy' }] });
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 3), 'the picker marks the 3 Pets whose printed powers are built (Beeza, Sunset, Narbubble)');
+		const PSET = (seed) => ({ seed, opts: { powers: true }, seats: [{ name: 'You', pets: ['p1', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p12', 'p6', 'p13'], cpu: 'easy' }] });
 		let PSEED = null;
 		for (let i = 0; i < 200 && !PSEED; i++) if (R.newMatch(PSET('pp' + i)).cur === 0) PSEED = 'pp' + i;
 		await t.page.evaluate((setup) => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLocal(setup, { mode: 'quick' }); }, PSET(PSEED));

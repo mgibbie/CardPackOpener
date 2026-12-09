@@ -26,7 +26,7 @@ const R = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/rules.js'))
 const S = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/solo.js')).href);
 const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
 const powersAll = [];
-for (const p of R.PETS) for (const d of [p, ...(p.alt ? [p.alt] : [])]) for (const x of d.powers || []) powersAll.push({ pet: d.name, ...x });
+for (const p of R.ROSTER) for (const d of [p, ...(p.alt ? [p.alt] : [])]) for (const x of d.powers || []) powersAll.push({ pet: d.name, ...x });
 const deckTotal = Object.values(R.DECK).reduce((a, b) => a + b, 0);
 const nAssumed = (w) => powersAll.filter((x) => x.assumed && x.assumed.includes(w)).length;
 const assumedLine = nAssumed('banner') || nAssumed('type') ? `${nAssumed('banner')} of ${powersAll.length} banners and ${nAssumed('type')} of ${powersAll.length} types are assumed` : 'every banner and type is the sheet\'s';
@@ -68,8 +68,8 @@ try {
 			overflow: document.documentElement.scrollWidth - innerWidth,
 		}));
 		A(W.h1 === 'Rainbow Pets' && W.nav, `${name}: the page and its sidebar link`, J([W.h1, W.nav]));
-		const petsOk = W.pets.length === R.PETS.length && R.PETS.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
-		A(petsOk, `${name}: all ${R.PETS.length} Pets, each with its number, name, artist and true color`, J(W.pets.slice(0, 2)));
+		const petsOk = W.pets.length === R.ROSTER.length && R.ROSTER.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
+		A(petsOk, `${name}: the ${R.ROSTER.length} Pets in the game (the ones whose card is done), each with its number, name, artist and true color`, J(W.pets.slice(0, 2)));
 		const powOk = W.powers.length === powersAll.length && powersAll.every((x, i) => { const c = W.powers[i].cells; return W.powers[i].key === x.key && c[0].startsWith(x.pet) && c[1].startsWith(x.name) && c[2] === TYPE[x.type] && c[3] === (x.banner ? R.BLEND[x.banner] + ' (' + (x.banner[0] === x.banner[1] ? '2 ' + R.COLOR_NAME[x.banner[0]] : R.COLOR_NAME[x.banner[0]] + ' + ' + R.COLOR_NAME[x.banner[1]]) + ')' : 'none (always on)') && c[4] === x.text && (!!x.transform === /transform/.test(c[1])) && J(W.powers[i].assumed) === J((x.assumed || []).slice().sort()); });
 		A(powOk, `${name}: all ${powersAll.length} powers (transformed forms too), each with its type, banner and text; an assumed one is marked`, J(W.powers.slice(0, 2)));
 		const bad = [];
