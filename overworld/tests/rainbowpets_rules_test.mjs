@@ -141,7 +141,7 @@ const act = (S, s, a) => R.act(S, s, a);
 	turnOf(S, 'a', ['R']);
 	act(S, 'a', { t: 'paint', pet: 'a2', slot: 0, card: card(S, 'a', 'R') });   // Poppy: red + blue, a red card on red
 	A(R.trueColor(S, 'a2').c === 'P', 'Poppy (red + blue) is purple, a red card on her red keeps her purple');
-	A(act(S, 'a', { t: 'throw', from: 'a1', slot: 0, to: 'a0', toSlot: 0 }) === 'there is no Color Card on that symbol to throw', 'a Pet throws only a Color Card it has on it');
+	A(act(S, 'a', { t: 'throw', from: 'a1', slot: 0, to: 'a0', toSlot: 0 }) === 'there is no throwable swatch (a Color Card) there to throw', 'a Pet throws only a Color Card it has on it');
 	A(act(S, 'a', { t: 'throw', from: 'a2', slot: 0, to: 'b0', toSlot: 0 }) === 'from your Palette a Pet can only throw at the Canvas or your own Palette', 'from the Palette: never at a Rival\'s Palette');
 	A(act(S, 'a', { t: 'throw', from: 'a2', slot: 0, to: 'a2', toSlot: 0 }) && act(S, 'a', { t: 'throw', from: 'a2', slot: 0, to: 'a2', toSlot: 0 }) !== null, 'never at itself');
 	// a rival's Pet on the Canvas: thrown at from the Palette, and knocked off

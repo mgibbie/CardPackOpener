@@ -177,13 +177,13 @@ function menu() {
 // ------------------------------------------------------------------ how to play
 function howTo(back = menu) {
 	const d = h('div', 'rp-panel rp-howto', `
-		<h3>Goal</h3><p>Put 3 of your Pets on the Canvas at the same time, or wipe out all your Rivals' Pets.</p>
-		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a color.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
+		<h3>Goal</h3><p>You are a <b>painter</b>. Put 3 of your Pets on the Canvas at the same time, or wipe out all your Rivals' Pets.</p>
+		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a Color Card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a swatch.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
-		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. The same color twice is that color.</li><li><b>Red, yellow and blue can't be mixed:</b> a Pet is red, yellow or blue only when both its colors are (orange + green is not yellow).</li><li>One color is a <b>swatch</b>; a Pet's 2 swatches together are a <b>blend</b>, and every blend has a name (orange + yellow is Saffron, white + blue is Sky).</li><li><b>Only the blends named for a Canvas color go to the Canvas.</b> Two of orange, green and purple (Olive, Russet, Slate) have no spot: a green Pet on the Canvas that gets an orange becomes Olive and goes back to its Palette.</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Clashes</b> on one Pet wipe it out: red-green, orange-blue, yellow-purple, white-black, and 2 whites or 2 blacks.</li></ul>
-		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). You have 4 seconds to play it; then the throw lands.</li></ul>
-		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its owner. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
-		<h3>Help on the table</h3><ul><li>Pick a card: each ringed symbol shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each player's name is in their color.</li><li>The Color guide (beside the table) shows every mix.</li></ul>
+		<h3>Swatches and blends</h3><ul><li>One color is a <b>swatch</b>. A Pet has 2: the ones printed on its card are its <b>innate swatches</b>; a Color Card laid over one is a <b>throwable swatch</b> (the top card is the one that shows, and the one its Pet can throw).</li><li>A Pet's 2 swatches together are its <b>blend</b>, and every blend has a name (orange + yellow is Saffron, white + blue is Sky).</li><li>Red + yellow is the blend Orange, yellow + blue is Green, red + blue is Purple; 2 of the same swatch is that color. <b>Red, yellow and blue can't be blended:</b> a Pet is red, yellow or blue only when both its swatches are.</li><li><b>Only the blends named for a Canvas color go to the Canvas.</b> Two of orange, green and purple (Olive, Russet, Slate) have no spot: a green Pet on the Canvas that gets an orange becomes Olive and goes back to its Palette.</li><li>A Pet can move to the Canvas spot of its blend's color, covering whoever is there. A covered Pet is not wiped out: it is out of play until the Pet on top of it moves or is wiped out.</li><li><b>Clashes</b> on one Pet wipe it out: red-green, orange-blue, yellow-purple, white-black, and 2 whites or 2 blacks.</li></ul>
+		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). You have 4 seconds to play it; then the throw lands.</li></ul>
+		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
+		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -566,16 +566,16 @@ function colorGuide(V) {
 	const mixes = [['R', 'Y'], ['Y', 'B'], ['B', 'R'], ['O', 'G'], ['G', 'P'], ['P', 'O']].map(([a, b]) => [a, b, R.mix(a, b, V.opts, V.rev).cs]);
 	const res = (cs, a, b) => !cs.length ? `<span class="rp-dot rp-nospot" style="background:linear-gradient(90deg, ${CH[a]} 50%, ${CH[b]} 50%)" title="${R.blendName(a, b)}: no Canvas spot"></span>` : cs.length > 1 ? `<span class="rp-dot" style="background:linear-gradient(90deg, ${CH[cs[0]]} 50%, ${CH[cs[1]]} 50%)" title="${CN[cs[0]]} or ${CN[cs[1]]}"></span>` : dot(cs[0]);
 	const either = mixes.some((x) => x[2].length > 1);
-	return `<h4>Color guide</h4><div class="rp-guide">${mixes.map(([a, b, cs]) => `<span class="rp-mix">${dot(a)}+${dot(b)}=${res(cs, a, b)}</span>`).join('')}</div>`
-		+ `<div class="rp-guide-note">${dot('R')}+${dot('R')}=${dot('R')} the same color is itself${either ? ' · red, yellow and blue only from 2 of the same · two of orange, green, purple: either spot, your pick' : V.rev >= 3 ? ' · Olive, Slate and Russet (two of orange, green, purple) have no spot' : ''} · next-door colors${V.opts && V.opts.whiteClear ? ' or black' : ', white or black'} make no Canvas color</div>`
-		+ `<div class="rp-guide-opp">💥 Opposites wipe a Pet out: <span>${dot('R')}${dot('G')}</span> <span>${dot('O')}${dot('B')}</span> <span>${dot('Y')}${dot('P')}</span> <span>${dot('W')}${dot('K')}</span>${V.rev >= 3 ? ` <span>${dot('W')}${dot('W')}</span> <span>${dot('K')}${dot('K')}</span>` : ''}</div>`;
+	return `<h4>Blend guide</h4><div class="rp-guide">${mixes.map(([a, b, cs]) => `<span class="rp-mix">${dot(a)}+${dot(b)}=${res(cs, a, b)}</span>`).join('')}</div>`
+		+ `<div class="rp-guide-note">${dot('R')}+${dot('R')}=${dot('R')} 2 of the same swatch is that color${either ? ' · red, yellow and blue only from 2 of the same · two of orange, green, purple: either spot, your pick' : V.rev >= 3 ? ' · Olive, Slate and Russet (two of orange, green, purple) have no spot' : ''} · next-door colors${V.opts && V.opts.whiteClear ? ' or black' : ', white or black'} make no Canvas color</div>`
+		+ `<div class="rp-guide-opp">💥 Clashes wipe a Pet out: <span>${dot('R')}${dot('G')}</span> <span>${dot('O')}${dot('B')}</span> <span>${dot('Y')}${dot('P')}</span> <span>${dot('W')}${dot('K')}</span>${V.rev >= 3 ? ` <span>${dot('W')}${dot('W')}</span> <span>${dot('K')}${dot('K')}</span>` : ''}</div>`;
 }
 function infoHtml(V) {
 	const u = info && V.pets[info] ? info : sel && (sel.uid || sel.from);
 	if (!u || !V.pets[u]) return colorGuide(V);
 	const p = V.pets[u], d0 = R.petById(p.id), d = p.f && d0.alt ? d0.alt : d0;
 	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>${cardUrl(p.id, p.f) ? `<img class="rp-card-img" src="${cardUrl(p.id, p.f)}" alt="${esc(p.name)}: its card" draggable="false">` : ''}
-		<div>Printed: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
+		<div>Innate swatches: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Blend now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
 		<div class="muted">${spotsOf(p).length > 1 ? 'Two secondaries: it can go to the ' + spotsOf(p).map((c) => CN[c]).join(' or ') + ' spot.' : spotsOf(p).length ? 'It can go to the ' + CN[spotsOf(p)[0]] + ' spot.' : 'No Canvas spot is that blend.'}</div>${powersHtml(V, p, d0)}${d.blurb ? '<div class="muted">' + esc(d.blurb) + '</div>' : ''}`;
 }
 const TYPE_NAME = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
@@ -598,11 +598,11 @@ function hint(V, legal) {
 	if (V.choice) return V.choice.seat === V.me ? V.choice.prompt : `Waiting: ${seatName(V, V.choice.seat)} is choosing for ${V.choice.name}`;
 	if (V.pending) return V.pending.ask === V.me ? 'A throw is coming: use a Newspaper?' : `Waiting: ${seatName(V, V.pending.ask)} may block a throw`;
 	if (V.cur !== V.me) return isPartner(V, V.cur) ? `Your partner ${seatName(V, V.cur)} is playing…` : `${seatName(V, V.cur)} is playing…`;
-	if (sel && sel.k === 'card') return forPicked(V, legal, (a) => a.t === 'paint' || a.t === 'heal') ? 'Now pick a color symbol on 1 of your Pets (green rings).' : 'That card cannot be painted now.';
-	if (sel && sel.k === 'throw') return 'Throw it at which symbol? (green rings)';
+	if (sel && sel.k === 'card') return forPicked(V, legal, (a) => a.t === 'paint' || a.t === 'heal') ? 'Now pick a swatch on 1 of your Pets (green rings).' : 'That card cannot be painted now.';
+	if (sel && sel.k === 'throw') return 'Throw it at which swatch? (green rings)';
 	if (sel && sel.k === 'extra') return 'Put it on an open Palette spot.';
-	if (sel && sel.k === 'pet') return legal.some((a) => a.t === 'move' && a.pet === sel.uid) ? 'Move it to the Canvas, or pick a yellow-ringed symbol to throw from.' : 'A yellow-ringed symbol can throw its color.';
-	return 'Pick a card to paint with, a Pet to move, or a yellow-ringed symbol to throw. C passes.';
+	if (sel && sel.k === 'pet') return legal.some((a) => a.t === 'move' && a.pet === sel.uid) ? 'Move it to the Canvas, or pick a yellow-ringed swatch to throw.' : 'A yellow-ringed swatch can be thrown.';
+	return 'Pick a card to paint with, a Pet to move, or a yellow-ringed swatch to throw. C passes.';
 }
 /** After the view changed: the Newspaper question, the end, stars, the replay, the live push. */
 function afterChange(V) {
@@ -733,14 +733,14 @@ const RPVP = 1;   // (server/rpets_pvp.mjs RPVP_PROTOCOL)
 let lobby = null, pollT = null;
 function stopOnline() { clearTimeout(pollT); pollT = null; }
 async function onlineScreen() {
-	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-credit', 'Sign in with the top bar to play friends online. Each player brings a team of 6 Pets; the server deals, keeps everyone\'s hand secret, and plays any computer seats.'), btn('Back', 'grey b-back', menu)]); return; }
+	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-credit', 'Sign in with the top bar to play friends online. Each painter brings a team of 6 Pets; the server deals, keeps everyone\'s hand secret, and plays any computer seats.'), btn('Back', 'grey b-back', menu)]); return; }
 	const r = await net.call('rpvp-mine', { pv: RPVP }).catch(() => ({}));
 	if (r && r.lobby) { lobby = r.lobby; lobbyScreen(); return; }
 	const o = { size: 2, cpus: 0, level: 'normal', opts: {}, tag: false, split: 'together' };
 	const box = h('div', 'rp-panel');
 	const sizeRow = h('div', 'rp-row rp-chooser'), cpuRow = h('div', 'rp-row rp-chooser');
 	const draw = () => {
-		sizeRow.innerHTML = '<span>Players: </span>'; cpuRow.innerHTML = '<span>Computer seats: </span>';
+		sizeRow.innerHTML = '<span>Painters: </span>'; cpuRow.innerHTML = '<span>Computer seats: </span>';
 		for (const n of [2, 3, 4]) sizeRow.appendChild(btn(n + '', 'grey small b-size-' + n + (o.size === n && !o.tag ? ' on' : ''), () => { o.size = n; o.tag = false; o.cpus = Math.min(o.cpus, n - 1); draw(); }));
 		sizeRow.appendChild(btn('Tag-Team 2v2', 'grey small b-tag' + (o.tag ? ' on' : ''), () => { o.tag = true; o.size = 4; draw(); }));
 		if (o.tag) for (const [v, t] of [['together', 'Friends together'], ['apart', 'Friends against each other']]) sizeRow.appendChild(btn(t, 'grey small b-split-' + v + (o.split === v ? ' on' : ''), () => { o.split = v; draw(); }));
