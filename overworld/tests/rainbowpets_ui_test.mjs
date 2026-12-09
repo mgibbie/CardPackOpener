@@ -46,7 +46,7 @@ async function open(vp, { pad = false } = {}) {
 		try { localStorage.setItem('micatro_sfx', '0'); localStorage.setItem('micatro_music', '0'); } catch { /* ignore */ }
 		const p = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
 		window.__owFakePads = pad ? [p] : []; window.__pad = p;
-		window.__rpThrowMs = 40;   // (a throw is held on the table for 4 seconds: 40 ms here, but for the block that tests it)
+		window.__rpThrowMs = 1;   // (a throw is held on the table for 4 seconds: 1 ms here, but for the block that tests it)
 		window.__mouse = 0;
 		for (const t of ['mousedown', 'click']) addEventListener(t, (e) => { if (e.isTrusted && e.pointerType !== 'touch' && !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) window.__mouse++; }, true);
 	}, pad);
@@ -232,6 +232,41 @@ try {
 		A(await waitFor(async () => !(await t.has('.rp-flight')) && (await t.page.evaluate(() => +(document.querySelector('.rp-sym[data-sym="a0:0"] .n') || { textContent: '0' }).textContent)) === 1, 4000), 'when its time is up the banner goes and the table shows the red on Sunset');
 		await t.page.evaluate(() => { window.__rpThrowMs = 40; });
 		A(!t.errors.length, 'no page errors (a throw in the air)', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// ---------------- the paint (ink.js; owner 2026-12-08: particle effects and paint animations): a paint splats, a throw
+	// flies, a wipe-out bursts in the Pet's 2 swatches; drawing only; off for a painter who asks for less motion
+	{
+		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		const ink = () => t.page.evaluate(() => { const k = window.__rpets.ink; return { bursts: k.bursts, splats: k.splats, flights: k.flights, clashes: k.clashes, rains: k.rains, live: k.live(), on: k.on(), cv: !!document.querySelector('canvas.rp-ink'), pe: (document.querySelector('canvas.rp-ink') || { style: {} }).style.pointerEvents }; });
+		const setHand = (cols) => t.page.evaluate((cols) => { const { M, R } = window.__rpets, S = M.S, me = R.playerOf(S, 'a'); for (const Q of S.players) for (const c of Q.hand.slice()) { Q.hand.splice(Q.hand.indexOf(c), 1); Q.deck.unshift(c); } for (const col of cols) { const k = me.deck.findIndex((c) => S.cards[c].c === col); me.hand.push(me.deck.splice(k, 1)[0]); } S.cur = 0; S.used = {}; window.__rpets.refresh(); return me.hand.slice(); }, cols);
+		const i0 = await ink();
+		A(i0.on && i0.splats === 0 && i0.flights === 0, 'the paint is on, and nothing has been drawn yet', i0);
+		const [blue] = await setHand(['P']);   // (a purple: on Sunset's red, purple + yellow is a clash)
+		await t.page.evaluate((c) => window.__rpets.act({ t: 'paint', pet: 'a1', slot: 0, card: c }), blue);
+		await sleep(150);
+		const i1 = await ink();
+		A(i1.splats === 1 && i1.live > 5 && i1.cv && i1.pe === 'none', 'I paint Furball: a blot and its drops (on a canvas over the page that takes no clicks)', i1);
+		await t.page.evaluate(() => { window.__rpThrowMs = 600; const { M, R } = window.__rpets, S = M.S; S.canvas.O = ['a0']; R.playerOf(S, 'a').palette[0] = []; S.used = {}; window.__rpets.refresh(); });
+		await t.page.evaluate(() => window.__rpets.act({ t: 'throw', from: 'a1', slot: 0, to: 'a0', toSlot: 0 }));
+		await sleep(200);
+		const i2 = await ink();
+		A(i2.flights === 1 && i2.splats === 1 && await t.has('.rp-flight'), 'I throw the purple at Sunset: the paint is in the air while the table is held (no splat yet)', i2);
+		A(await waitFor(async () => (await ink()).clashes === 1, 4000), 'it lands on her red: purple + yellow is a clash, Sunset is wiped out and her 2 swatches burst apart');
+		const sunset = await t.page.evaluate(() => window.__rpets.R.whereIs(window.__rpets.M.S, 'a0').zone);
+		A(sunset === 'wiped' && await waitFor(async () => (await ink()).live === 0, 6000), 'and the paint soaks away by itself (nothing left drawing)', sunset);
+		await t.page.evaluate(() => { window.__rpThrowMs = 1; window.__rpets.inkSet(false); });
+		const [red] = await setHand(['R']);
+		const i3 = await ink();
+		await t.page.evaluate((c) => window.__rpets.act({ t: 'paint', pet: 'a2', slot: 0, card: c }), red);
+		await sleep(150);
+		const i4 = await ink();
+		A(!i4.on && i4.splats === i3.splats && i4.live === 0 && (await t.page.evaluate(() => window.__rpets.M.S.used.paint)) === true, 'with the paint switched off the same action plays and nothing is drawn (the rules never wait on it)', i4);
+		await t.page.evaluate(() => window.__rpets.inkSet(null));
+		await t.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+		A((await ink()).on === false, 'a painter whose device asks for less motion gets no paint effects');
+		A(!t.errors.length, 'no page errors (the paint)', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- 2 cards of one color in hand: either can be painted (the game's maker, 2026-12-08: he picked a card
