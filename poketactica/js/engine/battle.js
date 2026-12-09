@@ -39,6 +39,7 @@ import { EXTRA11, hasExtra11, isHazard, layHazard, hazardsOn, clearHazards } fro
 export const PVP_SIDES = Object.freeze(['a', 'b', 'c', 'd']);
 export const PVP_ROUNDS = 30;
 export const MAX_DEPLOYED = 6;
+export const STEP_TEAM = 10;   // a watched match's seat may bring this many (Shadow Circuit, owner 2026-12-09: "up to 10"): 6 on the map at a time, the rest come on as room is made
 // SP FROM WALKING (owner, 2026-11-22: "SP should refill slowly from moving. each tile traversed can recover 2% SP rounded
 // up"): a walk of n tiles gives back ceil(2% of max SP) per tile, never past the max; Undo takes it back. Every side walks
 // by the same rule. RULES_REV: a battle made before a rule change (setup.rev missing / lower) replays by the old rules,
@@ -81,7 +82,7 @@ export function newBattle(seed, setup, data) {
 			S.pvp.bases[sd] = { x: st.base.x, y: st.base.y };
 			if (st.cpu) S.pvp.cpu[sd] = 1;
 			const face = dirToward(st.base.x, st.base.y, (setup.map.w - 1) / 2, (setup.map.h - 1) / 2);
-			for (const fig of (st.team || []).slice(0, MAX_DEPLOYED)) { mk(fig, sd, null, null, 'aggro'); S.units[S.units.length - 1].facing = face; }
+			for (const fig of (st.team || []).slice(0, setup.pvp.step ? STEP_TEAM : MAX_DEPLOYED)) { mk(fig, sd, null, null, 'aggro'); S.units[S.units.length - 1].facing = face; }
 		});
 		// WILD foes (a made map's): side 'e', on the map from the start, no seat's; they fight every side (wildPhase)
 		for (const e of setup.pvp.foes || []) mk(e.fig, 'e', e.x, e.y, e.ai);

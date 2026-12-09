@@ -42,7 +42,7 @@ export function validRecipe(r) {
 	const figOk = (f) => f && typeof f.species === 'string' && Number.isInteger(f.level) && Array.isArray(f.equipped) && Array.isArray(f.pool);
 	if (s.pvp) {
 		const seats = s.pvp.seats;
-		if (!Array.isArray(seats) || seats.length < 2 || seats.length > 4 || !seats.every((st) => st && Array.isArray(st.team) && st.team.length <= 6 && st.team.every(figOk) && st.base && Number.isInteger(st.base.x) && Number.isInteger(st.base.y))) return false;
+		if (!Array.isArray(seats) || seats.length < 2 || seats.length > 4 || !seats.every((st) => st && Array.isArray(st.team) && st.team.length <= (s.pvp.step ? 10 : 6) && st.team.every(figOk) && st.base && Number.isInteger(st.base.x) && Number.isInteger(st.base.y))) return false;
 		if (s.pvp.foes != null && !(Array.isArray(s.pvp.foes) && s.pvp.foes.length <= 64 && s.pvp.foes.every((e) => e && figOk(e.fig) && Number.isInteger(e.x) && Number.isInteger(e.y)))) return false;
 		return Array.isArray(r.actions) && r.actions.length <= ACTIONS_MAX && r.actions.every((a) => a && ACTION_T.has(a.t));
 	}
