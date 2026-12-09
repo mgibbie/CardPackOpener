@@ -107,6 +107,9 @@ const P = (q) => new URLSearchParams(q);
 	const t = (p, q) => { const c = O.replayCard(p, P(q)); return c ? c.id : null; };
 	A(t('/micatro/', '') === null && t('/micatro/', 'replay=') === null && t('/micatro/', 'seed=5') === null && t('/micatro/', 'spectate=bob') === null, 'a link with no replay in it is the game\'s plain card');
 	A(t('/overworld/pokechess.html', 'replay=x') === 'pokechess' && t('/overworld/', 'owreplay=x') === 'overworld' && t('/overworld/pokechess.html', 'owreplay=x') === null && t('/overworld/', 'replay=x') === null, 'PokéChess, which lives under /overworld/, is told from the Overworld (each by its own parameter)');
+	// (Cloudflare sends /overworld/pokechess.html on to /overworld/pokechess: live, 2026-12-09, a PokéChess replay link showed
+	// the plain PokéChess card because only the .html path was known)
+	A(t('/overworld/pokechess', 'replay=x') === 'pokechess' && t('/overworld/pokechess', 'owreplay=x') === null && JSON.parse(read('_routes.json')).include.includes('/overworld/pokechess'), 'a page that is a file of its own is known with and without its .html (the site redirects one to the other)');
 	A(t('/micatro/index.html', 'replay=x') === 'micatro' && t('/micasurvivor/m3d/', 'replay=x') === 'micasurvivor' && t('/micatro/js/main.js', 'replay=x') === null && t('/flatlands/', 'replay=x') === null && t('/', 'replay=x') === null, 'only a game\'s own page, and only a game with replays');
 	// the rewrite
 	const page = read('micatro/index.html'), card = O.cardById('micatro'), out = O.withReplayTags(page, card);
