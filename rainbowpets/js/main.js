@@ -174,7 +174,7 @@ function howTo(back = menu) {
 		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a color.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
 		<h3>Colors</h3><ul><li>A Pet's <b>true color</b> is the mix of its 2 color symbols: red + yellow = orange, yellow + blue = green, red + blue = purple. The same color twice is that color.</li><li><b>Red, yellow and blue can't be mixed:</b> a Pet is red, yellow or blue only when both its colors are (orange + green is not yellow).</li><li>One color is a <b>swatch</b>; a Pet's 2 swatches together are a <b>blend</b>, and every blend has a name (orange + yellow is Saffron, white + blue is Sky).</li><li><b>Only the blends named for a Canvas color go to the Canvas.</b> Two of orange, green and purple (Olive, Russet, Slate) have no spot: a green Pet on the Canvas that gets an orange becomes Olive and goes back to its Palette.</li><li>A Pet can move to the Canvas spot of its true color, covering whoever is there.</li><li><b>Clashes</b> on one Pet wipe it out: red-green, orange-blue, yellow-purple, white-black, and 2 whites or 2 blacks.</li></ul>
-		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a throw at any Pet, on anyone's turn.</li></ul>
+		<h3>Throwing</h3><ul><li>A Pet with a Color Card on it can throw the top card at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). You have 4 seconds to play it; then the throw lands.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its owner. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed symbol shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each player's name is in their color.</li><li>The Color guide (beside the table) shows every mix.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
@@ -621,16 +621,26 @@ function choiceAsk(V) {
 	sound.play('holo1');
 	focusFirst(bgEl);
 }
+// THE NEWSPAPER WINDOW (the game's maker, 2026-12-08): a Newspaper counters a Pet THROWING a color (never a painter
+// painting a Pet), and the painter who holds one has 4 seconds to play it: after that the throw lands by itself.
+const NEWS_MS = 4000;
+let newsTimer = null;
 function newspaperAsk(V) {
 	if (document.querySelector('.rp-modal-bg')) return;
+	const ms = (window.__rpets && window.__rpets.newsMs) || NEWS_MS;   // (newsMs: the tests shorten it)
 	const me = V.players.find((p) => p.seat === V.me), news = me && me.hand && me.hand.find((c) => c.c === 'N');
 	const pd = V.pending, tgt = V.pets[pd.to];
 	const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal');
 	m.append(h('h3', '', 'A throw is coming!'), h('div', '', `${esc(seatName(V, pd.by))} threw <b style="color:${CH[pd.c]}">${CN[pd.c]}</b> at ${esc(whose(V, pd.to))} ${esc(tgt ? tgt.name : 'Pet')}.`));
 	const row = h('div', 'rp-row');
-	if (news) row.appendChild(btn('Not so fast! 📰', 'red big b-paper', () => { bgEl.remove(); doAct({ t: 'paper', card: news.id }); }));
-	row.appendChild(btn('Let it land', 'grey b-let', () => { bgEl.remove(); doAct({ t: 'let' }); }));
-	m.appendChild(row); bgEl.appendChild(m); document.body.appendChild(bgEl);
+	const done = (a) => { clearTimeout(newsTimer); newsTimer = null; bgEl.remove(); doAct(a); };
+	if (news) row.appendChild(btn('Not so fast! 📰', 'red big b-paper', () => done({ t: 'paper', card: news.id })));
+	row.appendChild(btn('Let it land', 'grey b-let', () => done({ t: 'let' })));
+	const bar = h('div', 'rp-news-time', '<i></i>'); bar.title = `${Math.round(ms / 1000)} seconds to answer`;
+	bar.firstChild.style.animationDuration = ms + 'ms';
+	m.append(row, h('div', 'muted rp-news-say', `${Math.round(ms / 1000)} seconds to answer, then it lands.`), bar); bgEl.appendChild(m); document.body.appendChild(bgEl);
+	clearTimeout(newsTimer);
+	newsTimer = setTimeout(() => { newsTimer = null; if (bgEl.isConnected) { bgEl.remove(); doAct({ t: 'let' }); } }, ms);
 	focusFirst(bgEl);
 }
 
