@@ -1,12 +1,12 @@
-// ghostleague_lib.mjs — what Ghost League's suites share: the engine with its roster loaded, what two tables must agree
+// shadowcircuit_lib.mjs — what Shadow Circuit's suites share: the engine with its roster loaded, what two tables must agree
 // on, and the moves the browser suites play inside the page (sent to it as text: no closures).
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import * as E from '../../ghostleague/js/engine.js';
+import * as E from '../../shadowcircuit/js/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
-export const ROWS = JSON.parse(fs.readFileSync(path.join(ROOT, 'ghostleague/data/roster_v' + E.ROSTER_VERSION + '.json'), 'utf8'));
+export const ROWS = JSON.parse(fs.readFileSync(path.join(ROOT, 'shadowcircuit/data/roster_v' + E.ROSTER_VERSION + '.json'), 'utf8'));
 E.setRoster(ROWS, E.ROSTER_VERSION);
 export { E };
 export const byKey = (key) => ROWS.findIndex((r) => r[0] === key);

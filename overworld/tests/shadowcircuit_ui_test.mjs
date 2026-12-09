@@ -1,17 +1,17 @@
-// ghostleague_ui_test.mjs — GHOST LEAGUE in a real browser, as a GUEST (every account call refused, so every fight is
+// shadowcircuit_ui_test.mjs — SHADOW CIRCUIT in a real browser, as a GUEST (every account call refused, so every fight is
 // against the house team): the menu, a monster bought, trained, moved and sold, a fight shown blow by blow and ending as
 // the engine says, played four ways: with the MOUSE on a desktop, by TOUCH on a phone held upright and on its side, with
 // the KEYBOARD only and with a CONTROLLER only. Then a finished run paying stars once, its replay kept, a run given up,
 // and a reload resuming a run where it stood.
-//   node overworld/tests/ghostleague_ui_test.mjs
+//   node overworld/tests/shadowcircuit_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
-import { E, step } from './ghostleague_lib.mjs';
+import { E, step } from './shadowcircuit_lib.mjs';
 
 const PORT = 9901;
 const T = counter(), A = T.A;
 const server = await guestServer(PORT);
 const browser = await launch();
-const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__ghostleague, ...args)'), args);
+const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__shadowcircuit, ...args)'), args);
 const view = (t) => G(t, (g) => { const v = g.view(); return v && { level: v.level, phase: v.phase, round: v.round, wins: v.wins, hearts: v.hearts, coins: v.coins, team: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), offers: v.offers.map((o) => (o ? o.r : '-')).join(','), n: v.n, win: v.last ? v.last.win : null }; });
 const viewOf = (S) => { const v = E.view(S); return { level: v.level, phase: v.phase, round: v.round, wins: v.wins, hearts: v.hearts, coins: v.coins, team: v.team.map((u) => (u ? u.r + ':' + u.lv : '-')).join(','), offers: v.offers.map((o) => (o ? o.r : '-')).join(','), n: v.n, win: v.last ? v.last.win : null }; };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -22,12 +22,12 @@ try {
 	// ================= the mouse, on a desktop =================
 	{
 		const S = E.create('ui-mouse');
-		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-mouse');
+		const t = await openGame(browser, PORT, 'shadowcircuit', '?seed=ui-mouse');
 		A(await t.ready(), 'the page is ready (the roster loaded)');
 		A(await t.has('.b-new') && await t.has('.b-howto') && await t.has('.b-replays') && !(await t.has('.b-continue')) && await t.ev(() => document.getElementById('sr-stars').textContent === '0'), 'the menu: New Run, Replays, How to Play, the star wallet (no Continue yet)');
 		A(await t.ev(() => getComputedStyle(document.querySelector('.b-new')).fontFamily.includes('m6x11') && document.body.classList.contains('bal-page')), 'it is drawn with the Balatro kit');
 		await t.click('.b-howto');
-		A(await t.ev(() => /ghost/.test(document.querySelector('.bal-modal').textContent) && /trait/.test(document.querySelector('.bal-modal').textContent)), 'How to Play explains ghosts, the line and traits');
+		A(await t.ev(() => /shadow/.test(document.querySelector('.bal-modal').textContent) && /trait/.test(document.querySelector('.bal-modal').textContent)), 'How to Play explains shadows, the line and traits');
 		await t.click('.bal-modal .bal-back');
 		await t.click('.b-new');
 		A(await waitFor(() => t.has('.gl-shop'), 3000) && same(await view(t), viewOf(S)) && await t.ev(() => document.querySelectorAll('.b-offer').length) === 5, 'New Run opens the shop the engine opens for that seed: 5 monsters');
@@ -74,7 +74,7 @@ try {
 	for (const how of ['key', 'pad']) {
 		const name = how === 'pad' ? 'controller' : 'keyboard';
 		const S = E.create('ui-' + how);
-		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-' + how, { pad: how === 'pad' });
+		const t = await openGame(browser, PORT, 'shadowcircuit', '?seed=ui-' + how, { pad: how === 'pad' });
 		await t.ready(); await sleep(300);
 		await t.press('down', how); await t.press('up', how);
 		A(await t.ev(() => document.querySelector('.is-focus') && document.querySelector('.is-focus').classList.contains('b-new')), `${name}: the menu has a focus ring, on New Run`);
@@ -112,7 +112,7 @@ try {
 	// ================= touch: a phone upright, and on its side =================
 	for (const [name, vp] of [['phone upright', PORTRAIT], ['phone on its side', LANDSCAPE]]) {
 		const S = E.create('ui-touch');
-		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-touch', { vp });
+		const t = await openGame(browser, PORT, 'shadowcircuit', '?seed=ui-touch', { vp });
 		await t.ready();
 		A(await t.inView('.b-new'), `${name}: the menu fits`);
 		await t.click('.b-new'); await sleep(400);
@@ -138,7 +138,7 @@ try {
 
 	// ================= a finished run: stars once, a replay, no run left over =================
 	{
-		const t = await openGame(browser, PORT, 'ghostleague', '?seed=ui-end');
+		const t = await openGame(browser, PORT, 'shadowcircuit', '?seed=ui-end');
 		await t.ready(); await t.click('.b-new');
 		for (let i = 0; i < 6 && (await G(t, step, 'best')) === 'play'; i++) { /* to the first win */ }
 		A((await view(t)).wins === 1, '(a first win)');
@@ -152,7 +152,7 @@ try {
 		A(ph === 'lost' && await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Out of hearts/.test(document.querySelector('.sr-over').textContent) && /third loss/.test(document.querySelector('.sr-over').textContent)), 'the third loss: the end screen', ph);
 		A(await G(t, (g) => g.wallet()) === E.STARS.PER_LEVEL && await t.ev(() => /\+5/.test(document.getElementById('sr-over-stars').textContent) && document.getElementById('sr-over-wallet').textContent === '5'), 'the run pays 5 stars for its 1 win, into the star wallet');
 		A(await t.has('.b-watch-replay') && await t.has('.b-copy') && await t.has('.b-again'), 'the end screen offers New Run, Watch replay, Copy replay link');
-		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_ghostleague_replays_v1')));
+		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')));
 		const R = list && list[0] && E.replay(list[0].seed, list[0].actions);
 		A(list.length === 1 && R && R.phase === 'lost' && R.wins === 1 && list[0].stars === 5, 'its replay is kept on this device, and replays to the same end (the teams fought are in it)');
 		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
@@ -163,7 +163,7 @@ try {
 		await t.click('.b-new');
 		A(await t.has('.b-new-yes'), 'New Run over a run in progress asks first');
 		await t.click('.b-new-yes');
-		A(await G(t, (g) => g.wallet()) === 10 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_ghostleague_replays_v1')).length) === 2, 'giving a run up pays the stars for the fights it won, and keeps its replay');
+		A(await G(t, (g) => g.wallet()) === 10 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')).length) === 2, 'giving a run up pays the stars for the fights it won, and keeps its replay');
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
 		await t.close();
 	}

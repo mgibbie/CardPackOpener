@@ -1,19 +1,19 @@
-// ghostleague_engine_test.mjs — Ghost League's rules (ghostleague/js/engine.js; owner, 2026-12-09: a single-player
-// auto-battler against ghost teams). The roster; a fight that plays the same every time; every type trait and the pack
+// shadowcircuit_engine_test.mjs — Shadow Circuit's rules (shadowcircuit/js/engine.js; owner, 2026-12-09: a single-player
+// auto-battler against shadow teams). The roster; a fight that plays the same every time; every type trait and the pack
 // bonus doing what its text says; buying, training, selling and moving; hearts and wins; the house team; a run that
 // replays from its seed and actions (the teams fought are in the recipe); a view that tells nothing of shops to come.
-// Pure: node only.   node overworld/tests/ghostleague_engine_test.mjs
+// Pure: node only.   node overworld/tests/shadowcircuit_engine_test.mjs
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
-const RAW = await import(pathToFileURL(path.join(ROOT, 'ghostleague/js/engine.js')).href);
+const RAW = await import(pathToFileURL(path.join(ROOT, 'shadowcircuit/js/engine.js')).href);
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
 const J = JSON.stringify;
 A(RAW.create('early') === null, 'no run without a roster');
-const { E, ROWS, byKey } = await import('./ghostleague_lib.mjs');
+const { E, ROWS, byKey } = await import('./shadowcircuit_lib.mjs');
 
 // ---------- the roster ----------
 {
@@ -150,7 +150,7 @@ const U = (r, lv = 1) => ({ r, lv });
 	A(E.replay('rp1', 'q') === null && E.replay('rp1', 'fB__B') === null && E.replay('rp1', 'sA') === null && E.replay('bad seed', '') === null, 'a recipe that breaks a rule does not replay (a fight against something that is not a team)');
 }
 {
-	const src = fs.readFileSync(path.join(ROOT, 'ghostleague/js/engine.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+	const src = fs.readFileSync(path.join(ROOT, 'shadowcircuit/js/engine.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 	A(!/Math\.random|Date\.|performance\.|document\.|window\.|fetch\(/.test(src), 'the engine uses no clock, no Math.random and no page (a run replays the same everywhere)');
 }
 console.log(`${pass} passed, ${fail} failed`);

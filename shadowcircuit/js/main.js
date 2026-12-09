@@ -1,11 +1,11 @@
-// Ghost League — the page: the team table on the shared run-game shell (site/solorun.js: the menu, the save, the stars,
-// the live broadcast as 'publish-ghostleague' with its bet report, the watch page, the replay viewer). The rules are
+// Shadow Circuit — the page: the team table on the shared run-game shell (site/solorun.js: the menu, the save, the stars,
+// the live broadcast as 'publish-shadowcircuit' with its bet report, the watch page, the replay viewer). The rules are
 // engine.js.
 //
 //   normal run     pick a monster in the shop and Buy it; pick one on your team to Train, Sell or Move it; then Fight.
 //                  A signed-in player is handed the team another player fielded at the same point of their run
-//                  ('ghosts-fight', server/ghosts.mjs), and leaves their own for the players after them. A guest, or a
-//                  player with no ghost on hand, fights the house team.
+//                  ('shadows-fight', server/shadows.mjs), and leaves their own for the players after them. A guest, or a
+//                  player with no shadow on hand, fights the house team.
 //   keys / a pad   the arrows walk the buttons, confirm picks, secondary fights, context rerolls the shop
 //   ?spectate=<user> and ?replay=<seed>.<actions> draw the same table from the engine's view, read-only. A fight is
 //   re-simulated by whoever shows it (engine simulate), so the watcher sees the same blows.
@@ -15,7 +15,7 @@ import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
 let sel = null;                 // what is picked: {k: 'team' | 'offer', i}
 let anim = null;                // the fight being shown: {last, sim, k, hp: [[..],[..]], acting, hit, floats, done, timer}
-let asking = false;             // waiting for a ghost
+let asking = false;             // waiting for a shadow
 let speed = 1;
 let ctx = null;
 const el = {};
@@ -31,8 +31,8 @@ function build(table, c) {
 	el.left = h('div', 'gl-side gl-left'); el.mid = h('div', 'gl-mid'); el.right = h('div', 'gl-side gl-right');
 	table.append(el.left, el.mid, el.right);
 	sel = null; asking = false;
-	try { speed = [1, 2, 4].includes(+localStorage.getItem('magepunk_ghostleague_speed')) ? +localStorage.getItem('magepunk_ghostleague_speed') : 1; } catch (e) { speed = 1; }
-	el.speed = btn('', 'bal-sm bal-grey b-speed', () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; el.speed.textContent = 'Speed ' + speed + 'x'; try { localStorage.setItem('magepunk_ghostleague_speed', String(speed)); } catch (e) { /* not kept */ } });
+	try { speed = [1, 2, 4].includes(+localStorage.getItem('magepunk_shadowcircuit_speed')) ? +localStorage.getItem('magepunk_shadowcircuit_speed') : 1; } catch (e) { speed = 1; }
+	el.speed = btn('', 'bal-sm bal-grey b-speed', () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; el.speed.textContent = 'Speed ' + speed + 'x'; try { localStorage.setItem('magepunk_shadowcircuit_speed', String(speed)); } catch (e) { /* not kept */ } });
 	el.speed.textContent = 'Speed ' + speed + 'x';
 	c.el.barExtra.appendChild(el.speed);
 }
@@ -74,7 +74,7 @@ async function fight() {
 	if (MP.hasToken()) {
 		asking = true; ctx.render();
 		try {
-			const res = await Promise.race([MP.call('ghosts-fight', { w: V.wins, l: V.losses, team: mine }), new Promise((r) => setTimeout(() => r(null), 3000))]);
+			const res = await Promise.race([MP.call('shadows-fight', { w: V.wins, l: V.losses, team: mine }), new Promise((r) => setTimeout(() => r(null), 3000))]);
 			if (res && res.foe) { foe = E.cleanTeam(res.foe); by = foe ? String(res.by || '') : ''; }
 		} catch (e) { /* offline: the house team */ }
 		asking = false;
@@ -142,7 +142,7 @@ function render(V) {
 				const rr = btn(`Reroll <span class="bal-t-money">${V.reroll}</span>`, 'bal-orange b-reroll', () => { sel = null; ctx.act({ t: 'reroll' }); }); rr.disabled = V.coins < V.reroll;
 				const fb = btn('Fight!', 'bal-blue b-fight', () => fight()); fb.disabled = !myTeam.length;
 				acts.append(rr, fb);
-			} else if (asking) acts.append(h('div', 'gl-label', 'Finding a ghost…'));
+			} else if (asking) acts.append(h('div', 'gl-label', 'Finding a shadow…'));
 			el.mid.appendChild(acts);
 			el.mid.appendChild(h('div', 'gl-label', 'Shop'));
 			const offers = h('div', 'gl-row gl-shop bal-panel-shop');
@@ -165,13 +165,13 @@ function render(V) {
 		el.right.appendChild(h('div', 'bal-panel gl-info', infoHtml(u, sel.k === 'team' ? myTeam : [...myTeam, u], sel.k === 'offer' ? V.offers[sel.i].price : null)));
 	} else if (shop) el.right.appendChild(h('div', 'bal-panel gl-info', '<b>Pick a monster</b>to see its numbers and its trait.'));
 	const L = V.last;
-	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} round ${L.round}</b>against ${L.by ? esc(L.by) + "'s ghost" : 'the house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')}`));
+	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} round ${L.round}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'the house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')}`));
 }
 
 // ------------------------------------------------------------------ a fight, shown blow by blow
 function renderFight() {
 	const L = anim.last, F = anim.fighters;
-	el.mid.appendChild(h('div', 'gl-head', anim.done ? `<span class="gl-result ${L.win ? 'bal-t-green' : 'bal-t-red'}" id="gl-result">${L.win ? 'You win!' : 'You lose'}</span>` : `Round ${L.round} · ${L.by ? esc(L.by) + "'s ghost" : 'the house team'}`));
+	el.mid.appendChild(h('div', 'gl-head', anim.done ? `<span class="gl-result ${L.win ? 'bal-t-green' : 'bal-t-red'}" id="gl-result">${L.win ? 'You win!' : 'You lose'}</span>` : `Round ${L.round} · ${L.by ? esc(L.by) + "'s shadow" : 'the house team'}`));
 	el.mid.appendChild(h('div', 'gl-label gl-say', anim.say || '&nbsp;'));
 	for (const s of [1, 0]) {
 		const row = h('div', 'gl-row gl-side-' + s);
@@ -247,16 +247,16 @@ function action(a, info) {
 }
 
 ctx = await startSolo({
-	id: 'ghostleague', name: 'Ghost League', tagline: 'Build a team. Fight the ghosts of other players. Win 8.',
-	publish: 'publish-ghostleague', state: 'ghostleague-state', E,
+	id: 'shadowcircuit', name: 'Shadow Circuit', tagline: 'Build a team. Fight the shadows of other players. Win 8.',
+	publish: 'publish-shadowcircuit', state: 'shadowcircuit-state', E,
 	async load() {
-		const res = await fetch('/ghostleague/data/roster_v' + E.ROSTER_VERSION + '.json');
+		const res = await fetch('/shadowcircuit/data/roster_v' + E.ROSTER_VERSION + '.json');
 		if (!res.ok) throw new Error('the roster did not load');
 		E.setRoster(await res.json(), E.ROSTER_VERSION);
 	},
 	howTo: () => `
 		<li>Buy monsters from the shop and line them up, front first. You start with 3 places; a 4th opens in round 3 and a 5th in round 5.</li>
-		<li>Press Fight. Your team fights the <b>ghost</b> of a team another player fielded at the same point of their own run (a house team if there is none, or if you are not signed in). The fight plays itself.</li>
+		<li>Press Fight. Your team fights the <b>shadow</b> of a team another player fielded at the same point of their own run (a house team if there is none, or if you are not signed in). The fight plays itself.</li>
 		<li>The fastest monster strikes first, and each strikes the enemy at the front of the line. A monster's first type decides how hard it hits each type, and gives it a trait: pick a monster to read it.</li>
 		<li>Monsters that share a type with a teammate get +${Math.round(E.PACK_BONUS * 100)}% Attack and Defense. Train a monster (twice at most) to make it much stronger.</li>
 		<li>Every round you get ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more after a win. Selling gives back half of what a monster cost you.</li>
@@ -271,4 +271,4 @@ ctx = await startSolo({
 	best: (S) => S.wins, bestLabel: 'Most wins',
 	replayStepMs: 450,
 });
-window.__ghostleague.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { k: anim.k, done: anim.done, total: anim.sim.log.length }; }, get asking() { return asking; }, fight: () => fight() };
+window.__shadowcircuit.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { k: anim.k, done: anim.done, total: anim.sim.log.length }; }, get asking() { return asking; }, fight: () => fight() };

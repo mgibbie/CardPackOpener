@@ -30,7 +30,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('pokechess:')) return { live: true, kind: 'pokechess', label: pokechessActivityLabel(region || st.slice('pokechess:'.length)) };
 	if (st.startsWith('poketactica:')) return { live: true, kind: 'poketactica', label: poketacticaActivityLabel(region || st.slice('poketactica:'.length)) };
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(region || st.slice('rpets:'.length)) };
-	if (st.startsWith('ghostleague:')) return { live: true, kind: 'ghostleague', label: ghostleagueActivityLabel(region || st.slice('ghostleague:'.length)) };
+	if (st.startsWith('shadowcircuit:')) return { live: true, kind: 'shadowcircuit', label: shadowcircuitActivityLabel(region || st.slice('shadowcircuit:'.length)) };
 	if (st.startsWith('deepvein:')) return { live: true, kind: 'deepvein', label: deepveinActivityLabel(region || st.slice('deepvein:'.length)) };
 	if (st.startsWith('loaded:')) return { live: true, kind: 'loaded', label: loadedActivityLabel(region || st.slice('loaded:'.length)) };
 	if (st.startsWith('inkwell:')) return { live: true, kind: 'inkwell', label: inkwellActivityLabel(region || st.slice('inkwell:'.length)) };
@@ -98,9 +98,9 @@ export function deepveinActivityLabel(label) {
 	const l = String(label || '').trim();
 	return 'Playing Deepvein' + (l ? ' — ' + l : '');
 }
-export function ghostleagueActivityLabel(label) {
+export function shadowcircuitActivityLabel(label) {
 	const l = String(label || '').trim();
-	return 'Playing Ghost League' + (l ? ' — ' + l : '');
+	return 'Playing Shadow Circuit' + (l ? ' — ' + l : '');
 }
 export function rpetsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^rainbow pets\s*(·\s*)?/i, '');
@@ -151,7 +151,7 @@ export function watchHref(f) {
 	if (kind === 'pokechess') return '/overworld/pokechess.html?spectate=' + u;
 	if (kind === 'poketactica') return '/poketactica/?spectate=' + u;
 	if (kind === 'rpets') return '/rainbowpets/?spectate=' + u;
-	if (kind === 'ghostleague') return '/ghostleague/?spectate=' + u;
+	if (kind === 'shadowcircuit') return '/shadowcircuit/?spectate=' + u;
 	if (kind === 'deepvein') return '/deepvein/?spectate=' + u;
 	if (kind === 'loaded') return '/loaded/?spectate=' + u;
 	if (kind === 'inkwell') return '/inkwell/?spectate=' + u;
