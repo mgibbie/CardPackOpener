@@ -197,7 +197,7 @@ try {
 		}, SETUP);
 		await sleep(400);
 		const v0 = await t.page.evaluate(() => { const V = window.__rpets.view(); return { cur: V.cur, rev: V.rev }; });
-		A(v0.cur === 'a' && v0.rev === 3, 'a new match is on rules rev 3: my turn, Palee (orange + purple) first on my Palette');
+		A(v0.cur === 'a' && v0.rev === 4, 'a new match is on the rules of today (rev 4): my turn, Palee (orange + purple) first on my Palette');
 		const guide = await t.page.evaluate(() => [...document.querySelectorAll('.rp-guide .rp-mix .rp-dot:last-child')].map((d) => d.title));
 		A(guide.join('|') === 'orange|green|purple|Olive: no Canvas spot|Slate: no Canvas spot|Russet: no Canvas spot', 'the color guide: two primaries make the one between; Olive, Slate and Russet have no spot', guide);
 		A(await t.page.evaluate(() => /Olive, Slate and Russet/.test(document.querySelector('.rp-guide-note').textContent) && document.querySelectorAll('.rp-guide-opp > span').length === 6), 'and it shows the 6 clashes that wipe a Pet out (2 whites and 2 blacks too)');
@@ -330,7 +330,7 @@ try {
 		await t.ready();
 		await t.click('.b-quick');
 		A(await t.has('.b-opt-powers') && /Pet Powers/.test(await t.page.evaluate(() => document.querySelector('.b-opt-powers').textContent)), 'Quick Match offers the Pet Powers option');
-		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 3), 'the picker marks the 3 Pets whose printed powers are built (Beeza, Sunset, Narbubble)');
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-pick .rp-bolt').length === 6), 'the picker marks the 6 Pets whose printed powers are built (Beeza, Mia, Seven Sisters, Sunset, Narbubble, Banini)');
 		const PSET = (seed) => ({ seed, opts: { powers: true }, seats: [{ name: 'You', pets: ['p1', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p12', 'p6', 'p13'], cpu: 'easy' }] });
 		let PSEED = null;
 		for (let i = 0; i < 200 && !PSEED; i++) if (R.newMatch(PSET('pp' + i)).cur === 0) PSEED = 'pp' + i;
