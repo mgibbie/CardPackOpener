@@ -59,7 +59,10 @@ import { petByIdRev2 } from './pets_rev2.js';
 // 5 (2026-12-08): the printed powers of Poppy / Sunshine Poppy, Palee and Lightning Ball / Rainbow Star (`since: 5`).
 // 6 (2026-12-08): the printed powers of Furball / Rockball, Cosmo / Baaz and Crinkle / Crokle (`since: 6`): all 12 Pets
 //   of the roster now play their cards. A second form can transform back (Coast is Clear).
-export const RP_RULES_REV = 6;
+// 7 (2026-12-09, the maker's answers): Super Lightning Strike's "1 player" is any painter (yourself too); Painto paints
+//   any Pet in play; a heal may be given to any painter's wiped-out Pet; a color thrown by a POWER (Lightning Shield,
+//   Sushi Bomb) can be stopped by a Newspaper, as a Pet's own throw can.
+export const RP_RULES_REV = 7;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -375,7 +378,7 @@ function settle(S, uid, prefer) {
 //   * a power's choices are its owner's (on anyone's turn): the match waits on S.choice, answered { t: 'choose', i }.
 //     Powers that go off together resolve in turn, oldest first. "Your Pets" are the Pet owner's.
 //   * "at any time" (Shadow Sneak, Fly Around) is: on your turn, once a turn for each such Pet, without using your Move.
-//   * a power's throws (Sushi Bomb, Lightning Shield) cannot be stopped by a Newspaper; Darkness, Earth Protector,
+//   * a power's throws (Sushi Bomb, Lightning Shield) can be stopped by a Newspaper (from rev 7); Darkness, Earth Protector,
 //     Upstander, Electric Force Field and Sunny Day apply to them as to any throw.
 //   * "can't be wiped out": opposite colors do not wipe it; on the Canvas it goes back to its Palette (no Canvas color).
 const PW = (S) => !!(S.opts.powers && S.pw);
@@ -475,6 +478,7 @@ function resolve(S) {
 		if (P_(S, e.who).out) { S.q.shift(); continue; }
 		if (!e.said) { e.said = 1; ev(S, { t: 'power', uid: e.uid, seat: e.who, name: e.name }); }
 		const ask = EFFECT[e.key] ? EFFECT[e.key](S, e) : null;
+		if (S.pending) return;   // (it threw a color and a Newspaper may answer: the power goes on when the throw is settled)
 		if (ask) { S.choice = { seat: e.who, uid: e.uid, name: e.name, prompt: ask.prompt, opts: ask.opts }; return; }
 		S.q.shift();
 		sweep(S); checkWin(S);
@@ -523,8 +527,13 @@ function scrapTop(S, uid, k) { const cid = S.pets[uid].slots[k].pop(); if (!cid)
 const scrapOpts = (S, pets) => pets.flatMap((u) => [0, 1].filter((k) => S.pets[u].slots[k].length).map((k) => ({ label: `${topC(S, u, k)} off ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } })));
 function healPet(S, uid) { const O = P_(S, S.pets[uid].owner), i = O.wiped.indexOf(uid); if (i < 0) return; O.wiped.splice(i, 1); O.extra.push(uid); ev(S, { t: 'heal', uid }); }
 function healOne(S, e) {
-	const w = P_(S, e.who).wiped;
 	if ('pick' in e) { const u = take(e); if (u) healPet(S, u); return null; }
+	if (S.rev >= 7) {   // (the maker, 2026-12-09: any painter's wiped-out Pet. Only your own side's is healed without asking.)
+		const all = S.players.filter((Q) => !Q.out).flatMap((Q) => Q.wiped);
+		if (all.length === 1 && allies(S, e.who, S.pets[all[0]].owner)) { healPet(S, all[0]); return null; }
+		return ask('Heal which wiped-out Pet?', all.map((u) => ({ label: petLabel(S, u), v: u })), 'None');
+	}
+	const w = P_(S, e.who).wiped;
 	if (w.length === 1) { healPet(S, w[0]); return null; }
 	return ask('Heal which of your wiped-out Pets?', w.map((u) => ({ label: nameOf(S, u), v: u })));
 }
@@ -535,7 +544,17 @@ function powerThrow(S, seat, from, cid, to, k) {
 	to = redirect(S, seat, to);
 	if (wardOf(S, S.pets[to].owner) === S.cards[cid].c) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'warded', uid: to, c: S.cards[cid].c }); return; }   // (Flutter By)
 	ev(S, { t: 'throw', seat, uid: from, to, toSlot: k, c: S.cards[cid].c, power: true });
+	if (S.rev >= 7) {   // (the maker, 2026-12-09: a Newspaper can answer a color a power throws, too)
+		const asked = paperHolders(S, seat);
+		if (asked.length) { S.pending = { by: seat, card: cid, to, toSlot: k, ask: asked }; S.phase = 'react'; return; }
+	}
 	land(S, cid, to, k);
+}
+/** Who is asked about a Newspaper when `seat` throws: everyone else holding one, in turn order from the painter whose turn it is. */
+function paperHolders(S, seat) {
+	const out = [];
+	for (let k = 1; k <= S.players.length; k++) { const Q = S.players[(S.cur + k) % S.players.length]; if (!Q.out && Q.seat !== seat && Q.hand.some((x) => S.cards[x].c === 'N')) out.push(Q.seat); }
+	return out;
 }
 const rivalsOf = (S, seat) => S.players.filter((Q) => !Q.out && !allies(S, seat, Q.seat)).map((Q) => Q.seat);
 function pickRival(S, e, prompt, then) {
@@ -610,10 +629,10 @@ const EFFECT = {
 		}
 		return null;
 	},
-	// (Crinkle) "Paint 1 pet, then transform Crinkle into Crokle!" 1 of its painter's Pets, with a card from their hand.
+	// (Crinkle) "Paint 1 pet, then transform Crinkle into Crokle!" Any Pet in play (rev 7; before, 1 of its painter's own), with a card from their hand.
 	painto: (S, e) => {
 		if (!e.st) {
-			if (!('pick' in e)) { const r = ask('Painto: paint 1 of your Pets', paintOpts(S, e.who, ownInPlay(S, e.who)), 'Skip'); if (r) return r; }
+			if (!('pick' in e)) { const any = S.rev >= 7, r = ask(any ? 'Painto: paint 1 Pet' : 'Painto: paint 1 of your Pets', paintOpts(S, e.who, any ? allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false)) : ownInPlay(S, e.who)), 'Skip'); if (r) return r; }
 			else paintWith(S, e.who, take(e), 'hand');
 			e.st = 1;
 		}
@@ -640,10 +659,10 @@ const EFFECT = {
 	},
 	magicFire: (S, e) => { if (!e.st) { const r = healOne(S, e); if (r) return r; e.st = 1; } return transformStep(S, e); },
 	teleportation: transformStep, sundown: transformStep, rainySeason: transformStep, peelPress: transformStep, hereComesTheSun: transformStep, thunderClouds: transformStep,
-	// (Lightning Ball) "Choose 1 player. Scrap 1 color from 2 of their pets." A Rival; 2 different Pets, while they have colors.
+	// (Lightning Ball) "Choose 1 player. Scrap 1 color from 2 of their pets." Any painter (rev 7; before, a Rival); 2 different Pets, while they have colors.
 	superLightningStrike: (S, e) => {
 		if (!e.rival) {
-			const rs = rivalsOf(S, e.who);
+			const rs = S.rev >= 7 ? S.players.filter((Q) => !Q.out).map((Q) => Q.seat) : rivalsOf(S, e.who);   // (rev 7: any painter, yourself too)
 			if ('pick' in e) e.rival = take(e); else if (rs.length === 1) e.rival = rs[0]; else return ask('Super Lightning Strike: whose Pets?', rs.map((r) => ({ label: P_(S, r).name, v: r })));
 			if (!e.rival) return null;
 			e.hit = [];
@@ -679,7 +698,7 @@ const EFFECT = {
 				if (e.card == null) { if (!v) return null; e.card = v; continue; }
 				const cid = e.card; e.card = null;
 				if (!v) { e.kept.push(S.cards[cid].c); continue; }
-				if (P.hand.includes(cid)) { P.hand.splice(P.hand.indexOf(cid), 1); powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); }
+				if (P.hand.includes(cid)) { P.hand.splice(P.hand.indexOf(cid), 1); powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); if (S.pending) return null; }
 				continue;
 			}
 			if (e.card == null) {
@@ -789,7 +808,7 @@ const EFFECT = {
 		for (let n = 0; n < 60 && e.cards.length; n++) {
 			if (S.over) return null;
 			const cid = e.cards[0];
-			if ('pick' in e) { const v = take(e); e.cards.shift(); if (v) powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); else P_(S, S.cards[cid].owner).scrap.push(cid); continue; }
+			if ('pick' in e) { const v = take(e); e.cards.shift(); if (v) { powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); if (S.pending) return null; } else P_(S, S.cards[cid].owner).scrap.push(cid); continue; }
 			const r = throwable(S, S.cards[cid].c) && ask(`Lightning Shield: throw ${COLOR_NAME[S.cards[cid].c]}`, throwOpts(S, e.who, e.uid), 'Let it drop');
 			if (r) return r;
 			e.cards.shift(); P_(S, S.cards[cid].owner).scrap.push(cid);
@@ -999,7 +1018,7 @@ function answer(S, seat, a) {
 	}
 	checkWin(S);
 	post(S);
-	afterAction(S);
+	if (S.ending && !S.choice && !S.pending && !S.over) closeTurn(S); else afterAction(S);
 }
 function afterAction(S) {
 	if (S.over || S.pending || S.choice) return;

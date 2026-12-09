@@ -28,7 +28,15 @@ import { choose } from '../rainbowpets/js/ai.js';
 
 export const RPVP_PROTOCOL = 1;
 export const RP = Object.freeze({ SEEN_MS: 8_000, LOBBY_IDLE_MS: 10 * 60_000, GUEST_IDLE_MS: 90_000, GRACE_MS: 120_000, TURN_MS: 120_000,
-	MAX_ACTIONS: 3000, MAX_CPU_ACTS: 16 });
+	MAX_ACTIONS: 3000, MAX_CPU_ACTS: 16,
+	// EVERY THROW TAKES 4 SECONDS (the game's maker, 2026-12-08; held here too from 2026-12-09, so no page can skip it):
+	// after a throw nothing but its answer (a Newspaper, or letting it land) is taken for THROW_MS. A painter asked about
+	// a Newspaper who has not answered NEWS_MS after the throw has let it land (the 4 seconds, and 2 for the wire).
+	THROW_MS: 4000, NEWS_MS: 6000 });
+const throwMs = () => (Number.isFinite(globalThis.__rpThrowMs) ? globalThis.__rpThrowMs : RP.THROW_MS);   // (the tests shorten it)
+/** Did the last action throw a color (a Pet's throw or a power's)? `mark`: the log's last entry before it. */
+const threw = (S, mark) => S.log.slice(mark ? S.log.lastIndexOf(mark) + 1 : 0).some((e) => e.t === 'throw');
+const ANSWERS = new Set(['paper', 'let', 'concede']);
 const ID_RE = /^[0-9a-f]{12}$/;
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const RP_CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/;
@@ -64,13 +72,14 @@ export async function handleRpvp(ctx) {
 	const seatOf = (m, who) => { const i = m.setup.seats.findIndex((s) => !s.cpu && s.name === who); return i >= 0 ? R.SEATS[i] : null; };
 	/** The clock and the computer seats, on the rebuilt match. -> the match (m.actions grows). */
 	const advance = (lb, S) => {
-		const m = lb.m, push = (seat, a) => { if (!R.act(S, seat, a)) { m.actions.push([seat, a]); return true; } return false; };
+		const m = lb.m, push = (seat, a) => { const mark = S.log[S.log.length - 1]; if (!R.act(S, seat, a)) { m.actions.push([seat, a]); if (threw(S, mark)) m.hold = now + throwMs(); return true; } return false; };
 		for (const p of S.players) {   // a player who stopped polling, or left, concedes
 			if (S.over || p.cpu || p.out) continue;
 			if ((m.left && m.left[p.name]) || now - ((lb.seen || {})[p.name] || m.startAt) > RP.GRACE_MS) { push(p.seat, { t: 'concede' }); m.at = now; }
 		}
 		for (let k = 0, cpu = 0; k < 200 && !S.over && m.actions.length < RP.MAX_ACTIONS; k++) {
 			const seat = R.toAct(S); if (!seat) break;
+			if (now < (m.hold || 0) && !S.pending) break;   // (a throw is in the air: only its answer is taken)
 			const P = R.playerOf(S, seat);
 			if (P.cpu) {
 				if (cpu++ >= RP.MAX_CPU_ACTS) break;   // (the rest on the next request: none runs long)
@@ -78,7 +87,7 @@ export async function handleRpvp(ctx) {
 				if (!a || !push(seat, a)) push(seat, R.idleAction(S));
 				m.at = now; continue;
 			}
-			if (now - m.at > RP.TURN_MS) { push(seat, R.idleAction(S)); m.at = now; continue; }   // out of time
+			if (now - m.at > (S.pending ? RP.NEWS_MS : RP.TURN_MS)) { push(seat, R.idleAction(S)); m.at = now; continue; }   // out of time
 			break;
 		}
 		if (!S.over && m.actions.length >= RP.MAX_ACTIONS) m.over = { winner: null, how: 'too long' };
@@ -220,9 +229,12 @@ export async function handleRpvp(ctx) {
 			if (action === 'rpvp-act' && !lb.m.over) {
 				const seat = seatOf(lb.m, username), a = cleanAction(body.a);
 				if (!seat || !a) return fail('not an action');
+				if (now < (lb.m.hold || 0) && !ANSWERS.has(a.t)) return { lobby: lobbyView(lb), match: matchView(lb, S, -1), refused: 'a throw is in the air: wait for it to land', wait: lb.m.hold - now };
+				const mark = S.log[S.log.length - 1];
 				const no = R.act(S, seat, a);
 				if (no) return { lobby: lobbyView(lb), match: matchView(lb, S, -1), refused: no };
 				lb.m.actions.push([seat, a]); lb.m.at = now;
+				if (threw(S, mark)) lb.m.hold = now + throwMs();
 				S = advance(lb, S);
 			}
 			return { lobby: lobbyView(lb), match: matchView(lb, S, sinceN) };

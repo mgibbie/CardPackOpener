@@ -85,9 +85,16 @@ try {
 	A(!JSON.stringify(sa).includes('"deck":[') && !sa.recipe, 'no decks, and no recipe until it is over');
 	const local = () => R.replay({ setup: row('rpvp:' + lid).m.setup, actions: row('rpvp:' + lid).m.actions });
 	let S = local();
+	// (a throw is held for RP.THROW_MS by the server: the test's clock is moved past it)
+	const air = async (id) => { const m = row('rpvp:' + id).m; if (m && (m.hold || 0) > clock) clock = m.hold + 1; };
 	// (the seed is the server's own: when the computer went first and threw at a person holding a Newspaper, the match
 	// waits on that person's answer; they let it land, and then it is a person's turn)
-	for (let k = 0; k < 6 && S.pending && !R.playerOf(S, R.toAct(S)).cpu; k++) { await (R.toAct(S) === 'a' ? ann : bob).call('rpvp-act', { id: lid, n: -1, a: { t: 'let' } }); S = local(); }
+	for (let k = 0; k < 40; k++) {
+		await air(lid); S = local();
+		if (S.pending && !R.playerOf(S, R.toAct(S)).cpu) await (R.toAct(S) === 'a' ? ann : bob).call('rpvp-act', { id: lid, n: -1, a: { t: 'let' } });
+		else if (R.playerOf(S, R.toAct(S)).cpu) await ann.call('rpvp-sync', { id: lid, n: -1 });
+		else break;
+	}
 	A(!R.curPlayer(S).cpu && !S.pending, 'whoever is to move is a person (the computer moves at once when it is its turn)', { cur: R.curPlayer(S).seat, pending: S.pending });
 	{
 		const turnSeat = R.curPlayer(S).seat, me = turnSeat === 'a' ? ann : bob, other = turnSeat === 'a' ? bob : ann;
@@ -101,6 +108,7 @@ try {
 	}
 	// play it out: the people move a Pet when they can, else pass (the computer plays itself); it ends
 	for (let k = 0; k < 600; k++) {
+		await air(lid);
 		const st = local(); if (st.over) break;
 		const seat = R.toAct(st); if (!seat) break;
 		const who = seat === 'a' ? ann : seat === 'b' ? bob : null;
@@ -113,6 +121,56 @@ try {
 	A(S.over && fin.over && fin.recipe && fin.recipe.actions.length === row('rpvp:' + lid).m.actions.length, 'the match ends, and its recipe comes with the end', fin.over);
 	A(JSON.stringify(R.replay(fin.recipe)) === JSON.stringify(S), 'the recipe rebuilds the very same match (a replay of it)');
 
+	// ---------- every throw takes 4 seconds, and the server holds the table for them (the game's maker, 2026-12-08 and 12-09)
+	{
+		// (a match where ann, to move, can throw a color while bob holds a Newspaper: found with the engine, then given to the server as a match under way)
+		const seats = [{ name: 'rpann', pets: TEAM.ann.slice() }, { name: 'rpbob', pets: TEAM.bob.slice() }];
+		let found = null;
+		for (let i = 0; i < 400 && !found; i++) {
+			const setup = { seed: 'air' + i, seats: seats.map((x) => ({ ...x, pets: x.pets.slice() })), opts: {} }, T = R.newMatch(setup), actions = [];
+			for (let k = 0; k < 40 && !T.over && !found; k++) {
+				const seat = R.toAct(T), L = R.legal(T, seat);
+				const th = seat === 'a' && !T.pending && R.playerOf(T, 'b').hand.some((c) => T.cards[c].c === 'N') && L.find((x) => x.t === 'throw');
+				if (th) { found = { setup, actions: actions.slice(), th }; break; }
+				const a = L.find((x) => x.t === 'paint') || R.idleAction(T);
+				if (R.act(T, seat, a)) break; actions.push([seat, a]);
+			}
+		}
+		const put = async () => {
+			const r0 = await ann.call('rpvp-create', { size: 2, cpus: 0, team: TEAM.ann }), l = r0.lobby.id;
+			await bob.call('rpvp-join', { code: r0.lobby.code, team: TEAM.bob }); await bob.call('rpvp-update', { id: l, ready: true }); await ann.call('rpvp-start', { id: l });
+			const lb = row('rpvp:' + l); lb.m.setup = found.setup; lb.m.actions = found.actions.slice(); lb.m.at = clock;
+			sqlite.prepare('UPDATE mp_store SET value = ? WHERE key = ?').run(JSON.stringify(lb), 'rpvp:' + l);
+			return l;
+		};
+		const len = (l) => row('rpvp:' + l).m.actions.length, now = (l) => R.replay({ setup: row('rpvp:' + l).m.setup, actions: row('rpvp:' + l).m.actions });
+		A(!!found, 'the test finds a match where a throw meets a Newspaper');
+		const l = await put(), n0 = len(l), t0 = clock;
+		r = await ann.call('rpvp-act', { id: l, n: -1, a: found.th });
+		A(!r.refused && len(l) === n0 + 1 && row('rpvp:' + l).m.hold === t0 + RP.THROW_MS && RP.THROW_MS === 4000 && r.match.view.pending && r.match.view.pending.ask === 'b', 'ann throws: the throw is taken, the table is held for 4 seconds, and bob (a Newspaper in hand) is asked', { refused: r.refused, hold: row('rpvp:' + l).m.hold - t0 });
+		clock = t0 + 1000;
+		r = await ann.call('rpvp-act', { id: l, n: -1, a: { t: 'pass' } });
+		A(/a throw is in the air/.test(r.refused || '') && r.wait === 3000 && len(l) === n0 + 1, '1 second later ann' + "'" + 's next action is refused: a throw is in the air (3 seconds to go), nothing changes', r.refused);
+		r = await bob.call('rpvp-act', { id: l, n: -1, a: { t: 'pass' } });
+		A(/a throw is in the air/.test(r.refused || '') && len(l) === n0 + 1, 'and so is anything of bob' + "'" + 's that is not his answer');
+		r = await bob.call('rpvp-act', { id: l, n: -1, a: { t: 'let' } });
+		A(!r.refused && len(l) === n0 + 2 && !now(l).pending, 'his answer is taken at once (he lets it land)');
+		const turn = R.toAct(now(l)), mover = turn === 'a' ? ann : bob;
+		r = await mover.call('rpvp-act', { id: l, n: -1, a: R.idleAction(now(l)) });
+		A(/a throw is in the air/.test(r.refused || '') && len(l) === n0 + 2, 'the throw has landed, but its 4 seconds are not up: the next action still waits');
+		clock = t0 + RP.THROW_MS + 1;
+		r = await mover.call('rpvp-act', { id: l, n: -1, a: R.idleAction(now(l)) });
+		A(!r.refused && len(l) === n0 + 3, 'after the 4 seconds it is taken');
+		await ann.call('rpvp-leave', { id: l }); await bob.call('rpvp-leave', { id: l });
+		// a painter who is asked and does not answer: the throw lands when the time is up
+		const l2 = await put(), m0 = len(l2), t1 = clock;
+		await ann.call('rpvp-act', { id: l2, n: -1, a: found.th });
+		clock = t1 + RP.THROW_MS + 500; await ann.call('rpvp-sync', { id: l2, n: -1 }); await bob.call('rpvp-sync', { id: l2, n: -1 });
+		A(len(l2) === m0 + 1 && !!now(l2).pending, 'asked and silent for 4.5 seconds: still asked (the wire is given 2 seconds more)');
+		clock = t1 + RP.NEWS_MS + 100; await ann.call('rpvp-sync', { id: l2, n: -1 });
+		A(len(l2) === m0 + 2 && row('rpvp:' + l2).m.actions[m0 + 1][1].t === 'let' && !now(l2).pending && R.playerOf(now(l2), 'b').hand.some((c) => now(l2).cards[c].c === 'N'), 'silent past that: the throw lands for him, and he keeps his Newspaper');
+		await ann.call('rpvp-leave', { id: l2 }); await bob.call('rpvp-leave', { id: l2 });
+	}
 	// ---------- the clock
 	{
 		r = await ann.call('rpvp-create', { size: 2, cpus: 0, team: TEAM.ann });
@@ -162,6 +220,7 @@ try {
 		A(va.seat === 'a' && JSON.stringify(va.view.teams) === JSON.stringify([['a', 'b'], ['c', 'd']]) && va.view.players[0].hand && va.view.players[1].hand === null, 'each sees the teams, and only their own hand (not even their partner\'s)');
 		const LT = () => R.replay({ setup: row('rpvp:' + lt).m.setup, actions: row('rpvp:' + lt).m.actions });
 		for (let k = 0; k < 900; k++) {
+			await air(lt);
 			const st = LT(); if (st.over) break;
 			const seat = R.toAct(st); if (!seat) break;
 			const who = seat === 'a' ? ann : seat === 'c' ? bob : null;
@@ -188,6 +247,7 @@ try {
 			const LP = () => R.replay({ setup: row('rpvp:' + lp).m.setup, actions: row('rpvp:' + lp).m.actions });
 			res = { asked: 0, refused: [], hidden: true };
 			for (let k = 0; k < 900; k++) {
+				await air(lp);
 				const st = LP(); if (st.over) break;
 				const seat = R.toAct(st); if (!seat) break;
 				const who = seat === 'a' ? ann : bob, other = seat === 'a' ? bob : ann;
