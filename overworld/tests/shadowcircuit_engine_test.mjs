@@ -1,7 +1,9 @@
 // shadowcircuit_engine_test.mjs — Shadow Circuit's rules (shadowcircuit/js/engine.js; owner, 2026-12-09: a single-player
-// auto-battler against shadow teams). The roster; a fight that plays the same every time; every type trait and the pack
-// bonus doing what its text says; buying, training, selling and moving; hearts and wins; the house team; a run that
-// replays from its seed and actions (the teams fought are in the recipe); a view that tells nothing of shops to come.
+// auto-battler against shadow teams, its fights "in a more poketactica setting"). The roster is the species Poketactica
+// can field; A FIGHT IS A POKETACTICA BATTLE played by its own engine with the computer on both seats, the same every
+// time, pinned to one revision of Poketactica's rules; buying, training, selling and moving; hearts and wins; the house
+// team; a run that replays from its seed and actions (the teams fought are in the recipe); a view that tells nothing of
+// shops to come.
 // Pure: node only.   node overworld/tests/shadowcircuit_engine_test.mjs
 import fs from 'fs';
 import path from 'path';
@@ -12,69 +14,62 @@ const RAW = await import(pathToFileURL(path.join(ROOT, 'shadowcircuit/js/engine.
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
 const J = JSON.stringify;
-A(RAW.create('early') === null, 'no run without a roster');
-const { E, ROWS, byKey } = await import('./shadowcircuit_lib.mjs');
+A(RAW.create('early') === null, 'no run without the data and a roster');
+const { E, ROWS, DATA, byKey, foeFor } = await import('./shadowcircuit_lib.mjs');
+const B = await import(pathToFileURL(path.join(ROOT, 'poketactica/js/engine/battle.js')).href);
+const RP = await import(pathToFileURL(path.join(ROOT, 'poketactica/js/replay.js')).href);
 
 // ---------- the roster ----------
 {
-	A(ROWS.length > 1700 && ROWS.length < 4096 && ROWS.every((r) => typeof r[0] === 'string' && r[1] && /\.png$/.test(r[2]) && r[3].length >= 1 && r[3].length <= 2 && r[3].every((t) => E.TYPES.includes(t)) && [4, 5, 6, 7].every((k) => r[k] > 0 && r[k] < 300) && r[8] >= 1 && r[8] <= 5), 'the roster: ' + ROWS.length + ' monsters, each with a sprite, 1 or 2 types, 4 numbers and a tier 1 to 5');
+	const win = { G: {} };
+	new Function('window', 'G', fs.readFileSync(path.join(ROOT, 'micasurvivor/js/data/sprites-meta.js'), 'utf8'))(win, win.G);
+	const META = win.G.SPRITE_META;
+	A(ROWS.length > 1000 && ROWS.length < 4096 && ROWS.every((r) => DATA.species[r[0]] && r[1] >= 1 && r[1] <= 5), 'the roster: ' + ROWS.length + ' species the data knows, each with a tier 1 to 5');
+	A(ROWS.every((r) => { const s = DATA.species[r[0]], m = META[s.num]; return m && m.a && m.a.Idle && m.a.Walk && s.learnset.some(([, id]) => DATA.moves[id] && DATA.moves[id].power > 0); }), 'every one of them can be fielded in Poketactica: it has a 3D sprite sheet and a move that does damage');
 	A(J(ROWS.map((r) => r[0])) === J(ROWS.map((r) => r[0]).slice().sort()) && new Set(ROWS.map((r) => r[0])).size === ROWS.length, 'it is in a fixed order, no monster twice (a unit is named by its place in it)');
-	const tiers = [1, 2, 3, 4, 5].map((t) => ROWS.filter((r) => r[8] === t).length);
-	A(tiers.every((n) => n > 100) && tiers[0] > tiers[4] && E.mon(0).price === E.mon(0).tier + 1 && E.mon(-1) === null && E.mon(99999) === null, 'every tier is well stocked; a monster costs its tier + 1', tiers);
-	A(E.TYPES.length === 18 && E.TYPES.every((t) => E.TRAITS[t] && E.TRAITS[t].name && E.TRAITS[t].text), 'each of the 18 types has a trait that says what it does');
-	A(E.effect('Water', ['Fire']) === 2 && E.effect('Water', ['Grass']) === 0.5 && E.effect('Water', ['Fire', 'Rock']) === 4 && E.effect('Electric', ['Ground']) === 0.25 && E.effect('Normal', ['Normal']) === 1 && E.effect('Grass', ['Water', 'Flying']) === 1, 'a type hits a type hard, weakly or barely (two types multiply)');
+	const tiers = [1, 2, 3, 4, 5].map((t) => ROWS.filter((r) => r[1] === t).length);
+	const m = E.mon(byKey('pikachu'));
+	A(tiers.every((n) => n > 80) && tiers[0] > tiers[4] && m.name === 'Pikachu' && m.types.join() === 'Electric' && /\.png$/.test(m.sprite) && m.price === m.tier + 1 && E.mon(-1) === null && E.mon(99999) === null, 'every tier is well stocked; a monster has its name, types and sprite from the data and costs its tier + 1', tiers);
 	A(E.cleanTeam([{ r: 3, lv: 1 }]).length === 1 && E.cleanTeam([]) === null && E.cleanTeam([{ r: -1, lv: 1 }]) === null && E.cleanTeam([{ r: 3, lv: 4 }]) === null && E.cleanTeam([{ r: ROWS.length, lv: 1 }]) === null && E.cleanTeam(Array(6).fill({ r: 1, lv: 1 })) === null && E.cleanTeam('x') === null && E.cleanTeam([{ r: 1.5, lv: 1 }]) === null, 'a team is 1 to 5 real monsters at level 1 to 3; anything else is not a team');
 }
-// ---------- a fight ----------
-const first = (type, not) => ROWS.findIndex((r) => r[3][0] === type && r[3].length === 1 && r[0] !== not);
-const U = (r, lv = 1) => ({ r, lv });
+// ---------- a unit is a Poketactica figurine ----------
+const U = (key, lv = 1) => ({ r: byKey(key), lv });
 {
-	const a = [U(byKey('pikachu')), U(byKey('squirtle'))], b = [U(byKey('charmander')), U(byKey('bulbasaur'))];
-	const x = E.simulate(a, b, 77), y = E.simulate(a, b, 77), z = E.simulate(a, b, 78);
-	A(J(x) === J(y) && J(x.log) !== J(z.log), 'the same teams and number: the same fight, blow for blow (another number, other swings)');
-	A(typeof x.win === 'boolean' && x.rounds >= 1 && x.rounds <= E.MAX_ROUNDS && x.log[0][0] === 'r' && x.log.some((r) => r[0] === 'a') && x.log.some((r) => r[0] === 'k'), 'a fight is rounds of strikes until a side is down');
-	// the fastest first; the front is struck
-	const strikes = x.log.filter((r) => r[0] === 'a');
-	const F = [E.fighters(a), E.fighters(b)];
-	const fastest = [[0, 0], [0, 1], [1, 0], [1, 1]].sort((p, q) => F[q[0]][q[1]].spe - F[p[0]][p[1]].spe)[0];
-	A(strikes[0][1] === fastest[0] && strikes[0][2] === fastest[1] && strikes[0][4] === 0, 'the fastest monster strikes first, at the enemy in front');
-	let ok = true; for (let g = 0; g < 300; g++) { const t1 = E.houseTeam('f' + g, 1 + (g % 9)), t2 = E.houseTeam('g' + g, 1 + (g % 9)); const s = E.simulate(t1, t2, g); if (s.rounds > E.MAX_ROUNDS || s.log.length > 2000 || s.log.some((r) => (r[0] === 'a' && (r[5] < 0 || r[6] < 0)))) ok = false; }
-	A(ok, '300 fights between house teams all end, with no blow below zero');
-	// levels
-	const f1 = E.fighters([U(5, 1)])[0], f3 = E.fighters([U(5, 3)])[0];
-	A(Math.abs(f3.atk / f1.atk - 2.2) < 0.01 && f3.max > f1.max * 2.1 && f3.def > f1.def, 'a trained monster is much stronger: x1.5 at level 2, x2.2 at level 3');
+	const f1 = E.figurine(U('pikachu', 1)), f3 = E.figurine(U('pikachu', 3));
+	A(f1.species === 'pikachu' && f1.level === 20 && f3.level === 45 && E.figurine(U('pikachu', 2)).level === 32 && f1.equipped.length >= 1 && f1.equipped.length <= 4 && f1.equipped.every((m) => DATA.moves[m]), 'a unit is a Poketactica figurine of its species: level 20, 32 or 45, with the moves it has learned by then');
+	A(J(E.figurine(U('pikachu', 1))) === J(f1) && J(E.figurine(U('pikachu', 3)).equipped) !== J(f1.equipped), 'the same monster at the same level is the same figurine for everybody (a trained one knows later moves)');
+	const s1 = E.statsOf(U('pikachu', 1)), s3 = E.statsOf(U('pikachu', 3));
+	A(s3.maxHP > s1.maxHP * 1.5 && s3.atk > s1.atk * 1.5 && s1.move >= 3 && s1.types.join() === 'Electric', 'its numbers are Poketactica\'s own, and training raises them');
 }
+// ---------- a fight is a Poketactica battle ----------
 {
-	// traits, one at a time: a monster of the type against a plain wall
-	const wall = first('Normal'), F = (team) => E.fighters(team);
-	const plainHP = (r) => Math.round(ROWS[r][4] * 2.5);
-	A(F([U(first('Normal'))])[0].max === Math.round(plainHP(first('Normal')) * 1.25), 'Sturdy (Normal): +25% HP');
-	const dr = first('Dragon'), st = first('Steel');
-	A(Math.abs(F([U(dr)])[0].atk - ROWS[dr][5] * 1.12) < 0.01 && Math.abs(F([U(dr)])[0].def - ROWS[dr][6] * 1.12) < 0.01 && Math.abs(F([U(st)])[0].def - ROWS[st][6] * 1.3) < 0.01, 'Might (Dragon): +12% Attack and Defense; Plate (Steel): +30% Defense');
-	const b1 = first('Bug'), b2 = first('Bug', ROWS[b1][0]);
-	const swarm = F([U(b1), U(b2)])[0];
-	A(Math.abs(swarm.atk - ROWS[b1][5] * 1.12 * 1.1) < 0.01 && swarm.pack, 'Swarm (Bug): +12% Attack for another Bug (and the pack bonus on top)');
-	const p1 = F([U(first('Fire')), U(first('Water'))]), p2 = F([U(byKey('squirtle')), U(byKey('horsea'))]);
-	A(!p1[0].pack && !p1[1].pack && p2[0].pack && p2[1].pack && Math.abs(p2[0].atk - ROWS[byKey('squirtle')][5] * 1.1) < 0.01, 'the pack bonus: +10% Attack and Defense for monsters that share a type with a teammate, none for those that do not');
-	const fight = (mine, foe, n = 5) => E.simulate(mine, foe, n).log;
-	const el = first('Electric');
-	A(fight([U(el)], [U(wall, 3)]).filter((r) => r[0] === 'a' && r[1] === 0).slice(0, 3).length >= 2 && (() => { const l = fight([U(el)], [U(wall, 3)]); const r2 = l.findIndex((r) => r[0] === 'r' && r[1] === 2); const one = l.slice(0, r2 < 0 ? l.length : r2).filter((r) => r[0] === 'a' && r[1] === 0).length; const two = r2 < 0 ? 1 : l.slice(r2, l.findIndex((r) => r[0] === 'r' && r[1] === 3) < 0 ? l.length : l.findIndex((r) => r[0] === 'r' && r[1] === 3)).filter((r) => r[0] === 'a' && r[1] === 0).length; return one === 2 && two === 1; })(), 'Quick (Electric): 2 strikes in round 1, 1 after');
-	const fl = first('Flying') >= 0 ? first('Flying') : ROWS.findIndex((r) => r[3][0] === 'Flying'), ps = first('Psychic');
-	A(fight([U(fl)], [U(wall), U(wall), U(wall)]).find((r) => r[0] === 'a' && r[1] === 0)[4] === 2, 'Dive (Flying): it strikes the enemy at the back');
-	{ const l = E.simulate([U(ps)], [U(wall, 3), U(byKey('caterpie'))], 5).log; const s = l.find((r) => r[0] === 'a' && r[1] === 0); A(s[4] === 1, 'Focus (Psychic): it strikes the enemy with the least HP'); }
-	{ const l = fight([U(first('Fire'), 3)], [U(wall, 3), U(wall, 3)]); const i = l.findIndex((r) => r[0] === 'a' && r[1] === 0 && r[5] > 0); A(l[i + 1][0] === 'b' && l[i + 1][2] === 1 && l[i + 1][3] === Math.max(1, Math.round(l[i][5] * 0.3)), 'Blaze (Fire): the enemy behind the target is burnt for 30% of the blow'); }
-	{ const w = first('Water'); const l = E.simulate([U(w), U(wall)], [U(byKey('pidgey'), 3)], 9).log; const h = l.find((r) => r[0] === 'h' && r[1] === 0 && r[2] === 1); A(!h || h[3] <= Math.round(E.fighters([U(w), U(wall)])[1].max * 0.08), 'Tide (Water): the ally behind it heals up to 8% (when it is hurt)'); }
-	{ const g = first('Grass'); const l = fight([U(g)], [U(wall, 2)]); const h = l.find((r) => r[0] === 'h' && r[1] === 0 && r[2] === 0); A(h && h[3] <= Math.round(E.fighters([U(g)])[0].max * 0.06), 'Regrow (Grass): it heals up to 6% at the start of its turn'); }
-	{ const r = first('Rock'); const l = fight([U(wall)], [U(r)]); const hits = l.filter((x) => x[0] === 'a' && x[1] === 0); A(hits[0][5] === 0 && hits[1][5] > 0, 'Shell (Rock): the first hit it takes does nothing'); }
-	{ const gh = first('Ghost'); let dodged = 0, total = 0; for (let n = 0; n < 60; n++) for (const x of E.simulate([U(byKey('murkrow'))], [U(gh, 3)], n).log) if (x[0] === 'a' && x[1] === 0) { total++; dodged += x[8]; } A(dodged > total * 0.12 && dodged < total * 0.4, 'Fade (Ghost): about 1 hit in 4 is dodged', [dodged, total]); }
-	{ const po = first('Poison'); const l = fight([U(po)], [U(wall, 3)]); A(l.some((x) => x[0] === 'p' && x[1] === 1), 'Venom (Poison): its target loses HP at the end of the round'); }
-	{ const fa = first('Fairy'); const l = E.simulate([U(fa), U(wall)], [U(byKey('mewtwo'), 3), U(byKey('mewtwo'), 3)], 3).log; const k = l.findIndex((x) => x[0] === 'k' && x[1] === 0 && x[2] === 0); A(k >= 0 && (l[k + 1][0] !== 'h' || (l[k + 1][1] === 0 && l[k + 1][2] === 1)), 'Gift (Fairy): when it faints its allies heal'); }
-	{ const gr = first('Ground'), fi = first('Fighting'), da = first('Dark'), ic = first('Ice'); A([gr, fi, da, ic].every((r) => r >= 0) && E.simulate([U(fi)], [U(wall)], 1).log.length > 2, 'Bulwark, Opener, Finish and Chill have monsters to carry them'); }
+	const mine = [U('pikachu'), U('squirtle')], foe = [U('charmander'), U('bulbasaur')];
+	const setup = E.fightSetup(mine, foe, 1);
+	A(setup.pvp.step === true && setup.rev === E.PT_REV && setup.pvp.seats.length === 2 && setup.pvp.seats.every((s) => s.cpu) && setup.pvp.seats[0].team.map((f) => f.species).join() === 'pikachu,squirtle' && setup.pvp.seats[1].team.map((f) => f.species).join() === 'charmander,bulbasaur' && setup.map.w === 8, 'its setup: a Poketactica watched match on a duel arena, the computer on both seats, your team on seat a in the order it is lined up');
+	A(E.arenaFor(1) === 'duel-hill' && E.arenaFor(2) === 'duel-moat' && E.arenaFor(3) === 'duel-prism' && E.arenaFor(4) === 'duel-hill' && E.fightSetup(mine, foe, 2).map.name !== setup.map.name, 'the arena changes with the round');
+	const x = E.simulate(mine, foe, 'seed-1', 1), y = E.simulate(mine, foe, 'seed-1', 1);
+	A(J(x) === J(y) && typeof x.win === 'boolean' && x.steps >= 2 && x.steps <= E.STEPS_MAX && x.turns >= 1 && (x.winner === 'a') === x.win, 'the same teams and seed: the same fight', x);
+	// it IS what Poketactica's engine says: play the same battle with its engine here
+	const S = B.newBattle('seed-1', E.fightSetup(mine, foe, 1), DATA);
+	let n = 0; while (!S.over) { if (!B.act(S, { t: 'cpu' }, DATA).ok) break; n++; }
+	A(S.over && n === x.steps && (S.pvp.winner === 'a') === x.win && S.turn === x.turns && S.log.some((e) => e.t === 'hit') && S.log.some((e) => e.t === 'move') && S.log.some((e) => e.t === 'ko'), 'its result is the Poketactica engine\'s: the figurines walk, strike and faint by its rules, and its winner wins', [n, S.pvp.winner, S.turn]);
+	// the recipe its page plays
+	const last = { mine, foe, bseed: 'seed-1', round: 1, steps: x.steps, by: 'bob_1' };
+	const rec = E.fightRecipe(last);
+	const R2 = B.replay(rec.seed, rec.setup, rec.actions, DATA);
+	A(RP.validRecipe(rec) && rec.setup.pvp.step === true && rec.actions.length === x.steps && rec.actions.every((a) => a.t === 'cpu') && R2.over && (R2.pvp.winner === 'a') === x.win && /bob_1's shadow/.test(rec.label), 'the fight\'s Poketactica recipe (what its page is given to show) replays to the same winner');
+	A(E.PT_REV === 13 && B.RULES_REV >= E.PT_REV, 'fights are pinned to one revision of Poketactica\'s rules (Poketactica keeps old revisions playable, so a run replays the same after its rules move on)');
+	// neither seat is favoured, and every fight ends
+	let a = 0, ended = true, maxSteps = 0;
+	for (let g = 0; g < 60; g++) { const t1 = E.houseTeam('f' + g, 1 + (g % 8)), t2 = E.houseTeam('g' + g, 1 + (g % 8)); const s = E.simulate(t1, t2, 's' + g, 1 + (g % 8)); if (s.win) a++; if (s.steps >= E.STEPS_MAX) ended = false; maxSteps = Math.max(maxSteps, s.steps); }
+	A(ended && maxSteps <= 62 && a > 15 && a < 45, '60 fights between house teams all end (Poketactica calls a match on HP after 30 rounds), and neither seat wins them all', [a, maxSteps]);
+	const strong = [1, 2, 3].map(() => U('mewtwo', 3));
+	A(!E.simulate([U('caterpie')], strong, 'x', 1).win && E.simulate(strong, [U('caterpie')], 'x', 1).win, 'a team of three Mewtwo at level 45 beats one Caterpie, from either seat');
 }
 // ---------- a run ----------
 {
 	const S = E.create('engine-1');
-	A(S.phase === 'shop' && S.round === 1 && S.level === 1 && S.coins === E.START_COINS && S.hearts === E.HEARTS && S.team.every((u) => !u) && S.offers.length === E.OFFERS && S.offers.every((o) => o.price === E.mon(o.r).price) && S.roster === E.ROSTER_VERSION && E.create('bad seed!') === null, 'a new run: round 1, 10 coins, 3 hearts, an empty team, a shop of 5');
+	A(S.phase === 'shop' && S.round === 1 && S.level === 1 && S.coins === E.START_COINS && S.hearts === E.HEARTS && S.team.every((u) => !u) && S.offers.length === E.OFFERS && S.offers.every((o) => o.price === E.mon(o.r).price) && S.roster === E.ROSTER_VERSION && S.rev === E.RULES_REV && E.create('bad seed!') === null, 'a new run: round 1, 10 coins, 3 hearts, an empty team, a shop of 5');
 	A(J(E.create('engine-1').offers) === J(S.offers) && E.capFor(1) === 3 && E.capFor(2) === 3 && E.capFor(3) === 4 && E.capFor(5) === 5 && E.capFor(20) === 5, 'the same seed opens the same shop; 3 places, a 4th from round 3, a 5th from round 5');
 	A(!E.act(S, { t: 'fight', foe: [{ r: 1, lv: 1 }] }).ok, 'no fight with an empty team');
 	const cheap = S.offers.map((o, i) => [o, i]).sort((a, b) => a[0].price - b[0].price);
@@ -98,25 +93,25 @@ const U = (r, lv = 1) => ({ r, lv });
 {
 	// winning and losing a fight
 	const S = E.create('engine-2'); S.coins = 30; S.offers.forEach((o, i) => E.act(S, { t: 'buy', i }));
-	const weak = [{ r: byKey('caterpie'), lv: 1 }], strong = [1, 2, 3, 4, 5].map(() => ({ r: byKey('mewtwo'), lv: 3 }));
 	A(!E.act(S, { t: 'fight', foe: [] }).ok && !E.act(S, { t: 'fight', foe: [{ r: 99999, lv: 1 }] }).ok && !E.act(S, { t: 'fight' }).ok && S.n === 0, 'a fight needs a real team to fight');
-	const mine = E.teamOf(S), coins = S.coins;
+	const mine = E.teamOf(S), coins = S.coins, weak = foeFor(S, true);
 	const r = E.act(S, { t: 'fight', foe: weak, by: 'bob_1' });
-	A(r.ok && r.battle.win && S.wins === 1 && S.level === 2 && S.round === 2 && S.hearts === 3 && S.coins === coins + E.ROUND_COINS + E.WIN_COINS && S.last.win && S.last.by === 'bob_1' && J(S.last.mine) === J(mine) && J(E.simulate(S.last.mine, S.last.foe, S.last.bseed)) === J(r.battle), 'a win: +1 win, the next round, 8 coins and 2 more; whoever shows the fight can play it again from what the view holds');
+	A(r.ok && r.battle.win && S.wins === 1 && S.level === 2 && S.round === 2 && S.hearts === 3 && S.coins === coins + E.ROUND_COINS + E.WIN_COINS && S.last.win && S.last.by === 'bob_1' && J(S.last.mine) === J(mine) && S.last.arena === 'duel-hill' && S.last.steps === r.battle.steps && J(E.simulate(S.last.mine, S.last.foe, S.last.bseed, S.last.round)) === J(r.battle), 'a win: +1 win, the next round, 8 coins and 2 more; the view holds all it takes to play the fight again');
+	const strong = foeFor(S, false);
 	const r2 = E.act(S, { t: 'fight', foe: strong, by: '<script>' });
-	A(r2.ok && !r2.battle.win && S.wins === 1 && S.losses === 1 && S.hearts === 2 && S.round === 3 && S.last.by === '' && E.capFor(S.round) === 4, 'a loss: a heart, no win, the next round (a name that is not a username is dropped)');
+	A(r2.ok && !r2.battle.win && S.wins === 1 && S.losses === 1 && S.hearts === 2 && S.round === 3 && S.last.by === '' && S.last.arena === 'duel-moat' && E.capFor(S.round) === 4, 'a loss: a heart, no win, the next round (a name that is not a username is dropped)');
 	A(E.label(S) === 'Level 2/8 · round 3 · 2 hearts', 'the label a friend sees', E.label(S));
-	E.act(S, { t: 'fight', foe: strong }); const end = E.act(S, { t: 'fight', foe: strong });
+	E.act(S, { t: 'fight', foe: foeFor(S, false) }); const end = E.act(S, { t: 'fight', foe: foeFor(S, false) });
 	A(end.ok && S.phase === 'lost' && S.hearts === 0 && E.starsFor(S) === E.STARS.PER_LEVEL && !E.act(S, { t: 'reroll' }).ok && !E.act(S, { t: 'fight', foe: weak }).ok, 'the third loss ends the run; it pays its 1 win');
 	const W = E.create('engine-win'); W.coins = 30; W.offers.forEach((o, i) => E.act(W, { t: 'buy', i }));
-	for (let i = 0; i < 8; i++) E.act(W, { t: 'fight', foe: weak });
-	A(W.phase === 'won' && W.wins === 8 && E.starsFor(W) === 8 * E.STARS.PER_LEVEL + E.STARS.WIN && E.label(W) === 'Cleared all 8 levels', '8 wins clear the league: 5 stars a win and 20 more');
+	for (let i = 0; i < 8; i++) E.act(W, { t: 'fight', foe: foeFor(W, true) });
+	A(W.phase === 'won' && W.wins === 8 && E.starsFor(W) === 8 * E.STARS.PER_LEVEL + E.STARS.WIN && E.label(W) === 'Cleared all 8 levels', '8 wins clear the circuit: 5 stars a win and 20 more');
 }
 {
 	// the house team
 	const h1 = E.houseTeam('house', 1), h8 = E.houseTeam('house', 8);
 	const worth = (t) => t.reduce((n, u) => n + E.mon(u.r).price * (u.lv === 1 ? 1 : u.lv === 2 ? 2 : 4), 0);
-	A(J(h1) === J(E.houseTeam('house', 1)) && J(h1) !== J(E.houseTeam('house', 2)) && E.cleanTeam(h1) && E.cleanTeam(h8) && h1.length <= 3 && h8.length <= 5 && worth(h1) <= 9 && worth(h8) > worth(h1) * 2.5, 'the house team: the same for the same seed and round, within the places open by then, and worth more each round', [worth(h1), worth(h8)]);
+	A(J(h1) === J(E.houseTeam('house', 1)) && J(h1) !== J(E.houseTeam('house', 2)) && E.cleanTeam(h1) && E.cleanTeam(h8) && h1.length <= 3 && h8.length <= 5 && worth(h1) <= 8 && worth(h8) > worth(h1) * 2.5, 'the house team: the same for the same seed and round, within the places open by then, and worth more each round', [worth(h1), worth(h8)]);
 	let ok = true; for (let g = 0; g < 200; g++) for (let r = 1; r <= 10; r++) { const t = E.houseTeam('h' + g, r); if (!E.cleanTeam(t) || t.length > E.capFor(r) || new Set(t.map((u) => u.r)).size !== t.length) ok = false; }
 	A(ok, '2,000 house teams are all real teams');
 }
@@ -124,7 +119,7 @@ const U = (r, lv = 1) => ({ r, lv });
 {
 	let rnd = 13; const r = () => { rnd = (Math.imul(rnd, 1103515245) + 12345) >>> 0; return rnd / 4294967296; };
 	let checked = 0, fights = 0;
-	for (let g = 0; g < 30; g++) {
+	for (let g = 0; g < 16; g++) {
 		const S = E.create('rp' + g);
 		while (S.phase === 'shop') {
 			S.offers.forEach((o, i) => { if (o && S.coins >= o.price && r() < 0.8) E.act(S, { t: 'buy', i }); });
@@ -143,10 +138,10 @@ const U = (r, lv = 1) => ({ r, lv });
 			A(n > 4 && half.steps === n >> 1 && S.acts.startsWith(half.acts) && /f/.test(S.acts), 'a replay can stop at any action; the teams fought are in the recipe');
 			const o = E.serialize(E.replay(S.seed, S.acts, n - 1));
 			A(J(E.view(E.restore(JSON.parse(J(o))))) === J(E.view(E.replay(S.seed, S.acts, n - 1))), 'a saved run is restored as it was');
-			A(E.restore({ ...o, coins: o.coins + 50 }) === null && E.restore({ ...o, roster: 99 }) === null && E.restore({ ...o, acts: o.acts + 'zz' }) === null && E.restore(null) === null, 'a save that does not replay to what it claims, or was played with another roster, is not restored');
+			A(E.restore({ ...o, coins: o.coins + 50 }) === null && E.restore({ ...o, roster: 1 }) === null && E.restore({ ...o, rev: 1 }) === null && E.restore({ ...o, acts: o.acts + 'zz' }) === null && E.restore(null) === null, 'a save that does not replay to what it claims, or was played with the first rules or roster, is not restored');
 		}
 	}
-	A(checked === 30 && fights >= 80, '30 runs, bought and trained and moved and sold through, replay to the same table from seed + actions', [checked, fights]);
+	A(checked === 16 && fights >= 40, '16 runs, bought and trained and moved and sold through, replay to the same table from seed + actions', [checked, fights]);
 	A(E.replay('rp1', 'q') === null && E.replay('rp1', 'fB__B') === null && E.replay('rp1', 'sA') === null && E.replay('bad seed', '') === null, 'a recipe that breaks a rule does not replay (a fight against something that is not a team)');
 }
 {

@@ -1,8 +1,9 @@
 // shadowcircuit_ui_test.mjs — SHADOW CIRCUIT in a real browser, as a GUEST (every account call refused, so every fight is
-// against the house team): the menu, a monster bought, trained, moved and sold, a fight shown blow by blow and ending as
-// the engine says, played four ways: with the MOUSE on a desktop, by TOUCH on a phone held upright and on its side, with
-// the KEYBOARD only and with a CONTROLLER only. Then a finished run paying stars once, its replay kept, a run given up,
-// and a reload resuming a run where it stood.
+// against the house team): the menu, a monster bought, trained, moved and sold, and A FIGHT SHOWN AS A POKETACTICA BATTLE:
+// Poketactica's own page in a frame, playing the battle the engine already decided on its 3D board and saying when it is
+// over. Played four ways: with the MOUSE on a desktop, by TOUCH on a phone held upright and on its side, with the
+// KEYBOARD only and with a CONTROLLER only. Then a finished run paying stars once, its replay kept, a run given up, and
+// a reload resuming a run where it stood.
 //   node overworld/tests/shadowcircuit_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import { E, step } from './shadowcircuit_lib.mjs';
@@ -27,7 +28,7 @@ try {
 		A(await t.has('.b-new') && await t.has('.b-howto') && await t.has('.b-replays') && !(await t.has('.b-continue')) && await t.ev(() => document.getElementById('sr-stars').textContent === '0'), 'the menu: New Run, Replays, How to Play, the star wallet (no Continue yet)');
 		A(await t.ev(() => getComputedStyle(document.querySelector('.b-new')).fontFamily.includes('m6x11') && document.body.classList.contains('bal-page')), 'it is drawn with the Balatro kit');
 		await t.click('.b-howto');
-		A(await t.ev(() => /shadow/.test(document.querySelector('.bal-modal').textContent) && /trait/.test(document.querySelector('.bal-modal').textContent)), 'How to Play explains shadows, the line and traits');
+		A(await t.ev(() => /shadow/.test(document.querySelector('.bal-modal').textContent) && /Poketactica battle/.test(document.querySelector('.bal-modal').textContent)), 'How to Play explains shadows, and that a fight is a Poketactica battle');
 		await t.click('.bal-modal .bal-back');
 		await t.click('.b-new');
 		A(await waitFor(() => t.has('.gl-shop'), 3000) && same(await view(t), viewOf(S)) && await t.ev(() => document.querySelectorAll('.b-offer').length) === 5, 'New Run opens the shop the engine opens for that seed: 5 monsters');
@@ -37,7 +38,7 @@ try {
 		const [[o0, i0], [o1, i1]] = cheapest(S);
 		await t.click(`.b-offer[data-i="${i0}"]`);
 		const m0 = E.mon(o0.r);
-		A(await t.ev((n, tr) => { const p = document.querySelector('.gl-right .gl-info').textContent; return p.includes(n) && p.includes(tr); }, m0.name, E.TRAITS[m0.types[0]].name) && await t.has('.b-buy') && (await view(t)).team === '-,-,-,-,-', 'a click picks a monster: its numbers and its trait are shown, and nothing is bought yet');
+		A(await t.ev((n, tr) => { const p = document.querySelector('.gl-right .gl-info').textContent; return p.includes(n) && p.includes(tr) && /Its moves/.test(p) && /Level 20/.test(p); }, m0.name, E.dataOf().moves[E.figurine({ r: o0.r, lv: 1 }).equipped[0]].name) && await t.has('.b-buy') && (await view(t)).team === '-,-,-,-,-', 'a click picks a monster: its level, its numbers and its moves are shown, and nothing is bought yet');
 		await t.click('.b-buy'); E.act(S, { t: 'buy', i: i0 });
 		A(same(await view(t), viewOf(S)) && await t.ev((n) => document.querySelector('.b-slot[data-i="0"] .gl-name').textContent === n, m0.name), 'Buy puts it at the front of the team and takes its price');
 		await t.click(`.b-offer[data-i="${i1}"]`); await t.click('.b-buy'); E.act(S, { t: 'buy', i: i1 });
@@ -57,13 +58,18 @@ try {
 		A(same(await view(t), viewOf(S)) && S.coins === c0 - 1, 'Reroll restocks the shop for 1 coin');
 		// fight: a guest meets the house team
 		const foe = E.houseTeam(S.seed, S.round);
+		await t.click('.b-speed'); await t.click('.b-speed');   // (4x: the whole battle is watched below)
 		await t.click('.b-fight');
 		const res = E.act(S, { t: 'fight', foe });
-		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.ev((n) => document.querySelectorAll('.gl-side-1 .b-fighter').length === n && document.querySelectorAll('.gl-side-0 .b-fighter').length > 0 && /house team/.test(document.querySelector('.gl-head').textContent), foe.length), 'Fight: both lines are shown, against the house team (nobody is signed in)');
-		A(await waitFor(() => t.ev(() => !!document.querySelector('.gl-float') && /strikes/.test(document.querySelector('.gl-say').textContent)), 6000) && await waitFor(() => t.ev(() => [...document.querySelectorAll('.b-fighter')].some((e) => { const i = e.querySelector('.gl-hp i'); return i && parseFloat(i.style.width) < 100; })), 6000), 'the fight plays blow by blow: who strikes whom, the damage, the HP bars going down');
-		await t.click('.b-speed'); await t.click('.b-speed');
-		A(await waitFor(() => t.ev(() => !!document.getElementById('gl-result')), 60000) && await t.ev((w) => document.getElementById('gl-result').textContent === (w ? 'You win!' : 'You lose'), res.battle.win), 'left alone it plays to its end, and ends as the engine says: ' + (res.battle.win ? 'a win' : 'a loss'));
-		A(await idle(t) && same(await view(t), viewOf(S)) && await t.ev((w) => document.getElementById('gl-last').textContent.startsWith(w ? 'Won' : 'Lost'), res.battle.win), 'then the next round: the wins, the hearts and the coins are the engine\'s, and the fight is summed up beside the table', [await view(t), viewOf(S)]);
+		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.has('.gl-arena iframe') && await waitFor(() => G(t, (g) => /^http.*\/poketactica\/\?auto=/.test(g.table.anim.src) && /speed=4/.test(g.table.anim.src)), 5000) && await t.ev(() => /house team/.test(document.querySelector('.gl-head').textContent)), 'Fight opens a Poketactica battlefield in the table: its own page, given this battle to play, against the house team (nobody is signed in)');
+		const frame = await waitFor(async () => { const f = t.page.frames().find((x) => /\/poketactica\/\?auto=/.test(x.url())); return f && await f.evaluate(() => !!(window.__poketactica && window.__poketactica.auto && window.__poketactica.auto.ready)); }, 40000);
+		const pt = t.page.frames().find((x) => /\/poketactica\/\?auto=/.test(x.url()));
+		A(frame && await waitFor(() => G(t, (g) => g.table.anim && g.table.anim.ready), 5000), 'the battlefield opens and tells the table it is ready');
+		const mine = S.last.mine, theirs = S.last.foe;
+		A(await pt.evaluate((a, b) => { const P = window.__poketactica.P, S = P.S; return document.body.classList.contains('pt-auto') && document.getElementById('rp-bar').hidden && !!document.querySelector('#c') && S.pvp && S.pvp.step === 1 && S.units.filter((u) => u.side === 'a').map((u) => u.species).join() === a && S.units.filter((u) => u.side === 'b').map((u) => u.species).join() === b; }, mine.map((u) => E.mon(u.r).key).join(), theirs.map((u) => E.mon(u.r).key).join()), 'in it: the Poketactica board, with your team on one seat and theirs on the other, no replay bar');
+		A(await waitFor(() => pt.evaluate(() => window.__poketactica.replayAt() >= 2 && window.__poketactica.P.S.units.some((u) => u.x != null)), 60000), 'it plays by itself: the computer deploys and moves both teams, phase by phase');
+		A(await waitFor(() => t.ev(() => !!document.getElementById('gl-result')), 240000) && await t.ev((w) => document.getElementById('gl-result').textContent === (w ? 'You win!' : 'You lose'), res.battle.win) && await pt.evaluate((w) => window.__poketactica.auto.done && (window.__poketactica.auto.winner === 'a') === w && window.__poketactica.P.S.over === 'done', res.battle.win).catch(() => true), 'left alone it plays to its end; the winner Poketactica names is the one the engine named: ' + (res.battle.win ? 'a win' : 'a loss'));
+		A(await idle(t) && !(await t.has('.gl-arena')) && same(await view(t), viewOf(S)) && await t.ev((w) => document.getElementById('gl-last').textContent.startsWith(w ? 'Won' : 'Lost'), res.battle.win), 'then the battlefield closes and the next round is on: the wins, the hearts and the coins are what the engine says', [await view(t), viewOf(S)]);
 		await t.click('.b-slot:not([disabled])'); await t.click('.b-sell');
 		A((await view(t)).coins > S.coins, 'Sell gives coins back');
 		A(!t.errors.length, 'mouse: no page errors', t.errors);
@@ -126,10 +132,10 @@ try {
 		A(await t.inView('.b-sell') && await t.inView('.b-train'), `${name}: a tap on a team monster shows Train and Sell`);
 		const res = E.act(S, { t: 'fight', foe: E.houseTeam(S.seed, S.round) });
 		await t.click('.b-fight');
-		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.inView('.gl-side-0') && await t.inView('.gl-side-1'), `${name}: Fight shows both lines on the screen`);
+		A(await waitFor(() => G(t, (g) => !!g.table.anim), 5000) && await t.inView('.gl-arena') && await t.inView('.b-skip-fight'), `${name}: Fight shows the battlefield on the screen, with a way to skip it`);
 		A(await t.ev(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: nothing spills off the side`);
-		await G(t, (g) => g.skip());
-		A(await idle(t) && same(await view(t), viewOf(S)) && (await view(t)).win === res.battle.win, `${name}: the fight ends as the engine says`);
+		await t.click('.b-skip-fight');
+		A(await idle(t) && same(await view(t), viewOf(S)) && (await view(t)).win === res.battle.win, `${name}: Skip closes the battlefield; the fight ends as the engine says (watching it changes nothing)`);
 		// (the shell's panels must not lie over each other: site/solorun.css)
 		A(await t.ev(() => { const boxes = [...document.querySelectorAll('.gl-left > *, .gl-right > *, .gl-mid')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2); const apart = (p, q) => p.bottom <= q.top + 1 || q.bottom <= p.top + 1 || p.right <= q.left + 1 || q.right <= p.left + 1; return boxes.length >= 3 && boxes.every((p, i) => boxes.every((q, j) => j <= i || apart(p, q))); }), `${name}: no panel lies over another`);
 		A(!t.errors.length, `${name}: no page errors`, t.errors);

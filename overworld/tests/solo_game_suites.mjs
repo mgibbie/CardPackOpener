@@ -138,6 +138,7 @@ export async function spectateSuite(o) {
 		A(await hook(alice, (G) => G.S.phase) === 'shop', 'alice clears level 1');
 		await hook(alice, o.shopBuy);
 		await conv('in the shop, something bought');
+		await hook(bob, (G) => G.skip());   // (what bob is being shown of the last move may run long: a whole battle, in Shadow Circuit)
 		await waitFor(() => hook(bob, (G) => !G.busy()), 12000);
 		A(!(await bob.has('.b-next')) && !(await bob.has('.b-reroll')) && await bob.ev(() => !!document.querySelector('.bal-panel[class*="-shop"]') && [...document.querySelectorAll('.b-offer')].every((b) => b.disabled)), "bob sees alice's shop, read-only (what is left on its shelves cannot be bought from his page)");
 		await hook(alice, (G) => G.act({ t: 'next' }));
