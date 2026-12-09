@@ -33,6 +33,8 @@
 export const GAMES = [
 	{ id: 'pairofpears', page: 'pairofpears/index.html', src: ['pairofpears/'], kind: 'pears', publish: 'publish-pears', replay: 'pears', bets: 'pears', lane: 'pairofpears' },   // THE REFERENCE: all rules, no waivers
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
+	{ id: 'deepvein', page: 'deepvein/index.html', src: ['deepvein/', 'site/solorun.js'], kind: 'deepvein', publish: 'publish-deepvein', replay: 'deepvein', bets: 'deepvein', lane: 'deepvein' },
+	{ id: 'loaded', page: 'loaded/index.html', src: ['loaded/', 'site/solorun.js'], kind: 'loaded', publish: 'publish-loaded', replay: 'loaded', bets: 'loaded', lane: 'loaded' },
 	{ id: 'inkwell', page: 'inkwell/index.html', src: ['inkwell/', 'site/solorun.js'], kind: 'inkwell', publish: 'publish-inkwell', replay: 'inkwell', bets: 'inkwell', lane: 'inkwell' },
 	{ id: 'marblefall', page: 'marblefall/index.html', src: ['marblefall/'], kind: 'marblefall', publish: 'publish-marblefall', replay: 'marblefall', bets: 'marblefall', lane: 'marblefall' },
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },

@@ -132,6 +132,8 @@ try {
 		await G(t, (g) => g.skip());
 		A((await toShop(t)) === 'shop', `${name}: (to the shop)`);
 		await G(t, SHOP);
+		// (the shop on an upright phone was squeezed over the panels above it: site/solorun.css, the table is as tall as what is in it)
+		A(await t.ev((pre) => { const boxes = [...document.querySelectorAll('.' + pre + '-left > *, .' + pre + '-right > *, .' + pre + '-mid')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2 && r.height > 2); const apart = (p, q) => p.bottom <= q.top + 1 || q.bottom <= p.top + 1 || p.right <= q.left + 1 || q.right <= p.left + 1; return boxes.length >= 4 && boxes.every((p, i) => boxes.every((q, j) => j <= i || apart(p, q))); }, 'iw'), `${name}: in the shop no panel lies over another`);
 		await t.click('.b-offer[data-i="1"]'); await t.click('.b-next');
 		const v = await view(t);
 		A(v.level === 2 && v.quills[5] === 1, `${name}: a quill bought and the next level started by touch`);

@@ -44,4 +44,5 @@ export const one = (G) => {
 	rec([]);
 	G.act({ t: 'play', at: top.at });
 };
-export const shopBuy = (G) => { G.S.coins = 40; G.S.offers = [{ t: 'quill', len: 5, price: 4 }, { t: 'charm', id: 'vowels', price: 5 }, { t: 'tile', l: 'Q', k: 'g', price: 4 }]; G.refresh(); G.act({ t: 'buy', i: 0 }); };
+// (what the shop really offers, with the coins the run really has: the run's replay must still be its recipe)
+export const shopBuy = (G) => { G.view().offers.forEach((o, i) => { if (o && G.S.coins >= o.price) G.act({ t: 'buy', i }); }); };

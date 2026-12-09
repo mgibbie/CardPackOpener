@@ -10,10 +10,10 @@
 export const GAME_NAME = {
 	battlecards: 'Battlecards', pokechess: 'PokéChess', micatro: 'Micatro', pocket: 'Pocket Enhanced', overworld: 'Overworld battle',
 	journey: 'Overworld journey', micasurvivor: 'MicaSurvivor', micasurvivor3d: 'MicaSurvivor 3D', mail: 'Battlecards mail duel',
-	scoundrel: 'Scoundrel', pears: 'Pair of Pears', poketactica: 'Poketactica', rpets: 'Rainbow Pets', inkwell: 'Inkwell', marblefall: 'Marblefall', descent: 'Descent',
+	scoundrel: 'Scoundrel', pears: 'Pair of Pears', poketactica: 'Poketactica', rpets: 'Rainbow Pets', deepvein: 'Deepvein', loaded: 'Loaded', inkwell: 'Inkwell', marblefall: 'Marblefall', descent: 'Descent',
 };
 export const GAME_ICON = {
-	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pears: '🍐', poketactica: '🛡️', rpets: '🌈', inkwell: '✒️', marblefall: '🔵', descent: '⛏️',
+	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pears: '🍐', poketactica: '🛡️', rpets: '🌈', deepvein: '💎', loaded: '🎲', inkwell: '✒️', marblefall: '🔵', descent: '⛏️',
 };
 export function replayHref(game, id) {
 	const e = encodeURIComponent(String(id || ''));
@@ -32,6 +32,8 @@ export function replayHref(game, id) {
 		case 'scoundrel': return '/scoundrel/?replay=' + e;
 		case 'pears': return '/pairofpears/?replay=' + e;
 		case 'rpets': return '/rainbowpets/?replay=' + e;
+		case 'deepvein': return '/deepvein/?replay=' + e;
+		case 'loaded': return '/loaded/?replay=' + e;
 		case 'inkwell': return '/inkwell/?replay=' + e;
 		case 'marblefall': return '/marblefall/?replay=' + e;
 		case 'descent': return '/descent/?replay=' + e;
@@ -44,6 +46,8 @@ export function replayHref(game, id) {
 const DEVICE_LISTS = [
 	{ game: 'scoundrel', key: 'scoundrel_replays_v1', label: (r) => { const x = r.result && typeof r.result === 'object' ? r.result : {}; return 'Scoundrel' + (x.dungeons ? ' · ' + x.dungeons + ' dungeons' : '') + (x.reason === 'complete' ? ' · cleared' : x.reason === 'dead' ? ' · fell' : ''); } },
 	{ game: 'pears', key: 'magepunk_pears_replays_v1', label: (r) => 'Pair of Pears' + (r.level ? ' · Level ' + r.level : '') + (r.won ? ' · won' : '') },
+	{ game: 'deepvein', key: 'magepunk_deepvein_replays_v1', label: (r) => 'Deepvein' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },
+	{ game: 'loaded', key: 'magepunk_loaded_replays_v1', label: (r) => 'Loaded' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },
 	{ game: 'inkwell', key: 'magepunk_inkwell_replays_v1', label: (r) => 'Inkwell' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },
 	{ game: 'marblefall', key: 'magepunk_marblefall_replays_v1', label: (r) => 'Marblefall' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },
 	{ game: 'descent', key: 'magepunk_descent_replays_v1', id: (r) => String(r.p || ''), ok: /^[A-Za-z0-9_-]{8,14000}$/,   // (a run too long for a link is 'local-<when>': it opens on this device)

@@ -52,6 +52,8 @@ export const PAGES = [
 	{ id: 'pocketenhanced', url: '/pocketenhanced/', ready: () => !!(window.__pocket && window.__pocket.ready), settle: 600 },
 	{ id: 'poketactica', url: '/poketactica/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__poketactica && window.__poketactica.ready), settle: 600 },
 	{ id: 'rainbowpets', url: '/rainbowpets/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__rpets && window.__rpets.ready), settle: 600 },
+	{ id: 'deepvein', url: '/deepvein/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__deepvein && window.__deepvein.ready), settle: 600 },
+	{ id: 'loaded', url: '/loaded/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__loaded && window.__loaded.ready), settle: 600 },
 	{ id: 'inkwell', url: '/inkwell/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__inkwell && window.__inkwell.ready), settle: 600 },
 	{ id: 'marblefall', url: '/marblefall/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__marblefall && window.__marblefall.ready), settle: 600 },
 	{ id: 'descent', url: '/descent/?seed=7', seed: { micatro_sfx: '0' }, ready: () => !!(window.__descent && window.__descent.state && window.__descent.state()), settle: 600 },
