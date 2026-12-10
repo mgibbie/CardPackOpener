@@ -225,6 +225,16 @@ try {
 			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1 }], ft: ['koga'], fn: [0], by: '' }))); });
 			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => [...document.querySelectorAll('.gl-pick')].every((c) => { const x = c.querySelector('.gl-pick-hex'); return x && x.textContent.includes('To your team') && x.textContent.includes('Starts poisoned \u00d71'); })), 'a team whose trainers harm yours says what they do to your team');
 			await t.click('.b-pick-back');
+			// the boss of the set and its rule: named from the first shop, and on the pick of the boss level
+			const rule = E.bossRule(await G(t, (g) => g.S.seed), await G(t, (g) => g.S.level));
+			A(await t.ev((n, tx) => { const c = document.querySelector('.gl-bosscard'); return !!c && document.getElementById('gl-bossname').textContent === n && c.textContent.includes(tx) && !c.classList.contains('is-now'); }, rule.name, rule.text), 'the shop names the boss of the set and what it fights by, before its level');
+			await G(t, (g) => { const S = g.S; S.level = Math.ceil(S.level / 3) * 3; g.refresh(); });
+			A(await t.ev(() => document.querySelector('.gl-bosscard').classList.contains('is-now')), 'on the boss level the card says it is now');
+			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1 }, { r: g.S.team[0].r, lv: 1 }], ft: [], fn: [], by: '' }))); });
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev((n, tx) => document.getElementById('gl-bossrule').textContent === n && document.querySelector('.gl-bossline').textContent.includes(tx), rule.name, rule.text), 'the pick of the boss level says which rule the boss fights by');
+			const BR = E.bossRigs(rule.id, [0, 1].map((k) => ({ r: 0, lv: k ? 1 : 2 })), [{ r: 0, lv: 1 }, { r: 0, lv: 1 }]);
+			A(await t.ev((mineHit, foeHit) => [...document.querySelectorAll('.gl-pick')].every((c) => (!mineHit || !!c.querySelector('.gl-pick-hex')) && (!foeHit || !!c.querySelector('.gl-pick-rigs'))), BR.a.some(Boolean), BR.b.some(Boolean)), '... and each team shows what the rule does to it, or to yours');
+			await t.click('.b-pick-back');
 		}
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
 		await t.close();

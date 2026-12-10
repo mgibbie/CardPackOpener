@@ -88,7 +88,29 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 // ---------- sets, levels, bosses ----------
 {
 	A(E.LEVELS === 24 && E.SETS === 8 && E.PER_SET === 3 && E.setOf(1) === 1 && E.setOf(3) === 1 && E.setOf(4) === 2 && E.setOf(24) === 8 && E.stageOf(1) === 1 && E.stageOf(3) === 3 && E.stageOf(22) === 1, 'a run is 24 levels: 8 sets of 3');
-	A([3, 6, 9, 24].every((l) => E.isBoss(l)) && [1, 2, 4, 23].every((l) => !E.isBoss(l)) && E.bossBonus(3) === 4 && E.bossBonus(24) === 11 && E.bossBonus(2) === 0, 'the third level of every set is a boss: its team fights 4 levels higher in set 1, up to 11 in set 8');
+	A([3, 6, 9, 24].every((l) => E.isBoss(l)) && [1, 2, 4, 23].every((l) => !E.isBoss(l)) && E.bossBonus(3) === 2 && E.bossBonus(24) === 9 && E.bossBonus(2) === 0, 'the third level of every set is a boss: its team fights 2 levels higher in set 1, up to 9 in set 8');
+	// every boss has a RULE of its own (as a boss blind's): 12 of them, 8 drawn for a run from its seed
+	{
+		const R = E.BOSS_RULES, of = (seed) => Array.from({ length: 8 }, (_, k) => E.bossRule(seed, k * 3 + 3).id);
+		A(R.length === 12 && new Set(R.map((b) => b.id)).size === 12 && new Set(R.map((b) => b.name)).size === 12 && new Set(R.map((b) => b.text)).size === 12 && R.every((b) => b.mine || b.foe || b.lv), '12 boss rules, each with a name, a line that says what it does, and something it does');
+		A(new Set(of('boss-a')).size === 8 && J(of('boss-a')) === J(of('boss-a')) && J(of('boss-a')) !== J(of('boss-b')) && [1, 2, 3].every((l) => E.bossRule('boss-a', l).id === of('boss-a')[0]) && E.bossRule('boss-a', 4).id === of('boss-a')[1], 'a run draws 8 of them from its seed, none twice: the same for the same seed, and known from the first level of a set');
+		const seen = new Set(); for (let g = 0; g < 60; g++) for (const id of of('bs' + g)) seen.add(id);
+		A(seen.size === 12, 'over many runs every rule turns up');
+		const a = U('squirtle'), b = U('pikachu', 2), c = U('geodude', 3), T = (id, side) => J(E.bossRigs(id, [a, b, c], [c, b, a])[side]);
+		A(T('headwind', 'a') === J([{ move: -1 }, { move: -1 }, { move: -1 }]) && T('headwind', 'b') === J([null, null, null]) && T('ambush', 'a') === J([{ status: 'slp' }, null, null]) && T('miasma', 'a') === J([{ status: 'psn' }, { status: 'psn' }, null]) && T('static', 'a') === J([null, null, { status: 'par' }]) && T('stagefright', 'a') === J([{ boosts: { atk: -1, spa: -1 } }, null, null]) && T('heavyair', 'a') === J([{ deal: 85 }, { deal: 85 }, { deal: 85 }]), 'the rules that fall on YOUR line: walk less, the first asleep, the first 2 poisoned, the last paralysed, the 1-star ones weakened, less damage');
+		A(T('thickhide', 'b') === J([{ take: 80 }, { take: 80 }, { take: 80 }]) && T('thickhide', 'a') === J([null, null, null]) && T('frenzy', 'b') === J([{ deal: 120 }, { deal: 120 }, { deal: 120 }]) && T('bulwark', 'b') === J([{ hp: 200 }, null, null]) && T('quickstep', 'b') === J([{ move: 2 }, { move: 2 }, { move: 2 }]) && T('sharpeyes', 'b') === J([{ crit: true }, { crit: true }, { crit: true }]) && T('laststand', 'lv') === '[0,0,10]' && T('headwind', 'lv') === '[0,0,0]' && T(null, 'a') === J([null, null, null]), 'the rules that help the BOSS: less damage taken, more dealt, a first monster of twice the HP, further walks, critical hits, a last monster 10 levels higher');
+		const fs1 = E.fightSetup([a, b], [c, a], O({ boss: 2, br: 'headwind', mt: ['surge'] })), fs2 = E.fightSetup([a, b], [c, a], O({ boss: 2, br: 'laststand' })), fs3 = E.fightSetup([a, b], [c, a], O({ boss: 2, br: 'nonsense' })), fs0 = E.fightSetup([a, b], [c, a], O({ boss: 2 }));
+		A(J(fs1.pvp.seats[0].team.map((x) => x.tune)) === J([{ move: -1 }, { move: 1 }]) && fs1.pvp.seats[1].team.every((x) => !x.tune) && fs2.pvp.seats[1].team.map((x) => x.level).join() === '47,32' && fs0.pvp.seats[1].team.map((x) => x.level).join() === '47,22' && J(fs3) === J(fs0), 'a fight is set up by the rule of its boss, on top of what the trainers do (Surge gives +2 tiles, the Headwind takes 1); a rule nobody knows is no rule');
+		const s1 = E.simulate([c, b], [a, a], 'br1', O({ boss: 2, br: 'bulwark' })), s2 = E.simulate([c, b], [a, a], 'br1', O({ boss: 2 }));   // (a first monster of twice the HP takes more knocking out)
+		A(J(s1) !== J(s2), 'and fought by it: the same fight with and without the rule goes differently');
+		const Rn = E.create('boss-run'); Rn.coins = 60; Rn.offers.forEach((o, i) => E.act(Rn, { t: 'buy', i }));
+		const v1 = E.view(Rn);
+		A(v1.bossRule.id === E.bossRule('boss-run', 1).id && v1.bossRule.name && v1.bossRule.text && E.fightOf(Rn).br === null, 'the view of a run names the boss of its set from the first shop; a level that is no boss is fought by no rule');
+		E.act(Rn, { t: 'fight', foe: [a] });
+		A(Rn.last.br === null, '... and its result says so');
+		Rn.level = 3; Rn.round = 3; Rn.hearts = 3;
+		A(E.fightOf(Rn).br === v1.bossRule.id && E.act(Rn, { t: 'fight', foe: [a] }).ok && Rn.last.br === v1.bossRule.id && Rn.last.boss === 2 && RP.validRecipe(E.fightRecipe(E.view(Rn).last)), 'the boss level is fought by the rule of its set, and the result (and the recipe of the fight) carries it');
+	}
 	A([1, 3].every((l) => E.capFor(l) === 3) && E.capFor(4) === 4 && E.capFor(7) === 5 && E.capFor(16) === 8 && E.capFor(22) === 10 && E.capFor(24) === 10 && E.SLOTS === 10, 'a team has 3 places in set 1 and one more each set: 10 in set 8');
 	const mine = [U('pikachu')], foe = [U('squirtle')];
 	const plain = E.fightSetup(mine, foe, O()), boss = E.fightSetup(mine, foe, O({ boss: 7 }));
@@ -295,7 +317,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const boss = (tr) => { const S = mk(tr); S.wins = 2; S.level = 3; S.hearts = 2; return S; };
 	const j = boss(['joy']), nj = boss([]);
 	const wj = foeFor(j, true), cj = j.coins;
-	A(wj && E.act(j, { t: 'fight', foe: wj }).ok && j.last.win && j.last.boss === 4 && j.hearts === 3 && j.last.healed === 1 && j.coins === cj + E.ROUND_COINS + E.WIN_COINS + E.BOSS_COINS, 'a boss beaten pays 6 more coins; Nurse Joy gives back a heart');
+	A(wj && E.act(j, { t: 'fight', foe: wj }).ok && j.last.win && j.last.boss === 2 && j.hearts === 3 && j.last.healed === 1 && j.coins === cj + E.ROUND_COINS + E.WIN_COINS + E.BOSS_COINS, 'a boss beaten pays 6 more coins; Nurse Joy gives back a heart');
 	A(E.act(nj, { t: 'fight', foe: foeFor(nj, true) }).ok && nj.hearts === 2 && nj.last.healed === 0, '(without her, the heart stays lost)');
 	const full = boss(['joy']); full.hearts = 3; E.act(full, { t: 'fight', foe: foeFor(full, true) });
 	A(full.hearts === 3, 'never more than 3 hearts');
@@ -317,7 +339,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const levels = [];
 	for (let i = 0; i < 24; i++) { levels.push([W.level, E.view(W).set, E.view(W).boss]); E.act(W, { t: 'fight', foe: foeFor(W, true) }); }
 	A(W.phase === 'won' && W.wins === 24 && E.starsFor(W) === 24 * E.STARS.PER_LEVEL + E.STARS.WIN && E.starsFor(W) === 60 && E.label(W) === 'Cleared all 24 levels', '24 wins clear the circuit: 60 stars');
-	A(levels.map((l) => l[0]).join() === Array.from({ length: 24 }, (_, i) => i + 1).join() && levels[2][2] === 4 && levels[3][1] === 2 && levels[23][2] === 11 && E.label(E.replay(W.seed, W.acts, E.countActions(W.seed, W.acts) - 22)).includes('boss'), 'the levels come in order, the sets with them, a boss every third');
+	A(levels.map((l) => l[0]).join() === Array.from({ length: 24 }, (_, i) => i + 1).join() && levels[2][2] === 2 && levels[3][1] === 2 && levels[23][2] === 9 && E.label(E.replay(W.seed, W.acts, E.countActions(W.seed, W.acts) - 22)).includes('boss'), 'the levels come in order, the sets with them, a boss every third');
 }
 {
 	// the 3 house teams of a level
