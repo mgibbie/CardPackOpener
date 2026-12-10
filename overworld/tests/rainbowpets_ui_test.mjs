@@ -490,6 +490,62 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- THE PAINT STAYS (owner, 2026-12-10: "paint splats can start to fade after 10 seconds")
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(300);
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-stain').length === 0 && window.__rpets.stains.length === 0), 'a match just opened: a clean table');
+		// a paint: a blot of that paint on the table behind the Pet, bigger than its card
+		const p1 = await t.page.evaluate(async () => {
+			const g = window.__rpets, S = g.M.S, a = g.R.legal(S, 'a').find((x) => x.t === 'paint');
+			const hex = g.R.COLOR_HEX[S.cards[a.card].c];
+			await g.act(a);
+			// (its pop-in takes a third of a second: wait until it has landed, however busy the machine is)
+			for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 100)); const e = document.querySelector('.rp-stain'); if (e && +getComputedStyle(e).opacity > 0.9) break; }
+			const pet = document.querySelector(`.rp-pet[data-uid="${a.pet}"]`), box = pet.parentElement, st = box.querySelector('.rp-stain'), pr = pet.getBoundingClientRect(), sr = st && st.getBoundingClientRect();
+			const top = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height * 0.8);
+			return { pet: a.pet, hex, n: document.querySelectorAll('.rp-stain').length, c: st && st.dataset.c, bigger: !!sr && sr.width > pr.width * 1.5 && sr.height > pr.height * 1.1, behind: !!top && !!top.closest('.rp-pet'), op: st && +getComputedStyle(st).opacity, mask: st && /splat\d\.svg/.test(getComputedStyle(st.firstChild).maskImage || getComputedStyle(st.firstChild).webkitMaskImage || ''), click: st && getComputedStyle(st).pointerEvents, turn: st && st.style.getPropertyValue('--turn') };
+		});
+		A(p1.n === 1 && p1.c === p1.hex && p1.bigger && p1.behind && p1.mask && p1.click === 'none' && p1.op > 0.85, 'a paint leaves a blot of that paint on the table: behind the Pet (the Pet is still what you click), bigger than its card, a splat in shape', p1);
+		// the table is built anew on every change: the blot is still there, the same blot, not started again
+		const p2 = await t.page.evaluate(async (uid) => { const g = window.__rpets; await new Promise((r) => setTimeout(r, 1100)); g.refresh(); const st = document.querySelector(`.rp-pet[data-uid="${uid}"]`).parentElement.querySelector('.rp-stain'); return { n: document.querySelectorAll('.rp-stain').length, turn: st && st.style.getPropertyValue('--turn'), age: st && parseFloat(st.style.getPropertyValue('--age')), op: st && +getComputedStyle(st).opacity, hold: st && st.style.getPropertyValue('--hold'), fade: st && st.style.getPropertyValue('--fade') }; }, p1.pet);
+		A(p2.n === 1 && p2.turn === p1.turn && p2.age >= 1 && p2.op > 0.85 && p2.hold === '10s' && p2.fade === '20s', 'the table drawn again: the same blot, at the age it has (it does not pop in again); whole for 10 seconds, then 20 to fade', p2);
+		// time: whole until the hold is over, then fading, then gone
+		const p3 = await t.page.evaluate(async (uid) => {
+			const g = window.__rpets, wait = (ms) => new Promise((r) => setTimeout(r, ms)), op = () => { const st = document.querySelector('.rp-stain'); return st ? +(+getComputedStyle(st).opacity).toFixed(2) : -1; };
+			const age = Date.now() - g.stains[0].born;
+			window.__rpStain = { hold: age + 800, fade: 2000 }; g.refresh();
+			const held = op();
+			// (sampled until it is seen part faded, then until it is gone: no fixed moment, the machine may be busy)
+			let fading = -1; for (let i = 0; i < 60 && fading < 0; i++) { await wait(100); const o = op(); if (o > 0.03 && o < 0.8) fading = o; }
+			let gone = -1; for (let i = 0; i < 60 && gone !== 0; i++) { await wait(150); g.refresh(); gone = document.querySelectorAll('.rp-stain').length; }
+			window.__rpStain = null;
+			return { held, fading, gone, left: g.stains.length };
+		}, p1.pet);
+		A(p3.held > 0.85 && p3.fading > 0.05 && p3.fading < 0.8 && p3.gone === 0 && p3.left === 0, 'it is whole until its 10 seconds are up, then it fades, and then it is gone from the table', p3);
+		// a wipe-out: the Pet is gone, the 2 colors that clashed stay where it stood
+		const p4 = await t.page.evaluate(async () => {
+			const g = window.__rpets, S = g.M.S, R = g.R, P = R.playerOf(S, 'a');
+			const i = P.palette.findIndex((st) => st.length), uid = P.palette[i][P.palette[i].length - 1], pet = S.pets[uid];
+			// (a card of the color opposite one of its swatches, painted over the other: the 2 clash)
+			const OPP = { R: 'G', G: 'R', O: 'B', B: 'O', Y: 'P', P: 'Y' }, cs = [0, 1].map((k) => R.view(S, 'a').pets[uid].colors[k]);
+			const k = cs.findIndex((c) => OPP[c]), want = OPP[cs[k]], cid = Object.keys(S.cards).find((id) => S.cards[id].c === want && S.cards[id].owner === 'a' && !P.hand.includes(id) && P.deck.includes(id));
+			P.deck.splice(P.deck.indexOf(cid), 1); P.hand.push(cid); S.used = {};
+			g.refresh();
+			const before = document.querySelectorAll('.rp-stain').length;
+			await g.act({ t: 'paint', card: cid, pet: uid, slot: 1 - k });
+			await new Promise((r) => setTimeout(r, 500));
+			const box = document.querySelector(`.rp-board[data-seat="a"] .rp-palette`).children[i];
+			return { before, wiped: !R.view(g.M.S, 'a').players[0].palette[i].includes(uid), at: [...box.querySelectorAll('.rp-stain')].map((e) => e.dataset.c), want: [R.COLOR_HEX[cs[k]], R.COLOR_HEX[want]], pet: pet && uid };
+		});
+		A(p4.wiped && p4.at.length >= 2 && p4.want.every((c) => p4.at.includes(c)), 'a wipe-out: the Pet is gone, and the 2 colors that clashed stay on the table where it stood', p4);
+		// less motion asked for: the blot is there (it is not motion), it just does not pop
+		await t.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+		const p5 = await t.page.evaluate(() => { window.__rpets.refresh(); const st = document.querySelector('.rp-stain'); return { n: document.querySelectorAll('.rp-stain').length, anim: st && getComputedStyle(st).animationName }; });
+		A(p5.n >= 2 && p5.anim === 'rp-stain-out', 'a painter who asked for less motion still sees the paint stay and fade (it does not pop in)', p5);
+		A(!t.errors.length, 'the paint that stays: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- THE TABLE IS THE SCREEN (owner, 2026-12-10): a big Canvas, the hand a fan of big cards, nothing off screen
 	for (const [w, hh, minCv, minCard] of [[1440, 900, 560, 76], [1920, 1080, 700, 90], [1024, 768, 400, 64]]) {
 		const t = await open({ width: w, height: hh, deviceScaleFactor: 1 });

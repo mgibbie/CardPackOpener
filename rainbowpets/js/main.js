@@ -148,9 +148,44 @@ function inkPlay() {
 		else if (e.t === 'heal') inkBurst(p.x, p.y, '#ffffff', { n: 12, power: 0.6, up: 0.9 });
 	}
 }
+// THE PAINT STAYS (owner, 2026-12-10: "paint splats can start to fade after 10 seconds"). A paint, a splat or a wipe-out
+// leaves a blot on the table where the Pet stood: behind the Pet's card, on the mat, bigger than the card. It is whole
+// for STAIN_HOLD, then fades away over STAIN_FADE. The table is built anew on every change, so the blots are kept here
+// (where, what color, since when) and drawn again each time, each at the age it has.
+export const STAIN_HOLD = 10000, STAIN_FADE = 20000, STAIN_MAX = 36;
+let stains = [], stainN = 1;
+const stainMs = () => { const o = window.__rpStain || {}; return { hold: o.hold || STAIN_HOLD, fade: o.fade || STAIN_FADE }; };   // (the tests shorten it)
+/** Where a Pet is on the table: 'c:<Canvas color>', 'p:<seat>:<Palette spot>', or null (not on a spot). */
+function whereOf(V, uid) {
+	if (!V || !uid) return null;
+	for (const c of R.WHEEL) if ((V.canvas[c] || []).includes(uid)) return 'c:' + c;
+	for (const P of V.players) { const i = P.palette.findIndex((st) => st.includes(uid)); if (i >= 0) return 'p:' + P.seat + ':' + i; }
+	return null;
+}
+function stain(at, hex, k = 1) {
+	if (!at || !hex) return;
+	const n = stainN++;
+	stains.push({ at, c: hex, born: Date.now(), k, shape: 1 + (n % 3), turn: (n * 137) % 360, dx: ((n * 53) % 21) - 10, dy: ((n * 29) % 17) - 8 });
+	const here = stains.filter((s) => s.at === at); if (here.length > 4) stains.splice(stains.indexOf(here[0]), 1);   // (a spot keeps its 4 newest blots)
+	if (stains.length > STAIN_MAX) stains.shift();
+}
+/** Draws the blots that are still on the table into the table just built (render). */
+function drawStains() {
+	const { hold, fade } = stainMs(), now = Date.now();
+	stains = stains.filter((s) => now - s.born < hold + fade);
+	for (const s of stains) {
+		const [kind, a, b] = s.at.split(':');
+		const host = kind === 'c' ? app.querySelector(`.rp-cspot[data-spot="${a}"]`) : (app.querySelector(`.rp-board[data-seat="${a}"] .rp-palette`) || { children: [] }).children[+b];
+		if (!host) continue;
+		const el = h('span', 'rp-stain s' + s.shape, '<i></i>');
+		el.dataset.c = s.c;
+		el.style.cssText = `--c:${s.c};--turn:${s.turn}deg;--dx:${s.dx}%;--dy:${s.dy}%;--k:${s.k};--age:${((now - s.born) / 1000).toFixed(2)}s;--hold:${hold / 1000}s;--fade:${fade / 1000}s`;
+		host.prepend(el);
+	}
+}
 const INK_OF = new Set(['paint', 'splat', 'wipe', 'move', 'shift', 'back', 'extra', 'transform', 'zap', 'warded', 'heal', 'boom']);
 function playLog(V, quiet) {
-	if (lastLogN < 0) { lastLogN = V.n; return; }
+	if (lastLogN < 0) { lastLogN = V.n; stains = []; return; }   // (a match just opened: a clean table)
 	const swatches = {};   // (each Pet's 2 swatches as this batch of events changes them: a wipe-out bursts in the 2 that clashed)
 	const now2 = (uid) => swatches[uid] || (swatches[uid] = shownV && shownV.pets[uid] ? shownV.pets[uid].colors.slice() : null);
 	for (const e of V.log) {
@@ -159,6 +194,10 @@ function playLog(V, quiet) {
 		const line = say(V, e); if (line) { feedLines.unshift(line); if (feedLines.length > 40) feedLines.pop(); }
 		if (quiet) continue;
 		if (INK_OF.has(e.t) && (e.uid || e.t === 'boom')) { const cs = e.uid ? now2(e.uid) : null; inkQueue.push({ e, was: e.uid ? petSpot(e.uid) : null, colors: cs ? cs.slice() : null, hue: V.pets[e.uid] ? V.pets[e.uid].hue : null }); }
+		// (the paint that stays: where the Pet is, or was before this change wiped it out)
+		if (e.t === 'paint' || e.t === 'splat') stain(whereOf(V, e.uid) || whereOf(shownV, e.uid), CH[e.c], e.t === 'splat' ? 1.12 : 1);
+		else if (e.t === 'wipe') { const cs = now2(e.uid) || ['K', 'W'], at = whereOf(shownV, e.uid) || whereOf(V, e.uid); stain(at, CH[cs[0]], 1.2); stain(at, CH[cs[1]], 1.2); }
+		else if (e.t === 'boom') R.WHEEL.forEach((c) => stain('c:' + c, CH[c], 1));
 		if (FX_OF[e.t] && e.uid) fx[e.uid] = { t: FX_OF[e.t], c: e.c ? CH[e.c] : null };
 		if (SOUND_OF[e.t]) sound.play(SOUND_OF[e.t]);
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
@@ -550,6 +589,7 @@ function render(V) {
 	if (keepScroll) T.scrollTop = keepScroll;
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	mood(V.over ? (playing() && iWon(V) ? 'won' : 'over') : V.cur === V.me ? 'me' : 'rival');
+	drawStains();
 	restoreFocus();
 	if (M.kind === 'local' || M.kind === 'online') choiceAsk(V);
 	playFx(V);
@@ -1025,7 +1065,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; } };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); } };
 (async function boot() {
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
