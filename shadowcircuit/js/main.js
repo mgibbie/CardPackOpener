@@ -125,6 +125,8 @@ async function fight() {
 }
 function pickModal() {
 	const V = ctx.V, body = h('div', 'gl-picks');
+	const mineP = E.power(E.teamOf(ctx.S), V.trainers);
+	body.appendChild(h('div', 'gl-label gl-mypower', `Your team's strength: <b id="gl-mypower">${mineP}</b>`));
 	if (V.boss) body.appendChild(h('div', 'gl-bossline', `BOSS level: whoever you pick fights <b>${V.boss} levels higher</b>. Beating it pays ${E.BOSS_COINS} more coins.`));
 	options.list.forEach((o, i) => {
 		const card = h('div', 'bal-panel gl-pick');
@@ -133,6 +135,10 @@ function pickModal() {
 		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = bonusOf(u, k, o.ft) + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${E.FIG_LEVEL[u.lv] + bonus}</small>`)); });
 		card.appendChild(mons);
 		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id) => `<span class="gl-tchip">${trainerPic(id)}${esc(E.trainer(id).name)}</span>`).join('') : '<span class="bal-muted">No trainers</span>'));
+		// (a rough guide only: the sum of the team's numbers against yours. Types and the board decide the rest.)
+		const p = E.power(o.foe, o.ft, V.boss), odds = p > mineP * 1.25 ? ['Stronger than you', 'bal-t-red'] : p < mineP * 0.8 ? ['Weaker than you', 'bal-t-green'] : ['About even', 'bal-t-money'];
+		card.appendChild(h('div', 'gl-pick-power', `Strength <b>${p}</b> · <span class="${odds[1]}">${odds[0]}</span>`));
+		card.dataset.power = p;
 		const b = btn('Fight this team', 'bal-blue b-pick', () => choose(i)); b.dataset.i = i;
 		card.appendChild(b);
 		body.appendChild(card);
@@ -259,9 +265,19 @@ function render(V) {
 	} else if (shop) el.right.appendChild(h('div', 'bal-panel gl-info', '<b>Pick a monster or a trainer</b>to see what it does.'));
 	const L = V.last;
 	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money">+${L.coins} coins${L.healed ? ' · Nurse Joy gave back a heart' : ''}</div>`));
+	if (L && !anim && L.report) el.right.appendChild(h('div', 'bal-panel gl-info gl-report', reportHtml(L)));
 	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info', `<b>How a fight goes</b>It is a Poketactica battle: both teams are set down on a small arena and the computer plays each of them. 6 of a team are on the board at a time; the rest come on as room is made. The third level of every set is a boss.`));
 }
 
+// what each monster did in the last fight: damage dealt (a bar against the fight's best), foes knocked out, whether it fell
+function reportHtml(L) {
+	const top = Math.max(1, ...L.report.a.map((r) => r[0]), ...L.report.b.map((r) => r[0]));
+	const side = (team, rows, cls) => team.map((u, i) => {
+		const r = rows[i] || [0, 0, 0, 0], m = E.mon(u.r);
+		return `<div class="gl-rep-row${r[2] ? '' : ' is-out'}${r[3] ? '' : ' is-bench'}" data-dmg="${r[0]}" data-ko="${r[1]}"><img src="${sprite(m)}" alt=""><span class="gl-rep-name">${esc(m.name)}</span><span class="gl-rep-bar"><i class="${cls}" style="width:${Math.round(100 * r[0] / top)}%"></i></span><span class="gl-rep-n">${r[0]}${r[1] ? ' · ' + r[1] + ' KO' : ''}${r[3] ? (r[2] ? '' : ' · fell') : ' · not used'}</span></div>`;
+	}).join('');
+	return `<b>Who did what</b><div class="gl-rep" id="gl-report"><div class="gl-label">Your team (damage dealt)</div>${side(L.mine, L.report.a, 'is-mine')}<div class="gl-label">${L.by ? esc(L.by) + "'s team" : 'The house team'}</div>${side(L.foe, L.report.b, 'is-foe')}</div>`;
+}
 // ------------------------------------------------------------------ a fight, shown on Poketactica's board
 function renderFight() {
 	const L = anim.last;

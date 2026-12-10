@@ -30,6 +30,8 @@ export function recipeOf(seed, setup, actions, extra = {}) {
 			: { ...(setup.rev ? { rev: setup.rev } : {}), ...(setup.noBonus ? { noBonus: true } : {}), map: setup.map, player: setup.player.map(slimFig), enemy: setup.enemy.map((e) => ({ fig: slimFig(e.fig), x: e.x, y: e.y, ai: e.ai, ...(e.hpFrac > 0 && e.hpFrac < 1 ? { hpFrac: e.hpFrac } : {}) })) },
 		actions: actions.map((a) => ({ ...a })),
 		...(extra.label ? { label: String(extra.label).slice(0, 64) } : {}), ...(extra.won != null ? { won: !!extra.won } : {}),
+		// (what to call each seat of a watched match, for the page that shows it: { a: 'Your team', b: "bob's team" })
+		...(extra.names && typeof extra.names === 'object' ? { names: Object.fromEntries(['a', 'b', 'c', 'd'].filter((k) => typeof extra.names[k] === 'string' && extra.names[k]).map((k) => [k, extra.names[k].slice(0, 32)])) } : {}),
 	};
 }
 /** Is this a recipe the viewer can play? */

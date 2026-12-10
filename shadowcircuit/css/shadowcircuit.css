@@ -105,3 +105,20 @@ button.gl-trow { cursor: pointer; }
 	.gl-mini img { width: 30px; height: 30px; } .gl-pick-name { font-size: 16px; } .gl-pick { padding: 6px; gap: 4px; }
 	.gl-arena { aspect-ratio: auto; height: calc(100dvh - 118px); max-height: none; }
 }
+
+/* the last fight: who did what */
+.gl-rep { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+.gl-rep .gl-label { margin: 4px 0 0; text-align: left; }
+.gl-rep-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 54px auto; align-items: center; gap: 5px; font-size: 12px; }
+.gl-rep-row img { width: 22px; height: 22px; image-rendering: pixelated; object-fit: contain; }
+.gl-rep-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gl-rep-bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .35); overflow: hidden; }
+.gl-rep-bar i { display: block; height: 100%; border-radius: 4px; }
+.gl-rep-bar i.is-mine { background: #4fa3ff; }
+.gl-rep-bar i.is-foe { background: #fe5f55; }
+.gl-rep-n { white-space: nowrap; color: #cfd8dc; }
+.gl-rep-row.is-out { opacity: .62; }
+.gl-rep-row.is-bench { opacity: .45; }
+.gl-pick-power { font-size: 13px; margin: 2px 0 6px; }
+.gl-mypower { text-align: center; }
+.gl-shop-panel-shop .gl-shop + .gl-label { margin-top: 10px; }
