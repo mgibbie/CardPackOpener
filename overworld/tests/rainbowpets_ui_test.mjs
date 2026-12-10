@@ -108,7 +108,7 @@ try {
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		A(await t.ready(), 'the page boots as a guest');
 		const labels = await t.page.evaluate(() => [...document.querySelectorAll('.rp-menu .btn')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-		A(labels.length === 5 && /^Quick Match/.test(labels[0]) && /^Painter's Path/.test(labels[1]) && /^Play Online.*sign in/.test(labels[2]) && /^Replays/.test(labels[3]) && /^How to Play/.test(labels[4]), 'the menu: Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
+		A(labels.length === 6 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Replays/.test(labels[4]) && /^How to Play/.test(labels[5]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		// (polish, 2026-12-09: the menu shows the maker's own cards, not creatures drawn in code)
 		const hero = await t.page.evaluate(async () => { const cs = [...document.querySelectorAll('.rp-hero .rp-hero-card')]; const ok = await Promise.all(cs.map((c) => new Promise((res) => { const u = (/url\("?([^")]+)"?\)/.exec(c.style.backgroundImage) || [])[1], i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; }))); return { n: cs.length, ok: ok.filter(Boolean).length, svg: document.querySelectorAll('.rp-hero svg').length, names: cs.map((c) => c.title) }; });
@@ -500,6 +500,80 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- THE FIRST MATCH (polish step 7): a scripted lesson that teaches by doing
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready();
+		const save0 = await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.menu(); const b = [...document.querySelectorAll('.rp-menu .btn')]; return { first: b[0].className, text: b[0].textContent }; });
+		A(/b-learn/.test(save0.first) && /green/.test(save0.first) && /Learn to Play/.test(save0.text) && /start here/.test(save0.text), 'a new painter: "Learn to Play" is the first button of the menu, and says to start here', save0);
+		await t.click('.b-learn'); await sleep(400);
+		const coach = () => t.page.evaluate(() => { const c = document.querySelector('.rp-coach'), g = window.__rpets; if (!c) return null; const r = c.getBoundingClientRect(); return { step: c.dataset.step, say: c.querySelector('.rp-coach-say').textContent, head: c.querySelector('.rp-coach-head').textContent, next: !!c.querySelector('.b-coach-next'), show: !!c.querySelector('.b-coach-show'), skip: !!c.querySelector('.b-coach-skip'), spots: [...document.querySelectorAll('.rp-coach-spot')].map((e) => e.dataset.uid || e.dataset.spot || e.dataset.sym || e.dataset.c || e.className.split(' ')[0]), learn: g.learn(), n: g.view().n, inWin: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, role: c.getAttribute('role') }; });
+		const c0 = await coach();
+		A(c0 && c0.step === 'welcome' && /step 1 of 9/.test(c0.head) && /3 of your Pets onto the Canvas/.test(c0.say) && c0.next && !c0.show && c0.skip && c0.inWin && c0.role === 'status', 'the lesson opens: the coach\'s card (on screen) says the aim, with Next and Skip', c0);
+		// nothing but what the coach asks is played
+		await t.page.evaluate(() => window.__rpets.act({ t: 'pass' })); await sleep(200);
+		const c1 = await coach();
+		A(c1.step === 'welcome' && c1.n === c0.n && c1.learn.nudges === 1 && await t.page.evaluate(() => { const x = document.querySelector('.rp-toast'); return !!x && !x.hidden && /coach/.test(x.textContent); }), 'a Pass now is not played: the coach says to do what it asks', c1);
+		await t.click('.b-coach-next'); await sleep(200);
+		const c2 = await coach();
+		A(c2.step === 'move' && /step 2 of 9/.test(c2.head) && /Sunset/.test(c2.say) && c2.show && !c2.next && c2.spots.includes('a0') && c2.spots.includes('O'), 'Next: move Sunset. Sunset and the orange spot are ringed, and "Show me" is offered', c2);
+		// done by hand: Sunset dragged onto her spot
+		const mid = (q) => t.page.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, q);
+		const from = await mid('.rp-pet[data-uid="a0"]'), to = await mid('.rp-cspot[data-spot="O"]');
+		await t.page.mouse.move(from.x, from.y + 20); await t.page.mouse.down(); await t.page.mouse.move(to.x, to.y, { steps: 8 }); await t.page.mouse.up(); await sleep(400);
+		const c3 = await coach();
+		A(c3.step === 'paint' && (await t.V()).canvas.O.join() === 'a0' && /red card/.test(c3.say) && c3.spots.includes('R') && c3.spots.includes('a1:0'), 'Sunset dragged to the orange spot: the lesson moves on to the paint (the red card and Furball\'s green swatch are ringed)', c3);
+		// a paint that is not the one asked for (the red card on her other swatch) is not played
+		await t.page.evaluate(() => { const g = window.__rpets, S = g.M.S; return g.act({ t: 'paint', pet: 'a1', slot: 1, card: S.players[0].hand.find((id) => S.cards[id].c === 'R') }); }); await sleep(200);
+		A((await coach()).step === 'paint' && (await t.V()).pets.a1.colors.join('') === 'GB', 'the red card on Furball\'s other swatch is not what was asked: it is not played');
+		// "Show me" does the step
+		await t.click('.b-coach-show'); await sleep(400);
+		A((await coach()).step === 'pass' && (await t.V()).pets.a1.colors.join('') === 'RB', '"Show me" paints it for me: Furball is red + blue');
+		await t.click('.b-pass'); await sleep(300);
+		const c4 = await coach();
+		A(/Pip's turn/.test(c4.say) && !c4.show && c4.spots.length === 0, 'I pass: while Pip plays the coach says what he is doing (nothing to press)', c4);
+		A(await waitFor(async () => (await coach()).step === 'move2' && (await t.V()).cur === 'a', 8000) && (await t.V()).canvas.G.join() === 'b1', 'Pip moves Narbubble onto the green spot and passes, as written; it is my turn again');
+		for (const want of ['paint2', 'throw']) { await t.click('.b-coach-show'); await sleep(400); A((await coach()).step === want, 'Show me: on to "' + want + '"'); }
+		await t.page.evaluate(() => { window.__rpThrowMs = 900; });
+		await t.click('.b-coach-show'); await sleep(350);
+		const air = await t.page.evaluate(() => ({ flight: !!document.querySelector('.rp-flight'), say: document.querySelector('.rp-coach-say').textContent, spots: document.querySelectorAll('.rp-coach-spot').length }));
+		A(air.flight && /4 seconds/.test(air.say) && /Newspaper/.test(air.say) && air.spots === 0, 'the throw is in the air: the coach says what its 4 seconds are for', air);
+		await t.page.evaluate(() => { window.__rpThrowMs = 1; });
+		A(await waitFor(async () => { const c = await coach(); return c && c.step === 'power' && (await t.V()).cur === 'a'; }, 10000), 'it lands, Narbubble is wiped out, Pip passes: my third turn');
+		A((await t.page.evaluate(() => window.__rpets.view().players[1].wiped)).includes('b1'), 'Narbubble was wiped out by the clash');
+		await t.click('.b-coach-show'); await sleep(500);
+		const c5 = await coach();
+		A(c5.step === 'win' && (await t.V()).hand.length === 4 && await t.page.evaluate(() => { const s = document.querySelector('.rp-showcase'); return !!s && /Four Seasons/.test(s.textContent); }), 'the green on Seven Sisters fires Four Seasons (shown big): 4 cards in hand, and the last step is to move her', c5);
+		const before = await t.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('magepunk_rpets_v1') || '{}'); return { run: s.run || null, learned: !!s.learned, stats: s.stats || null, replays: (JSON.parse(localStorage.getItem('magepunk_rpets_replays_v1') || '[]') || []).length, stars: window.__rpets.wallet() }; });
+		A(!before.run && !before.learned, 'the lesson is not saved as a match to continue', before);
+		await t.click('.b-coach-show');
+		A(await waitFor(() => t.has('.rp-learn-end'), 6000), 'Seven Sisters moves to the green spot: 3 on the Canvas, the lesson is won');
+		const end = await t.page.evaluate(() => { const m = document.querySelector('.rp-learn-end'), s = JSON.parse(localStorage.getItem('magepunk_rpets_v1') || '{}'); return { text: m.textContent, again: !!m.querySelector('.b-again'), watch: !!m.querySelector('.b-watch'), run: s.run || null, learned: !!s.learned, stats: s.stats || null, replays: (JSON.parse(localStorage.getItem('magepunk_rpets_replays_v1') || '[]') || []).length, stars: window.__rpets.wallet(), coach: document.querySelector('.rp-coach').dataset.step }; });
+		A(/You win/.test(end.text) && /paint, move, throw/.test(end.text) && end.again && !end.watch && end.coach === 'done', 'the end says I can play now and offers a Quick Match (no replay to watch)', end);
+		A(end.learned && !end.run && JSON.stringify(end.stats) === JSON.stringify(before.stats) && end.replays === before.replays && end.stars === before.stars, 'a lesson is not a match: it is marked as learned, and makes no replay, no tally and no stars', end);
+		await t.click('.b-menu-end'); await sleep(300);
+		const menu2 = await t.page.evaluate(() => { const b = [...document.querySelectorAll('.rp-menu .btn')]; return { first: b[0].className, last: b[b.length - 1].className, lastText: b[b.length - 1].textContent }; });
+		A(!/b-learn/.test(menu2.first) && /b-learn/.test(menu2.last) && /grey/.test(menu2.last) && /again/.test(menu2.lastText), 'back at the menu: "Learn to Play" has gone to the end, to take again', menu2);
+		// Skip leaves it; a match waiting under Continue is not touched by a lesson
+		await t.page.evaluate((setup) => { window.__rpets.startLocal(setup, { mode: 'quick' }); }, SETUP); await sleep(300);
+		const kept = await t.page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('magepunk_rpets_v1')).run));
+		await t.page.evaluate(() => window.__rpets.menu()); await sleep(200);
+		await t.click('.b-learn'); await sleep(300); await t.click('.b-coach-next'); await sleep(200); await t.click('.b-coach-show'); await sleep(300);
+		await t.click('.b-coach-skip'); await sleep(300);
+		A(await t.has('.b-resume') && !(await t.has('.rp-coach')) && await t.page.evaluate((kept) => JSON.stringify(JSON.parse(localStorage.getItem('magepunk_rpets_v1')).run) === kept, kept), 'Skip goes back to the menu; my own match still waits under Continue, as it was');
+		A(!t.errors.length, 'the first match: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// the lesson on a phone: the coach is at the top of the table, on screen, and my hand is not under it
+	{
+		const t = await open({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+		await t.ready();
+		await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); window.__rpets.startLearn(); }); await sleep(400);
+		await t.page.evaluate(() => document.querySelector('.b-coach-next').click()); await sleep(300);
+		const ph = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), c = b('.rp-coach'), hand = b('.rp-hand'), show = b('.b-coach-show'); return { top: Math.round(c.top), bottom: Math.round(c.bottom), w: Math.round(c.width), hand: Math.round(hand.top), showH: Math.round(show.height), inWin: c.top >= 0 && c.right <= innerWidth + 1, scroll: document.documentElement.scrollWidth > innerWidth + 1, font: parseFloat(getComputedStyle(document.querySelector('.rp-coach-say')).fontSize) }; });
+		A(ph.inWin && ph.bottom < ph.hand && ph.w >= 300 && !ph.scroll && ph.font >= 14, 'a phone: the coach is at the top of the table, on screen, above my hand, in type of 14px or more', ph);
+		await t.ctx.close();
+	}
 	// ---------------- SEE IT BEFORE YOU DO IT (polish step 6): what the swatch under the pointer would become
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });

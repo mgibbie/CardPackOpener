@@ -221,3 +221,27 @@ body.rp-dragging, body.rp-dragging * { cursor: grabbing !important; }
 .rp-cspot.is-would::after { content: '➜ here'; position: absolute; top: -13px; left: 50%; translate: -50% 0; rotate: calc(-1 * var(--turn, 0deg)); background: var(--go); color: #fff; font-size: 13px; font-weight: 700; padding: 0 8px; border-radius: 9px; border: 2px solid var(--ink); white-space: nowrap; z-index: 6; }
 @keyframes rp-out-in { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .rp-outcome { animation: none; } }
+
+/* ---------------- THE FIRST MATCH (learn.js, main.js coachBox): the coach's card, and the ring round what it is about */
+.rp-coach { display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.3; font-weight: 500; border-color: var(--ink); box-shadow: 0 5px 0 rgba(31, 27, 46, .9), 0 0 0 5px var(--mark); z-index: 8; }
+.rp-coach-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rp-coach-head b { font-size: 21px; font-weight: 700; background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0 4px; }
+.rp-coach-head span { font-size: 14px; }
+.rp-coach-row { justify-content: flex-start; }
+/* (the kit has a .rp-row of its own, a dark box: here a row of buttons is only a row) */
+.rp-row { background: none; padding: 0; border-radius: 0; }
+.rp-coach.nudge { animation: rp-shake .4s 2; }
+.rp-coach-spot { outline: 4px dashed var(--ink); outline-offset: 5px; animation: rp-coach-pulse .9s ease-in-out infinite alternate; }
+.rp-sym.rp-coach-spot { outline-width: 3px; outline-offset: 3px; }
+@keyframes rp-coach-pulse { from { outline-color: var(--ink); } to { outline-color: #e0a800; } }
+@media (prefers-reduced-motion: reduce) { .rp-coach-spot, .rp-coach.nudge { animation: none; } }
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 521px) {
+	.rp-table.is-learn .rp-coach { grid-area: feed; align-self: center; }
+	.rp-table.is-learn .rp-feed { display: none; }
+}
+@media (orientation: portrait), (max-width: 760px) {
+	.rp-table.is-learn .rp-coach { order: -1; position: sticky; top: 0; font-size: 14px; line-height: 1.25; padding: 5px 8px; gap: 3px; }
+	.rp-table.is-learn .rp-coach .btn.small { font-size: 14px; padding: 2px 9px 3px; }
+	.rp-table.is-learn .rp-coach-head b { font-size: 16px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .rp-table.is-learn .rp-coach { grid-column: 2; font-size: 14px; } }
