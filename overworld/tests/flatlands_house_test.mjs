@@ -78,26 +78,20 @@ async function open(url, who, ctx) {
 const row = (key) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(key); return r ? JSON.parse(r.value) : null; };
 
 try {
-	// ---------- 1. stars: a guest. A milestone pays its stars once, on this device
+	// ---------- 1. stars: a guest earns none (stars are earned on the account: owner, 2026-12-10). They are told what it is worth
 	{
 		const g = await open('/flatlands/?seed=7&calm=1');
 		await g.F(() => window.__flatlands.pause());
 		const w0 = await g.wallet();
 		await g.reach('home');
-		const paid = await waitFor(async () => (await g.wallet()) === w0 + 10, 8000);
-		const toast = await g.F(() => { const e = document.getElementById('fl-toast'); return { shown: !e.hidden, text: e.textContent }; });
-		A(paid && toast.shown && /\+10 stars/.test(toast.text) && /A home with someone in it/.test(toast.text), 'a guest: the first home with someone in it pays 10 stars, and it is told', J([w0, await g.wallet(), toast]));
+		const told = await waitFor(() => g.F(() => { const e = document.getElementById('fl-toast'); return !e.hidden && /Sign in to earn stars/.test(e.textContent); }), 8000);
+		const toast = await g.F(() => document.getElementById('fl-toast').textContent);
+		A(told && toast === 'Sign in to earn stars: A home with someone in it (10 ★)' && (await g.wallet()) === w0, 'a guest: the first home with someone in it pays no stars; they are told it is worth 10, and to sign in', J([w0, await g.wallet(), toast]));
 		await g.shot('stars_toast');
-		await g.F(() => { const f = window.__flatlands; f.tick(60, ''); f.save(); }); await sleep(400);
-		A((await g.wallet()) === w0 + 10 && J(await g.F(() => window.__flatlands.paidMarks())) === J(['home']), 'it is paid once: more ticks and a save pay nothing more');
-		await g.reach('hart'); await g.reach('ashen');
-		A(await waitFor(async () => (await g.wallet()) === w0 + 70, 8000), 'the Bramble Hart beaten pays 40, the Ashen Depths 20 (70 in all)', String(await g.wallet()));
-		const shown = await g.F(() => document.getElementById('fl-wallet').textContent);
-		A(shown === '★ ' + (w0 + 70) + ' stars', 'the pause panel shows the wallet', shown);
-		// a new world on the same device: nothing is paid twice
-		await g.F(() => { const f = window.__flatlands; f.newWorld(9, { calm: true }); });
-		await g.reach('home'); await sleep(600);
-		A((await g.wallet()) === w0 + 70, 'a new world reaching the same milestone pays nothing: once, not once a world');
+		await g.F(() => { const f = window.__flatlands; document.getElementById('fl-toast').textContent = ''; f.tick(60, ''); f.save(); }); await sleep(400);
+		A((await g.wallet()) === w0 && J(await g.F(() => window.__flatlands.paidMarks())) === J([]) && await g.F(() => document.getElementById('fl-toast').textContent) === '', 'it is said once, and the milestone is not marked as paid (signing in later pays it)');
+		await g.reach('hart'); await g.reach('ashen'); await sleep(600);
+		A((await g.wallet()) === w0, 'more milestones: still no stars on this device', String(await g.wallet()));
 		A(row('fl:alice:marks') === null && g.errors.length === 0, 'a guest writes nothing to the server; no errors', g.errors.slice(0, 2).join(' | '));
 		await g.ctx.close();
 	}
@@ -111,7 +105,8 @@ try {
 		A(await waitFor(async () => (await a.wallet()) === w0 + 10, 8000) && J(row('fl:alice:marks').marks) === J(['home']), 'signed in: the milestone pays 10 stars and is kept on the account', J(row('fl:alice:marks')));
 		const synced = await waitFor(async () => { const w = row('stars:alice') || row('wallet:alice'); return !!w; }, 6000);
 		const keys = sqlite.prepare("SELECT key FROM mp_store WHERE key LIKE '%alice%'").all().map((r) => r.key);
-		A(synced || keys.some((k) => /star|wallet/.test(k)), 'and the wallet is banked on the account (stars-sync)', J(keys));
+		const sp = row('starpay:alice'), sw = row('stars:alice');
+		A(synced && sp && sp.by.flatlands === 10 && sw.e.games0 === 10 && Object.keys(sw.e).join() === 'games0', 'the SERVER paid it: the account\'s payout row holds 10 for Flatlands, under the server\'s own counter; the device counted none', J([sp && sp.by, sw && sw.e, keys]));
 		// another device (a fresh browser), the same account: the same milestone pays nothing, a new one pays
 		const b = await open('/flatlands/?seed=8&calm=1', 'alice');
 		await b.F(() => window.__flatlands.pause());
@@ -143,7 +138,7 @@ try {
 			return { beaten: s.beaten.hart, keep: !!document.getElementById('fl-keep'), last: !!document.getElementById('fl-last'), hooks: ['lastReplay', 'recording', 'bet'].filter((k) => k in f), kept: localStorage.getItem('magepunk_flatlands_replays_v1'), toast: document.getElementById('fl-toast').textContent };
 		});
 		A(fought.beaten === 1 && !fought.keep && !fought.last && fought.hooks.length === 0 && fought.kept === null && !/replay/i.test(fought.toast), 'a session and a fight with the Hart: nothing is recorded or kept, and the menu offers no replay', J(fought));
-		A(await waitFor(async () => (await g.wallet()) === 40, 8000), 'beating it still pays its 40 stars');
+		A(await waitFor(() => g.F(() => document.getElementById('fl-toast').textContent === 'Sign in to earn stars: The Bramble Hart beaten (40 ★)'), 8000) && (await g.wallet()) === 0, 'beating it is still a 40-star milestone (this guest is told so, and to sign in)');
 		const lib = await g.F(async () => { const L = await import('/site/replaylib.js'); localStorage.setItem('magepunk_flatlands_replays_v1', JSON.stringify([{ id: 'local-1234567890', key: '{}', tape: 't1;' }])); const n = L.deviceReplays().filter((r) => r.game === 'flatlands').length; localStorage.removeItem('magepunk_flatlands_replays_v1'); return n; });
 		A(lib === 0, 'the replay library lists nothing of Flatlands (even where a device still holds one from before)');
 		const old = await open('/flatlands/?replay=local-1234567890&seed=7&calm=1', null, g.ctx);
