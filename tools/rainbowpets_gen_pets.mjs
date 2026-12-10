@@ -117,7 +117,7 @@ const TWO_WAYS = { orange: 'red + yellow', green: 'yellow + blue', purple: 'red 
 export const BLENDS = { red: 'RR', yellow: 'YY', blue: 'BB', white: 'WW', black: 'KK',
 	scarlet: 'RO', saffron: 'OY', lime: 'YG', turquoise: 'GB', indigo: 'BP', magenta: 'RP', russet: 'OP', olive: 'OG', slate: 'GP',
 	pink: 'RW', peach: 'OW', buttermilk: 'YW', celadon: 'GW', sky: 'BW', lavender: 'PW',
-	maroon: 'RK', brown: 'OK', hazel: 'YK', avocado: 'YK', forest: 'GK', midnight: 'BK', eggplant: 'PK', grey: 'WK', gray: 'WK' };
+	maroon: 'RK', brown: 'OK', hazel: 'YK', forest: 'GK', midnight: 'BK', eggplant: 'PK', grey: 'WK', gray: 'WK' };
 const COLOR_WORD = { r: 'R', red: 'R', o: 'O', orange: 'O', y: 'Y', yellow: 'Y', g: 'G', green: 'G', b: 'B', blue: 'B', p: 'P', purple: 'P', violet: 'P', w: 'W', white: 'W', k: 'K', black: 'K' };
 const NO_BANNER = /^(none|no|any|always|no colou?r|any colou?r|-|—)$/i;
 /** A banner cell: undefined (says nothing), null (no banner), or a blend ('OY'). A cell it cannot read throws.
