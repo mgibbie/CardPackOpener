@@ -64,7 +64,10 @@ function unitEl(u, o = {}) {
 	return b;
 }
 /** The levels a monster in place `i` of this line gets from these trainers (and what it fights at). */
-const bonusOf = (u, i, trainers) => E.levelBonus(u, i, trainers || []);
+// the levels a line's trainers add to each of its units (the enemy's are not known in the shop)
+const bonusLine = (team, trainers, nums) => E.lineBonus(team, trainers || [], nums || []);
+// ... and to a monster that would join the end of the line
+const bonusIfBought = (u, team, trainers, nums) => { const b = bonusLine([...team, u], trainers, nums); return b[b.length - 1]; };
 const numsOf = (u, bonus = 0) => { const s = E.statsOf(u, bonus); return `Lv ${E.FIG_LEVEL[u.lv] + bonus} · HP ${s.maxHP}`; };
 function infoHtml(u, bonus, price) {
 	const m = E.mon(u.r), s = E.statsOf(u, bonus), f = E.figurine(u, bonus), D = E.dataOf();
@@ -98,14 +101,15 @@ async function scout() {
 	if (MP.hasToken()) {
 		try {
 			const tr = S.trainers.map((id) => E.TRAINERS.findIndex((t) => t.id === id));
-			const res = await Promise.race([MP.call('shadows-fight', { v: E.RULES_REV, w: V.wins, team: mine, tr }), new Promise((r) => setTimeout(() => r(null), 3000))]);
+			const res = await Promise.race([MP.call('shadows-fight', { v: E.RULES_REV, w: V.wins, team: mine, tr, tn: E.trainerNums(S) }), new Promise((r) => setTimeout(() => r(null), 3000))]);
 			for (const g of (res && Array.isArray(res.foes) ? res.foes : []).slice(0, E.CHOICES)) {
 				const foe = E.cleanTeam(g && g.team), ft = g && Array.isArray(g.tr) ? E.cleanTrainers(g.tr.map((n) => (E.TRAINERS[n] || {}).id)) : [];
-				if (foe && ft && /^[A-Za-z0-9_]{1,24}$/.test(String(g.by || ''))) out.push({ foe, ft, by: String(g.by) });
+				const fn = ft ? E.cleanNums(g.tn, ft.length) : null;
+				if (foe && ft && fn && /^[A-Za-z0-9_]{1,24}$/.test(String(g.by || ''))) out.push({ foe, ft, fn, by: String(g.by) });
 			}
 		} catch (e) { /* offline: house teams */ }
 	}
-	for (let k = 0; out.length < E.CHOICES && k < E.CHOICES; k++) out.push({ foe: E.houseTeam(S.seed, S.level, k), ft: E.houseTrainers(S.seed, S.level, k), by: '' });
+	for (let k = 0; out.length < E.CHOICES && k < E.CHOICES; k++) out.push({ foe: E.houseTeam(S.seed, S.level, k), ft: E.houseTrainers(S.seed, S.level, k), fn: E.houseNums(S.seed, S.level, k), by: '' });
 	return out;
 }
 async function fight() {
@@ -125,18 +129,19 @@ async function fight() {
 }
 function pickModal() {
 	const V = ctx.V, body = h('div', 'gl-picks');
-	const mineP = E.power(E.teamOf(ctx.S), V.trainers);
+	const myLine = E.teamOf(ctx.S), mineP = E.power(myLine, V.trainers, 0, V.tn);
 	body.appendChild(h('div', 'gl-label gl-mypower', `Your team's strength: <b id="gl-mypower">${mineP}</b>`));
 	if (V.boss) body.appendChild(h('div', 'gl-bossline', `BOSS level: whoever you pick fights <b>${V.boss} levels higher</b>. Beating it pays ${E.BOSS_COINS} more coins.`));
 	options.list.forEach((o, i) => {
 		const card = h('div', 'bal-panel gl-pick');
 		card.appendChild(h('div', 'gl-pick-name', o.by ? esc(o.by) + "'s shadow" : 'House team ' + 'ABC'[i]));
 		const mons = h('div', 'gl-pick-mons');
-		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = bonusOf(u, k, o.ft) + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${E.FIG_LEVEL[u.lv] + bonus}</small>`)); });
+		const fb = E.lineBonus(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (their trainers raise them; yours may lower them)
+		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}</small>`)); });
 		card.appendChild(mons);
-		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id) => `<span class="gl-tchip">${trainerPic(id)}${esc(E.trainer(id).name)}</span>`).join('') : '<span class="bal-muted">No trainers</span>'));
+		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id, k) => `<span class="gl-tchip" title="${esc(E.trainer(id).text)}">${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b><small>${esc(E.trainer(id).text)}${E.trainerNow(id, o.fn[k]) ? ' (' + esc(E.trainerNow(id, o.fn[k])) + ')' : ''}</small></span></span>`).join('') : '<span class="bal-muted">No trainers</span>'));
 		// (a rough guide only: the sum of the team's numbers against yours. Types and the board decide the rest.)
-		const p = E.power(o.foe, o.ft, V.boss), odds = p > mineP * 1.25 ? ['Stronger than you', 'bal-t-red'] : p < mineP * 0.8 ? ['Weaker than you', 'bal-t-green'] : ['About even', 'bal-t-money'];
+		const p = E.power(o.foe, o.ft, V.boss, o.fn), odds = p > mineP * 1.25 ? ['Stronger than you', 'bal-t-red'] : p < mineP * 0.8 ? ['Weaker than you', 'bal-t-green'] : ['About even', 'bal-t-money'];
 		card.appendChild(h('div', 'gl-pick-power', `Strength <b>${p}</b> · <span class="${odds[1]}">${odds[0]}</span>`));
 		card.dataset.power = p;
 		const b = btn('Fight this team', 'bal-blue b-pick', () => choose(i)); b.dataset.i = i;
@@ -151,7 +156,7 @@ function choose(i) {
 	if (!o) return;
 	ctx.closeModal();
 	sel = null; options = null;
-	const r = ctx.act({ t: 'fight', foe: o.foe, ft: o.ft, by: o.by });
+	const r = ctx.act({ t: 'fight', foe: o.foe, ft: o.ft, fn: o.fn, by: o.by });
 	if (!r.ok) ctx.render();
 }
 
@@ -160,7 +165,7 @@ function render(V) {
 	if (!shop) sel = null;
 	if (sel && ((sel.k === 'team' && !V.team[sel.i]) || (sel.k === 'offer' && !V.offers[sel.i]) || (sel.k === 'trainer' && !V.trainers[sel.i]) || (sel.k === 'hire' && !V.hire[sel.i]))) sel = null;
 	const lineIdx = {}; let n = 0; V.team.forEach((u, i) => { if (u) lineIdx[i] = n++; });   // a slot's place in the line (empty places are skipped)
-	const myTeam = V.team.filter(Boolean);
+	const myTeam = V.team.filter(Boolean), myBonus = bonusLine(myTeam, V.trainers, V.tn);
 
 	// ---- left
 	el.left.innerHTML = '';
@@ -173,8 +178,8 @@ function render(V) {
 	const tp = h('div', 'bal-panel gl-trainers');
 	tp.appendChild(h('div', 'sr-stat', `<span>Trainers</span><span class="bal-muted">${V.trainers.length}/${E.MAX_TRAINERS}</span>`));
 	V.trainers.forEach((id, i) => {
-		const b = h(shop && can ? 'button' : 'div', 'gl-tchip gl-trow b-trainer' + (sel && sel.k === 'trainer' && sel.i === i ? ' is-sel' : ''), `${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b>${esc(E.trainer(id).text)}</span>`);
-		b.dataset.i = i; b.dataset.id = id;
+		const b = h(shop && can ? 'button' : 'div', 'gl-tchip gl-trow b-trainer' + (sel && sel.k === 'trainer' && sel.i === i ? ' is-sel' : ''), `${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b>${esc(E.trainer(id).text)}${E.trainerNow(id, V.tn[i]) ? ` <i class="gl-tnow">${esc(E.trainerNow(id, V.tn[i]))}</i>` : ''}${id === 'blue' ? ` <i class="gl-tnow">${i > 0 ? 'copying ' + esc(E.trainer(V.trainers[i - 1]).name) : 'nobody to copy'}</i>` : ''}</span>`);
+		b.dataset.i = i; b.dataset.id = id; b.dataset.n = V.tn[i];
 		if (shop && can) { b.type = 'button'; b.dataset.f = '1'; b.dataset.sfx = 'none'; b.addEventListener('click', () => select('trainer', i)); }
 		tp.appendChild(b);
 	});
@@ -193,7 +198,7 @@ function render(V) {
 		for (let i = 0; i < shownSlots; i++) {
 			const u = V.team[i];
 			let b;
-			if (u) b = unitEl(u, { tag: 'button', cls: 'b-slot' + (sel && sel.k === 'team' && sel.i === i ? ' is-sel' : ''), nums: numsOf(u, bonusOf(u, lineIdx[i], V.trainers)) });
+			if (u) b = unitEl(u, { tag: 'button', cls: 'b-slot' + (sel && sel.k === 'team' && sel.i === i ? ' is-sel' : ''), nums: numsOf(u, myBonus[lineIdx[i]]) });
 			else b = h('button', 'gl-unit is-empty b-slot' + (i >= V.cap ? ' is-locked' : ''), i >= V.cap ? `🔒<br>set ${V.set + 1}` : i === 0 ? 'first out' : i >= 6 ? 'reserve' : 'empty');
 			b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
 			if (u && shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('team', i)); }
@@ -209,7 +214,7 @@ function render(V) {
 				const tr = btn(cost == null ? 'Top level' : `Train <span class="bal-t-money">${cost}</span>`, 'bal-purple b-train', () => { const r = ctx.act({ t: 'train', at: sel.i }); if (r.ok) focusOn('.b-train:not([disabled]), .b-sell'); }); tr.disabled = cost == null || V.coins < cost;
 				const left = btn('◀', 'bal-grey b-left', () => { const a = sel.i; sel = { k: 'team', i: a - 1 }; ctx.act({ t: 'move', a, b: a - 1 }); focusOn('.b-left:not([disabled]), .b-right'); }); left.disabled = sel.i <= 0;
 				const right = btn('▶', 'bal-grey b-right', () => { const a = sel.i; sel = { k: 'team', i: a + 1 }; ctx.act({ t: 'move', a, b: a + 1 }); focusOn('.b-right:not([disabled]), .b-left'); }); right.disabled = sel.i >= V.cap - 1;
-				acts.append(tr, btn(`Sell <span class="bal-t-money">+${E.sellValue(u)}</span>`, 'bal-red b-sell', () => { const a = sel.i; sel = null; ctx.act({ t: 'sell', at: a }); }), left, right);
+				acts.append(tr, btn(`Sell <span class="bal-t-money">+${E.sellValue(u, V)}</span>`, 'bal-red b-sell', () => { const a = sel.i; sel = null; ctx.act({ t: 'sell', at: a }); }), left, right);
 			} else if (shop && can && sel && sel.k === 'offer') {
 				const o = V.offers[sel.i], full = V.team.findIndex((u, k) => !u && k < V.cap) < 0;
 				const b = btn(full ? 'Team full' : `Buy <span class="bal-t-money">${o.price}</span>`, 'bal-green b-buy', () => { const i = sel.i; sel = null; ctx.act({ t: 'buy', i }); }); b.disabled = full || V.coins < o.price;
@@ -232,7 +237,7 @@ function render(V) {
 			const offers = h('div', 'gl-row gl-shop');
 			V.offers.forEach((o, i) => {
 				if (!o) { offers.appendChild(h('div', 'gl-unit is-sold')); return; }
-				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusOf({ r: o.r, lv: 1 }, 1, V.trainers)) });
+				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn)) });
 				b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
 				if (shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('offer', i)); } else b.disabled = true;
 				offers.appendChild(b);
@@ -257,14 +262,14 @@ function render(V) {
 	el.right.innerHTML = '';
 	if (shop && sel) {
 		let html;
-		if (sel.k === 'team') html = infoHtml(V.team[sel.i], bonusOf(V.team[sel.i], lineIdx[sel.i], V.trainers), null);
-		else if (sel.k === 'offer') { const u = { r: V.offers[sel.i].r, lv: 1 }; html = infoHtml(u, bonusOf(u, 1, V.trainers), V.offers[sel.i].price); }
+		if (sel.k === 'team') html = infoHtml(V.team[sel.i], myBonus[lineIdx[sel.i]], null);
+		else if (sel.k === 'offer') { const u = { r: V.offers[sel.i].r, lv: 1 }; html = infoHtml(u, bonusIfBought(u, myTeam, V.trainers, V.tn), V.offers[sel.i].price); }
 		else if (sel.k === 'hire') html = trainerInfo(V.hire[sel.i].id, V.hire[sel.i].price);
 		else html = trainerInfo(V.trainers[sel.i], null);
 		el.right.appendChild(h('div', 'bal-panel gl-info', html));
 	} else if (shop) el.right.appendChild(h('div', 'bal-panel gl-info', '<b>Pick a monster or a trainer</b>to see what it does.'));
 	const L = V.last;
-	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money">+${L.coins} coins${L.healed ? ' · Nurse Joy gave back a heart' : ''}</div>`));
+	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money" id="gl-pay">+${L.coins} coins${L.pay.map((x) => ' · ' + esc(E.trainer(x[0]).name) + ' +' + x[1]).join('')}${L.healed ? ' · Nurse Joy gave back a heart' : ''}${L.joined ? ' · Silver took their ' + esc(E.mon(L.joined.r).name) : ''}${L.trained != null ? ' · the Day-Care trained a monster' : ''}</div>`));
 	if (L && !anim && L.report) el.right.appendChild(h('div', 'bal-panel gl-info gl-report', reportHtml(L)));
 	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info', `<b>How a fight goes</b>It is a Poketactica battle: both teams are set down on a small arena and the computer plays each of them. 6 of a team are on the board at a time; the rest come on as room is made. The third level of every set is a boss.`));
 }
@@ -350,7 +355,7 @@ ctx = await startSolo({
 	howTo: () => `
 		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher, and beating it pays ${E.BOSS_COINS} more coins.</li>
 		<li>Buy monsters from the shop and line them up. You start with 3 places and get 1 more each set, up to ${E.SLOTS}. Six of a team are on the board at a time; the rest wait in reserve and come on as room is made.</li>
-		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule: a gym leader makes one type fight 6 levels higher; others change the run (more coins, a bigger shop, a heart back).</li>
+		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some weaken the enemy, some pay coins. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
 		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>

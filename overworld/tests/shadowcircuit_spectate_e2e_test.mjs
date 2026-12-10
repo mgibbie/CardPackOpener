@@ -14,10 +14,10 @@ import { SHADOWS, packTeam, packTrainers } from '../../server/shadows.mjs';
 	for (const n of ['ann', 'ben', 'cal', 'dee', 'eve']) await register(n);
 	const V = 3, t1 = [{ r: 5, lv: 1 }, { r: 900, lv: 2 }], t2 = [{ r: 7, lv: 3 }], t3 = [{ r: 1, lv: 1 }, { r: 2, lv: 1 }, { r: 3, lv: 1 }], ten = Array.from({ length: 10 }, (_, i) => ({ r: 20 + i, lv: 1 + (i % 3) }));
 	const ask = (who, o) => call('shadows-fight', { v: V, w: 0, ...o }, tokens[who]);
-	const a = await ask('ann', { team: t1, tr: [1, 19] });
+	const a = await ask('ann', { team: t1, tr: [1, 19], tn: [0, 63] });
 	A(a.ok && J(a.foes) === '[]', 'the first player at a level is handed no shadow (the page offers its 3 house teams)', a);
 	const b = await ask('ben', { team: t2 });
-	A(b.ok && b.foes.length === 1 && J(b.foes[0]) === J({ team: t1, tr: [1, 19], by: 'ann' }), "the next is handed the first one's team, its trainers, and whose shadow it is", b);
+	A(b.ok && b.foes.length === 1 && J(b.foes[0]) === J({ team: t1, tr: [1, 19], tn: [0, 63], by: 'ann' }), "the next is handed the first one's team, its trainers, and whose shadow it is", b);
 	const a2 = await ask('ann', { team: t3, tr: [] });
 	A(a2.foes.length === 1 && a2.foes[0].by === 'ben' && J(a2.foes[0].team) === J(t2) && J(a2.foes[0].tr) === '[]', 'a player is never handed their own shadow', a2);
 	await ask('cal', { team: ten, tr: [0, 1, 2, 3, 4] });
@@ -30,6 +30,8 @@ import { SHADOWS, packTeam, packTrainers } from '../../server/shadows.mjs';
 	const v4 = await call('shadows-fight', { v: 4, w: 0, team: t1 }, tokens.cal);
 	A(v4.ok && v4.foes.length === 0, 'teams of another format of the game are kept apart (a unit is a place in a roster, a trainer a place in a list)');
 	A(d.foes.every((f) => E.cleanTeam(f.team) && E.cleanTrainers(f.tr.map((n) => (E.TRAINERS[n] || {}).id))), 'what the server hands over are teams and trainers the game accepts');
+	A(d.foes.every((f) => E.cleanNums(f.tn, f.tr.length)) && J(d.foes.find((f) => f.by === 'cal').tn) === '[0,0,0,0,0]', 'each trainer comes with its number (none sent: 0)');
+	for (const bad of [{ tr: [1, 2], tn: [1] }, { tr: [1], tn: [64] }, { tr: [1], tn: [-1] }, { tr: [1], tn: [1.5] }, { tr: [1], tn: 'x' }, { tr: [], tn: [1] }]) A(!!(await ask('eve', { team: t1, ...bad })).error, 'refused: trainer numbers ' + J(bad.tn) + ' for ' + bad.tr.length + ' trainers');
 	// refusals
 	A(!!(await call('shadows-fight', { v: V, w: 0, team: t1 })).error, 'a guest gets no shadow (and leaves none)');
 	for (const [bad, why] of [[{ w: 0, team: t1 }, 'no format named'], [{ v: 0, w: 0, team: t1 }, 'format 0'], [{ v: V, w: 24, team: t1 }, '24 levels won'], [{ v: V, w: -1, team: t1 }, 'a negative count'], [{ v: V, w: 0, team: [] }, 'an empty team'], [{ v: V, w: 0, team: Array(11).fill({ r: 1, lv: 1 }) }, '11 monsters'], [{ v: V, w: 0, team: [{ r: 1, lv: 4 }] }, 'level 4'], [{ v: V, w: 0, team: [{ r: 99999, lv: 1 }] }, 'a monster off the roster'], [{ v: V, w: 0, team: [{ r: '1', lv: 1 }] }, 'text for a number'], [{ v: V, w: 0, team: 'x' }, 'no team at all'],

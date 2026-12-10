@@ -57,7 +57,7 @@ button.gl-trow { cursor: pointer; }
 /* the choice of 3 teams */
 .gl-pick-modal .bal-modal-box { max-width: min(1040px, 100%); }
 .gl-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.gl-picks > .gl-bossline, .gl-picks > .b-pick-back { grid-column: 1 / -1; }
+.gl-picks > .gl-bossline, .gl-picks > .gl-mypower, .gl-picks > .b-pick-back { grid-column: 1 / -1; }
 .gl-bossline { background: var(--bal-red); border-radius: 10px; padding: 6px 12px; text-align: center; }
 .gl-bossline b { font-weight: normal; color: #fff3b0; }
 .gl-pick { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
@@ -122,3 +122,8 @@ button.gl-trow { cursor: pointer; }
 .gl-pick-power { font-size: 13px; margin: 2px 0 6px; }
 .gl-mypower { text-align: center; }
 .gl-shop-panel-shop .gl-shop + .gl-label { margin-top: 10px; }
+
+/* what a trainer's rule is worth right now */
+.gl-tnow { font-style: normal; color: #f5c542; white-space: nowrap; }
+.gl-pick-tr .gl-tchip { display: flex; align-items: center; gap: 6px; text-align: left; margin: 3px 0; }
+.gl-pick-tr .gl-tchip small { display: block; font-size: 11px; line-height: 1.2; color: #cfd8dc; }
