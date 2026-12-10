@@ -54,7 +54,7 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(PORT, r));
 const tokens = {};
-for (const n of ['alice', 'bob', 'erin', 'finn']) tokens[n] = (await call('register', { username: n, password: 'descent-e2e-pass' })).token;
+for (const n of ['alice', 'bob', 'erin', 'finn', 'gwen']) tokens[n] = (await call('register', { username: n, password: 'descent-e2e-pass' })).token;
 
 const CP = await import(pathToFileURL(path.join(ROOT, 'descent/js/camp.js')).href);
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox'] });
@@ -171,6 +171,23 @@ try {
 		const f2 = await browser.createBrowserContext().then(async (ctx) => { const page = await ctx.newPage(); const st = (await call('state', {}, tokens.finn)).state || { username: 'finn' }; await page.evaluateOnNewDocument((tok, st, raw) => { try { localStorage.setItem('micatro_sfx', '0'); localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); if (!localStorage.getItem('magepunk_descent_run_v1')) localStorage.setItem('magepunk_descent_run_v1', raw); } catch { /* ignore */ } }, tokens.finn, st, raw); await page.goto(`http://localhost:${PORT}/descent/`, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.__descent && window.__descent.state(), { timeout: 30000 }); return { page, D: (fn, ...a) => page.evaluate(fn, ...a) }; });
 		const old = await waitFor(async () => { const r = row('finn'); return r && r.run && r.run.seed === 5; }, 10000);
 		A(old && row('finn').run.id === RS.runId(5, 0, 0) && (await f2.D(() => window.__descent.runAccount().id)) === RS.runId(5, 0, 0), 'page: a device save from before runs had ids is sent under a name made from its seed', J(row('finn') && row('finn').run && row('finn').run.id));
+	}
+	// ---------- stars are earned on the account (owner, 2026-12-10; descent/js/starpay.js, server/starpay.mjs)
+	{
+		const any = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
+		const g = await open('/descent/?seed=5', 'gwen');
+		const got = await waitFor(() => g.D(() => /^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(window.__descent.ticket())), 10000);
+		const tk = await g.D(() => ({ tk: window.__descent.ticket(), kept: JSON.parse(localStorage.getItem('magepunk_descent_ticket_v1') || 'null'), id: window.__descent.runAccount().id }));
+		A(got && tk.kept && tk.kept.tk === tk.tk && tk.kept.id === tk.id, 'stars: a signed-in run asks the server for its ticket as it begins, and keeps it beside the run (a reload pays the same run)', J(tk));
+		const w0 = await g.D(() => window.__descent.wallet());
+		await g.D(async () => { const d = window.__descent, s = d.state(), HM = await import('/descent/js/harm.js'); d.pause(); d.tick(30, 'right'); s.p.gold = 4500; HM.hurtPlayer(s, 99, HM.SRC.spikes, { kill: true }); d.resume(); });
+		const paid = await waitFor(() => g.D(() => { const p = window.__descent.pay(); return !!p && p.state === 'paid'; }), 10000);
+		const end = await g.D(() => ({ pay: window.__descent.pay(), text: document.getElementById('ds-end-stars').textContent, line: document.getElementById('ds-end-wallet').textContent, wallet: window.__descent.wallet() }));
+		const sp = any('starpay:gwen'), sw = any('stars:gwen');
+		A(paid && end.pay.worth === 2 && end.pay.paid === 2 && end.text === '★ 2' && end.wallet === w0 + 2 && end.line.includes(String(w0 + 2)), 'stars: the run ends worth 2 (4,500 gold); the SERVER pays them, and the end panel and the wallet show it', J(end));
+		A(sp && sp.by.descent === 2 && sw.e.games0 === 2 && Object.keys(sw.e).join() === 'games0' && Object.keys(sp.runs).length === 1, 'stars: they are on the account, under the server\'s own counter and this run\'s ticket; the device counted none', J([sp && sp.by, sp && Object.keys(sp.runs), sw && sw.e]));
+		A(g.errors.length === 0, 'stars: no page errors', J(g.errors.slice(0, 2)));
+		await g.ctx.close();
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 finally { await browser.close(); server.close(); }

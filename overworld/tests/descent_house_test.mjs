@@ -86,14 +86,14 @@ try {
 	await g.page.waitForFunction(() => window.__descent.ended(), { timeout: 5000 });
 	await g.frames(3); await g.shot('house_end');
 	const panel = await g.D(() => ({ wallet: window.__descent.wallet(), stars: document.getElementById('ds-end-stars').textContent, line: document.getElementById('ds-end-wallet').textContent, watch: document.getElementById('ds-end-watch').getAttribute('href'), watchShown: !document.getElementById('ds-end-watch').hidden, moment: document.getElementById('ds-end-moment').getAttribute('href'), list: window.__descent.replays().length, p: window.__descent.lastReplay() }));
-	A(played.tape === played.total && end.stars === Math.floor(end.gold / 2000) && panel.wallet === played.wallet + end.stars && panel.stars === '★ ' + end.stars && panel.line.includes(String(panel.wallet)), 'stars: a run that ends pays its stars into the wallet, and the end panel says how many and what you have now', J([played.wallet, end, panel.wallet, panel.stars, panel.line]));
+	A(played.tape === played.total && end.stars === Math.floor(end.gold / 2000) && panel.wallet === played.wallet && panel.stars === 'sign in to earn (worth ' + end.stars + ' ★)' && panel.line.includes(String(panel.wallet)), 'stars: a guest is paid none (they are earned on the account): the end panel says what the run was worth, to sign in, and what you have', J([played.wallet, end, panel.wallet, panel.stars, panel.line]));
 	await sleep(400);
 	A((await g.D(() => window.__descent.wallet())) === panel.wallet, 'stars: once (the wallet does not keep growing)');
 	A(/^[A-Za-z0-9_-]{8,14000}$/.test(panel.p) && panel.watchShown && panel.watch === '/descent/?replay=' + panel.p && /&t=\d+$/.test(panel.moment) && panel.list === 1, 'replay: the finished run is kept on the device and offered: "Watch the replay", and "Watch how it ended" (a link to its last seconds)', J([panel.p && panel.p.length, panel.watch && panel.watch.slice(0, 30), panel.moment && panel.moment.slice(-8), panel.list]));
 	// an abandoned run pays what it had banked
 	await g.page.keyboard.press('Enter'); await g.frames(4);
-	const banked = await g.D(() => { const d = window.__descent, s = d.state(); const w0 = d.wallet(); s.bank = { levels: 2, gold: 4100 }; d.pause(); document.getElementById('ds-new').click(); document.getElementById('ds-new').click(); return { w0, w1: d.wallet(), fresh: d.state().total < 5, list: d.replays().length }; });
-	A(banked.w1 === banked.w0 + 4 && banked.fresh, 'stars: an abandoned run pays what it had banked at its last exit (2 levels + 4,100 gold = 4), and a new run starts', J(banked));
+	const banked = await g.D(() => { const d = window.__descent, s = d.state(); const w0 = d.wallet(); s.bank = { levels: 2, gold: 4100 }; d.pause(); document.getElementById('ds-new').click(); document.getElementById('ds-new').click(); return { w0, w1: d.wallet(), worth: d.pay().worth, fresh: d.state().total < 5, list: d.replays().length }; });
+	A(banked.w1 === banked.w0 && banked.worth === 4 && banked.fresh, 'stars: an abandoned run is worth what it had banked at its last exit (2 levels + 4,100 gold = 4), and a new run starts', J(banked));
 
 	// ---------- 2. the replay viewer
 	const v = await open('/descent/?replay=' + panel.p, null, g.ctx);

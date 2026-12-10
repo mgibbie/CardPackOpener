@@ -28,7 +28,7 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
 import * as MF from '../../marblefall/js/engine.js';
 import * as INK from '../../inkwell/js/engine.js';
@@ -72,14 +72,14 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
 	// ---------- who is paid here
 	const g1 = wonQuick();
 	A((await api('stars-earn', { game: 'rpets', recipe: g1.recipe, mode: 'quick' })).status === 401 && (await api('stars-earned', {})).status === 401 && !row('starpay:undefined'), 'a guest earns nothing: sign in to earn stars (401, nothing written)');
-	const other = await api('stars-earn', { game: 'descent', recipe: g1.recipe }, tok.payann);
+	const other = await api('stars-earn', { game: 'pears', recipe: g1.recipe }, tok.payann);
 	A(other.status === 400 && /not paid here/.test(other.error), 'a game that has not been moved to the account yet is not paid here', other);
 
 	// ---------- a match that was really won
@@ -197,6 +197,18 @@ try {
 		await api('stars-earned', {}, tok[u]);
 		const sp2 = row('starpay:' + u), sum = Object.values(sp2.by).reduce((x, y) => x + y, 0);
 		A(paidOut(u) === sp2.total && sum === sp2.total && Object.keys(sp2.runs).length >= 1, `the census, ${u}: the ${paidOut(u)} stars paid into the wallet are the ${sp2.total} the account earned here (${Object.keys(sp2.runs).length} runs)`, { paid: paidOut(u), total: sp2.total, by: sp2.by });
+	}
+	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
+	{
+		const tick = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'descent' }, tok[u])).seed; };
+		const d0 = paidOut('paydee'), t1 = await tick('paydee');
+		const a1 = await api('stars-earn', { game: 'descent', seed: t1, stars: 3 }, tok.paydee), a2 = await api('stars-earn', { game: 'descent', seed: t1, stars: 3 }, tok.paydee);
+		A(a1.paid === 3 && a2.paid === 0 && a2.already && paidOut('paydee') === d0 + 3 && row('starpay:paydee').by.descent === 3, 'Descent: a run begun with the server\'s ticket reports 3 stars and is paid them, once', [a1.paid, a2.paid]);
+		const a3 = await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: 60 }, tok.paydee);
+		A(a3.paid === DESCENT.FLOOR && paidOut('paydee') === d0 + 3 + DESCENT.FLOOR, `60 stars said for a run whose ticket is seconds old: paid ${DESCENT.FLOOR}, what a run that short can have earned`, a3.paid);
+		A(descentAllowed(0) === 5 && descentAllowed(59_999) === 5 && descentAllowed(10 * 60_000) === 65 && descentAllowed(20 * 60_000) === 125 && descentAllowed(3 * 3600_000) === DESCENT.RUN_MAX, 'the allowance grows 6 stars a minute from 5 (10 minutes: 65; 20: 125), and never passes a run\'s most, 150');
+		const bad = [await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: 151 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: -2 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: 2.5 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: (Date.now() - 3600_000).toString(36) + '-0123456789ab', stars: 60 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paybob'), stars: 3 }, tok.paydee), await api('stars-seed', { game: 'descent' })];
+		A(bad.slice(0, 3).every((r) => r.status === 400) && bad[3].status === 403 && bad[4].status === 403 && bad[5].status === 401 && paidOut('paydee') === d0 + 3 + DESCENT.FLOOR, '151, a minus, a fraction: not results; a ticket made up to look an hour old and another account\'s ticket: practice; a guest gets no ticket. None is paid', bad.map((r) => r.status));
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);

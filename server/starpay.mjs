@@ -174,11 +174,29 @@ const cappedEarn = (game) => async ({ body, store, username, now, sign }) => {
 	const stars = Math.min(left, cleared * E.STARS.PER_LEVEL + (won ? E.STARS.WIN : 0));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), [game]: { d: today, n: dayOf(row, game, today) + stars } }; } };
 };
+// DESCENT (capped: its rules play a run tick by tick, too long to play again here). A run is begun with a TICKET (the
+// same signed seed, used only as the run's name), reports what it was worth, and is paid once, within: what a run can
+// be worth (RUN_MAX), what a run of its length can have earned (FLOOR + PER_MIN a minute since the ticket: a ticket
+// asked for at the end pays the floor), and the day's limit (DAY_MAX).
+export const DESCENT = Object.freeze({ RUN_MAX: 150, FLOOR: 5, PER_MIN: 6, DAY_MAX: 600 });
+/** The most a Descent run whose ticket is `age` ms old can be paid. */
+export const descentAllowed = (age) => Math.min(DESCENT.RUN_MAX, DESCENT.FLOOR + Math.floor(Math.max(0, age) / 60_000) * DESCENT.PER_MIN);
+const descentEarn = async ({ body, store, username, now, sign }) => {
+	const no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, 'descent', seed, now) : null;
+	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	const said = +(body && body.stars);
+	if (!Number.isInteger(said) || said < 0 || said > DESCENT.RUN_MAX) return no('that is not a result of that game');
+	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), 'descent', today);
+	const stars = Math.max(0, Math.min(said, descentAllowed(age), DESCENT.DAY_MAX - had));
+	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), descent: { d: today, n: dayOf(row, 'descent', today) + stars } }; } };
+};
 /** What a capped game has paid an account today. */
 const dayOf = (row, game, today) => { const x = row && row.day && row.day[game]; return x && x.d === today ? num(x.n) : 0; };
 
 /** The games that are paid here, and how each one's result is checked. (One entry per game, as each is moved over.) */
-const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])) });
+const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -190,7 +208,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g]) || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);

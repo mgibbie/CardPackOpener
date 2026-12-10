@@ -169,9 +169,10 @@ try {
 	const before = await alice.D(async () => (await import('/site/stars.js')).stars());
 	for (const p of [alice, bob]) await p.hook(() => { const s = window.__descentCoop.state(); s.team[0].p.gold = 4200; s.level = 3; s.phase = 'dead'; s.death = { level: 3, t: 1, total: s.total, text: 'Ended by a test.' }; });
 	await waitFor(async () => (await alice.me()).phase === 'end' && (await bob.me()).phase === 'end', 8000);
+	await waitFor(async () => (await alice.D(async () => (await import('/site/stars.js')).stars())) === before + 4 && /Stars: ★ 4\n/.test((await bob.panel()).text), 8000);   // (the server answers each of them)
 	const ea = await alice.panel(), eb = await bob.panel(), after = await alice.D(async () => (await import('/site/stars.js')).stars());
 	await alice.shot('end');
-	A(ea && ea.title === 'The run is over' && /Stars: 4 each/.test(ea.text) && /4,200 together/.test(ea.text) && after === before + 4 && eb && /Stars: 4 each/.test(eb.text), 'the end: the run\'s stars (2 levels + 4,200 gold: 4) are paid to each player', J([ea && ea.text, before, after]));
+	A(ea && ea.title === 'The run is over' && /Stars: ★ 4/.test(ea.text) && /4,200 together/.test(ea.text) && after === before + 4 && eb && /Stars: ★ 4/.test(eb.text), 'the end: the run\'s stars (2 levels + 4,200 gold: 4) are paid to each player, by the server, on their own account', J([eb && eb.text, ea && ea.text, before, after]));
 	await sleep(600);
 	A((await alice.D(async () => (await import('/site/stars.js')).stars())) === after, 'the end: and paid once');
 	await alice.page.bringToFront();
