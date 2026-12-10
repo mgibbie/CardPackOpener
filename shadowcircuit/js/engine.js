@@ -330,6 +330,19 @@ function reportOf(S) {
 	}
 	return out;
 }
+// ---------- practice bouts and the BOUNTY ----------
+// The 3 teams offered at a level paid the same whichever was picked, so the weakest was always the pick. Now each is
+// SCOUTED: the fight is tried PRACTICE times with other seeds (the real one has its own, so its result is not given away),
+// and a team that wins some of those bouts carries a bounty, paid for beating it: BOUNTY[bouts you won].
+// The bounty of the team picked is written into the fight's action ('F' + bounty in a recipe; 'f', the fights recorded
+// before this, carry none), so a replay does not scout again.
+export const PRACTICE = 5, BOUNTY = Object.freeze([5, 4, 3, 2, 1, 0]), BOUNTY_MAX = 5;   // (1 coin for each practice bout you lost. Measured on a bot: it won the real fight 96% of the time after 5 of 5, 81% after 4, 73% after 3, 38% after 2, 27% after 1, never after 0)
+/** How many of PRACTICE practice bouts `mine` wins against the k-th team offered. o: the fight's (fightOf(S), with the foe's ft and fn). */
+export function practice(mine, foe, bseed, o, k = 0) {
+	let wins = 0;
+	for (let j = 0; j < PRACTICE; j++) if (simulate(mine, foe, 'p' + hash('practice:' + bseed + ':' + k + ':' + j).toString(36), o).win) wins++;
+	return wins;
+}
 /** The Poketactica recipe of a fight a view holds (last: {mine, foe, mt, mn, ft, fn, boss, bseed, round, steps, by?}), for its page to play (?auto=). */
 export function fightRecipe(last) {
 	const setup = fightSetup(last.mine, last.foe, last);
@@ -511,10 +524,12 @@ export function act(S, a) {
 		const mine = teamOf(S), foe = cleanTeam(a.foe), ft = cleanTrainers(a.ft), fn = ft ? cleanNums(a.fn, ft.length) : null;
 		if (!mine.length) return no('put a monster on your team first');
 		if (!foe || !ft || !fn) return no('that is not a team');
+		const stake = a.bounty == null ? 0 : a.bounty;   // (the bounty on the team picked: paid for beating it)
+		if (!Number.isInteger(stake) || stake < 0 || stake > BOUNTY_MAX) return no('that is not a bounty');
 		const bseed = fightSeed(S), level = S.level, boss = bossBonus(level), br = boss && !has(S, 'n') ? bossRule(S.seed, level).id : null, o = { round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), ft, fn, boss, br };
 		const b = simulate(mine, foe, bseed, o);
 		S.n++;
-		S.acts += 'f' + A64[foe.length] + foe.map((u) => A64[u.r >> 6] + A64[u.r & 63] + A64[u.lv + (u.it != null ? (u.it + 1) << 2 : 0)]).join('') + A64[ft.length] + ft.map((id, k) => A64[TRAINER_AT[id]] + A64[fn[k]]).join('');
+		S.acts += (stake ? 'F' + A64[stake] : 'f') + A64[foe.length] + foe.map((u) => A64[u.r >> 6] + A64[u.r & 63] + A64[u.lv + (u.it != null ? (u.it + 1) << 2 : 0)]).join('') + A64[ft.length] + ft.map((id, k) => A64[TRAINER_AT[id]] + A64[fn[k]]).join('');
 		const by = typeof a.by === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(a.by) ? a.by : '';
 		// what the trainers pay (pay: [[trainer, coins]], for the table to tell)
 		let coins = ROUND_COINS, healed = 0, joined = null, trained = null, handed = null;
@@ -522,7 +537,7 @@ export function act(S, a) {
 		give('giovanni', Math.min(6, b.report.a.reduce((n, r) => n + r[1], 0)));
 		give('steven', Math.min(5, Math.floor(S.coins / 5)));
 		if (b.win) {
-			S.wins++; S.total = S.wins; coins += WIN_COINS + (boss ? BOSS_COINS : 0);
+			S.wins++; S.total = S.wins; coins += WIN_COINS + (boss ? BOSS_COINS : 0) + stake;
 			give('valerie', mine.filter((u) => ROSTER[u.r].types.includes('Fairy')).length);
 			if (has(S, 'cynthia') && b.report.a.every((r) => r[2])) S.tn.cynthia = (S.tn.cynthia | 0) + 1;
 			if (boss && has(S, 'joy') && S.hearts < HEARTS) { S.hearts++; healed = 1; }
@@ -533,7 +548,7 @@ export function act(S, a) {
 			if (has(S, 'wallace')) { const at = S.team.findIndex((u) => u && u.it == null); if (at >= 0) { const it = Math.floor(rngFrom(hash('wallace:' + S.seed + ':' + S.n))() * ITEMS.length); S.team[at].it = it; handed = { at, it }; } }
 			if (has(S, 'silver')) { const at = S.team.findIndex((u, k) => !u && k < capFor(S.level)); if (at >= 0) { S.team[at] = { r: foe[0].r, lv: 1, spent: 0 }; joined = { at, r: foe[0].r }; if (!S.dex.includes(foe[0].r)) S.dex.push(foe[0].r); } }
 		}
-		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, br, mine, foe, mt: o.mt, mn: o.mn, ft, fn, bseed, steps: b.steps, turns: b.turns, report: b.report, arena: arenaFor(S.round), win: b.win, by, coins, pay, healed, joined, trained, handed, wins: S.wins, hearts: S.hearts };
+		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, br, mine, foe, mt: o.mt, mn: o.mn, ft, fn, bseed, steps: b.steps, turns: b.turns, report: b.report, arena: arenaFor(S.round), win: b.win, by, coins, pay, stake, bounty: b.win ? stake : 0, healed, joined, trained, handed, wins: S.wins, hearts: S.hearts };
 		if (S.wins >= LEVELS) S.phase = 'won';
 		else if (S.hearts <= 0) S.phase = 'lost';
 		else { S.round++; S.coins += coins; S.rerolls = 0; makeOffers(S); }
@@ -581,10 +596,11 @@ export function replay(seed, acts, upTo = Infinity) {
 		else if (c === 'h') a = { t: 'hire', i: idx() };
 		else if (c === 'x') a = { t: 'fire', i: idx() };
 		else if (c === 'r') a = { t: 'reroll' };
-		else if (c === 'f') {
+		else if (c === 'f' || c === 'F') {
+			const bounty = c === 'F' ? idx() : 0;
 			const cnt = idx(), foe = []; for (let i = 0; i < cnt; i++) { const hi = idx(), lo = idx(), lv = idx(); foe.push(lv >> 2 ? { r: hi * 64 + lo, lv: lv & 3, it: (lv >> 2) - 1 } : { r: hi * 64 + lo, lv }); }
 			const m = idx(), ft = [], fn = []; for (let i = 0; i < m; i++) { const t = TRAINERS[idx()]; ft.push(t ? t.id : '?'); fn.push(idx()); }
-			a = { t: 'fight', foe, ft, fn };
+			a = { t: 'fight', foe, ft, fn, bounty };
 		}
 		else return null;
 		if (!act(S, a).ok) return null;

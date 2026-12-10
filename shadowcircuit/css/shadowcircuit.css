@@ -171,3 +171,6 @@ button.gl-trow { cursor: pointer; }
 /* a shop monster kept for the next shop */
 .gl-unit.is-kept { outline: 2px solid var(--bal-money); outline-offset: -2px; }
 .gl-unit .gl-kept { position: absolute; left: 0; right: 0; top: 0; background: var(--bal-money); color: #2a2110; font-size: calc(var(--us) * 0.1); line-height: 1.5; border-radius: 12px 12px 0 0; pointer-events: none; }
+
+/* the practice bouts against a team offered, and its bounty */
+.gl-pick-scout { font-size: 13px; margin: 0 0 6px; min-height: 17px; }
