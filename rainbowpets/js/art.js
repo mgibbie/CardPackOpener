@@ -9,7 +9,10 @@ const BASE = new URL('../art/', import.meta.url).href;
 /** Has this Pet (its second form, f) a card image? */
 export const hasArt = (id, f) => (ART[id] || 0) >= (f ? 2 : 1);
 /** The whole card's picture, or null. */
-export const cardUrl = (id, f) => (hasArt(id, f) ? `${BASE}pets/${id}${f ? '_2' : ''}.webp` : null);
+// (a card the maker printed again: its picture's address changes, so nobody is shown the old one. Rainbow Star, 2026-12-09:
+// Rainbow World's type had been printed Constant)
+const REPRINT = { p18_2: 2 };
+export const cardUrl = (id, f) => (hasArt(id, f) ? `${BASE}pets/${id}${f ? '_2' : ''}.webp${REPRINT[id + (f ? '_2' : '')] ? '?v=' + REPRINT[id + (f ? '_2' : '')] : ''}` : null);
 /** A Color Card's picture (R O Y G B P W K, N the Newspaper, 'back'). */
 export const colorUrl = (c) => `${BASE}colors/${c}.webp`;
 export const matUrl = (which) => `${BASE}mats/${which}.webp`;

@@ -44,6 +44,7 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 	A(/<img class="rp-pet-img" src="[^"]*\/art\/pets\/p3_art\.webp"/.test(pic) && /pets\/p3_2_art\.webp/.test(pic2), 'a Pet with a card image is drawn as the drawing on its card; transformed, as its second form\'s');
 	A(/^<svg/.test(none) && /^<svg/.test(gone) && !ARTJS.hasArt('p2', 0) && !ARTJS.hasArt('p1', 1) && ARTJS.hasArt('p41', 1), 'one with no card image (Watermelon Friends; a form it does not have) is still drawn in code');
 	A(/wiped/.test(ARTJS.petPic('p3', 3, 0, '#888', { wiped: true })) && /art\/pets\/p13_2\.webp$/.test(ARTJS.cardUrl('p13', 1)) && ARTJS.cardUrl('p2', 0) === null && /art\/colors\/N\.webp$/.test(ARTJS.colorUrl('N')), 'a wiped-out Pet is marked; the whole card and a Color Card have their own pictures');
+	A(ARTJS.cardUrl('p18', 1).endsWith('art/pets/p18_2.webp?v=2') && ARTJS.cardUrl('p18', 0).endsWith('art/pets/p18.webp'), 'a card the maker printed again (Rainbow Star, 2026-12-09) has a new address, so the old picture is not shown from a cache');
 }
 // ---------- every swatch has its shape (as on the maker's cards and Canvas mat)
 {
