@@ -210,6 +210,7 @@ function playLog(V, quiet) {
 		if (PAINT_OF[e.t] && (e.t !== 'draw' || isYou(V, e.seat))) PAINT_OF[e.t].forEach((nm, i) => psfx(nm, { c: e.c, vol: e.t === 'paint' && i ? 0.55 : 1 }));   // (a card drawn pops only for the painter who drew it)
 		if (e.t === 'paper') psfx('thud');
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
+		if (e.t === 'over') R.WHEEL.forEach((c) => stain('c:' + c, CH[c], 1.1));   // (the end: the whole Canvas is painted, each spot its color)
 		if (e.t === 'paper') toast('Not so fast! 📰');
 		if (e.t === 'power' || e.t === 'transform') showcase(V, e);
 	}
@@ -474,7 +475,12 @@ function menu() {
 	const hero = h('div', 'rp-hero');   // (six of the maker's own cards, fanned and bobbing)
 	['p1', 'p10', 'p18', 'p41', 'p13', 'p5'].forEach((id, i) => { const p = h('div', 'rp-hero-card'); p.style.backgroundImage = `url("${cardUrl(id, 0)}")`; p.style.setProperty('--tilt', ((i - 2.5) * 5) + 'deg'); p.style.setProperty('--drop', (Math.abs(i - 2.5) * 5) + 'px'); p.style.animationDelay = (i * 0.18) + 's'; p.title = R.petById(id).name; hero.appendChild(p); });
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars won here go in your star wallet</span>`);
-	screen('', [hero, credit, m]);
+	// THE FRONT OF THE GAME (owner, 2026-12-10, polish step 9): its name big, six of the maker's cards big, the buttons beside them
+	const home = h('div', 'rp-home'), front = h('div', 'rp-home-hero');
+	const logo = h('h1', 'rp-logo', '<span class="r1">Rain</span><span class="r2">bow</span> <span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span>'); logo.setAttribute('aria-label', 'Rainbow Pets');
+	front.append(logo, hero, credit);
+	home.append(front, m);
+	screen('', [home]);
 }
 
 // ------------------------------------------------------------------ how to play
@@ -505,6 +511,9 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 				team = k >= 0 ? team.filter((x) => x !== p.id) : team.length < R.TEAM_SIZE ? [...team, p.id] : team;
 				draw();
 			});
+			// (polish step 9: a Pet is picked by its whole card, as the maker printed it; a Pet with no card picture keeps the small drawn card)
+			if (cardUrl(p.id, 0)) { b.classList.add('rp-full'); b.style.backgroundImage = `url("${cardUrl(p.id, 0)}")`; }
+			b.setAttribute('aria-label', `${p.name} by ${p.by}: ${p.c.map((c) => CN[c]).join(' + ')}, ${m.name}${p.powers ? '. Powers: ' + p.powers.map((x) => x.name).join(', ') : ''}${p.alt ? '. Transforms into ' + p.alt.name : ''}${k >= 0 ? '. Picked, number ' + (k + 1) : ''}`); b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
 			if (k >= 0) b.appendChild(h('span', 'rp-order', String(k + 1)));
 			if (p.powers) { b.appendChild(h('span', 'rp-bolt', '⚡')); b.title += ' · powers: ' + p.powers.map((x) => x.name).join(', ') + (p.alt ? ' · transforms into ' + p.alt.name : ''); }
 			grid.appendChild(b);
@@ -516,7 +525,8 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 	const row = h('div', 'rp-row');
 	row.append(btn('Random', 'orange b-random', () => { team = R.dealTeam(Math.random); draw(); }), btn('Back', 'grey b-back', back), startB);
 	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
-	screen(title, [extra, pickBar, grid]);
+	const sc = screen(title, [extra, pickBar, grid]);
+	sc.classList.add('rp-pickscreen'); if (extra) sc.classList.add('has-rules');
 	draw();
 }
 
@@ -1103,9 +1113,11 @@ function endScreen(V) {
 	if (param && (M.kind === 'local' || M.kind === 'online')) SV.addReplay({ p: param, won, how: V.over.how, players: V.players.map((p) => p.name), turns: V.turn });
 	if (publisher) { const p = publisher; publisher = null; if (p.endRun) p.endRun(); setTimeout(() => p.finish({ won, replay: param }).catch(() => {}), 1200); }
 	const how = { canvas: '3 Pets on the Canvas', wipe: V.teams ? 'every Rival Pet wiped out' : 'every Rival wiped out', deck: 'a Rival ran out of cards', stalemate: 'a stalemate', concede: 'a Rival left', rainbow: 'Rainbow World: all 6 rainbow colors in hand' }[V.over.how] || V.over.how;
-	const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal');
+	const bgEl = h('div', 'rp-modal-bg rp-end-bg'), m = h('div', 'rp-panel rp-modal rp-end' + (won && playing() ? ' won' : ''));
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'The match is over');
 	m.append(h('h3', '', V.over.winner ? (won && playing() ? (V.teams ? 'You and ' + esc(teamName(V, V.over.winners.filter((s) => s !== V.me))) + ' win!' : 'You win!') : esc(winnerName(V)) + ' ' + winVerb(V)) : 'A draw'), h('div', 'muted', esc(how) + ` · turn ${V.turn}`));
-	if (earned) m.appendChild(h('div', 'gold', `+${earned} ★ · ${Stars.stars()} in your star wallet`));
+	m.appendChild(winnersRow(V));
+	if (earned) m.appendChild(h('div', 'gold rp-end-stars', `+${earned} ★ · ${Stars.stars()} in your star wallet`));
 	const row = h('div', 'rp-row');
 	if (param) row.appendChild(btn('Watch the replay', 'blue b-watch', () => { location.href = SV.replayUrl(param); }));
 	if (M.kind === 'spectate') { /* (a watcher: the replay, or the menu) */ }
@@ -1117,11 +1129,29 @@ function endScreen(V) {
 	sound.play(won && playing() ? 'win' : 'crumpleLong1');
 	focusFirst(bgEl);
 }
+/** The end's picture: the winner's Pets that are on the Canvas (or, won another way, in play), as the maker's cards. */
+function winnersRow(V) {
+	const row = h('div', 'rp-end-pets');
+	const seats = V.over.winners && V.over.winners.length ? V.over.winners : V.over.winner ? [V.over.winner] : [];
+	if (!seats.length) return row;
+	const onCanvas = R.WHEEL.map((c) => V.canvas[c][V.canvas[c].length - 1]).filter((u) => u && seats.includes(V.pets[u].owner));
+	const inPlay = V.players.filter((P) => seats.includes(P.seat)).flatMap((P) => P.palette.map((st) => st[st.length - 1]).filter(Boolean));
+	const list = (onCanvas.length ? onCanvas : inPlay).slice(0, 4);
+	list.forEach((u, i) => {
+		const p = V.pets[u], url = cardUrl(p.id, p.f), el = h('div', 'rp-end-pet', url ? '' : petPic(p.id, R.petById(p.id) ? R.petById(p.id).n : 0, p.f, p.hue));
+		if (url) el.style.backgroundImage = `url("${url}")`;
+		el.dataset.uid = u; el.title = `${p.name} by ${p.by}`; el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${p.name}, ${p.shade}`);
+		el.style.setProperty('--hue', p.hue || '#ffd23f'); el.style.setProperty('--tilt', ((i - (list.length - 1) / 2) * 5) + 'deg'); el.style.setProperty('--i', i);
+		row.appendChild(el);
+	});
+	return row;
+}
 function learnEnd(V) {
 	const won = iWon(V);
 	if (won) SV.markLearned();
-	const bgEl = h('div', 'rp-modal-bg rp-learn-end'), m = h('div', 'rp-panel rp-modal');
-	m.append(h('h3', '', won ? 'You win! You can play.' : 'The lesson is over'), h('div', '', esc(won ? LEARN.DONE : 'You can take it again from the menu.')));
+	const bgEl = h('div', 'rp-modal-bg rp-learn-end rp-end-bg'), m = h('div', 'rp-panel rp-modal rp-end' + (won ? ' won' : ''));
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'The lesson is over');
+	m.append(h('h3', '', won ? 'You win! You can play.' : 'The lesson is over'), h('div', '', esc(won ? LEARN.DONE : 'You can take it again from the menu.')), winnersRow(V));
 	const row = h('div', 'rp-row');
 	row.appendChild(btn('Play a Quick Match', 'green b-again', () => { bgEl.remove(); quickSetup(); }));
 	if (!won) row.appendChild(btn('The lesson again', 'blue b-learn-again', () => { bgEl.remove(); startLearn(); }));

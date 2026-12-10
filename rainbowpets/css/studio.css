@@ -321,3 +321,58 @@ html.rp-letters .rp-dot[title]::after { content: none; }
 	.rp-sym.is-target::before, .rp-sym.is-src::before { content: ''; position: absolute; inset: -9px -5px -16px; border-radius: 50%; }
 	.rp-me .rp-bar .btn { padding-top: 4px; padding-bottom: 5px; }
 }
+
+/* ---------------- THE FRONT OF THE GAME, THE TEAM PICKER, THE END (polish step 9) */
+/* the menu: the name and six of the maker's cards, big, beside the buttons */
+.rp-home { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(1180px, 100%); margin: auto 0; }
+.rp-home-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; position: relative; z-index: 0; }
+.rp-home-hero::before { content: ''; position: absolute; inset: 0 -4%; z-index: -1;   /* (inside the hero's own box: it adds nothing to scroll) */ background: var(--mark); opacity: .55; -webkit-mask: url('../art/ui/splat2.svg') center / contain no-repeat; mask: url('../art/ui/splat2.svg') center / contain no-repeat; pointer-events: none; }
+.rp-logo { font-family: m6x11, monospace; font-weight: 400; font-size: clamp(44px, 7.2vw, 96px); line-height: .95; margin: 0; rotate: -2deg; white-space: nowrap; text-shadow: 3px 4px 0 var(--ink), 6px 8px 0 rgba(31, 27, 46, .22); }
+.rp-logo .r1 { color: #e8403a; } .rp-logo .r2 { color: #f28c28; } .rp-logo .r4 { color: #2fae56; } .rp-logo .r5 { color: #2f7fe0; } .rp-logo .r6 { color: #8e4fc9; }
+.rp-home .rp-hero { margin: 14px 0 10px; }
+.rp-home .rp-hero-card { width: clamp(66px, 11.5vw, 178px); margin: 0 clamp(-22px, -1.4vw, -6px); border-radius: clamp(6px, .8vw, 12px); border: 3px solid var(--ink); box-shadow: 0 6px 0 rgba(31, 27, 46, .85); transition: translate .15s ease, rotate .15s ease, scale .15s ease; }
+@media (hover: hover) { .rp-home .rp-hero-card:hover { translate: 0 -14px; rotate: 0deg; scale: 1.12; z-index: 3; animation-play-state: paused; } }
+.rp-home .rp-credit { max-width: 560px; }
+.rp-top:has(+ .rp-screen .rp-home) .rp-title { visibility: hidden; }   /* (the name is on the page itself, big) */
+@media (min-width: 980px) and (orientation: landscape) {
+	.rp-home { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 400px); gap: 36px; align-items: center; }
+	.rp-home .rp-menu { grid-template-columns: 1fr; gap: 10px; width: 100%; }
+	.rp-home .rp-menu .btn { font-size: clamp(20px, 2.9vh, 26px); padding: clamp(6px, 1.2vh, 12px) 14px; flex-direction: column; rotate: none; text-align: center; }
+	.rp-home .rp-menu .btn:first-child { font-size: clamp(24px, 3.6vh, 32px); padding: clamp(10px, 2vh, 20px) 14px; }
+	.rp-home .rp-menu .btn small { font-size: clamp(12px, 1.7vh, 15px); }
+}
+/* the team picker: the maker's whole cards */
+.rp-picker .rp-pet.rp-full { --cw: clamp(100px, 13.4vw, 168px); width: var(--cw); height: calc(var(--cw) * 1.397); background: var(--card) center / cover no-repeat; border: 3px solid var(--ink); border-radius: calc(var(--cw) * .065); padding: 0; box-shadow: 0 5px 0 rgba(31, 27, 46, .8); transition: translate .12s ease, box-shadow .12s ease, filter .12s ease; }
+.rp-picker .rp-pet.rp-full > :not(.rp-order) { display: none; }   /* (its card says all of it; a reader is told by its label) */
+.rp-picker .rp-pet.rp-full.is-sel { translate: 0 -6px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 10px var(--mark), 0 12px 0 6px rgba(31, 27, 46, .3); }
+.rp-picker:has(.rp-pet.is-sel) .rp-pet.rp-full:not(.is-sel) { filter: saturate(.75) brightness(.97); }
+.rp-pick .rp-order { width: 36px; height: 36px; font-size: 22px; font-weight: 700; top: -10px; left: -10px; border: 3px solid var(--ink); background: var(--mark); color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.rp-picker { justify-content: center; }
+@media (min-width: 900px) { .rp-picker { gap: 16px 14px; } .rp-picker .rp-pet.rp-full { --cw: clamp(108px, 11vw, 168px); } }
+@media (max-width: 760px) { .rp-picker { grid-template-columns: repeat(3, max-content); gap: 12px 8px; } .rp-picker .rp-pet.rp-full { --cw: min(29vw, 132px); } }
+/* (a wide screen: the rules of the match down the left, the cards beside them) */
+@media (min-width: 1180px) and (orientation: landscape) {
+	.rp-pickscreen.has-rules { display: grid; grid-template-columns: minmax(280px, 330px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; align-items: start; justify-items: center; }
+	.rp-pickscreen.has-rules > h2 { grid-column: 1 / 3; }
+	.rp-pickscreen.has-rules > .rp-panel { grid-column: 1; grid-row: 2 / 4; position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; justify-self: stretch; }
+	.rp-pickscreen.has-rules > .rp-panel .rp-row { justify-content: flex-start; }
+	.rp-pickscreen.has-rules > .rp-pickbar { grid-column: 2; }
+	.rp-pickscreen.has-rules > .rp-picker { grid-column: 2; width: 100%; }
+	.rp-pickscreen.has-rules .rp-picker .rp-pet.rp-full { --cw: clamp(108px, calc((100vw - 500px) / 6.6), 168px); }
+	.rp-pickscreen.has-rules .rp-opt { max-width: none; }
+}
+/* the end: the table stays in sight, painted; the winner's Pets as their cards */
+.rp-end-bg { background: rgba(31, 27, 46, .3); align-items: flex-end; padding-bottom: max(16px, 5vh); }
+.rp-end { max-width: 640px; gap: 8px; animation: rp-end-in .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+.rp-end h3 { position: relative; z-index: 0; font-size: clamp(30px, 5vh, 46px); font-weight: 700; padding: 2px 44px; }
+.rp-end h3::before { content: ''; position: absolute; inset: -4px 0; z-index: -1; background: #cfc9da; -webkit-mask: url('../art/ui/stroke1.svg') center / 100% 100% no-repeat; mask: url('../art/ui/stroke1.svg') center / 100% 100% no-repeat; }
+.rp-end.won h3::before { background: linear-gradient(90deg, #ff8a80, #ffb65c, #ffe066, #8be29f, #8ec3ff, #cda6f5); }
+.rp-end-pets { display: flex; justify-content: center; align-items: flex-end; min-height: 0; padding: 6px 0 2px; }
+.rp-end-pets:empty { display: none; }
+.rp-end-pet { width: clamp(72px, 15vh, 132px); aspect-ratio: 716 / 1000; margin: 0 -6px; border-radius: 9px; border: 3px solid var(--ink); background: var(--card) center / cover no-repeat; box-shadow: 0 5px 0 rgba(31, 27, 46, .85), 0 0 0 6px color-mix(in srgb, var(--hue) 60%, transparent); rotate: var(--tilt, 0deg); display: flex; align-items: center; justify-content: center; animation: rp-end-pet .45s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: calc(.15s + var(--i, 0) * .12s); }
+.rp-end-pet svg { width: 80%; height: auto; }
+.rp-end-stars { font-size: 22px; font-weight: 700; background: var(--ink); border-radius: 12px 16px 12px 16px; padding: 3px 16px; }
+@keyframes rp-end-in { from { translate: 0 40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes rp-end-pet { from { translate: 0 30px; scale: .6; opacity: 0; } to { translate: 0 0; scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rp-end, .rp-end-pet { animation: none; } }
+html[data-text="1"] .rp-end-stars, html[data-text="2"] .rp-end-stars { font-size: calc(22px * var(--ts)); }

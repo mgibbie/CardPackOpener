@@ -500,6 +500,53 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- THE FRONT OF THE GAME, THE TEAM PICKER, THE END (polish step 9)
+	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		await t.ready(); await sleep(500);
+		const home = await t.page.evaluate(async () => {
+			const b = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+			const logo = q('.rp-logo'), cards = all('.rp-home .rp-hero-card'), btns = all('.rp-menu .btn'), hero = b(q('.rp-home-hero')), menu = b(q('.rp-menu'));
+			const url = (el) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(el).backgroundImage) || [])[1];
+			const loaded = await Promise.all(cards.map((c) => new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = url(c); })));
+			return { logo: logo.textContent, logoPx: parseFloat(getComputedStyle(logo).fontSize), logoFont: getComputedStyle(logo).fontFamily, label: logo.getAttribute('aria-label'), cards: cards.length, loaded: loaded.filter(Boolean).length, cardW: Math.round(b(cards[0]).width), btns: btns.length, beside: menu.left >= hero.right - 2, under: menu.top >= hero.bottom - 2, oneCol: new Set(btns.map((x) => Math.round(b(x).left))).size === 1, allIn: btns.every((x) => { const r = b(x); return r.left >= 0 && r.right <= innerWidth + 1; }) && b(logo).left >= -2 && b(logo).right <= innerWidth + 2, fits: document.querySelector('.rp-screen').scrollHeight <= document.querySelector('.rp-screen').clientHeight + 1, hscroll: document.documentElement.scrollWidth > innerWidth + 1, barTitle: getComputedStyle(q('.rp-top .rp-title')).visibility, firstH: Math.round(b(btns[0]).height), secondH: Math.round(b(btns[1]).height) };
+		});
+		A(home.logo.replace(/\s+/g, ' ') === 'Rainbow Pets' && home.label === 'Rainbow Pets' && /m6x11/.test(home.logoFont) && home.logoPx >= (phone ? 40 : 80) && home.barTitle === 'hidden', `${w} x ${hh}: the front of the game says its name big, in the pixel font (the little name in the bar steps aside)`, home);
+		A(home.cards === 6 && home.loaded === 6 && home.cardW >= (phone ? 60 : 150), `${w} x ${hh}: six of the maker's cards, big (${home.cardW}px each), loaded`, home);
+		A(home.btns === 7 && home.allIn && !home.hscroll && (phone ? home.under : home.beside && home.oneCol && home.fits && home.firstH > home.secondH), phone ? 'a phone: the buttons are under the cards, all across the screen, no sideways scroll' : 'a desktop: the 7 buttons are one column beside the cards, the first one the biggest, all on screen with no scrolling', home);
+		// the team picker: the maker's whole cards
+		await t.click('.b-quick'); await sleep(500);
+		const pk = await t.page.evaluate(async () => {
+			const b = (e) => e.getBoundingClientRect(), all = (s) => [...document.querySelectorAll(s)], cards = all('.rp-picker .rp-pet');
+			const url = (el) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(el).backgroundImage) || [])[1];
+			const loaded = await Promise.all(cards.map((c) => new Promise((res) => { const u = url(c); if (!u) return res(false); const i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; })));
+			const rules = document.querySelector('.rp-pickscreen > .rp-panel'), grid = document.querySelector('.rp-picker');
+			return { n: cards.length, full: cards.filter((c) => c.classList.contains('rp-full')).length, loaded: loaded.filter(Boolean).length, w: Math.round(b(cards[0]).width), ratio: +(b(cards[0]).width / b(cards[0]).height).toFixed(2), labels: cards.map((c) => c.getAttribute('aria-label')), pressed: cards.map((c) => c.getAttribute('aria-pressed')).join(), rulesLeft: b(rules).right <= b(grid).left + 2, rows: new Set(cards.map((c) => Math.round(b(c).top / 30))).size, barTitle: getComputedStyle(document.querySelector('.rp-top .rp-title')).visibility, hscroll: document.documentElement.scrollWidth > innerWidth + 1, start: document.querySelector('.b-start').disabled };
+		});
+		A(pk.n === 12 && pk.full === 12 && pk.loaded === 12 && pk.w >= (phone ? 100 : 130) && Math.abs(pk.ratio - 0.716) < 0.03 && !pk.hscroll && pk.barTitle === 'visible', `${w} x ${hh}: the team is picked from the maker's 12 whole cards (${pk.w}px wide, in the shape of a card, loaded)`, pk);
+		A(pk.labels.every((x) => /^.+ by .+: (red|orange|yellow|green|blue|purple|white|black) \+ .+\. Powers: /.test(x)) && pk.pressed === Array(12).fill('false').join() && pk.start && (phone ? pk.rows === 4 : pk.rows === 2 && pk.rulesLeft), phone ? 'a phone: 4 rows of 3; each card is named for a screen reader (its swatches, blend and powers)' : 'a desktop: 2 rows of 6 with the rules of the match down the left; each card is named for a screen reader (its swatches, blend and powers)', { rows: pk.rows, rulesLeft: pk.rulesLeft, label: pk.labels[0] });
+		await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-picker .rp-pet')]; c[1].click(); });
+		await sleep(150);
+		const pk2 = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-picker .rp-pet')], s = c[1]; return { sel: s.classList.contains('is-sel'), order: s.querySelector('.rp-order') && s.querySelector('.rp-order').textContent, orderShown: s.querySelector('.rp-order') && getComputedStyle(s.querySelector('.rp-order')).display !== 'none', pressed: s.getAttribute('aria-pressed'), label: s.getAttribute('aria-label'), count: document.querySelector('.rp-pickbar .rp-banner').textContent }; });
+		A(pk2.sel && pk2.order === '1' && pk2.orderShown && pk2.pressed === 'true' && /Picked, number 1/.test(pk2.label) && /^1 of 6 picked/.test(pk2.count), 'a card picked: it wears its number, says so, and is counted', pk2);
+		await t.page.evaluate(() => document.querySelector('.b-random').click()); await sleep(150);
+		A(await t.page.evaluate(() => document.querySelectorAll('.rp-picker .rp-pet.is-sel .rp-order').length === 6 && !document.querySelector('.b-start').disabled), 'Random picks 6: Start is ready');
+		// the end: the table stays in sight, painted; the winner's Pets as their cards
+		await start(t); await sleep(300);
+		await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, P = g.R.playerOf(S, 'a'); for (const [u, c] of [['a1', 'G'], ['a2', 'B']]) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } S.canvas[c] = [u]; } g.refresh(); await g.act({ t: 'move', pet: 'a0' }); });
+		A(await waitFor(() => t.has('.rp-end'), 6000), 'my third Pet reaches the Canvas: the end is shown');
+		await sleep(900);
+		const end = await t.page.evaluate(() => {
+			const m = document.querySelector('.rp-end'), bg = document.querySelector('.rp-end-bg'), pets = [...m.querySelectorAll('.rp-end-pet')], r = m.getBoundingClientRect(), cv = document.querySelector('.rp-canvas').getBoundingClientRect();
+			const alpha = +(/rgba\([^)]*,\s*([\d.]+)\)/.exec(getComputedStyle(bg).backgroundColor) || [0, 1])[1];
+			return { title: m.querySelector('h3').textContent, won: m.classList.contains('won'), role: m.getAttribute('role'), pets: pets.map((p) => p.dataset.uid).sort().join(), pics: pets.filter((p) => /art\/pets\/p\d+(_2)?\.webp/.test(p.style.backgroundImage)).length, petW: pets[0] ? Math.round(pets[0].getBoundingClientRect().width) : 0, named: pets.every((p) => p.getAttribute('role') === 'img' && (p.getAttribute('aria-label') || '').length > 4), alpha, stains: [...document.querySelectorAll('.rp-cspot')].filter((s) => s.querySelector('.rp-stain')).length, inWin: r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && r.top >= 0, canvasSeen: Math.round(Math.max(0, Math.min(cv.bottom, r.top) - cv.top)), again: !!m.querySelector('.b-again'), menu: !!m.querySelector('.b-menu-end'), mood: document.body.dataset.mood };
+		});
+		A(end.title === 'You win!' && end.won && end.role === 'dialog' && end.inWin && end.again && end.menu && end.mood === 'won', `${w} x ${hh}: the end says "You win!" on a rainbow stroke, a dialog on the screen, with Play again and Main menu`, end);
+		A(end.pets === 'a0,a1,a2' && end.pics === 3 && end.petW >= 60 && end.named, 'it shows my 3 Pets that are on the Canvas, as their own cards, each named', end);
+		A(end.stains === 6 && end.alpha <= 0.35 && (phone || end.canvasSeen >= 150), 'the table stays in sight behind it, painted: every Canvas spot has its color on it', end);
+		A(!t.errors.length, `${w} x ${hh}: the front, the picker, the end: no page errors`, t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- FOR EVERY PAINTER (polish step 8): said as well as shown; the painter's own Options
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
