@@ -79,6 +79,9 @@ const tokens = {};
 for (const n of ['alice', 'bob', 'carol']) tokens[n] = (await call('register', { username: n, password: 'rpets-e2e-pass' })).token;
 for (const [a, b] of [['alice', 'bob'], ['bob', 'alice'], ['alice', 'carol'], ['carol', 'alice']]) await call('add-friend', { username: b }, tokens[a]);
 A(tokens.alice && tokens.bob && tokens.carol, 'three real accounts; alice is friends with bob and with carol');
+// OWN IT TO PLAY IT (owner, 2026-12-10; server/rpcol.mjs): the server takes a team only if the ACCOUNT owns its Pets. bob has
+// opened Cosmo, Lightning Ball and Crinkle (written to his account here as his packs would have); alice and carol have the starters.
+sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?)').run('rpcol:bob', JSON.stringify({ rev: 1, g: { 'p13:0': 1, 'p18:0': 1, 'p26:0': 1 }, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now() }), Date.now());
 const stateOf = async (n) => (await call('state', {}, tokens[n])).state || { username: n };
 
 let browser;
@@ -214,6 +217,35 @@ try {
 		A(await waitFor(() => alice.page.evaluate(() => { const V = window.__rpets.view(); return V && V.players[2].out && !V.over; }), 15000), 'bob leaves: he is out, and the match goes on (his computer partner plays on)');
 		A(!alice.errors.length && !bob.errors.length, 'no page errors (Tag-Team online)', [...alice.errors, ...bob.errors].slice(0, 3));
 		await alice.ctx.close(); await bob.ctx.close();
+	}
+	// ---------------- THE COLLECTION IS ON THE ACCOUNT (server/rpcol.mjs; owner 2026-12-10: "ownership cant be device only")
+	{
+		const rowOf = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
+		{ const seq = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; }   // (the server's dice)
+		const carol = await open('carol', '/rainbowpets/');
+		A(await carol.ready(), 'carol: the page is ready (signed in)');
+		await carol.page.evaluate(() => { window.__rpPackSpeed = 0.1; window.__rpets.packs(); });
+		await carol.click('.b-pack-open');
+		A(await waitFor(() => carol.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3 && window.__rpets.col().opened === 1), 8000), 'carol opens her free pack: the server answers with 3 cards');
+		const acct = rowOf('rpcol:carol');
+		A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:2'] === 1 && acct.free === true, 'they are on her ACCOUNT, as the server rolled them', acct && acct.g);
+		// she builds a team with her new Pet; that goes to the account too
+		await carol.page.evaluate(() => { window.__rpets.teams(); document.querySelector('.b-team-new').click(); for (const id of ['p11', 'p1', 'p3', 'p4', 'p5', 'p6']) document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); document.querySelector('.b-build-done').click(); });
+		A(await waitFor(() => { const r = rowOf('rpcol:carol'); return !!(r && r.kit && r.kit.teams.length === 1 && r.kit.teams[0].pets.join() === 'p11,p1,p3,p4,p5,p6'); }, 8000), 'and the team she builds');
+		// ANOTHER DEVICE (this one, with its Rainbow Pets save gone): signing in is all it takes
+		await carol.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); });
+		await carol.page.reload({ waitUntil: 'domcontentloaded' });
+		A(await carol.ready(), 'carol on a device that has never seen her cards: the page is ready');
+		const back = await waitFor(() => carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return c.opened === 1 && c.counts['p11:1'] === 1 && c.counts['p11:2'] === 1 && c.pets.includes('p11') && g.savedTeams().length === 1; }), 12000);
+		const seen = await carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return { opened: c.opened, pets: c.pets.length, free: c.free, teams: g.savedTeams().map((t) => t.pets.join()), tile: (document.querySelector('.b-packs') || {}).textContent, teamsTile: (document.querySelector('.b-teams') || {}).textContent }; });
+		A(back && !seen.free && seen.pets === 7 && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', 'her cards and her team are there (7 Pets; the free pack is not offered a second time)', seen);
+		A(/7 of 12 Pets/.test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
+		// online: the lobby takes her new Pet (the server knows she owns it); bob, who does not, is refused it by the server
+		const mine = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.carol), his = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.bob);
+		A(mine.lobby && mine.lobby.id && /Narbubble is not yours yet/.test(his.error || ''), 'online, the server takes Narbubble in carol\'s team and refuses him in bob\'s (he has not opened him)', [mine.error, his.error]);
+		if (mine.lobby) await call('rpvp-leave', { pv: 1, id: mine.lobby.id }, tokens.carol);
+		A(!carol.errors.length, 'no page errors (the collection on the account)', carol.errors.slice(0, 3));
+		await carol.ctx.close();
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 finally { if (browser) await browser.close(); server.close(); }

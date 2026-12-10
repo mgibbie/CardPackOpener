@@ -34,16 +34,21 @@ export const pathCleared = () => { const c = (readSave().path || {}).cleared; re
 export const markCleared = (id) => { const c = pathCleared(); if (!c.includes(id)) c.push(id); return write({ path: { cleared: c } }); };
 export const lastTeam = () => { const t = readSave().team; return Array.isArray(t) ? t.filter((x) => typeof x === 'string').slice(0, 6) : []; };
 export const saveTeam = (t) => write({ team: t.slice(0, 6) });
-/** This device's own name in the collection's ledger (collection.js): made once, kept with the save. */
-export function device() { let d = readSave().dev; if (typeof d !== 'string' || !/^[a-z0-9]{6,24}$/.test(d)) { d = 'd' + Math.floor(Math.random() * 36 ** 6).toString(36).padStart(6, '0') + (Date.now() % 36 ** 4).toString(36).padStart(4, '0'); write({ dev: d }); } return d; }
-/** The cards this painter owns: the ledger collection.js keeps (null: nothing opened yet; the starters are owned anyway). */
-export const collection = () => readSave().col || null;
-export const setCollection = (L) => write({ col: L });
+// THE COLLECTION IS ON THE ACCOUNT (owner, 2026-12-10; server/rpcol.mjs). What is kept here is only what the server last
+// told this device about one account, to draw with before the server answers: { user, col }. It is never sent back.
+// (A save made between PRs 1816 and this one may hold a `col` key: a collection the device kept by itself. It is
+// left where it is and no longer read.)
+export const acct = () => { const a = readSave().acct; return a && typeof a === 'object' && typeof a.user === 'string' ? a : null; };
+export const setAcct = (a) => write({ acct: a });
 /** The painter's saved teams (teams.js) and the finish each Pet wears: as written; teams.js makes them safe when they are read. */
 export const teams = () => { const t = readSave().teams; return Array.isArray(t) ? t : []; };
-export const setTeams = (list) => write({ teams: list });
+export const setTeams = (list) => write({ teams: list, kitAt: Date.now() });
 export const wear = () => readSave().wear || {};
-export const setWear = (w) => write({ wear: w });
+export const setWear = (w) => write({ wear: w, kitAt: Date.now() });
+/** When the teams or the finishes worn were last changed by the painter (0: never): the newer copy wins on the account (server/rpcol.mjs). */
+export const kitAt = () => +readSave().kitAt || 0;
+/** The account's newer teams and finishes, taken whole (with ITS time, not now). */
+export const setKit = (k) => write({ teams: k.teams, wear: k.wear, kitAt: k.at });
 /** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
 export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
 export const setLook = (patch) => write({ look: { ...look(), ...patch } });
