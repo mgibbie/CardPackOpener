@@ -20,17 +20,20 @@
 	<meta name="twitter:title" content="Rainbow Pets — Magepunk">
 	<meta name="twitter:image" content="https://www.michaelgibalerio.com/site/og/rainbowpets.jpg?v=1">
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="theme-color" content="#2b2340">
+	<meta name="theme-color" content="#efe7d6">
 	<link rel="preload" href="../micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
-	<!-- Micatro's look (palette, buttons, panels, popups), then the Rainbow Pets table -->
+	<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- the kit (buttons and their sounds), the Rainbow Pets table, then its own look: a paint studio -->
 	<link rel="stylesheet" href="../micatro/css/micatro.css">
-	<link rel="stylesheet" href="css/rainbowpets.css">
+	<link rel="stylesheet" href="css/rainbowpets.css?v=2">
+	<link rel="stylesheet" href="css/studio.css?v=1">
 </head>
 <body>
+	<div class="rp-studio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 	<canvas id="bg" aria-hidden="true"></canvas>
 	<div id="app"></div>
 	<div class="loading" id="boot-loading">Rainbow Pets…</div>
-	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Rainbow Pets needs JavaScript.</p></noscript>
+	<noscript><p style="color:#1f1b2e;padding:20px;font-family:sans-serif">Rainbow Pets needs JavaScript.</p></noscript>
 	<script type="module" src="js/main.js"></script>
 	<script type="module" src="/site/topbar.js"></script>
 	<script type="module" src="/site/zoomfix.js"></script>

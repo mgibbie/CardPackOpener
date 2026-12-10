@@ -17,7 +17,6 @@ import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
 import { askText } from '/site/osk.js';
 import { spatialNext } from '/poketactica/js/nav.js';
-import { Background, C as BGC, hex } from '../../micatro/js/ui/gl.js';
 import { sound } from '../../micatro/js/ui/sound.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
@@ -34,7 +33,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const btn = (label, cls, fn) => { const b = h('button', 'btn ' + cls, label); b.type = 'button'; b.addEventListener('click', (e) => { sound.play('button'); fn(e); }); return b; };
 const CN = R.COLOR_NAME, CH = R.COLOR_HEX;
 let net = null;
-let bg = null;
+// The studio's mood (css/studio.css): which paint is on the table says whose turn it is, and how the match ended.
+const mood = (m) => { document.body.dataset.mood = m; };
+/** A color's name in a sentence: a dot of the paint, then the word in ink. */
+const cword = (hex, word) => `<b class="rp-cword" style="--c:${esc(hex)}"><i></i>${esc(word)}</b>`;
 
 // ------------------------------------------------------------------ the state of the page
 // M: the match on the table. { kind: 'local' | 'online' | 'replay' | 'spectate', V (the view drawn), seat (mine),
@@ -193,7 +195,7 @@ const screen = (title, kids = [], right = []) => {
 // ------------------------------------------------------------------ menu
 function menu() {
 	M = null; sel = null; stopPublisher(); stopOnline();
-	if (bg) bg.set({ new_colour: hex('3b2d5c'), special_colour: BGC.GOLD, contrast: 1.3 });
+	mood('menu');
 	const run = SV.loadRun(), st = SV.stats();
 	const m = h('div', 'rp-menu');
 	if (run) m.appendChild(btn('▶ Continue<small>your match on this device</small>', 'green b-resume', () => resumeLocal(run)));
@@ -403,7 +405,7 @@ function startFlight(V, e) {
 	const ms = throwMs();
 	flightUntil = Date.now() + ms; flownN = V.n;
 	const old = document.querySelector('.rp-flight'); if (old) old.remove();
-	const tgt = V.pets[e.to], b = h('div', 'rp-flight', `<span>${esc(seatName(V, e.seat))}'s ${esc(petName(V, e.uid))} throws <b style="color:${CH[e.c]}">${CN[e.c]}</b> at ${esc(tgt ? whose(V, e.to) + ' ' + tgt.name : 'a Pet')}…</span><i></i>`);
+	const tgt = V.pets[e.to], b = h('div', 'rp-flight', `<span>${esc(seatName(V, e.seat))}'s ${esc(petName(V, e.uid))} throws ${cword(CH[e.c], CN[e.c])} at ${esc(tgt ? whose(V, e.to) + ' ' + tgt.name : 'a Pet')}…</span><i></i>`);
 	b.lastChild.style.animationDuration = ms + 'ms';
 	document.body.appendChild(b);
 	sound.play('whoosh1');
@@ -547,7 +549,7 @@ function render(V) {
 	fitCanvas(); fitHand();
 	if (keepScroll) T.scrollTop = keepScroll;
 	if (M.kind === 'replay') app.appendChild(replayBar());
-	if (bg) bg.set(V.over ? { new_colour: iWon(V) ? BGC.GOLD : hex('3a2430'), special_colour: BGC.GREEN, contrast: 1.8 } : V.cur === V.me ? { new_colour: hex('3b2d5c'), special_colour: BGC.GREEN, contrast: 1.4 } : { new_colour: hex('2c2a45'), special_colour: BGC.BLUE, contrast: 1.1 });
+	mood(V.over ? (playing() && iWon(V) ? 'won' : 'over') : V.cur === V.me ? 'me' : 'rival');
 	restoreFocus();
 	if (M.kind === 'local' || M.kind === 'online') choiceAsk(V);
 	playFx(V);
@@ -681,7 +683,7 @@ function infoHtml(V) {
 	if (!u || !V.pets[u]) return colorGuide(V);
 	const p = V.pets[u], d0 = R.petById(p.id), d = p.f && d0.alt ? d0.alt : d0;
 	return `<h4>${esc(p.name)}${p.hidden ? ' <span class="muted">(hidden)</span>' : ''}</h4><div class="muted">by ${esc(p.by)} · ${esc(seatName(V, p.owner))}</div>${cardUrl(p.id, p.f) ? `<img class="rp-card-img" src="${cardUrl(p.id, p.f)}" alt="${esc(p.name)}: its card" draggable="false">` : ''}
-		<div>Innate swatches: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Blend now: ${p.colors.map((c) => CN[c]).join(' + ')} = <b style="color:${esc(p.hue)}">${esc(p.shade)}</b></div>
+		<div>Innate swatches: ${p.printed.map((c) => CN[c]).join(' + ')}</div><div>Blend now: ${p.colors.map((c) => CN[c]).join(' + ')} = ${cword(p.hue, p.shade)}</div>
 		<div class="muted">${spotsOf(p).length > 1 ? 'Two secondaries: it can go to the ' + spotsOf(p).map((c) => CN[c]).join(' or ') + ' spot.' : spotsOf(p).length ? 'It can go to the ' + CN[spotsOf(p)[0]] + ' spot.' : 'No Canvas spot is that blend.'}</div>${powersHtml(V, p, d0)}${d.blurb ? '<div class="muted">' + esc(d.blurb) + '</div>' : ''}`;
 }
 const TYPE_NAME = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
@@ -744,7 +746,7 @@ function newspaperAsk(V) {
 	const me = V.players.find((p) => p.seat === V.me), news = me && me.hand && me.hand.find((c) => c.c === 'N');
 	const pd = V.pending, tgt = V.pets[pd.to];
 	const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal');
-	m.append(h('h3', '', 'A throw is coming!'), h('div', '', `${esc(seatName(V, pd.by))} threw <b style="color:${CH[pd.c]}">${CN[pd.c]}</b> at ${esc(whose(V, pd.to))} ${esc(tgt ? tgt.name : 'Pet')}.`));
+	m.append(h('h3', '', 'A throw is coming!'), h('div', '', `${esc(seatName(V, pd.by))} threw ${cword(CH[pd.c], CN[pd.c])} at ${esc(whose(V, pd.to))} ${esc(tgt ? tgt.name : 'Pet')}.`));
 	const row = h('div', 'rp-row');
 	const done = (a) => { clearTimeout(newsTimer); newsTimer = null; bgEl.remove(); doAct(a); };
 	if (news) row.appendChild(btn('Not so fast! 📰', 'red big b-paper', () => done({ t: 'paper', card: news.id })));
@@ -1024,16 +1026,12 @@ function onAction(action, o = {}) {
 
 // ------------------------------------------------------------------ boot
 window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; } };
-let last = performance.now() / 1000;
-function frame() { requestAnimationFrame(frame); const now = performance.now() / 1000, dt = Math.min(0.1, now - last); last = now; if (bg) bg.draw(now, dt); }
 (async function boot() {
-	try { bg = new Background(document.getElementById('bg')); } catch (e) { bg = null; }
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
 	document.getElementById('boot-loading').remove();
 	// (a signed-in player's wallet is the account's: stars won on another device show here from the start)
 	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(() => { const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars(); }).catch(() => {});
-	requestAnimationFrame(frame);
 	window.__rpetsInput = startInput({ onAction, pad: true });
 	addEventListener('pointerdown', () => { padUsed = false; for (const e of document.querySelectorAll('[data-focus]')) e.removeAttribute('data-focus'); }, true);
 	if (MODE === 'replay') startReplay();
