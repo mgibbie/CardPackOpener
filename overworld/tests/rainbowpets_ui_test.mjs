@@ -108,7 +108,7 @@ try {
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		A(await t.ready(), 'the page boots as a guest');
 		const labels = await t.page.evaluate(() => [...document.querySelectorAll('.rp-menu .btn')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-		A(labels.length === 8 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Packs.*free/.test(labels[4]) && /^Replays/.test(labels[5]) && /^How to Play/.test(labels[6]) && /^Options/.test(labels[7]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Packs (the first one free), Replays, How to Play, Options', labels);
+		A(labels.length === 10 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Packs.*free/.test(labels[4]) && /^Collection.*6 of 36 cards/.test(labels[5]) && /^Gallery/.test(labels[6]) && /^Replays/.test(labels[7]) && /^How to Play/.test(labels[8]) && /^Options/.test(labels[9]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Packs (the first one free), Collection, Gallery, Replays, How to Play, Options', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		// (polish, 2026-12-09: the menu shows the maker's own cards, not creatures drawn in code)
 		const hero = await t.page.evaluate(async () => { const cs = [...document.querySelectorAll('.rp-hero .rp-hero-card')]; const ok = await Promise.all(cs.map((c) => new Promise((res) => { const u = (/url\("?([^")]+)"?\)/.exec(c.style.backgroundImage) || [])[1], i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; }))); return { n: cs.length, ok: ok.filter(Boolean).length, svg: document.querySelectorAll('.rp-hero svg').length, names: cs.map((c) => c.title) }; });
@@ -500,6 +500,87 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- THE COLLECTION AND THE GALLERY (owner, 2026-12-10)
+	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		await t.ready(); await sleep(300);
+		const tag = `${w} x ${hh}: `;
+		// a painter some packs in: 3 Plain + 1 Glossy Narbubble, a Rainbow Palee, 3 Glossy Cosmo, 3 Plain Sunset (1 a starter), a Glossy Mia
+		await t.page.evaluate(() => { localStorage.removeItem('magepunk_stars_v1'); localStorage.setItem('magepunk_rpets_v1', JSON.stringify({ dev: 'devtest1', col: { g: { devtest1: { 'p11:0': 3, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 } } } })); window.__rpets.menu(); });
+		await sleep(200);
+		A(await t.page.evaluate(() => /11 of 36 cards/.test(document.querySelector('.b-collection').textContent) && /every card/.test(document.querySelector('.b-gallery').textContent)), tag + 'the menu has Collection (how far it is) and Gallery');
+		await t.click('.b-collection'); await sleep(500);
+		const col = await t.page.evaluate(() => {
+			const tiles = [...document.querySelectorAll('.rp-coltile')], T = (id) => document.querySelector(`.rp-coltile[data-pet="${id}"]`), pips = (id) => [...T(id).querySelectorAll('.rp-pip')].map((x) => x.textContent).join('|');
+			return { n: tiles.length, missing: tiles.filter((x) => x.classList.contains('is-missing')).map((x) => [x.dataset.pet, x.querySelector('.rp-coltile-name').textContent, x.getAttribute('aria-label')]), head: document.querySelector('.rp-colhead').textContent, bar: document.querySelector('.rp-colbar').getAttribute('aria-label'), p11: pips('p11'), p12: pips('p12'), p13: pips('p13'), p1: pips('p1'), faces: { p11: T('p11').querySelector('.rp-face').dataset.card, p12: T('p12').querySelector('.rp-face').dataset.card, p1: T('p1').querySelector('.rp-face').dataset.card }, fuse: tiles.filter((x) => x.querySelector('.rp-badge')).map((x) => x.dataset.pet).sort().join(), label: T('p11').getAttribute('aria-label'), perRow: tiles.filter((x) => x.offsetTop === tiles[0].offsetTop).length, hscroll: document.documentElement.scrollWidth > innerWidth + 1, w: Math.round(tiles[0].getBoundingClientRect().width) };
+		});
+		A(col.n === 12 && col.missing.length === 3 && col.missing.map((x) => x[0]).sort().join() === 'p18,p26,p41' && col.missing.every((x) => x[1] === '???' && /do not own yet/.test(x[2])) && /9 of 12 Pets · 11 of 36 cards · 17 cards in all/.test(col.head) && col.bar === '11 of 36 cards', tag + 'the Collection: the 12 Pets, the 3 not owned as grey shapes with no name; 9 Pets, 11 of 36 cards, 17 cards in all', col);
+		A(col.p11 === '×3|×1|' && col.p12 === '||×1' && col.p13 === '|×3|' && col.p1 === '×1||' && col.faces.p11 === 'p11:1' && col.faces.p12 === 'p12:2' && col.faces.p1 === 'p1:0' && col.label === 'Narbubble: 3 Plain, 1 Glossy' && col.fuse === 'p10,p11,p13', tag + 'each Pet shows its best finish and how many of each it has; the ones with 3 of a card say "fuse!"', col);
+		A(col.perRow === (phone ? 3 : 6) && !col.hscroll && col.w >= (phone ? 96 : 130), tag + (phone ? '3 across on a phone' : '6 across on a desktop') + ', no sideways scroll', col);
+		const tabs = await t.page.evaluate(() => { const n = () => document.querySelectorAll('.rp-coltile').length; document.querySelector('.b-col-mine').click(); const mine = n(); document.querySelector('.b-col-missing').click(); const miss = n(); const pressed = document.querySelector('.b-col-missing').getAttribute('aria-pressed'); document.querySelector('.rp-coltile').click(); const dlg = !!document.querySelector('.rp-detail-bg'); const toast = document.querySelector('.rp-toast'); document.querySelector('.b-col-all').click(); return { mine, miss, pressed, dlg, toast: toast && toast.textContent, all: n() }; });
+		A(tabs.mine === 9 && tabs.miss === 3 && tabs.pressed === 'true' && !tabs.dlg && /comes in packs/.test(tabs.toast || '') && tabs.all === 12, tag + 'Mine shows the 9, Not yet the 3 (a Pet not owned opens nothing: it says it comes in packs)', tabs);
+		// one Pet's cards
+		await t.click('.rp-coltile[data-pet="p11"]'); await sleep(300);
+		const det = () => t.page.evaluate(() => { const m = document.querySelector('.rp-detail'); if (!m) return null; const rows = [...m.querySelectorAll('.rp-finrow')], r = m.getBoundingClientRect(); return { role: m.getAttribute('role'), label: m.getAttribute('aria-label'), h3: m.querySelector('h3').textContent, face: m.querySelector('.rp-face').dataset.card, bg: m.querySelector('.rp-face').style.backgroundImage, born: m.querySelector('.rp-face').classList.contains('is-born'), words: m.querySelector('.rp-detail-words').textContent, rows: rows.map((x) => x.textContent.replace(/\s+/g, ' ').trim()), sell: [...m.querySelectorAll('.b-sell')].map((b) => b.textContent), fuse: [...m.querySelectorAll('.b-fuse')].map((b) => b.textContent), disabled: [...m.querySelectorAll('.rp-finpick')].map((b) => b.disabled), ask: (m.querySelector('.rp-detail-ask') || {}).textContent || null, flip: (m.querySelector('.b-flip') || {}).textContent || null, inWin: r.left >= 0 && r.right <= innerWidth + 1, counts: window.__rpets.col().counts, stars: window.__rpets.wallet(), shownStars: document.getElementById('rp-stars').textContent }; });
+		const d0 = await det();
+		A(d0 && d0.role === 'dialog' && d0.label === 'Narbubble: your cards' && d0.h3 === 'Narbubble' && d0.face === 'p11:1' && /by Hailey/.test(d0.words) && /Electric Force Field/.test(d0.words) && /yellow \+.*blue = Green/.test(d0.words) && d0.inWin, tag + 'Narbubble opens her card: big, in her best finish, with who drew her, her blend and her powers', d0);
+		A(d0.sell.join() === 'Sell 1 · 3 ★' && d0.fuse.join() === 'Fuse 3 → Glossy' && /Glossy\s*×1\s*2 more to fuse/.test(d0.rows[1]) && /Rainbow\s*none yet/.test(d0.rows[2]) && d0.disabled.join() === 'false,false,true', tag + '3 Plain: one can be sold, or the 3 fused; 1 Glossy: nothing to sell, 2 more to fuse; no Rainbow yet', d0);
+		// a sale is asked about, every time
+		await t.click('.b-sell-0'); await sleep(200);
+		const a1 = await det();
+		A(/Sell 1 extra Plain Narbubble for 3 ★\? You keep 2\./.test(a1.ask) && a1.counts['p11:0'] === 3 && a1.stars === 0, tag + 'Sell asks first: "Sell 1 extra Plain Narbubble for 3 ★? You keep 2." (nothing is sold yet)', a1);
+		await t.click('.b-ask-no'); await sleep(200);
+		const a2 = await det();
+		A(!a2.ask && a2.counts['p11:0'] === 3 && a2.stars === 0, tag + '"Keep them": nothing is sold');
+		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes'); await sleep(250);
+		const a3 = await det();
+		A(a3.counts['p11:0'] === 2 && a3.stars === 3 && a3.shownStars === '3' && a3.sell.join() === 'Sell 1 · 3 ★' && a3.fuse.length === 0, tag + 'sold: 2 Plain left, 3 stars in the wallet; 2 cannot be fused', a3);
+		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes'); await sleep(250);
+		const a4 = await det();
+		A(a4.counts['p11:0'] === 1 && a4.stars === 6 && a4.sell.length === 0, tag + 'sold again: the last Plain is kept (Sell is not offered for it)', a4);
+		// her other side
+		await t.click('.b-flip'); await sleep(200);
+		const fl = await det();
+		A(/Bubbleshield/.test(fl.h3) && /p11_2\.webp/.test(fl.bg) && /Show Narbubble/.test(fl.flip), tag + '"Turn over" shows her second form, Bubbleshield', fl);
+		await t.click('.b-detail-done'); await sleep(200);
+		A(await t.page.evaluate(() => !document.querySelector('.rp-detail-bg') && [...document.querySelector('.rp-coltile[data-pet="p11"]').querySelectorAll('.rp-pip')].map((x) => x.textContent).join('|') === '×1|×1|' && !document.querySelector('.rp-coltile[data-pet="p11"] .rp-badge')), tag + 'Done: the Collection shows what is left of her (and no more "fuse!")');
+		// fusing: 3 Glossy Cosmo into 1 Rainbow
+		await t.page.evaluate(() => { window.__rpets.ink.splats = 0; });
+		await t.click('.rp-coltile[data-pet="p13"]'); await sleep(300);
+		await t.click('.b-fuse-1'); await sleep(200);
+		const f1 = await det();
+		A(/Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo\? The 3 are used up\./.test(f1.ask) && f1.counts['p13:1'] === 3, tag + 'Fuse asks first: "Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo? The 3 are used up."', f1);
+		await t.click('.b-ask-yes'); await sleep(300);
+		const f2 = await det();
+		A(!f2.counts['p13:1'] && f2.counts['p13:2'] === 1 && f2.face === 'p13:2' && f2.stars === 6 && /Rainbow\s*×1/.test(f2.rows[2]) && await t.page.evaluate(() => window.__rpets.ink.splats >= 3 && window.__rpets.col().pets.includes('p13')), tag + 'fused: 1 Rainbow Cosmo, shown at once with paint; no Glossy left; Cosmo is still mine; it cost no stars', f2);
+		await t.click('.b-detail-done'); await sleep(200);
+		A(await t.page.evaluate(() => /9 of 12 Pets · 11 of 36 cards · 13 cards in all/.test(document.querySelector('.rp-colhead').textContent)), tag + 'the tally follows: still 11 of 36 cards (a Glossy Cosmo became a Rainbow one), 13 cards in all (2 sold, 3 fused into 1)');
+		// THE GALLERY: everything, big, whether owned or not
+		await t.click('.b-back'); await sleep(200); await t.click('.b-gallery'); await sleep(600);
+		const gal = await t.page.evaluate(async () => {
+			const all = (q) => [...document.querySelectorAll(q)], tiles = all('.rp-galtile');
+			await Promise.all(tiles.map((b) => { const i = b.querySelector('img'); i.loading = 'eager'; return i.complete && i.naturalWidth ? null : new Promise((res) => { i.onload = i.onerror = res; }); }));
+			return { n: tiles.length, pets: all('.rp-galtile.pet').length, colors: all('.rp-galtile.color').length, mats: all('.rp-galtile.mat').length, loaded: tiles.filter((b) => b.querySelector('img').naturalWidth > 100).length, first: tiles[0].getAttribute('aria-label'), crinkle: !!document.querySelector('.rp-galtile[data-item="p26"]'), forms: !!document.querySelector('.rp-galtile[data-item="p11:2"]'), heads: all('.rp-gal-h').map((x) => x.textContent.replace(/\s+/g, ' ').trim()), hscroll: document.documentElement.scrollWidth > innerWidth + 1 };
+		});
+		A(gal.n === 33 && gal.pets === 21 && gal.colors === 10 && gal.mats === 2 && gal.loaded === 33 && gal.heads.join('|') === 'The Pets 21|The Color Cards 10|The mats 2' && !gal.hscroll, tag + 'the Gallery: the 21 Pet cards (both forms), the 10 Color Cards and the 2 mats, all loaded', gal);
+		A(gal.first === 'Beeza, drawn by Kai: look at it big' && gal.crinkle && gal.forms, tag + 'each says who drew it; a Pet not owned yet (Crinkle) can be looked at all the same');
+		await t.click('.rp-galtile[data-item="p26"]'); await sleep(500);
+		const view = () => t.page.evaluate(() => { const m = document.querySelector('.rp-view'); if (!m) return null; const im = m.querySelector('.rp-view-img'), r = im.getBoundingClientRect(); return { role: m.getAttribute('role'), label: m.getAttribute('aria-label'), item: m.dataset.item, alt: im.alt, w: Math.round(r.width), h: Math.round(r.height), inWin: r.left >= 0 && r.right <= innerWidth + 1 && r.top >= -1, say: m.querySelector('.rp-view-say').textContent, btns: [...m.querySelectorAll('.btn')].map((b) => b.textContent) }; });
+		const v0 = await view();
+		A(v0 && v0.role === 'dialog' && v0.label === 'Crinkle' && v0.alt === 'Crinkle' && v0.h >= (phone ? 300 : 600) && v0.inWin && /by /.test(v0.say) && /Switchmo/.test(v0.say) && / of 33/.test(v0.say) && v0.btns.join('|') === '◀ Before|Next ▶|Close', tag + `a card opened: Crinkle as big as the screen lets it be (${v0 && v0.h}px tall), with who drew it and what its powers say`, v0);
+		await t.click('.b-view-next'); await sleep(250);
+		const v1 = await view();
+		await t.click('.b-view-prev'); await t.click('.b-view-prev'); await sleep(250);
+		const v2 = await view();
+		A(v1.item === 'p26:2' && /Crokle/.test(v1.label) && /transformed/.test(v1.say) && v2.item !== 'p26' && v2.item !== 'p26:2', tag + 'Next shows its second form (Crokle); Before walks back past it', [v1.item, v2.item]);
+		await t.page.evaluate(() => { for (let i = 0; i < 40 && document.querySelector('.rp-view').dataset.item !== 'p1'; i++) document.querySelector('.b-view-prev').click(); document.querySelector('.b-view-prev').click(); });
+		const v3 = await view();
+		A(v3.item === 'mpalette' && /Palette mat/.test(v3.label) && /33 of 33/.test(v3.say) && v3.inWin, tag + 'Before from the first goes round to the last (the Palette mat, 33 of 33), which fits the screen too', v3);
+		await t.click('.b-view-close'); await sleep(200);
+		A(await t.page.evaluate(() => !document.querySelector('.rp-view-bg') && !!document.querySelector('.rp-gallery')), tag + 'Close: back in the Gallery');
+		A(!t.errors.length, tag + 'the Collection and the Gallery: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- PACKS, AND OWN IT TO PLAY IT (owner, 2026-12-10)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
@@ -580,7 +661,7 @@ try {
 		});
 		A(home.logo.replace(/\s+/g, ' ') === 'Rainbow Pets' && home.label === 'Rainbow Pets' && /m6x11/.test(home.logoFont) && home.logoPx >= (phone ? 40 : 80) && home.barTitle === 'hidden', `${w} x ${hh}: the front of the game says its name big, in the pixel font (the little name in the bar steps aside)`, home);
 		A(home.cards === 6 && home.loaded === 6 && home.cardW >= (phone ? 60 : 150), `${w} x ${hh}: six of the maker's cards, big (${home.cardW}px each), loaded`, home);
-		A(home.btns === 8 && home.allIn && !home.hscroll && (phone ? home.under : home.beside && home.oneCol && home.fits && home.firstH > home.secondH && home.minis === 3 && home.miniRow === 1), phone ? 'a phone: the buttons are under the cards, all across the screen, no sideways scroll' : 'a desktop: the buttons are a column beside the cards (the first the biggest, then Packs, then the 3 small ones in a row), all on screen with no scrolling', home);
+		A(home.btns === 10 && home.allIn && !home.hscroll && (phone ? home.under : home.beside && home.oneCol && home.fits && home.firstH > home.secondH && home.minis === 3 && home.miniRow === 1), phone ? 'a phone: the buttons are under the cards, all across the screen, no sideways scroll' : 'a desktop: the buttons are a column beside the cards (the first the biggest, then Packs, Collection and Gallery, then the 3 small ones in a row), all on screen with no scrolling', home);
 		// the team picker: the maker's whole cards
 		await t.click('.b-quick'); await sleep(500);
 		const pk = await t.page.evaluate(async () => {

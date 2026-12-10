@@ -453,3 +453,68 @@ html[data-text="1"] .rp-packcard-name b, html[data-text="2"] .rp-packcard-name b
 	.rp-packcard-name .rp-badge { right: -6px; font-size: 12px; padding: 0 5px; }
 	.rp-packcard-name b { font-size: 16px; } .rp-packcard-name small { font-size: 14px; }
 }
+
+/* ---------------- THE COLLECTION AND THE GALLERY (main.js collectionScreen, cardDetail, galleryScreen, galleryView) */
+@media (min-width: 980px) and (orientation: landscape) { .rp-home .rp-menu .btn.tile:not(.wide) { font-size: clamp(18px, 2.6vh, 23px); padding: clamp(6px, 1.2vh, 12px) 8px; } .rp-home .rp-menu .btn.tile:not(.wide) small { font-size: clamp(12px, 1.6vh, 14px); } }
+.btn.red { --b: #f0554b; }
+.rp-colhead { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 18px; width: min(760px, 100%); }
+.rp-colbar { width: 100%; height: 16px; border: 3px solid var(--ink); border-radius: 10px; background: var(--card); overflow: hidden; }
+.rp-colbar i { display: block; height: 100%; background: linear-gradient(90deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0); background-size: 760px 100%; border-right: 3px solid var(--ink); }
+.rp-colgrid { display: grid; grid-template-columns: repeat(6, max-content); gap: 18px 16px; justify-content: center; width: 100%; }
+@media (max-width: 1100px) { .rp-colgrid { grid-template-columns: repeat(4, max-content); } }
+@media (max-width: 760px) { .rp-colgrid { grid-template-columns: repeat(3, max-content); gap: 14px 8px; } }
+.rp-coltile { --cw: clamp(96px, 11.2vw, 164px); position: relative; width: var(--cw); padding: 0; border: 0; background: none; font-family: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: translate .12s ease; }
+@media (max-width: 760px) { .rp-coltile { --cw: min(29vw, 132px); } }
+.rp-coltile .rp-face { border: 3px solid var(--ink); box-sizing: border-box; box-shadow: 0 5px 0 rgba(31, 27, 46, .8); }
+.rp-coltile:hover, .rp-coltile[data-focus] { translate: 0 -5px; }
+.rp-coltile[data-focus] { outline: none; box-shadow: none; } .rp-coltile[data-focus] .rp-face { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--mark); }
+.rp-coltile.is-missing .rp-face { filter: grayscale(1) brightness(.35) contrast(.6); opacity: .55; }
+.rp-coltile.is-missing .rp-face::before, .rp-coltile.is-missing .rp-face::after { content: none; }
+.rp-coltile-name { font-size: 16px; font-weight: 700; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-pips { display: flex; gap: 4px; }
+.rp-pip { min-width: 26px; height: 20px; border-radius: 10px; border: 2px solid var(--ink); font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; padding: 0 4px; box-sizing: border-box; background: var(--card); opacity: .3; }
+.rp-pip.on { opacity: 1; } .rp-pip.f1.on { background: #cfe8ff; } .rp-pip.f2.on { background: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
+.rp-coltile .rp-badge { top: -8px; right: -8px; }
+/* one Pet's cards */
+.rp-detail { max-width: min(900px, 96vw); display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: 12px 22px; align-items: start; text-align: left; max-height: 94vh; overflow-y: auto; }
+.rp-detail > .rp-row { grid-column: 1 / 3; }
+.rp-detail-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rp-detail-card .rp-face { border: 4px solid var(--ink); box-sizing: border-box; box-shadow: 0 8px 0 rgba(31, 27, 46, .85); }
+.rp-face.is-born { animation: rp-born .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes rp-born { from { scale: .5; rotate: -14deg; filter: brightness(3); } to { scale: 1; rotate: 0deg; filter: none; } }
+.rp-detail-say { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rp-detail-say h3 { font-size: 30px; }
+.rp-detail-words, .rp-view-say { font-size: 16px; line-height: 1.3; font-weight: 400; }
+.rp-detail-words .rp-power { margin-top: 5px; } .rp-blurb { font-style: italic; margin-top: 5px; }
+.rp-finlist { display: flex; flex-direction: column; gap: 6px; }
+.rp-finrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-finpick { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 170px; min-height: 40px; padding: 4px 12px; font-family: inherit; font-size: 17px; background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px 16px 12px 16px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+.rp-finpick:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.rp-finrow.is-shown .rp-finpick { box-shadow: 0 0 0 4px var(--mark), 0 3px 0 var(--ink); }
+.rp-fin-note, .rp-detail-note { font-size: 14px; }
+.rp-detail-ask { background: rgba(255, 210, 63, .28); border: 3px dashed var(--ink); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
+@media (max-width: 760px) { .rp-detail { grid-template-columns: 1fr; } .rp-detail > .rp-row { grid-column: 1; } .rp-detail-card .rp-face { width: min(52vw, 220px); } .rp-detail-say h3 { font-size: 24px; } }
+/* the Gallery */
+.rp-gallery { width: min(1180px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rp-gal-h { font-size: 24px; font-weight: 700; margin: 10px 0 0; background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0 6px; }
+.rp-galgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 14px; width: 100%; }
+.rp-galtile { width: clamp(98px, 11.6vw, 160px); padding: 0; border: 0; background: none; font-family: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: translate .12s ease, rotate .12s ease; }
+.rp-galtile.color { width: clamp(70px, 7.6vw, 104px); } .rp-galtile.mat { width: clamp(200px, 30vw, 380px); }
+@media (max-width: 760px) { .rp-galtile { width: min(29vw, 132px); } .rp-galtile.color { width: min(21vw, 92px); } .rp-galtile.mat { width: min(90vw, 380px); } }
+.rp-galtile img { width: 100%; height: auto; display: block; border-radius: 8px; border: 3px solid var(--ink); box-sizing: border-box; box-shadow: 0 5px 0 rgba(31, 27, 46, .8); background: var(--card); }
+.rp-galtile:hover, .rp-galtile[data-focus] { translate: 0 -5px; rotate: -1.5deg; }
+.rp-galtile[data-focus] { outline: none; box-shadow: none; } .rp-galtile[data-focus] img { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--mark); }
+.rp-galtile-name { font-size: 15px; font-weight: 700; line-height: 1.15; text-align: center; margin-top: 3px; } .rp-galtile small { font-size: 13px; }
+.rp-view-bg { background: rgba(31, 27, 46, .82); padding: 10px; }
+.rp-view { display: grid; grid-template-columns: auto minmax(260px, 400px); gap: 20px; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; }
+.rp-view-img { height: min(86vh, 860px); max-width: min(58vw, 640px); width: auto; object-fit: contain;   /* (as tall as the screen lets it be: a card is shown bigger than its file) */ border-radius: 16px; border: 4px solid var(--card); box-shadow: 0 10px 0 rgba(0, 0, 0, .5), 0 0 60px rgba(255, 255, 255, .15); background: var(--card); animation: rp-view-in .28s cubic-bezier(.2, 1.3, .4, 1) both; }
+.rp-view.mat { grid-template-columns: 1fr; } .rp-view.mat .rp-view-img { height: auto; width: min(94vw, 1000px); max-width: none; max-height: 62vh; }
+.rp-view-say { text-align: left; max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.rp-view-say h3 { margin: 0; font-size: 28px; font-weight: 700; } .rp-view-n { font-size: 14px; }
+.rp-view-row { justify-content: flex-start; margin-top: 6px; }
+@keyframes rp-view-in { from { scale: .9; opacity: 0; } to { scale: 1; opacity: 1; } }
+@media (max-width: 760px), (orientation: portrait) { .rp-view { grid-template-columns: 1fr; gap: 10px; justify-items: center; overflow-y: auto; max-height: 98vh; } .rp-view-img { height: min(54vh, 560px); max-width: 90vw; } .rp-view.mat .rp-view-img { width: 92vw; height: auto; } .rp-view-say { max-height: none; width: min(94vw, 460px); box-sizing: border-box; } .rp-view-say h3 { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .rp-view-img, .rp-face.is-born { animation: none; } }
+html[data-text="1"] .rp-detail-words, html[data-text="2"] .rp-detail-words, html[data-text="1"] .rp-view-say, html[data-text="2"] .rp-view-say { font-size: calc(16px * var(--ts)); }
+html[data-text="1"] .rp-finpick, html[data-text="2"] .rp-finpick { font-size: calc(17px * var(--ts)); }
+html[data-text="1"] .rp-coltile-name, html[data-text="2"] .rp-coltile-name, html[data-text="1"] .rp-galtile-name, html[data-text="2"] .rp-galtile-name { font-size: calc(15px * var(--ts)); white-space: normal; }

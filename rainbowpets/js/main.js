@@ -470,7 +470,9 @@ function menu() {
 	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'purple b-path', () => pathScreen()));
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
 	// (the studio: packs, and what they fill)
-	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile wide b-packs', () => packsScreen())); }
+	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile wide b-packs', () => packsScreen()));
+		m.appendChild(btn(`Collection<small>${pr.cards} of ${pr.ofCards} cards</small>`, 'blue tile b-collection', () => collectionScreen()));
+		m.appendChild(btn('Gallery<small>every card, big</small>', 'red tile b-gallery', () => galleryScreen())); }
 	m.appendChild(btn('Replays<small>your last matches</small>', 'grey mini b-replays', () => replaysScreen()));
 	m.appendChild(btn('How to Play<small>the rules</small>', 'grey mini b-howto', () => howTo()));
 	if (SV.learned()) { learnBtn.classList.add('mini'); m.appendChild(learnBtn); }
@@ -496,7 +498,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
-		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>Stars are won by winning matches.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>Stars are won by winning matches.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -630,6 +632,173 @@ function packsScreen(back = menu) {
 	};
 	screen('Packs', [stage, info, row]);
 	draw();
+}
+
+// ------------------------------------------------------------------ THE COLLECTION (collection.js; owner 2026-12-10)
+const TYPE_SAY = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
+const bannerWords = (b) => (!b ? 'always on' : b.length === 1 ? CN[b] : `${R.BLEND[b] || b} (${b[0] === b[1] ? '2 ' + CN[b[0]] : CN[b[0]] + ' + ' + CN[b[1]]})`);
+/** A Pet's card in words: who drew it, its swatches and blend, its powers. d: the Pet's data, or its second form's. */
+function petWords(p, d) {
+	const m = R.mix(d.c[0], d.c[1]);
+	return `<div class="muted">by ${esc(p.by)}</div><div>${d.c.map((c) => dot(c) + ' ' + CN[c]).join(' + ')} = <b>${esc(m.name || '?')}</b></div>`
+		+ (d.powers || []).map((x) => `<div class="rp-power"><b>${esc(x.name)}</b> <span class="muted">${TYPE_SAY[x.type] || ''} · ${esc(bannerWords(x.banner))}</span><div>${esc(x.text)}</div></div>`).join('')
+		+ (d.blurb ? `<div class="muted rp-blurb">${esc(d.blurb)}</div>` : '');
+}
+/**
+ * The Collection: the 12 Pets, each with the finishes owned of it and how many. A Pet not owned yet is a shape in grey.
+ * A Pet opens its card: its finishes, an extra copy sold for stars, 3 copies fused into the next finish.
+ */
+function collectionScreen(back = menu) {
+	M = null; sel = null; mood('menu');
+	let show = 'all';
+	const grid = h('div', 'rp-colgrid'), head = h('div', 'rp-colhead'), tabs = h('div', 'rp-row rp-chooser rp-coltabs');
+	const draw = () => {
+		const L = colNow(), n = COL.counts(L), pr = COL.progress(L, R.ROSTER);
+		head.innerHTML = `<div class="rp-colbar" role="img" aria-label="${pr.cards} of ${pr.ofCards} cards"><i style="width:${(pr.cards / pr.ofCards * 100).toFixed(1)}%"></i></div><div><b>${pr.pets} of ${pr.ofPets} Pets</b> · ${pr.cards} of ${pr.ofCards} cards · ${Object.values(n).reduce((a, v) => a + v, 0)} cards in all</div>`;
+		tabs.innerHTML = '';
+		for (const [k, label] of [['all', 'All'], ['mine', 'Mine'], ['missing', 'Not yet']]) { const b = btn(label, (show === k ? 'red on' : 'grey') + ' small b-col-' + k, () => { show = k; draw(); focusEl('.b-col-' + k); }); b.setAttribute('aria-pressed', show === k ? 'true' : 'false'); tabs.appendChild(b); }
+		grid.innerHTML = '';
+		for (const p of R.ROSTER) {
+			const fins = COL.finishesOf(L, p.id), have = fins.length > 0;
+			if ((show === 'mine' && !have) || (show === 'missing' && have)) continue;
+			const b = h('button', 'rp-coltile rp-nav' + (have ? '' : ' is-missing')); b.type = 'button'; b.dataset.pet = p.id;
+			b.appendChild(cardFace(p.id, have ? fins[fins.length - 1] : 0));
+			const pips = h('span', 'rp-pips'); for (const f of [0, 1, 2]) { const k = n[COL.keyOf(p.id, f)] || 0; pips.appendChild(h('span', 'rp-pip f' + f + (k ? ' on' : ''), k ? '×' + k : '')); }
+			b.append(h('span', 'rp-coltile-name', esc(have ? p.name : '???')), pips);
+			if (have && [0, 1].some((f) => COL.canFuse(L, p.id, f))) b.appendChild(h('i', 'rp-badge', 'fuse!'));
+			b.setAttribute('aria-label', have ? `${p.name}: ${[0, 1, 2].filter((f) => n[COL.keyOf(p.id, f)]).map((f) => n[COL.keyOf(p.id, f)] + ' ' + COL.FINISHES[f]).join(', ')}` : 'A Pet you do not own yet: it comes in packs');
+			b.addEventListener('click', () => { sound.play('button'); if (have) cardDetail(p.id, draw); else { toast('That Pet is not yours yet: it comes in packs'); } });
+			grid.appendChild(b);
+		}
+		if (!grid.children.length) grid.appendChild(h('div', 'muted', show === 'missing' ? 'You own every Pet!' : 'Nothing here yet.'));
+		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
+	};
+	screen('Collection', [head, tabs, grid, h('div', 'rp-row', ''), (() => { const r = h('div', 'rp-row'); r.append(btn('Packs', 'orange b-col-packs', () => packsScreen(() => collectionScreen(back))), btn('Back', 'grey b-back', back)); return r; })()]);
+	draw();
+}
+/** One Pet's cards: the finishes owned, an extra sold, 3 fused. One window: its questions are asked inside it. */
+function cardDetail(id, after) {
+	const old = document.querySelector('.rp-detail-bg'); if (old) old.remove();
+	const p = R.petById(id), bgEl = h('div', 'rp-modal-bg rp-detail-bg'), m = h('div', 'rp-panel rp-modal rp-detail');
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', p.name + ': your cards');
+	let fin = Math.max(0, ...COL.finishesOf(colNow(), id)), form = 0, ask = null, born = false;
+	const close = () => { bgEl.remove(); if (after) after(); focusEl(`.rp-coltile[data-pet="${id}"]`); };
+	const draw = () => {
+		const L = colNow(), n = COL.counts(L), d = form && p.alt ? p.alt : p;
+		if (!COL.count(L, id, fin)) fin = Math.max(0, ...COL.finishesOf(L, id));
+		m.innerHTML = '';
+		const left = h('div', 'rp-detail-card'), right = h('div', 'rp-detail-say');
+		const face = cardFace(id, fin, { form }); if (born) { face.classList.add('is-born'); born = false; }
+		left.appendChild(face);
+		if (p.alt) left.appendChild(btn(form ? `Show ${esc(p.name)}` : `Turn over: ${esc(p.alt.name)}`, 'grey small b-flip', () => { form = form ? 0 : 1; draw(); focusEl('.b-flip'); }));
+		right.appendChild(h('h3', '', esc(d.name) + (form ? ` <small class="muted">(${esc(p.name)}, transformed)</small>` : '')));
+		right.appendChild(h('div', 'rp-detail-words', petWords(p, d)));
+		if (ask) {
+			const q = h('div', 'rp-detail-ask'); q.setAttribute('role', 'alert');
+			q.appendChild(h('div', '', ask.kind === 'sell' ? `Sell 1 extra <b>${COL.FINISHES[ask.f]} ${esc(p.name)}</b> for <b>${COL.SELL[ask.f]} ★</b>? You keep ${n[COL.keyOf(id, ask.f)] - 1}.` : `Fuse <b>${COL.FUSE} ${COL.FINISHES[ask.f]} ${esc(p.name)}</b> into <b>1 ${COL.FINISHES[ask.f + 1]} ${esc(p.name)}</b>? The ${COL.FUSE} are used up.`));
+			const r = h('div', 'rp-row');
+			r.append(btn(ask.kind === 'sell' ? `Sell for ${COL.SELL[ask.f]} ★` : 'Fuse them', 'green b-ask-yes', () => { const a = ask; ask = null; if (a.kind === 'sell') doSell(a.f); else doFuse(a.f); }), btn('Keep them', 'grey b-ask-no', () => { ask = null; draw(); focusFirst(bgEl); }));
+			q.appendChild(r); right.appendChild(q);
+		} else {
+			const list = h('div', 'rp-finlist');
+			for (const f of [0, 1, 2]) {
+				const k = n[COL.keyOf(id, f)] || 0, row = h('div', 'rp-finrow' + (k ? '' : ' is-none') + (f === fin ? ' is-shown' : ''));
+				const pick = h('button', 'rp-finpick rp-nav f' + f); pick.type = 'button'; pick.disabled = !k; pick.dataset.f = f;
+				pick.innerHTML = `<span class="rp-fin-name f${f}">${COL.FINISHES[f]}</span><b>${k ? '×' + k : 'none yet'}</b>`;
+				pick.setAttribute('aria-label', `${COL.FINISHES[f]}: ${k ? k + ' owned' : 'none yet'}${f === fin ? ', shown' : ''}`); pick.setAttribute('aria-pressed', f === fin ? 'true' : 'false');
+				pick.addEventListener('click', () => { sound.play('button'); fin = f; draw(); focusEl(`.rp-finpick[data-f="${f}"]`); });
+				row.appendChild(pick);
+				if (COL.canSell(L, id, f)) row.appendChild(btn(`Sell 1 · ${COL.SELL[f]} ★`, 'grey small b-sell b-sell-' + f, () => { ask = { kind: 'sell', f }; draw(); focusEl('.b-ask-no'); }));
+				if (COL.canFuse(L, id, f)) row.appendChild(btn(`Fuse ${COL.FUSE} → ${COL.FINISHES[f + 1]}`, 'orange small b-fuse b-fuse-' + f, () => { ask = { kind: 'fuse', f }; draw(); focusEl('.b-ask-no'); }));
+				else if (f < 2 && k && k < COL.FUSE) row.appendChild(h('span', 'muted rp-fin-note', `${COL.FUSE - k} more to fuse`));
+				list.appendChild(row);
+			}
+			right.appendChild(list);
+			right.appendChild(h('div', 'muted rp-detail-note', `An extra copy can be sold (the last one of a card is kept). ${COL.FUSE} copies fuse into the next finish. A finish is only how a card looks.`));
+		}
+		const foot = h('div', 'rp-row'); foot.appendChild(btn('Done', 'green b-detail-done', close));
+		m.append(left, right, foot);
+	};
+	const doSell = (f) => {
+		const r = COL.sell(colNow(), SV.device(), id, f);
+		if (!r) { toast('There is no extra copy to sell'); draw(); return; }
+		SV.setCollection(r.ledger); Stars.earn(r.stars);
+		if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
+		sound.play('coin3'); psfx('pop'); toast(`+${r.stars} ★`); speak(`Sold for ${r.stars} stars`);
+		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
+		draw(); focusFirst(bgEl);
+	};
+	const doFuse = (f) => {
+		const L2 = COL.fuse(colNow(), SV.device(), id, f);
+		if (!L2) { toast('There are not enough copies to fuse'); draw(); return; }
+		SV.setCollection(L2); fin = f + 1; born = true;
+		draw();
+		const fr = m.querySelector('.rp-face').getBoundingClientRect(), x = fr.left + fr.width / 2, y = fr.top + fr.height / 2;
+		psfx('squelch'); psfx('sparkle', { pitch: f ? 1.3 : 1 }); (f ? R.WHEEL : ['W', 'B', 'W']).forEach((c, j) => inkSplat(x + Math.cos(j * 1.1) * fr.width * 0.5, y + Math.sin(j * 1.1) * fr.height * 0.4, CH[c], fr.width * 0.45, { drops: 12, power: 1.3 }));
+		toast(`${COL.FINISHES[f + 1]} ${p.name}!`); speak(`Fused into 1 ${COL.FINISHES[f + 1]} ${p.name}`);
+		focusFirst(bgEl);
+	};
+	draw();
+	bgEl.appendChild(m); document.body.appendChild(bgEl);
+	bgEl.addEventListener('click', (e) => { if (e.target === bgEl) close(); });
+	focusFirst(bgEl);
+}
+
+// ------------------------------------------------------------------ THE GALLERY: every card in the game, big
+/** Everything there is to look at: each Pet's card and its second form, the Color Cards, the mats. */
+function galleryItems() {
+	const out = [];
+	for (const p of R.ROSTER) { out.push({ kind: 'pet', id: p.id, form: 0, name: p.name, by: p.by, url: cardUrl(p.id, 0), p, d: p }); if (p.alt) out.push({ kind: 'pet', id: p.id, form: 1, name: p.alt.name, by: p.by, url: cardUrl(p.id, 1), p, d: p.alt, of: p.name }); }
+	for (const c of [...R.WHEEL, 'W', 'K']) out.push({ kind: 'color', id: 'c' + c, name: CN[c][0].toUpperCase() + CN[c].slice(1) + ' card', url: colorUrl(c), say: `A Color Card: paint a swatch ${CN[c]} with it. Its shape is the ${SWATCH_SHAPE_NAME[c]}.` });
+	out.push({ kind: 'color', id: 'cN', name: 'Newspaper', url: colorUrl('N'), say: 'Played on any painter\'s turn onto a Pet about to be splatted: the throw is stopped.' });
+	out.push({ kind: 'color', id: 'cback', name: 'The back of a card', url: colorUrl('back'), say: 'Every card of the game has this back.' });
+	out.push({ kind: 'mat', id: 'mcanvas', name: 'The Canvas mat', url: matUrl('canvas_mat'), say: 'The Canvas: 6 spots round the color wheel, opposites across.' });
+	out.push({ kind: 'mat', id: 'mpalette', name: 'The Palette mat', url: matUrl('palette_mat'), say: 'A painter\'s Palette: 3 spots for the Pets in play.' });
+	return out.filter((x) => x.url);
+}
+function galleryScreen(back = menu) {
+	M = null; sel = null; mood('menu');
+	const items = galleryItems(), wrap = h('div', 'rp-gallery');
+	const sect = (title, kind) => {
+		const list = items.filter((x) => x.kind === kind); if (!list.length) return;
+		wrap.appendChild(h('h3', 'rp-gal-h', `${esc(title)} <small class="muted">${list.length}</small>`));
+		const g = h('div', 'rp-galgrid ' + kind);
+		for (const it of list) {
+			const b = h('button', 'rp-galtile rp-nav ' + kind); b.type = 'button'; b.dataset.item = it.id + (it.form ? ':2' : '');
+			b.innerHTML = `<img src="${it.url}" alt="" loading="lazy" draggable="false"><span class="rp-galtile-name">${esc(it.name)}</span>${it.by ? `<small class="muted">by ${esc(it.by)}</small>` : ''}`;
+			b.setAttribute('aria-label', it.name + (it.by ? ', drawn by ' + it.by : '') + ': look at it big');
+			b.addEventListener('click', () => { sound.play('button'); galleryView(items, items.indexOf(it)); });
+			g.appendChild(b);
+		}
+		wrap.appendChild(g);
+	};
+	sect('The Pets', 'pet'); sect('The Color Cards', 'color'); sect('The mats', 'mat');
+	screen('Gallery', [h('div', 'rp-credit', 'Every card of the game, to look at. Every Pet was drawn by a young artist, named with it. The game is by <b>Daniel Espinoza</b>.'), wrap, btn('Back', 'grey b-back', back)]);
+}
+/** One thing of the Gallery, as big as the screen lets it be, with who drew it; Next and Before walk through them all. */
+function galleryView(items, at) {
+	const old = document.querySelector('.rp-view-bg'); if (old) old.remove();
+	const bgEl = h('div', 'rp-modal-bg rp-view-bg'), m = h('div', 'rp-view');
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+	const draw = (focus) => {
+		const it = items[at];
+		m.setAttribute('aria-label', it.name); m.dataset.item = it.id + (it.form ? ':2' : ''); m.className = 'rp-view ' + it.kind;
+		m.innerHTML = '';
+		const img = h('img', 'rp-view-img'); img.src = it.url; img.alt = it.name; img.draggable = false;
+		const say = h('div', 'rp-panel rp-view-say', `<h3>${esc(it.name)}${it.of ? ` <small class="muted">(${esc(it.of)}, transformed)</small>` : ''}</h3>` + (it.kind === 'pet' ? petWords(it.p, it.d) : `<div>${esc(it.say)}</div>`) + `<div class="muted rp-view-n">${at + 1} of ${items.length}</div>`);
+		const row = h('div', 'rp-row rp-view-row');
+		row.append(btn('◀ Before', 'grey b-view-prev', () => { at = (at - 1 + items.length) % items.length; draw('.b-view-prev'); }), btn('Next ▶', 'blue b-view-next', () => { at = (at + 1) % items.length; draw('.b-view-next'); }), btn('Close', 'green b-view-close', () => { bgEl.remove(); focusEl(`.rp-galtile[data-item="${items[at].id + (items[at].form ? ':2' : '')}"]`); }));
+		say.appendChild(row);
+		m.append(img, say);
+		speak(it.name + (it.by ? ', by ' + it.by : ''));
+		if (focus && padUsed) focusEl(focus);
+	};
+	draw();
+	bgEl.appendChild(m); document.body.appendChild(bgEl);
+	bgEl.addEventListener('click', (e) => { if (e.target === bgEl) bgEl.remove(); });
+	// (a finger swipes through them)
+	let sx = null; bgEl.addEventListener('pointerdown', (e) => { sx = e.clientX; }); bgEl.addEventListener('pointerup', (e) => { if (sx != null && Math.abs(e.clientX - sx) > 60 && !e.target.closest('.btn')) { at = (at + (e.clientX < sx ? 1 : -1) + items.length) % items.length; draw(); } sx = null; });
+	focusFirst(bgEl); if (padUsed) focusEl('.b-view-next');
 }
 
 // ------------------------------------------------------------------ Quick Match
@@ -1496,7 +1665,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), collection: () => collectionScreen(), gallery: () => galleryScreen(), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});
