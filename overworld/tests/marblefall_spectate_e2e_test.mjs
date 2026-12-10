@@ -106,7 +106,9 @@ try {
 	const last = log.filter((h) => h.action === 'publish-marblefall' && h.auth === 'Bearer ' + tokens.alice && h.body.over).pop();
 	const R = last && last.body.replay && E.replay(last.body.replay.split('.')[0], last.body.replay.split('.')[1]);
 	A(last && last.body.bet && last.body.bet.res === 'lose' && R && R.phase === 'lost' && R.level === 2, 'the last push: the bet result (lose) and a replay that plays to the same end', last && last.body.bet);
-	A(await alice.ev(() => window.__marblefall.wallet()) === E.STARS.PER_LEVEL, 'alice is paid her 5 stars');
+	// (stars are earned on the account, owner 2026-12-10: a run that pays is begun with the server's seed. This run's seed came by
+	// a link, ?seed=watch-1, so it is practice: the server is asked, and says so. A paid run: starpay_solo_page_test.)
+	A(await waitFor(() => alice.ev(() => { const e = document.getElementById('mf-over-stars'); return !!e && e.dataset.pay === 'practice' && e.textContent === 'practice run: no stars'; }), 10000) && await alice.ev(() => window.__marblefall.wallet()) === 0, 'alice\'s run was on a seed from a link: the server calls it practice, and she is paid no stars for it');
 	A(await waitFor(async () => !((await call('live-friends', {}, tokens.bob)).live || []).some((f) => f.username === 'alice'), 15000), "a finished run drops off bob's live list");
 	for (const [n, p] of [['alice', alice], ['bob', bob]]) A(!p.errors.length, n + ': no page errors', p.errors);
 } finally {

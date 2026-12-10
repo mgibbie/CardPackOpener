@@ -988,7 +988,7 @@ const RATE_LIMITS = {
 	'pkinbox-get': [40, 60_000], 'pkinbox-claim': [20, 60_000], 'pktrade-mine': [40, 60_000], 'pktrade-offer': [10, 60_000], 'pktrade-look': [30, 60_000], 'pktrade-propose': [10, 60_000], 'pktrade-answer': [20, 60_000], 'pktrade-cancel': [20, 60_000], 'pktrade-withdraw': [20, 60_000],
 	'pkpvp-tcreate': [6, 60_000], 'pkpvp-tpool': [30, 60_000], 'pkpvp-tdeck': [30, 60_000], 'pkpvp-tjoin': [20, 60_000], 'pkpvp-tstart': [10, 60_000], 'pkpvp-tget': [40, 60_000], 'pkpvp-tleave': [20, 60_000],   // (tournaments, server/pocket_pvp.mjs)
 	'pkprof-set': [20, 60_000], 'pkprof-get': [60, 60_000],   // (Pocket profiles)
-	'pkrank-get': [30, 60_000], 'pkpvp-sync': [40, 10_000], 'pkpvp-act': [60, 10_000], 'pkpvp-say': [12, 30_000], 'stars-sync': [60, 60_000], 'stars-earn': [30, 60_000], 'stars-earned': [60, 60_000], 'rpcol-get': [60, 60_000], 'rpcol-open': [30, 60_000], 'rpcol-sell': [60, 60_000], 'rpcol-fuse': [60, 60_000], 'rpcol-kit': [40, 60_000], 'pkpvp-invite': [12, 60_000], 'pkpvp-invites': [40, 60_000], 'pkpvp-leave': [20, 60_000],
+	'pkrank-get': [30, 60_000], 'pkpvp-sync': [40, 10_000], 'pkpvp-act': [60, 10_000], 'pkpvp-say': [12, 30_000], 'stars-sync': [60, 60_000], 'stars-earn': [30, 60_000], 'stars-earned': [60, 60_000], 'stars-seed': [30, 60_000], 'rpcol-get': [60, 60_000], 'rpcol-open': [30, 60_000], 'rpcol-sell': [60, 60_000], 'rpcol-fuse': [60, 60_000], 'rpcol-kit': [40, 60_000], 'pkpvp-invite': [12, 60_000], 'pkpvp-invites': [40, 60_000], 'pkpvp-leave': [20, 60_000],
 	// Micatro Multiplayer (PvP, server/micatro_pvp.mjs): the client syncs ~1/s in a Nemesis round, ~1/2-3 s elsewhere,
 	// and reports a hand / a blind / a ready press on each such move — these brake a runaway client, not play
 	'mtpvp-create': [10, 60_000], 'mtpvp-peek': [30, 60_000], 'mtpvp-join': [20, 60_000], 'mtpvp-leave': [20, 60_000],
@@ -4263,7 +4263,7 @@ export default async function handler(req, env) {
 	}
 	if (action === 'stars-sync') { try { await bets.mine(username); } catch (e) { /* the bets settle on the next look */ } }
 	if (action === 'stars-sync') return handleStars({ action, body, store, username, json, now: Date.now() });
-	if (action === 'stars-earn' || action === 'stars-earned') return handleStarpay({ action, body, store, username, json, now: Date.now() });   // (stars are earned on the account: server/starpay.mjs)
+	if (action === 'stars-earn' || action === 'stars-earned' || action === 'stars-seed') return handleStarpay({ action, body, store, username, json, now: Date.now(), sign });   // (stars are earned on the account: server/starpay.mjs)
 	if (action.startsWith('rpcol-')) return handleRpcol({ action, body, store, username, json, now: Date.now(), rnd: globalThis.__rpcolRnd || (() => randomBytes(4).readUInt32BE(0) / 4294967296) });   // (a painter's Rainbow Pets collection, on the account: server/rpcol.mjs)
 	if (action.startsWith('pkinbox-')) return handlePktrade({ action, body, store, username, json, now: Date.now(), randomHex: (n) => randomBytes(n).toString('hex'), rnd: () => randomBytes(4).readUInt32BE(0) / 4294967296 });
 	if (action.startsWith('pkdust-')) return handlePkdust({ action, body, store, username, json, now: Date.now() });   // (Pocket Enhanced: making printings with the account's dust, and breaking spare copies down)
