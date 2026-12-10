@@ -21,7 +21,7 @@
 // An action: {t:'buy', i, at?} {t:'sell', at} {t:'move', a, b} {t:'train', at} {t:'hire', i} {t:'fire', i} {t:'reroll'}
 //            {t:'fight', foe:[{r, lv}], ft?:[trainer id], fn?:[its number], by?}
 // A unit is {r: its place in the roster, lv: 1..3}. A run's recipe is its seed and its actions packed as text (S.acts):
-// 'b'+offer+slot, 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
+// 'b'+offer+slot, 'g'+offer+slot (a merge), 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
 // fought and its trainers are part of the recipe, so a replay needs nothing from the server.
 import * as B from '../../poketactica/js/engine/battle.js';
 import { arenaById, arenaSetup } from '../../poketactica/js/arenas.js';
@@ -328,6 +328,12 @@ export function power(team, trainers = [], extra = 0, nums = []) {
 	team.forEach((u, i) => { const s = statsOf(u, bonus[i] + extra); if (rigs[i].tune && rigs[i].tune.hp) s.maxHP = Math.floor(s.maxHP * rigs[i].tune.hp / 100); n += s.maxHP + s.atk + s.def + s.spa + s.spd + s.spe; });
 	return Math.round(n / 10);
 }
+/** Where on a team (a run's, or its view's) a shop monster of kind r would be merged: its highest monster of that kind below the top level. -1: nowhere. */
+export function mergeTarget(S, r) {
+	let best = -1;
+	S.team.forEach((u, k) => { if (u && u.r === r && u.lv < MAX_LV && k < capFor(S.level) && (best < 0 || u.lv > S.team[best].lv)) best = k; });
+	return best;
+}
 export const teamOf = (S) => S.team.filter(Boolean).map((u) => ({ r: u.r, lv: u.lv }));
 export const trainCost = (u, S) => (u.lv >= MAX_LV ? null : Math.max(1, ROSTER[u.r].price * u.lv - (S && has(S, 'daycare') ? 1 : 0)));
 /** What selling a unit gives back: half of what was spent on it (all of it with Bill). S: the run, or its view. */
@@ -352,6 +358,18 @@ export function act(S, a) {
 		const fresh = !S.dex.includes(o.r);   // (Prof. Oak pays for a kind of monster not bought before in this run)
 		if (fresh) { S.dex.push(o.r); if (has(S, 'oak')) S.coins += 1; }
 		return { ok: true, at, fresh: fresh && has(S, 'oak') };
+	}
+	// MERGE: a shop monster of a kind you already have is fed to yours, which goes up a star for the shop price (training
+	// it from 2 stars to 3 costs twice that). It needs no free place. (A new action: runs recorded before it have none.)
+	if (a.t === 'merge') {
+		const i = a.i, o = S.offers[i];
+		if (!Number.isInteger(i) || !o) return no('nothing there');
+		const at = a.at == null ? mergeTarget(S, o.r) : a.at, u = slot(at) ? S.team[at] : null;
+		if (!u || u.r !== o.r) return no('you have no monster of that kind');
+		if (u.lv >= MAX_LV) return no('it is at its top level');
+		if (S.coins < o.price) return no('not enough coins');
+		S.coins -= o.price; u.spent += o.price; u.lv++; S.offers[i] = null; S.acts += 'g' + A64[i] + A64[at];
+		return { ok: true, at };
 	}
 	if (a.t === 'sell') {
 		if (!slot(a.at) || !S.team[a.at]) return no('nothing there');
@@ -457,6 +475,7 @@ export function replay(seed, acts, upTo = Infinity) {
 		const c = acts[k++];
 		let a = null;
 		if (c === 'b') a = { t: 'buy', i: idx(), at: idx() };
+		else if (c === 'g') a = { t: 'merge', i: idx(), at: idx() };
 		else if (c === 's') a = { t: 'sell', at: idx() };
 		else if (c === 'm') a = { t: 'move', a: idx(), b: idx() };
 		else if (c === 't') a = { t: 'train', at: idx() };

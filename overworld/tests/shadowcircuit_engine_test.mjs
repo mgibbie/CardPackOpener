@@ -232,6 +232,30 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const cheap = S.offers.map((o, i) => [o, i]).sort((a, b) => a[0].price - b[0].price);
 	const [o0, i0] = cheap[0];
 	A(E.act(S, { t: 'buy', i: i0 }).ok && S.team[0].r === o0.r && S.team[0].lv === 1 && S.coins === E.START_COINS - o0.price && S.offers[i0] === null && !E.act(S, { t: 'buy', i: i0 }).ok, 'a bought monster takes the first free place; an offer sells once');
+	// MERGE (a shop monster of a kind you already have goes into yours, for a star)
+	{
+		const M = E.create('merge-1'); M.coins = 50;
+		const r = M.offers[0].r, pr = M.offers[0].price;
+		A(E.mergeTarget(M, r) === -1 && !E.act(M, { t: 'merge', i: 0 }).ok && M.coins === 50, 'with no monster of that kind there is nothing to merge into');
+		E.act(M, { t: 'buy', i: 0 }); M.offers[1] = { r, price: pr }; M.offers[2] = { r, price: pr }; M.offers[3] = { r, price: pr };
+		const c0 = M.coins, dex0 = M.dex.length;
+		A(E.mergeTarget(M, r) === 0 && E.act(M, { t: 'merge', i: 1 }).ok && M.team[0].lv === 2 && M.team[0].spent === 2 * pr && M.coins === c0 - pr && M.offers[1] === null && M.team.filter(Boolean).length === 1 && M.dex.length === dex0, 'merged: yours goes up a star for the shop price, the offer is gone, and it takes no place');
+		A(E.act(M, { t: 'merge', i: 2 }).ok && M.team[0].lv === 3 && M.coins === c0 - 2 * pr && E.trainCost({ r, lv: 2 }, M) === 2 * pr, 'a second merge takes it to the top for the shop price again (training it there costs twice that)');
+		A(E.mergeTarget(M, r) === -1 && !E.act(M, { t: 'merge', i: 3 }).ok && M.offers[3] && M.coins === c0 - 2 * pr, 'a monster at its top level takes no more');
+		const F = E.create('merge-2'); F.coins = 50; const fr = F.offers[0].r;
+		for (let k = 0; k < E.capFor(1); k++) F.team[k] = { r: fr, lv: k === 1 ? 2 : 1, spent: 2 };
+		const poor = E.create('merge-2'); poor.team[0] = { r: fr, lv: 1, spent: 2 }; poor.coins = 0;
+		A(!E.act(F, { t: 'buy', i: 0 }).ok && E.mergeTarget(F, fr) === 1 && E.act(F, { t: 'merge', i: 0 }).ok && F.team[1].lv === 3 && F.team[0].lv === 1 && !E.act(poor, { t: 'merge', i: 0 }).ok, 'a full team can still merge; it goes into the highest of that kind; not without the coins');
+		A(!E.act(F, { t: 'merge', i: 1, at: 0 }).ok || F.offers[1] === null, 'a merge onto a place holding another kind is refused');
+		// an honest run that merges replays from its recipe (seeds are tried until a shop offers a kind already bought)
+		let H = null;
+		for (let g = 0; g < 600 && !H; g++) {
+			const X = E.create('mg' + g); E.act(X, { t: 'buy', i: X.offers.map((o, i) => [o.price, i]).sort((x, y) => x[0] - y[0])[0][1] });
+			for (let n = 0; n < 12 && !H; n++) { const i = X.offers.findIndex((o) => o && E.mergeTarget(X, o.r) >= 0 && o.price <= X.coins); if (i >= 0) { if (E.act(X, { t: 'merge', i }).ok) H = X; } else if (!E.act(X, { t: 'reroll' }).ok) break; }
+		}
+		const Rh = H && E.replay(H.seed, H.acts);
+		A(H && H.acts.includes('g') && Rh && J(Rh.team) === J(H.team) && Rh.coins === H.coins && H.team.some((u) => u && u.lv === 2), 'a merge is written in the run, and the run replays from its recipe');
+	}
 	A(!E.act(S, { t: 'buy', i: cheap[1][1], at: 0 }).ok && !E.act(S, { t: 'buy', i: cheap[1][1], at: 3 }).ok && !E.act(S, { t: 'buy', i: 9 }).ok, 'not onto a taken place, nor a place not open yet');
 	S.coins = 60;
 	A(E.act(S, { t: 'buy', i: cheap[1][1], at: 2 }).ok && S.team[2].r === cheap[1][0].r && S.team[1] === null, 'a place can be chosen');
