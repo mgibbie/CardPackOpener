@@ -16,7 +16,8 @@
 import * as E from './engine.js';
 import * as MP from '/battlecards/mpmode.js';
 import { packRecipe } from '/poketactica/js/replay.js';
-import { PORTRAITS, portraitSrc } from '/poketactica/js/td/portraits.js';
+import { PORTRAITS as PT_PORTRAITS, portraitSrc as ptPortraitSrc } from '/poketactica/js/td/portraits.js';
+import { PORTRAITS, portraitSrc } from './portraits.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
 let sel = null;                 // what is picked: {k: 'team' | 'offer' | 'trainer' | 'hire', i}
@@ -32,10 +33,12 @@ const typeHtml = (t) => `<span class="gl-type" style="background:${TYPE_COLOR[t]
 const typesHtml = (m) => `<span class="gl-types">${m.types.map(typeHtml).join('')}</span>`;
 const stars = (lv) => '★'.repeat(lv);
 const FIGHT_WAIT_MS = 20000;    // a battlefield that has not opened by then is skipped (the fight is already decided)
-// a trainer's face: Poketactica's code-drawn portrait where it has one, else a badge in the trainer's colour
+// a trainer's face: its portrait (portraits.js draws 19; Brock, Misty, Lt. Surge, Erika and Lance are Poketactica's own). A
+// trainer added without one shows a badge in its colour, until it is drawn.
 const TRAINER_COLOR = { blue: '#4d90d5', red: '#fe5f55', giovanni: '#5a5366', oak: '#8a6a4f', joy: '#ec8fe6', bill: '#63bb5b', daycare: '#d9b800' };
 function trainerPic(id) {
-	if (PORTRAITS[id]) return `<img class="gl-tpic" src="${portraitSrc(id)}" alt="" draggable="false">`;
+	const src = PORTRAITS[id] ? portraitSrc(id) : PT_PORTRAITS[id] ? ptPortraitSrc(id) : '';
+	if (src) return `<img class="gl-tpic" data-portrait="${id}" src="${src}" alt="" draggable="false">`;
 	const t = E.trainer(id), c = t.types ? TYPE_COLOR[t.types[0]] : TRAINER_COLOR[id] || '#8867a5';
 	const initials = t.name.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 	return `<span class="gl-tpic gl-tbadge" style="background:${c}">${esc(initials)}</span>`;

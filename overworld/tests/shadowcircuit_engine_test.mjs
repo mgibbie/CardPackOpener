@@ -97,6 +97,18 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	for (let g = 0; g < 30; g++) { const a = [U('squirtle'), U('totodile'), U('psyduck')], b = [U('charmander'), U('bulbasaur'), U('pikachu')]; if (!E.simulate(a, b, 't' + g, O()).win && E.simulate(a, b, 't' + g, O({ mt: ['misty', 'blue'] })).win) turned++; }
 	A(turned >= 1, 'trainers matter: fights a Water team lost are won with Misty and Blue behind it', turned);
 }
+// ---------- every trainer has a face ----------
+{
+	const SCP = await import(pathToFileURL(path.join(ROOT, 'shadowcircuit/js/portraits.js')).href);
+	const PTP = await import(pathToFileURL(path.join(ROOT, 'poketactica/js/td/portraits.js')).href);
+	const ids = E.TRAINERS.map((t) => t.id), mine = ids.filter((id) => SCP.PORTRAITS[id]), theirs = ids.filter((id) => !SCP.PORTRAITS[id] && PTP.PORTRAITS[id]);
+	A(mine.length + theirs.length === 24 && mine.length === 19 && theirs.join() === 'brock,misty,surge,erika,lance', 'every trainer has a portrait: 19 drawn here, and the five Poketactica has', ids.filter((id) => !SCP.PORTRAITS[id] && !PTP.PORTRAITS[id]));
+	A(SCP.portraitProblems(mine).length === 0 && Object.keys(SCP.PORTRAITS).every((id) => E.trainer(id)), 'each is 20 rows of 20 letters its palette knows (and none is of somebody who is not a trainer)', SCP.portraitProblems(mine).slice(0, 5));
+	const pics = ids.map((id) => (SCP.PORTRAITS[id] ? SCP.portraitSvg(id) : PTP.portraitSvg(id)));
+	A(new Set(pics).size === 24 && pics.every((s) => s.startsWith('<svg') && s.length > 400) && SCP.portraitSrc('giovanni').startsWith('data:image/svg+xml,') && SCP.portraitSrc('nobody') === '', 'no two trainers look the same; a portrait is an SVG picture');
+	const faces = mine.map((id) => SCP.PORTRAITS[id].rows.join('').replace(/[^s]/g, '').length);
+	A(faces.every((n) => n >= 40 && n <= 130) && mine.every((id) => SCP.PORTRAITS[id].rows.slice(14).join('').includes('c')) && mine.every((id) => /[ew]|E/.test(SCP.PORTRAITS[id].rows[8])), 'each shows a face (skin, eyes) over what the trainer wears', faces);
+}
 // ---------- a run ----------
 {
 	const S = E.create('engine-1');

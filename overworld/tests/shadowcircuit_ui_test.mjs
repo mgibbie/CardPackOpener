@@ -61,6 +61,7 @@ try {
 		const hi = S.hire.findIndex(Boolean), tr = E.trainer(S.hire[hi].id);
 		await t.click(`.b-hire-offer[data-i="${hi}"]`);
 		A(await t.ev((n, tx) => { const p = document.querySelector('.gl-right .gl-info').textContent; return p.includes(n) && p.includes(tx); }, tr.name, tr.text) && await t.has('.b-hire') && (await view(t)).trainers === '', 'a click picks a trainer for hire: its name and what it does are shown, and nobody is hired yet');
+		A(await t.ev(() => [...document.querySelectorAll('.b-hire-offer .gl-tpic, .gl-right .gl-tpic')].every((e) => e.tagName === 'IMG' && e.complete && e.naturalWidth > 0 && e.dataset.portrait) && !document.querySelector('.gl-tbadge')), 'every trainer is shown with its portrait (no initials badge)');
 		await t.click('.b-hire'); E.act(S, { t: 'hire', i: hi });
 		A(same(await view(t), viewOf(S)) && await t.ev((id, tx) => { const e = document.querySelector('.gl-trainers .b-trainer'); return e && e.dataset.id === id && e.textContent.includes(tx); }, tr.id, tr.text), 'Hire: the trainer joins your trainers, with its rule written out');
 		await t.click('.gl-trainers .b-trainer');
