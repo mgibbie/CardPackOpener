@@ -143,3 +143,13 @@ button.gl-trow { cursor: pointer; }
 /* the rule of the set's boss */
 .gl-bosscard b { color: #ff8a80; }
 .gl-bosscard.is-now { outline: 2px solid #ff8a80; }
+
+/* items to hold */
+.gl-item { width: 28px; height: 28px; flex: none; image-rendering: pixelated; }
+.gl-unit .gl-held { position: absolute; left: 5%; bottom: 4%; width: calc(var(--us) * 0.24); height: calc(var(--us) * 0.24); pointer-events: none; filter: drop-shadow(0 1px 1px #000); }
+.gl-unit.can-merge .gl-held { bottom: 16%; }
+.gl-unit.can-hold { outline: 2px dashed var(--bal-money); outline-offset: -2px; }
+.gl-mini { position: relative; }
+.gl-mini .gl-held { position: absolute; right: 0; top: 0; width: 16px; height: 16px; }
+.gl-holds { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.gl-items .gl-trow { display: flex; align-items: center; gap: 6px; }

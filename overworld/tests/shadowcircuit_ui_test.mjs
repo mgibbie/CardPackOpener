@@ -225,6 +225,17 @@ try {
 			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1 }], ft: ['koga'], fn: [0], by: '' }))); });
 			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => [...document.querySelectorAll('.gl-pick')].every((c) => { const x = c.querySelector('.gl-pick-hex'); return x && x.textContent.includes('To your team') && x.textContent.includes('Starts poisoned \u00d71'); })), 'a team whose trainers harm yours says what they do to your team');
 			await t.click('.b-pick-back');
+			// ITEMS to hold: the shop's 2, and giving one (pick the item, then the monster)
+			await G(t, (g) => { const S = g.S; S.coins = 30; S.items = [{ it: 6, price: 5 }, { it: 0, price: 4 }]; g.refresh(); });
+			A(await t.ev(() => { const o = [...document.querySelectorAll('.b-item-offer')]; return o.length === 2 && o[0].dataset.id === 'lifeorb' && o[0].textContent.includes('Life Marble') && !!o[0].querySelector('img.gl-item') && o[1].textContent.includes('Leftover Clay'); }), 'the shop offers 2 items to hold, each with its picture, its price and what it does');
+			await t.click('.b-item-offer[data-i="0"]');
+			A(await t.has('#gl-givehint') && await t.ev(() => document.querySelectorAll('.b-slot.can-hold').length === 2 && document.querySelector('.gl-right .gl-info').textContent.includes('1.3')), 'an item picked: the page asks which monster will hold it, and says what the item does');
+			await t.click('.b-slot[data-i="1"]');
+			A(await G(t, (g) => g.S.team[1].it === 6 && g.S.coins === 25 && g.S.items[0] === null) && await t.ev(() => { const im = document.querySelector('.b-slot[data-i="1"] img.gl-held'); return !!im && im.dataset.item === 'lifeorb' && im.getBoundingClientRect().width > 6 && !document.getElementById('gl-givehint') && document.querySelector('.gl-holds').textContent.includes('Life Marble'); }), 'a monster picked: it holds the item (its card shows it, its panel says what it does), and the coins are paid');
+			await t.click('.b-slot[data-i="1"]');
+			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1, it: 9 }], ft: [], fn: [], by: '' }))); });
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => [...document.querySelectorAll('.gl-pick')].every((c) => { const im = c.querySelector('.gl-mini img.gl-held'); return !!im && im.dataset.item === 'rockyhelmet' && im.title.includes('Rocky Cap'); })), 'a team offered shows the items its monsters hold');
+			await t.click('.b-pick-back');
 			// the boss of the set and its rule: named from the first shop, and on the pick of the boss level
 			const rule = E.bossRule(await G(t, (g) => g.S.seed), await G(t, (g) => g.S.level));
 			A(await t.ev((n, tx) => { const c = document.querySelector('.gl-bosscard'); return !!c && document.getElementById('gl-bossname').textContent === n && c.textContent.includes(tx) && !c.classList.contains('is-now'); }, rule.name, rule.text), 'the shop names the boss of the set and what it fights by, before its level');

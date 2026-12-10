@@ -254,6 +254,45 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const cheap = S.offers.map((o, i) => [o, i]).sort((a, b) => a[0].price - b[0].price);
 	const [o0, i0] = cheap[0];
 	A(E.act(S, { t: 'buy', i: i0 }).ok && S.team[0].r === o0.r && S.team[0].lv === 1 && S.coins === E.START_COINS - o0.price && S.offers[i0] === null && !E.act(S, { t: 'buy', i: i0 }).ok, 'a bought monster takes the first free place; an offer sells once');
+	// ITEMS to hold (Poketactica's held items: the shop offers 2 a visit, bought onto a monster)
+	{
+		A(E.ITEMS.length === 15 && E.ITEMS.every((t, i) => t.i === i && t.name && t.text && t.price >= 3 && t.price <= 5) && new Set(E.ITEMS.map((t) => t.id)).size === 15 && E.item(0).id === 'leftovers' && E.item(15) === null && E.item(-1) === null && E.item('0') === null, '15 items, each with a name, a price and what it does (15 at most: an item shares a character of the recipe with the level)');
+		const I = E.create('items-1'), I2 = E.create('items-1'), V0 = E.view(I);
+		A(I.items.length === E.ITEM_OFFERS && I.items.every((o) => E.item(o.it) && o.price === E.item(o.it).price) && I.items[0].it !== I.items[1].it && J(I.items) === J(I2.items) && J(V0.items) === J(I.items) && J(E.create('items-2').items) !== J(I.items), 'a shop offers 2 different items, the same for the same seed');
+		const before = J(I.items); E.act(I, { t: 'reroll' });
+		A(J(I.items) !== before || J(E.create('items-9').items) !== before, 'a reroll draws new ones');
+		const G = E.create('items-3'); G.coins = 60;
+		A(!E.act(G, { t: 'give', i: 0, at: 0 }).ok && G.coins === 60 && G.items[0], 'an item is bought onto a monster: not onto an empty place');
+		E.act(G, { t: 'buy', i: 0 }); E.act(G, { t: 'buy', i: 1 });
+		const o0 = G.items[0], o1 = G.items[1], c0 = G.coins, sp = G.team[0].spent;
+		A(E.act(G, { t: 'give', i: 0, at: 0 }).ok && G.team[0].it === o0.it && G.coins === c0 - o0.price && G.items[0] === null && G.team[0].spent === sp + o0.price && !E.act(G, { t: 'give', i: 0, at: 1 }).ok, 'given: the monster holds it, the coins are paid (and count in what it sells for), the offer is gone');
+		A(J(E.teamOf(G)[0]) === J({ r: G.team[0].r, lv: 1, it: o0.it }) && !('it' in E.teamOf(G)[1]) && E.view(G).team[0].it === o0.it, 'the team that fights carries it');
+		A(E.act(G, { t: 'give', i: 1, at: 0 }).ok && G.team[0].it === o1.it && G.coins === c0 - o0.price - o1.price, 'a second item takes the place of the first (a monster holds 1)');
+		// in the battle
+		const a = U('squirtle'), b = U('pikachu', 2), held = (s, side) => s.pvp.seats[side].team.map((x) => x.held || '-').join();
+		A(held(E.fightSetup([{ ...a, it: 6 }, b], [{ ...b, it: 0 }], O()), 0) === 'lifeorb,-' && held(E.fightSetup([{ ...a, it: 6 }, b], [{ ...b, it: 0 }], O()), 1) === 'leftovers' && held(E.fightSetup([{ ...a, it: 6 }, b], [a], O({ mt: ['joy'] })), 0) === 'lifeorb,leftovers', 'in the fight its figurine holds the item (a monster with one of its own keeps it over what a trainer hands out)');
+		A(E.rigSay(E.lineRigs([{ ...a, it: 6 }, b], ['joy'])[0]).length === 0 && E.rigSay(E.lineRigs([{ ...a, it: 6 }, b], ['joy'])[1]).join() === 'Holds Leftover Clay', '... and the page is told so');
+		const Bt = B.newBattle('it1', E.fightSetup([{ ...a, it: 0 }], [{ ...b, it: 9 }], O()), DATA);
+		A(Bt.units.find((u) => u.side === 'a').heldId === 'leftovers' && Bt.units.find((u) => u.side === 'b').heldId === 'rockyhelmet', 'Poketactica fields them with their items');
+		A(J(E.simulate([{ ...b, it: 3 }], [b], 'it2', O())) !== J(E.simulate([b], [b], 'it2', O())) || J(E.simulate([{ ...b, it: 0 }], [b], 'it2', O())) !== J(E.simulate([b], [b], 'it2', O())), 'the same fight with and without an item goes differently');
+		A(J(E.cleanTeam([{ r: 3, lv: 2, it: 4, junk: 1 }, { r: 3, lv: 1 }])) === J([{ r: 3, lv: 2, it: 4 }, { r: 3, lv: 1 }]) && E.cleanTeam([{ r: 3, lv: 1, it: 15 }]) === null && E.cleanTeam([{ r: 3, lv: 1, it: -1 }]) === null && E.cleanTeam([{ r: 3, lv: 1, it: 'x' }]) === null, 'a team may name the item each unit holds (a real one)');
+		// a run with items in it, and a foe that holds some, replays from its recipe
+		const H = E.create('items-4'); E.act(H, { t: 'buy', i: H.offers.map((o, i) => [o.price, i]).sort((x, y) => x[0] - y[0])[0][1] });
+		const cheap = H.items.map((o, i) => [o.price, i]).sort((x, y) => x[0] - y[0])[0][1], itWas = H.items[cheap].it;
+		const gave = E.act(H, { t: 'give', i: cheap, at: 0 }).ok;
+		const foe = [{ r: a.r, lv: 1, it: 14 }, { r: b.r, lv: 3 }, { r: b.r, lv: 2, it: 0 }];
+		A(gave && E.act(H, { t: 'fight', foe }).ok && J(H.last.foe) === J(foe) && H.last.mine[0].it === itWas, 'a fight is fought with the items on both sides');
+		const Rh = E.replay(H.seed, H.acts);
+		A(H.acts.includes('i') && Rh && J(Rh.last.foe) === J(foe) && Rh.last.mine[0].it === itWas && Rh.last.win === H.last.win && Rh.coins === H.coins && J(Rh.team) === J(H.team) && RP.validRecipe(E.fightRecipe(E.view(Rh).last)) && E.fightRecipe(E.view(Rh).last).setup.pvp.seats[1].team[0].held === 'weaknesspolicy', 'the run replays from its recipe: the item given, and the items the foe held');
+		// it stays with its monster
+		const K = E.create('items-5'); K.coins = 60; E.act(K, { t: 'buy', i: 0 }); E.act(K, { t: 'give', i: 0, at: 0 }); const kit = K.team[0].it;
+		K.offers[1] = { r: K.team[0].r, price: 2 }; E.act(K, { t: 'merge', i: 1 }); E.act(K, { t: 'train', at: 0 }); E.act(K, { t: 'move', a: 0, b: 2 });
+		const worth = E.sellValue(K.team[2], K);
+		A(K.team[2].it === kit && K.team[2].lv === 3 && worth === Math.floor(K.team[2].spent / 2) && E.act(K, { t: 'sell', at: 2 }).ok && K.team.every((u) => !u), 'an item stays with its monster when it is merged, trained or moved, and goes with it when it is sold');
+		// house teams hold items from set 3
+		const cnt = (lvl) => [0, 1, 2].map((k) => E.houseTeam('house-it', lvl, k).filter((u) => u.it != null).length);
+		A(cnt(1).join() === '0,0,0' && cnt(9).join() === '0,0,0' && cnt(10).every((n) => n === 1) && cnt(18).every((n) => n === 1) && cnt(19).every((n) => n === 2) && cnt(24).every((n) => n === 2) && J(E.houseTeam('house-it', 24, 1)) === J(E.houseTeam('house-it', 24, 1)) && E.cleanTeam(E.houseTeam('house-it', 24, 1)), 'house teams hold items from set 4: 1 of them, and 2 from set 7');
+	}
 	// MERGE (a shop monster of a kind you already have goes into yours, for a star)
 	{
 		const M = E.create('merge-1'); M.coins = 50;
