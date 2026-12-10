@@ -199,6 +199,7 @@ function playLog(V, quiet) {
 		if ((e.t === 'paint' || e.t === 'splat') && e.uid && (e.slot === 0 || e.slot === 1) && now2(e.uid)) swatches[e.uid][e.slot] = e.c;
 		const line = say(V, e); if (line) { feedLines.unshift({ text: line, c: e.c || null, t: e.t }); if (feedLines.length > 40) feedLines.pop(); }
 		if (quiet) continue;
+		if (line) speak(line);
 		if (INK_OF.has(e.t) && (e.uid || e.t === 'boom')) { const cs = e.uid ? now2(e.uid) : null; inkQueue.push({ e, was: e.uid ? petSpot(e.uid) : null, colors: cs ? cs.slice() : null, hue: V.pets[e.uid] ? V.pets[e.uid].hue : null }); }
 		// (the paint that stays: where the Pet is, or was before this change wiped it out)
 		if (e.t === 'paint' || e.t === 'splat') stain(whereOf(V, e.uid) || whereOf(shownV, e.uid), CH[e.c], e.t === 'splat' ? 1.12 : 1);
@@ -217,7 +218,7 @@ function playLog(V, quiet) {
 let toastT = null;
 function toast(text) {
 	let t = document.querySelector('.rp-toast'); if (!t) { t = h('div', 'rp-toast'); document.body.appendChild(t); }
-	t.textContent = text; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
+	t.setAttribute('role', 'status'); t.textContent = text; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
 // A POWER IS SHOWN (owner, 2026-12-10: "as polished as MTG Arena"): the Pet's card comes up big in the middle of the table
@@ -379,6 +380,62 @@ addEventListener('blur', dragUp);
 addEventListener('click', (e) => { if (e.isTrusted && Date.now() - dragEndedAt < 80) { e.stopPropagation(); e.preventDefault(); } }, true);
 addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
 
+// FOR EVERY PAINTER (owner, 2026-12-10, polish step 8). What is drawn is also SAID: every Pet, card, swatch and spot has a
+// name a screen reader reads (aria-label), what happens on the table is spoken as it happens (a live region with the
+// log's own lines), and the ring the keyboard and a controller move is the page's real focus, so each thing is read as
+// the ring lands on it. How the game looks is the painter's to set (Options): bigger text, high contrast, less motion,
+// a letter on every swatch.
+const blendSay = (pv) => `${pv.colors.map((c) => CN[c]).join(' + ')}, ${pv.shade || 'no blend'}`;
+/** A Pet, said: whose, its 2 swatches and blend, where it is, what it can do now. */
+function petSay(V, pv, more = {}) {
+	const where = whereOf(V, pv.uid), at = !where ? '' : where[0] === 'c' ? `on the ${CN[where.slice(2)]} Canvas spot` : 'on the Palette';
+	const on = (pv.powers || []).filter((x) => x.on).map((x) => x.name);
+	return [`${pv.name}, ${isYou(V, pv.owner) ? 'yours' : seatName(V, pv.owner) + "'s"}`, blendSay(pv), at, more.go && more.go.length ? `can move to the ${more.go.map((c) => CN[c]).join(' or ')} spot` : '', on.length ? 'power on: ' + on.join(', ') : '', more.sel ? 'picked' : '', more.target ? 'can be painted' : ''].filter(Boolean).join('. ');
+}
+let liveQ = [], liveT = null;
+/** Says a line to a screen reader (politely: it waits its turn; now: it interrupts, for "Your turn"). */
+function speak(text, now = false) {
+	if (!text) return;
+	let el = document.getElementById(now ? 'rp-live-now' : 'rp-live');
+	if (!el) { el = h('div', 'rp-sr'); el.id = now ? 'rp-live-now' : 'rp-live'; el.setAttribute('aria-live', now ? 'assertive' : 'polite'); el.setAttribute('role', now ? 'alert' : 'log'); document.body.appendChild(el); }
+	if (now) { el.textContent = text; return; }
+	liveQ.push(text); if (liveQ.length > 6) liveQ.shift();
+	clearTimeout(liveT); liveT = setTimeout(() => { el.textContent = liveQ.join('. '); liveQ = []; }, 60);   // (the lines of one change are said as one)
+}
+/** The painter's Options, put on the page: classes on <html> that css/studio.css reads; the paint follows "less motion". */
+function applyLook() {
+	const o = SV.look(), d = document.documentElement;
+	d.dataset.text = o.text; d.classList.toggle('rp-contrast', o.contrast); d.classList.toggle('rp-still', o.still); d.classList.toggle('rp-letters', o.letters);
+	inkSet(o.still ? false : null);
+}
+/** Options: how the game is shown. back: where "Done" goes. */
+function lookScreen(back) {
+	const old = document.querySelector('.rp-look-bg'); if (old) old.remove();
+	const bgEl = h('div', 'rp-modal-bg rp-look-bg'), m = h('div', 'rp-panel rp-modal rp-look');
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Options');
+	const draw = () => {
+		const o = SV.look();
+		m.innerHTML = '';
+		m.appendChild(h('h3', '', 'Options'));
+		const line = (label, note, key, choices) => {
+			const row = h('div', 'rp-look-row'), set = h('div', 'rp-row rp-chooser');
+			row.appendChild(h('div', 'rp-look-label', `<b>${esc(label)}</b><small>${esc(note)}</small>`));
+			set.setAttribute('role', 'group'); set.setAttribute('aria-label', label);
+			for (const [text, val] of choices) { const on = o[key] === val, b = btn(text, (on ? 'red on' : 'grey') + ` small b-look-${key}-${+val}`, () => { SV.setLook({ [key]: val }); applyLook(); draw(); focusEl(`.b-look-${key}-${+val}`); }); b.setAttribute('aria-pressed', on ? 'true' : 'false'); set.appendChild(b); }
+			row.appendChild(set); m.appendChild(row);
+		};
+		line('Text size', 'the words on panels, buttons and the log', 'text', [['Normal', 0], ['Large', 1], ['Larger', 2]]);
+		line('High contrast', 'black on white, heavier lines, no paint on the table', 'contrast', [['Off', false], ['On', true]]);
+		line('Less motion', 'no flying paint, no bouncing; things still change', 'still', [['Off', false], ['On', true]]);
+		line('Letters on swatches', 'R O Y G B P W K beside each shape', 'letters', [['Off', false], ['On', true]]);
+		m.appendChild(h('div', 'muted rp-look-note', 'Sound is the 🔊 switch in the top bar. Every swatch also has its own shape: red a diamond, orange an arrowhead, yellow a circle, green a clover, blue a moon, purple a drop, white a bell, black a fan.'));
+		m.appendChild(btn('Done', 'green b-look-done', () => { bgEl.remove(); if (back) back(); }));
+	};
+	draw();
+	bgEl.appendChild(m); document.body.appendChild(bgEl);
+	focusFirst(bgEl);
+}
+
 // ------------------------------------------------------------------ the top row
 function top(right = []) {
 	const bar = h('div', 'rp-top');
@@ -413,6 +470,7 @@ function menu() {
 	m.appendChild(btn('Replays<small>your last matches</small>', 'grey b-replays', () => replaysScreen()));
 	m.appendChild(btn('How to Play<small>the rules</small>', 'grey b-howto', () => howTo()));
 	if (SV.learned()) m.appendChild(learnBtn);
+	m.appendChild(btn('Options<small>text size, contrast, motion</small>', 'grey b-look', () => lookScreen(() => focusEl('.b-look'))));
 	const hero = h('div', 'rp-hero');   // (six of the maker's own cards, fanned and bobbing)
 	['p1', 'p10', 'p18', 'p41', 'p13', 'p5'].forEach((id, i) => { const p = h('div', 'rp-hero-card'); p.style.backgroundImage = `url("${cardUrl(id, 0)}")`; p.style.setProperty('--tilt', ((i - 2.5) * 5) + 'deg'); p.style.setProperty('--drop', (Math.abs(i - 2.5) * 5) + 'px'); p.style.animationDelay = (i * 0.18) + 's'; p.title = R.petById(id).name; hero.appendChild(p); });
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars won here go in your star wallet</span>`);
@@ -619,7 +677,8 @@ function petCard(pv, cls, onClick, more = {}) {
 		const s = h('span', 'rp-sym', pv.stacks[k] ? `<span class="n">${pv.stacks[k]}</span>` : '');
 		s.style.background = CH[pv.colors[k]];
 		s.insertAdjacentHTML('afterbegin', shapeSvg(pv.colors[k], 18)); s.title = `${CN[pv.colors[k]]} (${SWATCH_SHAPE_NAME[pv.colors[k]]})`;   // (every swatch has its shape, as on the cards)
-		s.dataset.slot = k; s.dataset.sym = pv.uid + ':' + k;
+		s.dataset.slot = k; s.dataset.sym = pv.uid + ':' + k; s.dataset.l = pv.colors[k];
+		s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${CN[pv.colors[k]]} swatch${pv.stacks[k] ? ', painted on' : ''}`);
 		syms.appendChild(s);
 	}
 	b.appendChild(syms);
@@ -635,6 +694,7 @@ function petCard(pv, cls, onClick, more = {}) {
 	b.appendChild(h('div', 'rp-name', esc(pv.name)));
 	b.appendChild(h('div', 'rp-by', 'by ' + esc(pv.by)));
 	b.title = `${pv.name} by ${pv.by}: ${pv.shade}`;
+	if (more.say) b.setAttribute('aria-label', more.say);
 	if (onClick) b.addEventListener('click', (e) => { sound.play('button'); onClick(e); });
 	return b;
 }
@@ -746,6 +806,7 @@ function render(V) {
 		const spot = h('div', 'rp-cspot');
 		spot.style.left = x + '%'; spot.style.top = y + '%'; spot.style.setProperty('--spot', CH[c]); spot.style.setProperty('--turn', turn + 'deg');
 		spot.dataset.spot = c;
+		spot.setAttribute('role', 'group'); spot.setAttribute('aria-label', `The ${CN[c]} Canvas spot` + (V.canvas[c].length ? '' : ', empty'));
 		const stack = V.canvas[c], topUid = stack[stack.length - 1];
 		if (topUid) { spot.classList.add('has-pet'); spot.appendChild(petNode(V, topUid, legal, 'sm')); }
 		else spot.appendChild(h('span', 'rp-cspot-empty', shapeSvg(c, 44) + `<span>${CN[c]}</span>`));   // (the Canvas mat marks each spot with its swatch's shape)
@@ -778,7 +839,8 @@ function render(V) {
 		mine.hand.forEach((c, hi) => {
 			const b = h('button', 'rp-card rp-nav' + (c.c === 'N' ? ' news' : '') + (sel && sel.k === 'card' && sel.card === c.id ? ' is-sel' : ''), c.c === 'N' ? 'News' : CN[c.c]);
 			b.type = 'button'; b.dataset.card = c.id; b.dataset.c = c.c; b.style.setProperty('--c', CH[c.c] || '#999'); b.style.setProperty('--o', ((hi - (mine.hand.length - 1) / 2) * Math.min(1, 4 / Math.max(1, mine.hand.length - 1))).toFixed(3));   // (its place in the fan: the end cards lean 6 degrees at most, however long the hand)
-			b.classList.add('pic'); b.style.backgroundImage = `url("${colorUrl(c.c)}")`; b.title = c.c === 'N' ? 'Newspaper' : CN[c.c];   // (the maker's Color Cards: a quarter of a Pet card)
+			b.classList.add('pic'); b.style.backgroundImage = `url("${colorUrl(c.c)}")`; b.title = c.c === 'N' ? 'Newspaper' : CN[c.c];
+		b.setAttribute('aria-label', (c.c === 'N' ? 'Newspaper card: blocks a throw' : CN[c.c] + ' card') + (sel && sel.k === 'card' && sel.card === c.id ? ', picked' : '')); b.setAttribute('aria-pressed', sel && sel.k === 'card' && sel.card === c.id ? 'true' : 'false');   // (the maker's Color Cards: a quarter of a Pet card)
 			if (c.c === 'W') b.style.color = '#2a2530';
 			b.addEventListener('click', () => { sound.play('cardSlide1'); sel = sel && sel.card === c.id ? null : { k: 'card', card: c.id }; render(V); focusEl(`.rp-card[data-card="${c.id}"]`); });
 			hand.appendChild(b);
@@ -822,7 +884,7 @@ function playFx(V) {
 	if (seenCards.seed !== V.seed) seenCards = { seed: V.seed, ids: new Set(me && me.hand ? me.hand.map((c) => c.id) : []) };
 	if (me && me.hand) for (const c of me.hand) if (!seenCards.ids.has(c.id)) { seenCards.ids.add(c.id); const el = app.querySelector(`.rp-card[data-card="${c.id}"]`); if (el) el.classList.add('fx-draw'); }
 	const mineNow = playing() && V.cur === V.me && !V.over;
-	if (mineNow && lastCur !== null && lastCur !== V.me) bigBanner('Your turn!');
+	if (mineNow && lastCur !== null && lastCur !== V.me) { bigBanner('Your turn!'); speak('Your turn', true); }
 	lastCur = V.cur;
 }
 function bigBanner(text) {
@@ -835,7 +897,8 @@ function board(V, P, legal, small) {
 	b.dataset.seat = P.seat;
 	b.style.setProperty('--seat', seatHue(P.seat));
 	const head = h('div', 'rp-board-head', `<b class="rp-seatname">${esc(isYou(V, P.seat) ? 'You' : P.name)}</b>${isPartner(V, P.seat) ? ' <span class="rp-tag">your partner</span>' : ''}${P.cpu ? ' <span class="muted">(computer' + (P.cpu === 'easy' ? ', easy' : '') + ')</span>' : ''}`);
-	head.appendChild(h('span', 'rp-counts', `🖼 ${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'} · 🂠 ${P.deck} · ✋ ${P.handN} · 🗑 ${P.scrap.length}${P.out ? ' · OUT' : ''}`));
+	{ const cn = h('span', 'rp-counts', `🖼 ${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'} · 🂠 ${P.deck} · ✋ ${P.handN} · 🗑 ${P.scrap.length}${P.out ? ' · OUT' : ''}`); cn.setAttribute('role', 'img'); cn.setAttribute('aria-label', `${V.teams ? P.sideOnCanvas : P.onCanvas} of 3 Pets on the Canvas, ${P.deck} cards in the deck, ${P.handN} in hand, ${P.scrap.length} scrapped${P.out ? ', out of the match' : ''}`); cn.title = cn.getAttribute('aria-label'); head.appendChild(cn); }
+	b.setAttribute('role', 'group'); b.setAttribute('aria-label', (isYou(V, P.seat) ? 'Your' : P.name + "'s") + ' board' + (V.cur === P.seat && !V.over ? ', playing now' : ''));
 	// (Lightning Glow: a Rival of Mia's painter plays with their hand shown to everybody)
 	if (P.shown && !isYou(V, P.seat)) head.appendChild(h('span', 'rp-shown', '<span class="muted">hand shown:</span> ' + (P.shown.length ? P.shown.map((c) => (c === 'N' ? '📰' : dot(c))).join('') : 'empty')));
 	b.appendChild(head);
@@ -881,6 +944,7 @@ function chip(V, u, legal, wiped) {
 	const healCard = forPicked(V, legal, (a) => a.t === 'heal' && a.pet === u);
 	const c = h('button', 'rp-chip rp-nav' + (wiped ? ' wiped' : '') + (sel && sel.k === 'extra' && sel.uid === u ? ' is-sel' : '') + (healCard ? ' is-target' : ''), petPic(pv.id, R.petById(pv.id).n, pv.f, pv.hue, { wiped, size: 26 }) + esc(pv.name));
 	c.type = 'button'; c.dataset.uid = u;
+	c.setAttribute('aria-label', `${pv.name}, ${isYou(V, pv.owner) ? 'yours' : seatName(V, pv.owner) + "'s"}, ${wiped ? 'wiped out' : 'an Extra Pet, not on the table'}${healCard ? ', can be healed' : ''}`);
 	c.addEventListener('click', () => {
 		sound.play('button');
 		info = u;
@@ -902,12 +966,13 @@ function petNode(V, uid, legal, size) {
 	const canGo = !sel && mine && spotsOf(pv).length && legal.some((a) => a.t === 'move' && a.pet === uid);
 	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
 	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;
-	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null });
+	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null, say: petSay(V, pv, { go: canGo ? spotsOf(pv) : null, sel: !!(sel && (sel.uid === uid || sel.from === uid)) }) });
 	let target = false;
 	card.querySelectorAll('.rp-sym').forEach((s) => {
 		const k = +s.dataset.slot;
-		if (paintTo(k) || throwTo(k)) { s.classList.add('is-target'); target = true; }
-		else if (throwFrom(k) && !(sel && sel.k === 'card')) s.classList.add('is-src');
+		const nm = `${pv.name}'s ${CN[pv.colors[k]]} swatch`;
+		if (paintTo(k) || throwTo(k)) { s.classList.add('is-target'); target = true; s.setAttribute('role', 'button'); s.tabIndex = -1; const o = outcomeOf(V, uid, k); s.setAttribute('aria-label', `${throwTo(k) ? 'Throw at' : 'Paint'} ${nm}${o ? ': it would be ' + (o.wipe ? 'wiped out' : o.name + (o.spots.length ? ', the ' + o.spots.map((c) => CN[c]).join(' or ') + ' spot' : ', no Canvas spot')) : ''}`); }
+		else if (throwFrom(k) && !(sel && sel.k === 'card')) { s.classList.add('is-src'); s.setAttribute('role', 'button'); s.tabIndex = -1; s.setAttribute('aria-label', `${nm}: it can be thrown`); }
 		if (sel && sel.k === 'throw' && sel.from === uid && sel.slot === k) s.classList.add('is-src');
 	});
 	if (target) card.classList.add('is-target');
@@ -1076,10 +1141,11 @@ function bankStars(n) {
 function fieldMenu() {
 	if (document.querySelector('.rp-modal-bg')) return;
 	const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal');
+	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Menu');
 	m.appendChild(h('h3', '', 'Menu'));
 	const row = h('div', 'rp-row');
 	row.append(btn('Resume', 'green b-resume-m', () => { bgEl.remove(); const V = V_(); if (V) choiceAsk(V); }), btn('How to play', 'grey b-howto-m', () => { bgEl.remove(); const back = () => refresh(true); howTo(back); }),
-		btn(M && M.kind === 'online' ? 'Leave the match' : 'Give up', 'red b-giveup', () => { bgEl.remove(); giveUp(); }), btn('Main menu', 'grey b-menu-m', () => { bgEl.remove(); if (M && M.kind === 'local' && !M.S.over && M.mode !== 'learn') toast('Your match waits under Continue'); menu(); }));
+		btn('Options', 'grey b-look-m', () => { bgEl.remove(); lookScreen(() => { const V = V_(); if (V) { render(V); choiceAsk(V); } }); }), btn(M && M.kind === 'online' ? 'Leave the match' : 'Give up', 'red b-giveup', () => { bgEl.remove(); giveUp(); }), btn('Main menu', 'grey b-menu-m', () => { bgEl.remove(); if (M && M.kind === 'local' && !M.S.over && M.mode !== 'learn') toast('Your match waits under Continue'); menu(); }));
 	m.appendChild(row); bgEl.appendChild(m); document.body.appendChild(bgEl);
 	bgEl.addEventListener('click', (e) => { if (e.target === bgEl) { bgEl.remove(); const V = V_(); if (V) choiceAsk(V); } });
 	focusFirst(bgEl);
@@ -1266,7 +1332,7 @@ function startSpectating() {
 // ------------------------------------------------------------------ keyboard + controller + focus ring
 let focusSel = null;
 const navEls = (root = document) => { const m = document.querySelector('.rp-modal-bg'); const base = m || root; return [...base.querySelectorAll('button:not([disabled]), .rp-sym.is-target, .rp-sym.is-src')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !e.closest('[hidden]') && !e.closest('#mp-topbar'); }); };
-function setFocus(el) { for (const e of document.querySelectorAll('[data-focus]')) e.removeAttribute('data-focus'); if (!el) { hideOutcome(); return; } el.setAttribute('data-focus', ''); { const s = el.classList.contains('rp-sym') && el.classList.contains('is-target') ? el : el.classList.contains('is-target') && el.querySelectorAll ? (el.querySelectorAll('.rp-sym.is-target').length === 1 ? el.querySelector('.rp-sym.is-target') : null) : null; if (s) showOutcome(s); else hideOutcome(); } el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); focusSel = keyOf(el); }
+function setFocus(el) { for (const e of document.querySelectorAll('[data-focus]')) e.removeAttribute('data-focus'); if (!el) { hideOutcome(); return; } el.setAttribute('data-focus', ''); { const s = el.classList.contains('rp-sym') && el.classList.contains('is-target') ? el : el.classList.contains('is-target') && el.querySelectorAll ? (el.querySelectorAll('.rp-sym.is-target').length === 1 ? el.querySelector('.rp-sym.is-target') : null) : null; if (s) showOutcome(s); else hideOutcome(); } el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); focusSel = keyOf(el); try { el.focus({ preventScroll: true }); } catch (e) { /* not a thing that takes the focus */ } }   // (the ring is the page's real focus: a screen reader reads what it lands on)
 const keyOf = (el) => (el.dataset.sym ? `.rp-sym[data-sym="${el.dataset.sym}"]` : el.dataset.card ? `.rp-card[data-card="${el.dataset.card}"]` : el.dataset.uid ? `[data-uid="${el.dataset.uid}"]` : el.dataset.spot != null ? `.rp-open[data-spot="${el.dataset.spot}"]` : el.className.split(' ').find((c) => c.startsWith('b-')) ? '.' + el.className.split(' ').find((c) => c.startsWith('b-')) : null);
 function focusEl(q) { const el = q && document.querySelector(q); if (el) setFocus(el); }
 function focusFirst(root) { if (!padUsed) return; const els = navEls(root || document); if (els.length) setFocus(els[0]); }
@@ -1298,8 +1364,9 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
+	applyLook();
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
 	document.getElementById('boot-loading').remove();

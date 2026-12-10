@@ -245,3 +245,79 @@ body.rp-dragging, body.rp-dragging * { cursor: grabbing !important; }
 	.rp-table.is-learn .rp-coach-head b { font-size: 16px; }
 }
 @media (max-height: 520px) and (orientation: landscape) { .rp-table.is-learn .rp-coach { grid-column: 2; font-size: 14px; } }
+
+/* ---------------- FOR EVERY PAINTER (polish step 8; main.js applyLook, lookScreen) */
+/* said, not shown: the live regions a screen reader reads */
+.rp-sr { position: fixed; left: 0; top: 0; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* the real focus rides on the game's own ring: no second outline */
+#app :focus, .rp-modal-bg :focus { outline: none; }
+#app :focus-visible:not([data-focus]), .rp-modal-bg :focus-visible:not([data-focus]) { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--mark); }
+/* Options */
+.rp-look { max-width: 640px; gap: 12px; }
+.rp-look-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; flex-wrap: wrap; text-align: left; }
+.rp-look-label { display: flex; flex-direction: column; flex: 1 1 220px; }
+.rp-look-label b { font-size: 20px; font-weight: 700; }
+.rp-look-label small { font-size: 14px; color: var(--ink-soft); font-weight: 400; }
+.rp-look-note { font-size: 14px; line-height: 1.3; text-align: left; }
+.rp-chooser .btn.on { --b: var(--red); color: #fff; }
+/* TEXT SIZE: the words on panels, buttons, the log, the coach and the bubbles (a card's own name grows with the card) */
+html[data-text="1"] { --ts: 1.18; } html[data-text="2"] { --ts: 1.36; }
+html[data-text="1"] .btn, html[data-text="2"] .btn { font-size: calc(21px * var(--ts)); }
+html[data-text="1"] .btn.small, html[data-text="2"] .btn.small { font-size: calc(16px * var(--ts)); }
+html[data-text="1"] .rp-menu .btn, html[data-text="2"] .rp-menu .btn { font-size: calc(25px * var(--ts)); }
+html[data-text="1"] .rp-menu .btn small, html[data-text="2"] .rp-menu .btn small { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-info, html[data-text="2"] .rp-info { font-size: calc(16px * var(--ts)); }
+html[data-text="1"] .rp-feed, html[data-text="2"] .rp-feed { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-power, html[data-text="2"] .rp-power { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-guide, html[data-text="2"] .rp-guide { font-size: calc(16px * var(--ts)); }
+html[data-text="1"] .rp-guide-note, html[data-text="2"] .rp-guide-note, html[data-text="1"] .rp-guide-opp, html[data-text="2"] .rp-guide-opp { font-size: calc(13px * var(--ts)); }
+html[data-text="1"] .rp-hint, html[data-text="2"] .rp-hint { font-size: calc(20px * var(--ts)); }
+html[data-text="1"] .rp-coach, html[data-text="2"] .rp-coach { font-size: calc(17px * var(--ts)); }
+html[data-text="1"] .rp-outcome, html[data-text="2"] .rp-outcome { font-size: calc(15px * var(--ts)); max-width: min(380px, 94vw); }
+html[data-text="1"] .rp-out-mix, html[data-text="2"] .rp-out-mix { font-size: calc(18px * var(--ts)); }
+html[data-text="1"] .rp-counts, html[data-text="2"] .rp-counts { font-size: calc(16px * var(--ts)); }
+html[data-text="1"] .rp-chip, html[data-text="2"] .rp-chip, html[data-text="1"] .rp-extras, html[data-text="2"] .rp-extras { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-act, html[data-text="2"] .rp-act { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-modal, html[data-text="2"] .rp-modal { font-size: calc(20px * var(--ts)); }
+html[data-text="1"] .rp-howto, html[data-text="2"] .rp-howto { font-size: calc(18px * var(--ts)); }
+html[data-text="1"] .rp-credit, html[data-text="2"] .rp-credit { font-size: calc(17px * var(--ts)); }
+html[data-text="1"] .rp-flight, html[data-text="2"] .rp-flight { font-size: calc(20px * var(--ts)); }
+html[data-text="1"] .rp-show-say span, html[data-text="2"] .rp-show-say span, html[data-text="1"] .rp-show-say small, html[data-text="2"] .rp-show-say small { font-size: calc(15px * var(--ts)); }
+html[data-text="1"] .rp-look-label small, html[data-text="2"] .rp-look-label small, html[data-text="1"] .rp-look-note, html[data-text="2"] .rp-look-note { font-size: calc(14px * var(--ts)); }
+@media (orientation: portrait), (max-width: 760px) {
+	html[data-text="1"] .rp-me .rp-bar .btn, html[data-text="2"] .rp-me .rp-bar .btn { font-size: calc(16px * var(--ts)); }
+	html[data-text="1"] .rp-me .rp-hint, html[data-text="2"] .rp-me .rp-hint { font-size: calc(14px * var(--ts)); }
+	html[data-text="1"] .rp-table.is-learn .rp-coach, html[data-text="2"] .rp-table.is-learn .rp-coach { font-size: calc(14px * var(--ts)); }
+	html[data-text="1"] .rp-chip, html[data-text="2"] .rp-chip, html[data-text="1"] .rp-extras, html[data-text="2"] .rp-extras, html[data-text="1"] .rp-counts, html[data-text="2"] .rp-counts { font-size: calc(12.5px * var(--ts)); }
+}
+/* (bigger words: the desktop table may then need to scroll, so it is let to) */
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 521px) { html[data-text="1"] .rp-me .rp-bar .btn, html[data-text="2"] .rp-me .rp-bar .btn { font-size: calc(19px * var(--ts)); } html[data-text="1"] .rp-me .rp-bar .btn.small, html[data-text="2"] .rp-me .rp-bar .btn.small { font-size: calc(15px * var(--ts)); } html[data-text="1"] .rp-table, html[data-text="2"] .rp-table { overflow-y: auto; } html[data-text="1"] .rp-me > .rp-bar, html[data-text="2"] .rp-me > .rp-bar { flex-wrap: wrap; } }
+/* HIGH CONTRAST: black on white, heavier lines, no paint on the table behind the game */
+html.rp-contrast { --ink: #000; --ink-soft: #222; --paper: #fff; --card: #fff; --mark: #ffd400; --go: #006b2d; }
+html.rp-contrast .rp-studio { background-image: none; } html.rp-contrast .rp-studio i { display: none; }
+html.rp-contrast .rp-panel, html.rp-contrast .btn { border-width: 4px; }
+html.rp-contrast .rp-pet { border-width: 4px; border-color: #000; box-shadow: 0 4px 0 #000; }
+html.rp-contrast .rp-sym { border-color: #000; border-width: 3px; }
+html.rp-contrast .rp-open { border-color: #000; color: #000; }
+html.rp-contrast .muted, html.rp-contrast .rp-guide-note, html.rp-contrast .rp-guide-opp, html.rp-contrast .rp-credit, html.rp-contrast .rp-pet .rp-by { color: #222; }
+html.rp-contrast .rp-act.idle, html.rp-contrast .btn:disabled { opacity: 1; }
+html.rp-contrast .btn:disabled { background: #ddd; color: #444; text-shadow: none; filter: none; }
+html.rp-contrast .btn:not(.grey):not(:disabled) { text-shadow: 0 0 3px #000, 0 2px 0 #000; }
+html.rp-contrast .rp-stain { opacity: .55 !important; }
+html.rp-contrast .rp-pet.is-target, html.rp-contrast .rp-sym.is-target { box-shadow: 0 0 0 4px #000, 0 0 0 9px var(--go); }
+html.rp-contrast .rp-pet.is-sel, html.rp-contrast .rp-card.is-sel { box-shadow: 0 0 0 4px #000, 0 0 0 9px var(--mark); }
+html.rp-contrast .rp-out-line.bad { color: #a00000; }
+/* LESS MOTION (the painter's own switch; the device's "reduce motion" does the same through the rules above) */
+html.rp-still *:not(.rp-stain), html.rp-still *::before, html.rp-still *::after { animation: none !important; transition: none !important; }
+html.rp-still .rp-stain { animation: rp-stain-out var(--fade, 20s) linear both !important; animation-delay: calc(var(--hold, 10s) - var(--age, 0s)) !important; }
+/* LETTERS ON SWATCHES: R O Y G B P W K under each shape */
+html.rp-letters .rp-sym::after { content: attr(data-l); position: absolute; left: 50%; bottom: -9px; translate: -50% 0; background: var(--ink); color: #fff; font-size: max(10px, calc(var(--cw) * .12)); font-weight: 700; line-height: 1.15; padding: 0 4px; border-radius: 6px; z-index: 4; pointer-events: none; }
+html.rp-letters .rp-card[data-c]::after { content: attr(data-c); position: absolute; left: 4px; top: 4px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; padding: 0 5px; border-radius: 6px; }
+html.rp-letters .rp-dot[title]::after { content: none; }
+/* A FINGER: what is pressed is big enough to press (44px; a swatch's own circle stays its size, its touch area grows) */
+@media (pointer: coarse) {
+	.btn, .btn.small { min-height: 44px; }
+	.rp-chip { min-height: 40px; }
+	.rp-sym.is-target::before, .rp-sym.is-src::before { content: ''; position: absolute; inset: -9px -5px -16px; border-radius: 50%; }
+	.rp-me .rp-bar .btn { padding-top: 4px; padding-bottom: 5px; }
+}
