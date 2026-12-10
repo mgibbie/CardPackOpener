@@ -145,20 +145,34 @@ export function fightSetup(mine, foe, o) {
 export function simulate(mine, foe, bseed, o) {
 	const O = fightOpts(o), line = (t) => t.map((u) => u.r + ':' + u.lv).join(',');
 	const key = [bseed, O.round, O.boss, O.mt.join('+'), O.ft.join('+'), line(mine), line(foe)].join('|');
-	if (FIGHTS.has(key)) return { ...FIGHTS.get(key) };
+	if (FIGHTS.has(key)) return JSON.parse(JSON.stringify(FIGHTS.get(key)));
 	const S = B.newBattle(bseed, fightSetup(mine, foe, O), DATA);
 	let steps = 0;
 	while (!S.over && steps < STEPS_MAX) { if (!B.act(S, { t: 'cpu' }, DATA).ok) break; steps++; }
 	const winner = S.pvp.winner === 'a' ? 'a' : 'b';   // (a match that somehow has no winner is not a win)
-	const res = { win: winner === 'a' && !!S.over, winner, steps, turns: S.turn };
+	const res = { win: winner === 'a' && !!S.over, winner, steps, turns: S.turn, report: reportOf(S) };
 	if (FIGHTS.size > 400) FIGHTS.clear();
 	FIGHTS.set(key, res);
-	return { ...res };
+	return JSON.parse(JSON.stringify(res));
+}
+/**
+ * What each figurine did in a finished battle, read from its log: {a: [[damage dealt, foes knocked out, 1 if it was still
+ * standing, 1 if it ever took the field]...], b: [...]}, each side in the order it was lined up.
+ */
+function reportOf(S) {
+	const at = {}, out = { a: [], b: [] };
+	for (const u of S.units) if (out[u.side]) { at[u.uid] = [u.side, out[u.side].length]; out[u.side].push([0, 0, u.hp > 0 ? 1 : 0, u.x != null || u.hp <= 0 ? 1 : 0]); }
+	for (const e of S.log) {
+		if (e.t === 'hit' && at[e.uid] && e.dmg > 0) out[at[e.uid][0]][at[e.uid][1]][0] += e.dmg;
+		else if (e.t === 'ko' && at[e.by]) out[at[e.by][0]][at[e.by][1]][1]++;
+		if ((e.t === 'deploy' || e.t === 'move') && at[e.uid]) out[at[e.uid][0]][at[e.uid][1]][3] = 1;
+	}
+	return out;
 }
 /** The Poketactica recipe of a fight a view holds (last: {mine, foe, mt, ft, boss, bseed, round, steps, by?}), for its page to play (?auto=). */
 export function fightRecipe(last) {
 	const setup = fightSetup(last.mine, last.foe, last);
-	return recipeOf(last.bseed, setup, Array.from({ length: last.steps }, () => ({ t: 'cpu' })), { label: 'Level ' + last.level + (last.boss ? ' · BOSS' : '') + ' · you (blue) against ' + (last.by ? last.by + "'s shadow" : 'the house team') });
+	return recipeOf(last.bseed, setup, Array.from({ length: last.steps }, () => ({ t: 'cpu' })), { label: 'Level ' + last.level + (last.boss ? ' · BOSS' : '') + ' · you (blue) against ' + (last.by ? last.by + "'s shadow" : 'the house team'), names: { a: 'Your team', b: last.by ? last.by + "'s team" : 'The house team' } });
 }
 
 // ---------- a run ----------
@@ -209,6 +223,12 @@ export function create(seed) {
 }
 /** The seed of the fight a run would have now (its round's). */
 export const fightSeed = (S) => 'sc-' + hash('fight:' + S.seed + ':' + S.round).toString(36);
+/** A rough measure of a line's strength with these trainers (and a boss's levels): the sum of its figurines' numbers, over 10. For the choice of 3 teams. */
+export function power(team, trainers = [], extra = 0) {
+	let n = 0;
+	team.forEach((u, i) => { const s = statsOf(u, levelBonus(u, i, trainers) + extra); n += s.maxHP + s.atk + s.def + s.spa + s.spd + s.spe; });
+	return Math.round(n / 10);
+}
 export const teamOf = (S) => S.team.filter(Boolean).map((u) => ({ r: u.r, lv: u.lv }));
 export const trainCost = (u, S) => (u.lv >= MAX_LV ? null : Math.max(1, ROSTER[u.r].price * u.lv - (S && has(S, 'daycare') ? 1 : 0)));
 export const sellValue = (u) => Math.floor(u.spent / 2);
@@ -284,7 +304,7 @@ export function act(S, a) {
 		if (b.win) { S.wins++; S.total = S.wins; coins += WIN_COINS + (boss ? BOSS_COINS : 0); if (boss && has(S, 'joy') && S.hearts < HEARTS) { S.hearts++; healed = 1; } }
 		else { S.losses++; S.hearts--; }
 		S.level = Math.min(LEVELS, S.wins + 1);
-		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, mine, foe, mt: o.mt, ft, bseed, steps: b.steps, turns: b.turns, arena: arenaFor(S.round), win: b.win, by, coins, healed, wins: S.wins, hearts: S.hearts };
+		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, mine, foe, mt: o.mt, ft, bseed, steps: b.steps, turns: b.turns, report: b.report, arena: arenaFor(S.round), win: b.win, by, coins, healed, wins: S.wins, hearts: S.hearts };
 		if (S.wins >= LEVELS) S.phase = 'won';
 		else if (S.hearts <= 0) S.phase = 'lost';
 		else { S.round++; S.coins += coins; S.rerolls = 0; makeOffers(S); }
@@ -299,7 +319,7 @@ export function view(S) {
 	return { v: S.v, rev: S.rev, roster: S.roster, run: hash('run:' + S.seed).toString(36), level: S.level, levels: LEVELS, phase: S.phase, round: S.round, wins: S.wins, losses: S.losses, hearts: S.hearts,
 		set: setOf(S.level), stage: stageOf(S.level), boss: bossBonus(S.level), coins: S.coins, cap: capFor(S.level), team: S.team.map((u) => (u ? { ...u } : null)), trainers: S.trainers.slice(),
 		offers: S.offers.map((o) => (o ? { ...o } : null)), hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
-		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), ft: S.last.ft.slice() } : null, stars: starsFor(S) };
+		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), ft: S.last.ft.slice(), report: S.last.report ? JSON.parse(JSON.stringify(S.last.report)) : null } : null, stars: starsFor(S) };
 }
 export function label(S) {
 	if (!S) return '';

@@ -58,6 +58,21 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const rec = E.fightRecipe(last);
 	const R2 = B.replay(rec.seed, rec.setup, rec.actions, DATA);
 	A(RP.validRecipe(rec) && rec.setup.pvp.step === true && rec.actions.length === x.steps && rec.actions.every((a) => a.t === 'cpu') && R2.over && (R2.pvp.winner === 'a') === x.win && /bob_1's shadow/.test(rec.label), 'the fight\'s Poketactica recipe (what its page is given to show) replays to the same winner');
+	// who did what: read from the battle's own log
+	{
+		const dealt = { a: 0, b: 0 }, kos = { a: 0, b: 0 }, sideOf = Object.fromEntries(S.units.map((u) => [u.uid, u.side]));
+		for (const e of S.log) { if (e.t === 'hit' && e.dmg > 0 && sideOf[e.uid]) dealt[sideOf[e.uid]] += e.dmg; if (e.t === 'ko' && sideOf[e.by]) kos[sideOf[e.by]]++; }
+		const sum = (rows, k) => rows.reduce((n, r) => n + r[k], 0), R = x.report;
+		A(R && R.a.length === mine.length && R.b.length === foe.length && sum(R.a, 0) === dealt.a && sum(R.b, 0) === dealt.b && sum(R.a, 1) === kos.a && sum(R.b, 1) === kos.b && dealt.a + dealt.b > 0, 'a fight reports what each monster did: the damage and the knock-outs add up to those of the battle log', [R, dealt, kos]);
+		A(sum(R.a, 2) === S.units.filter((u) => u.side === 'a' && u.hp > 0).length && sum(R.b, 2) === S.units.filter((u) => u.side === 'b' && u.hp > 0).length && (x.win ? sum(R.b, 2) === 0 : sum(R.a, 2) === 0), '... and who was still standing (none of the loser)');
+		x.report.a[0][0] = 9999;
+		A(E.simulate(mine, foe, 'seed-1', O()).report.a[0][0] !== 9999, 'a report handed out is a copy (the kept fight is not changed through it)');
+	}
+	A(J(rec.names) === J({ a: 'Your team', b: "bob_1's team" }) && J(E.fightRecipe({ ...last, by: '' }).names.b) === J('The house team') && RP.validRecipe(rec), 'the recipe names the seats, for the banners of the battlefield');
+	{
+		const weak = [{ r: mine[0].r, lv: 1 }], strong = [{ r: mine[0].r, lv: 3 }], ty = E.mon(mine[0].r).types[0], tt = E.TRAINERS.find((t) => t.type === ty);
+		A(E.power(strong) > E.power(weak) && E.power([...weak, ...weak]) > E.power(weak) && E.power(weak, [], 5) > E.power(weak) && (!tt || E.power(weak, [tt.id]) > E.power(weak)) && Number.isInteger(E.power(mine)), 'the strength figure of a team rises with levels, numbers, the levels of a boss and a fitting trainer');
+	}
 	A(E.PT_REV === 13 && B.RULES_REV >= E.PT_REV, 'fights are pinned to one revision of Poketactica\'s rules (Poketactica keeps old revisions playable, so a run replays the same after its rules move on)');
 	let a = 0, ended = true, maxSteps = 0;
 	for (let g = 0; g < 60; g++) { const lv = 1 + (g % 24), t1 = E.houseTeam('f' + g, lv, 0), t2 = E.houseTeam('g' + g, lv, 1); const s = E.simulate(t1, t2, 's' + g, O({ round: lv })); if (s.win) a++; if (s.steps >= E.STEPS_MAX) ended = false; maxSteps = Math.max(maxSteps, s.steps); }

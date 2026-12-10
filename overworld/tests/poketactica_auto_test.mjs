@@ -67,7 +67,7 @@ const setupOf = (step, cpuB = true) => { const s = { ...arenaSetup(arenaById('du
 		A(validRecipe(r10) && !validRecipe(r6) && r10.setup.pvp.seats[1].team.length === 10, 'and so its recipe may hold 10 a seat (an ordinary one, 6)');
 	}
 	// the recipe
-	const rec = recipeOf('auto-1', setupOf(true), Array.from({ length: n }, () => ({ t: 'cpu' })), { label: 'A watched match' });
+	const rec = recipeOf('auto-1', setupOf(true), Array.from({ length: n }, () => ({ t: 'cpu' })), { label: 'A watched match', names: { a: 'Your team', b: "bob's team", z: 'nobody', c: 7 } });
 	A(validRecipe(rec) && rec.setup.pvp.step === true && rec.setup.pvp.seats.every((s) => s.cpu) && !recipeOf('x', setupOf(false), []).setup.pvp.step, 'its recipe keeps the flag (and a match without it has none)');
 	const half = replayTo(rec, n >> 1, data);
 	A(!half.over && half.pvp.step === 1, 'the recipe can be played to any phase');
@@ -95,6 +95,7 @@ const setupOf = (step, cpuB = true) => { const s = { ...arenaSetup(arenaById('du
 		const t = await open('?auto=' + encodeURIComponent(code) + '&speed=4', true);
 		A(await waitFor(() => t.pt.evaluate(() => !!(window.__poketactica && window.__poketactica.auto && window.__poketactica.auto.ready)), 45000), 'the link opens the match on Poketactica\'s board');
 		A(await t.pt.evaluate((n) => { const P = window.__poketactica.P; return window.__poketactica.mode === 'replay' && document.body.classList.contains('pt-auto') && document.body.classList.contains('pt-watch') && document.getElementById('rp-bar').hidden && document.getElementById('hub').hidden !== false && window.__poketactica.replayTotal === n && P.S.pvp.step === 1 && P.auto === 4; }, n), 'it is watch-only: no camp, no replay bar, the speed the link asked for');
+		A(JSON.stringify(rec.names) === JSON.stringify({ a: 'Your team', b: "bob's team" }) && await t.pt.evaluate(() => { const P = window.__poketactica.P; return P.autoNames.a === 'Your team' && P.autoNames.b === "bob's team" && /^(Your team|bob's team)'s turn/.test(document.getElementById('turn').textContent); }), 'the seats are called what the recipe calls them, not "Seat 1"', await t.pt.evaluate(() => document.getElementById('turn').textContent));
 		A(await waitFor(() => t.page.evaluate(() => window.__told.some((m) => m.ready && m.mine && m.origin === location.origin)), 5000), 'it tells the page that framed it that it is ready');
 		A(await waitFor(() => t.pt.evaluate(() => window.__poketactica.replayAt() >= 2), 60000), 'and plays by itself, a phase after a phase');
 		await t.pt.evaluate(() => window.postMessage({ t: 'poketactica-auto-speed', speed: 8 }, location.origin));

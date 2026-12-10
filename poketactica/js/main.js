@@ -562,7 +562,7 @@ const foeOf = (u) => !!u && u.side !== ME();
 const myBase = () => B.baseOf(P.S, ME());
 const myTurn = () => !!P.S && P.S.phase === 'player' && B.curSide(P.S) === ME();
 /** A seat's name online ("Ann", "CPU Blue"), "You" for this player's own. */
-const seatName = (side) => (side === ME() ? 'You' : side === 'e' ? 'Wild' : (P.online && P.online.names[side]) || 'Seat ' + ('abcd'.indexOf(side) + 1));
+const seatName = (side) => (P.autoNames && P.autoNames[side] ? P.autoNames[side] : side === ME() ? 'You' : side === 'e' ? 'Wild' : (P.online && P.online.names[side]) || 'Seat ' + ('abcd'.indexOf(side) + 1));
 const SEAT_HEX = { a: '#4fa3ff', b: '#fe5f55', c: '#3fd36b', d: '#f5c542' };
 const reserve = () => P.S.units.filter((x) => mine(x) && x.x == null && x.hp > 0);
 const onBase = () => B.unitAt(P.S, myBase().x, myBase().y);
@@ -2020,6 +2020,8 @@ async function startReplay() {
 		return;
 	}
 	const rec = P.rp.rec = got.recipe;
+	// (the seats' names, when the recipe gives them: "Your team's turn", not "Seat 1's turn")
+	P.autoNames = AUTO && rec.names && typeof rec.names === 'object' ? Object.fromEntries(Object.entries(rec.names).filter(([k, v]) => 'abcd'.includes(k) && typeof v === 'string').map(([k, v]) => [k, v.slice(0, 32)])) : null;
 	P.setup = rec.setup; P.seed = rec.seed;
 	rpJump(clipStart(rec.actions.length) || 0);
 	buildScene(P.S.map); placeCam(); rebuildOverlay();
