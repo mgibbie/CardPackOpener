@@ -247,6 +247,19 @@ try {
 			const BR = E.bossRigs(rule.id, [0, 1].map((k) => ({ r: 0, lv: k ? 1 : 2 })), [{ r: 0, lv: 1 }, { r: 0, lv: 1 }]);
 			A(await t.ev((mineHit, foeHit) => [...document.querySelectorAll('.gl-pick')].every((c) => (!mineHit || !!c.querySelector('.gl-pick-hex')) && (!foeHit || !!c.querySelector('.gl-pick-rigs'))), BR.a.some(Boolean), BR.b.some(Boolean)), '... and each team shows what the rule does to it, or to yours');
 			await t.click('.b-pick-back');
+			// KEEP: a shop monster is kept for the next shop
+			await G(t, (g) => { const S = g.S; S.coins = 30; S.keep = null; g.refresh(); });
+			const off = await t.ev(() => [...document.querySelectorAll('.b-offer')].map((b) => +b.dataset.i)[0]);
+			await t.click('.b-offer[data-i="' + off + '"]');
+			A(await t.has('.b-keep') && await t.ev(() => document.querySelector('.b-keep').textContent.trim() === 'Keep'), 'a shop monster picked: Keep is offered beside Buy');
+			await t.click('.b-keep');
+			A(await G(t, (g, i) => g.S.keep === i, off) && await t.ev((i) => { const b = document.querySelector('.b-offer[data-i="' + i + '"]'); return b.classList.contains('is-kept') && !!b.querySelector('.gl-kept') && document.querySelector('.b-keep').textContent.trim() === 'Let go'; }, off), 'Keep: its card says KEPT, and the button now lets it go');
+			const keptR = await G(t, (g, i) => g.S.offers[i].r, off);
+			await t.click('.b-reroll');
+			A(await G(t, (g, r) => g.S.keep === 0 && g.S.offers[0].r === r, keptR) && await t.ev(() => document.querySelector('.b-offer[data-i="0"]').classList.contains('is-kept') && document.querySelectorAll('.b-offer.is-kept').length === 1), 'a reroll: the kept monster is still there, first in the new shop');
+			await t.click('.b-offer[data-i="0"]'); await t.click('.b-keep');
+			A(await G(t, (g) => g.S.keep === null) && !(await t.has('.b-offer.is-kept')), 'Let go: it is kept no longer');
+			await t.click('.b-offer[data-i="0"]');
 			// the Book: every trainer, boss rule and item, a page at a time (nothing to scroll: keys and a pad read it too)
 			await t.click('.b-book');
 			A(await waitFor(() => t.has('.gl-book-modal'), 3000) && await t.ev(() => { const l = document.querySelector('.gl-book-list'); return l.dataset.tab === 'trainers' && l.querySelectorAll('.gl-book-row').length === 6 && l.textContent.includes('Brock') && !!l.querySelector('img') && document.querySelector('.b-book-prev').disabled && !document.querySelector('.b-book-next').disabled && /page 1 of 6/.test(document.querySelector('.gl-book-page').textContent) && l.scrollHeight <= l.clientHeight + 2; }), 'the Book opens on the trainers: 6 to a page, each with its portrait, price and rule');

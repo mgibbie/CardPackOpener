@@ -271,10 +271,11 @@ function render(V) {
 				acts.append(tr, btn(`Sell <span class="bal-t-money">+${E.sellValue(u, V)}</span>`, 'bal-red b-sell', () => { const a = sel.i; sel = null; ctx.act({ t: 'sell', at: a }); }), left, right);
 			} else if (shop && can && sel && sel.k === 'offer') {
 				const o = V.offers[sel.i], full = V.team.findIndex((u, k) => !u && k < V.cap) < 0;
-				const mAt = E.mergeTarget(V, o.r);
+				const mAt = E.mergeTarget(V, o.r), kept = V.keep === sel.i;
 				if (mAt >= 0) { const mb = btn(`Merge ${stars(V.team[mAt].lv + 1)} <span class="bal-t-money">${o.price}</span>`, 'bal-purple b-merge', () => { const i = sel.i; sel = null; ctx.act({ t: 'merge', i }); }); mb.disabled = V.coins < o.price; mb.title = 'Feed it to your ' + E.mon(o.r).name + ': it goes up a star'; acts.append(mb); }
 				const b = btn(full ? 'Team full' : `Buy <span class="bal-t-money">${o.price}</span>`, 'bal-green b-buy', () => { const i = sel.i; sel = null; ctx.act({ t: 'buy', i }); }); b.disabled = full || V.coins < o.price;
 				acts.append(b);
+				{ const kb = btn(kept ? 'Let go' : 'Keep', 'bal-grey b-keep', () => { ctx.act({ t: 'keep', i: sel.i }); focusOn('.b-keep'); }); kb.title = kept ? 'It will be rerolled with the rest' : 'It stays through rerolls and into your next shop (1 at a time)'; acts.append(kb); }
 			} else if (shop && can && sel && sel.k === 'hire') {
 				const o = V.hire[sel.i], full = V.trainers.length >= E.MAX_TRAINERS;
 				const b = btn(full ? '5 trainers already' : `Hire <span class="bal-t-money">${o.price}</span>`, 'bal-green b-hire', () => { const i = sel.i; sel = null; ctx.act({ t: 'hire', i }); }); b.disabled = full || V.coins < o.price;
@@ -295,6 +296,7 @@ function render(V) {
 				if (!o) { offers.appendChild(h('div', 'gl-unit is-sold')); return; }
 				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn), rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn)), rig: rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn) });
 				b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
+				if (V.keep === i) { b.classList.add('is-kept'); b.appendChild(h('span', 'gl-kept', 'KEPT')); }   // (kept: it stays through rerolls and into the next shop)
 				if (E.mergeTarget(V, o.r) >= 0) { b.classList.add('can-merge'); b.appendChild(h('span', 'gl-merge', 'MERGE')); }   // (you have one: it can be merged into yours)
 				if (shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('offer', i)); } else b.disabled = true;
 				offers.appendChild(b);
@@ -427,7 +429,7 @@ ctx = await startSolo({
 		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, some care about items or bosses, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
-		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Buy a monster an <b>item to hold</b> (1 each): pick the item, then the monster. It stays with the monster. A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
+		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Buy a monster an <b>item to hold</b> (1 each): pick the item, then the monster. It stays with the monster. <b>Keep</b> a shop monster you cannot afford yet: it stays through rerolls and into your next shop (1 at a time). A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
 		<li>A lost fight costs 1 of your ${E.HEARTS} hearts, and you fight that level again. Win all ${E.LEVELS} levels to clear the circuit. A run pays stars for every level won.</li>
 		<li>The <b>Book</b> (under your trainers) lists every trainer, boss rule and item.</li>
 		<li>Keys: the arrows walk the buttons, ${keyLabel('confirm')} picks (and skips a fight), ${keyLabel('cancel')} lets go, ${keyLabel('secondary')} fights, ${keyLabel('context')} rerolls the shop, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,

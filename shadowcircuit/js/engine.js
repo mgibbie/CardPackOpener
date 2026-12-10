@@ -21,7 +21,7 @@
 // An action: {t:'buy', i, at?} {t:'sell', at} {t:'move', a, b} {t:'train', at} {t:'hire', i} {t:'fire', i} {t:'reroll'}
 //            {t:'fight', foe:[{r, lv}], ft?:[trainer id], fn?:[its number], by?}
 // A unit is {r: its place in the roster, lv: 1..3}. A run's recipe is its seed and its actions packed as text (S.acts):
-// 'b'+offer+slot, 'g'+offer+slot (a merge), 'i'+item offer+slot (an item given), 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
+// 'b'+offer+slot, 'k'+offer (kept for the next shop, or let go), 'g'+offer+slot (a merge), 'i'+item offer+slot (an item given), 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
 // fought and its trainers are part of the recipe, so a replay needs nothing from the server.
 import * as B from '../../poketactica/js/engine/battle.js';
 import { arenaById, arenaSetup } from '../../poketactica/js/arenas.js';
@@ -345,20 +345,27 @@ const pickMon = (rnd, level) => { const pool = BY_TIER[pickTier(rnd, level)]; re
 const has = (S, id) => S.trainers.includes(id);
 export const offersFor = (S) => OFFERS + (has(S, 'oak') ? 2 : 0);
 function makeOffers(S) {
+	const kept = S.keep != null ? S.offers[S.keep] : null;   // (the monster kept from the shop before: it takes the first place of the new one)
 	const out = []; for (let i = 0; i < offersFor(S); i++) { const r = pickMon(() => roll(S), S.level); out.push({ r, price: ROSTER[r].price }); }
+	if (kept) { out[0] = kept; S.keep = 0; } else S.keep = null;
 	S.offers = out;
 	const free = TRAINERS.filter((t) => !S.trainers.includes(t.id)), hire = [];
 	for (let i = 0; i < TRAINER_OFFERS && free.length; i++) { const t = free.splice(Math.floor(roll(S) * free.length), 1)[0]; hire.push({ id: t.id, price: t.price }); }
 	S.hire = hire;
 	makeItems(S);
 }
+// What a house team is worth, tuned on a bot's runs (2026-12-10): the bosses of sets 1 and 2 were the hardest fights of a
+// run (56% and 54% won) while an ordinary level from set 3 on was never lost. So those 2 bosses field a smaller team, and
+// ordinary levels field 8% more for each set past the second. (A house team is written into a run's recipe when it is
+// fought, so this changes no recorded run.)
+export const HOUSE_EARLY_BOSS = 0.8, HOUSE_LATE = 0.08;
 /**
  * One of the 3 teams offered at a level when no shadow is on hand (k: 0, 1, 2): the same for the same seed, level and k,
  * and worth about what a player could field by then.
  */
 export function houseTeam(seed, level, k = 0) {
 	const rnd = rngFrom(hash('house:' + seed + ':' + level + ':' + k));
-	let budget = 1 + 4.5 * level;
+	let budget = (1 + 4.5 * level) * (isBoss(level) && setOf(level) <= 2 ? HOUSE_EARLY_BOSS : 1) * (isBoss(level) ? 1 : 1 + HOUSE_LATE * Math.max(0, setOf(level) - 2));
 	const team = [], cap = capFor(level);
 	for (let n = 0; n < 60 && team.length < cap; n++) { const r = pickMon(rnd, level); if (ROSTER[r].price <= budget * 0.6 + 2 && ROSTER[r].price <= budget && !team.some((u) => u.r === r)) { team.push({ r, lv: 1 }); budget -= ROSTER[r].price; } }
 	if (!team.length) team.push({ r: BY_TIER[1][Math.floor(rnd() * BY_TIER[1].length)], lv: 1 });
@@ -386,7 +393,7 @@ export function create(seed) {
 	const s = cleanSeed(seed);
 	if (!s || !ROSTER) return null;
 	const S = { v: 1, rev: RULES_REV, roster: ROSTER_V, seed: s, level: 1, phase: 'shop', round: 1, wins: 0, losses: 0, hearts: HEARTS, coins: START_COINS, team: Array(SLOTS).fill(null), trainers: [], tn: {}, sold: 0, dex: [],
-		offers: [], hire: [], items: [], rerolls: 0, total: 0, n: 0, rs: hash('shadowcircuit:' + s), acts: '', last: null };
+		offers: [], hire: [], items: [], keep: null, rerolls: 0, total: 0, n: 0, rs: hash('shadowcircuit:' + s), acts: '', last: null };
 	makeOffers(S);
 	return S;
 }
@@ -425,10 +432,18 @@ export function act(S, a) {
 		if (!slot(at)) return no(a.at == null ? 'your team is full: sell a monster first' : 'no such place on your team');
 		if (S.team[at]) return no('that place is taken');
 		if (S.coins < o.price) return no('not enough coins');
-		S.coins -= o.price; S.team[at] = { r: o.r, lv: 1, spent: o.price }; S.offers[i] = null; S.acts += 'b' + A64[i] + A64[at];
+		S.coins -= o.price; S.team[at] = { r: o.r, lv: 1, spent: o.price }; S.offers[i] = null; if (S.keep === i) S.keep = null; S.acts += 'b' + A64[i] + A64[at];
 		const fresh = !S.dex.includes(o.r);   // (Prof. Oak pays for a kind of monster not bought before in this run)
 		if (fresh) { S.dex.push(o.r); if (has(S, 'oak')) S.coins += 1; }
 		return { ok: true, at, fresh: fresh && has(S, 'oak') };
+	}
+	// KEEP: one monster of the shop is kept: it is still there after a reroll and in the next shop, until it is bought or
+	// let go (asked again of the same one). One at a time. (A new action: runs recorded before it have none.)
+	if (a.t === 'keep') {
+		const i = a.i;
+		if (!Number.isInteger(i) || !S.offers[i]) return no('nothing there');
+		S.keep = S.keep === i ? null : i; S.acts += 'k' + A64[i];
+		return { ok: true, kept: S.keep === i };
 	}
 	// MERGE: a shop monster of a kind you already have is fed to yours, which goes up a star for the shop price (training
 	// it from 2 stars to 3 costs twice that). It needs no free place. (A new action: runs recorded before it have none.)
@@ -439,7 +454,7 @@ export function act(S, a) {
 		if (!u || u.r !== o.r) return no('you have no monster of that kind');
 		if (u.lv >= MAX_LV) return no('it is at its top level');
 		if (S.coins < o.price) return no('not enough coins');
-		S.coins -= o.price; u.spent += o.price; u.lv++; S.offers[i] = null; S.acts += 'g' + A64[i] + A64[at];
+		S.coins -= o.price; u.spent += o.price; u.lv++; S.offers[i] = null; if (S.keep === i) S.keep = null; S.acts += 'g' + A64[i] + A64[at];
 		return { ok: true, at };
 	}
 	// GIVE: an item of the shop is bought onto one of your monsters (what it held before is thrown away)
@@ -532,7 +547,7 @@ export function view(S) {
 	if (!S) return null;
 	return { v: S.v, rev: S.rev, roster: S.roster, run: hash('run:' + S.seed).toString(36), level: S.level, levels: LEVELS, phase: S.phase, round: S.round, wins: S.wins, losses: S.losses, hearts: S.hearts,
 		set: setOf(S.level), stage: stageOf(S.level), boss: bossBonus(S.level), bossRule: (({ id, name, text }) => ({ id, name, text, off: has(S, 'n') }))(bossRule(S.seed, S.level)), coins: S.coins, cap: capFor(S.level), team: S.team.map((u) => (u ? { ...u } : null)), trainers: S.trainers.slice(), tn: trainerNums(S), sold: S.sold,
-		offers: S.offers.map((o) => (o ? { ...o } : null)), items: S.items.map((o) => (o ? { ...o } : null)), hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
+		offers: S.offers.map((o) => (o ? { ...o } : null)), items: S.items.map((o) => (o ? { ...o } : null)), keep: S.keep == null ? null : S.keep, hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
 		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), mn: S.last.mn.slice(), ft: S.last.ft.slice(), fn: S.last.fn.slice(), pay: S.last.pay.map((x) => x.slice()), joined: S.last.joined ? { ...S.last.joined } : null, handed: S.last.handed ? { ...S.last.handed } : null, report: S.last.report ? JSON.parse(JSON.stringify(S.last.report)) : null } : null, stars: starsFor(S) };
 }
 export function label(S) {
@@ -558,6 +573,7 @@ export function replay(seed, acts, upTo = Infinity) {
 		let a = null;
 		if (c === 'b') a = { t: 'buy', i: idx(), at: idx() };
 		else if (c === 'g') a = { t: 'merge', i: idx(), at: idx() };
+		else if (c === 'k') a = { t: 'keep', i: idx() };
 		else if (c === 'i') a = { t: 'give', i: idx(), at: idx() };
 		else if (c === 's') a = { t: 'sell', at: idx() };
 		else if (c === 'm') a = { t: 'move', a: idx(), b: idx() };
