@@ -3,6 +3,7 @@
 // Shadow Circuit (/shadowcircuit/) is a single-player auto-battler: at each level a player picks 1 of 3 teams to fight,
 // teams other players fielded at the same level of their own runs. This keeps those teams.
 //
+//   (a unit may hold an item: { r, lv, it }, stored [r, lv, it])
 //   shadows-fight { v, w, team: [{ r, lv }], tr: [n], tn: [n] }  ->  { foes: [{ team: [{ r, lv }], tr: [n], tn: [n], by: username }] }
 //     v: the game's format (its roster and rules: a unit is a place in a roster and a trainer a place in a list, so teams
 //        of different formats never meet); w: the levels the caller has won so far (0..23); team: the 1 to 10 monsters
@@ -19,11 +20,11 @@
 // a page fight something that is not a team.
 export const SHADOWS = Object.freeze({ KEEP: 24, GIVE: 3, MAX_W: 23, MAX_TEAM: 10, MAX_R: 4095, MAX_LV: 3, MAX_V: 99, MAX_TR: 5, MAX_TR_ID: 63 });
 const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
-/** [{r, lv}] -> [[r, lv]] when it is 1 to 10 units in range, else null. */
+/** [{r, lv, it?}] -> [[r, lv]] ([r, lv, it] for a unit that holds an item: its place in the game's list, 0 to 31) when it is 1 to 10 units in range, else null. */
 export function packTeam(t) {
 	if (!Array.isArray(t) || t.length < 1 || t.length > SHADOWS.MAX_TEAM) return null;
 	const out = [];
-	for (const u of t) { if (!u || !int(u.r, 0, SHADOWS.MAX_R) || !int(u.lv, 1, SHADOWS.MAX_LV)) return null; out.push([u.r, u.lv]); }
+	for (const u of t) { if (!u || !int(u.r, 0, SHADOWS.MAX_R) || !int(u.lv, 1, SHADOWS.MAX_LV) || (u.it != null && !int(u.it, 0, 31))) return null; out.push(u.it != null ? [u.r, u.lv, u.it] : [u.r, u.lv]); }
 	return out;
 }
 /** A list of trainers: up to 5 numbers in range, none twice (nothing given: none). null when it is not one. */
@@ -38,7 +39,7 @@ export function packNums(t, count) {
 	if (!Array.isArray(t) || t.length !== count || !t.every((n) => int(n, 0, 63))) return null;
 	return t.slice();
 }
-const unpack = (t) => (Array.isArray(t) && t.length >= 1 && t.length <= SHADOWS.MAX_TEAM && t.every((u) => Array.isArray(u) && int(u[0], 0, SHADOWS.MAX_R) && int(u[1], 1, SHADOWS.MAX_LV)) ? t.map((u) => ({ r: u[0], lv: u[1] })) : null);
+const unpack = (t) => (Array.isArray(t) && t.length >= 1 && t.length <= SHADOWS.MAX_TEAM && t.every((u) => Array.isArray(u) && int(u[0], 0, SHADOWS.MAX_R) && int(u[1], 1, SHADOWS.MAX_LV) && (u[2] == null || int(u[2], 0, 31))) ? t.map((u) => (u[2] != null ? { r: u[0], lv: u[1], it: u[2] } : { r: u[0], lv: u[1] })) : null);
 
 export async function handleShadows({ action, body, store, username, json, now, rnd }) {
 	if (action !== 'shadows-fight') return json({ error: 'unknown action' }, 400);

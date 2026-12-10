@@ -11,13 +11,19 @@ import { SHADOWS, packTeam, packTrainers } from '../../server/shadows.mjs';
 {
 	const T = counter(), A = T.A, J = JSON.stringify;
 	const { server, call, tokens, register } = await realServer(9904);
-	for (const n of ['ann', 'ben', 'cal', 'dee', 'eve']) await register(n);
+	for (const n of ['ann', 'ben', 'cal', 'dee', 'eve', 'ivy', 'ian']) await register(n);
 	const V = 3, t1 = [{ r: 5, lv: 1 }, { r: 900, lv: 2 }], t2 = [{ r: 7, lv: 3 }], t3 = [{ r: 1, lv: 1 }, { r: 2, lv: 1 }, { r: 3, lv: 1 }], ten = Array.from({ length: 10 }, (_, i) => ({ r: 20 + i, lv: 1 + (i % 3) }));
 	const ask = (who, o) => call('shadows-fight', { v: V, w: 0, ...o }, tokens[who]);
 	const a = await ask('ann', { team: t1, tr: [1, 19], tn: [0, 63] });
 	A(a.ok && J(a.foes) === '[]', 'the first player at a level is handed no shadow (the page offers its 3 house teams)', a);
 	const b = await ask('ben', { team: t2 });
 	A(b.ok && b.foes.length === 1 && J(b.foes[0]) === J({ team: t1, tr: [1, 19], tn: [0, 63], by: 'ann' }), "the next is handed the first one's team, its trainers, and whose shadow it is", b);
+	{   // a shadow's monsters keep the items they hold
+		const held = [{ r: 5, lv: 2, it: 14 }, { r: 6, lv: 1 }];
+		A(JSON.stringify(packTeam(held)) === '[[5,2,14],[6,1]]' && packTeam([{ r: 5, lv: 1, it: 32 }]) === null && packTeam([{ r: 5, lv: 1, it: -1 }]) === null && packTeam([{ r: 5, lv: 1, it: 'a' }]) === null, 'a team may name the item each unit holds (0 to 31)');
+		const ih = await ask('ivy', { team: held, w: 5 }), ig = await ask('ian', { team: t1, w: 5 });
+		A(ih.ok && ig.ok && ig.foes.length === 1 && J(ig.foes[0].team) === J(held), 'a shadow is handed on with the items its monsters hold', ig);
+	}
 	const a2 = await ask('ann', { team: t3, tr: [] });
 	A(a2.foes.length === 1 && a2.foes[0].by === 'ben' && J(a2.foes[0].team) === J(t2) && J(a2.foes[0].tr) === '[]', 'a player is never handed their own shadow', a2);
 	await ask('cal', { team: ten, tr: [0, 1, 2, 3, 4] });

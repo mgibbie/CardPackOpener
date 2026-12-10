@@ -18,9 +18,10 @@ import * as MP from '/battlecards/mpmode.js';
 import { packRecipe } from '/poketactica/js/replay.js';
 import { PORTRAITS as PT_PORTRAITS, portraitSrc as ptPortraitSrc } from '/poketactica/js/td/portraits.js';
 import { PORTRAITS, portraitSrc } from './portraits.js';
+import { goodIconSrc } from '/poketactica/js/goodicons.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 
-let sel = null;                 // what is picked: {k: 'team' | 'offer' | 'trainer' | 'hire', i}
+let sel = null;                 // what is picked: {k: 'team' | 'offer' | 'item' | 'trainer' | 'hire', i}
 let anim = null;                // the fight being shown: {last, frame, ready, done, timer, onMsg}
 let asking = false;             // waiting for shadows
 let options = null;             // the 3 teams offered for this level: [{foe, ft, by}]
@@ -57,10 +58,13 @@ function build(table, c) {
 }
 const shopping = (V) => ctx.mode === 'normal' && V.phase === 'shop' && !anim;
 /** One monster's tile. u: {r, lv}; o: {tag, cls, price, nums} */
+// an item's picture (Poketactica's own icon of it)
+const itemPic = (it, cls) => { const t = E.item(it); return t ? `<img class="gl-item ${cls || ''}" src="${goodIconSrc(t.id)}" alt="" title="${esc(t.name + ': ' + t.text)}" data-item="${t.id}" draggable="false">` : ''; };
+const itemInfo = (it, price) => { const t = E.item(it); return `<b>${esc(t.name)}</b><div class="gl-tinfo">${itemPic(it)}<span>${esc(t.text)}${price != null ? `<br><span class="bal-t-money">${price} coins</span><br><span class="bal-muted">Pick the monster that will hold it. A monster holds 1 item: what it held before is thrown away.</span>` : ''}</span></div>`; };
 function unitEl(u, o = {}) {
 	const m = E.mon(u.r), b = h(o.tag || 'div', 'gl-unit ' + (o.cls || ''));
 	b.innerHTML = `<span class="gl-lv">${stars(u.lv)}</span>${o.price != null ? `<span class="gl-price">${o.price}</span>` : ''}
-		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>${o.rig ? rigMark(o.rig).replace('gl-rig', 'gl-rig gl-rigdot') : ''}`;   // (the mark of a monster its trainers change in the battle: a corner of its card, on every size of screen)
+		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>${u.it != null ? itemPic(u.it, 'gl-held') : ''}${o.rig ? rigMark(o.rig).replace('gl-rig', 'gl-rig gl-rigdot') : ''}`;   // (the mark of a monster its trainers change in the battle: a corner of its card, on every size of screen)
 	return b;
 }
 /** The levels a monster in place `i` of this line gets from these trainers (and what it fights at). */
@@ -84,7 +88,7 @@ function infoHtml(u, bonus, price, rig = null) {
 	return `<b>${esc(m.name)} ${stars(u.lv)}</b>${typesHtml(m)}
 		<div>Level ${E.FIG_LEVEL[u.lv] + bonus}${bonus ? ` <span class="bal-t-green">(+${bonus} from your trainers)</span>` : ''}${price != null ? ` · <span class="bal-t-money">${price} coins</span>` : ''}</div>
 		<div>HP ${hpOf(s, rig)} · Atk ${s.atk} · Def ${s.def} · Sp. Atk ${s.spa} · Sp. Def ${s.spd} · Speed ${s.spe}</div>
-		<div>Walks ${Math.max(1, s.move + (tune.move || 0))} tiles${ability ? ' · ' + esc(ability) : ''}</div>${say.length ? `<div class="bal-t-green gl-riginfo">In the fight, from your trainers: ${esc(say.join(' · '))}</div>` : ''}
+		<div>Walks ${Math.max(1, s.move + (tune.move || 0))} tiles${ability ? ' · ' + esc(ability) : ''}</div>${say.length ? `<div class="bal-t-green gl-riginfo">In the fight, from your trainers: ${esc(say.join(' · '))}</div>` : ''}${u.it != null ? `<div class="gl-holds">${itemPic(u.it)}<span><b>Holds ${esc(E.item(u.it).name)}</b> ${esc(E.item(u.it).text)}</span></div>` : ''}
 		<div class="gl-trait">Its moves</div>${moves}`;
 }
 const trainerInfo = (id, price) => { const t = E.trainer(id); return `<b>${esc(t.name)}</b><div class="gl-tinfo">${trainerPic(id)}<span>${esc(t.text)}${price != null ? `<br><span class="bal-t-money">${price} coins</span>` : ''}</span></div>`; };
@@ -92,7 +96,7 @@ function select(k, i) {
 	if (!shopping(ctx.V)) return;
 	sel = sel && sel.k === k && sel.i === i ? null : { k, i };
 	sfx.select(); ctx.render();
-	if (sel) focusOn(k === 'offer' ? '.b-merge:not([disabled]), .b-buy' : k === 'hire' ? '.b-hire' : k === 'trainer' ? '.b-fire' : '.b-train:not([disabled]), .b-sell');
+	if (sel) focusOn(k === 'item' ? '.b-slot:not(.is-empty)' : k === 'offer' ? '.b-merge:not([disabled]), .b-buy' : k === 'hire' ? '.b-hire' : k === 'trainer' ? '.b-fire' : '.b-train:not([disabled]), .b-sell');
 }
 /** Put the focus ring on the first button that matches (for keys and pads: a pick leads to what you can do with it). */
 function focusOn(selector) {
@@ -148,7 +152,7 @@ function pickModal() {
 		const fb = E.lineBonus(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (their trainers raise them; yours may lower them)
 		const BR = E.bossRigs(br, myLine, o.foe);   // (on a boss level: the boss's rule, on both lines)
 		const fr = E.withBoss(E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn), BR.b);   // (... and change them in the battle: theirs help, yours harm)
-		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss + BR.lv[k]; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>`)); });
+		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss + BR.lv[k]; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>${u.it != null ? itemPic(u.it, 'gl-held') : ''}`)); });
 		card.appendChild(mons);
 		{   // what THEIR trainers do to YOUR team (levels lowered, a status, damage): the reason to pick another
 			const n = new Map(); for (const r of E.withBoss(E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn), BR.a)) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
@@ -183,7 +187,7 @@ function choose(i) {
 function render(V) {
 	const can = ctx.canPlay() && !asking, shop = shopping(V);
 	if (!shop) sel = null;
-	if (sel && ((sel.k === 'team' && !V.team[sel.i]) || (sel.k === 'offer' && !V.offers[sel.i]) || (sel.k === 'trainer' && !V.trainers[sel.i]) || (sel.k === 'hire' && !V.hire[sel.i]))) sel = null;
+	if (sel && ((sel.k === 'team' && !V.team[sel.i]) || (sel.k === 'offer' && !V.offers[sel.i]) || (sel.k === 'item' && !V.items[sel.i]) || (sel.k === 'trainer' && !V.trainers[sel.i]) || (sel.k === 'hire' && !V.hire[sel.i]))) sel = null;
 	const lineIdx = {}; let n = 0; V.team.forEach((u, i) => { if (u) lineIdx[i] = n++; });   // a slot's place in the line (empty places are skipped)
 	const myTeam = V.team.filter(Boolean), myBonus = bonusLine(myTeam, V.trainers, V.tn), myRigs = rigLine(myTeam, V.trainers, V.tn);
 
@@ -212,7 +216,7 @@ function render(V) {
 		el.mid.innerHTML = '';
 		el.mid.style.setProperty('--per', String(Math.min(5, Math.max(V.cap, 3))));
 		el.mid.classList.toggle('is-big', V.cap > 5);
-		el.mid.appendChild(h('div', 'gl-head', V.phase === 'shop' ? `Set ${V.set}, ${V.boss ? '<span class="bal-t-red">the boss</span>' : 'level ' + V.stage}: your team <span class="bal-muted">(first out on the left · ${V.cap} places)</span>` : V.phase === 'won' ? 'The circuit is yours' : 'Your last heart is gone'));
+		el.mid.appendChild(h('div', 'gl-head', V.phase === 'shop' ? sel && sel.k === 'item' ? `<span class="bal-t-money" id="gl-givehint">Pick the monster that will hold the ${esc(E.item(V.items[sel.i].it).name)}</span>` : `Set ${V.set}, ${V.boss ? '<span class="bal-t-red">the boss</span>' : 'level ' + V.stage}: your team <span class="bal-muted">(first out on the left · ${V.cap} places)</span>` : V.phase === 'won' ? 'The circuit is yours' : 'Your last heart is gone'));
 		const row = h('div', 'gl-row gl-team');
 		const shownSlots = Math.min(E.SLOTS, V.cap + (V.cap < E.SLOTS ? 1 : 0));
 		for (let i = 0; i < shownSlots; i++) {
@@ -221,7 +225,8 @@ function render(V) {
 			if (u) b = unitEl(u, { tag: 'button', cls: 'b-slot' + (sel && sel.k === 'team' && sel.i === i ? ' is-sel' : ''), nums: numsOf(u, myBonus[lineIdx[i]], myRigs[lineIdx[i]]), rig: myRigs[lineIdx[i]] });
 			else b = h('button', 'gl-unit is-empty b-slot' + (i >= V.cap ? ' is-locked' : ''), i >= V.cap ? `🔒<br>set ${V.set + 1}` : i === 0 ? 'first out' : i >= 6 ? 'reserve' : 'empty');
 			b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
-			if (u && shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('team', i)); }
+			if (u && shop && can && sel && sel.k === 'item') { b.dataset.f = '1'; b.classList.add('can-hold'); b.addEventListener('click', () => { const it = sel.i; const r = ctx.act({ t: 'give', i: it, at: i }); if (r.ok) { sel = { k: 'team', i }; ctx.render(); } }); }   // (an item is picked: this monster takes it)
+			else if (u && shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('team', i)); }
 			else if (!u && shop && can && i < V.cap && sel && sel.k === 'team') { b.dataset.f = '1'; b.style.cursor = 'pointer'; b.addEventListener('click', () => { const a = sel.i; sel = null; ctx.act({ t: 'move', a, b: i }); }); }
 			else b.disabled = true;
 			row.appendChild(b);
@@ -266,6 +271,16 @@ function render(V) {
 				offers.appendChild(b);
 			});
 			wrap.appendChild(offers);
+			wrap.appendChild(h('div', 'gl-label', 'Shop: items to hold'));
+			const its = h('div', 'gl-hires gl-items');
+			V.items.forEach((o, i) => {
+				if (!o) { its.appendChild(h('div', 'gl-tchip gl-trow is-sold')); return; }
+				const t = E.item(o.it), b = h('button', 'gl-tchip gl-trow b-item-offer' + (sel && sel.k === 'item' && sel.i === i ? ' is-sel' : ''), `${itemPic(o.it)}<span><b>${esc(t.name)} <span class="bal-t-money">${o.price}</span></b>${esc(t.text)}</span>`);
+				b.type = 'button'; b.dataset.i = i; b.dataset.id = t.id; b.dataset.sfx = 'none';
+				if (shop && can && V.coins >= o.price && myTeam.length) { b.dataset.f = '1'; b.addEventListener('click', () => select('item', i)); } else b.disabled = true;
+				its.appendChild(b);
+			});
+			wrap.appendChild(its);
 			wrap.appendChild(h('div', 'gl-label', 'Shop: trainers'));
 			const hires = h('div', 'gl-hires');
 			V.hire.forEach((o, i) => {
@@ -287,6 +302,7 @@ function render(V) {
 		let html;
 		if (sel.k === 'team') html = infoHtml(V.team[sel.i], myBonus[lineIdx[sel.i]], null, myRigs[lineIdx[sel.i]]);
 		else if (sel.k === 'offer') { const u = { r: V.offers[sel.i].r, lv: 1 }; html = infoHtml(u, bonusIfBought(u, myTeam, V.trainers, V.tn), V.offers[sel.i].price, rigIfBought(u, myTeam, V.trainers, V.tn)); }
+		else if (sel.k === 'item') html = itemInfo(V.items[sel.i].it, V.items[sel.i].price);
 		else if (sel.k === 'hire') html = trainerInfo(V.hire[sel.i].id, V.hire[sel.i].price);
 		else html = trainerInfo(V.trainers[sel.i], null);
 		el.right.appendChild(h('div', 'bal-panel gl-info', html));
@@ -382,7 +398,7 @@ ctx = await startSolo({
 		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
-		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
+		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Buy a monster an <b>item to hold</b> (1 each): pick the item, then the monster. It stays with the monster. A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
 		<li>A lost fight costs 1 of your ${E.HEARTS} hearts, and you fight that level again. Win all ${E.LEVELS} levels to clear the circuit. A run pays stars for every level won.</li>
 		<li>Keys: the arrows walk the buttons, ${keyLabel('confirm')} picks (and skips a fight), ${keyLabel('cancel')} lets go, ${keyLabel('secondary')} fights, ${keyLabel('context')} rerolls the shop, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,
 	build, render, shown, action,

@@ -21,14 +21,14 @@
 // An action: {t:'buy', i, at?} {t:'sell', at} {t:'move', a, b} {t:'train', at} {t:'hire', i} {t:'fire', i} {t:'reroll'}
 //            {t:'fight', foe:[{r, lv}], ft?:[trainer id], fn?:[its number], by?}
 // A unit is {r: its place in the roster, lv: 1..3}. A run's recipe is its seed and its actions packed as text (S.acts):
-// 'b'+offer+slot, 'g'+offer+slot (a merge), 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
+// 'b'+offer+slot, 'g'+offer+slot (a merge), 'i'+item offer+slot (an item given), 's'+slot, 'm'+a+b, 't'+slot, 'h'+offer, 'x'+trainer, 'r', 'f'+n+(r, r, lv)*n+m+(trainer, its number)*m. The team
 // fought and its trainers are part of the recipe, so a replay needs nothing from the server.
 import * as B from '../../poketactica/js/engine/battle.js';
 import { arenaById, arenaSetup } from '../../poketactica/js/arenas.js';
 import { makeFigurine, battleStats } from '../../poketactica/js/figurine.js';
 import { recipeOf } from '../../poketactica/js/replay.js';
 import { mergeTune, tuneSay } from '../../poketactica/js/engine/tune.js';
-import { goodName } from '../../poketactica/js/goods.js';
+import { goodName, HELD } from '../../poketactica/js/goods.js';
 import { makeRng } from '../../overworld/rules/rng.js';
 
 export const RULES_REV = 6;     // 6: every boss has a RULE of its own (12 of them, 8 drawn for a run from its seed), and fights fewer levels higher; 5: trainers change the battle itself (Poketactica's tune: tiles walked, HP, damage, stat stages, a status, a held item), not only levels; 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
@@ -163,13 +163,31 @@ export function lineRigs(team, tr = [], nums = [], other = [], otr = [], onums =
 		if (id === 'blue') { if (k === 0) return; t = trainer(list[k - 1]); n = ns[k - 1] | 0; }
 		if (t) fn(t, n);
 	});
-	const put = (i, r) => { if (!r) return; if (r.held && !out[i].held) out[i].held = r.held; out[i].tune = mergeTune(out[i].tune, r); };
+	const put = (i, r) => { if (!r) return; if (r.held && !out[i].held && team[i].it == null) out[i].held = r.held;   /* (a monster with an item of its own keeps it) */ out[i].tune = mergeTune(out[i].tune, r); };
 	each(tr, nums, (t, n) => { if (t.tune) team.forEach((u, i) => put(i, t.tune({ u, i, team, n }))); });
 	each(otr, onums, (t, n) => { if (t.hex) team.forEach((u, i) => put(i, t.hex({ u, i, team, own: other, n }))); });
 	return out;
 }
 /** A rig in words, for the page: ['+2 Move', 'Starts poisoned', 'Holds Leftover Clay' ...] */
 export const rigSay = (r) => (r ? [...tuneSay(r.tune), ...(r.held ? ['Holds ' + goodName(r.held)] : [])] : []);
+
+// ---------- items: what a monster may HOLD (Poketactica's held items; one each) ----------
+// The shop offers 2 a visit. An item is bought ONTO a monster (the one it held before is thrown away), stays with it when
+// it is merged or trained, and goes with it when it is sold. Its place in this list names it in a recipe and in a shadow
+// (15 at most: it shares a character with the unit's level. Add at the end).
+// Their offers are drawn from a stream of their own (the seed, the fights so far, the rerolls of this shop), so the
+// monsters and trainers a seed offers are what they were before there were items.
+export const ITEMS = Object.freeze([
+	['leftovers', 4], ['sitrusberry', 3], ['lumberry', 3], ['choiceband', 5], ['choicespecs', 5], ['choicescarf', 4], ['lifeorb', 5], ['expertbelt', 3],
+	['focussash', 4], ['rockyhelmet', 4], ['shellbell', 3], ['brightpowder', 3], ['scopelens', 3], ['assaultvest', 4], ['weaknesspolicy', 3],
+].map(([id, price], i) => Object.freeze({ i, id, price, name: HELD[id].name, text: HELD[id].text })));
+export const ITEM_OFFERS = 2;
+export const item = (i) => (Number.isInteger(i) && ITEMS[i]) || null;
+function makeItems(S) {
+	const rnd = rngFrom(hash('items:' + S.seed + ':' + S.n + ':' + S.rerolls)), pool = ITEMS.slice(), out = [];
+	for (let k = 0; k < ITEM_OFFERS; k++) { const t = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; out.push({ it: t.i, price: t.price }); }
+	S.items = out;
+}
 
 // ---------- bosses: the rule each set's boss fights by (as a boss blind's) ----------
 // A run draws 8 of these from its seed, one a set, none twice: the boss of a set is known from the set's first shop, so a
@@ -232,11 +250,11 @@ const rngFrom = (seed) => { let s = seed >>> 0; return () => { const [a, v] = ne
 export const cleanSeed = (s) => { const t = String(s == null ? '' : s).trim(); return /^[A-Za-z0-9_-]{1,24}$/.test(t) ? t : null; };
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 export const fmt = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-/** A team as the engine takes it: 1 to 10 units {r, lv}, each a real monster at level 1 to 3. null when it is not one. */
+/** A team as the engine takes it: 1 to 10 units {r, lv, it?}, each a real monster at level 1 to 3 (it: the item it holds, its place in ITEMS). null when it is not one. */
 export function cleanTeam(t) {
 	if (!Array.isArray(t) || t.length < 1 || t.length > SLOTS || !ROSTER) return null;
 	const out = [];
-	for (const u of t) { if (!u || !Number.isInteger(u.r) || u.r < 0 || u.r >= ROSTER.length || !Number.isInteger(u.lv) || u.lv < 1 || u.lv > MAX_LV) return null; out.push({ r: u.r, lv: u.lv }); }
+	for (const u of t) { if (!u || !Number.isInteger(u.r) || u.r < 0 || u.r >= ROSTER.length || !Number.isInteger(u.lv) || u.lv < 1 || u.lv > MAX_LV || (u.it != null && !item(u.it))) return null; out.push(u.it != null ? { r: u.r, lv: u.lv, it: u.it } : { r: u.r, lv: u.lv }); }
 	return out;
 }
 
@@ -261,7 +279,7 @@ const fightOpts = (o) => { const mt = o.mt || [], ft = o.ft || []; return { roun
  */
 export function fightSetup(mine, foe, o) {
 	const { round, mt, mn, ft, fn, boss, br } = fightOpts(o), BR = bossRigs(br, mine, foe);
-	const team = (t, side, bonus, extra, rigs) => t.map((u, i) => ({ ...JSON.parse(JSON.stringify(figurine(u, bonus[i] + extra))), id: side + i + '-' + ROSTER[u.r].key, ...(rigs[i].tune ? { tune: rigs[i].tune } : {}), ...(rigs[i].held ? { held: rigs[i].held } : {}) }));   // (its own copy: a battle may write on a figurine)
+	const team = (t, side, bonus, extra, rigs) => t.map((u, i) => ({ ...JSON.parse(JSON.stringify(figurine(u, bonus[i] + extra))), id: side + i + '-' + ROSTER[u.r].key, ...(rigs[i].tune ? { tune: rigs[i].tune } : {}), ...(u.it != null ? { held: ITEMS[u.it].id } : rigs[i].held ? { held: rigs[i].held } : {}) }));   // (its own copy: a battle may write on a figurine)
 	const setup = { ...arenaSetup(arenaById(arenaFor(round)), [{ team: team(mine, 'a', lineBonus(mine, mt, mn, foe, ft, fn), 0, withBoss(lineRigs(mine, mt, mn, foe, ft, fn), BR.a)), cpu: true }, { team: team(foe, 'b', lineBonus(foe, ft, fn, mine, mt, mn).map((n, i) => n + BR.lv[i]), boss, withBoss(lineRigs(foe, ft, fn, mine, mt, mn), BR.b)), cpu: true }]), rev: PT_REV };
 	setup.pvp.step = true;
 	return setup;
@@ -271,7 +289,7 @@ export function fightSetup(mine, foe, o) {
  * steps: how many computer phases were played ({t:'cpu'} actions): with the seed and the setup, the battle's recipe.
  */
 export function simulate(mine, foe, bseed, o) {
-	const O = fightOpts(o), line = (t) => t.map((u) => u.r + ':' + u.lv).join(',');
+	const O = fightOpts(o), line = (t) => t.map((u) => u.r + ':' + u.lv + (u.it != null ? ':' + u.it : '')).join(',');
 	const key = [bseed, O.round, O.boss, O.br || '', O.mt.join('+'), O.mn.join('+'), O.ft.join('+'), O.fn.join('+'), line(mine), line(foe)].join('|');
 	if (FIGHTS.has(key)) return JSON.parse(JSON.stringify(FIGHTS.get(key)));
 	const S = B.newBattle(bseed, fightSetup(mine, foe, O), DATA);
@@ -317,6 +335,7 @@ function makeOffers(S) {
 	const free = TRAINERS.filter((t) => !S.trainers.includes(t.id)), hire = [];
 	for (let i = 0; i < TRAINER_OFFERS && free.length; i++) { const t = free.splice(Math.floor(roll(S) * free.length), 1)[0]; hire.push({ id: t.id, price: t.price }); }
 	S.hire = hire;
+	makeItems(S);
 }
 /**
  * One of the 3 teams offered at a level when no shadow is on hand (k: 0, 1, 2): the same for the same seed, level and k,
@@ -329,6 +348,8 @@ export function houseTeam(seed, level, k = 0) {
 	for (let n = 0; n < 60 && team.length < cap; n++) { const r = pickMon(rnd, level); if (ROSTER[r].price <= budget * 0.6 + 2 && ROSTER[r].price <= budget && !team.some((u) => u.r === r)) { team.push({ r, lv: 1 }); budget -= ROSTER[r].price; } }
 	if (!team.length) team.push({ r: BY_TIER[1][Math.floor(rnd() * BY_TIER[1].length)], lv: 1 });
 	for (let n = 0; n < 40; n++) { const u = team[Math.floor(rnd() * team.length)], cost = ROSTER[u.r].price * u.lv; if (u.lv < MAX_LV && cost <= budget) { u.lv++; budget -= cost; } }
+	// (from set 4 a house team's monsters hold items: 1 of them, and 2 from set 7)
+	for (let n = Math.floor((setOf(level) - 1) / 3), tries = 0; n > 0 && tries < 20; tries++) { const u = team[Math.floor(rnd() * team.length)], it = Math.floor(rnd() * ITEMS.length); if (u.it == null) { u.it = it; n--; } }
 	return team;
 }
 /** That house team's trainers: none in the first 2 sets, then 1, then 2 (ones that suit its monsters when there are any). */
@@ -350,7 +371,7 @@ export function create(seed) {
 	const s = cleanSeed(seed);
 	if (!s || !ROSTER) return null;
 	const S = { v: 1, rev: RULES_REV, roster: ROSTER_V, seed: s, level: 1, phase: 'shop', round: 1, wins: 0, losses: 0, hearts: HEARTS, coins: START_COINS, team: Array(SLOTS).fill(null), trainers: [], tn: {}, sold: 0, dex: [],
-		offers: [], hire: [], rerolls: 0, total: 0, n: 0, rs: hash('shadowcircuit:' + s), acts: '', last: null };
+		offers: [], hire: [], items: [], rerolls: 0, total: 0, n: 0, rs: hash('shadowcircuit:' + s), acts: '', last: null };
 	makeOffers(S);
 	return S;
 }
@@ -369,7 +390,7 @@ export function mergeTarget(S, r) {
 	S.team.forEach((u, k) => { if (u && u.r === r && u.lv < MAX_LV && k < capFor(S.level) && (best < 0 || u.lv > S.team[best].lv)) best = k; });
 	return best;
 }
-export const teamOf = (S) => S.team.filter(Boolean).map((u) => ({ r: u.r, lv: u.lv }));
+export const teamOf = (S) => S.team.filter(Boolean).map((u) => (u.it != null ? { r: u.r, lv: u.lv, it: u.it } : { r: u.r, lv: u.lv }));
 export const trainCost = (u, S) => (u.lv >= MAX_LV ? null : Math.max(1, ROSTER[u.r].price * u.lv - (S && has(S, 'daycare') ? 1 : 0)));
 /** What selling a unit gives back: half of what was spent on it (all of it with Bill). S: the run, or its view. */
 export const sellValue = (u, S) => (S && S.trainers.includes('bill') ? u.spent : Math.floor(u.spent / 2));
@@ -405,6 +426,16 @@ export function act(S, a) {
 		if (S.coins < o.price) return no('not enough coins');
 		S.coins -= o.price; u.spent += o.price; u.lv++; S.offers[i] = null; S.acts += 'g' + A64[i] + A64[at];
 		return { ok: true, at };
+	}
+	// GIVE: an item of the shop is bought onto one of your monsters (what it held before is thrown away)
+	if (a.t === 'give') {
+		const i = a.i, o = S.items[i], u = slot(a.at) ? S.team[a.at] : null;
+		if (!Number.isInteger(i) || !o) return no('nothing there');
+		if (!u) return no('pick one of your monsters to hold it');
+		if (u.it === o.it) return no('it already holds one');
+		if (S.coins < o.price) return no('not enough coins');
+		S.coins -= o.price; u.spent += o.price; u.it = o.it; S.items[i] = null; S.acts += 'i' + A64[i] + A64[a.at];
+		return { ok: true };
 	}
 	if (a.t === 'sell') {
 		if (!slot(a.at) || !S.team[a.at]) return no('nothing there');
@@ -453,7 +484,7 @@ export function act(S, a) {
 		const bseed = fightSeed(S), level = S.level, boss = bossBonus(level), br = boss ? bossRule(S.seed, level).id : null, o = { round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), ft, fn, boss, br };
 		const b = simulate(mine, foe, bseed, o);
 		S.n++;
-		S.acts += 'f' + A64[foe.length] + foe.map((u) => A64[u.r >> 6] + A64[u.r & 63] + A64[u.lv]).join('') + A64[ft.length] + ft.map((id, k) => A64[TRAINER_AT[id]] + A64[fn[k]]).join('');
+		S.acts += 'f' + A64[foe.length] + foe.map((u) => A64[u.r >> 6] + A64[u.r & 63] + A64[u.lv + (u.it != null ? (u.it + 1) << 2 : 0)]).join('') + A64[ft.length] + ft.map((id, k) => A64[TRAINER_AT[id]] + A64[fn[k]]).join('');
 		const by = typeof a.by === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(a.by) ? a.by : '';
 		// what the trainers pay (pay: [[trainer, coins]], for the table to tell)
 		let coins = ROUND_COINS, healed = 0, joined = null, trained = null;
@@ -485,7 +516,7 @@ export function view(S) {
 	if (!S) return null;
 	return { v: S.v, rev: S.rev, roster: S.roster, run: hash('run:' + S.seed).toString(36), level: S.level, levels: LEVELS, phase: S.phase, round: S.round, wins: S.wins, losses: S.losses, hearts: S.hearts,
 		set: setOf(S.level), stage: stageOf(S.level), boss: bossBonus(S.level), bossRule: (({ id, name, text }) => ({ id, name, text }))(bossRule(S.seed, S.level)), coins: S.coins, cap: capFor(S.level), team: S.team.map((u) => (u ? { ...u } : null)), trainers: S.trainers.slice(), tn: trainerNums(S), sold: S.sold,
-		offers: S.offers.map((o) => (o ? { ...o } : null)), hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
+		offers: S.offers.map((o) => (o ? { ...o } : null)), items: S.items.map((o) => (o ? { ...o } : null)), hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
 		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), mn: S.last.mn.slice(), ft: S.last.ft.slice(), fn: S.last.fn.slice(), pay: S.last.pay.map((x) => x.slice()), joined: S.last.joined ? { ...S.last.joined } : null, report: S.last.report ? JSON.parse(JSON.stringify(S.last.report)) : null } : null, stars: starsFor(S) };
 }
 export function label(S) {
@@ -511,6 +542,7 @@ export function replay(seed, acts, upTo = Infinity) {
 		let a = null;
 		if (c === 'b') a = { t: 'buy', i: idx(), at: idx() };
 		else if (c === 'g') a = { t: 'merge', i: idx(), at: idx() };
+		else if (c === 'i') a = { t: 'give', i: idx(), at: idx() };
 		else if (c === 's') a = { t: 'sell', at: idx() };
 		else if (c === 'm') a = { t: 'move', a: idx(), b: idx() };
 		else if (c === 't') a = { t: 'train', at: idx() };
@@ -518,7 +550,7 @@ export function replay(seed, acts, upTo = Infinity) {
 		else if (c === 'x') a = { t: 'fire', i: idx() };
 		else if (c === 'r') a = { t: 'reroll' };
 		else if (c === 'f') {
-			const cnt = idx(), foe = []; for (let i = 0; i < cnt; i++) { const hi = idx(), lo = idx(), lv = idx(); foe.push({ r: hi * 64 + lo, lv }); }
+			const cnt = idx(), foe = []; for (let i = 0; i < cnt; i++) { const hi = idx(), lo = idx(), lv = idx(); foe.push(lv >> 2 ? { r: hi * 64 + lo, lv: lv & 3, it: (lv >> 2) - 1 } : { r: hi * 64 + lo, lv }); }
 			const m = idx(), ft = [], fn = []; for (let i = 0; i < m; i++) { const t = TRAINERS[idx()]; ft.push(t ? t.id : '?'); fn.push(idx()); }
 			a = { t: 'fight', foe, ft, fn };
 		}
