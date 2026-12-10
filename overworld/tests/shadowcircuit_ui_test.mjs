@@ -247,6 +247,13 @@ try {
 			const BR = E.bossRigs(rule.id, [0, 1].map((k) => ({ r: 0, lv: k ? 1 : 2 })), [{ r: 0, lv: 1 }, { r: 0, lv: 1 }]);
 			A(await t.ev((mineHit, foeHit) => [...document.querySelectorAll('.gl-pick')].every((c) => (!mineHit || !!c.querySelector('.gl-pick-hex')) && (!foeHit || !!c.querySelector('.gl-pick-rigs'))), BR.a.some(Boolean), BR.b.some(Boolean)), '... and each team shows what the rule does to it, or to yours');
 			await t.click('.b-pick-back');
+			// SCOUTING: each team offered is tried in practice bouts, and one that beats you carries a bounty
+			await G(t, (g) => { const S = g.S; S.team[0] = { r: S.team[0].r, lv: 1, spent: 2 }; g.refresh(); g.table.offer([{ foe: [{ r: g.S.team[0].r, lv: 1 }], ft: [], fn: [], by: '' }, { foe: Array.from({ length: 6 }, () => ({ r: g.S.team[0].r, lv: 3 })), ft: [], fn: [], by: '' }, { foe: [{ r: g.S.team[0].r, lv: 1 }], ft: [], fn: [], by: '' }]); });
+			A(await waitFor(() => t.ev(() => [...document.querySelectorAll('.gl-pick')].length === 3 && [...document.querySelectorAll('.gl-pick')].every((c) => c.dataset.wins != null)), 8000), 'the 3 teams offered are scouted (a moment after the pick opens)');
+			const sc = await t.ev(() => [...document.querySelectorAll('.gl-pick')].map((c) => ({ wins: +c.dataset.wins, bounty: +c.dataset.bounty, text: c.querySelector('.gl-pick-scout').textContent, mark: !!c.querySelector('.gl-bounty') })));
+			A(sc.every((x) => x.bounty === E.BOUNTY[x.wins] && x.text.includes('you won ' + x.wins + ' of 5') && x.mark === x.bounty > 0) && sc[1].wins === 0 && sc[1].bounty === 5 && /Bounty \+5 coins/.test(sc[1].text), 'each says how many practice bouts you won, and the bounty that puts on it (a team far stronger: none won, 5 coins)', sc);
+			A(JSON.stringify((await G(t, (g) => g.table.options)).map((o) => [o.wins, o.bounty])) === JSON.stringify(sc.map((x) => [x.wins, x.bounty])), 'the pick is made with what was shown');
+			await t.click('.b-pick-back');
 			// KEEP: a shop monster is kept for the next shop
 			await G(t, (g) => { const S = g.S; S.coins = 30; S.keep = null; g.refresh(); });
 			const off = await t.ev(() => [...document.querySelectorAll('.b-offer')].map((b) => +b.dataset.i)[0]);

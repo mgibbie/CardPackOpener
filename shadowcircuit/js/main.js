@@ -196,19 +196,38 @@ function pickModal() {
 		const p = E.power(o.foe, o.ft, V.boss, o.fn), odds = p > mineP * 1.25 ? ['Stronger than you', 'bal-t-red'] : p < mineP * 0.8 ? ['Weaker than you', 'bal-t-green'] : ['About even', 'bal-t-money'];
 		card.appendChild(h('div', 'gl-pick-power', `Strength <b>${p}</b> · <span class="${odds[1]}">${odds[0]}</span>`));
 		card.dataset.power = p;
+		card.appendChild(h('div', 'gl-pick-scout', '<span class="bal-muted">Scouting…</span>'));
 		const b = btn('Fight this team', 'bal-blue b-pick', () => choose(i)); b.dataset.i = i;
 		card.appendChild(b);
 		body.appendChild(card);
 	});
 	body.appendChild(btn('Back to the shop', 'bal-back bal-grey b-pick-back', () => ctx.closeModal()));
 	ctx.modal(V.boss ? 'Pick the boss to fight' : 'Pick a team to fight', body, { cls: 'gl-pick-modal' });
+	scoutAll(body);
+}
+/**
+ * Practice bouts against each team offered, one team a tick so the page stays live: how many of them you won, and the
+ * bounty that puts on the team (E.BOUNTY). Kept with the offers, so the pick is made with what was shown.
+ */
+function scoutAll(body) {
+	const list = options && options.list, key = options && options.key;
+	if (!list) return;
+	const show = (i) => { const o = list[i], c = body.querySelectorAll('.gl-pick')[i], e = c && c.querySelector('.gl-pick-scout'); if (!e) return; c.dataset.wins = o.wins; c.dataset.bounty = o.bounty; e.innerHTML = `Practice bouts: you won <b>${o.wins} of ${E.PRACTICE}</b>${o.bounty ? ` · <span class="bal-t-money gl-bounty">Bounty +${o.bounty} coins</span>` : ' · <span class="bal-muted">no bounty</span>'}`; };
+	const step = (i) => {
+		if (i >= list.length || !options || options.key !== key || !ctx.S) return;
+		const o = list[i];
+		if (o.wins == null) { const S = ctx.S; o.wins = E.practice(E.teamOf(S), o.foe, E.fightSeed(S), { ...E.fightOf(S), ft: o.ft, fn: o.fn }, i); o.bounty = E.BOUNTY[o.wins]; }
+		show(i);
+		setTimeout(() => step(i + 1), 0);
+	};
+	setTimeout(() => step(0), 30);
 }
 function choose(i) {
 	const o = options && options.list[i];
 	if (!o) return;
 	ctx.closeModal();
 	sel = null; options = null;
-	const r = ctx.act({ t: 'fight', foe: o.foe, ft: o.ft, fn: o.fn, by: o.by });
+	const r = ctx.act({ t: 'fight', foe: o.foe, ft: o.ft, fn: o.fn, by: o.by, bounty: o.bounty | 0 });   // (picked before it was scouted: no bounty)
 	if (!r.ok) ctx.render();
 }
 
@@ -339,7 +358,7 @@ function render(V) {
 		el.right.appendChild(h('div', 'bal-panel gl-info', html));
 	} else if (shop) el.right.appendChild(h('div', 'bal-panel gl-info', '<b>Pick a monster or a trainer</b>to see what it does.'));
 	const L = V.last;
-	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money" id="gl-pay">+${L.coins} coins${L.pay.map((x) => ' · ' + esc(E.trainer(x[0]).name) + ' +' + x[1]).join('')}${L.healed ? ' · Nurse Joy gave back a heart' : ''}${L.joined ? ' · Silver took their ' + esc(E.mon(L.joined.r).name) : ''}${L.trained != null ? ' · the Day-Care trained a monster' : ''}${L.handed ? ' · Wallace handed out a ' + esc(E.item(L.handed.it).name) : ''}</div>`));
+	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money" id="gl-pay">+${L.coins} coins${L.pay.map((x) => ' · ' + esc(E.trainer(x[0]).name) + ' +' + x[1]).join('')}${L.bounty ? ' · Bounty +' + L.bounty : ''}${L.healed ? ' · Nurse Joy gave back a heart' : ''}${L.joined ? ' · Silver took their ' + esc(E.mon(L.joined.r).name) : ''}${L.trained != null ? ' · the Day-Care trained a monster' : ''}${L.handed ? ' · Wallace handed out a ' + esc(E.item(L.handed.it).name) : ''}</div>`));
 	if (L && !anim && L.report) el.right.appendChild(h('div', 'bal-panel gl-info gl-report', reportHtml(L)));
 	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info', `<b>How a fight goes</b>It is a Poketactica battle: both teams are set down on a small arena and the computer plays each of them. 6 of a team are on the board at a time; the rest come on as room is made. The third level of every set is a boss.`));
 	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info gl-bosscard' + (V.boss ? ' is-now' : ''), `<b>${V.boss ? 'The boss' : "This set's boss"}: <span id="gl-bossname">${esc(V.bossRule.name)}</span></b>${V.bossRule.off ? `<s>${esc(V.bossRule.text)}</s> <span class="bal-t-green" id="gl-bossoff">N: no rule.</span>` : esc(V.bossRule.text) + '.'} <span class="bal-muted">Whoever you pick on the boss level fights ${V.bossRule.off ? '' : 'by this, '} ${E.bossBonus(V.set * E.PER_SET)} levels higher.</span>`));
@@ -427,7 +446,7 @@ ctx = await startSolo({
 		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher and by a <b>rule of its own</b> (your monsters walk less, its first monster has twice the HP ...), and beating it pays ${E.BOSS_COINS} more coins. A set's boss is shown from the set's first shop, so you can build for it.</li>
 		<li>Buy monsters from the shop and line them up. You start with 3 places and get 1 more each set, up to ${E.SLOTS}. Six of a team are on the board at a time; the rest wait in reserve and come on as room is made.</li>
 		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, some care about items or bosses, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
-		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
+		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers. Each team is <b>scouted</b> with ${E.PRACTICE} practice bouts: a team that wins them carries a <b>bounty</b> (up to ${E.BOUNTY_MAX} coins), paid if you beat it.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
 		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Buy a monster an <b>item to hold</b> (1 each): pick the item, then the monster. It stays with the monster. <b>Keep</b> a shop monster you cannot afford yet: it stays through rerolls and into your next shop (1 at a time). A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
 		<li>A lost fight costs 1 of your ${E.HEARTS} hearts, and you fight that level again. Win all ${E.LEVELS} levels to clear the circuit. A run pays stars for every level won.</li>
@@ -444,4 +463,4 @@ ctx = await startSolo({
 	best: (S) => S.wins, bestLabel: 'Most levels',
 	replayStepMs: 450,
 });
-window.__shadowcircuit.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { ready: anim.ready, done: anim.done, src: anim.frame ? anim.frame.src : '' }; }, get asking() { return asking; }, get options() { return options && options.list.map((o) => ({ foe: o.foe.map((u) => ({ ...u })), ft: o.ft.slice(), by: o.by })); }, fight: () => fight(), choose: (i) => choose(i), offer: (list) => { options = { key: ctx.V.run + ':' + ctx.V.n + ':' + ctx.V.level, list }; pickModal(); } /* (tests: these 3 teams, as if scouted) */ };
+window.__shadowcircuit.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { ready: anim.ready, done: anim.done, src: anim.frame ? anim.frame.src : '' }; }, get asking() { return asking; }, get options() { return options && options.list.map((o) => ({ foe: o.foe.map((u) => ({ ...u })), ft: o.ft.slice(), by: o.by, wins: o.wins, bounty: o.bounty })); }, fight: () => fight(), choose: (i) => choose(i), offer: (list) => { options = { key: ctx.V.run + ':' + ctx.V.n + ':' + ctx.V.level, list }; pickModal(); } /* (tests: these 3 teams, as if scouted) */ };

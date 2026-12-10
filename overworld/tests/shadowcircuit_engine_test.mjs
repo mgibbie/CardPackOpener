@@ -301,6 +301,30 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 		A(E.rigSay(rig).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, w).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, po).join() === '+1 Move' && E.rigSay({ tune: { status: 'psn' }, held: null }, st).length === 0 && rig.tune.status === 'psn', 'said for the unit it is on, a status its type shrugs off is left out');
 		A(J(E.lineRigs([po, w], [], [], [po, po], ['koga'], [0]).map((r) => r.tune)) === J([{ status: 'psn' }, { status: 'psn' }]), '... while the rig itself is what it was (the battle refuses the status, as before)');
 	}
+	// PRACTICE bouts and the BOUNTY: a team that beats you in practice pays for being beaten
+	{
+		const strong = [U('snorlax', 3), U('snorlax', 3), U('snorlax', 3)], weak = [U('caterpie')];
+		A(E.PRACTICE === 5 && E.BOUNTY.join() === '5,4,3,2,1,0' && E.BOUNTY_MAX === 5, '5 practice bouts; the bounty is 1 coin for each one you lost');
+		const mk = () => { const S = E.create('bounty-1'); S.team[0] = { r: strong[0].r, lv: 3, spent: 9 }; return S; };
+		const S = mk(), o = { ...E.fightOf(S), ft: [], fn: [] };
+		const pw = E.practice(E.teamOf(S), weak, E.fightSeed(S), o, 0), ps = E.practice(E.teamOf(S), [...strong, ...strong], E.fightSeed(S), o, 1);
+		A(pw === 5 && ps === 0 && E.practice(E.teamOf(S), weak, E.fightSeed(S), o, 0) === pw, 'practice bouts: all won against a team far weaker, none against one far stronger (and the same asked twice)');
+		const real = E.simulate(E.teamOf(S), weak, E.fightSeed(S), o);
+		A(real.win === true && [0, 1, 2, 3, 4].every((j) => 'p' + E.hash('practice:' + E.fightSeed(S) + ':0:' + j).toString(36) !== E.fightSeed(S)), 'a practice bout is not the fight itself: it has a seed of its own');
+		const c0 = S.coins;
+		A(E.act(S, { t: 'fight', foe: weak, bounty: 3 }).ok && S.last.win && S.last.bounty === 3 && S.last.stake === 3 && S.coins === c0 + E.ROUND_COINS + E.WIN_COINS + 3 && E.view(S).last.bounty === 3, 'beating a team with a bounty pays it, on top of the rest');
+		const L = mk(); L.team[0] = { r: weak[0].r, lv: 1, spent: 2 }; const c1 = L.coins;
+		A(E.act(L, { t: 'fight', foe: [...strong, ...strong], bounty: 5 }).ok && !L.last.win && L.last.bounty === 0 && L.last.stake === 5 && L.coins === c1 + E.ROUND_COINS, 'losing to it pays no bounty');
+		const N = mk(), c2 = N.coins;
+		A(E.act(N, { t: 'fight', foe: weak }).ok && N.last.bounty === 0 && N.coins === c2 + E.ROUND_COINS + E.WIN_COINS && N.acts.includes('f') && !N.acts.includes('F'), 'a fight with no bounty is written as it always was');
+		const B = mk();
+		A(!E.act(B, { t: 'fight', foe: weak, bounty: 6 }).ok && !E.act(B, { t: 'fight', foe: weak, bounty: -1 }).ok && !E.act(B, { t: 'fight', foe: weak, bounty: 1.5 }).ok && !E.act(B, { t: 'fight', foe: weak, bounty: '2' }).ok && B.n === 0, 'a bounty is a whole number from 0 to 5');
+		// an honest run with a bounty replays from its recipe
+		const H = E.create('bounty-2'); E.act(H, { t: 'buy', i: H.offers.map((x, i) => [x.price, i]).sort((x, y) => x[0] - y[0])[0][1] });
+		E.act(H, { t: 'fight', foe: weak, bounty: 2 });
+		const Rh = E.replay(H.seed, H.acts);
+		A(H.acts.includes('F') && Rh && Rh.coins === H.coins && Rh.last.bounty === H.last.bounty && Rh.last.stake === 2 && Rh.wins === H.wins, 'a run with a bounty in it replays from its recipe');
+	}
 	// KEEP: one shop monster is kept through rerolls and into the next shop
 	{
 		const K = E.create('keep-1'), plain = E.create('keep-1');
