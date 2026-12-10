@@ -449,7 +449,19 @@ function fitCanvas() {
 	const room = T.clientHeight - (rv ? rv.offsetHeight : 0) - (me ? me.offsetHeight : 0) - 22;
 	cw.style.height = Math.max(190, Math.min(room, 352)) + 'px';
 }
-addEventListener('resize', fitCanvas);
+/** The hand is one row: when its cards would not fit the room they have, they overlap (never by more than three quarters of a card). */
+function fitHand() {
+	const hand = app.querySelector('.rp-hand'), cards = hand ? [...hand.querySelectorAll('.rp-card')] : [];
+	if (!cards.length) return;
+	for (const c of cards) c.style.marginLeft = '';
+	const cs = getComputedStyle(hand), w = cards[0].offsetWidth, gap = parseFloat(cs.columnGap) || 0;
+	const room = hand.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4 - w * 0.3, n = cards.length;   // (less a little: the cards at the ends of the fan lean outward)
+	const need = n * w + (n - 1) * gap;
+	if (n < 2 || need <= room) return;
+	const step = Math.max(w * 0.25, (room - w) / (n - 1));
+	cards.forEach((c, i) => { if (i) c.style.marginLeft = (step - w - gap) + 'px'; });
+}
+addEventListener('resize', () => { fitCanvas(); fitHand(); });
 function render(V) {
 	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0;
 	app.innerHTML = '';
@@ -504,14 +516,14 @@ function render(V) {
 	if (mine) meBox.appendChild(board(V, mine, legal, false));
 	if (mine && mine.hand) {
 		const hand = h('div', 'rp-hand');
-		for (const c of mine.hand) {
+		mine.hand.forEach((c, hi) => {
 			const b = h('button', 'rp-card rp-nav' + (c.c === 'N' ? ' news' : '') + (sel && sel.k === 'card' && sel.card === c.id ? ' is-sel' : ''), c.c === 'N' ? 'News' : CN[c.c]);
-			b.type = 'button'; b.dataset.card = c.id; b.style.setProperty('--c', CH[c.c] || '#999');
+			b.type = 'button'; b.dataset.card = c.id; b.style.setProperty('--c', CH[c.c] || '#999'); b.style.setProperty('--o', ((hi - (mine.hand.length - 1) / 2) * Math.min(1, 4 / Math.max(1, mine.hand.length - 1))).toFixed(3));   // (its place in the fan: the end cards lean 6 degrees at most, however long the hand)
 			b.classList.add('pic'); b.style.backgroundImage = `url("${colorUrl(c.c)}")`; b.title = c.c === 'N' ? 'Newspaper' : CN[c.c];   // (the maker's Color Cards: a quarter of a Pet card)
 			if (c.c === 'W') b.style.color = '#2a2530';
 			b.addEventListener('click', () => { sound.play('cardSlide1'); sel = sel && sel.card === c.id ? null : { k: 'card', card: c.id }; render(V); focusEl(`.rp-card[data-card="${c.id}"]`); });
 			hand.appendChild(b);
-		}
+		});
 		meBox.appendChild(hand);
 	}
 	// the bar: what is used, what the selection can do, pass
@@ -532,7 +544,7 @@ function render(V) {
 	app.appendChild(T);
 	// The table is its own scroll box (a phone, a short window) and is built anew on every change: keep where the
 	// player had scrolled it, or every move by anyone would throw the view back to the top (Dan, 2026-11-29).
-	fitCanvas();
+	fitCanvas(); fitHand();
 	if (keepScroll) T.scrollTop = keepScroll;
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	if (bg) bg.set(V.over ? { new_colour: iWon(V) ? BGC.GOLD : hex('3a2430'), special_colour: BGC.GREEN, contrast: 1.8 } : V.cur === V.me ? { new_colour: hex('3b2d5c'), special_colour: BGC.GREEN, contrast: 1.4 } : { new_colour: hex('2c2a45'), special_colour: BGC.BLUE, contrast: 1.1 });
@@ -576,7 +588,6 @@ function board(V, P, legal, small) {
 				const target = sel && sel.k === 'extra' && legal.some((a) => a.t === 'extra' && a.pet === sel.uid && a.spot === i);
 				const o = h('button', 'rp-open' + (target ? ' is-target rp-nav' : ''), target ? 'Put it here' : 'open');
 				o.type = 'button'; o.dataset.spot = i;
-				if (small) o.style.setProperty('--cw', '74px');
 				if (target) o.addEventListener('click', () => doAct({ t: 'extra', pet: sel.uid, spot: i }));
 				box.appendChild(o);
 			}
