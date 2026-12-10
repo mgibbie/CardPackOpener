@@ -96,7 +96,7 @@ export const BLEND = Object.freeze({
 	RO: 'Scarlet', OY: 'Saffron', YG: 'Lime', GB: 'Turquoise', BP: 'Indigo', RP: 'Magenta',
 	OP: 'Russet', OG: 'Olive', GP: 'Slate',
 	RW: 'Pink', OW: 'Peach', YW: 'Buttermilk', GW: 'Celadon', BW: 'Sky', PW: 'Lavender',
-	RK: 'Maroon', OK: 'Brown', YK: 'Hazel', GK: 'Forest', BK: 'Midnight', PK: 'Eggplant', WK: 'Grey',
+	RK: 'Maroon', OK: 'Brown', YK: 'Avocado',   /* (the maker, 2026-12-10: Avocado, as his Blends sheet has it; his first chart said Hazel) */ GK: 'Forest', BK: 'Midnight', PK: 'Eggplant', WK: 'Grey',
 });
 export const blendName = (a, b) => BLEND[blendKey(a, b)] || null;
 const wheelAt = (c) => WHEEL.indexOf(c);
