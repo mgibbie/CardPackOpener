@@ -49,7 +49,7 @@ export const CARDS = {
 	'Soak Up the Sun': ['ifthen', null, 'If Palee is not painted at the end of your turn: take 1 color from your scrap pile and paint Palee with it.', 5],
 	'Super Lightning Strike': ['quick', 'RY', 'Choose 1 player. Scrap 1 color from 2 of their pets.', 5], 'Thunder Clouds': ['quick', 'BK', 'Transform Lightning Ball into Rainbow Star!', 5],
 	'Make Hearts': ['quick', 'RO', 'Take 1 color from your scrap pile and paint a pet with it.', 5],
-	'Rainbow World': ['constant', null, 'If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!', 5],
+	'Rainbow World': ['ifthen', null, 'If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!', 5],
 	// (since rules rev 6: Furball / Rockball, Cosmo / Baaz, Crinkle / Crokle. The card prints "ROCK STAR!"; the sheet, "Rock Star".)
 	'Shy Smile': ['quick', 'YG', "Draw 1 card and reveal it. Your Rivals can't paint with that color until your next turn.", 6], 'Rock Star': ['quick', 'OY', 'Transform Furball into Rockball!', 6],
 	'Thud': ['constant', null, 'Rockball can only be wiped out by being splatted with orange.', 6], 'Coast is Clear': ['quick', 'GB', 'Transform Rockball into Furball!', 6],

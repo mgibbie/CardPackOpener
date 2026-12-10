@@ -349,7 +349,8 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	const took = S.choice.opts[0].label; act(S, 'a', { t: 'choose', i: 0 });
 	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'a1' && o.v.slot === 0) });
 	A(!S.choice && S.pets.a1.slots[0].length === 1 && R.COLOR_NAME[R.colorsOf(S, 'a1')[0]] === took && R.playerOf(S, 'a').scrap.length === sc.length - 1, 'and paints my Furball with it');
-	// Rainbow World (Constant, no banner): all 6 rainbow colors in hand wins
+	// Rainbow World (If/Then, no banner: the maker re-uploaded the card 2026-12-09, its type had been printed Constant): all 6 rainbow colors in hand wins
+	{ const PETS = (await import('../../rainbowpets/js/pets.js')).PETS, rw = PETS.find((p) => p.name === 'Lightning Ball').alt.powers.find((x) => x.key === 'rainbowWorld'); A(rw.type === 'ifthen' && rw.banner == null, 'Rainbow World is an If/Then power, as the maker’s corrected card and sheet print it (it was listed Constant)', rw.type); }
 	turnOf(S, 'a', ['R', 'O', 'Y', 'G', 'B']);
 	act(S, 'a', { t: 'extra', pet: 'zz' });
 	A(!S.over, '5 of the 6 colors in hand: not yet');
