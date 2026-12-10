@@ -293,6 +293,14 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 		const cnt = (lvl) => [0, 1, 2].map((k) => E.houseTeam('house-it', lvl, k).filter((u) => u.it != null).length);
 		A(cnt(1).join() === '0,0,0' && cnt(9).join() === '0,0,0' && cnt(10).every((n) => n === 1) && cnt(18).every((n) => n === 1) && cnt(19).every((n) => n === 2) && cnt(24).every((n) => n === 2) && J(E.houseTeam('house-it', 24, 1)) === J(E.houseTeam('house-it', 24, 1)) && E.cleanTeam(E.houseTeam('house-it', 24, 1)), 'house teams hold items from set 4: 1 of them, and 2 from set 7');
 	}
+	// what the page says of a rig counts the unit's type: a status it shrugs off is left out (the rig, and so the fight, is as it was)
+	{
+		const po = U('ekans'), st = U('magnemite'), w = U('squirtle'), fi = U('charmander'), ic = U('snorunt'), el = U('pikachu');
+		A(E.shrugs(po, 'psn') && E.shrugs(st, 'psn') && !E.shrugs(w, 'psn') && E.shrugs(fi, 'brn') && E.shrugs(ic, 'frz') && !E.shrugs(el, 'par') && !E.shrugs(w, 'slp') && !E.shrugs(null, 'psn'), 'a Poison or Steel type shrugs poison off, a Fire type a burn, an Ice type the frost (nothing shrugs paralysis or sleep off by its type: the battle’s own table)');
+		const rig = { tune: { status: 'psn', move: 1 }, held: null };
+		A(E.rigSay(rig).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, w).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, po).join() === '+1 Move' && E.rigSay({ tune: { status: 'psn' }, held: null }, st).length === 0 && rig.tune.status === 'psn', 'said for the unit it is on, a status its type shrugs off is left out');
+		A(J(E.lineRigs([po, w], [], [], [po, po], ['koga'], [0]).map((r) => r.tune)) === J([{ status: 'psn' }, { status: 'psn' }]), '... while the rig itself is what it was (the battle refuses the status, as before)');
+	}
 	// the 5 trainers of rules 7: about items and the rules of bosses
 	{
 		const a = U('squirtle'), b = U('pikachu', 2), LBq = (team, tr, nums) => E.lineBonus(team, tr, nums).join();

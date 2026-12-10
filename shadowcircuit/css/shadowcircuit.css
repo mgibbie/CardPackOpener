@@ -153,3 +153,17 @@ button.gl-trow { cursor: pointer; }
 .gl-mini .gl-held { position: absolute; right: 0; top: 0; width: 16px; height: 16px; }
 .gl-holds { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
 .gl-items .gl-trow { display: flex; align-items: center; gap: 6px; }
+
+/* the Book; the team a run ended with */
+.b-book { width: 100%; margin-top: 6px; }
+.gl-book { display: flex; flex-direction: column; gap: 6px; min-width: min(560px, 88vw); }
+.gl-book-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.gl-book-tabs .is-on { outline: 2px solid var(--bal-money); }
+.gl-book-page { text-align: center; color: var(--bal-text-muted); font-size: 13px; }
+.gl-book-list { min-height: 300px; }
+.gl-book-row { display: flex; align-items: center; gap: 8px; }
+.gl-book-row b { display: block; }
+.gl-bookboss { flex: none; width: 28px; height: 28px; border-radius: 6px; background: #ff8a80; color: #2a1512; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.gl-over-team { display: inline-flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; max-width: 280px; }
+.gl-over-team .gl-tpic { width: 30px; height: 30px; }
+.gl-over-team .gl-mini img:first-child { width: 30px; height: 30px; }

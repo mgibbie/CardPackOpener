@@ -185,6 +185,7 @@ try {
 		A(ph === 'lost' && await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Out of hearts/.test(document.querySelector('.sr-over').textContent) && /third loss/.test(document.querySelector('.sr-over').textContent)), 'the third loss: the end screen', ph);
 		A(await G(t, (g) => g.wallet()) === E.STARS.PER_LEVEL && await t.ev(() => /\+2/.test(document.getElementById('sr-over-stars').textContent) && document.getElementById('sr-over-wallet').textContent === '2'), 'the run pays 2 stars for its 1 level won, into the star wallet');
 		A(await t.has('.b-watch-replay') && await t.has('.b-copy') && await t.has('.b-again'), 'the end screen offers New Run, Watch replay, Copy replay link');
+		A(await t.ev(() => { const tm = document.getElementById('gl-over-team'), tr = document.getElementById('gl-over-trainers'); return !!tm && tm.querySelectorAll('.gl-mini img').length >= 1 && !!tr; }), 'the end screen shows the team and the trainers the run ended with');
 		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')));
 		const R = list && list[0] && E.replay(list[0].seed, list[0].actions);
 		A(list.length === 1 && R && R.phase === 'lost' && R.wins === 1 && list[0].stars === 2, 'its replay is kept on this device, and replays to the same end (the teams fought are in it)');
@@ -207,7 +208,7 @@ try {
 			A(await t.ev(() => { const e = document.querySelector('.gl-riginfo'); return !!e && e.textContent.includes('+2 Move') && e.textContent.includes('Holds Leftover Clay'); }), 'picked, its panel spells it out');
 			await t.click('.b-slot[data-i="0"]');
 			await t.click('.b-fight');
-			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => { const c = [...document.querySelectorAll('.gl-pick')]; return c.length === 3 && c.every((x) => { const r = x.querySelector('.gl-pick-rigs'), m = x.querySelector('.gl-mini .gl-rig'); return r && r.textContent.includes('Starts poisoned \u00d71') && m && m.title.includes('Starts poisoned'); }); }), 'the teams offered show what YOUR trainers do to them (Koga: with 1 Poison monster, their first starts poisoned)');
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev((lands) => { const c = [...document.querySelectorAll('.gl-pick')]; return c.length === 3 && lands.some(Boolean) && c.every((x, i) => { const r = x.querySelector('.gl-pick-rigs'), m = x.querySelector('.gl-mini .gl-rig'), said = !!r && r.textContent.includes('Starts poisoned \u00d71') && !!m && m.title.includes('Starts poisoned'); return said === lands[i]; }); }, (await G(t, (g) => g.table.options)).map((o) => !E.shrugs(o.foe[0], 'psn'))), 'the teams offered show what YOUR trainers do to them (Koga: with 1 Poison monster, their first starts poisoned, unless its type shrugs poison off)');
 			await t.click('.b-pick-back');
 		}
 		// MERGE, and what an offered team's trainers do to yours (a run made up on the page: nothing here is saved or fought)
@@ -245,6 +246,21 @@ try {
 			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev((n, tx) => document.getElementById('gl-bossrule').textContent === n && document.querySelector('.gl-bossline').textContent.includes(tx), rule.name, rule.text), 'the pick of the boss level says which rule the boss fights by');
 			const BR = E.bossRigs(rule.id, [0, 1].map((k) => ({ r: 0, lv: k ? 1 : 2 })), [{ r: 0, lv: 1 }, { r: 0, lv: 1 }]);
 			A(await t.ev((mineHit, foeHit) => [...document.querySelectorAll('.gl-pick')].every((c) => (!mineHit || !!c.querySelector('.gl-pick-hex')) && (!foeHit || !!c.querySelector('.gl-pick-rigs'))), BR.a.some(Boolean), BR.b.some(Boolean)), '... and each team shows what the rule does to it, or to yours');
+			await t.click('.b-pick-back');
+			// the Book: every trainer, boss rule and item, a page at a time (nothing to scroll: keys and a pad read it too)
+			await t.click('.b-book');
+			A(await waitFor(() => t.has('.gl-book-modal'), 3000) && await t.ev(() => { const l = document.querySelector('.gl-book-list'); return l.dataset.tab === 'trainers' && l.querySelectorAll('.gl-book-row').length === 6 && l.textContent.includes('Brock') && !!l.querySelector('img') && document.querySelector('.b-book-prev').disabled && !document.querySelector('.b-book-next').disabled && /page 1 of 6/.test(document.querySelector('.gl-book-page').textContent) && l.scrollHeight <= l.clientHeight + 2; }), 'the Book opens on the trainers: 6 to a page, each with its portrait, price and rule');
+			for (let k = 0; k < 5; k++) await t.click('.b-book-next');
+			A(await t.ev(() => { const l = document.querySelector('.gl-book-list'); return l.dataset.page === '5' && l.textContent.includes('Leon') && l.querySelectorAll('.gl-book-row').length === 2 && document.querySelector('.b-book-next').disabled; }), 'its last page holds the last trainers');
+			await t.click('.b-book-bosses');
+			A(await t.ev((n) => { const l = document.querySelector('.gl-book-list'); return l.dataset.tab === 'bosses' && l.dataset.page === '0' && l.textContent.includes(n) && /12 in all/.test(document.querySelector('.gl-book-page').textContent); }, E.BOSS_RULES[0].name), 'Bosses: the 12 rules a boss may fight by');
+			await t.click('.b-book-items');
+			A(await t.ev(() => { const l = document.querySelector('.gl-book-list'); return l.dataset.tab === 'items' && l.textContent.includes('Leftover Clay') && !!l.querySelector('img.gl-item') && /15 in all/.test(document.querySelector('.gl-book-page').textContent); }), 'Items: the 15 a monster may hold');
+			await t.click('.b-book-close');
+			A(!(await t.has('.gl-book-modal')), 'Close shuts it');
+			// the picker counts a status only where it lands: Koga's poison is not shown on a Poison type
+			await G(t, (g) => { const S = g.S; S.trainers = ['koga']; g.refresh(); g.table.offer([{ foe: [{ r: S.team[1].r, lv: 1 }], ft: [], fn: [], by: '' }, { foe: [{ r: S.team[0].r, lv: 1 }], ft: [], fn: [], by: '' }, { foe: [{ r: S.team[0].r, lv: 1 }], ft: [], fn: [], by: '' }]); });
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => { const c = [...document.querySelectorAll('.gl-pick')]; const said = (x) => { const r = x.querySelector('.gl-pick-rigs'); return !!r && r.textContent.includes('Starts poisoned'); }; return !said(c[0]) && !c[0].querySelector('.gl-mini .gl-rig') && said(c[1]) && said(c[2]); }), 'a team whose first monster is a Poison type is not shown as poisoned by Koga; the others are');
 			await t.click('.b-pick-back');
 			// N: bosses fight by no rule, and the page says so
 			await G(t, (g) => { g.S.trainers = ['n']; g.refresh(); });

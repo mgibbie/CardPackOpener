@@ -64,7 +64,7 @@ const itemInfo = (it, price) => { const t = E.item(it); return `<b>${esc(t.name)
 function unitEl(u, o = {}) {
 	const m = E.mon(u.r), b = h(o.tag || 'div', 'gl-unit ' + (o.cls || ''));
 	b.innerHTML = `<span class="gl-lv">${stars(u.lv)}</span>${o.price != null ? `<span class="gl-price">${o.price}</span>` : ''}
-		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>${u.it != null ? itemPic(u.it, 'gl-held') : ''}${o.rig ? rigMark(o.rig).replace('gl-rig', 'gl-rig gl-rigdot') : ''}`;   // (the mark of a monster its trainers change in the battle: a corner of its card, on every size of screen)
+		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>${u.it != null ? itemPic(u.it, 'gl-held') : ''}${o.rig ? rigMark(o.rig, u).replace('gl-rig', 'gl-rig gl-rigdot') : ''}`;   // (the mark of a monster its trainers change in the battle: a corner of its card, on every size of screen)
 	return b;
 }
 /** The levels a monster in place `i` of this line gets from these trainers (and what it fights at). */
@@ -78,10 +78,10 @@ const rigIfBought = (u, team, trainers, nums) => { const r = rigLine([...team, u
 const hpOf = (s, rig) => (rig && rig.tune && rig.tune.hp ? Math.floor(s.maxHP * rig.tune.hp / 100) : s.maxHP);
 const STATUS_GLYPH = { psn: '☠️', tox: '☠️', brn: '🔥', par: '⚡', slp: '💤', frz: '❄️' };
 // a small mark on a monster its trainers change in the battle (what they change: its title, and the panel when it is picked)
-const rigMark = (rig) => { const say = E.rigSay(rig); return say.length ? ` <i class="gl-rig" title="${esc(say.join(' · '))}">${rig.tune && rig.tune.status ? STATUS_GLYPH[rig.tune.status] : '✦'}</i>` : ''; };
+const rigMark = (rig, u) => { const say = E.rigSay(rig, u); return say.length ? ` <i class="gl-rig" title="${esc(say.join(' · '))}">${rig.tune && rig.tune.status && !(u && E.shrugs(u, rig.tune.status)) ? STATUS_GLYPH[rig.tune.status] : '✦'}</i>` : ''; };
 const numsOf = (u, bonus = 0, rig = null) => { const s = E.statsOf(u, bonus); return `Lv ${E.FIG_LEVEL[u.lv] + bonus} · HP ${hpOf(s, rig)}`; };
 function infoHtml(u, bonus, price, rig = null) {
-	const say = E.rigSay(rig), tune = (rig && rig.tune) || {};
+	const say = E.rigSay(rig, u), tune = (rig && rig.tune) || {};
 	const m = E.mon(u.r), s = E.statsOf(u, bonus), f = E.figurine(u, bonus), D = E.dataOf();
 	const ability = f.ability ? (D.abilities._names && D.abilities._names[f.ability]) || f.ability : '';
 	const moves = f.equipped.map((id) => { const mv = D.moves[id] || { name: id }; return `<div class="gl-move">${typeHtml(mv.type || 'Normal')} ${esc(mv.name || id)}${mv.power ? ` <span class="bal-muted">${mv.power}</span>` : ''}</div>`; }).join('');
@@ -92,6 +92,34 @@ function infoHtml(u, bonus, price, rig = null) {
 		<div class="gl-trait">Its moves</div>${moves}`;
 }
 const trainerInfo = (id, price) => { const t = E.trainer(id); return `<b>${esc(t.name)}</b><div class="gl-tinfo">${trainerPic(id)}<span>${esc(t.text)}${price != null ? `<br><span class="bal-t-money">${price} coins</span>` : ''}</span></div>`; };
+// ------------------------------------------------------------------ the Book: every trainer, boss rule and item
+const BOOK = {
+	trainers: { name: 'Trainers', rows: () => E.TRAINERS.map((t) => [trainerPic(t.id), t.name, t.price + ' coins', t.text]) },
+	bosses: { name: 'Bosses', rows: () => E.BOSS_RULES.map((b) => ['<span class="gl-bookboss">B</span>', b.name, '', b.text]) },
+	items: { name: 'Items', rows: () => E.ITEMS.map((t) => [itemPic(t.i), t.name, t.price + ' coins', t.text]) },
+};
+const BOOK_PAGE = 6;
+/** The Book, a page at a time (so keys and a pad read it as well as a mouse does: nothing has to be scrolled). */
+function book() {
+	const body = h('div', 'gl-book'), tabs = h('div', 'gl-book-tabs'), list = h('div', 'gl-book-list'), nav = h('div', 'bal-modal-acts');
+	let tab = 'trainers', page = 0;
+	const tabBtn = {}, pageOf = h('span', 'gl-book-page');
+	const draw = () => {
+		const rows = BOOK[tab].rows(), pages = Math.ceil(rows.length / BOOK_PAGE);
+		page = Math.max(0, Math.min(pages - 1, page));
+		list.innerHTML = rows.slice(page * BOOK_PAGE, (page + 1) * BOOK_PAGE).map((r) => `<div class="gl-tchip gl-trow gl-book-row">${r[0]}<span><b>${esc(r[1])}${r[2] ? ` <span class="bal-t-money">${esc(r[2])}</span>` : ''}</b>${esc(r[3])}</span></div>`).join('');
+		list.dataset.tab = tab; list.dataset.page = page;
+		pageOf.textContent = BOOK[tab].name + ' · page ' + (page + 1) + ' of ' + pages + ' · ' + rows.length + ' in all';
+		for (const k of Object.keys(tabBtn)) tabBtn[k].classList.toggle('is-on', k === tab);
+		prev.disabled = page <= 0; next.disabled = page >= pages - 1;
+	};
+	for (const k of Object.keys(BOOK)) { tabBtn[k] = btn(BOOK[k].name, 'bal-sm bal-purple b-book-' + k, () => { tab = k; page = 0; draw(); }); tabs.appendChild(tabBtn[k]); }
+	const prev = btn('◀ Back a page', 'bal-grey b-book-prev', () => { page--; draw(); }), next = btn('Next page ▶', 'bal-blue b-book-next', () => { page++; draw(); });
+	nav.append(prev, next, btn('Close', 'bal-back bal-grey b-book-close', () => ctx.closeModal()));
+	body.append(tabs, pageOf, list, nav);
+	draw();
+	ctx.modal('The Book', body, { cls: 'gl-book-modal' });
+}
 function select(k, i) {
 	if (!shopping(ctx.V)) return;
 	sel = sel && sel.k === k && sel.i === i ? null : { k, i };
@@ -152,15 +180,15 @@ function pickModal() {
 		const fb = E.lineBonus(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (their trainers raise them; yours may lower them)
 		const BR = E.bossRigs(br, myLine, o.foe);   // (on a boss level: the boss's rule, on both lines)
 		const fr = E.withBoss(E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn), BR.b);   // (... and change them in the battle: theirs help, yours harm)
-		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss + BR.lv[k]; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>${u.it != null ? itemPic(u.it, 'gl-held') : ''}`)); });
+		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss + BR.lv[k]; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k], u)}</small>${u.it != null ? itemPic(u.it, 'gl-held') : ''}`)); });
 		card.appendChild(mons);
 		{   // what THEIR trainers do to YOUR team (levels lowered, a status, damage): the reason to pick another
-			const n = new Map(); for (const r of E.withBoss(E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn), BR.a)) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
+			const n = new Map(); E.withBoss(E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn), BR.a).forEach((r, k) => { for (const x of E.rigSay(r, myLine[k])) n.set(x, (n.get(x) || 0) + 1); });
 			const low = E.lineBonus(myLine, [], [], o.foe, o.ft, o.fn).filter((x) => x < 0).length; if (low) n.set('Fights at a lower level', low);
 			if (n.size) card.appendChild(h('div', 'gl-pick-hex', 'To your team: ' + [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
 		}
 		{   // what the trainers (theirs and yours) change about this team in the battle, counted: '+2 Move ×3 · Starts poisoned ×1'
-			const n = new Map(); for (const r of fr) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
+			const n = new Map(); fr.forEach((r, k) => { for (const x of E.rigSay(r, o.foe[k])) n.set(x, (n.get(x) || 0) + 1); });
 			if (n.size) card.appendChild(h('div', 'gl-pick-rigs', 'To their team: ' + [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
 		}
 		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id, k) => `<span class="gl-tchip" title="${esc(E.trainer(id).text)}">${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b><small>${esc(E.trainer(id).text)}${E.trainerNow(id, o.fn[k]) ? ' (' + esc(E.trainerNow(id, o.fn[k])) + ')' : ''}</small></span></span>`).join('') : '<span class="bal-muted">No trainers</span>'));
@@ -208,6 +236,7 @@ function render(V) {
 		tp.appendChild(b);
 	});
 	if (!V.trainers.length) tp.appendChild(h('div', 'bal-muted', 'None yet: the shop offers 2 at a time.'));
+	{ const bk = btn('Book: every trainer, boss and item', 'bal-sm bal-grey b-book', () => book()); if (shop) bk.dataset.f = '1'; tp.appendChild(bk); }
 	el.left.appendChild(tp);
 
 	// ---- the middle: a fight being shown, or the team and the shop
@@ -400,13 +429,16 @@ ctx = await startSolo({
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
 		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Buy a monster an <b>item to hold</b> (1 each): pick the item, then the monster. It stays with the monster. A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
 		<li>A lost fight costs 1 of your ${E.HEARTS} hearts, and you fight that level again. Win all ${E.LEVELS} levels to clear the circuit. A run pays stars for every level won.</li>
+		<li>The <b>Book</b> (under your trainers) lists every trainer, boss rule and item.</li>
 		<li>Keys: the arrows walk the buttons, ${keyLabel('confirm')} picks (and skips a fight), ${keyLabel('cancel')} lets go, ${keyLabel('secondary')} fights, ${keyLabel('context')} rerolls the shop, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,
 	build, render, shown, action,
 	busy: () => !!anim, skip: () => endFight(),
 	navOn: (V) => V.phase === 'shop',
 	lost: (V) => `Your third loss came on level ${V.last ? V.last.level : V.level} (set ${V.last ? V.last.set : V.set}), with ${V.wins} ${V.wins === 1 ? 'level' : 'levels'} won.`,
 	lostTitle: 'Out of hearts',
-	overStats: (V) => [['Sets cleared', Math.floor(V.wins / E.PER_SET) + '/' + E.SETS], ['Fights', String(V.last ? V.last.n : 0)]],
+	overStats: (V) => [['Sets cleared', Math.floor(V.wins / E.PER_SET) + '/' + E.SETS], ['Fights', String(V.last ? V.last.n : 0)],
+		['Your team', `<span class="gl-over-team" id="gl-over-team">${V.team.filter(Boolean).map((u) => `<span class="gl-mini"><img src="${sprite(E.mon(u.r))}" alt="" title="${esc(E.mon(u.r).name)}"><span>${stars(u.lv)}</span>${u.it != null ? itemPic(u.it, 'gl-held') : ''}</span>`).join('') || 'nobody'}</span>`],
+		['Your trainers', `<span class="gl-over-team" id="gl-over-trainers">${V.trainers.map((id) => `<span title="${esc(E.trainer(id).name + ': ' + E.trainer(id).text)}">${trainerPic(id)}</span>`).join('') || 'none'}</span>`]],
 	best: (S) => S.wins, bestLabel: 'Most levels',
 	replayStepMs: 450,
 });

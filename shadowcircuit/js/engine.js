@@ -29,6 +29,7 @@ import { makeFigurine, battleStats } from '../../poketactica/js/figurine.js';
 import { recipeOf } from '../../poketactica/js/replay.js';
 import { mergeTune, tuneSay } from '../../poketactica/js/engine/tune.js';
 import { goodName, HELD } from '../../poketactica/js/goods.js';
+import { STATUS_IMMUNE } from '../../overworld/rules/status.js';
 import { makeRng } from '../../overworld/rules/rng.js';
 
 export const RULES_REV = 7;     // 7: 5 more trainers, about what came after the first 27 (items, merges, the rules of bosses): Brendan, May, Wallace, N, Leon; 6: every boss has a RULE of its own (12 of them, 8 drawn for a run from its seed), and fights fewer levels higher; 5: trainers change the battle itself (Poketactica's tune: tiles walked, HP, damage, stat stages, a status, a held item), not only levels; 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
@@ -176,8 +177,13 @@ export function lineRigs(team, tr = [], nums = [], other = [], otr = [], onums =
 	each(otr, onums, (t, n) => { if (t.hex) team.forEach((u, i) => put(i, t.hex({ u, i, team, own: other, n }))); });
 	return out;
 }
-/** A rig in words, for the page: ['+2 Move', 'Starts poisoned', 'Holds Leftover Clay' ...] */
-export const rigSay = (r) => (r ? [...tuneSay(r.tune), ...(r.held ? ['Holds ' + goodName(r.held)] : [])] : []);
+/** Does the unit's type shrug a status off (Poison and Steel are never poisoned, Fire never burned ...)? The battle's own rule. */
+export const shrugs = (u, st) => !!u && (STATUS_IMMUNE[st] || []).some((t) => ROSTER[u.r].types.includes(t));
+/**
+ * A rig in words, for the page: ['+2 Move', 'Starts poisoned', 'Holds Leftover Clay' ...]. u: the unit it is on, when the
+ * page knows it: a status its type shrugs off is then left out (the battle refuses it; the rig itself still carries it).
+ */
+export const rigSay = (r, u) => (r ? [...tuneSay(r.tune && r.tune.status && u && shrugs(u, r.tune.status) ? { ...r.tune, status: null } : r.tune), ...(r.held ? ['Holds ' + goodName(r.held)] : [])] : []);
 
 // ---------- items: what a monster may HOLD (Poketactica's held items; one each) ----------
 // The shop offers 2 a visit. An item is bought ONTO a monster (the one it held before is thrown away), stays with it when
