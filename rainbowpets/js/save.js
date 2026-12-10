@@ -34,6 +34,9 @@ export const pathCleared = () => { const c = (readSave().path || {}).cleared; re
 export const markCleared = (id) => { const c = pathCleared(); if (!c.includes(id)) c.push(id); return write({ path: { cleared: c } }); };
 export const lastTeam = () => { const t = readSave().team; return Array.isArray(t) ? t.filter((x) => typeof x === 'string').slice(0, 6) : []; };
 export const saveTeam = (t) => write({ team: t.slice(0, 6) });
+/** Has this painter won the first match (learn.js)? */
+export const learned = () => !!readSave().learned;
+export const markLearned = () => write({ learned: true });
 export const stats = () => { const s = readSave().stats || {}; return { played: +s.played || 0, won: +s.won || 0 }; };
 export const recordMatch = (won) => { const s = stats(); return write({ stats: { played: s.played + 1, won: s.won + (won ? 1 : 0) } }); };
 

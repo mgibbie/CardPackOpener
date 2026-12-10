@@ -19,6 +19,7 @@ import { askText } from '/site/osk.js';
 import { spatialNext } from '/poketactica/js/nav.js';
 import { sound } from '../../micatro/js/ui/sound.js';
 import { paintSfx, paintLog } from './paintsfx.js';
+import * as LEARN from './learn.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
 const params = new URLSearchParams(location.search);
@@ -404,11 +405,14 @@ function menu() {
 	const run = SV.loadRun(), st = SV.stats();
 	const m = h('div', 'rp-menu');
 	if (run) m.appendChild(btn('▶ Continue<small>your match on this device</small>', 'green b-resume', () => resumeLocal(run)));
+	const learnBtn = btn(SV.learned() ? 'Learn to Play<small>the first match again (2 minutes)</small>' : 'Learn to Play<small>start here: a first match, a step at a time</small>', (SV.learned() ? 'grey' : 'green') + ' b-learn', () => startLearn());
+	if (!SV.learned()) m.appendChild(learnBtn);   // (a new painter: it comes first)
 	m.appendChild(btn('Quick Match<small>you against 1 to 3 computer painters</small>', 'blue b-quick', () => quickSetup()));
 	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'orange b-path', () => pathScreen()));
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
 	m.appendChild(btn('Replays<small>your last matches</small>', 'grey b-replays', () => replaysScreen()));
 	m.appendChild(btn('How to Play<small>the rules</small>', 'grey b-howto', () => howTo()));
+	if (SV.learned()) m.appendChild(learnBtn);
 	const hero = h('div', 'rp-hero');   // (six of the maker's own cards, fanned and bobbing)
 	['p1', 'p10', 'p18', 'p41', 'p13', 'p5'].forEach((id, i) => { const p = h('div', 'rp-hero-card'); p.style.backgroundImage = `url("${cardUrl(id, 0)}")`; p.style.setProperty('--tilt', ((i - 2.5) * 5) + 'deg'); p.style.setProperty('--drop', (Math.abs(i - 2.5) * 5) + 'px'); p.style.animationDelay = (i * 0.18) + 's'; p.title = R.petById(id).name; hero.appendChild(p); });
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars won here go in your star wallet</span>`);
@@ -513,6 +517,45 @@ function startLocal(setup, more) {
 	startBroadcast();
 	cpuSoon();
 }
+// THE FIRST MATCH (learn.js; owner 2026-12-10): one scripted match that teaches by doing. The coach says one thing to do,
+// the table takes only that (doAct), and Pip's turns are written out. Not saved, not shown live, no replay, no stars.
+function startLearn() {
+	const S = LEARN.learnMatch(R);
+	if (!S) { toast('The lesson could not be set up'); return; }
+	stopPublisher();
+	M = { kind: 'local', S, setup: { ...LEARN.LEARN_SETUP, rev: R.RP_RULES_REV }, actions: [], seat: 'a', mode: 'learn', stage: null, learn: { step: 0, rival: [], nudges: 0 } };
+	lastLogN = -1; flownN = -1; feedLines.length = 0; overShown = false; paid = false;
+	refresh();
+}
+const learnStep = () => (M && M.mode === 'learn' ? LEARN.STEPS[M.learn.step] || null : null);
+/** The coach's card on the table: where the lesson is, what to do now, "Show me" and "Skip". */
+function coachBox(V) {
+	const st = learnStep(), prev = LEARN.STEPS[M.learn.step - 1], waiting = !V.over && (V.cur !== V.me) && prev && prev.after;
+	const box = h('div', 'rp-panel rp-coach');
+	box.setAttribute('role', 'status'); box.dataset.step = st ? st.id : 'done';
+	box.appendChild(h('div', 'rp-coach-head', `<b>Coach</b><span class="muted">${V.over ? 'done' : 'step ' + Math.min(LEARN.STEPS.length, M.learn.step + 1) + ' of ' + LEARN.STEPS.length}</span>`));
+	box.appendChild(h('div', 'rp-coach-say', esc(V.over ? LEARN.DONE : waiting ? prev.after : st ? st.say : '')));
+	const row = h('div', 'rp-row rp-coach-row');
+	if (!V.over && !waiting && st) {
+		if (!st.want) row.appendChild(btn('Next', 'green small b-coach-next', () => { M.learn.step++; sel = null; render(V_()); if (padUsed) focusEl(document.querySelector('.b-coach-next') ? '.b-coach-next' : '.b-coach-show'); }));
+		else row.appendChild(btn('Show me', 'blue small b-coach-show', () => { const a = st.demo(M.S); if (a) doAct(a); }));
+	}
+	if (!V.over) row.appendChild(btn('Skip the lesson', 'grey small b-coach-skip', () => menu()));
+	box.appendChild(row);
+	return box;
+}
+/** After the table is drawn: what the step is about is ringed. */
+function coachSpots(V) {
+	const st = learnStep(); if (!st || V.over || V.cur !== V.me || !st.spot) return;
+	for (const q of st.spot) for (const e of app.querySelectorAll(q)) e.classList.add('rp-coach-spot');
+}
+/** An action that is not the one asked for: nothing is played, and the coach says so. */
+function coachNudge() {
+	M.learn.nudges++;
+	sound.play('cancel');
+	const box = app.querySelector('.rp-coach'); if (box) { box.classList.remove('nudge'); void box.offsetWidth; box.classList.add('nudge'); }
+	toast('Not that one yet: do what the coach says (or press "Show me")');
+}
 function resumeLocal(run) {
 	const S = R.replay({ setup: run.setup, actions: run.actions });
 	if (!S || S.over) { SV.clearRun(); menu(); return; }
@@ -533,7 +576,7 @@ function cpuSoon() {
 		const s2 = R.toAct(M.S), Q = s2 && R.playerOf(M.S, s2);
 		if (!Q || !Q.cpu) return;
 		if (inFlight()) return;   // (endFlight calls cpuSoon again)
-		const a = choose(M.S, s2, Q.cpu) || R.idleAction(M.S);
+		const a = M.mode === 'learn' ? (M.S.pending || M.S.choice ? R.idleAction(M.S) : M.learn.rival.shift() || { t: 'pass' }) : choose(M.S, s2, Q.cpu) || R.idleAction(M.S);   // (the lesson: Pip's turns are written out)
 		localAct(s2, a);
 	}, CPU_STEP_MS);
 }
@@ -541,7 +584,8 @@ function localAct(seat, a) {
 	const why = R.act(M.S, seat, a);
 	if (why) return why;
 	M.actions.push([seat, a]);
-	if (!M.S.over) SV.saveRun({ setup: M.setup, actions: M.actions, mode: M.mode, stage: M.stage });
+	if (M.mode === 'learn') { if (seat === M.seat && a.t !== 'choose' && a.t !== 'let' && a.t !== 'paper') { const st = learnStep(); if (st && st.rival) M.learn.rival = st.rival.map((x) => ({ ...x })); M.learn.step++; } }   // (the lesson moves on; it is not saved)
+	else if (!M.S.over) SV.saveRun({ setup: M.setup, actions: M.actions, mode: M.mode, stage: M.stage });
 	refresh();
 	cpuSoon();
 	return null;
@@ -551,6 +595,7 @@ function localAct(seat, a) {
 async function doAct(a) {
 	if (!M || (M.kind !== 'local' && M.kind !== 'online')) return;
 	if (inFlight() && a.t !== 'paper' && a.t !== 'let') return;   // (a throw is in the air: nothing else until it has landed)
+	if (M.mode === 'learn' && a.t !== 'choose' && a.t !== 'let' && a.t !== 'paper' && a.t !== 'concede') { const st = learnStep(); if (!st || !st.want || !st.want(a, M.S)) { sel = null; coachNudge(); render(V_()); return; } }   // (the lesson takes one thing at a time)
 	sel = null;
 	const why = M.kind === 'local' ? localAct(M.seat, a) : await onlineAct(a);
 	if (why) { toast(why[0].toUpperCase() + why.slice(1)); sound.play('cancel'); refresh(); }
@@ -618,6 +663,8 @@ function startFlight(V, e) {
 	clearTimeout(flingTimer); flingTimer = setTimeout(() => psfx('fling', { c: e.c }), Math.max(0, ms * INK_WIND - 120));
 	// (the paint itself: it gathers over the thrower, then flies to the Pet it was thrown at)
 	const from = petSpot(e.uid), to = petSpot(e.to); if (from && to) inkFly(from, to, CH[e.c], ms);
+	// (the lesson: while its throw is in the air the coach says what a throw's 4 seconds are for)
+	if (M.mode === 'learn') { const prev = LEARN.STEPS[M.learn.step - 1], say = document.querySelector('.rp-coach-say'); if (prev && prev.after && say) say.textContent = prev.after; for (const x of document.querySelectorAll('.rp-coach-spot')) x.classList.remove('rp-coach-spot'); }
 	clearTimeout(flightTimer);
 	flightTimer = setTimeout(endFlight, ms);
 }
@@ -627,7 +674,7 @@ function endFlight() {
 	if (!M) return;
 	// (a computer painter who was asked answers now, before the table is shown: its thinking adds nothing to the wait)
 	if (M.kind === 'local') for (let g = 0; g < 8 && M.S.pending && !M.S.over; g++) { const s = R.toAct(M.S), Q = s && R.playerOf(M.S, s); if (!Q || !Q.cpu) break; const a = choose(M.S, s, Q.cpu) || R.idleAction(M.S); if (R.act(M.S, s, a)) break; M.actions.push([s, a]); }
-	if (M.kind === 'local' && !M.S.over) SV.saveRun({ setup: M.setup, actions: M.actions, mode: M.mode, stage: M.stage });
+	if (M.kind === 'local' && !M.S.over && M.mode !== 'learn') SV.saveRun({ setup: M.setup, actions: M.actions, mode: M.mode, stage: M.stage });
 	refresh();
 	cpuSoon();
 }
@@ -655,7 +702,8 @@ function fitCanvas() {
 	cw.style.height = '';
 	if (getComputedStyle(T).display !== 'flex') return;
 	const rv = T.querySelector('.rp-rivals'), me = T.querySelector('.rp-me');
-	const room = T.clientHeight - (rv ? rv.offsetHeight : 0) - (me ? me.offsetHeight : 0) - 22;
+	const coach = T.querySelector('.rp-coach');   // (the lesson's coach takes its room at the top)
+	const room = T.clientHeight - (rv ? rv.offsetHeight : 0) - (me ? me.offsetHeight : 0) - (coach ? coach.offsetHeight + 8 : 0) - 22;
 	cw.style.height = Math.max(190, Math.min(room, 352)) + 'px';
 }
 /** The hand is one row: when its cards would not fit the room they have, they overlap (never by more than three quarters of a card). */
@@ -720,6 +768,7 @@ function render(V) {
 	const feed = h('div', 'rp-panel rp-feed'); for (const l of feedLines.slice(0, 14)) feed.appendChild(h('div', 'rp-line t-' + l.t, (l.c && CH[l.c] ? dot(l.c) + ' ' : '') + esc(l.text)));   // (the log: a line about a color starts with its swatch)
 	side.appendChild(feed);
 	T.appendChild(side);
+	if (M.mode === 'learn') { T.classList.add('is-learn'); T.appendChild(coachBox(V)); }
 	// me
 	const meBox = h('div', 'rp-me');
 	const mine = V.players.find((p) => p.seat === V.me);
@@ -728,7 +777,7 @@ function render(V) {
 		const hand = h('div', 'rp-hand');
 		mine.hand.forEach((c, hi) => {
 			const b = h('button', 'rp-card rp-nav' + (c.c === 'N' ? ' news' : '') + (sel && sel.k === 'card' && sel.card === c.id ? ' is-sel' : ''), c.c === 'N' ? 'News' : CN[c.c]);
-			b.type = 'button'; b.dataset.card = c.id; b.style.setProperty('--c', CH[c.c] || '#999'); b.style.setProperty('--o', ((hi - (mine.hand.length - 1) / 2) * Math.min(1, 4 / Math.max(1, mine.hand.length - 1))).toFixed(3));   // (its place in the fan: the end cards lean 6 degrees at most, however long the hand)
+			b.type = 'button'; b.dataset.card = c.id; b.dataset.c = c.c; b.style.setProperty('--c', CH[c.c] || '#999'); b.style.setProperty('--o', ((hi - (mine.hand.length - 1) / 2) * Math.min(1, 4 / Math.max(1, mine.hand.length - 1))).toFixed(3));   // (its place in the fan: the end cards lean 6 degrees at most, however long the hand)
 			b.classList.add('pic'); b.style.backgroundImage = `url("${colorUrl(c.c)}")`; b.title = c.c === 'N' ? 'Newspaper' : CN[c.c];   // (the maker's Color Cards: a quarter of a Pet card)
 			if (c.c === 'W') b.style.color = '#2a2530';
 			b.addEventListener('click', () => { sound.play('cardSlide1'); sel = sel && sel.card === c.id ? null : { k: 'card', card: c.id }; render(V); focusEl(`.rp-card[data-card="${c.id}"]`); });
@@ -759,6 +808,7 @@ function render(V) {
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	mood(V.over ? (playing() && iWon(V) ? 'won' : 'over') : V.cur === V.me ? 'me' : 'rival');
 	drawStains();
+	if (M.mode === 'learn') coachSpots(V);
 	restoreFocus();
 	if (M.kind === 'local' || M.kind === 'online') choiceAsk(V);
 	playFx(V);
@@ -970,6 +1020,7 @@ function newspaperAsk(V) {
 
 // ------------------------------------------------------------------ the end
 function endScreen(V) {
+	if (M.kind === 'local' && M.mode === 'learn') { learnEnd(V); return; }
 	const won = iWon(V);
 	let earned = 0;
 	if (!paid && (M.kind === 'local' || M.kind === 'online')) {
@@ -1001,6 +1052,19 @@ function endScreen(V) {
 	sound.play(won && playing() ? 'win' : 'crumpleLong1');
 	focusFirst(bgEl);
 }
+function learnEnd(V) {
+	const won = iWon(V);
+	if (won) SV.markLearned();
+	const bgEl = h('div', 'rp-modal-bg rp-learn-end'), m = h('div', 'rp-panel rp-modal');
+	m.append(h('h3', '', won ? 'You win! You can play.' : 'The lesson is over'), h('div', '', esc(won ? LEARN.DONE : 'You can take it again from the menu.')));
+	const row = h('div', 'rp-row');
+	row.appendChild(btn('Play a Quick Match', 'green b-again', () => { bgEl.remove(); quickSetup(); }));
+	if (!won) row.appendChild(btn('The lesson again', 'blue b-learn-again', () => { bgEl.remove(); startLearn(); }));
+	row.appendChild(btn('Main menu', 'grey b-menu-end', () => { bgEl.remove(); menu(); }));
+	m.appendChild(row); bgEl.appendChild(m); document.body.appendChild(bgEl);
+	sound.play(won ? 'win' : 'crumpleLong1');
+	focusFirst(bgEl);
+}
 function bankStars(n) {
 	if (!n) return;
 	Stars.earn(n);
@@ -1015,7 +1079,7 @@ function fieldMenu() {
 	m.appendChild(h('h3', '', 'Menu'));
 	const row = h('div', 'rp-row');
 	row.append(btn('Resume', 'green b-resume-m', () => { bgEl.remove(); const V = V_(); if (V) choiceAsk(V); }), btn('How to play', 'grey b-howto-m', () => { bgEl.remove(); const back = () => refresh(true); howTo(back); }),
-		btn(M && M.kind === 'online' ? 'Leave the match' : 'Give up', 'red b-giveup', () => { bgEl.remove(); giveUp(); }), btn('Main menu', 'grey b-menu-m', () => { bgEl.remove(); if (M && M.kind === 'local' && !M.S.over) toast('Your match waits under Continue'); menu(); }));
+		btn(M && M.kind === 'online' ? 'Leave the match' : 'Give up', 'red b-giveup', () => { bgEl.remove(); giveUp(); }), btn('Main menu', 'grey b-menu-m', () => { bgEl.remove(); if (M && M.kind === 'local' && !M.S.over && M.mode !== 'learn') toast('Your match waits under Continue'); menu(); }));
 	m.appendChild(row); bgEl.appendChild(m); document.body.appendChild(bgEl);
 	bgEl.addEventListener('click', (e) => { if (e.target === bgEl) { bgEl.remove(); const V = V_(); if (V) choiceAsk(V); } });
 	focusFirst(bgEl);
@@ -1234,7 +1298,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
