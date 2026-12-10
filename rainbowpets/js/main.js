@@ -11,13 +11,14 @@ import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
 import { petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
-import { inkBurst, inkSplat, inkClash, inkFly, inkRain, inkStats, inkSet } from './ink.js';
+import { inkBurst, inkSplat, inkClash, inkFly, inkRain, inkStats, inkSet, INK_WIND } from './ink.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
 import { clipStart, copyClip } from '/site/clip.js';
 import { askText } from '/site/osk.js';
 import { spatialNext } from '/poketactica/js/nav.js';
 import { sound } from '../../micatro/js/ui/sound.js';
+import { paintSfx, paintLog } from './paintsfx.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
 const params = new URLSearchParams(location.search);
@@ -114,7 +115,11 @@ function say(V, e) {
 		default: return null;
 	}
 }
-const SOUND_OF = { power: 'holo1', transform: 'holo1', zap: 'chips1', paint: 'cardSlide1', move: 'cardFan2', throw: 'whoosh1', splat: 'chips1', paper: 'paper1', wipe: 'crumple1', shift: 'cardSlide2', back: 'cardSlide2', extra: 'cardSlide1', heal: 'holo1', over: 'win' };
+const SOUND_OF = { paper: 'paper1', over: 'win' };   // (the kit's sounds: paper and the win)
+// THE SOUND OF PAINT (paintsfx.js; owner 2026-12-10): what happens on the table sounds like paint. A swatch's color is
+// its pitch (e.c). A paint is a brush stroke and a light splat; a throw that lands is a full one.
+const PAINT_OF = { paint: ['brush', 'splat'], splat: ['splat'], wipe: ['wipe'], move: ['plop'], shift: ['squelch'], back: ['squelch'], extra: ['plop'], retreat: ['plop'], zap: ['drip'], warded: ['thud'], power: ['sparkle'], transform: ['sparkle', 'squelch'], heal: ['sparkle'], draw: ['pop'], boom: ['wipe'] };
+const psfx = (name, o) => paintSfx(sound, name, o);
 let lastLogN = -1;
 /** New lines of the match's log: into the feed, with a sound and a toast for the big ones. */
 // (what just happened to which Pet: drawn on the next render as a short animation; FX_OF maps log events to effects)
@@ -200,6 +205,8 @@ function playLog(V, quiet) {
 		else if (e.t === 'boom') R.WHEEL.forEach((c) => stain('c:' + c, CH[c], 1));
 		if (FX_OF[e.t] && e.uid) fx[e.uid] = { t: FX_OF[e.t], c: e.c ? CH[e.c] : null };
 		if (SOUND_OF[e.t]) sound.play(SOUND_OF[e.t]);
+		if (PAINT_OF[e.t] && (e.t !== 'draw' || isYou(V, e.seat))) PAINT_OF[e.t].forEach((nm, i) => psfx(nm, { c: e.c, vol: e.t === 'paint' && i ? 0.55 : 1 }));   // (a card drawn pops only for the painter who drew it)
+		if (e.t === 'paper') psfx('thud');
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
 		if (e.t === 'paper') toast('Not so fast! 📰');
 		if (e.t === 'power' || e.t === 'transform') toast(say(V, e));
@@ -438,7 +445,7 @@ const spotsOf = (pv) => pv.spots || (pv.color ? [pv.color] : []);
 const MAT_SPOT = Object.freeze({ R: [50, 20.1, 0], O: [81.4, 27.8, 60], Y: [81.4, 71.9, -60], G: [50, 80, 0], B: [18.6, 71.9, 60], P: [18.6, 27.8, -60] });
 const THROW_MS = 4000;
 const throwMs = () => (window.__rpets && window.__rpets.newsMs) || window.__rpThrowMs || THROW_MS;   // (the tests shorten it)
-let flightUntil = 0, flightTimer = null, flownN = -1;
+let flightUntil = 0, flightTimer = null, flownN = -1, flingTimer = null;
 const inFlight = () => Date.now() < flightUntil;
 function startFlight(V, e) {
 	const ms = throwMs();
@@ -447,7 +454,9 @@ function startFlight(V, e) {
 	const tgt = V.pets[e.to], b = h('div', 'rp-flight', `<span>${esc(seatName(V, e.seat))}'s ${esc(petName(V, e.uid))} throws ${cword(CH[e.c], CN[e.c])} at ${esc(tgt ? whose(V, e.to) + ' ' + tgt.name : 'a Pet')}…</span><i></i>`);
 	b.lastChild.style.animationDuration = ms + 'ms';
 	document.body.appendChild(b);
-	sound.play('whoosh1');
+	// (the paint gathers over the thrower, bubbling, then is flung: the rush of air comes when it leaves)
+	psfx('gather', { c: e.c });
+	clearTimeout(flingTimer); flingTimer = setTimeout(() => psfx('fling', { c: e.c }), Math.max(0, ms * INK_WIND - 120));
 	// (the paint itself: it gathers over the thrower, then flies to the Pet it was thrown at)
 	const from = petSpot(e.uid), to = petSpot(e.to); if (from && to) inkFly(from, to, CH[e.c], ms);
 	clearTimeout(flightTimer);
@@ -699,8 +708,8 @@ function petNode(V, uid, legal, size) {
 		// a click on the card (not a symbol): the only symbol that would do something, if just one would
 		if (k == null) { const ks = [0, 1].filter((j) => paintTo(j) || throwTo(j)); if (ks.length === 1) k = ks[0]; else if (ks.length === 2) k = null; }
 		const p = k != null && paintTo(k), t = k != null && throwTo(k);
-		if (p) { sound.play('cardSlide1'); doAct(p); return; }
-		if (t) { sound.play('whoosh1'); doAct(t); return; }
+		if (p) { doAct(p); return; }   // (the paint makes its own sound when it lands: playLog)
+		if (t) { doAct(t); return; }
 		if (symEl && throwFrom(k)) { sel = { k: 'throw', from: uid, slot: k }; sound.play('button'); render(V); return; }
 		if (mine && !(sel && (sel.k === 'card' || sel.k === 'throw'))) { sel = sel && sel.k === 'pet' && sel.uid === uid ? null : { k: 'pet', uid }; render(V); return; }
 		render(V);
@@ -1065,7 +1074,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); } };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, sounds: () => paintLog() };
 (async function boot() {
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }

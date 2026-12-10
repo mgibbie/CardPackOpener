@@ -498,15 +498,17 @@ try {
 		// a paint: a blot of that paint on the table behind the Pet, bigger than its card
 		const p1 = await t.page.evaluate(async () => {
 			const g = window.__rpets, S = g.M.S, a = g.R.legal(S, 'a').find((x) => x.t === 'paint');
-			const hex = g.R.COLOR_HEX[S.cards[a.card].c];
+			const hex = g.R.COLOR_HEX[S.cards[a.card].c], letter = S.cards[a.card].c, heard0 = g.sounds().length;
 			await g.act(a);
 			// (its pop-in takes a third of a second: wait until it has landed, however busy the machine is)
 			for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 100)); const e = document.querySelector('.rp-stain'); if (e && +getComputedStyle(e).opacity > 0.9) break; }
 			const pet = document.querySelector(`.rp-pet[data-uid="${a.pet}"]`), box = pet.parentElement, st = box.querySelector('.rp-stain'), pr = pet.getBoundingClientRect(), sr = st && st.getBoundingClientRect();
 			const top = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height * 0.8);
-			return { pet: a.pet, hex, n: document.querySelectorAll('.rp-stain').length, c: st && st.dataset.c, bigger: !!sr && sr.width > pr.width * 1.5 && sr.height > pr.height * 1.1, behind: !!top && !!top.closest('.rp-pet'), op: st && +getComputedStyle(st).opacity, mask: st && /splat\d\.svg/.test(getComputedStyle(st.firstChild).maskImage || getComputedStyle(st.firstChild).webkitMaskImage || ''), click: st && getComputedStyle(st).pointerEvents, turn: st && st.style.getPropertyValue('--turn') };
+			return { heard: g.sounds().slice(heard0), letter, pet: a.pet, hex, n: document.querySelectorAll('.rp-stain').length, c: st && st.dataset.c, bigger: !!sr && sr.width > pr.width * 1.5 && sr.height > pr.height * 1.1, behind: !!top && !!top.closest('.rp-pet'), op: st && +getComputedStyle(st).opacity, mask: st && /splat\d\.svg/.test(getComputedStyle(st.firstChild).maskImage || getComputedStyle(st.firstChild).webkitMaskImage || ''), click: st && getComputedStyle(st).pointerEvents, turn: st && st.style.getPropertyValue('--turn') };
 		});
 		A(p1.n === 1 && p1.c === p1.hex && p1.bigger && p1.behind && p1.mask && p1.click === 'none' && p1.op > 0.85, 'a paint leaves a blot of that paint on the table: behind the Pet (the Pet is still what you click), bigger than its card, a splat in shape', p1);
+		// THE SOUND OF PAINT (polish step 4): a paint is a brush stroke and a splat, at its color's pitch
+		A(JSON.stringify(p1.heard) === JSON.stringify([['brush', p1.letter], ['splat', p1.letter]]), 'a paint sounds like paint: a brush stroke, then a splat, both at the pitch of its color', p1.heard);
 		// the table is built anew on every change: the blot is still there, the same blot, not started again
 		const p2 = await t.page.evaluate(async (uid) => { const g = window.__rpets; await new Promise((r) => setTimeout(r, 1100)); g.refresh(); const st = document.querySelector(`.rp-pet[data-uid="${uid}"]`).parentElement.querySelector('.rp-stain'); return { n: document.querySelectorAll('.rp-stain').length, turn: st && st.style.getPropertyValue('--turn'), age: st && parseFloat(st.style.getPropertyValue('--age')), op: st && +getComputedStyle(st).opacity, hold: st && st.style.getPropertyValue('--hold'), fade: st && st.style.getPropertyValue('--fade') }; }, p1.pet);
 		A(p2.n === 1 && p2.turn === p1.turn && p2.age >= 1 && p2.op > 0.85 && p2.hold === '10s' && p2.fade === '20s', 'the table drawn again: the same blot, at the age it has (it does not pop in again); whole for 10 seconds, then 20 to fade', p2);
@@ -543,7 +545,22 @@ try {
 		await t.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 		const p5 = await t.page.evaluate(() => { window.__rpets.refresh(); const st = document.querySelector('.rp-stain'); return { n: document.querySelectorAll('.rp-stain').length, anim: st && getComputedStyle(st).animationName }; });
 		A(p5.n >= 2 && p5.anim === 'rp-stain-out', 'a painter who asked for less motion still sees the paint stay and fade (it does not pop in)', p5);
-		A(!t.errors.length, 'the paint that stays: no page errors', t.errors.slice(0, 3));
+		// a throw: the paint gathers (it bubbles), is flung (a rush of air), and lands (a splat) or is stopped
+		await start(t); await sleep(300);   // (a new match: Sunset on the Canvas, as in the throw tests above)
+		const p6 = await t.page.evaluate(async () => {
+			const g = window.__rpets, R = g.R, S = g.M.S;
+			// (only a swatch that was painted on can be thrown: paint Furball first, then put Sunset on the Canvas to throw at)
+			const pa = R.legal(S, 'a').find((x) => x.t === 'paint' && x.pet === 'a1'); if (pa) await g.act(pa);
+			await new Promise((r) => setTimeout(r, 200));
+			S.canvas.O = ['a0']; R.playerOf(S, 'a').palette[0] = []; S.used = {}; g.refresh();
+			const th = R.legal(S, 'a').find((x) => x.t === 'throw'); if (!th) return { none: true };
+			const c = R.view(S, 'a').pets[th.from].colors[th.slot], n0 = g.sounds().length;
+			window.__rpThrowMs = 500; await g.act(th);
+			await new Promise((r) => setTimeout(r, 1500)); window.__rpThrowMs = 1;
+			return { c, heard: g.sounds().slice(n0).map((x) => x.join(':')) };
+		});
+		A(!p6.none && p6.heard[0] === 'gather:' + p6.c && p6.heard[1] === 'fling:' + p6.c && p6.heard.slice(2).some((x) => /^(splat|wipe|drip|thud)/.test(x)), 'a throw: the paint gathers, is flung, and then lands (or is stopped), in that order, at the pitch of its color', p6);
+		A(!t.errors.length, 'the paint that stays, the sound of paint: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
 	// ---------------- THE TABLE IS THE SCREEN (owner, 2026-12-10): a big Canvas, the hand a fan of big cards, nothing off screen
