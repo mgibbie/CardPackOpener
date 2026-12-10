@@ -20,7 +20,7 @@ import LOADOUTS from './loadout-cards.json'; // { id: { kind:'commander'|'compan
 import CORR_BANS from './correspondence-bans.json'; // countering is banned in play-by-mail (gen-correspondence-bans.mjs)
 import { handleMtpvp, PP as MTPVP } from './micatro_pvp.mjs'; // Micatro Multiplayer (PvP): the lobby + the match referee
 import { handleStars } from './stars.mjs';
-import { handleStarpay } from './starpay.mjs';
+import { handleStarpay, award as starAward } from './starpay.mjs';
 import { handleRpcol, ownedPets as rpOwnedPets } from './rpcol.mjs';
 import { makeBets, MARK as BET_MARK, poolSummary, maySeePool, marketIdOk } from './bets.mjs'; // spectator bets in stars: the pool, the betting window, settling (its header has the rows) // the star wallet (Pair of Pears earns, Pocket Enhanced earns and spends)
 import { BC_DUST, GOLD_PACK_PRICE as GOLD_PACK_PRICE_VALUE } from '../site/values.js';   // the dust a card breaks down for and the gold a pack costs: one place, with their star values
@@ -37,7 +37,7 @@ import { handlePtmap } from './ptmap.mjs'; // Poketactica's map maker: share a m
 import { handlePkprof } from './pocket_profile.mjs';
 import { cleanCamp as descentCleanCamp, mergeCamp as descentMergeCamp } from '../descent/js/camp.js'; // Descent's camp (the Codex, adventurers, the digger): merged, never replaced
 import { cleanRun as descentCleanRun, decide as descentDecideRun } from '../descent/js/runsave.js';
-import { addMarks as flatlandsAddMarks } from '../flatlands/js/marks.js';
+import { addMarks as flatlandsAddMarks, MARKS as FLATLANDS_MARKS } from '../flatlands/js/marks.js';
 import { cleanLocker as b3CleanLocker, lockerEmpty as b3LockerEmpty, lockerView as b3LockerView, post as b3Post, take as b3Take, took as b3Took } from './b3locker.mjs';   // its things on the account (traded, bet, sold)
 import { readSave as b333psReadSave, furtherSave as b333psFurther } from '../b333ps/js/day.js';   // b333ps simulator's career, kept on the account
 import { cleanWorld as flatlandsCleanWorld, decide as flatlandsDecideWorld } from '../flatlands/js/worldsave.js'; // Descent's run in progress: the further save of one run; another run only replaces it knowingly
@@ -4036,7 +4036,12 @@ export default async function handler(req, env) {
 		for (let attempt = 0; attempt < 2; attempt++) {
 			const row = await store.get(key), rev = (row && row.rev) || 0, r = flatlandsAddMarks(row && row.marks, body.marks);
 			if (!r.added.length) return json({ ok: true, marks: r.marks, added: [] });   // nothing new: no write
-			if (await store.setIfRev(key, { rev: rev + 1, marks: r.marks, updated_at: Date.now() }, rev)) return json({ ok: true, marks: r.marks, added: r.added });
+			// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs): the server pays each new milestone, once per
+			// account (its run is the milestone itself), BEFORE it is written here as paid: a request that stops between the two
+			// is asked again by the page, finds the milestone still new, and is paid nothing more for it.
+			let paid = 0, wallet = null;
+			for (const k of r.added) { const a = await starAward(store, username, 'flatlands', 'mark:' + k, FLATLANDS_MARKS[k].stars, Date.now()); if (!a) return json({ error: 'busy' }, 409); paid += a.paid; wallet = a.wallet; }
+			if (await store.setIfRev(key, { rev: rev + 1, marks: r.marks, updated_at: Date.now() }, rev)) return json({ ok: true, marks: r.marks, added: r.added, paid, wallet });
 		}
 		return json({ error: 'busy' }, 409);
 	}

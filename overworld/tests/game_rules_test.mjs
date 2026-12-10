@@ -94,7 +94,7 @@ function check(g) {
 			// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10): a game asks the server to pay (`stars-earn`, server/starpay.mjs)
 			// and takes in the wallet it is handed (absorb). A game not moved over yet still counts on the device (earn, then sync);
 			// a game that IS moved must not also count on the device.
-			[(src.includes("'stars-earn'") && starsCalls(src, 'absorb') && !starsCalls(src, 'earn')) || (!src.includes("'stars-earn'") && starsCalls(src, 'earn') && starsCalls(src, 'sync')), 'it pays stars: the server pays the account (\'stars-earn\', then Stars.absorb(wallet)), with no device count beside it; or, not moved over yet, site/stars.js earn(n) then sync(call)'],
+			[(starsCalls(src, 'absorb') && !starsCalls(src, 'earn')) || (starsCalls(src, 'earn') && starsCalls(src, 'sync') && !src.includes("'stars-earn'")), 'it pays stars: the SERVER pays the account and the page takes in the wallet it is handed (Stars.absorb(wallet)), with no device count beside it (no Stars.earn); or, not moved over yet, site/stars.js earn(n) then sync(call)'],
 		],
 		watch: [
 			[src.includes(`'${g.publish}'`) || (solo && src.includes(`publish-${solo}`)), `it publishes a live run (${g.publish})`],

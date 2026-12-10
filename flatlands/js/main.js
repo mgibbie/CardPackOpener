@@ -148,6 +148,7 @@ function load() {
 // account did not have yet is paid. Nothing is paid until it is known which of the two you are.
 const PAID_KEY = 'magepunk_flatlands_marks_v1';
 let net = null, netTried = false, paying = false, markCount = -1;
+const toldGuest = new Set();   // (milestones a guest has been told of, this visit: said once)
 const paidMarks = () => { try { const j = JSON.parse(lsGet(PAID_KEY) || '[]'); return Array.isArray(j) ? j.filter((k) => E.MARKS[k]) : []; } catch (e) { return []; } };
 function toast(text) {
 	const el = $('fl-toast'); if (!el) return;
@@ -160,19 +161,24 @@ async function payMarks() {
 	if (!due.length) return;
 	paying = true;
 	try {
-		let pay = due, all = [...have, ...due];
+		// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10): the SERVER pays a milestone, once per account, when it is told
+		// of it (flatlands-marks), and hands back the wallet. Nothing is counted on this device. A guest is told what the
+		// milestone is worth and to sign in; it is not marked as paid, so signing in later pays it.
 		const account = !!(net && net.isLoggedIn());
-		if (account) {
-			const r = await net.call('flatlands-marks', { marks: all });
-			if (!r || !r.ok || !Array.isArray(r.added)) return;   // (not now: it is asked again at the next save)
-			pay = due.filter((k) => r.added.includes(k)); all = [...new Set([...all, ...r.marks])];
+		if (!account) {
+			const fresh = due.filter((k) => !toldGuest.has(k)); for (const k of fresh) toldGuest.add(k);
+			if (fresh.length) toast('Sign in to earn stars: ' + fresh.map((k) => E.MARKS[k].name + ' (' + E.MARKS[k].stars + ' ★)').join(', '));
+			return;
 		}
+		const r = await net.call('flatlands-marks', { marks: [...have, ...due] });
+		if (!r || !r.ok || !Array.isArray(r.added)) return;   // (not now: it is asked again at the next save)
+		const pay = due.filter((k) => r.added.includes(k)), all = [...new Set([...have, ...due, ...r.marks])];
 		lsSet(PAID_KEY, JSON.stringify(all.sort()));
-		const n = pay.reduce((sum, k) => sum + E.MARKS[k].stars, 0);
+		if (r.wallet) Stars.absorb(r.wallet);
+		const n = +r.paid || 0;
 		if (n > 0) {
-			Stars.earn(n); sfx.coin();
+			sfx.coin();
 			toast('★ +' + n + ' stars — ' + pay.map((k) => E.MARKS[k].name).join(', '));
-			if (account) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 		}
 		showWallet();
 	} catch (e) { /* the network: asked again at the next save */ } finally { paying = false; }
