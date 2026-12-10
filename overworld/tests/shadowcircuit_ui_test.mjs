@@ -183,21 +183,21 @@ try {
 		let ph = 'play';
 		for (let i = 0; i < 6 && ph === 'play'; i++) ph = await G(t, step, 'worst');
 		A(ph === 'lost' && await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Out of hearts/.test(document.querySelector('.sr-over').textContent) && /third loss/.test(document.querySelector('.sr-over').textContent)), 'the third loss: the end screen', ph);
-		A(await G(t, (g) => g.wallet()) === E.STARS.PER_LEVEL && await t.ev(() => /\+2/.test(document.getElementById('sr-over-stars').textContent) && document.getElementById('sr-over-wallet').textContent === '2'), 'the run pays 2 stars for its 1 level won, into the star wallet');
+		A(await G(t, (g) => g.wallet()) === 0 && await t.ev(() => { const e = document.getElementById('sr-over-stars'); return e.dataset.pay === 'guest' && e.textContent === 'sign in to earn (worth 2 ★)' && document.getElementById('sr-over-wallet').textContent === '0'; }), 'a guest\'s run pays no stars (they are earned on the account): the end says it was worth 2, and to sign in');
 		A(await t.has('.b-watch-replay') && await t.has('.b-copy') && await t.has('.b-again'), 'the end screen offers New Run, Watch replay, Copy replay link');
 		A(await t.ev(() => { const tm = document.getElementById('gl-over-team'), tr = document.getElementById('gl-over-trainers'); return !!tm && tm.querySelectorAll('.gl-mini img').length >= 1 && !!tr; }), 'the end screen shows the team and the trainers the run ended with');
 		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')));
 		const R = list && list[0] && E.replay(list[0].seed, list[0].actions);
 		A(list.length === 1 && R && R.phase === 'lost' && R.wins === 1 && list[0].stars === 2, 'its replay is kept on this device, and replays to the same end (the teams fought are in it)');
 		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
-		A(!(await t.has('.b-continue')) && await G(t, (g) => g.wallet()) === 2 && await t.ev(() => /Runs 1/.test(document.querySelector('.sr-stats').textContent) && /Most levels 1/.test(document.querySelector('.sr-stats').textContent)), 'a finished run is not offered again, is counted, and is paid only once');
+		A(!(await t.has('.b-continue')) && await G(t, (g) => g.wallet()) === 0 && await t.ev(() => /Runs 1/.test(document.querySelector('.sr-stats').textContent) && /Most levels 1/.test(document.querySelector('.sr-stats').textContent)), 'a finished run is not offered again and is counted (a guest: still no stars)');
 		await t.click('.b-new');
 		for (let i = 0; i < 6 && (await G(t, step, 'best')) === 'play'; i++) { /* a win */ }
 		await G(t, (g) => g.toMenu());
 		await t.click('.b-new');
 		A(await t.has('.b-new-yes'), 'New Run over a run in progress asks first');
 		await t.click('.b-new-yes');
-		A(await G(t, (g) => g.wallet()) === 4 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')).length) === 2, 'giving a run up pays the stars for the fights it won, and keeps its replay');
+		A(await G(t, (g) => g.wallet()) === 0 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')).length) === 2, 'giving a run up ends it and keeps its replay (a guest: no stars)');
 		// trainers that change the battle itself (owner, 2026-12-10: "build the Poketactica change for in-battle effects"): the
 		// page marks the monsters they change and says how (a run made up on the page: nothing here is saved or fought)
 		{

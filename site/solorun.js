@@ -209,14 +209,29 @@ export async function startSolo(G) {
 	}
 	const replayOf = (R) => (R && R.acts && R.acts.length <= 6000 ? R.seed + '.' + R.acts : null);
 	function showWallet() { const w = document.getElementById('sr-stars'); if (w) w.textContent = Stars.stars(); }
+	// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs). A run that pays is begun with the server's
+	// seed (newRun), and when it is over its record is sent: the server plays it again and pays the account. Nothing is
+	// counted on this device. A guest's run, and a run on a seed that was typed in or came by a link, is practice.
+	let pay = null;   // { worth, state: 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid?, why? }
+	const payWords = () => (!pay ? '' : pay.state === 'paid' ? `+${pay.paid} ★` : pay.state === 'wait' ? `+${pay.worth} ★ …` : pay.state === 'guest' ? `sign in to earn (worth ${pay.worth} ★)` : pay.state === 'practice' ? 'practice run: no stars' : `no stars: ${pay.why}`);
+	function showPay() { const a = document.getElementById('sr-over-stars'); if (a) { a.textContent = payWords(); a.dataset.pay = pay ? pay.state : ''; } const w = document.getElementById('sr-over-wallet'); if (w) w.textContent = Stars.stars(); showWallet(); }
+	async function claimRun(seed, acts, worth) {
+		if (!net.isLoggedIn()) { pay = { worth, state: 'guest' }; showPay(); return; }
+		pay = { worth, state: 'wait' }; showPay();
+		const cleared = S ? Math.max(0, Math.round((worth - (S.phase === 'won' ? E.STARS.WIN : 0)) / E.STARS.PER_LEVEL)) : 0, won = !!S && S.phase === 'won';   // (said too, for the games the server cannot replay)
+		let r = null; try { r = await net.call('stars-earn', { game: G.id, seed, acts, cleared, won }); } catch (e) { r = null; }
+		if (r && r.wallet) Stars.absorb(r.wallet);
+		pay = !r ? { worth, state: 'no', why: 'you seem to be offline' } : r.error ? (/practice/.test(r.error) ? { worth, state: 'practice' } : { worth, state: 'no', why: r.error }) : { worth, state: 'paid', paid: r.already && !r.paid ? 0 : r.paid };
+		showPay();
+	}
+	/** A seed for a run that pays: the server's (a guest, or offline: none, and the run is practice). */
+	async function paidSeed() { if (!net.isLoggedIn()) return null; try { const r = await net.call('stars-seed', { game: G.id }); return r && r.seed ? E.cleanSeed(r.seed) : null; } catch (e) { return null; } }
 	/** The run is over (won, lost or given up): its stars, its replay, its last broadcast. Once. */
 	function endRun() {
 		if (!S || paid) return;
 		paid = true;
 		const won = S.phase === 'won', stars = E.starsFor(S), param = replayOf(S);
-		if (stars) Stars.earn(stars);
-		if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(showWallet).catch(() => {});
-		showWallet();
+		claimRun(S.seed, S.acts, stars);   // (the server plays the run again and pays the account)
 		SV.recordRun(won ? E.LEVELS : S.level - 1, won, G.best ? G.best(S) : 0);
 		if (param) SV.addReplay({ seed: S.seed, actions: S.acts, level: S.level, won, total: S.total, stars });
 		SV.clearRun();
@@ -239,9 +254,11 @@ export async function startSolo(G) {
 		SV.saveRun(E.serialize(S));
 		startBroadcast();
 	}
-	function newRun(seed) {
+	async function newRun(seed) {
 		if (S && !paid && S.phase !== 'won' && S.phase !== 'lost') endRun();   // giving a run up pays what it had cleared
-		const s = E.cleanSeed(seed) || E.cleanSeed(params.get('seed')) || Math.random().toString(36).slice(2, 10);
+		// (a seed that was asked for is practice; else the server's seed, which is the one that pays; else a guest's own)
+		const s = E.cleanSeed(seed) || E.cleanSeed(params.get('seed')) || await paidSeed() || Math.random().toString(36).slice(2, 10);
+		pay = null;
 		beginRun(E.create(s));
 	}
 	function savedRun() { const o = SV.loadRun(); const R = o ? E.restore(o) : null; return R && R.phase !== 'won' && R.phase !== 'lost' ? R : null; }
@@ -303,7 +320,7 @@ export async function startSolo(G) {
 		const won = V.phase === 'won', b = h('div', 'sr-menu');
 		const cleared = won ? V.levels : V.level - 1;
 		b.appendChild(h('p', '', won ? 'Every target beaten.' : esc(G.lost(V))));
-		const rows = [['Levels cleared', cleared + '/' + V.levels], ...(G.overStats ? G.overStats(V) : []), ['Stars', `<span class="bal-t-gold" id="sr-over-stars">+${V.stars} ★</span>`]];
+		const rows = [['Levels cleared', cleared + '/' + V.levels], ...(G.overStats ? G.overStats(V) : []), ['Stars', `<span class="bal-t-gold" id="sr-over-stars" data-pay="${pay ? pay.state : ''}">${MODE === 'normal' && pay ? esc(payWords()) : '+' + V.stars + ' ★'}</span>`]];
 		if (MODE === 'normal') rows.push(['Star wallet', `<span class="bal-t-gold" id="sr-over-wallet">${Stars.stars()}</span>`]);
 		b.appendChild(h('div', 'bal-panel bal-flat', rows.map(([l, v]) => `<div class="sr-stat"><span>${esc(l)}</span><b>${v}</b></div>`).join('')));
 		const acts = h('div', 'bal-modal-acts');

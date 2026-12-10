@@ -383,14 +383,28 @@ function pickOffer(i) {
 function confirmPlace() { if (ui.place) act({ t: 'buy', i: ui.place.i, at: ui.place.at }); }
 
 const replayOf = (R) => (R && R.acts && R.acts.length <= 6000 ? SV.replayParam(R.seed, R.acts) : null);
+// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs). A run that pays is begun with the server's
+// seed (newRun), and when it is over its record is sent: the server plays it again and pays the account. Nothing is
+// counted on this device. A guest's run, and a run on a seed that was typed in or came by a link, is practice.
+let pay = null;   // { worth, state: 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid?, why? }
+const payWords = () => (!pay ? '' : pay.state === 'paid' ? `+${pay.paid} ★` : pay.state === 'wait' ? `+${pay.worth} ★ …` : pay.state === 'guest' ? `sign in to earn (worth ${pay.worth} ★)` : pay.state === 'practice' ? 'practice run: no stars' : `no stars: ${pay.why}`);
+function showPay() { const a = document.getElementById('mf-over-stars'); if (a) { a.textContent = payWords(); a.dataset.pay = pay ? pay.state : ''; } const w = document.getElementById('mf-over-wallet'); if (w) w.textContent = Stars.stars(); showWallet(); }
+async function claimRun(seed, acts, worth) {
+	if (!net.isLoggedIn()) { pay = { worth, state: 'guest' }; showPay(); return; }
+	pay = { worth, state: 'wait' }; showPay();
+	let r = null; try { r = await net.call('stars-earn', { game: 'marblefall', seed, acts }); } catch (e) { r = null; }
+	if (r && r.wallet) Stars.absorb(r.wallet);
+	pay = !r ? { worth, state: 'no', why: 'you seem to be offline' } : r.error ? (/practice/.test(r.error) ? { worth, state: 'practice' } : { worth, state: 'no', why: r.error }) : { worth, state: 'paid', paid: r.already && !r.paid ? 0 : r.paid };
+	showPay();
+}
+/** A seed for a run that pays: the server's (a guest, or offline: none, and the run is practice). */
+async function paidSeed() { if (!net.isLoggedIn()) return null; try { const r = await net.call('stars-seed', { game: 'marblefall' }); return r && r.seed ? E.cleanSeed(r.seed) : null; } catch (e) { return null; } }
 /** The run is over (won, lost or given up): its stars, its replay, its last broadcast. Once. */
 function endRun() {
 	if (!S || paid) return;
 	paid = true;
 	const won = S.phase === 'won', stars = E.starsFor(S), param = replayOf(S);
-	if (stars) Stars.earn(stars);
-	if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(showWallet).catch(() => {});
-	showWallet();
+	claimRun(S.seed, S.acts, stars);   // (the server plays the run again and pays the account)
 	SV.recordRun(won ? E.LEVELS : S.level - 1, won, S.best);
 	if (param) SV.addReplay({ seed: S.seed, actions: S.acts, level: S.level, won, total: S.total, stars });
 	SV.clearRun();
@@ -414,9 +428,11 @@ function beginRun(run) {
 	SV.saveRun(E.serialize(S));
 	startBroadcast();
 }
-function newRun(seed) {
+async function newRun(seed) {
 	if (S && !paid && (S.phase === 'play' || S.phase === 'shop')) endRun();   // giving a run up pays what it had cleared
-	const s = E.cleanSeed(seed) || SEED_PARAM || Math.random().toString(36).slice(2, 10);
+	// (a seed that was asked for is practice; else the server's seed, which is the one that pays; else a guest's own)
+	const s = E.cleanSeed(seed) || SEED_PARAM || await paidSeed() || Math.random().toString(36).slice(2, 10);
+	pay = null;
 	beginRun(E.create(s));
 }
 function savedRun() { const o = SV.loadRun(); const R = o ? E.restore(o) : null; return R && (R.phase === 'play' || R.phase === 'shop') ? R : null; }
@@ -488,7 +504,7 @@ function gameOver() {
 	b.appendChild(h('p', '', won ? 'Every target beaten.' : `Level ${V.level} needed ${E.fmt(V.target)}; you reached ${E.fmt(V.score)}.`));
 	b.appendChild(h('div', 'bal-panel bal-flat', `<div class="mf-stat"><span>Levels cleared</span><b>${cleared}/${V.levels}</b></div>
 		<div class="mf-stat"><span>Total score</span><b>${E.fmt(V.total)}</b></div><div class="mf-stat"><span>Best drop</span><b>${E.fmt(V.best)}</b></div>
-		<div class="mf-stat"><span>Stars</span><b class="bal-t-gold" id="mf-over-stars">+${V.stars} ★</b></div>` +
+		<div class="mf-stat"><span>Stars</span><b class="bal-t-gold" id="mf-over-stars" data-pay="${pay ? pay.state : ''}">${MODE === 'normal' && pay ? esc(payWords()) : '+' + V.stars + ' ★'}</b></div>` +
 		(MODE === 'normal' ? `<div class="mf-stat"><span>Star wallet</span><b class="bal-t-gold" id="mf-over-wallet">${Stars.stars()}</b></div>` : '')));
 	const acts = h('div', 'bal-modal-acts');
 	const param = MODE === 'normal' ? replayOf(S) : MODE === 'spectate' && specMeta && SV.parseReplayParam(specMeta.replay) ? specMeta.replay : null;

@@ -9,17 +9,25 @@
 //   * ONCE: a run is paid once, however often it is sent (its key is kept for RUN_DAYS, and a run older than that is
 //     not paid at all, so a key that was forgotten cannot be sent again).
 //
-// One row per account, `starpay:<user>` = { rev, total, by: { <game>: stars }, runs: { <key>: day }, rp: { cleared }, at }.
+// One row per account, `starpay:<user>` = { rev, total, by: { <game>: stars }, runs: { <key>: day }, rp: { cleared },
+// day: { <capped game>: { d, n } } (what it was paid today), at }.
 // It is never swept: it is a save. `total` is every star ever earned here; the wallet's `e.games0` is every star PAID.
 // A run is put in this row FIRST (one guarded write), then the wallet is brought up to `total`; a request that stops
 // between the two is finished by the next one (settle). The wallet's `games0` is the server's: a device cannot write
 // it (server/stars.mjs keeps the account's own value).
 //   stars-earn { game, ... } -> { paid, stars, wallet, already?, ... }
+//   stars-seed { game }      -> { seed }      (a solo run that pays is begun with the server's seed)
+//   stars-earned             -> { wallet, stars, total, by, cleared }
 import { cleanWallet, balance, walletNotes } from '../site/stars.js';
 import * as R from '../rainbowpets/js/rules.js';
 import { choose } from '../rainbowpets/js/ai.js';
 import * as SOLO from '../rainbowpets/js/solo.js';
 import { ownedPets } from './rpcol.mjs';
+import * as Marblefall from '../marblefall/js/engine.js';
+import * as Inkwell from '../inkwell/js/engine.js';
+import * as Loaded from '../loaded/js/engine.js';
+import * as Deepvein from '../deepvein/js/engine.js';
+import * as ShadowCircuit from '../shadowcircuit/js/engine.js';
 
 export const STAR_DEVICE = 'games0';   // (the wallet's counter for stars the server paid for games: site/stars.js)
 export const RUN_DAYS = 30, RUNS_MAX = 4000, PAY_MAX = 1000;
@@ -33,7 +41,8 @@ const cleanRow = (cur, now) => {
 	for (const [k, d] of Object.entries((cur && cur.runs) || {})) if (/^[a-z0-9]{2,16}$/.test(k) && Number.isInteger(d) && today - d <= RUN_DAYS + 1) runs[k] = d;
 	const by = {}; for (const [g, v] of Object.entries((cur && cur.by) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && num(v)) by[g] = num(v);
 	const cleared = Array.isArray(cur && cur.rp && cur.rp.cleared) ? cur.rp.cleared.filter((x) => typeof x === 'string' && SOLO.stageById(x)) : [];
-	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] } };
+	const day = {}; for (const [g, x] of Object.entries((cur && cur.day) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && x && Number.isInteger(x.d) && x.d === today) day[g] = { d: x.d, n: num(x.n) };
+	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] }, day };
 };
 /** The wallet is brought up to what the account has earned here. -> the wallet. */
 async function settle(store, username, now) {
@@ -118,8 +127,58 @@ async function rpetsEarn({ body, store, username, now }) {
 	return { run: 'solo:' + setup.seed, stars, change: stage ? (row) => { if (!row.rp.cleared.includes(stage.id)) row.rp.cleared.push(stage.id); } : null };
 }
 
+// ---------------------------------------------------------------- THE SOLO RUNS: Marblefall, Inkwell, Loaded, Deepvein, Shadow Circuit
+// A run is its seed and the actions taken, and the game's own rules replay it exactly (engine.js replay), so the server
+// plays the run again and pays what it cleared. One thing a replay cannot tell is whether the painter CHOSE the seed
+// (a seed met before can be played perfectly). So a run that pays is begun by asking the server for its seed
+// (stars-seed): the seed is the moment it was asked for and the server's own signature of that moment, the account and
+// the game. Nobody else can make one, it is good for RUN_DAYS, and it pays once. A run on any other seed (typed in, a
+// link, a guest's, an offline one) is practice: it plays the same and pays nothing.
+const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepvein: Deepvein });
+// CAPPED, NOT VERIFIED (the owner's "verify or cap"): Inkwell's rules need its dictionary and Shadow Circuit's need the
+// Pokemon data, and the server holds neither, so it cannot replay their runs. They are begun with the server's seed all
+// the same (so a run is one run, paid once), REPORT what they cleared, and are paid within the game's own limits: a run
+// pays at most what a whole run is worth, and an account at most DAY_RUNS whole runs of a game a day.
+const SOLO_CAPPED = Object.freeze({ inkwell: Inkwell, shadowcircuit: ShadowCircuit });
+export const DAY_RUNS = 10;
+const runMax = (E) => E.LEVELS * E.STARS.PER_LEVEL + E.STARS.WIN;
+const SEED_SIGNED = /^([0-9a-z]{7,10})-([0-9a-f]{12})$/;
+/** The seed the server gives `username` for a run of `game` begun at `t` (ms). sign: the server's own (mp.mjs). */
+export const seedFor = (sign, username, game, t) => t.toString(36) + '-' + sign('starseed:' + username + ':' + game + ':' + t).slice(0, 12);
+/** Is this a seed the server gave this account for this game, and how old is it: -> ms since, or null. */
+export function seedAge(sign, username, game, seed, now) {
+	const m = SEED_SIGNED.exec(String(seed)); if (!m) return null;
+	const t = parseInt(m[1], 36);
+	return Number.isFinite(t) && seedFor(sign, username, game, t) === seed ? now - t : null;
+}
+const soloEarn = (game) => async ({ body, username, now, sign }) => {
+	const E = SOLO_RUNS[game], no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), acts = body && body.acts;
+	if (typeof acts !== 'string' || acts.length > 6000) return no('that is not a run');
+	const age = sign ? seedAge(sign, username, game, seed, now) : null;
+	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	let S = null; try { S = E.replay(seed, acts); } catch (e) { S = null; }
+	if (!S) return no('that run does not replay');
+	return { run: 'run:' + seed, stars: E.starsFor(S) };
+};
+
+const cappedEarn = (game) => async ({ body, store, username, now, sign }) => {
+	const E = SOLO_CAPPED[game], no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, game, seed, now) : null;
+	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	const cleared = Math.floor(+(body && body.cleared)), won = !!(body && body.won);
+	if (!Number.isInteger(cleared) || cleared < 0 || cleared > E.LEVELS || (won && cleared !== E.LEVELS)) return no('that is not a result of that game');
+	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), game, today), left = Math.max(0, DAY_RUNS * runMax(E) - had);
+	const stars = Math.min(left, cleared * E.STARS.PER_LEVEL + (won ? E.STARS.WIN : 0));
+	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), [game]: { d: today, n: dayOf(row, game, today) + stars } }; } };
+};
+/** What a capped game has paid an account today. */
+const dayOf = (row, game, today) => { const x = row && row.day && row.day[game]; return x && x.d === today ? num(x.n) : 0; };
+
 /** The games that are paid here, and how each one's result is checked. (One entry per game, as each is moved over.) */
-const GAMES = Object.freeze({ rpets: rpetsEarn });
+const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])) });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -128,6 +187,11 @@ export async function handleStarpay(ctx) {
 	if (action === 'stars-earned') {   // (what the account has earned here, and its Path: for a page that has just signed in)
 		const row = cleanRow(await store.get('starpay:' + username), now), wallet = await settle(store, username, now);
 		return json({ wallet, stars: balance(wallet), total: row.total, by: row.by, cleared: row.rp.cleared });
+	}
+	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
+		const g = String((body && body.game) || '');
+		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g]) || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);
 	const game = String((body && body.game) || '');

@@ -86,6 +86,8 @@ export const LANES = [
 	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
 	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
+	// Stars earned on the account (server/starpay.mjs: owner, 2026-12-10): the payout service, the wallet's rules, the pages that ask it
+	{ name: 'starpay', paths: /^server\/(starpay|stars)\.mjs$|^site\/(stars|solorun)\.js$|^marblefall\/js\/main\.js$/, suites: /^starpay_/, smoke: ['starpay_server_test.mjs'] },
 	// Inkwell (/inkwell/, a solo run game: owner, 2026-12-09)
 	{ name: 'inkwell', paths: /^inkwell\/|^site\/solorun\./, suites: /^inkwell_/, smoke: ['inkwell_engine_test.mjs', 'inkwell_ui_test.mjs'] },
 	// Marblefall (/marblefall/, a solo run game: owner, 2026-12-09)

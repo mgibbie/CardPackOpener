@@ -11,6 +11,10 @@
 //   * a device cannot write the server's counter into its wallet (stars-sync does not read it);
 //   * a request that stopped between the two rows is finished by the next (the wallet is brought up, once);
 //   * an online win is paid by the server that refereed it, once, to the winner only;
+//   * THE SOLO RUNS (Marblefall, Inkwell, Loaded, Deepvein, Shadow Circuit): a run that pays is begun with the SERVER's
+//     seed (signed for that account and game); its record is replayed and paid what it cleared, once. A seed that was
+//     typed in, made up, another account's or another game's is practice and pays nothing; nor does a record that
+//     does not replay.
 //   * THE CENSUS: for every account, stars paid = stars earned here.
 //   node overworld/tests/starpay_server_test.mjs
 import fs from 'fs';
@@ -24,7 +28,11 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS } from '../../server/starpay.mjs';
+import * as LD from '../../loaded/js/engine.js';
+import * as MF from '../../marblefall/js/engine.js';
+import * as INK from '../../inkwell/js/engine.js';
+import * as SC from '../../shadowcircuit/js/engine.js';
 import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
 
 process.env.MP_GC_RATE = '0';
@@ -71,7 +79,7 @@ try {
 	// ---------- who is paid here
 	const g1 = wonQuick();
 	A((await api('stars-earn', { game: 'rpets', recipe: g1.recipe, mode: 'quick' })).status === 401 && (await api('stars-earned', {})).status === 401 && !row('starpay:undefined'), 'a guest earns nothing: sign in to earn stars (401, nothing written)');
-	const other = await api('stars-earn', { game: 'marblefall', recipe: g1.recipe }, tok.payann);
+	const other = await api('stars-earn', { game: 'descent', recipe: g1.recipe }, tok.payann);
 	A(other.status === 400 && /not paid here/.test(other.error), 'a game that has not been moved to the account yet is not paid here', other);
 
 	// ---------- a match that was really won
@@ -139,6 +147,50 @@ try {
 	await pv('rpvp-leave', { id: lob.id }, 'paybob');
 	const w1 = await pv('rpvp-sync', { id: lob.id }, 'payann'), w2 = await pv('rpvp-sync', { id: lob.id }, 'payann'), l1 = await pv('rpvp-sync', { id: lob.id }, 'paybob');
 	A(w1.match && w1.match.over && w1.match.paid === SOLO.ONLINE_WIN && w2.match.paid === 0 && paidOut('payann') === a0 + SOLO.ONLINE_WIN && paidOut('paybob') === b0, `an online match (bob leaves, ann wins): the server pays ann ${SOLO.ONLINE_WIN} stars once, however often she asks, and bob nothing`, [w1.match && w1.match.paid, w2.match && w2.match.paid, l1.status]);
+
+	// ---------- the solo runs: begun with the server's seed, replayed, paid what they cleared
+	{
+		/** A Marblefall run played here on `seed`: the best slot every drop for `levels` levels, then the worst until it is lost. */
+		const playMarbles = (seed, levels) => { const S = MF.create(seed); for (let g = 0; g < 400 && (S.phase === 'play' || S.phase === 'shop'); g++) { if (S.phase === 'shop') { MF.act(S, { t: 'next' }); continue; } const best = S.level <= levels; let pick = 0, val = best ? -1 : Infinity; for (let s = 0; s < MF.SLOTS; s++) { const d = MF.simulate(S.board, S.charms, s, MF.hash(S.seed + ':' + S.level + ':' + S.drops), { first: S.drops === 0, last: S.left === 1 }); if (best ? d.score > val : d.score < val) { val = d.score; pick = s; } } MF.act(S, { t: 'drop', slot: pick }); } return S; };
+		// (a seed is the millisecond it was asked for: 2 asked in the same one would be the same seed, so the test waits a moment)
+		const seedOf = async (u, game) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game }, tok[u])).seed; };
+		A((await api('stars-seed', { game: 'marblefall' })).status === 401 && (await api('stars-seed', { game: 'rpets' }, tok.payann)).status === 400 && (await api('stars-seed', { game: 'nope' }, tok.payann)).status === 400, 'a seed is given to a signed-in player, for a game that is begun with one');
+		const sd = await seedOf('payann', 'marblefall'), sd2 = await seedOf('payann', 'marblefall');
+		A(/^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(sd) && MF.cleanSeed(sd) === sd && INK.cleanSeed(sd) === sd && SC.cleanSeed(sd) === sd, 'the server\'s seed is a seed the games take (24 letters at most): the moment it was asked for, and the server\'s signature', sd);
+		const run = playMarbles(sd, 1), cleared = run.phase === 'won' ? MF.LEVELS : run.level - 1, worth = MF.starsFor(run);
+		A(cleared >= 1 && worth === cleared * MF.STARS.PER_LEVEL + (run.phase === 'won' ? MF.STARS.WIN : 0), 'a Marblefall run was played on it here (' + cleared + ' level' + (cleared > 1 ? 's' : '') + ' cleared, worth ' + worth + ')');
+		const a0 = paidOut('payann');
+		const m1 = await api('stars-earn', { game: 'marblefall', seed: sd, acts: run.acts }, tok.payann), m2 = await api('stars-earn', { game: 'marblefall', seed: sd, acts: run.acts }, tok.payann);
+		A(m1.status === 200 && m1.paid === worth && m2.paid === 0 && m2.already && paidOut('payann') === a0 + worth && row('starpay:payann').by.marblefall === worth, 'its record is replayed by the server and paid what it cleared (' + worth + ' stars), once', [m1.paid, m2.paid]);
+		// practice: a seed that is not the server's for this account and this game
+		const typed = playMarbles('lucky-seed', 1), bobs = await seedOf('paybob', 'marblefall'), inks = await seedOf('payann', 'inkwell');
+		const forged = (Date.now()).toString(36) + '-0123456789ab';
+		const pr = [await api('stars-earn', { game: 'marblefall', seed: 'lucky-seed', acts: typed.acts }, tok.payann), await api('stars-earn', { game: 'marblefall', seed: forged, acts: playMarbles(forged, 1).acts }, tok.payann), await api('stars-earn', { game: 'marblefall', seed: bobs, acts: playMarbles(bobs, 1).acts }, tok.payann), await api('stars-earn', { game: 'marblefall', seed: inks, acts: playMarbles(inks, 1).acts }, tok.payann)];
+		A(MF.starsFor(typed) > 0 && pr.every((r) => r.status === 403 && /practice/.test(r.error)) && paidOut('payann') === a0 + worth, 'a seed that was typed in, one made up to look signed, another account\'s and another game\'s: all practice, none paid (each run did clear a level)', pr.map((r) => r.status));
+		// a record that does not replay, on a good seed; and that seed is still good for the real run afterwards
+		const bad = await api('stars-earn', { game: 'marblefall', seed: sd2, acts: 'zzzz' }, tok.payann), bad2 = await api('stars-earn', { game: 'marblefall', seed: sd2, acts: run.acts + 'd!!' }, tok.payann), long = await api('stars-earn', { game: 'marblefall', seed: sd2, acts: 'n'.repeat(7000) }, tok.payann);
+		const run2 = playMarbles(sd2, 2), m3 = await api('stars-earn', { game: 'marblefall', seed: sd2, acts: run2.acts }, tok.payann);
+		A(bad.status === 400 && bad2.status === 400 && long.status === 400 && m3.status === 200 && m3.paid === MF.starsFor(run2), 'a record that does not replay pays nothing (and does not use the seed up: the real run on it is paid, ' + MF.starsFor(run2) + ')', [bad.status, bad2.status, long.status, m3.paid]);
+		// a run given up before anything is cleared: paid nothing, and that is its one payment
+		const sd3 = await seedOf('paycyd', 'marblefall'), none = await api('stars-earn', { game: 'marblefall', seed: sd3, acts: '' }, tok.paycyd), late = await api('stars-earn', { game: 'marblefall', seed: sd3, acts: playMarbles(sd3, 1).acts }, tok.paycyd);
+		A(none.status === 200 && none.paid === 0 && !none.already && late.paid === 0 && late.already, 'a run given up at its start is paid 0, and that was the run: the same seed is not paid again for playing on', [none.paid, late.paid, late.already]);
+		// Loaded and Deepvein take the same road (a bad record is refused, a typed seed is practice, an empty run replays and pays its 0)
+		const others = []; for (const g of ['loaded', 'deepvein']) { const s0 = await seedOf('paybob', g); others.push([g, (await api('stars-earn', { game: g, seed: s0, acts: '!!' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: 'typed', acts: '' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: s0, acts: '' }, tok.paybob)).status]); }
+		A(others.every((x) => x[1] >= 400 && x[2] === 403 && x[3] === 200), 'Loaded and Deepvein are paid the same way: the server\'s seed and a record that replays; a bad record or a typed seed is not', others);
+		// CAPPED (the server cannot replay them: Inkwell needs its dictionary, Shadow Circuit the Pokemon data): begun with the
+		// server's seed, they report what they cleared, and are paid once a run, within a run's worth and a day's limit
+		const b0 = paidOut('paybob'), ik = await seedOf('paybob', 'inkwell');
+		const c1 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: 'xyz', cleared: 3, won: false }, tok.paybob), c2 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: '', cleared: 8, won: true }, tok.paybob);
+		A(c1.status === 200 && c1.paid === 3 * INK.STARS.PER_LEVEL && c2.paid === 0 && c2.already && paidOut('paybob') === b0 + 15, 'Inkwell, capped: a run begun with the server\'s seed reports 3 levels cleared and is paid 15, once (saying more of the same run afterwards pays nothing)', [c1.paid, c2.paid]);
+		const lies = [await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: 99, won: true }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: 2, won: true }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: -4 }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: 'my-own-seed', cleared: 8, won: true }, tok.paybob), await api('stars-earn', { game: 'shadowcircuit', seed: await seedOf('paybob', 'inkwell'), cleared: 24, won: true }, tok.paybob)];
+		A(lies.slice(0, 3).every((r) => r.status === 400) && lies[3].status === 403 && lies[4].status === 403 && paidOut('paybob') === b0 + 15, '99 levels, a win with 2 levels, a minus: not results of the game; a typed seed and another game\'s seed: practice. None is paid', lies.map((r) => r.status));
+		const whole = INK.LEVELS * INK.STARS.PER_LEVEL + INK.STARS.WIN; let got = 0, n = 0;
+		// (the server allows an account 30 of these requests a minute: the test stays under it)
+		for (let i = 0; i < DAY_RUNS + 3; i++) { const sdi = await seedOf('paycyd', 'inkwell'); await new Promise((res) => setTimeout(res, 3)); const r = await api('stars-earn', { game: 'inkwell', seed: sdi, cleared: 8, won: true }, tok.paycyd); got += r.paid || 0; }
+		A(n === 0 && got === DAY_RUNS * whole && row('starpay:paycyd').day.inkwell.n === DAY_RUNS * whole, `${DAY_RUNS + 3} whole Inkwell runs reported in a day: ${DAY_RUNS} are paid (${DAY_RUNS * whole} stars), the rest pay 0: the day's limit`, got);
+		const scs = await seedOf('paybob', 'shadowcircuit'), c3 = await api('stars-earn', { game: 'shadowcircuit', seed: scs, cleared: 24, won: true }, tok.paybob);
+		A(c3.paid === SC.LEVELS * SC.STARS.PER_LEVEL + SC.STARS.WIN && c3.paid === 60, 'Shadow Circuit, capped: a whole run reported is paid what a whole run is worth (60), no more', c3.paid);
+	}
 
 	// ---------- the census
 	for (const u of ['payann', 'paybob', 'paycyd']) {

@@ -186,20 +186,20 @@ try {
 		for (let i = 0; i < 40 && ph === 'play'; i++) ph = await G(t, step, 'worst');
 		A(ph === 'lost' && await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /Run over/.test(document.querySelector('.sr-over').textContent) && /needed/.test(document.querySelector('.sr-over').textContent)), 'out of digs under the target: the end screen', ph);
 		A(await t.ev(() => document.querySelectorAll('.b-cell.is-hid').length > 10 && document.querySelectorAll('.b-cell.is-gas').length >= 9), 'behind it the whole wall is shown: where the gas and the ore were');
-		A(await G(t, (g) => g.wallet()) === E.STARS.PER_LEVEL && await t.ev(() => /\+5/.test(document.getElementById('sr-over-stars').textContent) && document.getElementById('sr-over-wallet').textContent === '5'), 'the run pays 5 stars for its 1 cleared level, into the star wallet');
+		A(await G(t, (g) => g.wallet()) === 0 && await t.ev(() => { const e = document.getElementById('sr-over-stars'); return e.dataset.pay === 'guest' && e.textContent === 'sign in to earn (worth 5 ★)' && document.getElementById('sr-over-wallet').textContent === '0'; }), 'a guest\'s run pays no stars (they are earned on the account): the end says it was worth 5, and to sign in');
 		A(await t.has('.b-watch-replay') && await t.has('.b-copy') && await t.has('.b-again'), 'the end screen offers New Run, Watch replay, Copy replay link');
 		const list = await t.ev(() => JSON.parse(localStorage.getItem('magepunk_deepvein_replays_v1')));
 		const R = list && list[0] && E.replay(list[0].seed, list[0].actions);
 		A(list.length === 1 && R && R.phase === 'lost' && R.level === 2 && list[0].stars === 5, 'its replay is kept on this device, and replays to the same end');
 		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
-		A(!(await t.has('.b-continue')) && await G(t, (g) => g.wallet()) === 5 && await t.ev(() => /Runs 1/.test(document.querySelector('.sr-stats').textContent) && /Best dig [1-9]/.test(document.querySelector('.sr-stats').textContent)), 'a finished run is not offered again, is counted, and is paid only once');
+		A(!(await t.has('.b-continue')) && await G(t, (g) => g.wallet()) === 0 && await t.ev(() => /Runs 1/.test(document.querySelector('.sr-stats').textContent) && /Best dig [1-9]/.test(document.querySelector('.sr-stats').textContent)), 'a finished run is not offered again and is counted (a guest: still no stars)');
 		await t.click('.b-new'); await toShop(t);
 		await G(t, (g) => g.act({ t: 'next' }));
 		await G(t, (g) => g.toMenu());
 		await t.click('.b-new');
 		A(await t.has('.b-new-yes'), 'New Run over a run in progress asks first');
 		await t.click('.b-new-yes');
-		A(await G(t, (g) => g.wallet()) === 10 && (await view(t)).level === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_deepvein_replays_v1')).length) === 2, 'giving a run up pays the stars for the levels it cleared, and keeps its replay');
+		A(await G(t, (g) => g.wallet()) === 0 && (await view(t)).level === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_deepvein_replays_v1')).length) === 2, 'giving a run up ends it and keeps its replay (a guest: no stars)');
 		// a lamp-less end
 		await G(t, (g) => { const S = g.S; const gs = [...S.wall].map((c, i) => (c === '*' ? i : -1)).filter((i) => i >= 0); g.act({ t: 'dig', at: gs[0] }); g.act({ t: 'dig', at: gs[1] }); g.act({ t: 'dig', at: gs[2] }); });
 		A(await waitFor(() => t.has('.sr-over'), 3000) && await t.ev(() => /last lamp went out/.test(document.querySelector('.sr-over').textContent)), 'three gas tiles: the last lamp goes out, and the end screen says so');
