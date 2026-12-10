@@ -139,17 +139,19 @@ function pickModal() {
 	const V = ctx.V, body = h('div', 'gl-picks');
 	const myLine = E.teamOf(ctx.S), mineP = E.power(myLine, V.trainers, 0, V.tn);
 	body.appendChild(h('div', 'gl-label gl-mypower', `Your team's strength: <b id="gl-mypower">${mineP}</b>`));
-	if (V.boss) body.appendChild(h('div', 'gl-bossline', `BOSS level: whoever you pick fights <b>${V.boss} levels higher</b>. Beating it pays ${E.BOSS_COINS} more coins.`));
+	if (V.boss) body.appendChild(h('div', 'gl-bossline', `BOSS level: whoever you pick fights <b>${V.boss} levels higher</b>, as <b id="gl-bossrule">${esc(V.bossRule.name)}</b>: ${esc(V.bossRule.text)}. Beating it pays ${E.BOSS_COINS} more coins.`));
+	const br = V.boss ? V.bossRule.id : null;
 	options.list.forEach((o, i) => {
 		const card = h('div', 'bal-panel gl-pick');
 		card.appendChild(h('div', 'gl-pick-name', o.by ? esc(o.by) + "'s shadow" : 'House team ' + 'ABC'[i]));
 		const mons = h('div', 'gl-pick-mons');
 		const fb = E.lineBonus(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (their trainers raise them; yours may lower them)
-		const fr = E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (... and change them in the battle: theirs help, yours harm)
-		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>`)); });
+		const BR = E.bossRigs(br, myLine, o.foe);   // (on a boss level: the boss's rule, on both lines)
+		const fr = E.withBoss(E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn), BR.b);   // (... and change them in the battle: theirs help, yours harm)
+		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss + BR.lv[k]; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>`)); });
 		card.appendChild(mons);
 		{   // what THEIR trainers do to YOUR team (levels lowered, a status, damage): the reason to pick another
-			const n = new Map(); for (const r of E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn)) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
+			const n = new Map(); for (const r of E.withBoss(E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn), BR.a)) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
 			const low = E.lineBonus(myLine, [], [], o.foe, o.ft, o.fn).filter((x) => x < 0).length; if (low) n.set('Fights at a lower level', low);
 			if (n.size) card.appendChild(h('div', 'gl-pick-hex', 'To your team: ' + [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
 		}
@@ -293,6 +295,7 @@ function render(V) {
 	if (L && !anim) el.right.appendChild(h('div', 'bal-panel gl-info', `<b id="gl-last">${L.win ? 'Won' : 'Lost'} level ${L.level}${L.boss ? ' (boss)' : ''}</b>against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}: ${L.foe.map((u) => esc(E.mon(u.r).name) + (u.lv > 1 ? ' ' + stars(u.lv) : '')).join(', ')} <span class="bal-muted">(${L.turns} ${L.turns === 1 ? 'turn' : 'turns'})</span><div class="bal-t-money" id="gl-pay">+${L.coins} coins${L.pay.map((x) => ' · ' + esc(E.trainer(x[0]).name) + ' +' + x[1]).join('')}${L.healed ? ' · Nurse Joy gave back a heart' : ''}${L.joined ? ' · Silver took their ' + esc(E.mon(L.joined.r).name) : ''}${L.trained != null ? ' · the Day-Care trained a monster' : ''}</div>`));
 	if (L && !anim && L.report) el.right.appendChild(h('div', 'bal-panel gl-info gl-report', reportHtml(L)));
 	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info', `<b>How a fight goes</b>It is a Poketactica battle: both teams are set down on a small arena and the computer plays each of them. 6 of a team are on the board at a time; the rest come on as room is made. The third level of every set is a boss.`));
+	if (V.phase === 'shop') el.right.appendChild(h('div', 'bal-panel gl-info gl-bosscard' + (V.boss ? ' is-now' : ''), `<b>${V.boss ? 'The boss' : "This set's boss"}: <span id="gl-bossname">${esc(V.bossRule.name)}</span></b>${esc(V.bossRule.text)}. <span class="bal-muted">Whoever you pick on the boss level fights by this, ${E.bossBonus(V.set * E.PER_SET)} levels higher.</span>`));
 }
 
 // what each monster did in the last fight: damage dealt (a bar against the fight's best), foes knocked out, whether it fell
@@ -319,7 +322,7 @@ function renderFight() {
 		el.mid.innerHTML = '';
 		el.mid.append(anim.head, anim.box, anim.note, anim.acts);
 	}
-	anim.head.innerHTML = anim.done ? `<span class="gl-result ${L.win ? 'bal-t-green' : 'bal-t-red'}" id="gl-result">${L.win ? 'You win!' : 'You lose'}</span>` : `Level ${L.level}${L.boss ? ' · <span class="bal-t-red">BOSS +' + L.boss + ' levels</span>' : ''} · your team (blue) against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}`;
+	anim.head.innerHTML = anim.done ? `<span class="gl-result ${L.win ? 'bal-t-green' : 'bal-t-red'}" id="gl-result">${L.win ? 'You win!' : 'You lose'}</span>` : `Level ${L.level}${L.boss ? ' · <span class="bal-t-red">BOSS +' + L.boss + ' levels' + (L.br ? ' · ' + esc(E.bossRuleById(L.br).name) + ': ' + esc(E.bossRuleById(L.br).text) : '') + '</span>' : ''} · your team (blue) against ${L.by ? esc(L.by) + "'s shadow" : 'a house team'}`;
 	anim.note.textContent = anim.done ? '' : anim.ready ? 'The computer plays both teams.' : 'Opening the battlefield…';
 	anim.acts.style.visibility = anim.done ? 'hidden' : '';
 }
@@ -374,7 +377,7 @@ ctx = await startSolo({
 		E.setData({ species, abilities, extra, moves, shapes, abilityShapes }, rows, E.ROSTER_VERSION);
 	},
 	howTo: () => `
-		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher, and beating it pays ${E.BOSS_COINS} more coins.</li>
+		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher and by a <b>rule of its own</b> (your monsters walk less, its first monster has twice the HP ...), and beating it pays ${E.BOSS_COINS} more coins. A set's boss is shown from the set's first shop, so you can build for it.</li>
 		<li>Buy monsters from the shop and line them up. You start with 3 places and get 1 more each set, up to ${E.SLOTS}. Six of a team are on the board at a time; the rest wait in reserve and come on as room is made.</li>
 		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
