@@ -454,6 +454,12 @@ try {
 			return P.hand[0];
 		});
 		await t.click(`.rp-card[data-card="${red}"]`);
+		{   // SEE IT BEFORE YOU DO IT (polish step 6): the white card over Beeza's red would make Sky, her Healing Sting's banner
+			const at = await t.page.evaluate(() => { const r = document.querySelector('.rp-sym[data-sym="a0:0"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+			await t.page.mouse.move(at.x - 60, at.y - 60); await t.page.mouse.move(at.x, at.y, { steps: 4 }); await sleep(150);
+			const tip = await t.page.evaluate(() => { const b = document.querySelector('.rp-outcome'); return b ? { text: b.textContent, blend: b.dataset.blend } : null; });
+			A(tip && tip.blend === 'Sky' && /Turns on Healing Sting/.test(tip.text), 'the pointer over Beeza\'s red with the white card picked: it would be Sky, and that turns on Healing Sting', tip);
+		}
 		await t.click('.rp-sym[data-sym="a0:0"]');
 		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 3 && /None/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)) && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted Sky (white over her red): Healing Sting asks which of my 2 wiped-out Pets to heal, or none (rev 7: any painter may be healed, so it is asked)');
 		// A POWER IS SHOWN (polish step 5): the Pet's card, big, with the power's name and what it says; it takes no clicks
@@ -494,6 +500,56 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- SEE IT BEFORE YOU DO IT (polish step 6): what the swatch under the pointer would become
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		const at = (q) => t.page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, q);
+		A(await t.page.evaluate(() => window.__rpets.outcome('a0', 0) === null), 'nothing picked: there is nothing to foresee');
+		// a card that makes a blend with a Canvas spot, and one that clashes, put in my hand (Furball is green + blue)
+		const set = await t.page.evaluate(() => {
+			const g = window.__rpets, S = g.M.S, R = g.R, P = R.playerOf(S, 'a'), take = (c) => { const id = P.deck.find((x) => S.cards[x].c === c) || P.hand.find((x) => S.cards[x].c === c); if (P.deck.includes(id)) { P.deck.splice(P.deck.indexOf(id), 1); P.hand.push(id); } return id; };
+			const cs = R.view(S, 'a').pets.a1.colors, yellow = take('Y'), orange = take('O'), red = take('R');
+			g.refresh();
+			return { cs, yellow, orange, red };
+		});
+		A(set.cs.join('') === 'GB', 'Furball is green + blue', set.cs);
+		// yellow over her green: yellow + blue = Green, a Canvas spot
+		await t.click(`.rp-card[data-card="${set.yellow}"]`);
+		const s0 = await at('.rp-sym[data-sym="a1:0"]');
+		await t.page.mouse.move(s0.x + 90, s0.y - 90); await t.page.mouse.move(s0.x, s0.y, { steps: 5 }); await sleep(150);
+		const good = await t.page.evaluate(() => { const g = window.__rpets, b = document.querySelector('.rp-outcome'), o = g.outcome('a1', 0), m = g.R.mix('Y', 'B', g.view().opts, g.view().rev); if (!b) return { none: true, o }; const r = b.getBoundingClientRect(), s = document.querySelector('.rp-sym[data-sym="a1:0"]').getBoundingClientRect(); return { o, mix: [m.name, m.cs], text: b.textContent, blend: b.dataset.blend, cls: b.className, dots: b.querySelectorAll('.rp-out-mix .rp-dot svg.rp-shape').length, pe: getComputedStyle(b).pointerEvents, inWin: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, clear: r.bottom <= s.top || r.top >= s.bottom, would: [...document.querySelectorAll('.rp-cspot.is-would')].map((e) => e.dataset.spot), n: g.view().n }; });
+		A(!good.none && good.o.name === good.mix[0] && good.blend === good.mix[0] && good.o.spots.join() === good.mix[1].join() && good.o.spots.join() === 'G' && !good.o.wipe, 'yellow over Furball\'s green: it is foreseen as the rules would mix it (yellow + blue, the green spot)', good);
+		A(/could go to the/.test(good.text) && /green/.test(good.text) && good.dots === 2 && /good/.test(good.cls) && good.would.join() === 'G', 'the bubble shows the 2 swatches and the blend, says it could go to the green spot, and that spot lights up on the Canvas', good);
+		A(good.pe === 'none' && good.inWin && good.clear, 'the bubble takes no clicks, is on the screen, and does not cover the swatch', good);
+		// the pointer leaves: it goes; nothing was played by looking
+		await t.page.mouse.move(40, 420, { steps: 3 }); await sleep(120);
+		A(await t.page.evaluate((n) => !document.querySelector('.rp-outcome') && !document.querySelector('.rp-cspot.is-would') && window.__rpets.view().n === n, good.n), 'the pointer moves off: the bubble and the lit spot go; looking played nothing');
+		// orange over her green: orange + blue clash
+		await t.click(`.rp-card[data-card="${set.orange}"]`);
+		await t.page.mouse.move(s0.x + 90, s0.y - 90); await t.page.mouse.move(s0.x, s0.y, { steps: 5 }); await sleep(150);
+		const bad = await t.page.evaluate(() => { const b = document.querySelector('.rp-outcome'), o = window.__rpets.outcome('a1', 0); return b ? { o, text: b.textContent, cls: b.className, would: document.querySelectorAll('.rp-cspot.is-would').length } : { none: true, o }; });
+		A(!bad.none && bad.o.wipe && /wipe/.test(bad.cls) && /wiped out/.test(bad.text) && /Clash/.test(bad.text) && bad.would === 0, 'orange over her green (orange + blue clash): the bubble warns that Furball would be wiped out, and no spot lights', bad);
+		// red over her blue: green + red clash too; red over her green: red + blue, a blend with no spot (Magenta)
+		await t.click(`.rp-card[data-card="${set.red}"]`);
+		await t.page.mouse.move(s0.x + 90, s0.y - 90); await t.page.mouse.move(s0.x, s0.y, { steps: 5 }); await sleep(150);
+		const none = await t.page.evaluate(() => { const b = document.querySelector('.rp-outcome'), o = window.__rpets.outcome('a1', 0); return b ? { o, text: b.textContent, blend: b.dataset.blend } : { none: true, o }; });
+		A(!none.none && !none.o.wipe && (none.o.spots.length ? /could go to/.test(none.text) : /No Canvas spot/.test(none.text)) && none.blend === none.o.name, 'red over her green: the bubble names the blend (' + (none.blend || '?') + ') and says whether a Canvas spot is that blend', none);
+		await t.page.mouse.move(40, 420, { steps: 3 });
+		await t.key('KeyX', 150);
+		// in a drag: the swatch aimed at says it
+		const c0 = await at(`.rp-card[data-card="${set.yellow}"]`);
+		await t.page.mouse.move(c0.x, c0.y); await t.page.mouse.down(); await t.page.mouse.move(s0.x, s0.y, { steps: 8 }); await sleep(150);
+		A(await t.page.evaluate(() => { const b = document.querySelector('.rp-outcome'); return !!b && b.dataset.sym === 'a1:0' && document.querySelector('.rp-cspot[data-spot="G"]').classList.contains('is-would'); }), 'in a drag: the swatch aimed at says what it would become');
+		await t.page.mouse.move(40, 420, { steps: 4 }); await t.page.mouse.up(); await sleep(200);
+		A(await t.page.evaluate(() => !document.querySelector('.rp-outcome') && !document.querySelector('.rp-cspot.is-would')), 'the drag let go on nothing: the bubble goes with it');
+		// the keyboard: the swatch the ring is on says it
+		await t.walkTo((f) => f.card === set.yellow); await t.key('KeyZ', 200);
+		A(await t.walkTo((f) => f.sym === 'a1:0' && f.target), 'the keyboard ring reaches Furball\'s green with the yellow card picked');
+		A(await t.page.evaluate(() => { const b = document.querySelector('.rp-outcome'); return !!b && b.dataset.sym === 'a1:0' && /could go to the/.test(b.textContent) && b.getAttribute('role') === 'status'; }), 'the swatch the ring is on says what it would become (keyboard and controller see it too)');
+		A(!t.errors.length, 'see it before you do it: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- DRAG AND AIM (polish step 5): a card dragged onto a swatch paints it, an arrow of the paint follows
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });

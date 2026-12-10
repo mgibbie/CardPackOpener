@@ -242,6 +242,60 @@ function nextShow() {
 	setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); nextShow(); }, 240); }, showMs());
 }
 
+// SEE IT BEFORE YOU DO IT (owner, 2026-12-10, polish step 6). With a card picked (or a swatch about to be thrown), the
+// swatch under the pointer, the one aimed at in a drag, or the one the keyboard ring is on, says what would come of it:
+// the 2 swatches the Pet would have and the blend they make, then what that means: the Canvas spot it could go to (which
+// lights up on the Canvas), none, or a wipe-out; and the powers of the Pet that blend would turn on or off.
+// It is told from what is on the table (R.mix and the banners on the Pet's card), so it says "would": a power in play
+// (a force field, a Newspaper) can still change what happens.
+/** What painting / throwing the held color onto swatch k of Pet uid would make: null if nothing is held. */
+function outcomeOf(V, uid, k) {
+	const pv = V.pets[uid], me = V.players.find((p) => p.seat === V.me);
+	const held = sel && sel.k === 'card' ? ((me && me.hand || []).find((c) => c.id === sel.card) || {}).c : sel && sel.k === 'throw' && V.pets[sel.from] ? V.pets[sel.from].colors[sel.slot] : null;
+	if (!pv || !held || held === 'N') return null;
+	const cs = pv.colors.slice(); cs[k] = held;
+	const m = R.mix(cs[0], cs[1], V.opts, V.rev), key = R.blendKey(cs[0], cs[1]);
+	const hits = (b) => !b || (b.length === 1 ? m.c === b && !m.wipe : b === key);
+	const on = [], off = [];
+	if (!m.wipe) for (const x of pv.powers || []) { if (!x.banner) continue; if (hits(x.banner) && !x.on) on.push(x.name); else if (!hits(x.banner) && x.on) off.push(x.name); }
+	return { uid, k, held, cs, wipe: !!m.wipe, name: m.name, hex: m.hex, spots: m.wipe ? [] : m.cs, on, off, throwing: sel.k === 'throw', mine: isAlly(V, pv.owner), pet: pv.name };
+}
+let outcomeFor = null;
+function hideOutcome() {
+	outcomeFor = null;
+	const b = document.querySelector('.rp-outcome'); if (b) b.remove();
+	for (const e of document.querySelectorAll('.rp-cspot.is-would')) e.classList.remove('is-would');
+}
+function showOutcome(sym) {
+	if (!sym || !sym.isConnected || !sym.dataset.sym) { hideOutcome(); return; }
+	if (outcomeFor === sym.dataset.sym && document.querySelector('.rp-outcome')) return;
+	const V = V_(), [uid, ks] = sym.dataset.sym.split(':'), o = V && outcomeOf(V, uid, +ks);
+	hideOutcome();
+	if (!o) return;
+	outcomeFor = sym.dataset.sym;
+	const sw = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}">${shapeSvg(c, 12)}</span>`;
+	const what = o.wipe ? `<div class="rp-out-line bad">💥 A clash: ${esc(o.pet)} would be wiped out</div>`
+		: o.spots.length ? `<div class="rp-out-line good">➜ It could go to the ${o.spots.map((c) => cword(CH[c], CN[c])).join(' or ')} spot</div>`
+			: '<div class="rp-out-line">No Canvas spot is that blend</div>';
+	const b = h('div', 'rp-outcome' + (o.wipe ? ' wipe' : o.spots.length ? ' good' : ''), `<div class="rp-out-mix">${sw(o.cs[0])}<i>+</i>${sw(o.cs[1])}<i>=</i><b style="--c:${esc(o.hex || '#888')}">${esc(o.wipe ? 'Clash!' : o.name || '?')}</b></div>${what}${o.on.map((n) => `<div class="rp-out-line pow">⚡ Turns on ${esc(n)}</div>`).join('')}${o.off.map((n) => `<div class="rp-out-line">Turns off ${esc(n)}</div>`).join('')}`);
+	b.dataset.sym = outcomeFor; b.dataset.blend = o.wipe ? 'wipe' : o.name || ''; b.setAttribute('role', 'status');
+	document.body.appendChild(b);
+	// (above the swatch, or under it when there is no room above; kept on the screen)
+	const r = sym.getBoundingClientRect(), w = b.offsetWidth, hh = b.offsetHeight;
+	const x = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)), above = r.top - hh - 12 >= 4;
+	b.style.left = x + 'px'; b.style.top = (above ? r.top - hh - 12 : r.bottom + 12) + 'px'; b.classList.toggle('under', !above);
+	for (const c of o.spots) { const spot = document.querySelector(`.rp-cspot[data-spot="${c}"]`); if (spot) spot.classList.add('is-would'); }
+}
+/** The swatch a pointer over this element would act on: a glowing swatch, or the nearest one of a glowing Pet. */
+function symUnder(el, x, y) {
+	if (!el || !el.closest) return null;
+	const s = el.closest('.rp-sym.is-target'); if (s) return s;
+	const pet = el.closest('.rp-pet.is-target'); if (!pet) return null;
+	let best = null, bd = 1e9; for (const q of pet.querySelectorAll('.rp-sym.is-target')) { const r = q.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y); if (d < bd) { bd = d; best = q; } }
+	return best;
+}
+addEventListener('pointermove', (e) => { if (drag || e.pointerType === 'touch') return; const s = sel ? symUnder(e.target, e.clientX, e.clientY) : null; if (s) showOutcome(s); else if (outcomeFor) hideOutcome(); }, true);
+
 // DRAG AND AIM (owner, 2026-12-10). A card is dragged from the hand onto a swatch to paint it; a painted swatch is
 // dragged onto a Rival's swatch to throw it; a Pet is dragged onto its Canvas spot to move it. An arrow of the paint
 // follows the pointer and the places it can go glow. It is the same play as picking and then clicking (which still
@@ -292,7 +346,7 @@ function dragMove(e) {
 	const src = dragSrcEl(drag), r = src && src.getBoundingClientRect();
 	const x0 = r ? r.left + r.width / 2 : drag.x0, y0 = r ? r.top + r.height / 2 : drag.y0, x1 = e.clientX, y1 = e.clientY;
 	const t = aimAt(x1, y1);
-	if (t !== drag.target) { if (drag.target) drag.target.classList.remove('is-aim'); if (t) t.classList.add('is-aim'); drag.target = t; }
+	if (t !== drag.target) { if (drag.target) drag.target.classList.remove('is-aim'); if (t) t.classList.add('is-aim'); drag.target = t; if (t && t.classList.contains('rp-sym')) showOutcome(t); else hideOutcome(); }
 	// the arrow: a curve from the thing dragged to the pointer, lifted in the middle, its head along the curve's end
 	// (it bows to one side of the straight line, the upper side, or the left when the line is upright)
 	const len = Math.hypot(x1 - x0, y1 - y0) || 1, bow = Math.min(110, len * 0.24), nx = -(y1 - y0) / len, ny = (x1 - x0) / len, side = ny < -0.05 || (Math.abs(ny) <= 0.05 && nx < 0) ? 1 : -1;
@@ -308,7 +362,7 @@ function dragUp(e) {
 	if (!drag || (e.pointerId !== drag.pid && e.type !== 'blur')) return;
 	const d = drag; drag = null;
 	const s = document.querySelector('.rp-aim'); if (s) s.style.display = 'none';
-	document.body.classList.remove('rp-dragging');
+	document.body.classList.remove('rp-dragging'); hideOutcome();
 	if (!d.on) return;   // (it never left where it was pressed: a click, handled as one)
 	dragEndedAt = Date.now();
 	const t = e.type === 'pointerup' ? aimAt(e.clientX, e.clientY) : null;
@@ -618,6 +672,7 @@ function fitHand() {
 }
 addEventListener('resize', () => { fitCanvas(); fitHand(); });
 function render(V) {
+	hideOutcome();
 	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0;
 	app.innerHTML = '';
 	const right = [];
@@ -1147,7 +1202,7 @@ function startSpectating() {
 // ------------------------------------------------------------------ keyboard + controller + focus ring
 let focusSel = null;
 const navEls = (root = document) => { const m = document.querySelector('.rp-modal-bg'); const base = m || root; return [...base.querySelectorAll('button:not([disabled]), .rp-sym.is-target, .rp-sym.is-src')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !e.closest('[hidden]') && !e.closest('#mp-topbar'); }); };
-function setFocus(el) { for (const e of document.querySelectorAll('[data-focus]')) e.removeAttribute('data-focus'); if (!el) return; el.setAttribute('data-focus', ''); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); focusSel = keyOf(el); }
+function setFocus(el) { for (const e of document.querySelectorAll('[data-focus]')) e.removeAttribute('data-focus'); if (!el) { hideOutcome(); return; } el.setAttribute('data-focus', ''); { const s = el.classList.contains('rp-sym') && el.classList.contains('is-target') ? el : el.classList.contains('is-target') && el.querySelectorAll ? (el.querySelectorAll('.rp-sym.is-target').length === 1 ? el.querySelector('.rp-sym.is-target') : null) : null; if (s) showOutcome(s); else hideOutcome(); } el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); focusSel = keyOf(el); }
 const keyOf = (el) => (el.dataset.sym ? `.rp-sym[data-sym="${el.dataset.sym}"]` : el.dataset.card ? `.rp-card[data-card="${el.dataset.card}"]` : el.dataset.uid ? `[data-uid="${el.dataset.uid}"]` : el.dataset.spot != null ? `.rp-open[data-spot="${el.dataset.spot}"]` : el.className.split(' ').find((c) => c.startsWith('b-')) ? '.' + el.className.split(' ').find((c) => c.startsWith('b-')) : null);
 function focusEl(q) { const el = q && document.querySelector(q); if (el) setFocus(el); }
 function focusFirst(root) { if (!padUsed) return; const els = navEls(root || document); if (els.length) setFocus(els[0]); }
@@ -1179,7 +1234,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
