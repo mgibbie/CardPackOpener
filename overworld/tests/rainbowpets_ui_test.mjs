@@ -456,6 +456,10 @@ try {
 		await t.click(`.rp-card[data-card="${red}"]`);
 		await t.click('.rp-sym[data-sym="a0:0"]');
 		A(await waitFor(() => t.has('.rp-choice-bg'), 3000) && (await t.page.evaluate(() => document.querySelectorAll('.rp-choice-bg .b-choose').length)) === 3 && /None/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)) && /Healing Sting/.test(await t.page.evaluate(() => document.querySelector('.rp-choice-bg').textContent)), 'Beeza painted Sky (white over her red): Healing Sting asks which of my 2 wiped-out Pets to heal, or none (rev 7: any painter may be healed, so it is asked)');
+		// A POWER IS SHOWN (polish step 5): the Pet's card, big, with the power's name and what it says; it takes no clicks
+		const show = await t.page.evaluate(() => { const s = document.querySelector('.rp-showcase'); if (!s) return null; const im = s.querySelector('.rp-show-card'), cs = getComputedStyle(s); return { uid: s.dataset.uid, text: s.textContent, img: !!im && /pets\/p1\.webp/.test(im.src), w: im ? im.offsetWidth : 0, pe: cs.pointerEvents, z: +cs.zIndex, role: s.getAttribute('role'), toast: !!document.querySelector('.rp-toast:not([hidden])') }; });
+		A(show && show.uid === 'a0' && /Healing Sting/.test(show.text) && /Beeza/.test(show.text) && show.img && show.w >= 150 && show.pe === 'none' && show.z < 50 && show.role === 'status', 'the power is shown: Beeza\'s card comes up big with "Healing Sting" and what it says; it takes no clicks and lies under the question', show);
+		A(await waitFor(() => t.page.evaluate(() => !document.querySelector('.rp-showcase')), 5000), 'and it goes by itself');
 		await t.key('KeyX', 200);
 		A(await t.has('.rp-choice-bg'), 'X does not dismiss the question');
 		A(await t.walkTo((f) => /b-choose-1/.test(f.cls)), 'the keyboard ring reaches the second answer');
@@ -490,6 +494,68 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- DRAG AND AIM (polish step 5): a card dragged onto a swatch paints it, an arrow of the paint follows
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		const mid = (q) => t.page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, q);
+		const plan = await t.page.evaluate(() => { const g = window.__rpets, S = g.M.S, a = g.R.legal(S, 'a').find((x) => x.t === 'paint'); return { card: a.card, sym: a.pet + ':' + a.slot, pet: a.pet, slot: a.slot, c: S.cards[a.card].c, hex: g.R.COLOR_HEX[S.cards[a.card].c] }; });
+		const from = await mid(`.rp-card[data-card="${plan.card}"]`);
+		await t.page.mouse.move(from.x, from.y); await t.page.mouse.down();
+		await t.page.mouse.move(from.x - 3, from.y - 3);
+		A(await t.page.evaluate(() => { const d = window.__rpets.drag; return !!d && !d.on && !window.__rpets.sel; }), 'a press that has not moved is not a drag yet');
+		await t.page.mouse.move(from.x - 120, from.y - 160, { steps: 6 });
+		const mid1 = await t.page.evaluate((plan) => { const g = window.__rpets, a = document.querySelector('.rp-aim'), cs = a && getComputedStyle(a); return { drag: g.drag, sel: g.sel, shown: !!a && cs.display !== 'none', pe: cs && cs.pointerEvents, paint: a && a.style.getPropertyValue('--c'), d: a && a.querySelector('.rp-aim-paint').getAttribute('d'), head: a && a.querySelector('.rp-aim-head').getAttribute('points').split(' ').length, glow: document.querySelector(`.rp-sym[data-sym="${plan.sym}"]`).classList.contains('is-target'), onTarget: a && a.classList.contains('on-target'), body: document.body.classList.contains('rp-dragging') }; }, plan);
+		A(mid1.drag && mid1.drag.on && mid1.drag.kind === 'card' && mid1.sel && mid1.sel.card === plan.card && mid1.glow, 'dragged 10px or more: the card is picked and the swatches it can paint glow', mid1);
+		A(mid1.shown && mid1.pe === 'none' && mid1.paint === plan.hex && /^M[\d.]+ [\d.]+Q/.test(mid1.d) && mid1.head === 3 && !mid1.onTarget && mid1.body, 'an arrow of that paint runs from the card to the pointer (a curve with a head; it takes no clicks)', mid1);
+		const to = await mid(`.rp-sym[data-sym="${plan.sym}"]`);
+		await t.page.mouse.move(to.x, to.y, { steps: 8 });
+		A(await t.page.evaluate((plan) => document.querySelector(`.rp-sym[data-sym="${plan.sym}"]`).classList.contains('is-aim') && document.querySelector('.rp-aim').classList.contains('on-target') && document.querySelectorAll('.is-aim').length === 1, plan), 'over a swatch it can paint: that swatch (and no other) is aimed at, and the arrow is whole');
+		await t.page.mouse.up(); await sleep(400);
+		const done = await t.page.evaluate((plan) => { const g = window.__rpets, V = g.view(), a = document.querySelector('.rp-aim'); return { used: !!V.used.paint, color: V.pets[plan.pet].colors[plan.slot], inHand: V.players[0].hand.some((c) => c.id === plan.card), arrow: !!a && getComputedStyle(a).display !== 'none', drag: g.drag, sel: g.sel, body: document.body.classList.contains('rp-dragging') }; }, plan);
+		A(done.used && done.color === plan.c && !done.inHand && !done.arrow && !done.drag && !done.sel && !done.body, 'let go on it: the swatch is painted with that card, and the arrow is gone', done);
+		// let go on nothing: nothing is played
+		await start(t); await sleep(400);
+		const plan2 = await t.page.evaluate(() => { const g = window.__rpets, a = g.R.legal(g.M.S, 'a').find((x) => x.t === 'paint'); return { card: a.card, n: g.view().n }; });
+		const f2 = await mid(`.rp-card[data-card="${plan2.card}"]`);
+		await t.page.mouse.move(f2.x, f2.y); await t.page.mouse.down(); await t.page.mouse.move(40, 420, { steps: 8 }); await t.page.mouse.up(); await sleep(300);
+		const miss = await t.page.evaluate(() => { const g = window.__rpets, V = g.view(), a = document.querySelector('.rp-aim'); return { n: V.n, used: V.used, sel: g.sel, arrow: !!a && getComputedStyle(a).display !== 'none', targets: document.querySelectorAll('.is-target').length }; });
+		A(miss.n === plan2.n && !miss.used.paint && !miss.sel && !miss.arrow && miss.targets === 0, 'a card dragged and let go on nothing: nothing is played, nothing stays picked', miss);
+		// a plain click still picks (the keyboard, a controller and a tap play as before)
+		await t.click(`.rp-card[data-card="${plan2.card}"]`);
+		A(await t.page.evaluate((id) => { const g = window.__rpets; return !!g.sel && g.sel.card === id && !g.drag; }, plan2.card), 'a click on a card still picks it');
+		await t.key('KeyX', 150);
+		// a Pet dragged onto its Canvas spot moves there
+		const pet = await mid('.rp-pet[data-uid="a0"]');
+		await t.page.mouse.move(pet.x, pet.y + 20); await t.page.mouse.down(); await t.page.mouse.move(pet.x, pet.y - 60, { steps: 4 });
+		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && window.__rpets.drag.kind === 'pet'), 'Sunset dragged: her orange spot on the Canvas glows');
+		const spot = await mid('.rp-cspot[data-spot="O"]');
+		await t.page.mouse.move(spot.x, spot.y, { steps: 8 });
+		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-aim')), 'over the spot: it is aimed at');
+		await t.page.mouse.up(); await sleep(400);
+		A(await t.page.evaluate(() => { const V = window.__rpets.view(); return V.canvas.O.join() === 'a0' && !!V.used.move; }), 'let go on it: Sunset moves to the orange spot');
+		// the log: a line about a color starts with its swatch
+		await t.page.evaluate(async () => { const g = window.__rpets, a = g.R.legal(g.M.S, 'a').find((x) => x.t === 'paint'); await g.act(a); });
+		await sleep(300);
+		A(await t.page.evaluate(() => { const l = [...document.querySelectorAll('.rp-feed .rp-line')]; return l.length >= 2 && l.some((x) => x.classList.contains('t-paint') && !!x.querySelector('.rp-dot svg.rp-shape')) && l.some((x) => x.classList.contains('t-move') && !x.querySelector('.rp-dot')); }), 'the log: the line of a paint starts with that swatch (its color and shape); a move has none');
+		A(!t.errors.length, 'drag and aim: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// a finger: the same drag on a phone
+	{
+		const t = await open({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+		await t.ready(); await start(t); await sleep(400);
+		const plan = await t.page.evaluate(() => { const g = window.__rpets, S = g.M.S, a = g.R.legal(S, 'a').find((x) => x.t === 'paint'); const r = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }; return { card: a.card, pet: a.pet, slot: a.slot, c: S.cards[a.card].c, from: r(`.rp-card[data-card="${a.card}"]`), ta: getComputedStyle(document.querySelector(`.rp-card[data-card="${a.card}"]`)).touchAction }; });
+		const cdp = await t.page.createCDPSession(), touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+		await touch('touchStart', plan.from.x, plan.from.y);
+		for (let i = 1; i <= 5; i++) await touch('touchMove', plan.from.x, plan.from.y - i * 12);
+		const to = await t.page.evaluate((plan) => { const b = document.querySelector(`.rp-sym[data-sym="${plan.pet}:${plan.slot}"]`).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, on: !!window.__rpets.drag && window.__rpets.drag.on }; }, plan);
+		for (let i = 1; i <= 6; i++) await touch('touchMove', plan.from.x + (to.x - plan.from.x) * i / 6, plan.from.y - 60 + (to.y - (plan.from.y - 60)) * i / 6);
+		await touch('touchEnd', to.x, to.y); await sleep(500);
+		const done = await t.page.evaluate((plan) => { const V = window.__rpets.view(); return { used: !!V.used.paint, color: V.pets[plan.pet].colors[plan.slot] }; }, plan);
+		A(plan.ta === 'none' && to.on && done.used && done.color === plan.c, 'a finger drags a card onto a swatch the same way (the card does not scroll the page under the finger)', { ta: plan.ta, on: to.on, done });
+		await t.ctx.close();
+	}
 	// ---------------- THE PAINT STAYS (owner, 2026-12-10: "paint splats can start to fade after 10 seconds")
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });

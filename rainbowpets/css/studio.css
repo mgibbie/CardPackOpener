@@ -100,7 +100,8 @@ body[data-mood="over"] { --c1: #8d8799; --c2: #a39db0; --c3: #a39db0; --c4: #8d8
 .rp-act.used b { color: #fff; }
 .rp-act.idle { opacity: .55; }
 .rp-hint { color: var(--ink); text-shadow: none; font-weight: 600; }
-.rp-hint:not(:empty) { justify-self: start; line-height: 1.3; background: linear-gradient(transparent 52%, var(--mark) 52%) 0 0 / 100% 1.3em; padding: 0 6px; }   /* (a marker line under each line of it) */
+.rp-hint:not(:empty) { justify-self: start; line-height: 1.35; }
+.rp-hint span { background: linear-gradient(transparent 52%, var(--mark) 52%); padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* (a marker line under each line of it, as long as its words) */
 /* the log, the guide, a Pet being read */
 .rp-info { font-size: 16px; line-height: 1.3; font-weight: 400; }
 .rp-info h4 { font-weight: 700; font-size: 23px; }
@@ -139,7 +140,7 @@ body[data-mood="over"] { --c1: #8d8799; --c2: #a39db0; --c3: #a39db0; --c4: #8d8
 	.rp-seatname { padding: 0 7px; border-width: 1.5px; box-shadow: 0 1px 0 var(--ink); } .rp-counts { border-width: 1.5px; padding: 0 6px; font-size: 13px; gap: 5px; }
 	.rp-rivals .rp-board, .rp-panel.rp-board { border-width: 2px; box-shadow: 0 3px 0 rgba(31, 27, 46, .9); }
 	.rp-me .rp-act { font-size: 12px; padding: 2px 8px; } .rp-me .rp-hint { font-size: 14px; }
-	.rp-hint:not(:empty) { display: table; margin: 0 auto; }
+	.rp-hint:not(:empty) { text-align: center; }
 	.rp-menu .btn { font-size: 23px; padding: 12px 10px; }
 }
 .rp-board.is-turn { box-shadow: 0 5px 0 rgba(31, 27, 46, .9), 0 0 0 4px var(--mark); }
@@ -163,3 +164,39 @@ body[data-mood="over"] { --c1: #8d8799; --c2: #a39db0; --c3: #a39db0; --c4: #8d8
 @keyframes rp-stain-in { from { scale: .2; opacity: 0; } to { scale: 1; opacity: .94; } }
 @keyframes rp-stain-out { from { opacity: .94; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rp-stain { animation: rp-stain-out var(--fade, 20s) linear both; animation-delay: calc(var(--hold, 10s) - var(--age, 0s)); } }
+
+/* ---------------- DRAG AND AIM (main.js): the arrow of paint from what is dragged to the pointer */
+.rp-hand .rp-card, .rp-sym.is-src, .rp-pet.can-go { touch-action: none; }
+#app img { -webkit-user-drag: none; }
+.rp-aim { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 46; pointer-events: none; display: none; overflow: visible; }
+.rp-aim path { fill: none; stroke-linecap: round; }
+.rp-aim .rp-aim-ink { stroke: var(--ink); stroke-width: 17; }
+.rp-aim .rp-aim-paint { stroke: var(--c, #fff); stroke-width: 10; stroke-dasharray: 4 18; }
+.rp-aim .rp-aim-head { fill: var(--c, #fff); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.rp-aim.on-target .rp-aim-paint { stroke-dasharray: none; }
+.rp-aim:not(.on-target) { opacity: .8; }
+body.rp-dragging, body.rp-dragging * { cursor: grabbing !important; }
+.rp-hand .rp-card, .rp-sym.is-src, .rp-pet.can-go { cursor: grab; }
+.rp-sym.is-aim { scale: 1.35; box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--go), 0 0 18px var(--go); animation: none; z-index: 6; }
+.rp-chip.is-aim, .rp-open.is-aim { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--go); }
+.rp-cspot.is-aim { box-shadow: 0 0 0 4px var(--ink), 0 0 0 9px var(--go), 0 0 26px var(--go); animation: none; }
+/* cards and Pets lift a little under the pointer */
+@media (hover: hover) { .rp-pet.rp-nav:hover { translate: 0 -3px; filter: brightness(1.04); } }
+.rp-pet { transition: transform .12s ease, box-shadow .12s ease, translate .12s ease, filter .12s ease; }
+
+/* ---------------- A POWER IS SHOWN (main.js showcase): the Pet's card, big, with the power's name on a brush stroke */
+.rp-showcase { position: fixed; left: 50%; top: 46%; translate: -50% -50%; z-index: 48;   /* (under a question the power asks: that says its name itself) */ pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: rp-show-in .32s cubic-bezier(.2, 1.5, .4, 1) both; }
+.rp-showcase.out { animation: rp-show-out .24s ease-in both; }
+.rp-show-card { width: min(250px, 46vw, 36vh); height: auto; border-radius: 14px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink), 0 0 0 10px color-mix(in srgb, var(--hue) 55%, transparent), 0 22px 40px rgba(31, 27, 46, .35); rotate: -2deg; background: var(--card); }
+.rp-show-say { position: relative; z-index: 0; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: min(440px, 90vw); padding: 8px 42px 10px; color: var(--ink); }
+.rp-show-say::before { content: ''; position: absolute; inset: -6px 0; z-index: -1; background: var(--mark); -webkit-mask: url('../art/ui/stroke2.svg') center / 100% 100% no-repeat; mask: url('../art/ui/stroke2.svg') center / 100% 100% no-repeat; }
+.rp-show-say { text-shadow: 0 0 5px var(--card), 0 0 5px var(--card), 0 0 2px var(--card); }
+.rp-show-say small { font-size: 15px; font-weight: 600; }
+.rp-show-say b { font-size: 32px; font-weight: 700; line-height: 1.05; }
+.rp-show-say span { font-size: 15px; font-weight: 500; line-height: 1.25; margin-top: 2px; }
+@keyframes rp-show-in { from { scale: .5; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes rp-show-out { from { opacity: 1; } to { opacity: 0; scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .rp-showcase, .rp-showcase.out { animation: none; } }
+/* the log: a line about a color starts with its swatch */
+.rp-feed .rp-line .rp-dot { width: 14px; height: 14px; vertical-align: -2px; }
+.rp-feed .rp-line.t-wipe, .rp-feed .rp-line.t-power, .rp-feed .rp-line.t-transform { font-weight: 600; }
