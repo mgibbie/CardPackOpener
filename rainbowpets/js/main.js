@@ -439,6 +439,16 @@ function lookScreen(back) {
 	focusFirst(bgEl);
 }
 
+// The little pictures beside a board's counts, drawn here (an emoji looks different on every device, and some have none):
+// Pets on the Canvas (a framed picture), cards in the deck (a stack), cards in hand (a fan), cards scrapped (a bin).
+const svgIcon = (d) => `<svg class="rp-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = Object.freeze({
+	canvas: svgIcon('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><path d="M8 22l4-4 4 4"/>'),
+	deck: svgIcon('<rect x="7" y="3" width="12" height="16" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/>'),
+	hand: svgIcon('<rect x="4" y="6" width="8" height="13" rx="1.5" transform="rotate(-14 8 12)"/><rect x="11" y="5" width="8" height="13" rx="1.5" transform="rotate(12 15 11)"/>'),
+	scrap: svgIcon('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>'),
+});
+
 // ------------------------------------------------------------------ the top row
 function top(right = []) {
 	const bar = h('div', 'rp-top');
@@ -1323,7 +1333,7 @@ function board(V, P, legal, small) {
 	b.dataset.seat = P.seat;
 	b.style.setProperty('--seat', seatHue(P.seat));
 	const head = h('div', 'rp-board-head', `<b class="rp-seatname">${esc(isYou(V, P.seat) ? 'You' : P.name)}</b>${isPartner(V, P.seat) ? ' <span class="rp-tag">your partner</span>' : ''}${P.cpu ? ' <span class="muted">(computer' + (P.cpu === 'easy' ? ', easy' : '') + ')</span>' : ''}`);
-	{ const cn = h('span', 'rp-counts', `🖼 ${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'} · 🂠 ${P.deck} · ✋ ${P.handN} · 🗑 ${P.scrap.length}${P.out ? ' · OUT' : ''}`); cn.setAttribute('role', 'img'); cn.setAttribute('aria-label', `${V.teams ? P.sideOnCanvas : P.onCanvas} of 3 Pets on the Canvas, ${P.deck} cards in the deck, ${P.handN} in hand, ${P.scrap.length} scrapped${P.out ? ', out of the match' : ''}`); cn.title = cn.getAttribute('aria-label'); head.appendChild(cn); }
+	{ const cn = h('span', 'rp-counts', `<span class="rp-count k-canvas">${ICON.canvas}<b>${V.teams ? P.onCanvas + ' (team ' + P.sideOnCanvas + '/3)' : P.onCanvas + '/3'}</b></span><span class="rp-count k-deck">${ICON.deck}<b>${P.deck}</b></span><span class="rp-count k-hand">${ICON.hand}<b>${P.handN}</b></span><span class="rp-count k-scrap">${ICON.scrap}<b>${P.scrap.length}</b></span>${P.out ? '<span class="rp-count k-out"><b>OUT</b></span>' : ''}`); cn.setAttribute('role', 'img'); cn.setAttribute('aria-label', `${V.teams ? P.sideOnCanvas : P.onCanvas} of 3 Pets on the Canvas, ${P.deck} cards in the deck, ${P.handN} in hand, ${P.scrap.length} scrapped${P.out ? ', out of the match' : ''}`); cn.title = cn.getAttribute('aria-label'); head.appendChild(cn); }
 	b.setAttribute('role', 'group'); b.setAttribute('aria-label', (isYou(V, P.seat) ? 'Your' : P.name + "'s") + ' board' + (V.cur === P.seat && !V.over ? ', playing now' : ''));
 	// (Lightning Glow: a Rival of Mia's painter plays with their hand shown to everybody)
 	if (P.shown && !isYou(V, P.seat)) head.appendChild(h('span', 'rp-shown', '<span class="muted">hand shown:</span> ' + (P.shown.length ? P.shown.map((c) => (c === 'N' ? '📰' : dot(c))).join('') : 'empty')));
@@ -1535,12 +1545,15 @@ function endScreen(V) {
 	m.append(h('h3', '', V.over.winner ? (won && playing() ? (V.teams ? 'You and ' + esc(teamName(V, V.over.winners.filter((s) => s !== V.me))) + ' win!' : 'You win!') : esc(winnerName(V)) + ' ' + winVerb(V)) : 'A draw'), h('div', 'muted', esc(how) + ` · turn ${V.turn}`));
 	m.appendChild(winnersRow(V));
 	if (earned) m.appendChild(h('div', 'gold rp-end-stars', `+${earned} ★ · ${Stars.stars()} in your star wallet`));
+	// (what the stars are for: how far the next pack is, or that one can be opened now)
+	if (playing() && M.mode !== 'learn') { const have = Stars.stars(), need = COL.PACK_COST - have, free = signedIn() && COL.freePack(colNow()); const pk = h('div', 'rp-end-pack' + (need <= 0 || free ? ' is-ready' : '')); pk.innerHTML = `<div class="rp-end-packbar" role="img" aria-label="${Math.min(have, COL.PACK_COST)} of ${COL.PACK_COST} stars for a pack"><i style="width:${Math.min(100, have / COL.PACK_COST * 100).toFixed(0)}%"></i></div><span>${free ? 'Your free pack is waiting!' : need <= 0 ? `You can open a pack (${COL.PACK_COST} ★)!` : `${need} ★ more for a pack`}</span>`; m.appendChild(pk); }
 	const row = h('div', 'rp-row');
 	if (param) row.appendChild(btn('Watch the replay', 'blue b-watch', () => { location.href = SV.replayUrl(param); }));
 	if (M.kind === 'spectate') { /* (a watcher: the replay, or the menu) */ }
 	else if (M.kind === 'online') row.appendChild(btn('Back to the lobby', 'green b-lobby', () => { bgEl.remove(); lobbyScreen(); }));
 	else if (M.mode === 'path') row.appendChild(btn("Painter's Path", 'green b-again', () => { bgEl.remove(); pathScreen(); }));
 	else row.appendChild(btn('Play again', 'green b-again', () => { bgEl.remove(); quickSetup(); }));
+	if (M.kind !== 'spectate' && (Stars.stars() >= COL.PACK_COST || (signedIn() && COL.freePack(colNow())))) row.appendChild(btn('Open a pack', 'orange b-end-packs', () => { bgEl.remove(); packsScreen(); }));
 	row.appendChild(btn('Main menu', 'grey b-menu-end', () => { bgEl.remove(); menu(); }));
 	m.appendChild(row); bgEl.appendChild(m); document.body.appendChild(bgEl);
 	sound.play(won && playing() ? 'win' : 'crumpleLong1');
@@ -1627,7 +1640,7 @@ const RPVP = 1;   // (server/rpets_pvp.mjs RPVP_PROTOCOL)
 let lobby = null, pollT = null;
 function stopOnline() { clearTimeout(pollT); pollT = null; }
 async function onlineScreen() {
-	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-credit', 'Sign in with the top bar to play friends online. Each painter brings a team of 6 Pets; the server deals, keeps everyone\'s hand secret, and plays any computer seats.'), btn('Back', 'grey b-back', menu)]); return; }
+	if (!net || !net.isLoggedIn()) { screen('Play Online', [h('div', 'rp-panel rp-online-guest', '<h3>Play your friends</h3><ul><li><b>Sign in</b> with the top bar (it is free).</li><li>Make a match and send its <b>5-letter code</b> to 1 to 3 friends, or join theirs.</li><li>Each painter brings a team of 6 of their own Pets. Empty seats can be computers. <b>Tag-Team</b> is 2 against 2.</li><li>The server deals and keeps every hand secret.</li><li>A win pays <b>' + ONLINE_WIN + ' ★</b>.</li></ul>'), btn('Back', 'grey b-back', menu)]); return; }
 	const r = await net.call('rpvp-mine', { pv: RPVP }).catch(() => ({}));
 	if (r && r.lobby) { lobby = r.lobby; lobbyScreen(); return; }
 	const o = { size: 2, cpus: 0, level: 'normal', opts: {}, tag: false, split: 'together' };
