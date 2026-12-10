@@ -747,20 +747,39 @@ function act(kind, arg) {
   changed();
   return true;
 }
-/** A finished run's Stars go into the player's star wallet (site/stars.js), which Pocket Enhanced spends: once per run.
- *  (They used to do nothing.) A signed-in player's wallet is sent to their account. */
-let banked = 0;
-function bankStars(n) {
-  banked = Math.max(0, Math.floor(+n) || 0);
-  if (banked) Stars.earn(banked);
-  if (net && net.isLoggedIn && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
+/** STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs). A finished run's Stars are paid by the
+ *  SERVER: a run that pays was begun with the server's seed (paidSeed), and when it is over its record (the seed and
+ *  what was done) is sent; the server plays it again with these same rules and pays the account what it earned, once.
+ *  Nothing is counted on this device. A guest earns nothing; a run on any other seed (typed, from a link) is practice. */
+let pay = null;   // { worth, state: 'none' | 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid, why }
+const signedIn = () => !!(net && net.isLoggedIn && net.isLoggedIn());
+const payWords = () => (!pay || pay.state === 'none' ? '' : pay.state === 'wait' ? 'Paying ' + pay.worth + ' ★ …' : pay.state === 'paid' ? '+' + pay.paid + ' ★ paid to your account' + (pay.paid < pay.worth ? ' (of ' + pay.worth + ': a run pays 1,000 at most, once)' : '') : pay.state === 'guest' ? 'Sign in to earn stars: this run was worth ' + pay.worth + ' ★' : pay.state === 'practice' ? 'Practice run (its seed was not the server\'s): no stars' : 'Not paid: ' + pay.why);
+function showPay() {
+  for (const e of document.querySelectorAll('.pp-pay')) { e.textContent = payWords(); e.dataset.pay = pay ? pay.state : ''; e.hidden = !payWords(); }
+  for (const e of document.querySelectorAll('.pp-wallet')) e.textContent = Stars.stars();
+}
+async function bankStars(run) {
+  const worth = Math.max(0, Math.floor(+run.stars) || 0), mine = pay = { worth, state: worth ? 'wait' : 'none', paid: 0 };
+  showPay();
+  if (!worth) return;
+  const done = (o) => { Object.assign(mine, o); if (pay === mine) showPay(); };
+  if (!signedIn()) return done({ state: 'guest' });
+  if (run.replayable === false) return done({ state: 'practice' });
+  let r = null; try { r = await net.call('stars-earn', { game: 'pears', seed: run.seed, acts: run.actions }); } catch (e) { r = null; }
+  if (r && r.wallet) Stars.absorb(r.wallet);
+  done(!r ? { state: 'no', why: 'you seem to be offline' } : r.error ? (/practice/.test(r.error) ? { state: 'practice' } : { state: 'no', why: String(r.error) }) : { state: 'paid', paid: Math.max(0, Math.floor(+r.paid) || 0) });
+}
+/** The seed of a run that pays: the server's (signed in). '' = none (a guest, offline): a random one, and no stars. */
+async function paidSeed() {
+  if (!signedIn()) return '';
+  try { const r = await net.call('stars-seed', { game: 'pears' }); return r && typeof r.seed === 'string' ? r.seed : ''; } catch (e) { return ''; }
 }
 /** The run moved: save it (every step: a reload resumes on this frame), draw it, and settle a finished run. */
 function changed() {
   const ph = P.phase();
   let replay = null;
   if (ph === 'over' || ph === 'won') {
-    if (!recorded) { recorded = true; SV.recordRun(P.run().level, ph === 'won'); bankStars(P.run().stars); replay = keepReplay(); }
+    if (!recorded) { recorded = true; SV.recordRun(P.run().level, ph === 'won'); bankStars({ ...P.run() }); replay = keepReplay(); }
     SV.clearRun();
   } else SV.saveRun(P.serialize());
   render(P.view());
@@ -787,7 +806,13 @@ function startRun({ resumed = false } = {}) {
   if (!resumed) for (const f of P.view().fx) { playFx(f, P.view()); shownFx = Math.max(shownFx, f.seq); }
   startBroadcast();
 }
+/** A new run. A seed handed in (a link's, a test's) is played as it is: practice. Otherwise a signed-in player's run takes
+ *  the server's seed (the run that pays); a guest's is random, at once. */
 function newRun(seed) {
+  if (!seed && signedIn()) return paidSeed().then((s) => beginRun(s));
+  return beginRun(seed);
+}
+function beginRun(seed) {
   for (const s of [...sprites.values()]) { sprites.delete(s.id); retire(s, 'fade', 0); }
   V = null; gone.clear();
   P.startNewRun(seed);
@@ -893,7 +918,7 @@ function mainMenu() {
 function confirmNew(r) {
   const b = h('div', 'pause');
   b.appendChild(h('p', 'pp-confirm', `Abandon your run (Level ${r.level}) and start a new one?`));
-  b.appendChild(btn('Abandon &amp; start over', 'red wide b-confirm', () => { if (P.run() || P.restore(SV.loadRun())) { recorded = false; SV.recordRun(P.run().level, false); bankStars(P.run().stars); keepReplay(); } newRun(); }));
+  b.appendChild(btn('Abandon &amp; start over', 'red wide b-confirm', () => { if (P.run() || P.restore(SV.loadRun())) { recorded = false; SV.recordRun(P.run().level, false); bankStars({ ...P.run() }); keepReplay(); } newRun(); }));
   modal(b, { title: 'New run', cls: 'pp-modal' });
 }
 
@@ -952,7 +977,8 @@ function gameOver(v) {
       <div class="stat"><div class="stat-l">Stars</div><div class="stat-v">${v.stars}</div></div>
       <div class="stat"><div class="stat-l">Star wallet</div><div class="stat-v money pp-wallet">${Stars.stars()}</div></div>
       <div class="stat"><div class="stat-l">Charms</div><div class="stat-v">${v.charms.filter(Boolean).length}</div></div>
-    </div>`;
+    </div>
+    <div class="pp-pay muted" ${payWords() ? '' : 'hidden'} data-pay="${pay ? pay.state : ''}">${esc(payWords())}</div>`;
   const acts = h('div', 'pp-over-acts');
   if (MODE === 'normal') {
     acts.appendChild(btn('New Run', 'blue big b-again', () => newRun()));
@@ -1231,7 +1257,7 @@ window.__pears = {
   newRun: (o = {}) => newRun(o.seed),
   recipe: () => (P.run() ? { seed: P.run().seed, actions: P.run().actions, replayable: P.run().replayable } : null),
   run: () => P.run(),   // (tests: the run itself, to give it Stars)
-  wallet: () => Stars.stars(),
+  wallet: () => Stars.stars(), pay: () => pay,
   mainMenu: () => mainMenu(),
   idle: () => settled(),
   focus: () => (pad && pad.ringOn ? pad.focus : null),   // (tests: what the ring shows)
