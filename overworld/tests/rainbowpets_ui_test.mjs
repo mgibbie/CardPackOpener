@@ -1,4 +1,5 @@
-// rainbowpets_ui_test.mjs — RAINBOW PETS in a real browser, as a GUEST (every account call refused): the menu, a Quick
+// rainbowpets_ui_test.mjs — RAINBOW PETS in a real browser, as a GUEST (every account call refused; the blocks about
+// packs, the Collection and Teams sign in to the REAL server handler over sqlite, since ownership is on the account): the menu, a Quick
 // Match set up through the screens, and a turn played four ways: with the MOUSE on a desktop, by TOUCH on a phone held
 // upright and on its side, with the KEYBOARD only (arrows + Z / X / C / Enter) and with a CONTROLLER only (d-pad + A / B /
 // X / Start). Then the Newspaper question, a win paying stars, the replay of it, and a reload resuming the match.
@@ -6,7 +7,10 @@
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import os from 'os';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { DatabaseSync } from 'node:sqlite';
+import { buildSync } from 'esbuild';
 import puppeteer from 'puppeteer-core';
 import * as R from '../../rainbowpets/js/rules.js';
 import { QUICK_WIN } from '../../rainbowpets/js/solo.js';
@@ -23,10 +27,34 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.wasm': 'application/wasm' };
 const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);
-	if (u.startsWith('/api/')) { for await (const _ of req) { /* drain */ } res.writeHead(401, { 'content-type': 'application/json' }); res.end('{"error":"not logged in"}'); return; }
+	if (u.startsWith('/api/')) {
+		let raw = ''; for await (const c of req) raw += c;
+		// (a guest is refused everything, as this suite always had it; a signed-in painter reaches the real handler)
+		if (!req.headers.authorization || u !== '/api/mp') { res.writeHead(401, { 'content-type': 'application/json' }); res.end('{"error":"not logged in"}'); return; }
+		try { const r = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.6.0.' + (req.socket.remotePort % 250 + 1), authorization: req.headers.authorization }, body: raw }), { MP_DB }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); }
+		catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
+		return;
+	}
 	const f = u.endsWith('/') ? u + 'index.html' : u;
 	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
 });
+// ---------- the real handler over sqlite (server/mp.mjs): the account a signed-in painter's collection is on ----------
+process.env.MP_GC_RATE = '0';
+const sqlite = new DatabaseSync(':memory:');
+sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
+const MP_DB = { prepare(sql) { const st = sqlite.prepare(sql); const b = []; const api = { bind(...a) { b.length = 0; b.push(...a); return api; }, async first() { return st.get(...b) ?? null; }, async run() { const r = st.run(...b); return { meta: { changes: r.changes } }; }, async all() { return { results: st.all(...b) }; } }; return api; } };
+const bundle = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mp-rpets-ui-')), 'mp.bundle.mjs');
+buildSync({ entryPoints: [path.join(ROOT, 'server/mp.mjs')], bundle: true, platform: 'node', format: 'esm', outfile: bundle, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, logLevel: 'silent' });
+const { default: handler } = await import(pathToFileURL(bundle).href);
+let apiN = 0;
+const api = async (action, body = {}, token) => (await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.5.' + (1 + (apiN >> 8 & 0xff)) + '.' + (1 + (apiN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB })).json();
+const dbRow = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
+/** What an account owns, written as its packs would have (g: cards gained beside the starters). */
+const ownOnAccount = (user, g, more = {}) => { const cur = dbRow('rpcol:' + user); sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('rpcol:' + user, JSON.stringify({ rev: (cur ? cur.rev : 0) + 1, g, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now(), ...more }), Date.now()); };
+/** The server's dice for the next packs (the page has none: the server rolls). */
+const serverDice = (seq) => { let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; };
+const accounts = {};
+async function account(user) { if (!accounts[user]) { const tok = (await api('register', { username: user, password: 'rp-ui-pass-' + user })).token; accounts[user] = { tok, state: (await api('state', {}, tok)).state || { username: user } }; } return accounts[user]; }
 await new Promise((r) => server.listen(PORT, r));
 
 // a seed where I (seat a) go first, with my Sunset (red + yellow = orange) able to move at once
@@ -36,7 +64,8 @@ for (let i = 0; i < 200 && !SEED; i++) { const S = R.newMatch({ seed: 'ui' + i, 
 const SETUP = { seed: SEED, seats: [{ name: 'You', pets: MINE }, { name: 'Pip', pets: THEIRS, cpu: 'easy' }] };
 
 let browser;
-async function open(vp, { pad = false } = {}) {
+async function open(vp, { pad = false, user = null } = {}) {
+	const acc = user ? await account(user) : null;
 	const ctx = await browser.createBrowserContext();
 	const page = await ctx.newPage();
 	await page.setViewport(vp);
@@ -50,6 +79,7 @@ async function open(vp, { pad = false } = {}) {
 		window.__mouse = 0;
 		for (const t of ['mousedown', 'click']) addEventListener(t, (e) => { if (e.isTrusted && e.pointerType !== 'touch' && !(e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) window.__mouse++; }, true);
 	}, pad);
+	if (acc) await page.evaluateOnNewDocument((tok, st) => { try { localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); } catch { /* ignore */ } }, acc.tok, acc.state);   // (signed in: the collection is on the account)
 	await page.goto(`http://localhost:${PORT}/rainbowpets/`, { waitUntil: 'domcontentloaded' });
 	const t = { ctx, page, errors };
 	t.ready = () => waitFor(() => page.evaluate(() => !!(window.__rpets && window.__rpets.ready)), 25000);
@@ -502,11 +532,13 @@ try {
 
 	// ---------------- TEAMS: the deckbuilder (owner, 2026-12-10: saved teams of 6 Pets)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
-		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		const USER = 'uiteam' + (phone ? 'm' : 'd');
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
 		// a painter who owns Narbubble (Plain and Glossy) and a Rainbow Palee besides the starters; no team yet
-		await t.page.evaluate(() => { localStorage.setItem('magepunk_rpets_v1', JSON.stringify({ dev: 'devtest1', col: { g: { devtest1: { 'p11:0': 1, 'p11:1': 1, 'p12:2': 1 } } } })); window.__rpets.menu(); });
+		ownOnAccount(USER, { 'p11:0': 1, 'p11:1': 1, 'p12:2': 1 });
+		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
 		await t.click('.b-teams'); await sleep(400);
 		const none = await t.page.evaluate(() => ({ none: (document.querySelector('.rp-team-none') || {}).textContent, cards: document.querySelectorAll('.rp-teamcard').length, btn: !document.querySelector('.b-team-new').disabled }));
@@ -571,11 +603,13 @@ try {
 	}
 	// ---------------- THE COLLECTION AND THE GALLERY (owner, 2026-12-10)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
-		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		const USER = 'uicol' + (phone ? 'm' : 'd');
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
 		// a painter some packs in: 3 Plain + 1 Glossy Narbubble, a Rainbow Palee, 3 Glossy Cosmo, 3 Plain Sunset (1 a starter), a Glossy Mia
-		await t.page.evaluate(() => { localStorage.removeItem('magepunk_stars_v1'); localStorage.setItem('magepunk_rpets_v1', JSON.stringify({ dev: 'devtest1', col: { g: { devtest1: { 'p11:0': 3, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 } } } })); window.__rpets.menu(); });
+		ownOnAccount(USER, { 'p11:0': 3, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 });
+		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_stars_v1'); localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
 		A(await t.page.evaluate(() => /11 of 36 cards/.test(document.querySelector('.b-collection').textContent) && /every card/.test(document.querySelector('.b-gallery').textContent)), tag + 'the menu has Collection (how far it is) and Gallery');
 		await t.click('.b-collection'); await sleep(500);
@@ -601,10 +635,13 @@ try {
 		await t.click('.b-ask-no'); await sleep(200);
 		const a2 = await det();
 		A(!a2.ask && a2.counts['p11:0'] === 3 && a2.stars === 0, tag + '"Keep them": nothing is sold');
-		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes'); await sleep(250);
+		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes');
+		await waitFor(() => t.page.evaluate(() => window.__rpets.col().counts['p11:0'] === 2), 6000);
 		const a3 = await det();
-		A(a3.counts['p11:0'] === 2 && a3.stars === 3 && a3.shownStars === '3' && a3.sell.join() === 'Sell 1 · 3 ★' && a3.fuse.length === 0, tag + 'sold: 2 Plain left, 3 stars in the wallet; 2 cannot be fused', a3);
-		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes'); await sleep(250);
+		A(a3.counts['p11:0'] === 2 && a3.stars === 3 && a3.shownStars === '3' && a3.sell.join() === 'Sell 1 · 3 ★' && a3.fuse.length === 0, tag + 'sold (by the server): 2 Plain left, 3 stars in the wallet; 2 cannot be fused', a3);
+		{ const acct = dbRow('rpcol:' + USER), wal = dbRow('stars:' + USER); A(acct.l['p11:0'] === 1 && acct.sold === 3 && wal.e.rpacks0 === 3, tag + 'the ACCOUNT has it so: the card left its book and its wallet was paid 3 stars', { l: acct.l, sold: acct.sold, e: wal.e }); }
+		await t.click('.b-sell-0'); await sleep(150); await t.click('.b-ask-yes');
+		await waitFor(() => t.page.evaluate(() => window.__rpets.col().counts['p11:0'] === 1), 6000);
 		const a4 = await det();
 		A(a4.counts['p11:0'] === 1 && a4.stars === 6 && a4.sell.length === 0, tag + 'sold again: the last Plain is kept (Sell is not offered for it)', a4);
 		// her other side
@@ -619,7 +656,8 @@ try {
 		await t.click('.b-fuse-1'); await sleep(200);
 		const f1 = await det();
 		A(/Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo\? The 3 are used up\./.test(f1.ask) && f1.counts['p13:1'] === 3, tag + 'Fuse asks first: "Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo? The 3 are used up."', f1);
-		await t.click('.b-ask-yes'); await sleep(300);
+		await t.click('.b-ask-yes');
+		await waitFor(() => t.page.evaluate(() => window.__rpets.col().counts['p13:2'] === 1 && !!document.querySelector('.rp-detail .rp-face.is-born, .rp-detail .rp-face[data-card="p13:2"]')), 6000); await sleep(150);
 		const f2 = await det();
 		A(!f2.counts['p13:1'] && f2.counts['p13:2'] === 1 && f2.face === 'p13:2' && f2.stars === 6 && /Rainbow\s*×1/.test(f2.rows[2]) && await t.page.evaluate(() => window.__rpets.ink.splats >= 3 && window.__rpets.col().pets.includes('p13')), tag + 'fused: 1 Rainbow Cosmo, shown at once with paint; no Glossy left; Cosmo is still mine; it cost no stars', f2);
 		await t.click('.b-detail-done'); await sleep(200);
@@ -650,12 +688,28 @@ try {
 		A(!t.errors.length, tag + 'the Collection and the Gallery: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
+	// ---------------- OWNERSHIP IS ON THE ACCOUNT (owner, 2026-12-10): a guest has the starters, and signs in for packs
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready(); await sleep(300);
+		await t.page.evaluate(() => { localStorage.setItem('magepunk_rpets_v1', JSON.stringify({ dev: 'devold001', col: { g: { devold001: { 'p41:2': 5, 'p26:0': 1 } } }, acct: { user: 'somebody', col: { g: { 'p18:0': 1 } } } })); window.__rpets.menu(); });
+		const g = await t.page.evaluate(() => { const c = window.__rpets.col(); return { signedIn: c.signedIn, pets: c.pets.slice().sort().join(), free: c.free }; });
+		A(!g.signedIn && g.pets === 'p1,p10,p3,p4,p5,p6', 'a guest owns the 6 starters, whatever the device\'s save says (a collection kept on the device, or another account\'s, is not read)', g);
+		await t.click('.b-packs'); await sleep(300);
+		const gp = await t.page.evaluate(() => { const b = document.querySelector('.b-pack-open'), n = document.querySelector('.rp-signin'); b.click(); return { disabled: b.disabled, note: n && n.textContent, cards: document.querySelectorAll('.rp-packcard').length, opened: window.__rpets.col().opened }; });
+		A(gp.disabled && /Sign in/.test(gp.note || '') && /kept on your account/.test(gp.note) && gp.cards === 0 && gp.opened === 0, 'Packs, as a guest: the pack cannot be opened, and the screen says to sign in (the cards are kept on the account)', gp);
+		await t.page.evaluate(() => window.__rpets.collection()); await sleep(300);
+		A(await t.page.evaluate(() => /Sign in/.test((document.querySelector('.rp-signin') || {}).textContent || '') && document.querySelectorAll('.rp-coltile.is-missing').length === 6), 'the Collection, as a guest: the 6 starters, the other 6 grey, and how to get them');
+		A(!t.errors.length, 'a guest: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- PACKS, AND OWN IT TO PLAY IT (owner, 2026-12-10)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
-		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		const USER = 'uipack' + (phone ? 'm' : 'd');
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
-		await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); localStorage.removeItem('magepunk_stars_v1'); window.__rpPackSpeed = 0.15; window.__rpets.menu(); });
+		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_rpets_v1'); localStorage.removeItem('magepunk_stars_v1'); window.__rpPackSpeed = 0.15; await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		const tile = await t.page.evaluate(() => { const b = document.querySelector('.b-packs'), g = window.__rpets.col(); return { text: b.textContent, badge: !!b.querySelector('.rp-badge'), pets: g.pets.slice().sort(), free: g.free, opened: g.opened }; });
 		A(/Packs/.test(tile.text) && /free/.test(tile.text) && /6 of 12 Pets/.test(tile.text) && tile.badge && tile.pets.join() === 'p1,p10,p3,p4,p5,p6' && tile.free && tile.opened === 0, tag + 'a new painter owns the 6 starters; the menu\'s Packs says the first pack is free', tile);
 		// own it to play it: the team picker
@@ -669,12 +723,14 @@ try {
 		const scr = await t.page.evaluate(() => { const p = document.querySelector('.rp-pack'), r = p.getBoundingClientRect(), b = document.querySelector('.b-pack-open'); return { pack: r.width > 100 && r.top >= 0 && r.bottom <= innerHeight, name: p.textContent.replace(/\s+/g, ' '), label: p.getAttribute('aria-label'), btn: b.textContent, disabled: b.disabled, info: document.querySelector('.rp-packinfo').textContent, hscroll: document.documentElement.scrollWidth > innerWidth + 1, btnIn: b.getBoundingClientRect().bottom <= innerHeight + 1 }; });
 		A(scr.pack && /Rainbow\s*Pets/.test(scr.name) && /3 cards/.test(scr.name) && /pack of 3/.test(scr.label) && scr.btn === 'Open your free pack' && !scr.disabled && /6 of 12 Pets · 6 of 36 cards/.test(scr.info) && !scr.hscroll && scr.btnIn, tag + 'the Packs screen: a pack of 3 cards on screen, what it holds, and "Open your free pack"', scr);
 		// the free pack: a new Pet (Glossy), a starter in Glossy, the same new Pet in Rainbow
-		await t.page.evaluate(() => { const seq = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; window.__rpPackRnd = () => seq[i++ % seq.length]; window.__rpets.ink.splats = 0; });
+		serverDice([0.1, 0.9, 0.2, 0.85, 0.5, 0.99]);   // (the SERVER rolls the pack: these are its dice)
+		await t.page.evaluate(() => { window.__rpets.ink.splats = 0; });
 		await t.click('.b-pack-open');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'the pack is opened: it bursts, and 3 cards lie face down');
 		const down = await t.page.evaluate(() => { const g = window.__rpets.col(), c = [...document.querySelectorAll('.rp-packcard')]; return { up: c.filter((x) => x.classList.contains('is-up')).length, labels: c.map((x) => x.getAttribute('aria-label')), names: c.map((x) => getComputedStyle(x.querySelector('.rp-packcard-name')).visibility), backs: c.every((x) => /colors\/back\.webp/.test(x.querySelector('.rp-packcard-back').style.backgroundImage)), counts: g.counts, free: g.free, opened: g.opened, stars: window.__rpets.wallet(), splats: window.__rpets.ink.splats, inRow: new Set(c.map((x) => x.offsetTop)).size === 1, inWin: c.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }) }; });
 		A(down.up === 0 && down.labels.every((x) => /face down/.test(x)) && down.names.every((x) => x === 'hidden') && down.backs && down.inRow && down.inWin, tag + 'none is turned yet: each shows the back of a card and says nothing of what it is; the 3 are a row on the screen', down);
-		A(down.counts['p11:1'] === 1 && down.counts['p4:1'] === 1 && down.counts['p11:2'] === 1 && !down.free && down.opened === 1 && down.stars === 0 && down.splats >= 6, tag + 'the cards are already mine (saved before they are shown), the free pack is taken, and it cost no stars', down);
+		A(down.counts['p11:1'] === 1 && down.counts['p4:1'] === 1 && down.counts['p11:2'] === 1 && !down.free && down.opened === 1 && down.stars === 0 && down.splats >= 6, tag + 'the cards are already mine (the server put them on my account before they are shown), the free pack is taken, and it cost no stars', down);
+		{ const acct = dbRow('rpcol:' + USER); A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:2'] === 1 && acct.free === true && acct.packs === 1 && acct.paid === 0, tag + 'the ACCOUNT holds them: the server rolled the pack and wrote it', acct && acct.g); }
 		// one is turned over by hand
 		await t.click('.rp-packcard[data-i="0"]'); await sleep(250);
 		const up1 = await t.page.evaluate(() => { const c = document.querySelector('.rp-packcard[data-i="0"]'), f = c.querySelector('.rp-face'); return { up: c.classList.contains('is-up') && c.classList.contains('f1'), label: c.getAttribute('aria-label'), name: c.querySelector('.rp-packcard-name').textContent, shown: getComputedStyle(c.querySelector('.rp-packcard-name')).visibility, face: f.dataset.card, fin: f.classList.contains('rp-fin-1'), art: /pets\/p11\.webp/.test(f.style.backgroundImage), badge: (c.querySelector('.rp-badge') || {}).textContent, said: document.getElementById('rp-live') && document.getElementById('rp-live').textContent, sounds: window.__rpets.sounds().slice(-3).map((x) => x[0]), others: document.querySelectorAll('.rp-packcard.is-up').length }; });
@@ -694,6 +750,7 @@ try {
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'a pack is bought and opened');
 		const buy1 = await t.page.evaluate(() => { const g = window.__rpets.col(); return { stars: window.__rpets.wallet(), shown: document.getElementById('rp-stars').textContent, opened: g.opened, total: Object.values(g.counts).reduce((a, v) => a + v, 0) }; });
 		A(buy1.stars === 50 && buy1.shown === '50' && buy1.opened === 2 && buy1.total === 12, tag + 'it cost 100 stars (50 left) and its 3 cards are in the collection (12 cards in all)', buy1);
+		{ const acct = dbRow('rpcol:' + USER), wal = dbRow('stars:' + USER); A(acct.paid === 1 && acct.packs === 2 && wal.s.rpacks0 === 100 && acct.pend === null, tag + 'the stars left the ACCOUNT\'s wallet (100 spent on packs there), for the 1 pack its book says was paid for', { paid: acct.paid, s: wal.s }); }
 		// the keyboard turns a card
 		if (!phone) {
 			A(await t.walkTo((f) => /rp-packcard/.test(f.cls)), 'the keyboard ring reaches a card of the pack');

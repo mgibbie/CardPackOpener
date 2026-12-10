@@ -25,6 +25,7 @@ export function tagSeats(humans, cpus, split) {
 }
 import * as R from '../rainbowpets/js/rules.js';
 import { choose } from '../rainbowpets/js/ai.js';
+import { ownedPets } from './rpcol.mjs';
 
 export const RPVP_PROTOCOL = 1;
 export const RP = Object.freeze({ SEEN_MS: 8_000, LOBBY_IDLE_MS: 10 * 60_000, GUEST_IDLE_MS: 90_000, GRACE_MS: 120_000, TURN_MS: 120_000,
@@ -66,6 +67,9 @@ export async function handleRpvp(ctx) {
 	if (body.pv !== RPVP_PROTOCOL) return json({ error: 'your game is out of date: reload', pv: RPVP_PROTOCOL }, 409);
 	const LKEY = (id) => 'rpvp:' + id, CKEY = (c) => 'rpvpcode:' + c, UKEY = (u) => 'rpvpcur:' + u;
 	const id = String(body.id || '');
+	// OWN IT TO PLAY IT (owner, 2026-12-10): a team is taken only if every Pet in it is on the painter's ACCOUNT
+	// (server/rpcol.mjs: the starters, and what their packs gave). -> what to say, or null.
+	const notOwned = async (team) => { const mine = await ownedPets(store, username), gone = team.filter((p) => !mine.has(p)); return gone.length ? `${gone.map((p) => R.petById(p).name).join(', ')} ${gone.length > 1 ? 'are' : 'is'} not yours yet: Pets come in packs` : null; };
 	const member = (lb, who) => !!lb && lb.players.some((p) => p.name === who);
 	const lobbyView = (lb) => ({ id: lb.id, code: lb.code, host: lb.host, size: lb.size, cpus: lb.cpus, level: lb.level, opts: { ...lb.opts }, tag: !!lb.tag, split: lb.split === 'apart' ? 'apart' : 'together', started: !!lb.m, over: !!(lb.m && lb.m.over),
 		players: lb.players.map((p) => ({ name: p.name, ready: !!p.ready || p.name === lb.host, team: p.team.length, away: now - ((lb.seen || {})[p.name] || 0) > 20_000 })) });
@@ -133,6 +137,7 @@ export async function handleRpvp(ctx) {
 
 	if (action === 'rpvp-create') {
 		const team = cleanTeam(body.team); if (!team) return json({ error: `pick a team of ${R.TEAM_SIZE} Pets` }, 400);
+		{ const why = await notOwned(team); if (why) return json({ error: why }, 403); }
 		const tag = body.tag === true, size = tag ? 4 : [2, 3, 4].includes(body.size) ? body.size : 2, cpus = Math.max(0, Math.min(size - 1, Math.floor(+body.cpus) || 0));
 		const live = await leaveOld();
 		if (live) return json({ error: 'you are in a match: rejoin or leave it first', id: live.id, code: live.code }, 409);
@@ -162,6 +167,7 @@ export async function handleRpvp(ctx) {
 		const code = String(body.code || '').trim().toUpperCase();
 		if (!RP_CODE_RE.test(code)) return json({ error: 'a code is 5 letters and numbers' }, 400);
 		const team = cleanTeam(body.team); if (!team) return json({ error: `pick a team of ${R.TEAM_SIZE} Pets` }, 400);
+		{ const why = await notOwned(team); if (why) return json({ error: why }, 403); }
 		const c = await store.get(CKEY(code));
 		const lid = c && ID_RE.test(String(c.id)) ? c.id : '';
 		const peek = lid ? await store.get(LKEY(lid)) : null;
@@ -184,7 +190,7 @@ export async function handleRpvp(ctx) {
 			if (!member(lb, username)) return fail('you are not in that match', 403);
 			if (lb.m && !lb.m.over) return fail('the match has started', 409);
 			const p = lb.players.find((x) => x.name === username);
-			if (body.team !== undefined) { const t = cleanTeam(body.team); if (!t) return fail(`pick a team of ${R.TEAM_SIZE} Pets`); p.team = t; }
+			if (body.team !== undefined) { const t = cleanTeam(body.team); if (!t) return fail(`pick a team of ${R.TEAM_SIZE} Pets`); const why = await notOwned(t); if (why) return fail(why, 403); p.team = t; }
 			if (typeof body.ready === 'boolean') p.ready = body.ready;
 			if (username === lb.host) {
 				if ([2, 3, 4].includes(body.size)) lb.size = Math.max(body.size, lb.players.length);

@@ -576,3 +576,6 @@ html[data-text="1"] .rp-coltile-name, html[data-text="2"] .rp-coltile-name, html
 .rp-pet.rp-wear-2 { border-image: linear-gradient(135deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0) 1; border-radius: 0; box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 12px #c48cf0; }
 @media (prefers-reduced-motion: reduce) { .rp-pet .rp-art::after { animation: none !important; } }
 html[data-text="1"] .rp-build-say, html[data-text="2"] .rp-build-say { font-size: calc(16px * var(--ts)); }
+
+/* (the collection is on the account: what a guest is told) */
+.rp-signin { max-width: 640px; text-align: center; font-size: 16px; line-height: 1.3; padding: 6px 14px; background: rgba(255, 210, 63, .35); }

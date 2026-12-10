@@ -50,6 +50,11 @@ try {
 	}
 	const { rpann: ann, rpbob: bob, rpcyd: cyd } = P;
 	const TEAM = { ann: ['p1', 'p3', 'p4', 'p5'], bob: ['p10', 'p11', 'p12'], cyd: ['p13', 'p18', 'p26'] };   // (Pets of the roster: the 12 in the game)
+	// OWN IT TO PLAY IT (owner, 2026-12-10; server/rpcol.mjs): a team is taken only if the ACCOUNT owns its Pets. ann's are
+	// starters; bob and cyd have opened theirs (written to their accounts here as their packs would have).
+	const own = (user, ids) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?)').run('rpcol:' + user, JSON.stringify({ rev: 1, g: Object.fromEntries(ids.map((id) => [id + ':0', 1])), l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: clock }), clock);
+	{ const r0 = await bob.call('rpvp-create', { size: 2, cpus: 1, team: TEAM.bob }); A(r0.status === 403 && /Narbubble, Palee are not yours yet: Pets come in packs/.test(r0.error), 'a team with Pets the account does not own is refused (own it to play it)', r0); }
+	own('rpbob', ['p11', 'p12']); own('rpcyd', ['p13', 'p18', 'p26']); own('rpann', ['p11']);   // (ann plays Narbubble further down)
 
 	// ---------- what the page may send
 	A(cleanTeam(['p1', 'p3', 'p4']) && !cleanTeam(['p1', 'p3']) && !cleanTeam(['p1', 'p1', 'p3']) && !cleanTeam(['p1', 'p3', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 6 Pets, none twice');
