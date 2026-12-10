@@ -20,6 +20,7 @@ import { spatialNext } from '/poketactica/js/nav.js';
 import { sound } from '../../micatro/js/ui/sound.js';
 import { paintSfx, paintLog } from './paintsfx.js';
 import * as LEARN from './learn.js';
+import * as COL from './collection.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
 const params = new URLSearchParams(location.search);
@@ -466,12 +467,14 @@ function menu() {
 	const learnBtn = btn(SV.learned() ? 'Learn to Play<small>the first match again (2 minutes)</small>' : 'Learn to Play<small>start here: a first match, a step at a time</small>', (SV.learned() ? 'grey' : 'green') + ' b-learn', () => startLearn());
 	if (!SV.learned()) m.appendChild(learnBtn);   // (a new painter: it comes first)
 	m.appendChild(btn('Quick Match<small>you against 1 to 3 computer painters</small>', 'blue b-quick', () => quickSetup()));
-	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'orange b-path', () => pathScreen()));
+	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'purple b-path', () => pathScreen()));
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
-	m.appendChild(btn('Replays<small>your last matches</small>', 'grey b-replays', () => replaysScreen()));
-	m.appendChild(btn('How to Play<small>the rules</small>', 'grey b-howto', () => howTo()));
-	if (SV.learned()) m.appendChild(learnBtn);
-	m.appendChild(btn('Options<small>text size, contrast, motion</small>', 'grey b-look', () => lookScreen(() => focusEl('.b-look'))));
+	// (the studio: packs, and what they fill)
+	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile wide b-packs', () => packsScreen())); }
+	m.appendChild(btn('Replays<small>your last matches</small>', 'grey mini b-replays', () => replaysScreen()));
+	m.appendChild(btn('How to Play<small>the rules</small>', 'grey mini b-howto', () => howTo()));
+	if (SV.learned()) { learnBtn.classList.add('mini'); m.appendChild(learnBtn); }
+	m.appendChild(btn('Options<small>text size, contrast, motion</small>', 'grey mini b-look', () => lookScreen(() => focusEl('.b-look'))));
 	const hero = h('div', 'rp-hero');   // (six of the maker's own cards, fanned and bobbing)
 	['p1', 'p10', 'p18', 'p41', 'p13', 'p5'].forEach((id, i) => { const p = h('div', 'rp-hero-card'); p.style.backgroundImage = `url("${cardUrl(id, 0)}")`; p.style.setProperty('--tilt', ((i - 2.5) * 5) + 'deg'); p.style.setProperty('--drop', (Math.abs(i - 2.5) * 5) + 'px'); p.style.animationDelay = (i * 0.18) + 's'; p.title = R.petById(id).name; hero.appendChild(p); });
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars won here go in your star wallet</span>`);
@@ -493,6 +496,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>Stars are won by winning matches.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -501,32 +505,130 @@ function howTo(back = menu) {
 // ------------------------------------------------------------------ choosing a team
 /** The team picker: a team of 6 Pets (the first 3 start on the Palette, the other 3 are Extra Pets). go(team) when ready. */
 function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start' } = {}) {
-	let team = SV.lastTeam().filter((id) => R.playable(id)).slice(0, R.TEAM_SIZE);   // (a Pet no longer in the game drops out of a saved team)
+	const L = colNow(), mine = new Set(COL.ownedPets(L));   // (OWN IT TO PLAY IT, owner 2026-12-10: a Pet joins a team once a card of it is owned)
+	let team = SV.lastTeam().filter((id) => R.playable(id) && mine.has(id)).slice(0, R.TEAM_SIZE);   // (a Pet no longer in the game, or not owned, drops out of a saved team)
 	const grid = h('div', 'rp-picker'), count = h('div', 'rp-banner');
 	const draw = () => {
 		grid.innerHTML = '';
 		for (const p of R.ROSTER) {
-			const k = team.indexOf(p.id), m = R.mix(p.c[0], p.c[1]);
-			const b = petCard({ uid: p.id, id: p.id, name: p.name, by: p.by, colors: p.c.slice(), stacks: [0, 0], color: m.c, hue: m.hex, shade: m.name }, 'sm rp-nav rp-pick' + (k >= 0 ? ' is-sel' : ''), () => {
+			const k = team.indexOf(p.id), m = R.mix(p.c[0], p.c[1]), have = mine.has(p.id);
+			const b = petCard({ uid: p.id, id: p.id, name: p.name, by: p.by, colors: p.c.slice(), stacks: [0, 0], color: m.c, hue: m.hex, shade: m.name }, 'sm rp-nav rp-pick' + (k >= 0 ? ' is-sel' : '') + (have ? '' : ' is-locked'), () => {
+				if (!have) { sound.play('cancel'); toast(`${p.name} is not yours yet: Pets come in packs`); return; }
 				team = k >= 0 ? team.filter((x) => x !== p.id) : team.length < R.TEAM_SIZE ? [...team, p.id] : team;
 				draw();
 			});
+			b.dataset.pet = p.id;
 			// (polish step 9: a Pet is picked by its whole card, as the maker printed it; a Pet with no card picture keeps the small drawn card)
 			if (cardUrl(p.id, 0)) { b.classList.add('rp-full'); b.style.backgroundImage = `url("${cardUrl(p.id, 0)}")`; }
-			b.setAttribute('aria-label', `${p.name} by ${p.by}: ${p.c.map((c) => CN[c]).join(' + ')}, ${m.name}${p.powers ? '. Powers: ' + p.powers.map((x) => x.name).join(', ') : ''}${p.alt ? '. Transforms into ' + p.alt.name : ''}${k >= 0 ? '. Picked, number ' + (k + 1) : ''}`); b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+			b.setAttribute('aria-label', `${p.name} by ${p.by}: ${p.c.map((c) => CN[c]).join(' + ')}, ${m.name}${p.powers ? '. Powers: ' + p.powers.map((x) => x.name).join(', ') : ''}${p.alt ? '. Transforms into ' + p.alt.name : ''}${k >= 0 ? '. Picked, number ' + (k + 1) : ''}${have ? '' : '. Not yours yet: it comes in packs'}`); b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+			if (!have) b.appendChild(h('span', 'rp-lock', '🔒 in packs'));
 			if (k >= 0) b.appendChild(h('span', 'rp-order', String(k + 1)));
 			if (p.powers) { b.appendChild(h('span', 'rp-bolt', '⚡')); b.title += ' · powers: ' + p.powers.map((x) => x.name).join(', ') + (p.alt ? ' · transforms into ' + p.alt.name : ''); }
 			grid.appendChild(b);
 		}
-		count.textContent = `${team.length} of ${R.TEAM_SIZE} picked · a team is ${R.TEAM_SIZE} Pets: the first 3 start on your Palette, the other 3 wait as Extra Pets`;
+		count.textContent = `${team.length} of ${R.TEAM_SIZE} picked · a team is ${R.TEAM_SIZE} Pets: the first 3 start on your Palette, the other 3 wait as Extra Pets${mine.size < R.ROSTER.length ? ` · you own ${mine.size} of ${R.ROSTER.length} Pets` : ''}`;
 		startB.disabled = team.length !== R.TEAM_SIZE;
 	};
 	const startB = btn(startLabel, 'green b-start', () => { if (team.length !== R.TEAM_SIZE) return; SV.saveTeam(team); go(team); });
 	const row = h('div', 'rp-row');
-	row.append(btn('Random', 'orange b-random', () => { team = R.dealTeam(Math.random); draw(); }), btn('Back', 'grey b-back', back), startB);
+	row.append(btn('Random', 'orange b-random', () => { team = R.dealTeam(Math.random, new Set(R.ROSTER.map((p) => p.id).filter((id) => !mine.has(id)))).filter((id) => mine.has(id)); draw(); }), btn('Back', 'grey b-back', back), startB);   // (Random: from the Pets that are yours)
+	if (mine.size < R.ROSTER.length) row.appendChild(btn('Get Pets: Packs', 'grey small b-pick-packs', () => packsScreen(() => teamPicker(title, go, { back, extra, startLabel }))));
 	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
 	const sc = screen(title, [extra, pickBar, grid]);
 	sc.classList.add('rp-pickscreen'); if (extra) sc.classList.add('has-rules');
+	draw();
+}
+
+// ------------------------------------------------------------------ PACKS (collection.js; owner 2026-12-10)
+/** The cards this painter owns, as collection.js keeps them. */
+const colNow = () => COL.clean(SV.collection());
+const packMs = (ms) => Math.round(ms * (window.__rpPackSpeed == null ? 1 : window.__rpPackSpeed));   // (the tests hurry it)
+/** A card of the collection, drawn: the maker's card in its finish. o.n: how many are owned; o.form: 1 its second form. */
+function cardFace(id, f, o = {}) {
+	const p = R.petById(id), d = o.form && p.alt ? p.alt : p, url = cardUrl(id, o.form ? 1 : 0);
+	const el = h('div', 'rp-face rp-fin-' + f, url ? '' : petPic(id, p.n, o.form ? 1 : 0, R.mix(d.c[0], d.c[1]).hex));
+	if (url) el.style.backgroundImage = `url("${url}")`;
+	el.dataset.card = COL.keyOf(id, f); el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${d.name}, ${COL.FINISHES[f]}`);
+	return el;
+}
+/**
+ * Packs: 100 stars, 3 cards. The pack is opened HERE (bought, rolled and saved at once, so nothing is lost if the page
+ * is closed), and then shown: it shakes, bursts in paint, and its 3 cards lie face down to be turned over one by one.
+ */
+function packsScreen(back = menu) {
+	M = null; sel = null; mood('menu');
+	let busy = false;
+	const stage = h('div', 'rp-packstage'), info = h('div', 'rp-credit rp-packinfo'), row = h('div', 'rp-row rp-packrow');
+	const draw = () => {
+		const L = colNow(), free = COL.freePack(L), pr = COL.progress(L, R.ROSTER), stars = Stars.stars();
+		stage.innerHTML = ''; stage.className = 'rp-packstage';
+		const pack = h('div', 'rp-pack', `<span class="rp-pack-top"></span><span class="rp-pack-name"><span class="r1">Rain</span><span class="r2">bow</span><br><span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span></span><span class="rp-pack-say">${COL.PACK_SIZE} cards</span><span class="rp-pack-bot"></span>`);
+		pack.setAttribute('role', 'img'); pack.setAttribute('aria-label', 'A pack of ' + COL.PACK_SIZE + ' Rainbow Pets cards');
+		stage.appendChild(pack);
+		info.innerHTML = `A pack holds <b>${COL.PACK_SIZE} cards</b>. Each is a Pet, <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. While there is a Pet you do not own, the first card is one.<br><span class="muted">You own ${pr.pets} of ${pr.ofPets} Pets · ${pr.cards} of ${pr.ofCards} cards · ${COL.packsOpened(L)} packs opened</span>`;
+		row.innerHTML = '';
+		const ob = btn(free ? 'Open your free pack' : `Open a pack · ${COL.PACK_COST} ★`, 'green b-pack-open', () => open());
+		if (!free && stars < COL.PACK_COST) { ob.disabled = true; ob.title = 'Win matches to earn stars'; }
+		row.append(ob, btn('Back', 'grey b-back', back));
+		if (!free && stars < COL.PACK_COST) row.appendChild(h('div', 'rp-banner rp-pack-need', `You have ${stars} ★: a pack is ${COL.PACK_COST}. Win matches to earn more.`));
+		const w = document.getElementById('rp-stars'); if (w) w.textContent = stars;
+	};
+	const open = () => {
+		if (busy) return;
+		const L = colNow(), free = COL.freePack(L);
+		if (!free && !Stars.spend(COL.PACK_COST)) { sound.play('cancel'); toast(`You need ${COL.PACK_COST} stars for a pack`); draw(); return; }
+		const cards = COL.rollPack(L, R.ROSTER, window.__rpPackRnd || Math.random), before = COL.counts(L), had = new Set(COL.ownedPets(L));
+		SV.setCollection(COL.addPack(L, SV.device(), cards, free));   // (saved before it is shown: the cards are the painter's from here)
+		if (!free && net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
+		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
+		busy = true; row.innerHTML = '';
+		const seen = new Set();
+		const news = cards.map((c) => { const k = COL.keyOf(c.id, c.f), tag = !had.has(c.id) && !seen.has(c.id) ? 'new' : !before[k] && !seen.has(k) ? 'finish' : ''; seen.add(c.id); seen.add(k); return tag; });
+		const pack = stage.querySelector('.rp-pack'), pr = pack.getBoundingClientRect(), at = { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 };
+		stage.classList.add('is-shaking'); psfx('gather', { c: 'Y' }); speak('Opening a pack');
+		setTimeout(() => {
+			if (!stage.isConnected) return;
+			psfx('wipe'); ['R', 'Y', 'B', 'G', 'P', 'O'].forEach((c, i) => inkSplat(at.x + Math.cos(i) * 60, at.y + Math.sin(i * 1.7) * 70, CH[c], 70, { drops: 14, power: 1.5 }));
+			stage.classList.remove('is-shaking'); stage.classList.add('is-open'); stage.innerHTML = '';
+			const fan = h('div', 'rp-packfan'); let turned = 0;
+			const done = () => {
+				busy = false; row.innerHTML = '';
+				const L2 = colNow(), again = btn(`Open another · ${COL.PACK_COST} ★`, 'green b-pack-open', () => { draw(); open(); });
+				if (Stars.stars() < COL.PACK_COST) again.disabled = true;
+				row.append(again, btn('Done', 'grey b-pack-done', () => { draw(); focusEl('.b-pack-open'); }), btn('Back', 'grey b-back', back));
+				const p2 = COL.progress(L2, R.ROSTER); info.innerHTML = `<span class="muted">You own ${p2.pets} of ${p2.ofPets} Pets · ${p2.cards} of ${p2.ofCards} cards · ${Stars.stars()} ★ left</span>`;
+				if (padUsed) focusEl('.b-pack-done');
+			};
+			cards.forEach((c, i) => {
+				const p = R.petById(c.id), b = h('button', 'rp-packcard rp-nav'); b.type = 'button'; b.dataset.i = i; b.dataset.card = COL.keyOf(c.id, c.f);
+				b.style.setProperty('--i', i); b.style.setProperty('--tilt', ((i - 1) * 5) + 'deg');
+				b.setAttribute('aria-label', 'A card, face down: turn it over');
+				const inner = h('span', 'rp-packcard-in'), backF = h('span', 'rp-packcard-back'), front = h('span', 'rp-packcard-front');
+				backF.style.backgroundImage = `url("${colorUrl('back')}")`;
+				front.appendChild(cardFace(c.id, c.f));
+				inner.append(backF, front); b.appendChild(inner);
+				b.appendChild(h('span', 'rp-packcard-name', `<b>${esc(p.name)}</b><small class="rp-fin-name f${c.f}">${COL.FINISHES[c.f]}</small>${news[i] === 'new' ? '<i class="rp-badge new">NEW PET!</i>' : news[i] === 'finish' ? '<i class="rp-badge">new finish</i>' : ''}`));
+				b.addEventListener('click', () => {
+					if (b.classList.contains('is-up')) return;
+					b.classList.add('is-up', 'f' + c.f); if (news[i]) b.classList.add('is-new'); turned++;
+					b.setAttribute('aria-label', `${p.name}, ${COL.FINISHES[c.f]}${news[i] === 'new' ? ', a new Pet' : news[i] === 'finish' ? ', a new finish' : ''}`);
+					speak(b.getAttribute('aria-label'));
+					const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+					psfx('pop'); sound.play('cardSlide1');
+					if (c.f === 1) { psfx('sparkle'); inkBurst(x, y, '#ffffff', { n: 16, power: 0.8, up: 0.6 }); }
+					if (c.f === 2) { psfx('sparkle', { pitch: 1.3 }); psfx('splat', { c: 'P' }); R.WHEEL.forEach((col, j) => inkSplat(x + Math.cos(j) * r.width * 0.7, y + Math.sin(j) * r.height * 0.5, CH[col], r.width * 0.5, { drops: 12, power: 1.4 })); }
+					else if (news[i] === 'new') inkSplat(x, y, R.mix(p.c[0], p.c[1]).hex || '#ffd23f', r.width * 0.8, { drops: 14 });
+					if (turned === cards.length) setTimeout(done, packMs(500));
+				});
+				fan.appendChild(b);
+			});
+			stage.appendChild(fan);
+			row.appendChild(btn('Turn them all over', 'blue b-pack-all', () => { fan.querySelectorAll('.rp-packcard:not(.is-up)').forEach((b, j) => setTimeout(() => b.click(), packMs(j * 260))); }));
+			info.innerHTML = '<span class="muted">Turn each card over.</span>';
+			if (padUsed) focusEl('.rp-packcard');
+		}, packMs(900));
+	};
+	screen('Packs', [stage, info, row]);
 	draw();
 }
 
@@ -1394,7 +1496,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});

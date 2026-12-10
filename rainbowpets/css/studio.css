@@ -376,3 +376,80 @@ html.rp-letters .rp-dot[title]::after { content: none; }
 @keyframes rp-end-pet { from { translate: 0 30px; scale: .6; opacity: 0; } to { translate: 0 0; scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .rp-end, .rp-end-pet { animation: none; } }
 html[data-text="1"] .rp-end-stars, html[data-text="2"] .rp-end-stars { font-size: calc(22px * var(--ts)); }
+
+/* ---------------- PACKS, AND A CARD'S FINISH (collection.js, main.js packsScreen; owner 2026-12-10) */
+/* the menu: the play buttons, then the studio's tiles (2 across), then the small ones (3 across) */
+.rp-menu .btn { position: relative; }
+.rp-badge { position: absolute; top: -10px; right: -8px; font-style: normal; font-size: 14px; font-weight: 700; background: var(--mark); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px 16px 12px 16px; padding: 0 9px; rotate: 6deg; box-shadow: 0 3px 0 var(--ink); text-shadow: none; white-space: nowrap; z-index: 3; }
+.rp-badge.new { background: #ff5f55; color: #fff; }
+.btn.purple { --b: #8e4fc9; --bd: #6a379c; }
+@media (min-width: 980px) and (orientation: landscape) {
+	.rp-home .rp-menu { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.rp-home .rp-menu .btn { grid-column: span 6; }
+	.rp-home .rp-menu .btn.tile { grid-column: span 3; }
+	.rp-home .rp-menu .btn.tile.wide { grid-column: span 6; }
+	.rp-home .rp-menu .btn.mini { grid-column: span 2; font-size: clamp(15px, 2.1vh, 18px); padding: clamp(4px, .9vh, 8px) 6px; border-width: 3px; box-shadow: 0 4px 0 var(--ink); }
+	.rp-home .rp-menu .btn.mini small { display: none; }
+}
+/* a card of the collection, in its finish. Plain: as printed. Glossy: a band of light crosses it. Rainbow: paint on it. */
+.rp-face { position: relative; width: 100%; aspect-ratio: 716 / 1000; border-radius: 6.5% / 4.6%; background: var(--card) center / cover no-repeat; overflow: hidden; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.rp-face svg { width: 80%; height: auto; }
+.rp-face.rp-fin-1::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .0) 42%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, 0) 58%, transparent 62%); background-size: 260% 100%; animation: rp-gloss 2.8s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
+.rp-face.rp-fin-1 { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85), inset 0 0 18px rgba(255, 255, 255, .5); }
+.rp-face.rp-fin-2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0, #ff5f55); background-size: 300% 300%; animation: rp-rainbow 5s linear infinite; mix-blend-mode: color; opacity: .55; pointer-events: none; z-index: 1; }
+.rp-face.rp-fin-2::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); background-size: 260% 100%; animation: rp-gloss 2.2s ease-in-out infinite; mix-blend-mode: soft-light; pointer-events: none; z-index: 2; }
+.rp-face.rp-fin-2 { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .9), inset 0 0 26px rgba(255, 255, 255, .6); }
+@keyframes rp-gloss { 0%, 20% { background-position: 130% 0; } 70%, 100% { background-position: -60% 0; } }
+@keyframes rp-rainbow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+.rp-fin-name { font-weight: 700; }
+.rp-fin-name.f1 { color: #0f6fb8; } .rp-fin-name.f2 { background: linear-gradient(90deg, #d0281f, #c56a00, #8a7400, #17853f, #1a5fc0, #7a36b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the packs screen: the pack, then its 3 cards */
+.rp-packstage { position: relative; width: 100%; flex: 1 1 auto; min-height: min(46vh, 380px); display: flex; align-items: center; justify-content: center; }
+.rp-pack { position: relative; width: min(230px, 46vw, 34vh); aspect-ratio: 23 / 31; border-radius: 10px; border: 4px solid var(--ink); box-shadow: 0 10px 0 rgba(31, 27, 46, .85), 0 26px 40px rgba(31, 27, 46, .25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8%; overflow: hidden; rotate: -3deg; animation: rp-pack-bob 2.4s ease-in-out infinite alternate;
+	background: radial-gradient(circle at 24% 22%, #ff8a80 0 16%, transparent 17%), radial-gradient(circle at 80% 30%, #6fb2ff 0 13%, transparent 14%), radial-gradient(circle at 70% 78%, #6fe08a 0 18%, transparent 19%), radial-gradient(circle at 18% 72%, #c48cf0 0 12%, transparent 13%), radial-gradient(circle at 50% 50%, #ffe680 0 44%, #ffd23f 45%); }
+.rp-pack::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .7) 50%, transparent 60%); background-size: 260% 100%; animation: rp-gloss 3.2s ease-in-out infinite; pointer-events: none; }
+.rp-pack-top, .rp-pack-bot { position: absolute; left: 0; right: 0; height: 7%; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, #f6efe1 3px 9px); border-bottom: 3px solid var(--ink); }
+.rp-pack-top { top: 0; } .rp-pack-bot { bottom: 0; border-bottom: 0; border-top: 3px solid var(--ink); }
+.rp-pack-name { font-family: m6x11, monospace; font-size: clamp(30px, 6.4vh, 54px); line-height: .9; text-align: center; text-shadow: 2px 3px 0 var(--ink); rotate: -4deg; }
+.rp-pack-name .r1 { color: #e8403a; } .rp-pack-name .r2 { color: #f28c28; } .rp-pack-name .r4 { color: #2fae56; } .rp-pack-name .r5 { color: #2f7fe0; } .rp-pack-name .r6 { color: #8e4fc9; }
+.rp-pack-say { background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; padding: 1px 14px; border-radius: 12px 16px 12px 16px; }
+.rp-packstage.is-shaking .rp-pack { animation: rp-pack-shake .12s linear infinite; }
+@keyframes rp-pack-bob { from { translate: 0 0; } to { translate: 0 -10px; } }
+@keyframes rp-pack-shake { 0% { translate: -4px 0; rotate: -5deg; } 50% { translate: 4px -3px; rotate: -1deg; } 100% { translate: -4px 0; rotate: -5deg; } }
+.rp-packinfo { max-width: 620px; }
+.rp-packrow { min-height: 52px; }
+.rp-pack-need { flex-basis: 100%; text-align: center; font-size: 15px; }
+.rp-packfan { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 2.4vw, 30px); perspective: 1200px; width: 100%; }
+.rp-packcard { position: relative; width: min(210px, 28vw, 30vh); padding: 0; border: 0; background: none; font-family: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; rotate: var(--tilt, 0deg); animation: rp-deal .5s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: calc(var(--i, 0) * .12s); transition: rotate .2s ease, translate .2s ease; }
+.rp-packcard-in { position: relative; display: block; width: 100%; aspect-ratio: 716 / 1000; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); border-radius: 6.5% / 4.6%; }
+.rp-packcard-back, .rp-packcard-front { position: absolute; inset: 0; border-radius: 6.5% / 4.6%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 4px solid var(--ink); box-shadow: 0 7px 0 rgba(31, 27, 46, .85); overflow: hidden; box-sizing: border-box; }
+.rp-packcard-back { background: #fff center / cover no-repeat; }
+.rp-packcard-front { transform: rotateY(180deg); background: var(--card); }
+.rp-packcard.is-up .rp-packcard-in { transform: rotateY(180deg); }
+.rp-packcard.is-up { rotate: 0deg; cursor: default; }
+.rp-packcard:not(.is-up):hover, .rp-packcard:not(.is-up)[data-focus] { translate: 0 -10px; }
+.rp-packcard[data-focus] { outline: none; box-shadow: none; } .rp-packcard[data-focus] .rp-packcard-in { outline: 4px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 6px var(--mark); }
+.rp-packcard.is-up.f1 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 7px #bfe3ff, 0 0 30px #8ecbff; }
+.rp-packcard.is-up.f2 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 4px #ff5f55, 0 0 0 8px #ffd23f, 0 0 0 12px #6fb2ff, 0 0 44px #c48cf0; }
+.rp-packcard-name { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; visibility: hidden; opacity: 0; transition: opacity .3s ease .35s; min-height: 44px; }
+.rp-packcard.is-up .rp-packcard-name { visibility: visible; opacity: 1; }
+.rp-packcard-name b { font-size: 20px; font-weight: 700; } .rp-packcard-name small { font-size: 16px; }
+.rp-packcard-name .rp-badge { top: auto; bottom: 100%; right: -30px; margin-bottom: 4px; }
+@keyframes rp-deal { from { translate: 0 60px; scale: .4; opacity: 0; } to { translate: 0 0; scale: 1; opacity: 1; } }
+/* own it to play it: a Pet not owned yet, in the team picker */
+.rp-picker .rp-pet.is-locked { filter: grayscale(1) brightness(.92) contrast(.9); opacity: .7; cursor: not-allowed; }
+.rp-picker .rp-pet.rp-full.is-locked > .rp-lock { display: block; }
+.rp-lock { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 12px; white-space: nowrap; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .rp-pack, .rp-pack::after, .rp-face::after, .rp-face::before, .rp-packcard { animation: none !important; } .rp-packcard-in { transition: none; } }
+html.rp-still .rp-packcard-in { transition: none !important; }
+html[data-text="1"] .rp-packcard-name b, html[data-text="2"] .rp-packcard-name b { font-size: calc(20px * var(--ts)); }
+
+/* (a phone, a narrow window: the menu's small buttons go 2 across, so the menu is shorter) */
+@media (max-width: 979px), (orientation: portrait) {
+	.rp-home .rp-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(560px, 100%); }
+	.rp-home .rp-menu .btn { grid-column: span 2; }
+	.rp-home .rp-menu .btn.mini, .rp-home .rp-menu .btn.tile:not(.wide) { grid-column: span 1; font-size: 19px; padding: 10px 6px; }
+	.rp-home .rp-menu .btn.mini small { display: none; }
+	.rp-packcard-name .rp-badge { right: -6px; font-size: 12px; padding: 0 5px; }
+	.rp-packcard-name b { font-size: 16px; } .rp-packcard-name small { font-size: 14px; }
+}

@@ -34,6 +34,11 @@ export const pathCleared = () => { const c = (readSave().path || {}).cleared; re
 export const markCleared = (id) => { const c = pathCleared(); if (!c.includes(id)) c.push(id); return write({ path: { cleared: c } }); };
 export const lastTeam = () => { const t = readSave().team; return Array.isArray(t) ? t.filter((x) => typeof x === 'string').slice(0, 6) : []; };
 export const saveTeam = (t) => write({ team: t.slice(0, 6) });
+/** This device's own name in the collection's ledger (collection.js): made once, kept with the save. */
+export function device() { let d = readSave().dev; if (typeof d !== 'string' || !/^[a-z0-9]{6,24}$/.test(d)) { d = 'd' + Math.floor(Math.random() * 36 ** 6).toString(36).padStart(6, '0') + (Date.now() % 36 ** 4).toString(36).padStart(4, '0'); write({ dev: d }); } return d; }
+/** The cards this painter owns: the ledger collection.js keeps (null: nothing opened yet; the starters are owned anyway). */
+export const collection = () => readSave().col || null;
+export const setCollection = (L) => write({ col: L });
 /** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
 export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
 export const setLook = (patch) => write({ look: { ...look(), ...patch } });
