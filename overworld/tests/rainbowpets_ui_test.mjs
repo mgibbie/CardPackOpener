@@ -324,6 +324,31 @@ try {
 		A(lay.order && lay.line && lay.onScreen && lay.canvasW >= 230 && lay.sideRight && !lay.scroll, 'a 1280 x 760 window: the Canvas is between the Palette of my Rival (above it) and mine (below it), in one line, all on screen; the guide is at the side', lay);
 		await t.click('.rp-pet[data-uid="a0"]');
 		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');
+		// ITS OWN LOOK (owner, 2026-12-10): a paint studio. Paper, card stock and ink; a rounded font; the pixel font only on the logo.
+		{
+			const look = await t.page.evaluate(async () => {
+				await document.fonts.ready;
+				const cs = (q) => getComputedStyle(document.querySelector(q)), rgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+				const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+				const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return +((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(1); };
+				const paper = cs('body').backgroundColor, card = cs('.rp-info').backgroundColor;
+				const blots = [...document.querySelectorAll('.rp-studio i')], maskOf = (e) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(e).maskImage || getComputedStyle(e).webkitMaskImage || '') || [])[1];
+				const loaded = await Promise.all(blots.map((e) => fetch(maskOf(e)).then((r) => r.ok && r.text()).then((x) => !!x && x.includes('<path')).catch(() => false)));
+				return { font: cs('body').fontFamily, fredoka: document.fonts.check('600 20px Fredoka'), logo: cs('.rp-title').fontFamily, hintFont: cs('.rp-hint').fontFamily,
+					paperLum: +lum(rgb(paper)).toFixed(2), body: ratio(cs('body').color, paper), info: ratio(cs('.rp-info').color, card), hint: ratio(cs('.rp-hint').color, paper), muted: ratio(cs('.rp-info .muted').color, card), head: ratio(cs('.rp-board-head').color, paper),
+					bodyImg: cs('body').backgroundImage, blots: blots.length, loaded: loaded.filter(Boolean).length, blotColors: blots.map((e) => getComputedStyle(e).backgroundColor).join('|'), mood: document.body.dataset.mood,
+					cword: !!document.querySelector('.rp-info .rp-cword i') && ratio(cs('.rp-info .rp-cword').color, card), btnBorder: parseFloat(cs('.b-pass').borderTopWidth), panelBorder: parseFloat(cs('.rp-info').borderTopWidth) };
+			});
+			A(/Fredoka/.test(look.font) && look.fredoka && /m6x11/.test(look.logo) && /Fredoka/.test(look.hintFont), 'the text is in the rounded font (loaded); only the logo keeps the pixel font', look);
+			A(look.paperLum > 0.7 && look.bodyImg === 'none' && look.body >= 7 && look.info >= 7 && look.hint >= 7 && look.head >= 7 && look.muted >= 4.5, 'the table is paper and the panels card stock: ink on them reads (contrast 7 or more; the quiet text 4.5 or more)', look);
+			A(look.blots === 6 && look.loaded === 6 && look.mood === 'me', 'paint has got on the table: 6 splats, their shapes loaded; on my turn the studio is in my colors', look);
+			A(look.cword >= 7 && look.btnBorder >= 3 && look.panelBorder >= 3, 'a color named in a sentence is a dot of the paint and the word in ink; buttons and panels have an ink line round them', look);
+			const mine = look.blotColors;
+			const theirs = await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, was = S.cur; S.cur = 1; g.refresh(); await new Promise((r) => setTimeout(r, 1300)); const out = { mood: document.body.dataset.mood, colors: [...document.querySelectorAll('.rp-studio i')].map((e) => getComputedStyle(e).backgroundColor).join('|') }; S.cur = was; g.refresh(); return out; });
+			A(theirs.mood === 'rival' && theirs.colors !== mine, 'on a Rival\'s turn the paint on the table changes color', theirs);
+			await t.click('.rp-pet[data-uid="a0"]');
+			if (!(await t.page.evaluate(() => !!document.querySelector('.b-move-here')))) await t.click('.rp-pet[data-uid="a0"]');
+		}
 		await t.click('.b-move-here');
 		const v = await t.V();
 		A(v.used.move && v.canvas.O.join() === 'a0', '"Move here" moves it');

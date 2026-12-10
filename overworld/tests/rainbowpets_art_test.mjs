@@ -55,5 +55,14 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 {
 	A(has('mats/canvas_mat.webp') && has('mats/palette_mat.webp') && T.MAT_CUT.canvas.length === 4 && T.MAT_CUT.palette.every((v) => v > 0 && v < 1) && /mats\/canvas_mat\.webp$/.test(ARTJS.matUrl('canvas_mat')), 'the cuts of the 2 mats the table shows are there: the Canvas mat without its surround, the palette of the Palette mat with its 3 card slots');
 }
+// ---------- its own look (owner, 2026-12-10): the paint splats are drawn by a tool, and the font's licence ships with it
+{
+	const SP = await imp('tools/rainbowpets_splats.mjs');
+	const lf = (x) => x.split('\r\n').join('\n');
+	const drift = Object.entries(SP.FILES).filter(([name, make]) => !fs.existsSync(path.join(DIR, 'ui', name)) || lf(fs.readFileSync(path.join(DIR, 'ui', name), 'utf8')) !== make()).map(([name]) => name);
+	A(Object.keys(SP.FILES).length === 5 && drift.length === 0 && SP.splat(11) === SP.splat(11) && SP.splat(11) !== SP.splat(12), 'the 3 splats and 2 brush strokes of the studio are the tool\'s own output (the same seed draws the same splat)', drift);
+	const font = path.join(ROOT, 'rainbowpets/fonts');
+	A(fs.statSync(path.join(font, 'fredoka.woff2')).size > 10000 && /SIL OPEN FONT LICENSE/i.test(fs.readFileSync(path.join(font, 'OFL.txt'), 'utf8')), 'the rounded font ships with its licence (SIL Open Font License)');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

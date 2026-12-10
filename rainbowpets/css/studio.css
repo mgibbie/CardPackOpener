@@ -1,0 +1,151 @@
+/* Rainbow Pets — ITS OWN LOOK: a paint studio (owner, 2026-12-10: "as polished as MTG Arena, with Splatoon paint").
+   Rainbow Pets is the one game that leaves the Balatro look: its cards are children's drawings and its mats are ink on
+   white paper, so the table is paper, the panels are card stock with an ink line round them, and the color is paint.
+   Loaded after micatro.css (the kit: buttons and their sounds) and rainbowpets.css (the layout), and changes only how
+   things look. The font is Fredoka (SIL Open Font License, fonts/OFL.txt); the pixel font stays on the logo. */
+@font-face { font-family: 'Fredoka'; src: url('../fonts/fredoka.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+:root { --ink: #1f1b2e; --ink-soft: #5d5672; --paper: #efe7d6; --card: #fffdf8; --mark: #ffd23f; --go: #17a550;
+	--rp-r: #e8403a; --rp-o: #f28c28; --rp-y: #f5d02f; --rp-g: #3fb55a; --rp-b: #2f7fe0; --rp-p: #8e4fc9; }
+html body { background: var(--paper); color: var(--ink); font-family: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; font-weight: 500; }
+.loading { color: var(--ink); font-weight: 600; }
+/* (the canvas under the page: the paint that stays on the table is drawn on it; nothing else is) */
+#bg { background: none; pointer-events: none; }
+
+/* ---------------- the studio: paper, and paint that got on the table. Whose turn it is changes the paint. */
+.rp-studio { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.rp-studio i { position: absolute; width: var(--w, 52vmin); aspect-ratio: 1; background: var(--c); opacity: .5; rotate: var(--turn, 0deg);
+	-webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; transition: background-color .9s ease, opacity .9s ease; }
+.rp-studio i:nth-child(1) { --m: url('../art/ui/splat1.svg'); left: -14vmin; top: -16vmin; --c: var(--c1); }
+.rp-studio i:nth-child(2) { --m: url('../art/ui/splat2.svg'); right: -16vmin; top: -10vmin; --w: 46vmin; --turn: 40deg; --c: var(--c2); }
+.rp-studio i:nth-child(3) { --m: url('../art/ui/splat3.svg'); left: -12vmin; bottom: -18vmin; --w: 48vmin; --turn: -25deg; --c: var(--c3); }
+.rp-studio i:nth-child(4) { --m: url('../art/ui/splat1.svg'); right: -12vmin; bottom: -16vmin; --w: 56vmin; --turn: 150deg; --c: var(--c4); }
+.rp-studio i:nth-child(5) { --m: url('../art/ui/splat2.svg'); left: 38%; top: -22vmin; --w: 34vmin; --turn: 200deg; --c: var(--c5); opacity: .32; }
+.rp-studio i:nth-child(6) { --m: url('../art/ui/splat3.svg'); left: 22%; bottom: -20vmin; --w: 30vmin; --turn: 70deg; --c: var(--c6); opacity: .32; }
+body { --c1: var(--rp-r); --c2: var(--rp-b); --c3: var(--rp-y); --c4: var(--rp-g); --c5: var(--rp-p); --c6: var(--rp-o); }
+body[data-mood="me"] { --c1: var(--rp-y); --c2: var(--rp-o); --c3: var(--rp-g); --c4: var(--rp-y); --c5: var(--rp-r); --c6: var(--rp-g); }
+body[data-mood="rival"] { --c1: var(--rp-b); --c2: var(--rp-p); --c3: var(--rp-b); --c4: var(--rp-p); --c5: var(--rp-b); --c6: var(--rp-p); }
+body[data-mood="won"] { --c1: var(--rp-y); --c2: var(--rp-r); --c3: var(--rp-b); --c4: var(--rp-g); --c5: var(--rp-o); --c6: var(--rp-p); }
+body[data-mood="won"] .rp-studio i { opacity: .8; }
+body[data-mood="over"] { --c1: #8d8799; --c2: #a39db0; --c3: #a39db0; --c4: #8d8799; --c5: #a39db0; --c6: #8d8799; }
+@media (prefers-reduced-motion: reduce) { .rp-studio i { transition: none; } }
+
+/* ---------------- card stock: a panel is white card with an ink line, drawn a little by hand */
+.rp-panel { background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px; box-shadow: 0 5px 0 rgba(31, 27, 46, .9); }
+.muted { color: var(--ink-soft); }
+.gold { color: #ffcf4a; }
+
+/* ---------------- buttons: flat paint with an ink line. (The kit's .btn still makes them click.) */
+.btn { font-family: inherit; font-weight: 600; letter-spacing: .01em; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .28); border: 3px solid var(--ink); border-radius: 16px 20px 15px 22px / 20px 15px 22px 16px; box-shadow: 0 4px 0 var(--ink); padding: 7px 16px 8px; font-size: 21px; line-height: 1.1; transition: translate .08s ease, box-shadow .08s ease, filter .12s ease; }
+.btn:hover:not(:disabled) { filter: brightness(1.08) saturate(1.1); translate: 0 -1px; box-shadow: 0 5px 0 var(--ink); }
+.btn:active:not(:disabled) { translate: 0 3px; box-shadow: 0 1px 0 var(--ink); }
+.btn:disabled { filter: grayscale(.7) brightness(.95); opacity: .6; box-shadow: 0 2px 0 var(--ink); }
+.btn.small { font-size: 16px; padding: 4px 11px 5px; border-width: 2px; box-shadow: 0 3px 0 var(--ink); }
+.btn.grey { --b: #fffdf8; color: var(--ink); text-shadow: none; }
+.btn .bal-key { font-family: m6x11, monospace; }
+.btn[data-focus], .rp-nav[data-focus] { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--mark), 0 4px 0 var(--ink); }
+
+/* ---------------- the top row: the logo keeps the pixel font */
+.rp-title { font-family: m6x11, monospace; text-shadow: 2px 3px 0 var(--ink), 3px 5px 0 rgba(31, 27, 46, .25); -webkit-text-stroke: 0; }
+.rp-title .r1 { color: #e8403a; } .rp-title .r2 { color: #f28c28; } .rp-title .r3 { color: #e0b400; } .rp-title .r4 { color: #2fae56; } .rp-title .r5 { color: #2f7fe0; } .rp-title .r6 { color: #8e4fc9; }
+.rp-wallet { background: var(--ink); color: #fff; border-radius: 12px 16px 12px 16px; font-weight: 600; padding: 3px 12px; font-size: 20px; }
+.rp-status { color: var(--ink); }
+
+/* ---------------- screens */
+.rp-screen h2 { position: relative; font-size: 36px; font-weight: 700; color: var(--ink); text-shadow: none; padding: 4px 34px; margin: 8px 0 4px; z-index: 0; }
+.rp-screen h2::before { content: ''; position: absolute; inset: -4px 0; z-index: -1; background: var(--mark); -webkit-mask: url('../art/ui/stroke1.svg') center / 100% 100% no-repeat; mask: url('../art/ui/stroke1.svg') center / 100% 100% no-repeat; }
+.rp-credit { color: var(--ink-soft); font-size: 17px; }
+.rp-menu .btn { font-size: 27px; font-weight: 700; padding: 16px 14px 16px; border-width: 4px; box-shadow: 0 6px 0 var(--ink); border-radius: 26px 34px 24px 38px / 34px 24px 38px 26px; }
+.rp-menu .btn small { font-size: 15px; font-weight: 500; opacity: .95; }
+.rp-menu .btn:nth-child(even) { rotate: .6deg; } .rp-menu .btn:nth-child(odd) { rotate: -.6deg; }
+.rp-chooser .btn.on { box-shadow: 0 0 0 4px var(--mark), 0 4px 0 var(--ink); }
+.rp-howto { font-size: 18px; line-height: 1.4; font-weight: 400; }
+.rp-howto h3 { color: var(--ink); font-weight: 700; display: inline-block; background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0 4px; }
+.rp-howto b { font-weight: 600; }
+.rp-stage .rp-stage-n { background: rgba(31, 27, 46, .3); }
+.rp-pickbar { background: var(--card); border: 3px solid var(--ink); box-shadow: 0 5px 0 rgba(31, 27, 46, .9); }
+.rp-power { background: rgba(31, 27, 46, .06); font-size: 15px; font-weight: 400; }
+.rp-power b { font-weight: 600; }
+.rp-power.on { border-color: #e0a800; background: rgba(255, 210, 63, .3); }
+.rp-bolt { background: var(--ink); }
+
+/* ---------------- the table */
+.rp-canvas.mat { box-shadow: 0 0 0 3px var(--ink), 0 7px 0 3px rgba(31, 27, 46, .85), 0 16px 30px rgba(31, 27, 46, .18); }   /* (an ink line that takes no room: the Canvas is sized to the room it has) */
+.rp-palette.mat { filter: drop-shadow(0 4px 0 rgba(31, 27, 46, .55)); }
+.rp-board-head, .rp-extras { text-shadow: none; color: var(--ink); }
+.rp-board-head b { font-weight: 700; }
+.rp-seatname { color: var(--ink); background: var(--seat, #fff); border: 2px solid var(--ink); border-radius: 12px 16px 12px 16px; padding: 0 10px; box-shadow: 0 2px 0 var(--ink); }
+.rp-counts { color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 1px 9px; font-weight: 500; }
+.rp-chip { background: var(--card); color: var(--ink); border: 2px solid var(--ink); font-weight: 500; }
+.rp-chip.is-sel { box-shadow: 0 0 0 3px var(--mark); }
+.rp-chip.is-target { box-shadow: 0 0 0 3px var(--go); }
+.rp-open { border-color: rgba(31, 27, 46, .4); color: rgba(31, 27, 46, .55); }
+.rp-under { background: var(--ink); color: var(--mark); }
+.rp-tag { border: 2px solid var(--ink); }
+.rp-banner { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.rp-pet { box-shadow: 0 4px 0 rgba(31, 27, 46, .55); font-weight: 600; }
+.rp-pet .rp-by { color: var(--ink-soft); font-weight: 400; }
+.rp-pet.is-sel { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--mark), 0 4px 0 7px rgba(31, 27, 46, .35); }
+.rp-pet.is-target { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--go); }
+.rp-owner { border: 2px solid var(--ink); font-weight: 600; }
+.rp-turnpill { border: 3px solid var(--ink); font-weight: 700; box-shadow: 0 3px 0 var(--ink); }
+.rp-canvas.mat .rp-canvas-mid small { font-weight: 600; }
+.rp-cspot-lbl { font-weight: 600; }
+.rp-card { box-shadow: 0 4px 0 rgba(31, 27, 46, .6); }
+.rp-card.is-sel { box-shadow: 0 0 0 3px var(--ink), 0 0 0 7px var(--mark); }
+/* the 3 actions of a turn, the hint */
+/* (they are a tally, not buttons: flat tags) */
+.rp-act { background: rgba(31, 27, 46, .1); color: var(--ink); border: 0; border-radius: 999px; font-weight: 600; font-size: 15px; padding: 3px 11px; }
+.rp-act.used { background: var(--go); color: #fff; }
+.rp-act.used b { color: #fff; }
+.rp-act.idle { opacity: .55; }
+.rp-hint { color: var(--ink); text-shadow: none; font-weight: 600; }
+.rp-hint:not(:empty) { justify-self: start; background: linear-gradient(transparent 50%, var(--mark) 50%); padding: 0 6px; }
+/* the log, the guide, a Pet being read */
+.rp-info { font-size: 16px; line-height: 1.3; font-weight: 400; }
+.rp-info h4 { font-weight: 700; font-size: 23px; }
+.rp-info b { font-weight: 600; }
+.rp-feed { font-size: 15px; line-height: 1.25; font-weight: 400; }
+.rp-feed div { border-bottom: 1px dashed rgba(31, 27, 46, .2); }
+.rp-feed div:first-child { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 55%, var(--mark) 55%); }
+.rp-guide { font-size: 16px; }
+.rp-guide-note, .rp-guide-opp { color: var(--ink-soft); font-size: 13px; }
+.rp-dot { border-color: var(--ink); }
+/* a color's name in a sentence: a dot of the paint, then the word in ink (a yellow word on paper cannot be read) */
+.rp-cword { display: inline-flex; align-items: baseline; gap: 5px; font-weight: 700; white-space: nowrap; }
+.rp-cword i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; border: 2px solid var(--ink); background: var(--c); align-self: center; }
+
+/* ---------------- what pops up */
+.rp-modal-bg { background: rgba(31, 27, 46, .5); }
+.rp-modal { font-size: 20px; }
+.rp-modal h3 { font-weight: 700; }
+.rp-toast { color: #fff; font-weight: 600; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); border-radius: 18px 24px 16px 26px / 24px 16px 26px 18px; padding: 8px 20px; font-size: 22px; }
+.rp-flight { background: var(--card); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 5px 0 rgba(31, 27, 46, .9); border-radius: 18px 24px 16px 26px / 24px 16px 26px 18px; font-weight: 500; }
+.rp-flight i { background: var(--ink); }
+.rp-news-time { background: rgba(31, 27, 46, .18); border: 2px solid var(--ink); height: 12px; }
+.rp-bigbanner { font-weight: 700; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); border-radius: 28px 40px 26px 44px / 40px 26px 44px 28px; padding: 10px 40px; text-shadow: 0 3px 0 rgba(31, 27, 46, .55); }
+
+/* ---------------- a phone held upright: your board is a sheet of card at the foot of the screen */
+@media (orientation: portrait), (max-width: 760px) {
+	.rp-me { background: var(--card); border-top: 3px solid var(--ink); box-shadow: 0 -5px 0 rgba(31, 27, 46, .15); }
+	.rp-me .rp-board { border: 0; box-shadow: none; background: none; padding: 2px 4px; }
+	.rp-me .rp-board.is-turn { box-shadow: inset 0 0 0 3px var(--mark); border-radius: 12px; }
+	.rp-rivals .rp-board { border-width: 2px; }
+	.rp-btn-row .btn, .rp-me .rp-bar .btn { padding: 4px 10px 5px; }
+	.rp-screen h2 { font-size: 28px; }
+	/* (the boards stay short, so the Canvas keeps its room) */
+	.rp-chip { font-size: 12px; padding: 1px 6px 1px 1px; border-width: 1.5px; gap: 3px; } .rp-chip img.rp-pet-img { width: 22px; height: 16px; }
+	.rp-extras { gap: 3px; font-size: 12px; }
+	.rp-seatname { padding: 0 7px; border-width: 1.5px; box-shadow: 0 1px 0 var(--ink); } .rp-counts { border-width: 1.5px; padding: 0 6px; font-size: 13px; gap: 5px; }
+	.rp-rivals .rp-board, .rp-panel.rp-board { border-width: 2px; box-shadow: 0 3px 0 rgba(31, 27, 46, .9); }
+	.rp-me .rp-act { font-size: 12px; padding: 2px 8px; } .rp-me .rp-hint { font-size: 14px; }
+	.rp-hint:not(:empty) { display: table; margin: 0 auto; }
+	.rp-menu .btn { font-size: 23px; padding: 12px 10px; }
+}
+.rp-board.is-turn { box-shadow: 0 5px 0 rgba(31, 27, 46, .9), 0 0 0 4px var(--mark); }
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 521px) {
+	.rp-board, .rp-board.is-turn, .rp-board.is-partner { border: 0; box-shadow: none; background: none; }
+	.rp-board.is-turn > .rp-palette { box-shadow: none; filter: drop-shadow(0 0 0 var(--ink)) drop-shadow(0 0 10px var(--mark)) drop-shadow(0 0 3px var(--mark)); }
+	.rp-counts { background: var(--card); }
+	.rp-me .rp-bar .btn { font-size: 19px; padding: 5px 13px 6px; } .rp-me .rp-bar .btn.small { font-size: 15px; padding: 3px 9px 4px; }
+}
