@@ -20,6 +20,7 @@ import { sfx } from '/site/ui/sfx.js';
 import { loadFont } from '/site/ui/canvas.js';
 import { Run, Tape, hashJSON } from '/site/plat/tape.js';
 import * as Stars from '/site/stars.js';
+import * as SP from './starpay.js';   // stars are earned on the account: the server pays a run
 import { keepReplay, listReplays } from './replay.js';
 import { freshSeed } from '/site/plat/rng.js';
 import * as E from './engine.js';
@@ -43,6 +44,13 @@ const params = new URLSearchParams(location.search);
 let run = null, paused = false, resumed = null;   // resumed: { level, drift } when this page load picked a run back up
 let full = new Tape();    // every tick of the run since it began (the replay); Run keeps only the tape since its keyframe
 let net = null, publisher = null, paid = false, lastReplay = null;
+let tk = '', pay = null;   // this run's ticket from the server (starpay.js), and how its stars went
+/** Asks the server for this run's ticket (signed in, a run in play that has none yet). */
+function askTicket() {
+	if (tk || training || !net || !run || run.state.phase !== 'play') return;
+	const id = thisRun;
+	SP.ticket(net).then((t) => { if (t && !tk && thisRun === id) { tk = t; SP.keepTicket(id, t); } });
+}
 let training = false;     // on the training course: not a run (nothing saved, paid, kept or published)
 let atCamp = false;       // between runs: the camp's menu is up and there is no run
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -142,6 +150,7 @@ function newRun(seed, tunnel) {
 	thisRun = runId(run.state.seed, Date.now(), Math.floor(Math.random() * 0xffffffff));
 	if (known) replacing = known;   // (a new run, started on a device that was shown the account's: it takes its place)
 	held = false; accountNote = '';
+	tk = ''; askTicket();
 	save();
 	goLive();
 	pushRun();
@@ -157,7 +166,7 @@ function load() {
 		thisRun = typeof j.id === 'string' && j.id ? j.id : runId(run.state.seed, 0, 0);   // (a save from before runs had ids: one made from its seed, the same every time)
 		full = typeof j.full === 'string' ? Tape.decode(j.full) : new Tape();
 		if (full.length !== run.total) full = null;   // (a save from before replays: this run has none)
-		paid = false; lastReplay = null;
+		paid = false; lastReplay = null; tk = SP.keptTicket(thisRun);
 		resumed = { level: run.state.level, drift: res.drift };
 		if (res.drift) {   // the replay did not match the guard: a determinism bug. The run carried on from the guard.
 			console.warn('[descent] resume drift', res.drift);
@@ -186,7 +195,7 @@ function goLive() {
 		bet: () => ({ run: String(run.state.seed), prog: E.progress(run.state), res: run.state.phase === 'won' ? 'win' : run.state.phase === 'dead' ? 'lose' : null }),
 	});
 }
-import('./net.js').then((m) => { net = m; if (run && run.state.phase === 'play') goLive(); syncCamp(); openRun(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
+import('./net.js').then((m) => { net = m; askTicket(); if (run && run.state.phase === 'play') goLive(); syncCamp(); openRun(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
 
 // ---------------------------------------------------------------- input: one mask a tick
 let source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';   // what was last used: the prompts name its buttons
@@ -400,32 +409,40 @@ function settle(abandoned) {
 	let n = abandoned ? E.starsBanked(s) : E.stars(s);
 	freed = 0;
 	if (s.rescued && !camp.chars.includes(s.rescued)) { freed = s.rescued; camp.chars.push(freed); n += CW.STARS; }   // out of the crypt and to an exit: they wait at camp now
-	if (n > 0) Stars.earn(n);
+	// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10): the run's worth is reported with its ticket, and the server pays
+	pay = { state: 'wait', worth: n };
+	const mine = pay;
+	SP.claim(net, tk, n).then((r) => { Object.assign(mine, r); if (pay === mine) showPay(); });
+	tk = '';
 	dug = digWith(camp, { gold: abandoned ? s.bank.gold : s.p.gold, brought: s.brought });
 	learn(); countRun(camp, { won: s.phase === 'won', gold: s.p.gold, level: s.level, short: !!s.start }); keepCamp(); syncCamp();
-	if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 	// the boards (signed in): a full run and a tunnel run rank apart. An abandoned run is not a score.
 	if (net && net.isLoggedIn() && !abandoned) net.call('run-score', { mode: s.start ? 'descent_tunnel' : 'descent', gold: s.p.gold, level: s.level, won: s.phase === 'won', who: s.char }).catch(() => {});
 	lastReplay = full && full.length ? keepReplay(s.seed, full, { level: s.level, won: s.phase === 'won', gold: s.p.gold, ticks: s.total, text: abandoned ? 'Abandoned.' : s.phase === 'won' ? E.BOSS_NAME + ' beaten.' : (s.death && s.death.text) || '' }, s.rev, { char: s.char, crypt: s.crypt, start: s.start, branch: s.branch }) : null;
 	if (publisher) { const p = publisher; publisher = null; const shown = !/^local-/.test(String(lastReplay)) ? lastReplay : null; setTimeout(() => p.finish({ won: s.phase === 'won', replay: shown }).catch(() => {}), 600); }
 	return n;
 }
+/** The end panel's stars: what the server said ("…" until it answers). */
+function showPay() {
+	const e = $('ds-end-stars'); if (!e || !pay) return;
+	e.textContent = SP.words(pay); e.dataset.pay = pay.state;
+	$('ds-end-wallet').textContent = '★ ' + Stars.stars().toLocaleString('en') + ' in your star wallet';
+}
 function showEnd() {
 	const s = run.state;
 	ended = true; controls.clear();
-	const earned = settle(false);
+	settle(false);
 	save();   // (a finished run has nothing to resume: this clears it)
 	$('ds-end-title').textContent = s.phase === 'won' ? E.BOSS_NAME + ' is beaten' : 'You died';
 	$('ds-end-recap').textContent = s.phase === 'won' ? 'You climbed out of the Rootworks alive.' : (s.death && s.death.text) || '';
 	$('ds-end-level').textContent = E.place(s);
 	$('ds-end-time').textContent = clock(s.total);
 	$('ds-end-gold').textContent = s.p.gold.toLocaleString('en');
-	$('ds-end-stars').textContent = '★ ' + earned;
 	$('ds-end-freed').hidden = !freed; $('ds-end-freed').textContent = freed ? CREW[freed].name + ' waits at camp now. ★ ' + CW.STARS + ' of these are for that.' : '';
 	const tunnelTo = (n) => (n === 1 ? 'the second area' : 'the Vaults');
 	$('ds-end-dig').textContent = (s.start ? 'A tunnel run pays half stars. ' : '') + (dug.length ? 'The digger has opened a tunnel to ' + dug.map(tunnelTo).join(' and to ') + '.' : '');
 	$('ds-end-dig').hidden = !$('ds-end-dig').textContent;
-	$('ds-end-wallet').textContent = '★ ' + Stars.stars().toLocaleString('en') + ' in your star wallet';
+	showPay();
 	const watch = $('ds-end-watch'), moment = $('ds-end-moment');
 	watch.hidden = !lastReplay; moment.hidden = !lastReplay || s.phase !== 'dead';
 	if (lastReplay) { watch.href = '/descent/?replay=' + lastReplay; moment.href = '/descent/?replay=' + lastReplay + '&t=' + Math.max(0, s.total - 240); }   // 4 s before the end
@@ -500,7 +517,7 @@ loadFont();
 window.__descent = {
 	E, syncCamp, campSynced: () => campSynced, openRun, pushRun, runSynced: () => runSynced, runAccount: () => ({ id: thisRun, known, held, replacing, note: accountNote }), idle: () => runQueue, digNext: () => digNext(camp), training: () => training, state: () => (run ? run.state : null), run: () => run, atCamp: () => atCamp, toCamp, camp: () => camp, learn, paused: () => paused, ended: () => ended, resumed: () => resumed, pause, resume, save, newRun,
 	hash: () => hashJSON(E.snapshot(run.state)), mask, scale: () => R.scale(), source: () => source, prompt: () => (run ? promptText() : ''),
-	wallet: () => Stars.stars(), replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
+	wallet: () => Stars.stars(), pay: () => pay, ticket: () => tk, replays: () => listReplays(), lastReplay: () => lastReplay, live: () => !!publisher, mode: 'play', tape: () => full,
 	/** Steps n ticks holding these buttons (a test's clock; the page's own loop should be paused). */
 	tick(n, keys) { const m = E.B.pack(Object.fromEntries(String(keys || '').split(' ').filter(Boolean).map((b) => [b, true]))); for (let i = 0; i < n; i++) tick(m); },
 	KEY, KEY_PREV, hitStop: () => ({ on: hitStop, hold, stops }),

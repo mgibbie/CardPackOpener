@@ -174,8 +174,8 @@ try {
 	A(again.title === 'Camp' && kept.includes('maw') && !/· 0 of/.test(again.codex), 'page: after a reload the Codex is as it was', J([again.codex, kept]));
 	// leaving a run for camp asks first, pays what was banked, and leaves nothing to resume
 	await t2.D(() => document.getElementById('ds-new').click()); await t2.frames(3);
-	const left = await t2.D(() => { const d = window.__descent, s = d.state(), w0 = d.wallet(); s.bank = { levels: 3, gold: 2100 }; d.pause(); const b = document.getElementById('ds-to-camp'); b.click(); const asked = b.textContent, still = !d.atCamp(); b.click(); return { asked, still, atCamp: d.atCamp(), paid: d.wallet() - w0, saved: localStorage.getItem(d.KEY), runs: d.camp().runs }; });
-	A(/Press again/.test(left.asked) && left.still && left.atCamp && left.paid === 4 && left.saved === null && left.runs === 2, 'page: Back to camp from a run asks once, pays what the run had banked, and leaves no run to resume', J(left));
+	const left = await t2.D(() => { const d = window.__descent, s = d.state(), w0 = d.wallet(); s.bank = { levels: 3, gold: 2100 }; d.pause(); const b = document.getElementById('ds-to-camp'); b.click(); const asked = b.textContent, still = !d.atCamp(); b.click(); return { asked, still, atCamp: d.atCamp(), paid: d.pay().worth, saved: localStorage.getItem(d.KEY), runs: d.camp().runs }; });
+	A(/Press again/.test(left.asked) && left.still && left.atCamp && left.paid === 4 && left.saved === null && left.runs === 2, 'page: Back to camp from a run asks once, reports what the run had banked (4 stars: the server pays an account), and leaves no run to resume', J(left));
 	A(t.errors.length === 0 && t2.errors.length === 0, 'page: no errors', J([t.errors.slice(0, 2), t2.errors.slice(0, 2)]));
 	await ctx.close();
 } catch (e) { A(false, 'threw ' + (e && e.stack || e)); }

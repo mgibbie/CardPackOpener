@@ -23,6 +23,7 @@ import { loadFont } from '/site/ui/canvas.js';
 import { hashJSON } from '/site/plat/tape.js';
 import { freshSeed } from '/site/plat/rng.js';
 import * as Stars from '/site/stars.js';
+import * as SP from './starpay.js';   // stars are earned on the account: the server pays a run
 import * as E from './engine.js';
 import { makeRenderer } from './draw.js';
 import { makeControls } from './controls.js';
@@ -84,7 +85,7 @@ export async function start(params) {
 
 	// ---------------------------------------------------------------- state
 	let net = null, source = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';
-	let code = (params.get('room') || '').toUpperCase(), seat = -1, key = '', ws = null, lobby = null, phase = 'boot', note = '', wantOpen = false, tries = 0, paid = false, leaving = false;
+	let code = (params.get('room') || '').toUpperCase(), seat = -1, key = '', ws = null, lobby = null, phase = 'boot', note = '', wantOpen = false, tries = 0, paid = false, leaving = false, tk = '', pay = null;
 	const co = new CoopRun(E, hashJSON, (msg) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); });
 	const controls = makeControls(E, {
 		menu(action) {
@@ -147,7 +148,7 @@ export async function start(params) {
 			let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
 			if (msg.k === 'lobby') { lobby = msg; if (phase !== 'run' && phase !== 'end') showRoom(); }
 			else if (msg.k === 'no') { note = WHY[msg.why] || 'That was refused.'; if (msg.why === 'key') { wantOpen = false; showDoor(note); } else if (phase === 'room') showRoom(); }
-			else if (msg.k === 'run') { co.begin(msg); paid = false; phase = 'run'; note = ''; hide(); acc = 0; last = performance.now(); }
+			else if (msg.k === 'run') { co.begin(msg); paid = false; pay = null; tk = ''; SP.ticket(net).then((t) => { if (!tk) tk = t; }); phase = 'run'; note = ''; hide(); acc = 0; last = performance.now(); }
 			else co.receive(msg);
 		});
 		sock.addEventListener('close', () => {
@@ -189,13 +190,14 @@ export async function start(params) {
 	function showEnd() {
 		phase = 'end';
 		const s = co.state, me = s.team[co.seat], won = s.phase === 'won', gold = s.team.reduce((n, t) => n + t.p.gold, 0);
-		let stars = 0;
-		if (!paid) { paid = true; stars = E.stars(s); if (stars > 0) Stars.earn(stars); if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {}); }
+		// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10): each player reports the run with their own ticket; the server pays
+		const showPay = () => { const e = document.querySelector('.ds-coop-stars'), w = document.querySelector('.ds-coop-wallet'); if (e && pay) { e.textContent = 'Stars: ' + SP.words(pay); e.dataset.pay = pay.state; } if (w) w.textContent = 'You have ' + Stars.stars().toLocaleString('en') + ' stars.'; };
+		if (!paid) { paid = true; const mine = pay = { state: 'wait', worth: E.stars(s) }; SP.claim(net, tk, mine.worth).then((r) => { Object.assign(mine, r); if (pay === mine) showPay(); }); tk = ''; }
 		sfx.play(won ? 'chips1' : 'cancel');
 		const lines = [[won ? E.BOSS_NAME + ' is beaten.' : (me.death && me.death.text) || (s.death && s.death.text) || 'Everyone is out.', 'ds-recap'],
 			'Reached: ' + E.place(s) + ' · ' + clock(s.total),
 			'Gold: ' + gold.toLocaleString('en') + ' together (' + s.team.map((t, i) => nameOf(i) + ' ' + t.p.gold.toLocaleString('en')).join(', ') + ')',
-			['Stars: ' + stars + ' each', 'ds-note ds-coop-stars'], 'You have ' + Stars.stars().toLocaleString('en') + ' stars.'];
+			['Stars: ' + SP.words(pay), 'ds-note ds-coop-stars'], ['You have ' + Stars.stars().toLocaleString('en') + ' stars.', 'ds-coop-wallet']];
 		panel('end', won ? 'You won' : 'The run is over', lines, [
 			{ text: 'Back to the room', cls: 'bal-green', id: 'ds-coop-room', go: () => { note = ''; showRoom(); } },
 			{ text: 'Back to camp', cls: 'bal-back', id: 'ds-coop-camp', go: leave },
