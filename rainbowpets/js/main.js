@@ -196,7 +196,7 @@ function playLog(V, quiet) {
 	for (const e of V.log) {
 		if (e.n <= lastLogN) continue;
 		if ((e.t === 'paint' || e.t === 'splat') && e.uid && (e.slot === 0 || e.slot === 1) && now2(e.uid)) swatches[e.uid][e.slot] = e.c;
-		const line = say(V, e); if (line) { feedLines.unshift(line); if (feedLines.length > 40) feedLines.pop(); }
+		const line = say(V, e); if (line) { feedLines.unshift({ text: line, c: e.c || null, t: e.t }); if (feedLines.length > 40) feedLines.pop(); }
 		if (quiet) continue;
 		if (INK_OF.has(e.t) && (e.uid || e.t === 'boom')) { const cs = e.uid ? now2(e.uid) : null; inkQueue.push({ e, was: e.uid ? petSpot(e.uid) : null, colors: cs ? cs.slice() : null, hue: V.pets[e.uid] ? V.pets[e.uid].hue : null }); }
 		// (the paint that stays: where the Pet is, or was before this change wiped it out)
@@ -209,7 +209,7 @@ function playLog(V, quiet) {
 		if (e.t === 'paper') psfx('thud');
 		if (e.t === 'wipe') toast(`${petName(V, e.uid)} wiped out!`);
 		if (e.t === 'paper') toast('Not so fast! 📰');
-		if (e.t === 'power' || e.t === 'transform') toast(say(V, e));
+		if (e.t === 'power' || e.t === 'transform') showcase(V, e);
 	}
 	lastLogN = V.n;
 }
@@ -218,6 +218,111 @@ function toast(text) {
 	let t = document.querySelector('.rp-toast'); if (!t) { t = h('div', 'rp-toast'); document.body.appendChild(t); }
 	t.textContent = text; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200);
 }
+
+// A POWER IS SHOWN (owner, 2026-12-10: "as polished as MTG Arena"): the Pet's card comes up big in the middle of the table
+// with the power's name and what it says, for a moment, and goes. It takes no clicks and holds nothing up: the match goes
+// on under it. Several at once are shown one after the other (3 at most: the rest are said in the log, as all of them are).
+export const SHOW_MS = 1700;
+let showQ = [], showBusy = false;
+const showMs = () => window.__rpShowMs || SHOW_MS;   // (the tests shorten it)
+function showcase(V, e) {
+	const p = V.pets[e.uid];
+	if (!p || showQ.length >= 3) { toast(say(V, e)); return; }
+	const pw = e.t === 'power' && p.powers ? p.powers.find((x) => x.name === e.name) : null;
+	showQ.push({ uid: e.uid, title: e.t === 'transform' ? e.to + '!' : e.name, sub: e.t === 'transform' ? `${e.from} transforms` : `${whose(V, e.uid)} ${p.name}`.replace(/^./, (ch) => ch.toUpperCase()), text: pw ? pw.text : '', url: cardUrl(p.id, p.f), hue: p.hue, kind: e.t });
+	if (!showBusy) nextShow();
+}
+function nextShow() {
+	const it = showQ.shift();
+	if (!it) { showBusy = false; return; }
+	showBusy = true;
+	const el = h('div', 'rp-showcase', `${it.url ? `<img class="rp-show-card" src="${it.url}" alt="" draggable="false">` : ''}<div class="rp-show-say"><small>${esc(it.sub)}</small><b>${esc(it.title)}</b>${it.text ? `<span>${esc(it.text)}</span>` : ''}</div>`);
+	el.dataset.uid = it.uid; el.dataset.kind = it.kind; el.style.setProperty('--hue', it.hue || '#ffd23f'); el.setAttribute('role', 'status');
+	document.body.appendChild(el);
+	setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); nextShow(); }, 240); }, showMs());
+}
+
+// DRAG AND AIM (owner, 2026-12-10). A card is dragged from the hand onto a swatch to paint it; a painted swatch is
+// dragged onto a Rival's swatch to throw it; a Pet is dragged onto its Canvas spot to move it. An arrow of the paint
+// follows the pointer and the places it can go glow. It is the same play as picking and then clicking (which still
+// works, and is how the keyboard and a controller do it): a drag picks the thing when it starts and clicks the target
+// when it is let go on one. Let go anywhere else, nothing is played. The table is built anew when the pick changes, so
+// the drag is kept here (what, from where) and not on an element.
+let drag = null, dragEndedAt = 0;
+const DRAG_START = 10;   // (px the pointer must travel before a press is a drag, not a click)
+function aimSvg() {
+	let s = document.querySelector('.rp-aim');
+	if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'rp-aim'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<path class="rp-aim-ink"/><path class="rp-aim-paint"/><polygon class="rp-aim-head"/>'; document.body.appendChild(s); }
+	return s;
+}
+const dragSrcEl = (d) => document.querySelector(d.kind === 'card' ? `.rp-card[data-card="${d.id}"]` : d.kind === 'throw' ? `.rp-sym[data-sym="${d.id}"]` : `.rp-pet[data-uid="${d.id}"]`);
+/** What the pointer is aiming at: a swatch that glows (the nearest one of the Pet under it), or a Canvas spot to move to. */
+function aimAt(x, y) {
+	const el = document.elementFromPoint(x, y);
+	if (!el || !el.closest) return null;
+	const sym = el.closest('.rp-sym.is-target'); if (sym) return sym;
+	const pet = el.closest('.rp-pet.is-target');
+	if (pet) { let best = null, bd = 1e9; for (const s of pet.querySelectorAll('.rp-sym.is-target')) { const r = s.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y); if (d < bd) { bd = d; best = s; } } return best; }
+	const chip = el.closest('.rp-chip.is-target'); if (chip) return chip;
+	const spot = el.closest('.rp-cspot.is-dest'); if (spot) return spot;
+	const open = el.closest('.rp-open.is-target'); if (open) return open;
+	return null;
+}
+function dragDown(e) {
+	if (!playing() || e.button > 0 || drag || !e.target.closest) return;
+	const V = V_(); if (!V || V.over || V.cur !== V.me || V.pending || V.choice) return;
+	const card = e.target.closest('.rp-hand .rp-card'), sym = !card && e.target.closest('.rp-sym.is-src'), pet = !card && !sym && e.target.closest('.rp-pet.can-go');
+	if (!card && !sym && !pet) return;
+	const me = V.players.find((p) => p.seat === V.me);
+	if (card) { const c = ((me && me.hand) || []).find((x) => x.id === card.dataset.card); drag = { kind: 'card', id: card.dataset.card, c: c && CH[c.c] ? CH[c.c] : '#bbb' }; }
+	else if (sym) { const [u, k] = sym.dataset.sym.split(':'); drag = { kind: 'throw', id: sym.dataset.sym, from: u, slot: +k, c: V.pets[u] ? CH[V.pets[u].colors[+k]] : '#bbb' }; }
+	else drag = { kind: 'pet', id: pet.dataset.uid, c: V.pets[pet.dataset.uid] ? V.pets[pet.dataset.uid].hue : '#bbb' };
+	Object.assign(drag, { x0: e.clientX, y0: e.clientY, pid: e.pointerId, on: false, target: null });
+}
+function dragMove(e) {
+	if (!drag || e.pointerId !== drag.pid) return;
+	if (!drag.on) {
+		if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < DRAG_START) return;
+		const V = V_(); if (!V) { drag = null; return; }
+		drag.on = true;
+		sel = drag.kind === 'card' ? { k: 'card', card: drag.id } : drag.kind === 'throw' ? { k: 'throw', from: drag.from, slot: drag.slot } : { k: 'pet', uid: drag.id };
+		render(V);
+		document.body.classList.add('rp-dragging');
+	}
+	const src = dragSrcEl(drag), r = src && src.getBoundingClientRect();
+	const x0 = r ? r.left + r.width / 2 : drag.x0, y0 = r ? r.top + r.height / 2 : drag.y0, x1 = e.clientX, y1 = e.clientY;
+	const t = aimAt(x1, y1);
+	if (t !== drag.target) { if (drag.target) drag.target.classList.remove('is-aim'); if (t) t.classList.add('is-aim'); drag.target = t; }
+	// the arrow: a curve from the thing dragged to the pointer, lifted in the middle, its head along the curve's end
+	// (it bows to one side of the straight line, the upper side, or the left when the line is upright)
+	const len = Math.hypot(x1 - x0, y1 - y0) || 1, bow = Math.min(110, len * 0.24), nx = -(y1 - y0) / len, ny = (x1 - x0) / len, side = ny < -0.05 || (Math.abs(ny) <= 0.05 && nx < 0) ? 1 : -1;
+	const cx = (x0 + x1) / 2 + nx * bow * side, cy = (y0 + y1) / 2 + ny * bow * side;
+	const ax = x1 - cx, ay = y1 - cy, al = Math.hypot(ax, ay) || 1, ux = ax / al, uy = ay / al, hw = 13, hl = 24, bx = x1 - ux * hl, by = y1 - uy * hl;
+	const s = aimSvg(), d = `M${x0.toFixed(1)} ${y0.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+	s.style.setProperty('--c', drag.c); s.classList.toggle('on-target', !!t); s.style.display = 'block';
+	s.children[0].setAttribute('d', d); s.children[1].setAttribute('d', d);
+	s.children[2].setAttribute('points', `${x1.toFixed(1)},${y1.toFixed(1)} ${(bx - uy * hw).toFixed(1)},${(by + ux * hw).toFixed(1)} ${(bx + uy * hw).toFixed(1)},${(by - ux * hw).toFixed(1)}`);
+	if (e.cancelable) e.preventDefault();
+}
+function dragUp(e) {
+	if (!drag || (e.pointerId !== drag.pid && e.type !== 'blur')) return;
+	const d = drag; drag = null;
+	const s = document.querySelector('.rp-aim'); if (s) s.style.display = 'none';
+	document.body.classList.remove('rp-dragging');
+	if (!d.on) return;   // (it never left where it was pressed: a click, handled as one)
+	dragEndedAt = Date.now();
+	const t = e.type === 'pointerup' ? aimAt(e.clientX, e.clientY) : null;
+	if (t) { const go = t.classList.contains('rp-cspot') ? t.querySelector('.b-move-here') : t; if (go) { go.click(); return; } }
+	sel = null; const V = V_(); if (V && app.querySelector('.rp-table')) render(V);   // (let go on nothing: nothing is played)
+}
+addEventListener('pointerdown', dragDown, true);
+addEventListener('pointermove', dragMove, { capture: true, passive: false });
+addEventListener('pointerup', dragUp, true);
+addEventListener('pointercancel', dragUp, true);
+addEventListener('blur', dragUp);
+// (the click a browser makes of a press and a release is not a play when the two were a drag)
+addEventListener('click', (e) => { if (e.isTrusted && Date.now() - dragEndedAt < 80) { e.stopPropagation(); e.preventDefault(); } }, true);
+addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('#app')) e.preventDefault(); });
 
 // ------------------------------------------------------------------ the top row
 function top(right = []) {
@@ -557,7 +662,7 @@ function render(V) {
 	// side: info + feed
 	const side = h('div', 'rp-side');
 	side.appendChild(h('div', 'rp-panel rp-info', infoHtml(V)));
-	const feed = h('div', 'rp-panel rp-feed'); for (const l of feedLines.slice(0, 14)) feed.appendChild(h('div', '', esc(l)));
+	const feed = h('div', 'rp-panel rp-feed'); for (const l of feedLines.slice(0, 14)) feed.appendChild(h('div', 'rp-line t-' + l.t, (l.c && CH[l.c] ? dot(l.c) + ' ' : '') + esc(l.text)));   // (the log: a line about a color starts with its swatch)
 	side.appendChild(feed);
 	T.appendChild(side);
 	// me
@@ -589,7 +694,7 @@ function render(V) {
 		bar.appendChild(pb);
 	}
 	meBox.appendChild(bar);
-	meBox.appendChild(h('div', 'rp-hint', esc(hint(V, legal))));
+	{ const hintText = hint(V, legal); meBox.appendChild(h('div', 'rp-hint', hintText ? `<span>${esc(hintText)}</span>` : '')); }
 	T.appendChild(meBox);
 	app.appendChild(T);
 	// The table is its own scroll box (a phone, a short window) and is built anew on every change: keep where the
@@ -994,7 +1099,7 @@ function goReplay(k) {
 	M.S = R.replay({ setup: REPLAY.setup, actions: REPLAY.actions }, RP.k);
 	lastLogN = -1; flownN = -1; feedLines.length = 0;
 	const V = R.view(M.S, null);
-	for (const e of V.log) { const l = say(V, e); if (l) feedLines.unshift(l); }
+	for (const e of V.log) { const l = say(V, e); if (l) feedLines.unshift({ text: l, c: e.c || null, t: e.t }); }
 	lastLogN = V.n;
 	render(V);
 }
@@ -1074,7 +1179,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	await loadFont().catch(() => {});
 	try { net = await import('./net.js'); } catch (e) { net = null; }
