@@ -120,8 +120,8 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 {
 	// (owner, 2026-12-10: "the trainer designs are bad and generic ... look at the plethora of varied effects that the jokers in
 	// balatro/micatro have": every trainer has a rule of its own, and each is played here)
-	A(E.TRAINERS.length === 27 && new Set(E.TRAINERS.map((t) => t.id)).size === 27 && E.TRAINERS.every((t) => t.name && t.text && t.price >= 5 && t.price <= 8) && E.MAX_TRAINERS === 5 && E.TRAINERS.length <= 64, '27 trainers, each with a name, a price and a line that says what it does');
-	A(new Set(E.TRAINERS.map((t) => t.text)).size === 27 && new Set(E.TRAINERS.map((t) => t.text.replace(/\b(Rock or Ground|Water|Electric|Grass|Poison|Psychic|Fire|Dragon|Fighting|Ghost|Ice|Flying|Bug|Normal|Steel|Dark|Fairy)\b/g, 'TYPE').replace(/\d+/g, 'N'))).size === 27, 'no two trainers have the same rule, even with the type and the numbers taken out');
+	A(E.TRAINERS.length === 32 && new Set(E.TRAINERS.map((t) => t.id)).size === 32 && E.TRAINERS.every((t) => t.name && t.text && t.price >= 5 && t.price <= 8) && E.MAX_TRAINERS === 5 && E.TRAINERS.length <= 64, '32 trainers, each with a name, a price and a line that says what it does');
+	A(new Set(E.TRAINERS.map((t) => t.text)).size === 32 && new Set(E.TRAINERS.map((t) => t.text.replace(/\b(Rock or Ground|Water|Electric|Grass|Poison|Psychic|Fire|Dragon|Fighting|Ghost|Ice|Flying|Bug|Normal|Steel|Dark|Fairy)\b/g, 'TYPE').replace(/\d+/g, 'N'))).size === 32, 'no two trainers have the same rule, even with the type and the numbers taken out');
 	A(new Set(E.TRAINERS.filter((t) => t.of).flatMap((t) => t.of)).size === 18 && E.TRAINERS.filter((t) => t.of).length === 17, 'the 17 gym leaders and champions still cover all 18 types between them');
 	const LB = (team, tr, nums, other, otr, onums) => E.lineBonus(team, tr, nums, other, otr, onums).join();
 	// (owner, 2026-12-10: "build the Poketactica change for in-battle effects": a trainer may change the battle itself)
@@ -238,10 +238,10 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const SCP = await import(pathToFileURL(path.join(ROOT, 'shadowcircuit/js/portraits.js')).href);
 	const PTP = await import(pathToFileURL(path.join(ROOT, 'poketactica/js/td/portraits.js')).href);
 	const ids = E.TRAINERS.map((t) => t.id), mine = ids.filter((id) => SCP.PORTRAITS[id]), theirs = ids.filter((id) => !SCP.PORTRAITS[id] && PTP.PORTRAITS[id]);
-	A(mine.length + theirs.length === 27 && mine.length === 22 && theirs.join() === 'brock,misty,surge,erika,lance', 'every trainer has a portrait: 22 drawn here, and the five Poketactica has', ids.filter((id) => !SCP.PORTRAITS[id] && !PTP.PORTRAITS[id]));
+	A(mine.length + theirs.length === 32 && mine.length === 27 && theirs.join() === 'brock,misty,surge,erika,lance', 'every trainer has a portrait: 27 drawn here, and the five Poketactica has', ids.filter((id) => !SCP.PORTRAITS[id] && !PTP.PORTRAITS[id]));
 	A(SCP.portraitProblems(mine).length === 0 && Object.keys(SCP.PORTRAITS).every((id) => E.trainer(id)), 'each is 20 rows of 20 letters its palette knows (and none is of somebody who is not a trainer)', SCP.portraitProblems(mine).slice(0, 5));
 	const pics = ids.map((id) => (SCP.PORTRAITS[id] ? SCP.portraitSvg(id) : PTP.portraitSvg(id)));
-	A(new Set(pics).size === 27 && pics.every((s) => s.startsWith('<svg') && s.length > 400) && SCP.portraitSrc('giovanni').startsWith('data:image/svg+xml,') && SCP.portraitSrc('nobody') === '', 'no two trainers look the same; a portrait is an SVG picture');
+	A(new Set(pics).size === 32 && pics.every((s) => s.startsWith('<svg') && s.length > 400) && SCP.portraitSrc('giovanni').startsWith('data:image/svg+xml,') && SCP.portraitSrc('nobody') === '', 'no two trainers look the same; a portrait is an SVG picture');
 	const faces = mine.map((id) => SCP.PORTRAITS[id].rows.join('').replace(/[^s]/g, '').length);
 	A(faces.every((n) => n >= 40 && n <= 130) && mine.every((id) => SCP.PORTRAITS[id].rows.slice(14).join('').includes('c')) && mine.every((id) => /[ew]|E/.test(SCP.PORTRAITS[id].rows[8])), 'each shows a face (skin, eyes) over what the trainer wears', faces);
 }
@@ -293,7 +293,30 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 		const cnt = (lvl) => [0, 1, 2].map((k) => E.houseTeam('house-it', lvl, k).filter((u) => u.it != null).length);
 		A(cnt(1).join() === '0,0,0' && cnt(9).join() === '0,0,0' && cnt(10).every((n) => n === 1) && cnt(18).every((n) => n === 1) && cnt(19).every((n) => n === 2) && cnt(24).every((n) => n === 2) && J(E.houseTeam('house-it', 24, 1)) === J(E.houseTeam('house-it', 24, 1)) && E.cleanTeam(E.houseTeam('house-it', 24, 1)), 'house teams hold items from set 4: 1 of them, and 2 from set 7');
 	}
-	// MERGE (a shop monster of a kind you already have goes into yours, for a star)
+	// the 5 trainers of rules 7: about items and the rules of bosses
+	{
+		const a = U('squirtle'), b = U('pikachu', 2), LBq = (team, tr, nums) => E.lineBonus(team, tr, nums).join();
+		A(E.TRAINERS.slice(27).map((t) => t.id).join() === 'brendan,may,wallace,n,leon' && E.TRAINERS[26].id === 'steven', 'they come after the first 27 (a trainer is named by its place in the list)');
+		A(LBq([{ ...a, it: 3 }, b, { ...b, it: 0 }], ['brendan']) === '4,0,4' && LBq([a, b], ['brendan', 'joy']) === '0,0', 'Brendan: monsters that hold an item you bought fight 4 levels higher (what Nurse Joy hands out is not one)');
+		const M0 = E.create('r7-may'), M1 = E.create('r7-may'); M1.trainers = ['may']; E.act(M0, { t: 'reroll' }); E.act(M1, { t: 'reroll' });
+		A(M0.items.length === 2 && M1.items.length === 3 && M1.items.every((o) => o.price === E.item(o.it).price - 1) && J(M1.items.slice(0, 2).map((o) => o.it)) === J(M0.items.map((o) => o.it)) && E.view(M1).items.length === 3, 'May: the shop offers 3 items, each for 1 coin less');
+		const boss = (tr, items) => { const S = E.create('r7-boss'); S.trainers = tr; S.level = 3; S.round = 3; S.wins = 2; S.team[0] = { r: U('snorlax').r, lv: 3, spent: 9, ...(items ? { it: 2 } : {}) }; S.team[1] = { r: U('snorlax').r, lv: 3, spent: 9 }; return S; };
+		const W = boss(['wallace']), W2 = boss(['wallace'], true), Wn = boss([]);
+		const okW = E.act(W, { t: 'fight', foe: [U('caterpie')] }).ok && W.last.win, okW2 = E.act(W2, { t: 'fight', foe: [U('caterpie')] }).ok && W2.last.win; E.act(Wn, { t: 'fight', foe: [U('caterpie')] });
+		A(okW && E.item(W.team[0].it) && W.team[1].it == null && J(W.last.handed) === J({ at: 0, it: W.team[0].it }) && J(E.view(W).last.handed) === J(W.last.handed) && okW2 && W2.team[0].it === 2 && E.item(W2.team[1].it) && W2.last.handed.at === 1 && Wn.last.handed === null && Wn.team[0].it == null, 'Wallace: beating a boss, the first monster in line that holds nothing is handed an item');
+		const N1 = boss(['n']), N0 = boss([]), rule = E.bossRule('r7-boss', 3);
+		A(E.fightOf(N0).br === rule.id && E.fightOf(N1).br === null && E.view(N1).bossRule.off === true && E.view(N0).bossRule.off === false && E.view(N1).bossRule.id === rule.id && E.fightOf(N1).boss === E.bossBonus(3), 'N: bosses fight by no rule of their own (they still fight their levels higher)');
+		E.act(N1, { t: 'fight', foe: [U('caterpie')] }); E.act(N0, { t: 'fight', foe: [U('caterpie')] });
+		A(N1.last.br === null && N0.last.br === rule.id && N1.last.boss === 2, '... and the fight is fought so');
+		const L1 = boss(['leon']), L0 = boss(['leon']); L0.level = 2; L0.wins = 1;
+		A(J(E.trainerNums(L1)) === '[1]' && J(E.trainerNums(L0)) === '[0]' && J(E.lineRigs([a, b], ['leon'], [1]).map((r) => r.tune)) === J([{ deal: 120 }, { deal: 120 }]) && J(E.lineRigs([a, b], ['leon'], [0]).map((r) => r.tune)) === J([null, null]) && E.trainerNow('leon', 1) !== '' && E.trainerNow('leon', 0) === '', 'Leon: against a boss your monsters deal 20% more damage (his number says whether the boss is next)');
+		// a run that hires one of them replays from its recipe
+		let H = null;
+		for (let g = 0; g < 400 && !H; g++) { const X = E.create('r7h' + g), i = X.hire.findIndex((o) => o && ['brendan', 'may', 'wallace', 'n', 'leon'].includes(o.id) && o.price <= X.coins); if (i >= 0 && E.act(X, { t: 'hire', i }).ok) { E.act(X, { t: 'reroll' }); E.act(X, { t: 'buy', i: X.offers.map((o, k) => [o.price, k]).sort((x, y) => x[0] - y[0])[0][1] }); H = X; } }
+		const Rh = H && E.replay(H.seed, H.acts);
+		A(H && Rh && J(Rh.trainers) === J(H.trainers) && J(Rh.items) === J(H.items) && Rh.coins === H.coins && J(Rh.team) === J(H.team), 'a run that hires one replays from its recipe');
+	}
+
 	{
 		const M = E.create('merge-1'); M.coins = 50;
 		const r = M.offers[0].r, pr = M.offers[0].price;

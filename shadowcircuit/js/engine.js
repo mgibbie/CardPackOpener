@@ -31,7 +31,7 @@ import { mergeTune, tuneSay } from '../../poketactica/js/engine/tune.js';
 import { goodName, HELD } from '../../poketactica/js/goods.js';
 import { makeRng } from '../../overworld/rules/rng.js';
 
-export const RULES_REV = 6;     // 6: every boss has a RULE of its own (12 of them, 8 drawn for a run from its seed), and fights fewer levels higher; 5: trainers change the battle itself (Poketactica's tune: tiles walked, HP, damage, stat stages, a status, a held item), not only levels; 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
+export const RULES_REV = 7;     // 7: 5 more trainers, about what came after the first 27 (items, merges, the rules of bosses): Brendan, May, Wallace, N, Leon; 6: every boss has a RULE of its own (12 of them, 8 drawn for a run from its seed), and fights fewer levels higher; 5: trainers change the battle itself (Poketactica's tune: tiles walked, HP, damage, stat stages, a status, a held item), not only levels; 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
 // The Poketactica rules a fight is played by. Poketactica keeps every older revision of its rules playable (a battle
 // made at rev N replays by rev N), so this stays put when Poketactica's rules move on: a run's replay stays the same.
 // Raising it is a change to THIS game's rules: bump RULES_REV with it.
@@ -116,6 +116,14 @@ export const TRAINERS = Object.freeze([
 	{ id: 'cynthia', name: 'Cynthia', price: 8, text: 'All your monsters fight 1 level higher, for good, each time you win a fight with none of yours knocked out',
 		num: (S) => Math.min(63, S.tn.cynthia | 0), now: (n) => 'now +' + n, fight: (c) => c.n },
 	{ id: 'steven', name: 'Steven', price: 6, text: 'After a fight: 1 coin for every 5 coins you hold (5 at most)' },
+	// (rules 7: about items and the rules of bosses)
+	{ id: 'brendan', name: 'Brendan', price: 6, text: 'Monsters that hold an item you bought fight 4 levels higher',
+		fight: (c) => (c.u.it != null ? 4 : 0) },
+	{ id: 'may', name: 'May', price: 6, text: 'The shop offers 3 items, each for 1 coin less' },
+	{ id: 'wallace', name: 'Wallace', price: 7, text: 'Beating a boss: the first monster in your line that holds nothing is handed an item, free' },
+	{ id: 'n', name: 'N', price: 8, text: 'Bosses fight by no rule of their own' },
+	{ id: 'leon', name: 'Leon', price: 6, text: 'Against a boss, your monsters deal 20% more damage',
+		num: (S) => (isBoss(S.level) ? 1 : 0), now: (n) => (n ? 'the boss is next: +20% now' : ''), tune: (c) => (c.n ? { deal: 120 } : null) },
 ].map(Object.freeze));
 export const trainer = (id) => TRAINERS.find((t) => t.id === id) || null;
 const TRAINER_AT = Object.fromEntries(TRAINERS.map((t, i) => [t.id, i]));
@@ -185,7 +193,8 @@ export const ITEM_OFFERS = 2;
 export const item = (i) => (Number.isInteger(i) && ITEMS[i]) || null;
 function makeItems(S) {
 	const rnd = rngFrom(hash('items:' + S.seed + ':' + S.n + ':' + S.rerolls)), pool = ITEMS.slice(), out = [];
-	for (let k = 0; k < ITEM_OFFERS; k++) { const t = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; out.push({ it: t.i, price: t.price }); }
+	const may = S.trainers.includes('may');   // (May: a third item, each 1 coin less)
+	for (let k = 0; k < ITEM_OFFERS + (may ? 1 : 0); k++) { const t = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; out.push({ it: t.i, price: t.price - (may ? 1 : 0) }); }
 	S.items = out;
 }
 
@@ -396,7 +405,7 @@ export const trainCost = (u, S) => (u.lv >= MAX_LV ? null : Math.max(1, ROSTER[u
 export const sellValue = (u, S) => (S && S.trainers.includes('bill') ? u.spent : Math.floor(u.spent / 2));
 export const rerollCost = (S) => (has(S, 'bill') && S.rerolls === 0 ? 0 : REROLL);
 /** What the fight a run is about to have would be given: {round, mt, mn, boss} (the foe's trainers come with the foe). */
-export const fightOf = (S) => ({ round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), boss: bossBonus(S.level), br: isBoss(S.level) ? bossRule(S.seed, S.level).id : null });
+export const fightOf = (S) => ({ round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), boss: bossBonus(S.level), br: isBoss(S.level) && !has(S, 'n') ? bossRule(S.seed, S.level).id : null });   // (N: bosses fight by no rule)
 
 export function act(S, a) {
 	const no = (error) => ({ ok: false, error });
@@ -481,13 +490,13 @@ export function act(S, a) {
 		const mine = teamOf(S), foe = cleanTeam(a.foe), ft = cleanTrainers(a.ft), fn = ft ? cleanNums(a.fn, ft.length) : null;
 		if (!mine.length) return no('put a monster on your team first');
 		if (!foe || !ft || !fn) return no('that is not a team');
-		const bseed = fightSeed(S), level = S.level, boss = bossBonus(level), br = boss ? bossRule(S.seed, level).id : null, o = { round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), ft, fn, boss, br };
+		const bseed = fightSeed(S), level = S.level, boss = bossBonus(level), br = boss && !has(S, 'n') ? bossRule(S.seed, level).id : null, o = { round: S.round, mt: S.trainers.slice(), mn: trainerNums(S), ft, fn, boss, br };
 		const b = simulate(mine, foe, bseed, o);
 		S.n++;
 		S.acts += 'f' + A64[foe.length] + foe.map((u) => A64[u.r >> 6] + A64[u.r & 63] + A64[u.lv + (u.it != null ? (u.it + 1) << 2 : 0)]).join('') + A64[ft.length] + ft.map((id, k) => A64[TRAINER_AT[id]] + A64[fn[k]]).join('');
 		const by = typeof a.by === 'string' && /^[A-Za-z0-9_]{1,24}$/.test(a.by) ? a.by : '';
 		// what the trainers pay (pay: [[trainer, coins]], for the table to tell)
-		let coins = ROUND_COINS, healed = 0, joined = null, trained = null;
+		let coins = ROUND_COINS, healed = 0, joined = null, trained = null, handed = null;
 		const pay = [], give = (id, n) => { if (has(S, id) && n > 0) { pay.push([id, n]); coins += n; } };
 		give('giovanni', Math.min(6, b.report.a.reduce((n, r) => n + r[1], 0)));
 		give('steven', Math.min(5, Math.floor(S.coins / 5)));
@@ -500,9 +509,10 @@ export function act(S, a) {
 		S.level = Math.min(LEVELS, S.wins + 1);
 		if (b.win && boss && S.wins < LEVELS) {
 			if (has(S, 'daycare')) { const at = S.team.findIndex((u) => u && u.lv < MAX_LV); if (at >= 0) { S.team[at].lv++; trained = at; } }
+			if (has(S, 'wallace')) { const at = S.team.findIndex((u) => u && u.it == null); if (at >= 0) { const it = Math.floor(rngFrom(hash('wallace:' + S.seed + ':' + S.n))() * ITEMS.length); S.team[at].it = it; handed = { at, it }; } }
 			if (has(S, 'silver')) { const at = S.team.findIndex((u, k) => !u && k < capFor(S.level)); if (at >= 0) { S.team[at] = { r: foe[0].r, lv: 1, spent: 0 }; joined = { at, r: foe[0].r }; if (!S.dex.includes(foe[0].r)) S.dex.push(foe[0].r); } }
 		}
-		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, br, mine, foe, mt: o.mt, mn: o.mn, ft, fn, bseed, steps: b.steps, turns: b.turns, report: b.report, arena: arenaFor(S.round), win: b.win, by, coins, pay, healed, joined, trained, wins: S.wins, hearts: S.hearts };
+		S.last = { n: S.n, round: S.round, level, set: setOf(level), stage: stageOf(level), boss, br, mine, foe, mt: o.mt, mn: o.mn, ft, fn, bseed, steps: b.steps, turns: b.turns, report: b.report, arena: arenaFor(S.round), win: b.win, by, coins, pay, healed, joined, trained, handed, wins: S.wins, hearts: S.hearts };
 		if (S.wins >= LEVELS) S.phase = 'won';
 		else if (S.hearts <= 0) S.phase = 'lost';
 		else { S.round++; S.coins += coins; S.rerolls = 0; makeOffers(S); }
@@ -515,9 +525,9 @@ export function act(S, a) {
 export function view(S) {
 	if (!S) return null;
 	return { v: S.v, rev: S.rev, roster: S.roster, run: hash('run:' + S.seed).toString(36), level: S.level, levels: LEVELS, phase: S.phase, round: S.round, wins: S.wins, losses: S.losses, hearts: S.hearts,
-		set: setOf(S.level), stage: stageOf(S.level), boss: bossBonus(S.level), bossRule: (({ id, name, text }) => ({ id, name, text }))(bossRule(S.seed, S.level)), coins: S.coins, cap: capFor(S.level), team: S.team.map((u) => (u ? { ...u } : null)), trainers: S.trainers.slice(), tn: trainerNums(S), sold: S.sold,
+		set: setOf(S.level), stage: stageOf(S.level), boss: bossBonus(S.level), bossRule: (({ id, name, text }) => ({ id, name, text, off: has(S, 'n') }))(bossRule(S.seed, S.level)), coins: S.coins, cap: capFor(S.level), team: S.team.map((u) => (u ? { ...u } : null)), trainers: S.trainers.slice(), tn: trainerNums(S), sold: S.sold,
 		offers: S.offers.map((o) => (o ? { ...o } : null)), items: S.items.map((o) => (o ? { ...o } : null)), hire: S.hire.map((o) => (o ? { ...o } : null)), reroll: rerollCost(S), total: S.total, n: S.n,
-		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), mn: S.last.mn.slice(), ft: S.last.ft.slice(), fn: S.last.fn.slice(), pay: S.last.pay.map((x) => x.slice()), joined: S.last.joined ? { ...S.last.joined } : null, report: S.last.report ? JSON.parse(JSON.stringify(S.last.report)) : null } : null, stars: starsFor(S) };
+		last: S.last ? { ...S.last, mine: S.last.mine.map((u) => ({ ...u })), foe: S.last.foe.map((u) => ({ ...u })), mt: S.last.mt.slice(), mn: S.last.mn.slice(), ft: S.last.ft.slice(), fn: S.last.fn.slice(), pay: S.last.pay.map((x) => x.slice()), joined: S.last.joined ? { ...S.last.joined } : null, handed: S.last.handed ? { ...S.last.handed } : null, report: S.last.report ? JSON.parse(JSON.stringify(S.last.report)) : null } : null, stars: starsFor(S) };
 }
 export function label(S) {
 	if (!S) return '';

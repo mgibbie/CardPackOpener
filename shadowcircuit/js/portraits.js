@@ -75,6 +75,11 @@ const DEF = {
 	bill: { head: 'short', wear: 'collar', pal: pal('#6aa8a0', ...LIGHT, '#8a5a34', '#653f20', '#3f7f5a', '#f4f1ea', '#3a5a40'), do: [curls] },
 	silver: { head: 'long', wear: 'collar', pal: pal('#5a5f6e', ...FAIR, '#c0392b', '#8e2418', '#2a2a36', '#c0392b', '#6a6f7a'), do: [brows] },
 	cynthia: { head: 'swept', wear: 'draped', pal: pal('#3f4a66', ...FAIR, '#f0d98a', '#c9ad55', '#1f1f28', '#f0d98a', '#6a6f7a'), do: [] },
+	brendan: { head: 'cap', wear: 'collar', pal: pal('#5a9a6a', ...TAN, '#f4f1ea', '#cfcac0', '#d8463a', '#2a2a30', '#3a2a20'), do: [] },
+	may: { head: 'long', wear: 'plain', pal: pal('#e8a04a', ...LIGHT, '#8a5a34', '#6a4224', '#d8463a', '#f4f1ea', '#3a5a8a'), do: [] },
+	wallace: { head: 'swept', wear: 'draped', pal: pal('#3f8a9a', ...FAIR, '#4fc0b0', '#2f9486', '#f4f1ea', '#7a5ab0', '#2a6a7a'), do: [] },
+	n: { head: 'long', wear: 'collar', pal: pal('#3a4a3f', ...FAIR, '#8fd08a', '#5fa864', '#f4f1ea', '#2a2a30', '#5a7a8a'), do: [] },
+	leon: { head: 'long', wear: 'coat', pal: pal('#7a2f3a', ...TAN, '#6a3f9a', '#4a2a70', '#c0392b', '#e8c63a', '#c9a030'), do: [brows] },
 	steven: { head: 'spiky', wear: 'suit', pal: pal('#7a8fa8', ...LIGHT, '#b8c8d8', '#8a9cb0', '#2f2f3a', '#b04a8a', '#5a7a9a'), do: [] },
 	daycare: { head: 'bald', wear: 'collar', pal: pal('#b89a6a', ...OLD, '#f2f2f2', '#c9c9c9', '#7a5a3a', '#e8d27a'), do: [greySides, squint, beard] },
 };
