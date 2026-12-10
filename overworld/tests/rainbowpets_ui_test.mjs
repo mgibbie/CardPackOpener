@@ -108,7 +108,7 @@ try {
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		A(await t.ready(), 'the page boots as a guest');
 		const labels = await t.page.evaluate(() => [...document.querySelectorAll('.rp-menu .btn')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-		A(labels.length === 7 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Replays/.test(labels[4]) && /^How to Play/.test(labels[5]) && /^Options/.test(labels[6]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play, Options', labels);
+		A(labels.length === 8 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Packs.*free/.test(labels[4]) && /^Replays/.test(labels[5]) && /^How to Play/.test(labels[6]) && /^Options/.test(labels[7]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Packs (the first one free), Replays, How to Play, Options', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		// (polish, 2026-12-09: the menu shows the maker's own cards, not creatures drawn in code)
 		const hero = await t.page.evaluate(async () => { const cs = [...document.querySelectorAll('.rp-hero .rp-hero-card')]; const ok = await Promise.all(cs.map((c) => new Promise((res) => { const u = (/url\("?([^")]+)"?\)/.exec(c.style.backgroundImage) || [])[1], i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; }))); return { n: cs.length, ok: ok.filter(Boolean).length, svg: document.querySelectorAll('.rp-hero svg').length, names: cs.map((c) => c.title) }; });
@@ -500,6 +500,73 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- PACKS, AND OWN IT TO PLAY IT (owner, 2026-12-10)
+	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
+		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
+		await t.ready(); await sleep(300);
+		const tag = `${w} x ${hh}: `;
+		await t.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); localStorage.removeItem('magepunk_stars_v1'); window.__rpPackSpeed = 0.15; window.__rpets.menu(); });
+		const tile = await t.page.evaluate(() => { const b = document.querySelector('.b-packs'), g = window.__rpets.col(); return { text: b.textContent, badge: !!b.querySelector('.rp-badge'), pets: g.pets.slice().sort(), free: g.free, opened: g.opened }; });
+		A(/Packs/.test(tile.text) && /free/.test(tile.text) && /6 of 12 Pets/.test(tile.text) && tile.badge && tile.pets.join() === 'p1,p10,p3,p4,p5,p6' && tile.free && tile.opened === 0, tag + 'a new painter owns the 6 starters; the menu\'s Packs says the first pack is free', tile);
+		// own it to play it: the team picker
+		await t.click('.b-quick'); await sleep(400);
+		const lock = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-picker .rp-pet')], locked = c.filter((x) => x.classList.contains('is-locked')); const l = locked[0]; l.click(); const toast = document.querySelector('.rp-toast'); return { n: c.length, locked: locked.map((x) => x.dataset.pet).sort(), lockShown: locked.every((x) => x.querySelector('.rp-lock') && getComputedStyle(x.querySelector('.rp-lock')).display !== 'none'), label: l.getAttribute('aria-label'), picked: document.querySelectorAll('.rp-picker .is-sel').length, toast: toast && !toast.hidden && toast.textContent, count: document.querySelector('.rp-pickbar .rp-banner').textContent, packsBtn: !!document.querySelector('.b-pick-packs') }; });
+		A(lock.n === 12 && lock.locked.join() === 'p11,p12,p13,p18,p26,p41' && lock.lockShown && /Not yours yet: it comes in packs/.test(lock.label) && lock.picked === 0 && /not yours yet/.test(lock.toast || '') && /you own 6 of 12 Pets/.test(lock.count) && lock.packsBtn, tag + 'the team picker shows all 12, the 6 not owned locked ("in packs"): a locked Pet is not picked, and says where it comes from', lock);
+		const rnd = await t.page.evaluate(() => { const out = []; for (let i = 0; i < 8; i++) { document.querySelector('.b-random').click(); out.push([...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => x.dataset.pet).sort().join()); } return { teams: [...new Set(out)], start: !document.querySelector('.b-start').disabled }; });
+		A(rnd.teams.length === 1 && rnd.teams[0] === 'p1,p10,p3,p4,p5,p6' && rnd.start, tag + 'Random picks from the Pets that are mine (the 6 starters: a whole team, ready to start)', rnd);
+		// the packs screen, from the picker
+		await t.click('.b-pick-packs'); await sleep(400);
+		const scr = await t.page.evaluate(() => { const p = document.querySelector('.rp-pack'), r = p.getBoundingClientRect(), b = document.querySelector('.b-pack-open'); return { pack: r.width > 100 && r.top >= 0 && r.bottom <= innerHeight, name: p.textContent.replace(/\s+/g, ' '), label: p.getAttribute('aria-label'), btn: b.textContent, disabled: b.disabled, info: document.querySelector('.rp-packinfo').textContent, hscroll: document.documentElement.scrollWidth > innerWidth + 1, btnIn: b.getBoundingClientRect().bottom <= innerHeight + 1 }; });
+		A(scr.pack && /Rainbow\s*Pets/.test(scr.name) && /3 cards/.test(scr.name) && /pack of 3/.test(scr.label) && scr.btn === 'Open your free pack' && !scr.disabled && /6 of 12 Pets · 6 of 36 cards/.test(scr.info) && !scr.hscroll && scr.btnIn, tag + 'the Packs screen: a pack of 3 cards on screen, what it holds, and "Open your free pack"', scr);
+		// the free pack: a new Pet (Glossy), a starter in Glossy, the same new Pet in Rainbow
+		await t.page.evaluate(() => { const seq = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; window.__rpPackRnd = () => seq[i++ % seq.length]; window.__rpets.ink.splats = 0; });
+		await t.click('.b-pack-open');
+		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'the pack is opened: it bursts, and 3 cards lie face down');
+		const down = await t.page.evaluate(() => { const g = window.__rpets.col(), c = [...document.querySelectorAll('.rp-packcard')]; return { up: c.filter((x) => x.classList.contains('is-up')).length, labels: c.map((x) => x.getAttribute('aria-label')), names: c.map((x) => getComputedStyle(x.querySelector('.rp-packcard-name')).visibility), backs: c.every((x) => /colors\/back\.webp/.test(x.querySelector('.rp-packcard-back').style.backgroundImage)), counts: g.counts, free: g.free, opened: g.opened, stars: window.__rpets.wallet(), splats: window.__rpets.ink.splats, inRow: new Set(c.map((x) => x.offsetTop)).size === 1, inWin: c.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }) }; });
+		A(down.up === 0 && down.labels.every((x) => /face down/.test(x)) && down.names.every((x) => x === 'hidden') && down.backs && down.inRow && down.inWin, tag + 'none is turned yet: each shows the back of a card and says nothing of what it is; the 3 are a row on the screen', down);
+		A(down.counts['p11:1'] === 1 && down.counts['p4:1'] === 1 && down.counts['p11:2'] === 1 && !down.free && down.opened === 1 && down.stars === 0 && down.splats >= 6, tag + 'the cards are already mine (saved before they are shown), the free pack is taken, and it cost no stars', down);
+		// one is turned over by hand
+		await t.click('.rp-packcard[data-i="0"]'); await sleep(250);
+		const up1 = await t.page.evaluate(() => { const c = document.querySelector('.rp-packcard[data-i="0"]'), f = c.querySelector('.rp-face'); return { up: c.classList.contains('is-up') && c.classList.contains('f1'), label: c.getAttribute('aria-label'), name: c.querySelector('.rp-packcard-name').textContent, shown: getComputedStyle(c.querySelector('.rp-packcard-name')).visibility, face: f.dataset.card, fin: f.classList.contains('rp-fin-1'), art: /pets\/p11\.webp/.test(f.style.backgroundImage), badge: (c.querySelector('.rp-badge') || {}).textContent, said: document.getElementById('rp-live') && document.getElementById('rp-live').textContent, sounds: window.__rpets.sounds().slice(-3).map((x) => x[0]), others: document.querySelectorAll('.rp-packcard.is-up').length }; });
+		A(up1.up && up1.label === 'Narbubble, Glossy, a new Pet' && /Narbubble/.test(up1.name) && /Glossy/.test(up1.name) && up1.shown === 'visible' && up1.face === 'p11:1' && up1.fin && up1.art && up1.badge === 'NEW PET!' && up1.others === 1, tag + 'a card turned over: Narbubble, Glossy, the maker\'s card with a band of light, marked NEW PET (the other 2 stay down)', up1);
+		A(up1.sounds.includes('pop') && up1.sounds.includes('sparkle'), tag + 'it pops, and a Glossy sparkles', up1.sounds);
+		await t.click('.b-pack-all');
+		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard.is-up').length === 3 && !!document.querySelector('.b-pack-done')), 6000), tag + '"Turn them all over" turns the rest, and then offers Done');
+		const all = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-packcard')]; return { labels: c.map((x) => x.getAttribute('aria-label')), rainbow: c[2].classList.contains('f2') && c[2].querySelector('.rp-face').classList.contains('rp-fin-2'), badges: c.map((x) => (x.querySelector('.rp-badge') || {}).textContent || ''), again: document.querySelector('.b-pack-open').disabled, info: document.querySelector('.rp-packinfo').textContent, splats: window.__rpets.ink.splats }; });
+		A(all.labels[1] === 'Mia, Glossy, a new finish' && all.labels[2] === 'Narbubble, Rainbow, a new finish' && all.rainbow && all.badges.join('|') === 'NEW PET!|new finish|new finish' && all.splats >= 12, tag + 'a starter in a new finish and a Rainbow (paint flies for it) are marked as new finishes', all);
+		A(all.again && /7 of 12 Pets · 9 of 36 cards · 0 ★ left/.test(all.info), tag + 'with no stars "Open another" is not offered; the collection has grown to 7 Pets and 9 cards', all);
+		// stars buy the next one; too few do not
+		await t.page.evaluate(async () => { const S = await import('/site/stars.js'); S.earn(150); });
+		await t.click('.b-pack-done'); await sleep(200);
+		const buy0 = await t.page.evaluate(() => ({ btn: document.querySelector('.b-pack-open').textContent, disabled: document.querySelector('.b-pack-open').disabled, wallet: document.getElementById('rp-stars').textContent }));
+		A(buy0.btn === 'Open a pack · 100 ★' && !buy0.disabled && buy0.wallet === '150', tag + 'with 150 stars: "Open a pack · 100 ★"', buy0);
+		await t.click('.b-pack-open');
+		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'a pack is bought and opened');
+		const buy1 = await t.page.evaluate(() => { const g = window.__rpets.col(); return { stars: window.__rpets.wallet(), shown: document.getElementById('rp-stars').textContent, opened: g.opened, total: Object.values(g.counts).reduce((a, v) => a + v, 0) }; });
+		A(buy1.stars === 50 && buy1.shown === '50' && buy1.opened === 2 && buy1.total === 12, tag + 'it cost 100 stars (50 left) and its 3 cards are in the collection (12 cards in all)', buy1);
+		// the keyboard turns a card
+		if (!phone) {
+			A(await t.walkTo((f) => /rp-packcard/.test(f.cls)), 'the keyboard ring reaches a card of the pack');
+			await t.key('KeyZ', 300);
+			A(await t.page.evaluate(() => { const c = document.querySelector('.rp-packcard[data-focus]') || document.activeElement; return !!c && c.classList.contains('is-up'); }), 'Z turns it over');
+		}
+		await t.page.evaluate(() => document.querySelector('.b-pack-all').click());
+		A(await waitFor(() => t.has('.b-pack-done'), 6000), tag + 'all turned');
+		await t.click('.b-pack-done'); await sleep(200);
+		const poor = await t.page.evaluate(() => { const b = document.querySelector('.b-pack-open'), n = document.querySelector('.rp-pack-need'); const before = window.__rpets.col().opened; b.click(); return { disabled: b.disabled, need: n && n.textContent, opened: window.__rpets.col().opened === before, stars: window.__rpets.wallet() }; });
+		A(poor.disabled && /You have 50 ★: a pack is 100/.test(poor.need || '') && poor.opened && poor.stars === 50, tag + 'with 50 stars a pack cannot be opened, and the screen says how to earn more', poor);
+		// back to the picker: the new Pet can be picked now
+		await t.click('.b-back'); await sleep(400);
+		const un = await t.page.evaluate(() => { const c = document.querySelector('.rp-picker .rp-pet[data-pet="p11"]'); const was = c.classList.contains('is-locked'); c.click(); const c2 = document.querySelector('.rp-picker .rp-pet[data-pet="p11"]'); return { was, sel: c2.classList.contains('is-sel'), title: document.querySelector('.rp-screen h2').textContent }; });
+		A(un.title === 'Quick Match' && !un.was && un.sel, tag + 'Back returns to the team picker, where Narbubble is mine now and can be picked', un);
+		// a saved team with a Pet that is not owned: that Pet has dropped out
+		await t.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('magepunk_rpets_v1')); s.team = ['p1', 'p26', 'p3', 'p13', 'p4', 'p5']; localStorage.setItem('magepunk_rpets_v1', JSON.stringify(s)); window.__rpets.menu(); });
+		await t.click('.b-quick'); await sleep(300);
+		const sv = await t.page.evaluate(() => { const own = new Set(window.__rpets.col().pets); return { sel: [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => x.dataset.pet), allOwned: [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].every((x) => own.has(x.dataset.pet)), start: document.querySelector('.b-start').disabled }; });
+		A(sv.allOwned && !sv.sel.includes('p26') && sv.sel.includes('p1') && sv.sel.length < 6 && sv.start, tag + 'a team saved with Pets I do not own comes back without them (Start waits for 6)', sv);
+		A(!t.errors.length, tag + 'packs: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- THE FRONT OF THE GAME, THE TEAM PICKER, THE END (polish step 9)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 });
@@ -509,11 +576,11 @@ try {
 			const logo = q('.rp-logo'), cards = all('.rp-home .rp-hero-card'), btns = all('.rp-menu .btn'), hero = b(q('.rp-home-hero')), menu = b(q('.rp-menu'));
 			const url = (el) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(el).backgroundImage) || [])[1];
 			const loaded = await Promise.all(cards.map((c) => new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = url(c); })));
-			return { logo: logo.textContent, logoPx: parseFloat(getComputedStyle(logo).fontSize), logoFont: getComputedStyle(logo).fontFamily, label: logo.getAttribute('aria-label'), cards: cards.length, loaded: loaded.filter(Boolean).length, cardW: Math.round(b(cards[0]).width), btns: btns.length, beside: menu.left >= hero.right - 2, under: menu.top >= hero.bottom - 2, oneCol: new Set(btns.map((x) => Math.round(b(x).left))).size === 1, allIn: btns.every((x) => { const r = b(x); return r.left >= 0 && r.right <= innerWidth + 1; }) && b(logo).left >= -2 && b(logo).right <= innerWidth + 2, fits: document.querySelector('.rp-screen').scrollHeight <= document.querySelector('.rp-screen').clientHeight + 1, hscroll: document.documentElement.scrollWidth > innerWidth + 1, barTitle: getComputedStyle(q('.rp-top .rp-title')).visibility, firstH: Math.round(b(btns[0]).height), secondH: Math.round(b(btns[1]).height) };
+			return { logo: logo.textContent, logoPx: parseFloat(getComputedStyle(logo).fontSize), logoFont: getComputedStyle(logo).fontFamily, label: logo.getAttribute('aria-label'), cards: cards.length, loaded: loaded.filter(Boolean).length, cardW: Math.round(b(cards[0]).width), btns: btns.length, beside: menu.left >= hero.right - 2, under: menu.top >= hero.bottom - 2, oneCol: new Set(btns.filter((x) => !x.classList.contains('mini') && !x.classList.contains('tile')).map((x) => Math.round(b(x).left))).size === 1, minis: btns.filter((x) => x.classList.contains('mini')).length, miniRow: new Set(btns.filter((x) => x.classList.contains('mini')).map((x) => Math.round(b(x).top))).size, allIn: btns.every((x) => { const r = b(x); return r.left >= 0 && r.right <= innerWidth + 1; }) && b(logo).left >= -2 && b(logo).right <= innerWidth + 2, fits: document.querySelector('.rp-screen').scrollHeight <= document.querySelector('.rp-screen').clientHeight + 1, hscroll: document.documentElement.scrollWidth > innerWidth + 1, barTitle: getComputedStyle(q('.rp-top .rp-title')).visibility, firstH: Math.round(b(btns[0]).height), secondH: Math.round(b(btns[1]).height) };
 		});
 		A(home.logo.replace(/\s+/g, ' ') === 'Rainbow Pets' && home.label === 'Rainbow Pets' && /m6x11/.test(home.logoFont) && home.logoPx >= (phone ? 40 : 80) && home.barTitle === 'hidden', `${w} x ${hh}: the front of the game says its name big, in the pixel font (the little name in the bar steps aside)`, home);
 		A(home.cards === 6 && home.loaded === 6 && home.cardW >= (phone ? 60 : 150), `${w} x ${hh}: six of the maker's cards, big (${home.cardW}px each), loaded`, home);
-		A(home.btns === 7 && home.allIn && !home.hscroll && (phone ? home.under : home.beside && home.oneCol && home.fits && home.firstH > home.secondH), phone ? 'a phone: the buttons are under the cards, all across the screen, no sideways scroll' : 'a desktop: the 7 buttons are one column beside the cards, the first one the biggest, all on screen with no scrolling', home);
+		A(home.btns === 8 && home.allIn && !home.hscroll && (phone ? home.under : home.beside && home.oneCol && home.fits && home.firstH > home.secondH && home.minis === 3 && home.miniRow === 1), phone ? 'a phone: the buttons are under the cards, all across the screen, no sideways scroll' : 'a desktop: the buttons are a column beside the cards (the first the biggest, then Packs, then the 3 small ones in a row), all on screen with no scrolling', home);
 		// the team picker: the maker's whole cards
 		await t.click('.b-quick'); await sleep(500);
 		const pk = await t.page.evaluate(async () => {
