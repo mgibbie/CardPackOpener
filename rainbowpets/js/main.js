@@ -21,6 +21,7 @@ import { sound } from '../../micatro/js/ui/sound.js';
 import { paintSfx, paintLog } from './paintsfx.js';
 import * as LEARN from './learn.js';
 import * as COL from './collection.js';
+import * as TEAMS from './teams.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
 const params = new URLSearchParams(location.search);
@@ -470,7 +471,8 @@ function menu() {
 	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'purple b-path', () => pathScreen()));
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
 	// (the studio: packs, and what they fill)
-	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile wide b-packs', () => packsScreen()));
+	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile b-packs', () => packsScreen()));
+		m.appendChild(btn(`Teams<small>${teamsNow().length ? teamsNow().length + ' saved' : 'build your team of 6'}</small>`, 'green tile b-teams', () => teamsScreen()));
 		m.appendChild(btn(`Collection<small>${pr.cards} of ${pr.ofCards} cards</small>`, 'blue tile b-collection', () => collectionScreen()));
 		m.appendChild(btn('Gallery<small>every card, big</small>', 'red tile b-gallery', () => galleryScreen())); }
 	m.appendChild(btn('Replays<small>your last matches</small>', 'grey mini b-replays', () => replaysScreen()));
@@ -498,7 +500,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
-		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>Stars are won by winning matches.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -534,8 +536,11 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 	const startB = btn(startLabel, 'green b-start', () => { if (team.length !== R.TEAM_SIZE) return; SV.saveTeam(team); go(team); });
 	const row = h('div', 'rp-row');
 	row.append(btn('Random', 'orange b-random', () => { team = R.dealTeam(Math.random, new Set(R.ROSTER.map((p) => p.id).filter((id) => !mine.has(id)))).filter((id) => mine.has(id)); draw(); }), btn('Back', 'grey b-back', back), startB);   // (Random: from the Pets that are yours)
+	row.appendChild(btn('Save as a team', 'grey small b-pick-save', () => { if (team.length !== R.TEAM_SIZE) { toast('Pick 6 Pets first'); return; } const t = teamsNow(); if (t.some((x) => x.pets.join() === team.join())) { toast('That team is saved already'); return; } if (t.length >= TEAMS.MAX_TEAMS) { toast('You have ' + TEAMS.MAX_TEAMS + ' teams: drop one in Teams first'); return; } t.push({ name: TEAMS.cleanName('', t.length), pets: team.slice() }); SV.setTeams(t); toast('Saved as ' + t[t.length - 1].name); }));
 	if (mine.size < R.ROSTER.length) row.appendChild(btn('Get Pets: Packs', 'grey small b-pick-packs', () => packsScreen(() => teamPicker(title, go, { back, extra, startLabel }))));
 	const pickBar = h('div', 'rp-pickbar'); pickBar.append(count, row);   // (stays on screen while the Pets scroll)
+	// (the painter's saved teams: one press puts a team's Pets in, the ones that are owned)
+	{ const saved = teamsNow(); if (saved.length) { const tr = h('div', 'rp-row rp-teamrow', '<span class="muted">Your teams:</span>'); saved.forEach((tm, i) => { const b = btn(esc(tm.name), 'grey small b-team-' + i + (TEAMS.ready(tm, mine) ? '' : ' is-short'), () => { team = tm.pets.filter((id) => mine.has(id)).slice(0, R.TEAM_SIZE); draw(); if (!TEAMS.ready(tm, mine)) toast(`${tm.name}: ${TEAMS.lacks(tm, mine, (id) => R.petById(id).name)}`); }); b.title = tm.pets.map((id) => R.petById(id).name).join(', '); tr.appendChild(b); }); pickBar.appendChild(tr); } }
 	const sc = screen(title, [extra, pickBar, grid]);
 	sc.classList.add('rp-pickscreen'); if (extra) sc.classList.add('has-rules');
 	draw();
@@ -742,6 +747,94 @@ function cardDetail(id, after) {
 	bgEl.appendChild(m); document.body.appendChild(bgEl);
 	bgEl.addEventListener('click', (e) => { if (e.target === bgEl) close(); });
 	focusFirst(bgEl);
+}
+
+// ------------------------------------------------------------------ TEAMS: the deckbuilder (teams.js; owner 2026-12-10)
+const teamsNow = () => TEAMS.cleanTeams(SV.teams(), (id) => R.playable(id));
+/** The finish a Pet of mine wears: the one chosen, if owned; else the best owned. */
+const wearNow = (id) => TEAMS.wearOf(TEAMS.cleanWear(SV.wear()), id, COL.finishesOf(colNow(), id));
+/** Teams: the saved teams, each as its 6 cards; make one, change one, drop one. */
+function teamsScreen(back = menu) {
+	M = null; sel = null; mood('menu');
+	const list = h('div', 'rp-teamlist');
+	const draw = () => {
+		const teams = teamsNow(), mine = new Set(COL.ownedPets(colNow()));
+		list.innerHTML = '';
+		if (!teams.length) list.appendChild(h('div', 'rp-panel rp-team-none', 'No team saved yet. A team is <b>6 Pets</b>: the first 3 start on your Palette, the other 3 wait as Extra Pets. Build one, and pick it in a press when a match starts.'));
+		teams.forEach((tm, i) => {
+			const lack = TEAMS.lacks(tm, mine, (id) => R.petById(id).name);
+			const box = h('div', 'rp-panel rp-teamcard' + (lack ? ' is-short' : '')); box.dataset.team = i;
+			box.appendChild(h('div', 'rp-teamcard-head', `<b>${esc(tm.name)}</b><span class="${lack ? 'rp-team-lack' : 'rp-team-ok'}">${lack ? esc(lack) : '✓ ready'}</span>`));
+			const row = h('div', 'rp-teamcard-pets');
+			for (let k = 0; k < TEAMS.SIZE; k++) { const id = tm.pets[k]; const slot = h('div', 'rp-teamslot' + (k < 3 ? ' pal' : '') + (id && !mine.has(id) ? ' is-missing' : '')); if (id) slot.appendChild(cardFace(id, wearNow(id))); else slot.appendChild(h('span', 'rp-teamslot-empty', '+')); row.appendChild(slot); }
+			box.appendChild(row);
+			const acts = h('div', 'rp-row');
+			acts.append(btn('Change', 'blue small b-team-edit b-team-edit-' + i, () => teamBuilder(i, () => teamsScreen(back))), btn('Drop', 'grey small b-team-drop b-team-drop-' + i, () => askDrop(i)));
+			box.appendChild(acts); list.appendChild(box);
+		});
+		newB.disabled = teams.length >= TEAMS.MAX_TEAMS; newB.title = newB.disabled ? 'You have ' + TEAMS.MAX_TEAMS + ' teams: drop one first' : '';
+	};
+	const askDrop = (i) => {
+		const tm = teamsNow()[i]; if (!tm) return;
+		const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Drop a team');
+		m.append(h('h3', '', 'Drop this team?'), h('div', '', `<b>${esc(tm.name)}</b> will be forgotten. Your Pets and cards are not touched.`));
+		const r = h('div', 'rp-row'); r.append(btn('Drop it', 'red b-drop-yes', () => { const t = teamsNow(); t.splice(i, 1); SV.setTeams(t); bgEl.remove(); draw(); focusFirst(); }), btn('Keep it', 'grey b-drop-no', () => { bgEl.remove(); focusEl('.b-team-drop-' + i); }));
+		m.appendChild(r); bgEl.appendChild(m); document.body.appendChild(bgEl); focusFirst(bgEl); if (padUsed) focusEl('.b-drop-no');
+	};
+	const newB = btn('New team', 'green b-team-new', () => { const t = teamsNow(); if (t.length >= TEAMS.MAX_TEAMS) return; t.push({ name: TEAMS.cleanName('', t.length), pets: [] }); SV.setTeams(t); teamBuilder(t.length - 1, () => teamsScreen(back)); });
+	const row = h('div', 'rp-row'); row.append(newB, btn('Back', 'grey b-back', back));
+	screen('Teams', [h('div', 'rp-credit', `Up to ${TEAMS.MAX_TEAMS} teams. When a match starts, a saved team is picked in one press.`), list, row]);
+	draw();
+}
+/** The builder: a team's 6 places and the Pets that are mine. Every change is kept at once. */
+function teamBuilder(i, back) {
+	M = null; sel = null;
+	const slots = h('div', 'rp-build-slots'), pool = h('div', 'rp-build-pool'), say = h('div', 'rp-banner rp-build-say'), nameIn = h('input', 'rp-build-name');
+	nameIn.type = 'text'; nameIn.maxLength = TEAMS.NAME_MAX; nameIn.setAttribute('aria-label', 'The name of this team'); nameIn.spellcheck = false; nameIn.autocomplete = 'off';
+	const get = () => teamsNow()[i] || { name: TEAMS.cleanName('', i), pets: [] };
+	const put = (tm) => { const t = teamsNow(); t[i] = tm; SV.setTeams(t); };
+	nameIn.value = get().name;
+	nameIn.addEventListener('input', () => { put({ ...get(), name: TEAMS.cleanName(nameIn.value, i) }); });
+	nameIn.addEventListener('blur', () => { nameIn.value = get().name; });
+	nameIn.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') nameIn.blur(); });
+	const draw = (focus) => {
+		const tm = get(), L = colNow(), mine = new Set(COL.ownedPets(L));
+		slots.innerHTML = '';
+		for (let k = 0; k < TEAMS.SIZE; k++) {
+			const id = tm.pets[k], slot = h('div', 'rp-build-slot' + (k < 3 ? ' pal' : '') + (id ? '' : ' is-empty')); slot.dataset.k = k;
+			slot.appendChild(h('span', 'rp-build-where', k < 3 ? 'Palette ' + (k + 1) : 'Extra ' + (k - 2)));
+			if (!id) { slot.appendChild(h('span', 'rp-teamslot-empty', '+')); slots.appendChild(slot); continue; }
+			const p = R.petById(id), fins = COL.finishesOf(L, id), f = wearNow(id), face = cardFace(id, f);
+			if (!mine.has(id)) slot.classList.add('is-missing');
+			slot.dataset.pet = id; slot.append(face, h('span', 'rp-build-name-of', esc(p.name)));
+			const acts = h('div', 'rp-build-acts');
+			const mv = (dir, label, say2) => { const b = btn(label, 'grey small b-mv b-mv-' + (dir < 0 ? 'l' : 'r'), () => { put(TEAMS.move(get(), id, dir)); draw(`.rp-build-slot[data-pet="${id}"] .b-mv-${dir < 0 ? 'l' : 'r'}`); }); b.disabled = dir < 0 ? k === 0 : k === tm.pets.length - 1; b.setAttribute('aria-label', `Move ${p.name} ${say2}`); return b; };
+			acts.append(mv(-1, '◀', 'toward the front'), mv(1, '▶', 'toward the back'));
+			if (fins.length > 1) { const fb = btn(COL.FINISHES[f], 'grey small b-wear f' + f, () => { SV.setWear({ ...TEAMS.cleanWear(SV.wear()), [id]: TEAMS.nextWear(f, fins) }); draw(`.rp-build-slot[data-pet="${id}"] .b-wear`); }); fb.setAttribute('aria-label', `${p.name} wears ${COL.FINISHES[f]}: change her finish`); acts.appendChild(fb); }
+			const out = btn('✕', 'red small b-out', () => { put(TEAMS.remove(get(), id)); draw(`.rp-build-add[data-pet="${id}"]`); }); out.setAttribute('aria-label', `Take ${p.name} out of the team`);
+			acts.appendChild(out); slot.appendChild(acts); slots.appendChild(slot);
+		}
+		pool.innerHTML = '';
+		for (const p of R.ROSTER) {
+			if (tm.pets.includes(p.id)) continue;
+			const have = mine.has(p.id), b = h('button', 'rp-build-add rp-nav' + (have ? '' : ' is-missing')); b.type = 'button'; b.dataset.pet = p.id;
+			b.append(cardFace(p.id, have ? wearNow(p.id) : 0), h('span', 'rp-build-name-of', esc(have ? p.name : '???')));
+			b.setAttribute('aria-label', have ? `Add ${p.name} to the team: ${p.c.map((c) => CN[c]).join(' + ')}, ${R.mix(p.c[0], p.c[1]).name}` : 'A Pet you do not own yet: it comes in packs');
+			b.addEventListener('click', () => { if (!have) { sound.play('cancel'); toast('That Pet is not yours yet: it comes in packs'); return; } if (get().pets.length >= TEAMS.SIZE) { sound.play('cancel'); toast('The team is full: take a Pet out first'); return; } sound.play('cardSlide1'); psfx('plop'); put(TEAMS.add(get(), p.id)); draw(`.rp-build-slot[data-pet="${p.id}"] .b-out`); });
+			pool.appendChild(b);
+		}
+		if (!pool.children.length) pool.appendChild(h('div', 'muted', 'Every Pet is in the team.'));
+		// what the team is, said: who can go to the Canvas as she is, and the blends of the rest
+		const lack = TEAMS.lacks(tm, mine, (id) => R.petById(id).name), goes = tm.pets.map((id) => R.petById(id)).filter((p) => R.mix(p.c[0], p.c[1]).cs.length);
+		say.className = 'rp-banner rp-build-say' + (lack ? ' is-short' : ' is-ready');
+		say.innerHTML = (lack ? `<b>${esc(lack)}</b>` : '<b>✓ Ready to play</b>') + (tm.pets.length ? ` · ${goes.length ? goes.map((p) => esc(p.name)).join(', ') + (goes.length > 1 ? ' can' : ' can') + ' go to the Canvas as ' + (goes.length > 1 ? 'they are' : 'she is') : 'no Pet can go to the Canvas unpainted'} · blends: ${tm.pets.map((id) => { const p = R.petById(id); return dot(p.c[0]) + dot(p.c[1]); }).join(' ')}` : '');
+		if (focus && padUsed) focusEl(focus);
+	};
+	const row = h('div', 'rp-row'); row.append(btn('Done', 'green b-build-done', back), btn('Packs', 'orange small b-build-packs', () => packsScreen(() => teamBuilder(i, back))));
+	const top2 = h('div', 'rp-build-top'); top2.append(h('label', 'rp-build-label', 'Team name'), nameIn);
+	const sc = screen('Build a team', [top2, say, slots, h('h3', 'rp-gal-h', 'Your Pets'), pool, row]);
+	sc.classList.add('rp-buildscreen');
+	draw();
 }
 
 // ------------------------------------------------------------------ THE GALLERY: every card in the game, big
@@ -1247,7 +1340,8 @@ function petNode(V, uid, legal, size) {
 	const canGo = !sel && mine && spotsOf(pv).length && legal.some((a) => a.t === 'move' && a.pet === uid);
 	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
 	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;
-	const card = petCard(pv, (size || '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null, say: petSay(V, pv, { go: canGo ? spotsOf(pv) : null, sel: !!(sel && (sel.uid === uid || sel.from === uid)) }) });
+	const worn = playing() && isYou(V, pv.owner) ? wearNow(pv.id) : 0;   // (the finish I chose for her: on my own screen)
+	const card = petCard(pv, (size || '') + (worn ? ' rp-wear-' + worn : '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null, say: petSay(V, pv, { go: canGo ? spotsOf(pv) : null, sel: !!(sel && (sel.uid === uid || sel.from === uid)) }) });
 	let target = false;
 	card.querySelectorAll('.rp-sym').forEach((s) => {
 		const k = +s.dataset.slot;
@@ -1665,7 +1759,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), collection: () => collectionScreen(), gallery: () => galleryScreen(), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});
