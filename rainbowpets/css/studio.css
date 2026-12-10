@@ -200,3 +200,24 @@ body.rp-dragging, body.rp-dragging * { cursor: grabbing !important; }
 /* the log: a line about a color starts with its swatch */
 .rp-feed .rp-line .rp-dot { width: 14px; height: 14px; vertical-align: -2px; }
 .rp-feed .rp-line.t-wipe, .rp-feed .rp-line.t-power, .rp-feed .rp-line.t-transform { font-weight: 600; }
+
+/* ---------------- SEE IT BEFORE YOU DO IT (main.js showOutcome): what the swatch under the pointer would become */
+.rp-outcome { position: fixed; z-index: 47; pointer-events: none; background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px 20px 15px 22px / 20px 15px 22px 16px; box-shadow: 0 5px 0 rgba(31, 27, 46, .9); padding: 7px 12px 8px; max-width: min(300px, 92vw); font-size: 15px; font-weight: 500; line-height: 1.25; animation: rp-out-in .14s ease-out both; }
+.rp-outcome::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; background: var(--card); border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); translate: -50% 0; rotate: 45deg; }
+.rp-outcome.under::after { bottom: auto; top: -9px; rotate: 225deg; }
+.rp-out-mix { display: flex; align-items: center; gap: 5px; font-size: 18px; white-space: nowrap; }
+.rp-out-mix i { font-style: normal; font-weight: 700; }
+.rp-out-mix .rp-dot { width: 22px; height: 22px; }
+.rp-out-mix b { font-weight: 700; padding: 0 9px; border-radius: 10px; border: 2px solid var(--ink); background: linear-gradient(transparent 0, transparent 100%), var(--card); box-shadow: inset 0 -9px 0 color-mix(in srgb, var(--c) 70%, transparent); }
+.rp-out-line { margin-top: 3px; }
+.rp-out-line.good { font-weight: 600; }
+.rp-out-line.bad { font-weight: 700; color: #b3201a; }
+.rp-out-line.pow { font-weight: 600; }
+.rp-outcome.wipe { border-color: #b3201a; box-shadow: 0 5px 0 #b3201a; }
+.rp-outcome.wipe::after { border-color: #b3201a; }
+.rp-outcome.good { box-shadow: 0 5px 0 var(--go); }
+/* (the Canvas spot the Pet could go to with that blend) */
+.rp-cspot.is-would { box-shadow: 0 0 0 4px var(--ink), 0 0 0 9px var(--go), 0 0 24px var(--go); }
+.rp-cspot.is-would::after { content: '➜ here'; position: absolute; top: -13px; left: 50%; translate: -50% 0; rotate: calc(-1 * var(--turn, 0deg)); background: var(--go); color: #fff; font-size: 13px; font-weight: 700; padding: 0 8px; border-radius: 9px; border: 2px solid var(--ink); white-space: nowrap; z-index: 6; }
+@keyframes rp-out-in { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .rp-outcome { animation: none; } }
