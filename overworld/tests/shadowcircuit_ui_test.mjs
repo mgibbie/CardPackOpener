@@ -197,6 +197,19 @@ try {
 		A(await t.has('.b-new-yes'), 'New Run over a run in progress asks first');
 		await t.click('.b-new-yes');
 		A(await G(t, (g) => g.wallet()) === 4 && (await view(t)).round === 1 && await t.ev(() => JSON.parse(localStorage.getItem('magepunk_shadowcircuit_replays_v1')).length) === 2, 'giving a run up pays the stars for the fights it won, and keeps its replay');
+		// trainers that change the battle itself (owner, 2026-12-10: "build the Poketactica change for in-battle effects"): the
+		// page marks the monsters they change and says how (a run made up on the page: nothing here is saved or fought)
+		{
+			const at = (key) => { for (let r = 0; r < E.rosterSize(); r++) if (E.mon(r).key === key) return r; return -1; };
+			await G(t, (g, rs) => { const S = g.S; S.trainers = ['falkner', 'joy', 'koga']; S.tn = {}; S.team.fill(null); rs.forEach((r, i) => { S.team[i] = { r, lv: 1, spent: 2 }; }); g.refresh(); }, [at('pidgey'), at('ekans'), at('squirtle')]);
+			A(await t.ev(() => { const m = [...document.querySelectorAll('.b-slot .gl-rig')]; return m.length === 3 && m.every((x) => x.offsetParent !== null && x.getBoundingClientRect().width > 4) && m[0].title.includes('+2 Move') && m[0].title.includes('Holds Leftover Clay') && !m[1].title.includes('Move') && m[1].title.includes('Holds Leftover Clay'); }), 'a monster its trainers change in the battle is marked, and the mark says how (Falkner: +2 Move for the Flying one; Nurse Joy: Leftover Clay for all)');
+			await t.click('.b-slot[data-i="0"]');
+			A(await t.ev(() => { const e = document.querySelector('.gl-riginfo'); return !!e && e.textContent.includes('+2 Move') && e.textContent.includes('Holds Leftover Clay'); }), 'picked, its panel spells it out');
+			await t.click('.b-slot[data-i="0"]');
+			await t.click('.b-fight');
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => { const c = [...document.querySelectorAll('.gl-pick')]; return c.length === 3 && c.every((x) => { const r = x.querySelector('.gl-pick-rigs'), m = x.querySelector('.gl-mini .gl-rig'); return r && r.textContent.includes('Starts poisoned \u00d71') && m && m.title.includes('Starts poisoned'); }); }), 'the teams offered show what YOUR trainers do to them (Koga: with 1 Poison monster, their first starts poisoned)');
+			await t.click('.b-pick-back');
+		}
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
 		await t.close();
 	}

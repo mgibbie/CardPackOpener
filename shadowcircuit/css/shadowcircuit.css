@@ -127,3 +127,10 @@ button.gl-trow { cursor: pointer; }
 .gl-tnow { font-style: normal; color: #f5c542; white-space: nowrap; }
 .gl-pick-tr .gl-tchip { display: flex; align-items: center; gap: 6px; text-align: left; margin: 3px 0; }
 .gl-pick-tr .gl-tchip small { display: block; font-size: 11px; line-height: 1.2; color: #cfd8dc; }
+
+/* a monster its trainers change in the battle itself (Poketactica's tune) */
+.gl-rig { font-style: normal; color: #7ee081; }
+.gl-pick-rigs { font-size: 11px; line-height: 1.25; color: #7ee081; }
+.gl-riginfo { margin-top: 2px; }
+.gl-unit { position: relative; }
+.gl-unit .gl-rigdot { position: absolute; right: 6%; bottom: 4%; font-size: calc(var(--us) * 0.14); line-height: 1; text-shadow: 0 1px 2px #000; pointer-events: none; }

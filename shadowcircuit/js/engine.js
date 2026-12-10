@@ -27,9 +27,11 @@ import * as B from '../../poketactica/js/engine/battle.js';
 import { arenaById, arenaSetup } from '../../poketactica/js/arenas.js';
 import { makeFigurine, battleStats } from '../../poketactica/js/figurine.js';
 import { recipeOf } from '../../poketactica/js/replay.js';
+import { mergeTune, tuneSay } from '../../poketactica/js/engine/tune.js';
+import { goodName } from '../../poketactica/js/goods.js';
 import { makeRng } from '../../overworld/rules/rng.js';
 
-export const RULES_REV = 4;     // 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
+export const RULES_REV = 5;     // 5: trainers change the battle itself (Poketactica's tune: tiles walked, HP, damage, stat stages, a status, a held item), not only levels; 4: every trainer has a rule of its own (27 of them; a trainer carries a number into a fight); 3: 24 levels in 8 sets, teams of 10, trainers, bosses, a pick of 3 opponents; 2: a fight is a Poketactica battle; 1: a line fight of this file's own
 // The Poketactica rules a fight is played by. Poketactica keeps every older revision of its rules playable (a battle
 // made at rev N replays by rev N), so this stays put when Poketactica's rules move on: a run's replay stays the same.
 // Raising it is a change to THIS game's rules: bump RULES_REV with it.
@@ -54,6 +56,9 @@ export const bossBonus = (level) => (isBoss(level) ? 3 + setOf(level) : 0);
 // the enemy, some pay coins, one copies another.
 //   fight(c)  how many levels higher the unit c.u (place c.i of the line c.team) fights. c.n: the trainer's NUMBER.
 //   malus(c)  how many levels LOWER the enemy unit c.u (place c.i of the enemy line c.team) fights. c.own: the holder's line.
+//   tune(c)   what ELSE it changes about the unit c.u in the battle itself (Poketactica's tune, poketactica/js/engine/tune.js:
+//             { move, jump, hp, deal, take, boosts, status, crit }), and `held`: an item it is handed to hold.
+//   hex(c)    the same, for the ENEMY unit c.u (place c.i of the enemy line c.team). c.own: the holder's line.
 //   num(S)    the trainer's number when a fight starts (0 to 63): whatever of the RUN its rule reads (coins held, fights
 //             lost, a count it keeps). A fight is given the numbers with the trainers, so a shadow's trainers work for
 //             whoever fights it exactly as they did for their owner.
@@ -64,47 +69,47 @@ const isT = (u, ...ts) => ts.some((x) => typesOf(u).includes(x));
 const cnt = (team, ...ts) => team.filter((u) => isT(u, ...ts)).length;
 const STAR3 = '\u2605\u2605\u2605', STAR1 = '\u2605';
 export const TRAINERS = Object.freeze([
-	{ id: 'brock', name: 'Brock', price: 6, of: ['Rock', 'Ground'], text: 'The first monster in your line fights 4 levels higher for each Rock or Ground monster on your team',
-		fight: (c) => (c.i === 0 ? 4 * cnt(c.team, 'Rock', 'Ground') : 0) },
+	{ id: 'brock', name: 'Brock', price: 6, of: ['Rock', 'Ground'], text: 'The first monster in your line has 15% more HP for each Rock or Ground monster on your team',
+		tune: (c) => (c.i === 0 && cnt(c.team, 'Rock', 'Ground') ? { hp: 100 + 15 * cnt(c.team, 'Rock', 'Ground') } : null) },
 	{ id: 'misty', name: 'Misty', price: 6, of: ['Water'], text: 'Water monsters fight 2 levels higher for each Water monster on your team',
 		fight: (c) => (isT(c.u, 'Water') ? 2 * cnt(c.team, 'Water') : 0) },
-	{ id: 'surge', name: 'Lt. Surge', price: 6, of: ['Electric'], text: 'Electric monsters fight 4 levels higher, and 2 more for each boss you have beaten',
-		num: (S) => Math.floor(S.wins / PER_SET), now: (n) => 'now +' + (4 + 2 * n), fight: (c) => (isT(c.u, 'Electric') ? 4 + 2 * c.n : 0) },
+	{ id: 'surge', name: 'Lt. Surge', price: 6, of: ['Electric'], text: 'Electric monsters walk 2 tiles further, and deal 10% more damage for each boss you have beaten',
+		num: (S) => Math.floor(S.wins / PER_SET), now: (n) => 'now +' + 10 * n + '% damage', tune: (c) => (isT(c.u, 'Electric') ? { move: 2, deal: 100 + 10 * c.n } : null) },
 	{ id: 'erika', name: 'Erika', price: 5, of: ['Grass'], text: 'Grass monsters fight 1 level higher for every 2 coins you hold when a fight starts (10 at most)',
 		num: (S) => Math.min(10, Math.floor(S.coins / 2)), now: (n) => 'now +' + n, fight: (c) => (isT(c.u, 'Grass') ? c.n : 0) },
-	{ id: 'koga', name: 'Koga', price: 6, of: ['Poison'], text: 'Poison monsters fight 5 levels higher. The first enemy in line fights 3 levels lower for each Poison monster on your team',
-		fight: (c) => (isT(c.u, 'Poison') ? 5 : 0), malus: (c) => (c.i === 0 ? 3 * cnt(c.own, 'Poison') : 0) },
+	{ id: 'koga', name: 'Koga', price: 6, of: ['Poison'], text: 'Poison monsters fight 5 levels higher. The first enemies in line start the fight poisoned: one for each Poison monster on your team',
+		fight: (c) => (isT(c.u, 'Poison') ? 5 : 0), hex: (c) => (c.i < cnt(c.own, 'Poison') ? { status: 'psn' } : null) },
 	{ id: 'sabrina', name: 'Sabrina', price: 5, of: ['Psychic'], text: 'Psychic monsters fight 4 levels higher for each empty place on your team',
 		num: (S) => capFor(S.level) - S.team.filter(Boolean).length, now: (n) => 'now +' + 4 * n, fight: (c) => (isT(c.u, 'Psychic') ? 4 * c.n : 0) },
 	{ id: 'blaine', name: 'Blaine', price: 6, of: ['Fire'], text: 'Fire monsters fight 2 levels higher for each different type on your team',
 		fight: (c) => (isT(c.u, 'Fire') ? 2 * new Set(c.team.flatMap(typesOf)).size : 0) },
 	{ id: 'lance', name: 'Lance', price: 8, of: ['Dragon'], text: 'Monsters at ' + STAR3 + ' fight 6 levels higher. Dragon monsters fight 6 levels higher',
 		fight: (c) => (c.u.lv >= MAX_LV ? 6 : 0) + (isT(c.u, 'Dragon') ? 6 : 0) },
-	{ id: 'bruno', name: 'Bruno', price: 6, of: ['Fighting'], text: 'Fighting monsters fight 4 levels higher for each ' + STAR1 + ' they have',
-		fight: (c) => (isT(c.u, 'Fighting') ? 4 * c.u.lv : 0) },
+	{ id: 'bruno', name: 'Bruno', price: 6, of: ['Fighting'], text: 'Fighting monsters start a fight with +1 Attack for each ' + STAR1 + ' they have',
+		tune: (c) => (isT(c.u, 'Fighting') ? { boosts: { atk: c.u.lv } } : null) },
 	{ id: 'agatha', name: 'Agatha', price: 5, of: ['Ghost'], text: 'Ghost monsters fight 1 level higher for each monster you have sold this run (15 at most)',
 		num: (S) => Math.min(15, S.sold), now: (n) => 'now +' + n, fight: (c) => (isT(c.u, 'Ghost') ? c.n : 0) },
-	{ id: 'lorelei', name: 'Lorelei', price: 7, of: ['Ice'], text: 'Ice monsters fight 6 levels higher. The last 2 enemies in line fight 5 levels lower',
-		fight: (c) => (isT(c.u, 'Ice') ? 6 : 0), malus: (c) => (c.i >= c.team.length - 2 ? 5 : 0) },
-	{ id: 'falkner', name: 'Falkner', price: 6, of: ['Flying'], text: 'Flying monsters fight 5 levels higher. The last monster in your line fights 8 levels higher',
-		fight: (c) => (isT(c.u, 'Flying') ? 5 : 0) + (c.i === c.team.length - 1 ? 8 : 0) },
+	{ id: 'lorelei', name: 'Lorelei', price: 7, of: ['Ice'], text: 'Ice monsters fight 6 levels higher. The last enemy in line starts the fight frozen',
+		fight: (c) => (isT(c.u, 'Ice') ? 6 : 0), hex: (c) => (c.i === c.team.length - 1 ? { status: 'frz' } : null) },
+	{ id: 'falkner', name: 'Falkner', price: 6, of: ['Flying'], text: 'Flying monsters walk 2 tiles further. The last monster in your line fights 8 levels higher',
+		fight: (c) => (c.i === c.team.length - 1 ? 8 : 0), tune: (c) => (isT(c.u, 'Flying') ? { move: 2 } : null) },
 	{ id: 'bugsy', name: 'Bugsy', price: 5, of: ['Bug'], text: 'Bug monsters fight 8 levels higher. Monsters at ' + STAR1 + ' fight 3 levels higher',
 		fight: (c) => (isT(c.u, 'Bug') ? 8 : 0) + (c.u.lv === 1 ? 3 : 0) },
 	{ id: 'whitney', name: 'Whitney', price: 5, of: ['Normal'], text: 'Normal monsters fight 4 levels higher, and 4 more for each fight you have lost this run',
 		num: (S) => Math.min(63, S.losses), now: (n) => 'now +' + (4 + 4 * n), fight: (c) => (isT(c.u, 'Normal') ? 4 + 4 * c.n : 0) },
-	{ id: 'jasmine', name: 'Jasmine', price: 6, of: ['Steel'], text: 'Steel monsters fight 6 levels higher. A monster next to a Steel monster in line fights 3 levels higher',
-		fight: (c) => (isT(c.u, 'Steel') ? 6 : 0) + ([c.team[c.i - 1], c.team[c.i + 1]].some((v) => v && isT(v, 'Steel')) ? 3 : 0) },
-	{ id: 'karen', name: 'Karen', price: 6, of: ['Dark'], text: 'Dark monsters fight 5 levels higher. Monsters that cost 2 coins fight 8 levels higher',
-		fight: (c) => (isT(c.u, 'Dark') ? 5 : 0) + (ROSTER[c.u.r].price === 2 ? 8 : 0) },
+	{ id: 'jasmine', name: 'Jasmine', price: 6, of: ['Steel'], text: 'Steel monsters take 25% less damage. A monster next to a Steel monster in line takes 15% less',
+		tune: (c) => { const st = isT(c.u, 'Steel'), by = [c.team[c.i - 1], c.team[c.i + 1]].some((v) => v && isT(v, 'Steel')); return st || by ? { take: (st ? 75 : 100) * (by ? 85 : 100) / 100 } : null; } },
+	{ id: 'karen', name: 'Karen', price: 6, of: ['Dark'], text: 'Dark monsters land critical hits more often. Monsters that cost 2 coins fight 8 levels higher',
+		fight: (c) => (ROSTER[c.u.r].price === 2 ? 8 : 0), tune: (c) => (isT(c.u, 'Dark') ? { crit: true } : null) },
 	{ id: 'valerie', name: 'Valerie', price: 6, of: ['Fairy'], text: 'Fairy monsters fight 6 levels higher. After a win: 1 coin for each Fairy monster on your team',
 		fight: (c) => (isT(c.u, 'Fairy') ? 6 : 0) },
-	{ id: 'blue', name: 'Blue', price: 8, text: 'Copies the fight rule of the trainer hired just before him' },
+	{ id: 'blue', name: 'Blue', price: 8, text: 'Copies what the trainer hired just before him does in a fight' },
 	{ id: 'red', name: 'Red', price: 7, text: 'With 3 monsters or fewer on your team, each fights 10 levels higher',
 		fight: (c) => (c.team.length <= 3 ? 10 : 0) },
 	{ id: 'giovanni', name: 'Giovanni', price: 7, text: 'After a fight: 1 coin for each enemy your team knocked out (6 at most)' },
 	{ id: 'oak', name: 'Prof. Oak', price: 6, text: 'The shop shows 7 monsters. 1 coin each time you buy a kind of monster for the first time this run' },
-	{ id: 'joy', name: 'Nurse Joy', price: 7, text: 'Beating a boss gives back 1 heart (3 at most). On your last heart, all your monsters fight 6 levels higher',
-		num: (S) => (S.hearts === 1 ? 1 : 0), now: (n) => (n ? 'last heart: +6 now' : ''), fight: (c) => (c.n ? 6 : 0) },
+	{ id: 'joy', name: 'Nurse Joy', price: 7, text: 'Beating a boss gives back 1 heart (3 at most). Your monsters hold Leftover Clay: each heals 1/16 of its HP at the end of its turns',
+		tune: () => ({ held: 'leftovers' }) },
 	{ id: 'bill', name: 'Bill', price: 5, text: 'The first reroll of every shop is free. A sold monster gives back all the coins spent on it' },
 	{ id: 'daycare', name: 'Day-Care Couple', price: 6, text: 'Training costs 1 coin less. Beating a boss trains the first monster in your line that is not at ' + STAR3 + ', free' },
 	{ id: 'silver', name: 'Silver', price: 7, text: 'Beating a boss: its first monster joins your team at ' + STAR1 + ', if there is a place' },
@@ -146,6 +151,25 @@ export function lineBonus(team, tr = [], nums = [], other = [], otr = [], onums 
 	each(otr, onums, (t, n) => { if (t.malus) team.forEach((u, i) => { out[i] -= t.malus({ u, i, team, own: other, n }) | 0; }); });
 	return out;
 }
+
+/**
+ * What ELSE each unit of the line `team` is given for the battle (the same arguments as lineBonus): [{ tune, held }], a
+ * Poketactica tune (null: none) and an item to hold (null: none). Its own trainers' tune() and the other side's hex().
+ */
+export function lineRigs(team, tr = [], nums = [], other = [], otr = [], onums = []) {
+	const out = team.map(() => ({ tune: null, held: null }));
+	const each = (list, ns, fn) => list.forEach((id, k) => {
+		let t = trainer(id), n = ns[k] | 0;
+		if (id === 'blue') { if (k === 0) return; t = trainer(list[k - 1]); n = ns[k - 1] | 0; }
+		if (t) fn(t, n);
+	});
+	const put = (i, r) => { if (!r) return; if (r.held && !out[i].held) out[i].held = r.held; out[i].tune = mergeTune(out[i].tune, r); };
+	each(tr, nums, (t, n) => { if (t.tune) team.forEach((u, i) => put(i, t.tune({ u, i, team, n }))); });
+	each(otr, onums, (t, n) => { if (t.hex) team.forEach((u, i) => put(i, t.hex({ u, i, team, own: other, n }))); });
+	return out;
+}
+/** A rig in words, for the page: ['+2 Move', 'Starts poisoned', 'Holds Leftover Clay' ...] */
+export const rigSay = (r) => (r ? [...tuneSay(r.tune), ...(r.held ? ['Holds ' + goodName(r.held)] : [])] : []);
 
 // ---------- the data and the roster ----------
 let DATA = null, ROSTER = null, ROSTER_V = 0, BY_TIER = null;
@@ -202,8 +226,8 @@ const fightOpts = (o) => { const mt = o.mt || [], ft = o.ft || []; return { roun
  */
 export function fightSetup(mine, foe, o) {
 	const { round, mt, mn, ft, fn, boss } = fightOpts(o);
-	const team = (t, side, bonus, extra) => t.map((u, i) => ({ ...JSON.parse(JSON.stringify(figurine(u, bonus[i] + extra))), id: side + i + '-' + ROSTER[u.r].key }));   // (its own copy: a battle may write on a figurine)
-	const setup = { ...arenaSetup(arenaById(arenaFor(round)), [{ team: team(mine, 'a', lineBonus(mine, mt, mn, foe, ft, fn), 0), cpu: true }, { team: team(foe, 'b', lineBonus(foe, ft, fn, mine, mt, mn), boss), cpu: true }]), rev: PT_REV };
+	const team = (t, side, bonus, extra, rigs) => t.map((u, i) => ({ ...JSON.parse(JSON.stringify(figurine(u, bonus[i] + extra))), id: side + i + '-' + ROSTER[u.r].key, ...(rigs[i].tune ? { tune: rigs[i].tune } : {}), ...(rigs[i].held ? { held: rigs[i].held } : {}) }));   // (its own copy: a battle may write on a figurine)
+	const setup = { ...arenaSetup(arenaById(arenaFor(round)), [{ team: team(mine, 'a', lineBonus(mine, mt, mn, foe, ft, fn), 0, lineRigs(mine, mt, mn, foe, ft, fn)), cpu: true }, { team: team(foe, 'b', lineBonus(foe, ft, fn, mine, mt, mn), boss, lineRigs(foe, ft, fn, mine, mt, mn)), cpu: true }]), rev: PT_REV };
 	setup.pvp.step = true;
 	return setup;
 }
@@ -300,8 +324,8 @@ export const fightSeed = (S) => 'sc-' + hash('fight:' + S.seed + ':' + S.round).
 /** A rough measure of a line's strength with these trainers (their numbers; a boss's levels): the sum of its figurines' numbers, over 10. For the choice of 3 teams. */
 export function power(team, trainers = [], extra = 0, nums = []) {
 	let n = 0;
-	const bonus = lineBonus(team, trainers, nums);
-	team.forEach((u, i) => { const s = statsOf(u, bonus[i] + extra); n += s.maxHP + s.atk + s.def + s.spa + s.spd + s.spe; });
+	const bonus = lineBonus(team, trainers, nums), rigs = lineRigs(team, trainers, nums);
+	team.forEach((u, i) => { const s = statsOf(u, bonus[i] + extra); if (rigs[i].tune && rigs[i].tune.hp) s.maxHP = Math.floor(s.maxHP * rigs[i].tune.hp / 100); n += s.maxHP + s.atk + s.def + s.spa + s.spd + s.spe; });
 	return Math.round(n / 10);
 }
 export const teamOf = (S) => S.team.filter(Boolean).map((u) => ({ r: u.r, lv: u.lv }));

@@ -499,7 +499,7 @@ function drawNumbers(dt) {
 		g.fillStyle = P.S && P.S.pvp && !mine(o.u) ? SEAT_HEX[o.u.side] || '#fe5f55' : mine(o.u) ? (f > 0.5 ? '#3fd36b' : f > 0.25 ? '#f5c542' : '#fe5f55') : '#fe5f55';
 		g.fillRect(sx - 17, sy + 1, 34 * f, 4);
 		// (what lasts on it, over the bar: Reflect, Taunt, a Leech Seed ... engine/statusfx.js)
-		const tags = (o.u.fx || o.u.seed || o.u.focus || o.u.stock) ? marksOf(o.u) : null;
+		const tags = (o.u.fx || o.u.seed || o.u.focus || o.u.stock || o.u.tune) ? marksOf(o.u) : null;
 		if (tags && tags.length) {
 			const text = tags.slice(0, 3).map((t) => t.tag).join(' ') + (tags.length > 3 ? ' +' + (tags.length - 3) : '');
 			g.font = 'bold 10px m6x11, monospace'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#1c1f24';

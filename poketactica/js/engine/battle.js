@@ -39,6 +39,7 @@ import { EXTRA11, hasExtra11, isHazard, layHazard, hazardsOn, clearHazards } fro
 export const PVP_SIDES = Object.freeze(['a', 'b', 'c', 'd']);
 export const PVP_ROUNDS = 30;
 export const MAX_DEPLOYED = 6;
+import { applyTune, tuneMult } from './tune.js';
 export const STEP_TEAM = 10;   // a watched match's seat may bring this many (Shadow Circuit, owner 2026-12-09: "up to 10"): 6 on the map at a time, the rest come on as room is made
 // SP FROM WALKING (owner, 2026-11-22: "SP should refill slowly from moving. each tile traversed can recover 2% SP rounded
 // up"): a walk of n tiles gives back ceil(2% of max SP) per tile, never past the max; Undo takes it back. Every side walks
@@ -82,7 +83,7 @@ export function newBattle(seed, setup, data) {
 			S.pvp.bases[sd] = { x: st.base.x, y: st.base.y };
 			if (st.cpu) S.pvp.cpu[sd] = 1;
 			const face = dirToward(st.base.x, st.base.y, (setup.map.w - 1) / 2, (setup.map.h - 1) / 2);
-			for (const fig of (st.team || []).slice(0, setup.pvp.step ? STEP_TEAM : MAX_DEPLOYED)) { mk(fig, sd, null, null, 'aggro'); S.units[S.units.length - 1].facing = face; }
+			for (const fig of (st.team || []).slice(0, setup.pvp.step ? STEP_TEAM : MAX_DEPLOYED)) { mk(fig, sd, null, null, 'aggro'); S.units[S.units.length - 1].facing = face; if (setup.pvp.step) applyTune(S.units[S.units.length - 1], fig.tune);   /* (a watched match's figurine may be TUNED for it: engine/tune.js) */ }
 		});
 		// WILD foes (a made map's): side 'e', on the map from the start, no seat's; they fight every side (wildPhase)
 		for (const e of setup.pvp.foes || []) mk(e.fig, 'e', e.x, e.y, e.ai);
@@ -741,7 +742,7 @@ function damageOne(S, u, v, m, mv, fx, spread, data, rng, opt = {}) {
 	const dh = (heightAt(S.map, u.x, u.y) || 0) - (heightAt(S.map, v.x, v.y) || 0);
 	const heightMult = 1 + Math.max(-HEIGHT_CAP, Math.min(HEIGHT_CAP, dh * HEIGHT_STEP));
 	const comboMult = Math.min(COMBO_CAP, 1 + COMBO_STEP * S.combo);
-	const envMult = dm.mult * heightMult * comboMult * typeBoost * Ab.allyGuard(S, v, data);
+	const envMult = dm.mult * heightMult * comboMult * typeBoost * Ab.allyGuard(S, v, data) * tuneMult(u, v);
 	const critRoll = rng() < critChanceOf({ userAb: u.ability, targetStatus: v.status, moveId: m.id, critBoostItem: !!(u.held && u.held.critBoost) || !!u.focus });
 	const crit = (critRoll || has(u, 'sureCrit') || (S.rev >= 7 && A2.alwaysCrit(u, v))) && !has(v, 'luckychant') && !(S.rev >= 7 && !mold && A2.blocksCrit(v));
 	if (has(u, 'sureCrit')) delete u.fx.sureCrit;
@@ -846,7 +847,7 @@ function previewOne(S, u, v, m, mv, fx, spread, combo, data) {
 		weatherRaw: geoWeather(S, u), weather: geoWeather(S, u), terrain: Geo.terrainAt(S, u.x, u.y), ...(r8 ? { atePower: !!m.ate, ...A3.fieldCtx(S, u, v, phys) } : {}), ...(S.rev >= 10 ? { mudSport: fieldOn(S, 'mudsport') ? 1 : 0, waterSport: fieldOn(S, 'watersport') ? 1 : 0 } : {}) });
 	const typeBoost = (Geo.effectsAt(S, u.x, u.y).some((e) => e.k === 'typeBoost' && e.type === m.type) ? Geo.GEO_TYPE : 1) * T.terrainBoost(S, u, m);
 	const dh = (heightAt(S.map, u.x, u.y) || 0) - (heightAt(S.map, v.x, v.y) || 0);
-	const envMult = dm.mult * (1 + Math.max(-HEIGHT_CAP, Math.min(HEIGHT_CAP, dh * HEIGHT_STEP))) * Math.min(COMBO_CAP, 1 + COMBO_STEP * combo) * typeBoost * Ab.allyGuard(S, v, data);
+	const envMult = dm.mult * (1 + Math.max(-HEIGHT_CAP, Math.min(HEIGHT_CAP, dh * HEIGHT_STEP))) * Math.min(COMBO_CAP, 1 + COMBO_STEP * combo) * typeBoost * Ab.allyGuard(S, v, data) * tuneMult(u, v);
 	const one = (roll) => hitDamage(baseDamage(u.level, m.power, A, D), { crit: false, critMult: critMultOf(u.ability), stab: u.types.includes(m.type) ? 1.5 : 1, eff: o.eff, screened: has(v, phys ? 'reflect' : 'lightscreen') ? 0.5 : 1, envMult, roll });
 	const [lo, hi] = fx.hits ? fx.hits : [1, 1];
 	return done(lo * one(0.85), hi * one(1));
@@ -1296,6 +1297,7 @@ function cpuPhase(S, sd, data) {
 		u.x = b.x; u.y = b.y;
 		ev(S, { t: 'deploy', uid: u.uid, x: b.x, y: b.y });
 		Ab.onEnter(S, u, data, abHooks(S, data));
+		if (u.tune && u.tune.status && !u.tuned) { u.tuned = 1; setStatus(S, u, u, u.tune.status); }   // (a tuned figurine's status: it has it from the moment it comes on)
 		turn(u);
 	}
 }
