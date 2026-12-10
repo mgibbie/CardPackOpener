@@ -14,6 +14,7 @@ import { buildSync } from 'esbuild';
 import puppeteer from 'puppeteer-core';
 import * as R from '../../rainbowpets/js/rules.js';
 import { QUICK_WIN } from '../../rainbowpets/js/solo.js';
+import { choose } from '../../rainbowpets/js/ai.js';
 import * as SVm from '../../rainbowpets/js/save.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -456,7 +457,8 @@ try {
 		const end = await t.page.evaluate(() => document.querySelector('.rp-modal h3').textContent);
 		const w1 = await t.page.evaluate(() => window.__rpets.wallet());
 		A(/^You and Wren win!$/.test(end), 'it says the team won: "You and Wren win!"', end);
-		A(w1 - w0 === QUICK_WIN.easy * 2, `the stars are for the 2 Rivals beaten (easy + easy = ${QUICK_WIN.easy * 2}); a partner adds nothing`, w1 - w0);
+		const worth = await t.page.evaluate(() => { const e = document.querySelector('.rp-end-stars'); return e ? { text: e.textContent, guest: e.classList.contains('is-guest') } : null; });
+		A(w1 === w0 && worth && worth.guest && worth.text === `Sign in (the top bar) to earn stars: this win was worth ${QUICK_WIN.easy * 2} ★`, `a guest earns no stars (they are earned on the account), and is told what the win was worth: the 2 Rivals beaten (easy + easy = ${QUICK_WIN.easy * 2}); a partner adds nothing`, [w1 - w0, worth]);
 		const rp = await t.page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_rpets_replays_v1') || '[]')[0]);
 		const back = SVm.unpackReplay(rp && rp.p);
 		A(back && back.setup.tagTeam === true && back.setup.seats.length === 4, 'its replay is kept as a Tag-Team match');
@@ -688,6 +690,41 @@ try {
 		A(!t.errors.length, tag + 'the Collection and the Gallery: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
+	// ---------------- STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs): the server referees a win and pays it
+	{
+		const USER = 'uistars';
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 }, { user: USER });
+		await t.ready(); await sleep(300);
+		// a Quick Match really won, played out here (the painter as a sharp computer would), its last move left for the page to make
+		let rec = null;
+		for (let i = 0; i < 400 && !rec; i++) {
+			const setup = { seed: 'q' + (Date.now() - 600000 + i * 1000).toString(36), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'You', pets: ['p1', 'p3', 'p4', 'p5', 'p6', 'p10'] }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }] };
+			const S = R.newMatch(setup), actions = [];
+			for (let k = 0; k < 3000 && !S.over; k++) { const seat = R.toAct(S), P = R.playerOf(S, seat), a = choose(S, seat, P.cpu || 'normal') || R.idleAction(S); if (R.act(S, seat, a)) break; actions.push([seat, a]); }
+			const last = actions[actions.length - 1];
+			if (S.over && R.wonBy(S.over, 'a') && last[0] === 'a' && last[1].t === 'move') rec = { setup, actions };
+		}
+		A(!!rec, 'a Quick Match the painter really wins was played out (its last move is hers)');
+		await t.page.evaluate((rec) => { const g = window.__rpets; localStorage.removeItem('magepunk_stars_v1'); g.startLocal(rec.setup, { mode: 'quick' }); const M = g.M; for (const [seat, a] of rec.actions.slice(0, -1)) { if (g.R.act(M.S, seat, a)) throw new Error('the record does not replay on the page'); M.actions.push([seat, a]); } g.refresh(); }, rec);
+		await sleep(900);
+		const w0 = await t.page.evaluate(() => window.__rpets.wallet());
+		await t.page.evaluate((a) => window.__rpets.act(a), rec.actions[rec.actions.length - 1][1]);
+		A(await waitFor(() => t.page.evaluate(() => { const e = document.querySelector('.rp-end-stars'); return !!e && !e.classList.contains('is-waiting'); }), 10000), 'the match is won: the end waits for the server, which answers');
+		const paid = await t.page.evaluate(() => ({ text: document.querySelector('.rp-end-stars').textContent, wallet: window.__rpets.wallet(), shown: document.getElementById('rp-stars').textContent, pack: (document.querySelector('.rp-end-pack') || {}).textContent, refused: document.querySelector('.rp-end-stars').classList.contains('is-refused') }));
+		const acct = dbRow('starpay:' + USER), wal = dbRow('stars:' + USER);
+		A(w0 === 0 && !paid.refused && paid.text === `+${QUICK_WIN.easy} ★ · ${QUICK_WIN.easy} in your star wallet` && paid.wallet === QUICK_WIN.easy && paid.shown === String(QUICK_WIN.easy) && /free pack is waiting/.test(paid.pack || ''), `signed in: the server referees the match and pays ${QUICK_WIN.easy} stars; the end says so and the wallet shows them`, paid);
+		A(acct && acct.total === QUICK_WIN.easy && acct.by.rpets === QUICK_WIN.easy && wal.e.games0 === QUICK_WIN.easy && Object.keys(wal.e).length === 1, 'the stars are on the ACCOUNT, under the server\'s own counter; this device counted none itself', { acct: acct && acct.by, e: wal && wal.e });
+		// a win the server cannot referee (the table was tampered with): nothing is paid, and the end says why
+		await t.page.evaluate(() => document.querySelector('.b-menu-end').click());
+		await t.page.evaluate((seed) => { const g = window.__rpets; g.startLocal({ seed, seats: [{ name: 'You', pets: ['p10', 'p3', 'p5', 'p4'] }, { name: 'Pip', pets: ['p12', 'p6', 'p11'], cpu: 'easy' }] }, { mode: 'quick' }); }, 'q' + (Date.now() - 5000).toString(36));
+		await sleep(500);
+		await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, P = g.R.playerOf(S, 'a'); S.cur = 0; S.used = {}; S.pending = null; for (const [u, c] of [['a1', 'G'], ['a2', 'B']]) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } S.canvas[c] = [u]; } if (!P.palette.some((st) => st.includes('a0'))) P.palette[0] = ['a0']; g.refresh(); await g.act({ t: 'move', pet: 'a0' }); });
+		A(await waitFor(() => t.page.evaluate(() => { const e = document.querySelector('.rp-end-stars'); return !!e && !e.classList.contains('is-waiting'); }), 10000), 'a "win" on a table that was tampered with: the server answers');
+		const no = await t.page.evaluate(() => ({ text: document.querySelector('.rp-end-stars').textContent, refused: document.querySelector('.rp-end-stars').classList.contains('is-refused'), wallet: window.__rpets.wallet() }));
+		A(no.refused && /^No stars for this match: /.test(no.text) && no.wallet === QUICK_WIN.easy && dbRow('starpay:' + USER).total === QUICK_WIN.easy, 'it does not replay, so the server pays nothing, and the end says so (the wallet is as it was)', no);
+		A(!t.errors.length, 'stars on the account: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
 	// ---------------- OWNERSHIP IS ON THE ACCOUNT (owner, 2026-12-10): a guest has the starters, and signs in for packs
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
@@ -823,7 +860,7 @@ try {
 		A(end.stains === 6 && end.alpha <= 0.35 && (phone || end.canvasSeen >= 150), 'the table stays in sight behind it, painted: every Canvas spot has its color on it', end);
 		// (an audit of every screen, 2026-12-10) what the stars are for: how far the next pack is
 		const epk = await t.page.evaluate(() => { const e = document.querySelector('.rp-end-pack'), bar = e && e.querySelector('.rp-end-packbar'); return e ? { text: e.textContent.trim(), label: bar.getAttribute('aria-label'), w: Math.round(bar.querySelector('i').getBoundingClientRect().width / bar.getBoundingClientRect().width * 100), ready: e.classList.contains('is-ready'), btn: !!document.querySelector('.b-end-packs'), stars: window.__rpets.wallet() } : null; });
-		A(epk && epk.stars > 0 && epk.stars < 100 && epk.text === (100 - epk.stars) + ' ★ more for a pack' && epk.label === epk.stars + ' of 100 stars for a pack' && Math.abs(epk.w - epk.stars) <= 4 && !epk.ready && !epk.btn, `${w} x ${hh}: the end says what the stars are for: a bar, and "${epk && epk.text}" (no pack to open yet)`, epk);
+		A(epk && epk.stars >= 0 && epk.stars < 100 && epk.text === (100 - epk.stars) + ' ★ more for a pack' && epk.label === epk.stars + ' of 100 stars for a pack' && Math.abs(epk.w - epk.stars) <= 4 && !epk.ready && !epk.btn, `${w} x ${hh}: the end says what the stars are for: a bar, and "${epk && epk.text}" (no pack to open yet)`, epk);
 		const rich = await t.page.evaluate(async () => { const S = await import('/site/stars.js'); S.earn(200); document.querySelector('.b-menu-end').click(); return true; });
 		await start(t); await sleep(300);
 		await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, P = g.R.playerOf(S, 'a'); for (const [u, c] of [['a1', 'G'], ['a2', 'B']]) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } S.canvas[c] = [u]; } g.refresh(); await g.act({ t: 'move', pet: 'a0' }); });
@@ -1337,7 +1374,7 @@ try {
 		await t.click('.rp-pet[data-uid="a1"]'); await t.click('.b-move');
 		A(await waitFor(() => t.has('.b-watch'), 5000) && await t.page.evaluate(() => /You win!/.test(document.querySelector('.rp-modal').textContent)), 'three of mine on the Canvas: "You win!"');
 		const after = await t.page.evaluate(() => window.__rpets.wallet());
-		A(after === before + QUICK_WIN.easy && QUICK_WIN.easy > 0, `a Quick Match win against one easy painter pays its stars (${before} to ${after})`, [before, after]);
+		A(after === before && QUICK_WIN.easy > 0 && await t.page.evaluate((n) => document.querySelector('.rp-end-stars').textContent === `Sign in (the top bar) to earn stars: this win was worth ${n} ★`, QUICK_WIN.easy), `a guest's Quick Match win against one easy painter pays no stars; the end says to sign in, and that it was worth ${QUICK_WIN.easy}`, [before, after]);
 		const reps = await t.page.evaluate(() => JSON.parse(localStorage.getItem('magepunk_rpets_replays_v1') || '[]'));
 		A(reps.length === 1 && reps[0].won && reps[0].p.length > 20, 'the match is kept in Replays');
 		A(await t.page.evaluate(() => !JSON.parse(localStorage.getItem('magepunk_rpets_v1')).run), 'a finished match is not offered to Continue');

@@ -5,6 +5,7 @@
 // ROSTER: the 12 whose card is done; a Pet may be in more than one painter's team).
 export const QUICK_WIN = Object.freeze({ easy: 8, normal: 15 });   // (stars for a Quick Match win: each Rival's level, summed, capped)
 export const QUICK_CAP = 40, PATH_REPEAT = 10;
+export const ONLINE_WIN = 20;   // (stars for winning an online match: paid by the server that refereed it, server/rpets_pvp.mjs)
 const P = (name, cpu, pets) => Object.freeze({ name, cpu, pets: Object.freeze(pets) });
 export const PATH = Object.freeze([
 	{ id: 'p1', name: 'Doodle Lane', say: 'Pip paints slowly. A good place to learn.', stars: 30, foes: [P('Pip', 'easy', ['p3', 'p5', 'p12'])], opts: {} },

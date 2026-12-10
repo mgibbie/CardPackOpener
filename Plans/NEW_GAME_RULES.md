@@ -35,11 +35,22 @@ rules engine, pure: `view()` / `label()`), `js/save.js` (run + device replays), 
   controller-only and touch-only.
 
 ## 3. Stars are the currency
-- Anything the game pays or charges is in stars: `import * as Stars from '/site/stars.js'`, then
-  `Stars.earn(n)` / `Stars.spend(n)` (returns false when short) and `Stars.sync((a, b) => net.call(a, b))` for a
-  signed-in player (Pears' `bankStars()`; Pocket's debounced `starSync`). `STARS_PER_PACK` = 100 is the yardstick.
+- Anything the game pays or charges is in stars (`import * as Stars from '/site/stars.js'`). `STARS_PER_PACK` = 100 is
+  the yardstick.
+- **Stars are EARNED ON THE ACCOUNT, never counted on the device** (owner, 2026-12-10). The game sends its result to
+  the server: `net.call('stars-earn', { game, ... })` (`server/starpay.mjs`: add the game to `GAMES` there), and takes
+  in the wallet it is handed back: `Stars.absorb(r.wallet)`. **Verify or cap:** a game whose result has a replayable
+  record sends the record and the server replays it and pays what it earned (Rainbow Pets: `rpetsEarn`); a game with
+  no such record reports its result and is paid once per run within its own cap. A run is paid once. **A guest earns
+  nothing**: the end screen says to sign in. Do not call `Stars.earn(n)` in a new game.
+- Anything a player OWNS (cards, packs, unlocks) is on the account too: the server rolls, charges and records it
+  (`server/rpcol.mjs` is the pattern); the page shows what the server last told it.
+- Spending: ask the server where the thing bought is kept on the account. (`Stars.spend(n)` on the device is what the
+  older games still do.)
+- Older games that still count on the device (`Stars.earn(n)` then `Stars.sync(...)`) are being moved one at a time;
+  when the last is moved the server stops reading device-reported earnings.
 - Show the balance (`Stars.stars()`) where it is earned or spent; expose `window.__<game>.wallet` for tests.
-- Pay once per finished run (and on abandon, what was banked); a guest's stars stay on the device.
+- Pay once per finished run (and on abandon, what was banked).
 - Anything tradeable is valued in stars (`site/values.js`), so it can be traded and staked.
 
 ## 4. Watch live, replay, clip, bet
