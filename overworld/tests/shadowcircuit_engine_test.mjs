@@ -301,6 +301,32 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 		A(E.rigSay(rig).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, w).join() === '+1 Move,Starts poisoned' && E.rigSay(rig, po).join() === '+1 Move' && E.rigSay({ tune: { status: 'psn' }, held: null }, st).length === 0 && rig.tune.status === 'psn', 'said for the unit it is on, a status its type shrugs off is left out');
 		A(J(E.lineRigs([po, w], [], [], [po, po], ['koga'], [0]).map((r) => r.tune)) === J([{ status: 'psn' }, { status: 'psn' }]), '... while the rig itself is what it was (the battle refuses the status, as before)');
 	}
+	// KEEP: one shop monster is kept through rerolls and into the next shop
+	{
+		const K = E.create('keep-1'), plain = E.create('keep-1');
+		A(K.keep === null && E.view(K).keep === null && !E.act(K, { t: 'keep', i: 9 }).ok && !E.act(K, { t: 'keep' }).ok, 'nothing is kept to begin with; only a monster the shop offers can be');
+		const k2 = { ...K.offers[2] };
+		A(E.act(K, { t: 'keep', i: 2 }).kept === true && K.keep === 2 && E.view(K).keep === 2 && K.coins === plain.coins, 'Keep costs nothing and marks the offer');
+		E.act(K, { t: 'reroll' }); E.act(plain, { t: 'reroll' });
+		A(J(K.offers[0]) === J(k2) && K.keep === 0 && J(K.offers.slice(1)) === J(plain.offers.slice(1)) && J(K.hire) === J(plain.hire) && J(K.items) === J(plain.items), 'after a reroll the kept monster is the first of the new shop; the rest of the shop is what it would have been');
+		E.act(K, { t: 'fight', foe: [U('caterpie')] });
+		A(J(K.offers[0]) === J(k2) && K.keep === 0, 'and it is still there in the shop after the fight');
+		A(E.act(K, { t: 'keep', i: 1 }).ok && K.keep === 1 && E.act(K, { t: 'keep', i: 1 }).kept === false && K.keep === null, 'one at a time: keeping another lets the first go; asked again of the kept one, it is let go');
+		E.act(K, { t: 'keep', i: 0 }); K.coins = 20; const at = K.team.findIndex((u) => !u);
+		A(E.act(K, { t: 'buy', i: 0 }).ok && K.keep === null && K.team[at].r === k2.r, 'bought, it is kept no longer');
+		const before = J(K.offers); E.act(K, { t: 'reroll' });
+		A(K.keep === null && J(K.offers) !== before && K.offers.every(Boolean), 'with nothing kept a reroll changes the whole shop');
+		// an honest run that keeps replays from its recipe
+		const H = E.create('keep-2'); E.act(H, { t: 'keep', i: 3 }); const h3 = J(H.offers[3]); E.act(H, { t: 'reroll' }); E.act(H, { t: 'buy', i: 0 }); E.act(H, { t: 'fight', foe: [U('caterpie')] });
+		const Rh = E.replay(H.seed, H.acts);
+		A(H.acts.includes('k') && Rh && J({ r: H.team.find(Boolean).r, price: H.team.find(Boolean).spent }) === h3 && J(Rh.team) === J(H.team) && J(Rh.offers) === J(H.offers) && Rh.coins === H.coins && Rh.keep === H.keep, 'a run that keeps a monster replays from its recipe');
+	}
+	// the house teams' curve: the bosses of sets 1 and 2 field less, ordinary levels from set 3 on field more
+	{
+		const worth = (lvl) => { let n = 0, c = 0; for (let g = 0; g < 40; g++) for (let k = 0; k < 3; k++) { for (const u of E.houseTeam('curve' + g, lvl, k)) n += E.mon(u.r).price * (1 + (u.lv > 1 ? 1 : 0) + (u.lv > 2 ? 2 : 0)); c++; } return n / c; };
+		const w2 = worth(2), w3 = worth(3), w4 = worth(4), w5 = worth(5), w6 = worth(6), w22 = worth(22), w23 = worth(23), w24 = worth(24);
+		A(E.HOUSE_EARLY_BOSS === 0.8 && E.HOUSE_LATE === 0.08 && w3 < w4 && w3 > w2 * 0.9 && w6 < w5 * 1.15 && w23 > w24 * 1.15 && w23 > w22, 'the house team of an early boss is worth less than the level after it; late in a run an ordinary level fields more than the boss does (the boss has its levels and its rule)', [w2, w3, w4, w5, w6, w22, w23, w24].map((x) => Math.round(x * 10) / 10));
+	}
 	// the 5 trainers of rules 7: about items and the rules of bosses
 	{
 		const a = U('squirtle'), b = U('pikachu', 2), LBq = (team, tr, nums) => E.lineBonus(team, tr, nums).join();
