@@ -20,6 +20,7 @@ import LOADOUTS from './loadout-cards.json'; // { id: { kind:'commander'|'compan
 import CORR_BANS from './correspondence-bans.json'; // countering is banned in play-by-mail (gen-correspondence-bans.mjs)
 import { handleMtpvp, PP as MTPVP } from './micatro_pvp.mjs'; // Micatro Multiplayer (PvP): the lobby + the match referee
 import { handleStars } from './stars.mjs';
+import { handleRpcol } from './rpcol.mjs';
 import { makeBets, MARK as BET_MARK, poolSummary, maySeePool, marketIdOk } from './bets.mjs'; // spectator bets in stars: the pool, the betting window, settling (its header has the rows) // the star wallet (Pair of Pears earns, Pocket Enhanced earns and spends)
 import { BC_DUST, GOLD_PACK_PRICE as GOLD_PACK_PRICE_VALUE } from '../site/values.js';   // the dust a card breaks down for and the gold a pack costs: one place, with their star values
 import { handleTrade } from './trade.mjs'; // the site's one trading system (cards, packs, Pokemon, items)
@@ -986,7 +987,7 @@ const RATE_LIMITS = {
 	'pkinbox-get': [40, 60_000], 'pkinbox-claim': [20, 60_000], 'pktrade-mine': [40, 60_000], 'pktrade-offer': [10, 60_000], 'pktrade-look': [30, 60_000], 'pktrade-propose': [10, 60_000], 'pktrade-answer': [20, 60_000], 'pktrade-cancel': [20, 60_000], 'pktrade-withdraw': [20, 60_000],
 	'pkpvp-tcreate': [6, 60_000], 'pkpvp-tpool': [30, 60_000], 'pkpvp-tdeck': [30, 60_000], 'pkpvp-tjoin': [20, 60_000], 'pkpvp-tstart': [10, 60_000], 'pkpvp-tget': [40, 60_000], 'pkpvp-tleave': [20, 60_000],   // (tournaments, server/pocket_pvp.mjs)
 	'pkprof-set': [20, 60_000], 'pkprof-get': [60, 60_000],   // (Pocket profiles)
-	'pkrank-get': [30, 60_000], 'pkpvp-sync': [40, 10_000], 'pkpvp-act': [60, 10_000], 'pkpvp-say': [12, 30_000], 'stars-sync': [60, 60_000], 'pkpvp-invite': [12, 60_000], 'pkpvp-invites': [40, 60_000], 'pkpvp-leave': [20, 60_000],
+	'pkrank-get': [30, 60_000], 'pkpvp-sync': [40, 10_000], 'pkpvp-act': [60, 10_000], 'pkpvp-say': [12, 30_000], 'stars-sync': [60, 60_000], 'rpcol-sync': [40, 60_000], 'pkpvp-invite': [12, 60_000], 'pkpvp-invites': [40, 60_000], 'pkpvp-leave': [20, 60_000],
 	// Micatro Multiplayer (PvP, server/micatro_pvp.mjs): the client syncs ~1/s in a Nemesis round, ~1/2-3 s elsewhere,
 	// and reports a hand / a blind / a ready press on each such move — these brake a runaway client, not play
 	'mtpvp-create': [10, 60_000], 'mtpvp-peek': [30, 60_000], 'mtpvp-join': [20, 60_000], 'mtpvp-leave': [20, 60_000],
@@ -4261,6 +4262,7 @@ export default async function handler(req, env) {
 	}
 	if (action === 'stars-sync') { try { await bets.mine(username); } catch (e) { /* the bets settle on the next look */ } }
 	if (action === 'stars-sync') return handleStars({ action, body, store, username, json, now: Date.now() });
+	if (action === 'rpcol-sync') return handleRpcol({ action, body, store, username, json, now: Date.now() });   // (a painter's Rainbow Pets collection: server/rpcol.mjs)
 	if (action.startsWith('pkinbox-')) return handlePktrade({ action, body, store, username, json, now: Date.now(), randomHex: (n) => randomBytes(n).toString('hex'), rnd: () => randomBytes(4).readUInt32BE(0) / 4294967296 });
 	if (action.startsWith('pkdust-')) return handlePkdust({ action, body, store, username, json, now: Date.now() });   // (Pocket Enhanced: making printings with the account's dust, and breaking spare copies down)
 	if (action === 'ptgauge-claim') return json(await ptgaugeClaim({ user, body, now: Date.now(), inboxCap: PACK_INBOX_CAP, accruePacks, save: u => store.setJSON(username, u) }));

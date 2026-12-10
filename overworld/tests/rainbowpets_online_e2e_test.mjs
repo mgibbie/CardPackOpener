@@ -215,6 +215,32 @@ try {
 		A(!alice.errors.length && !bob.errors.length, 'no page errors (Tag-Team online)', [...alice.errors, ...bob.errors].slice(0, 3));
 		await alice.ctx.close(); await bob.ctx.close();
 	}
+	// ---------------- THE COLLECTION IS ON THE ACCOUNT (server/rpcol.mjs; owner 2026-12-10: packs, own it to play it)
+	{
+		const carol = await open('carol', '/rainbowpets/');
+		A(await carol.ready(), 'carol: the page is ready (signed in)');
+		await carol.page.evaluate(() => { window.__rpPackSpeed = 0.1; const seq = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; window.__rpPackRnd = () => seq[i++ % seq.length]; window.__rpets.packs(); });
+		await carol.click('.b-pack-open');
+		A(await waitFor(() => carol.page.evaluate(() => window.__rpets.col().opened === 1), 6000), 'carol opens her free pack');
+		const onAccount = await waitFor(async () => { const r = await call('rpcol-sync', { col: null }, tokens.carol); return !!(r.col && r.col.g && Object.values(r.col.g).some((row) => row['p11:1'] === 1 && row['p11:2'] === 1 && row['p4:1'] === 1)); }, 10000);
+		A(onAccount, 'a moment later her account holds the 3 cards of it (the page told the server by itself)');
+		// she builds a team; that is kept on the account too
+		await carol.page.evaluate(() => { window.__rpets.teams(); document.querySelector('.b-team-new').click(); for (const id of ['p11', 'p1', 'p3', 'p4', 'p5', 'p6']) document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); document.querySelector('.b-build-done').click(); });
+		A(await waitFor(async () => { const r = await call('rpcol-sync', { col: null }, tokens.carol); return !!(r.kit && r.kit.teams.length === 1 && r.kit.teams[0].pets.join() === 'p11,p1,p3,p4,p5,p6'); }, 10000), 'and the team she builds');
+		// another device (this one, its save gone): signing in brings it all back
+		await carol.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); });
+		await carol.page.reload({ waitUntil: 'domcontentloaded' });
+		A(await carol.ready(), 'carol on a device with no Rainbow Pets save: the page is ready');
+		const back = await waitFor(() => carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return c.opened === 1 && c.counts['p11:1'] === 1 && c.counts['p11:2'] === 1 && c.pets.includes('p11') && g.savedTeams().length === 1; }), 12000);
+		const seen = await carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return { opened: c.opened, pets: c.pets.length, free: c.free, teams: g.savedTeams().map((t) => t.pets.join()), tile: (document.querySelector('.b-packs') || {}).textContent, teamsTile: (document.querySelector('.b-teams') || {}).textContent }; });
+		A(back && !seen.free && seen.pets === 7 && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', 'her cards and her team are there (7 Pets, the free pack already taken: it is not offered a second time)', seen);
+		A(/7 of 12 Pets/.test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
+		// a second pack opened here while the first device is away: both are kept
+		const before = (await call('rpcol-sync', { col: null }, tokens.carol)).col;
+		A(Object.keys(before.g).length === 1, 'so far 1 device has opened packs for her');
+		A(!carol.errors.length, 'no page errors (the collection on the account)', carol.errors.slice(0, 3));
+		await carol.ctx.close();
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 finally { if (browser) await browser.close(); server.close(); }
 console.log(`${pass} passed, ${fail} failed`);

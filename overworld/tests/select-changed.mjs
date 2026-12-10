@@ -79,7 +79,7 @@ export const LANES = [
 	// Pair of Pears (/pairofpears/, the memory card game on Micatro's UI): the rules engine + save, and the page in a browser
 	{ name: 'pairofpears', paths: /^pairofpears\//, suites: /^pairofpears_/, smoke: ['pairofpears_engine_test.mjs', 'pairofpears_ui_test.mjs'] },
 	// Rainbow Pets (/rainbowpets/, Daniel Espinoza's color-mixing card game; online through server/rpets_pvp.mjs)
-	{ name: 'rainbowpets', paths: /^rainbowpets\/|^server\/rpets_pvp\.mjs$/, suites: /^rainbowpets_/, smoke: ['rainbowpets_rules_test.mjs', 'rainbowpets_ui_test.mjs'] },
+	{ name: 'rainbowpets', paths: /^rainbowpets\/|^server\/rpets_pvp\.mjs$|^server\/rpcol\.mjs$/, suites: /^rainbowpets_/, smoke: ['rainbowpets_rules_test.mjs', 'rainbowpets_ui_test.mjs'] },
 	// Shadow Circuit (/shadowcircuit/, a solo run game: owner, 2026-12-09)
 	{ name: 'shadowcircuit', paths: /^shadowcircuit\/|^site\/solorun\.|^server\/shadows\.mjs$|^poketactica\/js\/(engine\/|arenas\.js|figurine\.js|replay\.js)/, suites: /^shadowcircuit_/, smoke: ['shadowcircuit_engine_test.mjs', 'shadowcircuit_ui_test.mjs'] },
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)

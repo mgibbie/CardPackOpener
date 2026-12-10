@@ -41,9 +41,13 @@ export const collection = () => readSave().col || null;
 export const setCollection = (L) => write({ col: L });
 /** The painter's saved teams (teams.js) and the finish each Pet wears: as written; teams.js makes them safe when they are read. */
 export const teams = () => { const t = readSave().teams; return Array.isArray(t) ? t : []; };
-export const setTeams = (list) => write({ teams: list });
+export const setTeams = (list) => write({ teams: list, kitAt: Date.now() });
 export const wear = () => readSave().wear || {};
-export const setWear = (w) => write({ wear: w });
+export const setWear = (w) => write({ wear: w, kitAt: Date.now() });
+/** When the teams or the finishes worn were last changed by the painter (0: never): the newer copy wins a sync (server/rpcol.mjs). */
+export const kitAt = () => +readSave().kitAt || 0;
+/** The account's newer teams and finishes, taken whole (with ITS time, not now). */
+export const setKit = (k) => write({ teams: k.teams, wear: k.wear, kitAt: k.at });
 /** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
 export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
 export const setLook = (patch) => write({ look: { ...look(), ...patch } });

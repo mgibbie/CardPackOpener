@@ -462,6 +462,7 @@ const screen = (title, kids = [], right = []) => {
 function menu() {
 	M = null; sel = null; stopPublisher(); stopOnline();
 	mood('menu');
+	syncCollection().then((r) => { if (r === 'changed' && !M && document.querySelector('.rp-home')) menu(); });   // (the collection kept on the account)
 	const run = SV.loadRun(), st = SV.stats();
 	const m = h('div', 'rp-menu');
 	if (run) m.appendChild(btn('▶ Continue<small>your match on this device</small>', 'green b-resume', () => resumeLocal(run)));
@@ -500,7 +501,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
-		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Signed in, your cards and teams are kept on your account: open a pack on one device and it is there on another.</li><li>Stars are won by winning matches.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -549,6 +550,31 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 // ------------------------------------------------------------------ PACKS (collection.js; owner 2026-12-10)
 /** The cards this painter owns, as collection.js keeps them. */
 const colNow = () => COL.clean(SV.collection());
+// THE COLLECTION IS ON THE ACCOUNT (server/rpcol.mjs). A signed-in painter's ledger is joined with the account's copy:
+// each keeps the larger of every count, so a pack opened on a phone is there on a laptop and nothing is lost or doubled.
+// The saved teams and the finishes worn are choices: the newer copy is kept whole. A guest keeps everything on the device.
+let colSyncing = null, colSyncedAt = 0;
+/** -> 'saved' | 'changed' (this device learned something) | 'offline' | 'guest'. Never throws. force: do not wait out the pause between syncs. */
+async function syncCollection(force = false) {
+	if (!net || !net.isLoggedIn()) return 'guest';
+	if (colSyncing) return colSyncing;
+	if (!force && Date.now() - colSyncedAt < 8000) return 'saved';
+	colSyncing = (async () => {
+		const before = colNow(), kitAt = SV.kitAt();
+		let r = null; try { r = await net.call('rpcol-sync', { col: before, kit: kitAt ? { teams: teamsNow(), wear: TEAMS.cleanWear(SV.wear()), at: kitAt } : null }); } catch (e) { r = null; }
+		if (!r || r.error || !r.col) return 'offline';
+		colSyncedAt = Date.now();
+		const joined = COL.merge(colNow(), r.col);   // (what was opened here while the request was out stays: joining keeps the larger of each)
+		let changed = !COL.same(joined, before);
+		if (!COL.same(joined, colNow())) SV.setCollection(joined);
+		if (r.kit && r.kit.at > SV.kitAt()) { SV.setKit(r.kit); changed = true; }
+		return changed ? 'changed' : 'saved';
+	})();
+	try { return await colSyncing; } finally { colSyncing = null; }
+}
+/** After something was opened, sold, fused or built: the account is told (soon; a burst of changes is one telling). */
+let colPushT = null;
+const pushCollection = () => { clearTimeout(colPushT); colPushT = setTimeout(() => { syncCollection(true); }, 400); };
 const packMs = (ms) => Math.round(ms * (window.__rpPackSpeed == null ? 1 : window.__rpPackSpeed));   // (the tests hurry it)
 /** A card of the collection, drawn: the maker's card in its finish. o.n: how many are owned; o.form: 1 its second form. */
 function cardFace(id, f, o = {}) {
@@ -586,6 +612,7 @@ function packsScreen(back = menu) {
 		if (!free && !Stars.spend(COL.PACK_COST)) { sound.play('cancel'); toast(`You need ${COL.PACK_COST} stars for a pack`); draw(); return; }
 		const cards = COL.rollPack(L, R.ROSTER, window.__rpPackRnd || Math.random), before = COL.counts(L), had = new Set(COL.ownedPets(L));
 		SV.setCollection(COL.addPack(L, SV.device(), cards, free));   // (saved before it is shown: the cards are the painter's from here)
+		pushCollection();
 		if (!free && net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
 		busy = true; row.innerHTML = '';
@@ -727,7 +754,7 @@ function cardDetail(id, after) {
 	const doSell = (f) => {
 		const r = COL.sell(colNow(), SV.device(), id, f);
 		if (!r) { toast('There is no extra copy to sell'); draw(); return; }
-		SV.setCollection(r.ledger); Stars.earn(r.stars);
+		SV.setCollection(r.ledger); Stars.earn(r.stars); pushCollection();
 		if (net && net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).catch(() => {});
 		sound.play('coin3'); psfx('pop'); toast(`+${r.stars} ★`); speak(`Sold for ${r.stars} stars`);
 		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
@@ -736,7 +763,7 @@ function cardDetail(id, after) {
 	const doFuse = (f) => {
 		const L2 = COL.fuse(colNow(), SV.device(), id, f);
 		if (!L2) { toast('There are not enough copies to fuse'); draw(); return; }
-		SV.setCollection(L2); fin = f + 1; born = true;
+		SV.setCollection(L2); pushCollection(); fin = f + 1; born = true;
 		draw();
 		const fr = m.querySelector('.rp-face').getBoundingClientRect(), x = fr.left + fr.width / 2, y = fr.top + fr.height / 2;
 		psfx('squelch'); psfx('sparkle', { pitch: f ? 1.3 : 1 }); (f ? R.WHEEL : ['W', 'B', 'W']).forEach((c, j) => inkSplat(x + Math.cos(j * 1.1) * fr.width * 0.5, y + Math.sin(j * 1.1) * fr.height * 0.4, CH[c], fr.width * 0.45, { drops: 12, power: 1.3 }));
@@ -778,7 +805,7 @@ function teamsScreen(back = menu) {
 		const tm = teamsNow()[i]; if (!tm) return;
 		const bgEl = h('div', 'rp-modal-bg'), m = h('div', 'rp-panel rp-modal'); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Drop a team');
 		m.append(h('h3', '', 'Drop this team?'), h('div', '', `<b>${esc(tm.name)}</b> will be forgotten. Your Pets and cards are not touched.`));
-		const r = h('div', 'rp-row'); r.append(btn('Drop it', 'red b-drop-yes', () => { const t = teamsNow(); t.splice(i, 1); SV.setTeams(t); bgEl.remove(); draw(); focusFirst(); }), btn('Keep it', 'grey b-drop-no', () => { bgEl.remove(); focusEl('.b-team-drop-' + i); }));
+		const r = h('div', 'rp-row'); r.append(btn('Drop it', 'red b-drop-yes', () => { const t = teamsNow(); t.splice(i, 1); SV.setTeams(t); pushCollection(); bgEl.remove(); draw(); focusFirst(); }), btn('Keep it', 'grey b-drop-no', () => { bgEl.remove(); focusEl('.b-team-drop-' + i); }));
 		m.appendChild(r); bgEl.appendChild(m); document.body.appendChild(bgEl); focusFirst(bgEl); if (padUsed) focusEl('.b-drop-no');
 	};
 	const newB = btn('New team', 'green b-team-new', () => { const t = teamsNow(); if (t.length >= TEAMS.MAX_TEAMS) return; t.push({ name: TEAMS.cleanName('', t.length), pets: [] }); SV.setTeams(t); teamBuilder(t.length - 1, () => teamsScreen(back)); });
@@ -830,7 +857,7 @@ function teamBuilder(i, back) {
 		say.innerHTML = (lack ? `<b>${esc(lack)}</b>` : '<b>✓ Ready to play</b>') + (tm.pets.length ? ` · ${goes.length ? goes.map((p) => esc(p.name)).join(', ') + (goes.length > 1 ? ' can' : ' can') + ' go to the Canvas as ' + (goes.length > 1 ? 'they are' : 'she is') : 'no Pet can go to the Canvas unpainted'} · blends: ${tm.pets.map((id) => { const p = R.petById(id); return dot(p.c[0]) + dot(p.c[1]); }).join(' ')}` : '');
 		if (focus && padUsed) focusEl(focus);
 	};
-	const row = h('div', 'rp-row'); row.append(btn('Done', 'green b-build-done', back), btn('Packs', 'orange small b-build-packs', () => packsScreen(() => teamBuilder(i, back))));
+	const row = h('div', 'rp-row'); row.append(btn('Done', 'green b-build-done', () => { pushCollection(); back(); }), btn('Packs', 'orange small b-build-packs', () => packsScreen(() => teamBuilder(i, back))));
 	const top2 = h('div', 'rp-build-top'); top2.append(h('label', 'rp-build-label', 'Team name'), nameIn);
 	const sc = screen('Build a team', [top2, say, slots, h('h3', 'rp-gal-h', 'Your Pets'), pool, row]);
 	sc.classList.add('rp-buildscreen');
@@ -1759,7 +1786,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), collection: () => collectionScreen(), gallery: () => galleryScreen(), syncCollection: (f) => syncCollection(f), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});
