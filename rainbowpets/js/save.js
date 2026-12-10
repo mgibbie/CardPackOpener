@@ -39,6 +39,11 @@ export function device() { let d = readSave().dev; if (typeof d !== 'string' || 
 /** The cards this painter owns: the ledger collection.js keeps (null: nothing opened yet; the starters are owned anyway). */
 export const collection = () => readSave().col || null;
 export const setCollection = (L) => write({ col: L });
+/** The painter's saved teams (teams.js) and the finish each Pet wears: as written; teams.js makes them safe when they are read. */
+export const teams = () => { const t = readSave().teams; return Array.isArray(t) ? t : []; };
+export const setTeams = (list) => write({ teams: list });
+export const wear = () => readSave().wear || {};
+export const setWear = (w) => write({ wear: w });
 /** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
 export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
 export const setLook = (patch) => write({ look: { ...look(), ...patch } });

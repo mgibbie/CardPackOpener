@@ -518,3 +518,61 @@ html[data-text="1"] .rp-packcard-name b, html[data-text="2"] .rp-packcard-name b
 html[data-text="1"] .rp-detail-words, html[data-text="2"] .rp-detail-words, html[data-text="1"] .rp-view-say, html[data-text="2"] .rp-view-say { font-size: calc(16px * var(--ts)); }
 html[data-text="1"] .rp-finpick, html[data-text="2"] .rp-finpick { font-size: calc(17px * var(--ts)); }
 html[data-text="1"] .rp-coltile-name, html[data-text="2"] .rp-coltile-name, html[data-text="1"] .rp-galtile-name, html[data-text="2"] .rp-galtile-name { font-size: calc(15px * var(--ts)); white-space: normal; }
+
+/* ---------------- TEAMS: the deckbuilder (teams.js, main.js teamsScreen, teamBuilder) */
+.btn.green.tile { --b: #2fae56; }
+.rp-teamrow { justify-content: center; }
+.btn.is-short { opacity: .7; border-style: dashed; }
+.rp-teamlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; width: min(1180px, 100%); }
+.rp-team-none { grid-column: 1 / -1; text-align: center; font-size: 18px; max-width: 620px; justify-self: center; }
+.rp-teamcard { display: flex; flex-direction: column; gap: 8px; }
+.rp-teamcard.is-short { border-style: dashed; }
+.rp-teamcard-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rp-teamcard-head b { font-size: 22px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-team-ok { color: var(--go); font-weight: 700; white-space: nowrap; } .rp-team-lack { color: #a04b00; font-weight: 600; font-size: 15px; text-align: right; }
+.rp-teamcard-pets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.rp-teamslot { position: relative; border-radius: 8px; }
+.rp-teamslot .rp-face { border: 2px solid var(--ink); box-sizing: border-box; }
+.rp-teamslot.pal .rp-face { box-shadow: 0 0 0 3px var(--mark); }
+.rp-teamslot.is-missing .rp-face { filter: grayscale(1) brightness(.6); }
+.rp-teamslot-empty { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 716 / 1000; border: 3px dashed rgba(31, 27, 46, .4); border-radius: 8px; font-size: 26px; color: rgba(31, 27, 46, .45); box-sizing: border-box; }
+.rp-teamcard .rp-row { justify-content: flex-end; }
+/* the builder */
+.rp-build-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.rp-build-label { font-weight: 600; font-size: 17px; }
+.rp-build-name { font-family: inherit; font-size: 22px; font-weight: 700; color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 12px 16px 12px 16px; padding: 4px 12px; width: min(300px, 70vw); box-shadow: 0 3px 0 var(--ink); -webkit-user-select: text; user-select: text; }
+.rp-build-name:focus { outline: 4px solid var(--mark); outline-offset: 2px; }
+.rp-build-say { font-size: 16px; padding: 4px 12px; text-align: center; max-width: min(1000px, 100%); }
+.rp-build-say.is-ready b { color: var(--go); } .rp-build-say.is-short b { color: #a04b00; }
+.rp-build-say .rp-dot { width: 14px; height: 14px; vertical-align: -2px; }
+.rp-build-slots { display: grid; grid-template-columns: repeat(6, max-content); gap: 10px 12px; justify-content: center; align-items: start; padding-top: 12px; }
+.rp-build-slot { --cw: clamp(92px, 11vw, 158px); position: relative; width: var(--cw); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rp-build-slot:nth-child(3) { margin-right: clamp(6px, 1.6vw, 26px); }
+.rp-build-slot .rp-face, .rp-build-add .rp-face { border: 3px solid var(--ink); box-sizing: border-box; box-shadow: 0 5px 0 rgba(31, 27, 46, .8); }
+.rp-build-slot.pal .rp-face { box-shadow: 0 0 0 4px var(--mark), 0 5px 0 4px rgba(31, 27, 46, .5); }
+.rp-build-slot.is-missing .rp-face { filter: grayscale(1) brightness(.6); }
+.rp-build-where { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 3; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; padding: 0 8px; border-radius: 9px; white-space: nowrap; }
+.rp-build-slot.pal .rp-build-where { background: var(--mark); color: var(--ink); border: 2px solid var(--ink); }
+.rp-build-slot.is-empty .rp-teamslot-empty { border-radius: 10px; }
+.rp-build-name-of { font-size: 15px; font-weight: 700; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-build-acts { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
+.rp-build-acts .btn.small { font-size: 13px; padding: 1px 7px 2px; min-width: 30px; border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
+.btn.b-wear.f1 { --b: #cfe8ff; } .btn.b-wear.f2 { --b: #ffe9a3; background-image: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
+.rp-build-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; width: min(1180px, 100%); }
+.rp-build-add { --cw: clamp(78px, 8.4vw, 118px); width: var(--cw); padding: 0; border: 0; background: none; font-family: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: translate .12s ease; }
+.rp-build-add:hover, .rp-build-add[data-focus] { translate: 0 -5px; }
+.rp-build-add[data-focus] { outline: none; box-shadow: none; } .rp-build-add[data-focus] .rp-face { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--mark); }
+.rp-build-add.is-missing .rp-face { filter: grayscale(1) brightness(.35) contrast(.6); opacity: .55; }
+.rp-build-add.is-missing .rp-face::before, .rp-build-add.is-missing .rp-face::after { content: none; }
+@media (max-width: 760px) {
+	.rp-build-slots { grid-template-columns: repeat(3, max-content); gap: 18px 8px; } .rp-build-slot { --cw: min(29vw, 124px); } .rp-build-slot:nth-child(3) { margin-right: 0; }
+	.rp-build-add { --cw: min(21vw, 92px); }
+	.rp-teamcard-head b { font-size: 19px; }
+}
+/* a Pet of mine on the table wears its finish: a band of light over her drawing, or a rainbow edge */
+.rp-pet.rp-wear-1 .rp-art, .rp-pet.rp-wear-2 .rp-art { position: relative; overflow: hidden; border-radius: 8px; }
+.rp-pet.rp-wear-1 .rp-art::after, .rp-pet.rp-wear-2 .rp-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .8) 50%, transparent 62%); background-size: 260% 100%; animation: rp-gloss 3s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
+.rp-pet.rp-wear-1 { box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 0 2px #fff, 0 0 10px #8ecbff; }
+.rp-pet.rp-wear-2 { border-image: linear-gradient(135deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0) 1; border-radius: 0; box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 12px #c48cf0; }
+@media (prefers-reduced-motion: reduce) { .rp-pet .rp-art::after { animation: none !important; } }
+html[data-text="1"] .rp-build-say, html[data-text="2"] .rp-build-say { font-size: calc(16px * var(--ts)); }
