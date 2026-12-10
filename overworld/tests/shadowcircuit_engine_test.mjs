@@ -96,17 +96,104 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 }
 // ---------- trainers ----------
 {
-	A(E.TRAINERS.length === 24 && new Set(E.TRAINERS.map((t) => t.id)).size === 24 && E.TRAINERS.every((t) => t.name && t.text && t.price >= 5 && t.price <= 8) && E.MAX_TRAINERS === 5, '24 trainers, each with a name, a price and a line that says what it does');
-	const typed = E.TRAINERS.filter((t) => t.types);
-	const covered = new Set(typed.flatMap((t) => t.types));
-	A(typed.length === 17 && covered.size === 18 && E.trainer('brock').types.join() === 'Rock,Ground', 'the 17 type trainers cover all 18 types between them');
-	const L = (key, i, tr) => E.levelBonus(U(key), i, tr);
-	A(L('squirtle', 1, ['misty']) === 6 && L('pikachu', 1, ['misty']) === 0 && L('squirtle', 1, ['misty', 'surge']) === 6 && L('geodude', 1, ['brock']) === 6 && L('onix', 1, ['brock']) === 6, 'a type trainer: its type fights 6 levels higher (a monster with two of its types gets it once)');
-	A(L('pikachu', 3, ['blue']) === 2 && L('pikachu', 0, ['red']) === 10 && L('pikachu', 1, ['red']) === 0 && L('pikachu', 0, ['red', 'blue', 'surge']) === 18, 'Blue: everyone +2; Red: the first in the line +10; they add up');
-	A(['giovanni', 'oak', 'joy', 'bill', 'daycare'].every((id) => L('pikachu', 0, [id]) === 0), 'the trainers that change the run do not change a fight');
-	const s = E.fightSetup([U('squirtle'), U('pikachu')], [U('squirtle'), U('charmander')], O({ mt: ['misty', 'red'], ft: ['blaine'], boss: 4 }));
-	A(s.pvp.seats[0].team.map((f) => f.level).join() === '36,20' && s.pvp.seats[1].team.map((f) => f.level).join() === '24,30', 'in a fight each side has its own trainers: yours raise yours, theirs raise theirs (on top of a boss\'s levels)');
+	// (owner, 2026-12-10: "the trainer designs are bad and generic ... look at the plethora of varied effects that the jokers in
+	// balatro/micatro have": every trainer has a rule of its own, and each is played here)
+	A(E.TRAINERS.length === 27 && new Set(E.TRAINERS.map((t) => t.id)).size === 27 && E.TRAINERS.every((t) => t.name && t.text && t.price >= 5 && t.price <= 8) && E.MAX_TRAINERS === 5 && E.TRAINERS.length <= 64, '27 trainers, each with a name, a price and a line that says what it does');
+	A(new Set(E.TRAINERS.map((t) => t.text)).size === 27 && new Set(E.TRAINERS.map((t) => t.text.replace(/\b(Rock or Ground|Water|Electric|Grass|Poison|Psychic|Fire|Dragon|Fighting|Ghost|Ice|Flying|Bug|Normal|Steel|Dark|Fairy)\b/g, 'TYPE').replace(/\d+/g, 'N'))).size === 27, 'no two trainers have the same rule, even with the type and the numbers taken out');
+	A(new Set(E.TRAINERS.filter((t) => t.of).flatMap((t) => t.of)).size === 18 && E.TRAINERS.filter((t) => t.of).length === 17, 'the 17 gym leaders and champions still cover all 18 types between them');
+	const LB = (team, tr, nums, other, otr, onums) => E.lineBonus(team, tr, nums, other, otr, onums).join();
+	const w = U('squirtle'), w2 = U('psyduck'), el = U('pikachu'), rk = U('geodude'), gr = U('oddish'), ps = U('drowzee'), fi = U('charmander'), dr = U('dratini'), fg = U('machop'), gh = U('gastly'), ic = U('snorunt'), fl = U('pidgey'), bg = U('caterpie'), nm = U('rattata'), st = U('magnemite'), dk = U('poochyena'), fy = U('clefairy'), po = U('ekans');
+	A(LB([el, rk, rk], ['brock']) === '8,0,0' && LB([rk, el], ['brock']) === '4,0' && LB([el, w], ['brock']) === '0,0', 'Brock: the FIRST in line gets 4 levels for each Rock or Ground monster on the team');
+	A(LB([w, el, w2], ['misty']) === '4,0,4' && LB([w], ['misty']) === '2', 'Misty: each Water monster gets 2 levels for every Water monster on the team');
+	A(LB([el, w], ['surge'], [0]) === '4,0' && LB([el, w], ['surge'], [3]) === '10,0' && E.trainerNow('surge', 3) === 'now +10', 'Lt. Surge: Electric +4, and 2 more for each boss beaten');
+	A(LB([gr, w], ['erika'], [7]) === '7,0' && LB([gr], ['erika'], [0]) === '0', 'Erika: Grass monsters get a level for every 2 coins held when the fight starts');
+	A(LB([po, w], ['koga']) === '5,0' && LB([w, w2, el], [], [], [po, gr, el], ['koga'], [0]) === '-6,0,0', 'Koga: Poison +5, and the first enemy fights 3 levels lower for each Poison monster he has (Oddish is one)');
+	A(LB([ps, w], ['sabrina'], [2]) === '8,0' && LB([ps], ['sabrina'], [0]) === '0', 'Sabrina: Psychic monsters get 4 levels for each empty place');
+	A(LB([fi, w], ['blaine']) === '4,0' && LB([fi, w, el, rk], ['blaine']).split(',')[0] === String(2 * new Set([fi, w, el, rk].flatMap((u) => E.mon(u.r).types)).size), 'Blaine: Fire monsters get 2 levels for each different type on the team');
+	A(LB([U('squirtle', 3), dr, U('dratini', 3), w], ['lance']) === '6,6,12,0', 'Lance: top-level monsters +6, Dragons +6 (both: +12)');
+	A(LB([fg, U('machop', 2), U('machop', 3), w], ['bruno']) === '4,8,12,0', 'Bruno: Fighting monsters get 4 levels for each star');
+	A(LB([gh, w], ['agatha'], [9]) === '9,0', 'Agatha: Ghost monsters get a level for each monster sold');
+	A(LB([ic, w], ['lorelei']) === '6,0' && LB([w, w2, el, rk], [], [], [ic], ['lorelei'], [0]) === '0,0,-5,-5' && LB([w], [], [], [ic], ['lorelei'], [0]) === '-5', 'Lorelei: Ice +6, and the last 2 enemies fight 5 levels lower');
+	A(LB([fl, w, el], ['falkner']) === '5,0,8' && LB([w, fl], ['falkner']) === '0,13', 'Falkner: Flying +5, the last in line +8');
+	A(LB([bg, U('caterpie', 2), w, U('squirtle', 2)], ['bugsy']) === '11,8,3,0', 'Bugsy: Bugs +8, one-star monsters +3');
+	A(LB([nm, w], ['whitney'], [0]) === '4,0' && LB([nm, w], ['whitney'], [2]) === '12,0', 'Whitney: Normal +4, and 4 more for each fight lost');
+	A(LB([w, st, el, w2], ['jasmine']) === '3,6,3,0' && LB([st, st], ['jasmine']) === '9,9', 'Jasmine: Steel +6, a monster beside a Steel one +3');
+	{ const cheap = E.mon(w.r).price === 2 ? w : null, dear = [U('snorlax')].find((u) => E.mon(u.r).price > 2); A(E.mon(dk.r).types.includes('Dark') && (!cheap || LB([cheap], ['karen']) === '8') && (!dear || LB([dear], ['karen']) === '0') && LB([dk], ['karen']) === String(5 + (E.mon(dk.r).price === 2 ? 8 : 0)), 'Karen: Dark +5, monsters that cost 2 coins +8'); }
+	A(LB([fy, w], ['valerie']) === '6,0', 'Valerie: Fairy +6 (her coins: below)');
+	A(LB([w, el, rk], ['red']) === '10,10,10' && LB([w, el, rk, fi], ['red']) === '0,0,0,0', 'Red: a team of 3 or fewer fights 10 levels higher; a 4th ends it');
+	A(LB([w, el], ['joy'], [1]) === '6,6' && LB([w, el], ['joy'], [0]) === '0,0', 'Nurse Joy: on the last heart everyone +6');
+	A(LB([w, el], ['cynthia'], [5]) === '5,5' && E.trainerNow('cynthia', 5) === 'now +5', 'Cynthia: everyone fights as many levels higher as she has counted');
+	A(LB([w, w2], ['misty', 'blue']) === '8,8' && LB([w, w2], ['blue', 'misty']) === '4,4' && LB([el], ['surge', 'blue'], [3, 0]) === '20' && LB([w, w2, el], [], [], [po], ['koga', 'blue'], [0, 0]) === '-6,0,0' && LB([w], ['giovanni', 'blue']) === '0', 'Blue: copies the fight rule of the trainer hired just before him (with that trainer\'s number; first in the list he copies nobody)');
+	A(['giovanni', 'oak', 'bill', 'daycare', 'silver', 'steven'].every((id) => LB([w, el], [id]) === '0,0'), 'the trainers that change the run do not change a fight');
+	const s = E.fightSetup([w, el], [w, fi], O({ mt: ['misty', 'red'], ft: ['blaine'], boss: 4 }));
+	A(s.pvp.seats[0].team.map((x) => x.level).join() === '32,30' && s.pvp.seats[1].team.map((x) => x.level).join() === '24,28', 'in a fight each side has its own trainers: yours raise yours, theirs raise theirs (on top of the levels of a boss)', [s.pvp.seats[0].team.map((x) => x.level), s.pvp.seats[1].team.map((x) => x.level)]);
+	const s2 = E.fightSetup([po, po, po, po, po, po], [w, el], O({ mt: ['koga', 'lorelei'] }));
+	A(s2.pvp.seats[1].team.map((x) => x.level).join() === '5,15', '... and yours may lower theirs, never below level 5', s2.pvp.seats[1].team.map((x) => x.level));
+	A(J(E.simulate([el], [w], 'n1', O({ mt: ['surge'], mn: [0] }))) !== undefined && E.fightSetup([el], [w], O({ mt: ['surge'], mn: [5] })).pvp.seats[0].team[0].level === 34 && E.fightSetup([el], [w], O({ mt: ['surge'] })).pvp.seats[0].team[0].level === 24, 'a fight is given the numbers of the trainers with them');
 	A(E.cleanTrainers(['misty', 'oak']).length === 2 && E.cleanTrainers(null).length === 0 && E.cleanTrainers(['misty', 'misty']) === null && E.cleanTrainers(['nobody']) === null && E.cleanTrainers(['a', 'b', 'c', 'd', 'e', 'f']) === null && E.cleanTrainers('misty') === null && E.cleanTrainers(E.TRAINERS.slice(0, 5).map((t) => t.id)).length === 5, 'a list of trainers is up to 5 known ones, none twice');
+	A(J(E.cleanNums(null, 2)) === '[0,0]' && J(E.cleanNums([3, 63], 2)) === '[3,63]' && E.cleanNums([1], 2) === null && E.cleanNums([64, 0], 2) === null && E.cleanNums([-1, 0], 2) === null && E.cleanNums([1.5, 0], 2) === null && E.cleanNums('12', 2) === null, 'their numbers: one from 0 to 63 each');
+	// ---- the rules that read or change the run
+	let runN = 0; const run = (trainers, coins = 30) => { const S = E.create('tr' + (runN++)); S.coins = coins; S.trainers = trainers.slice(); return S; };
+	const weak = [U('caterpie')], strong = [U('dragonite', 3), U('gyarados', 3), U('snorlax', 3)];
+	const put = (S, team) => { team.forEach((u, k) => { S.team[k] = { ...u, spent: 4 }; }); };
+	{
+		const S = run(['surge', 'erika', 'sabrina', 'agatha', 'whitney', 'joy']); S.trainers.length = 5; S.wins = 7; S.level = 8; S.coins = 9; S.sold = 3; S.losses = 2; put(S, [w, el]);
+		A(J(E.trainerNums(S)) === J([2, 4, E.capFor(8) - 2, 3, 2]) && J(E.view(S).tn) === J(E.trainerNums(S)) && J(E.fightOf(S).mn) === J(E.trainerNums(S)), 'the numbers are read from the run when a fight starts: bosses beaten, coins held, empty places, monsters sold, fights lost');
+		const J1 = run(['joy']); J1.hearts = 1; A(J(E.trainerNums(J1)) === '[1]' && E.trainerNow('joy', 1) !== '' && E.trainerNow('joy', 0) === '', '... and whether it is the last heart');
+	}
+	{
+		const S = run(['giovanni']); put(S, strong); const c0 = S.coins; const r = E.act(S, { t: 'fight', foe: [U('caterpie'), U('rattata')] });
+		const kos = r.battle.report.a.reduce((n, x) => n + x[1], 0);
+		A(r.battle.win && kos === 2 && S.coins === c0 + E.ROUND_COINS + E.WIN_COINS + 2 && J(S.last.pay) === J([['giovanni', 2]]), 'Giovanni: a coin for each enemy knocked out', [kos, S.coins - c0, S.last.pay]);
+	}
+	{
+		const S = run(['steven'], 23); put(S, strong); const r = E.act(S, { t: 'fight', foe: weak });
+		const T = run(['steven'], 99); put(T, strong); E.act(T, { t: 'fight', foe: weak });
+		A(r.battle.win && S.coins === 23 + E.ROUND_COINS + E.WIN_COINS + 4 && T.coins === 99 + E.ROUND_COINS + E.WIN_COINS + 5, 'Steven: a coin for every 5 held, 5 at most');
+	}
+	{
+		const S = run(['valerie']); put(S, [...strong, fy, U('jigglypuff')]); S.level = 4; S.wins = 3; const c0 = S.coins; const r = E.act(S, { t: 'fight', foe: weak });
+		const n = [fy, U('jigglypuff')].filter((u) => E.mon(u.r).types.includes('Fairy')).length;
+		A(r.battle.win && n >= 1 && S.coins === c0 + E.ROUND_COINS + E.WIN_COINS + n, 'Valerie: after a win, a coin for each Fairy monster');
+		const L = run(['valerie', 'giovanni']); put(L, [fy]); const l0 = L.coins; const r2 = E.act(L, { t: 'fight', foe: strong });
+		A(!r2.battle.win && L.coins === l0 + E.ROUND_COINS && L.last.pay.length === 0, '... and nothing after a loss');
+	}
+	{
+		const S = run(['cynthia']); put(S, strong); E.act(S, { t: 'fight', foe: weak });
+		A(S.tn.cynthia === 1 && J(E.trainerNums(S)) === '[1]', 'Cynthia: a win with nobody knocked out is counted');
+		E.act(S, { t: 'fight', foe: weak }); A(S.tn.cynthia === 2, '... and the next');
+		const L = run(['cynthia']); put(L, [U('caterpie'), ...strong]); let lost = false;
+		for (let g = 0; g < 6 && !lost; g++) { const r = E.act(L, { t: 'fight', foe: [U('charizard', 3), U('caterpie')] }); if (!r.ok) break; if (r.battle.win && r.battle.report.a.some((x) => !x[2])) lost = true; }
+		A(!lost || (L.tn.cynthia | 0) < L.wins, '... a win that cost a monster is not');
+		E.act(S, { t: 'fire', i: 0 }); A(S.tn.cynthia === undefined, 'her count leaves with her');
+	}
+	{
+		const S = run(['oak'], 40); const o = S.offers.findIndex(Boolean), r0 = S.offers[o].r, c0 = S.coins, pr = S.offers[o].price;
+		A(E.offersFor(S) === 7, 'Prof. Oak: the shop shows 7');
+		const r = E.act(S, { t: 'buy', i: o });
+		A(r.ok && r.fresh && S.coins === c0 - pr + 1 && S.dex.includes(r0), '... and a kind of monster bought for the first time pays a coin');
+		S.offers[0] = { r: r0, price: pr }; const c1 = S.coins; const r2 = E.act(S, { t: 'buy', i: 0 });
+		A(r2.ok && !r2.fresh && S.coins === c1 - pr, '... the same kind again does not');
+		const N = run([], 40); const c2 = N.coins, i2 = N.offers.findIndex(Boolean), p2 = N.offers[i2].price; E.act(N, { t: 'buy', i: i2 });
+		A(N.coins === c2 - p2 && N.dex.length === 1, 'without him no coin (the kinds bought are still noted)');
+	}
+	{
+		const S = run(['bill']); S.team[0] = { r: w.r, lv: 2, spent: 7 }; const c0 = S.coins;
+		A(E.sellValue(S.team[0], S) === 7 && E.sellValue(S.team[0], E.view(S)) === 7 && E.sellValue(S.team[0], run([])) === 3 && E.rerollCost(S) === 0, 'Bill: a sold monster gives back all that was spent on it; the first reroll is free');
+		E.act(S, { t: 'sell', at: 0 }); A(S.coins === c0 + 7 && S.sold === 1, '... and so it does');
+	}
+	{
+		const S = run(['daycare', 'silver', 'joy']); S.wins = 2; S.level = 3; S.hearts = 2; S.team[0] = { r: w.r, lv: 3, spent: 4 }; S.team[1] = { ...strong[0], spent: 4 }; S.team[2] = { r: el.r, lv: 1, spent: 4 };
+		A(E.trainCost({ r: w.r, lv: 1 }, S) === Math.max(1, E.mon(w.r).price - 1), 'Day-Care Couple: training costs a coin less');
+		const r = E.act(S, { t: 'fight', foe: [U('rattata'), U('caterpie')] });
+		A(r.battle.win && S.last.boss > 0 && S.team[2].lv === 2 && S.last.trained === 2 && S.team[0].lv === 3, '... and beating a boss trains the first monster that is not at its top level, free');
+		A(S.team[3] && S.team[3].r === U('rattata').r && S.team[3].lv === 1 && S.team[3].spent === 0 && S.last.joined.at === 3 && E.sellValue(S.team[3], S) === 0, 'Silver: the first monster of a beaten boss joins the team at one star (it sells for nothing)');
+		A(S.hearts === 3 && S.last.healed === 1, 'Nurse Joy: a heart back for a boss');
+		const F = run(['silver']); F.wins = 2; F.level = 3; for (let k = 0; k < E.capFor(4); k++) F.team[k] = { ...strong[k % 3], spent: 4 };
+		E.act(F, { t: 'fight', foe: [U('rattata')] }); A(F.last.win && F.last.joined === null && F.team.filter(Boolean).length === E.capFor(4), '... not when the team is full');
+		const N = run(['silver', 'daycare']); put(N, strong); N.team[3] = { r: el.r, lv: 1, spent: 4 }; E.act(N, { t: 'fight', foe: [U('rattata')] });
+		A(N.last.win && !N.last.boss && N.last.joined === null && N.last.trained === null && N.team[3].lv === 1, '... and neither does anything after a level that is not a boss');
+	}
 	// a trainer can turn a fight
 	let turned = 0;
 	for (let g = 0; g < 30; g++) { const a = [U('squirtle'), U('totodile'), U('psyduck')], b = [U('charmander'), U('bulbasaur'), U('pikachu')]; if (!E.simulate(a, b, 't' + g, O()).win && E.simulate(a, b, 't' + g, O({ mt: ['misty', 'blue'] })).win) turned++; }
@@ -117,10 +204,10 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const SCP = await import(pathToFileURL(path.join(ROOT, 'shadowcircuit/js/portraits.js')).href);
 	const PTP = await import(pathToFileURL(path.join(ROOT, 'poketactica/js/td/portraits.js')).href);
 	const ids = E.TRAINERS.map((t) => t.id), mine = ids.filter((id) => SCP.PORTRAITS[id]), theirs = ids.filter((id) => !SCP.PORTRAITS[id] && PTP.PORTRAITS[id]);
-	A(mine.length + theirs.length === 24 && mine.length === 19 && theirs.join() === 'brock,misty,surge,erika,lance', 'every trainer has a portrait: 19 drawn here, and the five Poketactica has', ids.filter((id) => !SCP.PORTRAITS[id] && !PTP.PORTRAITS[id]));
+	A(mine.length + theirs.length === 27 && mine.length === 22 && theirs.join() === 'brock,misty,surge,erika,lance', 'every trainer has a portrait: 22 drawn here, and the five Poketactica has', ids.filter((id) => !SCP.PORTRAITS[id] && !PTP.PORTRAITS[id]));
 	A(SCP.portraitProblems(mine).length === 0 && Object.keys(SCP.PORTRAITS).every((id) => E.trainer(id)), 'each is 20 rows of 20 letters its palette knows (and none is of somebody who is not a trainer)', SCP.portraitProblems(mine).slice(0, 5));
 	const pics = ids.map((id) => (SCP.PORTRAITS[id] ? SCP.portraitSvg(id) : PTP.portraitSvg(id)));
-	A(new Set(pics).size === 24 && pics.every((s) => s.startsWith('<svg') && s.length > 400) && SCP.portraitSrc('giovanni').startsWith('data:image/svg+xml,') && SCP.portraitSrc('nobody') === '', 'no two trainers look the same; a portrait is an SVG picture');
+	A(new Set(pics).size === 27 && pics.every((s) => s.startsWith('<svg') && s.length > 400) && SCP.portraitSrc('giovanni').startsWith('data:image/svg+xml,') && SCP.portraitSrc('nobody') === '', 'no two trainers look the same; a portrait is an SVG picture');
 	const faces = mine.map((id) => SCP.PORTRAITS[id].rows.join('').replace(/[^s]/g, '').length);
 	A(faces.every((n) => n >= 40 && n <= 130) && mine.every((id) => SCP.PORTRAITS[id].rows.slice(14).join('').includes('c')) && mine.every((id) => /[ew]|E/.test(SCP.PORTRAITS[id].rows[8])), 'each shows a face (skin, eyes) over what the trainer wears', faces);
 }
@@ -161,7 +248,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const plain = mk([]), gio = mk(['giovanni']);
 	const w = foeFor(plain, true);
 	const c0 = plain.coins; E.act(plain, { t: 'fight', foe: w }); E.act(gio, { t: 'fight', foe: w });
-	A(plain.coins === c0 + E.ROUND_COINS + E.WIN_COINS && gio.coins === c0 + E.ROUND_COINS + E.WIN_COINS + 3 && gio.last.coins === plain.last.coins + 3, 'Giovanni: +3 coins after every fight');
+	A(plain.coins === c0 + E.ROUND_COINS + E.WIN_COINS && gio.coins === c0 + E.ROUND_COINS + E.WIN_COINS + w.length && gio.last.coins === plain.last.coins + w.length && w.length <= 6, 'a won fight pays 8 + 2 coins; with Giovanni, one more for each enemy knocked out');
 	const oak = mk(['oak']); E.act(oak, { t: 'reroll' });
 	A(oak.offers.length === 7 && E.offersFor(oak) === 7 && E.offersFor(plain) === 5, 'Prof. Oak: the shop shows 7 monsters');
 	const bill = mk(['bill']); const cb = bill.coins;
@@ -202,7 +289,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	const h = [0, 1, 2].map((k) => E.houseTeam('house', 5, k));
 	A(new Set(h.map(J)).size === 3 && J(h[0]) === J(E.houseTeam('house', 5, 0)) && J(h[0]) !== J(E.houseTeam('house', 6, 0)) && h.every((t) => E.cleanTeam(t) && t.length <= E.capFor(5)), 'a level has 3 house teams, each the same every time, within the places open by then');
 	A(worth(E.houseTeam('house', 1, 0)) <= 6 && worth(E.houseTeam('house', 24, 0)) > worth(E.houseTeam('house', 6, 0)) * 2.5 && E.houseTeam('house', 24, 0).length === 10, 'they are worth more each level, and field 10 by the last set', [worth(E.houseTeam('house', 1, 0)), worth(E.houseTeam('house', 24, 0))]);
-	let ok = true, withTr = 0; for (let g = 0; g < 100; g++) for (let lv = 1; lv <= 24; lv++) for (let k = 0; k < 3; k++) { const t = E.houseTeam('h' + g, lv, k), tr = E.houseTrainers('h' + g, lv, k); if (!E.cleanTeam(t) || t.length > E.capFor(lv) || new Set(t.map((u) => u.r)).size !== t.length || !E.cleanTrainers(tr) || (E.setOf(lv) <= 2 && tr.length) || tr.length > 2) ok = false; if (tr.length) withTr++; }
+	let ok = true, withTr = 0; for (let g = 0; g < 100; g++) for (let lv = 1; lv <= 24; lv++) for (let k = 0; k < 3; k++) { const t = E.houseTeam('h' + g, lv, k), tr = E.houseTrainers('h' + g, lv, k); if (!E.cleanNums(E.houseNums('h' + g, lv, k), tr.length) || !tr.every((id) => E.trainer(id).of) || !E.cleanTeam(t) || t.length > E.capFor(lv) || new Set(t.map((u) => u.r)).size !== t.length || !E.cleanTrainers(tr) || (E.setOf(lv) <= 2 && tr.length) || tr.length > 2) ok = false; if (tr.length) withTr++; }
 	A(ok && withTr > 1000 && J(E.houseTrainers('house', 20, 1)) === J(E.houseTrainers('house', 20, 1)), '7,200 house teams are all real teams; from set 3 they bring a trainer, from set 5 two');
 }
 // ---------- replays ----------
@@ -222,7 +309,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 			S.hire.forEach((o, i) => { if (o && S.coins >= o.price + 6 && r() < 0.5) E.act(S, { t: 'hire', i }); });
 			if (S.trainers.length > 1 && r() < 0.15) E.act(S, { t: 'fire', i: 0 });
 			const k = Math.floor(r() * 3);
-			if (E.act(S, { t: 'fight', foe: E.houseTeam(g % 3 ? S.seed : 'other' + g, S.level, k), ft: E.houseTrainers(g % 3 ? S.seed : 'other' + g, Math.min(24, S.level + (g % 2 ? 9 : 0)), k) }).ok) fights++;
+			if (E.act(S, { t: 'fight', foe: E.houseTeam(g % 3 ? S.seed : 'other' + g, S.level, k), ft: E.houseTrainers(g % 3 ? S.seed : 'other' + g, Math.min(24, S.level + (g % 2 ? 9 : 0)), k), fn: E.houseNums(g % 3 ? S.seed : 'other' + g, Math.min(24, S.level + (g % 2 ? 9 : 0)), k).map((n, q) => (n + g + q) % 64) }).ok) fights++;
 		}
 		const R = E.replay(S.seed, S.acts);
 		if (R && (J(E.view(R)) === J(E.view(S)) || S.n === 0) && /^[A-Za-z0-9_-]*$/.test(S.acts) && S.acts.length < 6000) checked++;
