@@ -246,6 +246,12 @@ try {
 			const BR = E.bossRigs(rule.id, [0, 1].map((k) => ({ r: 0, lv: k ? 1 : 2 })), [{ r: 0, lv: 1 }, { r: 0, lv: 1 }]);
 			A(await t.ev((mineHit, foeHit) => [...document.querySelectorAll('.gl-pick')].every((c) => (!mineHit || !!c.querySelector('.gl-pick-hex')) && (!foeHit || !!c.querySelector('.gl-pick-rigs'))), BR.a.some(Boolean), BR.b.some(Boolean)), '... and each team shows what the rule does to it, or to yours');
 			await t.click('.b-pick-back');
+			// N: bosses fight by no rule, and the page says so
+			await G(t, (g) => { g.S.trainers = ['n']; g.refresh(); });
+			A(await t.has('#gl-bossoff') && await t.ev(() => !!document.querySelector('.gl-bosscard s')), 'with N hired the boss card strikes the rule out');
+			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1 }], ft: [], fn: [], by: '' }))); });
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => document.getElementById('gl-bossrule').textContent === 'by no rule' && !document.querySelector('.gl-pick-hex') && !document.querySelector('.gl-pick-rigs')), '... and the pick of the boss level shows no rule on either team');
+			await t.click('.b-pick-back');
 		}
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
 		await t.close();
