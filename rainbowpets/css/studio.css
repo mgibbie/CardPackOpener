@@ -603,3 +603,7 @@ html[data-text="1"] .rp-build-say, html[data-text="2"] .rp-build-say { font-size
 .rp-online-guest h3 { margin: 0 0 4px; font-size: 24px; font-weight: 700; } .rp-online-guest ul { margin: 0; padding-left: 22px; } .rp-online-guest b { font-weight: 600; }
 html[data-text="1"] .rp-end-pack, html[data-text="2"] .rp-end-pack { font-size: calc(16px * var(--ts)); }
 html[data-text="1"] .rp-online-guest, html[data-text="2"] .rp-online-guest { font-size: calc(18px * var(--ts)); }
+
+/* (stars are earned on the account: the end's star line while the server checks the match, and what a guest is told) */
+.rp-end-stars.is-waiting { opacity: .75; }
+.rp-end-stars.is-guest, .rp-end-stars.is-refused { background: var(--card); color: var(--ink); border: 2px dashed var(--ink); font-size: 16px; font-weight: 600; }

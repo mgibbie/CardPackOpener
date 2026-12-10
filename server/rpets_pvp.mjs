@@ -26,6 +26,8 @@ export function tagSeats(humans, cpus, split) {
 import * as R from '../rainbowpets/js/rules.js';
 import { choose } from '../rainbowpets/js/ai.js';
 import { ownedPets } from './rpcol.mjs';
+import { award } from './starpay.mjs';
+import { ONLINE_WIN } from '../rainbowpets/js/solo.js';
 
 export const RPVP_PROTOCOL = 1;
 export const RP = Object.freeze({ SEEN_MS: 8_000, LOBBY_IDLE_MS: 10 * 60_000, GUEST_IDLE_MS: 90_000, GRACE_MS: 120_000, TURN_MS: 120_000,
@@ -243,7 +245,12 @@ export async function handleRpvp(ctx) {
 				if (threw(S, mark)) lb.m.hold = now + throwMs();
 				S = advance(lb, S);
 			}
-			return { lobby: lobbyView(lb), match: matchView(lb, S, sinceN) };
+			// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs): the server refereed this match, so it
+			// pays the win, once (the match is its run: asked again, nothing more is paid).
+			const out = { lobby: lobbyView(lb), match: matchView(lb, S, sinceN) };
+			const seat = seatOf(lb.m, username);
+			if (lb.m.over && seat && R.wonBy(lb.m.over, seat)) { const a = await award(store, username, 'rpets', 'rpvp:' + lb.id + ':' + lb.m.startAt, ONLINE_WIN, now); if (a) { out.match.paid = a.paid; out.match.wallet = a.wallet; } }
+			return out;
 		});
 	}
 	if (action === 'rpvp-leave') {

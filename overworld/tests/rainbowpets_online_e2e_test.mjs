@@ -82,6 +82,8 @@ A(tokens.alice && tokens.bob && tokens.carol, 'three real accounts; alice is fri
 // OWN IT TO PLAY IT (owner, 2026-12-10; server/rpcol.mjs): the server takes a team only if the ACCOUNT owns its Pets. bob has
 // opened Cosmo, Lightning Ball and Crinkle (written to his account here as his packs would have); alice and carol have the starters.
 sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?)').run('rpcol:bob', JSON.stringify({ rev: 1, g: { 'p13:0': 1, 'p18:0': 1, 'p26:0': 1 }, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now() }), Date.now());
+// (alice's account already holds 8 stars, from before earnings moved to the account: a signed-in page shows the ACCOUNT's wallet)
+await call('stars-sync', { wallet: { e: { phonealice01: 8 }, s: {} } }, tokens.alice);
 const stateOf = async (n) => (await call('state', {}, tokens[n])).state || { username: n };
 
 let browser;

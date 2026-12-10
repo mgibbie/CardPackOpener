@@ -1,0 +1,151 @@
+// starpay_server_test.mjs — STARS ARE EARNED ON THE ACCOUNT, on the REAL server handler (server/mp.mjs over sqlite;
+// server/starpay.mjs). Owner, 2026-12-10: "star earnings for all games need to be on the account not the device!"
+// Rainbow Pets is the first game moved (verify or cap: its matches have a record, so they are VERIFIED):
+//   * a guest earns nothing; a game not moved over yet is not paid here;
+//   * a match against the computer that was really won is REFEREED from its record and paid what it earned, ONCE
+//     (sent again: nothing more), into the account's wallet under the server's own counter;
+//   * what is not paid: a match that was lost; a record that does not replay; a computer painter made to play badly;
+//     a team with a Pet the account does not own; a match begun too long ago, or in the future;
+//   * the Painter's Path: a stage pays its own stars the first time and the repeat amount after, by the ACCOUNT's
+//     record of what is cleared; a stage that is not open, or not set as the Path sets it, is refused;
+//   * a device cannot write the server's counter into its wallet (stars-sync does not read it);
+//   * a request that stopped between the two rows is finished by the next (the wallet is brought up, once);
+//   * an online win is paid by the server that refereed it, once, to the winner only;
+//   * THE CENSUS: for every account, stars paid = stars earned here.
+//   node overworld/tests/starpay_server_test.mjs
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { DatabaseSync } from 'node:sqlite';
+import { buildSync } from 'esbuild';
+import * as R from '../../rainbowpets/js/rules.js';
+import { choose } from '../../rainbowpets/js/ai.js';
+import * as SOLO from '../../rainbowpets/js/solo.js';
+import * as C from '../../rainbowpets/js/collection.js';
+import * as W from '../../site/stars.js';
+import { STAR_DEVICE, runKey, RUN_DAYS } from '../../server/starpay.mjs';
+import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
+
+process.env.MP_GC_RATE = '0';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../');
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 700) : '')); } };
+const J = JSON.stringify;
+
+/** A whole match against the computer, played here: the painter (seat a) plays as a sharp computer would. -> { recipe, won }. */
+function playOut(setup) {
+	const S = R.newMatch(setup), actions = [];
+	for (let i = 0; i < 3000 && !S.over; i++) { const seat = R.toAct(S), P = R.playerOf(S, seat), a = choose(S, seat, P.cpu || 'normal') || R.idleAction(S); if (R.act(S, seat, a)) break; actions.push([seat, a]); }
+	return { recipe: { setup, actions }, won: !!S.over && R.wonBy(S.over, 'a'), S };
+}
+let seedN = 0;
+const T0 = Date.now() - 3_600_000;
+const quickSeed = () => 'q' + (T0 + (seedN++) * 1000).toString(36);
+/** A Quick Match the painter wins (seeds are tried until one is). */
+function wonQuick(foes = [{ name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }], mine = C.STARTERS.slice(), more = {}) {
+	for (let i = 0; i < 400; i++) { const g = playOut({ seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: mine }, ...foes], ...more }); if (g.won) return g; }
+	throw new Error('no won match found');
+}
+function lostQuick() { for (let i = 0; i < 400; i++) { const g = playOut({ seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: C.STARTERS.slice(0, 3) }, { name: 'Wren', pets: ['p12', 'p11', 'p13', 'p18', 'p26', 'p41'], cpu: 'normal' }] }); if (g.S.over && !g.won) return g; } throw new Error('no lost match found'); }
+function wonStage(id) { const st = SOLO.stageById(id); for (let i = 0; i < 600; i++) { const g = playOut({ seed: 'path-' + id + '-' + (T0 + (seedN++) * 1000).toString(36), rev: R.RP_RULES_REV, opts: { ...st.opts }, seats: [{ name: 'me', pets: C.STARTERS.slice() }, ...st.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))] }); if (g.won) return g; } throw new Error('no won stage ' + id); }
+
+try {
+	const sqlite = new DatabaseSync(':memory:');
+	sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
+	const MP_DB = { prepare(sql) { const st = sqlite.prepare(sql); const b = []; const api = { bind(...a) { b.length = 0; b.push(...a); return api; }, async first() { return st.get(...b) ?? null; }, async run() { const r = st.run(...b); return { meta: { changes: r.changes } }; }, async all() { return { results: st.all(...b) }; } }; return api; } };
+	const bundle = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mp-starpay-')), 'mp.bundle.mjs');
+	buildSync({ entryPoints: [path.join(ROOT, 'server/mp.mjs')], bundle: true, platform: 'node', format: 'esm', outfile: bundle, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, logLevel: 'silent' });
+	const { default: handler } = await import(pathToFileURL(bundle).href);
+	let ipN = 0;
+	const api = async (action, body = {}, token) => {
+		const res = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.4.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB });
+		return { status: res.status, ...(await res.json()) };
+	};
+	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
+	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
+	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
+
+	// ---------- who is paid here
+	const g1 = wonQuick();
+	A((await api('stars-earn', { game: 'rpets', recipe: g1.recipe, mode: 'quick' })).status === 401 && (await api('stars-earned', {})).status === 401 && !row('starpay:undefined'), 'a guest earns nothing: sign in to earn stars (401, nothing written)');
+	const other = await api('stars-earn', { game: 'marblefall', recipe: g1.recipe }, tok.payann);
+	A(other.status === 400 && /not paid here/.test(other.error), 'a game that has not been moved to the account yet is not paid here', other);
+
+	// ---------- a match that was really won
+	const e1 = await earn('payann', { recipe: g1.recipe, mode: 'quick' });
+	A(e1.status === 200 && e1.paid === SOLO.QUICK_WIN.easy && e1.stars === SOLO.QUICK_WIN.easy && !e1.already && paidOut('payann') === SOLO.QUICK_WIN.easy && bal('payann') === SOLO.QUICK_WIN.easy && row('starpay:payann').total === SOLO.QUICK_WIN.easy && row('starpay:payann').by.rpets === SOLO.QUICK_WIN.easy, `a Quick Match really won against an easy computer painter: the server referees its ${g1.recipe.actions.length} moves and pays ${SOLO.QUICK_WIN.easy} stars to the ACCOUNT`, e1);
+	const e2 = await earn('payann', { recipe: g1.recipe, mode: 'quick' }), e3 = await earn('payann', { recipe: JSON.parse(J(g1.recipe)), mode: 'path', stage: 'p1' });
+	A(e2.status === 200 && e2.paid === 0 && e2.already === true && e2.stars === SOLO.QUICK_WIN.easy && paidOut('payann') === SOLO.QUICK_WIN.easy && e3.status === 400, 'the same match sent again is paid nothing more (and it is not a Path stage because the page says so)', [e2.paid, e3.status]);
+	const many = await Promise.all(Array.from({ length: 6 }, () => earn('paybob', { recipe: g1.recipe, mode: 'quick' })));
+	A(many.filter((r) => r.paid === SOLO.QUICK_WIN.easy).length === 1 && paidOut('paybob') === SOLO.QUICK_WIN.easy && row('starpay:paybob').total === SOLO.QUICK_WIN.easy, 'sent 6 times at the same moment: paid once (another painter may have won the same deal: bob is paid for it too, once)', many.map((r) => [r.status, r.paid]));
+	const g2 = wonQuick([{ name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }, { name: 'Wren', pets: ['p18', 'p26', 'p41'], cpu: 'normal' }]);
+	const e4 = await earn('payann', { recipe: g2.recipe, mode: 'quick' });
+	A(e4.paid === SOLO.QUICK_WIN.easy + SOLO.QUICK_WIN.normal && paidOut('payann') === SOLO.QUICK_WIN.easy * 2 + SOLO.QUICK_WIN.normal, '2 Rivals beaten (easy + normal): paid for both, as the game says a Quick Match win is worth', e4.paid);
+
+	// ---------- what is not paid
+	const lost = lostQuick(), before = paidOut('payann');
+	const r1 = await earn('payann', { recipe: lost.recipe, mode: 'quick' });
+	A(r1.status === 409 && /not won/.test(r1.error), 'a match that was lost pays nothing', r1);
+	const cut = { setup: g2.recipe.setup, actions: g2.recipe.actions.slice(0, -1) }, r2 = await earn('payann', { recipe: { ...cut, setup: { ...cut.setup, seed: quickSeed() } }, mode: 'quick' });
+	A(r2.status >= 400 && r2.paid === undefined, 'a record that does not end in a win (or belongs to another deal) pays nothing', r2);
+	// the computer painter made to pass every turn, the painter then walking to a win
+	const fresh = { seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: C.STARTERS.slice() }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'normal' }] };
+	{ const S = R.newMatch(fresh), acts = []; for (let i = 0; i < 600 && !S.over; i++) { const seat = R.toAct(S), P = R.playerOf(S, seat), a = P.cpu ? R.idleAction(S) : (choose(S, seat, 'normal') || R.idleAction(S)); if (R.act(S, seat, a)) break; acts.push([seat, a]); }
+		const r3 = await earn('payann', { recipe: { setup: fresh, actions: acts }, mode: 'quick' });
+		A(S.over && R.wonBy(S.over, 'a') && r3.status === 400 && /computer painter did not make that move/.test(r3.error), 'a match "won" against a computer painter that was made to pass every turn pays nothing: its moves are checked against the computer painter\'s own', r3); }
+	const g3 = wonQuick(undefined, ['p1', 'p3', 'p4', 'p5', 'p6', 'p26']);
+	const r4 = await earn('payann', { recipe: g3.recipe, mode: 'quick' });
+	A(r4.status === 403 && /not yours/.test(r4.error), 'a match won with a Pet the account does not own pays nothing (own it to play it)', r4);
+	const old = playOut({ ...g1.recipe.setup, seed: 'q' + (Date.now() - (RUN_DAYS + 2) * 86_400_000).toString(36) }), fut = playOut({ ...g1.recipe.setup, seed: 'q' + (Date.now() + 86_400_000).toString(36) });
+	const r5 = await earn('payann', { recipe: old.recipe, mode: 'quick' }), r6 = await earn('payann', { recipe: fut.recipe, mode: 'quick' }), r7 = await earn('payann', { recipe: playOut({ ...g1.recipe.setup, seed: 'my-own-seed' }).recipe, mode: 'quick' });
+	A(r5.status === 400 && /within 30 days/.test(r5.error) && r6.status === 400 && r7.status === 400, 'a match begun more than 30 days ago, one begun tomorrow, and one with a start the server cannot read: none is paid', [r5.error, r6.error, r7.error]);
+	const junk = [await earn('payann', {}), await earn('payann', { recipe: 'x' }), await earn('payann', { recipe: { setup: { seed: quickSeed(), rev: R.RP_RULES_REV, seats: [{ pets: C.STARTERS }, { pets: C.STARTERS }] }, actions: [] } }), await earn('payann', { recipe: { setup: { ...g1.recipe.setup, seed: quickSeed(), rev: 99 }, actions: [] } }), await earn('payann', { recipe: { setup: g1.recipe.setup, actions: Array.from({ length: 7000 }, () => ['a', { t: 'pass' }]) } })];
+	A(junk.every((r) => r.status >= 400 && r.status < 500) && paidOut('payann') === before && row('starpay:payann').total === before, 'nothing, rubbish, 2 human painters, rules the server does not referee, a record too long: refused, and nothing was paid by any of it', junk.map((r) => r.status));
+
+	// ---------- the Painter's Path: by the account's own record
+	const s1 = wonStage('p1'), st1 = SOLO.stageById('p1');
+	const p2early = await earn('paycyd', { recipe: wonStage('p2').recipe, mode: 'path', stage: 'p2' });
+	A(p2early.status === 403 && /not open/.test(p2early.error), 'the Path\'s second stage is not paid before the ACCOUNT has cleared the first (whatever a device says it has cleared)', p2early);
+	const p1a = await earn('paycyd', { recipe: s1.recipe, mode: 'path', stage: 'p1' });
+	A(p1a.paid === st1.stars && J(p1a.cleared) === J(['p1']) && J(row('starpay:paycyd').rp.cleared) === J(['p1']), `the first stage, won: its own ${st1.stars} stars, and the account has it cleared`, p1a);
+	const p1b = await earn('paycyd', { recipe: wonStage('p1').recipe, mode: 'path', stage: 'p1' });
+	A(p1b.paid === SOLO.PATH_REPEAT && paidOut('paycyd') === st1.stars + SOLO.PATH_REPEAT, `won again (another match): the repeat amount, ${SOLO.PATH_REPEAT}`, p1b.paid);
+	const asQuick = wonStage('p1'), wrongFoes = { setup: { ...asQuick.recipe.setup, seats: [asQuick.recipe.setup.seats[0], { name: 'Pip', pets: ['p3', 'p5', 'p12'], cpu: 'easy' }, { name: 'X', pets: ['p1', 'p4', 'p6'], cpu: 'easy' }] }, actions: asQuick.recipe.actions };
+	const p1c = await earn('paycyd', { recipe: wrongFoes, mode: 'path', stage: 'p1' }), p1d = await earn('paycyd', { recipe: asQuick.recipe, mode: 'path', stage: 'p3' });
+	A(p1c.status === 400 && /not how that stage is set/.test(p1c.error) && p1d.status === 400, 'a "stage" with other Rivals than the Path\'s, or a stage\'s match sent as another stage: refused', [p1c.error, p1d.error]);
+	const p2 = await earn('paycyd', { recipe: wonStage('p2').recipe, mode: 'path', stage: 'p2' });
+	A(p2.paid === SOLO.stageById('p2').stars && J(p2.cleared) === J(['p1', 'p2']), 'with the first cleared, the second is paid its own stars', p2.paid);
+
+	// ---------- a device cannot write the server's counter
+	const wasPaid = paidOut('paycyd'), wasBal = bal('paycyd');
+	const sync = await api('stars-sync', { wallet: { e: { [STAR_DEVICE]: 999999, rpacks0: 5000 }, s: {} } }, tok.paycyd);
+	A(paidOut('paycyd') === wasPaid && bal('paycyd') === wasBal && sync.stars === wasBal && (sync.wallet.e[STAR_DEVICE] || 0) === wasPaid && !sync.wallet.e.rpacks0, 'a device that syncs a wallet claiming a million stars "paid by the server" is not believed: the account\'s own count stands, and is what it is handed back', sync.stars);
+	const dev = await api('stars-sync', { wallet: { e: { phonecyd01: 7 }, s: {} } }, tok.paycyd);
+	A(dev.stars === wasBal + 7, '(a game not moved over yet still counts on the device, until the last one is moved: that is still read)', dev.stars);
+
+	// ---------- stopped between the two rows
+	const sp = row('starpay:paycyd'); put('starpay:paycyd', { ...sp, rev: sp.rev + 1, total: sp.total + 15, by: { ...sp.by, rpets: sp.by.rpets + 15 }, runs: { ...sp.runs, [runKey('rpets:solo:lostwrite')]: Math.floor(Date.now() / 86_400_000) } });
+	const h1 = await api('stars-earned', {}, tok.paycyd), h2 = await api('stars-earned', {}, tok.paycyd);
+	A(paidOut('paycyd') === wasPaid + 15 && h1.total === sp.total + 15 && h1.stars === h2.stars && J(h1.cleared) === J(['p1', 'p2']), 'a win that was recorded and whose payment did not happen: the next request pays it, once', [h1.stars, h2.stars]);
+
+	// ---------- online: the server that refereed the match pays it
+	const pv = (a, b, u) => api(a, { pv: RPVP_PROTOCOL, ...b }, tok[u]);
+	const lob = (await pv('rpvp-create', { size: 2, cpus: 0, team: C.STARTERS.slice(0, 3) }, 'payann')).lobby;
+	await pv('rpvp-join', { code: lob.code, team: C.STARTERS.slice(3) }, 'paybob'); await pv('rpvp-update', { id: lob.id, ready: true }, 'paybob'); await pv('rpvp-start', { id: lob.id }, 'payann');
+	const a0 = paidOut('payann'), b0 = paidOut('paybob');
+	await pv('rpvp-leave', { id: lob.id }, 'paybob');
+	const w1 = await pv('rpvp-sync', { id: lob.id }, 'payann'), w2 = await pv('rpvp-sync', { id: lob.id }, 'payann'), l1 = await pv('rpvp-sync', { id: lob.id }, 'paybob');
+	A(w1.match && w1.match.over && w1.match.paid === SOLO.ONLINE_WIN && w2.match.paid === 0 && paidOut('payann') === a0 + SOLO.ONLINE_WIN && paidOut('paybob') === b0, `an online match (bob leaves, ann wins): the server pays ann ${SOLO.ONLINE_WIN} stars once, however often she asks, and bob nothing`, [w1.match && w1.match.paid, w2.match && w2.match.paid, l1.status]);
+
+	// ---------- the census
+	for (const u of ['payann', 'paybob', 'paycyd']) {
+		await api('stars-earned', {}, tok[u]);
+		const sp2 = row('starpay:' + u), sum = Object.values(sp2.by).reduce((x, y) => x + y, 0);
+		A(paidOut(u) === sp2.total && sum === sp2.total && Object.keys(sp2.runs).length >= 1, `the census, ${u}: the ${paidOut(u)} stars paid into the wallet are the ${sp2.total} the account earned here (${Object.keys(sp2.runs).length} runs)`, { paid: paidOut(u), total: sp2.total, by: sp2.by });
+	}
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
