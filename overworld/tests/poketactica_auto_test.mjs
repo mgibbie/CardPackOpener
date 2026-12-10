@@ -13,7 +13,9 @@ import { counter, waitFor, guestServer, launch, ROOT } from './solo_game_lib.mjs
 import * as B from '../../poketactica/js/engine/battle.js';
 import { arenaById, arenaSetup } from '../../poketactica/js/arenas.js';
 import { makeFigurine } from '../../poketactica/js/figurine.js';
-import { recipeOf, validRecipe, packRecipe, unpackRecipe, replayTo } from '../../poketactica/js/replay.js';
+import { recipeOf, validRecipe, packRecipe, unpackRecipe, replayTo, slimFig } from '../../poketactica/js/replay.js';
+import { cleanTune, mergeTune, tuneSay } from '../../poketactica/js/engine/tune.js';
+import { marksOf } from '../../poketactica/js/engine/statusfx.js';
 import { makeRng } from '../../overworld/rules/rng.js';
 
 const PORT = 9911;
@@ -65,6 +67,53 @@ const setupOf = (step, cpuB = true) => { const s = { ...arenaSetup(arenaById('du
 		const r10 = recipeOf('ten', mk(true), []), r6 = recipeOf('ten', mk(false), []);
 		r10.setup.pvp.seats[0].team = r10.setup.pvp.seats[0].team.slice(0, 10);
 		A(validRecipe(r10) && !validRecipe(r6) && r10.setup.pvp.seats[1].team.length === 10, 'and so its recipe may hold 10 a seat (an ordinary one, 6)');
+	}
+	// a TUNED figurine (owner, 2026-12-10: "build the Poketactica change for in-battle effects"): the game that sets a watched
+	// match up may change a figurine for that one battle (engine/tune.js)
+	{
+		const J = JSON.stringify;
+		A(cleanTune(null) === null && cleanTune({}) === null && cleanTune({ move: 0, hp: 100, boosts: { atk: 0 }, status: 'nope', crit: 1 }) === null, 'a tune that changes nothing is no tune');
+		A(J(cleanTune({ move: 9, jump: -9, hp: 1000, deal: 1, take: 80.4, boosts: { atk: 9, spe: -2, zz: 3 }, status: 'frz', crit: true, more: 1 })) === J({ move: 3, jump: -2, hp: 400, deal: 25, take: 80, boosts: { atk: 6, spe: -2 }, status: 'frz', crit: true }), 'a tune is brought in range, and what the battle does not know is dropped');
+		A(J(mergeTune({ move: 2, deal: 130, boosts: { atk: 1 }, status: 'psn' }, { move: 2, deal: 130, take: 50, boosts: { atk: 2, def: 1 }, status: 'frz' })) === J({ move: 3, deal: 169, take: 50, boosts: { atk: 3, def: 1 }, status: 'psn' }) && J(mergeTune(null, { move: 1 })) === J({ move: 1 }) && mergeTune(null, null) === null, 'two tunes on one figurine: tiles and stages add, percents multiply, the first status stays');
+		A(tuneSay({ move: 2, hp: 130, take: 75, boosts: { atk: 1 }, crit: true, status: 'psn' }).join('|') === '+2 Move|+30% HP|\u221225% damage taken|+1 Attack|More critical hits|Starts poisoned' && tuneSay(null).length === 0, 'a tune can be said in words');
+		const tuned = (step, ta, tb) => { const st = setupOf(step); st.pvp.seats[0].team.forEach((f, i) => { if (ta[i]) f.tune = ta[i]; }); st.pvp.seats[1].team.forEach((f, i) => { if (tb[i]) f.tune = tb[i]; }); return st; };
+		const side = (S, sd) => S.units.filter((u) => u.side === sd);
+		const P = B.newBattle('tune-1', setupOf(true), data), T1 = B.newBattle('tune-1', tuned(true, [{ move: 2, jump: 1, hp: 150, boosts: { atk: 2 }, crit: true }], []), data);
+		const p0 = side(P, 'a')[0], t0 = side(T1, 'a')[0];
+		A(t0.move === p0.move + 2 && t0.jump === p0.jump + 1 && t0.maxHP === Math.floor(p0.maxHP * 1.5) && t0.hp === t0.maxHP && t0.boosts.atk === 2 && t0.focus === true && !p0.focus && !p0.tune && side(T1, 'a')[1].move === side(P, 'a')[1].move && !side(T1, 'a')[1].tune, 'a tuned figurine walks further, climbs higher, has more HP, starts with stat stages and lands more critical hits; the one beside it is as it was', [t0.move, p0.move, t0.maxHP, p0.maxHP]);
+		A(marksOf(t0).some((m) => m.id === 'tune' && m.name.includes('+2 Move')) && !marksOf(p0).some((m) => m.id === 'tune'), 'the board says so on the figurine');
+		const N1 = B.newBattle('tune-1', tuned(false, [{ move: 2, hp: 150, boosts: { atk: 2 }, status: 'psn' }], [{ take: 200 }]), data), n0 = side(N1, 'a')[0];
+		A(n0.move === p0.move && n0.maxHP === p0.maxHP && n0.boosts.atk === 0 && !n0.tune && !side(N1, 'b')[0].tune, 'only a watched match reads a tune: an ordinary match ignores it (a player cannot bring one)');
+		// the damage a move deals: the same blow, with and without
+		const blow = (ta, tb) => {
+			for (let g = 0; g < 40; g++) {
+				const X = B.newBattle('blow' + g, tuned(true, [null, null, ta], [tb]), data), u = side(X, 'a')[2], v = side(X, 'b')[0];   // (Geodude strikes Charmander)
+				u.x = 3; u.y = 3; v.x = 3; v.y = 4;
+				const mv = u.fig.equipped.find((id) => data.moves[id] && data.moves[id].power > 0 && data.moves[id].category === 'Physical');
+				const hit = B.useMoveOn(X, u, mv, [v], data).find((e) => e.t === 'hit' && e.dmg > 0);
+				if (hit) return [g, hit.dmg];
+			}
+			return null;
+		};
+		const base = blow(null, { hp: 400 }), hard = blow({ deal: 200 }, { hp: 400 }), soft = blow(null, { hp: 400, take: 50 });
+		A(base && hard && soft && base[0] === hard[0] && base[0] === soft[0] && hard[1] >= base[1] * 1.9 && hard[1] <= base[1] * 2.1 && soft[1] >= base[1] * 0.4 && soft[1] <= base[1] * 0.6, 'a tuned figurine deals more damage (x2 here), or takes less (half here), on the very same blow', [base, hard, soft]);
+		// a status it has from the moment it comes on (its type may shrug it off: Bulbasaur is part Poison)
+		const St = B.newBattle('tune-2', tuned(true, [], [{ status: 'par' }, { status: 'psn' }]), data);
+		A(side(St, 'b').every((u) => !u.status) && St.log.length === 0, 'a status a tune gives is not there before the figurine is on the board');
+		let k = 0, seen = { par: false, blocked: false };
+		while (!St.over && k < 80) { B.act(St, { t: 'cpu' }, data); k++; }
+		const b0 = side(St, 'b')[0], b1 = side(St, 'b')[1], at = (uid, t) => St.log.findIndex((e) => e.t === t && e.uid === uid);
+		seen.par = St.log.some((e) => e.t === 'status' && e.uid === b0.uid && e.st === 'par') && at(b0.uid, 'status') === at(b0.uid, 'deploy') + 1;
+		seen.blocked = !St.log.some((e) => e.t === 'status' && e.uid === b1.uid && e.st === 'psn') && (at(b1.uid, 'deploy') < 0 || St.log.some((e) => e.t === 'status-blocked' && e.uid === b1.uid));
+		A(seen.par && seen.blocked && St.log.filter((e) => e.t === 'status' && e.uid === b0.uid && e.st === 'par').length === 1, 'it has it from the moment it comes on (once), unless its type shrugs it off', seen);
+		// the recipe keeps it
+		const setupT = () => tuned(true, [{ move: 2, deal: 150 }], [{ status: 'par', junk: 1 }]);
+		const Lv = B.newBattle('tune-3', setupT(), data); let steps = 0;
+		while (!Lv.over && steps < 200) { B.act(Lv, { t: 'cpu' }, data); steps++; }
+		const rt = recipeOf('tune-3', setupT(), Array.from({ length: steps }, () => ({ t: 'cpu' })));
+		const Rt = replayTo(rt, steps, data);
+		A(validRecipe(rt) && J(rt.setup.pvp.seats[0].team[0].tune) === J({ move: 2, deal: 150 }) && J(rt.setup.pvp.seats[1].team[0].tune) === J({ status: 'par' }) && !('tune' in rt.setup.pvp.seats[0].team[1]) && Rt.over && Rt.pvp.winner === Lv.pvp.winner && J(Rt.log) === J(Lv.log), 'the recipe of a watched match keeps its tunes (cleaned), and replays to the same match');
+		A(!('tune' in slimFig({ ...teamA()[0], tune: { nothing: 1 } })), 'a figurine with no real tune is saved without one');
 	}
 	// the recipe
 	const rec = recipeOf('auto-1', setupOf(true), Array.from({ length: n }, () => ({ t: 'cpu' })), { label: 'A watched match', names: { a: 'Your team', b: "bob's team", z: 'nobody', c: 7 } });

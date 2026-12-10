@@ -102,34 +102,46 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	A(new Set(E.TRAINERS.map((t) => t.text)).size === 27 && new Set(E.TRAINERS.map((t) => t.text.replace(/\b(Rock or Ground|Water|Electric|Grass|Poison|Psychic|Fire|Dragon|Fighting|Ghost|Ice|Flying|Bug|Normal|Steel|Dark|Fairy)\b/g, 'TYPE').replace(/\d+/g, 'N'))).size === 27, 'no two trainers have the same rule, even with the type and the numbers taken out');
 	A(new Set(E.TRAINERS.filter((t) => t.of).flatMap((t) => t.of)).size === 18 && E.TRAINERS.filter((t) => t.of).length === 17, 'the 17 gym leaders and champions still cover all 18 types between them');
 	const LB = (team, tr, nums, other, otr, onums) => E.lineBonus(team, tr, nums, other, otr, onums).join();
+	// (owner, 2026-12-10: "build the Poketactica change for in-battle effects": a trainer may change the battle itself)
+	const RG = (team, tr, nums, other, otr, onums) => J(E.lineRigs(team, tr, nums, other, otr, onums).map((r) => r.tune));
 	const w = U('squirtle'), w2 = U('psyduck'), el = U('pikachu'), rk = U('geodude'), gr = U('oddish'), ps = U('drowzee'), fi = U('charmander'), dr = U('dratini'), fg = U('machop'), gh = U('gastly'), ic = U('snorunt'), fl = U('pidgey'), bg = U('caterpie'), nm = U('rattata'), st = U('magnemite'), dk = U('poochyena'), fy = U('clefairy'), po = U('ekans');
-	A(LB([el, rk, rk], ['brock']) === '8,0,0' && LB([rk, el], ['brock']) === '4,0' && LB([el, w], ['brock']) === '0,0', 'Brock: the FIRST in line gets 4 levels for each Rock or Ground monster on the team');
+	A(RG([el, rk, rk], ['brock']) === J([{ hp: 130 }, null, null]) && RG([rk, el], ['brock']) === J([{ hp: 115 }, null]) && RG([el, w], ['brock']) === J([null, null]) && LB([el, rk, rk], ['brock']) === '0,0,0', 'Brock: the FIRST in line has 15% more HP for each Rock or Ground monster on the team');
 	A(LB([w, el, w2], ['misty']) === '4,0,4' && LB([w], ['misty']) === '2', 'Misty: each Water monster gets 2 levels for every Water monster on the team');
-	A(LB([el, w], ['surge'], [0]) === '4,0' && LB([el, w], ['surge'], [3]) === '10,0' && E.trainerNow('surge', 3) === 'now +10', 'Lt. Surge: Electric +4, and 2 more for each boss beaten');
+	A(RG([el, w], ['surge'], [0]) === J([{ move: 2 }, null]) && RG([el, w], ['surge'], [3]) === J([{ move: 2, deal: 130 }, null]) && E.trainerNow('surge', 3) === 'now +30% damage', 'Lt. Surge: Electric monsters walk 2 tiles further and deal 10% more damage for each boss beaten');
 	A(LB([gr, w], ['erika'], [7]) === '7,0' && LB([gr], ['erika'], [0]) === '0', 'Erika: Grass monsters get a level for every 2 coins held when the fight starts');
-	A(LB([po, w], ['koga']) === '5,0' && LB([w, w2, el], [], [], [po, gr, el], ['koga'], [0]) === '-6,0,0', 'Koga: Poison +5, and the first enemy fights 3 levels lower for each Poison monster he has (Oddish is one)');
+	A(LB([po, w], ['koga']) === '5,0' && RG([w, w2, el], [], [], [po, gr, el], ['koga'], [0]) === J([{ status: 'psn' }, { status: 'psn' }, null]) && RG([po, w], ['koga']) === J([null, null]), 'Koga: Poison +5, and the first enemies start poisoned, one for each Poison monster he has (Oddish is one)');
 	A(LB([ps, w], ['sabrina'], [2]) === '8,0' && LB([ps], ['sabrina'], [0]) === '0', 'Sabrina: Psychic monsters get 4 levels for each empty place');
 	A(LB([fi, w], ['blaine']) === '4,0' && LB([fi, w, el, rk], ['blaine']).split(',')[0] === String(2 * new Set([fi, w, el, rk].flatMap((u) => E.mon(u.r).types)).size), 'Blaine: Fire monsters get 2 levels for each different type on the team');
 	A(LB([U('squirtle', 3), dr, U('dratini', 3), w], ['lance']) === '6,6,12,0', 'Lance: top-level monsters +6, Dragons +6 (both: +12)');
-	A(LB([fg, U('machop', 2), U('machop', 3), w], ['bruno']) === '4,8,12,0', 'Bruno: Fighting monsters get 4 levels for each star');
+	A(RG([fg, U('machop', 2), U('machop', 3), w], ['bruno']) === J([{ boosts: { atk: 1 } }, { boosts: { atk: 2 } }, { boosts: { atk: 3 } }, null]), 'Bruno: Fighting monsters start with +1 Attack for each star');
 	A(LB([gh, w], ['agatha'], [9]) === '9,0', 'Agatha: Ghost monsters get a level for each monster sold');
-	A(LB([ic, w], ['lorelei']) === '6,0' && LB([w, w2, el, rk], [], [], [ic], ['lorelei'], [0]) === '0,0,-5,-5' && LB([w], [], [], [ic], ['lorelei'], [0]) === '-5', 'Lorelei: Ice +6, and the last 2 enemies fight 5 levels lower');
-	A(LB([fl, w, el], ['falkner']) === '5,0,8' && LB([w, fl], ['falkner']) === '0,13', 'Falkner: Flying +5, the last in line +8');
+	A(LB([ic, w], ['lorelei']) === '6,0' && RG([w, w2, el, rk], [], [], [ic], ['lorelei'], [0]) === J([null, null, null, { status: 'frz' }]) && RG([w], [], [], [ic], ['lorelei'], [0]) === J([{ status: 'frz' }]), 'Lorelei: Ice +6, and the last enemy in line starts frozen');
+	A(LB([fl, w, el], ['falkner']) === '0,0,8' && RG([fl, w, el], ['falkner']) === J([{ move: 2 }, null, null]), 'Falkner: Flying monsters walk 2 tiles further, the last in line +8');
 	A(LB([bg, U('caterpie', 2), w, U('squirtle', 2)], ['bugsy']) === '11,8,3,0', 'Bugsy: Bugs +8, one-star monsters +3');
 	A(LB([nm, w], ['whitney'], [0]) === '4,0' && LB([nm, w], ['whitney'], [2]) === '12,0', 'Whitney: Normal +4, and 4 more for each fight lost');
-	A(LB([w, st, el, w2], ['jasmine']) === '3,6,3,0' && LB([st, st], ['jasmine']) === '9,9', 'Jasmine: Steel +6, a monster beside a Steel one +3');
-	{ const cheap = E.mon(w.r).price === 2 ? w : null, dear = [U('snorlax')].find((u) => E.mon(u.r).price > 2); A(E.mon(dk.r).types.includes('Dark') && (!cheap || LB([cheap], ['karen']) === '8') && (!dear || LB([dear], ['karen']) === '0') && LB([dk], ['karen']) === String(5 + (E.mon(dk.r).price === 2 ? 8 : 0)), 'Karen: Dark +5, monsters that cost 2 coins +8'); }
+	A(RG([w, st, el, w2], ['jasmine']) === J([{ take: 85 }, { take: 75 }, { take: 85 }, null]) && RG([st, st], ['jasmine']) === J([{ take: 64 }, { take: 64 }]), 'Jasmine: Steel monsters take 25% less damage, a monster beside a Steel one 15% less');
+	{ const cheap = E.mon(w.r).price === 2 ? w : null; A(E.mon(dk.r).types.includes('Dark') && (!cheap || LB([cheap], ['karen']) === '8') && RG([dk, w], ['karen']) === J([{ crit: true }, null]), 'Karen: Dark monsters land critical hits more often, monsters that cost 2 coins +8'); }
 	A(LB([fy, w], ['valerie']) === '6,0', 'Valerie: Fairy +6 (her coins: below)');
 	A(LB([w, el, rk], ['red']) === '10,10,10' && LB([w, el, rk, fi], ['red']) === '0,0,0,0', 'Red: a team of 3 or fewer fights 10 levels higher; a 4th ends it');
-	A(LB([w, el], ['joy'], [1]) === '6,6' && LB([w, el], ['joy'], [0]) === '0,0', 'Nurse Joy: on the last heart everyone +6');
+	A(J(E.lineRigs([w, el], ['joy'])) === J([{ tune: null, held: 'leftovers' }, { tune: null, held: 'leftovers' }]) && E.rigSay(E.lineRigs([w], ['joy'])[0]).join() === 'Holds Leftover Clay' && LB([w, el], ['joy']) === '0,0', 'Nurse Joy: every monster holds Leftover Clay');
 	A(LB([w, el], ['cynthia'], [5]) === '5,5' && E.trainerNow('cynthia', 5) === 'now +5', 'Cynthia: everyone fights as many levels higher as she has counted');
-	A(LB([w, w2], ['misty', 'blue']) === '8,8' && LB([w, w2], ['blue', 'misty']) === '4,4' && LB([el], ['surge', 'blue'], [3, 0]) === '20' && LB([w, w2, el], [], [], [po], ['koga', 'blue'], [0, 0]) === '-6,0,0' && LB([w], ['giovanni', 'blue']) === '0', 'Blue: copies the fight rule of the trainer hired just before him (with that trainer\'s number; first in the list he copies nobody)');
+	A(LB([w, w2], ['misty', 'blue']) === '8,8' && LB([w, w2], ['blue', 'misty']) === '4,4' && RG([el], ['surge', 'blue'], [3, 0]) === J([{ move: 3, deal: 169 }]) && RG([w, w2, el], [], [], [po], ['koga', 'blue'], [0, 0]) === J([{ status: 'psn' }, null, null]) && LB([w], ['giovanni', 'blue']) === '0', 'Blue: copies what the trainer hired just before him does in a fight (with that trainer\'s number; first in the list he copies nobody)');
 	A(['giovanni', 'oak', 'bill', 'daycare', 'silver', 'steven'].every((id) => LB([w, el], [id]) === '0,0'), 'the trainers that change the run do not change a fight');
 	const s = E.fightSetup([w, el], [w, fi], O({ mt: ['misty', 'red'], ft: ['blaine'], boss: 4 }));
 	A(s.pvp.seats[0].team.map((x) => x.level).join() === '32,30' && s.pvp.seats[1].team.map((x) => x.level).join() === '24,28', 'in a fight each side has its own trainers: yours raise yours, theirs raise theirs (on top of the levels of a boss)', [s.pvp.seats[0].team.map((x) => x.level), s.pvp.seats[1].team.map((x) => x.level)]);
 	const s2 = E.fightSetup([po, po, po, po, po, po], [w, el], O({ mt: ['koga', 'lorelei'] }));
-	A(s2.pvp.seats[1].team.map((x) => x.level).join() === '5,15', '... and yours may lower theirs, never below level 5', s2.pvp.seats[1].team.map((x) => x.level));
-	A(J(E.simulate([el], [w], 'n1', O({ mt: ['surge'], mn: [0] }))) !== undefined && E.fightSetup([el], [w], O({ mt: ['surge'], mn: [5] })).pvp.seats[0].team[0].level === 34 && E.fightSetup([el], [w], O({ mt: ['surge'] })).pvp.seats[0].team[0].level === 24, 'a fight is given the numbers of the trainers with them');
+	A(s2.pvp.seats[1].team.map((x) => x.tune && x.tune.status).join() === 'psn,psn' && s2.pvp.seats[0].team.every((x) => !x.tune) && E.figurine(w, -100).level === 5, '... and yours may harm theirs: the figurines of a fight carry what the trainers changed (a level never falls below 5)', s2.pvp.seats[1].team.map((x) => x.tune));
+	{
+		const sj = E.fightSetup([w, el], [fi], O({ mt: ['joy', 'jasmine'] })), rj = E.fightRecipe({ mine: [w, el], foe: [po], mt: ['joy'], mn: [0], ft: ['koga'], fn: [0], boss: 0, bseed: 'rg1', round: 1, steps: 0, level: 1 });
+		A(sj.pvp.seats[0].team.every((x) => x.held === 'leftovers') && !sj.pvp.seats[1].team[0].held && RP.validRecipe(rj) && rj.setup.pvp.seats[0].team.every((x) => x.held === 'leftovers') && J(rj.setup.pvp.seats[0].team[0].tune) === J({ status: 'psn' }), 'an item a trainer hands out is held in the fight, and the recipe of a fight keeps both');
+		const Bt = B.newBattle('rg2', E.fightSetup([el, fg, po], [w, gr], O({ mt: ['surge', 'bruno', 'koga', 'joy'], mn: [2, 0, 0, 0] })), DATA), plain = B.newBattle('rg2', E.fightSetup([el, fg, po], [w, gr], O()), DATA);
+		const ua = (S, i) => S.units.filter((u) => u.side === 'a')[i];
+		A(ua(Bt, 0).move === ua(plain, 0).move + 2 && ua(Bt, 0).tune.deal === 120 && ua(Bt, 1).boosts.atk === 1 && ua(plain, 1).boosts.atk === 0 && ua(Bt, 0).heldId === 'leftovers' && !ua(plain, 0).heldId, 'in the Poketactica battle itself: Surge\'s Pikachu walks 2 further and hits harder, Bruno\'s Machop starts at +1 Attack, Joy\'s team holds Leftover Clay');
+		B.act(Bt, { t: 'cpu' }, DATA); B.act(Bt, { t: 'cpu' }, DATA);
+		const first = Bt.units.filter((u) => u.side === 'b')[0];
+		A(first.x != null && (first.status === 'psn' || Bt.log.some((e) => e.t === 'status' && e.uid === first.uid && e.st === 'psn')), '... and Koga\'s first enemy is poisoned the moment it comes onto the board');
+	}
+	A(J(E.simulate([el], [w], 'n1', O({ mt: ['surge'], mn: [0] }))) !== undefined && E.fightSetup([el], [w], O({ mt: ['surge'], mn: [5] })).pvp.seats[0].team[0].tune.deal === 150 && E.fightSetup([el], [w], O({ mt: ['surge'] })).pvp.seats[0].team[0].tune.deal === undefined && E.fightSetup([el], [w], O({ mt: ['whitney'], mn: [2] })).pvp.seats[0].team[0].level === 20 && E.fightSetup([nm], [w], O({ mt: ['whitney'], mn: [2] })).pvp.seats[0].team[0].level === 32, 'a fight is given the numbers of the trainers with them');
 	A(E.cleanTrainers(['misty', 'oak']).length === 2 && E.cleanTrainers(null).length === 0 && E.cleanTrainers(['misty', 'misty']) === null && E.cleanTrainers(['nobody']) === null && E.cleanTrainers(['a', 'b', 'c', 'd', 'e', 'f']) === null && E.cleanTrainers('misty') === null && E.cleanTrainers(E.TRAINERS.slice(0, 5).map((t) => t.id)).length === 5, 'a list of trainers is up to 5 known ones, none twice');
 	A(J(E.cleanNums(null, 2)) === '[0,0]' && J(E.cleanNums([3, 63], 2)) === '[3,63]' && E.cleanNums([1], 2) === null && E.cleanNums([64, 0], 2) === null && E.cleanNums([-1, 0], 2) === null && E.cleanNums([1.5, 0], 2) === null && E.cleanNums('12', 2) === null, 'their numbers: one from 0 to 63 each');
 	// ---- the rules that read or change the run
@@ -139,7 +151,7 @@ const O = (o = {}) => ({ round: 1, mt: [], ft: [], boss: 0, ...o });
 	{
 		const S = run(['surge', 'erika', 'sabrina', 'agatha', 'whitney', 'joy']); S.trainers.length = 5; S.wins = 7; S.level = 8; S.coins = 9; S.sold = 3; S.losses = 2; put(S, [w, el]);
 		A(J(E.trainerNums(S)) === J([2, 4, E.capFor(8) - 2, 3, 2]) && J(E.view(S).tn) === J(E.trainerNums(S)) && J(E.fightOf(S).mn) === J(E.trainerNums(S)), 'the numbers are read from the run when a fight starts: bosses beaten, coins held, empty places, monsters sold, fights lost');
-		const J1 = run(['joy']); J1.hearts = 1; A(J(E.trainerNums(J1)) === '[1]' && E.trainerNow('joy', 1) !== '' && E.trainerNow('joy', 0) === '', '... and whether it is the last heart');
+		const J1 = run(['joy']); J1.hearts = 1; A(J(E.trainerNums(J1)) === '[0]' && E.trainerNow('joy', 1) === '', '... and a trainer whose rule reads nothing of the run carries 0');
 	}
 	{
 		const S = run(['giovanni']); put(S, strong); const c0 = S.coins; const r = E.act(S, { t: 'fight', foe: [U('caterpie'), U('rattata')] });

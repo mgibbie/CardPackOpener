@@ -60,7 +60,7 @@ const shopping = (V) => ctx.mode === 'normal' && V.phase === 'shop' && !anim;
 function unitEl(u, o = {}) {
 	const m = E.mon(u.r), b = h(o.tag || 'div', 'gl-unit ' + (o.cls || ''));
 	b.innerHTML = `<span class="gl-lv">${stars(u.lv)}</span>${o.price != null ? `<span class="gl-price">${o.price}</span>` : ''}
-		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>`;
+		<img src="${sprite(m)}" alt="" draggable="false"><span class="gl-name">${esc(m.name)}</span>${typesHtml(m)}<span class="gl-nums">${o.nums || ''}</span>${o.rig ? rigMark(o.rig).replace('gl-rig', 'gl-rig gl-rigdot') : ''}`;   // (the mark of a monster its trainers change in the battle: a corner of its card, on every size of screen)
 	return b;
 }
 /** The levels a monster in place `i` of this line gets from these trainers (and what it fights at). */
@@ -68,15 +68,23 @@ function unitEl(u, o = {}) {
 const bonusLine = (team, trainers, nums) => E.lineBonus(team, trainers || [], nums || []);
 // ... and to a monster that would join the end of the line
 const bonusIfBought = (u, team, trainers, nums) => { const b = bonusLine([...team, u], trainers, nums); return b[b.length - 1]; };
-const numsOf = (u, bonus = 0) => { const s = E.statsOf(u, bonus); return `Lv ${E.FIG_LEVEL[u.lv] + bonus} · HP ${s.maxHP}`; };
-function infoHtml(u, bonus, price) {
+// what else its trainers give it for the battle (E.lineRigs: a Poketactica tune, an item to hold), the same two ways
+const rigLine = (team, trainers, nums) => E.lineRigs(team, trainers || [], nums || []);
+const rigIfBought = (u, team, trainers, nums) => { const r = rigLine([...team, u], trainers, nums); return r[r.length - 1]; };
+const hpOf = (s, rig) => (rig && rig.tune && rig.tune.hp ? Math.floor(s.maxHP * rig.tune.hp / 100) : s.maxHP);
+const STATUS_GLYPH = { psn: '☠️', tox: '☠️', brn: '🔥', par: '⚡', slp: '💤', frz: '❄️' };
+// a small mark on a monster its trainers change in the battle (what they change: its title, and the panel when it is picked)
+const rigMark = (rig) => { const say = E.rigSay(rig); return say.length ? ` <i class="gl-rig" title="${esc(say.join(' · '))}">${rig.tune && rig.tune.status ? STATUS_GLYPH[rig.tune.status] : '✦'}</i>` : ''; };
+const numsOf = (u, bonus = 0, rig = null) => { const s = E.statsOf(u, bonus); return `Lv ${E.FIG_LEVEL[u.lv] + bonus} · HP ${hpOf(s, rig)}`; };
+function infoHtml(u, bonus, price, rig = null) {
+	const say = E.rigSay(rig), tune = (rig && rig.tune) || {};
 	const m = E.mon(u.r), s = E.statsOf(u, bonus), f = E.figurine(u, bonus), D = E.dataOf();
 	const ability = f.ability ? (D.abilities._names && D.abilities._names[f.ability]) || f.ability : '';
 	const moves = f.equipped.map((id) => { const mv = D.moves[id] || { name: id }; return `<div class="gl-move">${typeHtml(mv.type || 'Normal')} ${esc(mv.name || id)}${mv.power ? ` <span class="bal-muted">${mv.power}</span>` : ''}</div>`; }).join('');
 	return `<b>${esc(m.name)} ${stars(u.lv)}</b>${typesHtml(m)}
 		<div>Level ${E.FIG_LEVEL[u.lv] + bonus}${bonus ? ` <span class="bal-t-green">(+${bonus} from your trainers)</span>` : ''}${price != null ? ` · <span class="bal-t-money">${price} coins</span>` : ''}</div>
-		<div>HP ${s.maxHP} · Atk ${s.atk} · Def ${s.def} · Sp. Atk ${s.spa} · Sp. Def ${s.spd} · Speed ${s.spe}</div>
-		<div>Walks ${s.move} tiles${ability ? ' · ' + esc(ability) : ''}</div>
+		<div>HP ${hpOf(s, rig)} · Atk ${s.atk} · Def ${s.def} · Sp. Atk ${s.spa} · Sp. Def ${s.spd} · Speed ${s.spe}</div>
+		<div>Walks ${Math.max(1, s.move + (tune.move || 0))} tiles${ability ? ' · ' + esc(ability) : ''}</div>${say.length ? `<div class="bal-t-green gl-riginfo">In the fight, from your trainers: ${esc(say.join(' · '))}</div>` : ''}
 		<div class="gl-trait">Its moves</div>${moves}`;
 }
 const trainerInfo = (id, price) => { const t = E.trainer(id); return `<b>${esc(t.name)}</b><div class="gl-tinfo">${trainerPic(id)}<span>${esc(t.text)}${price != null ? `<br><span class="bal-t-money">${price} coins</span>` : ''}</span></div>`; };
@@ -137,8 +145,13 @@ function pickModal() {
 		card.appendChild(h('div', 'gl-pick-name', o.by ? esc(o.by) + "'s shadow" : 'House team ' + 'ABC'[i]));
 		const mons = h('div', 'gl-pick-mons');
 		const fb = E.lineBonus(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (their trainers raise them; yours may lower them)
-		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}</small>`)); });
+		const fr = E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (... and change them in the battle: theirs help, yours harm)
+		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>`)); });
 		card.appendChild(mons);
+		{   // what the trainers (theirs and yours) change about this team in the battle, counted: '+2 Move ×3 · Starts poisoned ×1'
+			const n = new Map(); for (const r of fr) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
+			if (n.size) card.appendChild(h('div', 'gl-pick-rigs', [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
+		}
 		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id, k) => `<span class="gl-tchip" title="${esc(E.trainer(id).text)}">${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b><small>${esc(E.trainer(id).text)}${E.trainerNow(id, o.fn[k]) ? ' (' + esc(E.trainerNow(id, o.fn[k])) + ')' : ''}</small></span></span>`).join('') : '<span class="bal-muted">No trainers</span>'));
 		// (a rough guide only: the sum of the team's numbers against yours. Types and the board decide the rest.)
 		const p = E.power(o.foe, o.ft, V.boss, o.fn), odds = p > mineP * 1.25 ? ['Stronger than you', 'bal-t-red'] : p < mineP * 0.8 ? ['Weaker than you', 'bal-t-green'] : ['About even', 'bal-t-money'];
@@ -165,7 +178,7 @@ function render(V) {
 	if (!shop) sel = null;
 	if (sel && ((sel.k === 'team' && !V.team[sel.i]) || (sel.k === 'offer' && !V.offers[sel.i]) || (sel.k === 'trainer' && !V.trainers[sel.i]) || (sel.k === 'hire' && !V.hire[sel.i]))) sel = null;
 	const lineIdx = {}; let n = 0; V.team.forEach((u, i) => { if (u) lineIdx[i] = n++; });   // a slot's place in the line (empty places are skipped)
-	const myTeam = V.team.filter(Boolean), myBonus = bonusLine(myTeam, V.trainers, V.tn);
+	const myTeam = V.team.filter(Boolean), myBonus = bonusLine(myTeam, V.trainers, V.tn), myRigs = rigLine(myTeam, V.trainers, V.tn);
 
 	// ---- left
 	el.left.innerHTML = '';
@@ -198,7 +211,7 @@ function render(V) {
 		for (let i = 0; i < shownSlots; i++) {
 			const u = V.team[i];
 			let b;
-			if (u) b = unitEl(u, { tag: 'button', cls: 'b-slot' + (sel && sel.k === 'team' && sel.i === i ? ' is-sel' : ''), nums: numsOf(u, myBonus[lineIdx[i]]) });
+			if (u) b = unitEl(u, { tag: 'button', cls: 'b-slot' + (sel && sel.k === 'team' && sel.i === i ? ' is-sel' : ''), nums: numsOf(u, myBonus[lineIdx[i]], myRigs[lineIdx[i]]), rig: myRigs[lineIdx[i]] });
 			else b = h('button', 'gl-unit is-empty b-slot' + (i >= V.cap ? ' is-locked' : ''), i >= V.cap ? `🔒<br>set ${V.set + 1}` : i === 0 ? 'first out' : i >= 6 ? 'reserve' : 'empty');
 			b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
 			if (u && shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('team', i)); }
@@ -237,7 +250,7 @@ function render(V) {
 			const offers = h('div', 'gl-row gl-shop');
 			V.offers.forEach((o, i) => {
 				if (!o) { offers.appendChild(h('div', 'gl-unit is-sold')); return; }
-				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn)) });
+				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn), rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn)), rig: rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn) });
 				b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
 				if (shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('offer', i)); } else b.disabled = true;
 				offers.appendChild(b);
@@ -262,8 +275,8 @@ function render(V) {
 	el.right.innerHTML = '';
 	if (shop && sel) {
 		let html;
-		if (sel.k === 'team') html = infoHtml(V.team[sel.i], myBonus[lineIdx[sel.i]], null);
-		else if (sel.k === 'offer') { const u = { r: V.offers[sel.i].r, lv: 1 }; html = infoHtml(u, bonusIfBought(u, myTeam, V.trainers, V.tn), V.offers[sel.i].price); }
+		if (sel.k === 'team') html = infoHtml(V.team[sel.i], myBonus[lineIdx[sel.i]], null, myRigs[lineIdx[sel.i]]);
+		else if (sel.k === 'offer') { const u = { r: V.offers[sel.i].r, lv: 1 }; html = infoHtml(u, bonusIfBought(u, myTeam, V.trainers, V.tn), V.offers[sel.i].price, rigIfBought(u, myTeam, V.trainers, V.tn)); }
 		else if (sel.k === 'hire') html = trainerInfo(V.hire[sel.i].id, V.hire[sel.i].price);
 		else html = trainerInfo(V.trainers[sel.i], null);
 		el.right.appendChild(h('div', 'bal-panel gl-info', html));
@@ -355,7 +368,7 @@ ctx = await startSolo({
 	howTo: () => `
 		<li>A run is <b>${E.SETS} sets of ${E.PER_SET} levels</b>. The third level of every set is a <b>boss</b>: its team fights some levels higher, and beating it pays ${E.BOSS_COINS} more coins.</li>
 		<li>Buy monsters from the shop and line them up. You start with 3 places and get 1 more each set, up to ${E.SLOTS}. Six of a team are on the board at a time; the rest wait in reserve and come on as room is made.</li>
-		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some weaken the enemy, some pay coins. Blue copies the trainer hired before him.</li>
+		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
 		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>

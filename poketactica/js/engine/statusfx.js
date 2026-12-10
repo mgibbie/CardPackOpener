@@ -31,6 +31,7 @@ const addType = (type) => (h, u, v) => { if (v.types.includes(type)) return fals
 const cure = (h, u, v) => { if (!v.status && !v.confused) return false; h.cure(v); return true; };
 const grassOnly = (changes) => (h, u, v) => { if (!v.types.includes('Grass')) return false; h.boost(v, changes); return true; };
 
+import { tuneSay } from './tune.js';
 export const EXTRA = {
 	// the user pays HP for power
 	bellydrum: (h, u) => { const cost = Math.floor(u.maxHP / 2); if (u.hp <= cost || (u.boosts.atk || 0) >= 6) return false; u.hp -= cost; h.ev({ t: 'hurt', uid: u.uid, n: cost, why: 'cost' }); h.boost(u, { atk: 6 - (u.boosts.atk || 0) }); return true; },
@@ -137,6 +138,7 @@ export const MARK_WHY = Object.freeze({
 	mist: 'Its stats cannot be lowered by a foe.', float: 'It floats: Ground moves miss it.', tailwind: 'It is faster.', attract: 'Infatuated: it may be unable to act.', trapped: 'It cannot leave its tile.', octolock: 'It cannot leave its tile, and its defences drop each turn.', torment: 'It cannot use the same move twice in a row.',
 	disable: 'One of its moves cannot be used.', encore: 'It must keep using its last move.', wideguard: 'Moves that hit an area do not hurt it.', quickguard: 'Moves that strike first do not hurt it.', magiccoat: 'A status move aimed at it bounces back.', center: 'Foes\' moves are drawn to it.', sub: 'A substitute takes the hits in its place.',
 	electrify: 'Its next move becomes an Electric move.', powder: 'If it uses a Fire move, the move bursts and hurts it instead.',
+	tune: 'Its trainers changed it for this match: what is listed is what they changed.',
 });
 /** A status's or a mark's name and what it does: -> { name, text } | null */
 export const whyOf = (kind, id) => (kind === 'status' ? (STATUS_SHOW[id] ? { name: STATUS_SHOW[id][1], text: STATUS_SAY[id] || '' } : null) : MARK_SAY[id] ? { name: MARK_SAY[id][0], text: MARK_WHY[id] || '' } : null);
@@ -148,7 +150,8 @@ export const MARK_SAY = { reflect: ['Reflect', 'RFL'], lightscreen: ['Light Scre
 	// (rev 10: statusfx2.js)
 	mist: ['Mist', 'MIST'], float: ['Floating', 'FLOAT'], tailwind: ['Tailwind', 'WIND'], attract: ['Infatuated', 'LOVE'], trapped: ['Trapped', 'TRAP'], octolock: ['Octolock', 'LOCK'], torment: ['Tormented', 'TORM'],
 	disable: ['Disabled', 'DISAB'], encore: ['Encore', 'ENCORE'], wideguard: ['Wide Guard', 'WIDE'], quickguard: ['Quick Guard', 'QUICK'], magiccoat: ['Magic Coat', 'COAT'], center: ['Centre of attention', 'HERE'], sub: ['Substitute', 'SUB'],
-	electrify: ['Electrified', 'ELEC'], powder: ['Powdered', 'POWDER'] };
+	electrify: ['Electrified', 'ELEC'], powder: ['Powdered', 'POWDER'],
+	tune: ['Trained', 'TRAIN'] };   // (a watched match's tuned figurine: engine/tune.js)
 /** The lasting effects on a unit, for the page. -> [{ id, name, tag, turns? }] (turns: what is left, when it runs out) */
 export function marksOf(u) {
 	const out = [];
@@ -158,6 +161,7 @@ export function marksOf(u) {
 	if (u.focus) out.push({ id: 'focus', name: MARK_SAY.focus[0], tag: MARK_SAY.focus[1] });
 	if (u.sub) out.push({ id: 'sub', name: MARK_SAY.sub[0], tag: MARK_SAY.sub[1] });
 	if (u.stock) out.push({ id: 'stock', name: MARK_SAY.stock[0] + ' ×' + u.stock, tag: MARK_SAY.stock[1] + u.stock });
+	if (u.tune) out.push({ id: 'tune', name: 'Trained: ' + tuneSay(u.tune).join(', '), tag: 'TRAIN' });   // (a watched match's tuned figurine: engine/tune.js)
 	return out;
 }
 export const hasExtra6 = (id) => Object.prototype.hasOwnProperty.call(EXTRA6, id);
