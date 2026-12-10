@@ -34,6 +34,9 @@ export const pathCleared = () => { const c = (readSave().path || {}).cleared; re
 export const markCleared = (id) => { const c = pathCleared(); if (!c.includes(id)) c.push(id); return write({ path: { cleared: c } }); };
 export const lastTeam = () => { const t = readSave().team; return Array.isArray(t) ? t.filter((x) => typeof x === 'string').slice(0, 6) : []; };
 export const saveTeam = (t) => write({ team: t.slice(0, 6) });
+/** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
+export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
+export const setLook = (patch) => write({ look: { ...look(), ...patch } });
 /** Has this painter won the first match (learn.js)? */
 export const learned = () => !!readSave().learned;
 export const markLearned = () => write({ learned: true });

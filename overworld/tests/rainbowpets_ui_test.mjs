@@ -108,7 +108,7 @@ try {
 		const t = await open({ width: 1280, height: 760, deviceScaleFactor: 1 });
 		A(await t.ready(), 'the page boots as a guest');
 		const labels = await t.page.evaluate(() => [...document.querySelectorAll('.rp-menu .btn')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-		A(labels.length === 6 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Replays/.test(labels[4]) && /^How to Play/.test(labels[5]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play', labels);
+		A(labels.length === 7 && /^Learn to Play/.test(labels[0]) && /^Quick Match/.test(labels[1]) && /^Painter's Path/.test(labels[2]) && /^Play Online.*sign in/.test(labels[3]) && /^Replays/.test(labels[4]) && /^How to Play/.test(labels[5]) && /^Options/.test(labels[6]), 'the menu: Learn to Play (first, for a new painter), Quick Match, Painter\'s Path, Play Online (sign in first), Replays, How to Play, Options', labels);
 		A(await t.page.evaluate(() => /Daniel Espinoza/.test(document.body.textContent)), 'it credits Daniel Espinoza');
 		// (polish, 2026-12-09: the menu shows the maker's own cards, not creatures drawn in code)
 		const hero = await t.page.evaluate(async () => { const cs = [...document.querySelectorAll('.rp-hero .rp-hero-card')]; const ok = await Promise.all(cs.map((c) => new Promise((res) => { const u = (/url\("?([^")]+)"?\)/.exec(c.style.backgroundImage) || [])[1], i = new Image(); i.onload = () => res(i.naturalWidth > 200); i.onerror = () => res(false); i.src = u; }))); return { n: cs.length, ok: ok.filter(Boolean).length, svg: document.querySelectorAll('.rp-hero svg').length, names: cs.map((c) => c.title) }; });
@@ -500,6 +500,82 @@ try {
 		await t.ctx.close();
 	}
 
+	// ---------------- FOR EVERY PAINTER (polish step 8): said as well as shown; the painter's own Options
+	{
+		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(400);
+		// every thing on the table has a name
+		const names = await t.page.evaluate(() => {
+			const lab = (e) => e.getAttribute('aria-label') || '', all = (q) => [...document.querySelectorAll(q)];
+			return { pets: all('.rp-pet').map(lab), cards: all('.rp-hand .rp-card').map(lab), spots: all('.rp-cspot').map(lab), syms: all('.rp-sym').map(lab), counts: all('.rp-counts').map(lab), boards: all('.rp-board').map(lab), chips: all('.rp-chip').map(lab), a0: lab(document.querySelector('.rp-pet[data-uid="a0"]')), imgs: all('.rp-pet img').every((i) => i.alt === ''), sayA0: window.__rpets.petSay('a0') };
+		});
+		A(names.pets.length >= 6 && names.pets.every((x) => x.length > 20) && names.cards.length >= 3 && names.cards.every((x) => / card/.test(x)) && names.spots.length === 6 && names.spots.every((x) => /Canvas spot/.test(x)) && names.syms.every((x) => / swatch/.test(x)) && names.chips.every((x) => x.length > 8), 'every Pet, card, Canvas spot and swatch on the table has a name a screen reader reads', { pets: names.pets.slice(0, 2), cards: names.cards, spots: names.spots.slice(0, 2), syms: names.syms.slice(0, 2) });
+		A(/^Sunset, yours\. red \+ yellow, Orange\. on the Palette\. can move to the orange spot/.test(names.a0) && names.a0.startsWith(names.sayA0), 'Sunset is said whole: whose she is, her 2 swatches and blend, where she is, and that she can move to the orange spot', names.a0);
+		A(names.counts.every((x) => /of 3 Pets on the Canvas, \d+ cards in the deck, \d+ in hand, \d+ scrapped/.test(x)) && names.boards.some((x) => /^Your board, playing now/.test(x)) && names.boards.some((x) => /^Pip's board$/.test(x)) && names.imgs, 'the little pictures of a board\'s counts are said in words; each board says whose it is and who is playing; a Pet\'s drawing is not read twice', { counts: names.counts, boards: names.boards });
+		// what happens is spoken
+		const said = await t.page.evaluate(async () => { const g = window.__rpets, a = g.R.legal(g.M.S, 'a').find((x) => x.t === 'paint'); await g.act(a); await new Promise((r) => setTimeout(r, 300)); const l = document.getElementById('rp-live'); return l ? { text: l.textContent, live: l.getAttribute('aria-live'), box: l.getBoundingClientRect().width, feed: document.querySelector('.rp-feed .rp-line').textContent.trim() } : null; });
+		A(said && said.live === 'polite' && /You painted .+ (red|orange|yellow|green|blue|purple|white|black)/.test(said.text) && said.text.includes(said.feed) && said.box <= 2, 'a paint is spoken as it happens: the log\'s own line, in a live region that is not seen', said);
+		// a card picked: the swatches it can paint are things to press, and say what pressing would do
+		const pick = await t.page.evaluate(() => { const g = window.__rpets; g.M.S.used = {}; g.refresh(); const c = document.querySelector('.rp-hand .rp-card'); c.click(); const c2 = document.querySelector('.rp-hand .rp-card.is-sel'), tg = [...document.querySelectorAll('.rp-sym.is-target')]; return { card: c2 && c2.getAttribute('aria-label'), pressed: c2 && c2.getAttribute('aria-pressed'), n: tg.length, roles: tg.every((s) => s.getAttribute('role') === 'button' && s.tabIndex === -1), labels: tg.map((s) => s.getAttribute('aria-label')) }; });
+		A(pick.pressed === 'true' && /picked/.test(pick.card) && pick.n >= 2 && pick.roles && pick.labels.every((x) => /^Paint .+'s (red|orange|yellow|green|blue|purple|white|black) swatch: it would be /.test(x)), 'a card picked says so; each swatch it can paint is a button that says what painting it would make', pick);
+		// the ring the keyboard moves is the page's focus
+		A(await t.walkTo((f) => !!f.sym && f.target), 'the keyboard ring reaches a swatch that can be painted');
+		const foc = await t.page.evaluate(() => { const a = document.activeElement, r = document.querySelector('[data-focus]'); return { same: a === r, label: a && a.getAttribute('aria-label'), outline: a && getComputedStyle(a).outlineStyle }; });
+		A(foc.same && /^Paint /.test(foc.label), 'the ring is the page\'s real focus: a screen reader reads the swatch the ring lands on', foc);
+		await t.key('KeyX', 150);
+		// "Your turn" interrupts
+		const turn = await t.page.evaluate(async () => { const g = window.__rpets; await g.act({ t: 'pass' }); for (let i = 0; i < 80; i++) { await new Promise((r) => setTimeout(r, 150)); if (g.view().cur === 'a' && document.getElementById('rp-live-now')) break; } const l = document.getElementById('rp-live-now'); return l ? { text: l.textContent, live: l.getAttribute('aria-live') } : null; });
+		A(turn && turn.text === 'Your turn' && turn.live === 'assertive', 'when the turn comes back it is said at once: "Your turn"', turn);
+		// OPTIONS: from the menu in a match
+		await t.click('.b-menu'); await sleep(200);
+		A(await t.page.evaluate(() => { const m = document.querySelector('.rp-modal'); return m.getAttribute('role') === 'dialog' && m.getAttribute('aria-modal') === 'true' && !!document.querySelector('.b-look-m'); }), 'the match menu is a dialog, and has Options');
+		await t.click('.b-look-m'); await sleep(200);
+		const size = () => t.page.evaluate(() => { const f = (q) => parseFloat(getComputedStyle(document.querySelector(q)).fontSize); return { info: f('.rp-info'), hint: f('.rp-hint'), pass: f('.b-pass'), counts: f('.rp-counts') }; });
+		const s0 = await size();
+		const opt = await t.page.evaluate(() => { const m = document.querySelector('.rp-look'); return { role: m.getAttribute('role'), label: m.getAttribute('aria-label'), rows: m.querySelectorAll('.rp-look-row').length, groups: [...m.querySelectorAll('[role="group"]')].map((g) => g.getAttribute('aria-label')), pressed: [...m.querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent) }; });
+		A(opt.role === 'dialog' && opt.label === 'Options' && opt.rows === 4 && opt.groups.join() === 'Text size,High contrast,Less motion,Letters on swatches' && opt.pressed.join() === 'Normal,Off,Off,Off', 'Options: text size, high contrast, less motion, letters on swatches; each a named group whose choice says it is pressed', opt);
+		await t.click('.b-look-text-2'); await sleep(200);
+		const s2 = await size();
+		A(s2.info >= s0.info * 1.3 && s2.hint >= s0.hint * 1.3 && s2.pass >= s0.pass * 1.3 && s2.counts >= s0.counts * 1.3 && await t.page.evaluate(() => document.documentElement.dataset.text === '2' && document.querySelector('.b-look-text-2').getAttribute('aria-pressed') === 'true'), 'Larger: the words on panels, buttons, the hint and the counts are a third bigger', { s0, s2 });
+		await t.click('.b-look-contrast-1'); await sleep(200);
+		const hc = await t.page.evaluate(() => { const cs = getComputedStyle(document.body), rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number); return { paper: rgb(cs.backgroundColor), ink: rgb(cs.color), blots: [...document.querySelectorAll('.rp-studio i')].filter((i) => getComputedStyle(i).display !== 'none').length, pet: parseFloat(getComputedStyle(document.querySelector('.rp-pet')).borderTopWidth), muted: rgb(getComputedStyle(document.querySelector('.rp-counts')).color) }; });
+		A(hc.paper.join() === '255,255,255' && hc.ink.join() === '0,0,0' && hc.blots === 0 && hc.pet >= 4, 'High contrast: black on white, no paint behind the game, heavier lines round the Pets', hc);
+		await t.click('.b-look-still-1'); await t.click('.b-look-letters-1'); await sleep(200);
+		await t.click('.b-look-done'); await sleep(300);
+		const st = await t.page.evaluate(() => { const g = window.__rpets, pill = document.querySelector('.rp-turnpill'), sym = document.querySelector('.rp-sym'), card = document.querySelector('.rp-hand .rp-card'); return { look: g.look(), ink: g.ink.on(), anim: pill && getComputedStyle(pill).animationName, letter: getComputedStyle(sym, '::after').content, want: '"' + sym.dataset.l + '"', cardLetter: getComputedStyle(card, '::after').content, cardWant: '"' + card.dataset.c + '"', saved: JSON.parse(localStorage.getItem('magepunk_rpets_v1')).look, table: !!document.querySelector('.rp-table') }; });
+		A(st.look.still && st.ink === false && st.anim === 'none', 'Less motion: the flying paint is off and nothing on the table is animated', st);
+		A(st.look.letters && st.letter === st.want && st.cardLetter === st.cardWant, 'Letters on swatches: each swatch and each card in hand wears its color\'s letter', st);
+		A(st.table && JSON.stringify(st.saved) === JSON.stringify({ text: 2, contrast: true, still: true, letters: true }), 'Done goes back to the match; the choices are kept on this device', st.saved);
+		// with the biggest words nothing leaves the screen, and what is hidden can be scrolled to
+		const fit = await t.page.evaluate(() => { const T = document.querySelector('.rp-table'), b = (q) => document.querySelector(q).getBoundingClientRect(), p = b('.b-pass'), h = b('.rp-hand'); return { hscroll: document.documentElement.scrollWidth > innerWidth + 1, pass: p.right <= innerWidth + 1 && p.left >= 0, hand: h.right <= innerWidth + 1, scrolls: getComputedStyle(T).overflowY }; });
+		A(!fit.hscroll && fit.pass && fit.hand && fit.scrolls === 'auto', 'with the biggest words: no sideways scroll, my hand and Pass are still across the screen, and the table can be scrolled', fit);
+		// they are still there after the page is loaded again
+		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready(); await sleep(300);
+		A(await t.page.evaluate(() => { const d = document.documentElement; return d.dataset.text === '2' && d.classList.contains('rp-contrast') && d.classList.contains('rp-still') && d.classList.contains('rp-letters') && !!document.querySelector('.b-look'); }), 'loaded again: the Options are as they were left (and the menu has Options too)');
+		await t.click('.b-look'); await sleep(200);
+		for (const q of ['.b-look-text-0', '.b-look-contrast-0', '.b-look-still-0', '.b-look-letters-0']) await t.click(q);
+		await t.click('.b-look-done'); await sleep(200);
+		A(await t.page.evaluate(() => { const d = document.documentElement; return d.dataset.text === '0' && !d.classList.contains('rp-contrast') && !d.classList.contains('rp-still') && !d.classList.contains('rp-letters') && window.__rpets.ink.on() === true && !document.querySelector('.rp-look-bg'); }), 'all put back: the game looks as it did, and the paint flies again');
+		A(!t.errors.length, 'for every painter: no page errors', t.errors.slice(0, 3));
+		await t.ctx.close();
+	}
+	// a finger: what is pressed is big enough to press
+	{
+		const t = await open({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+		await t.ready(); await start(t); await sleep(400);
+		const tap = await t.page.evaluate(() => {
+			const coarse = matchMedia('(pointer: coarse)').matches, hgt = (q) => [...document.querySelectorAll(q)].map((e) => Math.round(e.getBoundingClientRect().height));
+			document.querySelector('.rp-hand .rp-card').click();
+			const s = document.querySelector('.rp-sym.is-target'), r = s.getBoundingClientRect(), b = getComputedStyle(s, '::before');
+			const area = { w: r.width - parseFloat(b.left) - parseFloat(b.right), h: r.height - parseFloat(b.top) - parseFloat(b.bottom) };
+			// (a tap a little outside the swatch's circle, inside its touch area, is still a tap on it)
+			const hit = document.elementFromPoint(r.left + r.width / 2, r.bottom + 8);
+			return { coarse, btns: hgt('.rp-bar .btn, .rp-top .btn'), sym: Math.round(r.width), area, hit: !!hit && (hit === s || s.contains(hit)), scroll: document.documentElement.scrollWidth > innerWidth + 1 };
+		});
+		A(tap.coarse && tap.btns.length >= 2 && tap.btns.every((x) => x >= 44), 'a phone: every button on the table is 44px tall or more', tap);
+		A(tap.sym < 30 && tap.area.w >= 28 && tap.area.h >= 40 && tap.hit && !tap.scroll, 'a swatch that can be painted keeps its size, but the area a finger can tap it by is bigger (a tap just under it still lands on it)', tap);
+		await t.ctx.close();
+	}
 	// ---------------- THE FIRST MATCH (polish step 7): a scripted lesson that teaches by doing
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
@@ -552,8 +628,8 @@ try {
 		A(/You win/.test(end.text) && /paint, move, throw/.test(end.text) && end.again && !end.watch && end.coach === 'done', 'the end says I can play now and offers a Quick Match (no replay to watch)', end);
 		A(end.learned && !end.run && JSON.stringify(end.stats) === JSON.stringify(before.stats) && end.replays === before.replays && end.stars === before.stars, 'a lesson is not a match: it is marked as learned, and makes no replay, no tally and no stars', end);
 		await t.click('.b-menu-end'); await sleep(300);
-		const menu2 = await t.page.evaluate(() => { const b = [...document.querySelectorAll('.rp-menu .btn')]; return { first: b[0].className, last: b[b.length - 1].className, lastText: b[b.length - 1].textContent }; });
-		A(!/b-learn/.test(menu2.first) && /b-learn/.test(menu2.last) && /grey/.test(menu2.last) && /again/.test(menu2.lastText), 'back at the menu: "Learn to Play" has gone to the end, to take again', menu2);
+		const menu2 = await t.page.evaluate(() => { const b = [...document.querySelectorAll('.rp-menu .btn')].filter((x) => !x.classList.contains('b-look')); return { first: b[0].className, last: b[b.length - 1].className, lastText: b[b.length - 1].textContent }; });
+		A(!/b-learn/.test(menu2.first) && /b-learn/.test(menu2.last) && /grey/.test(menu2.last) && /again/.test(menu2.lastText), 'back at the menu: "Learn to Play" has gone to the end (before Options), to take again', menu2);
 		// Skip leaves it; a match waiting under Continue is not touched by a lesson
 		await t.page.evaluate((setup) => { window.__rpets.startLocal(setup, { mode: 'quick' }); }, SETUP); await sleep(300);
 		const kept = await t.page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('magepunk_rpets_v1')).run));
