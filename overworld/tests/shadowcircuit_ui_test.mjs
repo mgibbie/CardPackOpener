@@ -210,6 +210,22 @@ try {
 			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => { const c = [...document.querySelectorAll('.gl-pick')]; return c.length === 3 && c.every((x) => { const r = x.querySelector('.gl-pick-rigs'), m = x.querySelector('.gl-mini .gl-rig'); return r && r.textContent.includes('Starts poisoned \u00d71') && m && m.title.includes('Starts poisoned'); }); }), 'the teams offered show what YOUR trainers do to them (Koga: with 1 Poison monster, their first starts poisoned)');
 			await t.click('.b-pick-back');
 		}
+		// MERGE, and what an offered team's trainers do to yours (a run made up on the page: nothing here is saved or fought)
+		{
+			const at = (key) => { for (let r = 0; r < E.rosterSize(); r++) if (E.mon(r).key === key) return r; return -1; };
+			await G(t, (g, rs) => { const S = g.S; S.trainers = []; S.tn = {}; S.coins = 30; S.team.fill(null); S.team[0] = { r: rs[0], lv: 1, spent: 2 }; S.team[1] = { r: rs[1], lv: 1, spent: 2 }; S.offers[0] = { r: rs[0], price: 2 }; S.offers[1] = { r: rs[2], price: 2 }; g.refresh(); }, [at('pidgey'), at('ekans'), at('squirtle')]);
+			A(await t.ev(() => { const o = [...document.querySelectorAll('.b-offer')]; return o[0].classList.contains('can-merge') && !!o[0].querySelector('.gl-merge') && !o[1].classList.contains('can-merge'); }), 'a shop monster of a kind you have is marked MERGE');
+			await t.click('.b-offer[data-i="1"]');
+			A(!(await t.has('.b-merge')) && await t.has('.b-buy'), 'a kind you do not have: Buy only');
+			await t.click('.b-offer[data-i="1"]'); await t.click('.b-offer[data-i="0"]');
+			A(await t.has('.b-merge') && await t.has('.b-buy') && await t.ev(() => { const m = document.querySelector('.b-merge'), b = document.querySelector('.b-buy'); return !m.disabled && !b.disabled && m.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING; }), 'a kind you have: Merge is offered, ahead of Buy');
+			await t.click('.b-merge');
+			A(await G(t, (g) => { const S = g.S; return S.team[0].lv === 2 && S.coins === 28 && S.offers[0] === null && S.team.filter(Boolean).length === 2; }) && await t.ev(() => document.querySelector('.b-slot[data-i="0"] .gl-lv').textContent.length === 2), 'Merge: yours goes up a star for the shop price, and no place is taken');
+			// a team whose trainers harm yours says so (Koga, here on every house team)
+			await G(t, (g) => { g.table.offer([0, 1, 2].map(() => ({ foe: [{ r: g.S.team[1].r, lv: 1 }], ft: ['koga'], fn: [0], by: '' }))); });
+			A(await waitFor(() => t.has('.gl-pick-modal'), 5000) && await t.ev(() => [...document.querySelectorAll('.gl-pick')].every((c) => { const x = c.querySelector('.gl-pick-hex'); return x && x.textContent.includes('To your team') && x.textContent.includes('Starts poisoned \u00d71'); })), 'a team whose trainers harm yours says what they do to your team');
+			await t.click('.b-pick-back');
+		}
 		A(!t.errors.length, 'end of run: no page errors', t.errors);
 		await t.close();
 	}

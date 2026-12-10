@@ -92,7 +92,7 @@ function select(k, i) {
 	if (!shopping(ctx.V)) return;
 	sel = sel && sel.k === k && sel.i === i ? null : { k, i };
 	sfx.select(); ctx.render();
-	if (sel) focusOn(k === 'offer' ? '.b-buy' : k === 'hire' ? '.b-hire' : k === 'trainer' ? '.b-fire' : '.b-train:not([disabled]), .b-sell');
+	if (sel) focusOn(k === 'offer' ? '.b-merge:not([disabled]), .b-buy' : k === 'hire' ? '.b-hire' : k === 'trainer' ? '.b-fire' : '.b-train:not([disabled]), .b-sell');
 }
 /** Put the focus ring on the first button that matches (for keys and pads: a pick leads to what you can do with it). */
 function focusOn(selector) {
@@ -148,9 +148,14 @@ function pickModal() {
 		const fr = E.lineRigs(o.foe, o.ft, o.fn, myLine, V.trainers, V.tn);   // (... and change them in the battle: theirs help, yours harm)
 		o.foe.forEach((u, k) => { const m = E.mon(u.r), bonus = fb[k] + V.boss; mons.appendChild(h('div', 'gl-mini', `<img src="${sprite(m)}" alt="" title="${esc(m.name)}"><span>${stars(u.lv)}</span><small>Lv ${Math.max(5, E.FIG_LEVEL[u.lv] + bonus)}${rigMark(fr[k])}</small>`)); });
 		card.appendChild(mons);
+		{   // what THEIR trainers do to YOUR team (levels lowered, a status, damage): the reason to pick another
+			const n = new Map(); for (const r of E.lineRigs(myLine, [], [], o.foe, o.ft, o.fn)) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
+			const low = E.lineBonus(myLine, [], [], o.foe, o.ft, o.fn).filter((x) => x < 0).length; if (low) n.set('Fights at a lower level', low);
+			if (n.size) card.appendChild(h('div', 'gl-pick-hex', 'To your team: ' + [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
+		}
 		{   // what the trainers (theirs and yours) change about this team in the battle, counted: '+2 Move ×3 · Starts poisoned ×1'
 			const n = new Map(); for (const r of fr) for (const x of E.rigSay(r)) n.set(x, (n.get(x) || 0) + 1);
-			if (n.size) card.appendChild(h('div', 'gl-pick-rigs', [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
+			if (n.size) card.appendChild(h('div', 'gl-pick-rigs', 'To their team: ' + [...n].map(([x, c]) => esc(x) + ' ×' + c).join(' · ')));
 		}
 		card.appendChild(h('div', 'gl-pick-tr', o.ft.length ? o.ft.map((id, k) => `<span class="gl-tchip" title="${esc(E.trainer(id).text)}">${trainerPic(id)}<span><b>${esc(E.trainer(id).name)}</b><small>${esc(E.trainer(id).text)}${E.trainerNow(id, o.fn[k]) ? ' (' + esc(E.trainerNow(id, o.fn[k])) + ')' : ''}</small></span></span>`).join('') : '<span class="bal-muted">No trainers</span>'));
 		// (a rough guide only: the sum of the team's numbers against yours. Types and the board decide the rest.)
@@ -230,6 +235,8 @@ function render(V) {
 				acts.append(tr, btn(`Sell <span class="bal-t-money">+${E.sellValue(u, V)}</span>`, 'bal-red b-sell', () => { const a = sel.i; sel = null; ctx.act({ t: 'sell', at: a }); }), left, right);
 			} else if (shop && can && sel && sel.k === 'offer') {
 				const o = V.offers[sel.i], full = V.team.findIndex((u, k) => !u && k < V.cap) < 0;
+				const mAt = E.mergeTarget(V, o.r);
+				if (mAt >= 0) { const mb = btn(`Merge ${stars(V.team[mAt].lv + 1)} <span class="bal-t-money">${o.price}</span>`, 'bal-purple b-merge', () => { const i = sel.i; sel = null; ctx.act({ t: 'merge', i }); }); mb.disabled = V.coins < o.price; mb.title = 'Feed it to your ' + E.mon(o.r).name + ': it goes up a star'; acts.append(mb); }
 				const b = btn(full ? 'Team full' : `Buy <span class="bal-t-money">${o.price}</span>`, 'bal-green b-buy', () => { const i = sel.i; sel = null; ctx.act({ t: 'buy', i }); }); b.disabled = full || V.coins < o.price;
 				acts.append(b);
 			} else if (shop && can && sel && sel.k === 'hire') {
@@ -252,6 +259,7 @@ function render(V) {
 				if (!o) { offers.appendChild(h('div', 'gl-unit is-sold')); return; }
 				const b = unitEl({ r: o.r, lv: 1 }, { tag: 'button', cls: 'b-offer' + (sel && sel.k === 'offer' && sel.i === i ? ' is-sel' : ''), price: o.price, nums: numsOf({ r: o.r, lv: 1 }, bonusIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn), rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn)), rig: rigIfBought({ r: o.r, lv: 1 }, myTeam, V.trainers, V.tn) });
 				b.type = 'button'; b.dataset.i = i; b.dataset.sfx = 'none';
+				if (E.mergeTarget(V, o.r) >= 0) { b.classList.add('can-merge'); b.appendChild(h('span', 'gl-merge', 'MERGE')); }   // (you have one: it can be merged into yours)
 				if (shop && can) { b.dataset.f = '1'; b.addEventListener('click', () => select('offer', i)); } else b.disabled = true;
 				offers.appendChild(b);
 			});
@@ -371,7 +379,7 @@ ctx = await startSolo({
 		<li>Hire <b>trainers</b> (${E.MAX_TRAINERS} at most). Each is a standing rule of its own, and no two are alike: some count what is on your team, some care where a monster stands in line, some grow over the run, some pay coins, and some change the battle itself: how far a monster walks, how much damage it deals or takes, an item it holds, an enemy that starts poisoned or frozen. A monster so changed is marked ✦: pick it to read how. Blue copies the trainer hired before him.</li>
 		<li>Press Fight and <b>pick 1 of 3 teams</b>. They are the <b>shadows</b> of teams other players fielded at the same level (house teams if there are none, or if you are not signed in). A shadow brings its owner's trainers.</li>
 		<li>The fight is a <b>Poketactica battle</b>: the computer plays both teams by Poketactica's rules. You watch (or skip: the result is the same).</li>
-		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
+		<li>Train a monster (twice at most) to raise its level: 20, then 32, then 45. A shop monster of a kind you already have can be <b>merged</b> into yours instead: a star for the shop price, with no free place needed. Every fight pays ${E.ROUND_COINS} coins, and ${E.WIN_COINS} more for a win.</li>
 		<li>A lost fight costs 1 of your ${E.HEARTS} hearts, and you fight that level again. Win all ${E.LEVELS} levels to clear the circuit. A run pays stars for every level won.</li>
 		<li>Keys: the arrows walk the buttons, ${keyLabel('confirm')} picks (and skips a fight), ${keyLabel('cancel')} lets go, ${keyLabel('secondary')} fights, ${keyLabel('context')} rerolls the shop, ${keyLabel('menu')} menu. A controller and touch work the same way.</li>`,
 	build, render, shown, action,
@@ -383,4 +391,4 @@ ctx = await startSolo({
 	best: (S) => S.wins, bestLabel: 'Most levels',
 	replayStepMs: 450,
 });
-window.__shadowcircuit.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { ready: anim.ready, done: anim.done, src: anim.frame ? anim.frame.src : '' }; }, get asking() { return asking; }, get options() { return options && options.list.map((o) => ({ foe: o.foe.map((u) => ({ ...u })), ft: o.ft.slice(), by: o.by })); }, fight: () => fight(), choose: (i) => choose(i) };
+window.__shadowcircuit.table = { get sel() { return sel && { ...sel }; }, get anim() { return anim && { ready: anim.ready, done: anim.done, src: anim.frame ? anim.frame.src : '' }; }, get asking() { return asking; }, get options() { return options && options.list.map((o) => ({ foe: o.foe.map((u) => ({ ...u })), ft: o.ft.slice(), by: o.by })); }, fight: () => fight(), choose: (i) => choose(i), offer: (list) => { options = { key: ctx.V.run + ':' + ctx.V.n + ':' + ctx.V.level, list }; pickModal(); } /* (tests: these 3 teams, as if scouted) */ };
