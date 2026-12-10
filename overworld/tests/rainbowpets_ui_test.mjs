@@ -320,7 +320,7 @@ try {
 		A(await t.page.evaluate(() => /Blend guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Clashes/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
 		// (owner, 2026-12-09: "Canvas should go between the palettes". On a laptop window it was at the left, at full height.)
-		const lay = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), rv = b('.rp-rivals .rp-palette'), c = b('.rp-canvas'), me = b('.rp-me .rp-palette'), s = b('.rp-side'), mid = (r) => r.left + r.width / 2; return { order: rv.bottom <= c.top + 1 && c.bottom <= me.top + 1, line: Math.abs(mid(rv) - mid(c)) < c.width / 2 && Math.abs(mid(me) - mid(c)) < c.width / 2, onScreen: rv.top >= 0 && me.bottom <= innerHeight + 1, canvasW: Math.round(c.width), sideRight: s.left >= c.right, scroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
+		const lay = await t.page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(), rv = b('.rp-rivals .rp-palette'), c = b('.rp-canvas'), me = b('.rp-me .rp-palette'), s = b('.rp-info'), mid = (r) => r.left + r.width / 2; return { order: rv.bottom <= c.top + 1 && c.bottom <= me.top + 1, line: Math.abs(mid(rv) - mid(c)) < c.width / 2 && Math.abs(mid(me) - mid(c)) < c.width / 2, onScreen: rv.top >= 0 && me.bottom <= innerHeight + 1, canvasW: Math.round(c.width), sideRight: s.left >= c.right, scroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
 		A(lay.order && lay.line && lay.onScreen && lay.canvasW >= 230 && lay.sideRight && !lay.scroll, 'a 1280 x 760 window: the Canvas is between the Palette of my Rival (above it) and mine (below it), in one line, all on screen; the guide is at the side', lay);
 		await t.click('.rp-pet[data-uid="a0"]');
 		A(await t.page.evaluate(() => document.querySelector('.rp-cspot[data-spot="O"]').classList.contains('is-dest') && !!document.querySelector('.rp-cspot[data-spot="O"] .b-move-here') && !document.querySelector('.rp-cspot[data-spot="R"] .b-move-here')), 'Sunset picked: the orange spot glows with "Move here" (no other spot does)');
@@ -462,6 +462,39 @@ try {
 			return { before, after: T().scrollTop, rebuilt: T() !== el };
 		});
 		A(sc.before > 100 && sc.rebuilt && Math.abs(sc.after - sc.before) <= 2, 'portrait: the table keeps its scroll when it is redrawn (the Canvas stays in view)', sc);
+		await t.ctx.close();
+	}
+
+	// ---------------- THE TABLE IS THE SCREEN (owner, 2026-12-10): a big Canvas, the hand a fan of big cards, nothing off screen
+	for (const [w, hh, minCv, minCard] of [[1440, 900, 560, 76], [1920, 1080, 700, 90], [1024, 768, 400, 64]]) {
+		const t = await open({ width: w, height: hh, deviceScaleFactor: 1 });
+		await t.ready(); await start(t); await sleep(500);
+		const m = await t.page.evaluate(() => {
+			const b = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), inWin = (r) => r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1;
+			const cv = b(q('.rp-canvas')), cards = [...document.querySelectorAll('.rp-hand .rp-card')].map(b), pal = b(q('.rp-me .rp-palette')), cvPet = q('.rp-cspot .rp-pet') || q('.rp-cspot'), myPet = q('.rp-me .rp-palette .rp-pet');
+			const T = q('.rp-table');
+			return { cv: Math.round(cv.width), cardW: Math.round(cards[0].width), n: cards.length, oneRow: cards.every((c) => Math.abs(c.top - cards[0].top) < 30), handRight: cards[0].left >= pal.right - 2,
+				allIn: ['.rp-rivals', '.rp-canvas', '.rp-me .rp-palette', '.rp-hand', '.b-pass', '.rp-hint', '.rp-info'].filter((s) => !inWin(b(q(s)))), cardsIn: cards.every(inWin),
+				noScroll: T.scrollHeight <= T.clientHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1, mid: Math.abs((cv.left + cv.width / 2) - innerWidth / 2) < 6 && Math.abs((pal.left + pal.width / 2) - innerWidth / 2) < 6,
+				spotW: Math.round(q('.rp-cspot').offsetWidth), myPetW: Math.round(myPet.offsetWidth) };
+		});
+		A(m.cv >= minCv && m.spotW >= m.myPetW && m.mid, `${w} x ${hh}: the Canvas is the middle of the screen and ${minCv}px wide or more; a card on it is as big as one on my Palette`, m);
+		A(m.n >= 3 && m.cardW >= minCard && m.oneRow && m.handRight && m.cardsIn, `${w} x ${hh}: my hand is one row of big cards (${minCard}px or more) beside my Palette`, m);
+		A(!m.allIn.length && m.noScroll, `${w} x ${hh}: the Rivals, the Canvas, my Palette, my hand, Pass, the hint and the guide are all on screen: nothing scrolls`, m);
+		if (w === 1440) {
+			// a hand too long for its room: its cards overlap, still one row, still on screen, each still showing a third of itself
+			const fan = await t.page.evaluate(() => { const g = window.__rpets, S = g.M.S, P = S.players[0], ids = P.deck.splice(0, 9); P.hand.push(...ids); g.refresh(); const els = [...document.querySelectorAll('.rp-hand .rp-card')], cs = els.map((c) => c.getBoundingClientRect()); const steps = cs.slice(1).map((c, i) => c.left - cs[i].left); return { n: cs.length, oneRow: cs.every((c) => Math.abs(c.top - cs[0].top) < 40), right: Math.round(cs[cs.length - 1].right), w: els[0].offsetWidth, minStep: Math.round(Math.min(...steps)), win: innerWidth }; });
+			A(fan.n >= 12 && fan.oneRow && fan.right <= fan.win + 1 && fan.minStep < fan.w && fan.minStep >= fan.w * 0.25, 'a hand of 12 or more: the cards overlap to stay one row on screen, each still showing a quarter of itself or more', fan);
+		}
+		await t.ctx.close();
+	}
+	// a phone held upright, mid-match (Pets on the Canvas, Extra rows on both boards): the Canvas is inside its own room
+	// (regression: a stray "}" in the stylesheet dropped the phone's Canvas rule, so the Canvas ran over both boards)
+	{
+		const t = await open({ width: 390, height: 700, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+		await t.ready(); await start(t); await sleep(500);
+		const ph = await t.page.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect(), c = b('.rp-canvas'), wr = b('.rp-canvas-wrap'); return { over: Math.round(Math.max(wr.top - c.top, c.bottom - wr.bottom, wr.left - c.left, c.right - wr.right)), w: Math.round(c.width), ratio: +(c.width / c.height).toFixed(2) }; });
+		A(ph.over <= 1 && ph.w >= 200 && Math.abs(ph.ratio - 1464 / 1178) < 0.04, 'a short phone (390 x 700): the Canvas keeps inside the room left for it, whole and in its shape', ph);
 		await t.ctx.close();
 	}
 
