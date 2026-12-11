@@ -390,6 +390,10 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    tag (the boss never). A skipped blind earns no stars but is behind the run. A tag that opens a pack of tarots or
    spectrals opens it on a board to pick from. Throwback and Diet Cola join the jokers: all 150 are in the game.
 
+**Status, 2026-12-11**: the four stages are built and live (rules revision 11): the core game, all 150 jokers, planets,
+tarots and spectrals with their packs, vouchers, tags and skipped blinds, and the inventory of section 7b. The bot that
+plays whole runs for tuning is `tools/bubblebop_sim.mjs` (`--runs`, `--scale` to try a multiple of every target).
+
 After stage 1 the blind targets are tuned with a bot that plays whole runs (as `tools/runmode-sim.mjs` does for
 Lorequest), because diagonal paths change how easy each hand is.
 
