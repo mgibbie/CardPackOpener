@@ -63,7 +63,10 @@ try {
 	await page.evaluate(() => document.querySelector('[data-k="sclaim"]').click()); await sleep(300);
 	const s1 = await page.evaluate(() => window.__pocket.stars()), per = await page.evaluate(async () => (await import('/pocketenhanced/js/stars.js').catch(() => ({}))).STARS_PER_PACK || 0);
 	const row2 = await page.evaluate(() => ({ row: document.querySelector('.pe-setrow[data-set="A1"]').textContent, claim: !!document.querySelector('[data-k="sclaim"]') }));
-	A(s1 > s0 && (!per || s1 - s0 === per) && /✓ 25%/.test(row2.row) && !row2.claim, `Claim pays a pack's stars (+${s1 - s0}), marks 25% ✓, and the button goes`, { s0, s1, per, row2 });
+	// (stars are earned on the account, owner 2026-12-10: this player is a guest. Claim says to sign in and uses nothing up: the
+	// reward is still there to claim after signing in. A paid claim: starpay_server_test.)
+	const said = await page.evaluate(() => (document.querySelector('.toast, #toast, .pe-toast') || {}).textContent || document.body.innerText);
+	A(s1 === s0 && !/✓ 25%/.test(row2.row) && row2.claim && /Sign in to claim it/.test(said), 'a guest pressing Claim is told to sign in: no stars, 25% is not marked, and the button stays', JSON.stringify({ s0, s1, per, row2 }));
 	// reaching 50%
 	await give(120); await sleep(200);
 	A(/A set reward is ready/.test(await page.evaluate(() => document.querySelector('.pe-banner').textContent)), 'reaching 50%: said again');

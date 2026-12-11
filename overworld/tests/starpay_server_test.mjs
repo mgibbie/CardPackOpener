@@ -28,7 +28,7 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA, B333PS, PEARS_MAX, award } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA, B333PS, PEARS_MAX, award, POCKET, POCKET_DAY } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
 import * as TG from '../../poketactica/js/goals.js';
@@ -74,14 +74,14 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
 	// ---------- who is paid here
 	const g1 = wonQuick();
 	A((await api('stars-earn', { game: 'rpets', recipe: g1.recipe, mode: 'quick' })).status === 401 && (await api('stars-earned', {})).status === 401 && !row('starpay:undefined'), 'a guest earns nothing: sign in to earn stars (401, nothing written)');
-	const other = await api('stars-earn', { game: 'pocket', recipe: g1.recipe }, tok.payann);
+	const other = await api('stars-earn', { game: 'chess', recipe: g1.recipe }, tok.payann);
 	A(other.status === 400 && /not paid here/.test(other.error), 'a game that has not been moved to the account yet is not paid here', other);
 
 	// ---------- a match that was really won
@@ -269,6 +269,27 @@ try {
 		const b1 = await api('stars-earn', { game: 'b333ps', seed: t1, stars: 4 }, tok.paygus), b2 = await api('stars-earn', { game: 'b333ps', seed: t1, stars: 4 }, tok.paygus), b3 = await api('stars-earn', { game: 'b333ps', seed: await tick('paygus'), stars: 60 }, tok.paygus);
 		const bad = [await api('stars-earn', { game: 'b333ps', seed: await tick('paygus'), stars: B333PS.RUN_MAX + 1 }, tok.paygus), await api('stars-earn', { game: 'b333ps', seed: 'day-7', stars: 4 }, tok.paygus), await api('stars-earn', { game: 'b333ps', seed: await tick('payfay'), stars: 4 }, tok.paygus)];
 		A(b1.paid === 4 && b2.paid === 0 && b2.already && b3.paid === B333PS.FLOOR && bad[0].status === 400 && bad[1].status === 403 && bad[2].status === 403 && paidOut('paygus') === g0 + 4 + B333PS.FLOOR && row('starpay:paygus').by.b333ps === 4 + B333PS.FLOOR, `b333ps: a day begun with the server's ticket is paid its 4 stars once; 60 said seconds after a ticket pays ${B333PS.FLOOR}; over a day's most, no ticket, another account's ticket: not paid`, [b1.paid, b2.paid, b3.paid, bad.map((r) => r.status)]);
+	}
+	// ---------------- POCKET ENHANCED (capped: claims by kind and key; the timed inbox is paid by the server itself)
+	{
+		const claim = (u, kind, key, stars) => api('stars-earn', { game: 'pocket', kind, key, stars }, tok[u]);
+		const h0 = paidOut('payhal');
+		const c1 = await claim('payhal', 'match', 'n:seed-1:42', 200), c2 = await claim('payhal', 'match', 'n:seed-1:42', 200), c3 = await claim('payhal', 'match', 'n:seed-2:40', 100);
+		A(c1.paid === 200 && c2.paid === 0 && c2.already && c3.paid === 100 && paidOut('payhal') === h0 + 300 && row('starpay:payhal').by.pocket === 300, 'Pocket Enhanced: a won match is paid its 200 stars once under its own key (sent again: nothing more); another match pays its 100', [c1.paid, c2.paid, c3.paid, c1.error]);
+		const bad = [await claim('payhal', 'match', 'n:seed-3:40', 201), await claim('payhal', 'jackpot', 'key-123456', 100), await claim('payhal', 'daily', 'x', 100), await claim('payhal', 'daily', 'bad key!!', 100), await claim('payhal', 'event', 'ev:w1:0', 200), await api('stars-earn', { game: 'pocket', kind: 'match', key: 'n:seed-9:40', stars: 100 })];
+		A(bad.slice(0, 5).every((r) => r.status === 400) && bad[5].status === 401 && paidOut('payhal') === h0 + 300, 'more than a match can pay, an unknown kind, a key too short, a key with other characters, an event battle said to pay 200: refused; a guest: not signed in', bad.map((r) => r.status));
+		const d1 = await claim('payhal', 'daily', 'kday00001', 200), d2 = await claim('payhal', 'daily', 'kday00002', 300);
+		A(d1.paid === 200 && d2.paid === 100 && row('starpay:payhal').day.pkdaily.n === POCKET.daily[1], `the day's limit for a kind: daily tasks pay ${POCKET.daily[1]} a day, so 200 then 300 claimed pays 200 then 100`, [d1.paid, d2.paid]);
+		// the day's limit over every kind (the test writes the day's count close to it, as a long day would)
+		{ const rw = row('starpay:payivy') || { rev: 0, total: 0, by: {}, runs: {} }, today = Math.floor(Date.now() / 86_400_000);
+			sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('starpay:payivy', JSON.stringify({ ...rw, rev: (rw.rev || 0) + 1, day: { pocket: { d: today, n: POCKET_DAY - 150 } } }), Date.now()); }
+		const e1 = await claim('payivy', 'solo', 'ksolo0001', 400), e2 = await claim('payivy', 'set', 'kset00001', 400);
+		A(e1.paid === 150 && e2.paid === 0 && row('starpay:payivy').day.pocket.n === POCKET_DAY, `the day's limit over everything (${POCKET_DAY}): with 150 left, a 400-star claim pays 150 and the next pays 0`, [e1.paid, e2.paid]);
+		// the timed inbox: the SERVER pays the claim itself, once per claim id, and hands back the wallet
+		const now = Date.now(), i0 = paidOut('payivy');
+		sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('pkinbox:payivy', JSON.stringify({ rev: 1, base: now, inbox: 2, last: null, at: now }), now);
+		const k1 = await api('pkinbox-claim', { id: 'claimaaaa1' }, tok.payivy), k2 = await api('pkinbox-claim', { id: 'claimaaaa1' }, tok.payivy), k3 = await api('pkinbox-claim', { id: 'claimbbbb2' }, tok.payivy);
+		A(k1.claimed === 2 && k1.paid === 200 && k1.wallet && k2.again && k2.paid === 0 && k3.claimed === 0 && paidOut('payivy') === i0 + 200, 'the timed inbox: collecting 2 packs\' worth is paid by the server (200 stars) with the wallet in the answer; the same claim asked again, and a new claim of an empty inbox, pay nothing', [k1.claimed, k1.paid, k2.paid, k3.claimed]);
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{

@@ -230,6 +230,15 @@ try {
 	// the match ends for everyone
 	const end = await aliceTurns(400);
 	A(end === 'over' && await alice.page.evaluate(() => !!window.__pocket.state().over), 'alice: the match plays to its end', String(end));
+	// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs): alice is signed in, so the match's stars went to
+	// the server as a claim; the server paid her account and her page took in the wallet. The device counted none itself.
+	{
+		const sent = await waitFor(async () => (await alice.page.evaluate(() => window.__pocket.starClaims().length)) === 0 && !!sqlite.prepare("SELECT key FROM mp_store WHERE key = 'starpay:alice'").get(), 10000);
+		const spRow = sqlite.prepare("SELECT value FROM mp_store WHERE key = 'starpay:alice'").get(), sp = spRow ? JSON.parse(spRow.value) : null;
+		const swRow = sqlite.prepare("SELECT value FROM mp_store WHERE key = 'stars:alice'").get(), sw = swRow ? JSON.parse(swRow.value) : null;
+		const mine = await alice.page.evaluate(() => window.__pocket.stars());
+		A(sent && sp && [100, 200].includes(sp.by.pocket) && sw && sw.e.games0 === sp.by.pocket && mine >= sp.by.pocket, 'stars: the match\'s stars (100, or 200 for a win) were paid by the server to alice\'s account under its own counter, and her wallet shows them', JSON.stringify([sp && sp.by, sw && sw.e, mine]));
+	}
 	const bobOver = await waitFor(() => bob.page.evaluate(() => { const v = window.__pocket.view(); return !!(v && v.over) && /wins|No winner/.test(document.querySelector('.pe-cmd .q').textContent); }), 20000);
 	A(bobOver, 'bob sees the match end and who won');
 	if (SHOTS) await bob.page.screenshot({ path: path.join(SHOTS, 'spectator_desktop_over.png') });

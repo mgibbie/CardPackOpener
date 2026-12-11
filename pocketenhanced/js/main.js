@@ -1231,7 +1231,7 @@ function dailyMenu() {
 		const list = h('div', 'pe-tasks');
 		for (const m of rows) list.appendChild(h('div', 'pe-task' + (m.done ? ' done' : ''), `${m.done ? '✓' : '○'} ${esc(m.text)} <span class="muted">${m.have} / ${m.need}</span>${m.paid ? ' <b class="money">claimed</b>' : ''}`));
 		box.appendChild(list);
-		if (due) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(due * SO.PACK_FOR_DAILY * STAR)}`, 'green big', () => { const c = SO.dailyClaim(SV.solo(), day); keepSolo(c.progress); if (c.packs) { toast(`+${starN(payStars(c.packs))}`); play('coin1'); } draw(); }, 'dclaim')); box.appendChild(l); }
+		if (due) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(due * SO.PACK_FOR_DAILY * STAR)}`, 'green big', () => { if (needAccount()) return; const c = SO.dailyClaim(SV.solo(), day); keepSolo(c.progress); if (c.packs) { toast(`+${starN(payStars(c.packs, 'daily'))}`); play('coin1'); } draw(); }, 'dclaim')); box.appendChild(l); }
 		box.appendChild(h('div', 'pe-note pe-record', recordText(SV.record())));
 		if (pad) pad.refresh();
 	};
@@ -1421,9 +1421,9 @@ function startColSync() {
 	deckSync = createSync({ kind: DECK_KIND, call: (a, b) => net.call(a, b), user: () => (net.isLoggedIn() ? net.myName() : null), getLocal: () => SV.listDecks(), setLocal: l => { SV.setDecks(l); }, onStatus: paintSync });
 	soloSync = createSync({ kind: SOLO_KIND, call: (a, b) => net.call(a, b), user: () => (net.isLoggedIn() ? net.myName() : null), getLocal: () => SV.solo(), setLocal: p => { SV.setSolo(p); applyLook(); }, onStatus: paintSync,
 		// (the same reward claimed on two devices before either had synced was paid on both: this device gives its copy back)
-		onAgree: (base, mine, theirs) => { const back = SO.boughtTwice(base, mine, theirs); if (back > 0) { Stars.earn(back); starSync(); packLabel(); toast(`${starN(back)} paid back: that look was already bought on another device.`); }
+		onAgree: (base, mine, theirs) => { const back = SO.boughtTwice(base, mine, theirs); if (back > 0) { earnStars('refund', null, back); toast(`${starN(back)} paid back: that look was already bought on another device.`); }
 			const n = SO.paidTwice(base, mine, theirs) * STAR, take = Math.min(n, Stars.stars()); if (take > 0 && Stars.spend(take)) { starSync(); packLabel(); toast(`${starN(take)} taken back: that reward was already claimed on another device.`); } } });
-	colSync.now(); deckSync.now(); soloSync.now(); starSync();
+	colSync.now(); deckSync.now(); soloSync.now(); starSync(); flushStars();
 	document.addEventListener('visibilitychange', () => { if (!document.hidden) { colSync.now(); deckSync.now(); soloSync.now(); starSync(); packLabel(); } });
 }
 const STAR = Stars.STARS_PER_PACK, starN = n => `${n.toLocaleString('en-US')} ★`;
@@ -1437,7 +1437,45 @@ let starTimer = 0;
 /** Send the wallet to the account shortly (a signed-in player's stars are the same on every device, and in Pair of Pears). */
 const starSync = () => { clearTimeout(starTimer); starTimer = setTimeout(async () => { if (net && net.isLoggedIn()) { await Stars.sync((a, b) => net.call(a, b)); packLabel(); } }, 900); };
 /** Pay what used to be `packs` packs, in stars. -> the stars paid. */
-function payStars(packs) { const n = Math.max(0, packs | 0) * STAR; if (n) { Stars.earn(n); starSync(); packLabel(); } return n; }
+function payStars(packs, kind = 'solo', key = null) { return earnStars(kind, key, Math.max(0, packs | 0) * STAR); }
+// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs). Pocket Enhanced counts no stars on the device:
+// what it earns is sent to the server as a claim (its kind, its own key, its stars) and the server pays the account,
+// once a key, within that kind's limits; the page takes in the wallet it is handed. A claim waits in a small outbox on
+// this device until the server has answered it, so one made offline is paid when the network is back (and never twice:
+// its key is the same). A guest earns nothing: owner, 2026-12-10, "Nothing: sign in".
+const OUTBOX_KEY = 'magepunk_pocket_starclaims_v1';
+const outbox = () => { try { const j = JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]'); return Array.isArray(j) ? j.filter(c => c && typeof c.kind === 'string' && typeof c.key === 'string' && Number.isInteger(c.stars)).slice(0, 200) : []; } catch (e) { return []; } };
+const keepOutbox = l => { try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(l)); } catch (e) { /* no storage: sent now or not at all */ } };
+const claimKey = () => { const a = new Uint32Array(2); try { crypto.getRandomValues(a); } catch (e) { a[0] = Date.now() >>> 0; a[1] = (Math.random() * 2 ** 32) >>> 0; } return 'k' + a[0].toString(36) + a[1].toString(36); };
+let flushing = false;
+async function flushStars() {
+	if (flushing || !signedIn()) return;
+	flushing = true;
+	try {
+		for (let c; (c = outbox()[0]);) {
+			let r = null; try { r = await net.call('stars-earn', { game: 'pocket', kind: c.kind, key: c.key, stars: c.stars }); } catch (e) { r = null; }
+			if (!r) break;   // (offline: it stays, and is sent again later)
+			keepOutbox(outbox().filter(x => !(x.kind === c.kind && x.key === c.key)));
+			if (r.wallet) Stars.absorb(r.wallet);
+			if (r.error) toast(`${starN(c.stars)} not paid: ${r.error}`);
+			else if (!r.already && r.paid < c.stars) toast(`${starN(r.paid)} of ${starN(c.stars)} paid: today's limit for that is reached.`);
+			packLabel();
+		}
+	} finally { flushing = false; }
+}
+/** Earn `n` stars for something of `kind` (under `key`, or a new one). -> the stars claimed (0 for a guest). */
+function earnStars(kind, key, n) {
+	n = Math.max(0, Math.floor(+n) || 0);
+	if (!n) return 0;
+	if (!signedIn()) { toast(`Sign in to earn stars: that was worth ${starN(n)}.`); return 0; }
+	keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n }]);
+	flushStars();
+	return n;
+}
+/** "+N ★", or for a guest what it would have been. */
+const plusN = n => (signedIn() ? '+' + starN(n) : 'sign in to earn ' + starN(n));
+/** A claim button pressed by a guest: says so, and uses nothing up. -> true if it was refused. */
+function needAccount(what = 'claim it') { if (signedIn()) return false; toast(`Sign in to ${what}: stars are earned on your account.`); play('cancel'); return true; }
 /** A pack to open: one in hand, or one bought now with stars. -> true if the collection now holds one. */
 function buyPackIfNeeded(b) {
 	if ((b && COLL.packsOf(COL, b) > 0) || COL.packs > 0) return true;
@@ -1477,14 +1515,14 @@ async function loadInbox(redraw) {
 	try {
 		// a claim this device sent and never heard back about is asked again first: the account answers it the same way
 		const pend = SV.prefs().inboxClaim;
-		if (typeof pend === 'string') { const r = await net.call('pkinbox-claim', { id: pend }).catch(() => null); if (r && !r.error) { SV.setPref('inboxClaim', null); if (r.claimed > 0) { toast(`+${starN(payStars(r.claimed))}`); } } }
+		if (typeof pend === 'string') { const r = await net.call('pkinbox-claim', { id: pend }).catch(() => null); if (r && !r.error) { SV.setPref('inboxClaim', null); if (r.wallet) { Stars.absorb(r.wallet); packLabel(); } if (r.claimed > 0) { toast(`+${starN(r.claimed * STAR)}`); } } /* (the server paid it: the wallet came with the answer) */ }
 		const g = await net.call('pkinbox-get', {}).catch(() => null);
 		if (g && !g.error && Number.isInteger(g.inbox)) { INBOX.st = g; INBOX.at = Date.now(); }
 	} finally { INBOX.busy = false; }
 	if (redraw) redraw();
 }
 async function collectInbox(redraw) {
-	if (!signedIn()) { const c = PT.claim(SV.prefs().inbox, Date.now()); SV.setPref('inbox', c.st); if (c.claimed > 0) { toast(`+${starN(payStars(c.claimed))}`); play('coin1'); } redraw && redraw(); return; }
+	if (needAccount('collect them')) return;
 	if (INBOX.busy) return;
 	const a = new Uint32Array(2); try { crypto.getRandomValues(a); } catch (e) { a[0] = Date.now() >>> 0; a[1] = (Math.random() * 2 ** 32) >>> 0; }
 	SV.setPref('inboxClaim', ('c' + a[0].toString(36) + a[1].toString(36)).slice(0, 20).padEnd(8, '0'));   // (kept until the answer is in: see loadInbox)
@@ -1493,7 +1531,7 @@ async function collectInbox(redraw) {
 function inboxRow(redraw) {
 	const now = inboxNow(), row = h('div', 'pe-inbox');
 	if (!now) { row.appendChild(h('span', 'muted', 'Free stars: asking your account…')); return row; }
-	row.appendChild(h('span', '', `<b class="money">${starN(now.inbox * STAR)}</b> waiting · ${now.nextMs == null ? 'the inbox is full' : 'next in ' + PT.etaText(now.nextMs)}<br><span class="muted">${starN(STAR)} arrive every 12 hours (a pack's worth), up to ${PT.PACK_INBOX_CAP} times.${signedIn() ? '' : ' Kept on this device: sign in to keep them on your account.'}</span>`));
+	row.appendChild(h('span', '', `<b class="money">${starN(now.inbox * STAR)}</b> waiting · ${now.nextMs == null ? 'the inbox is full' : 'next in ' + PT.etaText(now.nextMs)}<br><span class="muted">${starN(STAR)} arrive every 12 hours (a pack's worth), up to ${PT.PACK_INBOX_CAP} times.${signedIn() ? '' : ' Sign in to collect them: stars are earned on your account.'}</span>`));
 	const c = btn('Collect', 'green', () => collectInbox(redraw), 'inbox'); c.disabled = !(now.inbox > 0); row.appendChild(c);
 	return row;
 }
@@ -1748,7 +1786,7 @@ function cardActions(c, shown, draw) {
 function payPacks(won, key) {
 	if (SV.prefs().paid === key) return 0;
 	SV.setPref('paid', key);
-	return payStars(won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH);
+	return payStars(won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH, 'match', key);
 }
 
 // ---- the guide (owner's third improvement list, 2026-11-18, "yes to all": "a first-time hint for Draft, events,
@@ -2065,7 +2103,7 @@ function setRewardsMenu() {
 		box.innerHTML = '';
 		const states = setState(COL, SV.solo()), due = setsDue(states);
 		box.appendChild(h('div', 'pe-note', `Own a set's ◆ cards (any printing of each) to earn stars along the way: ${SO.SET_MILESTONES.map(([at, n]) => `${at}% ${starN(n * STAR)}`).join(' · ')}. Each is paid once.`));
-		if (due) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(due * STAR)}`, 'green big', () => { const c = claimSets(SV.solo(), setState(COL, SV.solo())); keepSolo(c.progress); setDueSaid = 0; toast(`+${starN(payStars(c.packs))}`); draw(); pad && pad.refresh(true); }, 'sclaim')); box.appendChild(l); }
+		if (due) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(due * STAR)}`, 'green big', () => { if (needAccount()) return; const c = claimSets(SV.solo(), setState(COL, SV.solo())); keepSolo(c.progress); setDueSaid = 0; toast(`+${starN(payStars(c.packs, 'set'))}`); draw(); pad && pad.refresh(true); }, 'sclaim')); box.appendChild(l); }
 		const list = h('div', 'pe-list pe-sets');
 		for (const s of states) {
 			const name = (SET_NAMES.find(x => x[0] === s.set) || [0, s.set])[1];
@@ -2086,7 +2124,7 @@ function missionsMenu() {
 		const due = rows.filter(r => r.due), packs = due.reduce((n, r) => n + (r.due & 1 ? 1 : 0) + (r.due & 2 ? 1 : 0), 0);
 		if (!THEME_SETS.includes(st.set)) st.set = THEME_SETS[0];
 		box.appendChild(h('div', 'pe-note', `Each of Pocket's decks has two missions: own its highlight card, and own all 20 of its cards. Each earns a pack.<br>You can build <b class="pe-canbuild">${rows.filter(r => r.s.all).length}</b> of ${rows.length} from your collection.`));
-		if (packs) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(packs * STAR)}`, 'green big', () => { let p = SV.solo(), n = 0; for (const r of due) { const c = SO.claimMissions(p, r.t, r.s); p = c.progress; n += c.packs; } keepSolo(p); toast(`+${starN(payStars(n))}`); draw(); }, 'mclaim')); box.appendChild(l); }
+		if (packs) { const l = h('div', 'pe-list'); l.appendChild(btn(`Claim ${starN(packs * STAR)}`, 'green big', () => { if (needAccount()) return; let p = SV.solo(), n = 0; for (const r of due) { const c = SO.claimMissions(p, r.t, r.s); p = c.progress; n += c.packs; } keepSolo(p); toast(`+${starN(payStars(n, 'mission'))}`); draw(); }, 'mclaim')); box.appendChild(l); }
 		const ss = h('div', 'pe-seg'); ss.style.maxWidth = '900px'; THEME_SETS.forEach((s, i) => { const of = rows.filter(r => r.t.set === s); ss.appendChild(btn(`${esc(s)} <small>${of.filter(r => r.s.all).length}/${of.length}</small>`, 'grey' + (st.set === s ? ' on' : ''), () => { st.set = s; SV.setPref('mset', s); draw(); pad && pad.refresh(true); }, 'ms' + i)); }); box.appendChild(ss);
 		const list = h('div', 'pe-list');
 		for (const r of rows.filter(r => r.t.set === st.set)) {
@@ -2345,8 +2383,8 @@ function finish() {
 	const sb = !online && G.config.solo && YOU() === 0 ? soloById(G.config.solo) : null; let soloNote = '';
 	if (sb) {
 		const r = SO.recordBattle(SV.solo(), sb, w === 0, SO.tasksDone(S, 0, G.config.players[0].deck, sb.text)), now = r.progress.tasks[sb.id] || [];
-		keepSolo(r.progress); if (r.packs) payStars(r.packs);
-		soloNote = `<div class="pe-tasks">${r.firstClear ? '<div class="pe-task done"><b class="money">First clear!</b></div>' : ''}${sb.text.map((t, i) => `<div class="pe-task${now[i] ? ' done' : ''}">${now[i] ? '✓' : '○'} ${esc(t)}${r.newTasks.includes(i) ? ' <b class="money">new</b>' : ''}</div>`).join('')}${r.packs ? `<div class="pe-task done"><b class="money pe-solo-earned">+${starN(r.packs * STAR)} for the battle</b></div>` : ''}</div>`;
+		keepSolo(r.progress); if (r.packs) payStars(r.packs, 'solo');
+		soloNote = `<div class="pe-tasks">${r.firstClear ? '<div class="pe-task done"><b class="money">First clear!</b></div>' : ''}${sb.text.map((t, i) => `<div class="pe-task${now[i] ? ' done' : ''}">${now[i] ? '✓' : '○'} ${esc(t)}${r.newTasks.includes(i) ? ' <b class="money">new</b>' : ''}</div>`).join('')}${r.packs ? `<div class="pe-task done"><b class="money pe-solo-earned">${plusN(r.packs * STAR)} for the battle</b></div>` : ''}</div>`;
 	}
 	// the record, and today's missions (a match counts whichever kind it was)
 	const day = SO.dailyDay(Date.now()), missionsWas = YOU() != null ? SO.dailyState(SV.solo(), day) : [];
@@ -2362,14 +2400,14 @@ function finish() {
 		const run = draftRun();
 		if (run && run.results.length === G.config.draft) {
 			const r = DR.recordResult(run, w === 0 ? 'won' : w == null ? 'drawn' : 'lost'); keepDraft(r.run); draftRunNow = r.run;
-			if (r.pay) { Stars.earn(r.pay); starSync(); packLabel(); }
-			draftNote = DR.over(r.run) ? `<b class="money pe-draft-end">Draft over: ${DR.wins(r.run)} win${DR.wins(r.run) === 1 ? '' : 's'} of ${DR.DRAFT.MATCHES}: +${starN(r.pay)}</b>` : `<span class="pe-draft-end">Draft: ${DR.wins(r.run)} win${DR.wins(r.run) === 1 ? '' : 's'} so far, match ${r.run.results.length + 1} of ${DR.DRAFT.MATCHES} next.</span>`;
+			if (r.pay) earnStars('draft', null, r.pay);
+			draftNote = DR.over(r.run) ? `<b class="money pe-draft-end">Draft over: ${DR.wins(r.run)} win${DR.wins(r.run) === 1 ? '' : 's'} of ${DR.DRAFT.MATCHES}: ${plusN(r.pay)}</b>` : `<span class="pe-draft-end">Draft: ${DR.wins(r.run)} win${DR.wins(r.run) === 1 ? '' : 's'} so far, match ${r.run.results.length + 1} of ${DR.DRAFT.MATCHES} next.</span>`;
 		}
 	}
 	let eventNote = '';
 	if (!online && G.config.event && YOU() === 0) {
 		const wk = { key: G.config.event.week }, k = EV.eventKey(wk, G.config.event.i), prog = SV.solo();
-		if (w === 0 && !prog.paid[k]) { const p = { ...prog, paid: { ...prog.paid, [k]: 1 } }; keepSolo(p); payStars(1); eventNote = `<b class="money pe-event-end">Event battle ${G.config.event.i + 1} won: +${starN(STAR)}</b>`; }
+		if (w === 0 && !prog.paid[k]) { const p = { ...prog, paid: { ...prog.paid, [k]: 1 } }; if (signedIn()) keepSolo(p); payStars(1, 'event', 'ev:' + k); eventNote = `<b class="money pe-event-end">Event battle ${G.config.event.i + 1} won: ${plusN(STAR)}</b>`; }   // (a guest's win is not marked paid: it pays after signing in)
 		else if (w === 0) eventNote = '<span class="muted pe-event-end">Won again: this battle has paid this week.</span>';
 		else eventNote = '<span class="muted pe-event-end">Not this time: try again, it pays the first win of the week.</span>';
 	}
@@ -2377,7 +2415,7 @@ function finish() {
 	{ const t = !online && G.config.trainer ? trainerByKey(G.config.trainer, true) : null;
 		if (t && YOU() === 0) {
 			const paid = SV.prefs().trainerPaid || {};
-			if (w === 0 && winPays(paid, t.key, Date.now())) { const pay = t.stars || TRAINER_STARS; Stars.earn(pay); starSync(); packLabel(); SV.setPref('trainerPaid', { ...paid, [t.key]: dayOf(Date.now()) }); trainerNote = `<b class="money pe-trainer-earned">${esc(t.name)}: +${starN(pay)}</b>`; }
+			if (w === 0 && winPays(paid, t.key, Date.now())) { const pay = t.stars || TRAINER_STARS; earnStars('trainer', 'tr:' + t.key + ':' + dayOf(Date.now()), pay); if (signedIn()) SV.setPref('trainerPaid', { ...paid, [t.key]: dayOf(Date.now()) }); trainerNote = `<b class="money pe-trainer-earned">${esc(t.name)}: ${plusN(pay)}</b>`; }
 			else if (w === 0) trainerNote = `<span class="muted">${esc(t.name)} has paid today: come back tomorrow for more stars.</span>`;
 			else trainerNote = `<span class="muted">${esc(t.name)} wins this time.</span>`;
 		} }
@@ -3137,7 +3175,8 @@ window.__pocket = {
 	start: (o = {}) => startMatch(o.players || 2, o.deckId ? findDeck(o.deckId).get() : o.deck ? { deck: o.deck, energy: o.energy } : starterDeck(o.starter || STARTERS[0].id), o.seed, !!o.singles, !!o.easy, !!o.tutorial),   // (deckId: a deck as the New match menu would take it, e.g. 'my:<name>')
 	canPlay: id => !!findDeck(id), give: prints => { const p = { ...COL.prints }; for (const [id, n] of Object.entries(prints || {})) p[id] = (p[id] || 0) + n; saveCol({ ...COL, prints: p }); },   // (give: cards into the collection, for a test that needs a deck owned)
 	showFound: () => showFound(),
-	stars: () => Stars.stars(), earnStars: n => { Stars.earn(n); packLabel(); return Stars.stars(); },
+	stars: () => Stars.stars(), earnStars: n => { const w = Stars.wallet(); Stars.absorb({ e: { test0: (w.e.test0 || 0) + Math.max(0, Math.floor(+n) || 0) }, s: {} }); packLabel(); return Stars.stars(); },   // (tests: stars put in this device's wallet by hand)
+	starClaims: () => outbox(), flushStars: () => flushStars(),
 	energy: t => en(t, 'big'),   // (an Energy sign as markup: for looking at all ten)
 	coach: () => coachTip(), wonder: () => wonderMenu(), inbox: () => inboxNow(), say: s => showSay(s), offerText: o => offerText(o), trade: () => ({ id: TR.id, role: TR.role, them: TR.them, t: TR.t, mine: TR.mine, col: !!TR.col, scene: TR.scene ? Math.round(performance.now() - TR.scene) : 0, goAt: !!TR.goAt }),
 	face: (id, print) => face(card(id), null, print), look: print => lookOf(print), ofType: (id, t) => ofType(card(id), t), sheen: () => (sheen ? { ok: sheen.ok(), live: sheen.live() } : null), tip: () => (tipEl && tipEl.style.display !== 'none' ? { text: tipEl.textContent, for: tipFor && tipFor.dataset.tip, w: tipEl.offsetWidth, x: tipEl.offsetLeft, y: tipEl.offsetTop } : null),   // (a card's face as markup: for looking at the art of every card)
