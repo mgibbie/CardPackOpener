@@ -742,7 +742,9 @@ export function preview(path) {
 	return { ok: true, n: cs.length, hand, base, spare, whole, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
 }
 /** The stars the run is worth so far: 3 a blind beaten, 28 more for winning (100 for a whole run). */
-export function starsFor() { return R ? R.beaten * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }
+// (A RUN IS WORTH 100 STARS AT THE MOST. Hieroglyph and Petroglyph take the ante back, so a run may beat more than its 24
+// blinds: the blinds past the 24th earn nothing.)
+export function starsFor() { return R ? Math.min(R.beaten, ANTES * 3) * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }
 export const phase = () => phaseNow();
 export const recipe = () => (R ? { seed: R.seed, acts: R.acts, rev: R.rev } : null);
 /** A run from its record. -> its view, or null if the record does not play (an action the rules refuse). */

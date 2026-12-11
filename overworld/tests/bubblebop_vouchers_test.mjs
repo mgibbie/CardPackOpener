@@ -90,6 +90,14 @@ try {
 		A(!E.act(R, { t: 'boss' }).ok, 'no voucher, no reroll');
 	}
 
+	// ---- STARS: a run is worth 100 at the most, though Hieroglyph and Petroglyph let it beat more than 24 blinds
+	{
+		const S = toShop('vo-1', 99), one = E.starsFor(S);
+		Eng._R().beaten = 24; const full = E.starsFor(S); Eng._R().beaten = 31; const over = E.starsFor(S);
+		G().GAME.won = true; const won = E.starsFor(S); G().GAME.won = false;
+		A(one === 3 && full === 72 && over === 72 && won === 100, '3 stars a blind for the first 24 blinds beaten and 28 for the win: 100 at the most, however many blinds a run with Hieroglyph beats', [one, full, over, won]);
+	}
+
 	// ---- a run begun under the earlier rules
 	{
 		const S = toShop('vo-1', 99, 8), v = E.view(S);
