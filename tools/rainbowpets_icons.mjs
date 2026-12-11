@@ -7,7 +7,8 @@
 //   Full.<Color>.icon.PNG  x8   shaded, a dark outline       -> rainbowpets/art/ui/icon_full_<L>.webp  (144 px)
 //   RP.logo.PNG                 the rainbow logo             -> rainbowpets/art/ui/logo.webp (1200 px wide), logo_600.webp
 //   RP.logo.bw.PNG              the same in black            -> rainbowpets/art/ui/logo_bw.webp
-// and the picture a shared link shows                        -> site/og/rainbowpets.jpg (1200 x 630: the logo on paper)
+// (The picture a shared link shows is drawn by tools/og_cards.mjs from the front screen, which now carries the logo:
+//   node tools/og_cards.mjs rainbowpets)
 // File names are matched without regard to case or to the dots. Each picture is trimmed to its own edges first.
 // The owner's call on where each kind goes (2026-12-10): Full where a swatch is drawn large, Flat where it is small.
 import fs from 'fs';
@@ -38,9 +39,4 @@ const logo = await sharp(find('rplogopng')).trim().toBuffer(), bw = await sharp(
 await put(sharp(logo).resize({ width: 1200 }), path.join(UI, 'logo.webp'), { quality: 88, alphaQuality: 100 });
 await put(sharp(logo).resize({ width: 600 }), path.join(UI, 'logo_600.webp'), { quality: 88, alphaQuality: 100 });
 await put(sharp(bw).resize({ width: 1200 }), path.join(UI, 'logo_bw.webp'), { quality: 88, alphaQuality: 100 });
-// the picture a shared link shows: the logo on the studio's paper
-{
-	const W = 1200, H = 630, small = await sharp(logo).resize({ width: 980, height: 520, fit: 'inside' }).toBuffer(), m = await sharp(small).metadata();
-	await put(sharp({ create: { width: W, height: H, channels: 3, background: '#fbf3e4' } }).composite([{ input: small, left: Math.round((W - m.width) / 2), top: Math.round((H - m.height) / 2) }]), path.join(ROOT, 'site/og/rainbowpets.jpg'));
-}
 console.log(`${n} pictures written, ${(bytes / 1024).toFixed(0)} KB in all`);

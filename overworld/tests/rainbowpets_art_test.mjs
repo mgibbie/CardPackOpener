@@ -56,7 +56,7 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 		const all = Object.keys(want).every((c) => have('icon_flat_' + c + '.webp') && have('icon_full_' + c + '.webp'));
 		const pick = Object.keys(want).every((c) => new RegExp('src="art/ui/icon_flat_' + c + '\\.webp\\?v=\\d+"').test(ARTJS.shapeSvg(c, 16)) && /data-kind="flat"/.test(ARTJS.shapeSvg(c, 16)) && new RegExp('src="art/ui/icon_full_' + c + '\\.webp\\?v=\\d+"').test(ARTJS.shapeSvg(c, 48)) && /data-kind="full"/.test(ARTJS.shapeSvg(c, 48)));
 		A(all && pick && ARTJS.iconKind(27) === 'flat' && ARTJS.iconKind(28) === 'full', 'the maker\'s icons: all 8 swatches have a Flat and a Full picture in the game; a small swatch (16 px) is drawn Flat and a large one (48 px) Full');
-		A(have('logo.webp') && have('logo_600.webp') && have('logo_bw.webp') && /art\/ui\/logo\.webp/.test(ARTJS.logoUrl(1200)) && /art\/ui\/logo_600\.webp/.test(ARTJS.logoUrl(600)) && fs.statSync(path.join(ROOT, 'site/og/rainbowpets.jpg')).size > 15000, 'the maker\'s logo is in the game at 2 sizes (and in black), and is the picture a shared link shows');
+		A(have('logo.webp') && have('logo_600.webp') && have('logo_bw.webp') && /art\/ui\/logo\.webp/.test(ARTJS.logoUrl(1200)) && /art\/ui\/logo_600\.webp/.test(ARTJS.logoUrl(600)), 'the maker\'s logo is in the game at 2 sizes (and in black)');
 	}
 }
 // ---------- the mats are the table (owner, 2026-12-08: yes to the maker's Palette and Canvas mats as the table)
