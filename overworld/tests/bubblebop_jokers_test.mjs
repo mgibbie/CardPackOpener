@@ -141,7 +141,18 @@ try {
 		}
 		A(threw.length === 0, 'all ' + keys.length + ' live jokers play two blinds (chains, a Magnet, a Bomb, a cash-out) without an error', threw);
 		A(broke.length === 0, 'with each of them held, every card of the deck stays in one place', broke);
-		A(keys.length === 96 && same.length <= 48, (keys.length - same.length) + ' of the ' + keys.length + ' changed the run within two blinds (what a chain scored, money, hands, tools, levels or their own count); the other ' + same.length + ' wait for something this run did not have: ' + same.join(', '), same.length);
+		A(keys.length === Object.values(JOKERS).filter((j) => j.batch <= LIVE_BATCH).length && keys.length >= 96 && same.length <= keys.length / 2, (keys.length - same.length) + ' of the ' + keys.length + ' changed the run within two blinds (what a chain scored, money, hands, tools, levels or their own count); the other ' + same.length + ' wait for something this run did not have: ' + same.join(', '), same.length);
+	}
+
+	// ---- A RUN KEEPS THE RULES IT WAS BEGUN UNDER: a run begun when only the first batch was in the shop (revision 2: its
+	// record has no head) still replays to the same shops after later batches came in; a new run's record says its revision.
+	{
+		const shops = (rev) => { const keys = new Set(); let acts = null; for (let k = 0; k < 6; k++) { Eng.newGame('rev-' + k, rev); const H = { S: { get phase() { return Eng.view().phase; } }, view: () => ({ ...Eng.view(), handLevels: Eng.view().levels }), act: (a) => Eng.act(a) }; for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } if (k === 0) acts = Eng.recipe().acts;   /* (before the test's own money buys rerolls the record could not pay for) */ for (let n = 0; n < 6 && Eng.view().phase === 'shop'; n++) { Eng.view().shopJokers.forEach((j) => keys.add(j.key)); Eng._G().GAME.dollars = 50; if (!Eng.act({ t: 'reroll' }).ok) break; } } return { keys: [...keys], acts }; };
+		const old = shops(2), now = shops(E.RULES_REV);
+		A(old.keys.length > 20 && old.keys.every((k) => JOKERS[k].batch === 1) && !old.acts.startsWith('v'), 'a run of revision 2 (begun when only the first batch was in the shop) is offered only jokers of that batch, reroll after reroll; its record has no head', old.keys.filter((k) => JOKERS[k].batch !== 1));
+		A(now.acts.startsWith('v' + 'ABCDEFGH'[E.RULES_REV]) && now.keys.some((k) => JOKERS[k].batch === LIVE_BATCH) && now.keys.every((k) => live(k)), 'a run begun now says its revision at the head of its record, and its shops hold the newest batch too', now.keys.filter((k) => !live(k)));
+		const R2 = E.replay('rev-0', old.acts), R3 = E.replay('rev-0', now.acts);
+		A(R2 && R3 && E.view(R2).rev === 2 && E.view(R3).rev === E.RULES_REV && E.serialize(R2).rev === 2 && E.restore(E.serialize(R2)) && E.replay('rev-0', 'vZ' + old.acts) === null && E.replay('rev-0', 'vC' + old.acts) === null, 'both records replay, each under its own rules; a record that names rules not known here is refused');
 	}
 
 	// ---- whole runs with jokers bought

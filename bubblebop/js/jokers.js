@@ -2,7 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 1;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 2;   // (jokers of a later batch are not in the shop yet)
+/** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -139,7 +141,7 @@ export const JOKERS = Object.freeze({
 	j_family: { name: "The Family", kind: "same", batch: 1 },
 	j_order: { name: "The Order", kind: "same", batch: 1 },
 	j_tribe: { name: "The Tribe", kind: "same", batch: 1 },
-	j_stuntman: { name: "Stuntman", kind: "mapped", batch: 2, text: "+250 Chips, -2 chain length (chains of up to 3)" },
+	j_stuntman: { name: "Stuntman", kind: "mapped", batch: 2, text: "+250 Chips, -2 chain length (a chain is never under 4)" },
 	j_invisible: { name: "Invisible Joker", kind: "same", batch: 1 },
 	j_brainstorm: { name: "Brainstorm", kind: "same", batch: 1 },
 	j_satellite: { name: "Satellite", kind: "same", batch: 9 },
@@ -157,3 +159,5 @@ export const JOKERS = Object.freeze({
 });
 /** Is this joker in the game yet? */
 export const live = (key) => !!JOKERS[key] && JOKERS[key].batch <= LIVE_BATCH;
+/** Was it in the game for a run begun under that revision of the rules? */
+export const liveAt = (key, rev) => !!JOKERS[key] && JOKERS[key].batch <= (REV_BATCH[rev] ?? LIVE_BATCH);

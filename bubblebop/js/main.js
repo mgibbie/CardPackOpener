@@ -146,7 +146,8 @@ function say(V) {
 	if (tool === 'bomb') return 'Bomb: pick a bubble. It and the 8 around it are gone for this blind.';
 	if (tool === 'magnet') return magnetA ? 'Magnet: now a bubble that touches it.' : 'Magnet: pick two bubbles that touch, to swap them.';
 	if (pv && pv.ok && pv.hidden) return `<b class="bb-hand">?????</b> <span class="bal-muted">a face-down bubble: the hand shows when it pops</span>`;
-	if (pv && pv.ok) return `<b class="bb-hand">${esc(pv.hand)}</b> <span class="bal-t-blue">${pv.base ? pv.base.chips : ''}</span> x <span class="bal-t-red">${pv.base ? pv.base.mult : ''}</span> <span class="bal-muted">+ the bubbles' chips${pv.ring.length ? ' · ' + pv.ring.length + ' around it' : ''}</span>`;
+	const extra = pv && pv.ok && pv.spare && pv.spare.length ? ` <span class="bal-muted">· best 5 of ${pv.n}</span>` : '';
+	if (pv && pv.ok) return `<b class="bb-hand">${esc(pv.hand)}</b>${extra} <span class="bal-t-blue">${pv.base ? pv.base.chips : ''}</span> x <span class="bal-t-red">${pv.base ? pv.base.mult : ''}</span> <span class="bal-muted">+ the bubbles' chips${pv.ring.length ? ' · ' + pv.ring.length + ' around it' : ''}</span>`;
 	if (V.last) return `${esc(V.last.hand)}: <span class="bal-t-attn">+${E.fmt(V.last.total)}</span>`;
 	return ctx.mode === 'normal' ? 'Draw a path of 1 to ' + V.chainMax + ' bubbles that touch.' : '';
 }
@@ -154,11 +155,13 @@ function say(V) {
 function paint() {
 	const V = ctx.V; if (!el.board || !V) return;
 	const ring = new Set(pv && pv.ok ? pv.ring.map((c) => c[0] + ',' + c[1]) : []);
+	const spare = new Set(pv && pv.ok && pv.spare ? pv.spare.map((c) => c[0] + ',' + c[1]) : []);
 	const blast = tool === 'bomb' && ctx.usedKeys ? cursor : null;
 	for (const b of el.board.children) {
 		const c = [+b.dataset.x, +b.dataset.y], k = inPath(c);
 		b.classList.toggle('is-path', k >= 0); b.classList.toggle('is-end', k >= 0 && k === path.length - 1);
 		b.classList.toggle('is-ring', ring.has(c[0] + ',' + c[1]));
+		b.classList.toggle('is-spare', spare.has(c[0] + ',' + c[1]));   // (in a chain longer than 5: not one of its best 5)
 		b.classList.toggle('is-cursor', !!ctx.usedKeys && playing(V) && same(c, cursor));
 		b.classList.toggle('is-magnet', same(magnetA, c));
 		b.classList.toggle('is-blast', !!blast && Math.abs(c[0] - blast[0]) <= 1 && Math.abs(c[1] - blast[1]) <= 1);
@@ -347,6 +350,7 @@ ctx = await startSolo({
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
 		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
+		<li>Some jokers make chains longer than 5. The best 5 bubbles of a long chain are the hand; the others pop with it, unscored.</li>
 		<li>Tools: a <b>Magnet</b> swaps two bubbles that touch. A <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. Each use takes a tool charge.</li>
 		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>
 		<li>Touch or mouse: drag across bubbles, then Pop (or tap the last bubble). Keys: arrows move, ${keyLabel('confirm')} takes a bubble, ${keyLabel('cancel')} undoes, ${keyLabel('secondary')} pops, ${keyLabel('context')} switches tool, ${keyLabel('menu')} menu. A controller works the same way.</li>`,
