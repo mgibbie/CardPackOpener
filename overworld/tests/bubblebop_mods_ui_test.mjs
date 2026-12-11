@@ -115,6 +115,19 @@ try {
 		await go('.bb-cardsmodal .bal-back');
 		A(await waitFor(() => t.ev(() => /1 switched off/.test(document.querySelector('.b-mod[data-mod="pokermon"]').closest('.bb-modrow').textContent)), 3000), `${tag}: back in Mods, Pokermon says 1 switched off`);
 		if (how === 'mouse' || how === 'touch') await go('.bb-modsmodal .bal-back'); else await t.press('cancel', how);
+		// the other mods are on the menu's later pages (4 rows a page); one with no card of its own to switch has no Cards
+		await go('.b-mods'); await waitFor(() => t.has('.bb-modsmodal'), 2000);
+		A(await t.ev(() => document.querySelectorAll('.bb-modsmodal .bb-modrow').length === 4 && /^1 \/ 4$/.test(document.querySelector('.bb-modspageno').textContent) && document.querySelector('.b-mods-prev').disabled), `${tag}: Mods shows 4 rows a page, page 1 of 4`);
+		await go('.b-mods-next');
+		A(await waitFor(() => t.ev(() => /^2 \/ 4$/.test(document.querySelector('.bb-modspageno').textContent) && ['riskofjesters', 'sylviesilly', 'milatro', 'mikas'].every((id) => !!document.querySelector('.b-mod[data-mod="' + id + '"]'))), 3000), `${tag}: ▶ turns to the next mods (Risk of Jesters, Sylvie's, Milatro, Mika's)`);
+		await go('.b-mod[data-mod="milatro"]');
+		A(await swIs('milatro', 'On') && (await prefs()).mods.join() === 'pokermon,nacho,milatro' && await t.ev(() => /^2 \/ 4$/.test(document.querySelector('.bb-modspageno').textContent) && !!document.querySelector('.b-mod-cards[data-mod="milatro"]')), `${tag}: Milatro is turned on, and the menu stays on its page`, await prefs());
+		await go('.b-mod-cards[data-mod="milatro"]');
+		A(await waitFor(() => t.has('.bb-cardsmodal'), 5000) && await t.ev(() => document.querySelectorAll('.b-card-row').length === 8 && document.querySelector('.bal-modal-title').textContent === 'Milatro'), `${tag}: its Cards lists Milatro's jokers`);
+		await go('.bb-cardsmodal .bal-back');
+		A(await waitFor(() => t.ev(() => !!document.querySelector('.bb-modspageno') && /^2 \/ 4$/.test(document.querySelector('.bb-modspageno').textContent)), 3000), `${tag}: Back returns to the page of the menu it was opened from`);
+		await go('.b-mod[data-mod="milatro"]'); await swIs('milatro', 'Off');
+		if (how === 'mouse' || how === 'touch') await go('.bb-modsmodal .bal-back'); else await t.press('cancel', how);
 		// a run begun with them
 		await go('.b-new');
 		const v = await G(t, (g) => g.view()), acts = await G(t, (g) => g.S.acts);

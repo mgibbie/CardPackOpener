@@ -112,6 +112,17 @@ try {
 		const M = E.create('m-8', undefined, { mods: ['pokermon'] }); give('j_poke_minccino'); E.act(M, { t: 'blind' });
 		const m0 = E.view(M).chainMax; E.act(M, { t: 'bomb', at: [5, 5] }); const m1 = E.view(M).chainMax; E.act(M, { t: 'pop', path: [[0, 0]] }); const m2 = E.view(M).chainMax;
 		A(m0 === 5 && m1 === 6 && m2 === 5, 'Minccino ("each discard draws 1 extra card"): a Bomb used gives +1 chain length until your next chain', [m0, m1, m2]);
+		// 3b. Beartic: the bubble frozen at the end of a round is dealt onto the next board for certain, and gives X1.5 in the ring
+		let bearDealt = 0, bearTried = 0; const bearAt = new Set();   // (it is the first bubble dealt: the same cell in every run)
+		for (const seed of ['bear-1', 'bear-2', 'bear-3', 'bear-4']) {
+			const B = E.create(seed, undefined, { mods: ['pokermon'] }), H = nodeHook(E, B); give('j_poke_beartic'); E.act(B, { t: 'blind' });
+			for (let i = 0; i < 20 && B.phase === 'play'; i++) step(H, 'best');
+			if (B.phase !== 'eval' && B.phase !== 'shop') continue;
+			const fz = G().playing_cards.filter((c) => c.ability.poke_frozen !== undefined); if (fz.length !== 1) continue;
+			if (B.phase === 'eval') E.act(B, { t: 'cash' }); while (B.phase === 'pack') E.act(B, { t: 'skip' }); E.act(B, { t: 'next' }); if (B.phase !== 'blind') continue;
+			E.act(B, { t: 'blind' }); bearTried++; const bd = Eng._R().board; let at = ''; for (let x = 0; x < 7; x++) for (let y = 0; y < 7; y++) if (bd[x][y] === fz[0].sort_id) at = x + ',' + y; bearAt.add(at); if (at && fz[0].ability.poke_frozen !== undefined) bearDealt++;
+		}
+		A(bearTried >= 3 && bearDealt === bearTried && bearAt.size === 1, 'Beartic: the bubble it froze at the end of a round is on the next board, still frozen, every time (' + bearDealt + ' of ' + bearTried + ' runs)', [bearTried, bearDealt]);
 		const N = E.create('m-8'); E.act(N, { t: 'blind' }); E.act(N, { t: 'bomb', at: [5, 5] });
 		A(E.view(N).chainMax === 5, 'none of it in a run with no mod');
 	}
