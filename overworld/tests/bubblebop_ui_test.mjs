@@ -42,6 +42,7 @@ async function tapCell(t, c) { const p = await xy(t, c); if (t.vp.hasTouch) awai
  */
 async function press(t, sel) {
 	if (!t.vp.hasTouch || !(await t.inView(sel))) return t.click(sel);
+	await waitFor(() => t.still(sel), 1500);   // (a dialog rises into place: the tap waits until the control has stopped moving)
 	const c = await t.ev((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
 	await t.page.touchscreen.tap(c[0], c[1]); await sleep(200); return true;
 }

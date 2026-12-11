@@ -26,5 +26,5 @@ export async function load() {
 	try { const r = await MP.call('bubblebop-prefs', {}); if (r && r.prefs) { cur = clean(r.prefs); keep(); } else if (r && r.prefs === null && local()) MP.call('bubblebop-prefs', { set: cur }).catch(() => {}); } catch (e) { /* offline: the device's copy */ }
 	return cur;
 }
-/** What a new run is begun with. */
-export const runOpts = () => ({ pages: get().pages });
+/** What a new run is begun with: Pages, and the mods that are on and loaded here (`loaded`), with the cards switched off in each. */
+export const runOpts = (loaded = []) => { const p = get(), mods = p.mods.filter((id) => loaded.includes(id)); return { pages: p.pages, mods, off: Object.fromEntries(mods.filter((id) => (p.off[id] || []).length).map((id) => [id, p.off[id].slice()])) }; };

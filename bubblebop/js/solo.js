@@ -33,6 +33,18 @@ function on(S) {
 }
 /** A new run. (`rev`: the rules it is begun under, for the tests of earlier rules; a run is begun under the newest.) */
 /** `opts`: the run's switches ({ pages }): what the player's Mods menu says. None given: none on. */
+/** Load the mods a run needs before it is begun or replayed (their code and data come on demand). */
+export const loadMods = (ids) => G.loadMods(ids);
+/** A loaded mod's cards, for the Mods menu. (The engine reads them from a throwaway run: the run in hand is rebuilt from its record when next used.) */
+export function modCatalog(id) { const out = G.modCatalog(id); cur = null; return out; }
+export const modList = () => G.modList(), modsLoaded = () => G.modsLoaded(), modCards = (id) => G.modCards(id);
+/**
+ * A RUN WITH A MOD ON IS PRACTICE (owner, 2026-12-11): it pays no stars. -> why, or '' for a run that may be paid. The
+ * server asks this of a record before it replays it (server/starpay.mjs).
+ */
+export const practiceRun = (acts) => (modsOf(acts).length ? 'a run with mods on is practice: it pays no stars' : '');
+/** The mods a record names (to load before it is replayed). */
+export const modsOf = (acts) => { const l = G.decode(acts); return (l && l.opts && l.opts.mods) || []; };
 export function create(seed, rev, opts) {
 	const s = cleanSeed(seed) || 'bubblebop';
 	G.newGame(s, rev || RULES_REV, opts || null);
@@ -69,7 +81,7 @@ export function replay(seed, acts, upTo = Infinity) {
 	const s = cleanSeed(seed);
 	if (!s || s !== String(seed) || typeof acts !== 'string' || acts.length > ACTS_MAX) return null;
 	const list = G.decode(acts); if (!list) return null;
-	G.newGame(s, list.rev, list.opts);   // (the rules and the switches the run was begun under: its record says)
+	try { G.newGame(s, list.rev, list.opts); } catch (e) { return null; }   // (the rules and the switches the run was begun under: its record says; a mod of it that is not loaded here: it does not replay)
 	const S = { seed: s, acts: '', phase: 'blind', level: 1, total: 0, beaten: 0, run: 'bb' + hash(s) };
 	cur = S;
 	for (let i = 0; i < list.length && i < upTo; i++) if (!G.act(list[i]).ok) { cur = null; return null; }

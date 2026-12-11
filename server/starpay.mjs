@@ -215,6 +215,8 @@ const soloEarn = (game) => async ({ body, store, username, now, sign, getStatic 
 		const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), game, today), stars = Math.max(0, Math.min(cleared * E.STARS.PER_LEVEL + (won ? E.STARS.WIN : 0), UNVERIFIED_DAY * whole - had));
 		return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), [game]: { d: today, n: dayOf(row, game, today) + stars } }; row.unv = { ...(row.unv || {}), [game]: ((row.unv || {})[game] || 0) + 1 }; } };
 	}
+	// (a game may call a run practice by its record alone: Bubblebop's runs with a mod on)
+	if (E.practiceRun) { const why = E.practiceRun(acts); if (why) return no(why, 403); }
 	let S = null; try { S = E.replay(seed, acts); } catch (e) { S = null; }
 	if (!S) return no('that run does not replay');
 	const worth = E.starsFor(S);

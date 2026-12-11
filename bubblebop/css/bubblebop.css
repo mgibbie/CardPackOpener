@@ -161,3 +161,9 @@
 .bb-mods { display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
 .bb-modrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; border: 2px solid #8aa0ad; border-radius: 10px; padding: 8px; background: rgba(0, 0, 0, .18); }
 .bb-modrow .bal-btn { min-width: 64px; flex: none; }
+
+/* ---- the Mods menu: the mods, and the cards inside one ---- */
+.bb-modrow.is-on { border-color: #4bc292; } .bb-modrow.is-off { opacity: .55; }
+.bb-tabs { display: flex; flex-wrap: wrap; gap: 4px; } .bb-tabs .bal-btn { min-width: 0; padding: 2px 8px; font-size: 14px; }
+.bb-pageno { align-self: center; min-width: 60px; text-align: center; }
+.bb-modcards .bb-jtext small { max-height: 3.6em; overflow: hidden; }

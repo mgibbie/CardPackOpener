@@ -231,6 +231,10 @@ try {
 			BB.act(P, { t: 'next' }); for (let i = 0; i < 40 && step(PH, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
 			const pp = await api('stars-earn', { game: 'bubblebop', seed: sp, acts: P.acts }, tok.paybob);
 			A(BB.view(P).opts.pages === true && P.phase === 'lost' && pp.status === 200 && pp.paid === BB.starsFor(P) && pp.paid === BB.STARS.PER_LEVEL, 'Bubblebop with Pages on: the record says so, the server replays it with them and pays its ' + BB.starsFor(P) + ' stars', [P.phase, pp.status, pp.paid]);
+			// A RUN WITH A MOD ON IS PRACTICE (owner, 2026-12-11): its record's head names its mods, and the server pays nothing for it
+			// (it does not even try to replay it: the server carries no mod)
+			const sm = await seedOf('paybob', 'bubblebop'), modded = await api('stars-earn', { game: 'bubblebop', seed: sm, acts: 'vODBAAAB' }, tok.paybob), plainAfter = await api('stars-earn', { game: 'bubblebop', seed: sm, acts: 'vOA' }, tok.paybob);
+			A(modded.status === 403 && /practice/.test(modded.error) && plainAfter.status === 200 && plainAfter.paid === 0, 'Bubblebop with a mod on: the server calls the run practice and pays nothing (the seed is not used up by the refusal)', [modded.status, modded.error, plainAfter.status]);
 		}
 		// INKWELL AND SHADOW CIRCUIT ARE VERIFIED TOO (owner, 2026-12-10: "Yes, verify both"): the server reads the dictionary and the
 		// Pokemon data from the site and plays the run again. (The test hands the server its files: STATIC below.)

@@ -15,6 +15,7 @@
 import * as E from './solo.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
 import * as Prefs from './prefs.js';
+import './modsource.js';   // (Micatro's mods, handed to the engine: the server never loads this file)
 
 const W = E.W, H = E.H;
 let ctx = null;
@@ -321,8 +322,10 @@ function render(V) {
 			if (!can || (joker && !room)) b.disabled = true;
 			if (can && joker && !room) b.title = 'No room: there is no free joker slot';
 			if (c.pick) b.querySelector('.bb-price').textContent = 'Pick';
-			b.addEventListener('click', () => { if (c.pick) startPick('pack', i, c); else ctx.act({ t: 'take', i }); });
+			b.addEventListener('click', () => { if (c.pick) startPick('pack', i, c); else { const r = ctx.act({ t: 'take', i }); if (!r.ok && r.error) ctx.toast(r.error); } });
 			p.appendChild(b);
+			// (a mod's pack card may be kept in your card slots for later: Pokermon's Pocket packs)
+			if (c.keep && can) { const kb = btn(`Keep ${esc(c.name)}`, 'bal-grey b-keep', () => { const r = ctx.act({ t: 'keep', i }); if (!r.ok && r.error) ctx.toast(r.error); }); kb.dataset.i = i; p.appendChild(kb); }
 		});
 		if (can) p.appendChild(btn('Skip', 'bal-grey b-skip', () => ctx.act({ t: 'skip' })));
 		// (while bubbles are picked for one of its cards, the pack's list makes way for its board)
@@ -487,7 +490,13 @@ function jokersDialog(at = 0) {
 				ctx.closeModal(); startPick('cards', i, c);
 			}); u.dataset.i = i;
 			const s = btn(`Sell $${c.sell}`, 'bal-red b-sellc', () => { if (ctx.act({ t: 'sellc', i }).ok) again(0); }); s.dataset.sfx = 'coin'; s.dataset.i = i;
-			acts.appendChild(u); acts.appendChild(s);
+			acts.appendChild(u);
+			if (c.mod && !c.pick) {
+				// (a mod's card: on the joker you choose (it acts on the leftmost that fits otherwise), or on bubbles you pick)
+				if (js.length) { const oj = btn('On a joker', 'bal-purple b-use-joker', () => { ctx.closeModal(); chooseJoker(i, c); }); oj.dataset.i = i; acts.appendChild(oj); }
+				if (V.phase === 'play') { const ob = btn('On bubbles', 'bal-purple b-use-bubbles', () => { ctx.closeModal(); startPick('cards', i, { ...c, pick: { min: 1, max: 8 } }); }); ob.dataset.i = i; acts.appendChild(ob); }
+			}
+			acts.appendChild(s);
 		}
 		row.appendChild(acts); body.appendChild(row);
 	});
@@ -498,6 +507,14 @@ function jokersDialog(at = 0) {
 	// (start on the joker that was picked: its Sell button, or the first button there is)
 	const fs = [...body.querySelectorAll('[data-f]')].filter((b) => !b.disabled), want = body.querySelector(`.b-sell[data-i="${at}"]`), k = fs.indexOf(want);
 	if (k > 0) { ctx.ui.focus = k; ctx.applyFocus(); }
+}
+/** Which joker is a card used on? (A mod's Energy and Items act on a joker: the leftmost that fits, or the one chosen here.) */
+function chooseJoker(i, c) {
+	const V = ctx.V, body = h('div', 'bb-jdlg');
+	body.appendChild(h('p', 'bal-muted', esc(c.text)));
+	(V.jokers || []).forEach((j, at) => { const b = btn(`${at + 1}. ${esc(j.name)}`, 'bal-blue b-onjoker', () => { const r = ctx.act({ t: 'use', i, joker: at }); ctx.closeModal(); if (!r.ok && r.error) ctx.toast(r.error); else jokersDialog(at); }); b.dataset.j = at; body.appendChild(b); });
+	const foot = h('div', 'bal-modal-acts'); foot.appendChild(btn('Back', 'bal-orange bal-back', () => { ctx.closeModal(); jokersDialog(0); })); body.appendChild(foot);
+	ctx.modal('Use ' + c.name + ' on', body, { cls: 'bb-jmodal bb-onjoker' });
 }
 function action(a, info) {
 	const V = ctx.V;
@@ -525,21 +542,77 @@ function action(a, info) {
  */
 function modsMenu(k) {
 	const body = k.h('div', 'bb-mods'), p = Prefs.get();
-	body.appendChild(k.h('p', 'bal-muted', 'What your next runs are played with. A run already begun keeps what it began with.'));
+	const again = () => { k.closeModal(); modsMenu(k); };
+	body.appendChild(k.h('p', 'bal-muted', 'What your next runs are played with. A run already begun keeps what it began with. A run with a mod on is practice: it earns no stars.'));
+	const sw = (on, cls, label, fn) => { const b = k.btn(on ? 'On' : 'Off', (on ? 'bal-green' : 'bal-grey') + ' ' + cls, fn); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('aria-label', label); return b; };
 	const row = k.h('div', 'bb-modrow', `<div class="bb-jtext"><b>Pages</b><small>After you take a blind, pick 1 of 3 Pages: a kind of card gets an effect for that round, the blind's target shifts, and there may be a prize.</small></div>`);
-	const sw = k.btn(p.pages ? 'On' : 'Off', (p.pages ? 'bal-green' : 'bal-grey') + ' b-mod-pages', () => { Prefs.set({ pages: !Prefs.get().pages }); k.closeModal(); modsMenu(k); });
-	sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', p.pages ? 'true' : 'false'); sw.setAttribute('aria-label', 'Pages');
-	row.appendChild(sw); body.appendChild(row);
-	body.appendChild(k.h('p', 'bal-muted bb-modnote', 'Mods are coming to this list: Pokermon first.'));
+	row.appendChild(sw(p.pages, 'b-mod-pages', 'Pages', () => { Prefs.set({ pages: !Prefs.get().pages }); again(); }));
+	body.appendChild(row);
+	// THE MODS (owner, 2026-12-11: "turn on a mod but then also go into it and turn off a specific joker or consumable"): the
+	// ones adapted for the board. A mod that needs another turns it on with it; turning one off turns off those that need it.
+	for (const m of E.modList().filter((x) => ADAPTED.includes(x.id))) {
+		const on = p.mods.includes(m.id), offN = (p.off[m.id] || []).length;
+		const r = k.h('div', 'bb-modrow' + (on ? ' is-on' : ''), `<div class="bb-jtext"><b>${k.esc(m.name)}</b><small>${k.esc(m.description)}</small><small class="bal-muted">${k.esc(m.by)}${m.size ? ' · ' + k.esc(m.size) : ''}${m.requires.length ? ' · needs ' + m.requires.map((x) => k.esc((E.modList().find((y) => y.id === x) || { name: x }).name)).join(', ') : ''}${on && offN ? ' · ' + offN + ' switched off' : ''}</small></div>`);
+		const acts = k.h('div', 'bb-jacts');
+		if (on) { const c = k.btn('Cards', 'bal-blue b-mod-cards', () => { k.closeModal(); modCards(k, m, 0, 0); }); c.dataset.mod = m.id; acts.appendChild(c); }
+		const t = sw(on, 'b-mod', m.name, async () => {
+			const cur = Prefs.get().mods.slice();
+			if (on) { const drop = new Set([m.id]); let grew = true; while (grew) { grew = false; for (const x of E.modList()) if (cur.includes(x.id) && !drop.has(x.id) && x.requires.some((q) => drop.has(q))) { drop.add(x.id); grew = true; } } Prefs.set({ mods: cur.filter((x) => !drop.has(x)) }); again(); return; }
+			t.textContent = 'Loading…'; t.disabled = true;
+			try { const got = await E.loadMods([m.id]); Prefs.set({ mods: [...new Set([...cur, ...got])] }); } catch (e) { k.toast('That mod could not be loaded: try again'); }
+			again();
+		});
+		t.dataset.mod = m.id; acts.appendChild(t); r.appendChild(acts); body.appendChild(r);
+	}
 	const foot = k.h('div', 'bal-modal-acts'); foot.appendChild(k.btn('Back', 'bal-orange bal-back', () => k.closeModal())); body.appendChild(foot);
 	k.modal('Mods', body, { cls: 'bb-modsmodal' });
 }
+/** The mods adapted for the board so far (Plans/BUBBLEBOP_MODS_PLAN.md: the Pokermon family first). */
+const ADAPTED = ['pokermon', 'nacho', 'pokermonplus'];
+const PER = 8, catalogs = {};
+/**
+ * INSIDE A MOD: its jokers and its consumables, a kind at a time, a page at a time, each with its words for the board and
+ * a switch. A card switched off is not sold, dealt from a pack or made by another card in your runs to come.
+ */
+function modCards(k, m, kindAt, pageAt) {
+	const cat = catalogs[m.id] || (catalogs[m.id] = E.modCatalog(m.id));
+	const kinds = [...new Set(cat.map((c) => c.set))], kind = kinds[Math.max(0, Math.min(kindAt, kinds.length - 1))];
+	const list = cat.filter((c) => c.set === kind), pages = Math.max(1, Math.ceil(list.length / PER)), at = Math.max(0, Math.min(pageAt, pages - 1));
+	const off = new Set(Prefs.get().off[m.id] || []);
+	const save = () => Prefs.set({ off: { ...Prefs.get().off, [m.id]: [...off] } });
+	const go = (ki, pi) => { k.closeModal(); modCards(k, m, ki, pi); };
+	const body = k.h('div', 'bb-mods bb-modcards');
+	const tabs = k.h('div', 'bb-tabs'); kinds.forEach((x, i) => { const n = cat.filter((c) => c.set === x), b = k.btn(`${k.esc(x)} <span class="bal-muted">${n.filter((c) => !off.has(c.key)).length}/${n.length}</span>`, (x === kind ? 'bal-blue' : 'bal-grey') + ' b-kind', () => go(i, 0)); b.dataset.kind = x; tabs.appendChild(b); }); body.appendChild(tabs);
+	list.slice(at * PER, at * PER + PER).forEach((c) => {
+		const on = !off.has(c.key), r = k.h('div', 'bb-modrow b-card-row' + (on ? '' : ' is-off'), `<div class="bb-jtext"><b>${k.esc(c.name)}</b><small>${k.esc(c.text)}</small></div>`);
+		const b = k.btn(on ? 'On' : 'Off', (on ? 'bal-green' : 'bal-grey') + ' b-card-sw', () => { if (on) off.add(c.key); else off.delete(c.key); save(); go(kindAt, at); });
+		b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('aria-label', c.name); b.dataset.key = c.key;
+		r.appendChild(b); body.appendChild(r);
+	});
+	const nav = k.h('div', 'bal-modal-acts');
+	const prev = k.btn('◀', 'bal-grey b-cards-prev', () => go(kindAt, at - 1)), next = k.btn('▶', 'bal-grey b-cards-next', () => go(kindAt, at + 1)); prev.disabled = at <= 0; next.disabled = at >= pages - 1; prev.setAttribute('aria-label', 'Previous page'); next.setAttribute('aria-label', 'Next page');
+	nav.append(prev, k.h('span', 'bb-pageno', `${at + 1} / ${pages}`), next);
+	nav.appendChild(k.btn('All on', 'bal-green b-all-on', () => { list.forEach((c) => off.delete(c.key)); save(); go(kindAt, at); }));
+	nav.appendChild(k.btn('All off', 'bal-red b-all-off', () => { list.forEach((c) => off.add(c.key)); save(); go(kindAt, at); }));
+	nav.appendChild(k.btn('Back', 'bal-orange bal-back', () => { k.closeModal(); modsMenu(k); }));
+	body.appendChild(nav);
+	k.modal(m.name, body, { cls: 'bb-modsmodal bb-cardsmodal' });
+}
 await Prefs.load();
+// (the mods a run needs are loaded before anything is begun or replayed: the player's own, those of a replay link, and
+// those of a run kept on this device)
+{
+	const want = new Set(Prefs.get().mods.filter((id) => ADAPTED.includes(id)));
+	try { const rp = new URLSearchParams(location.search).get('replay'); if (rp && rp.includes('.')) E.modsOf(rp.slice(rp.indexOf('.') + 1)).forEach((id) => want.add(id)); } catch (e) { /* no link */ }
+	try { const kept = localStorage.getItem('magepunk_bubblebop_v1'), m = kept && kept.match(/"acts":"([A-Za-z0-9_-]*)"/); if (m) E.modsOf(m[1]).forEach((id) => want.add(id)); } catch (e) { /* no kept run */ }
+	if (want.size) { try { await E.loadMods([...want]); } catch (e) { /* offline: the player's runs begin without the mods that did not load */ } }
+}
+
 ctx = await startSolo({
 	id: 'bubblebop', name: 'Bubblebop', tagline: 'Draw a path of bubbles. Pop a poker hand.',
 	publish: 'publish-bubblebop', state: 'bubblebop-state',
 	// (a new run begins with what the player's Mods menu says)
-	E: { ...E, create: (seed, rev, opts) => E.create(seed, rev, opts || Prefs.runOpts()) },
+	E: { ...E, create: (seed, rev, opts) => E.create(seed, rev, opts || Prefs.runOpts(E.modsLoaded())) },
 	menuExtra: (k) => k.btn('Mods', 'bal-grey b-mods', () => modsMenu(k)),
 	howTo: () => `
 		<li>The board is ${W} by ${H} bubbles, each a card from one 52-card deck. Three cards wait in the draw pile.</li>
