@@ -14,6 +14,7 @@
 //   ?spectate=<user> and ?replay=<seed>.<actions> draw the same board from the engine's view, read-only
 import * as E from './solo.js';
 import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
+import * as Prefs from './prefs.js';
 
 const W = E.W, H = E.H;
 let ctx = null;
@@ -242,7 +243,7 @@ function render(V) {
 	// ---- left: the blind, the score, what is left
 	el.left.innerHTML = '';
 	const target = V.blind.chips || 0;
-	el.left.appendChild(h('div', 'bal-panel', `<div class="bb-blind ${V.blind.boss ? 'is-boss' : ''}" id="bb-blind">${esc(V.blind.name || 'Next blind')}</div>
+	el.left.appendChild(h('div', 'bal-panel', `<div class="bb-blind ${V.blind.boss ? 'is-boss' : ''}" id="bb-blind">${esc(V.blind.name || 'Next blind')}</div>${V.page ? `<div class="bb-pagenote" id="bb-page"><b>${esc(V.page.name)}</b> ${V.page.lines.map(esc).join(' · ')}</div>` : ''}
 		${stat('Ante', 'bb-ante', `${V.ante}<span class="bal-muted">/${V.antes}</span>`)}
 		${stat('Target', 'bb-target', target ? E.fmt(target) : '—', 'bal-t-attn')}
 		${stat('Score', 'bb-score', E.fmt(V.score))}
@@ -277,6 +278,32 @@ function render(V) {
 		if (V.boss && V.boss.name && !V.blind.boss) p.appendChild(h('p', 'bal-muted bb-bossnote', `Boss of this ante: <b>${esc(V.boss.name)}</b>`));
 		if (can && V.boss && V.boss.reroll != null) { const r = btn(`Reroll the boss <span class="bb-price">$${V.boss.reroll}</span>`, 'bal-red b-bossreroll', () => ctx.act({ t: 'boss' })); r.dataset.sfx = 'coin'; if (V.dollars < V.boss.reroll) r.disabled = true; p.appendChild(r); }
 		el.mid.appendChild(p);
+	} else if (V.phase === 'pages') {
+		const p = h('div', 'bal-panel bb-card bb-shop bb-pages');
+		p.appendChild(h('div', 'bal-h3', 'Pick a Page'));
+		p.appendChild(h('p', 'bal-muted', 'One of these is in force for this blind.'));
+		(V.pages || []).forEach((g, i) => {
+			const b = h('button', 'bb-offer b-page t' + g.tier, `<span><b>${esc(g.name)}</b>${g.lines.map((l) => `<small>${esc(l)}</small>`).join('')}</span>`);
+			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i;
+			if (!can) b.disabled = true;
+			b.addEventListener('click', () => ctx.act({ t: 'page', i }));
+			p.appendChild(b);
+		});
+		el.mid.appendChild(p);
+	} else if (V.phase === 'cut') {
+		const p = h('div', 'bal-panel bb-card bb-cut'), k = V.cut || { n: 0, cards: [] };
+		p.appendChild(h('div', 'bal-h3', 'Your prize: remove a card'));
+		p.appendChild(h('p', 'bal-muted', `Pick ${k.n === 1 ? 'a card' : k.n + ' cards'} of your deck to remove for good.`));
+		const grid = h('div', 'bb-cutgrid');
+		k.cards.forEach((c, i) => {
+			const [glyph, s] = SUIT[c.suit] || ['?', 'x'], stone = c.enh === 'Stone Card';
+			const b = h('button', 'bb-cutcard b-cut s-' + s, stone ? 'Stone' : `${rankOf(c)}${glyph}`);
+			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i; b.setAttribute('aria-label', stone ? 'Stone card' : `${c.rank} of ${c.suit}`);
+			if (!can) b.disabled = true;
+			b.addEventListener('click', () => ctx.act({ t: 'cut', i }));
+			grid.appendChild(b);
+		});
+		p.appendChild(grid); el.mid.appendChild(p);
 	} else if (V.phase === 'eval') {
 		const p = h('div', 'bal-panel bb-card');
 		p.appendChild(h('div', 'bal-h3', esc(V.blind.name) + ' beaten'));
@@ -342,7 +369,7 @@ function render(V) {
 		el.mid.appendChild(p);
 	}
 	// ---- the board: during a blind (and at a run's end); and under an open pack that dealt one to pick from
-	if (!['blind', 'eval', 'shop', 'pack'].includes(V.phase) || (V.phase === 'pack' && V.board.some((col) => col.some(Boolean)))) {
+	if (!['blind', 'eval', 'shop', 'pack', 'pages', 'cut'].includes(V.phase) || (V.phase === 'pack' && V.board.some((col) => col.some(Boolean)))) {
 		el.say = h('div', 'bb-say'); el.mid.appendChild(el.say);
 		const board = h('div', 'bb-board'); el.board = board;
 		if (tool && tool !== 'card') board.classList.add('has-item', 'item-' + tool);
@@ -492,10 +519,28 @@ function action(a, info) {
 	return false;
 }
 
+/**
+ * THE MODS MENU (Plans/BUBBLEBOP_MODS_PLAN.md). Its frame: the list of what can be switched for the runs to come. For now
+ * that is Pages; the mods themselves join this list. The choices are the player's (prefs.js: on the account).
+ */
+function modsMenu(k) {
+	const body = k.h('div', 'bb-mods'), p = Prefs.get();
+	body.appendChild(k.h('p', 'bal-muted', 'What your next runs are played with. A run already begun keeps what it began with.'));
+	const row = k.h('div', 'bb-modrow', `<div class="bb-jtext"><b>Pages</b><small>After you take a blind, pick 1 of 3 Pages: a kind of card gets an effect for that round, the blind's target shifts, and there may be a prize.</small></div>`);
+	const sw = k.btn(p.pages ? 'On' : 'Off', (p.pages ? 'bal-green' : 'bal-grey') + ' b-mod-pages', () => { Prefs.set({ pages: !Prefs.get().pages }); k.closeModal(); modsMenu(k); });
+	sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', p.pages ? 'true' : 'false'); sw.setAttribute('aria-label', 'Pages');
+	row.appendChild(sw); body.appendChild(row);
+	body.appendChild(k.h('p', 'bal-muted bb-modnote', 'Mods are coming to this list: Pokermon first.'));
+	const foot = k.h('div', 'bal-modal-acts'); foot.appendChild(k.btn('Back', 'bal-orange bal-back', () => k.closeModal())); body.appendChild(foot);
+	k.modal('Mods', body, { cls: 'bb-modsmodal' });
+}
+await Prefs.load();
 ctx = await startSolo({
 	id: 'bubblebop', name: 'Bubblebop', tagline: 'Draw a path of bubbles. Pop a poker hand.',
 	publish: 'publish-bubblebop', state: 'bubblebop-state',
-	E,
+	// (a new run begins with what the player's Mods menu says)
+	E: { ...E, create: (seed, rev, opts) => E.create(seed, rev, opts || Prefs.runOpts()) },
+	menuExtra: (k) => k.btn('Mods', 'bal-grey b-mods', () => modsMenu(k)),
 	howTo: () => `
 		<li>The board is ${W} by ${H} bubbles, each a card from one 52-card deck. Three cards wait in the draw pile.</li>
 		<li>Draw a path of 1 to 5 bubbles that touch, side by side or diagonally. The path is a poker hand, scored <span class="bal-t-blue">Chips</span> x <span class="bal-t-red">Mult</span> as in Balatro.</li>
@@ -508,6 +553,7 @@ ctx = await startSolo({
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
 		<li>With <b>Shortcut</b>, once in a path you may jump over one bubble in a straight line: tap (or move the cursor to) the bubble 2 away.</li>
 		<li>Some jokers make chains longer than 5. The best 5 bubbles of a long chain are the hand; the others pop with it, unscored (with Splash, they score too).</li>
+		<li><b>Pages</b> (on unless you turn them off under Mods): after you take a blind you may be shown 3 Pages and must pick one. A Page gives a kind of card an effect for that round, shifts the blind's target, and may carry a prize.</li>
 		<li>A Small or Big Blind may be <b>skipped</b> for its <b>tag</b> (a free pack, a free joker, money). A skipped blind earns no stars.</li>
 		<li>A <b>voucher</b> in the shop lasts the whole run (more hands, more Bombs, a longer chain, a bigger shop).</li>
 		<li>Your <b>inventory</b> is under the board. Pick an item and the cursor becomes it: a <b>Magnet</b> swaps two bubbles that touch; a <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. What you own of each item comes back every blind (1 Bomb and 2 Magnets to start). The shop sells an item for the next blind only, or one to keep.</li>

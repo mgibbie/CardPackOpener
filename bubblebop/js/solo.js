@@ -32,9 +32,10 @@ function on(S) {
 	cur = S; return true;
 }
 /** A new run. (`rev`: the rules it is begun under, for the tests of earlier rules; a run is begun under the newest.) */
-export function create(seed, rev) {
+/** `opts`: the run's switches ({ pages }): what the player's Mods menu says. None given: none on. */
+export function create(seed, rev, opts) {
 	const s = cleanSeed(seed) || 'bubblebop';
-	G.newGame(s, rev || RULES_REV);
+	G.newGame(s, rev || RULES_REV, opts || null);
 	cur = sync({ seed: s, acts: '', phase: 'blind', level: 1, total: 0, beaten: 0, run: 'bb' + hash(s) });
 	return cur;
 }
@@ -68,7 +69,7 @@ export function replay(seed, acts, upTo = Infinity) {
 	const s = cleanSeed(seed);
 	if (!s || s !== String(seed) || typeof acts !== 'string' || acts.length > ACTS_MAX) return null;
 	const list = G.decode(acts); if (!list) return null;
-	G.newGame(s, list.rev);   // (the rules the run was begun under: its record says)
+	G.newGame(s, list.rev, list.opts);   // (the rules and the switches the run was begun under: its record says)
 	const S = { seed: s, acts: '', phase: 'blind', level: 1, total: 0, beaten: 0, run: 'bb' + hash(s) };
 	cur = S;
 	for (let i = 0; i < list.length && i < upTo; i++) if (!G.act(list[i]).ok) { cur = null; return null; }

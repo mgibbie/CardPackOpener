@@ -70,22 +70,19 @@ glossary is not enough: the last column says why, and the owner decides).
 The tables are written by `tools/bubblebop_mods_table.mjs` from the mods' own data, so they are every card the mods
 hold, and they are rewritten when a ruling changes the rules of the tool.
 
-### Proposed rulings (awaiting the owner)
-
-The jokers of table A fall into five groups. What is proposed for each:
+### The rulings (owner, 2026-12-11)
 
 1. **"Cards drawn"** (Spearow, Lugia, Klink, Taillow, Swablu, Mega Clefable, Nuzleaf, Qwilfish and their lines): a card is
-   drawn when its bubble is **dealt onto the board or drops in**. A blind's deal of 49 counts, so "every 40 cards drawn"
-   comes round about once a blind, close to Balatro's pace.
+   drawn only when its bubble **drops in after the deal**. The opening deal of a blind does not count.
 2. **"When the first hand is drawn" / "when the round begins, add to your hand"** (Castform, Sylveon): when the board is
-   dealt; a card added is dropped onto the board, as Certificate's is.
-3. **"Leftmost / rightmost card held in hand"** (Mr. Mime, Dreepy, Bagon, Shelgon): the ring bubble furthest left
-   (lowest column, then lowest row), or furthest right.
-4. **"Draws 1 extra card"** (Cottonee, Minccino): +1 chain length instead: for the first chain of each round (Cottonee),
-   or from a Bomb used until your next chain (Minccino).
-5. **Beartic's Freeze** ("the leftmost card held stays in your hand into the next round"): the leftmost ring bubble of
-   the round's last chain is frozen: it is dealt onto the next board for certain, and gives X1.5 Mult while it is in
-   the ring.
+   dealt; a card added drops onto the board, as Certificate's does.
+3. **"Leftmost / rightmost card held in hand"** (Mr. Mime, Dreepy, Bagon, Shelgon, Beartic): the ring bubble **furthest
+   left on the board** (lowest column, then lowest row), or furthest right. Beartic's frozen bubble is dealt onto the
+   next board for certain.
+4. **"Draws 1 extra card"** (Cottonee, Minccino): **+1 chain length** instead: for the first chain of each round
+   (Cottonee), or from a Bomb used until your next chain (Minccino).
+5. **The cards mapped by the glossary and the unchanged ones are approved** as the tables word them. The owner names any
+   single card to change.
 
 <!-- tables:begin (tools/bubblebop_mods_table.mjs writes between these lines) -->
 

@@ -274,6 +274,8 @@ export async function startSolo(G) {
 		m.appendChild(btn('New Run', 'bal-lg ' + (saved ? 'bal-orange' : 'bal-blue') + ' b-new', () => (saved ? confirmNew() : newRun())));
 		m.appendChild(btn('Replays', 'bal-green b-replays', () => replaysList()));
 		m.appendChild(btn('How to Play', 'bal-purple b-howto', () => howTo()));
+		// (a game may add buttons of its own to its menu: Bubblebop's Mods)
+		if (MODE === 'normal' && G.menuExtra) for (const b of [].concat(G.menuExtra({ h, btn, esc, modal, closeModal, toast, sfx, keyLabel, rebuild: build }) || [])) m.appendChild(b);
 		m.appendChild(soundBtn());
 		const st = SV.stats();
 		m.appendChild(h('p', '', `★ <span class="bal-t-gold" id="sr-stars">${Stars.stars()}</span> in your star wallet`));

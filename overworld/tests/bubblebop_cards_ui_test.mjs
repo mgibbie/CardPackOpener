@@ -9,6 +9,7 @@ import { step } from './bubblebop_lib.mjs';
 
 const PORT = 9869;
 const T = counter(), A = T.A;
+const openBB = (b, p, id, q, o = {}) => openGame(b, p, id, q, { ...o, storage: { magepunk_bubblebop_mods_v1: JSON.stringify({ pages: false, mods: [], off: {} }), ...(o.storage || {}) } });   // (these checks were written before Pages: they play with the Mods menu's Pages switch off)
 const server = await guestServer(PORT);
 const browser = await launch();
 const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__bubblebop, ...args)'), args);
@@ -55,7 +56,7 @@ try {
 	// ================= planets and booster packs, with each control =================
 	for (const how of ['mouse', 'key', 'pad', 'touch']) {
 		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': planets and packs';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
 		// (the test's money, and rerolls until the shop holds a planet: the shop is what is being tried)
@@ -109,7 +110,7 @@ try {
 	A(!!arc, 'a seed whose first shop sells an Arcana pack with a tarot that changes cards', arc);
 	for (const how of ['mouse', 'key', 'pad', 'touch']) {
 		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': tarots';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=' + arc.seed, { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=' + arc.seed, { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		await G(t, (g) => { g.act({ t: 'blind' }); });
 		// (the test hands the run The Magician and Death)
@@ -165,7 +166,7 @@ try {
 	// ================= spectrals: one bubble picked; a random 3 x 3 of the board =================
 	for (const how of ['mouse', 'touch', 'key']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': spectrals';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=sp-1', { vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=sp-1', { vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		await G(t, (g) => { g.act({ t: 'blind' }); });
 		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'), Eng = await import('/bubblebop/js/engine.js'), g = Eng._G(); for (const k of ['c_deja_vu', 'c_sigil']) { const c = C.create_card('Spectral', g.consumeables, null, null, null, null, k); c.add_to_deck(); g.consumeables.emplace(c); } C.E_MANAGER.flush(); window.__bubblebop.refresh(); });

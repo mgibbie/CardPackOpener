@@ -29,7 +29,7 @@ try {
 		const r2 = E.act(S, { t: 'pass' }), v3 = E.view(S), r3 = E.act(S, { t: 'pass' });
 		A(r2.ok && S.level === 3 && v3.slot === 'Boss' && v3.tag === null && !r3.ok && /boss/.test(r3.error) && E.act(S, { t: 'blind' }).ok && S.phase === 'play', 'the Big Blind is skipped too; the boss cannot be: it has no tag, and must be played', [v3.slot, r3]);
 		const R = E.replay(S.seed, S.acts);
-		A(R && R.level === 3 && JSON.stringify(E.view(R).board) === JSON.stringify(E.view(S).board) && /^v.KKB$/.test(S.acts), 'the skips are in the record, which replays to the same board', S.acts);
+		A(R && R.level === 3 && JSON.stringify(E.view(R).board) === JSON.stringify(E.view(S).board) && /^v..KKB$/.test(S.acts), 'the skips are in the record, which replays to the same board', S.acts);
 	}
 
 	// ---- what tags do

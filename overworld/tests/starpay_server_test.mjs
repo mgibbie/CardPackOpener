@@ -225,6 +225,12 @@ try {
 			const forged = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts + 'cncncncn' }, tok.paybob), typed = await api('stars-earn', { game: 'bubblebop', seed: 'typed', acts: R.acts }, tok.paybob);
 			const paid = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts }, tok.paybob), again = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts }, tok.paybob);
 			A(R.phase === 'lost' && worth === BB.STARS.PER_LEVEL && forged.status === 400 && typed.status === 403 && paid.status === 200 && paid.paid === worth && again.paid === 0 && again.already, 'Bubblebop: a run that beat one blind is paid its ' + worth + ' stars once, from its record replayed on the server; a record with blinds added that were never beaten is refused; a typed seed is practice', [R.phase, worth, forged.status, typed.status, paid.paid, again.paid]);
+			// A RUN WITH PAGES ON is paid the same way: Pages are a rule of the engine the server has, and the run's record says they are on
+			const sp = await seedOf('paybob', 'bubblebop'), P = BB.create(sp, undefined, { pages: true }), PH = nodeHook(BB, P);
+			for (let i = 0; i < 40 && step(PH, 'best') !== 'shop'; i++) { /* the Small Blind (a Page picked if it offers them) */ }
+			BB.act(P, { t: 'next' }); for (let i = 0; i < 40 && step(PH, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
+			const pp = await api('stars-earn', { game: 'bubblebop', seed: sp, acts: P.acts }, tok.paybob);
+			A(BB.view(P).opts.pages === true && P.phase === 'lost' && pp.status === 200 && pp.paid === BB.starsFor(P) && pp.paid === BB.STARS.PER_LEVEL, 'Bubblebop with Pages on: the record says so, the server replays it with them and pays its ' + BB.starsFor(P) + ' stars', [P.phase, pp.status, pp.paid]);
 		}
 		// INKWELL AND SHADOW CIRCUIT ARE VERIFIED TOO (owner, 2026-12-10: "Yes, verify both"): the server reads the dictionary and the
 		// Pokemon data from the site and plays the run again. (The test hands the server its files: STATIC below.)
