@@ -37,6 +37,7 @@ function on(S) {
 export const loadMods = (ids) => G.loadMods(ids);
 /** A loaded mod's cards, for the Mods menu. (The engine reads them from a throwaway run: the run in hand is rebuilt from its record when next used.) */
 export function modCatalog(id) { const out = G.modCatalog(id); cur = null; return out; }
+export const DECKS = G.DECKS, DEFAULT_DECK = G.DEFAULT_DECK, decksFor = (mods) => G.decksFor(mods);
 export const modList = () => G.modList(), modsLoaded = () => G.modsLoaded(), modCards = (id) => G.modCards(id);
 /**
  * A RUN WITH A MOD ON IS PRACTICE (owner, 2026-12-11): it pays no stars. -> why, or '' for a run that may be paid. The
