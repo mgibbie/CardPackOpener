@@ -323,8 +323,8 @@ board** where Balatro picks cards in hand.
   a Bomb clears the bubble.
 - **Vouchers**: the shop ones (Overstock, Clearance Sale, Hone, Reroll Surplus, Crystal Ball, Telescope, Tarot and
   Planet Merchant, Seed Money, Magic Trick, Hieroglyph, Director's Cut, Blank, Antimatter and their upgrades) are
-  unchanged. **Grabber / Nacho Tong**: +1 hand each round. **Wasteful / Recyclomancy**: +1 tool charge each round.
-  **Paint Brush / Palette**: +1 chain length. **Petroglyph**: -1 ante, -1 tool charge.
+  unchanged. **Grabber / Nacho Tong**: +1 hand each round. **Wasteful / Recyclomancy**: +1 Bomb each round.
+  **Paint Brush / Palette**: +1 chain length. **Petroglyph**: -1 ante, -1 Bomb each round.
 - **Boss blinds** use the same glossary: The Hook discards 2 random ring bubbles per chain; The Manacle is -1 chain
   length; The Water starts with 0 tool charges; The Psychic needs a chain of exactly 5; suit and face debuffs apply
   to bubbles. A ring bubble that a boss discards (The Hook) is gone for the blind, like a popped one.
@@ -380,6 +380,10 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    "the cards in your hand" act on a random 3 x 3 of the board (a bubble the seed picks, and the bubbles round it).
    Sixth Sense, Seance and Perkeo join the jokers (148 live; Diet Cola and Throwback wait for tags and skips).
 4. **Vouchers**, and the tags and skips that go with them.
+   **Part 1, vouchers**: the shop's voucher is for sale ($10, one an ante); the ones that speak of discards and hand
+   size follow the glossary (Wasteful and Recyclomancy: +1 Bomb each round; Paint Brush and Palette: +1 chain length;
+   Petroglyph: -1 Bomb); Director's Cut and Retcon reroll the ante's boss from the blind screen; with Magic Trick a
+   playing card in the shop joins the deck. Part 2: skipping a blind for its tag, with Diet Cola and Throwback.
 
 After stage 1 the blind targets are tuned with a bot that plays whole runs (as `tools/runmode-sim.mjs` does for
 Lorequest), because diagonal paths change how easy each hand is.

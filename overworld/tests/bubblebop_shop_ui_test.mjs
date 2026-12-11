@@ -165,6 +165,33 @@ try {
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}
+	// ================= a voucher bought; the boss rerolled =================
+	for (const how of ['mouse', 'touch', 'key', 'pad']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only', pad: 'controller only' }[how] + ': vouchers';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=vo-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
+		// (the test's money; and Director's Cut on the shelf, so the boss reroll can be tried after it)
+		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), C = await import('/micatro/js/engine/core.js'), g = Eng._G(); for (const c of g.shop_vouchers.cards.slice()) g.shop_vouchers.remove_card(c); g.shop_vouchers.emplace(C.create_card('Voucher', g.shop_vouchers, null, null, null, null, 'v_directors_cut')); C.E_MANAGER.flush(); g.GAME.dollars = 40; window.__bubblebop.refresh(); });
+		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 18; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
+		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
+		A(await t.ev(() => { const b = document.querySelector('.b-voucher'); return !!b && /Director's Cut/.test(b.textContent) && /Voucher/.test(b.querySelector('.bb-set').textContent) && /Reroll Boss Blind/.test(b.querySelector('small').textContent) && /\$10/.test(b.textContent); }), `${tag}: the shop shows its voucher: its name, marked Voucher, what it does, $10`);
+		await go('.b-voucher[data-i="0"]');
+		let v = await G(t, (g) => g.view());
+		A(v.dollars === 30 && v.owned.length === 1 && v.owned[0].key === 'v_directors_cut' && !(await t.has('.b-voucher')), `${tag}: it is bought ($10) and gone from the shelf`, [v.dollars, v.owned]);
+		if (how === 'mouse' || how === 'touch') await go('.b-jokers'); else await t.press('prev', how);
+		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev(() => /Director's Cut/.test(document.querySelector('.bb-owned').textContent)), `${tag}: the Jokers dialog lists the vouchers the run has`);
+		if (how === 'mouse' || how === 'touch') await go('.bb-jmodal .bal-back'); else await t.press('cancel', how);
+		await go('.b-next');
+		v = await G(t, (g) => g.view());
+		const boss0 = v.boss.name;
+		A(v.phase === 'blind' && v.boss.reroll === 10 && await t.ev((n) => document.querySelector('.bb-bossnote').textContent.includes(n) && /\$10/.test(document.querySelector('.b-bossreroll').textContent), boss0), `${tag}: before the Big Blind the card names the ante's boss (${boss0}) and offers to reroll it for $10`);
+		await go('.b-bossreroll');
+		v = await G(t, (g) => g.view());
+		A(v.boss.name !== boss0 && v.dollars === 20 && v.boss.reroll === null && await t.ev((n) => document.querySelector('.bb-bossnote').textContent.includes(n) && !document.querySelector('.b-bossreroll'), v.boss.name), `${tag}: the boss is rerolled (${v.boss.name}); once an ante, so the offer is gone`, [v.boss, v.dollars]);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
 } catch (e) { A(false, 'the suite threw', e && e.stack); }
 finally { await browser.close(); server.close(); }
 T.done();
