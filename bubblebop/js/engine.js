@@ -31,13 +31,14 @@
 //                                                cards is used on the bubbles of `cells`, in the order picked)
 //           { t: 'sellc', i }                    sell your consumable i
 //           { t: 'pack', i }                     buy and open the shop's booster pack i
+//           { t: 'pass' }                        skip the Small or Big Blind on offer, for its tag
 //           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
 import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
 import { registerMod } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
-import { describe } from '../../micatro/js/engine/describe.js';
+import { describe, describeTag } from '../../micatro/js/engine/describe.js';
 import { JOKERS, liveAt } from './jokers.js';
 
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER. From revision 3 a record begins with 'v' and its revision; a record with no
@@ -54,7 +55,8 @@ import { JOKERS, liveAt } from './jokers.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 9, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+export const RULES_REV = 10, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10;
+//  10: TAGS (stage 4, part 2): a Small or Big Blind may be skipped for its tag   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -488,7 +490,7 @@ function doPack(a) {
 	if (phaseNow() !== 'pack') return fail('the pack did not open');
 	// AN ARCANA PACK DEALS A BOARD TO PICK FROM (as Balatro draws a hand when one is opened): the tarots in it that change
 	// cards are used on its bubbles. The board goes back into the deck when the pack closes.
-	if (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK) { refill('pack'); R.packBoard = true; }
+	packOpened();
 	evt({ t: 'pack', key: c.config.center.key });
 	return { ok: true };
 }
@@ -504,8 +506,25 @@ function doTake(a) {
 	evt({ t: 'take', key: c.config.center.key });
 	return { ok: true };
 }
-/** The pack has closed: the board it dealt to pick from goes back into the deck. */
-function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } }
+/** The pack has closed: the board it dealt to pick from goes back into the deck. (Or another pack has opened in its place: a tag's.) */
+function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } packOpened(); }
+/** A pack of tarots or spectrals is open and has no board yet: it is dealt one. */
+function packOpened() { if (phaseNow() === 'pack' && !R.packBoard && (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK)) { refill('pack'); R.packBoard = true; } }
+/**
+ * SKIP THE BLIND ON OFFER FOR ITS TAG (Balatro's skip: the Small and the Big Blind, never the boss). A skipped blind is
+ * not beaten: it earns no stars. Some tags open a booster pack at once.
+ */
+function doPass() {
+	if (phaseNow() !== 'blind' || R.rev < REV_TAGS) return fail('there is no blind to skip');
+	if (G.GAME.blind_on_deck === 'Boss') return fail('the boss cannot be skipped');
+	const key = (G.GAME.round_resets.blind_tags || {})[G.GAME.blind_on_deck];
+	const r = mAct({ type: 'skip_blind' });
+	if (!r.ok) return fail(r.error);
+	R.passed = (R.passed | 0) + 1;
+	packOpened();
+	evt({ t: 'pass', tag: key || null });
+	return { ok: true };
+}
 function doSkip() {
 	if (phaseNow() !== 'pack') return fail('no pack is open');
 	const r = mAct({ type: 'skip_booster' });
@@ -594,6 +613,7 @@ function encode(a) {
 	if (a.t === 'skip') return 'x';
 	if (a.t === 'voucher') return 'w' + A64[a.i | 0];
 	if (a.t === 'boss') return 'q';
+	if (a.t === 'pass') return 'K';
 	return '';
 }
 /** A record -> its actions, or null if it is not one. */
@@ -611,6 +631,7 @@ export function decode(acts) {
 		else if (ch === 'r') out.push({ t: 'reroll' });
 		else if (ch === 'x') out.push({ t: 'skip' });
 		else if (ch === 'q') out.push({ t: 'boss' });
+		else if (ch === 'K') out.push({ t: 'pass' });
 		else if (ch === 'w') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'voucher', i }); }
 		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') {
 			const i = A64.indexOf(acts[k++]); if (i < 0) return null;
@@ -637,7 +658,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
@@ -652,6 +673,8 @@ const plain = (lines) => (lines || []).map((l) => String(l).replace(/\{[^}]*\}/g
  * A joker as it is seen: its name, what it says ON THE BOARD (a joker mapped or reworked for the grid says its own text,
  * with Micatro's "(Currently ...)" count after it), and its price to buy or to sell.
  */
+/** A tag as it is seen (a key, or one held): its name and its words, with a Bomb for a discard and chain length for hand size. */
+function tagOf(t) { let d = null; try { d = describeTag(t); } catch (e) { d = null; } const key = typeof t === 'string' ? t : t.key; return { key, name: (d && d.name) || key, text: plain((d && d.lines) || []).replace(/unused discard/gi, 'unused Bomb').replace(/hand size/gi, 'chain length') }; }
 /** A card's edition by its name: foil, holo, polychrome or negative. */
 const editionOf = (c) => c.edition.type || ['foil', 'holo', 'polychrome', 'negative'].find((k) => c.edition[k]) || Object.keys(c.edition)[0];
 /** The cards whose words are written for the board (the rest say Micatro's own, with "bubbles" for the cards picked). */
@@ -711,6 +734,9 @@ export function view() {
 		// (the shop's card slots: jokers, and from revision 5 planets; `set` says which. Its packs; the pack that is open.)
 		shopJokers: ph === 'shop' ? G.shop_jokers.cards.map(jokerOf) : null,
 		// (the shop's voucher; the vouchers the run has redeemed; the boss to come this ante, and the price of rerolling it)
+		// (the tag the blind on offer gives if it is skipped; the tags held; how many blinds were skipped)
+		tag: ph === 'blind' && R.rev >= REV_TAGS && onDeck !== 'Boss' && (G.GAME.round_resets.blind_tags || {})[onDeck] ? tagOf((G.GAME.round_resets.blind_tags || {})[onDeck]) : null,
+		tags: (G.GAME.tags || []).map(tagOf), passed: R.passed | 0,
 		vouchers: ph === 'shop' && R.rev >= REV_VOUCHERS ? G.shop_vouchers.cards.map(jokerOf) : null,
 		owned: Object.keys(G.GAME.used_vouchers || {}).filter((k) => G.GAME.used_vouchers[k] && P_CENTERS[k]).map((k) => ({ key: k, name: (LOC.descriptions.Voucher[k] || {}).name || P_CENTERS[k].name || k })),
 		boss: { name: (LOC.descriptions.Blind[G.GAME.round_resets.blind_choices.Boss] || {}).name || '', reroll: bossReroll() ? 10 : null },

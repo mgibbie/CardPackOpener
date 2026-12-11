@@ -267,6 +267,11 @@ function render(V) {
 		p.appendChild(h('div', 'bb-blind ' + (V.blind.boss ? 'is-boss' : ''), esc(V.blind.name || 'Blind')));
 		p.appendChild(h('p', 'bal-muted', `A fresh board of ${W * H} bubbles from your 52 cards. What you pop or bomb is gone until the next blind.`));
 		if (can) p.appendChild(btn('Play this blind', 'bal-blue b-blind', () => ctx.act({ t: 'blind' })));
+		if (V.tag) {
+			p.appendChild(h('p', 'bb-tagnote', `Or skip it for the <b>${esc(V.tag.name)}</b>: <span class="bal-muted">${esc(V.tag.text)}</span>`));
+			if (can) p.appendChild(btn('Skip this blind', 'bal-grey b-pass', () => ctx.act({ t: 'pass' })));
+		}
+		if ((V.tags || []).length) p.appendChild(h('p', 'bal-muted bb-tagsheld', 'Tags held: ' + V.tags.map((t) => `<span class="bb-set bb-tset" title="${esc(t.text)}">${esc(t.name)}</span>`).join(' ')));
 		if (V.boss && V.boss.name && !V.blind.boss) p.appendChild(h('p', 'bal-muted bb-bossnote', `Boss of this ante: <b>${esc(V.boss.name)}</b>`));
 		if (can && V.boss && V.boss.reroll != null) { const r = btn(`Reroll the boss <span class="bb-price">$${V.boss.reroll}</span>`, 'bal-red b-bossreroll', () => ctx.act({ t: 'boss' })); r.dataset.sfx = 'coin'; if (V.dollars < V.boss.reroll) r.disabled = true; p.appendChild(r); }
 		el.mid.appendChild(p);
@@ -454,6 +459,7 @@ function jokersDialog(at = 0) {
 		}
 		row.appendChild(acts); body.appendChild(row);
 	});
+	if (V && V.tags && V.tags.length) { body.appendChild(h('div', 'bal-h3 bb-jhead', 'Tags')); V.tags.forEach((t) => body.appendChild(h('div', 'bb-jrow is-tag', `<div class="bb-jtext"><b>${esc(t.name)}</b><small>${esc(t.text)}</small></div>`))); }
 	if (V && V.owned && V.owned.length) { body.appendChild(h('div', 'bal-h3 bb-jhead', 'Vouchers')); body.appendChild(h('p', 'bb-owned', V.owned.map((o) => `<span class="bb-set bb-vset">${esc(o.name)}</span>`).join(' '))); }
 	const foot = h('div', 'bal-modal-acts'); foot.appendChild(btn('Back', 'bal-orange bal-back', () => ctx.closeModal())); body.appendChild(foot);
 	ctx.modal('Jokers ' + js.length + '/' + ((V && V.jokerSlots) || 5), body, { cls: 'bb-jmodal' });
@@ -497,6 +503,7 @@ ctx = await startSolo({
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
 		<li>With <b>Shortcut</b>, once in a path you may jump over one bubble in a straight line: tap (or move the cursor to) the bubble 2 away.</li>
 		<li>Some jokers make chains longer than 5. The best 5 bubbles of a long chain are the hand; the others pop with it, unscored (with Splash, they score too).</li>
+		<li>A Small or Big Blind may be <b>skipped</b> for its <b>tag</b> (a free pack, a free joker, money). A skipped blind earns no stars.</li>
 		<li>A <b>voucher</b> in the shop lasts the whole run (more hands, more Bombs, a longer chain, a bigger shop).</li>
 		<li>Your <b>inventory</b> is under the board. Pick an item and the cursor becomes it: a <b>Magnet</b> swaps two bubbles that touch; a <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. What you own of each item comes back every blind (1 Bomb and 2 Magnets to start). The shop sells an item for the next blind only, or one to keep.</li>
 		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>

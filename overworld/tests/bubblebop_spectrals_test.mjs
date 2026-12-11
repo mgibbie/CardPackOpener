@@ -101,7 +101,7 @@ try {
 
 	// ---- the three jokers that came with spectrals
 	{
-		A(['j_sixth_sense', 'j_seance', 'j_perkeo'].every((k) => live(k) && JOKERS[k].batch === 6) && Object.values(JOKERS).filter((j) => j.batch === 9).map((j) => j.name).sort().join() === 'Diet Cola,Throwback', 'Sixth Sense, Seance and Perkeo are live (batch 6): 148 of the 150; Diet Cola and Throwback wait for tags and skipped blinds');
+		A(['j_sixth_sense', 'j_seance', 'j_perkeo'].every((k) => live(k) && JOKERS[k].batch === 6), 'Sixth Sense, Seance and Perkeo are live (batch 6)');
 		const S = blind(['j_sixth_sense']), v = E.view(S); let six = null;
 		for (let x = 0; x < 7 && !six; x++) for (let y = 0; y < 7 && !six; y++) if (v.board[x][y].rank === '6') six = [x, y];
 		E.act(S, { t: 'pop', path: [six] });

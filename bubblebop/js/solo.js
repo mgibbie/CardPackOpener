@@ -21,7 +21,7 @@ let cur = null;   // the handle the engine is on now
 const hash = (s) => { let a = 2166136261; for (const ch of String(s)) { a ^= ch.charCodeAt(0); a = Math.imul(a, 16777619); } return (a >>> 0).toString(36); };
 function sync(S) {
 	const r = G.recipe(), v = G.view();
-	S.acts = r.acts; S.phase = v.phase; S.level = Math.min(LEVELS, v.beaten + 1); S.total = v.score; S.beaten = v.beaten;
+	S.acts = r.acts; S.phase = v.phase; S.level = Math.min(LEVELS, v.beaten + (v.passed | 0) + 1);   // (the blind the run is on: those beaten and those skipped are behind it) S.total = v.score; S.beaten = v.beaten;
 	return S;
 }
 /** Put the engine on this run (rebuilt from its record if it is on another). false if the record does not play. */
