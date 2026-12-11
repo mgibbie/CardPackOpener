@@ -16,10 +16,10 @@ const OUT = path.join(ROOT, 'bubblebop/js/jokers.js');
 //   2  the ones mapped by the glossary (a discard is a tool, the hand is the ring, hand size is chain length)
 //   3  the ones reworked for the grid
 //   9  the ones that need consumables, booster packs, tags or skipped blinds: they wait for stages 3 and 4
-export const LIVE_BATCH = 2;
+export const LIVE_BATCH = 3;
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER (engine.js RULES_REV, written at the head of its record): the batch that was
 // live under each revision. A new batch is a new revision: add it here, and raise RULES_REV to it.
-const REV_BATCH = { 2: 1, 3: 2 };
+const REV_BATCH = { 2: 1, 3: 2, 4: 3 };
 const WAIT = new Set(['8 Ball', 'Sixth Sense', 'Constellation', 'Superposition', 'Red Card', 'Seance', 'Vagabond', 'Hallucination', 'Fortune Teller', 'Diet Cola', 'Throwback', 'Satellite', 'Cartomancer', 'Astronomer', 'Perkeo']);
 const KIND = { Same: 'same', Mapped: 'mapped', Reworked: 'reworked' };
 

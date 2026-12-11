@@ -2,9 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 2;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 3;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -57,7 +57,7 @@ export const JOKERS = Object.freeze({
 	j_runner: { name: "Runner", kind: "reworked", batch: 3, text: "Gains +15 Chips if the chain contains a Straight, or +30 Chips if the path is also a straight line (a row, a column or a diagonal)" },
 	j_ice_cream: { name: "Ice Cream", kind: "mapped", batch: 2, text: "+100 Chips, -5 Chips for every hand played" },
 	j_dna: { name: "DNA", kind: "reworked", batch: 3, text: "If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column" },
-	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (with a longer chain from Juggler or Turtle Bean, the extra bubbles score too)" },
+	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the spare bubbles add their chips too)" },
 	j_blue_joker: { name: "Blue Joker", kind: "reworked", batch: 3, text: "+2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn)" },
 	j_sixth_sense: { name: "Sixth Sense", kind: "same", batch: 9 },
 	j_constellation: { name: "Constellation", kind: "same", batch: 9 },

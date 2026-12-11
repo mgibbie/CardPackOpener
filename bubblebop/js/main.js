@@ -31,6 +31,21 @@ const RANK = { Ace: 'A', King: 'K', Queen: 'Q', Jack: 'J' };
 const rankOf = (c) => RANK[c.rank] || String(c.rank);
 const same = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
 const touches = (a, b) => !same(a, b) && Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1;
+/**
+ * May the path go on from its last bubble to `c`? To a bubble that touches it; or, with Shortcut held (V.jump), once in
+ * a path, to the bubble 2 away in a straight line, over a bubble that is not in the path. (A jump is made by a tap, a
+ * click or the keys: a drag would take the bubble in between.)
+ */
+function steps(V, last, c) {
+	if (touches(last, c)) return true;
+	if (!V.jump || path.some((q, i) => i && !touches(path[i - 1], q))) return false;
+	const dx = c[0] - last[0], dy = c[1] - last[1];
+	if (!((Math.abs(dx) === 2 || dx === 0) && (Math.abs(dy) === 2 || dy === 0) && (dx || dy))) return false;
+	const mid = [last[0] + dx / 2, last[1] + dy / 2];
+	return !!cellAt(V, mid) && inPath(mid) < 0;
+}
+/** What a bubble carries besides its card: [short tag, words] of its enhancement; its seal; its edition. */
+const ENH = { 'Bonus Card': ['+30', 'Bonus'], 'Mult Card': ['+4', 'Mult'], 'Wild Card': ['Wild', 'Wild'], 'Glass Card': ['Glass', 'Glass'], 'Steel Card': ['Steel', 'Steel'], 'Stone Card': ['Stone', 'Stone'], 'Gold Card': ['Gold', 'Gold'], 'Lucky Card': ['Lucky', 'Lucky'] };
 const inPath = (c) => path.findIndex((p) => same(p, c));
 const playing = (V) => ctx.mode === 'normal' && V.phase === 'play' && ctx.canPlay();
 const cellAt = (V, c) => (c[0] >= 0 && c[0] < W && c[1] >= 0 && c[1] < H ? V.board[c[0]][c[1]] : null);
@@ -68,7 +83,7 @@ function pick(c) {
 	const at = inPath(c);
 	if (at === path.length - 1 && path.length) return pop();                       // the last bubble again: pop the chain
 	if (at >= 0) { sfx.select(); return setPath(path.slice(0, at + 1)); }           // an earlier one: back to it
-	if (path.length && touches(path[path.length - 1], c)) {
+	if (path.length && steps(V, path[path.length - 1], c)) {
 		if (path.length >= V.chainMax) { sfx.error(); ctx.toast('A chain is ' + V.chainMax + ' bubbles at the most'); return; }
 		sfx.select(); return setPath([...path, c.slice()]);
 	}
@@ -110,7 +125,7 @@ function onDown(ev) {
 	if (ev.pointerType === 'mouse') { try { el.board.setPointerCapture(ev.pointerId); } catch (e) { /* a synthetic event: no capture */ } }
 	if (drag.onLast) return;                                    // (a tap here pops; a drag from here goes on)
 	if (at >= 0) { sfx.select(); setPath(path.slice(0, at + 1)); return; }
-	if (path.length && touches(path[path.length - 1], c) && path.length < V.chainMax) { sfx.select(); setPath([...path, c]); return; }
+	if (path.length && steps(V, path[path.length - 1], c) && path.length < V.chainMax) { sfx.select(); setPath([...path, c]); return; }
 	sfx.select(); cursor = c.slice(); setPath([c]);
 }
 function onMove(ev) { if (!drag || drag.id !== ev.pointerId) return; const c = cellUnder(ev, true); if (c) dragOver(c); }
@@ -254,8 +269,13 @@ function render(V) {
 				b.classList.add('s-' + s); b.dataset.id = c.id; b.dataset.key = c.key;
 				if (fresh.has(c.id)) b.classList.add('is-new'); else if (fell.has(c.id)) b.classList.add('is-fell');
 				if (c.debuff) b.classList.add('is-debuff');
-				b.innerHTML = `<span class="bb-rank">${rankOf(c)}</span><span class="bb-suit">${glyph}</span>`;
-				b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${c.rank} of ${c.suit}, column ${x + 1}, row ${y + 1}`);
+				const enh = ENH[c.enh] || null, stone = c.enh === 'Stone Card';
+				// (a Stone bubble has no rank or suit; any other carries its enhancement as a small tag, its seal as a dot)
+				b.innerHTML = (stone ? '<span class="bb-rank bb-stone">Stone</span>' : `<span class="bb-rank">${rankOf(c)}</span><span class="bb-suit">${glyph}</span>`) + (enh && !stone ? `<span class="bb-tag">${enh[0]}</span>` : '') + (c.seal ? `<span class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></span>` : '');
+				if (stone) { b.classList.remove('s-' + s); b.classList.add('is-stone'); }
+				if (c.enh) b.dataset.enh = c.enh; if (c.seal) b.dataset.seal = c.seal; if (c.edition) { b.dataset.edition = c.edition; b.classList.add('ed-' + c.edition); }
+				const more = [enh && !stone ? enh[1] : '', c.seal ? c.seal + ' Seal' : '', c.edition ? c.edition : ''].filter(Boolean).join(', ');
+				b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${stone ? 'Stone bubble' : c.rank + ' of ' + c.suit}${more ? ' (' + more + ')' : ''}, column ${x + 1}, row ${y + 1}`);
 			}
 			board.appendChild(b);
 		}
@@ -350,6 +370,7 @@ ctx = await startSolo({
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
 		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
+		<li>With <b>Shortcut</b>, once in a path you may jump over one bubble in a straight line: tap (or move the cursor to) the bubble 2 away.</li>
 		<li>Some jokers make chains longer than 5. The best 5 bubbles of a long chain are the hand; the others pop with it, unscored.</li>
 		<li>Tools: a <b>Magnet</b> swaps two bubbles that touch. A <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. Each use takes a tool charge.</li>
 		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>

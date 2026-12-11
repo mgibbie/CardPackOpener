@@ -38,7 +38,8 @@ import { JOKERS, liveAt } from './jokers.js';
 // such head is of revision 2. What a revision changes is which jokers the shop may hold (jokers.js REV_BATCH): a run
 // begun before a new batch still replays, resumes and is paid as it was played.
 //   3: the mapped jokers are in the shop
-export const RULES_REV = 3, REV_MIN = 2;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   4: the jokers reworked for the grid are in the shop
+export const RULES_REV = 4, REV_MIN = 2;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
