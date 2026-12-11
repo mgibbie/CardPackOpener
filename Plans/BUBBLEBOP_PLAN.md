@@ -8,13 +8,13 @@ reference. This plan was asked for first, before any code.
 
 | Question | Decision |
 |---|---|
-| Grid size | **8 wide by 10 tall** (80 bubbles). About 46 px bubbles on a 390 px phone. |
-| How bubbles refill | **The deck cycles through a discard pile.** The board is dealt from the draw pile; popped bubbles go to the discard pile; when the draw pile runs out the discard pile is shuffled back in. |
+| Grid size | **7 by 7** (49 bubbles). About 53 px bubbles on a 390 px phone. *(Changed by the owner on 2026-12-11; it was 8 by 10.)* |
+| How bubbles refill | **New bubbles fall in from the top, and the deck cycles through a discard pile.** The board is dealt from the draw pile; popped bubbles go to the discard pile; when the draw pile runs out the discard pile is shuffled back in. |
 | Chain shape | **Diagonals allowed**: a path may step to any of the 8 neighbours. |
 | Discards | **Tools are the discards.** Each blind gives tool charges; a charge is one Magnet or one Bomb. |
 | "Held in hand" | **The ring**: the bubbles touching the chain (not in it). |
 | "Hand size" | **The longest chain allowed.** Base 5. |
-| The starting deck | **104 separate cards**: two standard decks, every card its own card. A tarot changes one bubble. |
+| The starting deck | **One 52-card deck.** 49 are on the board and 3 wait in the draw pile. *(Changed by the owner on 2026-12-11; it was 104 cards.)* |
 | The stage 1 shop | **Tools, hands and level-ups**: extra tool charges, +1 hand for the next blind, poker-hand level-ups. |
 | Stars | **3 per blind beaten, 28 more for the win**: 100 for a whole run. Paid by the server from a replay. |
 | Order of work | The plan is merged now; the star-earnings follow-ups are finished first; then stage 1. |
@@ -24,16 +24,21 @@ boss blinds.
 
 ## 2. The core game
 
-- **The board**: 8 columns by 10 rows of bubbles. Each bubble is a playing card.
+- **The board**: 7 columns by 7 rows of bubbles. Each bubble is a playing card from one 52-card deck, so at the start
+  every card is on the board but 3.
 - **A chain** is a path of 1 to 5 bubbles, each touching the one before it (side by side or diagonally), no bubble
   twice. The chain is the played hand. It is scored **chips x mult** on Balatro's hand table, Five of a Kind, Flush
   House and Flush Five included. As in Balatro, only the bubbles that make the hand score (a Pair's two bubbles, not
   its kickers), unless something says otherwise.
 - **Path order is play order.** The first bubble of the path is the "first played card", and so on. Jokers that care
   about order (Hanging Chad, Photograph) read the path.
-- **After a chain**: its bubbles pop, the bubbles above fall straight down, and new bubbles drop in at the top of
+- **After a chain**: its bubbles pop, the bubbles above fall straight down, and new bubbles drop in from the top of
   each column from the draw pile, left column first, bottom gap first. All of it is decided by the seed.
-- **The ring** of a chain is every bubble touching it that is not in it (up to about 16 for a 5-chain). The ring is
+- **The draw pile is nearly always short.** With 3 cards in it, a 5-chain needs the discard pile shuffled back in at
+  once, so a card just popped can drop straight back onto the board. What is not on the board is always known: it is
+  the 3 cards you cannot see, then whatever you pop. Five of a Kind and Flush Five need two of the same card, which
+  one deck only has after a tarot, a spectral or DNA has made one, as in Balatro.
+- **The ring** of a chain is every bubble touching it that is not in it (up to 16 for a 5-chain). The ring is
   Bubblebop's "cards held in hand".
 - **Antes and blinds**: 8 antes of Small, Big and Boss blind, with Balatro's score targets as the starting point
   (they will need tuning: diagonal paths make good hands easier to find than in Balatro, so targets are expected to
@@ -58,7 +63,7 @@ Everything that ports from Balatro is read through this glossary. A joker marked
 | A discard | A tool charge (Magnet or Bomb) |
 | Discarded cards | Bubbles cleared by a Bomb (a Magnet discards nothing) |
 | Cards remaining in deck | Cards in the draw pile |
-| Full deck | Every card you own: board, draw pile and discard pile |
+| Full deck | Every card you own: board, draw pile and discard pile (52 at the start) |
 | Card drawn to hand | Bubble dropped onto the board |
 | Dollars, shop, rerolls, boosters, tags, skips, stakes | Unchanged |
 
@@ -126,8 +131,8 @@ functions directly and write a small scoring loop around them. Either way nothin
 
 ## 6. The 150 jokers
 
-**111 are the same** (they read the popped chain as Balatro reads the played hand), **26 are mapped** by the
-glossary, and **13 are reworked** for the grid. Balatro's text is Micatro's own.
+**111 are the same** (they read the popped chain as Balatro reads the played hand), **25 are mapped** by the
+glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 
 | # | Joker | Rarity | Balatro | Bubblebop | Kind |
 |---|---|---|---|---|---|
@@ -183,7 +188,7 @@ glossary, and **13 are reworked** for the grid. Balatro's text is Micatro's own.
 | 50 | Ice Cream | Common | +100 Chips -5 Chips for every hand played | +100 Chips, -5 Chips for every hand played | Mapped |
 | 51 | DNA | Rare | If first hand of round has only 1 card, add a permanent copy to deck and draw it to hand | If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column | Reworked |
 | 52 | Splash | Common | Every played card counts in scoring | Every bubble in the chain counts in scoring (with a longer chain from Juggler or Turtle Bean, the extra bubbles score too) | Reworked |
-| 53 | Blue Joker | Common | +2 Chips for each remaining card in deck | +4 Chips for each card left in the draw pile (shown beside the board) | Mapped |
+| 53 | Blue Joker | Common | +2 Chips for each remaining card in deck | +2 Chips for each bubble on the board (98 on a full board; the draw pile holds only 3 cards, so counting it would be worth almost nothing) | Reworked |
 | 54 | Sixth Sense | Uncommon | If first hand of round is a single 6, destroy it and create a Spectral card (Must have room) | Unchanged | Same |
 | 55 | Constellation | Uncommon | This Joker gains X0.1 Mult every time a Planet card is used | Unchanged | Same |
 | 56 | Hiker | Uncommon | Every played card permanently gains +5 Chips when scored | Unchanged | Same |
@@ -283,7 +288,7 @@ glossary, and **13 are reworked** for the grid. Balatro's text is Micatro's own.
 | 150 | Perkeo | Legendary | Creates a Negative copy of 1 random consumable card in your possession at the end of the shop | Unchanged | Same |
 
 Notes on the table:
-- With diagonal paths and a board of 80 to choose from, the hand-type jokers (Jolly to Crafty, The Duo to The Tribe)
+- With diagonal paths and a board of 49 to choose from, the hand-type jokers (Jolly to Crafty, The Duo to The Tribe)
   fire far more often than in Balatro. They are left as they are for now and tuned with the blind targets, not by
   rewriting them.
 - Ring jokers scale with how many bubbles touch a chain, so a chain in the open has a bigger ring than one in a
@@ -329,7 +334,7 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    guest, replays, spectate e2e, and keyboard-only, controller-only and touch-only play of a whole blind.
    `game_rules_test` passes with no waiver.
 2. **Jokers, in batches.** First the 111 that are the same (proving the reuse of Micatro's engine: each is fired by a
-   test, not assumed), then the 26 mapped, then the 13 reworked. Each batch adds the jokers to the shop and has a
+   test, not assumed), then the 25 mapped, then the 14 reworked. Each batch adds the jokers to the shop and has a
    test that plays every joker in it.
 3. **Consumables**: planets, then tarots (with picking bubbles on all three control schemes), then spectrals, with
    boosters and the enhancements, editions and seals they need.
@@ -346,5 +351,6 @@ Lorequest), because diagonal paths change how easy each hand is.
    the glossary): each is asked about when stage 1 reaches bosses.
 3. **Chain length below 5** (Stuntman, Merry Andy, The Manacle): whether there is a floor of 4, once it has been played.
 
-Answered on 2026-12-11 and now in section 1: the starting deck (104 separate cards), the stage 1 shop (tools, hands
-and level-ups), the stars (3 a blind, 100 for a win), and the order of work.
+Answered on 2026-12-11 and now in section 1: the starting deck (one 52-card deck, on a 7 by 7 grid: the owner changed
+both the same day, from 104 cards on 8 by 10), the stage 1 shop (tools, hands and level-ups), the stars (3 a blind,
+100 for a win), and the order of work.
