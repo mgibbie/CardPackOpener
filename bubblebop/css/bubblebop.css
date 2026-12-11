@@ -116,3 +116,9 @@
 .bb-cell.is-stone { background: radial-gradient(circle at 35% 30%, #b9bec4, #7d848c 70%); border-color: #5d646c; }
 .bb-cell .bb-stone { font-size: calc(var(--cs) * 0.26); color: #23282d; }
 .bb-cell.ed-foil { box-shadow: 0 0 0 2px #8fd3ff, 0 0 8px #8fd3ff; } .bb-cell.ed-holo { box-shadow: 0 0 0 2px #ff9ad5, 0 0 8px #ff9ad5; } .bb-cell.ed-polychrome { box-shadow: 0 0 0 2px #ffe27a, 0 0 8px #b98cff; }
+
+/* ---- planets and packs (stage 3) ---- */
+.bb-set { font-style: normal; font-size: .72em; padding: 1px 5px; border-radius: 6px; background: #2c6e8f; color: #fff; vertical-align: middle; }
+.bb-joker.is-card { border-color: #5bb8e6; background: #2a4a5c; } .bb-offer.is-card, .bb-jrow.is-card { border-color: #5bb8e6; }
+.bb-jhead { margin-top: 4px; text-align: left; }
+.bb-pack .b-skip { align-self: center; }

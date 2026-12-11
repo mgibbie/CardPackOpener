@@ -27,8 +27,12 @@
 //           { t: 'buy', i }                      buy shop offer i          { t: 'next' }   leave the shop
 //           { t: 'joker', i }                    buy the shop's joker i    { t: 'reroll' } new jokers in the shop, for money
 //           { t: 'sell', i }                     sell your joker i         { t: 'move', i, to }  put your joker i at place `to`
+//           { t: 'use', i }                      use your consumable i (a planet levels its hand up)
+//           { t: 'sellc', i }                    sell your consumable i
+//           { t: 'pack', i }                     buy and open the shop's booster pack i
+//           { t: 'take', i }                     take card i of the open pack      { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
-import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize } from '../../micatro/js/engine/core.js';
+import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
 import { registerMod } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
 import { describe } from '../../micatro/js/engine/describe.js';
@@ -39,7 +43,9 @@ import { JOKERS, liveAt } from './jokers.js';
 // begun before a new batch still replays, resumes and is paid as it was played.
 //   3: the mapped jokers are in the shop
 //   4: the jokers reworked for the grid are in the shop
-export const RULES_REV = 4, REV_MIN = 2;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   5: PLANETS and booster packs (stage 3, part 1): the shop's card slots may hold a planet, its two pack slots hold
+//      Celestial and Buffoon packs, and the stage 1 "level up" offers are gone (planets are how a hand is levelled)
+export const RULES_REV = 5, REV_MIN = 2, REV_PLANETS = 5;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -104,6 +110,7 @@ export const chainMax = () => Math.max(CHAIN_FLOOR, G.hand.config.card_limit - 3
 const toolsLeft = () => G.GAME.current_round.discards_left;
 const handsLeft = () => G.GAME.current_round.hands_left;
 
+const PACKS = [STATES.TAROT_PACK, STATES.PLANET_PACK, STATES.SPECTRAL_PACK, STATES.STANDARD_PACK, STATES.BUFFOON_PACK];
 function phaseNow() {
 	if (!R) return 'none';
 	if (G.GAME.won) return 'won';
@@ -112,6 +119,7 @@ function phaseNow() {
 	if (G.STATE === STATES.SELECTING_HAND) return 'play';
 	if (G.STATE === STATES.ROUND_EVAL) return 'eval';
 	if (G.STATE === STATES.SHOP) return 'shop';
+	if (PACKS.includes(G.STATE)) return 'pack';   // (a booster pack is open: take from it, or skip)
 	return 'busy';
 }
 /** Move a card to one of Micatro's areas (from wherever it is). */
@@ -178,7 +186,8 @@ function makeShop() {
 	const key = 'bb_shop' + G.GAME.round_resets.ante + ':' + R.beaten;
 	const pool = hands.slice();
 	for (let i = 0; i < SHOP.LEVELS && pool.length; i++) pick.push(pool.splice(Math.floor(pseudorandom(pseudoseed(key + ':' + i)) * pool.length), 1)[0]);
-	return [...pick.map((hand) => ({ k: 'level', hand, price: SHOP.LEVEL_PRICE, sold: false })), { k: 'hand', price: SHOP.HAND_PRICE, sold: false }, { k: 'tool', price: SHOP.TOOL_PRICE, sold: false }];
+	const levels = R.rev >= REV_PLANETS ? [] : pick.map((hand) => ({ k: 'level', hand, price: SHOP.LEVEL_PRICE, sold: false }));   // (planets level hands up now)
+	return [...levels, { k: 'hand', price: SHOP.HAND_PRICE, sold: false }, { k: 'tool', price: SHOP.TOOL_PRICE, sold: false }];
 }
 
 // ---------------------------------------------------------------- a new run
@@ -190,7 +199,9 @@ export function newGame(seed, rev = RULES_REV) {
 	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
 	// THE JOKERS (stage 2). Micatro's own shop sells them: its two card slots hold jokers only (no tarot or planet cards
 	// until stage 3), and only the jokers that are in the game yet (jokers.js: the batches).
-	G.GAME.tarot_rate = 0; G.GAME.planet_rate = 0;
+	G.GAME.tarot_rate = 0; if (rev < REV_PLANETS) G.GAME.planet_rate = 0;
+	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
+	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && ['Arcana', 'Spectral', 'Standard'].includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
 	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
@@ -351,11 +362,65 @@ function doBuy(a) {
 function doJoker(a) {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const c = G.shop_jokers.cards[a.i | 0];
-	if (!c || c.ability.set !== 'Joker') return fail('that is not for sale');
-	if (G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
+	if (!c || (c.ability.set !== 'Joker' && c.ability.set !== 'Planet')) return fail('that is not for sale');
+	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
+	if (c.ability.set !== 'Joker' && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
+	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
 	const r = mAct({ type: 'buy', id: c.sort_id });
 	if (!r.ok) return fail(r.error);
 	evt({ t: 'joker', key: c.config.center.key });
+	return { ok: true };
+}
+/** Use your consumable i. (A planet: its poker hand goes up a level.) */
+function doUse(a) {
+	const ph = phaseNow();
+	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
+	const c = G.consumeables.cards[a.i | 0];
+	if (!c) return fail('there is no card there');
+	if (c.ability.set !== 'Planet') return fail('that card cannot be used yet');
+	const r = mAct({ type: 'use', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'use', key: c.config.center.key });
+	return { ok: true };
+}
+function doSellC(a) {
+	const ph = phaseNow();
+	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
+	const c = G.consumeables.cards[a.i | 0];
+	if (!c) return fail('there is no card there');
+	const r = mAct({ type: 'sell', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'sellc', key: c.config.center.key });
+	return { ok: true };
+}
+/** Buy the shop's booster pack i: it opens at once (the phase is 'pack' until its picks are taken or it is skipped). */
+function doPack(a) {
+	if (phaseNow() !== 'shop') return fail('the shop is not open');
+	const c = G.shop_booster.cards[a.i | 0];
+	if (!c || R.rev < REV_PLANETS) return fail('that is not for sale');
+	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
+	const r = mAct({ type: 'buy', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	if (phaseNow() !== 'pack') return fail('the pack did not open');
+	evt({ t: 'pack', key: c.config.center.key });
+	return { ok: true };
+}
+/** Take card i of the open pack: a planet is used at once, a joker joins yours. */
+function doTake(a) {
+	if (phaseNow() !== 'pack') return fail('no pack is open');
+	const c = G.pack_cards.cards[a.i | 0];
+	if (!c) return fail('there is no card there');
+	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
+	const r = mAct({ type: 'use', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'take', key: c.config.center.key });
+	return { ok: true };
+}
+function doSkip() {
+	if (phaseNow() !== 'pack') return fail('no pack is open');
+	const r = mAct({ type: 'skip_booster' });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'skip' });
 	return { ok: true };
 }
 function doReroll() {
@@ -411,6 +476,11 @@ function encode(a) {
 	if (a.t === 'sell') return 's' + A64[a.i | 0];
 	if (a.t === 'reroll') return 'r';
 	if (a.t === 'move') return 'o' + A64[a.i | 0] + A64[a.to | 0];
+	if (a.t === 'use') return 'u' + A64[a.i | 0];
+	if (a.t === 'sellc') return 'z' + A64[a.i | 0];
+	if (a.t === 'pack') return 'k' + A64[a.i | 0];
+	if (a.t === 'take') return 't' + A64[a.i | 0];
+	if (a.t === 'skip') return 'x';
 	return '';
 }
 /** A record -> its actions, or null if it is not one. */
@@ -426,6 +496,8 @@ export function decode(acts) {
 		else if (ch === 'c') out.push({ t: 'cash' });
 		else if (ch === 'n') out.push({ t: 'next' });
 		else if (ch === 'r') out.push({ t: 'reroll' });
+		else if (ch === 'x') out.push({ t: 'skip' });
+		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: { u: 'use', z: 'sellc', k: 'pack', t: 'take' }[ch], i }); }
 		else if (ch === 'j' || ch === 's') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: ch === 'j' ? 'joker' : 'sell', i }); }
 		else if (ch === 'o') { const i = A64.indexOf(acts[k++]), to = A64.indexOf(acts[k++]); if (i < 0 || to < 0) return null; out.push({ t: 'move', i, to }); }
 		else if (ch === 'y') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'buy', i }); }
@@ -444,7 +516,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
@@ -464,7 +536,7 @@ function jokerOf(c) {
 	let d = null; try { d = describe(c); } catch (e) { d = null; }
 	const lines = (d && d.lines) || [], own = J && J.text ? J.text : null;
 	const now = own ? plain(lines.filter((l) => /Currently/.test(l))) : '';
-	return { id: c.sort_id, key, name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : plain(lines), rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.debuff ? { debuff: true } : {}) };
+	return { id: c.sort_id, key, set: c.ability.set, name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : plain(lines), rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
 const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
@@ -488,14 +560,19 @@ export function view() {
 		shop: ph === 'shop' && R.shop ? R.shop.map((o) => ({ ...o })) : null, bonus: { ...R.bonus },
 		jump: jumps(),
 		jokers: G.jokers.cards.map(jokerOf), jokerSlots: G.jokers.config.card_limit | 0,
-		shopJokers: ph === 'shop' ? G.shop_jokers.cards.filter((c) => c.ability.set === 'Joker').map(jokerOf) : null, reroll: ph === 'shop' ? G.GAME.current_round.reroll_cost | 0 : null,
+		// (the shop's card slots: jokers, and from revision 5 planets; `set` says which. Its packs; the pack that is open.)
+		shopJokers: ph === 'shop' ? G.shop_jokers.cards.map(jokerOf) : null,
+		packs: ph === 'shop' && R.rev >= REV_PLANETS ? G.shop_booster.cards.map(jokerOf) : null,
+		pack: ph === 'pack' ? { cards: G.pack_cards.cards.map(jokerOf), picks: G.GAME.pack_choices | 0 } : null,
+		cards: G.consumeables.cards.map(jokerOf), cardSlots: G.consumeables.config.card_limit | 0,
+		reroll: ph === 'shop' ? G.GAME.current_round.reroll_cost | 0 : null,
 		stars: starsFor(),
 	};
 }
 /** One line for a watch list. */
 export function label() {
 	const v = view(); if (!v) return 'Bubblebop';
-	return v.phase === 'won' ? 'Won the run' : v.phase === 'lost' ? 'Out on ante ' + v.ante : 'Ante ' + v.ante + '/' + ANTES + (v.phase === 'play' ? ' · ' + v.blind.name + ' · ' + v.score + ' / ' + v.blind.chips : v.phase === 'shop' ? ' · in the shop' : ' · ' + (v.blind.name || 'next blind'));
+	return v.phase === 'won' ? 'Won the run' : v.phase === 'lost' ? 'Out on ante ' + v.ante : 'Ante ' + v.ante + '/' + ANTES + (v.phase === 'play' ? ' · ' + v.blind.name + ' · ' + v.score + ' / ' + v.blind.chips : v.phase === 'shop' || v.phase === 'pack' ? ' · in the shop' : ' · ' + (v.blind.name || 'next blind'));
 }
 /** What the chain on `path` would be, before it is played: its poker hand, or why it cannot be played. */
 export function preview(path) {

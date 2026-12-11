@@ -15,12 +15,14 @@ const OUT = path.join(ROOT, 'bubblebop/js/jokers.js');
 //   1  the jokers that are the same on the board as in Balatro
 //   2  the ones mapped by the glossary (a discard is a tool, the hand is the ring, hand size is chain length)
 //   3  the ones reworked for the grid
-//   9  the ones that need consumables, booster packs, tags or skipped blinds: they wait for stages 3 and 4
-export const LIVE_BATCH = 3;
+//   4  the ones that needed planets or booster packs (stage 3, part 1)
+//   9  the ones that need tarots, spectrals, tags or skipped blinds: they wait for the rest of stage 3, and stage 4
+export const LIVE_BATCH = 4;
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER (engine.js RULES_REV, written at the head of its record): the batch that was
 // live under each revision. A new batch is a new revision: add it here, and raise RULES_REV to it.
-const REV_BATCH = { 2: 1, 3: 2, 4: 3 };
-const WAIT = new Set(['8 Ball', 'Sixth Sense', 'Constellation', 'Superposition', 'Red Card', 'Seance', 'Vagabond', 'Hallucination', 'Fortune Teller', 'Diet Cola', 'Throwback', 'Satellite', 'Cartomancer', 'Astronomer', 'Perkeo']);
+const REV_BATCH = { 2: 1, 3: 2, 4: 3, 5: 4 };
+const WAIT = new Set(['8 Ball', 'Sixth Sense', 'Superposition', 'Seance', 'Vagabond', 'Hallucination', 'Fortune Teller', 'Diet Cola', 'Throwback', 'Cartomancer', 'Perkeo']);
+const WITH_PLANETS = new Set(['Constellation', 'Satellite', 'Astronomer', 'Red Card']);
 const KIND = { Same: 'same', Mapped: 'mapped', Reworked: 'reworked' };
 
 export function build() {
@@ -33,7 +35,7 @@ export function build() {
 		const [, n, name, , , text, kindWord] = r, key = byName.get(name), kind = KIND[kindWord];
 		if (!key) throw new Error('no joker named ' + name);
 		if (!kind) throw new Error(name + ': kind ' + kindWord);
-		const batch = WAIT.has(name) ? 9 : kind === 'same' ? 1 : kind === 'mapped' ? 2 : 3;
+		const batch = WAIT.has(name) ? 9 : WITH_PLANETS.has(name) ? 4 : kind === 'same' ? 1 : kind === 'mapped' ? 2 : 3;
 		if (kind !== 'same' && (!text || text === 'Unchanged')) throw new Error(name + ': a ' + kind + ' joker needs its own text');
 		out.push({ key, name, kind, batch, text: kind === 'same' ? null : text });
 	}

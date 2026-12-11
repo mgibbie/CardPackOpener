@@ -126,7 +126,8 @@ try {
 	A(v.phase === 'lost' && v.hands === 0 && v.score < v.blind.chips && !E.act({ t: 'blind' }).ok && v.stars === 0 && /Out on ante 1/.test(E.label()), 'four single bubbles do not reach 300: the hands run out, the run is over, and it is worth no stars', [v.phase, v.score, E.label()]);
 
 	// ---------- a blind beaten: cash out, the stage 1 shop, the next blind
-	v = E.newGame('engine-4'); E.act({ t: 'blind' }); easyBlind();
+	// (the stage 1 shop with its level-up offers is the shop of a run begun under revision 4 or earlier: planets replaced them)
+	v = E.newGame('engine-4', 4); E.act({ t: 'blind' }); easyBlind();
 	r = E.act({ t: 'pop', path: [[0, 0]] }); v = E.view();
 	A(r.ok && v.phase === 'eval' && v.beaten === 1 && v.stars === E.STARS.BLIND && flat(v).length === 0 && v.deck === 52 && r.events.some((e) => e.t === 'beaten'), 'the blind is beaten: the board is cleared and every card is back in the deck; the run is worth 3 stars so far', [v.phase, v.beaten, v.deck]);
 	const d0 = v.dollars; r = E.act({ t: 'cash' }); v = E.view();
@@ -169,7 +170,7 @@ try {
 		A(J(again) === J(end) && part.n === 2 && part.hands === 4 && part.tools === 2, 'replayed from its record, the run is the same to the last bubble; replayed part of the way, it is the run as it was then');
 		const other = E.replay('engine-7', rec.acts);
 		A(other === null || J(other.board) !== J(end.board), 'the same actions on another seed are another run (or do not play at all)');
-		A(E.replay(rec.seed, rec.acts + 'pBAA') === null && E.replay(rec.seed, 'not a record!') === null && E.decode('pZ') === null && E.decode('x') === null, 'a record with an action the rules refuse, and text that is no record, do not replay');
+		A(E.replay(rec.seed, rec.acts + 'pBAA') === null && E.replay(rec.seed, 'not a record!') === null && E.decode('pZ') === null && E.decode('q') === null, 'a record with an action the rules refuse, and text that is no record, do not replay');
 	}
 	// ---------- what a spectator is sent
 	{

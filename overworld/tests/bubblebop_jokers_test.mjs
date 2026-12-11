@@ -27,7 +27,7 @@ try {
 	{
 		const all = Object.entries(JOKERS), by = (b) => all.filter(([, j]) => j.batch === b).length;
 		A(fs.readFileSync(path.join(ROOT, 'bubblebop/js/jokers.js'), 'utf8').replace(/\r\n/g, '\n') === build(), 'bubblebop/js/jokers.js is what the plan\'s joker table says (else: node tools/bubblebop_jokers.mjs)');
-		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(9) === 15, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 15 waiting for consumables', [all.length, by(1), by(2), by(3), by(9)]);
+		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(4) === 4 && by(9) === 11, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 4 that came with planets and packs, 11 waiting for tarots, spectrals, tags or skipped blinds', [all.length, by(1), by(2), by(3), by(4), by(9)]);
 		A(all.every(([, j]) => (j.kind === 'same') === !j.text) && all.filter(([k]) => live(k)).length === all.filter(([, j]) => j.batch <= LIVE_BATCH).length, 'a mapped or reworked joker has its own text; a joker is live when its batch is');
 	}
 
@@ -35,7 +35,7 @@ try {
 	{
 		const { S } = toShop('shop-1');
 		let v = E.view(S);
-		A(S.phase === 'shop' && v.shopJokers.length === 2 && v.shopJokers.every((j) => live(j.key) && j.name && j.text.length > 8 && !/[{}]/.test(j.text) && j.cost > 0) && v.reroll === 5 && v.jokerSlots === 5 && v.jokers.length === 0, 'the shop after a blind has 2 jokers, each with its name, its text in plain words and its price; a reroll costs $5; there are 5 joker slots', v.shopJokers);
+		A(S.phase === 'shop' && v.shopJokers.length === 2 && v.shopJokers.every((j) => (j.set === 'Planet' || live(j.key)) && j.name && j.text.length > 8 && !/[{}]/.test(j.text) && j.cost > 0) && v.reroll === 5 && v.jokerSlots === 5 && v.jokers.length === 0, 'the shop after a blind has 2 cards (jokers, or a planet), each with its name, its text in plain words and its price; a reroll costs $5; there are 5 joker slots', v.shopJokers);
 		const poor = E.view(S).dollars < v.shopJokers[0].cost ? E.act(S, { t: 'joker', i: 0 }) : { ok: false };
 		Eng._G().GAME.dollars = 3;
 		A(!E.act(S, { t: 'joker', i: 0 }).ok && !poor.ok && !E.act(S, { t: 'reroll' }).ok && !E.act(S, { t: 'joker', i: 5 }).ok && !E.act(S, { t: 'sell', i: 0 }).ok && !E.act(S, { t: 'move', i: 0, to: 1 }).ok, 'without the money a joker is not bought and the shop not rerolled; there is no joker to sell or move yet');
@@ -149,21 +149,24 @@ try {
 	{
 		const shops = (rev) => { const keys = new Set(); let acts = null; for (let k = 0; k < 6; k++) { Eng.newGame('rev-' + k, rev); const H = { S: { get phase() { return Eng.view().phase; } }, view: () => ({ ...Eng.view(), handLevels: Eng.view().levels }), act: (a) => Eng.act(a) }; for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } if (k === 0) acts = Eng.recipe().acts;   /* (before the test's own money buys rerolls the record could not pay for) */ for (let n = 0; n < 6 && Eng.view().phase === 'shop'; n++) { Eng.view().shopJokers.forEach((j) => keys.add(j.key)); Eng._G().GAME.dollars = 50; if (!Eng.act({ t: 'reroll' }).ok) break; } } return { keys: [...keys], acts }; };
 		const old = shops(2), now = shops(E.RULES_REV);
-		A(old.keys.length > 20 && old.keys.every((k) => JOKERS[k].batch === 1) && !old.acts.startsWith('v'), 'a run of revision 2 (begun when only the first batch was in the shop) is offered only jokers of that batch, reroll after reroll; its record has no head', old.keys.filter((k) => JOKERS[k].batch !== 1));
-		A(now.acts.startsWith('v' + 'ABCDEFGH'[E.RULES_REV]) && now.keys.some((k) => JOKERS[k].batch === LIVE_BATCH) && now.keys.every((k) => live(k)), 'a run begun now says its revision at the head of its record, and its shops hold the newest batch too', now.keys.filter((k) => !live(k)));
+		A(old.keys.length > 20 && old.keys.every((k) => JOKERS[k] && JOKERS[k].batch === 1) && !old.acts.startsWith('v'), 'a run of revision 2 (begun when only the first batch was in the shop) is offered only jokers of that batch, reroll after reroll; its record has no head', old.keys.filter((k) => JOKERS[k].batch !== 1));
+		A(now.acts.startsWith('v' + 'ABCDEFGH'[E.RULES_REV]) && now.keys.some((k) => JOKERS[k] && JOKERS[k].batch >= 3) && now.keys.some((k) => /^c_/.test(k)) && now.keys.every((k) => /^c_/.test(k) || live(k)), 'a run begun now says its revision at the head of its record, and its shops hold the later batches and planets too', now.keys.filter((k) => !/^c_/.test(k) && !live(k)));
 		const R2 = E.replay('rev-0', old.acts), R3 = E.replay('rev-0', now.acts);
 		A(R2 && R3 && E.view(R2).rev === 2 && E.view(R3).rev === E.RULES_REV && E.serialize(R2).rev === 2 && E.restore(E.serialize(R2)) && E.replay('rev-0', 'vZ' + old.acts) === null && E.replay('rev-0', 'vC' + old.acts) === null, 'both records replay, each under its own rules; a record that names rules not known here is refused');
 	}
 
 	// ---- whole runs with jokers bought
 	{
-		const wrong = [], differs = [], seen = new Set(), reach = [];
+		const wrong = [], differs = [], seen = new Set(), reach = [], packs = new Set();
 		for (let k = 0; k < 8; k++) {
 			const S = E.create('jk-' + k), G = nodeHook(E, S);
 			for (let guard = 0; guard < 4000 && S.phase !== 'lost' && S.phase !== 'won'; guard++) {
 				if (S.phase === 'shop') {
 					for (let n = 0; n < 3; n++) {
-						for (let i = 0; i < 2; i++) { const x = E.view(S); if (x.shopJokers[i] && x.jokers.length < x.jokerSlots && x.shopJokers[i].cost <= x.dollars) { if (!live(x.shopJokers[i].key)) wrong.push('jk-' + k + ': the shop sold ' + x.shopJokers[i].key); E.act(S, { t: 'joker', i }); } }
+						for (let i = 0; i < 2; i++) { const x = E.view(S), c = x.shopJokers[i]; if (c && c.cost <= x.dollars && (c.set === 'Joker' ? x.jokers.length < x.jokerSlots : x.cards.length < x.cardSlots)) { if (c.set === 'Joker' ? !live(c.key) : c.set !== 'Planet') wrong.push('jk-' + k + ': the shop sold ' + c.key); E.act(S, { t: 'joker', i }); } }
+						// (a planet bought is used; a pack the run can pay for is opened, its first card that can be taken is, the rest skipped)
+						while (E.view(S).cards.length && E.act(S, { t: 'use', i: 0 }).ok) { /* levelled up */ }
+						{ const x = E.view(S), pi = (x.packs || []).findIndex((p) => p.cost + 4 <= x.dollars); if (pi >= 0 && E.act(S, { t: 'pack', i: pi }).ok) { packs.add(x.packs[pi].key.replace(/_\d+$/, '')); for (let g = 0; g < 6 && S.phase === 'pack'; g++) { const pk = E.view(S).pack; let took = false; for (let j = 0; j < pk.cards.length && !took; j++) took = E.act(S, { t: 'take', i: j }).ok; if (!took) E.act(S, { t: 'skip' }); } } }
 						const x = E.view(S); if (n < 2 && x.dollars >= x.reroll + 6 && x.jokers.length < x.jokerSlots) E.act(S, { t: 'reroll' });
 					}
 					if (E.view(S).jokers.length >= E.view(S).jokerSlots) for (let i = 0; i < 5; i++) shopBuy(G);
@@ -177,7 +180,7 @@ try {
 			const R = E.replay(S.seed, S.acts);
 			if (!R || R.phase !== S.phase || R.level !== S.level || E.starsFor(R) !== E.starsFor(S)) differs.push('jk-' + k);
 		}
-		A(wrong.length === 0, 'through 8 whole runs with jokers bought, every card of the deck is in one place after every action, and the shop sold only live jokers (' + seen.size + ' different jokers held)', wrong);
+		A(wrong.length === 0, 'through 8 whole runs with jokers bought, every card of the deck is in one place after every action, and the shop sold only live jokers and planets (' + seen.size + ' different jokers held; packs opened: ' + [...packs].join(', ') + ')', wrong);
 		A(differs.length === 0 && seen.size >= 15, 'each of those runs replays from its record to the same end, level and stars (they ended on blinds ' + reach.join(', ') + ')', differs);
 		A(Math.max(...reach) > 15, 'with jokers a run gets past ante 5 (without them the same bot never did)', reach);
 	}
