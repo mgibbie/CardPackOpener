@@ -325,8 +325,11 @@ board** where Balatro picks cards in hand.
   **Paint Brush / Palette**: +1 chain length. **Petroglyph**: -1 ante, -1 tool charge.
 - **Boss blinds** use the same glossary: The Hook discards 2 random ring bubbles per chain; The Manacle is -1 chain
   length; The Water starts with 0 tool charges; The Psychic needs a chain of exactly 5; suit and face debuffs apply
-  to bubbles. A few get a grid version of their own (The House and The Mark hide rows of bubbles face-down; The Fish
-  drops new bubbles face-down), each to be asked about when stage 1 reaches bosses.
+  to bubbles. A ring bubble that a boss discards (The Hook) is gone for the blind, like a popped one.
+- **Face-down bubbles** (owner, 2026-12-11): The House turns the whole first board face-down, The Mark every Jack,
+  Queen and King, The Fish the bubbles that drop in after a chain, The Wheel 1 bubble in 7. A face-down bubble can go
+  in a path, be swapped and be bombed; what it is shows when it pops. A path through one names no hand until then.
+- **The Serpent is left out** (owner, 2026-12-11): Bubblebop never rolls it.
 
 ## 8. Stages
 
@@ -339,7 +342,12 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    `game_rules_test` passes with no waiver.
 2. **Jokers, in batches.** First the 111 that are the same (proving the reuse of Micatro's engine: each is fired by a
    test, not assumed), then the 25 mapped, then the 14 reworked. Each batch adds the jokers to the shop and has a
-   test that plays every joker in it.
+   test that plays every joker in it. Of the 111, 15 need consumables, booster packs, tags or skipped blinds (8 Ball,
+   Sixth Sense, Constellation, Superposition, Red Card, Seance, Vagabond, Hallucination, Fortune Teller, Diet Cola,
+   Throwback, Satellite, Cartomancer, Astronomer, Perkeo): they wait for stages 3 and 4, so batch 1 is 96 jokers.
+   The batches are in `tools/bubblebop_jokers.mjs`, which writes `bubblebop/js/jokers.js` from the table in section 5.
+   Micatro's own shop sells them (its two card slots, its prices, its reroll); the stage 1 offers stay beside them
+   until planets arrive.
 3. **Consumables**: planets, then tarots (with picking bubbles on all three control schemes), then spectrals, with
    boosters and the enhancements, editions and seals they need.
 4. **Vouchers**, and the tags and skips that go with them.
@@ -349,11 +357,12 @@ Lorequest), because diagonal paths change how easy each hand is.
 
 ## 9. Open questions for the owner
 
-1. **Blind targets** start at Balatro's and are tuned after stage 1 with a bot. Diagonals make this the biggest
-   unknown in the plan; the tuned numbers are put to the owner before they ship.
-2. **Boss blinds with a grid version of their own** (The House, The Mark, The Fish and any other that does not map by
-   the glossary): each is asked about when stage 1 reaches bosses.
-3. **Chain length below 5** (Stuntman, Merry Andy, The Manacle): whether there is a floor of 4, once it has been played.
+1. **Blind targets** stay at Balatro's through stage 1 (owner, 2026-12-11), though a run without jokers cannot be won:
+   the suites' bot, which always pops the best path, ended 60 runs between antes 2 and 5. They are tuned with a bot once
+   the jokers are in; the tuned numbers are put to the owner before they ship.
+
+Answered on 2026-12-11 (second round): face-down bubbles for The House, The Mark and The Fish; The Serpent left out;
+a floor of 4 on the longest chain (Stuntman, Merry Andy, The Manacle cannot cut it lower).
 
 Answered on 2026-12-11 and now in section 1: the starting deck (one 52-card deck, on a 7 by 7 grid: the owner changed
 both the same day, from 104 cards on 8 by 10), the stage 1 shop (tools, hands and level-ups), the stars (3 a blind,
