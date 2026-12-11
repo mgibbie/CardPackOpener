@@ -33,6 +33,10 @@ import { seedFor, RPETS_UNSIGNED_UNTIL, STAR_DEVICE, runKey, RUN_DAYS, DESCENT, 
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
 import * as TG from '../../poketactica/js/goals.js';
+import * as PKE from '../../pocketenhanced/js/engine/engine.js';
+import { THEME_DECKS as PK_DECKS } from '../../pocketenhanced/js/data/theme_decks.js';
+import { nextAction as pkNext } from '../../pocketenhanced/js/ai.js';
+import { chooseAction as pkChoose, LOOK as PK_LOOK } from '../../pocketenhanced/js/ai_search.js';
 import * as TR from '../../poketactica/js/replay.js';
 import * as TB from '../../poketactica/js/engine/battle.js';
 import { campaignSetup as tCampaignSetup, mapById as tMapById, hardMap as tHardMap } from '../../poketactica/js/campaign.js';
@@ -92,7 +96,7 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon', 'paykim']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon', 'paykim', 'paylee']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
@@ -399,6 +403,38 @@ try {
 			const fl2 = tGenFloor('twtest', 2, data), bf = await fought(fl2, 'dgn-twtest-f2-g', 80), lateFloor = await claim('paykim', bf.code, { t: 'dungeon', seed: 'twtest', floor: 2, late: true }, 50);
 			A(bk.won && late.status === 200 && late.paid === mk.reward.stars && late2.paid === 0 && bf.won && lateFloor.paid === 0 && paidOut('paykim') === k0 + mk.reward.stars && row('starpay:paykim').once.includes('tactica:map:c1-2'), `a battle a guest won, claimed after signing in: the first clear (${mk.reward.stars}) is paid, once, and not the Bonus Gauge (${bk.gauge}); a Dungeon floor claimed late pays nothing (nothing in it is once-only)`, [late.paid, late.error, late2.paid, lateFloor.paid, bk.gauge]); }
 		A(row('starpay:payjon').day.tactica.n === paidOut('payjon') - j0 && !row('starpay:payjon').unv, 'every one of them counts toward the day\'s limit, and none was paid unverified');
+	}
+	// ---------------- A POCKET ENHANCED MATCH AGAINST THE COMPUTER IS REFEREED (owner, 2026-12-11: "Fixed thinking steps, full check")
+	{
+		const actor = (S) => (S.pending ? S.pending.seat : S.phase === 'setup' ? (S.players.find((q) => !q.setup && !q.eliminated) || {}).seat : S.current);
+		/** A whole match: seat 0 plays by rules of thumb (the "player"), seat 1 is the computer (looking ahead, or easy). */
+		const playMatch = (seed, easy = false) => {
+			const a = PK_DECKS[3], b = PK_DECKS[17];
+			const config = { seed, players: [{ name: 'Lee', ai: false, deck: a.cards.slice(), energy: a.energy.slice() }, { name: 'Bot', ai: true, deck: b.cards.slice(), energy: b.energy.slice() }], rules: PKE.RULES, ...(easy ? { bots: 'easy' } : {}) };
+			let S = PKE.createGame(config); const actions = [];
+			for (let n = 0; n < 3000 && !S.over; n++) {
+				const st = actor(S), banned = new Set();
+				for (let t = 0; t < 60; t++) {
+					const act = (st === 0 || easy ? pkNext(PKE.view(S, st), banned) : pkChoose(S, st, banned)) || { t: 'execute', seat: st, commands: [null, null] };
+					try { PKE.apply(S, act); actions.push(act); break; } catch (e) { if (!e || !e.refused) throw e; banned.add(JSON.stringify(act)); S = PKE.replay(config, actions); }
+				}
+			}
+			return { recipe: { v: PKE.ENGINE_VERSION, config, actions }, S, won: !!S.over && S.over.winner === 0 };
+		};
+		const claim = (recipe, stars = 100, key = 'n:' + recipe.config.seed + ':' + recipe.actions.length) => api('stars-earn', { game: 'pocket', kind: 'match', key, stars, recipe }, tok.paylee);
+		A(PK_LOOK.ms === undefined, 'the computer player has no clock: it thinks a fixed amount, so it plays the same everywhere (and here)');
+		const m1 = playMatch('referee-1'), l0 = paidOut('paylee'), want1 = m1.won ? 200 : 100;
+		const p1 = await claim(m1.recipe, 5), p2 = await claim(m1.recipe, 200, 'another-key-1');
+		A(m1.S.over && m1.S.turn >= 3 && p1.status === 200 && p1.paid === want1 && p2.paid === 0 && p2.already && paidOut('paylee') === l0 + want1, `a whole match against the computer (${m1.recipe.actions.length} actions): the server plays it again, every computer move too, and pays ${want1} (${m1.won ? 'won' : 'played'}), whatever the page said (5); the same match under another key pays nothing more`, [p1.paid, p1.error, p2.paid]);
+		// the computer made to play badly: one of its plays swapped for a pass; and a move of its own that it would not make
+		const m2 = playMatch('referee-2'), at = m2.recipe.actions.findIndex((a, i) => i > 6 && a.seat === 1 && a.t === 'execute' && (a.commands || []).some(Boolean));
+		const soft = { ...m2.recipe, actions: m2.recipe.actions.map((a, i) => (i === at ? { t: 'execute', seat: 1, commands: [null, null] } : a)) };
+		const p3 = await claim(soft), cut = await claim({ ...m2.recipe, actions: m2.recipe.actions.slice(0, 12) }), junk = await claim({ v: 99, config: {}, actions: [] }), two = await claim({ ...m2.recipe, config: { ...m2.recipe.config, players: m2.recipe.config.players.map((q) => ({ ...q, ai: false })) } });
+		A(at > 0 && (p3.status === 403 || p3.status === 400) && /computer|replay/.test(p3.error || '') && cut.status === 400 && junk.status === 400 && two.status === 400 && paidOut('paylee') === l0 + want1, 'a record in which the computer was made to pass a turn it would have attacked in is not a match the computer played: refused; so are a match cut short, a record that is not one, and one with no computer player', [at, p3.status, p3.error, cut.error, two.error]);
+		const p4 = await claim(m2.recipe);
+		A(p4.status === 200 && p4.paid === (m2.won ? 200 : 100), 'the true record of that match is paid (a refused record uses nothing up)', [p4.paid, p4.error]);
+		const m3 = playMatch('referee-3', true), p5 = await claim(m3.recipe);
+		A(m3.S.over && p5.status === 200 && p5.paid === (m3.won ? 200 : 100) && row('starpay:paylee').day.pkmatch.n === paidOut('paylee') - l0, 'a match against the EASY computer (rules of thumb) is checked the same way; all of it counts toward the day\'s limit for matches', [p5.paid, p5.error]);
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{

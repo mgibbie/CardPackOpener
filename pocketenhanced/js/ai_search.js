@@ -12,9 +12,14 @@ import * as E from './engine/engine.js';
 import { nextAction, executePlans, attachPlans } from './ai.js';
 
 // copies: how many re-dealt copies each candidate is tried on; maxPlans: how many candidates; turns: how far (this seat's
-// turns, counting this one); steps: a copy played on for longer than this is dropped; ms: on a slow device the candidates
-// not yet tried when this much time has gone are left untried (the rule-of-thumb play is always tried first).
-export const LOOK = Object.freeze({ copies: 4, maxPlans: 10, steps: 400, turns: 2, ms: 400 });
+// turns, counting this one); steps: a copy played on for longer than this is dropped.
+// THERE IS NO CLOCK IN IT (owner, 2026-12-11: "Fixed thinking steps, full check"). It used to leave candidates untried
+// after 400 ms on a slow device, so the same position could get a different play on a phone than on a desktop, and
+// nobody else could say what the computer should have played. Now the work is fixed (maxPlans x copies x steps at the
+// most), the play is the same everywhere, and the server can check a match's computer moves (server/starpay.mjs
+// pocketMatch). Measured on 4 whole matches, 186 decisions: median under 1 ms, 90% under 36 ms, the slowest 68 ms on a
+// desktop, so a phone several times slower stays near half a second at its worst.
+export const LOOK = Object.freeze({ copies: 4, maxPlans: 10, steps: 400, turns: 2 });
 
 const seatToAct = S => (S.pending ? S.pending.seat : S.phase === 'setup' ? (S.players.find(p => !p.setup && !p.eliminated) || {}).seat : S.current);
 /** Play a copy on with ai.js until `stop(F)` or the match ends. false if it could not be played on. */
@@ -52,9 +57,8 @@ export function chooseAction(S, seat, banned = new Set()) {
 	if (plans.length < 2) return base;
 	// far enough to see the answer: until this seat has played `turns` turns from here (this one, then the next) and it is its turn again
 	const D = LOOK.turns, stop = F => F.current === seat && F.phase === 'main' && !F.pending && F.players[seat].turns >= S.players[seat].turns + D;
-	let best = null; const clock = () => (typeof performance !== 'undefined' ? performance.now() : 0), t0 = clock();
+	let best = null;
 	for (const plan of plans) {
-		if (best && clock() - t0 > LOOK.ms) break;
 		let sum = 0, n = 0;
 		for (let c = 0; c < LOOK.copies; c++) {
 			const F = E.fork(S, seat, c); if (!F) return base;
