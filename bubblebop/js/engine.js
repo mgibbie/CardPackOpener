@@ -228,9 +228,14 @@ function makeShop() {
 }
 
 // ---------------------------------------------------------------- a new run
+// (TOOLS ONLY: tools/bubblebop_sim.mjs tries a multiple of every blind's target. Never set by the game or the server: a
+// run's record does not hold it.)
+let SIM_SCALE = 1;
+export function _simScale(x) { SIM_SCALE = +x > 0 ? +x : 1; }
 export function newGame(seed, rev = RULES_REV) {
 	seed = String(seed || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'bubblebop';
 	newRun({ seed, back: 'b_challenge', mods: [MOD] });
+	if (SIM_SCALE !== 1) G.GAME.starting_params.ante_scaling = SIM_SCALE;
 	// (the inventory: Bombs are the discards, and a run starts with 1)
 	if (rev >= REV_ITEMS) { G.GAME.round_resets.discards = ITEMS.bomb.start; G.GAME.current_round.discards_left = ITEMS.bomb.start; }
 	// (owner, 2026-12-11: The Serpent, which draws 3 cards after every play, is left out of Bubblebop. It is first rolled at
