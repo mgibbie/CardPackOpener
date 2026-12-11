@@ -14,6 +14,15 @@ The wording follows the glossary and the rulings of the Pokermon stage:
 **Kinds**: *Same* (the card says nothing the board changes), *Mapped* (the glossary settles it), *Needs a ruling* (the
 last column says what is open).
 
+## The owner's calls (2026-12-11)
+
+1. **Decks**: New Run gets a deck picker, with Balatro's decks and the decks of the mods that are on.
+2. **"Draw N cards"** on any card: **+N chain length** for your next chain (as Cottonee and Minccino).
+3. **Rollout**: the ten mods with nothing open go in first (Risk of Jesters, Milatro, Mika's, Olympus, Inscrybed, Tag
+   Team, Smirkeo, AltaVista, Sylvie's, AutumnMood), worded as the tables have them. More Fluff, Bunco, Reverie, Betmma
+   and Autumn Circus follow, one PR each, when the owner has read their tables.
+4. A run with only Pages on keeps earning stars. The Mods menu's card list gets the cards' pictures.
+
 A mod goes into the Mods menu when its table is approved (its id joins `ADAPTED` in `bubblebop/js/main.js`), with a suite
 that plays every one of its cards.
 
