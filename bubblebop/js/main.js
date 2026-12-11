@@ -145,6 +145,7 @@ function say(V) {
 	if (V.phase !== 'play') return '';
 	if (tool === 'bomb') return 'Bomb: pick a bubble. It and the 8 around it are gone for this blind.';
 	if (tool === 'magnet') return magnetA ? 'Magnet: now a bubble that touches it.' : 'Magnet: pick two bubbles that touch, to swap them.';
+	if (pv && pv.ok && pv.hidden) return `<b class="bb-hand">?????</b> <span class="bal-muted">a face-down bubble: the hand shows when it pops</span>`;
 	if (pv && pv.ok) return `<b class="bb-hand">${esc(pv.hand)}</b> <span class="bal-t-blue">${pv.base ? pv.base.chips : ''}</span> x <span class="bal-t-red">${pv.base ? pv.base.mult : ''}</span> <span class="bal-muted">+ the bubbles' chips${pv.ring.length ? ' · ' + pv.ring.length + ' around it' : ''}</span>`;
 	if (V.last) return `${esc(V.last.hand)}: <span class="bal-t-attn">+${E.fmt(V.last.total)}</span>`;
 	return ctx.mode === 'normal' ? 'Draw a path of 1 to ' + V.chainMax + ' bubbles that touch.' : '';
@@ -164,7 +165,7 @@ function paint() {
 		if (k >= 0) b.dataset.n = k + 1; else delete b.dataset.n;
 	}
 	if (el.say) el.say.innerHTML = say(V);
-	if (el.pop) { el.pop.disabled = !(pv && pv.ok); el.pop.innerHTML = pv && pv.ok ? `Pop <span class="bb-pophand">${esc(pv.hand)}</span> <span class="bal-key">${keyLabel('secondary')}</span>` : `Pop <span class="bal-key">${keyLabel('secondary')}</span>`; }
+	if (el.pop) { el.pop.disabled = !(pv && pv.ok); el.pop.innerHTML = pv && pv.ok ? `Pop <span class="bb-pophand">${pv.hidden ? '?????' : esc(pv.hand)}</span> <span class="bal-key">${keyLabel('secondary')}</span>` : `Pop <span class="bal-key">${keyLabel('secondary')}</span>`; }
 	if (el.undo) el.undo.disabled = !path.length && !tool;
 }
 const stat = (label, id, value, cls = '') => `<div class="sr-stat"><span>${label}</span><b class="${cls}" id="${id}">${value}</b></div>`;
@@ -186,6 +187,15 @@ function render(V) {
 
 	// ---- the middle
 	el.mid.innerHTML = ''; el.board = null; el.say = null; el.pop = null; el.undo = null;
+	// ---- your jokers: a strip of their names. Any of them (or Q / L) opens the dialog that reads, sells and moves them.
+	{
+		const strip = h('div', 'bb-jokers'), js = V.jokers || [];
+		const open = btn(`Jokers <span class="bal-muted">${js.length}/${V.jokerSlots || 5}</span> <span class="bal-key">${keyLabel('prev')}</span>`, 'bal-grey b-jokers', () => jokersDialog());
+		delete open.dataset.f;   // (not a stop of the focus ring: the keys and a pad open it with their own button)
+		strip.appendChild(open);
+		js.forEach((j, i) => { const b = h('button', 'bb-joker b-myjoker r' + j.rarity + (j.debuff ? ' is-debuff' : ''), esc(j.name)); b.type = 'button'; b.dataset.i = i; b.title = j.text; b.addEventListener('click', () => jokersDialog(i)); strip.appendChild(b); });
+		el.mid.appendChild(strip);
+	}
 	if (V.phase === 'blind') {
 		const p = h('div', 'bal-panel bb-card');
 		p.appendChild(h('div', 'bal-h3', `Ante ${V.ante} of ${V.antes}`));
@@ -202,6 +212,16 @@ function render(V) {
 	} else if (V.phase === 'shop') {
 		const p = h('div', 'bal-panel bb-card bb-shop');
 		p.appendChild(h('div', 'bal-h3', 'Shop'));
+		const room = (V.jokers || []).length < (V.jokerSlots || 5);
+		(V.shopJokers || []).forEach((j, i) => {
+			const b = h('button', 'bb-offer b-joker r' + j.rarity, `<span><b>${esc(j.name)}</b><small>${esc(j.text)}</small></span><span class="bb-price">$${j.cost}</span>`);
+			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i; b.dataset.key = j.key; b.dataset.sfx = 'coin';
+			if (!can || V.dollars < j.cost || !room) b.disabled = true;
+			if (can && !room) b.title = 'No room: sell a joker first';
+			b.addEventListener('click', () => ctx.act({ t: 'joker', i }));
+			p.appendChild(b);
+		});
+		if (can && V.reroll != null) { const r = btn(`Reroll jokers <span class="bb-price">$${V.reroll}</span>`, 'bal-green b-reroll', () => ctx.act({ t: 'reroll' })); r.dataset.sfx = 'coin'; if (V.dollars < V.reroll) r.disabled = true; p.appendChild(r); }
 		(V.shop || []).forEach((o, i) => {
 			const name = o.k === 'level' ? `Level up ${esc(o.hand)}` : o.k === 'hand' ? '+1 hand next blind' : '+1 tool charge next blind';
 			const text = o.k === 'level' ? `now level ${(V.handLevels[o.hand] || {}).level || 1}` : o.k === 'hand' ? `bought: ${V.bonus.hands}` : `bought: ${V.bonus.tools}`;
@@ -220,7 +240,13 @@ function render(V) {
 			const y = H - 1 - yTop, c = V.board[x][y];
 			const b = h('div', 'bb-cell' + (c ? ' b-bubble' : ' is-empty'));
 			b.dataset.x = x; b.dataset.y = y;
-			if (c) {
+			if (c && c.down) {
+				// (face-down: the blind hides what it is until it is popped)
+				b.classList.add('is-down'); b.dataset.id = c.id;
+				if (fresh.has(c.id)) b.classList.add('is-new'); else if (fell.has(c.id)) b.classList.add('is-fell');
+				b.innerHTML = '<span class="bb-rank">?</span>';
+				b.setAttribute('role', 'img'); b.setAttribute('aria-label', `face-down bubble, column ${x + 1}, row ${y + 1}`);
+			} else if (c) {
 				const [glyph, s] = SUIT[c.suit] || ['?', 'x'];
 				b.classList.add('s-' + s); b.dataset.id = c.id; b.dataset.key = c.key;
 				if (fresh.has(c.id)) b.classList.add('is-new'); else if (fell.has(c.id)) b.classList.add('is-fell');
@@ -271,8 +297,34 @@ function shown(prev, V, how) {
 		if (V.phase === 'eval' && prev.phase === 'play') setTimeout(() => sfx.coin(), 250);
 	}
 }
+/**
+ * YOUR JOKERS, to read, sell and move (they act from left to right). One dialog for every control: a tap on the strip,
+ * Q on the keys, L on a pad; inside it the focus ring walks the buttons. `at` is the joker to start on.
+ */
+function jokersDialog(at = 0) {
+	const V = ctx.V, js = (V && V.jokers) || [], can = ctx.canPlay() && (V.phase === 'play' || V.phase === 'blind' || V.phase === 'shop');
+	const body = h('div', 'bb-jdlg');
+	if (!js.length) body.appendChild(h('p', 'bal-muted', 'No jokers yet. The shop after each blind sells them.'));
+	const again = (i) => { ctx.closeModal(); if ((ctx.V.jokers || []).length) jokersDialog(Math.max(0, Math.min(i, ctx.V.jokers.length - 1))); };
+	js.forEach((j, i) => {
+		const row = h('div', 'bb-jrow r' + j.rarity, `<div class="bb-jtext"><b>${i + 1}. ${esc(j.name)}</b><small>${esc(j.text)}</small></div>`), acts = h('div', 'bb-jacts');
+		if (can) {
+			const l = btn('◀', 'bal-grey b-jleft', () => { if (ctx.act({ t: 'move', i, to: i - 1 }).ok) again(i - 1); }), r = btn('▶', 'bal-grey b-jright', () => { if (ctx.act({ t: 'move', i, to: i + 1 }).ok) again(i + 1); });
+			l.disabled = i === 0; r.disabled = i === js.length - 1; l.setAttribute('aria-label', 'Move ' + j.name + ' left'); r.setAttribute('aria-label', 'Move ' + j.name + ' right');
+			const s = btn(`Sell $${j.sell}`, 'bal-red b-sell', () => { if (ctx.act({ t: 'sell', i }).ok) again(i); }); s.dataset.sfx = 'coin'; s.dataset.i = i;
+			acts.appendChild(l); acts.appendChild(r); acts.appendChild(s);
+		}
+		row.appendChild(acts); body.appendChild(row);
+	});
+	const foot = h('div', 'bal-modal-acts'); foot.appendChild(btn('Back', 'bal-orange bal-back', () => ctx.closeModal())); body.appendChild(foot);
+	ctx.modal('Jokers ' + js.length + '/' + ((V && V.jokerSlots) || 5), body, { cls: 'bb-jmodal' });
+	// (start on the joker that was picked: its Sell button, or the first button there is)
+	const fs = [...body.querySelectorAll('[data-f]')].filter((b) => !b.disabled), want = body.querySelector(`.b-sell[data-i="${at}"]`), k = fs.indexOf(want);
+	if (k > 0) { ctx.ui.focus = k; ctx.applyFocus(); }
+}
 function action(a, info) {
 	const V = ctx.V;
+	if (a === 'prev' && !info.repeat && (V.phase === 'play' || V.phase === 'blind' || V.phase === 'shop')) { sfx.select(); jokersDialog(); return true; }
 	if (V.phase !== 'play' || !playing(V)) return false;
 	const move = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[a];
 	if (move) { cursor = [Math.max(0, Math.min(W - 1, cursor[0] + move[0])), Math.max(0, Math.min(H - 1, cursor[1] + move[1]))]; paint(); return true; }
@@ -293,6 +345,8 @@ ctx = await startSolo({
 		<li>Draw a path of 1 to 5 bubbles that touch, side by side or diagonally. The path is a poker hand, scored <span class="bal-t-blue">Chips</span> x <span class="bal-t-red">Mult</span> as in Balatro.</li>
 		<li>Popped bubbles are gone for the blind. The ones above fall, and the draw pile's cards drop in from the top while they last. After that the board has gaps.</li>
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
+		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
+		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
 		<li>Tools: a <b>Magnet</b> swaps two bubbles that touch. A <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. Each use takes a tool charge.</li>
 		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>
 		<li>Touch or mouse: drag across bubbles, then Pop (or tap the last bubble). Keys: arrows move, ${keyLabel('confirm')} takes a bubble, ${keyLabel('cancel')} undoes, ${keyLabel('secondary')} pops, ${keyLabel('context')} switches tool, ${keyLabel('menu')} menu. A controller works the same way.</li>`,

@@ -25,12 +25,16 @@
 //           { t: 'bomb', at: [x, y] }            clear a 3 x 3 (a tool charge)
 //           { t: 'cash' }                        after a blind is beaten: take the money, go to the shop
 //           { t: 'buy', i }                      buy shop offer i          { t: 'next' }   leave the shop
+//           { t: 'joker', i }                    buy the shop's joker i    { t: 'reroll' } new jokers in the shop, for money
+//           { t: 'sell', i }                     sell your joker i         { t: 'move', i, to }  put your joker i at place `to`
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
 import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom } from '../../micatro/js/engine/core.js';
 import { registerMod } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
+import { describe } from '../../micatro/js/engine/describe.js';
+import { JOKERS, live } from './jokers.js';
 
-export const RULES_REV = 1;
+export const RULES_REV = 2;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -58,7 +62,8 @@ const fail = (error) => ({ ok: false, error });
 const evt = (e) => { if (R) R.events.push(e); };
 
 /** The longest chain allowed: Micatro's hand size less the 3 cards a Balatro hand holds beyond those it plays. */
-export const chainMax = () => Math.max(1, G.hand.config.card_limit - 3);
+export const CHAIN_FLOOR = 4;   // (owner, 2026-12-11: whatever cuts the hand size, a chain may always be 4 long)
+export const chainMax = () => Math.max(CHAIN_FLOOR, G.hand.config.card_limit - 3);
 const toolsLeft = () => G.GAME.current_round.discards_left;
 const handsLeft = () => G.GAME.current_round.hands_left;
 
@@ -88,25 +93,45 @@ function drawOne() { return G.deck.cards.length ? G.deck.cards[G.deck.cards.leng
 // draw pile, Micatro's rule is the right one: the blind ends.
 function anchorFor(busy) { return R.area.cards.find((c) => !busy.includes(c)) || null; }
 /** Fill the board's gaps from the deck, new bubbles from the top (board.js refillOrder). */
-function refill() {
+// FACE-DOWN BUBBLES (owner, 2026-12-11). The bosses that draw cards face-down in Balatro do it to the bubbles that drop
+// onto the board: The House to the whole first board, The Mark to every face card, The Wheel to 1 in 7, The Fish to the
+// ones that drop in after a chain. Micatro's blind is asked, card by card, as it is for a card drawn to hand. A face-down
+// bubble can be put in a path, swapped and bombed like any other; what it is shows when it is popped. Nothing that is
+// sent out of here (the view, the events) says what a face-down bubble is: it goes by a number of its own.
+const blindOn = () => !!(G.GAME.blind && !G.GAME.blind.disabled && phaseNow() === 'play');
+const isDown = (id) => R.down.has(id) && blindOn();
+const pid = (id) => (isDown(id) ? R.alias.get(id) : id);
+function staysDown(c, why) {
+	const b = G.GAME.blind; if (!b || b.disabled) return false;
+	const fish = b.name === 'The Fish', was = b.prepped;
+	if (fish) b.prepped = why === 'pop' ? true : undefined;
+	try { return !!b.stay_flipped(G.hand, c); } finally { if (fish) b.prepped = was; }
+}
+/** A bubble has left the board. */
+const gone = (id) => { R.byId.delete(id); R.down.delete(id); };
+function refill(why) {
 	// A card Micatro itself drew to its hand (The Serpent draws 3 after every play or discard) is not on the board: on the
 	// board, cards come in as bubbles from the top. It goes back on top of the draw pile, to drop in first.
 	for (const c of G.hand.cards.slice()) if (!R.byId.has(c.sort_id)) moveTo(c, G.deck);
 	const order = BD.refillOrder(R.board), ids = [];
-	for (let i = 0; i < order.length; i++) { const c = drawOne(); if (!c) break; moveTo(c, R.area); R.byId.set(c.sort_id, c); ids.push(c.sort_id); }
+	for (let i = 0; i < order.length; i++) {
+		const c = drawOne(); if (!c) break;
+		moveTo(c, R.area); R.byId.set(c.sort_id, c); ids.push(c.sort_id);
+		if (staysDown(c, why)) { R.down.add(c.sort_id); R.alias.set(c.sort_id, -(++R.aliasN)); }
+	}
 	const drops = BD.refill(R.board, ids);
-	if (drops.length) evt({ t: 'drop', drops });
+	if (drops.length) evt({ t: 'drop', drops: drops.map((d) => ({ ...d, id: pid(d.id) })) });
 }
 /** Every card still on the board goes back to Micatro's deck (a blind is over). */
 function clearBoard() {
 	for (const c of R.area.cards.slice()) moveTo(c, G.deck);
-	R.board = BD.emptyBoard(); R.byId = new Map();
+	R.board = BD.emptyBoard(); R.byId = new Map(); R.down = new Set();
 }
 /** After a chain or a tool: what is left falls, and the gaps fill, unless the blind is over. */
-function settle() {
+function settle(why) {
 	const moves = BD.fall(R.board);
-	if (moves.length) evt({ t: 'fall', moves });
-	if (phaseNow() === 'play') refill(); else clearBoard();
+	if (moves.length) evt({ t: 'fall', moves: moves.map((m) => ({ ...m, id: pid(m.id) })) });
+	if (phaseNow() === 'play') refill(why); else clearBoard();
 }
 /** The stage 1 shop's offers, from the seed: level-ups of 3 poker hands, a hand for the next blind, a tool charge for it. */
 function makeShop() {
@@ -121,7 +146,14 @@ function makeShop() {
 export function newGame(seed) {
 	seed = String(seed || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'bubblebop';
 	newRun({ seed, back: 'b_challenge', mods: [MOD] });
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), byId: new Map(), acts: '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	// (owner, 2026-12-11: The Serpent, which draws 3 cards after every play, is left out of Bubblebop. It is first rolled at
+	// ante 5, so banning it here, after the run's first boss is rolled, loses nothing.)
+	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
+	// THE JOKERS (stage 2). Micatro's own shop sells them: its two card slots hold jokers only (no tarot or planet cards
+	// until stage 3), and only the jokers that are in the game yet (jokers.js: the batches).
+	G.GAME.tarot_rate = 0; G.GAME.planet_rate = 0;
+	for (const k of Object.keys(JOKERS)) if (!live(k)) G.GAME.banned_keys[k] = true;
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
 }
 
@@ -134,8 +166,29 @@ function doBlind() {
 	if (R.bonus.hands) G.GAME.current_round.hands_left += R.bonus.hands;
 	if (R.bonus.tools) G.GAME.current_round.discards_left += R.bonus.tools;
 	R.bonus = { hands: 0, tools: 0 }; R.last = null; R.shop = null;
-	refill();
+	refill('deal');
 	return { ok: true };
+}
+// A CHAIN LONGER THAN 5 (the jokers that raise the hand size raise the chain length: Juggler 6, Troubadour 7, Turtle
+// Bean 10). A poker hand is 5 cards: of a longer chain the BEST 5 are the played hand, and the other bubbles pop with
+// it unscored (they are gone for the blind like the rest, and are no "discard" to any joker). Best is by what the hand
+// table pays now: (the hand's chips + its scoring cards' chips) x the hand's mult; between equals, the five earliest
+// along the path.
+export const PLAY_MAX = 5;
+function bestFive(chain) {
+	if (chain.length <= PLAY_MAX) return chain;
+	let best = null, bestWorth = -1;
+	const pick = [], rec = (from) => {
+		if (pick.length === PLAY_MAX) {
+			const cards = pick.map((i) => chain[i]); let worth = 0;
+			try { const pi = pokerInfo(cards), hd = pi && G.GAME.hands[pi.text]; if (hd) worth = (hd.chips + (pi.scoring_hand || []).reduce((t, c) => t + (c.debuff ? 0 : (c.base.nominal || 0)), 0)) * hd.mult; } catch (e) { worth = 0; }
+			if (worth > bestWorth) { bestWorth = worth; best = cards; }
+			return;
+		}
+		for (let i = from; i <= chain.length - (PLAY_MAX - pick.length); i++) { pick.push(i); rec(i + 1); pick.pop(); }
+	};
+	rec(0);
+	return best || chain.slice(0, PLAY_MAX);
 }
 function doPop(a) {
 	if (phaseNow() !== 'play') return fail('there is no blind in play');
@@ -149,9 +202,11 @@ function doPop(a) {
 	for (const c of ring) moveTo(c, G.hand);
 	if (anchor) { moveTo(anchor, G.hand); anchor.debuff = true; }
 	const unanchor = () => { if (anchor) { anchor.debuff = wasDebuff; if (anchor.area === G.hand) moveTo(anchor, R.area); } };
-	const back = () => { unanchor(); for (const c of [...chain, ...ring]) if (c.area === G.hand) moveTo(c, R.area); G.hand.unhighlight_all(); };
-	let r = mAct({ type: 'highlight', ids: chain.map((c) => c.sort_id) });
+	const played = bestFive(chain), spare = chain.filter((c) => !played.includes(c));
+	const back = () => { unanchor(); for (const c of [...chain, ...ring]) if (c.area === G.hand || c.area === G.discard) moveTo(c, R.area); G.hand.unhighlight_all(); };
+	let r = mAct({ type: 'highlight', ids: played.map((c) => c.sort_id) });
 	if (!r.ok) { back(); return fail(r.error); }
+	for (const c of spare) moveTo(c, G.discard);   // (popped with the chain, unscored: not held in hand while it is played)
 	const score0 = G.GAME.chips;
 	r = mAct({ type: 'play' });
 	if (!r.ok) { back(); return fail(r.error); }
@@ -161,14 +216,14 @@ function doPop(a) {
 	// gone from the board with the chain: it is in the discard pile now, and must not be on the board as well.
 	const taken = ringCells.filter((c, i) => ring[i].area !== G.hand);
 	for (const c of ring) if (c.area === G.hand) moveTo(c, R.area);
-	for (const c of [...path, ...taken]) R.byId.delete(BD.at(R.board, c));
+	for (const c of [...path, ...taken]) gone(BD.at(R.board, c));
 	BD.clear(R.board, [...path, ...taken]);
 	const total = G.GAME.last_hand_total != null ? G.GAME.last_hand_total : G.GAME.chips - score0;
 	R.last = { hand: G.GAME.last_hand_played || '', total, n: path.length };
-	evt({ t: 'pop', path: path.map((c) => [c.x, c.y]), hand: R.last.hand, total, taken: taken.map((c) => [c.x, c.y]) });
+	evt({ t: 'pop', path: path.map((c) => [c.x, c.y]), hand: R.last.hand, total, taken: taken.map((c) => [c.x, c.y]), spare: path.filter((c, i) => spare.includes(chain[i])).map((c) => [c.x, c.y]) });
 	const wasPlay = phaseNow() === 'play';
 	if (!wasPlay && phaseNow() !== 'lost') { R.beaten++; evt({ t: 'beaten', n: R.beaten }); }
-	settle();
+	settle('pop');
 	return { ok: true };
 }
 function doMagnet(a) {
@@ -178,6 +233,9 @@ function doMagnet(a) {
 	if (err) return fail(err);
 	BD.swap(R.board, p, q);
 	G.GAME.current_round.discards_left -= 1; G.GAME.current_round.discards_used = (G.GAME.current_round.discards_used || 0) + 1;
+	// A MAGNET IS A TOOL USED, but no card is discarded by it, so Micatro's jokers do not see it. The one joker that counts
+	// tools used, not cards cleared, is told here: Green Joker, -1 Mult per tool used (a Bomb it sees itself, as a discard).
+	for (const j of G.jokers.cards) if (j.ability.name === 'Green Joker' && !j.debuff) j.ability.mult = Math.max(0, (j.ability.mult || 0) - ((j.ability.extra && j.ability.extra.discard_sub) || 1));
 	evt({ t: 'magnet', a: [p.x, p.y], b: [q.x, q.y] });
 	return { ok: true };
 }
@@ -200,10 +258,10 @@ function doBomb(a) {
 	G.hand.config.highlighted_limit = lim;
 	if (anchor && anchor.area === G.hand) moveTo(anchor, R.area);
 	if (!r.ok) { for (const c of cards) if (c.area === G.hand) moveTo(c, R.area); G.hand.unhighlight_all(); return fail(r.error); }
-	for (const c of hit) R.byId.delete(BD.at(R.board, c));
+	for (const c of hit) gone(BD.at(R.board, c));
 	BD.clear(R.board, hit);
 	evt({ t: 'bomb', at: [at.x, at.y], cells: hit.map((c) => [c.x, c.y]) });
-	settle();
+	settle('tool');
 	return { ok: true };
 }
 function doCash() {
@@ -225,6 +283,47 @@ function doBuy(a) {
 	evt({ t: 'buy', k: o.k, hand: o.hand || null });
 	return { ok: true };
 }
+/** Buy the joker in the shop's slot i (Micatro's own buy: its price, the joker slots). */
+function doJoker(a) {
+	if (phaseNow() !== 'shop') return fail('the shop is not open');
+	const c = G.shop_jokers.cards[a.i | 0];
+	if (!c || c.ability.set !== 'Joker') return fail('that is not for sale');
+	if (G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
+	const r = mAct({ type: 'buy', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'joker', key: c.config.center.key });
+	return { ok: true };
+}
+function doReroll() {
+	if (phaseNow() !== 'shop') return fail('the shop is not open');
+	const r = mAct({ type: 'reroll_shop' });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'reroll' });
+	return { ok: true };
+}
+/** Sell your joker i (before a blind, during one, or in the shop). */
+function doSell(a) {
+	const ph = phaseNow();
+	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
+	const c = G.jokers.cards[a.i | 0];
+	if (!c) return fail('there is no joker there');
+	const r = mAct({ type: 'sell', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'sell', key: c.config.center.key });
+	return { ok: true };
+}
+/** Put your joker i at place `to` (jokers act from left to right). */
+function doMove(a) {
+	const ph = phaseNow();
+	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
+	const n = G.jokers.cards.length, i = a.i | 0, to = a.to | 0;
+	if (!(i >= 0 && i < n && to >= 0 && to < n) || i === to) return fail('that is not a place');
+	const ids = G.jokers.cards.map((c) => c.sort_id); ids.splice(to, 0, ids.splice(i, 1)[0]);
+	const r = mAct({ type: 'reorder', area: 'jokers', ids });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'move', i, to });
+	return { ok: true };
+}
 function doNext() {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const r = mAct({ type: 'next_round' });
@@ -244,6 +343,10 @@ function encode(a) {
 	if (a.t === 'cash') return 'c';
 	if (a.t === 'buy') return 'y' + A64[a.i | 0];
 	if (a.t === 'next') return 'n';
+	if (a.t === 'joker') return 'j' + A64[a.i | 0];
+	if (a.t === 'sell') return 's' + A64[a.i | 0];
+	if (a.t === 'reroll') return 'r';
+	if (a.t === 'move') return 'o' + A64[a.i | 0] + A64[a.to | 0];
 	return '';
 }
 /** A record -> its actions, or null if it is not one. */
@@ -256,6 +359,9 @@ export function decode(acts) {
 		if (ch === 'B') out.push({ t: 'blind' });
 		else if (ch === 'c') out.push({ t: 'cash' });
 		else if (ch === 'n') out.push({ t: 'next' });
+		else if (ch === 'r') out.push({ t: 'reroll' });
+		else if (ch === 'j' || ch === 's') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: ch === 'j' ? 'joker' : 'sell', i }); }
+		else if (ch === 'o') { const i = A64.indexOf(acts[k++]), to = A64.indexOf(acts[k++]); if (i < 0 || to < 0) return null; out.push({ t: 'move', i, to }); }
 		else if (ch === 'y') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'buy', i }); }
 		else if (ch === 'b') { const at = one(); if (!at) return null; out.push({ t: 'bomb', at }); }
 		else if (ch === 'm') { const a = one(), b = one(); if (!a || !b) return null; out.push({ t: 'magnet', a, b }); }
@@ -272,7 +378,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
@@ -281,7 +387,21 @@ export function act(a) {
 }
 
 // ---------------------------------------------------------------- what is seen
-const faceOf = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
+/** Micatro's text for a card, its colour marks taken out: "{C:mult}+4{} Mult" -> "+4 Mult". */
+const plain = (lines) => (lines || []).map((l) => String(l).replace(/\{[^}]*\}/g, '')).join(' ').replace(/\s+/g, ' ').trim();
+/**
+ * A joker as it is seen: its name, what it says ON THE BOARD (a joker mapped or reworked for the grid says its own text,
+ * with Micatro's "(Currently ...)" count after it), and its price to buy or to sell.
+ */
+function jokerOf(c) {
+	const key = c.config.center.key, J = JOKERS[key] || null;
+	let d = null; try { d = describe(c); } catch (e) { d = null; }
+	const lines = (d && d.lines) || [], own = J && J.text ? J.text : null;
+	const now = own ? plain(lines.filter((l) => /Currently/.test(l))) : '';
+	return { id: c.sort_id, key, name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : plain(lines), rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.debuff ? { debuff: true } : {}) };
+}
+const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
+const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
 /**
  * The run as it is seen (the page draws this, and a spectator is sent it). Everything on the board is face up, so it
  * is all here; the ORDER of the draw pile is not (only how many cards it holds).
@@ -300,6 +420,8 @@ export function view() {
 		last: R.last ? { ...R.last } : null,
 		levels: Object.fromEntries(G.handlist.filter((h) => G.GAME.hands[h] && G.GAME.hands[h].visible !== false).map((h) => [h, { level: G.GAME.hands[h].level, chips: G.GAME.hands[h].chips, mult: G.GAME.hands[h].mult }])),
 		shop: ph === 'shop' && R.shop ? R.shop.map((o) => ({ ...o })) : null, bonus: { ...R.bonus },
+		jokers: G.jokers.cards.map(jokerOf), jokerSlots: G.jokers.config.card_limit | 0,
+		shopJokers: ph === 'shop' ? G.shop_jokers.cards.filter((c) => c.ability.set === 'Joker').map(jokerOf) : null, reroll: ph === 'shop' ? G.GAME.current_round.reroll_cost | 0 : null,
 		stars: starsFor(),
 	};
 }
@@ -315,8 +437,12 @@ export function preview(path) {
 	if (err) return { ok: false, error: err };
 	const cards = cs.map((c) => cardOf(BD.at(R.board, c)));
 	// (the poker hand it makes, by Micatro's own reading, with that hand's chips and mult at its level now)
-	let hand = '', base = null; try { const pi = pokerInfo(cards); hand = (pi && (pi.disp_text || pi.text)) || ''; const hd = pi && G.GAME.hands[pi.text]; if (hd) base = { chips: hd.chips, mult: hd.mult, level: hd.level }; } catch (e) { hand = ''; }
-	return { ok: true, n: cs.length, hand, base, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
+	// (a path with a face-down bubble in it: what hand it makes is not known until it is popped)
+	if (cs.some((c) => isDown(BD.at(R.board, c)))) return { ok: true, n: cs.length, hand: '', base: null, hidden: true, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
+	// (of a chain longer than 5, the best 5 are the hand: `spare` are the cells of the others)
+	const five = bestFive(cards), spare = cs.filter((c, i) => !five.includes(cards[i])).map((c) => [c.x, c.y]);
+	let hand = '', base = null; try { const pi = pokerInfo(five); hand = (pi && (pi.disp_text || pi.text)) || ''; const hd = pi && G.GAME.hands[pi.text]; if (hd) base = { chips: hd.chips, mult: hd.mult, level: hd.level }; } catch (e) { hand = ''; }
+	return { ok: true, n: cs.length, hand, base, spare, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
 }
 /** The stars the run is worth so far: 3 a blind beaten, 28 more for winning (100 for a whole run). */
 export function starsFor() { return R ? R.beaten * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }

@@ -1,8 +1,9 @@
 // bubblebop_lib.mjs — what Bubblebop's suites share: what two tables must agree on, and the moves the browser suites
 // play inside the page (sent to it as text: each function stands alone, no closures). The moves play the game honestly
 // (a run's replay must still be its record): `best` looks at every path of up to 5 bubbles on the board and pops the
-// one that scores most by the hand table; `worst` pops one low bubble.
-export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h: v.hands, t: v.tools, d: v.dollars, n: v.n, b: v.board.map((col) => col.map((c) => (c ? c.key : '.')).join('')).join('|'), dk: v.deck, ds: v.discard, sh: v.shop, bo: v.bonus });
+// one that scores most by the hand table; `worst` pops one low bubble. A face-down bubble is not known to the bot: it
+// leaves them out of its best path, and pops one alone when there is nothing else.
+export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h: v.hands, t: v.tools, d: v.dollars, n: v.n, b: v.board.map((col) => col.map((c) => (c ? (c.down ? 'd' + c.id : c.key) : '.')).join('')).join('|'), dk: v.deck, ds: v.discard, sh: v.shop, bo: v.bonus, j: (v.jokers || []).map((x) => x.key + x.sell), sj: (v.shopJokers || []).map((x) => x.key + x.cost), rr: v.reroll });
 
 /**
  * One step of a run, for a page hook G (window.__bubblebop) or a node stand-in { E, S, view(), act(a) }.
@@ -19,7 +20,7 @@ export const step = (G, how) => {
 	const R = { Ace: 14, King: 13, Queen: 12, Jack: 11 }, rk = (c) => R[c.rank] || +c.rank, chip = (c) => (c.rank === 'Ace' ? 11 : R[c.rank] ? 10 : +c.rank);
 	if (how !== 'best') {
 		let low = null;
-		for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && (!low || chip(c) < chip(low.c))) low = { c, x, y }; }
+		for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && (!low || (!c.down && (low.c.down || chip(c) < chip(low.c))))) low = { c, x, y }; }
 		G.act({ t: 'pop', path: [[low.x, low.y]] });
 		return phase();
 	}
@@ -49,11 +50,12 @@ export const step = (G, how) => {
 		const [x, y] = path[path.length - 1];
 		for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
 			if (!dx && !dy) continue; const c = at(x + dx, y + dy);
-			if (!c || path.some((p) => p[0] === x + dx && p[1] === y + dy)) continue;
+			if (!c || c.down || path.some((p) => p[0] === x + dx && p[1] === y + dy)) continue;
 			path.push([x + dx, y + dy]); cards.push(c); walk(path, cards); path.pop(); cards.pop();
 		}
 	};
-	for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c) walk([[x, y]], [c]); }
+	for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && !c.down) walk([[x, y]], [c]); }
+	if (!best) { for (let x = 0; x < W && !best; x++) for (let y = 0; y < H && !best; y++) if (at(x, y)) best = [[x, y]]; }   // (every bubble is face-down)
 	if (!best) return phase();
 	G.act({ t: 'pop', path: best });
 	if (phase() === 'eval') G.act({ t: 'cash' });
@@ -63,5 +65,7 @@ export const step = (G, how) => {
 export const one = (G) => { if (G.S.phase === 'blind') G.act({ t: 'blind' }); G.act({ t: 'magnet', a: [0, 0], b: [1, 1] }); };
 /** In the shop: buy the first thing the run can pay for. */
 export const shopBuy = (G) => { const v = G.view(); const i = (v.shop || []).findIndex((o) => !o.sold && o.price <= v.dollars); if (i >= 0) G.act({ t: 'buy', i }); };
+/** In the shop: buy a joker the run can pay for and has room for (else nothing). */
+export const jokerBuy = (G) => { const v = G.view(); const i = (v.shopJokers || []).findIndex((j) => j.cost <= v.dollars); if (i >= 0 && v.jokers.length < v.jokerSlots) G.act({ t: 'joker', i }); };
 /** A node stand-in for the page's hook, over the engine (solo.js) and a run S. */
 export const nodeHook = (E, S) => ({ E, S, view: () => E.view(S), act: (a) => E.act(S, a) });
