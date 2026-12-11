@@ -55,7 +55,9 @@ import { JOKERS, liveAt } from './jokers.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 10, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10;
+export const RULES_REV = 11, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11;
+//  11: a pack of tarots or spectrals deals ONE ROW of bubbles to use its cards on, not a whole board (owner, 2026-12-11:
+//      "49 is way too many"); a spectral that acts on "the cards in your hand" acts on that whole row
 //  10: TAGS (stage 4, part 2): a Small or Big Blind may be skipped for its tag   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
@@ -436,7 +438,8 @@ function useCard(c, cellsIn) {
 	if (area) {
 		if (cells.length) return fail('that card takes no bubbles: it acts on a random part of the board');
 		const all = BD.cells().filter((p) => BD.at(R.board, p) != null);
-		cells = BD.bombCells(R.board, all[Math.floor(pseudorandom(pseudoseed('bb_area')) * all.length)]);
+		// (in an open pack the row it dealt is the hand: the whole row. During a blind: a random 3 x 3.)
+		cells = R.packBoard && R.rev >= REV_ROW ? all : BD.bombCells(R.board, all[Math.floor(pseudorandom(pseudoseed('bb_area')) * all.length)]);
 	} else {
 		if (cells.length < need.min || cells.length > need.max) return fail(need.max === 1 ? 'pick 1 bubble' : need.min === need.max ? `pick ${need.max} bubbles` : `pick 1 to ${need.max} bubbles`);
 		const seen = new Set();
@@ -509,7 +512,16 @@ function doTake(a) {
 /** The pack has closed: the board it dealt to pick from goes back into the deck. (Or another pack has opened in its place: a tag's.) */
 function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } packOpened(); }
 /** A pack of tarots or spectrals is open and has no board yet: it is dealt one. */
-function packOpened() { if (phaseNow() === 'pack' && !R.packBoard && (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK)) { refill('pack'); R.packBoard = true; } }
+function packOpened() {
+	if (!(phaseNow() === 'pack' && !R.packBoard && (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK))) return;
+	R.packBoard = true;
+	if (R.rev < REV_ROW) { refill('pack'); return; }   // (before revision 11: a whole board)
+	// ONE ROW (owner, 2026-12-11): the bottom row, 7 bubbles from the top of the deck. It is the pack's "hand".
+	sweepHand();
+	const drops = [];
+	for (let x = 0; x < BD.W; x++) { const c = drawOne(); if (!c) break; moveTo(c, R.area); R.byId.set(c.sort_id, c); R.board[x][0] = c.sort_id; drops.push({ id: c.sort_id, x, y: 0 }); }
+	if (drops.length) evt({ t: 'drop', drops });
+}
 /**
  * SKIP THE BLIND ON OFFER FOR ITS TAG (Balatro's skip: the Small and the Big Blind, never the boss). A skipped blind is
  * not beaten: it earns no stars. Some tags open a booster pack at once.

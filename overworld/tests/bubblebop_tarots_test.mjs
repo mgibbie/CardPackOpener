@@ -97,8 +97,8 @@ try {
 		const pk = E.view(T).packs[packAt(T, /Arcana/)];
 		E.act(T, { t: 'pack', i: packAt(T, /Arcana/) });
 		let v = E.view(T);
-		A(T.phase === 'pack' && v.board.flat().filter(Boolean).length === 49 && v.deck === 3 && v.board.flat().every((c) => !c.down) && v.pack.cards.every((c) => c.set === 'Tarot' || c.set === 'Spectral'), 'an ' + pk.name + ' opens on tarots and deals a board of 49 to pick from (all face up: no blind is on)', [T.phase, v.pack]);
-		const ti = v.pack.cards.findIndex((c) => c.pick), tc = v.pack.cards[ti], cells = [[1, 1], [2, 2], [3, 3]].slice(0, tc.pick.min === 2 ? 2 : Math.min(tc.pick.max, 3)), before = cells.map((c) => v.board[c[0]][c[1]]);
+		A(T.phase === 'pack' && v.board.flat().filter(Boolean).length === 7 && v.deck === 45 && v.board.every((col) => col[0] && !col[0].down && col.slice(1).every((c) => !c)) && v.pack.cards.every((c) => c.set === 'Tarot' || c.set === 'Spectral'), 'an ' + pk.name + ' opens on tarots and deals one row of 7 bubbles to pick from (face up: no blind is on; the other 45 cards stay in the deck)', [T.phase, v.pack]);
+		const ti = v.pack.cards.findIndex((c) => c.pick), tc = v.pack.cards[ti], cells = [[1, 0], [3, 0], [5, 0]].slice(0, tc.pick.min === 2 ? 2 : Math.min(tc.pick.max, 3)), before = cells.map((c) => v.board[c[0]][c[1]]);
 		A(ti >= 0 && !E.act(T, { t: 'take', i: ti }).ok && !E.act(T, { t: 'pop', path: [[0, 0]] }).ok && !E.act(T, { t: 'bomb', at: [3, 3] }).ok, 'a tarot of the pack that changes cards is not taken without bubbles; the pack\'s board is for picking only (no chain, no tool)');
 		const r = E.act(T, { t: 'take', i: ti, cells }); v = E.view(T);
 		A(r.ok && (T.phase === 'shop' ? v.board.flat().filter(Boolean).length === 0 && v.deck === G().playing_cards.length : v.pack.picks >= 1), tc.name + ' is taken on the bubbles picked; when the pack closes its board goes back into the deck', [T.phase, v.deck]);
@@ -129,7 +129,7 @@ try {
 			E.act(S, { t: 'pack', i: pi });
 			const ti = E.view(S).pack.cards.findIndex((c) => c.pick && c.key !== 'c_hanged_man'); if (ti < 0) continue;
 			const need = E.view(S).pack.cards[ti].pick;
-			if (!E.act(S, { t: 'take', i: ti, cells: [[2, 2], [4, 3]].slice(0, Math.max(need.min, Math.min(2, need.max))) }).ok) continue;
+			if (!E.act(S, { t: 'take', i: ti, cells: [[2, 0], [4, 0]].slice(0, Math.max(need.min, Math.min(2, need.max))) }).ok) continue;
 			if (S.phase === 'pack') E.act(S, { t: 'skip' });
 			E.act(S, { t: 'next' }); E.act(S, { t: 'blind' }); done = S;
 		}

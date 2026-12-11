@@ -136,9 +136,11 @@ function cellUnder(ev, strict = false) {
 	const b = el.board; if (!b) return null;
 	const r = b.getBoundingClientRect(), cs = r.width / W;
 	const fx = (ev.clientX - r.left) / cs, fy = (ev.clientY - r.top) / cs, x = Math.floor(fx), yTop = Math.floor(fy);
-	if (x < 0 || x >= W || yTop < 0 || yTop >= H) return null;
+	// (rows: the 7 of a blind's board; 1 when an open pack shows only the row it dealt)
+	const rows = b.classList.contains('is-row') ? 1 : H;
+	if (x < 0 || x >= W || yTop < 0 || yTop >= rows) return null;
 	if (strict && Math.hypot(fx - x - 0.5, fy - yTop - 0.5) > 0.35) return null;
-	return [x, H - 1 - yTop];
+	return [x, rows - 1 - yTop];
 }
 function onDown(ev) {
 	const V = ctx.V;
@@ -345,7 +347,10 @@ function render(V) {
 		const board = h('div', 'bb-board'); el.board = board;
 		if (tool && tool !== 'card') board.classList.add('has-item', 'item-' + tool);
 		board.addEventListener('pointerleave', () => { if (hover) { hover = null; paint(); } });
-		for (let yTop = 0; yTop < H; yTop++) for (let x = 0; x < W; x++) {
+		// (an open pack's board is the one row it dealt: only that row is drawn)
+		const rowOnly = V.phase === 'pack' && V.board.every((col) => col.slice(1).every((c) => !c));
+		if (rowOnly) board.classList.add('is-row');
+		for (let yTop = rowOnly ? H - 1 : 0; yTop < H; yTop++) for (let x = 0; x < W; x++) {
 			const y = H - 1 - yTop, c = V.board[x][y];
 			const b = h('div', 'bb-cell' + (c ? ' b-bubble' : ' is-empty'));
 			b.dataset.x = x; b.dataset.y = y;
@@ -497,7 +502,7 @@ ctx = await startSolo({
 		<li>Popped bubbles are gone for the blind. The ones above fall, and the draw pile's cards drop in from the top while they last. After that the board has gaps.</li>
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
 		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
-		<li><b>Tarots</b> come from the shop and from <b>Arcana Packs</b>. One that changes cards is used on bubbles you pick on the board (any bubbles: they need not touch), during a blind or on the board an Arcana Pack deals. A <b>Standard Pack</b> adds a card to your deck.</li>
+		<li><b>Tarots</b> come from the shop and from <b>Arcana Packs</b>. One that changes cards is used on bubbles you pick on the board (any bubbles: they need not touch), during a blind or on the row of 7 bubbles an Arcana Pack deals. A <b>Standard Pack</b> adds a card to your deck.</li>
 		<li><b>Spectral</b> cards come in <b>Spectral Packs</b>. Some take a bubble you pick; some act on a random 3 by 3 of the board; some act on your jokers.</li>
 		<li><b>Planets</b> level a poker hand up. The shop sells them one at a time (you hold up to 2: use them from Jokers), and in <b>Celestial Packs</b>: choose one and it is used at once. A <b>Buffoon Pack</b> lets you choose a joker.</li>
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
@@ -520,5 +525,5 @@ window.__bubblebop.table = {
 	get picks() { return picks.map((c) => c.slice()); }, get cardPick() { return cardPick ? { ...cardPick } : null; },
 	pick: (c) => pick(c), pop, setTool, setPath: (p) => setPath(p.map((c) => c.slice())),
 	/** (tests) the centre of a cell on the screen */
-	cellXY: (x, y) => { const r = el.board.getBoundingClientRect(), cs = r.width / W; return [r.left + (x + 0.5) * cs, r.top + (H - 1 - y + 0.5) * cs]; },
+	cellXY: (x, y) => { const r = el.board.getBoundingClientRect(), cs = r.width / W, rows = el.board.classList.contains('is-row') ? 1 : H; return [r.left + (x + 0.5) * cs, r.top + (rows - 1 - y + 0.5) * cs]; },
 };

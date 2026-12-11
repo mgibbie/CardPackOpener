@@ -249,7 +249,7 @@ try {
 		await t.ready(); await t.click('.b-new');
 		await press(t, '.b-pass');
 		let v = await G(t, (g) => g.view());
-		A(v.phase === 'pack' && v.pack.picks === 2 && await waitFor(() => t.has('.bb-pack'), 2000) && await t.ev(() => document.querySelectorAll('.b-take').length === 5 && document.querySelectorAll('.b-bubble').length === 49), 'touch: the Charm Tag opens its Mega Arcana Pack at once: 5 tarots (choose 2) and a board of 49 to pick from');
+		A(v.phase === 'pack' && v.pack.picks === 2 && await waitFor(() => t.has('.bb-pack'), 2000) && await t.ev(() => document.querySelectorAll('.b-take').length === 5 && document.querySelectorAll('.b-bubble').length === 7), 'touch: the Charm Tag opens its Mega Arcana Pack at once: 5 tarots (choose 2) and a row of 7 bubbles to pick from');
 		await press(t, '.b-skip');
 		v = await G(t, (g) => g.view());
 		A(v.phase === 'blind' && v.slot === 'Big' && !(await t.has('.bb-board')) && await t.has('.b-blind'), 'touch: the pack skipped, the Big Blind is on offer');

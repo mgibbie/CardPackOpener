@@ -146,13 +146,13 @@ try {
 		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); Eng._G().GAME.dollars = 99; window.__bubblebop.refresh(); });
 		await go('.b-pack[data-i="' + arc.pi + '"]');
 		v = await G(t, (g) => g.view());
-		A(v.phase === 'pack' && await waitFor(() => t.has('.bb-board'), 2000) && await t.ev(() => document.querySelectorAll('.b-bubble').length === 49 && !!document.querySelector('.bb-pack') && !document.querySelector('.b-pop') && !document.querySelector('.b-bomb')), `${tag}: an Arcana pack opens with its cards and a board of 49 bubbles to pick from (no Pop, no tools)`);
+		A(v.phase === 'pack' && await waitFor(() => t.has('.bb-board'), 2000) && await t.ev(() => document.querySelectorAll('.b-bubble').length === 7 && document.querySelectorAll('.bb-cell').length === 7 && document.querySelector('.bb-board').classList.contains('is-row') && !!document.querySelector('.bb-pack') && !document.querySelector('.b-pop') && !document.querySelector('.b-bomb')), `${tag}: an Arcana pack opens with its cards and one row of 7 bubbles to pick from (no Pop, no items)`);
 		A(await t.ev((i) => /Pick/.test(document.querySelector('.b-take[data-i="' + i + '"] .bb-price').textContent), arc.ti), `${tag}: a tarot of the pack that changes cards is marked Pick`);
 		await go('.b-take[data-i="' + arc.ti + '"]');
 		p = await pk();
 		A(p.tool === 'card' && p.card.src === 'pack' && p.card.name === arc.card.name && !(await t.has('.bb-pack')) && await t.has('.b-usepick'), `${tag}: choosing it turns to the board: pick bubbles for ${arc.card.name}`, p);
-		const before = [v.board[2][3], v.board[4][5]];
-		await take([2, 3]); await take([4, 5]);
+		const before = [v.board[2][0], v.board[4][0]];
+		await take([2, 0]); await take([4, 0]);
 		if (how === 'key' || how === 'pad') await t.press('secondary', how); else await press(t, '.b-usepick');
 		v = await G(t, (g) => g.view());
 		const Eng = await t.ev(async (ids) => { const Eng = await import('/bubblebop/js/engine.js'); return Eng._G().playing_cards.filter((c) => ids.includes(c.sort_id)).map((c) => ({ enh: c.ability.name, suit: c.base.suit })); }, before.map((c) => c.id));
