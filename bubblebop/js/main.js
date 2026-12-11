@@ -593,7 +593,7 @@ function modCards(k, m, kindAt, pageAt, menuAt) {
 	const body = k.h('div', 'bb-mods bb-modcards');
 	const tabs = k.h('div', 'bb-tabs'); kinds.forEach((x, i) => { const n = cat.filter((c) => c.set === x), b = k.btn(`${k.esc(x)} <span class="bal-muted">${n.filter((c) => !off.has(c.key)).length}/${n.length}</span>`, (x === kind ? 'bal-blue' : 'bal-grey') + ' b-kind', () => go(i, 0)); b.dataset.kind = x; tabs.appendChild(b); }); body.appendChild(tabs);
 	list.slice(at * PER, at * PER + PER).forEach((c) => {
-		const on = !off.has(c.key), r = k.h('div', 'bb-modrow b-card-row' + (on ? '' : ' is-off'), `<div class="bb-jtext"><b>${k.esc(c.name)}</b><small>${k.esc(c.text)}</small></div>`);
+		const on = !off.has(c.key), r = k.h('div', 'bb-modrow b-card-row' + (on ? '' : ' is-off'), `<span class="bb-artslot" data-key="${k.esc(c.key)}"></span><div class="bb-jtext"><b>${k.esc(c.name)}</b><small>${k.esc(c.text)}</small></div>`);
 		const b = k.btn(on ? 'On' : 'Off', (on ? 'bal-green' : 'bal-grey') + ' b-card-sw', () => { if (on) off.add(c.key); else off.delete(c.key); save(); go(kindAt, at); });
 		b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('aria-label', c.name); b.dataset.key = c.key;
 		r.appendChild(b); body.appendChild(r);
@@ -606,7 +606,10 @@ function modCards(k, m, kindAt, pageAt, menuAt) {
 	nav.appendChild(k.btn('Back', 'bal-orange bal-back', () => { k.closeModal(); modsMenu(k, menuAt); }));
 	body.appendChild(nav);
 	k.modal(m.name, body, { cls: 'bb-modsmodal bb-cardsmodal' });
+	// (each card's picture, drawn by Micatro's own painter: cardart.js, loaded when a Cards screen is first opened)
+	(cardArtMod || (cardArtMod = import('./cardart.js'))).then((A) => { for (const s of body.querySelectorAll('.bb-artslot')) { if (s.firstChild) continue; const cv = A.cardArt(s.dataset.key); if (cv) s.appendChild(cv); } }).catch(() => { /* no pictures: the list is whole without them */ });
 }
+let cardArtMod = null;
 await Prefs.load();
 // (the mods a run needs are loaded before anything is begun or replayed: the player's own, those of a replay link, and
 // those of a run kept on this device)
