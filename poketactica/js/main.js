@@ -39,7 +39,7 @@ import * as Stars from '/site/stars.js';
 import * as SPAY from './starpay.js';   // stars are earned on the account: the server pays
 import { goodName } from './goods.js';
 import * as Net from './net.js';
-import { recipeOf, replayTo, validRecipe, unpackRecipe } from './replay.js';
+import { recipeOf, replayTo, validRecipe, unpackRecipe, packRecipe } from './replay.js';
 import { clipStart, copyClip } from '/site/clip.js';
 import { arenaById, matchSetup } from './arenas.js';
 import { asPlayable, asArena } from './editor.js';
@@ -1351,11 +1351,11 @@ const starCall = (a, b) => MP.call(a, b);
 function askTicket() { if (!starTk && signedIn()) SPAY.ticket(starCall, true).then((t) => { if (!starTk) starTk = t; }); }
 function showPay() { for (const e of document.querySelectorAll('.pt-pay')) if (starPay && e.dataset.run === String(starPay.n)) { e.textContent = SPAY.words(starPay, starPay.extra); e.dataset.pay = starPay.state; } }
 let payN = 0;
-function payRun(report) {
+function payRun(report, battle = null) {
 	if (!(report.stars > 0)) return;
 	const mine = starPay = { n: ++payN, report, worth: report.stars, state: 'wait', paid: 0, extra: '' }, tk = starTk;
 	starTk = '';
-	SPAY.claimRun(starCall, !!signedIn(), tk, report.stars).then((r) => { Object.assign(mine, r); showPay(); askTicket(); });
+	SPAY.claimRun(starCall, !!signedIn(), tk, report.stars, battle).then((r) => { Object.assign(mine, r); showPay(); askTicket(); });
 }
 /** The stars line of a result screen: what the server said of this report's stars ("…" until it answers). */
 const payLine = (report, extra = '') => { const mine = starPay && starPay.report === report ? starPay : null; if (mine) mine.extra = extra; return mine ? `<p class="pt-pay" data-run="${mine.n}" data-pay="${mine.state}">${esc(SPAY.words(mine, extra))}</p>` : `<p>+${report.stars} ★${extra}</p>`; };
@@ -1886,7 +1886,10 @@ function applyBattle() {
 	saveCol(c2);
 	// (the day's tasks, goals.js: counted on this device)
 	if (MODE === 'normal' && !P.online) { const won = P.S.over === 'won', tk = P.target ? P.target.kind : ''; noteDaily({ kos: P.S.units.filter((u) => u.side === 'e' && u.hp <= 0).length, caught: (report.caught || []).length, ...(won ? { wins: 1, ...(tk === 'training' ? { training: 1 } : {}), ...(P.setup && P.setup.perma ? { deadly: 1 } : {}) } : {}) }); }
-	payRun(report);
+	// (the battle is sent with its own record and what it was: the server referees it. poketactica/js/starpay.js)
+	{ const tg = P.target || {}, seed = P.seed, setup = P.setup, acts = P.actions.slice();
+		const what = tg.kind === 'map' ? { t: 'map', id: tg.id, ...(tg.hard ? { hard: true } : {}), ...(tg.ladder ? { ladder: tg.ladder } : {}) } : tg.kind === 'dungeon' && tg.run ? { t: 'dungeon', seed: tg.run.seed, floor: tg.run.floor, ...(tg.run.door ? { door: tg.run.door } : {}) } : tg.kind === 'item' && tg.dive ? { t: 'item', seed: tg.dive.seed, floor: tg.dive.floor, id: tg.dive.id } : tg.kind === 'training' ? { t: 'training' } : null;
+		payRun(report, what && !P.online && setup && !setup.pvp ? { what, pack: () => packRecipe(recipeOf(seed, setup, acts)) } : null); }
 	P.report = report;
 	finishLive();
 	// the gauge's items and card packs, each into the game that owns it (gauge.js)

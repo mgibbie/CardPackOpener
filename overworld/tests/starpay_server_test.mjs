@@ -32,6 +32,13 @@ import { STAR_DEVICE, runKey, RUN_DAYS, DESCENT, descentAllowed, PAY_MAX, TACTIC
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
 import * as TG from '../../poketactica/js/goals.js';
+import * as TR from '../../poketactica/js/replay.js';
+import * as TB from '../../poketactica/js/engine/battle.js';
+import { campaignSetup as tCampaignSetup, mapById as tMapById, hardMap as tHardMap } from '../../poketactica/js/campaign.js';
+import { genFloor as tGenFloor } from '../../poketactica/js/dungeon.js';
+import { makeFigurine as tMakeFigurine } from '../../poketactica/js/figurine.js';
+import { STARTERS as T_STARTERS } from '../../poketactica/js/figcol.js';
+import { makeRng as tMakeRng } from '../rules/rng.js';
 import * as MF from '../../marblefall/js/engine.js';
 import * as INK from '../../inkwell/js/engine.js';
 import * as SC from '../../shadowcircuit/js/engine.js';
@@ -77,7 +84,7 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
@@ -205,9 +212,10 @@ try {
 		{
 			const rd = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 			SC.setData({ species: rd('overworld/data/species_battle.json'), abilities: rd('overworld/data/species_abilities.json'), extra: rd('overworld/data/species_extra.json'), moves: rd('overworld/data/moves_battle.json'), shapes: rd('poketactica/data/move_shapes.json'), abilityShapes: rd('poketactica/data/ability_shapes.json') }, rd('shadowcircuit/data/roster_v' + SC.ROSTER_VERSION + '.json'), SC.ROSTER_VERSION);
-			const sd = await seedOf('paycyd', 'shadowcircuit'), S5 = SC.create(sd), y0 = paidOut('paycyd');
-			for (let i = 0; i < S5.offers.length; i++) SC.act(S5, { t: 'buy', i });
-			const f = SC.act(S5, { t: 'fight', foe: [{ r: 0, lv: 1 }], ft: [], fn: [] }), due = SC.starsFor(S5);
+			// (three first monsters against one level-1 foe: won on nearly every seed. The test takes seeds until it is)
+			let sd = '', S5 = null, f = null; const y0 = paidOut('paycyd');
+			for (let k = 0; k < 6 && !(f && f.ok && f.battle.win); k++) { sd = await seedOf('paycyd', 'shadowcircuit'); S5 = SC.create(sd); for (let i = 0; i < S5.offers.length; i++) SC.act(S5, { t: 'buy', i }); f = SC.act(S5, { t: 'fight', foe: [{ r: 0, lv: 1 }], ft: [], fn: [] }); }
+			const due = SC.starsFor(S5);
 			const q1 = await api('stars-earn', { game: 'shadowcircuit', seed: sd, acts: S5.acts }, tok.paycyd), q2 = await api('stars-earn', { game: 'shadowcircuit', seed: sd, acts: S5.acts }, tok.paycyd);
 			A(f.ok && f.battle.win && due === SC.STARS.PER_LEVEL && q1.status === 200 && q1.paid === due && q2.paid === 0 && q2.already && paidOut('paycyd') === y0 + due && row('starpay:paycyd').day.shadowcircuit.n === due, `Shadow Circuit: a run of one fight won is replayed by the server (the same fight, the same end) and paid its ${due} stars once, counted toward the day's limit`, [f.ok, due, q1.paid, q1.error]);
 		}
@@ -320,6 +328,53 @@ try {
 		sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('pkinbox:payivy', JSON.stringify({ rev: 1, base: now, inbox: 2, last: null, at: now }), now);
 		const k1 = await api('pkinbox-claim', { id: 'claimaaaa1' }, tok.payivy), k2 = await api('pkinbox-claim', { id: 'claimaaaa1' }, tok.payivy), k3 = await api('pkinbox-claim', { id: 'claimbbbb2' }, tok.payivy);
 		A(k1.claimed === 2 && k1.paid === 200 && k1.wallet && k2.again && k2.paid === 0 && k3.claimed === 0 && paidOut('payivy') === i0 + 200, 'the timed inbox: collecting 2 packs\' worth is paid by the server (200 stars) with the wallet in the answer; the same claim asked again, and a new claim of an empty inbox, pay nothing', [k1.claimed, k1.paid, k2.paid, k3.claimed]);
+	}
+	// ---------------- POKETACTICA BATTLES ARE REFEREED (owner, 2026-12-10: "Replay to confirm"): the server builds the place's battle
+	// again, checks the claim is that battle, plays it again, and works out the stars itself
+	{
+		const rd = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+		const data = { species: rd('overworld/data/species_battle.json'), abilities: rd('overworld/data/species_abilities.json'), extra: rd('overworld/data/species_extra.json'), moves: rd('overworld/data/moves_battle.json'), shapes: rd('poketactica/data/move_shapes.json'), abilityShapes: rd('poketactica/data/ability_shapes.json') };
+		/** Plays a battle with simple legal choices (as poketactica_replay_test does): deploy, step toward a foe, attack, Execute, end. */
+		const play = (setup, seed, maxTurns = 40) => {
+			const S = TB.newBattle(seed, setup, data), actions = [], tryAct = (a) => { const r = TB.act(S, a, data); if (r.ok) actions.push(a); return r.ok; };
+			while (!S.over && S.turn <= maxTurns) {
+				for (const u of S.units.filter((x) => x.side === 'p' && x.hp > 0 && x.x == null)) if (!TB.unitAt(S, S.map.base.x, S.map.base.y)) tryAct({ t: 'deploy', uid: u.uid });
+				for (const u of TB.onMap(S, 'p')) {
+					if (S.over) break;
+					const foes = TB.onMap(S, 'e'); if (!foes.length) break;
+					const near = (x, y) => Math.min(...foes.map((f) => Math.abs(f.x - x) + Math.abs(f.y - y)));
+					if (!u.moved) { const tiles = [...TB.moveTiles(S, u).values()].sort((a, b) => near(a.x, a.y) - near(b.x, b.y)); if (tiles[0] && (tiles[0].x !== u.x || tiles[0].y !== u.y)) tryAct({ t: 'move', uid: u.uid, x: tiles[0].x, y: tiles[0].y }); }
+					if (!u.acted) { let done = false; for (const mid of u.fig.equipped) { for (const f of foes) if (tryAct({ t: 'attack', uid: u.uid, move: mid, x: f.x, y: f.y })) { done = true; break; } if (done) break; } }
+				}
+				if (S.queue.length) tryAct({ t: 'execute' });
+				if (!S.over) tryAct({ t: 'end' });
+			}
+			return { S, actions };
+		};
+		const team = (lv) => T_STARTERS.slice(0, 3).map((sp, i) => tMakeFigurine(sp, lv, tMakeRng('sp' + i), data, { id: sp + '-sp' + i }));
+		/** A battle at a place, played, as the page would claim it. */
+		const fought = async (m, seed, lv) => { const setup = { ...tCampaignSetup(m, team(lv), data, seed), rev: TB.RULES_REV, perma: true }, g = play(setup, seed); return { won: g.S.over === 'won', gauge: (TB.results(g.S).bonus || []).filter((b) => b.kind === 'stars').reduce((n, b) => n + b.n, 0), code: await TR.packRecipe(TR.recipeOf(seed, setup, g.actions)), S: g.S }; };
+		const tick = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'tactica' }, tok[u])).seed; };
+		const claim = async (u, code, what, stars = 1) => api('stars-earn', { game: 'tactica', kind: 'battle', seed: await tick(u), code, what, stars }, tok[u]);
+		const m1 = tMapById('c1-1'), b1 = await fought(m1, 'camp-c1-1-test1', 60), j0 = paidOut('payjon');
+		const p1 = await claim('payjon', b1.code, { t: 'map', id: 'c1-1' }, 5);
+		A(b1.won && p1.status === 200 && p1.paid === m1.reward.stars + b1.gauge && paidOut('payjon') === j0 + p1.paid && row('starpay:payjon').once.includes('tactica:map:c1-1'), `a Story map won: the server builds the map's battle again, replays it, and pays the first clear (${m1.reward.stars}) and the Bonus Gauge it filled (${b1.gauge}), whatever the page said (5)`, [b1.won, p1.paid, p1.error, b1.gauge]);
+		const b2 = await fought(m1, 'camp-c1-1-test2', 60), p2 = await claim('payjon', b2.code, { t: 'map', id: 'c1-1' }, 999);
+		A(b2.won && p2.paid === b2.gauge && p2.paid < m1.reward.stars + b2.gauge + 1, 'the same map won again: its first clear was paid once; only the Bonus Gauge of this battle is paid (the page said 999)', [p2.paid, b2.gauge, p2.status, p2.error, b2.won]);
+		// the claim is not that place's battle
+		const m2 = tMapById('c1-2'), lies = [await claim('payjon', b1.code, { t: 'map', id: 'c1-2' }), await claim('payjon', b1.code, { t: 'map', id: 'c1-1', hard: true }), await claim('payjon', b1.code, { t: 'dungeon', seed: 'twabc', floor: 90 }), await claim('payjon', b1.code, { t: 'nowhere' }), await claim('payjon', 'not-a-recipe', { t: 'map', id: 'c1-1' })];
+		A(lies[0].status === 403 && lies[1].status === 403 && lies[2].status === 403 && lies[3].status === 400 && lies[4].status === 400 && !!m2, 'the same battle claimed as another map, as the hard set, as Dungeon floor 90: not the battle that place gives; an unknown place and a record that is not one: refused', lies.map((r) => r.status));
+		// weaker foes written into the record: not that place's battle either
+		{ const setup = { ...tCampaignSetup(m2, team(60), data, 'camp-c1-2-soft'), rev: TB.RULES_REV, perma: true }; setup.enemy = setup.enemy.map((e) => ({ ...e, fig: { ...e.fig, level: 1 } })); const g = play(setup, 'camp-c1-2-soft');
+			const soft = await claim('payjon', await TR.packRecipe(TR.recipeOf('camp-c1-2-soft', setup, g.actions)), { t: 'map', id: 'c1-2' });
+			A(soft.status === 403 && !row('starpay:payjon').once.includes('tactica:map:c1-2'), 'a record of the map with its foes written down to level 1 is not that map\'s battle: refused, and its first clear is still unpaid', soft.status); }
+		// a battle that was lost pays nothing; a Dungeon floor pays its stars every time
+		const lost = await fought(tMapById('c6-4') || tMapById('c5-4') || m2, 'camp-hard-lost', 2), p3 = lost.won ? null : await claim('payjon', lost.code, { t: 'map', id: (tMapById('c6-4') || tMapById('c5-4') || m2).id });
+		A(lost.won || (p3.status === 200 && p3.paid === 0), 'a battle that was lost (level 2 figurines on a late map) is replayed to the same loss and pays nothing', [lost.won, p3 && p3.paid, p3 && p3.error]);
+		const fl = tGenFloor('twtest', 3, data), b4 = await fought(fl, 'dgn-twtest-f3-x', 80), p4 = await claim('payjon', b4.code, { t: 'dungeon', seed: 'twtest', floor: 3 });
+		const tr = b4.S.units.find((u) => u.treasure), want4 = fl.reward.stars + b4.gauge + (tr && !tr.fled ? fl.reward.stars : 0);
+		A(b4.won && p4.status === 200 && p4.paid === want4 && p4.paid >= fl.reward.stars, `a Dungeon floor won (floor 3 of a run): replayed, and paid the floor's ${fl.reward.stars} stars and its gauge`, [b4.won, p4.paid, want4, p4.error]);
+		A(row('starpay:payjon').day.tactica.n === paidOut('payjon') - j0 && !row('starpay:payjon').unv, 'every one of them counts toward the day\'s limit, and none was paid unverified');
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{
