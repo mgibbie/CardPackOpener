@@ -56,9 +56,9 @@ export function view(S) {
 export function label(S) { return on(S) ? 'Level ' + S.level + '/' + LEVELS + ' · ' + G.label() : 'Bubblebop'; }
 export function preview(S, path) { return on(S) ? G.preview(path) : null; }
 export function starsFor(S) { return on(S) ? G.starsFor() : 0; }
-export const serialize = (S) => ({ v: 1, rev: RULES_REV, seed: S.seed, acts: S.acts });
+export const serialize = (S) => ({ v: 1, rev: (G.decode(S.acts) || {}).rev || RULES_REV, seed: S.seed, acts: S.acts });
 /** A run kept under other rules is not taken up again (its record may not play the same way now). */
-export function restore(o) { return o && typeof o.seed === 'string' && typeof o.acts === 'string' && (o.rev == null || o.rev === RULES_REV) ? replay(o.seed, o.acts) : null; }
+export function restore(o) { return o && typeof o.seed === 'string' && typeof o.acts === 'string' && (o.rev == null || (o.rev >= G.REV_MIN && o.rev <= RULES_REV)) ? replay(o.seed, o.acts) : null; }
 /** How many actions a record holds (the replay viewer steps through them). */
 /** null if that seed and record are not a run that plays (the shell then says the link is broken). */
 export function countActions(seed, acts) { const l = G.decode(acts); return l && replay(seed, acts) ? l.length : null; }
@@ -67,7 +67,7 @@ export function replay(seed, acts, upTo = Infinity) {
 	const s = cleanSeed(seed);
 	if (!s || s !== String(seed) || typeof acts !== 'string' || acts.length > ACTS_MAX) return null;
 	const list = G.decode(acts); if (!list) return null;
-	G.newGame(s);
+	G.newGame(s, list.rev);   // (the rules the run was begun under: its record says)
 	const S = { seed: s, acts: '', phase: 'blind', level: 1, total: 0, beaten: 0, run: 'bb' + hash(s) };
 	cur = S;
 	for (let i = 0; i < list.length && i < upTo; i++) if (!G.act(list[i]).ok) { cur = null; return null; }

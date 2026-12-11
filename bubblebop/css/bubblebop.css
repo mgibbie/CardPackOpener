@@ -106,3 +106,5 @@
 	.bb-jokers .b-jokers { min-height: 24px; padding: 0 8px; }
 	.bb-say { padding-left: 92px; box-sizing: border-box; width: 100%; }
 }
+/* a bubble of a long chain that is not one of its best 5: it pops with the chain, unscored */
+.bb-cell.is-path.is-spare { opacity: .6; filter: grayscale(.7); }

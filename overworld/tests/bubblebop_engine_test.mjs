@@ -164,7 +164,7 @@ try {
 		v = E.newGame('engine-6'); E.act({ t: 'blind' });
 		E.act({ t: 'magnet', a: [1, 1], b: [2, 2] }); E.act({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }); E.act({ t: 'bomb', at: [5, 5] }); E.act({ t: 'pop', path: pairOn(E.view()) || [[6, 6]] });
 		const end = E.view(), rec = E.recipe();
-		A(/^[A-Za-z0-9_-]+$/.test(rec.acts) && rec.seed === 'engine-6' && rec.acts.startsWith('B') && E.decode(rec.acts).length === 5 && J(E.decode(rec.acts)[2]) === J({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }), 'a run\'s record is its seed and one short text of its actions', rec);
+		A(/^[A-Za-z0-9_-]+$/.test(rec.acts) && rec.seed === 'engine-6' && rec.acts.startsWith('vDB') && rec.rev === E.RULES_REV && E.decode(rec.acts).rev === E.RULES_REV && E.decode(rec.acts).length === 5 && J(E.decode(rec.acts)[2]) === J({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }), 'a run\'s record is its seed and one short text of its actions', rec);
 		const again = E.replay(rec.seed, rec.acts), part = E.replay(rec.seed, rec.acts, 2);
 		A(J(again) === J(end) && part.n === 2 && part.hands === 4 && part.tools === 2, 'replayed from its record, the run is the same to the last bubble; replayed part of the way, it is the run as it was then');
 		const other = E.replay('engine-7', rec.acts);

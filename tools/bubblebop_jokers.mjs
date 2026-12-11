@@ -16,7 +16,10 @@ const OUT = path.join(ROOT, 'bubblebop/js/jokers.js');
 //   2  the ones mapped by the glossary (a discard is a tool, the hand is the ring, hand size is chain length)
 //   3  the ones reworked for the grid
 //   9  the ones that need consumables, booster packs, tags or skipped blinds: they wait for stages 3 and 4
-export const LIVE_BATCH = 1;
+export const LIVE_BATCH = 2;
+// A RUN KEEPS THE RULES IT WAS BEGUN UNDER (engine.js RULES_REV, written at the head of its record): the batch that was
+// live under each revision. A new batch is a new revision: add it here, and raise RULES_REV to it.
+const REV_BATCH = { 2: 1, 3: 2 };
 const WAIT = new Set(['8 Ball', 'Sixth Sense', 'Constellation', 'Superposition', 'Red Card', 'Seance', 'Vagabond', 'Hallucination', 'Fortune Teller', 'Diet Cola', 'Throwback', 'Satellite', 'Cartomancer', 'Astronomer', 'Perkeo']);
 const KIND = { Same: 'same', Mapped: 'mapped', Reworked: 'reworked' };
 
@@ -41,11 +44,15 @@ export function build() {
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
 export const LIVE_BATCH = ${LIVE_BATCH};   // (jokers of a later batch are not in the shop yet)
+/** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
+export const REV_BATCH = Object.freeze(${JSON.stringify(REV_BATCH).replace(/"/g, '').replace(/:/g, ': ').replace(/,/g, ', ').replace('{', '{ ').replace('}', ' }')});
 export const JOKERS = Object.freeze({
 ${out.map((j) => `\t${j.key}: { name: ${q(j.name)}, kind: ${q(j.kind)}, batch: ${j.batch}${j.text ? ', text: ' + q(j.text) : ''} },`).join('\n')}
 });
 /** Is this joker in the game yet? */
 export const live = (key) => !!JOKERS[key] && JOKERS[key].batch <= LIVE_BATCH;
+/** Was it in the game for a run begun under that revision of the rules? */
+export const liveAt = (key, rev) => !!JOKERS[key] && JOKERS[key].batch <= (REV_BATCH[rev] ?? LIVE_BATCH);
 `;
 }
 

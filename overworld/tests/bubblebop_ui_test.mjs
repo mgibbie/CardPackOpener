@@ -263,6 +263,26 @@ try {
 		await t.close();
 	}
 
+	// ================= a chain longer than 5 (Juggler), drawn with the mouse, a finger and the keys =================
+	for (const how of ['mouse', 'touch', 'key']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': a long chain';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=long-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		await G(t, (g) => { g.act({ t: 'blind' }); });
+		// (the test hands the run a Juggler: +1 chain length)
+		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'); C.add_joker('j_juggler'); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
+		A((await G(t, (g) => g.view().chainMax)) === 6 && await t.ev(() => /1 to 6 bubbles/.test(document.querySelector('.bb-say').textContent) && document.querySelector('.b-myjoker').textContent === 'Juggler'), `${tag}: with Juggler held the line over the board says a path is 1 to 6 bubbles`);
+		const P = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]];
+		if (how === 'mouse') await mouseDrag(t, P); else if (how === 'touch') await touchDrag(t, P); else await drawByKeys(t, how, P);
+		const tb = await table(t), pv = await G(t, (g) => g.table.preview);
+		A(tb.path.length === 6 && pv.spare.length === 1 && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 6 && document.querySelectorAll('.bb-cell.is-spare').length === 1 && /best 5 of 6/.test(document.querySelector('.bb-say').textContent)), `${tag}: a path of 6 is drawn (the 7th bubble is not taken); the line says "best 5 of 6" and the spare bubble is greyed`, [tb.path.length, pv.spare]);
+		if (how === 'key') await t.press('secondary', how); else await press(t, '.b-pop');
+		const v = await view(t);
+		A(v.last && v.last.n === 6 && v.discard === 6 && v.hands === 3 && v.last.hand === pv.hand, `${tag}: popped, all 6 are gone and the hand scored is the best five's (${pv.hand})`, v.last);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
+
 	// ================= a run that ends; a guest's stars; its replay; a reload =================
 	{
 		const t = await openGame(browser, PORT, 'bubblebop', '?seed=ui-end');

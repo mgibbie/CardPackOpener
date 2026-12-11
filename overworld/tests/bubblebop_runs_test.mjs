@@ -81,7 +81,7 @@ const cellsOf = (v) => v.board.flat().filter(Boolean);
 	// a run kept under other rules is not taken up again
 	const S = E.create('rev-1'); E.act(S, { t: 'blind' });
 	const kept = E.serialize(S);
-	A(kept.rev === E.RULES_REV && E.restore(kept) && E.restore({ ...kept, rev: E.RULES_REV - 1 }) === null, 'a kept run of these rules is taken up again; one kept under earlier rules is not');
+	A(kept.rev === E.RULES_REV && E.restore(kept) && E.restore({ ...kept, rev: 1 }) === null && E.restore({ ...kept, rev: E.RULES_REV + 1 }) === null, 'a kept run is taken up again; one kept under the first rules (before a record said its rules), or under rules this page does not know yet, is not');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

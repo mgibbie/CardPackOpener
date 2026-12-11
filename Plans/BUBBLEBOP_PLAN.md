@@ -275,7 +275,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 133 | The Family | Rare | X4 Mult if played hand contains a Four of a Kind | Unchanged | Same |
 | 134 | The Order | Rare | X3 Mult if played hand contains a Straight | Unchanged | Same |
 | 135 | The Tribe | Rare | X2 Mult if played hand contains a Flush | Unchanged | Same |
-| 136 | Stuntman | Rare | +250 Chips, -2 hand size | +250 Chips, -2 chain length (chains of up to 3) | Mapped |
+| 136 | Stuntman | Rare | +250 Chips, -2 hand size | +250 Chips, -2 chain length (a chain is never under 4) | Mapped |
 | 137 | Invisible Joker | Rare | After 2 rounds, sell this card to Duplicate a random Joker | Unchanged | Same |
 | 138 | Brainstorm | Rare | Copies the ability of leftmost Joker | Unchanged | Same |
 | 139 | Satellite | Uncommon | Earn $1 at end of round per unique Planet card used this run | Unchanged | Same |
