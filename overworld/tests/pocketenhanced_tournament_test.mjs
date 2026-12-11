@@ -86,9 +86,9 @@ else A(!row('stars:ben') || !(row('stars:ben').e || {}).tour0, 'ben, out in roun
 // ===== 5 =====
 {
 	const before = row('stars:ann'); before.rk = ['2026-10']; setRow('stars:ann', before);
-	const s = await call('stars-sync', { wallet: { e: { abcdef01: 5 }, s: {} } }, tok.ann);
+	const s = await call('stars-sync', { wallet: { e: {}, s: { abcdef01: 5 } } }, tok.ann);   // (5 stars spent on a device: a sync that writes the row)
 	const after = row('stars:ann');
-	A(!s.error && after.e.abcdef01 === 5 && (after.tp || []).includes(T.id) && (after.rk || []).includes('2026-10'), 'star sync keeps the notes: tournaments paid (tp) and ranked seasons paid (rk)', after);
+	A(!s.error && after.s.abcdef01 === 5 && (after.tp || []).includes(T.id) && (after.rk || []).includes('2026-10'), 'star sync keeps the notes: tournaments paid (tp) and ranked seasons paid (rk)', after);
 	A(JSON.stringify(walletNotes({ th: { x: 1 }, rk: ['a'], tp: ['b'], e: {}, junk: 1 })) === '{"th":{"x":1},"rk":["a"],"tp":["b"]}', 'walletNotes: the three notes, nothing else');
 }
 // ===== 6. eight seats =====

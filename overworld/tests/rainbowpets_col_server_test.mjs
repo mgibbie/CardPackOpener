@@ -45,7 +45,9 @@ try {
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
 	const tok = {}; for (const n of ['colann', 'colbob', 'colcyd']) tok[n] = (await api('register', { username: n, password: 'col-pass-' + n })).token;
-	const earn = (user, n) => api('stars-sync', { wallet: { e: { ['phone' + user]: n }, s: {} } }, tok[user]);   // (stars are won on a device and synced, as the games do)
+	// (the wallet is locked, owner 2026-12-10: a device cannot say it earned stars. The test puts them on the account itself, as a
+	// payment by the server would: the counter 'tests0' brought up to n)
+	const earn = async (user, n) => { const cur = row('stars:' + user) || { rev: 0, e: {}, s: {} }; put('stars:' + user, { ...cur, rev: (cur.rev || 0) + 1, e: { ...(cur.e || {}), tests0: Math.max((cur.e || {}).tests0 || 0, n) }, s: cur.s || {}, at: Date.now() }); };
 	const spentHere = (user) => (W.cleanWallet(row('stars:' + user)).s[STAR_DEVICE] || 0), paidHere = (user) => (W.cleanWallet(row('stars:' + user)).e[STAR_DEVICE] || 0);
 	const total = (book) => Object.values(C.counts(book)).reduce((a, v) => a + v, 0);
 	// (the server's dice: the test hands them in, so a pack is known)

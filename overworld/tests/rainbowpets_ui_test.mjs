@@ -65,6 +65,12 @@ for (let i = 0; i < 200 && !SEED; i++) { const S = R.newMatch({ seed: 'ui' + i, 
 const SETUP = { seed: SEED, seats: [{ name: 'You', pets: MINE }, { name: 'Pip', pets: THEIRS, cpu: 'easy' }] };
 
 let browser;
+/** Stars for a test's player. THE WALLET IS LOCKED (owner, 2026-12-10): a device cannot say it earned stars, so a signed-in
+ *  player's are put on the ACCOUNT (as a payment by the server would be), and the page is handed the same wallet. */
+async function giveStars(t, n) {
+	if (t.user) { const cur = dbRow('stars:' + t.user) || { rev: 0, e: {}, s: {} }; sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('stars:' + t.user, JSON.stringify({ ...cur, rev: (cur.rev || 0) + 1, e: { ...(cur.e || {}), tests0: ((cur.e || {}).tests0 || 0) + n }, s: cur.s || {} }), Date.now()); }
+	await t.page.evaluate(async (n, row) => { const S = await import('/site/stars.js'), w = S.wallet(); S.absorb(row ? { e: row.e, s: row.s } : { e: { tests0: (w.e.tests0 || 0) + n }, s: {} }); }, n, t.user ? dbRow('stars:' + t.user) : null);
+}
 async function open(vp, { pad = false, user = null } = {}) {
 	const acc = user ? await account(user) : null;
 	const ctx = await browser.createBrowserContext();
@@ -82,7 +88,7 @@ async function open(vp, { pad = false, user = null } = {}) {
 	}, pad);
 	if (acc) await page.evaluateOnNewDocument((tok, st) => { try { localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); } catch { /* ignore */ } }, acc.tok, acc.state);   // (signed in: the collection is on the account)
 	await page.goto(`http://localhost:${PORT}/rainbowpets/`, { waitUntil: 'domcontentloaded' });
-	const t = { ctx, page, errors };
+	const t = { ctx, page, errors, user };
 	t.ready = () => waitFor(() => page.evaluate(() => !!(window.__rpets && window.__rpets.ready)), 25000);
 	t.V = () => page.evaluate(() => { const V = window.__rpets.view(); return V && { cur: V.cur, me: V.me, used: V.used, n: V.n, turn: V.turn, pending: V.pending, over: V.over, hand: V.players[0].hand, canvas: V.canvas, palette: V.players[0].palette, pets: Object.fromEntries(Object.entries(V.pets).map(([k, p]) => [k, { colors: p.colors, stacks: p.stacks }])) }; });
 	t.has = (sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2; }, sel);
@@ -782,7 +788,7 @@ try {
 		A(all.labels[1] === 'Mia, Glossy, a new finish' && all.labels[2] === 'Narbubble, Rainbow, a new finish' && all.rainbow && all.badges.join('|') === 'NEW PET!|new finish|new finish' && all.splats >= 12, tag + 'a starter in a new finish and a Rainbow (paint flies for it) are marked as new finishes', all);
 		A(all.again && /7 of 12 Pets · 9 of 36 cards · 0 ★ left/.test(all.info), tag + 'with no stars "Open another" is not offered; the collection has grown to 7 Pets and 9 cards', all);
 		// stars buy the next one; too few do not
-		await t.page.evaluate(async () => { const S = await import('/site/stars.js'); S.earn(150); });
+		await giveStars(t, 150);
 		await t.click('.b-pack-done'); await sleep(200);
 		const buy0 = await t.page.evaluate(() => ({ btn: document.querySelector('.b-pack-open').textContent, disabled: document.querySelector('.b-pack-open').disabled, wallet: document.getElementById('rp-stars').textContent }));
 		A(buy0.btn === 'Open a pack · 100 ★' && !buy0.disabled && buy0.wallet === '150', tag + 'with 150 stars: "Open a pack · 100 ★"', buy0);
@@ -863,7 +869,8 @@ try {
 		// (an audit of every screen, 2026-12-10) what the stars are for: how far the next pack is
 		const epk = await t.page.evaluate(() => { const e = document.querySelector('.rp-end-pack'), bar = e && e.querySelector('.rp-end-packbar'); return e ? { text: e.textContent.trim(), label: bar.getAttribute('aria-label'), w: Math.round(bar.querySelector('i').getBoundingClientRect().width / bar.getBoundingClientRect().width * 100), ready: e.classList.contains('is-ready'), btn: !!document.querySelector('.b-end-packs'), stars: window.__rpets.wallet() } : null; });
 		A(epk && epk.stars >= 0 && epk.stars < 100 && epk.text === (100 - epk.stars) + ' ★ more for a pack' && epk.label === epk.stars + ' of 100 stars for a pack' && Math.abs(epk.w - epk.stars) <= 4 && !epk.ready && !epk.btn, `${w} x ${hh}: the end says what the stars are for: a bar, and "${epk && epk.text}" (no pack to open yet)`, epk);
-		const rich = await t.page.evaluate(async () => { const S = await import('/site/stars.js'); S.earn(200); document.querySelector('.b-menu-end').click(); return true; });
+		await giveStars(t, 200);
+		const rich = await t.page.evaluate(() => { document.querySelector('.b-menu-end').click(); return true; });
 		await start(t); await sleep(300);
 		await t.page.evaluate(async () => { const g = window.__rpets, S = g.M.S, P = g.R.playerOf(S, 'a'); for (const [u, c] of [['a1', 'G'], ['a2', 'B']]) { for (const st of P.palette) { const k = st.indexOf(u); if (k >= 0) st.splice(k, 1); } S.canvas[c] = [u]; } g.refresh(); await g.act({ t: 'move', pet: 'a0' }); });
 		A(rich && await waitFor(() => t.has('.rp-end'), 6000) && await waitFor(() => t.page.evaluate(() => { const e = document.querySelector('.rp-end-pack'); return !!e && e.classList.contains('is-ready') && /You can open a pack \(100 ★\)!/.test(e.textContent) && !!document.querySelector('.b-end-packs'); }), 3000), `${w} x ${hh}: with 100 stars or more the end says a pack can be opened, and offers "Open a pack"`);
