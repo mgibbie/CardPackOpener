@@ -9,9 +9,9 @@ reference. This plan was asked for first, before any code.
 | Question | Decision |
 |---|---|
 | Grid size | **7 by 7** (49 bubbles). About 53 px bubbles on a 390 px phone. *(Changed by the owner on 2026-12-11; it was 8 by 10.)* |
-| How bubbles refill | **New bubbles fall in from the top, and the deck cycles through a discard pile.** The board is dealt from the draw pile; popped bubbles go to the discard pile; when the draw pile runs out the discard pile is shuffled back in. |
+| How bubbles refill | **New bubbles fall in from the top while the draw pile lasts; what is popped or bombed is gone for the blind.** The discard pile is not dealt back, and the board is allowed to have gaps. Every card is back for the next blind. *(Changed by the owner on 2026-12-11: "I don't want anything dealt back from the top if it gets destroyed it is gone for the round it is ok for the board to not be full". It had been a discard pile shuffled back in.)* |
 | Chain shape | **Diagonals allowed**: a path may step to any of the 8 neighbours. |
-| Discards | **Tools are the discards.** Each blind gives tool charges; a charge is one Magnet or one Bomb. |
+| Discards | **Tools are the discards.** Each blind gives tool charges; a charge is one Magnet or one Bomb. A Bomb touches a bubble and its 8 neighbours, 9 in all, and nothing else (owner, 2026-12-11). |
 | "Held in hand" | **The ring**: the bubbles touching the chain (not in it). |
 | "Hand size" | **The longest chain allowed.** Base 5. |
 | The starting deck | **One 52-card deck.** 49 are on the board and 3 wait in the draw pile. *(Changed by the owner on 2026-12-11; it was 104 cards.)* |
@@ -34,10 +34,12 @@ boss blinds.
   about order (Hanging Chad, Photograph) read the path.
 - **After a chain**: its bubbles pop, the bubbles above fall straight down, and new bubbles drop in from the top of
   each column from the draw pile, left column first, bottom gap first. All of it is decided by the seed.
-- **The draw pile is nearly always short.** With 3 cards in it, a 5-chain needs the discard pile shuffled back in at
-  once, so a card just popped can drop straight back onto the board. What is not on the board is always known: it is
-  the 3 cards you cannot see, then whatever you pop. Five of a Kind and Flush Five need two of the same card, which
-  one deck only has after a tarot, a spectral or DNA has made one, as in Balatro.
+- **What is popped or bombed is gone for the blind.** Only the 3 spare cards of the draw pile ever drop in; after
+  them the board has gaps, and it shrinks as the blind goes on. A blind is a puzzle of what is left: every chain
+  removes options as well as scoring. The next blind starts with all 52 cards again. Five of a Kind and Flush Five
+  need two of the same card, which one deck only has after a tarot, a spectral or DNA has made one, as in Balatro.
+- **A blind can also end because the board is empty** (no bubble left and none to drop in): it is lost unless its
+  target was already reached, as a Balatro round is lost when the cards run out.
 - **The ring** of a chain is every bubble touching it that is not in it (up to 16 for a 5-chain). The ring is
   Bubblebop's "cards held in hand".
 - **Antes and blinds**: 8 antes of Small, Big and Boss blind, with Balatro's score targets as the starting point
@@ -45,7 +47,8 @@ boss blinds.
   go up). Each blind gives **4 hands** and **3 tool charges**.
 - **Tools** (a charge each, no score):
   - **Magnet**: swap two neighbouring bubbles.
-  - **Bomb**: clear a 3x3 area. The cleared bubbles go to the discard pile and the board refills.
+  - **Bomb**: clear a bubble and its 8 neighbours (9 in the open, 6 at an edge, 4 in a corner). They are gone for the
+    blind, like popped bubbles.
 - **Money and the shop**: beating a blind pays dollars as in Balatro (blind reward, $1 per hand left, interest). The
   shop between blinds sells with those dollars. Dollars exist only inside a run; the site's currency is stars (section 4).
 - **Losing and winning**: a blind not reached when the hands run out ends the run. Beating the ante 8 boss wins it.
@@ -61,6 +64,7 @@ Everything that ports from Balatro is read through this glossary. A joker marked
 | Cards held in hand | The ring: bubbles touching the chain |
 | Hand size | Chain length: the most bubbles a chain may hold (base 5; with 6 or more, the best 5 make the hand) |
 | A discard | A tool charge (Magnet or Bomb) |
+| The discard pile | What has been popped or bombed this blind: out of play until the next blind |
 | Discarded cards | Bubbles cleared by a Bomb (a Magnet discards nothing) |
 | Cards remaining in deck | Cards in the draw pile |
 | Full deck | Every card you own: board, draw pile and discard pile (52 at the start) |
@@ -188,7 +192,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 50 | Ice Cream | Common | +100 Chips -5 Chips for every hand played | +100 Chips, -5 Chips for every hand played | Mapped |
 | 51 | DNA | Rare | If first hand of round has only 1 card, add a permanent copy to deck and draw it to hand | If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column | Reworked |
 | 52 | Splash | Common | Every played card counts in scoring | Every bubble in the chain counts in scoring (with a longer chain from Juggler or Turtle Bean, the extra bubbles score too) | Reworked |
-| 53 | Blue Joker | Common | +2 Chips for each remaining card in deck | +2 Chips for each bubble on the board (98 on a full board; the draw pile holds only 3 cards, so counting it would be worth almost nothing) | Reworked |
+| 53 | Blue Joker | Common | +2 Chips for each remaining card in deck | +2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn) | Reworked |
 | 54 | Sixth Sense | Uncommon | If first hand of round is a single 6, destroy it and create a Spectral card (Must have room) | Unchanged | Same |
 | 55 | Constellation | Uncommon | This Joker gains X0.1 Mult every time a Planet card is used | Unchanged | Same |
 | 56 | Hiker | Uncommon | Every played card permanently gains +5 Chips when scored | Unchanged | Same |
