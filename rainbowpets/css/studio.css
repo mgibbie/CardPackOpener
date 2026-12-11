@@ -327,8 +327,9 @@ html.rp-letters .rp-dot[title]::after { content: none; }
 .rp-home { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(1180px, 100%); margin: auto 0; }
 .rp-home-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; position: relative; z-index: 0; }
 .rp-home-hero::before { content: ''; position: absolute; inset: 0 -4%; z-index: -1;   /* (inside the hero's own box: it adds nothing to scroll) */ background: var(--mark); opacity: .55; -webkit-mask: url('../art/ui/splat2.svg') center / contain no-repeat; mask: url('../art/ui/splat2.svg') center / contain no-repeat; pointer-events: none; }
-.rp-logo { font-family: m6x11, monospace; font-weight: 400; font-size: clamp(44px, 7.2vw, 96px); line-height: .95; margin: 0; rotate: -2deg; white-space: nowrap; text-shadow: 3px 4px 0 var(--ink), 6px 8px 0 rgba(31, 27, 46, .22); }
-.rp-logo .r1 { color: #e8403a; } .rp-logo .r2 { color: #f28c28; } .rp-logo .r4 { color: #2fae56; } .rp-logo .r5 { color: #2f7fe0; } .rp-logo .r6 { color: #8e4fc9; }
+/* (the maker's logo: a picture. Its own white edge shows on the paper by the soft shadow under it) */
+.rp-logo { margin: 0; rotate: -2deg; line-height: 0; }
+.rp-logo img { display: block; width: clamp(240px, 44vw, 520px); height: auto; aspect-ratio: 1200 / 487; filter: drop-shadow(0 3px 0 rgba(31, 27, 46, .28)) drop-shadow(0 8px 14px rgba(31, 27, 46, .18)); user-select: none; -webkit-user-drag: none; }
 .rp-home .rp-hero { margin: 14px 0 10px; }
 .rp-home .rp-hero-card { width: clamp(66px, 11.5vw, 178px); margin: 0 clamp(-22px, -1.4vw, -6px); border-radius: clamp(6px, .8vw, 12px); border: 3px solid var(--ink); box-shadow: 0 6px 0 rgba(31, 27, 46, .85); transition: translate .15s ease, rotate .15s ease, scale .15s ease; }
 @media (hover: hover) { .rp-home .rp-hero-card:hover { translate: 0 -14px; rotate: 0deg; scale: 1.12; z-index: 3; animation-play-state: paused; } }
@@ -607,3 +608,21 @@ html[data-text="1"] .rp-online-guest, html[data-text="2"] .rp-online-guest { fon
 /* (stars are earned on the account: the end's star line while the server checks the match, and what a guest is told) */
 .rp-end-stars.is-waiting { opacity: .75; }
 .rp-end-stars.is-guest, .rp-end-stars.is-refused { background: var(--card); color: var(--ink); border: 2px dashed var(--ink); font-size: 16px; font-weight: 600; }
+
+/* ---------------- the maker's swatch icons (Dan, 2026-12-10): a swatch is his picture of it, color and shape at once.
+   A dot is the Flat icon with nothing behind it; where a swatch is large (an empty Canvas spot) it is the Full icon. */
+.rp-dot { background: none !important; border: 0; border-radius: 0; width: 18px; height: 18px; vertical-align: -4px; }
+.rp-dot .rp-shape { width: 100%; height: 100%; display: block; }
+.rp-feed .rp-line .rp-dot, .rp-build-say .rp-dot { width: 17px; height: 17px; vertical-align: -3px; }
+.rp-out-mix .rp-dot { width: 26px; height: 26px; }
+img.rp-shape { object-fit: contain; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.rp-cspot-empty .rp-shape { opacity: .85; }
+/* a Pet's two swatches: the Full icon, with nothing behind it. The rings that say "throw from here" / "aim here" are drawn
+   round about it, as before. */
+.rp-sym { background: none !important; border: 0 !important; border-radius: 50%; width: calc(var(--cw) * .36); height: calc(var(--cw) * .36); }
+.rp-sym .rp-shape, .rp-rivals .rp-sym .rp-shape { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(31, 27, 46, .45)); }
+.rp-dot .rp-shape { filter: drop-shadow(0 0 .6px rgba(31, 27, 46, .8)); }
+/* the small title in the top row: the maker's logo */
+.rp-title { line-height: 0; text-shadow: none; }
+.rp-title img { display: block; height: 40px; width: auto; aspect-ratio: 1200 / 487; filter: drop-shadow(0 2px 0 rgba(31, 27, 46, .3)); user-select: none; -webkit-user-drag: none; }
+@media (max-width: 760px) { .rp-title img { height: 30px; } }

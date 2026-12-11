@@ -49,7 +49,15 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 // ---------- every swatch has its shape (as on the maker's cards and Canvas mat)
 {
 	const want = { R: 'diamond', O: 'arrowhead', Y: 'circle', G: 'clover', B: 'moon', P: 'drop', W: 'bell', K: 'fan' };
-	A(J(ARTJS.SWATCH_SHAPE_NAME) === J(want) && Object.keys(want).every((c) => ARTJS.SWATCH_SHAPE[c] && new RegExp(`data-shape="${want[c]}"`).test(ARTJS.shapeSvg(c)) && /^<svg class="rp-shape"/.test(ARTJS.shapeSvg(c))) && new Set(Object.values(ARTJS.SWATCH_SHAPE)).size === 8 && ARTJS.shapeSvg('N') === '', 'each of the 8 swatches has a shape of its own: diamond, arrowhead, circle, clover, moon, drop, bell, fan (a Newspaper has none)');
+	A(J(ARTJS.SWATCH_SHAPE_NAME) === J(want) && Object.keys(want).every((c) => ARTJS.SWATCH_SHAPE[c] && new RegExp(`data-shape="${want[c]}"`).test(ARTJS.shapeSvg(c)) && /^<img class="rp-shape"/.test(ARTJS.shapeSvg(c))) && new Set(Object.values(ARTJS.SWATCH_SHAPE)).size === 8 && ARTJS.shapeSvg('N') === '', 'each of the 8 swatches has a shape of its own: diamond, arrowhead, circle, clover, moon, drop, bell, fan (a Newspaper has none)');
+	// THE MAKER'S ICONS (Dan, 2026-12-10; tools/rainbowpets_icons.mjs). The owner's call: Full where a swatch is large, Flat where small
+	{
+		const UI = path.join(ROOT, 'rainbowpets/art/ui'), have = (f) => fs.existsSync(path.join(UI, f)) && fs.statSync(path.join(UI, f)).size > 800;
+		const all = Object.keys(want).every((c) => have('icon_flat_' + c + '.webp') && have('icon_full_' + c + '.webp'));
+		const pick = Object.keys(want).every((c) => new RegExp('src="art/ui/icon_flat_' + c + '\\.webp\\?v=\\d+"').test(ARTJS.shapeSvg(c, 16)) && /data-kind="flat"/.test(ARTJS.shapeSvg(c, 16)) && new RegExp('src="art/ui/icon_full_' + c + '\\.webp\\?v=\\d+"').test(ARTJS.shapeSvg(c, 48)) && /data-kind="full"/.test(ARTJS.shapeSvg(c, 48)));
+		A(all && pick && ARTJS.iconKind(27) === 'flat' && ARTJS.iconKind(28) === 'full', 'the maker\'s icons: all 8 swatches have a Flat and a Full picture in the game; a small swatch (16 px) is drawn Flat and a large one (48 px) Full');
+		A(have('logo.webp') && have('logo_600.webp') && have('logo_bw.webp') && /art\/ui\/logo\.webp/.test(ARTJS.logoUrl(1200)) && /art\/ui\/logo_600\.webp/.test(ARTJS.logoUrl(600)) && fs.statSync(path.join(ROOT, 'site/og/rainbowpets.jpg')).size > 15000, 'the maker\'s logo is in the game at 2 sizes (and in black), and is the picture a shared link shows');
+	}
 }
 // ---------- the mats are the table (owner, 2026-12-08: yes to the maker's Palette and Canvas mats as the table)
 {
