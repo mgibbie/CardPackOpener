@@ -61,8 +61,10 @@ try {
 			const seat = S.pending ? S.pending.seat : S.phase === 'setup' ? (S.players.find(p => !p.setup) || {}).seat : S.current; if (seat !== 0) { await new Promise(r => setTimeout(r, 10)); continue; }
 			const banned = new Set(); for (let k = 0; k < 20; k++) { const a = nextAction(P.engine.view(S, 0), banned) || { t: 'execute', seat: 0, commands: [null, null] }; if (await P.act(a) !== false) break; banned.add(JSON.stringify(a)); } await new Promise(r => setTimeout(r, 10)); } });
 	await waitFor(() => t.page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
-	const end = await t.page.evaluate(() => ({ note: (document.querySelector('.pe-trainer') || {}).textContent || '', stars: window.__pocket.stars(), paid: JSON.parse(localStorage.getItem('magepunk_pocket_prefs_v1')).trainerPaid || {} }));
-	A(/Cooltrainer Brooke: \+25 ★/.test(end.note) && end.stars - s0 >= ROUTE_STARS && end.stars - s0 < 150 && end.paid[key], 'a win: "Cooltrainer Brooke: +25 ★" (less than a Gym Leader), noted paid today', { ...end, s0 });
+	const end = await t.page.evaluate(() => ({ note: (document.querySelector('.pe-trainer') || {}).textContent || '', stars: window.__pocket.stars(), claims: window.__pocket.starClaims().filter(c => c.kind === 'trainer'), paid: JSON.parse(localStorage.getItem('magepunk_pocket_prefs_v1')).trainerPaid || {} }));
+	// (stars are earned on the account, owner 2026-12-10: the page does not count them. This player is signed in and the test has no
+	// server behind the page, so the win's stars are a claim waiting to be sent: paid by the server when it answers)
+	A(/Cooltrainer Brooke: \+25 ★/.test(end.note) && ROUTE_STARS === 25 && end.stars === s0 && end.claims.length === 1 && end.claims[0].stars === ROUTE_STARS && /^tr:/.test(end.claims[0].key) && end.paid[key], 'a win: "Cooltrainer Brooke: +25 ★" (less than a Gym Leader), noted paid today; its 25 stars are a claim for the server to pay (none counted on the device)', JSON.stringify({ ...end, s0 }));
 	const gyms = await t.page.evaluate(async () => { const T = await import('/pocketenhanced/js/trainers.js'); return Object.keys(JSON.parse(localStorage.getItem('magepunk_pocket_prefs_v1')).trainerPaid || {}).filter(k => T.trainerByKey(k)).length; });
 	A(gyms === 0, 'route wins do not count as Gym Leaders beaten (the Badge Case / Card Champion emblems)', gyms);
 	A(!t.errors.length, 'no page errors', t.errors.slice(0, 3));
