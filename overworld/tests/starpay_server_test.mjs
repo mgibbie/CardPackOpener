@@ -28,7 +28,7 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA, B333PS, PEARS_MAX, award, POCKET, POCKET_DAY } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DESCENT, descentAllowed, PAY_MAX, TACTICA, B333PS, PEARS_MAX, award, POCKET, POCKET_DAY, SOLO_DAY, UNVERIFIED_DAY } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
 import * as TG from '../../poketactica/js/goals.js';
@@ -39,6 +39,9 @@ import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
 
 process.env.MP_GC_RATE = '0';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../');
+// (what the server reads from the site itself: here, the files of this checkout. `down`: they cannot be read)
+let FRESH_N = 0;
+const STATIC = Object.assign(async (p) => { if (STATIC.down) throw new Error('down'); return fs.readFileSync(path.join(ROOT, p), 'utf8'); }, { down: false });
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 700) : '')); } };
 const J = JSON.stringify;
@@ -69,7 +72,7 @@ try {
 	const { default: handler } = await import(pathToFileURL(bundle).href);
 	let ipN = 0;
 	const api = async (action, body = {}, token) => {
-		const res = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.4.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB });
+		const res = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.4.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB, MP_STATIC: STATIC });
 		return { status: res.status, ...(await res.json()) };
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
@@ -179,19 +182,42 @@ try {
 		// Loaded and Deepvein take the same road (a bad record is refused, a typed seed is practice, an empty run replays and pays its 0)
 		const others = []; for (const g of ['loaded', 'deepvein']) { const s0 = await seedOf('paybob', g); others.push([g, (await api('stars-earn', { game: g, seed: s0, acts: '!!' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: 'typed', acts: '' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: s0, acts: '' }, tok.paybob)).status]); }
 		A(others.every((x) => x[1] >= 400 && x[2] === 403 && x[3] === 200), 'Loaded and Deepvein are paid the same way: the server\'s seed and a record that replays; a bad record or a typed seed is not', others);
-		// CAPPED (the server cannot replay them: Inkwell needs its dictionary, Shadow Circuit the Pokemon data): begun with the
-		// server's seed, they report what they cleared, and are paid once a run, within a run's worth and a day's limit
-		const b0 = paidOut('paybob'), ik = await seedOf('paybob', 'inkwell');
-		const c1 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: 'xyz', cleared: 3, won: false }, tok.paybob), c2 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: '', cleared: 8, won: true }, tok.paybob);
-		A(c1.status === 200 && c1.paid === 3 * INK.STARS.PER_LEVEL && c2.paid === 0 && c2.already && paidOut('paybob') === b0 + 15, 'Inkwell, capped: a run begun with the server\'s seed reports 3 levels cleared and is paid 15, once (saying more of the same run afterwards pays nothing)', [c1.paid, c2.paid]);
-		const lies = [await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: 99, won: true }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: 2, won: true }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: await seedOf('paybob', 'inkwell'), cleared: -4 }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: 'my-own-seed', cleared: 8, won: true }, tok.paybob), await api('stars-earn', { game: 'shadowcircuit', seed: await seedOf('paybob', 'inkwell'), cleared: 24, won: true }, tok.paybob)];
-		A(lies.slice(0, 3).every((r) => r.status === 400) && lies[3].status === 403 && lies[4].status === 403 && paidOut('paybob') === b0 + 15, '99 levels, a win with 2 levels, a minus: not results of the game; a typed seed and another game\'s seed: practice. None is paid', lies.map((r) => r.status));
-		const whole = INK.LEVELS * INK.STARS.PER_LEVEL + INK.STARS.WIN; let got = 0, n = 0;
-		// (the server allows an account 30 of these requests a minute: the test stays under it)
-		for (let i = 0; i < DAY_RUNS + 3; i++) { const sdi = await seedOf('paycyd', 'inkwell'); await new Promise((res) => setTimeout(res, 3)); const r = await api('stars-earn', { game: 'inkwell', seed: sdi, cleared: 8, won: true }, tok.paycyd); got += r.paid || 0; }
-		A(n === 0 && got === DAY_RUNS * whole && row('starpay:paycyd').day.inkwell.n === DAY_RUNS * whole, `${DAY_RUNS + 3} whole Inkwell runs reported in a day: ${DAY_RUNS} are paid (${DAY_RUNS * whole} stars), the rest pay 0: the day's limit`, got);
-		const scs = await seedOf('paybob', 'shadowcircuit'), c3 = await api('stars-earn', { game: 'shadowcircuit', seed: scs, cleared: 24, won: true }, tok.paybob);
-		A(c3.paid === SC.LEVELS * SC.STARS.PER_LEVEL + SC.STARS.WIN && c3.paid === 60, 'Shadow Circuit, capped: a whole run reported is paid what a whole run is worth (60), no more', c3.paid);
+		// INKWELL AND SHADOW CIRCUIT ARE VERIFIED TOO (owner, 2026-12-10: "Yes, verify both"): the server reads the dictionary and the
+		// Pokemon data from the site and plays the run again. (The test hands the server its files: STATIC below.)
+		INK.setWords(fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + INK.DICT_VERSION + '.txt'), 'utf8').split(/\r?\n/).filter(Boolean), INK.DICT_VERSION);
+		/** Plays Inkwell on `seed`: the best word it can find each turn, until the run stops. */
+		const playInk = (seed, levels) => { const S = INK.create(seed); for (let n = 0; n < 400 && S.phase !== 'lost' && S.phase !== 'won' && S.level <= levels; n++) { if (S.phase === 'shop') { INK.act(S, { t: 'next' }); continue; } const H = S.hand; let best = null, bv = -1; const go = (at) => { if (at.length >= 2) { const pv = INK.preview(S, at); if (pv && pv.valid && pv.score > bv) { bv = pv.score; best = at.slice(); } } if (at.length < 5) for (let k = 0; k < H.length; k++) if (!at.includes(k)) { at.push(k); go(at); at.pop(); } }; go([]); if (!best || !INK.act(S, { t: 'play', at: best }).ok) { if (!INK.act(S, { t: 'swap', at: [0, 1, 2] }).ok) break; } } return S; };
+		// (a bot that plays the best word of up to 5 tiles clears level 1 on most seeds: the test takes seeds until it has)
+		let ik = '', I1 = null; for (let i = 0; i < 6 && !(I1 && INK.starsFor(I1) >= 5); i++) { ik = await seedOf('paybob', 'inkwell'); I1 = playInk(ik, 2); }
+		const iw = INK.starsFor(I1), b0 = paidOut('paybob');
+		const i1 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: I1.acts, cleared: 8, won: true }, tok.paybob), i2 = await api('stars-earn', { game: 'inkwell', seed: ik, acts: I1.acts }, tok.paybob);
+		A(i1.status === 200 && iw >= 5 && i1.paid === iw && i2.paid === 0 && i2.already && paidOut('paybob') === b0 + iw, `Inkwell, verified: the server plays the run again with the dictionary and pays what it cleared (${iw}), once; "8 levels, won" said beside it is not believed`, [iw, i1.paid, i1.error, I1.level, I1.acts.length]);
+		const ik2 = await seedOf('paybob', 'inkwell'), ibad = [await api('stars-earn', { game: 'inkwell', seed: ik2, acts: '!!' }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: ik2, cleared: 8, won: true }, tok.paybob), await api('stars-earn', { game: 'inkwell', seed: 'my-own-seed', acts: '' }, tok.paybob)];
+		A(ibad[0].status >= 400 && ibad[1].status === 400 && ibad[2].status === 403 && paidOut('paybob') === b0 + iw, 'a record that is not one, a result with no record at all (the old capped claim), a typed seed: none is paid', ibad.map((r) => r.status));
+		// Shadow Circuit: replayed with the Pokemon data; its day's limit stays (the teams it fights come from the page)
+		const scs = await seedOf('paybob', 'shadowcircuit'), c3 = await api('stars-earn', { game: 'shadowcircuit', seed: scs, acts: '' }, tok.paybob), c4 = await api('stars-earn', { game: 'shadowcircuit', seed: await seedOf('paybob', 'shadowcircuit'), cleared: 24, won: true }, tok.paybob), c5 = await api('stars-earn', { game: 'shadowcircuit', seed: await seedOf('paybob', 'shadowcircuit'), acts: 'f!!' }, tok.paybob);
+		A(c3.status === 200 && c3.paid === 0 && c4.status === 400 && c5.status >= 400 && SOLO_DAY.shadowcircuit === 600, 'Shadow Circuit, verified: the server reads the Pokemon data and replays the run (an empty run replays and pays its 0); "24 levels, won" with no record, and a record that is not one, are refused; a day pays 600 of it at most', [c3.status, c3.paid, c3.error, c4.status, c5.status]);
+		// a real Shadow Circuit run: three monsters bought, one fight won. The server's replay comes to the same level and pays it
+		{
+			const rd = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+			SC.setData({ species: rd('overworld/data/species_battle.json'), abilities: rd('overworld/data/species_abilities.json'), extra: rd('overworld/data/species_extra.json'), moves: rd('overworld/data/moves_battle.json'), shapes: rd('poketactica/data/move_shapes.json'), abilityShapes: rd('poketactica/data/ability_shapes.json') }, rd('shadowcircuit/data/roster_v' + SC.ROSTER_VERSION + '.json'), SC.ROSTER_VERSION);
+			const sd = await seedOf('paycyd', 'shadowcircuit'), S5 = SC.create(sd), y0 = paidOut('paycyd');
+			for (let i = 0; i < S5.offers.length; i++) SC.act(S5, { t: 'buy', i });
+			const f = SC.act(S5, { t: 'fight', foe: [{ r: 0, lv: 1 }], ft: [], fn: [] }), due = SC.starsFor(S5);
+			const q1 = await api('stars-earn', { game: 'shadowcircuit', seed: sd, acts: S5.acts }, tok.paycyd), q2 = await api('stars-earn', { game: 'shadowcircuit', seed: sd, acts: S5.acts }, tok.paycyd);
+			A(f.ok && f.battle.win && due === SC.STARS.PER_LEVEL && q1.status === 200 && q1.paid === due && q2.paid === 0 && q2.already && paidOut('paycyd') === y0 + due && row('starpay:paycyd').day.shadowcircuit.n === due, `Shadow Circuit: a run of one fight won is replayed by the server (the same fight, the same end) and paid its ${due} stars once, counted toward the day's limit`, [f.ok, due, q1.paid, q1.error]);
+		}
+		// the files cannot be read (a fresh copy of the server, which has read nothing yet, handed a reader that fails). A bare claim
+		// waits, nothing used up; a claim that says what it cleared is paid as these two games were before, on the page's word within
+		// a run's worth, and the row counts that it was not verified
+		{
+			const H2 = (await import(pathToFileURL(bundle).href + '?fresh=1')).default, down = async () => { throw new Error('down'); };
+			const call2 = async (action, body, token, st) => (await H2(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.9.9.' + (1 + (FRESH_N++ & 0xff)), authorization: 'Bearer ' + token }, body: JSON.stringify({ action, ...body }) }), { MP_DB, MP_STATIC: st })).json();
+			const sd = await seedOf('paycyd', 'inkwell'), y0 = paidOut('paycyd');
+			const d1 = await call2('stars-earn', { game: 'inkwell', seed: sd, acts: '' }, tok.paycyd, down), d2 = await call2('stars-earn', { game: 'inkwell', seed: sd, acts: 'whatever', cleared: 3, won: false }, tok.paycyd, down);
+			const d3 = await call2('stars-earn', { game: 'inkwell', seed: await seedOf('paycyd', 'inkwell'), acts: '', cleared: 99, won: true }, tok.paycyd, down), d4 = await call2('stars-earn', { game: 'inkwell', seed: await seedOf('paycyd', 'inkwell'), acts: '' }, tok.paycyd, STATIC);
+			A(/could not read/.test(d1.error || '') && d2.paid === 3 * INK.STARS.PER_LEVEL && /could not read/.test(d3.error || '') && d4.paid === 0 && !d4.error && paidOut('paycyd') === y0 + 15 && row('starpay:paycyd').unv.inkwell === 1 && UNVERIFIED_DAY === 10, 'if the game\'s data cannot be read: a bare claim waits (nothing used up); a claim saying "3 levels" is paid its 15 on that word and counted as unverified; "99 levels" is not a result; once the data reads, runs are replayed again', [d1.error, d2.paid, d3.error, d4.paid, d4.error]); }
+
 	}
 
 	// ---------- the census

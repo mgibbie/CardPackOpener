@@ -46,7 +46,8 @@ const cleanRow = (cur, now) => {
 	const day = {}; for (const [g, x] of Object.entries((cur && cur.day) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && x && Number.isInteger(x.d) && x.d === today) day[g] = { d: x.d, n: num(x.n) };
 	// (`once`: what is paid once an account, FOREVER: a run's key is forgotten after RUN_DAYS, these never are)
 	const once = [...new Set((Array.isArray(cur && cur.once) ? cur.once : []).filter((x) => typeof x === 'string' && /^[a-z0-9:_-]{3,60}$/.test(x)))].slice(0, 1000);
-	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] }, day, once };
+	const unv = {}; for (const [g, v] of Object.entries((cur && cur.unv) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && num(v)) unv[g] = num(v);
+	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] }, day, once, ...(Object.keys(unv).length ? { unv } : {}) };
 };
 /** Has this account been paid `name` (a once-an-account payment)? */
 const paidOnce = (row, name) => Array.isArray(row && row.once) && row.once.includes(name);
@@ -140,14 +141,29 @@ async function rpetsEarn({ body, store, username, now }) {
 // (stars-seed): the seed is the moment it was asked for and the server's own signature of that moment, the account and
 // the game. Nobody else can make one, it is good for RUN_DAYS, and it pays once. A run on any other seed (typed in, a
 // link, a guest's, an offline one) is practice: it plays the same and pays nothing.
-const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepvein: Deepvein });
-// CAPPED, NOT VERIFIED (the owner's "verify or cap"): Inkwell's rules need its dictionary and Shadow Circuit's need the
-// Pokemon data, and the server holds neither, so it cannot replay their runs. They are begun with the server's seed all
-// the same (so a run is one run, paid once), REPORT what they cleared, and are paid within the game's own limits: a run
-// pays at most what a whole run is worth, and an account at most DAY_RUNS whole runs of a game a day.
-const SOLO_CAPPED = Object.freeze({ inkwell: Inkwell, shadowcircuit: ShadowCircuit });
-export const DAY_RUNS = 10;
-const runMax = (E) => E.LEVELS * E.STARS.PER_LEVEL + E.STARS.WIN;
+const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepvein: Deepvein, inkwell: Inkwell, shadowcircuit: ShadowCircuit });
+// INKWELL AND SHADOW CIRCUIT NEED DATA to play a run again: Inkwell its dictionary, Shadow Circuit the Pokemon data and
+// its roster. The server reads those from the site itself (the same files the page loads) the first time such a run
+// is claimed, and keeps them for as long as this copy of the server lives. (Owner, 2026-12-10: "Yes, verify both"; they
+// were paid on the page's word within a cap before. The owner's Cloudflare plan is the paid one: the time it takes is
+// allowed.) If the files cannot be read the claim is refused with 503, and nothing is used up.
+const J = (t) => JSON.parse(t);
+const SOLO_DATA = Object.freeze({
+	inkwell: async (get) => { Inkwell.setWords((await get('/inkwell/data/words_v' + Inkwell.DICT_VERSION + '.txt')).split(/\r?\n/).filter(Boolean), Inkwell.DICT_VERSION); },
+	shadowcircuit: async (get) => {
+		const [species, abilities, extra, moves, shapes, abilityShapes, rows] = (await Promise.all(['/overworld/data/species_battle.json', '/overworld/data/species_abilities.json', '/overworld/data/species_extra.json', '/overworld/data/moves_battle.json',
+			'/poketactica/data/move_shapes.json', '/poketactica/data/ability_shapes.json', '/shadowcircuit/data/roster_v' + ShadowCircuit.ROSTER_VERSION + '.json'].map(get))).map(J);
+		ShadowCircuit.setData({ species, abilities, extra, moves, shapes, abilityShapes }, rows, ShadowCircuit.ROSTER_VERSION);
+	},
+});
+const soloReady = {};
+/** The game's data, read once. -> true, or false if it could not be read (asked again at the next claim). */
+async function soloData(game, getStatic) {
+	if (!SOLO_DATA[game]) return true;
+	if (!getStatic) return false;
+	if (!soloReady[game]) soloReady[game] = SOLO_DATA[game](getStatic).then(() => true, () => { soloReady[game] = null; return false; });
+	return soloReady[game];
+}
 const SEED_SIGNED = /^([0-9a-z]{7,10})-([0-9a-f]{12})$/;
 /** The seed the server gives `username` for a run of `game` begun at `t` (ms). sign: the server's own (mp.mjs). */
 export const seedFor = (sign, username, game, t) => t.toString(36) + '-' + sign('starseed:' + username + ':' + game + ':' + t).slice(0, 12);
@@ -157,33 +173,35 @@ export function seedAge(sign, username, game, seed, now) {
 	const t = parseInt(m[1], 36);
 	return Number.isFinite(t) && seedFor(sign, username, game, t) === seed ? now - t : null;
 }
-const soloEarn = (game) => async ({ body, username, now, sign }) => {
+// SHADOW CIRCUIT KEEPS A DAY'S LIMIT. Its record names the teams it fought, and those come from the page (other players'
+// shadows): the replay proves the fights went as recorded, not that those were the teams offered. So, as for
+// Poketactica (owner, 2026-12-10: "replay to confirm", the cap stays as a backstop), a day pays at most SOLO_DAY of it.
+export const SOLO_DAY = Object.freeze({ shadowcircuit: 600 });
+export const UNVERIFIED_DAY = 10;   // (whole runs a day paid on the page's word, only while the game's data cannot be read)
+const soloEarn = (game) => async ({ body, store, username, now, sign, getStatic }) => {
 	const E = SOLO_RUNS[game], no = (error, status = 400) => ({ error, status });
 	const seed = String((body && body.seed) || ''), acts = body && body.acts;
 	if (typeof acts !== 'string' || acts.length > 6000) return no('that is not a run');
 	const age = sign ? seedAge(sign, username, game, seed, now) : null;
 	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
 	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	if (!(await soloData(game, getStatic))) {
+		// THE DATA COULD NOT BE READ. Rather than leave the painter unpaid, the run is paid as it was before these two games
+		// were verified: on what the page says it cleared, within a whole run's worth and UNVERIFIED_DAY whole runs a day.
+		// The row counts it (row.unv), so it can be seen that this happened.
+		const cleared = Math.floor(+(body && body.cleared)), won = !!(body && body.won), whole = E.LEVELS * E.STARS.PER_LEVEL + E.STARS.WIN;
+		if (!(body && body.cleared != null) || !Number.isInteger(cleared) || cleared < 0 || cleared > E.LEVELS || (won && cleared !== E.LEVELS)) return no('the server could not read that game\'s data just now: try again', 503);
+		const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), game, today), stars = Math.max(0, Math.min(cleared * E.STARS.PER_LEVEL + (won ? E.STARS.WIN : 0), UNVERIFIED_DAY * whole - had));
+		return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), [game]: { d: today, n: dayOf(row, game, today) + stars } }; row.unv = { ...(row.unv || {}), [game]: ((row.unv || {})[game] || 0) + 1 }; } };
+	}
 	let S = null; try { S = E.replay(seed, acts); } catch (e) { S = null; }
 	if (!S) return no('that run does not replay');
-	return { run: 'run:' + seed, stars: E.starsFor(S) };
-};
-
-const cappedEarn = (game) => async ({ body, store, username, now, sign }) => {
-	const E = SOLO_CAPPED[game], no = (error, status = 400) => ({ error, status });
-	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, game, seed, now) : null;
-	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
-	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
-	const cleared = Math.floor(+(body && body.cleared)), won = !!(body && body.won);
-	if (!Number.isInteger(cleared) || cleared < 0 || cleared > E.LEVELS || (won && cleared !== E.LEVELS)) return no('that is not a result of that game');
-	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), game, today), left = Math.max(0, DAY_RUNS * runMax(E) - had);
-	const stars = Math.min(left, cleared * E.STARS.PER_LEVEL + (won ? E.STARS.WIN : 0));
+	const worth = E.starsFor(S);
+	if (!SOLO_DAY[game]) return { run: 'run:' + seed, stars: worth };
+	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), game, today), stars = Math.max(0, Math.min(worth, SOLO_DAY[game] - had));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), [game]: { d: today, n: dayOf(row, game, today) + stars } }; } };
 };
-// DESCENT (capped: its rules play a run tick by tick, too long to play again here). A run is begun with a TICKET (the
-// same signed seed, used only as the run's name), reports what it was worth, and is paid once, within: what a run can
-// be worth (RUN_MAX), what a run of its length can have earned (FLOOR + PER_MIN a minute since the ticket: a ticket
-// asked for at the end pays the floor), and the day's limit (DAY_MAX).
+
 // PAIR OF PEARS (verified): a run is its seed and what was done (pairofpears/js/pear.js: one character an action). The
 // server plays it again and pays the Stars the run holds at that point (a run pays what it had when it ended or was
 // given up). Every action must be one the rules take: a record that stops short is refused.
@@ -276,7 +294,7 @@ const b333psEarn = async ({ body, store, username, now, sign }) => {
 	const stars = Math.max(0, Math.min(said, B333PS.FLOOR + Math.floor(Math.max(0, age) / 60_000) * B333PS.PER_MIN, B333PS.DAY_MAX - had));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), b333ps: { d: today, n: dayOf(row, 'b333ps', today) + stars } }; } };
 };
-const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
+const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -288,7 +306,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);
