@@ -267,6 +267,8 @@ function render(V) {
 		p.appendChild(h('div', 'bb-blind ' + (V.blind.boss ? 'is-boss' : ''), esc(V.blind.name || 'Blind')));
 		p.appendChild(h('p', 'bal-muted', `A fresh board of ${W * H} bubbles from your 52 cards. What you pop or bomb is gone until the next blind.`));
 		if (can) p.appendChild(btn('Play this blind', 'bal-blue b-blind', () => ctx.act({ t: 'blind' })));
+		if (V.boss && V.boss.name && !V.blind.boss) p.appendChild(h('p', 'bal-muted bb-bossnote', `Boss of this ante: <b>${esc(V.boss.name)}</b>`));
+		if (can && V.boss && V.boss.reroll != null) { const r = btn(`Reroll the boss <span class="bb-price">$${V.boss.reroll}</span>`, 'bal-red b-bossreroll', () => ctx.act({ t: 'boss' })); r.dataset.sfx = 'coin'; if (V.dollars < V.boss.reroll) r.disabled = true; p.appendChild(r); }
 		el.mid.appendChild(p);
 	} else if (V.phase === 'eval') {
 		const p = h('div', 'bal-panel bb-card');
@@ -302,6 +304,13 @@ function render(V) {
 			if (!can || V.dollars < j.cost || !fits) b.disabled = true;
 			if (can && !fits) b.title = planet ? 'No room: use or sell a card first' : 'No room: sell a joker first';
 			b.addEventListener('click', () => ctx.act({ t: 'joker', i }));
+			p.appendChild(b);
+		});
+		(V.vouchers || []).forEach((k, i) => {
+			const b = h('button', 'bb-offer b-voucher is-voucher', `<span><b>${esc(k.name)} <i class="bb-set bb-vset">Voucher</i></b><small>${esc(k.text)}</small></span><span class="bb-price">$${k.cost}</span>`);
+			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i; b.dataset.key = k.key; b.dataset.sfx = 'coin';
+			if (!can || V.dollars < k.cost) b.disabled = true;
+			b.addEventListener('click', () => ctx.act({ t: 'voucher', i }));
 			p.appendChild(b);
 		});
 		(V.packs || []).forEach((k, i) => {
@@ -445,6 +454,7 @@ function jokersDialog(at = 0) {
 		}
 		row.appendChild(acts); body.appendChild(row);
 	});
+	if (V && V.owned && V.owned.length) { body.appendChild(h('div', 'bal-h3 bb-jhead', 'Vouchers')); body.appendChild(h('p', 'bb-owned', V.owned.map((o) => `<span class="bb-set bb-vset">${esc(o.name)}</span>`).join(' '))); }
 	const foot = h('div', 'bal-modal-acts'); foot.appendChild(btn('Back', 'bal-orange bal-back', () => ctx.closeModal())); body.appendChild(foot);
 	ctx.modal('Jokers ' + js.length + '/' + ((V && V.jokerSlots) || 5), body, { cls: 'bb-jmodal' });
 	// (start on the joker that was picked: its Sell button, or the first button there is)
@@ -487,6 +497,7 @@ ctx = await startSolo({
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
 		<li>With <b>Shortcut</b>, once in a path you may jump over one bubble in a straight line: tap (or move the cursor to) the bubble 2 away.</li>
 		<li>Some jokers make chains longer than 5. The best 5 bubbles of a long chain are the hand; the others pop with it, unscored (with Splash, they score too).</li>
+		<li>A <b>voucher</b> in the shop lasts the whole run (more hands, more Bombs, a longer chain, a bigger shop).</li>
 		<li>Your <b>inventory</b> is under the board. Pick an item and the cursor becomes it: a <b>Magnet</b> swaps two bubbles that touch; a <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. What you own of each item comes back every blind (1 Bomb and 2 Magnets to start). The shop sells an item for the next blind only, or one to keep.</li>
 		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>
 		<li>Touch or mouse: drag across bubbles, then Pop (or tap the last bubble). Keys: arrows move, ${keyLabel('confirm')} takes a bubble, ${keyLabel('cancel')} undoes, ${keyLabel('secondary')} pops, ${keyLabel('context')} picks an item, ${keyLabel('menu')} menu. A controller works the same way.</li>`,

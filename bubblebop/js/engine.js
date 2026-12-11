@@ -31,6 +31,7 @@
 //                                                cards is used on the bubbles of `cells`, in the order picked)
 //           { t: 'sellc', i }                    sell your consumable i
 //           { t: 'pack', i }                     buy and open the shop's booster pack i
+//           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
 import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
@@ -51,7 +52,9 @@ import { JOKERS, liveAt } from './jokers.js';
 //   7: SPECTRALS (stage 3, part 3): Spectral packs are in the shop's pack slots
 //   8: THE INVENTORY: each item has its own stock, refilled every blind (1 Bomb, 2 Magnets to start); the Bomb alone is
 //      the "discard"; the shop sells an item for one blind or for the run
-export const RULES_REV = 8, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
+//      Magic Trick the shop's card slots may hold a playing card
+export const RULES_REV = 9, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -399,9 +402,10 @@ function doBuy(a) {
 function doJoker(a) {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const c = G.shop_jokers.cards[a.i | 0];
-	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS))) return fail('that is not for sale');
+	const playing = !!(c && c.base && c.base.suit);   // (a playing card, with Magic Trick: it joins the deck)
+	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS) || (playing && R.rev >= REV_VOUCHERS))) return fail('that is not for sale');
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
-	if (c.ability.set !== 'Joker' && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
+	if (c.ability.set !== 'Joker' && !playing && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
 	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
 	const r = mAct({ type: 'buy', id: c.sort_id });
 	if (!r.ok) return fail(r.error);
@@ -510,6 +514,26 @@ function doSkip() {
 	evt({ t: 'skip' });
 	return { ok: true };
 }
+/** Buy the shop's voucher i: it is redeemed at once, for the rest of the run. */
+function doVoucher(a) {
+	if (phaseNow() !== 'shop' || R.rev < REV_VOUCHERS) return fail('the shop is not open');
+	const c = G.shop_vouchers.cards[a.i | 0];
+	if (!c) return fail('that is not for sale');
+	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
+	const r = mAct({ type: 'buy', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'voucher', key: c.config.center.key });
+	return { ok: true };
+}
+/** Can the boss be rerolled now? (Director's Cut: once an ante. Retcon: as often as the $10 is there.) */
+const bossReroll = () => R.rev >= REV_VOUCHERS && phaseNow() === 'blind' && !!(G.GAME.used_vouchers.v_retcon || (G.GAME.used_vouchers.v_directors_cut && !G.GAME.round_resets.boss_rerolled));
+function doBoss() {
+	if (!bossReroll()) return fail('the boss cannot be rerolled');
+	const r = mAct({ type: 'reroll_boss' });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'boss', key: G.GAME.round_resets.blind_choices.Boss });
+	return { ok: true };
+}
 function doReroll() {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const r = mAct({ type: 'reroll_shop' });
@@ -568,6 +592,8 @@ function encode(a) {
 	if (a.t === 'pack') return 'k' + A64[a.i | 0];
 	if (a.t === 'take') return 't' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '');
 	if (a.t === 'skip') return 'x';
+	if (a.t === 'voucher') return 'w' + A64[a.i | 0];
+	if (a.t === 'boss') return 'q';
 	return '';
 }
 /** A record -> its actions, or null if it is not one. */
@@ -584,6 +610,8 @@ export function decode(acts) {
 		else if (ch === 'n') out.push({ t: 'next' });
 		else if (ch === 'r') out.push({ t: 'reroll' });
 		else if (ch === 'x') out.push({ t: 'skip' });
+		else if (ch === 'q') out.push({ t: 'boss' });
+		else if (ch === 'w') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'voucher', i }); }
 		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') {
 			const i = A64.indexOf(acts[k++]); if (i < 0) return null;
 			const o = { t: { u: 'use', z: 'sellc', k: 'pack', t: 'take' }[ch], i };
@@ -609,7 +637,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
@@ -637,6 +665,12 @@ const OWN_TEXT = {
 	c_immolate: 'Destroys 5 random bubbles of a random 3 x 3 of the board; gain $20',
 	c_ectoplasm: 'Add Negative to a random Joker; -1 chain length',
 	c_cryptid: 'Create 2 copies of 1 picked bubble in your deck',
+	// (the vouchers that speak of discards and of hand size: the Bomb is the discard, hand size is the longest chain)
+	v_wasteful: 'Permanently gain +1 Bomb each round',
+	v_recyclomancy: 'Permanently gain +1 Bomb each round',
+	v_paint_brush: '+1 chain length',
+	v_palette: '+1 chain length',
+	v_petroglyph: '-1 Ante, -1 Bomb each round',
 };
 /** A tarot's words, for the board: the cards it changes are bubbles you pick. */
 const bubbleWords = (t) => t.replace(/\(Drag to rearrange\)/i, '').replace(/ in (your )?hand\b/gi, '').replace(/selected cards?/gi, (m) => (/s$/i.test(m) ? 'picked bubbles' : 'picked bubble')).replace(/\bCards\b/g, 'bubbles').replace(/\bCard\b/g, 'bubble').replace(/\bcards\b/g, 'bubbles').replace(/\bcard\b/g, 'bubble').replace(/\s+/g, ' ').trim();
@@ -676,6 +710,10 @@ export function view() {
 		jokers: G.jokers.cards.map(jokerOf), jokerSlots: G.jokers.config.card_limit | 0,
 		// (the shop's card slots: jokers, and from revision 5 planets; `set` says which. Its packs; the pack that is open.)
 		shopJokers: ph === 'shop' ? G.shop_jokers.cards.map(jokerOf) : null,
+		// (the shop's voucher; the vouchers the run has redeemed; the boss to come this ante, and the price of rerolling it)
+		vouchers: ph === 'shop' && R.rev >= REV_VOUCHERS ? G.shop_vouchers.cards.map(jokerOf) : null,
+		owned: Object.keys(G.GAME.used_vouchers || {}).filter((k) => G.GAME.used_vouchers[k] && P_CENTERS[k]).map((k) => ({ key: k, name: (LOC.descriptions.Voucher[k] || {}).name || P_CENTERS[k].name || k })),
+		boss: { name: (LOC.descriptions.Blind[G.GAME.round_resets.blind_choices.Boss] || {}).name || '', reroll: bossReroll() ? 10 : null },
 		packs: ph === 'shop' && R.rev >= REV_PLANETS ? G.shop_booster.cards.map(jokerOf) : null,
 		pack: ph === 'pack' ? { cards: G.pack_cards.cards.map(jokerOf), picks: G.GAME.pack_choices | 0 } : null,
 		cards: G.consumeables.cards.map(jokerOf), cardSlots: G.consumeables.config.card_limit | 0,
@@ -704,7 +742,9 @@ export function preview(path) {
 	return { ok: true, n: cs.length, hand, base, spare, whole, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
 }
 /** The stars the run is worth so far: 3 a blind beaten, 28 more for winning (100 for a whole run). */
-export function starsFor() { return R ? R.beaten * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }
+// (A RUN IS WORTH 100 STARS AT THE MOST. Hieroglyph and Petroglyph take the ante back, so a run may beat more than its 24
+// blinds: the blinds past the 24th earn nothing.)
+export function starsFor() { return R ? Math.min(R.beaten, ANTES * 3) * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }
 export const phase = () => phaseNow();
 export const recipe = () => (R ? { seed: R.seed, acts: R.acts, rev: R.rev } : null);
 /** A run from its record. -> its view, or null if the record does not play (an action the rules refuse). */

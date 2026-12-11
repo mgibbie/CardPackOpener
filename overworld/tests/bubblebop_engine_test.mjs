@@ -172,7 +172,7 @@ try {
 		A(J(again) === J(end) && part.n === 2 && part.hands === 4 && part.tools === 2, 'replayed from its record, the run is the same to the last bubble; replayed part of the way, it is the run as it was then');
 		const other = E.replay('engine-7', rec.acts);
 		A(other === null || J(other.board) !== J(end.board), 'the same actions on another seed are another run (or do not play at all)');
-		A(E.replay(rec.seed, rec.acts + 'pBAA') === null && E.replay(rec.seed, 'not a record!') === null && E.decode('pZ') === null && E.decode('q') === null, 'a record with an action the rules refuse, and text that is no record, do not replay');
+		A(E.replay(rec.seed, rec.acts + 'pBAA') === null && E.replay(rec.seed, 'not a record!') === null && E.decode('pZ') === null && E.decode('Z') === null, 'a record with an action the rules refuse, and text that is no record, do not replay');
 	}
 	// ---------- what a spectator is sent
 	{

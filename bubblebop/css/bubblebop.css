@@ -139,3 +139,9 @@
 .bb-board.item-magnet, .bb-board.item-magnet .bb-cell { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='4' y='30' font-size='28'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E") 18 18, crosshair; }
 @media (max-width: 820px) { .bb-slot .bb-iname { display: none; } .bb-acts .bb-slot { padding: 2px 8px; } .bb-acts { flex-wrap: nowrap; } }
 @media (max-height: 480px) and (orientation: landscape) { .bb-slot .bb-iname { display: none; } }
+
+/* ---- vouchers (stage 4) ---- */
+.bb-vset { background: #9a5a12; }
+.bb-offer.is-voucher { border-color: #f3b958; }
+.bb-owned { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.bb-bossnote { font-size: .9em; }
