@@ -10,7 +10,7 @@
 //     not paid at all, so a key that was forgotten cannot be sent again).
 //
 // One row per account, `starpay:<user>` = { rev, total, by: { <game>: stars }, runs: { <key>: day }, rp: { cleared },
-// day: { <capped game>: { d, n } } (what it was paid today), at }.
+// day: { <capped game>: { d, n } } (what it was paid today), once: [<name>] (paid once an account, forever), at }.
 // It is never swept: it is a save. `total` is every star ever earned here; the wallet's `e.games0` is every star PAID.
 // A run is put in this row FIRST (one guarded write), then the wallet is brought up to `total`; a request that stops
 // between the two is finished by the next one (settle). The wallet's `games0` is the server's: a device cannot write
@@ -25,6 +25,7 @@ import * as SOLO from '../rainbowpets/js/solo.js';
 import { ownedPets } from './rpcol.mjs';
 import * as Marblefall from '../marblefall/js/engine.js';
 import * as Pears from '../pairofpears/js/pear.js';
+import * as TacticaGoals from '../poketactica/js/goals.js';
 import * as Inkwell from '../inkwell/js/engine.js';
 import * as Loaded from '../loaded/js/engine.js';
 import * as Deepvein from '../deepvein/js/engine.js';
@@ -43,8 +44,12 @@ const cleanRow = (cur, now) => {
 	const by = {}; for (const [g, v] of Object.entries((cur && cur.by) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && num(v)) by[g] = num(v);
 	const cleared = Array.isArray(cur && cur.rp && cur.rp.cleared) ? cur.rp.cleared.filter((x) => typeof x === 'string' && SOLO.stageById(x)) : [];
 	const day = {}; for (const [g, x] of Object.entries((cur && cur.day) || {})) if (/^[a-z0-9]{2,16}$/.test(g) && x && Number.isInteger(x.d) && x.d === today) day[g] = { d: x.d, n: num(x.n) };
-	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] }, day };
+	// (`once`: what is paid once an account, FOREVER: a run's key is forgotten after RUN_DAYS, these never are)
+	const once = [...new Set((Array.isArray(cur && cur.once) ? cur.once : []).filter((x) => typeof x === 'string' && /^[a-z0-9:_-]{3,60}$/.test(x)))].slice(0, 1000);
+	return { total: num(cur && cur.total), by, runs, rp: { cleared: [...new Set(cleared)] }, day, once };
 };
+/** Has this account been paid `name` (a once-an-account payment)? */
+const paidOnce = (row, name) => Array.isArray(row && row.once) && row.once.includes(name);
 /** The wallet is brought up to what the account has earned here. -> the wallet. */
 async function settle(store, username, now) {
 	for (let i = 0; i < TRIES; i++) {
@@ -193,6 +198,34 @@ const pearsEarn = async ({ body, username, now, sign }) => {
 	if (!S || S.seed !== seed || S.actions !== acts) return no('that record does not play');
 	return { run: 'run:' + seed, stars: Math.max(0, Math.floor(+S.stars) || 0) };
 };
+// POKETACTICA (capped). Its battles are not played again here (the figurines are on the device). Three kinds of claim:
+//   run    a battle, a Tower Defense run or a Mystery Maze run, reported with a ticket: once a ticket, at most RUN_MAX,
+//          and DAY_MAX a day from runs;
+//   goal   a milestone by its id: the server's own value for it (poketactica/js/goals.js), once an account;
+//   daily  one of the day's three tasks by its id: the server's own value, once that day.
+export const TACTICA = Object.freeze({ RUN_MAX: 600, DAY_MAX: 1500 });
+const TACTICA_GOALS = Object.freeze(Object.fromEntries(TacticaGoals.MILESTONES.map((m) => [m.id, m.stars])));
+const tacticaEarn = async ({ body, store, username, now, sign }) => {
+	const no = (error, status = 400) => ({ error, status }), kind = String((body && body.kind) || ''), id = String((body && body.id) || '');
+	if (kind === 'goal') {
+		if (!Object.prototype.hasOwnProperty.call(TACTICA_GOALS, id)) return no('that is not a milestone');
+		const name = 'tactica:goal:' + id, was = paidOnce(await store.get('starpay:' + username), name);
+		return { run: 'goal:' + id, stars: was ? 0 : TACTICA_GOALS[id], change: (row) => { if (!row.once.includes(name)) row.once = [...row.once, name]; } };
+	}
+	if (kind === 'daily') {
+		const day = Math.floor(+(body && body.day)), ok = [TacticaGoals.dayOf(now), TacticaGoals.dayOf(now - DAY)].includes(day);   // (yesterday's: a claim made across midnight)
+		const t = ok ? TacticaGoals.dailyOf(day).find((x) => x.id === id) : null;
+		return t ? { run: 'daily:' + day + ':' + id, stars: t.stars } : no('that is not one of the day\'s tasks');
+	}
+	if (kind !== 'run') return no('that is not a result of that game');
+	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, 'tactica', seed, now) : null;
+	if (age === null) return no('that was not begun with the server: it pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	const said = +(body && body.stars);
+	if (!Number.isInteger(said) || said < 0 || said > TACTICA.RUN_MAX) return no('that is not a result of that game');
+	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), 'tactica', today), stars = Math.max(0, Math.min(said, TACTICA.DAY_MAX - had));
+	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), tactica: { d: today, n: dayOf(row, 'tactica', today) + stars } }; } };
+};
 export const DESCENT = Object.freeze({ RUN_MAX: 150, FLOOR: 5, PER_MIN: 6, DAY_MAX: 600 });
 /** The most a Descent run whose ticket is `age` ms old can be paid. */
 export const descentAllowed = (age) => Math.min(DESCENT.RUN_MAX, DESCENT.FLOOR + Math.floor(Math.max(0, age) / 60_000) * DESCENT.PER_MIN);
@@ -211,7 +244,7 @@ const descentEarn = async ({ body, store, username, now, sign }) => {
 const dayOf = (row, game, today) => { const x = row && row.day && row.day[game]; return x && x.d === today ? num(x.n) : 0; };
 
 /** The games that are paid here, and how each one's result is checked. (One entry per game, as each is moved over.) */
-const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn });
+const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -223,7 +256,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent' && g !== 'pears') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);

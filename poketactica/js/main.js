@@ -36,6 +36,7 @@ import { makeRng } from '../../overworld/rules/rng.js';
 import { createSync } from '../../pocketenhanced/js/colsync.js';
 import * as MP from '/battlecards/mpmode.js';
 import * as Stars from '/site/stars.js';
+import * as SPAY from './starpay.js';   // stars are earned on the account: the server pays
 import { goodName } from './goods.js';
 import * as Net from './net.js';
 import { recipeOf, replayTo, validRecipe, unpackRecipe } from './replay.js';
@@ -81,7 +82,7 @@ const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else 
 P.fast = lsGet(FAST_KEY) === '1';
 const ANIM_KEY = 'magepunk_poketactica_anim_v1';
 P.animSpeed = lsGet(ANIM_KEY);
-window.__poketactica = { ready: false, P, B, Geo, wallet: () => Stars.stars() };
+window.__poketactica = { ready: false, P, B, Geo, wallet: () => Stars.stars(), pay: () => starPay };
 // stage 8: the page's three modes (Pair of Pears' way)
 //   normal              play (a signed-in player's battle is live for friends; a finished one becomes a replay)
 //   ?spectate=<user>    read-only: a friend's battle, drawn from the views they publish (engine view(): no seed)
@@ -1248,7 +1249,7 @@ function showResult() {
 		+ (rep.records && rep.records.length ? `<p id="r-records"><span class="bal-badge bal-gold">New record!</span> ${rep.records.map(esc).join(' · ')}</p>` : '')
 		+ iwResultHtml(rep)
 		+ (rep.runEnd ? `<p>The run ends on floor ${rep.runEnd.floor}. New runs can start on floor ${startFloors(P.col.deep).join(', ')}.</p>` : '')
-		+ (rep.stars ? `<p>+${rep.stars} ★ banked · ★ ${Stars.stars()} in your star wallet</p>` : '')
+		+ (rep.stars ? payLine(rep) : '')
 		+ (rep.figurines.length ? `<p>New figurines: ${rep.figurines.map((f) => nameOf(f.species) + ' Lv ' + f.level).join(', ')}</p>` : '')
 		+ (rep.owed.length ? '<p id="r-owed" class="bal-muted">Paying the gauge’s items and packs…</p>' : '');
 	if (P.paid) P.paid.then((p) => { const o = $('r-owed'); if (o) o.innerHTML = owedText(p); });
@@ -1343,6 +1344,21 @@ function newGame() {   // (the training board with no team: what the camp is dra
 // ---------------------------------------------------------------- the camp (js/hub.js): the player's own figurines
 const nameOf = (sp) => (P.data.species[sp] || {}).name || sp;
 const signedIn = () => (MP.hasToken() ? (MP.cachedState() && MP.cachedState().username) || null : null);
+// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; starpay.js, server/starpay.mjs): what a battle or a run earned is
+// reported with a ticket the server gave beforehand, and the server pays. Nothing is counted on this device.
+let starTk = '', starPay = null;
+const starCall = (a, b) => MP.call(a, b);
+function askTicket() { if (!starTk && signedIn()) SPAY.ticket(starCall, true).then((t) => { if (!starTk) starTk = t; }); }
+function showPay() { for (const e of document.querySelectorAll('.pt-pay')) if (starPay && e.dataset.run === String(starPay.n)) { e.textContent = SPAY.words(starPay, starPay.extra); e.dataset.pay = starPay.state; } }
+let payN = 0;
+function payRun(report) {
+	if (!(report.stars > 0)) return;
+	const mine = starPay = { n: ++payN, report, worth: report.stars, state: 'wait', paid: 0, extra: '' }, tk = starTk;
+	starTk = '';
+	SPAY.claimRun(starCall, !!signedIn(), tk, report.stars).then((r) => { Object.assign(mine, r); showPay(); askTicket(); });
+}
+/** The stars line of a result screen: what the server said of this report's stars ("…" until it answers). */
+const payLine = (report, extra = '') => { const mine = starPay && starPay.report === report ? starPay : null; if (mine) mine.extra = extra; return mine ? `<p class="pt-pay" data-run="${mine.n}" data-pay="${mine.state}">${esc(SPAY.words(mine, extra))}</p>` : `<p>+${report.stars} ★${extra}</p>`; };
 /** Every figurine's pool brought up to its level (figurine.js learnedTo: it only adds). The first time this changes a
  *  collection on this device, the copy as it was is kept under <key>_bak_learn1 (the rollback: put it back under the key). */
 function upgradeLearned(col, where) {
@@ -1466,7 +1482,7 @@ function mmResult(run) {
 		const r = applyMmRewards(P.col, out, run.dungeon, P.data, Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), (run.recipe && run.recipe.kit) || []);
 		report = r.report;
 		saveCol(r.col);
-		if (report.stars > 0) { Stars.earn(report.stars); if (signedIn()) Stars.sync((a, b) => MP.call(a, b)).catch(() => {}); }
+		payRun(report);
 	}
 	// a dive into an item: clearing it banks the dive (the item's level, and what every floor held); anything else banks nothing
 	let iwHtml = '';
@@ -1495,7 +1511,7 @@ function mmResult(run) {
 	$('r-body').innerHTML = `<p><b>${esc(run.dungeon.name)}</b> · reached B${S.floorNo}F · ${out.kills} knocked out${report.record ? ' <span class="bal-badge bal-gold">New record!</span>' : ''}</p>`
 		+ ((report.marks || []).length ? `<p id="r-marks"><span class="bal-badge bal-gold">Milestone!</span> ${report.marks.map((m) => 'Floor ' + m.floor + ': every Abyss run now starts with a free <b>' + esc(mmItemName({ id: m.item })) + '</b>').join(' · ')}</p>` : '')
 		+ (report.ch && report.ch.length ? `<p id="r-ch"><span class="bal-badge bal-gold">Challenge cleared</span> ${report.ch.map((id) => MM_CHALLENGES[id].icon + ' ' + esc(MM_CHALLENGES[id].name) + (report.newCh.includes(id) ? ' <b>(new)</b>' : '')).join(' · ')}${report.bonus ? ' · +' + report.bonus + ' ★ on the prize' : ''}</p>` : '')
-		+ (out.kept ? `<p>+${report.stars} ★ banked${report.prize ? ` (${report.first ? 'first clear' : 'clear'}: ${report.prize} ★)` : ''} · ★ ${Stars.stars()} in your star wallet</p>`
+		+ (out.kept ? (report.stars > 0 ? payLine(report, report.prize ? ` (${report.first ? 'first clear' : 'clear'}: ${report.prize} ★)` : '') : `<p>+0 ★ banked · ★ ${Stars.stars()} in your star wallet</p>`)
 			+ ((report.goods || []).length ? `<p>Held items found: ${report.goods.map((id) => esc(goodName(id))).join(', ')} <small>(with your items, at the camp)</small></p>` : '')
 			+ ((report.kitLeft || []).length ? `<p class="bal-muted" id="r-kit">Your Abyss kit stays in the Abyss: ${report.kitLeft.map((id) => esc(mmItemName({ id }))).join(', ')} (it is yours again on the next run).</p>` : '')
 			+ ((report.carried || out.items).length ? `<p>Into storage: ${tally(report.carried || out.items)}${report.dropped ? ` <span class="ph-td-none">(${report.dropped} did not fit: the storage is full)</span>` : ''}</p>` : '')
@@ -1566,7 +1582,7 @@ function tdResult(run) {
 	const col = heroKey && S.cleared > ((rewarded.col.td || {})[heroKey] || 0) ? { ...rewarded.col, td: { ...(rewarded.col.td || {}), [heroKey]: S.cleared } } : rewarded.col;
 	if (heroKey) report.heroBest = { hero: run.hero, best: (col.td || {})[heroKey] || 0, record: col !== rewarded.col };
 	saveCol(col);
-	if (report.stars > 0) { Stars.earn(report.stars); if (signedIn()) Stars.sync((a, b) => MP.call(a, b)).catch(() => {}); }
+	payRun(report);
 	P.tdReport = report;
 	if (MODE === 'normal') noteDaily({ waves: Math.max(0, S.cleared - Math.max(0, (run.recipe && run.recipe.startWave ? run.recipe.startWave : 1) - 1)), kos: S.kills | 0 });   // (the day's tasks: waves cleared this run)
 	el.hidden = false; $('hint').textContent = '';
@@ -1574,7 +1590,7 @@ function tdResult(run) {
 	$('r-body').innerHTML = `<p><b>Wave ${S.cleared}</b> cleared on ${esc(run.map.name)}${S.cleared && tdBossWave(S.cleared) ? ' (a boss wave: a checkpoint, new runs can start on wave ' + (S.cleared + 1) + ')' : ''}.${report.made ? ' <span class="bal-badge bal-grey" id="r-made">Practice</span> A made map pays no stars and no EXP, and keeps no record.' : report.record ? ' <span class="bal-badge bal-gold">New record!</span>' : report.best ? ' <span class="bal-muted">Best: wave ' + report.best + '</span>' : ''}</p>
 		<p class="bal-muted">${S.kills} knocked out</p>${tdHeroLine(run, mazeBefore, mazeBestOf(col))}${tdDealtLine(run)}`
 		+ unitsHtml(report.units)
-		+ (report.stars ? `<p>+${report.stars} ★ banked · ★ ${Stars.stars()} in your star wallet</p>` : '');
+		+ (report.stars ? payLine(report) : '');
 	$('r-again').innerHTML = 'Back to camp <span class="bal-key">X</span>';
 	$('r-again').className = 'bal-btn bal-grey';
 	// (again: the same map's way in: its start wave, its hero, its squad)
@@ -1870,7 +1886,7 @@ function applyBattle() {
 	saveCol(c2);
 	// (the day's tasks, goals.js: counted on this device)
 	if (MODE === 'normal' && !P.online) { const won = P.S.over === 'won', tk = P.target ? P.target.kind : ''; noteDaily({ kos: P.S.units.filter((u) => u.side === 'e' && u.hp <= 0).length, caught: (report.caught || []).length, ...(won ? { wins: 1, ...(tk === 'training' ? { training: 1 } : {}), ...(P.setup && P.setup.perma ? { deadly: 1 } : {}) } : {}) }); }
-	if (report.stars > 0) { Stars.earn(report.stars); if (signedIn()) Stars.sync((a, b) => MP.call(a, b)).catch(() => {}); }
+	payRun(report);
 	P.report = report;
 	finishLive();
 	// the gauge's items and card packs, each into the game that owns it (gauge.js)
@@ -2129,9 +2145,11 @@ async function boot() {
 	if (signedIn()) claimBattlecards((a, b) => MP.call(a, b)).then((r) => { if (r.packs) toast(r.packs + ' Battlecards pack' + (r.packs > 1 ? 's' : '') + ' from the Bonus Gauge went to your pack inbox'); }).catch(() => {});   // (claims a closed page never heard back on)
 	document.addEventListener('visibilitychange', () => { if (!document.hidden && P.sync) P.sync.now(); });
 	newGame();
+	askTicket();
 	hub = createHub({ root: $('hub'), data: P.data, mmSaved: () => { const o = savedMm(); return o ? { label: o.recipe.label, ts: o.ts } : null; }, mmResume: () => resumeMm(), tdSaved: () => { const o = savedTd(); return o ? { label: o.recipe.label, ts: o.ts } : null; }, tdResume: () => resumeTd(), startTd: (mapId, squad, startWave, hero, deck2) => startTd(mapId, squad, startWave, hero, deck2), startMm: (id, figs, opts) => startMm(id, figs, opts), getJSON: (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }), col: () => P.col, saveCol, makeStarters, start: ({ target, team }) => startBattle(target, team), toast,
 		saved: () => { const b = savedBattle(); return b ? { label: b.label, turn: b.turn, ts: b.ts } : null; }, resume: () => resumeBattle(), dropSaved: () => clearBattle(),
 		starsSpent: () => { if (signedIn()) Stars.sync((x, y) => MP.call(x, y)).catch(() => {}); },
+		earnGoal: (kind, id, day, worth) => SPAY.claimGoal(starCall, !!signedIn(), kind, id, day, worth),
 		online, signedIn, syncFigs: () => (P.sync ? P.sync.now() : null), startOnline,
 		// (the camp's Settings changed a switch: each mode reads its own key again the next time it asks)
 		settings: () => { P.fast = lsGet(FAST_KEY) === '1'; P.animSpeed = lsGet(ANIM_KEY); if (td) Object.assign(td.T, { calm: null, allReach: null, auto: null }); if (mm) mm.M.small = null; },

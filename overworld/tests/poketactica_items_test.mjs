@@ -552,12 +552,14 @@ try {
 		A(/Beat the Dungeon's floor 10 boss/.test(await t.focus()), 'the focus is on the first one to claim');
 		await t.key('KeyZ', 300);
 		let col = await t.col();
-		A(col.goals.done.join() === 'deep-10' && await t.wallet() === 160, 'Z claims it: 60 stars, and the collection remembers', [col.goals, await t.wallet()]);
+		// (stars are earned on the account, owner 2026-12-10: this page is a guest's. The server pays a milestone; a guest is told to
+		// sign in and nothing is marked claimed, so it can be claimed after signing in. A paid claim: starpay_server_test.)
+		A(!(col.goals && col.goals.done.length) && await t.wallet() === 100 && /^Sign in to claim it: 60 ★/.test(await t.E(() => document.getElementById('toast').textContent)), 'Z on it as a guest: told to sign in to claim its 60 stars; nothing is paid and nothing is marked claimed', [col.goals, await t.wallet(), await t.E(() => document.getElementById('toast').textContent)]);
 		rs = await rows();
-		A(/^Clear wave 10 on a Road map/.test(rs[0]) && rs.some((r) => /^Beat the Dungeon's floor 10 boss ?Dungeon ?claimed ?✓/.test(r)) && /1 of 44 claimed/.test(await t.E(() => document.querySelector('#hub .ph-sub').textContent)), 'the list moves on: the claimed one says so, at the foot', rs.slice(0, 2));
+		A(/^Beat the Dungeon's floor 10 boss/.test(rs[0]) && !rs.some((r) => /claimed ?✓/.test(r)) && /0 of 44 claimed/.test(await t.E(() => document.querySelector('#hub .ph-sub').textContent)), 'the list is as it was: still there to claim', rs.slice(0, 2));
 		// one that is not reached does nothing
 		await t.tap(/^Clear 5 Story maps/);
-		A((await t.col()).goals.done.length === 1 && await t.wallet() === 160, 'one that is not reached pays nothing');
+		A(!((await t.col()).goals || { done: [] }).done.length && await t.wallet() === 100, 'one that is not reached does nothing');
 		// today's three tasks: counted on this device, paid once
 		const today = await t.E(async () => { const G = await import('/poketactica/js/goals.js'); const day = G.dayOf(), ts = G.dailyOf(day); localStorage.setItem(G.DAILY_KEY, JSON.stringify({ day, n: { [ts[0].key]: ts[0].at } })); return { day, ts: ts.map((x) => ({ id: x.id, name: x.name, at: x.at, stars: x.stars, key: x.key })) }; });
 		await t.key('KeyQ', 300);
@@ -565,11 +567,11 @@ try {
 		A(/Today/.test(await t.E(() => document.querySelector('#hub .bal-tab.is-on').textContent)) && rs.length === 3 && rs[0].startsWith(today.ts[0].name) && rs[0].includes(today.ts[0].at + ' / ' + today.ts[0].at) && rs[0].includes(today.ts[0].stars + ' ★'), 'Q: Today, the day\'s three tasks; the first is done', rs);
 		await t.tap(new RegExp('^' + today.ts[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 		col = await t.col();
-		A(col.goals.daily.day === today.day && col.goals.daily.paid.join() === today.ts[0].id && await t.wallet() === 160 + today.ts[0].stars && (await rows())[0].includes('claimed'), 'claimed: its stars, paid for today on the account', [col.goals, await t.wallet()]);
+		A(!(col.goals && col.goals.daily) && await t.wallet() === 100 && new RegExp('^Sign in to claim it: ' + today.ts[0].stars + ' ★').test(await t.E(() => document.getElementById('toast').textContent)) && !(await rows())[0].includes('claimed'), 'a done task, as a guest: told to sign in to claim its stars; not paid, not marked', [col.goals, await t.wallet()]);
 		await t.tap(new RegExp('^' + today.ts[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-		A(await t.wallet() === 160 + today.ts[0].stars, 'not twice');
+		A(await t.wallet() === 100, 'nor on a second try');
 		await t.key('KeyX', 300);
-		A(await t.screen() === 'home' && /Goals/.test(await t.focus()) && await has(/Goals ?1 to claim/), 'X: back to the camp on Goals, which now says 1 to claim', await t.focus());
+		A(await t.screen() === 'home' && /Goals/.test(await t.focus()) && await has(/Goals ?3 to claim/), 'X: back to the camp on Goals, which still says 3 to claim (a guest claimed none)', await t.focus());
 		// a battle won counts toward the day (the page's own counter)
 		const cnt = await t.E(async () => { const G = await import('/poketactica/js/goals.js'); const before = G.loadDaily(G.dayOf()); G.noteDaily({ wins: 1, kos: 3 }); return { before, after: G.loadDaily(G.dayOf()) }; });
 		A((cnt.after.wins || 0) === (cnt.before.wins || 0) + 1 && (cnt.after.kos || 0) === (cnt.before.kos || 0) + 3, 'what is done is added to the day\'s counts on this device', cnt);
