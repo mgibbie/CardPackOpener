@@ -978,7 +978,7 @@ function quickSetup() {
 		const names = SOLO.COMPUTER_NAMES.slice(), used = new Set(team), seats = [{ name: myName(), pets: team }];
 		const tag = quick.rivals === 'tag';
 		for (let i = 0; i < (tag ? 3 : quick.rivals); i++) seats.push({ name: names[i], pets: randomTeam(used), cpu: quick.level });
-		startLocal({ seed: 'q' + Date.now().toString(36), seats, opts: { ...quick.opts }, ...(tag ? { tagTeam: true } : {}) }, { mode: 'quick' });
+		paidSeed().then((sd) => startLocal({ seed: 'q' + sd, seats, opts: { ...quick.opts }, ...(tag ? { tagTeam: true } : {}) }, { mode: 'quick' }));
 	}, { extra: box });
 }
 /** A computer painter's team: Pets nobody at the table has yet, while there are any (rules.js dealTeam). */
@@ -992,7 +992,7 @@ function pathScreen() {
 		const open = SOLO.stageOpen(s.id, cleared), done = cleared.includes(s.id);
 		const b = btn(`<span class="rp-stage-n">${i + 1}</span><span style="flex:1">${esc(s.name)}<small>${esc(s.say)} · ${s.foes.map((f) => esc(f.name) + (f.cpu === 'easy' ? ' (easy)' : '')).join(', ')}</small></span><span class="gold">${done ? '✓ ' + SOLO.PATH_REPEAT : s.stars} ★</span>`, (done ? 'green' : open ? 'blue' : 'grey') + ' rp-stage b-stage-' + s.id, () => {
 			if (!open) { toast('Win the match before it first'); return; }
-			teamPicker(s.name, (team) => startLocal({ seed: 'path-' + s.id + '-' + Date.now().toString(36), seats: [{ name: myName(), pets: team }, ...s.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))], opts: { ...s.opts } }, { mode: 'path', stage: s.id }), { back: pathScreen, extra: h('div', 'rp-banner', esc(s.say)) });
+			teamPicker(s.name, (team) => paidSeed().then((sd) => startLocal({ seed: 'path-' + s.id + '-' + sd, seats: [{ name: myName(), pets: team }, ...s.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))], opts: { ...s.opts } }, { mode: 'path', stage: s.id })), { back: pathScreen, extra: h('div', 'rp-banner', esc(s.say)) });
 		});
 		b.disabled = !open;
 		list.appendChild(b);
@@ -1604,6 +1604,12 @@ function learnEnd(V) {
  * painters' moves too, and pays the account. An online win was paid when the server ended the match: its wallet is
  * fetched. -> { paid, already } or { error }. Nothing is counted on this device.
  */
+/** The seed of a match that pays: the SERVER's (signed in; server/starpay.mjs). A guest's, or with no network, is the time:
+ *  the match plays the same and pays nothing. */
+async function paidSeed() {
+	if (signedIn()) { const r = await acctCall('stars-seed', { game: 'rpets' }); if (r && typeof r.seed === 'string' && r.seed) return r.seed; }
+	return Date.now().toString(36);
+}
 async function claimStars(c) {
 	const r = c.online ? await acctCall('stars-earned') : await acctCall('stars-earn', { game: 'rpets', recipe: c.recipe, mode: c.mode, stage: c.stage });
 	if (r.error) return { error: r.error, offline: /offline|did not answer/.test(r.error) };
@@ -1839,7 +1845,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, paidSeed, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});

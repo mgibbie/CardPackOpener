@@ -85,23 +85,29 @@ export async function award(store, username, game, run, stars, now, change = nul
 }
 
 // ---------------------------------------------------------------- RAINBOW PETS: a match against the computer, refereed
-const SEED_RE = /^(q|path-p[1-8]-)([0-9a-z]{6,12})$/;
+// A MATCH THAT PAYS IS BEGUN WITH THE SERVER'S SEED (owner, 2026-12-10: seeds the page made up could be tried until an
+// easy one turned up). The page asks for one (stars-seed, game 'rpets') and puts 'q' or 'path-<stage>-' before it.
+// A seed the page made itself is practice. (A match begun before this shipped carries the old kind of seed, the time
+// alone: those are taken until RPETS_UNSIGNED_UNTIL, a day, and never after.)
+const SEED_RE = /^(q|path-p[1-8]-)([0-9a-z]{7,10}-[0-9a-f]{12})$/, OLD_SEED_RE = /^(q|path-p[1-8]-)([0-9a-z]{6,12})$/;
+export const RPETS_UNSIGNED_UNTIL = Date.UTC(2026, 11, 13);
 /** When a Rainbow Pets match was begun: its seed is made of that moment (main.js quickSetup, pathScreen). */
-const seedTime = (seed) => { const m = SEED_RE.exec(String(seed)); return m ? parseInt(m[2], 36) : NaN; };
+const seedTime = (seed) => { const m = OLD_SEED_RE.exec(String(seed)); return m ? parseInt(m[2], 36) : NaN; };
 /**
  * The record of a match against the computer -> { run, stars, change } or { error, status }. Nothing in it is taken on
  * trust: the painter's team is checked against their account, the Rivals against the mode, and every move is played
  * here; a computer painter's move must be the one the computer painter makes (ai.js is the same code, and has no dice
  * but the match's own).
  */
-async function rpetsEarn({ body, store, username, now }) {
+async function rpetsEarn({ body, store, username, now, sign }) {
 	const no = (error, status = 400) => ({ error, status });
 	const rec = body && body.recipe, mode = body && body.mode === 'path' ? 'path' : 'quick';
 	if (!rec || typeof rec !== 'object' || !rec.setup || !Array.isArray(rec.actions) || rec.actions.length > 6000) return no('that is not a match');
 	let size = 0; try { size = JSON.stringify(rec).length; } catch (e) { size = 1e9; }
 	if (size > 120_000) return no('that match is too long to check');
-	const su = rec.setup, t0 = seedTime(su.seed);
-	if (!Number.isFinite(t0) || t0 > now + 5 * 60_000) return no('that match has no start the server knows');
+	const su = rec.setup, given = SEED_RE.exec(String(su.seed)), age = given && sign ? seedAge(sign, username, 'rpets', given[2], now) : null;
+	const t0 = age != null ? now - age : now < RPETS_UNSIGNED_UNTIL ? seedTime(su.seed) : NaN;
+	if (!Number.isFinite(t0) || t0 > now + 5 * 60_000) return no('that match was not begun with the server: it is practice, and pays no stars', 403);
 	if (now - t0 > RUN_DAYS * DAY) return no(`a match is paid within ${RUN_DAYS} days of its start`);
 	if (!Number.isInteger(su.rev) || su.rev < 7 || su.rev > R.RP_RULES_REV) return no('that match was played on rules the server does not referee');
 	if (!Array.isArray(su.seats) || su.seats.length < 2 || su.seats.length > 4) return no('that is not a match');
@@ -136,7 +142,7 @@ async function rpetsEarn({ body, store, username, now }) {
 	if (!S.over || !R.wonBy(S.over, 'a')) return no('that match was not won', 409);
 	const side = R.sideOf(S, 'a'), levels = seats.filter((s, i) => s.cpu && !side.includes(R.SEATS[i])).map((s) => s.cpu);
 	const stars = SOLO.winStars(mode, levels, stage, cur.rp.cleared);
-	return { run: 'solo:' + setup.seed, stars, change: stage ? (row) => { if (!row.rp.cleared.includes(stage.id)) row.rp.cleared.push(stage.id); } : null };
+	return { run: 'solo:' + (age != null ? given[2] : setup.seed), stars, /* (the server's seed pays once, whatever is put before it) */ change: stage ? (row) => { if (!row.rp.cleared.includes(stage.id)) row.rp.cleared.push(stage.id); } : null };
 }
 
 // ---------------------------------------------------------------- THE SOLO RUNS: Marblefall, Inkwell, Loaded, Deepvein, Shadow Circuit
@@ -370,7 +376,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps' && g !== 'rpets') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);
