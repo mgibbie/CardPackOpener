@@ -27,10 +27,11 @@
 //           { t: 'buy', i }                      buy shop offer i          { t: 'next' }   leave the shop
 //           { t: 'joker', i }                    buy the shop's joker i    { t: 'reroll' } new jokers in the shop, for money
 //           { t: 'sell', i }                     sell your joker i         { t: 'move', i, to }  put your joker i at place `to`
-//           { t: 'use', i }                      use your consumable i (a planet levels its hand up)
+//           { t: 'use', i, cells? }              use your consumable i (a planet levels its hand up; a tarot that changes
+//                                                cards is used on the bubbles of `cells`, in the order picked)
 //           { t: 'sellc', i }                    sell your consumable i
 //           { t: 'pack', i }                     buy and open the shop's booster pack i
-//           { t: 'take', i }                     take card i of the open pack      { t: 'skip' }   leave the pack
+//           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
 import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
 import { registerMod } from '../../micatro/js/mods/registry.js';
@@ -45,7 +46,9 @@ import { JOKERS, liveAt } from './jokers.js';
 //   4: the jokers reworked for the grid are in the shop
 //   5: PLANETS and booster packs (stage 3, part 1): the shop's card slots may hold a planet, its two pack slots hold
 //      Celestial and Buffoon packs, and the stage 1 "level up" offers are gone (planets are how a hand is levelled)
-export const RULES_REV = 5, REV_MIN = 2, REV_PLANETS = 5;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   6: TAROTS (stage 3, part 2): the shop's card slots may hold a tarot, its pack slots Arcana and Standard packs too. A
+//      tarot that changes cards is used on bubbles picked on the board; an Arcana pack deals a board to pick from.
+export const RULES_REV = 6, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -147,6 +150,7 @@ const blindOn = () => !!(G.GAME.blind && !G.GAME.blind.disabled && phaseNow() ==
 const isDown = (id) => R.down.has(id) && blindOn();
 const pid = (id) => (isDown(id) ? R.alias.get(id) : id);
 function staysDown(c, why) {
+	if (why === 'pack') return false;   // (a board dealt to pick from while a pack is open: no blind is on)
 	const b = G.GAME.blind; if (!b || b.disabled) return false;
 	const fish = b.name === 'The Fish', was = b.prepped;
 	if (fish) b.prepped = why === 'pop' ? true : undefined;
@@ -199,9 +203,10 @@ export function newGame(seed, rev = RULES_REV) {
 	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
 	// THE JOKERS (stage 2). Micatro's own shop sells them: its two card slots hold jokers only (no tarot or planet cards
 	// until stage 3), and only the jokers that are in the game yet (jokers.js: the batches).
-	G.GAME.tarot_rate = 0; if (rev < REV_PLANETS) G.GAME.planet_rate = 0;
+	if (rev < REV_TAROTS) G.GAME.tarot_rate = 0;
+	if (rev < REV_PLANETS) G.GAME.planet_rate = 0;
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
-	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && ['Arcana', 'Spectral', 'Standard'].includes(c.kind)) G.GAME.banned_keys[k] = true;
+	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
 	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
@@ -362,7 +367,7 @@ function doBuy(a) {
 function doJoker(a) {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const c = G.shop_jokers.cards[a.i | 0];
-	if (!c || (c.ability.set !== 'Joker' && c.ability.set !== 'Planet')) return fail('that is not for sale');
+	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS))) return fail('that is not for sale');
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
 	if (c.ability.set !== 'Joker' && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
 	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
@@ -371,15 +376,41 @@ function doJoker(a) {
 	evt({ t: 'joker', key: c.config.center.key });
 	return { ok: true };
 }
-/** Use your consumable i. (A planet: its poker hand goes up a level.) */
+/**
+ * A CARD THAT CHANGES CARDS IS USED ON BUBBLES PICKED ON THE BOARD (the plan: "you pick the bubbles on the board, as many
+ * as the tarot says"). Balatro's tarots act on the cards selected in hand: the picked bubbles are put in Micatro's hand
+ * for that moment, in the order picked (Death turns the first into a copy of the second), and go back to their cells.
+ * A bubble the card destroyed (The Hanged Man) is gone from the deck: its cell empties and the board settles.
+ */
+const picksOf = (c) => { const k = c.ability && c.ability.consumeable; const max = k && k.max_highlighted; return max ? { min: k.min_highlighted || 1, max } : null; };
+function useCard(c, cellsIn) {
+	const need = picksOf(c), cells = Array.isArray(cellsIn) ? cellsIn.map(cell) : [];
+	if (!need) { if (cells.length) return fail('that card takes no bubbles'); const r = mAct({ type: 'use', id: c.sort_id }); return r.ok ? { ok: true } : fail(r.error); }
+	if (!BD.anyBubble(R.board)) return fail('there is no board to pick bubbles on');
+	if (cells.length < need.min || cells.length > need.max) return fail(need.min === need.max ? `pick ${need.max} bubbles` : `pick 1 to ${need.max} bubbles`);
+	const seen = new Set();
+	for (const p of cells) { if (!BD.inBoard(p) || BD.at(R.board, p) == null) return fail('there is no bubble there'); if (seen.has(BD.keyOf(p))) return fail('a bubble is picked once'); seen.add(BD.keyOf(p)); }
+	const targets = cells.map((p) => cardOf(BD.at(R.board, p)));
+	for (const t of targets) moveTo(t, G.hand);
+	const r = mAct({ type: 'use', id: c.sort_id, targets: targets.map((t) => t.sort_id) });
+	G.hand.unhighlight_all();
+	const lost = [];
+	targets.forEach((t, i) => { if (G.playing_cards.includes(t)) { if (t.area !== R.area) moveTo(t, R.area); } else lost.push(cells[i]); });
+	if (!r.ok) return fail(r.error);
+	if (lost.length) { for (const p of lost) gone(BD.at(R.board, p)); BD.clear(R.board, lost); const moves = BD.fall(R.board); if (moves.length) evt({ t: 'fall', moves: moves.map((m) => ({ ...m, id: pid(m.id) })) }); if (phaseNow() === 'play') refill('tool'); }
+	evt({ t: 'changed', cells: cells.map((p) => [p.x, p.y]), lost: lost.map((p) => [p.x, p.y]) });
+	return { ok: true };
+}
+/** Use your consumable i. (A planet: its poker hand goes up a level. A tarot: what it says, on the bubbles picked.) */
 function doUse(a) {
 	const ph = phaseNow();
 	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
 	const c = G.consumeables.cards[a.i | 0];
 	if (!c) return fail('there is no card there');
-	if (c.ability.set !== 'Planet') return fail('that card cannot be used yet');
-	const r = mAct({ type: 'use', id: c.sort_id });
-	if (!r.ok) return fail(r.error);
+	if (!(c.ability.set === 'Planet' || c.ability.set === 'Tarot' || !picksOf(c))) return fail('that card cannot be used yet');
+	if (picksOf(c) && ph !== 'play') return fail('that card is used on bubbles: use it during a blind');
+	const r = useCard(c, a.cells);
+	if (!r.ok) return r;
 	evt({ t: 'use', key: c.config.center.key });
 	return { ok: true };
 }
@@ -402,6 +433,9 @@ function doPack(a) {
 	const r = mAct({ type: 'buy', id: c.sort_id });
 	if (!r.ok) return fail(r.error);
 	if (phaseNow() !== 'pack') return fail('the pack did not open');
+	// AN ARCANA PACK DEALS A BOARD TO PICK FROM (as Balatro draws a hand when one is opened): the tarots in it that change
+	// cards are used on its bubbles. The board goes back into the deck when the pack closes.
+	if (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK) { refill('pack'); R.packBoard = true; }
 	evt({ t: 'pack', key: c.config.center.key });
 	return { ok: true };
 }
@@ -411,15 +445,19 @@ function doTake(a) {
 	const c = G.pack_cards.cards[a.i | 0];
 	if (!c) return fail('there is no card there');
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
-	const r = mAct({ type: 'use', id: c.sort_id });
-	if (!r.ok) return fail(r.error);
+	const r = useCard(c, a.cells);
+	if (!r.ok) return r;
+	packOver();
 	evt({ t: 'take', key: c.config.center.key });
 	return { ok: true };
 }
+/** The pack has closed: the board it dealt to pick from goes back into the deck. */
+function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } }
 function doSkip() {
 	if (phaseNow() !== 'pack') return fail('no pack is open');
 	const r = mAct({ type: 'skip_booster' });
 	if (!r.ok) return fail(r.error);
+	packOver();
 	evt({ t: 'skip' });
 	return { ok: true };
 }
@@ -476,10 +514,10 @@ function encode(a) {
 	if (a.t === 'sell') return 's' + A64[a.i | 0];
 	if (a.t === 'reroll') return 'r';
 	if (a.t === 'move') return 'o' + A64[a.i | 0] + A64[a.to | 0];
-	if (a.t === 'use') return 'u' + A64[a.i | 0];
+	if (a.t === 'use') return 'u' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '');
 	if (a.t === 'sellc') return 'z' + A64[a.i | 0];
 	if (a.t === 'pack') return 'k' + A64[a.i | 0];
-	if (a.t === 'take') return 't' + A64[a.i | 0];
+	if (a.t === 'take') return 't' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '');
 	if (a.t === 'skip') return 'x';
 	return '';
 }
@@ -497,7 +535,13 @@ export function decode(acts) {
 		else if (ch === 'n') out.push({ t: 'next' });
 		else if (ch === 'r') out.push({ t: 'reroll' });
 		else if (ch === 'x') out.push({ t: 'skip' });
-		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: { u: 'use', z: 'sellc', k: 'pack', t: 'take' }[ch], i }); }
+		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') {
+			const i = A64.indexOf(acts[k++]); if (i < 0) return null;
+			const o = { t: { u: 'use', z: 'sellc', k: 'pack', t: 'take' }[ch], i };
+			// (a use or a take names the bubbles it was used on, from revision 6)
+			if ((ch === 'u' || ch === 't') && out.rev >= REV_TAROTS) { const n = A64.indexOf(acts[k++]); if (!(n >= 0 && n <= 8)) return null; o.cells = []; for (let j = 0; j < n; j++) { const c = one(); if (!c) return null; o.cells.push(c); } }
+			out.push(o);
+		}
 		else if (ch === 'j' || ch === 's') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: ch === 'j' ? 'joker' : 'sell', i }); }
 		else if (ch === 'o') { const i = A64.indexOf(acts[k++]), to = A64.indexOf(acts[k++]); if (i < 0 || to < 0) return null; out.push({ t: 'move', i, to }); }
 		else if (ch === 'y') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'buy', i }); }
@@ -531,15 +575,21 @@ const plain = (lines) => (lines || []).map((l) => String(l).replace(/\{[^}]*\}/g
  * A joker as it is seen: its name, what it says ON THE BOARD (a joker mapped or reworked for the grid says its own text,
  * with Micatro's "(Currently ...)" count after it), and its price to buy or to sell.
  */
+/** A card's edition by its name: foil, holo, polychrome or negative. */
+const editionOf = (c) => c.edition.type || ['foil', 'holo', 'polychrome', 'negative'].find((k) => c.edition[k]) || Object.keys(c.edition)[0];
+/** A tarot's words, for the board: the cards it changes are bubbles you pick. */
+const bubbleWords = (t) => t.replace(/\(Drag to rearrange\)/i, '').replace(/selected cards?/gi, (m) => (/s$/i.test(m) ? 'picked bubbles' : 'picked bubble')).replace(/\bCards\b/g, 'bubbles').replace(/\bCard\b/g, 'bubble').replace(/\bcards\b/g, 'bubbles').replace(/\bcard\b/g, 'bubble').replace(/\s+/g, ' ').trim();
 function jokerOf(c) {
 	const key = c.config.center.key, J = JOKERS[key] || null;
 	let d = null; try { d = describe(c); } catch (e) { d = null; }
 	const lines = (d && d.lines) || [], own = J && J.text ? J.text : null;
 	const now = own ? plain(lines.filter((l) => /Currently/.test(l))) : '';
-	return { id: c.sort_id, key, set: c.ability.set, name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : plain(lines), rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.debuff ? { debuff: true } : {}) };
+	const need = c.ability.consumeable ? picksOf(c) : null, isCard = !!(c.base && c.base.suit);
+	const said = key === 'c_death' ? 'Pick 2 bubbles: the 1st becomes a copy of the 2nd' : need ? bubbleWords(plain(lines)) : plain(lines);
+	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
-const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: Object.keys(c.edition)[0] } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
+const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
 /**
  * The run as it is seen (the page draws this, and a spectator is sent it). Everything on the board is face up, so it
  * is all here; the ORDER of the draw pile is not (only how many cards it holds).

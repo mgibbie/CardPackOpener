@@ -122,3 +122,8 @@
 .bb-joker.is-card { border-color: #5bb8e6; background: #2a4a5c; } .bb-offer.is-card, .bb-jrow.is-card { border-color: #5bb8e6; }
 .bb-jhead { margin-top: 4px; text-align: left; }
 .bb-pack .b-skip { align-self: center; }
+
+/* ---- picking bubbles for a card (a tarot) ---- */
+.bb-cell.is-pick { outline: 3px solid #ffd35a; outline-offset: -1px; box-shadow: 0 0 10px #ffd35a; }
+.bb-cell.is-pick::after { content: attr(data-pick); position: absolute; right: -2px; top: -4px; min-width: calc(var(--cs) * 0.3); height: calc(var(--cs) * 0.3); border-radius: 50%; background: #ffd35a; color: #222; font-size: calc(var(--cs) * 0.22); line-height: calc(var(--cs) * 0.3); text-align: center; }
+.bb-acts .b-usepick { min-width: 0; }

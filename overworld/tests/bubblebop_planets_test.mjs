@@ -28,7 +28,7 @@ try {
 	{
 		const kinds = new Set(), sets = new Set();
 		for (let k = 0; k < 14; k++) { const S = toShop('pl-' + k), v = E.view(S); v.packs.forEach((p) => kinds.add(p.name.replace(/^(Jumbo|Mega) /, ''))); v.shopJokers.forEach((j) => sets.add(j.set)); if (k === 0) A(v.shop.map((o) => o.k).join() === 'hand,tool' && v.packs.length === 2 && v.packs.every((p) => p.cost >= 4 && /Choose/.test(p.text)) && v.cardSlots === 2 && v.cards.length === 0, 'the shop: 2 cards, 2 booster packs (each with what it holds and its price), the +1 hand and +1 tool offers; the stage 1 level-ups are gone; you hold up to 2 cards', [v.shop, v.packs]); }
-		A([...kinds].sort().join() === 'Buffoon Pack,Celestial Pack' && sets.has('Joker') && [...sets].every((s) => s === 'Joker' || s === 'Planet'), 'over 14 first shops the packs are Celestial and Buffoon packs only, the cards jokers and planets only', [[...kinds], [...sets]]);
+		A(kinds.has('Buffoon Pack') && kinds.has('Celestial Pack') && !kinds.has('Spectral Pack') && sets.has('Joker') && [...sets].every((s) => ['Joker', 'Planet', 'Tarot'].includes(s)), 'over 14 first shops there are Celestial and Buffoon packs among the packs (no Spectral packs yet), and the cards are jokers, planets and tarots', [[...kinds], [...sets]]);
 	}
 
 	// ---- a planet: bought, used, sold

@@ -307,8 +307,10 @@ board** where Balatro picks cards in hand.
 
 - **Planets**: unchanged (level up a poker hand).
 - **Tarots that change cards** (The Magician, Empress, Hierophant, Lovers, Chariot, Justice, Devil, Tower, Strength,
-  Death, Hanged Man, the four suit tarots): you pick the bubbles on the board, as many as the tarot says. Death copies
-  the left-picked bubble onto the right-picked one, in the order you picked.
+  Death, Hanged Man, the four suit tarots): you pick the bubbles on the board, as many as the tarot says; they need not
+  touch. Death turns the 1st bubble picked into a copy of the 2nd (Balatro: the left card into the right card). They
+  are used during a blind. An Arcana pack, opened in the shop, deals a board of its own to pick from (as Balatro draws
+  a hand), which goes back into the deck when the pack closes.
 - **Tarots that do not touch cards** (Fool, High Priestess, Emperor, Hermit, Wheel of Fortune, Temperance, Judgement):
   unchanged.
 - **Spectrals**: the ones that pick a card (Talisman, Deja Vu, Trance, Medium, Cryptid, Aura) pick a bubble. The ones
@@ -353,7 +355,9 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    Three PRs (owner, 2026-12-11). **Part 1, planets**: the shop's card slots may hold a planet (you hold 2 cards; a
    planet is used from the Jokers dialog), its pack slots hold Celestial and Buffoon packs (a pack opens when bought:
    take from it or skip), and the stage 1 level-up offers are gone. Constellation, Satellite, Astronomer and Red Card
-   join the jokers (139 live). Part 2: tarots, Arcana and Standard packs, and picking bubbles for a card. Part 3:
+   join the jokers (139 live). **Part 2, tarots**: the shop's card slots may hold a tarot, its pack slots Arcana and
+   Standard packs too; picking bubbles for a card works with the mouse, a finger, the keys and a pad. 8 Ball,
+   Superposition, Vagabond, Hallucination, Fortune Teller and Cartomancer join the jokers (145 live). Part 3:
    spectrals.
 4. **Vouchers**, and the tags and skips that go with them.
 

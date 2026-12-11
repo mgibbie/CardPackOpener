@@ -1,7 +1,7 @@
 // bubblebop_shop_ui_test.mjs — BUBBLEBOP'S SHOP AND WHAT IT SELLS, in a real browser, with each control (the mouse, a
 // finger on a phone, the keyboard only, a controller only): jokers bought, read, moved and sold; a chain longer than 5
 // (Juggler); Shortcut's jump; a Stone and a sealed bubble; planets bought and used; booster packs opened, taken from and
-// skipped. (Split from bubblebop_ui_test.mjs, which plays the board itself: a suite has 300 s in the gate.)
+// skipped: those are in bubblebop_cards_ui_test.mjs. (Split from bubblebop_ui_test.mjs: a suite has 300 s in the gate.)
 //   node overworld/tests/bubblebop_shop_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../bubblebop/js/solo.js';
@@ -140,49 +140,6 @@ try {
 			await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); const R = Eng._R(), a = R.byId.get(R.board[0][0]), b = R.byId.get(R.board[1][0]), C = await import('/micatro/js/engine/core.js'); a.set_ability(C.P_CENTERS.m_stone); b.set_seal('Red', true); window.__bubblebop.refresh(); });
 			A(await t.ev(() => { const s = document.querySelector('.bb-cell[data-x="0"][data-y="0"]'), r = document.querySelector('.bb-cell[data-x="1"][data-y="0"]'); return s.classList.contains('is-stone') && s.textContent === 'Stone' && /^Stone bubble, column 1, row 1$/.test(s.getAttribute('aria-label')) && !!r.querySelector('.bb-seal.seal-red') && /\(Red Seal\), column 2, row 1$/.test(r.getAttribute('aria-label')); }), `${tag}: a Stone bubble shows no rank or suit and says "Stone"; a sealed bubble shows its seal as a dot and says it`);
 		}
-		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
-		await t.close();
-	}
-
-	// ================= planets and booster packs, with each control =================
-	for (const how of ['mouse', 'key', 'pad', 'touch']) {
-		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': planets and packs';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=pl-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
-		await t.ready(); await t.click('.b-new');
-		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
-		// (the test's money, and rerolls until the shop holds a planet: the shop is what is being tried)
-		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'), g = window.__bubblebop; for (let n = 0; n < 30 && !g.view().shopJokers.some((j) => j.set === 'Planet'); n++) { Eng._G().GAME.dollars = 99; g.act({ t: 'reroll' }); } Eng._G().GAME.dollars = 99; g.refresh(); });
-		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 16; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
-		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
-		let v = await G(t, (g) => g.view());
-		const pi = v.shopJokers.findIndex((j) => j.set === 'Planet'), planet = v.shopJokers[pi];
-		A(pi >= 0 && await t.ev((i) => { const b = document.querySelector('.b-joker[data-i="' + i + '"]'); return b.dataset.set === 'Planet' && /Planet/.test(b.querySelector('.bb-set').textContent) && /Level up/.test(b.querySelector('small').textContent) && document.querySelectorAll('.b-pack').length === 2 && [...document.querySelectorAll('.b-pack')].every((p) => /Pack/.test(p.textContent) && /Choose/.test(p.textContent) && /\$\d/.test(p.textContent)); }, pi), `${tag}: the shop shows a planet (marked Planet, with the hand it levels up) and 2 booster packs with what they hold and cost`);
-		await go('.b-joker[data-i="' + pi + '"]');
-		v = await G(t, (g) => g.view());
-		A(v.cards.length === 1 && v.cards[0].key === planet.key && await t.ev((n) => document.querySelector('.b-mycard').textContent === n && /Cards\s*1\/2/.test(document.querySelector('.b-jokers').textContent), planet.name), `${tag}: the planet is bought into your cards (${planet.name}); the strip shows it and "Cards 1/2"`);
-		// used from the dialog
-		const hand = Object.keys(v.handLevels).find((h) => planet.text.includes('Level up ' + h + ' ')), l0 = v.handLevels[hand].level;
-		if (how === 'mouse') await t.click('.b-mycard'); else if (how === 'touch') await press(t, '.b-jokers'); else await t.press('prev', how);
-		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev(() => !!document.querySelector('.bb-jrow.is-card .b-use') && /^Sell \$\d+$/.test(document.querySelector('.bb-jrow.is-card .b-sellc').textContent)), `${tag}: the dialog lists your cards with Use and Sell`);
-		await go('.b-use[data-i="0"]');
-		v = await G(t, (g) => g.view());
-		A(v.cards.length === 0 && v.handLevels[hand].level === l0 + 1 && await t.ev((h) => [...document.querySelectorAll('.bb-handrow')].some((r) => r.textContent.includes(h) && /lv 2/.test(r.textContent)), hand), `${tag}: Use levels ${hand} up (the Poker hands panel shows level 2)`, v.handLevels[hand]);
-		if (await t.has('.bb-jmodal')) { if (how === 'mouse' || how === 'touch') await go('.bb-jmodal .bal-back'); else await t.press('cancel', how); }
-		// a pack: opened, one taken
-		const ci = v.packs.findIndex((p) => /Celestial/.test(p.name)), bi = v.packs.findIndex((p) => /Buffoon/.test(p.name)), pk = ci >= 0 ? ci : bi, cel = ci >= 0;
-		await go('.b-pack[data-i="' + pk + '"]');
-		v = await G(t, (g) => g.view());
-		A(v.phase === 'pack' && await waitFor(() => t.has('.bb-pack'), 2000) && await t.ev((n) => document.querySelectorAll('.b-take').length === n && !!document.querySelector('.b-skip') && /Choose \d of these/.test(document.querySelector('.bb-pack').textContent) && !document.querySelector('.b-next'), v.pack.cards.length), `${tag}: the pack opens: its ${v.pack.cards.length} cards to choose from, and Skip`);
-		const lv0 = JSON.stringify(v.handLevels), j0 = v.jokers.length;
-		await go('.b-take[data-i="0"]');
-		v = await G(t, (g) => g.view());
-		A(cel ? JSON.stringify(v.handLevels) !== lv0 : v.jokers.length === j0 + 1, `${tag}: the card chosen is ${cel ? 'used at once (a hand goes up a level)' : 'a joker, and joins yours'}`);
-		if (v.phase === 'pack') { await go('.b-skip'); v = await G(t, (g) => g.view()); }
-		A(v.phase === 'shop' && await t.has('.b-next') && await t.ev(() => document.querySelectorAll('.b-pack').length === 1), `${tag}: back in the shop with one pack left on its shelf`);
-		// the other pack, skipped
-		await go('.b-pack[data-i="0"]'); await go('.b-skip');
-		v = await G(t, (g) => g.view());
-		A(v.phase === 'shop' && v.packs.length === 0, `${tag}: the second pack is opened and skipped`);
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}

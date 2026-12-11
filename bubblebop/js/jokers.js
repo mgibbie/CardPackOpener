@@ -2,9 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 4;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 5;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -31,7 +31,7 @@ export const JOKERS = Object.freeze({
 	j_mystic_summit: { name: "Mystic Summit", kind: "mapped", batch: 2, text: "+15 Mult when you have 0 tool charges left" },
 	j_marble: { name: "Marble Joker", kind: "reworked", batch: 3, text: "Adds one Stone bubble to your deck when a Blind is selected. A Stone bubble has no rank or suit, may sit anywhere in a path, and always scores" },
 	j_loyalty_card: { name: "Loyalty Card", kind: "same", batch: 1 },
-	j_8_ball: { name: "8 Ball", kind: "same", batch: 9 },
+	j_8_ball: { name: "8 Ball", kind: "same", batch: 5 },
 	j_misprint: { name: "Misprint", kind: "same", batch: 1 },
 	j_dusk: { name: "Dusk", kind: "same", batch: 1 },
 	j_raised_fist: { name: "Raised Fist", kind: "mapped", batch: 2, text: "Adds double the rank of the lowest-ranked bubble in the ring to Mult" },
@@ -64,7 +64,7 @@ export const JOKERS = Object.freeze({
 	j_hiker: { name: "Hiker", kind: "same", batch: 1 },
 	j_faceless: { name: "Faceless Joker", kind: "mapped", batch: 2, text: "Earn $5 if one Bomb clears 3 or more face bubbles" },
 	j_green_joker: { name: "Green Joker", kind: "mapped", batch: 2, text: "+1 Mult per hand played, -1 Mult per tool used" },
-	j_superposition: { name: "Superposition", kind: "same", batch: 9 },
+	j_superposition: { name: "Superposition", kind: "same", batch: 5 },
 	j_todo_list: { name: "To Do List", kind: "same", batch: 1 },
 	j_cavendish: { name: "Cavendish", kind: "same", batch: 1 },
 	j_card_sharp: { name: "Card Sharp", kind: "same", batch: 1 },
@@ -76,7 +76,7 @@ export const JOKERS = Object.freeze({
 	j_vampire: { name: "Vampire", kind: "same", batch: 1 },
 	j_shortcut: { name: "Shortcut", kind: "reworked", batch: 3, text: "Straights can be made with gaps of 1 rank, and once per chain your path may jump over one bubble in a straight line" },
 	j_hologram: { name: "Hologram", kind: "same", batch: 1 },
-	j_vagabond: { name: "Vagabond", kind: "same", batch: 9 },
+	j_vagabond: { name: "Vagabond", kind: "same", batch: 5 },
 	j_baron: { name: "Baron", kind: "mapped", batch: 2, text: "Each King in the ring gives X1.5 Mult" },
 	j_cloud_9: { name: "Cloud 9", kind: "same", batch: 1 },
 	j_rocket: { name: "Rocket", kind: "same", batch: 1 },
@@ -90,8 +90,8 @@ export const JOKERS = Object.freeze({
 	j_reserved_parking: { name: "Reserved Parking", kind: "mapped", batch: 2, text: "Each face bubble in the ring has a 1 in 2 chance to give $1" },
 	j_mail: { name: "Mail-In Rebate", kind: "mapped", batch: 2, text: "Earn $5 for each [rank] bubble a Bomb clears; the rank changes every round" },
 	j_to_the_moon: { name: "To the Moon", kind: "same", batch: 1 },
-	j_hallucination: { name: "Hallucination", kind: "same", batch: 9 },
-	j_fortune_teller: { name: "Fortune Teller", kind: "same", batch: 9 },
+	j_hallucination: { name: "Hallucination", kind: "same", batch: 5 },
+	j_fortune_teller: { name: "Fortune Teller", kind: "same", batch: 5 },
 	j_juggler: { name: "Juggler", kind: "mapped", batch: 2, text: "+1 chain length (chains of up to 6, the best 5 score)" },
 	j_drunkard: { name: "Drunkard", kind: "mapped", batch: 2, text: "+1 tool charge each round" },
 	j_stone: { name: "Stone Joker", kind: "same", batch: 1 },
@@ -147,7 +147,7 @@ export const JOKERS = Object.freeze({
 	j_satellite: { name: "Satellite", kind: "same", batch: 4 },
 	j_shoot_the_moon: { name: "Shoot the Moon", kind: "mapped", batch: 2, text: "Each Queen in the ring gives +13 Mult" },
 	j_drivers_license: { name: "Driver's License", kind: "same", batch: 1 },
-	j_cartomancer: { name: "Cartomancer", kind: "same", batch: 9 },
+	j_cartomancer: { name: "Cartomancer", kind: "same", batch: 5 },
 	j_astronomer: { name: "Astronomer", kind: "same", batch: 4 },
 	j_burnt: { name: "Burnt Joker", kind: "reworked", batch: 3, text: "The first Bomb each round upgrades the level of the best poker hand among the bubbles it clears" },
 	j_bootstraps: { name: "Bootstraps", kind: "same", batch: 1 },
