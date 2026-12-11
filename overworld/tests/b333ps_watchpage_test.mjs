@@ -110,14 +110,15 @@ try {
 	A(gd.done === 2 && gd.earned >= 10 && gd.guard.state === 'safe' && gd.kept === 2, 'two deliveries ($' + gd.earned.toFixed(2) + '): leaving now keeps the day in this browser first, so the switcher need not ask', J(gd));
 	await home(guest);
 	const gRows = await guest.D(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent])), gTotal = await guest.D(() => window.__b333psCity.pending().cash);
-	const starRow = gRows.find((r) => /^Stars banked/.test(r[0])), dayTotal = Number(gRows.find((r) => r[0] === 'The day')[1].replace('$', '')), want = DY.starsFor(dayTotal);
-	A(starRow && starRow[1] === '+' + want + ' ★' && want >= 1, 'the day\'s screen: $' + dayTotal.toFixed(2) + ' banks ' + want + ' star' + (want === 1 ? '' : 's') + ' on sleeping', J(gRows));
+	const starRow = gRows.find((r) => /^Stars \(sign in to earn\)/.test(r[0])), dayTotal = Number(gRows.find((r) => r[0] === 'The day')[1].replace('$', '')), want = DY.starsFor(dayTotal);
+	A(starRow && starRow[1] === '+' + want + ' ★' && want >= 1, 'the day\'s screen (a guest): $' + dayTotal.toFixed(2) + ' is worth ' + want + ' star' + (want === 1 ? '' : 's') + ', and the row says to sign in to earn them', J(gRows));
 	await guest.D(() => document.getElementById('b3-day-sleep').click());
 	await waitFor(() => guest.D(() => !window.__b333psCity.dayOpen()), 10000);
 	const g1 = await guest.D(() => ({ wallet: window.__b333psCity.wallet(), cash: window.__b333psCity.cash(), pop: document.getElementById('b3-pop').textContent, guard: window.mpLeaveGuard().state, kept: JSON.parse(localStorage.getItem('b333ps_save_v1')).cash }));
-	A(g1.wallet === g0.wallet + want && g1.cash === gTotal && g1.kept === gTotal && g1.cash >= dayTotal && g1.pop.includes('+' + want + ' ★') && g1.guard === 'safe', 'slept: ' + want + ' star' + (want === 1 ? '' : 's') + ' in the wallet, and every dollar is still there ("' + g1.pop + '")', J(g1));
+	// (stars are earned on the account, owner 2026-12-10: a guest's day pays none, and says to sign in)
+	A(g1.wallet === g0.wallet && g1.cash === gTotal && g1.kept === gTotal && g1.cash >= dayTotal && g1.pop.includes('sign in to earn ' + want + ' ★') && g1.guard === 'safe', 'slept: a guest is paid no stars and told to sign in to earn them; every dollar is still there ("' + g1.pop + '")', J(g1));
 	await guest.D(() => document.getElementById('b3-day-sleep').click()); await sleep(300);
-	A(await guest.D(() => window.__b333psCity.wallet()) === g1.wallet, 'a day is slept once: pressing again pays nothing more');
+	A(await guest.D(() => window.__b333psCity.wallet()) === g1.wallet, 'a day is slept once: pressing again changes nothing');
 	await guest.ctx.close();
 
 	// ---------- alice, signed in, drives; carol, her friend, watches
@@ -184,9 +185,11 @@ try {
 	const aTotal = Number((await alice.D(() => [...document.querySelectorAll('#b3-day-rows tr')].map((tr) => [tr.children[0].textContent, tr.children[1].textContent]))).find((r) => r[0] === 'The day')[1].replace('$', '')), aStars = DY.starsFor(aTotal);
 	await alice.D(() => document.getElementById('b3-day-sleep').click());
 	const keptOn = await waitFor(() => alice.D(() => window.__b333psCity.cloud() === 'kept'), 30000);
-	const a1 = await alice.D(() => ({ wallet: window.__b333psCity.wallet(), save: window.__b333psCity.save() }));
+	// (signed in: the SERVER pays the day's stars, reported with the ticket the day began with)
+	const aPaid = await waitFor(() => alice.D(() => { const p = window.__b333psCity.starPay(); return !!p && p.state === 'paid'; }), 15000);
+	const a1 = await alice.D(() => ({ wallet: window.__b333psCity.wallet(), save: window.__b333psCity.save(), pay: window.__b333psCity.starPay() }));
 	const row = await call('b333ps-save-get', {}, tokens.alice);
-	A(ad.done === 3 && aStars >= 1 && a1.wallet === w0 + aStars && a1.save.cash === 30 + aTotal, 'alice sleeps on $' + aTotal.toFixed(2) + ': ' + aStars + ' star' + (aStars === 1 ? '' : 's') + ', and $' + a1.save.cash.toFixed(2) + ' in the game', J(a1));
+	A(ad.done === 3 && aStars >= 1 && aPaid && a1.pay.paid === aStars && a1.wallet === w0 + aStars && a1.save.cash === 30 + aTotal, 'alice sleeps on $' + aTotal.toFixed(2) + ': ' + aStars + ' star' + (aStars === 1 ? '' : 's') + ', and $' + a1.save.cash.toFixed(2) + ' in the game', J(a1));
 	A(keptOn && row.rev === 1 && J(row.save) === J(a1.save) && a1.save.day === 5, 'and her career is on her account: day 5', J(row));
 	let onAccount = 0;
 	const sw = await waitFor(async () => { const r = await call('stars-sync', { wallet: { e: {}, s: {} } }, tokens.alice); onAccount = Object.values((r.wallet && r.wallet.e) || {}).reduce((a, b) => a + b, 0); return onAccount >= aStars; }, 20000);
