@@ -6,6 +6,8 @@
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../bubblebop/js/solo.js';
 import { step } from './bubblebop_lib.mjs';
+import fs from 'node:fs';
+const HAS_ART = fs.existsSync(new URL('../../micatro/mods/pokermon/assets/2x', import.meta.url));   // (gitignored: fetched by tools/cloud/fetch-assets.mjs)
 
 const PORT = 9870;
 const T = counter(), A = T.A;
@@ -107,6 +109,14 @@ try {
 		// inside Pokermon: its cards, a kind and a page at a time, each with a switch
 		await go('.b-mod-cards[data-mod="pokermon"]');
 		A(await waitFor(() => t.has('.bb-cardsmodal'), 5000) && await t.ev(() => document.querySelectorAll('.b-card-row').length === 8 && [...document.querySelectorAll('.b-kind')].map((b) => b.dataset.kind).includes('Joker') && [...document.querySelectorAll('.b-kind')].map((b) => b.dataset.kind).includes('Item') && [...document.querySelectorAll('.b-card-row')].every((r) => r.querySelector('b').textContent.length > 1 && r.querySelector('.b-card-sw').textContent === 'On') && /^1 \/ \d+$/.test(document.querySelector('.bb-pageno').textContent)), `${tag}: Cards shows Pokermon's cards by kind (Joker, Item, ...), 8 to a page, each with its words and an On switch`);
+		// each card's picture, drawn by Micatro's painter (owner, 2026-12-11: "add card pictures to the Mods menu")
+		{
+			const painted = () => t.ev(() => [...document.querySelectorAll('.b-card-row')].map((r) => { const c = r.querySelector('canvas.bb-cardart'); if (!c) return -1; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }));
+			const drawn = await waitFor(async () => (await painted()).every((n) => n > 2000), 8000);
+			// (where the mod's own sheets are on this machine, the real art must arrive, not the stand-in face)
+			const real = !HAS_ART || await waitFor(() => t.ev(() => document.querySelectorAll('.bb-cardart[data-art="ok"]').length === 8), 15000);
+			A(drawn && real && await t.ev(() => { const r = document.querySelector('.b-card-row'), c = r.querySelector('.bb-cardart').getBoundingClientRect(), x = r.querySelector('.bb-jtext').getBoundingClientRect(); return c.width >= 24 && c.right <= x.left + 1; }), `${tag}: each of the 8 cards has its picture, left of its name${HAS_ART ? " (the mod's own art)" : ''}`, await painted());
+		}
 		const key = await t.ev(() => document.querySelector('.b-card-sw').dataset.key);
 		await go('.b-card-sw[data-key="' + key + '"]');
 		A(await t.ev((key) => document.querySelector('.b-card-sw[data-key="' + key + '"]').textContent === 'Off' && document.querySelector('.b-card-sw[data-key="' + key + '"]').getAttribute('aria-checked') === 'false', key) && ((await prefs()).off.pokermon || []).join() === key, `${tag}: one card is switched Off (${key}), and the choice is kept`);
