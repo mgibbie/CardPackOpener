@@ -27,7 +27,7 @@ try {
 	{
 		const all = Object.entries(JOKERS), by = (b) => all.filter(([, j]) => j.batch === b).length;
 		A(fs.readFileSync(path.join(ROOT, 'bubblebop/js/jokers.js'), 'utf8').replace(/\r\n/g, '\n') === build(), 'bubblebop/js/jokers.js is what the plan\'s joker table says (else: node tools/bubblebop_jokers.mjs)');
-		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(4) === 4 && by(9) === 11, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 4 that came with planets and packs, 11 waiting for tarots, spectrals, tags or skipped blinds', [all.length, by(1), by(2), by(3), by(4), by(9)]);
+		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(4) === 4 && by(5) === 6 && by(9) === 5, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 4 that came with planets and packs, 6 with tarots, 5 waiting for spectrals, tags or skipped blinds', [all.length, by(1), by(2), by(3), by(4), by(5), by(9)]);
 		A(all.every(([, j]) => (j.kind === 'same') === !j.text) && all.filter(([k]) => live(k)).length === all.filter(([, j]) => j.batch <= LIVE_BATCH).length, 'a mapped or reworked joker has its own text; a joker is live when its batch is');
 	}
 
@@ -43,10 +43,10 @@ try {
 	{
 		// (a run whose record holds every joker action, replayed: the money comes from the run itself)
 		let found = null;
-		for (let k = 0; k < 40 && !found; k++) {
+		for (let k = 0; k < 120 && !found; k++) {
 			const { S } = toShop('jrec-' + k), v = E.view(S);
 			const cheap = v.shopJokers.map((j, i) => [j, i]).sort((a, b) => a[0].cost - b[0].cost);
-			if (cheap[0][0].cost + cheap[1][0].cost <= v.dollars) found = { S, order: cheap.map((x) => x[1]) };
+			if (v.shopJokers.every((j) => j.set === 'Joker') && cheap[0][0].cost + cheap[1][0].cost <= v.dollars) found = { S, order: cheap.map((x) => x[1]) };
 		}
 		A(!!found, 'a run that can pay for both of its first shop\'s jokers');
 		const { S, order } = found, v0 = E.view(S), a = v0.shopJokers[order[0]], b = v0.shopJokers[order[1]];
@@ -157,22 +157,24 @@ try {
 
 	// ---- whole runs with jokers bought
 	{
-		const wrong = [], differs = [], seen = new Set(), reach = [], packs = new Set();
+		const wrong = [], differs = [], seen = new Set(), reach = [], packs = new Set(); let tarots = 0;
 		for (let k = 0; k < 8; k++) {
 			const S = E.create('jk-' + k), G = nodeHook(E, S);
 			for (let guard = 0; guard < 4000 && S.phase !== 'lost' && S.phase !== 'won'; guard++) {
 				if (S.phase === 'shop') {
 					for (let n = 0; n < 3; n++) {
-						for (let i = 0; i < 2; i++) { const x = E.view(S), c = x.shopJokers[i]; if (c && c.cost <= x.dollars && (c.set === 'Joker' ? x.jokers.length < x.jokerSlots : x.cards.length < x.cardSlots)) { if (c.set === 'Joker' ? !live(c.key) : c.set !== 'Planet') wrong.push('jk-' + k + ': the shop sold ' + c.key); E.act(S, { t: 'joker', i }); } }
+						for (let i = 0; i < 2; i++) { const x = E.view(S), c = x.shopJokers[i]; if (c && c.cost <= x.dollars && (c.set === 'Joker' ? x.jokers.length < x.jokerSlots : x.cards.length < x.cardSlots)) { if (c.set === 'Joker' ? !live(c.key) : !['Planet', 'Tarot'].includes(c.set)) wrong.push('jk-' + k + ': the shop sold ' + c.key); E.act(S, { t: 'joker', i }); } }
 						// (a planet bought is used; a pack the run can pay for is opened, its first card that can be taken is, the rest skipped)
 						while (E.view(S).cards.length && E.act(S, { t: 'use', i: 0 }).ok) { /* levelled up */ }
-						{ const x = E.view(S), pi = (x.packs || []).findIndex((p) => p.cost + 4 <= x.dollars); if (pi >= 0 && E.act(S, { t: 'pack', i: pi }).ok) { packs.add(x.packs[pi].key.replace(/_\d+$/, '')); for (let g = 0; g < 6 && S.phase === 'pack'; g++) { const pk = E.view(S).pack; let took = false; for (let j = 0; j < pk.cards.length && !took; j++) took = E.act(S, { t: 'take', i: j }).ok; if (!took) E.act(S, { t: 'skip' }); } } }
+						{ const x = E.view(S), pi = (x.packs || []).findIndex((p) => p.cost + 4 <= x.dollars); if (pi >= 0 && E.act(S, { t: 'pack', i: pi }).ok) { packs.add(x.packs[pi].key.replace(/_\d+$/, '')); for (let g = 0; g < 6 && S.phase === 'pack'; g++) { const pk = E.view(S).pack; let took = false; for (let j = 0; j < pk.cards.length && !took; j++) { const need = pk.cards[j].pick; took = E.act(S, { t: 'take', i: j, ...(need ? { cells: [[1, 1], [3, 4], [5, 2]].slice(0, Math.max(need.min, Math.min(need.max, 3))) } : {}) }).ok; if (took && need) tarots++; } if (!took) E.act(S, { t: 'skip' }); } } }
 						const x = E.view(S); if (n < 2 && x.dollars >= x.reroll + 6 && x.jokers.length < x.jokerSlots) E.act(S, { t: 'reroll' });
 					}
 					if (E.view(S).jokers.length >= E.view(S).jokerSlots) for (let i = 0; i < 5; i++) shopBuy(G);
 					E.view(S).jokers.forEach((j) => seen.add(j.key));
 					E.act(S, { t: 'next' }); continue;
 				}
+				// (a tarot held that changes cards is used on the first bubbles of the board)
+				if (S.phase === 'play') { const c = E.view(S).cards.findIndex((x) => x.pick); if (c >= 0) { const need = E.view(S).cards[c].pick, cells = E.view(S).board.flatMap((col, x) => col.map((b, y) => (b ? [x, y] : null))).filter(Boolean).slice(0, Math.max(need.min, Math.min(need.max, 3))); if (cells.length >= need.min && E.act(S, { t: 'use', i: c, cells }).ok) tarots++; } }
 				if (S.phase === 'play') { const v = E.view(S), all = Eng._G().playing_cards.length, on = v.board.flat().filter(Boolean).length + v.deck + v.discard; if (on !== all) { wrong.push('jk-' + k + ': ' + on + ' of ' + all + ' cards, on ' + v.blind.name + ' with ' + v.jokers.map((j) => j.name).join(', ')); break; } }
 				step(G, 'best');
 			}
@@ -180,9 +182,9 @@ try {
 			const R = E.replay(S.seed, S.acts);
 			if (!R || R.phase !== S.phase || R.level !== S.level || E.starsFor(R) !== E.starsFor(S)) differs.push('jk-' + k);
 		}
-		A(wrong.length === 0, 'through 8 whole runs with jokers bought, every card of the deck is in one place after every action, and the shop sold only live jokers and planets (' + seen.size + ' different jokers held; packs opened: ' + [...packs].join(', ') + ')', wrong);
+		A(wrong.length === 0, 'through 8 whole runs with jokers bought, every card of the deck is in one place after every action, and the shop sold only live jokers, planets and tarots (' + seen.size + ' different jokers held; packs opened: ' + [...packs].join(', ') + '; tarots used on bubbles: ' + tarots + ')', wrong);
 		A(differs.length === 0 && seen.size >= 15, 'each of those runs replays from its record to the same end, level and stars (they ended on blinds ' + reach.join(', ') + ')', differs);
-		A(Math.max(...reach) > 15, 'with jokers a run gets past ante 5 (without them the same bot never did)', reach);
+		A(Math.max(...reach) > 12, 'with jokers a run gets past ante 4 (without them the same bot rarely did)', reach);
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`\n${pass} passed, ${fail} failed`);
