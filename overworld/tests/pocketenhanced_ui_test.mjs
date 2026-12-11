@@ -441,6 +441,8 @@ try {
 		await page.waitForFunction(() => /You win/.test([...document.querySelectorAll('.modal-title')].pop()?.textContent || ''), { timeout: 10000 });
 		const won = await page.evaluate(() => { const P = window.__pocket; return { text: [...document.querySelectorAll('.modal:last-child .pe-task')].map(e => e.textContent), earned: document.querySelector('.pe-solo-earned')?.textContent || '', solo: P.solo(), packs: P.collection().packs, stars: P.stars(), again: !!document.querySelector('.modal:last-child [data-k="sagain"]') }; });
 		A(/First clear/.test(won.text[0]) && won.text.length === 4 && won.earned === 'sign in to earn 100 ★ for the battle' && won.solo.cleared['A1:b1'] === 1 && won.solo.paid['c:A1:b1'] === 1 && won.packs === begun.packs && won.again, '[solo] a won battle is cleared and lists its tasks; its first clear is worth a pack in stars, which a guest is told to sign in to earn', won);
+		// (owner, 2026-12-10: "Pay on sign-in": a solo battle's rewards are paid once, ever, so a guest's wait on the device for the account)
+		{ const kept = await page.evaluate(() => window.__pocket.starClaims().filter((c) => c.kind === 'solo')); A(kept.length === 1 && kept[0].stars === 100 && kept[0].key.length >= 6, '[solo] a guest: the 100 stars for that first clear are kept on the device, to be paid the first time they are signed in', kept); }
 		await click('solo');
 		A(await page.evaluate(() => /^✓/.test(document.querySelector('[data-k="sbA1:b1"]')?.textContent || '') && /1\/7/.test(document.querySelector('[data-k="st0"]')?.textContent || '')), '[solo] back in Solo battles the battle is ticked and the tier counts it');
 		// the same battle again pays nothing more

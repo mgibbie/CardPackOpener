@@ -82,7 +82,7 @@ const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else 
 P.fast = lsGet(FAST_KEY) === '1';
 const ANIM_KEY = 'magepunk_poketactica_anim_v1';
 P.animSpeed = lsGet(ANIM_KEY);
-window.__poketactica = { ready: false, P, B, Geo, wallet: () => Stars.stars(), pay: () => starPay };
+window.__poketactica = { ready: false, P, B, Geo, wallet: () => Stars.stars(), pay: () => starPay, owed: () => owedList(), flushOwed: () => flushOwed() };
 // stage 8: the page's three modes (Pair of Pears' way)
 //   normal              play (a signed-in player's battle is live for friends; a finished one becomes a replay)
 //   ?spectate=<user>    read-only: a friend's battle, drawn from the views they publish (engine view(): no seed)
@@ -1351,8 +1351,31 @@ const starCall = (a, b) => MP.call(a, b);
 function askTicket() { if (!starTk && signedIn()) SPAY.ticket(starCall, true).then((t) => { if (!starTk) starTk = t; }); }
 function showPay() { for (const e of document.querySelectorAll('.pt-pay')) if (starPay && e.dataset.run === String(starPay.n)) { e.textContent = SPAY.words(starPay, starPay.extra); e.dataset.pay = starPay.state; } }
 let payN = 0;
+// A GUEST'S ONCE-ONLY REWARDS WAIT FOR THE ACCOUNT (owner, 2026-12-10: "Pay on sign-in"). A Story map's first clear, its
+// hard set's and a Ladder rung's are paid once, ever; a guest who wins one is not paid (guests earn nothing), so the
+// battle's own record is kept on this device and sent the first time the player is signed in: the server referees it
+// as any battle, and pays the once-only part alone.
+const OWED_KEY = 'magepunk_poketactica_owed_v1';
+const owedList = () => { try { const j = JSON.parse(localStorage.getItem(OWED_KEY) || '[]'); return Array.isArray(j) ? j.filter((o) => o && o.what && typeof o.code === 'string' && o.stars > 0).slice(0, 40) : []; } catch (e) { return []; } };
+const keepOwed = (l) => { try { localStorage.setItem(OWED_KEY, JSON.stringify(l.slice(-40))); } catch (e) { /* no storage: it is not kept */ } };
+let owedBusy = false;
+async function flushOwed() {
+	if (owedBusy || !signedIn() || !owedList().length) return;
+	owedBusy = true;
+	try {
+		let got = 0;
+		for (let o; (o = owedList()[0]);) {
+			const r = await SPAY.claimRun(starCall, true, '', o.stars, { what: { ...o.what, late: true }, pack: async () => o.code });
+			if (r.state === 'no' && /offline/.test(r.why || '')) break;   // (not now: it stays)
+			keepOwed(owedList().slice(1)); got += r.paid || 0;
+		}
+		if (got > 0) toast('+' + got + ' ★ for the first clears you won before signing in');
+	} finally { owedBusy = false; }
+}
 function payRun(report, battle = null) {
 	if (!(report.stars > 0)) return;
+	// (a guest: the once-only part of this battle is kept for the account)
+	if (!signedIn() && battle && battle.what && battle.what.t === 'map') { const n = (report.first ? report.first.stars : 0) + (report.hard ? report.hard.stars : 0) + (report.ladder && report.ladder.first ? report.ladder.stars : 0); if (n > 0) battle.pack().then((code) => { keepOwed([...owedList(), { what: battle.what, code, stars: n }]); toast('This first clear is kept: sign in and its ' + n + ' ★ are paid'); }).catch(() => {}); }
 	const mine = starPay = { n: ++payN, report, worth: report.stars, state: 'wait', paid: 0, extra: '' }, tk = starTk;
 	starTk = '';
 	SPAY.claimRun(starCall, !!signedIn(), tk, report.stars, battle).then((r) => { Object.assign(mine, r); showPay(); askTicket(); });
@@ -2148,7 +2171,7 @@ async function boot() {
 	if (signedIn()) claimBattlecards((a, b) => MP.call(a, b)).then((r) => { if (r.packs) toast(r.packs + ' Battlecards pack' + (r.packs > 1 ? 's' : '') + ' from the Bonus Gauge went to your pack inbox'); }).catch(() => {});   // (claims a closed page never heard back on)
 	document.addEventListener('visibilitychange', () => { if (!document.hidden && P.sync) P.sync.now(); });
 	newGame();
-	askTicket();
+	askTicket(); flushOwed();
 	hub = createHub({ root: $('hub'), data: P.data, mmSaved: () => { const o = savedMm(); return o ? { label: o.recipe.label, ts: o.ts } : null; }, mmResume: () => resumeMm(), tdSaved: () => { const o = savedTd(); return o ? { label: o.recipe.label, ts: o.ts } : null; }, tdResume: () => resumeTd(), startTd: (mapId, squad, startWave, hero, deck2) => startTd(mapId, squad, startWave, hero, deck2), startMm: (id, figs, opts) => startMm(id, figs, opts), getJSON: (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }), col: () => P.col, saveCol, makeStarters, start: ({ target, team }) => startBattle(target, team), toast,
 		saved: () => { const b = savedBattle(); return b ? { label: b.label, turn: b.turn, ts: b.ts } : null; }, resume: () => resumeBattle(), dropSaved: () => clearBattle(),
 		starsSpent: () => { if (signedIn()) Stars.sync((x, y) => MP.call(x, y)).catch(() => {}); },

@@ -1467,7 +1467,12 @@ async function flushStars() {
 function earnStars(kind, key, n) {
 	n = Math.max(0, Math.floor(+n) || 0);
 	if (!n) return 0;
-	if (!signedIn()) { toast(`Sign in to earn stars: that was worth ${starN(n)}.`); return 0; }
+	if (!signedIn()) {
+		// (owner, 2026-12-10: "Pay on sign-in": a solo battle's rewards are paid once, ever, and the battle is marked done on this
+		// device, so a guest's are kept in the outbox and sent the first time the player is signed in)
+		if (kind === 'solo') { keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n }]); toast(`Sign in to earn stars: ${starN(n)} from this battle are kept for you.`); return 0; }
+		toast(`Sign in to earn stars: that was worth ${starN(n)}.`); return 0;
+	}
 	keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n }]);
 	flushStars();
 	return n;

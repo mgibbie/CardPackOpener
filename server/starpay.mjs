@@ -275,12 +275,15 @@ async function tacticaBattle(body, row, getStatic) {
 	let S = null; try { S = TReplay.replayTo(play, play.actions.length, data); } catch (e) { S = null; }
 	if (!S) return no('that battle does not replay');
 	if (S.over !== 'won') return { stars: 0, once: [] };
-	let stars = 0; const once = [];
-	for (const b of (TBattle.results(S).bonus || [])) if (b && b.kind === 'stars') stars += t === 'training' ? Math.ceil(num(b.n) / 2) : num(b.n);
+	// (LATE: a battle a guest won, claimed after signing in. Owner, 2026-12-10: "Pay on sign-in": the once-only rewards wait
+	// for the account; what a guest's battle earned besides them is not paid)
+	let stars = 0; const once = [], late = !!w.late;
+	if (!late) for (const b of (TBattle.results(S).bonus || [])) if (b && b.kind === 'stars') stars += t === 'training' ? Math.ceil(num(b.n) / 2) : num(b.n);
 	const first = (name, n) => { if (!paidOnce(row, name)) { stars += num(n); once.push(name); } };
 	if (t === 'map' && m.ladder) first('tactica:ladder:' + m.ladder, m.reward.stars);
 	else if (t === 'map' && m.hard) first('tactica:hard:' + m.id, m.reward.stars);
 	else if (t === 'map') first('tactica:map:' + m.id, m.reward.stars);
+	else if (late) { /* nothing here is paid once only */ }
 	else if (t === 'dungeon') { stars += num(m.reward.stars); const tr = S.units.find((u) => u.treasure); if (tr && !tr.fled) stars += TDgn.treasureStars(m.floor); }
 	else if (t === 'item') stars += num(m.reward.stars);
 	return { stars, once };
