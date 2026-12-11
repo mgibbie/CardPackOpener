@@ -64,8 +64,8 @@ async function settle(store, username, now) {
  * Pay `stars` for the run named `run` of `game`, once. change(row): more to keep in the row with it (a Path stage cleared).
  * -> { paid (0 if it was paid before), already, wallet, row }.
  */
-export async function award(store, username, game, run, stars, now, change = null) {
-	const key = runKey(game + ':' + run), n = Math.min(PAY_MAX, num(stars));
+export async function award(store, username, game, run, stars, now, change = null, max = PAY_MAX) {
+	const key = runKey(game + ':' + run), n = Math.min(max, num(stars));
 	for (let i = 0; i < TRIES; i++) {
 		const cur = await store.get('starpay:' + username), row = cleanRow(cur, now);
 		if (row.runs[key] != null) return { paid: 0, already: true, wallet: await settle(store, username, now), row };
@@ -196,8 +196,10 @@ const pearsEarn = async ({ body, username, now, sign }) => {
 	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
 	let S = null; try { S = Pears.replay(seed, acts); } catch (e) { S = null; }
 	if (!S || S.seed !== seed || S.actions !== acts) return no('that record does not play');
-	return { run: 'run:' + seed, stars: Math.max(0, Math.floor(+S.stars) || 0) };
+	// (owner, 2026-12-10: "pay the full run". A run the server has played again is paid all the Stars it holds, with no per-run limit)
+	return { run: 'run:' + seed, stars: Math.max(0, Math.floor(+S.stars) || 0), max: PEARS_MAX };
 };
+export const PEARS_MAX = 1_000_000;
 // POKETACTICA (capped). Its battles are not played again here (the figurines are on the device). Three kinds of claim:
 //   run    a battle, a Tower Defense run or a Mystery Maze run, reported with a ticket: once a ticket, at most RUN_MAX,
 //          and DAY_MAX a day from runs;
@@ -244,7 +246,22 @@ const descentEarn = async ({ body, store, username, now, sign }) => {
 const dayOf = (row, game, today) => { const x = row && row.day && row.day[game]; return x && x.d === today ? num(x.n) : 0; };
 
 /** The games that are paid here, and how each one's result is checked. (One entry per game, as each is moved over.) */
-const GAMES = Object.freeze({ rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
+// b333ps (capped, as Descent is: a day is driven in a 3D city, which the server does not play). A day is begun with a
+// ticket; on sleeping it reports its stars ($10 of the day is one), and is paid once, within a day's most, 5 + 6 a
+// minute since the ticket, and DAY_MAX a real day.
+export const B333PS = Object.freeze({ RUN_MAX: 100, FLOOR: 5, PER_MIN: 6, DAY_MAX: 400 });
+const b333psEarn = async ({ body, store, username, now, sign }) => {
+	const no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, 'b333ps', seed, now) : null;
+	if (age === null) return no('that day was not begun with the server: it pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a day is paid within ${RUN_DAYS} days of its start`);
+	const said = +(body && body.stars);
+	if (!Number.isInteger(said) || said < 0 || said > B333PS.RUN_MAX) return no('that is not a result of that game');
+	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), 'b333ps', today);
+	const stars = Math.max(0, Math.min(said, B333PS.FLOOR + Math.floor(Math.max(0, age) / 60_000) * B333PS.PER_MIN, B333PS.DAY_MAX - had));
+	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), b333ps: { d: today, n: dayOf(row, 'b333ps', today) + stars } }; } };
+};
+const GAMES = Object.freeze({ b333ps: b333psEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -256,7 +273,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && !SOLO_CAPPED[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);
@@ -264,7 +281,7 @@ export async function handleStarpay(ctx) {
 	if (!paidHere(game)) return json({ error: 'that game is not paid here' }, 400);
 	const r = await GAMES[game](ctx);
 	if (r.error) return json({ error: r.error }, r.status || 400);
-	const a = await award(store, username, game, r.run, r.stars, now, r.change);
+	const a = await award(store, username, game, r.run, r.stars, now, r.change, r.max || PAY_MAX);
 	if (!a) return json({ error: 'busy: try again' }, 409);
 	return json({ paid: a.paid, already: a.already, wallet: a.wallet, stars: balance(a.wallet), cleared: a.row.rp.cleared });
 }

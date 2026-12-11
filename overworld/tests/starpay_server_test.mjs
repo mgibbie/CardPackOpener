@@ -28,7 +28,7 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA, B333PS, PEARS_MAX, award } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
 import * as TG from '../../poketactica/js/goals.js';
@@ -224,13 +224,17 @@ try {
 		// (about 7 whole runs in 10 earn Stars: the test takes server seeds until one does)
 		const e0 = paidOut('payeve'); let s1 = '', r1 = null;
 		for (let i = 0; i < 10 && !(r1 && r1.stars > 0); i++) { s1 = await seedOf('payeve'); r1 = whole(s1); }
-		const due1 = Math.min(PAY_MAX, r1.stars);
+		const due1 = r1.stars;   // (owner, 2026-12-10: a Pair of Pears run is paid in full)
 		A(/^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(s1) && PEAR.SEED_RE.test(s1) && r1.seed === s1 && r1.stars >= 100, 'Pair of Pears: the server\'s seed is one its rules take; a whole run played on it earns Stars', [s1, r1.acts, r1.stars]);
 		const p1 = await api('stars-earn', { game: 'pears', seed: s1, acts: r1.acts }, tok.payeve), p2 = await api('stars-earn', { game: 'pears', seed: s1, acts: r1.acts }, tok.payeve);
-		A(p1.status === 200 && p1.paid === due1 && due1 >= 100 && p2.paid === 0 && p2.already && paidOut('payeve') === e0 + due1 && row('starpay:payeve').by.pears === due1, `the server plays the run again and pays the Stars it holds (${r1.stars}; a run pays ${PAY_MAX} at most), once`, [p1.paid, p2.paid, p1.error]);
+		A(p1.status === 200 && p1.paid === due1 && due1 >= 100 && p2.paid === 0 && p2.already && paidOut('payeve') === e0 + due1 && row('starpay:payeve').by.pears === due1, `the server plays the run again and pays the Stars it holds (${r1.stars}), once`, [p1.paid, p2.paid, p1.error]);
 		const s2 = await seedOf('payeve'), r2 = play(s2, 2), typed = play('my-own-orchard', 2);
 		const bad = [await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts + 'zzzzzzzz' }, tok.payeve), await api('stars-earn', { game: 'pears', seed: s2, acts: 'not a record!' }, tok.payeve), await api('stars-earn', { game: 'pears', seed: 'my-own-orchard', acts: typed.acts }, tok.payeve), await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts }, tok.paydee), await api('stars-earn', { game: 'marblefall', seed: s2, acts: '' }, tok.payeve)];
 		A(bad[0].status === 400 && bad[1].status === 400 && bad[2].status === 403 && bad[3].status === 403 && bad[4].status === 403 && paidOut('payeve') === e0 + due1, 'a record with actions the rules refuse, and one that is not a record: not paid; a typed seed, another account\'s seed, another game\'s seed: practice', bad.map((r) => r.status));
+		// the full run (owner, 2026-12-10): a Pair of Pears run is paid all it holds; any other game's run stops at the service's most
+		{ const mem = new Map(), st = { get: async (k) => (mem.has(k) ? JSON.parse(mem.get(k)) : null), setIfRev: async (k, v, rev) => { const cur = mem.has(k) ? JSON.parse(mem.get(k)) : null; if (((cur && cur.rev) || 0) !== rev) return false; mem.set(k, JSON.stringify(v)); return true; }, set: async (k, v) => { mem.set(k, JSON.stringify(v)); } };
+			const big = await award(st, 'memuser', 'pears', 'run:big', 2900, Date.now(), null, PEARS_MAX), usual = await award(st, 'memuser', 'other', 'run:big', 2900, Date.now());
+			A(big && big.paid === 2900 && usual && usual.paid === PAY_MAX, `a Pair of Pears run holding 2,900 Stars is paid 2,900; the service's usual most for one run is ${PAY_MAX}`, [big && big.paid, usual && usual.paid]); }
 		const p3 = await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts }, tok.payeve);
 		A(p3.status === 200 && p3.paid === r2.stars, 'a bad record does not use the seed up: the real run on it is paid', [p3.paid, r2.stars]);
 	}
@@ -257,6 +261,14 @@ try {
 		const d1 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[0].id, day }, tok.paygus), d2 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[0].id, day }, tok.paygus);
 		const d3 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: not.id, day }, tok.paygus), d4 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[1].id, day: 20200101 }, tok.paygus);
 		A(d1.paid === ts[0].stars && d2.paid === 0 && d3.status === 400 && d4.status === 400 && paidOut('paygus') === g0 + m.stars + ts[0].stars, 'a daily task: one of today\'s three is paid its value once; a task that is not today\'s, and a day long past, are refused', [d1.paid, d2.paid, d3.status, d4.status]);
+	}
+	// ---------------- b333ps (capped, by ticket and time, as Descent)
+	{
+		const tick = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'b333ps' }, tok[u])).seed; };
+		const g0 = paidOut('paygus'), t1 = await tick('paygus');
+		const b1 = await api('stars-earn', { game: 'b333ps', seed: t1, stars: 4 }, tok.paygus), b2 = await api('stars-earn', { game: 'b333ps', seed: t1, stars: 4 }, tok.paygus), b3 = await api('stars-earn', { game: 'b333ps', seed: await tick('paygus'), stars: 60 }, tok.paygus);
+		const bad = [await api('stars-earn', { game: 'b333ps', seed: await tick('paygus'), stars: B333PS.RUN_MAX + 1 }, tok.paygus), await api('stars-earn', { game: 'b333ps', seed: 'day-7', stars: 4 }, tok.paygus), await api('stars-earn', { game: 'b333ps', seed: await tick('payfay'), stars: 4 }, tok.paygus)];
+		A(b1.paid === 4 && b2.paid === 0 && b2.already && b3.paid === B333PS.FLOOR && bad[0].status === 400 && bad[1].status === 403 && bad[2].status === 403 && paidOut('paygus') === g0 + 4 + B333PS.FLOOR && row('starpay:paygus').by.b333ps === 4 + B333PS.FLOOR, `b333ps: a day begun with the server's ticket is paid its 4 stars once; 60 said seconds after a ticket pays ${B333PS.FLOOR}; over a day's most, no ticket, another account's ticket: not paid`, [b1.paid, b2.paid, b3.paid, bad.map((r) => r.status)]);
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{

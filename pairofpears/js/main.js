@@ -753,7 +753,7 @@ function act(kind, arg) {
  *  Nothing is counted on this device. A guest earns nothing; a run on any other seed (typed, from a link) is practice. */
 let pay = null;   // { worth, state: 'none' | 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid, why }
 const signedIn = () => !!(net && net.isLoggedIn && net.isLoggedIn());
-const payWords = () => (!pay || pay.state === 'none' ? '' : pay.state === 'wait' ? 'Paying ' + pay.worth + ' ★ …' : pay.state === 'paid' ? '+' + pay.paid + ' ★ paid to your account' + (pay.paid < pay.worth ? ' (of ' + pay.worth + ': a run pays 1,000 at most, once)' : '') : pay.state === 'guest' ? 'Sign in to earn stars: this run was worth ' + pay.worth + ' ★' : pay.state === 'practice' ? 'Practice run (its seed was not the server\'s): no stars' : 'Not paid: ' + pay.why);
+const payWords = () => (!pay || pay.state === 'none' ? '' : pay.state === 'wait' ? 'Paying ' + pay.worth + ' ★ …' : pay.state === 'paid' ? '+' + pay.paid + ' ★ paid to your account' : pay.state === 'guest' ? 'Sign in to earn stars: this run was worth ' + pay.worth + ' ★' : pay.state === 'practice' ? 'Practice run (its seed was not the server\'s): no stars' : 'Not paid: ' + pay.why);
 function showPay() {
   for (const e of document.querySelectorAll('.pp-pay')) { e.textContent = payWords(); e.dataset.pay = pay ? pay.state : ''; e.hidden = !payWords(); }
   for (const e of document.querySelectorAll('.pp-wallet')) e.textContent = Stars.stars();
