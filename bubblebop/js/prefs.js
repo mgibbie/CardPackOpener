@@ -1,0 +1,30 @@
+// prefs.js — THE PLAYER'S MODS MENU (Plans/BUBBLEBOP_MODS_PLAN.md): which mods are on, whether Pages are on, and the
+// single jokers and consumables switched off inside a mod. Kept on the account (server/bbprefs.mjs); a guest's, and a
+// copy for a quick start, on the device. Each NEW run begins with these; a run in progress keeps what it began with.
+//   get()            the menu as it stands: { pages, mods: [id], off: { <mod id>: [card key] } }
+//   set(patch)       change it (saved on the device at once, and on the account when signed in)
+//   load()           fetch the account's (once, at the page's start): the account's wins over the device's
+//   runOpts()        what a new run is begun with (engine.js newGame opts)
+import * as MP from '/battlecards/mpmode.js';
+
+const KEY = 'magepunk_bubblebop_mods_v1';
+export const DEFAULTS = Object.freeze({ pages: true, mods: [], off: {} });   // (owner, 2026-12-11: Pages are on by default)
+const clean = (o) => ({ pages: !o || o.pages !== false, mods: Array.isArray(o && o.mods) ? o.mods.filter((m) => typeof m === 'string') : [], off: o && o.off && typeof o.off === 'object' ? Object.fromEntries(Object.entries(o.off).filter(([, v]) => Array.isArray(v))) : {} });
+let cur = null;
+function local() { try { const s = localStorage.getItem(KEY); return s ? clean(JSON.parse(s)) : null; } catch (e) { return null; } }
+function keep() { try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) { /* a private window: the choice lasts the visit */ } }
+
+export function get() { if (!cur) cur = local() || clean(DEFAULTS); return cur; }
+export function set(patch) {
+	cur = clean({ ...get(), ...patch }); keep();
+	if (MP.hasToken()) MP.call('bubblebop-prefs', { set: cur }).catch(() => { /* kept on the device; saved to the account at the next change */ });
+	return cur;
+}
+export async function load() {
+	get();
+	if (!MP.hasToken()) return cur;
+	try { const r = await MP.call('bubblebop-prefs', {}); if (r && r.prefs) { cur = clean(r.prefs); keep(); } else if (r && r.prefs === null && local()) MP.call('bubblebop-prefs', { set: cur }).catch(() => {}); } catch (e) { /* offline: the device's copy */ }
+	return cur;
+}
+/** What a new run is begun with. */
+export const runOpts = () => ({ pages: get().pages });

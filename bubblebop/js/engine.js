@@ -32,6 +32,8 @@
 //           { t: 'sellc', i }                    sell your consumable i
 //           { t: 'pack', i }                     buy and open the shop's booster pack i
 //           { t: 'pass' }                        skip the Small or Big Blind on offer, for its tag
+//           { t: 'page', i }                     pick Page i of the 3 offered (the blind then begins)
+//           { t: 'cut', i }                      a Page's prize: remove card i of your deck
 //           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
@@ -39,6 +41,7 @@ import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, l
 import { registerMod } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
 import { describe, describeTag } from '../../micatro/js/engine/describe.js';
+import { describePage } from '../../micatro/js/engine/pages.js';
 import { JOKERS, liveAt } from './jokers.js';
 
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER. From revision 3 a record begins with 'v' and its revision; a record with no
@@ -55,7 +58,11 @@ import { JOKERS, liveAt } from './jokers.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 12, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12;
+export const RULES_REV = 13, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13;
+//  13: A RUN CARRIES ITS SWITCHES (Plans/BUBBLEBOP_MODS_PLAN.md): after its revision, the head of a record has one
+//      character of switches. The first: PAGES, Micatro's rule (after a blind is taken, 1 of 3 Pages must be picked: a
+//      kind of card gets an effect for that round, the blind's target shifts, and there may be a prize).
+export const PAGES_ENGINE_REV = 5;   // (the revision of Micatro's own rules a run with Pages plays on: pinned here)
 //  12: The House is not rolled (owner, 2026-12-11: "get rid of the house")
 //  11: a pack of tarots or spectrals deals ONE ROW of bubbles to use its cards on, not a whole board (owner, 2026-12-11:
 //      "49 is way too many"); a spectral that acts on "the cards in your hand" acts on that whole row
@@ -153,6 +160,8 @@ function phaseNow() {
 	if (G.STATE === STATES.ROUND_EVAL) return 'eval';
 	if (G.STATE === STATES.SHOP) return 'shop';
 	if (PACKS.includes(G.STATE)) return 'pack';   // (a booster pack is open: take from it, or skip)
+	if (G.STATE === STATES.PAGES) return 'pages';   // (a blind was taken: one of its 3 Pages must be picked)
+	if (G.STATE === STATES.PAGE_REMOVE) return 'cut';   // (a Page's prize: a card of the deck is removed)
 	return 'busy';
 }
 /** Move a card to one of Micatro's areas (from wherever it is). */
@@ -232,9 +241,14 @@ function makeShop() {
 // run's record does not hold it.)
 let SIM_SCALE = 1;
 export function _simScale(x) { SIM_SCALE = +x > 0 ? +x : 1; }
-export function newGame(seed, rev = RULES_REV) {
+/**
+ * `opts`: the run's switches (from revision 13; they are in its record). { pages: true } turns Pages on. With none given a
+ * run has none on: the page asks for what the player's Mods menu says (Pages are on there by default).
+ */
+export function newGame(seed, rev = RULES_REV, opts = null) {
 	seed = String(seed || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'bubblebop';
-	newRun({ seed, back: 'b_challenge', mods: [MOD] });
+	const pages = rev >= REV_PAGES && !!(opts && opts.pages);
+	newRun({ seed, back: 'b_challenge', mods: [MOD], ...(pages ? { engineRev: PAGES_ENGINE_REV } : {}) });
 	if (SIM_SCALE !== 1) G.GAME.starting_params.ante_scaling = SIM_SCALE;
 	// (the inventory: Bombs are the discards, and a run starts with 1)
 	if (rev >= REV_ITEMS) { G.GAME.round_resets.discards = ITEMS.bomb.start; G.GAME.current_round.discards_left = ITEMS.bomb.start; }
@@ -251,7 +265,7 @@ export function newGame(seed, rev = RULES_REV) {
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[pages ? 1 : 0] : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
 }
 
@@ -260,6 +274,37 @@ function doBlind() {
 	if (phaseNow() !== 'blind') return fail('there is no blind to take');
 	const r = mAct({ type: 'select_blind' });
 	if (!r.ok) return fail(r.error);
+	if (phaseNow() === 'pages') return { ok: true };   // (its Pages are offered first: the blind begins when one is picked)
+	beginBlind();
+	return { ok: true };
+}
+/** Pick Page i of those offered: the blind begins. */
+function doPage(a) {
+	if (phaseNow() !== 'pages') return fail('there are no Pages to pick from');
+	const r = mAct({ type: 'pick_page', index: a.i | 0 });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'page', i: a.i | 0 });
+	beginBlind();
+	return { ok: true };
+}
+/** A Page's prize: card i of your deck (in the order the view lists it) is removed for good. */
+function doCut(a) {
+	if (phaseNow() !== 'cut') return fail('there is no card to remove');
+	const c = deckList()[a.i | 0];
+	if (!c) return fail('there is no such card');
+	const r = mAct({ type: 'page_remove', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	evt({ t: 'cut', key: c.config.card.key });
+	afterMove();
+	return { ok: true };
+}
+/** Your deck as a list, in a fixed order (by suit, then rank, then the card's own number): what a Page's "remove a card" picks from. */
+const SUIT_ORDER = { Spades: 0, Hearts: 1, Clubs: 2, Diamonds: 3 };
+const deckList = () => G.playing_cards.slice().sort((a, b) => (SUIT_ORDER[a.base.suit] ?? 9) - (SUIT_ORDER[b.base.suit] ?? 9) || (b.base.id | 0) - (a.base.id | 0) || a.sort_id - b.sort_id);
+/** After an action that may leave Micatro in the shop or in a pack (a Page's pack prize opens after the cash-out). */
+function afterMove() { packOpened(); if (phaseNow() === 'shop' && !R.shop) R.shop = makeShop(); }
+/** The blind begins: what the shop sold for it, the inventory refilled, the board dealt. */
+function beginBlind() {
 	// (what the shop sold for this blind)
 	if (R.bonus.hands) G.GAME.current_round.hands_left += R.bonus.hands;
 	if (R.bonus.tools) G.GAME.current_round.discards_left += R.bonus.tools;
@@ -267,7 +312,6 @@ function doBlind() {
 	if (R.rev >= REV_ITEMS) { for (const id of Object.keys(ITEMS)) { const extra = R.once[id] | 0; if (id === 'bomb') G.GAME.current_round.discards_left += extra; else R.left[id] = (R.stock[id] | 0) + extra; } R.once = {}; }
 	R.bonus = { hands: 0, tools: 0 }; R.last = null; R.shop = null;
 	refill('deal');
-	return { ok: true };
 }
 // A CHAIN LONGER THAN 5 (the jokers that raise the hand size raise the chain length: Juggler 6, Troubadour 7, Turtle
 // Bean 10). A poker hand is 5 cards: of a longer chain the BEST 5 are the played hand, and the other bubbles pop with
@@ -394,7 +438,7 @@ function doCash() {
 	if (phaseNow() !== 'eval') return fail('there is nothing to cash out');
 	const r = mAct({ type: 'cash_out' });
 	if (!r.ok) return fail(r.error);
-	if (phaseNow() === 'shop') R.shop = makeShop();
+	R.shop = null; afterMove();
 	return { ok: true };
 }
 function doBuy(a) {
@@ -519,7 +563,7 @@ function doTake(a) {
 	return { ok: true };
 }
 /** The pack has closed: the board it dealt to pick from goes back into the deck. (Or another pack has opened in its place: a tag's.) */
-function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } packOpened(); }
+function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } afterMove(); }
 /** A pack of tarots or spectrals is open and has no board yet: it is dealt one. */
 function packOpened() {
 	if (!(phaseNow() === 'pack' && !R.packBoard && (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK))) return;
@@ -635,14 +679,18 @@ function encode(a) {
 	if (a.t === 'voucher') return 'w' + A64[a.i | 0];
 	if (a.t === 'boss') return 'q';
 	if (a.t === 'pass') return 'K';
+	if (a.t === 'page') return 'g' + A64[a.i | 0];
+	if (a.t === 'cut') return 'd' + A64[(a.i | 0) >> 6] + A64[(a.i | 0) & 63];
 	return '';
 }
 /** A record -> its actions, or null if it is not one. */
 export function decode(acts) {
 	if (typeof acts !== 'string' || acts.length > ACTS_MAX * 12 || !/^[A-Za-z0-9_-]*$/.test(acts)) return null;
 	const out = []; let k = 0;
-	out.rev = 2;
+	out.rev = 2; out.opts = { pages: false };
 	if (acts[0] === 'v') { out.rev = A64.indexOf(acts[1]); if (!(out.rev >= 3 && out.rev <= RULES_REV)) return null; k = 2; }
+	// (from revision 13: one character of switches. Bit 1: Pages.)
+	if (out.rev >= REV_PAGES) { const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= 1)) return null; out.opts.pages = !!(f & 1); }
 	const one = () => uc(acts[k++]);
 	while (k < acts.length) {
 		const ch = acts[k++];
@@ -653,6 +701,8 @@ export function decode(acts) {
 		else if (ch === 'x') out.push({ t: 'skip' });
 		else if (ch === 'q') out.push({ t: 'boss' });
 		else if (ch === 'K') out.push({ t: 'pass' });
+		else if (ch === 'g') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'page', i }); }
+		else if (ch === 'd') { const hi = A64.indexOf(acts[k++]), lo = A64.indexOf(acts[k++]); if (hi < 0 || lo < 0) return null; out.push({ t: 'cut', i: hi * 64 + lo }); }
 		else if (ch === 'w') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'voucher', i }); }
 		else if (ch === 'u' || ch === 'z' || ch === 'k' || ch === 't') {
 			const i = A64.indexOf(acts[k++]); if (i < 0) return null;
@@ -679,7 +729,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass, page: doPage, cut: doCut }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
@@ -696,6 +746,8 @@ const plain = (lines) => (lines || []).map((l) => String(l).replace(/\{[^}]*\}/g
  */
 /** A tag as it is seen (a key, or one held): its name and its words, with a Bomb for a discard and chain length for hand size. */
 function tagOf(t) { let d = null; try { d = describeTag(t); } catch (e) { d = null; } const key = typeof t === 'string' ? t : t.key; return { key, name: (d && d.name) || key, text: plain((d && d.lines) || []).replace(/unused discard/gi, 'unused Bomb').replace(/hand size/gi, 'chain length') }; }
+/** A Page as it is seen: its name (how hard it is) and its lines, in the board's words. */
+function pageOf(p) { let d = null; try { d = describePage(p); } catch (e) { d = null; } return { name: (d && d.name) || 'Page', tier: (d && d.tier) | 0, lines: ((d && d.lines) || []).map((l) => plain([l]).replace(/when discarded/gi, 'when a Bomb clears them').replace(/\bdiscards?\b/gi, (m) => (/s$/i.test(m) ? 'Bombs' : 'Bomb')).replace(/hand size/gi, 'chain length')) }; }
 /** A card's edition by its name: foil, holo, polychrome or negative. */
 const editionOf = (c) => c.edition.type || ['foil', 'holo', 'polychrome', 'negative'].find((k) => c.edition[k]) || Object.keys(c.edition)[0];
 /** The cards whose words are written for the board (the rest say Micatro's own, with "bubbles" for the cards picked). */
@@ -756,6 +808,11 @@ export function view() {
 		shopJokers: ph === 'shop' ? G.shop_jokers.cards.map(jokerOf) : null,
 		// (the shop's voucher; the vouchers the run has redeemed; the boss to come this ante, and the price of rerolling it)
 		// (the tag the blind on offer gives if it is skipped; the tags held; how many blinds were skipped)
+		// PAGES: the run's switch; the 3 on offer; the one picked for this blind; a prize's cards to remove from the deck
+		opts: { ...R.opts },
+		pages: ph === 'pages' && G.GAME.pages ? G.GAME.pages.choices.map(pageOf) : null,
+		page: (ph === 'play' || ph === 'eval') && G.GAME.page ? pageOf(G.GAME.page) : null,
+		cut: ph === 'cut' ? { n: G.GAME.page_remove | 0, cards: deckList().map(faceUp) } : null,
 		tag: ph === 'blind' && R.rev >= REV_TAGS && onDeck !== 'Boss' && (G.GAME.round_resets.blind_tags || {})[onDeck] ? tagOf((G.GAME.round_resets.blind_tags || {})[onDeck]) : null,
 		tags: (G.GAME.tags || []).map(tagOf), passed: R.passed | 0,
 		vouchers: ph === 'shop' && R.rev >= REV_VOUCHERS ? G.shop_vouchers.cards.map(jokerOf) : null,
@@ -793,11 +850,11 @@ export function preview(path) {
 // blinds: the blinds past the 24th earn nothing.)
 export function starsFor() { return R ? Math.min(R.beaten, ANTES * 3) * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }
 export const phase = () => phaseNow();
-export const recipe = () => (R ? { seed: R.seed, acts: R.acts, rev: R.rev } : null);
+export const recipe = () => (R ? { seed: R.seed, acts: R.acts, rev: R.rev, opts: { ...R.opts } } : null);
 /** A run from its record. -> its view, or null if the record does not play (an action the rules refuse). */
 export function replay(seed, acts, upTo = Infinity) {
 	const list = decode(acts); if (!list) return null;
-	newGame(seed, list.rev);
+	newGame(seed, list.rev, list.opts);
 	for (let i = 0; i < list.length && i < upTo; i++) if (!act(list[i]).ok) return null;
 	return view();
 }

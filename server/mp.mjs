@@ -20,6 +20,7 @@ import LOADOUTS from './loadout-cards.json'; // { id: { kind:'commander'|'compan
 import CORR_BANS from './correspondence-bans.json'; // countering is banned in play-by-mail (gen-correspondence-bans.mjs)
 import { handleMtpvp, PP as MTPVP } from './micatro_pvp.mjs'; // Micatro Multiplayer (PvP): the lobby + the match referee
 import { handleStars } from './stars.mjs';
+import { handleBbprefs } from './bbprefs.mjs';
 import { handleStarpay, award as starAward } from './starpay.mjs';
 import { handleRpcol, ownedPets as rpOwnedPets } from './rpcol.mjs';
 import { makeBets, MARK as BET_MARK, poolSummary, maySeePool, marketIdOk } from './bets.mjs'; // spectator bets in stars: the pool, the betting window, settling (its header has the rows) // the star wallet (Pair of Pears earns, Pocket Enhanced earns and spends)
@@ -954,7 +955,7 @@ const RATE_LIMITS = {
 	'publish-pears': [120, 10_000], 'pears-state': [40, 10_000],
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
 	'publish-shadowcircuit': [120, 10_000], 'shadowcircuit-state': [40, 10_000],
-	'publish-deepvein': [120, 10_000], 'deepvein-state': [40, 10_000], 'publish-bubblebop': [120, 10_000], 'bubblebop-state': [40, 10_000],
+	'publish-deepvein': [120, 10_000], 'deepvein-state': [40, 10_000], 'publish-bubblebop': [120, 10_000], 'bubblebop-state': [40, 10_000], 'bubblebop-prefs': [30, 10_000],
 	'publish-loaded': [120, 10_000], 'loaded-state': [40, 10_000],
 	'publish-inkwell': [120, 10_000], 'inkwell-state': [40, 10_000],
 	'publish-marblefall': [120, 10_000], 'marblefall-state': [40, 10_000],
@@ -4269,6 +4270,7 @@ export default async function handler(req, env) {
 	}
 	if (action === 'stars-sync') { try { await bets.mine(username); } catch (e) { /* the bets settle on the next look */ } }
 	if (action === 'stars-sync') return handleStars({ action, body, store, username, json, now: Date.now() });
+	if (action === 'bubblebop-prefs') return handleBbprefs({ action, body, store, username, json, now: Date.now() });   /* (a player's Bubblebop Mods menu, on the account) */
 	if (action === 'stars-earn' || action === 'stars-earned' || action === 'stars-seed') return handleStarpay({ action, body, store, username, json, now: Date.now(), sign, getStatic: env.MP_STATIC || (async (path) => { const u = new URL(path, req.url); let r = env.ASSETS ? await env.ASSETS.fetch(new Request(u)) : await fetch(u); if (r.status >= 300 && r.status < 400 && r.headers.get('location')) r = await fetch(new URL(r.headers.get('location'), u)); /* (the Pokemon data lives on its own Pages project: _redirects) */ if (!r.ok) throw new Error(path + ' ' + r.status); return r.text(); }) });   // (stars are earned on the account: server/starpay.mjs)
 	if (action.startsWith('rpcol-')) return handleRpcol({ action, body, store, username, json, now: Date.now(), rnd: globalThis.__rpcolRnd || (() => randomBytes(4).readUInt32BE(0) / 4294967296) });   // (a painter's Rainbow Pets collection, on the account: server/rpcol.mjs)
 	if (action.startsWith('pkinbox-')) return handlePktrade({ action, body, store, username, json, now: Date.now(), randomHex: (n) => randomBytes(n).toString('hex'), rnd: () => randomBytes(4).readUInt32BE(0) / 4294967296 });

@@ -3,7 +3,7 @@
 // (a run's replay must still be its record): `best` looks at every path of up to 5 bubbles on the board and pops the
 // one that scores most by the hand table; `worst` pops one low bubble. A face-down bubble is not known to the bot: it
 // leaves them out of its best path, and pops one alone when there is nothing else.
-export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h: v.hands, t: v.tools, d: v.dollars, n: v.n, b: v.board.map((col) => col.map((c) => (c ? (c.down ? 'd' + c.id : c.key) : '.')).join('')).join('|'), dk: v.deck, ds: v.discard, sh: v.shop, bo: v.bonus, j: (v.jokers || []).map((x) => x.key + x.sell), sj: (v.shopJokers || []).map((x) => x.key + x.cost), rr: v.reroll, c: (v.cards || []).map((x) => x.key), pk: (v.packs || []).map((x) => x.key + x.cost), op: v.pack ? v.pack.cards.map((x) => x.key).join() + "/" + v.pack.picks : "", it: (v.items || []).map((x) => x.id + x.left + '/' + x.own + '+' + x.next).join(), vo: (v.vouchers || []).map((x) => x.key + x.cost).join(), ow: (v.owned || []).map((x) => x.key).join(), bs: v.boss ? v.boss.name + (v.boss.reroll || '') : '', tg: (v.tag ? v.tag.key : '') + '/' + (v.tags || []).map((x) => x.key).join() + '/' + (v.passed | 0) });
+export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h: v.hands, t: v.tools, d: v.dollars, n: v.n, b: v.board.map((col) => col.map((c) => (c ? (c.down ? 'd' + c.id : c.key) : '.')).join('')).join('|'), dk: v.deck, ds: v.discard, sh: v.shop, bo: v.bonus, j: (v.jokers || []).map((x) => x.key + x.sell), sj: (v.shopJokers || []).map((x) => x.key + x.cost), rr: v.reroll, c: (v.cards || []).map((x) => x.key), pk: (v.packs || []).map((x) => x.key + x.cost), op: v.pack ? v.pack.cards.map((x) => x.key).join() + "/" + v.pack.picks : "", it: (v.items || []).map((x) => x.id + x.left + '/' + x.own + '+' + x.next).join(), vo: (v.vouchers || []).map((x) => x.key + x.cost).join(), ow: (v.owned || []).map((x) => x.key).join(), bs: v.boss ? v.boss.name + (v.boss.reroll || '') : '', tg: (v.tag ? v.tag.key : '') + '/' + (v.tags || []).map((x) => x.key).join() + '/' + (v.passed | 0), pg: JSON.stringify([v.opts, v.pages, v.page, v.cut ? v.cut.n : 0]) });
 
 /**
  * One step of a run, for a page hook G (window.__bubblebop) or a node stand-in { E, S, view(), act(a) }.
@@ -13,7 +13,10 @@ export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h
  */
 export const step = (G, how) => {
 	const phase = () => (G.S ? G.S.phase : 'gone');
-	if (phase() === 'blind') { G.act({ t: 'blind' }); return phase(); }
+	if (phase() === 'blind') { G.act({ t: 'blind' }); if (phase() === 'pages') G.act({ t: 'page', i: 0 }); return phase(); }
+	if (phase() === 'pages') { G.act({ t: 'page', i: 0 }); return phase(); }   // (Pages on: the first Page is picked)
+	if (phase() === 'cut') { G.act({ t: 'cut', i: 0 }); return phase(); }
+	if (phase() === 'pack') { G.act({ t: 'skip' }); return phase(); }
 	if (phase() === 'eval') { G.act({ t: 'cash' }); return phase(); }
 	if (phase() !== 'play') return phase();
 	const v = G.view(), W = v.w, H = v.h, at = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? v.board[x][y] : null);
@@ -62,7 +65,7 @@ export const step = (G, how) => {
 	return phase();
 };
 /** The first move of a run that uses no hand: take the blind, then swap two touching bubbles with a Magnet. */
-export const one = (G) => { if (G.S.phase === 'blind') G.act({ t: 'blind' }); G.act({ t: 'magnet', a: [0, 0], b: [1, 1] }); };
+export const one = (G) => { if (G.S.phase === 'blind') G.act({ t: 'blind' }); if (G.S.phase === 'pages') G.act({ t: 'page', i: 0 }); G.act({ t: 'magnet', a: [0, 0], b: [1, 1] }); };
 /** In the shop: buy the first thing the run can pay for. */
 export const shopBuy = (G) => { const v = G.view(); const i = (v.shop || []).findIndex((o) => !o.sold && o.price <= v.dollars); if (i >= 0) G.act({ t: 'buy', i }); };
 /** In the shop: buy a joker the run can pay for and has room for (else nothing). */

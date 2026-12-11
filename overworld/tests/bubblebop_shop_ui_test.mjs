@@ -9,6 +9,7 @@ import { step } from './bubblebop_lib.mjs';
 
 const PORT = 9868;
 const T = counter(), A = T.A;
+const openBB = (b, p, id, q, o = {}) => openGame(b, p, id, q, { ...o, storage: { magepunk_bubblebop_mods_v1: JSON.stringify({ pages: false, mods: [], off: {} }), ...(o.storage || {}) } });   // (these checks were written before Pages: they play with the Mods menu's Pages switch off)
 const server = await guestServer(PORT);
 const browser = await launch();
 const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__bubblebop, ...args)'), args);
@@ -55,7 +56,7 @@ try {
 	// ================= jokers: bought in the shop, read, moved and sold, with each control =================
 	for (const how of ['mouse', 'key', 'pad', 'touch']) {
 		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': jokers';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=shop-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=shop-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
 		// (money for the test: the shop is what is being tried, not the earning of it)
@@ -99,7 +100,7 @@ try {
 	// ================= a chain longer than 5 (Juggler), drawn with the mouse, a finger and the keys =================
 	for (const how of ['mouse', 'touch', 'key']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': a long chain';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=long-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=long-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		await G(t, (g) => { g.act({ t: 'blind' }); });
 		// (the test hands the run a Juggler: +1 chain length)
@@ -119,7 +120,7 @@ try {
 	// ================= Shortcut's jump (by click, by tap, by the keys), and a Stone bubble =================
 	for (const how of ['mouse', 'touch', 'key']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': Shortcut';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=jump-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=jump-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		await G(t, (g) => { g.act({ t: 'blind' }); });
 		const take = async (c) => { if (how === 'key') { await walk(t, how, c); await t.press('confirm', how); } else await tapCell(t, c); };
@@ -146,7 +147,7 @@ try {
 	// ================= the inventory in the shop: an item for the next blind, an item to keep =================
 	for (const how of ['mouse', 'touch', 'key']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': items';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=inv-1', { vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=inv-1', { vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
 		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); Eng._G().GAME.dollars = 30; window.__bubblebop.refresh(); });
@@ -168,7 +169,7 @@ try {
 	// ================= a voucher bought; the boss rerolled =================
 	for (const how of ['mouse', 'touch', 'key', 'pad']) {
 		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only', pad: 'controller only' }[how] + ': vouchers';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=vo-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=vo-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
 		// (the test's money; and Director's Cut on the shelf, so the boss reroll can be tried after it)

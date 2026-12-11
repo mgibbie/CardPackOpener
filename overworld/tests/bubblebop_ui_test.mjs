@@ -10,6 +10,7 @@ import { step } from './bubblebop_lib.mjs';
 
 const PORT = 9866;
 const T = counter(), A = T.A;
+const openBB = (b, p, id, q, o = {}) => openGame(b, p, id, q, { ...o, storage: { magepunk_bubblebop_mods_v1: JSON.stringify({ pages: false, mods: [], off: {} }), ...(o.storage || {}) } });   // (these checks were written before Pages: they play with the Mods menu's Pages switch off)
 const server = await guestServer(PORT);
 const browser = await launch();
 const G = (t, fn, ...args) => t.ev(new Function('args', 'return (' + fn.toString() + ')(window.__bubblebop, ...args)'), args);
@@ -56,7 +57,7 @@ try {
 	// ================= the mouse, on a desktop =================
 	{
 		const S = E.create('ui-mouse');
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=ui-mouse');
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=ui-mouse');
 		A(await t.ready(), 'the page is ready');
 		A(await t.has('.b-new') && await t.has('.b-howto') && await t.has('.b-replays') && !(await t.has('.b-continue')) && await t.ev(() => document.getElementById('sr-stars').textContent === '0'), 'the menu: New Run, Replays, How to Play, the star wallet (no Continue yet)');
 		A(await t.ev(() => getComputedStyle(document.querySelector('.b-new')).fontFamily.includes('m6x11') && document.body.classList.contains('bal-page')), 'it is drawn with the Balatro kit');
@@ -116,7 +117,7 @@ try {
 	for (const how of ['key', 'pad']) {
 		const tag = how === 'key' ? 'keyboard only' : 'controller only', seed = 'ui-' + how;
 		const S = E.create(seed);
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=' + seed, { pad: how === 'pad' });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=' + seed, { pad: how === 'pad' });
 		await t.ready();
 		await t.press('confirm', how);
 		A(await waitFor(() => t.has('.b-blind'), 3000), `${tag}: confirm on the menu starts a run`);
@@ -167,7 +168,7 @@ try {
 	// ================= touch: a phone held upright, and on its side =================
 	for (const [name, vp] of [['phone upright', PORTRAIT], ['phone on its side', LANDSCAPE]]) {
 		const seed = 'ui-touch-' + vp.width, S = E.create(seed);
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=' + seed, { vp });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=' + seed, { vp });
 		await t.ready();
 		await t.click('.b-new'); await t.click('.b-blind'); E.act(S, { t: 'blind' });
 		A(await waitFor(() => t.has('.bb-board'), 3000) && (await view(t)).keys === keysOf(S), `${name}: a run is started and the blind taken by touch`);
@@ -205,7 +206,7 @@ try {
 
 	// ================= face-down bubbles (The House), on a phone =================
 	{
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=tune-0', { vp: PORTRAIT });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=tune-0', { vp: PORTRAIT });
 		await t.ready(); await t.click('.b-new');
 		// (the test puts The House at the end of ante 1, then plays there honestly)
 		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); Eng._G().GAME.round_resets.blind_choices.Boss = 'bl_house'; });
@@ -227,7 +228,7 @@ try {
 	let charm = null; for (let k = 0; k < 400 && !charm; k++) { const S = E.create('tg-' + k); if (E.view(S).tag.key === 'tag_charm') charm = 'tg-' + k; }
 	for (const how of ['mouse', 'key', 'pad', 'touch']) {
 		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': skipping';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=tg-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=tg-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
 		await t.ready(); await t.click('.b-new');
 		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 12; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
 		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
@@ -245,7 +246,7 @@ try {
 	}
 	{
 		// a tag that opens a pack, from the blind screen, on a phone
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=' + charm, { vp: PORTRAIT });
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=' + charm, { vp: PORTRAIT });
 		await t.ready(); await t.click('.b-new');
 		await press(t, '.b-pass');
 		let v = await G(t, (g) => g.view());
@@ -259,7 +260,7 @@ try {
 
 	// ================= a run that ends; a guest's stars; its replay; a reload =================
 	{
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=ui-end');
+		const t = await openBB(browser, PORT, 'bubblebop', '?seed=ui-end');
 		await t.ready(); await t.click('.b-new');
 		await G(t, (g) => { g.act({ t: 'blind' }); });
 		for (let i = 0; i < 12 && (await G(t, step, 'best')) === 'play'; i++) { /* the Small Blind */ }
