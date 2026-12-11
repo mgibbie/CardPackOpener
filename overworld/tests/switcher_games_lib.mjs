@@ -54,6 +54,7 @@ export const PAGES = [
 	{ id: 'rainbowpets', url: '/rainbowpets/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__rpets && window.__rpets.ready), settle: 600 },
 	{ id: 'shadowcircuit', url: '/shadowcircuit/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__shadowcircuit && window.__shadowcircuit.ready), settle: 600 },
 	{ id: 'deepvein', url: '/deepvein/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__deepvein && window.__deepvein.ready), settle: 600 },
+	{ id: 'bubblebop', url: '/bubblebop/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__bubblebop && window.__bubblebop.ready), settle: 600 },
 	{ id: 'loaded', url: '/loaded/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__loaded && window.__loaded.ready), settle: 600 },
 	{ id: 'inkwell', url: '/inkwell/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__inkwell && window.__inkwell.ready), settle: 600 },
 	{ id: 'marblefall', url: '/marblefall/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__marblefall && window.__marblefall.ready), settle: 600 },

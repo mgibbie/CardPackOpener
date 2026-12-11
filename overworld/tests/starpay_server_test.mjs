@@ -215,6 +215,17 @@ try {
 		// Loaded and Deepvein take the same road (a bad record is refused, a typed seed is practice, an empty run replays and pays its 0)
 		const others = []; for (const g of ['loaded', 'deepvein']) { const s0 = await seedOf('paybob', g); others.push([g, (await api('stars-earn', { game: g, seed: s0, acts: '!!' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: 'typed', acts: '' }, tok.paybob)).status, (await api('stars-earn', { game: g, seed: s0, acts: '' }, tok.paybob)).status]); }
 		A(others.every((x) => x[1] >= 400 && x[2] === 403 && x[3] === 200), 'Loaded and Deepvein are paid the same way: the server\'s seed and a record that replays; a bad record or a typed seed is not', others);
+		// BUBBLEBOP (owner, 2026-12-11): its run is a Micatro run on a board; the server plays the record again on Micatro's engine.
+		{
+			const BB = await import('../../bubblebop/js/solo.js'), { step, nodeHook } = await import('./bubblebop_lib.mjs');
+			const sb = await seedOf('paybob', 'bubblebop'), R = BB.create(sb), H = nodeHook(BB, R);
+			for (let i = 0; i < 30 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind, beaten */ }
+			BB.act(R, { t: 'next' }); for (let i = 0; i < 30 && step(H, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
+			const worth = BB.starsFor(R);
+			const forged = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts + 'cncncncn' }, tok.paybob), typed = await api('stars-earn', { game: 'bubblebop', seed: 'typed', acts: R.acts }, tok.paybob);
+			const paid = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts }, tok.paybob), again = await api('stars-earn', { game: 'bubblebop', seed: sb, acts: R.acts }, tok.paybob);
+			A(R.phase === 'lost' && worth === BB.STARS.PER_LEVEL && forged.status === 400 && typed.status === 403 && paid.status === 200 && paid.paid === worth && again.paid === 0 && again.already, 'Bubblebop: a run that beat one blind is paid its ' + worth + ' stars once, from its record replayed on the server; a record with blinds added that were never beaten is refused; a typed seed is practice', [R.phase, worth, forged.status, typed.status, paid.paid, again.paid]);
+		}
 		// INKWELL AND SHADOW CIRCUIT ARE VERIFIED TOO (owner, 2026-12-10: "Yes, verify both"): the server reads the dictionary and the
 		// Pokemon data from the site and plays the run again. (The test hands the server its files: STATIC below.)
 		INK.setWords(fs.readFileSync(path.join(ROOT, 'inkwell/data/words_v' + INK.DICT_VERSION + '.txt'), 'utf8').split(/\r?\n/).filter(Boolean), INK.DICT_VERSION);

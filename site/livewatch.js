@@ -32,6 +32,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(region || st.slice('rpets:'.length)) };
 	if (st.startsWith('shadowcircuit:')) return { live: true, kind: 'shadowcircuit', label: shadowcircuitActivityLabel(region || st.slice('shadowcircuit:'.length)) };
 	if (st.startsWith('deepvein:')) return { live: true, kind: 'deepvein', label: deepveinActivityLabel(region || st.slice('deepvein:'.length)) };
+	if (st.startsWith('bubblebop:')) return { live: true, kind: 'bubblebop', label: bubblebopActivityLabel(region || st.slice('bubblebop:'.length)) };
 	if (st.startsWith('loaded:')) return { live: true, kind: 'loaded', label: loadedActivityLabel(region || st.slice('loaded:'.length)) };
 	if (st.startsWith('inkwell:')) return { live: true, kind: 'inkwell', label: inkwellActivityLabel(region || st.slice('inkwell:'.length)) };
 	if (st.startsWith('marblefall:')) return { live: true, kind: 'marblefall', label: marblefallActivityLabel(region || st.slice('marblefall:'.length)) };
@@ -98,6 +99,10 @@ export function deepveinActivityLabel(label) {
 	const l = String(label || '').trim();
 	return 'Playing Deepvein' + (l ? ' — ' + l : '');
 }
+export function bubblebopActivityLabel(label) {
+	const l = String(label || '').trim();
+	return 'Playing Bubblebop' + (l ? ' — ' + l : '');
+}
 export function shadowcircuitActivityLabel(label) {
 	const l = String(label || '').trim();
 	return 'Playing Shadow Circuit' + (l ? ' — ' + l : '');
@@ -153,6 +158,7 @@ export function watchHref(f) {
 	if (kind === 'rpets') return '/rainbowpets/?spectate=' + u;
 	if (kind === 'shadowcircuit') return '/shadowcircuit/?spectate=' + u;
 	if (kind === 'deepvein') return '/deepvein/?spectate=' + u;
+	if (kind === 'bubblebop') return '/bubblebop/?spectate=' + u;
 	if (kind === 'loaded') return '/loaded/?spectate=' + u;
 	if (kind === 'inkwell') return '/inkwell/?spectate=' + u;
 	if (kind === 'marblefall') return '/marblefall/?spectate=' + u;

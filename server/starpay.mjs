@@ -37,6 +37,7 @@ import * as TBattle from '../poketactica/js/engine/battle.js';
 import * as Inkwell from '../inkwell/js/engine.js';
 import * as Loaded from '../loaded/js/engine.js';
 import * as Deepvein from '../deepvein/js/engine.js';
+import * as Bubblebop from '../bubblebop/js/solo.js';   // (Bubblebop: a Micatro run on a board; its rules replay a run from its record)
 import * as ShadowCircuit from '../shadowcircuit/js/engine.js';
 
 export const STAR_DEVICE = 'games0';   // (the wallet's counter for stars the server paid for games: site/stars.js)
@@ -155,7 +156,7 @@ async function rpetsEarn({ body, store, username, now, sign }) {
 // (stars-seed): the seed is the moment it was asked for and the server's own signature of that moment, the account and
 // the game. Nobody else can make one, it is good for RUN_DAYS, and it pays once. A run on any other seed (typed in, a
 // link, a guest's, an offline one) is practice: it plays the same and pays nothing.
-const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepvein: Deepvein, inkwell: Inkwell, shadowcircuit: ShadowCircuit });
+const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepvein: Deepvein, bubblebop: Bubblebop, inkwell: Inkwell, shadowcircuit: ShadowCircuit });
 // INKWELL AND SHADOW CIRCUIT NEED DATA to play a run again: Inkwell its dictionary, Shadow Circuit the Pokemon data and
 // its roster. The server reads those from the site itself (the same files the page loads) the first time such a run
 // is claimed, and keeps them for as long as this copy of the server lives. (Owner, 2026-12-10: "Yes, verify both"; they

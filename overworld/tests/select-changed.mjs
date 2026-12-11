@@ -84,6 +84,8 @@ export const LANES = [
 	{ name: 'shadowcircuit', paths: /^shadowcircuit\/|^site\/solorun\.|^server\/shadows\.mjs$|^poketactica\/js\/(engine\/|arenas\.js|figurine\.js|replay\.js)/, suites: /^shadowcircuit_/, smoke: ['shadowcircuit_engine_test.mjs', 'shadowcircuit_ui_test.mjs'] },
 	// Deepvein (/deepvein/, a solo run game: owner, 2026-12-09)
 	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
+	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine: owner, 2026-12-11)
+	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\//, suites: /^bubblebop_/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
 	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
 	// Stars earned on the account (server/starpay.mjs: owner, 2026-12-10): the payout service, the wallet's rules, the pages that ask it

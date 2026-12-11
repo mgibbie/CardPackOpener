@@ -98,7 +98,7 @@ const P = (q) => new URLSearchParams(q);
 	const lib = read('site/replaylib.js');
 	const hrefs = [...lib.matchAll(/case '([a-z0-9]+)': return '([^']+)' \+ e;/g)].map((m) => ({ game: m[1], href: m[2] + 'abc123' }));
 	const WANT = { battlecards: 'battlecards', mail: 'battlecards', pokechess: 'pokechess', poketactica: 'poketactica', micatro: 'micatro', pocket: 'pocketenhanced', overworld: 'overworld', journey: 'overworld', micasurvivor: 'micasurvivor', micasurvivor3d: 'micasurvivor',
-		scoundrel: 'scoundrel', pears: 'pairofpears', rpets: 'rainbowpets', shadowcircuit: 'shadowcircuit', deepvein: 'deepvein', loaded: 'loaded', inkwell: 'inkwell', marblefall: 'marblefall', descent: 'descent' };
+		scoundrel: 'scoundrel', pears: 'pairofpears', rpets: 'rainbowpets', shadowcircuit: 'shadowcircuit', deepvein: 'deepvein', bubblebop: 'bubblebop', loaded: 'loaded', inkwell: 'inkwell', marblefall: 'marblefall', descent: 'descent' };
 	const got = hrefs.map(({ game, href }) => { const u = new URL(href, O.SITE), c = O.replayCard(u.pathname, u.searchParams); return [game, c ? c.id : null]; });
 	A(hrefs.length >= 19 && got.every(([g, id]) => WANT[g] && id === WANT[g]), 'every kind of replay link the site makes (' + hrefs.length + ') is known as its game\'s replay', got.filter(([g, id]) => id !== WANT[g]));
 	// the short links
