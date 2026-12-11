@@ -314,8 +314,8 @@ board** where Balatro picks cards in hand.
 - **Tarots that do not touch cards** (Fool, High Priestess, Emperor, Hermit, Wheel of Fortune, Temperance, Judgement):
   unchanged.
 - **Spectrals**: the ones that pick a card (Talisman, Deja Vu, Trance, Medium, Cryptid, Aura) pick a bubble. The ones
-  that hit "cards in hand" (Familiar, Grim, Incantation, Sigil, Ouija, Immolate) act on a random open area of the
-  board of the same size. Ouija and Ectoplasm's "-1 hand size" is -1 chain length. Ankh, Hex, Wraith, Soul, Black
+  that hit "cards in hand" (Familiar, Grim, Incantation, Sigil, Ouija, Immolate) act on a random 3 x 3 of the
+  board. Ouija and Ectoplasm's "-1 hand size" is -1 chain length. Ankh, Hex, Wraith, Soul, Black
   Hole: unchanged.
 - **Enhancements, editions and seals on bubbles**: Bonus, Mult, Wild, Glass, Stone, Gold, Lucky, Foil, Holographic,
   Polychrome, Red and Gold seals work as written. **Steel** and a held **Gold** card act from the ring. A **Blue
@@ -357,8 +357,10 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    take from it or skip), and the stage 1 level-up offers are gone. Constellation, Satellite, Astronomer and Red Card
    join the jokers (139 live). **Part 2, tarots**: the shop's card slots may hold a tarot, its pack slots Arcana and
    Standard packs too; picking bubbles for a card works with the mouse, a finger, the keys and a pad. 8 Ball,
-   Superposition, Vagabond, Hallucination, Fortune Teller and Cartomancer join the jokers (145 live). Part 3:
-   spectrals.
+   Superposition, Vagabond, Hallucination, Fortune Teller and Cartomancer join the jokers (145 live). **Part 3,
+   spectrals**: Spectral packs join the pack slots and deal a board as Arcana packs do. The spectrals that act on
+   "the cards in your hand" act on a random 3 x 3 of the board (a bubble the seed picks, and the bubbles round it).
+   Sixth Sense, Seance and Perkeo join the jokers (148 live; Diet Cola and Throwback wait for tags and skips).
 4. **Vouchers**, and the tags and skips that go with them.
 
 After stage 1 the blind targets are tuned with a bot that plays whole runs (as `tools/runmode-sim.mjs` does for

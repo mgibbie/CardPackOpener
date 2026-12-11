@@ -27,7 +27,7 @@ try {
 	{
 		const all = Object.entries(JOKERS), by = (b) => all.filter(([, j]) => j.batch === b).length;
 		A(fs.readFileSync(path.join(ROOT, 'bubblebop/js/jokers.js'), 'utf8').replace(/\r\n/g, '\n') === build(), 'bubblebop/js/jokers.js is what the plan\'s joker table says (else: node tools/bubblebop_jokers.mjs)');
-		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(4) === 4 && by(5) === 6 && by(9) === 5, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 4 that came with planets and packs, 6 with tarots, 5 waiting for spectrals, tags or skipped blinds', [all.length, by(1), by(2), by(3), by(4), by(5), by(9)]);
+		A(all.length === 150 && by(1) === 96 && by(2) === 25 && by(3) === 14 && by(4) === 4 && by(5) === 6 && by(6) === 3 && by(9) === 2, 'all 150 jokers, in their batches: 96 the same as Balatro\'s, 25 mapped by the glossary, 14 reworked for the grid, 4 that came with planets and packs, 6 with tarots, 3 with spectrals, 2 waiting for tags and skipped blinds', [all.length, by(1), by(2), by(3), by(4), by(5), by(6), by(9)]);
 		A(all.every(([, j]) => (j.kind === 'same') === !j.text) && all.filter(([k]) => live(k)).length === all.filter(([, j]) => j.batch <= LIVE_BATCH).length, 'a mapped or reworked joker has its own text; a joker is live when its batch is');
 	}
 
@@ -163,7 +163,7 @@ try {
 			for (let guard = 0; guard < 4000 && S.phase !== 'lost' && S.phase !== 'won'; guard++) {
 				if (S.phase === 'shop') {
 					for (let n = 0; n < 3; n++) {
-						for (let i = 0; i < 2; i++) { const x = E.view(S), c = x.shopJokers[i]; if (c && c.cost <= x.dollars && (c.set === 'Joker' ? x.jokers.length < x.jokerSlots : x.cards.length < x.cardSlots)) { if (c.set === 'Joker' ? !live(c.key) : !['Planet', 'Tarot'].includes(c.set)) wrong.push('jk-' + k + ': the shop sold ' + c.key); E.act(S, { t: 'joker', i }); } }
+						for (let i = 0; i < 2; i++) { const x = E.view(S), c = x.shopJokers[i]; if (c && c.cost <= x.dollars && (c.set === 'Joker' ? x.jokers.length < x.jokerSlots : x.cards.length < x.cardSlots)) { if (c.set === 'Joker' ? !live(c.key) : !['Planet', 'Tarot', 'Spectral'].includes(c.set)) wrong.push('jk-' + k + ': the shop sold ' + c.key); E.act(S, { t: 'joker', i }); } }
 						// (a planet bought is used; a pack the run can pay for is opened, its first card that can be taken is, the rest skipped)
 						while (E.view(S).cards.length && E.act(S, { t: 'use', i: 0 }).ok) { /* levelled up */ }
 						{ const x = E.view(S), pi = (x.packs || []).findIndex((p) => p.cost + 4 <= x.dollars); if (pi >= 0 && E.act(S, { t: 'pack', i: pi }).ok) { packs.add(x.packs[pi].key.replace(/_\d+$/, '')); for (let g = 0; g < 6 && S.phase === 'pack'; g++) { const pk = E.view(S).pack; let took = false; for (let j = 0; j < pk.cards.length && !took; j++) { const need = pk.cards[j].pick; took = E.act(S, { t: 'take', i: j, ...(need ? { cells: [[1, 1], [3, 4], [5, 2]].slice(0, Math.max(need.min, Math.min(need.max, 3))) } : {}) }).ok; if (took && need) tarots++; } if (!took) E.act(S, { t: 'skip' }); } } }

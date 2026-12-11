@@ -2,9 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 5;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 6;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -59,7 +59,7 @@ export const JOKERS = Object.freeze({
 	j_dna: { name: "DNA", kind: "reworked", batch: 3, text: "If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column" },
 	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the best 5 name the hand and every bubble scores in full)" },
 	j_blue_joker: { name: "Blue Joker", kind: "reworked", batch: 3, text: "+2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn)" },
-	j_sixth_sense: { name: "Sixth Sense", kind: "same", batch: 9 },
+	j_sixth_sense: { name: "Sixth Sense", kind: "same", batch: 6 },
 	j_constellation: { name: "Constellation", kind: "same", batch: 4 },
 	j_hiker: { name: "Hiker", kind: "same", batch: 1 },
 	j_faceless: { name: "Faceless Joker", kind: "mapped", batch: 2, text: "Earn $5 if one Bomb clears 3 or more face bubbles" },
@@ -71,7 +71,7 @@ export const JOKERS = Object.freeze({
 	j_red_card: { name: "Red Card", kind: "same", batch: 4 },
 	j_madness: { name: "Madness", kind: "same", batch: 1 },
 	j_square: { name: "Square Joker", kind: "reworked", batch: 3, text: "Gains +4 Chips if the chain has exactly 4 bubbles, or +8 Chips if those 4 form a 2x2 square" },
-	j_seance: { name: "Seance", kind: "same", batch: 9 },
+	j_seance: { name: "Seance", kind: "same", batch: 6 },
 	j_riff_raff: { name: "Riff-raff", kind: "same", batch: 1 },
 	j_vampire: { name: "Vampire", kind: "same", batch: 1 },
 	j_shortcut: { name: "Shortcut", kind: "reworked", batch: 3, text: "Straights can be made with gaps of 1 rank, and once per chain your path may jump over one bubble in a straight line" },
@@ -155,7 +155,7 @@ export const JOKERS = Object.freeze({
 	j_triboulet: { name: "Triboulet", kind: "same", batch: 1 },
 	j_yorick: { name: "Yorick", kind: "mapped", batch: 2, text: "Gains X1 Mult every 23 bubbles cleared by Bombs" },
 	j_chicot: { name: "Chicot", kind: "same", batch: 1 },
-	j_perkeo: { name: "Perkeo", kind: "same", batch: 9 },
+	j_perkeo: { name: "Perkeo", kind: "same", batch: 6 },
 });
 /** Is this joker in the game yet? */
 export const live = (key) => !!JOKERS[key] && JOKERS[key].batch <= LIVE_BATCH;

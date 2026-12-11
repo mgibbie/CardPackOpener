@@ -32,7 +32,7 @@ try {
 	{
 		const kinds = new Set(), sets = new Set();
 		for (let k = 0; k < 24; k++) { const S = toShop('ta-' + k, 99), v = E.view(S); v.packs.forEach((p) => kinds.add(p.name.replace(/^(Jumbo|Mega) /, ''))); for (let n = 0; n < 4; n++) { E.view(S).shopJokers.forEach((j) => sets.add(j.set)); G().GAME.dollars = 99; E.act(S, { t: 'reroll' }); } }
-		A(kinds.has('Arcana Pack') && kinds.has('Standard Pack') && !kinds.has('Spectral Pack') && [...kinds].every((k) => ['Arcana Pack', 'Standard Pack', 'Celestial Pack', 'Buffoon Pack'].includes(k)) && sets.has('Tarot') && [...sets].every((s) => ['Joker', 'Planet', 'Tarot'].includes(s)), 'the shop now holds tarots, and Arcana and Standard packs (no Spectral packs yet)', [[...kinds], [...sets]]);
+		A(kinds.has('Arcana Pack') && kinds.has('Standard Pack') && [...kinds].every((k) => ['Arcana Pack', 'Standard Pack', 'Celestial Pack', 'Buffoon Pack', 'Spectral Pack'].includes(k)) && sets.has('Tarot') && [...sets].every((s) => ['Joker', 'Planet', 'Tarot'].includes(s)), 'the shop holds tarots, and Arcana and Standard packs', [[...kinds], [...sets]]);
 	}
 
 	// ---- the tarots that change cards: on bubbles picked on the board

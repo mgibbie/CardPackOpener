@@ -162,6 +162,28 @@ try {
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}
+	// ================= spectrals: one bubble picked; a random 3 x 3 of the board =================
+	for (const how of ['mouse', 'touch', 'key']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': spectrals';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=sp-1', { vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		await G(t, (g) => { g.act({ t: 'blind' }); });
+		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'), Eng = await import('/bubblebop/js/engine.js'), g = Eng._G(); for (const k of ['c_deja_vu', 'c_sigil']) { const c = C.create_card('Spectral', g.consumeables, null, null, null, null, k); c.add_to_deck(); g.consumeables.emplace(c); } C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
+		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 16; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
+		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
+		const open = async () => { if (how === 'mouse') await t.click('.b-mycard'); else if (how === 'touch') await press(t, '.b-jokers'); else await t.press('prev', how); return waitFor(() => t.has('.bb-jmodal'), 2000); };
+		A(await open() && await t.ev(() => { const rows = [...document.querySelectorAll('.bb-jrow.is-card')]; return rows.length === 2 && /Red Seal to 1 picked bubble$/.test(rows[0].querySelector('small').textContent) && rows[0].querySelector('.b-use').textContent === 'Use on bubbles' && /random 3 x 3 of the board/.test(rows[1].textContent) && rows[1].querySelector('.b-use').textContent === 'Use'; }), `${tag}: Deja Vu asks for a picked bubble ("Use on bubbles"); Sigil, which acts on a random 3 x 3, has a plain Use`);
+		await go('.b-use[data-i="1"]');
+		let v = await G(t, (g) => g.view());
+		const suits = {}; v.board.flat().forEach((c) => { suits[c.suit] = (suits[c.suit] || 0) + 1; });
+		A(v.cards.length === 1 && v.cards[0].key === 'c_deja_vu' && !(await t.has('.bb-jmodal')) && Math.max(...Object.values(suits)) >= 15, `${tag}: Sigil is used at once: a 3 x 3 of the board is one suit now, and the dialog closes onto the board`, suits);
+		await open(); await go('.b-use[data-i="0"]');
+		if (how === 'key') { await walk(t, how, [4, 2]); await t.press('confirm', how); await t.press('secondary', how); } else { await tapCell(t, [4, 2]); await press(t, '.b-usepick'); }
+		v = await G(t, (g) => g.view());
+		A(v.board[4][2].seal === 'Red' && v.cards.length === 0 && await t.ev(() => !!document.querySelector('.bb-cell[data-x="4"][data-y="2"] .bb-seal.seal-red')), `${tag}: Deja Vu puts a Red Seal on the bubble picked, and the bubble shows it`);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
 } catch (e) { A(false, 'the suite threw', e && e.stack); }
 finally { await browser.close(); server.close(); }
 T.done();
