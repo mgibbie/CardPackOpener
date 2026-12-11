@@ -80,8 +80,9 @@ try {
 		if (i < 2) { A(/so far/.test(note) && await page.evaluate(() => !!document.querySelector('[data-k="draftnext"]')), `after match ${i + 1}: the run so far, and "Next draft match"`, note); await click('draftnext'); await sleep(600); }
 		else {
 			const s2 = await stars();
-			A(/Draft over: 2 wins of 3: \+300 ★/.test(note), '"Draft over: 2 wins of 3: +300 ★"', note);
-			A(s2 >= s0 - 200 + 300, 'and the 300 stars are in the wallet', { s0, s2 });
+			// (stars are earned on the account, owner 2026-12-10: this player is a guest, who is told what the run was worth and to sign in)
+			A(/Draft over: 2 wins of 3: sign in to earn 300 ★/.test(note), '"Draft over: 2 wins of 3: sign in to earn 300 ★" (a guest)', note);
+			A(s2 === s0 - 200, 'and a guest\'s wallet holds no winnings (the entry was paid, nothing came back)', JSON.stringify({ s0, s2 }));
 		}
 	}
 	A(results.join() === '0,1,0', '(won, lost, won)', results);
