@@ -283,6 +283,34 @@ try {
 		await t.close();
 	}
 
+	// ================= Shortcut's jump (by click, by tap, by the keys), and a Stone bubble =================
+	for (const how of ['mouse', 'touch', 'key']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': Shortcut';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=jump-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		await G(t, (g) => { g.act({ t: 'blind' }); });
+		const take = async (c) => { if (how === 'key') { await walk(t, how, c); await t.press('confirm', how); } else await tapCell(t, c); };
+		await take([1, 3]); await take([3, 3]);
+		A(JSON.stringify((await table(t)).path) === '[[3,3]]', `${tag}: without it, picking the bubble 2 away starts a new path`);
+		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'); C.add_joker('j_shortcut'); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
+		await G(t, (g) => g.table.setPath([]));   // (a clean start: from [3,3] the next pick would itself be a jump)
+		await take([1, 1]); await take([3, 1]); await take([4, 2]);
+		A(JSON.stringify((await table(t)).path) === '[[1,1],[3,1],[4,2]]' && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 3 && document.querySelector('.bb-cell[data-x="2"][data-y="1"]').classList.contains('is-ring')), `${tag}: with Shortcut held, the bubble 2 away in a straight line is added to the path (a jump); the bubble jumped over is in the ring`, (await table(t)).path);
+		await take([6, 2]);
+		A(JSON.stringify((await table(t)).path) === '[[6,2]]', `${tag}: a second jump in the same path is not taken (it starts a new path)`);
+		await take([1, 1]); await take([3, 1]);
+		if (how === 'key') await t.press('secondary', how); else await press(t, '.b-pop');
+		const v = await view(t);
+		A(v.last && v.last.n === 2 && v.discard === 2, `${tag}: a chain with a jump pops`, v.last);
+		if (how !== 'key') {
+			// a Stone bubble and a sealed one, as the page draws them
+			await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); const R = Eng._R(), a = R.byId.get(R.board[0][0]), b = R.byId.get(R.board[1][0]), C = await import('/micatro/js/engine/core.js'); a.set_ability(C.P_CENTERS.m_stone); b.set_seal('Red', true); window.__bubblebop.refresh(); });
+			A(await t.ev(() => { const s = document.querySelector('.bb-cell[data-x="0"][data-y="0"]'), r = document.querySelector('.bb-cell[data-x="1"][data-y="0"]'); return s.classList.contains('is-stone') && s.textContent === 'Stone' && /^Stone bubble, column 1, row 1$/.test(s.getAttribute('aria-label')) && !!r.querySelector('.bb-seal.seal-red') && /\(Red Seal\), column 2, row 1$/.test(r.getAttribute('aria-label')); }), `${tag}: a Stone bubble shows no rank or suit and says "Stone"; a sealed bubble shows its seal as a dot and says it`);
+		}
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
+
 	// ================= a run that ends; a guest's stars; its replay; a reload =================
 	{
 		const t = await openGame(browser, PORT, 'bubblebop', '?seed=ui-end');

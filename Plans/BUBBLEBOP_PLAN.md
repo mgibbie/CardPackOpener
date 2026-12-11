@@ -191,7 +191,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 49 | Runner | Common | Gains +15 Chips if played hand contains a Straight | Gains +15 Chips if the chain contains a Straight, or +30 Chips if the path is also a straight line (a row, a column or a diagonal) | Reworked |
 | 50 | Ice Cream | Common | +100 Chips -5 Chips for every hand played | +100 Chips, -5 Chips for every hand played | Mapped |
 | 51 | DNA | Rare | If first hand of round has only 1 card, add a permanent copy to deck and draw it to hand | If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column | Reworked |
-| 52 | Splash | Common | Every played card counts in scoring | Every bubble in the chain counts in scoring (with a longer chain from Juggler or Turtle Bean, the extra bubbles score too) | Reworked |
+| 52 | Splash | Common | Every played card counts in scoring | Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the best 5 name the hand and every bubble scores in full) | Reworked |
 | 53 | Blue Joker | Common | +2 Chips for each remaining card in deck | +2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn) | Reworked |
 | 54 | Sixth Sense | Uncommon | If first hand of round is a single 6, destroy it and create a Spectral card (Must have room) | Unchanged | Same |
 | 55 | Constellation | Uncommon | This Joker gains X0.1 Mult every time a Planet card is used | Unchanged | Same |

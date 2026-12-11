@@ -108,3 +108,11 @@
 }
 /* a bubble of a long chain that is not one of its best 5: it pops with the chain, unscored */
 .bb-cell.is-path.is-spare { opacity: .6; filter: grayscale(.7); }
+
+/* ---- what a bubble carries: an enhancement (a tag), a seal (a dot), an edition (a glow); a Stone bubble ---- */
+.bb-cell .bb-tag { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); font-size: calc(var(--cs) * 0.2); line-height: 1; padding: 1px 3px; border-radius: 4px; background: rgba(0, 0, 0, .62); color: #fff; white-space: nowrap; }
+.bb-cell .bb-seal { position: absolute; left: 6%; top: 6%; width: calc(var(--cs) * 0.2); height: calc(var(--cs) * 0.2); border-radius: 50%; border: 1px solid rgba(0, 0, 0, .5); }
+.bb-seal.seal-red { background: #fe5f55; } .bb-seal.seal-blue { background: #009dff; } .bb-seal.seal-gold { background: #f3b958; } .bb-seal.seal-purple { background: #8867a5; }
+.bb-cell.is-stone { background: radial-gradient(circle at 35% 30%, #b9bec4, #7d848c 70%); border-color: #5d646c; }
+.bb-cell .bb-stone { font-size: calc(var(--cs) * 0.26); color: #23282d; }
+.bb-cell.ed-foil { box-shadow: 0 0 0 2px #8fd3ff, 0 0 8px #8fd3ff; } .bb-cell.ed-holo { box-shadow: 0 0 0 2px #ff9ad5, 0 0 8px #ff9ad5; } .bb-cell.ed-polychrome { box-shadow: 0 0 0 2px #ffe27a, 0 0 8px #b98cff; }
