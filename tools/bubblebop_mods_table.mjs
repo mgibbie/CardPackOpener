@@ -3,6 +3,8 @@
 // Bubblebop board. The owner reviews the table before any of it ships (owner, 2026-12-11: "review table first").
 //   node tools/bubblebop_mods_table.mjs          rewrite the tables between the plan's markers
 //   node tools/bubblebop_mods_table.mjs --stats  only print the counts
+//   node tools/bubblebop_mods_table.mjs --others writes Plans/BUBBLEBOP_MODS_OTHERS.md: the same tables for each of the
+//                                                 other mods of Micatro (stage 3), one section a mod
 // The proposed text is the plan's GLOSSARY applied to Micatro's own text; a card the glossary cannot settle is marked
 // "Needs a ruling" with the reason, for the owner.
 import fs from 'node:fs';
@@ -33,12 +35,13 @@ export function ruling(t) {
 const plain = (l) => (l || []).map((x) => String(x).replace(/\{[^}]*\}/g, '')).join(' ').replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
 const RARITY = (r) => ({ 1: 'Common', 2: 'Uncommon', 3: 'Rare', 4: 'Legendary' }[r] || String(r || '').replace(/^poke_/, '').replace(/^\w/, (c) => c.toUpperCase()) || '');
 
-export async function build() {
-	for (const id of FAMILY) await AVAILABLE.find((x) => x.id === id).load();
-	newRun({ seed: 'table', mods: FAMILY });
+export async function build(ids = FAMILY) {
+	const need = []; const visit = (id) => { const m = AVAILABLE.find((x) => x.id === id); if (!m || need.includes(id)) return; (m.requires || []).forEach(visit); need.push(id); }; ids.forEach(visit);
+	for (const id of need) await AVAILABLE.find((x) => x.id === id).load();
+	newRun({ seed: 'table', mods: need });
 	const all = [];
 	for (const [key, c] of Object.entries(P_CENTERS)) {
-		if (!FAMILY.includes(c.mod)) continue;
+		if (!ids.includes(c.mod)) continue;
 		let d = null; try { d = describeCenter(key); } catch (e) { d = null; }
 		const text = d ? plain(d.lines) : '', g = glossary(text), why = ruling(text);
 		all.push({ key, mod: c.mod, set: c.set, name: (d && d.name) || c.name || key, rarity: RARITY(c.rarity), text, board: g.text, kind: why ? 'Needs a ruling' : g.changed ? 'Mapped' : 'Same', why });
@@ -60,6 +63,38 @@ function tables(all) {
 	return out.join('\n');
 }
 
+/** The other mods (stage 3): one section a mod, each with the same four tables, and its decks if it has any. */
+const OTHER_SETS = { Voucher: 'Voucher', Booster: 'Pack', Enhanced: 'Enhancement', Edition: 'Edition' };
+function section(m, all) {
+	const jokers = all.filter((r) => r.set === 'Joker'), decks = all.filter((r) => r.set === 'Back');
+	const cards = all.filter((r) => r.set !== 'Joker' && r.set !== 'Back' && r.set !== 'Shader' && r.text);
+	const head = '| # | Name | Kind of card | Micatro | Bubblebop (proposed) | Kind |\n|---|---|---|---|---|---|';
+	const row = (r, i) => `| ${i + 1} | ${r.name} | ${r.set === 'Joker' ? r.rarity : OTHER_SETS[r.set] || r.set} | ${r.text} | ${r.kind === 'Same' ? 'Unchanged' : r.board} | ${r.kind}${r.why ? ': ' + r.why : ''} |`;
+	const need = jokers.filter((r) => r.kind === 'Needs a ruling'), mapped = jokers.filter((r) => r.kind === 'Mapped'), same = jokers.filter((r) => r.kind === 'Same');
+	const cneed = cards.filter((r) => r.kind !== 'Same'), csame = cards.filter((r) => r.kind === 'Same');
+	const out = [`## ${m.name}`, '', (m.description || '').replace(/\s+/g, ' ').trim(), ''];
+	out.push(`**${jokers.length} jokers** (${same.length} the same, ${mapped.length} mapped, ${need.length} need a ruling), **${cards.length} other cards**${decks.length ? `, **${decks.length} decks**` : ''}.`, '');
+	if (need.length) out.push(`### Jokers that need a ruling (${need.length})`, '', head.replace('Kind of card', 'Rarity'), ...need.map(row), '');
+	if (mapped.length) out.push(`### Jokers mapped by the glossary (${mapped.length})`, '', head.replace('Kind of card', 'Rarity'), ...mapped.map(row), '');
+	if (same.length) out.push(`### Jokers that are the same on the board (${same.length})`, '', same.map((r) => r.name).join(', ') + '.', '');
+	if (cneed.length) out.push(`### Other cards the board changes (${cneed.length})`, '', head, ...cneed.map(row), '');
+	if (csame.length) { const by = {}; for (const r of csame) (by[OTHER_SETS[r.set] || r.set] = by[OTHER_SETS[r.set] || r.set] || []).push(r.name); out.push(`### Other cards that are the same on the board (${csame.length})`, '', ...Object.entries(by).map(([k, v]) => `**${k}** (${v.length}): ${[...new Set(v)].join(', ')}.`), ''); }
+	if (decks.length) out.push(`### Decks (${decks.length})`, '', 'Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.', '', '| # | Deck | Micatro |\n|---|---|---|', ...decks.map((r, i) => `| ${i + 1} | ${r.name} | ${r.text} |`), '');
+	return out.join('\n');
+}
+export async function others() {
+	const rest = AVAILABLE.filter((m) => m.id !== 'jokertoggle' && !FAMILY.includes(m.id)), parts = [], counts = [];
+	for (const m of rest) { const all = await build([m.id]); parts.push(section(m, all)); counts.push(`| ${m.name} | ${all.filter((r) => r.set === 'Joker').length} | ${all.filter((r) => r.set === 'Joker' && r.kind === 'Needs a ruling').length} | ${all.filter((r) => r.set !== 'Joker' && r.set !== 'Back' && r.set !== 'Shader' && r.text).length} | ${all.filter((r) => r.set === 'Back').length} |`); }
+	return { parts, counts };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv.includes('--others')) {
+	const OUT = path.join(ROOT, 'Plans/BUBBLEBOP_MODS_OTHERS.md'), A = '<!-- tables:begin (tools/bubblebop_mods_table.mjs --others writes below this line) -->';
+	const { parts, counts } = await others();
+	let s = fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n'); const i = s.indexOf(A); if (i < 0) throw new Error('the file has no table marker');
+	fs.writeFileSync(OUT, s.slice(0, i + A.length) + '\n\n| Mod | Jokers | Need a ruling | Other cards | Decks |\n|---|---|---|---|---|\n' + counts.join('\n') + '\n\n' + parts.join('\n') + '\n');
+	console.log('wrote', path.relative(ROOT, OUT)); process.exit(0);
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const all = await build(), by = (k) => all.filter((r) => r.set === 'Joker' && r.kind === k).length;
 	console.log(`jokers: ${all.filter((r) => r.set === 'Joker').length} (same ${by('Same')}, mapped ${by('Mapped')}, needs a ruling ${by('Needs a ruling')}); other cards: ${all.filter((r) => r.set !== 'Joker' && r.set !== 'Back').length}`);

@@ -217,6 +217,9 @@ function refill(why) {
 	// (also a card a joker made and put in the hand: Certificate's sealed card, DNA's copy. Micatro adds to the BOTTOM of its
 	// deck; the top, where bubbles are drawn from, is the end of the list.)
 	sweepHand();
+	// THE OWNER'S RULING ON BEARTIC (2026-12-11): the bubble it froze at the end of the last round is dealt onto the next
+	// board for certain (in Micatro it stays in your hand). It goes to the top of the draw pile before the deal.
+	if (why === 'deal' && R.opts.mods.length) { const fz = G.deck.cards.filter((c) => c.ability && c.ability.poke_frozen !== undefined); if (fz.length) G.deck.cards = G.deck.cards.filter((c) => !fz.includes(c)).concat(fz); }
 	const order = BD.refillOrder(R.board), ids = [];
 	for (let i = 0; i < order.length; i++) {
 		const c = drawOne(); if (!c) break;
