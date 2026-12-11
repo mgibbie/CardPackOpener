@@ -383,7 +383,9 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    **Part 1, vouchers**: the shop's voucher is for sale ($10, one an ante); the ones that speak of discards and hand
    size follow the glossary (Wasteful and Recyclomancy: +1 Bomb each round; Paint Brush and Palette: +1 chain length;
    Petroglyph: -1 Bomb); Director's Cut and Retcon reroll the ante's boss from the blind screen; with Magic Trick a
-   playing card in the shop joins the deck. Part 2: skipping a blind for its tag, with Diet Cola and Throwback.
+   playing card in the shop joins the deck. **Part 2, tags**: the Small or the Big Blind on offer may be skipped for its
+   tag (the boss never). A skipped blind earns no stars but is behind the run. A tag that opens a pack of tarots or
+   spectrals opens it on a board to pick from. Throwback and Diet Cola join the jokers: all 150 are in the game.
 
 After stage 1 the blind targets are tuned with a bot that plays whole runs (as `tools/runmode-sim.mjs` does for
 Lorequest), because diagonal paths change how easy each hand is.

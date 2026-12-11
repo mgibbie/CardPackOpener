@@ -222,6 +222,41 @@ try {
 		await t.close();
 	}
 
+	// ================= skipping a blind for its tag, with each control =================
+	// (tg-0 offers the Economy Tag first; a seed that offers the Charm Tag, which opens a pack, is found here)
+	let charm = null; for (let k = 0; k < 400 && !charm; k++) { const S = E.create('tg-' + k); if (E.view(S).tag.key === 'tag_charm') charm = 'tg-' + k; }
+	for (const how of ['mouse', 'key', 'pad', 'touch']) {
+		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': skipping';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=tg-0', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 12; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
+		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
+		let v = await G(t, (g) => g.view());
+		A(await t.ev((n) => { const p = document.querySelector('.bb-tagnote'); return !!p && p.textContent.includes(n) && /Doubles your money/.test(p.textContent) && !!document.querySelector('.b-pass') && !!document.querySelector('.b-blind') && /Boss of this ante/.test(document.querySelector('.bb-bossnote').textContent); }, v.tag.name), `${tag}: the Small Blind's card offers to skip it for its tag (${v.tag.name}, with what it does), and names the ante's boss`);
+		const d0 = v.dollars;
+		await go('.b-pass');
+		v = await G(t, (g) => g.view());
+		A(v.phase === 'blind' && v.slot === 'Big' && v.passed === 1 && v.dollars === d0 * 2 && await G(t, (g) => g.S.level) === 2 && await t.ev(() => /Big Blind/.test(document.querySelector('.bb-card').textContent) && !!document.querySelector('.b-pass')), `${tag}: skipped: the money is doubled, and the Big Blind is on offer (it can be skipped too)`, [v.slot, v.dollars]);
+		await go('.b-pass');
+		v = await G(t, (g) => g.view());
+		A(v.slot === 'Boss' && v.tag === null && !(await t.has('.b-pass')) && await t.has('.b-blind'), `${tag}: the boss has no Skip`);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
+	{
+		// a tag that opens a pack, from the blind screen, on a phone
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=' + charm, { vp: PORTRAIT });
+		await t.ready(); await t.click('.b-new');
+		await press(t, '.b-pass');
+		let v = await G(t, (g) => g.view());
+		A(v.phase === 'pack' && v.pack.picks === 2 && await waitFor(() => t.has('.bb-pack'), 2000) && await t.ev(() => document.querySelectorAll('.b-take').length === 5 && document.querySelectorAll('.b-bubble').length === 49), 'touch: the Charm Tag opens its Mega Arcana Pack at once: 5 tarots (choose 2) and a board of 49 to pick from');
+		await press(t, '.b-skip');
+		v = await G(t, (g) => g.view());
+		A(v.phase === 'blind' && v.slot === 'Big' && !(await t.has('.bb-board')) && await t.has('.b-blind'), 'touch: the pack skipped, the Big Blind is on offer');
+		A(t.errors.length === 0, 'touch: no page errors', t.errors.slice(0, 3));
+		await t.close();
+	}
+
 	// ================= a run that ends; a guest's stars; its replay; a reload =================
 	{
 		const t = await openGame(browser, PORT, 'bubblebop', '?seed=ui-end');

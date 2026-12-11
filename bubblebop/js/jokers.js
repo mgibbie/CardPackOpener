@@ -2,9 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 6;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 7;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6, 10: 7 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -99,7 +99,7 @@ export const JOKERS = Object.freeze({
 	j_lucky_cat: { name: "Lucky Cat", kind: "same", batch: 1 },
 	j_baseball: { name: "Baseball Card", kind: "same", batch: 1 },
 	j_bull: { name: "Bull", kind: "same", batch: 1 },
-	j_diet_cola: { name: "Diet Cola", kind: "same", batch: 9 },
+	j_diet_cola: { name: "Diet Cola", kind: "same", batch: 7 },
 	j_trading: { name: "Trading Card", kind: "reworked", batch: 3, text: "The first Bomb of each round destroys its centre bubble (gone from your deck) and you earn $3" },
 	j_flash: { name: "Flash Card", kind: "same", batch: 1 },
 	j_popcorn: { name: "Popcorn", kind: "same", batch: 1 },
@@ -119,7 +119,7 @@ export const JOKERS = Object.freeze({
 	j_troubadour: { name: "Troubadour", kind: "mapped", batch: 2, text: "+2 chain length (chains of up to 7), -1 hand each round" },
 	j_certificate: { name: "Certificate", kind: "reworked", batch: 3, text: "When the round begins, a random card with a random seal is added to your deck and dropped onto the board" },
 	j_smeared: { name: "Smeared Joker", kind: "same", batch: 1 },
-	j_throwback: { name: "Throwback", kind: "same", batch: 9 },
+	j_throwback: { name: "Throwback", kind: "same", batch: 7 },
 	j_hanging_chad: { name: "Hanging Chad", kind: "reworked", batch: 3, text: "Retrigger the first scoring bubble of your PATH 2 additional times: where you start the path decides which one" },
 	j_rough_gem: { name: "Rough Gem", kind: "same", batch: 1 },
 	j_bloodstone: { name: "Bloodstone", kind: "same", batch: 1 },

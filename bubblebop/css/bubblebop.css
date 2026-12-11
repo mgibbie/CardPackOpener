@@ -145,3 +145,8 @@
 .bb-offer.is-voucher { border-color: #f3b958; }
 .bb-owned { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
 .bb-bossnote { font-size: .9em; }
+
+/* ---- tags (stage 4) ---- */
+.bb-tset { background: #5a4a9a; }
+.bb-jrow.is-tag { border-color: #8f7fd6; }
+.bb-tagnote { margin: 0; }
