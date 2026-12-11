@@ -26,6 +26,11 @@ import { ownedPets } from './rpcol.mjs';
 import * as Marblefall from '../marblefall/js/engine.js';
 import * as Pears from '../pairofpears/js/pear.js';
 import * as TacticaGoals from '../poketactica/js/goals.js';
+import * as TReplay from '../poketactica/js/replay.js';
+import * as TCamp from '../poketactica/js/campaign.js';
+import * as TDgn from '../poketactica/js/dungeon.js';
+import * as TIw from '../poketactica/js/itemworld.js';
+import * as TBattle from '../poketactica/js/engine/battle.js';
 import * as Inkwell from '../inkwell/js/engine.js';
 import * as Loaded from '../loaded/js/engine.js';
 import * as Deepvein from '../deepvein/js/engine.js';
@@ -148,12 +153,18 @@ const SOLO_RUNS = Object.freeze({ marblefall: Marblefall, loaded: Loaded, deepve
 // were paid on the page's word within a cap before. The owner's Cloudflare plan is the paid one: the time it takes is
 // allowed.) If the files cannot be read the claim is refused with 503, and nothing is used up.
 const J = (t) => JSON.parse(t);
+let pokeData = null;
+/** The Pokemon data Poketactica's rules read (the files its page loads), read once. Rejects if a file cannot be read. */
+function pokemonData(get) {
+	if (!pokeData) pokeData = Promise.all(['/overworld/data/species_battle.json', '/overworld/data/species_abilities.json', '/overworld/data/species_extra.json', '/overworld/data/moves_battle.json', '/poketactica/data/move_shapes.json', '/poketactica/data/ability_shapes.json'].map(get))
+		.then((a) => { const [species, abilities, extra, moves, shapes, abilityShapes] = a.map(J); return { species, abilities, extra, moves, shapes, abilityShapes }; }, (e) => { pokeData = null; throw e; });
+	return pokeData;
+}
 const SOLO_DATA = Object.freeze({
 	inkwell: async (get) => { Inkwell.setWords((await get('/inkwell/data/words_v' + Inkwell.DICT_VERSION + '.txt')).split(/\r?\n/).filter(Boolean), Inkwell.DICT_VERSION); },
 	shadowcircuit: async (get) => {
-		const [species, abilities, extra, moves, shapes, abilityShapes, rows] = (await Promise.all(['/overworld/data/species_battle.json', '/overworld/data/species_abilities.json', '/overworld/data/species_extra.json', '/overworld/data/moves_battle.json',
-			'/poketactica/data/move_shapes.json', '/poketactica/data/ability_shapes.json', '/shadowcircuit/data/roster_v' + ShadowCircuit.ROSTER_VERSION + '.json'].map(get))).map(J);
-		ShadowCircuit.setData({ species, abilities, extra, moves, shapes, abilityShapes }, rows, ShadowCircuit.ROSTER_VERSION);
+		const [data, rows] = await Promise.all([pokemonData(get), get('/shadowcircuit/data/roster_v' + ShadowCircuit.ROSTER_VERSION + '.json').then(J)]);
+		ShadowCircuit.setData(data, rows, ShadowCircuit.ROSTER_VERSION);
 	},
 });
 const soloReady = {};
@@ -225,7 +236,56 @@ export const PEARS_MAX = 1_000_000;
 //   daily  one of the day's three tasks by its id: the server's own value, once that day.
 export const TACTICA = Object.freeze({ RUN_MAX: 600, DAY_MAX: 1500 });
 const TACTICA_GOALS = Object.freeze(Object.fromEntries(TacticaGoals.MILESTONES.map((m) => [m.id, m.stars])));
-const tacticaEarn = async ({ body, store, username, now, sign }) => {
+/**
+ * A POKETACTICA BATTLE, REFEREED (owner, 2026-12-10: "Replay to confirm": the server replays the battle, checks it was
+ * really won, and works out the reward itself; the day's cap stays, since the squad is whatever the page says it owns).
+ * The claim carries the battle's own replay (replay.js: seed, setup, actions) and what it was: { t: 'map', id, hard?,
+ * ladder? } | { t: 'dungeon', seed, floor, door? } | { t: 'item', seed, floor, id } | { t: 'training' }.
+ *   1. THE BATTLE IS THE ONE THAT PLACE GIVES: the map and the foes are built again here from the place and the battle's
+ *      seed (campaign.js campaignSetup, the page's own road) and must equal the recipe's. A map with weaker foes, or a
+ *      floor 90 fought against floor 1's, is not that battle.
+ *   2. IT IS PLAYED AGAIN with the game's rules. Not won: nothing.
+ *   3. THE STARS ARE WORKED OUT HERE: the Bonus Gauge the replayed battle filled (half in Training), a Story map's
+ *      first clear and its hard set's (each once an account, for ever), a Ladder rung's first clear (once), a Dungeon
+ *      floor's stars and its treasure foe's, an Item World floor's.
+ * -> { stars, once: [names to remember] } | { error, status } | null (the data could not be read)
+ */
+async function tacticaBattle(body, row, getStatic) {
+	const no = (error, status = 400) => ({ error, status });
+	let data = null; try { data = getStatic ? await pokemonData(getStatic) : null; } catch (e) { data = null; }
+	if (!data) return null;
+	const r = typeof body.code === 'string' && body.code.length <= 400_000 ? await TReplay.unpackRecipe(body.code).catch(() => null) : null;
+	if (!r || r.kind || r.setup.pvp) return no('that is not the record of a battle');
+	const w = body.what && typeof body.what === 'object' ? body.what : {}, t = String(w.t || ''), floor = Math.floor(+w.floor), seedOf = String(w.seed || '');
+	let m = null, play = r;   // (play: the battle to play again)
+	if (t === 'map') m = Number.isInteger(+w.ladder) && +w.ladder >= 1 ? TCamp.mapOf({ ladder: +w.ladder }) : TCamp.mapById(String(w.id)) ? TCamp.mapOf({ id: String(w.id), hard: !!w.hard }) : null;
+	else if (t === 'dungeon') m = /^[a-z0-9]{1,24}$/.test(seedOf) && floor >= 1 && floor <= 100000 ? TDgn.genFloor(seedOf, floor, data, w.door || null) : null;
+	else if (t === 'item') m = /^[a-z0-9]{1,24}$/.test(seedOf) && floor >= 1 && floor <= 1000 ? TIw.itemFloor(seedOf, floor, String(w.id || ''), data) : null;
+	else if (t !== 'training') return no('that is not a place a battle is fought');
+	if (t !== 'training') {
+		if (!m) return no('that is not a place a battle is fought');
+		// (the page's own road: main.js startBattle. The player's figurines are the page's; everything else is built here)
+		const full = { ...TCamp.campaignSetup(m, r.setup.player, data, r.seed), rev: r.setup.rev, perma: true }, want = TReplay.recipeOf(r.seed, full, []).setup;
+		const rest = (s) => JSON.stringify({ ...s, player: 0 });
+		if (rest(want) !== rest(r.setup)) return no('that battle is not the one that place gives', 403);
+		// (a recipe keeps the map and the figurines; the place's goal and its treasure foe are in the setup built here: the
+		// battle is played again as the page played it)
+		play = { ...r, setup: full };
+	}
+	let S = null; try { S = TReplay.replayTo(play, play.actions.length, data); } catch (e) { S = null; }
+	if (!S) return no('that battle does not replay');
+	if (S.over !== 'won') return { stars: 0, once: [] };
+	let stars = 0; const once = [];
+	for (const b of (TBattle.results(S).bonus || [])) if (b && b.kind === 'stars') stars += t === 'training' ? Math.ceil(num(b.n) / 2) : num(b.n);
+	const first = (name, n) => { if (!paidOnce(row, name)) { stars += num(n); once.push(name); } };
+	if (t === 'map' && m.ladder) first('tactica:ladder:' + m.ladder, m.reward.stars);
+	else if (t === 'map' && m.hard) first('tactica:hard:' + m.id, m.reward.stars);
+	else if (t === 'map') first('tactica:map:' + m.id, m.reward.stars);
+	else if (t === 'dungeon') { stars += num(m.reward.stars); const tr = S.units.find((u) => u.treasure); if (tr && !tr.fled) stars += TDgn.treasureStars(m.floor); }
+	else if (t === 'item') stars += num(m.reward.stars);
+	return { stars, once };
+}
+const tacticaEarn = async ({ body, store, username, now, sign, getStatic }) => {
 	const no = (error, status = 400) => ({ error, status }), kind = String((body && body.kind) || ''), id = String((body && body.id) || '');
 	if (kind === 'goal') {
 		if (!Object.prototype.hasOwnProperty.call(TACTICA_GOALS, id)) return no('that is not a milestone');
@@ -237,14 +297,18 @@ const tacticaEarn = async ({ body, store, username, now, sign }) => {
 		const t = ok ? TacticaGoals.dailyOf(day).find((x) => x.id === id) : null;
 		return t ? { run: 'daily:' + day + ':' + id, stars: t.stars } : no('that is not one of the day\'s tasks');
 	}
-	if (kind !== 'run') return no('that is not a result of that game');
+	if (kind !== 'run' && kind !== 'battle') return no('that is not a result of that game');
 	const seed = String((body && body.seed) || ''), age = sign ? seedAge(sign, username, 'tactica', seed, now) : null;
 	if (age === null) return no('that was not begun with the server: it pays no stars', 403);
 	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
 	const said = +(body && body.stars);
-	if (!Number.isInteger(said) || said < 0 || said > TACTICA.RUN_MAX) return no('that is not a result of that game');
-	const today = Math.floor(now / DAY), had = dayOf(await store.get('starpay:' + username), 'tactica', today), stars = Math.max(0, Math.min(said, TACTICA.DAY_MAX - had));
-	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), tactica: { d: today, n: dayOf(row, 'tactica', today) + stars } }; } };
+	if (kind === 'run' && (!Number.isInteger(said) || said < 0 || said > TACTICA.RUN_MAX)) return no('that is not a result of that game');   // (a battle's stars are worked out here: what the page says is only used if the data cannot be read)
+	const row0 = await store.get('starpay:' + username), today = Math.floor(now / DAY), had = dayOf(row0, 'tactica', today);
+	// a battle: refereed (tacticaBattle). If the Pokemon data cannot be read, it is paid as a run is, on the page's word, and counted
+	let worth = Math.max(0, Math.min(TACTICA.RUN_MAX, Math.floor(said) || 0)), once = [], unverified = false;
+	if (kind === 'battle') { const b = await tacticaBattle(body, row0, getStatic); if (b && b.error) return b; if (b) { worth = Math.min(TACTICA.RUN_MAX, b.stars); once = b.once; } else unverified = true; }
+	const stars = Math.max(0, Math.min(worth, TACTICA.DAY_MAX - had));
+	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), tactica: { d: today, n: dayOf(row, 'tactica', today) + stars } }; for (const name of once) if (!row.once.includes(name)) row.once = [...row.once, name]; if (unverified) row.unv = { ...(row.unv || {}), tactica: ((row.unv || {}).tactica || 0) + 1 }; } };
 };
 export const DESCENT = Object.freeze({ RUN_MAX: 150, FLOOR: 5, PER_MIN: 6, DAY_MAX: 600 });
 /** The most a Descent run whose ticket is `age` ms old can be paid. */

@@ -105,6 +105,8 @@ try {
 } catch (e) { A(false, 'the node part threw', e && e.stack); }
 
 // ---------------------------------------------------------------- the real handler over sqlite
+// (what the server reads from the site itself to referee a battle: here, this checkout's files)
+const MP_STATIC = async (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
 const MP_DB = { prepare(sql) { const st = sqlite.prepare(sql); const b = []; const api = { bind(...a) { b.length = 0; b.push(...a); return api; }, async first() { return st.get(...b) ?? null; }, async run() { return st.run(...b); }, async all() { return { results: st.all(...b) }; } }; return api; } };
@@ -113,7 +115,7 @@ buildSync({ entryPoints: [path.join(ROOT, 'server/mp.mjs')], bundle: true, platf
 const { default: handler } = await import(pathToFileURL(bundle).href);
 let ipN = 0;
 const call = async (action, body = {}, token) => {
-	const res = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.7.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB });
+	const res = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.7.' + (1 + (ipN >> 8 & 0xff)) + '.' + (1 + (ipN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB, MP_STATIC });
 	return res.json();
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.ogg': 'audio/ogg', '.ttf': 'font/ttf', '.wav': 'audio/wav', '.webp': 'image/webp', '.woff2': 'font/woff2' };
@@ -122,7 +124,7 @@ const server = http.createServer(async (req, res) => {
 	if (u === '/api/mp') {
 		let raw = ''; for await (const c of req) raw += c;
 		const request = new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.8.0.' + (req.socket.remotePort % 250 + 1), ...(req.headers.authorization ? { authorization: req.headers.authorization } : {}) }, body: raw });
-		try { const r = await handler(request, { MP_DB }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); } catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
+		try { const r = await handler(request, { MP_DB, MP_STATIC }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); } catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
 		return;
 	}
 	const f = u.endsWith('/') ? u + 'index.html' : u;
@@ -320,6 +322,36 @@ try {
 	await mv.key('KeyX', 500);
 	A((await mzOf(mv)).blocks === 0 && (await mzOf(mv)).tick === 0, 'X: back to the very start, the board bare again');
 	A(!alice.errors.length && !carol.errors.length && !mv.errors.length, 'no page errors (Maze Builder: alice, the follower, the viewer)', [...alice.errors, ...carol.errors, ...mv.errors].slice(0, 3));
+	// ---------------------------------------------------------------- A BATTLE IS REFEREED (owner, 2026-12-10: "Replay to confirm")
+	// alice (signed in) plays the first Story map for real; its results send the battle's own record, the server builds that
+	// map's battle again, plays the record and pays what it works out
+	{
+		const before = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:alice'), by0 = before ? (JSON.parse(before.value).by.tactica || 0) : 0;
+		const fought = await alice.E(async () => {
+			const T = window.__poketactica, P = T.P, B = T.B;
+			const idle = () => new Promise((r) => { const k = () => (!P.busy ? r() : setTimeout(k, 30)); k(); });
+			T.start({ kind: 'map', id: 'c1-1' }); await idle();
+			const go = async (a) => { const r = T.act(a); await idle(); return r && r.ok; };
+			for (let turn = 0; turn < 40 && !P.S.over; turn++) {
+				for (const u of P.S.units.filter((x) => x.side === 'p' && x.hp > 0 && x.x == null)) if (!B.unitAt(P.S, P.S.map.base.x, P.S.map.base.y)) await go({ t: 'deploy', uid: u.uid });
+				for (const u of B.onMap(P.S, 'p')) {
+					if (P.S.over) break;
+					const foes = B.onMap(P.S, 'e'); if (!foes.length) break;
+					const near = (x, y) => Math.min(...foes.map((f) => Math.abs(f.x - x) + Math.abs(f.y - y)));
+					if (!u.moved) { const tiles = [...B.moveTiles(P.S, u).values()].sort((x, y) => near(x.x, x.y) - near(y.x, y.y)); if (tiles[0] && (tiles[0].x !== u.x || tiles[0].y !== u.y)) await go({ t: 'move', uid: u.uid, x: tiles[0].x, y: tiles[0].y }); }
+					if (!u.acted) { let done = false; for (const mid of u.fig.equipped) { for (const f of foes) if (await go({ t: 'attack', uid: u.uid, move: mid, x: f.x, y: f.y })) { done = true; break; } if (done) break; } }
+				}
+				if (P.S.queue.length) await go({ t: 'execute' });
+				if (!P.S.over) await go({ t: 'end' });
+			}
+			return { over: P.S.over, acts: P.actions.length };
+		});
+		A(fought.over === 'won' && fought.acts > 3, 'alice wins the first Story map, played for real (' + fought.acts + ' actions)', JSON.stringify(fought));
+		const got = await waitFor(() => alice.E(() => { const p = window.__poketactica.pay(); return !!p && p.report === window.__poketactica.P.report && p.state === 'paid'; }), 15000);
+		const pd = await alice.E(() => { const p = window.__poketactica.pay() || {}; return { worth: p.worth, paid: p.paid, state: p.state, why: p.why, first: !!(window.__poketactica.P.report && window.__poketactica.P.report.first) }; });
+		const after = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:alice'), sp = after ? JSON.parse(after.value) : null;
+		A(got && pd.first && pd.worth >= 20 && pd.paid === pd.worth && sp && sp.by.tactica - by0 === pd.paid && (sp.once || []).includes('tactica:map:c1-1') && !sp.unv, 'stars: the server refereed it (the map\'s battle built again, the record replayed) and paid the same ' + pd.worth + ' stars the page worked out: the first clear and the Bonus Gauge; the account remembers the first clear', JSON.stringify([pd, sp && sp.by, sp && sp.once, sp && sp.unv]));
+	}
 } catch (e) { A(false, 'the run threw', e && e.stack); } finally { if (browser) await browser.close(); server.close(); }
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
