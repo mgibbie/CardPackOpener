@@ -161,8 +161,8 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 19 | Mime | Uncommon | Retrigger all card held in hand abilities | Retrigger every ring ability (Steel bubbles and the ring jokers: Baron, Shoot the Moon, Raised Fist, Reserved Parking) | Mapped |
 | 20 | Credit Card | Common | Go up to -$20 in debt | Unchanged | Same |
 | 21 | Ceremonial Dagger | Uncommon | When Blind is selected, destroy Joker to the right and permanently add double its sell value to this Mult | Unchanged | Same |
-| 22 | Banner | Common | +30 Chips for each remaining discard | +30 Chips for each tool charge you have left | Mapped |
-| 23 | Mystic Summit | Common | +15 Mult when 0 discards remaining | +15 Mult when you have 0 tool charges left | Mapped |
+| 22 | Banner | Common | +30 Chips for each remaining discard | +30 Chips for each Bomb you have left | Mapped |
+| 23 | Mystic Summit | Common | +15 Mult when 0 discards remaining | +15 Mult when you have no Bomb left | Mapped |
 | 24 | Marble Joker | Uncommon | Adds one Stone card to deck when Blind is selected | Adds one Stone bubble to your deck when a Blind is selected. A Stone bubble has no rank or suit, may sit anywhere in a path, and always scores | Reworked |
 | 25 | Loyalty Card | Uncommon | X4 Mult every 6 hands played 5 remaining | Unchanged | Same |
 | 26 | 8 Ball | Common | 1 in 4 chance for each played 8 to create a Tarot card when scored (Must have room) | Unchanged | Same |
@@ -174,7 +174,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 32 | Steel Joker | Uncommon | Gives X0.2 Mult for each Steel Card in your full deck | Unchanged | Same |
 | 33 | Scary Face | Common | Played face cards give +30 Chips when scored | Unchanged | Same |
 | 34 | Abstract Joker | Common | +3 Mult for each Joker card | Unchanged | Same |
-| 35 | Delayed Gratification | Common | Earn $2 per discard if no discards are used by end of the round | Earn $2 per tool charge if no tool was used by the end of the round | Mapped |
+| 35 | Delayed Gratification | Common | Earn $2 per discard if no discards are used by end of the round | Earn $2 per Bomb if no Bomb was used by the end of the round | Mapped |
 | 36 | Hack | Uncommon | Retrigger each played 2, 3, 4, or 5 | Unchanged | Same |
 | 37 | Pareidolia | Uncommon | All cards are considered face cards | Unchanged | Same |
 | 38 | Gros Michel | Common | +15 Mult 1 in 6 chance this card is destroyed at end of round | Unchanged | Same |
@@ -186,7 +186,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 44 | Ride the Bus | Common | This Joker gains +1 Mult per consecutive hand played without a scoring face card | Unchanged | Same |
 | 45 | Space Joker | Uncommon | 1 in 4 chance to upgrade level of played poker hand | Unchanged | Same |
 | 46 | Egg | Common | Gains $3 of sell value at end of round | Unchanged | Same |
-| 47 | Burglar | Uncommon | When Blind is selected, gain +3 Hands and lose all discards | When a Blind is selected, gain +3 Hands and lose all tool charges | Mapped |
+| 47 | Burglar | Uncommon | When Blind is selected, gain +3 Hands and lose all discards | When a Blind is selected, gain +3 Hands and lose all Bombs | Mapped |
 | 48 | Blackboard | Uncommon | X3 Mult if all cards held in hand are Spades or Clubs | X3 Mult if no Heart or Diamond touches the chain side by side (diagonal touches do not count). Chains along a wall or the floor have fewer neighbours to worry about | Reworked |
 | 49 | Runner | Common | Gains +15 Chips if played hand contains a Straight | Gains +15 Chips if the chain contains a Straight, or +30 Chips if the path is also a straight line (a row, a column or a diagonal) | Reworked |
 | 50 | Ice Cream | Common | +100 Chips -5 Chips for every hand played | +100 Chips, -5 Chips for every hand played | Mapped |
@@ -197,7 +197,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 55 | Constellation | Uncommon | This Joker gains X0.1 Mult every time a Planet card is used | Unchanged | Same |
 | 56 | Hiker | Uncommon | Every played card permanently gains +5 Chips when scored | Unchanged | Same |
 | 57 | Faceless Joker | Common | Earn $5 if 3 or more face cards are discarded at the same time | Earn $5 if one Bomb clears 3 or more face bubbles | Mapped |
-| 58 | Green Joker | Common | +1 Mult per hand played -1 Mult per discard | +1 Mult per hand played, -1 Mult per tool used | Mapped |
+| 58 | Green Joker | Common | +1 Mult per hand played -1 Mult per discard | +1 Mult per hand played, -1 Mult per Bomb used | Mapped |
 | 59 | Superposition | Common | Create a Tarot card if poker hand contains an Ace and a Straight (Must have room) | Unchanged | Same |
 | 60 | To Do List | Common | Earn $4 if poker hand is a High Card, poker hand changes at end of round | Unchanged | Same |
 | 61 | Cavendish | Common | X3 Mult 1 in 1000 chance this card is destroyed at end of round | Unchanged | Same |
@@ -227,14 +227,14 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 85 | Hallucination | Common | 1 in 2 chance to create a Tarot card when any Booster Pack is opened | Unchanged | Same |
 | 86 | Fortune Teller | Common | +1 Mult per Tarot card used this run | Unchanged | Same |
 | 87 | Juggler | Common | +1 hand size | +1 chain length (chains of up to 6, the best 5 score) | Mapped |
-| 88 | Drunkard | Common | +1 discard each round | +1 tool charge each round | Mapped |
+| 88 | Drunkard | Common | +1 discard each round | +1 Bomb each round | Mapped |
 | 89 | Stone Joker | Uncommon | Gives +25 Chips for each Stone Card in your full deck | Unchanged | Same |
 | 90 | Golden Joker | Common | Earn $4 at end of round | Unchanged | Same |
 | 91 | Lucky Cat | Uncommon | Gains X0.25 Mult every time a Lucky card successfully triggers | Unchanged | Same |
 | 92 | Baseball Card | Rare | Uncommon Jokers each give X1.5 Mult | Unchanged | Same |
 | 93 | Bull | Uncommon | +2 Chips for each $1 you have | Unchanged | Same |
 | 94 | Diet Cola | Uncommon | Sell this card to create a free Double Tag | Unchanged | Same |
-| 95 | Trading Card | Uncommon | If first discard of round has only 1 card, destroy it and earn $3 | If the first tool of the round is a Bomb, its centre bubble is destroyed (gone from your deck) and you earn $3 | Reworked |
+| 95 | Trading Card | Uncommon | If first discard of round has only 1 card, destroy it and earn $3 | The first Bomb of each round destroys its centre bubble (gone from your deck) and you earn $3 | Reworked |
 | 96 | Flash Card | Uncommon | This Joker gains +2 Mult per reroll in the shop | Unchanged | Same |
 | 97 | Popcorn | Common | +20 Mult -4 Mult per round played | Unchanged | Same |
 | 98 | Spare Trousers | Uncommon | This Joker gains +2 Mult if played hand contains a Two Pair | Unchanged | Same |
@@ -264,7 +264,7 @@ glossary, and **14 are reworked** for the grid. Balatro's text is Micatro's own.
 | 122 | Flower Pot | Uncommon | X3 Mult if poker hand contains a Diamond card, Club card, Heart card, and Spade card | Unchanged | Same |
 | 123 | Blueprint | Rare | Copies ability of Joker to the right | Unchanged | Same |
 | 124 | Wee Joker | Rare | This Joker gains +8 Chips when each played 2 is scored | Unchanged | Same |
-| 125 | Merry Andy | Uncommon | +3 discards each round, -1 hand size | +3 tool charges each round, -1 chain length (chains of up to 4: no 5-card hands) | Mapped |
+| 125 | Merry Andy | Uncommon | +3 discards each round, -1 hand size | +3 Bombs each round, -1 chain length (chains of up to 4: no 5-card hands) | Mapped |
 | 126 | Oops! All 6s | Uncommon | Doubles all listed probabilities (ex: 1 in 3 -> 2 in 3) | Unchanged | Same |
 | 127 | The Idol | Uncommon | Each played [rank] of [suit] gives X2 Mult when scored; the card changes every round | Unchanged | Same |
 | 128 | Seeing Double | Uncommon | X2 Mult if played hand has a scoring Club card and a scoring card of any other suit | Unchanged | Same |
@@ -332,6 +332,24 @@ board** where Balatro picks cards in hand.
   Queen and King, The Fish the bubbles that drop in after a chain, The Wheel 1 bubble in 7. A face-down bubble can go
   in a path, be swapped and be bombed; what it is shows when it pops. A path through one names no hand until then.
 - **The Serpent is left out** (owner, 2026-12-11): Bubblebop never rolls it.
+
+## 7b. The inventory (owner, 2026-12-11)
+
+"In the OG version of this game there was an inventory not just a bomb and magnet button. Selecting the bomb turned
+your cursor into a bomb. Same with magnet. I want it structured this way so I can add more single use items to the
+inventory over time with new designs. However many bombs or magnets you have should be replenished each blind."
+
+- **Items**: each has its own stock, refilled at every blind. A run starts with **1 Bomb and 2 Magnets**.
+- **The page**: a row of item slots under the board, each with its picture and how many are left. Picking a slot makes
+  the cursor that item (with a mouse, the pointer is its picture and a Bomb shows the 3 x 3 it would clear); the keys
+  and a pad step through the slots with one button. Pop and Undo stay beside the slots.
+- **The Bomb is the discard**: the bubbles a Bomb clears are the cards discarded, Bombs in stock are Balatro's discards
+  left, "+1 discard each round" is +1 Bomb each blind, The Water leaves no Bombs. The Magnet, and any item to come,
+  is never a discard. (Before this the two shared one pool of 3 "tool charges".)
+- **The shop** sells an item **for the next blind only ($1)** and an item **to keep for the run ($5)**, each of a kind
+  the seed picks; they replace the old "+1 tool charge" offer.
+- **A new item** is one entry in `ITEMS` (bubblebop/js/engine.js: its name, starting stock, how many bubbles it takes,
+  its prices), its action in the engine, and its picture in the page's `ITEM_ART`.
 
 ## 8. Stages
 

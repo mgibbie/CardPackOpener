@@ -104,7 +104,7 @@ try {
 		A(r.ok && v2.last.hand === 'Pair' && v2.last.n === 8 && v2.score === (10 + 11 + 11) * 2 && v2.discard === 8 && v2.board.flat().filter(Boolean).length + v2.deck + v2.discard === 52 && r.events[0].spare.length === 3, 'popped: all 8 bubbles are gone for the blind, the Pair scores (10 + 11 + 11) x 2 = 64, and the 3 spare bubbles score nothing', [v2.last, v2.score, v2.discard]);
 	}
 	{
-		const S = E.create('green-1'); E.act(S, { t: 'blind' }); const g = give('j_green_joker');
+		const S = E.create('green-1', 7); E.act(S, { t: 'blind' }); const g = give('j_green_joker');   // (revision 7: a Magnet was a tool used)
 		E.act(S, { t: 'pop', path: [[0, 0]] }); E.act(S, { t: 'pop', path: [[1, 0]] });
 		const m2 = g.ability.mult; E.act(S, { t: 'magnet', a: [3, 3], b: [4, 4] }); const m1 = g.ability.mult; E.act(S, { t: 'bomb', at: [5, 5] }); const m0 = g.ability.mult;
 		E.act(S, { t: 'magnet', a: [0, 3], b: [0, 4] });
@@ -150,7 +150,7 @@ try {
 		const shops = (rev) => { const keys = new Set(); let acts = null; for (let k = 0; k < 6; k++) { Eng.newGame('rev-' + k, rev); const H = { S: { get phase() { return Eng.view().phase; } }, view: () => ({ ...Eng.view(), handLevels: Eng.view().levels }), act: (a) => Eng.act(a) }; for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } if (k === 0) acts = Eng.recipe().acts;   /* (before the test's own money buys rerolls the record could not pay for) */ for (let n = 0; n < 6 && Eng.view().phase === 'shop'; n++) { Eng.view().shopJokers.forEach((j) => keys.add(j.key)); Eng._G().GAME.dollars = 50; if (!Eng.act({ t: 'reroll' }).ok) break; } } return { keys: [...keys], acts }; };
 		const old = shops(2), now = shops(E.RULES_REV);
 		A(old.keys.length > 20 && old.keys.every((k) => JOKERS[k] && JOKERS[k].batch === 1) && !old.acts.startsWith('v'), 'a run of revision 2 (begun when only the first batch was in the shop) is offered only jokers of that batch, reroll after reroll; its record has no head', old.keys.filter((k) => JOKERS[k].batch !== 1));
-		A(now.acts.startsWith('v' + 'ABCDEFGH'[E.RULES_REV]) && now.keys.some((k) => JOKERS[k] && JOKERS[k].batch >= 3) && now.keys.some((k) => /^c_/.test(k)) && now.keys.every((k) => /^c_/.test(k) || live(k)), 'a run begun now says its revision at the head of its record, and its shops hold the later batches and planets too', now.keys.filter((k) => !/^c_/.test(k) && !live(k)));
+		A(now.acts.startsWith('v' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[E.RULES_REV]) && now.keys.some((k) => JOKERS[k] && JOKERS[k].batch >= 3) && now.keys.some((k) => /^c_/.test(k)) && now.keys.every((k) => /^c_/.test(k) || live(k)), 'a run begun now says its revision at the head of its record, and its shops hold the later batches and planets too', now.keys.filter((k) => !/^c_/.test(k) && !live(k)));
 		const R2 = E.replay('rev-0', old.acts), R3 = E.replay('rev-0', now.acts);
 		A(R2 && R3 && E.view(R2).rev === 2 && E.view(R3).rev === E.RULES_REV && E.serialize(R2).rev === 2 && E.restore(E.serialize(R2)) && E.replay('rev-0', 'vZ' + old.acts) === null && E.replay('rev-0', 'vC' + old.acts) === null, 'both records replay, each under its own rules; a record that names rules not known here is refused');
 	}

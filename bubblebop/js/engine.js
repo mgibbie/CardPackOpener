@@ -49,10 +49,27 @@ import { JOKERS, liveAt } from './jokers.js';
 //   6: TAROTS (stage 3, part 2): the shop's card slots may hold a tarot, its pack slots Arcana and Standard packs too. A
 //      tarot that changes cards is used on bubbles picked on the board; an Arcana pack deals a board to pick from.
 //   7: SPECTRALS (stage 3, part 3): Spectral packs are in the shop's pack slots
-export const RULES_REV = 7, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   8: THE INVENTORY: each item has its own stock, refilled every blind (1 Bomb, 2 Magnets to start); the Bomb alone is
+//      the "discard"; the shop sells an item for one blind or for the run
+export const RULES_REV = 8, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
+// THE INVENTORY (owner, 2026-12-11: "an inventory, not just a bomb and magnet button ... so I can add more single use
+// items over time ... however many bombs or magnets you have should be replenished each blind"). An ITEM is used once;
+// what you OWN of it comes back at every blind. A run starts with `start` of each. The shop sells a copy for the next
+// blind only (`once`) or one to keep for the run (`keep`).
+//   cells   how many bubbles are picked to use it; `touch`: each must touch the one before
+//   TO ADD AN ITEM: an entry here, its action in the engine (how it changes the board, and its letter in a record), and
+//   its picture in the page's ITEM_ART. The page's slots, the picking, the shop's offers and the stock are from this table.
+// THE BOMB IS THE DISCARD (owner, 2026-12-11): the bubbles it clears are the cards discarded, and Bombs in stock are
+// Balatro's discards left (a joker's "+1 discard each round" is +1 Bomb each blind; The Water leaves none). Its stock
+// is therefore Micatro's own count. No other item is a discard.
+export const ITEMS = Object.freeze({
+	bomb: Object.freeze({ name: 'Bomb', start: 1, cells: 1, once: 1, keep: 5, text: 'Clears a bubble and the 8 around it. They score nothing and are gone for the blind.' }),
+	magnet: Object.freeze({ name: 'Magnet', start: 2, cells: 2, touch: true, once: 1, keep: 5, text: 'Swaps two bubbles that touch.' }),
+});
+export const ITEM_OFFERS = 2;   // (how many item offers a shop has: one for a blind, one to keep)
 export const ACTS_MAX = 4000;
 const MOD = 'bubblebop';
 
@@ -112,6 +129,10 @@ export const jumps = () => (G.jokers && G.jokers.cards.some((j) => j.ability.nam
 const held = (name) => G.jokers.cards.filter((j) => j.ability.name === name && !j.debuff);
 export const chainMax = () => Math.max(CHAIN_FLOOR, G.hand.config.card_limit - 3);
 const toolsLeft = () => G.GAME.current_round.discards_left;
+/** How many of an item are left this blind. (Before revision 8 the items shared one pool of charges: the discards.) */
+const itemLeft = (id) => (R.rev < REV_ITEMS || id === 'bomb' ? G.GAME.current_round.discards_left | 0 : R.left[id] | 0);
+/** How many of an item come back every blind. */
+const itemOwn = (id) => (R.rev < REV_ITEMS || id === 'bomb' ? G.GAME.round_resets.discards | 0 : R.stock[id] | 0);
 const handsLeft = () => G.GAME.current_round.hands_left;
 
 const PACKS = [STATES.TAROT_PACK, STATES.PLANET_PACK, STATES.SPECTRAL_PACK, STATES.STANDARD_PACK, STATES.BUFFOON_PACK];
@@ -192,13 +213,18 @@ function makeShop() {
 	const pool = hands.slice();
 	for (let i = 0; i < SHOP.LEVELS && pool.length; i++) pick.push(pool.splice(Math.floor(pseudorandom(pseudoseed(key + ':' + i)) * pool.length), 1)[0]);
 	const levels = R.rev >= REV_PLANETS ? [] : pick.map((hand) => ({ k: 'level', hand, price: SHOP.LEVEL_PRICE, sold: false }));   // (planets level hands up now)
-	return [...levels, { k: 'hand', price: SHOP.HAND_PRICE, sold: false }, { k: 'tool', price: SHOP.TOOL_PRICE, sold: false }];
+	if (R.rev < REV_ITEMS) return [...levels, { k: 'hand', price: SHOP.HAND_PRICE, sold: false }, { k: 'tool', price: SHOP.TOOL_PRICE, sold: false }];
+	// (the inventory: an item for the next blind only, and an item to keep, each of a kind the seed picks)
+	const ids = Object.keys(ITEMS), roll = (tag) => ids[Math.floor(pseudorandom(pseudoseed(key + ':' + tag)) * ids.length)], a = roll('once'), b = roll('keep');
+	return [{ k: 'hand', price: SHOP.HAND_PRICE, sold: false }, { k: 'once', item: a, price: ITEMS[a].once, sold: false }, { k: 'keep', item: b, price: ITEMS[b].keep, sold: false }];
 }
 
 // ---------------------------------------------------------------- a new run
 export function newGame(seed, rev = RULES_REV) {
 	seed = String(seed || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'bubblebop';
 	newRun({ seed, back: 'b_challenge', mods: [MOD] });
+	// (the inventory: Bombs are the discards, and a run starts with 1)
+	if (rev >= REV_ITEMS) { G.GAME.round_resets.discards = ITEMS.bomb.start; G.GAME.current_round.discards_left = ITEMS.bomb.start; }
 	// (owner, 2026-12-11: The Serpent, which draws 3 cards after every play, is left out of Bubblebop. It is first rolled at
 	// ante 5, so banning it here, after the run's first boss is rolled, loses nothing.)
 	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
@@ -209,7 +235,7 @@ export function newGame(seed, rev = RULES_REV) {
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
 }
 
@@ -221,6 +247,8 @@ function doBlind() {
 	// (what the shop sold for this blind)
 	if (R.bonus.hands) G.GAME.current_round.hands_left += R.bonus.hands;
 	if (R.bonus.tools) G.GAME.current_round.discards_left += R.bonus.tools;
+	// (the inventory is refilled: what you own of each item, and what was bought for this blind only)
+	if (R.rev >= REV_ITEMS) { for (const id of Object.keys(ITEMS)) { const extra = R.once[id] | 0; if (id === 'bomb') G.GAME.current_round.discards_left += extra; else R.left[id] = (R.stock[id] | 0) + extra; } R.once = {}; }
 	R.bonus = { hands: 0, tools: 0 }; R.last = null; R.shop = null;
 	refill('deal');
 	return { ok: true };
@@ -298,10 +326,11 @@ function doPop(a) {
 }
 function doMagnet(a) {
 	if (phaseNow() !== 'play') return fail('there is no blind in play');
-	if (toolsLeft() <= 0) return fail('no tool charges left');
+	if (itemLeft('magnet') <= 0) return fail(R.rev >= REV_ITEMS ? 'no Magnet left' : 'no tool charges left');
 	const p = cell(a.a || []), q = cell(a.b || []), err = BD.magnetError(R.board, p, q);
 	if (err) return fail(err);
 	BD.swap(R.board, p, q);
+	if (R.rev >= REV_ITEMS) { R.left.magnet -= 1; evt({ t: 'magnet', a: [p.x, p.y], b: [q.x, q.y] }); return { ok: true }; }   // (its own stock: no discard)
 	G.GAME.current_round.discards_left -= 1; G.GAME.current_round.discards_used = (G.GAME.current_round.discards_used || 0) + 1;
 	// A MAGNET IS A TOOL USED, but no card is discarded by it, so Micatro's jokers do not see it. The one joker that counts
 	// tools used, not cards cleared, is told here: Green Joker, -1 Mult per tool used (a Bomb it sees itself, as a discard).
@@ -319,7 +348,7 @@ function bestHandOf(cards) {
 }
 function doBomb(a) {
 	if (phaseNow() !== 'play') return fail('there is no blind in play');
-	if (toolsLeft() <= 0) return fail('no tool charges left');
+	if (toolsLeft() <= 0) return fail(R.rev >= REV_ITEMS ? 'no Bomb left' : 'no tool charges left');
 	const at = cell(a.at || []);
 	if (!BD.inBoard(at)) return fail('there is no bubble there');
 	const hit = BD.bombCells(R.board, at);
@@ -360,8 +389,10 @@ function doBuy(a) {
 	ease_dollars(-o.price, true);
 	if (o.k === 'level') { level_up_hand(null, o.hand, true, 1); o.sold = true; }
 	else if (o.k === 'hand') R.bonus.hands++;
+	else if (o.k === 'once') R.once[o.item] = (R.once[o.item] | 0) + 1;                       // an item for the next blind only
+	else if (o.k === 'keep') { if (o.item === 'bomb') G.GAME.round_resets.discards += 1; else R.stock[o.item] = (R.stock[o.item] | 0) + 1; o.sold = true; }   // one to keep
 	else R.bonus.tools++;
-	evt({ t: 'buy', k: o.k, hand: o.hand || null });
+	evt({ t: 'buy', k: o.k, hand: o.hand || null, item: o.item || null });
 	return { ok: true };
 }
 /** Buy the joker in the shop's slot i (Micatro's own buy: its price, the joker slots). */
@@ -638,6 +669,9 @@ export function view() {
 		last: R.last ? { ...R.last } : null,
 		levels: Object.fromEntries(G.handlist.filter((h) => G.GAME.hands[h] && G.GAME.hands[h].visible !== false).map((h) => [h, { level: G.GAME.hands[h].level, chips: G.GAME.hands[h].chips, mult: G.GAME.hands[h].mult }])),
 		shop: ph === 'shop' && R.shop ? R.shop.map((o) => ({ ...o })) : null, bonus: { ...R.bonus },
+		// THE INVENTORY: each item, how many are left this blind, how many come back every blind, how many more were bought
+		// for the next blind only. (`shared`: a run from before the inventory, where the items draw on one pool of charges.)
+		items: Object.keys(ITEMS).map((id) => ({ id, name: ITEMS[id].name, text: ITEMS[id].text, cells: ITEMS[id].cells, touch: !!ITEMS[id].touch, left: itemLeft(id), own: itemOwn(id), next: R.rev >= REV_ITEMS ? R.once[id] | 0 : R.bonus.tools | 0, ...(R.rev < REV_ITEMS ? { shared: true } : {}) })),
 		jump: jumps(),
 		jokers: G.jokers.cards.map(jokerOf), jokerSlots: G.jokers.config.card_limit | 0,
 		// (the shop's card slots: jokers, and from revision 5 planets; `set` says which. Its packs; the pack that is open.)

@@ -127,3 +127,15 @@
 .bb-cell.is-pick { outline: 3px solid #ffd35a; outline-offset: -1px; box-shadow: 0 0 10px #ffd35a; }
 .bb-cell.is-pick::after { content: attr(data-pick); position: absolute; right: -2px; top: -4px; min-width: calc(var(--cs) * 0.3); height: calc(var(--cs) * 0.3); border-radius: 50%; background: #ffd35a; color: #222; font-size: calc(var(--cs) * 0.22); line-height: calc(var(--cs) * 0.3); text-align: center; }
 .bb-acts .b-usepick { min-width: 0; }
+
+/* ---- the inventory: a row of item slots under the board; the cursor is the item picked ---- */
+.bb-inv { display: flex; gap: 6px; align-items: stretch; }
+.bb-acts .bb-slot { min-width: 0; padding: 4px 10px; display: flex; align-items: center; gap: 6px; background: #2f4450; border: 2px solid #6f8794; border-radius: 10px; color: #fff; }
+.bb-slot .bb-art { font-size: 1.35em; line-height: 1; }
+.bb-slot .bb-count { min-width: 1.5em; padding: 1px 5px; border-radius: 999px; background: #0d1a21; color: #ffd35a; text-align: center; }
+.bb-acts .bb-slot.is-on { background: #b5651d; border-color: #fff; outline: 3px solid #fff; outline-offset: 1px; }
+.bb-acts .bb-slot:disabled { opacity: .45; }
+.bb-board.item-bomb, .bb-board.item-bomb .bb-cell { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='4' y='30' font-size='28'%3E%F0%9F%92%A3%3C/text%3E%3C/svg%3E") 18 18, crosshair; }
+.bb-board.item-magnet, .bb-board.item-magnet .bb-cell { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='4' y='30' font-size='28'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E") 18 18, crosshair; }
+@media (max-width: 820px) { .bb-slot .bb-iname { display: none; } .bb-acts .bb-slot { padding: 2px 8px; } .bb-acts { flex-wrap: nowrap; } }
+@media (max-height: 480px) and (orientation: landscape) { .bb-slot .bb-iname { display: none; } }

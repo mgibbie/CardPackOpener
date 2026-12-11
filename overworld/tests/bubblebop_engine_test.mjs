@@ -4,6 +4,8 @@
 // gone for the blind: owner, 2026-12-11), the Magnet and the Bomb as tool charges, blinds and antes, the stage 1 shop,
 // the stars, and a run replayed exactly from its record.
 //   node overworld/tests/bubblebop_engine_test.mjs
+// (THE RUNS HERE ARE OF RULES REVISION 7: Bomb and Magnet share one pool of 3 tool charges. Those rules must still play,
+// for the runs begun under them. The inventory that replaced them is in bubblebop_items_test.mjs.)
 import * as E from '../../bubblebop/js/engine.js';
 import * as BD from '../../bubblebop/js/board.js';
 
@@ -25,7 +27,7 @@ const easyBlind = () => { E._G().GAME.blind.chips = 0; };
 
 try {
 	// ---------- a new run, and the deal
-	let v = E.newGame('engine-1');
+	let v = E.newGame('engine-1', 7);
 	A(v.phase === 'blind' && v.ante === 1 && v.slot === 'Small' && v.deck === 52 && flat(v).length === 0 && v.chainMax === 5 && v.w === 7 && v.h === 7 && v.stars === 0, 'a new run: ante 1, the Small Blind on offer, 52 cards in the deck, an empty 7 x 7 board, chains of up to 5', [v.phase, v.slot, v.deck, v.chainMax]);
 	A(!E.act({ t: 'pop', path: [[0, 0]] }).ok && !E.act({ t: 'cash' }).ok && !E.act({ t: 'nope' }).ok, 'before a blind is taken nothing can be popped or cashed; an unknown action is refused');
 	let r = E.act({ t: 'blind' }); v = E.view();
@@ -62,7 +64,7 @@ try {
 	}
 
 	// ---------- tools: the Magnet and the Bomb are tool charges (Micatro's discards)
-	v = E.newGame('engine-2'); E.act({ t: 'blind' }); v = E.view();
+	v = E.newGame('engine-2', 7); E.act({ t: 'blind' }); v = E.view();
 	const a0 = v.board[2][2].id, b0 = v.board[3][3].id;
 	r = E.act({ t: 'magnet', a: [2, 2], b: [3, 3] }); v = E.view();
 	A(r.ok && v.board[2][2].id === b0 && v.board[3][3].id === a0 && v.tools === 2 && v.hands === 4 && v.score === 0 && r.events[0].t === 'magnet', 'a Magnet swaps two touching bubbles (diagonally here) for a tool charge; no hand is used, nothing is scored');
@@ -77,7 +79,7 @@ try {
 	// ---------- A BOMB TOUCHES A BUBBLE AND ITS 8 NEIGHBOURS, AND NOTHING ELSE (owner, 2026-12-11: "A bomb should only effect a
 	// bubble and its 8 neighbors so 9 bubbles total"). The other 40 are the same cards afterwards, where gravity leaves them
 	{
-		E.newGame('engine-bomb'); E.act({ t: 'blind' });
+		E.newGame('engine-bomb', 7); E.act({ t: 'blind' });
 		const b0 = E.view().board, id0 = b0.map((col) => col.map((c) => c.id)), key0 = new Map(b0.flat().map((c) => [c.id, c.key]));
 		const want = []; for (let x = 2; x <= 4; x++) for (let y = 2; y <= 4; y++) want.push(id0[x][y]);
 		const rb = E.act({ t: 'bomb', at: [3, 3] }), b1 = E.view().board, ev = rb.events.find((e) => e.t === 'bomb');
@@ -89,7 +91,7 @@ try {
 		A(same && below && fell && drops.length === 3 && J(drops.map((d) => [d.x, d.y])) === J([[2, 4], [2, 5], [2, 6]]) && [3, 4].every((x) => b1[x][4] === null && b1[x][5] === null && b1[x][6] === null), 'the other 40 bubbles are untouched: 4 columns do not move at all, the bubbles under the blast stay, the 2 above it in each column fall by 3; the 3 spare cards drop into the top of the leftmost of those columns, and the 6 cells left stay empty', [same, below, fell, drops.length]);
 		const after = new Map(b1.flat().filter(Boolean).map((c) => [c.id, c]));
 		A(others.length === 40 && others.every((id) => after.has(id) && after.get(id).key === key0.get(id) && !after.get(id).debuff && !after.get(id).enh) && E.view().discard === 9 && E.view().deck === 0 && !want.some((id) => after.has(id)), 'each of those 40 is the same card as before, on the board, unchanged (none was discarded, and the bubble the engine holds aside while the Bomb goes off is back in its own cell); the 9 bombed are in the discard pile, not on the board');
-		E.newGame('engine-bomb2'); E.act({ t: 'blind' });
+		E.newGame('engine-bomb2', 7); E.act({ t: 'blind' });
 		const edge = E.act({ t: 'bomb', at: [0, 3] }).events.find((e) => e.t === 'bomb').cells.length, corner = E.act({ t: 'bomb', at: [6, 6] }).events.find((e) => e.t === 'bomb').cells.length;
 		A(edge === 6 && corner === 4, 'at an edge a bubble has 5 neighbours and in a corner 3, so a Bomb there clears 6 and 4');
 	}
@@ -97,7 +99,7 @@ try {
 	// ---------- GONE FOR THE BLIND, BACK FOR THE NEXT (owner, 2026-12-11: "if it gets destroyed it is gone for the round it is ok for
 	// the board to not be full")
 	{
-		E.newGame('engine-gone'); E.act({ t: 'blind' });
+		E.newGame('engine-gone', 7); E.act({ t: 'blind' });
 		const first = E.view().board.flat().map((c) => c.id);
 		E.act({ t: 'pop', path: [[0, 0], [1, 0], [2, 0]] }); E.act({ t: 'pop', path: [[4, 0], [5, 0]] });
 		let w = E.view();
@@ -112,7 +114,7 @@ try {
 		const lr = E.act({ t: 'pop', path: [[0, 0]] }); w = E.view();
 		A(!!lone && alone && n0 > 1 && lr.ok && w.phase === 'play' && w.hands === h0 - 1 && w.last.hand === 'High Card' && w.last.total === 5 + chipsOf(lone) && flat(w).length === n0 - 1 && !flat(w).some((c) => c.debuff), 'a bubble with nothing touching it is still a chain of 1: it scores, a hand is used, the blind goes on, and no other bubble is changed by it', [alone, n0, lr.error, w.phase, w.last]);
 		// the next blind: every card is back
-		E.newGame('engine-gone2'); E.act({ t: 'blind' }); easyBlind();
+		E.newGame('engine-gone2', 7); E.act({ t: 'blind' }); easyBlind();
 		const ids1 = E.view().board.flat().map((c) => c.key).sort();
 		E.act({ t: 'bomb', at: [3, 3] }); E.act({ t: 'pop', path: [[0, 0]] }); E.act({ t: 'cash' }); E.act({ t: 'next' }); E.act({ t: 'blind' });
 		w = E.view();
@@ -120,7 +122,7 @@ try {
 	}
 
 	// ---------- a blind is lost when the hands run out
-	v = E.newGame('engine-3'); E.act({ t: 'blind' });
+	v = E.newGame('engine-3', 7); E.act({ t: 'blind' });
 	for (let i = 0; i < 4; i++) r = E.act({ t: 'pop', path: [[i, 6]] });
 	v = E.view();
 	A(v.phase === 'lost' && v.hands === 0 && v.score < v.blind.chips && !E.act({ t: 'blind' }).ok && v.stars === 0 && /Out on ante 1/.test(E.label()), 'four single bubbles do not reach 300: the hands run out, the run is over, and it is worth no stars', [v.phase, v.score, E.label()]);
@@ -147,7 +149,7 @@ try {
 
 	// ---------- a whole run: 24 blinds, the stars, the win (targets lowered by the test; a boss keeps its own rule)
 	{
-		v = E.newGame('engine-5'); let steps = 0, shops = 0, bosses = 0;
+		v = E.newGame('engine-5', 7); let steps = 0, shops = 0, bosses = 0;
 		for (; steps < 600 && v.phase !== 'won' && v.phase !== 'lost'; steps++) {
 			if (v.phase === 'blind') { E.act({ t: 'blind' }); easyBlind(); if (E.view().blind.boss) bosses++; }
 			else if (v.phase === 'play') { const p = pairOn(v) || [[3, 3]]; if (!E.act({ t: 'pop', path: p }).ok) E.act({ t: 'pop', path: [[3, 3], [3, 4], [3, 5], [4, 5], [4, 4]] }); }
@@ -162,10 +164,10 @@ try {
 
 	// ---------- a run is its seed and its actions: replayed exactly
 	{
-		v = E.newGame('engine-6'); E.act({ t: 'blind' });
+		v = E.newGame('engine-6', 7); E.act({ t: 'blind' });
 		E.act({ t: 'magnet', a: [1, 1], b: [2, 2] }); E.act({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }); E.act({ t: 'bomb', at: [5, 5] }); E.act({ t: 'pop', path: pairOn(E.view()) || [[6, 6]] });
 		const end = E.view(), rec = E.recipe();
-		A(/^[A-Za-z0-9_-]+$/.test(rec.acts) && rec.seed === 'engine-6' && rec.acts.startsWith('v' + 'ABCDEFGHIJKLMNOP'[E.RULES_REV] + 'B') && rec.rev === E.RULES_REV && E.decode(rec.acts).rev === E.RULES_REV && E.decode(rec.acts).length === 5 && J(E.decode(rec.acts)[2]) === J({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }), 'a run\'s record is its seed and one short text of its actions', rec);
+		A(/^[A-Za-z0-9_-]+$/.test(rec.acts) && rec.seed === 'engine-6' && rec.acts.startsWith('vHB') && rec.rev === 7 && E.decode(rec.acts).rev === 7 && E.decode(rec.acts).length === 5 && J(E.decode(rec.acts)[2]) === J({ t: 'pop', path: [[0, 0], [1, 1], [2, 2]] }), 'a run\'s record is its seed and one short text of its actions', rec);
 		const again = E.replay(rec.seed, rec.acts), part = E.replay(rec.seed, rec.acts, 2);
 		A(J(again) === J(end) && part.n === 2 && part.hands === 4 && part.tools === 2, 'replayed from its record, the run is the same to the last bubble; replayed part of the way, it is the run as it was then');
 		const other = E.replay('engine-7', rec.acts);
@@ -174,7 +176,7 @@ try {
 	}
 	// ---------- what a spectator is sent
 	{
-		v = E.newGame('engine-8'); E.act({ t: 'blind' }); v = E.view();
+		v = E.newGame('engine-8', 7); E.act({ t: 'blind' }); v = E.view();
 		const text = J(v);
 		A(!('seed' in v) && !/engine-8/.test(text) && typeof v.deck === 'number' && v.board.flat().every((c) => c && c.key && c.rank && c.suit), 'the view (what the page draws and a spectator is sent) has every bubble on the board and how many cards are off it, but neither the seed nor the draw pile\'s order');
 	}
