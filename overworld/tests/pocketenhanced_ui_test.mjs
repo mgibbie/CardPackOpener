@@ -299,7 +299,7 @@ try {
 		await shot('6_over');
 		{	// a finished match pays stars (200 for a win, 100 otherwise: a pack costs 100), and no packs
 			const paid = await page.evaluate(() => { const v = window.__pocket.view(), c = window.__pocket.collection(); return { packs: c.packs, stars: window.__pocket.stars(), won: v.over.winner === 0, shown: document.querySelector('.pe-earned')?.textContent || '', btn: !!document.querySelector('[data-k="packs"]') }; });
-			A(paid.packs === 0 && paid.stars === (paid.won ? 200 : 100) && paid.shown === `+${paid.won ? 200 : 100} ★` && paid.btn, `[${name}] finishing the match pays stars, and says so`, paid);
+			A(paid.packs === 0 && paid.stars === 0 && paid.shown === '' && paid.btn, `[${name}] finishing the match pays a guest no stars (they are earned on the account)`, paid);
 		}
 
 		// ---------- the replay ----------
@@ -336,7 +336,7 @@ try {
 		const few = await col();
 		await page.evaluate(() => { window.__pocket.earnStars(500 - window.__pocket.stars()); });   // (five packs' worth: the first five Charizard packs below are the ones a new player starts with, the next five are bought)
 		const c0 = await col();
-		A(few.packs === 0 && few.own === 5 && few.ownAll === 175 && few.stars >= 100 && few.stars <= 200 && c0.stars === 500 && c0.n === 100 && c0.opened === 0, `[${name}] the player holds five packs of each booster, the stars their match paid, and their cards`, [few, c0]);
+		A(few.packs === 0 && few.own === 5 && few.ownAll === 175 && few.stars === 0 && c0.stars === 500 && c0.n === 100 && c0.opened === 0, `[${name}] the player holds five packs of each booster, no stars from their match (a guest), and their cards`, [few, c0]);
 		A(await page.evaluate(() => /175 packs/.test(document.querySelector('[data-k="packs"]').textContent)), `[${name}] the menu says how many packs are in hand`);
 		A(await press(T('packs'), () => document.querySelectorAll('.pe-pack').length === 35 && [...document.querySelectorAll('.pe-pack .n5')].every(e => e.textContent === '×5 in hand')), `[${name}] Open packs offers the thirty-five boosters of the twenty-four sets and three promo series, five of each in hand`);
 		A(await press(T('packC'), () => !!document.querySelector('.modal:last-child .pe-sealed') && !!document.querySelector('.modal:last-child .pe-ring') && !document.querySelector('.pe-pull')) && (await col()).opened === 0 && (await col()).own === 5, `[${name}] choosing a booster shows its sealed pack beside the ring: nothing is opened or spent yet`);
@@ -440,7 +440,7 @@ try {
 		await page.evaluate(() => { const P = window.__pocket; P.fast(true); P.engine.apply(P.state(), { t: 'concede', seat: 1 }); P.refresh(); });
 		await page.waitForFunction(() => /You win/.test([...document.querySelectorAll('.modal-title')].pop()?.textContent || ''), { timeout: 10000 });
 		const won = await page.evaluate(() => { const P = window.__pocket; return { text: [...document.querySelectorAll('.modal:last-child .pe-task')].map(e => e.textContent), earned: document.querySelector('.pe-solo-earned')?.textContent || '', solo: P.solo(), packs: P.collection().packs, stars: P.stars(), again: !!document.querySelector('.modal:last-child [data-k="sagain"]') }; });
-		A(/First clear/.test(won.text[0]) && won.text.length === 4 && won.earned === '+100 ★ for the battle' && won.solo.cleared['A1:b1'] === 1 && won.solo.paid['c:A1:b1'] === 1 && won.packs === begun.packs && won.stars >= 100 && won.again, '[solo] a won battle is cleared, lists its tasks, and pays its first clear in stars (a pack\'s worth)', won);
+		A(/First clear/.test(won.text[0]) && won.text.length === 4 && won.earned === 'sign in to earn 100 ★ for the battle' && won.solo.cleared['A1:b1'] === 1 && won.solo.paid['c:A1:b1'] === 1 && won.packs === begun.packs && won.again, '[solo] a won battle is cleared and lists its tasks; its first clear is worth a pack in stars, which a guest is told to sign in to earn', won);
 		await click('solo');
 		A(await page.evaluate(() => /^✓/.test(document.querySelector('[data-k="sbA1:b1"]')?.textContent || '') && /1\/7/.test(document.querySelector('[data-k="st0"]')?.textContent || '')), '[solo] back in Solo battles the battle is ticked and the tier counts it');
 		// the same battle again pays nothing more
@@ -462,7 +462,7 @@ try {
 		const due = await page.evaluate(() => ({ can: +document.querySelector('.pe-canbuild')?.textContent, claim: document.querySelector('[data-k="mclaim"]')?.textContent || '', add: !!document.querySelector('[data-k="mat:machamp-ex-deck-genetic-apex"]') }));
 		await click('mclaim');
 		const after = await page.evaluate(() => ({ packs: window.__pocket.collection().packs, stars: window.__pocket.stars(), bits: window.__pocket.solo().missions['t:machamp-ex-deck-genetic-apex'], claim: !!document.querySelector('[data-k="mclaim"]') }));
-		A(due.can >= 1 && /^Claim [\d,]+ ★$/.test(due.claim) && due.add && after.bits === 3 && after.stars === claimed + +due.claim.replace(/\D/g, '') && after.packs === 0 && !after.claim, '[solo] owning a deck\'s cards lets its missions be claimed once, and the deck added to yours', { due, after, claimed });
+		A(due.can >= 1 && /^Claim [\d,]+ ★$/.test(due.claim) && due.add && after.stars === claimed && after.packs === 0 && after.claim, '[solo] owning a deck\'s cards makes its missions claimable; a guest pressing Claim is told to sign in and the claim stays', { due, after, claimed });
 		// the computer players draw their decks from the ready-made decks and Pocket's own
 		const rivals = await page.evaluate(async () => {
 			const P = window.__pocket, { STARTERS, starterDeck } = await import('/pocketenhanced/js/decks.js'), { THEME_DECKS } = await import('/pocketenhanced/js/data/theme_decks.js');
@@ -575,7 +575,7 @@ try {
 			const d2 = await page.evaluate(() => ({ rows: document.querySelectorAll('.modal:last-child .pe-task.done').length, claim: document.querySelector('.modal:last-child [data-k="dclaim"]')?.textContent || '', rec: document.querySelector('.pe-record')?.textContent || '' }));
 			await click('dclaim'); await sleep(200);
 			const d3 = await page.evaluate(() => ({ packs: window.__pocket.collection().packs, stars: window.__pocket.stars(), claim: !!document.querySelector('.modal:last-child [data-k="dclaim"]'), paid: document.querySelectorAll('.modal:last-child .pe-task.done .money').length }));
-			A(d2.rows === 3 && /Claim 300 ★/.test(d2.claim) && /Your record on this device/.test(d2.rec) && d3.stars === d0.stars + 300 && d3.packs === d0.packs && !d3.claim && d3.paid === 3, '[daily] the screen lists the three with their counts and the record; Claim pays 300 stars (a pack each), once', { d2, d3 });
+			A(d2.rows === 3 && /Claim 300 ★/.test(d2.claim) && /Your record on this device/.test(d2.rec) && d3.stars === d0.stars && d3.packs === d0.packs && d3.claim && d3.paid === 0, '[daily] the screen lists the three with their counts and the record; a guest pressing Claim (300 stars) is told to sign in, and the claim stays', { d2, d3 });
 			await page.evaluate(() => window.__pocket.menu()); await click('replays');
 			A(await page.evaluate(() => /Your record on this device: \d+ won/.test(document.querySelector('.modal:last-child .pe-record')?.textContent || '')), '[daily] the Replays screen shows the record too');
 			await page.evaluate(() => window.__pocket.menu());
@@ -652,14 +652,14 @@ try {
 		{
 			await page.evaluate(() => window.__pocket.menu()); await click('packs');
 			const i0 = await page.evaluate(() => ({ row: document.querySelector('.pe-inbox')?.textContent || '', btn: document.querySelector('.modal:last-child [data-k="inbox"]')?.disabled, now: window.__pocket.inbox(), packs: window.__pocket.collection().packs, stars: window.__pocket.stars() }));
-			A(/^0 ★ waiting/.test(i0.row) && /next in 1[12] h/.test(i0.row) && /100 ★ arrive every 12 hours/.test(i0.row) && /up to 120 times/.test(i0.row) && /Kept on this device/.test(i0.row) && i0.btn === true && i0.now.inbox === 0, '[inbox] Open packs shows the free stars that arrive with time: none yet, the next in 12 hours, nothing to collect', i0);
+			A(/^0 ★ waiting/.test(i0.row) && /next in 1[12] h/.test(i0.row) && /100 ★ arrive every 12 hours/.test(i0.row) && /up to 120 times/.test(i0.row) && /Sign in to collect them/.test(i0.row) && i0.btn === true && i0.now.inbox === 0, '[inbox] Open packs shows the free stars that arrive with time: none yet, the next in 12 hours, nothing to collect', i0);
 			// 25 hours later (the device's note of when its timer began is moved back)
 			await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('magepunk_pocket_prefs_v1')); p.inbox = { base: Date.now() - 25 * 3600 * 1000, inbox: 0 }; localStorage.setItem('magepunk_pocket_prefs_v1', JSON.stringify(p)); window.__pocket.menu(); }); await click('packs');
 			const i1 = await page.evaluate(() => ({ row: document.querySelector('.pe-inbox')?.textContent || '', btn: document.querySelector('.modal:last-child [data-k="inbox"]')?.disabled }));
 			A(/^200 ★ waiting/.test(i1.row) && /next in 1[01] h/.test(i1.row) && i1.btn === false, "[inbox] 25 hours later two packs' worth of stars are waiting, and the third is 11 hours off", i1);
 			await click('inbox'); await sleep(200);
 			const i2 = await page.evaluate(() => ({ row: document.querySelector('.pe-inbox')?.textContent || '', btn: document.querySelector('.modal:last-child [data-k="inbox"]')?.disabled, packs: window.__pocket.collection().packs, stars: window.__pocket.stars() }));
-			A(i2.stars === i0.stars + 200 && i2.packs === i0.packs && /^0 ★ waiting/.test(i2.row) && /next in 1[01] h/.test(i2.row) && i2.btn === true, '[inbox] Collect adds them to the wallet, once, and the wait carries on', i2);
+			A(i2.stars === i0.stars && i2.packs === i0.packs && /^200 ★ waiting/.test(i2.row) && /Sign in to collect them/.test(i2.row) && i2.btn === false, '[inbox] a guest pressing Collect is told to sign in: the stars stay waiting', i2);
 			// a solo battle's tasks beside the commands
 			const sid = await page.evaluate(async () => { const { SOLO_SETS } = await import('/pocketenhanced/js/data/solo_battles.js'); const b = SOLO_SETS[0].tiers[0].battles.find(x => x.tasks.length >= 2); window.__pocket.fast(true); window.__pocket.startSolo(b.id); return b.id; });
 			await page.waitForFunction(() => !!window.__pocket.view() && !!document.querySelector('.pe-livetasks'), { timeout: 10000 }).catch(() => null);

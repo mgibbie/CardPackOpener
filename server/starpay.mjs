@@ -246,6 +246,21 @@ const descentEarn = async ({ body, store, username, now, sign }) => {
 const dayOf = (row, game, today) => { const x = row && row.day && row.day[game]; return x && x.d === today ? num(x.n) : 0; };
 
 /** The games that are paid here, and how each one's result is checked. (One entry per game, as each is moved over.) */
+// POCKET ENHANCED (capped). What it earns is reported by kind, each claim under its own key (paid once a key), within
+// what one claim of that kind can be worth and what that kind can pay in a day, and POCKET_DAY in all. (The timed
+// inbox is not here: the server keeps it itself and pays it in pkinbox-claim, server/pocket_trade.mjs.)
+//   kind: [the most for one claim, the most in a day]
+export const POCKET = Object.freeze({ match: [200, 3000], daily: [300, 300], set: [2000, 4000], mission: [2000, 4000], solo: [1000, 5000], draft: [600, 1800], event: [100, 300], trainer: [300, 1500], refund: [2000, 2000] });
+export const POCKET_DAY = 8000;
+const pocketEarn = async ({ body, store, username, now }) => {
+	const no = (error, status = 400) => ({ error, status }), kind = String((body && body.kind) || ''), key = String((body && body.key) || ''), lim = Object.prototype.hasOwnProperty.call(POCKET, kind) ? POCKET[kind] : null;
+	if (!lim || !/^[A-Za-z0-9:_.-]{6,80}$/.test(key)) return no('that is not a result of that game');
+	const said = +(body && body.stars);
+	if (!Number.isInteger(said) || said < 0 || said > lim[0]) return no('that is not a result of that game');
+	const today = Math.floor(now / DAY), row = await store.get('starpay:' + username), hadKind = dayOf(row, 'pk' + kind, today), hadAll = dayOf(row, 'pocket', today);
+	const stars = Math.max(0, Math.min(said, lim[1] - hadKind, POCKET_DAY - hadAll));
+	return { run: kind + ':' + key, stars, change: (r) => { r.day = { ...(r.day || {}), ['pk' + kind]: { d: today, n: dayOf(r, 'pk' + kind, today) + stars }, pocket: { d: today, n: dayOf(r, 'pocket', today) + stars } }; } };
+};
 // b333ps (capped, as Descent is: a day is driven in a 3D city, which the server does not play). A day is begun with a
 // ticket; on sleeping it reports its stars ($10 of the day is one), and is paid once, within a day's most, 5 + 6 a
 // minute since the ticket, and DAY_MAX a real day.
@@ -261,7 +276,7 @@ const b333psEarn = async ({ body, store, username, now, sign }) => {
 	const stars = Math.max(0, Math.min(said, B333PS.FLOOR + Math.floor(Math.max(0, age) / 60_000) * B333PS.PER_MIN, B333PS.DAY_MAX - had));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), b333ps: { d: today, n: dayOf(row, 'b333ps', today) + stars } }; } };
 };
-const GAMES = Object.freeze({ b333ps: b333psEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
+const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), ...Object.fromEntries(Object.keys(SOLO_CAPPED).map((g) => [g, cappedEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
