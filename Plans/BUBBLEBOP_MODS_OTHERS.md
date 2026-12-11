@@ -17,6 +17,8 @@ last column says what is open).
 ## The owner's calls (2026-12-11)
 
 1. **Decks**: New Run gets a deck picker, with Balatro's decks and the decks of the mods that are on.
+   **Built** (rules revision 15, Plans/BUBBLEBOP_PLAN.md 7c): Balatro's decks earn stars, all are open, the Red Deck is
+   the default. A mod's decks join the picker when the mod is in the Mods menu and on.
 2. **"Draw N cards"** on any card: **+N chain length** for your next chain (as Cottonee and Minccino).
 3. **Rollout**: the ten mods with nothing open go in first (Risk of Jesters, Milatro, Mika's, Olympus, Inscrybed, Tag
    Team, Smirkeo, AltaVista, Sylvie's, AutumnMood), worded as the tables have them. More Fluff, Bunco, Reverie, Betmma
@@ -76,7 +78,7 @@ Decks, blinds, themed packs, moon planets that buff a suit, and the Bloom spectr
 
 ### Decks (4)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -130,7 +132,7 @@ Prime Time, Straight Nate, Cultist, Seal Collector, Scratch Card, Delayed Joker,
 
 ### Decks (7)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -206,7 +208,7 @@ A deck with extra joker slots and extra Negative jokers.
 
 ### Decks (1)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -281,7 +283,7 @@ Basepaul Card, Blåhaj, Clownfish, Expansion Pack, Jester, Lollipop, Lucky Charm
 
 ### Decks (3)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -378,7 +380,7 @@ Mosaic Joker, Voxel Joker, Crop Circles, Dread, Prehistoric Joker, Linocut Joker
 
 ### Decks (2)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -404,7 +406,7 @@ Dynamic Film.
 
 ### Decks (2)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|
@@ -484,7 +486,7 @@ The Standardized, The Nonstandard, Gift from the Void, Lord of the Meek, Mirage 
 
 ### Decks (9)
 
-Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.
+They join the deck picker when this mod is on (the run is then practice, as with any mod).
 
 | # | Deck | Micatro |
 |---|---|---|

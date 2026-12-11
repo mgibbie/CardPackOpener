@@ -70,7 +70,7 @@ try {
 		await t.click('.b-blind'); E.act(S, { t: 'blind' });
 		A(await waitFor(() => t.has('.bb-board'), 3000) && await t.ev(() => document.querySelectorAll('.b-bubble').length) === 49 && (await view(t)).keys === keysOf(S), 'Play this blind: the board the engine deals for that seed, 49 bubbles');
 		A(await t.ev(() => { const w = document.querySelector('.bb-board').getBoundingClientRect(); return w.bottom <= innerHeight && w.right <= innerWidth && w.width > 380 && document.querySelector('.b-bubble').getBoundingClientRect().width >= 50; }) && await t.inView('.b-pop') && await t.inView('.b-bomb'), 'the whole board and its buttons fit the window, the bubbles a good size');
-		A(await t.ev(() => { const b = document.querySelector('.b-bubble'); return /of (Spades|Hearts|Clubs|Diamonds), column \d, row \d/.test(b.getAttribute('aria-label')) && /[♠♥♣♦]/.test(b.textContent); }) && await t.ev(() => document.getElementById('bb-target').textContent === '300' && document.getElementById('bb-hands').textContent === '4' && document.querySelector('.b-bomb .bb-count').textContent === '1' && document.querySelector('.b-magnet .bb-count').textContent === '2' && document.querySelectorAll('.bb-inv .b-item').length === 2 && document.getElementById('bb-deck').textContent === '3'), 'each bubble shows its rank and suit (and says them); the panel shows the target 300, 4 hands, 3 cards in the draw pile; the inventory under the board holds 1 Bomb and 2 Magnets');
+		A(await t.ev(() => { const b = document.querySelector('.b-bubble'); return /of (Spades|Hearts|Clubs|Diamonds), column \d, row \d/.test(b.getAttribute('aria-label')) && /[♠♥♣♦]/.test(b.textContent); }) && await t.ev(() => document.getElementById('bb-target').textContent === '300' && document.getElementById('bb-hands').textContent === '4' && document.querySelector('.b-bomb .bb-count').textContent === '2' && document.querySelector('.b-magnet .bb-count').textContent === '2' && document.querySelectorAll('.bb-inv .b-item').length === 2 && document.getElementById('bb-deck').textContent === '3'), 'each bubble shows its rank and suit (and says them); the panel shows the target 300, 4 hands, 3 cards in the draw pile; the inventory under the board holds 2 Bombs (the Red Deck gives one more) and 2 Magnets');
 		// a path drawn with the mouse: a diagonal, then on; nothing is played by drawing
 		await mouseDrag(t, [[1, 1], [2, 2], [3, 2], [4, 3]]);
 		let tb = await table(t), v0 = await view(t);
@@ -103,13 +103,13 @@ try {
 		A((await table(t)).tool === 'magnet' && await t.ev(() => /Magnet: pick two/.test(document.querySelector('.bb-say').textContent) && document.querySelector('.b-magnet').getAttribute('aria-pressed') === 'true' && document.querySelector('.bb-board').classList.contains('item-magnet') && /magnet|%F0%9F%A7%B2|🧲/i.test(getComputedStyle(document.querySelector('.bb-board')).cursor)), 'Magnet: its slot is on, the pointer over the board is the Magnet, and the line says what to do');
 		await tapCell(t, [0, 0]); await tapCell(t, [1, 1]); E.act(S, { t: 'magnet', a: [0, 0], b: [1, 1] });
 		v = await view(t);
-		A(v.keys === keysOf(S) && v.items === 'bomb1,magnet1' && v.hands === E.view(S).hands && (await table(t)).tool === '' && await t.ev(() => document.querySelector('.b-magnet .bb-count').textContent === '1' && !document.querySelector('.bb-board').classList.contains('has-item')), 'two bubbles that touch are swapped for a Magnet (1 left in its slot), and the pointer is itself again');
+		A(v.keys === keysOf(S) && v.items === 'bomb2,magnet1' && v.hands === E.view(S).hands && (await table(t)).tool === '' && await t.ev(() => document.querySelector('.b-magnet .bb-count').textContent === '1' && !document.querySelector('.bb-board').classList.contains('has-item')), 'two bubbles that touch are swapped for a Magnet (1 left in its slot), and the pointer is itself again');
 		await t.click('.b-bomb');
 		{ const p = await xy(t, [3, 3]); await t.page.mouse.move(p[0], p[1]); await sleep(80); }
 		A(await t.ev(() => document.querySelector('.bb-board').classList.contains('item-bomb') && document.querySelectorAll('.bb-cell.is-blast').length === 9 && document.querySelector('.bb-cell[data-x="3"][data-y="3"]').classList.contains('is-blast')), 'Bomb: the pointer is the Bomb, and the 9 bubbles it would clear are shown under it');
 		await tapCell(t, [1, 1]); E.act(S, { t: 'bomb', at: [1, 1] });
 		v = await view(t);
-		A(v.keys === keysOf(S) && v.items === 'bomb0,magnet1' && await t.ev(() => document.querySelector('.b-bomb').disabled && document.querySelector('.b-bomb .bb-count').textContent === '0') && v.count === E.view(S).board.flat().filter(Boolean).length && v.discard === E.view(S).discard, 'Bomb: the bubble clicked and the 8 around it are gone; that was the one Bomb, and its slot is empty (the board is the engine\'s)', [v.count, v.discard]);
+		A(v.keys === keysOf(S) && v.items === 'bomb1,magnet1' && await t.ev(() => !document.querySelector('.b-bomb').disabled && document.querySelector('.b-bomb .bb-count').textContent === '1') && v.count === E.view(S).board.flat().filter(Boolean).length && v.discard === E.view(S).discard, 'Bomb: the bubble clicked and the 8 around it are gone; one Bomb is left in its slot (the board is the engine\'s)', [v.count, v.discard]);
 		A(t.errors.length === 0, 'no page errors', t.errors.slice(0, 3));
 		await t.close();
 	}
@@ -134,11 +134,11 @@ try {
 		await t.press('context', how); const first = (await table(t)).tool; await t.press('context', how);
 		A(first === 'bomb' && (await table(t)).tool === 'magnet', `${tag}: the inventory's button steps through the items: the Bomb, then the Magnet`);
 		await walk(t, how, [0, 6]); await t.press('confirm', how); await walk(t, how, [1, 5]); await t.press('confirm', how); E.act(S, { t: 'magnet', a: [0, 6], b: [1, 5] });
-		A((await view(t)).keys === keysOf(S) && (await view(t)).items === 'bomb1,magnet1', `${tag}: two confirms swap two touching bubbles (a Magnet is used)`);
+		A((await view(t)).keys === keysOf(S) && (await view(t)).items === 'bomb2,magnet1', `${tag}: two confirms swap two touching bubbles (a Magnet is used)`);
 		await t.press('context', how);
 		A((await table(t)).tool === 'bomb', `${tag}: the button again: the Bomb`);
 		await walk(t, how, [5, 1]); await t.press('confirm', how); E.act(S, { t: 'bomb', at: [5, 1] });
-		A((await view(t)).keys === keysOf(S) && (await view(t)).items === 'bomb0,magnet1', `${tag}: confirm drops the Bomb on the cursor`);
+		A((await view(t)).keys === keysOf(S) && (await view(t)).items === 'bomb1,magnet1', `${tag}: confirm drops the Bomb on the cursor`);
 		// the blind, beaten by paths drawn with this control alone
 		let pops = 0;
 		for (let i = 0; i < 6 && (await view(t)).phase === 'play'; i++) {

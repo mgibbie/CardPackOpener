@@ -11,7 +11,7 @@ import { step, nodeHook } from './bubblebop_lib.mjs';
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 700) : '')); } };
 const G = () => Eng._G();
-const toShop = (seed = 'vo-1', rich = 0, rev) => { const S = E.create(seed, rev), H = nodeHook(E, S); for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } if (rich) G().GAME.dollars = rich; return S; };
+const toShop = (seed = 'vo-1', rich = 0, rev) => { const S = E.create(seed, rev || 14), H = nodeHook(E, S); for (let i = 0; i < 40 && step(H, 'best') !== 'shop'; i++) { /* the Small Blind */ } if (rich) G().GAME.dollars = rich; return S; };
 /** Put a voucher of the test's choosing on the shop's shelf (in place of what was there), and buy it. */
 const redeem = (S, key) => { for (const c of G().shop_vouchers.cards.slice()) { G().shop_vouchers.remove_card(c); } const c = create_card('Voucher', G().shop_vouchers, null, null, null, null, key); G().shop_vouchers.emplace(c); E_MANAGER.flush(); G().GAME.dollars = Math.max(G().GAME.dollars, 99); const item = E.view(S).vouchers[0]; return { r: E.act(S, { t: 'voucher', i: 0 }), item }; };
 const nextBlind = (S) => { E.act(S, { t: 'next' }); E.act(S, { t: 'blind' }); return E.view(S); };

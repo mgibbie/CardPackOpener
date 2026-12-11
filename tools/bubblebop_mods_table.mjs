@@ -79,7 +79,7 @@ function section(m, all) {
 	if (same.length) out.push(`### Jokers that are the same on the board (${same.length})`, '', same.map((r) => r.name).join(', ') + '.', '');
 	if (cneed.length) out.push(`### Other cards the board changes (${cneed.length})`, '', head, ...cneed.map(row), '');
 	if (csame.length) { const by = {}; for (const r of csame) (by[OTHER_SETS[r.set] || r.set] = by[OTHER_SETS[r.set] || r.set] || []).push(r.name); out.push(`### Other cards that are the same on the board (${csame.length})`, '', ...Object.entries(by).map(([k, v]) => `**${k}** (${v.length}): ${[...new Set(v)].join(', ')}.`), ''); }
-	if (decks.length) out.push(`### Decks (${decks.length})`, '', 'Bubblebop has no choice of deck yet, so these are not in a run until the owner rules on decks.', '', '| # | Deck | Micatro |\n|---|---|---|', ...decks.map((r, i) => `| ${i + 1} | ${r.name} | ${r.text} |`), '');
+	if (decks.length) out.push(`### Decks (${decks.length})`, '', 'They join the deck picker when this mod is on (the run is then practice, as with any mod).', '', '| # | Deck | Micatro |\n|---|---|---|', ...decks.map((r, i) => `| ${i + 1} | ${r.name} | ${r.text} |`), '');
 	return out.join('\n');
 }
 export async function others() {

@@ -22,7 +22,7 @@ const OUT = path.join(ROOT, 'bubblebop/js/jokers.js');
 export const LIVE_BATCH = 7;
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER (engine.js RULES_REV, written at the head of its record): the batch that was
 // live under each revision. A new batch is a new revision: add it here, and raise RULES_REV to it.
-const REV_BATCH = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7 };
+const REV_BATCH = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6, 10: 7, 11: 7, 12: 7, 13: 7, 14: 7, 15: 7 };
 const WAIT = new Set([]);
 const WITH_TAGS = new Set(['Diet Cola', 'Throwback']);
 const WITH_SPECTRALS = new Set(['Sixth Sense', 'Seance', 'Perkeo']);

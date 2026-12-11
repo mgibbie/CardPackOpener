@@ -61,7 +61,7 @@ try {
 		const js = E.view(S).jokers;
 		A(/^\+1 Bomb Gains \+1 Mult if hand is played when 0 Bombs left/.test(js[0].text) && /^\+1 chain length Earn \$1 for each .* in the ring/.test(js[1].text) && js.every((j) => j.mod === 'pokermon'), 'Charmander and Bulbasaur read in the board\'s words: ' + js[0].text, js.map((j) => j.text));
 		E.act(S, { t: 'blind' });
-		A(E.view(S).items[0].left === 2 && E.view(S).chainMax === 6, 'and play by them: Charmander\'s +1 discard is a second Bomb, Bulbasaur\'s +1 hand size a chain of 6');
+		A(E.view(S).items[0].left === 3 && E.view(S).chainMax === 6, 'and play by them: Charmander\'s +1 discard is one more Bomb (3, with the Red Deck\'s), Bulbasaur\'s +1 hand size a chain of 6');
 		const cat = E.modCatalog('pokermon');
 		A(cat.length === Eng.modCards('pokermon').length && cat.every((c) => c.key && c.name && c.set) && cat.find((c) => c.key === 'j_poke_charmander').text.startsWith('+1 Bomb') && new Set(cat.map((c) => c.set)).has('Item') && cat.filter((c) => c.set === 'Joker').every((c) => c.text.length > 3), 'the Mods menu\'s catalogue of Pokermon: ' + cat.length + ' cards (jokers, Items, Energy, ...), each with its name and its words for the board', cat.filter((c) => c.set === 'Joker' && c.text.length <= 3).slice(0, 3));
 		A(E.replay(S.seed, S.acts) !== null, '(reading the catalogue does not lose the run in hand: it is rebuilt from its record)');
