@@ -327,10 +327,10 @@ try {
 	// map's battle again, plays the record and pays what it works out
 	{
 		const before = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:alice'), by0 = before ? (JSON.parse(before.value).by.tactica || 0) : 0;
-		const fought = await alice.E(async () => {
+		const winMap = async (mapId) => {
 			const T = window.__poketactica, P = T.P, B = T.B;
 			const idle = () => new Promise((r) => { const k = () => (!P.busy ? r() : setTimeout(k, 30)); k(); });
-			T.start({ kind: 'map', id: 'c1-1' }); await idle();
+			T.start({ kind: 'map', id: mapId }); await idle();
 			const go = async (a) => { const r = T.act(a); await idle(); return r && r.ok; };
 			for (let turn = 0; turn < 40 && !P.S.over; turn++) {
 				for (const u of P.S.units.filter((x) => x.side === 'p' && x.hp > 0 && x.x == null)) if (!B.unitAt(P.S, P.S.map.base.x, P.S.map.base.y)) await go({ t: 'deploy', uid: u.uid });
@@ -345,12 +345,28 @@ try {
 				if (!P.S.over) await go({ t: 'end' });
 			}
 			return { over: P.S.over, acts: P.actions.length };
-		});
+		};
+		const fought = await alice.E(winMap, 'c1-1');
 		A(fought.over === 'won' && fought.acts > 3, 'alice wins the first Story map, played for real (' + fought.acts + ' actions)', JSON.stringify(fought));
 		const got = await waitFor(() => alice.E(() => { const p = window.__poketactica.pay(); return !!p && p.report === window.__poketactica.P.report && p.state === 'paid'; }), 15000);
 		const pd = await alice.E(() => { const p = window.__poketactica.pay() || {}; return { worth: p.worth, paid: p.paid, state: p.state, why: p.why, first: !!(window.__poketactica.P.report && window.__poketactica.P.report.first) }; });
 		const after = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:alice'), sp = after ? JSON.parse(after.value) : null;
 		A(got && pd.first && pd.worth >= 20 && pd.paid === pd.worth && sp && sp.by.tactica - by0 === pd.paid && (sp.once || []).includes('tactica:map:c1-1') && !sp.unv, 'stars: the server refereed it (the map\'s battle built again, the record replayed) and paid the same ' + pd.worth + ' stars the page worked out: the first clear and the Bonus Gauge; the account remembers the first clear', JSON.stringify([pd, sp && sp.by, sp && sp.once, sp && sp.unv]));
+		// A GUEST'S FIRST CLEAR WAITS FOR THE ACCOUNT (owner, 2026-12-10: "Pay on sign-in"). A guest wins the first Story map: no stars,
+		// and the battle's record is kept on the device. The same browser then signs in as bob: the record is sent, the server
+		// referees it, and the first clear is paid (the Bonus Gauge of a guest's battle is not)
+		const g = await open(null, '/poketactica/', FIGS);
+		const gw = await g.E(winMap, 'c1-1');
+		const kept = await waitFor(() => g.E(() => window.__poketactica.owed().length === 1), 8000);
+		const owed = await g.E(() => ({ n: window.__poketactica.owed().length, stars: (window.__poketactica.owed()[0] || {}).stars, what: (window.__poketactica.owed()[0] || {}).what, wallet: window.__poketactica.wallet(), pay: (window.__poketactica.pay() || {}).state, toast: document.getElementById('toast').textContent }));
+		A(gw.over === 'won' && kept && owed.stars >= 20 && owed.what.t === 'map' && owed.what.id === 'c1-1' && owed.wallet === 0 && owed.pay === 'guest' && /This first clear is kept: sign in and its \d+ ★ are paid/.test(owed.toast), 'a guest wins the first Story map: no stars, and its first clear (' + owed.stars + ' ★) is kept on the device with the battle\'s record, and the guest is told', JSON.stringify(owed));
+		const bobState = await stateOf('bob');
+		await g.page.evaluate((tok, st) => { localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); }, tokens.bob, bobState);
+		await g.page.reload({ waitUntil: 'domcontentloaded' }); await waitFor(() => g.page.evaluate(() => !!(window.__poketactica && window.__poketactica.ready)), 60000);
+		const sent = await waitFor(() => g.E(() => window.__poketactica.owed().length === 0), 15000);
+		const bobRow = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:bob'), bp = bobRow ? JSON.parse(bobRow.value) : null;
+		A(sent && bp && bp.by.tactica === owed.stars && (bp.once || []).includes('tactica:map:c1-1') && await g.E(() => window.__poketactica.wallet()) >= owed.stars, 'signed in on that browser as bob: the kept record is sent, the server referees it and pays the first clear (' + owed.stars + ' ★) to his account, once; nothing is left waiting', JSON.stringify([bp && bp.by, bp && bp.once]));
+		A(!g.errors.length, 'the guest page: no errors', JSON.stringify(g.errors.slice(0, 2)));
 	}
 } catch (e) { A(false, 'the run threw', e && e.stack); } finally { if (browser) await browser.close(); server.close(); }
 console.log(`${pass} passed, ${fail} failed`);

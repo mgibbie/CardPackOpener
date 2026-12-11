@@ -92,7 +92,7 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus', 'payhal', 'payivy', 'payjon', 'paykim']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
@@ -392,6 +392,12 @@ try {
 		const fl = tGenFloor('twtest', 3, data), b4 = await fought(fl, 'dgn-twtest-f3-x', 80), p4 = await claim('payjon', b4.code, { t: 'dungeon', seed: 'twtest', floor: 3 });
 		const tr = b4.S.units.find((u) => u.treasure), want4 = fl.reward.stars + b4.gauge + (tr && !tr.fled ? fl.reward.stars : 0);
 		A(b4.won && p4.status === 200 && p4.paid === want4 && p4.paid >= fl.reward.stars, `a Dungeon floor won (floor 3 of a run): replayed, and paid the floor's ${fl.reward.stars} stars and its gauge`, [b4.won, p4.paid, want4, p4.error]);
+		// A GUEST'S FIRST CLEAR, CLAIMED AFTER SIGNING IN (owner, 2026-12-10: "Pay on sign-in"): the battle a guest won is sent late.
+		// The server referees it as any battle and pays the once-only part alone: the first clear, not the gauge
+		{ const mk = tMapById('c1-2'), bk = await fought(mk, 'camp-c1-2-guest', 60), k0 = paidOut('paykim');
+			const late = await claim('paykim', bk.code, { t: 'map', id: 'c1-2', late: true }, mk.reward.stars), late2 = await claim('paykim', bk.code, { t: 'map', id: 'c1-2', late: true }, mk.reward.stars);
+			const fl2 = tGenFloor('twtest', 2, data), bf = await fought(fl2, 'dgn-twtest-f2-g', 80), lateFloor = await claim('paykim', bf.code, { t: 'dungeon', seed: 'twtest', floor: 2, late: true }, 50);
+			A(bk.won && late.status === 200 && late.paid === mk.reward.stars && late2.paid === 0 && bf.won && lateFloor.paid === 0 && paidOut('paykim') === k0 + mk.reward.stars && row('starpay:paykim').once.includes('tactica:map:c1-2'), `a battle a guest won, claimed after signing in: the first clear (${mk.reward.stars}) is paid, once, and not the Bonus Gauge (${bk.gauge}); a Dungeon floor claimed late pays nothing (nothing in it is once-only)`, [late.paid, late.error, late2.paid, lateFloor.paid, bk.gauge]); }
 		A(row('starpay:payjon').day.tactica.n === paidOut('payjon') - j0 && !row('starpay:payjon').unv, 'every one of them counts toward the day\'s limit, and none was paid unverified');
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
