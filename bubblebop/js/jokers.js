@@ -4,7 +4,7 @@
 // it says here.
 export const LIVE_BATCH = 7;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6, 10: 7, 11: 7 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 9: 6, 10: 7, 11: 7, 12: 7 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },

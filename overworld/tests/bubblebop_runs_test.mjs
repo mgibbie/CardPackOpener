@@ -8,6 +8,7 @@
 import * as E from '../../bubblebop/js/solo.js';
 import * as Eng from '../../bubblebop/js/engine.js';
 import { step, shopBuy, nodeHook } from './bubblebop_lib.mjs';
+import { get_new_boss } from '../../micatro/js/engine/core.js';
 
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 600) : '')); } };
@@ -35,6 +36,13 @@ A(bosses.size >= 4, 'the runs met boss blinds: ' + [...bosses].join(', '));
 A(differs.length === 0, 'each run\'s record replays to the same end, level and stars', differs);
 
 A(!bosses.has('The Serpent'), 'The Serpent is never rolled (owner, 2026-12-11: left out of Bubblebop)');
+// THE HOUSE IS LEFT OUT TOO (owner, 2026-12-11: "get rid of the house"): over many antes of many runs it is never the boss;
+// a run begun before revision 12 can still roll it.
+{
+	const rolled = (rev) => { const seen = new Set(); for (let k = 0; k < 40; k++) { Eng.newGame('house-' + k, rev); const g = Eng._G(); for (let a = 2; a <= 8; a++) { g.GAME.round_resets.ante = a; seen.add(get_new_boss()); } } return seen; };
+	const now = rolled(E.RULES_REV), before = rolled(11);
+	A(!now.has('bl_house') && !now.has('bl_serpent') && now.size >= 15 && before.has('bl_house') && !bosses.has('The House'), 'The House is never rolled (280 bosses rolled for antes 2 to 8 of 40 runs: ' + now.size + ' different ones, never The House); under revision 11 it still is', [[...now].length, before.has('bl_house')]);
+}
 
 // ---------------------------------------------------------------- face-down bubbles (owner, 2026-12-11)
 // A run is played to its first boss with that boss put there by the test; what the view then shows is checked.
@@ -55,6 +63,8 @@ const cellsOf = (v) => v.board.flat().filter(Boolean);
 	A(v && v.blind.name === 'The Hook' && ok && r.S.phase === 'play' && ev.taken.length === 2 && v2.discard === 3 && count(v2) === 52 && cellsOf(v2).length + v2.deck === 49, 'The Hook: a chain popped on it takes 2 bubbles of the ring with it (they are gone for the blind, not on the board as well: 1 popped + 2 taken, 52 cards in all)', [ev && ev.taken, v2 && v2.discard, v2 && count(v2)]);
 }
 {
+	// (The House is put there by the test: it is no longer rolled, but runs begun before revision 12 can meet it, and its
+	// whole-board case is the hardest for the face-down rules that The Mark, The Fish and The Wheel still use)
 	const r = toBoss('tune-0', 'bl_house'), v = r && E.view(r.S);
 	A(v && v.blind.name === 'The House' && cellsOf(v).length === 49 && cellsOf(v).every((c) => c.down && c.id < 0 && !('rank' in c) && !('suit' in c) && !('key' in c)) && !/"(rank|suit|key)"/.test(JSON.stringify(v.board)), 'The House: the whole first board is face-down, and the view says of a face-down bubble only that it is one (no rank, suit, key or card id)');
 	const pv = E.preview(r.S, [[0, 0], [1, 1], [2, 1]]);
