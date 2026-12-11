@@ -287,7 +287,9 @@ try {
 		});
 		let r = null; for (let i = 0; i < 10 && !(r && r.stars > 0); i++) r = await whole();
 		A(r && /^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(r.seed) && r.phase === 'won' && r.stars >= 100, 'stars: dave (signed in) starts a run: its seed is the server\'s; played to the end it holds Stars', JSON.stringify(r));
-		const paid = await waitFor(() => dave.page.evaluate(() => { const p = window.__pears.pay(); return !!p && p.state === 'paid'; }), 10000);
+		// (the server can answer before the end panel has opened: wait for both, then read the panel. Diagnosis, 2026-12-10: the gate once
+		// read the panel a moment too early and found no stars line; alone it passed)
+		const paid = await waitFor(() => dave.page.evaluate(() => { const p = window.__pears.pay(), e = document.querySelector('.pp-over-modal .pp-pay'); return !!p && p.state === 'paid' && !!e && e.dataset.pay === 'paid'; }), 15000);
 		const end = await dave.page.evaluate(() => ({ pay: window.__pears.pay(), wallet: window.__pears.wallet(), line: document.querySelector('.pp-over-modal .pp-pay')?.textContent, shown: document.querySelector('.pp-over-modal .pp-wallet')?.textContent }));
 		const due = r.stars, sp = any('starpay:dave'), sw = any('stars:dave');
 		A(paid && end.pay.paid === due && end.wallet === due && end.shown === String(due) && new RegExp('^\\+' + due + ' ★ paid to your account').test(end.line || ''), `stars: the server played the run again and paid ${due}; the end panel says so and shows the wallet`, JSON.stringify(end));
