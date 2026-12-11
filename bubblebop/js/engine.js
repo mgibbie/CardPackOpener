@@ -33,16 +33,20 @@
 //           { t: 'pack', i }                     buy and open the shop's booster pack i
 //           { t: 'pass' }                        skip the Small or Big Blind on offer, for its tag
 //           { t: 'page', i }                     pick Page i of the 3 offered (the blind then begins)
+//           { t: 'keep', i }                     keep card i of the open pack in your card slots (a mod's packs)
+//           (`use` and `take` may name a joker to act on: { ..., joker: its place })
 //           { t: 'cut', i }                      a Page's prize: remove card i of your deck
 //           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
-import { newRun, act as mAct, G, STATES, pokerInfo } from '../../micatro/js/engine/run.js';
+import { newRun, act as mAct, G, STATES, pokerInfo, calculate_context } from '../../micatro/js/engine/run.js';
 import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
-import { registerMod } from '../../micatro/js/mods/registry.js';
+import { registerMod, callHook } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
 import { describe, describeTag } from '../../micatro/js/engine/describe.js';
 import { describePage } from '../../micatro/js/engine/pages.js';
 import { JOKERS, liveAt } from './jokers.js';
+import { describeCenter } from '../../micatro/js/engine/describe.js';
+import { glossary } from './glossary.js';
 
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER. From revision 3 a record begins with 'v' and its revision; a record with no
 // such head is of revision 2. What a revision changes is which jokers the shop may hold (jokers.js REV_BATCH): a run
@@ -58,7 +62,9 @@ import { JOKERS, liveAt } from './jokers.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 13, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13;
+export const RULES_REV = 14, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14;
+//  14: MODS (Plans/BUBBLEBOP_MODS_PLAN.md, stage 2): a run may be begun with Micatro's mods. Its record's head names
+//      them and the cards switched off in each. A card may be used on a joker, or on bubbles picked; a pack card kept.
 //  13: A RUN CARRIES ITS SWITCHES (Plans/BUBBLEBOP_MODS_PLAN.md): after its revision, the head of a record has one
 //      character of switches. The first: PAGES, Micatro's rule (after a blind is taken, 1 of 3 Pages must be picked: a
 //      kind of card gets an effect for that round, the blind's target shifts, and there may be a prize).
@@ -142,7 +148,13 @@ export const CHAIN_FLOOR = 4;   // (owner, 2026-12-11: whatever cuts the hand si
 /** How many times a path may step over one bubble in a straight line: once with Shortcut (its rework for the grid). */
 export const jumps = () => (G.jokers && G.jokers.cards.some((j) => j.ability.name === 'Shortcut' && !j.debuff) ? 1 : 0);
 const held = (name) => G.jokers.cards.filter((j) => j.ability.name === name && !j.debuff);
-export const chainMax = () => Math.max(CHAIN_FLOOR, G.hand.config.card_limit - 3);
+/**
+ * THE OWNER'S RULING ON "DRAWS 1 EXTRA CARD" (2026-12-11): +1 chain length instead. Cottonee ("the first hand drawn each
+ * round draws 1 extra card"): for the first chain of each round. Minccino ("each discard draws 1 extra card (+1 hand size until your next
+ * hand is played)"): the mod's own +1 hand size on a Bomb is that +1 chain length already; nothing is added here.
+ */
+const extraChain = () => (!R || !R.opts.mods.length || phaseNow() !== 'play' ? 0 : (G.GAME.current_round.hands_played === 0 ? G.jokers.cards.filter((j) => j.config.center.key === 'j_poke_cottonee' && !j.debuff).length : 0));
+export const chainMax = () => Math.max(CHAIN_FLOOR, G.hand.config.card_limit - 3) + extraChain();
 const toolsLeft = () => G.GAME.current_round.discards_left;
 /** How many of an item are left this blind. (Before revision 8 the items shared one pool of charges: the discards.) */
 const itemLeft = (id) => (R.rev < REV_ITEMS || id === 'bomb' ? G.GAME.current_round.discards_left | 0 : R.left[id] | 0);
@@ -150,7 +162,9 @@ const itemLeft = (id) => (R.rev < REV_ITEMS || id === 'bomb' ? G.GAME.current_ro
 const itemOwn = (id) => (R.rev < REV_ITEMS || id === 'bomb' ? G.GAME.round_resets.discards | 0 : R.stock[id] | 0);
 const handsLeft = () => G.GAME.current_round.hands_left;
 
-const PACKS = [STATES.TAROT_PACK, STATES.PLANET_PACK, STATES.SPECTRAL_PACK, STATES.STANDARD_PACK, STATES.BUFFOON_PACK];
+const PACKS = [STATES.TAROT_PACK, STATES.PLANET_PACK, STATES.SPECTRAL_PACK, STATES.STANDARD_PACK, STATES.BUFFOON_PACK, STATES.MOD_PACK, STATES.MOD_PACK_HAND];   // (the last two: a mod's own packs, without and with a hand)
+/** The packs whose cards act on cards: Balatro draws a hand for them; here a row of bubbles is dealt. */
+const ROW_PACKS = [STATES.TAROT_PACK, STATES.SPECTRAL_PACK, STATES.MOD_PACK_HAND];
 function phaseNow() {
 	if (!R) return 'none';
 	if (G.GAME.won) return 'won';
@@ -211,6 +225,10 @@ function refill(why) {
 	}
 	const drops = BD.refill(R.board, ids);
 	if (drops.length) evt({ t: 'drop', drops: drops.map((d) => ({ ...d, id: pid(d.id) })) });
+	// THE OWNER'S RULING ON "CARDS DRAWN" (2026-12-11, Plans/BUBBLEBOP_MODS_PLAN.md): a card is drawn only when its bubble
+	// DROPS IN after the deal (the opening deal of a blind does not count). The mods' jokers that count draws (Lugia, Klink,
+	// Taillow, ...) are told of the bubbles that dropped in, as Micatro tells them of a hand drawn.
+	if (R.opts.mods.length && (why === 'pop' || why === 'tool') && ids.length) { try { calculate_context({ hand_drawn: ids.map(cardOf).filter(Boolean) }); } catch (e) { /* a mod's own counter: never the board's undoing */ } }
 }
 /** Every card still on the board goes back to Micatro's deck (a blind is over). */
 function clearBoard() {
@@ -237,6 +255,47 @@ function makeShop() {
 }
 
 // ---------------------------------------------------------------- a new run
+/** The mods a run may have: Micatro's own (its internal ones aside), by id. A mod's code and data load on demand. */
+// (THE LIST IS FIXED, AND ONLY EVER ADDED TO AT ITS END: a record's head names a mod by its place here. The loader itself,
+// Micatro's mods/index.js, is NOT imported by this file: the server bundles the engine to replay runs for stars, and a
+// modded run is practice, so the server must not carry every mod's code. The page hands the loader in: modsource.js.)
+export const MOD_IDS = Object.freeze(['pokermon', 'nacho', 'pokermonplus', 'riskofjesters', 'sylviesilly', 'milatro', 'mikas', 'olympus', 'inscrybed', 'tagteam', 'smirkeo', 'altavista', 'omertadeck', 'morefluff', 'betmma', 'bunco', 'reverie', 'autumnmood', 'autumncircus']);
+let AVAILABLE = [];
+/** Hand in Micatro's list of mods and their loaders (mods/index.js AVAILABLE). Without it no mod can be loaded. */
+export function setModSource(list) { AVAILABLE = (list || []).filter((m) => MOD_IDS.includes(m.id)); }
+const loaded = new Set();
+/** Load these mods (and the ones they need). A run can only be begun, or replayed, with mods that are loaded. */
+export async function loadMods(ids) {
+	const want = []; const visit = (id) => { const m = AVAILABLE.find((x) => x.id === id); if (!m || want.includes(id)) return; (m.requires || []).forEach(visit); want.push(id); };
+	(ids || []).filter((id) => MOD_IDS.includes(id)).forEach(visit);
+	for (const id of want) if (!loaded.has(id)) { await AVAILABLE.find((x) => x.id === id).load(); loaded.add(id); }
+	return want;
+}
+export const modsLoaded = () => [...loaded];
+/** The mods the Mods menu lists: id, name, who made it, what it adds, how much it downloads, what it needs. */
+export const modList = () => AVAILABLE.map((m) => ({ id: m.id, name: m.name, by: m.by || '', description: m.description || '', size: m.size || '', requires: (m.requires || []).slice() }));
+/**
+ * A loaded mod's cards for the Mods menu: [{ key, name, set, text }], its jokers and consumables in modCards' order,
+ * in the board's words. (It begins a throwaway run to read them: the caller's run must be put back by its record.)
+ */
+export function modCatalog(id) {
+	if (!loaded.has(id)) return [];
+	const need = []; const visit = (x) => { const m = AVAILABLE.find((y) => y.id === x); if (!m || need.includes(x)) return; (m.requires || []).forEach(visit); need.push(x); }; visit(id);
+	newGame('catalog', RULES_REV, { mods: need });
+	const out = modCards(id).map((key) => { let d = null; try { d = describeCenter(key); } catch (e) { d = null; } const c = P_CENTERS[key]; return { key, name: (d && d.name) || c.name || key, set: c.set, text: OWN_TEXT[key] || glossary(plain((d && d.lines) || [])).text }; });
+	R = null;
+	return out;
+}
+/** A mod's cards that the Mods menu can switch: its jokers and its consumables, in a fixed order (by key). */
+export const modCards = (id) => Object.keys(P_CENTERS).filter((k) => { const c = P_CENTERS[k]; return c.mod === id && (c.set === 'Joker' || !!c.consumeable); }).sort();
+const two64 = (n) => A64[n >> 6] + A64[n & 63];
+/** The part of a record's head that names its mods and the cards switched off in each. */
+function headMods(mods, off) {
+	if (!mods.length) return '';
+	let s = A64[mods.length] + mods.map((id) => A64[MOD_IDS.indexOf(id)]).join('');
+	for (const id of mods) { const list = modCards(id), at = (off[id] || []).map((k) => list.indexOf(k)).filter((x) => x >= 0).sort((a, b) => a - b); s += two64(at.length) + at.map(two64).join(''); }
+	return s;
+}
 // (TOOLS ONLY: tools/bubblebop_sim.mjs tries a multiple of every blind's target. Never set by the game or the server: a
 // run's record does not hold it.)
 let SIM_SCALE = 1;
@@ -248,7 +307,16 @@ export function _simScale(x) { SIM_SCALE = +x > 0 ? +x : 1; }
 export function newGame(seed, rev = RULES_REV, opts = null) {
 	seed = String(seed || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'bubblebop';
 	const pages = rev >= REV_PAGES && !!(opts && opts.pages);
-	newRun({ seed, back: 'b_challenge', mods: [MOD], ...(pages ? { engineRev: PAGES_ENGINE_REV } : {}) });
+	// THE RUN'S MODS (Plans/BUBBLEBOP_MODS_PLAN.md): Micatro's own, which must be loaded first (loadMods), and inside each the
+	// cards the player switched off (Micatro's per-card switch, `content:<key>`).
+	if (opts && (opts.mods || []).some((id) => !loaded.has(id))) throw new Error('a mod of this run is not loaded: ' + opts.mods.filter((id) => !loaded.has(id)).join(', '));
+	const mods = rev >= REV_MODS ? ((opts && opts.mods) || []).filter((id) => MOD_IDS.includes(id)) : [];
+	// (the cards switched off: by key from the Mods menu, by place from a record)
+	const off = { ...((opts && opts.off) || {}) };
+	for (const [id, at] of Object.entries((opts && opts.offAt) || {})) { const list = modCards(id); off[id] = at.map((x) => list[x]).filter(Boolean); }
+	const modOptions = Object.fromEntries(mods.map((id) => [id, Object.fromEntries((off[id] || []).map((k) => ['content:' + k, false]))]));
+	newRun({ seed, back: 'b_challenge', mods: [MOD, ...mods], modOptions, ...(pages || mods.length ? { engineRev: PAGES_ENGINE_REV } : {}) });
+	if (mods.length && !pages) G.GAME.pages_on = false;   // (a modded run plays on the newer rules; its Pages are still its own switch)
 	if (SIM_SCALE !== 1) G.GAME.starting_params.ante_scaling = SIM_SCALE;
 	// (the inventory: Bombs are the discards, and a run starts with 1)
 	if (rev >= REV_ITEMS) { G.GAME.round_resets.discards = ITEMS.bomb.start; G.GAME.current_round.discards_left = ITEMS.bomb.start; }
@@ -265,7 +333,7 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[pages ? 1 : 0] : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0)] + headMods(mods, off) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
 }
 
@@ -334,11 +402,17 @@ function bestFive(chain) {
 	rec(0);
 	return best || chain.slice(0, PLAY_MAX);
 }
+/**
+ * THE OWNER'S RULING ON "THE LEFTMOST / RIGHTMOST CARD HELD IN HAND" (2026-12-11): the ring bubble furthest left on the
+ * board (lowest column, then lowest row), or furthest right. The ring is handed to Micatro in that order, so its first
+ * card held is the leftmost. (From revision 14; before, the ring went in the board's own order.)
+ */
+const ringLeftToRight = (cells) => (R.rev >= REV_MODS ? cells.slice().sort((a, b) => a.x - b.x || a.y - b.y) : cells);
 function doPop(a) {
 	if (phaseNow() !== 'play') return fail('there is no blind in play');
 	const path = Array.isArray(a.path) ? a.path.map(cell) : [], err = BD.pathError(R.board, path, chainMax(), jumps());
 	if (err) return fail(err);
-	const chain = path.map((c) => cardOf(BD.at(R.board, c))), ringCells = BD.ringOf(R.board, path), ring = ringCells.map((c) => cardOf(BD.at(R.board, c)));
+	const chain = path.map((c) => cardOf(BD.at(R.board, c))), ringCells = ringLeftToRight(BD.ringOf(R.board, path)), ring = ringCells.map((c) => cardOf(BD.at(R.board, c)));
 	if (chain.some((c) => !c)) return fail('there is no bubble there');
 	// the chain is the played hand (in path order), the ring the cards held in hand
 	const anchor = ring.length ? null : anchorFor(chain), wasDebuff = anchor ? !!anchor.debuff : false;
@@ -460,7 +534,7 @@ function doJoker(a) {
 	if (phaseNow() !== 'shop') return fail('the shop is not open');
 	const c = G.shop_jokers.cards[a.i | 0];
 	const playing = !!(c && c.base && c.base.suit);   // (a playing card, with Magic Trick: it joins the deck)
-	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS) || (playing && R.rev >= REV_VOUCHERS))) return fail('that is not for sale');
+	if (!c || !(c.ability.set === 'Joker' || c.ability.set === 'Planet' || (c.ability.set === 'Tarot' && R.rev >= REV_TAROTS) || (playing && R.rev >= REV_VOUCHERS) || (c.ability.consumeable && R.opts.mods.length))) return fail('that is not for sale');
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
 	if (c.ability.set !== 'Joker' && !playing && G.consumeables.cards.length >= G.consumeables.config.card_limit) return fail('no room for another card: use or sell one');
 	if (c.cost > G.GAME.dollars - (G.GAME.bankrupt_at || 0) && c.cost > 0) return fail('not enough money');
@@ -483,10 +557,17 @@ const AREA = new Set(['c_familiar', 'c_grim', 'c_incantation', 'c_sigil', 'c_oui
 const needsBoard = (c) => !!picksOf(c) || AREA.has(c.config.center.key);
 /** A card a joker or a consumable made and left in Micatro's hand goes on top of the draw pile (it drops in first). */
 function sweepHand() { for (const c of G.hand.cards.slice()) if (!R.byId.has(c.sort_id)) { moveTo(c, G.deck); const i = G.deck.cards.indexOf(c); if (i >= 0) { G.deck.cards.splice(i, 1); G.deck.cards.push(c); } } }
-function useCard(c, cellsIn) {
-	const key = c.config.center.key, need = picksOf(c), area = AREA.has(key);
+function useCard(c, cellsIn, jokerAt) {
+	const key = c.config.center.key, modCard = !!c.config.center.mod, area = AREA.has(key);
 	let cells = Array.isArray(cellsIn) ? cellsIn.map(cell) : [];
-	if (!need && !area) { if (cells.length) return fail('that card takes no bubbles'); const r = mAct({ type: 'use', id: c.sort_id }); return r.ok ? { ok: true } : fail(r.error); }
+	// (a mod's card may act on "the cards in your hand" or on a poker hand selected, without saying how many: the bubbles
+	// picked for it, up to 8, are its hand. With none picked it is used as it is.)
+	const need = picksOf(c) || (modCard && cells.length ? { min: 1, max: 8 } : null);
+	// (a card that acts on a joker acts on the leftmost that fits, or on the one named)
+	const j = Number.isInteger(jokerAt) && jokerAt >= 0 ? G.jokers.cards[jokerAt] : null;
+	if (Number.isInteger(jokerAt) && jokerAt >= 0 && !j) return fail('there is no joker there');
+	const extra = j ? { joker_targets: [j.sort_id] } : {};
+	if (!need && !area) { if (cells.length) return fail('that card takes no bubbles'); const r = mAct({ type: 'use', id: c.sort_id, ...extra }); return r.ok ? { ok: true } : fail(r.error); }
 	if (!BD.anyBubble(R.board)) return fail('there is no board for that card to act on');
 	if (area) {
 		if (cells.length) return fail('that card takes no bubbles: it acts on a random part of the board');
@@ -500,7 +581,7 @@ function useCard(c, cellsIn) {
 	}
 	const targets = cells.map((p) => cardOf(BD.at(R.board, p)));
 	for (const t of targets) moveTo(t, G.hand);
-	const r = mAct(area ? { type: 'use', id: c.sort_id } : { type: 'use', id: c.sort_id, targets: targets.map((t) => t.sort_id) });
+	const r = mAct(area ? { type: 'use', id: c.sort_id, ...extra } : { type: 'use', id: c.sort_id, targets: targets.map((t) => t.sort_id), ...extra });
 	G.hand.unhighlight_all();
 	const lost = [];
 	targets.forEach((t, i) => { if (G.playing_cards.includes(t)) { if (t.area !== R.area) moveTo(t, R.area); } else lost.push(cells[i]); });
@@ -519,8 +600,8 @@ function doUse(a) {
 	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
 	const c = G.consumeables.cards[a.i | 0];
 	if (!c) return fail('there is no card there');
-	if (needsBoard(c) && ph !== 'play') return fail('that card is used on bubbles: use it during a blind');
-	const r = useCard(c, a.cells);
+	if ((needsBoard(c) || (a.cells && a.cells.length)) && ph !== 'play') return fail('that card is used on bubbles: use it during a blind');
+	const r = useCard(c, a.cells, a.joker);
 	if (!r.ok) return r;
 	evt({ t: 'use', key: c.config.center.key });
 	return { ok: true };
@@ -556,7 +637,7 @@ function doTake(a) {
 	const c = G.pack_cards.cards[a.i | 0];
 	if (!c) return fail('there is no card there');
 	if (c.ability.set === 'Joker' && G.jokers.cards.length >= G.jokers.config.card_limit && !(c.edition && c.edition.negative)) return fail('no room for another joker');
-	const r = useCard(c, a.cells);
+	const r = useCard(c, a.cells, a.joker);
 	if (!r.ok) return r;
 	packOver();
 	evt({ t: 'take', key: c.config.center.key });
@@ -566,7 +647,7 @@ function doTake(a) {
 function packOver() { if (R.packBoard && phaseNow() !== 'pack') { clearBoard(); R.packBoard = false; } afterMove(); }
 /** A pack of tarots or spectrals is open and has no board yet: it is dealt one. */
 function packOpened() {
-	if (!(phaseNow() === 'pack' && !R.packBoard && (G.STATE === STATES.TAROT_PACK || G.STATE === STATES.SPECTRAL_PACK))) return;
+	if (!(phaseNow() === 'pack' && !R.packBoard && ROW_PACKS.includes(G.STATE))) return;
 	R.packBoard = true;
 	if (R.rev < REV_ROW) { refill('pack'); return; }   // (before revision 11: a whole board)
 	// ONE ROW (owner, 2026-12-11): the bottom row, 7 bubbles from the top of the deck. It is the pack's "hand".
@@ -588,6 +669,17 @@ function doPass() {
 	R.passed = (R.passed | 0) + 1;
 	packOpened();
 	evt({ t: 'pass', tag: key || null });
+	return { ok: true };
+}
+/** Keep card i of the open pack in your card slots, to use later (a mod's packs allow it: Pokermon's Pocket packs). */
+function doKeep(a) {
+	if (phaseNow() !== 'pack') return fail('no pack is open');
+	const c = G.pack_cards.cards[a.i | 0];
+	if (!c) return fail('there is no card there');
+	const r = mAct({ type: 'reserve', id: c.sort_id });
+	if (!r.ok) return fail(r.error);
+	packOver();
+	evt({ t: 'keep', key: c.config.center.key });
 	return { ok: true };
 }
 function doSkip() {
@@ -659,6 +751,8 @@ function doNext() {
 // a run's record: one character an action, then its cells (a cell is one character: column x 7 + row)
 const A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const cc = (c) => A64[c.x * BD.H + c.y], uc = (ch) => { const i = A64.indexOf(ch); return i < 0 || i >= BD.W * BD.H ? null : [Math.floor(i / BD.H), i % BD.H]; };
+/** (from revision 14 a use or a take ends with the joker it names: its place + 1, or 0 for none) */
+const jk = (a) => (R.rev >= REV_MODS ? A64[Number.isInteger(a.joker) && a.joker >= 0 ? a.joker + 1 : 0] : '');
 function encode(a) {
 	if (a.t === 'blind') return 'B';
 	if (a.t === 'pop') return 'p' + A64[a.path.length] + a.path.map((p) => cc(cell(p))).join('');
@@ -671,10 +765,11 @@ function encode(a) {
 	if (a.t === 'sell') return 's' + A64[a.i | 0];
 	if (a.t === 'reroll') return 'r';
 	if (a.t === 'move') return 'o' + A64[a.i | 0] + A64[a.to | 0];
-	if (a.t === 'use') return 'u' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '');
+	if (a.t === 'use') return 'u' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '') + jk(a);
 	if (a.t === 'sellc') return 'z' + A64[a.i | 0];
 	if (a.t === 'pack') return 'k' + A64[a.i | 0];
-	if (a.t === 'take') return 't' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '');
+	if (a.t === 'take') return 't' + A64[a.i | 0] + (R.rev >= REV_TAROTS ? A64[(a.cells || []).length] + (a.cells || []).map((p) => cc(cell(p))).join('') : '') + jk(a);
+	if (a.t === 'keep') return 'h' + A64[a.i | 0];
 	if (a.t === 'skip') return 'x';
 	if (a.t === 'voucher') return 'w' + A64[a.i | 0];
 	if (a.t === 'boss') return 'q';
@@ -690,7 +785,18 @@ export function decode(acts) {
 	out.rev = 2; out.opts = { pages: false };
 	if (acts[0] === 'v') { out.rev = A64.indexOf(acts[1]); if (!(out.rev >= 3 && out.rev <= RULES_REV)) return null; k = 2; }
 	// (from revision 13: one character of switches. Bit 1: Pages.)
-	if (out.rev >= REV_PAGES) { const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= 1)) return null; out.opts.pages = !!(f & 1); }
+	if (out.rev >= REV_PAGES) {
+		const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= (out.rev >= REV_MODS ? 3 : 1))) return null; out.opts.pages = !!(f & 1);
+		// (bit 2: the run has mods. Then: how many, each by its place in MOD_IDS; then for each, how many of its cards are
+		// switched off (2 characters) and each by its place in the mod's list of cards (2 characters): modCards)
+		if (f & 2) {
+			const two = () => { const hi = A64.indexOf(acts[k++]), lo = A64.indexOf(acts[k++]); return hi < 0 || lo < 0 ? -1 : hi * 64 + lo; };
+			const n = A64.indexOf(acts[k++]); if (!(n >= 1 && n <= MOD_IDS.length)) return null;
+			out.opts.mods = []; out.opts.offAt = {};
+			for (let i = 0; i < n; i++) { const id = MOD_IDS[A64.indexOf(acts[k++])]; if (!id || out.opts.mods.includes(id)) return null; out.opts.mods.push(id); }
+			for (const id of out.opts.mods) { const m = two(); if (m < 0) return null; const at = []; for (let i = 0; i < m; i++) { const x = two(); if (x < 0) return null; at.push(x); } if (m) out.opts.offAt[id] = at; }
+		}
+	}
 	const one = () => uc(acts[k++]);
 	while (k < acts.length) {
 		const ch = acts[k++];
@@ -701,6 +807,7 @@ export function decode(acts) {
 		else if (ch === 'x') out.push({ t: 'skip' });
 		else if (ch === 'q') out.push({ t: 'boss' });
 		else if (ch === 'K') out.push({ t: 'pass' });
+		else if (ch === 'h') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'keep', i }); }
 		else if (ch === 'g') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'page', i }); }
 		else if (ch === 'd') { const hi = A64.indexOf(acts[k++]), lo = A64.indexOf(acts[k++]); if (hi < 0 || lo < 0) return null; out.push({ t: 'cut', i: hi * 64 + lo }); }
 		else if (ch === 'w') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: 'voucher', i }); }
@@ -709,6 +816,7 @@ export function decode(acts) {
 			const o = { t: { u: 'use', z: 'sellc', k: 'pack', t: 'take' }[ch], i };
 			// (a use or a take names the bubbles it was used on, from revision 6)
 			if ((ch === 'u' || ch === 't') && out.rev >= REV_TAROTS) { const n = A64.indexOf(acts[k++]); if (!(n >= 0 && n <= 8)) return null; o.cells = []; for (let j = 0; j < n; j++) { const c = one(); if (!c) return null; o.cells.push(c); } }
+			if ((ch === 'u' || ch === 't') && out.rev >= REV_MODS) { const j = A64.indexOf(acts[k++]); if (j < 0) return null; if (j > 0) o.joker = j - 1; }
 			out.push(o);
 		}
 		else if (ch === 'j' || ch === 's') { const i = A64.indexOf(acts[k++]); if (i < 0) return null; out.push({ t: ch === 'j' ? 'joker' : 'sell', i }); }
@@ -729,10 +837,13 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
-	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass, page: doPage, cut: doCut }[a && a.t];
+	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass, page: doPage, cut: doCut, keep: doKeep }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
 	if (!r.ok) return r;
+	// (a card that a joker or a consumable drew to Micatro's hand, as a mod's "+1 hand size this round" does, is no bubble
+	// yet: it goes on top of the draw pile, and drops in if the board has a gap)
+	if (R.rev >= REV_MODS && phaseNow() !== 'pack' && G.hand.cards.some((c) => !R.byId.has(c.sort_id))) { sweepHand(); if (phaseNow() === 'play') refill('tool'); }
 	R.acts += encode(a); R.n++;
 	return { ok: true, events: R.events.slice() };
 }
@@ -776,8 +887,10 @@ function jokerOf(c) {
 	const lines = (d && d.lines) || [], own = J && J.text ? J.text : null;
 	const now = own ? plain(lines.filter((l) => /Currently/.test(l))) : '';
 	const need = c.ability.consumeable ? picksOf(c) : null, isCard = !!(c.base && c.base.suit);
-	const said = OWN_TEXT[key] || (need ? bubbleWords(plain(lines)) : plain(lines));
-	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
+	// (a mod's card says its own words by the glossary: a discard is a Bomb, hand size is chain length, held in hand is the ring)
+	const mine = need ? bubbleWords(plain(lines)) : plain(lines);
+	const said = OWN_TEXT[key] || (c.config.center.mod ? glossary(mine).text : mine);
+	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(c.config.center.mod ? { mod: c.config.center.mod } : {}), ...(c.area === G.pack_cards && c.ability.consumeable && callHook('can_reserve', c).includes(true) ? { keep: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
 const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
@@ -854,7 +967,7 @@ export const recipe = () => (R ? { seed: R.seed, acts: R.acts, rev: R.rev, opts:
 /** A run from its record. -> its view, or null if the record does not play (an action the rules refuse). */
 export function replay(seed, acts, upTo = Infinity) {
 	const list = decode(acts); if (!list) return null;
-	newGame(seed, list.rev, list.opts);
+	try { newGame(seed, list.rev, list.opts); } catch (e) { return null; }   // (a mod of the run is not loaded here: it does not replay)
 	for (let i = 0; i < list.length && i < upTo; i++) if (!act(list[i]).ok) return null;
 	return view();
 }

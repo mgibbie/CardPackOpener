@@ -12,24 +12,14 @@ import { AVAILABLE } from '../micatro/js/mods/index.js';
 import { P_CENTERS } from '../micatro/js/engine/core.js';
 import { describeCenter } from '../micatro/js/engine/describe.js';
 import { newRun } from '../micatro/js/engine/run.js';
+import { glossary } from '../bubblebop/js/glossary.js';
+export { glossary };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLAN = path.join(ROOT, 'Plans/BUBBLEBOP_MODS_PLAN.md');
 export const FAMILY = ['pokermon', 'nacho', 'pokermonplus'];
 const MOD_NAME = { pokermon: 'Pokermon', nacho: "Nacho's Pokermon Dip", pokermonplus: 'Pokermon+' };
 
-/** The glossary, applied to a card's words. -> { text, changed } */
-export function glossary(t) {
-	let s = t;
-	s = s.replace(/hand size/gi, 'chain length');
-	s = s.replace(/(\d+) discards? remaining/gi, (m, n) => `${n} Bombs left`).replace(/discards? remaining/gi, 'Bombs left').replace(/remaining discards?/gi, 'Bombs left');
-	s = s.replace(/([+-]\d+) discards?\b/gi, (m, n) => `${n} Bomb${Math.abs(+n) === 1 ? '' : 's'}`);
-	s = s.replace(/each discarded ([^.,;(]*?)cards?\b/gi, (m, what) => `each ${what}bubble a Bomb clears`).replace(/discarded cards?/gi, 'bubbles a Bomb clears').replace(/cards? discarded/gi, 'bubbles a Bomb clears');
-	s = s.replace(/first discard/gi, 'first Bomb').replace(/when discarded/gi, 'when a Bomb clears it').replace(/is discarded/gi, 'is cleared by a Bomb').replace(/are discarded/gi, 'are cleared by a Bomb');
-	s = s.replace(/per discard\b/gi, 'per Bomb used').replace(/each discard\b/gi, 'each Bomb used').replace(/\bdiscards\b/gi, 'Bombs').replace(/\bdiscard\b/gi, 'Bomb');
-	s = s.replace(/cards? held in hand/gi, (m) => (/s /.test(m + ' ') && /cards/i.test(m) ? 'bubbles in the ring' : 'bubble in the ring')).replace(/held in hand/gi, 'in the ring').replace(/in your hand\b/gi, 'in the ring').replace(/\bin hand\b/gi, 'in the ring');
-	return { text: s, changed: s !== t };
-}
 /** Why the glossary is not enough for this text ('' if it is). */
 export function ruling(t) {
 	const why = [];

@@ -41,6 +41,7 @@ async function tapCell(t, c) { const p = await xy(t, c); if (t.vp.hasTouch) awai
  */
 async function press(t, sel) {
 	if (!t.vp.hasTouch || !(await t.inView(sel))) return t.click(sel);
+	await waitFor(() => t.still(sel), 1500);   // (a dialog rises into place: the tap waits until the control has stopped moving)
 	const c = await t.ev((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
 	await t.page.touchscreen.tap(c[0], c[1]); await sleep(200); return true;
 }
@@ -87,6 +88,59 @@ try {
 		await t.page.reload({ waitUntil: 'domcontentloaded' }); await t.ready();
 		await go('.b-mods'); await waitFor(() => t.has('.bb-modsmodal'), 2000);
 		A(await t.ev(() => document.querySelector('.b-mod-pages').textContent === 'Off'), `${tag}: after a reload the Mods menu still says Off`);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
+	// ================= the mods: turned on, their cards switched, a run begun with them (each control) =================
+	for (const how of ['mouse', 'key', 'pad', 'touch']) {
+		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': mods';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=mods-ui', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready();
+		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 24; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
+		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
+		const prefs = () => t.ev(() => JSON.parse(localStorage.getItem('magepunk_bubblebop_mods_v1') || '{}'));
+		const swIs = (id, word) => waitFor(() => t.ev((id, word) => { const b = document.querySelector('.b-mod[data-mod="' + id + '"]'); return !!b && b.textContent === word; }, id, word), 30000);
+		await go('.b-mods');
+		A(await waitFor(() => t.has('.bb-modsmodal'), 2000) && await t.ev(() => ['pokermon', 'nacho', 'pokermonplus'].every((id) => { const b = document.querySelector('.b-mod[data-mod="' + id + '"]'); return b && b.textContent === 'Off' && b.closest('.bb-modrow').querySelector('small').textContent.length > 20; }) && /practice/.test(document.querySelector('.bb-mods').textContent)), `${tag}: Mods lists Pokermon, Nacho's and Pokermon+ with what each adds, all Off; it says a modded run is practice`);
+		await go('.b-mod[data-mod="nacho"]');
+		A(await swIs('nacho', 'On') && await swIs('pokermon', 'On') && (await prefs()).mods.join() === 'pokermon,nacho' && await t.ev(() => !!document.querySelector('.b-mod-cards[data-mod="pokermon"]')), `${tag}: Nacho's is turned on: it loads, and turns on Pokermon, which it needs; each now has Cards`, await prefs());
+		// inside Pokermon: its cards, a kind and a page at a time, each with a switch
+		await go('.b-mod-cards[data-mod="pokermon"]');
+		A(await waitFor(() => t.has('.bb-cardsmodal'), 5000) && await t.ev(() => document.querySelectorAll('.b-card-row').length === 8 && [...document.querySelectorAll('.b-kind')].map((b) => b.dataset.kind).includes('Joker') && [...document.querySelectorAll('.b-kind')].map((b) => b.dataset.kind).includes('Item') && [...document.querySelectorAll('.b-card-row')].every((r) => r.querySelector('b').textContent.length > 1 && r.querySelector('.b-card-sw').textContent === 'On') && /^1 \/ \d+$/.test(document.querySelector('.bb-pageno').textContent)), `${tag}: Cards shows Pokermon's cards by kind (Joker, Item, ...), 8 to a page, each with its words and an On switch`);
+		const key = await t.ev(() => document.querySelector('.b-card-sw').dataset.key);
+		await go('.b-card-sw[data-key="' + key + '"]');
+		A(await t.ev((key) => document.querySelector('.b-card-sw[data-key="' + key + '"]').textContent === 'Off' && document.querySelector('.b-card-sw[data-key="' + key + '"]').getAttribute('aria-checked') === 'false', key) && ((await prefs()).off.pokermon || []).join() === key, `${tag}: one card is switched Off (${key}), and the choice is kept`);
+		await go('.b-cards-next');
+		A(await t.ev(() => /^2 \//.test(document.querySelector('.bb-pageno').textContent) && document.querySelectorAll('.b-card-row').length === 8), `${tag}: ▶ shows the next page of cards`);
+		await go('.bb-cardsmodal .bal-back');
+		A(await waitFor(() => t.ev(() => /1 switched off/.test(document.querySelector('.b-mod[data-mod="pokermon"]').closest('.bb-modrow').textContent)), 3000), `${tag}: back in Mods, Pokermon says 1 switched off`);
+		if (how === 'mouse' || how === 'touch') await go('.bb-modsmodal .bal-back'); else await t.press('cancel', how);
+		// a run begun with them
+		await go('.b-new');
+		const v = await G(t, (g) => g.view()), acts = await G(t, (g) => g.S.acts);
+		A(v.opts.mods.join() === 'pokermon,nacho' && (v.opts.off.pokermon || []).join() === key && /^v.[CD]/.test(acts) && acts.length > 8, `${tag}: New Run begins with Pokermon and Nacho's on and that card off; the run's record says so`, [v.opts, acts]);
+		// turning Pokermon off turns off Nacho's, which needs it
+		await G(t, (g) => g.toMenu()); await go('.b-mods'); await waitFor(() => t.has('.bb-modsmodal'), 2000); await go('.b-mod[data-mod="pokermon"]');
+		A(await swIs('pokermon', 'Off') && await swIs('nacho', 'Off') && (await prefs()).mods.length === 0, `${tag}: Pokermon turned Off turns Nacho's Off with it`);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
+	// ================= a mod's card used on the joker chosen (mouse, touch) =================
+	for (const how of ['mouse', 'touch']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)' }[how] + ': a card on a joker';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=mods-j', { vp: how === 'touch' ? PORTRAIT : undefined, storage: { magepunk_bubblebop_mods_v1: JSON.stringify({ pages: false, mods: ['pokermon'], off: {} }) } });
+		await t.ready();
+		const go = async (sel) => (how === 'mouse' ? t.click(sel) : press(t, sel));
+		await go('.b-new');
+		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'), Eng = await import('/bubblebop/js/engine.js'), g = Eng._G(); C.add_joker('j_poke_pikachu'); C.add_joker('j_poke_raichu'); C.E_MANAGER.flush(); const c = C.create_card('Energy', g.consumeables, null, null, null, null, 'c_poke_lightning_energy'); c.add_to_deck(); g.consumeables.emplace(c); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
+		A((await G(t, (g) => g.view().opts.mods.join())) === 'pokermon' && await t.ev(() => document.querySelectorAll('.b-myjoker').length === 2 && document.querySelector('.b-mycard').textContent === 'Lightning Energy'), `${tag}: a run with Pokermon on (the page loaded it at its start), two Lightning jokers and a Lightning Energy`);
+		await go('.b-jokers');
+		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev(() => !!document.querySelector('.bb-jrow.is-card .b-use') && !!document.querySelector('.bb-jrow.is-card .b-use-joker')), `${tag}: the dialog offers Use, and On a joker`);
+		await go('.b-use-joker');
+		A(await waitFor(() => t.has('.bb-onjoker'), 2000) && await t.ev(() => [...document.querySelectorAll('.b-onjoker')].map((b) => b.textContent).join('|') === '1. Pikachu|2. Raichu'), `${tag}: On a joker lists your jokers`);
+		await go('.b-onjoker[data-j="1"]');
+		const en = await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); return Eng._G().jokers.cards.map((j) => ((j.ability.extra && j.ability.extra.energy_count) | 0) || (j.ability.energy_count | 0)); });
+		A(en.join() === '0,1' && (await G(t, (g) => g.view().cards.length)) === 0, `${tag}: the Energy goes to the joker chosen (Raichu), not the leftmost`, en);
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}

@@ -511,8 +511,13 @@ They read the popped chain as Micatro reads the played hand, and say nothing of 
 
 1. **Pages and the menu's frame**: the Mods screen with Pages as its one switch, saved on the account; the Pages
    screen after a blind is taken; a run's record carries its switches.
-2. **The Pokermon family**, after the table above is approved: the mods load into a run, the menu lists them with their
-   cards and switches, Energy and Items are used on a joker, the rulings are built. A test plays every card.
+2. **The Pokermon family** (built, rules revision 14): Pokermon, Nacho's Pokermon Dip and Pokermon+ are in the Mods menu,
+   each with a switch and, inside it, its jokers and consumables a kind and a page at a time, each with its own switch.
+   A mod is loaded when it is turned on, and before a run, a replay or a kept run that needs it. A run's record names
+   its mods and the cards switched off. A mod's card may be used on the joker you choose or on bubbles you pick; a card
+   of a mod's pack may be kept. The rulings above are in the engine. A modded run is practice: the page is told so and
+   the server refuses to pay it (it carries no mod's code). Six suites play every card of the family.
+   **Not yet**: the cards' pictures in the menu (names and words for now); types, Tera types and Megas shown on a joker.
 3. **The other mods**, each with its own table for review: Risk of Jesters, Bunco, MoreFluff, Reverie, BETMMA,
    AutumnCircus, Inscrybed, Olympus, SylvieSilly, Smirkeo, Mika's, Milatro, AltaVista, AutumnMood, Omerta Deck, Tag
    Team.
