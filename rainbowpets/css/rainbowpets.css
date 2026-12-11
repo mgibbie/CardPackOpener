@@ -271,11 +271,11 @@ img.rp-pet-img.wiped { filter: grayscale(1) brightness(.65); }
 
 /* every swatch has its shape (art.js shapeSvg): on a Pet's 2 swatches, in the guide's dots, on an empty Canvas spot */
 .rp-sym { display: inline-flex; align-items: center; justify-content: center; }
-.rp-sym svg.rp-shape { width: 62%; height: 62%; pointer-events: none; }
+.rp-sym .rp-shape { width: 62%; height: 62%; pointer-events: none; }
 .rp-dot { display: inline-flex; align-items: center; justify-content: center; }
-.rp-dot svg.rp-shape { width: 78%; height: 78%; }
+.rp-dot .rp-shape { width: 78%; height: 78%; }
 .rp-cspot-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.rp-cspot-empty svg.rp-shape { width: clamp(28px, 9cqw, 56px); height: clamp(28px, 9cqw, 56px); opacity: .6; }
+.rp-cspot-empty .rp-shape { width: clamp(28px, 9cqw, 56px); height: clamp(28px, 9cqw, 56px); opacity: .6; }
 
 /* ---- THE MAKER'S MATS ARE THE TABLE (owner, 2026-12-08). The Canvas is his Canvas mat: wider than tall, each spot on
    its card slot and turned as he drew it. His Palette mat lies under a painter's 3 Palette spots where there is room. */
@@ -283,7 +283,7 @@ img.rp-pet-img.wiped { filter: grayscale(1) brightness(.65); }
 .rp-canvas.mat .rp-cspot { width: 19.6%; aspect-ratio: .716; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); border-width: 3px; background: color-mix(in srgb, var(--spot) 16%, transparent); }
 .rp-canvas.mat .rp-cspot.has-pet { background: transparent; border-color: transparent; }
 .rp-canvas.mat .rp-cspot .rp-pet { --cw: calc(19.6cqw - 6px); }
-.rp-canvas.mat .rp-cspot-empty svg.rp-shape { display: none; }   /* (the mat draws the shape itself) */
+.rp-canvas.mat .rp-cspot-empty .rp-shape { display: none; }   /* (the mat draws the shape itself) */
 .rp-canvas.mat .rp-cspot-empty { color: color-mix(in srgb, var(--spot) 70%, #000); opacity: 1; text-shadow: 0 1px 0 rgba(255,255,255,.6); padding-top: 0; font-size: max(12px, 3cqw); background: rgba(255,255,255,.72); border-radius: 8px; padding: 0 6px; }
 .rp-canvas.mat .rp-canvas-mid { inset: auto; left: 50%; top: 41.5%; transform: translate(-50%, -50%); flex-direction: row; gap: 8px; white-space: nowrap; }
 /* (what must be read stays upright on a turned spot: the spot's name, the Move button, how many are under) */
@@ -348,7 +348,7 @@ img.rp-pet-img.wiped { filter: grayscale(1) brightness(.65); }
 	.rp-palette.mat { --slot: clamp(56px, 9.6vh, 124px); }
 	.rp-rivals .rp-palette.mat { --slot: clamp(40px, 6.2vh, 80px); }
 	.rp-palette.mat .rp-pet, .rp-palette.mat .rp-open, .rp-rivals .rp-palette.mat .rp-open { --cw: var(--slot); }
-	.rp-rivals .rp-sym { border-width: 2px; } .rp-rivals .rp-sym svg.rp-shape { width: 92%; height: 92%; }   /* (a small card: its swatch's shape still reads) */
+	.rp-rivals .rp-sym { border-width: 2px; } .rp-rivals .rp-sym .rp-shape { width: 92%; height: 92%; }   /* (a small card: its swatch's shape still reads) */
 	/* a board is its Palette, with its painter's name at the left and the Pets off the table at the right: no box round it */
 	.rp-board { background: none; box-shadow: none; padding: 0; border-radius: 0; }
 	.rp-board.is-turn { box-shadow: none; }

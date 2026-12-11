@@ -10,7 +10,7 @@ import * as R from './rules.js';
 import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
-import { petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME } from './art.js';
+import { petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME, logoUrl } from './art.js';
 import { inkBurst, inkSplat, inkClash, inkFly, inkRain, inkStats, inkSet, INK_WIND } from './ink.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
@@ -278,7 +278,7 @@ function showOutcome(sym) {
 	hideOutcome();
 	if (!o) return;
 	outcomeFor = sym.dataset.sym;
-	const sw = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}">${shapeSvg(c, 12)}</span>`;
+	const sw = (c) => `<span class="rp-dot" data-c="${c}" title="${CN[c]}">${shapeSvg(c, 18)}</span>`;   // (the maker's icon is the swatch: its color and its shape)
 	const what = o.wipe ? `<div class="rp-out-line bad">💥 A clash: ${esc(o.pet)} would be wiped out</div>`
 		: o.spots.length ? `<div class="rp-out-line good">➜ It could go to the ${o.spots.map((c) => cword(CH[c], CN[c])).join(' or ')} spot</div>`
 			: '<div class="rp-out-line">No Canvas spot is that blend</div>';
@@ -452,7 +452,7 @@ const ICON = Object.freeze({
 // ------------------------------------------------------------------ the top row
 function top(right = []) {
 	const bar = h('div', 'rp-top');
-	bar.appendChild(h('div', 'rp-title', '<span class="r1">Rain</span><span class="r2">bow</span> <span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span>'));
+	bar.appendChild(h('div', 'rp-title', `<img src="${logoUrl(600)}" alt="Rainbow Pets" draggable="false">`));   // (the maker's logo, small)
 	bar.appendChild(h('div', 'rp-wallet', `★ <span class="gold" id="rp-stars">${Stars.stars()}</span>`));
 	for (const r of right) bar.appendChild(r);
 	return bar;
@@ -495,7 +495,8 @@ function menu() {
 	const credit = h('div', 'rp-credit', `A game by <b>Daniel Espinoza</b>. Every Pet was made by a young artist, named on its card.<br><span class="muted">${st.played} played · ${st.won} won · stars are won by winning, signed in</span>`);
 	// THE FRONT OF THE GAME (owner, 2026-12-10, polish step 9): its name big, six of the maker's cards big, the buttons beside them
 	const home = h('div', 'rp-home'), front = h('div', 'rp-home-hero');
-	const logo = h('h1', 'rp-logo', '<span class="r1">Rain</span><span class="r2">bow</span> <span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span>'); logo.setAttribute('aria-label', 'Rainbow Pets');
+	// (the maker's logo: Dan, 2026-12-10. The owner the same day: his logo everywhere, in place of the pixel-font title)
+	const logo = h('h1', 'rp-logo', `<img src="${logoUrl(1200)}" srcset="${logoUrl(600)} 600w, ${logoUrl(1200)} 1200w" sizes="(max-width: 700px) 86vw, 520px" alt="Rainbow Pets" draggable="false">`); logo.setAttribute('aria-label', 'Rainbow Pets');
 	front.append(logo, hero, credit);
 	home.append(front, m);
 	screen('', [home]);
@@ -1111,8 +1112,7 @@ function petCard(pv, cls, onClick, more = {}) {
 	const syms = h('div', 'rp-syms');
 	for (const k of [0, 1]) {
 		const s = h('span', 'rp-sym', pv.stacks[k] ? `<span class="n">${pv.stacks[k]}</span>` : '');
-		s.style.background = CH[pv.colors[k]];
-		s.insertAdjacentHTML('afterbegin', shapeSvg(pv.colors[k], 18)); s.title = `${CN[pv.colors[k]]} (${SWATCH_SHAPE_NAME[pv.colors[k]]})`;   // (every swatch has its shape, as on the cards)
+		s.insertAdjacentHTML('afterbegin', shapeSvg(pv.colors[k], 48));   // (the maker's Full icon IS the swatch: its color and its shape) s.title = `${CN[pv.colors[k]]} (${SWATCH_SHAPE_NAME[pv.colors[k]]})`;   // (every swatch has its shape, as on the cards)
 		s.dataset.slot = k; s.dataset.sym = pv.uid + ':' + k; s.dataset.l = pv.colors[k];
 		s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${CN[pv.colors[k]]} swatch${pv.stacks[k] ? ', painted on' : ''}`);
 		syms.appendChild(s);
@@ -1428,7 +1428,7 @@ function petNode(V, uid, legal, size) {
 	});
 	return card;
 }
-const dot = (c) => `<span class="rp-dot" style="background:${CH[c]}" title="${CN[c]}">${shapeSvg(c, 10)}</span>`;
+const dot = (c) => `<span class="rp-dot" data-c="${c}" title="${CN[c]}">${shapeSvg(c, 18)}</span>`;
 /** The colors at a glance: the six mixes that make a Canvas color, and the opposites that wipe a Pet out. */
 function colorGuide(V) {
 	// (the match's own rules rev: from 2, two secondaries go to either spot, and red / yellow / blue come only from 2 of the same)

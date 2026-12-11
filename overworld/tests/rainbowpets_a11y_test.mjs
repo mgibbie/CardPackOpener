@@ -60,8 +60,10 @@ const CLOSE = 20;
 		A(told, `${who}: ${close.length ? close.map(([a, b]) => R.COLOR_NAME[a] + ' and ' + R.COLOR_NAME[b]).join(', ') + ' look close' : 'no 2 swatches look close'}; each pair is still told apart by its shape (${close.map(([a, b]) => ART.SWATCH_SHAPE_NAME[a] + ' / ' + ART.SWATCH_SHAPE_NAME[b]).join(', ') || 'n/a'}) and its letter`);
 	}
 	A(total > 0, 'the check is a real one: some swatches DO look close to a painter who does not see all colors (' + total + ' pairs), which is why color is never the only sign');
-	const svg = ART.shapeSvg('W', 16), svgK = ART.shapeSvg('K', 16);
-	A(/fill="rgba\(255,255,255/.test(svg) && /stroke="rgba\(0,0,0/.test(svg) && /stroke-width="1\.[5-9]/.test(svg) && /fill="rgba\(255,255,255/.test(svgK), 'a swatch\'s shape is drawn white with a dark edge: it shows on the white swatch (by its edge) and on the black one (by its white)');
+	// (a swatch is the maker's picture of it now: Dan's icons, 2026-12-10. The picture carries the shape; a screen reader is told
+	// the color by the swatch's own label, so the picture itself is silent)
+	const pic = ART.shapeSvg('W', 16), picK = ART.shapeSvg('K', 48);
+	A(/^<img /.test(pic) && /alt=""/.test(pic) && /aria-hidden="true"/.test(pic) && /data-shape="bell"/.test(pic) && /icon_flat_W/.test(pic) && /data-shape="fan"/.test(picK) && /icon_full_K/.test(picK), 'a swatch is drawn as its own picture, in its own shape (white a bell, black a fan), silent to a screen reader (the swatch is named beside it)');
 }
 // ---------- the look's inks
 {

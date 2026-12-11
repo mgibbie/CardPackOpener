@@ -35,8 +35,15 @@ export const SWATCH_SHAPE = Object.freeze({
 	K: '<path d="M12 21.5 L2.5 10.5 A10.5 9 0 0 1 21.5 10.5 Z"/>',
 });
 export const SWATCH_SHAPE_NAME = Object.freeze({ R: 'diamond', O: 'arrowhead', Y: 'circle', G: 'clover', B: 'moon', P: 'drop', W: 'bell', K: 'fan' });
-/** A swatch's shape as an SVG string (white with a dark edge, to sit on the swatch's own color). */
-export const shapeSvg = (c, size = 16) => (SWATCH_SHAPE[c] ? `<svg class="rp-shape" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" data-shape="${SWATCH_SHAPE_NAME[c]}"><g fill="rgba(255,255,255,.92)" stroke="rgba(0,0,0,.55)" stroke-width="1.6" stroke-linejoin="round">${SWATCH_SHAPE[c]}</g></svg>` : '');
+// THE MAKER'S ICONS (Dan, 2026-12-10; tools/rainbowpets_icons.mjs): each swatch as he drew it, in its own color and
+// shape, in two kinds. The owner's call the same day: FULL (shaded, a dark outline) where a swatch is drawn large,
+// FLAT (plain, a white edge) where it is small. (SWATCH_SHAPE above stays as the record of the eight shapes.)
+export const ICON_V = 1, ICON_FULL_FROM = 28;   // (px: from this size up, the Full icon)
+export const iconKind = (size) => (size >= ICON_FULL_FROM ? 'full' : 'flat');
+export const iconUrl = (c, kind = 'flat') => `art/ui/icon_${kind === 'full' ? 'full' : 'flat'}_${c}.webp?v=${ICON_V}`;
+export const logoUrl = (w = 1200) => `art/ui/logo${w <= 600 ? '_600' : ''}.webp?v=${ICON_V}`;
+/** A swatch's icon as an <img> string: the maker's picture of it, which carries both its color and its shape. */
+export const shapeSvg = (c, size = 16) => (SWATCH_SHAPE[c] ? `<img class="rp-shape" src="${iconUrl(c, iconKind(size))}" width="${size}" height="${size}" alt="" aria-hidden="true" draggable="false" data-shape="${SWATCH_SHAPE_NAME[c]}" data-kind="${iconKind(size)}">` : '');
 const SHAPES = [
 	'M50 18 C76 18 88 38 88 60 C88 84 72 96 50 96 C28 96 12 84 12 60 C12 38 24 18 50 18 Z',   // round
 	'M50 12 C70 12 80 30 80 56 C80 86 68 98 50 98 C32 98 20 86 20 56 C20 30 30 12 50 12 Z',   // tall
