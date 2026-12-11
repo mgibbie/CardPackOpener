@@ -53,9 +53,9 @@ try {
 	// ---- a tag that opens a pack
 	{
 		const ch = withTag('tag_charm'), r = E.act(ch, { t: 'pass' }), v = E.view(ch);
-		A(r.ok && ch.phase === 'pack' && v.pack.cards.length === 5 && v.pack.picks === 2 && v.pack.cards.every((c) => c.set === 'Tarot' || c.set === 'Spectral') && v.board.flat().filter(Boolean).length === 49, 'Charm Tag: a free Mega Arcana Pack opens at once (5 tarots, choose 2), on a board of 49 to pick from', [ch.phase, v.pack && v.pack.picks]);
+		A(r.ok && ch.phase === 'pack' && v.pack.cards.length === 5 && v.pack.picks === 2 && v.pack.cards.every((c) => c.set === 'Tarot' || c.set === 'Spectral') && v.board.flat().filter(Boolean).length === 7, 'Charm Tag: a free Mega Arcana Pack opens at once (5 tarots, choose 2), with a row of 7 bubbles to pick from', [ch.phase, v.pack && v.pack.picks]);
 		const ti = v.pack.cards.findIndex((c) => c.pick && c.key !== 'c_death'), tc = v.pack.cards[ti >= 0 ? ti : 0];
-		const t = E.act(ch, { t: 'take', i: ti >= 0 ? ti : 0, ...(tc.pick ? { cells: [[3, 3]] } : {}) });
+		const t = E.act(ch, { t: 'take', i: ti >= 0 ? ti : 0, ...(tc.pick ? { cells: [[3, 0]] } : {}) });
 		while (ch.phase === 'pack') E.act(ch, { t: 'skip' });
 		const w = E.view(ch);
 		A(t.ok && ch.phase === 'blind' && w.slot === 'Big' && w.board.flat().filter(Boolean).length === 0 && w.deck === G().playing_cards.length && E.act(ch, { t: 'blind' }).ok && E.view(ch).board.flat().filter(Boolean).length === Math.min(49, G().playing_cards.length), 'a tarot is taken on a picked bubble; the pack closed, the Big Blind is on offer and deals as ever', [ch.phase, w.slot]);

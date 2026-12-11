@@ -309,8 +309,9 @@ board** where Balatro picks cards in hand.
 - **Tarots that change cards** (The Magician, Empress, Hierophant, Lovers, Chariot, Justice, Devil, Tower, Strength,
   Death, Hanged Man, the four suit tarots): you pick the bubbles on the board, as many as the tarot says; they need not
   touch. Death turns the 1st bubble picked into a copy of the 2nd (Balatro: the left card into the right card). They
-  are used during a blind. An Arcana pack, opened in the shop, deals a board of its own to pick from (as Balatro draws
-  a hand), which goes back into the deck when the pack closes.
+  are used during a blind. An Arcana or Spectral pack deals **one row of 7 bubbles** to use its cards on (owner,
+  2026-12-11: "49 is way too many"; as Balatro draws a hand), which goes back into the deck when the pack closes. A
+  spectral that acts on "the cards in your hand" acts on that whole row.
 - **Tarots that do not touch cards** (Fool, High Priestess, Emperor, Hermit, Wheel of Fortune, Temperance, Judgement):
   unchanged.
 - **Spectrals**: the ones that pick a card (Talisman, Deja Vu, Trance, Medium, Cryptid, Aura) pick a bubble. The ones

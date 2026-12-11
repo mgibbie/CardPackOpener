@@ -82,14 +82,26 @@ try {
 		const pi = E.view(T).packs.findIndex((p) => /Spectral/.test(p.name));
 		E.act(T, { t: 'pack', i: pi });
 		let v = E.view(T);
-		A(T.phase === 'pack' && bubbles(T).length === 49 && v.pack.cards.length >= 2 && v.pack.cards.every((c) => c.set === 'Spectral'), 'a Spectral pack opens on spectrals and deals a board of 49 to act on', v.pack && v.pack.cards.map((c) => c.name));
+		A(T.phase === 'pack' && bubbles(T).length === 7 && E.view(T).board.every((col) => col[0] && col.slice(1).every((c) => !c)) && v.pack.cards.length >= 2 && v.pack.cards.every((c) => c.set === 'Spectral'), 'a Spectral pack opens on spectrals and deals one row of 7 bubbles to act on', v.pack && v.pack.cards.map((c) => c.name));
 		const i = v.pack.cards.findIndex((c) => c.pick || c.area), c = v.pack.cards[i >= 0 ? i : 0];
-		const r = E.act(T, { t: 'take', i: i >= 0 ? i : 0, ...(c.pick ? { cells: [[3, 3]] } : {}) });
+		const r = E.act(T, { t: 'take', i: i >= 0 ? i : 0, ...(c.pick ? { cells: [[3, 0]] } : {}) });
 		if (T.phase === 'pack') E.act(T, { t: 'skip' });
 		v = E.view(T);
 		A(r.ok && T.phase === 'shop' && bubbles(T).length === 0 && v.deck === G().playing_cards.length, c.name + ' is taken; with the pack closed its board is back in the deck (' + v.deck + ' cards)', [r, v.deck]);
 		E.act(T, { t: 'next' }); E.act(T, { t: 'blind' });
 		A(count(T) === G().playing_cards.length && bubbles(T).length === Math.min(49, G().playing_cards.length), 'the next blind deals from the deck as it now is');
+	}
+
+	{
+		// in a pack, "the cards in your hand" is the row the pack dealt: Sigil (put in the pack by the test) turns all 7 into one suit
+		let T = null; for (let k = 0; k < 60 && !T; k++) { const U = toShop('sp-' + k, 99); if (E.view(U).packs.some((p) => /Spectral/.test(p.name))) T = U; }
+		E.act(T, { t: 'pack', i: E.view(T).packs.findIndex((p) => /Spectral/.test(p.name)) });
+		const sg = create_card('Spectral', G().pack_cards, null, null, null, null, 'c_sigil'); G().pack_cards.emplace(sg); E_MANAGER.flush();
+		const at = E.view(T).pack.cards.findIndex((c) => c.key === 'c_sigil'), ids = E.view(T).board.map((col) => col[0].id);
+		const r = E.act(T, { t: 'take', i: at }), suits = new Set(G().playing_cards.filter((c) => ids.includes(c.sort_id)).map((c) => c.base.suit));
+		const ev = (r.events || []).find((e) => e.t === 'changed');
+		A(r.ok && ev && ev.cells.length === 7 && ev.cells.every((c) => c[1] === 0) && suits.size === 1, 'a spectral that acts on "the cards in your hand", taken from a pack, acts on the whole row the pack dealt (Sigil: all 7 are one suit)', [ev && ev.cells.length, [...suits]]);
+		while (T.phase === 'pack') E.act(T, { t: 'skip' });
 	}
 
 	// ---- a run begun under the earlier rules has no Spectral packs
