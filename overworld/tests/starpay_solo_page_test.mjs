@@ -3,8 +3,8 @@
 //   * Marblefall (its own page code): New Run asks the server for the run's seed; the run is played; when it is over the
 //     server plays it again and pays the account, and the end screen says "+5 ★"; the device counted nothing itself;
 //   * a run on a seed that was typed in is practice: it plays the same and the end screen says it pays no stars;
-//   * Inkwell (the shared solo-run page code, site/solorun.js; a game the server cannot replay, so it is capped): New Run
-//     takes the server's seed too, and its run goes to the server when it ends.
+//   * Inkwell (the shared solo-run page code, site/solorun.js; the server replays it with the dictionary): New Run takes
+//     the server's seed too, and its run goes to the server when it ends.
 // (A guest's run pays nothing and says to sign in: each game's own page test. The server's checks: starpay_server_test.)
 //   node overworld/tests/starpay_solo_page_test.mjs
 import fs from 'fs';
@@ -26,6 +26,8 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(100); } return false; }
 
+// (what the server reads from the site itself, to play an Inkwell or Shadow Circuit run again: here, this checkout's files)
+const MP_STATIC = async (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec('CREATE TABLE mp_store (key TEXT PRIMARY KEY, value TEXT, updated_at INTEGER)');
 const MP_DB = { prepare(sql) { const st = sqlite.prepare(sql); const b = []; const api = { bind(...a) { b.length = 0; b.push(...a); return api; }, async first() { return st.get(...b) ?? null; }, async run() { const r = st.run(...b); return { meta: { changes: r.changes } }; }, async all() { return { results: st.all(...b) }; } }; return api; } };
@@ -33,7 +35,7 @@ const bundle = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mp-starpay-page-
 buildSync({ entryPoints: [path.join(ROOT, 'server/mp.mjs')], bundle: true, platform: 'node', format: 'esm', outfile: bundle, banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" }, logLevel: 'silent' });
 const { default: handler } = await import(pathToFileURL(bundle).href);
 let apiN = 0;
-const api = async (action, body = {}, token) => (await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.3.' + (1 + (apiN >> 8 & 0xff)) + '.' + (1 + (apiN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB })).json();
+const api = async (action, body = {}, token) => (await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.3.' + (1 + (apiN >> 8 & 0xff)) + '.' + (1 + (apiN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB, MP_STATIC })).json();
 const dbRow = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.txt': 'text/plain', '.woff2': 'font/woff2' };
 const server = http.createServer(async (req, res) => {
@@ -41,7 +43,7 @@ const server = http.createServer(async (req, res) => {
 	if (u.startsWith('/api/')) {
 		let raw = ''; for await (const c of req) raw += c;
 		if (!req.headers.authorization || u !== '/api/mp') { res.writeHead(401, { 'content-type': 'application/json' }); res.end('{"error":"not logged in"}'); return; }
-		try { const r = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.2.0.' + (req.socket.remotePort % 250 + 1), authorization: req.headers.authorization }, body: raw }), { MP_DB }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); }
+		try { const r = await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.2.0.' + (req.socket.remotePort % 250 + 1), authorization: req.headers.authorization }, body: raw }), { MP_DB, MP_STATIC }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); }
 		catch (e) { res.writeHead(500); res.end(JSON.stringify({ error: String(e) })); }
 		return;
 	}
@@ -91,7 +93,7 @@ try {
 		A(!t.errors.length, 'Marblefall: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
-	// ---------------- Inkwell: the shared solo-run page code (and a capped game)
+	// ---------------- Inkwell: the shared solo-run page code (the server replays it with the dictionary)
 	{
 		const t = await open('/inkwell/', '__inkwell');
 		A(t.ok, 'Inkwell: the page is ready (signed in)');
