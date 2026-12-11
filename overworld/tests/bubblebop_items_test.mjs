@@ -14,8 +14,10 @@ import { step, nodeHook } from './bubblebop_lib.mjs';
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 700) : '')); } };
 const G = () => Eng._G();
+// (THE RUNS HERE ARE PLAYED ON RULES REVISION 14: the inventory as it was before a run had a deck. From revision 15 the
+// Red Deck gives a second Bomb: bubblebop_decks_test.mjs.)
 const give = (key) => { const c = add_joker(key); E_MANAGER.flush(); return c; };
-const blind = (keys = [], seed = 'inv-1') => { const S = E.create(seed), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js, H: nodeHook(E, S) }; };
+const blind = (keys = [], seed = 'inv-1') => { const S = E.create(seed, 14), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js, H: nodeHook(E, S) }; };
 const item = (S, id) => E.view(S).items.find((i) => i.id === id);
 const stock = (S) => E.view(S).items.map((i) => i.id + ' ' + i.left + '/' + i.own).join(', ');
 const toShop = (r) => { for (let i = 0; i < 40 && step(r.H, 'best') !== 'shop'; i++) { /* the blind */ } return r.S.phase === 'shop'; };
@@ -55,7 +57,7 @@ try {
 		const u = blind(['j_burnt']); E.act(u.S, MAG); E.act(u.S, { t: 'bomb', at: [3, 3] });
 		A(Object.values(E.view(u.S).handLevels).filter((h) => h.level === 2).length === 1, 'Burnt Joker: the first Bomb of the round levels a hand up, a Magnet used before it or not');
 		// The Water: no discards is no Bombs
-		const w = E.create('tune-0'), WH = nodeHook(E, w); G().GAME.round_resets.blind_choices.Boss = 'bl_water';
+		const w = E.create('tune-0', 14), WH = nodeHook(E, w); G().GAME.round_resets.blind_choices.Boss = 'bl_water';
 		for (let i = 0; i < 200 && !(w.phase === 'blind' && w.level === 3); i++) { if (w.phase === 'shop') E.act(w, { t: 'next' }); else step(WH, 'best'); if (w.phase === 'lost') break; }
 		E.act(w, { t: 'blind' });
 		A(E.view(w).blind.name === 'The Water' && stock(w) === 'bomb 0/1, magnet 2/2' && !E.act(w, { t: 'bomb', at: [3, 3] }).ok && E.act(w, MAG).ok, 'The Water (it starts with 0 discards): no Bomb for that blind; the Magnets are there', stock(w));
