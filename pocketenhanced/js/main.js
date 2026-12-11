@@ -1454,7 +1454,7 @@ async function flushStars() {
 	try {
 		for (let c; (c = outbox()[0]);) {
 			let r = null; try { r = await net.call('stars-earn', { game: 'pocket', kind: c.kind, key: c.key, stars: c.stars }); } catch (e) { r = null; }
-			if (!r) break;   // (offline: it stays, and is sent again later)
+			if (!r || (!r.error && !Number.isInteger(r.paid))) break;   // (offline, or an answer that is not the server's: it stays, and is sent again later)
 			keepOutbox(outbox().filter(x => !(x.kind === c.kind && x.key === c.key)));
 			if (r.wallet) Stars.absorb(r.wallet);
 			if (r.error) toast(`${starN(c.stars)} not paid: ${r.error}`);
@@ -1783,9 +1783,12 @@ function cardActions(c, shown, draw) {
 	inspect(c, null, null, acts, shown);
 }
 /** Stars for a finished match (once per match: a reload does not pay again). -> how many stars. */
+let matchWorth = 0;   // (what the match just finished was worth: a guest is told, and to sign in)
 function payPacks(won, key) {
+	matchWorth = 0;
 	if (SV.prefs().paid === key) return 0;
 	SV.setPref('paid', key);
+	matchWorth = (won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH) * STAR;
 	return payStars(won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH, 'match', key);
 }
 
@@ -2421,7 +2424,7 @@ function finish() {
 		} }
 	const emblemsNew = checkEmblems();
 	const box = h('div', 'pe-end');
-	box.appendChild(h('div', 'pe-note', `${esc(w != null ? V.players[w].name + ' wins' : 'Nobody wins')} — ${esc(V.over.why)}<br><br>${V.players.map(p => `${esc(p.name)}: ${p.points} point${p.points === 1 ? '' : 's'}`).join(' · ')}${earned ? `<br><br><b class="money pe-earned">+${starN(earned)}</b>` : ''}`));
+	box.appendChild(h('div', 'pe-note', `${esc(w != null ? V.players[w].name + ' wins' : 'Nobody wins')} — ${esc(V.over.why)}<br><br>${V.players.map(p => `${esc(p.name)}: ${p.points} point${p.points === 1 ? '' : 's'}`).join(' · ')}${earned ? `<br><br><b class="money pe-earned">+${starN(earned)}</b>` : matchWorth && !signedIn() ? `<br><br><b class="muted pe-earned">sign in to earn ${starN(matchWorth)}</b>` : ''}`));
 	// how it went (owner, 2026-11-18, "a proper match end": the cards that did the work, the numbers, today's missions)
 	if (YOU() != null) {
 		const me = YOU(), ms = matchStats(V.log, V.players), mine = ms.seats[me], row = h('div', 'pe-endrow');

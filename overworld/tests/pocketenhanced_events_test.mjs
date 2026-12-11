@@ -78,15 +78,15 @@ try {
 	A(await page.evaluate(() => { const c = window.__pocket.recipe().config; return c.event && c.event.i === 0 && c.opts && c.opts.points === 2 && window.__pocket.state().opts.points === 2; }), 'battle 1: an event match, played to 2 points');
 	await playTo(true); await waitFor(() => page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
 	const n1 = await page.evaluate(() => (document.querySelector('.pe-eventnote') || {}).textContent || ''), s1 = await page.evaluate(() => window.__pocket.stars());
-	A(/Event battle 1 won: \+100 ★/.test(n1) && s1 - s0 >= 100, 'a win: "Event battle 1 won: +100 ★", the stars paid', { n1, s0, s1 });
+	A(/Event battle 1 won: sign in to earn 100 ★/.test(n1) && s1 === s0, 'a win, as a guest: "Event battle 1 won: sign in to earn 100 ★", nothing paid', JSON.stringify({ n1, s0, s1 }));
 	await click('eventback'); await sleep(300);
-	A(await page.evaluate(() => /✓ Battle 1/.test(document.querySelector('[data-k="eb0"]').textContent)), 'battle 1 marked ✓');
+	A(await page.evaluate(() => !/✓ Battle 1/.test(document.querySelector('[data-k="eb0"]').textContent)), 'battle 1 is not marked ✓ for a guest: it still pays its first win after signing in');
 	await click('eb0'); await sleep(600); await playTo(true); await waitFor(() => page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
-	A(/Won again/.test(await page.evaluate(() => document.querySelector('.pe-eventnote').textContent)), 'a second win of it: "Won again", nothing paid');
+	A(/sign in to earn 100 ★/.test(await page.evaluate(() => document.querySelector('.pe-eventnote').textContent)), 'a second win of it, still a guest: the same word, nothing paid');
 	await click('eventback'); await sleep(300); await click('eb1'); await sleep(600); await playTo(false); await waitFor(() => page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
 	A(/Not this time/.test(await page.evaluate(() => document.querySelector('.pe-eventnote').textContent)), 'a loss: "Not this time: try again"');
 	await page.evaluate(() => { while (document.querySelector('.modal')) { const l = document.querySelector('.modal [data-k="leave"]'); if (l) { l.click(); break; } const b = [...document.querySelectorAll('[data-k="back"]')].pop(); if (!b) break; b.click(); } }); await sleep(400);
-	A(/\(1 \/ 3\)/.test(await menu()), 'the main menu: (1 / 3)', await menu());
+	A(/\(0 \/ 3\)/.test(await menu()), 'the main menu: (0 / 3) (a guest\'s wins are not counted as paid)', await menu());
 	A(!errors.length, 'no page errors', errors.slice(0, 3));
 	await ctx.close();
 	// an Apex-only week

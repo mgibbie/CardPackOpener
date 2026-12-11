@@ -299,7 +299,7 @@ try {
 		await shot('6_over');
 		{	// a finished match pays stars (200 for a win, 100 otherwise: a pack costs 100), and no packs
 			const paid = await page.evaluate(() => { const v = window.__pocket.view(), c = window.__pocket.collection(); return { packs: c.packs, stars: window.__pocket.stars(), won: v.over.winner === 0, shown: document.querySelector('.pe-earned')?.textContent || '', btn: !!document.querySelector('[data-k="packs"]') }; });
-			A(paid.packs === 0 && paid.stars === 0 && paid.shown === '' && paid.btn, `[${name}] finishing the match pays a guest no stars (they are earned on the account)`, paid);
+			A(paid.packs === 0 && paid.stars === 0 && paid.shown === `sign in to earn ${paid.won ? 200 : 100} ★` && paid.btn, `[${name}] finishing the match pays a guest no stars (they are earned on the account), and says what it was worth`, paid);
 		}
 
 		// ---------- the replay ----------

@@ -70,8 +70,10 @@ try {
 		return P.state().over && P.state().over.winner; }, seat);
 	const w1 = await winAs(0);
 	await waitFor(() => page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
-	const e1 = await page.evaluate(() => ({ note: (document.querySelector('.pe-trainer') || {}).textContent || '', back: !!document.querySelector('[data-k="toworld"]'), stars: window.__pocket.stars() }));
-	A(w1 === 0 && /Brock: \+150 ★/.test(e1.note) && e1.stars - stars0 >= TRAINER_STARS && e1.back, `I win: "Brock: +150 ★", ${TRAINER_STARS} stars more, and a "Back to the overworld" button`, [w1, e1, stars0]);
+	const e1 = await page.evaluate(() => ({ note: (document.querySelector('.pe-trainer') || {}).textContent || '', back: !!document.querySelector('[data-k="toworld"]'), stars: window.__pocket.stars(), claims: window.__pocket.starClaims().filter(c => c.kind === 'trainer') }));
+	// (stars are earned on the account, owner 2026-12-10: the page does not count them. Signed in, with no server behind this test's
+	// page, the win's stars are a claim waiting to be sent)
+	A(w1 === 0 && /Brock: \+150 ★/.test(e1.note) && TRAINER_STARS === 150 && e1.stars === stars0 && e1.claims.length === 1 && e1.claims[0].stars === TRAINER_STARS && e1.back, `I win: "Brock: +150 ★", its ${TRAINER_STARS} stars a claim for the server to pay (none counted on the device), and a "Back to the overworld" button`, JSON.stringify([w1, e1, stars0]));
 	await page.evaluate(() => document.querySelector('.modal [data-k="rematch"]').click()); await sleep(500);
 	const w2 = await winAs(0);
 	await waitFor(() => page.evaluate(() => !!document.querySelector('.modal .pe-end')), 8000);
