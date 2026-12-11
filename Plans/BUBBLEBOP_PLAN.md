@@ -333,6 +333,8 @@ board** where Balatro picks cards in hand.
   Queen and King, The Fish the bubbles that drop in after a chain, The Wheel 1 bubble in 7. A face-down bubble can go
   in a path, be swapped and be bombed; what it is shows when it pops. A path through one names no hand until then.
 - **The Serpent is left out** (owner, 2026-12-11): Bubblebop never rolls it.
+- **The House is left out** (owner, 2026-12-11: "get rid of the house"): from rules revision 12 it is never rolled.
+  The Mark, The Fish and The Wheel still turn bubbles face-down.
 
 ## 7b. The inventory (owner, 2026-12-11)
 

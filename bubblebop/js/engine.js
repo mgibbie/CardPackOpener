@@ -55,7 +55,8 @@ import { JOKERS, liveAt } from './jokers.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 11, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11;
+export const RULES_REV = 12, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12;
+//  12: The House is not rolled (owner, 2026-12-11: "get rid of the house")
 //  11: a pack of tarots or spectrals deals ONE ROW of bubbles to use its cards on, not a whole board (owner, 2026-12-11:
 //      "49 is way too many"); a spectral that acts on "the cards in your hand" acts on that whole row
 //  10: TAGS (stage 4, part 2): a Small or Big Blind may be skipped for its tag   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
@@ -235,6 +236,9 @@ export function newGame(seed, rev = RULES_REV) {
 	// (owner, 2026-12-11: The Serpent, which draws 3 cards after every play, is left out of Bubblebop. It is first rolled at
 	// ante 5, so banning it here, after the run's first boss is rolled, loses nothing.)
 	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
+	// (owner, 2026-12-11: "get rid of the house". The House, which turns the whole first board face-down, is left out too.
+	// It is first rolled for ante 2, after this. A run begun before revision 12 may still meet it.)
+	if (rev >= REV_NO_HOUSE) G.GAME.banned_keys.bl_house = true;
 	// THE JOKERS (stage 2). Micatro's own shop sells them: its two card slots hold jokers only (no tarot or planet cards
 	// until stage 3), and only the jokers that are in the game yet (jokers.js: the batches).
 	if (rev < REV_TAROTS) G.GAME.tarot_rate = 0;
