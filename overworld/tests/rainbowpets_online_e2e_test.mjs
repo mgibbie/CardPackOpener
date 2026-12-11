@@ -83,7 +83,9 @@ A(tokens.alice && tokens.bob && tokens.carol, 'three real accounts; alice is fri
 // opened Cosmo, Lightning Ball and Crinkle (written to his account here as his packs would have); alice and carol have the starters.
 sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?)').run('rpcol:bob', JSON.stringify({ rev: 1, g: { 'p13:0': 1, 'p18:0': 1, 'p26:0': 1 }, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now() }), Date.now());
 // (alice's account already holds 8 stars, from before earnings moved to the account: a signed-in page shows the ACCOUNT's wallet)
-await call('stars-sync', { wallet: { e: { phonealice01: 8 }, s: {} } }, tokens.alice);
+// (the wallet is locked, owner 2026-12-10: a device cannot say it earned stars. The 8 stars are put on alice's account as a
+// payment by the server would be)
+sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('stars:alice', JSON.stringify({ rev: 1, e: { tests0: 8 }, s: {}, at: Date.now() }), Date.now());
 const stateOf = async (n) => (await call('state', {}, tokens[n])).state || { username: n };
 
 let browser;
@@ -179,7 +181,7 @@ try {
 		await carol.ready();
 		A(await waitFor(async () => { const v = await carol.V(); return v && v.seed === a0.seed; }, 15000), "carol (alice's friend) watches alice's online match");
 		// bob gives up: alice wins online, and is paid stars
-		A(await waitFor(() => alice.page.evaluate(() => window.__rpets.wallet() === 8 && document.getElementById('rp-stars') && document.getElementById('rp-stars').textContent === '8'), 10000), 'a signed-in page opens with the account wallet (the 8 stars alice won on her other device)');
+		A(await waitFor(() => alice.page.evaluate(() => window.__rpets.wallet() === 8 && document.getElementById('rp-stars') && document.getElementById('rp-stars').textContent === '8'), 10000), 'a signed-in page opens with the account wallet (the 8 stars on her account)');
 		const before = await alice.page.evaluate(() => window.__rpets.wallet());
 		await bob.click('.b-menu');
 		await bob.click('.b-giveup');
