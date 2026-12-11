@@ -45,20 +45,30 @@ const A = (ok, msg, extra) => { if (ok) { pass++; console.log('ok  - ' + msg); }
 	// two devices of one player, each a storage of its own
 	const dev = () => { const mem = new Map(), use = () => { globalThis.localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); } }; }; return { use, sync: async () => { use(); return W.sync((a, b) => server('ann', JSON.parse(JSON.stringify(b)))); }, earn: n => { use(); return W.earn(n); }, spend: n => { use(); return W.spend(n); }, stars: () => { use(); return W.stars(); } }; };
 	const phone = dev(), laptop = dev();
-	phone.earn(300); A(await phone.sync() === 'saved' && (await server('ann', {})).stars === 300, "a signed-in player's stars go to the account");
-	A(await laptop.sync() === 'saved' && laptop.stars() === 300, 'a second device has them');
-	laptop.spend(100); phone.earn(50);
+	// THE WALLET IS LOCKED (owner, 2026-12-10: stars are earned on the account, not the device). A device cannot tell the account
+	// it earned stars; the account's wallet replaces the device's copy at every sync; what a device SPENT still reaches it.
+	phone.earn(300); A(await phone.sync() === 'saved' && (await server('ann', {})).stars === 0 && phone.stars() === 0, 'stars a device says it earned do not reach the account, and after the sync the device shows what the account holds: none');
+	/** The server pays the account (as server/starpay.mjs does): its own counter brought up to n. */
+	const serverPays = (user, n) => { const k = 'stars:' + user, cur = rows.has(k) ? JSON.parse(rows.get(k)) : { rev: 0, e: {}, s: {} }; rows.set(k, JSON.stringify({ ...cur, rev: (cur.rev || 0) + 1, e: { ...cur.e, games0: n }, s: cur.s || {} })); };
+	serverPays('ann', 300);
+	A(await laptop.sync() === 'saved' && laptop.stars() === 300 && await phone.sync() === 'saved' && phone.stars() === 300, 'stars the server paid are on every device of the account');
+	laptop.spend(100);
 	await laptop.sync(); await phone.sync(); await laptop.sync(); await phone.sync(); await phone.sync();
-	A(phone.stars() === 250 && laptop.stars() === 250 && (await server('ann', {})).stars === 250, 'one device spends, the other earns: both end with the same balance, however often they sync');
+	A(phone.stars() === 200 && laptop.stars() === 200 && (await server('ann', {})).stars === 200, 'one device spends: every device ends with the same balance, however often they sync');
 	// a sync whose answer is lost, then sent again
-	phone.earn(40); phone.use(); await W.sync(async (a, b) => { await server('ann', JSON.parse(JSON.stringify(b))); return null; });
+	phone.spend(40); phone.use(); await W.sync(async (a, b) => { await server('ann', JSON.parse(JSON.stringify(b))); return null; });
 	await phone.sync(); await laptop.sync();
-	A(phone.stars() === 290 && laptop.stars() === 290, 'a sync whose answer was lost and is sent again counts the stars once');
+	A(phone.stars() === 160 && laptop.stars() === 160, 'a sync whose answer was lost and is sent again counts the spending once');
 	// two syncs at the same moment
-	phone.earn(10); laptop.earn(7);
+	phone.spend(10); laptop.spend(7);
 	await Promise.all([phone.sync(), laptop.sync()]); await phone.sync(); await laptop.sync();
-	A(phone.stars() === 307 && laptop.stars() === 307 && (await server('ann', {})).stars === 307 && (await server('bob', {})).stars === 0, "two devices syncing at once both land; another player's wallet is their own");
-	A((await server('ann', { wallet: { e: { junkjunk: 1e12 }, s: 'x' } })).stars === 307 + 1e9, '(a count is bounded, whatever is sent)');
+	A(phone.stars() === 143 && laptop.stars() === 143 && (await server('ann', {})).stars === 143 && (await server('bob', {})).stars === 0, "two devices syncing at once both land; another player's wallet is their own");
+	// stars a device made up and then spent: its own spending of them takes nothing from the account
+	phone.earn(50); phone.spend(30); await phone.sync(); await laptop.sync();
+	A(phone.stars() === 143 && laptop.stars() === 143 && (await server('ann', {})).stars === 143, 'a device that makes up 50 stars and spends 30 of them takes nothing from the account, and is shown the account\'s 143 again');
+	// spent while the request was out: kept on top of the answer
+	{ phone.use(); const st = await W.sync(async (a, b) => { const r = await server('ann', JSON.parse(JSON.stringify(b))); W.spend(3); return r; }); A(st === 'saved' && phone.stars() === 140 && (await phone.sync()) === 'saved' && (await server('ann', {})).stars === 140, 'stars spent on the device while a sync was out are not lost: they are on top of the answer, and reach the account at the next sync'); }
+	A((await server('ann', { wallet: { e: { junkjunk: 1e12 }, s: 'x' } })).stars === 140, '(a made-up count of a trillion earned is ignored, whatever is sent)');
 }
 
 // ===== 3. a new player =====

@@ -47,8 +47,8 @@ rules engine, pure: `view()` / `label()`), `js/save.js` (run + device replays), 
   (`server/rpcol.mjs` is the pattern); the page shows what the server last told it.
 - Spending: ask the server where the thing bought is kept on the account. (`Stars.spend(n)` on the device is what the
   older games still do.)
-- Older games that still count on the device (`Stars.earn(n)` then `Stars.sync(...)`) are being moved one at a time;
-  when the last is moved the server stops reading device-reported earnings.
+- The wallet is locked (2026-12-10): every game has been moved, and the server no longer reads earnings a device
+  reports (`stars-sync` takes only what a device spent). `Stars.earn(n)` pays nothing on an account.
 - Show the balance (`Stars.stars()`) where it is earned or spent; expose `window.__<game>.wallet` for tests.
 - Pay once per finished run (and on abandon, what was banked).
 - Anything tradeable is valued in stars (`site/values.js`), so it can be traded and staked.

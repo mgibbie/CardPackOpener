@@ -137,7 +137,11 @@ try {
 	const sync = await api('stars-sync', { wallet: { e: { [STAR_DEVICE]: 999999, rpacks0: 5000 }, s: {} } }, tok.paycyd);
 	A(paidOut('paycyd') === wasPaid && bal('paycyd') === wasBal && sync.stars === wasBal && (sync.wallet.e[STAR_DEVICE] || 0) === wasPaid && !sync.wallet.e.rpacks0, 'a device that syncs a wallet claiming a million stars "paid by the server" is not believed: the account\'s own count stands, and is what it is handed back', sync.stars);
 	const dev = await api('stars-sync', { wallet: { e: { phonecyd01: 7 }, s: {} } }, tok.paycyd);
-	A(dev.stars === wasBal + 7, '(a game not moved over yet still counts on the device, until the last one is moved: that is still read)', dev.stars);
+	A(dev.stars === wasBal && dev.wallet.e.phonecyd01 === undefined && bal('paycyd') === wasBal, 'THE WALLET IS LOCKED: a device that says it earned 7 stars is not believed either. No game counts on the device any more, and the server takes no earnings from one', dev.stars);
+	// what a device may still report is what it SPENT, less whatever it paid for with stars the account never had
+	const sp1 = await api('stars-sync', { wallet: { e: { phonecyd01: 300 }, s: { phonecyd01: 200 } } }, tok.paycyd);
+	const sp2 = await api('stars-sync', { wallet: { e: { phonecyd01: 300 }, s: { phonecyd01: 310 } } }, tok.paycyd);
+	A(sp1.stars === wasBal && sp2.stars === Math.max(0, wasBal - 10) && sp2.wallet.s.phonecyd01 === 10, 'a device that "earned" 300 the account never paid and spent 200 of them takes nothing from the account; spending 310 takes the 10 that were the account\'s', [wasBal, sp1.stars, sp2.stars]);
 
 	// ---------- stopped between the two rows
 	const sp = row('starpay:paycyd'); put('starpay:paycyd', { ...sp, rev: sp.rev + 1, total: sp.total + 15, by: { ...sp.by, rpets: sp.by.rpets + 15 }, runs: { ...sp.runs, [runKey('rpets:solo:lostwrite')]: Math.floor(Date.now() / 86_400_000) } });

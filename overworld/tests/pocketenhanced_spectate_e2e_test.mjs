@@ -444,8 +444,12 @@ try {
 		for (let i = 0; i < 5; i++) await openPack(dave1, 'C');
 		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 5 && sum(a) === 105 && own(a) === 170 && !(a.own || {}).C; }, 15000), 'five packs in hand opened on one device reach the account: twenty-five cards, 170 packs left, none of them Charizard', acct('dave') && [acct('dave').opened, own(acct('dave'))]);
 		// packs are bought with stars: she has three packs' worth (as a few matches would pay), and they reach her account
-		await dave1.page.evaluate(() => window.__pocket.earnStars(300)); await dave1.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-		A(await waitFor(() => wallet('dave') === 300, 10000), 'her stars are kept on her account', String(wallet('dave')));
+		// (the wallet is locked, owner 2026-12-10: a device cannot say it earned stars. The SERVER holds them: the test pays the account
+		// as the server would, and her page takes them in at its next sync)
+		{ const cur = sqlite.prepare("SELECT value FROM mp_store WHERE key = 'stars:dave'").get(), w = cur ? JSON.parse(cur.value) : { rev: 0, e: {}, s: {} };
+			sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('stars:dave', JSON.stringify({ ...w, rev: (w.rev || 0) + 1, e: { ...(w.e || {}), tests0: 300 }, s: w.s || {} }), Date.now()); }
+		await dave1.page.evaluate(async () => { const S = await import('/site/stars.js'), N = await import('/pocketenhanced/js/net.js'); await S.sync((a, b) => N.call(a, b)); });
+		A(wallet('dave') === 300 && await waitFor(() => dave1.page.evaluate(() => window.__pocket.stars() === 300), 10000), 'her stars are on her account, and her page has them', String(wallet('dave')));
 		await openPack(dave1, 'C');
 		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 6 && sum(a) === 110 && a.packs === 0 && own(a) === 170 && wallet('dave') === 200; }, 10000), 'a pack bought and opened on one device reaches the account: five cards more, a hundred stars fewer', [acct('dave') && sum(acct('dave')), wallet('dave')]);
 		const dave2 = await open('dave', '/pocketenhanced/?seed=col-2'); await ready(dave2.page);

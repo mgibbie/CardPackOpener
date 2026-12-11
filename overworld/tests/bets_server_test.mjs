@@ -214,13 +214,13 @@ A(row('betm:' + MC.id).end && row('betm:' + MC.id).end.result === null && total(
 // ===== 9. the wallet =====
 {
 	const before = row('stars:bob');
-	await call('stars-sync', { wallet: { e: { phonebob01: 1 }, s: {} } }, tok.bob);
+	await call('stars-sync', { wallet: { e: {}, s: { phonebob01: 1 } } }, tok.bob);   // (a star spent on his phone: a sync that writes the row)
 	const after = row('stars:bob');
 	A(JSON.stringify(after.bw) === JSON.stringify(before.bw) && after.bw.length > 0, "a star sync keeps the wallet's bet notes (bw: markets paid)", { before: before.bw, after: after.bw });
 	A(W.balance({ e: { tour0: 400 }, s: {} }) === 400 && W.cleanWallet({ e: { tour0: 400, ab: 9 } }).e.tour0 === 400, "the tournament prize counter `tour0` counts in the balance (it was dropped: names had to be 6+ letters)");
 	A(JSON.stringify(W.walletNotes({ th: 1, rk: 2, tp: 3, bq: 4, bw: 5, junk: 6 })) === '{"th":1,"rk":2,"tp":3,"bq":4,"bw":5}', 'walletNotes keeps the bet notes too (every other writer of the row keeps them)');
 }
-A(total() === T0 + 1, 'at the end: every wallet adds up to what it started with (plus the 1 star bob earned on his phone)', { T0, now: total() });
+A(total() === T0 - 1, 'at the end: every wallet adds up to what it started with (less the 1 star bob spent on his phone)', { T0, now: total() });
 
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`\n${pass} passed, ${fail} failed`);

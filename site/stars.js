@@ -61,8 +61,14 @@ export function absorb(w) { const m = mergeWallets(wallet(), w); keep(m); return
  *  -> 'saved' | 'offline' | 'guest'. Never throws. */
 export async function sync(call) {
 	if (!call) return 'guest';
-	let r = null; try { r = await call('stars-sync', { wallet: wallet() }); } catch { r = null; }
+	const sent = wallet(), dev = deviceId();
+	let r = null; try { r = await call('stars-sync', { wallet: sent }); } catch { r = null; }
 	if (!r || r.error || !r.wallet) return 'offline';
-	keep(mergeWallets(wallet(), r.wallet));   // (what was earned or spent here while the request was out stays: joining keeps the larger of each)
+	// THE ACCOUNT'S WALLET IS THE WALLET (owner, 2026-12-10: stars are earned on the account, not the device). What the server
+	// answers replaces this device's copy: stars this device thought it had earned, and the account never paid, are gone.
+	// Only what was SPENT here while the request was out is put back on top (it has not reached the server yet).
+	const a = cleanWallet(r.wallet), now = wallet(), late = Math.max(0, (now.s[dev] || 0) - (sent.s[dev] || 0));
+	if (late) a.s[dev] = Math.min(MAX, (a.s[dev] || 0) + late);
+	keep(a);
 	return 'saved';
 }
