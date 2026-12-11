@@ -4,6 +4,10 @@
 // upright and on its side, with the KEYBOARD only (arrows + Z / X / C / Enter) and with a CONTROLLER only (d-pad + A / B /
 // X / Start). Then the Newspaper question, a win paying stars, the replay of it, and a reload resuming the match.
 //   node overworld/tests/rainbowpets_ui_test.mjs
+import { createHmac } from 'crypto';
+import { seedFor } from '../../server/starpay.mjs';
+process.env.MP_SECRET = 'rp-ui-test-secret';   // (the server signs its seeds with this; set before the server is loaded)
+const devSign = (payload) => createHmac('sha256', process.env.MP_SECRET).update(payload).digest('hex');
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
@@ -704,13 +708,16 @@ try {
 		// a Quick Match really won, played out here (the painter as a sharp computer would), its last move left for the page to make
 		let rec = null;
 		for (let i = 0; i < 400 && !rec; i++) {
-			const setup = { seed: 'q' + (Date.now() - 600000 + i * 1000).toString(36), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'You', pets: ['p1', 'p3', 'p4', 'p5', 'p6', 'p10'] }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }] };
+			// (a match that pays is begun with the SERVER's seed, signed for the account: the test makes the seeds the server would, to try many)
+			const setup = { seed: 'q' + seedFor(devSign, USER, 'rpets', Date.now() - 600000 + i * 1000), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'You', pets: ['p1', 'p3', 'p4', 'p5', 'p6', 'p10'] }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }] };
 			const S = R.newMatch(setup), actions = [];
 			for (let k = 0; k < 3000 && !S.over; k++) { const seat = R.toAct(S), P = R.playerOf(S, seat), a = choose(S, seat, P.cpu || 'normal') || R.idleAction(S); if (R.act(S, seat, a)) break; actions.push([seat, a]); }
 			const last = actions[actions.length - 1];
 			if (S.over && R.wonBy(S.over, 'a') && last[0] === 'a' && last[1].t === 'move') rec = { setup, actions };
 		}
 		A(!!rec, 'a Quick Match the painter really wins was played out (its last move is hers)');
+		// the page's own road: signed in, a new match asks the server for its seed (a guest's is the time alone: checked below)
+		{ const sd = await t.page.evaluate(() => window.__rpets.paidSeed()); A(/^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(sd) && sd === seedFor(devSign, USER, 'rpets', parseInt(sd.split('-')[0], 36)), 'signed in, a new match takes its seed from the server: the moment, signed for this account', sd); }
 		await t.page.evaluate((rec) => { const g = window.__rpets; localStorage.removeItem('magepunk_stars_v1'); g.startLocal(rec.setup, { mode: 'quick' }); const M = g.M; for (const [seat, a] of rec.actions.slice(0, -1)) { if (g.R.act(M.S, seat, a)) throw new Error('the record does not replay on the page'); M.actions.push([seat, a]); } g.refresh(); }, rec);
 		await sleep(900);
 		const w0 = await t.page.evaluate(() => window.__rpets.wallet());
