@@ -57,7 +57,7 @@ export const JOKERS = Object.freeze({
 	j_runner: { name: "Runner", kind: "reworked", batch: 3, text: "Gains +15 Chips if the chain contains a Straight, or +30 Chips if the path is also a straight line (a row, a column or a diagonal)" },
 	j_ice_cream: { name: "Ice Cream", kind: "mapped", batch: 2, text: "+100 Chips, -5 Chips for every hand played" },
 	j_dna: { name: "DNA", kind: "reworked", batch: 3, text: "If the first chain of the round is a single bubble, add a permanent copy of it to your deck and drop the copy into that column" },
-	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the spare bubbles add their chips too)" },
+	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the best 5 name the hand and every bubble scores in full)" },
 	j_blue_joker: { name: "Blue Joker", kind: "reworked", batch: 3, text: "+2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn)" },
 	j_sixth_sense: { name: "Sixth Sense", kind: "same", batch: 9 },
 	j_constellation: { name: "Constellation", kind: "same", batch: 9 },

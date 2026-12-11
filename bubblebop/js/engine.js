@@ -55,7 +55,12 @@ registerMod({
 		// Micatro never draws a hand: the board is dealt and refilled here
 		draw_hand_space: () => 0,
 		// a Bomb is a discard of up to 9 bubbles (Micatro's own limit is 5 cards a discard)
-		selection_limit: (n, what) => (what === 'discard' ? Math.max(n, (2 * BD.BOMB_R + 1) ** 2) : n),
+		// (and with Splash a whole chain longer than 5 is played: see doPop)
+		selection_limit: (n, what) => (what === 'discard' ? Math.max(n, (2 * BD.BOMB_R + 1) ** 2) : what === 'play' && R && R.pop && R.pop.five ? Math.max(n, R.pop.all) : n),
+		// SPLASH ON A CHAIN LONGER THAN 5 (owner, 2026-12-11: "spares score in full"). Every bubble of the chain is played, so
+		// each scores as a played card does (its chips, its seal and enhancement, the jokers that act on scored cards). The
+		// poker hand is still the one its best 5 make: Micatro is handed those five when it asks what hand was played.
+		poker_hand_cards: (cards) => (R && R.pop && R.pop.five && cards.length > R.pop.five.length && R.pop.five.every((c) => cards.includes(c)) ? R.pop.five : cards),
 		// THE JOKERS REWORKED FOR THE GRID that Micatro's own rule cannot serve (the plan's table, batch 3). While a chain is
 		// played (R.pop) or a Bomb goes off (R.bomb), these four answer here instead; anything else falls through to Micatro.
 		//   Blue Joker     +2 Chips for each bubble on the board (Balatro: each card left in the deck)
@@ -237,29 +242,27 @@ function doPop(a) {
 	if (anchor) { moveTo(anchor, G.hand); anchor.debuff = true; }
 	const unanchor = () => { if (anchor) { anchor.debuff = wasDebuff; if (anchor.area === G.hand) moveTo(anchor, R.area); } };
 	const played = bestFive(chain), spare = chain.filter((c) => !played.includes(c));
-	const back = () => { unanchor(); for (const c of [...chain, ...ring]) if (c.area === G.hand || c.area === G.discard) moveTo(c, R.area); G.hand.unhighlight_all(); };
-	let r = mAct({ type: 'highlight', ids: played.map((c) => c.sort_id) });
+	// (with Splash, the spare bubbles of a long chain are played too, and score: `whole`)
+	const whole = spare.length > 0 && held('Splash').length > 0;
+	const besideCards = BD.ringBeside(R.board, path).map((c) => cardOf(BD.at(R.board, c)));
+	R.pop = { onBoard: R.byId.size, black: besideCards.every((c) => c.is_suit('Clubs', null, true) || c.is_suit('Spades', null, true)), five: whole ? played : null, all: chain.length };
+	const lim = G.hand.config.highlighted_limit;
+	const back = () => { R.pop = null; G.hand.config.highlighted_limit = lim; unanchor(); for (const c of [...chain, ...ring]) if (c.area === G.hand || c.area === G.discard) moveTo(c, R.area); G.hand.unhighlight_all(); };
+	if (whole) G.hand.config.highlighted_limit = Math.max(lim, chain.length);
+	let r = mAct({ type: 'highlight', ids: (whole ? chain : played).map((c) => c.sort_id) });
 	if (!r.ok) { back(); return fail(r.error); }
-	for (const c of spare) moveTo(c, G.discard);   // (popped with the chain, unscored: not held in hand while it is played)
-	// THE GRID'S OWN PART OF THREE JOKERS (batch 3), added before Micatro plays the hand and taken back if it refuses it:
+	if (!whole) for (const c of spare) moveTo(c, G.discard);   // (popped with the chain, unscored: not held in hand while it is played)
+	// THE GRID'S OWN PART OF TWO JOKERS (batch 3), added before Micatro plays the hand and taken back if it refuses it:
 	//   Runner        its +15 Chips for a Straight is +30 when the path is also a straight line (Micatro adds the first 15)
 	//   Square Joker  its +4 Chips for a chain of 4 is +8 when the 4 are a 2 x 2 square (Micatro adds the first 4)
-	//   Splash        of a chain longer than 5, the spare bubbles add their chips too (to the first bubble of the hand)
-	const shape = BD.shapeOf(path), undo = []; let unSplash = null;
+	const shape = BD.shapeOf(path), undo = [];
 	let straight = false; try { const pi = pokerInfo(played); straight = !!(pi && pi.poker_hands && pi.poker_hands.Straight && pi.poker_hands.Straight.length); } catch (e) { straight = false; }
 	if (straight && shape.line) for (const j of held('Runner')) { const n = j.ability.extra.chip_mod; j.ability.extra.chips += n; undo.push(() => { j.ability.extra.chips -= n; }); }
 	if (path.length === 4 && shape.square) for (const j of held('Square Joker')) { const n = j.ability.extra.chip_mod; j.ability.extra.chips += n; undo.push(() => { j.ability.extra.chips -= n; }); }
-	if (spare.length && held('Splash').length) {
-		const first = played.find((c) => !c.debuff), n = spare.reduce((t, c) => t + (c.debuff ? 0 : (c.base.nominal || 0)), 0);
-		if (first && n) { first.ability.perma_bonus = (first.ability.perma_bonus || 0) + n; unSplash = () => { first.ability.perma_bonus -= n; }; }
-	}
-	const besideCards = BD.ringBeside(R.board, path).map((c) => cardOf(BD.at(R.board, c)));
-	R.pop = { onBoard: R.byId.size, black: besideCards.every((c) => c.is_suit('Clubs', null, true) || c.is_suit('Spades', null, true)) };
 	const score0 = G.GAME.chips;
 	r = mAct({ type: 'play' });
-	R.pop = null;
-	if (unSplash) unSplash();   // (Splash's chips were for this chain only)
 	if (!r.ok) { undo.forEach((f) => f()); back(); return fail(r.error); }
+	R.pop = null; G.hand.config.highlighted_limit = lim;
 	unanchor();
 	// the ring goes back where it was; the chain is gone from the board (to the discard pile, or destroyed)
 	// A ring bubble that the play took out of the hand (The Hook discards 2 of the cards held; a joker may destroy one) is
@@ -270,7 +273,7 @@ function doPop(a) {
 	BD.clear(R.board, [...path, ...taken]);
 	const total = G.GAME.last_hand_total != null ? G.GAME.last_hand_total : G.GAME.chips - score0;
 	R.last = { hand: G.GAME.last_hand_played || '', total, n: path.length };
-	evt({ t: 'pop', path: path.map((c) => [c.x, c.y]), hand: R.last.hand, total, taken: taken.map((c) => [c.x, c.y]), spare: path.filter((c, i) => spare.includes(chain[i])).map((c) => [c.x, c.y]) });
+	evt({ t: 'pop', path: path.map((c) => [c.x, c.y]), hand: R.last.hand, total, taken: taken.map((c) => [c.x, c.y]), spare: whole ? [] : path.filter((c, i) => spare.includes(chain[i])).map((c) => [c.x, c.y]), whole });
 	const wasPlay = phaseNow() === 'play';
 	if (!wasPlay && phaseNow() !== 'lost') { R.beaten++; evt({ t: 'beaten', n: R.beaten }); }
 	settle('pop');
@@ -504,9 +507,10 @@ export function preview(path) {
 	// (a path with a face-down bubble in it: what hand it makes is not known until it is popped)
 	if (cs.some((c) => isDown(BD.at(R.board, c)))) return { ok: true, n: cs.length, hand: '', base: null, hidden: true, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
 	// (of a chain longer than 5, the best 5 are the hand: `spare` are the cells of the others)
-	const five = bestFive(cards), spare = cs.filter((c, i) => !five.includes(cards[i])).map((c) => [c.x, c.y]);
+	const five = bestFive(cards), whole = five.length < cards.length && held('Splash').length > 0;   // (with Splash every bubble of a long chain scores)
+	const spare = whole ? [] : cs.filter((c, i) => !five.includes(cards[i])).map((c) => [c.x, c.y]);
 	let hand = '', base = null; try { const pi = pokerInfo(five); hand = (pi && (pi.disp_text || pi.text)) || ''; const hd = pi && G.GAME.hands[pi.text]; if (hd) base = { chips: hd.chips, mult: hd.mult, level: hd.level }; } catch (e) { hand = ''; }
-	return { ok: true, n: cs.length, hand, base, spare, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
+	return { ok: true, n: cs.length, hand, base, spare, whole, ring: BD.ringOf(R.board, cs).map((c) => [c.x, c.y]), cards: cards.map(faceOf) };
 }
 /** The stars the run is worth so far: 3 a blind beaten, 28 more for winning (100 for a whole run). */
 export function starsFor() { return R ? R.beaten * STARS.BLIND + (G.GAME.won ? STARS.WIN : 0) : 0; }

@@ -103,11 +103,14 @@ try {
 		r = run(['j_splash', 'j_hanging_chad']); put(C, [rank(2), rank('King'), rank(7)]); const lowFirst = popped(r.S, C);
 		r = run(['j_splash', 'j_hanging_chad']); put(C, [rank(2), rank('King'), rank(7)]); const highFirst = popped(r.S, [C[1], C[0], C[2]]);   // (the King, then the 2, then the 7)
 		A(lowFirst === 5 + 2 * 3 + 10 + 7 && highFirst === 5 + 10 * 3 + 2 + 7, 'Hanging Chad: the first scoring bubble of the PATH is retriggered twice, so where the path starts decides which (the same three bubbles: 28 started on the 2, 44 started on the King)', [lowFirst, highFirst]);
-		// a long chain with Splash: the spare bubbles add their chips
-		const L = row(6);
-		r = run(['j_juggler']); put(L, [rank('King'), rank('King'), rank(3), rank(4), rank(6), rank(9)]); const pv = E.preview(r.S, L), plainLong = popped(r.S, L);
-		r = run(['j_juggler', 'j_splash']); put(L, [rank('King'), rank('King'), rank(3), rank(4), rank(6), rank(9)]); const splashLong = popped(r.S, L);
-		A(pv.hand === 'Pair' && pv.spare.length === 1 && plainLong === (10 + 20) * 2 && splashLong === (10 + 20 + 3 + 4 + 6 + 9) * 2, 'Splash on a chain of 6: the best five score in full (a Pair of Kings with three kickers) and the spare bubble adds its chips too', [plainLong, splashLong, pv.spare]);
+		// a long chain with Splash (owner, 2026-12-11: "spares score in full"): the best five name the hand, and the spare
+		// bubble scores like the rest (here Odd Todd's +31 Chips for an odd rank reaches the spare 3 as well as the 9)
+		const L = row(6), lay = () => put(L, [rank('King'), rank('King'), rank(3), rank(4), rank(6), rank(9)]);
+		r = run(['j_juggler']); lay(); const pv = E.preview(r.S, L), plainLong = popped(r.S, L);
+		r = run(['j_juggler', 'j_odd_todd']); lay(); const toddLong = popped(r.S, L);
+		r = run(['j_juggler', 'j_splash', 'j_odd_todd']); lay(); const pvS = E.preview(r.S, L), splashLong = popped(r.S, L), ev = E.view(r.S);
+		A(pv.hand === 'Pair' && pv.spare.length === 1 && !pv.whole && plainLong === (10 + 20) * 2 && toddLong === (10 + 20) * 2, 'a chain of 6 without Splash: the best five are a Pair of Kings, only the Kings score, the spare 3 pops unscored', [plainLong, toddLong, pv.spare]);
+		A(pvS.hand === 'Pair' && pvS.whole && pvS.spare.length === 0 && splashLong === (10 + 10 + 10 + 3 + 4 + 6 + 9 + 31 * 2) * 2 && ev.last.hand === 'Pair' && ev.last.n === 6 && ev.discard === 6, 'Splash on a chain of 6: the hand is still the Pair its best five make, and all 6 bubbles score in full, the spare one too (Odd Todd pays for the 9 and for the spare 3)', [splashLong, pvS.whole, ev.last]);
 	}
 
 	// ---- new cards drop onto the board
