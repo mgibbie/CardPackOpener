@@ -625,8 +625,8 @@ try {
 		A(/Take the stairs out/.test((await t.menu()).items[0]), 'on the last floor the stairs lead out');
 		await t.key('KeyZ', 900);
 		const res = await t.E(async () => { const T = window.__poketactica, F = await import('/poketactica/js/figcol.js'), St = await import('/site/stars.js'); return { hidden: document.getElementById('result').hidden, title: document.getElementById('r-title').textContent, body: document.getElementById('r-body').textContent.replace(/\s+/g, ' '), wallet: St.stars(), w0: window.__stars0, mm: T.P.col.mm, store: F.mmStoreCount(T.P.col), lv: T.P.col.figs['squirtle-mmp'].exp }; });
-		A(!res.hidden && res.title === 'Dungeon cleared!' && /\+310 ★ banked/.test(res.body) && /first clear: 150 ★/.test(res.body) && /Into storage/.test(res.body) && /Sitrus Bead/.test(res.body) && /New record/.test(res.body), 'the result: cleared, 310 stars banked (the purse of 160 and the first-clear 150), what went into storage', res.body);
-		A(res.wallet === res.w0 + 210 && res.mm.clear['whisper-woods'] === 1 && res.mm.best['whisper-woods'] === 5 && JSON.stringify(res.store) === JSON.stringify({ apple: 1, oran: 2, ironthorn: 2, sitrus: 1 }) && res.lv === 5000, 'the wallet, the record, the storage and the leader\'s EXP all show it', [res.wallet - res.w0, res.store, res.lv]);
+		A(!res.hidden && res.title === 'Dungeon cleared!' && /Sign in to earn stars: this was worth 310 ★/.test(res.body) && /Into storage/.test(res.body) && /Sitrus Bead/.test(res.body) && /New record/.test(res.body), 'the result: cleared, worth 310 stars (a guest is paid none: stars are earned on the account, and it says to sign in), what went into storage', res.body);
+		A(res.wallet === res.w0 - 100 && res.mm.clear['whisper-woods'] === 1 && res.mm.best['whisper-woods'] === 5 && JSON.stringify(res.store) === JSON.stringify({ apple: 1, oran: 2, ironthorn: 2, sitrus: 1 }) && res.lv === 5000, 'the wallet (the 100 to enter, nothing earned), the record, the storage and the leader\'s EXP all show it', [res.wallet - res.w0, res.store, res.lv]);
 		await t.key('KeyZ', 600);
 		await t.E(() => window.__poketactica.hub.mmDungeons());
 		ls = await labels();

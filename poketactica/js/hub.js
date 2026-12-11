@@ -155,10 +155,19 @@ export function createHub(ctx) {
 	function goals(tab = H.goalTab || 0, focusId) {
 		H.goalTab = tab;
 		const c = col(), day = dayOf(), cnt = loadDaily(day), env = goalEnv();
-		const pay = (r, what, id) => {
-			if (!r) { sfx.error(); return goals(tab, id); }
-			ctx.saveCol(r.col); Stars.earn(r.stars); ctx.starsSpent && ctx.starsSpent();
-			sfx.coin && sfx.coin(); ctx.toast(what + ': +' + r.stars + ' ★ · ★ ' + Stars.stars() + ' in your wallet');
+		// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10): the SERVER pays a milestone (once an account) or a day's task
+		// (once a day), by its id and its own value for it. Only then is it marked claimed here. A guest is told to sign in,
+		// and nothing is marked, so it can be claimed after signing in.
+		let paying = false;
+		const pay = async (r, what, id, kind) => {
+			if (!r || paying) { sfx.error(); return goals(tab, id); }
+			paying = true;
+			const a = ctx.earnGoal ? await ctx.earnGoal(kind, id, day, r.stars) : { state: 'guest' };
+			paying = false;
+			if (a.state === 'guest') { sfx.error(); ctx.toast('Sign in to claim it: ' + r.stars + ' ★ (stars are earned on your account)'); return goals(tab, id); }
+			if (a.state !== 'paid') { sfx.error(); ctx.toast('Not claimed: ' + a.why); return goals(tab, id); }
+			ctx.saveCol(r.col);
+			sfx.coin && sfx.coin(); ctx.toast(what + (a.paid ? ': +' + a.paid + ' ★' : ': already paid to your account') + ' · ★ ' + Stars.stars() + ' in your wallet');
 			goals(tab, id);
 		};
 		const tabs = GOAL_TABS.map((t, i) => btn(esc(t), { cls: 'bal-tab' + (i === tab ? ' is-on' : ''), go: () => goals(i) })).join('');
@@ -170,7 +179,7 @@ export function createHub(ctx) {
 		let rows, sub;
 		if (tab === 0) {
 			const list2 = dailyState(c, day, cnt);
-			rows = list2.map((t) => { ids.push(t.id); return row(t, '', () => pay(claimDaily(col(), t.id, day, loadDaily(day)), t.name, t.id)); });
+			rows = list2.map((t) => { ids.push(t.id); return row(t, '', () => pay(claimDaily(col(), t.id, day, loadDaily(day)), t.name, t.id, 'daily')); });
 			sub = 'Three tasks a day, the same for everyone; new ones at midnight UTC. What you do is counted on this device.';
 		} else if (tab === 2) {
 			// (plan item R2) THE TROPHY SHELF: every mode on one screen, what is done and what is next. Z goes to that next milestone.
@@ -181,7 +190,7 @@ export function createHub(ctx) {
 			sub = 'What you have done in every mode, and what is next in each.';
 		} else {
 			const list2 = milestoneState(c, env).sort((a, b) => (a.claimed - b.claimed) || (b.done - a.done));   // (to claim first, then under way, then claimed; the list's own order within each)
-			rows = list2.map((m) => { ids.push(m.id); return row(m, m.group, () => pay(claimMilestone(col(), m.id, env), m.name, m.id)); });
+			rows = list2.map((m) => { ids.push(m.id); return row(m, m.group, () => pay(claimMilestone(col(), m.id, env), m.name, m.id, 'goal')); });
 			sub = `One-time targets across every mode: ${list2.filter((m) => m.claimed).length} of ${MILESTONES.length} claimed.`;
 		}
 		render(`<div class="ph-screen">

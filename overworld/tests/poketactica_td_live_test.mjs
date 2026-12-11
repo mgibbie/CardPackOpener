@@ -218,6 +218,14 @@ try {
 	await sleep(600);
 	const res = await alice.E(() => ({ shown: !document.getElementById('result').hidden, title: document.getElementById('r-title').textContent, body: document.getElementById('r-body').textContent.replace(/\s+/g, ' '), stars: window.__poketactica.wallet(), col: JSON.parse(localStorage.getItem('magepunk_poketactica_figs_v1')), saved: localStorage.getItem('magepunk_poketactica_td_v1') }));
 	A(res.shown && /Retired/.test(res.title) && /Wave \d+ cleared on Meadow Loop/.test(res.body) && /New record/.test(res.body), 'the results: the wave reached, a new record', res.body.slice(0, 200));
+	// STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; poketactica/js/starpay.js, server/starpay.mjs): alice is signed in, so
+	// the run's stars are reported with her ticket and the SERVER pays them; the result's line and her wallet show it
+	{
+		const got = await waitFor(() => alice.E(() => { const p = window.__poketactica.pay(); return !!p && p.state === 'paid'; }), 10000);
+		const pd = await alice.E(() => { const p = window.__poketactica.pay() || {}; return { worth: p.worth, paid: p.paid, state: p.state, line: (document.querySelector('#result .pt-pay') || {}).textContent, wallet: window.__poketactica.wallet() }; });
+		const spRow = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('starpay:alice'), sp = spRow ? JSON.parse(spRow.value) : null;
+		A(got && pd.worth > 0 && pd.paid === pd.worth && sp && sp.by.tactica === pd.worth && new RegExp('^\\+' + pd.worth + ' ★ banked · ★ ' + pd.wallet + ' in your star wallet').test(pd.line || ''), 'stars: the run\'s stars are paid by the server to her account; the result says "+N ★ banked" with her wallet', JSON.stringify([pd, sp && sp.by]));
+	}
 	A(res.stars > stars0 && res.col.td['td-loop'] >= 2 && Object.values(res.col.figs).some((f) => f.exp > 0) && res.saved === null, 'stars banked, the record kept, EXP on the towers, the saved run cleared', { stars: [stars0, res.stars], td: res.col.td });
 	const rid = await waitFor(() => alice.E(() => !!window.__poketactica.P.replayId), 15000) ? await alice.E(() => window.__poketactica.P.replayId) : null;
 	A(rid && await alice.E(() => [...document.querySelectorAll('#result .pt-rp')].some((x) => /Watch replay/.test(x.textContent))), 'its replay is stored: the results offer Watch replay', rid);

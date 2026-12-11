@@ -28,9 +28,10 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX, TACTICA } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
 import * as PEAR from '../../pairofpears/js/pear.js';
+import * as TG from '../../poketactica/js/goals.js';
 import * as MF from '../../marblefall/js/engine.js';
 import * as INK from '../../inkwell/js/engine.js';
 import * as SC from '../../shadowcircuit/js/engine.js';
@@ -73,7 +74,7 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve', 'payfay', 'paygus']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
@@ -232,6 +233,30 @@ try {
 		A(bad[0].status === 400 && bad[1].status === 400 && bad[2].status === 403 && bad[3].status === 403 && bad[4].status === 403 && paidOut('payeve') === e0 + due1, 'a record with actions the rules refuse, and one that is not a record: not paid; a typed seed, another account\'s seed, another game\'s seed: practice', bad.map((r) => r.status));
 		const p3 = await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts }, tok.payeve);
 		A(p3.status === 200 && p3.paid === r2.stars, 'a bad record does not use the seed up: the real run on it is paid', [p3.paid, r2.stars]);
+	}
+	// ---------------- POKETACTICA (capped: runs by ticket; milestones and daily tasks by id, at the server's own value)
+	{
+		const tick = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'tactica' }, tok[u])).seed; };
+		const f0 = paidOut('payfay'), t1 = await tick('payfay');
+		const r1 = await api('stars-earn', { game: 'tactica', kind: 'run', seed: t1, stars: 310 }, tok.payfay), r2 = await api('stars-earn', { game: 'tactica', kind: 'run', seed: t1, stars: 310 }, tok.payfay);
+		A(r1.paid === 310 && r2.paid === 0 && r2.already && paidOut('payfay') === f0 + 310 && row('starpay:payfay').by.tactica === 310, 'Poketactica: a run reported with the server\'s ticket is paid its 310 stars, once', [r1.paid, r2.paid, r1.error]);
+		const bad = [await api('stars-earn', { game: 'tactica', kind: 'run', seed: await tick('payfay'), stars: TACTICA.RUN_MAX + 1 }, tok.payfay), await api('stars-earn', { game: 'tactica', kind: 'run', seed: 'no-ticket', stars: 50 }, tok.payfay), await api('stars-earn', { game: 'tactica', kind: 'run', seed: await tick('paygus'), stars: 50 }, tok.payfay), await api('stars-earn', { game: 'tactica', kind: 'what', stars: 50 }, tok.payfay)];
+		A(bad[0].status === 400 && bad[1].status === 403 && bad[2].status === 403 && bad[3].status === 400 && paidOut('payfay') === f0 + 310, 'more than one run can be worth, no ticket, another account\'s ticket, an unknown kind: not paid', bad.map((r) => r.status));
+		let got = 310; for (let i = 0; i < 3; i++) got += (await api('stars-earn', { game: 'tactica', kind: 'run', seed: await tick('payfay'), stars: 600 }, tok.payfay)).paid;
+		A(got === TACTICA.DAY_MAX && row('starpay:payfay').day.tactica.n === TACTICA.DAY_MAX, `three more runs of 600 in the day: the day's limit holds at ${TACTICA.DAY_MAX}`, got);
+		// a milestone: the server's own value, once an account, for ever
+		const m = TG.MILESTONES[0], g0 = paidOut('paygus');
+		const m1 = await api('stars-earn', { game: 'tactica', kind: 'goal', id: m.id, stars: 9999 }, tok.paygus), m2 = await api('stars-earn', { game: 'tactica', kind: 'goal', id: m.id }, tok.paygus);
+		A(m1.paid === m.stars && m2.paid === 0 && paidOut('paygus') === g0 + m.stars && row('starpay:paygus').once.includes('tactica:goal:' + m.id), `a milestone is paid the server's value for it (${m.stars}, whatever the page says), once`, [m1.paid, m2.paid]);
+		// (its run key is forgotten after ${RUN_DAYS} days: the test takes the keys away, as time would. The account's "once" list still holds it)
+		{ const rw = row('starpay:paygus'); sqlite.prepare('UPDATE mp_store SET value = ? WHERE key = ?').run(JSON.stringify({ ...rw, runs: {} }), 'starpay:paygus'); }
+		const m3 = await api('stars-earn', { game: 'tactica', kind: 'goal', id: m.id }, tok.paygus), m4 = await api('stars-earn', { game: 'tactica', kind: 'goal', id: 'not-a-goal' }, tok.paygus);
+		A(m3.paid === 0 && m4.status === 400 && paidOut('paygus') === g0 + m.stars, 'long after, when the run\'s key is gone, the milestone is still not paid again; an unknown one is refused', [m3.paid, m4.status]);
+		// a daily task: one of today's three, the server's value, once that day
+		const day = TG.dayOf(), ts = TG.dailyOf(day), not = TG.DAILY.find((d) => !ts.some((t) => t.id === d.id));
+		const d1 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[0].id, day }, tok.paygus), d2 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[0].id, day }, tok.paygus);
+		const d3 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: not.id, day }, tok.paygus), d4 = await api('stars-earn', { game: 'tactica', kind: 'daily', id: ts[1].id, day: 20200101 }, tok.paygus);
+		A(d1.paid === ts[0].stars && d2.paid === 0 && d3.status === 400 && d4.status === 400 && paidOut('paygus') === g0 + m.stars + ts[0].stars, 'a daily task: one of today\'s three is paid its value once; a task that is not today\'s, and a day long past, are refused', [d1.paid, d2.paid, d3.status, d4.status]);
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{
