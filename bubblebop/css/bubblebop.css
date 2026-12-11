@@ -168,7 +168,7 @@
 .bb-pageno { align-self: center; min-width: 60px; text-align: center; }
 /* a mod card's picture in its row (Micatro's card face, 142 by 190, shown small) */
 .bb-artslot { flex: none; width: 30px; height: 40px; display: block; }
-.b-card-row .bb-jtext { flex: 1 1 auto; min-width: 0; }
+.b-card-row .bb-jtext, .b-deck-row .bb-jtext { flex: 1 1 auto; min-width: 0; }
 .bb-cardart { width: 30px; height: 40px; display: block; image-rendering: pixelated; border-radius: 3px; }
 .b-card-row.is-off .bb-cardart { filter: grayscale(1); }
 .bb-modcards .bb-jtext small { max-height: 3.6em; overflow: hidden; }
