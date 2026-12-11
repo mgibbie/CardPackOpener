@@ -1453,12 +1453,12 @@ async function flushStars() {
 	flushing = true;
 	try {
 		for (let c; (c = outbox()[0]);) {
-			let r = null; try { r = await net.call('stars-earn', { game: 'pocket', kind: c.kind, key: c.key, stars: c.stars }); } catch (e) { r = null; }
+			let r = null; try { r = await net.call('stars-earn', { game: 'pocket', kind: c.kind, key: c.key, stars: c.stars, ...(c.recipe ? { recipe: c.recipe } : {}) }); } catch (e) { r = null; }
 			if (!r || (!r.error && !Number.isInteger(r.paid))) break;   // (offline, or an answer that is not the server's: it stays, and is sent again later)
 			keepOutbox(outbox().filter(x => !(x.kind === c.kind && x.key === c.key)));
 			if (r.wallet) Stars.absorb(r.wallet);
 			if (r.error) toast(`${starN(c.stars)} not paid: ${r.error}`);
-			else if (!r.already && r.paid < c.stars) toast(`${starN(r.paid)} of ${starN(c.stars)} paid: today's limit for that is reached.`);
+			else if (!r.already && r.paid < c.stars && !c.recipe) toast(`${starN(r.paid)} of ${starN(c.stars)} paid: today's limit for that is reached.`);
 			packLabel();
 		}
 	} finally { flushing = false; }
@@ -1473,7 +1473,8 @@ function earnStars(kind, key, n) {
 		if (kind === 'solo') { keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n }]); toast(`Sign in to earn stars: ${starN(n)} from this battle are kept for you.`); return 0; }
 		toast(`Sign in to earn stars: that was worth ${starN(n)}.`); return 0;
 	}
-	keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n }]);
+	keepOutbox([...outbox(), { kind, key: String(key || claimKey()).replace(/[^A-Za-z0-9:_.-]/g, '_').slice(0, 80).padEnd(6, '0'), stars: n, ...(kind === 'match' && matchRecipe ? { recipe: matchRecipe } : {}) }]);
+	matchRecipe = null;
 	flushStars();
 	return n;
 }
@@ -1788,12 +1789,15 @@ function cardActions(c, shown, draw) {
 	inspect(c, null, null, acts, shown);
 }
 /** Stars for a finished match (once per match: a reload does not pay again). -> how many stars. */
-let matchWorth = 0;   // (what the match just finished was worth: a guest is told, and to sign in)
+let matchWorth = 0, matchRecipe = null;   // (what the match just finished was worth: a guest is told, and to sign in)
 function payPacks(won, key) {
 	matchWorth = 0;
 	if (SV.prefs().paid === key) return 0;
 	SV.setPref('paid', key);
 	matchWorth = (won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH) * STAR;
+	// (a match against the computer is sent with its own record: the server plays it again, the computer's moves too, and pays
+	// what it works out. An online match has no computer to check: it is paid on the page's word within the limits.)
+	matchRecipe = MODE === 'normal' && G && G.config && !G.config.tutorial && G.you === 0 ? SV.recipeOf(G.config, G.actions) : null;
 	return payStars(won ? COLL.PACK_FOR_WIN : COLL.PACK_FOR_MATCH, 'match', key);
 }
 

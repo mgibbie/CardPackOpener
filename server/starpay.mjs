@@ -26,6 +26,9 @@ import { ownedPets } from './rpcol.mjs';
 import * as Marblefall from '../marblefall/js/engine.js';
 import * as Pears from '../pairofpears/js/pear.js';
 import * as TacticaGoals from '../poketactica/js/goals.js';
+import * as PE from '../pocketenhanced/js/engine/engine.js';
+import { nextAction as peNextAction } from '../pocketenhanced/js/ai.js';
+import { chooseAction as peChooseAction } from '../pocketenhanced/js/ai_search.js';
 import * as TReplay from '../poketactica/js/replay.js';
 import * as TCamp from '../poketactica/js/campaign.js';
 import * as TDgn from '../poketactica/js/dungeon.js';
@@ -343,14 +346,64 @@ const dayOf = (row, game, today) => { const x = row && row.day && row.day[game];
 //   kind: [the most for one claim, the most in a day]
 export const POCKET = Object.freeze({ match: [200, 3000], daily: [300, 300], set: [2000, 4000], mission: [2000, 4000], solo: [1000, 5000], draft: [600, 1800], event: [100, 300], trainer: [300, 1500], refund: [2000, 2000] });
 export const POCKET_DAY = 8000;
+/**
+ * A POCKET ENHANCED MATCH AGAINST THE COMPUTER, REFEREED (owner, 2026-12-11: "Fixed thinking steps, full check").
+ * The claim carries the match's own record (save.js recipeOf: the config and every action). It is played again here:
+ *   * the player's actions must be ones the rules take;
+ *   * EVERY ACTION OF A COMPUTER PLAYER MUST BE THE ONE THE COMPUTER PLAYS: ai.js / ai_search.js are the page's own code and
+ *     have no clock and no dice of their own, so the play is the same here. (A play the engine refuses is passed over,
+ *     as the page does.) A record whose computer passed its turns, or attacked the wrong target, is not a match.
+ *   * the match must be over, and past its second turn (the page pays no match shorter).
+ * -> { stars: 200 for a win, 100 for a match played, seed } | { error, status }
+ * Not checked: that the player owns the cards of their deck (the collection is on the device), nor which deck the
+ * computer was given. The limits of kind 'match' stay for that.
+ */
+function pocketMatch(rec) {
+	const no = (error, status = 400) => ({ error, status });
+	if (!rec || typeof rec !== 'object' || rec.v !== PE.ENGINE_VERSION || !rec.config || !Array.isArray(rec.actions) || rec.actions.length > 4000) return no('that is not the record of a match');
+	let size = 0; try { size = JSON.stringify(rec).length; } catch (e) { size = 1e9; }
+	if (size > 400_000) return no('that match is too long to check');
+	const config = rec.config, players = Array.isArray(config.players) ? config.players : [];
+	if (players.length < 2 || players.length > 4 || players.filter((p) => p && !p.ai).length !== 1 || !players[0] || players[0].ai || config.tutorial) return no('a match against the computer is 1 player and computer players');
+	const easy = /:[bi]\d+$/.test(String(config.solo || '')) || config.bots === 'easy';
+	const actor = (S) => (S.pending ? S.pending.seat : S.phase === 'setup' ? (S.players.find((p) => !p.setup && !p.eliminated) || {}).seat : S.current);
+	const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+	let S = null;
+	try {
+		S = PE.createGame(config);
+		for (let i = 0; i < rec.actions.length; i++) {
+			if (S.over) return no('that record goes on after the match was over');
+			const a = rec.actions[i], seat = actor(S);
+			if (seat != null && S.players[seat] && S.players[seat].ai) {
+				const banned = new Set(); let ok = false;
+				for (let t = 0; t < 60 && !ok; t++) {
+					const want = (easy ? peNextAction(PE.view(S, seat), banned) : peChooseAction(S, seat, banned)) || { t: 'execute', seat, commands: [null, null] };
+					if (same(want, a)) { try { PE.apply(S, a); ok = true; } catch (e) { if (!e || !e.refused) throw e; banned.add(JSON.stringify(want)); S = PE.replay(config, rec.actions.slice(0, i)); } continue; }
+					// (not what is recorded: the page passes over a play the engine refuses, and only then. Would the engine take it?)
+					const T = PE.replay(config, rec.actions.slice(0, i)); let refused = false;
+					try { PE.apply(T, want); } catch (e) { if (!e || !e.refused) throw e; refused = true; }
+					if (!refused) return no('that is not what the computer player plays', 403);
+					banned.add(JSON.stringify(want));
+				}
+				if (!ok) return no('that is not what the computer player plays', 403);
+			} else PE.apply(S, a);
+		}
+	} catch (e) { return no('that match does not replay'); }
+	if (!S || !S.over) return no('that match is not over');
+	if (!(S.turn >= 3)) return { stars: 0, seed: String(config.seed) };
+	return { stars: (S.over.winner === 0 ? 2 : 1) * 100, seed: String(config.seed) };
+}
 const pocketEarn = async ({ body, store, username, now }) => {
 	const no = (error, status = 400) => ({ error, status }), kind = String((body && body.kind) || ''), key = String((body && body.key) || ''), lim = Object.prototype.hasOwnProperty.call(POCKET, kind) ? POCKET[kind] : null;
 	if (!lim || !/^[A-Za-z0-9:_.-]{6,80}$/.test(key)) return no('that is not a result of that game');
 	const said = +(body && body.stars);
 	if (!Number.isInteger(said) || said < 0 || said > lim[0]) return no('that is not a result of that game');
 	const today = Math.floor(now / DAY), row = await store.get('starpay:' + username), hadKind = dayOf(row, 'pk' + kind, today), hadAll = dayOf(row, 'pocket', today);
-	const stars = Math.max(0, Math.min(said, lim[1] - hadKind, POCKET_DAY - hadAll));
-	return { run: kind + ':' + key, stars, change: (r) => { r.day = { ...(r.day || {}), ['pk' + kind]: { d: today, n: dayOf(r, 'pk' + kind, today) + stars }, pocket: { d: today, n: dayOf(r, 'pocket', today) + stars } }; } };
+	// a match against the computer comes with its record: it is refereed, and paid what it works out (once a match's seed)
+	let worth = said, runName = kind + ':' + key;
+	if (kind === 'match' && body.recipe) { const m = pocketMatch(body.recipe); if (m.error) return m; worth = m.stars; runName = 'match:seed:' + m.seed.slice(0, 80); }
+	const stars = Math.max(0, Math.min(worth, lim[1] - hadKind, POCKET_DAY - hadAll));
+	return { run: runName, stars, change: (r) => { r.day = { ...(r.day || {}), ['pk' + kind]: { d: today, n: dayOf(r, 'pk' + kind, today) + stars }, pocket: { d: today, n: dayOf(r, 'pocket', today) + stars } }; } };
 };
 // b333ps (capped, as Descent is: a day is driven in a 3D city, which the server does not play). A day is begun with a
 // ticket; on sleeping it reports its stars ($10 of the day is one), and is paid once, within a day's most, 5 + 6 a
