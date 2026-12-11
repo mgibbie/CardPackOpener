@@ -231,6 +231,15 @@ try {
 			BB.act(P, { t: 'next' }); for (let i = 0; i < 40 && step(PH, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
 			const pp = await api('stars-earn', { game: 'bubblebop', seed: sp, acts: P.acts }, tok.paybob);
 			A(BB.view(P).opts.pages === true && P.phase === 'lost' && pp.status === 200 && pp.paid === BB.starsFor(P) && pp.paid === BB.STARS.PER_LEVEL, 'Bubblebop with Pages on: the record says so, the server replays it with them and pays its ' + BB.starsFor(P) + ' stars', [P.phase, pp.status, pp.paid]);
+			// A RUN ON ONE OF BALATRO'S DECKS IS PAID (owner, 2026-12-11: "Balatro decks earn stars"): the record's head names the deck,
+			// and the server replays the run on it
+			{
+				const sd = await seedOf('paybob', 'bubblebop'), D = BB.create(sd, undefined, { deck: 'b_blue' }), DH = nodeHook(BB, D);
+				for (let i = 0; i < 40 && step(DH, 'best') !== 'shop'; i++) { /* the Small Blind */ }
+				BB.act(D, { t: 'next' }); for (let i = 0; i < 40 && step(DH, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
+				const pd = await api('stars-earn', { game: 'bubblebop', seed: sd, acts: D.acts }, tok.paybob);
+				A(BB.view(D).runDeck.key === 'b_blue' && /^vPEAB/.test(D.acts) && D.phase === 'lost' && pd.status === 200 && pd.paid === BB.STARS.PER_LEVEL, 'Bubblebop on the Blue Deck: the record names the deck, the server replays it on that deck and pays its ' + BB.STARS.PER_LEVEL + ' stars', [D.acts.slice(0, 6), D.phase, pd.status, pd.paid]);
+			}
 			// A RUN WITH A MOD ON IS PRACTICE (owner, 2026-12-11): its record's head names its mods, and the server pays nothing for it
 			// (it does not even try to replay it: the server carries no mod)
 			const sm = await seedOf('paybob', 'bubblebop'), modded = await api('stars-earn', { game: 'bubblebop', seed: sm, acts: 'vODBAAAB' }, tok.paybob), plainAfter = await api('stars-earn', { game: 'bubblebop', seed: sm, acts: 'vOA' }, tok.paybob);

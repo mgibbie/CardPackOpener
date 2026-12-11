@@ -162,7 +162,7 @@ try {
 		A(v.dollars === 30 - 6 && v.items.find((i) => i.id === once).next === 1 && v.items.find((i) => i.id === keep).own === own0 + 1 && await t.ev((ki) => document.querySelector('.b-offer[data-i="' + ki + '"]').disabled, ki), `${tag}: both are bought ($6); the kept one is sold out for this shop`, [v.dollars, v.items]);
 		await G(t, (g) => { g.act({ t: 'next' }); g.act({ t: 'blind' }); });
 		v = await G(t, (g) => g.view());
-		const want = Object.fromEntries(v.items.map((i) => [i.id, ({ bomb: 1, magnet: 2 }[i.id]) + (i.id === keep ? 1 : 0) + (i.id === once ? 1 : 0)]));
+		const want = Object.fromEntries(v.items.map((i) => [i.id, ({ bomb: 2, magnet: 2 }[i.id]) + (i.id === keep ? 1 : 0) + (i.id === once ? 1 : 0)]));   // (2 Bombs: the Red Deck's)
 		A(v.items.every((i) => i.left === want[i.id]) && await t.ev((w) => Object.entries(w).every(([id, n]) => document.querySelector('.b-' + id + ' .bb-count').textContent === String(n)), want), `${tag}: the next blind's inventory shows them: ${Object.entries(want).map(([k, n]) => n + ' ' + k).join(', ')}`, v.items);
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();

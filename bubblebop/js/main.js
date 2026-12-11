@@ -467,6 +467,8 @@ function jokersDialog(at = 0) {
 	const V = ctx.V, js = (V && V.jokers) || [], can = ctx.canPlay() && (V.phase === 'play' || V.phase === 'blind' || V.phase === 'shop');
 	const body = h('div', 'bb-jdlg');
 	const cards = (V && V.cards) || [];
+	// (the deck this run is played on, from revision 15)
+	if (V && V.runDeck) body.appendChild(h('p', 'bal-muted bb-rundeck', `<b>${esc(V.runDeck.name)}</b> · ${esc(V.runDeck.text)}`));
 	if (!js.length) body.appendChild(h('p', 'bal-muted', 'No jokers yet. The shop after each blind sells them.'));
 	const again = (i) => { ctx.closeModal(); if ((ctx.V.jokers || []).length || (ctx.V.cards || []).length) jokersDialog(Math.max(0, Math.min(i, Math.max(0, (ctx.V.jokers || []).length - 1)))); };
 	js.forEach((j, i) => {
@@ -536,6 +538,37 @@ function action(a, info) {
 	return false;
 }
 
+/** The decks new runs may be played on now: Balatro's, and those of the mods that are on (and loaded). */
+const decksNow = () => E.decksFor(Prefs.get().mods.filter((id) => E.modsLoaded().includes(id)));
+/** The deck the next run is played on: the one picked, or the Red Deck if it cannot be played on now (its mod was turned off). */
+const deckNow = () => { const list = decksNow(); return list.find((d) => d.key === Prefs.get().deck) || list[0]; };
+/** The menu's Deck button says the deck the next run is played on (however its dialog was closed). */
+function syncDeckBtn() { const b = document.querySelector('.b-deck'); if (b) b.textContent = 'Deck: ' + deckNow().name; }
+/**
+ * THE DECK PICKER (owner, 2026-12-11: "add a deck picker"; every deck is open from the start; the Red Deck is the
+ * default). Balatro's fifteen decks, then the decks of the mods that are on, 4 to a page, each with its picture, its
+ * words for the board and a Pick button. The pick is the player's (prefs.js: on the account); a run already begun
+ * keeps its deck.
+ */
+function deckMenu(k, pageAt) {
+	const list = decksNow(), cur = deckNow().key, pages = Math.max(1, Math.ceil(list.length / MODS_PER));
+	const at = Math.max(0, Math.min(pageAt === undefined ? Math.floor(list.findIndex((d) => d.key === cur) / MODS_PER) : pageAt, pages - 1));
+	const body = k.h('div', 'bb-mods bb-decks');
+	body.appendChild(k.h('p', 'bal-muted', 'The deck your next runs are played on. A run already begun keeps its deck.' + (list.some((d) => d.mod) ? ' A mod\'s deck is played with its mod on, so that run is practice.' : '')));
+	list.slice(at * MODS_PER, at * MODS_PER + MODS_PER).forEach((d) => {
+		const on = d.key === cur, r = k.h('div', 'bb-modrow b-deck-row' + (on ? ' is-on' : ''), `<span class="bb-artslot" data-deck="${k.esc(d.key)}"></span><div class="bb-jtext"><b>${k.esc(d.name)}</b><small>${k.esc(d.text)}</small></div>`);
+		const b = k.btn(on ? 'Picked' : 'Pick', (on ? 'bal-green' : 'bal-blue') + ' b-deck-pick', () => { Prefs.set({ deck: d.key }); k.closeModal(); deckMenu(k, at); });
+		b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', (on ? 'Picked: ' : 'Pick ') + d.name); b.dataset.deck = d.key;
+		r.appendChild(b); body.appendChild(r);
+	});
+	const foot = k.h('div', 'bal-modal-acts');
+	const prev = k.btn('◀', 'bal-grey b-decks-prev', () => { k.closeModal(); deckMenu(k, at - 1); }), next = k.btn('▶', 'bal-grey b-decks-next', () => { k.closeModal(); deckMenu(k, at + 1); }); prev.disabled = at <= 0; next.disabled = at >= pages - 1; prev.setAttribute('aria-label', 'Previous page'); next.setAttribute('aria-label', 'Next page');
+	foot.append(prev, k.h('span', 'bb-pageno bb-deckspageno', `${at + 1} / ${pages}`), next);
+	foot.appendChild(k.btn('Back', 'bal-orange bal-back', () => k.closeModal())); body.appendChild(foot);
+	k.modal('Deck', body, { cls: 'bb-modsmodal bb-decksmodal', onClose: syncDeckBtn });
+	(cardArtMod || (cardArtMod = import('./cardart.js'))).then((A) => { for (const s of body.querySelectorAll('.bb-artslot')) { if (s.firstChild) continue; const cv = A.deckArt(s.dataset.deck); if (cv) s.appendChild(cv); } }).catch(() => { /* no pictures: the list is whole without them */ });
+}
+
 /**
  * THE MODS MENU (Plans/BUBBLEBOP_MODS_PLAN.md). Its frame: the list of what can be switched for the runs to come. For now
  * that is Pages; the mods themselves join this list. The choices are the player's (prefs.js: on the account).
@@ -570,13 +603,13 @@ function modsMenu(k, pageAt) {
 	const foot = k.h('div', 'bal-modal-acts');
 	if (pages > 1) { const prev = k.btn('◀', 'bal-grey b-mods-prev', () => { k.closeModal(); modsMenu(k, at - 1); }), next = k.btn('▶', 'bal-grey b-mods-next', () => { k.closeModal(); modsMenu(k, at + 1); }); prev.disabled = at <= 0; next.disabled = at >= pages - 1; prev.setAttribute('aria-label', 'Previous page'); next.setAttribute('aria-label', 'Next page'); foot.append(prev, k.h('span', 'bb-pageno bb-modspageno', `${at + 1} / ${pages}`), next); }
 	foot.appendChild(k.btn('Back', 'bal-orange bal-back', () => k.closeModal())); body.appendChild(foot);
-	k.modal('Mods', body, { cls: 'bb-modsmodal' });
+	k.modal('Mods', body, { cls: 'bb-modsmodal', onClose: syncDeckBtn });   // (a mod turned off may take the deck picked with it)
 }
 /**
  * The mods adapted for the board so far, in the menu's order (Plans/BUBBLEBOP_MODS_PLAN.md: the Pokermon family first;
  * Plans/BUBBLEBOP_MODS_OTHERS.md, owner 2026-12-11: then the ten mods that needed no ruling).
  */
-const ADAPTED = ['pokermon', 'nacho', 'pokermonplus', 'riskofjesters', 'sylviesilly', 'milatro', 'mikas', 'olympus', 'inscrybed', 'tagteam', 'smirkeo', 'altavista', 'autumnmood'];
+const ADAPTED = ['pokermon', 'nacho', 'pokermonplus', 'riskofjesters', 'sylviesilly', 'milatro', 'mikas', 'olympus', 'inscrybed', 'tagteam', 'smirkeo', 'altavista', 'autumnmood', 'omertadeck'];   // (Omerta Deck is a deck only: it joined with the deck picker)
 const MODS_PER = 4;
 const PER = 8, catalogs = {};
 /**
@@ -625,13 +658,15 @@ ctx = await startSolo({
 	publish: 'publish-bubblebop', state: 'bubblebop-state',
 	// (a new run begins with what the player's Mods menu says)
 	E: { ...E, create: (seed, rev, opts) => E.create(seed, rev, opts || Prefs.runOpts(E.modsLoaded())) },
-	menuExtra: (k) => k.btn('Mods', 'bal-grey b-mods', () => modsMenu(k)),
+	// (the menu's own buttons: the deck new runs are played on, and the Mods)
+	menuExtra: (k) => [k.btn('Deck: ' + k.esc(deckNow().name), 'bal-grey b-deck', () => deckMenu(k)), k.btn('Mods', 'bal-grey b-mods', () => modsMenu(k))],
 	howTo: () => `
 		<li>The board is ${W} by ${H} bubbles, each a card from one 52-card deck. Three cards wait in the draw pile.</li>
 		<li>Draw a path of 1 to 5 bubbles that touch, side by side or diagonally. The path is a poker hand, scored <span class="bal-t-blue">Chips</span> x <span class="bal-t-red">Mult</span> as in Balatro.</li>
 		<li>Popped bubbles are gone for the blind. The ones above fall, and the draw pile's cards drop in from the top while they last. After that the board has gaps.</li>
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
 		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
+		<li>A run is played on a <b>deck</b>, picked on the menu: the Red Deck (one more Bomb every round) unless you pick another. A run already begun keeps its deck.</li>
 		<li><b>Tarots</b> come from the shop and from <b>Arcana Packs</b>. One that changes cards is used on bubbles you pick on the board (any bubbles: they need not touch), during a blind or on the row of 7 bubbles an Arcana Pack deals. A <b>Standard Pack</b> adds a card to your deck.</li>
 		<li><b>Spectral</b> cards come in <b>Spectral Packs</b>. Some take a bubble you pick; some act on a random 3 by 3 of the board; some act on your jokers.</li>
 		<li><b>Planets</b> level a poker hand up. The shop sells them one at a time (you hold up to 2: use them from Jokers), and in <b>Celestial Packs</b>: choose one and it is used at once. A <b>Buffoon Pack</b> lets you choose a joker.</li>

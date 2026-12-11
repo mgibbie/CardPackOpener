@@ -5,7 +5,7 @@
 // The page loads this file only when a mod's Cards screen is first opened.
 import * as Mods from '../../micatro/js/mods/index.js';
 import { bindModRegistry, onModAtlas, loadImages, CENTERS } from '../../micatro/js/ui/assets.js';
-import { composeFace, soulLayer, drawSoul, FACE_W, FACE_H } from '../../micatro/js/ui/cardsprite.js';
+import { composeFace, soulLayer, drawSoul, drawBack, FACE_W, FACE_H } from '../../micatro/js/ui/cardsprite.js';
 
 let ready = null;
 /** Micatro's own sheets (a mod's consumable may be drawn on one) and the mods' registry of sheets. */
@@ -18,6 +18,15 @@ function faceOf(key) {
 function draw(cv, d) {
 	const ctx = cv.getContext('2d');
 	try { composeFace(ctx, d, 'b_red', { collection: true }); const soul = soulLayer(d); if (soul) drawSoul(ctx, soul); } catch (e) { /* (a picture is never the menu's undoing) */ }
+}
+/** A canvas with a deck's back (Balatro's from its own sheet, a mod's from the mod's). It redraws itself when the sheets have loaded. */
+export function deckArt(key) {
+	if (!CENTERS[key] || CENTERS[key].set !== 'Back') return null;
+	const cv = document.createElement('canvas'); cv.width = FACE_W; cv.height = FACE_H; cv.className = 'bb-cardart'; cv.setAttribute('aria-hidden', 'true');
+	const paint = () => { try { const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, FACE_W, FACE_H); drawBack(ctx, key); } catch (e) { /* (a picture is never the menu's undoing) */ } };
+	prepare().then(() => { paint(); cv.dataset.art = 'ok'; });
+	if (CENTERS[key].mod) { const off = onModAtlas(() => { if (!cv.isConnected && cv._drawn) { off(); return; } cv._drawn = true; paint(); }); }
+	return cv;
 }
 /** A canvas with the card's picture (null for a key that is no card). It redraws itself when its sheet has loaded. */
 export function cardArt(key) {

@@ -354,6 +354,21 @@ inventory over time with new designs. However many bombs or magnets you have sho
 - **A new item** is one entry in `ITEMS` (bubblebop/js/engine.js: its name, starting stock, how many bubbles it takes,
   its prices), its action in the engine, and its picture in the page's `ITEM_ART`.
 
+## 7c. The decks (owner, 2026-12-11)
+
+From rules revision 15 a run is played on a deck, picked on the menu (`Deck: ...`). The owner's calls:
+
+- **Balatro's fifteen decks**, all open from the start. Micatro's own Back applies each; on the board "+1 discard" is +1
+  Bomb and "+1 hand size" is +1 chain length (Red: 2 Bombs; Painted: a chain of up to 7; Abandoned: 40 cards, so the
+  board is dealt with gaps).
+- **The default is the Red Deck**, and there is no plain deck: a default run has 2 Bombs from revision 15 on.
+- **A run on one of Balatro's decks earns stars** (the server replays it on that deck). A mod's deck may be picked only
+  while its mod is on, so that run is practice like any modded run.
+- The pick is kept on the account with the Mods menu (`bbprefs:<user>`, `deck`). A run's record names its deck when it is
+  not the Red Deck: by its place in `DECKS` (engine.js; fixed, append only), or by its mod's place and its place among
+  that mod's decks.
+- Tests: `bubblebop_decks_test`, `bubblebop_decks_ui_test`, `starpay_server_test`.
+
 ## 8. Stages
 
 Each stage is shipped and tested before the next begins; each is one or more PRs cut from main.

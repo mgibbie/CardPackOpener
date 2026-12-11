@@ -62,7 +62,7 @@ import { glossary } from './glossary.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 14, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14;
+export const RULES_REV = 15, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15;
 //  14: MODS (Plans/BUBBLEBOP_MODS_PLAN.md, stage 2): a run may be begun with Micatro's mods. Its record's head names
 //      them and the cards switched off in each. A card may be used on a joker, or on bubbles picked; a pack card kept.
 //  13: A RUN CARRIES ITS SWITCHES (Plans/BUBBLEBOP_MODS_PLAN.md): after its revision, the head of a record has one
@@ -289,6 +289,22 @@ export function modCatalog(id) {
 	R = null;
 	return out;
 }
+/**
+ * THE DECKS (owner, 2026-12-11: "add a deck picker"; Balatro's decks earn stars; all are open from the start; the default
+ * is the Red Deck and there is no plain deck). From revision 15 a run is played on a deck: one of Balatro's fifteen, or a
+ * deck of a mod that is on in the run. Micatro's own Back applies it (its hands, its money, its vouchers, its cards); on
+ * the board "+1 discard" is +1 Bomb and "+1 hand size" is +1 chain length, as everywhere.
+ * THE LIST IS FIXED AND ONLY EVER ADDED TO AT ITS END: a record's head names a deck by its place here.
+ */
+export const DECKS = Object.freeze(['b_red', 'b_blue', 'b_yellow', 'b_green', 'b_black', 'b_magic', 'b_nebula', 'b_ghost', 'b_abandoned', 'b_checkered', 'b_zodiac', 'b_painted', 'b_anaglyph', 'b_plasma', 'b_erratic']);
+export const DEFAULT_DECK = 'b_red';
+/** A loaded mod's decks, in a fixed order (by key). */
+export const modDecks = (id) => Object.keys(P_CENTERS).filter((k) => P_CENTERS[k].set === 'Back' && P_CENTERS[k].mod === id).sort();
+/** May a run with these mods be played on this deck? */
+const deckOk = (key, mods) => DECKS.includes(key) || (!!P_CENTERS[key] && P_CENTERS[key].set === 'Back' && mods.includes(P_CENTERS[key].mod));
+function deckOf(key) { let d = null; try { d = describeCenter(key); } catch (e) { d = null; } const c = P_CENTERS[key] || {}; return { key, name: (d && d.name) || c.name || key, text: glossary(plain((d && d.lines) || [])).text, ...(c.mod ? { mod: c.mod } : {}) }; }
+/** The decks a run with these (loaded) mods may be played on: Balatro's, then each mod's. { key, name, text, mod? } */
+export function decksFor(mods = []) { return [...DECKS, ...mods.filter((id) => loaded.has(id)).flatMap(modDecks)].map(deckOf); }
 /** A mod's cards that the Mods menu can switch: its jokers and its consumables, in a fixed order (by key). */
 export const modCards = (id) => Object.keys(P_CENTERS).filter((k) => { const c = P_CENTERS[k]; return c.mod === id && (c.set === 'Joker' || !!c.consumeable); }).sort();
 const two64 = (n) => A64[n >> 6] + A64[n & 63];
@@ -298,6 +314,12 @@ function headMods(mods, off) {
 	let s = A64[mods.length] + mods.map((id) => A64[MOD_IDS.indexOf(id)]).join('');
 	for (const id of mods) { const list = modCards(id), at = (off[id] || []).map((k) => list.indexOf(k)).filter((x) => x >= 0).sort((a, b) => a - b); s += two64(at.length) + at.map(two64).join(''); }
 	return s;
+}
+/** The part of a record's head that names its deck, if it is not the Red Deck: where it is from (0 Balatro's, else a mod's place in MOD_IDS + 1) and its place in that list. */
+function headDeck(deck) {
+	if (!deck || deck === DEFAULT_DECK) return '';
+	const i = DECKS.indexOf(deck); if (i >= 0) return A64[0] + A64[i];
+	const id = P_CENTERS[deck].mod; return A64[MOD_IDS.indexOf(id) + 1] + A64[modDecks(id).indexOf(deck)];
 }
 // (TOOLS ONLY: tools/bubblebop_sim.mjs tries a multiple of every blind's target. Never set by the game or the server: a
 // run's record does not hold it.)
@@ -318,11 +340,20 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	const off = { ...((opts && opts.off) || {}) };
 	for (const [id, at] of Object.entries((opts && opts.offAt) || {})) { const list = modCards(id); off[id] = at.map((x) => list[x]).filter(Boolean); }
 	const modOptions = Object.fromEntries(mods.map((id) => [id, Object.fromEntries((off[id] || []).map((k) => ['content:' + k, false]))]));
-	newRun({ seed, back: 'b_challenge', mods: [MOD, ...mods], modOptions, ...(pages || mods.length ? { engineRev: PAGES_ENGINE_REV } : {}) });
+	// THE RUN'S DECK (from revision 15): by key from the page, by place from a record; one that this run may not be played on
+	// (not a deck, or a mod's whose mod is not on) is the Red Deck. Before revision 15 a run had no deck (Micatro's bare one).
+	let deck = null;
+	if (rev >= REV_DECKS) {
+		deck = (opts && opts.deck) || DEFAULT_DECK;
+		if (opts && opts.deckAt) { const [src, i] = opts.deckAt; deck = src === 0 ? DECKS[i] : modDecks(MOD_IDS[src - 1])[i]; if (!deck || !deckOk(deck, mods)) throw new Error('the deck of this run is not known here'); }
+		if (!deckOk(deck, mods)) deck = DEFAULT_DECK;
+	}
+	newRun({ seed, back: deck || 'b_challenge', mods: [MOD, ...mods], modOptions, ...(pages || mods.length ? { engineRev: PAGES_ENGINE_REV } : {}) });
 	if (mods.length && !pages) G.GAME.pages_on = false;   // (a modded run plays on the newer rules; its Pages are still its own switch)
 	if (SIM_SCALE !== 1) G.GAME.starting_params.ante_scaling = SIM_SCALE;
 	// (the inventory: Bombs are the discards, and a run starts with 1)
-	if (rev >= REV_ITEMS) { G.GAME.round_resets.discards = ITEMS.bomb.start; G.GAME.current_round.discards_left = ITEMS.bomb.start; }
+	// (a deck's "+1 discard" is +1 Bomb: what the deck did to Micatro's 3 discards is done to the Bombs)
+	if (rev >= REV_ITEMS) { const n = Math.max(0, ITEMS.bomb.start + (deck ? G.GAME.starting_params.discards - 3 : 0)); G.GAME.round_resets.discards = n; G.GAME.current_round.discards_left = n; }
 	// (owner, 2026-12-11: The Serpent, which draws 3 cards after every play, is left out of Bubblebop. It is first rolled at
 	// ante 5, so banning it here, after the run's first boss is rolled, loses nothing.)
 	G.GAME.banned_keys = G.GAME.banned_keys || {}; G.GAME.banned_keys.bl_serpent = true;
@@ -336,7 +367,7 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0)] + headMods(mods, off) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])), ...(deck ? { deck } : {}) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0) + (deck && deck !== DEFAULT_DECK ? 4 : 0)] + headMods(mods, off) + headDeck(deck) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
 }
 
@@ -789,7 +820,7 @@ export function decode(acts) {
 	if (acts[0] === 'v') { out.rev = A64.indexOf(acts[1]); if (!(out.rev >= 3 && out.rev <= RULES_REV)) return null; k = 2; }
 	// (from revision 13: one character of switches. Bit 1: Pages.)
 	if (out.rev >= REV_PAGES) {
-		const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= (out.rev >= REV_MODS ? 3 : 1))) return null; out.opts.pages = !!(f & 1);
+		const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= (out.rev >= REV_DECKS ? 7 : out.rev >= REV_MODS ? 3 : 1))) return null; out.opts.pages = !!(f & 1);
 		// (bit 2: the run has mods. Then: how many, each by its place in MOD_IDS; then for each, how many of its cards are
 		// switched off (2 characters) and each by its place in the mod's list of cards (2 characters): modCards)
 		if (f & 2) {
@@ -799,6 +830,8 @@ export function decode(acts) {
 			for (let i = 0; i < n; i++) { const id = MOD_IDS[A64.indexOf(acts[k++])]; if (!id || out.opts.mods.includes(id)) return null; out.opts.mods.push(id); }
 			for (const id of out.opts.mods) { const m = two(); if (m < 0) return null; const at = []; for (let i = 0; i < m; i++) { const x = two(); if (x < 0) return null; at.push(x); } if (m) out.opts.offAt[id] = at; }
 		}
+		// (bit 4, from revision 15: the run's deck is not the Red Deck. Two characters: where it is from, and its place there)
+		if (f & 4) { const src = A64.indexOf(acts[k++]), i = A64.indexOf(acts[k++]); if (src < 0 || i < 0 || src > MOD_IDS.length || (src === 0 && i >= DECKS.length) || (src > 0 && !(out.opts.mods || []).includes(MOD_IDS[src - 1]))) return null; out.opts.deckAt = [src, i]; }
 	}
 	const one = () => uc(acts[k++]);
 	while (k < acts.length) {
@@ -926,6 +959,7 @@ export function view() {
 		// (the tag the blind on offer gives if it is skipped; the tags held; how many blinds were skipped)
 		// PAGES: the run's switch; the 3 on offer; the one picked for this blind; a prize's cards to remove from the deck
 		opts: { ...R.opts },
+		runDeck: R.opts.deck ? deckOf(R.opts.deck) : null,   // (the deck the run is played on; `deck` is the draw pile's count)
 		pages: ph === 'pages' && G.GAME.pages ? G.GAME.pages.choices.map(pageOf) : null,
 		page: (ph === 'play' || ph === 'eval') && G.GAME.page ? pageOf(G.GAME.page) : null,
 		cut: ph === 'cut' ? { n: G.GAME.page_remove | 0, cards: deckList().map(faceUp) } : null,
