@@ -37,6 +37,8 @@ export const CARDS = [
 		pages: ['shadowcircuit/index.html'], replay: { paths: ['/shadowcircuit/'], params: ['replay'] } },
 	{ id: 'deepvein', name: 'Deepvein', tagline: 'Read the numbers. Dig the ore. Dodge the gas.', color: '#8a6a4f', boot: 'deepvein',
 		pages: ['deepvein/index.html'], replay: { paths: ['/deepvein/'], params: ['replay'] } },
+	{ id: 'bubblebop', name: 'Bubblebop', tagline: 'Draw a path of bubbles. Pop a poker hand.', color: '#2f7fa8', boot: 'bubblebop',
+		pages: ['bubblebop/index.html'], replay: { paths: ['/bubblebop/'], params: ['replay'] } },
 	{ id: 'loaded', name: 'Loaded', tagline: 'Roll. Keep. Score. Load your dice.', color: '#c0453d', boot: 'loaded',
 		pages: ['loaded/index.html'], replay: { paths: ['/loaded/'], params: ['replay'] } },
 	{ id: 'inkwell', name: 'Inkwell', tagline: 'Spell words. Build your bag. Beat 8 targets.', color: '#0076c2', boot: 'inkwell',

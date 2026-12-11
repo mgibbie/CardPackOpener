@@ -118,7 +118,7 @@ const SCOUNDREL_MAX_DUNGEONS = 20, SCOUNDREL_MONSTER_SUM = 208;
 const DESCENT_MAX_GOLD = 2_000_000, DESCENT_MAX_LEVEL = 12;
 // The solo card games that broadcast a run like Micatro does (publish-<game> / <game>-state): each has its own
 // state row '<game>state:<user>' and presence status '<game>:<label>'. (Micatro itself: 'micatrostate:', 'micatro:'.)
-const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', shadowcircuit: 'shadowcircuitstate:', deepvein: 'deepveinstate:', loaded: 'loadedstate:', inkwell: 'inkwellstate:', marblefall: 'marblefallstate:', descent: 'descentstate:', flatlands: 'flatlandsstate:', b333ps: 'b333psstate:' };
+const SOLO_LIVE = { scoundrel: 'scoundrelstate:', pears: 'pearsstate:', pocket: 'pocketstate:', pokechess: 'pokechessstate:', poketactica: 'poketacticastate:', rpets: 'rpetsstate:', shadowcircuit: 'shadowcircuitstate:', deepvein: 'deepveinstate:', bubblebop: 'bubblebopstate:', loaded: 'loadedstate:', inkwell: 'inkwellstate:', marblefall: 'marblefallstate:', descent: 'descentstate:', flatlands: 'flatlandsstate:', b333ps: 'b333psstate:' };
 /** The SOLO_LIVE game an action names: soloGameOf('publish-pears', 'publish-', '') -> 'pears' (else null). */
 function soloGameOf(action, pre, suf) {
 	if (typeof action !== 'string' || !action.startsWith(pre) || !action.endsWith(suf)) return null;
@@ -134,6 +134,7 @@ const SOLO_REPLAY_RE = {
 	pears: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,
 	shadowcircuit: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Shadow Circuit: <seed>.<actions>
 	deepvein: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Deepvein: <seed>.<actions>
+	bubblebop: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Bubblebop: <seed>.<actions>
 	loaded: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Loaded: <seed>.<actions>
 	inkwell: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Inkwell: <seed>.<actions>
 	marblefall: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Marblefall: <seed>.<actions> (marblefall/js/save.js)
@@ -953,7 +954,7 @@ const RATE_LIMITS = {
 	'publish-pears': [120, 10_000], 'pears-state': [40, 10_000],
 	'publish-rpets': [120, 10_000], 'rpets-state': [40, 10_000],
 	'publish-shadowcircuit': [120, 10_000], 'shadowcircuit-state': [40, 10_000],
-	'publish-deepvein': [120, 10_000], 'deepvein-state': [40, 10_000],
+	'publish-deepvein': [120, 10_000], 'deepvein-state': [40, 10_000], 'publish-bubblebop': [120, 10_000], 'bubblebop-state': [40, 10_000],
 	'publish-loaded': [120, 10_000], 'loaded-state': [40, 10_000],
 	'publish-inkwell': [120, 10_000], 'inkwell-state': [40, 10_000],
 	'publish-marblefall': [120, 10_000], 'marblefall-state': [40, 10_000],
@@ -1908,7 +1909,7 @@ async function goLiveSend(store, user, username, nk, label, now) {
 	});
 	if (!to.length) return 0;
 	await store.setJSON('golivelast:' + username, now);
-	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', flatlands: 'Flatlands', b333ps: 'b333ps simulator', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets', shadowcircuit: 'Shadow Circuit', deepvein: 'Deepvein', loaded: 'Loaded', inkwell: 'Inkwell', marblefall: 'Marblefall' };
+	const KIND_NAME = { pokemon: 'a Pokémon battle', card: 'Battlecards', factory: 'the Battle Frontier', micatro: 'Micatro', micasurvivor: 'MicaSurvivor', world: 'the Overworld', scoundrel: 'Scoundrel', pears: 'Pair of Pears', descent: 'Descent', flatlands: 'Flatlands', b333ps: 'b333ps simulator', pocket: 'Pocket Enhanced', pokechess: 'PokéChess', poketactica: 'Poketactica', rpets: 'Rainbow Pets', shadowcircuit: 'Shadow Circuit', deepvein: 'Deepvein', bubblebop: 'Bubblebop', loaded: 'Loaded', inkwell: 'Inkwell', marblefall: 'Marblefall' };
 	const what = String(label || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 48) || KIND_NAME[nk.kind] || 'a game';
 	const msg = { from: username, text: ('🔴 ' + username + ' is live: ' + what).slice(0, 140), emote: null, ts: now, kind: 'golive', watch: { kind: nk.kind, ...(nk.matchId ? { matchId: String(nk.matchId).slice(0, 40) } : {}) } };
 	let sent = 0;

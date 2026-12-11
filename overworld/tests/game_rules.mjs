@@ -35,6 +35,7 @@ export const GAMES = [
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
 	{ id: 'shadowcircuit', page: 'shadowcircuit/index.html', src: ['shadowcircuit/', 'site/solorun.js'], kind: 'shadowcircuit', publish: 'publish-shadowcircuit', replay: 'shadowcircuit', bets: 'shadowcircuit', lane: 'shadowcircuit' },
 	{ id: 'deepvein', page: 'deepvein/index.html', src: ['deepvein/', 'site/solorun.js'], kind: 'deepvein', publish: 'publish-deepvein', replay: 'deepvein', bets: 'deepvein', lane: 'deepvein' },
+	{ id: 'bubblebop', page: 'bubblebop/index.html', src: ['bubblebop/', 'site/solorun.js'], kind: 'bubblebop', publish: 'publish-bubblebop', replay: 'bubblebop', bets: 'bubblebop', lane: 'bubblebop' },
 	{ id: 'loaded', page: 'loaded/index.html', src: ['loaded/', 'site/solorun.js'], kind: 'loaded', publish: 'publish-loaded', replay: 'loaded', bets: 'loaded', lane: 'loaded' },
 	{ id: 'inkwell', page: 'inkwell/index.html', src: ['inkwell/', 'site/solorun.js'], kind: 'inkwell', publish: 'publish-inkwell', replay: 'inkwell', bets: 'inkwell', lane: 'inkwell' },
 	{ id: 'marblefall', page: 'marblefall/index.html', src: ['marblefall/'], kind: 'marblefall', publish: 'publish-marblefall', replay: 'marblefall', bets: 'marblefall', lane: 'marblefall' },

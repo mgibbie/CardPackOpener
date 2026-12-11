@@ -49,6 +49,7 @@ export const ENTRIES = [
 	{ id: 'rainbowpets', name: 'Rainbow Pets', icon: '🌈', href: '/rainbowpets/' },
 	{ id: 'shadowcircuit', name: 'Shadow Circuit', icon: '🌘', href: '/shadowcircuit/' },
 	{ id: 'deepvein', name: 'Deepvein', icon: '💎', href: '/deepvein/' },
+	{ id: 'bubblebop', name: 'Bubblebop', icon: '🫧', href: '/bubblebop/' },
 	{ id: 'loaded', name: 'Loaded', icon: '🎲', href: '/loaded/' },
 	{ id: 'inkwell', name: 'Inkwell', icon: '✒️', href: '/inkwell/' },
 	{ id: 'marblefall', name: 'Marblefall', icon: '🔵', href: '/marblefall/' },

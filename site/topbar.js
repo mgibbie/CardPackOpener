@@ -14,7 +14,7 @@
 // All server calls go through the existing /api/mp backend via mpmode.js, using
 // the same action signatures the Overworld already uses, so the flow is proven.
 import * as MP from '/battlecards/mpmode.js';
-import { watchHref, joinHref, micatroActivityLabel, scoundrelActivityLabel, pearsActivityLabel, pocketActivityLabel, pokechessActivityLabel, poketacticaActivityLabel, rpetsActivityLabel, shadowcircuitActivityLabel, deepveinActivityLabel, loadedActivityLabel, inkwellActivityLabel, marblefallActivityLabel, descentActivityLabel, flatlandsActivityLabel, b333psActivityLabel } from '/site/livewatch.js';
+import { watchHref, joinHref, micatroActivityLabel, scoundrelActivityLabel, pearsActivityLabel, pocketActivityLabel, pokechessActivityLabel, poketacticaActivityLabel, rpetsActivityLabel, shadowcircuitActivityLabel, deepveinActivityLabel, bubblebopActivityLabel, loadedActivityLabel, inkwellActivityLabel, marblefallActivityLabel, descentActivityLabel, flatlandsActivityLabel, b333psActivityLabel } from '/site/livewatch.js';
 // the Games switcher (controls sweep B2): ` / hold Esc / Start+Select, and the ⚙️ below
 // ([data-mp-switcher]) open it on every page that loads this bar
 import '/site/switcher.js';
@@ -738,6 +738,7 @@ function friendActivity(f) {
 	if (st.startsWith('rpets:')) return { live: true, kind: 'rpets', label: rpetsActivityLabel(f.region || st.slice('rpets:'.length)) };
 	if (st.startsWith('shadowcircuit:')) return { live: true, kind: 'shadowcircuit', label: shadowcircuitActivityLabel(f.region || st.slice('shadowcircuit:'.length)) };
 	if (st.startsWith('deepvein:')) return { live: true, kind: 'deepvein', label: deepveinActivityLabel(f.region || st.slice('deepvein:'.length)) };
+	if (st.startsWith('bubblebop:')) return { live: true, kind: 'bubblebop', label: bubblebopActivityLabel(f.region || st.slice('bubblebop:'.length)) };
 	if (st.startsWith('loaded:')) return { live: true, kind: 'loaded', label: loadedActivityLabel(f.region || st.slice('loaded:'.length)) };
 	if (st.startsWith('inkwell:')) return { live: true, kind: 'inkwell', label: inkwellActivityLabel(f.region || st.slice('inkwell:'.length)) };
 	if (st.startsWith('marblefall:')) return { live: true, kind: 'marblefall', label: marblefallActivityLabel(f.region || st.slice('marblefall:'.length)) };
@@ -1084,6 +1085,7 @@ function analyticsLabel() {
 	if (p.includes('/rainbowpets')) return q.has('spectate') ? 'rpets:spectate' : q.has('replay') ? 'rpets:replay' : 'rpets';
 	if (p.includes('/shadowcircuit')) return q.has('spectate') ? 'shadowcircuit:spectate' : q.has('replay') ? 'shadowcircuit:replay' : 'shadowcircuit';
 	if (p.includes('/deepvein')) return q.has('spectate') ? 'deepvein:spectate' : q.has('replay') ? 'deepvein:replay' : 'deepvein';
+	if (p.includes('/bubblebop')) return q.has('spectate') ? 'bubblebop:spectate' : q.has('replay') ? 'bubblebop:replay' : 'bubblebop';
 	if (p.includes('/loaded')) return q.has('spectate') ? 'loaded:spectate' : q.has('replay') ? 'loaded:replay' : 'loaded';
 	if (p.includes('/inkwell')) return q.has('spectate') ? 'inkwell:spectate' : q.has('replay') ? 'inkwell:replay' : 'inkwell';
 	if (p.includes('/marblefall')) return q.has('spectate') ? 'marblefall:spectate' : q.has('replay') ? 'marblefall:replay' : 'marblefall';

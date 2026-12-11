@@ -1,0 +1,311 @@
+// Bubblebop — the page: the board of bubbles on the shared run-game shell (site/solorun.js: the menu, the save, the
+// stars, the live broadcast as 'publish-bubblebop' with its bet report, the watch page, the replay viewer). The rules
+// are engine.js (a Micatro run played on a board), through solo.js. Plans/BUBBLEBOP_PLAN.md.
+//
+// DRAWING A PATH, three ways, and a chain is never played by accident:
+//   touch / mouse   drag across bubbles (a bubble is taken when the finger is within 70% of its cell, so a diagonal drag
+//                   does not clip the ones beside it); dragging back onto the bubble before takes the last one off.
+//                   Lifting the finger keeps the path and shows its poker hand. Tapping bubbles one at a time builds the
+//                   same path. POP plays it; so does a tap on the path's last bubble.
+//   keys / a pad    the arrows move a cursor over the board; confirm takes the bubble under it (when it touches the end
+//                   of the path, else it starts a new path there); cancel takes the last one off; secondary (X on a pad,
+//                   C on the keys) pops the chain; context (Y, V) switches tool: off, Magnet, Bomb.
+//   tools           Magnet: pick two touching bubbles. Bomb: pick a bubble; it and its 8 neighbours go.
+//   ?spectate=<user> and ?replay=<seed>.<actions> draw the same board from the engine's view, read-only
+import * as E from './solo.js';
+import { startSolo, h, btn, esc, sfx, keyLabel } from '/site/solorun.js';
+
+const W = E.W, H = E.H;
+let ctx = null;
+const el = {};
+let path = [];                 // the chain being drawn: [[x, y], ...]
+let cursor = [3, 3];           // the cell the keys are on
+let tool = '';                 // '' | 'magnet' | 'bomb'
+let magnetA = null;            // the Magnet's first bubble
+let drag = null;               // a pointer drawing a path: { id, moved, startedOnLast }
+let fresh = new Set(), fell = new Set(), fxTimer = null;   // bubbles that just dropped in / just fell (their ids)
+let pv = null;                 // what the path would be (engine preview): { ok, hand, base, ring, ... }
+
+const SUIT = { Spades: ['♠', 's'], Hearts: ['♥', 'h'], Clubs: ['♣', 'c'], Diamonds: ['♦', 'd'] };
+const RANK = { Ace: 'A', King: 'K', Queen: 'Q', Jack: 'J' };
+const rankOf = (c) => RANK[c.rank] || String(c.rank);
+const same = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
+const touches = (a, b) => !same(a, b) && Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1;
+const inPath = (c) => path.findIndex((p) => same(p, c));
+const playing = (V) => ctx.mode === 'normal' && V.phase === 'play' && ctx.canPlay();
+const cellAt = (V, c) => (c[0] >= 0 && c[0] < W && c[1] >= 0 && c[1] < H ? V.board[c[0]][c[1]] : null);
+
+function build(table, c) {
+	ctx = c;
+	table.classList.add('bb-table');
+	el.left = h('div', 'bb-side bb-left'); el.mid = h('div', 'bb-mid'); el.right = h('div', 'bb-side bb-right');
+	table.append(el.left, el.mid, el.right);
+	path = []; tool = ''; magnetA = null; drag = null; pv = null; cursor = [3, 3];
+}
+function refreshPreview() { pv = path.length && ctx.S && ctx.mode === 'normal' ? E.preview(ctx.S, path) : null; }
+function setPath(p) { path = p; refreshPreview(); paint(); }
+function setTool(t) { tool = t; magnetA = null; path = []; pv = null; ctx.render(); }
+
+// ---------------------------------------------------------------- playing
+function pop() {
+	if (!path.length || !playing(ctx.V)) return;
+	const p = path.slice(); path = []; pv = null;
+	const r = ctx.act({ t: 'pop', path: p });
+	if (!r.ok) { path = p; refreshPreview(); ctx.render(); }
+}
+/** A bubble was picked (a tap, a click, or confirm on the cursor). */
+function pick(c) {
+	const V = ctx.V;
+	if (!playing(V) || !cellAt(V, c)) return;
+	cursor = c.slice();
+	if (tool === 'bomb') { const r = ctx.act({ t: 'bomb', at: c }); if (r.ok) setTool(''); return; }
+	if (tool === 'magnet') {
+		if (!magnetA) { magnetA = c.slice(); sfx.select(); paint(); return; }
+		if (same(magnetA, c)) { magnetA = null; paint(); return; }
+		if (!touches(magnetA, c)) { sfx.error(); ctx.toast('A Magnet swaps two bubbles that touch'); return; }
+		const r = ctx.act({ t: 'magnet', a: magnetA, b: c }); if (r.ok) setTool(''); return;
+	}
+	const at = inPath(c);
+	if (at === path.length - 1 && path.length) return pop();                       // the last bubble again: pop the chain
+	if (at >= 0) { sfx.select(); return setPath(path.slice(0, at + 1)); }           // an earlier one: back to it
+	if (path.length && touches(path[path.length - 1], c)) {
+		if (path.length >= V.chainMax) { sfx.error(); ctx.toast('A chain is ' + V.chainMax + ' bubbles at the most'); return; }
+		sfx.select(); return setPath([...path, c.slice()]);
+	}
+	sfx.select(); setPath([c.slice()]);                                              // somewhere else: a new path
+}
+/** A drag moved onto cell `c`. */
+function dragOver(c) {
+	const V = ctx.V;
+	if (!drag || !playing(V) || tool || !cellAt(V, c)) return;
+	const last = path[path.length - 1];
+	if (same(last, c)) return;
+	drag.moved = true;
+	if (path.length >= 2 && same(path[path.length - 2], c)) { sfx.select(); return setPath(path.slice(0, -1)); }   // back onto the one before: undo
+	if (inPath(c) >= 0 || !touches(last, c) || path.length >= V.chainMax) return;
+	sfx.select(); setPath([...path, c.slice()]);
+}
+/**
+ * The cell under a pointer. `strict` (a drag passing over): only within a circle of 70% of the cell's size round its
+ * centre, so a diagonal drag does not take the bubbles beside its line. A press or a tap takes the whole cell.
+ */
+function cellUnder(ev, strict = false) {
+	const b = el.board; if (!b) return null;
+	const r = b.getBoundingClientRect(), cs = r.width / W;
+	const fx = (ev.clientX - r.left) / cs, fy = (ev.clientY - r.top) / cs, x = Math.floor(fx), yTop = Math.floor(fy);
+	if (x < 0 || x >= W || yTop < 0 || yTop >= H) return null;
+	if (strict && Math.hypot(fx - x - 0.5, fy - yTop - 0.5) > 0.35) return null;
+	return [x, H - 1 - yTop];
+}
+function onDown(ev) {
+	const V = ctx.V;
+	if (!playing(V) || (ev.button != null && ev.button > 0)) return;
+	const c = cellUnder(ev); if (!c || !cellAt(V, c)) return;
+	ev.preventDefault();
+	if (tool) { pick(c); return; }
+	const at = inPath(c);
+	drag = { id: ev.pointerId, moved: false, onLast: at === path.length - 1 && path.length > 0 };
+	// (a mouse drag is held when it leaves the board. A finger is not: its events already stay with the bubble it went down on,
+	// and a board that has held a finger swallows the tap that comes straight after, on Pop: bubblebop_ui_test.)
+	if (ev.pointerType === 'mouse') { try { el.board.setPointerCapture(ev.pointerId); } catch (e) { /* a synthetic event: no capture */ } }
+	if (drag.onLast) return;                                    // (a tap here pops; a drag from here goes on)
+	if (at >= 0) { sfx.select(); setPath(path.slice(0, at + 1)); return; }
+	if (path.length && touches(path[path.length - 1], c) && path.length < V.chainMax) { sfx.select(); setPath([...path, c]); return; }
+	sfx.select(); cursor = c.slice(); setPath([c]);
+}
+function onMove(ev) { if (!drag || drag.id !== ev.pointerId) return; const c = cellUnder(ev, true); if (c) dragOver(c); }
+function onUp(ev) {
+	if (!drag || drag.id !== ev.pointerId) return;
+	const d = drag; drag = null;
+	if (d.onLast && !d.moved) pop();
+}
+
+/**
+ * The buttons under the board answer a finger on its release, not on the browser's click: a tap that comes soon after a
+ * drag across the board reaches the button as a press and a release, but Chrome makes no click of it (bubblebop_ui_test,
+ * "Pop plays the chain"). The click that does come for an ordinary tap is then let pass unheard.
+ */
+let fingerAt = 0;                // when a finger last pressed a button (kept across a redraw of the buttons)
+function fingerPress(box) {
+	let down = null;
+	box.addEventListener('pointerdown', (ev) => { down = ev.pointerType === 'touch' ? { id: ev.pointerId, b: ev.target.closest('button') } : null; });
+	box.addEventListener('pointerup', (ev) => {
+		const d = down; down = null;
+		if (!d || d.id !== ev.pointerId || !d.b || d.b.disabled) return;
+		const r = d.b.getBoundingClientRect();
+		if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;   // (the finger slid off it)
+		fingerAt = performance.now(); d.b.dataset.finger = '1'; d.b.click(); delete d.b.dataset.finger;
+	});
+	box.addEventListener('pointercancel', () => { down = null; });
+	box.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b && !b.dataset.finger && performance.now() - fingerAt < 700) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+}
+
+// ---------------------------------------------------------------- drawing
+function say(V) {
+	if (V.phase !== 'play') return '';
+	if (tool === 'bomb') return 'Bomb: pick a bubble. It and the 8 around it are gone for this blind.';
+	if (tool === 'magnet') return magnetA ? 'Magnet: now a bubble that touches it.' : 'Magnet: pick two bubbles that touch, to swap them.';
+	if (pv && pv.ok) return `<b class="bb-hand">${esc(pv.hand)}</b> <span class="bal-t-blue">${pv.base ? pv.base.chips : ''}</span> x <span class="bal-t-red">${pv.base ? pv.base.mult : ''}</span> <span class="bal-muted">+ the bubbles' chips${pv.ring.length ? ' · ' + pv.ring.length + ' around it' : ''}</span>`;
+	if (V.last) return `${esc(V.last.hand)}: <span class="bal-t-attn">+${E.fmt(V.last.total)}</span>`;
+	return ctx.mode === 'normal' ? 'Draw a path of 1 to ' + V.chainMax + ' bubbles that touch.' : '';
+}
+/** Only what a path or a tool changes: the bubbles' marks and the line above the board. (No rebuild: a drag stays alive.) */
+function paint() {
+	const V = ctx.V; if (!el.board || !V) return;
+	const ring = new Set(pv && pv.ok ? pv.ring.map((c) => c[0] + ',' + c[1]) : []);
+	const blast = tool === 'bomb' && ctx.usedKeys ? cursor : null;
+	for (const b of el.board.children) {
+		const c = [+b.dataset.x, +b.dataset.y], k = inPath(c);
+		b.classList.toggle('is-path', k >= 0); b.classList.toggle('is-end', k >= 0 && k === path.length - 1);
+		b.classList.toggle('is-ring', ring.has(c[0] + ',' + c[1]));
+		b.classList.toggle('is-cursor', !!ctx.usedKeys && playing(V) && same(c, cursor));
+		b.classList.toggle('is-magnet', same(magnetA, c));
+		b.classList.toggle('is-blast', !!blast && Math.abs(c[0] - blast[0]) <= 1 && Math.abs(c[1] - blast[1]) <= 1);
+		if (k >= 0) b.dataset.n = k + 1; else delete b.dataset.n;
+	}
+	if (el.say) el.say.innerHTML = say(V);
+	if (el.pop) { el.pop.disabled = !(pv && pv.ok); el.pop.innerHTML = pv && pv.ok ? `Pop <span class="bb-pophand">${esc(pv.hand)}</span> <span class="bal-key">${keyLabel('secondary')}</span>` : `Pop <span class="bal-key">${keyLabel('secondary')}</span>`; }
+	if (el.undo) el.undo.disabled = !path.length && !tool;
+}
+const stat = (label, id, value, cls = '') => `<div class="sr-stat"><span>${label}</span><b class="${cls}" id="${id}">${value}</b></div>`;
+function render(V) {
+	const play = V.phase === 'play', can = ctx.canPlay(), mine = ctx.mode === 'normal';
+	if (!play) { path = []; pv = null; tool = ''; magnetA = null; drag = null; }
+	path = path.filter((c) => cellAt(V, c)); if (play) refreshPreview();
+
+	// ---- left: the blind, the score, what is left
+	el.left.innerHTML = '';
+	const target = V.blind.chips || 0;
+	el.left.appendChild(h('div', 'bal-panel', `<div class="bb-blind ${V.blind.boss ? 'is-boss' : ''}" id="bb-blind">${esc(V.blind.name || 'Next blind')}</div>
+		${stat('Ante', 'bb-ante', `${V.ante}<span class="bal-muted">/${V.antes}</span>`)}
+		${stat('Target', 'bb-target', target ? E.fmt(target) : '—', 'bal-t-attn')}
+		${stat('Score', 'bb-score', E.fmt(V.score))}
+		<div class="bal-bar"><div class="bal-bar-fill bal-blue" style="width:${target ? Math.min(100, (100 * V.score) / target) : 0}%"></div></div>`));
+	el.left.appendChild(h('div', 'bal-panel', `${stat('Hands', 'bb-hands', V.hands, 'bal-t-blue')}${stat('Tools', 'bb-tools', V.tools, 'bal-t-red')}${stat('Money', 'bb-money', '$' + V.dollars, 'bal-t-money')}
+		${stat('On the board', 'bb-count', V.board.flat().filter(Boolean).length)}${stat('Draw pile', 'bb-deck', V.deck)}${stat('Popped', 'bb-gone', V.discard)}`));
+
+	// ---- the middle
+	el.mid.innerHTML = ''; el.board = null; el.say = null; el.pop = null; el.undo = null;
+	if (V.phase === 'blind') {
+		const p = h('div', 'bal-panel bb-card');
+		p.appendChild(h('div', 'bal-h3', `Ante ${V.ante} of ${V.antes}`));
+		p.appendChild(h('div', 'bb-blind ' + (V.blind.boss ? 'is-boss' : ''), esc(V.blind.name || 'Blind')));
+		p.appendChild(h('p', 'bal-muted', `A fresh board of ${W * H} bubbles from your 52 cards. What you pop or bomb is gone until the next blind.`));
+		if (can) p.appendChild(btn('Play this blind', 'bal-blue b-blind', () => ctx.act({ t: 'blind' })));
+		el.mid.appendChild(p);
+	} else if (V.phase === 'eval') {
+		const p = h('div', 'bal-panel bb-card');
+		p.appendChild(h('div', 'bal-h3', esc(V.blind.name) + ' beaten'));
+		p.appendChild(h('p', '', `<span class="bal-t-attn">${E.fmt(V.score)}</span> of ${E.fmt(target)}${V.last ? ` · the last chain was a ${esc(V.last.hand)}` : ''}`));
+		if (can) p.appendChild(btn('Cash out', 'bal-gold b-cash', () => ctx.act({ t: 'cash' })));
+		el.mid.appendChild(p);
+	} else if (V.phase === 'shop') {
+		const p = h('div', 'bal-panel bb-card bb-shop');
+		p.appendChild(h('div', 'bal-h3', 'Shop'));
+		(V.shop || []).forEach((o, i) => {
+			const name = o.k === 'level' ? `Level up ${esc(o.hand)}` : o.k === 'hand' ? '+1 hand next blind' : '+1 tool charge next blind';
+			const text = o.k === 'level' ? `now level ${(V.handLevels[o.hand] || {}).level || 1}` : o.k === 'hand' ? `bought: ${V.bonus.hands}` : `bought: ${V.bonus.tools}`;
+			const b = h('button', 'bb-offer b-offer' + (o.sold ? ' is-sold' : ''), `<span><b>${name}</b><small>${text}</small></span><span class="bb-price">$${o.price}</span>`);
+			b.type = 'button'; b.dataset.f = '1'; b.dataset.i = i; b.dataset.sfx = 'coin';
+			if (!can || o.sold || V.dollars < o.price) b.disabled = true;
+			b.addEventListener('click', () => ctx.act({ t: 'buy', i }));
+			p.appendChild(b);
+		});
+		if (can) p.appendChild(btn('Next blind', 'bal-green b-next', () => ctx.act({ t: 'next' })));
+		el.mid.appendChild(p);
+	} else {
+		el.say = h('div', 'bb-say'); el.mid.appendChild(el.say);
+		const board = h('div', 'bb-board'); el.board = board;
+		for (let yTop = 0; yTop < H; yTop++) for (let x = 0; x < W; x++) {
+			const y = H - 1 - yTop, c = V.board[x][y];
+			const b = h('div', 'bb-cell' + (c ? ' b-bubble' : ' is-empty'));
+			b.dataset.x = x; b.dataset.y = y;
+			if (c) {
+				const [glyph, s] = SUIT[c.suit] || ['?', 'x'];
+				b.classList.add('s-' + s); b.dataset.id = c.id; b.dataset.key = c.key;
+				if (fresh.has(c.id)) b.classList.add('is-new'); else if (fell.has(c.id)) b.classList.add('is-fell');
+				if (c.debuff) b.classList.add('is-debuff');
+				b.innerHTML = `<span class="bb-rank">${rankOf(c)}</span><span class="bb-suit">${glyph}</span>`;
+				b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${c.rank} of ${c.suit}, column ${x + 1}, row ${y + 1}`);
+			}
+			board.appendChild(b);
+		}
+		if (mine) { board.addEventListener('pointerdown', onDown); board.addEventListener('pointermove', onMove); board.addEventListener('pointerup', onUp); board.addEventListener('pointercancel', onUp); }
+		el.mid.appendChild(board);
+		if (playing(V)) {
+			const acts = h('div', 'bb-acts');
+			fingerPress(acts);
+			el.pop = btn('Pop', 'bal-blue b-pop', pop); el.pop.dataset.sfx = 'none';
+			el.undo = btn(`Undo <span class="bal-key">${keyLabel('cancel')}</span>`, 'bal-grey b-undo', () => { if (tool) setTool(''); else setPath(path.slice(0, -1)); });
+			const mg = btn(`Magnet <span class="bal-key">${keyLabel('context')}</span>`, 'bal-orange b-magnet' + (tool === 'magnet' ? ' is-on' : ''), () => setTool(tool === 'magnet' ? '' : 'magnet'));
+			const bm = btn('Bomb', 'bal-red b-bomb' + (tool === 'bomb' ? ' is-on' : ''), () => setTool(tool === 'bomb' ? '' : 'bomb'));
+			mg.disabled = bm.disabled = V.tools <= 0;
+			mg.setAttribute('aria-pressed', tool === 'magnet'); bm.setAttribute('aria-pressed', tool === 'bomb');
+			acts.append(el.pop, el.undo, mg, bm);
+			el.mid.appendChild(acts);
+		}
+		paint();
+	}
+
+	// ---- right: the poker hands and their levels
+	el.right.innerHTML = '';
+	const hands = h('div', 'bal-panel bb-hands');
+	hands.appendChild(h('div', 'bal-h3', 'Poker hands'));
+	for (const [name, l] of Object.entries(V.handLevels || {}).reverse()) {
+		hands.appendChild(h('div', 'bb-handrow' + (pv && pv.ok && pv.hand === name ? ' is-now' : ''), `<span>${esc(name)} <span class="bal-muted">lv ${l.level}</span></span><span><span class="bal-t-blue">${l.chips}</span> x <span class="bal-t-red">${l.mult}</span></span>`));
+	}
+	el.right.appendChild(hands);
+	if (mine && play) el.right.appendChild(h('div', 'bb-hint', `Arrows move · ${keyLabel('confirm')} take a bubble · ${keyLabel('cancel')} undo · ${keyLabel('secondary')} pop · ${keyLabel('context')} tools · ${keyLabel('menu')} menu`));
+}
+function shown(prev, V, how) {
+	if (!prev || prev.n === V.n) return;
+	path = []; pv = null;
+	// what dropped in, and what fell (by the cards' ids), for a moment's animation
+	const before = new Map(); if (prev.board) prev.board.forEach((col, x) => col.forEach((c, y) => { if (c) before.set(c.id, y); }));
+	fresh = new Set(); fell = new Set();
+	if (V.board && V.phase === 'play') V.board.forEach((col) => col.forEach((c, y) => { if (!c) return; if (!before.has(c.id)) fresh.add(c.id); else if (before.get(c.id) !== y) fell.add(c.id); }));
+	clearTimeout(fxTimer); fxTimer = setTimeout(() => { fresh = new Set(); fell = new Set(); }, 450);
+	if (how === 'act' || how === 'step') {
+		if (V.last && (!prev.last || prev.score !== V.score || prev.hands !== V.hands) && V.hands !== prev.hands) sfx.play('chips1', 1 + Math.min(1, (V.last.n || 1) * 0.12), 0.7);
+		else if (V.tools < prev.tools) sfx.play('cardSlide1', 0.8, 0.6);
+		if (V.phase === 'eval' && prev.phase === 'play') setTimeout(() => sfx.coin(), 250);
+	}
+}
+function action(a, info) {
+	const V = ctx.V;
+	if (V.phase !== 'play' || !playing(V)) return false;
+	const move = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[a];
+	if (move) { cursor = [Math.max(0, Math.min(W - 1, cursor[0] + move[0])), Math.max(0, Math.min(H - 1, cursor[1] + move[1]))]; paint(); return true; }
+	if (info.repeat) return true;
+	if (a === 'confirm') { if (cellAt(V, cursor)) pick(cursor); else sfx.error(); return true; }
+	if (a === 'cancel') { if (tool) { setTool(''); return true; } if (path.length) { sfx.select(); setPath(path.slice(0, -1)); return true; } return false; }
+	if (a === 'secondary') { if (pv && pv.ok) pop(); else sfx.error(); return true; }
+	if (a === 'context') { if (V.tools <= 0) { sfx.error(); ctx.toast('No tool charges left'); } else setTool(tool === '' ? 'magnet' : tool === 'magnet' ? 'bomb' : ''); return true; }
+	return false;
+}
+
+ctx = await startSolo({
+	id: 'bubblebop', name: 'Bubblebop', tagline: 'Draw a path of bubbles. Pop a poker hand.',
+	publish: 'publish-bubblebop', state: 'bubblebop-state',
+	E,
+	howTo: () => `
+		<li>The board is ${W} by ${H} bubbles, each a card from one 52-card deck. Three cards wait in the draw pile.</li>
+		<li>Draw a path of 1 to 5 bubbles that touch, side by side or diagonally. The path is a poker hand, scored <span class="bal-t-blue">Chips</span> x <span class="bal-t-red">Mult</span> as in Balatro.</li>
+		<li>Popped bubbles are gone for the blind. The ones above fall, and the draw pile's cards drop in from the top while they last. After that the board has gaps.</li>
+		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
+		<li>Tools: a <b>Magnet</b> swaps two bubbles that touch. A <b>Bomb</b> clears a bubble and the 8 around it, scoring nothing. Each use takes a tool charge.</li>
+		<li>A run is 8 antes of a Small Blind, a Big Blind and a Boss Blind with a rule of its own. Beating a blind pays money for the shop: level up a poker hand, or buy a hand or a tool charge for the next blind.</li>
+		<li>Touch or mouse: drag across bubbles, then Pop (or tap the last bubble). Keys: arrows move, ${keyLabel('confirm')} takes a bubble, ${keyLabel('cancel')} undoes, ${keyLabel('secondary')} pops, ${keyLabel('context')} switches tool, ${keyLabel('menu')} menu. A controller works the same way.</li>`,
+	build, render, shown, action,
+	navOn: (V) => V.phase !== 'play',
+	lost: (V) => `${V.blind.name || 'The blind'} on ante ${V.ante} needed ${E.fmt(V.blind.chips)}; you reached ${E.fmt(V.score)}.`,
+	lostTitle: 'Run over',
+	overStats: (V) => [['Blinds beaten', V.beaten + ' of ' + E.LEVELS], ['Ante', V.ante + ' of ' + V.antes]],
+	replayStepMs: 600,
+});
+window.__bubblebop.table = {
+	get path() { return path.map((c) => c.slice()); }, get cursor() { return cursor.slice(); }, get tool() { return tool; }, get preview() { return pv; },
+	pick: (c) => pick(c), pop, setTool, setPath: (p) => setPath(p.map((c) => c.slice())),
+	/** (tests) the centre of a cell on the screen */
+	cellXY: (x, y) => { const r = el.board.getBoundingClientRect(), cs = r.width / W; return [r.left + (x + 0.5) * cs, r.top + (H - 1 - y + 0.5) * cs]; },
+};

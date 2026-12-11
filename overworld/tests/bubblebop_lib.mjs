@@ -1,0 +1,67 @@
+// bubblebop_lib.mjs — what Bubblebop's suites share: what two tables must agree on, and the moves the browser suites
+// play inside the page (sent to it as text: each function stands alone, no closures). The moves play the game honestly
+// (a run's replay must still be its record): `best` looks at every path of up to 5 bubbles on the board and pops the
+// one that scores most by the hand table; `worst` pops one low bubble.
+export const sig = (v) => JSON.stringify({ p: v.phase, l: v.level, s: v.score, h: v.hands, t: v.tools, d: v.dollars, n: v.n, b: v.board.map((col) => col.map((c) => (c ? c.key : '.')).join('')).join('|'), dk: v.deck, ds: v.discard, sh: v.shop, bo: v.bonus });
+
+/**
+ * One step of a run, for a page hook G (window.__bubblebop) or a node stand-in { E, S, view(), act(a) }.
+ *   'best'   take the blind if one is on offer; pop the best path; cash out when the blind is beaten. -> the phase after
+ *            ('play' while the blind goes on, 'shop' once it is beaten and cashed)
+ *   'worst'  take the blind if one is on offer; pop the lowest single bubble. -> the phase after
+ */
+export const step = (G, how) => {
+	const phase = () => (G.S ? G.S.phase : 'gone');
+	if (phase() === 'blind') { G.act({ t: 'blind' }); return phase(); }
+	if (phase() === 'eval') { G.act({ t: 'cash' }); return phase(); }
+	if (phase() !== 'play') return phase();
+	const v = G.view(), W = v.w, H = v.h, at = (x, y) => (x >= 0 && x < W && y >= 0 && y < H ? v.board[x][y] : null);
+	const R = { Ace: 14, King: 13, Queen: 12, Jack: 11 }, rk = (c) => R[c.rank] || +c.rank, chip = (c) => (c.rank === 'Ace' ? 11 : R[c.rank] ? 10 : +c.rank);
+	if (how !== 'best') {
+		let low = null;
+		for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c && (!low || chip(c) < chip(low.c))) low = { c, x, y }; }
+		G.act({ t: 'pop', path: [[low.x, low.y]] });
+		return phase();
+	}
+	const L = v.handLevels, score = (cards) => {
+		const n = cards.length, counts = {}; for (const c of cards) counts[rk(c)] = (counts[rk(c)] || 0) + 1;
+		const groups = Object.entries(counts).map(([r, k]) => [k, +r]).sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+		const flush = n === 5 && cards.every((c) => c.suit === cards[0].suit), rs = [...new Set(cards.map(rk))].sort((a, b) => a - b);
+		const straight = n === 5 && rs.length === 5 && (rs[4] - rs[0] === 4 || rs.join() === '2,3,4,5,14');
+		const sum = (f) => cards.filter(f).reduce((t, c) => t + chip(c), 0), all = () => true, of = (...r) => (c) => r.includes(rk(c));
+		let name, chips;
+		if (straight && flush) { name = 'Straight Flush'; chips = sum(all); }
+		else if (groups[0][0] === 4) { name = 'Four of a Kind'; chips = sum(of(groups[0][1])); }
+		else if (groups[0][0] === 3 && groups[1] && groups[1][0] === 2) { name = 'Full House'; chips = sum(all); }
+		else if (flush) { name = 'Flush'; chips = sum(all); }
+		else if (straight) { name = 'Straight'; chips = sum(all); }
+		else if (groups[0][0] === 3) { name = 'Three of a Kind'; chips = sum(of(groups[0][1])); }
+		else if (groups[0][0] === 2 && groups[1] && groups[1][0] === 2) { name = 'Two Pair'; chips = sum(of(groups[0][1], groups[1][1])); }
+		else if (groups[0][0] === 2) { name = 'Pair'; chips = sum(of(groups[0][1])); }
+		else { name = 'High Card'; chips = Math.max(...cards.map(chip)); }
+		const b = L[name] || { chips: 0, mult: 1 };
+		return (b.chips + chips) * b.mult;
+	};
+	let best = null, bestScore = -1;
+	const walk = (path, cards) => {
+		const s = score(cards); if (s > bestScore) { bestScore = s; best = path.map((p) => p.slice()); }
+		if (path.length >= Math.min(5, v.chainMax)) return;
+		const [x, y] = path[path.length - 1];
+		for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+			if (!dx && !dy) continue; const c = at(x + dx, y + dy);
+			if (!c || path.some((p) => p[0] === x + dx && p[1] === y + dy)) continue;
+			path.push([x + dx, y + dy]); cards.push(c); walk(path, cards); path.pop(); cards.pop();
+		}
+	};
+	for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { const c = at(x, y); if (c) walk([[x, y]], [c]); }
+	if (!best) return phase();
+	G.act({ t: 'pop', path: best });
+	if (phase() === 'eval') G.act({ t: 'cash' });
+	return phase();
+};
+/** The first move of a run that uses no hand: take the blind, then swap two touching bubbles with a Magnet. */
+export const one = (G) => { if (G.S.phase === 'blind') G.act({ t: 'blind' }); G.act({ t: 'magnet', a: [0, 0], b: [1, 1] }); };
+/** In the shop: buy the first thing the run can pay for. */
+export const shopBuy = (G) => { const v = G.view(); const i = (v.shop || []).findIndex((o) => !o.sold && o.price <= v.dollars); if (i >= 0) G.act({ t: 'buy', i }); };
+/** A node stand-in for the page's hook, over the engine (solo.js) and a run S. */
+export const nodeHook = (E, S) => ({ E, S, view: () => E.view(S), act: (a) => E.act(S, a) });
