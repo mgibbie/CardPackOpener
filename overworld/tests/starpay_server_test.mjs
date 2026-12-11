@@ -28,8 +28,9 @@ import { choose } from '../../rainbowpets/js/ai.js';
 import * as SOLO from '../../rainbowpets/js/solo.js';
 import * as C from '../../rainbowpets/js/collection.js';
 import * as W from '../../site/stars.js';
-import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed } from '../../server/starpay.mjs';
+import { STAR_DEVICE, runKey, RUN_DAYS, DAY_RUNS, DESCENT, descentAllowed, PAY_MAX } from '../../server/starpay.mjs';
 import * as LD from '../../loaded/js/engine.js';
+import * as PEAR from '../../pairofpears/js/pear.js';
 import * as MF from '../../marblefall/js/engine.js';
 import * as INK from '../../inkwell/js/engine.js';
 import * as SC from '../../shadowcircuit/js/engine.js';
@@ -72,14 +73,14 @@ try {
 	};
 	const row = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 	const put = (k, v) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(k, JSON.stringify(v), Date.now());
-	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
+	const tok = {}; for (const n of ['payann', 'paybob', 'paycyd', 'paydee', 'payeve']) tok[n] = (await api('register', { username: n, password: 'pay-pass-' + n })).token;
 	const paidOut = (u) => (W.cleanWallet(row('stars:' + u)).e[STAR_DEVICE] || 0), bal = (u) => W.balance(row('stars:' + u));
 	const earn = (u, body) => api('stars-earn', { game: 'rpets', ...body }, tok[u]);
 
 	// ---------- who is paid here
 	const g1 = wonQuick();
 	A((await api('stars-earn', { game: 'rpets', recipe: g1.recipe, mode: 'quick' })).status === 401 && (await api('stars-earned', {})).status === 401 && !row('starpay:undefined'), 'a guest earns nothing: sign in to earn stars (401, nothing written)');
-	const other = await api('stars-earn', { game: 'pears', recipe: g1.recipe }, tok.payann);
+	const other = await api('stars-earn', { game: 'pocket', recipe: g1.recipe }, tok.payann);
 	A(other.status === 400 && /not paid here/.test(other.error), 'a game that has not been moved to the account yet is not paid here', other);
 
 	// ---------- a match that was really won
@@ -197,6 +198,40 @@ try {
 		await api('stars-earned', {}, tok[u]);
 		const sp2 = row('starpay:' + u), sum = Object.values(sp2.by).reduce((x, y) => x + y, 0);
 		A(paidOut(u) === sp2.total && sum === sp2.total && Object.keys(sp2.runs).length >= 1, `the census, ${u}: the ${paidOut(u)} stars paid into the wallet are the ${sp2.total} the account earned here (${Object.keys(sp2.runs).length} runs)`, { paid: paidOut(u), total: sp2.total, by: sp2.by });
+	}
+	// ---------------- PAIR OF PEARS (verified: the server plays the run again)
+	{
+		const seedOf = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'pears' }, tok[u])).seed; };
+		/** Plays a run on `seed` knowing every card (a test's hand): pairs up level 1, then mismatches until the run is over. */
+		const play = (seed, pairs) => {
+			PEAR.startNewRun(seed);
+			const byFruit = {}; for (const c of PEAR._cards()) (byFruit[c.fruit] = byFruit[c.fruit] || []).push(c.id);
+			let n = 0;
+			for (const ids of Object.values(byFruit)) for (let i = 0; i + 1 < ids.length && n < pairs; i += 2, n++) { PEAR.reveal(ids[i]); PEAR.reveal(ids[i + 1]); PEAR.update(5); }
+			return { acts: PEAR.run().actions, stars: PEAR.run().stars, seed: PEAR.run().seed };
+		};
+		/** A whole run, every pair found and everything in the shop bought (Stars come from Golden pairs, which the shop sells). */
+		const whole = (seed) => {
+			PEAR.startNewRun(seed);
+			for (let lvl = 0; lvl < 14 && PEAR.phase() !== 'over' && PEAR.phase() !== 'won'; lvl++) {
+				for (let g = 0; g < 80 && PEAR.phase() === 'play'; g++) { const by = {}; for (const c of PEAR._cards()) if (!c.matched) (by[c.fruit] = by[c.fruit] || []).push(c.id); const pair = Object.values(by).find((a) => a.length >= 2); if (!pair) break; PEAR.reveal(pair[0]); PEAR.reveal(pair[1]); PEAR.update(5); }
+				if (PEAR.phase() === 'clear') PEAR.continueClear();
+				if (PEAR.phase() === 'shop') { for (let i = 0; i < 3; i++) PEAR.buy(i); PEAR.nextLevel(); }
+			}
+			return { acts: PEAR.run().actions, stars: PEAR.run().stars, seed: PEAR.run().seed };
+		};
+		// (about 7 whole runs in 10 earn Stars: the test takes server seeds until one does)
+		const e0 = paidOut('payeve'); let s1 = '', r1 = null;
+		for (let i = 0; i < 10 && !(r1 && r1.stars > 0); i++) { s1 = await seedOf('payeve'); r1 = whole(s1); }
+		const due1 = Math.min(PAY_MAX, r1.stars);
+		A(/^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(s1) && PEAR.SEED_RE.test(s1) && r1.seed === s1 && r1.stars >= 100, 'Pair of Pears: the server\'s seed is one its rules take; a whole run played on it earns Stars', [s1, r1.acts, r1.stars]);
+		const p1 = await api('stars-earn', { game: 'pears', seed: s1, acts: r1.acts }, tok.payeve), p2 = await api('stars-earn', { game: 'pears', seed: s1, acts: r1.acts }, tok.payeve);
+		A(p1.status === 200 && p1.paid === due1 && due1 >= 100 && p2.paid === 0 && p2.already && paidOut('payeve') === e0 + due1 && row('starpay:payeve').by.pears === due1, `the server plays the run again and pays the Stars it holds (${r1.stars}; a run pays ${PAY_MAX} at most), once`, [p1.paid, p2.paid, p1.error]);
+		const s2 = await seedOf('payeve'), r2 = play(s2, 2), typed = play('my-own-orchard', 2);
+		const bad = [await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts + 'zzzzzzzz' }, tok.payeve), await api('stars-earn', { game: 'pears', seed: s2, acts: 'not a record!' }, tok.payeve), await api('stars-earn', { game: 'pears', seed: 'my-own-orchard', acts: typed.acts }, tok.payeve), await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts }, tok.paydee), await api('stars-earn', { game: 'marblefall', seed: s2, acts: '' }, tok.payeve)];
+		A(bad[0].status === 400 && bad[1].status === 400 && bad[2].status === 403 && bad[3].status === 403 && bad[4].status === 403 && paidOut('payeve') === e0 + due1, 'a record with actions the rules refuse, and one that is not a record: not paid; a typed seed, another account\'s seed, another game\'s seed: practice', bad.map((r) => r.status));
+		const p3 = await api('stars-earn', { game: 'pears', seed: s2, acts: r2.acts }, tok.payeve);
+		A(p3.status === 200 && p3.paid === r2.stars, 'a bad record does not use the seed up: the real run on it is paid', [p3.paid, r2.stars]);
 	}
 	// ---------------- DESCENT (capped: a ticket, the run's worth reported, paid by how long the run ran)
 	{

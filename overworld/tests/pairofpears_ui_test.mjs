@@ -276,12 +276,12 @@ try {
 		}
 		A(await waitFor(async () => (await view()).phase === 'over', 4000), `${name}: mismatches empty the Hearts: the run is over`);
 		A(await waitFor(() => page.evaluate(() => /OUT OF HEARTS/.test(document.body.innerText) && !!document.querySelector('.pp-over-modal .b-again')), 4000), `${name}: the "Out of Hearts" panel, with New Run`);
-		A(await page.evaluate(() => window.__pears.wallet()) === wallet0 + 150 && await page.evaluate(() => document.querySelector('.pp-over-modal .pp-wallet')?.textContent) === String(wallet0 + 150), `${name}: the finished run's 150 Stars are in the star wallet, and the panel shows the wallet`, String(await page.evaluate(() => window.__pears.wallet())));
+		A(await page.evaluate(() => window.__pears.wallet()) === wallet0 && await page.evaluate(() => document.querySelector('.pp-over-modal .pp-wallet')?.textContent) === String(wallet0) && await page.evaluate(() => { const e = document.querySelector('.pp-over-modal .pp-pay'); return !!e && !e.hidden && e.dataset.pay === 'guest' && e.textContent === 'Sign in to earn stars: this run was worth 150 ★'; }), `${name}: a guest's finished run pays no stars (they are earned on the account): the panel says it was worth 150, to sign in, and shows the wallet`, String(await page.evaluate(() => window.__pears.wallet())));
 		await sleep(600);   // (the panel rises: Micatro's risein)
 		await shot('over');
 		await clickSel('.pp-over-modal .b-tomenu');
 		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.menu-modal') && !document.querySelector('.b-continue') && /Best: Level 2/.test(document.body.innerText)), 3000), `${name}: back at the menu: no run to continue, the best level is recorded`);
-		A(await page.evaluate(() => window.__pears.wallet()) === wallet0 + 150 && await page.evaluate(() => new RegExp('★ ' + window.__pears.wallet() + ' in your star wallet').test(document.querySelector('.pp-menu-wallet')?.textContent || '') && !!document.querySelector('.pp-menu-wallet a[href="/pocketenhanced/"]')), `${name}: the menu shows the wallet and where the stars are spent; the run was banked once`);
+		A(await page.evaluate(() => window.__pears.wallet()) === wallet0 && await page.evaluate(() => new RegExp('★ ' + window.__pears.wallet() + ' in your star wallet').test(document.querySelector('.pp-menu-wallet')?.textContent || '') && !!document.querySelector('.pp-menu-wallet a[href="/pocketenhanced/"]')), `${name}: the menu shows the wallet and where the stars are spent (a guest's is unchanged)`);
 
 		// ---- an older save (the Love2D build's meadow data beside a card-game run) still loads ----
 		await page.evaluate(() => {

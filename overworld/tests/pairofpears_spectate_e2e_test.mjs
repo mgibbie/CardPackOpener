@@ -85,7 +85,7 @@ await new Promise((r) => server.listen(PORT, r));
 
 // ---------- accounts ----------
 const tokens = {};
-for (const n of ['alice', 'bob', 'carol']) tokens[n] = (await call('register', { username: n, password: 'pears-e2e-pass' })).token;
+for (const n of ['alice', 'bob', 'carol', 'dave']) tokens[n] = (await call('register', { username: n, password: 'pears-e2e-pass' })).token;
 await call('add-friend', { username: 'alice' }, tokens.bob);
 await call('add-friend', { username: 'bob' }, tokens.alice);
 A(tokens.alice && tokens.bob && tokens.carol, 'three real accounts; alice and bob are friends');
@@ -264,6 +264,36 @@ try {
 		A(await waitFor(async () => (await sig(bob2.page)) === target, 3500), 'watched: the move after reaches bob within ~3 s', `\n   carol ${target}\n   bob   ${await sig(bob2.page)}`);
 	}
 	for (const [n, p] of [['carol', carol], ['bob (watching carol)', bob2]]) A(!p.errors.length, `${n}: no page errors`, p.errors.slice(0, 3).join(' | '));
+
+	// ---------- STARS ARE EARNED ON THE ACCOUNT (owner, 2026-12-10; server/starpay.mjs): a signed-in run takes the server's seed,
+	// and when it is over the server plays it again and pays the account. (Stars come from Golden pairs, which the shop
+	// sells: about 7 whole runs in 10 earn some, so the test plays whole runs until one does.)
+	{
+		const dave = await open('dave', '/pairofpears/');
+		A(await ready(dave.page), 'dave: game ready (signed in)');
+		const any = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
+		const whole = () => dave.page.evaluate(async () => {
+			const G = window.__pears, P = G.engine, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+			await G.newRun();
+			for (let i = 0; i < 100 && !(G.run() && P.phase() === 'play' && G.run().actions === ''); i++) await wait(50);
+			const seed = G.run().seed;
+			for (let g = 0; g < 600 && P.phase() !== 'over' && P.phase() !== 'won'; g++) {
+				if (P.phase() === 'play') { const by = {}; for (const c of P._cards()) if (!c.matched) (by[c.fruit] = by[c.fruit] || []).push(c.id); const pair = Object.values(by).find((a) => a.length >= 2); if (pair) { G.act('reveal', pair[0]); G.act('reveal', pair[1]); } else await wait(30); }
+				else if (P.phase() === 'clear') G.act('continue');
+				else if (P.phase() === 'shop') { for (let i = 0; i < 3; i++) G.act('buy', i); G.act('next'); }
+				else await wait(30);
+			}
+			return { seed, phase: P.phase(), stars: G.run() ? G.run().stars : -1 };
+		});
+		let r = null; for (let i = 0; i < 10 && !(r && r.stars > 0); i++) r = await whole();
+		A(r && /^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(r.seed) && r.phase === 'won' && r.stars >= 100, 'stars: dave (signed in) starts a run: its seed is the server\'s; played to the end it holds Stars', JSON.stringify(r));
+		const paid = await waitFor(() => dave.page.evaluate(() => { const p = window.__pears.pay(); return !!p && p.state === 'paid'; }), 10000);
+		const end = await dave.page.evaluate(() => ({ pay: window.__pears.pay(), wallet: window.__pears.wallet(), line: document.querySelector('.pp-over-modal .pp-pay')?.textContent, shown: document.querySelector('.pp-over-modal .pp-wallet')?.textContent }));
+		const due = Math.min(1000, r.stars), sp = any('starpay:dave'), sw = any('stars:dave');
+		A(paid && end.pay.paid === due && end.wallet === due && end.shown === String(due) && new RegExp('^\\+' + due + ' ★ paid to your account').test(end.line || ''), `stars: the server played the run again and paid ${due}; the end panel says so and shows the wallet`, JSON.stringify(end));
+		A(sp && sp.by.pears === due && sw.e.games0 === due && Object.keys(sw.e).join() === 'games0', 'stars: they are on the ACCOUNT, under the server\'s own counter; the device counted none', JSON.stringify([sp && sp.by, sw && sw.e]));
+		A(!dave.errors.length, 'dave: no page errors', dave.errors.slice(0, 3).join(' | '));
+	}
 } finally {
 	if (browser) await browser.close();
 	server.close();
