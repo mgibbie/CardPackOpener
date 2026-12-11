@@ -415,7 +415,7 @@ function jokersDialog(at = 0) {
 		const row = h('div', 'bb-jrow is-card', `<div class="bb-jtext"><b>${esc(c.name)} <i class="bb-set">${esc(c.set)}</i></b><small>${esc(c.text)}</small></div>`), acts = h('div', 'bb-jacts');
 		if (can) {
 			const u = btn(c.pick ? 'Use on bubbles' : 'Use', 'bal-blue b-use', () => {
-				if (!c.pick) { if (ctx.act({ t: 'use', i }).ok) again(0); return; }
+				if (!c.pick) { const r = ctx.act({ t: 'use', i }); if (r.ok) { if (c.area) ctx.closeModal(); else again(0); } else if (r.error) ctx.toast(r.error); return; }
 				if (ctx.V.phase !== 'play') { sfx.error(); ctx.toast(c.name + ' is used on bubbles: use it during a blind'); return; }
 				ctx.closeModal(); startPick('cards', i, c);
 			}); u.dataset.i = i;
@@ -456,6 +456,7 @@ ctx = await startSolo({
 		<li>Each blind has a target and a few hands. Reach the target to beat it; run out of hands (or of bubbles) first and the run is over.</li>
 		<li>Some boss blinds turn bubbles <b>face-down</b>. A face-down bubble can go in a path, and shows what it is when it pops.</li>
 		<li><b>Tarots</b> come from the shop and from <b>Arcana Packs</b>. One that changes cards is used on bubbles you pick on the board (any bubbles: they need not touch), during a blind or on the board an Arcana Pack deals. A <b>Standard Pack</b> adds a card to your deck.</li>
+		<li><b>Spectral</b> cards come in <b>Spectral Packs</b>. Some take a bubble you pick; some act on a random 3 by 3 of the board; some act on your jokers.</li>
 		<li><b>Planets</b> level a poker hand up. The shop sells them one at a time (you hold up to 2: use them from Jokers), and in <b>Celestial Packs</b>: choose one and it is used at once. A <b>Buffoon Pack</b> lets you choose a joker.</li>
 		<li><b>Jokers</b> are sold in the shop after each blind (up to 5). They change how chains score, from left to right. Open Jokers to read them, move them or sell one.</li>
 		<li>With <b>Shortcut</b>, once in a path you may jump over one bubble in a straight line: tap (or move the cursor to) the bubble 2 away.</li>

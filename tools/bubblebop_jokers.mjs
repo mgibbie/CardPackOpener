@@ -17,12 +17,14 @@ const OUT = path.join(ROOT, 'bubblebop/js/jokers.js');
 //   3  the ones reworked for the grid
 //   4  the ones that needed planets or booster packs (stage 3, part 1)
 //   5  the ones that needed tarots (stage 3, part 2)
-//   9  the ones that need spectrals, tags or skipped blinds: they wait for the rest of stage 3, and stage 4
-export const LIVE_BATCH = 5;
+//   6  the ones that needed spectrals, or any consumable to copy (stage 3, part 3)
+//   9  the ones that need tags or skipped blinds: they wait for stage 4
+export const LIVE_BATCH = 6;
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER (engine.js RULES_REV, written at the head of its record): the batch that was
 // live under each revision. A new batch is a new revision: add it here, and raise RULES_REV to it.
-const REV_BATCH = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 };
-const WAIT = new Set(['Sixth Sense', 'Seance', 'Diet Cola', 'Throwback', 'Perkeo']);
+const REV_BATCH = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6 };
+const WAIT = new Set(['Diet Cola', 'Throwback']);
+const WITH_SPECTRALS = new Set(['Sixth Sense', 'Seance', 'Perkeo']);
 const WITH_TAROTS = new Set(['8 Ball', 'Superposition', 'Vagabond', 'Hallucination', 'Fortune Teller', 'Cartomancer']);
 const WITH_PLANETS = new Set(['Constellation', 'Satellite', 'Astronomer', 'Red Card']);
 const KIND = { Same: 'same', Mapped: 'mapped', Reworked: 'reworked' };
@@ -37,7 +39,7 @@ export function build() {
 		const [, n, name, , , text, kindWord] = r, key = byName.get(name), kind = KIND[kindWord];
 		if (!key) throw new Error('no joker named ' + name);
 		if (!kind) throw new Error(name + ': kind ' + kindWord);
-		const batch = WAIT.has(name) ? 9 : WITH_TAROTS.has(name) ? 5 : WITH_PLANETS.has(name) ? 4 : kind === 'same' ? 1 : kind === 'mapped' ? 2 : 3;
+		const batch = WAIT.has(name) ? 9 : WITH_SPECTRALS.has(name) ? 6 : WITH_TAROTS.has(name) ? 5 : WITH_PLANETS.has(name) ? 4 : kind === 'same' ? 1 : kind === 'mapped' ? 2 : 3;
 		if (kind !== 'same' && (!text || text === 'Unchanged')) throw new Error(name + ': a ' + kind + ' joker needs its own text');
 		out.push({ key, name, kind, batch, text: kind === 'same' ? null : text });
 	}

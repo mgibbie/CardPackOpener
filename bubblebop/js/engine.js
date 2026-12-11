@@ -48,7 +48,8 @@ import { JOKERS, liveAt } from './jokers.js';
 //      Celestial and Buffoon packs, and the stage 1 "level up" offers are gone (planets are how a hand is levelled)
 //   6: TAROTS (stage 3, part 2): the shop's card slots may hold a tarot, its pack slots Arcana and Standard packs too. A
 //      tarot that changes cards is used on bubbles picked on the board; an Arcana pack deals a board to pick from.
-export const RULES_REV = 6, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
+//   7: SPECTRALS (stage 3, part 3): Spectral packs are in the shop's pack slots
+export const RULES_REV = 7, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7;   // (2: The Serpent is not rolled; bosses that turn cards face-down do so on the board; chains never shorter than 4)
 export const STARS = Object.freeze({ BLIND: 3, WIN: 28 });          // owner, 2026-12-11: 3 a blind, 100 for a whole run
 export const ANTES = 8, BLINDS = ANTES * 3;
 export const SHOP = Object.freeze({ LEVELS: 3, LEVEL_PRICE: 3, HAND_PRICE: 4, TOOL_PRICE: 3 });   // stage 1's shop: tools, hands, level-ups
@@ -163,7 +164,7 @@ function refill(why) {
 	// board, cards come in as bubbles from the top. It goes back on top of the draw pile, to drop in first.
 	// (also a card a joker made and put in the hand: Certificate's sealed card, DNA's copy. Micatro adds to the BOTTOM of its
 	// deck; the top, where bubbles are drawn from, is the end of the list.)
-	for (const c of G.hand.cards.slice()) if (!R.byId.has(c.sort_id)) { moveTo(c, G.deck); const i = G.deck.cards.indexOf(c); if (i >= 0) { G.deck.cards.splice(i, 1); G.deck.cards.push(c); } }
+	sweepHand();
 	const order = BD.refillOrder(R.board), ids = [];
 	for (let i = 0; i < order.length; i++) {
 		const c = drawOne(); if (!c) break;
@@ -206,7 +207,7 @@ export function newGame(seed, rev = RULES_REV) {
 	if (rev < REV_TAROTS) G.GAME.tarot_rate = 0;
 	if (rev < REV_PLANETS) G.GAME.planet_rate = 0;
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
-	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
+	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
 	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, acts: rev >= 3 ? 'v' + A64[rev] : '', n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	return view();
@@ -382,23 +383,41 @@ function doJoker(a) {
  * for that moment, in the order picked (Death turns the first into a copy of the second), and go back to their cells.
  * A bubble the card destroyed (The Hanged Man) is gone from the deck: its cell empties and the board settles.
  */
-const picksOf = (c) => { const k = c.ability && c.ability.consumeable; const max = k && k.max_highlighted; return max ? { min: k.min_highlighted || 1, max } : null; };
+const picksOf = (c) => { if (c.config.center.key === 'c_aura') return { min: 1, max: 1 }; const k = c.ability && c.ability.consumeable; const max = k && k.max_highlighted; return max ? { min: k.min_highlighted || 1, max } : null; };
+// THE SPECTRALS THAT ACT ON "THE CARDS IN YOUR HAND" (Familiar, Grim, Incantation, Sigil, Ouija, Immolate) act on a random
+// 3 x 3 of the board: a bubble picked by the seed, and the bubbles round it (the plan: "a random open area of the board
+// of the same size" as a hand). Those bubbles are Micatro's hand for the moment the card is used.
+const AREA = new Set(['c_familiar', 'c_grim', 'c_incantation', 'c_sigil', 'c_ouija', 'c_immolate']);
+const needsBoard = (c) => !!picksOf(c) || AREA.has(c.config.center.key);
+/** A card a joker or a consumable made and left in Micatro's hand goes on top of the draw pile (it drops in first). */
+function sweepHand() { for (const c of G.hand.cards.slice()) if (!R.byId.has(c.sort_id)) { moveTo(c, G.deck); const i = G.deck.cards.indexOf(c); if (i >= 0) { G.deck.cards.splice(i, 1); G.deck.cards.push(c); } } }
 function useCard(c, cellsIn) {
-	const need = picksOf(c), cells = Array.isArray(cellsIn) ? cellsIn.map(cell) : [];
-	if (!need) { if (cells.length) return fail('that card takes no bubbles'); const r = mAct({ type: 'use', id: c.sort_id }); return r.ok ? { ok: true } : fail(r.error); }
-	if (!BD.anyBubble(R.board)) return fail('there is no board to pick bubbles on');
-	if (cells.length < need.min || cells.length > need.max) return fail(need.min === need.max ? `pick ${need.max} bubbles` : `pick 1 to ${need.max} bubbles`);
-	const seen = new Set();
-	for (const p of cells) { if (!BD.inBoard(p) || BD.at(R.board, p) == null) return fail('there is no bubble there'); if (seen.has(BD.keyOf(p))) return fail('a bubble is picked once'); seen.add(BD.keyOf(p)); }
+	const key = c.config.center.key, need = picksOf(c), area = AREA.has(key);
+	let cells = Array.isArray(cellsIn) ? cellsIn.map(cell) : [];
+	if (!need && !area) { if (cells.length) return fail('that card takes no bubbles'); const r = mAct({ type: 'use', id: c.sort_id }); return r.ok ? { ok: true } : fail(r.error); }
+	if (!BD.anyBubble(R.board)) return fail('there is no board for that card to act on');
+	if (area) {
+		if (cells.length) return fail('that card takes no bubbles: it acts on a random part of the board');
+		const all = BD.cells().filter((p) => BD.at(R.board, p) != null);
+		cells = BD.bombCells(R.board, all[Math.floor(pseudorandom(pseudoseed('bb_area')) * all.length)]);
+	} else {
+		if (cells.length < need.min || cells.length > need.max) return fail(need.max === 1 ? 'pick 1 bubble' : need.min === need.max ? `pick ${need.max} bubbles` : `pick 1 to ${need.max} bubbles`);
+		const seen = new Set();
+		for (const p of cells) { if (!BD.inBoard(p) || BD.at(R.board, p) == null) return fail('there is no bubble there'); if (seen.has(BD.keyOf(p))) return fail('a bubble is picked once'); seen.add(BD.keyOf(p)); }
+	}
 	const targets = cells.map((p) => cardOf(BD.at(R.board, p)));
 	for (const t of targets) moveTo(t, G.hand);
-	const r = mAct({ type: 'use', id: c.sort_id, targets: targets.map((t) => t.sort_id) });
+	const r = mAct(area ? { type: 'use', id: c.sort_id } : { type: 'use', id: c.sort_id, targets: targets.map((t) => t.sort_id) });
 	G.hand.unhighlight_all();
 	const lost = [];
 	targets.forEach((t, i) => { if (G.playing_cards.includes(t)) { if (t.area !== R.area) moveTo(t, R.area); } else lost.push(cells[i]); });
 	if (!r.ok) return fail(r.error);
-	if (lost.length) { for (const p of lost) gone(BD.at(R.board, p)); BD.clear(R.board, lost); const moves = BD.fall(R.board); if (moves.length) evt({ t: 'fall', moves: moves.map((m) => ({ ...m, id: pid(m.id) })) }); if (phaseNow() === 'play') refill('tool'); }
-	evt({ t: 'changed', cells: cells.map((p) => [p.x, p.y]), lost: lost.map((p) => [p.x, p.y]) });
+	sweepHand();   // (cards it made: Cryptid's copies, Familiar's face cards)
+	for (const p of lost) gone(BD.at(R.board, p));
+	if (lost.length) BD.clear(R.board, lost);
+	const moves = BD.fall(R.board); if (moves.length) evt({ t: 'fall', moves: moves.map((m) => ({ ...m, id: pid(m.id) })) });
+	if (phaseNow() === 'play') refill('tool');
+	evt({ t: 'changed', cells: cells.map((p) => [p.x, p.y]), lost: lost.map((p) => [p.x, p.y]), area });
 	return { ok: true };
 }
 /** Use your consumable i. (A planet: its poker hand goes up a level. A tarot: what it says, on the bubbles picked.) */
@@ -407,8 +426,7 @@ function doUse(a) {
 	if (ph !== 'blind' && ph !== 'play' && ph !== 'shop') return fail('not now');
 	const c = G.consumeables.cards[a.i | 0];
 	if (!c) return fail('there is no card there');
-	if (!(c.ability.set === 'Planet' || c.ability.set === 'Tarot' || !picksOf(c))) return fail('that card cannot be used yet');
-	if (picksOf(c) && ph !== 'play') return fail('that card is used on bubbles: use it during a blind');
+	if (needsBoard(c) && ph !== 'play') return fail('that card is used on bubbles: use it during a blind');
 	const r = useCard(c, a.cells);
 	if (!r.ok) return r;
 	evt({ t: 'use', key: c.config.center.key });
@@ -577,16 +595,28 @@ const plain = (lines) => (lines || []).map((l) => String(l).replace(/\{[^}]*\}/g
  */
 /** A card's edition by its name: foil, holo, polychrome or negative. */
 const editionOf = (c) => c.edition.type || ['foil', 'holo', 'polychrome', 'negative'].find((k) => c.edition[k]) || Object.keys(c.edition)[0];
+/** The cards whose words are written for the board (the rest say Micatro's own, with "bubbles" for the cards picked). */
+const OWN_TEXT = {
+	c_death: 'Pick 2 bubbles: the 1st becomes a copy of the 2nd',
+	c_familiar: 'Destroys 1 random bubble of a random 3 x 3 of the board, and adds 3 random Enhanced face cards to your deck',
+	c_grim: 'Destroys 1 random bubble of a random 3 x 3 of the board, and adds 2 random Enhanced Aces to your deck',
+	c_incantation: 'Destroys 1 random bubble of a random 3 x 3 of the board, and adds 4 random Enhanced numbered cards to your deck',
+	c_sigil: 'Turns every bubble of a random 3 x 3 of the board into one random suit',
+	c_ouija: 'Turns every bubble of a random 3 x 3 of the board into one random rank; -1 chain length',
+	c_immolate: 'Destroys 5 random bubbles of a random 3 x 3 of the board; gain $20',
+	c_ectoplasm: 'Add Negative to a random Joker; -1 chain length',
+	c_cryptid: 'Create 2 copies of 1 picked bubble in your deck',
+};
 /** A tarot's words, for the board: the cards it changes are bubbles you pick. */
-const bubbleWords = (t) => t.replace(/\(Drag to rearrange\)/i, '').replace(/selected cards?/gi, (m) => (/s$/i.test(m) ? 'picked bubbles' : 'picked bubble')).replace(/\bCards\b/g, 'bubbles').replace(/\bCard\b/g, 'bubble').replace(/\bcards\b/g, 'bubbles').replace(/\bcard\b/g, 'bubble').replace(/\s+/g, ' ').trim();
+const bubbleWords = (t) => t.replace(/\(Drag to rearrange\)/i, '').replace(/ in (your )?hand\b/gi, '').replace(/selected cards?/gi, (m) => (/s$/i.test(m) ? 'picked bubbles' : 'picked bubble')).replace(/\bCards\b/g, 'bubbles').replace(/\bCard\b/g, 'bubble').replace(/\bcards\b/g, 'bubbles').replace(/\bcard\b/g, 'bubble').replace(/\s+/g, ' ').trim();
 function jokerOf(c) {
 	const key = c.config.center.key, J = JOKERS[key] || null;
 	let d = null; try { d = describe(c); } catch (e) { d = null; }
 	const lines = (d && d.lines) || [], own = J && J.text ? J.text : null;
 	const now = own ? plain(lines.filter((l) => /Currently/.test(l))) : '';
 	const need = c.ability.consumeable ? picksOf(c) : null, isCard = !!(c.base && c.base.suit);
-	const said = key === 'c_death' ? 'Pick 2 bubbles: the 1st becomes a copy of the 2nd' : need ? bubbleWords(plain(lines)) : plain(lines);
-	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
+	const said = OWN_TEXT[key] || (need ? bubbleWords(plain(lines)) : plain(lines));
+	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
 const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
