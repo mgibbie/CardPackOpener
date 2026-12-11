@@ -31,9 +31,10 @@ function on(S) {
 	if (!G.replay(S.seed, S.acts)) return false;
 	cur = S; return true;
 }
-export function create(seed) {
+/** A new run. (`rev`: the rules it is begun under, for the tests of earlier rules; a run is begun under the newest.) */
+export function create(seed, rev) {
 	const s = cleanSeed(seed) || 'bubblebop';
-	G.newGame(s);
+	G.newGame(s, rev || RULES_REV);
 	cur = sync({ seed: s, acts: '', phase: 'blind', level: 1, total: 0, beaten: 0, run: 'bb' + hash(s) });
 	return cur;
 }

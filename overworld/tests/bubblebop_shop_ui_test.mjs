@@ -143,6 +143,28 @@ try {
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}
+	// ================= the inventory in the shop: an item for the next blind, an item to keep =================
+	for (const how of ['mouse', 'touch', 'key']) {
+		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': items';
+		const t = await openGame(browser, PORT, 'bubblebop', '?seed=inv-1', { vp: how === 'touch' ? PORTRAIT : undefined });
+		await t.ready(); await t.click('.b-new');
+		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
+		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); Eng._G().GAME.dollars = 30; window.__bubblebop.refresh(); });
+		const focusOn = async (sel) => { for (const dir of ['down', 'up']) for (let i = 0; i < 16; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press(dir, how); } return false; };
+		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
+		let v = await G(t, (g) => g.view());
+		const oi = v.shop.findIndex((o) => o.k === 'once'), ki = v.shop.findIndex((o) => o.k === 'keep'), once = v.shop[oi].item, keep = v.shop[ki].item, own0 = v.items.find((i) => i.id === keep).own;
+		A(await t.ev((oi, ki) => { const a = document.querySelector('.b-offer[data-i="' + oi + '"]'), b = document.querySelector('.b-offer[data-i="' + ki + '"]'); return /for the next blind/.test(a.textContent) && /\$1/.test(a.textContent) && /to keep/.test(b.textContent) && /\$5/.test(b.textContent) && /every blind/.test(b.textContent); }, oi, ki), `${tag}: the shop offers a ${once} for the next blind ($1) and a ${keep} to keep ($5), each saying what it gives`);
+		await go('.b-offer[data-i="' + oi + '"]'); await go('.b-offer[data-i="' + ki + '"]');
+		v = await G(t, (g) => g.view());
+		A(v.dollars === 30 - 6 && v.items.find((i) => i.id === once).next === 1 && v.items.find((i) => i.id === keep).own === own0 + 1 && await t.ev((ki) => document.querySelector('.b-offer[data-i="' + ki + '"]').disabled, ki), `${tag}: both are bought ($6); the kept one is sold out for this shop`, [v.dollars, v.items]);
+		await G(t, (g) => { g.act({ t: 'next' }); g.act({ t: 'blind' }); });
+		v = await G(t, (g) => g.view());
+		const want = Object.fromEntries(v.items.map((i) => [i.id, ({ bomb: 1, magnet: 2 }[i.id]) + (i.id === keep ? 1 : 0) + (i.id === once ? 1 : 0)]));
+		A(v.items.every((i) => i.left === want[i.id]) && await t.ev((w) => Object.entries(w).every(([id, n]) => document.querySelector('.b-' + id + ' .bb-count').textContent === String(n)), want), `${tag}: the next blind's inventory shows them: ${Object.entries(want).map(([k, n]) => n + ' ' + k).join(', ')}`, v.items);
+		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
+		await t.close();
+	}
 } catch (e) { A(false, 'the suite threw', e && e.stack); }
 finally { await browser.close(); server.close(); }
 T.done();

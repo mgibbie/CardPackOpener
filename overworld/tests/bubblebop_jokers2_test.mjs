@@ -18,7 +18,9 @@ const FACES = ['Jack', 'Queen', 'King'];
 const NOM = (r) => (r === 'Ace' ? 11 : FACES.includes(r) ? 10 : +r), ID = (r) => ({ Ace: 14, King: 13, Queen: 12, Jack: 11 }[r] || +r);
 const SEED = 'map-1';
 /** A run on SEED with these jokers held, its first blind taken. */
-const run = (keys = [], seed = SEED) => { const S = E.create(seed), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js, G: nodeHook(E, S) }; };
+// (runs of rules revision 7, where a tool used was a discard and Bomb and Magnet shared 3 charges: those rules must
+// still play. Under the inventory the Bomb alone is the discard: bubblebop_items_test.mjs plays these jokers there.)
+const run = (keys = [], seed = SEED) => { const S = E.create(seed, 7), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js, G: nodeHook(E, S) }; };
 const cells = (v) => { const out = []; for (let x = 0; x < 7; x++) for (let y = 0; y < 7; y++) if (v.board[x][y]) out.push([x, y]); return out; };
 const around = (v, [x, y], self) => { const out = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { if (!dx && !dy && !self) continue; const c = (v.board[x + dx] || [])[y + dy]; if (c) out.push(c); } return out; };
 /** What one chain scores with these jokers held (`first` is done before it, in the run with and the run without). */
@@ -31,7 +33,7 @@ try {
 	A(mapped.length === 25 && mapped.every(([k, j]) => live(k) && j.batch === 2 && j.text), 'the 25 mapped jokers are live (batch 2), each with its own text for the board');
 	{
 		const r = run(mapped.map(([k]) => k).slice(0, 5)), v = E.view(r.S);
-		A(v.jokers.every((j) => j.text.startsWith(JOKERS[j.key].text)) && /tool charge/.test(v.jokers.find((j) => j.key === 'j_banner').text), 'a mapped joker reads as the plan words it (Banner: "+30 Chips for each tool charge you have left")', v.jokers.map((j) => j.text));
+		A(v.jokers.every((j) => j.text.startsWith(JOKERS[j.key].text)) && /each Bomb you have left/.test(v.jokers.find((j) => j.key === 'j_banner').text), 'a mapped joker reads as the plan words it (Banner: "+30 Chips for each Bomb you have left")', v.jokers.map((j) => j.text));
 	}
 
 	// ---- the chain

@@ -16,7 +16,8 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 const give = (key) => { const c = add_joker(key); E_MANAGER.flush(); return c; };
 const RED = ['Hearts', 'Diamonds'], FACE = ['Jack', 'Queen', 'King'];
 /** A run with these jokers held, its first blind taken. (One run at a time: the layout below lives in the engine.) */
-const run = (keys = [], seed = 'rw-1') => { const S = E.create(seed), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js }; };
+// (runs of rules revision 7, before the inventory: a Magnet was a tool used, so it could be "the first tool of a round")
+const run = (keys = [], seed = 'rw-1') => { const S = E.create(seed, 7), js = keys.map(give); E.act(S, { t: 'blind' }); return { S, js }; };
 /**
  * Lay bubbles out: cell by cell, a bubble that `want(card)` holds for is moved there (swapped with what was there). A
  * bubble is placed once; nothing leaves or enters the board.
