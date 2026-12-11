@@ -24,15 +24,14 @@ for (const seed of ['tune-5', 'tune-8', 'tune-0', 'tune-1', 'tune-2', 'tune-3'])
 		if (S.phase === 'play' && v.blind.boss) bosses.add(v.blind.name);
 		step(G, 'best');
 		const v2 = E.view(S);
-		if (onHook && !hook) { const ev = (Eng._R().events || []).find((e) => e.t === 'pop'); hook = { taken: ev && ev.taken, before: count(v), after: count(v2), gone: v2.discard - v.discard, n: v2.last && v2.last.n }; }
+		if (onHook && !hook && S.phase === 'play') { /* (a chain that did not end the blind: the board is still there to count) */ const ev = (Eng._R().events || []).find((e) => e.t === 'pop'); hook = { taken: ev && ev.taken, before: count(v), after: count(v2), gone: v2.discard - v.discard, n: v2.last && v2.last.n }; }
 		if ((S.phase === 'play' || S.phase === 'eval') && count(v2) !== 52) { wrong.push(seed + ': ' + count(v2) + ' cards on ' + v2.blind.name); break; }
 	}
 	const R = E.replay(S.seed, S.acts);
 	if (!R || R.phase !== S.phase || R.level !== S.level || E.starsFor(R) !== E.starsFor(S)) differs.push(seed);
 }
 A(wrong.length === 0, 'through 6 whole runs the 52 cards are each in one place after every action (board + draw pile + gone = 52)', wrong);
-A(bosses.has('The Hook') && bosses.size >= 4, 'the runs met boss blinds, The Hook among them: ' + [...bosses].join(', '));
-A(hook && hook.taken && hook.taken.length === 2 && hook.after === 52 && hook.gone === hook.n + 2, 'The Hook: a chain popped on it takes 2 bubbles of the ring with it (they are gone for the blind, not on the board as well)', hook);
+A(bosses.size >= 4, 'the runs met boss blinds: ' + [...bosses].join(', '));
 A(differs.length === 0, 'each run\'s record replays to the same end, level and stars', differs);
 
 A(!bosses.has('The Serpent'), 'The Serpent is never rolled (owner, 2026-12-11: left out of Bubblebop)');
@@ -48,6 +47,13 @@ const toBoss = (seed, key) => {
 	return { S, G };
 };
 const cellsOf = (v) => v.board.flat().filter(Boolean);
+{
+	// REGRESSION (The Hook): it discards 2 of the cards held in hand when a hand is played; on the board those are 2 bubbles
+	// of the ring. They once stayed on the board AND went to the discard pile (54 cards in a 52-card deck).
+	const r = toBoss('tune-0', 'bl_hook'), v = r && E.view(r.S);
+	const ok = r && E.act(r.S, { t: 'pop', path: [[3, 3]] }).ok, ev = ok ? (Eng._R().events || []).find((e) => e.t === 'pop') : null, v2 = r && E.view(r.S);
+	A(v && v.blind.name === 'The Hook' && ok && r.S.phase === 'play' && ev.taken.length === 2 && v2.discard === 3 && count(v2) === 52 && cellsOf(v2).length + v2.deck === 49, 'The Hook: a chain popped on it takes 2 bubbles of the ring with it (they are gone for the blind, not on the board as well: 1 popped + 2 taken, 52 cards in all)', [ev && ev.taken, v2 && v2.discard, v2 && count(v2)]);
+}
 {
 	const r = toBoss('tune-0', 'bl_house'), v = r && E.view(r.S);
 	A(v && v.blind.name === 'The House' && cellsOf(v).length === 49 && cellsOf(v).every((c) => c.down && c.id < 0 && !('rank' in c) && !('suit' in c) && !('key' in c)) && !/"(rank|suit|key)"/.test(JSON.stringify(v.board)), 'The House: the whole first board is face-down, and the view says of a face-down bubble only that it is one (no rank, suit, key or card id)');

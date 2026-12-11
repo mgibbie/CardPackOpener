@@ -2,9 +2,9 @@
 // change the plan, then run the tool. For each of Balatro's 150 jokers: how it stands on the board ('same' as in
 // Balatro, 'mapped' by the glossary, or 'reworked' for the grid), the batch it ships in, and (when not the same) what
 // it says here.
-export const LIVE_BATCH = 3;   // (jokers of a later batch are not in the shop yet)
+export const LIVE_BATCH = 4;   // (jokers of a later batch are not in the shop yet)
 /** The batch that was live under each revision of the rules (a run keeps the rules it was begun under). */
-export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3 });
+export const REV_BATCH = Object.freeze({ 2: 1, 3: 2, 4: 3, 5: 4 });
 export const JOKERS = Object.freeze({
 	j_joker: { name: "Joker", kind: "same", batch: 1 },
 	j_greedy_joker: { name: "Greedy Joker", kind: "same", batch: 1 },
@@ -60,7 +60,7 @@ export const JOKERS = Object.freeze({
 	j_splash: { name: "Splash", kind: "reworked", batch: 3, text: "Every bubble in the chain counts in scoring (of a chain longer than 5, from Juggler or Turtle Bean, the best 5 name the hand and every bubble scores in full)" },
 	j_blue_joker: { name: "Blue Joker", kind: "reworked", batch: 3, text: "+2 Chips for each bubble on the board (98 on a full board, falling as the board empties over a blind, as Balatro's falls as the deck is drawn)" },
 	j_sixth_sense: { name: "Sixth Sense", kind: "same", batch: 9 },
-	j_constellation: { name: "Constellation", kind: "same", batch: 9 },
+	j_constellation: { name: "Constellation", kind: "same", batch: 4 },
 	j_hiker: { name: "Hiker", kind: "same", batch: 1 },
 	j_faceless: { name: "Faceless Joker", kind: "mapped", batch: 2, text: "Earn $5 if one Bomb clears 3 or more face bubbles" },
 	j_green_joker: { name: "Green Joker", kind: "mapped", batch: 2, text: "+1 Mult per hand played, -1 Mult per tool used" },
@@ -68,7 +68,7 @@ export const JOKERS = Object.freeze({
 	j_todo_list: { name: "To Do List", kind: "same", batch: 1 },
 	j_cavendish: { name: "Cavendish", kind: "same", batch: 1 },
 	j_card_sharp: { name: "Card Sharp", kind: "same", batch: 1 },
-	j_red_card: { name: "Red Card", kind: "same", batch: 9 },
+	j_red_card: { name: "Red Card", kind: "same", batch: 4 },
 	j_madness: { name: "Madness", kind: "same", batch: 1 },
 	j_square: { name: "Square Joker", kind: "reworked", batch: 3, text: "Gains +4 Chips if the chain has exactly 4 bubbles, or +8 Chips if those 4 form a 2x2 square" },
 	j_seance: { name: "Seance", kind: "same", batch: 9 },
@@ -144,11 +144,11 @@ export const JOKERS = Object.freeze({
 	j_stuntman: { name: "Stuntman", kind: "mapped", batch: 2, text: "+250 Chips, -2 chain length (a chain is never under 4)" },
 	j_invisible: { name: "Invisible Joker", kind: "same", batch: 1 },
 	j_brainstorm: { name: "Brainstorm", kind: "same", batch: 1 },
-	j_satellite: { name: "Satellite", kind: "same", batch: 9 },
+	j_satellite: { name: "Satellite", kind: "same", batch: 4 },
 	j_shoot_the_moon: { name: "Shoot the Moon", kind: "mapped", batch: 2, text: "Each Queen in the ring gives +13 Mult" },
 	j_drivers_license: { name: "Driver's License", kind: "same", batch: 1 },
 	j_cartomancer: { name: "Cartomancer", kind: "same", batch: 9 },
-	j_astronomer: { name: "Astronomer", kind: "same", batch: 9 },
+	j_astronomer: { name: "Astronomer", kind: "same", batch: 4 },
 	j_burnt: { name: "Burnt Joker", kind: "reworked", batch: 3, text: "The first Bomb each round upgrades the level of the best poker hand among the bubbles it clears" },
 	j_bootstraps: { name: "Bootstraps", kind: "same", batch: 1 },
 	j_caino: { name: "Caino", kind: "same", batch: 1 },

@@ -350,6 +350,11 @@ Each stage is shipped and tested before the next begins; each is one or more PRs
    until planets arrive.
 3. **Consumables**: planets, then tarots (with picking bubbles on all three control schemes), then spectrals, with
    boosters and the enhancements, editions and seals they need.
+   Three PRs (owner, 2026-12-11). **Part 1, planets**: the shop's card slots may hold a planet (you hold 2 cards; a
+   planet is used from the Jokers dialog), its pack slots hold Celestial and Buffoon packs (a pack opens when bought:
+   take from it or skip), and the stage 1 level-up offers are gone. Constellation, Satellite, Astronomer and Red Card
+   join the jokers (139 live). Part 2: tarots, Arcana and Standard packs, and picking bubbles for a card. Part 3:
+   spectrals.
 4. **Vouchers**, and the tags and skips that go with them.
 
 After stage 1 the blind targets are tuned with a bot that plays whole runs (as `tools/runmode-sim.mjs` does for

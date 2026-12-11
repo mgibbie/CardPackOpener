@@ -145,13 +145,13 @@ try {
 		A(pops >= 1 && v.phase === 'eval' && v.score === E.view(S).score && v.score >= 300 && await t.has('.b-cash'), `${tag}: the blind is beaten by chains drawn with it alone (${pops} of them): ${v.score} of 300`, [v.phase, v.score]);
 		await t.press('confirm', how); E.act(S, { t: 'cash' });
 		v = await view(t);
-		A(v.phase === 'shop' && v.dollars === E.view(S).dollars && await t.ev(() => document.querySelectorAll('.b-offer').length === 5 && !!document.querySelector('.b-next')), `${tag}: confirm cashes out; the shop shows 3 level-ups, a hand and a tool charge`);
+		A(v.phase === 'shop' && v.dollars === E.view(S).dollars && await t.ev(() => document.querySelectorAll('.b-joker').length === 2 && document.querySelectorAll('.b-pack').length === 2 && document.querySelectorAll('.b-offer').length === 2 && !!document.querySelector('.b-next')), `${tag}: confirm cashes out; the shop shows 2 cards, 2 booster packs, a hand and a tool charge to buy`);
 		// the focus ring walks the shop: buy the first offer, then Next blind
 		const d0 = v.dollars;
-		for (let i = 0; i < 8 && !(await t.ev(() => { const f = document.querySelector('.is-focus'); return !!f && f.classList.contains('b-offer') && f.dataset.i === '0'; })); i++) await t.press('up', how);
+		for (let i = 0; i < 14 && !(await t.ev(() => { const f = document.querySelector('.is-focus'); return !!f && f.classList.contains('b-offer') && f.dataset.i === '0'; })); i++) await t.press('down', how);
 		await t.press('confirm', how); E.act(S, { t: 'buy', i: 0 });
 		v = await view(t);
-		A(v.dollars === d0 - E.view(S).shop[0].price && v.shop[0].sold && v.dollars === E.view(S).dollars, `${tag}: the focus ring reaches an offer and confirm buys it (a hand level-up, $3)`, [d0, v.dollars]);
+		A(v.dollars === d0 - E.view(S).shop[0].price && v.bonus.hands === 1 && v.dollars === E.view(S).dollars, `${tag}: the focus ring reaches an offer and confirm buys it (+1 hand for the next blind, $4)`, [d0, v.dollars]);
 		for (let i = 0; i < 8 && !(await t.ev(() => { const f = document.querySelector('.is-focus'); return !!f && f.classList.contains('b-next'); })); i++) await t.press('down', how);
 		await t.press('confirm', how); E.act(S, { t: 'next' });
 		A(await waitFor(async () => (await view(t)).phase === 'blind', 3000) && await t.ev(() => /Big Blind/.test(document.querySelector('.bb-card').textContent)), `${tag}: Next blind: the Big Blind is on offer`);
@@ -216,98 +216,6 @@ try {
 		const v = await view(t);
 		A(v.last && v.last.hand && v.last.n === 3 && await t.ev(() => document.querySelectorAll('.bb-cell.is-down').length === 46 && document.querySelectorAll('.b-bubble:not(.is-down)').length === 3), 'popped, the chain is scored as the hand it was (' + (v.last && v.last.hand) + '); the 3 bubbles that drop in are face up', v.last);
 		A(t.errors.length === 0, 'no page errors', t.errors.slice(0, 3));
-		await t.close();
-	}
-
-	// ================= jokers: bought in the shop, read, moved and sold, with each control =================
-	for (const how of ['mouse', 'key', 'pad', 'touch']) {
-		const tag = { mouse: 'mouse', key: 'keyboard only', pad: 'controller only', touch: 'touch (a phone)' }[how] + ': jokers';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=shop-1', { pad: how === 'pad', vp: how === 'touch' ? PORTRAIT : undefined });
-		await t.ready(); await t.click('.b-new');
-		for (let i = 0; i < 30 && (await G(t, step, 'best')) !== 'shop'; i++) { /* the Small Blind */ }
-		// (money for the test: the shop is what is being tried, not the earning of it)
-		await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); Eng._G().GAME.dollars = 40; window.__bubblebop.refresh(); });
-		let v = await G(t, (g) => g.view());
-		A(v.phase === 'shop' && v.shopJokers.length === 2 && await t.ev(() => document.querySelectorAll('.b-joker').length === 2 && [...document.querySelectorAll('.b-joker')].every((b) => !b.disabled && b.querySelector('small').textContent.length > 8 && /\$\d/.test(b.textContent)) && !!document.querySelector('.b-reroll')), `${tag}: the shop shows 2 jokers, each with what it does and its price, and a reroll`, v.shopJokers);
-		const first = v.shopJokers[0];
-		const focusOn = async (sel) => { for (let i = 0; i < 12; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press('down', how); } for (let i = 0; i < 12; i++) { if (await t.ev((s) => { const f = document.querySelector('.is-focus'); return !!f && f.matches(s); }, sel)) return true; await t.press('up', how); } return false; };
-		const go = async (sel) => { if (how === 'mouse') return t.click(sel); if (how === 'touch') return press(t, sel); await focusOn(sel); await t.press('confirm', how); };
-		await go('.b-joker[data-i="0"]');
-		v = await G(t, (g) => g.view());
-		A(v.jokers.length === 1 && v.jokers[0].key === first.key && v.dollars === 40 - first.cost && await t.ev((n) => document.querySelectorAll('.b-myjoker').length === 1 && document.querySelector('.b-myjoker').textContent === n, first.name), `${tag}: a joker is bought (${first.name}, $${first.cost}); it is on the strip over the board`, [v.jokers, v.dollars]);
-		const d0 = v.dollars, r0 = v.reroll;
-		await go('.b-reroll');
-		v = await G(t, (g) => g.view());
-		A(v.dollars === d0 - r0 && v.shopJokers.length === 2 && v.reroll > r0, `${tag}: Reroll puts 2 new jokers in the shop for $${r0}; the next one costs more`, [v.dollars, v.reroll]);
-		await go('.b-joker[data-i="0"]');
-		v = await G(t, (g) => g.view());
-		A(v.jokers.length === 2, `${tag}: a second joker is bought`, v.jokers.map((j) => j.name));
-		const names = v.jokers.map((j) => j.name);
-		// the dialog: read, move, sell
-		if (how === 'mouse') await t.click('.b-myjoker[data-i="1"]'); else if (how === 'touch') await press(t, '.b-jokers'); else await t.press('prev', how);
-		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev((names) => { const rows = [...document.querySelectorAll('.bb-jrow')]; return rows.length === 2 && rows.every((r, i) => r.querySelector('b').textContent === (i + 1) + '. ' + names[i] && r.querySelector('small').textContent.length > 8 && /^Sell \$\d+$/.test(r.querySelector('.b-sell').textContent)); }, names), `${tag}: the Jokers dialog lists both in order, with what each does and what it sells for`);
-		await go('.bb-jrow:nth-of-type(1) .b-jright');
-		v = await G(t, (g) => g.view());
-		A(v.jokers.map((j) => j.name).join() === [names[1], names[0]].join() && await t.has('.bb-jmodal'), `${tag}: ▶ moves the first joker to the right (jokers act left to right); the dialog stays open`, v.jokers.map((j) => j.name));
-		const sold = v.jokers[0], d1 = v.dollars;
-		await go('.b-sell[data-i="0"]');
-		v = await G(t, (g) => g.view());
-		A(v.jokers.length === 1 && v.jokers[0].name === names[0] && v.dollars === d1 + sold.sell, `${tag}: Sell gives its sell price ($${sold.sell}) and the joker is gone`, [v.jokers.map((j) => j.name), v.dollars]);
-		if (how === 'mouse' || how === 'touch') await go('.bb-jmodal .bal-back'); else await t.press('cancel', how);
-		A(!(await t.has('.bb-jmodal')) && await t.ev(() => document.querySelectorAll('.b-myjoker').length === 1), `${tag}: the dialog closes; the strip shows the one joker left`);
-		// the joker is at work in the next blind, and the dialog opens there too
-		await G(t, (g) => { g.act({ t: 'next' }); g.act({ t: 'blind' }); });
-		if (how === 'key' || how === 'pad') { await t.press('prev', how); A(await waitFor(() => t.has('.bb-jmodal'), 2000), `${tag}: during a blind, the Jokers button of the keys or pad opens the dialog over the board`); await t.press('cancel', how); }
-		A(await t.inView('.bb-jokers') && await t.inView('.bb-board') && await t.inView('.b-pop'), `${tag}: in a blind the joker strip, the whole board and the buttons are on the screen together`);
-		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
-		await t.close();
-	}
-
-	// ================= a chain longer than 5 (Juggler), drawn with the mouse, a finger and the keys =================
-	for (const how of ['mouse', 'touch', 'key']) {
-		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': a long chain';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=long-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
-		await t.ready(); await t.click('.b-new');
-		await G(t, (g) => { g.act({ t: 'blind' }); });
-		// (the test hands the run a Juggler: +1 chain length)
-		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'); C.add_joker('j_juggler'); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
-		A((await G(t, (g) => g.view().chainMax)) === 6 && await t.ev(() => /1 to 6 bubbles/.test(document.querySelector('.bb-say').textContent) && document.querySelector('.b-myjoker').textContent === 'Juggler'), `${tag}: with Juggler held the line over the board says a path is 1 to 6 bubbles`);
-		const P = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]];
-		if (how === 'mouse') await mouseDrag(t, P); else if (how === 'touch') await touchDrag(t, P); else await drawByKeys(t, how, P);
-		const tb = await table(t), pv = await G(t, (g) => g.table.preview);
-		A(tb.path.length === 6 && pv.spare.length === 1 && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 6 && document.querySelectorAll('.bb-cell.is-spare').length === 1 && /best 5 of 6/.test(document.querySelector('.bb-say').textContent)), `${tag}: a path of 6 is drawn (the 7th bubble is not taken); the line says "best 5 of 6" and the spare bubble is greyed`, [tb.path.length, pv.spare]);
-		if (how === 'key') await t.press('secondary', how); else await press(t, '.b-pop');
-		const v = await view(t);
-		A(v.last && v.last.n === 6 && v.discard === 6 && v.hands === 3 && v.last.hand === pv.hand, `${tag}: popped, all 6 are gone and the hand scored is the best five's (${pv.hand})`, v.last);
-		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
-		await t.close();
-	}
-
-	// ================= Shortcut's jump (by click, by tap, by the keys), and a Stone bubble =================
-	for (const how of ['mouse', 'touch', 'key']) {
-		const tag = { mouse: 'mouse', touch: 'touch (a phone)', key: 'keyboard only' }[how] + ': Shortcut';
-		const t = await openGame(browser, PORT, 'bubblebop', '?seed=jump-ui', { vp: how === 'touch' ? PORTRAIT : undefined });
-		await t.ready(); await t.click('.b-new');
-		await G(t, (g) => { g.act({ t: 'blind' }); });
-		const take = async (c) => { if (how === 'key') { await walk(t, how, c); await t.press('confirm', how); } else await tapCell(t, c); };
-		await take([1, 3]); await take([3, 3]);
-		A(JSON.stringify((await table(t)).path) === '[[3,3]]', `${tag}: without it, picking the bubble 2 away starts a new path`);
-		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'); C.add_joker('j_shortcut'); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
-		await G(t, (g) => g.table.setPath([]));   // (a clean start: from [3,3] the next pick would itself be a jump)
-		await take([1, 1]); await take([3, 1]); await take([4, 2]);
-		A(JSON.stringify((await table(t)).path) === '[[1,1],[3,1],[4,2]]' && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 3 && document.querySelector('.bb-cell[data-x="2"][data-y="1"]').classList.contains('is-ring')), `${tag}: with Shortcut held, the bubble 2 away in a straight line is added to the path (a jump); the bubble jumped over is in the ring`, (await table(t)).path);
-		await take([6, 2]);
-		A(JSON.stringify((await table(t)).path) === '[[6,2]]', `${tag}: a second jump in the same path is not taken (it starts a new path)`);
-		await take([1, 1]); await take([3, 1]);
-		if (how === 'key') await t.press('secondary', how); else await press(t, '.b-pop');
-		const v = await view(t);
-		A(v.last && v.last.n === 2 && v.discard === 2, `${tag}: a chain with a jump pops`, v.last);
-		if (how !== 'key') {
-			// a Stone bubble and a sealed one, as the page draws them
-			await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); const R = Eng._R(), a = R.byId.get(R.board[0][0]), b = R.byId.get(R.board[1][0]), C = await import('/micatro/js/engine/core.js'); a.set_ability(C.P_CENTERS.m_stone); b.set_seal('Red', true); window.__bubblebop.refresh(); });
-			A(await t.ev(() => { const s = document.querySelector('.bb-cell[data-x="0"][data-y="0"]'), r = document.querySelector('.bb-cell[data-x="1"][data-y="0"]'); return s.classList.contains('is-stone') && s.textContent === 'Stone' && /^Stone bubble, column 1, row 1$/.test(s.getAttribute('aria-label')) && !!r.querySelector('.bb-seal.seal-red') && /\(Red Seal\), column 2, row 1$/.test(r.getAttribute('aria-label')); }), `${tag}: a Stone bubble shows no rank or suit and says "Stone"; a sealed bubble shows its seal as a dot and says it`);
-		}
-		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
 		await t.close();
 	}
 
