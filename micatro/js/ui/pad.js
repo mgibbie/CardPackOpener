@@ -39,7 +39,9 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const center = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 const onScreen = (r) => r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && r.width > 4 && r.height > 4;
 
-export function initPad({ board, stage, UI, readOnly, onMenu, mainMenu, replay = null }) {
+// (`gate`: another game that plays on this table (Bubblebop) says when the reticle has the keys: () => false leaves every
+//  press to that game. Micatro itself passes none.)
+export function initPad({ board, stage, UI, readOnly, onMenu, mainMenu, replay = null, gate = null }) {
   let focus = null;            // {card:id} | {el}
   let ringOn = false, tipsOn = false, hold = null, lastState = null, lastModal = null, kind = 'generic';
   let src = 'pad';             // what drove the last press: 'pad' | 'key' (the hint bar's labels; a text field's activation)
@@ -336,6 +338,7 @@ export function initPad({ board, stage, UI, readOnly, onMenu, mainMenu, replay =
   }
   // one handler for both sources (site/input.js: keyboard + the site/gamepad.js poller). true = the key was used.
   function onAction(action, info) {
+    if (gate && !gate()) return false;
     const source = (info && info.source) || 'pad';
     if (source === 'key') {
       // a button / link the player Tabbed to keeps the browser's own Enter
@@ -348,6 +351,7 @@ export function initPad({ board, stage, UI, readOnly, onMenu, mainMenu, replay =
     return true;
   }
   function onRelease(action, info) {
+    if (gate && !gate()) { hold = null; return; }
     if (action !== 'confirm' || !hold) return;
     const h = hold; hold = null;
     if (!h.moved && !(info && info.forced)) activate();
@@ -419,6 +423,7 @@ export function initPad({ board, stage, UI, readOnly, onMenu, mainMenu, replay =
       onDisconnect: () => { setTimeout(() => { if (!pad.connected() && src !== 'key') { ringOn = false; hold = null; place(); renderHints(); const s = focusedSprite(); if (s) s.hover = false; } }, 0); },
     },
     onFrame: () => {
+      if (gate && !gate()) { if (reticle.style.display !== 'none') reticle.style.display = 'none'; if (hints.style.display !== 'none') hints.style.display = 'none'; return; }
       if (!hintsOn()) { if (hints.style.display !== 'none') hints.style.display = 'none'; return; }
       if (ringOn) {
         // the table changed under the reticle (new state, card gone): re-home without acting

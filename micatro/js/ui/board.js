@@ -398,7 +398,8 @@ export class Board {
     this.rowTargets(playIds, R.play, { z: 200, gap: 1.1 }).forEach((t, i) => { if (this.raised.has(playIds[i])) t.y -= this.ch * 0.2; set(playIds[i], t); });
     for (const k of ['jokers', 'consumeables']) {
       const ids = this.areas[k];
-      this.rowTargets(ids, R[k], { z: k === 'jokers' ? 300 : 320, gap: 1.06 }).forEach((t, i) => { if (this.sel === ids[i] || (k === 'jokers' && this.jsel === ids[i])) t.y += this.mode === 'portrait' ? 10 : 14; set(ids[i], t); });
+      // (the picked card is raised over its neighbours: its Sell / Use buttons, at its side, were under the next card)
+      this.rowTargets(ids, R[k], { z: k === 'jokers' ? 300 : 320, gap: 1.06 }).forEach((t, i) => { if (this.sel === ids[i] || (k === 'jokers' && this.jsel === ids[i])) t.y += this.mode === 'portrait' ? 10 : 14; if (this.sel === ids[i]) t.z += 60; set(ids[i], t); });
     }
     const scryIds = this.areas.scry;
     if (scryIds.length) {

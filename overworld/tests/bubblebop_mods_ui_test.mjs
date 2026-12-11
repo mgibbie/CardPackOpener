@@ -6,6 +6,7 @@
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT, LANDSCAPE } from './solo_game_lib.mjs';
 import * as E from '../../bubblebop/js/solo.js';
 import { step } from './bubblebop_lib.mjs';
+import { idle, area, tapCard } from './bubblebop_ui_lib.mjs';
 import fs from 'node:fs';
 const HAS_ART = fs.existsSync(new URL('../../micatro/mods/pokermon/assets/2x', import.meta.url));   // (gitignored: fetched by tools/cloud/fetch-assets.mjs)
 
@@ -72,13 +73,22 @@ try {
 		A(await waitFor(() => t.has('.bb-modsmodal'), 2000) && await t.ev(() => { const b = document.querySelector('.b-mod-pages'); return b.textContent === 'On' && b.getAttribute('aria-checked') === 'true' && /Pages/.test(document.querySelector('.bb-modrow').textContent) && /pick 1 of 3 Pages/.test(document.querySelector('.bb-modrow').textContent); }), `${tag}: Mods lists Pages with what they are, switched On (the default)`);
 		if (how === 'mouse' || how === 'touch') await go('.bb-modsmodal .bal-back'); else await t.press('cancel', how);
 		// a run: the blind taken, a Page picked
-		await go('.b-new'); await go('.b-blind');
+		await go('.b-new'); await waitFor(() => t.has('.b-select'), 3000); await sleep(600);
+		if (how === 'mouse' || how === 'touch') await go('.b-select'); else await t.press('prev', how);
+		await idle(t);
 		let v = await G(t, (g) => g.view());
-		A(v.phase === 'pages' && v.opts.pages === true && await waitFor(() => t.has('.bb-pages'), 2000) && await t.ev(() => document.querySelectorAll('.b-page').length === 3 && [...document.querySelectorAll('.b-page')].every((b) => b.querySelector('b').textContent.length > 3 && /Required score/.test(b.textContent)) && !document.querySelector('.bb-board')), `${tag}: taking the blind shows its 3 Pages, each with its name and what it does; no board yet`);
+		A(v.phase === 'pages' && v.opts.pages === true && await waitFor(() => t.ev(() => document.querySelectorAll('.page-card').length === 3 && [...document.querySelectorAll('.page-card')].every((b) => b.querySelector('.pg-name').textContent.length > 3) && !!document.querySelector('.b-pick-page')), 3000) && await t.ev(() => document.querySelector('.bb-board').hidden), `${tag}: taking the blind shows Micatro's Pages screen: its 3 Pages, each with its name and what it does, and Choose; no board yet`);
 		const want = v.pages[1];
-		await go('.b-page[data-i="1"]');
+		if (how === 'mouse' || how === 'touch') { await go('.page-card[data-page="1"]'); await go('.b-pick-page'); }
+		else {
+			// (the reticle to the second Page: confirm raises it, the second shoulder button chooses it)
+			const onP1 = () => t.ev(() => { const f = window.__micatroPad.focus; return !!f && !!f.el && f.el.dataset.page === '1'; });
+			for (let i = 0; i < 5 && !(await onP1()); i++) await t.press('right', how);
+			await t.press('confirm', how); await t.press('next', how);
+		}
+		await idle(t);
 		v = await G(t, (g) => g.view());
-		A(v.phase === 'play' && v.page.name === want.name && await waitFor(() => t.has('.bb-board'), 2000) && await t.ev((line) => document.getElementById('bb-page').textContent.includes(line), want.lines[0]) && await t.inView('.bb-board'), `${tag}: a Page is picked: the board is dealt, and the panel keeps the Page in force (${want.name})`);
+		A(v.phase === 'play' && v.page && v.page.name === want.name && await waitFor(() => t.ev(() => document.querySelectorAll('.bb-board .b-bubble').length === 49), 3000) && await t.ev(() => { const b = document.querySelector('.hb-page'); return !!b && !b.hidden && /Page/.test(b.textContent); }) && await t.inView('.bb-board'), `${tag}: the second Page is raised and chosen: the board is dealt, and the HUD keeps the Page in force under the blind (${want.name})`, v.page);
 		// Pages switched off: the next run has none
 		await G(t, (g) => g.toMenu());
 		await go('.b-mods'); await waitFor(() => t.has('.bb-modsmodal'), 2000); await go('.b-mod-pages');
@@ -154,14 +164,16 @@ try {
 		const t = await openGame(browser, PORT, 'bubblebop', '?seed=mods-j', { vp: how === 'touch' ? PORTRAIT : undefined, storage: { magepunk_bubblebop_mods_v1: JSON.stringify({ pages: false, mods: ['pokermon'], off: {} }) } });
 		await t.ready();
 		const go = async (sel) => (how === 'mouse' ? t.click(sel) : press(t, sel));
-		await go('.b-new');
+		await go('.b-new'); await idle(t);
 		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'), Eng = await import('/bubblebop/js/engine.js'), g = Eng._G(); C.add_joker('j_poke_pikachu'); C.add_joker('j_poke_raichu'); C.E_MANAGER.flush(); const c = C.create_card('Energy', g.consumeables, null, null, null, null, 'c_poke_lightning_energy'); c.add_to_deck(); g.consumeables.emplace(c); C.E_MANAGER.flush(); window.__bubblebop.refresh(); });
-		A((await G(t, (g) => g.view().opts.mods.join())) === 'pokermon' && await t.ev(() => document.querySelectorAll('.b-myjoker').length === 2 && document.querySelector('.b-mycard').textContent === 'Lightning Energy'), `${tag}: a run with Pokermon on (the page loaded it at its start), two Lightning jokers and a Lightning Energy`);
-		await go('.b-jokers');
-		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev(() => !!document.querySelector('.bb-jrow.is-card .b-use') && !!document.querySelector('.bb-jrow.is-card .b-use-joker')), `${tag}: the dialog offers Use, and On a joker`);
-		await go('.b-use-joker');
-		A(await waitFor(() => t.has('.bb-onjoker'), 2000) && await t.ev(() => [...document.querySelectorAll('.b-onjoker')].map((b) => b.textContent).join('|') === '1. Pikachu|2. Raichu'), `${tag}: On a joker lists your jokers`);
-		await go('.b-onjoker[data-j="1"]');
+		await idle(t);
+		const js = await area(t, 'jokers'), cs = await area(t, 'consumeables');
+		A((await G(t, (g) => g.view().opts.mods.join())) === 'pokermon' && js.length === 2 && cs.length === 1 && await t.ev((id) => window.__bubblebop.table.board.data.get(id).desc.name === 'Lightning Energy', cs[0]), `${tag}: a run with Pokermon on (the page loaded it at its start): two Lightning jokers in the row, a Lightning Energy in the slots`);
+		// (Micatro's way: the joker picked first, then the card's Use)
+		await tapCard(t, js[1]);
+		A(await G(t, (g, id) => g.table.board.jsel === id, js[1]), `${tag}: a tap on Raichu picks it`);
+		await tapCard(t, cs[0]);
+		await go('.card-btns .use'); await idle(t);
 		const en = await t.ev(async () => { const Eng = await import('/bubblebop/js/engine.js'); return Eng._G().jokers.cards.map((j) => ((j.ability.extra && j.ability.extra.energy_count) | 0) || (j.ability.energy_count | 0)); });
 		A(en.join() === '0,1' && (await G(t, (g) => g.view().cards.length)) === 0, `${tag}: the Energy goes to the joker chosen (Raichu), not the leftmost`, en);
 		A(t.errors.length === 0, `${tag}: no page errors`, t.errors.slice(0, 3));
