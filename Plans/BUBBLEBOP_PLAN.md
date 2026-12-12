@@ -369,6 +369,31 @@ From rules revision 15 a run is played on a deck, picked on the menu (`Deck: ...
   that mod's decks.
 - Tests: `bubblebop_decks_test`, `bubblebop_decks_ui_test`, `starpay_server_test`.
 
+## 7d. Micatro's table (owner, 2026-12-11)
+
+"It looks a lot worse than Micatro in terms of UI & menus I want you to make it basically identical. I couldn't even see my
+jokers. I need to be able to re order them & sell them. I need a whole shop scene just like Micatro not a menu."
+
+- The play screen is Micatro's own table (`bubblebop/js/table.js` mounts `micatro/js/ui/board.js`): the HUD (blind, round
+  score, the hand's Chips x Mult, Hands, **Bombs** in the Discards place, money, ante, round, Run Info, Options), the jokers
+  row (drag to reorder, tap for Sell), the card slots (tap for Use / Sell), the blind choice (Select, Skip Blind, Reroll
+  Boss), the cash-out, the **shop scene** (Next Round, Reroll, the shelf's cards, voucher and packs), the packs and the
+  Pages screen. The engine hands the page Micatro's own view of the run (`view().table`, engine.js `tableView`; a card
+  whose words differ on the board says the board's) and each action's UI events (`act().ui`): ui/player.js plays them, so
+  a chain scores as a hand does in Micatro (its cards rise from the board into the play row).
+- The board of bubbles is drawn where the hand would be, each bubble one of Micatro's card faces; under it, in the
+  Play Hand / Sort / Discard row: **Pop Hand**, the items (Magnet and any later ones) with Undo, and the **Bomb**.
+- The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel (under it on a
+  phone held upright).
+- A tarot that changes cards: tap it, Use, then pick its bubbles on the board (Use / Cancel in the board's row). A mod's
+  card used while a path is drawn acts on the path's bubbles (Micatro's selected cards).
+- Keys and a controller: during a blind the board's cursor; PREV (Q, L) hands the keys to Micatro's reticle over the
+  jokers and cards and back; outside a blind Micatro's reticle throughout (`micatro/js/ui/pad.js`, which takes a `gate`).
+  Start / Enter: Micatro's pause menu.
+- The menu screen, the end of a run, replays and watching stay the shell's (`site/solorun.js`, `fullTable`).
+- Tests: `bubblebop_ui_test`, `bubblebop_keys_ui_test`, `bubblebop_shop_ui_test`, `bubblebop_cards_ui_test` (helpers:
+  `bubblebop_ui_lib.mjs`), with the Mods and Deck suites.
+
 ## 8. Stages
 
 Each stage is shipped and tested before the next begins; each is one or more PRs cut from main.

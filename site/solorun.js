@@ -22,6 +22,8 @@
 //     overStats?(V) -> [[label, value]], extra rows on the end screen
 //     best?(S) -> number, bestLabel?,    a lifetime best kept in the save ('Best word')
 //     replayStepMs?,                     the pause between a replay's actions on auto (default 700)
+//     toast?(msg),                       the table's own toast for a refusal (else the shell's)
+//     fullTable?,                        the table has the whole screen: no top bar (Bubblebop, on Micatro's table, has its own HUD)
 //   }
 //   ctx = { mode, E, el, ui, S, V, act(a), canPlay(), settle(), render(), toast, modal, closeModal, h, btn, esc, sfx, keyLabel }
 //
@@ -104,7 +106,7 @@ export async function startSolo(G) {
 	const busy = () => !!(G.busy && G.busy());
 	const canPlay = () => MODE === 'normal' && !!S && !busy();
 
-	function toast(msg) { const t = h('div', 'sr-toast', esc(msg)); document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
+	function toast(msg) { if (screen === 'game' && G.toast) { G.toast(msg); return; } const t = h('div', 'sr-toast', esc(msg)); document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
 	function modal(title, body, { cls = '', onClose } = {}) {
 		const m = h('div', 'bal-modal sr-modal ' + cls), box = h('div', 'bal-modal-box');
 		if (title) box.appendChild(h('div', 'bal-modal-title', esc(title)));
@@ -119,13 +121,16 @@ export async function startSolo(G) {
 	// ---------------------------------------------------------------- the screen
 	function build() {
 		app.innerHTML = '';
+		document.body.classList.toggle('sr-full', screen !== 'menu' && !!G.fullTable);
 		if (screen === 'menu') return buildMenu();
-		el.bar = h('div', 'sr-bar');
-		el.bar.appendChild(btn('Menu', 'bal-sm bal-orange b-menu', () => pauseMenu()));
-		el.bar.appendChild(h('div', 'sr-title bal-shadow', esc(G.name)));
-		el.barExtra = h('div', 'sr-bar-extra'); el.bar.appendChild(el.barExtra);
-		el.bar.appendChild(h('div', 'sr-wallet', `★ <span class="bal-t-gold" id="sr-stars">${Stars.stars()}</span>`));
-		app.appendChild(el.bar);
+		if (!G.fullTable) {
+			el.bar = h('div', 'sr-bar');
+			el.bar.appendChild(btn('Menu', 'bal-sm bal-orange b-menu', () => pauseMenu()));
+			el.bar.appendChild(h('div', 'sr-title bal-shadow', esc(G.name)));
+			el.barExtra = h('div', 'sr-bar-extra'); el.bar.appendChild(el.barExtra);
+			el.bar.appendChild(h('div', 'sr-wallet', `★ <span class="bal-t-gold" id="sr-stars">${Stars.stars()}</span>`));
+			app.appendChild(el.bar);
+		}
 		el.banner = h('div', 'bal-banner sr-banner'); el.banner.hidden = true; app.appendChild(el.banner);
 		el.table = h('div', 'sr-table'); app.appendChild(el.table);
 		if (MODE === 'replay') { el.rp = h('div', 'sr-rp'); app.appendChild(el.rp); }
@@ -396,11 +401,13 @@ export async function startSolo(G) {
 
 	const ctx = {
 		mode: MODE, E, el, ui, G, RP, act, canPlay, settle, render, toast, modal, closeModal, h, btn, esc, sfx, keyLabel, applyFocus,
+		newRun: (seed) => newRun(seed), toMenu: () => toMenu(), pauseMenu: () => pauseMenu(),
 		get S() { return S; }, get V() { return V; }, get usedKeys() { return usedKeys; },
 	};
 	const hook = window['__' + G.id] = {
 		ready: false, E, mode: MODE, ui, RP, ctx,
-		get S() { return S; }, view: () => V, act: (a) => act(a), newRun: (seed) => newRun(seed), toMenu, refresh: () => { if (S) V = E.view(S); render(); },
+		get S() { return S; }, view: () => V, act: (a) => { if (busy() && G.skip) G.skip(); return act(a); },   // (a script or a test acts at once: an animation still playing is ended first)
+		 newRun: (seed) => newRun(seed), toMenu, refresh: () => { if (S) V = E.view(S); render(); },
 		busy: () => busy(), skip: () => { if (G.skip) G.skip(); }, wallet: () => Stars.stars(), replayTo: (k) => replayGo(k, true), replayAt: () => RP.k, get replayTotal() { return RP.total; },
 		action: (a, info) => onAction(a, info),
 	};
