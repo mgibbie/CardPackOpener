@@ -238,7 +238,7 @@ try {
 				for (let i = 0; i < 40 && step(DH, 'best') !== 'shop'; i++) { /* the Small Blind */ }
 				BB.act(D, { t: 'next' }); for (let i = 0; i < 40 && step(DH, 'worst') !== 'lost'; i++) { /* the Big Blind, lost */ }
 				const pd = await api('stars-earn', { game: 'bubblebop', seed: sd, acts: D.acts }, tok.paybob);
-				A(BB.view(D).runDeck.key === 'b_blue' && /^vQEAB/.test(D.acts) && D.phase === 'lost' && pd.status === 200 && pd.paid === BB.STARS.PER_LEVEL, 'Bubblebop on the Blue Deck: the record names the deck, the server replays it on that deck and pays its ' + BB.STARS.PER_LEVEL + ' stars', [D.acts.slice(0, 6), D.phase, pd.status, pd.paid]);
+				A(BB.view(D).runDeck.key === 'b_blue' && new RegExp('^v' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[BB.RULES_REV] + 'EAB').test(D.acts) && D.phase === 'lost' && pd.status === 200 && pd.paid === BB.STARS.PER_LEVEL, 'Bubblebop on the Blue Deck: the record names the deck, the server replays it on that deck and pays its ' + BB.STARS.PER_LEVEL + ' stars', [D.acts.slice(0, 6), D.phase, pd.status, pd.paid]);
 			}
 			// A RUN WITH A MOD ON IS PRACTICE (owner, 2026-12-11): its record's head names its mods, and the server pays nothing for it
 			// (it does not even try to replay it: the server carries no mod)

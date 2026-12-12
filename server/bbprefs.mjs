@@ -3,7 +3,7 @@
 // with these; a run in progress keeps what it began with (its record says).
 //   POST { action: 'bubblebop-prefs' }                -> { prefs }          (null: never saved; the page uses its defaults)
 //   POST { action: 'bubblebop-prefs', set: {...} }    -> { prefs }          (the whole menu, replaced)
-// One row an account, `bbprefs:<user>`: { v: 1, pages, mods: [id], off: { <mod id>: [card key] }, deck, at }. A choice is no
+// One row an account, `bbprefs:<user>`: { v: 1, pages, mods: [id], off: { <mod id>: [card key] }, deck, unlimitedEnergy, at }. A choice is no
 // secret and earns nothing, so the last save wins. It is cleaned on the way in: nothing here is trusted by a run (a run's
 // own record names its mods, and a modded run is practice: server/starpay.mjs).
 const ID = /^[a-z0-9_]{1,24}$/, KEY = /^[A-Za-z0-9_]{1,64}$/;
@@ -21,7 +21,8 @@ export function clean(p) {
 	}
 	// (the deck new runs are played on; the Red Deck unless one is named. A run's own record names its deck.)
 	const deck = typeof o.deck === 'string' && /^b_[a-z0-9_]{1,40}$/.test(o.deck) ? o.deck : 'b_red';
-	return { v: 1, pages: o.pages !== false, mods, off, deck };
+	// (Pokermon's Unlimited Energy for runs with Pokermon on: owner, 2026-12-12. Off unless it is plainly on.)
+	return { v: 1, pages: o.pages !== false, mods, off, deck, unlimitedEnergy: o.unlimitedEnergy === true };
 }
 
 export async function handleBbprefs({ action, body, store, username, json, now }) {

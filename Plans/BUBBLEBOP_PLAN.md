@@ -403,6 +403,11 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   the seed and each card's number (engine.js `foresightOn`); the board never refills from them. A **labelled panel**:
   "Foresight N" over the Foreseen cards above the deck; on a phone held upright (where Micatro would lay the cards on the
   board) a chip in the row over the board, the cards as small tokens. Test: `bubblebop_foresight_test`.
+- **Unlimited Energy** (owner, 2026-12-12: "the energy limit voucher needs to not show up if energy is set to infinite";
+  for Bubblebop, "Add the setting"): an "∞ Energy" switch on Pokermon's row of the Mods menu (kept on the account), which
+  begins a run with Pokermon's own `unlimited_energy` option: no Energy limit, and Energy Search and Energy Research never
+  offered (their `in_pool`, as in Micatro). Rules revision 17; the record's switches carry it (bit 8). Test:
+  `bubblebop_energy_test`.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's

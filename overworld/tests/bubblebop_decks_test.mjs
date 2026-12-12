@@ -11,6 +11,8 @@ import * as E from '../../bubblebop/js/solo.js';
 import * as Eng from '../../bubblebop/js/engine.js';
 import '../../bubblebop/js/modsource.js';
 import { step, nodeHook } from './bubblebop_lib.mjs';
+// (the record head's letter for the rules now in force: a new revision moves it)
+const REV = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[E.RULES_REV];
 
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + JSON.stringify(extra).slice(0, 900) : '')); } };
@@ -40,7 +42,7 @@ try {
 	// ---- the default, and the revisions before
 	{
 		const { S, v } = begin(undefined);
-		A(v.runDeck && v.runDeck.key === 'b_red' && items(S) === 'bomb2,magnet2' && /^vQ[AB]B$/.test(S.acts), 'a run with no deck named is played on the Red Deck: 2 Bombs, 2 Magnets; its record\'s head names no deck (' + S.acts + ')', [v.runDeck, items(S), S.acts]);
+		A(v.runDeck && v.runDeck.key === 'b_red' && items(S) === 'bomb2,magnet2' && new RegExp('^v' + REV + '[AB]B$').test(S.acts), 'a run with no deck named is played on the Red Deck: 2 Bombs, 2 Magnets; its record\'s head names no deck (' + S.acts + ')', [v.runDeck, items(S), S.acts]);
 		const O = E.create('deck-1', 14); E.act(O, { t: 'blind' });
 		A(E.view(O).runDeck === null && items(O) === 'bomb1,magnet2', 'a run of revision 14 has no deck: 1 Bomb, as it was');
 		const bad = E.create('deck-1', undefined, { deck: 'j_joker' }), bad2 = E.view(bad).runDeck.key; await E.loadMods(['mikas']); const modless = E.create('deck-1', undefined, { deck: 'b_mmc_prime' });
@@ -69,7 +71,7 @@ try {
 	// ---- the record
 	{
 		const { S } = begin('b_painted', 'deck-3', { pages: true });
-		A(/^vQFAL/.test(S.acts), 'a record\'s head names a deck that is not the Red Deck (Pages on, Painted Deck: ' + S.acts.slice(0, 5) + ')', S.acts);
+		A(new RegExp('^v' + REV + 'FAL').test(S.acts), 'a record\'s head names a deck that is not the Red Deck (Pages on, Painted Deck: ' + S.acts.slice(0, 5) + ')', S.acts);
 		const R = E.replay('deck-3', S.acts);
 		A(R && E.view(R).runDeck.key === 'b_painted' && E.view(R).chainMax === 7 && E.view(R).opts.pages === true, 'and replays to it');
 		A(E.replay('deck-3', 'vPEAZB') === null && E.replay('deck-3', 'vPEBAB') === null && E.replay('deck-3', 'vOEALB') === null, 'a head naming a deck that is not in the list, a mod\'s deck with no mod in the run, or a deck under revision 14, is no record');

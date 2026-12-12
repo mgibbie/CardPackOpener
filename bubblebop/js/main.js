@@ -68,7 +68,15 @@ function modsMenu(k, pageAt) {
 			try { const got = await E.loadMods([m.id]); Prefs.set({ mods: [...new Set([...cur, ...got])] }); } catch (e) { k.toast('That mod could not be loaded: try again'); }
 			again();
 		});
-		t.dataset.mod = m.id; acts.appendChild(t); r.appendChild(acts); rows.push(r);
+		t.dataset.mod = m.id; acts.appendChild(t);
+		// POKERMON'S UNLIMITED ENERGY (owner, 2026-12-12: "Add the setting"): Micatro's own option of the mod. With it on no joker's
+		// Energy has a limit, and Energy Search and Energy Research (the vouchers that raise it) never show up.
+		if (on && m.id === 'pokermon') {
+			const ue = !!p.unlimitedEnergy, e = sw(ue, 'b-mod-energy', 'Unlimited Energy', () => { Prefs.set({ unlimitedEnergy: !Prefs.get().unlimitedEnergy }); again(); });
+			e.textContent = '∞ Energy'; e.title = 'Unlimited Energy: ' + (ue ? 'on' : 'off'); acts.insertBefore(e, t);
+			r.querySelector('.bb-jtext').appendChild(k.h('small', 'bb-energy-note', ue ? 'Unlimited Energy: on (no Energy limit, no Energy vouchers)' : 'Unlimited Energy: off'));
+		}
+		r.appendChild(acts); rows.push(r);
 	}
 	// (the list turns its pages: Pages and the Pokermon family on the first, then the other mods, 4 rows a page)
 	const pages = Math.max(1, Math.ceil(rows.length / MODS_PER)), at = Math.max(0, Math.min(pageAt | 0, pages - 1));

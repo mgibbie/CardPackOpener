@@ -5,6 +5,9 @@
 // Jokers dialog names it. With a mod on, the mod's decks join the list.
 //   node overworld/tests/bubblebop_decks_ui_test.mjs
 import { counter, sleep, waitFor, guestServer, launch, openGame, PORTRAIT } from './solo_game_lib.mjs';
+import { RULES_REV } from '../../bubblebop/js/solo.js';
+// (the record head's letter for the rules now in force: a new revision moves it)
+const REV = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[RULES_REV];
 
 const PORT = 9873;
 const T = counter(), A = T.A;
@@ -42,7 +45,7 @@ try {
 		// a run on it
 		await go('.b-new');
 		const v = await G(t, (g) => g.view()), acts = await G(t, (g) => g.S.acts);
-		A(v.runDeck && v.runDeck.key === 'b_painted' && v.jokerSlots === 4 && /^vQ[EF]AL/.test(acts), `${tag}: New Run is played on the Painted Deck (4 joker slots); the run's record says so`, [v.runDeck, v.jokerSlots, acts]);
+		A(v.runDeck && v.runDeck.key === 'b_painted' && v.jokerSlots === 4 && new RegExp('^v' + REV + '[EF]AL').test(acts), `${tag}: New Run is played on the Painted Deck (4 joker slots); the run's record says so`, [v.runDeck, v.jokerSlots, acts]);
 		A(await waitFor(() => G(t, (g) => g.table.board.backKey === 'b_painted'), 3000) && await t.ev(() => document.querySelector('.area-lbl').textContent === '0/4'), `${tag}: on the table the deck pile is the Painted Deck's back, and the jokers row holds 4 (0/4)`);
 		// the picker opens on the page of the deck picked
 		await G(t, (g) => g.toMenu()); await go('.b-deck');
