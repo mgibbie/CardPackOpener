@@ -112,7 +112,7 @@ try {
 		await t.ev(async () => { const C = await import('/micatro/js/engine/core.js'); C.add_joker('j_shortcut'); C.E_MANAGER.flush(); window.__bubblebop.refresh(); }); await idle(t);
 		await G(t, (g) => g.table.setPath([]));
 		await take([1, 1]); await take([3, 1]); await take([4, 2]);
-		A(JSON.stringify((await table(t)).path) === '[[1,1],[3,1],[4,2]]' && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 3 && document.querySelector('.bb-cell[data-x="2"][data-y="1"]').classList.contains('is-ring')), `${tag}: with Shortcut held, the bubble 2 away in a straight line is added to the path (a jump); the bubble jumped over is in the ring`, (await table(t)).path);
+		A(JSON.stringify((await table(t)).path) === '[[1,1],[3,1],[4,2]]' && await t.ev(() => document.querySelectorAll('.bb-cell.is-path').length === 3 && !document.querySelector('.bb-cell[data-x="2"][data-y="1"]').classList.contains('is-path') && !document.querySelector('.bb-cell.is-ring')), `${tag}: with Shortcut held, the bubble 2 away in a straight line is added to the path (a jump); the bubble jumped over is not in it, and is not lit`, (await table(t)).path);
 		await take([6, 2]);
 		A(JSON.stringify((await table(t)).path) === '[[6,2]]', `${tag}: a second jump in the same path is not taken (it starts a new path)`);
 		await take([1, 1]); await take([3, 1]);

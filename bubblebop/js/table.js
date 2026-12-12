@@ -42,10 +42,10 @@ const RANK = { Ace: 'A', King: 'K', Queen: 'Q', Jack: 'J' };
 const EDITION = { foil: 'Foil', holo: 'Holo', polychrome: 'Polychrome' };
 const ENH = { Bonus: ['+30', 'bonus'], Mult: ['+4', 'mult'], 'Wild Card': ['Wild', 'wild'], 'Glass Card': ['Glass', 'glass'], 'Steel Card': ['Steel', 'steel'], 'Stone Card': ['Stone', 'stone'], 'Gold Card': ['Gold', 'gold'], 'Lucky Card': ['Lucky', 'lucky'] };
 function orb(c) {
-	if (c.down) return h('div', 'bb-orb is-down', '<span class="bb-r">?</span>');
+	if (c.down) return h('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>');
 	const [glyph, s] = SUIT[c.suit] || ['?', 'x'], enh = ENH[c.enh] || null, stone = c.enh === 'Stone Card';
 	const cls = 'bb-orb s-' + s + (enh ? ' e-' + enh[1] : '') + (c.edition ? ' ed-' + String(c.edition).toLowerCase() : '');
-	const o = h('div', cls, (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : ''));
+	const o = h('div', cls, '<i class="bb-film"></i>' + (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : ''));
 	return o;
 }
 let ctx = null, E = null;
@@ -398,6 +398,7 @@ function draw(V) {
 			const y = H - 1 - yTop, c = V.board[x][y];
 			const b = h('div', 'bb-cell' + (c ? ' b-bubble' : ' is-empty'));
 			b.dataset.x = x; b.dataset.y = y;
+			b.style.setProperty('--ph', (-(((x * 0.53 + y * 0.29) % 1) * 3.6)).toFixed(2) + 's');   // (each bubble floats out of step with its neighbours)
 			if (c) {
 				b.dataset.id = c.id;
 				if (fresh.has(c.id)) b.classList.add('is-new'); else if (fell.has(c.id)) b.classList.add('is-fell');
@@ -455,7 +456,6 @@ function drawControls(V) {
 /** Only what a path or an item changes: the bubbles' marks, the line, Pop Hand, the HUD's hand box. (No rebuild: a drag stays alive.) */
 function paint() {
 	const V = ctx && ctx.V; if (!V || !bubblesEl) return;
-	const ring = new Set(pv && pv.ok ? pv.ring.map((c) => c[0] + ',' + c[1]) : []);
 	const spare = new Set(pv && pv.ok && pv.spare ? pv.spare.map((c) => c[0] + ',' + c[1]) : []);
 	const keys = boardKeys() && (ctx.usedKeys || false);
 	const blast = tool === 'bomb' ? (keys ? cursor : hover) : null;
@@ -464,7 +464,7 @@ function paint() {
 		if (!b.classList.contains('bb-cell')) continue;
 		const c = [+b.dataset.x, +b.dataset.y], k = inPath(c);
 		b.classList.toggle('is-path', k >= 0); b.classList.toggle('is-end', k >= 0 && k === path.length - 1);
-		b.classList.toggle('is-ring', ring.has(c[0] + ',' + c[1]));
+		// (the bubbles round the path are not lit: owner, 2026-12-12, "I don't like the bubbles around the selected bubble lighting up")
 		const pk = tool === 'card' ? inPicks(c) : -1; b.classList.toggle('is-pick', pk >= 0); if (pk >= 0) b.dataset.pick = pk + 1; else delete b.dataset.pick;
 		b.classList.toggle('is-spare', spare.has(c[0] + ',' + c[1]));
 		b.classList.toggle('is-cursor', keys && same(c, cursor));
@@ -525,7 +525,7 @@ function onEvent(ev) {
 	const from = popFrom.get(ev.card); if (!from) return;
 	board.data.set(ev.card, from.d);
 	const s = board.spawn(ev.card, 'play', true);
-	s.place(from.x, from.y, 0, from.s);
+	s.place(from.x, from.y, 0, from.s * 0.55);   // (it comes out of the bubble's burst: smaller than the bubble, growing as it rises)
 }
 export function shown(prev, V, how, c, a, r) {
 	pendingUi = how === 'act' && r && r.ui ? r.ui : null;
@@ -547,8 +547,26 @@ export function shown(prev, V, how, c, a, r) {
 	fresh = new Set(); fell = new Set();
 	if (V.board && V.phase === 'play') V.board.forEach((col) => col.forEach((cc, y) => { if (!cc) return; if (!before.has(cc.id)) fresh.add(cc.id); else if (before.get(cc.id) !== y) fell.add(cc.id); }));
 	clearTimeout(fxTimer); fxTimer = setTimeout(() => { fresh = new Set(); fell = new Set(); }, 500);
+	if (a && (a.t === 'pop' || a.t === 'bomb') && prev.board) burstAll(a.t === 'pop' ? a.path : around(a.at), prev);
 	if (a && a.t === 'bomb') sound.play('explosion1', 1, 0.5);
 	else if (a && a.t === 'magnet') sound.play('whoosh1', 1, 0.6);
+}
+const around = (c) => { const o = []; if (!c) return o; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) o.push([c[0] + dx, c[1] + dy]); return o; };
+/** THE BUBBLES THAT WENT burst where they were: a flash, a ring and a spray of drops, in each one's colour (css .bb-burst). */
+function burstAll(cells, prev) {
+	if (!board || !stage || !cells || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+	const sr = stage.getBoundingClientRect(), k = board.scale || 1;
+	for (const c of cells) {
+		const card = prev.board[c[0]] && prev.board[c[0]][c[1]], el = card && bubblesEl.querySelector(`.bb-cell[data-x="${c[0]}"][data-y="${c[1]}"] .bb-orb`);
+		if (!el) continue;
+		const r = el.getBoundingClientRect(), s = (SUIT[card.suit] || [0, 'x'])[1], d = r.height / k;
+		const fx = h('div', 'bb-burst s-' + (card.down || card.enh === 'Stone Card' ? 'x' : s));
+		fx.style.setProperty('--d', d + 'px'); fx.style.left = (r.left - sr.left + r.width / 2) / k + 'px'; fx.style.top = (r.top - sr.top + r.height / 2) / k + 'px';
+		let html = '<i class="bb-ring"></i>';
+		for (let i = 0; i < 9; i++) html += `<i class="bb-drop" style="--a:${(i * 40 + (c[0] * 17 + c[1] * 29) % 40)}deg;--r:${(0.85 + ((i * 7 + c[0]) % 5) * 0.12).toFixed(2)}"></i>`;
+		fx.innerHTML = html; stage.appendChild(fx);
+		setTimeout(() => fx.remove(), 800);
+	}
 }
 /** A refusal, said as Micatro says one (its red toast, its sound). */
 export function toast(msg) { if (!board) return; sound.play('cancel'); board.toast(String(msg)); }
