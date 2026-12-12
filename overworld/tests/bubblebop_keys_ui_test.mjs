@@ -25,8 +25,13 @@ try {
 		await t.ready();
 		await t.press('confirm', how);
 		A(await waitFor(() => t.ev(() => !!document.querySelector('.blind-col .b-select')), 3000), `${tag}: confirm on the menu starts a run: Micatro's blind choice`);
-		await t.press('prev', how); E.act(S, { t: 'blind' }); await idle(t);
-		A((await view(t)).phase === 'play' && (await view(t)).keys === keysOf(S), `${tag}: the first shoulder button presses Select: the blind is taken`);
+		// (a FLAKE on a slow machine, 2026-12-12: the press came the moment the blind choice was drawn, before Micatro's reticle
+		// had come to it (ui/pad.js: its focus is null until its next frame), and was lost; and idle() then passed at once, so
+		// the board was read with the blind choice still up. A player sees the reticle before pressing: wait for it, and for
+		// the blind to be in play.)
+		await waitFor(() => t.ev(() => !!(window.__micatroPad && window.__micatroPad.focus)), 10000);
+		await t.press('prev', how); E.act(S, { t: 'blind' }); await waitFor(async () => (await view(t)).phase === 'play', 15000); await idle(t);
+		A((await view(t)).phase === 'play' && (await view(t)).keys === keysOf(S), `${tag}: the first shoulder button presses Select: the blind is taken`, [(await view(t)).phase]);
 		await t.press('right', how); await t.press('up', how);
 		A(JSON.stringify((await table(t)).cursor) === '[4,4]' && await t.ev(() => !!document.querySelector('.bb-cell.is-cursor')), `${tag}: the arrows move a cursor over the board`);
 		await drawByKeys(t, how, [[4, 4], [5, 5], [5, 6]]);
