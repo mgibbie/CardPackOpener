@@ -26,6 +26,16 @@ export class Player {
   idle() { return !this.busy && this.queue.length === 0; }
   /** Drop everything queued and cut the playing sequence short (a replay seek); the next push wins. */
   cancel() { this.queue.length = 0; this.gen++; }
+  /**
+   * End what is playing NOW and show `view` (another game on this table that must act at once: Bubblebop skips an
+   * animation when a key is pressed during it, and its bots act without waiting). The sequence that was playing stops
+   * where it is, silently: it never touches the table again.
+   */
+  flush(view) {
+    this.queue.length = 0; this.gen++; this._tok = (this._tok || 0) + 1;
+    this.busy = false; this.board.setLocked(false);
+    if (view) this.board.setView(view);
+  }
 
   /** Queue an update. opts.jump: snap without animating. */
   push(view, events = [], opts = {}) {
@@ -54,6 +64,7 @@ export class Player {
 
   async run() {
     this.busy = true;
+    const tok = (this._tok = (this._tok || 0) + 1);   // (flush() abandons this loop)
     const B = this.board;
     while (this.queue.length) {
       const u = this.queue.shift();
@@ -73,10 +84,12 @@ export class Player {
         let d = 0;
         try { d = B.applyEvent(e) || 0; } catch (err) { console.error('micatro: event', e.type, err); }
         if (d > 0) await this.wait(d);
+        if (tok !== this._tok) return;
         if (gen !== this.gen) break;   // cancelled (a replay seek): skip the rest of this story
       }
       if (gen !== this.gen) continue;  // the seek's jump (queued after cancel) sets the table
       await this.wait(0.15);
+      if (tok !== this._tok) return;
       if (gen !== this.gen) continue;
       B.setView(u.view);
       B.setLocked(this.queue.length > 0);

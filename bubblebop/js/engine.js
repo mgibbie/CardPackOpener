@@ -47,6 +47,7 @@ import { describePage } from '../../micatro/js/engine/pages.js';
 import { JOKERS, liveAt } from './jokers.js';
 import { describeCenter } from '../../micatro/js/engine/describe.js';
 import { glossary } from './glossary.js';
+import { toView } from '../../micatro/js/engine/view.js';
 
 // A RUN KEEPS THE RULES IT WAS BEGUN UNDER. From revision 3 a record begins with 'v' and its revision; a record with no
 // such head is of revision 2. What a revision changes is which jokers the shop may hold (jokers.js REV_BATCH): a run
@@ -873,6 +874,7 @@ export function act(a) {
 	if (phaseNow() === 'won' || phaseNow() === 'lost') return fail('the run is over');
 	if (R.n >= ACTS_MAX) return fail('the run is too long');
 	R.events = [];
+	G.ui_events.length = 0;   // (Micatro's UI events: only this action's are kept, and handed to the page)
 	const f = { blind: doBlind, pop: doPop, magnet: doMagnet, bomb: doBomb, cash: doCash, buy: doBuy, next: doNext, joker: doJoker, reroll: doReroll, sell: doSell, move: doMove, use: doUse, sellc: doSellC, pack: doPack, take: doTake, skip: doSkip, voucher: doVoucher, boss: doBoss, pass: doPass, page: doPage, cut: doCut, keep: doKeep }[a && a.t];
 	if (!f) return fail('that is not an action');
 	const r = f(a);
@@ -880,8 +882,12 @@ export function act(a) {
 	// (a card that a joker or a consumable drew to Micatro's hand, as a mod's "+1 hand size this round" does, is no bubble
 	// yet: it goes on top of the draw pile, and drops in if the board has a gap)
 	if (R.rev >= REV_MODS && phaseNow() !== 'pack' && G.hand.cards.some((c) => !R.byId.has(c.sort_id))) { sweepHand(); if (phaseNow() === 'play') refill('tool'); }
+	// BUBBLES ARE NEVER NEGATIVE (owner, 2026-12-11: "only jokers can be negative"). Balatro's own rolls never give a playing
+	// card Negative (Aura, the Standard Pack, Illusion all leave it out); a mod's card might: the bubble loses that edition.
+	if (R.rev >= REV_DECKS) for (const c of G.playing_cards) if (c.edition && (c.edition.negative || c.edition.type === 'negative')) c.set_edition(null, true, true);
 	R.acts += encode(a); R.n++;
-	return { ok: true, events: R.events.slice() };
+	const ui = G.ui_events.slice(); G.ui_events.length = 0;
+	return { ok: true, events: R.events.slice(), ui };
 }
 
 // ---------------------------------------------------------------- what is seen
@@ -929,7 +935,7 @@ function jokerOf(c) {
 	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(c.config.center.mod ? { mod: c.config.center.mod } : {}), ...(c.area === G.pack_cards && c.ability.consumeable && callHook('can_reserve', c).includes(true) ? { keep: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
-const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
+const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, center: c.config.center.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
 /**
  * The run as it is seen (the page draws this, and a spectator is sent it). Everything on the board is face up, so it
  * is all here; the ORDER of the draw pile is not (only how many cards it holds).
@@ -973,7 +979,25 @@ export function view() {
 		cards: G.consumeables.cards.map(jokerOf), cardSlots: G.consumeables.config.card_limit | 0,
 		reroll: ph === 'shop' ? G.GAME.current_round.reroll_cost | 0 : null,
 		stars: starsFor(),
+		table: tableView(),
 	};
+}
+/**
+ * MICATRO'S OWN VIEW OF THE RUN (owner, 2026-12-11: the table "basically identical" to Micatro): the page draws it on
+ * Micatro's table (the HUD, the jokers, the card slots, the shop, the packs, the blind choice, the cash-out), and a
+ * spectator is sent it. The board of bubbles is not in it: the page draws that where the hand would be. A card whose
+ * words differ on the board (a reworked joker, a tarot used on bubbles, a mod's card by the glossary) says the board's.
+ */
+function tableView() {
+	let t = null; try { t = toView(); } catch (e) { return null; }
+	const byId = new Map();
+	for (const a of [G.jokers, G.consumeables, G.shop_jokers, G.shop_vouchers, G.shop_booster, G.pack_cards]) for (const c of a.cards) byId.set(c.sort_id, c);
+	for (const list of Object.values(t.areas || {})) for (const v of list) {
+		const c = byId.get(v.id); if (!c || !v.desc) continue;
+		let mine = ''; try { mine = jokerOf(c).text; } catch (e) { continue; }
+		if (mine && mine !== plain(v.desc.lines)) v.desc = { ...v.desc, lines: [mine] };
+	}
+	return t;
 }
 /** One line for a watch list. */
 export function label() {

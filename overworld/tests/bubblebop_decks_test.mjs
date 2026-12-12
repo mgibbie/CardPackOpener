@@ -94,6 +94,18 @@ try {
 		for (const d of E.decksFor(['mikas', 'sylviesilly', 'omertadeck']).filter((x) => x.mod)) { mcount++; let why = ''; try { why = wholeRun('mdeckrun-' + d.key.slice(-6), { deck: d.key, mods: [d.mod] }); } catch (e) { why = String(e && e.stack).split('\n').slice(0, 2).join(' | '); } if (why) mbad.push(d.key + ': ' + why); }
 		A(mbad.length === 0 && mcount === 12, 'and on each of the 12 decks of Mika\'s, Sylvie\'s and Omerta Deck', [mcount, mbad]);
 	}
+	// ---- bubbles are never Negative (owner, 2026-12-11: "only jokers can be negative")
+	{
+		const S = E.create('neg-1'); E.act(S, { t: 'blind' });
+		const R = Eng._R(), bub = R.byId.get(R.board[2][2]), card = G().playing_cards.find((c) => c.area === G().deck) || G().playing_cards[0];
+		bub.set_edition({ negative: true }, true, true); card.set_edition({ negative: true }, true, true);
+		const { add_joker, E_MANAGER } = await import('../../micatro/js/engine/core.js');
+		const j = add_joker('j_joker'); E_MANAGER.flush(); j.set_edition({ negative: true }, true, true);
+		E.act(S, { t: 'magnet', a: [0, 0], b: [1, 1] });
+		A(!bub.edition && !card.edition && !!(j.edition && j.edition.negative) && E.view(S).board[2][2].edition === undefined, 'a bubble (or a card of the deck) made Negative, by whatever means, is not Negative after the next action; a joker keeps its Negative');
+		const O = E.create('neg-1', 14); E.act(O, { t: 'blind' }); const ob = Eng._R().byId.get(Eng._R().board[2][2]); ob.set_edition({ negative: true }, true, true); E.act(O, { t: 'magnet', a: [0, 0], b: [1, 1] });
+		A(!!(ob.edition && ob.edition.negative), '(a run of revision 14 plays as it was)');
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -43,9 +43,7 @@ try {
 		await go('.b-new');
 		const v = await G(t, (g) => g.view()), acts = await G(t, (g) => g.S.acts);
 		A(v.runDeck && v.runDeck.key === 'b_painted' && v.jokerSlots === 4 && /^vP[EF]AL/.test(acts), `${tag}: New Run is played on the Painted Deck (4 joker slots); the run's record says so`, [v.runDeck, v.jokerSlots, acts]);
-		if (how === 'mouse' || how === 'touch') await go('.b-jokers'); else await t.press('prev', how);
-		A(await waitFor(() => t.has('.bb-jmodal'), 2000) && await t.ev(() => /^Painted Deck · \+2 chain length/.test(document.querySelector('.bb-rundeck').textContent)), `${tag}: the Jokers dialog names the run's deck and what it does`);
-		if (how === 'mouse' || how === 'touch') await go('.bb-jmodal .bal-back'); else await t.press('cancel', how);
+		A(await waitFor(() => G(t, (g) => g.table.board.backKey === 'b_painted'), 3000) && await t.ev(() => document.querySelector('.area-lbl').textContent === '0/4'), `${tag}: on the table the deck pile is the Painted Deck's back, and the jokers row holds 4 (0/4)`);
 		// the picker opens on the page of the deck picked
 		await G(t, (g) => g.toMenu()); await go('.b-deck');
 		A(await waitFor(() => t.has('.bb-decksmodal'), 2000) && await pageIs('3 / 4'), `${tag}: Deck opens again on the page of the deck picked`);

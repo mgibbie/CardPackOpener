@@ -299,12 +299,14 @@ export class Board {
   }
   computeRegions() {
     const W = this.W, H = this.SH, R = {};
+    // (opts.rowScale: the jokers and card slots drawn smaller, for a game whose table needs the room: Bubblebop's board)
+    const rs = this.rowScale(), rh = Math.round(this.ch * rs);
     if (this.mode === 'landscape') {
       const X0 = 420, X1 = W - 16;
       const topY = 74;
       const jw = Math.round((X1 - X0) * 0.67);
-      R.jokers = { x: X0, y: topY, w: jw, h: this.ch + 16 };
-      R.consumeables = { x: X0 + jw + 24, y: topY, w: X1 - X0 - jw - 24, h: this.ch + 16 };
+      R.jokers = { x: X0, y: topY, w: jw, h: rh + 16 };
+      R.consumeables = { x: X0 + jw + 24, y: topY, w: X1 - X0 - jw - 24, h: rh + 16 };
       // bottom-up: [hint-bar reserve] controls, hand counter, hand (+ fan droop) — never overlapping
       R.controls = { x: X0 + 20, y: H - 92 - HINT_RESERVE, w: X1 - X0 - 210, h: 92 };
       R.handLbl = { x: X0 + 20 + (X1 - X0 - 210) / 2, y: R.controls.y - 30 };
@@ -314,8 +316,8 @@ export class Board {
       R.overlay = { x: X0 + 10, y: R.jokers.y + R.jokers.h + 52, w: X1 - X0 - 200, h: H - (R.jokers.y + R.jokers.h + 52) - 14 };
     } else {
       const topY = P_JOKERS_Y;
-      R.jokers = { x: 12, y: topY, w: 470, h: this.ch + 12 };
-      R.consumeables = { x: 494, y: topY, w: 214, h: this.ch + 12 };
+      R.jokers = { x: 12, y: topY, w: 470, h: rh + 12 };
+      R.consumeables = { x: 494, y: topY, w: 214, h: rh + 12 };
       R.controls = { x: 12, y: H - 100 - HINT_RESERVE_P, w: 560, h: 100 };
       R.deck = { x: 652, y: R.controls.y + 46 };
       R.handLbl = { x: 360, y: R.controls.y - 32 };
@@ -338,6 +340,7 @@ export class Board {
     if (this.modAreas) this.placeModAreas();
   }
   deckPos() { return { x: this.R.deck.x, y: this.R.deck.y }; }
+  rowScale() { const r = +this.opts.rowScale; return r > 0 && r <= 1 ? r : 1; }
 
   rowTargets(ids, rect, opt = {}) {
     const n = ids.length, cw = opt.cw || this.cw;
@@ -398,7 +401,8 @@ export class Board {
     this.rowTargets(playIds, R.play, { z: 200, gap: 1.1 }).forEach((t, i) => { if (this.raised.has(playIds[i])) t.y -= this.ch * 0.2; set(playIds[i], t); });
     for (const k of ['jokers', 'consumeables']) {
       const ids = this.areas[k];
-      this.rowTargets(ids, R[k], { z: k === 'jokers' ? 300 : 320, gap: 1.06 }).forEach((t, i) => { if (this.sel === ids[i] || (k === 'jokers' && this.jsel === ids[i])) t.y += this.mode === 'portrait' ? 10 : 14; set(ids[i], t); });
+      const rs = this.rowScale();
+      this.rowTargets(ids, R[k], { z: k === 'jokers' ? 300 : 320, gap: 1.06, scale: rs, cw: this.cw * rs }).forEach((t, i) => { if (this.sel === ids[i] || (k === 'jokers' && this.jsel === ids[i])) t.y += this.mode === 'portrait' ? 10 : 14; set(ids[i], t); });
     }
     const scryIds = this.areas.scry;
     if (scryIds.length) {
@@ -1169,7 +1173,9 @@ export class Board {
     if (s.area === 'jokers' || s.area === 'consumeables') {
       add(`Sell<br><span class="money">$${d.sell != null ? d.sell : 0}</span>`, 'green sell', { type: 'sell', id: s.id }, 'coin2');
       if (s.area === 'consumeables') add('Use', 'red use', { type: 'use', id: s.id, targets: this.handHighlighted() }, 'button');
-      wrap.classList.add(s.area === 'jokers' ? 'side' : 'side');
+      // (a smaller row (opts.rowScale): its buttons go under the card, where they cover no other card, at their own size)
+      if (this.rowScale() < 1) { wrap.classList.add('below'); wrap.style.scale = String(1 / this.rowScale()); wrap.style.transformOrigin = 'center top'; }
+      else wrap.classList.add('side');
     } else if (this.modArea(s.area)) {
       // a mod area's card: the buttons the area offers (Reverie's Cine slots: Sell + Use)
       const btns = this.modArea(s.area).buttons || [];
