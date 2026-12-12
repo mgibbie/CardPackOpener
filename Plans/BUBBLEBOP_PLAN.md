@@ -396,6 +396,13 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   seal a gem on its rim. A bubble in the path rises and glows its own colour; **nothing round the path
   lights up** (owner, 2026-12-12: "I don't like the bubbles around the selected bubble lighting up"). A popped or bombed
   bubble bursts (a flash, a ring, a spray of drops) and its card comes out of the burst. Reduced motion: no movement.
+- **Foresight** (Pokermon's "+N Foresight"; owner, 2026-12-12): the Foreseen cards are the top of the draw pile, scored
+  like cards held in hand, as in Micatro, but with 49 of 52 cards on the board that pile is 3 cards at most and empty
+  after the first chain. The owner's ruling: popped cards "return", **for Foresight only**. From rules revision 16, past
+  the end of the draw pile the Foreseen cards go on into the discard pile (popped and bombed cards), in an order fixed by
+  the seed and each card's number (engine.js `foresightOn`); the board never refills from them. A **labelled panel**:
+  "Foresight N" over the Foreseen cards above the deck; on a phone held upright (where Micatro would lay the cards on the
+  board) a chip in the row over the board, the cards as small tokens. Test: `bubblebop_foresight_test`.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's

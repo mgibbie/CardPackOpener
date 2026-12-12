@@ -42,7 +42,7 @@ try {
 		// a run on it
 		await go('.b-new');
 		const v = await G(t, (g) => g.view()), acts = await G(t, (g) => g.S.acts);
-		A(v.runDeck && v.runDeck.key === 'b_painted' && v.jokerSlots === 4 && /^vP[EF]AL/.test(acts), `${tag}: New Run is played on the Painted Deck (4 joker slots); the run's record says so`, [v.runDeck, v.jokerSlots, acts]);
+		A(v.runDeck && v.runDeck.key === 'b_painted' && v.jokerSlots === 4 && /^vQ[EF]AL/.test(acts), `${tag}: New Run is played on the Painted Deck (4 joker slots); the run's record says so`, [v.runDeck, v.jokerSlots, acts]);
 		A(await waitFor(() => G(t, (g) => g.table.board.backKey === 'b_painted'), 3000) && await t.ev(() => document.querySelector('.area-lbl').textContent === '0/4'), `${tag}: on the table the deck pile is the Painted Deck's back, and the jokers row holds 4 (0/4)`);
 		// the picker opens on the page of the deck picked
 		await G(t, (g) => g.toMenu()); await go('.b-deck');
