@@ -63,7 +63,11 @@ import { toView } from '../../micatro/js/engine/view.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 15, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15;
+export const RULES_REV = 16, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16;
+//  16: FORESIGHT READS ON INTO THE POPPED CARDS (owner, 2026-12-12: "Popped cards return", for Foresight only). Pokermon's
+//      Foreseen cards are the top of the draw pile, which on the board is 3 cards at most and empty after the first chain;
+//      past its end they are now the popped cards, in an order fixed by the seed (foresightOn below). The board never
+//      refills from them.
 //  14: MODS (Plans/BUBBLEBOP_MODS_PLAN.md, stage 2): a run may be begun with Micatro's mods. Its record's head names
 //      them and the cards switched off in each. A card may be used on a joker, or on bubbles picked; a pack card kept.
 //  13: A RUN CARRIES ITS SWITCHES (Plans/BUBBLEBOP_MODS_PLAN.md): after its revision, the head of a record has one
@@ -369,7 +373,31 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
 	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])), ...(deck ? { deck } : {}) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0) + (deck && deck !== DEFAULT_DECK ? 4 : 0)] + headMods(mods, off) + headDeck(deck) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	if (rev >= REV_FORESIGHT) foresightOn();
 	return view();
+}
+
+// FORESIGHT ON THE BOARD (owner, 2026-12-12). Pokermon's "+N Foresight" shows the top N cards of the draw pile (Micatro's
+// G.scry_view, mods/pokermon/systems/scry.js), and they are scored like cards held in hand. With 49 of a 52-card deck on
+// the board that pile holds 3 cards at most, and none once a chain has dropped them in: every Foresight joker went quiet.
+// The owner's ruling: popped cards "return", for Foresight only. From revision 16, once the draw pile runs short, the
+// Foreseen cards go on into the discard pile (the popped and bombed cards), in an order fixed by the run's seed and each
+// card's own number (no random draw is taken: nothing else in the run moves). The board still never refills from them.
+const fsKey = (c) => { let h = 2166136261; const s = R.seed + ':' + c.sort_id; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/** The N Foreseen cards: the top of the draw pile, then the discard pile in the seed's order. */
+function foreseen(n) {
+	const out = [];
+	for (let i = G.deck.cards.length - 1; i >= 0 && out.length < n; i--) out.push(G.deck.cards[i]);
+	if (out.length < n && G.discard) for (const c of G.discard.cards.slice().sort((a, b) => fsKey(a) - fsKey(b) || a.sort_id - b.sort_id)) { if (out.length >= n) break; out.push(c); }
+	return out;
+}
+/** Pokermon's scry view reads Bubblebop's Foreseen cards in a run of revision 16 or later (its own rule in older runs). */
+let fsPatched = null;
+function foresightOn() {
+	const sv = G.scry_view; if (!sv || fsPatched === sv) return;
+	const d = Object.getOwnPropertyDescriptor(sv, 'cards'); if (!d || !d.get || !d.configurable) return;
+	Object.defineProperty(sv, 'cards', { configurable: true, enumerable: true, get() { const n = (G.GAME && G.GAME.scry_amount) || 0; if (!R || R.rev < REV_FORESIGHT) return d.get.call(this); if (!n || !G.deck) return []; return foreseen(n); } });
+	fsPatched = sv;
 }
 
 // ---------------------------------------------------------------- actions

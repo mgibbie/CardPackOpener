@@ -167,7 +167,8 @@ function makeShell() {
 	bubblesEl.addEventListener('pointerleave', () => { if (hover) { hover = null; paint(); } });
 	// (the table re-lays itself when the window changes: the bubbles and their row go with it)
 	const resize = board.resize.bind(board);
-	board.resize = () => { resize(); place(); };
+	let wasMode = null;
+	board.resize = () => { resize(); place(); if (board.mode !== wasMode) { const first = wasMode === null; wasMode = board.mode; if (!first && lastTable && player) { player.push(tableFor(lastTable), [], { jump: true }); if (ctx) draw(ctx.V); } } };
 	const overlay = board.renderOverlay.bind(board);
 	board.renderOverlay = () => { overlay(); afterOverlay(); };
 	pad = initPad({ board, stage, UI, readOnly, onMenu, mainMenu: () => ctx.toMenu(), gate: padGate });
@@ -392,6 +393,33 @@ function afterOverlay() {
 	const V = ctx && ctx.V;
 	if (board.view.state === 'SHOP' && V && V.shop && V.shop.length) drawShopItems(V);
 }
+/**
+ * THE FORESIGHT PANEL (owner, 2026-12-12: "visual foresight indicator", a labelled panel): over Pokermon's Foreseen cards (Micatro
+ * draws them face up above the deck: board.js scryRect), "Foresight N", N the cards Foresight shows.
+ */
+let fsEl = null;
+/** On a phone held upright Micatro would lay the Foreseen cards over the board (board.js scryRect sits where the hand is): the
+ *  table is handed to Micatro without them there, and the panel shows them as small face-up tokens instead. */
+const noScry = new WeakMap();   // (one stand-in a view: the view itself is what is sent to spectators, untouched)
+const tableFor = (T) => { if (!T || !board || board.mode !== 'portrait' || !T.areas || !(T.areas.scry || []).length) return T; let t = noScry.get(T); if (!t) noScry.set(T, (t = { ...T, areas: { ...T.areas, scry: [] } })); return t; };
+const TOKEN_RANK = { T: '10', J: 'J', Q: 'Q', K: 'K', A: 'A' }, TOKEN_SUIT = { S: ['♠', 's'], H: ['♥', 'h'], C: ['♣', 'c'], D: ['♦', 'd'] };
+function token(c) {
+	const [s, r] = String(c.front || '').split('_'), su = TOKEN_SUIT[s];
+	if (!su || c.center === 'm_stone') return '<i class="bb-ftok s-x">?</i>';
+	return `<i class="bb-ftok s-${su[1]}">${TOKEN_RANK[r] || esc(r)}${su[0]}</i>`;
+}
+function drawForesight(V) {
+	const T = V && V.table, n = (T && T.poke && T.poke.scry_amount) || 0, shown = (T && T.areas && T.areas.scry) || [];
+	if (!fsEl) { fsEl = h('div', 'area-lbl bb-foresight'); fsEl.setAttribute('role', 'status'); stage.appendChild(fsEl); }
+	fsEl.hidden = !(n > 0 && shown.length && board && board.R);
+	if (fsEl.hidden) return;
+	const phone = board.mode === 'portrait';
+	fsEl.classList.toggle('is-chip', phone);
+	fsEl.innerHTML = `<span class="bb-eye" aria-hidden="true">👁</span> Foresight <b>${n}</b>` + (phone ? `<span class="bb-ftoks">${shown.map(token).join('')}</span>` : '');
+	fsEl.setAttribute('aria-label', `Foresight ${n}: the next ${shown.length === 1 ? 'card' : shown.length + ' cards'} shown above the deck`);
+	if (phone) { const R = board.R; fsEl.style.left = (R.hand.x + R.hand.w / 2) + 'px'; fsEl.style.top = (R.jokers.y + R.jokers.h + 4) + 'px'; }
+	else { const r = board.scryRect(); fsEl.style.left = (r.x + r.w / 2) + 'px'; fsEl.style.top = Math.max(4, r.y - 40) + 'px'; }
+}
 /** THE INVENTORY'S OFFERS (Bubblebop's own, beside Micatro's shop): one item for the next blind, or one to keep. */
 function drawShopItems(V) {
 	shopEl.innerHTML = '';
@@ -463,6 +491,7 @@ function draw(V) {
 	}
 	edAttach();
 	place();
+	drawForesight(V);
 	drawControls(V);
 	if (board.view && board.view.state === 'SHOP' && V.shop && V.shop.length && board.overlay.querySelector('.shop-panel')) drawShopItems(V);   // (its buttons live again once an animation is over)
 	paint();
@@ -558,13 +587,13 @@ export function render(V) {
 	if (T && T !== lastTable) {
 		lastTable = T;
 		const evs = pendingUi; pendingUi = null;
-		if (evs && evs.length && board.view) player.push(T, evs.filter(keepEvent));
-		else player.push(T, [], { jump: true });
+		if (evs && evs.length && board.view) player.push(tableFor(T), evs.filter(keepEvent));
+		else player.push(tableFor(T), [], { jump: true });
 	}
 	draw(V);
 }
 /** Which of Micatro's events play on this table: not its hand's (there is none: the board is drawn apart). */
-const keepEvent = (e) => !(e.type === 'move' && (e.to === 'hand' || e.to === 'bb_board' || e.to === 'deck')) && e.type !== 'highlight' && e.type !== 'shuffle';
+const keepEvent = (e) => !(e.type === 'move' && (e.to === 'hand' || e.to === 'bb_board' || e.to === 'deck' || ((e.to === 'scry' || e.from === 'scry') && board.mode === 'portrait'))) && e.type !== 'highlight' && e.type !== 'shuffle';
 /** A card rises from its bubble into the play row (Micatro's played hand): its sprite begins where the bubble was. */
 function onEvent(ev) {
 	if (pad) try { pad.onGameEvent(ev); } catch (e) { /* rumble only */ }
@@ -618,7 +647,7 @@ function burstAll(cells, prev) {
 /** A refusal, said as Micatro says one (its red toast, its sound). */
 export function toast(msg) { if (!board) return; sound.play('cancel'); board.toast(String(msg)); }
 export const busy = () => !!player && !player.idle();
-export function skip() { if (!player || player.idle()) return; player.flush(lastTable); if (ctx) draw(ctx.V); }
+export function skip() { if (!player || player.idle()) return; player.flush(tableFor(lastTable)); if (ctx) draw(ctx.V); }
 /** A key or a controller's button on the table in a run of one's own: the board's cursor, or (outside it) Micatro's reticle. */
 export function action(a, info) {
 	const V = ctx.V;
