@@ -148,6 +148,13 @@ ok(!avail('Item', null, 'c_poke_pokeball'), 'pokeballs option off removes the ba
   const c2 = add('j_poke_caterpie');
   for (let i = 0; i < 5; i++) P.energy_increase(c2, 'Grass');
   ok(P.get_total_energy(c2) === 5, 'unlimited_energy option', P.get_total_energy(c2));
+  // (owner, 2026-12-12: "the energy limit voucher needs to not show up if energy is set to infinite": Energy Search and Energy
+  // Research raise a limit there is none of; their in_pool keeps them out of every voucher pool, the shop's and a tag's)
+  ok(!avail('Voucher', null, 'v_poke_energysearch') && !avail('Voucher', null, 'v_poke_energyresearch'), 'unlimited_energy: neither Energy voucher is in the voucher pool');
+  G.GAME.used_vouchers.v_poke_energysearch = true;
+  ok(!avail('Voucher', null, 'v_poke_energyresearch'), 'unlimited_energy: Energy Research stays out even once Energy Search is redeemed');
+  start('LIMIT', {});
+  ok(avail('Voucher', null, 'v_poke_energysearch'), 'with the Energy limit (the default), Energy Search is in the voucher pool');
 }
 
 // ======================================================== evolution kinds + carry-over

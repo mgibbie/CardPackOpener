@@ -63,7 +63,10 @@ import { toView } from '../../micatro/js/engine/view.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 16, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16;
+export const RULES_REV = 17, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17;
+//  17: UNLIMITED ENERGY (owner, 2026-12-12: "Add the setting"): a run with Pokermon on may be begun with Pokermon's own
+//      Unlimited Energy option (Micatro's: no joker's Energy has a limit, and the two vouchers that raise the limit, Energy
+//      Search and Energy Research, are never offered). The record's switches say so (bit 8).
 //  16: FORESIGHT READS ON INTO THE POPPED CARDS (owner, 2026-12-12: "Popped cards return", for Foresight only). Pokermon's
 //      Foreseen cards are the top of the draw pile, which on the board is 3 cards at most and empty after the first chain;
 //      past its end they are now the popped cards, in an order fixed by the seed (foresightOn below). The board never
@@ -345,6 +348,9 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	const off = { ...((opts && opts.off) || {}) };
 	for (const [id, at] of Object.entries((opts && opts.offAt) || {})) { const list = modCards(id); off[id] = at.map((x) => list[x]).filter(Boolean); }
 	const modOptions = Object.fromEntries(mods.map((id) => [id, Object.fromEntries((off[id] || []).map((k) => ['content:' + k, false]))]));
+	// (from revision 17: Pokermon's Unlimited Energy, Micatro's own option of the mod, when the player turned it on)
+	const ue = rev >= REV_ENERGY && mods.includes('pokermon') && !!(opts && opts.unlimitedEnergy);
+	if (ue) modOptions.pokermon.unlimited_energy = true;
 	// THE RUN'S DECK (from revision 15): by key from the page, by place from a record; one that this run may not be played on
 	// (not a deck, or a mod's whose mod is not on) is the Red Deck. Before revision 15 a run had no deck (Micatro's bare one).
 	let deck = null;
@@ -372,7 +378,7 @@ export function newGame(seed, rev = RULES_REV, opts = null) {
 	// (the booster packs: Celestial and Buffoon for now; Arcana, Spectral and Standard packs come with their cards)
 	if (rev >= REV_PLANETS) for (const [k, c] of Object.entries(P_CENTERS)) if (c.set === 'Booster' && !c.mod && (rev >= REV_SPECTRALS ? [] : rev >= REV_TAROTS ? ['Spectral'] : ['Arcana', 'Spectral', 'Standard']).includes(c.kind)) G.GAME.banned_keys[k] = true;
 	for (const k of Object.keys(JOKERS)) if (!liveAt(k, rev)) G.GAME.banned_keys[k] = true;
-	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])), ...(deck ? { deck } : {}) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0) + (deck && deck !== DEFAULT_DECK ? 4 : 0)] + headMods(mods, off) + headDeck(deck) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
+	R = { seed, board: BD.emptyBoard(), area: new CardArea('bb_board', { card_limit: BD.W * BD.H, type: 'board' }), rev, byId: new Map(), down: new Set(), alias: new Map(), aliasN: 0, opts: { pages, mods, off: Object.fromEntries(mods.filter((id) => (off[id] || []).length).map((id) => [id, off[id].slice()])), ...(deck ? { deck } : {}), ...(ue ? { unlimitedEnergy: true } : {}) }, acts: rev >= 3 ? 'v' + A64[rev] + (rev >= REV_PAGES ? A64[(pages ? 1 : 0) + (mods.length ? 2 : 0) + (deck && deck !== DEFAULT_DECK ? 4 : 0) + (ue ? 8 : 0)] + headMods(mods, off) + headDeck(deck) : '') : '', stock: Object.fromEntries(Object.keys(ITEMS).map((id) => [id, ITEMS[id].start])), left: {}, once: {}, n: 0, beaten: 0, shop: null, last: null, bonus: { hands: 0, tools: 0 }, events: [] };
 	if (rev >= REV_FORESIGHT) foresightOn();
 	return view();
 }
@@ -849,7 +855,7 @@ export function decode(acts) {
 	if (acts[0] === 'v') { out.rev = A64.indexOf(acts[1]); if (!(out.rev >= 3 && out.rev <= RULES_REV)) return null; k = 2; }
 	// (from revision 13: one character of switches. Bit 1: Pages.)
 	if (out.rev >= REV_PAGES) {
-		const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= (out.rev >= REV_DECKS ? 7 : out.rev >= REV_MODS ? 3 : 1))) return null; out.opts.pages = !!(f & 1);
+		const f = A64.indexOf(acts[k++]); if (!(f >= 0 && f <= (out.rev >= REV_ENERGY ? 15 : out.rev >= REV_DECKS ? 7 : out.rev >= REV_MODS ? 3 : 1))) return null; out.opts.pages = !!(f & 1);
 		// (bit 2: the run has mods. Then: how many, each by its place in MOD_IDS; then for each, how many of its cards are
 		// switched off (2 characters) and each by its place in the mod's list of cards (2 characters): modCards)
 		if (f & 2) {
@@ -860,6 +866,8 @@ export function decode(acts) {
 			for (const id of out.opts.mods) { const m = two(); if (m < 0) return null; const at = []; for (let i = 0; i < m; i++) { const x = two(); if (x < 0) return null; at.push(x); } if (m) out.opts.offAt[id] = at; }
 		}
 		// (bit 4, from revision 15: the run's deck is not the Red Deck. Two characters: where it is from, and its place there)
+		// (bit 8, from revision 17: Pokermon's Unlimited Energy is on. No characters: Pokermon must be among the run's mods.)
+		if (f & 8) { if (!(out.opts.mods || []).includes('pokermon')) return null; out.opts.unlimitedEnergy = true; }
 		if (f & 4) { const src = A64.indexOf(acts[k++]), i = A64.indexOf(acts[k++]); if (src < 0 || i < 0 || src > MOD_IDS.length || (src === 0 && i >= DECKS.length) || (src > 0 && !(out.opts.mods || []).includes(MOD_IDS[src - 1]))) return null; out.opts.deckAt = [src, i]; }
 	}
 	const one = () => uc(acts[k++]);

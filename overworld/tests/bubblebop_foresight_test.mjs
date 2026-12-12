@@ -29,7 +29,7 @@ function play(rev, pops) {
 
 try {
 	await E.loadMods(['pokermon']);
-	A(E.RULES_REV === 16, 'the rules are at revision 16 (Foresight reads on into the popped cards)', E.RULES_REV);
+	A(E.RULES_REV >= 16, 'the rules are at revision 16 or later (from 16 Foresight reads on into the popped cards)', E.RULES_REV);
 	// ---- revision 16: the Foreseen cards go on into the popped cards
 	{
 		const { S, out } = play(16, 3);
