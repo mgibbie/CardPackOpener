@@ -383,15 +383,19 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   a chain scores as a hand does in Micatro (its cards rise from the board into the play row).
 - The board of bubbles is drawn where the hand would be, each bubble one of Micatro's card faces; under it, in the
   Play Hand / Sort / Discard row: **Pop Hand**, the items (Magnet and any later ones) with Undo, and the **Bomb**.
-- The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel (under it on a
-  phone held upright).
+  The box of items, in play and beside the shop, is called the **Inventory**, never "Items" (owner, 2026-12-12: the
+  Pokermon mod has an Item type of consumable).
+- A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
+  on a diagonal).
+- The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's
+  pile (under the panel on a phone held upright).
 - A tarot that changes cards: tap it, Use, then pick its bubbles on the board (Use / Cancel in the board's row). A mod's
   card used while a path is drawn acts on the path's bubbles (Micatro's selected cards).
 - Keys and a controller: during a blind the board's cursor; PREV (Q, L) hands the keys to Micatro's reticle over the
   jokers and cards and back; outside a blind Micatro's reticle throughout (`micatro/js/ui/pad.js`, which takes a `gate`).
   Start / Enter: Micatro's pause menu.
 - The menu screen, the end of a run, replays and watching stay the shell's (`site/solorun.js`, `fullTable`).
-- Tests: `bubblebop_ui_test`, `bubblebop_keys_ui_test`, `bubblebop_shop_ui_test`, `bubblebop_cards_ui_test` (helpers:
+- Tests: `bubblebop_ui_test`, `bubblebop_keys_ui_test`, `bubblebop_shop_ui_test`, `bubblebop_cards_ui_test`, `bubblebop_path_line_test` (helpers:
   `bubblebop_ui_lib.mjs`), with the Mods and Deck suites.
 
 ## 8. Stages

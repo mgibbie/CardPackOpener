@@ -65,6 +65,11 @@ body.sr-full .sr-rp { position: fixed; left: 50%; bottom: max(8px, env(safe-area
 .bb-cell.is-debuff .bb-orb { filter: grayscale(1) brightness(.62); }
 .bb-cell.is-ring .bb-orb { box-shadow: inset 0 0 0 calc(var(--bh) * 0.045) var(--rim), 0 0 0 calc(var(--bh) * 0.05) #f3b958, 0 calc(var(--bh) * 0.06) 0 rgba(0, 0, 0, .28); }
 .bb-cell.is-path { z-index: 2; }
+/* the path's line, under its bubbles (table.js drawLink): white edged in blue, as the path's last bubble is ringed */
+.bb-board > .bb-link { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.bb-link polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bb-link .bb-link-o { stroke: #009dff; stroke-width: .26; }
+.bb-link .bb-link-i { stroke: #fff; stroke-width: .13; }
 .bb-cell.is-path .bb-orb { transform: translateY(-7%) scale(1.08); box-shadow: inset 0 0 0 calc(var(--bh) * 0.045) var(--rim), 0 0 0 calc(var(--bh) * 0.06) #fff, 0 calc(var(--bh) * 0.12) 0 rgba(0, 0, 0, .25); }
 .bb-cell.is-path.is-end .bb-orb { box-shadow: inset 0 0 0 calc(var(--bh) * 0.045) var(--rim), 0 0 0 calc(var(--bh) * 0.07) #009dff, 0 calc(var(--bh) * 0.12) 0 rgba(0, 0, 0, .25); }
 .bb-cell.is-path[data-n]::before { content: attr(data-n); position: absolute; z-index: 3; right: 0; top: -6%; min-width: calc(var(--bh) * 0.36); height: calc(var(--bh) * 0.36); border-radius: 50%; background: #009dff; color: #fff; font-size: calc(var(--bh) * 0.24); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #0077c2; }
