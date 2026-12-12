@@ -1153,7 +1153,16 @@ export class Board {
     const s = this.sel != null ? this.sprites.get(this.sel) : null;
     if (s && !this.readOnly && !s.btns) {
       const btns = this.cardButtons(s);
-      if (btns) { s.btns = btns; s.el.appendChild(btns); }
+      if (btns) {
+        s.btns = btns; s.el.appendChild(btns);
+        // (buttons under a card near the table's edge are kept on it: the last card slot's Use ran off a phone's screen)
+        if (btns.classList.contains('below')) {
+          const k = s.tgt.s || 1, w = btns.offsetWidth * (parseFloat(btns.style.scale) || 1) * k;
+          const L = s.tgt.x - w / 2, Rt = s.tgt.x + w / 2;
+          const shift = Rt > this.W - 8 ? this.W - 8 - Rt : L < 8 ? 8 - L : 0;
+          if (shift) btns.style.marginLeft = (shift / k).toFixed(1) + 'px';
+        }
+      }
     }
     this.layout();
   }
@@ -1173,9 +1182,12 @@ export class Board {
     if (s.area === 'jokers' || s.area === 'consumeables') {
       add(`Sell<br><span class="money">$${d.sell != null ? d.sell : 0}</span>`, 'green sell', { type: 'sell', id: s.id }, 'coin2');
       if (s.area === 'consumeables') add('Use', 'red use', { type: 'use', id: s.id, targets: this.handHighlighted() }, 'button');
-      // (a smaller row (opts.rowScale): its buttons go under the card, where they cover no other card, at their own size)
-      if (this.rowScale() < 1) { wrap.classList.add('below'); wrap.style.scale = String(1 / this.rowScale()); wrap.style.transformOrigin = 'center top'; }
-      else wrap.classList.add('side');
+      // UNDER THE CARD, on a desktop as on a phone. At its side (the landscape layout's old place) a joker's Sell hung under the
+      // next joker, which is drawn over it: only a sliver showed, and a click there picked the next joker; only the last joker
+      // of the row could be sold with the mouse. Under the card they cover no other card (micatro_sell_button_test).
+      wrap.classList.add('below');
+      // (a smaller row, opts.rowScale: the buttons keep their own size)
+      if (this.rowScale() < 1) { wrap.style.scale = String(1 / this.rowScale()); wrap.style.transformOrigin = 'center top'; }
     } else if (this.modArea(s.area)) {
       // a mod area's card: the buttons the area offers (Reverie's Cine slots: Sell + Use)
       const btns = this.modArea(s.area).buttons || [];
