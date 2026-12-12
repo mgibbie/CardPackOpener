@@ -20,7 +20,7 @@
 // the cards and the buttons (Micatro's ui/pad.js), and PREV again gives them back to the board. Outside a blind the keys
 // are Micatro's reticle throughout. Start / Enter: Micatro's pause menu (Run Info, Deck, Options, Main Menu).
 import { Board } from '../../micatro/js/ui/board.js';
-import { Background } from '../../micatro/js/ui/gl.js';
+import { Background, CardFX } from '../../micatro/js/ui/gl.js';
 import { loadImages, loadFont, bindModRegistry } from '../../micatro/js/ui/assets.js';
 import * as UI from '../../micatro/js/ui/screens.js';
 import { Player } from '../../micatro/js/ui/player.js';
@@ -41,11 +41,57 @@ const RANK = { Ace: 'A', King: 'K', Queen: 'Q', Jack: 'J' };
 // (no Negative: only jokers can be Negative, never a bubble: owner, 2026-12-11; engine.js takes it off any bubble)
 const EDITION = { foil: 'Foil', holo: 'Holo', polychrome: 'Polychrome' };
 const ENH = { Bonus: ['+30', 'bonus'], Mult: ['+4', 'mult'], 'Wild Card': ['Wild', 'wild'], 'Glass Card': ['Glass', 'glass'], 'Steel Card': ['Steel', 'steel'], 'Stone Card': ['Stone', 'stone'], 'Gold Card': ['Gold', 'gold'], 'Lucky Card': ['Lucky', 'lucky'] };
+// A BUBBLE'S EDITION, THROUGH MICATRO'S OWN SHADERS (owner, 2026-12-12: "Can you use the same shaders on them from Micatro?"):
+// Foil, Holo and Polychrome are Micatro's WebGL ports of Balatro's edition shaders (micatro/js/ui/gl.js CardFX, the passes a
+// card takes: plain + foil, plain + holo, polychrome), run each frame over the bubble's body (its own colours, drawn round)
+// into a canvas under its gloss, rank and tags. Without WebGL the bubble keeps the CSS sheens (bubblebop.css).
+const ED_PX = 96, ED_GL = { foil: 1, holo: 1, polychrome: 1 };
+let edFx = null, edRaf = 0, edLast = 0;
+const edGL = () => { try { return (edFx || (edFx = new CardFX(ED_PX, ED_PX))).usable(); } catch (e) { return false; } };
+const bodies = new Map();
+/** The bubble's body as the shaders' texture: its three colours (--c1 lit, --c2 body, --c3 shade) as the CSS draws it, round. */
+function bodyFor(o) {
+	const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;'; o.appendChild(probe);
+	const col = ['--c1', '--c2', '--c3'].map((k) => { probe.style.color = `var(${k})`; return getComputedStyle(probe).color; });
+	probe.remove();
+	const key = col.join('|');
+	if (bodies.has(key)) return bodies.get(key);
+	const c = document.createElement('canvas'); c.width = c.height = ED_PX; c._ver = 1;
+	const g = c.getContext('2d'), S = ED_PX, gr = g.createRadialGradient(0.36 * S, 0.3 * S, 0, 0.36 * S, 0.3 * S, 0.948 * S);
+	gr.addColorStop(0, col[0]); gr.addColorStop(0.44, col[1]); gr.addColorStop(0.98, col[2]); gr.addColorStop(1, col[2]);
+	g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+	bodies.set(key, c); return c;
+}
+/** Each bubble with an edition gets its shader canvas (once the board is drawn); the frames run while any is on the board. */
+function edAttach() {
+	if (!bubblesEl || !edGL()) return;
+	for (const o of bubblesEl.querySelectorAll('.bb-orb.ed-foil, .bb-orb.ed-holo, .bb-orb.ed-polychrome')) {
+		const ed = ['foil', 'holo', 'polychrome'].find((k) => o.classList.contains('ed-' + k));
+		if (!ed || !ED_GL[ed] || o.querySelector(':scope > canvas.bb-glfx')) continue;
+		const cv = document.createElement('canvas'); cv.className = 'bb-glfx'; cv.width = cv.height = ED_PX; cv.setAttribute('aria-hidden', 'true');
+		const cell = o.parentElement; cv._src = bodyFor(o); cv._ed = ed; cv._ph = ((+cell.dataset.x || 0) * 1.7 + (+cell.dataset.y || 0) * 2.3);
+		o.prepend(cv); o.classList.add('gl');
+	}
+	edFrame();
+}
+function edFrame() {
+	edRaf = 0;
+	const list = bubblesEl ? bubblesEl.querySelectorAll('.bb-orb.gl > canvas.bb-glfx') : [];
+	if (!list.length || !edGL()) return;
+	const now = performance.now() / 1000;
+	// (as Micatro's cards: a frame every 33 ms; with reduced motion, one still frame)
+	const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (now - edLast > 0.033 || still) {
+		edLast = now;
+		for (const cv of list) { try { edFx.render(cv._src, cv, { edition: cv._ed, t: still ? 0 : now, fx: [(still ? 0 : now / 28) + cv._ph, still ? 0 : now] }); } catch (e) { /* the CSS sheen stays under it */ } }
+	}
+	if (!still) edRaf = requestAnimationFrame(edFrame);
+}
 function orb(c) {
 	if (c.down) return h('div', 'bb-orb is-down', '<i class="bb-film"></i><span class="bb-r">?</span>');
 	const [glyph, s] = SUIT[c.suit] || ['?', 'x'], enh = ENH[c.enh] || null, stone = c.enh === 'Stone Card';
 	const cls = 'bb-orb s-' + s + (enh ? ' e-' + enh[1] : '') + (c.edition ? ' ed-' + String(c.edition).toLowerCase() : '');
-	const o = h('div', cls, '<i class="bb-film"></i>' + (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : ''));
+	const o = h('div', cls, '<i class="bb-film"></i>' + (stone ? '' : `<span class="bb-r">${RANK[c.rank] || esc(c.rank)}</span><span class="bb-s">${glyph}</span>`) + (enh && enh[0] ? `<i class="bb-tag">${enh[0]}</i>` : '') + (c.edition && EDITION[String(c.edition).toLowerCase()] ? `<i class="bb-tag bb-edtag ed-${esc(String(c.edition).toLowerCase())}">${esc(EDITION[String(c.edition).toLowerCase()] || c.edition)}</i>` : '') + (c.seal ? `<i class="bb-seal seal-${esc(String(c.seal).toLowerCase())}"></i>` : '') + (String(c.edition).toLowerCase() === 'polychrome' ? '<i class="bb-poly"></i>' : '') + (EDITION[String(c.edition).toLowerCase()] ? '<i class="bb-spk"></i>' : ''));
 	return o;
 }
 let ctx = null, E = null;
@@ -415,6 +461,7 @@ function draw(V) {
 			bubblesEl.appendChild(b);
 		}
 	}
+	edAttach();
 	place();
 	drawControls(V);
 	if (board.view && board.view.state === 'SHOP' && V.shop && V.shop.length && board.overlay.querySelector('.shop-panel')) drawShopItems(V);   // (its buttons live again once an animation is over)
