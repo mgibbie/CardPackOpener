@@ -385,6 +385,13 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   Play Hand / Sort / Discard row: **Pop Hand**, the items (Magnet and any later ones) with Undo, and the **Bomb**.
   The box of items, in play and beside the shop, is called the **Inventory**, never "Items" (owner, 2026-12-12: the
   Pokermon mod has an Item type of consumable).
+- The bubbles (owner, 2026-12-12: "from a random web game demo to a triple A game"): each a glossy sphere in its suit's
+  colour (hearts red, diamonds orange, spades blue, clubs green), lit from the top left, with a soap film at its edge, a
+  shadow on the table, and a gentle float out of step with its neighbours. Gold, Steel, Glass, Stone and Wild are its
+  material; Bonus, Mult and Lucky a ring round it; each named on a tag. Foil and Holo a moving sheen, Polychrome a turning
+  rainbow rim; a seal a gem on its rim. A bubble in the path rises and glows its own colour; **nothing round the path
+  lights up** (owner, 2026-12-12: "I don't like the bubbles around the selected bubble lighting up"). A popped or bombed
+  bubble bursts (a flash, a ring, a spray of drops) and its card comes out of the burst. Reduced motion: no movement.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's
