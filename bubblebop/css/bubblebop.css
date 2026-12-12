@@ -84,17 +84,42 @@ body.sr-full .sr-rp { position: fixed; left: 50%; bottom: max(8px, env(safe-area
 	--mat: radial-gradient(circle at 30% 62%, rgba(0, 0, 0, .25) 0 3%, transparent 4%), radial-gradient(circle at 66% 34%, rgba(0, 0, 0, .2) 0 4%, transparent 5%), radial-gradient(circle at 56% 76%, rgba(255, 255, 255, .2) 0 3%, transparent 4%), radial-gradient(circle at 76% 60%, rgba(0, 0, 0, .22) 0 2.5%, transparent 3.5%), radial-gradient(circle at 42% 46%, rgba(255, 255, 255, .14) 0 2%, transparent 3%); }
 .bb-orb.e-stone::before { opacity: .35; } .bb-orb.e-stone > .bb-film { opacity: 0; }
 .bb-orb.e-wild { --mat: conic-gradient(from 30deg, rgba(255, 90, 110, .72), rgba(255, 200, 80, .72), rgba(90, 220, 120, .72), rgba(80, 180, 255, .72), rgba(180, 120, 255, .72), rgba(255, 90, 110, .72)); }
-/* (an edition: a sheen over it) */
-.bb-orb.ed-foil { --halo2: 0 0 calc(var(--bh) * 0.16) rgba(110, 180, 255, .8); }
-.bb-orb.ed-foil > .bb-film { -webkit-mask: none; mask: none; opacity: .75; background: linear-gradient(115deg, transparent 25%, rgba(215, 235, 255, .9) 42%, rgba(120, 170, 255, .55) 50%, transparent 64%) 0 0 / 260% 260%; animation: bb-sweep 2.8s linear infinite; }
-.bb-orb.ed-holo { --halo2: 0 0 calc(var(--bh) * 0.16) rgba(255, 110, 200, .8); }
-.bb-orb.ed-holo > .bb-film { -webkit-mask: none; mask: none; opacity: .5; background: repeating-linear-gradient(120deg, rgba(255, 80, 180, .7) 0 7%, rgba(80, 220, 255, .7) 7% 14%, rgba(255, 240, 120, .6) 14% 21%) 0 0 / 300% 300%; animation: bb-sweep 4s linear infinite; }
+/* (an edition, unmistakable as Balatro's are (owner, 2026-12-12: "the holo/foil/polychrome effects don't seem to be noticeable"):
+   a skin over the whole bubble, a glow round it that breathes, and stars that twinkle on it) */
+.bb-orb.ed-foil { --ed: #8fd0ff; --halo2: 0 0 0 calc(var(--bh) * 0.03) #d2ecff, 0 0 calc(var(--bh) * 0.24) calc(var(--bh) * 0.03) rgba(110, 185, 255, .95); }
+.bb-orb.ed-holo { --ed: #ff8ad8; --halo2: 0 0 0 calc(var(--bh) * 0.03) #ffd0f0, 0 0 calc(var(--bh) * 0.24) calc(var(--bh) * 0.03) rgba(255, 100, 205, .95); }
+.bb-orb.ed-polychrome { --ed: #fff; --halo2: 0 0 calc(var(--bh) * 0.26) calc(var(--bh) * 0.03) rgba(205, 160, 255, .95); }
+.bb-orb.ed-foil, .bb-orb.ed-holo, .bb-orb.ed-polychrome { animation: bb-bob 3.6s ease-in-out infinite var(--ph, 0s), bb-breathe 1.6s ease-in-out infinite; }
+@keyframes bb-breathe { 50% { filter: brightness(1.16) saturate(1.15); } }
+/* foil: brushed silver-blue metal, a bright band of light sweeping over it */
+.bb-orb.ed-foil > .bb-film { -webkit-mask: none; mask: none; opacity: 1; mix-blend-mode: normal;
+	background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .95) 45%, rgba(175, 220, 255, .85) 50%, transparent 60%) 0 0 / 300% 300%,
+		repeating-linear-gradient(115deg, rgba(230, 245, 255, .26) 0 2px, rgba(110, 165, 230, .1) 2px 5px),
+		radial-gradient(circle at 36% 30%, rgba(235, 246, 255, .32), rgba(110, 165, 235, .2) 58%, rgba(40, 80, 165, .3));
+	animation: bb-sweep 2.2s linear infinite; }
+/* holo: a holographic rainbow that drifts, with fine lines across it */
+.bb-orb.ed-holo > .bb-film { -webkit-mask: none; mask: none; opacity: .52; mix-blend-mode: hard-light;
+	background: repeating-linear-gradient(60deg, rgba(255, 255, 255, 0) 0 5%, rgba(255, 255, 255, .45) 5% 6.2%),
+		linear-gradient(120deg, #ff5fb0, #ffd35f, #5fffb0, #5fc8ff, #c45fff, #ff5fb0, #ffd35f) 0 0 / 300% 300%;
+	animation: bb-sweep 3s linear infinite; }
 @keyframes bb-sweep { from { background-position: 100% 100%; } to { background-position: 0 0; } }
-/* (polychrome: a rainbow rim that turns; the bubble's own colours, its suit's, stay as they are) */
-.bb-orb.ed-polychrome { --halo2: 0 0 calc(var(--bh) * 0.16) #c79bff; }
-.bb-orb.ed-polychrome > .bb-poly { position: absolute; z-index: 2; inset: 0; border-radius: 50%; padding: calc(var(--bh) * 0.05); background: conic-gradient(from var(--pa, 0deg), #ff7a7a, #ffd36a, #8fe58a, #6fc6ff, #c79bff, #ff7a7a); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: bb-poly 3s linear infinite; pointer-events: none; }
+/* polychrome: every colour flows round the bubble (its shading kept), inside a turning rainbow rim */
+.bb-orb.ed-polychrome > .bb-film { -webkit-mask: none; mask: none; opacity: .55; mix-blend-mode: color;
+	background: conic-gradient(from var(--pa, 0deg), #ff3b3b, #ffd23b, #4bff6a, #3bd8ff, #5b5bff, #e23bff, #ff3b3b); animation: bb-poly 4s linear infinite; }
+.bb-orb.ed-polychrome > .bb-poly { position: absolute; z-index: 2; inset: 0; border-radius: 50%; padding: calc(var(--bh) * 0.065); background: conic-gradient(from var(--pa, 0deg), #ff7a7a, #ffd36a, #8fe58a, #6fc6ff, #c79bff, #ff7a7a); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: bb-poly 3s linear infinite; pointer-events: none; }
 @property --pa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes bb-poly { to { --pa: 360deg; } }
+/* (with WebGL the edition is Micatro's own shader (table.js edAttach: CardFX's foil, holo and polychrome passes) in a canvas
+   over the body, under the gloss and the rank: the CSS sheens, rim, stars and breathing above are the fallback without it) */
+.bb-orb > canvas.bb-glfx { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }
+.bb-orb.gl > .bb-poly, .bb-orb.gl > .bb-spk, .bb-cell:not(.is-debuff) .bb-orb.gl > .bb-film { display: none; }
+.bb-orb.gl.ed-foil, .bb-orb.gl.ed-holo, .bb-orb.gl.ed-polychrome { animation: bb-bob 3.6s ease-in-out infinite var(--ph, 0s); }
+/* (the stars that twinkle on a bubble with an edition, in its colour) */
+.bb-orb > .bb-spk { position: absolute; z-index: 4; inset: 0; pointer-events: none; filter: drop-shadow(0 0 calc(var(--bh) * 0.05) var(--ed, #fff)); }
+.bb-spk::before, .bb-spk::after { content: ''; position: absolute; width: 24%; height: 24%; background: #fff; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); animation: bb-twinkle 1.9s ease-in-out infinite; }
+.bb-spk::before { right: 6%; top: 8%; }
+.bb-spk::after { left: 8%; bottom: 20%; width: 17%; height: 17%; animation-delay: -.95s; }
+@keyframes bb-twinkle { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 40% { transform: scale(1) rotate(45deg); opacity: 1; } 70% { transform: scale(.45) rotate(90deg); opacity: .5; } }
 /* (face-down: a dark, smoky bubble; what it is shows when it pops) */
 .bb-orb.is-down { --c1: #7d93b5; --c2: #2b3a55; --c3: #0c1422; }
 .bb-orb.is-down > .bb-film { opacity: .8; }
@@ -140,7 +165,8 @@ body.sr-full .sr-rp { position: fixed; left: 50%; bottom: max(8px, env(safe-area
 @keyframes bb-ring { 0% { transform: scale(.72); opacity: 1; } 100% { transform: scale(1.75); opacity: 0; border-width: 1px; } }
 @keyframes bb-spray { 0% { transform: rotate(var(--a)) translateX(calc(var(--d) * 0.25)) scale(1); opacity: 1; } 100% { transform: rotate(var(--a)) translateX(calc(var(--d) * var(--r, 1))) scale(.25); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-	.bb-orb, .bb-cell.b-bubble::after, .bb-cell.is-new, .bb-cell.is-fell, .bb-cell.is-blast .bb-orb, .bb-cell.is-path.is-end .bb-orb, .bb-orb.ed-polychrome > .bb-poly, .bb-orb > .bb-film { animation: none; }
+	.bb-orb, .bb-cell.b-bubble::after, .bb-cell.is-new, .bb-cell.is-fell, .bb-cell.is-blast .bb-orb, .bb-cell.is-path.is-end .bb-orb, .bb-orb.ed-polychrome > .bb-poly, .bb-orb > .bb-film, .bb-spk::before, .bb-spk::after { animation: none; }
+	.bb-spk::before, .bb-spk::after { transform: scale(.8) rotate(45deg); opacity: .9; }
 	.bb-cell.is-path .bb-orb, .bb-cell.is-pick .bb-orb { transform: none; } .bb-burst { display: none; }
 }
 .bb-board.has-item[data-item="bomb"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='4' y='30' font-size='28'%3E%F0%9F%92%A3%3C/text%3E%3C/svg%3E") 18 18, crosshair; }

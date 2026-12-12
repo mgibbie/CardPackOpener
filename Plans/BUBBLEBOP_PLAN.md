@@ -388,8 +388,12 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
 - The bubbles (owner, 2026-12-12: "from a random web game demo to a triple A game"): each a glossy sphere in its suit's
   colour (hearts red, diamonds orange, spades blue, clubs green), lit from the top left, with a soap film at its edge, a
   shadow on the table, and a gentle float out of step with its neighbours. Gold, Steel, Glass, Stone and Wild are its
-  material; Bonus, Mult and Lucky a ring round it; each named on a tag. Foil and Holo a moving sheen, Polychrome a turning
-  rainbow rim; a seal a gem on its rim. A bubble in the path rises and glows its own colour; **nothing round the path
+  material; Bonus, Mult and Lucky a ring round it; each named on a tag. An edition is plain to see (owner, 2026-12-12: "the
+  holo/foil/polychrome effects don't seem to be noticeable") and is **Micatro's own shader** (same day: "Can you use the
+  same shaders on them from Micatro?"): `micatro/js/ui/gl.js` CardFX runs its foil, holo or polychrome pass over the
+  bubble's body into a canvas under its gloss and rank, each frame (table.js `edAttach`). Without WebGL, CSS stand-ins: a
+  silver-blue sheen, a drifting rainbow, a flowing rainbow with a turning rim (`bubblebop_editions_look_test` measures it). A
+  seal a gem on its rim. A bubble in the path rises and glows its own colour; **nothing round the path
   lights up** (owner, 2026-12-12: "I don't like the bubbles around the selected bubble lighting up"). A popped or bombed
   bubble bursts (a flash, a ring, a spray of drops) and its card comes out of the burst. Reduced motion: no movement.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
