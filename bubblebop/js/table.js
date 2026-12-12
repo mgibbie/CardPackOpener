@@ -349,7 +349,7 @@ function afterOverlay() {
 /** THE INVENTORY'S OFFERS (Bubblebop's own, beside Micatro's shop): one item for the next blind, or one to keep. */
 function drawShopItems(V) {
 	shopEl.innerHTML = '';
-	shopEl.appendChild(h('div', 'bb-shopitems-l', 'Items'));
+	shopEl.appendChild(h('div', 'bb-shopitems-l', 'Inventory'));
 	const can = ctx.canPlay() && !board.locked;
 	V.shop.forEach((o, i) => {
 		const it = o.item ? itemOf(V, o.item) : null;
@@ -368,7 +368,13 @@ function drawShopItems(V) {
 	shopEl.classList.toggle('is-col', board.mode === 'landscape');
 	if (board.mode === 'landscape') Object.assign(shopEl.style, { left: (ov.w + 14) + 'px', top: '30px', width: (board.W - 16 - ov.x - ov.w - 14) + 'px', bottom: '' });
 	else { const y = Math.min(120 + board.ch + 120 + board.ch + 76, ov.h - 70); Object.assign(shopEl.style, { left: '10px', top: y + 'px', width: (ov.w - 20) + 'px', bottom: '' }); }
+	shopEl.style.scale = '';
 	board.overlay.appendChild(shopEl);
+	// (the column stops above the deck's pile, which it used to cover: higher up, and smaller if it must be)
+	if (board.mode === 'landscape') {
+		const room = R.deck.y - board.ch / 2 - ov.y - 12, h = shopEl.offsetHeight;
+		if (30 + h > room) { const k = Math.min(1, room / h); shopEl.style.top = Math.max(0, room - h * k) + 'px'; shopEl.style.transformOrigin = 'center top'; if (k < 1) shopEl.style.scale = String(k); }
+	}
 }
 
 function cardData(c) {
@@ -427,9 +433,10 @@ function drawControls(V) {
 		return;
 	}
 	const popB = big('Pop<br>Hand', 'blue b-pop', pop); popB.disabled = !(pv && pv.ok);
-	// (owner, 2026-12-11: "Bomb & magnet are both items": every item is a button of the Items box)
+	// (owner, 2026-12-11: "Bomb & magnet are both items": every item is a button of the Inventory box)
 	const box = h('div', 'sortbox bb-inv'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Inventory');
-	box.appendChild(h('div', 'sort-l', 'Items'));
+	// (owner, 2026-12-12: called the Inventory, not Items: the Pokermon mod has an Item type of consumable)
+	box.appendChild(h('div', 'sort-l', 'Inventory'));
 	const row = h('div', 'sort-b');
 	for (const it of V.items || []) {
 		const on = tool === it.id;
@@ -452,7 +459,9 @@ function paint() {
 	const spare = new Set(pv && pv.ok && pv.spare ? pv.spare.map((c) => c[0] + ',' + c[1]) : []);
 	const keys = boardKeys() && (ctx.usedKeys || false);
 	const blast = tool === 'bomb' ? (keys ? cursor : hover) : null;
+	drawLink();
 	for (const b of bubblesEl.children) {
+		if (!b.classList.contains('bb-cell')) continue;
 		const c = [+b.dataset.x, +b.dataset.y], k = inPath(c);
 		b.classList.toggle('is-path', k >= 0); b.classList.toggle('is-end', k >= 0 && k === path.length - 1);
 		b.classList.toggle('is-ring', ring.has(c[0] + ',' + c[1]));
@@ -470,6 +479,18 @@ function paint() {
 	const up = ctlEl.querySelector('.b-usepick'); if (up && cardPick) up.disabled = picks.length < cardPick.min || picks.length > cardPick.max;
 	showPreview();
 }
+/**
+ * THE PATH'S LINE: the chain drawn joins its bubbles, one to the next, under them (it shows in the gaps, longest on a
+ * diagonal), so a path that turns or crosses diagonally reads at a glance. One SVG in the board, in cells (square).
+ */
+function drawLink() {
+	let svg = bubblesEl.querySelector(':scope > .bb-link');
+	if (!svg) { svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'bb-link'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); bubblesEl.prepend(svg); }
+	const pts = bubblesEl.classList.contains('is-row') || tool ? [] : path.map((c) => `${c[0] + 0.5},${H - 1 - c[1] + 0.5}`);
+	svg.innerHTML = pts.length < 2 ? '' : `<polyline class="bb-link-o" points="${pts.join(' ')}"/><polyline class="bb-link-i" points="${pts.join(' ')}"/>`;
+	svg.dataset.n = pts.length < 2 ? 0 : pts.length;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
 function say(V) {
 	if (tool === 'card' && cardPick) return `${esc(cardPick.name)}: pick ${cardPick.min === cardPick.max ? cardPick.max : '1 to ' + cardPick.max} ${cardPick.max === 1 ? 'bubble' : 'bubbles'}`;
 	if (V.phase !== 'play' || !mine()) return '';
