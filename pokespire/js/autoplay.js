@@ -52,3 +52,36 @@ export function playOut(S, maxActions = 600) {
 	}
 	return { S, actions };
 }
+
+/**
+ * A plain player for a whole run (pokespire/js/run.js): fights with choose(), catches while the team has room, takes the
+ * first card offered, equips what it finds, heals at a Pokemon Center when hurt, and otherwise picks at random (from r,
+ * a function giving numbers in [0, 1), so a run plays the same way each time).
+ */
+export function chooseRun(R, legalRun, r) {
+	const L = legalRun(R);
+	const any = (t) => L.filter((a) => a.t === t);
+	const one = (list) => list[Math.floor(r() * list.length)];
+	switch (R.phase) {
+		case 'combat': return { t: 'fight', a: choose(R.combat) };
+		case 'starter': return one(L);
+		case 'map': {
+			const eq = any('equip').find((a) => !R.team[a.m].item);
+			return eq || one(any('go'));
+		}
+		case 'reward': {
+			const eq = any('equip').find((a) => !R.team[a.m].item);
+			if (eq) return eq;
+			if (any('takeItem').length) return any('takeItem')[0];
+			const c = any('catch').filter((a) => a.release == null);
+			if (c.length && r() < 0.6) return c[0];
+			if (any('take').length) return any('take')[0];
+			return { t: 'done' };
+		}
+		case 'rest': return R.team.some((m) => m.hp < m.maxHp * 0.7) || !any('forget').length ? { t: 'heal' } : one(any('forget'));
+		case 'shop': { const b = any('buy'); return b.length && r() < 0.7 ? one(b) : { t: 'leave' }; }
+		case 'event': return one(L);
+		case 'grass': { const c = any('catch').filter((a) => a.release == null); return c.length ? c[0] : { t: 'leave' }; }
+	}
+	return L[0];
+}

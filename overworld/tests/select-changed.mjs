@@ -86,7 +86,7 @@ export const LANES = [
 	{ name: 'deepvein', paths: /^deepvein\/|^site\/solorun\./, suites: /^deepvein_/, smoke: ['deepvein_engine_test.mjs', 'deepvein_ui_test.mjs'] },
 	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine and drawn on Micatro's table: owner, 2026-12-11)
 	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
-// Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the combat engine and the monsters so far)
+// Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the combat engine, the monsters and the run so far)
 { name: 'pokespire', paths: /^pokespire\/|^tools\/pokespire/, suites: /^pokespire_/, smoke: ['pokespire_cards_test.mjs', 'pokespire_combat_test.mjs', 'pokespire_monsters_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
 	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },

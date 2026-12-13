@@ -14,7 +14,7 @@ import { CHART } from '../../overworld/rules/tables.js';
 export const BASIC_CARDS = [
 	{ id: 'guard', name: 'Guard', type: 'Normal', kind: 'skill', cost: 1, target: 'self', fx: [{ op: 'block', n: 5 }], from: 'basic', cat: 'Status', tags: [], text: 'Gain 5 Block.' },
 ];
-export const COMBAT_REV = 2;   // 2: Guard, sudden death
+export const COMBAT_REV = 3;   // 2: Guard, sudden death; 3: held items' effects, status berries
 /** From the end of this round, every Pokemon loses 2 HP, then 4, 6, ... each round (the enemies first). */
 export const SUDDEN_DEATH = 20;
 export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS].map((c) => [c.id, c]));
@@ -64,7 +64,8 @@ export function typeEff(type, defTypes, opt = {}) {
 /**
  * opts: { seed, kind: 'normal'|'elite'|'boss', you: [unit], foe: [unit] }
  * unit: { species, name, types, maxHp, hp?, deck: [card ids], ability?, powers?: [ability ids], item?, rank? }
- * item: { id, name, berry?, when?: 'half'|'quarter'|'status', fx?: [...], heavy?, type? }
+ * item: { id, name, berry?, when?: 'half'|'quarter'|'status', cures?: [conds], fx?: [...], passive?: [...], triggers?: [...], heavy?, type? }
+ *   (passive / triggers: the ability cards' words, in play while it is held: pokespire/js/items.js)
  */
 export function newCombat(opts) {
 	const S = {
@@ -106,10 +107,21 @@ function suppressed(S, u) {
 	return S.units.some((o) => enemies(o, u) && !o.fainted && !o.gone && o.ab.some((id) => ((cardOf(id) || {}).passive || []).some((p) => p.mod === 'suppressAbilities')));
 }
 /** The ability cards in play on u (none while an enemy's Neutralizing Gas is in play, or an attacker's Mold Breaker). */
-function abil(S, u, ignore) {
+function abilOnly(S, u, ignore) {
 	if (ignore || u.fainted) return [];
 	if (suppressed(S, u)) return u.ab.map(cardOf).filter((c) => c && (c.passive || []).some((p) => p.mod === 'suppressAbilities'));
 	return u.ab.map(cardOf).filter(Boolean);
+}
+/** u's held item, when it has passive effects or triggers, as a card in play (Leftovers, Choice Band...). Embargo, Magic
+ * Room and Klutz turn it off; Neutralizing Gas and Mold Breaker don't (they stop abilities, not items). */
+function heldCard(S, u) {
+	const it = u.item;
+	if (!it || u.fainted || !(it.passive || it.triggers) || u.c.embargo > 0 || S.field.rooms.magicroom > 0) return [];
+	if (abilOnly(S, u).some((c) => (c.passive || []).some((p) => p.mod === 'noItems'))) return [];
+	return [{ id: 'item:' + it.id, name: it.name, kind: 'power', passive: it.passive || [], triggers: it.triggers || [] }];
+}
+function abil(S, u, ignore) {
+	return [...abilOnly(S, u, ignore), ...heldCard(S, u)];
 }
 const teamHas = (S, u, what) => arr(what).some((w) => standing(S, u.side).some((x) => x.species === w || x.ab.includes(w)));
 const field = (S) => (S.units.some((u) => !u.fainted && !u.gone && abil(S, u).some((c) => (c.passive || []).some((p) => p.mod === 'noWeather'))) ? null : S.field.weather);
@@ -311,6 +323,8 @@ function addCond(S, ctx, t, cond, n, f = {}) {
 	const by = !src ? 'none' : fromEnemy ? 'enemy' : src === t ? 'self' : 'ally';
 	fire(S, t, 'statusApplied', { src, cond, n, by, card: ctx.card });
 	if (src && fromEnemy) fire(S, src, 'statusApplied', { src: t, cond, n, by: 'you', card: ctx.card, onOther: true });
+	// a status berry (Lum, Cheri, ...) is eaten as soon as the status it cures lands
+	if (n > 0 && t.item && t.item.berry && t.item.when === 'status' && (t.item.cures || [...STATUS, 'confusion']).includes(cond) && !itemsOff(S, t)) useItem(S, t);
 	if (cond === 'sleep' && t.side === 'foe' && t.intent) t.intent.asleep = true;
 	return true;
 }
