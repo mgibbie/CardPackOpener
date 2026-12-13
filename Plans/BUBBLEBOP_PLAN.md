@@ -408,6 +408,13 @@ jokers. I need to be able to re order them & sell them. I need a whole shop scen
   begins a run with Pokermon's own `unlimited_energy` option: no Energy limit, and Energy Search and Energy Research never
   offered (their `in_pool`, as in Micatro). Rules revision 17; the record's switches carry it (bit 8). Test:
   `bubblebop_energy_test`.
+- **The joker audit** (owner, 2026-12-12: "make sure all the jokers work correctly in Bubblebop ... no part of their effects are
+  failing"): `tools/bubblebop_joker_audit.mjs` holds each joker through runs of Micatro and of Bubblebop and reports what acts in
+  Micatro and never on the board; each lead is checked by hand (Plans/BUBBLEBOP_JOKER_AUDIT.md). Rulings, rules revision 18:
+  the round's first deal is read from the board's **bottom row of 7** (Castform's forecast and the weather readers: the whole
+  board would always be Sunny); **Magmar**: the round's first Bomb destroys its centre bubble and Magmar gains its Mult;
+  **Seviper**: a chain of exactly 3 or a Bomb in a corner gives +1 chain length; **Shedinja**: only the bubbles beside the chain,
+  side by side, are held for it. Cards drawn stay as ruled (only bubbles that drop in). Test: `bubblebop_joker_audit_test`.
 - A path drawn is joined bubble to bubble by a line under the bubbles (white edged in blue; it shows in the gaps, longest
   on a diagonal).
 - The inventory's own shop offers (an item for the next blind, one to keep) sit beside the shop panel, above the deck's
