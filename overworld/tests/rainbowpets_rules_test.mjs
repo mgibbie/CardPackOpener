@@ -267,11 +267,17 @@ const act = (S, s, a) => R.act(S, s, a);
 		act(S, 'a', { t: 'move', pet: 'a0' });
 		return S;
 	};
+	// (rules rev 9, the owner: "You lose when you start a turn with no pets in play or extra pets")
 	const S = last();
-	A(R.whereIs(S, 'b0').zone === 'canvas' && !R.whereIs(S, 'b0').top && S.over && S.over.winner === 'a' && S.over.how === 'covered' && R.playerOf(S, 'b').out, 'Ann covers Bo\'s last Pet on the Canvas: Bo has no Pets in play and no Extra Pets, so he is out at once and Ann wins', S.over);
+	A(R.whereIs(S, 'b0').zone === 'canvas' && !R.whereIs(S, 'b0').top && !S.over && !R.playerOf(S, 'b').out, 'rev 9: Ann covers Bo\'s last Pet on the Canvas: Bo is not out yet (it is checked when his turn starts)', S.over);
+	act(S, 'a', { t: 'pass' });
+	A(S.over && S.over.winner === 'a' && S.over.how === 'covered' && R.playerOf(S, 'b').out, 'Bo starts his turn with no Pets in play and no Extra Pets: he is out, and Ann wins', S.over);
 	A(S.log.some((e) => e.t === 'out' && e.seat === 'b' && e.why === 'covered'), 'the log says why: no Pets in play');
 	const X = last(undefined, true);
-	A(!X.over && !R.playerOf(X, 'b').out && R.playerOf(X, 'b').extra.length === 1, 'with an Extra Pet left to bring in, Bo plays on (the owner: Extra Pets keep you in)', X.over);
+	act(X, 'a', { t: 'pass' });
+	A(!X.over && !R.playerOf(X, 'b').out && R.playerOf(X, 'b').extra.length === 1 && R.toAct(X) === 'b', 'with an Extra Pet left to bring in, Bo starts his turn and plays on (Extra Pets keep you in)', X.over);
+	const E8 = last(8);
+	A(E8.over && E8.over.winner === 'a' && E8.over.how === 'covered', 'a match begun on rules rev 8 checks at once, as it did', E8.over);
 	const O = last(7);
 	A(!O.over && !R.playerOf(O, 'b').out, 'a match begun on rules rev 7 plays as it did: a covered last Pet does not put its painter out', O.over);
 }
