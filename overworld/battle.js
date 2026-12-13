@@ -1934,6 +1934,8 @@ export class Battle {
 		if (phys && (uAb === 'hugepower' || uAb === 'purepower')) A *= 2;
 		if (phys && uAb === 'hustle') A = Math.floor(A * 1.5);
 		if (phys && tAb === 'marvelscale' && target.status) D = Math.floor(D * 1.5);
+		// GRASS PELT: Defense x1.5 in Grassy Terrain (tables.js listed it, nothing applied it: battle_grass_pelt_test.mjs)
+		if (phys && tAb === 'grasspelt' && a.terrain && a.terrain.kind === 'grassy') D = Math.floor(D * 1.5);
 		// alt-stat damage: a few moves measure against a different stat than the
 		// category implies. Applied AFTER the atk-modifying abilities above, so
 		// e.g. Huge Power doesn't touch Body Press (it uses Defense, not Attack).
