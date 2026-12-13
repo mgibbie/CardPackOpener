@@ -4,7 +4,8 @@
 //
 // The owner's rulings (2026-12-13):
 //   - the main game is a series of randomly generated node maps, as in the genre, set in a randomly generated REGION;
-//     (the canon regions' story campaigns, with only that region's Pokemon, are a separate mode: stage 4);
+//     (the canon regions' story campaigns, with only that region's Pokemon, are a separate mode: newRun({ campaign }),
+//     pokespire/js/campaigns.js: 8 shorter maps, one per Gym in canon order, then the League; losing ends one too);
 //   - a run is 4 maps: 3, each ending at a Gym Leader, then the League (the Elite Four, then the Champion);
 //   - you pick your first Pokemon from 3 random ones; a random region may hold any of the game's 1,778 species;
 //   - you catch more (up to 3) BOTH after beating a wild Pokemon (instead of a card) AND at tall-grass nodes;
@@ -16,8 +17,9 @@ import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
+import { CAMPAIGNS, DEX, FORMS, STORY } from './campaigns.js';
 
-export const RUN_REV = 1;
+export const RUN_REV = 2;   // 2: story campaigns
 export const TEAM_MAX = 3;
 /** The 4 maps: levels from the first floor to the last, and how each ends. */
 export const ACTS = [
@@ -26,6 +28,11 @@ export const ACTS = [
 	{ floors: 15, lv: [30, 44], end: 'gym' },
 	{ league: true, lv: [46, 52], end: 'champion' },
 ];
+/** A story campaign's 9 maps: 8 of 8 floors, one per Gym, then the League. */
+export const CAMPAIGN_ACTS = [...Array.from({ length: 8 }, (_, i) => ({ floors: 8, lv: [5 + 6 * i, 11 + 6 * i], end: 'gym' })), { league: true, lv: [54, 60], end: 'champion' }];
+/** The maps of this run (a random region's 4, or a campaign's 9). */
+export const actsOf = (R) => (R.campaign ? CAMPAIGN_ACTS : ACTS);
+const lastAct = (R) => actsOf(R).length - 1;
 export const MAP_W = 7, MAP_PATHS = 6;
 /** What a map node can be, and the odds of each on a free floor (the genre's mix). */
 export const NODE_ODDS = { fight: 0.45, event: 0.2, elite: 0.1, rest: 0.1, grass: 0.09, shop: 0.06 };
@@ -85,10 +92,32 @@ function makeRegion(R) {
 	};
 }
 
+/** Is this species one of this region's own (by its National Dex number, or its regional form)? */
+export function fromRegion(id, region) {
+	const s = SPECIES[id], [a, b] = DEX[region];
+	if (!s || !(s.d > 0)) return false;
+	const form = id.match(/_(alola|galar|hisui|paldea)/);
+	if (form) return FORMS[region] === '_' + form[1];
+	return s.d >= a && s.d <= b;
+}
+/** A canon region, as a run's region: its Gyms in order, its Elite Four and Champion, and only its own Pokemon. */
+function campaignRegion(id) {
+	const C = CAMPAIGNS[id];
+	return {
+		name: C.name, campaign: id,
+		towns: C.gyms.map((g) => g.town),
+		gyms: C.gyms.map((g) => ({ type: g.type, leader: g.name, town: g.town, team: g.team.slice() })),
+		e4: C.e4.map((e) => ({ type: e.type, name: e.name, team: e.team.slice() })),
+		champion: C.champion.name, championTeam: C.champion.team.slice(),
+		rival: C.rival.name, villain: C.villain.name,
+		pool: IDS.filter((x) => fromRegion(x, id) && !isLegendary(x)),
+	};
+}
+
 // ---------------------------------------------------------------- the maps
 const crosses = (edges, a, b) => edges.some(([x, y]) => (a < x && b > y) || (a > x && b < y));
 function makeMap(R, act) {
-	const A = ACTS[act];
+	const A = actsOf(R)[act];
 	if (A.league) {
 		const plan = [['shop', 'rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest'], ['e4'], ['rest', 'shop'], ['champion']];
 		const rows = plan.map((types, r) => types.map((type, i) => ({ r, c: types.length === 1 ? 3 : 2 + 2 * i, type, next: [] })));
@@ -117,14 +146,18 @@ function makeMap(R, act) {
 	for (let r = 0; r < F; r++) rows.push([...on[r]].sort((a, b) => a - b).map((c) => ({ r, c, type: null, next: edges[r].filter(([a]) => a === c).map(([, b]) => b).sort((a, b) => a - b) })));
 	const parents = (n) => (n.r ? rows[n.r - 1].filter((p) => p.next.includes(n.c)) : []);
 	const SOLO = ['elite', 'rest', 'shop', 'grass'];
+	// (a 15-floor map: treasure on floor 9, no elite or Center before floor 6; a campaign's 8-floor map: floor 5, floor 4)
+	const treasureRow = F >= 15 ? 8 : Math.floor(F / 2), early = Math.min(5, Math.round(F / 3));
+	const story = R.campaign ? STORY[act] : null;
 	for (let r = 0; r < F; r++) for (const n of rows[r]) {
 		if (r === 0) { n.type = 'fight'; continue; }
 		if (r === F - 1) { n.type = 'rest'; continue; }
-		if (r === 8) { n.type = 'treasure'; continue; }
+		if (r === treasureRow) { n.type = 'treasure'; continue; }
+		if (r === STORY_ROW && story) { n.type = 'story'; continue; }
 		let t;
 		for (let k = 0; k < 20; k++) {
 			t = weighted(R, Object.entries(NODE_ODDS).map(([type, w]) => ({ type, w }))).type;
-			if ((t === 'elite' || t === 'rest') && r < 5) continue;
+			if ((t === 'elite' || t === 'rest') && r < early) continue;
 			if (t === 'rest' && r === F - 2) continue;
 			if (SOLO.includes(t) && parents(n).some((p) => p.type === t)) continue;
 			break;
@@ -135,6 +168,8 @@ function makeMap(R, act) {
 	for (const n of rows[F - 1]) n.next = [3];
 	return { rows };
 }
+/** The floor a campaign map's story fight (the rival, the villain team) stands on: every path crosses it. */
+export const STORY_ROW = 2;
 const nodeAt = (R, r, c) => (R.map.rows[r] || []).find((n) => n.c === c) || null;
 
 // ---------------------------------------------------------------- making a run
@@ -142,6 +177,13 @@ const nodeAt = (R, r, c) => (R.map.rows[r] || []).find((n) => n.c === c) || null
 export function newRun(opts = {}) {
 	const R = { rev: RUN_REV, seed: (opts.seed >>> 0) || 1, rng: (opts.seed >>> 0) || 1, phase: 'starter', act: 0, map: null, pos: null,
 		team: [], bag: [], relics: [], money: MONEY.start, removals: 0, badges: 0, floor: 0, pending: null, combat: null, node: null, log: [], stats: { fights: 0, caught: 0, wins: 0 } };
+	if (opts.campaign) {
+		if (!CAMPAIGNS[opts.campaign]) throw new Error('no campaign ' + opts.campaign);
+		R.campaign = opts.campaign;
+		R.region = campaignRegion(opts.campaign);
+		R.pending = { options: CAMPAIGNS[opts.campaign].starters.slice() };
+		return R;
+	}
 	R.region = makeRegion(R);
 	const firsts = IDS.filter((id) => stageOf(id) === 1 && !isFinal(id) && !isLegendary(id));
 	const options = [], types = new Set();
@@ -161,8 +203,8 @@ function member(id, level) {
 const say = (R, s) => { R.log.push(s); if (R.log.length > 40) R.log.shift(); };
 const standingTeam = (R) => R.team.filter((m) => m.hp > 0);
 /** The level of the enemies on this floor of this map. */
-export function levelAt(act, r) {
-	const A = ACTS[act], F = A.league ? 10 : A.floors;
+export function levelAt(act, r, R = null) {
+	const A = (R ? actsOf(R) : ACTS)[act], F = A.league ? 10 : A.floors;
 	return Math.round(A.lv[0] + ((A.lv[1] - A.lv[0]) * Math.min(r, F - 1)) / Math.max(1, F - 1));
 }
 
@@ -172,19 +214,19 @@ function startAct(R, act) {
 	R.pos = null;
 	R.phase = 'map';
 	R.pending = null;
-	say(R, act < 3 ? `Map ${act + 1}: the road to ${R.region.towns[act]}.` : 'The Pokémon League.');
+	say(R, act < lastAct(R) ? `Map ${act + 1}: the road to ${R.region.towns[act]}.` : 'The Pokémon League.');
 }
 
 // ---------------------------------------------------------------- the enemies
 function wildPool(R, act) {
-	const p = R.region.pool;
-	const ok = act === 0 ? p.filter((id) => stageOf(id) === 1) : act === 1 ? p.filter((id) => stageOf(id) <= 2) : act === 2 ? p : p.filter(isFinal);
+	const p = R.region.pool, f = act / lastAct(R);
+	const ok = act === lastAct(R) ? p.filter(isFinal) : f < 0.25 ? p.filter((id) => stageOf(id) === 1) : f < 0.5 ? p.filter((id) => stageOf(id) <= 2) : p;
 	return ok.length ? ok : p;
 }
 function strongPool(R, act, type) {
 	let p = R.region.pool.filter((id) => !type || SPECIES[id].t.includes(type));
-	if (p.length < 2 && type) p = IDS.filter((id) => SPECIES[id].t.includes(type) && !isLegendary(id));
-	const ok = act === 0 ? p.filter((id) => stageOf(id) >= 2 || isFinal(id)) : p.filter(isFinal);
+	if (p.length < 2 && type && !R.campaign) p = IDS.filter((id) => SPECIES[id].t.includes(type) && !isLegendary(id));
+	const ok = act / lastAct(R) < 0.25 ? p.filter((id) => stageOf(id) >= 2 || isFinal(id)) : p.filter(isFinal);
 	return ok.length ? ok : p;
 }
 /** Every attack your team has does nothing to this species (a Ghost against an all-Normal deck): a run's first fights skip it. */
@@ -204,22 +246,46 @@ function foesFor(R, type, level) {
 	}
 	if (type === 'elite') return { kind: 'elite', foes: [foe(pick(R, strongPool(R, act)), level + 2, 'elite')] };
 	if (type === 'gym') {
-		const g = R.region.gyms[act], p = strongPool(R, act, g.type), L = ACTS[act].lv[1] + 1;
+		const g = R.region.gyms[act], p = strongPool(R, act, g.type), L = actsOf(R)[act].lv[1] + 1;
+		if (g.team) {
+			// a canon Gym: its leader's own ace, then partners as the badges mount
+			const team = [foe(g.team[0], L, 'boss')];
+			if (act >= 2 && g.team[1]) team.push(foe(g.team[1], L - 2, act >= 5 ? 'elite' : 'normal'));
+			return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})` };
+		}
 		const team = [foe(pick(R, p), L, 'boss')];
 		if (act >= 1) team.push(foe(pick(R, p), L - 2, act >= 2 ? 'elite' : 'normal'));
 		return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})` };
 	}
 	if (type === 'e4') {
-		const e = R.region.e4[R.node.e4], p = strongPool(R, 3, e.type);
-		return { kind: 'elite', foes: [foe(pick(R, p), level + 1, 'elite'), foe(pick(R, p), level, 'elite')], who: `${e.name} of the Elite Four (${e.type})` };
+		const e = R.region.e4[R.node.e4], p = strongPool(R, act, e.type);
+		const [a, b] = e.team || [pick(R, p), pick(R, p)];
+		return { kind: 'elite', foes: [foe(a, level + 1, 'elite'), foe(b || a, level, 'elite')], who: `${e.name} of the Elite Four (${e.type})` };
 	}
 	if (type === 'champion') {
-		const p = R.region.pool.filter(isFinal), L = ACTS[3].lv[1] + 2;
-		return { kind: 'boss', foes: [foe(pick(R, p), L, 'boss'), foe(pick(R, p), L - 1, 'elite')], who: `Champion ${R.region.champion}` };
+		const p = R.region.pool.filter(isFinal), L = actsOf(R)[lastAct(R)].lv[1] + 2;
+		const t = R.region.championTeam || [pick(R, p), pick(R, p)];
+		return { kind: 'boss', foes: [foe(t[0], L, 'boss'), foe(t[1] || t[0], L - 1, 'elite')], who: `Champion ${R.region.champion}` };
+	}
+	if (type === 'story') {
+		const C = CAMPAIGNS[R.campaign], what = STORY[act];
+		if (what === 'rival') {
+			const lead = evolveTo(R.rivalStarter || C.starters[0], act <= 2 ? 1 : act <= 5 ? 2 : 3);
+			return { kind: 'elite', foes: [foe(lead, level + 1, 'elite'), foe(pick(R, C.rival.team), level - 1, 'normal')], who: `${C.rival.name}, your rival` };
+		}
+		if (what === 'villain') return { kind: 'elite', foes: [foe(pick(R, C.villain.grunts), level, 'normal'), foe(pick(R, C.villain.grunts), level, 'normal')], who: `${C.villain.name} grunts` };
+		const b = C.villain.boss;
+		return { kind: 'elite', foes: [foe(b.team[0], level + 2, 'elite'), foe(b.team[1] || b.team[0], level, 'normal')], who: `${b.name} of ${C.villain.name}` };
 	}
 	throw new Error('no fight for ' + type);
 }
 
+/** The species this one becomes by that stage (its first evolution each time), for a rival's growing starter. */
+function evolveTo(id, stage) {
+	let x = id;
+	while (stageOf(x) < stage) { const nx = (SPECIES[x].e || []).map(([t]) => t).find((t) => SPECIES[t]); if (!nx) break; x = nx; }
+	return x;
+}
 /** The relics R holds, as combat.js reads them (a key item by its id, a badge as it is). */
 const relicCards = (R) => R.relics.map((r) => (r.kind === 'key' ? KEY.get(r.id) : r)).filter(Boolean);
 const fx = (R, key) => runFx(relicCards(R), key);
@@ -258,7 +324,7 @@ function afterCombat(R) {
 
 /** One level (capped at the map's last level; an event's levels may pass it by up to 3). */
 function levelUp(R, m, over = 0, fainted = false) {
-	const cap = ACTS[R.act].lv[1] + (R.act === 3 ? 3 : 0) + over;
+	const cap = actsOf(R)[R.act].lv[1] + (R.act === lastAct(R) ? 3 : 0) + over;
 	if ((m.hp <= 0 && !fainted) || m.level >= cap) return;
 	m.level++;
 	const nm = hpFor(m.level, 'you');
@@ -300,7 +366,7 @@ function makeReward(R) {
 		rw.money = between(R, MONEY.fight) * (t === 'ambush' ? 1.5 : 1);
 		rw.cards = cardOffer(R, n, 0);
 		rw.catch = S.units.filter((u) => u.side === 'foe').map((u, i) => (u.gone ? null : R.fight.foes[i])).filter(Boolean);
-	} else if (t === 'elite') {
+	} else if (t === 'elite' || t === 'story') {
 		rw.money = between(R, MONEY.elite); rw.cards = cardOffer(R, n, 1); rw.item = itemDrop(R, { common: 5, uncommon: 4, rare: 1 });
 		if (rnd(R) < KEY_FROM_ELITE) rw.key = newKey(R);
 	} else if (t === 'gym') {
@@ -383,9 +449,9 @@ function enter(R, n) {
 	R.pos = { r: n.r, c: n.c };
 	R.floor = n.r;
 	R.node = { type: n.type, e4: n.e4 };
-	const L = levelAt(R.act, n.r);
+	const L = levelAt(R.act, n.r, R);
 	switch (n.type) {
-		case 'fight': case 'elite': case 'gym': case 'e4': case 'champion': startCombat(R, n.type, L); return;
+		case 'fight': case 'elite': case 'gym': case 'e4': case 'champion': case 'story': startCombat(R, n.type, L); return;
 		case 'rest': R.phase = 'rest'; R.pending = { rest: true }; return;
 		case 'shop': R.phase = 'shop'; R.pending = makeShop(R); return;
 		case 'event': R.phase = 'event'; R.pending = makeEvent(R); return;
@@ -501,7 +567,8 @@ export function actRun(R0, a) {
 		case 'starter': {
 			const id = P.options[a.i];
 			if (a.t !== 'pick' || !id) throw new Error('pick one of the 3');
-			R.team.push(member(id, ACTS[0].lv[0]));
+			R.team.push(member(id, actsOf(R)[0].lv[0]));
+			if (R.campaign) R.rivalStarter = CAMPAIGNS[R.campaign].starters[(a.i + 1) % 3];
 			say(R, `You chose ${SPECIES[id].n}!`);
 			startAct(R, 0);
 			return R;
@@ -561,7 +628,7 @@ export function actRun(R0, a) {
 			else if (o.do === 'heal') for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * o.pct));
 			else if (o.do === 'hurt') { if (lead) lead.hp = Math.max(1, lead.hp - o.n); }
 			else if (o.do === 'money') R.money += o.n;
-			else if (o.do === 'fight') { R.node = { type: 'ambush' }; startCombat(R, 'ambush', levelAt(R.act, R.floor)); return R; }
+			else if (o.do === 'fight') { R.node = { type: 'ambush' }; startCombat(R, 'ambush', levelAt(R.act, R.floor, R)); return R; }
 			toMap(R);
 			return R;
 		}
@@ -582,6 +649,7 @@ export function viewRun(R) {
 		next: R.phase === 'map' ? nextNodes(R).map((n) => n.c) : [],
 		team: R.team.map((m) => ({ species: m.species, name: m.name, types: m.types, level: m.level, hp: m.hp, maxHp: m.maxHp, deck: m.deck.slice(), ability: m.ability, item: m.item && m.item.id })),
 		pending: R.pending, fight: R.phase === 'combat' ? R.fight : null, combat: R.combat ? view(R.combat) : null, log: R.log.slice(-8),
-		starters: R.phase === 'starter' ? R.pending.options.map((id) => ({ species: id, name: SPECIES[id].n, types: SPECIES[id].t, deck: starterDeck(id, ACTS[0].lv[0]) })) : null,
+		starters: R.phase === 'starter' ? R.pending.options.map((id) => ({ species: id, name: SPECIES[id].n, types: SPECIES[id].t, deck: starterDeck(id, actsOf(R)[0].lv[0]) })) : null,
+		campaign: R.campaign || null, acts: actsOf(R).length,
 	};
 }

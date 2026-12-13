@@ -69,6 +69,15 @@ moves and abilities.
 | Held items | **Berries and the classic held items** (about 40; Pokespire's list, the owner may correct it). |
 | Relics | The owner: "Badges & Key Items can be like Relics": kept for the whole run and always on. |
 
+### Sixth round of rulings (2026-12-13, campaigns and the page: "Go for both")
+
+| Question | Ruling |
+|---|---|
+| A campaign's shape | **8 shorter maps** (8 floors each), one per Gym in the region's own order, then the League. |
+| Characters | **The canon names, types and aces**, with the **rival** and the **villain team** as elite fights on the way. |
+| Losing a campaign | **It ends**, as a run does: start over. |
+| Stars | **About 100 for a full run**: 2 for each fight won, 10 a Gym, 10 an Elite Four member, 30 the Champion. A campaign pays the same, plus **100 the first time** you become that region's Champion. The server replays the run's record before paying. |
+
 ## 3. Stage 0: the cards
 
 Each card is made by `tools/pokespire_gen_cards.mjs` from:
@@ -298,12 +307,40 @@ play on every one of your Pokémon in every fight, or changes the run itself.
 A plain player (`chooseRun` in `pokespire/js/autoplay.js`) wins about a quarter of its runs. Most of its losses come on
 map 2, the first map with two wild Pokémon at once.
 
-## 7. Later stages
+## 7. Stage 4: the story campaigns (`pokespire/js/campaigns.js`, built 2026-12-13)
+
+`newRun({ seed, campaign: 'kanto' })` plays a canon region instead of a random one: Kanto, Johto, Hoenn, Sinnoh, Unova,
+Kalos, Alola, Galar or Paldea. `overworld/tests/pokespire_campaign_test.mjs` plays 2 whole campaigns of each.
+
+- **Only the region's Pokémon.** A region's Pokémon are its National Dex numbers (Kanto 1-151 ... Paldea 906-1025) and
+  its own forms (Alolan, Galarian, Hisuian for Sinnoh, Paldean). Every wild Pokémon, every catch and every trainer's
+  Pokémon is one of them; legendaries are never wild.
+- **The owner's rule wins over the canon.** Where a canon ace is from another region, one of the region's own Pokémon of
+  that type stands in. Johto's Falkner leads with Noctowl, not Pidgeotto, and Johto's Champion Lance with Kingdra.
+- **The maps.** 8 maps of 8 floors, levels 5-11 on the first up to 47-53 on the eighth, then the League at 54-60. A map
+  has treasure on floor 5, and no elite or Pokémon Center before floor 4.
+- **The Gyms**, in canon order with the canon leaders:
+  - the leader's own ace, with a partner from the third Gym (an elite one from the sixth);
+  - the badge is the relic, as in a run;
+  - Alola's trial captains and kahunas stand in for its Gyms, and Galar's Champion Cup finalists for its Elite Four.
+- **The League.** The canon Elite Four with their aces, then the canon Champion.
+- **The story**, on floor 3, which every path crosses:
+  - **the rival** on maps 2, 4 and 7, leading with the starter that beats yours and evolving as the badges mount;
+  - **the villain team's grunts** on maps 3 and 5 (Team Rocket, Aqua, Galactic, Plasma, Flare, Skull, Macro Cosmos,
+    Team Star);
+  - **its boss** on map 6.
+  - These are elite fights, with an elite's reward.
+- **Your first Pokémon** is one of the region's starter trio.
+- **Losing** ends the campaign, as it ends a run.
+
+A plain player wins about 28% of campaigns.
+
+## 8. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
 3. ~~The run~~ (stage 3, section 6).
-4. The canon regions' story campaigns: only that region's Pokémon (fifth round of rulings).
+4. ~~The canon regions' story campaigns~~ (stage 4, section 7).
 5. The page and the house rules (`Plans/NEW_GAME_RULES.md`):
    - the Balatro/Micatro look and sounds;
    - keyboard, controller and touch;
