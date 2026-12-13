@@ -17,7 +17,7 @@ import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
-import { CAMPAIGNS, DEX, FORMS, STORY } from './campaigns.js';
+import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
 export const RUN_REV = 2;   // 2: story campaigns
 export const TEAM_MAX = 3;
@@ -391,7 +391,8 @@ function endCombat(R) {
 	const every = fx(R, 'itemfinder');
 	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }
 	if (type === 'champion') { R.combat = null; R.phase = 'won'; R.badges++; say(R, `You beat Champion ${R.region.champion}! You are the Champion of ${R.region.name}.`); return; }
-	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); R.relics.push(b); say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned the ${b.name}.`); }
+	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); if (R.campaign && BADGES[R.campaign] && BADGES[R.campaign][R.act]) b.name = BADGES[R.campaign][R.act];   // (a canon region's own badge: the Boulder Badge)
+		R.relics.push(b); say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned the ${b.name}.`); }
 	R.pending = { reward: makeReward(R) };
 	if (S.reward && S.reward.none) R.pending.reward.cards = [];
 	R.combat = null;

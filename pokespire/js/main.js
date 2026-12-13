@@ -15,6 +15,8 @@ import * as Rec from './record.js';
 import * as SV from './save.js';
 import * as Stars from '/site/stars.js';
 import { CARD } from './combat.js';
+import { cardHTML, loadPainted } from './cardart.js';
+import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -197,7 +199,20 @@ function toast(s) { let t = document.getElementById('ps-toast'); if (!t) { t = h
 // ------------------------------------------------------------------ rendering
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const has = (L, a) => !!L && L.some((x) => same(x, a));
+/** The region's own colours on the page (themes.js): the menu keeps Pokespire's. */
+function paint(v) {
+	const th = v && v.region ? themeOf(v) : null, b = document.body.style;
+	const pal = th ? th.pal : ['#182824', '#3f6b5a', '#f4f0e0', '#ffb347'];
+	['--rg0', '--rg1', '--rg2', '--rg3'].forEach((k, i) => b.setProperty(k, pal[i]));
+	document.body.dataset.region = v && v.region ? (v.campaign || 'random') : 'menu';
+}
+/** A badge's picture: the game's own art for the regions that have it, else one drawn in its type's colour. */
+function badgeHTML(v, i, type) {
+	const art = v.campaign ? badgeArt(v.campaign, i) : null;
+	return art ? `<img class="ps-badge-art" src="${art}" alt="">` : badgeSVG(TYPE_COL[type] || '#c8a84a', isCrystal(v.campaign));
+}
 function render(v, L) {
+	paint(v);
 	stage.innerHTML = '';
 	const bn = h('div', 'ps-banner'); bn.id = 'ps-banner'; bn.hidden = true; stage.appendChild(bn);
 	if (!v) { if (MODE === 'normal') menuScreen(); else stage.appendChild(h('div', 'ps-wait', MODE === 'spectate' ? 'Waiting for ' + esc(SPECTATE) + '…' : 'Loading…')); banner(); if (pad) pad.refresh(true); return; }
@@ -225,20 +240,19 @@ function hud(v, L) {
 	}
 	top.appendChild(team);
 	const right = h('div', 'ps-purse');
-	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? '🏅' : '🔑'}</span>`).join('')}</div>`;
+	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : '🔑'}</span>`).join(''); })()}</div>`;
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') right.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
-	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `${r.kind === 'badge' ? '🏅' : '🔑'} <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : '🔑'}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
 	top.appendChild(right);
 	return top;
 }
 const hpBar = (hp, max) => `<div class="ps-hp"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div><span>${Math.max(0, hp)}/${max}</span></div>`;
 
 function cardEl(id, opt = {}) {
-	const c = CARD.get(id) || { name: id, cost: '?', type: 'Normal', kind: 'skill', text: '' };
-	const e = h('div', 'ps-card k-' + c.kind + (opt.cls ? ' ' + opt.cls : ''));
-	e.style.setProperty('--tc', TYPE_COL[c.type] || '#888');
-	e.innerHTML = `<div class="ps-chead"><span class="ps-cost">${opt.cost != null ? opt.cost : c.cost}</span><span class="ps-cname">${esc(c.name)}</span></div><div class="ps-ctype">${esc(c.type)} · ${esc(c.kind)}</div><div class="ps-ctext">${esc(c.text)}</div>${opt.foot ? `<div class="ps-cfoot">${opt.foot}</div>` : ''}`;
-	return e;
+	const c = CARD.get(id) || { id, name: id, cost: '?', type: 'Normal', kind: 'skill', text: '' };
+	const t = document.createElement('template');
+	t.innerHTML = cardHTML(c, opt);
+	return t.content.firstChild;
 }
 /** A card that is also a button (a hand card, a reward, a Mart card). */
 function cardBtn(id, fn, opt = {}) {
@@ -261,7 +275,7 @@ function menuScreen() {
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
 		list.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), 'grey wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
 	} else {
-		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; list.appendChild(btn(`${C.name} <span class="muted">· ${C.gyms.length} Gyms, the League</span>`, 'blue wide b-camp-' + id, () => newRun(id))); }
+		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`<b>${C.name}</b> <span class="ps-campsub">${esc(REGIONS[id].motto)}</span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); list.appendChild(b); }
 		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
 	}
 	box.appendChild(list);
@@ -297,62 +311,96 @@ function starterScreen(main, v, L) {
 	main.appendChild(row);
 }
 
-// ---- the map
+// ---- the map: the road this map crosses (its land behind the nodes), and the region's own map beside it
 function mapScreen(main, v, L) {
-	const rows = v.map || [];
-	const wrap = h('div', 'ps-map');
-	const n = rows.length;
-	const W = 7;
+	const rows = v.map || [], th = themeOf(v), stop = stopOf(v);
+	const wrap = h('div', 'ps-mapwrap');
+	const map = h('div', 'ps-map');
+	const n = rows.length, W = 7;
 	const pos = (r, c) => ({ x: ((c + 0.5) / W) * 100, y: 100 - ((r + 0.5) / n) * 100 });
 	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
 	for (const row of rows) for (const nd of row) for (const c of nd.next) { const a = pos(nd.r, nd.c), b = pos(nd.r + 1, c); svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`; }
 	svg += '</svg>';
-	wrap.innerHTML = svg;
+	map.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act) + '<div class="ps-mapveil"></div>' + svg;
 	const go = new Set(v.next || []);
 	const nextRow = v.pos ? v.pos.r + 1 : 0;
+	const league = v.act + 1 >= (v.acts || 4), gym = !league && v.region.gyms ? v.region.gyms[v.act] : null;
 	for (const row of rows) for (const nd of row) {
 		const p = pos(nd.r, nd.c);
 		const [icon, name] = NODE[nd.type] || ['·', nd.type];
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
 		const can = nd.r === nextRow && go.has(nd.c) && has(L, { t: 'go', c: nd.c });
-		const b = btn(icon, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
+		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
+		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
 		b.dataset.r = nd.r; b.dataset.c = nd.c;
-		wrap.appendChild(b);
+		map.appendChild(b);
 	}
+	wrap.appendChild(map);
+	// beside it: where you are in the region, and who waits at the end of this map
+	const side = h('div', 'ps-mapside');
+	const foe = league ? `<div class="ps-boss"><div class="ps-bossname">The Pokémon League</div><div class="muted">${(v.region.e4 || []).map((e) => esc(e.name)).join(', ')}</div><div>then Champion <b>${esc(v.region.champion || '')}</b></div></div>`
+		: gym ? `<div class="ps-boss"><span class="ps-bossbadge">${badgeHTML(v, v.act, gym.type)}</span><div><div class="muted">${esc(v.region.towns[v.act] || '')} Gym</div><div class="ps-bossname">${esc(gym.leader)}</div><div>${typeChip(gym.type)}</div></div></div>` : '';
+	side.innerHTML = `<div class="ps-place">${esc(stop.place)}</div><div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${regionMapSVG(v)}${foe}`;
+	wrap.appendChild(side);
 	main.appendChild(wrap);
-	const legend = h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((n) => n.type === k)).map(([, [i, nm]]) => `${i} ${nm}`).join(' · '));
-	main.appendChild(legend);
+	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([, [ic, nm]]) => `${ic} ${nm}`).join(' · ')));
 }
 
-// ---- a fight
+// ---- a fight: the Pokemon stand on the land the map crosses (a Gym: its arena, in its type's colour)
+let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
+function lastCardType(v) {
+	for (let k = (v.combat.log || []).length - 1; k >= 0; k--) { const m = /plays (.+)\.$/.exec(v.combat.log[k]); if (m) { for (const c of CARD.values()) if (c.name === m[1]) return c.type; return null; } }
+	return null;
+}
 function combatScreen(main, v, L) {
 	const C = v.combat;
 	if (!C) return;
-	const fight = v.fight || {};
-	if (fight.who) main.appendChild(h('div', 'ps-who', esc(fight.who)));
+	const fight = v.fight || {}, stop = stopOf(v);
+	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
+	const arena = h('div', 'ps-arena land-' + stop.land);
+	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
+	arena.appendChild(h('div', 'ps-who', fight.who ? esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
 	const yours = h('div', 'ps-side yours');
 	const mine = C.units.filter((u) => u.side === 'you');
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
+	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
+	const was = prevFight && prevFight.key === key ? prevFight : null;
+	const hitType = lastCardType(v);
+	const now = { key, round: C.round, units: {} };
 	for (const u of C.units) {
-		const e = h('div', 'ps-unit' + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
-		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
+		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0 };
+		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
+		e.dataset.uid = u.uid;
+		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
 		let intent = '';
 		if (u.side === 'foe' && u.intent && !u.fainted) {
 			const it = u.intent, tgt = C.units.find((x) => x.uid === it.target);
 			const dmg = (it.dmg || []).map((d) => `${d.n}${d.hits > 1 ? '×' + d.hits : ''}`).join(' + ');
-			intent = `<div class="ps-intent">${it.asleep ? '💤' : it.frozen ? '🧊' : it.kind === 'attack' ? '🗡️' : '✨'} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
+			intent = `<div class="ps-intent k-${esc(it.kind)}">${it.asleep ? '💤' : it.frozen ? '🧊' : it.kind === 'attack' ? '🗡️' : '✨'} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
 		}
 		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
-		e.innerHTML = `${intent}${img(u.species, u.side === 'you', 'ps-uspr')}<div class="ps-uname">${esc(u.name)}</div><div>${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}${u.block ? `<div class="ps-block">🛡 ${u.block}</div>` : ''}<div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">🎒 ${esc(u.item)}</div>` : ''}${energy}`;
-		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') { const s = btn('Show hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }); e.appendChild(s); }
+		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">🛡 ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">🎒 ${esc(u.item)}</div>` : ''}</div>`
+			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div>${img(u.species, u.side === 'you', 'ps-uspr')}</div>`;
+		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
+		const p = was && was.units[u.uid];
+		if (p) {
+			const mon = e.querySelector('.ps-mon');
+			if (u.hp < p.hp) { e.classList.add('fx-hit'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', TYPE_COL[hitType] || '#fff'); mon.appendChild(h('div', 'ps-float dmg', '-' + (p.hp - u.hp))); }
+			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); }
+			if (u.block > p.block) e.classList.add('fx-block');
+			if (u.fainted && !p.fainted) e.classList.add('fx-faint');
+			if (u.side === 'you' && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
+			if (u.side === 'foe' && !u.fainted && C.round > was.round) e.classList.add('fx-lunge');
+		} else if (!u.fainted) e.classList.add('fx-enter');
+		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') e.querySelector('.ps-plate').appendChild(btn('Hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }));
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
-	const field = h('div', 'ps-field');
-	field.appendChild(yours);
-	field.appendChild(foes);
-	main.appendChild(field);
+	prevFight = now;
+	arena.appendChild(yours);
+	arena.appendChild(foes);
+	main.appendChild(arena);
 	// the hand of the Pokemon picked
 	const u = mine.find((x) => x.uid === UI.sel);
 	const hand = h('div', 'ps-hand');
@@ -630,6 +678,7 @@ window.__pokespire = {
 async function boot() {
 	try { net = await import('./net.js'); } catch (e) { console.warn('pokespire: net unavailable', e); net = null; }
 	sfx.wire(document);
+	loadPainted().then((n) => { if (n && V) render(V, legalNow()); });   // (painted card art, when there is any: pokespire/art/index.json)
 	resize();
 	addEventListener('resize', resize);
 	if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);

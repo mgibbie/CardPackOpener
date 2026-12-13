@@ -115,16 +115,24 @@ try {
 		A(await waitFor(async () => (await phase()) === 'map', 5000), `[${name}] the map is shown`);
 		A(await page.evaluate(() => document.querySelectorAll('.ps-node').length > 20 && document.querySelectorAll('.ps-node.can').length >= 2 && !!document.querySelector('.ps-node.t-gym')), `[${name}] the node map: paths to choose from and the Gym at the top`);
 		await shot('3_map');
+		// the region's own look (themes.js): Kanto's colours, Viridian Forest behind the nodes, Kanto's map, Brock and his Boulder Badge
+		A(await page.evaluate(() => document.body.dataset.region === 'kanto' && getComputedStyle(document.body).getPropertyValue('--rg1').trim() === '#d63a3a' && !!document.querySelector('.ps-map svg.ps-backdrop.land-forest') && /Viridian Forest/.test(document.querySelector('.ps-place').textContent)), `[${name}] Kanto looks like Kanto: its red, and Viridian Forest on the road to Pewter City`);
+		A(await page.evaluate(() => { const m = document.querySelector('.ps-regionmap'), b = document.querySelector('.ps-boss'); return !!m && m.querySelectorAll('circle').length >= 9 && !!m.querySelector('.now') && /Brock/.test(b.textContent) && /Rock/.test(b.textContent); }), `[${name}] the region's map shows its Gym towns and where you are headed; the Gym ahead is Brock's (Rock)`);
+		A(await waitFor(() => page.evaluate(() => { const i = document.querySelector('.ps-node.t-gym img.ps-badge-art'); return !!i && /kanto_boulder.png$/.test(i.src) && i.naturalWidth > 0; }), 5000), `[${name}] the Gym node wears the game's own Boulder Badge art`);
 		// every enabled button is a move the rules take: the page can offer nothing else
 		A(await page.evaluate(() => { const L = window.__pokespire.legal(); const can = [...document.querySelectorAll('.ps-node:not(:disabled)')].map((e) => +e.dataset.c); return can.length > 0 && can.every((c) => L.some((a) => a.t === 'go' && a.c === c)); }), `[${name}] only the nodes the rules allow can be entered`);
 		A(await pick('.ps-node.can'), `[${name}] (${how}) enters a node`);
 		A(await waitFor(async () => (await phase()) === 'combat', 5000), `[${name}] a fight begins`);
 		await shot('4_fight');
-		A(await page.evaluate(() => !!document.querySelector('.ps-intent') && document.querySelectorAll('.ps-hand .ps-card').length === 5 && !!document.querySelector('.ps-energy')), `[${name}] the fight shows the enemy's intent, your 5 cards and your energy`);
+		A(await page.evaluate(() => { const a = document.querySelector('.ps-arena'); const u = [...a.querySelectorAll('.ps-unit')]; return !!a.querySelector('svg.ps-backdrop.land-forest') && u.length >= 2 && u.every((e) => e.querySelector('.ps-platform') && e.querySelector('img.ps-uspr') && e.querySelector('.ps-plate')) && getComputedStyle(a.querySelector('.ps-uspr')).imageRendering === 'pixelated'; }), `[${name}] the Pokémon stand on platforms in Viridian Forest (the game's own sprites, kept crisp)`);
+		A(await waitFor(() => page.evaluate(() => [...document.querySelectorAll('.ps-arena img.ps-uspr')].every((i) => i.complete && i.naturalWidth > 0)), 8000), `[${name}] their sprites load`);
+		A(await page.evaluate(() => { const c = document.querySelector('.ps-hand .pc-card'); const r = c.getBoundingClientRect(), a = c.querySelector('.pc-art').getBoundingClientRect(); return !!c.querySelector('.pc-cost') && !!c.querySelector('.pc-name') && !!c.querySelector('.pc-kind') && !!c.querySelector('.pc-sheen') && a.width > r.width * 0.7 && a.height > 20; }), `[${name}] a card in hand: its frame, its energy gem, its picture, its kind`);
+		A(await page.evaluate(() => !!document.querySelector('.ps-intent') && document.querySelectorAll('.ps-hand .pc-card').length === 5 && document.querySelectorAll('.ps-hand .pc-art svg, .ps-hand .pc-art img').length === 5 && !!document.querySelector('.ps-energy')), `[${name}] the fight shows the enemy's intent, your 5 cards and your energy`);
 		// play a card that needs no target choice, by this input alone
 		const before = await page.evaluate(() => window.__pokespire.record().acts.length);
 		A(await pick('.b-hand:not(:disabled)'), `[${name}] (${how}) plays a card`);
 		A(await waitFor(() => page.evaluate((b) => window.__pokespire.record().acts.length > b, before), 4000), `[${name}] the card was played (the record grew)`);
+		A(await page.evaluate(() => !!document.querySelector('.ps-unit.side-you.fx-lunge') || !!document.querySelector('.ps-unit.fx-hit .ps-float.dmg') || !!document.querySelector('.ps-unit.fx-block')), `[${name}] playing it is shown: the Pokémon lunges (a hit flashes with its damage, Block glows)`);
 		// end the turn: V / Y (or the button, by touch)
 		const round = (await view()).combat.round;
 		if (how === 'touch') await tap('.b-end'); else await press('context');

@@ -78,6 +78,17 @@ moves and abilities.
 | Losing a campaign | **It ends**, as a run does: start over. |
 | Stars | **About 100 for a full run**: 2 for each fight won, 10 a Gym, 10 an Elite Four member, 30 the Champion. A campaign pays the same, plus **100 the first time** you become that region's Champion. The server replays the run's record before paying. |
 
+### Seventh round of rulings (2026-12-13, the look)
+
+The owner: "I want this game to have really good graphics. The cards should look beautiful. The monsters too. I want
+each region to look meaningfully different in a flavorful & canonically correct way."
+
+| Question | Ruling |
+|---|---|
+| Card art | **Drawn in code now, painted later.** Every card gets a drawn picture; a painted image put in `pokespire/art/` replaces that card's drawing in the same frame. |
+| Monsters | **The game's own pixel sprites, staged well**: large and crisp, on a platform with a shadow, and animated. |
+| Regions | **Everything themed**: its own colours and trim, the land each road crosses, its own map with its Gym towns, its canon badges with the game's badge art. A random region gets a look made from its name. |
+
 ## 3. Stage 0: the cards
 
 Each card is made by `tools/pokespire_gen_cards.mjs` from:
@@ -366,14 +377,67 @@ waiver (`overworld/tests/game_rules_test.mjs`).
   a link to that move (`&t=`). The last 10 runs are kept on the device and listed in the site's replay library.
 - **Bets:** spectators may bet on a run until its second badge; becoming Champion wins.
 
-Not built yet: card art beyond the type colours, attack animations, music (none asked for), and a campaign's story
-text between fights.
+Not built yet: a campaign's story text between fights (the look is stage 6, section 9).
 
-## 9. Later stages
+## 9. Stage 6: the look (built 2026-12-13)
+
+`overworld/tests/pokespire_art_test.mjs` checks the drawings; `pokespire_ui_test.mjs` checks them on the page.
+
+**The cards** (`pokespire/js/cardart.js`, `css/card.css`; the gallery `/pokespire/cards.html` shows all of them).
+- **The frame:** the type's colours, a gold energy gem, the name bar, the picture in its window, a ribbon for Attack /
+  Skill / Power, the type and category, and the words on parchment.
+- **The picture** is drawn from what the move does, never from its name:
+  - a sky in the type's colours and the type's own motif behind it (flames, waves, leaves, bolts, crystals, webbing,
+    boulders, wisps, scales, gears, stars);
+  - a figure for the move: fangs for a biting move, a fist for a punch, rings for sound, slashes, a beam, an orb, a
+    shock wave for a move that hits every enemy, a shield, a heal, sun / rain / snow / sand, spikes, and a type's own
+    figure (a fireball, a lightning bolt, ice shards, a boulder, an eye);
+  - details placed from the card's id, so no two cards share a picture and a card always looks the same.
+- **Light:** a band of light sweeps a card that is pointed at; a card that costs 3 is foil and shimmers all the time.
+- **Painted art:** put `<id>.webp` (or .jpg / .png) in `pokespire/art/` and list it in `pokespire/art/index.json`
+  (`{ "cards": { "ember": "ember.webp" } }`). That card then shows the image instead of its drawing.
+
+**The monsters** (in `pokespire/js/main.js` and `css/pokespire.css`): the game's sprites, pixel-crisp, each on a
+platform in the land's colour with a shadow. Yours stand at the left (their back sprites), the enemies at the right, a
+name plate above each (HP, Block, conditions, item, energy) and the enemy's intent in a bubble. They breathe; a Pokémon
+lunges when it acts; a hit flashes and shakes it with a burst in the attack's type colour and the damage rising off it;
+a heal glows green; new Block rings the plate; a fainted Pokémon drops away.
+
+**The regions** (`pokespire/js/themes.js`). View only: nothing in it changes a run.
+
+| Region | Colours | The roads to its 8 Gyms, then its League |
+|---|---|---|
+| Kanto | red and cream | Viridian Forest, Mt. Moon, Vermilion Harbor, Celadon City, the Safari Zone, Silph Co., Cinnabar Island, Viridian City, the Indigo Plateau |
+| Johto | gold and silver | Sprout Tower, Union Cave, Ilex Forest, the Burned Tower, the Whirl Islands, Olivine Lighthouse, the Lake of Rage, the Ice Path, the Indigo Plateau |
+| Hoenn | sea green and orange | Petalburg Woods, Granite Cave, Mauville City, Mt. Chimney, Route 102, Route 119, the Mossdeep sea, the Cave of Origin, Ever Grande City |
+| Sinnoh | cold blue and platinum | Oreburgh Mine, Eterna Forest, Mt. Coronet, the Great Marsh, the Lost Tower, Iron Island, Route 217, Vista Lighthouse, the Pokémon League |
+| Unova | black, white and electric blue | the Dreamyard, Wellspring Cave, Skyarrow Bridge, the Desert Resort, the Driftveil Drawbridge, Chargestone Cave, Twist Mountain, the Tubeline Bridge, Victory Road |
+| Kalos | royal blue and gold | Santalune Forest, Glittering Cave, the Tower of Mastery, Azure Bay, Lumiose City, Route 14, Frost Cavern, Winding Woods, the Pokémon League |
+| Alola | teal and sunset orange | Verdant Cavern, Iki Town, Brooklet Hill, Wela Volcano Park, Lush Jungle, the Ruins of Life, Mount Hokulani, the abandoned Megamart, Mount Lanakila |
+| Galar | purple and crimson | Turffield, Hulbury, Motostoke, Route 6, Glimwood Tangle, Circhester, Spikemuth, Hammerlocke, Wyndon Stadium |
+| Paldea | scarlet and violet | the Cortondo olive groves, Artazon, Levincia, the Asado Desert, Medali, Montenevera, Alfornada, Glaseado Mountain, the Pokémon League |
+
+- **The land** each road crosses is its backdrop, behind the map's nodes and in its fights. There are 19: forest,
+  meadow, cave, sea, coast, city, city at night, volcano, snow, desert, marsh, mountain, autumn (with a pagoda),
+  rainforest, tropical beach, graveyard, castle, the League's hall, and the arena. A Gym, the Elite Four and the
+  Champion are fought in the arena, lit in that leader's type colour.
+- **The region's own map** sits beside the node map: its land in its sea, its Gym towns where they lie, a road
+  through them in order, gold for the ones won and a pulse on the one ahead, with the Gym Leader waiting there.
+- **Badges:** a Gym's relic carries its canon name (Kanto: Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano,
+  Earth; Alola's trials give Z-Crystals). Kanto, Johto, Hoenn and Sinnoh use the game's own badge art
+  (`overworld/fx/badges`); the other regions' badges are drawn in their type's colour.
+- **A random region** gets its colours, its lands and its map from its name, the same every time.
+- **The page** takes the region's colours: the background, the trim of the top bar, the map and the arena.
+
+Not built yet: painted card art (the slot is there), a moving attack effect for each move, weather drawn in the arena,
+trainer portraits for the Gym Leaders, and music (none asked for).
+
+## 10. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
 3. ~~The run~~ (stage 3, section 6).
 4. ~~The canon regions' story campaigns~~ (stage 4, section 7).
 5. ~~The page and the house rules~~ (stage 5, section 8).
-6. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
+6. ~~The look~~ (stage 6, section 9).
+7. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
