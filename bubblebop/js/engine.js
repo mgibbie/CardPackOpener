@@ -39,7 +39,7 @@
 //           { t: 'voucher', i }                  buy the shop's voucher i       { t: 'boss' }   reroll the boss (a voucher's)
 //           { t: 'take', i, cells? }             take card i of the open pack (a tarot: on `cells`)   { t: 'skip' }   leave the pack
 import { newRun, act as mAct, G, STATES, pokerInfo, calculate_context } from '../../micatro/js/engine/run.js';
-import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS } from '../../micatro/js/engine/core.js';
+import { CardArea, LOC, ease_dollars, level_up_hand, pseudoseed, pseudorandom, localize, P_CENTERS, card_eval_status_text, E_MANAGER } from '../../micatro/js/engine/core.js';
 import { registerMod, callHook } from '../../micatro/js/mods/registry.js';
 import * as BD from './board.js';
 import { describe, describeTag } from '../../micatro/js/engine/describe.js';
@@ -63,7 +63,18 @@ import { toView } from '../../micatro/js/engine/view.js';
 //      the "discard"; the shop sells an item for one blind or for the run
 //   9: VOUCHERS (stage 4, part 1): the shop's voucher is for sale; Director's Cut and Retcon reroll the boss; with
 //      Magic Trick the shop's card slots may hold a playing card
-export const RULES_REV = 17, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17;
+export const RULES_REV = 18, REV_MIN = 2, REV_PLANETS = 5, REV_TAROTS = 6, REV_SPECTRALS = 7, REV_ITEMS = 8, REV_VOUCHERS = 9, REV_TAGS = 10, REV_ROW = 11, REV_NO_HOUSE = 12, REV_PAGES = 13, REV_MODS = 14, REV_DECKS = 15, REV_FORESIGHT = 16, REV_ENERGY = 17, REV_AUDIT = 18;
+//  18: THE JOKER AUDIT'S RULINGS (owner, 2026-12-12; tools/bubblebop_joker_audit.mjs, Plans/BUBBLEBOP_JOKER_AUDIT.md):
+//      - THE FIRST DEAL: the jokers that read the round's first deal (Castform's forecast, the weather and terrain readers, the
+//        Paradox Pokemon that pay in them) read the board's BOTTOM ROW of 7, dealt at the blind's start, as the hand dealt (the
+//        owner, on the odds: the whole board would always forecast Sunny, red being half the deck; 7 bubbles give Micatro's odds).
+//        It is sent as a deal of no cards drawn, so the opening deal is still no "cards drawn" to the jokers that count draws.
+//      - MAGMAR: the round's first Bomb destroys its centre bubble for good and Magmar gains its Mult (Micatro: a first
+//        discard of exactly 1 card, which a Bomb never is).
+//      - SEVIPER: popping a chain of exactly 3, or dropping a Bomb in a corner, gives +1 chain length this round (Micatro: a
+//        played or discarded hand of exactly 3).
+//      - SHEDINJA (Pokermon+): its Wonder Guard and its money read only the bubbles beside the chain, side by side (not the
+//        whole ring: about a hand's worth).
 //  17: UNLIMITED ENERGY (owner, 2026-12-12: "Add the setting"): a run with Pokermon on may be begun with Pokermon's own
 //      Unlimited Energy option (Micatro's: no joker's Energy has a limit, and the two vouchers that raise the limit, Energy
 //      Search and Energy Research, are never offered). The record's switches say so (bit 8).
@@ -133,6 +144,32 @@ registerMod({
 			if (R.bomb && name === 'Burnt Joker' && context.pre_discard) {
 				if (G.GAME.current_round.discards_used <= 0 && !context.hook && R.bomb.best) level_up_hand(context.blueprint_card || card, R.bomb.best, null, 1);
 				return null;
+			}
+			// (from revision 18: the joker audit's rulings, Plans/BUBBLEBOP_JOKER_AUDIT.md)
+			const key = card.config.center.key;
+			if (R.rev >= REV_AUDIT && R.bomb && key === 'j_poke_magmar' && context.discard) {
+				// MAGMAR: the round's first Bomb destroys its centre bubble for good, and Magmar gains its Mult
+				if (context.blueprint || G.GAME.current_round.discards_used > 0 || context.other_card !== R.bomb.centre) return null;
+				card.ability.extra.mult += card.ability.extra.mult_mod;
+				card_eval_status_text(card, 'extra', null, null, null, { message: localize('k_upgrade_ex') });
+				return { remove: true };
+			}
+			if (R.rev >= REV_AUDIT && R.bomb && key === 'j_poke_seviper' && context.pre_discard) {
+				// SEVIPER: a Bomb dropped in a corner is the board's discard of 3 (a chain of exactly 3 is Micatro's own rule)
+				if (!R.bomb.corner) return null;
+				card_eval_status_text(context.blueprint_card || card, 'extra', null, null, null, { message: localize({ type: 'variable', key: 'a_handsize', vars: [card.ability.extra.h_size] }) });
+				G.hand.change_size(card.ability.extra.h_size);
+				G.GAME.round_resets.temp_handsize = (G.GAME.round_resets.temp_handsize || 0) + card.ability.extra.h_size;
+				return null;
+			}
+			if (R.rev >= REV_AUDIT && R.pop && key === 'j_sonfive_shedinja' && !context.blueprint) {
+				// SHEDINJA: only the bubbles beside the chain, side by side, are held for its Wonder Guard and its money
+				if (context.individual && !context.end_of_round && context.cardarea === G.hand && !R.pop.beside.includes(context.other_card)) return null;
+				if (context.cardarea === G.jokers && context.scoring_hand) {
+					const ranks = new Set(R.pop.beside.map((c) => c.get_id()));
+					card.ability.extra.money = card.ability.extra.money_mod * ranks.size;
+					return null;
+				}
 			}
 			if (R.bomb && name === 'Trading Card' && context.discard) {
 				if (context.blueprint || G.GAME.current_round.discards_used > 0 || context.other_card !== R.bomb.centre) return null;
@@ -293,7 +330,7 @@ export function modCatalog(id) {
 	if (!loaded.has(id)) return [];
 	const need = []; const visit = (x) => { const m = AVAILABLE.find((y) => y.id === x); if (!m || need.includes(x)) return; (m.requires || []).forEach(visit); need.push(x); }; visit(id);
 	newGame('catalog', RULES_REV, { mods: need });
-	const out = modCards(id).map((key) => { let d = null; try { d = describeCenter(key); } catch (e) { d = null; } const c = P_CENTERS[key]; return { key, name: (d && d.name) || c.name || key, set: c.set, text: OWN_TEXT[key] || glossary(plain((d && d.lines) || [])).text }; });
+	const out = modCards(id).map((key) => { let d = null; try { d = describeCenter(key); } catch (e) { d = null; } const c = P_CENTERS[key]; return { key, name: (d && d.name) || c.name || key, set: c.set, text: ownText(key, c.config && c.config.extra) || glossary(plain((d && d.lines) || [])).text }; });
 	R = null;
 	return out;
 }
@@ -449,6 +486,27 @@ function beginBlind() {
 	if (R.rev >= REV_ITEMS) { for (const id of Object.keys(ITEMS)) { const extra = R.once[id] | 0; if (id === 'bomb') G.GAME.current_round.discards_left += extra; else R.left[id] = (R.stock[id] | 0) + extra; } R.once = {}; }
 	R.bonus = { hands: 0, tools: 0 }; R.last = null; R.shop = null;
 	refill('deal');
+	if (R.rev >= REV_AUDIT && R.opts.mods.length) firstDeal();
+}
+/**
+ * THE ROUND'S FIRST DEAL (from revision 18; owner, 2026-12-12: "Bottom row (7)"). The jokers that read the cards dealt at the
+ * round's start (Pokermon's first_deal: Castform's forecast, the weather and terrain readers) are shown the board's bottom row
+ * as the hand dealt (the whole board would always forecast Sunny: red is half the deck). For a moment those 7 bubbles are in
+ * Micatro's hand, in its draw state, and the deal is sent with no cards drawn (so the
+ * jokers that count cards drawn count none: the owner's ruling, only bubbles that drop in are drawn). Then all go back.
+ */
+function firstDeal() {
+	const cards = []; for (let x = 0; x < BD.W; x++) { const c = cardOf(R.board[x][0]); if (c) cards.push(c); }
+	const was = G.STATE;
+	for (const c of cards) moveTo(c, G.hand);
+	G.STATE = STATES.DRAW_TO_HAND;
+	try { calculate_context({ hand_drawn: [] }); E_MANAGER.flush(); } catch (e) { /* a mod's own reading: never the board's undoing */ } finally {
+		G.STATE = was;
+		for (const c of cards) if (c.area === G.hand) moveTo(c, R.area);
+		// (a bubble a joker took away while it was read is gone from the board)
+		const lost = []; for (let x = 0; x < BD.W; x++) for (let y = 0; y < BD.H; y++) { const id = R.board[x][y]; if (id != null && cardOf(id) && cardOf(id).area !== R.area) lost.push({ x, y }); }
+		if (lost.length) { for (const p of lost) gone(BD.at(R.board, p)); BD.clear(R.board, lost); }
+	}
 }
 // A CHAIN LONGER THAN 5 (the jokers that raise the hand size raise the chain length: Juggler 6, Troubadour 7, Turtle
 // Bean 10). A poker hand is 5 cards: of a longer chain the BEST 5 are the played hand, and the other bubbles pop with
@@ -493,7 +551,7 @@ function doPop(a) {
 	// (with Splash, the spare bubbles of a long chain are played too, and score: `whole`)
 	const whole = spare.length > 0 && held('Splash').length > 0;
 	const besideCards = BD.ringBeside(R.board, path).map((c) => cardOf(BD.at(R.board, c)));
-	R.pop = { onBoard: R.byId.size, black: besideCards.every((c) => c.is_suit('Clubs', null, true) || c.is_suit('Spades', null, true)), five: whole ? played : null, all: chain.length };
+	R.pop = { beside: besideCards, onBoard: R.byId.size, black: besideCards.every((c) => c.is_suit('Clubs', null, true) || c.is_suit('Spades', null, true)), five: whole ? played : null, all: chain.length };
 	const lim = G.hand.config.highlighted_limit;
 	const back = () => { R.pop = null; G.hand.config.highlighted_limit = lim; unanchor(); for (const c of [...chain, ...ring]) if (c.area === G.hand || c.area === G.discard) moveTo(c, R.area); G.hand.unhighlight_all(); };
 	if (whole) G.hand.config.highlighted_limit = Math.max(lim, chain.length);
@@ -564,7 +622,7 @@ function doBomb(a) {
 	const lim = G.hand.config.highlighted_limit;
 	G.hand.config.highlighted_limit = Math.max(lim, cards.length);
 	const mid = BD.at(R.board, at);
-	R.bomb = { centre: mid != null ? cardOf(mid) : null, best: held('Burnt Joker').length && G.GAME.current_round.discards_used <= 0 ? bestHandOf(cards) : null };
+	R.bomb = { corner: (at.x === 0 || at.x === BD.W - 1) && (at.y === 0 || at.y === BD.H - 1), centre: mid != null ? cardOf(mid) : null, best: held('Burnt Joker').length && G.GAME.current_round.discards_used <= 0 ? bestHandOf(cards) : null };
 	let r = mAct({ type: 'highlight', ids: cards.map((c) => c.sort_id) });
 	if (r.ok) r = mAct({ type: 'discard' });
 	R.bomb = null;
@@ -940,7 +998,13 @@ function pageOf(p) { let d = null; try { d = describePage(p); } catch (e) { d = 
 /** A card's edition by its name: foil, holo, polychrome or negative. */
 const editionOf = (c) => c.edition.type || ['foil', 'holo', 'polychrome', 'negative'].find((k) => c.edition[k]) || Object.keys(c.edition)[0];
 /** The cards whose words are written for the board (the rest say Micatro's own, with "bubbles" for the cards picked). */
+/** The words of a joker reworked by the joker audit (revision 18): only in a run of that revision or later (and in the Mods menu). */
+const audited = (f) => (ex) => (R && R.rev < REV_AUDIT ? null : f(ex));
+const orList = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ', or ' + xs[xs.length - 1]);
 const OWN_TEXT = {
+	j_poke_magmar: audited((ex) => `The round's first Bomb destroys its centre bubble for good and Magmar gains +${ex.mult_mod} Mult (Currently +${ex.mult} Mult) (Evolves with a Linking Cord)`),
+	j_poke_seviper: audited((ex) => `Popping a chain of exactly 3, or dropping a Bomb in a corner, gives +${ex.h_size} chain length this round`),
+	j_sonfive_shedinja: audited((ex) => `Every unique rank beside the chain (side by side) earns $${ex.money_mod} at end of round. If a${/^[AEIOU8]/.test(String((ex.targets[0] || {}).value)) ? 'n' : ''} ${orList((ex.targets || []).map((t) => t.value))} is beside the chain, it self destructs (Rank changes every round)`),
 	c_death: 'Pick 2 bubbles: the 1st becomes a copy of the 2nd',
 	c_familiar: 'Destroys 1 random bubble of a random 3 x 3 of the board, and adds 3 random Enhanced face cards to your deck',
 	c_grim: 'Destroys 1 random bubble of a random 3 x 3 of the board, and adds 2 random Enhanced Aces to your deck',
@@ -967,9 +1031,11 @@ function jokerOf(c) {
 	const need = c.ability.consumeable ? picksOf(c) : null, isCard = !!(c.base && c.base.suit);
 	// (a mod's card says its own words by the glossary: a discard is a Bomb, hand size is chain length, held in hand is the ring)
 	const mine = need ? bubbleWords(plain(lines)) : plain(lines);
-	const said = OWN_TEXT[key] || (c.config.center.mod ? glossary(mine).text : mine);
+	const said = ownText(key, c.ability && c.ability.extra) || (c.config.center.mod ? glossary(mine).text : mine);
 	return { id: c.sort_id, key, set: isCard ? 'Card' : c.ability.set, ...(need ? { pick: need } : {}), ...(AREA.has(key) ? { area: true } : {}), ...(c.config.center.mod ? { mod: c.config.center.mod } : {}), ...(c.area === G.pack_cards && c.ability.consumeable && callHook('can_reserve', c).includes(true) ? { keep: true } : {}), ...(isCard ? { face: faceUp(c) } : {}), name: (d && d.name) || (J && J.name) || key, text: own ? own + (now ? ' ' + now : '') : said, rarity: c.config.center.rarity | 0, cost: c.cost | 0, sell: c.sell_cost | 0, ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.debuff ? { debuff: true } : {}) };
 }
+/** A card's own words on the board, if it has them (a string, or made from its numbers). */
+function ownText(key, ex) { const t = OWN_TEXT[key]; return typeof t === 'function' ? t(ex || {}) : t; }
 const faceOf = (c) => (isDown(c.sort_id) ? { id: R.alias.get(c.sort_id), down: true } : faceUp(c));
 const faceUp = (c) => ({ id: c.sort_id, rank: c.base.value, suit: c.base.suit, key: c.config.card.key, center: c.config.center.key, ...(c.ability && c.ability.name && c.ability.name !== 'Default Base' ? { enh: c.ability.name } : {}), ...(c.edition ? { edition: editionOf(c) } : {}), ...(c.seal ? { seal: c.seal } : {}), ...(c.debuff ? { debuff: true } : {}) });
 /**
