@@ -45,6 +45,16 @@ moves and abilities.
 | Sketch (2026-12-13) | **Replaces itself**: it leaves the deck for good and the copied card takes its place. |
 | Perish (2026-12-13) | Perish Song / Perish Body deal 12 to elites and bosses instead of fainting them. |
 
+### Fourth round of rulings (2026-12-13, monsters)
+
+| Question | Ruling |
+|---|---|
+| Enemy decks | **No exact deck.** The owner: "it should be probability based to keep the experiences variable." |
+| The odds | **Level-up moves it would know at that point are likeliest**; its other learnable moves (TM, tutor, egg) are rarer; the strongest moves are rarer at low levels. |
+| When it is dealt | **A new deck each fight** (about 8-12 cards). Its intents come from that deck, so it repeats cards within a fight. |
+| Starter deck | A **set** deck, only when you start as a Pokémon or catch it: **the 4 moves it would know at that level, with copies of the attacks and a Block card, 10 cards**. Every one of a species starts the same; the deck grows from rewards. |
+| Engine rules (section 4) | **Kept** as built. |
+
 ## 3. Stage 0: the cards
 
 Each card is made by `tools/pokespire_gen_cards.mjs` from:
@@ -156,7 +166,8 @@ fuzzes 400 random combats over the whole card set, and plays the owner's rulings
 ## 5. Later stages
 
 1. ~~The combat engine~~ (stage 1, above).
-2. Monsters: decks from their movesets, health by balance, and enemy intents drawn from their own decks.
+2. Monsters: enemy decks dealt by chance from their movesets each fight, set starter decks for your own, health by
+   balance (fourth round of rulings, section 2).
 3. The run: a node map (fights, elites, rests, shops, events, a boss), rewards, and up to 3 Pokémon.
 4. Regions as campaigns.
 5. The house rules (`Plans/NEW_GAME_RULES.md`):
