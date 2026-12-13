@@ -67,6 +67,7 @@ moves and abilities.
 | The species | A random region may hold **all 1,778** of the game's species, the fan-made ones too. |
 | Money | **Poké Dollars that exist only inside a run** (won in fights, spent at Marts, gone when the run ends). Stars stay the account's only currency. |
 | Held items | **Berries and the classic held items** (about 40; Pokespire's list, the owner may correct it). |
+| Relics | The owner: "Badges & Key Items can be like Relics": kept for the whole run and always on. |
 
 ## 3. Stage 0: the cards
 
@@ -257,9 +258,9 @@ one to catch another.
 
 **The other nodes.**
 - **Pokémon Center:** heal every Pokémon 30% (reviving the fainted), or one forgets a card.
-- **Poké Mart:** 5 cards ($40 / $50 / $75 / $110 by cost), 3 items, and forgetting a card ($75, +$25 each time).
+- **Poké Mart:** 5 cards ($40 / $50 / $75 / $110 by cost), 3 held items, a key item, and forgetting a card ($75, +$25 each time).
 - **Tall grass:** catch 1 of 3 wild Pokémon.
-- **Treasure:** an item and $20-40.
+- **Treasure:** a key item (or a held item once you have them all) and $20-40.
 - **Events:** a Move Tutor (a TM or tutor move), the Day Care (+2 levels), a berry tree, a hot spring (heal 20%), an
   ambush (a wild fight for more money), a lost item, a Rare Candy.
 
@@ -271,6 +272,28 @@ ability cards' words, in play while held (Embargo, Magic Room and Klutz turn the
   Rocky Helmet, Assault Vest, Quick Claw, King's Rock, Scope Lens, Bright Powder, Mental Herb, Covert Cloak, Safety
   Goggles, Air Balloon.
 - **The 18 type boosters** (Charcoal and the rest): their type's attacks deal 20% more.
+
+**Badges and key items, the relics** (`pokespire/js/relics.js`). Kept for the whole run, never held, never used up; each is in
+play on every one of your Pokémon in every fight, or changes the run itself.
+- **A badge** for each Gym, named by its type (Cinder Badge, Tide Badge, ...: Pokespire's own names): your attacks of that
+  type deal 20% more, and attacks of that type deal 20% less to you.
+- **Key items** (12): treasure holds one while any are left, an elite drops one a third of the time, and each Poké Mart sells
+  one ($180).
+
+| Key item | What it does |
+|---|---|
+| Amulet Coin | Win 50% more Poké Dollars from fights. |
+| Exp. Share | Your fainted Pokémon gain levels from a win too. |
+| Shiny Charm | Card rewards offer 4 cards instead of 3. |
+| Poké Radar | Tall grass shows 4 Pokémon instead of 3. |
+| Itemfinder | Every third fight you win, find a berry. |
+| Berry Pouch | A berry eaten in a fight is back afterwards. |
+| Coin Case | Everything at a Poké Mart costs 20% less. |
+| Town Map | Pokémon Centers heal 50% instead of 30%. |
+| Poké Flute | Your Pokémon can't fall Asleep. |
+| Silph Scope | At the start of a fight, every enemy is Identified (it loses its type immunities). |
+| Running Shoes | Draw 1 more card on the first turn of each fight. |
+| Bicycle | Gain 1 more energy on the first turn of each fight. |
 
 A plain player (`chooseRun` in `pokespire/js/autoplay.js`) wins about a quarter of its runs. Most of its losses come on
 map 2, the first map with two wild Pokémon at once.

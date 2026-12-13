@@ -148,6 +148,51 @@ try {
 		A(Q.team[0].species === 'charmeleon' && Q.team[0].level === 16 && Q.team[0].ability === 'blaze' && Q.team[0].deck.join() === 'scratch', 'at its level a Pokémon evolves (Charmander at 16: Charmeleon), keeping its deck and its ability', Q.team[0]);
 	}
 
+	// ------------------------------------------------ badges and key items: the relics (owner: "Badges & Key Items can be like Relics")
+	{
+		const { badgeOf, KEY_ITEMS } = await import('../../pokespire/js/relics.js');
+		A(KEY_ITEMS.length >= 10 && KEY_ITEMS.every((k) => k.text && (k.run || k.passive || k.triggers)) && KEY_ITEMS.flatMap((k) => k.passive || []).every((p) => MODS.has(p.mod)) && KEY_ITEMS.flatMap((k) => (k.triggers || []).flatMap((t) => t.fx)).every((f) => OPS[f.op]), `${KEY_ITEMS.length} key items, each with words and an effect the engine knows`);
+		// winning a Gym earns its badge, and the badge is in every later fight
+		let Q = go(newRun({ seed: 11 }), { t: 'pick', i: 0 });
+		const gymType = Q.region.gyms[0].type;
+		Q.pos = { r: ACTS[0].floors - 1, c: Q.map.rows[ACTS[0].floors - 1][0].c };
+		Q.map.rows[ACTS[0].floors - 1][0].next = [3];
+		Q = go(Q, { t: 'go', c: 3 });
+		A(Q.phase === 'combat' && Q.combat.kind === 'boss' && Q.fight.who.includes(Q.region.gyms[0].leader), 'the map ends at its Gym Leader (a boss fight)', Q.fight);
+		Q = win(Q);
+		A(Q.relics.some((r) => r.kind === 'badge' && r.type === gymType) && Q.badges === 1, `beating the Gym earns its badge (the ${badgeOf(gymType).name})`, Q.relics);
+		Q = go(Q, { t: 'done' });
+		A(Q.act === 1 && Q.team.every((m) => m.hp === m.maxHp), 'after the Gym the next map begins, with the team healed');
+		Q = go(Q, { t: 'go', c: Q.map.rows[0][0].c });
+		A(Q.combat.units.filter((u) => u.side === 'you').every((u) => u.relics.some((c) => c.id === 'relic:' + badgeOf(gymType).id)), 'the badge is in play on each of your Pokémon in later fights');
+		const typed = { Normal: 'tackle', Fire: 'ember', Water: 'watergun', Grass: 'vinewhip', Electric: 'thundershock', Ice: 'powdersnow', Fighting: 'rocksmash', Poison: 'poisonsting', Ground: 'mudslap', Flying: 'gust', Psychic: 'confusion', Bug: 'bugbite', Rock: 'rockthrow', Ghost: 'astonish', Dragon: 'dragonbreath', Dark: 'bite', Steel: 'metalclaw', Fairy: 'fairywind' }[gymType];
+		const dmgWith = (relics) => { let T = newCombat({ seed: 2, you: [{ ...makeYou('smeargle', 10, { deck: Array(5).fill(typed) }), relics }], foe: [{ ...makeFoe('snorlax', 10, 'normal', 1), types: ['Normal'], deck: ['splash'], maxHp: 300 }] }); const h = T.units[1].hp; T = act(T, { t: 'play', u: 'y0', h: 0, tgt: 'f0' }); return h - T.units[1].hp; };
+		const d0 = dmgWith([]), d1 = dmgWith([badgeOf(gymType)]);
+		A(d1 > d0 && Math.abs(d1 - d0 * 1.2) < 1.01, `the ${badgeOf(gymType).name}: your ${gymType} attacks deal 20% more (${d0} -> ${d1})`, [typed, d0, d1]);
+		// key items
+		let K = structuredClone(Rt);
+		K.relics = [{ kind: 'key', id: 'amuletcoin' }, { kind: 'key', id: 'shinycharm' }, { kind: 'key', id: 'townmap' }];
+		K = go(K, { t: 'done' });
+		const firstGo = legalRun(K).find((a) => a.t === 'go');
+		const node = K.map.rows[K.pos.r + 1].find((n) => n.c === firstGo.c);
+		node.type = 'fight';
+		K = go(K, firstGo);
+		const m0 = K.money; K = win(K);
+		A(K.pending.reward.cards.length === 4, 'Shiny Charm: card rewards offer 4 cards', K.pending.reward.cards.length);
+		A(K.money - m0 >= Math.round(Run.MONEY.fight[0] * 1.5), 'Amulet Coin: 50% more Poké Dollars', K.money - m0);
+		K.phase = 'rest'; K.pending = { rest: true }; K.team[0].hp = 1;
+		A(go(K, { t: 'heal' }).team[0].hp === 1 + Math.round(K.team[0].maxHp * 0.5), 'Town Map: Pokémon Centers heal 50%');
+		let T = structuredClone(Rt);
+		T.phase = 'map'; T.pending = null;
+		T.map.rows[T.pos ? T.pos.r + 1 : 0].forEach((n) => { n.type = 'treasure'; });
+		T = go(T, legalRun(T).find((a) => a.t === 'go'));
+		A(T.phase === 'reward' && T.pending.reward.key && legalRun(T).some((a) => a.t === 'takeKey'), 'treasure holds a key item', T.pending);
+		const T2 = go(T, { t: 'takeKey' });
+		A(T2.relics.some((r) => r.id === T.pending.reward.key) && viewRun(T2).relics.length === 1, 'take it: it is kept for the run (and shown with the badges)');
+		const shop = (() => { let Q2 = structuredClone(Rt); Q2.phase = 'map'; Q2.pending = null; Q2.map.rows[Q2.pos.r + 1].forEach((n) => { n.type = 'shop'; }); return go(Q2, legalRun(Q2).find((a) => a.t === 'go')); })();
+		A(shop.pending.shop.stock.some((x) => x.kind === 'key'), 'Poké Marts sell a key item');
+	}
+
 	// ------------------------------------------------ whole runs
 	const ends = {}, bad = [];
 	let leagues = 0, catches = 0;

@@ -14,7 +14,7 @@ import { CHART } from '../../overworld/rules/tables.js';
 export const BASIC_CARDS = [
 	{ id: 'guard', name: 'Guard', type: 'Normal', kind: 'skill', cost: 1, target: 'self', fx: [{ op: 'block', n: 5 }], from: 'basic', cat: 'Status', tags: [], text: 'Gain 5 Block.' },
 ];
-export const COMBAT_REV = 3;   // 2: Guard, sudden death; 3: held items' effects, status berries
+export const COMBAT_REV = 3;   // 2: Guard, sudden death; 3: held items' effects, status berries, the run's badges and key items
 /** From the end of this round, every Pokemon loses 2 HP, then 4, 6, ... each round (the enemies first). */
 export const SUDDEN_DEATH = 20;
 export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS].map((c) => [c.id, c]));
@@ -66,6 +66,7 @@ export function typeEff(type, defTypes, opt = {}) {
  * unit: { species, name, types, maxHp, hp?, deck: [card ids], ability?, powers?: [ability ids], item?, rank? }
  * item: { id, name, berry?, when?: 'half'|'quarter'|'status', cures?: [conds], fx?: [...], passive?: [...], triggers?: [...], heavy?, type? }
  *   (passive / triggers: the ability cards' words, in play while it is held: pokespire/js/items.js)
+ * unit.relics?: [{ id, name, passive?, triggers? }]: the run's badges and key items (pokespire/js/relics.js), always in play
  */
 export function newCombat(opts) {
 	const S = {
@@ -77,6 +78,7 @@ export function newCombat(opts) {
 		const deck = (u.deck || []).filter((id) => CARD.has(id)).map((id) => ({ k: ++S.k, id }));
 		const ab = [u.ability, ...(u.powers || [])].filter((id) => id && cardOf(id));
 		return {
+			relics: (u.relics || []).filter((r) => r.passive || r.triggers).map((r) => ({ id: 'relic:' + r.id, name: r.name, kind: 'power', passive: r.passive || [], triggers: r.triggers || [] })),
 			uid: (side === 'you' ? 'y' : 'f') + i, side, i, species: u.species || u.name, name: u.name || u.species,
 			types: (u.types || ['Normal']).slice(), maxHp: u.maxHp, hp: u.hp == null ? u.maxHp : Math.min(u.hp, u.maxHp),
 			rank: u.rank || (side === 'foe' ? S.kind : 'normal'), block: 0, c: {}, ab, item: u.item ? { ...u.item } : null,
@@ -121,7 +123,7 @@ function heldCard(S, u) {
 	return [{ id: 'item:' + it.id, name: it.name, kind: 'power', passive: it.passive || [], triggers: it.triggers || [] }];
 }
 function abil(S, u, ignore) {
-	return [...abilOnly(S, u, ignore), ...heldCard(S, u)];
+	return [...abilOnly(S, u, ignore), ...heldCard(S, u), ...(u.fainted ? [] : u.relics || [])];
 }
 const teamHas = (S, u, what) => arr(what).some((w) => standing(S, u.side).some((x) => x.species === w || x.ab.includes(w)));
 const field = (S) => (S.units.some((u) => !u.fainted && !u.gone && abil(S, u).some((c) => (c.passive || []).some((p) => p.mod === 'noWeather'))) ? null : S.field.weather);

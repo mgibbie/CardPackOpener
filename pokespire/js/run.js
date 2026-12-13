@@ -9,11 +9,13 @@
 //   - you pick your first Pokemon from 3 random ones; a random region may hold any of the game's 1,778 species;
 //   - you catch more (up to 3) BOTH after beating a wild Pokemon (instead of a card) AND at tall-grass nodes;
 //   - shops take Poke Dollars, which exist only inside a run (stars stay the account's currency);
-//   - held items: berries and the classic held items (pokespire/js/items.js).
+//   - held items: berries and the classic held items (pokespire/js/items.js);
+//   - "Badges & Key Items can be like Relics": kept all run, always on (pokespire/js/relics.js).
 import { newCombat, act, legal, view, CARD, typeEff } from './combat.js';
 import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { ITEMS, itemOf } from './items.js';
+import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 
 export const RUN_REV = 1;
 export const TEAM_MAX = 3;
@@ -30,6 +32,8 @@ export const NODE_ODDS = { fight: 0.45, event: 0.2, elite: 0.1, rest: 0.1, grass
 export const MONEY = { start: 99, fight: [10, 20], elite: [25, 35], gym: [90, 110], e4: [40, 50], treasure: [20, 40] };
 export const PRICE = { card: [40, 50, 75, 110], remove: 75, removeStep: 25 };
 export const REST_HEAL = 0.3, MIN_DECK = 5;
+/** The chance an elite also drops a key item (treasure always holds one while any are left). */
+export const KEY_FROM_ELITE = 1 / 3;
 
 // ---------------------------------------------------------------- the seeded random numbers (in the run)
 function rnd(R) {
@@ -137,7 +141,7 @@ const nodeAt = (R, r, c) => (R.map.rows[r] || []).find((n) => n.c === c) || null
 /** A new run: you pick your first Pokemon from 3 random ones (first stages, not legendary, of 3 different types). */
 export function newRun(opts = {}) {
 	const R = { rev: RUN_REV, seed: (opts.seed >>> 0) || 1, rng: (opts.seed >>> 0) || 1, phase: 'starter', act: 0, map: null, pos: null,
-		team: [], bag: [], money: MONEY.start, removals: 0, badges: 0, floor: 0, pending: null, combat: null, node: null, log: [], stats: { fights: 0, caught: 0 } };
+		team: [], bag: [], relics: [], money: MONEY.start, removals: 0, badges: 0, floor: 0, pending: null, combat: null, node: null, log: [], stats: { fights: 0, caught: 0, wins: 0 } };
 	R.region = makeRegion(R);
 	const firsts = IDS.filter((id) => stageOf(id) === 1 && !isFinal(id) && !isLegendary(id));
 	const options = [], types = new Set();
@@ -216,10 +220,17 @@ function foesFor(R, type, level) {
 	throw new Error('no fight for ' + type);
 }
 
+/** The relics R holds, as combat.js reads them (a key item by its id, a badge as it is). */
+const relicCards = (R) => R.relics.map((r) => (r.kind === 'key' ? KEY.get(r.id) : r)).filter(Boolean);
+const fx = (R, key) => runFx(relicCards(R), key);
+const hasRelic = (R, id) => R.relics.some((r) => r.id === id);
+/** A key item R doesn't have yet (null when it has them all). */
+function newKey(R) { const left = KEY_ITEMS.filter((k) => !hasRelic(R, k.id)); return left.length ? pick(R, left).id : null; }
 function startCombat(R, type, level) {
 	const f = foesFor(R, type, level);
 	R.inCombat = R.team.map((m, i) => (m.hp > 0 ? i : -1)).filter((i) => i >= 0);
-	const you = R.inCombat.map((i) => { const m = R.team[i]; return makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }); });
+	const relics = relicCards(R);
+	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes });
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
@@ -239,19 +250,20 @@ function afterCombat(R) {
 		if (had && !had.berry) {
 			// an item knocked off or flung comes back; one stolen from an enemy goes to the bag
 			if (u.item && u.item.id !== had.id) R.bag.push(u.item.id);
-		} else m.item = u.item ? structuredClone(u.item) : null;
+		} else if (!(had && had.berry && !u.item && fx(R, 'keepBerries'))) m.item = u.item ? structuredClone(u.item) : null;
 		for (const id of u.runDeckRemove || []) { const i = m.deck.indexOf(id); if (i >= 0) m.deck.splice(i, 1); }
 		for (const id of u.runDeckAdd || []) if (CARD.has(id)) m.deck.push(id);
 	});
 }
 
 /** One level (capped at the map's last level; an event's levels may pass it by up to 3). */
-function levelUp(R, m, over = 0) {
+function levelUp(R, m, over = 0, fainted = false) {
 	const cap = ACTS[R.act].lv[1] + (R.act === 3 ? 3 : 0) + over;
-	if (m.hp <= 0 || m.level >= cap) return;
+	if ((m.hp <= 0 && !fainted) || m.level >= cap) return;
 	m.level++;
 	const nm = hpFor(m.level, 'you');
-	m.hp += nm - m.maxHp; m.maxHp = nm;
+	if (m.hp > 0) m.hp += nm - m.maxHp;
+	m.maxHp = nm;
 	const ev = (SPECIES[m.species].e || []).find(([t, how, p]) => SPECIES[t] && how === 'level' && p != null && m.level >= p);
 	if (ev) {
 		const [t] = ev, old = SPECIES[m.species], nw = SPECIES[t];
@@ -282,19 +294,21 @@ function itemDrop(R, tiers) {
 function makeReward(R) {
 	const t = R.fight.type, S = R.combat;
 	const mult = (S.reward && S.reward.mult) || 1, extra = (S.reward && S.reward.choices) || 0;
-	const rw = { money: 0, cards: [], item: null, catch: [], took: false, tookItem: false };
+	const rw = { money: 0, cards: [], item: null, key: null, catch: [], took: false, tookItem: false, tookKey: false };
+	const n = 3 + extra + (fx(R, 'extraCards') || 0);
 	if (t === 'fight' || t === 'ambush') {
 		rw.money = between(R, MONEY.fight) * (t === 'ambush' ? 1.5 : 1);
-		rw.cards = cardOffer(R, 3 + extra, 0);
+		rw.cards = cardOffer(R, n, 0);
 		rw.catch = S.units.filter((u) => u.side === 'foe').map((u, i) => (u.gone ? null : R.fight.foes[i])).filter(Boolean);
 	} else if (t === 'elite') {
-		rw.money = between(R, MONEY.elite); rw.cards = cardOffer(R, 3 + extra, 1); rw.item = itemDrop(R, { common: 5, uncommon: 4, rare: 1 });
+		rw.money = between(R, MONEY.elite); rw.cards = cardOffer(R, n, 1); rw.item = itemDrop(R, { common: 5, uncommon: 4, rare: 1 });
+		if (rnd(R) < KEY_FROM_ELITE) rw.key = newKey(R);
 	} else if (t === 'gym') {
-		rw.money = between(R, MONEY.gym); rw.cards = cardOffer(R, 3 + extra, 2); rw.item = itemDrop(R, { uncommon: 2, rare: 1 });
+		rw.money = between(R, MONEY.gym); rw.cards = cardOffer(R, n, 2); rw.item = itemDrop(R, { uncommon: 2, rare: 1 });
 	} else if (t === 'e4') {
-		rw.money = between(R, MONEY.e4); rw.cards = cardOffer(R, 3 + extra, 2);
+		rw.money = between(R, MONEY.e4); rw.cards = cardOffer(R, n, 2);
 	}
-	rw.money = Math.round(rw.money * mult);
+	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1));
 	R.money += rw.money;
 	return rw;
 }
@@ -305,9 +319,12 @@ function endCombat(R) {
 	if (S.phase === 'lost') { R.phase = 'lost'; R.pending = null; say(R, 'Your team fainted. The run is over.'); return; }
 	const type = R.fight.type;
 	if (S.phase === 'fled') { R.combat = null; R.phase = 'map'; say(R, 'Got away safely.'); return; }
-	for (const i of R.inCombat) levelUp(R, R.team[i]);
+	R.stats.wins++;
+	for (const i of R.inCombat) levelUp(R, R.team[i], 0, !!fx(R, 'faintedLevel'));
+	const every = fx(R, 'itemfinder');
+	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }
 	if (type === 'champion') { R.combat = null; R.phase = 'won'; R.badges++; say(R, `You beat Champion ${R.region.champion}! You are the Champion of ${R.region.name}.`); return; }
-	if (type === 'gym') { R.badges++; say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned a badge.`); }
+	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); R.relics.push(b); say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned the ${b.name}.`); }
 	R.pending = { reward: makeReward(R) };
 	if (S.reward && S.reward.none) R.pending.reward.cards = [];
 	R.combat = null;
@@ -354,9 +371,12 @@ function makeEvent(R) {
 }
 
 function makeShop(R) {
-	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: PRICE.card[CARD.get(c.id).cost] }));
-	const items = [0, 1, 2].map(() => itemDrop(R, { common: 5, uncommon: 3, rare: 1 })).map((id) => ({ kind: 'item', id, price: ITEMS.find((x) => x.id === id).price }));
-	return { shop: { stock: [...cards, ...items].map((x) => ({ ...x, sold: false })), removeUsed: false } };
+	const m = fx(R, 'shopMult') || 1, p = (n) => Math.round(n * m);
+	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: p(PRICE.card[CARD.get(c.id).cost]) }));
+	const items = [0, 1, 2].map(() => itemDrop(R, { common: 5, uncommon: 3, rare: 1 })).map((id) => ({ kind: 'item', id, price: p(ITEMS.find((x) => x.id === id).price) }));
+	const k = newKey(R);
+	const keys = k ? [{ kind: 'key', id: k, price: p(KEY.get(k).price) }] : [];
+	return { shop: { stock: [...cards, ...items, ...keys].map((x) => ({ ...x, sold: false })), removeUsed: false, removePrice: p(PRICE.remove + PRICE.removeStep * R.removals) } };
 }
 
 function enter(R, n) {
@@ -373,12 +393,14 @@ function enter(R, n) {
 			R.phase = 'reward';
 			const money = between(R, MONEY.treasure);
 			R.money += money;
-			R.pending = { reward: { money, cards: [], item: itemDrop(R, { common: 4, uncommon: 4, rare: 2 }), catch: [], took: true, tookItem: false } };
+			const key = newKey(R);
+			R.pending = { reward: { money, cards: [], item: key ? null : itemDrop(R, { common: 4, uncommon: 4, rare: 2 }), key, catch: [], took: true, tookItem: false, tookKey: false } };
 			return;
 		}
 		case 'grass': {
 			const pool = wildPool(R, R.act), opts = [];
-			for (let k = 0; k < 30 && opts.length < 3; k++) { const id = pick(R, pool); if (!opts.some((o) => o.species === id)) opts.push({ species: id, level: Math.max(2, L - 1) }); }
+			const want = 3 + (fx(R, 'extraGrass') || 0);
+			for (let k = 0; k < 40 && opts.length < want; k++) { const id = pick(R, pool); if (!opts.some((o) => o.species === id)) opts.push({ species: id, level: Math.max(2, L - 1) }); }
 			R.phase = 'grass'; R.pending = { grass: opts };
 			return;
 		}
@@ -406,6 +428,7 @@ export function legalRun(R) {
 			const rw = P.reward, out = [];
 			if (!rw.took) { rw.cards.forEach((_, i) => out.push({ t: 'take', i })); rw.catch.forEach((_, i) => releases(R).forEach((rel) => out.push({ t: 'catch', i, ...(rel != null ? { release: rel } : {}) }))); }
 			if (rw.item && !rw.tookItem) out.push({ t: 'takeItem' });
+			if (rw.key && !rw.tookKey) out.push({ t: 'takeKey' });
 			return [...out, ...bagActs(R), { t: 'done' }];
 		}
 		case 'rest': {
@@ -416,7 +439,7 @@ export function legalRun(R) {
 		case 'shop': {
 			const out = [];
 			P.shop.stock.forEach((x, i) => { if (!x.sold && R.money >= x.price) out.push({ t: 'buy', i }); });
-			const rp = PRICE.remove + PRICE.removeStep * R.removals;
+			const rp = P.shop.removePrice;
 			if (!P.shop.removeUsed && R.money >= rp) R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((_, k) => out.push({ t: 'remove', m: i, k })); });
 			return [...out, ...bagActs(R), { t: 'leave' }];
 		}
@@ -441,6 +464,11 @@ function catchOne(R, sp, level, release) {
 	R.team.push(m);
 	R.stats.caught++;
 	say(R, `You caught ${m.name}!`);
+}
+function gainKey(R, id) {
+	if (hasRelic(R, id)) return;
+	R.relics.push({ kind: 'key', id });
+	say(R, `You got the ${KEY.get(id).name}!`);
 }
 function toMap(R) {
 	R.pending = null;
@@ -494,12 +522,13 @@ export function actRun(R0, a) {
 			const rw = P.reward;
 			if (a.t === 'take') { const c = !rw.took && rw.cards[a.i]; if (!c) throw new Error('no such card'); R.team[c.m].deck.push(c.id); rw.took = true; say(R, `${R.team[c.m].name} learned ${CARD.get(c.id).name}.`); return R; }
 			if (a.t === 'catch') { const w = !rw.took && rw.catch[a.i]; if (!w) throw new Error('nothing to catch'); catchOne(R, w.species, w.level, a.release); rw.took = true; return R; }
+			if (a.t === 'takeKey') { if (!rw.key || rw.tookKey) throw new Error('no key item'); gainKey(R, rw.key); rw.tookKey = true; return R; }
 			if (a.t === 'takeItem') { if (!rw.item || rw.tookItem) throw new Error('no item'); R.bag.push(rw.item); rw.tookItem = true; return R; }
 			if (a.t === 'done') { toMap(R); return R; }
 			throw new Error('unknown action ' + a.t);
 		}
 		case 'rest': {
-			if (a.t === 'heal') { for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * REST_HEAL)); say(R, 'Your Pokémon rested at the Pokémon Center.'); toMap(R); return R; }
+			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || REST_HEAL; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.'); toMap(R); return R; }
 			if (a.t === 'forget') { const m = R.team[a.m]; if (!m || m.deck.length <= MIN_DECK || !m.deck[a.k]) throw new Error('can\'t forget that'); say(R, `${m.name} forgot ${CARD.get(m.deck[a.k]).name}.`); m.deck.splice(a.k, 1); toMap(R); return R; }
 			if (a.t === 'leave') { toMap(R); return R; }
 			throw new Error('unknown action ' + a.t);
@@ -510,11 +539,11 @@ export function actRun(R0, a) {
 				const x = sh.stock[a.i];
 				if (!x || x.sold || R.money < x.price) throw new Error('can\'t buy that');
 				R.money -= x.price; x.sold = true;
-				if (x.kind === 'card') R.team[x.m].deck.push(x.id); else R.bag.push(x.id);
+				if (x.kind === 'card') R.team[x.m].deck.push(x.id); else if (x.kind === 'key') gainKey(R, x.id); else R.bag.push(x.id);
 				return R;
 			}
 			if (a.t === 'remove') {
-				const m = R.team[a.m], price = PRICE.remove + PRICE.removeStep * R.removals;
+				const m = R.team[a.m], price = sh.removePrice;
 				if (sh.removeUsed || !m || m.deck.length <= MIN_DECK || !m.deck[a.k] || R.money < price) throw new Error('can\'t remove that');
 				R.money -= price; sh.removeUsed = true; R.removals++; m.deck.splice(a.k, 1);
 				return R;
@@ -548,7 +577,7 @@ export function actRun(R0, a) {
 export function viewRun(R) {
 	return {
 		phase: R.phase, act: R.act, region: { name: R.region.name, towns: R.region.towns, gyms: R.region.gyms, e4: R.region.e4, champion: R.region.champion },
-		badges: R.badges, money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
+		badges: R.badges, relics: relicCards(R).map((r) => ({ id: r.id, name: r.name, kind: r.kind, text: r.text })), money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
 		map: R.map && R.map.rows.map((row) => row.map((n) => ({ r: n.r, c: n.c, type: n.type, next: n.next }))),
 		next: R.phase === 'map' ? nextNodes(R).map((n) => n.c) : [],
 		team: R.team.map((m) => ({ species: m.species, name: m.name, types: m.types, level: m.level, hp: m.hp, maxHp: m.maxHp, deck: m.deck.slice(), ability: m.ability, item: m.item && m.item.id })),

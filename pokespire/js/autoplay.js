@@ -72,6 +72,7 @@ export function chooseRun(R, legalRun, r) {
 		case 'reward': {
 			const eq = any('equip').find((a) => !R.team[a.m].item);
 			if (eq) return eq;
+			if (any('takeKey').length) return any('takeKey')[0];
 			if (any('takeItem').length) return any('takeItem')[0];
 			const c = any('catch').filter((a) => a.release == null);
 			if (c.length && r() < 0.6) return c[0];
