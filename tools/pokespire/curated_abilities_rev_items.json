@@ -1,169 +1,474 @@
 {
-  "stickyhold": {
-    "cost": 1,
-    "passive": [{ "mod": "noSteal" }, { "mod": "retain", "n": 1 }],
-    "text": "Your held item can't be taken, swapped, knocked off or melted. At the end of your turn, Retain 1 card.",
-    "note": "CHANGED: protects the real held item, as battle.js (Thief, Covet, Trick, Switcheroo, Knock Off, Corrosive Gas, Magician, Pickpocket all fail on it). The Retain 1 stays as the card's own grip, so it is worth a reward slot when no enemy steals. THE ITEM VOCABULARY (shared with curated_moves_rev_items.json, see Thief's note there): each Pokémon holds one item; berries are used up, others stay; items move only for the combat, except one taken from an enemy, which you keep. Ops stealItem, swapItem, removeItem, giveItem, useItem, spendItem, flingItem, restoreItem {only?}; NEW HERE: findItem {pick: 'used' | 'berry'} (an empty-handed Pokémon picks up an item: one used up in the fight, else a random berry) and revealItems {to} (enemies' held items are hidden until revealed, used or taken). Triggers itemUsed (a berry eaten, an item's effect used) and itemLost (its item left it). Conditions if {hasItem: false}, {item: 'berry'}, {by: 'ally'}. Mods noItems, noSteal {item?}; NEW HERE: foeNoBerries (enemies can't eat berries), berryMult {x} (berries' effects x), berryAt {hpBelow} (pinch berries are eaten at that HP instead of a quarter); passive field itemLost: true = while it has lost its item this combat and holds none."
-  },
-  "unburden": {
-    "cost": 1,
-    "passive": [{ "mod": "drawMod", "n": 1, "itemLost": true }],
-    "text": "Once this Pokémon loses its held item, it draws 1 more card each turn while it holds none.",
-    "note": "CHANGED: reads the real item, as battle.js consumeItem / theft (losing the item doubles Speed until it holds one again). Speed is draw. Was 'the first time you Exhaust a card'. passive field itemLost (see Sticky Hold's note)."
-  },
-  "unnerve": {
-    "cost": 1,
-    "passive": [{ "mod": "foeNoBerries" }],
-    "text": "Enemies can't eat berries.",
-    "note": "CHANGED: battle.js only announces Unnerve; in Pokémon foes can't eat berries, and now berries exist, so that is the card (was 'enemies can't heal'). Their berries stay in their hands for Thief / Covet / Knock Off to take. NEW MOD foeNoBerries. It also stops the enemies' half of Teatime."
-  },
-  "asone": {
-    "cost": 2,
-    "passive": [{ "mod": "foeNoBerries" }],
-    "triggers": [{ "on": "enemyDies", "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
-    "text": "Enemies can't eat berries. Whenever an enemy dies, gain 1 Strength.",
-    "note": "CHANGED: Unnerve's half now reads berries (was 'enemies can't heal'). The overworld does nothing with it (Poketactica: Attack +1 on a KO); Pokémon: Unnerve plus Chilling / Grim Neigh. foeNoBerries: see Unnerve.",
-    "assumed": true
-  },
-  "pickup": {
-    "cost": 1,
-    "triggers": [{ "on": "combatEnd", "if": { "hasItem": false }, "fx": [{ "op": "findItem", "pick": "used" }] }],
-    "text": "At the end of each combat, if this Pokémon holds no item, it picks one up: an item used up in the fight, or else a berry.",
-    "note": "CHANGED: finds a HELD item (was '10% chance of a potion'). ow_places.js pickupCheck: after a battle an empty-handed Pickup mon may find an item; Pokémon (gen 5+): it picks up an item used up in the battle. The chance is dropped (no randomness unless the ability is randomness): it only works empty-handed, so it refills an eaten berry. findItem pick 'used': an item any battler used up this combat, else a random berry."
-  },
-  "ripen": {
-    "cost": 1,
-    "passive": [{ "mod": "berryMult", "x": 2 }],
-    "text": "Your berries' effects are doubled.",
-    "note": "CHANGED: doubles berries, as battle.js checkBerry (Ripen x2 on what a berry restores). Was 'your healing is doubled' while there were no berries. NEW MOD berryMult {x}."
-  },
-  "gluttony": {
-    "cost": 1,
-    "passive": [{ "mod": "berryAt", "hpBelow": 0.5 }],
-    "text": "Your pinch berries are eaten at half HP instead of a quarter.",
-    "note": "CHANGED: reads real berries (was a one-time heal at half HP). Not in battle.js; Pokémon: it eats its pinch berries (those that wait for a quarter HP, such as Starf) at half. NEW MOD berryAt {hpBelow}.",
-    "assumed": true
-  },
-  "harvest": {
-    "cost": 1,
-    "triggers": [
-      { "on": "turnEnd", "every": 2, "fx": [{ "op": "restoreItem", "only": "berry" }] },
-      { "on": "turnEnd", "if": { "weather": "sun" }, "fx": [{ "op": "restoreItem", "only": "berry" }] }
-    ],
-    "text": "At the end of every 2nd turn (every turn in Sun), your used-up berry grows back.",
-    "note": "CHANGED: regrows the real berry, as battle.js end of turn (50% to regrow an eaten berry; Pokémon: always in sun). Was 'return an Exhausted card'. The 50% is every 2nd turn. restoreItem only 'berry': does nothing while it holds an item."
-  },
-  "multitype": {
-    "cost": 2,
-    "passive": [{ "mod": "noSteal", "item": "plate" }],
-    "triggers": [{ "on": "combatStart", "fx": [{ "op": "setType", "type": "plate", "else": "choose" }] }],
-    "text": "At the start of each combat, your type becomes your Plate's (with no Plate, choose a type). Your Plate can't be taken from you.",
-    "note": "CHANGED: reads the held Plate, as in Pokémon (Arceus's type is its Plate's, and the Plate can't be removed). Not in battle.js (no plates there). The 'choose' fallback keeps it useful as a reward card for a Pokémon without a Plate. setType type 'plate', else 'choose'; noSteal item 'plate': only Plates are protected.",
-    "assumed": true
-  },
-  "magician": {
-    "cost": 1,
-    "triggers": [{ "on": "hit", "if": { "hasItem": false }, "fx": [{ "op": "stealItem", "to": "target" }] }],
-    "text": "Whenever you hit an enemy while holding no item, take its held item.",
-    "note": "CHANGED: lifts the real item, as battle.js (on a hit, an empty-handed Magician takes the target's item; not through Sticky Hold). Was 'steal a buff'. Item words: see Sticky Hold."
-  },
-  "pickpocket": {
-    "cost": 1,
-    "triggers": [{ "on": "attacked", "if": { "category": "Physical", "hasItem": false }, "fx": [{ "op": "stealItem", "to": "source" }] }],
-    "text": "Whenever an enemy hits you with a physical attack while you hold no item, take its held item.",
-    "note": "CHANGED: lifts the real item, as battle.js (on contact, an empty-handed Pickpocket takes the attacker's item; not through Sticky Hold). Contact is physical, as before. Was 'steal a buff'."
-  },
-  "frisk": {
-    "cost": 1,
-    "triggers": [{ "on": "combatStart", "fx": [{ "op": "revealItems", "to": "allEnemies" }, { "op": "draw", "n": 1 }] }],
-    "text": "At the start of each combat, reveal the enemies' held items and draw 1.",
-    "note": "CHANGED: now also does what battle.js does (on switch-in it reports the foe's held item). The draw 1 stays, so the card is worth having when no enemy holds anything. NEW OP revealItems: enemies' held items are hidden until revealed, used or taken (owner may rule they are always shown; then this is draw 1 only)."
-  },
-  "cheekpouch": {
-    "cost": 1,
-    "triggers": [{ "on": "itemUsed", "if": { "item": "berry" }, "fx": [{ "op": "heal", "pct": 0.15 }] }],
-    "text": "Whenever you eat a berry, also heal 15% of your max HP.",
-    "note": "CHANGED: reads berries (was any consumable item). battle.js: eating a berry also heals 1/3 max HP; halved by Pokespire's healing rule, since Harvest / Recycle / Teatime can eat berries again."
-  },
-  "cudchew": {
-    "cost": 1,
-    "triggers": [{ "on": "itemUsed", "if": { "item": "berry" }, "fx": [{ "op": "repeatItem", "delay": 1 }] }],
-    "text": "Whenever you eat a berry, it takes effect again at the end of your next turn.",
-    "note": "KEPT, narrowed to berries as in Pokémon (it chews the eaten berry again the next turn). The game does nothing with it. repeatItem {delay}: the eaten berry's effect repeats after that many turns.",
-    "assumed": true
-  },
-  "symbiosis": {
-    "cost": 1,
-    "triggers": [{ "on": "itemUsed", "if": { "by": "ally" }, "fx": [{ "op": "giveItem", "to": "source" }] }],
-    "text": "When another of your Pokémon uses up its held item, this Pokémon passes it its own.",
-    "note": "CHANGED: now an itemUsed trigger with giveItem (was a passive mod giveItem with nothing to read). The game does nothing with it; Pokémon: hands its item to an ally who used theirs. Your team now fights side by side, so it works. if by 'ally': another of your Pokémon used the item; to 'source': that ally.",
-    "assumed": true
-  },
-  "klutz": {
-    "cost": 1,
-    "passive": [{ "mod": "noItems" }, { "mod": "drawMod", "n": 1 }],
-    "text": "Your held item does nothing, good or bad. Draw 1 more card each turn.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js turns its item off (and Fling / Natural Gift). The upside: a bad item can't hurt it either (Iron Ball, Sticky Barb, Flame Orb, as in Pokémon), it can still Trick / Switcheroo / Bestow the item away, and its free hands draw 1 more card each turn (Unburden's reward, always on). Was 'you can't use potions'."
-  },
-  "slowstart": {
-    "cost": 1,
-    "passive": [{ "mod": "dmgMult", "x": 0.5, "firstTurns": 2 }, { "mod": "dmgMult", "x": 1.5, "afterTurns": 2 }],
-    "text": "For your first 2 turns of each combat, your attacks deal half damage. After that, they deal 50% more.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js halves its physical moves for 5 turns. Regigigas is slow to start, then huge: 2 weak turns (5 would be most of a fight), then x1.5 for the rest, so it pays off from the 4th turn and wins long fights and bosses. NEW passive field afterTurns {n}: the mod applies from turn n+1 on."
-  },
-  "truant": {
-    "cost": 1,
-    "passive": [{ "mod": "retain", "n": "all", "turnEven": true }],
-    "triggers": [
-      { "on": "turnStart", "if": { "turnEven": false }, "fx": [{ "op": "energy", "set": 6 }] },
-      { "on": "turnStart", "if": { "turnEven": true }, "fx": [{ "op": "energy", "set": 0 }, { "op": "block", "n": 6 }] }
-    ],
-    "text": "Odd turns are big: you have 6 energy. Even turns you loaf: 0 energy, gain 6 Block and Retain your hand.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js loafs every other turn. Same energy over two turns (6 + 0), but all at once with two turns of cards to choose from, and the loaf turn rests behind 6 Block. Turn 1 is a big turn (Truant acts first, then loafs). retain n 'all' with turnEven: the whole hand is kept at the end of a loaf turn."
-  },
-  "defeatist": {
-    "cost": 1,
-    "passive": [{ "mod": "dmgMult", "x": 1.5, "hpAbove": 0.5 }, { "mod": "dmgMult", "x": 0.5, "hpBelow": 0.5 }],
-    "text": "Above half HP, your attacks deal 50% more. At half HP or less, they deal half.",
-    "note": "CHANGED (owner: give each dud an upside): rules/modifiers.js x0.5 at half HP or less is kept; the upside is Archen / Archeops's huge Attack while healthy. NEW passive field hpAbove {x}: the mod applies above that share of max HP."
-  },
-  "stall": {
-    "cost": 1,
-    "passive": [{ "mod": "drawMod", "n": -1 }, { "mod": "retain", "n": "all" }],
-    "text": "Draw 1 fewer card each turn. Retain your hand.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js moves it last within its priority. Speed is draw, so it still draws 1 fewer; but it takes its time: it keeps every card it didn't play and builds the hand it wants. retain n 'all'."
-  },
-  "heavymetal": {
-    "cost": 1,
-    "passive": [{ "mod": "weightMult", "x": 2 }],
-    "triggers": [{ "on": "turnStart", "fx": [{ "op": "block", "n": 3 }] }],
-    "text": "At the start of each turn, gain 3 Block. You count as twice as heavy (weight is max HP).",
-    "note": "CHANGED (owner: weight into something real): battle.js weightOf x2 is kept (Heavy Slam / Heat Crash hit harder, Low Kick / Grass Knot hurt it more). The upside: a heavy metal body is armour, 3 Block a turn."
-  },
-  "lightmetal": {
-    "cost": 2,
-    "passive": [{ "mod": "weightMult", "x": 0.5 }, { "mod": "drawMod", "n": 1 }],
-    "text": "Draw 1 more card each turn. You count as half as heavy (weight is max HP).",
-    "note": "CHANGED (owner: weight into something real): battle.js weightOf /2 is kept (Low Kick hurts it less, Heavy Slam more). The upside: light on its feet, 1 more card a turn. Cost 2, since a card every turn is worth more than Heavy Metal's 3 Block."
-  },
-  "illuminate": {
-    "cost": 1,
-    "passive": [{ "mod": "immune", "tag": "accDrop" }],
-    "triggers": [{ "on": "combatEnd", "fx": [{ "op": "rewardChoices", "n": 1 }] }],
-    "text": "Accuracy-lowering cards (Sand Attack, Flash...) can't make you Weak. After each combat, choose from 1 more card reward.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js canLowerStat (gen 9: blocks accuracy drops) is kept. The upside is its old field effect (it draws more wild Pokémon): a light that draws more to choose from. NEW OP rewardChoices {n}: the card reward after this combat offers n more cards."
-  },
-  "stalwart": {
-    "cost": 1,
-    "passive": [{ "mod": "noRedirect" }, { "mod": "noCond", "cond": "weak" }],
-    "text": "Your attacks can't be redirected, and you can't be made Weak.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js ignores Follow Me / Rage Powder / Lightning Rod (kept). The upside: a stalwart can't be shaken, so no Attack drops (Weak), as Hyper Cutter."
-  },
-  "propellertail": {
-    "cost": 1,
-    "passive": [{ "mod": "noRedirect" }],
-    "triggers": [{ "on": "combatStart", "fx": [{ "op": "draw", "n": 2 }] }],
-    "text": "Your attacks can't be redirected. At the start of each combat, draw 2.",
-    "note": "CHANGED (owner: give each dud an upside): battle.js ignores redirection (kept, as Stalwart). The upside differs from Stalwart's: Barraskewda's speed, a fast start of 2 extra cards."
-  }
+ "stickyhold": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "noSteal"
+   },
+   {
+    "mod": "retain",
+    "n": 1
+   }
+  ],
+  "text": "Your held item can't be taken, swapped, knocked off or melted. At the end of your turn, Retain 1 card.",
+  "note": "CHANGED: protects the real held item, as battle.js (Thief, Covet, Trick, Switcheroo, Knock Off, Corrosive Gas, Magician, Pickpocket all fail on it). The Retain 1 stays as the card's own grip, so it is worth a reward slot when no enemy steals. THE ITEM VOCABULARY (shared with curated_moves_rev_items.json, see Thief's note there): each Pokémon holds one item; berries are used up, others stay; items move only for the combat, except one taken from an enemy, which you keep. Ops stealItem, swapItem, removeItem, giveItem, useItem, spendItem, flingItem, restoreItem {only?}; NEW HERE: findItem {pick: 'used' | 'berry'} (an empty-handed Pokémon picks up an item: one used up in the fight, else a random berry) and revealItems {to} (enemies' held items are hidden until revealed, used or taken). Triggers itemUsed (a berry eaten, an item's effect used) and itemLost (its item left it). Conditions if {hasItem: false}, {item: 'berry'}, {by: 'ally'}. Mods noItems, noSteal {item?}; NEW HERE: foeNoBerries (enemies can't eat berries), berryMult {x} (berries' effects x), berryAt {hpBelow} (pinch berries are eaten at that HP instead of a quarter); passive field itemLost: true = while it has lost its item this combat and holds none."
+ },
+ "unburden": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "drawMod",
+    "n": 1,
+    "itemLost": true
+   }
+  ],
+  "text": "Once this Pokémon loses its held item, it draws 1 more card each turn while it holds none.",
+  "note": "CHANGED: reads the real item, as battle.js consumeItem / theft (losing the item doubles Speed until it holds one again). Speed is draw. Was 'the first time you Exhaust a card'. passive field itemLost (see Sticky Hold's note)."
+ },
+ "unnerve": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "foeNoBerries"
+   }
+  ],
+  "text": "Enemies can't eat berries.",
+  "note": "CHANGED: battle.js only announces Unnerve; in Pokémon foes can't eat berries, and now berries exist, so that is the card (was 'enemies can't heal'). Their berries stay in their hands for Thief / Covet / Knock Off to take. NEW MOD foeNoBerries. It also stops the enemies' half of Teatime."
+ },
+ "asone": {
+  "cost": 2,
+  "passive": [
+   {
+    "mod": "foeNoBerries"
+   }
+  ],
+  "triggers": [
+   {
+    "on": "enemyDies",
+    "fx": [
+     {
+      "op": "gain",
+      "cond": "strength",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "text": "Enemies can't eat berries. Whenever an enemy dies, gain 1 Strength.",
+  "note": "CHANGED: Unnerve's half now reads berries (was 'enemies can't heal'). The overworld does nothing with it (Poketactica: Attack +1 on a KO); Pokémon: Unnerve plus Chilling / Grim Neigh. foeNoBerries: see Unnerve.",
+  "assumed": true
+ },
+ "pickup": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "combatEnd",
+    "if": {
+     "hasItem": false
+    },
+    "fx": [
+     {
+      "op": "findItem",
+      "pick": "used"
+     }
+    ]
+   }
+  ],
+  "text": "At the end of each combat, if this Pokémon holds no item, it picks one up: an item used up in the fight, or else a berry.",
+  "note": "CHANGED: finds a HELD item (was '10% chance of a potion'). ow_places.js pickupCheck: after a battle an empty-handed Pickup mon may find an item; Pokémon (gen 5+): it picks up an item used up in the battle. The chance is dropped (no randomness unless the ability is randomness): it only works empty-handed, so it refills an eaten berry. findItem pick 'used': an item any battler used up this combat, else a random berry."
+ },
+ "ripen": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "berryMult",
+    "x": 2
+   }
+  ],
+  "text": "Your berries' effects are doubled.",
+  "note": "CHANGED: doubles berries, as battle.js checkBerry (Ripen x2 on what a berry restores). Was 'your healing is doubled' while there were no berries. NEW MOD berryMult {x}."
+ },
+ "gluttony": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "berryAt",
+    "hpBelow": 0.5
+   }
+  ],
+  "text": "Your pinch berries are eaten at half HP instead of a quarter.",
+  "note": "CHANGED: reads real berries (was a one-time heal at half HP). Not in battle.js; Pokémon: it eats its pinch berries (those that wait for a quarter HP, such as Starf) at half. NEW MOD berryAt {hpBelow}.",
+  "assumed": true
+ },
+ "harvest": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "turnEnd",
+    "every": 2,
+    "fx": [
+     {
+      "op": "restoreItem",
+      "only": "berry"
+     }
+    ]
+   },
+   {
+    "on": "turnEnd",
+    "if": {
+     "weather": "sun"
+    },
+    "fx": [
+     {
+      "op": "restoreItem",
+      "only": "berry"
+     }
+    ]
+   }
+  ],
+  "text": "At the end of every 2nd turn (every turn in Sun), your used-up berry grows back.",
+  "note": "CHANGED: regrows the real berry, as battle.js end of turn (50% to regrow an eaten berry; Pokémon: always in sun). Was 'return an Exhausted card'. The 50% is every 2nd turn. restoreItem only 'berry': does nothing while it holds an item."
+ },
+ "multitype": {
+  "cost": 2,
+  "passive": [
+   {
+    "mod": "noSteal",
+    "item": "plate"
+   }
+  ],
+  "triggers": [
+   {
+    "on": "combatStart",
+    "fx": [
+     {
+      "op": "setType",
+      "type": "plate",
+      "else": "choose"
+     }
+    ]
+   }
+  ],
+  "text": "At the start of each combat, your type becomes your Plate's (with no Plate, choose a type). Your Plate can't be taken from you.",
+  "note": "CHANGED: reads the held Plate, as in Pokémon (Arceus's type is its Plate's, and the Plate can't be removed). Not in battle.js (no plates there). The 'choose' fallback keeps it useful as a reward card for a Pokémon without a Plate. setType type 'plate', else 'choose'; noSteal item 'plate': only Plates are protected.",
+  "assumed": true
+ },
+ "magician": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "hit",
+    "if": {
+     "hasItem": false
+    },
+    "fx": [
+     {
+      "op": "stealItem",
+      "to": "target"
+     }
+    ]
+   }
+  ],
+  "text": "Whenever you hit an enemy while holding no item, take its held item.",
+  "note": "CHANGED: lifts the real item, as battle.js (on a hit, an empty-handed Magician takes the target's item; not through Sticky Hold). Was 'steal a buff'. Item words: see Sticky Hold."
+ },
+ "pickpocket": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "attacked",
+    "if": {
+     "category": "Physical",
+     "hasItem": false
+    },
+    "fx": [
+     {
+      "op": "stealItem",
+      "to": "source"
+     }
+    ]
+   }
+  ],
+  "text": "Whenever an enemy hits you with a physical attack while you hold no item, take its held item.",
+  "note": "CHANGED: lifts the real item, as battle.js (on contact, an empty-handed Pickpocket takes the attacker's item; not through Sticky Hold). Contact is physical, as before. Was 'steal a buff'."
+ },
+ "frisk": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "foeNoBerries"
+   }
+  ],
+  "triggers": [
+   {
+    "on": "combatStart",
+    "fx": [
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "text": "Enemies can't eat their berries. At the start of each combat, draw 1.",
+  "note": "Owner, 2026-12-13: enemies' held items are always shown, so revealing them is nothing. battle.js reports the foe's held item on switch-in (Frisk); here the knowing becomes stopping: foeNoBerries (enemies can't eat berries), plus draw 1."
+ },
+ "cheekpouch": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "itemUsed",
+    "if": {
+     "item": "berry"
+    },
+    "fx": [
+     {
+      "op": "heal",
+      "pct": 0.15
+     }
+    ]
+   }
+  ],
+  "text": "Whenever you eat a berry, also heal 15% of your max HP.",
+  "note": "CHANGED: reads berries (was any consumable item). battle.js: eating a berry also heals 1/3 max HP; halved by Pokespire's healing rule, since Harvest / Recycle / Teatime can eat berries again."
+ },
+ "cudchew": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "itemUsed",
+    "if": {
+     "item": "berry"
+    },
+    "fx": [
+     {
+      "op": "repeatItem",
+      "delay": 1
+     }
+    ]
+   }
+  ],
+  "text": "Whenever you eat a berry, it takes effect again at the end of your next turn.",
+  "note": "KEPT, narrowed to berries as in Pokémon (it chews the eaten berry again the next turn). The game does nothing with it. repeatItem {delay}: the eaten berry's effect repeats after that many turns.",
+  "assumed": true
+ },
+ "symbiosis": {
+  "cost": 1,
+  "triggers": [
+   {
+    "on": "itemUsed",
+    "if": {
+     "by": "ally"
+    },
+    "fx": [
+     {
+      "op": "giveItem",
+      "to": "source"
+     }
+    ]
+   }
+  ],
+  "text": "When another of your Pokémon uses up its held item, this Pokémon passes it its own.",
+  "note": "CHANGED: now an itemUsed trigger with giveItem (was a passive mod giveItem with nothing to read). The game does nothing with it; Pokémon: hands its item to an ally who used theirs. Your team now fights side by side, so it works. if by 'ally': another of your Pokémon used the item; to 'source': that ally.",
+  "assumed": true
+ },
+ "klutz": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "noItems"
+   },
+   {
+    "mod": "drawMod",
+    "n": 1
+   }
+  ],
+  "text": "Your held item does nothing, good or bad. Draw 1 more card each turn.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js turns its item off (and Fling / Natural Gift). The upside: a bad item can't hurt it either (Iron Ball, Sticky Barb, Flame Orb, as in Pokémon), it can still Trick / Switcheroo / Bestow the item away, and its free hands draw 1 more card each turn (Unburden's reward, always on). Was 'you can't use potions'."
+ },
+ "slowstart": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "dmgMult",
+    "x": 0.5,
+    "firstTurns": 2
+   },
+   {
+    "mod": "dmgMult",
+    "x": 1.5,
+    "afterTurns": 2
+   }
+  ],
+  "text": "For your first 2 turns of each combat, your attacks deal half damage. After that, they deal 50% more.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js halves its physical moves for 5 turns. Regigigas is slow to start, then huge: 2 weak turns (5 would be most of a fight), then x1.5 for the rest, so it pays off from the 4th turn and wins long fights and bosses. NEW passive field afterTurns {n}: the mod applies from turn n+1 on."
+ },
+ "truant": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "retain",
+    "n": "all",
+    "turnEven": true
+   }
+  ],
+  "triggers": [
+   {
+    "on": "turnStart",
+    "if": {
+     "turnEven": false
+    },
+    "fx": [
+     {
+      "op": "energy",
+      "set": 6
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "if": {
+     "turnEven": true
+    },
+    "fx": [
+     {
+      "op": "energy",
+      "set": 0
+     },
+     {
+      "op": "block",
+      "n": 6
+     }
+    ]
+   }
+  ],
+  "text": "Odd turns are big: you have 6 energy. Even turns you loaf: 0 energy, gain 6 Block and Retain your hand.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js loafs every other turn. Same energy over two turns (6 + 0), but all at once with two turns of cards to choose from, and the loaf turn rests behind 6 Block. Turn 1 is a big turn (Truant acts first, then loafs). retain n 'all' with turnEven: the whole hand is kept at the end of a loaf turn."
+ },
+ "defeatist": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "dmgMult",
+    "x": 1.5,
+    "hpAbove": 0.5
+   },
+   {
+    "mod": "dmgMult",
+    "x": 0.5,
+    "hpBelow": 0.5
+   }
+  ],
+  "text": "Above half HP, your attacks deal 50% more. At half HP or less, they deal half.",
+  "note": "CHANGED (owner: give each dud an upside): rules/modifiers.js x0.5 at half HP or less is kept; the upside is Archen / Archeops's huge Attack while healthy. NEW passive field hpAbove {x}: the mod applies above that share of max HP."
+ },
+ "stall": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "drawMod",
+    "n": -1
+   },
+   {
+    "mod": "retain",
+    "n": "all"
+   }
+  ],
+  "text": "Draw 1 fewer card each turn. Retain your hand.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js moves it last within its priority. Speed is draw, so it still draws 1 fewer; but it takes its time: it keeps every card it didn't play and builds the hand it wants. retain n 'all'."
+ },
+ "heavymetal": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "weightMult",
+    "x": 2
+   }
+  ],
+  "triggers": [
+   {
+    "on": "turnStart",
+    "fx": [
+     {
+      "op": "block",
+      "n": 3
+     }
+    ]
+   }
+  ],
+  "text": "At the start of each turn, gain 3 Block. You count as twice as heavy (weight is max HP).",
+  "note": "CHANGED (owner: weight into something real): battle.js weightOf x2 is kept (Heavy Slam / Heat Crash hit harder, Low Kick / Grass Knot hurt it more). The upside: a heavy metal body is armour, 3 Block a turn."
+ },
+ "lightmetal": {
+  "cost": 2,
+  "passive": [
+   {
+    "mod": "weightMult",
+    "x": 0.5
+   },
+   {
+    "mod": "drawMod",
+    "n": 1
+   }
+  ],
+  "text": "Draw 1 more card each turn. You count as half as heavy (weight is max HP).",
+  "note": "CHANGED (owner: weight into something real): battle.js weightOf /2 is kept (Low Kick hurts it less, Heavy Slam more). The upside: light on its feet, 1 more card a turn. Cost 2, since a card every turn is worth more than Heavy Metal's 3 Block."
+ },
+ "illuminate": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "immune",
+    "tag": "accDrop"
+   }
+  ],
+  "triggers": [
+   {
+    "on": "combatEnd",
+    "fx": [
+     {
+      "op": "rewardChoices",
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "text": "Accuracy-lowering cards (Sand Attack, Flash...) can't make you Weak. After each combat, choose from 1 more card reward.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js canLowerStat (gen 9: blocks accuracy drops) is kept. The upside is its old field effect (it draws more wild Pokémon): a light that draws more to choose from. NEW OP rewardChoices {n}: the card reward after this combat offers n more cards."
+ },
+ "stalwart": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "noRedirect"
+   },
+   {
+    "mod": "noCond",
+    "cond": "weak"
+   }
+  ],
+  "text": "Your attacks can't be redirected, and you can't be made Weak.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js ignores Follow Me / Rage Powder / Lightning Rod (kept). The upside: a stalwart can't be shaken, so no Attack drops (Weak), as Hyper Cutter."
+ },
+ "propellertail": {
+  "cost": 1,
+  "passive": [
+   {
+    "mod": "noRedirect"
+   }
+  ],
+  "triggers": [
+   {
+    "on": "combatStart",
+    "fx": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "text": "Your attacks can't be redirected. At the start of each combat, draw 2.",
+  "note": "CHANGED (owner: give each dud an upside): battle.js ignores redirection (kept, as Stalwart). The upside differs from Stalwart's: Barraskewda's speed, a fast start of 2 extra cards."
+ }
 }

@@ -40,6 +40,10 @@ moves and abilities.
 | Drawback and dud cards | **Each gets an upside** (Slow Start, Truant, Defeatist, Klutz, Stall, Splash, Celebrate, Hold Hands, Heavy Metal, Light Metal, Illuminate, and the near-blanks Stalwart and Propeller Tail). |
 | Sketch | **Permanent**: it Exhausts and adds a copy of the enemy's last card to your deck for the rest of the run. |
 | Grass Pelt | A bug in the overworld game (it did nothing): fixed there (PR 1875). |
+| Stolen items (2026-12-13) | An item stolen from an enemy is **yours for the rest of the run**. |
+| Enemy items (2026-12-13) | **Always shown** on the enemy, like its intent (so Frisk stops enemies' berries instead of revealing them). |
+| Sketch (2026-12-13) | **Replaces itself**: it leaves the deck for good and the copied card takes its place. |
+| Perish (2026-12-13) | Perish Song / Perish Body deal 12 to elites and bosses instead of fainting them. |
 
 ## 3. Stage 0: the cards
 
