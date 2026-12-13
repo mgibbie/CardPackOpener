@@ -10,8 +10,14 @@
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
 import { CHART } from '../../overworld/rules/tables.js';
 
-export const COMBAT_REV = 1;
-export const CARD = new Map(MOVE_CARDS.map((c) => [c.id, c]));
+/** Pokespire's own cards that are not a move: Guard, the Block card in every starter deck (the owner, 2026-12-13). */
+export const BASIC_CARDS = [
+	{ id: 'guard', name: 'Guard', type: 'Normal', kind: 'skill', cost: 1, target: 'self', fx: [{ op: 'block', n: 5 }], from: 'basic', cat: 'Status', tags: [], text: 'Gain 5 Block.' },
+];
+export const COMBAT_REV = 2;   // 2: Guard, sudden death
+/** From the end of this round, every Pokemon loses 2 HP, then 4, 6, ... each round (the enemies first). */
+export const SUDDEN_DEATH = 20;
+export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS].map((c) => [c.id, c]));
 export const ABILITY = new Map(ABILITY_CARDS.map((c) => [c.id, c]));
 const cardOf = (id) => CARD.get(id) || ABILITY.get(id) || null;
 
@@ -912,6 +918,12 @@ function endPlayerTurn(S) {
 	down(f, 'weather'); down(f, 'terrain');
 	for (const k of Object.keys(f.rooms)) down(f.rooms, k);
 	for (const s of ['you', 'foe']) for (const k of Object.keys(f.screens[s])) down(f.screens[s], k);
+	// sudden death: a fight neither side can win (a Ghost-only deck against a Normal-type) still ends
+	if (S.round >= SUDDEN_DEATH) {
+		const n = 2 * (S.round - SUDDEN_DEATH + 1);
+		say(S, `Sudden death: everyone loses ${n} HP.`);
+		for (const side of ['foe', 'you']) for (const u of standing(S, side)) if (S.phase === 'enemy') loseHp(S, u, n, 'self');
+	}
 	endCheck(S);
 	if (S.phase === 'enemy') startRound(S);
 }
