@@ -15,7 +15,8 @@
 //   * a Pet on the Canvas whose color changes moves to its new color's spot, or back to its Palette if it has none.
 //   * a NEWSPAPER (in the deck) is played on any player's turn, onto a Pet about to be splatted: the throw is stopped and
 //     the thrown card scrapped (the free throw is used up).
-//   * win: 3 of your Pets on the Canvas at once, or every Rival's Pets wiped out.
+//   * win: 3 of your Pets on the Canvas at once, or every Rival out. A painter is out when every Pet of theirs is wiped
+//     out, or (rules rev 8, the maker) when none of their Pets is in play and they have no Extra Pet to bring in.
 //
 // WHERE THE RULEBOOK IS SILENT, these are this engine's choices (MIX and the rest are exported so a page can say them):
 //   * mixing: the same color is itself; two PRIMARIES make the secondary between them (R+Y = O, Y+B = G, R+B = P). A
@@ -62,7 +63,12 @@ import { petByIdRev2 } from './pets_rev2.js';
 // 7 (2026-12-09, the maker's answers): Super Lightning Strike's "1 player" is any painter (yourself too); Painto paints
 //   any Pet in play; a heal may be given to any painter's wiped-out Pet; a color thrown by a POWER (Lightning Shield,
 //   Sushi Bomb) can be stopped by a Newspaper, as a Pet's own throw can.
-export const RP_RULES_REV = 7;
+// 8 (2026-12-12, the maker: "If you have no more pets in play, you lose. Since covering up a pet technically makes it 'not in
+//   play'"; his case: a painter's last Pet covered on the Canvas, whose turns were then skipped): a painter with no Pet in
+//   play (none showing on their Palette or the Canvas) and no Extra Pet to bring in is OUT, at once (the owner: Extra Pets
+//   keep you in; it takes effect the moment it happens). In Tag-Team the team is out when neither partner has one. A Pet
+//   hidden by its own Hide Away is not counted as covered (this engine's reading: a power of yours never puts you out).
+export const RP_RULES_REV = 8;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -267,7 +273,7 @@ function knockOut(S, P, why) {
 	P.out = true;
 	ev(S, { t: 'out', seat: P.seat, why });
 	const live = sides(S).filter((sd) => sideLive(S, sd));
-	if (live.length === 1) finish(S, live[0].find((s) => !P_(S, s).out), why === 'deck' ? 'deck' : 'wipe');
+	if (live.length === 1) finish(S, live[0].find((s) => !P_(S, s).out), why === 'deck' || why === 'covered' ? why : 'wipe');
 	else if (!S.over && curPlayer(S) === P) endTurn(S);
 }
 /** A turn passed with nothing done: once every deck is empty, STALL_ROUNDS rounds of that end the match. */
@@ -305,13 +311,22 @@ function checkWin(S) {
 	// Rainbow World (Rainbow Star): "If you have at least 1 red, orange, yellow, green, blue, and purple card in your hand: you win the game!"
 	if (rainbowWin(S, order)) return;
 	if (S.teams) {   // (a team with no Pets left is out together: its partners leave at once, not turn by turn)
-		for (const sd of S.teams) if (sideLive(S, sd) && !sideAlive(S, sd[0]).length) for (const s of sd) { const P = P_(S, s); if (!P.out) { P.out = true; ev(S, { t: 'out', seat: s, why: 'wipe' }); } }
+		let why = 'wipe';
+		for (const sd of S.teams) {
+			if (!sideLive(S, sd)) continue;
+			const w = !sideAlive(S, sd[0]).length ? 'wipe' : sd.every((s) => noPetsInPlay(S, s)) ? 'covered' : null;   // (rev 8: neither partner has a Pet in play)
+			if (w) { why = w; for (const s of sd) { const P = P_(S, s); if (!P.out) { P.out = true; ev(S, { t: 'out', seat: s, why: w }); } } }
+		}
 		const live = S.teams.filter((sd) => sideLive(S, sd));
-		if (live.length === 1) finish(S, live[0].find((s) => !P_(S, s).out), 'wipe');
+		if (live.length === 1) finish(S, live[0].find((s) => !P_(S, s).out), why);
 		else if (curPlayer(S).out) endTurn(S);
 		return;
 	}
-	for (const P of S.players) if (!P.out && !alivePets(S, P.seat).length) knockOut(S, P, 'wipe');
+	for (const P of S.players) {
+		if (!P.out && !alivePets(S, P.seat).length) knockOut(S, P, 'wipe');
+		else if (!P.out && noPetsInPlay(S, P.seat)) knockOut(S, P, 'covered');
+		if (S.over) return;
+	}
 }
 
 // ---------------------------------------------------------------- moving Pets about
@@ -500,6 +515,17 @@ const SYM = ['left swatch', 'right swatch'];   // (the maker's word for 1 color 
 const topC = (S, uid, k) => COLOR_NAME[S.cards[topOf(S.pets[uid].slots[k])].c];
 const take = (e) => { const v = e.pick; delete e.pick; return v; };
 const ask = (prompt, opts, skip) => (opts.length ? { prompt, opts: skip ? [...opts, { label: skip, v: null }] : opts } : null);
+/**
+ * NO PETS IN PLAY (rules rev 8, the maker): none of this painter's Pets is showing on their Palette or the Canvas, and they
+ * have no Extra Pet to bring in. (A Pet hidden by its own Hide Away still counts as in play.) Wiped-out Pets are another
+ * rule (alivePets).
+ */
+function noPetsInPlay(S, seat) {
+	if (S.rev < 8) return false;
+	const P = P_(S, seat);
+	if (P.extra.length) return false;
+	return !Object.keys(S.pets).some((u) => S.pets[u].owner === seat && (inPlay(S, u) || (S.pw && S.pw.hidden && S.pw.hidden[u] && ['palette', 'canvas'].includes(whereIs(S, u).zone))));
+}
 const ownInPlay = (S, seat) => Object.keys(S.pets).filter((u) => S.pets[u].owner === seat && inPlay(S, u));
 const allInPlay = (S) => Object.keys(S.pets).filter((u) => inPlay(S, u));
 const notWiped = (S, uid) => whereIs(S, uid).zone !== 'wiped';
