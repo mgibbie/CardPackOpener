@@ -86,7 +86,7 @@ function say(V, e) {
 		case 'healall': return `${seatName(V, e.seat)}'s Pets healed`;
 		case 'pass': return e.auto ? null : `${seatName(V, e.seat)} passed`;
 		case 'turn': return `— ${seatName(V, e.seat) === 'You' ? 'Your' : seatName(V, e.seat) + "'s"} turn (${e.turn}) —`;
-		case 'out': return `${seatName(V, e.seat)} ${isYou(V, e.seat) ? 'are' : 'is'} out`;
+		case 'out': return `${seatName(V, e.seat)} ${isYou(V, e.seat) ? 'are' : 'is'} out` + (e.why === 'covered' ? ': no Pets in play' : '');
 		case 'concede': return `${seatName(V, e.seat)} left the match`;
 		case 'stalemate': return 'The decks are spent: a stalemate';
 		case 'over': return e.team && e.team.length ? `${teamName(V, e.team)} win!` : e.seat ? `${seatName(V, e.seat)} ${isYou(V, e.seat) ? 'win' : 'wins'}!` : 'A draw!';
@@ -505,7 +505,7 @@ function menu() {
 // ------------------------------------------------------------------ how to play
 function howTo(back = menu) {
 	const d = h('div', 'rp-panel rp-howto', `
-		<h3>Goal</h3><p>You are a <b>painter</b>. Put 3 of your Pets on the Canvas at the same time, or wipe out all your Rivals' Pets.</p>
+		<h3>Goal</h3><p>You are a <b>painter</b>. Put 3 of your Pets on the Canvas at the same time, or put every Rival out. A painter is out when all their Pets are wiped out, or when none of their Pets is in play (every one covered) and they have no Extra Pets left to bring in.</p>
 		<h3>Your turn</h3><ul><li>You draw 1 Color Card.</li><li>Then up to 3 actions, each once: <b>Paint</b> 1 of your Pets with a Color Card from your hand, <b>Move</b> 1 of your Pets from your Palette to the Canvas, and let 1 of your Pets <b>Throw</b> a swatch.</li><li>Your turn ends after all 3, or when you pass (C).</li></ul>
 		<h3>Tag-Team (2v2)</h3><p>Two teams of 2. Partners take their turns one after the other and play each other's Pets as their own. Each partner paints 1 and throws 1, but the team moves only 1 Pet a team turn. 3 of the team's Pets on the Canvas wins.</p>
 		<h3>Swatches and blends</h3><ul><li>One color is a <b>swatch</b>. A Pet has 2: the ones printed on its card are its <b>innate swatches</b>; a Color Card laid over one is a <b>throwable swatch</b> (the top card is the one that shows, and the one its Pet can throw).</li><li>A Pet's 2 swatches together are its <b>blend</b>, and every blend has a name (orange + yellow is Saffron, white + blue is Sky).</li><li>Red + yellow is the blend Orange, yellow + blue is Green, red + blue is Purple; 2 of the same swatch is that color. <b>Red, yellow and blue can't be blended:</b> a Pet is red, yellow or blue only when both its swatches are.</li><li><b>Only the blends named for a Canvas color go to the Canvas.</b> Two of orange, green and purple (Olive, Russet, Slate) have no spot: a green Pet on the Canvas that gets an orange becomes Olive and goes back to its Palette.</li><li>A Pet can move to the Canvas spot of its blend's color, covering whoever is there. A covered Pet is not wiped out: it is out of play until the Pet on top of it moves or is wiped out.</li><li><b>Clashes</b> on one Pet wipe it out: red-green, orange-blue, yellow-purple, white-black, and 2 whites or 2 blacks.</li></ul>
@@ -1541,7 +1541,7 @@ function endScreen(V) {
 	const param = recipe ? SV.packReplay(recipe) : M.kind === 'spectate' ? M.replay || null : null;
 	if (param && (M.kind === 'local' || M.kind === 'online')) SV.addReplay({ p: param, won, how: V.over.how, players: V.players.map((p) => p.name), turns: V.turn });
 	if (publisher) { const p = publisher; publisher = null; if (p.endRun) p.endRun(); setTimeout(() => p.finish({ won, replay: param }).catch(() => {}), 1200); }
-	const how = { canvas: '3 Pets on the Canvas', wipe: V.teams ? 'every Rival Pet wiped out' : 'every Rival wiped out', deck: 'a Rival ran out of cards', stalemate: 'a stalemate', concede: 'a Rival left', rainbow: 'Rainbow World: all 6 rainbow colors in hand' }[V.over.how] || V.over.how;
+	const how = { canvas: '3 Pets on the Canvas', wipe: V.teams ? 'every Rival Pet wiped out' : 'every Rival wiped out', covered: 'no Rival Pets left in play', deck: 'a Rival ran out of cards', stalemate: 'a stalemate', concede: 'a Rival left', rainbow: 'Rainbow World: all 6 rainbow colors in hand' }[V.over.how] || V.over.how;
 	const bgEl = h('div', 'rp-modal-bg rp-end-bg'), m = h('div', 'rp-panel rp-modal rp-end' + (won && playing() ? ' won' : ''));
 	m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'The match is over');
 	m.append(h('h3', '', V.over.winner ? (won && playing() ? (V.teams ? 'You and ' + esc(teamName(V, V.over.winners.filter((s) => s !== V.me))) + ' win!' : 'You win!') : esc(winnerName(V)) + ' ' + winVerb(V)) : 'A draw'), h('div', 'muted', esc(how) + ` · turn ${V.turn}`));

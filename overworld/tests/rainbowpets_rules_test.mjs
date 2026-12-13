@@ -32,7 +32,7 @@ const act = (S, s, a) => R.act(S, s, a);
 	// colors matching". Rules rev 1 let two secondaries make the primary between them.)
 	A(['OG', 'GP', 'OP', 'GO', 'PG', 'PO'].every((x) => m(x[0], x[1]).c === null && !m(x[0], x[1]).wipe), 'two secondaries make no Canvas color: orange + green is not yellow, green + purple is not blue, orange + purple is not red');
 	A(['R', 'Y', 'B'].every((p) => R.COLORS.filter((a) => R.COLORS.filter((b) => m(a, b).c === p).length).join('') === p), 'red, yellow and blue come only from 2 of the same');
-	A(R.RP_RULES_REV === 7 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
+	A(R.RP_RULES_REV >= 7 && R.mix('O', 'G', {}, 1).c === 'Y' && R.mix('O', 'P', {}, 1).c === 'R', 'rules rev 1 (a match begun before the ruling) still mixes them the old way');
 	{
 		const palee = R.PETS.find((p) => p.name === 'Palee'), mates = R.PETS.filter((p) => p !== palee).slice(0, 2).map((p) => p.id);
 		A(palee.c.slice().sort().join('') === 'OP', 'Palee is printed orange + purple');
@@ -253,6 +253,28 @@ const act = (S, s, a) => R.act(S, s, a);
 	act(T, 'a', { t: 'throw', from: 'a1', slot: 1, to: 'b2', toSlot: 0 });   // orange over Fuki's blue... blue card on top of white: orange + blue
 	A(T.over && T.over.winner === 'a' && T.over.how === 'wipe' && R.playerOf(T, 'b').out, 'the last of Bo\'s Pets wiped out: Ann wins', [T.over, R.colorsOf(T, 'b2')]);
 }
+// ---------- no Pets in play (rules rev 8; the maker, 2026-12-12: "If you have no more pets in play, you lose. Since covering
+// up a pet technically makes it 'not in play'". His case: a painter's last Pet covered on the Canvas, whose turns were then
+// skipped. The owner: Extra Pets keep you in; it takes effect at once.)
+{
+	// Bo's last Pet, Fluffy (orange), on the orange spot; his other two wiped out, no Extra Pets. Ann's Sunset (orange) moves on top of it.
+	const last = (rev, extra = false) => {
+		const S = match(['Sunset', 'Furball', 'Poppy'], extra ? ['Fluffy', 'Perica', 'Fuki', 'Mia'] : ['Fluffy', 'Perica', 'Fuki']);
+		if (rev) S.rev = rev;
+		const B = R.playerOf(S, 'b');
+		B.palette = [[], [], []]; S.canvas.O = ['b0']; B.wiped.push('b1', 'b2');
+		turnOf(S, 'a', []);
+		act(S, 'a', { t: 'move', pet: 'a0' });
+		return S;
+	};
+	const S = last();
+	A(R.whereIs(S, 'b0').zone === 'canvas' && !R.whereIs(S, 'b0').top && S.over && S.over.winner === 'a' && S.over.how === 'covered' && R.playerOf(S, 'b').out, 'Ann covers Bo\'s last Pet on the Canvas: Bo has no Pets in play and no Extra Pets, so he is out at once and Ann wins', S.over);
+	A(S.log.some((e) => e.t === 'out' && e.seat === 'b' && e.why === 'covered'), 'the log says why: no Pets in play');
+	const X = last(undefined, true);
+	A(!X.over && !R.playerOf(X, 'b').out && R.playerOf(X, 'b').extra.length === 1, 'with an Extra Pet left to bring in, Bo plays on (the owner: Extra Pets keep you in)', X.over);
+	const O = last(7);
+	A(!O.over && !R.playerOf(O, 'b').out, 'a match begun on rules rev 7 plays as it did: a covered last Pet does not put its painter out', O.over);
+}
 // ---------- the optional rules
 {
 	const S = R.newMatch({ seed: 'o', seats: [{ name: 'A', pets: [id('Mia'), id('Furball'), id('Poppy')] }, { name: 'B', pets: [id('Chicky'), id('Perica'), id('Fuki')] }], opts: { whiteClear: true, nonsense: true } });
@@ -326,13 +348,17 @@ const act = (S, s, a) => R.act(S, s, a);
 
 // ---------- a seat's view is enough to say what it may do (an online page holds only its view)
 {
-	const setup = { seed: 'fv', seats: [{ name: 'A', pets: ['p1', 'p2', 'p3', 'p4'], cpu: 'normal' }, { name: 'B', pets: ['p10', 'p11', 'p12'], cpu: 'normal' }] };
-	const S = R.newMatch(setup); let checked = 0, bad = [];
+	let checked = 0; const bad = [];
+	// (matches on more seeds until there are enough positions: a match can end early, e.g. a painter with no Pets in play, rev 8)
+	for (const seed of ['fv', 'fv2', 'fv3', 'fv4']) {
+	if (checked > 40) break;
+	const S = R.newMatch({ seed, seats: [{ name: 'A', pets: ['p1', 'p2', 'p3', 'p4'], cpu: 'normal' }, { name: 'B', pets: ['p10', 'p11', 'p12'], cpu: 'normal' }] });
 	for (let k = 0; k < 120 && !S.over; k++) {
 		const seat = R.toAct(S), F = R.fromView(R.view(S, seat));
 		const a = J(R.legal(S, seat).map((x) => J(x)).sort()), b = J(R.legal(F, seat).map((x) => J(x)).sort());
-		if (a !== b) bad.push(k); checked++;
+		if (a !== b) bad.push(seed + ':' + k); checked++;
 		const c = choose(S, seat, 'normal'); R.act(S, seat, c);
+	}
 	}
 	A(checked > 30 && bad.length === 0, `over ${checked} positions, the moves a seat may make read from its own view are exactly the engine's`, bad.slice(0, 5));
 }

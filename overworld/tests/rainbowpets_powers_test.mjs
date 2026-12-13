@@ -499,7 +499,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 			A(!S.pending && S.pets.b1.slots[0].length + S.pets.b1.slots[1].length === 1, 'nobody holds a Newspaper now: the next throw lands at once');
 		} else A(!S.pending && (S.pets.b0.slots[0].length + S.pets.b0.slots[1].length === on0 + 1 || R.whereIs(S, 'b0').zone === 'wiped') && B.hand.includes(news), 'a rev 6 match: a power' + "'" + 's throw cannot be answered with a Newspaper, it lands');
 	}
-	A(R.RP_RULES_REV === 7 && mk(undefined, ['Beeza', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Cosmo']).rev === 7, 'a new match is played on rules rev 7');
+	A(R.RP_RULES_REV >= 7 && mk(undefined, ['Beeza', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Cosmo']).rev === R.RP_RULES_REV, 'a new match is played on the rules of today (rev 7 or later)');
 }
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it
 {
