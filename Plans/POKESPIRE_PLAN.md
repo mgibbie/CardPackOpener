@@ -1,0 +1,115 @@
+# Pokespire
+
+The owner, 2026-12-12: "I think I want to do pokemon Slay the spire." A single-player deckbuilder roguelike with
+Pokémon. It is a genre, not a copy: Pokespire's cards, enemies, relics and words are its own, built from Pokémon's
+moves and abilities.
+
+## 1. What the owner asked for
+
+- **Runs** on randomly generated, node-based maps.
+- **A card for every move.** Each monster has its own deck, and the cards it may have come from its real moveset.
+- **Health** is set by balancing, not by base stats. **A Tackle card does the same damage whoever uses it.**
+- **Conditions:** Pokémon's status conditions, hazards and weather, the deckbuilder conditions, and enemies that show
+  their intents.
+- **Single player only.** Each region is its own campaign.
+- **First step:** "make a card for every Pokémon move & ability before we start developing the game more."
+
+## 2. The owner's rulings (2026-12-12)
+
+| Question | Ruling |
+|---|---|
+| Scale | Deckbuilder numbers: 3 energy a turn; Tackle is a 1-energy card for about 6 damage; damage grows with the move's power; cost 0 to 3; monster health in the tens. |
+| Accuracy | Cards always hit. A low-accuracy move becomes a stronger card instead. |
+| Types | Super effective x1.5, not very effective x0.5, immune x0, shown as you aim. No same-type bonus (a move does the same damage whoever uses it). |
+| Abilities | Each ability is a Power card. A Pokémon's own ability starts every combat in play (no energy, no draw). Other abilities' cards can turn up as rare rewards. |
+| PP | Ignored, and not shown at all. |
+| Your side | You start a run with 1 Pokémon and may have up to 3 by its end. |
+| Movesets | Everything a Pokémon learns: level-up, TM, tutor and egg moves. |
+| Conditions | Merged with the deckbuilder's. Stat changes become Strength / Dexterity / Weak / Vulnerable / Frail; Pokémon statuses, weather, terrain and hazards stay their own. |
+
+## 3. Stage 0: the cards
+
+Each card is made by `tools/pokespire_gen_cards.mjs` from:
+
+- the game's own move list (`overworld/data/moves_battle.json`: 882 moves);
+- Pokémon Showdown's move data (MIT; the subset vendored in `tools/pokespire/`) for each move's effects;
+- the abilities (`overworld/data/species_abilities.json`: 318, with Showdown's short texts for the 300 official ones).
+
+A move with a plain shape becomes a card by the rules below. A move with an effect of its own (Low Kick, Counter,
+Metronome, ...), and every ability, has a hand-made card in `tools/pokespire/curated_*.json`. The generator says how many
+of each there are, and a test fails if a move or an ability has no card.
+
+### Move cards by rule
+
+- **Kind.**
+  - A move with power is an **Attack**.
+  - A status move is a **Skill**.
+  - An ability is a **Power**.
+- **Cost.**
+  - Cost goes by the move's power, after the accuracy bonus: up to 60 costs 1, up to 100 costs 2, and over 100
+    costs 3.
+  - A priority move of 50 power or less costs 0.
+  - Status moves cost 1, or 0 for a small effect, or 2 for a large one.
+- **Damage.** Power x a rate by cost: 0.11 at cost 0, 0.15 at cost 1, 0.17 at cost 2, 0.19 at cost 3.
+  - Tackle (40, cost 1): 6.
+  - Thunderbolt (90, cost 2): 15.
+  - Hyper Beam (150, cost 3): 29.
+- **Accuracy.** Below 100%, damage is x(1 + the accuracy missing): Thunder (110, 70%) is power 143 and does 27.
+- **Multi-hit.** Hits 2 to 5 times counts as 3 hits. Cost goes by the total power; damage is per hit.
+- **Spread moves** (all foes) hit every enemy for x0.75.
+- **Recoil and drain.** Recoil loses that share of the damage dealt; drain heals that share.
+- **Secondary effects** are certain on a card, but scaled by their chance.
+  - Burn and Poison stacks: 4 x chance, at least 1.
+  - Paralysis, Sleep, Freeze and Flinch are kept only at a chance of 20% or more.
+  - A stat change at a chance under 20% is dropped.
+- **Stat changes.**
+  - On yourself:
+    - Attack or Sp. Atk +n: Strength +n.
+    - Defense or Sp. Def +n: Dexterity +n.
+    - Speed +n: draw n next turn.
+    - Evasion +n: Block 4n.
+  - Lowered on yourself: the matching debuff on yourself.
+  - On a target:
+    - Attack or Sp. Atk -n: Weak n.
+    - Defense or Sp. Def -n: Vulnerable n.
+    - Speed -n: Frail n.
+- **Healing** (Recover and the like) heals half of the move's share of max HP, and Exhausts.
+- **Weather, terrain, hazards and screens** set the field condition (section 4).
+- **A switching move** (U-turn) swaps your active Pokémon, or draws 1 when you have only one.
+
+### Conditions (Pokespire's own definitions; the owner may correct any)
+
+| Condition | What it does |
+|---|---|
+| Strength / Dexterity | +1 damage per hit / +1 Block per Block card, for each point. |
+| Weak / Vulnerable / Frail | For N turns: deals 25% less / takes 50% more attack damage / gains 25% less Block. |
+| Burn N | Loses N HP at the end of its turn, then N goes down by 1; while Burned it deals 25% less attack damage. |
+| Poison N | Loses N HP at the end of its turn, then N goes down by 1. |
+| Badly Poisoned N | As Poison, but N goes UP by 1 each turn. |
+| Paralysis N | For N turns: an enemy's attack intents deal 50% less; you draw 1 fewer card. |
+| Sleep N | Skips its next N actions (an enemy's intent shows it asleep); you can play no Attacks. Wakes when hit for 10 or more. |
+| Freeze | Skips its next action; a Fire attack thaws it. |
+| Confusion N | For N turns: an enemy's next attack hits itself; your cards cost a random 0 to 3 when drawn. |
+| Flinch | The target's next action this turn is cancelled (only if it has not acted). |
+| Buffer N | The next N times it would lose HP, it doesn't. |
+| Block | Absorbs damage until its owner's next turn. |
+
+| Field | What it does |
+|---|---|
+| Weather (5 turns) | Rain: Water attacks +50%, Fire -50%. Sun: Fire +50%, Water -50%. Sand: at each turn's end every non-Rock/Ground/Steel loses 2 HP; Rock gains 3 Block a turn. Snow: Ice gains 3 Block a turn; Hail as Sand for non-Ice. |
+| Terrain (5 turns) | Electric: Electric attacks +30%, no Sleep. Grassy: everyone heals 1 at turn's end, Grass +30%. Psychic: Psychic +30%, priority (cost-0) attacks cannot target. Misty: Dragon -50%, no new statuses. |
+| Hazards (the enemy side, all combat) | Spikes (up to 3 layers): each enemy loses 2 / 3 / 4 HP at the start of its turn. Toxic Spikes: each enemy that enters gets Poison 3. Stealth Rock: each enemy loses 3 x its Rock weakness at the start of its turn. Sticky Web: each enemy that enters gets Frail 2. |
+| Screens (3 turns) | Reflect / Light Screen: your side takes 25% less attack damage (both: 40%). Aurora Veil: as both, only in Snow. |
+
+## 4. Later stages (after the owner has seen the cards)
+
+1. The combat engine: pure and seeded, with turns, energy, draw, intents and conditions.
+2. Monsters: decks from their movesets, health by balance, and enemy intents drawn from their own decks.
+3. The run: a node map (fights, elites, rests, shops, events, a boss), rewards, and up to 3 Pokémon.
+4. Regions as campaigns.
+5. The house rules (`Plans/NEW_GAME_RULES.md`):
+   - the Balatro/Micatro look and sounds;
+   - keyboard, controller and touch;
+   - stars on the account;
+   - live watching, replays, clips and bets on runs;
+   - every registry.

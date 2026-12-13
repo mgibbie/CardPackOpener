@@ -1,0 +1,601 @@
+{
+  "mudsport": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "field", "f": "mudsport", "turns": 5 }],
+    "text": "For 5 turns, Electric attacks deal 50% less damage.",
+    "note": "movefx.js field mudSport; rules/modifiers.js: Electric moves x0.5 while it lasts. NEW OP field {f, turns}: a whole-field effect (mudsport, watersport, trickroom, wonderroom, uproar) for N turns."
+  },
+  "naturalgift": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 14 }],
+    "exhaust": true,
+    "text": "Deal 14 damage. Exhaust.",
+    "note": "battle.js: power 80 with a held berry (fails without one), the berry sets its type and is eaten. Pokespire has no held berries yet: the berry is spent as Exhaust; the card keeps the Normal type."
+  },
+  "naturepower": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 14 }],
+    "text": "Deal 14 damage.",
+    "note": "battle.js: call 'nature' always uses Tri Attack (80 power). This is the Tri Attack card's numbers."
+  },
+  "naturesmadness": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgPctHp", "pct": 0.5 }],
+    "exhaust": true,
+    "text": "Deal damage equal to half the target's current HP. Exhaust.",
+    "note": "movefx.js fixed 'half': halves the target's current HP. NEW OP dmgPctHp {pct}: damage = pct of the target's CURRENT HP (rounded down, at least 1). Exhaust so a boss is halved only once per combat."
+  },
+  "nightmare": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "nightmare", "n": 4, "to": "target", "ifTarget": "sleep" }],
+    "text": "If the target is Asleep, apply 4 Nightmare.",
+    "note": "battle.js: fails unless the target is asleep; then it loses 1/4 max HP each turn while asleep. NEW CONDITION nightmare N: loses N HP at the end of each turn while Asleep; ends when it wakes. NEW FIELD ifTarget (on any fx): the fx happens only if the target has that condition."
+  },
+  "nightshade": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "fixedDmg", "n": 9 }],
+    "text": "Deal exactly 9 damage.",
+    "note": "movefx.js fixed 'level': damage = the user's level (the AI rates it 60 power). Level is the user's, so the card is flat. NEW OP fixedDmg {n}: exactly n damage, not changed by Strength, Weak, Vulnerable or type effectiveness (a type immunity still stops it; Block still absorbs it)."
+  },
+  "octolock": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }],
+    "text": "Apply Trapped.",
+    "note": "movefx.js noSwitch: the target can no longer escape (the game does not do the per-turn Defense drops). NEW CONDITION trapped: can't flee, switch out or be swapped out for the rest of combat."
+  },
+  "odorsleuth": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "foresight", "n": 1, "to": "target" }, { "op": "draw", "n": 1 }],
+    "text": "Apply Identified. Draw 1 card.",
+    "note": "battle.js fx.foresight: target.foresight, so Normal and Fighting moves hit a Ghost (rules/immunity.js). NEW CONDITION foresight (shown as Identified): Normal and Fighting attacks hit it even if it is Ghost type. Draw 1 so a non-Ghost target is not a dead card (assumed)."
+  },
+  "tailwind": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "haste", "n": 4 }],
+    "text": "Gain 4 Haste.",
+    "note": "battle.js: side tailwind for 4 turns, the side's Speed x2. Speed is draw. NEW CONDITION haste N: draw 1 more card at the start of each turn for N turns."
+  },
+  "takeheart": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 1 }, { "op": "gain", "cond": "dexterity", "n": 1 }, { "op": "cure", "to": "self" }],
+    "text": "Gain 1 Strength. Gain 1 Dexterity. Remove your status conditions.",
+    "note": "movefx.js: Sp. Atk +1, Sp. Def +1, and cures the user."
+  },
+  "taunt": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "taunt", "n": 3, "to": "target" }],
+    "text": "Apply 3 Taunt.",
+    "note": "battle.js restrict 'taunt': tauntTurns = 3, status moves can't be chosen. NEW CONDITION taunt N: for N turns an enemy only uses attack intents (on you: you can't play Skills)."
+  },
+  "teatime": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "heal", "pct": 0.15 }, { "op": "cure", "to": "self" }, { "op": "heal", "pct": 0.1, "to": "allEnemies" }],
+    "exhaust": true,
+    "text": "Heal 15% of your max HP and remove your status conditions. ALL enemies heal 10% of their max HP. Exhaust.",
+    "note": "battle.js fx.teatime: EVERY battler holding a berry eats it (heals / cures). No held berries in Pokespire: everyone gets a berry's worth; the enemies' share is the drawback. heal gains to: allEnemies."
+  },
+  "telekinesis": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "vulnerable", "n": 1, "to": "target" }, { "op": "apply", "cond": "lifted", "n": 3, "to": "target" }],
+    "text": "Apply 1 Vulnerable. Apply 3 Lifted.",
+    "note": "battle.js: target.telekinesis = 3, every move hits it (sureHit) and it floats. Cards always hit, so 'can't dodge' becomes 1 Vulnerable. NEW CONDITION lifted N: for N turns Ground attacks can't hit it."
+  },
+  "teleport": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "flee" }],
+    "exhaust": true,
+    "text": "Escape this combat (not an elite or boss). You get no reward. Exhaust.",
+    "note": "battle.js fx.fleeSelf: flees a wild battle, fails in a trainer battle. Elites and bosses are the trainer battles. NEW OP flee: leave a normal combat with no reward."
+  },
+  "thief": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "stealBuff", "n": 1 }],
+    "text": "Deal 9 damage. Take 1 buff from the target.",
+    "note": "battle.js: 60 power, steals the target's held item (fx.steal). An enemy's 'item' is a buff. NEW OP stealBuff {n}: move n of the target's buffs (Strength, Dexterity, Buffer, Regen, ...) to you, the largest first."
+  },
+  "tidyup": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "clearHazards" }, { "op": "gain", "cond": "strength", "n": 1 }, { "op": "drawNext", "n": 1 }],
+    "text": "Remove all hazards. Gain 1 Strength. Next turn, draw 1 more card.",
+    "note": "movefx.js: clears hazards on both sides, Attack +1, Speed +1. NEW OP clearHazards: removes every hazard on both sides."
+  },
+  "topsyturvy": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "invertConds" }],
+    "text": "The target's Strength becomes Weak and its Dexterity becomes Vulnerable, and the other way round.",
+    "note": "battle.js fx.invertBoosts: every stat stage flips sign. NEW OP invertConds: Strength <-> Weak and Dexterity <-> Vulnerable on the target, same amounts."
+  },
+  "torment": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "torment", "n": 1, "to": "target" }],
+    "text": "Apply Torment.",
+    "note": "battle.js restrict 'torment': the target can't use the same move twice in a row, for the rest of the battle. NEW CONDITION torment: an enemy never uses the same intent twice in a row (on you: you can't play the same card twice in a row)."
+  },
+  "transform": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "copyEnemyCards", "n": 3 }, { "op": "copyConds" }],
+    "exhaust": true,
+    "text": "Add 3 random cards from the target's deck to your hand. They Exhaust. Copy the target's Strength and Dexterity. Exhaust.",
+    "note": "battle.js fx.transform: takes the target's species, types, stats, stat stages and moves. Enemies' decks come from their movesets. NEW OP copyEnemyCards {n}: add copies of n random cards from the target's deck to your hand (they Exhaust). NEW OP copyConds: you gain the target's Strength and Dexterity."
+  },
+  "trick": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "giveDebuff", "n": 1 }, { "op": "stealBuff", "n": 1 }],
+    "text": "Move 1 of your debuffs to the target. Take 1 buff from it.",
+    "note": "movefx.js itemSwap: user and target swap held items. Items map to buffs/debuffs. NEW OP giveDebuff {n}: move n of your debuffs (Weak, Vulnerable, Frail, a status) to the target."
+  },
+  "trickortreat": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "addType", "type": "Ghost" }],
+    "text": "The target becomes Ghost type too.",
+    "note": "movefx.js addType 'Ghost': adds Ghost to the target's types. NEW OP addType {type}: the target gains a type for the combat."
+  },
+  "trickroom": {
+    "kind": "skill", "cost": 2, "target": "self",
+    "fx": [{ "op": "field", "f": "trickroom", "turns": 5 }],
+    "exhaust": true,
+    "text": "For 5 turns, your cards that cost 2 or more cost 1 less, and cards that cost 0 cost 1. Exhaust.",
+    "note": "battle.js: fieldFx.trickroom flips the speed order (slower first) for 5 turns. Priority cards are the cost-0 ones, so slow (costly) cards get cheaper and the fast ones dearer."
+  },
+  "trumpcard": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 6 }, { "op": "rampPerUse", "n": 6, "max": 30 }],
+    "text": "Deal 6 damage. +6 for each time you played this card this combat (up to 30).",
+    "note": "battle.js: power 40/50/60/80/200 the more it has been used. The times it has been played this combat stand in. NEW OP rampPerUse {n, max}: +n damage per earlier play of this card this combat, total up to max."
+  },
+  "uproar": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 15 }, { "op": "field", "f": "uproar", "turns": 3 }],
+    "text": "Deal 15 damage. For 3 turns, nobody can fall Asleep and the Asleep wake up.",
+    "note": "battle.js: 90 power, locks in for 2-3 turns (lockIn) and keeps everyone awake (rules/immunity.js 'uproar'). field uproar: no Sleep for N turns."
+  },
+  "veeveevolley": {
+    "kind": "attack", "cost": 3, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 19 }],
+    "text": "Deal 19 damage.",
+    "note": "battle.js: power from friendship, up to 102 (rules/status.js rates it 102). A partner's friendship is maxed, so it is flat 102."
+  },
+  "venomdrench": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "weak", "n": 2, "to": "target", "ifTarget": "poison" }, { "op": "apply", "cond": "frail", "n": 1, "to": "target", "ifTarget": "poison" }],
+    "text": "If the target is Poisoned, apply 2 Weak and 1 Frail.",
+    "note": "movefx.js: Attack, Sp. Atk and Speed -1, only on a poisoned target (needsPoisoned). ifTarget poison counts Badly Poisoned too."
+  },
+  "watersport": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "field", "f": "watersport", "turns": 5 }],
+    "text": "For 5 turns, Fire attacks deal 50% less damage.",
+    "note": "movefx.js field waterSport; rules/modifiers.js: Fire moves x0.5 while it lasts."
+  },
+  "whirlwind": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "blowAway" }],
+    "exhaust": true,
+    "text": "A normal enemy leaves the combat. You get no reward for it. Exhaust.",
+    "note": "battle.js fx.blow: ends a wild battle, forces a trainer's switch. NEW OP blowAway: a non-elite, non-boss target leaves combat (no reward for it); on an elite or boss it does nothing."
+  },
+  "wideguard": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "wideguard", "n": 1 }],
+    "text": "Gain Wide Guard: this turn, attacks that hit ALL of your side deal no damage.",
+    "note": "battle.js sideGuard 'wide': this turn the side is walled from spread moves. NEW CONDITION wideguard: until your next turn, enemy attacks that target your whole side are blocked."
+  },
+  "wish": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "heal", "pct": 0.25 }, { "op": "delay" }],
+    "exhaust": true,
+    "text": "Heal 25% of your max HP at the start of your next turn. Exhaust.",
+    "note": "battle.js fx.wish: half the user's max HP heals the side's active Pokemon at the end of the next turn. Healing rule: half the share, Exhausts."
+  },
+  "wonderroom": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "field", "f": "wonderroom", "turns": 5 }],
+    "exhaust": true,
+    "text": "For 5 turns, everyone's Vulnerable acts as Frail and Frail acts as Vulnerable. Exhaust.",
+    "note": "battle.js: wonderRoom makes attacks use the other defense stat (Def <-> Sp. Def) for 5 turns. Pokespire's two defense debuffs trade roles instead (assumed mapping)."
+  },
+  "worryseed": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "setAbility", "ability": "insomnia" }],
+    "text": "The target's ability becomes Insomnia.",
+    "note": "movefx.js abilitySet 'insomnia'. NEW OP setAbility {ability}: the target's ability Power is replaced for the combat."
+  },
+  "wringout": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgTargetHp", "max": 20 }],
+    "text": "Deal up to 20 damage: less the more HP the target has lost.",
+    "note": "battle.js: power 120 x the target's HP share. NEW OP dmgTargetHp {max}: damage = max x the target's current HP / max HP (at least 1). Typical 80 power, so cost 2."
+  },
+  "acupressure": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "randomOf", "options": [[{ "op": "gain", "cond": "strength", "n": 2 }], [{ "op": "gain", "cond": "dexterity", "n": 2 }], [{ "op": "drawNext", "n": 2 }]] }],
+    "text": "At random: gain 2 Strength, gain 2 Dexterity, or next turn draw 2 more cards.",
+    "note": "battle.js: a random stat (atk/def/spa/spd/spe) +2; the move IS randomness. NEW OP randomOf {options}: does one of the fx lists at random."
+  },
+  "afteryou": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "draw", "n": 1 }],
+    "text": "Draw 1 card.",
+    "assumed": true,
+    "note": "movefx.js noop: the game does nothing. In Pokemon the target moves right after the user; letting the next play happen at once is a cheap draw."
+  },
+  "allyswitch": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "switch" }],
+    "text": "Switch your active Pokemon (alone: draw 1).",
+    "note": "battle.js fx.allySwitch: the user and its doubles partner trade places (fails with no ally). Priority 2, so cost 0."
+  },
+  "aromatherapy": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "cure", "to": "team" }],
+    "text": "Remove the status conditions of ALL your Pokemon.",
+    "note": "battle.js fx.cureParty: cures the whole party. cure gains to: team."
+  },
+  "aromaticmist": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 1 }],
+    "text": "Gain 1 Dexterity.",
+    "note": "battle.js allyBoost: the doubles partner's Sp. Def +1 (fails alone). Pokespire fights one at a time, so ally boosts go to your active Pokemon."
+  },
+  "assist": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "callMove", "from": "team" }],
+    "text": "Play a random card from your other Pokemon's decks for free (alone: from your own).",
+    "note": "battle.js call 'assist': uses a random move of another party member; the move IS randomness. NEW OP callMove {from}: play a copy of a card for free; from 'team' = a random card of your other Pokemon, 'last' = the last card or enemy move played this combat."
+  },
+  "attract": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "infatuated", "n": 2, "to": "target" }],
+    "text": "Apply 2 Infatuated.",
+    "note": "battle.js: target.attracted (only on the opposite gender; Oblivious blocks it); an infatuated mon is immobilized half the time. Cards always hit and are not random, so no gender check and a sure skip. NEW CONDITION infatuated N: skips every other action for N turns (on you: every other card you play costs 1 more)."
+  },
+  "batonpass": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "switch", "pass": true }],
+    "text": "Switch your active Pokemon. It keeps your Strength, Dexterity and buffs (alone: draw 1).",
+    "note": "battle.js fx.batonPass: switches out, the incoming mon keeps the stat stages. switch gains pass: true."
+  },
+  "beatup": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgPerAlly", "n": 5 }],
+    "text": "Deal 5 damage for each of your Pokemon that is standing and has no status.",
+    "note": "battle.js: one hit summing 5 + base Atk/10 per healthy, status-free party member (rated 40). NEW OP dmgPerAlly {n}: one hit of n per Pokemon on your team (active included) that is not fainted and has no status."
+  },
+  "bellydrum": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "loseHp", "pct": 0.5 }, { "op": "gain", "cond": "strength", "n": 6 }],
+    "exhaust": true,
+    "text": "Lose 50% of your max HP. Gain 6 Strength. Exhaust.",
+    "note": "battle.js fx.bellydrum: costs half max HP (fails at or under it) and sets Attack to +6. Strength 6 for +6 stages; Exhaust so it is once a combat."
+  },
+  "bestow": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "giveDebuff", "n": 1 }],
+    "text": "Move 1 of your debuffs to the target.",
+    "note": "battle.js fx.itemGive: the user hands its held item to an empty-handed target. The thing given away is a debuff."
+  },
+  "bide": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "bide", "n": 1 }],
+    "text": "Gain Bide: at the start of your next turn, deal double the attack damage you took until then to the last enemy that hit you.",
+    "note": "battle.js: stores damage taken (bideDmg) and pays back x2 (fixed 'bide'). NEW CONDITION bide: at the start of its owner's next turn, deals 2x the attack damage it took since it was gained to the last attacker."
+  },
+  "block": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }],
+    "text": "Apply Trapped.",
+    "note": "movefx.js noSwitch: the target can no longer escape."
+  },
+  "camouflage": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "setType", "type": "Normal" }],
+    "text": "Become Normal type for this combat.",
+    "note": "movefx.js typeSelf 'Normal': the game always makes the user Normal (no terrain check). NEW OP setType {type}: your active Pokemon's type for the combat; type may be a type name, 'firstCard' (the type of the first card in your hand), 'random', or 'copy' (the target's types)."
+  },
+  "celebrate": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "draw", "n": 1 }],
+    "exhaust": true,
+    "text": "Congratulations! Draw 1 card. Exhaust.",
+    "assumed": true,
+    "note": "battle.js festMsg: only says 'Congratulations!' (cosmetic, as in Pokemon). The draw is assumed so the card is not blank."
+  },
+  "charge": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 1 }, { "op": "gain", "cond": "charged", "n": 1 }],
+    "text": "Gain 1 Dexterity. Your next Electric attack deals double damage.",
+    "note": "battle.js fx.chargeUp: user.chargedUp (next Electric move x2) and Sp. Def +1. NEW CONDITION charged: the next Electric attack deals double damage, then it ends."
+  },
+  "clangoroussoul": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "loseHp", "pct": 0.33 }, { "op": "gain", "cond": "strength", "n": 2 }, { "op": "gain", "cond": "dexterity", "n": 2 }, { "op": "drawNext", "n": 1 }],
+    "exhaust": true,
+    "text": "Lose 33% of your max HP. Gain 2 Strength. Gain 2 Dexterity. Next turn, draw 1 more card. Exhaust.",
+    "note": "battle.js boostCost: pays 1/3 max HP, every stat +1 (Atk+SpA = Strength 2, Def+SpD = Dexterity 2, Speed = draw)."
+  },
+  "coaching": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 1 }, { "op": "gain", "cond": "dexterity", "n": 1 }],
+    "text": "Gain 1 Strength. Gain 1 Dexterity.",
+    "note": "battle.js allyBoost: the partner's Attack and Defense +1 (fails alone). Ally boosts go to your active Pokemon."
+  },
+  "comeuppance": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgTaken", "x": 1.5 }],
+    "text": "Deal 1.5x the attack damage you took since your last turn.",
+    "note": "movefx.js fixed 'metalburst': pays back 1.5x the last hit taken (fails if none). NEW OP dmgTaken {x}: deals x times the attack damage you took since the end of your last turn."
+  },
+  "conversion": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "setType", "type": "firstCard" }],
+    "text": "Become the type of the first card in your hand.",
+    "note": "movefx.js typeSelf 'firstmove': the user becomes its first move's type."
+  },
+  "healpulse": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "heal", "pct": 0.25 }],
+    "exhaust": true,
+    "text": "Heal 25% of your max HP. Exhaust.",
+    "note": "movefx.js healTarget 0.5: heals the TARGET half its max HP (an ally in doubles). Pokespire has no ally on the field, so it heals you; healing rule: half the share, Exhausts."
+  },
+  "heartswap": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "swapConds" }],
+    "text": "Swap your Strength, Dexterity, Weak, Vulnerable and Frail with the target's.",
+    "note": "movefx.js swapBoosts 'all': user and target swap every stat stage. NEW OP swapConds: you and the target trade Strength, Dexterity, Weak, Vulnerable and Frail."
+  },
+  "heatcrash": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgPerSmallTarget", "n": 7, "per": 3, "max": 20 }],
+    "text": "Deal 7 damage, +3 for each 10 max HP you have over the target (up to 20).",
+    "note": "battle.js: 40-120 power by how much lighter the target is than the user (rated 80). Weight is max HP, as in Low Kick. NEW OP dmgPerSmallTarget {n, per, max}: +per for each 10 max HP you have over the target, total up to max."
+  },
+  "heavyslam": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgPerSmallTarget", "n": 7, "per": 3, "max": 20 }],
+    "text": "Deal 7 damage, +3 for each 10 max HP you have over the target (up to 20).",
+    "note": "battle.js: same weight-ratio power as Heat Crash (40-120, rated 80)."
+  },
+  "helpinghand": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "empower", "n": 1 }],
+    "text": "Your next attack this turn deals 50% more damage.",
+    "note": "battle.js fx.helpingHand: the partner's move this turn x1.5 (fails alone). Priority 5, so cost 0; it boosts your own next attack. NEW CONDITION empower N: your next N attacks this turn deal 50% more damage."
+  },
+  "recycle": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "recycle" }],
+    "text": "Put the last card you Exhausted this combat into your hand.",
+    "note": "battle.js fx.recycle: gives back the item the user used up (fails if none). A used-up thing is an Exhausted card. NEW OP recycle: the last card you Exhausted this combat returns to your hand."
+  },
+  "reflecttype": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "setType", "type": "copy" }],
+    "text": "Become the target's type for this combat.",
+    "note": "movefx.js typeSelf 'copy': the user takes the target's types."
+  },
+  "rest": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "heal", "pct": 0.5 }, { "op": "cure", "to": "self" }, { "op": "apply", "cond": "sleep", "n": 2, "to": "self" }],
+    "exhaust": true,
+    "text": "Heal 50% of your max HP and remove your status conditions. Gain 2 Sleep. Exhaust.",
+    "note": "movefx.js: heals to full and the user falls asleep (selfStatus slp, 2 turns). Healing rule: half the share, Exhausts."
+  },
+  "reversal": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgLowHp", "n": 3, "per": 2 }],
+    "text": "Deal 3 damage, +2 for each 10% of your max HP you are missing.",
+    "note": "battle.js pinchPower: 20-200 power the lower the user's HP (rated 50). The user's HP is allowed. NEW OP dmgLowHp {n, per}: +per damage for each 10% of max HP you are missing."
+  },
+  "revivalblessing": {
+    "kind": "skill", "cost": 2, "target": "self",
+    "fx": [{ "op": "revive", "pct": 0.5 }],
+    "exhaust": true,
+    "text": "Revive a fainted Pokemon on your team with 50% of its max HP. Exhaust.",
+    "note": "battle.js fx.revive: the first fainted party member returns at half HP, status cleared (fails if none). NEW OP revive {pct}: a fainted teammate returns with pct of its max HP."
+  },
+  "roar": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "blowAway" }],
+    "exhaust": true,
+    "text": "A normal enemy leaves the combat. You get no reward for it. Exhaust.",
+    "note": "battle.js fx.blow: ends a wild battle, forces a trainer's switch (same as Whirlwind)."
+  },
+  "roleplay": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "copyAbility" }],
+    "text": "Gain a copy of the target's ability for this combat.",
+    "note": "movefx.js abilityCopy: the user's ability becomes the target's. NEW OP copyAbility: your ability Power becomes a copy of the target's for the combat."
+  },
+  "rototiller": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 2 }],
+    "text": "Gain 2 Strength.",
+    "note": "battle.js allyBoost: the partner's Attack and Sp. Atk +1 (the game drops the Grass-only rule). Ally boosts go to your active Pokemon."
+  },
+  "ruination": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgPctHp", "pct": 0.5 }],
+    "exhaust": true,
+    "text": "Deal damage equal to half the target's current HP. Exhaust.",
+    "note": "movefx.js fixed 'half': halves the target's current HP (as Nature's Madness)."
+  },
+  "safeguard": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "safeguard", "n": 5 }],
+    "text": "Gain 5 Safeguard.",
+    "note": "battle.js: side safeguard for 5 turns, blocks statuses and confusion from the foe. NEW CONDITION safeguard N: for N turns you can't be given Burn, Poison, Paralysis, Sleep, Freeze or Confusion."
+  },
+  "seismictoss": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "fixedDmg", "n": 9 }],
+    "text": "Deal exactly 9 damage.",
+    "note": "movefx.js fixed 'level': damage = the user's level (rated 60). Flat, as Night Shade."
+  },
+  "conversion2": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "setType", "type": "random" }],
+    "text": "Become a random type for this combat.",
+    "note": "movefx.js typeSelf 'random': the game picks a random type (Pokemon picks one that resists the target's last move). Owner may prefer the resisting type."
+  },
+  "copycat": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "callMove", "from": "last" }],
+    "text": "Play a copy of the last card or enemy move played this combat, for free.",
+    "note": "battle.js call 'copycat': uses the last move used in the battle (a.lastMoveId)."
+  },
+  "corrosivegas": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "stripBuff", "n": 2 }],
+    "text": "Remove 2 buffs from the target.",
+    "note": "battle.js: melts the target's held item (no damage). NEW OP stripBuff {n}: removes n of the target's buffs, the largest first."
+  },
+  "counter": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgTaken", "x": 2 }],
+    "text": "Deal double the attack damage you took since your last turn.",
+    "note": "battle.js fixed 'counter': 2x the last physical hit taken (fails otherwise), priority -5. Pokespire attacks have no physical/special split, so any attack counts."
+  },
+  "courtchange": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "swapHazards" }],
+    "text": "Swap the hazards on your side and the enemy side.",
+    "note": "battle.js fx.swapHazards: the two sides trade entry hazards. NEW OP swapHazards: the sides trade hazards."
+  },
+  "covet": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "stealBuff", "n": 1 }],
+    "text": "Deal 9 damage. Take 1 buff from the target.",
+    "note": "battle.js: 60 power, steals the target's held item (as Thief)."
+  },
+  "crushgrip": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgTargetHp", "max": 20 }],
+    "text": "Deal up to 20 damage: less the more HP the target has lost.",
+    "note": "battle.js: power 120 x the target's HP share (as Wring Out)."
+  },
+  "decorate": {
+    "kind": "skill", "cost": 2, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 4 }],
+    "text": "Gain 4 Strength.",
+    "note": "battle.js allyBoost: the partner's Attack and Sp. Atk +2 (fails alone). Ally boosts go to your active Pokemon; a large effect costs 2."
+  },
+  "defog": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "clearHazards" }, { "op": "loseBlock", "n": 4 }],
+    "text": "Remove all hazards. The target loses 4 Block.",
+    "note": "movefx.js: clears hazards on both sides and the target's evasion -1. Evasion is Block (4 per stage), so it strips 4. NEW OP loseBlock {n}: the target loses up to n Block."
+  },
+  "destinybond": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "destinybond", "n": 1 }],
+    "text": "Gain Destiny Bond: if you faint before your next turn, the enemy that knocked you out faints too.",
+    "note": "battle.js: user.destinyBond until its next action; the foe that KOs it faints too. NEW CONDITION destinybond: until its owner's next turn, whoever knocks it out also faints (a boss loses 30% of its max HP instead, assumed)."
+  },
+  "disable": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "disable", "n": 4, "to": "target" }],
+    "text": "Apply 4 Disable.",
+    "note": "battle.js restrict 'disable': the target's last move can't be used for 4 turns. NEW CONDITION disable N: for N turns an enemy can't use the intent it used last (on you: the last card you played can't be played)."
+  },
+  "doodle": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "copyAbility" }],
+    "text": "Gain a copy of the target's ability for this combat.",
+    "note": "movefx.js abilityCopy (as Role Play)."
+  },
+  "doomdesire": {
+    "kind": "attack", "cost": 3, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 27 }, { "op": "delay", "turns": 2 }],
+    "text": "Deal 27 damage. Lands at the start of your turn after next.",
+    "note": "battle.js: 140-power Steel hit that lands 2 turns later (delayed: 2). delay gains turns (default 1)."
+  },
+  "dragoncheer": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "empower", "n": 2 }],
+    "text": "Your next 2 attacks this turn deal 50% more damage.",
+    "note": "battle.js allyCrit: the partner gets Focus Energy (higher crit rate; fails alone). Crits are certain bonus damage here: empower on your own attacks."
+  },
+  "dragonrage": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "fixedDmg", "n": 7 }],
+    "text": "Deal exactly 7 damage.",
+    "note": "movefx.js fixed 40 HP (the AI rates it 45 power)."
+  },
+  "electrify": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "electrified", "n": 1, "to": "target" }],
+    "text": "Apply Electrified: the target's attacks this turn are Electric type.",
+    "note": "battle.js electrifyTarget: the target's move this turn becomes Electric (one turn). NEW CONDITION electrified: its attacks are Electric type until the end of the turn."
+  },
+  "electroball": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgPerCardPlayed", "n": 7, "per": 3, "max": 25 }],
+    "text": "Deal 7 damage, +3 for each other card you played this turn (up to 25).",
+    "note": "battle.js: 40-150 power by user Speed / target Speed (rated 70). Speed is the cards you get to play. NEW OP dmgPerCardPlayed {n, per, max}: +per for each other card played this turn, total up to max."
+  },
+  "embargo": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "embargo", "n": 5, "to": "target" }],
+    "text": "Apply 5 Embargo.",
+    "note": "battle.js: embargoTurns = 5, the target can't use items. NEW CONDITION embargo N: for N turns it can't gain buffs (Strength, Dexterity, Buffer, Regen, ...)."
+  },
+  "encore": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "encore", "n": 3, "to": "target" }],
+    "text": "Apply 3 Encore.",
+    "note": "battle.js restrict 'encore': the target must repeat its last move for 3 turns. NEW CONDITION encore N: for N turns an enemy repeats the intent it used last."
+  },
+  "endeavor": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "hpToUser" }],
+    "exhaust": true,
+    "text": "The target loses HP until it has as much as you. Exhaust.",
+    "note": "battle.js fixed 'endeavor': damage = target HP - user HP. NEW OP hpToUser: the target loses HP down to your current HP (nothing if it already has less)."
+  },
+  "entrainment": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "giveAbility" }],
+    "text": "The target's ability becomes a copy of yours.",
+    "note": "battle.js abilityGive: target.ability = the user's. NEW OP giveAbility: the target's ability Power is replaced by a copy of yours for the combat."
+  },
+  "fairylock": {
+    "kind": "skill", "cost": 0, "target": "allEnemies",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }],
+    "text": "Apply Trapped to ALL enemies.",
+    "note": "movefx.js noSwitch: no one can escape (Fairy Lock locks the whole field)."
+  },
+  "filletaway": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "loseHp", "pct": 0.5 }, { "op": "gain", "cond": "strength", "n": 4 }, { "op": "drawNext", "n": 2 }],
+    "exhaust": true,
+    "text": "Lose 50% of your max HP. Gain 4 Strength. Next turn, draw 2 more cards. Exhaust.",
+    "note": "battle.js boostCost: pays half max HP, Attack, Sp. Atk and Speed +2."
+  },
+  "finalgambit": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgUserHp" }, { "op": "selfKO" }],
+    "exhaust": true,
+    "text": "Deal damage equal to your current HP. Your active Pokemon faints. Exhaust.",
+    "note": "movefx.js fixed 'userHP', sacrifice: damage = the user's HP, then it faints. NEW OP dmgUserHp: damage equal to your current HP. NEW OP selfKO: your active Pokemon faints (the next one comes in; with none left the run ends)."
+  },
+  "fissure": {
+    "kind": "attack", "cost": 3, "target": "enemy",
+    "fx": [{ "op": "ohko", "bossDmg": 30 }],
+    "exhaust": true,
+    "text": "A normal enemy faints. An elite or boss takes 30 damage instead. Exhaust.",
+    "note": "movefx.js ohko: knocks the target out at 30% accuracy. Cards always hit, so the whole power goes into the certain KO, kept off elites and bosses. NEW OP ohko {bossDmg}: a non-elite, non-boss target faints; an elite or boss takes bossDmg."
+  },
+  "flail": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgLowHp", "n": 3, "per": 2 }],
+    "text": "Deal 3 damage, +2 for each 10% of your max HP you are missing.",
+    "note": "battle.js pinchPower: 20-200 power the lower the user's HP (as Reversal)."
+  },
+  "fling": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "discard", "n": 1 }, { "op": "dmg", "n": 9 }],
+    "text": "Discard 1 card. Deal 9 damage.",
+    "note": "battle.js: 60 power, throws and uses up the held item (fails without one). The thing thrown is a card from your hand. NEW OP discard {n}: discard n cards of your choice from your hand (none in hand: the card still deals its damage)."
+  }
+}

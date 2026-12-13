@@ -1,0 +1,693 @@
+{
+  "beastboost": {
+    "cost": 1,
+    "triggers": [{ "on": "enemyDies", "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Whenever an enemy dies, gain 1 Strength.",
+    "note": "battle.js: a KO raises the user's best stat by 1 stage (Moxie's shape). The best stat is read as Strength."
+  },
+  "torrent": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "type": "Water", "x": 1.5, "hpBelow": 0.33 }],
+    "text": "While below 1/3 HP, your Water attacks deal 50% more damage.",
+    "note": "rules/modifiers.js: the pinch table, Water x1.5 at 1/3 HP or less."
+  },
+  "raindish": {
+    "cost": 1,
+    "triggers": [{ "on": "turnEnd", "if": { "weather": "rain" }, "fx": [{ "op": "heal", "pct": 0.06 }] }],
+    "text": "At the end of your turn in Rain, heal 6% of your max HP.",
+    "note": "battle.js end of turn: in rain, heal 1/16 max HP. `if.weather` = the current weather."
+  },
+  "speedboost": {
+    "cost": 2,
+    "triggers": [{ "on": "turnStart", "fx": [{ "op": "draw", "n": 1 }] }],
+    "text": "At the start of your turn, draw 1 card.",
+    "note": "battle.js end of turn: Speed +1 stage every turn. Speed each turn = turnStart draw 1 (CURATING)."
+  },
+  "serenegrace": {
+    "cost": 2,
+    "passive": [{ "mod": "condMult", "x": 2, "from": "attack" }],
+    "text": "Conditions your Attacks apply have double the stacks.",
+    "note": "battle.js: doubles every secondary-effect chance (fx.sec.ch, postBoostCh). Card secondaries are certain and scaled by chance, so doubling the chance doubles the stacks. NEW mod condMult {x, from}: multiplies the stacks of conditions your cards of that kind apply."
+  },
+  "lightningrod": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "type": "Electric" }],
+    "triggers": [{ "on": "attacked", "if": { "type": "Electric" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Electric attacks can't hurt you. When one targets you, gain 1 Strength.",
+    "note": "rules/tables.js AB_ABSORB: Electric immunity, Sp. Atk +1 when hit by one. (The doubles redirect is dropped.) `attacked` fires even when the hit is absorbed; `if.type` = the incoming attack's type."
+  },
+  "motordrive": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "type": "Electric" }],
+    "triggers": [{ "on": "attacked", "if": { "type": "Electric" }, "fx": [{ "op": "drawNext", "n": 1 }] }],
+    "text": "Electric attacks can't hurt you. When one targets you, draw 1 more card next turn.",
+    "note": "rules/tables.js AB_ABSORB: Electric immunity, Speed +1 when hit by one (Speed +n = draw n next turn)."
+  },
+  "poisontouch": {
+    "cost": 1,
+    "triggers": [{ "on": "hit", "fx": [{ "op": "apply", "cond": "poison", "n": 1, "to": "target" }] }],
+    "text": "Whenever your Attack hits an enemy, apply 1 Poison.",
+    "note": "battle.js: 30% to poison the target on the attacker's contact hit. Made certain: Poison 4 x 0.3, at least 1."
+  },
+  "sandforce": {
+    "cost": 1,
+    "passive": [
+      { "mod": "dmgMult", "type": ["Rock", "Ground", "Steel"], "x": 1.3, "weather": "sand" },
+      { "mod": "weatherImmune", "w": "sand" }
+    ],
+    "text": "In Sandstorm, your Rock, Ground and Steel attacks deal 30% more damage. Sandstorm doesn't hurt you.",
+    "note": "rules/modifiers.js: x1.3 for Rock/Ground/Steel in sand; battle.js: listed among the sand-damage immunes. NEW mod weatherImmune {w}: that weather's end-of-turn HP loss skips you."
+  },
+  "bigpecks": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "vulnerable", "from": "enemy" }],
+    "text": "Enemies can't make you Vulnerable.",
+    "note": "battle.js canLowerStat: refuses foe-inflicted Defense drops (Defense -n = Vulnerable). `from: enemy` = only what enemies apply; your own cards still can."
+  },
+  "keeneye": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "weak", "from": "enemy" }],
+    "text": "Enemies can't make you Weak.",
+    "note": "battle.js canLowerStat: refuses accuracy drops. Accuracy-dropping moves (Sand Attack, Flash) are Weak cards, so this blocks Weak. Same card as Hyper Cutter (that one blocks Attack drops, also Weak)."
+  },
+  "rockypayload": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "type": "Rock", "x": 1.5 }],
+    "text": "Your Rock attacks deal 50% more damage.",
+    "note": "rules/tables.js AB_TYPE_BOOST: Rock x1.5."
+  },
+  "windrider": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "tag": "wind" }],
+    "triggers": [{ "on": "attacked", "if": { "tag": "wind" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Wind attacks can't hurt you. When one targets you, gain 1 Strength.",
+    "note": "battle.js: a wind move aimed at it is cancelled and its Attack rises 1. `tag` = a move family from rules/tables.js (punch, bite, pulse, bullet, powder, sound, wind, slicing); used as a filter in `if` and in passives."
+  },
+  "infiltrator": {
+    "cost": 1,
+    "passive": [{ "mod": "ignore", "what": ["screens", "buffer"] }],
+    "text": "Your attacks ignore enemy screens and Buffer.",
+    "note": "battle.js: ignores Reflect/Light Screen and hits through Substitute. Substitute's nearest condition is Buffer. NEW mod ignore {what}: your attacks pass through those defences."
+  },
+  "tintedlens": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 2, "vs": "resisted" }],
+    "text": "Your not-very-effective attacks deal double damage.",
+    "note": "rules/modifiers.js: x2 when effectiveness < 1. `vs` filter: resisted / superEffective."
+  },
+  "poisonheal": {
+    "cost": 1,
+    "passive": [{ "mod": "statusHeals", "cond": ["poison", "toxic"] }],
+    "text": "Poison heals you instead of hurting you.",
+    "note": "battle.js: while poisoned it heals 1/8 instead of losing HP. NEW mod statusHeals {cond}: the condition's HP loss on you is healed instead."
+  },
+  "liquidvoice": {
+    "cost": 1,
+    "passive": [{ "mod": "retype", "tag": "sound", "to": "Water" }],
+    "text": "Your sound attacks are Water type.",
+    "note": "battle.js: sound moves become Water. NEW mod retype {from? type, tag?, to, x?}: your matching attacks change type (x = damage bonus)."
+  },
+  "heatproof": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "type": "Fire", "x": 0.5 }],
+    "text": "You take half damage from Fire attacks.",
+    "note": "rules/modifiers.js: Fire x0.5 on the holder. NEW mod takenMult {x, type?, vs?, hpFull?, who?}: damage you (or `who`) take from attacks is multiplied."
+  },
+  "protosynthesis": {
+    "cost": 1,
+    "triggers": [
+      { "on": "combatStart", "if": { "weather": "sun" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] },
+      { "on": "weather", "if": { "weather": "sun" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }
+    ],
+    "text": "At the start of combat in Sun, and whenever Sun starts, gain 1 Strength.",
+    "note": "battle.js switch-in: in sun, +1 stage to its best stat. Also fired when Sun starts (as in Pokémon) so the card works mid-combat."
+  },
+  "dazzling": {
+    "cost": 1,
+    "passive": [{ "mod": "blockPriority" }],
+    "text": "Enemies' priority (cost-0) attacks can't target you.",
+    "note": "battle.js: refuses foes' priority moves. Priority = cost 0 (the plan). NEW mod blockPriority: an enemy's cost-0 move aimed at you fails."
+  },
+  "poisonpoint": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "apply", "cond": "poison", "n": 1, "to": "target" }] }],
+    "text": "Whenever an enemy attacks you, apply 1 Poison to it.",
+    "note": "battle.js: 30% to poison an attacker on contact. Made certain: Poison 1. In `attacked`/`damaged` triggers, `target` is the attacker."
+  },
+  "waterveil": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "burn" }],
+    "text": "You can't be Burned.",
+    "note": "rules/status.js: burn immunity."
+  },
+  "limber": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "paralysis" }],
+    "text": "You can't be Paralyzed.",
+    "note": "rules/status.js: paralysis immunity."
+  },
+  "cheekpouch": {
+    "cost": 1,
+    "triggers": [{ "on": "itemUsed", "fx": [{ "op": "heal", "pct": 0.33 }] }],
+    "text": "Whenever you use a consumable item, also heal 33% of your max HP.",
+    "note": "battle.js: eating a berry also heals 1/3 max HP. NEW trigger itemUsed: you use a consumable item (berry/potion)."
+  },
+  "sandveil": {
+    "cost": 1,
+    "passive": [{ "mod": "weatherImmune", "w": "sand" }],
+    "triggers": [{ "on": "turnStart", "if": { "weather": "sand" }, "fx": [{ "op": "block", "n": 4 }] }],
+    "text": "Sandstorm doesn't hurt you. At the start of your turn in Sandstorm, gain 4 Block.",
+    "note": "rules/modifiers.js: foes' hit chance x0.8 in sand; battle.js: sand-damage immune. Evasion is Block (evasion +1 = 4 Block)."
+  },
+  "asone": {
+    "cost": 2,
+    "passive": [{ "mod": "noHeal", "who": "enemies" }],
+    "triggers": [{ "on": "enemyDies", "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Enemies can't heal. Whenever an enemy dies, gain 1 Strength.",
+    "note": "The overworld does nothing with it (Poketactica: Attack +1 on a KO). Pokémon: Unnerve (foes can't eat berries) plus a Moxie-like KO boost. Unnerve read as 'no enemy healing'. NEW mod noHeal {who}.",
+    "assumed": true
+  },
+  "magmaarmor": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "freeze" }],
+    "text": "You can't be Frozen.",
+    "note": "rules/status.js: freeze immunity."
+  },
+  "solidrock": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.75, "vs": "superEffective" }],
+    "text": "You take 25% less damage from super-effective attacks.",
+    "note": "rules/modifiers.js: x0.75 against super-effective hits."
+  },
+  "angerpoint": {
+    "cost": 1,
+    "triggers": [{ "on": "damaged", "if": { "amountAtLeast": 10 }, "once": true, "fx": [{ "op": "gain", "cond": "strength", "n": 4 }] }],
+    "text": "The first time one attack deals 10+ damage to you each combat, gain 4 Strength.",
+    "note": "battle.js: taking a critical hit maxes its Attack. Cards don't crit, so a crit is read as a single big hit (10+ HP lost). NEW `if.amountAtLeast` (HP lost from that hit) and trigger field `once: true` (fires once per combat)."
+  },
+  "galvanize": {
+    "cost": 1,
+    "passive": [{ "mod": "retype", "type": "Normal", "to": "Electric", "x": 1.2 }],
+    "text": "Your Normal attacks are Electric type and deal 20% more damage.",
+    "note": "rules/tables.js AB_ATE: Normal becomes Electric, x1.2."
+  },
+  "steamengine": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "if": { "type": ["Fire", "Water"] }, "fx": [{ "op": "drawNext", "n": 3 }] }],
+    "text": "Whenever a Fire or Water attack hits you, draw 3 more cards next turn.",
+    "note": "rules/tables.js AB_ONHIT: hit by Fire or Water, Speed +6 stages. Speed = draw next turn; +6 capped at 3 so it stays a card."
+  },
+  "roughskin": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "dmg", "n": 3 }] }],
+    "text": "Whenever an enemy attacks you, deal 3 damage to it.",
+    "note": "rules/tables.js AB_ONHIT: a contact hit chips the attacker 1/8 of its max HP (about 3 of a monster's tens). Same as Iron Barbs."
+  },
+  "shellarmor": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMinus", "n": 1 }],
+    "text": "Each enemy hit deals 1 less damage to you.",
+    "note": "battle.js: blocks critical hits. Cards don't crit; removing the damage spikes is read as a flat 1 off every hit. NEW mod takenMinus {n}: each hit on you is reduced by n."
+  },
+  "sandstream": {
+    "cost": 1,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "weather", "w": "sand", "turns": 5 }] }],
+    "text": "At the start of each combat, Weather: Sandstorm for 5 turns.",
+    "note": "battle.js switch-in: sets sand."
+  },
+  "forecast": {
+    "cost": 1,
+    "triggers": [
+      { "on": "combatStart", "fx": [{ "op": "setType", "type": "weather" }] },
+      { "on": "weather", "fx": [{ "op": "setType", "type": "weather" }] }
+    ],
+    "text": "You take the sky's type: Fire in Sun, Water in Rain, Ice in Snow (else Normal).",
+    "note": "battle.js: Castform matches the weather (sun Fire, rain Water, hail Ice). NEW op setType {type}: your type becomes a named type, or 'weather' (the weather's type), 'hit' (the attack that hit you) or 'card' (the card you played)."
+  },
+  "shielddust": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "any", "from": "enemyAttack" }],
+    "text": "Enemy attacks can't give you conditions.",
+    "note": "battle.js: the target ignores attacks' secondary effects (fx.sec). `cond: any`, `from: enemyAttack` = any condition riding on an enemy attack."
+  },
+  "whitesmoke": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": ["weak", "vulnerable", "frail"], "from": "enemy" }],
+    "text": "Enemies can't make you Weak, Vulnerable or Frail.",
+    "note": "battle.js canLowerStat: refuses all foe-inflicted stat drops."
+  },
+  "shadowtag": {
+    "cost": 1,
+    "passive": [{ "mod": "trap", "who": "enemies" }],
+    "text": "Enemies can't flee or switch out.",
+    "note": "battle.js trappedBy: foes can't leave (unless they also have Shadow Tag). NEW mod trap {who, exceptType?}: they can't flee or switch."
+  },
+  "solarpower": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.5, "weather": "sun" }],
+    "triggers": [{ "on": "turnEnd", "if": { "weather": "sun" }, "fx": [{ "op": "loseHp", "pct": 0.125 }] }],
+    "text": "In Sun, your attacks deal 50% more damage, and you lose 12% of your max HP at the end of your turn.",
+    "note": "rules/modifiers.js: special moves x1.5 in sun; battle.js end of turn: loses 1/8 in sun. No physical/special split on cards."
+  },
+  "battery": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.3, "who": "allies" }],
+    "text": "Your other Pokémon's attacks deal 30% more damage.",
+    "note": "rules/modifiers.js: in doubles, an ally's special moves x1.3. `who: allies` = your other Pokémon. Only matters if more than one of yours can act (owner)."
+  },
+  "tangledfeet": {
+    "cost": 1,
+    "triggers": [{ "on": "turnStart", "if": { "has": "confusion" }, "fx": [{ "op": "block", "n": 8 }] }],
+    "text": "At the start of your turn, if you are Confused, gain 8 Block.",
+    "note": "rules/modifiers.js: foes' hit chance x0.5 while it is confused. Evasion is Block (+2 stages = 8). `if.has` = you have that condition."
+  },
+  "flowergift": {
+    "cost": 1,
+    "passive": [
+      { "mod": "dmgMult", "x": 1.5, "weather": "sun", "who": "team" },
+      { "mod": "takenMult", "x": 0.67, "weather": "sun", "who": "team" }
+    ],
+    "text": "In Sun, your Pokémon deal 50% more attack damage and take a third less.",
+    "note": "The overworld does nothing with it. Poketactica's engine (abilities3.js) gives it and allies beside it Attack and Sp. Def x1.5 in sun; the card follows that. `who: team` = all your Pokémon.",
+    "assumed": true
+  },
+  "swordofruin": {
+    "cost": 2,
+    "passive": [{ "mod": "takenMult", "x": 1.25, "who": "enemies" }],
+    "text": "Enemies take 25% more attack damage.",
+    "note": "rules/modifiers.js: everyone else's Defense is lowered (their physical hits taken x1.25). Same card as Beads of Ruin (cards have no physical/special): owner may want them apart."
+  },
+  "petrify": {
+    "cost": 1,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "apply", "cond": "frail", "n": 1, "to": "allEnemies" }] }],
+    "text": "At the start of each combat, apply 1 Frail to ALL enemies.",
+    "note": "The game's own ability (Chimaconda line). battle.js switch-in: foe's Speed -1 (Intimidate's shape). Speed -n = Frail n."
+  },
+  "contrary": {
+    "cost": 1,
+    "passive": [{ "mod": "invertStats" }],
+    "text": "Stat changes on you are reversed: Strength or Dexterity loss becomes gain (and back), and Weak, Vulnerable or Frail becomes Strength, Dexterity or extra draw.",
+    "note": "battle.js: every stat change on it is negated. NEW mod invertStats: Strength/Dexterity changes flip sign; Weak n -> Strength n, Vulnerable n -> Dexterity n, Frail n -> draw n next turn (and gains of those the other way)."
+  },
+  "ironfist": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "tag": "punch", "x": 1.2 }],
+    "text": "Your punching attacks deal 20% more damage.",
+    "note": "rules/modifiers.js: PUNCH_MOVES x1.2."
+  },
+  "beadsofruin": {
+    "cost": 2,
+    "passive": [{ "mod": "takenMult", "x": 1.25, "who": "enemies" }],
+    "text": "Enemies take 25% more attack damage.",
+    "note": "rules/modifiers.js: everyone else's Sp. Def is lowered (their special hits taken x1.25). Same card as Sword of Ruin: owner may want them apart."
+  },
+  "colorchange": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "setType", "type": "hit" }] }],
+    "text": "Whenever an attack hits you, you become its type.",
+    "note": "battle.js: after a hit, it becomes the move's type."
+  },
+  "armortail": {
+    "cost": 1,
+    "passive": [{ "mod": "blockPriority" }],
+    "text": "Enemies' priority (cost-0) attacks can't target you.",
+    "note": "battle.js: refuses foes' priority moves (with Dazzling and Queenly Majesty)."
+  },
+  "slowstart": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 0.5, "firstTurns": 5 }],
+    "text": "For the first 5 turns of each combat, your attacks deal half damage.",
+    "note": "battle.js: for 5 turns its physical moves are x0.5. A drawback only; NEW passive field firstTurns {n}: the mod lasts the first n turns. Owner: a pure drawback makes a poor reward card."
+  },
+  "hustle": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.2 }],
+    "text": "Your attacks deal 20% more damage.",
+    "note": "battle.js/modifiers.js: physical Attack x1.5, physical accuracy x0.8. Cards always hit, so the miss chance is folded in (1.5 x 0.8 = 1.2), as the plan does for low accuracy."
+  },
+  "cutecharm": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "apply", "cond": "weak", "n": 1, "to": "target" }] }],
+    "text": "Whenever an enemy attacks you, apply 1 Weak to it.",
+    "note": "battle.js: 30% to infatuate a contact attacker. Infatuation (it may not attack) is read as Weak."
+  },
+  "libero": {
+    "cost": 1,
+    "triggers": [{ "on": "attackPlayed", "fx": [{ "op": "setType", "type": "card" }] }],
+    "text": "Whenever you play an Attack, you become its type.",
+    "note": "battle.js: retypes the user to the move it is about to use. Cards have no same-type bonus, so it only changes what hurts you."
+  },
+  "megalauncher": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "tag": "pulse", "x": 1.5 }],
+    "text": "Your pulse attacks deal 50% more damage.",
+    "note": "rules/modifiers.js: PULSE_MOVES x1.5."
+  },
+  "friendguard": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.75, "who": "allies" }],
+    "text": "Your other Pokémon take 25% less attack damage.",
+    "note": "rules/modifiers.js: in doubles, the target's ally's Friend Guard x0.75. Only matters if more than one of yours can be hit (owner)."
+  },
+  "mummy": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "giveAbility", "id": "mummy" }] }],
+    "text": "Whenever an enemy attacks you, its ability becomes Mummy.",
+    "note": "battle.js: a contact attacker's ability is overwritten with Mummy. NEW op giveAbility {id}: the target's ability is replaced."
+  },
+  "rebound": {
+    "cost": 1,
+    "passive": [{ "mod": "reflectSkills" }],
+    "text": "Enemy Skills aimed at you are sent back at them.",
+    "note": "The game's own ability (Colossoil). battle.js: bounces status moves exactly like Magic Bounce. NEW mod reflectSkills. Same card as Magic Bounce."
+  },
+  "guts": {
+    "cost": 1,
+    "passive": [
+      { "mod": "dmgMult", "x": 1.5, "hasStatus": true },
+      { "mod": "ignoreBurnWeak" }
+    ],
+    "text": "While you have a status, your attacks deal 50% more damage. Burn doesn't weaken your attacks.",
+    "note": "battle.js statOf: Attack x1.5 with any status; burn's Attack halving skipped. `hasStatus` = Burn, Poison, Toxic, Paralysis, Sleep or Freeze. NEW mod ignoreBurnWeak: Burn's 25% damage cut skips you."
+  },
+  "honeygather": {
+    "cost": 1,
+    "triggers": [{ "on": "combatEnd", "fx": [{ "op": "heal", "pct": 0.05 }] }],
+    "text": "After each combat, heal 5% of your max HP.",
+    "note": "The game does nothing with it. Pokémon: may pick up Honey after battle. Read as a small heal after each combat. NEW trigger combatEnd: a combat is won.",
+    "assumed": true
+  },
+  "flowerveil": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": ["weak", "vulnerable", "frail", "status"], "from": "enemy", "who": "team", "selfType": "Grass" }],
+    "text": "Enemies can't lower the stats of, or give statuses to, your Grass Pokémon.",
+    "note": "battle.js/immunity.js: Grass allies are shielded from status and stat drops. `cond: status` = any Pokémon status; `selfType` = only Pokémon of that type."
+  },
+  "triage": {
+    "cost": 1,
+    "passive": [{ "mod": "costMinus", "n": 1, "tag": "heal" }],
+    "text": "Your healing cards cost 1 less.",
+    "note": "battle.js movePriority: healing and draining moves get +3 priority. Priority is cheapness on a card (the plan: priority moves cost 0). NEW mod costMinus {n, tag}: matching cards cost n less (min 0); `tag: heal` = cards that heal or drain."
+  },
+  "hypercutter": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "weak", "from": "enemy" }],
+    "text": "Enemies can't make you Weak.",
+    "note": "battle.js canLowerStat: refuses foe-inflicted Attack drops (Attack -n = Weak). Same card as Keen Eye."
+  },
+  "sharpcoral": {
+    "cost": 2,
+    "passive": [
+      { "mod": "dmgMult", "x": 2 },
+      { "mod": "takenMult", "x": 2 }
+    ],
+    "text": "Your attacks deal double damage. You take double damage.",
+    "note": "The game's own ability (Corsoreef). battle.js statOf: Attack and Sp. Atk x2, Defense and Sp. Def x0.5."
+  },
+  "mirrorarmor": {
+    "cost": 1,
+    "passive": [{ "mod": "reflectDebuffs" }],
+    "text": "When an enemy would make you Weak, Vulnerable or Frail, it gets it instead.",
+    "note": "battle.js: foe stat drops bounce back at the foe. NEW mod reflectDebuffs."
+  },
+  "suctioncups": {
+    "cost": 1,
+    "passive": [{ "mod": "untrappable" }],
+    "text": "You can't be trapped.",
+    "note": "battle.js trappedBy: never trapped. (Pokémon also blocks forced switching; the game reads it as a trapping out.) NEW mod untrappable: Bound and trap effects never stop you switching."
+  },
+  "stormdrain": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "type": "Water" }],
+    "triggers": [{ "on": "attacked", "if": { "type": "Water" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Water attacks can't hurt you. When one targets you, gain 1 Strength.",
+    "note": "rules/tables.js AB_ABSORB: Water immunity, Sp. Atk +1."
+  },
+  "gulpmissile": {
+    "cost": 1,
+    "triggers": [{ "on": "attackPlayed", "if": { "type": "Water" }, "fx": [{ "op": "gain", "cond": "gulp", "n": 1 }] }],
+    "text": "Whenever you play a Water Attack, gain Gulp: the next enemy to attack you takes 6 damage and gets 1 Vulnerable.",
+    "note": "The game does nothing with it. Pokémon: Surf/Dive catch prey that is spat at the next attacker (1/4 HP, Defense drop). NEW condition gulp (does not stack): the next enemy that attacks you takes 6 damage and gets 1 Vulnerable, then it is gone.",
+    "assumed": true
+  },
+  "multiscale": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.5, "hpFull": true }],
+    "text": "At full HP, you take half damage.",
+    "note": "rules/modifiers.js: x0.5 at full HP."
+  },
+  "dryskin": {
+    "cost": 1,
+    "passive": [
+      { "mod": "immune", "type": "Water" },
+      { "mod": "takenMult", "type": "Fire", "x": 1.25 }
+    ],
+    "triggers": [
+      { "on": "attacked", "if": { "type": "Water" }, "fx": [{ "op": "heal", "pct": 0.25 }] },
+      { "on": "turnEnd", "if": { "weather": "rain" }, "fx": [{ "op": "heal", "pct": 0.125 }] },
+      { "on": "turnEnd", "if": { "weather": "sun" }, "fx": [{ "op": "loseHp", "pct": 0.125 }] }
+    ],
+    "text": "Water attacks heal you 25% instead. You take 25% more from Fire. End of turn: heal 12% in Rain, lose 12% in Sun.",
+    "note": "rules/tables.js AB_ABSORB (Water heals 1/4); modifiers.js Fire x1.25; battle.js end of turn: +1/8 in rain, -1/8 in sun."
+  },
+  "liquidooze": {
+    "cost": 1,
+    "passive": [{ "mod": "oozeDrain" }],
+    "text": "Enemies that drain you lose that HP instead of healing.",
+    "note": "battle.js: a drain move against it hurts the drainer by the amount. NEW mod oozeDrain."
+  },
+  "perishbody": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "once": true, "fx": [
+      { "op": "apply", "cond": "perish", "n": 3, "to": "target" },
+      { "op": "apply", "cond": "perish", "n": 3, "to": "self" }
+    ] }],
+    "text": "The first time an enemy attacks you each combat, you both get Perish 3.",
+    "note": "battle.js: a contact hit dooms both (faint in 3 turns). NEW condition perish N: N goes down by 1 at the end of its turn; at 0 it faints. Switching out clears it. Owner: on your side this can faint your Pokémon."
+  },
+  "wellbakedbody": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "type": "Fire" }],
+    "triggers": [{ "on": "attacked", "if": { "type": "Fire" }, "fx": [{ "op": "gain", "cond": "dexterity", "n": 2 }] }],
+    "text": "Fire attacks can't hurt you. When one targets you, gain 2 Dexterity.",
+    "note": "rules/tables.js AB_ABSORB: Fire immunity, Defense +2 (Defense +n = Dexterity n)."
+  },
+  "baddreams": {
+    "cost": 1,
+    "triggers": [{ "on": "turnEnd", "fx": [{ "op": "loseHp", "pct": 0.125, "to": "allEnemies", "whereHas": "sleep" }] }],
+    "text": "At the end of your turn, each Asleep enemy loses 12% of its max HP.",
+    "note": "battle.js end of turn: a sleeping foe loses 1/8. NEW fields on loseHp: `to` (allEnemies/target; default self) and `whereHas` (only those with that condition)."
+  },
+  "zenmode": {
+    "cost": 1,
+    "triggers": [{ "on": "lowHp", "if": { "hpBelow": 0.5 }, "once": true, "fx": [
+      { "op": "setType", "type": ["Fire", "Psychic"] },
+      { "op": "gain", "cond": "dexterity", "n": 2 }
+    ] }],
+    "text": "The first time you fall below half HP each combat, become Fire/Psychic and gain 2 Dexterity.",
+    "note": "rules/tables.js FORM_RULES: Darmanitan becomes Zen Mode below half HP (Fire/Psychic, much higher defences)."
+  },
+  "gorillatactics": {
+    "cost": 2,
+    "passive": [
+      { "mod": "dmgMult", "x": 1.5 },
+      { "mod": "choiceLock" }
+    ],
+    "text": "Your attacks deal 50% more damage. After your first Attack each turn, you can only play copies of it.",
+    "note": "rules/modifiers.js: physical x1.5; battle.js: locked into the first move used. NEW mod choiceLock: after your first Attack in a turn, other Attacks can't be played that turn."
+  },
+  "longreach": {
+    "cost": 1,
+    "passive": [{ "mod": "noContact" }],
+    "text": "Enemies' on-hit abilities (like thorns) don't trigger off your attacks.",
+    "note": "battle.js: its moves skip the contact reactions (Rough Skin, Static, Poison Point...). NEW mod noContact: enemy `attacked` triggers ignore your hits."
+  },
+  "normalize": {
+    "cost": 1,
+    "passive": [{ "mod": "retype", "type": "any", "to": "Normal", "x": 1.2 }],
+    "text": "Your attacks are Normal type and deal 20% more damage.",
+    "note": "The overworld does nothing with it (Poketactica: moves become Normal). Pokémon (Gen 7+): every move Normal, x1.2.",
+    "assumed": true
+  },
+  "steelworker": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "type": "Steel", "x": 1.5 }],
+    "text": "Your Steel attacks deal 50% more damage.",
+    "note": "rules/tables.js AB_TYPE_BOOST: Steel x1.5."
+  },
+  "arenatrap": {
+    "cost": 1,
+    "passive": [{ "mod": "trap", "who": "enemies", "exceptType": "Flying" }],
+    "text": "Enemies that aren't Flying can't flee or switch out.",
+    "note": "battle.js trappedBy: traps foes unless Flying or Levitate."
+  },
+  "tanglinghair": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "apply", "cond": "frail", "n": 1, "to": "target" }] }],
+    "text": "Whenever an enemy attacks you, apply 1 Frail to it.",
+    "note": "rules/tables.js AB_ONHIT: contact drops the attacker's Speed 1 (Speed -n = Frail n)."
+  },
+  "supersweetsyrup": {
+    "cost": 1,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "apply", "cond": "vulnerable", "n": 1, "to": "allEnemies" }] }],
+    "text": "At the start of each combat, apply 1 Vulnerable to ALL enemies.",
+    "note": "battle.js switch-in (once): foe evasion -1. Matches the Sweet Scent card (evasion drop = Vulnerable)."
+  },
+  "imposter": {
+    "cost": 2,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "transform" }] }],
+    "text": "At the start of each combat, take the first enemy's type and add a copy of each card in its next intent to your hand.",
+    "note": "battle.js switch-in: transforms into the foe (its stats, types and moves). NEW op transform: take the target's types; copies of the cards behind its next intent go to your hand."
+  },
+  "earlybird": {
+    "cost": 1,
+    "passive": [{ "mod": "condHalve", "cond": "sleep" }],
+    "text": "Sleep on you lasts half as long.",
+    "note": "battle.js: sleep counts down twice as fast. NEW mod condHalve {cond}: that condition on you goes down 2 a turn instead of 1."
+  },
+  "sandrush": {
+    "cost": 1,
+    "passive": [{ "mod": "weatherImmune", "w": "sand" }],
+    "triggers": [{ "on": "turnStart", "if": { "weather": "sand" }, "fx": [{ "op": "draw", "n": 1 }] }],
+    "text": "Sandstorm doesn't hurt you. At the start of your turn in Sandstorm, draw 1 card.",
+    "note": "battle.js: Speed x2 in sand and sand-damage immune. Speed = draw."
+  },
+  "marvelscale": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.67, "hasStatus": true }],
+    "text": "While you have a status, you take a third less attack damage.",
+    "note": "battle.js: Defense x1.5 while statused (damage x1/1.5)."
+  },
+  "berserk": {
+    "cost": 1,
+    "triggers": [{ "on": "lowHp", "if": { "hpBelow": 0.5 }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Whenever you fall below half HP, gain 1 Strength.",
+    "note": "battle.js: crossing below half HP raises Sp. Atk 1 (each time it crosses)."
+  },
+  "illusion": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.5, "untilHit": true }],
+    "text": "Until you are first hit each combat, enemy attacks deal half damage to you.",
+    "note": "The game does nothing with it. Pokémon: it poses as another party member until hit, so foes aim badly. Read as half damage until the disguise breaks. NEW passive field untilHit: lasts until you first lose HP to an attack.",
+    "assumed": true
+  },
+  "aftermath": {
+    "cost": 1,
+    "triggers": [{ "on": "faint", "fx": [{ "op": "loseHp", "pct": 0.25, "to": "target" }] }],
+    "text": "When you faint to an attack, the attacker loses 25% of its max HP.",
+    "note": "battle.js: fainting to a contact move costs the attacker 1/4 of its max HP. NEW trigger faint: this Pokémon faints (`target` = what knocked it out)."
+  },
+  "flareboost": {
+    "cost": 1,
+    "passive": [
+      { "mod": "dmgMult", "x": 1.5, "has": "burn" },
+      { "mod": "ignoreBurnWeak" }
+    ],
+    "text": "While Burned, your attacks deal 50% more damage, and Burn doesn't weaken them.",
+    "note": "rules/modifiers.js: special moves x1.5 while burned (burn never cuts special moves, hence the ignore)."
+  },
+  "forewarn": {
+    "cost": 1,
+    "passive": [{ "mod": "seeIntents", "n": 2 }],
+    "text": "You see each enemy's intents 2 turns ahead.",
+    "note": "battle.js switch-in: reveals the foe's strongest move. Intents already show this turn, so the scouting becomes a look further ahead. NEW mod seeIntents {n}."
+  },
+  "steadfast": {
+    "cost": 1,
+    "triggers": [{ "on": "statusApplied", "if": { "cond": "flinch" }, "fx": [{ "op": "drawNext", "n": 1 }] }],
+    "text": "Whenever you are Flinched, draw 1 more card next turn.",
+    "note": "battle.js: each flinch raises its Speed 1 (Speed = draw next turn). `if.cond` = the condition applied to you."
+  },
+  "trace": {
+    "cost": 1,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "copyAbility" }] }],
+    "text": "At the start of each combat, copy the first enemy's ability.",
+    "note": "battle.js switch-in: takes the foe's ability. NEW op copyAbility: this card becomes a copy of the target's ability card for the combat."
+  },
+  "truant": {
+    "cost": 1,
+    "triggers": [{ "on": "turnStart", "if": { "turnEven": true }, "fx": [{ "op": "energy", "set": 0 }] }],
+    "text": "Every second turn you loaf: you have 0 energy.",
+    "note": "battle.js: every other turn it loafs and can't move. NEW op energy {n | set}: gain n energy this turn, or set it. `if.turnEven` = turns 2, 4, 6... Owner: a pure drawback makes a poor reward card."
+  },
+  "iceface": {
+    "cost": 1,
+    "triggers": [
+      { "on": "combatStart", "fx": [{ "op": "gain", "cond": "buffer", "n": 1 }] },
+      { "on": "weather", "if": { "weather": "hail" }, "fx": [{ "op": "gain", "cond": "buffer", "n": 1 }] }
+    ],
+    "text": "At the start of each combat, and whenever Snow starts, gain 1 Buffer.",
+    "note": "The overworld does nothing with it (Poketactica: blocks a physical hit). Pokémon: its ice head takes the first physical hit, restored in Snow.",
+    "assumed": true
+  },
+  "cottondown": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "apply", "cond": "frail", "n": 1, "to": "target" }] }],
+    "text": "Whenever an enemy attacks you, apply 1 Frail to it.",
+    "note": "rules/tables.js AB_ONHIT: any hit drops the attacker's Speed 1 (Speed -n = Frail n). Same card as Tangling Hair."
+  },
+  "minus": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.5, "teamHasAbility": ["plus", "minus"] }],
+    "text": "If another of your Pokémon has Plus or Minus, your attacks deal 50% more damage.",
+    "note": "The overworld does nothing with it (Poketactica: boosts beside a Plus/Minus ally). Pokémon: Sp. Atk x1.5 with a Plus/Minus partner. `teamHasAbility` = another Pokémon on your team has one of these.",
+    "assumed": true
+  },
+  "opportunist": {
+    "cost": 1,
+    "passive": [{ "mod": "mirrorGains" }],
+    "text": "Whenever an enemy gains Strength or Dexterity, you gain the same.",
+    "note": "battle.js: copies the foe's stat gains as they land (never a copy of a copy). NEW mod mirrorGains."
+  },
+  "magicbounce": {
+    "cost": 1,
+    "passive": [{ "mod": "reflectSkills" }],
+    "text": "Enemy Skills aimed at you are sent back at them.",
+    "note": "battle.js: bounces status moves back to the user."
+  },
+  "scrappy": {
+    "cost": 1,
+    "passive": [{ "mod": "ignoreImmune", "type": ["Normal", "Fighting"], "vs": "Ghost" }],
+    "text": "Your Normal and Fighting attacks can hit Ghost-types.",
+    "note": "rules/immunity.js: Normal and Fighting hit Ghost (the Ghost part of the type is skipped). NEW mod ignoreImmune {type, vs}."
+  },
+  "furcoat": {
+    "cost": 2,
+    "passive": [{ "mod": "takenMult", "x": 0.75 }],
+    "text": "You take 25% less attack damage.",
+    "note": "rules/modifiers.js: physical hits x0.5. Cards have no physical/special, so it is spread over all attacks (about half are physical): x0.75."
+  },
+  "cudchew": {
+    "cost": 1,
+    "triggers": [{ "on": "itemUsed", "fx": [{ "op": "repeatItem", "delay": 1 }] }],
+    "text": "Whenever you use a consumable item, it takes effect again at the end of your next turn.",
+    "note": "The game does nothing with it. Pokémon: it eats its berry again at the end of the next turn. NEW op repeatItem {delay}: the item used repeats after that many turns.",
+    "assumed": true
+  },
+  "ironbarbs": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "fx": [{ "op": "dmg", "n": 3 }] }],
+    "text": "Whenever an enemy attacks you, deal 3 damage to it.",
+    "note": "rules/tables.js AB_ONHIT: contact chips the attacker 1/8 (same as Rough Skin)."
+  },
+  "toxicchain": {
+    "cost": 1,
+    "triggers": [{ "on": "hit", "fx": [{ "op": "apply", "cond": "toxic", "n": 1, "to": "target" }] }],
+    "text": "Whenever your Attack hits an enemy, apply 1 Badly Poisoned.",
+    "note": "battle.js: 30% to badly poison on any hit. Made certain: 4 x 0.3, at least 1."
+  },
+  "persistent": {
+    "cost": 1,
+    "passive": [{ "mod": "fieldTurns", "n": 2 }],
+    "text": "Weather, terrain and screens you set last 2 more turns.",
+    "note": "The game does nothing with it (Fidgit's ability). Pokémon (CAP): its field moves last 2 turns longer. NEW mod fieldTurns {n}.",
+    "assumed": true
+  },
+  "symbiosis": {
+    "cost": 1,
+    "passive": [{ "mod": "giveItem" }],
+    "text": "When another of your Pokémon uses up its held item, this Pokémon passes it its own.",
+    "note": "The game does nothing with it. Pokémon: in doubles, hands its item to an ally who used theirs. NEW mod giveItem. Owner: needs held items and a team to mean anything.",
+    "assumed": true
+  }
+}

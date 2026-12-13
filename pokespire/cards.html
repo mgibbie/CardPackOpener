@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pokespire cards</title>
+	<meta name="description" content="Every Pokespire card: a card for every Pokémon move and ability.">
+	<meta name="robots" content="noindex">
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/cards.css">
+</head>
+<body class="bal-page">
+	<main id="app">
+		<header class="ps-head">
+			<h1 class="ps-title">Pokespire cards</h1>
+			<p class="ps-sub" id="ps-count"></p>
+		</header>
+		<div class="ps-tools bal-panel">
+			<div class="ps-tabs" role="tablist">
+				<button class="bal-btn bal-blue" data-tab="moves" role="tab" aria-selected="true">Moves</button>
+				<button class="bal-btn bal-grey" data-tab="abilities" role="tab" aria-selected="false">Abilities</button>
+			</div>
+			<label class="ps-search"><span class="sr-only">Search</span><input id="ps-q" type="search" placeholder="Search a name or its words" autocomplete="off"></label>
+			<select id="ps-type" aria-label="Type"><option value="">Every type</option></select>
+			<select id="ps-kind" aria-label="Kind"><option value="">Every kind</option><option value="attack">Attack</option><option value="skill">Skill</option><option value="power">Power</option></select>
+			<select id="ps-cost" aria-label="Cost"><option value="">Any cost</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+			<select id="ps-from" aria-label="Made"><option value="">Made any way</option><option value="rule">Made by rule</option><option value="curated">Made by hand</option><option value="assumed">Assumed (the game does nothing with it)</option></select>
+		</div>
+		<div id="ps-grid" class="ps-grid" aria-live="polite"></div>
+	</main>
+	<script type="module" src="js/gallery.js"></script>
+</body>
+</html>
