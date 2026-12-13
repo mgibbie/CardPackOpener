@@ -162,12 +162,53 @@ fuzzes 400 random combats over the whole card set, and plays the owner's rulings
 | Screens | Reflect: Physical attacks x0.75. Light Screen: Special x0.75. Both or Aurora Veil: x0.6. |
 | Major statuses | One at a time (Burn, Poison, Badly Poisoned, Paralysis, Sleep, Freeze), as in Pokémon. Misty Terrain stops new ones. |
 | Variable damage | "Deal 6, +2 for each ..." is one hit (Low Kick, Punishment, Trump Card). |
+| Sudden death (stage 2) | From the end of round 20, every Pokémon loses 2 HP, then 4, 6, ... each round, the enemies first. It ends fights nobody can win (a Ghost-only deck against a Normal-type). |
 
-## 5. Later stages
+## 5. Stage 2: the monsters (`pokespire/js/monsters.js`, built 2026-12-13)
 
-1. ~~The combat engine~~ (stage 1, above).
-2. Monsters: enemy decks dealt by chance from their movesets each fight, set starter decks for your own, health by
-   balance (fourth round of rulings, section 2).
+`tools/pokespire_gen_species.mjs` writes `pokespire/js/species.js` from the game's own data: all 1,778 species, with
+their level-up moves and levels, their other learnable moves (TM, tutor, egg), abilities, types, sprite and evolutions.
+No base stats. `overworld/tests/pokespire_monsters_test.mjs` checks the rulings below.
+
+**The set starter deck** (`starterDeck(species, level)`), when you start as a Pokémon or catch it:
+- the moves it knows at that level, as in Pokémon (the last 4 level-up moves at or below it);
+- one of each Skill, and **Guard** (Pokespire's own card: 1 energy, 5 Block);
+- copies of its attacks for the rest, shared out from the cheapest up, to 10 cards;
+- a Pokémon that knows no attack yet (Magikarp, Abra) also gets its first one, or Struggle if it has none;
+- its first ability.
+
+Charmander at 5: Growl, Guard and 8 Scratch. Pikachu at 30: Double Team, Guard, 3 Quick Attack, 3 Slam, 2 Thunderbolt.
+
+**An enemy's deck** (`dealDeck(species, level, rank, seed)`), new each fight:
+- 8 cards for a normal enemy, 10 for an elite, 12 for a boss;
+- the odds are shared by group: **55% the moves it knows, 20% its earlier level-up moves, 25% everything else** (TM,
+  tutor, egg, later level-up). A group it has none of passes its share on, so a Pokémon with sixty TM moves still mostly
+  plays its own;
+- among the moves it doesn't know, a 3-cost card is rarer at low levels (x0.1 up to level 5, full at 50), and so is a
+  2-cost one (from x0.25);
+- each card dealt halves that card's odds, and no more than 3 copies of one (unless it has too few moves);
+- at least a third are attacks;
+- it rolls one of its own abilities.
+
+A level-5 Pidgey: about 56% Tackle and Sand Attack, the rest Gust, Aerial Ace, Agility, Protect, U-turn and the like.
+
+**Health** (`hpFor(level, who)`), by level and rank, never by species: your Pokémon 36 + 0.6 per level; normal enemies
+30 + 0.6; elites 60 + 1.0; bosses 105 + 1.8. Tuned by `tools/pokespire_sim.mjs`, where a starter deck fights random
+enemies at its own level, played by a plain player (`pokespire/js/autoplay.js`, which never plans ahead, so it's a floor):
+
+| Fight (starter deck) | Won | HP lost when won | Rounds |
+|---|---|---|---|
+| Normal, levels 5-50 | 93-97% | 13-28% | 3-4 |
+| Elite | 77-92% | 25-43% | 5-7 |
+| Boss | 47-69% | 40-51% | 8-10 |
+
+A boss is meant to need a deck the run has grown. The few normal fights lost are mostly type immunities (a Normal-only
+deck against a Ghost); the map (stage 3) can keep those from a run's first fights.
+
+## 6. Later stages
+
+1. ~~The combat engine~~ (stage 1, section 4).
+2. ~~Monsters~~ (stage 2, section 5).
 3. The run: a node map (fights, elites, rests, shops, events, a boss), rewards, and up to 3 Pokémon.
 4. Regions as campaigns.
 5. The house rules (`Plans/NEW_GAME_RULES.md`):
