@@ -1,0 +1,585 @@
+{
+  "floralhealing": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.25 }],
+    "text": "Heal 25% of your max HP. Exhaust.",
+    "note": "movefx healTarget 0.5: heals the TARGET half its max HP (in singles that is the foe). On a card it heals you; half the move's share, as the healing rule says."
+  },
+  "flowershield": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 1, "to": "all", "if": { "type": "Grass" } }],
+    "text": "Every Grass-type Pokemon in combat, enemies too, gains 1 Dexterity.",
+    "note": "movefx allyBoost {def:+1}: raises the partner's Defense; fails with no partner. Pokémon's own rule (Grass types on the field, both sides) is the card. New: to 'all' = every combatant; 'if' on an fx entry = a plain condition it needs (here the receiver's type)."
+  },
+  "focusenergy": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "focus", "n": 2 }],
+    "text": "Gain 2 Focus.",
+    "note": "battle.js: user.focusEnergy = true, a higher critical-hit chance until it leaves. No randomness on cards, so crits are a condition. New condition Focus N: your next N attacks are critical hits and deal 50% more damage."
+  },
+  "followme": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "block", "n": 3 }, { "op": "gain", "cond": "spotlight", "n": 1 }],
+    "text": "Gain 3 Block. Gain Spotlight: this turn, every enemy attack must target this Pokemon.",
+    "note": "battle.js centerTaunt: user becomes the center of attention (doubles only; fails in singles). Priority +2. New condition Spotlight: until the turn ends, attacks that choose a target must choose its holder."
+  },
+  "yawn": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "drowsy", "n": 2, "to": "target" }],
+    "text": "Apply 2 Drowsy.",
+    "note": "battle.js: target.drowsy = 2, then it falls asleep at the end of its next turn (fails if it has a status). New condition Drowsy N: at the end of the holder's next turn, it gets N Sleep."
+  },
+  "switcheroo": {
+    "kind": "skill", "cost": 1, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "swapItem" }],
+    "text": "Swap held items with the target for this combat. Exhaust.",
+    "note": "battle.js itemSwap: user and target trade held items (fails on Sticky Hold, Mega Stones, or neither holding one). New op swapItem: trade held items with the target until the combat ends."
+  },
+  "swallow": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "requires", "cond": "stockpile", "on": "self" }, { "op": "heal", "pctByCond": { "cond": "stockpile", "pcts": [0, 0.12, 0.25, 0.5] } }, { "op": "removeCond", "cond": "stockpile", "to": "self" }],
+    "text": "Needs Stockpile. Heal 12%, 25% or 50% of your max HP for 1, 2 or 3 Stockpile. Lose all Stockpile.",
+    "note": "battle.js: fails with no stockpile; heals 25/50/100% of max HP for 1/2/3, then stockN = 0. Halved by the healing rule. New ops: requires (the card can only be played when it holds), removeCond (lose all of a condition); heal pctByCond (the share by that condition's stacks)."
+  },
+  "superfang": {
+    "kind": "attack", "cost": 2, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "dmgPctHp", "pct": 0.5 }],
+    "text": "Deal damage equal to half the target's current HP. Exhaust.",
+    "note": "movefx fixed 'half': floor(target.curHP / 2), ignoring stats. New op dmgPctHp: damage = that share of the target's CURRENT HP, not changed by Strength, Weak, Vulnerable or type (a type immunity still stops it). Exhaust because it is huge against bosses."
+  },
+  "substitute": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "loseHp", "pct": 0.25 }, { "op": "gain", "cond": "substitute", "pctMaxHp": 0.25 }],
+    "text": "Lose 25% of your max HP. Gain a Substitute with that much HP.",
+    "note": "battle.js: costs 1/4 max HP, subHP = that; fails if one is up. The sub takes hits and blocks status moves (not sound). New condition Substitute N: takes attack damage before you until its N HP are gone, and enemy statuses and debuffs fail while it stands; gain with pctMaxHp sets N from your max HP."
+  },
+  "healbell": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "cure", "to": "team" }],
+    "text": "Remove the status conditions of all your Pokemon.",
+    "note": "battle.js cureParty: clears status from the whole party. cure to 'team' = every Pokémon you have."
+  },
+  "strengthsap": {
+    "kind": "skill", "cost": 1, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "heal", "byIntent": true }, { "op": "apply", "cond": "weak", "n": 1, "to": "target" }],
+    "text": "Heal HP equal to the damage the target intends to deal this turn. Apply 1 Weak. Exhaust.",
+    "note": "battle.js strengthSap: heals HP equal to the target's Attack stat, then its Attack -1. The foe's attack power on a card is its intent. heal byIntent: heal by the target's shown attack damage (0 if it isn't attacking)."
+  },
+  "stockpile": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "stockpile", "n": 1, "max": 3 }, { "op": "gain", "cond": "dexterity", "n": 2 }],
+    "text": "Gain 1 Stockpile (max 3). Gain 2 Dexterity.",
+    "note": "battle.js: stockN +1 (fails at 3), Defense and Sp. Def +1 each. New condition Stockpile N (max 3), spent by Spit Up and Swallow."
+  },
+  "spotlight": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "spotlight", "n": 1, "to": "target" }],
+    "text": "Apply Spotlight: this turn, your attacks that hit a random enemy hit the target instead.",
+    "note": "battle.js centerTaunt (doubles only; fails in singles). Priority +3. Pokémon's Spotlight draws attacks to the target; with several enemies the card points your random-target attacks at it."
+  },
+  "splash": {
+    "kind": "skill", "cost": 0, "target": "self", "exhaust": true,
+    "fx": [],
+    "text": "Nothing happens. Exhaust.",
+    "note": "battle.js splashMsg: 'But nothing happened!' The card is as faithful: a dead draw that Exhausts."
+  },
+  "spitup": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "requires", "cond": "stockpile", "on": "self" }, { "op": "dmgPerCond", "cond": "stockpile", "on": "self", "n": 8 }, { "op": "removeCond", "cond": "stockpile", "to": "self" }],
+    "text": "Needs Stockpile. Deal 8 damage for each Stockpile. Lose all Stockpile.",
+    "note": "battle.js: fails with no stockpile; fixed damage 30 x N + level x N / 2 (about 55 a stack at level 50), then stockN = 0 (the Defense boosts stay). 55 power at cost 1 is 8. New op dmgPerCond: n damage per stack of cond on 'self' or 'target' (an optional base comes from a dmg before it; optional max)."
+  },
+  "spite": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "enemyCard", "act": "exhaust", "which": "last" }],
+    "text": "The card the target played last is Exhausted from its deck.",
+    "note": "battle.js spite: the target's last move loses 4 uses (fails if none). An enemy's moves are its deck, so the card it just used is removed for this combat. New op enemyCard: act on a card in the target's deck (act 'exhaust', which 'last')."
+  },
+  "spiderweb": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }],
+    "text": "Apply Trapped: the target can't flee or switch out.",
+    "note": "battle.js noSwitch: the target can't escape or switch (until it leaves). New condition Trapped: can't flee or switch out for the rest of the combat."
+  },
+  "speedswap": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "swapStats", "conds": ["frail"] }],
+    "text": "Swap your Frail with the target's.",
+    "note": "battle.js statSwap ['spe']: user and target trade their Speed stats. Speed down is Frail on a card. New op swapStats: you and the target trade those conditions' stacks."
+  },
+  "sonicboom": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgFixed", "n": 5 }],
+    "text": "Deal 5 fixed damage.",
+    "note": "movefx fixed 20: always 20 HP, whatever the stats (90% accuracy). AI weighs it as 30 power; x1.1 for accuracy at cost 1 is 5. New op dmgFixed: damage that Strength, Weak, Vulnerable and type don't change (an immunity still stops it); {n} or a random {min, max}."
+  },
+  "soak": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "setType", "type": "Water" }],
+    "text": "The target becomes Water-type.",
+    "note": "battle.js typeTarget ['Water']: the target's types become pure Water. New op setType: the target's type becomes {type}; with add: true it gains it as an extra type. Types set damage x1.5 / x0.5 / x0."
+  },
+  "snatch": {
+    "kind": "skill", "cost": 0, "target": "self", "assumed": true,
+    "fx": [{ "op": "gain", "cond": "snatch", "n": 1 }],
+    "text": "Gain Snatch: this turn, the next buff an enemy gives itself goes to you instead.",
+    "note": "battle.js: noop ('But it failed!' - no move interception). Assumed from Pokémon: steals the foe's next self-boost or heal. Priority +4. New condition Snatch (this turn only)."
+  },
+  "sleeptalk": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "requires", "cond": "sleep", "on": "self" }, { "op": "playCard", "from": "hand", "random": true }],
+    "text": "Needs you Asleep. Play a random other card in your hand for free, even an Attack.",
+    "note": "battle.js call 'sleeptalk': uses a random other move the user knows; only works while asleep (or Comatose). New op playCard: play a card for free from {from}: 'hand', 'anyMove' (any move card), 'targetLast' (the target's last card), 'targetIntent' (its shown intent), 'yourLast' (your last card this turn); optional random, mult (damage x)."
+  },
+  "skillswap": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "ability", "act": "swap" }],
+    "text": "Swap abilities with the target for this combat.",
+    "note": "battle.js abilitySwap: user and target trade abilities. Your ability is your in-play Power. New op ability: act 'swap', 'suppress' (the target's does nothing) or 'set' (to the ability {id}), for this combat."
+  },
+  "sketch": {
+    "kind": "skill", "cost": 0, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "copyCard", "from": "targetLast", "to": "hand" }],
+    "text": "Add a copy of the card the target played last to your hand. Exhaust.",
+    "note": "movefx mimic: true, the same as Mimic in this game (it takes the target's last move for this battle only; real Sketch keeps it for good). Cost 0 because Sketch is a one-use move. New op copyCard: a copy of {from} goes to {to} ('hand')."
+  },
+  "simplebeam": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "ability", "act": "set", "id": "simple" }],
+    "text": "The target's ability becomes Simple for this combat.",
+    "note": "battle.js abilitySet 'simple': the target's ability is replaced (Simple doubles its stat changes)."
+  },
+  "sheercold": {
+    "kind": "attack", "cost": 3, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "dmg", "n": 12 }, { "op": "execute", "hpBelow": 0.3, "notBoss": true, "notType": "Ice" }],
+    "text": "Deal 12 damage. Then, if the target has 30% of its max HP or less, it faints (not bosses or Ice-types). Exhaust.",
+    "note": "movefx ohko: the target faints outright, 30% accuracy; fails on a higher-level target. Cards always hit, so the knock-out needs the target low, and bosses (the higher-level foes) are spared. New op execute: if the target is at or below hpBelow of its max HP it faints; notBoss / notType exempt."
+  },
+  "shedtail": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "switch", "keep": true }],
+    "text": "Switch your active Pokemon; the next one keeps your Strength, Dexterity and Substitute (alone: draw 1).",
+    "note": "movefx batonPass: true: this game makes it Baton Pass (boosts, substitute, Focus Energy and Perish count pass to the next Pokémon; no HP cost). switch keep: true = the next Pokémon keeps your stat conditions."
+  },
+  "return": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 17 }],
+    "text": "Deal 17 damage.",
+    "note": "battle.js POWER_FX: friendship x 10 / 25, up to 102 for a loved Pokémon (a foe at 70 gets 28). Your own Pokémon are the loved ones: typical power 100, cost 2."
+  },
+  "ragepowder": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "block", "n": 3 }, { "op": "gain", "cond": "spotlight", "n": 1 }],
+    "text": "Gain 3 Block. Gain Spotlight: this turn, every enemy attack must target this Pokemon.",
+    "note": "battle.js centerTaunt (doubles only; fails in singles); a powder move (Grass types ignore it). Priority +2. Same card as Follow Me."
+  },
+  "quickguard": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "quickguard", "n": 1 }],
+    "text": "Gain Quick Guard: this turn, enemy priority attacks deal you no damage.",
+    "note": "battle.js sideGuard 'quick': the side is walled against priority moves this turn. Priority +3. New condition Quick Guard (this turn): attacks from priority moves do nothing to your side."
+  },
+  "quash": {
+    "kind": "skill", "cost": 0, "target": "enemy", "assumed": true,
+    "fx": [{ "op": "apply", "cond": "quashed", "n": 1, "to": "target" }, { "op": "draw", "n": 1 }],
+    "text": "The target acts last this turn. Draw 1 card.",
+    "note": "battle.js: noop (no mid-turn re-ordering). Assumed from Pokémon: the target moves last. New condition Quashed (this turn): it acts after every other enemy. The draw keeps a cost-0 card from being dead."
+  },
+  "purify": {
+    "kind": "skill", "cost": 1, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.25, "if": { "targetStatus": true } }, { "op": "cure", "to": "target" }],
+    "text": "If the target has a status condition, heal 25% of your max HP. Remove the target's status conditions. Exhaust.",
+    "note": "battle.js purify: fails unless the target has a status; cures it and heals the user half its max HP (halved by the healing rule)."
+  },
+  "punishment": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "dmgPerCond", "cond": ["strength", "dexterity"], "on": "target", "n": 3, "max": 21 }],
+    "text": "Deal 9 damage, +3 for each Strength and Dexterity the target has (max +21).",
+    "note": "battle.js POWER_FX: 60 + 20 per positive boost on the target, max 200."
+  },
+  "psywave": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmgFixed", "min": 4, "max": 11 }],
+    "text": "Deal 4 to 11 fixed damage (random).",
+    "note": "battle.js: fixed damage = level x (0.5 to 1.5), random; the randomness IS the move. AI weighs it as 50 power: 7 at cost 1, so 4 to 11."
+  },
+  "psychup": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "copyStats" }],
+    "text": "Your Strength, Dexterity, Weak, Vulnerable and Frail become a copy of the target's.",
+    "note": "battle.js psychUp: the user's stat stages become a copy of the target's. New op copyStats: copy those five conditions from the target onto you, replacing yours."
+  },
+  "psychoshift": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "requires", "status": true, "on": "self" }, { "op": "shiftStatus" }],
+    "text": "Needs you to have a status condition. Move your status conditions to the target.",
+    "note": "battle.js psychoShift: fails unless the user has a status and the target has none; the status moves over. New op shiftStatus: your status conditions (Burn, Poison, Paralysis, Sleep, ...) move to the target."
+  },
+  "present": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "random", "rolls": [
+      { "w": 40, "fx": [{ "op": "dmg", "n": 7 }] },
+      { "w": 30, "fx": [{ "op": "dmg", "n": 13 }] },
+      { "w": 10, "fx": [{ "op": "dmg", "n": 20 }] },
+      { "w": 20, "fx": [{ "op": "heal", "pct": 0.25, "to": "target" }] }
+    ] }],
+    "text": "Random gift: deal 7 (40%), 13 (30%) or 20 (10%) damage, or heal the target 25% of its max HP (20%).",
+    "note": "battle.js: 20% the target heals 1/4 max HP; else power 40 / 80 / 120 (50% / 37.5% / 12.5%); 90% accuracy (x1.1). The randomness IS the move. New op random: picks one of rolls by weight w and does its fx."
+  },
+  "powertrick": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "swapOwn", "a": "strength", "b": "dexterity" }],
+    "text": "Swap your Strength and Dexterity.",
+    "note": "battle.js ownSwap ['atk','def']: the user's Attack and Defense stats trade places. New op swapOwn: trade the stacks of two of your own conditions."
+  },
+  "powerswap": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "swapStats", "conds": ["strength", "weak"] }],
+    "text": "Swap your Strength and Weak with the target's.",
+    "note": "battle.js swapBoosts 'power': user and target trade Attack and Sp. Atk stages (Strength up, Weak down)."
+  },
+  "powersplit": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "splitStats", "conds": ["strength"] }],
+    "text": "You and the target each get the average of your Strength (rounded down).",
+    "note": "battle.js statAvg ['atk','spa']: both take the average of their Attack and Sp. Atk. New op splitStats: you and the target both set those conditions to the average of yours and its."
+  },
+  "powershift": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "swapOwn", "a": "strength", "b": "dexterity" }],
+    "text": "Swap your Strength and Dexterity.",
+    "note": "movefx ownSwap ['atk','def']: this game runs it exactly as Power Trick, so it is the same card."
+  },
+  "powder": {
+    "kind": "skill", "cost": 0, "target": "enemy", "assumed": true,
+    "fx": [{ "op": "apply", "cond": "powder", "n": 1, "to": "target" }],
+    "text": "Apply Powder: this turn, if the target uses a Fire attack, it doesn't happen and the target loses 25% of its max HP.",
+    "note": "battle.js: noop (no move interception). Assumed from Pokémon: a Fire move used by a powdered target explodes instead. Priority +1; a powder move (Grass types ignore it). New condition Powder (this turn)."
+  },
+  "pikapapow": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 17 }],
+    "text": "Deal 17 damage.",
+    "note": "battle.js POWER_FX: friendship x 10 / 25, up to 102, as Return. Typical power 100 for your own Pokémon, cost 2."
+  },
+  "perishsong": {
+    "kind": "skill", "cost": 1, "target": "allEnemies",
+    "fx": [{ "op": "apply", "cond": "perish", "n": 3, "to": "target" }, { "op": "gain", "cond": "perish", "n": 3 }],
+    "text": "ALL enemies and you get 3 Perish.",
+    "note": "battle.js perishSong: user and target get perish 3; it counts down each turn and faints at 0; switching clears it. New condition Perish N: down 1 at the end of each of its turns; at 0 its holder faints; switching out removes it."
+  },
+  "partingshot": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "weak", "n": 2, "to": "target" }, { "op": "switch" }],
+    "text": "Apply 2 Weak. Switch your active Pokemon (alone: draw 1).",
+    "note": "battle.js partingShot: target Attack -1 and Sp. Atk -1, then the user switches out."
+  },
+  "painsplit": {
+    "kind": "skill", "cost": 2, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "shareHp" }],
+    "text": "You and the target each go to the average of your HP (you no higher than your max). Exhaust.",
+    "note": "battle.js painsplit: both set to the average of their current HP, capped by each max. New op shareHp. Cost 2 and Exhaust because against a boss it is a huge swing."
+  },
+  "foresight": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "identified", "n": 1, "to": "target" }],
+    "text": "Apply Identified: the target loses its type immunities.",
+    "note": "battle.js: target.foresight = true; the damage calc then lets Normal and Fighting moves hit a Ghost (and ignores evasion). New condition Identified: for the rest of the combat its type immunities don't apply."
+  },
+  "forestscurse": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "setType", "type": "Grass", "add": true }],
+    "text": "The target gains the Grass type.",
+    "note": "battle.js addType 'Grass': Grass is added to the target's types."
+  },
+  "frustration": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 13 }],
+    "text": "Deal 13 damage.",
+    "note": "battle.js POWER_FX: (255 - friendship) x 10 / 25: 74 at the default friendship of 70 (102 when hated). Typical 74, cost 2."
+  },
+  "futuresight": {
+    "kind": "attack", "cost": 3, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 23 }, { "op": "delay", "turns": 2 }],
+    "text": "Deal 23 damage. Lands at the start of your turn after next.",
+    "note": "movefx delayed 2: the 120-power hit lands two turns later (fails if one is already coming). delay turns: 2 = it waits a turn longer than the usual delay."
+  },
+  "gastroacid": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "ability", "act": "suppress" }],
+    "text": "The target's ability does nothing for this combat.",
+    "note": "battle.js abilitySuppress: the target's ability is suppressed until it leaves."
+  },
+  "gearup": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 2 }],
+    "text": "Gain 2 Strength.",
+    "note": "battle.js allyBoost {atk:+1, spa:+1}: boosts the partner; fails with none (doubles only). Your side fights one at a time, so the card boosts you."
+  },
+  "geomancy": {
+    "kind": "skill", "cost": 2, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 2 }, { "op": "gain", "cond": "dexterity", "n": 2 }, { "op": "draw", "n": 2 }, { "op": "delay" }],
+    "text": "At the start of your next turn: gain 2 Strength and 2 Dexterity, and draw 2 cards.",
+    "note": "movefx: a charge turn, then Sp. Atk, Sp. Def and Speed +2 each (statusCharge)."
+  },
+  "grassknot": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 6 }, { "op": "dmgPerBigTarget", "n": 2 }],
+    "text": "Deal 6 damage, +2 for each 10 max HP the target has over 40.",
+    "note": "battle.js: power from the target's weight (20 to 120), as Low Kick. A heavier foe is a bigger monster: its max HP. dmgPerBigTarget: +n per 10 max HP over 40."
+  },
+  "gravity": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "field", "f": "gravity", "turns": 5 }],
+    "text": "Gravity for 5 turns: every attack deals 25% more damage, and Ground attacks hit Flying-types.",
+    "note": "battle.js field gravity 5 turns: accuracy x5/3 for everyone. Cards always hit, so the accuracy becomes damage (as the plan turns accuracy into damage); grounding Flying types is Pokémon's own rule. New op field: a field effect {f} for {turns} ('gravity', 'magicroom', 'iondeluge')."
+  },
+  "grudge": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "grudge", "n": 1 }],
+    "text": "Gain Grudge: if an attack makes you faint before your next turn, that card is Exhausted from the attacker's deck.",
+    "note": "battle.js grudgeSelf: if the user faints to a move before acting again, that move loses all its uses. New condition Grudge (until your next turn)."
+  },
+  "guardsplit": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "splitStats", "conds": ["dexterity"] }],
+    "text": "You and the target each get the average of your Dexterity (rounded down).",
+    "note": "battle.js statAvg ['def','spd']: both take the average of their Defense and Sp. Def."
+  },
+  "guardswap": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "swapStats", "conds": ["dexterity", "vulnerable"] }],
+    "text": "Swap your Dexterity and Vulnerable with the target's.",
+    "note": "battle.js swapBoosts 'guard': user and target trade Defense and Sp. Def stages (Dexterity up, Vulnerable down)."
+  },
+  "guillotine": {
+    "kind": "attack", "cost": 3, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "dmg", "n": 12 }, { "op": "execute", "hpBelow": 0.3, "notBoss": true }],
+    "text": "Deal 12 damage. Then, if the target has 30% of its max HP or less, it faints (not bosses). Exhaust.",
+    "note": "movefx ohko: the target faints outright, 30% accuracy; fails on a higher-level target. As Sheer Cold."
+  },
+  "gyroball": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "dmgPerCond", "cond": "frail", "on": "self", "n": 3, "max": 13 }],
+    "text": "Deal 9 damage, +3 for each Frail you have (max +13).",
+    "note": "battle.js POWER_FX: 25 x target Speed / user Speed + 1, max 150: the slower user hits harder. A user's lowered Speed is its own Frail. AI weighs it as 60: 9 at cost 1, max 150 = 22."
+  },
+  "happyhour": {
+    "kind": "skill", "cost": 0, "target": "self", "exhaust": true,
+    "fx": [{ "op": "rewardMult", "x": 2 }],
+    "text": "Double this combat's money reward. Exhaust.",
+    "note": "battle.js happyHour: the battle's prize money is doubled. New op rewardMult: multiply this combat's money reward by x (once per combat)."
+  },
+  "hardpress": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmgScaleTargetHp", "n": 17 }],
+    "text": "Deal 17 damage, less the share of HP the target has lost (at least 1).",
+    "note": "battle.js POWER_FX: 100 x target HP / max HP. New op dmgScaleTargetHp: n x the target's current HP / max HP, at least 1."
+  },
+  "haze": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "clearStats", "to": "all" }],
+    "text": "Remove all Strength, Dexterity, Weak, Vulnerable and Frail from everyone.",
+    "note": "battle.js haze: every stat stage on both sides goes back to 0. New op clearStats: removes those five conditions; to 'all' = every combatant."
+  },
+  "healblock": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "healblock", "n": 5, "to": "target" }],
+    "text": "Apply 5 Heal Block.",
+    "note": "battle.js healBlock: healBlockTurns = 5; heal and drain do nothing. New condition Heal Block N: for N turns its holder can't heal or drain."
+  },
+  "healingwish": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "requires", "bench": true }, { "op": "faintSelf" }, { "op": "switch", "heal": 1, "cure": true }],
+    "text": "Needs another Pokemon. Your active Pokemon faints; the next one comes in at full HP with no status.",
+    "note": "battle.js healingWish: fails with no healthy partner; the user faints and the next one is fully healed and cured. New ops: requires bench (another Pokémon that can fight), faintSelf; switch heal/cure."
+  },
+  "holdhands": {
+    "kind": "skill", "cost": 0, "target": "self", "exhaust": true,
+    "fx": [],
+    "text": "You hold hands. Nothing else happens. Exhaust.",
+    "note": "battle.js festMsg: a festive line only (canon-cosmetic). Faithful: a card that does nothing and Exhausts."
+  },
+  "horndrill": {
+    "kind": "attack", "cost": 3, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "dmg", "n": 12 }, { "op": "execute", "hpBelow": 0.3, "notBoss": true }],
+    "text": "Deal 12 damage. Then, if the target has 30% of its max HP or less, it faints (not bosses). Exhaust.",
+    "note": "movefx ohko: the target faints outright, 30% accuracy; fails on a higher-level target. As Sheer Cold."
+  },
+  "imprison": {
+    "kind": "power", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "imprison", "n": 1 }],
+    "text": "Enemies can't play cards that share a name with a card in your deck.",
+    "note": "battle.js imprison: foes can't pick a move the user also knows, while it stays in. New condition Imprison (until you switch out)."
+  },
+  "instruct": {
+    "kind": "skill", "cost": 1, "target": "self", "assumed": true, "exhaust": true,
+    "fx": [{ "op": "playCard", "from": "yourLast" }],
+    "text": "Play the last card you played this turn again, for free. Exhaust.",
+    "note": "battle.js: noop (no action re-ordering). Assumed from Pokémon: the target uses its last move again; in Pokémon you aim it at your partner, so it repeats your own last card."
+  },
+  "iondeluge": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "field", "f": "iondeluge", "turns": 1 }],
+    "text": "This turn, Normal attacks are Electric-type.",
+    "note": "battle.js ionDeluge: this turn only, every Normal move becomes Electric. Priority +1."
+  },
+  "junglehealing": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.12 }, { "op": "cure", "to": "team" }],
+    "text": "Heal 12% of your max HP. Remove the status conditions of all your Pokemon. Exhaust.",
+    "note": "movefx heal 0.25 + cureSelfToo: heals a quarter and shakes off its status (in Pokémon the whole side). Halved by the healing rule."
+  },
+  "knockoff": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 11 }, { "op": "dmg", "n": 5, "if": { "targetHasItem": true } }, { "op": "removeItem" }],
+    "text": "Deal 11 damage, +5 if the target holds an item. It loses its held item for this combat.",
+    "note": "battle.js POWER_FX 65, or 97 if the target holds an item; knockOff then removes the item (not Sticky Hold, Mega Stones). New op removeItem: the target's held item does nothing for the rest of the combat."
+  },
+  "laserfocus": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "focus", "n": 1 }],
+    "text": "Gain 1 Focus.",
+    "note": "battle.js laserFocus: the user's next attack is a sure critical hit."
+  },
+  "lockon": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "gain", "cond": "lockon", "n": 1 }],
+    "text": "Gain Lock-On: your next attack ignores the target's Block and Buffer.",
+    "note": "battle.js lockOn: the user's next move can't miss. Cards always hit, so a sure hit gets past the target's Block and Buffer instead. New condition Lock-On: your next attack ignores Block and Buffer."
+  },
+  "lowkick": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 6 }, { "op": "dmgPerBigTarget", "n": 2 }],
+    "text": "Deal 6 damage, +2 for each 10 max HP the target has over 40.",
+    "note": "battle.js: power from the target's weight (lowKickPower). A heavier foe is a bigger monster: its max HP."
+  },
+  "luckychant": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "luckychant", "n": 5 }],
+    "text": "Gain 5 Lucky Chant: enemy attacks can't be critical hits against you.",
+    "note": "battle.js side luckychant 5 turns: the foe can't land critical hits on this side. New condition Lucky Chant N: for N turns, enemy Focus does nothing against you."
+  },
+  "lunarblessing": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.12 }, { "op": "cure", "to": "team" }],
+    "text": "Heal 12% of your max HP. Remove the status conditions of all your Pokemon. Exhaust.",
+    "note": "movefx heal 0.25 + cureSelfToo: as Jungle Healing."
+  },
+  "lunardance": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "requires", "bench": true }, { "op": "faintSelf" }, { "op": "switch", "heal": 1, "cure": true }],
+    "text": "Needs another Pokemon. Your active Pokemon faints; the next one comes in at full HP with no status.",
+    "note": "movefx healingWish: true: this game runs it exactly as Healing Wish."
+  },
+  "magiccoat": {
+    "kind": "skill", "cost": 1, "target": "self", "assumed": true,
+    "fx": [{ "op": "gain", "cond": "magiccoat", "n": 1 }],
+    "text": "Gain Magic Coat: this turn, the next status or debuff an enemy gives you hits it instead.",
+    "note": "battle.js: noop (no move interception). Assumed from Pokémon: bounces the foe's status move back. Priority +4. New condition Magic Coat (this turn)."
+  },
+  "magicpowder": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "setType", "type": "Psychic" }],
+    "text": "The target becomes Psychic-type.",
+    "note": "battle.js typeTarget ['Psychic']; a powder move (Grass types ignore it)."
+  },
+  "magicroom": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "field", "f": "magicroom", "turns": 5 }],
+    "text": "Magic Room for 5 turns: held items do nothing, yours and the enemies'.",
+    "note": "battle.js field magicRoom: items lose their power (the itemFx gate)."
+  },
+  "magneticflux": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 2 }],
+    "text": "Gain 2 Dexterity.",
+    "note": "battle.js allyBoost {def:+1, spd:+1}: boosts the partner; fails with none (doubles only). Your side fights one at a time, so the card boosts you."
+  },
+  "magnetrise": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "magnetrise", "n": 5 }],
+    "text": "Gain 5 Magnet Rise: Ground attacks can't hit you.",
+    "note": "battle.js: user.magnetRise = 5 turns of levitating (Ground immunity). New condition Magnet Rise N: immune to Ground for N turns."
+  },
+  "magnitude": {
+    "kind": "attack", "cost": 2, "target": "allEnemies",
+    "fx": [{ "op": "random", "rolls": [
+      { "w": 5, "fx": [{ "op": "dmg", "n": 1 }] },
+      { "w": 10, "fx": [{ "op": "dmg", "n": 4 }] },
+      { "w": 20, "fx": [{ "op": "dmg", "n": 6 }] },
+      { "w": 30, "fx": [{ "op": "dmg", "n": 9 }] },
+      { "w": 20, "fx": [{ "op": "dmg", "n": 11 }] },
+      { "w": 10, "fx": [{ "op": "dmg", "n": 14 }] },
+      { "w": 5, "fx": [{ "op": "dmg", "n": 19 }] }
+    ] }],
+    "text": "Random Magnitude 4 to 10: deal 1, 4, 6, 9, 11, 14 or 19 damage to ALL enemies (9 is most likely).",
+    "note": "battle.js POWER_FX: Magnitude 4-10 = power 10/30/50/70/90/110/150 at 5/10/20/30/20/10/5%; hits all adjacent. The randomness IS the move. Typical 71: cost 2, x0.75 for a spread move."
+  },
+  "meanlook": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }],
+    "text": "Apply Trapped: the target can't flee or switch out.",
+    "note": "battle.js noSwitch: the target can't escape or switch."
+  },
+  "mefirst": {
+    "kind": "skill", "cost": 1, "target": "enemy", "assumed": true,
+    "fx": [{ "op": "requires", "intent": "attack" }, { "op": "playCard", "from": "targetIntent", "mult": 1.5 }],
+    "text": "Needs the target to intend an attack. Use that attack on it first, with 50% more damage.",
+    "note": "battle.js: noop (no action re-ordering). Assumed from Pokémon: uses the target's chosen attack first at 1.5x power (it still attacks)."
+  },
+  "memento": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "requires", "bench": true }, { "op": "apply", "cond": "weak", "n": 4, "to": "target" }, { "op": "faintSelf" }, { "op": "switch" }],
+    "text": "Needs another Pokemon. Apply 4 Weak. Your active Pokemon faints and the next one comes in.",
+    "note": "battle.js memento: target Attack -2 and Sp. Atk -2, the user faints. Needs another Pokémon so it can't end a run by itself (the game doesn't check)."
+  },
+  "metalburst": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "retaliate", "x": 1.5 }],
+    "text": "Deal 1.5 times the attack damage you took during the last enemy turn.",
+    "note": "movefx fixed 'metalburst': 1.5 x the last hit taken (fails if none). New op retaliate: deal x times the attack damage you took since your last turn (rounded down; Strength and type don't change it); cat 'special' counts only special attacks."
+  },
+  "metronome": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "playCard", "from": "anyMove", "random": true }],
+    "text": "Play a random move card for free.",
+    "note": "battle.js call 'metronome': uses a random move from the whole move list (not Metronome or Struggle). The randomness IS the move."
+  },
+  "mimic": {
+    "kind": "skill", "cost": 1, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "copyCard", "from": "targetLast", "to": "hand" }],
+    "text": "Add a copy of the card the target played last to your hand. Exhaust.",
+    "note": "battle.js mimic: replaces Mimic with the target's last move for this battle (fails if none or already known)."
+  },
+  "mindreader": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "gain", "cond": "lockon", "n": 1 }],
+    "text": "Gain Lock-On: your next attack ignores the target's Block and Buffer.",
+    "note": "movefx lockOn: true: this game runs it exactly as Lock-On."
+  },
+  "miracleeye": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "identified", "n": 1, "to": "target" }],
+    "text": "Apply Identified: the target loses its type immunities.",
+    "note": "movefx foresight: true: this game runs it as Foresight (in Pokémon it lets Psychic hit Dark)."
+  },
+  "mirrorcoat": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "retaliate", "x": 2, "cat": "special" }],
+    "text": "Deal 2 times the special attack damage you took during the last enemy turn.",
+    "note": "movefx fixed 'mirrorcoat': 2 x the last hit taken if it was special (fails otherwise). Priority -5. Enemy cards are moves, so they keep their category."
+  },
+  "mirrormove": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "playCard", "from": "targetLast" }],
+    "text": "Play a copy of the card the target played last, for free.",
+    "note": "battle.js call 'mirror': uses the foe's last move (fails if none or a calling move)."
+  },
+  "mist": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "mist", "n": 5 }],
+    "text": "Gain 5 Mist: enemies can't give you Weak, Vulnerable or Frail.",
+    "note": "battle.js side mist 5 turns: the foe's stat-lowering moves fail on this side. New condition Mist N: for N turns, enemies can't apply Weak, Vulnerable or Frail to you."
+  }
+}
