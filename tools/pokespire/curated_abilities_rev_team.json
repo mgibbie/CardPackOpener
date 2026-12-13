@@ -1,0 +1,169 @@
+{
+  "sweetveil": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "sleep", "who": "team" }],
+    "text": "Your Pokémon can't fall Asleep.",
+    "note": "rules/status.js STATUS_IMMUNE_AB: Sweet Veil blocks sleep on its holder (the game skips the ally). Ruling 1: team abilities cover your other Pokémon, as Sweet Veil does in Pokémon. `who: team` = each of your Pokémon."
+  },
+  "pastelveil": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "poison", "who": "team" }, { "mod": "noCond", "cond": "toxic", "who": "team" }],
+    "text": "Your Pokémon can't be Poisoned or Badly Poisoned.",
+    "note": "rules/status.js STATUS_IMMUNE_AB psn (the game covers the user only). Ruling 1: covers your other Pokémon too, as in Pokémon."
+  },
+  "aromaveil": {
+    "cost": 1,
+    "passive": [{ "mod": "noRestrict", "who": "team" }],
+    "text": "Your Pokémon can't be Taunted, Encored, Disabled or Tormented.",
+    "note": "battle.js: Aroma Veil blocks restrict moves on its holder and partner. Ruling 1: the partner is on the field now; `who: team` made explicit (the old card's mod had no who)."
+  },
+  "healer": {
+    "cost": 1,
+    "triggers": [{ "on": "turnEnd", "every": 3, "fx": [{ "op": "cure", "to": "team" }, { "op": "heal", "pct": 0.06, "to": "team" }] }],
+    "text": "At the end of every 3rd turn, each of your Pokémon loses its status conditions and heals 6% of its max HP.",
+    "note": "battle.js (doubles): 30% a turn to cure its ally and heal 1/16. A 30% chance becomes every 3rd time. Ruling 1: reaches each of your Pokémon. cure `who: team` renamed to `to: team` (Aromatherapy's word)."
+  },
+  "regenerator": {
+    "cost": 2,
+    "triggers": [{ "on": "combatEnd", "fx": [{ "op": "heal", "pct": 0.33 }] }],
+    "text": "At the end of each combat, heal 33% of your max HP.",
+    "note": "battle.js clearVolatiles: heals 1/3 on switching out and at the end of every battle. Ruling 1: no switching, so only the end-of-combat heal is left (it was already in the game). Cost kept at 2: a third of your HP after every fight is strong in a run."
+  },
+  "naturalcure": {
+    "cost": 1,
+    "triggers": [{ "on": "turnEnd", "if": { "hasStatus": true, "once": true }, "fx": [{ "op": "cure" }] }, { "on": "combatEnd", "fx": [{ "op": "cure" }] }],
+    "text": "The first time you end a turn with a status condition each combat, remove it. Remove your status at the end of each combat too.",
+    "note": "battle.js clearVolatiles: cures status on switching out and at the end of battle. Ruling 1: no switching; the mid-fight 'step out and shake it off' becomes one end-of-turn cure per combat."
+  },
+  "minus": {
+    "cost": 1, "assumed": true,
+    "passive": [{ "mod": "dmgMult", "type": "Electric", "x": 1.25 }, { "mod": "dmgMult", "type": "Electric", "x": 1.2, "teamHas": ["plus", "minus"] }],
+    "text": "Your Electric attacks deal 25% more damage, 50% more if another of your Pokémon has Plus or Minus.",
+    "note": "Not in battle.js (Poketactica: boosts beside a Plus/Minus ally). Ruling 1: the partner fights beside you now; with one Pokémon a card must still do something, so it gets Plus's solo bonus and Plus's shape. `teamHasAbility` renamed to Plus's `teamHas`."
+  },
+  "lightningrod": {
+    "cost": 1,
+    "passive": [{ "mod": "immune", "type": "Electric" }, { "mod": "drawAttacks", "type": "Electric" }],
+    "triggers": [{ "on": "attacked", "if": { "type": "Electric" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "Enemy Electric attacks target this Pokémon and can't hurt it. When one does, gain 1 Strength.",
+    "note": "rules/tables.js AB_ABSORB: Electric immunity, Sp. Atk +1 when hit by one. Ruling 1: enemy intents name a target, so the doubles redirect comes back. NEW mod drawAttacks {type}: enemy single-target attacks of that type target this Pokémon."
+  },
+  "battery": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.3, "category": "Special", "who": "allies", "hasAlly": true }, { "mod": "dmgMult", "x": 1.15, "category": "Special", "hasAlly": false }],
+    "text": "Your other Pokémon's Special attacks deal 30% more damage (alone: yours deal 15% more).",
+    "note": "rules/modifiers.js: in doubles, an ally's special moves x1.3. Ruling 1: your other Pokémon fight beside you now; with one Pokémon a card must still do something, so a half bonus for yourself. Special only now, as the game (Power Spot is the all-attacks one). NEW mod filter hasAlly true/false."
+  },
+  "powerspot": {
+    "cost": 1,
+    "passive": [{ "mod": "dmgMult", "x": 1.3, "who": "allies", "hasAlly": true }, { "mod": "dmgMult", "x": 1.15, "hasAlly": false }],
+    "text": "Your other Pokémon's attacks deal 30% more damage (alone: yours deal 15% more).",
+    "note": "rules/modifiers.js (doubles): the ally's moves x1.3. Ruling 1: each Pokémon has its own deck and fights beside you, so it boosts your other Pokémon's attacks; alone, a half bonus for yourself. Replaces the fromOtherPokemon filter with Battery's `who: allies`."
+  },
+  "friendguard": {
+    "cost": 1,
+    "passive": [{ "mod": "takenMult", "x": 0.75, "who": "allies", "hasAlly": true }, { "mod": "takenMult", "x": 0.85, "hasAlly": false }],
+    "text": "Your other Pokémon take 25% less attack damage (alone: you take 15% less).",
+    "note": "rules/modifiers.js: in doubles, the target's ally's Friend Guard x0.75. Ruling 1: your other Pokémon are on the field; alone, a smaller guard for yourself so it is never blank."
+  },
+  "perishbody": {
+    "cost": 1,
+    "triggers": [{ "on": "attacked", "if": { "once": true, "notLastStanding": true }, "fx": [{ "op": "apply", "cond": "perish", "n": 3, "to": "source" }, { "op": "apply", "cond": "perish", "n": 3, "to": "self" }] }],
+    "text": "The first time an enemy attacks this Pokémon each combat, you both get 3 Perish (not while it is your last Pokémon standing).",
+    "note": "battle.js: a contact hit dooms both. Ruling 2: Perish on yourself is self-fainting, so it doesn't fire while this is your last Pokémon standing (it waits for a later hit). Ruling 1: no switching clears it now. Fixed `to: target` -> `to: source` (the attacker). Condition perish as Perish Song (an elite or boss takes 12 damage instead of fainting). NEW trigger if-field notLastStanding."
+  },
+  "shadowtag": {
+    "cost": 1,
+    "passive": [{ "mod": "trap", "who": "enemies" }],
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "apply", "cond": "vulnerable", "n": 1, "to": "allEnemies" }] }],
+    "text": "Enemies can't flee. At the start of each combat, apply 1 Vulnerable to ALL enemies.",
+    "note": "battle.js trappedBy: foes can't leave. Ruling 3: trapping stops enemies fleeing (no switching any more); that rarely matters, so the shadow also pins them open (1 Vulnerable), as Magnet Pull. On an enemy it stops your escape cards. mod trap {who, type?, exceptType?}."
+  },
+  "arenatrap": {
+    "cost": 1,
+    "passive": [{ "mod": "trap", "who": "enemies", "exceptType": "Flying" }],
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "apply", "cond": "frail", "n": 1, "to": "allEnemies", "exceptType": "Flying" }] }],
+    "text": "Enemies that aren't Flying can't flee. At the start of each combat, apply 1 Frail to each of them.",
+    "note": "battle.js trappedBy: traps foes unless Flying or Levitate. Ruling 3: trapping stops fleeing; the sand pit also slows them (Frail). On an enemy it stops your escape cards (unless your Pokémon are all Flying). NEW apply field exceptType = skip targets of that type (Magnet Pull's ifType inverted)."
+  },
+  "magnetpull": {
+    "cost": 1,
+    "passive": [{ "mod": "trap", "type": "Steel" }],
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "apply", "cond": "vulnerable", "n": 1, "to": "allEnemies", "ifType": "Steel" }] }],
+    "text": "Steel enemies can't flee. At the start of each combat, apply 1 Vulnerable to each Steel enemy.",
+    "note": "battle.js trapReason: Steel foes can't switch or flee. Ruling 3: there is no switching, so trapping stops fleeing (on an enemy, it stops your escape cards while one of your Pokémon is Steel); the 1 Vulnerable stays."
+  },
+  "suctioncups": {
+    "cost": 1,
+    "passive": [{ "mod": "untrappable" }, { "mod": "noBlowAway" }],
+    "text": "Trapping never stops your escape cards. Enemies can't send this Pokémon away.",
+    "note": "battle.js trappedBy: never trapped (Pokémon: also immune to Roar/Whirlwind). Ruling 3: trapping stops your escapes, so untrappable means your escape cards always work; ruling 1: an enemy's Roar or Whirlwind (blowAway) can't push this Pokémon out of the fight. Mod untrappable. NEW mod noBlowAway: blowAway does nothing to you."
+  },
+  "guarddog": {
+    "cost": 1,
+    "passive": [{ "mod": "noCond", "cond": "weak" }, { "mod": "untrappable" }, { "mod": "noBlowAway" }],
+    "text": "You can't be Weakened. Trapping never stops your escape cards. Enemies can't send this Pokémon away.",
+    "note": "battle.js canLowerStat: its Attack can't be lowered; trapReason: never trapped. Ruling 1/3: no switching, so 'never trapped' means your escape cards always work; Guard Dog also blocks Roar/Whirlwind in Pokémon (noBlowAway, as Suction Cups)."
+  },
+  "runaway": {
+    "cost": 1,
+    "passive": [{ "mod": "untrappable" }, { "mod": "canFlee" }],
+    "text": "Once per combat you may escape a normal combat (no reward), even when Trapped. Not on elites or bosses.",
+    "note": "battle.js: Run Away escapes any trap and always flees. Ruling 3: escapes end a normal fight with no reward and never work on elites or bosses (was: any non-boss fight; and 'can't be Bound' becomes untrappable). Mod canFlee: a once-per-combat escape button in normal fights."
+  },
+  "emergencyexit": {
+    "cost": 1,
+    "triggers": [{ "on": "damaged", "if": { "crossesBelow": 0.5, "once": true }, "fx": [{ "op": "flee", "optional": true }, { "op": "block", "n": 8, "if": { "eliteOrBoss": true } }] }],
+    "text": "The first time this Pokémon drops to half HP or less in a combat, you may escape it (normal combats only, no reward). In an elite or boss fight, gain 8 Block instead.",
+    "note": "battle.js: crossing below half HP flees a WILD battle (ends as 'escaped'). Ruling 3: it ends a normal fight with no reward, never on elites or bosses (was: switch out). Made optional so the innate card never throws a winning fight; on elites and bosses it braces instead so it is never blank. Trapped stops it. NEW flee field optional (you choose); NEW fx if-field eliteOrBoss."
+  },
+  "wimpout": {
+    "cost": 1,
+    "triggers": [{ "on": "damaged", "if": { "crossesBelow": 0.5, "once": true }, "fx": [{ "op": "flee", "optional": true }, { "op": "block", "n": 8, "if": { "eliteOrBoss": true } }] }],
+    "text": "The first time this Pokémon drops to half HP or less in a combat, you may escape it (normal combats only, no reward). In an elite or boss fight, gain 8 Block instead.",
+    "note": "battle.js: same as Emergency Exit. Ruling 3 as Emergency Exit."
+  },
+  "costar": {
+    "cost": 1,
+    "triggers": [{ "on": "turnStart", "if": { "turn": 2, "hasAlly": true }, "fx": [{ "op": "copyBuffs", "from": "ally" }] }, { "on": "turnStart", "if": { "turn": 2, "hasAlly": false }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "text": "At the start of your 2nd turn, copy the Strength and Dexterity of the ally that has the most (alone: gain 1 Strength).",
+    "note": "battle.js switchInAbility (doubles): copies the ally's stat stages on entry. Ruling 1: no switch-in, and the ally fights beside you, so it copies the ally's boosts once they have built up (turn 2); alone it still gives 1 Strength. copyBuffs from: ally = the ally with the most Strength + Dexterity (was from: previous)."
+  },
+  "zerotohero": {
+    "cost": 1, "assumed": true,
+    "triggers": [{ "on": "turnStart", "if": { "turn": 3 }, "fx": [{ "op": "gain", "cond": "strength", "n": 3 }] }],
+    "text": "At the start of your 3rd turn each combat, gain 3 Strength.",
+    "note": "Not in battle.js. Pokémon: Palafin becomes Hero Form after switching out and back in. Ruling 1: no switching, so the transformation comes after a couple of turns (the time a switch out and in takes)."
+  },
+  "powerofalchemy": {
+    "cost": 1,
+    "triggers": [{ "on": "allyFaints", "fx": [{ "op": "ability", "from": "fainted", "act": "gain" }] }, { "on": "enemyDies", "if": { "hasAlly": false, "once": true }, "fx": [{ "op": "ability", "from": "fainted", "act": "gain" }] }],
+    "text": "When one of your other Pokémon faints, gain its ability for this combat (alone: the first enemy that faints each combat instead).",
+    "note": "battle.js switchInAbility (doubles): inherits a fainted ally's ability. Ruling 1: the ally faints beside you now, so this fits as is; with one Pokémon a card must still do something, so alone it takes the first fallen enemy's ability. from: fainted = whoever just fainted."
+  },
+  "receiver": {
+    "cost": 1,
+    "triggers": [{ "on": "allyFaints", "fx": [{ "op": "ability", "from": "fainted", "act": "gain" }] }, { "on": "enemyDies", "if": { "hasAlly": false, "once": true }, "fx": [{ "op": "ability", "from": "fainted", "act": "gain" }] }],
+    "text": "When one of your other Pokémon faints, gain its ability for this combat (alone: the first enemy that faints each combat instead).",
+    "note": "battle.js switchInAbility (doubles): same as Power of Alchemy. Ruling 1 as Power of Alchemy."
+  },
+  "hospitality": {
+    "cost": 1,
+    "triggers": [{ "on": "combatStart", "fx": [{ "op": "heal", "pct": 0.12, "to": "allies" }] }],
+    "text": "At the start of each combat, your other Pokémon heal 12% of their max HP (alone: you do).",
+    "note": "battle.js switchInAbility (doubles): heals the ally 1/4 on entry. Ruling 1: no switch-in or bench, so it fires as the team enters each combat, on your other Pokémon (to: allies, which replaces to: bench). Halved by the healing rule, since it now fires every fight."
+  },
+  "curiousmedicine": {
+    "cost": 1,
+    "triggers": [{ "on": "turnStart", "every": 2, "fx": [{ "op": "removeCond", "cond": ["weak", "vulnerable", "frail"], "to": "allies" }] }],
+    "text": "At the start of every 2nd turn, remove Weak, Vulnerable and Frail from your other Pokémon (alone: from you).",
+    "note": "battle.js switchInAbility (doubles): resets the ally's stat stages on entry. Ruling 1: no switch-in, and the ally is beside you, so it clears your other Pokémon's stat drops every 2nd turn (the old combat-start trigger cleared nothing)."
+  },
+  "commander": {
+    "cost": 1, "assumed": true,
+    "triggers": [{ "on": "combatStart", "if": { "teamHas": "dondozo" }, "fx": [{ "op": "gain", "cond": "strength", "n": 2, "to": "ally", "species": "dondozo" }, { "op": "gain", "cond": "dexterity", "n": 2, "to": "ally", "species": "dondozo" }] }, { "on": "combatStart", "if": { "teamLacks": "dondozo" }, "fx": [{ "op": "gain", "cond": "strength", "n": 1 }] }],
+    "passive": [{ "mod": "untargetable", "teamHas": "dondozo" }],
+    "text": "If Dondozo is on your team, it gains 2 Strength and 2 Dexterity at the start of each combat, and enemies can't target this Pokémon while Dondozo stands. Otherwise, gain 1 Strength at the start of each combat.",
+    "note": "battle.js does nothing with it. Pokémon: Tatsugiri hides inside Dondozo (can't be hit) and Dondozo's stats rise by 2. Ruling 1: the two fight side by side now, so the boost goes to Dondozo itself and Tatsugiri hides; otherwise a small bonus so it is never blank. NEW field species on `to: ally` = the ally of that species; NEW mod untargetable {teamHas} = enemy intents can't name this Pokémon while that teammate stands; NEW if-field teamLacks = no Pokémon of that species on your team."
+  }
+}

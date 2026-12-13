@@ -1,0 +1,225 @@
+{
+  "uturn": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 12 }, { "op": "gain", "cond": "discount", "n": 1, "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Deal 12 damage. An ally's next card costs 1 less (alone: draw 1).",
+    "note": "Was a rule card (deal 12, switch). Ruling 1 (no bench, no switching): the hand-off to a teammate becomes a tempo boost for an ally. NEW CONDITION discount N: the holder's next card this turn costs N less (not below 0). NEW `to: ally` = one of your other standing Pokémon, chosen as you play the card (with none: you). NEW fx `if.hasAlly` true/false = only when you do / don't have another Pokémon standing. Used by an enemy: just the damage."
+  },
+  "voltswitch": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 12 }, { "op": "gain", "cond": "discount", "n": 1, "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Deal 12 damage. An ally's next card costs 1 less (alone: draw 1).",
+    "note": "Was a rule card (deal 12, switch). Ruling 1: no switching; the hand-off becomes a discount for an ally, as U-turn."
+  },
+  "flipturn": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "gain", "cond": "discount", "n": 1, "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Deal 9 damage. An ally's next card costs 1 less (alone: draw 1).",
+    "note": "Was a rule card (deal 9, switch). Ruling 1: no switching; the hand-off becomes a discount for an ally, as U-turn."
+  },
+  "partingshot": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "weak", "n": 2, "to": "target" }, { "op": "gain", "cond": "discount", "n": 1, "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Apply 2 Weak. An ally's next card costs 1 less (alone: draw 1).",
+    "note": "battle.js partingShot: target Attack -1 and Sp. Atk -1, then the user switches out. Ruling 1: the switch becomes a discount for an ally, as U-turn."
+  },
+  "batonpass": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "passBuffs", "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Give an ally your Strength, Dexterity and other buffs; you lose them (alone: draw 1).",
+    "note": "battle.js fx.batonPass: switches out and the incoming Pokémon keeps the stat stages. Ruling 1 (no switching): the stat stages go straight to an ally. NEW OP passBuffs {to}: move all your Strength, Dexterity and other buffs to `to` (you lose them; debuffs stay). Replaces switch pass: true."
+  },
+  "shedtail": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "passBuffs", "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Give an ally your Strength, Dexterity and other buffs (Substitute too); you lose them (alone: draw 1).",
+    "note": "movefx batonPass: true: this game runs it as Baton Pass (boosts, substitute and Focus Energy pass on; no HP cost). Ruling 1 (no switching): same card as Baton Pass, passBuffs to an ally (Substitute is one of the buffs passed)."
+  },
+  "allyswitch": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "swapIntents", "with": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Swap enemy targets with an ally: intents aimed at you now hit it, and its now hit you (alone: draw 1).",
+    "note": "battle.js fx.allySwitch: the user and its partner trade places (fails with no ally). Priority 2, so cost 0. Ruling 1: trading places = trading which of you the enemy intents target. NEW OP swapIntents {with}: every enemy intent aimed at this Pokémon now aims at `with`, and the other way round (this turn's intents only). Used by an enemy it does nothing (assumed)."
+  },
+  "aromaticmist": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 1, "to": "ally" }],
+    "text": "An ally gains 1 Dexterity (alone: you do).",
+    "note": "battle.js allyBoost: the doubles partner's Sp. Def +1 (fails alone). Ruling 1: the partner is now really there, so the boost goes to an ally; alone it boosts you so the card is never blank."
+  },
+  "coaching": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 1, "to": "allies" }, { "op": "gain", "cond": "dexterity", "n": 1, "to": "allies" }],
+    "text": "Your other Pokémon gain 1 Strength and 1 Dexterity (alone: you do).",
+    "note": "battle.js allyBoost: the partner's Attack and Defense +1 (fails alone; in Pokémon it boosts every ally, not the user). Ruling 1: boosts each of your other Pokémon. NEW `to: allies` = each of your other standing Pokémon (with none: you); it replaces the old `to: bench`."
+  },
+  "rototiller": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 2, "to": "ally" }],
+    "text": "An ally gains 2 Strength (alone: you do).",
+    "note": "battle.js allyBoost: the partner's Attack and Sp. Atk +1 (the game drops the Grass-only rule). Ruling 1: the boost goes to an ally."
+  },
+  "decorate": {
+    "kind": "skill", "cost": 2, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 4, "to": "ally" }],
+    "text": "An ally gains 4 Strength (alone: you do).",
+    "note": "battle.js allyBoost: the partner's Attack and Sp. Atk +2 (fails alone). Ruling 1: the boost goes to an ally; a large effect costs 2."
+  },
+  "gearup": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "strength", "n": 2, "to": "ally" }],
+    "text": "An ally gains 2 Strength (alone: you do).",
+    "note": "battle.js allyBoost {atk:+1, spa:+1}: boosts the partner; fails with none. Ruling 1: the boost goes to an ally."
+  },
+  "magneticflux": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "dexterity", "n": 2, "to": "ally" }],
+    "text": "An ally gains 2 Dexterity (alone: you do).",
+    "note": "battle.js allyBoost {def:+1, spd:+1}: boosts the partner; fails with none. Ruling 1: the boost goes to an ally."
+  },
+  "helpinghand": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "empower", "n": 1, "to": "ally" }],
+    "text": "An ally's next attack this turn deals 50% more damage (alone: yours does).",
+    "note": "battle.js fx.helpingHand: the partner's move this turn x1.5 (fails alone). Priority 5, so cost 0. Ruling 1: it empowers an ally. Condition empower N: the holder's next N attacks this turn deal 50% more damage."
+  },
+  "dragoncheer": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "empower", "n": 2, "to": "ally" }],
+    "text": "An ally's next 2 attacks this turn deal 50% more damage (alone: yours do).",
+    "note": "battle.js allyCrit: the partner gets Focus Energy (fails alone). Crits are certain bonus damage here. Ruling 1: the empower goes to an ally."
+  },
+  "healpulse": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "heal", "pct": 0.25, "to": "ally" }],
+    "exhaust": true,
+    "text": "An ally heals 25% of its max HP (alone: you do). Exhaust.",
+    "note": "movefx.js healTarget 0.5: heals the TARGET half its max HP (an ally in doubles). Ruling 1: the ally is there now, so it heals an ally; healing rule: half the share, Exhausts. Can't revive a fainted ally."
+  },
+  "junglehealing": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.12, "to": "team" }, { "op": "cure", "to": "team" }],
+    "text": "Each of your Pokémon heals 12% of its max HP and loses its status conditions. Exhaust.",
+    "note": "movefx heal 0.25 + cureSelfToo: heals a quarter and shakes off status (in Pokémon the user and its ally). Ruling 1: the heal now reaches each of your Pokémon, not just you. Halved by the healing rule."
+  },
+  "lunarblessing": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "heal", "pct": 0.12, "to": "team" }, { "op": "cure", "to": "team" }],
+    "text": "Each of your Pokémon heals 12% of its max HP and loses its status conditions. Exhaust.",
+    "note": "movefx heal 0.25 + cureSelfToo: as Jungle Healing. Ruling 1: heals each of your Pokémon."
+  },
+  "revivalblessing": {
+    "kind": "skill", "cost": 2, "target": "self", "exhaust": true,
+    "fx": [{ "op": "revive", "pct": 0.5 }, { "op": "draw", "n": 1, "if": { "hasFainted": false } }],
+    "text": "Revive a fainted ally with 50% of its max HP; it rejoins the fight next turn (none fainted: draw 1). Exhaust.",
+    "note": "battle.js fx.revive: the first fainted party member returns at half HP, status cleared (fails if none). Ruling 1/2: a fainted Pokémon is out until healed, and this heals it back into the fight (it draws a fresh hand next turn). With none fainted it draws 1 so it is never blank. NEW fx `if.hasFainted` = one of your Pokémon is fainted."
+  },
+  "followme": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "block", "n": 3 }, { "op": "gain", "cond": "spotlight", "n": 1 }],
+    "text": "Gain 3 Block. Until your next turn, every enemy attack targets this Pokémon.",
+    "note": "battle.js centerTaunt: the user becomes the center of attention (doubles only). Priority +2. Ruling 1: enemy intents name a target, and this redirects them to the user. Condition spotlight: until its side's next turn, the other side's single-target attacks must target its holder (an enemy's Follow Me makes your single-target cards aim at it)."
+  },
+  "ragepowder": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "block", "n": 3 }, { "op": "gain", "cond": "spotlight", "n": 1 }],
+    "text": "Gain 3 Block. Until your next turn, every enemy attack targets this Pokémon.",
+    "note": "battle.js centerTaunt (doubles only); a powder move (Grass types ignore it). Priority +2. Ruling 1: same redirect as Follow Me."
+  },
+  "spotlight": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "gain", "cond": "spotlight", "n": 1, "to": "ally", "if": { "hasAlly": true } }, { "op": "draw", "n": 1, "if": { "hasAlly": false } }],
+    "text": "Until your next turn, every enemy attack targets an ally (alone: draw 1).",
+    "note": "battle.js centerTaunt (doubles only). Priority +3. Was: point your random-target attacks at an enemy. Ruling 1 names Spotlight as a redirect: in Pokémon it makes the target (usually your partner) the center of attention, so it puts Spotlight on an ally, e.g. one with Block or a Rocky Helmet. Alone it draws 1 (spotlighting yourself is Follow Me's job)."
+  },
+  "instruct": {
+    "kind": "skill", "cost": 1, "target": "self", "assumed": true, "exhaust": true,
+    "fx": [{ "op": "playCard", "from": "yourLast", "by": "ally" }],
+    "text": "An ally plays the last card it played this turn again, for free (alone: you do). Exhaust.",
+    "note": "battle.js: noop (no action re-ordering). Assumed from Pokémon: the target (your partner) uses its last move again. Ruling 1: the ally is there now, so it repeats ITS last card. NEW playCard field by: ally = the chosen ally plays it (with none: you)."
+  },
+  "healingwish": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "faintSelf" }, { "op": "heal", "pct": 1, "to": "ally" }, { "op": "cure", "to": "ally" }],
+    "text": "Not while this is your last Pokémon standing. This Pokémon faints. An ally heals to full HP and loses its status conditions.",
+    "note": "battle.js healingWish: fails with no healthy partner; the user faints and the next one is fully healed and cured. Ruling 2: can't be played by your last Pokémon standing; ruling 1: no switch, the heal goes to an ally on the field. NEW requires notLastStanding = another of your Pokémon is standing. Replaces requires bench + switch heal/cure."
+  },
+  "lunardance": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "faintSelf" }, { "op": "heal", "pct": 1, "to": "ally" }, { "op": "cure", "to": "ally" }, { "op": "returnExhausted", "to": "ally", "all": true }],
+    "text": "Not while this is your last Pokémon standing. This Pokémon faints. An ally heals to full HP, loses its status conditions and gets its Exhausted cards back into its discard pile.",
+    "note": "movefx healingWish: true: this game runs it as Healing Wish. Rulings 1-2 as Healing Wish. Lunar Dance also restores the partner's move uses in Pokémon; here that is the ally's Exhausted cards coming back (returnExhausted to: ally, all: true). Owner may prefer it identical to Healing Wish, as in the game."
+  },
+  "memento": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "apply", "cond": "weak", "n": 4, "to": "target" }, { "op": "faintSelf" }],
+    "text": "Not while this is your last Pokémon standing. Apply 4 Weak. This Pokémon faints.",
+    "note": "battle.js memento: target Attack -2 and Sp. Atk -2, the user faints. Ruling 2: requires notLastStanding; ruling 1: no next Pokémon comes in (the others are already fighting)."
+  },
+  "finalgambit": {
+    "kind": "attack", "cost": 1, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "dmgUserHp" }, { "op": "faintSelf" }],
+    "text": "Not while this is your last Pokémon standing. Deal damage equal to your current HP. This Pokémon faints. Exhaust.",
+    "note": "movefx.js fixed 'userHP', sacrifice. Ruling 2: requires notLastStanding. Also fixes a bug: the old card listed dmgUserHp AND selfKO, which normalize.mjs expands to dmgUserHp + faintSelf, so it dealt your HP twice."
+  },
+  "destinybond": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "gain", "cond": "destinybond", "n": 1 }],
+    "text": "Not while this is your last Pokémon standing. Until your next turn, if this Pokémon faints, the enemy that knocked it out faints too.",
+    "note": "battle.js: user.destinyBond until its next action. Ruling 2 (Destiny Bond-style): only playable with another Pokémon standing, so it can't trade the run for one enemy. Condition destinybond: until its owner's next turn, whoever knocks it out also faints (an elite or boss loses 30% of its max HP instead, assumed)."
+  },
+  "perishsong": {
+    "kind": "skill", "cost": 1, "target": "allEnemies",
+    "fx": [{ "op": "requires", "notLastStanding": true }, { "op": "apply", "cond": "perish", "n": 3, "to": "target" }, { "op": "gain", "cond": "perish", "n": 3 }],
+    "text": "Not while this is your last Pokémon standing. ALL enemies and this Pokémon get 3 Perish.",
+    "note": "battle.js perishSong: user and target get perish 3; switching clears it. Ruling 1: there is no switching, so Perish on yourself is a sure faint unless the fight ends first; ruling 2: so not while this is your last Pokémon standing. Condition perish N: down 1 at the end of each of its turns; at 0 its holder faints (an elite or boss takes 12 damage instead, like the one-hit KO ruling: assumed, owner to confirm); it ends with the combat."
+  },
+  "octolock": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }, { "op": "apply", "cond": "vulnerable", "n": 3, "to": "target" }],
+    "text": "Apply Trapped and 3 Vulnerable.",
+    "note": "movefx.js noSwitch (the game skips the per-turn Defense drops). Ruling 3: trapping now has a job (see Trapped), and the Defense drops of the real move become 3 Vulnerable, so cost 1. Condition trapped: the holder can't flee or escape the combat (an enemy's escape intents fail; on your Pokémon your escape cards can't be played); lasts the combat."
+  },
+  "meanlook": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }, { "op": "apply", "cond": "vulnerable", "n": 1, "to": "target" }],
+    "text": "Apply Trapped and 1 Vulnerable.",
+    "note": "battle.js noSwitch. Ruling 3: Trapped stops the target fleeing; on its own that rarely matters, so the stare also leaves it open (1 Vulnerable). Used by an enemy on you: your escape cards can't be played."
+  },
+  "block": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }, { "op": "block", "n": 3 }],
+    "text": "Apply Trapped. Gain 3 Block.",
+    "note": "movefx.js noSwitch. Ruling 3: Trapped stops the target fleeing; you stand in its way, so you also gain 3 Block. Used by an enemy on you: your escape cards can't be played."
+  },
+  "spiderweb": {
+    "kind": "skill", "cost": 0, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }, { "op": "apply", "cond": "frail", "n": 1, "to": "target" }],
+    "text": "Apply Trapped and 1 Frail.",
+    "note": "battle.js noSwitch. Ruling 3: Trapped stops the target fleeing; the web also slows it (Speed down = Frail). Used by an enemy on you: your escape cards can't be played."
+  },
+  "fairylock": {
+    "kind": "skill", "cost": 0, "target": "allEnemies",
+    "fx": [{ "op": "apply", "cond": "trapped", "n": 1, "to": "target" }, { "op": "draw", "n": 1 }],
+    "text": "Apply Trapped to ALL enemies. Draw 1.",
+    "note": "movefx.js noSwitch: no one can escape (Fairy Lock locks the whole field). Ruling 3: Trapped stops enemies fleeing; it rarely bites, so the card also draws 1."
+  },
+  "teleport": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "flee" }],
+    "text": "Escape a normal combat; you get no reward. Not on elites or bosses, or while Trapped. Exhaust.",
+    "note": "battle.js fx.fleeSelf: flees a wild battle, fails in a trainer battle. Ruling 3: ends a normal fight with no reward, never an elite or boss; ruling 1: your whole team leaves together. Trapped (Mean Look, Shadow Tag...) on any of your Pokémon stops it. Op flee: leave a normal combat with no reward."
+  },
+  "imprison": {
+    "kind": "power", "cost": 1, "target": "self",
+    "fx": [{ "op": "gain", "cond": "imprison", "n": 1 }],
+    "text": "Enemies can't play cards that share a name with a card in this Pokémon's deck.",
+    "note": "battle.js imprison: foes can't pick a move the user also knows, while it stays in. Ruling 1: nobody switches out now, so it lasts the combat (or until this Pokémon faints). Condition imprison."
+  },
+  "sketch": {
+    "kind": "skill", "cost": 0, "target": "enemy", "exhaust": true,
+    "fx": [{ "op": "copyCard", "from": "targetLast", "to": "runDeck" }],
+    "text": "Add a copy of the card the target played last to this Pokémon's deck for the rest of the run. Exhaust.",
+    "note": "Ruling 4: Sketch is permanent. (The game runs it as Mimic, for one battle; real Sketch keeps the move for good.) NEW copyCard to: runDeck = the copy joins this Pokémon's deck for the rest of the run (into its discard pile this combat). Owner: in Pokémon, Sketch replaces itself; should it also leave your deck?"
+  }
+}
