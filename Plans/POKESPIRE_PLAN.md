@@ -119,9 +119,43 @@ of each there are, and a test fails if a move or an ability has no card.
 | Hazards (the enemy side, all combat) | Spikes (up to 3 layers): each enemy loses 2 / 3 / 4 HP at the start of its turn. Toxic Spikes: each enemy that enters gets Poison 3. Stealth Rock: each enemy loses 3 x its Rock weakness at the start of its turn. Sticky Web: each enemy that enters gets Frail 2. |
 | Screens (3 turns) | Reflect / Light Screen: your side takes 25% less attack damage (both: 40%). Aurora Veil: as both, only in Snow. |
 
-## 4. Later stages (after the owner has seen the cards)
+## 4. Stage 1: the combat engine (`pokespire/js/combat.js`, built 2026-12-13)
 
-1. The combat engine: pure and seeded, with turns, energy, draw, intents and conditions.
+Pure and seeded: `newCombat(opts)`, `legal(S)`, `act(S, action)`, `view(S)`. A replay is the opts plus the actions.
+`overworld/tests/pokespire_combat_test.mjs` checks that every effect word the cards use is handled, plays every card,
+fuzzes 400 random combats over the whole card set, and plays the owner's rulings.
+
+**A round.**
+1. Your turn. Each of your Pokémon loses its Block, gets 3 energy and draws 5 (more or fewer from its cards and
+   abilities). You play any of your Pokémon's cards in any order, each from its own hand with its own energy.
+2. End turn. Each of your Pokémon: end-of-turn abilities, then Burn / Poison / Regen / Bound / Seeded tick, timed
+   conditions go down by 1, and the hand is discarded (Retain keeps cards).
+3. The enemies act in turn: each loses its Block, takes hazard damage, then plays its intent and ticks as you did.
+4. Weather, terrain, rooms and screens count down. New round: each enemy turns over the next card of its own deck as
+   its intent, naming its target (Follow Me / Lightning Rod pull it; Psychic Terrain and Dazzling stop priority).
+
+**What the engine had to decide** (the owner may correct any):
+
+| Rule | The engine's choice |
+|---|---|
+| Delayed cards (Fly, Solar Beam, Wish) | The whole card lands at the start of your next turn (Future Sight: the turn after). |
+| Flinch | Cancels an enemy's intent this round. On your Pokémon it does nothing but trigger Steadfast (you act first). |
+| Freeze | An enemy skips its next intent. Your frozen Pokémon can't play Attacks that turn. |
+| Confusion | An enemy's next attack hits itself for half its damage (at least 3). Your cards cost 0-3 at random when drawn. |
+| Taunt / Disable / Encore / Torment | No Skills / not the last card played / only the last card played / not the same card twice. |
+| Infatuated, Paralysis (enemy) | Its attacks deal 50% less. |
+| Haste (Tailwind) | Draw 1 more card each turn. |
+| Bound / Seeded | Lose 3 HP at the end of each turn (Seeded: an enemy heals it). |
+| Drowsy (Yawn) | When it runs out, Sleep 2. |
+| Critical hits | Only from Focus (x1.5) and Super Luck / Sniper. Lucky Chant stops Focus. |
+| Hazards | Toxic Spikes and Sticky Web land on the enemies at once (everyone is already in the fight); Spikes and Stealth Rock hit each enemy at the start of its turn. |
+| Screens | Reflect: Physical attacks x0.75. Light Screen: Special x0.75. Both or Aurora Veil: x0.6. |
+| Major statuses | One at a time (Burn, Poison, Badly Poisoned, Paralysis, Sleep, Freeze), as in Pokémon. Misty Terrain stops new ones. |
+| Variable damage | "Deal 6, +2 for each ..." is one hit (Low Kick, Punishment, Trump Card). |
+
+## 5. Later stages
+
+1. ~~The combat engine~~ (stage 1, above).
 2. Monsters: decks from their movesets, health by balance, and enemy intents drawn from their own decks.
 3. The run: a node map (fights, elites, rests, shops, events, a boss), rewards, and up to 3 Pokémon.
 4. Regions as campaigns.

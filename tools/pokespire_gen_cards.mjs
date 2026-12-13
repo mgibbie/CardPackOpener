@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MOVE_FX } from '../overworld/rules/movefx.js';
-import { STAT_MOVES, SPREAD_MOVES } from '../overworld/rules/tables.js';
+import { STAT_MOVES, SPREAD_MOVES, PUNCH_MOVES, BITE_MOVES, PULSE_MOVES, BULLET_MOVES, POWDER_MOVES, SLICING_MOVES, SOUND_MOVES, WIND_MOVES } from '../overworld/rules/tables.js';
 import { normalize, ABILITY_NAMES } from './pokespire/normalize.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -172,10 +172,26 @@ export function textOf(c) {
 }
 
 // ---------------------------------------------------------------- the whole set
+// (for the combat engine: each move's category, Physical / Special / Status, and its tags from the game's tables, which
+// the abilities read: Iron Fist punches, Soundproof sounds, Dancer dances, ...)
+const TAG_SETS = { punch: PUNCH_MOVES, bite: BITE_MOVES, pulse: PULSE_MOVES, bullet: BULLET_MOVES, powder: POWDER_MOVES, slicing: SLICING_MOVES, sound: SOUND_MOVES, wind: WIND_MOVES };
+const fxOps = (c) => { const o = new Set(); const w = (fx) => (fx || []).forEach((f) => { o.add(f.op); w(f.fx); }); w(c.fx); return o; };
+function tagsOf(id, m, c) {
+	const t = Object.keys(TAG_SETS).filter((k) => TAG_SETS[k].has(id));
+	if (/dance/.test(id)) t.push('dance');
+	const ops = fxOps(c);
+	if (ops.has('heal') || ops.has('drain')) t.push('heal');
+	if (ops.has('execute')) t.push('ohko');
+	if (ops.has('faintSelf')) t.push('selfKO');
+	if (ops.has('recoil')) t.push('recoil');
+	if (c.kind === 'attack' && (c.fx || []).some((f) => f.op === 'apply' || (f.op === 'gain' && f.to !== 'target'))) t.push('secondary');
+	if (m.priority > 0) t.push('priority');
+	return t;
+}
 const moves = [], waitingMoves = [];
 for (const [id, m] of Object.entries(MOVES)) {
 	const card = CUR_MOVES[id] ? normalize({ id, name: m.name, type: m.type, ...CUR_MOVES[id], from: 'curated' }) : ruleCard(id, m);
-	if (card) moves.push({ ...card, text: textOf(card) }); else waitingMoves.push(id);
+	if (card) { const tags = tagsOf(id, m, card); moves.push({ ...card, cat: m.category, ...(tags.length ? { tags } : {}), text: textOf(card) }); } else waitingMoves.push(id);
 }
 const abilityIds = Object.keys(ABIL._names || {});
 const abilities = [], waitingAbil = [];

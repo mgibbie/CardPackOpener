@@ -1,0 +1,1202 @@
+// pokespire/js/combat.js — POKESPIRE'S COMBAT ENGINE (Plans/POKESPIRE_PLAN.md, stage 1). Pure and deterministic from a
+// seed: newCombat(opts) makes a state, act(S, action) returns the next one (S is plain JSON, never mutated), legal(S)
+// lists what may be done, view(S) is what a page shows. A replay is the opts plus the actions.
+//
+// The owner's rulings it follows: all of your Pokemon fight at once, side by side, each with its own deck, hand, 3 energy
+// and HP; every enemy shows an intent naming its target; cards always hit; the type chart is x1.5 / x0.5 / x0 with no
+// same-type bonus; a Pokemon's own ability is in play from the start; self-fainting cards can't be played by your last
+// Pokemon standing; escapes end only normal fights, with no reward. The plan's section 3 defines the conditions, section 4
+// the turn and the rules the engine had to choose.
+import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
+import { CHART } from '../../overworld/rules/tables.js';
+
+export const COMBAT_REV = 1;
+export const CARD = new Map(MOVE_CARDS.map((c) => [c.id, c]));
+export const ABILITY = new Map(ABILITY_CARDS.map((c) => [c.id, c]));
+const cardOf = (id) => CARD.get(id) || ABILITY.get(id) || null;
+
+export const HAND_SIZE = 5, ENERGY = 3, MAX_HAND = 10;
+const STATUS = ['burn', 'poison', 'toxic', 'paralysis', 'sleep', 'freeze'];
+const DEBUFF = ['weak', 'vulnerable', 'frail'];
+const STATS = ['strength', 'dexterity'];
+/** Conditions that last N turns: one comes off at the end of the holder's turn. */
+const TIMED = ['weak', 'vulnerable', 'frail', 'paralysis', 'confusion', 'taunt', 'disable', 'encore', 'embargo', 'healblock',
+	'safeguard', 'mist', 'luckychant', 'lifted', 'haste', 'infatuated', 'sleep', 'torment'];
+/** Conditions that last until the holder's next turn starts (the enemy's: until the round is over). */
+const ROUND = ['flinch', 'wideguard', 'quickguard', 'snatch', 'magiccoat', 'powder', 'electrified', 'quashed', 'spotlight',
+	'destinybond', 'grudge'];
+/** Every condition the engine knows (pokespire_combat_test checks each one the cards use is here). */
+export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'buffer', 'bound', 'stockpile', 'trapped',
+	'discount', 'perish', 'identified', 'charged', 'regen', 'empower', 'empowered', 'focus', 'lockon', 'nightmare', 'bide', 'endure',
+	'drowsy', 'substitute', 'imprison', 'seeded', 'gulp', 'same', 'random', 'status', 'any']);
+
+// ---------------------------------------------------------------- the seeded random numbers (in the state)
+function rnd(S) {
+	let t = (S.rng = (S.rng + 0x6d2b79f5) >>> 0);
+	t = Math.imul(t ^ (t >>> 15), t | 1);
+	t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+	return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const ri = (S, n) => Math.floor(rnd(S) * n);
+const pick = (S, a) => (a.length ? a[ri(S, a.length)] : null);
+function shuffle(S, a) { for (let i = a.length - 1; i > 0; i--) { const j = ri(S, i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+
+// ---------------------------------------------------------------- types (softened: the owner's ruling)
+/** x1.5 super effective, x0.5 resisted, x0 immune (Identified loses its immunities). */
+export function typeEff(type, defTypes, opt = {}) {
+	let m = 1;
+	for (const d of defTypes) {
+		let e = CHART[type]?.[d] ?? 1;
+		if (e === 0 && (opt.identified || (opt.ignore && opt.ignore(d)))) e = 1;
+		m *= e;
+	}
+	return m === 0 ? 0 : m > 1 ? 1.5 : m < 1 ? 0.5 : 1;
+}
+
+// ---------------------------------------------------------------- making a combat
+/**
+ * opts: { seed, kind: 'normal'|'elite'|'boss', you: [unit], foe: [unit] }
+ * unit: { species, name, types, maxHp, hp?, deck: [card ids], ability?, powers?: [ability ids], item?, rank? }
+ * item: { id, name, berry?, when?: 'half'|'quarter'|'status', fx?: [...], heavy?, type? }
+ */
+export function newCombat(opts) {
+	const S = {
+		rev: COMBAT_REV, rng: (opts.seed >>> 0) || 1, kind: opts.kind || 'normal', round: 0, phase: 'player', k: 0,
+		field: { weather: null, terrain: null, rooms: {}, hazards: { you: {}, foe: {} }, screens: { you: {}, foe: {} } },
+		units: [], lastCard: null, reward: { mult: 1, choices: 0, none: false }, offer: null, log: [],
+	};
+	const mk = (side, u, i) => {
+		const deck = (u.deck || []).filter((id) => CARD.has(id)).map((id) => ({ k: ++S.k, id }));
+		const ab = [u.ability, ...(u.powers || [])].filter((id) => id && cardOf(id));
+		return {
+			uid: (side === 'you' ? 'y' : 'f') + i, side, i, species: u.species || u.name, name: u.name || u.species,
+			types: (u.types || ['Normal']).slice(), maxHp: u.maxHp, hp: u.hp == null ? u.maxHp : Math.min(u.hp, u.maxHp),
+			rank: u.rank || (side === 'foe' ? S.kind : 'normal'), block: 0, c: {}, ab, item: u.item ? { ...u.item } : null,
+			usedItem: null, lostItem: false, draw: shuffle(S, deck), hand: [], discard: [], exhaust: [], energy: 0, fainted: false,
+			gone: false, turns: 0, t: {}, ctr: {}, once: {}, every: {}, delayed: [], nextDraw: 0, form: null, intent: null,
+			lastPlayed: null, taken: { all: 0, Physical: 0, Special: 0, last: 0, by: null }, hpAtTurn: 0, plays: {},
+		};
+	};
+	(opts.you || []).forEach((u, i) => S.units.push(mk('you', u, i)));
+	(opts.foe || []).forEach((u, i) => S.units.push(mk('foe', u, i)));
+	for (const u of S.units) fire(S, u, 'combatStart', {});
+	startRound(S);
+	return S;
+}
+
+// ---------------------------------------------------------------- who is where
+const standing = (S, side) => S.units.filter((u) => u.side === side && !u.fainted && !u.gone);
+const foesOf = (S, u) => standing(S, u.side === 'you' ? 'foe' : 'you');
+const alliesOf = (S, u) => standing(S, u.side).filter((x) => x !== u);
+const byUid = (S, uid) => S.units.find((u) => u.uid === uid) || null;
+const status = (u) => STATUS.find((s) => u.c[s] > 0) || null;
+const enemies = (a, b) => a && b && a.side !== b.side;
+const isBossy = (u) => u.rank === 'elite' || u.rank === 'boss';
+const say = (S, s) => { S.log.push(s); if (S.log.length > 60) S.log.shift(); };
+
+// ---------------------------------------------------------------- abilities (in play) and their passive mods
+function suppressed(S, u) {
+	return S.units.some((o) => enemies(o, u) && !o.fainted && !o.gone && o.ab.some((id) => ((cardOf(id) || {}).passive || []).some((p) => p.mod === 'suppressAbilities')));
+}
+/** The ability cards in play on u (none while an enemy's Neutralizing Gas is in play, or an attacker's Mold Breaker). */
+function abil(S, u, ignore) {
+	if (ignore || u.fainted) return [];
+	if (suppressed(S, u)) return u.ab.map(cardOf).filter((c) => c && (c.passive || []).some((p) => p.mod === 'suppressAbilities'));
+	return u.ab.map(cardOf).filter(Boolean);
+}
+const teamHas = (S, u, what) => arr(what).some((w) => standing(S, u.side).some((x) => x.species === w || x.ab.includes(w)));
+const field = (S) => (S.units.some((u) => !u.fainted && !u.gone && abil(S, u).some((c) => (c.passive || []).some((p) => p.mod === 'noWeather'))) ? null : S.field.weather);
+const weatherIs = (S, w) => { const x = field(S); return !!x && x.w === w; };
+const terrainIs = (S, t) => !!S.field.terrain && (t === 'any' || S.field.terrain.t === t);
+
+/** The always-on fields any passive may carry: is this one on right now, for u? */
+function passOn(S, u, p) {
+	const f = u.hp / u.maxHp;
+	if (p.hpBelow != null && !(f < p.hpBelow)) return false;
+	if (p.hpAbove != null && !(f > p.hpAbove)) return false;
+	if (p.hpFull && u.hp < u.maxHp) return false;
+	if (p.ifFullHp && u.hp < u.maxHp) return false;
+	if (p.weather && !weatherIs(S, p.weather)) return false;
+	if (p.terrain && !terrainIs(S, p.terrain)) return false;
+	if (p.teamHas && !teamHas(S, u, p.teamHas)) return false;
+	if (p.hasAlly != null && (alliesOf(S, u).length > 0) !== p.hasAlly) return false;
+	if (p.hasStatus != null && !!status(u) !== p.hasStatus) return false;
+	if (p.has && !(u.c[p.has] > 0)) return false;
+	if (p.selfCond && !arr(p.selfCond).some((c) => u.c[c] > 0)) return false;
+	if (p.turnParity && (u.turns % 2 === 1 ? 'odd' : 'even') !== p.turnParity) return false;
+	if (p.turnEven != null && (u.turns % 2 === 0) !== p.turnEven) return false;
+	if (p.firstTurns != null && u.turns > p.firstTurns) return false;
+	if (p.afterTurns != null && u.turns <= p.afterTurns) return false;
+	if (p.turn != null && u.turns !== p.turn) return false;
+	if (p.itemLost && !(u.lostItem && !u.item)) return false;
+	if (p.selfType && !u.types.includes(p.selfType)) return false;
+	if (p.untilHit && u.ctr.hitBy) return false;
+	return true;
+}
+/** u's passives of this mod that are on. */
+function mods(S, u, mod, ignore) {
+	const out = [];
+	for (const c of abil(S, u, ignore)) for (const p of c.passive || []) if (p.mod === mod && passOn(S, u, p)) out.push(p);
+	return out;
+}
+const hasMod = (S, u, mod, ignore) => mods(S, u, mod, ignore).length > 0;
+/** Passives that reach u from its teammates (who: team / allies) and from anyone (everyone), and from enemies (who: enemies). */
+function reach(S, u, mod) {
+	const out = [];
+	for (const o of S.units) {
+		if (o.fainted || o.gone) continue;
+		for (const p of mods(S, o, mod)) {
+			if (o === u) { if (!p.who || p.who === 'team' || p.everyone) out.push(p); continue; }
+			if (p.everyone) out.push(p);
+			else if (o.side === u.side && (p.who === 'team' || p.who === 'allies')) out.push(p);
+			else if (o.side !== u.side && p.who === 'enemies') out.push(p);
+		}
+	}
+	return out;
+}
+
+// ---------------------------------------------------------------- the conditions you hold
+const extra = (S, u, cond) => mods(S, u, 'extra').filter((p) => p.cond === cond).reduce((a, p) => a + p.n, 0);
+const strength = (S, u) => (u.c.strength || 0) + extra(S, u, 'strength');
+const dexterity = (S, u) => (u.c.dexterity || 0) + extra(S, u, 'dexterity');
+
+/** Gain Block (Dexterity, Frail, Grass Pelt, Stance Change). */
+function gainBlock(S, u, n, fromCard) {
+	if (u.fainted) return 0;
+	let b = n + (fromCard ? dexterity(S, u) : 0);
+	if (u.c.frail > 0) b *= 0.75;
+	for (const p of mods(S, u, 'blockMult')) b *= p.x;
+	if (u.form === 'blade') b *= 0.5; else if (u.form === 'shield') b *= 1.5;
+	b = Math.max(0, Math.floor(b));
+	u.block += b;
+	return b;
+}
+
+function heal(S, u, n) {
+	if (u.fainted || u.c.healblock > 0 || n <= 0) return 0;
+	const h = Math.min(Math.round(n), u.maxHp - u.hp);
+	u.hp += h;
+	return h;
+}
+
+/** Lose HP that is not an attack's (Burn, Poison, weather, recoil, costs): Buffer stops it; Magic Guard does too. */
+function loseHp(S, u, n, why, src) {
+	n = Math.floor(n);
+	if (u.fainted || n <= 0) return 0;
+	if (why !== 'cost' && why !== 'self' && hasMod(S, u, 'onlyAttackDamage')) return 0;
+	if (why !== 'cost' && u.c.buffer > 0) { u.c.buffer--; return 0; }
+	const before = u.hp;
+	u.hp -= n;
+	if (u.c.endure > 0 && u.hp < 1 && why !== 'cost') { u.hp = 1; u.c.endure--; }
+	afterHpLoss(S, u, before, src, null);
+	return before - Math.max(0, u.hp);
+}
+
+function afterHpLoss(S, u, before, src, card) {
+	const lost = before - Math.max(0, u.hp);
+	if (lost <= 0) return;
+	u.ctr.hpLost = (u.ctr.hpLost || 0) + lost;
+	const ctx = { src, card, amount: lost, before, type: card && card.type, cat: card && card.cat, tags: card ? card.tags || [] : [] };
+	fire(S, u, 'damaged', ctx);
+	if (before / u.maxHp >= 0.5 && u.hp / u.maxHp < 0.5) fire(S, u, 'lowHp', ctx);
+	berryCheck(S, u, before);
+	checkFaint(S, u, src, card);
+}
+
+function checkFaint(S, u, src, card) {
+	if (u.fainted || u.hp > 0) return;
+	u.hp = 0; u.fainted = true; u.block = 0; u.intent = null;
+	say(S, `${u.name} fainted.`);
+	if (u.c.destinybond > 0 && src && enemies(src, u) && !src.fainted) { say(S, `${src.name} is taken down with it.`); src.hp = 0; checkFaint(S, src, null); }
+	if (u.c.grudge > 0 && src && card) for (const pile of ['draw', 'hand', 'discard']) { const i = src[pile].findIndex((x) => x.id === card.id); if (i >= 0) { src.exhaust.push(...src[pile].splice(i, 1)); break; } }
+	fire(S, u, 'faint', { src, amount: u.taken.last, ignoreFaint: true });
+	for (const o of S.units) {
+		if (o === u || o.fainted || o.gone) continue;
+		fire(S, o, o.side === u.side ? 'allyFaints' : 'enemyDies', { src: u, fainted: u });
+	}
+	endCheck(S);
+}
+
+function endCheck(S) {
+	if (S.phase !== 'player' && S.phase !== 'enemy') return;
+	if (!standing(S, 'you').length) S.phase = 'lost';
+	else if (!standing(S, 'foe').length) { S.phase = 'won'; combatEnd(S); }
+}
+function combatEnd(S) { for (const u of S.units) if (u.side === 'you' && !u.gone) fire(S, u, 'combatEnd', { ignoreFaint: true }); }
+
+// ---------------------------------------------------------------- applying conditions
+const MAJOR = new Set(STATUS);
+const typeBlocks = { burn: ['Fire'], poison: ['Poison', 'Steel'], toxic: ['Poison', 'Steel'], paralysis: ['Electric'], freeze: ['Ice'] };
+/** Does anything stop cond landing on t (from src)? */
+function condBlocked(S, src, t, cond, viaAttack) {
+	const fromEnemy = enemies(src, t);
+	const ig = src && fromEnemy && hasMod(S, src, 'ignoreAbilities');
+	const shields = [...mods(S, t, 'noCond', ig), ...alliesOf(S, t).flatMap((o) => mods(S, o, 'noCond').filter((p) => p.who === 'team'))];
+	for (const p of shields) {
+		if ((p.by === 'enemy' || p.from === 'enemy' || p.from === 'enemies') && !fromEnemy) continue;
+		if (p.from === 'enemyAttack' && !(fromEnemy && viaAttack)) continue;
+		if (p.weather && !weatherIs(S, p.weather)) continue;
+		const cs = arr(p.cond);
+		if (cs.includes(cond) || (cs.includes('status') && MAJOR.has(cond)) || cs.includes('any')) return true;
+	}
+	if (MAJOR.has(cond)) {
+		if (status(t) && !(cond === 'toxic' && t.c.poison > 0)) return true;
+		if (terrainIs(S, 'misty')) return true;
+		if (cond === 'sleep' && (terrainIs(S, 'electric') || S.field.rooms.uproar > 0)) return true;
+		if (fromEnemy && t.c.safeguard > 0) return true;
+		const im = typeBlocks[cond];
+		if (im && t.types.some((x) => im.includes(x)) && !(src && mods(S, src, 'ignoreImmune').some((p) => arr(p.cond).includes(cond.replace('toxic', 'poison'))))) return true;
+	}
+	if (DEBUFF.includes(cond) && fromEnemy && t.c.mist > 0) return true;
+	return false;
+}
+
+/** Apply n of cond to t, from src (ctx.u). Handles reflection, Contrary, Simple, and the triggers. */
+function addCond(S, ctx, t, cond, n, f = {}) {
+	const src = ctx.u;
+	if (!t || t.fainted || t.gone) return false;
+	if (cond === 'random') cond = pick(S, arr(f.from));
+	if (cond === 'same') { cond = ctx.cond; n = ctx.n || 1; }
+	if (Array.isArray(cond)) { let any = false; for (const c of cond) any = addCond(S, ctx, t, c, n, f) || any; return any; }
+	if (!cond || !CONDS.has(cond)) return false;
+	n = n == null ? 1 : n;
+	const fromEnemy = enemies(src, t);
+	const viaAttack = !!(ctx.card && ctx.card.kind === 'attack');
+	const harmful = MAJOR.has(cond) || DEBUFF.includes(cond) || ['confusion', 'flinch', 'taunt', 'trapped', 'bound', 'seeded', 'nightmare', 'perish', 'infatuated', 'disable', 'encore', 'torment', 'embargo', 'healblock', 'drowsy', 'identified', 'powder', 'quashed', 'electrified'].includes(cond);
+	if (fromEnemy && harmful) {
+		if (t.c.magiccoat > 0 && !ctx.reflected) { t.c.magiccoat = 0; return addCond(S, { ...ctx, u: t, reflected: true }, src, cond, n, f); }
+		if (DEBUFF.includes(cond) && !ctx.reflected && hasMod(S, t, 'reflectDebuffs')) return addCond(S, { ...ctx, u: t, reflected: true }, src, cond, n, f);
+		if (DEBUFF.includes(cond)) for (const p of mods(S, t, 'negateDebuff')) { t.ctr.debuffs = (t.ctr.debuffs || 0) + 1; if (t.ctr.debuffs % (p.every || 2) === 0) return false; }
+		if (DEBUFF.includes(cond) && mods(S, t, 'immune').some((p) => p.tag === 'accDrop') && ctx.card && (ctx.card.tags || []).includes('accDrop')) return false;
+	}
+	if (condBlocked(S, src, t, cond, viaAttack)) return false;
+	// Contrary: debuffs become buffs and buffs debuffs
+	if (hasMod(S, t, 'invertStats')) {
+		const inv = { weak: 'strength', vulnerable: 'dexterity', frail: null }[cond];
+		if (DEBUFF.includes(cond)) { if (inv) cond = inv; else { t.nextDraw += n; return true; } }
+		else if (STATS.includes(cond) && n > 0) n = -n;
+	}
+	for (const p of mods(S, t, 'condMult')) if (arr(p.conds).includes(cond) && !p.from) n *= p.x;
+	if (src && viaAttack) for (const p of mods(S, src, 'condMult')) if (p.from === 'attack') n *= p.x;
+	for (const p of mods(S, t, 'condHalve')) if (p.cond === cond) n = Math.ceil(n / 2);
+	// Snatch: the next buff an enemy gives itself goes to the snatcher
+	if (STATS.includes(cond) && n > 0 && src === t) {
+		const thief = foesOf(S, t).find((o) => o.c.snatch > 0);
+		if (thief) { thief.c.snatch = 0; t = thief; }
+	}
+	if (cond === 'substitute') {
+		const hp = Math.floor(t.maxHp * (f.pctMaxHp || 0.25));
+		if (t.hp <= hp || t.c.substitute > 0) return false;
+		t.hp -= hp; t.c.substitute = hp; return true;
+	}
+	if (cond === 'toxic' && t.c.poison > 0) { n = Math.max(n, 1); delete t.c.poison; }
+	if (cond === 'stockpile' && f.max) n = Math.min(n, f.max - (t.c.stockpile || 0));
+	if (cond === 'empowered') { t.c['empowered:' + (f.type || 'any')] = 1; return true; }
+	if (['freeze', 'flinch', 'trapped', 'identified', 'destinybond', 'grudge', 'electrified', 'powder', 'quashed', 'imprison', 'snatch', 'magiccoat', 'quickguard', 'wideguard', 'spotlight', 'lockon', 'bide', 'charged'].includes(cond)) t.c[cond] = Math.max(t.c[cond] || 0, n);
+	else t.c[cond] = (t.c[cond] || 0) + n;
+	if (t.c[cond] === 0) delete t.c[cond];
+	if (cond === 'disable' && t.lastPlayed) t.c.disabledId = t.lastPlayed;
+	if (cond === 'encore' && t.lastPlayed) t.c.encoreId = t.lastPlayed;
+	if (cond === 'freeze' && t.side === 'foe' && t.intent) t.intent.frozen = true;
+	if (cond === 'bide') { t.ctr.bideFrom = t.taken.all; }
+	// Opportunist: whenever an enemy gains Strength or Dexterity, you gain the same
+	if (STATS.includes(cond) && n > 0) for (const o of foesOf(S, t)) if (hasMod(S, o, 'mirrorGains')) o.c[cond] = (o.c[cond] || 0) + n;
+	const by = !src ? 'none' : fromEnemy ? 'enemy' : src === t ? 'self' : 'ally';
+	fire(S, t, 'statusApplied', { src, cond, n, by, card: ctx.card });
+	if (src && fromEnemy) fire(S, src, 'statusApplied', { src: t, cond, n, by: 'you', card: ctx.card, onOther: true });
+	if (cond === 'sleep' && t.side === 'foe' && t.intent) t.intent.asleep = true;
+	return true;
+}
+
+// ---------------------------------------------------------------- damage
+/** What an attack of base n would deal from a to t (no side effects): { dmg, eff, immune, type }. */
+export function calcHit(S, a, t, card, n, o = {}) {
+	let type = o.type || card.type;
+	const tags = card.tags || [];
+	let mult = 1;
+	for (const p of mods(S, a, 'convertType')) {
+		if ((p.from && type === p.from) || (p.tag && tags.includes(p.tag)) || p.type === 'any' || (p.type && p.type === type && !p.from)) { type = p.to; mult *= p.x || 1; }
+	}
+	if (S.field.rooms.iondeluge > 0 && type === 'Normal') type = 'Electric';
+	if (a.c.electrified > 0) type = 'Electric';
+	const ig = hasMod(S, a, 'ignoreAbilities');
+	const r = { type, eff: 1, immune: false, dmg: 0, absorb: null };
+	// immunities
+	if (immuneTo(S, a, t, card, type, ig)) { r.immune = true; const ab = mods(S, t, 'absorb', ig).find((p) => p.type === type); if (ab) r.absorb = ab; return r; }
+	const scrappy = mods(S, a, 'ignoreImmune').filter((p) => arr(p.type).includes(type));
+	let eff = o.fixed ? 1 : typeEff(type, t.types, { identified: t.c.identified > 0, ignore: (d) => scrappy.some((p) => p.vs === d) });
+	if (!o.fixed && type === 'Ground' && t.c.lifted > 0 && !S.field.rooms.gravity) eff = 0;
+	if (eff === 0) { r.immune = true; r.eff = 0; return r; }
+	if (!o.fixed && eff <= 1 && hasMod(S, t, 'onlySuperEffective', ig)) { r.immune = true; return r; }
+	r.eff = eff;
+	if (o.fixed) { r.dmg = Math.max(0, Math.floor(n)); return r; }
+	const unaware = hasMod(S, t, 'ignoreStats', ig);
+	let d = n + (unaware ? 0 : strength(S, a));
+	d *= eff * mult;
+	if (a.c.weak > 0) d *= 0.75;
+	if (a.c.burn > 0 && !hasMod(S, a, 'ignoreBurnWeak')) d *= 0.75;
+	if (a.side === 'foe' && a.c.paralysis > 0) d *= 0.5;
+	if (a.c.infatuated > 0) d *= 0.5;
+	if (t.c.vulnerable > 0) d *= 1.5;
+	const cctx = { a, t, card, type, tags, eff };
+	for (const p of reach(S, a, 'dmgMult')) if (dmgOk(S, p, cctx, a)) d *= p.perFaintedAlly ? 1 + p.perFaintedAlly * S.units.filter((x) => x.side === a.side && x.fainted).length : p.x;
+	for (const p of reach(S, t, 'takenMult')) if (takenOk(S, p, cctx, t, ig)) d *= p.x;
+	for (const p of mods(S, a, 'crit')) { const c = (a.ctr.attacks || 0) + (o.preview ? 1 : 0); if (c > 0 && c % p.every === 0) d *= p.x; }
+	if (weatherIs(S, 'rain')) d *= type === 'Water' ? 1.5 : type === 'Fire' ? 0.5 : 1;
+	if (weatherIs(S, 'sun')) d *= type === 'Fire' ? 1.5 : type === 'Water' ? 0.5 : 1;
+	const tt = S.field.terrain && S.field.terrain.t;
+	if ((tt === 'electric' && type === 'Electric') || (tt === 'grassy' && type === 'Grass') || (tt === 'psychic' && type === 'Psychic')) d *= 1.3;
+	if (tt === 'misty' && type === 'Dragon') d *= 0.5;
+	if (S.field.rooms.mudsport > 0 && type === 'Electric') d *= 0.5;
+	if (S.field.rooms.watersport > 0 && type === 'Fire') d *= 0.5;
+	const sc = S.field.screens[t.side];
+	if (!mods(S, a, 'ignore').some((p) => arr(p.what).includes('screens'))) {
+		const ref = sc.reflect > 0 || sc.both > 0, ls = sc.light > 0 || sc.both > 0;
+		if (ref && ls) d *= 0.6; else if ((ref && card.cat !== 'Special') || (ls && card.cat !== 'Physical')) d *= 0.75;
+	}
+	if (type === 'Electric' && a.c.charged > 0) d *= 2;
+	if (a.c.empower > 0) d *= 1.5;
+	if (a.c['empowered:' + type] > 0 || a.c['empowered:any'] > 0) d *= 1.5;
+	if (a.form === 'blade') d *= 1.5; else if (a.form === 'shield') d *= 0.5;
+	if (a.c.focus > 0 && !(t.c.luckychant > 0)) d *= 1.5;
+	if (card.cost === 0 && tags.includes('priority') && t.c.quickguard > 0) d = 0;
+	d = Math.floor(d);
+	for (const p of mods(S, t, 'takenMinus', ig)) d -= p.n || p.minus || 1;
+	r.dmg = Math.max(0, d);
+	return r;
+}
+function immuneTo(S, a, t, card, type, ig) {
+	const tags = card.tags || [];
+	for (const p of [...mods(S, t, 'immune', ig), ...S.units.filter((o) => o !== t && !o.fainted).flatMap((o) => mods(S, o, 'immune').filter((p) => p.both))]) {
+		if (p.type && arr(p.type).includes(type) && (p.turn == null || t.turns === p.turn)) return true;
+		if (p.tag && tags.includes(p.tag)) return true;
+		if (p.kind && p.kind === card.kind && (p.cost == null || card.cost === p.cost) && (!p.from || enemies(a, t))) return true;
+	}
+	if (t.c.substitute > 0 && card.kind === 'skill' && enemies(a, t) && !tags.includes('sound')) return true;
+	return false;
+}
+function dmgOk(S, p, c, holder) {
+	if (holder && p.who === 'allies' && holder === c.a) { /* reaches the holder only through reach()'s own branch */ }
+	if (p.type && !arr(p.type).includes(c.type)) return false;
+	if (p.types && !(p.types.includes(c.type) && (!p.notOwnType || !c.a.types.includes(c.type)))) return false;
+	if (p.category && c.card.cat !== p.category) return false;
+	const tag = p.tag || p.moveTag;
+	if (tag && !(c.tags || []).includes(tag)) return false;
+	if (p.costAtMost != null && c.card.cost > p.costAtMost) return false;
+	if (p.cost != null && c.card.cost !== p.cost) return false;
+	if (p.kind && c.card.kind !== p.kind) return false;
+	if (p.sharesType && !c.a.types.includes(c.type)) return false;
+	if (p.targetSharesType != null && c.a.types.some((x) => c.t.types.includes(x)) !== p.targetSharesType) return false;
+	if (p.targetActed && !(c.t.side === 'foe' ? c.t.t.acted : c.t.t.played > 0)) return false;
+	if (p.targetNew && !(c.t.turns <= 1)) return false;
+	if (p.targetCond && !arr(p.targetCond).some((x) => c.t.c[x] > 0)) return false;
+	if (p.vs === 'resisted' && !(c.eff < 1)) return false;
+	if ((p.superEffective || p.vs === 'superEffective') && !(c.eff > 1)) return false;
+	return true;
+}
+function takenOk(S, p, c, t, ig) {
+	if (p.type && !arr(p.type).includes(c.type)) return false;
+	if (p.category && c.card.cat !== p.category) return false;
+	if (p.moveTag && !(c.tags || []).includes(p.moveTag)) return false;
+	if ((p.superEffective || p.vs === 'superEffective') && !(c.eff > 1)) return false;
+	return true;
+}
+
+/** An attack's hit on t: Block, Buffer, Substitute, Endure, then HP. Returns the HP and Block it took. */
+function strike(S, ctx, t, n, o = {}) {
+	const a = ctx.u, card = ctx.card || { type: 'Normal', kind: 'attack', tags: [] };
+	if (!t || t.fainted || t.gone) return { hp: 0, block: 0 };
+	const r = calcHit(S, a, t, card, n, o);
+	ctx.lastEff = r.eff;
+	if (r.immune) {
+		if (r.absorb) heal(S, t, t.maxHp * r.absorb.heal);
+		for (const p of mods(S, t, 'immune')) if (p.type === r.type) fire(S, t, 'attacked', { src: a, card, type: r.type, cat: card.cat, tags: card.tags || [], immune: true });
+		say(S, `${t.name} is not affected.`);
+		return { hp: 0, block: 0, immune: true };
+	}
+	let d = r.dmg;
+	if (o.cap != null) d = Math.min(d, o.cap);
+	const tags = card.tags || [];
+	const lock = a.c.lockon > 0;
+	const noBlock = lock || o.ignoreBlock || S.units.some((x) => !x.fainted && mods(S, x, 'ignoreBlock').some((p) => p.both));
+	let took = 0;
+	if (t.c.substitute > 0 && !tags.includes('sound') && enemies(a, t)) {
+		const s = Math.min(t.c.substitute, d); t.c.substitute -= s; if (!t.c.substitute) delete t.c.substitute; return { hp: 0, block: 0, sub: s };
+	}
+	if (!noBlock && t.block > 0 && d > 0) {
+		const bm = mods(S, a, 'blockDmgMult').reduce((m, p) => m * p.x, 1);
+		const need = Math.ceil(d * bm);
+		const used = Math.min(t.block, need);
+		t.block -= used; took = used;
+		d = Math.max(0, d - Math.floor(used / bm));
+	}
+	const pierce = lock || mods(S, a, 'ignore').some((p) => arr(p.what).includes('buffer')) || mods(S, a, 'pierce').some((p) => !p.category || p.category === card.cat);
+	if (d > 0 && t.c.buffer > 0 && !pierce) { t.c.buffer--; d = 0; }
+	const before = t.hp;
+	const sturdy = before === t.maxHp && hasMod(S, t, 'surviveHit', hasMod(S, a, 'ignoreAbilities'));
+	if (d > 0) {
+		t.hp -= d;
+		if (t.hp < 1) {
+			if (o.leaveOne) t.hp = 1;
+			else if (t.c.endure > 0) { t.hp = 1; t.c.endure--; }
+			else if (sturdy) t.hp = 1;
+		}
+		t.taken.all += before - Math.max(0, t.hp); t.taken[card.cat] = (t.taken[card.cat] || 0) + before - Math.max(0, t.hp);
+		t.taken.last = before - Math.max(0, t.hp); t.taken.by = a.uid;
+		t.ctr.hitBy = (t.ctr.hitBy || 0) + 1;
+		if (d >= 10 && t.c.sleep > 0) { delete t.c.sleep; if (t.intent) t.intent.asleep = false; say(S, `${t.name} woke up.`); }
+	}
+	if (r.type === 'Fire' && t.c.freeze > 0) { delete t.c.freeze; if (t.intent) t.intent.frozen = false; }
+	ctx.dealt = (ctx.dealt || 0) + (before - Math.max(0, t.hp));
+	if (before - Math.max(0, t.hp) > 0) afterHpLoss(S, t, before, a, card);
+	return { hp: before - Math.max(0, t.hp), block: took, type: r.type };
+}
+
+/** Deal an attack card's damage op to each target: hits, per-hit Strength, the consumable boosts, the on-hit triggers. */
+function dealAttack(S, ctx, n, f = {}, o = {}) {
+	const a = ctx.u;
+	let hits = f.hits || 1;
+	if (hits === 3 && hasMod(S, a, 'maxHits')) hits = 5;
+	const spread = ctx.targets.length > 1 && ctx.card && ctx.card.target === 'allEnemies';
+	let total = 0;
+	for (const t of ctx.targets.slice()) {
+		if (t.fainted || t.gone) continue;
+		if (spread && t.c.wideguard > 0) continue;
+		let got = 0;
+		for (let h = 0; h < hits && !t.fainted && !a.fainted; h++) got += strike(S, ctx, t, n, { ...o, type: f.type === 'berry' ? (ctx.berryType || 'Normal') : f.type }).hp;
+		total += got;
+		if (!ctx.hitDone) ctx.hitDone = new Set();
+		if (!ctx.hitDone.has(t.uid)) {
+			ctx.hitDone.add(t.uid);
+			const tctx = { src: a, card: ctx.card, type: ctx.card.type, cat: ctx.card.cat, tags: ctx.card.tags || [], amount: got };
+			if (!t.fainted) fire(S, t, 'attacked', tctx);
+			if (got > 0 && !(hasMod(S, a, 'noContact'))) contactBack(S, a, t);
+			if (got > 0) fire(S, a, 'hit', { src: t, target: t, card: ctx.card, amount: got, targetsSet: [t] });
+		}
+	}
+	// the one-shot boosts are spent by the attack
+	if (ctx.card && ctx.card.kind === 'attack' && !ctx.spent) {
+		ctx.spent = true;
+		if (a.c.charged > 0 && ctx.card.type === 'Electric') delete a.c.charged;
+		if (a.c.empower > 0) { a.c.empower--; if (!a.c.empower) delete a.c.empower; }
+		if (a.c.focus > 0) { a.c.focus--; if (!a.c.focus) delete a.c.focus; }
+		if (a.c.lockon > 0) delete a.c.lockon;
+	}
+	return total;
+}
+/** Gulp Missile: the next enemy to attack the holder takes 6 and gets 1 Vulnerable. */
+function contactBack(S, a, t) {
+	if (t.c.gulp > 0 && !a.fainted) { delete t.c.gulp; loseHp(S, a, 6, 'attack', t); addCond(S, { u: t }, a, 'vulnerable', 1); }
+}
+
+// ---------------------------------------------------------------- items
+const itemsOff = (S, u) => !u.item || u.c.embargo > 0 || S.field.rooms.magicroom > 0 || hasMod(S, u, 'noItems');
+function berryCheck(S, u, before) {
+	if (u.fainted || itemsOff(S, u) || !u.item.berry) return;
+	if (foesOf(S, u).some((o) => hasMod(S, o, 'foeNoBerries'))) return;
+	const at = u.item.when === 'quarter' ? Math.max(0.25, ...mods(S, u, 'berryAt').map((p) => p.hpBelow)) : 0.5;
+	if (u.item.when === 'status') return;
+	if (before / u.maxHp > at && u.hp / u.maxHp <= at) useItem(S, u);
+}
+/** Use u's item's effect now (a berry is eaten and used up). */
+function useItem(S, u, opt = {}) {
+	if (!u.item || itemsOff(S, u)) return false;
+	const it = u.item;
+	if (it.fx) {
+		const x = mods(S, u, 'berryMult').reduce((m, p) => m * p.x, 1);
+		run(S, { u, targets: [u], card: null, mult: it.berry ? x : 1 }, it.fx);
+	}
+	if (it.berry && !opt.keep) { u.usedItem = it; u.item = null; u.lostItem = true; }
+	fire(S, u, 'itemUsed', { item: it, by: 'self' });
+	for (const o of alliesOf(S, u)) fire(S, o, 'itemUsed', { item: it, by: 'ally', src: u });
+	return true;
+}
+const canLoseItem = (S, u, ig) => u.item && !(mods(S, u, 'noSteal', ig).some((p) => !p.item || (u.item.id || '').includes(p.item)));
+
+// ---------------------------------------------------------------- costs and what may be played
+function costOf(S, u, inst) {
+	const c = CARD.get(inst.id);
+	if (!c) return 0;
+	let cost = inst.cc != null ? inst.cc : c.cost;
+	if (S.field.rooms.trickroom > 0) cost = cost >= 2 ? cost - 1 : cost === 0 ? 1 : cost;
+	for (const p of mods(S, u, 'costMinus')) {
+		if (p.kind && c.kind !== p.kind) continue;
+		if (p.tag && !(c.tags || []).includes(p.tag)) continue;
+		if (p.firstPerTurn && (u.t[c.kind] || 0) > 0) continue;
+		cost -= p.n || 1;
+	}
+	for (const p of mods(S, u, 'costMod')) {
+		if (p.kind && c.kind !== p.kind) continue;
+		if (p.type && c.type !== p.type) continue;
+		cost += p.n;
+	}
+	if (u.c.discount > 0) cost -= u.c.discount;
+	return Math.max(0, cost);
+}
+const hasOp = (c, op) => { const w = (fx) => (fx || []).some((f) => f.op === op || w(f.fx)); return w(c.fx); };
+const fxOf = (c, op) => { const out = []; const w = (fx) => (fx || []).forEach((f) => { if (f.op === op) out.push(f); w(f.fx); }); w(c.fx); return out; };
+
+/** Why u can't play this card now (null: it can). */
+export function cantPlay(S, u, inst, free) {
+	const c = CARD.get(inst.id);
+	if (!c) return 'unknown card';
+	if (u.fainted || u.gone) return 'fainted';
+	if (!free && costOf(S, u, inst) > u.energy) return 'not enough energy';
+	if (c.kind === 'attack' && (u.c.sleep > 0 || u.c.freeze > 0) && !(u.c.sleep > 0 && fxOf(c, 'requires').some((f) => f.cond === 'sleep'))) return u.c.freeze > 0 ? 'frozen' : 'asleep';
+	if (c.kind === 'skill' && u.c.taunt > 0) return 'taunted';
+	if (u.c.disable > 0 && u.c.disabledId === c.id) return 'disabled';
+	if (u.c.encore > 0 && u.c.encoreId && u.c.encoreId !== c.id) return 'encored';
+	if (u.c.torment > 0 && u.lastPlayed === c.id) return 'tormented';
+	if ((c.tags || []).includes('heal') && u.c.healblock > 0) return 'heal blocked';
+	if (foesOf(S, u).some((o) => o.c.imprison > 0 && [...o.draw, ...o.hand, ...o.discard].some((x) => x.id === c.id))) return 'imprisoned';
+	if (hasMod(S, u, 'choiceLock') && u.t.lockId && c.kind === 'attack' && c.id !== u.t.lockId) return 'locked into ' + CARD.get(u.t.lockId).name;
+	if (hasOp(c, 'firstTurnOnly') && u.turns !== 1) return 'only on the first turn';
+	if (S.field.rooms.gravity > 0 && ['fly', 'bounce', 'skydrop', 'highjumpkick', 'jumpkick', 'magnetrise', 'telekinesis', 'splash'].includes(c.id)) return 'gravity';
+	for (const f of fxOf(c, 'requires')) {
+		if (f.notLastStanding && !alliesOf(S, u).length) return 'your last Pokemon standing';
+		if (f.item === 'berry' && !(u.item && u.item.berry && !itemsOff(S, u))) return 'needs a berry';
+		if (f.item === true && !(u.item && !itemsOff(S, u))) return 'needs a held item';
+		if (f.cond && f.cond !== 'sleep' && !(u.c[f.cond] > 0)) return 'needs ' + f.cond;
+		if (f.cond === 'sleep' && !(u.c.sleep > 0 || hasMod(S, u, 'countsAsAsleep'))) return 'needs Sleep';
+		if (f.status && !status(u)) return 'needs a status';
+	}
+	if (fxOf(c, 'faintSelf').length && !alliesOf(S, u).length) return 'your last Pokemon standing';
+	if (fxOf(c, 'flee').some((f) => !f.optional) && (S.kind !== 'normal' || trappedYou(S, u))) return S.kind !== 'normal' ? 'no escape from this fight' : 'trapped';
+	return null;
+}
+function trappedYou(S, u) {
+	if (hasMod(S, u, 'untrappable') || hasMod(S, u, 'canFlee')) return false;
+	if (standing(S, u.side).some((x) => x.c.trapped > 0 || x.c.bound > 0)) return true;
+	return foesOf(S, u).some((o) => mods(S, o, 'trap').some((p) => (!p.exceptType || !u.types.includes(p.exceptType)) && (!p.type || u.types.includes(p.type))));
+}
+
+/** The targets a card may be aimed at (uids); [] = no choice needed. */
+function targetChoices(S, u, c) {
+	if (c.target === 'enemy' || c.target === 'randomEnemy') {
+		const fs = foesOf(S, u).filter((o) => !(u.side === 'foe' ? false : untargetable(S, o, u, c)));
+		return fs.map((o) => o.uid);
+	}
+	if (c.target === 'any') return S.units.filter((o) => o !== u && !o.fainted && !o.gone).map((o) => o.uid);
+	if (c.target === 'ally') return alliesOf(S, u).map((o) => o.uid);
+	return [];
+}
+function untargetable(S, t, a, c) {
+	if (mods(S, t, 'untargetable').some((p) => !p.teamHas || teamHas(S, t, p.teamHas))) return true;
+	if (c.cost === 0 && (c.tags || []).includes('priority') && (hasMod(S, t, 'blockPriority') || terrainIs(S, 'psychic'))) return true;
+	return false;
+}
+const needsAlly = (c) => { const w = (fx) => (fx || []).some((f) => f.to === 'ally' || w(f.fx)); return w(c.fx); };
+
+// ---------------------------------------------------------------- the actions
+/** Everything the player may do now: [{ t:'play', u, h, tgt?, ally? }, { t:'flee' }, { t:'end' }]. */
+export function legal(S) {
+	if (S.phase !== 'player') return [];
+	const out = [];
+	for (const u of standing(S, 'you')) {
+		u.hand.forEach((inst, h) => {
+			if (cantPlay(S, u, inst)) return;
+			const c = CARD.get(inst.id);
+			const tg = targetChoices(S, u, c);
+			const al = needsAlly(c) ? alliesOf(S, u).map((o) => o.uid) : [];
+			const tl = c.target === 'enemy' || c.target === 'any' || c.target === 'ally' ? tg : [null];
+			for (const tgt of tl) for (const ally of al.length ? al : [null]) out.push({ t: 'play', u: u.uid, h, ...(tgt ? { tgt } : {}), ...(ally ? { ally } : {}) });
+		});
+	}
+	if (S.offer && S.offer.kind === 'flee') out.push({ t: 'flee' });
+	out.push({ t: 'end' });
+	return out;
+}
+
+export function label(S, a) {
+	if (a.t === 'end') return 'End turn';
+	if (a.t === 'flee') return 'Escape';
+	const u = byUid(S, a.u), c = CARD.get(u.hand[a.h].id);
+	return `${u.name}: ${c.name}${a.tgt ? ' at ' + byUid(S, a.tgt).name : ''}${a.ally ? ' (ally ' + byUid(S, a.ally).name + ')' : ''}`;
+}
+
+/** The next state after the player's action (S itself is not changed). Throws on an illegal action. */
+export function act(S0, a) {
+	const S = structuredClone(S0);
+	if (S.phase !== 'player') throw new Error('the combat is over');
+	if (a.t === 'end') { endPlayerTurn(S); return S; }
+	if (a.t === 'flee') { if (!S.offer) throw new Error('no escape offered'); S.phase = 'fled'; S.reward.none = true; return S; }
+	if (a.t !== 'play') throw new Error('unknown action ' + a.t);
+	const u = byUid(S, a.u);
+	if (!u || u.side !== 'you') throw new Error('not your Pokemon');
+	const inst = u.hand[a.h];
+	if (!inst) throw new Error('no such card');
+	const why = cantPlay(S, u, inst);
+	if (why) throw new Error(`can't play ${inst.id}: ${why}`);
+	const c = CARD.get(inst.id);
+	const tg = targetChoices(S, u, c);
+	if ((c.target === 'enemy' || c.target === 'any' || c.target === 'ally') && !tg.includes(a.tgt)) throw new Error('bad target');
+	u.energy -= costOf(S, u, inst);
+	if (u.c.discount > 0) delete u.c.discount;
+	u.hand.splice(a.h, 1);
+	playCard(S, u, inst, a.tgt ? byUid(S, a.tgt) : null, a.ally ? byUid(S, a.ally) : null);
+	return S;
+}
+
+/** Play a card's effect (the cost is paid). For a player's card or an enemy's intent. */
+function playCard(S, u, inst, tgt, ally, opt = {}) {
+	const c = CARD.get(inst.id);
+	const targets = c.target === 'self' ? [u] : c.target === 'allEnemies' ? foesOf(S, u) : c.target === 'randomEnemy' ? [pick(S, foesOf(S, u))].filter(Boolean)
+		: c.target === 'ally' ? [tgt || pick(S, alliesOf(S, u)) || u] : [tgt || pick(S, foesOf(S, u))].filter(Boolean);
+	say(S, `${u.name} plays ${c.name}.`);
+	// Rebound / Magic Bounce: an enemy Skill aimed at the holder comes back
+	if (c.kind === 'skill' && c.target === 'enemy' && targets[0] && enemies(u, targets[0]) && hasMod(S, targets[0], 'reflectSkills') && !hasMod(S, u, 'ignoreAbilities')) {
+		const t = targets[0]; targets[0] = u; u = t;
+	}
+	// Powder: a Fire attack doesn't happen, and the user loses 25%
+	if (c.kind === 'attack' && c.type === 'Fire' && u.c.powder > 0) { loseHp(S, u, u.maxHp * 0.25, 'self'); toPile(S, u, inst, c, opt); return; }
+	u.t.played = (u.t.played || 0) + 1;
+	u.t[c.kind] = (u.t[c.kind] || 0) + 1;
+	if (c.kind === 'attack') { u.ctr.attacks = (u.ctr.attacks || 0) + 1; if (hasMod(S, u, 'choiceLock') && !u.t.lockId) u.t.lockId = c.id; }
+	u.plays[c.id] = (u.plays[c.id] || 0) + 1;
+	const ctx = { u, card: c, inst, targets, target: targets[0], ally: ally || pick(S, alliesOf(S, u)) || null, dealt: 0 };
+	const fx = c.fx || [];
+	const di = fx.findIndex((f) => f.op === 'delay');
+	if (di >= 0) {
+		u.delayed.push({ due: (u.turns || 0) + (fx[di].turns || 1), id: c.id, fx: fx.filter((f) => f.op !== 'delay'), tgt: targets.map((t) => t.uid), ally: ctx.ally && ctx.ally.uid });
+		say(S, `${c.name} will land later.`);
+	} else run(S, ctx, fx);
+	u.lastPlayed = c.id;
+	S.lastCard = { id: c.id, by: u.uid };
+	if (!u.fainted) fire(S, u, c.kind === 'attack' ? 'attackPlayed' : 'skillPlayed', { card: c, type: c.type, tags: c.tags || [], cat: c.cat, targetsSet: targets });
+	if (!u.fainted) fire(S, u, 'cardPlayed', { card: c });
+	if (!opt.copy) for (const o of foesOf(S, u)) fire(S, o, 'enemyPlays', { src: u, card: c, tags: c.tags || [], type: c.type });
+	for (const o of foesOf(S, u)) for (const p of mods(S, o, 'foeMill')) for (let i = 0; i < p.n; i++) { refill(S, u); const x = u.draw.shift(); if (x) u.discard.push(x); }
+	if (!ctx.sketched) toPile(S, u, inst, c, opt);
+	endCheck(S);
+}
+function toPile(S, u, inst, c, opt) {
+	if (opt.copy) return;
+	if (c.kind === 'power') { if (!u.ab.includes(c.id)) u.ab.push(c.id); return; }
+	if (c.exhaust || inst.exhaustOnce) { u.exhaust.push(inst); fire(S, u, 'exhaust', { card: c, inst }); }
+	else u.discard.push(inst);
+}
+
+// ---------------------------------------------------------------- running effects
+function resolve(S, ctx, to, def) {
+	const u = ctx.u;
+	switch (to || def) {
+		case 'target': return ctx.targets && ctx.targets.length ? ctx.targets.filter((t) => !t.fainted && !t.gone) : [u];
+		case 'self': return [u];
+		case 'ally': return [ctx.ally && !ctx.ally.fainted ? ctx.ally : u];
+		case 'allies': { const a = alliesOf(S, u); return a.length ? a : [u]; }
+		case 'team': return standing(S, u.side);
+		case 'allEnemies': case 'enemies': return foesOf(S, u);
+		case 'all': return S.units.filter((x) => !x.fainted && !x.gone);
+		case 'source': return ctx.src ? [ctx.src] : [];
+		default: return [u];
+	}
+}
+/** Run an effect list. */
+export function run(S, ctx, fx) {
+	for (const f of fx || []) {
+		if (S.phase !== 'player' && S.phase !== 'enemy') return;
+		if (ctx.u.fainted && !ctx.ignoreFaint) return;
+		if (f.if && !test(S, ctx, f.if, 'op:' + (ctx.card ? ctx.card.id : '') + ':' + f.op)) continue;
+		const h = OPS[f.op];
+		if (h) h(S, ctx, f);
+	}
+}
+const N = (ctx, n) => (ctx.mult ? n * ctx.mult : n);
+
+/** The `if` checks (on fx, on triggers): every key must hold. */
+export const IFS = {
+	hasAlly: (S, c, v) => (alliesOf(S, c.u).length > 0) === v,
+	hasFainted: (S, c, v) => S.units.some((x) => x.side === c.u.side && x.fainted) === v,
+	type: (S, c, v) => arr(v).some((t) => (c.type ? c.type === t : c.u.types.includes(t))),
+	weather: (S, c, v) => weatherIs(S, v),
+	terrain: (S, c, v) => terrainIs(S, v),
+	category: (S, c, v) => (c.cat || (c.card && c.card.cat)) === v,
+	once: () => true,
+	every: () => true,
+	cond: (S, c, v) => arr(v).includes(c.cond),
+	by: (S, c, v) => c.by === v,
+	turn: (S, c, v) => c.u.turns === v,
+	turnEven: (S, c, v) => (c.u.turns % 2 === 0) === v,
+	hasItem: (S, c, v) => !!c.u.item === v,
+	hasStatus: (S, c, v) => !!status(c.u) === v,
+	has: (S, c, v) => c.u.c[v] > 0,
+	tag: (S, c, v) => (c.tags || (c.card && c.card.tags) || []).includes(v),
+	hpBelow: (S, c, v) => c.u.hp / c.u.maxHp < v,
+	crossesBelow: (S, c, v) => c.before != null && c.before / c.u.maxHp > v && c.u.hp / c.u.maxHp <= v,
+	item: (S, c, v) => !!(c.item && (v === 'berry' ? c.item.berry : c.item.id === v)),
+	eliteOrBoss: (S, c, v) => (S.kind !== 'normal') === v,
+	targetStatus: (S, c, v) => !!(c.target && status(c.target)) === v,
+	targetHasItem: (S, c, v) => !!(c.target && c.target.item) === v,
+	givesBlock: (S, c, v) => !!(c.card && hasOp(c.card, 'block')) === v,
+	foeSuperEffective: (S, c, v) => foesOf(S, c.u).some((o) => [...o.draw, ...o.hand, ...o.discard].some((x) => { const k = CARD.get(x.id); return k && k.kind === 'attack' && typeEff(k.type, c.u.types) > 1; })) === v,
+	amountAtLeast: (S, c, v) => (c.amount || 0) >= v,
+	notLastStanding: (S, c, v) => (alliesOf(S, c.u).length > 0) === v,
+	attackerNotType: (S, c, v) => !!c.src && !c.src.types.includes(v),
+	noHpLost: (S, c, v) => (c.u.hp >= c.u.hpAtTurn) === v,
+	maxLayers: (S, c, v) => { const side = c.src ? c.src.side : 'foe'; return (S.field.hazards[side].toxicspikes || 0) < v; },
+	teamHas: (S, c, v) => teamHas(S, c.u, v),
+	teamLacks: (S, c, v) => !teamHas(S, c.u, v),
+};
+function test(S, ctx, cond, key) {
+	for (const [k, v] of Object.entries(cond)) {
+		const f = IFS[k];
+		if (!f || !f(S, ctx, v)) return false;
+	}
+	if (cond.once && key) { if (ctx.u.once[key]) return false; ctx.u.once[key] = 1; }
+	if (cond.every && key) { ctx.u.every[key] = (ctx.u.every[key] || 0) + 1; if (ctx.u.every[key] % cond.every !== 0) return false; }
+	return true;
+}
+
+/** The trigger names (pokespire_combat_test checks each one the cards use is fired). */
+export const TRIGGERS = new Set(['combatStart', 'combatEnd', 'turnStart', 'turnEnd', 'cardPlayed', 'attackPlayed', 'skillPlayed', 'hit',
+	'attacked', 'damaged', 'lowHp', 'statusApplied', 'enemyDies', 'allyFaints', 'faint', 'weather', 'terrain', 'itemUsed', 'enemyPlays', 'exhaust', 'heal']);
+/** Fire u's ability triggers named `on`. */
+function fire(S, u, on, x) {
+	if ((u.fainted && !x.ignoreFaint) || u.gone) return;
+	const ig = x.src && enemies(x.src, u) && on === 'attacked' && hasMod(S, x.src, 'ignoreAbilities');
+	abil(S, u, ig).forEach((c) => (c.triggers || []).forEach((t, i) => {
+		if (t.on !== on) return;
+		if (x.onOther && !(t.if && t.if.by === 'you')) return;
+		if (!x.onOther && t.if && t.if.by === 'you') return;
+		const key = c.id + ':' + i;
+		const ctx = { ...x, u, targets: x.src ? [x.src] : x.targetsSet || [u], target: x.target || x.src || u, ally: pick(S, alliesOf(S, u)) || null, card: x.card || null, ignoreFaint: x.ignoreFaint };
+		if (on === 'attacked' && x.immune && !(c.passive || []).some((p) => p.mod === 'immune')) return;
+		if (t.once && u.once[key]) return;
+		const iff = { ...(t.if || {}) };
+		if (!test(S, ctx, iff, key)) return;
+		if (t.every) { u.every[key + 'e'] = (u.every[key + 'e'] || 0) + 1; if (u.every[key + 'e'] % t.every !== 0) return; }
+		if (t.once) u.once[key] = 1;
+		const card = x.card; ctx.trigCard = card; ctx.card = { ...cardOf(c.id), kind: 'trigger', type: card ? card.type : u.types[0], tags: [] };
+		run(S, ctx, t.fx);
+	}));
+}
+
+// ---------------------------------------------------------------- the turn
+function refill(S, u) { if (!u.draw.length && u.discard.length) { u.draw = shuffle(S, u.discard); u.discard = []; } }
+function drawCards(S, u, n) {
+	for (let i = 0; i < n; i++) {
+		if (u.hand.length >= MAX_HAND) break;
+		refill(S, u);
+		const x = u.draw.shift();
+		if (!x) break;
+		delete x.cc;
+		if (u.c.confusion > 0) x.cc = ri(S, 4);
+		u.hand.push(x);
+	}
+}
+
+function startRound(S) {
+	S.round++;
+	S.phase = 'player';
+	for (const u of S.units) for (const k of ROUND) delete u.c[k];
+	for (const u of standing(S, 'you')) startTurn(S, u);
+	for (const u of standing(S, 'foe')) planIntent(S, u);
+	if (S.offer && S.offer.round < S.round - 1) S.offer = null;
+}
+
+function startTurn(S, u) {
+	u.turns++;
+	u.t = {};
+	u.block = 0;
+	u.hpAtTurn = u.hp;
+	u.energy = ENERGY;
+	u.form = u.form || null;
+	if (u.c.bide > 0) { const d = Math.floor((u.taken.all - (u.ctr.bideFrom || 0)) * 2); delete u.c.bide; const src = byUid(S, u.taken.by); if (src && !src.fainted && d > 0) strike(S, { u, card: { type: 'Normal', kind: 'attack', cat: 'Physical', tags: [] } }, src, d, { fixed: true }); }
+	// the delayed cards land
+	for (const d of u.delayed.filter((x) => x.due <= u.turns)) {
+		const card = CARD.get(d.id);
+		let tg = d.tgt.map((id) => byUid(S, id)).filter((t) => t && !t.fainted && !t.gone);
+		if (!tg.length && card.target !== 'self') tg = [pick(S, foesOf(S, u))].filter(Boolean);
+		run(S, { u, card, targets: tg, target: tg[0], ally: d.ally ? byUid(S, d.ally) : null }, d.fx);
+	}
+	u.delayed = u.delayed.filter((x) => x.due > u.turns);
+	if (u.fainted || S.phase !== 'player' && S.phase !== 'enemy') return;
+	if (u.side === 'foe') hazardsOnTurn(S, u);
+	fire(S, u, 'turnStart', {});
+	if (u.side === 'you') {
+		let n = HAND_SIZE + u.nextDraw;
+		u.nextDraw = 0;
+		for (const p of mods(S, u, 'drawMod')) n += p.n;
+		if (u.c.haste > 0) n += 1;
+		if (u.c.paralysis > 0 && !mods(S, u, 'noDrawLoss').some((p) => p.cond === 'paralysis')) n -= 1;
+		drawCards(S, u, Math.max(0, n));
+	}
+}
+
+function hazardsOnTurn(S, u) {
+	const hz = S.field.hazards[u.side];
+	if (hz.spikes && !u.types.includes('Flying') && !mods(S, u, 'immune').some((p) => arr(p.type).includes('Ground'))) loseHp(S, u, [0, 2, 3, 4][hz.spikes], 'hazard');
+	if (hz.stealthrock && !mods(S, u, 'noHazard').some((p) => p.h === 'stealthrock')) {
+		const e = typeEff('Rock', u.types);
+		loseHp(S, u, 3 * (e > 1 ? 2 : e < 1 ? 0.5 : 1), 'hazard');
+	}
+}
+
+/** An enemy's intent: the next card of its own deck, aimed at one of your Pokemon. */
+function planIntent(S, u) {
+	if (u.fainted || u.gone) return;
+	refill(S, u);
+	let inst = u.draw.shift();
+	if (!inst) { u.intent = null; return; }
+	// an enemy can't plan a card it can't play (Taunt, Disable, Torment, Imprison...): it takes the next one
+	for (let tries = 0; tries < 4 && cantPlay(S, u, inst, true); tries++) { u.discard.push(inst); refill(S, u); inst = u.draw.shift(); if (!inst) break; }
+	if (!inst) { u.intent = null; return; }
+	const c = CARD.get(inst.id);
+	let tgt = null;
+	if (c.target === 'enemy' || c.target === 'randomEnemy' || c.target === 'any') {
+		const mine = standing(S, 'you').filter((y) => !untargetable(S, y, u, c));
+		const spot = mine.find((y) => y.c.spotlight > 0 && !hasMod(S, u, 'noRedirect'));
+		const rod = c.kind === 'attack' ? mine.find((y) => mods(S, y, 'drawAttacks').some((p) => p.type === c.type)) : null;
+		tgt = (spot || rod || pick(S, mine.length ? mine : standing(S, 'you')) || {}).uid || null;
+	} else if (c.target === 'ally') tgt = (pick(S, alliesOf(S, u)) || u).uid;
+	u.intent = { inst, id: c.id, tgt, asleep: u.c.sleep > 0, frozen: u.c.freeze > 0 };
+}
+
+function endTurnFor(S, u) {
+	if (u.fainted || u.gone) return;
+	fire(S, u, 'turnEnd', {});
+	if (u.fainted) return;
+	// damage over time
+	const tick = (cond, n, down) => { if (!(u.c[cond] > 0)) return; loseHp(S, u, n, cond); if (down) { u.c[cond] -= 1; if (u.c[cond] <= 0) delete u.c[cond]; } };
+	const heals = mods(S, u, 'statusHeals').flatMap((p) => arr(p.cond));
+	if (u.c.burn > 0) tick('burn', u.c.burn, true);
+	if (u.c.poison > 0) { if (heals.includes('poison')) { heal(S, u, u.c.poison); u.c.poison--; if (!u.c.poison) delete u.c.poison; } else tick('poison', u.c.poison, true); }
+	if (u.c.toxic > 0) { if (heals.includes('toxic')) heal(S, u, u.c.toxic); else loseHp(S, u, u.c.toxic, 'toxic'); if (u.c.toxic) u.c.toxic++; }
+	if (u.c.regen > 0) { heal(S, u, u.c.regen); u.c.regen--; if (!u.c.regen) delete u.c.regen; }
+	if (u.c.bound > 0) { loseHp(S, u, 3, 'bound'); u.c.bound--; if (!u.c.bound) delete u.c.bound; }
+	if (u.c.seeded > 0) { const n = loseHp(S, u, 3, 'seeded'); const s = pick(S, foesOf(S, u)); if (s) heal(S, s, n); u.c.seeded--; if (!u.c.seeded) delete u.c.seeded; }
+	if (u.c.nightmare > 0 && u.c.sleep > 0) { loseHp(S, u, u.c.nightmare, 'nightmare'); }
+	if (u.c.drowsy > 0) { u.c.drowsy--; if (!u.c.drowsy) { delete u.c.drowsy; addCond(S, { u: null }, u, 'sleep', 2); } }
+	if (u.c.perish > 0) { u.c.perish--; if (!u.c.perish) { delete u.c.perish; if (isBossy(u)) loseHp(S, u, 12, 'self'); else { u.hp = 0; checkFaint(S, u, null); } } }
+	// weather
+	const w = field(S);
+	if (w && (w.w === 'sand' || w.w === 'hail') && !u.fainted) {
+		const safe = w.w === 'sand' ? ['Rock', 'Ground', 'Steel'] : ['Ice'];
+		if (!u.types.some((t) => safe.includes(t)) && !mods(S, u, 'noWeatherDamage').some((p) => !p.w || p.w === w.w)) loseHp(S, u, 2, 'weather');
+	}
+	if (terrainIs(S, 'grassy') && !u.fainted) heal(S, u, 1);
+	if (u.fainted) return;
+	for (const k of TIMED) if (u.c[k] > 0) { u.c[k]--; if (!u.c[k]) delete u.c[k]; }
+	if (u.c.freeze > 0 && u.side === 'you') delete u.c.freeze;
+	delete u.c.empower;
+	delete u.c.discount;
+	if (u.side === 'you') {
+		// the hand: retained cards stay, the rest go to the discard pile
+		let keep = 0;
+		for (const p of mods(S, u, 'retain')) keep = p.n === 'all' ? 99 : Math.max(keep, p.n || 0);
+		const kept = [];
+		for (const x of u.hand) { const c = CARD.get(x.id); if (c && c.retain) kept.push(x); else if (keep > 0) { kept.push(x); keep--; } else u.discard.push(x); }
+		u.hand = kept;
+	}
+}
+
+function endPlayerTurn(S) {
+	for (const u of standing(S, 'you')) endTurnFor(S, u);
+	if (S.phase !== 'player') return;
+	S.phase = 'enemy';
+	const order = standing(S, 'foe').sort((a, b) => (a.c.quashed > 0) - (b.c.quashed > 0));
+	for (const u of order) {
+		if (S.phase !== 'enemy') break;
+		if (u.fainted || u.gone) continue;
+		startTurn(S, u);
+		if (u.fainted || S.phase !== 'enemy') continue;
+		enemyAct(S, u);
+		if (S.phase !== 'enemy') break;
+		endTurnFor(S, u);
+	}
+	if (S.phase !== 'enemy') return;
+	// the field counts down
+	const f = S.field;
+	const down = (o, k) => { if (o[k] && typeof o[k] === 'object') { o[k].turns--; if (o[k].turns <= 0) o[k] = null; } else if (o[k] > 0) { o[k]--; if (!o[k]) delete o[k]; } };
+	down(f, 'weather'); down(f, 'terrain');
+	for (const k of Object.keys(f.rooms)) down(f.rooms, k);
+	for (const s of ['you', 'foe']) for (const k of Object.keys(f.screens[s])) down(f.screens[s], k);
+	endCheck(S);
+	if (S.phase === 'enemy') startRound(S);
+}
+
+function enemyAct(S, u) {
+	const it = u.intent;
+	u.intent = null;
+	u.t.acted = true;
+	if (!it) return;
+	const c = CARD.get(it.id);
+	if (u.c.sleep > 0 || u.c.freeze > 0 || u.c.flinch > 0) {
+		say(S, `${u.name} ${u.c.sleep > 0 ? 'is asleep' : u.c.freeze > 0 ? 'is frozen' : 'flinched'}.`);
+		if (u.c.freeze > 0) delete u.c.freeze;
+		u.discard.push(it.inst);
+		return;
+	}
+	// Confusion: its next attack hits itself
+	if (u.c.confusion > 0 && c.kind === 'attack') {
+		u.c.confusion--; if (!u.c.confusion) delete u.c.confusion;
+		say(S, `${u.name} hurt itself in confusion.`);
+		loseHp(S, u, Math.max(3, Math.floor(((fxOf(c, 'dmg')[0] || {}).n || 6) / 2)), 'self');
+		u.discard.push(it.inst);
+		return;
+	}
+	let tgt = it.tgt ? byUid(S, it.tgt) : null;
+	if (c.target === 'enemy' || c.target === 'randomEnemy') {
+		const spot = standing(S, 'you').find((y) => y.c.spotlight > 0);
+		if (spot && !hasMod(S, u, 'noRedirect')) tgt = spot;
+		if (!tgt || tgt.fainted || tgt.gone) tgt = pick(S, standing(S, 'you'));
+	}
+	playCard(S, u, it.inst, tgt, null);
+}
+
+// ---------------------------------------------------------------- the ops
+const condOps = (S, ctx, f, def) => { for (const t of resolve(S, ctx, f.to, def)) { if (f.ifTarget && !(t.c[f.ifTarget] > 0 || (f.ifTarget === 'sleep' && hasMod(S, t, 'countsAsAsleep')))) continue; if (f.ifType && !t.types.includes(f.ifType)) continue; if (f.exceptType && t.types.includes(f.exceptType)) continue; addCond(S, ctx, t, f.cond, f.n == null ? 1 : f.n, f); } };
+const setField = (S, ctx, key, val, turns) => { const ext = mods(S, ctx.u, 'fieldTurns').reduce((a, p) => a + p.n, 0); return { ...val, turns: (turns || 5) + ext }; };
+const statsOf = (u, list) => Object.fromEntries(list.map((k) => [k, u.c[k] || 0]));
+const setStats = (u, o) => { for (const [k, v] of Object.entries(o)) { if (v) u.c[k] = v; else delete u.c[k]; } };
+const STATLIKE = ['strength', 'dexterity', 'weak', 'vulnerable', 'frail'];
+const giveAbility = (u, id, replace) => { if (!id || !cardOf(id)) return; if (replace) u.ab[0] = id; else if (!u.ab.includes(id)) u.ab.push(id); };
+
+export const OPS = {
+	// damage
+	dmg: (S, ctx, f) => {
+		if (ctx.card && ctx.card.kind !== 'attack' && ctx.card.kind !== 'trigger' && !ctx.targets.some((t) => enemies(ctx.u, t))) return;
+		const o = { leaveOne: hasOp(ctx.card || {}, 'leaveOne') };
+		const bonus = (ctx.card && ctx.card.fx || []).filter((b) => BONUS[b.op]);
+		if (!bonus.length) { dealAttack(S, ctx, N(ctx, f.n), f, o); return; }
+		// "Deal 6 damage, +2 for each ...": the bonus is part of the same hit, worked out for each target
+		for (const t of resolve(S, ctx, 'target')) dealAttack(S, { ...ctx, targets: [t] }, N(ctx, f.n) + bonus.reduce((a, b) => a + BONUS[b.op](S, ctx, b, t), 0), f, o);
+	},
+	dmgFixed: (S, ctx, f) => { const n = f.min != null ? f.min + ri(S, f.max - f.min + 1) : f.n; dealAttack(S, ctx, n, {}, { fixed: true }); },
+	dmgLowHp: (S, ctx, f) => { const miss = Math.floor((1 - ctx.u.hp / ctx.u.maxHp) * 10); dealAttack(S, ctx, f.n + miss * f.per, f); },
+	dmgPctHp: (S, ctx, f) => { for (const t of resolve(S, ctx, 'target')) dealAttack(S, { ...ctx, targets: [t] }, Math.max(1, Math.floor(t.hp * f.pct)), {}, { fixed: true }); },
+	dmgPerAlly: (S, ctx, f) => { const k = standing(S, ctx.u.side).filter((x) => !status(x)).length; dealAttack(S, ctx, f.n, { hits: Math.max(1, k) }); },
+	dmgPerBigTarget: (S, ctx, f) => { if (hasOp(ctx.card, 'dmg')) return; for (const t of resolve(S, ctx, 'target')) dealAttack(S, { ...ctx, targets: [t] }, BONUS.dmgPerBigTarget(S, ctx, f, t)); },
+	dmgPerSmallTarget: (S, ctx, f) => { for (const t of resolve(S, ctx, 'target')) { const d = ctx.u.maxHp * weight(S, ctx.u) - t.maxHp * weight(S, t); dealAttack(S, { ...ctx, targets: [t] }, Math.min(f.max || 999, f.n + Math.max(0, Math.floor(d / 10)) * f.per)); } },
+	dmgPerCardPlayed: (S, ctx, f) => { dealAttack(S, ctx, Math.min(f.max || 999, f.n + ((ctx.u.t.played || 1) - 1) * f.per)); },
+	dmgPerCond: (S, ctx, f) => { if (hasOp(ctx.card, 'dmg')) return; for (const t of resolve(S, ctx, 'target')) dealAttack(S, { ...ctx, targets: [t] }, BONUS.dmgPerCond(S, ctx, f, t)); },	dmgScaleTargetHp: (S, ctx, f) => { for (const t of resolve(S, ctx, 'target')) dealAttack(S, { ...ctx, targets: [t] }, Math.max(1, Math.round(f.n * t.hp / t.maxHp))); },
+	dmgUserHp: (S, ctx) => { dealAttack(S, ctx, ctx.u.hp, {}, { fixed: true }); },
+	rampPerUse: (S, ctx, f) => { if (!hasOp(ctx.card, 'dmg')) dealAttack(S, ctx, BONUS.rampPerUse(S, ctx, f)); },
+	retaliate: (S, ctx, f) => {
+		const u = ctx.u;
+		const amt = f.amount === 'lastHit' ? u.taken.last : f.cat ? (u.taken[f.cat[0].toUpperCase() + f.cat.slice(1)] || 0) - (u.ctr['takenAt' + f.cat] || 0) : u.taken.all - (u.ctr.takenAtTurn || 0);
+		const to = f.to ? resolve(S, ctx, f.to) : u.taken.by ? [byUid(S, u.taken.by)].filter((x) => x && !x.fainted) : ctx.targets;
+		if (amt > 0) for (const t of to) strike(S, { ...ctx, targets: [t] }, t, Math.floor(amt * (f.x || 1)), { fixed: true });
+	},
+	execute: (S, ctx, f) => {
+		for (const t of resolve(S, ctx, 'target')) {
+			if (t.fainted) continue;
+			if (mods(S, t, 'immune', hasMod(S, ctx.u, 'ignoreAbilities')).some((p) => p.tag === 'ohko')) continue;
+			if (f.notType && t.types.includes(f.notType)) continue;
+			if (isBossy(t)) { if (!fxOf(ctx.card, 'dmg').length) strike(S, ctx, t, 30, { fixed: true }); continue; }
+			if (f.hpBelow != null && t.hp / t.maxHp > f.hpBelow) continue;
+			const before = t.hp; t.hp = 0; afterHpLoss(S, t, before, ctx.u, ctx.card);
+		}
+	},
+	hpToUser: (S, ctx) => { for (const t of resolve(S, ctx, 'target')) if (t.hp > ctx.u.hp) { const before = t.hp; t.hp = ctx.u.hp; afterHpLoss(S, t, before, ctx.u, ctx.card); } },
+	shareHp: (S, ctx) => { const t = ctx.target; if (!t || t === ctx.u) return; const avg = Math.floor((t.hp + ctx.u.hp) / 2); const tb = t.hp; t.hp = Math.min(t.maxHp, avg); ctx.u.hp = Math.min(ctx.u.maxHp, avg); if (t.hp < tb) afterHpLoss(S, t, tb, ctx.u, ctx.card); },
+	drain: (S, ctx, f) => { const n = Math.floor((ctx.dealt || 0) * f.pct); if (n <= 0) return; const ooze = ctx.targets.some((t) => hasMod(S, t, 'oozeDrain')); if (ooze) loseHp(S, ctx.u, n, 'drain'); else heal(S, ctx.u, n); },
+	recoil: (S, ctx, f) => { if (hasMod(S, ctx.u, 'noRecoil')) return; loseHp(S, ctx.u, Math.floor((ctx.dealt || 0) * f.pct), 'recoil'); },
+	leaveOne: () => {},
+	firstTurnOnly: () => {},
+	delay: () => {},
+	requires: () => {},
+	// defence, healing
+	block: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) gainBlock(S, t, N(ctx, f.n), ctx.card && ctx.card.kind !== 'trigger'); },
+	loseBlock: (S, ctx, f) => { for (const t of resolve(S, ctx, 'target')) t.block = Math.max(0, t.block - f.n); },
+	heal: (S, ctx, f) => {
+		for (const t of resolve(S, ctx, f.to, 'self')) {
+			let pct = f.pct || 0;
+			if (f.pctByCond) pct = f.pctByCond.pcts[Math.min(f.pctByCond.pcts.length - 1, ctx.u.c[f.pctByCond.cond] || 0)];
+			if (f.byIntent) { if (t.side === 'foe') { heal(S, t, t.maxHp * pct); } continue; }
+			if (weatherIs(S, 'sun') && ['morningsun', 'synthesis', 'moonlight'].includes(ctx.card && ctx.card.id)) pct *= 1.5;
+			heal(S, t, t.maxHp * N(ctx, pct));
+		}
+	},
+	loseHp: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) { if (f.whereHas && !(t.c[f.whereHas] > 0)) continue; loseHp(S, t, t.maxHp * f.pct, t === ctx.u ? 'cost' : 'attack', ctx.u); } },
+	revive: (S, ctx, f) => { const t = S.units.find((x) => x.side === ctx.u.side && x.fainted && !x.gone); if (!t) return; t.fainted = false; t.hp = Math.max(1, Math.floor(t.maxHp * f.pct)); t.c = {}; },
+	faintSelf: (S, ctx) => { const u = ctx.u; if (!alliesOf(S, u).length) return; u.hp = 0; ctx.ignoreFaint = true; checkFaint(S, u, null); },
+	// conditions
+	apply: (S, ctx, f) => condOps(S, ctx, f, 'target'),
+	gain: (S, ctx, f) => condOps(S, ctx, f, 'self'),
+	cure: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) for (const s of STATUS) delete t.c[s]; },
+	removeCond: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) for (const c of arr(f.cond)) delete t.c[c]; },
+	clearStats: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'all')) for (const k of STATLIKE) delete t.c[k]; },
+	copyStats: (S, ctx) => { const t = ctx.target; if (t && t !== ctx.u) setStats(ctx.u, statsOf(t, STATLIKE)); },
+	copyConds: (S, ctx) => { const t = ctx.target; if (t && t !== ctx.u) setStats(ctx.u, statsOf(t, STATS)); },
+	copyBuffs: (S, ctx) => { const best = alliesOf(S, ctx.u).sort((a, b) => strength(S, b) + dexterity(S, b) - strength(S, a) - dexterity(S, a))[0]; if (best) setStats(ctx.u, statsOf(best, STATS)); },
+	swapConds: (S, ctx) => { const t = ctx.target; if (!t || t === ctx.u) return; const a = statsOf(ctx.u, STATLIKE), b = statsOf(t, STATLIKE); setStats(ctx.u, b); setStats(t, a); },
+	swapStats: (S, ctx, f) => { const t = ctx.target; if (!t || t === ctx.u) return; const a = statsOf(ctx.u, f.conds), b = statsOf(t, f.conds); setStats(ctx.u, b); setStats(t, a); },
+	swapOwn: (S, ctx, f) => { const u = ctx.u; const a = u.c[f.a] || 0, b = u.c[f.b] || 0; setStats(u, { [f.a]: b, [f.b]: a }); },
+	splitStats: (S, ctx, f) => { const t = ctx.target; if (!t || t === ctx.u) return; for (const k of f.conds) { const v = Math.floor(((ctx.u.c[k] || 0) + (t.c[k] || 0)) / 2); setStats(ctx.u, { [k]: v }); setStats(t, { [k]: v }); } },
+	invertConds: (S, ctx) => { for (const t of resolve(S, ctx, 'target')) { const s = t.c.strength || 0, d = t.c.dexterity || 0, w = t.c.weak || 0, v = t.c.vulnerable || 0; setStats(t, { strength: w, dexterity: v, weak: s > 0 ? s : 0, vulnerable: d > 0 ? d : 0 }); } },
+	passBuffs: (S, ctx, f) => { const u = ctx.u; const to = resolve(S, ctx, f.to || 'ally')[0]; if (!to || to === u) return; for (const k of [...STATS, 'buffer', 'charged', 'focus', 'substitute', 'regen']) if (u.c[k] > 0) { to.c[k] = (to.c[k] || 0) + u.c[k]; delete u.c[k]; } },
+	shiftStatus: (S, ctx) => { const s = status(ctx.u); const t = ctx.target; if (!s || !t || t === ctx.u) return; if (addCond(S, ctx, t, s, ctx.u.c[s])) delete ctx.u.c[s]; },
+	moody: (S, ctx, f) => { const u = ctx.u; const opts = ['strength', 'dexterity', 'draw']; const up = pick(S, opts), dn = pick(S, opts.filter((x) => x !== up)); const add = (k, n) => { if (k === 'draw') u.nextDraw += n; else setStats(u, { [k]: (u.c[k] || 0) + n }); }; add(up, f.up); add(dn, -f.down); },
+	// cards, energy
+	draw: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) if (t.side === 'you') drawCards(S, t, f.n); },
+	drawNext: (S, ctx, f) => { ctx.u.nextDraw += f.n; },
+	energy: (S, ctx, f) => { if (f.set != null) ctx.u.energy = f.set; else ctx.u.energy += f.n; },
+	copyCard: (S, ctx, f) => {
+		const u = ctx.u, src = f.from === 'targetLast' ? (ctx.target && ctx.target.lastPlayed) : (ctx.trigCard && ctx.trigCard.id) || (S.lastCard && S.lastCard.id);
+		if (!src || !CARD.has(src)) return;
+		if (f.to === 'runDeck') {
+			u.runDeckAdd = [...(u.runDeckAdd || []), src];
+			if (f.replaceSelf && ctx.inst) { u.runDeckRemove = [...(u.runDeckRemove || []), ctx.inst.id]; ctx.sketched = true; }
+			u.discard.push({ k: ++S.k, id: src });
+		} else if (f.to === 'hand') { if (u.side === 'you' && u.hand.length < MAX_HAND) u.hand.push({ k: ++S.k, id: src, exhaustOnce: true }); }
+		else playCard(S, u, { k: ++S.k, id: src }, pick(S, foesOf(S, u)), null, { copy: true });
+	},
+	copyEnemyCards: (S, ctx, f) => { const t = ctx.target; if (!t || u_side(ctx) !== 'you') return; const pool = [...t.draw, ...t.discard, ...t.hand]; for (let i = 0; i < f.n && pool.length; i++) { const x = pool.splice(ri(S, pool.length), 1)[0]; if (ctx.u.hand.length < MAX_HAND) ctx.u.hand.push({ k: ++S.k, id: x.id, exhaustOnce: true }); } },
+	enemyCard: (S, ctx) => { const t = ctx.target; if (!t || !t.lastPlayed) return; for (const p of ['draw', 'discard', 'hand']) { const i = t[p].findIndex((x) => x.id === t.lastPlayed); if (i >= 0) { t.exhaust.push(...t[p].splice(i, 1)); return; } } },
+	playCard: (S, ctx, f) => {
+		const u = ctx.u;
+		let id = null;
+		if (f.from === 'anyMove') id = pick(S, MOVE_CARDS.filter((c) => !['metronome', 'struggle', 'assist', 'copycat', 'mirrormove', 'sleeptalk', 'mefirst'].includes(c.id) && !hasOp(c, 'playCard')).map((c) => c.id));
+		else if (f.from === 'team') { const pool = alliesOf(S, u).flatMap((a) => [...a.draw, ...a.discard, ...a.hand]); id = (pick(S, pool.length ? pool : [...u.draw, ...u.discard]) || {}).id; }
+		else if (f.from === 'hand') id = (pick(S, u.hand.filter((x) => CARD.get(x.id) && !hasOp(CARD.get(x.id), 'playCard'))) || {}).id;
+		else if (f.from === 'last') id = S.lastCard && S.lastCard.id;
+		else if (f.from === 'yourLast') id = u.lastPlayed;
+		else if (f.from === 'targetLast') id = ctx.target && ctx.target.lastPlayed;
+		else if (f.from === 'targetIntent') id = ctx.target && ctx.target.intent && ctx.target.intent.id;
+		if (!id || !CARD.has(id) || hasOp(CARD.get(id), 'playCard')) return;
+		const by = f.by === 'ally' ? ctx.ally || u : u;
+		const c = CARD.get(id);
+		const tgt = c.target === 'enemy' ? (ctx.target && enemies(by, ctx.target) ? ctx.target : pick(S, foesOf(S, by))) : null;
+		const save = by.c.empower; if (f.mult) by.c.empower = (by.c.empower || 0) + 1;
+		playCard(S, by, { k: ++S.k, id }, tgt, null, { copy: true });
+		if (f.mult) { if (save) by.c.empower = save; }
+	},
+	returnExhausted: (S, ctx, f) => { const t = f.to === 'ally' ? resolve(S, ctx, 'ally')[0] : ctx.u; if (!t) return; if (f.all) { t.discard.push(...t.exhaust); t.exhaust = []; } else { const x = t.exhaust.pop(); if (x) (t.side === 'you' && t.hand.length < MAX_HAND ? t.hand : t.discard).push(x); } },
+	disable: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'target')) if (t.lastPlayed) { t.c.disable = f.turns || 3; t.c.disabledId = t.lastPlayed; } },
+	// the field
+	weather: (S, ctx, f) => { S.field.weather = setField(S, ctx, 'weather', { w: f.w }, f.turns); for (const o of S.units) fire(S, o, 'weather', {}); },
+	terrain: (S, ctx, f) => { S.field.terrain = setField(S, ctx, 'terrain', { t: f.t }, f.turns); for (const o of S.units) fire(S, o, 'terrain', {}); },
+	field: (S, ctx, f) => { S.field.rooms[f.f] = f.turns || 5; if (f.f === 'gravity') for (const o of S.units) delete o.c.lifted; },
+	screen: (S, ctx, f) => { S.field.screens[ctx.u.side][f.s] = (f.turns || 3) + mods(S, ctx.u, 'fieldTurns').reduce((a, p) => a + p.n, 0); },
+	clearScreens: (S) => { S.field.screens = { you: {}, foe: {} }; },
+	hazard: (S, ctx, f) => {
+		const side = ctx.u.side === 'you' ? 'foe' : 'you', hz = S.field.hazards[side];
+		const max = { spikes: 3, toxicspikes: 2, stealthrock: 1, stickyweb: 1 }[f.h] || 1;
+		if ((hz[f.h] || 0) >= max) return;
+		hz[f.h] = (hz[f.h] || 0) + 1;
+		// (everyone is already in the fight: the hazards that greet an arrival land at once)
+		for (const t of standing(S, side)) {
+			if (f.h === 'toxicspikes' && !t.types.includes('Flying')) addCond(S, ctx, t, hz.toxicspikes >= 2 ? 'toxic' : 'poison', hz.toxicspikes >= 2 ? 1 : 3);
+			if (f.h === 'stickyweb' && !t.types.includes('Flying')) addCond(S, ctx, t, 'frail', 2);
+		}
+	},
+	clearHazards: (S) => { S.field.hazards = { you: {}, foe: {} }; },
+	swapHazards: (S) => { const h = S.field.hazards; S.field.hazards = { you: h.foe, foe: h.you }; },
+	// types, abilities, forms
+	setType: (S, ctx, f) => {
+		const u = ctx.u;
+		let t = f.type;
+		if (t === 'firstCard') t = u.hand[0] && CARD.get(u.hand[0].id).type;
+		else if (t === 'copy') t = ctx.target && ctx.target !== u ? ctx.target.types.slice() : null;
+		else if (t === 'random') t = pick(S, Object.keys(CHART));
+		else if (t === 'weather') { const w = field(S); t = w ? { sun: 'Fire', rain: 'Water', hail: 'Ice', sand: 'Rock' }[w.w] : 'Normal'; }
+		else if (t === 'terrain') t = S.field.terrain ? { electric: 'Electric', grassy: 'Grass', misty: 'Fairy', psychic: 'Psychic' }[S.field.terrain.t] : null;
+		else if (t === 'hit') t = ctx.type || null;
+		else if (t === 'card') t = ctx.trigCard ? ctx.trigCard.type : null;
+		else if (t === 'plate') t = (u.item && u.item.type) || (f.else === 'choose' && u.hand[0] ? CARD.get(u.hand[0].id).type : null);
+		else if (t === 'resist') t = null;
+		if (!t) return;
+		const ts = arr(t);
+		u.types = f.add ? [...new Set([...u.types, ...ts])] : ts;
+	},
+	addType: (S, ctx, f) => { for (const t of resolve(S, ctx, 'target')) if (!t.types.includes(f.type)) t.types = [...t.types, f.type]; },
+	ability: (S, ctx, f) => {
+		const u = ctx.u, t = f.from === 'fainted' ? ctx.fainted : ctx.target;
+		const id = f.ability || f.id;
+		switch (f.act) {
+			case 'set': for (const x of resolve(S, ctx, f.to, 'target')) giveAbility(x, id, true); break;
+			case 'give': if (t && t !== u) giveAbility(t, u.ab[0], true); break;
+			case 'copy': if (t && t !== u && t.ab[0]) giveAbility(u, t.ab[0]); break;
+			case 'gain': if (t && t.ab[0]) giveAbility(u, t.ab[0]); break;
+			case 'swap': if (t && t !== u && u.ab[0] && t.ab[0]) { const a = u.ab[0], b = t.ab[0]; u.ab[0] = b; t.ab[0] = a; } break;
+			case 'suppress': for (const x of resolve(S, ctx, f.to, 'target')) x.ab = []; break;
+			default: if (t && t.ab[0]) giveAbility(u, t.ab[0]);
+		}
+	},
+	form: (S, ctx, f) => { ctx.u.form = f.f; },
+	transform: (S, ctx) => { const t = foesOf(S, ctx.u)[0]; if (!t) return; ctx.u.types = t.types.slice(); if (t.intent && ctx.u.side === 'you') ctx.u.hand.push({ k: ++S.k, id: t.intent.id, exhaustOnce: true }); },
+	random: (S, ctx, f) => {
+		const rolls = f.rolls || [];
+		const total = rolls.reduce((a, r) => a + (r.w || 1), 0);
+		let x = rnd(S) * total;
+		for (const r of rolls) { x -= r.w || 1; if (x < 0) { const fx = r.fx && r.fx.length ? r.fx : Array.isArray(r) ? r : Object.keys(r).filter((k) => /^\d+$/.test(k)).map((k) => r[k]); run(S, ctx, fx); return; } }
+	},
+	// escape, sending away
+	flee: (S, ctx, f) => {
+		const u = ctx.u;
+		if (u.side === 'foe') { if (!isBossy(u) && !hasMod(S, ctx.targets[0] || u, 'trap')) { u.gone = true; u.intent = null; S.reward.blownAway = (S.reward.blownAway || 0) + 1; endCheck(S); } return; }
+		if (S.kind !== 'normal' || trappedYou(S, u)) return;
+		if (hasMod(S, u, 'canFlee') && u.once.ranAway) return;
+		if (f.optional) { S.offer = { kind: 'flee', uid: u.uid, round: S.round }; return; }
+		if (hasMod(S, u, 'canFlee')) u.once.ranAway = 1;
+		S.phase = 'fled'; S.reward.none = true;
+	},
+	blowAway: (S, ctx) => {
+		for (const t of resolve(S, ctx, 'target')) {
+			if (!enemies(ctx.u, t) || isBossy(t) || hasMod(S, t, 'noBlowAway')) continue;
+			if (t.side === 'you' && standing(S, 'you').length <= 1) continue;
+			t.gone = true; t.intent = null;
+			if (t.side === 'foe') S.reward.blownAway = (S.reward.blownAway || 0) + 1;
+		}
+		endCheck(S);
+	},
+	swapIntents: (S, ctx) => { const u = ctx.u, al = ctx.ally; if (!al || al === u) return; for (const o of standing(S, 'foe')) if (o.intent) { if (o.intent.tgt === u.uid) o.intent.tgt = al.uid; else if (o.intent.tgt === al.uid) o.intent.tgt = u.uid; } },
+	// rewards
+	rewardMult: (S, ctx, f) => { S.reward.mult *= f.x; },
+	rewardChoices: (S, ctx, f) => { S.reward.choices += f.n; },
+	// items
+	stealItem: (S, ctx, f) => { const u = ctx.u; const t = f.to === 'source' ? ctx.src : ctx.target; if (!t || u.item || !t.item || u.c.embargo > 0 || !canLoseItem(S, t, hasMod(S, u, 'ignoreAbilities'))) return; u.item = t.item; t.item = null; t.lostItem = true; if (u.side === 'you') u.item.stolen = true; },
+	swapItem: (S, ctx) => { const u = ctx.u, t = ctx.target; if (!t || t === u || (!u.item && !t.item)) return; if ((t.item && !canLoseItem(S, t)) || (u.item && !canLoseItem(S, u))) return; [u.item, t.item] = [t.item, u.item]; if (!u.item) u.lostItem = true; if (!t.item) t.lostItem = true; },
+	removeItem: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'target')) if (t.item && canLoseItem(S, t, hasMod(S, ctx.u, 'ignoreAbilities'))) { t.knocked = t.item; t.item = null; t.lostItem = true; } },
+	giveItem: (S, ctx, f) => { const u = ctx.u, t = resolve(S, ctx, f.to, 'target')[0]; if (!t || t === u || !u.item || t.item || t.c.embargo > 0) return; t.item = u.item; u.item = null; u.lostItem = true; },
+	useItem: (S, ctx, f) => { const who = f.who === 'all' ? S.units.filter((x) => !x.fainted && !x.gone) : [ctx.u]; for (const t of who) if (t.item && (!f.item || (f.item === 'berry' && t.item.berry))) useItem(S, t); },
+	spendItem: (S, ctx) => { const u = ctx.u; if (!u.item) return; ctx.berryType = u.item.type; u.usedItem = u.item; u.item = null; u.lostItem = true; },
+	flingItem: (S, ctx, f) => { const u = ctx.u; if (!u.item || itemsOff(S, u)) return; const it = u.item; u.item = null; u.usedItem = it; u.lostItem = true; dealAttack(S, ctx, it.heavy ? f.heavy : f.n); if (it.fx && ctx.target) run(S, { u: ctx.target, targets: [ctx.target], card: null }, it.fx); },
+	restoreItem: (S, ctx, f) => { const u = ctx.u; if (u.item || !u.usedItem || (f.only === 'berry' && !u.usedItem.berry)) return; if (f.only === 'berry' && !weatherIs(S, 'sun') && ctx.card && ctx.card.kind === 'trigger' && u.turns % 2) return; u.item = u.usedItem; u.usedItem = null; },
+	findItem: (S, ctx) => { const u = ctx.u; if (u.item) return; const used = S.units.map((x) => x.usedItem).find(Boolean); u.item = used ? { ...used } : { id: 'oranberry', name: 'Oran Berry', berry: true, when: 'half', fx: [{ op: 'heal', pct: 0.15 }] }; },
+	repeatItem: (S, ctx) => { const it = ctx.item; if (!it || !it.fx) return; ctx.u.delayed.push({ due: ctx.u.turns + 1, id: 'struggle', fx: it.fx, tgt: [ctx.u.uid] }); },
+};
+const u_side = (ctx) => ctx.u.side;
+/** The extra damage an op adds to its card's own hit (Low Kick, Punishment, Gyro Ball, Trump Card), for target t. */
+const BONUS = {
+	dmgPerBigTarget: (S, ctx, f, t) => Math.max(0, Math.floor((t.maxHp * weight(S, t) - 40) / 10)) * f.n,
+	dmgPerCond: (S, ctx, f, t) => { const on = f.on === 'target' ? t : ctx.u; const k = arr(f.cond).reduce((a, c) => a + Math.max(0, on.c[c] || 0), 0); return Math.min(f.max || 999, k * f.n); },
+	rampPerUse: (S, ctx, f) => Math.min(f.max || 999, ((ctx.u.plays[ctx.card.id] || 1) - 1) * f.n),
+};
+const weight = (S, u) => mods(S, u, 'weightMult').reduce((m, p) => m * p.x, 1);
+
+/** Every passive mod the engine reads (pokespire_combat_test checks each one the cards use is here). */
+export const MODS = new Set(['absorb', 'berryAt', 'berryMult', 'blockDmgMult', 'blockMult', 'blockPriority', 'canFlee', 'choiceLock', 'condHalve',
+	'condMult', 'convertType', 'costMinus', 'costMod', 'countsAsAsleep', 'crit', 'dmgMult', 'drawAttacks', 'drawMod', 'extra', 'fieldTurns',
+	'foeMill', 'foeNoBerries', 'foresee', 'ignore', 'ignoreAbilities', 'ignoreBlock', 'ignoreBurnWeak', 'ignoreImmune', 'ignoreStats', 'immune',
+	'invertAura', 'invertStats', 'maxHits', 'mirrorGains', 'negateDebuff', 'noBlowAway', 'noCond', 'noContact', 'noDrawLoss', 'noHazard',
+	'noItems', 'noRecoil', 'noRedirect', 'noRestrict', 'noSecondary', 'noSteal', 'noWeather', 'noWeatherDamage', 'onlyAttackDamage',
+	'onlySuperEffective', 'oozeDrain', 'pierce', 'reflectDebuffs', 'reflectSkills', 'retain', 'statusHeals', 'suppressAbilities', 'surviveHit',
+	'takenMinus', 'takenMult', 'trap', 'untargetable', 'untrappable', 'weightMult']);
+
+// ---------------------------------------------------------------- what a page shows
+/** The state as a page shows it: each Pokemon (HP, Block, conditions, item), your hands with costs, the enemies' intents. */
+export function view(S) {
+	const unit = (u) => ({
+		uid: u.uid, side: u.side, name: u.name, species: u.species, types: u.types, hp: u.hp, maxHp: u.maxHp, block: u.block,
+		conds: Object.fromEntries(Object.entries(u.c).filter(([k, v]) => typeof v === 'number' && v !== 0 && !k.endsWith('Id'))),
+		item: u.item && u.item.name, fainted: u.fainted, gone: u.gone, energy: u.energy, ability: u.ab[0] || null,
+		draw: u.draw.length, discard: u.discard.length, exhaust: u.exhaust.length,
+		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, cost: costOf(S, u, x), why: S.phase === 'player' ? cantPlay(S, u, x) : 'not your turn' })) : undefined,
+		intent: u.intent ? intentView(S, u) : null,
+	});
+	return { phase: S.phase, round: S.round, kind: S.kind, field: S.field, units: S.units.map(unit), offer: S.offer, reward: S.reward, log: S.log.slice(-8) };
+}
+function intentView(S, u) {
+	const it = u.intent, c = CARD.get(it.id);
+	const t = it.tgt ? byUid(S, it.tgt) : null;
+	const out = { id: c.id, name: c.name, kind: c.kind, target: it.tgt, asleep: it.asleep || u.c.sleep > 0, frozen: u.c.freeze > 0 };
+	const d = fxOf(c, 'dmg')[0];
+	if (d && c.kind === 'attack') {
+		const tg = c.target === 'allEnemies' ? standing(S, 'you') : [t].filter(Boolean);
+		out.dmg = tg.map((x) => ({ uid: x.uid, n: calcHit(S, u, x, c, d.n, { preview: true }).dmg, hits: d.hits || 1 }));
+	}
+	return out;
+}
