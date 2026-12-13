@@ -1,6 +1,7 @@
 // gallery.js — THE CARD GALLERY (pokespire/cards.html): every Pokespire card, to look over before the game is built (owner,
 // 2026-12-12: "make a card for every Pokémon move & ability before we start developing the game more"). Read only.
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
+import { cardHTML } from './cardart.js';
 
 const TYPE_HEX = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d9b100', Grass: '#7ac74c', Ice: '#68c6c3', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#c9a24b', Flying: '#a98ff3', Psychic: '#f95587', Bug: '#a6b91a', Rock: '#b6a136', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#8a8ab0', Fairy: '#d685ad' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,11 +15,9 @@ for (const t of types) $('#ps-type').insertAdjacentHTML('beforeend', `<option>${
 function cardHtml(c, ability) {
 	const hex = TYPE_HEX[c.type] || '#5a6b70', kind = ability ? 'power' : c.kind;
 	const badges = [ability ? 'Ability' : '', c.from === 'curated' ? 'Hand-made' : 'By rule', c.assumed ? 'Assumed' : '', c.exhaust ? 'Exhaust' : ''].filter(Boolean);
-	return `<article class="ps-card k-${esc(kind)}${c.assumed ? ' is-assumed' : ''}" style="--tc:${hex}" data-id="${esc(c.id)}">
-		<div class="ps-cost" aria-label="Costs ${c.cost} energy">${ability ? (c.cost != null ? c.cost : '') : c.cost}</div>
-		<h3 class="ps-name">${esc(c.name)}</h3>
-		<div class="ps-line">${ability ? 'Power · innate' : `${esc(c.type)} ${esc(kind)}`}${!ability && c.target === 'allEnemies' ? ' · all enemies' : ''}</div>
-		<p class="ps-text">${esc(c.text)}</p>
+	void hex; void kind;
+	return `<article class="ps-gcard${c.assumed ? ' is-assumed' : ''}" data-id="${esc(c.id)}">
+		${cardHTML(ability ? { ...c, kind: 'power', type: c.type || 'Normal' } : c)}
 		<div class="ps-badges">${badges.map((b) => `<span class="ps-badge">${esc(b)}</span>`).join('')}</div>
 		${c.note ? `<details class="ps-note"><summary>In the game</summary><p>${esc(c.note)}</p></details>` : ''}
 	</article>`;

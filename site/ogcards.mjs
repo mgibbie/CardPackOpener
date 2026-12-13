@@ -25,6 +25,8 @@ export const CARDS = [
 		pages: ['micasurvivor/index.html', 'micasurvivor/m3d/index.html'], replay: { paths: ['/micasurvivor/'], params: ['replay'] } },
 	{ id: 'pairofpears', name: 'Pair of Pears', tagline: 'A memory card game with a shop of charms.', color: '#3d5a2a', boot: 'pairofpears',
 		pages: ['pairofpears/index.html'], replay: { paths: ['/pairofpears/'], params: ['replay'] } },
+	{ id: 'pokespire', name: 'Pokespire', tagline: 'A Pokémon deckbuilder: a card for every move.', color: '#d63a3a', boot: 'pokespire',
+		pages: ['pokespire/index.html'], replay: { paths: ['/pokespire/'], params: ['replay'] } },
 	{ id: 'scoundrel', name: 'Scoundrel', tagline: 'A dungeon crawl in a deck of cards.', color: '#6b4585', boot: 'scoundrel',
 		pages: ['scoundrel/index.html'], replay: { paths: ['/scoundrel/'], params: ['replay'] } },
 	{ id: 'pocketenhanced', name: 'Pocket Enhanced', tagline: 'Quick card battles for 2 to 4 players.', color: '#0076c2', boot: 'pocketenhanced',

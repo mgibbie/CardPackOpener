@@ -32,6 +32,7 @@
 //             list: a new game cannot be waived, and a waiver that is no longer needed fails the test until it is removed.
 export const GAMES = [
 	{ id: 'pairofpears', page: 'pairofpears/index.html', src: ['pairofpears/'], kind: 'pears', publish: 'publish-pears', replay: 'pears', bets: 'pears', lane: 'pairofpears' },   // THE REFERENCE: all rules, no waivers
+	{ id: 'pokespire', page: 'pokespire/index.html', src: ['pokespire/'], kind: 'pokespire', publish: 'publish-pokespire', replay: 'pokespire', bets: 'pokespire', lane: 'pokespire' },
 	{ id: 'rainbowpets', page: 'rainbowpets/index.html', src: ['rainbowpets/'], kind: 'rpets', publish: 'publish-rpets', replay: 'rpets', bets: 'rpets', lane: 'rainbowpets' },
 	{ id: 'shadowcircuit', page: 'shadowcircuit/index.html', src: ['shadowcircuit/', 'site/solorun.js'], kind: 'shadowcircuit', publish: 'publish-shadowcircuit', replay: 'shadowcircuit', bets: 'shadowcircuit', lane: 'shadowcircuit' },
 	{ id: 'deepvein', page: 'deepvein/index.html', src: ['deepvein/', 'site/solorun.js'], kind: 'deepvein', publish: 'publish-deepvein', replay: 'deepvein', bets: 'deepvein', lane: 'deepvein' },

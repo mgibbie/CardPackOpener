@@ -7,7 +7,7 @@
 // Two shapes come in:
 //   - a `live-friends` entry: { username, kind, matchId?, label? }
 //   - a presence row (friends / presence actions): { username, status, region }
-//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | descent:<label> | flatlands:<label> | b333ps:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
+//     where status is battling:<matchId> | card:<mode> | factory:<label> | micatro:<label> | scoundrel:<label> | pears:<label> | pokespire:<label> | descent:<label> | flatlands:<label> | b333ps:<label> | pocket:<label> | pokechess:<label> | poketactica:<label> | micasurvivor:run
 //     | micatropvp:lobby:<CODE> (a Micatro Multiplayer lobby with a free seat: JOIN, not watch) | micatropvp:full:<CODE>
 //     | micatropvp:match:<lobbyId>:<label> (a Multiplayer match: watched like a Micatro run)
 //     | roaming | visiting:<friend> (exploring the overworld: followed live, /overworld/?follow=<user>)
@@ -26,6 +26,7 @@ export function activityFromStatus(status, region) {
 	if (st === 'micasurvivor:run') return { live: true, kind: 'micasurvivor', label: micasurvivorActivityLabel(region) };
 	if (st.startsWith('scoundrel:')) return { live: true, kind: 'scoundrel', label: scoundrelActivityLabel(region || st.slice('scoundrel:'.length)) };
 	if (st.startsWith('pears:')) return { live: true, kind: 'pears', label: pearsActivityLabel(region || st.slice('pears:'.length)) };
+	if (st.startsWith('pokespire:')) return { live: true, kind: 'pokespire', label: pokespireActivityLabel(region || st.slice('pokespire:'.length)) };
 	if (st.startsWith('pocket:')) return { live: true, kind: 'pocket', label: pocketActivityLabel(region || st.slice('pocket:'.length)) };
 	if (st.startsWith('pokechess:')) return { live: true, kind: 'pokechess', label: pokechessActivityLabel(region || st.slice('pokechess:'.length)) };
 	if (st.startsWith('poketactica:')) return { live: true, kind: 'poketactica', label: poketacticaActivityLabel(region || st.slice('poketactica:'.length)) };
@@ -66,6 +67,12 @@ export function pocketActivityLabel(label) {
 export function pearsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^pair of pears\s*(·\s*)?/i, '');
 	return 'Playing Pair of Pears' + (l ? ' — ' + l : '');
+}
+
+// "Playing Pokespire — Kanto · map 3" (the label is the runner's own progress string)
+export function pokespireActivityLabel(label) {
+	const l = String(label || '').trim().replace(/^pokespire\s*(·\s*)?/i, '');
+	return 'Playing Pokespire' + (l ? ' — ' + l : '');
 }
 
 // "Playing Rainbow Pets — Turn 4 · Ann 1/3 · Bob 0/3" (the label is the runner's own progress string)
@@ -152,6 +159,7 @@ export function watchHref(f) {
 	if (kind === 'micatro') return '/micatro/?spectate=' + u;
 	if (kind === 'scoundrel') return '/scoundrel/?spectate=' + u;
 	if (kind === 'pears') return '/pairofpears/?spectate=' + u;
+	if (kind === 'pokespire') return '/pokespire/?spectate=' + u;
 	if (kind === 'pocket') return '/pocketenhanced/?spectate=' + u;
 	if (kind === 'pokechess') return '/overworld/pokechess.html?spectate=' + u;
 	if (kind === 'poketactica') return '/poketactica/?spectate=' + u;

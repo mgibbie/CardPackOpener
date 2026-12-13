@@ -25,6 +25,7 @@ import * as SOLO from '../rainbowpets/js/solo.js';
 import { ownedPets } from './rpcol.mjs';
 import * as Marblefall from '../marblefall/js/engine.js';
 import * as Pears from '../pairofpears/js/pear.js';
+import * as Pokespire from '../pokespire/js/record.js';
 import * as TacticaGoals from '../poketactica/js/goals.js';
 import * as PE from '../pocketenhanced/js/engine/engine.js';
 import { nextAction as peNextAction } from '../pocketenhanced/js/ai.js';
@@ -241,6 +242,27 @@ const pearsEarn = async ({ body, username, now, sign }) => {
 	return { run: 'run:' + seed, stars: Math.max(0, Math.floor(+S.stars) || 0), max: PEARS_MAX };
 };
 export const PEARS_MAX = 1_000_000;
+// POKESPIRE (verified): a run is its seed (the server's), its campaign ('' a random region) and what was done
+// (pokespire/js/record.js: two letters an action, its place among the moves the rules took then). The server plays it
+// again with the game's own rules, and pays what the finished run earned (the owner, 2026-12-13: about 100 a full run:
+// 2 a fight won, 10 a Gym, 10 an Elite Four member, 30 the Champion), plus 100 the first time an account becomes a
+// canon region's Champion (once an account, for ever: 'pokespire:champ:<region>').
+export const POKESPIRE_MAX = 400;
+const pokespireEarn = async ({ body, store, username, now, sign }) => {
+	const no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), campaign = String((body && body.campaign) || ''), acts = String((body && body.acts) || '');
+	if (!Pokespire.ACTS_RE.test(acts) || acts.length > Pokespire.MAX_ACTS || !Pokespire.CAMPAIGN_RE.test(campaign)) return no('that is not a record of that game');
+	const age = sign ? seedAge(sign, username, 'pokespire', seed, now) : null;
+	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	let out = null; try { out = Pokespire.replay(seed, campaign, acts); } catch (e) { out = null; }
+	if (!out || !out.done || out.n !== Pokespire.count(acts)) return no('that record does not play');
+	if (out.R.phase !== 'won' && out.R.phase !== 'lost') return no('that run is not over yet');
+	const row0 = await store.get('starpay:' + username);
+	const once = Pokespire.onceFor(out.R).filter((name) => !paidOnce(row0, name));
+	const stars = Pokespire.starsFor(out.R) + once.length * Pokespire.STARS.firstChampion;
+	return { run: 'run:' + seed, stars, max: POKESPIRE_MAX, change: (row) => { for (const name of once) if (!row.once.includes(name)) row.once = [...row.once, name]; } };
+};
 // POKETACTICA (capped). Its battles are not played again here (the figurines are on the device). Three kinds of claim:
 //   run    a battle, a Tower Defense run or a Mystery Maze run, reported with a ticket: once a ticket, at most RUN_MAX,
 //          and DAY_MAX a day from runs;
@@ -423,7 +445,7 @@ const b333psEarn = async ({ body, store, username, now, sign }) => {
 	const stars = Math.max(0, Math.min(said, B333PS.FLOOR + Math.floor(Math.max(0, age) / 60_000) * B333PS.PER_MIN, B333PS.DAY_MAX - had));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), b333ps: { d: today, n: dayOf(row, 'b333ps', today) + stars } }; } };
 };
-const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, tactica: tacticaEarn });
+const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, pokespire: pokespireEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -435,7 +457,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'tactica' && g !== 'b333ps' && g !== 'rpets') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'pokespire' && g !== 'tactica' && g !== 'b333ps' && g !== 'rpets') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);

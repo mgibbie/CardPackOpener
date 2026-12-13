@@ -17,7 +17,7 @@ import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
-import { CAMPAIGNS, DEX, FORMS, STORY } from './campaigns.js';
+import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
 export const RUN_REV = 2;   // 2: story campaigns
 export const TEAM_MAX = 3;
@@ -386,11 +386,13 @@ function endCombat(R) {
 	const type = R.fight.type;
 	if (S.phase === 'fled') { R.combat = null; R.phase = 'map'; say(R, 'Got away safely.'); return; }
 	R.stats.wins++;
+	if (type === 'e4') R.stats.e4 = (R.stats.e4 || 0) + 1;   // (stars: 10 an Elite Four member, pokespire/js/record.js)
 	for (const i of R.inCombat) levelUp(R, R.team[i], 0, !!fx(R, 'faintedLevel'));
 	const every = fx(R, 'itemfinder');
 	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }
 	if (type === 'champion') { R.combat = null; R.phase = 'won'; R.badges++; say(R, `You beat Champion ${R.region.champion}! You are the Champion of ${R.region.name}.`); return; }
-	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); R.relics.push(b); say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned the ${b.name}.`); }
+	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); if (R.campaign && BADGES[R.campaign] && BADGES[R.campaign][R.act]) b.name = BADGES[R.campaign][R.act];   // (a canon region's own badge: the Boulder Badge)
+		R.relics.push(b); say(R, `You beat Gym Leader ${R.region.gyms[R.act].leader} and earned the ${b.name}.`); }
 	R.pending = { reward: makeReward(R) };
 	if (S.reward && S.reward.none) R.pending.reward.cards = [];
 	R.combat = null;

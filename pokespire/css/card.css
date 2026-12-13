@@ -1,0 +1,43 @@
+/* A Pokespire card (pokespire/js/cardart.js cardHTML): shared by the game and the card gallery. Sized by --cw (its
+   width); everything inside is in em of cw / 10.5, so a card looks the same at any size. */
+.pc-card { --cw: 168px; position: relative; width: var(--cw); aspect-ratio: 5 / 7.2; font-size: calc(var(--cw) / 10.5); line-height: 1.12; box-sizing: border-box;
+	padding: .38em; border-radius: .8em; color: #241c12; text-shadow: none; text-align: left; overflow: hidden; isolation: isolate;
+	background: linear-gradient(155deg, var(--t3) 0%, var(--t2) 14%, var(--t1) 46%, var(--t0) 100%);
+	box-shadow: 0 .32em 0 rgba(0, 0, 0, .42), 0 .5em 1em rgba(0, 0, 0, .35), inset 0 0 0 .1em rgba(255, 255, 255, .45), inset 0 0 0 .2em rgba(0, 0, 0, .18); }
+.pc-card *, .pc-card *::before { box-sizing: border-box; }
+.pc-inner { height: 100%; display: flex; flex-direction: column; border-radius: .52em; overflow: hidden; border: .09em solid rgba(0, 0, 0, .55);
+	background: linear-gradient(180deg, #fbf5e4 0%, #f1e6c9 100%); box-shadow: inset 0 0 .6em rgba(120, 90, 40, .28); }
+.pc-head { display: flex; align-items: center; gap: .32em; padding: .22em .34em .22em .26em; color: #fff; min-height: 2em;
+	background: linear-gradient(180deg, var(--t1), var(--t0)); border-bottom: .09em solid rgba(0, 0, 0, .5); box-shadow: inset 0 .1em 0 rgba(255, 255, 255, .35); }
+.pc-cost { flex: 0 0 1.62em; width: 1.62em; height: 1.62em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.12em; color: #fff;
+	background: radial-gradient(circle at 34% 28%, #fff6b0 0%, #ffcf3a 26%, #e08a00 68%, #8a4a00 100%); border: .1em solid #4a2a00; text-shadow: 0 .08em 0 #5a3200; box-shadow: 0 .1em 0 rgba(0, 0, 0, .4); }
+.pc-cost:empty { display: none; }
+.pc-cost.cheaper { background: radial-gradient(circle at 34% 28%, #e4ffd0, #6fd45a 40%, #1f7a2a); border-color: #0d3d14; }
+.pc-cost.dearer { background: radial-gradient(circle at 34% 28%, #ffd9d0, #f0604a 40%, #8a1a10); border-color: #4a0a06; }
+.pc-name { font-size: 1.14em; line-height: 1; text-shadow: 0 .1em 0 rgba(0, 0, 0, .5); overflow: hidden; }
+.pc-art { position: relative; margin: .3em .3em .15em; border-radius: .38em; overflow: hidden; aspect-ratio: 160 / 96; flex: 0 0 auto; border: .1em solid var(--t0); box-shadow: 0 0 0 .08em rgba(255, 255, 255, .7), inset 0 0 .5em rgba(0, 0, 0, .5); background: var(--t0); }
+.pc-art .ps-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.pc-kind { position: absolute; left: 50%; bottom: .18em; transform: translateX(-50%); font-size: .68em; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: .12em .7em .1em; border-radius: 1em; white-space: nowrap;
+	background: rgba(20, 20, 26, .78); border: .1em solid rgba(255, 255, 255, .55); }
+.pc-kind i { font-style: normal; margin-right: .35em; }
+.pc-card.k-attack .pc-kind { background: rgba(150, 24, 18, .88); }
+.pc-card.k-skill .pc-kind { background: rgba(22, 74, 150, .88); }
+.pc-card.k-power .pc-kind { background: rgba(98, 34, 150, .88); }
+.pc-line { display: flex; gap: .3em; flex-wrap: wrap; padding: .12em .36em 0; font-size: .7em; }
+.pc-type { background: var(--t1); color: #fff; border-radius: .4em; padding: .06em .5em; text-shadow: 0 .08em 0 rgba(0, 0, 0, .45); border: .08em solid var(--t0); }
+.pc-cat { background: rgba(60, 44, 20, .14); border-radius: .4em; padding: .06em .5em; color: #4a3a22; }
+.pc-text { flex: 1; padding: .2em .42em .3em; font-size: .86em; line-height: 1.1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.pc-foot { font-size: .74em; padding: .16em .4em; text-align: center; background: rgba(60, 44, 20, .16); border-top: .08em solid rgba(60, 44, 20, .25); }
+/* the light: a band that sweeps across a card that is pointed at; a foil card (cost 3) shimmers all the time */
+.pc-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;
+	background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, .95) 46%, rgba(255, 240, 200, .5) 52%, transparent 64%); background-size: 260% 100%; background-position: 120% 0; }
+.pc-card:hover .pc-sheen, button:focus-visible .pc-sheen, .pad-on .pc-sheen, .pc-card.lit .pc-sheen { opacity: 1; animation: pc-sweep 1.5s ease-in-out infinite; }
+.pc-card.foil .pc-sheen { opacity: .85; mix-blend-mode: color-dodge;
+	background: linear-gradient(112deg, rgba(255, 80, 80, .0) 10%, rgba(255, 120, 200, .34) 28%, rgba(120, 200, 255, .38) 44%, rgba(140, 255, 170, .34) 58%, rgba(255, 240, 120, .34) 72%, rgba(255, 80, 80, 0) 90%);
+	background-size: 300% 100%; animation: pc-sweep 4.5s linear infinite; }
+.pc-card.foil { box-shadow: 0 .32em 0 rgba(0, 0, 0, .42), 0 0 .9em color-mix(in srgb, var(--t2) 70%, transparent), inset 0 0 0 .1em rgba(255, 255, 255, .7), inset 0 0 0 .2em rgba(255, 215, 90, .55); }
+@keyframes pc-sweep { 0% { background-position: 130% 0; } 100% { background-position: -40% 0; } }
+/* the picture breathes a little when the card is pointed at */
+.pc-card:hover .ps-art-fig, button:focus-visible .ps-art-fig, .pc-card.lit .ps-art-fig { animation: pc-fig 1.6s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+@keyframes pc-fig { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pc-sheen, .ps-art-fig { animation: none !important; } }

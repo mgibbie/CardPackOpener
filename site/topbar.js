@@ -14,7 +14,7 @@
 // All server calls go through the existing /api/mp backend via mpmode.js, using
 // the same action signatures the Overworld already uses, so the flow is proven.
 import * as MP from '/battlecards/mpmode.js';
-import { watchHref, joinHref, micatroActivityLabel, scoundrelActivityLabel, pearsActivityLabel, pocketActivityLabel, pokechessActivityLabel, poketacticaActivityLabel, rpetsActivityLabel, shadowcircuitActivityLabel, deepveinActivityLabel, bubblebopActivityLabel, loadedActivityLabel, inkwellActivityLabel, marblefallActivityLabel, descentActivityLabel, flatlandsActivityLabel, b333psActivityLabel } from '/site/livewatch.js';
+import { watchHref, joinHref, micatroActivityLabel, scoundrelActivityLabel, pearsActivityLabel, pokespireActivityLabel, pocketActivityLabel, pokechessActivityLabel, poketacticaActivityLabel, rpetsActivityLabel, shadowcircuitActivityLabel, deepveinActivityLabel, bubblebopActivityLabel, loadedActivityLabel, inkwellActivityLabel, marblefallActivityLabel, descentActivityLabel, flatlandsActivityLabel, b333psActivityLabel } from '/site/livewatch.js';
 // the Games switcher (controls sweep B2): ` / hold Esc / Start+Select, and the ⚙️ below
 // ([data-mp-switcher]) open it on every page that loads this bar
 import '/site/switcher.js';
@@ -706,6 +706,7 @@ async function addFriend(raw) {
 //   micatro:<label>    → a Micatro run (spectate on /micatro/); routing: site/livewatch.js
 //   scoundrel:<label>  → a Scoundrel run (spectate on /scoundrel/?spectate=)
 //   pears:<label>      → a Pair of Pears run (spectate on /pairofpears/?spectate=)
+//   pokespire:<label>  → a Pokespire run (spectate on /pokespire/?spectate=)
 //   pocket:<label>     → a Pocket Enhanced match (spectate on /pocketenhanced/?spectate=)
 //   poketactica:<label> → a Poketactica battle (spectate on /poketactica/?spectate=)
 //   rpets:<label>      → a Rainbow Pets match (spectate on /rainbowpets/?spectate=)
@@ -732,6 +733,7 @@ function friendActivity(f) {
 	if (st === 'micasurvivor:run') return { live: true, kind: 'micasurvivor', label: 'in a MicaSurvivor run' + (f.region && !/^micasurvivor$/i.test(f.region) ? ' · ' + f.region : '') };
 	if (st.startsWith('scoundrel:')) return { live: true, kind: 'scoundrel', label: scoundrelActivityLabel(f.region || st.slice('scoundrel:'.length)) };
 	if (st.startsWith('pears:')) return { live: true, kind: 'pears', label: pearsActivityLabel(f.region || st.slice('pears:'.length)) };
+	if (st.startsWith('pokespire:')) return { live: true, kind: 'pokespire', label: pokespireActivityLabel(f.region || st.slice('pokespire:'.length)) };
 	if (st.startsWith('pocket:')) return { live: true, kind: 'pocket', label: pocketActivityLabel(f.region || st.slice('pocket:'.length)) };
 	if (st.startsWith('pokechess:')) return { live: true, kind: 'pokechess', label: pokechessActivityLabel(f.region || st.slice('pokechess:'.length)) };
 	if (st.startsWith('poketactica:')) return { live: true, kind: 'poketactica', label: poketacticaActivityLabel(f.region || st.slice('poketactica:'.length)) };
@@ -1082,6 +1084,7 @@ function analyticsLabel() {
 	if (p.includes('/micatro')) return q.has('spectate') ? 'micatro:spectate' : 'micatro';
 	if (p.includes('/scoundrel')) return q.has('spectate') ? 'scoundrel:spectate' : 'scoundrel';
 	if (p.includes('/pairofpears')) return q.has('spectate') ? 'pears:spectate' : 'pears';
+	if (p.includes('/pokespire')) return q.has('spectate') ? 'pokespire:spectate' : q.has('replay') ? 'pokespire:replay' : 'pokespire';
 	if (p.includes('/rainbowpets')) return q.has('spectate') ? 'rpets:spectate' : q.has('replay') ? 'rpets:replay' : 'rpets';
 	if (p.includes('/shadowcircuit')) return q.has('spectate') ? 'shadowcircuit:spectate' : q.has('replay') ? 'shadowcircuit:replay' : 'shadowcircuit';
 	if (p.includes('/deepvein')) return q.has('spectate') ? 'deepvein:spectate' : q.has('replay') ? 'deepvein:replay' : 'deepvein';

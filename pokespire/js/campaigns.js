@@ -131,3 +131,16 @@ export const CAMPAIGN_IDS = Object.keys(CAMPAIGNS);
  * maps 2, 4 and 7, the villain team's grunts on maps 3 and 5, and its boss on map 6.
  */
 export const STORY = [null, 'rival', 'villain', 'rival', 'villain', 'boss', 'rival', null];
+
+/** Each region's badges, in its Gyms' order (Alola's trials give Z-Crystals). The run names its badge relics by these. */
+export const BADGES = {
+	kanto: ['Boulder', 'Cascade', 'Thunder', 'Rainbow', 'Soul', 'Marsh', 'Volcano', 'Earth'].map((b) => b + ' Badge'),
+	johto: ['Zephyr', 'Hive', 'Plain', 'Fog', 'Storm', 'Mineral', 'Glacier', 'Rising'].map((b) => b + ' Badge'),
+	hoenn: ['Stone', 'Knuckle', 'Dynamo', 'Heat', 'Balance', 'Feather', 'Mind', 'Rain'].map((b) => b + ' Badge'),
+	sinnoh: ['Coal', 'Forest', 'Cobble', 'Fen', 'Relic', 'Mine', 'Icicle', 'Beacon'].map((b) => b + ' Badge'),
+	unova: ['Trio', 'Basic', 'Insect', 'Bolt', 'Quake', 'Jet', 'Freeze', 'Legend'].map((b) => b + ' Badge'),
+	kalos: ['Bug', 'Cliff', 'Rumble', 'Plant', 'Voltage', 'Fairy', 'Psychic', 'Iceberg'].map((b) => b + ' Badge'),
+	alola: ['Normalium Z', 'Fightinium Z', 'Waterium Z', 'Firium Z', 'Grassium Z', 'Rockium Z', 'Electrium Z', 'Ghostium Z'],
+	galar: ['Grass', 'Water', 'Fire', 'Fighting', 'Fairy', 'Ice', 'Dark', 'Dragon'].map((b) => b + ' Badge'),
+	paldea: ['Bug', 'Grass', 'Electric', 'Water', 'Normal', 'Ghost', 'Psychic', 'Ice'].map((b) => b + ' Badge'),
+};
