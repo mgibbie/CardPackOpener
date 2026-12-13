@@ -41,7 +41,7 @@ export const AB_ONHIT = {
 	windpower: { charge: true, anyHit: true, wind: true },
 	seedsower: { terrain: 'grassy', anyHit: true },
 	angershell: { selfMulti: { atk: 1, spa: 1, spe: 1, def: -1, spd: -1 }, anyHit: true, halfHp: true },
-	grasspelt: {}, // no on-hit component; its Defense boost lives in statOf
+	grasspelt: {}, // no on-hit component; its Defense x1.5 in Grassy Terrain is in battle.js's damage (beside Marvel Scale)
 	// Radical Ransei's custom abilities (the design wiki's text; all were inert, owner 2026-11-20)
 	infuriate: { self: ['atk', 1], anyHit: true, cat: 'Physical' },
 };
