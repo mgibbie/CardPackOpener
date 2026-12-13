@@ -30,6 +30,7 @@ for (const id of Object.keys(BATTLE).sort()) {
 	const ab = (ABIL[id] || []).filter((a) => ABCARD.has(a));
 	if (ab.length) s.a = ab;
 	if (b.num != null) s.d = b.num;
+	if (x.catch != null) s.c = x.catch;
 	if (b.sprite) s.p = b.sprite;
 	const ev = (x.evos || []).filter((e) => e && e.target && BATTLE[e.target]).map((e) => [e.target, e.type, e.param ?? null]);
 	if (ev.length) s.e = ev;
@@ -37,7 +38,7 @@ for (const id of Object.keys(BATTLE).sort()) {
 }
 const out = `// pokespire/js/species.js — WRITTEN BY tools/pokespire_gen_species.mjs (do not edit by hand): every species of the
 // game with its level-up moves and levels (l: [level, move, level, move, ...]), its other learnable moves (o: TM, tutor,
-// egg), its abilities (a), types (t), dex number (d), sprite (p) and evolutions (e: [target, how, param]). Moves are
+// egg), its abilities (a), types (t), dex number (d), catch rate (c: 3 for a legendary, 255 for a Caterpie), sprite (p) and evolutions (e: [target, how, param]). Moves are
 // indices into MOVE_IDS.
 export const MOVE_IDS = ${JSON.stringify(MOVE_IDS)};
 export const SPECIES = ${JSON.stringify(species)};

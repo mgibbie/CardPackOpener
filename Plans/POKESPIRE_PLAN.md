@@ -55,6 +55,20 @@ moves and abilities.
 | Starter deck | A **set** deck, only when you start as a Pokémon or catch it: **the 4 moves it would know at that level, with copies of the attacks and a Block card, 10 cards**. Every one of a species starts the same; the deck grows from rewards. |
 | Engine rules (section 4) | **Kept** as built. |
 
+### Fifth round of rulings (2026-12-13, the run)
+
+| Question | Ruling |
+|---|---|
+| The main game | The owner: "a series of randomly generated node maps that mirrors the slay the spire experience", **set in a randomly generated region** like a Kanto or Hoenn. |
+| Story campaigns | **Separately**, a story campaign for each canon region, where the enemies are **only that region's Pokémon** (stage 4). |
+| A run's length | **4 maps**: 3, each ending at a Gym Leader, then **the League** (the Elite Four, then the Champion). |
+| Catching | **Both**: after beating a wild Pokémon you may catch it instead of taking a card, and tall-grass nodes let you catch 1 of 3. Up to 3 Pokémon. |
+| Your first Pokémon | **1 of 3 random** first stages of different types. |
+| The species | A random region may hold **all 1,778** of the game's species, the fan-made ones too. |
+| Money | **Poké Dollars that exist only inside a run** (won in fights, spent at Marts, gone when the run ends). Stars stay the account's only currency. |
+| Held items | **Berries and the classic held items** (about 40; Pokespire's list, the owner may correct it). |
+| Relics | The owner: "Badges & Key Items can be like Relics": kept for the whole run and always on. |
+
 ## 3. Stage 0: the cards
 
 Each card is made by `tools/pokespire_gen_cards.mjs` from:
@@ -205,13 +219,92 @@ enemies at its own level, played by a plain player (`pokespire/js/autoplay.js`, 
 A boss is meant to need a deck the run has grown. The few normal fights lost are mostly type immunities (a Normal-only
 deck against a Ghost); the map (stage 3) can keep those from a run's first fights.
 
-## 6. Later stages
+## 6. Stage 3: the run (`pokespire/js/run.js`, built 2026-12-13)
+
+Pure and seeded like the combat: `newRun({ seed })`, `legalRun(R)`, `actRun(R, action)`, `viewRun(R)`. A replay is the seed plus
+the actions. `overworld/tests/pokespire_run_test.mjs` checks it, including 24 whole runs played by a plain player.
+
+**The region.** Each run makes one: a name, 3 towns, 3 Gym Leaders of 3 different types, an Elite Four of 4 more types and a
+Champion. Its Pokémon are 60 random evolution lines (no legendaries in the wild). On map 1 the wild Pokémon are first
+stages, on map 2 up to second stages, on map 3 any, and in the League final stages.
+
+**The maps** (as in the genre): 15 floors, 7 columns, 6 paths that never cross, then the Gym.
+- Floor 1 is fights; floor 9 is treasure; floor 15 is a Pokémon Center.
+- Elsewhere: fight 45%, event 20%, elite 10%, Pokémon Center 10%, tall grass 9%, Poké Mart 6%.
+- No elite or Pokémon Center before floor 6, and no two elites, Centers, Marts or grass nodes in a row.
+- The League is a fixed line: a Mart or a Center, then each of the Elite Four with a Center between, then the Champion.
+
+**Levels.** Enemies go from level 5 to 16 on map 1, 16 to 30 on map 2, 30 to 44 on map 3 and 46 to 52 in the League.
+Each of your Pokémon gains a level for each fight it wins, up to its map's last level. At its level a Pokémon evolves,
+keeping its deck and its ability.
+
+**The fights.**
+
+| Node | Enemies |
+|---|---|
+| Fight | 1 wild Pokémon (from map 2, sometimes 2). A run's first fights never pick one your whole team can't hurt. |
+| Elite | An Ace Trainer's strong Pokémon, 2 levels up. |
+| Gym | The Leader's type: a boss (map 2 adds a partner, map 3 an elite partner). |
+| Elite Four | 2 elites of the member's type. |
+| Champion | A boss and an elite. |
+
+**After a win** you get Poké Dollars (fight $10-20, elite $25-35, Gym $90-110), and you choose:
+- 1 of 3 cards, each for one of your Pokémon (from its moveset; elites and Gyms favour costlier cards);
+- or, after a wild fight, **catching** the Pokémon you beat (it joins with its set starter deck);
+- elites and Gyms also drop an item.
+
+After a Gym the whole team is healed and the next map begins. Losing every Pokémon ends the run. A team of 3 must release
+one to catch another.
+
+**The other nodes.**
+- **Pokémon Center:** heal every Pokémon 30% (reviving the fainted), or one forgets a card.
+- **Poké Mart:** 5 cards ($40 / $50 / $75 / $110 by cost), 3 held items, a key item, and forgetting a card ($75, +$25 each time).
+- **Tall grass:** catch 1 of 3 wild Pokémon.
+- **Treasure:** a key item (or a held item once you have them all) and $20-40.
+- **Events:** a Move Tutor (a TM or tutor move), the Day Care (+2 levels), a berry tree, a hot spring (heal 20%), an
+  ambush (a wild fight for more money), a lost item, a Rare Candy.
+
+**Held items** (`pokespire/js/items.js`, 48). Each Pokémon holds one; the rest wait in the bag and can be swapped outside
+fights. A berry is eaten and gone; any other item comes back after a fight even if knocked off. Their effects use the
+ability cards' words, in play while held (Embargo, Magic Room and Klutz turn them off).
+- **Berries:** Oran, Sitrus, Lum, Cheri, Chesto, Pecha, Rawst, Aspear, Liechi, Ganlon, Salac.
+- **Held items:** Leftovers, Choice Band / Specs / Scarf, Life Orb, Expert Belt, Muscle Band, Wise Glasses, Focus Sash,
+  Rocky Helmet, Assault Vest, Quick Claw, King's Rock, Scope Lens, Bright Powder, Mental Herb, Covert Cloak, Safety
+  Goggles, Air Balloon.
+- **The 18 type boosters** (Charcoal and the rest): their type's attacks deal 20% more.
+
+**Badges and key items, the relics** (`pokespire/js/relics.js`). Kept for the whole run, never held, never used up; each is in
+play on every one of your Pokémon in every fight, or changes the run itself.
+- **A badge** for each Gym, named by its type (Cinder Badge, Tide Badge, ...: Pokespire's own names): your attacks of that
+  type deal 20% more, and attacks of that type deal 20% less to you.
+- **Key items** (12): treasure holds one while any are left, an elite drops one a third of the time, and each Poké Mart sells
+  one ($180).
+
+| Key item | What it does |
+|---|---|
+| Amulet Coin | Win 50% more Poké Dollars from fights. |
+| Exp. Share | Your fainted Pokémon gain levels from a win too. |
+| Shiny Charm | Card rewards offer 4 cards instead of 3. |
+| Poké Radar | Tall grass shows 4 Pokémon instead of 3. |
+| Itemfinder | Every third fight you win, find a berry. |
+| Berry Pouch | A berry eaten in a fight is back afterwards. |
+| Coin Case | Everything at a Poké Mart costs 20% less. |
+| Town Map | Pokémon Centers heal 50% instead of 30%. |
+| Poké Flute | Your Pokémon can't fall Asleep. |
+| Silph Scope | At the start of a fight, every enemy is Identified (it loses its type immunities). |
+| Running Shoes | Draw 1 more card on the first turn of each fight. |
+| Bicycle | Gain 1 more energy on the first turn of each fight. |
+
+A plain player (`chooseRun` in `pokespire/js/autoplay.js`) wins about a quarter of its runs. Most of its losses come on
+map 2, the first map with two wild Pokémon at once.
+
+## 7. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
-3. The run: a node map (fights, elites, rests, shops, events, a boss), rewards, and up to 3 Pokémon.
-4. Regions as campaigns.
-5. The house rules (`Plans/NEW_GAME_RULES.md`):
+3. ~~The run~~ (stage 3, section 6).
+4. The canon regions' story campaigns: only that region's Pokémon (fifth round of rulings).
+5. The page and the house rules (`Plans/NEW_GAME_RULES.md`):
    - the Balatro/Micatro look and sounds;
    - keyboard, controller and touch;
    - stars on the account;
