@@ -27,6 +27,20 @@ moves and abilities.
 | Movesets | Everything a Pokémon learns: level-up, TM, tutor and egg moves. |
 | Conditions | Merged with the deckbuilder's. Stat changes become Strength / Dexterity / Weak / Vulnerable / Frail; Pokémon statuses, weather, terrain and hazards stay their own. |
 
+### Second round of rulings (2026-12-12, after the cards were made)
+
+| Question | Ruling |
+|---|---|
+| Your team in battle | **All of your Pokémon fight at once**, side by side (1 at the start of a run, up to 3), **each with its own deck, its own hand and its own 3 energy** a turn, and its own HP. Partner moves and team abilities help your other Pokémon directly. |
+| Enemy targets | **Each enemy intent names which of your Pokémon it will hit.** Follow Me / Rage Powder-style cards redirect it. |
+| Held items | **Yes.** Each Pokémon holds one item, found on the map (berries are used up, other items stay). The item moves and abilities work as in Pokémon. |
+| One-hit KO / halving | Kept as made. KO moves never finish elites or bosses (they deal 12); halving moves Exhaust. |
+| Self-fainting cards | Final Gambit, Memento, Explosion and the like **can't be played while that Pokémon is your last one standing**. With 2-3, they work, and the fainted one is out until healed. |
+| Escapes | Teleport, Roar, Whirlwind, Emergency Exit, Wimp Out and Run Away end a normal fight (or send one enemy away) **with no reward** for it. They never work on elites or bosses. |
+| Drawback and dud cards | **Each gets an upside** (Slow Start, Truant, Defeatist, Klutz, Stall, Splash, Celebrate, Hold Hands, Heavy Metal, Light Metal, Illuminate, and the near-blanks Stalwart and Propeller Tail). |
+| Sketch | **Permanent**: it Exhausts and adds a copy of the enemy's last card to your deck for the rest of the run. |
+| Grass Pelt | A bug in the overworld game (it did nothing): fixed there (PR 1875). |
+
 ## 3. Stage 0: the cards
 
 Each card is made by `tools/pokespire_gen_cards.mjs` from:

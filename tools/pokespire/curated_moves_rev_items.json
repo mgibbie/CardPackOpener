@@ -1,0 +1,98 @@
+{
+  "thief": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "stealItem" }],
+    "text": "Deal 9 damage. If you hold no item, take the target's.",
+    "note": "CHANGED (owner 2026-12-12: held items exist): steals the held ITEM again, as battle.js fx.steal does (60 power: 1 energy, 9), instead of a buff. THE ITEM VOCABULARY (one for every item card). Each of your Pokémon holds one item, enemies may too; BERRIES are used up when eaten, other items stay. Berries fire on the game's thresholds (checkBerry): healing berries at half HP, pinch berries at a quarter, status berries when the status lands. Items move only for the combat: afterwards every item of yours goes back to the Pokémon that held it (a used-up berry stays used up); an item you took from an ENEMY is yours to keep (the game: a wild thief keeps what it took). OPS: stealItem {to?: target (default) | source}: if you hold none, take that monster's item. swapItem: trade items with the target. removeItem {to?}: knock its item away for the rest of the combat. giveItem {to}: hand your item to one that holds none. useItem {who: self | all}: use the held item's effect now (a berry is eaten). spendItem: your item is used up WITHOUT its effect. flingItem {n, heavy}: throw your item (see Fling). restoreItem {only?}: your last used-up item comes back (if you hold none). findItem {pick} and revealItems: see the ability file. CONDITIONS: requires {item: true | 'berry'} (the card can't be played without one); if {targetHasItem}, {hasItem: false}, {item: 'berry'}; cond embargo; field magicroom. TRIGGERS: itemUsed (its holder used its item's effect: a berry eaten), itemLost (its item left it: used up, thrown, stolen, knocked off or given). MODS: noItems (its item does nothing), noSteal (its item can't be taken, swapped, knocked off or melted). Sticky Hold, Embargo and Magic Room stop stealItem / swapItem / removeItem / giveItem."
+  },
+  "covet": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 9 }, { "op": "stealItem" }],
+    "text": "Deal 9 damage. If you hold no item, take the target's.",
+    "note": "CHANGED: steals the held item, as in battle.js (Covet = Thief, 60 power; Fairy instead of Dark). Was 'take 1 buff' while Pokespire had no items. Item words: see Thief."
+  },
+  "trick": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "swapItem" }],
+    "text": "Swap held items with the target.",
+    "note": "CHANGED: a real item swap, as movefx.js itemSwap (fails on Sticky Hold, under Embargo / Magic Room, or when neither holds one). Was 'move a debuff, take a buff' while there were no items. Hand an enemy a bad item (an Iron Ball, a Choice item, a Flame Orb) and take its good one. Item words: see Thief."
+  },
+  "switcheroo": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "swapItem" }],
+    "text": "Swap held items with the target.",
+    "note": "CHANGED: the same as Trick (battle.js itemSwap; Dark instead of Psychic). The Exhaust is gone: a second swap only trades back, so it needs no limit. Item words: see Thief."
+  },
+  "bestow": {
+    "kind": "skill", "cost": 0, "target": "any",
+    "fx": [{ "op": "giveItem", "to": "target" }],
+    "text": "Give your held item to an enemy or another of your Pokémon that holds none.",
+    "note": "CHANGED: hands over the held item, as battle.js fx.itemGive (the target must be empty-handed). Was 'move a debuff' while there were no items. To an ally it passes a useful item across the team; to an enemy it dumps a bad one. NEW TARGET any: an enemy or another of your Pokémon. Item words: see Thief."
+  },
+  "knockoff": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "dmg", "n": 11 }, { "op": "dmg", "n": 5, "if": { "targetHasItem": true } }, { "op": "removeItem" }],
+    "text": "Deal 11 damage, +5 if the target holds an item. Knock its item away for this combat.",
+    "note": "KEPT (words tidied): battle.js 65 power, 97 with an item (2 energy: 11, 16), then the item is knocked off (not through Sticky Hold). Item words: see Thief."
+  },
+  "fling": {
+    "kind": "attack", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "requires", "item": true }, { "op": "flingItem", "n": 6, "heavy": 15 }],
+    "text": "Throw your held item: deal 6 damage, 15 if it's heavy (an Iron Ball, a Plate, a hard stone). Its effect hits the target. It's gone for this combat.",
+    "note": "CHANGED: throws the held item, as battle.js (it fails empty-handed or under Klutz; the item is spent). Was 'discard a card'. Damage by item, as the owner asked: most items have Fling power 30-60 (6), heavy ones 90-130 (15). As in Pokémon the item's effect lands on the target: a berry's, a Flame Orb's Burn, a Toxic Orb's Badly Poisoned, a King's Rock's Flinch, a Light Ball's Paralysis. NEW OP flingItem {n, heavy}: deal n (heavy for a heavy item), apply the item's effect to the target, then the item is gone until the combat ends (a berry is used up). Item words: see Thief."
+  },
+  "naturalgift": {
+    "kind": "attack", "cost": 2, "target": "enemy",
+    "fx": [{ "op": "requires", "item": "berry" }, { "op": "dmg", "n": 14, "type": "berry" }, { "op": "spendItem" }],
+    "text": "Needs a held berry. Deal 14 damage of your berry's type. The berry is used up.",
+    "note": "CHANGED: uses the real berry, as battle.js (80 power: 2 energy, 14; the type comes from NATURAL_GIFT in rules/status.js; it fails without a berry or under Klutz). Was a plain Exhaust card while there were no berries. dmg field type 'berry': the damage takes the held berry's type. spendItem: the berry's own effect does not happen. Item words: see Thief."
+  },
+  "teatime": {
+    "kind": "skill", "cost": 0, "target": "self",
+    "fx": [{ "op": "useItem", "who": "all", "item": "berry" }],
+    "text": "ALL Pokémon, yours and the enemies', eat their held berries now.",
+    "note": "CHANGED: everyone eats their berry, as battle.js fx.teatime (EVERY battler holding a berry eats it). Was 'heal; enemies heal less' while there were no berries. Cost 0: it does nothing for you without berries, and it is the cheap way to fire your itemUsed abilities (Cheek Pouch, Cud Chew, Harvest's regrowth). Unnerve / As One stop the enemies' part. useItem {who: all, item: berry}. Item words: see Thief."
+  },
+  "recycle": {
+    "kind": "skill", "cost": 1, "target": "self", "exhaust": true,
+    "fx": [{ "op": "restoreItem" }],
+    "text": "Your last used-up held item comes back. Exhaust.",
+    "note": "CHANGED: restores the item, as battle.js fx.recycle (the user's used-up item; fails while it holds one or never used one). Was 'return an Exhausted card'. Exhaust so a berry can't be eaten again every turn (Harvest already regrows berries). Item words: see Thief."
+  },
+  "corrosivegas": {
+    "kind": "skill", "cost": 1, "target": "allEnemies",
+    "fx": [{ "op": "removeItem", "to": "allEnemies" }],
+    "text": "ALL enemies' held items melt for this combat.",
+    "note": "CHANGED: melts held items, as battle.js (not through Sticky Hold). Was 'remove 2 buffs'. The game melts its one target's item; Pokémon melts everyone's around it, so the card takes every enemy's and spares your own Pokémon. removeItem to allEnemies. Item words: see Thief."
+  },
+  "embargo": {
+    "kind": "skill", "cost": 1, "target": "enemy",
+    "fx": [{ "op": "apply", "cond": "embargo", "n": 5, "to": "target" }],
+    "text": "Apply 5 Embargo: for 5 turns its held item does nothing and it can't use, take or be given one.",
+    "note": "CHANGED (meaning of the condition): battle.js embargoTurns = 5 silences the target's item (itemFx returns null). The condition embargo N was 'can't gain buffs' while there were no items; now it is the item lock, as in Pokémon. Item words: see Thief."
+  },
+  "magicroom": {
+    "kind": "skill", "cost": 1, "target": "self",
+    "fx": [{ "op": "field", "f": "magicroom", "turns": 5 }],
+    "text": "Magic Room for 5 turns: all held items do nothing, yours and the enemies'.",
+    "note": "KEPT: battle.js fieldFx magicRoom silences every item (the itemFx gate); now that items exist it means what it says. Items can't move under it either. Item words: see Thief."
+  },
+  "splash": {
+    "kind": "skill", "cost": 0, "target": "self", "exhaust": true,
+    "fx": [{ "op": "gain", "cond": "strength", "n": 1 }, { "op": "draw", "n": 1 }],
+    "text": "Splash! Nothing happens... but you feel pumped. Gain 1 Strength. Draw 1 card. Exhaust.",
+    "note": "CHANGED (owner: give each dud an upside): was a blank card. battle.js only says 'But nothing happened!'; the upside is Pokémon's own Z-Splash (Attack up), kept small: 1 Strength and it replaces itself. Charming, free, and never a dead draw."
+  },
+  "celebrate": {
+    "kind": "skill", "cost": 0, "target": "self", "exhaust": true,
+    "fx": [{ "op": "gain", "cond": "strength", "n": 1 }, { "op": "gain", "cond": "dexterity", "n": 1 }],
+    "text": "Congratulations! Gain 1 Strength and 1 Dexterity. Exhaust.",
+    "note": "CHANGED (owner: give each dud an upside): was 'draw 1' (assumed). battle.js festMsg only says 'Congratulations!'; the upside is Pokémon's Z-Celebrate (every stat up), as 1 Strength and 1 Dexterity."
+  },
+  "holdhands": {
+    "kind": "skill", "cost": 0, "target": "ally", "exhaust": true,
+    "fx": [{ "op": "draw", "n": 1 }, { "op": "block", "n": 3 }, { "op": "draw", "n": 1, "to": "target" }, { "op": "block", "n": 3, "to": "target" }],
+    "text": "Hold hands with another of your Pokémon: you each draw 1 card and gain 3 Block. Exhaust.",
+    "note": "CHANGED (owner: give each dud an upside): was a blank card. battle.js festMsg is a festive line; in Pokémon it needs an ally, and Pokespire's team now fights side by side, so it helps both (Z-Hold Hands raises every stat). With no other Pokémon in the fight only your half happens. NEW TARGET ally: another of your Pokémon in the fight; draw / block with to: target act on that ally's own hand and Block."
+  }
+}
