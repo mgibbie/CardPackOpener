@@ -16,7 +16,8 @@
 //   * a NEWSPAPER (in the deck) is played on any player's turn, onto a Pet about to be splatted: the throw is stopped and
 //     the thrown card scrapped (the free throw is used up).
 //   * win: 3 of your Pets on the Canvas at once, or every Rival out. A painter is out when every Pet of theirs is wiped
-//     out, or (rules rev 8, the maker) when none of their Pets is in play and they have no Extra Pet to bring in.
+//     out, or (rules rev 8, the maker; from rev 9 when they start a turn) when none of their Pets is in play and they have no
+//     Extra Pet to bring in.
 //
 // WHERE THE RULEBOOK IS SILENT, these are this engine's choices (MIX and the rest are exported so a page can say them):
 //   * mixing: the same color is itself; two PRIMARIES make the secondary between them (R+Y = O, Y+B = G, R+B = P). A
@@ -68,7 +69,11 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   play (none showing on their Palette or the Canvas) and no Extra Pet to bring in is OUT, at once (the owner: Extra Pets
 //   keep you in; it takes effect the moment it happens). In Tag-Team the team is out when neither partner has one. A Pet
 //   hidden by its own Hide Away is not counted as covered (this engine's reading: a power of yours never puts you out).
-export const RP_RULES_REV = 8;
+// 9 (2026-12-12, the owner: "You lose when you start a turn with no pets in play or extra pets"): the rev 8 rule is checked
+//   when a painter STARTS A TURN, not the moment it happens, so a covered Pet uncovered before that turn (the Pet on top
+//   moved away or was wiped out) keeps its painter in. In Tag-Team, when a partner starts a turn and neither partner has a
+//   Pet in play or an Extra Pet, the team is out. A match begun on rev 8 checks at once, as it did.
+export const RP_RULES_REV = 9;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -251,6 +256,17 @@ function startTurn(S) {
 		if (S.pw.ward && S.pw.ward[P.seat]) { delete S.pw.ward[P.seat]; if (!Object.keys(S.pw.ward).length) delete S.pw.ward; }   // (Flutter By: until its owner's next turn)
 	}
 	if (S.opts.tempWipe && P.wiped.length) { for (const u of P.wiped) P.extra.push(u); ev(S, { t: 'healall', seat: P.seat, n: P.wiped.length }); P.wiped = []; }
+	// (rules rev 9, the owner: "You lose when you start a turn with no pets in play or extra pets")
+	if (S.rev >= 9 && !S.over) {
+		const side = S.teams ? sideOf(S, P.seat) : [P.seat];
+		if (side.every((s) => noPetsInPlay(S, s))) {
+			if (!S.teams) { knockOut(S, P, 'covered'); return; }
+			for (const s of side) { const Q = P_(S, s); if (!Q.out) { Q.out = true; ev(S, { t: 'out', seat: s, why: 'covered' }); } }
+			const live = S.teams.filter((sd) => sideLive(S, sd));
+			if (live.length === 1) finish(S, live[0].find((s) => !P_(S, s).out), 'covered'); else endTurn(S);
+			return;
+		}
+	}
 	if (P.deck.length) { P.hand.push(P.deck.pop()); ev(S, { t: 'draw', seat: P.seat }); }
 	else if (S.opts.deckOut) { knockOut(S, P, 'deck'); return; }
 	ev(S, { t: 'turn', seat: P.seat, turn: S.turn });
@@ -314,7 +330,7 @@ function checkWin(S) {
 		let why = 'wipe';
 		for (const sd of S.teams) {
 			if (!sideLive(S, sd)) continue;
-			const w = !sideAlive(S, sd[0]).length ? 'wipe' : sd.every((s) => noPetsInPlay(S, s)) ? 'covered' : null;   // (rev 8: neither partner has a Pet in play)
+			const w = !sideAlive(S, sd[0]).length ? 'wipe' : S.rev === 8 && sd.every((s) => noPetsInPlay(S, s)) ? 'covered' : null;   // (rev 8 only, at once: neither partner has a Pet in play; from rev 9 at a turn's start)
 			if (w) { why = w; for (const s of sd) { const P = P_(S, s); if (!P.out) { P.out = true; ev(S, { t: 'out', seat: s, why: w }); } } }
 		}
 		const live = S.teams.filter((sd) => sideLive(S, sd));
@@ -324,7 +340,7 @@ function checkWin(S) {
 	}
 	for (const P of S.players) {
 		if (!P.out && !alivePets(S, P.seat).length) knockOut(S, P, 'wipe');
-		else if (!P.out && noPetsInPlay(S, P.seat)) knockOut(S, P, 'covered');
+		else if (!P.out && S.rev === 8 && noPetsInPlay(S, P.seat)) knockOut(S, P, 'covered');   // (rev 8 only, at once; from rev 9 at a turn's start: startTurn)
 		if (S.over) return;
 	}
 }
