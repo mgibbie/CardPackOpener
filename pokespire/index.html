@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- first, before any game code reads storage: per-account local data (site/account_silo.js) -->
+<script src="/site/account_silo.js"></script>
+	<title>Pokespire — Magepunk</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="mp-topbar" content="compact">
+	<meta name="description" content="Pokespire — a Pokémon deckbuilder roguelike: climb a region's node maps with a team of up to 3, each with its own deck from its real moveset, beat its Gyms and its League. Random regions, and a story campaign for every canon region.">
+	<link rel="canonical" href="https://www.michaelgibalerio.com/pokespire/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Magepunk">
+	<meta property="og:title" content="Pokespire — Magepunk">
+	<meta property="og:description" content="A Pokémon deckbuilder roguelike: a card for every move, a deck for every Pokémon, and a region to conquer.">
+	<meta property="og:url" content="https://www.michaelgibalerio.com/pokespire/">
+	<meta name="theme-color" content="#2a4a40">
+	<link rel="preload" href="../micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+	<!-- Micatro's look (the kit: palette, buttons, panels, modals, the pad reticle), then Pokespire's own -->
+	<link rel="stylesheet" href="../micatro/css/micatro.css">
+	<link rel="stylesheet" href="css/pokespire.css">
+</head>
+<body>
+	<div id="viewport">
+		<div id="stage" class="landscape"></div>
+	</div>
+	<div class="loading" id="boot-loading">Pokespire…</div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Pokespire needs JavaScript.</p></noscript>
+	<script type="module" src="js/main.js"></script>
+	<script type="module" src="/site/topbar.js"></script>
+	<script type="module" src="/site/zoomfix.js"></script> <!-- iPhone: no stuck zoom -->
+</body>
+</html>

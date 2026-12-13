@@ -335,15 +335,45 @@ Kalos, Alola, Galar or Paldea. `overworld/tests/pokespire_campaign_test.mjs` pla
 
 A plain player wins about 28% of campaigns.
 
-## 8. Later stages
+## 8. Stage 5: the page and the house rules (`pokespire/index.html`, built 2026-12-13)
+
+The game is in the Games switcher and on the home page at `/pokespire/`. It follows `Plans/NEW_GAME_RULES.md` with no
+waiver (`overworld/tests/game_rules_test.mjs`).
+
+- **The page** (`pokespire/js/main.js`, `css/pokespire.css`) draws only from `viewRun()`, and its buttons are made from
+  `legalRun()`, so it can offer nothing the rules don't take. Screens: the menu (a random region, the 9 story
+  campaigns, replays), choosing a partner, the node map, the fight (each Pokémon's card, HP, Block, conditions and item;
+  each enemy's intent and its target; the hand of the Pokémon picked; End turn), rewards and catching, the Pokémon
+  Center, the Poké Mart, events, tall grass, the bag and the relics.
+- **The look and sounds:** Micatro's kit (`micatro/css/micatro.css`) and the kit's button sounds (`site/ui/sfx.js`).
+- **Controls**, all three, each alone (`pokespire_ui_test.mjs` plays a run by each):
+  - keyboard: arrows / WASD move the ring, Z picks, X backs out, Q / E change whose hand is shown, V ends the turn,
+    C opens the bag, Enter the options;
+  - controller: the same on the d-pad and buttons;
+  - touch: tap anything, in portrait and landscape.
+- **Saves** (`js/save.js`): the run is its record, written after every action; a reload resumes on the exact step.
+  Nothing is ever wiped or migrated.
+- **The record** (`js/record.js`): a run is its seed, its campaign and its actions, each written as its place among
+  the moves the rules took then (two letters). So a record can only hold legal moves, and it is the save, the replay
+  link, and what the server checks.
+- **Stars** (`server/starpay.mjs` `pokespireEarn`): a run that pays is begun with the server's seed. When it ends
+  the page sends the record; the server plays it again and pays 2 for each fight won, 10 a Gym, 10 an Elite Four
+  member, 30 the Champion, and 100 the first time the account becomes a canon region's Champion. Once a run. A
+  guest earns nothing (the end screen says to sign in); a typed seed is practice.
+- **Watching live:** `publish-pokespire` / `pokespire-state`; friends see "Playing Pokespire — Kanto · map 3" and
+  watch at `/pokespire/?spectate=<user>`, read-only.
+- **Replays and clips:** `/pokespire/?replay=<seed>.<campaign>.<acts>` steps through a finished run; "Moment" copies
+  a link to that move (`&t=`). The last 10 runs are kept on the device and listed in the site's replay library.
+- **Bets:** spectators may bet on a run until its second badge; becoming Champion wins.
+
+Not built yet: card art beyond the type colours, attack animations, music (none asked for), and a campaign's story
+text between fights.
+
+## 9. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
 3. ~~The run~~ (stage 3, section 6).
 4. ~~The canon regions' story campaigns~~ (stage 4, section 7).
-5. The page and the house rules (`Plans/NEW_GAME_RULES.md`):
-   - the Balatro/Micatro look and sounds;
-   - keyboard, controller and touch;
-   - stars on the account;
-   - live watching, replays, clips and bets on runs;
-   - every registry.
+5. ~~The page and the house rules~~ (stage 5, section 8).
+6. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).

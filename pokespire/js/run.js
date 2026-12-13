@@ -386,6 +386,7 @@ function endCombat(R) {
 	const type = R.fight.type;
 	if (S.phase === 'fled') { R.combat = null; R.phase = 'map'; say(R, 'Got away safely.'); return; }
 	R.stats.wins++;
+	if (type === 'e4') R.stats.e4 = (R.stats.e4 || 0) + 1;   // (stars: 10 an Elite Four member, pokespire/js/record.js)
 	for (const i of R.inCombat) levelUp(R, R.team[i], 0, !!fx(R, 'faintedLevel'));
 	const every = fx(R, 'itemfinder');
 	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }

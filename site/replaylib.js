@@ -10,10 +10,10 @@
 export const GAME_NAME = {
 	battlecards: 'Battlecards', pokechess: 'PokéChess', micatro: 'Micatro', pocket: 'Pocket Enhanced', overworld: 'Overworld battle',
 	journey: 'Overworld journey', micasurvivor: 'MicaSurvivor', micasurvivor3d: 'MicaSurvivor 3D', mail: 'Battlecards mail duel',
-	scoundrel: 'Scoundrel', pears: 'Pair of Pears', poketactica: 'Poketactica', rpets: 'Rainbow Pets', shadowcircuit: 'Shadow Circuit', deepvein: 'Deepvein', bubblebop: 'Bubblebop', loaded: 'Loaded', inkwell: 'Inkwell', marblefall: 'Marblefall', descent: 'Descent',
+	scoundrel: 'Scoundrel', pears: 'Pair of Pears', pokespire: 'Pokespire', poketactica: 'Poketactica', rpets: 'Rainbow Pets', shadowcircuit: 'Shadow Circuit', deepvein: 'Deepvein', bubblebop: 'Bubblebop', loaded: 'Loaded', inkwell: 'Inkwell', marblefall: 'Marblefall', descent: 'Descent',
 };
 export const GAME_ICON = {
-	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pears: '🍐', poketactica: '🛡️', rpets: '🌈', shadowcircuit: '🌘', deepvein: '💎', bubblebop: '🫧', loaded: '🎲', inkwell: '✒️', marblefall: '🔵', descent: '⛏️',
+	battlecards: '🃏', pokechess: '♟️', micatro: '🂡', pocket: '⚡', overworld: '⚔️', journey: '🗺️', micasurvivor: '🔥', micasurvivor3d: '🔥', mail: '✉️', scoundrel: '🗡️', pokespire: '🗼', pears: '🍐', poketactica: '🛡️', rpets: '🌈', shadowcircuit: '🌘', deepvein: '💎', bubblebop: '🫧', loaded: '🎲', inkwell: '✒️', marblefall: '🔵', descent: '⛏️',
 };
 export function replayHref(game, id) {
 	const e = encodeURIComponent(String(id || ''));
@@ -31,6 +31,7 @@ export function replayHref(game, id) {
 		// (a device replay's "id" is its whole recipe param, <seed>.<actions>)
 		case 'scoundrel': return '/scoundrel/?replay=' + e;
 		case 'pears': return '/pairofpears/?replay=' + e;
+		case 'pokespire': return '/pokespire/?replay=' + e;
 		case 'rpets': return '/rainbowpets/?replay=' + e;
 		case 'shadowcircuit': return '/shadowcircuit/?replay=' + e;
 		case 'deepvein': return '/deepvein/?replay=' + e;
@@ -47,6 +48,8 @@ export function replayHref(game, id) {
 // rainbowpets/js/save.js). A list whose entries are not <seed>.<actions> names its own `id` and `ok`.
 const DEVICE_LISTS = [
 	{ game: 'scoundrel', key: 'scoundrel_replays_v1', label: (r) => { const x = r.result && typeof r.result === 'object' ? r.result : {}; return 'Scoundrel' + (x.dungeons ? ' · ' + x.dungeons + ' dungeons' : '') + (x.reason === 'complete' ? ' · cleared' : x.reason === 'dead' ? ' · fell' : ''); } },
+	{ game: 'pokespire', key: 'magepunk_pokespire_replays_v1', id: (r) => String(r.seed) + '.' + String(r.campaign || '') + '.' + String(r.acts || ''), ok: /^[A-Za-z0-9_-]{1,40}\.[a-z]{0,12}\.(?:[0-9a-z]{2}){1,4500}$/,   // (pokespire/js/save.js: <seed>.<campaign>.<acts>)
+		label: (r) => 'Pokespire' + (r.region ? ' · ' + r.region : '') + (r.won ? ' · Champion' : r.badges ? ' · ' + r.badges + ' badges' : '') },
 	{ game: 'pears', key: 'magepunk_pears_replays_v1', label: (r) => 'Pair of Pears' + (r.level ? ' · Level ' + r.level : '') + (r.won ? ' · won' : '') },
 	{ game: 'shadowcircuit', key: 'magepunk_shadowcircuit_replays_v1', label: (r) => 'Shadow Circuit' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },
 	{ game: 'deepvein', key: 'magepunk_deepvein_replays_v1', label: (r) => 'Deepvein' + (r.won ? ' · won' : r.level ? ' · Level ' + r.level : '') },

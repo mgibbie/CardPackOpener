@@ -48,6 +48,7 @@ export const PAGES = [
 	{ id: 'micatro', url: '/micatro/', seed: { micatro_speed: '4', micatro_sfx: '0', micatro_music: '0' }, ready: () => !!(window.__micatro && window.__micatro.ready), settle: 400 },
 	{ id: 'micasurvivor', url: '/micasurvivor/', ready: () => document.getElementById('boot')?.classList.contains('hidden'), settle: 600 },
 	{ id: 'pairofpears', url: '/pairofpears/', ready: () => true, settle: 600 },
+	{ id: 'pokespire', url: '/pokespire/', ready: () => !!(window.__pokespire && window.__pokespire.ready), settle: 400 },
 	{ id: 'scoundrel', url: '/scoundrel/', ready: () => true, settle: 600 },
 	{ id: 'pocketenhanced', url: '/pocketenhanced/', ready: () => !!(window.__pocket && window.__pocket.ready), settle: 600 },
 	{ id: 'poketactica', url: '/poketactica/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__poketactica && window.__poketactica.ready), settle: 600 },

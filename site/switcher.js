@@ -43,6 +43,7 @@ export const ENTRIES = [
 	{ id: 'micatro', name: 'Micatro', icon: '🂡', href: '/micatro/' },
 	{ id: 'micasurvivor', name: 'MicaSurvivor', icon: '🔥', href: '/micasurvivor/' },
 	{ id: 'pairofpears', name: 'Pair of Pears', icon: '🍐', href: '/pairofpears/' },
+	{ id: 'pokespire', name: 'Pokespire', icon: '🗼', href: '/pokespire/' },
 	{ id: 'scoundrel', name: 'Scoundrel', icon: '🗡️', href: '/scoundrel/' },
 	{ id: 'pocketenhanced', name: 'Pocket Enhanced', icon: '⚡', href: '/pocketenhanced/' },
 	{ id: 'poketactica', name: 'Poketactica', icon: '🛡️', href: '/poketactica/' },

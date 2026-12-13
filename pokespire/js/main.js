@@ -1,0 +1,643 @@
+// Pokespire — the page (Plans/POKESPIRE_PLAN.md, stage 5). It draws ONLY from viewRun() objects (pokespire/js/run.js),
+// so the player, a spectator and a replay draw the same thing; in a normal run the buttons are made from legalRun(R),
+// so the page can offer nothing the rules don't take. On Micatro's look (micatro/css/micatro.css, the kit's sounds).
+//
+//   normal      : a run on this device -> an action -> render -> friends watch (publish-pokespire)
+//   ?spectate=u : read-only: a friend's published view
+//   ?replay=<seed>.<campaign>.<acts> : read-only: a finished run played again step by step (record.js), &t= a moment
+//   ?seed=X     : New run plays that seed (practice: no stars)
+//
+// Controls (site/input.js, the owner's scheme): arrows / WASD / d-pad move the ring, Z / A picks, X / B backs out,
+// Q / E (L / R) change which of your Pokemon's hand is shown in a fight, V / Y ends the turn, C / X opens the bag,
+// Enter / Start the options. Touch: tap anything.
+import * as Run from './run.js';
+import * as Rec from './record.js';
+import * as SV from './save.js';
+import * as Stars from '/site/stars.js';
+import { CARD } from './combat.js';
+import { SPECIES } from './species.js';
+import { ITEM } from './items.js';
+import { KEY } from './relics.js';
+import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
+import { sfx } from '/site/ui/sfx.js';
+import { buttonLabel } from '/site/gamepad.js';
+import { startInput, keyLabel, isTyping } from '/site/input.js';
+import { clipStart, copyClip } from '/site/clip.js';
+
+const params = new URLSearchParams(location.search);
+const SPECTATE = (params.get('spectate') || '').trim().toLowerCase();
+const REPLAY = SV.parseReplayParam(params.get('replay'));
+const MODE = REPLAY ? 'replay' : SPECTATE ? 'spectate' : 'normal';
+const SEED_PARAM = /^[A-Za-z0-9_-]{1,40}$/.test(params.get('seed') || '') ? params.get('seed') : '';
+
+// ------------------------------------------------------------------ small helpers
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+function btn(label, cls, fn, opt = {}) {
+	const b = h('button', 'btn ' + cls, label);
+	b.type = 'button';
+	if (opt.disabled) b.disabled = true;
+	if (opt.title) b.title = opt.title;
+	b.addEventListener('click', (e) => { if (b.disabled) return; sfx.press(); fn(e); });
+	return b;
+}
+const TYPE_COL = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Grass: '#7ac74c', Electric: '#f7d02c', Ice: '#96d9d6', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#e2bf65', Flying: '#a98ff3', Psychic: '#f95587', Bug: '#a6b91a', Rock: '#b6a136', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#b7b7ce', Fairy: '#d685ad' };
+const typeChip = (t) => `<span class="ps-type" style="--tc:${TYPE_COL[t] || '#888'}">${esc(t)}</span>`;
+const spriteOf = (sp, back) => { const p = SPECIES[sp] && SPECIES[sp].p; return p ? '/overworld/data/pokemon/' + (back ? p.replace(/\.png$/, '-b.png') : p) : ''; };
+const img = (sp, back, cls = 'ps-spr') => { const s = spriteOf(sp, back); return s ? `<img class="${cls}" src="${s}" alt="" onerror="this.style.visibility='hidden'">` : `<span class="${cls}"></span>`; };
+const NODE = { fight: ['⚔️', 'Wild Pokémon'], elite: ['💀', 'Ace Trainer'], rest: ['➕', 'Pokémon Center'], shop: ['🛒', 'Poké Mart'], event: ['❓', 'Event'],
+	treasure: ['🎁', 'Treasure'], grass: ['🌿', 'Tall grass'], gym: ['🏅', 'Gym'], e4: ['👑', 'Elite Four'], champion: ['🏆', 'Champion'], story: ['⚡', 'Story'] };
+const COND_NAME = (k) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+const itemName = (id) => (ITEM.get(id) || KEY.get(id) || { name: id }).name;
+const itemText = (id) => (ITEM.get(id) || KEY.get(id) || { text: '' }).text;
+
+// ------------------------------------------------------------------ the stage (a design size, scaled to the screen)
+const stage = document.getElementById('stage');
+let portrait = false;
+function resize() {
+	const vw = (window.visualViewport && window.visualViewport.width) || innerWidth, vh = (window.visualViewport && window.visualViewport.height) || innerHeight;
+	portrait = vh > vw * 1.1;
+	const W = portrait ? 760 : 1400, H = portrait ? 1400 : 900;
+	const s = Math.min(vw / W, vh / H);
+	stage.style.width = W + 'px'; stage.style.height = H + 'px';
+	stage.style.transform = `translate(${Math.max(0, (vw - W * s) / 2)}px, ${Math.max(0, (vh - H * s) / 2)}px) scale(${s})`;
+	stage.classList.toggle('portrait', portrait);
+	stage.classList.toggle('landscape', !portrait);
+	if (pad) pad.draw();
+}
+
+// ------------------------------------------------------------------ the run
+let R = null;       // the run (normal mode, and the replay viewer's)
+let rec = null;     // its record { seed, campaign, acts, paid }
+let V = null;       // the view on the stage
+let net = null, publisher = null, pad = null;
+const UI = { sel: null, menu: 'main' };
+
+const legalNow = () => (MODE === 'normal' && R ? Run.legalRun(R) : null);
+/** Do one of legalRun's actions: the run moves, the record grows by its two letters, the save follows. */
+function act(a) {
+	if (MODE !== 'normal' || !R) return;
+	let two;
+	try { two = Rec.encode(R, a); } catch (e) { sfx.error(); return; }
+	const before = R.phase;
+	R = Run.actRun(R, a);
+	rec.acts += two;
+	if (R.phase === 'won' || R.phase === 'lost') finishRun();
+	else SV.saveRun(rec);
+	if (before !== R.phase) closeAll();
+	draw();
+}
+function draw() {
+	V = R ? Run.viewRun(R) : null;
+	render(V, legalNow());
+	if (publisher && publisher.push) publisher.push();
+}
+
+/** STARS ARE EARNED ON THE ACCOUNT (server/starpay.mjs): a run begun with the server's seed sends its record when it ends,
+ *  the server plays it again and pays what it earned, once. A guest earns nothing; a run on any other seed is practice. */
+let pay = null;   // { worth, state: 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid, why }
+const signedIn = () => !!(net && net.isLoggedIn && net.isLoggedIn());
+const payWords = () => (!pay ? '' : pay.state === 'wait' ? 'Paying ' + pay.worth + ' ★ …' : pay.state === 'paid' ? '+' + pay.paid + ' ★ paid to your account'
+	: pay.state === 'guest' ? 'Sign in to earn stars: this run was worth ' + pay.worth + ' ★' : pay.state === 'practice' ? 'Practice run (its seed was not the server\'s): no stars' : 'Not paid: ' + pay.why);
+function showPay() { for (const e of document.querySelectorAll('.ps-pay')) { e.textContent = payWords(); e.dataset.pay = pay ? pay.state : ''; } for (const e of document.querySelectorAll('.ps-wallet')) e.textContent = Stars.stars(); }
+async function bankStars() {
+	const worth = Rec.starsFor(R), mine = pay = { worth, state: 'wait', paid: 0 };
+	const done = (o) => { Object.assign(mine, o); if (pay === mine) showPay(); };
+	if (!signedIn()) return done({ state: 'guest' });
+	let r = null;
+	try { r = await net.call('stars-earn', { game: 'pokespire', seed: rec.seed, campaign: rec.campaign || '', acts: rec.acts }); } catch (e) { r = null; }
+	if (r && r.wallet) Stars.absorb(r.wallet);
+	done(!r ? { state: 'no', why: 'you seem to be offline' } : r.error ? (/practice/.test(r.error) ? { state: 'practice' } : { state: 'no', why: String(r.error) }) : { state: 'paid', paid: Math.max(0, Math.floor(+r.paid) || 0) });
+}
+async function paidSeed() {
+	if (!signedIn()) return '';
+	try { const r = await net.call('stars-seed', { game: 'pokespire' }); return r && typeof r.seed === 'string' ? r.seed : ''; } catch (e) { return ''; }
+}
+function finishRun() {
+	V = Run.viewRun(R);   // (the end screen itself is what the last push to spectators carries, not the frame before it)
+	SV.clearRun();
+	SV.recordRun(R.phase === 'won');
+	SV.addReplay({ seed: rec.seed, campaign: rec.campaign, acts: rec.acts, won: R.phase === 'won', badges: R.badges, region: R.region.name });
+	bankStars();
+	if (publisher) { const p = publisher; publisher = null; const end = snapshot(); p.endRun(end); setTimeout(() => p.finish({ won: R.phase === 'won', replay: SV.replayParam(rec.seed, rec.campaign, rec.acts) }).catch(() => {}), 1500); }
+}
+async function newRun(campaign = '') {
+	const seed = SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
+	rec = { seed, campaign, acts: '' };
+	R = Rec.startRun(seed, campaign);
+	pay = null; UI.sel = null;
+	SV.saveRun(rec);
+	closeAll();
+	startBroadcast();
+	draw();
+}
+function resumeRun() {
+	const r = SV.loadRun();
+	if (!r) return false;
+	const out = Rec.replay(r.seed, r.campaign, r.acts);
+	if (!out || !out.done || out.R.phase === 'won' || out.R.phase === 'lost') return false;
+	rec = { seed: r.seed, campaign: r.campaign || '', acts: r.acts };
+	R = out.R;
+	startBroadcast();
+	draw();
+	return true;
+}
+function toMenu() { R = null; rec = null; V = null; closeAll(); UI.menu = 'main'; if (publisher) { publisher.stop(); publisher = null; } render(null, null); }
+
+// ------------------------------------------------------------------ live broadcast (signed in)
+const snapshot = () => (V ? { game: 'pokespire', v: V } : null);
+const runLabel = () => (!R ? 'Pokespire' : `${R.region.name}${R.campaign ? '' : ' (random region)'} · ${R.phase === 'won' ? 'Champion!' : R.phase === 'lost' ? 'run over' : Run.actsOf(R)[R.act].league ? 'the League' : 'map ' + (R.act + 1)}`);
+function startBroadcast() {
+	if (MODE !== 'normal' || !net || !net.isLoggedIn()) return;
+	if (publisher) publisher.stop();
+	let ended = null;
+	const view = () => (ended ? ended.view : snapshot());
+	const label = () => (ended ? ended.label : runLabel());
+	// (spectator bets, server/bets.mjs: the run is its seed, betting closes at the second badge, becoming Champion wins)
+	const bet = () => { if (ended) return ended.bet; if (!R || !rec) return null; return { run: String(rec.seed), prog: R.badges || 0, res: R.phase === 'won' ? 'win' : R.phase === 'lost' ? 'lose' : null }; };
+	publisher = net.startPublisher(view, label, { bet });
+	publisher.endRun = (snap) => { if (!ended) ended = { view: snap, label: label(), bet: bet() }; };
+	publisher.onWatchers((n) => { watchers = n; banner(); });
+}
+let watchers = 0, specStatus = '', specMeta = {};
+function banner() {
+	const b = document.getElementById('ps-banner');
+	if (!b) return;
+	if (MODE === 'spectate') {
+		const st = { connecting: 'Connecting…', live: '● Live', 'not-live': 'Not playing right now — waiting…', full: 'Too many watchers', over: 'Run over — waiting for the next one…', forbidden: 'Only friends can watch', login: 'Log in to watch friends', offline: 'Offline — retrying…' }[specStatus] || '';
+		b.innerHTML = `Watching <b>${esc(SPECTATE)}</b> <span class="muted">${esc(st)}</span>${specMeta.watchers ? ` · 👁 ${specMeta.watchers}` : ''} <a href="/pokespire/">Play</a>`;
+		b.hidden = false;
+	} else { b.innerHTML = watchers ? `👁 <b>${watchers}</b> watching` : ''; b.hidden = !watchers; }
+}
+
+// ------------------------------------------------------------------ modals
+const mstack = [];
+function modal(title, build, { cls = '', back = true } = {}) {
+	const layer = h('div', 'modal-layer ps-modal ' + cls);
+	const box = h('div', 'modal-box');
+	if (title) box.appendChild(h('div', 'ps-mtitle', esc(title)));
+	build(box);
+	if (back) box.appendChild(btn('Back', 'grey b-back', () => closeModal()));
+	layer.appendChild(box);
+	layer.addEventListener('click', (e) => { if (e.target === layer && back) closeModal(); });
+	stage.appendChild(layer);
+	mstack.push(layer);
+	if (pad) pad.refresh(true);
+	return layer;
+}
+function closeModal() { const m = mstack.pop(); if (m) m.remove(); if (pad) pad.refresh(true); }
+function closeAll() { while (mstack.length) closeModal(); }
+const topModal = () => mstack[mstack.length - 1] || null;
+function choose(title, options) {   // options: [{ label, fn, cls? }]
+	modal(title, (box) => { const list = h('div', 'ps-mlist'); for (const o of options) list.appendChild(btn(o.label, (o.cls || 'blue') + ' wide', () => { closeModal(); o.fn(); })); box.appendChild(list); });
+}
+let toastT = null;
+function toast(s) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200); }
+
+// ------------------------------------------------------------------ rendering
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const has = (L, a) => !!L && L.some((x) => same(x, a));
+function render(v, L) {
+	stage.innerHTML = '';
+	const bn = h('div', 'ps-banner'); bn.id = 'ps-banner'; bn.hidden = true; stage.appendChild(bn);
+	if (!v) { if (MODE === 'normal') menuScreen(); else stage.appendChild(h('div', 'ps-wait', MODE === 'spectate' ? 'Waiting for ' + esc(SPECTATE) + '…' : 'Loading…')); banner(); if (pad) pad.refresh(true); return; }
+	stage.appendChild(hud(v, L));
+	const main = h('div', 'ps-main ps-ph-' + v.phase);
+	stage.appendChild(main);
+	({ starter: starterScreen, map: mapScreen, combat: combatScreen, reward: rewardScreen, rest: restScreen, shop: shopScreen, event: eventScreen, grass: grassScreen, won: overScreen, lost: overScreen }[v.phase] || (() => {}))(main, v, L);
+	const log = h('div', 'ps-log', (v.log || []).slice(-3).map((s) => `<div>${esc(s)}</div>`).join(''));
+	stage.appendChild(log);
+	if (MODE === 'replay') stage.appendChild(replayBar());
+	banner();
+	if (pad) pad.refresh();
+}
+
+function hud(v, L) {
+	const top = h('div', 'ps-hud');
+	const where = v.phase === 'starter' ? 'Choose your first Pokémon' : v.phase === 'won' ? 'Champion!' : v.phase === 'lost' ? 'Run over' : (v.map && v.region ? (v.act + 1 >= (v.acts || 4) ? 'The Pokémon League' : `Map ${v.act + 1} of ${(v.acts || 4) - 1} · to ${esc(v.region.towns[v.act] || '')}`) : '');
+	top.appendChild(h('div', 'ps-where', `<div class="ps-region">${esc(v.region ? v.region.name : 'Pokespire')}${v.campaign ? '' : ' <span class="muted">region</span>'}</div><div class="muted">${where}</div>`));
+	const team = h('div', 'ps-team');
+	for (const m of v.team || []) {
+		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
+		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}<div class="ps-titem">${m.item ? '🎒 ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
+		t.title = `${m.name}: ${m.deck.length} cards`;
+		team.appendChild(t);
+	}
+	top.appendChild(team);
+	const right = h('div', 'ps-purse');
+	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? '🏅' : '🔑'}</span>`).join('')}</div>`;
+	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') right.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
+	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `${r.kind === 'badge' ? '🏅' : '🔑'} <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	top.appendChild(right);
+	return top;
+}
+const hpBar = (hp, max) => `<div class="ps-hp"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div><span>${Math.max(0, hp)}/${max}</span></div>`;
+
+function cardEl(id, opt = {}) {
+	const c = CARD.get(id) || { name: id, cost: '?', type: 'Normal', kind: 'skill', text: '' };
+	const e = h('div', 'ps-card k-' + c.kind + (opt.cls ? ' ' + opt.cls : ''));
+	e.style.setProperty('--tc', TYPE_COL[c.type] || '#888');
+	e.innerHTML = `<div class="ps-chead"><span class="ps-cost">${opt.cost != null ? opt.cost : c.cost}</span><span class="ps-cname">${esc(c.name)}</span></div><div class="ps-ctype">${esc(c.type)} · ${esc(c.kind)}</div><div class="ps-ctext">${esc(c.text)}</div>${opt.foot ? `<div class="ps-cfoot">${opt.foot}</div>` : ''}`;
+	return e;
+}
+/** A card that is also a button (a hand card, a reward, a Mart card). */
+function cardBtn(id, fn, opt = {}) {
+	const b = btn('', 'ps-cardbtn ' + (opt.cls || ''), fn, opt);
+	b.appendChild(cardEl(id, { ...opt, cls: '' }));
+	return b;
+}
+
+// ---- the title menu
+function menuScreen() {
+	const box = h('div', 'ps-menu');
+	box.appendChild(h('div', 'ps-title', 'Pokespire'));
+	box.appendChild(h('div', 'ps-sub muted', 'A Pokémon deckbuilder: climb a region\'s maps, catch a team of 3, beat its Gyms and its League.'));
+	const list = h('div', 'ps-mlist');
+	if (UI.menu === 'main') {
+		if (SV.loadRun()) list.appendChild(btn('Continue', 'green big wide b-continue', () => { if (!resumeRun()) toast('That run could not be resumed'); }));
+		list.appendChild(btn('New run: a random region', 'blue big wide b-new', () => newRun('')));
+		list.appendChild(btn('Story campaigns', 'orange big wide b-campaigns', () => { UI.menu = 'campaigns'; render(null, null); }));
+		const reps = SV.replays();
+		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
+		list.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), 'grey wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
+	} else {
+		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; list.appendChild(btn(`${C.name} <span class="muted">· ${C.gyms.length} Gyms, the League</span>`, 'blue wide b-camp-' + id, () => newRun(id))); }
+		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
+	}
+	box.appendChild(list);
+	const st = SV.stats();
+	box.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet · ${st.runs} runs, ${st.wins} won`));
+	if (!signedIn()) { const a = h('a', 'login-link', 'Sign in to earn stars and let friends watch'); a.href = '/login/?next=' + encodeURIComponent('/pokespire/'); box.appendChild(a); }
+	stage.appendChild(box);
+}
+function replaysModal() {
+	modal('Your last runs', (box) => {
+		for (const r of SV.replays()) {
+			const row = h('div', 'ps-mrow', `${esc(r.region || 'a region')} · ${r.badges} badges${r.won ? ' · <b class="ps-good">Champion</b>' : ''} `);
+			row.appendChild(btn('Watch', 'green b-rp-watch', () => { location.href = '/pokespire/?replay=' + SV.replayParam(r.seed, r.campaign, r.acts); }));
+			box.appendChild(row);
+		}
+	});
+}
+
+// ---- choosing a first Pokemon
+function starterScreen(main, v, L) {
+	main.appendChild(h('div', 'ps-head', v.campaign ? `Choose your partner for ${esc(v.region.name)}` : 'Choose your first Pokémon'));
+	const row = h('div', 'ps-starters');
+	(v.starters || []).forEach((s, i) => {
+		const col = h('div', 'ps-starter');
+		col.innerHTML = `${img(s.species, false, 'ps-bigspr')}<div class="ps-sname">${esc(s.name)}</div><div>${s.types.map(typeChip).join(' ')}</div>`;
+		const deck = h('div', 'ps-deckmini');
+		const counts = {}; for (const id of s.deck) counts[id] = (counts[id] || 0) + 1;
+		deck.innerHTML = Object.entries(counts).map(([id, n]) => `<div>${n}× ${esc((CARD.get(id) || { name: id }).name)}</div>`).join('');
+		col.appendChild(deck);
+		col.appendChild(btn('Choose ' + esc(s.name), 'green wide b-pick', () => act({ t: 'pick', i }), { disabled: !has(L, { t: 'pick', i }) }));
+		row.appendChild(col);
+	});
+	main.appendChild(row);
+}
+
+// ---- the map
+function mapScreen(main, v, L) {
+	const rows = v.map || [];
+	const wrap = h('div', 'ps-map');
+	const n = rows.length;
+	const W = 7;
+	const pos = (r, c) => ({ x: ((c + 0.5) / W) * 100, y: 100 - ((r + 0.5) / n) * 100 });
+	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
+	for (const row of rows) for (const nd of row) for (const c of nd.next) { const a = pos(nd.r, nd.c), b = pos(nd.r + 1, c); svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`; }
+	svg += '</svg>';
+	wrap.innerHTML = svg;
+	const go = new Set(v.next || []);
+	const nextRow = v.pos ? v.pos.r + 1 : 0;
+	for (const row of rows) for (const nd of row) {
+		const p = pos(nd.r, nd.c);
+		const [icon, name] = NODE[nd.type] || ['·', nd.type];
+		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
+		const can = nd.r === nextRow && go.has(nd.c) && has(L, { t: 'go', c: nd.c });
+		const b = btn(icon, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
+		b.style.left = p.x + '%'; b.style.top = p.y + '%';
+		b.dataset.r = nd.r; b.dataset.c = nd.c;
+		wrap.appendChild(b);
+	}
+	main.appendChild(wrap);
+	const legend = h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((n) => n.type === k)).map(([, [i, nm]]) => `${i} ${nm}`).join(' · '));
+	main.appendChild(legend);
+}
+
+// ---- a fight
+function combatScreen(main, v, L) {
+	const C = v.combat;
+	if (!C) return;
+	const fight = v.fight || {};
+	if (fight.who) main.appendChild(h('div', 'ps-who', esc(fight.who)));
+	const foes = h('div', 'ps-side foes');
+	const yours = h('div', 'ps-side yours');
+	const mine = C.units.filter((u) => u.side === 'you');
+	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
+	for (const u of C.units) {
+		const e = h('div', 'ps-unit' + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
+		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
+		let intent = '';
+		if (u.side === 'foe' && u.intent && !u.fainted) {
+			const it = u.intent, tgt = C.units.find((x) => x.uid === it.target);
+			const dmg = (it.dmg || []).map((d) => `${d.n}${d.hits > 1 ? '×' + d.hits : ''}`).join(' + ');
+			intent = `<div class="ps-intent">${it.asleep ? '💤' : it.frozen ? '🧊' : it.kind === 'attack' ? '🗡️' : '✨'} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
+		}
+		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
+		e.innerHTML = `${intent}${img(u.species, u.side === 'you', 'ps-uspr')}<div class="ps-uname">${esc(u.name)}</div><div>${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}${u.block ? `<div class="ps-block">🛡 ${u.block}</div>` : ''}<div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">🎒 ${esc(u.item)}</div>` : ''}${energy}`;
+		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') { const s = btn('Show hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }); e.appendChild(s); }
+		(u.side === 'foe' ? foes : yours).appendChild(e);
+	}
+	const field = h('div', 'ps-field');
+	field.appendChild(yours);
+	field.appendChild(foes);
+	main.appendChild(field);
+	// the hand of the Pokemon picked
+	const u = mine.find((x) => x.uid === UI.sel);
+	const hand = h('div', 'ps-hand');
+	if (u && u.hand) {
+		u.hand.forEach((c) => {
+			const plays = (L || []).filter((a) => a.t === 'fight' && a.a.t === 'play' && a.a.u === u.uid && a.a.h === c.h);
+			hand.appendChild(cardBtn(c.id, () => playCard(u, c, plays), { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' }));
+		});
+		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
+	}
+	main.appendChild(hand);
+	const bar = h('div', 'ps-cbar');
+	bar.appendChild(h('div', 'muted ps-piles', u ? `${esc(u.name)}: draw ${u.draw} · discard ${u.discard}${u.exhaust ? ' · exhausted ' + u.exhaust : ''}` : ''));
+	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
+	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
+	main.appendChild(bar);
+}
+function playCard(u, c, plays) {
+	if (!plays.length) return;
+	if (plays.length === 1) { act(plays[0]); return; }
+	const C = V.combat, nm = (uid) => (C.units.find((x) => x.uid === uid) || { name: uid }).name;
+	choose((CARD.get(c.id) || { name: c.id }).name + ': at whom?', plays.map((a) => ({ label: (a.a.tgt ? 'at ' + esc(nm(a.a.tgt)) : '') + (a.a.ally ? ' (with ' + esc(nm(a.a.ally)) + ')' : ''), fn: () => act(a), cls: 'b-target' })));
+}
+
+// ---- after a fight / treasure
+function rewardScreen(main, v, L) {
+	const rw = (v.pending && v.pending.reward) || {};
+	main.appendChild(h('div', 'ps-head', rw.money ? `You won! <span class="money">+$${rw.money}</span>` : 'Treasure!'));
+	if (rw.cards && rw.cards.length && !rw.took) {
+		main.appendChild(h('div', 'ps-sub', rw.catch && rw.catch.length ? 'Take a card, or catch the wild Pokémon instead:' : 'Take a card:'));
+		const row = h('div', 'ps-offer');
+		rw.cards.forEach((c, i) => row.appendChild(cardBtn(c.id, () => act({ t: 'take', i }), { disabled: !has(L, { t: 'take', i }), foot: 'for ' + esc((v.team[c.m] || {}).name || ''), cls: 'b-take' })));
+		main.appendChild(row);
+	}
+	const acts = h('div', 'ps-acts');
+	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
+	if (rw.item && !rw.tookItem) acts.appendChild(btn(`🎒 Take the ${esc(itemName(rw.item))}`, 'orange b-takeitem', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
+	if (rw.key && !rw.tookKey) acts.appendChild(btn(`🔑 Take the ${esc(itemName(rw.key))}`, 'purple b-takekey', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
+	acts.appendChild(btn(rw.took || !(rw.cards || []).length ? 'Continue' : 'Skip', 'blue big b-done', () => act({ t: 'done' }), { disabled: !has(L, { t: 'done' }) }));
+	main.appendChild(acts);
+}
+/** A catch (a reward's or the grass's): with a full team, which one to release. */
+function doCatch(L, i) {
+	const opts = (L || []).filter((a) => a.t === 'catch' && a.i === i);
+	if (!opts.length) return;
+	if (opts.length === 1 && opts[0].release == null) { act(opts[0]); return; }
+	choose('Your team is full: release one?', opts.map((a) => ({ label: 'Release ' + esc(V.team[a.release].name), fn: () => act(a), cls: 'red b-release' })));
+}
+function pickCard(title, L, kind, done) {   // a Pokemon, then one of its cards (forgetting at a Center or a Mart)
+	const ms = [...new Set((L || []).filter((a) => a.t === kind).map((a) => a.m))];
+	const deckOf = (m) => modal(title + ': ' + V.team[m].name, (box) => {
+		const grid = h('div', 'ps-offer ps-deckgrid');
+		(L || []).filter((a) => a.t === kind && a.m === m).forEach((a) => grid.appendChild(cardBtn(V.team[m].deck[a.k], () => { closeAll(); done(a); }, { cls: 'b-forget' })));
+		box.appendChild(grid);
+	});
+	if (ms.length === 1) deckOf(ms[0]); else choose(title, ms.map((m) => ({ label: esc(V.team[m].name), fn: () => deckOf(m) })));
+}
+function restScreen(main, v, L) {
+	main.appendChild(h('div', 'ps-head', '➕ Pokémon Center'));
+	const acts = h('div', 'ps-acts col');
+	acts.appendChild(btn('Rest: heal every Pokémon (and revive the fainted)', 'green big wide b-heal', () => act({ t: 'heal' }), { disabled: !has(L, { t: 'heal' }) }));
+	acts.appendChild(btn('Forget a card', 'orange wide b-forget-open', () => pickCard('Forget a card', L, 'forget', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'forget') }));
+	acts.appendChild(btn('Leave', 'grey wide b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
+	main.appendChild(acts);
+}
+function shopScreen(main, v, L) {
+	const sh = (v.pending && v.pending.shop) || { stock: [] };
+	main.appendChild(h('div', 'ps-head', `🛒 Poké Mart <span class="money">$${v.money}</span>`));
+	const row = h('div', 'ps-offer ps-shop');
+	sh.stock.forEach((x, i) => {
+		const can = has(L, { t: 'buy', i });
+		if (x.kind === 'card') row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: x.sold ? 'sold' : `<span class="money">$${x.price}</span> · for ${esc((v.team[x.m] || {}).name || '')}` }));
+		else row.appendChild(btn(`<div class="ps-iname">${x.kind === 'key' ? '🔑' : '🎒'} ${esc(itemName(x.id))}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div>${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn ' + (x.kind === 'key' ? 'purple' : 'orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
+	});
+	main.appendChild(row);
+	const acts = h('div', 'ps-acts');
+	acts.appendChild(btn(`Forget a card ($${sh.removePrice != null ? sh.removePrice : 75})`, 'orange b-remove-open', () => pickCard('Forget a card', L, 'remove', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'remove') }));
+	acts.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
+	main.appendChild(acts);
+}
+function eventScreen(main, v, L) {
+	const P = v.pending || {};
+	main.appendChild(h('div', 'ps-head', '❓ ' + esc(P.text || '')));
+	const acts = h('div', 'ps-acts col');
+	(P.options || []).forEach((o, i) => acts.appendChild(btn(esc(o.label), (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) })));
+	main.appendChild(acts);
+}
+function grassScreen(main, v, L) {
+	main.appendChild(h('div', 'ps-head', '🌿 Tall grass: catch one?'));
+	const row = h('div', 'ps-starters');
+	((v.pending && v.pending.grass) || []).forEach((w, i) => {
+		const sp = SPECIES[w.species] || { n: w.species, t: [] };
+		const col = h('div', 'ps-starter');
+		col.innerHTML = `${img(w.species, false, 'ps-bigspr')}<div class="ps-sname">${esc(sp.n)} <span class="muted">Lv ${w.level}</span></div><div>${sp.t.map(typeChip).join(' ')}</div>`;
+		col.appendChild(btn('Catch ' + esc(sp.n), 'green wide b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) }));
+		row.appendChild(col);
+	});
+	main.appendChild(row);
+	main.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
+}
+function overScreen(main, v) {
+	const won = v.phase === 'won';
+	main.appendChild(h('div', 'ps-head ' + (won ? 'ps-good' : 'ps-bad'), won ? `🏆 You are the Champion of ${esc(v.region.name)}!` : 'Your team fainted. The run is over.'));
+	main.appendChild(h('div', 'ps-sub', `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}`));
+	const p = h('div', 'ps-pay'); main.appendChild(p);
+	main.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet`));
+	const acts = h('div', 'ps-acts');
+	if (MODE === 'normal' && rec) {
+		const rp = SV.replayParam(rec.seed, rec.campaign, rec.acts);
+		acts.appendChild(btn('Watch replay', 'green b-watch-replay', () => { location.href = '/pokespire/?replay=' + rp; }));
+		acts.appendChild(btn('Main menu', 'blue big b-menu', () => toMenu()));
+	}
+	if (MODE === 'spectate' && specMeta.replay) acts.appendChild(btn('Watch the full run', 'green b-spec-replay', () => { location.href = '/pokespire/?replay=' + specMeta.replay; }));
+	main.appendChild(acts);
+	showPay();
+}
+
+// ---- the bag (held items)
+function bagModal(v, L) {
+	modal('Bag', (box) => {
+		if (!(v.bag || []).length) box.appendChild(h('div', 'muted', 'The bag is empty.'));
+		(v.bag || []).forEach((id, b) => {
+			const row = h('div', 'ps-mrow', `🎒 <b>${esc(itemName(id))}</b> <span class="muted">${esc(itemText(id))}</span>`);
+			v.team.forEach((m, mi) => { if (has(L, { t: 'equip', b, m: mi })) row.appendChild(btn('Give to ' + esc(m.name), 'green b-equip', () => { closeModal(); act({ t: 'equip', b, m: mi }); })); });
+			box.appendChild(row);
+		});
+		v.team.forEach((m, mi) => { if (m.item && has(L, { t: 'unequip', m: mi })) { const row = h('div', 'ps-mrow', `${esc(m.name)} holds the <b>${esc(itemName(m.item))}</b>`); row.appendChild(btn('Take it back', 'grey b-unequip', () => { closeModal(); act({ t: 'unequip', m: mi }); })); box.appendChild(row); } });
+	});
+}
+
+// ------------------------------------------------------------------ spectating (?spectate=u)
+let spec = null;
+function startSpectating() {
+	render(null, null);
+	if (!net) { specStatus = 'offline'; banner(); return; }
+	const go = () => {
+		spec = net.startSpectate(SPECTATE, {
+			onSnapshot: (snap, meta) => { specMeta = { ...specMeta, ...(meta || {}) }; if (!snap || snap.game !== 'pokespire' || !snap.v) return; V = snap.v; render(V, null); },
+			onStatus: (st, info) => { specStatus = st; if (info) specMeta = { ...specMeta, ...info }; banner(); if (st === 'over') setTimeout(() => { if (spec) spec.stop(); go(); }, 5000); },
+		});
+	};
+	go();
+	if (net.isLoggedIn()) net.mountChat(null, { runner: SPECTATE, spectator: true });
+}
+
+// ------------------------------------------------------------------ replays (?replay=)
+const RP = { k: 0, total: 0, playing: false, timer: null, speed: 1 };
+function replayTo(k) {
+	k = Math.max(0, Math.min(RP.total, k));
+	const out = Rec.replay(REPLAY.seed, REPLAY.campaign, REPLAY.acts, k);
+	R = out.R; RP.k = out.n;
+	V = Run.viewRun(R);
+	closeAll();
+	render(V, null);
+}
+function replayBar() {
+	const bar = h('div', 'ps-replay-bar');
+	const tick = () => { if (!RP.playing) return; if (RP.k >= RP.total) { RP.playing = false; render(V, null); return; } replayTo(RP.k + 1); RP.timer = setTimeout(tick, 600 / RP.speed); };
+	bar.appendChild(btn('⏮', 'grey b-rp-start', () => replayTo(0)));
+	bar.appendChild(btn('◀', 'grey b-rp-back', () => replayTo(RP.k - 1)));
+	bar.appendChild(btn(RP.playing ? '⏸ Pause' : '▶ Play', 'green b-rp-play', () => { RP.playing = !RP.playing; clearTimeout(RP.timer); if (RP.playing) tick(); else render(V, null); }));
+	bar.appendChild(btn('▶|', 'grey b-rp-step', () => replayTo(RP.k + 1)));
+	bar.appendChild(btn('×' + RP.speed, 'orange b-rp-speed', () => { RP.speed = RP.speed >= 8 ? 1 : RP.speed * 2; render(V, null); }));
+	// CLIPS (owner, 2026-11-19): a link to this moment (&t=<action>); it opens paused there
+	bar.appendChild(btn('🔗 Moment', 'grey b-rp-clip', async () => { await copyClip(RP.k); toast('Link to this moment copied'); }));
+	bar.appendChild(h('div', 'ps-rp-lbl', `Replay · move ${RP.k}/${RP.total}`));
+	return bar;
+}
+function startReplay() {
+	const full = Rec.replay(REPLAY.seed, REPLAY.campaign, REPLAY.acts);
+	if (!full) { stage.appendChild(h('div', 'ps-wait', 'That replay does not play.')); return; }
+	RP.total = full.n;
+	replayTo(clipStart(RP.total) || 0);
+	window.__pokespire.replayTo = (k) => replayTo(k);
+	window.__pokespire.replayTotal = RP.total;
+	window.__pokespire.replayAt = () => RP.k;
+}
+
+// ------------------------------------------------------------------ keyboard + controller: a focus ring over the buttons
+function makePad() {
+	const ret = h('div', 'pad-reticle'); ret.style.display = 'none'; ret.style.position = 'fixed';
+	document.body.appendChild(ret);
+	const hints = h('div'); hints.id = 'pad-hints'; hints.style.display = 'none'; document.body.appendChild(hints);
+	let focus = null, ringOn = false, kind = 'generic', src = 'pad';
+	const shown = (e) => { const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && !e.disabled; };
+	const stops = () => { const m = topModal(); return [...(m || stage).querySelectorAll('.btn, a')].filter((e) => (m || !e.closest('.modal-layer')) && shown(e)); };
+	const center = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+	const home = (list) => list.find((e) => e.matches('.b-continue, .b-pick, .ps-node.can, .b-hand, .b-take, .b-heal, .b-buy, .b-choose, .b-catch, .b-done, .b-rp-play, .b-menu, .b-new')) || list[0];
+	function setFocus(e) { focus = e || null; draw(); }
+	function draw() {
+		if (!ringOn || !focus || !focus.isConnected) { ret.style.display = 'none'; return; }
+		const r = focus.getBoundingClientRect();
+		Object.assign(ret.style, { display: '', left: (r.left - 6) + 'px', top: (r.top - 6) + 'px', width: (r.width + 12) + 'px', height: (r.height + 12) + 'px' });
+	}
+	function ensure(reset) { const list = stops(); if (reset || !focus || !list.includes(focus)) setFocus(home(list)); else draw(); }
+	function move(dir) {
+		ringOn = true;
+		const list = stops();
+		if (!focus || !list.includes(focus)) { setFocus(home(list)); return; }
+		const a = center(focus);
+		let best = null, bd = Infinity;
+		for (const e of list) {
+			if (e === focus) continue;
+			const b = center(e), dx = b.x - a.x, dy = b.y - a.y;
+			const main = dir === 'left' ? -dx : dir === 'right' ? dx : dir === 'up' ? -dy : dy;
+			const side = dir === 'left' || dir === 'right' ? Math.abs(dy) : Math.abs(dx);
+			if (main <= 4) continue;
+			const d = main + side * 2;
+			if (d < bd) { bd = d; best = e; }
+		}
+		if (best) { setFocus(best); sfx.hover(); }
+	}
+	const seen = () => ringOn && focus && focus.isConnected && stops().includes(focus);
+	function confirm() { if (!seen()) { ringOn = true; ensure(true); return; } const f = focus; f.click(); requestAnimationFrame(() => ensure()); }
+	function cancel() { if (topModal()) { closeModal(); sfx.back(); } }
+	function cycle(d) {   // Q / E: whose hand is shown in a fight
+		if (!V || V.phase !== 'combat' || MODE !== 'normal') return;
+		const mine = V.combat.units.filter((u) => u.side === 'you' && !u.fainted && !u.gone);
+		if (mine.length < 2) return;
+		const i = mine.findIndex((u) => u.uid === UI.sel);
+		UI.sel = mine[(i + d + mine.length) % mine.length].uid;
+		render(V, legalNow());
+		ensure(true);
+	}
+	function context() { if (!topModal() && V && V.phase === 'combat') { const b = stage.querySelector('.b-end'); if (b && !b.disabled) b.click(); } }
+	function secondary() { if (!topModal()) { const b = stage.querySelector('.b-bag'); if (b) b.click(); } }
+	function options() {
+		if (topModal()) return;
+		modal('Options', (box) => {
+			box.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), 'blue wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
+			if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
+		});
+	}
+	const lbl = (a) => (src === 'key' ? keyLabel(a) : buttonLabel(a, kind));
+	const showHints = () => {
+		hints.style.display = '';
+		const k = (a) => `<span class="pk">${esc(lbl(a))}</span>`;
+		const fight = V && V.phase === 'combat' && !topModal();
+		hints.innerHTML = `${k('confirm')}Select<span class="sep"></span>${k('cancel')}Back<span class="sep"></span>` + (fight ? `${k('prev')}${k('next')}Hand<span class="sep"></span>${k('context')}End turn<span class="sep"></span>` : `${k('secondary')}Bag<span class="sep"></span>`) + `${k('menu')}Options`;
+	};
+	let startAlone = false, inp = null;
+	const onAction = (a, info) => {
+		src = info.source === 'key' ? 'key' : 'pad';
+		if (['up', 'down', 'left', 'right'].includes(a)) { move(a); showHints(); return true; }
+		if (a === 'confirm') confirm();
+		else if (a === 'cancel') cancel();
+		else if (a === 'prev') cycle(-1);
+		else if (a === 'next') cycle(1);
+		else if (a === 'context') context();
+		else if (a === 'secondary') secondary();
+		else if (a === 'menu') { if (src === 'pad') { startAlone = !(inp && inp.held('select')); return true; } if (seen()) confirm(); else options(); }
+		else if (a === 'select') { startAlone = false; return true; }
+		else return false;
+		showHints();
+		return true;
+	};
+	const onRelease = (a, info) => { if (a !== 'menu' || info.source !== 'pad') return; const go = startAlone && !info.forced; startAlone = false; if (go) { options(); showHints(); } };
+	try { inp = window.__pokespireInput = startInput({ onAction, onRelease, pad: true, padOptions: { onConnect: (i) => { kind = (i && i.kind) || 'generic'; } } }); } catch (e) { /* no input support */ }
+	addEventListener('keydown', (ev) => { if (ev.ctrlKey || ev.metaKey || ev.altKey || isTyping(ev.target && ev.target.tagName ? ev.target : undefined)) return; if (ev.key === 'Escape') cancel(); });
+	addEventListener('pointerdown', () => { ringOn = false; draw(); hints.style.display = 'none'; }, true);
+	let lastPhase = null;
+	return { refresh(reset) { const ph = (V && V.phase) || 'menu'; if (ph !== lastPhase) { lastPhase = ph; reset = true; } if (ringOn) requestAnimationFrame(() => ensure(reset)); }, draw, get focus() { return focus; }, get ringOn() { return ringOn; } };
+}
+
+// ------------------------------------------------------------------ boot
+window.__pokespire = {
+	ready: false, mode: MODE,
+	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
+	legal: () => legalNow(), act: (a) => act(a),
+	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
+	wallet: () => Stars.stars(), pay: () => pay,
+	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	engine: Run, record_: Rec, save: SV,
+};
+async function boot() {
+	try { net = await import('./net.js'); } catch (e) { console.warn('pokespire: net unavailable', e); net = null; }
+	sfx.wire(document);
+	resize();
+	addEventListener('resize', resize);
+	if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+	pad = makePad();
+	document.getElementById('boot-loading')?.remove();
+	if (MODE === 'spectate') startSpectating();
+	else if (MODE === 'replay') startReplay();
+	else render(null, null);
+	window.__pokespire.ready = true;
+}
+boot().catch((e) => { console.error(e); const l = document.getElementById('boot-loading'); if (l) l.textContent = 'Pokespire failed to load: ' + e.message; });
