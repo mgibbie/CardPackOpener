@@ -65,6 +65,35 @@ const P = await import('../../pokespire/js/particles.js');
 	A(!/\bMath\.random\b|Date\.now|setInterval/.test(src) && !/from '\.\/(combat|run)\.js'/.test(src), 'nothing in it is left to chance or the clock (bursts are seeded), and it never touches a fight or a run');
 }
 
+// ---------------------------------------------------------------- node: part 2, every move's figure drawn
+{
+	const F = await import('../../pokespire/js/figures.js');
+	const M = await import('../../pokespire/js/movefx.js');
+	const { CARD } = await import('../../pokespire/js/combat.js');
+	const plans = M.FIGURES.map((fig) => [fig, F.planOf(fig, M.MOTION[fig], null)]);
+	A(M.FIGURES.length >= 34 && plans.every(([fig, p]) => (p.travel ? F.HEADS.includes(p.head) && !p.mark && p.ticks >= 3 : !!F.MARK_LIFE[p.mark] && !p.head && p.ticks === 0 && p.life >= 6) && p.n === 1 && p.big === 1 && !p.sig), 'each of the figures a move can wear has a way to be drawn: a head that flies, or a mark on the spot', plans.filter(([, p]) => !(p.head || p.mark)).map((x) => x[0]));
+	A(plans.filter(([fig]) => M.MOTION[fig] === 'shot').every(([, p]) => p.travel === 'shot' && p.ticks === 6) && plans.filter(([fig]) => M.MOTION[fig] === 'fall').every(([, p]) => p.travel === 'fall' && p.ticks === 5) && plans.filter(([fig]) => !['shot', 'fall'].includes(M.MOTION[fig])).every(([, p]) => p.travel === null), 'a shot flies for 6 ticks and a fall drops for 5; everything else is played where it lands');
+	A(plans.every(([fig, p]) => (p.head || p.mark) === fig), 'and with no signature each figure is drawn as itself');
+	const sig = Object.keys(F.SIGNATURES), notAttack = sig.filter((id) => !CARD.get(id) || CARD.get(id).kind !== 'attack');
+	const same = sig.filter((id) => { const c = CARD.get(id), fx = M.moveFx(c); return JSON.stringify({ ...F.planOf(fx.fig, fx.motion, id), sig: false }) === JSON.stringify(F.planOf(fx.fig, fx.motion, null)); });
+	A(sig.length === 48 && notAttack.length === 0 && same.length === 0 && sig.every((id) => { const c = CARD.get(id), fx = M.moveFx(c); return F.planOf(fx.fig, fx.motion, id).sig; }), '48 attack moves have a signature, each a real card, and each plays differently from its plain figure', { notAttack, same });
+	const P1 = (id) => { const c = CARD.get(id), fx = M.moveFx(c); return F.planOf(fx.fig, fx.motion, id); };
+	A(P1('furyswipes').n === 3 && P1('rockthrow').travel === 'fall' && P1('rockthrow').head === 'boulder' && P1('absorb').back > 0 && P1('scratch').mark === 'slash' && P1('scratch').travel === null && P1('scratch').n === 3 && P1('bubble').ring === 3 && P1('powdersnow').rain > 0 && P1('nightshade').pillar > 0 && P1('crunch').big > 1 && P1('quickattack').ticks < 6, 'Fury Swipes slashes three times, Rock Throw drops a boulder, Absorb sends bits back to its user, Scratch is three slashes on the spot, Bubble opens three rings, Powder Snow falls, Night Shade rises, Crunch is bigger, Quick Attack is quicker');
+	A(F.planOf('nope', 'strike', null).mark === 'impact' && F.planOf('fist', 'shot', null).head === 'orb' && F.planOf('fist', 'fall', null).head === 'boulder' && F.planOf('beam', 'shot', 'constructor').sig === false && F.planOf('beam', 'shot', '__proto__').sig === false && F.landsAfter(F.planOf('beam', 'shot', null)) === 6 && F.landsAfter(F.planOf('slash', 'strike', null)) === 0, 'a figure that is not one draws as an impact; a made-up card id finds no signature; a hit waits only for a head');
+	// (every head and every mark paints at every age without failing, and only inside a sane box)
+	let n = 0, far = 0; const g = { fillRect(x, y, w, h) { n++; if (!(x > -40 && x < 240 && y > -40 && y < 240 && w > 0 && h > 0 && w < 80 && h < 80)) far++; }, set fillStyle(v) { if (!/^#[0-9a-f]{6}$/.test(v)) far++; }, set globalAlpha(v) { if (!(v > 0 && v <= 1)) far++; } };
+	const cols = ['#111111', '#888888', '#ffffff'];
+	for (const k of Object.keys(F.MARK_LIFE)) for (const big of [1, 1.5]) for (const dir of [1, -1]) for (let a = 0; a < F.MARK_LIFE[k]; a++) F.drawMark(g, { kind: k, x: 100, y: 100, age: a, life: F.MARK_LIFE[k], big, dir }, cols);
+	const marks = n;
+	for (const k of F.HEADS) for (const dir of [1, -1]) for (let a = 0; a <= 7; a++) F.drawHead(g, { kind: k, x0: 100 - dir * 60, y0: 100, dir, age: a, big: 1 }, 100 - dir * 60 + dir * a * 8, 100, cols);
+	A(marks > 2000 && n - marks > 1000 && far === 0, 'every mark and every head paints at every age, both ways and both sizes, in real colours and near where it is', { marks, heads: n - marks, far });
+	// (the layer with no page: it logs what it was asked to play and never fails)
+	const L = new P.FxLayer(null);
+	A(L.play({ fig: 'beam', motion: 'shot', id: 'watergun', type: 'Water', to: { x: 0.8, y: 0.5 } }) === 0 && L.stats().played.length === 1 && L.stats().played[0].join() === 'watergun,beam,shot,1,true' && !L.busy(), 'with no page the layer notes the figure and draws nothing');
+	const css = fs.readFileSync(path.join(ROOT, 'pokespire/css/motion.css'), 'utf8');
+	A(/prefers-reduced-motion: no-preference\) \{ \.ps-arena \.ps-mfx, \.ps-arena \.ps-mbit \{ visibility: hidden; \} \}/.test(css), 'with motion on, the old vector figure and its bits are in the page but not shown (the layer draws); "reduce motion" still shows them, still');
+}
+
 // ---------------------------------------------------------------- the page
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.svg': 'image/svg+xml' };
 const server = http.createServer(async (req, res) => {
@@ -110,8 +139,9 @@ try {
 		const at = await page.evaluate(() => { const ar = document.querySelector('.ps-arena').getBoundingClientRect(), m = document.querySelector('.ps-unit.side-foe .ps-mon').getBoundingClientRect(); return [(m.left + m.width / 2 - ar.left) / ar.width, (m.top - ar.top) / ar.height, (m.bottom - ar.top) / ar.height]; });
 		const hit1 = s.log[s.log.length - 1];
 		A(s.log.length === 1 && hit1[1] === 1 && hit1[2] === s.parts && s.parts >= 6 && s.glows === 1 && s.stop === 0 && s.running && P.KITS[hit1[0]] && Math.abs(hit1[3] - at[0]) < 0.02 && hit1[4] > at[1] && hit1[4] < at[2], `[${name}] an enemy losing a tenth of its HP: a burst and a light on the spot, on that Pokémon, and the layer wakes`, { hit1, at, parts: s.parts });
+		// (the layer paints on the next frame, so wait for it)
+		A(await waitFor(() => page.evaluate(() => { const c = document.querySelector('canvas.ps-fxcanvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 20; }), 1500), `[${name}] and it is really drawn: the canvas holds lit pixels`);
 		await shot('1_burst');
-		A(await page.evaluate(() => { const c = document.querySelector('canvas.ps-fxcanvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }) > 20, `[${name}] and it is really drawn: the canvas holds lit pixels`);
 		A(await idle(), `[${name}] within seconds it is all gone and the layer sleeps again`);
 		A(await page.evaluate(() => { const c = document.querySelector('canvas.ps-fxcanvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return false; return true; }), `[${name}] leaving the canvas clear`);
 
@@ -145,6 +175,34 @@ try {
 		s = await fx();
 		A(s.log.length - before >= 20 && s.parts <= P.MAX_PARTICLES && s.parts > 0, `[${name}] 28 heavy hits in a row never put more than ${P.MAX_PARTICLES} bits in the air`, s.parts);
 		await idle();
+
+		// ---- part 2: a card really played is drawn on the layer, and the old figure is not shown
+		await page.evaluate(() => window.__pokespire.redraw());
+		await idle();
+		const real = await page.evaluate(() => { const Q = window.__pokespire, C0 = Q.view().combat; const a = Q.legal().find((x) => x.t === 'fight' && x.a.t === 'play' && x.a.tgt); if (!a) return null; const n0 = Q.fx().played.length, hp0 = C0.units.find((u) => u.uid === a.a.tgt).hp; Q.act(a); const C1 = Q.view().combat; return { ended: !C1, hit: !!C1 && C1.units.find((u) => u.uid === a.a.tgt).hp < hp0, n0 }; });
+		if (real && !real.ended) {
+			await sleep(60);
+			s = await fx();
+			const pl = s.played.slice(real.n0);
+			const old = await page.evaluate(() => { const m = [...document.querySelectorAll('.ps-arena .ps-mfx, .ps-arena .ps-mbit')]; return { n: m.length, shown: m.filter((e) => getComputedStyle(e).visibility !== 'hidden').length }; });
+			A(pl.length >= 1 && pl.every((x) => typeof x[0] === 'string' && ['shot', 'fall', 'mark'].includes(x[2]) && x[3] >= 1) && (s.heads + s.marks + s.parts + s.later) > 0 && s.running, `[${name}] playing a card for real: its figure is played on the layer (${pl.map((x) => x[0] + ' as a ' + x[2]).join(', ')})`, { pl, s: [s.heads, s.marks, s.parts, s.later] });
+			A(old.n >= 1 && old.shown === 0, `[${name}] and the old vector figure is still in the page but not shown`, old);
+			await shot('3_played');
+			A(await idle(), `[${name}] it plays out and the layer sleeps`);
+		} else A(true, `[${name}] (no attack with a target could be played here)`);
+		// (a shot's hit lands when its head does: drawn frames with a known card)
+		const shotPlay = await page.evaluate(() => { const Q = window.__pokespire; return typeof Q.fxPlay === 'function' ? Q.fxPlay('watergun') : null; });
+		A(!!shotPlay && shotPlay.lands === 7 && shotPlay.after.heads === 1 && shotPlay.after.later >= 1 && shotPlay.after.parts === shotPlay.before.parts && shotPlay.after.played[shotPlay.after.played.length - 1].join() === 'watergun,beam,shot,1,true', `[${name}] Water Gun: a head sets out for the enemy, and its burst waits the 7 ticks it flies`, shotPlay);
+		A(await waitFor(async () => { const z = await fx(); return z.heads === 0 && z.parts > 0; }, 2000), `[${name}] the head arrives and the burst lands`);
+		await idle();
+		const swipes = await page.evaluate(() => window.__pokespire.fxPlay('furyswipes'));
+		A(!!swipes && swipes.lands === 0 && swipes.after.marks === 3 && swipes.after.heads === 0, `[${name}] Fury Swipes: three slashes on the spot, nothing to wait for`, swipes);
+		await sleep(180);
+		await shot('4_swipes');
+		await idle();
+		const sip = await page.evaluate(() => window.__pokespire.fxPlay('absorb'));
+		A(!!sip && sip.lands > 0 && sip.after.later >= 1, `[${name}] Absorb: its bits fly back once it lands`, sip);
+		A(await waitFor(async () => (await fx()).parts >= 8, 2000) && await idle(), `[${name}] they do, and it ends`);
 
 		// ---- nothing is in a tap's way, and the fight is still yours
 		await page.evaluate(() => window.__pokespire.redraw());

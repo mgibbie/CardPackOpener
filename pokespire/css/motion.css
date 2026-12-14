@@ -147,6 +147,9 @@
         multiple so its pixels are the sprites' pixels; over the Pokemon, under nothing that is pressed */
 .ps-fxcanvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: 4; }
 
+/* (part 2: with motion on, a move's figure is drawn on the layer, so the old vector figure and its bits are not shown) */
+@media (prefers-reduced-motion: no-preference) { .ps-arena .ps-mfx, .ps-arena .ps-mbit { visibility: hidden; } }
+
 /* ---- reduce motion: nothing here moves (the flash, the number and the sounds still tell what happened) */
 @media (prefers-reduced-motion: reduce) {
 	.ps-shadow, .ps-dust, .ps-arena.shake-1, .ps-arena.shake-2, .ps-arena.shake-3 { animation: none !important; }

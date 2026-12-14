@@ -10,6 +10,8 @@
 //     pixels), ticking 30 times a second with held frames, and asleep whenever nothing is in the air.
 // View only: nothing here reads or changes a fight.
 
+import { planOf, landsAfter, drawHead, drawMark } from './figures.js';
+
 /** Ticks a second: effects move in held frames, as the Pokemon do (G1). */
 export const TICKS = 30;
 /** The most particles in the air at once; a burst that would pass it is thinned, oldest first. */
@@ -77,6 +79,7 @@ export function stepAll(list) {
 	for (const p of list) {
 		const age = p.age + 1;
 		if (age >= p.life) continue;
+		if (age <= 0) { out.push({ ...p, age }); continue; }   // (not set out yet)
 		const vx = p.vx * p.drag, vy = p.vy * p.drag + p.grav;
 		out.push({ ...p, age, vx, vy, x: p.x + vx + (p.sway ? Math.sin(p.ph + age * 0.55) * p.sway : 0), y: p.y + vy });
 	}
@@ -114,11 +117,13 @@ export class FxLayer {
 		this.canvas = doc ? doc.createElement('canvas') : null;
 		if (this.canvas) { this.canvas.className = 'ps-fxcanvas'; this.canvas.setAttribute('aria-hidden', 'true'); }
 		this.parts = []; this.glows = []; this.stop = null; this.raf = 0; this.last = 0; this.acc = 0; this.ticks = 0;
+		this.heads = []; this.marks = []; this.later = [];   // (part 2: figures in flight, marks on the spot, and what is still to come)
+		this.played = [];   // (the last figures played: [card id, figure, 'shot' | 'fall' | 'mark', how many, signature?]; the tests read it)
 		this.log = [];   // (the last hits landed: [type, weight, particles, x, y]; the tests read it)
 		this.still = false;
 	}
 	/** Reduce motion: nothing is thrown and nothing flashes (set by the page from the media query). */
-	setStill(on) { this.still = !!on; if (this.still) { this.parts = []; this.glows = []; this.stop = null; this.draw(); } }
+	setStill(on) { this.still = !!on; if (this.still) { this.parts = []; this.glows = []; this.stop = null; this.heads = []; this.marks = []; this.later = []; this.draw(); } }
 	attach(arena) {
 		if (!this.canvas || !arena) return;
 		const w = Math.max(8, Math.round(arena.clientWidth / PIXEL)), h = Math.max(8, Math.round(arena.clientHeight / PIXEL));   // (the box inside its border: what the canvas covers)
@@ -126,8 +131,10 @@ export class FxLayer {
 		if (this.canvas.parentNode !== arena) arena.appendChild(this.canvas);
 		this.draw();
 	}
-	hit({ type, weight = 1, x = 0.5, y = 0.5, dir = 1, seed = '' }) {
+	hit({ type, weight = 1, x = 0.5, y = 0.5, dir = 1, seed = '', delay = 0 }) {
 		const wt = Math.max(0, Math.min(3, weight | 0));
+		// (a hit carried by a head in flight lands when the head does)
+		if (delay > 0 && !this.still && this.canvas) { this.later.push({ left: delay | 0, run: () => this.hit({ type, weight, x, y, dir, seed }) }); this.wake(); return -1; }
 		if (this.still || !this.canvas) { this.log.push([type, wt, 0, x, y]); if (this.log.length > 40) this.log.shift(); return 0; }
 		const K = kitOf(type), w = WEIGHT[wt], cx = x * this.canvas.width, cy = y * this.canvas.height;
 		const fresh = burstOf(type, wt, seed, dir).map((p) => ({ ...p, x: p.x + cx, y: p.y + cy }));
@@ -140,12 +147,58 @@ export class FxLayer {
 		this.wake();
 		return fresh.length;
 	}
-	busy() { return this.parts.length > 0 || this.glows.length > 0 || !!this.stop; }
+	/**
+	 * Plays a move's figure. fig / motion: its figure and how that moves (movefx.js); id: the card's id (its signature);
+	 * type: its type; to: where it lands, and from: where its user stands (shares of the arena, 0..1); dir: 1 when it
+	 * flies to the right. Returns the ticks until it lands (0 for a mark).
+	 */
+	play({ fig, motion, id = null, type, to, from = null, dir = 1, seed = '' }) {
+		const plan = planOf(fig, motion, id);
+		this.played.push([id, plan.fig, plan.travel || 'mark', plan.n, plan.sig]); if (this.played.length > 40) this.played.shift();
+		if (this.still || !this.canvas || !to) return 0;
+		const W = this.canvas.width, H = this.canvas.height, K = kitOf(type), x1 = to.x * W, y1 = to.y * H, d = dir < 0 ? -1 : 1;
+		// (where a shot sets out: its user's place when known, else a third of the arena back along its path)
+		const x0 = from ? from.x * W : x1 - d * W * 0.3, y0 = from ? from.y * H : y1;
+		for (let i = 0; i < plan.n; i++) {
+			const wait = i * 3, off = plan.n > 1 ? (i - (plan.n - 1) / 2) * 5 : 0;
+			if (plan.travel === 'shot') this.heads.push({ kind: plan.head, cols: K.cols, shape: K.shape, x0, y0: y0 + off, x1, y1: y1 + off, age: -wait, ticks: plan.ticks, big: plan.big, dir: d, trail: plan.trail, seed: seed + ':' + i });
+			else if (plan.travel === 'fall') this.heads.push({ kind: plan.head, cols: K.cols, shape: K.shape, x0: x1 + off * 2, y0: -6, x1: x1 + off * 2, y1, age: -wait, ticks: plan.ticks, big: plan.big, dir: d, trail: plan.trail, seed: seed + ':' + i });
+			else this.marks.push({ kind: plan.mark, cols: K.cols, x: x1 + off * (plan.mark === 'slash' ? 1.4 : 0), y: y1 - (plan.mark === 'slash' ? off * 0.6 : 0), age: -wait, life: plan.life, big: plan.big, dir: d });
+		}
+		const lands = landsAfter(plan);
+		// (what a signature adds where it lands: rings that open, bits that fall, rise, or fly back to the user)
+		const extra = () => {
+			for (let i = 0; i < plan.ring; i++) this.marks.push({ kind: 'burst', cols: K.cols, x: x1, y: y1, age: -i * 3, life: 10, big: 0.8 + i * 0.25, dir: d });
+			const r = rngOf('x|' + id + '|' + seed), add = [];
+			for (let i = 0; i < plan.rain; i++) add.push({ x: x1 + (r() - 0.5) * 30, y: y1 - 26 - r() * 14, vx: (r() - 0.5) * 0.4, vy: 1.6 + r() * 1.2, life: 14 + ((r() * 6) | 0), age: 0, col: K.cols[(r() * 3) | 0], shape: K.shape, size: K.size, grav: 0.06, drag: 1, sway: K.sway, ph: r() * 6.283 });
+			for (let i = 0; i < plan.pillar; i++) add.push({ x: x1 + (r() - 0.5) * 12, y: y1 + 12 - r() * 6, vx: (r() - 0.5) * 0.3, vy: -(1.6 + r() * 1.6), life: 12 + ((r() * 8) | 0), age: 0, col: K.cols[(r() * 3) | 0], shape: K.shape, size: K.size, grav: -0.03, drag: 0.98, sway: 0, ph: 0 });
+			for (let i = 0; i < plan.back; i++) { const life = 10 + ((r() * 6) | 0); add.push({ x: x1 + (r() - 0.5) * 10, y: y1 + (r() - 0.5) * 10, vx: (x0 - x1) / life, vy: (y0 - y1) / life - 0.4 + r() * 0.8, life, age: -((r() * 5) | 0), col: K.cols[1 + ((r() * 2) | 0)], shape: 'mote', size: 2, grav: 0, drag: 1, sway: 0, ph: 0 }); }
+			this.parts = this.parts.concat(add);
+			if (this.parts.length > MAX_PARTICLES) this.parts = this.parts.slice(this.parts.length - MAX_PARTICLES);
+		};
+		if (plan.ring || plan.rain || plan.pillar || plan.back) { if (lands > 0) this.later.push({ left: lands, run: extra }); else extra(); }
+		this.wake();
+		return lands;
+	}
+	busy() { return this.parts.length > 0 || this.glows.length > 0 || !!this.stop || this.heads.length > 0 || this.marks.length > 0 || this.later.length > 0; }
 	tick() {
 		this.ticks++;
 		if (this.stop) { this.stop.left--; if (this.stop.left <= 0) this.stop = null; return; }   // (held: nothing moves on the stopped frame)
 		this.parts = stepAll(this.parts);
 		this.glows = this.glows.map((g) => ({ ...g, age: g.age + 1 })).filter((g) => g.age < g.life);
+		// (heads fly on and leave a trail of their type; marks age; what was waiting for a head happens when it lands)
+		const trail = [];
+		this.heads = this.heads.map((h) => ({ ...h, age: h.age + 1 })).filter((h) => h.age <= h.ticks);
+		for (const h of this.heads) {
+			if (h.age < 1 || h.kind === 'beam' || h.kind === 'bolt') continue;
+			const k = h.age / h.ticks, r = rngOf(h.seed + '|' + h.age);
+			for (let i = 0; i < h.trail; i++) trail.push({ x: h.x0 + (h.x1 - h.x0) * k - h.dir * 2 + (r() - 0.5) * 3, y: h.y0 + (h.y1 - h.y0) * k + (r() - 0.5) * 3, vx: -h.dir * (0.2 + r() * 0.5), vy: (r() - 0.5) * 0.6, life: 5 + ((r() * 5) | 0), age: 0, col: h.cols[(r() * 3) | 0], shape: h.shape === 'ring' || h.shape === 'wisp' ? 'mote' : h.shape, size: 2, grav: 0, drag: 0.9, sway: 0, ph: 0 });
+		}
+		if (trail.length) { this.parts = this.parts.concat(trail); if (this.parts.length > MAX_PARTICLES) this.parts = this.parts.slice(this.parts.length - MAX_PARTICLES); }
+		this.marks = this.marks.map((m) => ({ ...m, age: m.age + 1 })).filter((m) => m.age < m.life);
+		const due = [];
+		this.later = this.later.filter((l) => { l.left--; if (l.left <= 0) { due.push(l); return false; } return true; });
+		for (const l of due) l.run();
 	}
 	draw() {
 		const c = this.canvas; if (!c || !c.getContext) return;
@@ -157,7 +210,10 @@ export class FxLayer {
 			g.fillStyle = gl.col; g.globalAlpha = 0.22; g.beginPath(); g.arc(Math.round(gl.x), Math.round(gl.y), Math.max(1, Math.round(gl.r * (0.6 + 0.4 * k))), 0, 6.2832); g.fill();
 			g.globalAlpha = 0.3; g.beginPath(); g.arc(Math.round(gl.x), Math.round(gl.y), Math.max(1, Math.round(gl.r * 0.5 * k)), 0, 6.2832); g.fill();
 		}
+		for (const m of this.marks) if (m.age >= 0) drawMark(g, m, m.cols);
+		for (const h of this.heads) { if (h.age < 0) continue; const k = Math.min(1, h.age / h.ticks); drawHead(g, h, h.x0 + (h.x1 - h.x0) * k, h.y0 + (h.y1 - h.y0) * k, h.cols); }
 		for (const p of this.parts) {
+			if (p.age < 0) continue;
 			g.globalAlpha = alphaOf(p); g.fillStyle = p.col;
 			const s = p.size > 2 ? 2 : 1, px = Math.round(p.x), py = Math.round(p.y);
 			for (const [dx, dy] of SHAPES[p.shape] || SHAPES.mote) g.fillRect(px + dx * s, py + dy * s, s, s);
@@ -180,5 +236,5 @@ export class FxLayer {
 		};
 		this.raf = requestAnimationFrame(loop);
 	}
-	stats() { return { parts: this.parts.length, glows: this.glows.length, stop: this.stop ? this.stop.left : 0, running: !!this.raf, ticks: this.ticks, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, log: this.log.slice(), still: this.still }; }
+	stats() { return { heads: this.heads.length, marks: this.marks.length, later: this.later.length, played: this.played.slice(), parts: this.parts.length, glows: this.glows.length, stop: this.stop ? this.stop.left : 0, running: !!this.raf, ticks: this.ticks, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, log: this.log.slice(), still: this.still }; }
 }

@@ -401,8 +401,10 @@ function fxSound(key, type) {
 	sfx.play(sd.name, sd.pitch, sd.vol);
 }
 /** A move's effect, put over a Pokemon (from: the side its user stands on), and heard. */
+const PLAYS = [];   // (G4: the figures of this frame, played on the layer once the arena has its size: { mon, card, from })
 function addFx(mon, card, from) {
 	const { fig } = moveFx(card);
+	PLAYS.push({ mon, card, from });
 	fxSound(fig, card.type);
 	const d = card.kind === 'attack' ? (card.fx || []).find((f) => f.op === 'dmg') : null;
 	// (stage 9: its size by the damage on its card, and bits of its type thrown off where it lands)
@@ -416,7 +418,9 @@ function combatScreen(main, v, L) {
 	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
 	const arena = h('div', 'ps-arena land-' + stop.land);
 	let shake = 0;   // (G1: the worst hit of this frame, 0 to 3; the arena shakes with it)
-	const landed = [];   // (G4: the hits of this frame: { uid, type, weight, dir }; each bursts where it landed)
+	const landed = [];   // (G4: the hits of this frame: { uid, type, weight, dir, card }; each bursts where it landed)
+	PLAYS.length = 0;
+	const signs = [];   // (G4: the weather or terrain that just began, shown as a mark in the middle of the arena)
 	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
 	if (C.field && C.field.weather) arena.classList.add('has-weather');
 	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
@@ -464,7 +468,7 @@ function combatScreen(main, v, L) {
 				// (G1: the hit's WEIGHT is the share of its HP it took: 1 a tenth, 2 a quarter, 3 a half)
 				const share = u.maxHp > 0 ? (p.hp - u.hp) / u.maxHp : 0, weight = share >= 0.5 ? 3 : share >= 0.25 ? 2 : share >= 0.1 ? 1 : 0;
 				if (weight > shake) shake = weight;
-				landed.push({ uid: u.uid, type: (card && card.type) || 'Normal', weight, dir: u.side === 'foe' ? 1 : -1 });
+				landed.push({ uid: u.uid, type: (card && card.type) || 'Normal', weight, dir: u.side === 'foe' ? 1 : -1, card });
 				e.dataset.weight = weight;
 				e.classList.add('fx-hit'); if (weight >= 2) e.classList.add('fx-heavy'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg' + (weight >= 2 ? ' w-' + weight : ''), '-' + (p.hp - u.hp)));
 				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right'); else fxSound('hurt');
@@ -490,7 +494,7 @@ function combatScreen(main, v, L) {
 	}
 	// the weather has just changed: its sign shows over the arena once
 	if (shake) { arena.classList.add('shake-' + shake); arena.dataset.shake = shake; }
-	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); }
+	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); signs.push({ fig: sign, type: { sun: 'Fire', rain: 'Water', snow: 'Ice', sand: 'Ground' }[sign] || 'Normal' }); }
 	// a terrain has just spread: a ring of its color over the arena, once
 	if (was && now.terrain && now.terrain !== was.terrain) { arena.insertAdjacentHTML('beforeend', fxHTML('aura', { electric: '#f7d02c', grassy: '#7ac74c', misty: '#f0a8d0', psychic: '#c77dff' }[now.terrain] || '#fff').replace('mf-self', 'mf-field')); fxSound('terrain'); }
 	// the hazards laid on each side's floor (stage 9): drawn at that side's feet, with a plate naming them
@@ -507,13 +511,25 @@ function combatScreen(main, v, L) {
 	queueMicrotask(() => {
 		if (!arena.isConnected) return;
 		FX.attach(arena);
-		if (!landed.length) return;
 		const ar = arena.getBoundingClientRect();
+		if (!ar.width || !ar.height) return;
+		const at = (el, fy = 0.58) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * fy - ar.top) / ar.height }; };
+		// (each figure of the frame: where it lands, and for a shot the first Pokémon of the other side as where it set out)
+		const wait = new Map();
+		for (const pl of PLAYS) {
+			if (!pl.mon || !pl.mon.isConnected) continue;
+			const fxm = moveFx(pl.card), to = at(pl.mon), dir = pl.from === 'right' ? -1 : 1, unit = pl.mon.closest('.ps-unit');
+			const other = fxm.motion === 'shot' ? arena.querySelector('.ps-unit.side-' + (unit && unit.classList.contains('side-foe') ? 'you' : 'foe') + ':not(.fainted):not(.gone) .ps-mon') : null;
+			const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id: pl.card.id, type: pl.card.type, to, from: other ? at(other) : null, dir, seed: pl.card.id + ':' + C.round + ':' + (unit ? unit.dataset.uid : '') });
+			if (unit && lands > 0) wait.set(unit.dataset.uid, Math.max(wait.get(unit.dataset.uid) || 0, lands));
+		}
+		for (const sg of signs) FX.play({ fig: sg.fig, motion: 'field', type: sg.type, to: { x: 0.5, y: 0.45 }, seed: sg.fig + ':' + C.round });
+		if (!landed.length) return;
 		for (const hit of landed) {
 			const mon = arena.querySelector('.ps-unit[data-uid="' + String(hit.uid).replace(/["\\]/g, '') + '"] .ps-mon');
 			if (!mon || !ar.width || !ar.height) continue;
 			const r = mon.getBoundingClientRect();
-			FX.hit({ type: hit.type, weight: hit.weight, dir: hit.dir, seed: hit.uid + ':' + C.round + ':' + now.units[hit.uid].hp, x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height });
+			FX.hit({ type: hit.type, weight: hit.weight, dir: hit.dir, delay: wait.get(String(hit.uid)) || 0, seed: hit.uid + ':' + C.round + ':' + now.units[hit.uid].hp, x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height });
 		}
 	});
 	// the hand of the Pokemon picked
@@ -788,6 +804,8 @@ window.__pokespire = {
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
 	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(),
+	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
+	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
 	wallet: () => Stars.stars(), pay: () => pay,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
