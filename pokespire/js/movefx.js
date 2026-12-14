@@ -114,12 +114,14 @@ export function bitsHTML(type, color, seed = '', delay = 0.12) {
 }
 
 // ---------------------------------------------------------------- the weather over the arena
+/** A plate's icon: one of the page's own 16 x 16 pixel icons (pokespire/icons/<name>.png, tools/pokespire_gen_icons.py). */
+const plateIcon = (name) => `<span class="ps-nicon ps-ui" data-icon="${name}" aria-hidden="true" style="background-image:url('/pokespire/icons/${name}.png')"></span>`;
 export const WEATHER = {
-	sun: { name: 'Harsh sunlight', icon: '☀️', n: 7 },
-	rain: { name: 'Rain', icon: '🌧️', n: 80 },
-	hail: { name: 'Hail', icon: '🌨️', n: 34 },
-	snow: { name: 'Snow', icon: '❄️', n: 34 },
-	sand: { name: 'Sandstorm', icon: '🌪️', n: 30 },
+	sun: { name: 'Harsh sunlight', icon: 'ui_sun', n: 7 },
+	rain: { name: 'Rain', icon: 'ui_rain', n: 80 },
+	hail: { name: 'Hail', icon: 'ui_hail', n: 34 },
+	snow: { name: 'Snow', icon: 'ui_snow', n: 34 },
+	sand: { name: 'Sandstorm', icon: 'ui_sand', n: 30 },
 };
 function rng(seed) { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 /**
@@ -133,15 +135,15 @@ export function weatherHTML(weather, seed = '') {
 	let bits = '';
 	for (let i = 0; i < W.n; i++) bits += `<i style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 3).toFixed(2)}s;animation-duration:${(0.7 + r() * 0.9).toFixed(2)}s;--s:${(0.6 + r() * 0.9).toFixed(2)}"></i>`;
 	const turns = Number.isFinite(weather.turns) ? ` <span class="ps-wturns">${weather.turns | 0}</span>` : '';
-	return `<div class="ps-weather w-${w}" data-w="${w}" aria-hidden="true">${bits}</div><div class="ps-wplate w-${w}">${W.icon} ${W.name}${turns}</div>`;
+	return `<div class="ps-weather w-${w}" data-w="${w}" aria-hidden="true">${bits}</div><div class="ps-wplate w-${w}">${plateIcon(W.icon)} ${W.name}${turns}</div>`;
 }
 
 // ---------------------------------------------------------------- the terrain on the arena's floor (stage 8)
 export const TERRAIN = {
-	electric: { name: 'Electric Terrain', icon: '⚡', col: '#f7d02c' },
-	grassy: { name: 'Grassy Terrain', icon: '🌿', col: '#7ac74c' },
-	misty: { name: 'Misty Terrain', icon: '🌫️', col: '#f0a8d0' },
-	psychic: { name: 'Psychic Terrain', icon: '🔮', col: '#c77dff' },
+	electric: { name: 'Electric Terrain', icon: 'node_story', col: '#f7d02c' },
+	grassy: { name: 'Grassy Terrain', icon: 'node_grass', col: '#7ac74c' },
+	misty: { name: 'Misty Terrain', icon: 'ui_mist', col: '#f0a8d0' },
+	psychic: { name: 'Psychic Terrain', icon: 'ui_orb', col: '#c77dff' },
 };
 const fx1 = (n) => (Math.round(n * 10) / 10).toString();
 const TERRAIN_DRAW = {
@@ -164,7 +166,7 @@ export function terrainHTML(terrain, seed = '') {
 	const T = TERRAIN[t], r = rng(t + ':' + seed);
 	const turns = Number.isFinite(terrain.turns) ? ' <span class="ps-wturns">' + (terrain.turns | 0) + '</span>' : '';
 	return '<div class="ps-terrain t-' + t + '" data-t="' + t + '" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none">' + TERRAIN_DRAW[t](r, T.col) + '</svg></div>'
-		+ '<div class="ps-tplate t-' + t + '">' + T.icon + ' ' + T.name + turns + '</div>';
+		+ '<div class="ps-tplate t-' + t + '">' + plateIcon(T.icon) + ' ' + T.name + turns + '</div>';
 }
 
 // ---------------------------------------------------------------- a status, worn by the Pokemon that has it (stage 9)
