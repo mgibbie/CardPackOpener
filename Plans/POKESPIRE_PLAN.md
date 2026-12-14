@@ -547,16 +547,24 @@ sprite of has no face and keeps a badge or an icon.
 | Sinnoh | every Gym Leader, the Elite Four, the Champion, the rival, Cyrus, Team Galactic |
 | Hoenn | every Gym Leader, the Elite Four, the Champion, the rival, Archie, Team Aqua |
 | Johto | every Gym Leader, the Elite Four, the Champion, the rival, Team Rocket (not Archer) |
-| Unova, Kalos, Alola, Galar, Paldea | nobody of their own: each wears a stand-in (below) |
+| Unova | every Gym Leader, the Elite Four, the Champion, the rival, Ghetsis, Team Plasma: figures of our own (below) |
+| Kalos, Alola, Galar, Paldea | nobody of their own yet: each wears a stand-in (below) |
 
 Hoenn's and Johto's are cut by `tools/pokespire_gen_faces.py` into `pokespire/faces` (one frame each, clear behind), from
 the sheets of the games the overworld is built from: Emerald's people for Hoenn, Crystal's for Johto. Crystal's people
 are half the height of the others. Before that (2026-12-14, the same day) Hoenn's leaders showed on a solid box, since
 their sheets keep the background as a palette colour.
 
+**Figures of our own** (owner, 2026-12-14: asked for a pixel-art skill, said no more sprites would be supplied, and
+said "Yes" to original sprites, one region first to judge them). `tools/pokespire_gen_trainers.py` DRAWS a figure for
+each trainer from parts (a body, hair, headwear, clothes, extras) in colours chosen for their job and type: Unova's 16
+so far. They are new characters under the trainers' names; none is a likeness of the games' character of that name
+(where a part or colour would match the canon look, another is chosen on purpose). The skill is
+`.claude/skills/pixel-art`.
+
 **Stand-ins** (`story.js` `STANDINS`; owner, 2026-12-14: "The trainers all need their own sprite not the Pokemon
 leading their team"; asked where from, with no sprite of them anywhere and none to be drawn: "Existing generic
-sprites"). Each of the 77 trainers the games here have no sprite of (the five newer regions' people and Johto's
+sprites"). Each trainer the games here have no sprite of and we have not drawn yet (four newer regions' people and Johto's
 Archer) wears the closest trainer class the overworld already has, under their own name: Viola the photographer wears
 the cameraman, Grusha a skier, Piers a guitarist, Team Skull a biker. Nobody is drawn, none is a likeness, and no two
 in a campaign share one. A real sprite, once the owner supplies it, goes in `FACES` and wins.
