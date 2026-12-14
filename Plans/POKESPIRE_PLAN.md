@@ -546,9 +546,8 @@ sprite of has no face and keeps a badge or an icon.
 | Kanto | every Gym Leader, the Elite Four, the Champion, the rival, Giovanni, Team Rocket |
 | Sinnoh | every Gym Leader, the Elite Four, the Champion, the rival, Cyrus, Team Galactic |
 | Hoenn | every Gym Leader, the Elite Four, the Champion, the rival, Archie, Team Aqua |
-| Johto | every Gym Leader, the Elite Four, the Champion, the rival, Team Rocket (not Archer) |
-| Unova | every Gym Leader, the Elite Four, the Champion, the rival, Ghetsis, Team Plasma: figures of our own (below) |
-| Kalos, Alola, Galar, Paldea | nobody of their own yet: each wears a stand-in (below) |
+| Johto | every Gym Leader, the Elite Four, the Champion, the rival, Team Rocket; Archer is a figure of our own |
+| Unova, Kalos, Alola, Galar, Paldea | everyone: figures of our own (below) |
 
 Hoenn's and Johto's are cut by `tools/pokespire_gen_faces.py` into `pokespire/faces` (one frame each, clear behind), from
 the sheets of the games the overworld is built from: Emerald's people for Hoenn, Crystal's for Johto. Crystal's people
@@ -557,21 +556,15 @@ their sheets keep the background as a palette colour.
 
 **Figures of our own** (owner, 2026-12-14: asked for a pixel-art skill, said no more sprites would be supplied, and
 said "Yes" to original sprites, one region first to judge them). `tools/pokespire_gen_trainers.py` DRAWS a figure for
-each trainer from parts (a body, hair, headwear, clothes, extras) in colours chosen for their job and type: Unova's 16
-so far. They are new characters under the trainers' names; none is a likeness of the games' character of that name
+each trainer from parts (a body, hair, headwear, clothes, extras) in colours chosen for their job and type: 77 of them
+(Unova's 16 first, then on "do the rest of the regions" Kalos, Alola, Galar, Paldea and Johto's Archer). They are new characters under the trainers' names; none is a likeness of the games' character of that name
 (where a part or colour would match the canon look, another is chosen on purpose). The skill is
 `.claude/skills/pixel-art`.
 
-**Stand-ins** (`story.js` `STANDINS`; owner, 2026-12-14: "The trainers all need their own sprite not the Pokemon
-leading their team"; asked where from, with no sprite of them anywhere and none to be drawn: "Existing generic
-sprites"). Each trainer the games here have no sprite of and we have not drawn yet (four newer regions' people and Johto's
-Archer) wears the closest trainer class the overworld already has, under their own name: Viola the photographer wears
-the cameraman, Grusha a skier, Piers a guitarist, Team Skull a biker. Nobody is drawn, none is a likeness, and no two
-in a campaign share one. A real sprite, once the owner supplies it, goes in `FACES` and wins.
-
-**The ace is the last resort** (owner, the same day: "Keep the ace Pokémon" until a trainer has a sprite). A trainer
-with neither a sprite nor a stand-in would be shown by the Pokémon that leads their team (`aceOf`), labelled with both
-names ("Elesa: Zebstrika"). It was live for a few hours for the five regions; nobody needs it now.
+**Fallbacks, none in use.** For a few hours on 2026-12-14 the trainers with no sprite were shown by their ace Pokémon,
+then (owner: "The trainers all need their own sprite not the Pokemon leading their team") by the closest generic
+trainer class the overworld has (`STANDINS`), until the figures above were drawn. Both remain in `faceHTML` for a
+trainer added later with no sprite: a stand-in first, then the ace (`aceOf`), labelled with both names.
 
 A face shows on the trainer's map node (beside the badge or icon), beside the map with the Gym's badge (the League: its
 four and the Champion in a row), and in the fight's banner. Random regions' made-up people have none.
@@ -591,8 +584,7 @@ laid on, with a plate that names them: Spikes (4 to a layer, up to 3 layers), To
 steps 100, 75, 50, 25 %, so a key, a pad and a finger all work it. The volume is the kit's, so every game that plays
 through the kit is as loud as it says; only Pokespire has the button so far.
 
-Not built yet: the real sprites of the trainers the games here have none of (generic trainer classes stand in; real
-ones need art the owner supplies), the
+Not built yet: more body shapes and poses for the drawn figures (they share one), the
 story on the starter screen and before each fight, the screens (Reflect, Light Screen) and rooms drawn in the arena.
 
 ## 13. Later stages
