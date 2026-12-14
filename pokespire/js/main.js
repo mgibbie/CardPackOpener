@@ -248,7 +248,7 @@ function render(v, L) {
 		if (!room) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: out ? here : v.region.name + ':' + v.act + ':bg', hour } : { land: TITLE_LAND.land, seed: 'title:' + TITLE_LAND.land, hour: TITLE_LAND.hour });
 		const kind = (room === 'map' ? '' : room) || (ph === 'grass' ? 'grass' : ph === 'event' ? 'event:' + ((v.pending && v.pending.event) || 'lostitem') : '');
 		const bar = stage.querySelector(':scope > .ps-hud');   // (a room hangs nothing on its wall behind the top bar)
-		if (kind) PLACE.show(stage, { kind, seed: here, hour, top: bar ? bar.offsetTop + bar.offsetHeight : 0 }); else PLACE.hide();
+		if (kind) PLACE.show(stage, { kind, seed: here, hour, top: bar ? bar.offsetTop + bar.offsetHeight : 0, land: v && v.region ? stopOf(v).land : '' }); else PLACE.hide();
 	});
 	if (!v) { if (MODE === 'normal') menuScreen(); else stage.appendChild(h('div', 'ps-wait', MODE === 'spectate' ? 'Waiting for ' + esc(SPECTATE) + '…' : 'Loading…')); banner(); if (pad) pad.refresh(true); return; }
 	stage.appendChild(hud(v, L));
@@ -847,7 +847,7 @@ function grassScreen(main, v, L) {
 		const sp = SPECIES[w.species] || { n: w.species, t: [] };
 		const col = h('div', 'ps-starter');
 		col.innerHTML = `<div class="ps-wild">${img(w.species, false, 'ps-bigspr')}<i class="ps-tuft" aria-hidden="true"></i></div><div class="ps-sname">${esc(sp.n)} <span class="muted">Lv ${w.level}</span></div><div>${sp.t.map(typeChip).join(' ')}</div>`;
-		col.querySelector('.ps-tuft').style.backgroundImage = `url(${PLACE.tuftURL()})`;   // (P3: it stands IN the grass)
+		col.querySelector('.ps-tuft').style.backgroundImage = `url(${PLACE.tuftURL(stopOf(v).land)})`;   // (P3: it stands IN the grass)
 		col.appendChild(btn('Catch ' + esc(sp.n), 'green wide b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) }));
 		row.appendChild(col);
 	});
