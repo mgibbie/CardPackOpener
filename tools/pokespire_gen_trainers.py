@@ -62,6 +62,15 @@ BROAD = part(23,
     '...KxxxKKxxxK...',
     '...KKK....KKK...')
 
+# (a POSE: the arm on your right raised in a wave. '_' clears what is under it.)
+WAVE = part(21,
+    '.............s..',
+    '............us..',
+    '............tu..',
+    '................',
+    '............u_..',
+    '............u_..')
+
 HAIR = {
     'none': part(0),
     'short': part(12,
@@ -290,8 +299,9 @@ def ramp(base):
     return ('#%02x%02x%02x' % up, base, '#%02x%02x%02x' % dn)
 
 
-def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), accent='#ffd54a', shoes='#6a4a31', body='slim'):
-    """body: 'slim', 'broad' (wider shoulders and stance) or 'small' (a child: two rows shorter, standing on the same floor)."""
+def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), accent='#ffd54a', shoes='#6a4a31', body='slim', pose='stand'):
+    """body: 'slim', 'broad' (wider shoulders and stance) or 'small' (a child: two rows shorter, standing on the same floor).
+    pose: 'stand' or 'wave' (one arm raised; slim builds only)."""
     A, a, d = ramp(hair_col)
     T, t, u = ramp(top_col)
     _, B, b = ramp(bottom_col)
@@ -300,15 +310,44 @@ def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), acc
     # (under a hat or a hood the hair is only what shows at the sides: its top rows are dropped)
     hair_rows = HAIR[hair] if head in ('none', 'band', 'visor') else [E if i < 17 else r for i, r in enumerate(HAIR[hair])]
     base = [BROAD[i] if BROAD[i] != E else r for i, r in enumerate(BODY)] if body == 'broad' else BODY
-    layers = [base, WEAR[wear]] + [EXTRA[e] for e in extras if e not in ('glasses', 'beard', 'mask')] + [hair_rows] + [EXTRA[e] for e in extras if e in ('glasses', 'beard', 'mask')] + [HEAD[head]]
-    im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
-    px = im.load()
-    for rows in layers:
+    # (each layer with where it comes from: the light needs to know what is hair or a hat, and what is the body)
+    layers = [(base, 'body'), (WEAR[wear], 'body')] + [(EXTRA[e], 'body') for e in extras if e not in ('glasses', 'beard', 'mask')]
+    if pose == 'wave' and body == 'slim':
+        layers.append((WAVE, 'body'))
+    layers += [(hair_rows, 'over')] + [(EXTRA[e], 'face') for e in extras if e in ('glasses', 'beard', 'mask')] + [(HEAD[head], 'over')]
+    grid = [[None] * 16 for _ in range(32)]   # (the role letter and its layer at each pixel, or None for clear)
+    for rows, src in layers:
         for y_, row in enumerate(rows):
             for x_, ch in enumerate(row):
-                if ch != '.':
-                    c = pal[ch]
-                    px[x_, y_] = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+                if ch == '_':
+                    grid[y_][x_] = None
+                elif ch != '.':
+                    grid[y_][x_] = (ch, src)
+    # ---- the light comes from above:
+    for y_ in range(1, 32):
+        for x_ in range(16):
+            here, above = grid[y_][x_], grid[y_ - 1][x_]
+            if not here or not above:
+                continue
+            # (hair or a hat throws a shadow on the skin just under it)
+            if here[0] in 'sS' and above[1] == 'over':
+                grid[y_][x_] = ('h', here[1])
+            # (and the chin on the top of the chest)
+            elif here[0] in 'tT' and here[1] == 'body' and above[0] in 'sSh' and above[1] == 'body' and 4 <= x_ <= 11:
+                grid[y_][x_] = ('u', here[1])
+    # (the side away from the light: the last lit pixel of each row of clothes on your right goes to its dark shade)
+    for y_ in range(23, 30):
+        xs = [x_ for x_ in range(16) if grid[y_][x_] and grid[y_][x_][0] in 'tTB']
+        if len(xs) >= 6:
+            x_ = xs[-1]
+            grid[y_][x_] = ('u' if grid[y_][x_][0] in 'tT' else 'b', grid[y_][x_][1])
+    im = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+    px = im.load()
+    for y_ in range(32):
+        for x_ in range(16):
+            if grid[y_][x_]:
+                c = pal[grid[y_][x_][0]]
+                px[x_, y_] = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
     if body == 'small':
         # (a row out of the chest and one out of the legs; everything above comes down to stand on the same floor)
         rows = [im.crop((0, r, 16, r + 1)) for r in range(32) if r not in (25, 28)]
@@ -325,7 +364,7 @@ TRAINERS = {
         'Cilan': ('cilan', dict(skin='tan', hair='short', hair_col='#6a4428', head='wide', top_col='#5aa846', wear='plain', bottom_col='#7a6a4a', extras=('apron',), accent='#c8a050')),            # a gardener in a straw hat
         'Lenora': ('lenora', dict(skin='fair', hair='bun', hair_col='#9aa0aa', head='none', top_col='#d8c8a0', wear='coat', bottom_col='#6a5a4a', extras=('glasses',))),                             # a curator: grey bun, glasses, cream coat
         'Burgh': ('burgh', dict(skin='deep', hair='short', hair_col='#28242c', head='beret', top_col='#e07830', wear='plain', bottom_col='#4a5a3a', extras=('stripe',), accent='#b8d848')),          # a painter in an orange beret
-        'Elesa': ('elesa', dict(skin='tan', hair='spiky', hair_col='#c8402c', head='none', top_col='#3068c8', wear='plain', bottom_col='#28303c', extras=('bolt',), accent='#ffe040')),             # red spiky hair, a blue jacket with a bolt
+        'Elesa': ('elesa', dict(skin='tan', hair='spiky', hair_col='#c8402c', head='none', top_col='#3068c8', wear='plain', bottom_col='#28303c', extras=('bolt',), accent='#ffe040', pose='wave')),             # red spiky hair, a blue jacket with a bolt
         'Clay': ('clay', dict(skin='fair', hair='short', hair_col='#b0b0b0', head='hardhat', top_col='#e08030', wear='plain', bottom_col='#5a4a3a', extras=('beard',), accent='#f0c830', body='broad')),            # a site foreman: hard hat, grey beard
         'Skyla': ('skyla', dict(skin='deep', hair='bob', hair_col='#28242c', head='flier', top_col='#b08858', wear='coat', bottom_col='#4a4038', extras=('scarf',))),                                # a flier: leather cap and goggles, a white scarf
         'Brycen': ('brycen', dict(skin='fair', hair='none', hair_col='#ffffff', head='hood', top_col='#a8d8f0', wear='coat', bottom_col='#3a5a7a', extras=('belt',), accent='#f0f8ff')),             # a white-blue parka, hood up
@@ -335,14 +374,14 @@ TRAINERS = {
         'Grimsley': ('grimsley', dict(skin='fair', hair='long', hair_col='#c8ccd8', head='wide', top_col='#3a3440', wear='coat', bottom_col='#28242c', extras=(), accent='#903040')),               # silver hair under a wide dark hat
         'Caitlin': ('caitlin', dict(skin='deep', hair='bob', hair_col='#30a8a0', head='none', top_col='#4a3a90', wear='robe', bottom_col='#2a2058', extras=('star',), accent='#f0d870')),            # a teal bob, an indigo robe with a star
         'Alder': ('alder', dict(skin='tan', hair='short', hair_col='#a8a8a8', head='cap', top_col='#b89860', wear='coat', bottom_col='#5a5040', extras=('beard',), accent='#3a8a4a', body='broad')),               # an old traveller: green cap, grey beard, long coat
-        'Cheren': ('cheren', dict(skin='fair', hair='spiky', hair_col='#8a5a30', head='none', top_col='#c83838', wear='plain', bottom_col='#3a4a6a', extras=('open',))),                             # brown spiky hair, a red jacket worn open
+        'Cheren': ('cheren', dict(skin='fair', hair='spiky', hair_col='#8a5a30', head='none', top_col='#c83838', wear='plain', bottom_col='#3a4a6a', extras=('open',), pose='wave')),                             # brown spiky hair, a red jacket worn open
         'Team Plasma': ('plasma', dict(skin='tan', hair='short', hair_col='#28242c', head='cap', top_col='#7a2838', wear='plain', bottom_col='#3a3438', extras=('mask', 'stripe'), accent='#e8e0d0')),  # a grunt: maroon cap and mask
         'Ghetsis': ('ghetsis', dict(skin='fair', hair='short', hair_col='#8a8e98', head='none', top_col='#28305a', wear='coat', bottom_col='#1c2038', extras=('tie',), accent='#e8c040', body='broad')),           # slicked grey hair, a navy coat, a gold tie
     },
     'kalos': {
         'Viola': ('viola', dict(skin='deep', hair='bun', hair_col='#28242c', head='visor', top_col='#8a58b8', wear='plain', bottom_col='#8a7a5a', extras=('stripe',), accent='#b8d848')),   # a black bun under a visor, a violet top
         'Grant': ('grant', dict(skin='fair', hair='short', hair_col='#b84830', head='beanie', top_col='#e08838', wear='plain', bottom_col='#5a5a62', extras=('stripe',), accent='#8a8e98')),   # a climber: red hair under a grey beanie, an orange jacket
-        'Korrina': ('korrina', dict(skin='tan', hair='short', hair_col='#28242c', head='band', top_col='#2c3c78', wear='plain', bottom_col='#28305a', extras=('vee', 'belt'), accent='#40a8e0')),   # a navy gi, a blue belt and headband
+        'Korrina': ('korrina', dict(skin='tan', hair='short', hair_col='#28242c', head='band', top_col='#2c3c78', wear='plain', bottom_col='#28305a', extras=('vee', 'belt'), accent='#40a8e0', pose='wave')),   # a navy gi, a blue belt and headband
         'Ramos': ('ramos', dict(skin='deep', hair='none', hair_col='#ffffff', head='wide', top_col='#7a9a4a', wear='plain', bottom_col='#6a5038', extras=('apron',), accent='#d8b868')),   # an old gardener in a straw hat and apron
         'Clemont': ('clemont', dict(skin='deep', hair='curly', hair_col='#28242c', head='none', top_col='#e8c838', wear='coat', bottom_col='#3a3a44', extras=('bolt',), accent='#3068c8')),   # black curls, a yellow coat with a blue bolt
         'Valerie': ('valerie', dict(skin='fair', hair='bob', hair_col='#e888b0', head='none', top_col='#88d8b8', wear='robe', bottom_col='#3a7a68', extras=('star',), accent='#ffffff')),   # a pink bob, a mint robe
@@ -353,22 +392,22 @@ TRAINERS = {
         'Wikstrom': ('wikstrom', dict(skin='fair', hair='short', hair_col='#9a9ea8', head='beanie', top_col='#8a92a0', wear='coat', bottom_col='#4a4e58', extras=('beard',), accent='#c8ccd8', body='broad')),   # a smith: grey beard, steel-grey coat
         'Drasna': ('drasna', dict(skin='fair', hair='long', hair_col='#a8a8b0', head='none', top_col='#3a8a58', wear='robe', bottom_col='#1c4a30', extras=('star',), accent='#f0c040')),   # long grey hair, a green robe
         'Diantha': ('diantha', dict(skin='deep', hair='bob', hair_col='#c83838', head='none', top_col='#2c2830', wear='coat', bottom_col='#1c1820', extras=('star',), accent='#f0c840')),   # a red bob, a black coat with a gold star
-        'Shauna': ('shauna', dict(skin='fair', hair='short', hair_col='#3878c8', head='none', top_col='#f0d048', wear='skirt', bottom_col='#e07838', extras=())),   # short blue hair, a yellow top, an orange skirt
+        'Shauna': ('shauna', dict(skin='fair', hair='short', hair_col='#3878c8', head='none', top_col='#f0d048', wear='skirt', bottom_col='#e07838', extras=(), pose='wave')),   # short blue hair, a yellow top, an orange skirt
         'Team Flare': ('flare', dict(skin='fair', hair='short', hair_col='#6a4428', head='cap', top_col='#2a8a88', wear='plain', bottom_col='#3a3a44', extras=('mask', 'stripe'), accent='#f0f0e8')),   # a grunt: teal cap and mask
         'Lysandre': ('lysandre', dict(skin='fair', hair='short', hair_col='#8a8e98', head='none', top_col='#f0ece0', wear='coat', bottom_col='#3a3a44', extras=('glasses', 'tie'), accent='#c83030', body='broad')),   # grey hair, glasses, a white coat, a red tie
     },
     'alola': {
         'Ilima': ('ilima', dict(skin='tan', hair='spiky', hair_col='#28242c', head='none', top_col='#48a868', wear='plain', bottom_col='#e8e0c8', extras=('open',))),   # black spiky hair, a green jacket worn open
         'Hala': ('hala', dict(skin='deep', hair='bun', hair_col='#28242c', head='none', top_col='#c83838', wear='plain', bottom_col='#3a3038', extras=('vee', 'belt'), accent='#f0f0e8', body='broad')),   # a black topknot, a red gi, a white belt
-        'Lana': ('lana', dict(skin='fair', hair='tails', hair_col='#e88838', head='none', top_col='#2aa8a8', wear='shorts', bottom_col='#285a88', extras=('stripe',), accent='#ffffff')),   # orange bunches, a teal top, shorts
+        'Lana': ('lana', dict(skin='fair', hair='tails', hair_col='#e88838', head='none', top_col='#2aa8a8', wear='shorts', bottom_col='#285a88', extras=('stripe',), accent='#ffffff', pose='wave')),   # orange bunches, a teal top, shorts
         'Kiawe': ('kiawe', dict(skin='fair', hair='short', hair_col='#e8c848', head='band', top_col='#e86828', wear='shorts', bottom_col='#4a2a20', extras=(), accent='#c83030')),   # short blond hair, a red headband, an orange top
-        'Mallow': ('mallow', dict(skin='deep', hair='bun', hair_col='#e878a8', head='none', top_col='#58a848', wear='plain', bottom_col='#6a5a40', extras=('apron',))),   # a cook: a pink bun, a white apron
+        'Mallow': ('mallow', dict(skin='deep', hair='bun', hair_col='#e878a8', head='none', top_col='#58a848', wear='plain', bottom_col='#6a5a40', extras=('apron',), pose='wave')),   # a cook: a pink bun, a white apron
         'Olivia': ('olivia', dict(skin='fair', hair='long', hair_col='#7a4a28', head='beret', top_col='#b89868', wear='coat', bottom_col='#5a5048', extras=())),   # long brown hair, a sand beret and coat
         'Sophocles': ('sophocles', dict(skin='deep', hair='short', hair_col='#28242c', head='none', top_col='#7a48b8', wear='plain', bottom_col='#3a3a44', extras=('glasses', 'bolt'), accent='#ffe040', body='small')),   # glasses, a purple top with a bolt
         'Acerola': ('acerola', dict(skin='tan', hair='bob', hair_col='#e8e8f0', head='none', top_col='#58506a', wear='robe', bottom_col='#2a2438', extras=('belt',), accent='#b8a8e0', body='small')),   # a white bob, a slate robe
         'Kahili': ('kahili', dict(skin='deep', hair='short', hair_col='#c83838', head='beret', top_col='#f0a8c0', wear='skirt', bottom_col='#e8e8f0', extras=())),   # short red hair, a pink beret and top, a white skirt
         'Kukui': ('kukui', dict(skin='fair', hair='spiky', hair_col='#9a9ea8', head='none', top_col='#2a8a78', wear='coat', bottom_col='#5a4a3a', extras=('open',), body='broad')),   # grey spiky hair, a teal coat worn open
-        'Hau': ('hau', dict(skin='fair', hair='curly', hair_col='#c84828', head='none', top_col='#3878c8', wear='shorts', bottom_col='#e8e0c8', extras=('stripe',), accent='#ffffff')),   # red curls, a blue top, shorts
+        'Hau': ('hau', dict(skin='fair', hair='curly', hair_col='#c84828', head='none', top_col='#3878c8', wear='shorts', bottom_col='#e8e0c8', extras=('stripe',), accent='#ffffff', pose='wave')),   # red curls, a blue top, shorts
         'Team Skull': ('skull', dict(skin='tan', hair='short', hair_col='#e8c848', head='cap', top_col='#6a7078', wear='plain', bottom_col='#2c2c34', extras=('mask', 'stripe'), accent='#58c858')),   # a grunt: grey cap and mask, a green stripe
         'Guzma': ('guzma', dict(skin='deep', hair='mohawk', hair_col='#8a48c8', head='none', top_col='#c83030', wear='plain', bottom_col='#2c2c34', extras=('open',), body='broad')),   # a violet mohawk, a red jacket worn open
     },
@@ -376,7 +415,7 @@ TRAINERS = {
         'Milo': ('milo', dict(skin='deep', hair='curly', hair_col='#28242c', head='none', top_col='#e8e0c8', wear='plain', bottom_col='#3868a8', extras=('apron',), accent='#48a848')),   # a farmhand: black curls, a white apron
         'Nessa': ('nessa', dict(skin='fair', hair='short', hair_col='#e8d068', head='visor', top_col='#2878c8', wear='shorts', bottom_col='#e8e8f0', extras=('stripe',), accent='#ffffff')),   # short blond hair, a blue visor and top, shorts
         'Kabu': ('kabu', dict(skin='deep', hair='none', hair_col='#28242c', head='none', top_col='#c83828', wear='plain', bottom_col='#3a3038', extras=('beard', 'belt'), accent='#f0c040', body='broad')),   # bald with a black beard, a red top
-        'Bea': ('bea', dict(skin='fair', hair='tails', hair_col='#c84828', head='none', top_col='#2c2c34', wear='plain', bottom_col='#2c2c34', extras=('vee', 'belt'), accent='#f0c040')),   # red bunches, a black gi, a gold belt
+        'Bea': ('bea', dict(skin='fair', hair='tails', hair_col='#c84828', head='none', top_col='#2c2c34', wear='plain', bottom_col='#2c2c34', extras=('vee', 'belt'), accent='#f0c040', pose='wave')),   # red bunches, a black gi, a gold belt
         'Opal': ('opal', dict(skin='tan', hair='bun', hair_col='#e8e8f0', head='none', top_col='#e888b0', wear='robe', bottom_col='#a04870', extras=('glasses',))),   # a white bun, glasses, a pink robe
         'Melony': ('melony', dict(skin='deep', hair='long', hair_col='#7a4a28', head='none', top_col='#b8a8e8', wear='coat', bottom_col='#4a4468', extras=('scarf',))),   # long brown hair, a lilac coat, a white scarf
         'Piers': ('piers', dict(skin='fair', hair='mohawk', hair_col='#48b858', head='none', top_col='#2c2830', wear='plain', bottom_col='#2c2830', extras=('stripe',), accent='#e84888')),   # a green mohawk, a black top with a pink stripe
@@ -386,14 +425,14 @@ TRAINERS = {
         'Gordie': ('gordie', dict(skin='tan', hair='curly', hair_col='#7a4a28', head='none', top_col='#8a8478', wear='plain', bottom_col='#4a4038', extras=('open',), body='broad')),   # brown curls, a stone-grey jacket worn open
         'Allister': ('allister', dict(skin='fair', hair='bob', hair_col='#e8e8f0', head='wide', top_col='#4a4458', wear='robe', bottom_col='#2a2438', extras=(), accent='#8a78b8', body='small')),   # a white bob under a wide dark hat, a grey robe
         'Leon': ('leon', dict(skin='deep', hair='spiky', hair_col='#c83828', head='none', top_col='#f0ece0', wear='coat', bottom_col='#3a3a44', extras=('belt',), accent='#f0c040', body='broad')),   # red spiky hair, a white coat, a gold belt
-        'Hop': ('hop', dict(skin='fair', hair='short', hair_col='#e88838', head='none', top_col='#48a858', wear='plain', bottom_col='#3a4a6a', extras=('open',))),   # orange hair, a green jacket worn open
+        'Hop': ('hop', dict(skin='fair', hair='short', hair_col='#e88838', head='none', top_col='#48a858', wear='plain', bottom_col='#3a4a6a', extras=('open',), pose='wave')),   # orange hair, a green jacket worn open
         'Macro Cosmos': ('macro', dict(skin='fair', hair='short', hair_col='#28242c', head='cap', top_col='#8a8e98', wear='plain', bottom_col='#2c3458', extras=('glasses', 'tie'), accent='#2c3458')),   # a staffer: navy cap, glasses, a tie
         'Chairman Rose': ('rose', dict(skin='fair', hair='short', hair_col='#e8d068', head='none', top_col='#7a2838', wear='coat', bottom_col='#2c2830', extras=('tie',), accent='#f0c040')),   # blond hair, a maroon coat, a gold tie
     },
     'paldea': {
-        'Katy': ('katy', dict(skin='deep', hair='bob', hair_col='#48a858', head='beret', top_col='#f0d048', wear='skirt', bottom_col='#8a6a3a', extras=('stripe',), accent='#b8d848')),   # a green bob, a yellow beret and top
+        'Katy': ('katy', dict(skin='deep', hair='bob', hair_col='#48a858', head='beret', top_col='#f0d048', wear='skirt', bottom_col='#8a6a3a', extras=('stripe',), accent='#b8d848', pose='wave')),   # a green bob, a yellow beret and top
         'Brassius': ('brassius', dict(skin='fair', hair='long', hair_col='#9a9ea8', head='none', top_col='#7a5a38', wear='coat', bottom_col='#3a3a34', extras=('scarf',))),   # long grey hair, a brown coat, a white scarf
-        'Iono': ('iono', dict(skin='tan', hair='short', hair_col='#28242c', head='cap', top_col='#f0f0e8', wear='plain', bottom_col='#3a3a44', extras=('bolt',), accent='#e87828')),   # an orange cap, a white top with a bolt
+        'Iono': ('iono', dict(skin='tan', hair='short', hair_col='#28242c', head='cap', top_col='#f0f0e8', wear='plain', bottom_col='#3a3a44', extras=('bolt',), accent='#e87828', pose='wave')),   # an orange cap, a white top with a bolt
         'Kofu': ('kofu', dict(skin='fair', hair='short', hair_col='#c84828', head='wide', top_col='#285a98', wear='plain', bottom_col='#6a5a40', extras=('beard',), accent='#e8e0c8', body='broad')),   # a fisher: a red beard, a wide hat, a blue top
         'Larry': ('larry', dict(skin='deep', hair='short', hair_col='#28242c', head='none', top_col='#7a6a50', wear='coat', bottom_col='#3a3a34', extras=('tie',), accent='#c83030')),   # an office worker: a brown coat, a red tie
         'Ryme': ('ryme', dict(skin='fair', hair='mohawk', hair_col='#28242c', head='none', top_col='#e8b828', wear='plain', bottom_col='#2c2830', extras=('stripe',), accent='#8a48c8')),   # a black mohawk, a gold top with a violet stripe
@@ -403,7 +442,7 @@ TRAINERS = {
         'Poppy': ('poppy', dict(skin='deep', hair='bob', hair_col='#e88838', head='none', top_col='#8a92a0', wear='skirt', bottom_col='#5a6270', extras=('stripe',), accent='#f0f0e8', body='small')),   # an orange bob, a steel-grey top and skirt
         'Hassel': ('hassel', dict(skin='deep', hair='long', hair_col='#28242c', head='none', top_col='#6a3a98', wear='robe', bottom_col='#3a1c58', extras=('belt',), accent='#f0c040', body='broad')),   # long black hair, a violet robe, a gold belt
         'Geeta': ('geeta', dict(skin='fair', hair='bob', hair_col='#c8ccd8', head='none', top_col='#2a8a88', wear='coat', bottom_col='#1c3a40', extras=('star',), accent='#f0d870')),   # a silver bob, a teal coat with a star
-        'Nemona': ('nemona', dict(skin='fair', hair='short', hair_col='#e878a8', head='band', top_col='#3868c8', wear='shorts', bottom_col='#e8e0c8', extras=(), accent='#f0f0e8')),   # short pink hair, a white headband, a blue top
+        'Nemona': ('nemona', dict(skin='fair', hair='short', hair_col='#e878a8', head='band', top_col='#3868c8', wear='shorts', bottom_col='#e8e0c8', extras=(), accent='#f0f0e8', pose='wave')),   # short pink hair, a white headband, a blue top
         'Team Star': ('star', dict(skin='tan', hair='short', hair_col='#7a4a28', head='cap', top_col='#2c2830', wear='plain', bottom_col='#2c2830', extras=('mask', 'stripe'), accent='#8a48c8')),   # a grunt: a black cap and mask, a violet stripe
         'Penny': ('penny', dict(skin='deep', hair='long', hair_col='#28242c', head='beanie', top_col='#b8a8e8', wear='coat', bottom_col='#4a4468', extras=(), accent='#8a8e98')),   # long black hair under a grey beanie, a lilac coat
     },
