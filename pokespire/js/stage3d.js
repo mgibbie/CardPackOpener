@@ -134,8 +134,13 @@ export class StageLayer extends SceneLayer {
 			this.hour = hr;
 			this.wx = opt.weather ? lightOf(opt.land, 'day', opt.weather) : null;
 		}
-		const r = super.show(arena, opt);
-		if (this.world && this.world.deep) this.castShadows();
+		// (ONE picture for each showing. The layer under this one draws as it shows; what stands in the scene is set out
+		//  after that, and drew it a second time. Each picture sends the scene's two living sheets to be drawn again,
+		//  which is dear where there is no graphics chip, and the page shows the fight again on every hit.)
+		this.quiet = true;
+		let r; try { r = super.show(arena, opt); } finally { this.quiet = false; }
+		if (this.world && this.world.deep) this.castShadows(true);
+		this.draw();
 		return r;
 	}
 	/** M2: turn the light off (the deep scene as M1 left it: unlit, with the hour as a veil) or back on. */
@@ -230,6 +235,7 @@ export class StageLayer extends SceneLayer {
 	}
 
 	draw() {
+		if (this.quiet) return;
 		if (this.mode !== '3d') return super.draw();
 		const W = this.world, S = this.scene; if (!W || !S) return;
 		if (W.deep) return this.drawDeep();

@@ -151,6 +151,12 @@ try {
 		const made1 = await sc();
 		A(made0 >= 1 && made1.made === made0 && made1.light.shadows.length === grounded, `[${name}] drawn again six times as hits land, the shadows are the same ${made0} meshes moved, none made anew`, { made0, made1: made1.made, shadows: made1.light.shadows.length });
 
+		// ---- and each showing of the fight draws the scene ONCE (the same gate: it was drawn twice, once as it was shown
+		//      and again when the shadows were laid, and each picture sends the scene's living sheets to be drawn again)
+		const once = [];
+		for (let k = 0; k < 4; k++) { const a = (await sc()).drawn; await page.evaluate((k) => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.floor = 3; const foe = v.combat.units.find((u) => u.side === 'foe'); foe.hp = Math.max(1, foe.hp - 1 - k); P.draw(v); }, k); await sleep(120); once.push((await sc()).drawn - a); }
+		A(once.every((n) => n === 1), `[${name}] each showing of the fight draws the scene once`, once);
+
 		// ---- it is cheap; Still holds what moves
 		await page.evaluate(() => { const P = window.__pokespire; P.stageHold(null); P.setQuality('full'); }); await sleep(300);
 		const a0 = await sc(); await sleep(1500); const a1 = await sc();
