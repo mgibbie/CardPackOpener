@@ -51,6 +51,9 @@ import * as MF from '../../marblefall/js/engine.js';
 import * as INK from '../../inkwell/js/engine.js';
 import * as SC from '../../shadowcircuit/js/engine.js';
 import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
+// (a Rainbow Pets team of 6 for these matches. It was collection.js STARTERS until 2026-12-13, when the owner ruled that no
+// Pet is locked behind packs: STARTERS is now every Pet in the game, which is more than a team.)
+const RP_SIX = Object.freeze(['p1', 'p3', 'p4', 'p5', 'p6', 'p10']);
 
 process.env.MP_GC_RATE = '0';
 process.env.MP_SECRET = 'starpay-test-secret';   // (the server signs its seeds with this: the test makes the same seeds the server would, to try many)
@@ -78,12 +81,12 @@ const serverSeed = (user = SEED_USER) => seedFor(devSign, user, 'rpets', T0 + (s
 const quickSeed = () => 'q' + serverSeed();
 const as = (user, fn) => { const was = SEED_USER; SEED_USER = user; try { return fn(); } finally { SEED_USER = was; } };
 /** A Quick Match the painter wins (seeds are tried until one is). */
-function wonQuick(foes = [{ name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }], mine = C.STARTERS.slice(), more = {}) {
+function wonQuick(foes = [{ name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }], mine = RP_SIX.slice(), more = {}) {
 	for (let i = 0; i < 400; i++) { const g = playOut({ seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: mine }, ...foes], ...more }); if (g.won) return g; }
 	throw new Error('no won match found');
 }
-function lostQuick() { for (let i = 0; i < 400; i++) { const g = playOut({ seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: C.STARTERS.slice(0, 3) }, { name: 'Wren', pets: ['p12', 'p11', 'p13', 'p18', 'p26', 'p41'], cpu: 'normal' }] }); if (g.S.over && !g.won) return g; } throw new Error('no lost match found'); }
-function wonStage(id) { const st = SOLO.stageById(id); for (let i = 0; i < 600; i++) { const g = playOut({ seed: 'path-' + id + '-' + serverSeed('paycyd'), rev: R.RP_RULES_REV, opts: { ...st.opts }, seats: [{ name: 'me', pets: C.STARTERS.slice() }, ...st.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))] }); if (g.won) return g; } throw new Error('no won stage ' + id); }
+function lostQuick() { for (let i = 0; i < 400; i++) { const g = playOut({ seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: RP_SIX.slice(0, 3) }, { name: 'Wren', pets: ['p12', 'p11', 'p13', 'p18', 'p26', 'p41'], cpu: 'normal' }] }); if (g.S.over && !g.won) return g; } throw new Error('no lost match found'); }
+function wonStage(id) { const st = SOLO.stageById(id); for (let i = 0; i < 600; i++) { const g = playOut({ seed: 'path-' + id + '-' + serverSeed('paycyd'), rev: R.RP_RULES_REV, opts: { ...st.opts }, seats: [{ name: 'me', pets: RP_SIX.slice() }, ...st.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))] }); if (g.won) return g; } throw new Error('no won stage ' + id); }
 
 try {
 	const sqlite = new DatabaseSync(':memory:');
@@ -118,11 +121,11 @@ try {
 	A(many.filter((r) => r.paid === SOLO.QUICK_WIN.easy).length === 1 && paidOut('paybob') === SOLO.QUICK_WIN.easy && row('starpay:paybob').total === SOLO.QUICK_WIN.easy, 'sent 6 times at the same moment: paid once', many.map((r) => [r.status, r.paid]));
 	// THE SEED IS THE SERVER'S, AND THE ACCOUNT'S OWN: ann's winning match sent by bob, and a won match on a seed a page signed itself
 	const borrowed = await earn('paybob', { recipe: g1.recipe, mode: 'quick' }), bobWas = paidOut('paybob');
-	const forged = (() => { for (let i = 0; i < 400; i++) { const g = playOut({ seed: 'q' + (T0 + (seedN++) * 1000).toString(36) + '-0123456789ab', rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: C.STARTERS.slice() }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }] }); if (g.won) return g; } throw new Error('no won match'); })();
+	const forged = (() => { for (let i = 0; i < 400; i++) { const g = playOut({ seed: 'q' + (T0 + (seedN++) * 1000).toString(36) + '-0123456789ab', rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: RP_SIX.slice() }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'easy' }] }); if (g.won) return g; } throw new Error('no won match'); })();
 	const f1 = await earn('paybob', { recipe: forged.recipe, mode: 'quick' });
 	A(borrowed.status === 403 && f1.status === 403 && /practice/.test(f1.error) && paidOut('paybob') === bobWas, 'a match on another painter\'s seed, and a won match on a seed the page signed itself: practice, not paid (a painter cannot try seeds until an easy one turns up)', [borrowed.status, f1.status, f1.error]);
 	// the same server seed is one match: used for a Quick Match it cannot also pay as a Path stage
-	{ const inner = g1.recipe.setup.seed.slice(1), st = SOLO.stageById('p1'); let gp = null; try { gp = playOut({ seed: 'path-p1-' + inner, rev: R.RP_RULES_REV, opts: { ...st.opts }, seats: [{ name: 'me', pets: C.STARTERS.slice() }, ...st.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))] }); } catch (e) { gp = null; }
+	{ const inner = g1.recipe.setup.seed.slice(1), st = SOLO.stageById('p1'); let gp = null; try { gp = playOut({ seed: 'path-p1-' + inner, rev: R.RP_RULES_REV, opts: { ...st.opts }, seats: [{ name: 'me', pets: RP_SIX.slice() }, ...st.foes.map((f) => ({ name: f.name, pets: f.pets.slice(), cpu: f.cpu }))] }); } catch (e) { gp = null; }
 		const again = gp && gp.won ? await earn('payann', { recipe: gp.recipe, mode: 'path', stage: 'p1' }) : { paid: 0, already: true, skipped: true };
 		A(again.paid === 0 && (again.already || again.skipped), 'a server seed pays once, whatever is put before it (a Quick Match\'s seed used again for a Path stage pays nothing more)', [again.status, again.paid, again.skipped]); }
 	A(RPETS_UNSIGNED_UNTIL === Date.UTC(2026, 11, 13), 'matches begun before this shipped (the old kind of seed, the time alone) are taken for one day more, until 2026-12-13, and never after');
@@ -137,18 +140,20 @@ try {
 	const cut = { setup: g2.recipe.setup, actions: g2.recipe.actions.slice(0, -1) }, r2 = await earn('payann', { recipe: { ...cut, setup: { ...cut.setup, seed: quickSeed() } }, mode: 'quick' });
 	A(r2.status >= 400 && r2.paid === undefined, 'a record that does not end in a win (or belongs to another deal) pays nothing', r2);
 	// the computer painter made to pass every turn, the painter then walking to a win
-	const fresh = { seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: C.STARTERS.slice() }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'normal' }] };
+	const fresh = { seed: quickSeed(), rev: R.RP_RULES_REV, opts: {}, seats: [{ name: 'me', pets: RP_SIX.slice() }, { name: 'Pip', pets: ['p12', 'p11', 'p13'], cpu: 'normal' }] };
 	{ const S = R.newMatch(fresh), acts = []; for (let i = 0; i < 600 && !S.over; i++) { const seat = R.toAct(S), P = R.playerOf(S, seat), a = P.cpu ? R.idleAction(S) : (choose(S, seat, 'normal') || R.idleAction(S)); if (R.act(S, seat, a)) break; acts.push([seat, a]); }
 		const r3 = await earn('payann', { recipe: { setup: fresh, actions: acts }, mode: 'quick' });
 		A(S.over && R.wonBy(S.over, 'a') && r3.status === 400 && /computer painter did not make that move/.test(r3.error), 'a match "won" against a computer painter that was made to pass every turn pays nothing: its moves are checked against the computer painter\'s own', r3); }
 	const g3 = wonQuick(undefined, ['p1', 'p3', 'p4', 'p5', 'p6', 'p26']);
 	const r4 = await earn('payann', { recipe: g3.recipe, mode: 'quick' });
-	A(r4.status === 403 && /not yours/.test(r4.error), 'a match won with a Pet the account does not own pays nothing (own it to play it)', r4);
+	// (owner, 2026-12-13: "No cards in rainbow pets should be locked behind the packs we should start with all cards". payann has
+	// never opened a pack; before that ruling this win, with Crinkle in the team, was refused with a 403 "not yours")
+	A(r4.status === 200 && r4.paid === SOLO.QUICK_WIN.easy && !/not yours/.test(r4.error || ''), 'a match won with Crinkle in the team, by an account that has opened no pack, is paid like any other: no Pet is locked behind packs', r4);
 	const old = playOut({ ...g1.recipe.setup, seed: 'q' + seedFor(devSign, 'payann', 'rpets', Date.now() - (RUN_DAYS + 2) * 86_400_000) }), fut = playOut({ ...g1.recipe.setup, seed: 'q' + seedFor(devSign, 'payann', 'rpets', Date.now() + 86_400_000) });
 	const r5 = await earn('payann', { recipe: old.recipe, mode: 'quick' }), r6 = await earn('payann', { recipe: fut.recipe, mode: 'quick' }), r7 = await earn('payann', { recipe: playOut({ ...g1.recipe.setup, seed: 'my-own-seed' }).recipe, mode: 'quick' });
 	A(r5.status === 400 && /within 30 days/.test(r5.error) && r6.status >= 400 && r7.status >= 400 && !r6.paid && !r7.paid, 'a match begun more than 30 days ago, one begun tomorrow, and one with a start the server cannot read: none is paid', [r5.error, r6.error, r7.error]);
-	const junk = [await earn('payann', {}), await earn('payann', { recipe: 'x' }), await earn('payann', { recipe: { setup: { seed: quickSeed(), rev: R.RP_RULES_REV, seats: [{ pets: C.STARTERS }, { pets: C.STARTERS }] }, actions: [] } }), await earn('payann', { recipe: { setup: { ...g1.recipe.setup, seed: quickSeed(), rev: 99 }, actions: [] } }), await earn('payann', { recipe: { setup: g1.recipe.setup, actions: Array.from({ length: 7000 }, () => ['a', { t: 'pass' }]) } })];
-	A(junk.every((r) => r.status >= 400 && r.status < 500) && paidOut('payann') === before && row('starpay:payann').total === before, 'nothing, rubbish, 2 human painters, rules the server does not referee, a record too long: refused, and nothing was paid by any of it', junk.map((r) => r.status));
+	const junk = [await earn('payann', {}), await earn('payann', { recipe: 'x' }), await earn('payann', { recipe: { setup: { seed: quickSeed(), rev: R.RP_RULES_REV, seats: [{ pets: RP_SIX }, { pets: RP_SIX }] }, actions: [] } }), await earn('payann', { recipe: { setup: { ...g1.recipe.setup, seed: quickSeed(), rev: 99 }, actions: [] } }), await earn('payann', { recipe: { setup: g1.recipe.setup, actions: Array.from({ length: 7000 }, () => ['a', { t: 'pass' }]) } })];
+	A(junk.every((r) => r.status >= 400 && r.status < 500) && paidOut('payann') === before + (r4.paid || 0) && row('starpay:payann').total === before + (r4.paid || 0), 'nothing, rubbish, 2 human painters, rules the server does not referee, a record too long: refused, and nothing was paid by any of it', junk.map((r) => r.status));
 
 	// ---------- the Painter's Path: by the account's own record
 	const s1 = wonStage('p1'), st1 = SOLO.stageById('p1');
@@ -182,8 +187,8 @@ try {
 
 	// ---------- online: the server that refereed the match pays it
 	const pv = (a, b, u) => api(a, { pv: RPVP_PROTOCOL, ...b }, tok[u]);
-	const lob = (await pv('rpvp-create', { size: 2, cpus: 0, team: C.STARTERS.slice(0, 3) }, 'payann')).lobby;
-	await pv('rpvp-join', { code: lob.code, team: C.STARTERS.slice(3) }, 'paybob'); await pv('rpvp-update', { id: lob.id, ready: true }, 'paybob'); await pv('rpvp-start', { id: lob.id }, 'payann');
+	const lob = (await pv('rpvp-create', { size: 2, cpus: 0, team: RP_SIX.slice(0, 3) }, 'payann')).lobby;
+	await pv('rpvp-join', { code: lob.code, team: RP_SIX.slice(3) }, 'paybob'); await pv('rpvp-update', { id: lob.id, ready: true }, 'paybob'); await pv('rpvp-start', { id: lob.id }, 'payann');
 	const a0 = paidOut('payann'), b0 = paidOut('paybob');
 	await pv('rpvp-leave', { id: lob.id }, 'paybob');
 	const w1 = await pv('rpvp-sync', { id: lob.id }, 'payann'), w2 = await pv('rpvp-sync', { id: lob.id }, 'payann'), l1 = await pv('rpvp-sync', { id: lob.id }, 'paybob');

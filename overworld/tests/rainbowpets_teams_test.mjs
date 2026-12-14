@@ -28,13 +28,20 @@ const J = JSON.stringify, playable = (id) => R.playable(id);
 }
 // ---------- ready, or what it lacks
 {
-	const owned = new Set(C.STARTERS), name = (id) => R.petById(id).name;
-	const full = { name: 'Starters', pets: C.STARTERS.slice() }, short = { name: 'Two', pets: ['p1', 'p3'] }, other = { name: 'Odd', pets: ['p1', 'p3', 'p4', 'p5', 'p6', 'p26'] }, two = { name: 'Odder', pets: ['p26', 'p13', 'p1'] };
-	A(T.ready(full, owned) && T.lacks(full, owned, name) === null, 'the 6 starters are a team that is ready');
+	// (ready / lacks take the set of Pets owned. Since 2026-12-13 a painter owns every Pet in the game (owner: "No cards in
+	// rainbow pets should be locked behind the packs"), so the set here is a made-up smaller one, to keep the check itself honest.)
+	const SIX = ['p1', 'p3', 'p4', 'p5', 'p6', 'p10'];
+	const owned = new Set(SIX), name = (id) => R.petById(id).name;
+	const full = { name: 'Six', pets: SIX.slice() }, short = { name: 'Two', pets: ['p1', 'p3'] }, other = { name: 'Odd', pets: ['p1', 'p3', 'p4', 'p5', 'p6', 'p26'] }, two = { name: 'Odder', pets: ['p26', 'p13', 'p1'] };
+	A(T.ready(full, owned) && T.lacks(full, owned, name) === null, 'a team of 6 Pets that are all owned is ready');
 	A(!T.ready(short, owned) && T.lacks(short, owned, name) === '4 more to pick', 'a team of 2 is not ready: "4 more to pick"', T.lacks(short, owned, name));
-	A(!T.ready(other, owned) && T.lacks(other, owned, name) === 'Crinkle is not yours yet' && T.lacks(two, owned, name) === 'Crinkle, Cosmo are not yours yet', 'a team with a Pet not owned is not ready, and says which (own it to play it)', [T.lacks(other, owned, name), T.lacks(two, owned, name)]);
+	A(!T.ready(other, owned) && T.lacks(other, owned, name) === 'Crinkle is not yours yet' && T.lacks(two, owned, name) === 'Crinkle, Cosmo are not yours yet', 'a team with a Pet not in the owned set is not ready, and says which', [T.lacks(other, owned, name), T.lacks(two, owned, name)]);
 	A(T.ready(other, new Set([...owned, 'p26'])) && !T.ready(null, owned), 'once that Pet is owned the same team is ready');
 	A(R.newMatch({ seed: 't', seats: [{ pets: full.pets }, { pets: full.pets, cpu: 'easy' }] }) !== null, 'a ready team starts a match');
+	// what a painter really owns: every Pet, with no pack opened, so every team of 6 is ready (the two above too)
+	const mine = new Set(C.ownedPets(C.empty()));
+	const late = { name: 'Late', pets: ['p11', 'p12', 'p13', 'p18', 'p26', 'p41'] };
+	A(mine.size === R.ROSTER.length && T.ready(other, mine) && T.ready(late, mine) && T.lacks(late, mine, name) === null && T.lacks(two, mine, name) === '3 more to pick', 'a painter who has opened no pack can ready any team of 6: no Pet is "not yours yet"', [T.lacks(late, mine, name), T.lacks(two, mine, name)]);
 }
 // ---------- adding, taking out, moving
 {

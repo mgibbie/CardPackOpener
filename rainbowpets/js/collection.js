@@ -2,20 +2,24 @@
 // packs bought with 100 stars and 3 cards per pack"). The owner's rulings:
 //   * a PACK costs 100 stars and holds 3 cards; a card is one of the game's Pets in a FINISH: Plain, Glossy or Rainbow.
 //     A finish is how the card looks, nothing else: a Rainbow Sunset plays as a Plain one does.
-//   * OWN IT TO PLAY IT: a painter starts with 6 Pets (STARTERS, a whole team) and 1 free pack; a Pet joins a team only
-//     once a card of it is owned.
+//   * EVERY PET IS EVERYONE'S (owner, 2026-12-13: "No cards in rainbow pets should be locked behind the packs we should
+//     start with all cards"; this replaces the 2026-12-10 "own it to play it" with 6 starters): a painter, signed in or
+//     not, has a Plain card of every Pet in the game from the start (STARTERS = the whole roster), and 1 free pack. A
+//     pack gives finishes and extra copies: how a card looks, never whether its Pet can be played.
 //   * a second copy counts up; an extra copy can be SOLD for stars; 3 copies of a card FUSE into 1 of the next finish.
 //   * OWNERSHIP IS ON THE ACCOUNT ("ownership cant be device only everything like that needs to be account based"):
 //     the SERVER opens packs, takes the stars, sells and fuses (server/rpcol.mjs), and keeps the one copy of what a
-//     painter owns. A page shows what the server last told it; a guest has the starters and signs in for more.
-// Mine, to make those work: the first card of a pack is a Pet not owned yet, while there is one (a new painter owns all
-// the Pets after 6 packs at most); every card of a pack sells for less than a third of a pack, so a pack never pays for
+//     painter owns. A page shows what the server last told it; a guest has every Pet (Plain) and signs in for packs.
+// Mine, to make those work: every card of a pack sells for less than a third of a pack, so a pack never pays for
 // itself, however lucky and however fused (SELL, test: rainbowpets_collection_test).
 //
 // THE BOOK is what a painter owns: { g: cards gained, l: cards lost (sold, fused), packs: opened, paid: of them bought,
-// free: the free pack taken, sold: stars from sales }. A count: the starter's 1 (for a Plain starter) + gained - lost.
+// free: the free pack taken, sold: stars from sales }. A count: 1 (for the Plain card of a Pet in the game) + gained - lost.
+// (A book written before 2026-12-13 is read the same way, unchanged: a Pet it got from a pack while that Pet was locked
+// now counts 1 more Plain copy, which can be sold or fused like any extra.)
 // The rules of the book are here, pure, so the server and the page read it the same way; only the server changes it.
 // Pure: no page, no storage, no randomness of its own (the caller hands in `rnd`).
+import { ROSTER } from './pets.js';
 
 export const FINISHES = Object.freeze(['Plain', 'Glossy', 'Rainbow']);
 export const PACK_COST = 100, PACK_SIZE = 3, FUSE = 3;
@@ -23,8 +27,8 @@ export const PACK_COST = 100, PACK_SIZE = 3, FUSE = 3;
 export const ODDS = Object.freeze([80, 17, 3]);
 /** What an extra copy sells for, by finish (3 Rainbows, the best pack there is, sell for 90: less than the pack cost). */
 export const SELL = Object.freeze([3, 10, 30]);
-/** The 6 Pets every painter has from the start: a whole team, and the simplest to play. */
-export const STARTERS = Object.freeze(['p1', 'p3', 'p4', 'p5', 'p6', 'p10']);
+/** The Pets every painter has from the start: every Pet in the game (a Pet added to the roster later is everyone's too). */
+export const STARTERS = Object.freeze(ROSTER.map((p) => p.id));
 const MAX = 1e6;
 
 export const keyOf = (id, f = 0) => id + ':' + f;
@@ -63,8 +67,8 @@ const bump = (B, s, key, k = 1) => { const c = clean(B); c[s] = { ...c[s], [key]
 /** A finish, by the odds: rnd() is 0..1. */
 export function rollFinish(rnd) { let r = rnd() * 100; for (let f = 0; f < ODDS.length; f++) { if (r < ODDS[f]) return f; r -= ODDS[f]; } return 0; }
 /**
- * The 3 cards of a pack: [{ id, f }]. roster: the Pets in the game (ids). The first card is a Pet this painter has no
- * card of, while there is one; the others are any Pet. Each card's finish is by the odds.
+ * The 3 cards of a pack: [{ id, f }]. roster: the Pets in the game (ids). Each card is any Pet, its finish by the odds.
+ * (Were a painter ever without a card of a Pet, the first card would be one of those: no painter is, now.)
  */
 export function rollPack(B, roster, rnd) {
 	const ids = roster.map((p) => p.id || p), have = new Set(ownedPets(B)), out = [];

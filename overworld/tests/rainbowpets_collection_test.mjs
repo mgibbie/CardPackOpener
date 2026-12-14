@@ -1,11 +1,11 @@
 // rainbowpets_collection_test.mjs — the cards a painter owns (rainbowpets/js/collection.js). Owner, 2026-12-10: packs of
-// 3 cards for 100 stars, each card a Pet in a finish (Plain / Glossy / Rainbow, looks only); own a Pet to play it (6
-// starters and 1 free pack); a second copy counts up, an extra sells for stars, 3 copies fuse into the next finish; and
+// 3 cards for 100 stars, each card a Pet in a finish (Plain / Glossy / Rainbow, looks only); a second copy counts up, an extra sells for stars, 3 copies fuse into the next finish; and
 // ownership is on the account (the server keeps the one BOOK and is the only one to change it: server/rpcol.mjs).
 // Here, the rules of the book alone (no page, no server):
-//   * a new painter owns exactly the 6 starters, Plain, and they are a whole team of Pets that are in the game;
-//   * a pack is 3 cards of Pets in the game; its first card is a Pet not owned yet while there is one, so every Pet is
-//     owned after 6 packs at most; over many packs the finishes come at their odds;
+//   * NO PET IS LOCKED BEHIND PACKS (owner, 2026-12-13: "No cards in rainbow pets should be locked behind the packs we
+//     should start with all cards"; before, a painter had 6 starters and the other 6 came from packs): a new painter,
+//     and a guest, owns a Plain card of every Pet in the game, so any team can be played before a pack is opened;
+//   * a pack is 3 cards of Pets in the game; over many packs the finishes come at their odds;
 //   * A PACK NEVER PAYS FOR ITSELF: the best pack there can be, sold the best way (fused or not), is worth less than a
 //     pack costs; selling keeps the last copy of a card and counts the stars owed; fusing takes 3 and gives 1;
 //   * a book is made safe when it is read: only real cards, whole counts, nothing else.
@@ -27,28 +27,36 @@ const IDS = R.ROSTER.map((p) => p.id);
 {
 	const B = C.empty(), n = C.counts(B);
 	A(C.PACK_COST === 100 && C.PACK_SIZE === 3 && C.FINISHES.join() === 'Plain,Glossy,Rainbow' && C.FUSE === 3, 'a pack is 100 stars and 3 cards; the finishes are Plain, Glossy and Rainbow; 3 copies fuse');
-	A(C.STARTERS.length === R.TEAM_SIZE && C.STARTERS.every((id) => R.playable(id)) && new Set(C.STARTERS).size === 6 && J(Object.keys(n).sort()) === J(C.STARTERS.map((id) => id + ':0').sort()) && Object.values(n).every((v) => v === 1), 'a new painter owns the 6 starters, 1 Plain card of each: a whole team, all of them Pets in the game', n);
-	A(C.ownedPets(B).length === 6 && C.owns(B, 'p10') && !C.owns(B, IDS.find((id) => !C.STARTERS.includes(id))) && C.freePack(B) && C.packsOpened(B) === 0, 'they own no other Pet yet, and their free pack is waiting');
+	A(J(C.STARTERS) === J(IDS) && IDS.length === 12 && J(Object.keys(n).sort()) === J(IDS.map((id) => id + ':0').sort()) && Object.values(n).every((v) => v === 1), 'a new painter owns every Pet in the game, 1 Plain card of each (none is locked behind packs)', n);
+	A(C.ownedPets(B).length === IDS.length && IDS.every((id) => C.owns(B, id)) && C.freePack(B) && C.packsOpened(B) === 0, 'that is before any pack is opened; their free pack is waiting');
 	const pr = C.progress(B, R.ROSTER);
-	A(pr.pets === 6 && pr.ofPets === 12 && pr.cards === 6 && pr.ofCards === 36, 'the collection is 12 Pets and 36 cards; a new painter has 6 and 6', pr);
-	A(R.newMatch({ seed: 'start', seats: [{ pets: C.STARTERS.slice() }, { pets: C.STARTERS.slice(), cpu: 'easy' }] }) !== null, 'the starters make a team a match can be played with');
-	A(J(C.counts(null)) === J(n) && J(C.counts('rubbish')) === J(n) && C.same(C.empty(), {}), 'no book at all (a guest, an account not heard from) is the starters');
+	A(pr.pets === 12 && pr.ofPets === 12 && pr.cards === 12 && pr.ofCards === 36, 'the collection is 12 Pets and 36 cards; a new painter has all 12 Pets and 12 of the cards (the Glossy and Rainbow finishes are what packs are for)', pr);
+	{
+		// every team of 6 there is can be played by a painter who has opened nothing: here the 6 that used to come from packs
+		const late = ['p11', 'p12', 'p13', 'p18', 'p26', 'p41'];
+		A(late.every((id) => IDS.includes(id) && C.owns(B, id)) && R.newMatch({ seed: 'start', seats: [{ pets: late.slice() }, { pets: IDS.slice(0, 6), cpu: 'easy' }] }) !== null, 'the 6 Pets that came only from packs before are a team a new painter can play at once');
+	}
+	A(J(C.counts(null)) === J(n) && J(C.counts('rubbish')) === J(n) && C.same(C.empty(), {}), 'no book at all (a guest, an account not heard from) is every Pet too');
 }
 // ---------- packs
 {
 	const rnd = rng(77);
-	let B = C.empty(), packs = 0, firstNew = 0, bad = 0;
-	while (C.ownedPets(B).length < IDS.length && packs < 50) {
-		const missing = IDS.filter((id) => !C.owns(B, id)), cards = C.rollPack(B, R.ROSTER, rnd);
+	let B = C.empty(), bad = 0;
+	const packs = 6;
+	for (let k = 0; k < packs; k++) {
+		const cards = C.rollPack(B, R.ROSTER, rnd);
 		if (cards.length !== 3 || cards.some((c) => !IDS.includes(c.id) || ![0, 1, 2].includes(c.f))) bad++;
-		if (missing.includes(cards[0].id)) firstNew++;
-		B = C.addPack(B, cards, packs === 0); packs++;
+		B = C.addPack(B, cards, k === 0);
 	}
-	A(bad === 0 && packs >= 2 && packs <= 6 && firstNew === packs, 'while a Pet is not owned the first card of a pack is one: all 12 Pets are owned after 6 packs at most (here ' + packs + ')', { packs, firstNew });
-	{ let W = C.empty(), k = 0; const worst = () => 0; while (C.ownedPets(W).length < IDS.length && k < 50) { W = C.addPack(W, C.rollPack(W, R.ROSTER, worst)); k++; } A(k === 6, 'at the worst (the other 2 cards always Pets already owned) it is exactly 6 packs', k); }
+	A(bad === 0 && C.ownedPets(B).length === IDS.length, 'a pack is 3 cards, each a Pet in the game in a finish; opening packs never changes which Pets can be played (all 12, before and after)');
 	A(!C.freePack(B) && C.packsOpened(B) === packs && C.clean(B).paid === packs - 1, 'the free pack is taken once; packs opened and packs paid for are counted apart', C.clean(B));
 	const total = Object.values(C.counts(B)).reduce((a, v) => a + v, 0);
-	A(total === 6 + packs * 3, 'every card of every pack is in the book (the 6 starters + 3 a pack)', total);
+	A(total === 12 + packs * 3, 'every card of every pack is in the book (the 12 a painter starts with + 3 a pack)', total);
+	{
+		// a book from before 2026-12-13 (its Narbubble came from a pack while she was locked) is read unchanged: nothing is lost
+		const old = { g: { 'p11:0': 1, 'p12:1': 1, 'p10:0': 1 }, l: {}, packs: 1, paid: 0, free: true, sold: 0 };
+		A(C.count(old, 'p11', 0) === 2 && C.count(old, 'p12', 1) === 1 && C.count(old, 'p12', 0) === 1 && C.count(old, 'p10', 0) === 2 && C.canSell(old, 'p11', 0), 'a book from before the change keeps every card it had: a Pet it got from a pack while she was locked now has 1 more Plain copy (an extra, to sell or fuse)');
+	}
 	const seen = [0, 0, 0]; const pets = new Set(); const r2 = rng(2026);
 	for (let i = 0; i < 4000; i++) for (const c of C.rollPack(B, R.ROSTER, r2)) { seen[c.f]++; pets.add(c.id); }
 	const pct = seen.map((v) => +(v / 120).toFixed(1));
@@ -68,9 +76,9 @@ const IDS = R.ROSTER.map((p) => p.id);
 // ---------- selling and fusing
 {
 	let B = C.empty();
-	A(C.sell(B, 'p10', 0) === null && !C.canSell(B, 'p10', 0) && C.sell(B, 'p11', 0) === null, 'the last copy of a card is not sold; a card not owned is not sold');
+	A(C.sell(B, 'p10', 0) === null && !C.canSell(B, 'p10', 0) && C.sell(B, 'p11', 0) === null && C.sell(B, 'p11', 1) === null, 'the last copy of a card is not sold (nor a finish not owned: a Glossy Narbubble before one is opened)');
 	B = C.addPack(B, [{ id: 'p10', f: 0 }, { id: 'p10', f: 0 }, { id: 'p11', f: 1 }]);
-	A(C.count(B, 'p10', 0) === 3 && C.count(B, 'p11', 1) === 1 && C.owns(B, 'p11') && J(C.finishesOf(B, 'p11')) === '[1]', 'second copies count up: 3 Plain Sunsets, and a Glossy Narbubble is a Narbubble owned');
+	A(C.count(B, 'p10', 0) === 3 && C.count(B, 'p11', 1) === 1 && C.owns(B, 'p11') && J(C.finishesOf(B, 'p11')) === '[0,1]', 'second copies count up: 3 Plain Sunsets, and Narbubble now has a Glossy card beside her Plain one');
 	const s = C.sell(B, 'p10', 0);
 	A(s && s.stars === C.SELL[0] && C.count(s.book, 'p10', 0) === 2 && s.book.sold === C.SELL[0] && C.count(B, 'p10', 0) === 3 && C.clean(B).sold === 0, 'an extra copy sells for its finish\'s stars, leaves the book, and the stars owed are counted in it (the book handed in is not changed)');
 	const s2 = C.sell(s.book, 'p10', 0);
