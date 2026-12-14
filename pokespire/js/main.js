@@ -255,13 +255,40 @@ function hud(v, L) {
 	}
 	top.appendChild(team);
 	const right = h('div', 'ps-purse');
-	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span>`).join(''); })()}</div>`;
+	right.innerHTML = `<div class="money" data-to="$${v.money || 0}">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span>`).join(''); })()}</div>`;
+	{ const m = right.querySelector('.money'), to = v.money || 0; if (m) tickNumber(m, prevMoney != null && prevMoney.run === (v.seed || v.region.name) ? prevMoney.n : null, to, (n) => '$' + n); prevMoney = { run: v.seed || v.region.name, n: to }; }
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') right.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
 	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
 	top.appendChild(right);
 	return top;
 }
-const hpBar = (hp, max) => `<div class="ps-hp"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div><span>${Math.max(0, hp)}/${max}</span></div>`;
+// G7: an interface in the same pixels (pokespire/css/pixelui.css). Energy is orbs, the piles are stacks, a number ticks.
+/** Energy as orbs: `energy` lit of at least 3; `was` (the energy a frame ago, or null) marks the ones just spent or gained. */
+function orbsHTML(energy, was = null) {
+	const n = Math.max(0, energy | 0), total = Math.max(3, n, was == null ? 0 : Math.min(9, was | 0));
+	let out = '';
+	for (let i = 0; i < total; i++) out += `<i class="ps-orb${i < n ? ' on' : ''}${was != null && i >= n && i < was ? ' spent' : ''}${was != null && i < n && i >= was ? ' gained' : ''}"></i>`;
+	return `<div class="ps-energy" role="img" aria-label="${n} energy" data-energy="${n}">${out}</div>`;
+}
+/** One pile as a stack: kind 'draw' | 'discard' | 'exhaust', its count, and what just happened to it ('' | 'dealt' | 'tossed' | 'shuffled'). */
+function pileHTML(kind, n, label, did = '') {
+	const layers = n <= 0 ? 0 : Math.min(5, Math.ceil(n / 2));
+	return `<span class="ps-pile p-${kind}${n <= 0 ? ' empty' : ''}${did ? ' ' + did : ''}" data-n="${n}"><span class="ps-stack">${'<i></i>'.repeat(layers)}</span><b>${n}</b><em>${label}</em></span>`;
+}
+let prevPiles = null;   // (the piles a frame ago, for the unit whose hand is shown: { key, draw, discard })
+let prevMoney = null;   // (the money a frame ago: it ticks to its new value)
+const TICKS = [];   // (the last numbers ticked: [from, to]; the tests read it)
+/** A number that changed counts to its new value in 6 held steps (at once with "reduce motion"). Its final value is in data-to. */
+function tickNumber(el, from, to, fmt = (n) => String(n)) {
+	el.dataset.to = fmt(to);
+	if (from == null || from === to || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = fmt(to); return; }
+	TICKS.push([from, to]); if (TICKS.length > 20) TICKS.shift();
+	const steps = 6; let i = 0;
+	el.classList.add('ps-tick'); el.textContent = fmt(from);
+	const step = () => { if (!el.isConnected) return; i++; el.textContent = fmt(i >= steps ? to : Math.round(from + ((to - from) * i) / steps)); if (i >= steps) el.classList.remove('ps-tick'); else setTimeout(step, 60); };
+	setTimeout(step, 60);
+}
+const hpBar = (hp, max) => `<div class="ps-hp${hp * 4 < max ? ' hp-low' : hp * 2 < max ? ' hp-mid' : ''}"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div><span>${Math.max(0, hp)}/${max}</span></div>`;
 
 function cardEl(id, opt = {}) {
 	const c = CARD.get(id) || { id, name: id, cost: '?', type: 'Normal', kind: 'skill', text: '' };
@@ -481,7 +508,7 @@ function combatScreen(main, v, L) {
 			const dmg = (it.dmg || []).map((d) => `${d.n}${d.hits > 1 ? '×' + d.hits : ''}`).join(' + ');
 			intent = `<div class="ps-intent k-${esc(it.kind)}">${uiIcon(it.asleep ? 'sleep' : it.frozen ? 'ice' : it.kind === 'attack' ? 'sword' : 'spark')} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
 		}
-		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
+		const energy = u.side === 'you' && !u.fainted ? orbsHTML(u.energy, was && was.units[u.uid] && !was.units[u.uid].fainted ? was.units[u.uid].energy : null) : '';
 		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">${itemIcon(ITEM_ID_OF_NAME.get(u.item) || u.item)} ${esc(u.item)}</div>` : ''}</div>`
 			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div><div class="ps-shadow"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
 		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
@@ -577,7 +604,15 @@ function combatScreen(main, v, L) {
 	}
 	main.appendChild(hand);
 	const bar = h('div', 'ps-cbar');
-	bar.appendChild(h('div', 'muted ps-piles', u ? `${esc(u.name)}: draw ${u.draw} · discard ${u.discard}${u.exhaust ? ' · exhausted ' + u.exhaust : ''}` : ''));
+	{
+		// (G7: the piles of the Pokémon whose hand is shown, as stacks; what changed since the last frame is played on them)
+		const pk = u ? key + ':' + u.uid : null, pp = prevPiles && pk && prevPiles.key === pk ? prevPiles : null;
+		const shuffled = !!pp && u.draw > pp.draw && u.discard < pp.discard, dealt = !!pp && !shuffled && u.draw < pp.draw, tossed = !!pp && u.discard > pp.discard;
+		const piles = h('div', 'ps-piles', u ? pileHTML('draw', u.draw, 'Draw', shuffled ? 'shuffled' : dealt ? 'dealt' : '') + pileHTML('discard', u.discard, 'Discard', tossed ? 'tossed' : '') + (u.exhaust ? pileHTML('exhaust', u.exhaust, 'Gone') : '') : '');
+		if (u) { piles.setAttribute('role', 'img'); piles.setAttribute('aria-label', `${u.name}: draw ${u.draw}, discard ${u.discard}${u.exhaust ? ', exhausted ' + u.exhaust : ''}`); piles.title = piles.getAttribute('aria-label'); }
+		bar.appendChild(piles);
+		prevPiles = u ? { key: pk, draw: u.draw, discard: u.discard } : null;
+	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
 	main.appendChild(bar);
@@ -836,7 +871,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
