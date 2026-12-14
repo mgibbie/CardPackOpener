@@ -91,5 +91,48 @@ const has = (rects, col) => rects.filter((r) => r[4] === col);
 	A(t0.rects.length === t1.rects.length && t0.rects.every((r, i) => r.slice(0, 4).join() === t1.rects[i].slice(0, 4).join()) && t1.rects.every((r) => frost.has(r[4])) && t0.rects.every((r) => green.has(r[4])) && JSON.stringify(P.tuftStrip()) === JSON.stringify(t0), 'the strip of grass before a wild Pokémon\'s feet is that land\'s grass too');
 }
 
+// ---- the second batch: the city, the League's hall, the arena, the cave (each at a tall, a wide and a SHORT scene)
+{
+	const SIZES = [[700, 450], [684, 181], [380, 700]];
+	const inside = ['cave', 'city', 'citynight', 'league', 'arena'].flatMap((l) => SIZES.map(([w, h]) => { const sc = S.sceneOf(l, 'art', w, h, {}); return [l, w, h, sc.layers.flatMap((y) => y.rects).filter((r) => !(r.slice(0, 4).every(Number.isInteger) && /^#[0-9a-f]{6}$/i.test(r[4]) && r[1] > -8 && r[2] > 0 && r[3] > 0)).length]; }));
+	A(inside.every((x) => x[3] === 0), 'the five scenes drawn again are whole pixels in real colours, with nothing above the top, at a wide, a short and a tall screen', inside.filter((x) => x[3]));
+	// the city: a tower over the skyline, and a street of shops before it
+	for (const land of ['city', 'citynight']) {
+		const sc = S.sceneOf(land, 'art', W, H, {}), far = sc.layers[0].rects, mid = sc.layers[1].rects, g = sc.horizon, R = S.recipeOf(land), night = land === 'citynight';
+		const mast = has(far, '#9a9aa8'), light = has(far, '#ff5a4a');
+		A(R.far === 'downtown' && R.mid === 'street' && mast.length === 1 && light.length === 1 && light[0][1] < mast[0][1] && g - light[0][1] > 90, `[${land}] one tower stands over the skyline, with a mast and a red light on top`, { mast: mast[0], light: light[0] });
+		const doors = mid.filter((r) => r[2] === 8 && r[3] === 14), knobs = has(mid, '#f0c040'), posts = mid.filter((r) => r[4] === '#3a3a4a' && r[2] === 2 && r[3] >= 30), awn = mid.filter((r) => r[2] === 4 && r[3] === 6);
+		A(doors.length >= 8 && knobs.length === doors.length && awn.length > 60 && new Set(awn.map((r) => r[4])).size >= 4 && posts.length >= 2 && mid.every((r) => r[0] % 2 === 0 && r[2] % 2 === 0 && r[3] % 2 === 0), `[${land}] before it a street of ${doors.length} shops, each with a door and a striped awning, and lamp-posts between them, in doubled pixels`, { doors: doors.length, awn: awn.length, posts: posts.length });
+		const lamps = has(mid, '#fff6a0'), glass = has(mid, '#bfe0f4');
+		A(night ? lamps.length === posts.length && lamps.length >= 2 && glass.length === 0 : lamps.length === 0 && glass.length > 20, `[${land}] ${night ? 'its lamps are lit and its windows glow' : 'by day its windows are glass and its lamps are out'}`, { lamps: lamps.length, glass: glass.length });
+	}
+	// the League: windows of coloured glass, a great door at the head of its steps, pillars either side
+	{
+		const sc = S.sceneOf('league', 'art', W, H, {}), far = sc.layers[0].rects, g = sc.horizon, cx = (sc.w + 2 * S.MARGIN) / 2, gold = has(far, '#c8a84a');
+		const frames = gold.filter((r) => r[2] === 12 && r[3] > g * 0.4), door = far.filter((r) => r[2] === 44 && r[1] + r[3] >= g)[0], pillars = far.filter((r) => r[1] === 6 && r[3] === g - 8 && r[2] >= 6);
+		A(S.recipeOf('league').far === 'hall' && frames.length >= 8 && !!door && door[3] >= 70 && Math.abs(door[0] + 22 - cx) <= 1, 'the League\'s hall has tall windows framed in gold and a great door at its middle', { frames: frames.length, door });
+		A(pillars.length >= 8 && pillars.every((p) => p[0] + p[2] < door[0] - 8 || p[0] > door[0] + 52) && frames.every((f) => Math.abs(f[0] + 6 - cx) > 30), 'its pillars and windows stand either side of the door, none before it', pillars.map((p) => p[0]));
+		const tinted = S.sceneOf('league', 'art', W, H, { tint: '#ee8130' }).layers[0].rects, plain = far;
+		A(JSON.stringify(tinted) !== JSON.stringify(plain) && tinted.length === plain.length, 'a League room in a type\'s colour wears it over the door');
+	}
+	// the arena: a great screen over the stands, and floodlights
+	{
+		const sc = S.sceneOf('arena', 'art', W, H, { tint: '#6390f0' }), far = sc.layers[0].rects, g = sc.horizon, cx = (sc.w + 2 * S.MARGIN) / 2;
+		const frame = far.filter((r) => r[4] === '#20202e' && r[2] === 146)[0], lamps = has(far, '#fff6c8'), white = has(far, '#ffffff'), sides = far.filter((r) => r[4] === '#6390f0' && r[2] === 16);
+		A(S.recipeOf('arena').far === 'stadium' && !!frame && frame[3] >= 40 && Math.abs(frame[0] + 73 - cx) <= 1 && frame[1] + frame[3] < g - 30 && white.length === 8 && sides.length === 1, 'the arena has a great screen over its stands: two sides and a "VS" between them, in the Gym\'s colour', { frame, sides: sides.length });
+		A(lamps.length === 16 && new Set(lamps.map((r) => r[0] < cx ? 'l' : 'r')).size === 2 && lamps.every((r) => r[1] < frame[1] + frame[3]), 'and a bank of floodlights at either end, above the crowd', lamps.length);
+		A(JSON.stringify(S.sceneOf('arena', 'art', W, H, {}).layers[0].rects) !== JSON.stringify(far), 'another Gym\'s arena shows another colour on its screen');
+	}
+	// the cave: columns, a way on, and crystals
+	{
+		const sc = S.sceneOf('cave', 'art', W, H, {}), far = sc.layers[0].rects, g = sc.horizon;
+		const hues = ['#6ad8f0', '#9a7af0', '#f07ad8'], shards = far.filter((r) => hues.includes(r[4])), full = new Set(far.filter((r) => r[1] === 0 && r[3] === 2 && r[2] >= 13).map((r) => r[0] + (r[2] >> 1))), reach = far.filter((r) => r[3] === 2 && r[1] >= g - 2 && r[2] >= 13);
+		const dark = far.filter((r) => r[2] === 36 && r[3] === 34)[0];
+		A(S.recipeOf('cave').far === 'cavern' && shards.length > 40 && new Set(shards.map((r) => r[4])).size >= 2 && shards.every((r) => r[2] % 2 === 0 && r[3] === 2 && r[1] <= g + 2 && r[1] > g - 40), 'crystals of more than one colour grow from the cave\'s floor, in doubled pixels', { shards: shards.length });
+		A(full.size >= 3 && reach.length >= 3, 'columns of stone run from its roof to its floor', [full.size, reach.length]);
+		A(!!dark && dark[1] + dark[3] >= g && shards.every((r) => r[0] + r[2] < dark[0] - 10 || r[0] > dark[0] + 46), 'and a dark way on opens in the far wall, with no crystal growing in it', dark);
+	}
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
