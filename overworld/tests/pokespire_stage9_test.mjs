@@ -69,11 +69,26 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 		A(!/[\u{1F300}-\u{1FAFF}\u2694\u2795\u2753\u26A1]/u.test((/const NODE = \{[^;]*;/.exec(mainSrc) || [''])[0]), 'the node table holds no emoji any more');
 		// (the page's other icons: a fight's plates, the shop, rewards, the weather and terrain plates)
 		const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2B54}\u{2B56}-\u{2BFF}]/u, fxSrc = fs.readFileSync(path.join(ROOT, 'pokespire/js/movefx.js'), 'utf8');
-		const ui = files.filter((n) => /^ui_/.test(n)).map((n) => n.slice(3, -4)), used = [...new Set([...mainSrc.matchAll(/uiIcon\('([a-z]+)'/g)].map((m) => m[1]).concat([...mainSrc.matchAll(/uiIcon\(([^)]*\?[^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/'([a-z]+)'(?= *:| *\)|$)|\? '([a-z]+)'/g)].map((x) => x[1] || x[2]))).concat([...fxSrc.matchAll(/icon: 'ui_([a-z]+)'/g)].map((m) => m[1])))];
+		const ui = files.filter((n) => /^ui_/.test(n)).map((n) => n.slice(3, -4)), used = [...new Set([...mainSrc.matchAll(/uiIcon\('([a-z]+)'/g)].map((m) => m[1]).concat([...mainSrc.matchAll(/uiIcon\(([^)]*\?[^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/'([a-z]+)'(?= *:| *\)|$)|\? '([a-z]+)'/g)].map((x) => x[1] || x[2]))).concat([...fxSrc.matchAll(/icon: 'ui_([a-z]+)'/g)].map((m) => m[1])).concat([...mainSrc.matchAll(/fallback = '([a-z]+)'|itemIcon\([^()]*, '([a-z]+)'\)/g)].map((m) => m[1] || m[2])))];
 		const badUi = ui.filter((k) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/icons', 'ui_' + k + '.png')); return b.readUInt32BE(16) !== 16 || b.readUInt32BE(20) !== 16 || !(b[25] === 6 || b.includes('tRNS')) || b.length > 600; });
-		A(ui.length === 16 && badUi.length === 0 && files.length === 27 && used.every((k) => ui.includes(k)) && ui.every((k) => used.includes(k)), 'the page has 16 more pixel icons (16 x 16, clear behind), each is used, and none is asked for that is not there', { badUi, missing: used.filter((k) => !ui.includes(k)), unused: ui.filter((k) => !used.includes(k)) });
+		A(ui.length === 16 && badUi.length === 0 && files.filter((n) => !/^item_/.test(n)).length === 27 && used.every((k) => ui.includes(k)) && ui.every((k) => used.includes(k)), 'the page has 16 more pixel icons (16 x 16, clear behind), each is used, and none is asked for that is not there', { badUi, missing: used.filter((k) => !ui.includes(k)), unused: ui.filter((k) => !used.includes(k)) });
 		A(!EMOJI.test(mainSrc.replace(/\/\/[^\n]*/g, '').replace(/★/g, '')) && [...fxSrc.matchAll(/icon: '([^']*)'/g)].every((m) => fs.existsSync(path.join(ROOT, 'pokespire/icons', m[1] + '.png'))) && [...fxSrc.matchAll(/icon: '([^']*)'/g)].length === 9, 'no emoji is left in the page\'s code, and each of the 5 weathers and 4 terrains names an icon that exists');
 		A(/class="ps-nicon ps-ui"[^>]*ui_rain\.png/.test(Fx.weatherHTML ? Fx.weatherHTML('rain', 3) : fxSrc) || /plateIcon\(W\.icon\)/.test(fxSrc), 'a weather\'s plate draws its icon as pixel art');
+	}
+	// ---- every item has its own icon (owner, 2026-12-14: "more pixel art"): they all showed one bag, or one key
+	{
+		const { ITEM } = await import('../../pokespire/js/items.js'), { KEY } = await import('../../pokespire/js/relics.js'), { ITEM_ICON } = await import('../../pokespire/js/itemicons.js');
+		const ids = [...ITEM.keys(), ...KEY.keys()], badItem = [], made = fs.readdirSync(path.join(ROOT, 'pokespire/icons')).filter((n) => /^item_/.test(n)).map((n) => n.slice(5, -4)).sort();
+		for (const id of ids) {
+			const u = ITEM_ICON[id], file = u && path.join(ROOT, u);
+			if (!u || !/^\/(overworld\/item_icons|pokespire\/icons)\/[a-z0-9_]+\.png$/.test(u) || !fs.existsSync(file)) { badItem.push(id + ' has none'); continue; }
+			const b = fs.readFileSync(file);
+			if (b.readUInt32BE(16) !== 24 || b.readUInt32BE(20) !== 24) badItem.push(id + ' is not 24 x 24');
+			if (!(b[25] === 6 || b[25] === 4 || b.includes('tRNS'))) badItem.push(id + ' has no clear background');
+		}
+		const urls = ids.map((id) => ITEM_ICON[id]);
+		A(ids.length === 60 && badItem.length === 0 && Object.keys(ITEM_ICON).length === ids.length && new Set(urls).size === urls.length, 'each of the 48 held items and 12 key items has a 24 x 24 icon of its own with a clear background, and no two share one', badItem);
+		A(made.length === 14 && made.every((id) => ITEM_ICON[id] === '/pokespire/icons/item_' + id + '.png') && ['liechiberry', 'ganlonberry', 'salacberry', 'covertcloak', 'safetygoggles', 'airballoon', 'fairyfeather', 'pokeradar', 'berrypouch', 'runningshoes', 'choicespecs', 'expertbelt', 'muscleband', 'focussash'].every((id) => made.includes(id)), '14 are made for Pokespire (10 drawn for items the game has no icon of, 4 of the game\'s with a boxed background made clear), and each is used', made);
 	}
 	// ---- the trainers: the game's OWN sprites, and only those
 	const bad = [], notIn = [];
@@ -224,6 +239,9 @@ try {
 		A(!ic.legendEmoji && ic.legendFits && /Wild Pokémon/.test(ic.text), `[${name}] and holds no emoji, and fits`, ic);
 		// ---- the screens off the map: a pixel icon in each heading and plate, no emoji
 		const EM = '[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B00}-\\u{2B54}\\u{2B56}-\\u{2BFF}]';
+		// ---- an item shows its own icon beside its name
+		const it = await page.evaluate(async () => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.team[0].item = 'leftovers'; P.draw(v); const e = document.querySelector('.ps-titem .ps-nicon.ps-item'); const u = e && (/url\("?([^")]+)"?\)/.exec(getComputedStyle(e).backgroundImage) || [])[1]; const img = u && await new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = u; }); const out = { id: e && e.dataset.item, u, img, w: e && e.offsetWidth, h: e && e.offsetHeight, px: e && getComputedStyle(e).imageRendering, text: document.querySelector('.ps-titem').textContent.trim(), bag: !!document.querySelector('.ps-titem .ps-ui') }; P.redraw(); return out; });
+		A(it.id === 'leftovers' && /\/overworld\/item_icons\/leftovers\.png$/.test(it.u || '') && !!it.img && it.img[0] === 24 && it.img[1] === 24 && it.w === 24 && it.h === 24 && it.px === 'pixelated' && it.text === 'Leftovers' && !it.bag, `[${name}] a Pokémon holding Leftovers shows the Leftovers' own icon beside its name (it loads, 24 x 24, square pixels), not the bag`, it);
 		// ---- into a fight
 		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat'), 8000), `[${name}] a fight begins`);

@@ -79,6 +79,8 @@ html body { background: radial-gradient(circle at 45% 40%, #3f6b5a 0%, #2a4a40 5
 /* (the page's other icons sit in a line of text: 16 px, a whole multiple, on the text's line) */
 .ps-nicon.ps-ui { width: 16px; height: 16px; vertical-align: -2px; }
 .ps-head .ps-nicon { width: 32px; height: 32px; vertical-align: -6px; }
+/* (an item's own icon: 24 x 24, shown as it is) */
+.ps-nicon.ps-item { width: 24px; height: 24px; vertical-align: -7px; margin: -4px 0; }
 
 /* a fight */
 .ps-who { font-size: 26px; color: var(--attn); }

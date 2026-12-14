@@ -22,6 +22,7 @@ import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
+import { ITEM_ICON } from './itemicons.js';
 import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
 import { sfx } from '/site/ui/sfx.js';
 import { buttonLabel } from '/site/gamepad.js';
@@ -54,6 +55,10 @@ const img = (sp, back, cls = 'ps-spr') => { const s = spriteOf(sp, back); return
 const NODE = { fight: 'Wild Pokémon', elite: 'Ace Trainer', rest: 'Pokémon Center', shop: 'Poké Mart', event: 'Event',
 	treasure: 'Treasure', grass: 'Tall grass', gym: 'Gym', e4: 'Elite Four', champion: 'Champion', story: 'Story' };
 const uiIcon = (name) => `<span class="ps-nicon ps-ui" data-icon="${name}" aria-hidden="true" style="background-image:url('/pokespire/icons/ui_${name}.png')"></span>`;
+// (an item's own 24 x 24 icon: the game's, or one made for Pokespire (tools/pokespire_gen_item_icons.py); an item with
+//  none falls back to the bag or the key)
+const itemIcon = (id, fallback = 'bag') => (Object.prototype.hasOwnProperty.call(ITEM_ICON, id) ? `<span class="ps-nicon ps-item" data-item="${id}" aria-hidden="true" style="background-image:url('${ITEM_ICON[id]}')"></span>` : uiIcon(fallback));
+const ITEM_ID_OF_NAME = new Map([...ITEM.values(), ...KEY.values()].map((x) => [x.name, x.id]));
 const nodeIcon = (type) => `<span class="ps-nicon" data-icon="${type}" aria-hidden="true" style="background-image:url('/pokespire/icons/node_${type}.png')"></span>`;
 const COND_NAME = (k) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 const itemName = (id) => (ITEM.get(id) || KEY.get(id) || { name: id }).name;
@@ -240,15 +245,15 @@ function hud(v, L) {
 	const team = h('div', 'ps-team');
 	for (const m of v.team || []) {
 		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
-		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}<div class="ps-titem">${m.item ? uiIcon('bag') + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
+		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
 		t.title = `${m.name}: ${m.deck.length} cards`;
 		team.appendChild(t);
 	}
 	top.appendChild(team);
 	const right = h('div', 'ps-purse');
-	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : uiIcon('key')}</span>`).join(''); })()}</div>`;
+	right.innerHTML = `<div class="money">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span>`).join(''); })()}</div>`;
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') right.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
-	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : uiIcon('key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
 	top.appendChild(right);
 	return top;
 }
@@ -434,7 +439,7 @@ function combatScreen(main, v, L) {
 			intent = `<div class="ps-intent k-${esc(it.kind)}">${uiIcon(it.asleep ? 'sleep' : it.frozen ? 'ice' : it.kind === 'attack' ? 'sword' : 'spark')} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
 		}
 		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
-		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">${uiIcon('bag')} ${esc(u.item)}</div>` : ''}</div>`
+		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">${itemIcon(ITEM_ID_OF_NAME.get(u.item) || u.item)} ${esc(u.item)}</div>` : ''}</div>`
 			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
 		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
 		const p = was && was.units[u.uid];
@@ -519,8 +524,8 @@ function rewardScreen(main, v, L) {
 	}
 	const acts = h('div', 'ps-acts');
 	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
-	if (rw.item && !rw.tookItem) acts.appendChild(btn(`${uiIcon('bag')} Take the ${esc(itemName(rw.item))}`, 'orange b-takeitem', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
-	if (rw.key && !rw.tookKey) acts.appendChild(btn(`${uiIcon('key')} Take the ${esc(itemName(rw.key))}`, 'purple b-takekey', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
+	if (rw.item && !rw.tookItem) acts.appendChild(btn(`${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}`, 'orange b-takeitem', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
+	if (rw.key && !rw.tookKey) acts.appendChild(btn(`${itemIcon(rw.key, 'key')} Take the ${esc(itemName(rw.key))}`, 'purple b-takekey', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
 	acts.appendChild(btn(rw.took || !(rw.cards || []).length ? 'Continue' : 'Skip', 'blue big b-done', () => act({ t: 'done' }), { disabled: !has(L, { t: 'done' }) }));
 	main.appendChild(acts);
 }
@@ -555,7 +560,7 @@ function shopScreen(main, v, L) {
 	sh.stock.forEach((x, i) => {
 		const can = has(L, { t: 'buy', i });
 		if (x.kind === 'card') row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: x.sold ? 'sold' : `<span class="money">$${x.price}</span> · for ${esc((v.team[x.m] || {}).name || '')}` }));
-		else row.appendChild(btn(`<div class="ps-iname">${uiIcon(x.kind === 'key' ? 'key' : 'bag')} ${esc(itemName(x.id))}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div>${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn ' + (x.kind === 'key' ? 'purple' : 'orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
+		else row.appendChild(btn(`<div class="ps-iname">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')} ${esc(itemName(x.id))}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div>${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn ' + (x.kind === 'key' ? 'purple' : 'orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
 	});
 	main.appendChild(row);
 	const acts = h('div', 'ps-acts');
@@ -606,7 +611,7 @@ function bagModal(v, L) {
 	modal('Bag', (box) => {
 		if (!(v.bag || []).length) box.appendChild(h('div', 'muted', 'The bag is empty.'));
 		(v.bag || []).forEach((id, b) => {
-			const row = h('div', 'ps-mrow', `${uiIcon('bag')} <b>${esc(itemName(id))}</b> <span class="muted">${esc(itemText(id))}</span>`);
+			const row = h('div', 'ps-mrow', `${itemIcon(id)} <b>${esc(itemName(id))}</b> <span class="muted">${esc(itemText(id))}</span>`);
 			v.team.forEach((m, mi) => { if (has(L, { t: 'equip', b, m: mi })) row.appendChild(btn('Give to ' + esc(m.name), 'green b-equip', () => { closeModal(); act({ t: 'equip', b, m: mi }); })); });
 			box.appendChild(row);
 		});
