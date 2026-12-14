@@ -228,7 +228,9 @@ try {
 		out.kill0 = S.src.kill;   // (an empty bucket: plain kills give nothing)
 		U.onKill({ dex: 16 }, pl); out.killEmpty = S.src.kill;
 		// through the real enemy.ko seam: a dummy that dies in the EnemyMgr step; an alpha one
-		zero();
+		// (the run's own enemies go first: after the 125 s stepped above the player's moves can kill 2 or 3 of them in this
+		// same step, and the gate saw 0.012 and 0.016 here for the dummy's 0.004)
+		H.wipe(); zero();
 		const a = H.dummy(pl.x + 300, pl.y, 50); a.dead = true; a.fade = 0; H.step(1);
 		out.realKill = S.src.kill;
 		const b = H.dummy(pl.x + 300, pl.y, 50); b.xk = 'alpha'; b.dead = true; b.fade = 0; H.step(1);
