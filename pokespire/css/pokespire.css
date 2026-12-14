@@ -123,7 +123,9 @@ html body { background: radial-gradient(circle at 45% 40%, #3f6b5a 0%, #2a4a40 5
 .ps-hand .pc-card { --cw: 160px; }
 
 /* modals, toasts, the replay bar */
-.ps-modal { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 20; }
+/* (pointer-events: the kit's .modal-layer takes no presses until it is given .open, which this game never gave it: a pop-up
+   here could be worked by key and by pad but not by a mouse or a finger, whose presses fell through to the screen under it) */
+.ps-modal { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: auto; }
 .ps-modal .modal-box { background: var(--panel); border-radius: 16px; padding: 16px; max-width: 92%; max-height: 92%; overflow: auto; display: flex; flex-direction: column; gap: 10px; min-width: 360px; }
 .ps-mtitle { font-size: 30px; text-align: center; }
 .ps-mrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 20px; }
