@@ -262,17 +262,17 @@ export const LANDMARKS = Object.freeze({
 		[0, -15, 1, 5, '#3f9a48'], [-2, -16, 2, 2, '#57b85a'], [1, -17, 2, 2, '#57b85a'], [24, -22, 2, 23, '#7a4a2a'], [18, -22, 14, 6, '#d8b070'], [18, -22, 14, 1, '#f0d090'], [20, -19, 9, 1, '#6a4426']],
 	// a windmill with four sails, and a fence
 	meadow: () => [[-5, -28, 10, 10, '#f0e8d8'], [-6, -18, 12, 9, '#f0e8d8'], [-7, -9, 14, 10, '#f0e8d8'], [3, -28, 2, 10, '#d0c8b8'], [4, -18, 2, 9, '#d0c8b8'], [5, -9, 2, 10, '#d0c8b8'], [-6, -32, 12, 4, '#c8503c'], [-4, -34, 8, 2, '#c8503c'],
-		[-2, -6, 4, 7, '#7a4a2a'], [-1, -20, 3, 3, '#6a8ab0'], [0, -44, 2, 30, '#8a6a48'], [-15, -30, 32, 2, '#8a6a48'], [2, -43, 4, 11, '#f4f0e0'], [-4, -26, 4, 11, '#f4f0e0'], [-14, -34, 11, 4, '#f4f0e0'], [5, -28, 11, 4, '#f4f0e0'], [-1, -31, 4, 4, '#5a3a20'],
+		[-2, -6, 4, 7, '#7a4a2a'], [-1, -20, 3, 3, '#6a8ab0'],
 		...P([[-34, -6, 2, 7], [-28, -6, 2, 7], [-22, -6, 2, 7], [-16, -6, 2, 7], [14, -6, 2, 7], [20, -6, 2, 7], [26, -6, 2, 7], [32, -6, 2, 7], [-34, -5, 20, 1], [14, -5, 20, 1], [-34, -2, 20, 1], [14, -2, 20, 1]], '#e8dcc0')],
 	// a pier with a lifebuoy, and a striped umbrella over a towel
 	coast: () => [[-32, -5, 44, 3, '#b08050'], [-32, -5, 44, 1, '#d0a070'], ...P([[-30, -2, 2, 5], [-16, -2, 2, 5], [-2, -2, 2, 5], [9, -2, 2, 5]], '#6a4a2a'), [-31, -10, 5, 5, '#f4f4f4'], [-30, -9, 3, 3, '#b08050'], [-31, -8, 1, 1, '#e0503c'], [-27, -8, 1, 1, '#e0503c'],
 		[25, -19, 1, 19, '#e8e8e8'], [20, -23, 11, 2, '#e0503c'], [17, -21, 17, 2, '#f4f0e8'], [15, -19, 21, 1, '#e0503c'], [19, -1, 11, 2, '#3a9ad8'], [19, -1, 11, 1, '#6abcf0']],
 	// a pool of lava, a burnt tree, and a vent that smokes
 	volcano: () => [[-22, -2, 44, 4, '#e8602a'], [-18, -3, 36, 1, '#ffd36b'], [-16, 0, 30, 1, '#ffb040'], ...P([[-25, -2, 4, 4], [20, -3, 5, 5], [-8, -4, 6, 2]], '#3a2a2a'),
-		...P([[-36, -22, 3, 23], [-40, -18, 4, 2], [-42, -22, 2, 4], [-33, -16, 6, 2], [-29, -20, 2, 4], [-35, -27, 2, 5], [-37, -29, 2, 2]], '#2a1e1e'), [28, -10, 12, 11, '#4a3030'], [30, -14, 8, 4, '#4a3030'], [28, -10, 2, 11, '#6a4848'], [32, -16, 4, 2, '#e8602a'], [33, -19, 2, 2, '#ffd36b'], [35, -23, 3, 3, '#8a7a7a'], [33, -28, 4, 4, '#7a6a6a']],
+		...P([[-36, -22, 3, 23], [-40, -18, 4, 2], [-42, -22, 2, 4], [-33, -16, 6, 2], [-29, -20, 2, 4], [-35, -27, 2, 5], [-37, -29, 2, 2]], '#2a1e1e'), [28, -10, 12, 11, '#4a3030'], [30, -14, 8, 4, '#4a3030'], [28, -10, 2, 11, '#6a4848'], [32, -16, 4, 2, '#e8602a'], [33, -19, 2, 2, '#ffd36b']],
 	// a log cabin under snow with a lit window, and a snowman
 	snow: () => [[-14, -14, 28, 15, '#8a5a34'], ...P([[-14, -10, 28, 1], [-14, -6, 28, 1], [-14, -2, 28, 1]], '#6a4426'), [-17, -17, 34, 3, '#ffffff'], [-14, -20, 28, 3, '#ffffff'], [-10, -23, 20, 3, '#ffffff'], [-6, -25, 12, 2, '#ffffff'], [-17, -14, 34, 1, '#c8d8e8'],
-		[-3, -9, 6, 10, '#5a3a20'], [6, -10, 5, 5, '#ffd86a'], [8, -10, 1, 5, '#6a4426'], [7, -29, 4, 7, '#7a6a6a'], [6, -30, 6, 1, '#ffffff'], [8, -34, 3, 2, '#e8eef4'], [10, -37, 3, 2, '#e8eef4'],
+		[-3, -9, 6, 10, '#5a3a20'], [6, -10, 5, 5, '#ffd86a'], [8, -10, 1, 5, '#6a4426'], [7, -29, 4, 7, '#7a6a6a'], [6, -30, 6, 1, '#ffffff'],
 		[-30, -8, 8, 8, '#ffffff'], [-29, -13, 6, 6, '#ffffff'], [-27, -11, 1, 1, '#2a2a2a'], [-25, -11, 1, 1, '#2a2a2a'], [-26, -9, 2, 1, '#f08a3c'], [-30, -1, 8, 1, '#c8d8e8'], [-29, -15, 6, 2, '#3a3a4a'], [-28, -18, 4, 3, '#3a3a4a']],
 	// a tall cactus in flower, a small one, a rock arch, and bones
 	desert: () => [[-2, -24, 4, 25, '#4a9a58'], [-2, -24, 1, 25, '#6ab870'], [-8, -16, 3, 8, '#4a9a58'], [-8, -10, 6, 3, '#4a9a58'], [5, -20, 3, 9, '#4a9a58'], [2, -13, 6, 3, '#4a9a58'], [-1, -26, 2, 2, '#f07ab0'], [-23, -8, 3, 9, '#4a9a58'], [-26, -6, 3, 2, '#4a9a58'], [-26, -9, 2, 3, '#4a9a58'],
@@ -283,7 +283,7 @@ export const LANDMARKS = Object.freeze({
 		[-32, -12, 1, 13, '#6a8a4a'], [-33, -15, 3, 4, '#6a4a2a'], [-36, -9, 1, 10, '#6a8a4a'], [-37, -12, 3, 4, '#6a4a2a']],
 	// a stone hut with a lit window, a cairn with flags, and a pine
 	mountain: () => [[-10, -10, 20, 11, '#8a8a94'], [-10, -10, 20, 1, '#a8a8b4'], [-13, -14, 26, 4, '#8a3c2c'], [-10, -17, 20, 3, '#a04a34'], [-6, -19, 12, 2, '#a04a34'], [-2, -7, 5, 8, '#5a3a20'], [5, -8, 3, 3, '#ffd86a'],
-		[18, -3, 8, 4, '#7a7a84'], [19, -6, 6, 3, '#8a8a94'], [20, -8, 4, 2, '#7a7a84'], [21, -10, 2, 2, '#9a9aa4'], [22, -23, 1, 13, '#9a9aa8'], [23, -23, 3, 2, '#d8503c'], [23, -20, 3, 2, '#3a78c8'], [23, -17, 3, 2, '#f0c040'],
+		[18, -3, 8, 4, '#7a7a84'], [19, -6, 6, 3, '#8a8a94'], [20, -8, 4, 2, '#7a7a84'], [21, -10, 2, 2, '#9a9aa4'], [22, -23, 1, 13, '#9a9aa8'],
 		[-26, -4, 2, 5, '#5a3a20'], [-30, -10, 10, 6, '#2f6a40'], [-28, -15, 6, 5, '#2f6a40'], [-27, -19, 4, 4, '#3a8050']],
 	// a maple in its red, hay bales, and pumpkins
 	autumn: () => [[-2, -14, 4, 15, '#6a4426'], [-8, -38, 16, 3, '#e8843a'], [-12, -35, 24, 4, '#e8843a'], [-15, -31, 30, 9, '#d8602a'], [-13, -22, 26, 4, '#c84a20'], [-9, -18, 18, 3, '#c84a20'], [-6, -37, 8, 2, '#f0a040'], [-11, -33, 6, 2, '#f0a040'], [4, -27, 7, 2, '#c84a20'], [-12, -26, 5, 2, '#e8843a'], [-16, 0, 3, 1, '#e8843a'], [10, 0, 3, 1, '#d8602a'], [18, -1, 2, 1, '#f0a040'],
@@ -298,11 +298,39 @@ export const LANDMARKS = Object.freeze({
 	graveyard: () => [[-20, -22, 5, 23, '#5a5468'], [15, -22, 5, 23, '#5a5468'], [-21, -24, 7, 2, '#7a7488'], [14, -24, 7, 2, '#7a7488'], ...P([[-15, -26, 30, 2], [-12, -28, 24, 2], [-8, -30, 16, 2], [-14, -24, 1, 25], [-10, -24, 1, 25], [-6, -24, 1, 25], [-2, -24, 1, 25], [2, -24, 1, 25], [6, -24, 1, 25], [10, -24, 1, 25], [13, -24, 1, 25], [-15, -12, 30, 1]], '#2a2434'),
 		[-19, -29, 3, 5, '#ffd86a'], [-20, -30, 5, 1, '#2a2434'], ...P([[28, -24, 3, 25], [31, -18, 5, 2], [34, -22, 2, 4], [24, -16, 4, 2], [23, -20, 2, 4], [28, -28, 2, 4]], '#3a3448'), [33, -24, 3, 2, '#14101c'], [36, -25, 1, 1, '#14101c'], [32, -25, 1, 1, '#14101c']],
 });
-/** Where a land's landmark stands (the middle of its foot, along the layer) and its rectangles there, at twice the pixel. */
+/**
+ * What MOVES on a landmark (more pixel art, 2026-12-14: they stood dead still): frames of rectangles in the landmark's
+ * own coordinates, shown one after another, each held for `every` frames of the scene. The first frame is what a
+ * still scene shows, so it is whole by itself. The desert, the tropical shore and the rest have nothing that moves.
+ */
+const SAIL = '#f4f0e0', ARM = '#8a6a48', HUB = '#5a3a20';
+const mill = () => {
+	// (the sails stand as a plus, then as a cross: four arms from the hub, a sail of cloth on the trailing side of each)
+	const plus = [[0, -45, 2, 30, ARM], [-15, -31, 32, 2, ARM], [2, -45, 5, 12, SAIL], [2, -41, 5, 1, '#d8d0b8'], [2, -37, 5, 1, '#d8d0b8'], [5, -29, 12, 5, SAIL], [8, -29, 1, 5, '#d8d0b8'], [12, -29, 1, 5, '#d8d0b8'],
+		[-5, -28, 5, 12, SAIL], [-5, -24, 5, 1, '#d8d0b8'], [-5, -20, 5, 1, '#d8d0b8'], [-15, -36, 12, 5, SAIL], [-12, -36, 1, 5, '#d8d0b8'], [-8, -36, 1, 5, '#d8d0b8'], [-1, -32, 4, 4, HUB]];
+	const cross = [];
+	for (let k = 0; k < 7; k++) { const d = k * 2; cross.push([1 + d, -32 - d, 2, 2, ARM], [-1 - d, -30 + d, 2, 2, ARM], [-1 - d, -32 - d, 2, 2, ARM], [1 + d, -30 + d, 2, 2, ARM]); if (k > 1) cross.push([3 + d, -32 - d, 3, 2, SAIL], [-4 - d, -30 + d, 3, 2, SAIL], [-1 - d, -35 - d, 2, 3, SAIL], [1 + d, -28 + d, 2, 3, SAIL]); }
+	cross.push([-1, -32, 4, 4, HUB]);
+	return [plus, cross];
+};
+export const LANDMARK_LIFE = Object.freeze({
+	meadow: { every: 4, frames: mill() },
+	rainforest: { every: 2, frames: [[[-2, -30, 1, 4, '#ffffff'], [1, -22, 1, 4, '#ffffff'], [-1, -14, 1, 4, '#ffffff'], [2, -8, 1, 4, '#ffffff'], [-8, -3, 5, 1, '#ffffff'], [4, -3, 4, 1, '#ffffff']], [[-2, -26, 1, 4, '#ffffff'], [1, -18, 1, 4, '#ffffff'], [-1, -10, 1, 4, '#ffffff'], [2, -30, 1, 4, '#ffffff'], [-4, -3, 5, 1, '#ffffff'], [8, -3, 3, 1, '#ffffff']]] },
+	volcano: { every: 4, frames: [[[35, -23, 3, 3, '#8a7a7a'], [33, -28, 4, 4, '#7a6a6a'], [-10, -3, 6, 1, '#fff0a0']], [[34, -25, 3, 3, '#8a7a7a'], [35, -31, 4, 4, '#7a6a6a'], [4, -3, 6, 1, '#fff0a0']], [[35, -27, 4, 3, '#8a7a7a'], [32, -34, 5, 4, '#6a5c5c'], [-2, 0, 8, 1, '#ffd36b']]] },
+	snow: { every: 4, frames: [[[8, -34, 3, 2, '#a8b6c6'], [10, -37, 3, 2, '#b8c4d2']], [[9, -35, 3, 2, '#a8b6c6'], [11, -39, 3, 2, '#b8c4d2']], [[8, -36, 3, 2, '#a8b6c6'], [10, -41, 4, 2, '#c4ced8']]] },   // (grey: pale smoke was lost against the snow's sky)
+	mountain: { every: 3, frames: [[[23, -23, 3, 2, '#d8503c'], [23, -20, 3, 2, '#3a78c8'], [23, -17, 3, 2, '#f0c040']], [[23, -23, 4, 2, '#d8503c'], [23, -20, 2, 2, '#3a78c8'], [23, -17, 4, 2, '#f0c040']]] },
+	graveyard: { every: 5, frames: [[[-18, -28, 1, 2, '#fff6c8']], [[-19, -29, 3, 5, '#f0a040'], [-18, -27, 1, 2, '#ffd86a']]] },
+	marsh: { every: 6, frames: [[[-28, -18, 1, 1, '#f4f08a'], [10, -10, 1, 1, '#f4f08a']], [[-6, -14, 1, 1, '#f4f08a'], [24, -12, 1, 1, '#f4f08a']], [[-30, -20, 1, 1, '#c8c460']]] },
+	autumn: { every: 3, frames: [[[8, -20, 2, 1, '#f0a040']], [[10, -15, 2, 1, '#f0a040']], [[9, -10, 2, 1, '#e8843a']], [[11, -5, 2, 1, '#e8843a']]] },
+	forest: { every: 2, frames: [[[8, -18, 1, 2, '#f0d040'], [10, -18, 1, 2, '#f0d040'], [9, -17, 1, 1, '#3a2a1a']], [[8, -17, 1, 1, '#f0d040'], [10, -17, 1, 1, '#f0d040'], [9, -17, 1, 1, '#3a2a1a']]] },
+	coast: { every: 3, frames: [[[-6, -30, 2, 1, '#f4f4f4'], [-3, -30, 2, 1, '#f4f4f4'], [-4, -29, 1, 1, '#f4f4f4']], [[-6, -29, 2, 1, '#f4f4f4'], [-3, -29, 2, 1, '#f4f4f4'], [-4, -30, 1, 1, '#f4f4f4']]] },
+});
+/** Where a land's landmark stands (the middle of its foot, along the layer), its rectangles there at twice the pixel, and what moves on it. */
 export function landmarkOf(land, seed, W, g) {
 	if (!Object.prototype.hasOwnProperty.call(LANDMARKS, land)) return null;
 	const r = rngOf('landmark|' + land + '|' + seed), cx = Math.round(W * (0.4 + r() * 0.2));
-	return { land, x: cx, rects: LANDMARKS[land]().map(([x, y, w, h, col]) => [cx + x * 2, g + y * 2, w * 2, h * 2, col]) };
+	const at = ([x, y, w, h, col]) => [cx + x * 2, g + y * 2, w * 2, h * 2, col], live = Object.prototype.hasOwnProperty.call(LANDMARK_LIFE, land) ? LANDMARK_LIFE[land] : null;
+	return { land, x: cx, rects: LANDMARKS[land]().map(at), life: live ? { every: live.every, frames: live.frames.map((fr) => fr.map(at)) } : null };
 }
 
 /**
@@ -348,6 +376,8 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 			else if (kind === 'torches') life.push({ kind, x: Math.round(((i + 0.5) * w) / n), y: g - 16, ph: r() * 6.28, sp: 1, size: 3, col: tint ? light(tint, 0.4) : '#ffb347' });
 		}
 	}
+	// (what moves on the landmark rides the middle layer, so it drifts with what it is part of)
+	if (mark && mark.life) life.push({ kind: 'frames', x: mark.x, y: g, ph: 0, sp: 1, size: 1, col: '#ffffff', every: mark.life.every, frames: mark.life.frames });
 	return { land: L, w, h, horizon: g, bands, layers, floor, life, key: [L, seed, w, h, tint || '', night ? 'n' : 'd'].join('|') };
 }
 
@@ -429,6 +459,8 @@ export class SceneLayer {
 		g.drawImage(this.ground, 0, 0);
 		g.drawImage(this.sheets[1], -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift), 0);
 		bits(['glints', 'embers', 'motes', 'torches']);
+		// (a landmark's moving part: its frame for this moment, at the middle layer's own drift)
+		for (const b of S.life) if (b.kind === 'frames') { const dx = -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift); for (const [x, y, w, h, col] of b.frames[Math.floor(t / b.every) % b.frames.length]) { g.fillStyle = col; g.fillRect(x + dx, y, w, h); } }
 		g.drawImage(this.sheets[2], -MARGIN + Math.round(Math.sin(t * 0.05 + 1.2) * S.layers[2].drift), 0);
 		if (this.light && this.light.alpha > 0) { g.globalAlpha = this.light.alpha; g.fillStyle = this.light.veil; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 1; }
 	}
