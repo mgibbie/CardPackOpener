@@ -63,6 +63,27 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 {
 	A(has('mats/canvas_mat.webp') && has('mats/palette_mat.webp') && T.MAT_CUT.canvas.length === 4 && T.MAT_CUT.palette.every((v) => v > 0 && v < 1) && /mats\/canvas_mat\.webp$/.test(ARTJS.matUrl('canvas_mat')), 'the cuts of the 2 mats the table shows are there: the Canvas mat without its surround, the palette of the Palette mat with its 3 card slots');
 }
+// ---------- the Palette mat drawn in code (owner, 2026-12-14: "Can you redesign it for him and make it out of code sticking
+// close to the spirit of that image for the needed spec?"). The table showed a cut of the maker's whole play mat, whose
+// palette ran off the sides; until he draws one for the table's shape, the table shows this one, made for that shape.
+{
+	const PM = await import('../../rainbowpets/js/palettemat.js');
+	const svg = PM.paletteMatSvg(), S = PM.matSlots(), css = fs.readFileSync(path.join(ROOT, 'rainbowpets/css/rainbowpets.css'), 'utf8');
+	A(svg.startsWith('<svg') && svg.endsWith('</svg>') && /viewBox="0 0 1250 660"/.test(svg) && !/NaN|undefined|Infinity/.test(svg) && (svg.match(/<g/g) || []).length === (svg.match(/<\/g>/g) || []).length, 'the Palette mat is a well-formed drawing, 1250 by 660 (the shape the table gives it)');
+	A(!/<text|<image|href=|font-family|<script|<foreignObject/.test(svg) && svg.length < 9000, 'it is lines only: no picture, no font, nothing loaded from anywhere (the word PALETTE is drawn, so it looks the same on every device)', svg.length);
+	// the 3 card slots are where the stylesheet lays the 3 spots: the same numbers, read from the stylesheet itself
+	const rule = /\.rp-palette\.mat \{ --slot: 104px; width: calc\(var\(--slot\) \/ ([\d.]+)\); aspect-ratio: (\d+) \/ (\d+); box-sizing: border-box; padding: calc\(var\(--slot\) \* ([\d.]+)\) calc\(var\(--slot\) \* ([\d.]+)\) 0;/.exec(css);
+	A(!!rule && +rule[1] === PM.MAT.SLOT_W && +rule[2] === PM.MAT.W && +rule[3] === PM.MAT.H && +rule[4] === PM.MAT.TOP && +rule[5] === PM.MAT.SIDE, 'its size and its slots are the stylesheet\'s own numbers (a slot 24% of the width, 60% of a slot down, 26.7% of a slot in)', rule && rule.slice(1));
+	const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+	A(rects.length === 3 && rects.every((r, i) => Math.abs(r[0] - S[i].x) < 0.2 && Math.abs(r[1] - S[i].y) < 0.2 && Math.abs(r[2] - S[i].w) < 0.2 && Math.abs(r[3] - S[i].h) < 0.2) && Math.abs(S[0].w - 300) < 0.01 && Math.abs(S[0].h - 414) < 0.01 && Math.abs(S[0].x - 80.1) < 0.01 && Math.abs(S[2].x + S[2].w - (1250 - 80.1)) < 0.01 && Math.abs((S[1].x + S[1].w / 2) - 625) < 0.01 && S[0].y === 180, '3 dashed card slots, each 300 by 414, evenly across with the middle one in the middle', rects);
+	// the palette is WHOLE inside the mat (the cut of the maker's ran off both sides, with its thumb hole cut in half)
+	const edge = /<path d="(M[^"]+)" fill="#fffdf8" fill-rule="evenodd"/.exec(svg);
+	const nums = edge ? edge[1].split('Z')[0].match(/-?[\d.]+/g).map(Number) : [], xs = nums.filter((_, i) => i % 2 === 0), ys = nums.filter((_, i) => i % 2 === 1);
+	A(!!edge && Math.min(...xs) >= 9 && Math.max(...xs) <= 1241 && Math.min(...ys) >= 5 && Math.max(...ys) <= 655 && edge[1].split('Z').length === 3, 'the palette\'s edge is whole inside the mat with room for its line, and its thumb hole is a whole hole', [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]);
+	A(S.every((s) => s.x > 60 && s.x + s.w < 1190 && s.y + s.h < 610) && (svg.match(/stroke-dasharray/g) || []).length === 1 && /clip-path="url\(#rp-pal\)"/.test(svg), 'the slots lie inside the palette, and the paint doodles are kept inside its edge');
+	A(PM.paletteMatSvg() === svg && PM.paletteMatUrl() === PM.paletteMatUrl() && /^data:image\/svg\+xml,/.test(PM.paletteMatUrl()) && !/[()'"]/.test(PM.paletteMatUrl()), 'it is the same drawing every time, and its address can sit inside a stylesheet\'s url("...")');
+	A(/import \{ paletteMatUrl \} from '\.\/palettemat\.js'/.test(fs.readFileSync(path.join(ROOT, 'rainbowpets/js/main.js'), 'utf8')) && has('mats/palette.webp') && has('mats/palette_mat.webp'), 'the table uses it; the maker\'s own Palette mat is still shipped (the Gallery shows it)');
+}
 // ---------- its own look (owner, 2026-12-10): the paint splats are drawn by a tool, and the font's licence ships with it
 {
 	const SP = await imp('tools/rainbowpets_splats.mjs');

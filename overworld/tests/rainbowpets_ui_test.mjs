@@ -353,10 +353,18 @@ try {
 			const url = (el) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(el).backgroundImage) || [])[1];
 			const ok = async (u) => u && await new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 300); i.onerror = () => res(false); i.src = u; });
 			const pal = document.querySelector('.rp-me .rp-palette'), pr = pal.getBoundingClientRect(), boxes = [...pal.querySelectorAll('.rp-spotbox')].map((b) => { const q = b.getBoundingClientRect(); return Math.round(((q.left + q.width / 2) - pr.left) / pr.width * 100); });
-			return { ratio: +(r.width / r.height).toFixed(2), canvas: /canvas_mat\.webp/.test(url(cv) || '') && await ok(url(cv)), R: at('R'), O: at('O'), B: at('B'), G: at('G'), palette: /palette_mat\.webp/.test(url(pal) || '') && await ok(url(pal)), boxes };
+			return { ratio: +(r.width / r.height).toFixed(2), canvas: /canvas_mat\.webp/.test(url(cv) || '') && await ok(url(cv)), R: at('R'), O: at('O'), B: at('B'), G: at('G'), palette: /^data:image\/svg\+xml,/.test(url(pal) || '') && !/palette_mat\.webp/.test(getComputedStyle(pal).backgroundImage) && await ok(url(pal)), boxes, slots: (() => { const q = [...pal.querySelectorAll('.rp-spotbox')].map((b) => b.getBoundingClientRect()); return q.map((b) => [(b.left - pr.left) / pr.width, (b.top - pr.top) / pr.height, b.width / pr.width].map((v) => +v.toFixed(3))); })(), palRatio: +(pr.width / pr.height).toFixed(2) };
 		});
 		A(mat.canvas && Math.abs(mat.ratio - 1464 / 1178) < 0.03 && Math.abs(mat.R[0] - 50) <= 1 && Math.abs(mat.R[1] - 20) <= 1 && Math.abs(mat.G[1] - 80) <= 1 && Math.abs(mat.O[0] - 81) <= 1 && Math.abs(mat.B[0] - 19) <= 1 && mat.R[2] === '0deg' && mat.O[2] === '60deg' && mat.B[2] === '60deg', 'the Canvas is the Canvas mat of the maker (loaded), as wide as it is: red at the top, green at the foot, the side spots lying 60 degrees over on their card slots', mat);
-		A(mat.palette && Math.abs(mat.boxes[0] - 18) <= 2 && Math.abs(mat.boxes[1] - 50) <= 2 && Math.abs(mat.boxes[2] - 82) <= 2, 'his Palette mat lies under my Palette (loaded), my 3 spots on its 3 card slots', mat.boxes);
+		// (owner, 2026-12-14: until the maker draws a Palette mat for the table's shape, the table shows one drawn in code for it,
+		// rainbowpets/js/palettemat.js; a cut of his whole play mat was here before, its palette running off both sides)
+		A(mat.palette && Math.abs(mat.boxes[0] - 18) <= 2 && Math.abs(mat.boxes[1] - 50) <= 2 && Math.abs(mat.boxes[2] - 82) <= 2, 'the Palette mat drawn in code lies under my Palette (it loads as a picture; it is not the cut of the maker\'s file), my 3 spots across it', mat.boxes);
+		{
+			const { matSlots, MAT } = await import('../../rainbowpets/js/palettemat.js');
+			const want = matSlots().map((q) => [q.x / MAT.W, q.y / MAT.H, q.w / MAT.W]);
+			const off = mat.slots.map((g, i) => g.map((v, k) => Math.abs(v - want[i][k])));
+			A(mat.slots.length === 3 && off.every((o) => o[0] <= 0.012 && o[1] <= 0.02 && o[2] <= 0.012) && Math.abs(mat.palRatio - MAT.W / MAT.H) < 0.03, 'each of my 3 spots sits on its dashed card slot of that mat (the same place and width, to about 1%), and the mat keeps its shape', { slots: mat.slots, want: want.map((w) => w.map((v) => +v.toFixed(3))), ratio: mat.palRatio });
+		}
 		A(pics.cards > 0 && pics.bg === pics.cards, 'the cards in my hand are the Color Cards of the maker', pics);
 		A(await t.page.evaluate(() => /Blend guide/.test(document.querySelector('.rp-info').textContent) && document.querySelectorAll('.rp-guide .rp-mix').length === 6 && /Clashes/.test(document.querySelector('.rp-info').textContent)), 'nothing picked: the side panel is the color guide (6 mixes, the opposites)');
 		A(await t.page.evaluate(() => !!document.querySelector('.rp-pet[data-uid="a0"] .rp-go')), 'Sunset (orange) can move now: it wears a ➜');
