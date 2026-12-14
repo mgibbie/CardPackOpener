@@ -11,6 +11,7 @@ import { choose } from './ai.js';
 import * as SV from './save.js';
 import * as SOLO from './solo.js';
 import { petPic, cardUrl, colorUrl, matUrl, shapeSvg, SWATCH_SHAPE_NAME, logoUrl } from './art.js';
+import { paletteMatUrl } from './palettemat.js';
 import { inkBurst, inkSplat, inkClash, inkFly, inkRain, inkStats, inkSet, INK_WIND } from './ink.js';
 import * as Stars from '/site/stars.js';
 import { startInput } from '/site/input.js';
@@ -1339,8 +1340,10 @@ function board(V, P, legal, small) {
 	if (P.shown && !isYou(V, P.seat)) head.appendChild(h('span', 'rp-shown', '<span class="muted">hand shown:</span> ' + (P.shown.length ? P.shown.map((c) => (c === 'N' ? '📰' : dot(c))).join('') : 'empty')));
 	b.appendChild(head);
 	if (!small || true) {
-		const pal = h('div', 'rp-palette mat');   // (the maker's Palette mat lies under the 3 spots, on a screen with room for it)
-		pal.style.setProperty('--mat', `url("${matUrl('palette_mat')}")`);
+		// (a Palette mat lies under the 3 spots, on a screen with room for it. Until the maker draws one for the table's shape,
+		// it is the one drawn in code for that shape, palettemat.js: a cut of his whole play mat ran off the sides. Owner, 2026-12-14.)
+		const pal = h('div', 'rp-palette mat');
+		pal.style.setProperty('--mat', `url("${paletteMatUrl()}")`);
 		P.palette.forEach((st, i) => {
 			const box = h('div', 'rp-spotbox');
 			if (st.length) { box.appendChild(petNode(V, st[st.length - 1], legal, small ? 'sm' : '')); if (st.length > 1) box.appendChild(h('span', 'rp-under', '+' + (st.length - 1))); }
