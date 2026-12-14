@@ -149,8 +149,45 @@ const has = (rects, col) => rects.filter((r) => r[4] === col);
 	// (it is IN the scene: on the middle layer, and nothing else of the scene moved to make room for it)
 	const inScene = NATURAL.map((l) => { const sc = S.sceneOf(l, 'art', W, H, {}), m = S.landmarkOf(l, 'art', sc.w + 2 * S.MARGIN, sc.horizon + 2), mid = sc.layers[1].rects; return m.rects.every((r, i) => JSON.stringify(mid[mid.length - m.rects.length + i]) === JSON.stringify(r)); });
 	A(inScene.every(Boolean), 'each is drawn in its land\'s scene, on the middle layer, over what already stood there');
-	const lit = (l, col) => S.landmarkOf(l, 'art', 728, 281).rects.some((r) => r[4] === col);
+	const lit = (l, col) => { const m = S.landmarkOf(l, 'art', 728, 281); return m.rects.some((r) => r[4] === col) || !!(m.life && m.life.frames.some((fr) => fr.some((r) => r[4] === col))); };
 	A(lit('snow', '#ffd86a') && lit('mountain', '#ffd86a') && lit('graveyard', '#ffd86a') && lit('rainforest', '#bfe8f4') && lit('volcano', '#e8602a') && lit('meadow', '#f4f0e0') && lit('desert', '#4a9a58') && lit('tropical', '#c8a040'), 'a lit window in the snow\'s cabin and the mountain\'s hut, a lantern at the graveyard\'s gate, falling water in the rainforest, lava by the volcano, sails on the meadow\'s windmill, a cactus in the desert, thatch on the tropical hut');
+}
+
+// ---- the fourth batch: the landmarks move
+{
+	const LIVE = Object.keys(S.LANDMARK_LIFE), STILL = ['desert', 'tropical'];
+	A(LIVE.length === 10 && LIVE.every((l) => S.LANDMARKS[l]) && STILL.every((l) => S.LANDMARKS[l] && !S.LANDMARK_LIFE[l] && S.landmarkOf(l, 'art', 728, 281).life === null), 'ten of the twelve landmarks have a part that moves; the desert\'s and the tropical shore\'s stand still', LIVE);
+	const marks = LIVE.map((l) => S.landmarkOf(l, 'art', 728, 281));
+	const box = (m) => ({ l: Math.min(...m.rects.map((r) => r[0])) - 24, r: Math.max(...m.rects.map((r) => r[0] + r[2])) + 24, t: Math.min(...m.rects.map((r) => r[1])) - 40 });
+	A(marks.every((m) => m.life.frames.length >= 2 && m.life.every >= 2 && m.life.every <= 6 && m.life.frames[0].length >= 1 && m.life.frames.every((fr) => fr.every((r) => r.slice(0, 4).every(Number.isInteger) && /^#[0-9a-f]{6}$/.test(r[4]) && r[2] > 0 && r[3] > 0 && r[2] % 2 === 0 && r[3] % 2 === 0))), 'a moving part is two or more frames of rectangles in real colours and doubled pixels, each held 2 to 6 frames; the first frame (what a still scene shows) is never empty', marks.map((m) => [m.land, m.life.frames.map((fr) => fr.length), m.life.every]));
+	A(marks.every((m) => { const b = box(m); return m.life.frames.every((fr) => fr.every((r) => r[0] >= b.l && r[0] + r[2] <= b.r && r[1] >= b.t && r[1] + r[3] <= 281 + 6 && r[1] > -8)); }), 'it stays on or just over its landmark: nothing flies off across the scene');
+	A(marks.every((m) => new Set(m.life.frames.map((fr) => JSON.stringify(fr))).size === m.life.frames.length), 'and no two of its frames are the same: it does move');
+	// the windmill: a plus, then a cross, four arms and four sails each time, about one hub
+	{
+		const m = S.landmarkOf('meadow', 'art', 728, 281), [plus, cross] = m.life.frames, hubs = [plus, cross].map((fr) => fr.filter((r) => r[4] === '#5a3a20'));
+		const arms = (fr) => fr.filter((r) => r[4] === '#8a6a48'), sails = (fr) => fr.filter((r) => r[4] === '#f4f0e0');
+		A(arms(plus).length === 2 && arms(plus).some((r) => r[3] === 60) && arms(plus).some((r) => r[2] === 64) && sails(plus).length === 4 && arms(cross).length === 28 && sails(cross).length === 20 && hubs.every((h) => h.length === 1) && JSON.stringify(hubs[0]) === JSON.stringify(hubs[1]), 'the windmill\'s sails stand as a plus and then as a cross, about the same hub');
+		const quad = (fr) => { const [hx, hy] = [hubs[0][0][0] + 4, hubs[0][0][1] + 4]; return new Set(sails(fr).map((r) => (r[0] + r[2] / 2 > hx ? 'E' : 'W') + (r[1] + r[3] / 2 > hy ? 'S' : 'N'))).size; };
+		A(quad(plus) === 4 && quad(cross) === 4 && !m.rects.some((r) => r[4] === '#f4f0e0' || r[4] === '#8a6a48'), 'with a sail in every quarter both times, and none left painted on the still tower behind them');
+	}
+	// what was moved out of a still drawing is not also painted in it (it would be seen twice)
+	A(['volcano', 'snow', 'mountain'].every((l) => { const m = S.landmarkOf(l, 'art', 728, 281), f0 = new Set(m.life.frames[0].map((r) => r.join())); return !m.rects.some((r) => f0.has(r.join())); }), 'the volcano\'s smoke, the cabin\'s smoke and the mountain\'s flags are drawn once: by their moving part, not also in the still drawing');
+	// in the scene: one moving part for a land that has one, none for the rest, and it rides the middle layer
+	const bits = S.LANDS.map((l) => [l, S.sceneOf(l, 'art', W, H, {}).life.filter((b) => b.kind === 'frames')]);
+	A(bits.every(([l, b]) => b.length === (LIVE.includes(l) ? 1 : 0) && b.every((x) => Number.isFinite(x.x) && Number.isFinite(x.y) && /^#[0-9a-f]{6}$/.test(x.col) && x.frames.length >= 2 && x.every >= 2)), 'each of those ten scenes carries its landmark\'s moving part, and no other scene carries one', bits.filter(([, b]) => b.length).map(([l]) => l));
+	const sc = S.sceneOf('meadow', 'art', W, H, {}), m = S.landmarkOf('meadow', 'art', sc.w + 2 * S.MARGIN, sc.horizon + 2), bit = sc.life.find((b) => b.kind === 'frames');
+	A(JSON.stringify(bit.frames) === JSON.stringify(m.life.frames) && bit.x === m.x, 'placed with the landmark it belongs to');
+	// the layer draws the frame for the moment: a fake canvas records what was filled
+	{
+		const calls = []; const ctx = { globalAlpha: 1, fillStyle: '', fillRect(x, y, w, h) { calls.push([this.fillStyle, x, y, w, h]); }, drawImage() {}, clearRect() {} };
+		const fakeCanvas = () => ({ width: 0, height: 0, className: '', style: {}, dataset: {}, setAttribute() {}, getContext: () => ctx, isConnected: true });
+		const layer = new S.SceneLayer({ createElement: fakeCanvas });
+		layer.scene = sc; layer.back = fakeCanvas(); layer.ground = fakeCanvas(); layer.sheets = [fakeCanvas(), fakeCanvas(), fakeCanvas()]; layer.light = null;
+		const sails = (t) => { calls.length = 0; layer.t = t; layer.draw(); return calls.filter((c) => c[0] === '#f4f0e0').length; };
+		const a0 = sails(0), a1 = sails(bit.every), a2 = sails(bit.every * 2);
+		layer.still = true; const held = sails(bit.every);
+		A(a0 === 4 && a1 === 20 && a2 === 4 && held === 4, 'the layer paints the plus, then the cross, then the plus again; held still, it paints the plus', [a0, a1, a2, held]);
+	}
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
