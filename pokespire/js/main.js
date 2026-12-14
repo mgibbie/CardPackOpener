@@ -47,7 +47,8 @@ function btn(label, cls, fn, opt = {}) {
 	return b;
 }
 const TYPE_COL = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Grass: '#7ac74c', Electric: '#f7d02c', Ice: '#96d9d6', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#e2bf65', Flying: '#a98ff3', Psychic: '#f95587', Bug: '#a6b91a', Rock: '#b6a136', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#b7b7ce', Fairy: '#d685ad' };
-const typeChip = (t) => `<span class="ps-type" style="--tc:${TYPE_COL[t] || '#888'}">${esc(t)}</span>`;
+// (a type's chip carries its sign: a white 16 x 16 shape of our own, pokespire/icons/type_<type>.png)
+const typeChip = (t) => `<span class="ps-type" style="--tc:${TYPE_COL[t] || '#888'}">${TYPE_COL[t] ? `<span class="ps-nicon ps-ticon" data-type="${esc(t)}" aria-hidden="true" style="background-image:url('/pokespire/icons/type_${t.toLowerCase()}.png')"></span>` : ''}${esc(t)}</span>`;
 const spriteOf = (sp, back) => { const p = SPECIES[sp] && SPECIES[sp].p; return p ? '/overworld/data/pokemon/' + (back ? p.replace(/\.png$/, '-b.png') : p) : ''; };
 const img = (sp, back, cls = 'ps-spr') => { const s = spriteOf(sp, back); return s ? `<img class="${cls}" src="${s}" alt="" onerror="this.style.visibility='hidden'">` : `<span class="${cls}"></span>`; };
 // (a node's icon is pixel art of our own, pokespire/icons/node_<type>.png from tools/pokespire_gen_icons.py: the emoji
