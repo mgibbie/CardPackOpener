@@ -61,6 +61,9 @@ html body { background: radial-gradient(circle at 45% 40%, #3f6b5a 0%, #2a4a40 5
 .ps-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ps-lines line { stroke: rgba(255,255,255,.28); stroke-width: .5; vector-effect: non-scaling-stroke; stroke-width: 3; stroke-dasharray: 6 6; }
 .btn.ps-node { position: absolute; transform: translate(-50%, -50%); width: 52px; height: 48px; padding: 0; font-size: 26px; border-radius: 50%; margin: 0; }
+/* (pressed: the kit's .btn:active sets its own transform, which would drop the centring above and slide the node half its
+   size from under the finger, so the click that follows the touch missed it: keep the centring, add the kit's 4px press) */
+.btn.ps-node:active:not(:disabled) { transform: translate(-50%, calc(-50% + 4px)); }
 .btn.ps-node.past { opacity: .45; }
 .btn.ps-node.here { --b: var(--attn); --bd: var(--orange-d); opacity: 1; }
 .btn.ps-node.can { --b: var(--blue); --bd: var(--blue-d); animation: ps-pulse 1.2s ease-in-out infinite; }
