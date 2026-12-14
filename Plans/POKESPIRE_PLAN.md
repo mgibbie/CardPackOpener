@@ -584,7 +584,7 @@ laid on, with a plate that names them: Spikes (4 to a layer, up to 3 layers), To
 steps 100, 75, 50, 25 %, so a key, a pad and a finger all work it. The volume is the kit's, so every game that plays
 through the kit is as loud as it says; only Pokespire has the button so far.
 
-Not built yet: more body shapes and poses for the drawn figures (they share one), the
+Not built yet: more poses for the drawn figures (they have three builds, slim, broad and small, but one pose), the
 story on the starter screen and before each fight, the screens (Reflect, Light Screen) and rooms drawn in the arena.
 
 ## 13. Later stages
