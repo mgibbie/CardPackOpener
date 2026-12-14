@@ -514,10 +514,12 @@ def _bolt(d):
 
 
 def _flake(d):
-    d.line([(8, 2), (8, 13)], fill=W_)
-    d.line([(3, 5), (13, 10)], fill=W_)
-    d.line([(13, 5), (3, 10)], fill=W_)
-    d.rectangle([7, 7, 9, 8], fill=W_)
+    # (thick arms with a tip on each: at one pixel wide it was the faintest of the 18)
+    d.rectangle([7, 1, 8, 14], fill=W_)
+    d.line([(2, 4), (13, 11)], fill=W_, width=2)
+    d.line([(13, 4), (2, 11)], fill=W_, width=2)
+    d.rectangle([5, 6, 10, 9], fill=W_)
+    d.point([(6, 2), (9, 2), (6, 13), (9, 13)], fill=W_)
 
 
 def _fist(d):
@@ -557,9 +559,11 @@ def _beetle(d):
 
 
 def _stone(d):
-    d.polygon([(4, 5), (9, 2), (13, 6), (12, 12), (6, 13), (2, 10)], fill=W_)
-    d.line([(6, 6), (9, 8)], fill=C_)
-    d.line([(9, 8), (8, 11)], fill=C_)
+    # (a boulder with a pebble beside it: a lone six-sided stone was too like Steel's nut)
+    d.polygon([(2, 9), (4, 4), (8, 2), (11, 5), (11, 11), (7, 13), (3, 12)], fill=W_)
+    d.line([(5, 5), (7, 8)], fill=C_)
+    d.line([(7, 8), (6, 11)], fill=C_)
+    d.ellipse([11, 10, 14, 13], fill=W_)
 
 
 def _spook(d):
@@ -579,7 +583,11 @@ def _moon(d):
 
 
 def _nut(d):
-    d.polygon([(5, 2), (10, 2), (13, 8), (10, 13), (5, 13), (2, 8)], fill=W_)
+    # (a gear: a wheel with four teeth and a hole)
+    d.ellipse([3, 3, 12, 12], fill=W_)
+    for box in ([7, 1, 8, 3], [7, 12, 8, 14], [1, 7, 3, 8], [12, 7, 14, 8]):
+        d.rectangle(box, fill=W_)
+    d.point([(3, 3), (12, 3), (3, 12), (12, 12)], fill=W_)
     d.ellipse([6, 6, 9, 9], fill=C_)
 
 
