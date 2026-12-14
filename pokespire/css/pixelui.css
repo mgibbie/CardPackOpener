@@ -149,3 +149,12 @@ html.q-still #stage .pc-card.tilt { transform: none; }
 /* (Lighter: the same look with less in motion. The layers are asked for less in main.js; these are the parts CSS moves.) */
 html.q-light #stage .pc-card.foil .pc-sheen, html.q-light #stage .ps-orb.on, html.q-light #stage .ps-walker .ps-walkspr, html.q-light #stage .ps-shadow { animation: none !important; }
 html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !important; }
+
+/* ================================================================ THE PLACE BEHIND A SCREEN
+   (owner, 2026-12-14: "look for areas with the least amount of polish"). Off the fight and the map, a screen was a
+   heading and buttons on a flat colour. The land the run is in is drawn behind it (main.js BACKDROP: the same scene
+   its fights are fought in), under everything and dimmed so the words on it still read. */
+#stage .ps-stagebg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: -1; opacity: .6; }
+/* (the headings that used to sit on a flat colour get a plate of their own, so they read on a scene) */
+#stage .ps-main > .ps-head, #stage .ps-main > .ps-sub { align-self: center; background: rgba(12, 14, 20, .78); padding: 6px 18px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+#stage .ps-main > .ps-sub { padding: 4px 14px; }
