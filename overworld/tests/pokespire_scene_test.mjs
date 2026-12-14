@@ -82,6 +82,9 @@ try {
 		const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `g3_${name}_${n}.png`) }); };
 		await page.goto(`http://localhost:${PORT}/pokespire/?seed=g3`, { waitUntil: 'domcontentloaded' });
 		A(await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000), `[${name}] the page is ready`);
+		// (M0: the fight's scene goes over to the graphics chip a moment after the page is up. Everything below is about ONE
+		//  scene, so it waits for that first: whichever canvas the scene ends on, it is on it for the whole test.)
+		await page.evaluate(() => window.__pokespire.stageReady());
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		await page.evaluate(() => window.__pokespire.newRun('kanto'));
 		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
@@ -100,7 +103,8 @@ try {
 		const draw = (edit) => page.evaluate((src) => { const Q = window.__pokespire; const v = JSON.parse(JSON.stringify(Q.view())); new Function('v', src)(v); Q.draw(v); return true; }, edit);
 		const sc = () => page.evaluate(() => window.__pokespire.scene());
 		// (how much of the canvas is painted, and a number that changes when any pixel does)
-		const ink = () => page.evaluate(() => { const c = document.querySelector('canvas.ps-scene'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let clear = 0, sum = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 255) clear++; sum = (sum + d[i] * 3 + d[i + 1] * 5 + d[i + 2] * 7 + (i & 1023)) % 1000000007; } return { clear, sum, mid: [...d.slice((Math.floor(c.height * 0.3) * c.width + Math.floor(c.width / 2)) * 4, (Math.floor(c.height * 0.3) * c.width + Math.floor(c.width / 2)) * 4 + 3)] }; });
+		// (M0: read through the game: the scene may be on the graphics chip's canvas, which has no 2D picture to read)
+		const ink = () => page.evaluate(() => { const c = document.querySelector('canvas.ps-scene'), d = window.__pokespire.scenePixels().data; let clear = 0, sum = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 255) clear++; sum = (sum + d[i] * 3 + d[i + 1] * 5 + d[i + 2] * 7 + (i & 1023)) % 1000000007; } return { clear, sum, mid: [...d.slice((Math.floor(c.height * 0.3) * c.width + Math.floor(c.width / 2)) * 4, (Math.floor(c.height * 0.3) * c.width + Math.floor(c.width / 2)) * 4 + 3)] }; });
 
 		// ---- the canvas: one, under everything, at the sprites' pixel size, wholly painted
 		const lay = await page.evaluate(() => { const ar = document.querySelector('.ps-arena'), cs = ar.querySelectorAll('canvas.ps-scene'), c = cs[0], kids = [...ar.children], st = getComputedStyle(c), a = ar.getBoundingClientRect(), r = c.getBoundingClientRect(); const u = ar.querySelector('.ps-unit .ps-uspr').getBoundingClientRect(), top = document.elementFromPoint(u.left + u.width / 2, u.top + u.height / 2); return { n: cs.length, all: document.querySelectorAll('canvas.ps-scene').length, w: c.width, h: c.height, cw: ar.clientWidth, ch: ar.clientHeight, at: kids.indexOf(c), svg: kids.indexOf(ar.querySelector('svg.ps-backdrop')), unit: kids.findIndex((k) => k.querySelector && k.querySelector('.ps-unit')), fx: kids.indexOf(ar.querySelector('canvas.ps-fxcanvas')), pe: st.pointerEvents, px: st.imageRendering, hidden: c.getAttribute('aria-hidden'), covers: r.left >= a.left - 1 && r.right <= a.right + 1 && r.width > a.width * 0.97, overSprite: top && top.tagName }; });

@@ -199,7 +199,28 @@ the pixel: different devices round differently, and the build machines draw it i
 | 3 | Phones | Today's look first, the new one later. | **"new look cant need a graphics card".** Read as: it must run on ordinary phones and laptops, from the start. Section 3. |
 | 4 | Where to start | M0, then the one-fight slice. | **One finished fight.** |
 
-Not yet said: "start building". Nothing of this plan is built.
+## 7a. What is built
+
+**M0, the stage renderer (2026-12-14, on "Start building M0").** `pokespire/js/stage3d.js`,
+`overworld/tests/pokespire_stage3d_test.mjs`.
+
+- The fight's scene is drawn by the graphics chip: its eight layers are planes in a small 3D scene, seen straight on.
+- It is the same picture as before. Measured against the 2D canvas over 315,000 pixels: the largest difference in
+  any colour channel is 1 part in 255, by day, at night, in rain and in a Gym's colour.
+- Cost, as measured: 7 draw calls; a steady frame about 0.6 ms on a laptop's built-in graphics, about 3.6 ms drawn
+  wholly in software (no graphics chip at all), about 12 ms in software with the processor slowed four times. It draws
+  10 times a second at a quarter of the stage's pixels, so a frame has 100 ms to spend.
+- The 3D library is fetched after the page is up, and not at all with `?stage=classic`.
+- It falls back to the 2D canvas by itself if the library cannot load, the chip cannot start, or the chip drops its
+  picture mid-fight; the fight goes on looking the same.
+
+Not done in M0, on purpose: only the FIGHT's scene is on the chip. The land behind the other screens, the map, the
+rooms, the effects, the Pokémon and the cards are drawn as before; each moves over in its own stage.
+
+Not measured: **a real phone.** The numbers above are a laptop with built-in graphics, software drawing, and a
+slowed processor in a test browser. They leave a wide margin, but they are not a phone in a hand.
+
+Nothing in M0 can be seen. The first stage with something to look at is the slice (M1, M2, M3 on the forest).
 
 ## 8. What this cannot do
 
