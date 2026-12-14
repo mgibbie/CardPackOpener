@@ -66,6 +66,9 @@ try {
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		const up = await page.evaluate(() => window.__pokespire.stageReady());
+		// (M1 gave the forest depth, which is its own test's business, pokespire_depth_test. This one is about the chip drawing
+		//  the SAME picture as the 2D canvas, so it draws every land flat.)
+		await page.evaluate(() => window.__pokespire.stageDepth(false));
 		await page.evaluate(() => window.__pokespire.newRun('kanto'));
 		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));

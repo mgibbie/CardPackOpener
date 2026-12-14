@@ -18,11 +18,89 @@
 //     is the safety net, not "the phone version": a phone runs this.
 //
 // View only. Nothing here knows the rules of the game.
-import { SceneLayer, MARGIN } from './scenery.js';
+import { SceneLayer, MARGIN, coloursOf, mix } from './scenery.js';
 
 export const THREE_URL = '/battlecards/vendor/three.module.min.js';
 /** What one frame may cost on the device this is measured on (a mid phone), in milliseconds. A test holds it to this. */
 export const FRAME_BUDGET_MS = 6;
+
+// ================================================================ M1: A WORLD WITH DEPTH
+// (Plans/POKESPIRE_MAX_PLAN.md; owner, 2026-12-14: "Start building M1".) On a land that has it, the scene stops being
+// sheets that slide and becomes a small space a camera looks into:
+//   - the camera stands CAM_H above a ground that runs away to the horizon; the ground's flecks are fixed to the
+//     ground, so they close up toward the horizon and pass under the camera correctly;
+//   - the far land, the middle land (with the landmark) and the near tufts stand ON that ground at real distances.
+//     Each is drawn the size it always was, so the picture at rest is the old one with the lands set back into it;
+//   - the camera sways slowly about the spot where YOUR Pokemon stands (the page says which row its feet are on: a
+//     phone's tall screen puts it far lower than a wide one does). What is at that distance does not move on the screen
+//     (its feet stay planted on its ground); what is farther slides one way and what is nearer the other, each by its
+//     distance. That is the depth being seen. The far land always slides by the same small amount, whatever the layout;
+//   - soft focus: the far land is a little blurred and hazed toward the sky, the near tufts are blurred more, and a
+//     band of haze lies along the horizon. All of it is done ONCE when the scene is painted (a blurred sheet costs a
+//     phone nothing per frame), not by a second pass over the picture;
+//   - the sky and what lives in it are at no distance at all: they hold still while the land moves.
+// The slice (the plan's order): the forest only, until the owner has judged one finished fight.
+export const DEPTH_LANDS = Object.freeze(['forest']);
+/** The space, in units of one scene pixel at the Pokemon's distance: the lens, the camera's height, and how far each thing stands. */
+export const DEPTH = Object.freeze({
+	F: 600,        // (the lens: also the Pokemon's distance, so a unit there is a pixel)
+	CAM_H: 36,     // (the camera's height over the ground: the Pokemon's feet are 36 rows under the horizon)
+	FAR: 12,       // (the far land, in Pokemon-distances: its foot is 3 rows under the horizon)
+	MID: 3,        // (the middle land and the landmark: 12 rows under)
+	SWAY: 2,       // (how many pixels the FAR land slides each way; everything nearer slides less, and what is nearer than your Pokemon the other way)
+	FAR_BLUR: 1, NEAR_BLUR: 2, HAZE: 0.14,
+});
+/**
+ * How many pixels a thing standing `dist` away has slid on the screen when the camera is `dx` to one side and turned to
+ * keep the spot `pivot` away where it was: 0 at the pivot, dx / pivot for what is endlessly far, and the other way
+ * for what is nearer than the pivot. (Distances are in units of the lens: 1 is where a unit is a pixel.)
+ */
+export const slideAt = (dist, dx, pivot = 1) => dx * (1 / pivot - 1 / dist);
+/** How far away the ground is that lies `rows` under the horizon, in the same units. */
+export const distOfRows = (rows) => DEPTH.CAM_H / Math.max(1, rows);
+/** A sheet softened: `r` passes of a 3-pixel box each way, on colour that is weighted by how solid it is (no dark fringe). */
+export function softened(src, r, doc, haze = null, hazeBy = 0) {
+	const w = src.width, h = src.height, out = doc.createElement('canvas'); out.width = w; out.height = h;
+	const g = out.getContext('2d'); if (!g) return src;
+	g.drawImage(src, 0, 0);
+	const im = g.getImageData(0, 0, w, h), d = im.data, n = w * h, a = new Float32Array(n * 4), b = new Float32Array(n * 4);
+	for (let i = 0; i < n; i++) { const al = d[i * 4 + 3] / 255; a[i * 4] = d[i * 4] * al; a[i * 4 + 1] = d[i * 4 + 1] * al; a[i * 4 + 2] = d[i * 4 + 2] * al; a[i * 4 + 3] = al; }
+	const pass = (from, to, step, lim) => { for (let i = 0; i < n; i++) { const p = i * 4, x = step === 1 ? i % w : (i / w) | 0, lo = x > 0 ? p - step * 4 : p, hi = x < lim - 1 ? p + step * 4 : p; for (let k = 0; k < 4; k++) to[p + k] = (from[lo + k] + from[p + k] + from[hi + k]) / 3; } };
+	for (let k = 0; k < r; k++) { pass(a, b, 1, w); pass(b, a, w, h); }
+	const hz = haze ? [parseInt(haze.slice(1, 3), 16), parseInt(haze.slice(3, 5), 16), parseInt(haze.slice(5, 7), 16)] : null;
+	for (let i = 0; i < n; i++) { const al = a[i * 4 + 3]; for (let k = 0; k < 3; k++) { let v = al > 0.001 ? a[i * 4 + k] / al : 0; if (hz) v += (hz[k] - v) * hazeBy; d[i * 4 + k] = v; } d[i * 4 + 3] = al * 255; }
+	g.putImageData(im, 0, 0);
+	return out;
+}
+const GROUND_VERT = 'varying vec3 vW; void main() { vec4 p = modelMatrix * vec4(position, 1.0); vW = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }';
+// (the ground: the 2D floor's five bands by screen row and its lit top edge, and flecks that are FIXED TO THE GROUND:
+//  cells laid out by distance so a fleck is about as big on the screen wherever it lies, but belongs to its spot)
+const GROUND_FRAG = `precision highp float;
+varying vec3 vW;
+uniform vec3 cTop, cBot, cEdge, cDark, cLight; uniform float uG, uH, uF, uCamH;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+	float row = uH - gl_FragCoord.y;                       // (the screen row, top down)
+	float band = clamp(floor((row - uG) / (uH - uG) * 5.0), 0.0, 4.0);
+	vec3 col = mix(cTop, cBot, band / 4.0);
+	if (row < uG + 1.0) col = cEdge;
+	float dist = max(1.0, -vW.z);
+	float under = uF * uCamH / dist;                       // (rows under the horizon this spot of ground lies, with the camera at rest)
+	float cr = floor(under / 6.0);
+	float zc = uF * uCamH / ((cr + 0.5) * 6.0);
+	float cw = zc * 14.0 / uF;                             // (a cell 14 pixels wide on the screen at its own distance)
+	float cx = floor(vW.x / cw);
+	vec2 id = vec2(cx, cr);
+	if (under > 3.0 && hash(id) < 0.3) {
+		float k = clamp(under / (uH - uG), 0.0, 1.0);
+		float len = 2.0 + k * 6.0 + hash(id + 7.0) * 3.0;
+		float u = fract(vW.x / cw) * 14.0, v = fract(under / 6.0) * 6.0;
+		float u0 = hash(id + 13.0) * (14.0 - len), v0 = floor(hash(id + 29.0) * 5.0);
+		if (u >= u0 && u < u0 + len && v >= v0 && v < v0 + 1.0) col = hash(id + 41.0) < 0.5 ? cDark : cLight;
+	}
+	gl_FragColor = vec4(col, 1.0);
+	#include <colorspace_fragment>
+}`;
 
 export class StageLayer extends SceneLayer {
 	constructor(doc = (typeof document !== 'undefined' ? document : null)) {
@@ -33,8 +111,11 @@ export class StageLayer extends SceneLayer {
 		this.T = null; this.gl = null; this.glCanvas = null; this.world = null; this.args = null;
 		this.cost = { n: 0, ms: 0, max: 0, calls: 0 };
 		this.swaps = 0;
+		this.depth = true;   // (M1: on the lands that have it; setDepth(false) keeps every land flat)
+		this.focusRow = null;   // (the scene row your Pokemon's feet are on, as the page measured it; null: 36 rows under the horizon)
+		this.hold = null;       // (for the tests: the camera held this far along its sway, -1 to 1, whatever the clock says)
 	}
-	show(arena, opt) { this.args = [arena, opt]; return super.show(arena, opt); }
+	show(arena, opt) { this.args = [arena, opt]; if (opt && opt.focus != null) this.focusRow = opt.focus; return super.show(arena, opt); }
 
 	/**
 	 * Go over to the graphics chip. Resolves true when the layer draws in 3D, false when it stays on the 2D canvas (and
@@ -65,6 +146,9 @@ export class StageLayer extends SceneLayer {
 		this.dispose();
 		this.swap(this.flat, 'classic', why);
 	}
+	/** M1: turn the depth off (every land is drawn flat, as in M0) or back on. */
+	setDepth(on) { this.depth = !!on; const a = this.args; this.scene = null; if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]); }
+	deep() { return this.mode === '3d' && this.depth && !!this.scene && DEPTH_LANDS.includes(this.scene.land); }
 	swap(canvas, mode, why) {
 		const old = this.canvas;
 		this.canvas = canvas; this.mode = mode; this.why = why; this.swaps++;
@@ -87,6 +171,7 @@ export class StageLayer extends SceneLayer {
 		const T = this.T, S = this.scene, w = S.w, h = S.h;
 		this.dispose();
 		this.gl.setSize(w, h, false);
+		if (this.deep()) return this.paintDeep();
 		const mk = (cw, ch) => { const c = this.doc.createElement('canvas'); c.width = cw; c.height = ch; return c; };
 		const tex = (cv) => { const t = new T.CanvasTexture(cv); t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t; };
 		const all = [];
@@ -121,6 +206,7 @@ export class StageLayer extends SceneLayer {
 	draw() {
 		if (this.mode !== '3d') return super.draw();
 		const W = this.world, S = this.scene; if (!W || !S) return;
+		if (W.deep) return this.drawDeep();
 		const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
 		const t = this.still ? 0 : this.t, drift = (i, ph) => -MARGIN + Math.round(Math.sin(t * 0.05 + ph) * S.layers[i].drift);
 		W.far.position.x = W.far.userData.w / 2 + drift(0, 0);
@@ -136,6 +222,87 @@ export class StageLayer extends SceneLayer {
 		this.gl.render(W.scene, W.cam);
 		const ms = (typeof performance !== 'undefined' ? performance.now() : 0) - t0;
 		this.cost.n++; this.cost.ms += ms; this.cost.max = Math.max(this.cost.max, ms); this.cost.calls = this.gl.info.render.calls;
+	}
+
+	/** M1: the scene as a space (see the head of this file). */
+	paintDeep() {
+		const T = this.T, S = this.scene, w = S.w, h = S.h, g = S.horizon, D = DEPTH, c = coloursOf(S.land);
+		const mk = (cw, ch) => { const cv = this.doc.createElement('canvas'); cv.width = cw; cv.height = ch; return cv; };
+		const tex = (cv, soft) => { const t = new T.CanvasTexture(cv); t.magFilter = soft ? T.LinearFilter : T.NearestFilter; t.minFilter = soft ? T.LinearFilter : T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t; };
+		const all = [], scene = new T.Scene();
+		const mat = (cv, soft) => new T.MeshBasicMaterial({ map: tex(cv, soft), transparent: true, depthTest: false, depthWrite: false });
+		// (the lens: the horizon is the camera's eye level, and it lies at row g, under the middle of the picture. So the
+		//  camera looks at a picture 2g tall, of which the screen is the top h rows.)
+		const cam = new T.PerspectiveCamera((2 * Math.atan(g / D.F) * 180) / Math.PI, w / (2 * g), 10, 400000);
+		cam.setViewOffset(w, 2 * g, 0, 0, w, h);
+		scene.add(cam);
+		// (a sheet standing on the ground `dist` Pokemon-distances away, its row `foot` on the ground, drawn the size it
+		//  always was: so many units across as it has pixels, times its distance)
+		const stand = (cv, dist, foot, order, soft) => {
+			const k = dist, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, soft));
+			m.position.set(0, -D.CAM_H + (foot - cv.height / 2) * k, -D.F * dist); m.renderOrder = order; m.userData = { dist, foot };
+			all.push(m); scene.add(m); return m;
+		};
+		// (a sheet at no distance: it rides the camera, and fills the screen)
+		const ride = (cv, order) => {
+			const zc = 100, k = zc / D.F, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, false));
+			m.position.set(0, (g - cv.height / 2) * k, -zc); m.renderOrder = order; all.push(m); cam.add(m); return m;
+		};
+		scene.background = tex(this.back, false);
+		const behind = mk(w, h), between = mk(w, h);
+		const lifeA = ride(behind, 1);
+		// the ground
+		const col = (hex) => new T.Color(hex);
+		const ground = new T.Mesh(new T.PlaneGeometry(400000, 119985), new T.ShaderMaterial({ vertexShader: GROUND_VERT, fragmentShader: GROUND_FRAG, transparent: true, depthTest: false, depthWrite: false,
+			uniforms: { cTop: { value: col(c[3]) }, cBot: { value: col(c[4]) }, cEdge: { value: col(mix(c[3], '#ffffff', 0.22)) }, cDark: { value: col(mix(c[4], '#000000', 0.18)) }, cLight: { value: col(mix(c[3], '#ffffff', 0.14)) }, uG: { value: g }, uH: { value: h }, uF: { value: D.F }, uCamH: { value: D.CAM_H } } }));
+		// (it begins just before the lens: on a phone's tall screen the ground runs a long way down the picture)
+		ground.rotation.x = -Math.PI / 2; ground.position.set(0, -D.CAM_H, -(15 + 119985 / 2)); ground.renderOrder = 2; all.push(ground); scene.add(ground);
+		// the lands, each at its distance; the far one soft and hazed, the near one softer
+		const far = stand(softened(this.sheets[0], D.FAR_BLUR, this.doc, c[1], D.HAZE), D.FAR, g, 3, true);
+		// (a band of haze along the horizon, in the sky's low colour, in flat steps: it stands just before the far land,
+		//  from 16 rows over the horizon to 8 under it)
+		const hazeCv = mk(w + MARGIN * 2, 24), hg = hazeCv.getContext('2d');
+		if (hg) [0.06, 0.12, 0.2, 0.3, 0.2, 0.1].forEach((al, k) => { hg.globalAlpha = al; hg.fillStyle = c[1]; hg.fillRect(0, k * 4, hazeCv.width, 4); });
+		const haze = stand(hazeCv, D.FAR - 0.1, 19, 4, false);
+		const mid = stand(this.sheets[1], D.MID, g + 2, 5, false);
+		const lifeB = stand(between, D.MID, g + 2, 6, false);
+		const nearDist = D.CAM_H / (h - 1 - g);   // (so the near tufts' foot is the bottom row of the picture, as it was)
+		const near = stand(softened(this.sheets[2], D.NEAR_BLUR, this.doc), nearDist, h - 1, 7, true);
+		const veil = new T.Mesh(new T.PlaneGeometry(w * (100 / D.F), h * (100 / D.F)), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
+		veil.position.set(0, (g - h / 2) * (100 / D.F), -100); veil.renderOrder = 8; all.push(veil); cam.add(veil);
+		const W = { deep: true, scene, all, cam, behind, between, lifeA, lifeB, ground, far, haze, mid, near, veil, nearDist, dx: 0 };
+		W.hasA = S.life.some((b) => b.kind === 'stars' || b.kind === 'clouds');
+		W.hasB = S.life.some((b) => b.kind !== 'stars' && b.kind !== 'clouds');
+		lifeA.visible = W.hasA; lifeB.visible = W.hasB;
+		this.world = W;
+	}
+	/** How far away your Pokemon stands: the ground under the row the page measured its feet on. */
+	pivot() { const S = this.scene, rows = this.focusRow != null && S ? this.focusRow - S.horizon : DEPTH.CAM_H; return distOfRows(Math.max(16, Math.min(S ? S.h - S.horizon - 8 : 400, rows))); }
+	/** The camera's place at time t: to one side of the spot your Pokemon stands on, turned to keep that spot where it was. */
+	camAt(t) { const p = this.pivot(), along = this.hold != null ? this.hold : Math.sin(t * 0.05), dx = DEPTH.SWAY * p * along; return { dx, pivot: p, yaw: Math.atan2(dx, DEPTH.F * p) }; }
+	drawDeep() {
+		const W = this.world, S = this.scene, t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+		const t = this.still ? 0 : this.t, at = this.camAt(t);
+		W.dx = at.dx; W.pivot = at.pivot;
+		W.cam.position.x = at.dx; W.cam.rotation.y = at.yaw;
+		if (W.hasA) { const g = W.behind.getContext('2d'); g.clearRect(0, 0, S.w, S.h); this.lifeBehind(g, t); W.lifeA.material.map.needsUpdate = true; }
+		if (W.hasB) { const g = W.between.getContext('2d'); g.clearRect(0, 0, S.w, S.h); this.lifeBetween(g, t, 0); W.lifeB.material.map.needsUpdate = true; }   // (the layer stands still: the camera moves)
+		const L = this.light;
+		W.veil.visible = !!(L && L.alpha > 0);
+		if (W.veil.visible) { W.veil.material.color.set(L.veil); W.veil.material.opacity = L.alpha; }
+		this.gl.render(W.scene, W.cam);
+		const ms = (typeof performance !== 'undefined' ? performance.now() : 0) - t0;
+		this.cost.n++; this.cost.ms += ms; this.cost.max = Math.max(this.cost.max, ms); this.cost.calls = this.gl.info.render.calls;
+	}
+	/**
+	 * For the tests: where a point standing on the ground `dist` Pokemon-distances away, straight ahead, is on the screen
+	 * right now ({ x, y } in scene pixels), as the camera itself works it out.
+	 */
+	groundPoint(dist) {
+		const W = this.world, S = this.scene; if (!W || !W.deep) return null;
+		W.cam.updateMatrixWorld(true);
+		const v = new this.T.Vector3(0, -DEPTH.CAM_H, -DEPTH.F * dist).project(W.cam);
+		return { x: (v.x + 1) / 2 * S.w, y: (1 - v.y) / 2 * S.h };
 	}
 
 	/** This frame's picture as { w, h, data } (RGBA, top row first), whichever canvas it is on. For the tests. */
@@ -167,6 +334,8 @@ export class StageLayer extends SceneLayer {
 	}
 	stats() {
 		const c = this.cost;
-		return { ...super.stats(), renderer: this.mode, why: this.why, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: this.world ? this.world.all.length : 0 };
+		const W = this.world, deep = !!(W && W.deep);
+		return { ...super.stats(), renderer: this.mode, why: this.why, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
+			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0 };
 	}
 }

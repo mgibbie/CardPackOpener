@@ -504,6 +504,12 @@ const FX = new FxLayer();
 // from the same data and to the same picture; the 2D canvas is what it falls back to by itself. ?stage=classic keeps
 // it on the 2D canvas. The 3D library is fetched after the page is up, never before the first screen.
 const SCENE = new StageLayer();
+/** M1: the scene row (the arena's height in scene pixels, top down) that your Pokemon's feet are on: what the camera sways about. */
+function feetRow(arena) {
+	const mine = arena.querySelector('.ps-unit.side-you .ps-mon'), a = arena.getBoundingClientRect();
+	if (!mine || !a.height) return null;
+	return Math.round(((mine.getBoundingClientRect().bottom - a.top) / a.height) * Math.round(arena.clientHeight / 2));
+}
 const STAGE_ASKED = (() => { try { return new URLSearchParams(location.search).get('stage') || ''; } catch { return ''; } })();
 const STAGE_READY = STAGE_ASKED === 'classic' ? Promise.resolve(false) : new Promise((done) => { const go = () => SCENE.upgrade().then(done, () => done(false)); if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200); });
 if (STAGE_ASKED === 'classic') SCENE.why = 'asked for the 2D canvas (?stage=classic)';
@@ -711,7 +717,7 @@ function combatScreen(main, v, L) {
 	queueMicrotask(() => {
 		if (!arena.isConnected) return;
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
-		SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null });
+		SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena) });
 		FX.attach(arena);
 		const ar = arena.getBoundingClientRect();
 		if (!ar.width || !ar.height) return;
@@ -1045,7 +1051,9 @@ window.__pokespire = {
 	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(),
 	// (M0: the stage renderer. stageReady resolves when the fight's scene has gone over to the chip, or could not.)
 	stageReady: () => STAGE_READY, stageUp: () => SCENE.upgrade(), stageDown: (why) => SCENE.downgrade(why || 'a test asked'), stageDiff: (by) => SCENE.diffWithClassic(by),
-	scenePixels: () => SCENE.pixels(),   // (this frame's picture, whichever canvas it is on: { w, h, data })
+	scenePixels: () => SCENE.pixels(),
+	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
+	stageDepth: (on) => SCENE.setDepth(on), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
