@@ -107,5 +107,16 @@ const GEN3 = [HEAD, ['12', 'Sushpan', 'Claire', '1', 'R', 'Y', 'Love Bomb', 'Mov
 	A(all.length === 64 && all.filter((x) => !x.assumed).length === 39 && PETS.filter((p) => p.done).every((p) => p.powers && p.powers.length === 2 && p.powers.every((x) => !x.assumed)) && all.filter((x) => !x.assumed).every((x) => G.CARDS[x.name] && x.type === G.CARDS[x.name][0] && x.banner === G.CARDS[x.name][1] && x.text === G.CARDS[x.name][2]) && all.every((x) => !x.assumed || (x.assumed.length && x.assumed.every((w) => w === 'banner' || w === 'type'))), `every one of its ${all.length} powers says which of its banner and type is assumed (${all.filter((x) => x.assumed).length} today)`);
 	A(all.every((x) => !x.assumed || (x.assumed.includes('type') ? x.type === G.ASSUMED[x.name][0] : true) && (x.assumed.includes('banner') ? x.banner === two(G.ASSUMED[x.name][1]) : true)), 'and each assumed value is the generator\'s ASSUMED table');
 }
+// ---------- descriptions (the maker filled more of them in on his sheet, seen 2026-12-14)
+{
+	const roster = PETS.filter((p) => p.done), forms = roster.flatMap((p) => [p, p.alt].filter(Boolean));
+	const of = (n) => (forms.find((f) => f.name === n) || {}).blurb || '';
+	A(roster.length === 12 && /scaredy-cat/.test(of('Cosmo')) && /stormy weather/.test(of('Lightning Ball')) && /plenty of space/.test(of('Crinkle')), 'Cosmo, Lightning Ball and Crinkle have the descriptions the maker wrote for them');
+	A(forms.every((f) => !f.blurb || (f.blurb.length > 10 && /[.!?]$/.test(f.blurb))) && forms.filter((f) => f.blurb).length >= 20, 'every description a roster Pet or its second form has is a finished sentence', forms.filter((f) => !f.blurb).map((f) => f.name));
+	A(!JSON.stringify(PETS).includes('raound') && /all around/.test(of('Rainbow Star')), 'a slip of the keyboard in the sheet ("raound") is put right as it is read, not shipped');
+	const row = (desc) => [HEAD, ['77', 'Typo Pet', 'Kid', '1', 'R', 'Y', '', '', '', '', desc, '', '', '', '', '', '', '', '', '']];   // (as the Starters tab is read: a head row, then a Pet with only a description)
+	const made = G.buildPets(row('It flies all raound the room.'), GEN3).pets.find((p) => p.name === 'Typo Pet');
+	A(!!made && made.blurb === 'It flies all around the room.', 'the reader corrects it for any Pet, from the sheet\'s own Description column', made && made.blurb);
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
