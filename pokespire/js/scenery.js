@@ -249,6 +249,62 @@ const SHAPES = {
 	banners(r, W, g, s, c, opt) { const out = [], col = opt.tint || c; for (let x = 18; x < W; x += 52) { out.push([x, 2, 1, 30, '#8a8a9a'], [x + 1, 4, 12, 22, col], [x + 1, 4, 12, 2, light(col, 0.35)], [x + 11, 4, 2, 22, dark(col, 0.25)], [x + 1, 26, 3, 3, col], [x + 6, 26, 3, 2, col], [x + 10, 26, 3, 3, col], [x + 5, 11, 4, 4, light(col, 0.6)]); } return out; },
 };
 
+// ---------------------------------------------------------------- a landmark for each natural land
+// (more pixel art, 2026-12-14: the twelve natural lands read well but were all "ground, things on the horizon, sky".
+//  Each now has ONE thing of its own standing where the ground begins, between the two sides of a fight.)
+// A landmark is rectangles [dx, dy, w, h, colour] about the middle of its foot (dy negative is up), shown at twice the
+// pixel as every near thing is. Nothing here is taller than 44, so it fits the shortest scene.
+const P = (list, col) => list.map(([x, y, w, h]) => [x, y, w, h, col]);
+export const LANDMARKS = Object.freeze({
+	// a mossy stump with mushrooms, a sapling growing from it, and a signpost
+	forest: () => [[-10, -8, 20, 9, '#7a5232'], [-12, -1, 24, 2, '#5e3e24'], [-10, -10, 20, 2, '#c8a070'], [-6, -10, 10, 1, '#a88050'], [-8, -8, 2, 8, '#946a44'], [-10, -8, 6, 2, '#4a9a50'],
+		[12, -5, 2, 6, '#f0e8d8'], [10, -8, 6, 3, '#d8503c'], [11, -7, 1, 1, '#ffffff'], [14, -8, 1, 1, '#ffffff'], [-16, -3, 2, 4, '#f0e8d8'], [-18, -5, 6, 2, '#d8503c'], [-17, -5, 1, 1, '#ffffff'],
+		[0, -15, 1, 5, '#3f9a48'], [-2, -16, 2, 2, '#57b85a'], [1, -17, 2, 2, '#57b85a'], [24, -22, 2, 23, '#7a4a2a'], [18, -22, 14, 6, '#d8b070'], [18, -22, 14, 1, '#f0d090'], [20, -19, 9, 1, '#6a4426']],
+	// a windmill with four sails, and a fence
+	meadow: () => [[-5, -28, 10, 10, '#f0e8d8'], [-6, -18, 12, 9, '#f0e8d8'], [-7, -9, 14, 10, '#f0e8d8'], [3, -28, 2, 10, '#d0c8b8'], [4, -18, 2, 9, '#d0c8b8'], [5, -9, 2, 10, '#d0c8b8'], [-6, -32, 12, 4, '#c8503c'], [-4, -34, 8, 2, '#c8503c'],
+		[-2, -6, 4, 7, '#7a4a2a'], [-1, -20, 3, 3, '#6a8ab0'], [0, -44, 2, 30, '#8a6a48'], [-15, -30, 32, 2, '#8a6a48'], [2, -43, 4, 11, '#f4f0e0'], [-4, -26, 4, 11, '#f4f0e0'], [-14, -34, 11, 4, '#f4f0e0'], [5, -28, 11, 4, '#f4f0e0'], [-1, -31, 4, 4, '#5a3a20'],
+		...P([[-34, -6, 2, 7], [-28, -6, 2, 7], [-22, -6, 2, 7], [-16, -6, 2, 7], [14, -6, 2, 7], [20, -6, 2, 7], [26, -6, 2, 7], [32, -6, 2, 7], [-34, -5, 20, 1], [14, -5, 20, 1], [-34, -2, 20, 1], [14, -2, 20, 1]], '#e8dcc0')],
+	// a pier with a lifebuoy, and a striped umbrella over a towel
+	coast: () => [[-32, -5, 44, 3, '#b08050'], [-32, -5, 44, 1, '#d0a070'], ...P([[-30, -2, 2, 5], [-16, -2, 2, 5], [-2, -2, 2, 5], [9, -2, 2, 5]], '#6a4a2a'), [-31, -10, 5, 5, '#f4f4f4'], [-30, -9, 3, 3, '#b08050'], [-31, -8, 1, 1, '#e0503c'], [-27, -8, 1, 1, '#e0503c'],
+		[25, -19, 1, 19, '#e8e8e8'], [20, -23, 11, 2, '#e0503c'], [17, -21, 17, 2, '#f4f0e8'], [15, -19, 21, 1, '#e0503c'], [19, -1, 11, 2, '#3a9ad8'], [19, -1, 11, 1, '#6abcf0']],
+	// a pool of lava, a burnt tree, and a vent that smokes
+	volcano: () => [[-22, -2, 44, 4, '#e8602a'], [-18, -3, 36, 1, '#ffd36b'], [-16, 0, 30, 1, '#ffb040'], ...P([[-25, -2, 4, 4], [20, -3, 5, 5], [-8, -4, 6, 2]], '#3a2a2a'),
+		...P([[-36, -22, 3, 23], [-40, -18, 4, 2], [-42, -22, 2, 4], [-33, -16, 6, 2], [-29, -20, 2, 4], [-35, -27, 2, 5], [-37, -29, 2, 2]], '#2a1e1e'), [28, -10, 12, 11, '#4a3030'], [30, -14, 8, 4, '#4a3030'], [28, -10, 2, 11, '#6a4848'], [32, -16, 4, 2, '#e8602a'], [33, -19, 2, 2, '#ffd36b'], [35, -23, 3, 3, '#8a7a7a'], [33, -28, 4, 4, '#7a6a6a']],
+	// a log cabin under snow with a lit window, and a snowman
+	snow: () => [[-14, -14, 28, 15, '#8a5a34'], ...P([[-14, -10, 28, 1], [-14, -6, 28, 1], [-14, -2, 28, 1]], '#6a4426'), [-17, -17, 34, 3, '#ffffff'], [-14, -20, 28, 3, '#ffffff'], [-10, -23, 20, 3, '#ffffff'], [-6, -25, 12, 2, '#ffffff'], [-17, -14, 34, 1, '#c8d8e8'],
+		[-3, -9, 6, 10, '#5a3a20'], [6, -10, 5, 5, '#ffd86a'], [8, -10, 1, 5, '#6a4426'], [7, -29, 4, 7, '#7a6a6a'], [6, -30, 6, 1, '#ffffff'], [8, -34, 3, 2, '#e8eef4'], [10, -37, 3, 2, '#e8eef4'],
+		[-30, -8, 8, 8, '#ffffff'], [-29, -13, 6, 6, '#ffffff'], [-27, -11, 1, 1, '#2a2a2a'], [-25, -11, 1, 1, '#2a2a2a'], [-26, -9, 2, 1, '#f08a3c'], [-30, -1, 8, 1, '#c8d8e8'], [-29, -15, 6, 2, '#3a3a4a'], [-28, -18, 4, 3, '#3a3a4a']],
+	// a tall cactus in flower, a small one, a rock arch, and bones
+	desert: () => [[-2, -24, 4, 25, '#4a9a58'], [-2, -24, 1, 25, '#6ab870'], [-8, -16, 3, 8, '#4a9a58'], [-8, -10, 6, 3, '#4a9a58'], [5, -20, 3, 9, '#4a9a58'], [2, -13, 6, 3, '#4a9a58'], [-1, -26, 2, 2, '#f07ab0'], [-23, -8, 3, 9, '#4a9a58'], [-26, -6, 3, 2, '#4a9a58'], [-26, -9, 2, 3, '#4a9a58'],
+		[16, -14, 5, 15, '#c88a50'], [30, -12, 5, 13, '#c88a50'], [16, -18, 19, 5, '#c88a50'], [16, -18, 19, 1, '#e0a868'], [19, -13, 2, 14, '#a87040'], [33, -12, 2, 13, '#a87040'], ...P([[-14, -1, 7, 1], [-15, -2, 2, 3], [-8, -2, 2, 3]], '#f4f0e0')],
+	// a dead tree hung with moss, a boardwalk, cattails and lily pads
+	marsh: () => [...P([[-20, -26, 3, 27], [-24, -20, 4, 2], [-26, -24, 2, 4], [-17, -18, 6, 2], [-12, -22, 2, 4], [-20, -30, 2, 4]], '#4a4038'), ...P([[-26, -20, 1, 5], [-12, -18, 1, 6], [-15, -16, 1, 4]], '#6a8a5a'),
+		[4, -4, 30, 2, '#8a6a48'], [4, -4, 30, 1, '#a8845c'], ...P([[6, -2, 2, 4], [18, -2, 2, 4], [30, -2, 2, 4]], '#5a4430'), [-6, 0, 6, 2, '#4a9a58'], [-4, -1, 2, 1, '#f0a0c0'], [38, 0, 6, 2, '#4a9a58'],
+		[-32, -12, 1, 13, '#6a8a4a'], [-33, -15, 3, 4, '#6a4a2a'], [-36, -9, 1, 10, '#6a8a4a'], [-37, -12, 3, 4, '#6a4a2a']],
+	// a stone hut with a lit window, a cairn with flags, and a pine
+	mountain: () => [[-10, -10, 20, 11, '#8a8a94'], [-10, -10, 20, 1, '#a8a8b4'], [-13, -14, 26, 4, '#8a3c2c'], [-10, -17, 20, 3, '#a04a34'], [-6, -19, 12, 2, '#a04a34'], [-2, -7, 5, 8, '#5a3a20'], [5, -8, 3, 3, '#ffd86a'],
+		[18, -3, 8, 4, '#7a7a84'], [19, -6, 6, 3, '#8a8a94'], [20, -8, 4, 2, '#7a7a84'], [21, -10, 2, 2, '#9a9aa4'], [22, -23, 1, 13, '#9a9aa8'], [23, -23, 3, 2, '#d8503c'], [23, -20, 3, 2, '#3a78c8'], [23, -17, 3, 2, '#f0c040'],
+		[-26, -4, 2, 5, '#5a3a20'], [-30, -10, 10, 6, '#2f6a40'], [-28, -15, 6, 5, '#2f6a40'], [-27, -19, 4, 4, '#3a8050']],
+	// a maple in its red, hay bales, and pumpkins
+	autumn: () => [[-2, -14, 4, 15, '#6a4426'], [-8, -38, 16, 3, '#e8843a'], [-12, -35, 24, 4, '#e8843a'], [-15, -31, 30, 9, '#d8602a'], [-13, -22, 26, 4, '#c84a20'], [-9, -18, 18, 3, '#c84a20'], [-6, -37, 8, 2, '#f0a040'], [-11, -33, 6, 2, '#f0a040'], [4, -27, 7, 2, '#c84a20'], [-12, -26, 5, 2, '#e8843a'], [-16, 0, 3, 1, '#e8843a'], [10, 0, 3, 1, '#d8602a'], [18, -1, 2, 1, '#f0a040'],
+		[18, -8, 10, 9, '#e0c060'], [18, -8, 10, 1, '#f0d880'], [20, -5, 6, 1, '#b89840'], [29, -6, 8, 7, '#e0c060'], [29, -6, 8, 1, '#f0d880'], [-26, -5, 6, 6, '#e87a20'], [-24, -7, 2, 2, '#4a8a40'], [-25, -5, 1, 6, '#c86010'], [-34, -4, 5, 5, '#e87a20'], [-32, -6, 1, 2, '#4a8a40']],
+	// a waterfall down a cliff into a pool, with ferns and great leaves
+	rainforest: () => [[-12, -34, 24, 35, '#4a5a48'], [-12, -34, 24, 2, '#3a7a44'], [-14, -30, 2, 31, '#3a4a3a'], [10, -34, 2, 35, '#5e705a'], [-3, -33, 6, 33, '#bfe8f4'], [-2, -33, 1, 33, '#ffffff'], [1, -30, 1, 28, '#8ad0e8'], [-16, -2, 32, 3, '#5ab8d0'], [-10, -3, 20, 1, '#e8f8fc'],
+		[-9, -32, 1, 12, '#2f8a44'], [7, -32, 1, 9, '#2f8a44'], [-26, -6, 2, 7, '#2f8a44'], [-30, -8, 4, 2, '#2f8a44'], [-24, -9, 4, 2, '#2f8a44'], [-28, -11, 3, 2, '#48a860'], [20, -10, 2, 11, '#2f8a44'], [14, -14, 8, 4, '#48a860'], [22, -13, 8, 4, '#48a860'], [18, -18, 6, 4, '#2f8a44']],
+	// a thatched hut on stilts, a surfboard, and a palm with coconuts
+	tropical: () => [[-10, -6, 2, 7, '#7a4a2a'], [8, -6, 2, 7, '#7a4a2a'], [-13, -8, 26, 2, '#b08050'], [-11, -18, 22, 10, '#d8b070'], [-11, -18, 22, 1, '#f0d090'], [-2, -15, 5, 7, '#5a3a20'], [-15, -21, 30, 3, '#c8a040'], [-12, -24, 24, 3, '#d8b050'], [-8, -27, 16, 3, '#c8a040'], [-4, -29, 8, 2, '#d8b050'],
+		[16, -16, 3, 17, '#f07ab0'], [17, -16, 1, 17, '#ffffff'], [16, -18, 3, 2, '#f07ab0'], [-26, -22, 2, 23, '#8a5a34'], [-32, -24, 7, 2, '#3f9a48'], [-25, -26, 8, 2, '#3f9a48'], [-30, -27, 5, 2, '#57b85a'], [-24, -23, 7, 2, '#57b85a'], [-34, -22, 3, 2, '#3f9a48'], [-26, -21, 2, 2, '#5a3a20']],
+	// an iron gate between stone posts with a lantern, a dead tree, and a crow on it
+	graveyard: () => [[-20, -22, 5, 23, '#5a5468'], [15, -22, 5, 23, '#5a5468'], [-21, -24, 7, 2, '#7a7488'], [14, -24, 7, 2, '#7a7488'], ...P([[-15, -26, 30, 2], [-12, -28, 24, 2], [-8, -30, 16, 2], [-14, -24, 1, 25], [-10, -24, 1, 25], [-6, -24, 1, 25], [-2, -24, 1, 25], [2, -24, 1, 25], [6, -24, 1, 25], [10, -24, 1, 25], [13, -24, 1, 25], [-15, -12, 30, 1]], '#2a2434'),
+		[-19, -29, 3, 5, '#ffd86a'], [-20, -30, 5, 1, '#2a2434'], ...P([[28, -24, 3, 25], [31, -18, 5, 2], [34, -22, 2, 4], [24, -16, 4, 2], [23, -20, 2, 4], [28, -28, 2, 4]], '#3a3448'), [33, -24, 3, 2, '#14101c'], [36, -25, 1, 1, '#14101c'], [32, -25, 1, 1, '#14101c']],
+});
+/** Where a land's landmark stands (the middle of its foot, along the layer) and its rectangles there, at twice the pixel. */
+export function landmarkOf(land, seed, W, g) {
+	if (!Object.prototype.hasOwnProperty.call(LANDMARKS, land)) return null;
+	const r = rngOf('landmark|' + land + '|' + seed), cx = Math.round(W * (0.4 + r() * 0.2));
+	return { land, x: cx, rects: LANDMARKS[land]().map(([x, y, w, h, col]) => [cx + x * 2, g + y * 2, w * 2, h * 2, col]) };
+}
+
 /**
  * A land's scene. land: one of LANDS; seed: what places its details; w, h: the canvas, in its own pixels;
  * opt: { tint (a Gym's or League room's type colour), hour ('day' | 'dusk' | 'night' | 'dawn') }.
@@ -270,6 +326,9 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, L === 'coast' || L === 'tropical' ? dark(c[3], 0.1) : L === 'citynight' ? light(c[2], 0.1) : L === 'graveyard' ? light(c[2], 0.3) : far, o) },
 		{ depth: 2, drift: DRIFT[2], rects: SHAPES[R.near](r, W, h - 1, 2, dark(c[4], 0.25), o) },
 	];
+	// (a natural land's landmark stands on the middle layer, where the ground begins; its place has a seed of its own, so nothing else in the scene moved when it was added)
+	const mark = landmarkOf(L, seed, W, g + 2);
+	if (mark) layers[1].rects.push(...mark.rects);
 	// the floor: bands from the ground's top colour to its bottom one, with flecks that get bigger toward you
 	const floor = [], nf = 5;
 	for (let i = 0; i < nf; i++) { const y0 = g + Math.round(((h - g) * i) / nf), y1 = g + Math.round(((h - g) * (i + 1)) / nf); floor.push([0, y0, w, y1 - y0 + 1, mix(c[3], c[4], i / (nf - 1))]); }
