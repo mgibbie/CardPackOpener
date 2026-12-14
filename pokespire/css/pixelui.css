@@ -1,0 +1,74 @@
+/* pokespire/css/pixelui.css — G7: AN INTERFACE IN THE SAME PIXELS (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner,
+   2026-12-14: "Start building G7"). The fight, the cards and the scene are pixel art now; the boxes round them were
+   still smooth (round corners, soft fills). Here they are drawn the same way: square corners, hard double edges, flat
+   bands, and motion in held steps. Loaded last, so it restyles what the other sheets laid out; it moves nothing.
+   Scoped to the game's stage: the site's own top bar is not touched. View only. */
+
+/* ---- panels: square, with a hard light edge inside a hard dark one, and a flat shadow a step below */
+#stage .ps-hud, #stage .ps-starter, #stage .ps-log, #stage .ps-story, #stage .ps-boss, #stage .ps-mapside {
+	border-radius: 0; box-shadow: 0 4px 0 rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(0, 0, 0, .4), inset 0 0 0 4px rgba(255, 255, 255, .1); }
+#stage .ps-tm, #stage .ps-deckmini, #stage .ps-banner, #stage .ps-who, #stage .ps-wplate, #stage .ps-tplate, #stage .ps-hzname, #stage .ps-intent, #stage .ps-relic, #stage .ps-storytitle {
+	border-radius: 0; }
+#stage .ps-tm { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 0 2px 0 2px rgba(255, 255, 255, .07); }
+#stage .ps-plate { border-radius: 0; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(0, 0, 0, .35); }
+#stage .ps-unit.sel .ps-plate { box-shadow: 0 0 0 3px var(--rg3), 0 4px 0 3px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(0, 0, 0, .35); }
+#stage .ps-arena, #stage .ps-map { border-radius: 0; }
+#stage .ps-type, #stage .ps-cond, #stage .ps-block { border-radius: 0; }
+
+/* ---- buttons: square, with a lit top edge and a shaded bottom one (the kit's own colours and its press are kept) */
+#stage .btn:not(.ps-node):not(.ps-cardbtn) { border-radius: 0; background-image: linear-gradient(180deg, rgba(255, 255, 255, .26) 0 3px, transparent 3px calc(100% - 4px), rgba(0, 0, 0, .2) calc(100% - 4px)); }
+#stage .btn.ps-cardbtn { border-radius: 0; }
+
+/* ---- an HP bar: square, its fill in flat bands, and it moves in steps when the number changes */
+#stage .ps-hp { border-radius: 0; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .5); }
+#stage .ps-hpf { background: linear-gradient(180deg, #9af0ae 0 3px, #5fd17e 3px 60%, #36a35a 60%); transition: width .36s steps(6); }
+#stage .ps-hp.hp-mid .ps-hpf { background: linear-gradient(180deg, #fff0a0 0 3px, #f0c840 3px 60%, #c08a10 60%); }
+#stage .ps-hp.hp-low .ps-hpf { background: linear-gradient(180deg, #ffb0a0 0 3px, #f0604a 3px 60%, #a82818 60%); }
+
+/* ---- energy: orbs. A lit one is banded gold; a spent one is an empty socket; one just spent goes out with a flash. */
+#stage .ps-energy { display: inline-flex; gap: 4px; align-items: center; letter-spacing: 0; font-size: 0; vertical-align: middle; }
+.ps-orb { display: inline-block; width: 16px; height: 16px; clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%); background: #1b2526; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); }
+.ps-orb.on { background: linear-gradient(160deg, #fff8c0 0 24%, #ffd040 24% 58%, #e08a00 58% 84%, #8a4a00 84%); box-shadow: none; animation: g7-orb 1.6s steps(4) infinite; }
+.ps-orb.on:nth-child(2) { animation-delay: -.4s; } .ps-orb.on:nth-child(3) { animation-delay: -.8s; } .ps-orb.on:nth-child(n+4) { animation-delay: -1.2s; }
+@keyframes g7-orb { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+.ps-orb.spent { animation: g7-spent .42s steps(5); }
+@keyframes g7-spent { 0% { background: #ffffff; transform: scale(1.5); } 40% { background: #ffd040; transform: scale(1.15); } 100% { background: #1b2526; transform: scale(1); } }
+.ps-orb.gained { animation: g7-gained .42s steps(5), g7-orb 1.6s steps(4) .42s infinite; }
+@keyframes g7-gained { 0% { transform: scale(.3); filter: brightness(2.4); } 60% { transform: scale(1.3); filter: brightness(1.5); } 100% { transform: scale(1); filter: brightness(1); } }
+
+/* ---- the piles: real stacks. The draw pile deals (its top card leaves), the discard pile takes one, and when the
+        discard pile is shuffled back the draw pile riffles. */
+#stage .ps-piles { display: flex; gap: 18px; align-items: flex-end; font-size: 16px; }
+.ps-pile { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 54px; }
+.ps-pile .ps-stack { position: relative; width: 34px; height: 46px; display: block; }
+.ps-pile .ps-stack i { position: absolute; left: 0; width: 30px; height: 40px; background: linear-gradient(180deg, #4a78c8 0 4px, #2c4a88 4px 100%); box-shadow: inset 0 0 0 2px #16233f, inset 0 0 0 4px rgba(255, 255, 255, .22); }
+.ps-pile .ps-stack i:nth-child(1) { bottom: 0; } .ps-pile .ps-stack i:nth-child(2) { bottom: 2px; left: 1px; } .ps-pile .ps-stack i:nth-child(3) { bottom: 4px; left: 2px; }
+.ps-pile .ps-stack i:nth-child(4) { bottom: 6px; left: 3px; } .ps-pile .ps-stack i:nth-child(5) { bottom: 8px; left: 4px; }
+.ps-pile.p-discard .ps-stack i { background: linear-gradient(180deg, #8a8e98 0 4px, #5a5f6a 4px 100%); box-shadow: inset 0 0 0 2px #26282e, inset 0 0 0 4px rgba(255, 255, 255, .18); }
+.ps-pile.p-exhaust .ps-stack i { background: linear-gradient(180deg, #6a4a78 0 4px, #3a2a48 4px 100%); box-shadow: inset 0 0 0 2px #1c1424, inset 0 0 0 4px rgba(255, 255, 255, .14); }
+.ps-pile.empty .ps-stack::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 40px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); }
+.ps-pile b { font-size: 20px; line-height: 1; color: #fff; }
+.ps-pile em { font-style: normal; font-size: 13px; line-height: 1; opacity: .75; text-transform: uppercase; letter-spacing: 1px; }
+.ps-pile.dealt .ps-stack i:last-child { animation: g7-deal .34s steps(5); }
+@keyframes g7-deal { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(26px, -34px) rotate(14deg); opacity: 0; } }
+.ps-pile.tossed .ps-stack i:last-child { animation: g7-toss .34s steps(5); }
+@keyframes g7-toss { 0% { transform: translate(-26px, -34px) rotate(-14deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.ps-pile.shuffled .ps-stack i:nth-child(odd) { animation: g7-riffle-a .5s steps(6); }
+.ps-pile.shuffled .ps-stack i:nth-child(even) { animation: g7-riffle-b .5s steps(6); }
+@keyframes g7-riffle-a { 0%, 100% { transform: none; } 30% { transform: translateX(-9px) rotate(-6deg); } 60% { transform: translateX(4px); } }
+@keyframes g7-riffle-b { 0%, 100% { transform: none; } 30% { transform: translateX(9px) rotate(6deg); } 60% { transform: translateX(-4px); } }
+.ps-pile.dealt b, .ps-pile.tossed b, .ps-pile.shuffled b { animation: g7-count .3s steps(3); }
+@keyframes g7-count { 0% { transform: scale(1.5); color: #ffd040; } 100% { transform: scale(1); color: #fff; } }
+
+/* ---- a number that changed ticks to its new value (main.js tickNumber) and is lit while it does */
+.ps-tick { color: #fff2a0 !important; }
+
+/* ---- a reward is revealed: its cards are dealt one after another, each landing with a step */
+#stage .ps-offer .ps-cardbtn { animation: g7-reveal .34s steps(5) both; }
+#stage .ps-offer .ps-cardbtn:nth-child(2) { animation-delay: .12s; } #stage .ps-offer .ps-cardbtn:nth-child(3) { animation-delay: .24s; } #stage .ps-offer .ps-cardbtn:nth-child(n+4) { animation-delay: .36s; }
+@keyframes g7-reveal { 0% { transform: translateY(46px) scale(.7); opacity: 0; } 60% { transform: translateY(-8px) scale(1.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.ps-orb, .ps-pile .ps-stack i, .ps-pile b, #stage .ps-offer .ps-cardbtn { animation: none !important; }
+	#stage .ps-hpf { transition: none; }
+}
