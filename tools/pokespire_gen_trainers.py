@@ -573,18 +573,63 @@ def portrait_of(spec):
                 px[x, y] = SD
     d.ellipse([cx - rx + 2, cy - ry + 2, cx - 2, cy - 3], fill=SL)
     # ---- the face
+    # (no two faces are quite alike: each figure's own eyes, brows, mouth and marks, chosen from what it is made of,
+    #  so a figure always has the same face. Until 2026-12-14 all 77 shared one.)
+    import zlib
+    pick = zlib.crc32(repr(sorted((k, str(v)) for k, v in spec.items())).encode('utf-8'))
+    eyes, mouth, brows, marks = pick % 4, (pick >> 3) % 4, (pick >> 6) % 3, (pick >> 9) % 5
+    if spec.get('pose') == 'wave' and mouth == 1:
+        mouth = 2                               # (a figure that waves is not straight-faced)
+    lip = mixed(skin['h'], '#602020', 0.5)
+    brow = HD if hair != 'none' else SD
     ey = cy + 2
     for sx in (-1, 1):
         ex = cx + sx * 5
-        d.rectangle([ex - 2, ey - 2, ex + 2, ey + 2], fill=W)
-        d.rectangle([ex - 1, ey - 2, ex + 1, ey + 2], fill=K)
-        d.point((ex - 1, ey - 2), fill=W)
-        d.line([(ex - 3, ey - 5), (ex + 2, ey - 5)], fill=HD if hair != 'none' else SD)
+        if eyes == 0:                           # round, with a light in them
+            d.rectangle([ex - 2, ey - 2, ex + 2, ey + 2], fill=W)
+            d.rectangle([ex - 1, ey - 2, ex + 1, ey + 2], fill=K)
+            d.point((ex - 1, ey - 2), fill=W)
+        elif eyes == 1:                         # narrow
+            d.rectangle([ex - 2, ey - 1, ex + 2, ey + 1], fill=W)
+            d.rectangle([ex - 1, ey - 1, ex + 1, ey + 1], fill=K)
+            d.point((ex - 1, ey - 1), fill=W)
+            d.line([(ex - 2, ey - 2), (ex + 2, ey - 2)], fill=SD)
+        elif eyes == 2:                         # wide, with a big light
+            d.rectangle([ex - 2, ey - 3, ex + 2, ey + 2], fill=W)
+            d.rectangle([ex - 1, ey - 2, ex + 1, ey + 2], fill=K)
+            d.rectangle([ex - 1, ey - 2, ex, ey - 1], fill=W)
+            d.point((ex + 1, ey + 2), fill=mixed(skin['h'], '#4060c0', 0.6))
+        else:                                   # dark and small, under a heavy lid
+            d.rectangle([ex - 2, ey - 1, ex + 2, ey + 2], fill=W)
+            d.rectangle([ex - 1, ey, ex + 1, ey + 2], fill=K)
+            d.line([(ex - 3, ey - 2), (ex + 3, ey - 2)], fill=K)
+        if brows == 0:
+            d.line([(ex - 3, ey - 5), (ex + 2, ey - 5)], fill=brow)
+        elif brows == 1:                        # raised toward the middle
+            d.line([(ex - 3 * sx, ey - 5), (ex + 2 * sx, ey - 6)], fill=brow)
+            d.point((ex + 3 * sx, ey - 6), fill=brow)
+        else:                                   # thick and low
+            d.rectangle([ex - 3, ey - 5, ex + 2, ey - 4], fill=brow)
         d.point((ex - 3 * sx, ey + 4), fill=mixed(skin['s'], '#e86878', 0.45))
         d.point((ex - 4 * sx, ey + 4), fill=mixed(skin['s'], '#e86878', 0.45))
+        if marks == 0:                          # freckles
+            for fx, fy in ((-1, 5), (1, 5), (0, 6)):
+                d.point((ex + fx - sx, ey + fy), fill=SD)
+    if marks == 1:                              # a beauty mark
+        d.point((cx + 6, ey + 6), fill=K)
     d.point((cx + 1, ey + 3), fill=SD); d.point((cx + 1, ey + 4), fill=SD)
-    d.line([(cx - 3, ey + 7), (cx + 3, ey + 7)], fill=mixed(skin['h'], '#602020', 0.5))
-    d.point((cx - 4, ey + 6), fill=mixed(skin['h'], '#602020', 0.5)); d.point((cx + 4, ey + 6), fill=mixed(skin['h'], '#602020', 0.5))
+    if mouth == 0:                              # a smile
+        d.line([(cx - 3, ey + 7), (cx + 3, ey + 7)], fill=lip)
+        d.point((cx - 4, ey + 6), fill=lip); d.point((cx + 4, ey + 6), fill=lip)
+    elif mouth == 1:                            # a straight face
+        d.line([(cx - 3, ey + 7), (cx + 3, ey + 7)], fill=lip)
+    elif mouth == 2:                            # a grin, teeth showing
+        d.rectangle([cx - 3, ey + 6, cx + 3, ey + 8], fill=W)
+        d.line([(cx - 4, ey + 6), (cx + 4, ey + 6)], fill=lip); d.line([(cx - 3, ey + 9), (cx + 3, ey + 9)], fill=lip)
+        d.point((cx - 4, ey + 7), fill=lip); d.point((cx + 4, ey + 7), fill=lip)
+    else:                                       # a small, one-sided smile
+        d.line([(cx - 2, ey + 7), (cx + 2, ey + 7)], fill=lip)
+        d.point((cx + 3, ey + 6), fill=lip)
     if 'glasses' in extras:
         for sx in (-1, 1):
             d.rectangle([cx + sx * 5 - 4, ey - 4, cx + sx * 5 + 4, ey + 4], outline=G)

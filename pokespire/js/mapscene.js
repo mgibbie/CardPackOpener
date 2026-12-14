@@ -21,17 +21,26 @@ const dark = (c, k) => mix(c, '#000000', k), light = (c, k) => mix(c, '#ffffff',
 
 // what stands on each land, seen from above: [what, how many for a 340 x 300 map]
 const STANDS = Object.freeze({
-	forest: [['tree', 46], ['bush', 16]], meadow: [['tree', 12], ['bush', 20], ['flower', 26]], cave: [['rock', 30], ['crystal', 14]], sea: [['wave', 40], ['rock', 8]],
+	forest: [['tree', 96], ['bush', 18]], meadow: [['tree', 12], ['bush', 20], ['flower', 26]], cave: [['rock', 30], ['crystal', 14]], sea: [['wave', 40], ['rock', 8]],
 	coast: [['wave', 14], ['rock', 12], ['bush', 10]], city: [['roof', 22], ['tree', 8]], citynight: [['roof', 24], ['lamp', 12]], volcano: [['rock', 26], ['lava', 10]],
 	snow: [['tree', 18], ['drift', 22]], desert: [['dune', 20], ['rock', 12], ['cactus', 8]], marsh: [['pond', 12], ['reed', 26]], mountain: [['rock', 34], ['tree', 8]],
-	autumn: [['tree', 40], ['bush', 12]], rainforest: [['tree', 56], ['pond', 6]], tropical: [['palm', 16], ['wave', 12], ['flower', 12]], graveyard: [['stone', 26], ['tree', 8]],
+	autumn: [['tree', 84], ['bush', 14]], rainforest: [['tree', 120], ['pond', 6]], tropical: [['palm', 16], ['wave', 12], ['flower', 12]], graveyard: [['stone', 26], ['tree', 8]],
 	castle: [['roof', 10], ['stone', 14], ['tree', 10]], league: [['pillar', 16], ['lamp', 10]], arena: [['pillar', 12], ['lamp', 12]],
 });
 export const standsOf = (land) => (Object.prototype.hasOwnProperty.call(STANDS, land) ? STANDS[land] : STANDS.meadow);
 
 // one thing, as rectangles [x, y, w, h, colour] around (x, y). c: the land's colours; r: the stream of numbers.
 const THING = {
-	tree(x, y, c, r) { const s = 3 + R(r() * 2), col = r() < 0.5 ? c[2] : dark(c[2], 0.12), out = [[x - s + 1, y + s - 1, s * 2, 2, 'rgba']]; for (let dy = -s; dy <= s; dy++) { const w = R(Math.sqrt(s * s - dy * dy)); out.push([x - w, y + dy, w * 2 + 1, 1, dy < -s * 0.3 ? light(col, 0.22) : dy > s * 0.4 ? dark(col, 0.2) : col]); } return out; },
+	// (a tree seen from above: a round crown in three shades with a lit patch, a darker ring under it, and its shadow.
+	//  It was 3 to 5 pixels across, which read as a bush: a forest looked like a meadow.)
+	tree(x, y, c, r) {
+		const s = 5 + R(r() * 3), col = r() < 0.5 ? c[2] : dark(c[2], 0.14), out = [[x - s + 2, y + s - 1, s * 2 - 1, 3, 'rgba']];
+		for (let dy = -s; dy <= s; dy++) { const w = R(Math.sqrt(s * s - dy * dy)); out.push([x - w, y + dy, w * 2 + 1, 1, dy > s * 0.45 ? dark(col, 0.3) : dy < -s * 0.35 ? light(col, 0.16) : col]); }
+		const h = Math.max(2, R(s * 0.45));
+		for (let dy = -h; dy <= h; dy++) { const w = R(Math.sqrt(h * h - dy * dy)); out.push([x - R(s * 0.35) - w, y - R(s * 0.35) + dy, w * 2 + 1, 1, light(col, 0.3)]); }
+		out.push([x + R(s * 0.3), y + R(s * 0.2), 2, 1, dark(col, 0.25)], [x - 1, y + R(s * 0.5), 2, 1, dark(col, 0.25)]);
+		return out;
+	},
 	bush(x, y, c) { return [[x - 2, y, 5, 3, dark(c[3], 0.18)], [x - 1, y - 1, 3, 1, c[3]], [x - 1, y, 2, 1, light(c[3], 0.25)]]; },
 	flower(x, y, c, r) { const p = ['#ffffff', '#ffd040', '#ff8ab0', '#b0a0ff'][(r() * 4) | 0]; return [[x, y, 1, 1, p], [x - 1, y + 1, 3, 1, dark(c[3], 0.2)]]; },
 	rock(x, y, c, r) { const s = 2 + R(r() * 3), g = mix(c[4], '#8a8a90', 0.5); return [[x - s, y, s * 2, s, dark(g, 0.15)], [x - s + 1, y - 1, s * 2 - 2, 1, g], [x - s + 1, y, s, 1, light(g, 0.3)], [x - s, y + s, s * 2, 1, 'rgba']]; },
@@ -92,7 +101,21 @@ export function mapSceneOf(land, seed, w, h, nodes = [], edges = [], opt = {}) {
 	const segs = edges.map(([i, j]) => [nodes[i], nodes[j]]).filter((s) => s[0] && s[1]);
 	const clear = (x, y) => nodes.every((n) => Math.hypot(n.x - x, n.y - y) > (n.type === 'gym' || n.type === 'champion' ? 26 : 16)) && segs.every(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a.x + dx * t - x, a.y + dy * t - y) > 7; });
 	const things = [], scale = (w * h) / (340 * 300);
-	for (const [what, count] of standsOf(L)) for (let i = 0; i < R(count * scale); i++) { const x = R(4 + r() * (w - 8)), y = R(6 + r() * (h - 10)), a = r(); if (!clear(x, y)) continue; things.push({ y, rects: THING[what](x, y, c, rngOf(seed + '|' + what + '|' + i + '|' + a)) }); }
+	// (each thing gets up to 4 tries at a clear spot, so a busy map is not left bare; trees stand in GROVES: one tree in
+	//  three is planted beside the one before it)
+	let grove = null;
+	for (const [what, count] of standsOf(L)) for (let i = 0; i < R(count * scale); i++) {
+		let x = 0, y = 0, found = false;
+		for (let tries = 0; tries < 4 && !found; tries++) {
+			if (what === 'tree' && grove && tries === 0 && r() < 0.66) { x = R(grove.x + (r() - 0.5) * 22); y = R(grove.y + (r() - 0.5) * 16); }
+			else { x = R(4 + r() * (w - 8)); y = R(6 + r() * (h - 10)); }
+			found = x > 3 && x < w - 3 && y > 5 && y < h - 3 && clear(x, y);
+		}
+		const a = r();
+		if (!found) continue;
+		if (what === 'tree') grove = { x, y };
+		things.push({ y, rects: THING[what](x, y, c, rngOf(seed + '|' + what + '|' + i + '|' + a)) });
+	}
 	things.sort((p, q) => p.y - q.y);   // (what is lower on the map is drawn over what is above it)
 	const tint = /^#[0-9a-fA-F]{6}$/.test(opt.tint || '') ? opt.tint : null;
 	const roads = segs.map(([a, b]) => ({ a: { r: a.r, c: a.c }, b: { r: b.r, c: b.c }, from: { x: a.x, y: a.y }, to: { x: b.x, y: b.y } }));
