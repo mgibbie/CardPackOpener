@@ -98,8 +98,10 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 	for (let i = 0; i < nb; i++) { const y0 = Math.round((g * i) / nb), y1 = Math.round((g * (i + 1)) / nb); bands.push([y0, y1 - y0 + 1, mix(c[0], c[1], i / (nb - 1))]); }
 	const o = { tint, night, lit: ['#ffe86a', '#6affea', '#ff9ad8'][(r() * 3) | 0] };
 	const layers = [
-		{ depth: 0, drift: DRIFT[0], rects: SHAPES[R.far](r, W, g, 1, mix(far, c[1], 0.35), o) },
-		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, far, o) },
+		{ depth: 0, drift: DRIFT[0], rects: SHAPES[R.far](r, W, g, 1, L === 'citynight' ? light(c[2], 0.2) : mix(far, c[1], 0.35), o) },
+		// (the middle layer is the far colour, except where that read wrongly when all 19 were looked at side by side: a
+		//  shore's dunes are sand, not the sea's blue; a city at night and a graveyard need shapes lighter than their dark sky)
+		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, L === 'coast' || L === 'tropical' ? dark(c[3], 0.1) : L === 'citynight' ? light(c[2], 0.1) : L === 'graveyard' ? light(c[2], 0.3) : far, o) },
 		{ depth: 2, drift: DRIFT[2], rects: SHAPES[R.near](r, W, h - 1, 2, dark(c[4], 0.25), o) },
 	];
 	// the floor: bands from the ground's top colour to its bottom one, with flecks that get bigger toward you

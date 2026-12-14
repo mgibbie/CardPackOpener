@@ -49,7 +49,8 @@ const THING = {
 	roof(x, y, c, r) { const w = 7 + R(r() * 5), h = 5 + R(r() * 4), col = ['#c85848', '#5878b0', '#8a6a48', '#6a8a6a'][(r() * 4) | 0]; return [[x - (w >> 1), y - (h >> 1) + 2, w, h, 'rgba'], [x - (w >> 1), y - (h >> 1), w, h, col], [x - (w >> 1), y - (h >> 1), w, 1, light(col, 0.3)], [x - (w >> 1), y, w, 1, dark(col, 0.25)], [x - (w >> 1) + w - 1, y - (h >> 1), 1, h, dark(col, 0.3)]]; },
 	lamp(x, y) { return [[x, y - 3, 1, 4, '#5a5f6a'], [x - 1, y - 5, 3, 2, '#ffe86a'], [x - 2, y - 6, 5, 4, 'glow']]; },
 	lava(x, y, c, r) { const w = 4 + R(r() * 5); return [[x - w, y, w * 2, 3, '#e8602a'], [x - w + 1, y, w * 2 - 2, 1, '#ffd36b'], [x - w + 2, y + 3, w * 2 - 4, 1, '#a8301a']]; },
-	drift(x, y, c, r) { const w = 5 + R(r() * 6); return [[x - w, y, w * 2, 2, '#ffffff'], [x - w + 2, y - 1, w * 2 - 4, 1, '#ffffff'], [x - w + 1, y + 2, w * 2 - 2, 1, dark(c[3], 0.12)]]; },
+	// (a snow drift: white on a blue-grey shadow, so it shows on ground that is nearly white itself)
+	drift(x, y, c, r) { const w = 5 + R(r() * 6); return [[x - w + 1, y + 1, w * 2, 3, '#9ab4d0'], [x - w, y, w * 2, 2, '#ffffff'], [x - w + 2, y - 1, w * 2 - 4, 1, '#ffffff']]; },
 	dune(x, y, c, r) { const w = 8 + R(r() * 8); return [[x - w, y, w * 2, 1, light(c[3], 0.3)], [x - w + 2, y + 1, w * 2 - 2, 1, dark(c[3], 0.12)]]; },
 	cactus(x, y) { return [[x, y - 4, 2, 6, '#4a8a4a'], [x - 2, y - 2, 2, 1, '#4a8a4a'], [x - 2, y - 3, 1, 2, '#4a8a4a'], [x + 2, y - 1, 2, 1, '#4a8a4a'], [x + 3, y - 3, 1, 3, '#4a8a4a'], [x, y - 4, 1, 5, '#6aaa5a']]; },
 	pond(x, y, c, r) { const s = 3 + R(r() * 4), out = []; for (let dy = -s; dy <= s; dy += 1) { const w = R(Math.sqrt(s * s - dy * dy) * 1.6); out.push([x - w, y + R(dy * 0.6), w * 2 + 1, 1, dy < -s * 0.4 ? '#7ab8e0' : '#4a88c0']); } out.push([x - 1, y - 1, 3, 1, '#c8ecff']); return out; },
@@ -114,7 +115,8 @@ export function mapSceneOf(land, seed, w, h, nodes = [], edges = [], opt = {}) {
 		const a = r();
 		if (!found) continue;
 		if (what === 'tree') grove = { x, y };
-		things.push({ y, rects: THING[what](x, y, c, rngOf(seed + '|' + what + '|' + i + '|' + a)) });
+		// (on snow the land's far colour is nearly white, and a tree in it vanished: snow's trees are dark firs)
+		things.push({ y, rects: THING[what](x, y, L === 'snow' && what === 'tree' ? [c[0], c[1], '#4a7a6a', c[3], c[4]] : c, rngOf(seed + '|' + what + '|' + i + '|' + a)) });
 	}
 	things.sort((p, q) => p.y - q.y);   // (what is lower on the map is drawn over what is above it)
 	const tint = /^#[0-9a-fA-F]{6}$/.test(opt.tint || '') ? opt.tint : null;
