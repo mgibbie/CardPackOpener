@@ -143,6 +143,11 @@
 .ps-float.dmg.w-3 { font-size: 66px; animation: g1-float-heavy 1.35s ease-out forwards; color: #ffd24a; text-shadow: 0 4px 0 #7a1408, 0 0 8px #000; }
 @keyframes g1-float-heavy { 0% { transform: translate(-50%, 20px) scale(.4); opacity: 0; } 12% { transform: translate(-50%, 0) scale(1.5); opacity: 1; } 22% { transform: translate(-52%, 0) scale(1.2); } 30% { transform: translate(-48%, 0) scale(1.2); } 38% { transform: translate(-50%, 0) scale(1.2); } 100% { transform: translate(-50%, -60px) scale(1); opacity: 0; } }
 
+/* ---- G3: the scene (pokespire/js/scenery.js): a canvas under everything in the arena, at the sprites' pixel size.
+        The Pokemon standing in it take its light (the hour, the weather) through --g3-light. */
+.ps-scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.ps-arena .ps-mon { filter: var(--g3-light, none); }
+
 /* ---- G4: the drawn effect layer (pokespire/js/particles.js): a small canvas over the whole arena, shown at a whole
         multiple so its pixels are the sprites' pixels; over the Pokemon, under nothing that is pressed */
 .ps-fxcanvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: 4; }
