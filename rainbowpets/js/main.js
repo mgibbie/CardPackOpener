@@ -1216,9 +1216,41 @@ function fitHand() {
 	cards.forEach((c, i) => { if (i) c.style.marginLeft = (step - w - gap) + 'px'; });
 }
 addEventListener('resize', () => { fitCanvas(); fitHand(); });
+// THE LOOK OF A CHANGE ON THE TABLE (the game's maker, 2026-12-12, built on the owner's say 2026-12-13):
+//   * "Cards should change color depending on their blend": a Pet's card is tinted with its blend's color (css/studio.css
+//     reads --hue); when the blend changes, the color it had washes off the card (.rp-blendfx);
+//   * "Can pet cards be animated like color cards to show where they move from?": the table is built anew on every change,
+//     so each Pet card's place is noted before and, where it has moved, the new card glides there from the old place.
+// Drawing only: nothing here reads or changes the match. Off with "less motion" (the painter's switch, or the device's).
+const GLIDE_MS = 480, BLEND_MS = 700, GLIDE_MIN = 12;
+const lookStats = { glides: 0, blends: 0, moved: {}, blended: {} };   // (for the tests: how many, and which Pets)
+let lookOf = null; const lastHue = new Map(), blending = new Map();
+const stillNow = () => document.documentElement.classList.contains('rp-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+/** Where each Pet card on the table is now: uid -> { x, y } (a Pet drawn twice is taken once). */
+function snapPets() { const out = new Map(); for (const el of app.querySelectorAll('.rp-table .rp-pet[data-uid]')) if (!out.has(el.dataset.uid)) { const r = el.getBoundingClientRect(); if (r.width > 2) out.set(el.dataset.uid, { x: r.left, y: r.top }); } return out; }
+function changeLook(T, before) {
+	if (lookOf !== M) { lookOf = M; lastHue.clear(); blending.clear(); before = new Map(); }   // (another match: nothing to compare with)
+	const now = performance.now(), still = stillNow(), seen = new Set();
+	for (const el of T.querySelectorAll('.rp-pet[data-uid]')) {
+		const uid = el.dataset.uid; if (seen.has(uid)) continue; seen.add(uid);
+		const hue = el.style.getPropertyValue('--hue'), was = lastHue.get(uid);
+		if (was && hue && was !== hue) { blending.set(uid, { was, at: now }); lookStats.blends++; lookStats.blended[uid] = (lookStats.blended[uid] || 0) + 1; }
+		if (hue) lastHue.set(uid, hue);
+		const bl = blending.get(uid);
+		if (bl && now - bl.at < BLEND_MS && !still) { const fx = h('i', 'rp-blendfx'); fx.style.setProperty('--hue-was', bl.was); fx.style.animationDelay = '-' + Math.round(now - bl.at) + 'ms'; fx.setAttribute('aria-hidden', 'true'); el.appendChild(fx); } else if (bl) blending.delete(uid);
+		const b = before.get(uid); if (!b) continue;
+		const r = el.getBoundingClientRect(), dx = b.x - r.left, dy = b.y - r.top;
+		if (Math.abs(dx) < GLIDE_MIN && Math.abs(dy) < GLIDE_MIN) continue;
+		lookStats.glides++; lookStats.moved[uid] = (lookStats.moved[uid] || 0) + 1;
+		if (still || !el.animate) continue;
+		el.classList.add('rp-glide');
+		const an = el.animate([{ transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.06)` }, { transform: 'translate(0, 0) scale(1)' }], { duration: GLIDE_MS, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+		an.onfinish = an.oncancel = () => el.classList.remove('rp-glide');
+	}
+}
 function render(V) {
 	hideOutcome();
-	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0;
+	const oldT = app.querySelector('.rp-table'), keepScroll = oldT ? oldT.scrollTop : 0, petsWere = snapPets();
 	app.innerHTML = '';
 	const right = [];
 	if (M.kind === 'local' || M.kind === 'online') right.push(btn('Menu <span class="bal-key">⏎</span>', 'grey small b-menu', () => fieldMenu()));
@@ -1304,6 +1336,7 @@ function render(V) {
 	// player had scrolled it, or every move by anyone would throw the view back to the top (Dan, 2026-11-29).
 	fitCanvas(); fitHand();
 	if (keepScroll) T.scrollTop = keepScroll;
+	changeLook(T, petsWere);
 	if (M.kind === 'replay') app.appendChild(replayBar());
 	mood(V.over ? (playing() && iWon(V) ? 'won' : 'over') : V.cur === V.me ? 'me' : 'rival');
 	drawStains();
@@ -1848,7 +1881,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, paidSeed, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, ink: inkStats, inkSet, lookFx: lookStats, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, paidSeed, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});
