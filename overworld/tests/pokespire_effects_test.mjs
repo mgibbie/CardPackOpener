@@ -150,7 +150,7 @@ try {
 		await draw(U + `me.hp = Math.max(1, me.hp - Math.ceil(me.maxHp * 0.3));`);
 		s = await fx();
 		const hit2 = s.log[s.log.length - 1];
-		A(hit2[1] === 2 && hit2[2] > hit1[2] * 1.2 && hit2[3] < 0.5 === (name === 'desktop') && (s.stop > 0 || s.ticks > s0.ticks), `[${name}] losing 30% of your HP: a bigger burst, on YOUR Pokémon, and the arena is stopped on a bright frame`, { hit2, stop: s.stop });
+		A(hit2[1] === 2 && hit2[2] > hit1[2] * 1.2 && (name === 'desktop' ? hit2[3] < 0.5 : hit2[4] > 0.5) && (s.stop > 0 || s.ticks > s0.ticks), `[${name}] losing 30% of your HP: a bigger burst, on YOUR Pokémon, and the arena is stopped on a bright frame`, { hit2, stop: s.stop });
 		await shot('2_heavy');
 		await idle();
 		await draw('');

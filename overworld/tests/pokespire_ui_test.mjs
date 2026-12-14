@@ -75,7 +75,7 @@ try {
 		};
 		/** Put the ring on the first live button matching sel and pick it, with this viewport's own input only. */
 		const pick = async (sel) => {
-			if (how === 'touch') return tap(sel);
+			if (how === 'touch') { const ok = await tap(sel); if (ok && /b-hand/.test(sel)) { await sleep(120); await page.evaluate(() => { const p = document.querySelector('.ps-hand .ps-cardbtn.picked .pc-card'), r = p && p.getBoundingClientRect(); window.__pickedAt = r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }); const at = await page.evaluate(() => window.__pickedAt); if (at) { await page.touchscreen.tap(at.x, at.y); await sleep(60); } } return ok; }   // (P2: a finger's first tap PICKS a card, its second plays it)
 			const onIt = () => page.evaluate((s) => { const f = window.__pokespire.focus(); return !!(f && f.matches(s)); }, sel);
 			// (with no ring showing, the first press only shows it; with one, wait for it to settle on the new screen)
 			await waitFor(() => page.evaluate(() => !!window.__pokespire.focus()), 400);

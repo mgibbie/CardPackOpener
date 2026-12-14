@@ -124,7 +124,17 @@ Answers (owner, 2026-12-14, asked all three at once):
 2. **"Fan, select then play"**: the hand overlaps along the bottom edge; on touch one tap selects and a second plays.
 3. **"The fight fills the screen"**: P1 is first, so the order in section 5 stands.
 
-No stage of this plan is built yet beyond the land behind the plain screens.
+Built so far: the land behind the plain screens, and P1 (2026-12-14, on "Start building P1": `pokespire/css/pixelui.css`,
+`overworld/tests/pokespire_fullfight_test.mjs`). P1 as built: the arena is the whole stage; the Pokémon are 192 across;
+a plate is a name, health and orbs, with types and the held item as signs until the Pokémon is pointed at or chosen
+(conditions stay written out: a fight is played by them); the log is a button. Not judged by the owner yet.
+
+P2 (2026-12-14, on "Start building P2": `pokespire/css/pixelui.css`, `overworld/tests/pokespire_fanhand_test.mjs`). As built:
+the hand is a fan along the bottom edge (cards 190 across, 150 on a phone; they overlap more as the hand grows, so ten
+fit); the card pointed at or focused lifts its FACE out of the fan (its place does not move, so it cannot slide from
+under the pointer); a finger picks with its first tap and plays with its second, a tap elsewhere puts the card back;
+a mouse, key or pad plays at once; the piles are bottom left, Log and End turn bottom right. Shortfalls: on a phone a
+picked card covers most of its right-hand neighbour; a card is not dragged to a target. Not judged by the owner yet.
 
 ## 7. What this cannot do
 

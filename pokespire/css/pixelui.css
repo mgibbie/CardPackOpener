@@ -158,3 +158,81 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 /* (the headings that used to sit on a flat colour get a plate of their own, so they read on a scene) */
 #stage .ps-main > .ps-head, #stage .ps-main > .ps-sub { align-self: center; background: rgba(12, 14, 20, .78); padding: 6px 18px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
 #stage .ps-main > .ps-sub { padding: 4px 14px; }
+
+/* ================================================================ P1: THE FIGHT FILLS THE SCREEN
+   (Plans/POKESPIRE_POLISH_PLAN.md; owner, 2026-12-14: "Fill the screen", then "Start building P1").
+   The fight was in a box about two fifths of the screen, with small Pokemon. Its arena is now the whole stage: the
+   scene runs edge to edge, and the top bar, the hand, the piles and End turn float on it. The Pokemon are drawn half
+   as large again (the sprite's pixels at 3 for 1 instead of 2) and stand where the scene's floor begins. */
+#stage[data-phase="combat"] .ps-main { justify-content: flex-end; }
+#stage[data-phase="combat"] .ps-arena { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; box-shadow: none; z-index: 0; box-sizing: border-box;
+	display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 118px 110px 356px; }
+/* (what floats on the scene) */
+#stage .ps-hud, #stage[data-phase="combat"] .ps-hand, #stage[data-phase="combat"] .ps-cbar, #stage .ps-replay-bar { position: relative; z-index: 1; }   /* (anything left in the page's flow would lie UNDER the arena now: a replay's bar could not be pressed) */
+#stage[data-phase="combat"] .ps-hud { background: rgba(12, 14, 20, .72); }
+#stage[data-phase="combat"] .ps-log { display: none; }
+#stage .ps-loglist { display: flex; flex-direction: column; gap: 4px; font-size: 19px; text-align: left; max-height: 520px; overflow: auto; }
+/* (the fighters, half as large again, on a wider platform and shadow) */
+#stage[data-phase="combat"] .ps-arena .ps-unit { width: 250px; }
+#stage[data-phase="combat"] .ps-arena .ps-mon, #stage[data-phase="combat"] .ps-arena .side-you .ps-mon { height: 200px; }
+#stage[data-phase="combat"] .ps-arena .ps-uspr { width: 192px; height: 192px; }
+#stage[data-phase="combat"] .ps-arena .ps-platform { width: 236px; height: 58px; margin-left: -118px; bottom: -14px; }
+#stage[data-phase="combat"] .ps-arena .ps-shadow { width: 132px; height: 24px; margin-left: -66px; }
+#stage[data-phase="combat"] .ps-arena .ps-side { gap: 14px; }
+#stage[data-phase="combat"] .ps-arena .ps-side.foes { margin-bottom: 26px; }
+/* (the plate over each: its name, its health, its orbs. Its types and its item are their signs alone until it is pointed
+    at, chosen or focused, when their names come back. Conditions stay written: a fight is played by them.) */
+#stage[data-phase="combat"] .ps-arena .ps-plate { width: 206px; align-self: center; padding: 4px 8px 5px; }
+#stage[data-phase="combat"] .ps-arena .ps-utypes .ps-type { font-size: 0; padding: 2px 3px; line-height: 0; }
+#stage[data-phase="combat"] .ps-arena .ps-utypes .ps-ticon { margin: 0; vertical-align: middle; }
+#stage[data-phase="combat"] .ps-arena .ps-uitem { font-size: 0; line-height: 0; }
+#stage[data-phase="combat"] .ps-arena .ps-uitem .ps-nicon { margin: 2px 0 0; }
+#stage[data-phase="combat"] .ps-arena .ps-unit:hover .ps-utypes .ps-type, #stage[data-phase="combat"] .ps-arena .ps-unit.sel .ps-utypes .ps-type, #stage[data-phase="combat"] .ps-arena .ps-unit:focus-within .ps-utypes .ps-type { font-size: 15px; padding: 1px 6px; line-height: 1.15; }
+#stage[data-phase="combat"] .ps-arena .ps-unit:hover .ps-utypes .ps-ticon, #stage[data-phase="combat"] .ps-arena .ps-unit.sel .ps-utypes .ps-ticon, #stage[data-phase="combat"] .ps-arena .ps-unit:focus-within .ps-utypes .ps-ticon { margin: -2px 3px -2px -2px; vertical-align: -3px; }
+#stage[data-phase="combat"] .ps-arena .ps-unit:hover .ps-uitem, #stage[data-phase="combat"] .ps-arena .ps-unit.sel .ps-uitem, #stage[data-phase="combat"] .ps-arena .ps-unit:focus-within .ps-uitem { font-size: 15px; line-height: 1.15; }
+/* (the place's name and the weather's and terrain's plates sit under the top bar now, not under the arena's old edge) */
+#stage[data-phase="combat"] .ps-arena .ps-who { top: 112px; }
+#stage[data-phase="combat"] .ps-arena .ps-wplate, #stage[data-phase="combat"] .ps-arena .ps-tplate { top: 148px; }
+#stage[data-phase="combat"] .ps-arena.has-weather .ps-tplate { top: 180px; }
+/* (the phone's tall screen: the enemy above, your Pokemon below, between the top bar and the hand) */
+#stage.portrait[data-phase="combat"] .ps-arena { flex-direction: column-reverse; justify-content: space-around; align-items: center; padding: 236px 10px 372px; }
+#stage.portrait[data-phase="combat"] .ps-arena .ps-side.foes { margin-bottom: 0; }
+#stage.portrait[data-phase="combat"] .ps-arena .ps-unit { width: 230px; }
+#stage.portrait[data-phase="combat"] .ps-arena .ps-who { top: 196px; }
+#stage.portrait[data-phase="combat"] .ps-arena .ps-wplate, #stage.portrait[data-phase="combat"] .ps-arena .ps-tplate { top: 232px; }
+#stage.portrait[data-phase="combat"] .ps-arena.has-weather .ps-tplate { top: 264px; }
+
+/* ================================================================ P2: THE HAND IS A FAN
+   (Plans/POKESPIRE_POLISH_PLAN.md; owner, 2026-12-14: "Fan, select then play", then "Start building P2").
+   The hand was a flat row of small cards. Its cards are larger now, overlap along the bottom edge and lean outward
+   from the middle; the one pointed at, focused or picked by a finger stands up straight, lifts and grows, over the rest.
+   main.js gives each card --o (its place: 0 in the middle) and the hand --ov (how much its cards overlap to fit). */
+#stage[data-phase="combat"] .ps-hand.fan { position: absolute; left: 0; right: 0; bottom: -46px; z-index: 2; display: flex; flex-wrap: nowrap; gap: 0; justify-content: center; align-items: flex-end; width: auto; pointer-events: none; }
+#stage[data-phase="combat"] .ps-hand.fan .pc-card { --cw: var(--hcw); }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn { pointer-events: auto; position: relative; margin-left: calc(var(--hcw) * var(--ov) * -1); transform-origin: 50% 130%;
+	transform: translateY(calc(var(--o) * var(--o) * var(--drop))) rotate(calc(var(--o) * var(--rot))); }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:first-child { margin-left: 0; }
+/* (the card's PLACE in the fan never moves: its face lifts out of it. Moving the place would slide it from under the
+    pointer as it straightened, and it would drop and rise over and over. translate / rotate / scale are their own
+    properties, so the face's lean toward the pointer (its transform) still plays on top.) */
+#stage[data-phase="combat"] .ps-hand.fan .pc-card { transform-origin: 50% 100%; transition: translate .12s steps(3), rotate .12s steps(3), scale .12s steps(3); }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled), #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked { z-index: 40 !important; }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled) .pc-card, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible .pc-card, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card {
+	translate: 0 -96px; rotate: calc(var(--o) * var(--rot) * -1); scale: 1.2; }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card { box-shadow: 0 0 0 4px var(--rg3); }
+/* (a replay's bar lies along the bottom: the fan and the piles stand on it, and it stays on top) */
+#stage[data-phase="combat"] .ps-replay-bar { z-index: 6; }
+#stage[data-phase="combat"]:has(> .ps-replay-bar) .ps-hand.fan { bottom: 18px; }
+#stage[data-phase="combat"]:has(> .ps-replay-bar) .ps-cbar { bottom: 76px; }
+#stage.portrait[data-phase="combat"]:has(> .ps-replay-bar) .ps-hand.fan { bottom: 250px; }
+#stage.portrait[data-phase="combat"]:has(> .ps-replay-bar) .ps-cbar { bottom: 130px; }
+/* (the piles go to the bottom left and Log and End turn to the bottom right, with the fan between them) */
+#stage[data-phase="combat"] .ps-cbar { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; width: auto; padding: 0 18px; justify-content: flex-start; pointer-events: none; }
+#stage[data-phase="combat"] .ps-cbar > * { pointer-events: auto; }
+#stage[data-phase="combat"] .ps-cbar .ps-piles { margin-right: auto; }
+/* (with the hand along the bottom edge the Pokemon stand on the scene's floor, lower than before) */
+#stage[data-phase="combat"] .ps-arena { padding-bottom: 268px; }
+/* (the phone's narrow screen: the fan above a row of the piles and the buttons) */
+#stage.portrait[data-phase="combat"] .ps-hand.fan { bottom: 128px; }
+#stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled) .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card { translate: 0 -40px; scale: 1.3; }
+#stage.portrait[data-phase="combat"] .ps-arena { padding-bottom: 372px; }
