@@ -329,8 +329,9 @@ def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), acc
             here, above = grid[y_][x_], grid[y_ - 1][x_]
             if not here or not above:
                 continue
-            # (hair or a hat throws a shadow on the skin just under it)
-            if here[0] in 'sS' and above[1] == 'over':
+            # (hair or a hat throws a shadow on the skin just under it, on the side away from the light: all the way
+            #  across, it greyed the whole forehead)
+            if here[0] in 'sS' and above[1] == 'over' and x_ >= 8:
                 grid[y_][x_] = ('h', here[1])
             # (and the chin on the top of the chest)
             elif here[0] in 'tT' and here[1] == 'body' and above[0] in 'sSh' and above[1] == 'body' and 4 <= x_ <= 11:
