@@ -65,8 +65,15 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 		const mainSrc = fs.readFileSync(path.join(ROOT, 'pokespire/js/main.js'), 'utf8'), kinds = ['fight', 'elite', 'rest', 'shop', 'event', 'treasure', 'grass', 'gym', 'e4', 'champion', 'story'];
 		const files = fs.readdirSync(path.join(ROOT, 'pokespire/icons')).filter((n) => n.endsWith('.png')).sort();
 		const badIcon = kinds.filter((k) => { const p = path.join(ROOT, 'pokespire/icons', 'node_' + k + '.png'); if (!fs.existsSync(p)) return true; const b = fs.readFileSync(p); return b.readUInt32BE(16) !== 16 || b.readUInt32BE(20) !== 16 || !(b[25] === 6 || b.includes('tRNS')) || b.length > 600; });
-		A(badIcon.length === 0 && files.join() === kinds.map((k) => 'node_' + k + '.png').sort().join() && kinds.every((k) => new RegExp('\\b' + k + ": '").test(mainSrc)), 'each of the 11 kinds of node has a 16 x 16 pixel icon with a clear background, and there is no icon for a kind that is not', { badIcon, files });
+		A(badIcon.length === 0 && files.filter((n) => /^node_/.test(n)).join() === kinds.map((k) => 'node_' + k + '.png').sort().join() && kinds.every((k) => new RegExp('\\b' + k + ": '").test(mainSrc)), 'each of the 11 kinds of node has a 16 x 16 pixel icon with a clear background, and there is no icon for a kind that is not', { badIcon, files });
 		A(!/[\u{1F300}-\u{1FAFF}\u2694\u2795\u2753\u26A1]/u.test((/const NODE = \{[^;]*;/.exec(mainSrc) || [''])[0]), 'the node table holds no emoji any more');
+		// (the page's other icons: a fight's plates, the shop, rewards, the weather and terrain plates)
+		const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2B54}\u{2B56}-\u{2BFF}]/u, fxSrc = fs.readFileSync(path.join(ROOT, 'pokespire/js/movefx.js'), 'utf8');
+		const ui = files.filter((n) => /^ui_/.test(n)).map((n) => n.slice(3, -4)), used = [...new Set([...mainSrc.matchAll(/uiIcon\('([a-z]+)'/g)].map((m) => m[1]).concat([...mainSrc.matchAll(/uiIcon\(([^)]*\?[^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/'([a-z]+)'(?= *:| *\)|$)|\? '([a-z]+)'/g)].map((x) => x[1] || x[2]))).concat([...fxSrc.matchAll(/icon: 'ui_([a-z]+)'/g)].map((m) => m[1])))];
+		const badUi = ui.filter((k) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/icons', 'ui_' + k + '.png')); return b.readUInt32BE(16) !== 16 || b.readUInt32BE(20) !== 16 || !(b[25] === 6 || b.includes('tRNS')) || b.length > 600; });
+		A(ui.length === 16 && badUi.length === 0 && files.length === 27 && used.every((k) => ui.includes(k)) && ui.every((k) => used.includes(k)), 'the page has 16 more pixel icons (16 x 16, clear behind), each is used, and none is asked for that is not there', { badUi, missing: used.filter((k) => !ui.includes(k)), unused: ui.filter((k) => !used.includes(k)) });
+		A(!EMOJI.test(mainSrc.replace(/\/\/[^\n]*/g, '').replace(/★/g, '')) && [...fxSrc.matchAll(/icon: '([^']*)'/g)].every((m) => fs.existsSync(path.join(ROOT, 'pokespire/icons', m[1] + '.png'))) && [...fxSrc.matchAll(/icon: '([^']*)'/g)].length === 9, 'no emoji is left in the page\'s code, and each of the 5 weathers and 4 terrains names an icon that exists');
+		A(/class="ps-nicon ps-ui"[^>]*ui_rain\.png/.test(Fx.weatherHTML ? Fx.weatherHTML('rain', 3) : fxSrc) || /plateIcon\(W\.icon\)/.test(fxSrc), 'a weather\'s plate draws its icon as pixel art');
 	}
 	// ---- the trainers: the game's OWN sprites, and only those
 	const bad = [], notIn = [];
@@ -223,6 +230,8 @@ try {
 		A(ic.n > 10 && ic.bare === 0 && ic.emoji === 0 && ic.kinds >= 3 && ic.loaded === ic.kinds && ic.sizes.every((z) => z === '32x32' || z === '48x48') && ic.px.join() === 'pixelated' && ic.pe.join() === 'none', `[${name}] every node on the map shows a pixel icon (or its Gym's badge), no emoji: each loads as 16 x 16, is shown at a whole multiple with square pixels, and is never in a tap's way`, ic);
 		A(ic.legend >= 3 && ic.legend >= ic.kinds, `[${name}] the legend under the map names each kind beside its icon`, ic);
 		A(!ic.legendEmoji && ic.legendFits && /Wild Pokémon/.test(ic.text), `[${name}] and holds no emoji, and fits`, ic);
+		// ---- the screens off the map: a pixel icon in each heading and plate, no emoji
+		const EM = '[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B00}-\\u{2B54}\\u{2B56}-\\u{2BFF}]';
 		// ---- into a fight
 		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat'), 8000), `[${name}] a fight begins`);
