@@ -27,6 +27,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SHEET = '12Q740cV8ZELmOIAugUmjp2mAscBjWrmmuJEJGmDLOOI';
 const TABS = { starters: 1329886457, gen3: 390341559 };
 const OUT = path.join(ROOT, 'rainbowpets/js/pets.js');
+// Slips of the keyboard in the sheet's descriptions, put right as they are read (the sheet is the maker's and is not
+// ours to edit): [as typed, as meant]. Add to this when a new one turns up; the generator says which it used.
+const TYPOS = [['raound', 'around']];
+const spelledUsed = new Set();
+const spelled = (t) => TYPOS.reduce((x, [bad, good]) => (x.includes(bad) ? (spelledUsed.add(bad + ' -> ' + good), x.split(bad).join(good)) : x), t);
 
 // What the printed Starter cards say (the maker's card images, read 2026-12-08): power name -> [type, banner, text].
 export const CARDS = {
@@ -209,10 +214,10 @@ function petOf(r, L) {
 		if (pr.blurb && !p.blurb) p.blurb = pr.blurb;
 		return p;
 	}
-	if (clean(at(r, a.desc))) p.blurb = clean(at(r, a.desc));
+	if (clean(at(r, a.desc))) p.blurb = spelled(clean(at(r, a.desc)));
 	if (b && clean(at(r, b.name))) {
 		const alt = { name: clean(at(r, b.name)), c: [at(r, b.c1).trim(), at(r, b.c2).trim()], powers: powersOf(r, b, clean(at(r, b.name))) };
-		if (clean(at(r, b.desc))) alt.blurb = clean(at(r, b.desc));
+		if (clean(at(r, b.desc))) alt.blurb = spelled(clean(at(r, b.desc)));
 		if (alt.powers.length && alt.powers.every((x) => x.since)) alt.since = Math.min(...alt.powers.map((x) => x.since));   // (a second form that came with its powers)
 		p.alt = alt;
 	}
@@ -278,6 +283,7 @@ if (isMain) {
 	const text = petsJs(pets), old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
 	const all = pets.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
 	const fromSheet = all.filter((x) => !x.assumed).length, partly = all.filter((x) => x.assumed && x.assumed.length === 1).length;
+	for (const t of spelledUsed) console.log('note: spelling put right in a description: ' + t);
 	console.log(`${pets.length} pets; ${pets.filter((p) => p.powers).length} with powers; ${all.length} powers: ${fromSheet} banner + type from the sheet, ${partly} one of them, ${all.length - fromSheet - partly} assumed`);
 	for (const n of notes) console.log('note: ' + n);
 	if (process.argv.includes('--check')) console.log(text === old ? 'pets.js is up to date' : 'pets.js would change');
