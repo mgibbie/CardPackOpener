@@ -21,7 +21,7 @@ import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf
 import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf } from './scenery.js';
-import { startCardPaint } from './cardpaint.js';
+import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -385,7 +385,32 @@ const FX = new FxLayer();
 const SCENE = new SceneLayer();
 // G2: every card on the page gets its pixel picture; the ones in your hand are alive (pokespire/js/cardpaint.js).
 const CARDPAINT = startCardPaint({ find: (id) => CARD.get(id) || null, alive: (cv) => !!cv.closest('.ps-hand') });
-{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
+const CARDTILT = startCardTilt();
+// (G2, part 2: a card that is played flies from the hand to the arena, shrinking, leaving squares of its type's colour)
+const FLOWN = [];   // (the last cards flown: their ids; the tests read it)
+let flyFrom = null;   // (the hand card just pressed: { id, rect, node }, taken before the hand is drawn again)
+function flyCard() {
+	const f = flyFrom; flyFrom = null;
+	if (!f || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+	const arena = document.querySelector('.ps-arena'); if (!arena || !f.rect.width) return;
+	const ar = arena.getBoundingClientRect(), wrap = document.createElement('div'), card = f.node.cloneNode(true);
+	// (the copy keeps the picture the card was showing: a copied canvas is blank until it is drawn on)
+	const src = f.node.querySelector('canvas.ps-pix'), dst = card.querySelector('canvas.ps-pix');
+	if (src && dst && dst.getContext) { try { dst.getContext('2d').drawImage(src, 0, 0); dst.classList.add('on'); dst.classList.remove('ps-pix'); dst.classList.add('ps-pix-copy'); } catch (e) { /* its old drawing shows */ } }
+	card.classList.remove('tilt'); card.style.cssText = card.style.cssText.replace(/--r[xy][^;]*;?|--f[xy][^;]*;?/g, '');
+	wrap.className = 'ps-fly'; wrap.dataset.card = f.id;
+	wrap.style.transform = `translate(${Math.round(f.rect.left)}px, ${Math.round(f.rect.top)}px)`;
+	card.style.setProperty('--cw', f.rect.width + 'px');
+	const dx = ar.left + ar.width / 2 - (f.rect.left + f.rect.width / 2), dy = ar.top + ar.height * 0.5 - (f.rect.top + f.rect.height * 0.6);
+	card.style.setProperty('--dx', Math.round(dx) + 'px'); card.style.setProperty('--dy', Math.round(dy) + 'px');
+	wrap.appendChild(card);
+	const sq = Math.max(4, Math.round(f.rect.width / 16));
+	for (let i = 0; i < 7; i++) { const b = document.createElement('i'), k = (i + 1) / 8; b.style.cssText = `--sq:${sq}px;--bx:${((i % 3) - 1) * sq * 2};--by:${sq * 3};left:${Math.round(f.rect.width / 2 + dx * k - sq / 2)}px;top:${Math.round(f.rect.height * 0.6 + dy * k - sq / 2)}px;animation-delay:${(0.08 + k * 0.3).toFixed(2)}s;--t2:${card.style.getPropertyValue('--t2')};--t3:${card.style.getPropertyValue('--t3')}`; wrap.appendChild(b); }
+	document.body.appendChild(wrap);
+	FLOWN.push(f.id); if (FLOWN.length > 20) FLOWN.shift();
+	setTimeout(() => wrap.remove(), 900);
+}
+{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
 /** The last card the fight's log says was played (the log names it). */
@@ -546,7 +571,7 @@ function combatScreen(main, v, L) {
 	if (u && u.hand) {
 		u.hand.forEach((c) => {
 			const plays = (L || []).filter((a) => a.t === 'fight' && a.a.t === 'play' && a.a.u === u.uid && a.a.h === c.h);
-			hand.appendChild(cardBtn(c.id, () => playCard(u, c, plays), { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' }));
+			hand.appendChild(cardBtn(c.id, (e) => { const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard(); }, { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' }));
 		});
 		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
 	}
@@ -811,7 +836,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

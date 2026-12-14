@@ -59,6 +59,14 @@ const { CARD } = await import('../../pokespire/js/combat.js');
 	const css = fs.readFileSync(path.join(ROOT, 'pokespire/css/card.css'), 'utf8'), src = fs.readFileSync(path.join(ROOT, 'pokespire/js/cardpix.js'), 'utf8');
 	A(/\.pc-art \.ps-pix \{[^}]*display: none;[^}]*image-rendering: pixelated/.test(css) && /\.pc-art \.ps-pix\.on \{ display: block; \}/.test(css), 'the canvas shows only once painted (until then the old drawing does), with square pixels');
 	A(!/\bMath\.random\b|Date\.now|document\.|window\./.test(src) && !/from '\.\/(combat|run)\.js'/.test(src), 'the painter leaves nothing to chance or the clock, touches no page and no fight');
+	// ---- part 2: the frame, by what a card costs
+	const T = (cost) => Art.tierOf({ cost });
+	A(T(0) === 1 && T(1) === 1 && T(2) === 2 && T(3) === 3 && T(4) === 3 && T(null) === 1 && T('X') === 1 && all.every((c) => [1, 2, 3].includes(Art.tierOf(c)) && (Art.tierOf(c) === 3) === Art.isFoil(c)), 'a card\'s frame is 1, 2 or 3 by what it costs (3 exactly when it is foil), for every card');
+	const tiers = [1, 2, 3].map((t) => all.filter((c) => Art.tierOf(c) === t).length);
+	A(tiers.every((n) => n > 20) && tiers[0] > tiers[2], 'all three frames are in use, the plain one most', tiers);
+	A(/class="pc-card k-attack tr-1"/.test(Art.cardHTML(CARD.get('tackle'))) && / foil tr-3"/.test(Art.cardHTML(all.find((c) => Art.isFoil(c) && !c.exhaust))) && / tr-2"/.test(Art.cardHTML(all.find((c) => c.cost === 2 && !c.exhaust))), 'a card\'s HTML says which frame it wears');
+	A(/\.pc-card::before \{[^}]*clip-path: var\(--clip\)/.test(css) && /\.pc-card::after \{[^}]*clip-path: var\(--clip\)[^}]*translateY/.test(css) && /\.pc-card \{ --u:[^}]*border-radius: 0/.test(css) && /\.pc-card\.tr-2::before/.test(css) && /\.pc-card\.tr-3::before/.test(css), 'the frame is cut to stepped corners with a hard shadow of the same shape, and frames 2 and 3 are drawn their own way');
+	A(/\.pc-card\.foil \.pc-sheen \{[^}]*repeating-linear-gradient[^}]*steps\(12\)/.test(css) && /ps-fly-card \.46s steps\(9\)/.test(css) && /prefers-reduced-motion: reduce\) \{[^@]*\.ps-fly \{ display: none; \}/.test(css), 'the foil is hard bands moving in steps, a played card flies in steps, and "reduce motion" stops both');
 }
 
 // ---------------------------------------------------------------- the page
@@ -123,6 +131,30 @@ try {
 		await page.evaluate(() => window.__pokespire.redraw());
 		A(await waitFor(async () => { const s = await cards(); return s.alive >= 3 && s.running; }, 4000), `[${name}] back in the fight the hand is alive again`);
 
+		// ---- part 2: the frame each card wears, cut to stepped corners
+		const fr = await page.evaluate(() => [...document.querySelectorAll('.ps-hand .pc-card')].map((c) => { const b = getComputedStyle(c, '::before'), a = getComputedStyle(c, '::after'), st = getComputedStyle(c); return { tier: (/tr-(\d)/.exec(c.className) || [])[1], clip: /polygon/.test(b.clipPath), shadow: /polygon/.test(a.clipPath) && a.transform !== 'none', radius: st.borderTopLeftRadius, own: st.boxShadow, inner: /polygon/.test(getComputedStyle(c.querySelector('.pc-inner')).clipPath), gem: /polygon/.test(getComputedStyle(c.querySelector('.pc-cost')).clipPath) }; }));
+		A(fr.length >= 3 && fr.every((c) => ['1', '2', '3'].includes(c.tier) && c.clip && c.shadow && c.radius === '0px' && c.own === 'none' && c.inner && c.gem), `[${name}] every card in the hand wears a pixel frame: stepped corners, a hard shadow of the same shape, an eight-sided gem`, fr[0]);
+		if (name === 'desktop') {
+			// ---- the tilt: a card under the pointer leans toward it, in steps; leaving it, it straightens
+			const box = await page.evaluate(() => { const r = document.querySelector('.ps-hand .pc-card').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+			await page.mouse.move(box.x + box.w * 0.85, box.y + box.h * 0.2);
+			await sleep(200);
+			const lean = await page.evaluate(() => { const c = document.querySelector('.ps-hand .pc-card'); return { cls: c.className, rx: c.style.getPropertyValue('--rx'), ry: c.style.getPropertyValue('--ry'), tr: getComputedStyle(c).transform, t: window.__pokespire.tilt() }; });
+			A(/tilt/.test(lean.cls) && /^-?\d+deg$/.test(lean.rx) && /^-?\d+deg$/.test(lean.ry) && parseInt(lean.ry, 10) > 0 && parseInt(lean.rx, 10) > 0 && parseInt(lean.ry, 10) % 2 === 0 && lean.tr !== 'none' && lean.t.moves >= 1 && !!lean.t.on, `[${name}] a card under the pointer leans toward it, in whole steps of 2 degrees`, lean);
+			await page.mouse.move(4, 4);
+			await sleep(150);
+			A(await page.evaluate(() => { const c = document.querySelector('.ps-hand .pc-card'); return !/tilt/.test(c.className) && !c.style.getPropertyValue('--rx') && window.__pokespire.tilt().on === null && document.querySelectorAll('.pc-card.tilt').length === 0; }), `[${name}] off the card, it straightens and nothing is left leaning`);
+		}
+		// ---- the flight: a card that is played leaves the hand for the arena
+		const fly = await page.evaluate(() => { const Q = window.__pokespire, btns = [...document.querySelectorAll('.ps-hand .ps-cardbtn:not(:disabled)')]; const b = btns[0]; if (!b) return null; const id = b.querySelector('.pc-card').dataset.card, n0 = Q.flown().length, hp = JSON.stringify(Q.view().combat.units.map((u) => [u.uid, u.hp, u.block])); b.click(); const w = document.querySelector('.ps-fly'), chose = !!document.querySelector('.b-target'); if (!w) return { id, chose, flown: Q.flown().length - n0 }; const c = w.querySelector('.pc-card'), cv = c.querySelector('canvas'), d = cv && cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let lit = 0; if (d) for (let i = 3; i < d.length; i += 4) if (d[i]) lit++; return { id, chose, flown: Q.flown().length - n0, last: Q.flown().slice(-1)[0], card: w.dataset.card, bits: w.querySelectorAll(':scope > i').length, anim: getComputedStyle(c).animationName, pe: getComputedStyle(w).pointerEvents, dx: c.style.getPropertyValue('--dx'), dy: c.style.getPropertyValue('--dy'), lit, total: cv ? cv.width * cv.height : 0, changed: JSON.stringify(Q.view().combat ? Q.view().combat.units.map((u) => [u.uid, u.hp, u.block]) : []) !== hp, inHand: document.querySelectorAll('.ps-hand canvas.ps-pix-copy').length }; });
+		if (fly && !fly.chose) {
+			A(fly.flown === 1 && fly.last === fly.id && fly.card === fly.id && fly.bits === 7 && fly.anim === 'ps-fly-card' && fly.pe === 'none' && /^-?\d+px$/.test(fly.dx) && /^-\d+px$/.test(fly.dy) && fly.lit === fly.total && fly.total === 80 * 48 && fly.inHand === 0, `[${name}] playing ${fly.id}: a copy of the card, still showing its picture, flies up to the arena with 7 squares behind it, and takes no tap`, fly);
+			await shot('3_fly');
+			A(await waitFor(() => page.evaluate(() => !document.querySelector('.ps-fly')), 2500), `[${name}] and then it is gone from the page`);
+		} else A(true, `[${name}] (the first card needed a target chosen, so it did not fly)`);
+		await page.evaluate(() => window.__pokespire.redraw());
+		await waitFor(async () => (await cards()).alive >= 1, 3000);
+
 		// ---- nothing is in a tap's way, and a card can still be played
 		A(await page.evaluate(() => { const Q = window.__pokespire, bad = [...document.querySelectorAll('.ps-hand canvas.ps-pix')].filter((c) => { const b = c.closest('button, .ps-cardbtn, .pc-card'); return !b; }); return bad.length === 0 && Q.legal().some((a) => a.t === 'fight' && a.a.t === 'play') && document.documentElement.scrollWidth <= innerWidth + 1; }), `[${name}] every picture is inside its card, a card can still be played, and nothing spills off the screen`);
 
@@ -135,7 +167,15 @@ try {
 		A(t1.still && !t1.running && t1.alive === 0 && t1.ticks === t0.ticks && m0.every((c, k) => c.sum === m1[k].sum && c.clear === 0) && await page.evaluate(() => [...document.querySelectorAll('.ps-hand canvas.ps-pix')].every((c) => !c.dataset.frame || c.dataset.frame === '0')), `[${name}] with "reduce motion" every card is painted and holds its first frame; no timer runs`, [t0.ticks, t1.ticks]);
 		await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 		await sleep(300);
-		A(await waitFor(async () => { const s = await cards(); return !s.still && s.running; }, 3000), `[${name}] turned back off, the hand is alive again`);
+		// (and a card played with motion reduced does not fly)
+		await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+		await sleep(200);
+		const noFly = await page.evaluate(() => { const Q = window.__pokespire, b = document.querySelector('.ps-hand .ps-cardbtn:not(:disabled)'); if (!b) return null; const n0 = Q.flown().length; b.click(); return { flown: Q.flown().length - n0, fly: !!document.querySelector('.ps-fly'), tilt: Q.tilt().still }; });
+		A(!noFly || (noFly.flown === 0 && !noFly.fly && noFly.tilt), `[${name}] with "reduce motion" a played card does not fly, and no card leans`, noFly);
+		await page.evaluate(() => { const c = document.querySelector('.b-back, .ps-modal .grey'); if (c) c.click(); window.__pokespire.redraw(); });
+		await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+		await sleep(300);
+		A(await waitFor(async () => { const s = await cards(); return !s.still && (s.running || s.alive === 0); }, 3000), `[${name}] turned back off, the hand is alive again`);
 		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
 		await page.close();
 	}
