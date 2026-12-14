@@ -136,6 +136,13 @@ under the pointer); a finger picks with its first tap and plays with its second,
 a mouse, key or pad plays at once; the piles are bottom left, Log and End turn bottom right. Shortfalls: on a phone a
 picked card covers most of its right-hand neighbour; a card is not dragged to a target. Not judged by the owner yet.
 
+P4 (2026-12-14, on "Start building P4": `pokespire/js/titleart.js`, `pokespire/css/pixelui.css`,
+`overworld/tests/pokespire_title_test.mjs`). As built: an outdoor land, chosen afresh each visit with its own hour, lies
+behind the title at full strength (`?titleland=<land>[:hour]` pins it); the name is drawn on an 82 by 19 grid in letters
+of its own that step up to the middle, gold on a dark edge, with a shine that crosses and rests (held on Still); the
+buttons are a column of pixel plates with a marker that hops beside the one pointed at or focused. Shortfalls: the land
+drifts no faster than behind any other menu; no Pokémon or figure stands in the title's scene. Not judged by the owner yet.
+
 ## 7. What this cannot do
 
 - **It will not look hand-painted.** The standard is drawn by illustrators and animated bone by bone. Pokespire is
