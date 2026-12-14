@@ -630,3 +630,16 @@ img.rp-shape { object-fit: contain; user-select: none; -webkit-user-drag: none; 
 .rp-title { line-height: 0; text-shadow: none; }
 .rp-title img { display: block; height: 40px; width: auto; aspect-ratio: 1200 / 487; filter: drop-shadow(0 2px 0 rgba(31, 27, 46, .3)); user-select: none; -webkit-user-drag: none; }
 @media (max-width: 760px) { .rp-title img { height: 30px; } }
+
+/* ---- A PET'S CARD WEARS ITS BLEND (the maker, 2026-12-12: "Cards should change color depending on their blend").
+   --hue is the blend's color (main.js petCard): the card is tinted with it, as its border and its name tag already were.
+   When the blend changes, the color it had washes off the card and a ring of the new one spreads (.rp-blendfx). */
+.rp-pet { background: color-mix(in srgb, var(--hue, #999) 32%, var(--card)); }
+.rp-pet.is-mine { background: color-mix(in srgb, var(--hue, #999) 32%, #fffaf0); }
+html.rp-contrast .rp-pet, html.rp-contrast .rp-pet.is-mine { background: var(--card); }   /* (high contrast: black on white, the border says the blend) */
+.rp-blendfx { position: absolute; inset: -3px; border-radius: inherit; background: var(--hue-was); pointer-events: none; z-index: 3; opacity: 0; animation: rp-blendfx .7s ease-out both; }
+@keyframes rp-blendfx { 0% { opacity: .8; box-shadow: 0 0 0 0 var(--hue); } 35% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--hue) 75%, transparent); } 100% { opacity: 0; box-shadow: 0 0 0 16px transparent; } }
+/* a Pet card on its way to its new place (main.js changeLook moves it): above the others while it glides */
+.rp-pet.rp-glide { z-index: 40; filter: drop-shadow(0 10px 10px rgba(31, 27, 46, .35)); }
+@media (prefers-reduced-motion: reduce) { .rp-blendfx { display: none; } }
+html.rp-still .rp-blendfx { display: none; }
