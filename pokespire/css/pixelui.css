@@ -236,3 +236,34 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 #stage.portrait[data-phase="combat"] .ps-hand.fan { bottom: 128px; }
 #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled) .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card { translate: 0 -40px; scale: 1.3; }
 #stage.portrait[data-phase="combat"] .ps-arena { padding-bottom: 372px; }
+
+/* ================================================================ P4: A TITLE SCREEN
+   (Plans/POKESPIRE_POLISH_PLAN.md; owner, 2026-12-14: "Start building P4"). The first screen was a line of text and a
+   stack of the kit's buttons on a flat colour. Now a pixel land drifts behind it at full strength (a different one
+   each visit: main.js), the name is drawn in pixel lettering of its own (titleart.js), and the buttons are a column
+   of pixel plates with a marker that hops beside the one pointed at or focused. */
+#stage[data-phase="menu"] .ps-stagebg { opacity: 1; }
+#stage[data-phase="menu"] .ps-menu { width: min(100%, 760px); gap: 16px; }
+#stage .ps-title.art { font-size: 0; line-height: 0; text-shadow: none; position: relative; margin-bottom: 6px; }
+#stage .ps-title.art canvas { display: block; width: 738px; height: 171px; image-rendering: pixelated; }   /* (82 by 19, at 9 for 1) */
+#stage .ps-title.art .ps-sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#stage.portrait .ps-title.art canvas { width: 656px; height: 152px; }
+#stage .ps-menu.sub .ps-title.art canvas, #stage.portrait .ps-menu.sub .ps-title.art canvas { width: 328px; height: 76px; }
+/* (the lines of words stand on dark plates, so any land can lie behind them) */
+#stage .ps-menu > .ps-sub, #stage .ps-menu > .login-link { background: rgba(12, 14, 20, .8); padding: 6px 18px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+#stage .ps-menu > .ps-sub.muted { color: #dfe8ee; }
+#stage .ps-menu.sub > .ps-sub.muted { display: none; }   /* (the campaigns' list needs the room: nine plates, Back, and the lines under them) */
+/* (the plates: a hard dark edge, a hard shadow a step below, a lit line inside; a pale edge when chosen) */
+#stage .ps-menu .ps-mlist { width: 460px; max-width: 100%; gap: 24px; align-self: center; }
+#stage .ps-menu.sub .ps-mlist { width: 660px; gap: 20px; }
+#stage .ps-menu .ps-mlist .btn { position: relative; margin: 0; box-shadow: 0 0 0 4px #10131b, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+#stage .ps-menu .ps-mlist .btn.big { font-size: 32px; padding-top: 12px; padding-bottom: 12px; }
+#stage .ps-menu .ps-mlist .btn:hover:not(:disabled), #stage .ps-menu .ps-mlist .btn:focus-visible { box-shadow: 0 0 0 4px #fff6c8, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); outline: none; }
+#stage .ps-menu .ps-mlist .btn::before { content: ''; position: absolute; left: -40px; top: 50%; width: 20px; height: 28px; margin-top: -14px; background: #fff6c8; opacity: 0;
+	clip-path: polygon(0 0, 20% 0, 20% 14.3%, 40% 14.3%, 40% 28.6%, 60% 28.6%, 60% 42.9%, 100% 42.9%, 100% 57.1%, 60% 57.1%, 60% 71.4%, 40% 71.4%, 40% 85.7%, 20% 85.7%, 20% 100%, 0 100%);
+	filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .5)); pointer-events: none; }
+#stage .ps-menu .ps-mlist .btn:hover:not(:disabled)::before, #stage .ps-menu .ps-mlist .btn:focus-visible::before { opacity: 1; animation: p4-hop .6s steps(2, jump-none) infinite; }
+@keyframes p4-hop { from { transform: translateX(0); } to { transform: translateX(6px); } }
+html.q-still #stage .ps-menu .ps-mlist .btn::before { animation: none; }
+#stage.portrait .ps-menu .ps-mlist { width: 520px; }
+#stage.portrait .ps-menu.sub .ps-mlist { width: 640px; }

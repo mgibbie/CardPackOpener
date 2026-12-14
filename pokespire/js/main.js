@@ -20,7 +20,8 @@ import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeA
 import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
 import { faceHTML, nameInWho, nodeTrainer, storyHTML, vsHTML } from './story.js';
 import { FxLayer } from './particles.js';
-import { SceneLayer, hourOf } from './scenery.js';
+import { SceneLayer, hourOf, LANDS } from './scenery.js';
+import { startTitle } from './titleart.js';
 import { MapLayer } from './mapscene.js';
 import { startQuality, slowWatch, LEVEL_NAME } from './quality.js';
 import { startCardPaint, startCardTilt } from './cardpaint.js';
@@ -237,7 +238,7 @@ function render(v, L) {
 	const bn = h('div', 'ps-banner'); bn.id = 'ps-banner'; bn.hidden = true; stage.appendChild(bn);
 	// (the place behind this screen: the land of where the run is, at its hour; a meadow by day behind the menu. A fight has
 	//  its own scene in its arena, so none is drawn behind that.)
-	if (!v || v.phase !== 'combat') queueMicrotask(() => { if (stage.isConnected && !stage.querySelector('.ps-arena')) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: v.region.name + ':' + v.act + ':bg', hour: hourOf(v.floor || 0) } : { land: 'meadow', seed: 'menu', hour: 'day' }); });
+	if (!v || v.phase !== 'combat') queueMicrotask(() => { if (stage.isConnected && !stage.querySelector('.ps-arena')) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: v.region.name + ':' + v.act + ':bg', hour: hourOf(v.floor || 0) } : { land: TITLE_LAND.land, seed: 'title:' + TITLE_LAND.land, hour: TITLE_LAND.hour }); });
 	if (!v) { if (MODE === 'normal') menuScreen(); else stage.appendChild(h('div', 'ps-wait', MODE === 'spectate' ? 'Waiting for ' + esc(SPECTATE) + '…' : 'Loading…')); banner(); if (pad) pad.refresh(true); return; }
 	stage.appendChild(hud(v, L));
 	const main = h('div', 'ps-main ps-ph-' + v.phase);
@@ -338,8 +339,12 @@ function soundButtons(box, col) {
 	box.appendChild(btn(qualityWords(), col + ' wide b-quality', (e) => { QUALITY.next(); e.currentTarget.textContent = qualityWords(); }, { title: 'Full: everything moves. Lighter: the same look with less in motion. Still: nothing moves.' }));
 }
 function menuScreen() {
-	const box = h('div', 'ps-menu');
-	box.appendChild(h('div', 'ps-title', 'Pokespire'));
+	const box = h('div', 'ps-menu' + (UI.menu === 'main' ? '' : ' sub'));
+	// (P4: the name is drawn, in pixel lettering of its own; its words stay in the page for a reader)
+	const title = h('div', 'ps-title art', '<canvas aria-hidden="true"></canvas><span class="ps-sr">Pokespire</span>');
+	title.setAttribute('role', 'img'); title.setAttribute('aria-label', 'Pokespire');
+	TITLE_ART = startTitle(title.querySelector('canvas'), () => STILL());
+	box.appendChild(title);
 	box.appendChild(h('div', 'ps-sub muted', 'A Pokémon deckbuilder: climb a region\'s maps, catch a team of 3, beat its Gyms and its League.'));
 	const list = h('div', 'ps-mlist');
 	if (UI.menu === 'main') {
@@ -461,6 +466,16 @@ const SCENE = new SceneLayer();
 // The PLACE behind every screen that is not a fight (owner, 2026-12-14: "look for areas with the least amount of polish":
 // the menu, the starters, a Pokémon Center, a Mart, an event, tall grass, a reward and the end were a heading and buttons
 // on a flat colour). The land you are in is drawn behind them, dimmed: the same scene its fights are fought in.
+// (P4: the title's land: a different one each visit, out of doors, at its own hour. ?titleland=<land>[:hour] pins it.)
+let TITLE_ART = null;
+const TITLE_LAND = (() => {
+	const out = ['meadow', 'forest', 'coast', 'mountain', 'desert', 'autumn', 'rainforest', 'tropical', 'marsh', 'snow', 'lake', 'volcano'].filter((l) => LANDS.includes(l));
+	let asked = ''; try { asked = new URLSearchParams(location.search).get('titleland') || ''; } catch { /* no page */ }
+	const [al, ah] = asked.split(':');
+	const land = LANDS.includes(al) ? al : out[Math.floor(Math.random() * out.length)] || 'meadow';
+	const hour = ['day', 'dusk', 'night', 'dawn'].includes(ah) ? ah : ['day', 'day', 'dusk', 'dawn', 'night'][Math.floor(Math.random() * 5)];
+	return { land, hour };
+})();
 const BACKDROP = new SceneLayer();
 if (BACKDROP.canvas) BACKDROP.canvas.className = 'ps-stagebg';
 // G2: every card on the page gets its pixel picture; the ones in your hand are alive (pokespire/js/cardpaint.js).
@@ -969,7 +984,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
