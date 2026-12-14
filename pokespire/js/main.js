@@ -404,6 +404,7 @@ function combatScreen(main, v, L) {
 	const fight = v.fight || {}, stop = stopOf(v);
 	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
 	const arena = h('div', 'ps-arena land-' + stop.land);
+	let shake = 0;   // (G1: the worst hit of this frame, 0 to 3; the arena shakes with it)
 	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
 	if (C.field && C.field.weather) arena.classList.add('has-weather');
 	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
@@ -423,7 +424,7 @@ function combatScreen(main, v, L) {
 	for (const u of C.units) {
 		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0, conds: JSON.stringify(u.conds || {}), intent: u.intent && !u.intent.asleep && !u.intent.frozen ? { id: u.intent.id, target: u.intent.target } : null };
 		const worn = u.fainted || u.gone ? [] : statusOf(u.conds);   // (stage 9: a status is worn by the Pokemon that has it)
-		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : '') + (worn.length ? ' has-st st-' + worn[0] : ''));
+		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : '') + (worn.length ? ' has-st st-' + worn[0] : '') + (!u.fainted && !u.gone && u.maxHp > 0 && u.hp > 0 && u.hp * 4 < u.maxHp ? ' low' : ''));   // (G1: under a quarter of its HP it pants)
 		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
 		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
@@ -435,7 +436,7 @@ function combatScreen(main, v, L) {
 		}
 		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
 		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">${uiIcon('bag')} ${esc(u.item)}</div>` : ''}</div>`
-			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
+			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div><div class="ps-shadow"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
 		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
 		const p = was && was.units[u.uid];
 		if (p) {
@@ -448,7 +449,11 @@ function combatScreen(main, v, L) {
 				// the move that hit: an enemy's attack aimed here (or at everyone), else your last card
 				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind === 'attack' && (x.target === u.uid || x.card.target === 'allEnemies')) : null;
 				const card = foe ? foe.card : played && played.kind === 'attack' && !(u.side === 'you' && turned) ? played : null;
-				e.classList.add('fx-hit'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg', '-' + (p.hp - u.hp)));
+				// (G1: the hit's WEIGHT is the share of its HP it took: 1 a tenth, 2 a quarter, 3 a half)
+				const share = u.maxHp > 0 ? (p.hp - u.hp) / u.maxHp : 0, weight = share >= 0.5 ? 3 : share >= 0.25 ? 2 : share >= 0.1 ? 1 : 0;
+				if (weight > shake) shake = weight;
+				e.dataset.weight = weight;
+				e.classList.add('fx-hit'); if (weight >= 2) e.classList.add('fx-heavy'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg' + (weight >= 2 ? ' w-' + weight : ''), '-' + (p.hp - u.hp)));
 				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right'); else fxSound('hurt');
 			} else if (changed && !u.fainted) {
 				// a move put on this one (a weakening, a status): shown on it
@@ -466,11 +471,12 @@ function combatScreen(main, v, L) {
 			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); }
 			if (u.side === 'you' && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && C.round > was.round) e.classList.add('fx-lunge');
-		} else if (!u.fainted) e.classList.add('fx-enter');
+		} else if (!u.fainted) { e.classList.add('fx-enter'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }
 		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') e.querySelector('.ps-plate').appendChild(btn('Hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }));
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
 	// the weather has just changed: its sign shows over the arena once
+	if (shake) { arena.classList.add('shake-' + shake); arena.dataset.shake = shake; }
 	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); }
 	// a terrain has just spread: a ring of its color over the arena, once
 	if (was && now.terrain && now.terrain !== was.terrain) { arena.insertAdjacentHTML('beforeend', fxHTML('aura', { electric: '#f7d02c', grassy: '#7ac74c', misty: '#f0a8d0', psychic: '#c77dff' }[now.terrain] || '#fff').replace('mf-self', 'mf-field')); fxSound('terrain'); }
