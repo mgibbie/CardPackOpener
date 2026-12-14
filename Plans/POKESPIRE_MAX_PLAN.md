@@ -248,6 +248,15 @@ Not done, and why it matters for judging the slice:
 - The sway is the only camera move (M4).
 - Not measured on a real phone.
 
+**No graphics chip: the 2D canvas stays (2026-12-14, fixing main's gate).** The day M0 merged, main's own gate began
+to fail `pokespire_quality_test` (30 frames a second with the processor 4 times slower fell to about 12). The gate's
+machines have no graphics chip, so the browser drew the 3D picture with the processor, which costs more than the 2D
+canvas it replaced. That is the case the safety net is for. `upgrade()` now reads what is drawing and, when its name
+says it is software (SwiftShader, llvmpipe, Microsoft Basic Render), stays on the 2D canvas and says why. A real chip,
+or one that will not give its name, goes over to 3D as before. `?stage=3d` asks for 3D anyway; the tests of the 3D
+scene use it. Lesson for later stages: a pull request's quick gate can pass by luck where the full gate on main does
+not, so check main's run after each stage merges.
+
 ## 8. What this cannot do
 
 - **It will not look like a big-budget 3D PS5 game.** No 3D Pokémon models, no realistic materials. The honest target
