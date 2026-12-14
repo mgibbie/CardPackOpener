@@ -377,7 +377,7 @@ waiver (`overworld/tests/game_rules_test.mjs`).
   a link to that move (`&t=`). The last 10 runs are kept on the device and listed in the site's replay library.
 - **Bets:** spectators may bet on a run until its second badge; becoming Champion wins.
 
-Not built yet: a campaign's story text between fights (the look is stage 6, section 9).
+A campaign's story text is stage 9 (section 12); the look is stage 6 (section 9).
 
 ## 9. Stage 6: the look (built 2026-12-13)
 
@@ -429,8 +429,8 @@ a heal glows green; new Block rings the plate; a fainted Pokémon drops away.
 - **A random region** gets its colours, its lands and its map from its name, the same every time.
 - **The page** takes the region's colours: the background, the trim of the top bar, the map and the arena.
 
-Not built yet: painted card art (the slot is there), trainer portraits for the Gym Leaders, and music (none asked
-for). Move effects and weather are stage 7 (section 10).
+Not built yet: painted card art (the slot is there) and music (none asked
+for). Move effects and weather are stage 7 (section 10); trainers' faces are stage 9 (section 12).
 
 ## 10. Stage 7: move effects and weather (built 2026-12-13)
 
@@ -470,7 +470,7 @@ Its sign (a sun, a cloud, a snowflake, gusts) shows once over the arena as it st
 With the device's "reduce motion" setting, an effect shows still for a moment and the weather keeps its cast and plate
 but nothing falls.
 
-Not built yet: a different effect for each single move (they are by figure, 34 of them). Sounds and terrain are stage 8
+A size by power and bits by type are stage 9 (section 12); the 34 figures are still shared. Sounds and terrain are stage 8
 (section 11).
 
 ## 11. Stage 8: fight sounds and terrain (built 2026-12-14)
@@ -504,10 +504,73 @@ the land still shows:
 - A ring of the terrain's color spreads over the arena once as it starts.
 - With "reduce motion" the terrain keeps its cast and marks but nothing moves.
 
-Not built yet: sounds made for single moves (they are by effect), volume control beyond the site's on / off, and the
-hazards (Spikes, Stealth Rock) drawn on the floor.
+Not built yet: sounds made for single moves (they are by effect). A volume and the hazards on the floor are stage 9
+(section 12).
 
-## 12. Later stages
+## 12. Stage 9: status, trainers, story, hazards and volume (built 2026-12-14)
+
+Asked which of four to build next, the owner said "All". All four are view only (nothing reads or changes a fight or a
+run), checked by `overworld/tests/pokespire_stage9_test.mjs`.
+
+**A status is worn by the Pokémon that has it** (`movefx.js` `STATUS`, `statusHTML`). It was only a word on the plate.
+
+| Status | Worn as |
+|---|---|
+| Burn | flames at its feet |
+| Poison, bad poison | bubbles rising (bad poison: more, darker, under a skull) |
+| Sleep | Zs drifting up; the Pokémon is dimmed and stops breathing |
+| Paralysis | sparks that flicker round it |
+| Freeze | a block of ice round it; the Pokémon is cast blue and stands still |
+| Confusion | stars circling over its head |
+| Leech Seed | vines and leaves at its feet |
+| Infatuation | hearts rising |
+
+- 3 are worn at most. A status settling on pops once and is heard once, at its type's pitch.
+- The plate still says the word and the turns. Weakenings (Weak, Vulnerable, Frail) stay words only.
+- Burn, poison and paralysis do not tint the Pokémon: a tint turned a blue Pokémon grey.
+
+**One move is not like another.** The 34 figures are still shared, but now:
+
+- an effect is drawn in **3 sizes** by the damage on its card (under 8, 8 to 15, 16 and over; never smaller than before);
+- **bits of the move's type** fly off where it lands (`BITS`: embers for Fire, drops for Water, leaves for Grass,
+  feathers for Flying, hearts for Fairy... one shape for each of the 18 types).
+
+A figure, a type and a size together give the attacks over 150 looks.
+
+**Trainers' faces** (`pokespire/js/story.js` `FACES`). Only the game's own sprites are used: the people who walk its
+overworld (`overworld/data/people`, `overworld/people_extra`). Nothing is newly drawn, so a trainer the game has no
+sprite of has no face and keeps a badge or an icon.
+
+| Region | Who has a face |
+|---|---|
+| Kanto | every Gym Leader, the Elite Four, the Champion, the rival, Giovanni, Team Rocket |
+| Sinnoh | every Gym Leader, the Elite Four, the Champion, the rival, Cyrus, Team Galactic |
+| Hoenn | every Gym Leader, the Champion, the rival (not the Elite Four or Archie) |
+| Johto | Jasmine, Koga, Bruno, Lance, Team Rocket |
+| Unova, Kalos, Alola, Galar, Paldea | nobody |
+
+A face shows on the trainer's map node (beside the badge or icon), beside the map with the Gym's badge (the League: its
+four and the Champion in a row), and in the fight's banner. Random regions' made-up people have none.
+
+**The story** (`story.js` `storyOf`). Each campaign tells one, a chapter for each of its 9 maps, shown beside the map,
+and its ending on the screen for a campaign won. Three lines for each region are written by hand (how it opens, what its
+villains are after, how it ends); the rest is told from the campaign's own data (the town, the Gym Leader and their
+type, the last badge won, and the rival, the villain team or its boss when they are on that map). The words are our
+own, not the games' dialogue, and call nobody he or she. Random regions tell no story.
+
+**Hazards** (`movefx.js` `HAZARD`, `hazardsHTML`). The four the engine has are drawn at the feet of the side they are
+laid on, with a plate that names them: Spikes (4 to a layer, up to 3 layers), Toxic Spikes (up to 2), Stealth Rock
+(stones hanging over the floor) and Sticky Web. A hazard being laid is heard once.
+
+**Volume.** The site's sound kit (`site/ui/sfx.js`) has a volume beside its on / off switch (`sfx.volume()`,
+`sfx.setVolume(0..1)`, kept on the device as `site_sfx_volume`). Pokespire's menu and Options have a Volume button that
+steps 100, 75, 50, 25 %, so a key, a pad and a finger all work it. The volume is the kit's, so every game that plays
+through the kit is as loud as it says; only Pokespire has the button so far.
+
+Not built yet: faces for the trainers the game has no sprite of (that needs art the owner supplies or approves), the
+story on the starter screen and before each fight, the screens (Reflect, Light Screen) and rooms drawn in the arena.
+
+## 13. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
@@ -517,4 +580,5 @@ hazards (Spikes, Stealth Rock) drawn on the floor.
 6. ~~The look~~ (stage 6, section 9).
 7. ~~Move effects and weather~~ (stage 7, section 10).
 8. ~~Fight sounds and terrain~~ (stage 8, section 11).
-9. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
+9. ~~Status on the Pokémon, trainer faces, campaign story, floor hazards and volume~~ (stage 9, section 12).
+10. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).

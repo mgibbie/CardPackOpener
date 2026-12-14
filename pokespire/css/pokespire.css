@@ -218,3 +218,18 @@ html body { background: radial-gradient(circle at 45% 32%, color-mix(in srgb, va
 .portrait .ps-arena .ps-unit { width: 190px; }
 .portrait .ps-hand .pc-card { --cw: 136px; }
 @media (prefers-reduced-motion: reduce) { .ps-uspr, .ps-mon, .ps-float, .ps-burst, .btn.ps-node.can { animation: none !important; } }
+
+/* ---- stage 9: a campaign's trainers (the game's own sprites of them: a sheet's first frame faces you) and its story */
+.ps-face { display: inline-block; flex: none; width: 32px; height: 64px; background-repeat: no-repeat; background-position: 0 0; background-size: auto 100%; image-rendering: pixelated; vertical-align: middle; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35)); }
+.ps-face.on-node { position: absolute; left: 80%; bottom: 8%; width: 24px; height: 48px; margin-left: -12px; pointer-events: none; }   /* (beside what the node shows, inside the node's own height: a node on the map's top row is not cut off) */
+.btn.ps-node.t-gym .ps-face.on-node, .btn.ps-node.t-champion .ps-face.on-node { width: 30px; height: 60px; left: 84%; }
+.ps-face.in-who { width: 18px; height: 36px; margin: -8px 8px -6px 0; }
+.ps-boss .ps-face { width: 40px; height: 80px; }
+.ps-faces { display: flex; gap: 4px; align-items: flex-end; }
+.ps-faces .ps-face { width: 28px; height: 56px; }
+.ps-faces .ps-face:last-child { width: 36px; height: 72px; margin-left: 8px; }
+.ps-story { background: rgba(0, 0, 0, .28); border-radius: 12px; padding: 8px 10px; font-size: 17px; line-height: 1.15; border-left: 4px solid var(--rg3, var(--attn)); }
+.ps-story p { margin: 3px 0 0; }
+.ps-storytitle { font-size: 21px; color: var(--rg3, var(--attn)); line-height: 1; }
+.portrait .ps-story { flex: 1 1 100%; font-size: 16px; }
+.ps-over .ps-story, .ps-head + .ps-story { max-width: 620px; margin: 0 auto; text-align: center; border-left: 0; font-size: 20px; }

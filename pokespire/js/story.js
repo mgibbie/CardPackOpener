@@ -1,0 +1,92 @@
+// pokespire/js/story.js — THE STORY A CAMPAIGN TELLS, AND ITS TRAINERS' FACES (Plans/POKESPIRE_PLAN.md, stage 9; owner,
+// 2026-12-14). VIEW ONLY: words and pictures made from a run's view. Nothing here reads or changes a run.
+//
+// The faces are the game's OWN sprites (the people who walk its overworld: overworld/data/people and
+// overworld/people_extra), never a newly drawn likeness. A trainer the game has no sprite of has no face here: their
+// node keeps its badge or its icon.
+import { CAMPAIGNS, STORY, BADGES } from './campaigns.js';
+
+const D = '/overworld/data/people/', X = '/overworld/people_extra/';
+const d = (...names) => Object.fromEntries(names.map((n) => [n, D + n.toLowerCase().replace(/[^a-z]+/g, '_').replace(/_$/, '') + '.png']));
+const s = (...names) => Object.fromEntries(names.map((n) => [n, D + 'sinnoh_' + n.toLowerCase() + '.png']));
+const x = (...names) => Object.fromEntries(names.map((n) => [n, X + n.toLowerCase() + '.png']));
+/** A campaign's people the game has a sprite of: { region: { name: the sheet's address } }. A sheet's first frame faces you. */
+export const FACES = {
+	kanto: { ...d('Brock', 'Misty', 'Lt. Surge', 'Erika', 'Koga', 'Sabrina', 'Blaine', 'Giovanni', 'Lorelei', 'Bruno', 'Agatha', 'Lance', 'Blue'), 'Team Rocket': D + 'rocket_m.png' },
+	johto: { ...d('Koga', 'Bruno', 'Lance'), ...s('Jasmine'), 'Team Rocket': D + 'rocket_m.png' },
+	hoenn: { ...x('Roxanne', 'Brawly', 'Wattson', 'Flannery', 'Norman', 'Winona', 'Wallace', 'Steven'), 'Tate & Liza': X + 'tate.png', May: D + 'rs_may.png' },
+	sinnoh: { ...s('Roark', 'Gardenia', 'Maylene', 'Fantina', 'Byron', 'Candice', 'Volkner', 'Aaron', 'Bertha', 'Flint', 'Lucian', 'Cynthia', 'Barry', 'Cyrus'), 'Crasher Wake': D + 'sinnoh_wake.png', 'Team Galactic': D + 'sinnoh_galaxy_grunt_m.png' },
+};
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** The address of a trainer's sprite sheet in a campaign, or '' (a random region's made-up people have none). */
+export function faceOf(campaign, name) { const F = campaign && FACES[campaign]; return (F && Object.prototype.hasOwnProperty.call(F, name) && F[name]) || ''; }
+/** A trainer's face as HTML (the first frame of the game's sprite of them), or '' when the game has none. */
+export function faceHTML(campaign, name, cls = '') {
+	const f = faceOf(campaign, name);
+	return f ? `<span class="ps-face${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')"></span>` : '';
+}
+/** Who stands on a map's node in a campaign (a name), or '': a Gym's leader, the League's four in their order, the Champion,
+ *  and on a story node the rival, the villain team or its boss. v: a run's view; nd: one of its map's nodes. */
+export function nodeTrainer(v, nd) {
+	const C = v && v.campaign && CAMPAIGNS[v.campaign];
+	if (!C || !nd) return '';
+	const act = v.act | 0;
+	if (nd.type === 'gym') return (C.gyms[act] || {}).name || '';
+	if (nd.type === 'champion') return C.champion.name;
+	if (nd.type === 'e4') { const rows = (v.map || []).filter((row) => row.some((n) => n.type === 'e4')).map((row) => row[0].r); return (C.e4[rows.indexOf(nd.r)] || {}).name || ''; }
+	if (nd.type === 'story') { const what = STORY[act]; return what === 'rival' ? C.rival.name : what === 'villain' ? C.villain.name : what === 'boss' ? C.villain.boss.name : ''; }
+	return '';
+}
+/** Who a fight's banner names ("Gym Leader Brock (Rock)", "Blue, your rival", "Giovanni of Team Rocket", "Team Rocket grunts"). */
+export function nameInWho(who) {
+	const w = String(who || '');
+	let m;
+	if ((m = /^Gym Leader (.+?) \(\w+\)$/.exec(w))) return m[1];
+	if ((m = /^(.+?) of the Elite Four \(\w+\)$/.exec(w))) return m[1];
+	if ((m = /^Champion (.+)$/.exec(w))) return m[1];
+	if ((m = /^(.+?), your rival$/.exec(w))) return m[1];
+	if ((m = /^(.+?) grunts$/.exec(w))) return m[1];
+	if ((m = /^(.+?) of (?!the Elite Four)(.+)$/.exec(w))) return m[1];
+	return '';
+}
+
+// ---------------------------------------------------------------- the story's words
+// Three lines of each region's own are written here (how it opens, what its villains are after, how it ends); the rest
+// is told from the campaign's data (its towns, leaders, badges, rival and villains), so a change there changes the story.
+export const TALE = {
+	kanto: { open: 'You leave Pallet Town with one Pokémon and a map of eight Gyms.', plot: 'They steal Pokémon to sell, and their boss runs a Gym on the side.', end: 'The Hall of Fame records your team. Kanto has a new Champion, and the road home is short.' },
+	johto: { open: 'New Bark Town is a windy place to start. The first Gym is three towns away.', plot: 'They say their old boss will come back if they shout loud enough over the radio.', end: 'The towers of Johto ring their bells for a new Champion.' },
+	hoenn: { open: 'The moving van has barely stopped in Littleroot Town when your journey begins.', plot: 'They want to raise the sea over the land, and they will wake something old to do it.', end: 'The sea is calm and the land is dry. Hoenn has a new Champion.' },
+	sinnoh: { open: 'Snow sits on the mountain that splits Sinnoh in two. Your road runs round it.', plot: 'Their leader talks of a new world with no spirit in it, made at the top of the mountain.', end: 'The mountain is quiet again. Sinnoh has a new Champion.' },
+	unova: { open: 'Unova is bridges and big cities. You set out from a small town at its edge.', plot: 'They preach that Pokémon should be set free, while their leader plans to be the only one who keeps any.', end: 'The bridges are lit for a new Champion of Unova.' },
+	kalos: { open: 'A letter, a starter and the long avenues of Kalos ahead of you.', plot: 'They want a beautiful world, and think it has room only for themselves.', end: 'The parade runs the whole avenue: Kalos has a new Champion.' },
+	alola: { open: 'Four islands, and a trial on every one. Your island challenge starts today.', plot: 'They gave up on their own trials, and now spoil everyone else\'s.', end: 'Alola\'s first League has its first Champion, and the festival lasts all night.' },
+	galar: { open: 'The stadium crowds of Galar are already singing. You have an endorsement and a train ticket.', plot: 'The Chairman fears the lights will go out in a thousand years, and will not wait a day to stop it.', end: 'The stadium roars for a new Champion of Galar.' },
+	paldea: { open: 'The academy sends every student out on a treasure hunt. Yours starts at the gate.', plot: 'They were pushed out of school once, and built their bases so it could not happen again.', end: 'You found your treasure: the Champion rank, and the friends who walked with you.' },
+};
+/**
+ * The story at this point of a campaign: { title, lines: [..] }, or null (a random region tells none).
+ * v: a run's view. A map (act) is a chapter: where you are going, who is in the way, and who waits at the end.
+ */
+export function storyOf(v) {
+	const C = v && v.campaign && CAMPAIGNS[v.campaign], T = C && TALE[v.campaign];
+	if (!C || !T) return null;
+	if (v.phase === 'won') return { title: 'Champion of ' + C.name, lines: [T.end] };
+	const act = v.act | 0, lines = [];
+	if (v.phase === 'starter') return { title: C.name, lines: [T.open, `Your rival, ${C.rival.name}, takes the starter that beats yours.`] };
+	if (act >= C.gyms.length) {
+		return { title: `Chapter ${C.gyms.length + 1}: the Pokémon League`, lines: [`All ${C.gyms.length} Gyms are beaten. ${C.e4.map((e) => e.name).join(', ')} stand between you and the Champion.`, `Champion ${C.champion.name} has not lost in a long time.`] };
+	}
+	const g = C.gyms[act], what = STORY[act];
+	lines.push(act === 0 ? T.open : `With the ${BADGES[v.campaign][act - 1]} won, the road leads on to ${g.town}.`);
+	if (what === 'rival') lines.push(`${C.rival.name} is on this road too, and wants a battle.`);
+	else if (what === 'villain') lines.push(`${C.villain.name} grunts block the way. ${T.plot}`);
+	else if (what === 'boss') lines.push(`${C.villain.boss.name}, who leads ${C.villain.name}, is here in person.`);
+	lines.push(`${g.name}, who trains ${g.type} types, waits at the end of it.`);
+	return { title: `Chapter ${act + 1}: ${g.town}`, lines };
+}
+/** The story as HTML for the page ('' with none). */
+export function storyHTML(v) {
+	const st = storyOf(v);
+	return st ? `<div class="ps-story"><div class="ps-storytitle">${esc(st.title)}</div>${st.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>` : '';
+}
