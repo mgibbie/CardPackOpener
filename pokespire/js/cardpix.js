@@ -64,15 +64,20 @@ export function paintCard(g, card, frame = 0) {
 	MOTIFS[type](g, r, c, f);
 	// the figure for what the move does, drawn as the fight draws it, in the type's own bits' colours
 	const fig = figureOf(card), cols = kitOf(type).cols, cx = 40, cy = 24;
-	// (a dark plate behind it, so the figure reads on any motif)
-	g.globalAlpha = 0.28; g.fillStyle = '#000000'; for (let y = -13; y <= 13; y++) { const w = R(Math.sqrt(169 - y * y) * 1.5); px(g, cx - w, cy + y, w * 2 + 1, 1); } g.globalAlpha = 1;
+	// (so the figure reads on any motif: a faint plate behind it, and the figure itself drawn twice, first as its own
+	//  dark shadow one pixel down and to the right, then in its colours)
+	g.globalAlpha = 0.16; g.fillStyle = '#000000'; for (let y = -15; y <= 15; y++) { const w = R(Math.sqrt(225 - y * y) * 1.5); px(g, cx - w, cy + y, w * 2 + 1, 1); } g.globalAlpha = 1;
+	const shade = { fillRect: (x, y, w, h) => g.fillRect(x + 1, y + 1, w, h), set fillStyle(v) { /* its shadow is one colour */ }, set globalAlpha(v) { /* and solid */ } };
+	for (const pass of [shade, g]) {
+	if (pass === shade) { g.globalAlpha = 0.8; g.fillStyle = '#0c0a10'; } else g.globalAlpha = 1;
 	if (HEADS.includes(fig)) {
 		// (a head is shown in flight, a little further each frame; a falling one comes down)
 		const fall = fig === 'bolt' || fig === 'boulder' || fig === 'starfall', k = (f + 1) / FRAMES;
-		drawHead(g, { kind: fig, x0: fall ? cx : 12, y0: fall ? 2 : cy, dir: 1, age: f, big: 1.3 }, fall ? cx : 22 + 30 * k, fall ? 8 + 22 * k : cy, cols);
+		drawHead(pass, { kind: fig, x0: fall ? cx : 12, y0: fall ? 2 : cy, dir: 1, age: f, big: 1.6 }, fall ? cx : 22 + 30 * k, fall ? 8 + 22 * k : cy, cols);
 	} else {
 		const kind = MARK_LIFE[fig] ? fig : 'impact', life = MARK_LIFE[kind];
-		drawMark(g, { kind, x: cx, y: cy, age: Math.min(life - 3, R(((f + 1) / (FRAMES + 1)) * life * 0.7)), life, big: 1.25, dir: 1 }, cols);
+		drawMark(pass, { kind, x: cx, y: cy, age: Math.min(life - 3, R(((f + 1) / (FRAMES + 1)) * life * 0.7)), life, big: 1.5, dir: 1 }, cols);
+	}
 	}
 	// sparks of light: a few of the type's brightest colour, one of them twinkling each frame
 	g.globalAlpha = 1; g.fillStyle = c[3];

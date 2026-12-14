@@ -2,7 +2,7 @@
 // 2026-12-12: "make a card for every Pokémon move & ability before we start developing the game more"). Read only.
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
 import { cardHTML } from './cardart.js';
-import { startCardPaint } from './cardpaint.js';
+import { startCardPaint, startCardTilt } from './cardpaint.js';
 
 const TYPE_HEX = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d9b100', Grass: '#7ac74c', Ice: '#68c6c3', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#c9a24b', Flying: '#a98ff3', Psychic: '#f95587', Bug: '#a6b91a', Rock: '#b6a136', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#8a8ab0', Fairy: '#d685ad' };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -39,4 +39,4 @@ draw();
 window.__pokespireGallery = { moves: MOVE_CARDS.length, abilities: ABILITY_CARDS.length };
 
 // G2: every card in the gallery gets its pixel picture (painted a few dozen a frame); none is animated here.
-{ const BY_ID = new Map(MOVE_CARDS.map((c) => [c.id, c])); for (const c of ABILITY_CARDS) if (!BY_ID.has(c.id)) BY_ID.set(c.id, { ...c, kind: 'power', type: c.type || 'Normal' }); window.__gallery = Object.assign(window.__gallery || {}, { cards: startCardPaint({ find: (id) => BY_ID.get(id) || null }) }); }
+{ const BY_ID = new Map(MOVE_CARDS.map((c) => [c.id, c])); for (const c of ABILITY_CARDS) if (!BY_ID.has(c.id)) BY_ID.set(c.id, { ...c, kind: 'power', type: c.type || 'Normal' }); window.__gallery = Object.assign(window.__gallery || {}, { cards: startCardPaint({ find: (id) => BY_ID.get(id) || null }), tilt: startCardTilt() }); }

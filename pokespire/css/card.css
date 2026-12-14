@@ -44,3 +44,78 @@
 .pc-card:hover .ps-art-fig, button:focus-visible .ps-art-fig, .pc-card.lit .ps-art-fig { animation: pc-fig 1.6s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
 @keyframes pc-fig { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .pc-sheen, .ps-art-fig { animation: none !important; } }
+
+/* ================================================================ G2, part 2: A PIXEL FRAME, REAL FOIL, AND A CARD THAT FLIES
+   (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Continue building the rest of G2"). The frame was smooth:
+   round corners, soft gradients, a blurred shadow. It is now drawn like the picture in it: stepped corners, flat bands
+   of the type's colours, a hard shadow; and three frames by what the card costs (cardart.js tierOf). */
+.pc-card { --u: .2em;
+	--clip: polygon(calc(2 * var(--u)) 0, calc(100% - 2 * var(--u)) 0, calc(100% - 2 * var(--u)) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(2 * var(--u)), 100% calc(2 * var(--u)), 100% calc(100% - 2 * var(--u)), calc(100% - var(--u)) calc(100% - 2 * var(--u)), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - 2 * var(--u)) calc(100% - var(--u)), calc(100% - 2 * var(--u)) 100%, calc(2 * var(--u)) 100%, calc(2 * var(--u)) calc(100% - var(--u)), var(--u) calc(100% - var(--u)), var(--u) calc(100% - 2 * var(--u)), 0 calc(100% - 2 * var(--u)), 0 calc(2 * var(--u)), var(--u) calc(2 * var(--u)), var(--u) var(--u), calc(2 * var(--u)) var(--u));
+	background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+/* (the frame itself, cut to stepped corners: flat bands of the type's four colours, with a light line on top and a dark one beneath) */
+.pc-card::before { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: var(--clip);
+	background:
+		linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 0 0 / 100% var(--u) no-repeat,
+		linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)) 0 100% / 100% var(--u) no-repeat,
+		linear-gradient(155deg, var(--t3) 0 9%, var(--t2) 9% 24%, var(--t1) 24% 58%, var(--t0) 58%); }
+/* (its shadow: the same shape, flat and dark, a step below) */
+.pc-card::after { content: ''; position: absolute; inset: 0; z-index: -2; clip-path: var(--clip); background: rgba(0, 0, 0, .46); transform: translateY(.32em); }
+.pc-inner { border-radius: 0; border-width: .1em; box-shadow: none; background: linear-gradient(180deg, #fbf5e4 0 50%, #f4ead0 50% 78%, #ede0bf 78%);
+	clip-path: polygon(var(--u) 0, calc(100% - var(--u)) 0, calc(100% - var(--u)) var(--u), 100% var(--u), 100% calc(100% - var(--u)), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - var(--u)) 100%, var(--u) 100%, var(--u) calc(100% - var(--u)), 0 calc(100% - var(--u)), 0 var(--u), var(--u) var(--u)); }
+.pc-head { background: linear-gradient(180deg, var(--t1) 0 52%, var(--t0) 52%); box-shadow: none; }
+.pc-art { border-radius: 0; box-shadow: 0 0 0 .08em rgba(255, 255, 255, .7); }
+.pc-kind { border-radius: 0; }
+.pc-type, .pc-cat { border-radius: 0; }
+/* (the energy gem: eight flat sides, flat bands of gold) */
+.pc-cost { border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); background: linear-gradient(160deg, #fff6b0 0 22%, #ffcf3a 22% 55%, #e08a00 55% 82%, #8a4a00 82%); border: 0; box-shadow: none; }
+.pc-cost.cheaper { background: linear-gradient(160deg, #e4ffd0 0 22%, #6fd45a 22% 60%, #1f7a2a 60%); }
+.pc-cost.dearer { background: linear-gradient(160deg, #ffd9d0 0 22%, #f0604a 22% 60%, #8a1a10 60%); }
+.pc-sheen { border-radius: 0; clip-path: var(--clip); }
+
+/* ---- the three frames. 1: plain. 2: silver studs in its corners. 3: gold studs, a gold line round it, and foil. */
+.pc-card.tr-2::before { background:
+	linear-gradient(#f4f6fb, #f4f6fb) calc(1.2 * var(--u)) calc(1.2 * var(--u)) / var(--u) var(--u) no-repeat, linear-gradient(#f4f6fb, #f4f6fb) calc(100% - 1.2 * var(--u)) calc(1.2 * var(--u)) / var(--u) var(--u) no-repeat,
+	linear-gradient(#f4f6fb, #f4f6fb) calc(1.2 * var(--u)) calc(100% - 1.2 * var(--u)) / var(--u) var(--u) no-repeat, linear-gradient(#f4f6fb, #f4f6fb) calc(100% - 1.2 * var(--u)) calc(100% - 1.2 * var(--u)) / var(--u) var(--u) no-repeat,
+	linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 0 0 / 100% var(--u) no-repeat, linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)) 0 100% / 100% var(--u) no-repeat,
+	linear-gradient(155deg, var(--t3) 0 9%, var(--t2) 9% 24%, var(--t1) 24% 58%, var(--t0) 58%); }
+.pc-card.tr-3::before { background:
+	linear-gradient(#fff2a0, #fff2a0) calc(1.2 * var(--u)) calc(1.2 * var(--u)) / var(--u) var(--u) no-repeat, linear-gradient(#fff2a0, #fff2a0) calc(100% - 1.2 * var(--u)) calc(1.2 * var(--u)) / var(--u) var(--u) no-repeat,
+	linear-gradient(#fff2a0, #fff2a0) calc(1.2 * var(--u)) calc(100% - 1.2 * var(--u)) / var(--u) var(--u) no-repeat, linear-gradient(#fff2a0, #fff2a0) calc(100% - 1.2 * var(--u)) calc(100% - 1.2 * var(--u)) / var(--u) var(--u) no-repeat,
+	linear-gradient(#f0c040, #f0c040) 0 0 / 100% var(--u) no-repeat, linear-gradient(#a87820, #a87820) 0 100% / 100% var(--u) no-repeat,
+	linear-gradient(#f0c040, #f0c040) 0 0 / var(--u) 100% no-repeat, linear-gradient(#a87820, #a87820) 100% 0 / var(--u) 100% no-repeat,
+	linear-gradient(155deg, var(--t3) 0 9%, var(--t2) 9% 24%, var(--t1) 24% 58%, var(--t0) 58%); }
+.pc-card.foil { box-shadow: none; }
+.pc-card.tr-3 .pc-inner { border-color: #6a4a10; }
+
+/* ---- real foil: hard bands of six colours across the card, moving in steps, and following the pointer when it is over the card */
+.pc-card.foil .pc-sheen { opacity: .36; mix-blend-mode: color-dodge;
+	background: repeating-linear-gradient(112deg, #ff5a78 0 .5em, #ffb040 .5em 1em, #fff070 1em 1.5em, #70f0a0 1.5em 2em, #60c0ff 2em 2.5em, #c080ff 2.5em 3em);
+	background-size: 400% 400%; animation: pc-foil 2.4s steps(12) infinite; }
+@keyframes pc-foil { 0% { background-position: 0 0; } 100% { background-position: 3.24em 0; } }
+.pc-card.foil.tilt .pc-sheen { animation: none; background-position: var(--fx, 0) var(--fy, 0); opacity: .46; }
+
+/* ---- the tilt: a card under the pointer leans toward it, in steps of 2 degrees (cardpaint.js startCardTilt sets --rx / --ry) */
+.pc-card.tilt { transform: perspective(42em) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* ---- the flight: a card that is played leaves the hand (main.js): it lifts and leans, flies to the arena shrinking, and
+        leaves squares of its type's colour behind it */
+.ps-fly { position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none; }
+.ps-fly .pc-card { position: absolute; left: 0; top: 0; animation: ps-fly-card .46s steps(9) forwards; transform-origin: 50% 60%; }
+@keyframes ps-fly-card {
+	0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+	22% { transform: translate(0, -14%) rotate(-7deg) scale(1.06); opacity: 1; }
+	100% { transform: translate(var(--dx), var(--dy)) rotate(12deg) scale(.22); opacity: .2; }
+}
+.ps-fly i { position: absolute; width: var(--sq); height: var(--sq); background: var(--t2); opacity: 0; animation: ps-fly-bit .5s steps(6) forwards; }
+.ps-fly i:nth-child(odd) { background: var(--t3); }
+@keyframes ps-fly-bit { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 20% { opacity: .95; } 100% { opacity: 0; transform: translate(calc(var(--bx) * 1px), calc(var(--by) * 1px)) scale(.3); } }
+
+/* ---- a card in the hand lifts in steps when pointed at */
+.btn.ps-cardbtn { transition: transform .12s steps(3); }
+
+@media (prefers-reduced-motion: reduce) {
+	.pc-card.foil .pc-sheen { animation: none !important; }
+	.pc-card.tilt { transform: none; }
+	.ps-fly { display: none; }
+	.btn.ps-cardbtn { transition: none; }
+}
