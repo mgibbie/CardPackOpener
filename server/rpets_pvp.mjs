@@ -69,8 +69,10 @@ export async function handleRpvp(ctx) {
 	if (body.pv !== RPVP_PROTOCOL) return json({ error: 'your game is out of date: reload', pv: RPVP_PROTOCOL }, 409);
 	const LKEY = (id) => 'rpvp:' + id, CKEY = (c) => 'rpvpcode:' + c, UKEY = (u) => 'rpvpcur:' + u;
 	const id = String(body.id || '');
-	// OWN IT TO PLAY IT (owner, 2026-12-10): a team is taken only if every Pet in it is on the painter's ACCOUNT
-	// (server/rpcol.mjs: the starters, and what their packs gave). -> what to say, or null.
+	// A team is taken only if every Pet in it is on the painter's ACCOUNT (server/rpcol.mjs). Since 2026-12-13 (owner:
+	// "No cards in rainbow pets should be locked behind the packs we should start with all cards") every account owns
+	// every Pet in the game, so this refuses nothing today; it stays as the one place a Pet would be held back.
+	// -> what to say, or null.
 	const notOwned = async (team) => { const mine = await ownedPets(store, username), gone = team.filter((p) => !mine.has(p)); return gone.length ? `${gone.map((p) => R.petById(p).name).join(', ')} ${gone.length > 1 ? 'are' : 'is'} not yours yet: Pets come in packs` : null; };
 	const member = (lb, who) => !!lb && lb.players.some((p) => p.name === who);
 	const lobbyView = (lb) => ({ id: lb.id, code: lb.code, host: lb.host, size: lb.size, cpus: lb.cpus, level: lb.level, opts: { ...lb.opts }, tag: !!lb.tag, split: lb.split === 'apart' ? 'apart' : 'together', started: !!lb.m, over: !!(lb.m && lb.m.over),

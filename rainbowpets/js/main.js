@@ -482,7 +482,7 @@ function menu() {
 	m.appendChild(btn(`Painter's Path<small>${SV.pathCleared().length} of ${SOLO.PATH.length} cleared</small>`, 'purple b-path', () => pathScreen()));
 	m.appendChild(btn(`Play Online<small>${net && net.isLoggedIn() ? '2 to 4 friends, with a code' : 'sign in (the top bar) to play friends'}</small>`, 'red b-online', () => onlineScreen()));
 	// (the studio: packs, and what they fill)
-	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.pets} of ${pr.ofPets} Pets</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile b-packs', () => packsScreen()));
+	{ const L = colNow(), pr = COL.progress(L, R.ROSTER), free = COL.freePack(L); m.appendChild(btn(`Packs<small>${free ? 'your first pack is free!' : COL.PACK_SIZE + ' cards · ' + COL.PACK_COST + ' ★'} · ${pr.cards} of ${pr.ofCards} cards</small>${free ? '<i class="rp-badge">FREE</i>' : ''}`, 'orange tile b-packs', () => packsScreen()));
 		m.appendChild(btn(`Teams<small>${teamsNow().length ? teamsNow().length + ' saved' : 'build your team of 6'}</small>`, 'green tile b-teams', () => teamsScreen()));
 		m.appendChild(btn(`Collection<small>${pr.cards} of ${pr.ofCards} cards</small>`, 'blue tile b-collection', () => collectionScreen()));
 		m.appendChild(btn('Gallery<small>every card, big</small>', 'red tile b-gallery', () => galleryScreen())); }
@@ -512,7 +512,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
-		<h3>Packs and your Pets</h3><ul><li>Your cards are kept on your <b>account</b>: sign in (the top bar) to open packs, and they are yours on every device.</li><li>You start with <b>6 Pets</b> (a whole team) and <b>1 free pack</b>. A Pet can join your team once you own a card of it.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. While there is a Pet you do not own, the first card of a pack is one.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches, <b>signed in</b>: the server checks the match and pays your account. A guest plays for fun.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>Your cards are kept on your <b>account</b>: sign in (the top bar) to open packs, and they are yours on every device.</li><li><b>Every Pet is yours from the start</b>, signed in or not: any of them can join your team. You also get <b>1 free pack</b>.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. Packs are for <b>finishes</b> and extra copies: they never unlock a Pet.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches, <b>signed in</b>: the server checks the match and pays your account. A guest plays for fun.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -521,7 +521,7 @@ function howTo(back = menu) {
 // ------------------------------------------------------------------ choosing a team
 /** The team picker: a team of 6 Pets (the first 3 start on the Palette, the other 3 are Extra Pets). go(team) when ready. */
 function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start' } = {}) {
-	const L = colNow(), mine = new Set(COL.ownedPets(L));   // (OWN IT TO PLAY IT, owner 2026-12-10: a Pet joins a team once a card of it is owned)
+	const L = colNow(), mine = new Set(COL.ownedPets(L));   // (owner 2026-12-13: every Pet in the game is every painter's, so none is locked here)
 	let team = SV.lastTeam().filter((id) => R.playable(id) && mine.has(id)).slice(0, R.TEAM_SIZE);   // (a Pet no longer in the game, or not owned, drops out of a saved team)
 	const grid = h('div', 'rp-picker'), count = h('div', 'rp-banner');
 	const draw = () => {
@@ -562,9 +562,9 @@ function teamPicker(title, go, { back = menu, extra = null, startLabel = 'Start'
 // THE COLLECTION IS ON THE ACCOUNT (owner, 2026-12-10: "ownership cant be device only everything like that needs to be
 // account based"; server/rpcol.mjs). The server opens packs, takes the stars, sells and fuses; this page asks, and
 // draws what it was last told (kept with the save, per account, so the menu can be drawn before the server answers).
-// A guest has the 6 starters, and signs in to open packs.
+// A guest has every Pet (Plain), and signs in to open packs (finishes and extra copies).
 const signedIn = () => !!(net && net.isLoggedIn() && net.myName());
-/** The cards this painter owns: what the account last said (a guest, or an account not heard from yet: the starters). */
+/** The cards this painter owns: what the account last said (a guest, or an account not heard from yet: a Plain card of every Pet). */
 const colNow = () => { const a = signedIn() ? SV.acct() : null; return a && a.user === net.myName() ? COL.clean(a.col) : COL.empty(); };
 const showStars = () => { const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars(); };
 /** What the server sent is taken in: the book, the wallet, and the teams if the account's are newer. -> did this device learn something. */
@@ -625,7 +625,7 @@ function packsScreen(back = menu) {
 		const pack = h('div', 'rp-pack', `<span class="rp-pack-top"></span><span class="rp-pack-name"><span class="r1">Rain</span><span class="r2">bow</span><br><span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span></span><span class="rp-pack-say">${COL.PACK_SIZE} cards</span><span class="rp-pack-bot"></span>`);
 		pack.setAttribute('role', 'img'); pack.setAttribute('aria-label', 'A pack of ' + COL.PACK_SIZE + ' Rainbow Pets cards');
 		stage.appendChild(pack);
-		info.innerHTML = `A pack holds <b>${COL.PACK_SIZE} cards</b>. Each is a Pet, <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. While there is a Pet you do not own, the first card is one.<br><span class="muted">You own ${pr.pets} of ${pr.ofPets} Pets · ${pr.cards} of ${pr.ofCards} cards · ${COL.packsOpened(L)} packs opened</span>`;
+		info.innerHTML = `A pack holds <b>${COL.PACK_SIZE} cards</b>. Each is a Pet, <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. Every Pet is yours to play already: a pack is for its finishes.<br><span class="muted">You own ${pr.cards} of ${pr.ofCards} cards · ${COL.packsOpened(L)} packs opened</span>`;
 		row.innerHTML = '';
 		const ob = btn(free ? 'Open your free pack' : `Open a pack · ${COL.PACK_COST} ★`, 'green b-pack-open', () => open());
 		if (!signedIn()) { ob.disabled = true; ob.title = 'Sign in first'; }
@@ -662,7 +662,7 @@ function packsScreen(back = menu) {
 				const L2 = colNow(), again = btn(`Open another · ${COL.PACK_COST} ★`, 'green b-pack-open', () => { draw(); open(); });
 				if (Stars.stars() < COL.PACK_COST) again.disabled = true;
 				row.append(again, btn('Done', 'grey b-pack-done', () => { draw(); focusEl('.b-pack-open'); }), btn('Back', 'grey b-back', back));
-				const p2 = COL.progress(L2, R.ROSTER); info.innerHTML = `<span class="muted">You own ${p2.pets} of ${p2.ofPets} Pets · ${p2.cards} of ${p2.ofCards} cards · ${Stars.stars()} ★ left</span>`;
+				const p2 = COL.progress(L2, R.ROSTER); info.innerHTML = `<span class="muted">You own ${p2.cards} of ${p2.ofCards} cards · ${Stars.stars()} ★ left</span>`;
 				if (padUsed) focusEl('.b-pack-done');
 			};
 			cards.forEach((c, i) => {
@@ -737,7 +737,7 @@ function collectionScreen(back = menu) {
 		if (!grid.children.length) grid.appendChild(h('div', 'muted', show === 'missing' ? 'You own every Pet!' : 'Nothing here yet.'));
 		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
 	};
-	const guestNote = signedIn() ? null : h('div', 'rp-banner rp-signin', 'These are the 6 Pets every painter starts with. Sign in (the top bar) to open packs and collect the rest: your cards are kept on your account.');
+	const guestNote = signedIn() ? null : h('div', 'rp-banner rp-signin', 'Every Pet is yours to play, as a Plain card. Sign in (the top bar) to open packs for Glossy and Rainbow finishes: your cards are kept on your account.');
 	syncCollection().then((r) => { if (r === 'changed' && grid.isConnected) draw(); });
 	screen('Collection', [guestNote, head, tabs, grid, h('div', 'rp-row', ''), (() => { const r = h('div', 'rp-row'); r.append(btn('Packs', 'orange b-col-packs', () => packsScreen(() => collectionScreen(back))), btn('Back', 'grey b-back', back)); return r; })()]);
 	draw();

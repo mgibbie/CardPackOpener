@@ -1,7 +1,7 @@
 // teams.js — RAINBOW PETS, a painter's saved teams (owner, 2026-12-10: the "deckbuilder" builds saved teams of 6 Pets;
 // the 30-card color deck stays as the game's maker made it). A team is a name and up to 6 Pets in order: the first 3
 // start on the Palette, the other 3 wait as Extra Pets. A painter keeps up to MAX_TEAMS. A team is READY when it has 6
-// Pets and every one is owned (own it to play it: collection.js). Which finish a Pet WEARS is the painter's choice for
+// Pets and every one is owned (since 2026-12-13 every Pet in the game is every painter's: collection.js). Which finish a Pet WEARS is the painter's choice for
 // that Pet, among the finishes owned of it; it is how the Pet looks on the painter's own screen, nothing else.
 // Pure: no page, no storage (save.js keeps them).
 

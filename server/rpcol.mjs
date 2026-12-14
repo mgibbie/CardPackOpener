@@ -38,7 +38,7 @@ export function cleanKit(k, now) {
 	if (!at) return null;
 	return { teams: cleanTeams(k.teams, playable), wear: cleanWear(k.wear), at };
 }
-/** The Pets an account owns: the starters, and what its packs gave (for the online lobby: server/rpets_pvp.mjs). */
+/** The Pets an account owns: every Pet in the game (owner, 2026-12-13: none is locked behind packs), for the online lobby (server/rpets_pvp.mjs). */
 export async function ownedPets(store, username) { return new Set(C.ownedPets(await store.get('rpcol:' + username))); }
 
 export async function handleRpcol({ action, body, store, username, json, now, rnd }) {

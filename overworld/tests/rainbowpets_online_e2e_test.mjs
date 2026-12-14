@@ -79,8 +79,9 @@ const tokens = {};
 for (const n of ['alice', 'bob', 'carol']) tokens[n] = (await call('register', { username: n, password: 'rpets-e2e-pass' })).token;
 for (const [a, b] of [['alice', 'bob'], ['bob', 'alice'], ['alice', 'carol'], ['carol', 'alice']]) await call('add-friend', { username: b }, tokens[a]);
 A(tokens.alice && tokens.bob && tokens.carol, 'three real accounts; alice is friends with bob and with carol');
-// OWN IT TO PLAY IT (owner, 2026-12-10; server/rpcol.mjs): the server takes a team only if the ACCOUNT owns its Pets. bob has
-// opened Cosmo, Lightning Ball and Crinkle (written to his account here as his packs would have); alice and carol have the starters.
+// EVERY PET IS EVERY ACCOUNT'S (owner, 2026-12-13: "No cards in rainbow pets should be locked behind the packs we should start
+// with all cards"). bob has opened 2 packs (extra Plain copies of Cosmo, Lightning Ball and Crinkle, written to his account here
+// as his packs would have); alice and carol have opened none.
 sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?)').run('rpcol:bob', JSON.stringify({ rev: 1, g: { 'p13:0': 1, 'p18:0': 1, 'p26:0': 1 }, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now() }), Date.now());
 // (alice's account already holds 8 stars, from before earnings moved to the account: a signed-in page shows the ACCOUNT's wallet)
 // (the wallet is locked, owner 2026-12-10: a device cannot say it earned stars. The 8 stars are put on alice's account as a
@@ -225,7 +226,7 @@ try {
 	// ---------------- THE COLLECTION IS ON THE ACCOUNT (server/rpcol.mjs; owner 2026-12-10: "ownership cant be device only")
 	{
 		const rowOf = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
-		{ const seq = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; }   // (the server's dice)
+		{ const seq = [0.5, 0.9, 0.2, 0.85, 0.5, 0.99]; let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; }   // (the server's dice)
 		const carol = await open('carol', '/rainbowpets/');
 		A(await carol.ready(), 'carol: the page is ready (signed in)');
 		await carol.page.evaluate(() => { window.__rpPackSpeed = 0.1; window.__rpets.packs(); });
@@ -233,7 +234,7 @@ try {
 		A(await waitFor(() => carol.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3 && window.__rpets.col().opened === 1), 8000), 'carol opens her free pack: the server answers with 3 cards');
 		const acct = rowOf('rpcol:carol');
 		A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:2'] === 1 && acct.free === true, 'they are on her ACCOUNT, as the server rolled them', acct && acct.g);
-		// she builds a team with her new Pet; that goes to the account too
+		// she builds a team; that goes to the account too
 		await carol.page.evaluate(() => { window.__rpets.teams(); document.querySelector('.b-team-new').click(); for (const id of ['p11', 'p1', 'p3', 'p4', 'p5', 'p6']) document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); document.querySelector('.b-build-done').click(); });
 		A(await waitFor(() => { const r = rowOf('rpcol:carol'); return !!(r && r.kit && r.kit.teams.length === 1 && r.kit.teams[0].pets.join() === 'p11,p1,p3,p4,p5,p6'); }, 8000), 'and the team she builds');
 		// ANOTHER DEVICE (this one, with its Rainbow Pets save gone): signing in is all it takes
@@ -242,11 +243,12 @@ try {
 		A(await carol.ready(), 'carol on a device that has never seen her cards: the page is ready');
 		const back = await waitFor(() => carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return c.opened === 1 && c.counts['p11:1'] === 1 && c.counts['p11:2'] === 1 && c.pets.includes('p11') && g.savedTeams().length === 1; }), 12000);
 		const seen = await carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return { opened: c.opened, pets: c.pets.length, free: c.free, teams: g.savedTeams().map((t) => t.pets.join()), tile: (document.querySelector('.b-packs') || {}).textContent, teamsTile: (document.querySelector('.b-teams') || {}).textContent }; });
-		A(back && !seen.free && seen.pets === 7 && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', 'her cards and her team are there (7 Pets; the free pack is not offered a second time)', seen);
-		A(/7 of 12 Pets/.test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
-		// online: the lobby takes her new Pet (the server knows she owns it); bob, who does not, is refused it by the server
+		A(back && !seen.free && seen.pets === 12 && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', 'her cards and her team are there (all 12 Pets, as everyone has; the free pack is not offered a second time)', seen);
+		A(/15 of 36 cards/.test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
+		// online: the server takes Narbubble in carol's team, and in bob's too, who never opened her (before 2026-12-13 it refused him: 403)
 		const mine = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.carol), his = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.bob);
-		A(mine.lobby && mine.lobby.id && /Narbubble is not yours yet/.test(his.error || ''), 'online, the server takes Narbubble in carol\'s team and refuses him in bob\'s (he has not opened him)', [mine.error, his.error]);
+		A(mine.lobby && mine.lobby.id && !/not yours/.test(his.error || '') && ((his.lobby && his.lobby.id) || /in a match/.test(his.error || '')), 'online, the server takes Narbubble in carol\'s team and in bob\'s, who has never opened her: no Pet is locked behind packs', [mine.error, his.error]);
+		if (his.lobby) await call('rpvp-leave', { pv: 1, id: his.lobby.id }, tokens.bob);
 		if (mine.lobby) await call('rpvp-leave', { pv: 1, id: mine.lobby.id }, tokens.carol);
 		A(!carol.errors.length, 'no page errors (the collection on the account)', carol.errors.slice(0, 3));
 		await carol.ctx.close();

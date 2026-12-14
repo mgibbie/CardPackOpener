@@ -548,7 +548,7 @@ try {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
-		// a painter who owns Narbubble (Plain and Glossy) and a Rainbow Palee besides the starters; no team yet
+		// a painter with a Glossy Narbubble and a Rainbow Palee from packs (every Pet is hers, Plain, as it is everyone's); no team yet
 		ownOnAccount(USER, { 'p11:0': 1, 'p11:1': 1, 'p12:2': 1 });
 		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
@@ -557,11 +557,11 @@ try {
 		A(/No team saved yet/.test(none.none || '') && /6 Pets/.test(none.none) && none.cards === 0 && none.btn, tag + 'Teams: none saved yet; it says what a team is, and offers "New team"', none);
 		await t.click('.b-team-new'); await sleep(400);
 		const b0 = await t.page.evaluate(() => { const slots = [...document.querySelectorAll('.rp-build-slot')], pool = [...document.querySelectorAll('.rp-build-add')]; return { title: document.querySelector('.rp-screen h2').textContent, name: document.querySelector('.rp-build-name').value, slots: slots.length, empty: slots.filter((s) => s.classList.contains('is-empty')).length, where: slots.map((s) => s.querySelector('.rp-build-where').textContent).join(), pool: pool.length, locked: pool.filter((p) => p.classList.contains('is-missing')).map((p) => p.dataset.pet).sort().join(), say: document.querySelector('.rp-build-say').textContent, saved: window.__rpets.savedTeams(), perRow: slots.filter((s) => s.offsetTop === slots[0].offsetTop).length, hscroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
-		A(b0.title === 'Build a team' && b0.name === 'Team 1' && b0.slots === 6 && b0.empty === 6 && b0.where === 'Palette 1,Palette 2,Palette 3,Extra 1,Extra 2,Extra 3' && b0.pool === 12 && b0.locked === 'p13,p18,p26,p41' && /6 more to pick/.test(b0.say) && b0.saved.length === 1 && b0.saved[0].pets.length === 0, tag + 'New team opens the builder: 6 empty places (3 Palette, 3 Extra), my Pets under them (the 4 I do not own greyed)', b0);
+		A(b0.title === 'Build a team' && b0.name === 'Team 1' && b0.slots === 6 && b0.empty === 6 && b0.where === 'Palette 1,Palette 2,Palette 3,Extra 1,Extra 2,Extra 3' && b0.pool === 12 && b0.locked === '' && /6 more to pick/.test(b0.say) && b0.saved.length === 1 && b0.saved[0].pets.length === 0, tag + 'New team opens the builder: 6 empty places (3 Palette, 3 Extra), all 12 Pets under them, none greyed (owner, 2026-12-13: no Pet is locked behind packs; 4 were greyed here before)', b0);
 		A(b0.perRow === (phone ? 3 : 6) && !b0.hscroll, tag + (phone ? 'the 6 places are 2 rows of 3 on a phone' : 'the 6 places are one row on a desktop') + ', no sideways scroll', b0);
-		// a Pet not owned is not added; owned ones are, in the order pressed
-		const add = await t.page.evaluate(() => { const press = (id) => document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); press('p26'); const afterLocked = window.__rpets.savedTeams()[0].pets.length, toast = document.querySelector('.rp-toast').textContent; for (const id of ['p10', 'p11', 'p12', 'p1', 'p3', 'p4']) press(id); const full = window.__rpets.savedTeams()[0].pets.join(); press('p5'); return { afterLocked, toast, full, after7: window.__rpets.savedTeams()[0].pets.join(), toast7: document.querySelector('.rp-toast').textContent, pool: [...document.querySelectorAll('.rp-build-add')].map((p) => p.dataset.pet).join(), say: document.querySelector('.rp-build-say').textContent, slots: [...document.querySelectorAll('.rp-build-slot')].map((s) => s.dataset.pet + ':' + s.querySelector('.rp-face').dataset.card.split(':')[1]).join() }; });
-		A(add.afterLocked === 0 && /not yours yet/.test(add.toast) && add.full === 'p10,p11,p12,p1,p3,p4' && add.after7 === add.full && /team is full/.test(add.toast7), tag + 'a Pet I do not own is not added; 6 of mine are, in the order pressed; a 7th is refused', add);
+		// Pets are added in the order pressed
+		const add = await t.page.evaluate(() => { const press = (id) => document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); const afterLocked = window.__rpets.savedTeams()[0].pets.length, toast = ''; for (const id of ['p10', 'p11', 'p12', 'p1', 'p3', 'p4']) press(id); const full = window.__rpets.savedTeams()[0].pets.join(); press('p5'); return { afterLocked, toast, full, after7: window.__rpets.savedTeams()[0].pets.join(), toast7: document.querySelector('.rp-toast').textContent, pool: [...document.querySelectorAll('.rp-build-add')].map((p) => p.dataset.pet).join(), say: document.querySelector('.rp-build-say').textContent, slots: [...document.querySelectorAll('.rp-build-slot')].map((s) => s.dataset.pet + ':' + s.querySelector('.rp-face').dataset.card.split(':')[1]).join() }; });
+		A(add.afterLocked === 0 && add.full === 'p10,p11,p12,p1,p3,p4' && add.after7 === add.full && /team is full/.test(add.toast7), tag + '6 Pets are added, in the order pressed; a 7th is refused', add);
 		A(add.slots === 'p10:0,p11:1,p12:2,p1:0,p3:0,p4:0' && !/p10|p11|p12/.test(add.pool) && /✓ Ready to play/.test(add.say) && /Sunset, Narbubble/.test(add.say) && /can go to the Canvas/.test(add.say), tag + 'each wears her best finish (Glossy Narbubble, Rainbow Palee); they leave "Your Pets"; the team is ready, and says who can go to the Canvas as she is', add);
 		// moving, the finish, taking out: each is kept at once
 		const mv = await t.page.evaluate(() => { const g = window.__rpets, q = (s) => document.querySelector(s); q('.rp-build-slot[data-pet="p1"] .b-mv-l').click(); const a = g.savedTeams()[0].pets.join(); const firstL = q('.rp-build-slot[data-pet="p10"] .b-mv-l').disabled, lastR = q('.rp-build-slot[data-pet="p4"] .b-mv-r').disabled; const wearBtns = [...document.querySelectorAll('.b-wear')].map((b) => b.closest('.rp-build-slot').dataset.pet).join(); q('.rp-build-slot[data-pet="p11"] .b-wear').click(); const worn = g.wearOf('p11'), face = q('.rp-build-slot[data-pet="p11"] .rp-face').dataset.card, label = q('.rp-build-slot[data-pet="p11"] .b-wear').getAttribute('aria-label'); q('.rp-build-slot[data-pet="p11"] .b-wear').click(); const back = g.wearOf('p11'); q('.rp-build-slot[data-pet="p3"] .b-out').click(); return { a, firstL, lastR, wearBtns, worn, face, label, back, out: g.savedTeams()[0].pets.join(), say: q('.rp-build-say').textContent, inPool: !!q('.rp-build-add[data-pet="p3"]'), mvLabel: q('.rp-build-slot[data-pet="p1"] .b-mv-l').getAttribute('aria-label') }; });
@@ -582,15 +582,15 @@ try {
 		await t.click('.b-build-done'); await sleep(300);
 		const list = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-teamcard')]; return { n: c.length, head: c[0].querySelector('.rp-teamcard-head').textContent, faces: [...c[0].querySelectorAll('.rp-face')].map((f) => f.dataset.card).join(), pal: c[0].querySelectorAll('.rp-teamslot.pal').length, hscroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
 		A(list.n === 1 && /Sky high/.test(list.head) && /✓ ready/.test(list.head) && list.faces === 'p10:0,p11:1,p1:0,p12:2,p4:0,p3:0' && list.pal === 3 && !list.hscroll, tag + 'Done: the team is in the list as its 6 cards in their finishes, the 3 of the Palette marked, "ready"', list);
-		// a second team with a Pet I do not own (as a team made before a card was sold, or on another device)
+		// a second team that is not whole: 3 Pets (Crinkle among them, who came only from packs before 2026-12-13)
 		await t.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('magepunk_rpets_v1')); s.teams.push({ name: 'Odd ones', pets: ['p3', 'p26', 'p5'] }); localStorage.setItem('magepunk_rpets_v1', JSON.stringify(s)); window.__rpets.teams(); });
 		await sleep(300);
-		A(await t.page.evaluate(() => { const c = document.querySelector('.rp-teamcard[data-team="1"]'); return c.classList.contains('is-short') && /Crinkle is not yours yet/.test(c.textContent) && c.querySelectorAll('.rp-teamslot.is-missing').length === 1 && c.querySelectorAll('.rp-teamslot-empty').length === 3; }), tag + 'a team with a Pet I do not own says so ("Crinkle is not yours yet"), with that card grey and its empty places shown');
+		A(await t.page.evaluate(() => { const c = document.querySelector('.rp-teamcard[data-team="1"]'); return c.classList.contains('is-short') && /3 more to pick/.test(c.textContent) && !/not yours yet/.test(c.textContent) && c.querySelectorAll('.rp-teamslot.is-missing').length === 0 && c.querySelectorAll('.rp-teamslot-empty').length === 3; }), tag + 'a team of 3 says "3 more to pick" with its empty places shown; Crinkle in it is mine like every Pet (no card is grey)');
 		// in a match: the picker loads a saved team in one press
 		await t.click('.b-back'); await sleep(200); await t.click('.b-quick'); await sleep(400);
 		const pk = await t.page.evaluate(() => { const row = document.querySelector('.rp-teamrow'), b0 = document.querySelector('.b-team-0'), b1 = document.querySelector('.b-team-1'); b0.click(); const picked = [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => [x.dataset.pet, +x.querySelector('.rp-order').textContent]).sort((a, b) => a[1] - b[1]).map((x) => x[0]).join(); const start = !document.querySelector('.b-start').disabled; document.querySelector('.b-team-1').click(); const odd = [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => x.dataset.pet).sort().join(); return { row: row && row.textContent, short: b1.classList.contains('is-short'), picked, start, odd, toast: document.querySelector('.rp-toast').textContent, start2: document.querySelector('.b-start').disabled }; });
 		A(/Your teams:/.test(pk.row || '') && /Sky high/.test(pk.row) && pk.picked === 'p10,p11,p1,p12,p4,p3' && pk.start, tag + 'starting a match: "Sky high" puts its 6 Pets in, in its order, and Start is ready', pk);
-		A(pk.short && pk.odd === 'p3,p5' && /Crinkle is not yours yet/.test(pk.toast) && pk.start2, tag + 'the team that lacks a Pet puts in only the Pets I own, and says what it lacks (Start waits)', pk);
+		A(pk.short && pk.odd === 'p26,p3,p5' && /3 more to pick/.test(pk.toast) && pk.start2, tag + 'the team of 3 puts its 3 Pets in (Crinkle too), and says what it lacks (Start waits)', pk);
 		// "Save as a team" keeps a hand-picked team
 		const sv = await t.page.evaluate(() => { document.querySelector('.b-random').click(); document.querySelector('.b-pick-save').click(); const n1 = window.__rpets.savedTeams().length, t1 = document.querySelector('.rp-toast').textContent; document.querySelector('.b-pick-save').click(); return { n1, t1, n2: window.__rpets.savedTeams().length, t2: document.querySelector('.rp-toast').textContent, name: window.__rpets.savedTeams()[2].name }; });
 		A(sv.n1 === 3 && /Saved as Team 3/.test(sv.t1) && sv.n2 === 3 && /saved already/.test(sv.t2) && sv.name === 'Team 3', tag + '"Save as a team" keeps the 6 picked as a new team, once', sv);
@@ -619,21 +619,22 @@ try {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
-		// a painter some packs in: 3 Plain + 1 Glossy Narbubble, a Rainbow Palee, 3 Glossy Cosmo, 3 Plain Sunset (1 a starter), a Glossy Mia
-		ownOnAccount(USER, { 'p11:0': 3, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 });
+		// a painter some packs in: 3 Plain + 1 Glossy Narbubble, a Rainbow Palee, 3 Glossy Cosmo, 3 Plain Sunset, a Glossy Mia
+		// (of each Pet 1 Plain card is everyone's from the start: the book holds what the packs added)
+		ownOnAccount(USER, { 'p11:0': 2, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 });
 		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_stars_v1'); localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
-		A(await t.page.evaluate(() => /11 of 36 cards/.test(document.querySelector('.b-collection').textContent) && /every card/.test(document.querySelector('.b-gallery').textContent)), tag + 'the menu has Collection (how far it is) and Gallery');
+		A(await t.page.evaluate(() => /16 of 36 cards/.test(document.querySelector('.b-collection').textContent) && /every card/.test(document.querySelector('.b-gallery').textContent)), tag + 'the menu has Collection (how far it is) and Gallery');
 		await t.click('.b-collection'); await sleep(500);
 		const col = await t.page.evaluate(() => {
 			const tiles = [...document.querySelectorAll('.rp-coltile')], T = (id) => document.querySelector(`.rp-coltile[data-pet="${id}"]`), pips = (id) => [...T(id).querySelectorAll('.rp-pip')].map((x) => x.textContent).join('|');
 			return { n: tiles.length, missing: tiles.filter((x) => x.classList.contains('is-missing')).map((x) => [x.dataset.pet, x.querySelector('.rp-coltile-name').textContent, x.getAttribute('aria-label')]), head: document.querySelector('.rp-colhead').textContent, bar: document.querySelector('.rp-colbar').getAttribute('aria-label'), p11: pips('p11'), p12: pips('p12'), p13: pips('p13'), p1: pips('p1'), faces: { p11: T('p11').querySelector('.rp-face').dataset.card, p12: T('p12').querySelector('.rp-face').dataset.card, p1: T('p1').querySelector('.rp-face').dataset.card }, fuse: tiles.filter((x) => x.querySelector('.rp-badge')).map((x) => x.dataset.pet).sort().join(), label: T('p11').getAttribute('aria-label'), perRow: tiles.filter((x) => x.offsetTop === tiles[0].offsetTop).length, hscroll: document.documentElement.scrollWidth > innerWidth + 1, w: Math.round(tiles[0].getBoundingClientRect().width) };
 		});
-		A(col.n === 12 && col.missing.length === 3 && col.missing.map((x) => x[0]).sort().join() === 'p18,p26,p41' && col.missing.every((x) => x[1] === '???' && /do not own yet/.test(x[2])) && /9 of 12 Pets · 11 of 36 cards · 17 cards in all/.test(col.head) && col.bar === '11 of 36 cards', tag + 'the Collection: the 12 Pets, the 3 not owned as grey shapes with no name; 9 Pets, 11 of 36 cards, 17 cards in all', col);
-		A(col.p11 === '×3|×1|' && col.p12 === '||×1' && col.p13 === '|×3|' && col.p1 === '×1||' && col.faces.p11 === 'p11:1' && col.faces.p12 === 'p12:2' && col.faces.p1 === 'p1:0' && col.label === 'Narbubble: 3 Plain, 1 Glossy' && col.fuse === 'p10,p11,p13', tag + 'each Pet shows its best finish and how many of each it has; the ones with 3 of a card say "fuse!"', col);
+		A(col.n === 12 && col.missing.length === 0 && /12 of 12 Pets · 16 of 36 cards · 22 cards in all/.test(col.head) && col.bar === '16 of 36 cards', tag + 'the Collection: all 12 Pets are hers, none a grey shape (3 were before 2026-12-13); 16 of 36 cards, 22 cards in all', col);
+		A(col.p11 === '×3|×1|' && col.p12 === '×1||×1' && col.p13 === '×1|×3|' && col.p1 === '×1||' && col.faces.p11 === 'p11:1' && col.faces.p12 === 'p12:2' && col.faces.p1 === 'p1:0' && col.label === 'Narbubble: 3 Plain, 1 Glossy' && col.fuse === 'p10,p11,p13', tag + 'each Pet shows its best finish and how many of each it has; the ones with 3 of a card say "fuse!"', col);
 		A(col.perRow === (phone ? 3 : 6) && !col.hscroll && col.w >= (phone ? 96 : 130), tag + (phone ? '3 across on a phone' : '6 across on a desktop') + ', no sideways scroll', col);
-		const tabs = await t.page.evaluate(() => { const n = () => document.querySelectorAll('.rp-coltile').length; document.querySelector('.b-col-mine').click(); const mine = n(); document.querySelector('.b-col-missing').click(); const miss = n(); const pressed = document.querySelector('.b-col-missing').getAttribute('aria-pressed'); document.querySelector('.rp-coltile').click(); const dlg = !!document.querySelector('.rp-detail-bg'); const toast = document.querySelector('.rp-toast'); document.querySelector('.b-col-all').click(); return { mine, miss, pressed, dlg, toast: toast && toast.textContent, all: n() }; });
-		A(tabs.mine === 9 && tabs.miss === 3 && tabs.pressed === 'true' && !tabs.dlg && /comes in packs/.test(tabs.toast || '') && tabs.all === 12, tag + 'Mine shows the 9, Not yet the 3 (a Pet not owned opens nothing: it says it comes in packs)', tabs);
+		const tabs = await t.page.evaluate(() => { const n = () => document.querySelectorAll('.rp-coltile').length; document.querySelector('.b-col-mine').click(); const mine = n(); document.querySelector('.b-col-missing').click(); const miss = n(); const pressed = document.querySelector('.b-col-missing').getAttribute('aria-pressed'); const dlg = !!document.querySelector('.rp-detail-bg'); const toast = null; document.querySelector('.b-col-all').click(); return { mine, miss, pressed, dlg, toast: toast && toast.textContent, all: n() }; });
+		A(tabs.mine === 12 && tabs.miss === 0 && tabs.pressed === 'true' && !tabs.dlg && tabs.all === 12, tag + 'Mine shows all 12; Not yet is empty', tabs);
 		// one Pet's cards
 		await t.click('.rp-coltile[data-pet="p11"]'); await sleep(300);
 		const det = () => t.page.evaluate(() => { const m = document.querySelector('.rp-detail'); if (!m) return null; const rows = [...m.querySelectorAll('.rp-finrow')], r = m.getBoundingClientRect(); return { role: m.getAttribute('role'), label: m.getAttribute('aria-label'), h3: m.querySelector('h3').textContent, face: m.querySelector('.rp-face').dataset.card, bg: m.querySelector('.rp-face').style.backgroundImage, born: m.querySelector('.rp-face').classList.contains('is-born'), words: m.querySelector('.rp-detail-words').textContent, rows: rows.map((x) => x.textContent.replace(/\s+/g, ' ').trim()), sell: [...m.querySelectorAll('.b-sell')].map((b) => b.textContent), fuse: [...m.querySelectorAll('.b-fuse')].map((b) => b.textContent), disabled: [...m.querySelectorAll('.rp-finpick')].map((b) => b.disabled), ask: (m.querySelector('.rp-detail-ask') || {}).textContent || null, flip: (m.querySelector('.b-flip') || {}).textContent || null, inWin: r.left >= 0 && r.right <= innerWidth + 1, counts: window.__rpets.col().counts, stars: window.__rpets.wallet(), shownStars: document.getElementById('rp-stars').textContent }; });
@@ -673,7 +674,7 @@ try {
 		const f2 = await det();
 		A(!f2.counts['p13:1'] && f2.counts['p13:2'] === 1 && f2.face === 'p13:2' && f2.stars === 6 && /Rainbow\s*×1/.test(f2.rows[2]) && await t.page.evaluate(() => window.__rpets.ink.splats >= 3 && window.__rpets.col().pets.includes('p13')), tag + 'fused: 1 Rainbow Cosmo, shown at once with paint; no Glossy left; Cosmo is still mine; it cost no stars', f2);
 		await t.click('.b-detail-done'); await sleep(200);
-		A(await t.page.evaluate(() => /9 of 12 Pets · 11 of 36 cards · 13 cards in all/.test(document.querySelector('.rp-colhead').textContent)), tag + 'the tally follows: still 11 of 36 cards (a Glossy Cosmo became a Rainbow one), 13 cards in all (2 sold, 3 fused into 1)');
+		A(await t.page.evaluate(() => /12 of 12 Pets · 16 of 36 cards · 18 cards in all/.test(document.querySelector('.rp-colhead').textContent)), tag + 'the tally follows: still 16 of 36 cards (a Glossy Cosmo became a Rainbow one), 18 cards in all (2 sold, 3 fused into 1)');
 		// THE GALLERY: everything, big, whether owned or not
 		await t.click('.b-back'); await sleep(200); await t.click('.b-gallery'); await sleep(600);
 		const gal = await t.page.evaluate(async () => {
@@ -738,7 +739,8 @@ try {
 		A(!t.errors.length, 'stars on the account: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
-	// ---------------- OWNERSHIP IS ON THE ACCOUNT (owner, 2026-12-10): a guest has the starters, and signs in for packs
+	// ---------------- OWNERSHIP IS ON THE ACCOUNT (owner, 2026-12-10); EVERY PET IS EVERYONE'S (owner, 2026-12-13: "No cards in
+	// rainbow pets should be locked behind the packs we should start with all cards"): a guest plays any Pet, and signs in for packs
 	{
 		const t = await open({ width: 1440, height: 900, deviceScaleFactor: 1 });
 		await t.ready(); await sleep(300);
@@ -747,16 +749,16 @@ try {
 		await t.click('.b-back'); await sleep(200);
 		await t.page.evaluate(() => { localStorage.setItem('magepunk_rpets_v1', JSON.stringify({ dev: 'devold001', col: { g: { devold001: { 'p41:2': 5, 'p26:0': 1 } } }, acct: { user: 'somebody', col: { g: { 'p18:0': 1 } } } })); window.__rpets.menu(); });
 		const g = await t.page.evaluate(() => { const c = window.__rpets.col(); return { signedIn: c.signedIn, pets: c.pets.slice().sort().join(), free: c.free }; });
-		A(!g.signedIn && g.pets === 'p1,p10,p3,p4,p5,p6', 'a guest owns the 6 starters, whatever the device\'s save says (a collection kept on the device, or another account\'s, is not read)', g);
+		A(!g.signedIn && g.pets === 'p1,p10,p11,p12,p13,p18,p26,p3,p4,p41,p5,p6', 'a guest has all 12 Pets (6 before 2026-12-13), whatever the device\'s save says (a collection kept on the device, or another account\'s, is not read)', g);
 		await t.click('.b-packs'); await sleep(300);
 		const gp = await t.page.evaluate(() => { const b = document.querySelector('.b-pack-open'), n = document.querySelector('.rp-signin'); b.click(); return { disabled: b.disabled, note: n && n.textContent, cards: document.querySelectorAll('.rp-packcard').length, opened: window.__rpets.col().opened }; });
 		A(gp.disabled && /Sign in/.test(gp.note || '') && /kept on your account/.test(gp.note) && gp.cards === 0 && gp.opened === 0, 'Packs, as a guest: the pack cannot be opened, and the screen says to sign in (the cards are kept on the account)', gp);
 		await t.page.evaluate(() => window.__rpets.collection()); await sleep(300);
-		A(await t.page.evaluate(() => /Sign in/.test((document.querySelector('.rp-signin') || {}).textContent || '') && document.querySelectorAll('.rp-coltile.is-missing').length === 6), 'the Collection, as a guest: the 6 starters, the other 6 grey, and how to get them');
+		A(await t.page.evaluate(() => /Sign in/.test((document.querySelector('.rp-signin') || {}).textContent || '') && document.querySelectorAll('.rp-coltile').length === 12 && document.querySelectorAll('.rp-coltile.is-missing').length === 0 && /Every Pet is yours/.test(document.querySelector('.rp-signin').textContent)), 'the Collection, as a guest: all 12 Pets, none grey, and what signing in is for (packs: finishes)');
 		A(!t.errors.length, 'a guest: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
-	// ---------------- PACKS, AND OWN IT TO PLAY IT (owner, 2026-12-10)
+	// ---------------- PACKS (owner, 2026-12-10), WHICH LOCK NO PET (owner, 2026-12-13)
 	for (const [w, hh, phone] of [[1440, 900, false], [390, 844, true]]) {
 		const USER = 'uipack' + (phone ? 'm' : 'd');
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
@@ -764,19 +766,19 @@ try {
 		const tag = `${w} x ${hh}: `;
 		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_rpets_v1'); localStorage.removeItem('magepunk_stars_v1'); window.__rpPackSpeed = 0.15; await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		const tile = await t.page.evaluate(() => { const b = document.querySelector('.b-packs'), g = window.__rpets.col(); return { text: b.textContent, badge: !!b.querySelector('.rp-badge'), pets: g.pets.slice().sort(), free: g.free, opened: g.opened }; });
-		A(/Packs/.test(tile.text) && /free/.test(tile.text) && /6 of 12 Pets/.test(tile.text) && tile.badge && tile.pets.join() === 'p1,p10,p3,p4,p5,p6' && tile.free && tile.opened === 0, tag + 'a new painter owns the 6 starters; the menu\'s Packs says the first pack is free', tile);
-		// own it to play it: the team picker
+		A(/Packs/.test(tile.text) && /free/.test(tile.text) && /12 of 36 cards/.test(tile.text) && !/of 12 Pets/.test(tile.text) && tile.badge && tile.pets.join() === 'p1,p10,p11,p12,p13,p18,p26,p3,p4,p41,p5,p6' && tile.free && tile.opened === 0, tag + 'a new painter has all 12 Pets with no pack opened; the menu\'s Packs says the first pack is free', tile);
+		// the team picker: nothing is locked (before 2026-12-13 the 6 Pets not opened yet were, with "in packs" on them)
 		await t.click('.b-quick'); await sleep(400);
-		const lock = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-picker .rp-pet')], locked = c.filter((x) => x.classList.contains('is-locked')); const l = locked[0]; l.click(); const toast = document.querySelector('.rp-toast'); return { n: c.length, locked: locked.map((x) => x.dataset.pet).sort(), lockShown: locked.every((x) => x.querySelector('.rp-lock') && getComputedStyle(x.querySelector('.rp-lock')).display !== 'none'), label: l.getAttribute('aria-label'), picked: document.querySelectorAll('.rp-picker .is-sel').length, toast: toast && !toast.hidden && toast.textContent, count: document.querySelector('.rp-pickbar .rp-banner').textContent, packsBtn: !!document.querySelector('.b-pick-packs') }; });
-		A(lock.n === 12 && lock.locked.join() === 'p11,p12,p13,p18,p26,p41' && lock.lockShown && /Not yours yet: it comes in packs/.test(lock.label) && lock.picked === 0 && /not yours yet/.test(lock.toast || '') && /you own 6 of 12 Pets/.test(lock.count) && lock.packsBtn, tag + 'the team picker shows all 12, the 6 not owned locked ("in packs"): a locked Pet is not picked, and says where it comes from', lock);
+		const lock = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-picker .rp-pet')], locked = c.filter((x) => x.classList.contains('is-locked')); const l = document.querySelector('.rp-picker .rp-pet[data-pet="p26"]'); l.click(); const toast = document.querySelector('.rp-toast'); const sel = document.querySelector('.rp-picker .rp-pet[data-pet="p26"]').classList.contains('is-sel'), locks = document.querySelectorAll('.rp-picker .rp-lock').length; document.querySelector('.rp-picker .rp-pet[data-pet="p26"]').click(); return { sel, locks, n: c.length, locked: locked.map((x) => x.dataset.pet).sort(), lockShown: locked.every((x) => x.querySelector('.rp-lock') && getComputedStyle(x.querySelector('.rp-lock')).display !== 'none'), label: l.getAttribute('aria-label'), picked: document.querySelectorAll('.rp-picker .is-sel').length, toast: toast && !toast.hidden && toast.textContent, count: document.querySelector('.rp-pickbar .rp-banner').textContent, packsBtn: !!document.querySelector('.b-pick-packs') }; });
+		A(lock.n === 12 && lock.locked.length === 0 && lock.locks === 0 && lock.sel && !/Not yours yet/.test(lock.label) && !/not yours yet/.test(lock.toast || '') && !/you own/.test(lock.count) && !lock.packsBtn, tag + 'the team picker shows all 12 and none is locked: Crinkle, who came only from packs before, is picked by a new painter', lock);
 		const rnd = await t.page.evaluate(() => { const out = []; for (let i = 0; i < 8; i++) { document.querySelector('.b-random').click(); out.push([...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => x.dataset.pet).sort().join()); } return { teams: [...new Set(out)], start: !document.querySelector('.b-start').disabled }; });
-		A(rnd.teams.length === 1 && rnd.teams[0] === 'p1,p10,p3,p4,p5,p6' && rnd.start, tag + 'Random picks from the Pets that are mine (the 6 starters: a whole team, ready to start)', rnd);
-		// the packs screen, from the picker
-		await t.click('.b-pick-packs'); await sleep(400);
+		A(rnd.teams.every((x) => new Set(x.split(',')).size === 6) && rnd.teams.some((x) => /p11|p12|p13|p18|p26|p41/.test(x)) && rnd.start, tag + 'Random deals a team of 6 from all 12 Pets (the 6 that came from packs among them), ready to start', rnd);
+		// the packs screen, from the menu (the picker's "Get Pets: Packs" is gone: there is no Pet to get)
+		await t.click('.b-back'); await sleep(300); await t.click('.b-packs'); await sleep(400);
 		const scr = await t.page.evaluate(() => { const p = document.querySelector('.rp-pack'), r = p.getBoundingClientRect(), b = document.querySelector('.b-pack-open'); return { pack: r.width > 100 && r.top >= 0 && r.bottom <= innerHeight, name: p.textContent.replace(/\s+/g, ' '), label: p.getAttribute('aria-label'), btn: b.textContent, disabled: b.disabled, info: document.querySelector('.rp-packinfo').textContent, hscroll: document.documentElement.scrollWidth > innerWidth + 1, btnIn: b.getBoundingClientRect().bottom <= innerHeight + 1 }; });
-		A(scr.pack && /Rainbow\s*Pets/.test(scr.name) && /3 cards/.test(scr.name) && /pack of 3/.test(scr.label) && scr.btn === 'Open your free pack' && !scr.disabled && /6 of 12 Pets · 6 of 36 cards/.test(scr.info) && !scr.hscroll && scr.btnIn, tag + 'the Packs screen: a pack of 3 cards on screen, what it holds, and "Open your free pack"', scr);
-		// the free pack: a new Pet (Glossy), a starter in Glossy, the same new Pet in Rainbow
-		serverDice([0.1, 0.9, 0.2, 0.85, 0.5, 0.99]);   // (the SERVER rolls the pack: these are its dice)
+		A(scr.pack && /Rainbow\s*Pets/.test(scr.name) && /3 cards/.test(scr.name) && /pack of 3/.test(scr.label) && scr.btn === 'Open your free pack' && !scr.disabled && /Every Pet is yours to play already/.test(scr.info) && /12 of 36 cards/.test(scr.info) && !/first card/.test(scr.info) && !scr.hscroll && scr.btnIn, tag + 'the Packs screen: a pack of 3 cards on screen, what it holds, and "Open your free pack"', scr);
+		// the free pack: Narbubble in Glossy, Mia in Glossy, Narbubble in Rainbow
+		serverDice([0.5, 0.9, 0.2, 0.85, 0.5, 0.99]);   // (the SERVER rolls the pack: these are its dice)
 		await t.page.evaluate(() => { window.__rpets.ink.splats = 0; });
 		await t.click('.b-pack-open');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'the pack is opened: it bursts, and 3 cards lie face down');
@@ -787,13 +789,13 @@ try {
 		// one is turned over by hand
 		await t.click('.rp-packcard[data-i="0"]'); await sleep(250);
 		const up1 = await t.page.evaluate(() => { const c = document.querySelector('.rp-packcard[data-i="0"]'), f = c.querySelector('.rp-face'); return { up: c.classList.contains('is-up') && c.classList.contains('f1'), label: c.getAttribute('aria-label'), name: c.querySelector('.rp-packcard-name').textContent, shown: getComputedStyle(c.querySelector('.rp-packcard-name')).visibility, face: f.dataset.card, fin: f.classList.contains('rp-fin-1'), art: /pets\/p11\.webp/.test(f.style.backgroundImage), badge: (c.querySelector('.rp-badge') || {}).textContent, said: document.getElementById('rp-live') && document.getElementById('rp-live').textContent, sounds: window.__rpets.sounds().slice(-3).map((x) => x[0]), others: document.querySelectorAll('.rp-packcard.is-up').length }; });
-		A(up1.up && up1.label === 'Narbubble, Glossy, a new Pet' && /Narbubble/.test(up1.name) && /Glossy/.test(up1.name) && up1.shown === 'visible' && up1.face === 'p11:1' && up1.fin && up1.art && up1.badge === 'NEW PET!' && up1.others === 1, tag + 'a card turned over: Narbubble, Glossy, the maker\'s card with a band of light, marked NEW PET (the other 2 stay down)', up1);
+		A(up1.up && up1.label === 'Narbubble, Glossy, a new finish' && /Narbubble/.test(up1.name) && /Glossy/.test(up1.name) && up1.shown === 'visible' && up1.face === 'p11:1' && up1.fin && up1.art && up1.badge === 'new finish' && up1.others === 1, tag + 'a card turned over: Narbubble, Glossy, the maker\'s card with a band of light, marked as a new finish (never "NEW PET": she was mine already; the other 2 stay down)', up1);
 		A(up1.sounds.includes('pop') && up1.sounds.includes('sparkle'), tag + 'it pops, and a Glossy sparkles', up1.sounds);
 		await t.click('.b-pack-all');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard.is-up').length === 3 && !!document.querySelector('.b-pack-done')), 6000), tag + '"Turn them all over" turns the rest, and then offers Done');
 		const all = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-packcard')]; return { labels: c.map((x) => x.getAttribute('aria-label')), rainbow: c[2].classList.contains('f2') && c[2].querySelector('.rp-face').classList.contains('rp-fin-2'), badges: c.map((x) => (x.querySelector('.rp-badge') || {}).textContent || ''), again: document.querySelector('.b-pack-open').disabled, info: document.querySelector('.rp-packinfo').textContent, splats: window.__rpets.ink.splats }; });
-		A(all.labels[1] === 'Mia, Glossy, a new finish' && all.labels[2] === 'Narbubble, Rainbow, a new finish' && all.rainbow && all.badges.join('|') === 'NEW PET!|new finish|new finish' && all.splats >= 12, tag + 'a starter in a new finish and a Rainbow (paint flies for it) are marked as new finishes', all);
-		A(all.again && /7 of 12 Pets · 9 of 36 cards · 0 ★ left/.test(all.info), tag + 'with no stars "Open another" is not offered; the collection has grown to 7 Pets and 9 cards', all);
+		A(all.labels[1] === 'Mia, Glossy, a new finish' && all.labels[2] === 'Narbubble, Rainbow, a new finish' && all.rainbow && all.badges.join('|') === 'new finish|new finish|new finish' && all.splats >= 12, tag + 'a Glossy Mia and a Rainbow Narbubble (paint flies for it) are marked as new finishes', all);
+		A(all.again && /15 of 36 cards · 0 ★ left/.test(all.info) && !/of 12 Pets/.test(all.info), tag + 'with no stars "Open another" is not offered; the collection has grown from 12 to 15 of 36 cards', all);
 		// stars buy the next one; too few do not
 		await giveStars(t, 150);
 		await t.click('.b-pack-done'); await sleep(200);
@@ -802,7 +804,7 @@ try {
 		await t.click('.b-pack-open');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'a pack is bought and opened');
 		const buy1 = await t.page.evaluate(() => { const g = window.__rpets.col(); return { stars: window.__rpets.wallet(), shown: document.getElementById('rp-stars').textContent, opened: g.opened, total: Object.values(g.counts).reduce((a, v) => a + v, 0) }; });
-		A(buy1.stars === 50 && buy1.shown === '50' && buy1.opened === 2 && buy1.total === 12, tag + 'it cost 100 stars (50 left) and its 3 cards are in the collection (12 cards in all)', buy1);
+		A(buy1.stars === 50 && buy1.shown === '50' && buy1.opened === 2 && buy1.total === 18, tag + 'it cost 100 stars (50 left) and its 3 cards are in the collection (18 cards in all: the 12 everyone has + 2 packs)', buy1);
 		{ const acct = dbRow('rpcol:' + USER), wal = dbRow('stars:' + USER); A(acct.paid === 1 && acct.packs === 2 && wal.s.rpacks0 === 100 && acct.pend === null, tag + 'the stars left the ACCOUNT\'s wallet (100 spent on packs there), for the 1 pack its book says was paid for', { paid: acct.paid, s: wal.s }); }
 		// the keyboard turns a card
 		if (!phone) {
@@ -815,15 +817,15 @@ try {
 		await t.click('.b-pack-done'); await sleep(200);
 		const poor = await t.page.evaluate(() => { const b = document.querySelector('.b-pack-open'), n = document.querySelector('.rp-pack-need'); const before = window.__rpets.col().opened; b.click(); return { disabled: b.disabled, need: n && n.textContent, opened: window.__rpets.col().opened === before, stars: window.__rpets.wallet() }; });
 		A(poor.disabled && /You have 50 ★: a pack is 100/.test(poor.need || '') && poor.opened && poor.stars === 50, tag + 'with 50 stars a pack cannot be opened, and the screen says how to earn more', poor);
-		// back to the picker: the new Pet can be picked now
-		await t.click('.b-back'); await sleep(400);
+		// back to the menu, and into the picker
+		await t.click('.b-back'); await sleep(400); await t.click('.b-quick'); await sleep(400);
 		const un = await t.page.evaluate(() => { const c = document.querySelector('.rp-picker .rp-pet[data-pet="p11"]'); const was = c.classList.contains('is-locked'); c.click(); const c2 = document.querySelector('.rp-picker .rp-pet[data-pet="p11"]'); return { was, sel: c2.classList.contains('is-sel'), title: document.querySelector('.rp-screen h2').textContent }; });
-		A(un.title === 'Quick Match' && !un.was && un.sel, tag + 'Back returns to the team picker, where Narbubble is mine now and can be picked', un);
-		// a saved team with a Pet that is not owned: that Pet has dropped out
+		A(un.title === 'Quick Match' && !un.was && un.sel, tag + 'in the team picker Narbubble is picked, as before the packs', un);
+		// a saved team with the Pets that came only from packs before (Crinkle, Cosmo): it comes back whole
 		await t.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('magepunk_rpets_v1')); s.team = ['p1', 'p26', 'p3', 'p13', 'p4', 'p5']; localStorage.setItem('magepunk_rpets_v1', JSON.stringify(s)); window.__rpets.menu(); });
 		await t.click('.b-quick'); await sleep(300);
 		const sv = await t.page.evaluate(() => { const own = new Set(window.__rpets.col().pets); return { sel: [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].map((x) => x.dataset.pet), allOwned: [...document.querySelectorAll('.rp-picker .rp-pet.is-sel')].every((x) => own.has(x.dataset.pet)), start: document.querySelector('.b-start').disabled }; });
-		A(sv.allOwned && !sv.sel.includes('p26') && sv.sel.includes('p1') && sv.sel.length < 6 && sv.start, tag + 'a team saved with Pets I do not own comes back without them (Start waits for 6)', sv);
+		A(sv.allOwned && sv.sel.includes('p26') && sv.sel.includes('p13') && sv.sel.includes('p1') && sv.sel.length === 6 && !sv.start, tag + 'a saved team with Crinkle and Cosmo comes back whole, ready to start (they dropped out of it before 2026-12-13)', sv);
 		A(!t.errors.length, tag + 'packs: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
