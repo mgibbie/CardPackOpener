@@ -467,6 +467,10 @@ if (BACKDROP.canvas) BACKDROP.canvas.className = 'ps-stagebg';
 const CARDPAINT = startCardPaint({ find: (id) => CARD.get(id) || null, alive: (cv) => !!cv.closest('.ps-hand') });
 const CARDTILT = startCardTilt();
 // (G2, part 2: a card that is played flies from the hand to the arena, shrinking, leaving squares of its type's colour)
+let lastPointer = 'mouse', touchAt = -1e9;   // (P2: a press is a finger's only when a finger went down just before it, so a pad or a key used after a touch still plays at once)
+const byFinger = () => lastPointer === 'touch' && performance.now() - touchAt < 1500;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; if (lastPointer === 'touch') touchAt = performance.now(); if (lastPointer === 'touch' && !(e.target && e.target.closest && e.target.closest('.ps-hand .ps-cardbtn'))) for (const o of document.querySelectorAll('.ps-hand .ps-cardbtn.picked')) o.classList.remove('picked'); }, true);
+const PICKS = [];   // (the last cards picked by a finger before being played; the tests read it)
 const FLOWN = [];   // (the last cards flown: their ids; the tests read it)
 let flyFrom = null;   // (the hand card just pressed: { id, rect, node }, taken before the hand is drawn again)
 function flyCard() {
@@ -673,9 +677,24 @@ function combatScreen(main, v, L) {
 	const u = mine.find((x) => x.uid === UI.sel);
 	const hand = h('div', 'ps-hand');
 	if (u && u.hand) {
-		u.hand.forEach((c) => {
+		// (P2: the hand is a FAN. Each card knows where it sits in it (--o: 0 in the middle, negative to the left), and the
+		//  hand how much its cards must overlap to fit (--ov). With a FINGER the first tap on a card picks it (it lifts, so
+		//  it can be read) and a second tap on the same card plays it; a mouse points and clicks, a pad steps and confirms.)
+		const n = u.hand.length, cw = portrait ? 150 : 190, room = portrait ? 664 : 900;
+		hand.classList.add('fan'); hand.dataset.n = n;
+		hand.style.setProperty('--hcw', cw + 'px');
+		// (the whole fan opens to about 7 degrees each way and drops 20px at its ends, however many cards it holds)
+		hand.style.setProperty('--rot', (n > 1 ? Math.min(3.5, 14 / (n - 1)) : 0).toFixed(2) + 'deg');
+		hand.style.setProperty('--drop', (n > 1 ? Math.min(5, 80 / ((n - 1) * (n - 1))) : 0).toFixed(2) + 'px');
+		hand.style.setProperty('--ov', n > 1 ? Math.max(0.3, Math.min(0.78, 1 - (room - cw) / ((n - 1) * cw))).toFixed(3) : '0');
+		u.hand.forEach((c, hi) => {
 			const plays = (L || []).filter((a) => a.t === 'fight' && a.a.t === 'play' && a.a.u === u.uid && a.a.h === c.h);
-			hand.appendChild(cardBtn(c.id, (e) => { const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard(); }, { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' }));
+			const one = cardBtn(c.id, (e) => {
+				const self = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null;
+				if (byFinger() && self && !self.classList.contains('picked')) { for (const o of hand.querySelectorAll('.ps-cardbtn.picked')) o.classList.remove('picked'); self.classList.add('picked'); PICKS.push(c.id); if (PICKS.length > 20) PICKS.shift(); return; } const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard();
+			 }, { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' });
+			one.style.setProperty('--o', (hi - (n - 1) / 2).toFixed(2)); one.style.zIndex = String(hi + 1);
+			hand.appendChild(one);
 		});
 		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
 	}
@@ -950,7 +969,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

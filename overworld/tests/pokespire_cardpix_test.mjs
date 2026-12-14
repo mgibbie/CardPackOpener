@@ -136,7 +136,11 @@ try {
 		A(fr.length >= 3 && fr.every((c) => ['1', '2', '3'].includes(c.tier) && c.clip && c.shadow && c.radius === '0px' && c.own === 'none' && c.inner && c.gem), `[${name}] every card in the hand wears a pixel frame: stepped corners, a hard shadow of the same shape, an eight-sided gem`, fr[0]);
 		if (name === 'desktop') {
 			// ---- the tilt: a card under the pointer leans toward it, in steps; leaving it, it straightens
-			const box = await page.evaluate(() => { const r = document.querySelector('.ps-hand .pc-card').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+			// (P2: the hand is a fan, and a card pointed at lifts: point at it, let it rise, then point at its upper right)
+			const boxOf = () => page.evaluate(() => { const r = document.querySelector('.ps-hand .pc-card').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+			let box = await boxOf();
+			await page.mouse.move(box.x + box.w * 0.2, box.y + box.h * 0.3); await sleep(260);
+			box = await boxOf();
 			await page.mouse.move(box.x + box.w * 0.85, box.y + box.h * 0.2);
 			await sleep(200);
 			const lean = await page.evaluate(() => { const c = document.querySelector('.ps-hand .pc-card'); return { cls: c.className, rx: c.style.getPropertyValue('--rx'), ry: c.style.getPropertyValue('--ry'), tr: getComputedStyle(c).transform, t: window.__pokespire.tilt() }; });
