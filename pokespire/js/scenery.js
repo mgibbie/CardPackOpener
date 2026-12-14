@@ -452,17 +452,22 @@ export class SceneLayer {
 		const t = this.still ? 0 : this.t;
 		g.globalAlpha = 1;
 		g.drawImage(this.back, 0, 0);
-		const bits = (kinds) => { for (const b of S.life) { if (!kinds.includes(b.kind)) continue; this.bit(g, b, t, S); } };
-		bits(['stars', 'clouds']);
+		this.lifeBehind(g, t);
 		// (far, then the floor, then the middle and the near: the middle stands on the floor's edge)
 		g.drawImage(this.sheets[0], -MARGIN + Math.round(Math.sin(t * 0.05) * S.layers[0].drift), 0);
 		g.drawImage(this.ground, 0, 0);
 		g.drawImage(this.sheets[1], -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift), 0);
-		bits(['glints', 'embers', 'motes', 'torches']);
-		// (a landmark's moving part: its frame for this moment, at the middle layer's own drift)
-		for (const b of S.life) if (b.kind === 'frames') { const dx = -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift); for (const [x, y, w, h, col] of b.frames[Math.floor(t / b.every) % b.frames.length]) { g.fillStyle = col; g.fillRect(x + dx, y, w, h); } }
+		this.lifeBetween(g, t);
 		g.drawImage(this.sheets[2], -MARGIN + Math.round(Math.sin(t * 0.05 + 1.2) * S.layers[2].drift), 0);
 		if (this.light && this.light.alpha > 0) { g.globalAlpha = this.light.alpha; g.fillStyle = this.light.veil; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 1; }
+	}
+	/** What lives BEHIND the far land (stars, clouds), painted on g at time t. (M0: the stage renderer paints these too.) */
+	lifeBehind(g, t) { const S = this.scene; for (const b of S.life) if (b.kind === 'stars' || b.kind === 'clouds') this.bit(g, b, t, S); }
+	/** What lives BETWEEN the middle land and the near (glints, embers, motes, torches, and a landmark's moving part at the middle layer's own drift). */
+	lifeBetween(g, t) {
+		const S = this.scene;
+		for (const b of S.life) if (b.kind === 'glints' || b.kind === 'embers' || b.kind === 'motes' || b.kind === 'torches') this.bit(g, b, t, S);
+		for (const b of S.life) if (b.kind === 'frames') { const dx = -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift); for (const [x, y, w, h, col] of b.frames[Math.floor(t / b.every) % b.frames.length]) { g.fillStyle = col; g.fillRect(x + dx, y, w, h); } }
 	}
 	/** One living bit at time t (in frames). */
 	bit(g, b, t, S) {

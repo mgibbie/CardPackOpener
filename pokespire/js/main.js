@@ -23,6 +23,7 @@ import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf, LANDS } from './scenery.js';
 import { startTitle } from './titleart.js';
 import { PlaceLayer } from './places.js';
+import { StageLayer } from './stage3d.js';
 import { MapLayer } from './mapscene.js';
 import { startQuality, slowWatch, LEVEL_NAME } from './quality.js';
 import { startCardPaint, startCardTilt } from './cardpaint.js';
@@ -499,7 +500,13 @@ function mapScreen(main, v, L) {
 // rebuilt every frame of its view, and what is in the air stays in the air.
 const FX = new FxLayer();
 // G3: the scene under the Pokémon (pokespire/js/scenery.js): the land in layers that drift, lit by the hour and the weather.
-const SCENE = new SceneLayer();
+// M0 (Plans/POKESPIRE_MAX_PLAN.md): the fight's scene is drawn by the graphics chip when the device can (stage3d.js),
+// from the same data and to the same picture; the 2D canvas is what it falls back to by itself. ?stage=classic keeps
+// it on the 2D canvas. The 3D library is fetched after the page is up, never before the first screen.
+const SCENE = new StageLayer();
+const STAGE_ASKED = (() => { try { return new URLSearchParams(location.search).get('stage') || ''; } catch { return ''; } })();
+const STAGE_READY = STAGE_ASKED === 'classic' ? Promise.resolve(false) : new Promise((done) => { const go = () => SCENE.upgrade().then(done, () => done(false)); if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200); });
+if (STAGE_ASKED === 'classic') SCENE.why = 'asked for the 2D canvas (?stage=classic)';
 // The PLACE behind every screen that is not a fight (owner, 2026-12-14: "look for areas with the least amount of polish":
 // the menu, the starters, a Pokémon Center, a Mart, an event, tall grass, a reward and the end were a heading and buttons
 // on a flat colour). The land you are in is drawn behind them, dimmed: the same scene its fights are fought in.
@@ -1035,7 +1042,11 @@ window.__pokespire = {
 	ask: (title, labels, cls = 'b-target') => choose(title, (labels || []).map((label) => ({ label: esc(label), fn: () => {}, cls }))), replayLink: () => (rec ? '/pokespire/?replay=' + SV.replayParam(rec.seed, rec.campaign, rec.acts) : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(), mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(),
+	// (M0: the stage renderer. stageReady resolves when the fight's scene has gone over to the chip, or could not.)
+	stageReady: () => STAGE_READY, stageUp: () => SCENE.upgrade(), stageDown: (why) => SCENE.downgrade(why || 'a test asked'), stageDiff: (by) => SCENE.diffWithClassic(by),
+	scenePixels: () => SCENE.pixels(),   // (this frame's picture, whichever canvas it is on: { w, h, data })
+	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
