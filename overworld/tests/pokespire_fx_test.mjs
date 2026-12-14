@@ -6,6 +6,8 @@
 //   page: in a real fight a hit shows the move's effect on the one it hits (a shot from the attacker's side), an enemy's
 //         attack shows ITS move on the one it aimed at, a skill shows on its user, a weakening on its target; each weather
 //         covers the arena with its plate and turns left; and with "reduce motion" nothing loops.
+// STAGE 8 (owner, 2026-12-14, picked "Fight sounds + terrain"): each effect is heard, through the site's own sound kit (no new
+// sound files, one sound of a kind in a frame); the 4 terrains are drawn on the arena's floor with a plate of their own.
 // The page part draws VIEWS (as a spectator's screen does): the run itself is never edited.
 //   node overworld/tests/pokespire_fx_test.mjs      (screenshots: POKESPIRE_SHOTS=<dir>)
 import fs from 'fs';
@@ -47,6 +49,21 @@ const wellFormed = (s) => /^<svg[^>]*class="ps-mfx /.test(s) && s.endsWith('</sv
 	A(Fx.weatherHTML({ w: 'rain', turns: 4 }, 'a') === Fx.weatherHTML({ w: 'rain', turns: 4 }, 'a') && Fx.weatherHTML({ w: 'rain', turns: 4 }, 'a') !== Fx.weatherHTML({ w: 'rain', turns: 4 }, 'b') && Fx.weatherHTML(null) === '' && Fx.weatherHTML({ w: 'fog' }) === '', 'a frame drawn again shows the same rain; no weather (or one the game has not got) draws nothing');
 	const used = new Set(MOVE_CARDS.flatMap((c) => (c.fx || []).filter((f) => f.op === 'weather').map((f) => f.w)));
 	A([...used].every((w) => Fx.WEATHER[w]), 'every weather a card can call is drawn', [...used]);
+	// ---- stage 8: the terrain
+	const terr = new Set(MOVE_CARDS.flatMap((c) => (c.fx || []).filter((x) => x.op === 'terrain').map((x) => x.t)));
+	A(terr.size === 4 && [...terr].every((t) => Fx.TERRAIN[t]), 'every terrain a card can lay (Electric, Grassy, Misty, Psychic) is drawn', [...terr]);
+	const ts = [...terr].sort().map((t) => Fx.terrainHTML({ t, turns: 5 }, 'Kanto:0:3'));
+	A(ts.every((h, i) => h.includes('class="ps-terrain t-' + [...terr].sort()[i] + '"') && h.includes('<svg') && h.includes('ps-tplate') && />5</.test(h) && !/NaN|undefined|Infinity/.test(h) && (h.match(/<svg/g) || []).length === (h.match(/<\/svg>/g) || []).length) && new Set(ts.map((h) => h.replace(/t-[a-z]+/g, ''))).size === 4, 'each terrain has its own floor (sparks, grass, mist, rings) and a plate with the turns it has left');
+	A(Fx.terrainHTML({ t: 'grassy', turns: 3 }, 'a') === Fx.terrainHTML({ t: 'grassy', turns: 3 }, 'a') && Fx.terrainHTML({ t: 'grassy', turns: 3 }, 'a') !== Fx.terrainHTML({ t: 'grassy', turns: 3 }, 'b') && Fx.terrainHTML(null) === '' && Fx.terrainHTML({ t: 'lava' }) === '', 'a frame drawn again shows the same grass; no terrain (or one the game has not got) draws nothing');
+	// ---- stage 8: the sounds
+	const kit = /export const NAMES = \[([^\]]+)\]/.exec(fs.readFileSync(path.join(ROOT, 'site/ui/sfx.js'), 'utf8'))[1].match(/'[^']+'/g).map((x) => x.slice(1, -1));
+	const mute = Fx.FIGURES.filter((fig) => !Fx.soundOf(fig, 'Normal'));
+	A(mute.length === 0 && ['hurt', 'block', 'mend', 'faint', 'terrain'].every((k) => Fx.soundOf(k)), 'every one of the ' + Fx.FIGURES.length + ' effects has a sound, and so have a plain hurt, new Block, a heal, a faint and a terrain spreading', mute);
+	const notKit = Object.entries(Fx.SOUND).filter(([, v]) => !kit.includes(v.n)).map(([k, v]) => [k, v.n]);
+	A(kit.length > 30 && notKit.length === 0 && Object.values(Fx.SOUND).every((v) => v.p >= 0.4 && v.p <= 2 && v.v > 0 && v.v <= 0.7) && !kit.includes('music1'), 'each is one of the site\'s own kit sounds (no new sound file, no music), at a sensible pitch and not loud', notKit);
+	const types = Object.keys(Fx.TYPE_PITCH);
+	A(types.length === 18 && new Set(types.map((t) => Fx.soundOf('beam', t).pitch)).size === 18 && Fx.soundOf('beam', 'Fire').name === Fx.soundOf('beam', 'Ice').name && Fx.soundOf('beam', 'Ice').pitch > Fx.soundOf('beam', 'Fire').pitch && Fx.soundOf('nope') === null && Fx.soundOf('beam', 'Nope').pitch === Fx.SOUND.beam.p, 'a move\'s type bends its sound\'s pitch (an Ice beam is higher than a Fire one; all 18 types differ); an unknown effect has no sound');
+	A(new Set(['beam', 'fist', 'fangs', 'slash', 'shield', 'heal', 'bolt', 'wave'].map((k) => Fx.SOUND[k].n)).size === 8, 'a beam, a punch, a bite, a slash, a shield, a heal, a bolt and a shock wave do not share a sound');
 }
 
 // ---------------------------------------------------------------- the page
@@ -85,10 +102,18 @@ try {
 		A(await page.evaluate(() => { const e = document.querySelector('.ps-mfx'); const cs = getComputedStyle(e); return cs.animationName !== 'none' && cs.pointerEvents === 'none' && e.getBoundingClientRect().width > 40 && /7ac74c/i.test(e.innerHTML); }), `[${name}] it moves, is in Grass's colour, and never blocks a tap`);
 		A(await page.evaluate((portrait) => { const n = getComputedStyle(document.querySelector('.ps-mfx')).animationName; return portrait ? n === 'mf-shot-u' : n === 'mf-shot-l'; }, name === 'portrait'), `[${name}] ${name === 'portrait' ? 'on an upright screen it flies up the screen (yours stand below)' : 'it flies across from the left'}`);
 		await shot('1_vinewhip');
+		{
+			const h1 = await page.evaluate(() => window.__pokespire.heard().slice(-1)[0]);
+			A(!!h1 && h1[0] === 'leafstorm' && h1[1] === 'paper1' && Math.abs(h1[2] - 1.2 * 1.08) < 0.01, `[${name}] it is heard: Vine Whip's own sound (leaves), at Grass's pitch`, h1);
+		}
 		// a move that hits several times
 		await draw('');
 		r = await draw(`const me = v.combat.units.find((u) => u.side === 'you'), foe = v.combat.units.find((u) => u.side === 'foe'); foe.hp -= 6; me.energy -= 1; v.combat.log.push(me.name + ' plays Fury Swipes.');`);
 		A(r.fx.length >= 2 && r.fx.every((f) => f.on === r.foe && /mf-slash/.test(f.cls)), `[${name}] Fury Swipes slashes more than once`, r.fx);
+		{
+			const hs = await page.evaluate(() => window.__pokespire.heard().slice(-3).map((x) => x[0]));
+			A(hs.filter((k) => k === 'slash').length === 1, `[${name}] 3 slashes are heard as one slash (one sound of a kind in a frame)`, hs);
+		}
 		// the enemy's turn: ITS intent (not your last card) is the move shown on the one it aimed at
 		await draw(`const me = v.combat.units.find((u) => u.side === 'you'), foe = v.combat.units.find((u) => u.side === 'foe'); foe.intent = { id: 'bite', name: 'Bite', kind: 'attack', target: me.uid }; v.combat.log.push(me.name + ' plays Ember.');`);
 		r = await draw(`const me = v.combat.units.find((u) => u.side === 'you'), foe = v.combat.units.find((u) => u.side === 'foe'); me.hp -= 5; v.combat.round += 1; v.combat.log.push(me.name + ' plays Ember.', foe.name + ' plays Bite.');`);
@@ -116,6 +141,33 @@ try {
 			await shot('3_' + w);
 			r = await draw(`v.combat.field.weather = { w: a, turns: 4 };`, w);
 			A(r.fx.length === 0 && await page.evaluate(() => /4/.test(document.querySelector('.ps-wplate').textContent)), `[${name}] ${nm}: a turn later it is still there (4 left), and its sign is not shown again`, r.fx);
+		}
+		// the terrain (stage 8): on the floor, behind the Pokemon, with its plate; under the weather's plate when both are up
+		for (const [tk, nm] of [['electric', 'Electric Terrain'], ['grassy', 'Grassy Terrain'], ['misty', 'Misty Terrain'], ['psychic', 'Psychic Terrain']]) {
+			await draw('v.combat.field.weather = null; v.combat.field.terrain = null;');
+			const n0 = await page.evaluate(() => window.__pokespire.heard().length);
+			r = await draw(`v.combat.field.weather = null; v.combat.field.terrain = { t: a, turns: 5 };`, tk);
+			const got = await page.evaluate(() => { const a = document.querySelector('.ps-arena'), c = a.querySelector('.ps-terrain'), p = a.querySelector('.ps-tplate'); if (!c || !p) return null; const ar = a.getBoundingClientRect(), cr = c.getBoundingClientRect(), z = (e) => +getComputedStyle(e).zIndex || 0; return { cls: c.className, plate: p.textContent, wide: cr.width >= ar.width - 12, low: cr.bottom >= ar.bottom - 12 && cr.top > ar.top + ar.height * 0.4, marks: c.querySelectorAll('svg > *').length, moving: getComputedStyle(c.querySelector('svg')).animationName, under: z(c) < z(a.querySelector('.ps-side')), tint: getComputedStyle(c).backgroundImage !== 'none', pe: getComputedStyle(c).pointerEvents, plateTop: Math.round(p.getBoundingClientRect().top - ar.top) }; });
+			A(!!got && got.cls.includes('t-' + tk) && got.plate.includes(nm) && /5/.test(got.plate) && got.wide && got.low && got.marks >= 6 && got.moving !== 'none' && got.under && got.tint && got.pe === 'none', `[${name}] ${nm}: it lies along the arena's floor behind the Pokémon, it moves, and its plate says "${nm}" with 5 turns left`, got);
+			const heard = await page.evaluate((n) => window.__pokespire.heard().slice(n).map((x) => x[0]), n0);
+			A(r.fx.length === 1 && r.fx[0].on === 'arena' && /mf-field/.test(r.fx[0].cls) && heard.join() === 'terrain', `[${name}] ${nm}: a ring spreads over the arena as it starts, and it is heard once`, { fx: r.fx, heard });
+			if (tk === 'grassy') {
+				r = await draw(`v.combat.field.terrain = { t: 'grassy', turns: 4 }; v.combat.field.weather = { w: 'rain', turns: 3 };`);
+				const both = await page.evaluate(() => { const a = document.querySelector('.ps-arena'), w = a.querySelector('.ps-wplate').getBoundingClientRect(), t = a.querySelector('.ps-tplate').getBoundingClientRect(); return { apart: t.top >= w.bottom - 1, wide: !!a.querySelector('.ps-weather') && !!a.querySelector('.ps-terrain'), t: a.querySelector('.ps-tplate').textContent }; });
+				A(both.apart && both.wide && /4/.test(both.t), `[${name}] rain over Grassy Terrain: both are drawn, and the terrain's plate sits under the weather's (4 turns left)`, both);
+				await shot('4_terrain_rain');
+			}
+			await shot('4_' + tk);
+		}
+		r = await draw('v.combat.field.terrain = null; v.combat.field.weather = null;');
+		A(await page.evaluate(() => !document.querySelector('.ps-terrain') && !document.querySelector('.ps-tplate')), `[${name}] when the terrain ends the floor is the land's again`);
+		// what happens with no move to show for it is heard too: a faint
+		{
+			await draw('');
+			const n0 = await page.evaluate(() => window.__pokespire.heard().length);
+			await draw(`const foe = v.combat.units.find((u) => u.side === 'foe'); foe.hp = 0; foe.fainted = true; for (const u of v.combat.units) if (u.intent) u.intent.asleep = true;`);
+			const heard = await page.evaluate((n) => window.__pokespire.heard().slice(n).map((x) => x[0]), n0);
+			A(heard.includes('faint') && heard.length <= 4, `[${name}] a Pokémon fainting is heard (and a frame plays 4 sounds at most)`, heard);
 		}
 		// the weather ends
 		r = await draw('v.combat.field.weather = null;');

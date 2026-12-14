@@ -470,10 +470,44 @@ Its sign (a sun, a cloud, a snowflake, gusts) shows once over the arena as it st
 With the device's "reduce motion" setting, an effect shows still for a moment and the weather keeps its cast and plate
 but nothing falls.
 
-Not built yet: a different effect for each single move (they are by figure, 34 of them), sounds for the effects, and
-terrain drawn in the arena.
+Not built yet: a different effect for each single move (they are by figure, 34 of them). Sounds and terrain are stage 8
+(section 11).
 
-## 11. Later stages
+## 11. Stage 8: fight sounds and terrain (built 2026-12-14)
+
+The owner picked "Fight sounds + terrain" as the next stage. Both are in `pokespire/js/movefx.js` (the terrain's motion in
+`css/fx.css`), checked by `overworld/tests/pokespire_fx_test.mjs`. View only: nothing reads or changes a fight.
+
+**Sounds.** No new sound files and no music: each effect plays one of the site's own kit sounds (`site/ui/sfx.js`, the
+sounds every button of the site uses), through the same switch, and nothing sounds before the first press.
+
+- Each of the 34 effects has its sound (`SOUND`): a beam is a rush of air, a punch a thump, a bite a crunch, a slash a
+  slice, a shield a ring of foil, a heal a bright note, a bolt breaking glass, a shock wave a drum.
+- A move's **type bends the pitch** (`TYPE_PITCH`): an Ice beam is higher than a Fire one, Rock and Ground are lowest.
+- Things with no move to show for them are heard too: a plain hurt (poison, the weather), new Block, a heal, a faint,
+  the weather starting, a terrain spreading.
+- **One sound of a kind in a frame, 4 at most**, so a turn of many hits is not a wall of noise.
+- A spectator and a replay hear the same, since the sounds are made from the views alone.
+
+**Terrain.** The four terrains are drawn as a band along the arena's floor, behind the Pokémon, fading in from above so
+the land still shows:
+
+| Terrain | Drawn as |
+|---|---|
+| Electric | a yellow cast and sparks that flicker |
+| Grassy | a green cast and tufts of grass that sway |
+| Misty | a pink cast and low banks of mist that drift |
+| Psychic | a purple cast and rings that spread from the middle |
+
+- A plate under the place's name says which terrain it is and the turns it has left. With weather too, the terrain's
+  plate sits under the weather's.
+- A ring of the terrain's color spreads over the arena once as it starts.
+- With "reduce motion" the terrain keeps its cast and marks but nothing moves.
+
+Not built yet: sounds made for single moves (they are by effect), volume control beyond the site's on / off, and the
+hazards (Spikes, Stealth Rock) drawn on the floor.
+
+## 12. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
@@ -482,4 +516,5 @@ terrain drawn in the arena.
 5. ~~The page and the house rules~~ (stage 5, section 8).
 6. ~~The look~~ (stage 6, section 9).
 7. ~~Move effects and weather~~ (stage 7, section 10).
-8. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
+8. ~~Fight sounds and terrain~~ (stage 8, section 11).
+9. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).

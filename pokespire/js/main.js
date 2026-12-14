@@ -17,7 +17,7 @@ import * as Stars from '/site/stars.js';
 import { CARD } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
-import { moveFx, fxHTML, weatherHTML } from './movefx.js';
+import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf } from './movefx.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -358,18 +358,33 @@ function lastPlayed(v) {
 	return null;
 }
 const hitsOf = (c) => ((c.fx || []).find((f) => f.op === 'dmg') || {}).hits || 1;
-/** A move's effect, put over a Pokemon (from: the side its user stands on). */
+// THE SOUND OF A FIGHT (stage 8): what a frame shows is also heard, through the site's own sound kit (its switch, nothing
+// before the first press). One sound of a kind in a frame, 4 at most, so a turn of many hits is not a wall of noise.
+const HEARD = [];   // (the last sounds asked for: [key, the kit's sound, pitch]; the tests read it)
+let frameSounds = new Set();
+function fxSound(key, type) {
+	const sd = soundOf(key, type);
+	if (!sd || frameSounds.has(sd.name) || frameSounds.size >= 4) return;
+	frameSounds.add(sd.name);
+	HEARD.push([key, sd.name, sd.pitch]); if (HEARD.length > 80) HEARD.shift();
+	sfx.play(sd.name, sd.pitch, sd.vol);
+}
+/** A move's effect, put over a Pokemon (from: the side its user stands on), and heard. */
 function addFx(mon, card, from) {
 	const { fig } = moveFx(card);
+	fxSound(fig, card.type);
 	mon.insertAdjacentHTML('beforeend', fxHTML(fig, TYPE_COL[card.type] || '#fff', from, card.kind === 'attack' ? hitsOf(card) : 1));
 }
 function combatScreen(main, v, L) {
 	const C = v.combat;
 	if (!C) return;
+	frameSounds = new Set();
 	const fight = v.fight || {}, stop = stopOf(v);
 	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
 	const arena = h('div', 'ps-arena land-' + stop.land);
 	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
+	if (C.field && C.field.weather) arena.classList.add('has-weather');
+	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
 	arena.insertAdjacentHTML('beforeend', weatherHTML(C.field && C.field.weather, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
 	arena.appendChild(h('div', 'ps-who', fight.who ? esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
@@ -381,7 +396,7 @@ function combatScreen(main, v, L) {
 	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
 	const played = lastPlayed(v), turned = !!was && C.round > was.round;
 	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
-	const now = { key, round: C.round, weather: C.field && C.field.weather ? C.field.weather.w : null, units: {} };
+	const now = { key, round: C.round, weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
 	for (const u of C.units) {
 		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0, conds: JSON.stringify(u.conds || {}), intent: u.intent && !u.intent.asleep && !u.intent.frozen ? { id: u.intent.id, target: u.intent.target } : null };
 		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
@@ -407,7 +422,7 @@ function combatScreen(main, v, L) {
 				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind === 'attack' && (x.target === u.uid || x.card.target === 'allEnemies')) : null;
 				const card = foe ? foe.card : played && played.kind === 'attack' && !(u.side === 'you' && turned) ? played : null;
 				e.classList.add('fx-hit'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg', '-' + (p.hp - u.hp)));
-				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right');
+				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right'); else fxSound('hurt');
 			} else if (changed && !u.fainted) {
 				// a move put on this one (a weakening, a status): shown on it
 				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind !== 'attack' && moveFx(x.card).motion === 'foe' && (x.target === u.uid || !x.target)) : null;
@@ -419,9 +434,9 @@ function combatScreen(main, v, L) {
 				const mineCard = u.side === 'foe' ? (foeCards.find((x) => x.by === u.uid) || {}).card : played;
 				if (mineCard && mineCard.kind !== 'attack' && moveFx(mineCard).motion === 'self') addFx(mon, mineCard, u.side === 'you' ? 'left' : 'right');
 			}
-			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); }
-			if (u.block > p.block) e.classList.add('fx-block');
-			if (u.fainted && !p.fainted) e.classList.add('fx-faint');
+			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); fxSound('mend'); }
+			if (u.block > p.block) { e.classList.add('fx-block'); fxSound('block'); }
+			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); }
 			if (u.side === 'you' && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && C.round > was.round) e.classList.add('fx-lunge');
 		} else if (!u.fainted) e.classList.add('fx-enter');
@@ -429,7 +444,9 @@ function combatScreen(main, v, L) {
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
 	// the weather has just changed: its sign shows over the arena once
-	if (was && now.weather && now.weather !== was.weather) arena.insertAdjacentHTML('beforeend', fxHTML({ hail: 'snow' }[now.weather] || now.weather, '#fff'));
+	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); }
+	// a terrain has just spread: a ring of its color over the arena, once
+	if (was && now.terrain && now.terrain !== was.terrain) { arena.insertAdjacentHTML('beforeend', fxHTML('aura', { electric: '#f7d02c', grassy: '#7ac74c', misty: '#f0a8d0', psychic: '#c77dff' }[now.terrain] || '#fff').replace('mf-self', 'mf-field')); fxSound('terrain'); }
 	prevFight = now;
 	arena.appendChild(yours);
 	arena.appendChild(foes);
@@ -704,7 +721,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(),
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
 	wallet: () => Stars.stars(), pay: () => pay,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
