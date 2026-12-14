@@ -391,15 +391,28 @@ function starterScreen(main, v, L) {
 	const row = h('div', 'ps-starters');
 	(v.starters || []).forEach((s, i) => {
 		const col = h('div', 'ps-starter');
-		col.innerHTML = `${img(s.species, false, 'ps-bigspr')}<div class="ps-sname">${esc(s.name)}</div><div>${s.types.map(typeChip).join(' ')}</div>`;
-		const deck = h('div', 'ps-deckmini');
 		const counts = {}; for (const id of s.deck) counts[id] = (counts[id] || 0) + 1;
+		// (P5: it stands at the size it fights at, on a platform in its type's colours, with its first cards fanned beside it:
+		//  one of each card, the number of copies on it. The list of them under its name stays, for a reader and for small eyes.)
+		const stand = h('div', 'ps-stand', standHTML(s.species, s.types));
+		const fan = h('div', 'ps-fan5'), kinds = Object.entries(counts).slice(0, 5);
+		kinds.forEach(([id, n], k) => { const one = h('div', 'ps-fcard'); one.style.setProperty('--o', (k - (kinds.length - 1) / 2).toFixed(2)); one.style.zIndex = String(k + 1); one.appendChild(cardEl(id, {})); if (n > 1) one.appendChild(h('b', 'ps-fcount', '×' + n)); fan.appendChild(one); });
+		stand.appendChild(fan);
+		col.appendChild(stand);
+		col.insertAdjacentHTML('beforeend', `<div class="ps-sname">${esc(s.name)}</div><div>${s.types.map(typeChip).join(' ')}</div>`);
+		const deck = h('div', 'ps-deckmini');
 		deck.innerHTML = Object.entries(counts).map(([id, n]) => `<div>${n}× ${esc((CARD.get(id) || { name: id }).name)}</div>`).join('');
 		col.appendChild(deck);
 		col.appendChild(btn('Choose ' + esc(s.name), 'green wide b-pick', () => act({ t: 'pick', i }), { disabled: !has(L, { t: 'pick', i }) }));
 		row.appendChild(col);
 	});
 	main.appendChild(row);
+}
+
+/** P5: a Pokémon standing at the size it fights at, on a platform in its type's colours (its second type is the platform's rim). */
+function standHTML(species, types) {
+	const t = types || [], a = TYPE_COL[t[0]] || '#a8a77a', b = TYPE_COL[t[1] || t[0]] || a;
+	return `<div class="ps-mon5" style="--pf:${a};--pf2:${b}"><i class="ps-plinth" aria-hidden="true"></i>${img(species, false, 'ps-bigspr')}</div>`;
 }
 
 // ---- the map: the road this map crosses (its land behind the nodes), and the region's own map beside it
@@ -831,7 +844,15 @@ function overScreen(main, v) {
 	const won = v.phase === 'won';
 	main.appendChild(h('div', 'ps-head ' + (won ? 'ps-good' : 'ps-bad'), won ? `${nodeIcon('champion')} You are the Champion of ${esc(v.region.name)}!` : 'Your team fainted. The run is over.'));
 	if (won) main.insertAdjacentHTML('beforeend', storyHTML(v));
-	main.appendChild(h('div', 'ps-sub', `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}`));
+	// (P5: the team lined up at the size it fought at, each on a platform in its type's colours; lost, the line is grey)
+	const line = h('div', 'ps-lineup' + (won ? '' : ' fainted'));
+	(v.team || []).forEach((m) => { const one = h('div', 'ps-lmon', standHTML(m.species, m.types) + `<div class="ps-sname">${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>`); line.appendChild(one); });
+	main.appendChild(line);
+	// (the badges set in a row: the ones won, then a place for each one not won)
+	const gyms = (v.region && v.region.gyms) || [], got = Math.min(v.badges || 0, gyms.length);
+	if (gyms.length) main.appendChild(h('div', 'ps-badgerow', gyms.map((g, i) => `<span class="ps-bslot${i < got ? ' got' : ''}" title="${esc((v.region.towns[i] || '') + ' Gym')}">${i < got ? badgeHTML(v, i, g.type) : ''}</span>`).join('')));
+	const far = v.act + 1 >= (v.acts || 4) ? 'Reached the Pokémon League' : `Reached map ${v.act + 1} of ${(v.acts || 4) - 1}, the road to ${esc((v.region.towns || [])[v.act] || '')}`;
+	main.appendChild(h('div', 'ps-sub ps-far', won ? `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}` : `${far} · ${v.badges} badges`));
 	const p = h('div', 'ps-pay'); main.appendChild(p);
 	main.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet`));
 	const acts = h('div', 'ps-acts');
