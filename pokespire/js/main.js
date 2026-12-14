@@ -234,6 +234,9 @@ function render(v, L) {
 	paint(v);
 	stage.innerHTML = '';
 	const bn = h('div', 'ps-banner'); bn.id = 'ps-banner'; bn.hidden = true; stage.appendChild(bn);
+	// (the place behind this screen: the land of where the run is, at its hour; a meadow by day behind the menu. A fight has
+	//  its own scene in its arena, so none is drawn behind that.)
+	if (!v || v.phase !== 'combat') queueMicrotask(() => { if (stage.isConnected && !stage.querySelector('.ps-arena')) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: v.region.name + ':' + v.act + ':bg', hour: hourOf(v.floor || 0) } : { land: 'meadow', seed: 'menu', hour: 'day' }); });
 	if (!v) { if (MODE === 'normal') menuScreen(); else stage.appendChild(h('div', 'ps-wait', MODE === 'spectate' ? 'Waiting for ' + esc(SPECTATE) + '…' : 'Loading…')); banner(); if (pad) pad.refresh(true); return; }
 	stage.appendChild(hud(v, L));
 	const main = h('div', 'ps-main ps-ph-' + v.phase);
@@ -454,6 +457,11 @@ function mapScreen(main, v, L) {
 const FX = new FxLayer();
 // G3: the scene under the Pokémon (pokespire/js/scenery.js): the land in layers that drift, lit by the hour and the weather.
 const SCENE = new SceneLayer();
+// The PLACE behind every screen that is not a fight (owner, 2026-12-14: "look for areas with the least amount of polish":
+// the menu, the starters, a Pokémon Center, a Mart, an event, tall grass, a reward and the end were a heading and buttons
+// on a flat colour). The land you are in is drawn behind them, dimmed: the same scene its fights are fought in.
+const BACKDROP = new SceneLayer();
+if (BACKDROP.canvas) BACKDROP.canvas.className = 'ps-stagebg';
 // G2: every card on the page gets its pixel picture; the ones in your hand are alive (pokespire/js/cardpaint.js).
 const CARDPAINT = startCardPaint({ find: (id) => CARD.get(id) || null, alive: (cv) => !!cv.closest('.ps-hand') });
 const CARDTILT = startCardTilt();
@@ -490,6 +498,7 @@ const QUALITY = startQuality({
 	apply(level, B) {
 		FX.setStill(B.still); FX.setShare(B.particles || 1);
 		SCENE.setStill(B.still); SCENE.setFps(B.sceneFps || 1);
+		BACKDROP.setStill(B.still); BACKDROP.setFps(Math.max(1, (B.sceneFps || 2) >> 1));   // (behind a menu it need only drift: half the fight's pace)
 		MAPSCENE.setStill(B.still);
 		CARDPAINT.setStill(!B.cardsAlive); CARDTILT.setStill(!B.tilt);
 		const root = document.documentElement; root.classList.remove('q-full', 'q-light', 'q-still'); root.classList.add('q-' + level); root.dataset.quality = level;
@@ -938,7 +947,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

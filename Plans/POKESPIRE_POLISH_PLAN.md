@@ -1,0 +1,137 @@
+# Pokespire polish plan
+
+Owner, 2026-12-14: "examine the full game loop and look for areas with the least amount of polish. look at screenshots
+online of slay the spire 2 and make a plan to bring this game up to that visual quality standard".
+
+This follows `Plans/POKESPIRE_GRAPHICS_PLAN.md` (stages G1 to G8, all built). That plan made the fight, the cards and the
+map pixel art. This one is about what a player sees across the WHOLE loop, screen by screen. Section 6 holds the
+owner's decisions.
+
+## 1. What was looked at
+
+- **Our loop:** every screen was captured from the running game on 2026-12-14: the menu, the campaign list, the
+  starters, the map, the bag, a wild fight, an Ace Trainer fight, a Gym fight, a reward, a Pokémon Center, a Poké Mart,
+  an event, tall grass, the run lost and the run won. Desktop and phone.
+- **The standard:** the six screenshots on Slay the Spire 2's store page (two fights, the character choice and three
+  more), and what early-access reviews say of its look. They were looked at for what makes a screen read as finished.
+  None of its art, characters or layouts is copied: section 2 is our own reading of general qualities, and everything in
+  section 4 is drawn here in our own pixel style.
+
+## 2. What that standard does
+
+These are qualities of the screens, not things to imitate.
+
+1. **The scene fills the screen.** A fight is not in a box. The whole window is the place, and the interface floats on
+   it in the corners.
+2. **The fighters are big.** A character is about a third of the screen's height, with a clear outline, standing on a
+   ground that goes back into the picture.
+3. **The background stays back.** It is darker and less saturated than what stands in front of it, so the eye goes to
+   the fighters and the cards.
+4. **Very little frame.** A thin bar of icons along the top. Health is a bar under each fighter, not a panel.
+5. **The hand is a fan.** Cards overlap along the bottom edge; the one you point at lifts and grows large enough to
+   read.
+6. **Every screen is a picture.** Choosing a character is a full-screen illustration with a bold colour and a large
+   title. Nothing is a heading and a column of buttons on a flat colour.
+7. **Numbers and hits are loud.** A big number, sparks, a clear moment of impact.
+
+Reviews say much the same: more animation and visual depth than the first game, a familiar and refined interface, and
+some placeholder art still in it.
+
+## 3. Where Pokespire stands, least polished first
+
+| Screen | What it is today | Against section 2 |
+|---|---|---|
+| Menu | A title and five buttons on a green gradient. | No picture at all (6). The first thing a player sees. |
+| Run lost / won | A line of text, two buttons, two thirds of the screen empty. | No picture (6); the end of a run has no moment. |
+| Pokémon Center, event | A heading and a column of buttons. | No picture (6); nothing says where you are. |
+| Starters, tall grass | Three panels with a sprite each, half the screen empty below. | Small sprites (2); no place (6). |
+| Poké Mart | Cards and item slabs in a row; the item slabs are flat colour blocks. | The slabs are the plainest thing in the game. |
+| Bag, options, pick-a-card | The kit's rounded pop-up, untouched by the pixel interface. | Out of style with everything else. |
+| Fight | Pixel scene, moving Pokémon, effects, pixel cards and interface. | Boxed: the arena is about 40% of the screen, the fighters are small (1, 2), the plates are heavy (4), the hand is a flat row of small cards (5), a log box takes the bottom. |
+| Map | Pixel land, roads, landmarks. | Boxed beside a side panel; otherwise good. |
+| Reward | Cards dealt in on a flat colour. | No place (6). |
+
+Since this survey the land's scene has been put behind every screen that is not a fight (section 5), which answers
+"no place" at its simplest. The rest of the table stands.
+
+## 4. The plan
+
+Each stage is view only, with a test of its own and its looks pinned (`pokespire_looks_test`), and is judged by the
+owner on a before-and-after of the same screen.
+
+**P1. The fight fills the screen.** The largest change, and the one the standard is built on.
+- The arena becomes the whole stage: its scene runs edge to edge, and the top bar, the hand, the piles and End turn
+  float on it.
+- The Pokémon are drawn half as large again (the sprite's pixels at 3 for 1 instead of 2), standing lower on a floor
+  that takes the bottom third.
+- The plate over each Pokémon shrinks to a name, a health bar and its orbs; types, conditions and the held item fold
+  into a line of icons that opens on a point or a tap.
+- The log leaves the bottom of the screen and becomes a button that opens it.
+
+**P2. The hand is a fan.**
+- Cards overlap along the bottom edge and are larger than today. The one pointed at lifts, straightens and grows.
+- A touch selects, a second touch plays (as now), so the larger overlap costs nothing on a phone; a pad steps along
+  the fan.
+
+**P3. A place for every stop.** One pixel scene for each kind of stop, drawn here.
+- A Pokémon Center: a counter, a lamp, beds in a warm room. A Poké Mart: shelves and a till. Tall grass: the grass
+  itself, with the three Pokémon standing in it at fight size. An event: a bend in the road, with what the event is
+  about set in it. A reward: the ground the fight was on, the cards laid on it.
+- These are rooms and props of our own. No person is drawn in them beyond the figures the game already has.
+
+**P4. A title screen.** A pixel landscape that drifts (the layers the fights use), the name as pixel lettering of its
+own with a shine that crosses it, and the buttons as a column of pixel plates. A different land each visit.
+
+**P5. A beginning and an end.**
+- Starters: each of the three stands at fight size on a platform in its type's colours, with its first cards fanned
+  beside it.
+- The run won: the team lined up at fight size under the campaign's last words, badges set in a row.
+- The run lost: the same line-up, greyed, with how far the run got.
+
+**P6. The Mart's goods.** An item or a key item for sale is a pixel plate with its own icon large, its name and its
+price tag, in place of a flat colour slab.
+
+**P7. Pop-ups in the same pixels.** The bag, the options, pick-a-card, choose-a-target and the replay bar take the
+pixel panel and button of stage G7.
+
+**P8. The map fills its screen.** The land runs to the edges; the chapter, the region and the Gym ahead float over it
+as plates that can be folded away.
+
+## 5. Order, size, and what is already done
+
+| Order | Stage | Why here | Size |
+|---|---|---|---|
+| done | The land behind every screen that is not a fight | The cheapest answer to "no picture": one layer, every plain screen. Built 2026-12-14 with this plan. | small |
+| 1 | P1 The fight fills the screen | A player is in a fight most of the time, and it is the biggest gap to the standard. | large |
+| 2 | P2 The hand is a fan | Needs P1's room at the bottom of the screen. | medium |
+| 3 | P4 A title screen | The first impression; small and self-contained. | small |
+| 4 | P3 A place for every stop | Five scenes to draw; each can ship alone. | medium |
+| 5 | P5 A beginning and an end | Uses P1's fight-size sprites. | medium |
+| 6 | P6, P7 Goods and pop-ups | Small, and they remove the last flat blocks. | small |
+| 7 | P8 The map fills its screen | The map is already good; this is the last of the boxes. | medium |
+
+## 6. Decisions for the owner
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Whether the fight leaves its box (P1) | Yes: it is what the standard rests on. It changes where everything on the fight screen sits. |
+| 2 | Whether the hand becomes an overlapping fan (P2) | Yes, with touch kept as select-then-play. |
+| 3 | Which stage is first | P1. |
+
+Answers (owner, 2026-12-14, asked all three at once):
+
+1. **"Fill the screen"**: the fight leaves its box (P1 as written).
+2. **"Fan, select then play"**: the hand overlaps along the bottom edge; on touch one tap selects and a second plays.
+3. **"The fight fills the screen"**: P1 is first, so the order in section 5 stands.
+
+No stage of this plan is built yet beyond the land behind the plain screens.
+
+## 7. What this cannot do
+
+- **It will not look hand-painted.** The standard is drawn by illustrators and animated bone by bone. Pokespire is
+  pixel art made by rule. The aim is that every screen is as finished and as deliberate, in its own style.
+- **The Pokémon are the game's own sprites,** one still frame each, moved by rule. Larger sprites (P1) show their
+  pixels more; that is the style, but it will be judged on the before-and-after.
+- **Trainers:** only the figures drawn for Pokespire can be redrawn or given more. Those shown by the game's own
+  sprites stay as they are.
+- **"As good as" is the owner's call,** made on each stage's before-and-after, never a test's or Claude's.

@@ -171,7 +171,7 @@ export class SceneLayer {
 		}
 		this.light = light;
 		// (under everything else in the arena: right after the old vector backdrop, which stays as what shows if a canvas cannot)
-		const first = arena.querySelector('.ps-backdrop');
+		const first = arena.querySelector(':scope > .ps-backdrop');   // (its own old backdrop only: a screen shown whole has other backdrops deeper inside it)
 		const after = first ? first.nextSibling : arena.firstChild;
 		if (this.canvas.parentNode !== arena || this.canvas.previousSibling !== first) arena.insertBefore(this.canvas, after === this.canvas ? this.canvas.nextSibling : after);
 		arena.dataset.hour = light.hour;
