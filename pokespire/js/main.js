@@ -22,6 +22,7 @@ import { faceHTML, nameInWho, nodeTrainer, storyHTML, vsHTML } from './story.js'
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf } from './scenery.js';
 import { MapLayer } from './mapscene.js';
+import { startQuality, slowWatch, LEVEL_NAME } from './quality.js';
 import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
@@ -244,7 +245,7 @@ function render(v, L) {
 	banner();
 	if (pad) pad.refresh();
 	// (G5: a change of screen is wiped in: 8 bars lift away in steps; it takes no tap and is gone in half a second)
-	if (prevPhase && prevPhase !== v.phase && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+	if (prevPhase && prevPhase !== v.phase && QUALITY.budget().wipes) {
 		const wipe = h('div', 'ps-wipe', '<i></i>'.repeat(8));
 		wipe.dataset.from = prevPhase; wipe.dataset.to = v.phase; wipe.setAttribute('aria-hidden', 'true');
 		stage.appendChild(wipe);
@@ -293,7 +294,7 @@ const TICKS = [];   // (the last numbers ticked: [from, to]; the tests read it)
 /** A number that changed counts to its new value in 6 held steps (at once with "reduce motion"). Its final value is in data-to. */
 function tickNumber(el, from, to, fmt = (n) => String(n)) {
 	el.dataset.to = fmt(to);
-	if (from == null || from === to || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = fmt(to); return; }
+	if (from == null || from === to || STILL()) { el.textContent = fmt(to); return; }
 	TICKS.push([from, to]); if (TICKS.length > 20) TICKS.shift();
 	const steps = 6; let i = 0;
 	el.classList.add('ps-tick'); el.textContent = fmt(from);
@@ -328,6 +329,9 @@ function soundButtons(box, col) {
 		e.currentTarget.textContent = volWords();
 		sfx.play('chips1', 1, 0.6);
 	}));
+	// (G8: the graphics level: a button that steps, so a key, a pad and a finger all work it. With the device's own
+	//  "reduce motion" on it says Still and cannot be raised from here.)
+	box.appendChild(btn(qualityWords(), col + ' wide b-quality', (e) => { QUALITY.next(); e.currentTarget.textContent = qualityWords(); }, { title: 'Full: everything moves. Lighter: the same look with less in motion. Still: nothing moves.' }));
 }
 function menuScreen() {
 	const box = h('div', 'ps-menu');
@@ -458,7 +462,7 @@ const FLOWN = [];   // (the last cards flown: their ids; the tests read it)
 let flyFrom = null;   // (the hand card just pressed: { id, rect, node }, taken before the hand is drawn again)
 function flyCard() {
 	const f = flyFrom; flyFrom = null;
-	if (!f || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+	if (!f || STILL()) return;
 	const arena = document.querySelector('.ps-arena'); if (!arena || !f.rect.width) return;
 	const ar = arena.getBoundingClientRect(), wrap = document.createElement('div'), card = f.node.cloneNode(true);
 	// (the copy keeps the picture the card was showing: a copied canvas is blank until it is drawn on)
@@ -477,7 +481,24 @@ function flyCard() {
 	FLOWN.push(f.id); if (FLOWN.length > 20) FLOWN.shift();
 	setTimeout(() => wrap.remove(), 900);
 }
-{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
+// G8: one switch over all the motion (pokespire/js/quality.js): Full, Lighter, Still. The device's own "reduce motion"
+// is Still. On Full, a device that cannot keep up for a while is moved to Lighter by itself, once, and told so.
+const SLOW = slowWatch();
+const QUALITY = startQuality({
+	store: (() => { try { return window.localStorage; } catch (e) { return null; } })(),
+	mq: typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null,
+	apply(level, B) {
+		FX.setStill(B.still); FX.setShare(B.particles || 1);
+		SCENE.setStill(B.still); SCENE.setFps(B.sceneFps || 1);
+		MAPSCENE.setStill(B.still);
+		CARDPAINT.setStill(!B.cardsAlive); CARDTILT.setStill(!B.tilt);
+		const root = document.documentElement; root.classList.remove('q-full', 'q-light', 'q-still'); root.classList.add('q-' + level); root.dataset.quality = level;
+	},
+});
+SCENE.onGap = (gap) => { if (SLOW.feed(gap) && QUALITY.slow()) toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); };
+/** Nothing should move: the Still level (which the device's "reduce motion" also is). */
+const STILL = () => QUALITY.still();
+const qualityWords = () => 'Graphics: ' + LEVEL_NAME[QUALITY.level()];
 const VS_SHOWN = [];   // (G6: the last trainers a VS card was shown for; the tests read it)
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
@@ -532,7 +553,7 @@ function combatScreen(main, v, L) {
 	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
 	const was = prevFight && prevFight.key === key ? prevFight : null;
 	// (G6: as a trainer's fight OPENS, a card says who it is, against which of your Pokémon; it takes no tap and leaves by itself)
-	if (!was && fight.who && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+	if (!was && fight.who && !STILL()) {
 		const mine0 = C.units.find((x) => x.side === 'you' && !x.fainted && !x.gone), card = vsHTML(v, fight.who, mine0 ? { name: mine0.name, sprite: spriteOf(mine0.species, false) } : null);
 		if (card) { arena.insertAdjacentHTML('beforeend', card); VS_SHOWN.push(nameInWho(fight.who)); if (VS_SHOWN.length > 20) VS_SHOWN.shift(); const el = arena.querySelector('.ps-vs'); setTimeout(() => { if (el) el.remove(); }, 1700); }
 	}
@@ -917,7 +938,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

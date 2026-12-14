@@ -120,8 +120,11 @@ export class FxLayer {
 		this.heads = []; this.marks = []; this.later = [];   // (part 2: figures in flight, marks on the spot, and what is still to come)
 		this.played = [];   // (the last figures played: [card id, figure, 'shot' | 'fall' | 'mark', how many, signature?]; the tests read it)
 		this.log = [];   // (the last hits landed: [type, weight, particles, x, y]; the tests read it)
+		this.share = 1;   // (G8: how much of a burst is thrown, 0..1: the 'Lighter' level throws half)
 		this.still = false;
 	}
+	/** G8: throw this share of every burst and trail (1 everything, 0.5 half). */
+	setShare(s) { this.share = Math.max(0.1, Math.min(1, +s || 1)); }
 	/** Reduce motion: nothing is thrown and nothing flashes (set by the page from the media query). */
 	setStill(on) { this.still = !!on; if (this.still) { this.parts = []; this.glows = []; this.stop = null; this.heads = []; this.marks = []; this.later = []; this.draw(); } }
 	attach(arena) {
@@ -137,7 +140,7 @@ export class FxLayer {
 		if (delay > 0 && !this.still && this.canvas) { this.later.push({ left: delay | 0, run: () => this.hit({ type, weight, x, y, dir, seed }) }); this.wake(); return -1; }
 		if (this.still || !this.canvas) { this.log.push([type, wt, 0, x, y]); if (this.log.length > 40) this.log.shift(); return 0; }
 		const K = kitOf(type), w = WEIGHT[wt], cx = x * this.canvas.width, cy = y * this.canvas.height;
-		const fresh = burstOf(type, wt, seed, dir).map((p) => ({ ...p, x: p.x + cx, y: p.y + cy }));
+		const all = burstOf(type, wt, seed, dir), fresh = all.slice(0, Math.max(2, Math.ceil(all.length * this.share))).map((p) => ({ ...p, x: p.x + cx, y: p.y + cy }));
 		this.parts = this.parts.concat(fresh);
 		if (this.parts.length > MAX_PARTICLES) this.parts = this.parts.slice(this.parts.length - MAX_PARTICLES);
 		this.glows.push({ x: cx, y: cy, r: w[2], col: K.light, age: 0, life: 7 });
@@ -190,7 +193,7 @@ export class FxLayer {
 		const trail = [];
 		this.heads = this.heads.map((h) => ({ ...h, age: h.age + 1 })).filter((h) => h.age <= h.ticks);
 		for (const h of this.heads) {
-			if (h.age < 1 || h.kind === 'beam' || h.kind === 'bolt') continue;
+			if (h.age < 1 || h.kind === 'beam' || h.kind === 'bolt' || (this.share < 1 && h.age % 2)) continue;
 			const k = h.age / h.ticks, r = rngOf(h.seed + '|' + h.age);
 			for (let i = 0; i < h.trail; i++) trail.push({ x: h.x0 + (h.x1 - h.x0) * k - h.dir * 2 + (r() - 0.5) * 3, y: h.y0 + (h.y1 - h.y0) * k + (r() - 0.5) * 3, vx: -h.dir * (0.2 + r() * 0.5), vy: (r() - 0.5) * 0.6, life: 5 + ((r() * 5) | 0), age: 0, col: h.cols[(r() * 3) | 0], shape: h.shape === 'ring' || h.shape === 'wisp' ? 'mote' : h.shape, size: 2, grav: 0, drag: 0.9, sway: 0, ph: 0 });
 		}
@@ -236,5 +239,5 @@ export class FxLayer {
 		};
 		this.raf = requestAnimationFrame(loop);
 	}
-	stats() { return { heads: this.heads.length, marks: this.marks.length, later: this.later.length, played: this.played.slice(), parts: this.parts.length, glows: this.glows.length, stop: this.stop ? this.stop.left : 0, running: !!this.raf, ticks: this.ticks, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, log: this.log.slice(), still: this.still }; }
+	stats() { return { share: this.share, heads: this.heads.length, marks: this.marks.length, later: this.later.length, played: this.played.slice(), parts: this.parts.length, glows: this.glows.length, stop: this.stop ? this.stop.left : 0, running: !!this.raf, ticks: this.ticks, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, log: this.log.slice(), still: this.still }; }
 }

@@ -138,3 +138,14 @@
 	#stage .ps-face.has-frames.on-node, #stage .ps-arena .ps-face.has-frames.in-who { animation: none !important; background-position: 0 0; }
 	.ps-vs { display: none; }
 }
+
+/* ================================================================ G8: SPEED AND OPTIONS
+   (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Start building G8"; pokespire/js/quality.js).
+   The level is a class on the page: q-full, q-light, q-still. Still is what "reduce motion" does, chosen by hand: the
+   sheets' own reduce-motion rules cannot be reached from a class, so everything in the game is stopped here at once. */
+html.q-still #stage *, html.q-still #stage *::before, html.q-still #stage *::after { animation: none !important; transition: none !important; }
+html.q-still .ps-fly, html.q-still #stage .ps-vs, html.q-still #stage .ps-wipe, html.q-still #stage .ps-fxcanvas, html.q-still #stage .ps-dust, html.q-still #stage .ps-mbit { display: none !important; }
+html.q-still #stage .pc-card.tilt { transform: none; }
+/* (Lighter: the same look with less in motion. The layers are asked for less in main.js; these are the parts CSS moves.) */
+html.q-light #stage .pc-card.foil .pc-sheen, html.q-light #stage .ps-orb.on, html.q-light #stage .ps-walker .ps-walkspr, html.q-light #stage .ps-shadow { animation: none !important; }
+html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !important; }
