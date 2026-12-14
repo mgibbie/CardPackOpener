@@ -1097,7 +1097,7 @@ try {
 		await t.ready(); await start(t); await sleep(400);
 		const mid = (q) => t.page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, q);
 		const plan = await t.page.evaluate(() => { const g = window.__rpets, S = g.M.S, a = g.R.legal(S, 'a').find((x) => x.t === 'paint'); return { card: a.card, sym: a.pet + ':' + a.slot, pet: a.pet, slot: a.slot, c: S.cards[a.card].c, hex: g.R.COLOR_HEX[S.cards[a.card].c] }; });
-		const look0 = await t.page.evaluate((plan) => { const g = window.__rpets, el = document.querySelector(`.rp-table .rp-pet[data-uid="${plan.pet}"]`); return { hue: g.view().pets[plan.pet].hue, bg: getComputedStyle(el).backgroundColor, n: g.look.blended[plan.pet] || 0 }; }, plan);
+		const look0 = await t.page.evaluate((plan) => { const g = window.__rpets, el = document.querySelector(`.rp-table .rp-pet[data-uid="${plan.pet}"]`); return { hue: g.view().pets[plan.pet].hue, bg: getComputedStyle(el).backgroundColor, n: g.lookFx.blended[plan.pet] || 0 }; }, plan);
 		const from = await mid(`.rp-card[data-card="${plan.card}"]`);
 		await t.page.mouse.move(from.x, from.y); await t.page.mouse.down();
 		await t.page.mouse.move(from.x - 3, from.y - 3);
@@ -1112,7 +1112,7 @@ try {
 		await t.page.mouse.up(); await sleep(400);
 		// (the painted Pet's card: it takes its new blend's color, and the color it had washes off it)
 		{
-			const bl = await t.page.evaluate((plan, b) => { const g = window.__rpets, V = g.view(), el = document.querySelector(`.rp-table .rp-pet[data-uid="${plan.pet}"]`), fx = el.querySelector('.rp-blendfx'); return { hueWas: b.hue, hue: V.pets[plan.pet].hue, cardHue: el.style.getPropertyValue('--hue'), bgWas: b.bg, bg: getComputedStyle(el).backgroundColor, counted: (g.look.blended[plan.pet] || 0) - b.n, fx: !!fx, fxWas: fx ? fx.style.getPropertyValue('--hue-was') : null, fxPe: fx ? getComputedStyle(fx).pointerEvents : null, fxAnim: fx ? getComputedStyle(fx).animationName : null }; }, plan, look0);
+			const bl = await t.page.evaluate((plan, b) => { const g = window.__rpets, V = g.view(), el = document.querySelector(`.rp-table .rp-pet[data-uid="${plan.pet}"]`), fx = el.querySelector('.rp-blendfx'); return { hueWas: b.hue, hue: V.pets[plan.pet].hue, cardHue: el.style.getPropertyValue('--hue'), bgWas: b.bg, bg: getComputedStyle(el).backgroundColor, counted: (g.lookFx.blended[plan.pet] || 0) - b.n, fx: !!fx, fxWas: fx ? fx.style.getPropertyValue('--hue-was') : null, fxPe: fx ? getComputedStyle(fx).pointerEvents : null, fxAnim: fx ? getComputedStyle(fx).animationName : null }; }, plan, look0);
 			if (bl.hue !== bl.hueWas) A(bl.cardHue === bl.hue && bl.bg !== bl.bgWas && bl.counted === 1 && bl.fx && bl.fxWas === bl.hueWas && bl.fxPe === 'none' && bl.fxAnim === 'rp-blendfx', 'the Pet just painted wears its new blend: her card changes color, and the color it had washes off it (it takes no clicks)', bl);
 			else A(bl.counted === 0 && !bl.fx && bl.bg === bl.bgWas, 'that paint left her blend as it was: her card keeps its color, and nothing washes over it', bl);
 		}
@@ -1139,7 +1139,7 @@ try {
 		await t.page.mouse.up(); await sleep(400);
 		A(await t.page.evaluate(() => { const V = window.__rpets.view(); return V.canvas.O.join() === 'a0' && !!V.used.move; }), 'let go on it: Sunset moves to the orange spot');
 		// (the Pet card itself went there: it glided from her Palette spot to the Canvas, and was counted as Sunset's move)
-		{ const gl = await t.page.evaluate(() => ({ a0: window.__rpets.look.moved.a0 || 0, n: window.__rpets.look.glides })); A(gl.a0 >= 1 && gl.n >= 1, 'her card glides from the Palette to the orange spot (a Pet card that moves is shown moving, like a color card)', gl); }
+		{ const gl = await t.page.evaluate(() => ({ a0: window.__rpets.lookFx.moved.a0 || 0, n: window.__rpets.lookFx.glides })); A(gl.a0 >= 1 && gl.n >= 1, 'her card glides from the Palette to the orange spot (a Pet card that moves is shown moving, like a color card)', gl); }
 		// the log: a line about a color starts with its swatch
 		await t.page.evaluate(async () => { const g = window.__rpets, a = g.R.legal(g.M.S, 'a').find((x) => x.t === 'paint'); await g.act(a); });
 		await sleep(300);
@@ -1173,9 +1173,9 @@ try {
 			const g = window.__rpets, S = g.M.S, V = g.view(); document.documentElement.classList.add('rp-still');
 			const a = g.R.legal(S, 'a').find((x) => x.t === 'paint' && S.cards[x.card].c !== V.pets[x.pet].colors[x.slot]);
 			if (!a) { document.documentElement.classList.remove('rp-still'); return null; }
-			const was = V.pets[a.pet].hue, n0 = g.look.blends; await g.act(a);
+			const was = V.pets[a.pet].hue, n0 = g.lookFx.blends; await g.act(a);
 			const el = document.querySelector(`.rp-table .rp-pet[data-uid="${a.pet}"]`), V2 = g.view();
-			const out = { changed: V2.pets[a.pet].hue !== was, counted: g.look.blends - n0, cardHue: el.style.getPropertyValue('--hue') === V2.pets[a.pet].hue, fxShown: [...document.querySelectorAll('.rp-blendfx')].filter((x) => getComputedStyle(x).display !== 'none').length, gliding: document.querySelectorAll('.rp-pet.rp-glide').length, anims: el.getAnimations().length };
+			const out = { changed: V2.pets[a.pet].hue !== was, counted: g.lookFx.blends - n0, cardHue: el.style.getPropertyValue('--hue') === V2.pets[a.pet].hue, fxShown: [...document.querySelectorAll('.rp-blendfx')].filter((x) => getComputedStyle(x).display !== 'none').length, gliding: document.querySelectorAll('.rp-pet.rp-glide').length, anims: el.getAnimations().length };
 			document.documentElement.classList.remove('rp-still');
 			return out;
 		});
