@@ -228,6 +228,14 @@ html body { background: radial-gradient(circle at 45% 32%, color-mix(in srgb, va
 .ps-faces { display: flex; gap: 4px; align-items: flex-end; }
 .ps-faces .ps-face { width: 28px; height: 56px; }
 .ps-faces .ps-face:last-child { width: 36px; height: 72px; margin-left: 8px; }
+/* (a trainer the game has no sprite of is shown by their ace Pokemon: a square sprite, whole, standing on the same line) */
+.ps-face.ps-ace { width: 56px; height: 56px; background-size: contain; background-position: 50% 100%; }
+.ps-face.ps-ace.on-node { width: 36px; height: 36px; left: 82%; bottom: 4%; margin-left: -18px; }
+.btn.ps-node.t-gym .ps-face.ps-ace.on-node, .btn.ps-node.t-champion .ps-face.ps-ace.on-node { width: 44px; height: 44px; left: 86%; }
+.ps-face.ps-ace.in-who { width: 32px; height: 32px; margin: -8px 6px -6px 0; }
+.ps-boss .ps-face.ps-ace { width: 64px; height: 64px; }
+.ps-faces .ps-face.ps-ace { width: 40px; height: 40px; }
+.ps-faces .ps-face.ps-ace:last-child { width: 52px; height: 52px; margin-left: 8px; }
 .ps-story { background: rgba(0, 0, 0, .28); border-radius: 12px; padding: 8px 10px; font-size: 17px; line-height: 1.15; border-left: 4px solid var(--rg3, var(--attn)); }
 .ps-story p { margin: 3px 0 0; }
 .ps-storytitle { font-size: 21px; color: var(--rg3, var(--attn)); line-height: 1; }

@@ -5,6 +5,7 @@
 // built from, cut to pokespire/faces), never a newly drawn likeness. A trainer the game has no sprite of has no face here: their
 // node keeps its badge or its icon.
 import { CAMPAIGNS, STORY, BADGES } from './campaigns.js';
+import { SPECIES } from './species.js';
 
 const D = '/overworld/data/people/';
 const d = (...names) => Object.fromEntries(names.map((n) => [n, D + n.toLowerCase().replace(/[^a-z]+/g, '_').replace(/_$/, '') + '.png']));
@@ -23,10 +24,25 @@ export const FACES = {
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** The address of a trainer's sprite sheet in a campaign, or '' (a random region's made-up people have none). */
 export function faceOf(campaign, name) { const F = campaign && FACES[campaign]; return (F && Object.prototype.hasOwnProperty.call(F, name) && F[name]) || ''; }
-/** A trainer's face as HTML (the first frame of the game's sprite of them), or '' when the game has none. */
+/**
+ * A trainer with no sprite is shown by their ACE (owner, 2026-12-14: asked what Unova, Kalos, Alola, Galar and Paldea
+ * should show, "Ace Pokémon"): the species that leads their team in the campaign's own data, or '' for nobody of it.
+ */
+export function aceOf(campaign, name) {
+	const C = campaign && CAMPAIGNS[campaign];
+	if (!C) return '';
+	const g = C.gyms.find((p) => p.name === name) || C.e4.find((p) => p.name === name) || (C.champion.name === name && C.champion) || (C.villain.boss.name === name && C.villain.boss) || (C.rival.name === name && C.rival);
+	const sp = g ? g.team[0] : C.villain.name === name ? C.villain.grunts[0] : '';
+	return sp && SPECIES[sp] && SPECIES[sp].p ? sp : '';
+}
+/** A trainer's face as HTML: the first frame of the game's sprite of them, else their ace Pokémon's sprite, else ''. */
 export function faceHTML(campaign, name, cls = '') {
 	const f = faceOf(campaign, name);
-	return f ? `<span class="ps-face${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')"></span>` : '';
+	if (f) return `<span class="ps-face${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')"></span>`;
+	const sp = aceOf(campaign, name);
+	if (!sp) return '';
+	const label = `${name}: ${SPECIES[sp].n}`;
+	return `<span class="ps-face ps-ace${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}" data-ace="${esc(sp)}" style="background-image:url('/overworld/data/pokemon/${esc(SPECIES[sp].p)}')"></span>`;
 }
 /** Who stands on a map's node in a campaign (a name), or '': a Gym's leader, the League's four in their order, the Champion,
  *  and on a story node the rival, the villain team or its boss. v: a run's view; nd: one of its map's nodes. */
