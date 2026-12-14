@@ -1262,7 +1262,7 @@ function render(V) {
 	// side: info + feed
 	const side = h('div', 'rp-side');
 	side.appendChild(h('div', 'rp-panel rp-info', infoHtml(V)));
-	const feed = h('div', 'rp-panel rp-feed'); for (const l of feedLines.slice(0, 14)) feed.appendChild(h('div', 'rp-line t-' + l.t, (l.c && CH[l.c] ? dot(l.c) + ' ' : '') + esc(l.text)));   // (the log: a line about a color starts with its swatch)
+	const feed = h('div', 'rp-panel rp-feed'); for (const l of feedLines.slice(0, 14)) feed.appendChild(h('div', 'rp-line t-' + l.t, '<span class="rp-mark">' + (l.c && CH[l.c] ? dot(l.c) + ' ' : '') + esc(l.text) + '</span>'));   // (the log: a line about a color starts with its swatch)
 	side.appendChild(feed);
 	T.appendChild(side);
 	if (M.mode === 'learn') { T.classList.add('is-learn'); T.appendChild(coachBox(V)); }

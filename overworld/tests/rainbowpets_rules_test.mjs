@@ -466,6 +466,33 @@ const act = (S, s, a) => R.act(S, s, a);
 		const plain = SVm.unpackReplay(SVm.packReplay({ setup: { seed: 'rt', seats: rec.setup.seats.slice(0, 2) }, actions: [] }));
 		A(plain && !('tagTeam' in plain.setup), 'an ordinary match packs as before');
 	}
+	// A REPLAY LINK HOLDS THE WHOLE MATCH (regression; the game's maker, 2026-12-12: a replay "stopped showing new moves after
+	// using Poppy's Playtime power"). The answer to a power's question ({ t: 'choose', i }) was packed as a pass, so the link
+	// fell out of step with the match at that move and every later move was refused. The same for a retreat (Fly Around), a
+	// move's `to`, and the rules revision the match began on (a link was re-played on today's rules).
+	{
+		const SVm = await import('../../rainbowpets/js/save.js'), { choose } = await import('../../rainbowpets/js/ai.js');
+		const sig = (S) => JSON.stringify([S.over, S.turn, S.log.length, Object.keys(S.pets).map((u) => [u, S.pets[u].slots])]);
+		let chose = 0, matches = 0; const bad = [];
+		for (let n = 1; n <= 12; n++) {
+			const setup = { seed: 'pack' + n, opts: { powers: true }, seats: [{ name: 'A', pets: ['p5', 'p6', 'p4', 'p3', 'p1', 'p10'], cpu: 'normal' }, { name: 'B', pets: ['p26', 'p18', 'p11', 'p13', 'p12', 'p41'], cpu: 'normal' }] };
+			const S = R.newMatch(setup), actions = [];
+			for (let i = 0; i < 3000 && !S.over; i++) { const seat = R.toAct(S), a = choose(S, seat, 'normal') || R.idleAction(S); if (R.act(S, seat, a)) break; actions.push([seat, a]); }
+			const k = actions.filter(([, a]) => a.t === 'choose').length; chose += k; matches++;
+			const back = SVm.unpackReplay(SVm.packReplay({ setup, actions }));
+			const S2 = back && R.replay(back);
+			if (!back || back.actions.length !== actions.length || back.actions.filter(([, a]) => a.t === 'choose').length !== k || !S2 || sig(S2) !== sig(S) || back.setup.rev !== setup.rev) bad.push([n, k, back && back.actions.length, actions.length, !!(S2 && S2.over), !!S.over]);
+		}
+		A(chose >= 5 && bad.length === 0, `over ${matches} whole matches with Pet Powers (${chose} answers to a power's question among their moves), the replay link re-plays each to the very same end`, bad.slice(0, 4));
+		const odd = { setup: { seed: 'odd', rev: 7, opts: { powers: true }, seats: [{ name: 'A', pets: ['p1', 'p3', 'p4'] }, { name: 'B', pets: ['p5', 'p6', 'p10'] }] }, actions: [['a', { t: 'choose', i: 2 }], ['b', { t: 'retreat', pet: 'b1' }], ['a', { t: 'move', pet: 'a0', to: 'P' }], ['a', { t: 'move', pet: 'a1' }], ['b', { t: 'pass' }]] };
+		const ob = SVm.unpackReplay(SVm.packReplay(odd));
+		A(ob && JSON.stringify(ob.actions) === JSON.stringify(odd.actions) && ob.setup.rev === 7, 'a link keeps an answer, a retreat, where a move goes, and the rules the match began on (rev 7), each as it was', ob && ob.actions);
+		const kinds = ['paint', 'move', 'throw', 'extra', 'heal', 'pass', 'paper', 'let', 'concede', 'choose', 'retreat'];
+		const lost = kinds.filter((t) => { const b = SVm.unpackReplay(SVm.packReplay({ setup: odd.setup, actions: [['a', { t, pet: 'a0', slot: 0, card: 'a1', from: 'a0', to: 'b0', toSlot: 0, spot: 0, i: 0 }]] })); return !b || b.actions.length !== 1 || b.actions[0][1].t !== t; });
+		A(lost.length === 0, 'every kind of action the rules take is kept as its own kind (none is written as a pass)', lost);
+		const oldLink = SVm.unpackReplay(SVm.packReplay({ setup: { seed: 'old', seats: odd.setup.seats }, actions: [['a', { t: 'pass' }]] }));
+		A(oldLink && !('rev' in oldLink.setup) && oldLink.actions[0][1].t === 'pass', 'a link made before this (no rev in it) still opens, as it did');
+	}
 }
 // ---------- the roster: the 12 Pets in the game (the owner with the game's maker, 2026-12-08: "lets just do 12")
 {

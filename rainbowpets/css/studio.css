@@ -108,7 +108,11 @@ body[data-mood="over"] { --c1: #8d8799; --c2: #a39db0; --c3: #a39db0; --c4: #8d8
 .rp-info b { font-weight: 600; }
 .rp-feed { font-size: 15px; line-height: 1.25; font-weight: 400; }
 .rp-feed div { border-bottom: 1px dashed rgba(31, 27, 46, .2); }
-.rp-feed div:first-child { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 55%, var(--mark) 55%); }
+/* (the newest line is marked like a highlighter pen. The mark is on the WORDS (an inline box, so each line of a wrapped
+   sentence gets its own stroke): on the row itself it was one band across the bottom of the whole block, so a line that
+   wrapped to 2 had its second line all yellow and its first unmarked. The maker, 2026-12-12.) */
+.rp-feed div:first-child { color: var(--ink); font-weight: 600; }
+.rp-feed div:first-child .rp-mark { background: linear-gradient(transparent 55%, var(--mark) 55%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .rp-guide { font-size: 16px; }
 .rp-guide-note, .rp-guide-opp { color: var(--ink-soft); font-size: 13px; }
 .rp-dot { border-color: var(--ink); }

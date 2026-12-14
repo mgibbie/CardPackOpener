@@ -60,16 +60,20 @@ export const recordMatch = (won) => { const s = stats(); return write({ stats: {
 
 // ---------------------------------------------------------------- replays (?replay=<param>)
 // A match is its setup and its actions, packed small: each action a short array, the whole as base64url JSON.
-const PACK = { paint: (a) => ['p', a.pet, a.slot, a.card], move: (a) => ['m', a.pet], throw: (a) => ['t', a.from, a.slot, a.to, a.toSlot], extra: (a) => ['x', a.pet, a.spot],
+// EVERY action kind the rules take (rules.js why()) must be here, and the rules revision the match began on (s.r): a kind
+// left out was written as a pass, and the replay fell out of step from that move on (the maker, 2026-12-12: a replay
+// "stopped showing new moves after using Poppy's Playtime power": the answer to a power's question, { t: 'choose', i },
+// was not packed; nor was a retreat, a move's `to`, or the rev, so an older match was re-played on today's rules).
+const PACK = { paint: (a) => ['p', a.pet, a.slot, a.card], move: (a) => (a.to != null ? ['m', a.pet, a.to] : ['m', a.pet]), choose: (a) => ['k', a.i], retreat: (a) => ['r', a.pet], throw: (a) => ['t', a.from, a.slot, a.to, a.toSlot], extra: (a) => ['x', a.pet, a.spot],
 	heal: (a) => ['h', a.pet, a.card], pass: () => ['.'], let: () => ['l'], paper: (a) => ['n', a.card], concede: () => ['c'] };
-const UNPACK = { p: (x) => ({ t: 'paint', pet: x[1], slot: x[2], card: x[3] }), m: (x) => ({ t: 'move', pet: x[1] }), t: (x) => ({ t: 'throw', from: x[1], slot: x[2], to: x[3], toSlot: x[4] }),
+const UNPACK = { p: (x) => ({ t: 'paint', pet: x[1], slot: x[2], card: x[3] }), m: (x) => ({ t: 'move', pet: x[1], ...(x[2] != null ? { to: x[2] } : {}) }), k: (x) => ({ t: 'choose', i: x[1] }), r: (x) => ({ t: 'retreat', pet: x[1] }), t: (x) => ({ t: 'throw', from: x[1], slot: x[2], to: x[3], toSlot: x[4] }),
 	x: (x) => ({ t: 'extra', pet: x[1], spot: x[2] }), h: (x) => ({ t: 'heal', pet: x[1], card: x[2] }), '.': () => ({ t: 'pass' }), l: () => ({ t: 'let' }), n: (x) => ({ t: 'paper', card: x[1] }), c: () => ({ t: 'concede' }) };
 const SEATS = 'abcd';
 const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4))));
 /** { setup, actions: [[seat, action]] } -> a ?replay= param (null if it would be too long). */
 export function packReplay(rec) {
-	const s = rec.setup, out = { v: 1, s: { seed: s.seed, o: Object.keys(s.opts || {}).filter((k) => s.opts[k]), p: s.seats.map((x) => [x.name, x.pets, x.cpu || 0]), ...(s.tagTeam ? { t: 1 } : {}) },
+	const s = rec.setup, out = { v: 1, s: { seed: s.seed, o: Object.keys(s.opts || {}).filter((k) => s.opts[k]), p: s.seats.map((x) => [x.name, x.pets, x.cpu || 0]), ...(s.tagTeam ? { t: 1 } : {}), ...(Number.isInteger(s.rev) ? { r: s.rev } : {}) },
 		a: rec.actions.map(([seat, a]) => [SEATS.indexOf(seat), ...(PACK[a.t] ? PACK[a.t](a) : ['.'])]) };
 	const p = b64(JSON.stringify(out));
 	return p.length <= PARAM_MAX ? p : null;
@@ -81,7 +85,7 @@ export function unpackReplay(p) {
 		const o = JSON.parse(unb64(String(p)));
 		if (!o || o.v !== 1 || !o.s || !Array.isArray(o.s.p) || !Array.isArray(o.a)) return null;
 		const opts = {}; for (const k of o.s.o || []) opts[String(k)] = true;
-		const setup = { seed: String(o.s.seed || ''), opts, ...(o.s.t === 1 ? { tagTeam: true } : {}), seats: o.s.p.map((x) => ({ name: String(x[0] || ''), pets: Array.isArray(x[1]) ? x[1].map(String) : [], ...(x[2] ? { cpu: x[2] } : {}) })) };
+		const setup = { seed: String(o.s.seed || ''), opts, ...(o.s.t === 1 ? { tagTeam: true } : {}), ...(Number.isInteger(o.s.r) && o.s.r >= 1 ? { rev: o.s.r } : {}), seats: o.s.p.map((x) => ({ name: String(x[0] || ''), pets: Array.isArray(x[1]) ? x[1].map(String) : [], ...(x[2] ? { cpu: x[2] } : {}) })) };
 		const actions = o.a.filter((x) => Array.isArray(x) && SEATS[x[0]] && UNPACK[x[1]]).map((x) => [SEATS[x[0]], UNPACK[x[1]](x.slice(1))]);
 		return { setup, actions };
 	} catch (e) { return null; }
