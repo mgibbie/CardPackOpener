@@ -21,12 +21,14 @@ const dark = (c, k) => mix(c, '#000000', k), light = (c, k) => mix(c, '#ffffff',
 
 // what stands on each land, seen from above: [what, how many for a 340 x 300 map]
 const STANDS = Object.freeze({
-	forest: [['tree', 96], ['bush', 18]], meadow: [['tree', 12], ['bush', 20], ['flower', 26]], cave: [['rock', 30], ['crystal', 14]], sea: [['wave', 40], ['rock', 8]],
+	forest: [['tree', 96], ['bush', 18]], meadow: [['tree', 12], ['bush', 20], ['flower', 26]], cave: [['rock', 30], ['crystal', 14]], sea: [['wave', 40], ['rock', 8], ['isle', 9]],
 	coast: [['wave', 14], ['rock', 12], ['bush', 10]], city: [['roof', 22], ['tree', 8]], citynight: [['roof', 24], ['lamp', 12]], volcano: [['rock', 26], ['lava', 10]],
 	snow: [['tree', 18], ['drift', 22]], desert: [['dune', 20], ['rock', 12], ['cactus', 8]], marsh: [['pond', 12], ['reed', 26]], mountain: [['rock', 34], ['tree', 8]],
 	autumn: [['tree', 84], ['bush', 14]], rainforest: [['tree', 120], ['pond', 6]], tropical: [['palm', 16], ['wave', 12], ['flower', 12]], graveyard: [['stone', 26], ['tree', 8]],
 	castle: [['roof', 10], ['stone', 14], ['tree', 10]], league: [['pillar', 16], ['lamp', 10]], arena: [['pillar', 12], ['lamp', 12]],
 });
+/** The lands whose ground is laid stone. */
+export const PAVED = Object.freeze(['castle', 'league', 'arena', 'city', 'citynight']);
 export const standsOf = (land) => (Object.prototype.hasOwnProperty.call(STANDS, land) ? STANDS[land] : STANDS.meadow);
 
 // one thing, as rectangles [x, y, w, h, colour] around (x, y). c: the land's colours; r: the stream of numbers.
@@ -46,6 +48,8 @@ const THING = {
 	rock(x, y, c, r) { const s = 2 + R(r() * 3), g = mix(c[4], '#8a8a90', 0.5); return [[x - s, y, s * 2, s, dark(g, 0.15)], [x - s + 1, y - 1, s * 2 - 2, 1, g], [x - s + 1, y, s, 1, light(g, 0.3)], [x - s, y + s, s * 2, 1, 'rgba']]; },
 	crystal(x, y) { return [[x, y - 3, 1, 6, '#9ad8ff'], [x - 1, y - 1, 3, 3, '#6ab8f0'], [x, y - 2, 1, 2, '#ffffff']]; },
 	wave(x, y, c) { return [[x - 3, y, 4, 1, light(c[2], 0.45)], [x + 1, y + 1, 3, 1, light(c[2], 0.3)]]; },
+	// (the sea's map was water and specks: small islands, sand round green, a palm on the larger ones, foam at their feet)
+	isle(x, y, c, r) { const s = 3 + R(r() * 4), out = []; for (let dy = -s; dy <= s; dy++) { const w = R(Math.sqrt(s * s - dy * dy) * 1.7); out.push([x - w, y + R(dy * 0.6), w * 2 + 1, 1, dy > s - 2 ? '#d8c480' : '#f0dc9a']); } for (let dy = -s + 2; dy <= s - 2; dy++) { const w = R(Math.sqrt((s - 2) * (s - 2) - dy * dy) * 1.5); if (w > 0) out.push([x - w, y + R(dy * 0.6) - 1, w * 2 + 1, 1, dy < 0 ? '#6ab85a' : '#4a9a48']); } out.push([x - R(s * 1.7) - 1, y + R(s * 0.6) + 1, R(s * 3.4) + 3, 1, light(c[2], 0.55)]); if (s > 4) out.push([x, y - 6, 1, 5, '#7a4a2a'], [x - 2, y - 7, 5, 1, '#2f7a3a'], [x - 1, y - 8, 3, 1, '#57b85a'], [x - 3, y - 6, 2, 1, '#2f7a3a'], [x + 2, y - 6, 2, 1, '#2f7a3a']); return out; },
 	roof(x, y, c, r) { const w = 7 + R(r() * 5), h = 5 + R(r() * 4), col = ['#c85848', '#5878b0', '#8a6a48', '#6a8a6a'][(r() * 4) | 0]; return [[x - (w >> 1), y - (h >> 1) + 2, w, h, 'rgba'], [x - (w >> 1), y - (h >> 1), w, h, col], [x - (w >> 1), y - (h >> 1), w, 1, light(col, 0.3)], [x - (w >> 1), y, w, 1, dark(col, 0.25)], [x - (w >> 1) + w - 1, y - (h >> 1), 1, h, dark(col, 0.3)]]; },
 	lamp(x, y) { return [[x, y - 3, 1, 4, '#5a5f6a'], [x - 1, y - 5, 3, 2, '#ffe86a'], [x - 2, y - 6, 5, 4, 'glow']]; },
 	lava(x, y, c, r) { const w = 4 + R(r() * 5); return [[x - w, y, w * 2, 3, '#e8602a'], [x - w + 1, y, w * 2 - 2, 1, '#ffd36b'], [x - w + 2, y + 3, w * 2 - 4, 1, '#a8301a']]; },
@@ -97,6 +101,8 @@ export function mapSceneOf(land, seed, w, h, nodes = [], edges = [], opt = {}) {
 	const ground = [[0, 0, w, h, c[3]]];
 	// patches of lighter and darker ground, and a speckle
 	for (let i = 0; i < R((w * h) / 900); i++) { const pw = 8 + R(r() * 26), ph = 5 + R(r() * 14); ground.push([R(r() * w) - (pw >> 1), R(r() * h) - (ph >> 1), pw, ph, r() < 0.5 ? mix(c[3], c[4], 0.3 + r() * 0.3) : light(c[3], 0.06 + r() * 0.08)]); }
+	// (the stone lands were bare speckle: they are PAVED, in courses of slabs whose joints break from row to row)
+	if (PAVED.includes(L)) { const jw = L === 'city' || L === 'citynight' ? 24 : 18, jh = L === 'city' || L === 'citynight' ? 12 : 10, joint = dark(c[3], 0.13), lip = light(c[3], 0.07); for (let y = 0, row = 0; y < h; y += jh, row++) { ground.push([0, y, w, 1, joint], [0, y + 1, w, 1, lip]); for (let x = (row % 2 ? jw / 2 : 0) + R(r() * 2); x < w; x += jw) ground.push([R(x), y + 1, 1, jh - 1, joint]); } }
 	for (let i = 0; i < R((w * h) / 120); i++) ground.push([R(r() * w), R(r() * h), 1 + R(r()), 1, r() < 0.5 ? dark(c[3], 0.14) : light(c[3], 0.12)]);
 	// what stands here, kept off the nodes and off the roads
 	const segs = edges.map(([i, j]) => [nodes[i], nodes[j]]).filter((s) => s[0] && s[1]);

@@ -46,14 +46,14 @@ export const INDOORS = Object.freeze(['cave', 'citynight', 'graveyard', 'league'
 // what stands in each land: far, middle and near shapes, and what lives there
 const RECIPE = Object.freeze({
 	forest: { far: 'hills', mid: 'pines', near: 'tufts', life: ['clouds', 'motes'] }, meadow: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds'] },
-	cave: { far: 'stalactites', mid: 'rocks', near: 'rocks', life: ['glints'] }, sea: { far: 'sea', mid: 'waves', near: 'none', life: ['clouds', 'glints'] },
+	cave: { far: 'stalactites', mid: 'rocks', near: 'rocks', life: ['glints'] }, sea: { far: 'isles', mid: 'swell', near: 'none', life: ['clouds', 'glints'] },
 	coast: { far: 'sea', mid: 'dunes', near: 'rocks', life: ['clouds', 'glints'] }, city: { far: 'skyline', mid: 'skyline', near: 'none', life: ['clouds'] },
 	citynight: { far: 'skyline', mid: 'skyline', near: 'none', life: ['stars'] }, volcano: { far: 'peaks', mid: 'rocks', near: 'rocks', life: ['embers'] },
 	snow: { far: 'peaks', mid: 'pines', near: 'drifts', life: ['clouds'] }, desert: { far: 'dunes', mid: 'dunes', near: 'rocks', life: [] },
 	marsh: { far: 'hills', mid: 'reeds', near: 'reeds', life: ['motes'] }, mountain: { far: 'peaks', mid: 'peaks', near: 'rocks', life: ['clouds'] },
 	autumn: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds', 'motes'] }, rainforest: { far: 'rounds', mid: 'rounds', near: 'tufts', life: ['motes'] },
 	tropical: { far: 'sea', mid: 'dunes', near: 'tufts', life: ['clouds', 'glints'] }, graveyard: { far: 'hills', mid: 'stones', near: 'stones', life: ['stars', 'motes'] },
-	castle: { far: 'walls', mid: 'walls', near: 'none', life: ['clouds'] }, league: { far: 'pillars', mid: 'banners', near: 'none', life: ['torches'] },
+	castle: { far: 'keep', mid: 'ramparts', near: 'none', life: ['clouds', 'torches'] }, league: { far: 'pillars', mid: 'banners', near: 'none', life: ['torches'] },
 	arena: { far: 'stands', mid: 'banners', near: 'none', life: ['torches'] },
 });
 export const recipeOf = (land) => (Object.prototype.hasOwnProperty.call(RECIPE, land) ? RECIPE[land] : RECIPE.meadow);
@@ -80,6 +80,71 @@ const SHAPES = {
 	walls(r, W, g, s, c) { const out = [], h = Math.round(26 * s); out.push([0, g - h, W, h + 1, c]); for (let x = 0; x < W; x += Math.round(8 * s)) out.push([x, g - h - Math.round(4 * s), Math.round(4 * s), Math.round(4 * s), c]); for (let x = Math.round(20 + r() * 20); x < W; x += Math.round(60 + r() * 40)) { const tw = Math.round(12 * s), th = Math.round(46 * s); out.push([x, g - th, tw, th, c], [x - 1, g - th - 3, tw + 2, 3, light(c, 0.15)], [x + Math.round(tw / 2) - 1, g - th + 6, 2, 4, '#1a1428']); } for (let y = g - h + 4; y < g; y += 5) for (let x = (y % 2) * 4; x < W; x += 9) out.push([x, y, 1, 1, dark(c, 0.25)]); return out; },
 	pillars(r, W, g, s, c) { const out = [[0, g - 3, W, 4, '#c8a84a']]; for (let x = 10; x < W; x += Math.round(34 * s)) { const w = Math.round(7 * s); out.push([x, 6, w, g - 8, c], [x, 6, 2, g - 8, light(c, 0.25)], [x + w - 2, 6, 2, g - 8, dark(c, 0.25)], [x - 2, 3, w + 4, 4, '#c8a84a'], [x - 2, g - 6, w + 4, 3, '#c8a84a']); } return out; },
 	stands(r, W, g, s, c) { const out = [[0, g - 30, W, 31, dark(c, 0.3)]], crowd = ['#e8a0a0', '#a0c8e8', '#e8e0a0', '#b0e8a8', '#d8b0e8']; for (let row = 0; row < 5; row++) for (let x = (row % 2) * 3; x < W; x += 6) if (r() < 0.82) out.push([x, g - 28 + row * 5, 3, 3, dark(crowd[(r() * 5) | 0], 0.25)]); out.push([0, g - 4, W, 5, c], [0, g - 4, W, 1, light(c, 0.3)]); return out; },
+	// (the sea was water and nothing else: an island with a lighthouse, rocks off it and a boat stand on its far line.
+	//  They are drawn at twice the pixel, as a room's furniture is: at the far land's own they were specks.)
+	isles(r, W, g, s, c, opt) {
+		const out = SHAPES.sea(r, W, g, s, c), top = g - 12, R2 = Math.round, K = 2;
+		const big = (ox, oy, rects) => { for (const [x, y, w, h, col] of rects) out.push([ox + (x - ox) * K, oy + (y - oy) * K, w * K, h * K, col]); };
+		const ix = R2(W * (0.3 + r() * 0.4)), iw = 44 + R2(r() * 22), isle = [];
+		for (let y = 0; y < 8; y++) { const half = R2((iw / 2) * (0.3 + 0.7 * Math.sqrt(y / 7))); isle.push([ix - half, top - 8 + y, half * 2, 1, y < 2 ? '#8ac86a' : y < 6 ? '#5aa050' : '#4a8a48']); }
+		isle.push([ix - R2(iw / 2) - 2, top, iw + 4, 1, '#f0e0a8'], [ix - R2(iw / 2) - 4, top + 1, iw + 8, 1, light(c, 0.55)]);
+		for (let i = 0; i < 3; i++) { const tx = ix - R2(iw * 0.32) + i * 6 + R2(r() * 2), th = 5 + R2(r() * 3); isle.push([tx, top - 8 - th, 1, th + 1, '#6a4a2a'], [tx - 2, top - 9 - th, 5, 2, '#3f8a44'], [tx - 1, top - 10 - th, 3, 1, '#57a85a']); }
+		const lx = ix + R2(iw * 0.18), lt = top - 8 - 17;   // (the lighthouse)
+		isle.push([lx - 1, lt + 15, 7, 3, '#8a8a94'], [lx, lt + 2, 5, 14, '#f4f4f4'], [lx + 3, lt + 2, 2, 14, '#d0d4dc'], [lx, lt + 6, 5, 2, '#d8503c'], [lx, lt + 11, 5, 2, '#d8503c'], [lx - 1, lt, 7, 2, '#3a3a4a'], [lx + 1, lt - 3, 3, 3, opt.night ? '#fff6a0' : '#ffe86a'], [lx, lt - 4, 5, 1, '#d8503c'], [lx + 2, lt - 5, 1, 1, '#d8503c']);
+		if (opt.night) isle.push([lx + 4, lt - 2, 14, 1, 'rgba(255, 246, 160, .55)'], [lx - 13, lt - 2, 13, 1, 'rgba(255, 246, 160, .35)']);
+		for (let i = 0; i < 3; i++) { const rx = ix + (i ? 1 : -1) * R2(iw * (0.7 + r() * 0.5)) + i * 9, rw = 4 + R2(r() * 5); isle.push([rx, top - 2, rw, 3, '#5a6478'], [rx + 1, top - 3, rw - 2, 1, '#78849a'], [rx - 1, top + 1, rw + 2, 1, light(c, 0.55)]); }
+		big(ix, top + 2, isle);
+		const bx = R2(W * (ix > W / 2 ? 0.16 + r() * 0.12 : 0.72 + r() * 0.12)), boat = [];   // (a boat, on the other side of the water)
+		boat.push([bx, top + 3, 10, 2, '#7a4a2a'], [bx + 1, top + 5, 8, 1, '#5a3a20'], [bx + 4, top - 7, 1, 10, '#5a3a20']);
+		for (let y = 0; y < 8; y++) boat.push([bx + 5, top - 6 + y, 1 + R2(y * 0.6), 1, '#f8f8f8']);
+		for (let y = 0; y < 5; y++) boat.push([bx + 3 - R2(y * 0.6), top - 3 + y, R2(y * 0.6), 1, '#e0e4ec']);
+		boat.push([bx - 2, top + 6, 14, 1, light(c, 0.55)]);
+		big(bx, top + 6, boat);
+		return out;
+	},
+	// (and nearer: crests of foam, and rocks the swell breaks on)
+	swell(r, W, g, s, c) {
+		const out = SHAPES.waves(r, W, g, s, c), R2 = Math.round;
+		for (let i = 0; i < W / 22; i++) { const x = R2(r() * W), y = g + 1 + R2(r() * 5), w = 6 + R2(r() * 8); out.push([x, y, w, 1, '#ffffff'], [x + 2, y + 1, w - 3, 1, light(c, 0.5)]); }
+		for (let x = 30 + r() * 60; x < W; x += 110 + r() * 90) { const cx = R2(x), w = 9 + R2(r() * 7), h = 5 + R2(r() * 4); for (let y = 0; y < h; y++) { const half = R2((w / 2) * (0.4 + 0.6 * (y / h))); out.push([cx - half, g + 2 - h + y, half * 2, 1, y < 2 ? '#7a8498' : '#4a5468']); } out.push([cx + 1, g + 4 - h, R2(w / 4), h - 3, '#3a4458'], [cx - R2(w / 2) - 3, g + 2, w + 6, 1, '#ffffff'], [cx - R2(w / 2) - 1, g + 3, w + 2, 1, light(c, 0.6)], [cx - R2(w / 2) - 2, g - 1, 2, 2, '#ffffff'], [cx + R2(w / 2), g, 2, 1, '#ffffff']); }
+		return out;
+	},
+	// (the castle was one bare wall: towers with roofs and flags, lit slits, and a gatehouse stand on it. Built at half
+	//  size and shown at twice the pixel, so a tower stands as tall as a Pokemon.)
+	keep(r, W0, g, s, c, opt) {
+		const out = [], R2 = Math.round, W = Math.ceil(W0 / 2), h = R2(20 * s), roof = mix(c, '#3a4a9a', 0.55), lit = opt.night ? '#ffd86a' : '#f0d890', hole = '#1a1428';
+		out.push([0, g - h, W, h + 1, c], [0, g - h, W, 1, light(c, 0.2)]);
+		for (let x = 0; x < W; x += 6) out.push([x, g - h - 3, 3, 3, c], [x, g - h - 3, 3, 1, light(c, 0.2)]);
+		for (let y = g - h + 3, row = 0; y < g; y += 4, row++) { out.push([0, y, W, 1, dark(c, 0.1)]); if (y + 4 <= g) for (let x = row % 2 ? 0 : 5; x < W; x += 10) out.push([x, y + 1, 1, 3, dark(c, 0.16)]); }   // (no joint runs on below the wall's foot)
+		const gate = R2(W / 2), tallest = Math.max(14, Math.floor(g / 2) - 24), tower = (cx, th0, tw) => {
+			const th = Math.min(th0, tallest), top = g - th, body = light(c, 0.06), half = R2(tw / 2);   // (a short scene has short towers: none stands out of the top of it)
+			out.push([cx - half, top, tw, th + 1, body], [cx + half - 2, top, 2, th + 1, dark(c, 0.16)], [cx - half, top, 1, th + 1, light(c, 0.2)], [cx - half - 1, top - 2, tw + 2, 3, light(c, 0.12)]);
+			for (let x = cx - half - 1; x < cx + half + 1; x += 4) out.push([x, top - 4, 2, 2, light(c, 0.12)]);
+			const rh = R2(tw * 0.8);
+			for (let y = 0; y < rh; y++) { const hw = R2((half + 1) * ((y + 1) / rh)); out.push([cx - hw, top - 4 - rh + y, hw * 2, 1, y % 3 === 2 ? dark(roof, 0.15) : roof]); }
+			out.push([cx, top - 4 - rh - 7, 1, 7, '#9a9aa8'], [cx + 1, top - 4 - rh - 7, 5, 2, '#d8503c'], [cx + 1, top - 4 - rh - 5, 3, 1, '#b83a2c']);
+			out.push([cx - 1, top + 6, 2, 4, r() < 0.6 ? lit : hole], [cx - 1, top + R2(th * 0.52), 2, 4, r() < 0.4 ? lit : hole]);
+		};
+		for (let x = 18 + r() * 16; x < W; x += 54 + r() * 26) { if (Math.abs(x - gate) < 34) continue; tower(R2(x), R2((36 + r() * 10) * s), 11 + R2(r() * 3)); }
+		// the gatehouse: two short towers, an arch between them and a portcullis in it
+		const gw = 30, gh = R2(30 * s);
+		out.push([gate - gw / 2, g - gh, gw, gh + 1, light(c, 0.08)], [gate - gw / 2, g - gh, gw, 1, light(c, 0.25)]);
+		for (let x = gate - gw / 2; x < gate + gw / 2; x += 6) out.push([x, g - gh - 3, 3, 3, light(c, 0.08)]);
+		out.push([gate - 7, g - 16, 14, 17, hole], [gate - 5, g - 18, 10, 2, hole], [gate - 3, g - 19, 6, 1, hole]);
+		for (let x = gate - 6; x < gate + 7; x += 3) out.push([x, g - 17, 1, 18, '#5a5a6a']);
+		out.push([gate - 7, g - 11, 14, 1, '#5a5a6a'], [gate - 7, g - 5, 14, 1, '#5a5a6a'], [gate - 11, g - gh + 6, 2, 4, lit], [gate + 9, g - gh + 6, 2, 4, lit]);
+		tower(gate - gw / 2 - 4, R2(40 * s), 11); tower(gate + gw / 2 + 4, R2(40 * s), 11);
+		return out.map(([x, y, w, hh, col]) => [x * 2, g + (y - g) * 2, w * 2, hh * 2, col]);
+	},
+	// (and before it a low rampart, with pennants along it)
+	ramparts(r, W, g, s, c) {
+		const out = [], R2 = Math.round, h = R2(7 * s);
+		out.push([0, g - h, W, h + 1, dark(c, 0.12)], [0, g - h, W, 1, light(c, 0.15)]);
+		for (let x = 0; x < W; x += 10) out.push([x, g - h - 3, 5, 3, dark(c, 0.12)], [x, g - h - 3, 5, 1, light(c, 0.15)]);
+		for (let x = 3; x < W; x += 14) out.push([x, g - h + 3, 1, h - 3, dark(c, 0.3)]);
+		for (let x = 26 + r() * 30; x < W; x += 70 + r() * 30) { const cx = R2(x), col = ['#d8503c', '#3a78c8', '#f0c040'][(r() * 3) | 0]; out.push([cx, g - h - 16, 1, 14, '#9a9aa8'], [cx + 1, g - h - 16, 8, 2, col], [cx + 1, g - h - 14, 6, 2, dark(col, 0.15)], [cx + 1, g - h - 12, 4, 2, col], [cx + 1, g - h - 10, 2, 1, dark(col, 0.15)]); }
+		return out;
+	},
 	banners(r, W, g, s, c, opt) { const out = [], col = opt.tint || c; for (let x = 18; x < W; x += 52) { out.push([x, 2, 1, 30, '#8a8a9a'], [x + 1, 4, 12, 22, col], [x + 1, 4, 12, 2, light(col, 0.35)], [x + 11, 4, 2, 22, dark(col, 0.25)], [x + 1, 26, 3, 3, col], [x + 6, 26, 3, 2, col], [x + 10, 26, 3, 3, col], [x + 5, 11, 4, 4, light(col, 0.6)]); } return out; },
 };
 

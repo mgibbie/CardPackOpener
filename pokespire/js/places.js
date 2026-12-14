@@ -137,14 +137,23 @@ function mart(w, h, r, opt = {}) {
 }
 
 // ---------------------------------------------------------------- tall grass (over the stop's own land)
-function tallGrass(w, h, r) {
+// (it was the same green on snow and on sand: it is the colour of what grows where it stands. Each is [blade, shade, lit].)
+export const GRASS = Object.freeze({
+	green: ['#3f9a48', '#2f7a3a', '#57b85a'], frost: ['#b4d2e2', '#8aaec6', '#eef6fc'], dry: ['#c8b060', '#a08840', '#e4d088'], gold: ['#c8903a', '#9a6a28', '#e6b85a'],
+	dark: ['#4a6452', '#34493e', '#64806a'], deep: ['#2f8a4a', '#1e6a38', '#48a860'], ash: ['#7a6a5a', '#5a4a40', '#9a8a74'],
+});
+const GRASS_OF = Object.freeze({ snow: 'frost', desert: 'dry', coast: 'dry', tropical: 'green', autumn: 'gold', cave: 'dark', graveyard: 'dark', citynight: 'dark', marsh: 'deep', rainforest: 'deep', volcano: 'ash', mountain: 'deep' });
+export const grassOf = (land) => GRASS[GRASS_OF[land] || 'green'];
+const tone = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, '0')).join(''); };
+function tallGrass(w, h, r, opt = {}) {
+	const G = grassOf(opt.land);
 	const out = [], life = [], g = groundOf(h), add = (x, y, ww, hh, c) => out.push([R(x), R(y), R(ww), R(hh), c]);
 	// (the field begins a little above the ground's edge: its far blades stand before the land's trees)
 	const top = g - 14, bottom = g + R((h - g) * 0.78), rows = Math.max(5, R((bottom - top) / 9));
 	let tufts = 0;
 	for (let row = 0; row < rows; row++) {
 		const y = top + R(((bottom - top) * row) / (rows - 1)), size = 7 + R((row / (rows - 1)) * 9), step = 7 + R(size * 0.55);
-		const cols = row < rows / 3 ? ['#3a8a44', '#2f7a3a', '#4aa050'] : row < (2 * rows) / 3 ? ['#3f9a48', '#2f7a3a', '#57b85a'] : ['#48a850', '#2a6e34', '#6ac866'];
+		const cols = row < rows / 3 ? [tone(G[0], -0.08), G[1], tone(G[2], -0.12)] : row < (2 * rows) / 3 ? [G[0], G[1], G[2]] : [tone(G[0], 0.1), tone(G[1], -0.1), tone(G[2], 0.14)];   // (far rows duller, near rows brighter)
 		for (let x = -4 + ((row % 2) * step) / 2; x < w + 4; x += step) {
 			const jx = x + (r() - 0.5) * 3, hh = size + ((r() * 4) | 0) - 1;
 			add(jx, y - hh + 3, 2, hh - 3, cols[1]); add(jx + 2, y - hh, 2, hh, cols[0]); add(jx + 4, y - hh + 2, 2, hh - 2, cols[2]); add(jx + 6, y - R(hh * 0.6), 1, R(hh * 0.6), cols[1]);
@@ -239,13 +248,13 @@ export function placeOf(kind, w, h, seed = '', opt = {}) {
 		P = { ...S, rects: S.rects.map(([x, y, ww, hh, c]) => [x * NEAR, y * NEAR, ww * NEAR, hh * NEAR, c]), life: S.life.map((b) => nearBit(b, NEAR)), floor: S.floor * NEAR };
 	}
 	if (!P) return null;
-	return { kind, w, h, key: [kind, seed, w, h, P.opaque ? (opt.hour || 'day') + ':' + (opt.top | 0) : ''].join('|'), ...P };
+	return { kind, w, h, key: [kind, seed, w, h, P.opaque ? (opt.hour || 'day') + ':' + (opt.top | 0) : kind === 'grass' ? opt.land || '' : ''].join('|'), ...P };
 }
 
 /** A strip of tall grass to stand in front of a Pokemon's feet, as rectangles on a 64 by 18 tile that repeats. */
-export function tuftStrip() {
-	const r = rngOf('tuft-strip'), out = [];
-	for (let x = 0; x < 64; x += 4) { const hh = 9 + ((r() * 8) | 0), c = ['#48a850', '#2a6e34', '#6ac866'][(x / 4) % 3]; out.push([x, 18 - hh, 2, hh, c], [x + 2, 18 - hh + 3, 2, hh - 3, '#2f7a3a']); }
+export function tuftStrip(land) {
+	const r = rngOf('tuft-strip'), out = [], G = grassOf(land), near = [tone(G[0], 0.1), tone(G[1], -0.1), tone(G[2], 0.14)];
+	for (let x = 0; x < 64; x += 4) { const hh = 9 + ((r() * 8) | 0), c = near[(x / 4) % 3]; out.push([x, 18 - hh, 2, hh, c], [x + 2, 18 - hh + 3, 2, hh - 3, G[1]]); }
 	return { w: 64, h: 18, rects: out };
 }
 
@@ -257,10 +266,10 @@ export class PlaceLayer {
 		this.place = null; this.sheet = null; this.t = 0; this.timer = 0; this.still = false; this.frames = 0; this.painted = 0; this.tuft = null;
 	}
 	setStill(on) { this.still = !!on; if (this.still) { this.sleep(); this.draw(); } else this.wake(); }
-	show(stage, { kind, seed = '', hour = 'day', top = 0 } = {}) {
+	show(stage, { kind, seed = '', hour = 'day', top = 0, land = '' } = {}) {
 		if (!this.canvas || !stage) return null;
 		const w = Math.max(8, Math.round(stage.clientWidth / PIXEL)), h = Math.max(8, Math.round(stage.clientHeight / PIXEL));
-		const P = placeOf(kind, w, h, seed, { hour, top: Math.round(top / PIXEL) });
+		const P = placeOf(kind, w, h, seed, { hour, top: Math.round(top / PIXEL), land });
 		if (!P) { this.hide(); return null; }
 		if (!this.place || this.place.key !== P.key) {
 			this.place = P; this.canvas.width = w; this.canvas.height = h;
@@ -296,13 +305,15 @@ export class PlaceLayer {
 		this.timer = setInterval(() => { if (!this.canvas.isConnected) { this.sleep(); return; } this.t++; this.frames++; this.draw(); }, Math.round(1000 / PLACE_FPS));
 	}
 	/** The grass strip as a picture a sheet can use (made once). */
-	tuftURL() {
-		if (this.tuft || !this.doc) return this.tuft || '';
-		const S = tuftStrip(), c = this.doc.createElement('canvas'); c.width = S.w; c.height = S.h;
+	tuftURL(land = '') {
+		this.tufts = this.tufts || {};
+		const key = (grassOf(land) || []).join();
+		if (this.tufts[key] || !this.doc) return this.tufts[key] || '';
+		const S = tuftStrip(land), c = this.doc.createElement('canvas'); c.width = S.w; c.height = S.h;
 		const g = c.getContext('2d'); if (!g) return '';
 		for (const [x, y, w, h, col] of S.rects) { g.fillStyle = col; g.fillRect(x, y, w, h); }
-		this.tuft = c.toDataURL('image/png');
-		return this.tuft;
+		this.tufts[key] = c.toDataURL('image/png');
+		return this.tufts[key];
 	}
 	stats() { const P = this.place, on = !!(this.canvas && this.canvas.isConnected); return { kind: on && P ? P.kind : null, key: P && P.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, rects: P ? P.rects.length : 0, life: P ? P.life.length : 0, opaque: !!(P && P.opaque), floor: P && P.floor, band: P && P.band ? P.band : null, prop: P && P.prop ? P.prop : null, frames: this.frames, painted: this.painted, awake: !!this.timer, still: this.still }; }
 }
