@@ -25,8 +25,24 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&':
 /** The address of a trainer's sprite sheet in a campaign, or '' (a random region's made-up people have none). */
 export function faceOf(campaign, name) { const F = campaign && FACES[campaign]; return (F && Object.prototype.hasOwnProperty.call(F, name) && F[name]) || ''; }
 /**
- * A trainer with no sprite is shown by their ACE (owner, 2026-12-14: asked what Unova, Kalos, Alola, Galar and Paldea
- * should show, "Ace Pokémon"): the species that leads their team in the campaign's own data, or '' for nobody of it.
+ * STAND-INS (owner, 2026-12-14: "The trainers all need their own sprite not the Pokemon leading their team"; asked
+ * where from, with no sprite of them anywhere and none to be drawn: "Existing generic sprites"). Each trainer the games
+ * here have no sprite of wears the closest trainer class the overworld already has: a photographer for a photographer,
+ * a skier for an Ice leader. Nobody is drawn, and none is a likeness. Real sprites, once supplied, go in FACES and win.
+ */
+export const STANDINS = {
+	johto: { Archer: D + 'rocket_m.png' },
+	unova: { Cilan: D + 'sinnoh_waiter.png', Lenora: D + 'sinnoh_scientist_f.png', Burgh: D + 'sinnoh_artist.png', Elesa: D + 'beauty.png', Clay: D + 'sinnoh_worker.png', Skyla: D + 'sinnoh_bird_keeper.png', Brycen: D + 'blackbelt.png', Drayden: D + 'sinnoh_dragon_tamer.png', Shauntal: D + 'channeler.png', Marshal: D + 'black_belt_frlg.png', Grimsley: D + 'sinnoh_gentleman.png', Caitlin: D + 'sinnoh_lady.png', Alder: D + 'hiker.png', Cheren: D + 'sinnoh_ace_trainer_m.png', 'Team Plasma': D + 'sinnoh_psychic_m.png', Ghetsis: D + 'old_man_1.png' },
+	kalos: { Viola: D + 'cameraman.png', Grant: D + 'sinnoh_cyclist_m.png', Korrina: D + 'battle_girl.png', Ramos: D + 'old_man_2.png', Clemont: D + 'super_nerd.png', Valerie: D + 'sinnoh_parasol_lady.png', Olympia: D + 'sinnoh_psychic_f.png', Wulfric: D + 'fat_man.png', Malva: D + 'woman_2.png', Siebold: D + 'chef.png', Wikstrom: D + 'sinnoh_collector.png', Drasna: D + 'old_woman.png', Diantha: D + 'sinnoh_socialite.png', Shauna: D + 'lass.png', 'Team Flare': D + 'sinnoh_scientist_m.png', Lysandre: D + 'gentleman.png' },
+	alola: { Ilima: D + 'rich_boy.png', Hala: D + 'sinnoh_fat_man.png', Lana: D + 'swimmer_f_land.png', Kiawe: D + 'camper.png', Mallow: D + 'sinnoh_aroma_lady.png', Olivia: D + 'woman_3.png', Sophocles: D + 'gba_kid.png', Acerola: D + 'lass_frlg.png', Kahili: D + 'picnicker.png', Kukui: D + 'scientist.png', Hau: D + 'youngster.png', 'Team Skull': D + 'biker.png', Guzma: D + 'rocker.png' },
+	galar: { Milo: D + 'sinnoh_breeder_m.png', Nessa: D + 'sinnoh_beauty.png', Kabu: D + 'balding_man.png', Bea: D + 'sinnoh_battle_girl.png', Opal: D + 'old_woman_frlg.png', Melony: D + 'sinnoh_skier_f.png', Piers: D + 'sinnoh_guitarist.png', Raihan: D + 'sinnoh_ranger_m.png', Marnie: D + 'sinnoh_lass.png', Bede: D + 'sinnoh_rich_boy.png', Gordie: D + 'sinnoh_pokefan_m.png', Allister: D + 'sinnoh_poke_kid.png', Leon: D + 'cooltrainer_m.png', Hop: D + 'boy.png', 'Macro Cosmos': D + 'clerk.png', 'Chairman Rose': D + 'gentleman_frlg.png' },
+	paldea: { Katy: D + 'sinnoh_waitress.png', Brassius: D + 'man.png', Iono: D + 'sinnoh_school_kid_f.png', Kofu: D + 'sailor.png', Larry: D + 'unused_man.png', Ryme: D + 'sinnoh_middle_aged_woman.png', Tulip: D + 'woman_1.png', Grusha: D + 'sinnoh_skier_m.png', Rika: D + 'cooltrainer_f.png', Poppy: D + 'sinnoh_little_girl.png', Hassel: D + 'gym_guy.png', Geeta: D + 'sinnoh_ace_trainer_f.png', Nemona: D + 'sinnoh_ranger_f.png', 'Team Star': D + 'camper_frlg.png', Penny: D + 'picnicker_frlg.png' },
+};
+/** The address of the generic sprite that stands in for a trainer with none of their own, or ''. */
+export function standInOf(campaign, name) { const S = campaign && STANDINS[campaign]; return (S && Object.prototype.hasOwnProperty.call(S, name) && S[name]) || ''; }
+/**
+ * Last of all a trainer is shown by their ACE (owner, 2026-12-14, "Keep the ace Pokémon" until a trainer has a sprite):
+ * the species that leads their team in the campaign's own data, or '' for nobody of it. Nobody needs it today.
  */
 export function aceOf(campaign, name) {
 	const C = campaign && CAMPAIGNS[campaign];
@@ -35,9 +51,11 @@ export function aceOf(campaign, name) {
 	const sp = g ? g.team[0] : C.villain.name === name ? C.villain.grunts[0] : '';
 	return sp && SPECIES[sp] && SPECIES[sp].p ? sp : '';
 }
-/** A trainer's face as HTML: the first frame of the game's sprite of them, else their ace Pokémon's sprite, else ''. */
+/** A trainer's face as HTML: the first frame of the game's sprite of them, else of their stand-in, else their ace Pokémon's sprite, else ''. */
 export function faceHTML(campaign, name, cls = '') {
 	const f = faceOf(campaign, name);
+	const g = f ? '' : standInOf(campaign, name);
+	if (g) return `<span class="ps-face ps-standin${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${g}')"></span>`;
 	if (f) return `<span class="ps-face${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')"></span>`;
 	const sp = aceOf(campaign, name);
 	if (!sp) return '';
