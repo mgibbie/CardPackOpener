@@ -165,7 +165,10 @@ export async function loadPainted(base = '/pokespire/art/') {
 }
 export const paintedSrc = (id) => PAINTED[id] || null;
 /** The art for a card's frame: its painted image when there is one, else its drawing. */
-export const artHTML = (card) => (paintedSrc(card.id) ? `<img class="ps-art ps-art-painted" src="${paintedSrc(card.id)}" alt="" loading="lazy">` : artSVG(card));
+// (G2: over the drawing, an empty canvas that the page paints the card's PIXEL picture on (cardpix.js, cardpaint.js): it
+//  shows once painted, so the drawing is what a card shows until then and wherever a canvas cannot paint. 80 x 48: PIX_W x PIX_H.)
+export const pixCanvas = (card) => `<canvas class="ps-pix" width="80" height="48" data-pix="${escH(card.id)}" aria-hidden="true"></canvas>`;
+export const artHTML = (card) => (paintedSrc(card.id) ? `<img class="ps-art ps-art-painted" src="${paintedSrc(card.id)}" alt="" loading="lazy">` : artSVG(card) + pixCanvas(card));
 
 // ---------------------------------------------------------------- the whole card (its frame, pokespire/css/card.css)
 const escH = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));

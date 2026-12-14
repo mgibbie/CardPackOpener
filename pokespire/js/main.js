@@ -21,6 +21,7 @@ import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf
 import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf } from './scenery.js';
+import { startCardPaint } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -382,7 +383,9 @@ function mapScreen(main, v, L) {
 const FX = new FxLayer();
 // G3: the scene under the Pokémon (pokespire/js/scenery.js): the land in layers that drift, lit by the hour and the weather.
 const SCENE = new SceneLayer();
-{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
+// G2: every card on the page gets its pixel picture; the ones in your hand are alive (pokespire/js/cardpaint.js).
+const CARDPAINT = startCardPaint({ find: (id) => CARD.get(id) || null, alive: (cv) => !!cv.closest('.ps-hand') });
+{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
 /** The last card the fight's log says was played (the log names it). */
@@ -808,7 +811,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
