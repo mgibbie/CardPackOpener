@@ -65,7 +65,7 @@ try {
 		const errors = [];
 		page.on('pageerror', (e) => errors.push(e.message));
 		page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
-		await page.goto(`http://localhost:${PORT}/pokespire/?seed=m1`, { waitUntil: 'domcontentloaded' });
+		await page.goto(`http://localhost:${PORT}/pokespire/?seed=m1&stage=3d`, { waitUntil: 'domcontentloaded' });
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		const up = await page.evaluate(() => window.__pokespire.stageReady());
