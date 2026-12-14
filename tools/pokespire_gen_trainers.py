@@ -483,31 +483,199 @@ def frames_of(spec):
 
 
 def portrait_of(spec):
-    """A figure's portrait (48 x 48): its own head and shoulders three times the size, on bands of the colour it wears,
-    inside a dark edge. The same character as the figure: nothing is added that the figure does not have."""
-    im = figure(**spec)
-    top = 13 if spec.get('body') == 'small' else 11   # (a child's head sits two rows lower)
-    bust = im.crop((0, top, 16, top + 16)).resize((48, 48), Image.NEAREST)
-    light, base, dark = ramp(spec['top_col'])
+    """A figure's portrait (48 x 48), DRAWN at that size from the same things the figure is made of: its skin, its
+    hair and how it is cut, what is on its head, what it wears and its extras. The same original character as the small
+    figure, in the same colours, with the room to have a face: eyes with a light in them, brows, a mouth, shaded hair.
+    (Until 2026-12-14 a portrait was the small figure three times the size: blocky, and nothing the figure did not have.)"""
+    from PIL import ImageDraw
     rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
     mixed = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(rgb(a)[:3], rgb(b)[:3])) + (255,)
-    out = Image.new('RGBA', (48, 48), rgb(dark))
-    px = out.load()
+    skin = SKIN[spec['skin']]
+    S, SL, SD = rgb(skin['s']), rgb(skin['S']), rgb(skin['h'])
+    HL, H, HD = (rgb(c) for c in ramp(spec['hair_col']))
+    TL, T, TD = (rgb(c) for c in ramp(spec['top_col']))
+    AL, A, AD = (rgb(c) for c in ramp(spec.get('accent', '#ffd54a')))
+    K, W, G = (16, 16, 24, 255), (255, 255, 255, 255), (168, 176, 192, 255)
+    hair, head, extras, wear = spec['hair'], spec.get('head', 'none'), spec.get('extras', ()), spec.get('wear', 'plain')
+    small, broad = spec.get('body') == 'small', spec.get('body') == 'broad'
+    out = Image.new('RGBA', (48, 48), K)
+    d = ImageDraw.Draw(out)
+    # ---- behind: bands of the colour it wears, darkened, with flat rays
+    light, base, dark = ramp(spec['top_col'])
     for y in range(48):
-        col = mixed(dark, '#101018', 0.55) if y < 16 else mixed(dark, '#101018', 0.4) if y < 32 else mixed(dark, '#101018', 0.25)
-        for x in range(48):
-            px[x, y] = col
-    # (rays behind the head, in the light shade of what it wears: flat wedges, every other one)
+        d.line([(0, y), (47, y)], fill=mixed(dark, '#101018', 0.55 if y < 16 else 0.4 if y < 32 else 0.25))
+    px = out.load()
     for y in range(48):
         for x in range(48):
             dx, dy = x - 24, y - 26
-            if dx * dx + dy * dy > 144 and ((dx * 3 > dy * 1) != (dx * 1 > -dy * 3)) and ((abs(dx) + abs(dy)) // 6) % 2 == 0:
+            if dx * dx + dy * dy > 144 and ((dx * 3 > dy) != (dx > -dy * 3)) and ((abs(dx) + abs(dy)) // 6) % 2 == 0:
                 px[x, y] = mixed(base, '#101018', 0.45)
-    out.paste(bust, (0, 0), bust)
-    edge = (16, 16, 24, 255)
+    cx, cy = 24, 23 if small else 21          # (the middle of the face; a child's sits lower, with a rounder head)
+    rx, ry = (12, 12) if small else (11, 13)
+    # ---- long hair falls behind the shoulders
+    if hair in ('long', 'bob') and head != 'hood':
+        low = 44 if hair == 'long' else cy + ry + 3
+        d.rectangle([cx - rx - 4, cy - 4, cx + rx + 4, low], fill=H)
+        d.rectangle([cx - rx - 4, cy - 4, cx - rx - 2, low], fill=HL)
+        d.rectangle([cx + rx + 2, cy - 4, cx + rx + 4, low], fill=HD)
+    if hair == 'tails' and head != 'hood':
+        for sx in (-1, 1):
+            d.ellipse([cx + sx * (rx + 6) - 5, cy - 6, cx + sx * (rx + 6) + 5, cy + 8], fill=H)
+            d.ellipse([cx + sx * (rx + 6) - 3, cy - 5, cx + sx * (rx + 6) + 1, cy], fill=HL)
+    # ---- shoulders and what it wears
+    sw = 21 if broad else 17
+    d.polygon([(cx - sw, 47), (cx - sw + 3, 39), (cx - 6, 36), (cx + 6, 36), (cx + sw - 3, 39), (cx + sw, 47)], fill=T)
+    d.polygon([(cx - sw + 3, 39), (cx - 6, 36), (cx - 2, 36), (cx - sw + 6, 40)], fill=TL)
+    d.polygon([(cx + sw - 7, 41), (cx + sw - 3, 39), (cx + sw, 47), (cx + sw - 5, 47)], fill=TD)
+    # (the neck, and a shadow under the chin)
+    d.rectangle([cx - 4, cy + ry - 3, cx + 4, 38], fill=S)
+    d.rectangle([cx - 4, cy + ry - 1, cx + 4, cy + ry + 1], fill=SD)
+    if 'vee' in extras:
+        d.polygon([(cx - 6, 36), (cx + 6, 36), (cx, 45)], fill=S)
+        d.line([(cx - 6, 36), (cx, 45)], fill=TD); d.line([(cx + 6, 36), (cx, 45)], fill=TD)
+    if 'open' in extras:
+        d.polygon([(cx - 5, 37), (cx + 5, 37), (cx + 3, 47), (cx - 3, 47)], fill=W)
+        d.line([(cx - 5, 37), (cx - 3, 47)], fill=TD); d.line([(cx + 5, 37), (cx + 3, 47)], fill=TD)
+    if 'tie' in extras:
+        d.polygon([(cx - 6, 37), (cx + 6, 37), (cx + 4, 41), (cx - 4, 41)], fill=W)
+        d.polygon([(cx - 2, 38), (cx + 2, 38), (cx + 1, 47), (cx - 1, 47)], fill=A)
+        d.rectangle([cx - 2, 38, cx + 2, 40], fill=AD)
+    if 'apron' in extras:
+        d.rectangle([cx - 8, 40, cx + 8, 47], fill=W)
+        d.line([(cx - 8, 40), (cx - 5, 36)], fill=W); d.line([(cx + 8, 40), (cx + 5, 36)], fill=W)
+        d.rectangle([cx - 8, 45, cx + 8, 47], fill=G)
+    if 'stripe' in extras:
+        d.rectangle([cx - sw + 3, 42, cx + sw - 3, 43], fill=A)
+    if 'belt' in extras:
+        d.rectangle([cx - sw + 2, 45, cx + sw - 2, 46], fill=A)
+    if 'star' in extras:
+        d.rectangle([cx - 1, 40, cx + 1, 44], fill=A); d.rectangle([cx - 3, 41, cx + 3, 43], fill=A); d.point((cx, 42), fill=W)
+    if 'bolt' in extras:
+        d.polygon([(cx + 1, 39), (cx - 3, 43), (cx, 43), (cx - 1, 46), (cx + 3, 42), (cx, 42)], fill=A)
+    if wear == 'robe':
+        d.line([(cx, 38), (cx, 47)], fill=TD)
+    if 'scarf' in extras:
+        d.rectangle([cx - 8, cy + ry, cx + 8, cy + ry + 4], fill=W)
+        d.rectangle([cx - 8, cy + ry + 3, cx + 8, cy + ry + 4], fill=G)
+        d.rectangle([cx + 3, cy + ry + 4, cx + 7, 44], fill=W)
+    # ---- a hood wraps the head (in what it wears)
+    if head == 'hood':
+        d.ellipse([cx - rx - 5, cy - ry - 6, cx + rx + 5, cy + ry + 6], fill=T)
+        d.ellipse([cx - rx - 5, cy - ry - 6, cx + rx - 2, cy + ry - 2], fill=TL)
+        d.ellipse([cx - rx - 2, cy - ry - 3, cx + rx + 2, cy + ry + 4], fill=TD)
+    # ---- the head: ears, the face, and its shaded side
+    for sx in (-1, 1):
+        d.ellipse([cx + sx * rx - 2, cy - 1, cx + sx * rx + 2, cy + 5], fill=S if sx < 0 else SD)
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=S)
+    for y in range(cy - ry, cy + ry + 1):       # (light from the upper left: the right edge of the face is in shade)
+        for x in range(cx + rx - 3, cx + rx + 1):
+            if px[x, y] == S:
+                px[x, y] = SD
+    d.ellipse([cx - rx + 2, cy - ry + 2, cx - 2, cy - 3], fill=SL)
+    # ---- the face
+    ey = cy + 2
+    for sx in (-1, 1):
+        ex = cx + sx * 5
+        d.rectangle([ex - 2, ey - 2, ex + 2, ey + 2], fill=W)
+        d.rectangle([ex - 1, ey - 2, ex + 1, ey + 2], fill=K)
+        d.point((ex - 1, ey - 2), fill=W)
+        d.line([(ex - 3, ey - 5), (ex + 2, ey - 5)], fill=HD if hair != 'none' else SD)
+        d.point((ex - 3 * sx, ey + 4), fill=mixed(skin['s'], '#e86878', 0.45))
+        d.point((ex - 4 * sx, ey + 4), fill=mixed(skin['s'], '#e86878', 0.45))
+    d.point((cx + 1, ey + 3), fill=SD); d.point((cx + 1, ey + 4), fill=SD)
+    d.line([(cx - 3, ey + 7), (cx + 3, ey + 7)], fill=mixed(skin['h'], '#602020', 0.5))
+    d.point((cx - 4, ey + 6), fill=mixed(skin['h'], '#602020', 0.5)); d.point((cx + 4, ey + 6), fill=mixed(skin['h'], '#602020', 0.5))
+    if 'glasses' in extras:
+        for sx in (-1, 1):
+            d.rectangle([cx + sx * 5 - 4, ey - 4, cx + sx * 5 + 4, ey + 4], outline=G)
+        d.line([(cx - 1, ey), (cx + 1, ey)], fill=G)
+    if 'beard' in extras:
+        d.pieslice([cx - rx, cy - 2, cx + rx, cy + ry + 3], 10, 170, fill=H)
+        d.pieslice([cx - rx + 3, cy + 1, cx + rx - 3, cy + ry + 1], 10, 170, fill=HL)
+        d.line([(cx - 3, ey + 7), (cx + 3, ey + 7)], fill=HD)
+    if 'mask' in extras:
+        d.rectangle([cx - rx + 1, ey + 3, cx + rx - 1, cy + ry - 1], fill=T)
+        d.line([(cx - rx + 1, ey + 3), (cx + rx - 1, ey + 3)], fill=TL)
+        d.line([(cx - rx + 2, ey + 6), (cx + rx - 2, ey + 6)], fill=TD)
+    # ---- the hair, by how it is cut (under a hat only the sides show)
+    hatted = head not in ('none', 'band', 'visor', 'hood')
+    top = cy - ry
+    if hair != 'none' and head != 'hood':
+        if not hatted:
+            if hair == 'spiky':
+                for i in range(6):
+                    x0 = cx - rx - 1 + i * 4
+                    d.polygon([(x0, top + 6), (x0 + 2, top - 6 + (i % 2) * 2), (x0 + 5, top + 6)], fill=H)
+                    d.line([(x0 + 1, top + 4), (x0 + 2, top - 4 + (i % 2) * 2)], fill=HL)
+            elif hair == 'mohawk':
+                d.polygon([(cx - 3, top + 4), (cx - 2, top - 9), (cx + 2, top - 9), (cx + 3, top + 4)], fill=H)
+                d.line([(cx - 1, top + 2), (cx - 1, top - 8)], fill=HL); d.line([(cx + 2, top + 2), (cx + 2, top - 8)], fill=HD)
+            elif hair == 'curly':
+                for i in range(7):
+                    bx = cx - rx - 1 + i * 4
+                    d.ellipse([bx - 3, top - 5 + (i % 2), bx + 4, top + 5 + (i % 2)], fill=H)
+                    d.point((bx, top - 3 + (i % 2)), fill=HL); d.point((bx + 1, top - 3 + (i % 2)), fill=HL)
+            if hair == 'bun':
+                d.ellipse([cx - 5, top - 10, cx + 5, top], fill=H)
+                d.ellipse([cx - 4, top - 9, cx, top - 5], fill=HL)
+            if hair != 'mohawk':
+                # (the cap of hair over the brow, parted a little to one side)
+                d.pieslice([cx - rx - 1, top - 3, cx + rx + 1, cy + 2], 180, 360, fill=H)
+                d.polygon([(cx - rx - 1, top + 9), (cx - 3, top + 5), (cx + 1, top + 8), (cx + rx + 1, top + 5), (cx + rx + 1, top + 10), (cx - rx - 1, top + 10)], fill=H)
+                d.arc([cx - rx + 1, top - 1, cx + 3, top + 12], 190, 280, fill=HL)
+                d.arc([cx - rx + 2, top, cx + 2, top + 12], 190, 280, fill=HL)
+                for y in range(top - 3, cy + 3):
+                    for x in range(cx + rx - 2, cx + rx + 2):
+                        if px[x, y] == H:
+                            px[x, y] = HD
+        # (hair at the sides of the face, whatever is on top)
+        for sx in (-1, 1):
+            d.rectangle([cx + sx * rx - (1 if sx > 0 else 0), cy - 5, cx + sx * rx + (1 if sx < 0 else 0), cy + (6 if hair in ('long', 'bob') else 1)], fill=H if sx < 0 else HD)
+    # ---- what is on its head
+    if head == 'band':
+        d.rectangle([cx - rx, top + 5, cx + rx, top + 7], fill=A); d.line([(cx - rx, top + 5), (cx + rx, top + 5)], fill=AL)
+    elif head == 'visor':
+        d.rectangle([cx - rx, top + 4, cx + rx, top + 6], fill=T)
+        d.polygon([(cx - rx - 2, top + 7), (cx + rx + 2, top + 7), (cx + rx - 1, top + 9), (cx - rx + 1, top + 9)], fill=TL)
+    elif head in ('cap', 'hardhat', 'beanie', 'beret', 'flier', 'wide'):
+        C0, C1, C2 = (AL, A, AD) if head in ('hardhat', 'beanie') else (TL, T, TD)
+        d.pieslice([cx - rx - 1, top - 5, cx + rx + 1, cy + 1], 180, 360, fill=C1)
+        d.arc([cx - rx + 1, top - 3, cx + 2, top + 10], 190, 275, fill=C0)
+        d.arc([cx - rx + 2, top - 2, cx + 1, top + 10], 190, 275, fill=C0)
+        for y in range(top - 5, cy - 4):
+            for x in range(cx + rx - 3, cx + rx + 2):
+                if px[x, y] == C1:
+                    px[x, y] = C2
+        if head == 'cap':
+            d.polygon([(cx - rx - 2, top + 8), (cx + rx + 3, top + 8), (cx + rx + 1, top + 11), (cx - rx, top + 11)], fill=A)
+            d.line([(cx - rx - 2, top + 8), (cx + rx + 3, top + 8)], fill=AL)
+            d.rectangle([cx - 2, top, cx + 2, top + 4], fill=A)
+        elif head == 'hardhat':
+            d.rectangle([cx - rx - 3, top + 7, cx + rx + 3, top + 9], fill=AD)
+            d.rectangle([cx - 1, top - 5, cx + 1, top + 6], fill=AL)
+        elif head == 'beanie':
+            d.rectangle([cx - rx - 1, top + 6, cx + rx + 1, top + 9], fill=AD)
+            for x in range(cx - rx, cx + rx, 3):
+                d.line([(x, top + 6), (x, top + 9)], fill=A)
+            d.ellipse([cx - 2, top - 8, cx + 2, top - 4], fill=AL)
+        elif head == 'beret':
+            d.ellipse([cx - rx - 3, top - 5, cx + rx + 1, top + 5], fill=C1)
+            d.ellipse([cx - rx - 1, top - 4, cx - 2, top], fill=C0)
+            d.point((cx + 1, top - 6), fill=C2); d.point((cx + 1, top - 7), fill=C2)
+        elif head == 'flier':
+            d.rectangle([cx - rx, top + 5, cx + rx, top + 9], fill=C2)
+            for sx in (-1, 1):
+                d.ellipse([cx + sx * 5 - 4, top + 3, cx + sx * 5 + 4, top + 10], fill=G)
+                d.ellipse([cx + sx * 5 - 2, top + 5, cx + sx * 5 + 2, top + 8], fill=W)
+            d.rectangle([cx - rx - 1, cy - 2, cx - rx + 1, cy + 6], fill=C1); d.rectangle([cx + rx - 1, cy - 2, cx + rx + 1, cy + 6], fill=C2)
+        elif head == 'wide':
+            d.polygon([(cx - rx - 8, top + 8), (cx + rx + 8, top + 8), (cx + rx + 5, top + 11), (cx - rx - 5, top + 11)], fill=C1)
+            d.line([(cx - rx - 8, top + 8), (cx + rx + 8, top + 8)], fill=C0)
+            d.rectangle([cx - rx, top + 5, cx + rx, top + 7], fill=A)
+    # ---- the dark edge
     for i in range(48):
         for k in (0, 1):
-            px[i, k] = edge; px[i, 47 - k] = edge; px[k, i] = edge; px[47 - k, i] = edge
+            px[i, k] = K; px[i, 47 - k] = K; px[k, i] = K; px[47 - k, i] = K
     return out
 
 
