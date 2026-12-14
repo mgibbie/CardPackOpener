@@ -442,3 +442,10 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
    sun. The bright disc it used to stand on took no light and hid that shadow: it is not shown there. (A Pokemon that
    does not stand on the ground, as the enemy on a phone's tall screen, keeps its disc.) */
 #stage .ps-arena.lit3d .ps-unit.grounded .ps-platform { visibility: hidden; }
+
+/* ================================================================ M3: POKEMON IN THE SCENE (Plans/POKESPIRE_MAX_PLAN.md)
+   A Pokemon the scene draws for itself (lit, on its bending mesh) is not also shown by the page. The page's sprite is
+   still there and still plays every animation: the scene reads where they have it. It is only not seen. */
+#stage .ps-arena .ps-unit.in3d .ps-uspr { visibility: hidden; }
+/* (nor the dark patch the page kept at its feet: its real shadow is on the ground, and goes where it goes) */
+#stage .ps-arena.lit3d .ps-unit.in3d .ps-shadow { visibility: hidden; }

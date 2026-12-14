@@ -523,7 +523,7 @@ function standing(arena) {
 	arena.querySelectorAll('.ps-unit').forEach((u, i) => {
 		const im = u.querySelector('img.ps-uspr'); if (!im || !im.getAttribute('src') || !im.offsetHeight) return;
 		const [x, y] = at(im), nw = im.naturalWidth || 44, nh = im.naturalHeight || 48, hh = im.offsetHeight / 2;
-		out.push({ id: i, x: (x + im.offsetWidth / 2) / 2, row: Math.round((y + im.offsetHeight) / 2), w: hh * (nw / nh), h: hh, src: im.getAttribute('src') });
+		out.push({ id: i, x: (x + im.offsetWidth / 2) / 2, row: Math.round((y + im.offsetHeight) / 2), w: hh * (nw / nh), h: hh, src: im.getAttribute('src'), el: im, enter: u.classList.contains('fx-enter') ? im.getAttribute('src') + '@in' : '' });
 	});
 	return out;
 }
@@ -738,7 +738,7 @@ function combatScreen(main, v, L) {
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
 		SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
 		// (M2: in a lit scene a Pokemon that stands on the ground throws a shadow on it, and needs no disc to stand on)
-		{ const st = SCENE.stats(), on = !!(st.deep && st.litOn); arena.classList.toggle('lit3d', on); const us = arena.querySelectorAll('.ps-unit'); standing(arena).forEach((u) => { if (us[u.id]) us[u.id].classList.toggle('grounded', on && u.row - st.horizon >= 10); }); }
+		{ const st = SCENE.stats(), on = !!(st.deep && st.litOn); arena.classList.toggle('lit3d', on); arena.classList.toggle('deep3d', !!st.deep); const us = arena.querySelectorAll('.ps-unit'); standing(arena).forEach((u) => { if (us[u.id]) us[u.id].classList.toggle('grounded', on && u.row - st.horizon >= 10); }); }
 		FX.attach(arena);
 		const ar = arena.getBoundingClientRect();
 		if (!ar.width || !ar.height) return;

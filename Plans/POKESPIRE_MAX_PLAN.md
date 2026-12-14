@@ -283,6 +283,34 @@ Not done:
 - On a phone the enemy is on its platform in the sky and throws no shadow.
 - Not measured on a real phone.
 
+**M3, Pokémon that are alive, on the forest (2026-12-14, on "continue").** `pokespire/js/stage3d.js`,
+`overworld/tests/pokespire_sprites_test.mjs`. The slice's last third: **the forest fight is ready to be judged.**
+
+- A Pokémon that stands on the ground is drawn IN the scene, at its own distance, and the page's own sprite of it is
+  not shown. The sprite is the game's own (44 by 48); nothing is redrawn.
+- It is lit by the hour, from the sun's side, with the bright edge: the same arithmetic on its own pixels that lit
+  the lands. It is never as dark as the land at night, so it can always be read.
+- It is drawn on a small mesh that bends: it breathes, sways a little, and leans the way it is moving.
+- Every move the page already plays is played here too, frame for frame: the drop-in, the strike, the recoil, the
+  heavy hit, the faint. The page still runs them on the sprite it no longer shows, and the scene reads where they
+  have it. No motion was written twice.
+- A flash is a flash of light; a faint dissolves the Pokémon pixel by pixel with a white edge; it arrives in a burst
+  of light; a frozen one is icy, a sleeping one dim.
+- Its shadow goes where it goes, and thins and shrinks when it leaves the ground. The page's static dark patch at its
+  feet is not shown.
+- While a Pokémon is mid-move the scene draws up to 30 times a second, and only while a picture is cheap to draw
+  (under 6 ms); at rest it keeps its slow pace.
+- A Pokémon's mesh, like a shadow's, is made once and moved afterwards.
+- Cost: up to 20 draw calls; a steady frame about 2 ms.
+
+Not done:
+- The flying numbers, status marks, particles and the selection ring are still the page's, laid over the scene.
+- The enemy on a phone's tall screen stands on its platform in the sky, so it is still the page's flat sprite.
+- No animation frames were added: a Pokémon is still one picture, bent and moved. More frames per Pokémon would be
+  new art (M6 in the plan).
+- With no graphics chip the whole scene is the 2D canvas, with the page's sprites, as before the plan.
+- Not measured on a real phone.
+
 ## 8. What this cannot do
 
 - **It will not look like a big-budget 3D PS5 game.** No 3D Pokémon models, no realistic materials. The honest target
