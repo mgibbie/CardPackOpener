@@ -21,6 +21,7 @@ import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf
 import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf } from './scenery.js';
+import { MapLayer } from './mapscene.js';
 import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
@@ -226,6 +227,8 @@ function badgeHTML(v, i, type) {
 	const art = v.campaign ? badgeArt(v.campaign, i) : null;
 	return art ? `<img class="ps-badge-art" src="${art}" alt="">` : badgeSVG(TYPE_COL[type] || '#c8a84a', isCrystal(v.campaign));
 }
+let prevPhase = null;   // (G5: the screen a frame ago; a change of screen is wiped in)
+const WIPES = [];   // (the last wipes: 'from>to'; the tests read it)
 function render(v, L) {
 	paint(v);
 	stage.innerHTML = '';
@@ -240,6 +243,15 @@ function render(v, L) {
 	if (MODE === 'replay') stage.appendChild(replayBar());
 	banner();
 	if (pad) pad.refresh();
+	// (G5: a change of screen is wiped in: 8 bars lift away in steps; it takes no tap and is gone in half a second)
+	if (prevPhase && prevPhase !== v.phase && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+		const wipe = h('div', 'ps-wipe', '<i></i>'.repeat(8));
+		wipe.dataset.from = prevPhase; wipe.dataset.to = v.phase; wipe.setAttribute('aria-hidden', 'true');
+		stage.appendChild(wipe);
+		WIPES.push(prevPhase + '>' + v.phase); if (WIPES.length > 20) WIPES.shift();
+		setTimeout(() => wipe.remove(), 620);
+	}
+	prevPhase = v.phase;
 }
 
 function hud(v, L) {
@@ -367,6 +379,10 @@ function starterScreen(main, v, L) {
 }
 
 // ---- the map: the road this map crosses (its land behind the nodes), and the region's own map beside it
+// G5: the map is a place (pokespire/js/mapscene.js): the land seen from above, roads, a landmark at each node.
+const MAPSCENE = new MapLayer();
+let mapTrail = null;   // (the roads walked on the map being shown: { key, at: {r,c} | null, roads: [[from, to]] }; the view only says where you are)
+const WALKED = [];   // (the last roads walked: 'r,c>r,c'; the tests read it)
 function mapScreen(main, v, L) {
 	const rows = v.map || [], th = themeOf(v), stop = stopOf(v);
 	const wrap = h('div', 'ps-mapwrap');
@@ -393,7 +409,31 @@ function mapScreen(main, v, L) {
 		if (who) b.insertAdjacentHTML('beforeend', faceHTML(v.campaign, who, 'on-node'));
 		map.appendChild(b);
 	}
+	// (G5: the road you have walked on this map, remembered from frame to frame; a step to a node the last one leads to is a road walked)
+	const mkey = v.region.name + ':' + (v.campaign || '') + ':' + v.act + ':' + rows.length, at = v.pos ? { r: v.pos.r, c: v.pos.c } : null;
+	if (!mapTrail || mapTrail.key !== mkey) mapTrail = { key: mkey, at: null, roads: [] };
+	let stepped = false;
+	if (at && mapTrail.at && (at.r !== mapTrail.at.r || at.c !== mapTrail.at.c)) { const from = rows[mapTrail.at.r] && rows[mapTrail.at.r].find((nd) => nd.c === mapTrail.at.c); if (from && at.r === mapTrail.at.r + 1 && from.next.includes(at.c)) { mapTrail.roads.push([mapTrail.at, at]); stepped = true; WALKED.push(mapTrail.at.r + ',' + mapTrail.at.c + '>' + at.r + ',' + at.c); if (WALKED.length > 30) WALKED.shift(); } else mapTrail.roads = []; }
+	const cameFrom = stepped ? mapTrail.at : null;
+	mapTrail.at = at;
+	// (your lead Pokémon stands where you are: the game's own sprite of it, as on the team bar; before the first step it waits below the map)
+	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
+	if (lead) {
+		const here = at ? pos(at.r, at.c) : { x: 50, y: 100 - 0.12 * (100 / Math.max(1, n)) }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
+		const w = h('div', 'ps-walker' + (stepped ? ' walking' : ''), img(lead.species, false, 'ps-walkspr'));
+		w.dataset.species = lead.species; w.setAttribute('aria-hidden', 'true');
+		w.style.left = (was ? was.x : here.x) + '%'; w.style.top = (was ? was.y : here.y) + '%';
+		map.appendChild(w);
+		if (was) requestAnimationFrame(() => requestAnimationFrame(() => { w.style.left = here.x + '%'; w.style.top = here.y + '%'; }));
+	}
 	wrap.appendChild(map);
+	queueMicrotask(() => {
+		if (!map.isConnected) return;
+		const nodes = rows.flat().map((nd) => { const p = pos(nd.r, nd.c); return { r: nd.r, c: nd.c, type: nd.type, px: p.x / 100, py: p.y / 100 }; });
+		const ix = new Map(nodes.map((nd, i) => [nd.r + ',' + nd.c, i])), edges = [];
+		for (const nd of rows.flat()) for (const c of nd.next) { const j = ix.get((nd.r + 1) + ',' + c); if (j != null) edges.push([ix.get(nd.r + ',' + nd.c), j]); }
+		MAPSCENE.show(map, { land: stop.land, seed: v.region.name + ':' + v.act, nodes, edges, walked: mapTrail.roads, tint: gym ? TYPE_COL[gym.type] : null, animate: stepped });
+	});
 	// beside it: where you are in the region, and who waits at the end of this map
 	const side = h('div', 'ps-mapside');
 	const foe = league ? `<div class="ps-boss"><div><div class="ps-faces">${[...(v.region.e4 || []).map((e) => e.name), v.region.champion].map((nm) => faceHTML(v.campaign, nm)).join('')}</div><div class="ps-bossname">The Pokémon League</div><div class="muted">${(v.region.e4 || []).map((e) => esc(e.name)).join(', ')}</div><div>then Champion <b>${esc(v.region.champion || '')}</b></div></div></div>`
@@ -437,7 +477,7 @@ function flyCard() {
 	FLOWN.push(f.id); if (FLOWN.length > 20) FLOWN.shift();
 	setTimeout(() => wrap.remove(), 900);
 }
-{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
+{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
 /** The last card the fight's log says was played (the log names it). */
@@ -871,7 +911,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

@@ -65,9 +65,9 @@ try {
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));
 		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map'), 8000);
 
-		// ---- the map screen: square panels, square buttons, round nodes left alone (the map is G5)
+		// ---- the map screen: square panels, square buttons, and (since G5) square node tiles
 		const mapLook = await page.evaluate(() => { const r = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).borderTopLeftRadius : null; }; return { hud: r('#stage .ps-hud'), tm: r('#stage .ps-tm'), story: r('#stage .ps-story'), node: r('#stage .btn.ps-node'), bag: r('#stage .ps-hud .btn, #stage .btn:not(.ps-node)'), hudShadow: getComputedStyle(document.querySelector('#stage .ps-hud')).boxShadow, bar: (() => { const t = document.querySelector('.topbar, #topbar, header'); return t ? getComputedStyle(t).borderTopLeftRadius : 'none'; })() }; });
-		A(mapLook.hud === '0px' && mapLook.tm === '0px' && mapLook.story === '0px' && mapLook.bag === '0px' && mapLook.node !== '0px' && !/blur|, \d+px \d+px [1-9]/.test(mapLook.hudShadow.replace(/rgba?\([^)]*\)/g, 'c')), `[${name}] the map's panels and buttons are square with hard edges; its round nodes are left as they are`, mapLook);
+		A(mapLook.hud === '0px' && mapLook.tm === '0px' && mapLook.story === '0px' && mapLook.bag === '0px' && mapLook.node === '0px' && !/blur|, \d+px \d+px [1-9]/.test(mapLook.hudShadow.replace(/rgba?\([^)]*\)/g, 'c')), `[${name}] the map's panels and buttons are square with hard edges, and since G5 its nodes are square tiles too`, mapLook);
 		await shot('1_map');
 		await page.evaluate(() => { const Q = window.__pokespire; Q.act(Q.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat' && !!document.querySelector('.ps-arena .ps-unit')), 8000), `[${name}] a fight begins`);
