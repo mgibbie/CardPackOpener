@@ -52,12 +52,40 @@ export function aceOf(campaign, name) {
 	const sp = g ? g.team[0] : C.villain.name === name ? C.villain.grunts[0] : '';
 	return sp && SPECIES[sp] && SPECIES[sp].p ? sp : '';
 }
+/**
+ * G6: the figures DRAWN for Pokespire (tools/pokespire_gen_trainers.py) have more than a face: three frames (stand, step,
+ * cheer) and a portrait. Those are our own characters. A trainer shown by the game's own sprite has neither: nothing new
+ * is drawn of them.
+ */
+const DRAWN = /^\/pokespire\/faces\/((?:unova|kalos|alola|galar|paldea)_[a-z_]+|johto_archer)\.png$/;
+/** The file name of a trainer's drawn figure ('unova_elesa'), or '' when they are shown by the game's own sprite, or by none. */
+export function drawnOf(campaign, name) { const m = DRAWN.exec(faceOf(campaign, name)); return m ? m[1] : ''; }
+/** The address of a drawn trainer's three frames (48 x 32: stand, step, cheer), or ''. */
+export const framesOf = (campaign, name) => (drawnOf(campaign, name) ? '/pokespire/frames/' + drawnOf(campaign, name) + '.png' : '');
+/** The address of a drawn trainer's portrait (48 x 48), or ''. */
+export const portraitOf = (campaign, name) => (drawnOf(campaign, name) ? '/pokespire/portraits/' + drawnOf(campaign, name) + '.png' : '');
+/**
+ * The card shown as a trainer's fight opens: who it is, against which of your Pokémon. v: a run's view; who: the fight's
+ * banner ('Gym Leader Elesa (Electric)'); lead: { name, sprite } of your Pokémon. '' for a fight with no trainer in it.
+ * A drawn trainer shows their portrait; one of the game's own sprites shows that sprite, as it is.
+ */
+export function vsHTML(v, who, lead) {
+	const name = v && v.campaign ? nameInWho(who) : '';
+	if (!name) return '';
+	const port = portraitOf(v.campaign, name), face = faceOf(v.campaign, name);
+	if (!port && !face) return '';
+	const title = String(who).replace(name, '').replace(/\([^)]*\)/, '').trim(), type = (/\((\w+)\)\s*$/.exec(who) || [])[1] || '';
+	const them = port ? `<img class="ps-vsport" src="${port}" alt="" width="48" height="48">` : `<span class="ps-vssprite" style="background-image:url('${face}')"></span>`;
+	return `<div class="ps-vs${port ? ' has-portrait' : ' from-sprite'}" data-who="${esc(name)}" role="img" aria-label="${esc((lead && lead.name ? lead.name + ' against ' : '') + who)}">`
+		+ `<div class="ps-vsbar"></div><div class="ps-vsyou">${lead && lead.sprite ? `<img class="ps-vsmon" src="${esc(lead.sprite)}" alt="">` : ''}<b>${esc((lead && lead.name) || '')}</b></div>`
+		+ `<div class="ps-vsmid">VS</div><div class="ps-vsthem">${them}<b>${esc(name)}</b><em>${esc(title)}${type ? ' · ' + esc(type) : ''}</em></div></div>`;
+}
 /** A trainer's face as HTML: the first frame of the game's sprite of them, else of their stand-in, else their ace Pokémon's sprite, else ''. */
 export function faceHTML(campaign, name, cls = '') {
 	const f = faceOf(campaign, name);
 	const g = f ? '' : standInOf(campaign, name);
 	if (g) return `<span class="ps-face ps-standin${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${g}')"></span>`;
-	if (f) return `<span class="ps-face${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')"></span>`;
+	if (f) { const fr = framesOf(campaign, name); return `<span class="ps-face${fr ? ' has-frames' : ''}${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(name)}" title="${esc(name)}" style="background-image:url('${f}')${fr ? `;--frames:url('${fr}')` : ''}"></span>`; }
 	const sp = aceOf(campaign, name);
 	if (!sp) return '';
 	const label = `${name}: ${SPECIES[sp].n}`;

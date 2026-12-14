@@ -2,7 +2,9 @@
 
   python tools/pokespire_gen_trainers.py [--preview <out.png>]
 
-Writes pokespire/faces/<region>_<name>.png: one 16 x 32 frame each, facing you, clear behind (77 of them: Unova, Kalos,
+Writes pokespire/faces/<region>_<name>.png: one 16 x 32 frame each, facing you, clear behind; and (G6) for each of
+the same figures pokespire/frames/<region>_<name>.png (48 x 32: stand, step, cheer) and
+pokespire/portraits/<region>_<name>.png (48 x 48: its head and shoulders, large) (77 of them: Unova, Kalos,
 Alola, Galar, Paldea, and Johto's Archer).
 
 Every figure is DRAWN HERE, from the parts below (a body, hair, headwear, clothes, extras) in colours of our own. They are
@@ -70,6 +72,9 @@ WAVE = part(21,
     '................',
     '............u_..',
     '............u_..')
+
+# (the other arm raised too: WAVE mirrored. Both up is a CHEER.)
+WAVE_L = [r[::-1] for r in WAVE]
 
 HAIR = {
     'none': part(0),
@@ -299,9 +304,11 @@ def ramp(base):
     return ('#%02x%02x%02x' % up, base, '#%02x%02x%02x' % dn)
 
 
-def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), accent='#ffd54a', shoes='#6a4a31', body='slim', pose='stand'):
+def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), accent='#ffd54a', shoes='#6a4a31', body='slim', pose='stand', frame='stand'):
     """body: 'slim', 'broad' (wider shoulders and stance) or 'small' (a child: two rows shorter, standing on the same floor).
-    pose: 'stand' or 'wave' (one arm raised; slim builds only)."""
+    pose: 'stand' or 'wave' (one arm raised; slim builds only).
+    frame (G6): 'stand', 'step' (one foot lifted, the body a pixel lower) or 'cheer' (both arms up on a slim build, and off
+    the ground)."""
     A, a, d = ramp(hair_col)
     T, t, u = ramp(top_col)
     _, B, b = ramp(bottom_col)
@@ -312,8 +319,10 @@ def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), acc
     base = [BROAD[i] if BROAD[i] != E else r for i, r in enumerate(BODY)] if body == 'broad' else BODY
     # (each layer with where it comes from: the light needs to know what is hair or a hat, and what is the body)
     layers = [(base, 'body'), (WEAR[wear], 'body')] + [(EXTRA[e], 'body') for e in extras if e not in ('glasses', 'beard', 'mask')]
-    if pose == 'wave' and body == 'slim':
+    if (pose == 'wave' or frame == 'cheer') and body == 'slim':
         layers.append((WAVE, 'body'))
+    if frame == 'cheer' and body == 'slim':
+        layers.append((WAVE_L, 'body'))
     layers += [(hair_rows, 'over')] + [(EXTRA[e], 'face') for e in extras if e in ('glasses', 'beard', 'mask')] + [(HEAD[head], 'over')]
     grid = [[None] * 16 for _ in range(32)]   # (the role letter and its layer at each pixel, or None for clear)
     for rows, src in layers:
@@ -349,6 +358,18 @@ def figure(skin, hair, hair_col, head, top_col, wear, bottom_col, extras=(), acc
             if grid[y_][x_]:
                 c = pal[grid[y_][x_][0]]
                 px[x_, y_] = tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    if frame == 'step':
+        # (a step: the foot on your left lifts a pixel, and everything above the legs sinks a pixel onto the other)
+        step = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+        step.paste(im.crop((0, 0, 16, 27)), (0, 1))
+        step.paste(im.crop((8, 27, 16, 32)), (8, 27))
+        step.paste(im.crop((0, 28, 8, 32)), (0, 27))
+        im = step
+    elif frame == 'cheer':
+        # (a cheer: off the ground, by 2 pixels)
+        up = Image.new('RGBA', (16, 32), (0, 0, 0, 0))
+        up.paste(im.crop((0, 2, 16, 32)), (0, 0))
+        im = up
     if body == 'small':
         # (a row out of the chest and one out of the legs; everything above comes down to stand on the same floor)
         rows = [im.crop((0, r, 16, r + 1)) for r in range(32) if r not in (25, 28)]
@@ -453,15 +474,58 @@ TRAINERS = {
 }
 
 
+def frames_of(spec):
+    """A figure's three frames side by side (48 x 32): stand, step, cheer."""
+    sheet = Image.new('RGBA', (48, 32), (0, 0, 0, 0))
+    for i, fr in enumerate(('stand', 'step', 'cheer')):
+        sheet.paste(figure(**dict(spec, frame=fr)), (i * 16, 0))
+    return sheet
+
+
+def portrait_of(spec):
+    """A figure's portrait (48 x 48): its own head and shoulders three times the size, on bands of the colour it wears,
+    inside a dark edge. The same character as the figure: nothing is added that the figure does not have."""
+    im = figure(**spec)
+    top = 13 if spec.get('body') == 'small' else 11   # (a child's head sits two rows lower)
+    bust = im.crop((0, top, 16, top + 16)).resize((48, 48), Image.NEAREST)
+    light, base, dark = ramp(spec['top_col'])
+    rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    mixed = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(rgb(a)[:3], rgb(b)[:3])) + (255,)
+    out = Image.new('RGBA', (48, 48), rgb(dark))
+    px = out.load()
+    for y in range(48):
+        col = mixed(dark, '#101018', 0.55) if y < 16 else mixed(dark, '#101018', 0.4) if y < 32 else mixed(dark, '#101018', 0.25)
+        for x in range(48):
+            px[x, y] = col
+    # (rays behind the head, in the light shade of what it wears: flat wedges, every other one)
+    for y in range(48):
+        for x in range(48):
+            dx, dy = x - 24, y - 26
+            if dx * dx + dy * dy > 144 and ((dx * 3 > dy * 1) != (dx * 1 > -dy * 3)) and ((abs(dx) + abs(dy)) // 6) % 2 == 0:
+                px[x, y] = mixed(base, '#101018', 0.45)
+    out.paste(bust, (0, 0), bust)
+    edge = (16, 16, 24, 255)
+    for i in range(48):
+        for k in (0, 1):
+            px[i, k] = edge; px[i, 47 - k] = edge; px[k, i] = edge; px[47 - k, i] = edge
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    frames_dir, port_dir = os.path.join(ROOT, 'pokespire', 'frames'), os.path.join(ROOT, 'pokespire', 'portraits')
+    os.makedirs(frames_dir, exist_ok=True)
+    os.makedirs(port_dir, exist_ok=True)
     made = []
     for region, people in TRAINERS.items():
         for name, (slug, spec) in people.items():
             path = os.path.join(OUT, '%s_%s.png' % (region, slug))
             figure(**spec).save(path, optimize=True)
             made.append(path)
-    print('drew %d trainers into pokespire/faces' % len(made))
+            # (G6: the same figure's three frames, and its portrait)
+            frames_of(spec).save(os.path.join(frames_dir, '%s_%s.png' % (region, slug)), optimize=True)
+            portrait_of(spec).save(os.path.join(port_dir, '%s_%s.png' % (region, slug)), optimize=True)
+    print('drew %d trainers into pokespire/faces, their frames into pokespire/frames and their portraits into pokespire/portraits' % len(made))
     if '--preview' in sys.argv:
         sys.path.insert(0, HERE)
         import pixel_art

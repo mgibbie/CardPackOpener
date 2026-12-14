@@ -104,3 +104,37 @@
 	.ps-walker.walking { transition: none; }
 	.ps-wipe { display: none; }
 }
+
+/* ================================================================ G6: TRAINERS WITH PRESENCE
+   (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Start building G6"; pokespire/js/story.js vsHTML).
+   A figure drawn for Pokespire has three frames (stand, step, cheer: pokespire/frames) and a portrait
+   (pokespire/portraits). On the map it steps; in the fight's banner it cheers once as the fight opens. A trainer
+   shown by the game's own sprite is left as it is. */
+#stage .ps-face.has-frames.on-node { background-image: var(--frames) !important; background-size: 300% 100%; animation: g6-step 1s steps(1) infinite; }
+@keyframes g6-step { 0%, 100% { background-position: 0 0; } 50% { background-position: 50% 0; } }
+#stage .ps-arena .ps-face.has-frames.in-who { background-image: var(--frames) !important; background-size: 300% 100%; animation: g6-cheer 1.2s steps(1) 2; }
+@keyframes g6-cheer { 0%, 100% { background-position: 0 0; } 25%, 75% { background-position: 100% 0; } 50% { background-position: 50% 0; } }
+
+/* ---- the card as a trainer's fight opens: your Pokemon and the trainer slide in from either side in steps, hold, and leave */
+.ps-vs { position: absolute; left: 0; right: 0; top: 50%; height: 132px; margin-top: -66px; z-index: 6; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 26px; animation: g6-vs 1.6s steps(1) forwards; }
+.ps-vsbar { position: absolute; inset: 0; background: linear-gradient(180deg, #0c0e14 0 6px, rgba(12, 14, 20, .86) 6px calc(100% - 6px), #0c0e14 calc(100% - 6px)); box-shadow: 0 -3px 0 var(--rg3), 0 3px 0 var(--rg3); animation: g6-bar 1.6s steps(8) forwards; transform-origin: 50% 50%; }
+.ps-vsyou, .ps-vsthem { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 150px; color: #fff; }
+.ps-vsyou { animation: g6-in-l 1.6s steps(1) forwards; } .ps-vsthem { animation: g6-in-r 1.6s steps(1) forwards; }
+.ps-vsyou b, .ps-vsthem b { font-size: 24px; line-height: 1; text-shadow: 0 2px 0 #000; }
+.ps-vsthem em { font-style: normal; font-size: 15px; line-height: 1; opacity: .85; }
+.ps-vsmon { width: 80px; height: 80px; image-rendering: pixelated; object-fit: contain; }
+.ps-vsport { width: 96px; height: 96px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--rg3), 0 5px 0 3px rgba(0, 0, 0, .5); }
+.ps-vssprite { width: 40px; height: 80px; background-repeat: no-repeat; background-position: 0 0; background-size: auto 100%; image-rendering: pixelated; display: block; }
+.ps-vsmid { position: relative; font-size: 44px; line-height: 1; color: #ffd24a; text-shadow: 0 4px 0 #7a1408, 0 0 0 #000; animation: g6-mid 1.6s steps(1) forwards; }
+@keyframes g6-vs { 0%, 88% { opacity: 1; } 94% { opacity: .5; } 100% { opacity: 0; } }
+@keyframes g6-bar { 0% { transform: scaleY(0); } 12%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes g6-in-l { 0% { transform: translateX(-260px); opacity: 0; } 6% { transform: translateX(-140px); opacity: 1; } 12% { transform: translateX(-40px); } 18% { transform: translateX(8px); } 24%, 86% { transform: none; opacity: 1; } 92% { transform: translateX(-80px); opacity: .6; } 100% { transform: translateX(-200px); opacity: 0; } }
+@keyframes g6-in-r { 0% { transform: translateX(260px); opacity: 0; } 6% { transform: translateX(140px); opacity: 1; } 12% { transform: translateX(40px); } 18% { transform: translateX(-8px); } 24%, 86% { transform: none; opacity: 1; } 92% { transform: translateX(80px); opacity: .6; } 100% { transform: translateX(200px); opacity: 0; } }
+@keyframes g6-mid { 0%, 18% { transform: scale(0); } 24% { transform: scale(1.7); } 30% { transform: scale(1.1); } 36%, 86% { transform: scale(1); } 100% { transform: scale(0); } }
+#stage.portrait .ps-vs { gap: 10px; height: 150px; margin-top: -75px; }
+#stage.portrait .ps-vsyou, #stage.portrait .ps-vsthem { min-width: 120px; }
+#stage.portrait .ps-vsmid { font-size: 34px; }
+@media (prefers-reduced-motion: reduce) {
+	#stage .ps-face.has-frames.on-node, #stage .ps-arena .ps-face.has-frames.in-who { animation: none !important; background-position: 0 0; }
+	.ps-vs { display: none; }
+}

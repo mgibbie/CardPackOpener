@@ -33,7 +33,7 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 	const moving = [...css.matchAll(/animation: (g7-[a-z0-9-]+) [.0-9]+s ([a-z-]+(?:\(\d+\))?)/g)];
 	A(moving.length >= 9 && moving.every((m) => /^steps\(\d+\)$/.test(m[2])) && /transition: width \.36s steps\(6\)/.test(css), 'everything in it moves in held steps (the orbs, the piles, the reveal, the HP bar)', moving.filter((m) => !/^steps/.test(m[2])).map((m) => m[1]));
 	const rules = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').replace(/@media[^{]*\{/g, '').split('}').map((r) => r.split('{')[0].trim()).filter(Boolean);
-	const loose = rules.flatMap((r) => r.split(',').map((x) => x.trim())).filter((sel) => sel && !/^#stage |^\.ps-/.test(sel));
+	const loose = rules.flatMap((r) => r.split(',').map((x) => x.trim())).filter((sel) => sel && !/^#stage[ .]|^\.ps-/.test(sel));
 	A(loose.length === 0, 'every rule is the game\'s own (inside its stage, or a .ps- part): the site\'s top bar is not touched', loose.slice(0, 4));
 	A(/prefers-reduced-motion: reduce\) \{[^@]*\.ps-orb[^@]*animation: none !important;[^@]*transition: none/.test(css), 'with "reduce motion" nothing in it moves');
 	A(!/border-radius: (?!0\b)[^;]+;/.test(css) && !/blur\(|radial-gradient/.test(css), 'nothing in it is rounded or soft: no radius but 0, no blur, no round gradient');

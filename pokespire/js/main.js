@@ -18,7 +18,7 @@ import { CARD } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
 import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
-import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
+import { faceHTML, nameInWho, nodeTrainer, storyHTML, vsHTML } from './story.js';
 import { FxLayer } from './particles.js';
 import { SceneLayer, hourOf } from './scenery.js';
 import { MapLayer } from './mapscene.js';
@@ -478,6 +478,7 @@ function flyCard() {
 	setTimeout(() => wrap.remove(), 900);
 }
 { const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); const on = () => { FX.setStill(mq.matches); SCENE.setStill(mq.matches); MAPSCENE.setStill(mq.matches); CARDPAINT.setStill(mq.matches); CARDTILT.setStill(mq.matches); }; if (mq.addEventListener) mq.addEventListener('change', on); } }
+const VS_SHOWN = [];   // (G6: the last trainers a VS card was shown for; the tests read it)
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
 /** The last card the fight's log says was played (the log names it). */
@@ -530,6 +531,11 @@ function combatScreen(main, v, L) {
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
 	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
 	const was = prevFight && prevFight.key === key ? prevFight : null;
+	// (G6: as a trainer's fight OPENS, a card says who it is, against which of your Pokémon; it takes no tap and leaves by itself)
+	if (!was && fight.who && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+		const mine0 = C.units.find((x) => x.side === 'you' && !x.fainted && !x.gone), card = vsHTML(v, fight.who, mine0 ? { name: mine0.name, sprite: spriteOf(mine0.species, false) } : null);
+		if (card) { arena.insertAdjacentHTML('beforeend', card); VS_SHOWN.push(nameInWho(fight.who)); if (VS_SHOWN.length > 20) VS_SHOWN.shift(); const el = arena.querySelector('.ps-vs'); setTimeout(() => { if (el) el.remove(); }, 1700); }
+	}
 	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
 	const played = lastPlayed(v), turned = !!was && C.round > was.round;
 	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
@@ -911,7 +917,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(),
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
