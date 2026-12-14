@@ -1,0 +1,227 @@
+// pokespire/js/scenery.js — G3: A BATTLEFIELD WITH DEPTH (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Start
+// building G3"). A fight's backdrop was one flat vector picture. Here each land is a small pixel scene in LAYERS (sky,
+// far, middle, near, floor) that drift at different speeds, with something alive in it (clouds, stars, glints on
+// water, embers, torches), lit by the hour of the run and by the weather. A Gym or League room takes its type's colour.
+//
+// Two halves, like the effect layer:
+//   - PURE: sceneOf(land, seed, w, h, opt) is data (bands, layers of rectangles, living bits), made from a seed, so a
+//     place always looks the same on the page, for a spectator and in a test. lightOf(hour, weather) is the light.
+//   - THE LAYER: one canvas under the Pokemon at the sprites' own pixel size. Each layer is painted once and then only
+//     moved, 10 times a second. With "reduce motion" it is painted once and left.
+// View only: nothing here reads or changes a fight. The scenery is all drawn here: places of our own, not any game's.
+
+import { rngOf, PIXEL } from './particles.js';
+
+/** Frames a second the scene is redrawn (drift and living bits are slow: more would only cost battery). */
+export const SCENE_FPS = 10;
+/** Each layer is painted this many pixels wider than the canvas on each side, so it can drift without showing an edge. */
+export const MARGIN = 14;
+/** How far each layer drifts, in pixels, either way: [far, middle, near]. */
+export const DRIFT = Object.freeze([2, 5, 9]);
+
+// ---------------------------------------------------------------- colour
+const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const toHex = (r, g, b) => '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+/** A colour between two, t of the way (0..1). */
+export const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t); };
+const dark = (c, k) => mix(c, '#000000', k), light = (c, k) => mix(c, '#ffffff', k);
+
+// ---------------------------------------------------------------- the lands
+// sky top, sky bottom, far, ground top, ground bottom (the same five the vector backdrops used: themes.js LAND)
+export const LAND = Object.freeze({
+	forest: ['#7fd0e8', '#d8f4d0', '#2f7a3c', '#3f9a4a', '#256a30'], cave: ['#1a1626', '#3a2f4a', '#2a2238', '#4a3f5a', '#2a2234'],
+	sea: ['#4aa8e8', '#c8ecff', '#2f7ac8', '#2a78c8', '#134a8a'], coast: ['#6ac0f0', '#fdf0d0', '#2f86c8', '#e8d49a', '#c8aa6a'],
+	city: ['#8ac8f0', '#e8f0f8', '#5a6a80', '#8a8f9a', '#5a5f6a'], citynight: ['#0c1030', '#3a2a5a', '#161a3a', '#2a2c40', '#161828'],
+	volcano: ['#3a0c08', '#e8602a', '#4a1a10', '#5a3020', '#2a1410'], snow: ['#a8c8e8', '#f4faff', '#c8d8e8', '#f0f6fc', '#c0d0e0'],
+	desert: ['#f0b860', '#fde8b0', '#d8a050', '#e8c070', '#c89a4a'], meadow: ['#6ac0f4', '#e4f8d8', '#5aa850', '#6ac05a', '#3f8a3c'],
+	marsh: ['#5a7a70', '#b8c8a8', '#3a5a48', '#4a6a50', '#2a4a38'], mountain: ['#6aa0e0', '#e0ecf8', '#6a7a90', '#8a8a7a', '#5a5a50'],
+	autumn: ['#f0a860', '#fde4b8', '#c8502a', '#c88a3a', '#8a5a20'], rainforest: ['#4aa890', '#c8f0c0', '#1a6a3a', '#2a8a4a', '#144a2a'],
+	tropical: ['#3ab8f0', '#fff0c0', '#18a8b8', '#f4dc98', '#d8b870'], graveyard: ['#1a1430', '#4a3a6a', '#2a2244', '#3a3450', '#1e1a2e'],
+	castle: ['#4a5a9a', '#d8d0e8', '#5a5a78', '#7a7488', '#4a4458'], league: ['#1a1440', '#6a4aa8', '#2a2058', '#4a3a78', '#2a2048'],
+	arena: ['#1c1c2c', '#3a3a58', '#2a2a40', '#5a5a70', '#3a3a4c'],
+});
+export const LANDS = Object.freeze(Object.keys(LAND));
+/** Lands with a sky of their own hour (underground, at night, indoors): the hour of the run does not light them. */
+export const INDOORS = Object.freeze(['cave', 'citynight', 'graveyard', 'league', 'arena', 'volcano']);
+// what stands in each land: far, middle and near shapes, and what lives there
+const RECIPE = Object.freeze({
+	forest: { far: 'hills', mid: 'pines', near: 'tufts', life: ['clouds', 'motes'] }, meadow: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds'] },
+	cave: { far: 'stalactites', mid: 'rocks', near: 'rocks', life: ['glints'] }, sea: { far: 'sea', mid: 'waves', near: 'none', life: ['clouds', 'glints'] },
+	coast: { far: 'sea', mid: 'dunes', near: 'rocks', life: ['clouds', 'glints'] }, city: { far: 'skyline', mid: 'skyline', near: 'none', life: ['clouds'] },
+	citynight: { far: 'skyline', mid: 'skyline', near: 'none', life: ['stars'] }, volcano: { far: 'peaks', mid: 'rocks', near: 'rocks', life: ['embers'] },
+	snow: { far: 'peaks', mid: 'pines', near: 'drifts', life: ['clouds'] }, desert: { far: 'dunes', mid: 'dunes', near: 'rocks', life: [] },
+	marsh: { far: 'hills', mid: 'reeds', near: 'reeds', life: ['motes'] }, mountain: { far: 'peaks', mid: 'peaks', near: 'rocks', life: ['clouds'] },
+	autumn: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds', 'motes'] }, rainforest: { far: 'rounds', mid: 'rounds', near: 'tufts', life: ['motes'] },
+	tropical: { far: 'sea', mid: 'dunes', near: 'tufts', life: ['clouds', 'glints'] }, graveyard: { far: 'hills', mid: 'stones', near: 'stones', life: ['stars', 'motes'] },
+	castle: { far: 'walls', mid: 'walls', near: 'none', life: ['clouds'] }, league: { far: 'pillars', mid: 'banners', near: 'none', life: ['torches'] },
+	arena: { far: 'stands', mid: 'banners', near: 'none', life: ['torches'] },
+});
+export const recipeOf = (land) => (Object.prototype.hasOwnProperty.call(RECIPE, land) ? RECIPE[land] : RECIPE.meadow);
+export const coloursOf = (land) => (Object.prototype.hasOwnProperty.call(LAND, land) ? LAND[land] : LAND.meadow);
+
+// ---------------------------------------------------------------- shapes (each returns rectangles [x, y, w, h, colour])
+// W: the layer's width (the canvas and both margins); g: the ground line; s: how big (1 far .. 2 near).
+const SHAPES = {
+	none: () => [],
+	hills(r, W, g, s, c) { const out = [], a1 = 6 + r() * 6 * s, a2 = 3 + r() * 4, p1 = r() * 6, p2 = r() * 6, f1 = 0.02 + r() * 0.02, f2 = 0.06 + r() * 0.04; for (let x = 0; x < W; x += 2) { const h = Math.round((10 + a1 + Math.sin(x * f1 + p1) * a1 + Math.sin(x * f2 + p2) * a2) * s); out.push([x, g - h, 2, h + 2, c], [x, g - h, 2, 1, light(c, 0.18)]); } return out; },
+	dunes(r, W, g, s, c) { const out = [], a = 5 + r() * 6, p = r() * 6, f = 0.015 + r() * 0.015; for (let x = 0; x < W; x += 2) { const h = Math.round((6 + a + Math.sin(x * f + p) * a) * s); out.push([x, g - h, 2, h + 2, c], [x, g - h, 2, 2, light(c, 0.25)]); } return out; },
+	peaks(r, W, g, s, c) { const out = []; for (let i = 0, x = -10; x < W + 20; i++) { const w = Math.round((26 + r() * 30) * s), h = Math.round(w * (0.55 + r() * 0.35)); for (let y = 0; y < h; y++) { const half = Math.round((w / 2) * (y / h)); out.push([x + w / 2 - half, g - h + y, half * 2 + 1, 1, y < h * 0.22 && s >= 1 ? light(c, 0.75) : c]); if (half > 3) out.push([x + w / 2 + Math.round(half * 0.3), g - h + y, Math.round(half * 0.7), 1, dark(c, 0.18)]); } x += Math.round(w * (0.5 + r() * 0.4)); } return out.map((o) => [Math.round(o[0]), o[1], o[2], o[3], o[4]]); },
+	pines(r, W, g, s, c) { const out = []; for (let x = 4 + r() * 8; x < W; x += (8 + r() * 10) * s) { const h = Math.round((16 + r() * 12) * s), cx = Math.round(x), trunk = Math.round(3 * s); out.push([cx - 1, g - trunk, 2, trunk + 1, '#5a3a20']); for (let y = 0; y < h; y++) { const tier = (y % Math.ceil(h / 3)) / Math.ceil(h / 3), half = Math.max(0, Math.round((1 + tier * 5 + (y / h) * 3) * s * 0.6)); out.push([cx - half, g - trunk - h + y, half * 2 + 1, 1, y % Math.ceil(h / 3) === 0 ? light(c, 0.15) : c]); } } return out; },
+	rounds(r, W, g, s, c) { const out = []; for (let x = 6 + r() * 10; x < W; x += (14 + r() * 14) * s) { const rad = Math.round((6 + r() * 5) * s), cx = Math.round(x), cy = g - Math.round(rad * 1.5); out.push([cx - 1, cy, 2, g - cy + 1, '#5a3a20']); for (let y = -rad; y <= rad; y++) { const w = Math.round(Math.sqrt(rad * rad - y * y)); out.push([cx - w, cy + y, w * 2 + 1, 1, y < -rad * 0.3 ? light(c, 0.2) : y > rad * 0.4 ? dark(c, 0.15) : c]); } } return out; },
+	tufts(r, W, g, s, c) { const out = []; for (let x = r() * 6; x < W; x += 5 + r() * 9) { const h = 2 + Math.round(r() * 3 * s), cx = Math.round(x); out.push([cx, g - h, 1, h, c], [cx + 1, g - h + 1, 1, h - 1, dark(c, 0.15)], [cx - 1, g - h + 2, 1, Math.max(1, h - 2), light(c, 0.15)]); } return out; },
+	reeds(r, W, g, s, c) { const out = []; for (let x = r() * 6; x < W; x += 4 + r() * 8) { const h = Math.round((6 + r() * 10) * s), cx = Math.round(x); out.push([cx, g - h, 1, h, c]); if (r() < 0.4) out.push([cx - 1, g - h - 2, 3, 3, '#6a4a2a']); } return out; },
+	rocks(r, W, g, s, c) { const out = []; for (let x = 4 + r() * 20; x < W; x += (22 + r() * 30)) { const w = Math.round((6 + r() * 8) * s), h = Math.round(w * (0.5 + r() * 0.4)), cx = Math.round(x); for (let y = 0; y < h; y++) { const half = Math.round((w / 2) * Math.min(1, 0.45 + y / h)); out.push([cx - half, g - h + y, half * 2, 1, y < 2 ? light(c, 0.22) : c]); } out.push([cx + 1, g - h + 2, Math.max(1, Math.round(w / 3)), Math.max(1, h - 3), dark(c, 0.2)]); } return out; },
+	drifts(r, W, g, s, c) { const out = []; for (let x = r() * 20; x < W; x += 24 + r() * 30) { const w = Math.round(14 + r() * 16), cx = Math.round(x); for (let y = 0; y < 4; y++) out.push([cx + (3 - y) * 2, g - 4 + y, w - (3 - y) * 4, 1, y === 0 ? '#ffffff' : light(c, 0.5)]); } return out; },
+	stones(r, W, g, s, c) { const out = []; for (let x = 8 + r() * 16; x < W; x += (18 + r() * 22)) { const w = Math.round(5 * s), h = Math.round((7 + r() * 5) * s), cx = Math.round(x); out.push([cx, g - h + 1, w, h, c], [cx + 1, g - h, w - 2, 1, c], [cx + 1, g - h + 3, w - 2, 1, light(c, 0.25)], [cx + w - 1, g - h + 1, 1, h, dark(c, 0.25)]); } return out; },
+	stalactites(r, W, g, s, c) { const out = []; for (let x = r() * 10; x < W; x += 10 + r() * 16) { const h = Math.round((8 + r() * 22) * s), w = Math.round(5 + r() * 5), cx = Math.round(x); for (let y = 0; y < h; y++) { const half = Math.round((w / 2) * (1 - y / h)); out.push([cx - half, y, half * 2 + 1, 1, y % 5 === 0 ? light(c, 0.12) : c]); } } return out; },
+	sea(r, W, g, s, c) { const out = [[0, g - 12, W, 14, c], [0, g - 12, W, 1, light(c, 0.4)]]; for (let i = 0; i < W / 9; i++) out.push([Math.round(r() * W), g - 10 + Math.round(r() * 9), 3 + Math.round(r() * 5), 1, light(c, 0.3)]); return out; },
+	waves(r, W, g, s, c) { const out = []; for (let i = 0; i < W / 7; i++) out.push([Math.round(r() * W), g - 3 + Math.round(r() * 3), 4 + Math.round(r() * 6), 1, light(c, 0.45)]); return out; },
+	skyline(r, W, g, s, c, opt) { const out = [], lit = opt.lit; for (let x = -4; x < W; ) { const w = Math.round((9 + r() * 9) * s), h = Math.round((14 + r() * 34) * s); out.push([x, g - h, w, h + 1, c], [x + w - 2, g - h, 2, h + 1, dark(c, 0.2)]); for (let wy = g - h + 3; wy < g - 3; wy += 5) for (let wx = x + 2; wx < x + w - 3; wx += 4) if (r() < (opt.night ? 0.5 : 0.3)) out.push([wx, wy, 2, 2, opt.night ? lit : light(c, 0.35)]); x += w + Math.round(r() * 3); } return out; },
+	walls(r, W, g, s, c) { const out = [], h = Math.round(26 * s); out.push([0, g - h, W, h + 1, c]); for (let x = 0; x < W; x += Math.round(8 * s)) out.push([x, g - h - Math.round(4 * s), Math.round(4 * s), Math.round(4 * s), c]); for (let x = Math.round(20 + r() * 20); x < W; x += Math.round(60 + r() * 40)) { const tw = Math.round(12 * s), th = Math.round(46 * s); out.push([x, g - th, tw, th, c], [x - 1, g - th - 3, tw + 2, 3, light(c, 0.15)], [x + Math.round(tw / 2) - 1, g - th + 6, 2, 4, '#1a1428']); } for (let y = g - h + 4; y < g; y += 5) for (let x = (y % 2) * 4; x < W; x += 9) out.push([x, y, 1, 1, dark(c, 0.25)]); return out; },
+	pillars(r, W, g, s, c) { const out = [[0, g - 3, W, 4, '#c8a84a']]; for (let x = 10; x < W; x += Math.round(34 * s)) { const w = Math.round(7 * s); out.push([x, 6, w, g - 8, c], [x, 6, 2, g - 8, light(c, 0.25)], [x + w - 2, 6, 2, g - 8, dark(c, 0.25)], [x - 2, 3, w + 4, 4, '#c8a84a'], [x - 2, g - 6, w + 4, 3, '#c8a84a']); } return out; },
+	stands(r, W, g, s, c) { const out = [[0, g - 30, W, 31, dark(c, 0.3)]], crowd = ['#e8a0a0', '#a0c8e8', '#e8e0a0', '#b0e8a8', '#d8b0e8']; for (let row = 0; row < 5; row++) for (let x = (row % 2) * 3; x < W; x += 6) if (r() < 0.82) out.push([x, g - 28 + row * 5, 3, 3, dark(crowd[(r() * 5) | 0], 0.25)]); out.push([0, g - 4, W, 5, c], [0, g - 4, W, 1, light(c, 0.3)]); return out; },
+	banners(r, W, g, s, c, opt) { const out = [], col = opt.tint || c; for (let x = 18; x < W; x += 52) { out.push([x, 2, 1, 30, '#8a8a9a'], [x + 1, 4, 12, 22, col], [x + 1, 4, 12, 2, light(col, 0.35)], [x + 11, 4, 2, 22, dark(col, 0.25)], [x + 1, 26, 3, 3, col], [x + 6, 26, 3, 2, col], [x + 10, 26, 3, 3, col], [x + 5, 11, 4, 4, light(col, 0.6)]); } return out; },
+};
+
+/**
+ * A land's scene. land: one of LANDS; seed: what places its details; w, h: the canvas, in its own pixels;
+ * opt: { tint (a Gym's or League room's type colour), hour ('day' | 'dusk' | 'night' | 'dawn') }.
+ * -> { land, w, h, horizon, bands: [[y, h, colour]], layers: [{ depth 0..2, drift, rects }], floor: rects,
+ *      life: [{ kind, x, y, ph, sp, size, col }], key }
+ */
+export function sceneOf(land, seed, w, h, opt = {}) {
+	const L = Object.prototype.hasOwnProperty.call(LAND, land) ? land : 'meadow', c = LAND[L], R = RECIPE[L], r = rngOf('scene|' + L + '|' + seed);
+	const W = w + MARGIN * 2, g = Math.round(h * 0.62), tint = /^#[0-9a-fA-F]{6}$/.test(opt.tint || '') ? opt.tint : null, night = L === 'citynight' || opt.hour === 'night';
+	const far = tint && (L === 'arena' || L === 'league') ? mix(c[2], tint, 0.55) : c[2];
+	// the sky: flat bands from its top colour to its bottom one (banded, never a smooth blend)
+	const bands = [], nb = 6;
+	for (let i = 0; i < nb; i++) { const y0 = Math.round((g * i) / nb), y1 = Math.round((g * (i + 1)) / nb); bands.push([y0, y1 - y0 + 1, mix(c[0], c[1], i / (nb - 1))]); }
+	const o = { tint, night, lit: ['#ffe86a', '#6affea', '#ff9ad8'][(r() * 3) | 0] };
+	const layers = [
+		{ depth: 0, drift: DRIFT[0], rects: SHAPES[R.far](r, W, g, 1, mix(far, c[1], 0.35), o) },
+		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, far, o) },
+		{ depth: 2, drift: DRIFT[2], rects: SHAPES[R.near](r, W, h - 1, 2, dark(c[4], 0.25), o) },
+	];
+	// the floor: bands from the ground's top colour to its bottom one, with flecks that get bigger toward you
+	const floor = [], nf = 5;
+	for (let i = 0; i < nf; i++) { const y0 = g + Math.round(((h - g) * i) / nf), y1 = g + Math.round(((h - g) * (i + 1)) / nf); floor.push([0, y0, w, y1 - y0 + 1, mix(c[3], c[4], i / (nf - 1))]); }
+	floor.push([0, g, w, 1, light(c[3], 0.22)]);
+	for (let i = 0; i < Math.round(w / 6); i++) { const y = g + 3 + Math.round(r() * (h - g - 5)), k = (y - g) / (h - g); floor.push([Math.round(r() * w), y, 2 + Math.round(k * 6 + r() * 3), 1, r() < 0.5 ? dark(c[4], 0.18) : light(c[3], 0.14)]); }
+	if (tint && (L === 'arena' || L === 'league')) { const cx = Math.round(w / 2); for (let i = 0; i < 2; i++) floor.push([cx - 60 + i * 2, g + 8 + i * 14, 120 - i * 4, 1, mix(c[3], tint, 0.6)]); floor.push([cx - 1, g + 6, 2, h - g - 8, mix(c[3], tint, 0.45)]); }
+	// what lives here
+	const life = [];
+	for (const kind of R.life.concat(night && !INDOORS.includes(L) && !R.life.includes('stars') ? ['stars'] : [])) {
+		const n = { clouds: 3, stars: 26, glints: 12, embers: 14, motes: 10, torches: Math.max(2, Math.round(w / 90)) }[kind] || 0;
+		for (let i = 0; i < n; i++) {
+			if (kind === 'clouds') life.push({ kind, x: r() * w, y: 4 + r() * g * 0.4, ph: r() * 6.28, sp: 0.06 + r() * 0.08, size: 8 + Math.round(r() * 8), col: light(c[1], 0.6) });
+			else if (kind === 'stars') life.push({ kind, x: Math.round(r() * w), y: Math.round(r() * g * 0.7), ph: r() * 6.28, sp: 0.2 + r() * 0.5, size: r() < 0.2 ? 2 : 1, col: '#ffffff' });
+			else if (kind === 'glints') life.push({ kind, x: Math.round(r() * w), y: L === 'cave' ? Math.round(10 + r() * (g - 14)) : g - 10 + Math.round(r() * 9), ph: r() * 6.28, sp: 0.3 + r() * 0.5, size: 2, col: L === 'cave' ? '#9ad8ff' : '#ffffff' });
+			else if (kind === 'embers') life.push({ kind, x: r() * w, y: r() * g, ph: r() * 6.28, sp: 0.3 + r() * 0.5, size: 1, col: r() < 0.5 ? '#ffd36b' : '#ff8a2a' });
+			else if (kind === 'motes') life.push({ kind, x: r() * w, y: g * 0.3 + r() * g * 0.7, ph: r() * 6.28, sp: 0.1 + r() * 0.2, size: 1, col: light(c[2], 0.7) });
+			else if (kind === 'torches') life.push({ kind, x: Math.round(((i + 0.5) * w) / n), y: g - 16, ph: r() * 6.28, sp: 1, size: 3, col: tint ? light(tint, 0.4) : '#ffb347' });
+		}
+	}
+	return { land: L, w, h, horizon: g, bands, layers, floor, life, key: [L, seed, w, h, tint || '', night ? 'n' : 'd'].join('|') };
+}
+
+// ---------------------------------------------------------------- the light
+const HOURS = Object.freeze(['day', 'day', 'day', 'dusk', 'night', 'night', 'dawn', 'day']);
+/** The hour a fight is fought at: it turns as the run goes on (a floor is about an hour and a half of the day). */
+export const hourOf = (floor) => HOURS[((floor | 0) % HOURS.length + HOURS.length) % HOURS.length];
+/**
+ * The light on a scene: { hour, veil: a colour laid over the whole scene, alpha: how strongly, mons: a CSS filter for
+ * the Pokemon standing in it ('' for none) }. Indoors the hour does nothing; the weather always does.
+ */
+export function lightOf(land, hour, weather) {
+	const inside = INDOORS.includes(land), h = inside ? 'day' : hour;
+	const base = { day: ['#ffffff', 0, ''], dusk: ['#ff7a30', 0.2, 'sepia(.22) saturate(1.15)'], night: ['#101850', 0.4, 'brightness(.8) saturate(.8)'], dawn: ['#ffb0c8', 0.14, 'brightness(1.03) saturate(1.05)'] }[h] || ['#ffffff', 0, ''];
+	const wx = { rain: ['#405070', 0.16, 'brightness(.9)'], hail: ['#b0c8e0', 0.14, 'brightness(.95)'], snow: ['#d0e0f0', 0.14, 'brightness(1.02)'], sand: ['#c8a050', 0.2, 'sepia(.2)'], sun: ['#fff0a0', 0.1, 'brightness(1.06) saturate(1.1)'] }[weather] || null;
+	if (!wx) return { hour: h, veil: base[0], alpha: base[1], mons: base[2] };
+	if (!base[1]) return { hour: h, veil: wx[0], alpha: wx[1], mons: wx[2] };
+	return { hour: h, veil: mix(base[0], wx[0], 0.4), alpha: Math.min(0.5, base[1] + wx[1] * 0.6), mons: [base[2], wx[2]].filter(Boolean).join(' ') };
+}
+
+// ---------------------------------------------------------------- the layer (the page's half)
+/**
+ * The canvas under the Pokemon. show(arena, { land, seed, tint, hour, weather }) paints this arena's scene (again only
+ * when something about it changed) and keeps it alive; stats() is what a test reads.
+ */
+export class SceneLayer {
+	constructor(doc = (typeof document !== 'undefined' ? document : null)) {
+		this.doc = doc;
+		this.canvas = doc ? doc.createElement('canvas') : null;
+		if (this.canvas) { this.canvas.className = 'ps-scene'; this.canvas.setAttribute('aria-hidden', 'true'); }
+		this.scene = null; this.light = null; this.sheets = []; this.back = null; this.raf = 0; this.last = 0; this.frames = 0; this.t = 0; this.still = false; this.painted = 0;
+	}
+	setStill(on) { this.still = !!on; if (this.still && this.raf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(this.raf); this.raf = 0; } if (!this.still) this.wake(); else this.draw(); }
+	show(arena, { land, seed = '', tint = null, hour = 'day', weather = null } = {}) {
+		if (!this.canvas || !arena) return null;
+		const w = Math.max(8, Math.round(arena.clientWidth / PIXEL)), h = Math.max(8, Math.round(arena.clientHeight / PIXEL));
+		const light = lightOf(land, hour, weather), key = [land, seed, w, h, tint || '', light.hour === 'night' ? 'n' : 'd'].join('|');
+		if (!this.scene || this.scene.key !== key) {
+			this.scene = sceneOf(land, seed, w, h, { tint, hour: light.hour });
+			this.canvas.width = w; this.canvas.height = h;
+			this.paint();
+		}
+		this.light = light;
+		// (under everything else in the arena: right after the old vector backdrop, which stays as what shows if a canvas cannot)
+		const first = arena.querySelector('.ps-backdrop');
+		const after = first ? first.nextSibling : arena.firstChild;
+		if (this.canvas.parentNode !== arena || this.canvas.previousSibling !== first) arena.insertBefore(this.canvas, after === this.canvas ? this.canvas.nextSibling : after);
+		arena.dataset.hour = light.hour;
+		arena.style.setProperty('--g3-light', light.mons || 'none');
+		this.draw();
+		this.wake();
+		return this.scene;
+	}
+	/** Each layer painted once onto a sheet of its own (wider than the canvas, so it can drift). */
+	paint() {
+		const S = this.scene, mk = (w, h) => { const c = this.doc.createElement('canvas'); c.width = w; c.height = h; return c; };
+		const fill = (cv, rects, dx = 0) => { const g = cv.getContext('2d'); if (!g) return; for (const [x, y, w, h, col] of rects) { if (w <= 0 || h <= 0) continue; g.fillStyle = col; g.fillRect(x + dx, y, w, h); } };
+		this.back = mk(S.w, S.h);
+		fill(this.back, S.bands.map(([y, h, col]) => [0, y, S.w, h, col]));
+		this.sheets = S.layers.map((ly) => { const cv = mk(S.w + MARGIN * 2, S.h); fill(cv, ly.rects); return cv; });
+		this.ground = mk(S.w, S.h);
+		fill(this.ground, S.floor);
+		this.painted++;
+	}
+	draw() {
+		const c = this.canvas, S = this.scene; if (!c || !S || !c.getContext) return;
+		const g = c.getContext('2d'); if (!g) return;
+		const t = this.still ? 0 : this.t;
+		g.globalAlpha = 1;
+		g.drawImage(this.back, 0, 0);
+		const bits = (kinds) => { for (const b of S.life) { if (!kinds.includes(b.kind)) continue; this.bit(g, b, t, S); } };
+		bits(['stars', 'clouds']);
+		// (far, then the floor, then the middle and the near: the middle stands on the floor's edge)
+		g.drawImage(this.sheets[0], -MARGIN + Math.round(Math.sin(t * 0.05) * S.layers[0].drift), 0);
+		g.drawImage(this.ground, 0, 0);
+		g.drawImage(this.sheets[1], -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift), 0);
+		bits(['glints', 'embers', 'motes', 'torches']);
+		g.drawImage(this.sheets[2], -MARGIN + Math.round(Math.sin(t * 0.05 + 1.2) * S.layers[2].drift), 0);
+		if (this.light && this.light.alpha > 0) { g.globalAlpha = this.light.alpha; g.fillStyle = this.light.veil; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 1; }
+	}
+	/** One living bit at time t (in frames). */
+	bit(g, b, t, S) {
+		const wrap = (v, n) => ((v % n) + n) % n;
+		if (b.kind === 'clouds') { const x = Math.round(wrap(b.x + t * b.sp, S.w + 40) - 20), y = Math.round(b.y); g.globalAlpha = 0.85; g.fillStyle = b.col; g.fillRect(x, y, b.size * 2, 3); g.fillRect(x + 3, y - 2, b.size, 2); g.fillRect(x + b.size - 2, y - 3, Math.round(b.size * 0.7), 3); g.fillRect(x + 2, y + 3, b.size * 2 - 5, 1); g.globalAlpha = 1; }
+		else if (b.kind === 'stars') { if (Math.sin(b.ph + t * b.sp * 0.3) > -0.4) { g.fillStyle = b.col; g.fillRect(b.x, b.y, b.size, b.size); } }
+		else if (b.kind === 'glints') { if (Math.sin(b.ph + t * b.sp * 0.4) > 0.5) { g.fillStyle = b.col; g.fillRect(b.x, b.y, b.size, 1); } }
+		else if (b.kind === 'embers') { const y = Math.round(wrap(b.y - t * b.sp, S.horizon)), x = Math.round(b.x + Math.sin(b.ph + t * 0.2) * 3); g.fillStyle = b.col; g.fillRect(x, y, 1, 1); }
+		else if (b.kind === 'motes') { const x = Math.round(wrap(b.x + Math.sin(b.ph + t * 0.07) * 6 + t * b.sp * 0.3, S.w)), y = Math.round(b.y + Math.cos(b.ph + t * 0.09) * 4); g.globalAlpha = 0.7; g.fillStyle = b.col; g.fillRect(x, y, 1, 1); g.globalAlpha = 1; }
+		else if (b.kind === 'torches') { const f = Math.round(Math.sin(b.ph + t * 1.3)), x = b.x, y = b.y; g.fillStyle = '#6a5a4a'; g.fillRect(x, y + 2, 2, 8); g.fillStyle = b.col; g.fillRect(x - 1, y - 2 - f, 4, 4 + f); g.fillStyle = '#ffffff'; g.fillRect(x, y - f, 2, 2); g.globalAlpha = 0.18; g.fillStyle = b.col; g.fillRect(x - 6, y - 7, 14, 14); g.globalAlpha = 1; }
+	}
+	/** Alive while its canvas is on the page; the browser stops calling it when the tab is hidden. */
+	wake() {
+		if (this.raf || this.still || !this.scene || typeof requestAnimationFrame !== 'function') return;
+		const step = 1000 / SCENE_FPS;
+		const loop = (now) => {
+			this.raf = 0;
+			if (this.still || !this.canvas.isConnected) return;   // (the fight's screen is gone: asleep until shown again)
+			if (!this.last || now - this.last >= step) { this.last = now; this.t++; this.frames++; this.draw(); }
+			this.raf = requestAnimationFrame(loop);
+		};
+		this.raf = requestAnimationFrame(loop);
+	}
+	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, horizon: S && S.horizon, rects: S ? S.layers.reduce((n, l) => n + l.rects.length, 0) + S.floor.length : 0, life: S ? S.life.length : 0, frames: this.frames, painted: this.painted, running: !!this.raf, still: this.still, hour: this.light && this.light.hour, veil: this.light && this.light.veil, alpha: this.light ? this.light.alpha : 0, mons: this.light ? this.light.mons : '' }; }
+}
