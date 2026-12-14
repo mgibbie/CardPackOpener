@@ -17,7 +17,8 @@ import * as Stars from '/site/stars.js';
 import { CARD } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
-import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf } from './movefx.js';
+import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
+import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -263,6 +264,19 @@ function cardBtn(id, fn, opt = {}) {
 }
 
 // ---- the title menu
+// SOUND: on / off, and how loud (stage 9). A button that steps 100 > 75 > 50 > 25 %, so it works the same by key, pad and
+// touch; each step is heard at the new volume. The volume is the site's sound kit's, kept on the device.
+const VOLS = [1, 0.75, 0.5, 0.25];
+const volWords = () => 'Volume: ' + Math.round(sfx.volume() * 100) + '%';
+function soundButtons(box, col) {
+	box.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), col + ' wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
+	box.appendChild(btn(volWords(), col + ' wide b-vol', (e) => {
+		const at = VOLS.findIndex((x) => Math.abs(x - sfx.volume()) < 0.01);
+		sfx.setVolume(VOLS[(at + 1) % VOLS.length]);
+		e.currentTarget.textContent = volWords();
+		sfx.play('chips1', 1, 0.6);
+	}));
+}
 function menuScreen() {
 	const box = h('div', 'ps-menu');
 	box.appendChild(h('div', 'ps-title', 'Pokespire'));
@@ -274,7 +288,7 @@ function menuScreen() {
 		list.appendChild(btn('Story campaigns', 'orange big wide b-campaigns', () => { UI.menu = 'campaigns'; render(null, null); }));
 		const reps = SV.replays();
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
-		list.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), 'grey wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
+		soundButtons(list, 'grey');
 	} else {
 		for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; const b = btn(`<b>${C.name}</b> <span class="ps-campsub">${esc(REGIONS[id].motto)}</span>`, 'wide ps-campbtn b-camp-' + id, () => newRun(id)); b.style.setProperty('--b', REGIONS[id].pal[1]); b.style.setProperty('--bd', REGIONS[id].pal[0]); list.appendChild(b); }
 		list.appendChild(btn('Back', 'grey wide b-back', () => { UI.menu = 'main'; render(null, null); }));
@@ -335,14 +349,16 @@ function mapScreen(main, v, L) {
 		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
 		b.dataset.r = nd.r; b.dataset.c = nd.c;
+		const who = nodeTrainer(v, nd);   // (a campaign's Gym Leader, Elite Four member, Champion, rival or villains: the game's own sprite of them)
+		if (who) b.insertAdjacentHTML('beforeend', faceHTML(v.campaign, who, 'on-node'));
 		map.appendChild(b);
 	}
 	wrap.appendChild(map);
 	// beside it: where you are in the region, and who waits at the end of this map
 	const side = h('div', 'ps-mapside');
-	const foe = league ? `<div class="ps-boss"><div class="ps-bossname">The Pokémon League</div><div class="muted">${(v.region.e4 || []).map((e) => esc(e.name)).join(', ')}</div><div>then Champion <b>${esc(v.region.champion || '')}</b></div></div>`
-		: gym ? `<div class="ps-boss"><span class="ps-bossbadge">${badgeHTML(v, v.act, gym.type)}</span><div><div class="muted">${esc(v.region.towns[v.act] || '')} Gym</div><div class="ps-bossname">${esc(gym.leader)}</div><div>${typeChip(gym.type)}</div></div></div>` : '';
-	side.innerHTML = `<div class="ps-place">${esc(stop.place)}</div><div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${regionMapSVG(v)}${foe}`;
+	const foe = league ? `<div class="ps-boss"><div><div class="ps-faces">${[...(v.region.e4 || []).map((e) => e.name), v.region.champion].map((nm) => faceHTML(v.campaign, nm)).join('')}</div><div class="ps-bossname">The Pokémon League</div><div class="muted">${(v.region.e4 || []).map((e) => esc(e.name)).join(', ')}</div><div>then Champion <b>${esc(v.region.champion || '')}</b></div></div></div>`
+		: gym ? `<div class="ps-boss">${faceHTML(v.campaign, gym.leader)}<span class="ps-bossbadge">${badgeHTML(v, v.act, gym.type)}</span><div><div class="muted">${esc(v.region.towns[v.act] || '')} Gym</div><div class="ps-bossname">${esc(gym.leader)}</div><div>${typeChip(gym.type)}</div></div></div>` : '';
+	side.innerHTML = `<div class="ps-place">${esc(stop.place)}</div><div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${storyHTML(v)}${regionMapSVG(v)}${foe}`;
 	wrap.appendChild(side);
 	main.appendChild(wrap);
 	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([, [ic, nm]]) => `${ic} ${nm}`).join(' · ')));
@@ -373,7 +389,9 @@ function fxSound(key, type) {
 function addFx(mon, card, from) {
 	const { fig } = moveFx(card);
 	fxSound(fig, card.type);
-	mon.insertAdjacentHTML('beforeend', fxHTML(fig, TYPE_COL[card.type] || '#fff', from, card.kind === 'attack' ? hitsOf(card) : 1));
+	const d = card.kind === 'attack' ? (card.fx || []).find((f) => f.op === 'dmg') : null;
+	// (stage 9: its size by the damage on its card, and bits of its type thrown off where it lands)
+	mon.insertAdjacentHTML('beforeend', fxHTML(fig, TYPE_COL[card.type] || '#fff', from, card.kind === 'attack' ? hitsOf(card) : 1, { type: card.type, power: d ? (d.n || 0) * (d.hits || 1) : 0, seed: card.id }));
 }
 function combatScreen(main, v, L) {
 	const C = v.combat;
@@ -386,7 +404,7 @@ function combatScreen(main, v, L) {
 	if (C.field && C.field.weather) arena.classList.add('has-weather');
 	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
 	arena.insertAdjacentHTML('beforeend', weatherHTML(C.field && C.field.weather, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
-	arena.appendChild(h('div', 'ps-who', fight.who ? esc(fight.who) : esc(stop.place)));
+	arena.appendChild(h('div', 'ps-who', fight.who ? faceHTML(v.campaign, nameInWho(fight.who), 'in-who') + esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
 	const yours = h('div', 'ps-side yours');
 	const mine = C.units.filter((u) => u.side === 'you');
@@ -396,10 +414,13 @@ function combatScreen(main, v, L) {
 	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
 	const played = lastPlayed(v), turned = !!was && C.round > was.round;
 	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
-	const now = { key, round: C.round, weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
+	const hzOf = (side) => (C.field && C.field.hazards && C.field.hazards[side]) || null;
+	const now = { key, round: C.round, hz: JSON.stringify([hzOf('you'), hzOf('foe')]), weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
 	for (const u of C.units) {
 		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0, conds: JSON.stringify(u.conds || {}), intent: u.intent && !u.intent.asleep && !u.intent.frozen ? { id: u.intent.id, target: u.intent.target } : null };
-		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
+		const worn = u.fainted || u.gone ? [] : statusOf(u.conds);   // (stage 9: a status is worn by the Pokemon that has it)
+		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : '') + (worn.length ? ' has-st st-' + worn[0] : ''));
+		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
 		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
 		let intent = '';
@@ -410,13 +431,15 @@ function combatScreen(main, v, L) {
 		}
 		const energy = u.side === 'you' && !u.fainted ? `<div class="ps-energy">${'●'.repeat(Math.max(0, u.energy))}<span class="muted">${'○'.repeat(Math.max(0, 3 - u.energy))}</span></div>` : '';
 		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">🛡 ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.item ? `<div class="ps-uitem muted">🎒 ${esc(u.item)}</div>` : ''}</div>`
-			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div>${img(u.species, u.side === 'you', 'ps-uspr')}</div>`;
+			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
 		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
 		const p = was && was.units[u.uid];
 		if (p) {
 			const mon = e.querySelector('.ps-mon');
 			const acted = u.side === 'you' ? !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round : !u.fainted && turned;
 			const changed = JSON.stringify(u.conds || {}) !== p.conds;
+			// a status it did not have a frame ago: it settles on with a pop, and is heard
+			if (worn.length) { let had = {}; try { had = JSON.parse(p.conds) || {}; } catch (err) { /* none */ } const fresh = worn.find((k) => !(had[k] > 0)); if (fresh) { e.classList.add('fx-status'); fxSound('status', STATUS[fresh].type); } }
 			if (u.hp < p.hp) {
 				// the move that hit: an enemy's attack aimed here (or at everyone), else your last card
 				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind === 'attack' && (x.target === u.uid || x.card.target === 'allEnemies')) : null;
@@ -447,6 +470,11 @@ function combatScreen(main, v, L) {
 	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); }
 	// a terrain has just spread: a ring of its color over the arena, once
 	if (was && now.terrain && now.terrain !== was.terrain) { arena.insertAdjacentHTML('beforeend', fxHTML('aura', { electric: '#f7d02c', grassy: '#7ac74c', misty: '#f0a8d0', psychic: '#c77dff' }[now.terrain] || '#fff').replace('mf-self', 'mf-field')); fxSound('terrain'); }
+	// the hazards laid on each side's floor (stage 9): drawn at that side's feet, with a plate naming them
+	const seedHz = v.region.name + ':' + v.act + ':' + (v.floor || 0);
+	yours.insertAdjacentHTML('beforeend', hazardsHTML(hzOf('you'), seedHz + ':you'));
+	foes.insertAdjacentHTML('beforeend', hazardsHTML(hzOf('foe'), seedHz + ':foe'));
+	if (was && was.hz !== now.hz && (yours.querySelector('.ps-hazards') || foes.querySelector('.ps-hazards'))) { const cnt = (j) => { try { return JSON.parse(j).reduce((a, o) => a + Object.values(o || {}).reduce((x, y) => x + (y | 0), 0), 0); } catch (err) { return 0; } }; if (cnt(now.hz) > cnt(was.hz)) fxSound('hazard'); }
 	prevFight = now;
 	arena.appendChild(yours);
 	arena.appendChild(foes);
@@ -554,6 +582,7 @@ function grassScreen(main, v, L) {
 function overScreen(main, v) {
 	const won = v.phase === 'won';
 	main.appendChild(h('div', 'ps-head ' + (won ? 'ps-good' : 'ps-bad'), won ? `🏆 You are the Champion of ${esc(v.region.name)}!` : 'Your team fainted. The run is over.'));
+	if (won) main.insertAdjacentHTML('beforeend', storyHTML(v));
 	main.appendChild(h('div', 'ps-sub', `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}`));
 	const p = h('div', 'ps-pay'); main.appendChild(p);
 	main.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet`));
@@ -680,7 +709,7 @@ function makePad() {
 	function options() {
 		if (topModal()) return;
 		modal('Options', (box) => {
-			box.appendChild(btn('Sound: ' + (sfx.enabled() ? 'on' : 'off'), 'blue wide b-sfx', (e) => { sfx.setEnabled(!sfx.enabled()); e.currentTarget.textContent = 'Sound: ' + (sfx.enabled() ? 'on' : 'off'); }));
+			soundButtons(box, 'blue');
 			if (R && MODE === 'normal') box.appendChild(btn('Main menu (the run is saved)', 'orange wide b-tomenu', () => { closeAll(); toMenu(); }));
 		});
 	}

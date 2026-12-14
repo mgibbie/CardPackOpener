@@ -65,12 +65,52 @@ export function moveFx(card) {
  * fig: a figure; color: the move's type colour; from: 'left' | 'right' (where the attacker stands: a shot flies from
  * there); hits: how many times it lands (a multi-hit move repeats, up to 4).
  */
-export function fxHTML(fig, color, from = 'left', hits = 1) {
+export function fxHTML(fig, color, from = 'left', hits = 1, opt = null) {
 	if (!DRAW[fig]) fig = 'impact';
 	const m = MOTION[fig], c = safeCol(color), n = Math.max(1, Math.min(4, hits | 0 || 1));
+	const sz = opt && opt.power > 0 ? ' sz-' + sizeOf(opt.power) : '';
 	let out = '';
-	for (let i = 0; i < n; i++) out += `<svg class="ps-mfx mf-${m} mf-${fig} from-${from === 'right' ? 'right' : 'left'}" style="animation-delay:${(i * 0.14).toFixed(2)}s" viewBox="0 0 100 100" aria-hidden="true">${DRAW[fig](c)}</svg>`;
+	for (let i = 0; i < n; i++) out += `<svg class="ps-mfx mf-${m} mf-${fig} from-${from === 'right' ? 'right' : 'left'}${sz}" style="animation-delay:${(i * 0.14).toFixed(2)}s" viewBox="0 0 100 100" aria-hidden="true">${DRAW[fig](c)}</svg>`;
+	if (opt && opt.type) out += bitsHTML(opt.type, c, (opt.seed || '') + ':' + fig, m === 'shot' || m === 'fall' ? 0.3 : 0.12);
 	return out;
+}
+
+// ---------------------------------------------------------------- one move is not like another (stage 9)
+// The 34 figures are shared, so two things make a move its own: its SIZE grows with its power (3 sizes), and bits of its
+// TYPE fly off where it lands (embers from a Fire move, drops from a Water one, feathers from a Flying one...).
+/** 1, 2 or 3: how big a move's effect is drawn, by the damage on its card (each hit's times its hits). */
+export const sizeOf = (power) => (power >= 16 ? 3 : power >= 8 ? 2 : 1);
+/** What a move of each type throws off, drawn in a 20 x 20 box round its middle (10, 10). */
+export const BITS = Object.freeze({
+	Normal: 'M10 2 L12 8 L18 10 L12 12 L10 18 L8 12 L2 10 L8 8 Z',   // a plain star
+	Fire: 'M10 1 C14 6 16 9 14 14 C13 18 7 18 6 14 C5 11 7 9 8 6 C9 8 10 8 10 1 Z',   // an ember
+	Water: 'M10 1 C14 7 16 10 16 13 A6 6 0 0 1 4 13 C4 10 6 7 10 1 Z',   // a drop
+	Grass: 'M2 10 C6 3 14 3 18 10 C14 17 6 17 2 10 Z M3 10 H17',   // a leaf
+	Electric: 'M12 1 L5 11 H9 L7 19 L15 8 H11 Z',   // a spark
+	Ice: 'M10 1 L14 10 L10 19 L6 10 Z',   // a crystal
+	Fighting: 'M2 6 H18 V10 H2 Z M5 12 H15 V15 H5 Z',   // speed bars
+	Poison: 'M10 3 A7 7 0 1 0 10.01 3 Z M7 8 A1.6 1.6 0 1 0 7.01 8 Z',   // a bubble
+	Ground: 'M3 14 L7 7 L12 9 L17 6 L18 14 Z',   // a clod
+	Flying: 'M2 16 C6 6 12 3 18 2 C16 8 12 14 4 17 Z M4 16 L14 6',   // a feather
+	Psychic: 'M10 2 A8 8 0 1 0 10.01 2 Z M10 6 A4 4 0 1 1 9.99 6 Z',   // a ring
+	Bug: 'M10 2 L17 6 V14 L10 18 L3 14 V6 Z',   // a cell
+	Rock: 'M4 5 L12 2 L18 9 L14 17 L5 16 L2 10 Z',   // a chip
+	Ghost: 'M4 17 V9 A6 6 0 0 1 16 9 V17 L13 14 L10 17 L7 14 Z',   // a wisp
+	Dragon: 'M2 5 L10 12 L18 5 L18 10 L10 17 L2 10 Z',   // a scale
+	Dark: 'M14 2 A9 9 0 1 0 14 18 A7 7 0 1 1 14 2 Z',   // a crescent
+	Steel: 'M10 0 L11.5 8.5 L20 10 L11.5 11.5 L10 20 L8.5 11.5 L0 10 L8.5 8.5 Z',   // a glint
+	Fairy: 'M10 17 C2 11 2 5 6 4 C8 3.5 10 5 10 7 C10 5 12 3.5 14 4 C18 5 18 11 10 17 Z',   // a heart
+});
+/** The bits a move of this type throws off, as HTML: 6 of them, each flying its own way (placed from the seed). */
+export function bitsHTML(type, color, seed = '', delay = 0.12) {
+	if (!BITS[type]) return '';
+	const c = safeCol(color), r = rng('bits:' + type + ':' + seed);
+	let o = '';
+	for (let i = 0; i < 6; i++) {
+		const a = (i / 6) * 6.2832 + r() * 0.8, far = 34 + r() * 22;
+		o += `<svg class="ps-mbit b-${type}" viewBox="0 0 20 20" aria-hidden="true" style="--dx:${(Math.cos(a) * far).toFixed(0)}px;--dy:${(Math.sin(a) * far * 0.8 - 8).toFixed(0)}px;--rot:${((r() - 0.5) * 300).toFixed(0)}deg;animation-delay:${(delay + r() * 0.08).toFixed(2)}s"><path d="${BITS[type]}" fill="${i % 3 === 2 ? '#fff' : c}" fill-rule="evenodd" stroke="${i % 3 === 2 ? c : '#fff'}" stroke-width="1" stroke-linejoin="round"/></svg>`;
+	}
+	return o;
 }
 
 // ---------------------------------------------------------------- the weather over the arena
@@ -127,6 +167,63 @@ export function terrainHTML(terrain, seed = '') {
 		+ '<div class="ps-tplate t-' + t + '">' + T.icon + ' ' + T.name + turns + '</div>';
 }
 
+// ---------------------------------------------------------------- a status, worn by the Pokemon that has it (stage 9)
+// A status was a word on the Pokemon's plate. Now the Pokemon WEARS it: flames at its feet, bubbles rising, Zs drifting up,
+// a block of ice round it. Each is drawn in a 100 x 100 box over the Pokemon; type: whose pitch its sound takes.
+export const STATUS = Object.freeze({
+	freeze: { name: 'Frozen', col: '#9fe0ff', type: 'Ice' },
+	sleep: { name: 'Asleep', col: '#dfe8ff', type: 'Psychic' },
+	burn: { name: 'Burned', col: '#ff7a3c', type: 'Fire' },
+	toxic: { name: 'Badly poisoned', col: '#8a2fb0', type: 'Poison' },
+	poison: { name: 'Poisoned', col: '#b55fd0', type: 'Poison' },
+	paralysis: { name: 'Paralyzed', col: '#f7d02c', type: 'Electric' },
+	confusion: { name: 'Confused', col: '#ffd34a', type: 'Psychic' },
+	seeded: { name: 'Seeded', col: '#7ac74c', type: 'Grass' },
+	infatuated: { name: 'Infatuated', col: '#ff7ab0', type: 'Fairy' },
+});
+const STATUS_DRAW = {
+	freeze: (c) => `<path d="M22 30 L50 14 L78 30 L84 78 L62 96 H38 L16 78 Z" fill="${c}" opacity=".42" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M50 14 V40 L22 30 M50 40 L78 30 M50 40 L44 96" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M30 44 L36 62" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>`,
+	sleep: (c) => [[58, 34, 9], [70, 20, 12], [84, 4, 15]].map(([x, y, z], i) => `<path class="st-z z${i}" d="M${x} ${y} h${z} l${-z} ${z} h${z}" fill="none" stroke="${c}" stroke-width="${3 + i * 0.5}" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
+	burn: (c) => [[20, 97, 1.5], [50, 99, 1.9], [80, 97, 1.5]].map(([x, y, k], i) => `<g class="st-flame f${i}" transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 C-12 -6 -10 -18 -4 -24 C-4 -18 2 -18 0 -30 C10 -22 12 -10 0 0 Z" fill="${c}"/><path d="M0 -2 C-5 -5 -4 -11 0 -15 C4 -11 5 -5 0 -2 Z" fill="#ffe9a0"/></g>`).join(''),
+	poison: (c) => [[26, 84, 6], [44, 92, 4], [62, 80, 7], [78, 90, 5]].map(([x, y, q], i) => `<g class="st-bub b${i}"><circle cx="${x}" cy="${y}" r="${q}" fill="${c}" opacity=".8" stroke="#fff" stroke-width="1.5"/><circle cx="${x - q / 3}" cy="${y - q / 3}" r="${q / 4}" fill="#fff"/></g>`).join(''),
+	toxic: (c) => [[20, 88, 7], [38, 94, 5], [54, 82, 8], [70, 92, 6], [84, 84, 7]].map(([x, y, q], i) => `<g class="st-bub b${i}"><circle cx="${x}" cy="${y}" r="${q}" fill="${c}" opacity=".9" stroke="#e8b8ff" stroke-width="1.5"/><circle cx="${x - q / 3}" cy="${y - q / 3}" r="${q / 4}" fill="#fff"/></g>`).join('') + `<path d="M40 6 h20 v10 l-4 4 h-12 l-4 -4 Z" fill="#fff" stroke="${c}" stroke-width="2"/><circle cx="46" cy="12" r="2.4" fill="${c}"/><circle cx="54" cy="12" r="2.4" fill="${c}"/>`,
+	paralysis: (c) => [[14, 30, 1], [70, 22, -1], [22, 70, -1], [74, 66, 1]].map(([x, y, k], i) => `<path class="st-zap p${i}" d="M${x} ${y} l${8 * k} 6 l${-5 * k} 3 l${9 * k} 7" fill="none" stroke="${i % 2 ? '#fff' : c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
+	confusion: (c) => `<g class="st-orbit">${[0, 120, 240].map((a) => `<path transform="rotate(${a} 50 50) translate(50 8)" d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/>`).join('')}</g>`,
+	seeded: (c) => `<path d="M12 96 C20 74 34 70 30 52 M88 96 C80 74 66 70 70 52" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>` + [[30, 52, -30], [70, 52, 30], [20, 78, -60], [80, 78, 60]].map(([x, y, a], i) => `<path class="st-leaf l${i}" transform="translate(${x} ${y}) rotate(${a})" d="M0 0 C-7 -6 -7 -14 0 -20 C7 -14 7 -6 0 0 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/>`).join(''),
+	infatuated: (c) => [[24, 30, 1], [50, 14, 1.3], [76, 30, 1]].map(([x, y, k], i) => `<path class="st-heart h${i}" transform="translate(${x} ${y}) scale(${k})" d="M0 8 C-12 0 -10 -9 -5 -9 C-2 -9 0 -7 0 -4 C0 -7 2 -9 5 -9 C10 -9 12 0 0 8 Z" fill="${c}" stroke="#fff" stroke-width="1.4"/>`).join(''),
+};
+/** The statuses a Pokemon's conditions hold that are worn (in the order they are drawn: the first tints the Pokemon). */
+export function statusOf(conds) { return Object.keys(STATUS).filter((k) => conds && conds[k] > 0 && !(k === 'poison' && conds.toxic > 0)); }
+/** What a Pokemon with these conditions wears, as HTML to put inside it ('' with none); 3 at most. */
+export function statusHTML(conds) {
+	return statusOf(conds).slice(0, 3).map((k) => `<svg class="ps-st st-${k}" data-st="${k}" viewBox="0 0 100 100" aria-hidden="true">${STATUS_DRAW[k](STATUS[k].col)}</svg>`).join('');
+}
+
+// ---------------------------------------------------------------- the hazards on a side's floor (stage 9)
+export const HAZARD = Object.freeze({
+	spikes: { name: 'Spikes', max: 3, col: '#c9c2b0' },
+	toxicspikes: { name: 'Toxic Spikes', max: 2, col: '#b55fd0' },
+	stealthrock: { name: 'Stealth Rock', max: 1, col: '#b8a070' },
+	stickyweb: { name: 'Sticky Web', max: 1, col: '#f0f0e0' },
+});
+const HAZARD_DRAW = {
+	// caltrops along the ground: 4 for each layer
+	spikes: (n, c, r) => { let o = ''; for (let i = 0; i < 4 * n; i++) { const x = 14 + ((i + 0.5) / (4 * n)) * 272 + (r() - 0.5) * 10, y = 34 + (i % 2) * 7 + r() * 3; o += `<path d="M${fx1(x - 6)} ${fx1(y)} L${fx1(x)} ${fx1(y - 13)} L${fx1(x + 6)} ${fx1(y)} Z" fill="${c}" stroke="#4a463c" stroke-width="1.2" stroke-linejoin="round"/>`; } return o; },
+	toxicspikes: (n, c, r) => { let o = ''; for (let i = 0; i < 4 * n; i++) { const x = 26 + ((i + 0.5) / (4 * n)) * 250 + (r() - 0.5) * 10, y = 38 + (i % 2) * 5 + r() * 3; o += `<path d="M${fx1(x - 4)} ${fx1(y)} L${fx1(x)} ${fx1(y - 10)} L${fx1(x + 4)} ${fx1(y)} Z" fill="${c}" stroke="#3a1a4a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="${fx1(x)}" cy="${fx1(y - 12)}" r="1.6" fill="#e8b8ff"/>`; } return o; },
+	// pointed stones hanging in the air over the floor
+	stealthrock: (n, c, r) => { let o = ''; for (let i = 0; i < 5; i++) { const x = 30 + i * 60 + (r() - 0.5) * 16, y = 12 + r() * 8, q = 7 + r() * 4; o += `<path class="hz-rock" style="animation-delay:-${(r() * 2).toFixed(2)}s" d="M${fx1(x)} ${fx1(y - q)} L${fx1(x + q)} ${fx1(y - 1)} L${fx1(x + q * 0.4)} ${fx1(y + q)} L${fx1(x - q * 0.7)} ${fx1(y + q * 0.6)} L${fx1(x - q)} ${fx1(y - 2)} Z" fill="${c}" stroke="#5a4a2a" stroke-width="1.3" stroke-linejoin="round"/>`; } return o; },
+	// a web laid over the floor
+	stickyweb: (n, c) => { let o = ''; for (let i = 0; i <= 8; i++) o += `<path d="M150 44 L${i * 37.5} ${i % 2 ? 6 : 14}" stroke="${c}" stroke-width="1.2" opacity=".8"/>`; for (const q of [0.3, 0.6, 0.9]) o += `<path d="M${fx1(150 - 150 * q)} ${fx1(44 - 30 * q)} Q150 ${fx1(44 - 46 * q)} ${fx1(150 + 150 * q)} ${fx1(44 - 30 * q)}" fill="none" stroke="${c}" stroke-width="1.2" opacity=".8"/>`; return o; },
+};
+/** The hazards laid on one side's floor ({ spikes: 2, stealthrock: 1 }), as HTML with a plate that names them; '' with none. */
+export function hazardsHTML(hz, seed = '') {
+	const on = Object.keys(HAZARD).filter((k) => hz && hz[k] > 0);
+	if (!on.length) return '';
+	let o = '', names = [];
+	for (const k of on) { const n = Math.min(HAZARD[k].max, hz[k] | 0); o += `<g class="hz-${k}" data-n="${n}">${HAZARD_DRAW[k](n, HAZARD[k].col, rng('hz:' + k + ':' + seed))}</g>`; names.push(HAZARD[k].name + (HAZARD[k].max > 1 ? ' ×' + n : '')); }
+	return `<div class="ps-hazards" data-hz="${on.join(' ')}"><svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true">${o}</svg><div class="ps-hzname">${names.join(' · ')}</div></div>`;
+}
+
 // ---------------------------------------------------------------- the sound of a move (stage 8)
 // No new sound files: each effect plays one of the site's own kit sounds (site/ui/sfx.js NAMES, the sounds every button of
 // the site already uses), at a pitch of its own. A figure's sound is { n: the kit's sound, p: pitch, v: volume }; a move's
@@ -147,6 +244,7 @@ export const SOUND = Object.freeze({
 	// the weather starting, a terrain starting
 	sun: { n: 'gold_seal', p: 1.4, v: 0.45 }, rain: { n: 'paper1', p: 0.7, v: 0.6 }, snow: { n: 'glass4', p: 1.5, v: 0.35 }, sand: { n: 'whoosh2', p: 0.6, v: 0.6 }, terrain: { n: 'holo1', p: 0.9, v: 0.5 },
 	// what happens to a Pokemon with no move to show for it
+	status: { n: 'tarot1', p: 0.8, v: 0.45 }, hazard: { n: 'glass2', p: 0.6, v: 0.4 },
 	hurt: { n: 'multhit1', p: 1.3, v: 0.35 }, block: { n: 'foil2', p: 1.1, v: 0.4 }, mend: { n: 'highlight1', p: 1.3, v: 0.4 }, faint: { n: 'timpani', p: 0.5, v: 0.55 },
 });
 /** How a move's type bends its sound's pitch (a factor). */

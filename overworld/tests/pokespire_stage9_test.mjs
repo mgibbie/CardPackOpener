@@ -1,0 +1,259 @@
+// Pokespire, STAGE 9 (owner, 2026-12-14: asked which of four to build next, "All"):
+//   1. a STATUS is worn by the Pokemon that has it (flames, bubbles, Zs, ice...), and one move is not like another: an
+//      effect's size goes by its power and bits of its type fly off where it lands;
+//   2. a campaign's TRAINERS show their faces (the game's OWN sprites of them, never a new drawing) on their map nodes,
+//      beside the map and in a fight's banner;
+//   3. a campaign tells its STORY, a chapter a map, beside the map and when it is won;
+//   4. the HAZARDS laid on a side are drawn at its feet, and the sound has a VOLUME.
+// All of it is view only: the page part draws VIEWS (as a spectator's screen does); the run itself is never edited.
+//
+//   node overworld/tests/pokespire_stage9_test.mjs        (POKESPIRE_SHOTS=<dir> keeps screenshots)
+import fs from 'fs';
+import http from 'http';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import puppeteer from 'puppeteer-core';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../');
+const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/opt/chrome/chrome'].find((p) => fs.existsSync(p));
+const SHOTS = process.env.POKESPIRE_SHOTS || null;
+const PORT = 8676;
+let pass = 0, fail = 0;
+const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + (typeof extra === 'string' ? extra : JSON.stringify(extra)).slice(0, 500) : '')); } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(80); } return false; }
+
+// ---------------------------------------------------------------- node
+const Fx = await import('../../pokespire/js/movefx.js');
+const St = await import('../../pokespire/js/story.js');
+const { CAMPAIGNS, CAMPAIGN_IDS, STORY } = await import('../../pokespire/js/campaigns.js');
+const { MOVE_CARDS } = await import('../../pokespire/js/cards.js');
+const { CARD } = await import('../../pokespire/js/combat.js');
+const clean = (h) => !/NaN|undefined|Infinity/.test(h) && (h.match(/<svg/g) || []).length === (h.match(/<\/svg>/g) || []).length && (h.match(/<g[ >]/g) || []).length === (h.match(/<\/g>/g) || []).length;
+const vineWhip = [...CARD.values()].find((c) => c.name === 'Vine Whip');
+const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); return d ? d.n * (d.hits || 1) : 0; };
+{
+	// ---- the statuses
+	const keys = Object.keys(Fx.STATUS);
+	const each = keys.map((k) => Fx.statusHTML({ [k]: 2 }));
+	A(keys.length === 9 && ['burn', 'poison', 'toxic', 'sleep', 'paralysis', 'freeze', 'confusion'].every((k) => keys.includes(k)) && each.every((h, i) => h.includes('class="ps-st st-' + keys[i] + '"') && clean(h)) && new Set(each.map((h) => h.replace(/st-[a-z]+/g, ''))).size === keys.length, 'each of the 9 statuses (burn, poison, bad poison, sleep, paralysis, freeze, confusion, Leech Seed, infatuation) has a drawing of its own', keys);
+	A(Fx.statusHTML({}) === '' && Fx.statusHTML(null) === '' && Fx.statusHTML({ weak: 2, vulnerable: 1 }) === '' && Fx.statusHTML({ burn: 0 }) === '', 'a Pokémon with no status (or only a weakening, which its plate says) wears nothing');
+	A(Fx.statusOf({ poison: 3, toxic: 1 }).join() === 'toxic' && Fx.statusOf({ burn: 1, sleep: 2, paralysis: 1, confusion: 1 }).length === 4 && (Fx.statusHTML({ burn: 1, sleep: 2, paralysis: 1, confusion: 1 }).match(/class="ps-st /g) || []).length === 3 && Fx.statusOf({ burn: 1, freeze: 1 })[0] === 'freeze', 'bad poison is drawn in poison\'s place, 3 are worn at most, and ice is drawn first');
+	// (the engine's own names for them: a status it can put on is one this draws)
+	const src = fs.readFileSync(path.join(ROOT, 'pokespire/js/combat.js'), 'utf8');
+	A(keys.every((k) => new RegExp("'" + k + "'|c\\." + k + '\\b').test(src)), 'each is a condition the fight engine really has', keys.filter((k) => !new RegExp("'" + k + "'|c\\." + k + '\\b').test(src)));
+	// ---- one move is not like another
+	const types = Object.keys(Fx.BITS);
+	A(types.length === 18 && types.every((t) => Fx.TYPE_PITCH[t]) && new Set(Object.values(Fx.BITS)).size === 18, 'each of the 18 types throws off bits of its own shape', types);
+	const b = Fx.bitsHTML('Fire', '#ff7a3c', 'ember');
+	A((b.match(/class="ps-mbit b-Fire"/g) || []).length === 6 && clean(b) && b === Fx.bitsHTML('Fire', '#ff7a3c', 'ember') && b !== Fx.bitsHTML('Fire', '#ff7a3c', 'flamethrower') && Fx.bitsHTML('Nope', '#fff') === '', '6 bits, the same each time a frame is drawn, differently thrown for a different move; none for a type the game has not got');
+	const atk = MOVE_CARDS.filter((c) => c.kind === 'attack' && powerOf(c) > 0), sizes = [1, 2, 3].map((z) => atk.filter((c) => Fx.sizeOf(powerOf(c)) === z).length);
+	A(sizes.every((n) => n >= 50) && Fx.sizeOf(4) === 1 && Fx.sizeOf(8) === 2 && Fx.sizeOf(16) === 3, 'an effect is drawn in 3 sizes by the damage on its card, and each size has at least 50 attacks', sizes);
+	const plain = Fx.fxHTML('beam', '#ff0000', 'left', 1), rich = Fx.fxHTML('beam', '#ff0000', 'left', 1, { type: 'Fire', power: 20, seed: 'x' });
+	A(!/sz-|ps-mbit/.test(plain) && /sz-3/.test(rich) && (rich.match(/ps-mbit/g) || []).length === 6 && (rich.match(/class="ps-mfx /g) || []).length === 1 && clean(rich), 'fxHTML draws as before with no options; with a type and a power it is sized and throws its type\'s bits');
+	const pairs = new Set(atk.map((c) => Fx.moveFx(c).fig + ':' + c.type + ':' + Fx.sizeOf(powerOf(c))));
+	A(pairs.size >= 150, 'the attacks now show ' + pairs.size + ' different looks (a figure, a type\'s bits, a size), where 34 figures were shared before', pairs.size);
+	// ---- the hazards
+	const hz = Fx.hazardsHTML({ spikes: 2, stealthrock: 1 }, 'a');
+	A(hz.includes('class="ps-hazards"') && /Spikes ×2 · Stealth Rock/.test(hz) && (/<g class="hz-spikes" data-n="2">(.*?)<\/g>/.exec(hz)[1].match(/<path/g) || []).length === 8 && clean(hz) && hz === Fx.hazardsHTML({ spikes: 2, stealthrock: 1 }, 'a'), 'Spikes are drawn 4 to a layer, with Stealth Rock over them and a plate that names both; the same each time');
+	A(Fx.hazardsHTML({}) === '' && Fx.hazardsHTML(null) === '' && Fx.hazardsHTML({ lava: 2 }) === '' && /Spikes ×3/.test(Fx.hazardsHTML({ spikes: 9 })) && Object.keys(Fx.HAZARD).every((k) => clean(Fx.hazardsHTML({ [k]: 1 })) && src.includes(k)), 'no hazard draws nothing; layers stop at the game\'s own most; all 4 the engine has (Spikes, Toxic Spikes, Stealth Rock, Sticky Web) are drawn');
+	A(!!Fx.soundOf('status', 'Fire') && !!Fx.soundOf('hazard') && Fx.soundOf('status', 'Ice').pitch > Fx.soundOf('status', 'Fire').pitch, 'a status settling and a hazard being laid each have a sound (a freeze is higher than a burn)');
+
+	// ---- the trainers: the game's OWN sprites, and only those
+	const bad = [], notIn = [];
+	for (const [reg, F] of Object.entries(St.FACES)) for (const [nm, f] of Object.entries(F)) {
+		const C = CAMPAIGNS[reg], names = [...C.gyms.map((g) => g.name), ...C.e4.map((e) => e.name), C.champion.name, C.rival.name, C.villain.name, C.villain.boss.name];
+		if (!names.includes(nm)) notIn.push(reg + ':' + nm);
+		const file = path.join(ROOT, f);
+		if (!/^\/overworld\/(data\/people|people_extra)\/[a-z_]+\.png$/.test(f) || !fs.existsSync(file)) { bad.push(f); continue; }
+		const buf = fs.readFileSync(file);
+		if (buf.readUInt32BE(20) !== 32 || buf.readUInt32BE(16) % 16 !== 0) bad.push(f + ' ' + buf.readUInt32BE(16) + 'x' + buf.readUInt32BE(20));
+	}
+	A(bad.length === 0 && notIn.length === 0, 'every face is a sprite sheet the game already has (the people of its overworld: 16 x 32 frames), of someone in that campaign', { bad, notIn });
+	const whole = (id) => { const C = CAMPAIGNS[id]; return [...C.gyms.map((g) => g.name), ...C.e4.map((e) => e.name), C.champion.name].every((n) => St.faceOf(id, n)); };
+	A(whole('kanto') && whole('sinnoh') && CAMPAIGNS.hoenn.gyms.every((g) => St.faceOf('hoenn', g.name)) && !!St.faceOf('hoenn', 'Steven'), 'Kanto and Sinnoh have every Gym Leader, Elite Four member and Champion; Hoenn every Gym Leader and its Champion');
+	A(St.faceOf('unova', 'Elesa') === '' && St.faceHTML('unova', 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '', 'a trainer the game has no sprite of has no face (nothing is drawn in their place), and a random region\'s people have none');
+	A(/background-image:url\('\/overworld\/data\/people\/brock\.png'\)/.test(St.faceHTML('kanto', 'Brock')) && /aria-label="Brock"/.test(St.faceHTML('kanto', 'Brock')) && /lt_surge\.png/.test(St.faceHTML('kanto', 'Lt. Surge')) && /sinnoh_wake\.png/.test(St.faceHTML('sinnoh', 'Crasher Wake')), 'a face is that sheet, named for a screen reader (Lt. Surge and Crasher Wake find theirs)');
+	const whos = [['Gym Leader Brock (Rock)', 'Brock'], ['Lance of the Elite Four (Dragon)', 'Lance'], ['Champion Blue', 'Blue'], ['Blue, your rival', 'Blue'], ['Team Rocket grunts', 'Team Rocket'], ['Giovanni of Team Rocket', 'Giovanni'], ['', ''], ['A wild Pidgey', '']];
+	A(whos.every(([w, n]) => St.nameInWho(w) === n), 'a fight\'s banner is read for who it names (a leader, one of the Four, the Champion, the rival, the villains)', whos.map(([w]) => St.nameInWho(w)));
+	// (the banners the run really writes are read)
+	const runSrc = fs.readFileSync(path.join(ROOT, 'pokespire/js/run.js'), 'utf8');
+	A(['who: `Gym Leader ${g.leader} (${g.type})`', 'who: `${e.name} of the Elite Four (${e.type})`', 'who: `Champion ${R.region.champion}`', 'who: `${C.rival.name}, your rival`', 'who: `${C.villain.name} grunts`', 'who: `${b.name} of ${C.villain.name}`'].every((w) => runSrc.includes(w)), 'those are the banners the run writes');
+	const league = [[{ r: 0, c: 3, type: 'shop' }], [{ r: 1, c: 3, type: 'e4' }], [{ r: 2, c: 3, type: 'rest' }], [{ r: 3, c: 3, type: 'e4' }], [{ r: 4, c: 3, type: 'e4' }], [{ r: 5, c: 3, type: 'e4' }], [{ r: 6, c: 3, type: 'champion' }]];
+	const lv = { campaign: 'kanto', act: 8, map: league };
+	A([1, 3, 4, 5].map((r) => St.nodeTrainer(lv, league[r][0])).join() === 'Lorelei,Bruno,Agatha,Lance' && St.nodeTrainer(lv, league[6][0]) === 'Blue' && St.nodeTrainer(lv, league[0][0]) === '' && St.nodeTrainer({ campaign: 'kanto', act: 0, map: [] }, { type: 'gym' }) === 'Brock' && STORY.map((w, i) => St.nodeTrainer({ campaign: 'kanto', act: i, map: [] }, { type: 'story' })).join() === ',Blue,Team Rocket,Blue,Team Rocket,Giovanni,Blue,' && St.nodeTrainer({ campaign: null, act: 0 }, { type: 'gym' }) === '', 'who stands on a node: the Gym\'s leader, the Four in their order, the Champion; on a story node the rival, the villains or their boss');
+
+	// ---- the story
+	const all = [];
+	for (const id of CAMPAIGN_IDS) {
+		const C = CAMPAIGNS[id];
+		for (let act = 0; act <= 8; act++) all.push([id, act, St.storyOf({ campaign: id, act, phase: 'map' })]);
+		all.push([id, 'won', St.storyOf({ campaign: id, act: 8, phase: 'won' })]);
+		all.push([id, 'start', St.storyOf({ campaign: id, act: 0, phase: 'starter' })]);
+		void C;
+	}
+	const text = (st) => st.title + ' ' + st.lines.join(' ');
+	A(CAMPAIGN_IDS.length === 9 && all.length === 99 && all.every(([, , st]) => st && st.title && st.lines.length >= 1 && st.lines.length <= 3 && st.lines.every((l) => l.length > 20 && l.length < 170) && !/undefined|null|NaN|\$\{/.test(text(st))), 'each of the 9 campaigns tells a story: a chapter for each of its 9 maps, its opening and its ending, 1 to 3 short lines each', all.filter(([, , st]) => !st || st.lines.some((l) => l.length >= 170 || l.length <= 20)).map(([a, b2]) => a + ':' + b2));
+	const miss = [];
+	for (const id of CAMPAIGN_IDS) { const C = CAMPAIGNS[id]; C.gyms.forEach((g, i) => { const t = text(St.storyOf({ campaign: id, act: i, phase: 'map' })); if (!t.includes(g.name) || !t.includes(g.town) || !t.includes(g.type)) miss.push(id + ':' + i); const w = STORY[i]; if ((w === 'rival' && !t.includes(C.rival.name)) || (w === 'villain' && !t.includes(C.villain.name)) || (w === 'boss' && !t.includes(C.villain.boss.name))) miss.push(id + ':' + i + ':' + w); }); const t = text(St.storyOf({ campaign: id, act: 8, phase: 'map' })); if (!C.e4.every((e) => t.includes(e.name)) || !t.includes(C.champion.name)) miss.push(id + ':league'); }
+	A(miss.length === 0, 'a chapter names its town, its Gym Leader and their type, and whoever is in the way there (the rival, the villain team, its boss); the last names the Four and the Champion', miss);
+	A(new Set(all.map(([, , st]) => text(st))).size === all.length && Object.keys(St.TALE).join() === CAMPAIGN_IDS.join() && new Set(Object.values(St.TALE).flatMap((t) => [t.open, t.plot, t.end])).size === 27, 'no two chapters read the same, and each region has its own opening, villains\' plot and ending');
+	A(all.every(([, , st]) => !/\b(he|she|him|her|his|hers|himself|herself)\b/i.test(text(st))), 'the story calls nobody he or she', all.filter(([, , st]) => /\b(he|she|him|her|his|hers|himself|herself)\b/i.test(text(st))).map(([a, b2]) => a + ':' + b2));
+	A(St.storyOf({ campaign: null, act: 0, phase: 'map' }) === null && St.storyOf(null) === null && St.storyHTML({ campaign: '', act: 0 }) === '' && /class="ps-story"/.test(St.storyHTML({ campaign: 'johto', act: 3, phase: 'map' })) && !/<script|onerror/i.test(St.storyHTML({ campaign: 'johto', act: 3, phase: 'map' })), 'a random region tells no story');
+
+	// ---- the volume is the site's sound kit's
+	const kitSrc = fs.readFileSync(path.join(ROOT, 'site/ui/sfx.js'), 'utf8');
+	A(/export function volume\(\)/.test(kitSrc) && /export function setVolume\(v\)/.test(kitSrc) && /master\.gain\.value = MASTER \* volume\(\)/.test(kitSrc) && /if \(master\) master\.gain\.value = MASTER \* v;/.test(kitSrc) && /enabled, setEnabled, volume, setVolume,/.test(kitSrc), 'the sound kit has a volume: it sets the kit\'s master level, at once and when the sound first starts');
+}
+
+// ---------------------------------------------------------------- the page
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg', '.svg': 'image/svg+xml' };
+const server = http.createServer(async (req, res) => {
+	const u = decodeURIComponent(req.url.split('?')[0]);
+	if (u === '/api/mp') { for await (const _ of req); res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return; }
+	const f = u.endsWith('/') ? u + 'index.html' : u;
+	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise((r) => server.listen(PORT, r));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 180000, args: ['--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] });
+try {
+	for (const [name, vp] of [['desktop', { width: 1600, height: 900, deviceScaleFactor: 1 }], ['portrait', { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
+		const page = await (await browser.createBrowserContext()).newPage();
+		await page.setViewport(vp);
+		const errors = [];
+		page.on('pageerror', (e) => errors.push(e.message));
+		page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
+		const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `s9_${name}_${n}.png`) }); };
+		await page.goto(`http://localhost:${PORT}/pokespire/?seed=s9`, { waitUntil: 'domcontentloaded' });
+		A(await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000), `[${name}] the page is ready`);
+
+		// ---- the volume, on the menu: a button that steps, so a key, a pad and a finger all work it
+		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.b-vol')), 8000) && await page.evaluate(() => document.querySelector('.b-vol').textContent === 'Volume: 100%' && !!document.querySelector('.b-sfx') && document.querySelector('.b-vol').tagName === 'BUTTON'), `[${name}] the menu has a Volume button beside Sound, at 100%`);
+		const steps = [];
+		for (let i = 0; i < 4; i++) { await page.evaluate(() => document.querySelector('.b-vol').click()); steps.push(await page.evaluate(async () => [document.querySelector('.b-vol').textContent, localStorage.getItem('site_sfx_volume'), (await import('/site/ui/sfx.js')).sfx.volume()])); }
+		A(steps.map((s) => s[0]).join() === 'Volume: 75%,Volume: 50%,Volume: 25%,Volume: 100%' && steps.map((s) => s[1]).join() === '0.75,0.5,0.25,1' && steps.every((s) => String(s[2]) === s[1]), `[${name}] each press steps it down (75, 50, 25, then 100 again); the sound kit takes it and the device keeps it`, steps);
+		A(await page.evaluate(async () => { const { sfx } = await import('/site/ui/sfx.js'); localStorage.setItem('site_sfx_volume', 'loud'); const a = sfx.volume(); localStorage.setItem('site_sfx_volume', '7'); const b = sfx.volume(); localStorage.removeItem('site_sfx_volume'); return a === 1 && b === 1 && sfx.volume() === 1 && sfx.setVolume(-3) === 0 && sfx.setVolume(0.5) === 0.5 && sfx.setVolume(1) === 1; }), `[${name}] nonsense stored is full volume, and a volume stays between 0 and 1`);
+		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
+
+		// ---- a random region: no story, no faces
+		await page.evaluate(() => window.__pokespire.newRun(''));
+		await waitFor(() => page.evaluate(() => !!window.__pokespire.view()), 8000);
+		await page.evaluate(() => { const P = window.__pokespire; P.act({ t: 'pick', i: 0 }); });
+		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map' && !!document.querySelector('.ps-node')), 8000) && await page.evaluate(() => !document.querySelector('.ps-story') && !document.querySelector('.ps-face')), `[${name}] a random region's map has no story and no faces`);
+
+		// ---- a campaign's map: its chapter beside it, its Gym Leader on the Gym's node
+		await page.evaluate(() => { const P = window.__pokespire; P.newRun('kanto'); });
+		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.campaign === 'kanto' && v.phase === 'starter'; }), 8000);
+		await page.evaluate(() => { const P = window.__pokespire; P.act({ t: 'pick', i: 0 }); });
+		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map' && !!document.querySelector('.ps-story')), 8000), `[${name}] Kanto's map shows its story`);
+		const mp = await page.evaluate(async () => {
+			const st = document.querySelector('.ps-story'), side = document.querySelector('.ps-mapside'), gym = document.querySelector('.ps-node.t-gym'), f = gym && gym.querySelector('.ps-face.on-node'), bf = document.querySelector('.ps-boss .ps-face');
+			const url = (e) => (/url\("?([^")]+)"?\)/.exec(getComputedStyle(e).backgroundImage) || [])[1];
+			const ok = (u) => new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = u; });
+			const sr = st.getBoundingClientRect(), sd = side.getBoundingClientRect(), fr = f && f.getBoundingClientRect(), gr = gym.getBoundingClientRect();
+			return { title: st.querySelector('.ps-storytitle').textContent, text: st.textContent, lines: st.querySelectorAll('p').length, inSide: sr.left >= sd.left - 1 && sr.right <= sd.right + 1 && sr.bottom <= sd.bottom + 1, onScreen: sd.bottom <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1, face: f ? { img: await ok(url(f)), file: url(f), w: f.offsetWidth, h: f.offsetHeight, above: (() => { const m = document.querySelector('.ps-map').getBoundingClientRect(); return fr.top >= m.top && fr.bottom <= m.bottom && fr.left >= m.left && fr.right <= m.right; })(), mid: fr.left < gr.right && fr.right > gr.left && fr.bottom <= gr.bottom && fr.top >= gr.top - 2, pe: getComputedStyle(f).pointerEvents, px: getComputedStyle(f).imageRendering, size: getComputedStyle(f).backgroundSize, label: f.getAttribute('aria-label') } : null, badge: !!gym.querySelector('.ps-badge-art'), bossFace: bf ? url(bf) : null, faces: document.querySelectorAll('.ps-face').length, nodeFits: [...document.querySelectorAll('.ps-node')].every((b) => b.offsetWidth >= 40 && b.offsetHeight >= 40) };
+		});
+		A(mp.title === 'Chapter 1: Pewter City' && /Pallet Town/.test(mp.text) && /Brock, who trains Rock types/.test(mp.text) && mp.lines === 2 && mp.inSide && mp.onScreen, `[${name}] beside the map: "Chapter 1: Pewter City", how Kanto opens, and Brock waiting at the end; it fits its panel and the screen`, mp);
+		A(!!mp.face && /\/overworld\/data\/people\/brock\.png$/.test(mp.face.file) && !!mp.face.img && mp.face.img[1] === 32 && mp.face.h === 2 * mp.face.w && mp.face.above && mp.face.mid && mp.face.pe === 'none' && mp.face.px === 'pixelated' && /auto 100%/.test(mp.face.size) && mp.face.label === 'Brock' && mp.badge, `[${name}] Brock stands on the Gym's node: the game's own sprite of him (it loads; one 16 x 32 frame, sharp), beside the badge, whole inside the map (the Gym is on its top row) and never in a tap's way`, mp.face);
+		A(/brock\.png$/.test(mp.bossFace || '') && mp.faces === 2 && mp.nodeFits, `[${name}] and beside the map with his badge; nobody else on this map has a face`, { boss: mp.bossFace, n: mp.faces });
+		await shot('1_map');
+		// chapter 2's map (a view of it): the rival stands on the story's node
+		const ch2 = await page.evaluate(() => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.act = 1; const mid = v.map[2] && v.map[2][0]; if (mid) mid.type = 'story'; P.draw(v); const n = document.querySelector('.ps-node.t-story .ps-face'); const out = { title: document.querySelector('.ps-storytitle').textContent, text: document.querySelector('.ps-story').textContent, rival: n ? n.getAttribute('aria-label') : null, gym: (document.querySelector('.ps-node.t-gym .ps-face') || { getAttribute: () => null }).getAttribute('aria-label') }; P.redraw(); return out; });
+		A(ch2.title === 'Chapter 2: Cerulean City' && /Boulder Badge/.test(ch2.text) && /Blue is on this road too/.test(ch2.text) && ch2.rival === 'Blue' && ch2.gym === 'Misty', `[${name}] chapter 2: the Boulder Badge is won, Blue is on the road (and on the story's node), Misty waits`, ch2);
+
+		// ---- into a fight
+		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
+		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat'), 8000), `[${name}] a fight begins`);
+		A(await page.evaluate(() => !document.querySelector('.ps-st') && !document.querySelector('.ps-hazards') && !document.querySelector('.ps-mbit') && !document.querySelector('.ps-unit.has-st') && !document.querySelector('.ps-who .ps-face')), `[${name}] a wild fight with no status and no hazard shows none, and no face in its banner`);
+		const draw = (edit, arg) => page.evaluate((src, a) => { const P = window.__pokespire; const v = JSON.parse(JSON.stringify(P.view())); new Function('v', 'a', src)(v, a); P.draw(v); return true; }, edit, arg);
+		const FOE = `const foe = v.combat.units.find((u) => u.side === 'foe'), me = v.combat.units.find((u) => u.side === 'you');`;
+
+		// a status: worn by the one that has it
+		await draw('');
+		let n0 = await page.evaluate(() => window.__pokespire.heard().length);
+		await draw(FOE + `foe.conds = { burn: 3 };`);
+		let st = await page.evaluate(() => { const u = document.querySelector('.ps-unit.side-foe'), mon = u.querySelector('.ps-mon'), s = mon.querySelector('.ps-st'), spr = mon.querySelector('.ps-uspr'); if (!s) return null; const sr = s.getBoundingClientRect(), pr = spr.getBoundingClientRect(), fl = s.querySelector('.st-flame'); return { cls: s.getAttribute('class'), unit: u.className, ds: u.dataset.st, over: sr.left < pr.right && sr.right > pr.left && sr.top < pr.bottom && sr.bottom > pr.top && Math.abs((sr.left + sr.right) / 2 - (pr.left + pr.right) / 2) < 12, flames: s.querySelectorAll('.st-flame').length, moving: fl && getComputedStyle(fl).animationName, pe: getComputedStyle(s).pointerEvents, cast: getComputedStyle(spr).filter, mine: !!document.querySelector('.ps-unit.side-you .ps-st'), plate: u.querySelector('.ps-conds').textContent }; });
+		let heard = await page.evaluate((n) => window.__pokespire.heard().slice(n), n0);
+		A(!!st && /st-burn/.test(st.cls) && /has-st/.test(st.unit) && /st-burn/.test(st.unit) && st.ds === 'burn' && st.over && st.flames === 3 && st.moving === 'st-flick' && st.pe === 'none' && !/sepia|hue-rotate/.test(st.cast) && !st.mine && /Burn 3/.test(st.plate), `[${name}] a burned Pokémon wears flames at its feet (they flicker) and keeps its own colours; its plate still says "Burn 3"; yours wears nothing`, st);
+		A(/fx-status/.test(st.unit) && heard.length === 1 && heard[0][0] === 'status' && Math.abs(heard[0][2] - 0.8 * 0.92) < 0.01, `[${name}] it settles on with a pop and is heard once, at Fire's pitch`, heard);
+		await shot('2_burn');
+		n0 = await page.evaluate(() => window.__pokespire.heard().length);
+		await draw(FOE + `foe.conds = { burn: 2 };`);
+		st = await page.evaluate(() => ({ unit: document.querySelector('.ps-unit.side-foe').className, worn: !!document.querySelector('.ps-unit.side-foe .ps-st.st-burn') }));
+		heard = await page.evaluate((n) => window.__pokespire.heard().slice(n), n0);
+		A(st.worn && !/fx-status/.test(st.unit) && heard.length === 0, `[${name}] the next frame it is still worn, with no second pop or sound`, { st, heard });
+		// each status in turn
+		const seen = {};
+		for (const k of Object.keys(Fx.STATUS)) {
+			await draw(FOE + `foe.conds = {}; me.conds = {};`);
+			await draw(FOE + `me.conds = { [a]: 2 };`, k);
+			seen[k] = await page.evaluate((key) => { const u = document.querySelector('.ps-unit.side-you'), s = u.querySelector('.ps-mon .ps-st.st-' + key); if (!s) return null; const r = s.getBoundingClientRect(), any = [...s.querySelectorAll('*')].concat([s]).some((e) => getComputedStyle(e).animationName !== 'none'); return { w: Math.round(r.width), h: Math.round(r.height), marks: s.querySelectorAll('path, circle').length, any, n: u.querySelectorAll('.ps-st').length, foe: !!document.querySelector('.ps-unit.side-foe .ps-st'), inArena: (() => { const a = document.querySelector('.ps-arena').getBoundingClientRect(); return r.right > a.left && r.left < a.right && r.bottom > a.top && r.top < a.bottom; })() }; }, k);
+			if (k === 'freeze' || k === 'sleep' || k === 'confusion') await shot('3_' + k);
+		}
+		A(Object.values(seen).every((s) => s && s.w >= 60 && s.h >= 20 && s.marks >= 3 && s.any && s.n === 1 && !s.foe && s.inArena), `[${name}] each of the 9 statuses is worn by your Pokémon when it has it: drawn over it, moving, one at a time here`, seen);
+		await draw(FOE + `me.conds = {}; foe.conds = { freeze: 1 };`);
+		await sleep(700);   // (its entry pop is over)
+		await draw(FOE + `me.conds = {}; foe.conds = { freeze: 1 };`);   // (the frame after it settled)
+		A(await page.evaluate(() => { const u = document.querySelector('.ps-unit.side-foe'), spr = u.querySelector('.ps-uspr'); return /hue-rotate/.test(getComputedStyle(spr).filter) && getComputedStyle(spr).animationPlayState === 'paused' && !!u.querySelector('.st-freeze'); }), `[${name}] a frozen Pokémon is cast blue inside its ice and stands still`);
+		await draw(FOE + `me.conds = { poison: 2, toxic: 1, sleep: 1, paralysis: 1, confusion: 1, weak: 2 };`);
+		A(await page.evaluate(() => { const u = document.querySelector('.ps-unit.side-you'); return [...u.querySelectorAll('.ps-st')].map((e) => e.dataset.st).join() === 'sleep,toxic,paralysis' && /st-sleep/.test(u.className) && /Weak 2/.test(u.querySelector('.ps-conds').textContent); }), `[${name}] with many at once 3 are worn (bad poison in poison's place); a weakening stays a word on the plate`);
+		await draw(FOE + `me.conds = {}; foe.conds = { burn: 2 }; foe.hp = 0; foe.fainted = true; for (const u of v.combat.units) if (u.intent) u.intent.asleep = true;`);
+		A(await page.evaluate(() => !document.querySelector('.ps-unit.side-foe .ps-st') && !/has-st/.test(document.querySelector('.ps-unit.side-foe').className)), `[${name}] a fainted Pokémon wears nothing`);
+
+		// one move is not like another
+		await draw('');
+		await draw(FOE + `foe.hp -= 6; me.energy -= 1; v.combat.log.push(me.name + ' plays Vine Whip.');`);
+		const vw = await page.evaluate(() => { const u = document.querySelector('.ps-unit.side-foe'), bits = [...u.querySelectorAll('.ps-mbit')], fx = u.querySelector('.ps-mfx'); const sp = u.querySelector('.ps-mon').getBoundingClientRect(); return { n: bits.length, cls: bits.map((b) => b.getAttribute('class')).join(' '), anim: bits[0] && getComputedStyle(bits[0]).animationName, pe: bits[0] && getComputedStyle(bits[0]).pointerEvents, ways: new Set(bits.map((b) => b.style.getPropertyValue('--dx') + ',' + b.style.getPropertyValue('--dy'))).size, from: bits[0] && (() => { const r = bits[0].getBoundingClientRect(); return r.left + r.width / 2 > sp.left && r.left + r.width / 2 < sp.right; })(), fx: fx.getAttribute('class'), scale: getComputedStyle(fx).scale, mine: document.querySelectorAll('.ps-unit.side-you .ps-mbit').length }; });
+		const wantSz = Fx.sizeOf(powerOf(vineWhip));
+		A(vw.n === 6 && /b-Grass/.test(vw.cls) && !/b-Fire/.test(vw.cls) && vw.anim === 'mf-bit' && vw.pe === 'none' && vw.ways === 6 && vw.from && vw.mine === 0, `[${name}] Vine Whip throws 6 leaves off the enemy it hits, each its own way, never in a tap's way`, vw);
+		A(new RegExp('sz-' + wantSz + '\\b').test(vw.fx) && vw.scale === ({ 1: 'none', 2: '1.15', 3: '1.35' })[wantSz], `[${name}] and is drawn at its power's size (size ${wantSz} of 3)`, { fx: vw.fx, scale: vw.scale });
+		await shot('4_vinewhip');
+
+		// the hazards on a side's floor
+		await draw('');
+		n0 = await page.evaluate(() => window.__pokespire.heard().length);
+		await draw(`v.combat.field.hazards = { you: {}, foe: { spikes: 2, stealthrock: 1 } };`);
+		const hz = await page.evaluate(() => { const f = document.querySelector('.ps-side.foes'), y = document.querySelector('.ps-side.yours'), box = f.querySelector('.ps-hazards'); if (!box) return null; const br = box.getBoundingClientRect(), fr = f.getBoundingClientRect(), ar = document.querySelector('.ps-arena').getBoundingClientRect(), nm = box.querySelector('.ps-hzname'), nr = nm.getBoundingClientRect(); return { spikes: box.querySelectorAll('.hz-spikes path').length, rocks: box.querySelectorAll('.hz-stealthrock path').length, name: nm.textContent, foot: Math.abs(br.bottom - fr.bottom) <= 6 && br.width >= fr.width - 4, pe: getComputedStyle(box).pointerEvents, bob: getComputedStyle(box.querySelector('.hz-rock')).animationName, mine: !!y.querySelector('.ps-hazards'), units: f.querySelectorAll('.ps-unit').length, last: f.lastElementChild === box, nameIn: nr.left >= ar.left - 1 && nr.right <= ar.right + 1 && nr.bottom <= ar.bottom + 1 && nr.width > 20 }; });
+		heard = await page.evaluate((n) => window.__pokespire.heard().slice(n).map((x) => x[0]), n0);
+		A(!!hz && hz.spikes === 8 && hz.rocks === 5 && hz.name === 'Spikes ×2 · Stealth Rock' && hz.foot && hz.pe === 'none' && hz.bob === 'hz-bob' && !hz.mine && hz.last && hz.nameIn, `[${name}] 2 layers of Spikes and Stealth Rock on the enemy's side: 8 spikes at its feet, stones hanging over them, a plate that names them; your side's floor is clear`, hz);
+		A(heard.join() === 'hazard', `[${name}] a hazard being laid is heard once`, heard);
+		await shot('5_hazards');
+		n0 = await page.evaluate(() => window.__pokespire.heard().length);
+		await draw(`v.combat.field.hazards = { you: { toxicspikes: 1, stickyweb: 1 }, foe: { spikes: 2, stealthrock: 1 } };`);
+		const hz2 = await page.evaluate(() => { const y = document.querySelector('.ps-side.yours .ps-hazards'); return y && { name: y.querySelector('.ps-hzname').textContent, both: document.querySelectorAll('.ps-hazards').length, tap: (() => { const b = document.querySelector('.b-end'); const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === b || b.contains(e); })() }; });
+		A(!!hz2 && hz2.name === 'Toxic Spikes ×1 · Sticky Web' && hz2.both === 2 && hz2.tap, `[${name}] Toxic Spikes and a Sticky Web on your side are drawn at your feet too, and End turn can still be pressed`, hz2);
+		await shot('5_hazards_both');
+		await draw(`v.combat.field.hazards = { you: {}, foe: {} };`);
+		heard = await page.evaluate((n) => window.__pokespire.heard().slice(n).map((x) => x[0]), n0);
+		A(await page.evaluate(() => !document.querySelector('.ps-hazards')) && heard.filter((k) => k === 'hazard').length === 1, `[${name}] cleared away, the floor is bare again (and clearing makes no hazard sound)`, heard);
+
+		// a trainer's fight: their face in the banner
+		await draw(`v.fight.who = 'Gym Leader Brock (Rock)';`);
+		const who = await page.evaluate(() => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face'), ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { text: w.textContent, face: f && f.getAttribute('aria-label'), file: f && f.style.backgroundImage, fits: wr.left >= ar.left && wr.right <= ar.right, h: f && f.offsetHeight }; });
+		A(who.text === 'Gym Leader Brock (Rock)' && who.face === 'Brock' && /brock\.png/.test(who.file) && who.fits && who.h >= 24, `[${name}] in Brock's Gym the banner shows his face beside his name, and still fits`, who);
+		await shot('6_gym');
+		await draw(`v.fight.who = 'Gym Leader Zed (Rock)';`);
+		A(await page.evaluate(() => !document.querySelector('.ps-who .ps-face') && document.querySelector('.ps-arena .ps-who').textContent === 'Gym Leader Zed (Rock)'), `[${name}] a leader the game has no sprite of has a banner with no face`);
+
+		// "reduce motion": a status is worn still, no bits fly
+		await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+		await draw('');
+		await draw(FOE + `foe.conds = { burn: 2 }; foe.hp -= 6; me.energy -= 1; v.combat.log.push(me.name + ' plays Vine Whip.'); v.combat.field.hazards = { you: {}, foe: { stealthrock: 1 } };`);
+		A(await page.evaluate(() => { const s = document.querySelector('.ps-unit.side-foe .ps-st'), b = document.querySelector('.ps-mbit'), rk = document.querySelector('.hz-rock'); return !!s && [s, ...s.querySelectorAll('*')].every((e) => getComputedStyle(e).animationName === 'none') && (!b || getComputedStyle(b).display === 'none') && getComputedStyle(rk).animationName === 'none' && s.querySelectorAll('.st-flame').length === 3; }), `[${name}] with "reduce motion" the flames are still worn but nothing flickers, flies or bobs`);
+		await page.emulateMediaFeatures([]);
+
+		// the campaign won: its last words
+		await draw(`v.phase = 'won'; v.combat = null; v.fight = null; v.act = 8; v.badges = 9;`);
+		const end = await page.evaluate(() => { const s = document.querySelector('.ps-story'); return s && { title: s.querySelector('.ps-storytitle').textContent, text: s.textContent, fits: s.getBoundingClientRect().right <= innerWidth && s.getBoundingClientRect().left >= 0 && document.documentElement.scrollWidth <= innerWidth + 1 }; });
+		A(!!end && end.title === 'Champion of Kanto' && end.text.includes(St.TALE.kanto.end) && end.fits, `[${name}] a campaign won ends with its last words`, end);
+		await shot('7_won');
+		await page.evaluate(() => window.__pokespire.redraw());
+		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
+		await page.close();
+	}
+} catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
+await browser.close();
+server.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

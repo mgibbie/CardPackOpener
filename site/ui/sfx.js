@@ -28,9 +28,11 @@
 //   sfx.win();                   'win'         a win jingle (a sound effect, not music)
 //   sfx.play(name, pitch, vol)   any name in sfx.NAMES (or a family 'coin' / 'crumple' / 'glass' / 'whoosh')
 //   sfx.enabled() / sfx.setEnabled(on) / sfx.unlocked()
+//   sfx.volume() / sfx.setVolume(0..1): how loud (1 by default: the kit's own level), kept on the device
 import { pick } from '../audioswap.js?guest=local';   // (guest=local: a visitor not signed in asks the server nothing)
 
 const KEY_SFX = 'micatro_sfx';
+const KEY_VOL = 'site_sfx_volume';
 const BASE = new URL('../../micatro/assets/sounds/', import.meta.url).href;
 const MASTER = 0.55;   // Micatro's master volume
 
@@ -53,7 +55,7 @@ function unlock() {
 	unlocked = true;
 	try {
 		ctx = new (window.AudioContext || window.webkitAudioContext)();
-		master = ctx.createGain(); master.gain.value = MASTER; master.connect(ctx.destination);
+		master = ctx.createGain(); master.gain.value = MASTER * volume(); master.connect(ctx.destination);
 		if (ctx.state === 'suspended') ctx.resume();
 	} catch { ctx = null; }
 	if (enabled()) for (const n of ['button', 'cancel', 'paper1']) load(n);   // the ones a first press wants at once
@@ -74,6 +76,9 @@ function load(name) {
 /** Sounds on? (Micatro's setting: anything but '0' is on.) */
 export function enabled() { return lsGet(KEY_SFX) !== '0'; }
 export function setEnabled(on) { lsPut(KEY_SFX, on ? '1' : '0'); }
+/** How loud, 0..1 (1 = the kit's own level; nothing stored, or nonsense stored, is 1). */
+export function volume() { const raw = lsGet(KEY_VOL), v = raw == null || raw === '' ? NaN : Number(raw); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }
+export function setVolume(v) { v = Number(v); v = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; lsPut(KEY_VOL, String(v)); if (master) master.gain.value = MASTER * v; return v; }
 
 /** play(name, pitch = 1, vol = 1): one of NAMES (or 'coin' / 'crumple' / 'glass' / 'whoosh' = its first). */
 export function play(name, pitch = 1, vol = 1) {
@@ -160,5 +165,5 @@ export function wire(root = document, opts = {}) {
 	return off;
 }
 
-export const sfx = { ...NAMED, play, wire, enabled, setEnabled, unlocked: () => unlocked, NAMES };
+export const sfx = { ...NAMED, play, wire, enabled, setEnabled, volume, setVolume, unlocked: () => unlocked, NAMES };
 export default sfx;
