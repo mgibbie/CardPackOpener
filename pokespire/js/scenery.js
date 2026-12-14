@@ -464,10 +464,10 @@ export class SceneLayer {
 	/** What lives BEHIND the far land (stars, clouds), painted on g at time t. (M0: the stage renderer paints these too.) */
 	lifeBehind(g, t) { const S = this.scene; for (const b of S.life) if (b.kind === 'stars' || b.kind === 'clouds') this.bit(g, b, t, S); }
 	/** What lives BETWEEN the middle land and the near (glints, embers, motes, torches, and a landmark's moving part at the middle layer's own drift). */
-	lifeBetween(g, t) {
+	lifeBetween(g, t, at = null) {   // (at: where the middle layer's left edge is; given by a renderer that moves its camera, not its layers)
 		const S = this.scene;
 		for (const b of S.life) if (b.kind === 'glints' || b.kind === 'embers' || b.kind === 'motes' || b.kind === 'torches') this.bit(g, b, t, S);
-		for (const b of S.life) if (b.kind === 'frames') { const dx = -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift); for (const [x, y, w, h, col] of b.frames[Math.floor(t / b.every) % b.frames.length]) { g.fillStyle = col; g.fillRect(x + dx, y, w, h); } }
+		for (const b of S.life) if (b.kind === 'frames') { const dx = at != null ? at : -MARGIN + Math.round(Math.sin(t * 0.05 + 0.6) * S.layers[1].drift); for (const [x, y, w, h, col] of b.frames[Math.floor(t / b.every) % b.frames.length]) { g.fillStyle = col; g.fillRect(x + dx, y, w, h); } }
 	}
 	/** One living bit at time t (in frames). */
 	bit(g, b, t, S) {

@@ -222,6 +222,32 @@ slowed processor in a test browser. They leave a wide margin, but they are not a
 
 Nothing in M0 can be seen. The first stage with something to look at is the slice (M1, M2, M3 on the forest).
 
+**M1, a world with depth, on the forest (2026-12-14, on "Start building M1").** `pokespire/js/stage3d.js`,
+`overworld/tests/pokespire_depth_test.mjs`. The slice's first third: the forest only (`DEPTH_LANDS`).
+
+- The forest's scene is a space a camera looks into. The ground runs away to the horizon, and its flecks are fixed to
+  it, so they close up with distance.
+- The far land, the middle land with the landmark, and the near tufts stand on that ground at real distances, each
+  drawn the size it always was.
+- The camera sways slowly about the spot **your** Pokémon stands on. The page tells the scene which row its feet are
+  on, so this holds on a phone's layout as well as a wide one. That ground stays put on the screen; the far land
+  slides 2 pixels each way, the middle land a little less, and what is nearer than your Pokémon the other way.
+- Soft focus: the far land is blurred a little and hazed toward the sky, the near tufts blurred more, and a band of
+  haze lies on the horizon. All done once when the scene is painted, so it costs nothing per frame.
+- The sky and its clouds are at no distance and hold still.
+- Cost: 8 draw calls; a steady frame still well under a millisecond on built-in graphics.
+
+Not done, and why it matters for judging the slice:
+- **The Pokémon, their platforms and the cards are not in the space yet.** They are still drawn by the page on top
+  of it, so they do not sway or soften with it. Your Pokémon's ground is the camera's pivot so its feet stay planted;
+  the enemy's stand at a slightly different distance and the ground under it drifts by about a pixel. M3 puts the
+  Pokémon into the space.
+- On a phone the enemy stands above the horizon, on its platform in the sky, as it did before. That layout was not
+  made for a ground that runs back; it needs its own look in M3.
+- No light yet (M2): the depth is shown by sliding and softness only.
+- The sway is the only camera move (M4).
+- Not measured on a real phone.
+
 ## 8. What this cannot do
 
 - **It will not look like a big-budget 3D PS5 game.** No 3D Pokémon models, no realistic materials. The honest target
