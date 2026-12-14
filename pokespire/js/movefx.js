@@ -95,3 +95,65 @@ export function weatherHTML(weather, seed = '') {
 	const turns = Number.isFinite(weather.turns) ? ` <span class="ps-wturns">${weather.turns | 0}</span>` : '';
 	return `<div class="ps-weather w-${w}" data-w="${w}" aria-hidden="true">${bits}</div><div class="ps-wplate w-${w}">${W.icon} ${W.name}${turns}</div>`;
 }
+
+// ---------------------------------------------------------------- the terrain on the arena's floor (stage 8)
+export const TERRAIN = {
+	electric: { name: 'Electric Terrain', icon: '⚡', col: '#f7d02c' },
+	grassy: { name: 'Grassy Terrain', icon: '🌿', col: '#7ac74c' },
+	misty: { name: 'Misty Terrain', icon: '🌫️', col: '#f0a8d0' },
+	psychic: { name: 'Psychic Terrain', icon: '🔮', col: '#c77dff' },
+};
+const fx1 = (n) => (Math.round(n * 10) / 10).toString();
+const TERRAIN_DRAW = {
+	// sparks: short zigzags running along the ground
+	electric: (r, c) => { let o = ''; for (let i = 0; i < 11; i++) { let x = r() * 380, y = 22 + r() * 70, d = 'M' + fx1(x) + ' ' + fx1(y); for (let k = 0; k < 4; k++) { x += 6 + r() * 9; y += (k % 2 ? -1 : 1) * (5 + r() * 7); d += 'L' + fx1(x) + ' ' + fx1(y); } o += '<path d="' + d + '" fill="none" stroke="' + (i % 3 ? c : '#fffbe0') + '" stroke-width="' + (i % 3 ? 1.6 : 1.1) + '" stroke-linecap="round" stroke-linejoin="round"/>'; } return o; },
+	// grass: tufts of blades, taller toward the front
+	grassy: (r, c) => { let o = ''; for (let i = 0; i < 46; i++) { const x = r() * 400, y = 24 + r() * 76, hgt = 5 + (y / 100) * 11, lean = (r() - 0.5) * 7; o += '<path d="M' + fx1(x) + ' ' + fx1(y) + 'q' + fx1(lean * 0.3) + ' ' + fx1(-hgt * 0.6) + ' ' + fx1(lean) + ' ' + fx1(-hgt) + '" fill="none" stroke="' + (i % 4 ? c : '#d7f5a8') + '" stroke-width="1.7" stroke-linecap="round"/>'; } return o; },
+	// mist: soft banks lying low
+	misty: (r, c) => { let o = ''; for (let i = 0; i < 12; i++) o += '<ellipse cx="' + fx1(r() * 400) + '" cy="' + fx1(34 + r() * 60) + '" rx="' + fx1(34 + r() * 50) + '" ry="' + fx1(5 + r() * 7) + '" fill="' + (i % 3 ? c : '#fff') + '" opacity="' + fx1(0.25 + r() * 0.3) + '"/>'; return o; },
+	// a strange floor: rings spreading from the middle, and motes
+	psychic: (r, c) => { let o = ''; for (let i = 1; i <= 6; i++) o += '<ellipse cx="200" cy="62" rx="' + (i * 34) + '" ry="' + fx1(i * 7.5) + '" fill="none" stroke="' + (i % 2 ? c : '#ffd6f5') + '" stroke-width="1.6" opacity="' + fx1(0.85 - i * 0.09) + '"/>'; for (let i = 0; i < 14; i++) o += '<circle cx="' + fx1(r() * 400) + '" cy="' + fx1(20 + r() * 76) + '" r="' + fx1(0.8 + r() * 1.4) + '" fill="#fff" opacity=".8"/>'; return o; },
+};
+/**
+ * The terrain drawn on the arena's floor (a band along its foot, behind the Pokemon), and a plate naming it with the turns
+ * it has left. '' with no terrain. Placed from the seed, so a frame redrawn looks the same.
+ */
+export function terrainHTML(terrain, seed = '') {
+	const t = terrain && TERRAIN[terrain.t] ? terrain.t : null;
+	if (!t) return '';
+	const T = TERRAIN[t], r = rng(t + ':' + seed);
+	const turns = Number.isFinite(terrain.turns) ? ' <span class="ps-wturns">' + (terrain.turns | 0) + '</span>' : '';
+	return '<div class="ps-terrain t-' + t + '" data-t="' + t + '" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none">' + TERRAIN_DRAW[t](r, T.col) + '</svg></div>'
+		+ '<div class="ps-tplate t-' + t + '">' + T.icon + ' ' + T.name + turns + '</div>';
+}
+
+// ---------------------------------------------------------------- the sound of a move (stage 8)
+// No new sound files: each effect plays one of the site's own kit sounds (site/ui/sfx.js NAMES, the sounds every button of
+// the site already uses), at a pitch of its own. A figure's sound is { n: the kit's sound, p: pitch, v: volume }; a move's
+// TYPE shifts the pitch a little (a Fire beam does not sound like an Ice one). Sound only: a fight plays the same with it off.
+export const SOUND = Object.freeze({
+	// shots
+	beam: { n: 'whoosh', p: 1.5, v: 0.55 }, orb: { n: 'holo1', p: 1.2, v: 0.5 }, bullet: { n: 'whoosh1', p: 1.6, v: 0.5 }, flame: { n: 'whoosh2', p: 0.9, v: 0.6 }, drop: { n: 'whoosh1', p: 1.1, v: 0.5 },
+	shard: { n: 'glass1', p: 1.4, v: 0.4 }, sting: { n: 'slice1', p: 1.5, v: 0.45 }, wisp: { n: 'holo1', p: 0.7, v: 0.45 }, streak: { n: 'whoosh1', p: 1.3, v: 0.5 }, wind: { n: 'whoosh2', p: 1.2, v: 0.55 },
+	sound: { n: 'gong', p: 1.6, v: 0.35 }, leafstorm: { n: 'paper1', p: 1.2, v: 0.6 },
+	// falls
+	bolt: { n: 'glass3', p: 0.8, v: 0.5 }, boulder: { n: 'explosion1', p: 0.9, v: 0.35 }, starfall: { n: 'polychrome1', p: 1.3, v: 0.45 },
+	// strikes
+	fist: { n: 'multhit2', p: 0.8, v: 0.6 }, fangs: { n: 'crumple1', p: 1.3, v: 0.6 }, slash: { n: 'slice1', p: 1, v: 0.55 }, impact: { n: 'multhit1', p: 0.9, v: 0.55 }, burst: { n: 'explosion1', p: 1.4, v: 0.3 },
+	skull: { n: 'negative', p: 0.6, v: 0.5 }, eye: { n: 'tarot2', p: 0.8, v: 0.5 }, wave: { n: 'timpani', p: 0.7, v: 0.5 },
+	// on its user / on its target
+	shield: { n: 'foil1', p: 0.9, v: 0.5 }, heal: { n: 'highlight2', p: 1.2, v: 0.5 }, up: { n: 'chips2', p: 1.3, v: 0.5 }, aura: { n: 'gold_seal', p: 1, v: 0.45 }, cards: { n: 'cardFan2', p: 1, v: 0.55 },
+	down: { n: 'negative', p: 1.2, v: 0.4 }, spiral: { n: 'tarot1', p: 1.1, v: 0.5 }, spikes: { n: 'glass2', p: 0.8, v: 0.4 },
+	// the weather starting, a terrain starting
+	sun: { n: 'gold_seal', p: 1.4, v: 0.45 }, rain: { n: 'paper1', p: 0.7, v: 0.6 }, snow: { n: 'glass4', p: 1.5, v: 0.35 }, sand: { n: 'whoosh2', p: 0.6, v: 0.6 }, terrain: { n: 'holo1', p: 0.9, v: 0.5 },
+	// what happens to a Pokemon with no move to show for it
+	hurt: { n: 'multhit1', p: 1.3, v: 0.35 }, block: { n: 'foil2', p: 1.1, v: 0.4 }, mend: { n: 'highlight1', p: 1.3, v: 0.4 }, faint: { n: 'timpani', p: 0.5, v: 0.55 },
+});
+/** How a move's type bends its sound's pitch (a factor). */
+export const TYPE_PITCH = Object.freeze({ Normal: 1, Fire: 0.92, Water: 1.04, Grass: 1.08, Electric: 1.22, Ice: 1.3, Fighting: 0.86, Poison: 0.9, Ground: 0.78, Flying: 1.16, Psychic: 1.12, Bug: 1.2, Rock: 0.74, Ghost: 0.82, Dragon: 0.8, Dark: 0.84, Steel: 1.26, Fairy: 1.34 });
+/** The sound for a figure (or 'hurt' | 'block' | 'mend' | 'faint' | 'terrain'), in a move's type: { name, pitch, vol } or null. */
+export function soundOf(key, type) {
+	const s = SOUND[key];
+	if (!s) return null;
+	return { name: s.n, pitch: +(s.p * (TYPE_PITCH[type] || 1)).toFixed(3), vol: s.v };
+}

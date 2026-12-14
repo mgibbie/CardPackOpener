@@ -80,10 +80,30 @@
 .ps-wplate .ps-wturns { display: inline-block; min-width: 22px; text-align: center; background: rgba(255, 255, 255, .2); border-radius: 8px; margin-left: 4px; }
 .ps-wplate.w-sun { border-color: #ffd34a; } .ps-wplate.w-rain { border-color: #6fb4ff; } .ps-wplate.w-hail, .ps-wplate.w-snow { border-color: #c9efff; } .ps-wplate.w-sand { border-color: #e2c27a; }
 
+/* ---- the terrain: a band along the arena's foot, behind the Pokemon (it fades in from above, so the land shows through) */
+.ps-terrain { position: absolute; left: 0; right: 0; bottom: 0; height: 44%; pointer-events: none; z-index: 0; overflow: hidden;
+	-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%); mask-image: linear-gradient(180deg, transparent 0%, #000 38%); }
+.ps-terrain svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ps-terrain.t-electric { background: linear-gradient(180deg, rgba(247, 208, 44, .12), rgba(247, 208, 44, .5)); }
+.ps-terrain.t-electric svg { animation: tr-spark .5s steps(2, end) infinite; }
+@keyframes tr-spark { 50% { opacity: .45; transform: translateX(3px); } }
+.ps-terrain.t-grassy { background: linear-gradient(180deg, rgba(90, 190, 70, .12), rgba(60, 160, 50, .55)); }
+.ps-terrain.t-grassy svg { transform-origin: 50% 100%; animation: tr-sway 3.2s ease-in-out infinite; }
+@keyframes tr-sway { 50% { transform: skewX(4deg); } }
+.ps-terrain.t-misty { background: linear-gradient(180deg, rgba(240, 168, 208, .14), rgba(240, 168, 208, .55)); }
+.ps-terrain.t-misty svg { animation: tr-drift 7s ease-in-out infinite; }
+@keyframes tr-drift { 50% { transform: translateX(18px); opacity: .75; } }
+.ps-terrain.t-psychic { background: linear-gradient(180deg, rgba(160, 90, 230, .14), rgba(160, 90, 230, .55)); }
+.ps-terrain.t-psychic svg { transform-origin: 50% 62%; animation: tr-pulse 2.6s ease-in-out infinite; }
+@keyframes tr-pulse { 50% { transform: scale(1.06); opacity: .7; } }
+.ps-tplate { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 2; background: rgba(10, 14, 18, .72); border-radius: 10px; padding: 2px 12px; font-size: 18px; color: #fff; white-space: nowrap; border: 2px solid rgba(255, 255, 255, .35); }
+.ps-arena.has-weather .ps-tplate { top: 76px; }   /* (weather too: the terrain's plate sits under the weather's) */
+.ps-tplate.t-electric { border-color: #f7d02c; } .ps-tplate.t-grassy { border-color: #7ac74c; } .ps-tplate.t-misty { border-color: #f0a8d0; } .ps-tplate.t-psychic { border-color: #c77dff; }
+
 /* less motion asked for: an effect shows still for a moment, the weather keeps its tint and plate but nothing moves */
 @media (prefers-reduced-motion: reduce) {
 	.ps-mfx, .ps-mfx * { animation: mf-still .6s linear both !important; }
-	.ps-weather, .ps-weather i { animation: none !important; }
+	.ps-weather, .ps-weather i, .ps-terrain svg { animation: none !important; }
 	.ps-weather.w-rain i, .ps-weather.w-hail i, .ps-weather.w-snow i, .ps-weather.w-sand i { display: none; }
 }
 @keyframes mf-still { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
