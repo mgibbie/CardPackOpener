@@ -74,48 +74,40 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 	}
 	A(bad.length === 0 && notIn.length === 0, 'every face is a sprite sheet the game already has (the people of its overworld: 16 x 32 frames), of someone in that campaign', { bad, notIn });
 	const whole = (id) => { const C = CAMPAIGNS[id]; return [...C.gyms.map((g) => g.name), ...C.e4.map((e) => e.name), C.champion.name].every((n) => St.faceOf(id, n)); };
-	A(['kanto', 'johto', 'hoenn', 'sinnoh'].every(whole), 'Kanto, Johto, Hoenn and Sinnoh have every Gym Leader, Elite Four member and Champion');
+	A(CAMPAIGN_IDS.length === 9 && CAMPAIGN_IDS.every(whole), 'all 9 campaigns have every Gym Leader, Elite Four member and Champion');
 	{
 		const side = (id) => { const C = CAMPAIGNS[id]; return [C.rival.name, C.villain.name, C.villain.boss.name].filter((n) => !St.faceOf(id, n)); };
-		A(side('kanto').length === 0 && side('hoenn').length === 0 && side('sinnoh').length === 0 && side('johto').join() === 'Archer', 'and their rival, villain team and its boss (Johto\'s Archer is the one the games have no overworld sprite of)', ['kanto', 'johto', 'hoenn', 'sinnoh'].map(side));
+		A(CAMPAIGN_IDS.every((id) => side(id).length === 0), 'and their rival, villain team and its boss', CAMPAIGN_IDS.map(side));
 		const gen = fs.readdirSync(path.join(ROOT, 'pokespire/faces')).filter((n) => n.endsWith('.png')), used = new Set(Object.values(St.FACES).flatMap((F) => Object.values(F)).filter((p) => p.startsWith('/pokespire/faces/')).map((p) => p.split('/').pop()));
-		A(gen.length === 46 && gen.filter((n) => /^unova_/.test(n)).length === 16 && gen.every((n) => used.has(n)) && used.size === gen.length && gen.every((n) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/faces', n)); return b.readUInt32BE(16) === 16 && b.readUInt32BE(20) === 32 && b.length < 1200; }), 'the 46 faces made for Pokespire (30 cut by tools/pokespire_gen_faces.py, Unova\'s 16 drawn by tools/pokespire_gen_trainers.py) are each one 16 x 32 frame, and each is used', gen.filter((n) => !used.has(n)));
+		A(gen.length === 107 && gen.filter((n) => /^(unova|kalos|alola|galar|paldea)_|^johto_archer/.test(n)).length === 77 && gen.every((n) => used.has(n)) && used.size === gen.length && gen.every((n) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/faces', n)); return b.readUInt32BE(16) === 16 && b.readUInt32BE(20) === 32 && b.length < 1200; }), 'the 107 faces made for Pokespire (30 cut by tools/pokespire_gen_faces.py, 77 drawn by tools/pokespire_gen_trainers.py) are each one 16 x 32 frame, and each is used', gen.filter((n) => !used.has(n)));
 	}
-	A(St.faceOf('kalos', 'Viola') === '' && St.faceHTML('zzz', 'Elesa') === '' && St.faceHTML('unova', 'Nobody') === '' && St.faceHTML(null, 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '' && St.faceOf('johto', 'Archer') === '', 'a trainer the game has no sprite of has no sprite here either (nothing is drawn in their place), and a random region\'s people have none');
-	// ---- stand-ins (owner, 2026-12-14: "The trainers all need their own sprite not the Pokemon leading their team";
-	//      asked where from: "Existing generic sprites"): a trainer class the overworld already has, never a Pokémon
+	A(St.faceOf('kalos', 'Nobody') === '' && St.faceHTML('zzz', 'Elesa') === '' && St.faceHTML('unova', 'Nobody') === '' && St.faceHTML(null, 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '' && St.faceOf('johto', 'Elesa') === '', 'a trainer the game has no sprite of has no sprite here either (nothing is drawn in their place), and a random region\'s people have none');
+	// ---- everyone is a PERSON of their own (owner, 2026-12-14: "The trainers all need their own sprite not the Pokemon
+	//      leading their team"; then "do the rest of the regions" for figures drawn here). No stand-in is left in use.
 	{
 		const { SPECIES } = await import('../../pokespire/js/species.js');
-		const none = [], wrong = [], badFile = [], extra = [];
+		const none = [], wrong = [];
 		for (const id of CAMPAIGN_IDS) {
-			const C = CAMPAIGNS[id], S = St.STANDINS[id] || {};
+			const C = CAMPAIGNS[id];
 			const names = [...new Set([...C.gyms, ...C.e4, C.champion, C.villain.boss, C.rival].map((p) => p.name).concat([C.villain.name]))];
-			for (const nm of Object.keys(S)) if (!names.includes(nm) || St.faceOf(id, nm)) extra.push(id + ':' + nm);
-			if (new Set(Object.values(S)).size !== Object.values(S).length) wrong.push(id + ': two share one sprite');
+			const files = names.map((nm) => St.faceOf(id, nm));
+			if (new Set(files).size !== files.length) wrong.push(id + ': two share one sprite');
 			for (const nm of names) {
-				const h = St.faceHTML(id, nm), own = St.faceOf(id, nm), g = St.standInOf(id, nm);
-				if (!h) { none.push(id + ':' + nm); continue; }
-				if (/ps-ace|data-ace|\/pokemon\//.test(h)) wrong.push(id + ':' + nm + ' is a Pokémon');
-				if (!!own === !!g) wrong.push(id + ':' + nm);
-				if (own) { if (/ps-standin/.test(h) || !h.includes(own)) wrong.push(id + ':' + nm); continue; }
-				if (!h.includes('ps-standin') || !h.includes("url('" + g + "')") || !h.includes('aria-label="' + nm + '"')) wrong.push(id + ':' + nm);
-				const file = path.join(ROOT, g);
-				if (!/^\/overworld\/data\/people\/[a-z0-9_]+\.png$/.test(g) || !fs.existsSync(file)) { badFile.push(g); continue; }
-				const buf = fs.readFileSync(file);
-				if (buf.readUInt32BE(20) !== 32 || buf.readUInt32BE(16) % 16 !== 0 || !(buf[25] === 6 || buf[25] === 4 || buf.includes('tRNS'))) badFile.push(g);
+				const h = St.faceHTML(id, nm), own = St.faceOf(id, nm);
+				if (!h || !own) { none.push(id + ':' + nm); continue; }
+				if (/ps-ace|ps-standin|data-ace|\/pokemon\//.test(h) || !h.includes("url('" + own + "')") || !h.includes('aria-label="' + nm.replace(/&/g, '&amp;') + '"')) wrong.push(id + ':' + nm);
 			}
 		}
-		const all = Object.values(St.STANDINS).flatMap((S) => Object.values(S)), own = new Set(Object.values(St.FACES).flatMap((F) => Object.values(F)));
-		A(none.length === 0 && wrong.length === 0 && badFile.length === 0 && extra.length === 0, 'everyone in all 9 campaigns is shown by a PERSON: the game\'s sprite of them, or (with none) a trainer class the overworld already has (a 16 x 32 sheet, clear behind), under their own name; nobody is shown by a Pokémon', { none, wrong, badFile, extra });
-		A(all.length === 61 && all.every((p) => p === '/overworld/data/people/rocket_m.png' || !own.has(p)) && Object.keys(St.STANDINS).join() === 'johto,kalos,alola,galar,paldea' && Object.keys(St.STANDINS.johto).join() === 'Archer', '61 stand-ins: the four regions with no sprites of their people yet, and Johto\'s Archer; none wears a named character\'s sprite (Archer wears a Rocket grunt\'s)', all.filter((p) => own.has(p)));
-		A(/cameraman\.png/.test(St.standInOf('kalos', 'Viola')) && /sinnoh_skier_m\.png/.test(St.standInOf('paldea', 'Grusha')) && /battle_girl\.png/.test(St.faceHTML('kalos', 'Korrina')) && /unova_elesa\.png/.test(St.faceHTML('unova', 'Elesa')) && St.standInOf('unova', 'Elesa') === '' && St.standInOf('kanto', 'Brock') === '' && St.standInOf('kalos', 'constructor') === '' && St.standInOf(null, 'Viola') === '' && St.standInOf('kalos', 'Nobody') === '' && !/ps-standin/.test(St.faceHTML('kanto', 'Brock')), 'Viola the photographer wears the cameraman, Grusha a skier; Elesa has a figure of her own now; Brock is still Brock');
-		// (the ace is the last resort, for a trainer with neither: owner, 2026-12-14, "Keep the ace Pokémon")
-		const keep = St.STANDINS.kalos.Clemont;
-		delete St.STANDINS.kalos.Clemont;
-		let h = '';
-		try { h = St.faceHTML('kalos', 'Clemont'); } finally { St.STANDINS.kalos.Clemont = keep; }
-		const lead = CAMPAIGNS.kalos.gyms.find((g) => g.name === 'Clemont').team[0];
-		A(/ps-ace/.test(h) && h.includes('aria-label="Clemont: ' + SPECIES[lead].n + '"') && h.includes('data-ace="' + lead + '"') && h.includes('/overworld/data/pokemon/' + SPECIES[lead].p) && fs.existsSync(path.join(ROOT, 'overworld/data/pokemon', SPECIES[lead].p)) && St.aceOf('unova', 'Elesa') === 'zebstrika' && St.aceOf('galar', 'Leon') === 'dragapult' && St.aceOf('paldea', 'Team Star') === 'shroodle' && St.aceOf('johto', 'Archer') === 'houndoom' && St.aceOf('unova', 'Nobody') === '' && St.aceOf(null, 'Elesa') === '' && /super_nerd\.png/.test(St.faceHTML('kalos', 'Clemont')), 'a trainer with no sprite and no stand-in would still be shown by the Pokémon that leads their team, named beside theirs');
+		A(none.length === 0 && wrong.length === 0, 'everyone in all 9 campaigns is shown by a sprite of their OWN, under their own name: nobody by a Pokémon, nobody by a borrowed trainer class, no two in a campaign by the same one', { none, wrong });
+		A(Object.values(St.STANDINS).every((S) => Object.keys(S).length === 0) && /unova_elesa\.png/.test(St.faceHTML('unova', 'Elesa')) && /kalos_viola\.png/.test(St.faceHTML('kalos', 'Viola')) && /paldea_star\.png/.test(St.faceHTML('paldea', 'Team Star')) && /galar_rose\.png/.test(St.faceHTML('galar', 'Chairman Rose')) && /johto_archer\.png/.test(St.faceHTML('johto', 'Archer')) && St.standInOf('kalos', 'Viola') === '' && St.standInOf(null, 'Viola') === '' && St.standInOf('kalos', 'constructor') === '', 'no stand-in is left in use: Elesa, Viola, Team Star, Chairman Rose and Archer each find their own figure');
+		// (the fallbacks still work for a trainer added later with no sprite: a stand-in, then the ace: owner, 2026-12-14)
+		const keep = St.FACES.kalos.Clemont, lead = CAMPAIGNS.kalos.gyms.find((g) => g.name === 'Clemont').team[0];
+		let hs = '', ha = '';
+		delete St.FACES.kalos.Clemont;
+		St.STANDINS.kalos = { Clemont: '/overworld/data/people/super_nerd.png' };
+		try { hs = St.faceHTML('kalos', 'Clemont'); delete St.STANDINS.kalos; ha = St.faceHTML('kalos', 'Clemont'); } finally { delete St.STANDINS.kalos; St.FACES.kalos.Clemont = keep; }
+		A(/ps-standin/.test(hs) && /super_nerd\.png/.test(hs) && /aria-label="Clemont"/.test(hs) && !/ps-ace/.test(hs), 'a trainer with no sprite of their own would wear a stand-in the overworld has, under their own name');
+		A(/ps-ace/.test(ha) && ha.includes('aria-label="Clemont: ' + SPECIES[lead].n + '"') && ha.includes('data-ace="' + lead + '"') && ha.includes('/overworld/data/pokemon/' + SPECIES[lead].p) && fs.existsSync(path.join(ROOT, 'overworld/data/pokemon', SPECIES[lead].p)) && St.aceOf('unova', 'Elesa') === 'zebstrika' && St.aceOf('galar', 'Leon') === 'dragapult' && St.aceOf('paldea', 'Team Star') === 'shroodle' && St.aceOf('johto', 'Archer') === 'houndoom' && St.aceOf('unova', 'Nobody') === '' && St.aceOf(null, 'Elesa') === '' && /kalos_clemont\.png/.test(St.faceHTML('kalos', 'Clemont')), 'and with no stand-in either, would be shown by the Pokémon that leads their team, named beside theirs (Clemont has his own figure again after)');
 	}
 	A(/background-image:url\('\/overworld\/data\/people\/brock\.png'\)/.test(St.faceHTML('kanto', 'Brock')) && /aria-label="Brock"/.test(St.faceHTML('kanto', 'Brock')) && /lt_surge\.png/.test(St.faceHTML('kanto', 'Lt. Surge')) && /sinnoh_wake\.png/.test(St.faceHTML('sinnoh', 'Crasher Wake')), 'a face is that sheet, named for a screen reader (Lt. Surge and Crasher Wake find theirs)');
 	const whos = [['Gym Leader Brock (Rock)', 'Brock'], ['Lance of the Elite Four (Dragon)', 'Lance'], ['Champion Blue', 'Blue'], ['Blue, your rival', 'Blue'], ['Team Rocket grunts', 'Team Rocket'], ['Giovanni of Team Rocket', 'Giovanni'], ['', ''], ['A wild Pidgey', '']];
@@ -281,10 +273,10 @@ try {
 		const who = await page.evaluate(() => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face'), ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { text: w.textContent, face: f && f.getAttribute('aria-label'), file: f && f.style.backgroundImage, fits: wr.left >= ar.left && wr.right <= ar.right, h: f && f.offsetHeight }; });
 		A(who.text === 'Gym Leader Brock (Rock)' && who.face === 'Brock' && /brock\.png/.test(who.file) && who.fits && who.h >= 24, `[${name}] in Brock's Gym the banner shows his face beside his name, and still fits`, who);
 		await shot('6_gym');
-		// a region the games here have no sprites of: a trainer class stands in, never the Pokémon
+		// the newer regions: each trainer's own figure, drawn for Pokespire
 		await draw(`v.campaign = 'kalos'; v.fight.who = 'Gym Leader Viola (Bug)';`);
-		const sin = await page.evaluate(() => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face'); if (!f) return null; const ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { label: f.getAttribute('aria-label'), cls: f.className, file: f.style.backgroundImage, tall: f.offsetHeight === 2 * f.offsetWidth && f.offsetHeight >= 24, fits: wr.left >= ar.left && wr.right <= ar.right, text: w.textContent }; });
-		A(!!sin && sin.label === 'Viola' && /ps-standin/.test(sin.cls) && !/ps-ace/.test(sin.cls) && /cameraman\.png/.test(sin.file) && sin.tall && sin.fits && sin.text === 'Gym Leader Viola (Bug)', `[${name}] in Kalos, Viola's banner shows a person standing in for her (not her Pokémon) and still fits`, sin);
+		const own = await page.evaluate(async () => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face'); if (!f) return null; const u = (/url\("?([^")]+)"?\)/.exec(getComputedStyle(f).backgroundImage) || [])[1]; const img = await new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = u; }); const ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { label: f.getAttribute('aria-label'), cls: f.className, file: u, img, tall: f.offsetHeight === 2 * f.offsetWidth && f.offsetHeight >= 24, fits: wr.left >= ar.left && wr.right <= ar.right, text: w.textContent }; });
+		A(!!own && own.label === 'Viola' && !/ps-standin|ps-ace/.test(own.cls) && /\/pokespire\/faces\/kalos_viola\.png$/.test(own.file) && !!own.img && own.img[0] === 16 && own.img[1] === 32 && own.tall && own.fits && own.text === 'Gym Leader Viola (Bug)', `[${name}] in Kalos, Viola's banner shows her own figure (it loads: one 16 x 32 frame) and still fits`, own);
 		await draw(`v.campaign = 'unova'; v.fight.who = 'Gym Leader Elesa (Electric)';`);
 		A(await page.evaluate(() => { const f = document.querySelector('.ps-arena .ps-who .ps-face'); return !!f && f.getAttribute('aria-label') === 'Elesa' && /unova_elesa\.png/.test(f.style.backgroundImage) && !/ps-standin|ps-ace/.test(f.className); }), `[${name}] in Unova, Elesa's banner shows her own figure`);
 		await shot('6_standin');

@@ -17,11 +17,15 @@ const f = (region, ...names) => Object.fromEntries(names.map((n) => [n, F + regi
 export const FACES = {
 	kanto: { ...d('Brock', 'Misty', 'Lt. Surge', 'Erika', 'Koga', 'Sabrina', 'Blaine', 'Giovanni', 'Lorelei', 'Bruno', 'Agatha', 'Lance', 'Blue'), 'Team Rocket': D + 'rocket_m.png' },
 	// (Johto's are Crystal's own people: half the height of the others, each at the foot of its frame)
-	johto: { ...f('johto', 'Falkner', 'Bugsy', 'Whitney', 'Morty', 'Chuck', 'Jasmine', 'Pryce', 'Clair', 'Will', 'Koga', 'Bruno', 'Karen', 'Lance'), Silver: F + 'johto_rival.png', 'Team Rocket': F + 'johto_rocket.png' },
+	johto: { ...f('johto', 'Falkner', 'Bugsy', 'Whitney', 'Morty', 'Chuck', 'Jasmine', 'Pryce', 'Clair', 'Will', 'Koga', 'Bruno', 'Karen', 'Lance'), Silver: F + 'johto_rival.png', 'Team Rocket': F + 'johto_rocket.png', Archer: F + 'johto_archer.png' },
 	hoenn: { ...f('hoenn', 'Roxanne', 'Brawly', 'Wattson', 'Flannery', 'Norman', 'Winona', 'Wallace', 'Steven', 'Sidney', 'Phoebe', 'Glacia', 'Drake', 'Archie'), 'Tate & Liza': F + 'hoenn_tate.png', 'Team Aqua': F + 'hoenn_aqua_member_m.png', May: D + 'rs_may.png' },
-	// (Unova's are OUR OWN figures, drawn by tools/pokespire_gen_trainers.py for each trainer's job and type: new
+	// (Unova's, Kalos's, Alola's, Galar's and Paldea's, and Johto's Archer, are OUR OWN figures, drawn by tools/pokespire_gen_trainers.py for each trainer's job and type: new
 	//  characters under the trainers' names, none a likeness of the games' character of that name)
 	unova: { ...f('unova', 'Cilan', 'Lenora', 'Burgh', 'Elesa', 'Clay', 'Skyla', 'Brycen', 'Drayden', 'Shauntal', 'Marshal', 'Grimsley', 'Caitlin', 'Alder', 'Cheren', 'Ghetsis'), 'Team Plasma': F + 'unova_plasma.png' },
+	kalos: { ...f('kalos', 'Viola', 'Grant', 'Korrina', 'Ramos', 'Clemont', 'Valerie', 'Olympia', 'Wulfric', 'Malva', 'Siebold', 'Wikstrom', 'Drasna', 'Diantha', 'Shauna', 'Lysandre'), 'Team Flare': F + 'kalos_flare.png' },
+	alola: { ...f('alola', 'Ilima', 'Hala', 'Lana', 'Kiawe', 'Mallow', 'Olivia', 'Sophocles', 'Acerola', 'Kahili', 'Kukui', 'Hau', 'Guzma'), 'Team Skull': F + 'alola_skull.png' },
+	galar: { ...f('galar', 'Milo', 'Nessa', 'Kabu', 'Bea', 'Opal', 'Melony', 'Piers', 'Raihan', 'Marnie', 'Bede', 'Gordie', 'Allister', 'Leon', 'Hop'), 'Macro Cosmos': F + 'galar_macro.png', 'Chairman Rose': F + 'galar_rose.png' },
+	paldea: { ...f('paldea', 'Katy', 'Brassius', 'Iono', 'Kofu', 'Larry', 'Ryme', 'Tulip', 'Grusha', 'Rika', 'Poppy', 'Hassel', 'Geeta', 'Nemona', 'Penny'), 'Team Star': F + 'paldea_star.png' },
 	sinnoh: { ...s('Roark', 'Gardenia', 'Maylene', 'Fantina', 'Byron', 'Candice', 'Volkner', 'Aaron', 'Bertha', 'Flint', 'Lucian', 'Cynthia', 'Barry', 'Cyrus'), 'Crasher Wake': D + 'sinnoh_wake.png', 'Team Galactic': D + 'sinnoh_galaxy_grunt_m.png' },
 };
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,11 +38,6 @@ export function faceOf(campaign, name) { const F = campaign && FACES[campaign]; 
  * a skier for an Ice leader. Nobody is drawn, and none is a likeness. Real sprites, once supplied, go in FACES and win.
  */
 export const STANDINS = {
-	johto: { Archer: D + 'rocket_m.png' },
-	kalos: { Viola: D + 'cameraman.png', Grant: D + 'sinnoh_cyclist_m.png', Korrina: D + 'battle_girl.png', Ramos: D + 'old_man_2.png', Clemont: D + 'super_nerd.png', Valerie: D + 'sinnoh_parasol_lady.png', Olympia: D + 'sinnoh_psychic_f.png', Wulfric: D + 'fat_man.png', Malva: D + 'woman_2.png', Siebold: D + 'chef.png', Wikstrom: D + 'sinnoh_collector.png', Drasna: D + 'old_woman.png', Diantha: D + 'sinnoh_socialite.png', Shauna: D + 'lass.png', 'Team Flare': D + 'sinnoh_scientist_m.png', Lysandre: D + 'gentleman.png' },
-	alola: { Ilima: D + 'rich_boy.png', Hala: D + 'sinnoh_fat_man.png', Lana: D + 'swimmer_f_land.png', Kiawe: D + 'camper.png', Mallow: D + 'sinnoh_aroma_lady.png', Olivia: D + 'woman_3.png', Sophocles: D + 'gba_kid.png', Acerola: D + 'lass_frlg.png', Kahili: D + 'picnicker.png', Kukui: D + 'scientist.png', Hau: D + 'youngster.png', 'Team Skull': D + 'biker.png', Guzma: D + 'rocker.png' },
-	galar: { Milo: D + 'sinnoh_breeder_m.png', Nessa: D + 'sinnoh_beauty.png', Kabu: D + 'balding_man.png', Bea: D + 'sinnoh_battle_girl.png', Opal: D + 'old_woman_frlg.png', Melony: D + 'sinnoh_skier_f.png', Piers: D + 'sinnoh_guitarist.png', Raihan: D + 'sinnoh_ranger_m.png', Marnie: D + 'sinnoh_lass.png', Bede: D + 'sinnoh_rich_boy.png', Gordie: D + 'sinnoh_pokefan_m.png', Allister: D + 'sinnoh_poke_kid.png', Leon: D + 'cooltrainer_m.png', Hop: D + 'boy.png', 'Macro Cosmos': D + 'clerk.png', 'Chairman Rose': D + 'gentleman_frlg.png' },
-	paldea: { Katy: D + 'sinnoh_waitress.png', Brassius: D + 'man.png', Iono: D + 'sinnoh_school_kid_f.png', Kofu: D + 'sailor.png', Larry: D + 'unused_man.png', Ryme: D + 'sinnoh_middle_aged_woman.png', Tulip: D + 'woman_1.png', Grusha: D + 'sinnoh_skier_m.png', Rika: D + 'cooltrainer_f.png', Poppy: D + 'sinnoh_little_girl.png', Hassel: D + 'gym_guy.png', Geeta: D + 'sinnoh_ace_trainer_f.png', Nemona: D + 'sinnoh_ranger_f.png', 'Team Star': D + 'camper_frlg.png', Penny: D + 'picnicker_frlg.png' },
 };
 /** The address of the generic sprite that stands in for a trainer with none of their own, or ''. */
 export function standInOf(campaign, name) { const S = campaign && STANDINS[campaign]; return (S && Object.prototype.hasOwnProperty.call(S, name) && S[name]) || ''; }
