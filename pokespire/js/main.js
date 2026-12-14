@@ -511,8 +511,10 @@ function feetRow(arena) {
 	return Math.round(((mine.getBoundingClientRect().bottom - a.top) / a.height) * Math.round(arena.clientHeight / 2));
 }
 const STAGE_ASKED = (() => { try { return new URLSearchParams(location.search).get('stage') || ''; } catch { return ''; } })();
+SCENE.soft = STAGE_ASKED === '3d';
 const STAGE_READY = STAGE_ASKED === 'classic' ? Promise.resolve(false) : new Promise((done) => { const go = () => SCENE.upgrade().then(done, () => done(false)); if (typeof requestIdleCallback === 'function') requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200); });
 if (STAGE_ASKED === 'classic') SCENE.why = 'asked for the 2D canvas (?stage=classic)';
+// (?stage=3d: the 3D picture even where the processor has to draw it. The tests of the 3D scene ask for it: the gate's machines have no graphics chip.)
 // The PLACE behind every screen that is not a fight (owner, 2026-12-14: "look for areas with the least amount of polish":
 // the menu, the starters, a Pokémon Center, a Mart, an event, tall grass, a reward and the end were a heading and buttons
 // on a flat colour). The land you are in is drawn behind them, dimmed: the same scene its fights are fought in.
@@ -1050,7 +1052,7 @@ window.__pokespire = {
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
 	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(),
 	// (M0: the stage renderer. stageReady resolves when the fight's scene has gone over to the chip, or could not.)
-	stageReady: () => STAGE_READY, stageUp: () => SCENE.upgrade(), stageDown: (why) => SCENE.downgrade(why || 'a test asked'), stageDiff: (by) => SCENE.diffWithClassic(by),
+	stageReady: () => STAGE_READY, stageUp: (o) => SCENE.upgrade(o || {}), stageDown: (why) => SCENE.downgrade(why || 'a test asked'), stageDiff: (by) => SCENE.diffWithClassic(by),
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })

@@ -102,6 +102,19 @@ void main() {
 	#include <colorspace_fragment>
 }`;
 
+/**
+ * A "graphics chip" that is really the processor drawing in software (a machine with no graphics chip at all, or one
+ * whose chip the browser will not use). There the 3D picture costs MORE than the 2D canvas it replaces: main's gate,
+ * whose machines have none, fell from 30 frames a second to about 12 under load the day M0 merged (2026-12-14). The
+ * rule on hardware is that the new look must not need a graphics card, and the 2D canvas is the safety net: this is
+ * the case it is for. Only a name that SAYS it is software counts; an unknown or hidden name is taken as a real chip.
+ */
+export const softwareChip = (name) => /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(name || ''));
+/** What the browser says is drawing for a three.js renderer ('' when it will not say). */
+export function chipName(gl) {
+	try { const c = gl.getContext(), x = c.getExtension('WEBGL_debug_renderer_info'); return String((x ? c.getParameter(x.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER)) || ''); } catch { return ''; }
+}
+
 export class StageLayer extends SceneLayer {
 	constructor(doc = (typeof document !== 'undefined' ? document : null)) {
 		super(doc);
@@ -111,6 +124,8 @@ export class StageLayer extends SceneLayer {
 		this.T = null; this.gl = null; this.glCanvas = null; this.world = null; this.args = null;
 		this.cost = { n: 0, ms: 0, max: 0, calls: 0 };
 		this.swaps = 0;
+		this.soft = false;   // (go over to 3D even where it is drawn in software: for the tests, ?stage=3d)
+		this.chip = '';
 		this.depth = true;   // (M1: on the lands that have it; setDepth(false) keeps every land flat)
 		this.focusRow = null;   // (the scene row your Pokemon's feet are on, as the page measured it; null: 36 rows under the horizon)
 		this.hold = null;       // (for the tests: the camera held this far along its sway, -1 to 1, whatever the clock says)
@@ -121,7 +136,7 @@ export class StageLayer extends SceneLayer {
 	 * Go over to the graphics chip. Resolves true when the layer draws in 3D, false when it stays on the 2D canvas (and
 	 * `why` says why). Safe to call more than once. `load` is how the 3D library is fetched (a test gives its own).
 	 */
-	async upgrade({ load = () => import(THREE_URL) } = {}) {
+	async upgrade({ load = () => import(THREE_URL), soft = this.soft, chip = null } = {}) {
 		if (this.mode === '3d') return true;
 		if (!this.doc) { this.why = 'no page'; return false; }
 		try {
@@ -129,6 +144,14 @@ export class StageLayer extends SceneLayer {
 			const cv = this.doc.createElement('canvas');
 			cv.className = this.flat.className; cv.setAttribute('aria-hidden', 'true'); cv.dataset.renderer = '3d';
 			const gl = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
+			// (no graphics chip: the picture would be drawn by the processor, dearer than the 2D canvas. Stay on it. `chip`
+			//  lets a test say what is drawing.)
+			this.chip = chip != null ? String(chip) : chipName(gl);
+			if (!soft && softwareChip(this.chip)) {
+				try { if (gl.dispose) gl.dispose(); } catch { /* ignore */ }
+				this.why = 'no graphics chip: the processor would have to draw the 3D picture (' + this.chip.slice(0, 60) + '), so the 2D canvas stays';
+				return false;
+			}
 			gl.setPixelRatio(1);   // (the scene's own pixels: the page scales the canvas up, crisp)
 			gl.outputColorSpace = T.SRGBColorSpace;
 			cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.downgrade('the graphics chip dropped the picture'); });
@@ -335,7 +358,7 @@ export class StageLayer extends SceneLayer {
 	stats() {
 		const c = this.cost;
 		const W = this.world, deep = !!(W && W.deep);
-		return { ...super.stats(), renderer: this.mode, why: this.why, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
+		return { ...super.stats(), renderer: this.mode, why: this.why, chip: this.chip, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
 			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0 };
 	}
 }

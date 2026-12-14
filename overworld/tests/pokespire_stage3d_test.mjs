@@ -40,6 +40,13 @@ async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 <
 	A(noLib === false && L.mode === 'classic' && /offline/.test(L.why) && L.canvas === L.flat, 'if the 3D library cannot be fetched it stays on the 2D canvas and says why', L.why);
 	const noChip = await L.upgrade({ load: async () => ({ WebGLRenderer: class { constructor() { throw new Error('no WebGL here'); } } }) });
 	A(noChip === false && L.mode === 'classic' && /could not start/.test(L.why) && /no WebGL here/.test(L.why), 'if the graphics chip cannot start it stays on the 2D canvas and says why', L.why);
+	// (no graphics chip: main's gate, 2026-12-14. A name that says the processor is drawing keeps the 2D canvas.)
+	A(M.softwareChip('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)') && M.softwareChip('llvmpipe (LLVM 15.0.7, 256 bits)') && M.softwareChip('Microsoft Basic Render Driver') && M.softwareChip('Software Rasterizer')
+		&& !M.softwareChip('ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)') && !M.softwareChip('Apple GPU') && !M.softwareChip('Adreno (TM) 610') && !M.softwareChip('Mali-G52') && !M.softwareChip('') && !M.softwareChip(null), 'the processor drawing in software is known by its name; a real chip, or one that will not say, is not taken for it');
+	let made = 0, thrown = 0;
+	const softLib = async () => ({ WebGLRenderer: class { constructor() { made++; } dispose() { thrown++; } getContext() { return { RENDERER: 1, getExtension: () => null, getParameter: () => 'llvmpipe (LLVM 15.0.7, 256 bits)' }; } } });
+	const noReal = await L.upgrade({ load: softLib });
+	A(noReal === false && L.mode === 'classic' && L.canvas === L.flat && /no graphics chip/.test(L.why) && /llvmpipe/.test(L.why) && L.stats().chip.startsWith('llvmpipe') && made === 1 && thrown === 1, 'where the processor would have to draw the 3D picture it stays on the 2D canvas, says why, and lets the 3D one go', L.why);
 	L.scene = S.sceneOf('forest', 'm0', 700, 450, {}); L.paint(); calls.length = 0; L.draw();
 	A(calls.filter((c) => c === 'img').length === 5 && calls.length > 5, 'and on the 2D canvas it still paints the scene: five sheets and what lives in it', calls.length);
 	A(M.FRAME_BUDGET_MS <= 8 && /three\.module/.test(M.THREE_URL), 'a frame\'s budget is a phone\'s (' + M.FRAME_BUDGET_MS + ' ms), and the 3D library is the one the site already has');
@@ -62,7 +69,7 @@ await new Promise((r) => server.listen(PORT, r));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 180000, args: ['--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--enable-unsafe-swiftshader'] });
 try {
 	const toFight = async (page, q) => {
-		await page.goto(`http://localhost:${PORT}/pokespire/?seed=m0${q || ''}`, { waitUntil: 'domcontentloaded' });
+		await page.goto(`http://localhost:${PORT}/pokespire/?seed=m0${q || '&stage=3d'}`, { waitUntil: 'domcontentloaded' });
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		const up = await page.evaluate(() => window.__pokespire.stageReady());
@@ -137,7 +144,13 @@ try {
 		A(after.clear === 0 && Math.abs(after.mean - before.mean) < 3 && (await page.evaluate(() => window.__pokespire.view().phase)) === 'combat', `[${name}] and the fight goes on, looking the same`, [before.mean, after.mean]);
 		const c0 = await sc(page); await sleep(600); const c1 = await sc(page);
 		A(c1.frames > c0.frames + 2, `[${name}] still moving there`);
-		A(await page.evaluate(() => window.__pokespire.stageUp()) === true && (await sc(page)).renderer === '3d' && (await canvases(page))[0].r === '3d', `[${name}] and it goes back over to the chip when asked`);
+		// (no graphics chip: told the processor is drawing, it stays on the 2D canvas; asked to go over anyway, it does)
+		const SOFT = 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)';
+		const kept = await page.evaluate(async (chip) => { const P = window.__pokespire, ok = await P.stageUp({ chip, soft: false }), s = P.scene(); return { ok, r: s.renderer, why: s.why, canvases: document.querySelectorAll('.ps-arena canvas.ps-scene').length }; }, SOFT);
+		A(kept.ok === false && kept.r === 'classic' && /no graphics chip/.test(kept.why) && kept.canvases === 1, `[${name}] with no graphics chip (the processor drawing) it stays on the 2D canvas and says why`, kept);
+		const c2 = await sc(page); await sleep(500); const c3 = await sc(page);
+		A(c3.frames > c2.frames + 2 && (await page.evaluate(() => window.__pokespire.view().phase)) === 'combat', `[${name}] and the fight goes on there, moving`);
+		A(await page.evaluate((chip) => window.__pokespire.stageUp({ chip, soft: true }), SOFT) === true && (await sc(page)).renderer === '3d' && (await canvases(page))[0].r === '3d', `[${name}] and it goes back over to the chip when asked`);
 
 		// ---- the chip loses its picture: back to the 2D canvas by itself
 		const lost = await page.evaluate(() => { const c = document.querySelector('.ps-arena canvas.ps-scene'), gl = c.getContext('webgl2') || c.getContext('webgl'), ext = gl && gl.getExtension('WEBGL_lose_context'); if (!ext) return false; ext.loseContext(); return true; });
