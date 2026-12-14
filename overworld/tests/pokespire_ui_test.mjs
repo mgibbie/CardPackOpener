@@ -121,6 +121,21 @@ try {
 		A(await waitFor(() => page.evaluate(() => { const i = document.querySelector('.ps-node.t-gym img.ps-badge-art'); return !!i && /kanto_boulder.png$/.test(i.src) && i.naturalWidth > 0; }), 5000), `[${name}] the Gym node wears the game's own Boulder Badge art`);
 		// every enabled button is a move the rules take: the page can offer nothing else
 		A(await page.evaluate(() => { const L = window.__pokespire.legal(); const can = [...document.querySelectorAll('.ps-node:not(:disabled)')].map((e) => +e.dataset.c); return can.length > 0 && can.every((c) => L.some((a) => a.t === 'go' && a.c === c)); }), `[${name}] only the nodes the rules allow can be entered`);
+		{
+			// (regression: a pressed node lost its centring to the kit's .btn:active transform and slid half its size away, so on
+			// a phone the click that follows the touch landed on the map behind it and the tap did nothing)
+			const at = await page.evaluate(() => { const b = document.querySelector('.ps-node.can').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width }; });
+			const cdp = await page.createCDPSession();
+			await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+			const { root } = await cdp.send('DOM.getDocument');
+			const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.ps-node.can' });
+			await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['active'] });
+			await frames(2);
+			const held = await page.evaluate((p) => { const n = document.querySelector('.ps-node.can'), q = n.getBoundingClientRect(), e = document.elementFromPoint(p.x, p.y); return { pressed: n.matches(':active'), under: !!(e && e.closest('.ps-node') === n), dx: Math.round(Math.abs(q.left + q.width / 2 - p.x)), dy: Math.round(Math.abs(q.top + q.height / 2 - p.y)) }; }, at);
+			await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+			await cdp.detach();
+			A(held.pressed && held.under && held.dx <= 2 && held.dy <= 8, `[${name}] a pressed map node stays under the finger (it only dips, as every button does)`, { ...held, w: Math.round(at.w) });
+		}
 		A(await pick('.ps-node.can'), `[${name}] (${how}) enters a node`);
 		A(await waitFor(async () => (await phase()) === 'combat', 5000), `[${name}] a fight begins`);
 		await shot('4_fight');

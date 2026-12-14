@@ -1,0 +1,89 @@
+/* Pokespire — the motion of a move's effect and the weather over the arena (pokespire/js/movefx.js draws them). */
+
+/* ---- a move's effect: it sits over the Pokemon it lands on (or the one who used it) */
+.ps-mfx { position: absolute; left: 50%; bottom: 18px; width: 132px; height: 132px; margin-left: -66px; pointer-events: none; z-index: 4; opacity: 0; overflow: visible;
+	filter: drop-shadow(0 0 6px rgba(255, 255, 255, .7)); animation: mf-strike .55s ease-out both; }
+
+/* a shot flies in from the attacker's side (drawn flying right: one from the right is mirrored) */
+.ps-mfx.mf-shot.from-left { animation: mf-shot-l .5s cubic-bezier(.3, 0, .7, 1) both; }
+.ps-mfx.mf-shot.from-right { animation: mf-shot-r .5s cubic-bezier(.3, 0, .7, 1) both; }
+@keyframes mf-shot-l { 0% { transform: translateX(-340px) scale(.7); opacity: 0; } 15% { opacity: 1; } 78% { transform: translateX(0) scale(1); opacity: 1; } 100% { transform: translateX(14px) scale(1.5); opacity: 0; } }
+@keyframes mf-shot-r { 0% { transform: translateX(340px) scaleX(-.7) scaleY(.7); opacity: 0; } 15% { opacity: 1; } 78% { transform: translateX(0) scaleX(-1); opacity: 1; } 100% { transform: translateX(-14px) scaleX(-1.5) scaleY(1.5); opacity: 0; } }
+.ps-mfx.mf-beam.from-left { animation-name: mf-beam-l; transform-origin: 0 50%; }
+.ps-mfx.mf-beam.from-right { animation-name: mf-beam-r; transform-origin: 100% 50%; }
+@keyframes mf-beam-l { 0% { transform: translateX(-250px) scaleX(.2); opacity: 0; } 25% { transform: translateX(-250px) scaleX(2.9); opacity: 1; } 70% { transform: translateX(-250px) scaleX(2.9) scaleY(1.25); opacity: 1; } 100% { transform: translateX(-250px) scaleX(2.9) scaleY(.1); opacity: 0; } }
+@keyframes mf-beam-r { 0% { transform: translateX(250px) scaleX(-.2); opacity: 0; } 25% { transform: translateX(250px) scaleX(-2.9); opacity: 1; } 70% { transform: translateX(250px) scaleX(-2.9) scaleY(1.25); opacity: 1; } 100% { transform: translateX(250px) scaleX(-2.9) scaleY(.1); opacity: 0; } }
+.ps-mfx.mf-leafstorm, .ps-mfx.mf-wind { animation-duration: .65s; }
+/* upright screens: yours stand below the enemies, so a shot flies up (yours) or down (theirs) */
+.portrait .ps-mfx.mf-shot.from-left { animation-name: mf-shot-u; }
+.portrait .ps-mfx.mf-shot.from-right { animation-name: mf-shot-d; }
+@keyframes mf-shot-u { 0% { transform: translateY(300px) rotate(-90deg) scale(.7); opacity: 0; } 15% { opacity: 1; } 78% { transform: translateY(0) rotate(-90deg); opacity: 1; } 100% { transform: translateY(-14px) rotate(-90deg) scale(1.5); opacity: 0; } }
+@keyframes mf-shot-d { 0% { transform: translateY(-300px) rotate(90deg) scale(.7); opacity: 0; } 15% { opacity: 1; } 78% { transform: translateY(0) rotate(90deg); opacity: 1; } 100% { transform: translateY(14px) rotate(90deg) scale(1.5); opacity: 0; } }
+
+/* a fall drops from above */
+.ps-mfx.mf-fall { animation: mf-fall .5s cubic-bezier(.5, 0, 1, .6) both; }
+@keyframes mf-fall { 0% { transform: translateY(-260px) scale(.8); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(8px) scale(1.4, .7); opacity: 0; } }
+.ps-mfx.mf-bolt { animation: mf-bolt .45s steps(1, end) both; transform-origin: 50% 100%; height: 240px; }
+@keyframes mf-bolt { 0% { opacity: 1; transform: scaleX(1); } 20% { opacity: 0; } 35% { opacity: 1; transform: scaleX(-1); } 55% { opacity: .3; } 70% { opacity: 1; transform: scaleX(1.2); } 100% { opacity: 0; } }
+
+/* a strike lands on the spot */
+@keyframes mf-strike { 0% { transform: scale(.3) rotate(-14deg); opacity: 0; } 30% { transform: scale(1.15) rotate(0); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+.ps-mfx.mf-slash { animation: mf-slash .4s ease-out both; }
+@keyframes mf-slash { 0% { clip-path: inset(0 100% 100% 0); opacity: 1; } 55% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; transform: scale(1.15); } }
+.ps-mfx.mf-fangs { animation: mf-hold .6s linear both; }
+@keyframes mf-hold { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+.mf-fangs .mf-jaw-top { animation: mf-jaw-top .6s ease-in both; }
+.mf-fangs .mf-jaw-bot { animation: mf-jaw-bot .6s ease-in both; }
+@keyframes mf-jaw-top { 0% { transform: translateY(-34px); } 45% { transform: translateY(12px); } 60% { transform: translateY(8px); } 100% { transform: translateY(-10px); } }
+@keyframes mf-jaw-bot { 0% { transform: translateY(34px); } 45% { transform: translateY(-12px); } 60% { transform: translateY(-8px); } 100% { transform: translateY(10px); } }
+.ps-mfx.mf-wave, .ps-mfx.mf-burst { animation: mf-ring .6s ease-out both; }
+@keyframes mf-ring { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.ps-mfx.mf-skull, .ps-mfx.mf-eye { animation: mf-loom .8s ease-out both; }
+@keyframes mf-loom { 0% { transform: scale(.4); opacity: 0; } 35% { transform: scale(1.2); opacity: 1; } 75% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* on the one who used the move, or the one it was put on */
+.ps-mfx.mf-shield { animation: mf-loom .7s ease-out both; }
+.ps-mfx.mf-heal, .ps-mfx.mf-up { animation: mf-rise .8s ease-out both; }
+.ps-mfx.mf-down { animation: mf-sink .8s ease-out both; }
+@keyframes mf-rise { 0% { transform: translateY(40px) scale(.8); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-50px) scale(1); opacity: 0; } }
+@keyframes mf-sink { 0% { transform: translateY(-50px) scale(.8); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(34px) scale(1); opacity: 0; } }
+.ps-mfx.mf-aura { animation: mf-ring .8s ease-out both; }
+.ps-mfx.mf-spiral { animation: mf-spin .9s linear both; }
+@keyframes mf-spin { 0% { transform: rotate(0) scale(.5); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: rotate(540deg) scale(1.1); opacity: 0; } }
+.ps-mfx.mf-cards { animation: mf-rise .8s ease-out both; }
+.ps-mfx.mf-spikes { animation: mf-spikes .8s ease-out both; bottom: 0; }
+@keyframes mf-spikes { 0% { transform: translateY(50px); opacity: 0; } 30% { transform: translateY(-6px); opacity: 1; } 80% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+/* the weather a move calls: its sign shows over the arena once (the weather itself stays, below) */
+.ps-mfx.mf-field { left: 50%; top: 22%; bottom: auto; width: 180px; height: 180px; margin-left: -90px; animation: mf-loom 1s ease-out both; z-index: 5; }
+
+/* ---- the weather over the arena: a tint and its bits, behind the Pokemon and their plates */
+.ps-weather { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.ps-weather i { position: absolute; display: block; will-change: transform; }
+.ps-weather.w-rain { background: linear-gradient(180deg, rgba(30, 50, 90, .5), rgba(30, 50, 90, .22)); }
+.ps-weather.w-rain i { width: 3px; height: calc(26px * var(--s)); background: linear-gradient(180deg, transparent, #bfe0ff); transform: rotate(14deg); animation: wx-rain 1s linear infinite; }
+@keyframes wx-rain { 0% { transform: translate(40px, -160px) rotate(14deg); } 100% { transform: translate(-40px, 160px) rotate(14deg); } }
+.ps-weather.w-hail, .ps-weather.w-snow { background: linear-gradient(180deg, rgba(200, 230, 255, .34), rgba(200, 230, 255, .14)); }
+.ps-weather.w-hail i { width: calc(7px * var(--s)); height: calc(7px * var(--s)); background: #fff; border-radius: 2px; box-shadow: 0 0 4px #bfe9ff; animation: wx-hail 1s linear infinite; }
+@keyframes wx-hail { 0% { transform: translate(20px, -150px) rotate(0); } 100% { transform: translate(-20px, 150px) rotate(180deg); } }
+.ps-weather.w-snow i { width: calc(6px * var(--s)); height: calc(6px * var(--s)); background: #fff; border-radius: 50%; animation: wx-snow 1s linear infinite; animation-duration: 3.2s !important; }
+@keyframes wx-snow { 0% { transform: translate(0, -120px); } 50% { transform: translate(18px, 0); } 100% { transform: translate(-6px, 120px); } }
+.ps-weather.w-sand { background: linear-gradient(90deg, rgba(196, 160, 86, .46), rgba(196, 160, 86, .26)); }
+.ps-weather.w-sand i { width: calc(46px * var(--s)); height: 2px; background: linear-gradient(90deg, transparent, #f1dba0, transparent); animation: wx-sand 1s linear infinite; }
+@keyframes wx-sand { 0% { transform: translate(-260px, 6px); } 100% { transform: translate(260px, -6px); } }
+.ps-weather.w-sun { background: radial-gradient(circle at 82% 0%, rgba(255, 244, 170, .75) 0%, rgba(255, 190, 80, .3) 34%, rgba(255, 170, 60, .08) 70%); animation: wx-glow 3s ease-in-out infinite; }
+.ps-weather.w-sun i { left: 82% !important; top: -6% !important; width: 6px; height: 150%; background: linear-gradient(180deg, rgba(255, 246, 190, .6), transparent 80%); transform-origin: 50% 0; animation: wx-ray 6s ease-in-out infinite; animation-duration: 6s !important; }
+.ps-weather.w-sun i:nth-child(1) { --a: 18deg; } .ps-weather.w-sun i:nth-child(2) { --a: 32deg; } .ps-weather.w-sun i:nth-child(3) { --a: 46deg; } .ps-weather.w-sun i:nth-child(4) { --a: 60deg; }
+.ps-weather.w-sun i:nth-child(5) { --a: 74deg; } .ps-weather.w-sun i:nth-child(6) { --a: 6deg; } .ps-weather.w-sun i:nth-child(7) { --a: 86deg; }
+@keyframes wx-ray { 0%, 100% { transform: rotate(var(--a)); opacity: .5; } 50% { transform: rotate(calc(var(--a) + 3deg)); opacity: 1; } }
+@keyframes wx-glow { 50% { filter: brightness(1.18); } }
+.ps-wplate { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 2; background: rgba(10, 14, 18, .72); border-radius: 10px; padding: 2px 12px; font-size: 18px; color: #fff; white-space: nowrap; border: 2px solid rgba(255, 255, 255, .35); }
+.ps-wplate .ps-wturns { display: inline-block; min-width: 22px; text-align: center; background: rgba(255, 255, 255, .2); border-radius: 8px; margin-left: 4px; }
+.ps-wplate.w-sun { border-color: #ffd34a; } .ps-wplate.w-rain { border-color: #6fb4ff; } .ps-wplate.w-hail, .ps-wplate.w-snow { border-color: #c9efff; } .ps-wplate.w-sand { border-color: #e2c27a; }
+
+/* less motion asked for: an effect shows still for a moment, the weather keeps its tint and plate but nothing moves */
+@media (prefers-reduced-motion: reduce) {
+	.ps-mfx, .ps-mfx * { animation: mf-still .6s linear both !important; }
+	.ps-weather, .ps-weather i { animation: none !important; }
+	.ps-weather.w-rain i, .ps-weather.w-hail i, .ps-weather.w-snow i, .ps-weather.w-sand i { display: none; }
+}
+@keyframes mf-still { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }

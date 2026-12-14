@@ -17,6 +17,7 @@ import * as Stars from '/site/stars.js';
 import { CARD } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
+import { moveFx, fxHTML, weatherHTML } from './movefx.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -349,9 +350,18 @@ function mapScreen(main, v, L) {
 
 // ---- a fight: the Pokemon stand on the land the map crosses (a Gym: its arena, in its type's colour)
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
-function lastCardType(v) {
-	for (let k = (v.combat.log || []).length - 1; k >= 0; k--) { const m = /plays (.+)\.$/.exec(v.combat.log[k]); if (m) { for (const c of CARD.values()) if (c.name === m[1]) return c.type; return null; } }
+let BY_NAME = null;
+/** The last card the fight's log says was played (the log names it). */
+function lastPlayed(v) {
+	if (!BY_NAME) { BY_NAME = new Map(); for (const c of CARD.values()) if (!BY_NAME.has(c.name)) BY_NAME.set(c.name, c); }
+	for (let k = (v.combat.log || []).length - 1; k >= 0; k--) { const m = /plays (.+)\.$/.exec(v.combat.log[k]); if (m) return BY_NAME.get(m[1]) || null; }
 	return null;
+}
+const hitsOf = (c) => ((c.fx || []).find((f) => f.op === 'dmg') || {}).hits || 1;
+/** A move's effect, put over a Pokemon (from: the side its user stands on). */
+function addFx(mon, card, from) {
+	const { fig } = moveFx(card);
+	mon.insertAdjacentHTML('beforeend', fxHTML(fig, TYPE_COL[card.type] || '#fff', from, card.kind === 'attack' ? hitsOf(card) : 1));
 }
 function combatScreen(main, v, L) {
 	const C = v.combat;
@@ -360,6 +370,7 @@ function combatScreen(main, v, L) {
 	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
 	const arena = h('div', 'ps-arena land-' + stop.land);
 	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
+	arena.insertAdjacentHTML('beforeend', weatherHTML(C.field && C.field.weather, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
 	arena.appendChild(h('div', 'ps-who', fight.who ? esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
 	const yours = h('div', 'ps-side yours');
@@ -367,10 +378,12 @@ function combatScreen(main, v, L) {
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
 	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
 	const was = prevFight && prevFight.key === key ? prevFight : null;
-	const hitType = lastCardType(v);
-	const now = { key, round: C.round, units: {} };
+	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
+	const played = lastPlayed(v), turned = !!was && C.round > was.round;
+	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
+	const now = { key, round: C.round, weather: C.field && C.field.weather ? C.field.weather.w : null, units: {} };
 	for (const u of C.units) {
-		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0 };
+		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0, conds: JSON.stringify(u.conds || {}), intent: u.intent && !u.intent.asleep && !u.intent.frozen ? { id: u.intent.id, target: u.intent.target } : null };
 		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : ''));
 		e.dataset.uid = u.uid;
 		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
@@ -387,7 +400,25 @@ function combatScreen(main, v, L) {
 		const p = was && was.units[u.uid];
 		if (p) {
 			const mon = e.querySelector('.ps-mon');
-			if (u.hp < p.hp) { e.classList.add('fx-hit'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', TYPE_COL[hitType] || '#fff'); mon.appendChild(h('div', 'ps-float dmg', '-' + (p.hp - u.hp))); }
+			const acted = u.side === 'you' ? !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round : !u.fainted && turned;
+			const changed = JSON.stringify(u.conds || {}) !== p.conds;
+			if (u.hp < p.hp) {
+				// the move that hit: an enemy's attack aimed here (or at everyone), else your last card
+				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind === 'attack' && (x.target === u.uid || x.card.target === 'allEnemies')) : null;
+				const card = foe ? foe.card : played && played.kind === 'attack' && !(u.side === 'you' && turned) ? played : null;
+				e.classList.add('fx-hit'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg', '-' + (p.hp - u.hp)));
+				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right');
+			} else if (changed && !u.fainted) {
+				// a move put on this one (a weakening, a status): shown on it
+				const foe = u.side === 'you' ? foeCards.find((x) => x.card.kind !== 'attack' && moveFx(x.card).motion === 'foe' && (x.target === u.uid || !x.target)) : null;
+				const card = foe ? foe.card : u.side === 'foe' && !turned && played && played.kind !== 'attack' && moveFx(played).motion === 'foe' ? played : null;
+				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right');
+			}
+			if (acted) {
+				// a move its user wears (a shield, a heal, a boost, a Power)
+				const mineCard = u.side === 'foe' ? (foeCards.find((x) => x.by === u.uid) || {}).card : played;
+				if (mineCard && mineCard.kind !== 'attack' && moveFx(mineCard).motion === 'self') addFx(mon, mineCard, u.side === 'you' ? 'left' : 'right');
+			}
 			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); }
 			if (u.block > p.block) e.classList.add('fx-block');
 			if (u.fainted && !p.fainted) e.classList.add('fx-faint');
@@ -397,6 +428,8 @@ function combatScreen(main, v, L) {
 		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') e.querySelector('.ps-plate').appendChild(btn('Hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }));
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
+	// the weather has just changed: its sign shows over the arena once
+	if (was && now.weather && now.weather !== was.weather) arena.insertAdjacentHTML('beforeend', fxHTML({ hail: 'snow' }[now.weather] || now.weather, '#fff'));
 	prevFight = now;
 	arena.appendChild(yours);
 	arena.appendChild(foes);
@@ -670,6 +703,8 @@ window.__pokespire = {
 	ready: false, mode: MODE,
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
+	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()),
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
 	wallet: () => Stars.stars(), pay: () => pay,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),

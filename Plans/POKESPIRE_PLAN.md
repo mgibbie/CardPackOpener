@@ -429,10 +429,51 @@ a heal glows green; new Block rings the plate; a fainted Pokémon drops away.
 - **A random region** gets its colours, its lands and its map from its name, the same every time.
 - **The page** takes the region's colours: the background, the trim of the top bar, the map and the arena.
 
-Not built yet: painted card art (the slot is there), a moving attack effect for each move, weather drawn in the arena,
-trainer portraits for the Gym Leaders, and music (none asked for).
+Not built yet: painted card art (the slot is there), trainer portraits for the Gym Leaders, and music (none asked
+for). Move effects and weather are stage 7 (section 10).
 
-## 10. Later stages
+## 10. Stage 7: move effects and weather (built 2026-12-13)
+
+The owner picked "Attack animations + weather" as the next stage, and ruled that a won campaign keeps its pay (about 234
+stars, plus 100 the first time you become that region's Champion).
+
+`pokespire/js/movefx.js` draws them and `pokespire/css/fx.css` moves them; `overworld/tests/pokespire_fx_test.mjs`
+checks both. View only: nothing in them reads or changes a fight.
+
+**A move's effect** is the figure its card's picture wears, in its type's colour, and it moves in one of five ways:
+
+| How it moves | Figures |
+|---|---|
+| A shot flies from the attacker to the one it hits (up or down the screen on an upright phone) | beam, orb, bullet, flame, water, ice shard, sting, wisp, streak, wind, rings of sound, leaves |
+| It drops from above | lightning bolt, boulder, falling stars |
+| It lands on the spot | fist, fangs that snap shut, slashes, impact, burst, skull, eye, shock wave |
+| On the one who used it | shield, heal, boost, a Power's aura, cards |
+| On the one it was put on | a weakening, a status spiral, spikes |
+
+- A move that hits several times shows several times (4 at most).
+- **Which move is shown:** your play is the last card the fight's log names. An enemy's is the intent it showed the
+  frame before, on the Pokémon it aimed at. HP lost to no move (poison, the weather) shows its number only.
+- A spectator and a replay see the same effects, since they are made from the views alone.
+
+**The weather** covers the arena behind the Pokémon, with a plate under the place's name that says which weather it
+is and the turns it has left:
+
+| Weather | Drawn as |
+|---|---|
+| Harsh sunlight | a warm glow from the corner with slow rays |
+| Rain | a blue cast and slanting rain |
+| Hail | a cold cast and falling hailstones |
+| Sandstorm | a tan cast and blowing streaks |
+
+Its sign (a sun, a cloud, a snowflake, gusts) shows once over the arena as it starts.
+
+With the device's "reduce motion" setting, an effect shows still for a moment and the weather keeps its cast and plate
+but nothing falls.
+
+Not built yet: a different effect for each single move (they are by figure, 34 of them), sounds for the effects, and
+terrain drawn in the arena.
+
+## 11. Later stages
 
 1. ~~The combat engine~~ (stage 1, section 4).
 2. ~~Monsters~~ (stage 2, section 5).
@@ -440,4 +481,5 @@ trainer portraits for the Gym Leaders, and music (none asked for).
 4. ~~The canon regions' story campaigns~~ (stage 4, section 7).
 5. ~~The page and the house rules~~ (stage 5, section 8).
 6. ~~The look~~ (stage 6, section 9).
-7. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
+7. ~~Move effects and weather~~ (stage 7, section 10).
+8. Tuning from play: HP, the map odds, prices, the relics, the item list (all the owner's to correct).
