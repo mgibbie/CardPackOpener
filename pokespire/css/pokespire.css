@@ -71,6 +71,11 @@ html body { background: radial-gradient(circle at 45% 40%, #3f6b5a 0%, #2a4a40 5
 .btn.ps-node.t-gym, .btn.ps-node.t-champion { width: 72px; height: 64px; font-size: 36px; }
 @keyframes ps-pulse { 50% { transform: translate(-50%, -50%) scale(1.12); } }
 .ps-legend { font-size: 17px; text-align: center; }
+/* (a node's icon: 16 x 16 pixel art, shown at a whole multiple so its pixels stay square) */
+.ps-nicon { display: inline-block; flex: none; width: 32px; height: 32px; background-repeat: no-repeat; background-position: 50% 50%; background-size: 100% 100%; image-rendering: pixelated; vertical-align: middle; pointer-events: none; }
+.btn.ps-node.t-gym .ps-nicon, .btn.ps-node.t-champion .ps-nicon { width: 48px; height: 48px; }
+.ps-legend .ps-nicon { width: 16px; height: 16px; margin-right: 2px; vertical-align: -2px; }
+.ps-legend .ps-lg { white-space: nowrap; }
 
 /* a fight */
 .ps-who { font-size: 26px; color: var(--attn); }

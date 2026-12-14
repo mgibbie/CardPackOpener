@@ -49,8 +49,11 @@ const TYPE_COL = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Grass: 
 const typeChip = (t) => `<span class="ps-type" style="--tc:${TYPE_COL[t] || '#888'}">${esc(t)}</span>`;
 const spriteOf = (sp, back) => { const p = SPECIES[sp] && SPECIES[sp].p; return p ? '/overworld/data/pokemon/' + (back ? p.replace(/\.png$/, '-b.png') : p) : ''; };
 const img = (sp, back, cls = 'ps-spr') => { const s = spriteOf(sp, back); return s ? `<img class="${cls}" src="${s}" alt="" onerror="this.style.visibility='hidden'">` : `<span class="${cls}"></span>`; };
-const NODE = { fight: ['⚔️', 'Wild Pokémon'], elite: ['💀', 'Ace Trainer'], rest: ['➕', 'Pokémon Center'], shop: ['🛒', 'Poké Mart'], event: ['❓', 'Event'],
-	treasure: ['🎁', 'Treasure'], grass: ['🌿', 'Tall grass'], gym: ['🏅', 'Gym'], e4: ['👑', 'Elite Four'], champion: ['🏆', 'Champion'], story: ['⚡', 'Story'] };
+// (a node's icon is pixel art of our own, pokespire/icons/node_<type>.png from tools/pokespire_gen_icons.py: the emoji
+//  the map used were drawn by each device its own way, and never in the game's pixels)
+const NODE = { fight: 'Wild Pokémon', elite: 'Ace Trainer', rest: 'Pokémon Center', shop: 'Poké Mart', event: 'Event',
+	treasure: 'Treasure', grass: 'Tall grass', gym: 'Gym', e4: 'Elite Four', champion: 'Champion', story: 'Story' };
+const nodeIcon = (type) => `<span class="ps-nicon" data-icon="${type}" aria-hidden="true" style="background-image:url('/pokespire/icons/node_${type}.png')"></span>`;
 const COND_NAME = (k) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 const itemName = (id) => (ITEM.get(id) || KEY.get(id) || { name: id }).name;
 const itemText = (id) => (ITEM.get(id) || KEY.get(id) || { text: '' }).text;
@@ -342,7 +345,7 @@ function mapScreen(main, v, L) {
 	const league = v.act + 1 >= (v.acts || 4), gym = !league && v.region.gyms ? v.region.gyms[v.act] : null;
 	for (const row of rows) for (const nd of row) {
 		const p = pos(nd.r, nd.c);
-		const [icon, name] = NODE[nd.type] || ['·', nd.type];
+		const name = NODE[nd.type] || nd.type, icon = NODE[nd.type] ? nodeIcon(nd.type) : '·';
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
 		const can = nd.r === nextRow && go.has(nd.c) && has(L, { t: 'go', c: nd.c });
 		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
@@ -361,7 +364,7 @@ function mapScreen(main, v, L) {
 	side.innerHTML = `<div class="ps-place">${esc(stop.place)}</div><div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${storyHTML(v)}${regionMapSVG(v)}${foe}`;
 	wrap.appendChild(side);
 	main.appendChild(wrap);
-	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([, [ic, nm]]) => `${ic} ${nm}`).join(' · ')));
+	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([k, nm]) => `<span class="ps-lg">${nodeIcon(k)} ${nm}</span>`).join(' · ')));
 }
 
 // ---- a fight: the Pokemon stand on the land the map crosses (a Gym: its arena, in its type's colour)

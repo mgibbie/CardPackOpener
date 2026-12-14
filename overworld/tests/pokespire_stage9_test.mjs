@@ -60,6 +60,14 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 	A(Fx.hazardsHTML({}) === '' && Fx.hazardsHTML(null) === '' && Fx.hazardsHTML({ lava: 2 }) === '' && /Spikes ×3/.test(Fx.hazardsHTML({ spikes: 9 })) && Object.keys(Fx.HAZARD).every((k) => clean(Fx.hazardsHTML({ [k]: 1 })) && src.includes(k)), 'no hazard draws nothing; layers stop at the game\'s own most; all 4 the engine has (Spikes, Toxic Spikes, Stealth Rock, Sticky Web) are drawn');
 	A(!!Fx.soundOf('status', 'Fire') && !!Fx.soundOf('hazard') && Fx.soundOf('status', 'Ice').pitch > Fx.soundOf('status', 'Fire').pitch, 'a status settling and a hazard being laid each have a sound (a freeze is higher than a burn)');
 
+	// ---- the map's icons: pixel art of our own, one for every kind of node (owner, 2026-12-14: "more pixel art")
+	{
+		const mainSrc = fs.readFileSync(path.join(ROOT, 'pokespire/js/main.js'), 'utf8'), kinds = ['fight', 'elite', 'rest', 'shop', 'event', 'treasure', 'grass', 'gym', 'e4', 'champion', 'story'];
+		const files = fs.readdirSync(path.join(ROOT, 'pokespire/icons')).filter((n) => n.endsWith('.png')).sort();
+		const badIcon = kinds.filter((k) => { const p = path.join(ROOT, 'pokespire/icons', 'node_' + k + '.png'); if (!fs.existsSync(p)) return true; const b = fs.readFileSync(p); return b.readUInt32BE(16) !== 16 || b.readUInt32BE(20) !== 16 || !(b[25] === 6 || b.includes('tRNS')) || b.length > 600; });
+		A(badIcon.length === 0 && files.join() === kinds.map((k) => 'node_' + k + '.png').sort().join() && kinds.every((k) => new RegExp('\\b' + k + ": '").test(mainSrc)), 'each of the 11 kinds of node has a 16 x 16 pixel icon with a clear background, and there is no icon for a kind that is not', { badIcon, files });
+		A(!/[\u{1F300}-\u{1FAFF}\u2694\u2795\u2753\u26A1]/u.test((/const NODE = \{[^;]*;/.exec(mainSrc) || [''])[0]), 'the node table holds no emoji any more');
+	}
 	// ---- the trainers: the game's OWN sprites, and only those
 	const bad = [], notIn = [];
 	for (const [reg, F] of Object.entries(St.FACES)) for (const [nm, f] of Object.entries(F)) {
@@ -210,6 +218,11 @@ try {
 		A(/\/pokespire\/faces\/unova_elesa\.png$/.test(un.file || '') && un.ok && un.label === 'Elesa' && !/ps-standin|ps-ace/.test(un.cls) && /unova_elesa\.png/.test(un.boss || '') && !/ps-standin/.test(un.bossCls) && un.mons === 0 && un.inMap && un.tall && un.pe === 'none' && un.title === 'Chapter 4: Nimbasa City', `[${name}] on an Unova map Elesa's own figure (drawn for Pokespire, under her name) is on the Gym's node and beside the map (no Pokémon; whole inside the map, never in a tap's way)`, un);
 		await shot('1_map_unova');
 		await page.evaluate(() => window.__pokespire.redraw());
+		// ---- the map's icons are pixel art, on every node and in the legend
+		const ic = await page.evaluate(async () => { const nodes = [...document.querySelectorAll('.ps-node')], out = { n: nodes.length, bare: 0, emoji: 0, sizes: new Set(), px: new Set(), loaded: 0, kinds: new Set(), pe: new Set() }; for (const b of nodes) { const i = b.querySelector('.ps-nicon'), art = b.querySelector('.ps-badge-art, svg, canvas, img'); if (!i && !art) out.bare++; if (/[\u{1F300}-\u{1FAFF}\u2694\u2795\u2753\u26A1]/u.test(b.textContent)) out.emoji++; if (i) { out.kinds.add(i.dataset.icon); out.sizes.add(i.offsetWidth + 'x' + i.offsetHeight); out.px.add(getComputedStyle(i).imageRendering); out.pe.add(getComputedStyle(i).pointerEvents); } } for (const k of out.kinds) { const ok = await new Promise((res) => { const im = new Image(); im.onload = () => res(im.naturalWidth === 16 && im.naturalHeight === 16); im.onerror = () => res(false); im.src = '/pokespire/icons/node_' + k + '.png'; }); if (ok) out.loaded++; } const lg = document.querySelector('.ps-legend'); return { n: out.n, bare: out.bare, emoji: out.emoji, sizes: [...out.sizes], px: [...out.px], pe: [...out.pe], kinds: out.kinds.size, loaded: out.loaded, legend: lg.querySelectorAll('.ps-nicon').length, legendEmoji: /[\u{1F300}-\u{1FAFF}\u2694\u2795\u2753\u26A1]/u.test(lg.textContent), legendFits: lg.scrollWidth <= lg.clientWidth + 1, text: lg.textContent }; });
+		A(ic.n > 10 && ic.bare === 0 && ic.emoji === 0 && ic.kinds >= 3 && ic.loaded === ic.kinds && ic.sizes.every((z) => z === '32x32' || z === '48x48') && ic.px.join() === 'pixelated' && ic.pe.join() === 'none', `[${name}] every node on the map shows a pixel icon (or its Gym's badge), no emoji: each loads as 16 x 16, is shown at a whole multiple with square pixels, and is never in a tap's way`, ic);
+		A(ic.legend >= 3 && ic.legend >= ic.kinds, `[${name}] the legend under the map names each kind beside its icon`, ic);
+		A(!ic.legendEmoji && ic.legendFits && /Wild Pokémon/.test(ic.text), `[${name}] and holds no emoji, and fits`, ic);
 		// ---- into a fight
 		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat'), 8000), `[${name}] a fight begins`);
