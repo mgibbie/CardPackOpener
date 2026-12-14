@@ -98,8 +98,10 @@ export function sceneOf(land, seed, w, h, opt = {}) {
 	for (let i = 0; i < nb; i++) { const y0 = Math.round((g * i) / nb), y1 = Math.round((g * (i + 1)) / nb); bands.push([y0, y1 - y0 + 1, mix(c[0], c[1], i / (nb - 1))]); }
 	const o = { tint, night, lit: ['#ffe86a', '#6affea', '#ff9ad8'][(r() * 3) | 0] };
 	const layers = [
-		{ depth: 0, drift: DRIFT[0], rects: SHAPES[R.far](r, W, g, 1, mix(far, c[1], 0.35), o) },
-		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, far, o) },
+		{ depth: 0, drift: DRIFT[0], rects: SHAPES[R.far](r, W, g, 1, L === 'citynight' ? light(c[2], 0.2) : mix(far, c[1], 0.35), o) },
+		// (the middle layer is the far colour, except where that read wrongly when all 19 were looked at side by side: a
+		//  shore's dunes are sand, not the sea's blue; a city at night and a graveyard need shapes lighter than their dark sky)
+		{ depth: 1, drift: DRIFT[1], rects: SHAPES[R.mid](r, W, g + 2, 1.5, L === 'coast' || L === 'tropical' ? dark(c[3], 0.1) : L === 'citynight' ? light(c[2], 0.1) : L === 'graveyard' ? light(c[2], 0.3) : far, o) },
 		{ depth: 2, drift: DRIFT[2], rects: SHAPES[R.near](r, W, h - 1, 2, dark(c[4], 0.25), o) },
 	];
 	// the floor: bands from the ground's top colour to its bottom one, with flecks that get bigger toward you
@@ -152,7 +154,11 @@ export class SceneLayer {
 		this.canvas = doc ? doc.createElement('canvas') : null;
 		if (this.canvas) { this.canvas.className = 'ps-scene'; this.canvas.setAttribute('aria-hidden', 'true'); }
 		this.scene = null; this.light = null; this.sheets = []; this.back = null; this.raf = 0; this.last = 0; this.frames = 0; this.t = 0; this.still = false; this.painted = 0;
+		this.fps = SCENE_FPS;   // (G8: the 'Lighter' level redraws half as often)
+		this.onGap = null; this.prev = 0;   // (G8: each frame of the page, the time since the one before goes to whoever is watching the speed)
 	}
+	/** G8: how many times a second the scene is redrawn (the drift and the living bits are timed in frames, so they slow with it). */
+	setFps(n) { this.fps = Math.max(1, Math.min(SCENE_FPS, n | 0 || SCENE_FPS)); }
 	setStill(on) { this.still = !!on; if (this.still && this.raf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(this.raf); this.raf = 0; } if (!this.still) this.wake(); else this.draw(); }
 	show(arena, { land, seed = '', tint = null, hour = 'day', weather = null } = {}) {
 		if (!this.canvas || !arena) return null;
@@ -214,14 +220,17 @@ export class SceneLayer {
 	/** Alive while its canvas is on the page; the browser stops calling it when the tab is hidden. */
 	wake() {
 		if (this.raf || this.still || !this.scene || typeof requestAnimationFrame !== 'function') return;
-		const step = 1000 / SCENE_FPS;
+		this.prev = 0;
 		const loop = (now) => {
 			this.raf = 0;
 			if (this.still || !this.canvas.isConnected) return;   // (the fight's screen is gone: asleep until shown again)
+			const step = 1000 / this.fps;
+			if (this.prev && this.onGap) this.onGap(now - this.prev);
+			this.prev = now;
 			if (!this.last || now - this.last >= step) { this.last = now; this.t++; this.frames++; this.draw(); }
 			this.raf = requestAnimationFrame(loop);
 		};
 		this.raf = requestAnimationFrame(loop);
 	}
-	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, horizon: S && S.horizon, rects: S ? S.layers.reduce((n, l) => n + l.rects.length, 0) + S.floor.length : 0, life: S ? S.life.length : 0, frames: this.frames, painted: this.painted, running: !!this.raf, still: this.still, hour: this.light && this.light.hour, veil: this.light && this.light.veil, alpha: this.light ? this.light.alpha : 0, mons: this.light ? this.light.mons : '' }; }
+	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, horizon: S && S.horizon, rects: S ? S.layers.reduce((n, l) => n + l.rects.length, 0) + S.floor.length : 0, life: S ? S.life.length : 0, frames: this.frames, fps: this.fps, painted: this.painted, running: !!this.raf, still: this.still, hour: this.light && this.light.hour, veil: this.light && this.light.veil, alpha: this.light ? this.light.alpha : 0, mons: this.light ? this.light.mons : '' }; }
 }

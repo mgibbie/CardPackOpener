@@ -2,8 +2,8 @@
 
 Owner, 2026-12-14: "lets make a plan on how to upgrade this game so it has better graphics than slay the spire 2".
 
-This is a plan, not built work. Section 8 holds the decisions that were the owner's, and their answers. No stage is
-built yet.
+Section 8 holds the decisions that were the owner's, and their answers. Section 9 says what is built. Every stage is
+built; none has yet been judged by the owner (section 7), so none is "done".
 
 ## 1. What "better" can honestly mean
 
@@ -139,3 +139,21 @@ Answers (owner, 2026-12-14, asked all three at once):
    sprites.
 2. **"Drawn by rule"**: animated pixel scenes for every card from its own data. No generated art, no outside service.
 3. **"Pokémon that move"**: G1 is the first stage, so the order in section 5 stands.
+
+## 9. What is built (2026-12-14)
+
+Each stage was built on the owner's word ("Start building G1" ... "Start building G8"), view only, with a test of its
+own. Built is not done: section 7 says a stage is done when the owner has looked at it and said so, and none has been
+looked at in motion yet. Claude has seen stills only.
+
+| Stage | Built as | Its test | Short of the plan |
+|---|---|---|---|
+| G1 Pokémon that move | `css/motion.css`: held-pose strike, hit, heavy hit, faint, entrance, shadow, panting, shake by the share of HP lost | `pokespire_motion_test` | The player's side already used back sprites; nothing new there. |
+| G4 Effects that land | `js/particles.js`, `js/figures.js`: a kit for each type, bursts, light, a stop on heavy hits, all 34 figures drawn | `pokespire_effects_test` | 48 signature moves, not 100. |
+| G3 Battlefield | `js/scenery.js`: 19 lands in 3 drifting layers, living bits, the hour and the weather, a Gym's colour | `pokespire_scene_test` | A Gym's room differs by colour, not by layout. |
+| G2 Cards | `js/cardpix.js`, `js/cardpaint.js`, `css/card.css`: a pixel picture for all 1,197, 4 frames, pixel frames by cost, foil, tilt, flight | `pokespire_cardpix_test` | A card that needs a target chosen does not fly. The cards have no rarity, so the frame goes by cost. |
+| G7 Interface | `css/pixelui.css`: square panels and buttons, energy orbs, pile stacks, a ticking purse, stepped HP bars, a dealt reward | `pokespire_pixelui_test` | Only money ticks; other numbers change at once. One font size ladder was not done. |
+| G5 Map | `js/mapscene.js`: land from above, roads, landmarks, the road drawing itself, the lead Pokémon walking, wipes | `pokespire_mapscene_test` | Walked roads are remembered by the page, not the run: a reload or a spectator joining late sees them from then on. |
+| G6 Trainers | `pokespire/frames`, `pokespire/portraits`, the VS card (`js/story.js` `vsHTML`) | `pokespire_trainers_test` | Only the 77 figures drawn for Pokespire have frames and a portrait; a portrait is the figure enlarged. Trainers of the game's own sprites get the card with that sprite and nothing new. |
+| G8 Speed and options | `js/quality.js`: Full / Lighter / Still, a watch that moves a slow device to Lighter, 498 pinned looks | `pokespire_quality_test`, `pokespire_looks_test` | The frame is checked under a throttled processor in a test browser, not on a real mid phone. The pinned looks are fingerprints of how each picture is drawn, not screenshots. |
+
