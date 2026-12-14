@@ -124,7 +124,10 @@ Answers (owner, 2026-12-14, asked all three at once):
 2. **"Fan, select then play"**: the hand overlaps along the bottom edge; on touch one tap selects and a second plays.
 3. **"The fight fills the screen"**: P1 is first, so the order in section 5 stands.
 
-No stage of this plan is built yet beyond the land behind the plain screens.
+Built so far: the land behind the plain screens, and P1 (2026-12-14, on "Start building P1": `pokespire/css/pixelui.css`,
+`overworld/tests/pokespire_fullfight_test.mjs`). P1 as built: the arena is the whole stage; the Pokémon are 192 across;
+a plate is a name, health and orbs, with types and the held item as signs until the Pokémon is pointed at or chosen
+(conditions stay written out: a fight is played by them); the log is a button. Not judged by the owner yet.
 
 ## 7. What this cannot do
 

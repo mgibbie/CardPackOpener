@@ -233,6 +233,7 @@ const WIPES = [];   // (the last wipes: 'from>to'; the tests read it)
 function render(v, L) {
 	paint(v);
 	stage.innerHTML = '';
+	stage.dataset.phase = v ? v.phase : 'menu';   // (P1: the fight's screen is laid out its own way: pixelui.css)
 	const bn = h('div', 'ps-banner'); bn.id = 'ps-banner'; bn.hidden = true; stage.appendChild(bn);
 	// (the place behind this screen: the land of where the run is, at its hour; a meadow by day behind the menu. A fight has
 	//  its own scene in its arena, so none is drawn behind that.)
@@ -690,6 +691,8 @@ function combatScreen(main, v, L) {
 		prevPiles = u ? { key: pk, draw: u.draw, discard: u.discard } : null;
 	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
+	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
+	bar.appendChild(btn('Log', 'grey b-log', () => modal('What has happened', (box) => { const list = h('div', 'ps-loglist'); (V.log || []).slice(-14).forEach((s) => list.appendChild(h('div', '', esc(s)))); if (!(V.log || []).length) list.appendChild(h('div', 'muted', 'Nothing yet.')); box.appendChild(list); }), { title: 'What has happened in this run' }));
 	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
 	main.appendChild(bar);
 }

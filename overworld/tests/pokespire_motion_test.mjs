@@ -83,7 +83,7 @@ try {
 		await draw(U + `foe.uid = 'g1-new-foe';`);
 		let foe = await look('foe'), me = foe;
 		A(!!foe && /fx-enter/.test(foe.cls) && /g1-enter/.test(foe.anim) && /ps-idle/.test(foe.anim) && /steps\(1|step-end/.test(foe.timing) && foe.dust === 2, `[${name}] a Pokémon coming in drops, lands and raises dust at both feet (held poses), then breathes`, foe);
-		A(me.shadow && me.shUnder && me.shW >= 60 && /g1-shadow-enter/.test(me.shAnim) && me.shPe === 'none' && me.platAfter === 'none' && /100%/.test(me.origin.replace(/^[\d.]+px ([\d.]+)px.*/, (_, y) => (Math.abs(parseFloat(y) - 128) < 2 ? '100%' : y))), `[${name}] its shadow is a part of its own, under its feet, growing as it lands; the sprite squashes from the ground up`, me);
+		A(me.shadow && me.shUnder && me.shW >= 60 && /g1-shadow-enter/.test(me.shAnim) && me.shPe === 'none' && me.platAfter === 'none' && /100%/.test(me.origin.replace(/^[\d.]+px ([\d.]+)px.*/, (_, y) => (Math.abs(parseFloat(y) - 128) < 2 || Math.abs(parseFloat(y) - 192) < 2 ? '100%' : y))), `[${name}] its shadow is a part of its own, under its feet, growing as it lands; the sprite squashes from the ground up`, me);
 		await shot('1_enter');
 		await sleep(700);
 
