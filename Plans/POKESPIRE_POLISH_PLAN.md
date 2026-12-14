@@ -171,3 +171,12 @@ campaign's last words with the 8 Gym badges in a row; a run lost ends on the sam
 the map it reached and its badges beside empty places. Shortfalls: the fanned cards are too small to read until pointed
 at (a finger gets the written list); the lost line-up is only greyed, not posed; nothing moves on these screens beyond
 the land. Not judged by the owner yet.
+
+P6 and P7 (2026-12-14, on "Start building P6 and P7": `pokespire/css/pixelui.css`, `pokespire/js/main.js`,
+`overworld/tests/pokespire_popups_test.mjs`). As built: an item or a key item for sale is a dark pixel plate with a band in
+its kind's colour, its icon at 64 on a tile, its name, its kind, what it does and a price tag. The bag, the options,
+choose-a-target, pick-a-card, the log and a replay's bar are pixel panels: square, a hard dark edge with a pale line
+outside it, a title band, rows as inset strips, buttons as plates; a pop-up arrives in four held steps. FOUND AND FIXED:
+a pop-up took no press from a mouse or a finger (the kit's `.modal-layer` takes none until given `.open`, which this
+game never gave it), so Back in the Bag, a target and a card to forget could be chosen by key or pad only. Shortfalls:
+a card for sale has no price tag of the new kind (its price is in its foot, as before). Not judged by the owner yet.

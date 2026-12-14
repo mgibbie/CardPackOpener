@@ -811,7 +811,8 @@ function shopScreen(main, v, L) {
 	sh.stock.forEach((x, i) => {
 		const can = has(L, { t: 'buy', i });
 		if (x.kind === 'card') row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: x.sold ? 'sold' : `<span class="money">$${x.price}</span> · for ${esc((v.team[x.m] || {}).name || '')}` }));
-		else row.appendChild(btn(`<div class="ps-iname">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')} ${esc(itemName(x.id))}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div>${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn ' + (x.kind === 'key' ? 'purple' : 'orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
+		// (P6: an item or a key item for sale is a pixel plate: its own icon large, its name, what it does, and a price tag)
+		else row.appendChild(btn(`<div class="ps-gicon">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')}</div><div class="ps-iname">${esc(itemName(x.id))}</div><div class="ps-gkind">${x.kind === 'key' ? 'Key item' : 'Held item'}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div class="ps-gtag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn k-' + (x.kind === 'key' ? 'key purple' : 'held orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
 	});
 	main.appendChild(row);
 	const acts = h('div', 'ps-acts');
@@ -1017,6 +1018,8 @@ function makePad() {
 window.__pokespire = {
 	ready: false, mode: MODE,
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
+	refresh: () => { V = R ? Run.viewRun(R) : null; render(V, legalNow()); },   // (a test that set its own run somewhere shows it)
+	ask: (title, labels, cls = 'b-target') => choose(title, (labels || []).map((label) => ({ label: esc(label), fn: () => {}, cls }))), replayLink: () => (rec ? '/pokespire/?replay=' + SV.replayParam(rec.seed, rec.campaign, rec.acts) : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
 	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(), title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
