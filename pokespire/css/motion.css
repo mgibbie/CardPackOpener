@@ -1,0 +1,158 @@
+/* pokespire/css/motion.css — G1: POKEMON THAT MOVE (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Start building G1").
+   Every Pokemon in a fight is one still sprite. Its motion is made by rule, so all of them have it: a wind-up and a
+   strike, a white flash and a knock back, a fall, a landing, a shadow that follows, and a screen that feels a big hit.
+   Poses are HELD (step-end), the way pixel animation moves: a still sprite tweened smoothly looks like sliding paper.
+   View only: main.js adds the classes from what changed between two frames of a fight's view. */
+
+/* ---- the sprite stands on its feet: it squashes and stretches from the ground */
+.ps-arena .ps-uspr { transform-origin: 50% 100%; }
+
+/* ---- its shadow: a part of its own, so it can follow (the platform's blurred patch is no longer drawn under it) */
+.ps-arena .ps-platform::after { display: none; }
+.ps-shadow { position: absolute; left: 50%; bottom: 2px; width: 92px; height: 18px; margin-left: -46px; border-radius: 50%; background: rgba(0, 0, 0, .34); pointer-events: none; animation: g1-shadow-idle 2.6s ease-in-out infinite; }
+.ps-unit:nth-child(2) .ps-shadow { animation-delay: -.9s; } .ps-unit:nth-child(3) .ps-shadow { animation-delay: -1.7s; }
+@keyframes g1-shadow-idle { 0%, 100% { transform: scale(1); } 50% { transform: scale(.95); } }
+
+/* ---- a tired Pokemon (under a quarter of its HP) pants: the same breath, twice as fast and lower */
+.ps-arena .ps-unit.low:not([class*="fx-"]):not(.st-freeze):not(.st-sleep) .ps-uspr { animation: g1-pant 1.3s ease-in-out infinite; }
+@keyframes g1-pant { 0%, 100% { transform: translateY(1px) scale(1.02, .975); } 50% { transform: translateY(-1px) scale(1, 1); } }
+/* (asleep, it settles low and still) */
+.ps-arena .ps-unit.st-sleep:not([class*="fx-"]) .ps-uspr { transform: scale(1.05, .93); }
+
+/* ---- AN ATTACK: wind up (lean back, squash), strike (stretch forward), hold, come back, settle */
+.side-you.fx-lunge .ps-uspr { animation: g1-strike-r .46s step-end, ps-idle 2.6s ease-in-out .46s infinite; }
+.side-foe.fx-lunge .ps-uspr { animation: g1-strike-l .46s step-end, ps-idle 2.6s ease-in-out .46s infinite; }
+@keyframes g1-strike-r {
+	0% { transform: none; }
+	10% { transform: translate(-10px, 0) scale(1.1, .9); }
+	28% { transform: translate(34px, -8px) scale(.92, 1.08); }
+	38% { transform: translate(56px, -10px) scale(1.04, .98); }
+	58% { transform: translate(30px, -4px); }
+	74% { transform: translate(8px, 0) scale(1.04, .96); }
+	88% { transform: translate(0, 0) scale(.99, 1.01); }
+	100% { transform: none; }
+}
+@keyframes g1-strike-l {
+	0% { transform: none; }
+	10% { transform: translate(10px, 0) scale(1.1, .9); }
+	28% { transform: translate(-34px, 6px) scale(.92, 1.08); }
+	38% { transform: translate(-56px, 8px) scale(1.04, .98); }
+	58% { transform: translate(-30px, 4px); }
+	74% { transform: translate(-8px, 0) scale(1.04, .96); }
+	88% { transform: translate(0, 0) scale(.99, 1.01); }
+	100% { transform: none; }
+}
+.side-you.fx-lunge .ps-shadow { animation: g1-shadow-r .46s step-end; }
+.side-foe.fx-lunge .ps-shadow { animation: g1-shadow-l .46s step-end; }
+@keyframes g1-shadow-r { 0%, 100% { transform: none; } 10% { transform: translateX(-8px) scale(1.08, 1); } 28% { transform: translateX(28px) scale(.84); } 38% { transform: translateX(46px) scale(.8); } 58% { transform: translateX(26px) scale(.9); } 74% { transform: translateX(8px); } }
+@keyframes g1-shadow-l { 0%, 100% { transform: none; } 10% { transform: translateX(8px) scale(1.08, 1); } 28% { transform: translateX(-28px) scale(.84); } 38% { transform: translateX(-46px) scale(.8); } 58% { transform: translateX(-26px) scale(.9); } 74% { transform: translateX(-8px); } }
+
+/* ---- A HIT: one frame all white (the hit stops there), then knocked away from the blow, and back */
+.side-foe.fx-hit .ps-uspr { animation: g1-hit-r .52s step-end, ps-idle 2.6s ease-in-out .52s infinite; }
+.side-you.fx-hit .ps-uspr { animation: g1-hit-l .52s step-end, ps-idle 2.6s ease-in-out .52s infinite; }
+@keyframes g1-hit-r {
+	0% { transform: scale(1.06, .94); filter: brightness(0) invert(1); }
+	14% { transform: translateX(14px) rotate(5deg); filter: brightness(1.7); }
+	32% { transform: translateX(10px) rotate(3deg); filter: none; }
+	50% { transform: translateX(-4px); }
+	68% { transform: translateX(3px); }
+	84% { transform: translateX(-1px); }
+	100% { transform: none; filter: none; }
+}
+@keyframes g1-hit-l {
+	0% { transform: scale(1.06, .94); filter: brightness(0) invert(1); }
+	14% { transform: translateX(-14px) rotate(-5deg); filter: brightness(1.7); }
+	32% { transform: translateX(-10px) rotate(-3deg); filter: none; }
+	50% { transform: translateX(4px); }
+	68% { transform: translateX(-3px); }
+	84% { transform: translateX(1px); }
+	100% { transform: none; filter: none; }
+}
+/* (a HEAVY hit, a quarter of its HP or more: the white frame is held longer and it is thrown further) */
+.side-foe.fx-hit.fx-heavy .ps-uspr { animation: g1-heavy-r .74s step-end, ps-idle 2.6s ease-in-out .74s infinite; }
+.side-you.fx-hit.fx-heavy .ps-uspr { animation: g1-heavy-l .74s step-end, ps-idle 2.6s ease-in-out .74s infinite; }
+@keyframes g1-heavy-r {
+	0% { transform: scale(1.12, .88); filter: brightness(0) invert(1); }
+	18% { transform: translate(24px, -6px) rotate(9deg); filter: brightness(1.9); }
+	34% { transform: translate(28px, 0) rotate(7deg) scale(1.08, .92); filter: none; }
+	50% { transform: translateX(16px) rotate(3deg); }
+	64% { transform: translateX(-5px); }
+	78% { transform: translateX(4px); }
+	90% { transform: translateX(-2px); }
+	100% { transform: none; filter: none; }
+}
+@keyframes g1-heavy-l {
+	0% { transform: scale(1.12, .88); filter: brightness(0) invert(1); }
+	18% { transform: translate(-24px, -6px) rotate(-9deg); filter: brightness(1.9); }
+	34% { transform: translate(-28px, 0) rotate(-7deg) scale(1.08, .92); filter: none; }
+	50% { transform: translateX(-16px) rotate(-3deg); }
+	64% { transform: translateX(5px); }
+	78% { transform: translateX(-4px); }
+	90% { transform: translateX(2px); }
+	100% { transform: none; filter: none; }
+}
+
+/* ---- FAINTING: white for a frame, a last stand, then it sinks to the ground and is gone
+        (it wins over the hit that caused it: a fainting Pokemon is both) */
+.ps-arena .ps-unit.fx-faint .ps-mon { animation: g1-faint-hold .95s linear forwards; opacity: 1; }
+@keyframes g1-faint-hold { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.ps-arena .ps-unit.fx-faint .ps-uspr { animation: g1-faint .95s step-end forwards; }
+@keyframes g1-faint {
+	0% { transform: scale(1.08, .92); filter: brightness(0) invert(1); opacity: 1; }
+	12% { transform: none; filter: brightness(1.5); }
+	26% { transform: translateY(-4px) scale(.97, 1.04); filter: none; }
+	42% { transform: translateY(4px) scale(1.08, .82); filter: brightness(.8) saturate(.6); }
+	58% { transform: translateY(8px) scale(1.16, .56); filter: brightness(.65) saturate(.4); opacity: .9; }
+	74% { transform: translateY(10px) scale(1.22, .3); filter: brightness(.5) saturate(.2); opacity: .7; }
+	88% { transform: translateY(12px) scale(1.26, .12); opacity: .4; }
+	100% { transform: translateY(12px) scale(1.3, .04); opacity: 0; }
+}
+.ps-arena .ps-unit.fx-faint .ps-shadow { animation: g1-shadow-faint .95s step-end forwards; }
+@keyframes g1-shadow-faint { 0% { transform: none; opacity: 1; } 42% { transform: scale(1.12, 1); } 74% { transform: scale(1.25, 1); opacity: .6; } 100% { transform: scale(1.3, 1); opacity: 0; } }
+
+/* ---- COMING IN: it drops from above, lands (squash), bounces once, and dust leaves its feet */
+.fx-enter .ps-uspr { animation: g1-enter .5s step-end, ps-idle 2.6s ease-in-out .5s infinite; }
+@keyframes g1-enter {
+	0% { transform: translateY(-84px) scale(.9, 1.1); opacity: 0; }
+	12% { transform: translateY(-52px) scale(.9, 1.1); opacity: 1; }
+	26% { transform: translateY(-20px) scale(.92, 1.08); }
+	40% { transform: translateY(0) scale(1.18, .82); }
+	56% { transform: translateY(-8px) scale(.96, 1.04); }
+	72% { transform: translateY(0) scale(1.06, .94); }
+	88% { transform: translateY(0) scale(.99, 1.01); }
+	100% { transform: none; opacity: 1; }
+}
+.fx-enter .ps-shadow { animation: g1-shadow-enter .5s step-end; }
+@keyframes g1-shadow-enter { 0% { transform: scale(.3); opacity: .3; } 26% { transform: scale(.7); opacity: .7; } 40% { transform: scale(1.14, 1); opacity: 1; } 56% { transform: scale(.92); } 72%, 100% { transform: none; } }
+.ps-dust { position: absolute; bottom: 4px; width: 14px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .7); pointer-events: none; opacity: 0; }
+.ps-dust.d-l { left: 50%; margin-left: -40px; animation: g1-dust-l .5s step-end .2s both; }
+.ps-dust.d-r { left: 50%; margin-left: 26px; animation: g1-dust-r .5s step-end .2s both; }
+@keyframes g1-dust-l { 0% { opacity: 0; transform: none; } 10% { opacity: .9; transform: translate(-4px, 0) scale(1); } 40% { opacity: .7; transform: translate(-16px, -5px) scale(1.4); } 70% { opacity: .4; transform: translate(-26px, -9px) scale(1.7); } 100% { opacity: 0; transform: translate(-32px, -12px) scale(1.9); } }
+@keyframes g1-dust-r { 0% { opacity: 0; transform: none; } 10% { opacity: .9; transform: translate(4px, 0) scale(1); } 40% { opacity: .7; transform: translate(16px, -5px) scale(1.4); } 70% { opacity: .4; transform: translate(26px, -9px) scale(1.7); } 100% { opacity: 0; transform: translate(32px, -12px) scale(1.9); } }
+
+/* ---- THE SCREEN FEELS IT: the arena shakes with the worst hit of the frame (a tenth, a quarter, a half of its HP) */
+.ps-arena.shake-1 { animation: g1-shake-1 .22s step-end; }
+.ps-arena.shake-2 { animation: g1-shake-2 .32s step-end; }
+.ps-arena.shake-3 { animation: g1-shake-3 .44s step-end; }
+@keyframes g1-shake-1 { 0% { transform: translate(2px, 0); } 34% { transform: translate(-2px, 1px); } 67% { transform: translate(1px, 0); } 100% { transform: none; } }
+@keyframes g1-shake-2 { 0% { transform: translate(5px, -1px); } 20% { transform: translate(-5px, 2px); } 40% { transform: translate(4px, 1px); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(1px, 0); } 100% { transform: none; } }
+@keyframes g1-shake-3 { 0% { transform: translate(9px, -3px); } 14% { transform: translate(-9px, 4px); } 28% { transform: translate(7px, 3px); } 42% { transform: translate(-6px, -3px); } 56% { transform: translate(4px, 2px); } 70% { transform: translate(-3px, -1px); } 85% { transform: translate(1px, 0); } 100% { transform: none; } }
+
+/* ---- THE NUMBER HAS WEIGHT: bigger and slower for a bigger share of its HP */
+.ps-float.dmg.w-2 { font-size: 52px; animation-duration: 1.15s; }
+.ps-float.dmg.w-3 { font-size: 66px; animation: g1-float-heavy 1.35s ease-out forwards; color: #ffd24a; text-shadow: 0 4px 0 #7a1408, 0 0 8px #000; }
+@keyframes g1-float-heavy { 0% { transform: translate(-50%, 20px) scale(.4); opacity: 0; } 12% { transform: translate(-50%, 0) scale(1.5); opacity: 1; } 22% { transform: translate(-52%, 0) scale(1.2); } 30% { transform: translate(-48%, 0) scale(1.2); } 38% { transform: translate(-50%, 0) scale(1.2); } 100% { transform: translate(-50%, -60px) scale(1); opacity: 0; } }
+
+/* ---- G4: the drawn effect layer (pokespire/js/particles.js): a small canvas over the whole arena, shown at a whole
+        multiple so its pixels are the sprites' pixels; over the Pokemon, under nothing that is pressed */
+.ps-fxcanvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: 4; }
+
+/* (part 2: with motion on, a move's figure is drawn on the layer, so the old vector figure and its bits are not shown) */
+@media (prefers-reduced-motion: no-preference) { .ps-arena .ps-mfx, .ps-arena .ps-mbit { visibility: hidden; } }
+
+/* ---- reduce motion: nothing here moves (the flash, the number and the sounds still tell what happened) */
+@media (prefers-reduced-motion: reduce) {
+	.ps-shadow, .ps-dust, .ps-arena.shake-1, .ps-arena.shake-2, .ps-arena.shake-3 { animation: none !important; }
+	.ps-dust, .ps-fxcanvas { display: none; }
+	.ps-arena .ps-unit.st-sleep .ps-uspr { transform: none; }
+}
