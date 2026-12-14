@@ -144,6 +144,13 @@ try {
 		const p0 = (await at('day')).painted, p1 = (await at('day')).painted, p2 = (await at('dusk')).painted;
 		A(p1 === p0 && p2 === p0 + 1, `[${name}] a scene is painted for its hour once: drawn again at the same hour it is not painted again, and a new hour paints it once`, [p0, p1, p2]);
 
+		// ---- drawn again on every hit, nothing in the scene is made again (PR 1924's gate, 2026-12-14: a new shadow mesh
+		//      per drawing threw its program away and rebuilt it, and without a graphics chip the frame fell to 3 a second)
+		const made0 = (await sc()).made;
+		for (let k = 0; k < 6; k++) { await page.evaluate((k) => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.floor = 3; const foe = v.combat.units.find((u) => u.side === 'foe'); foe.hp = Math.max(1, foe.hp - k); P.draw(v); }, k); await sleep(60); }
+		const made1 = await sc();
+		A(made0 >= 1 && made1.made === made0 && made1.light.shadows.length === grounded, `[${name}] drawn again six times as hits land, the shadows are the same ${made0} meshes moved, none made anew`, { made0, made1: made1.made, shadows: made1.light.shadows.length });
+
 		// ---- it is cheap; Still holds what moves
 		await page.evaluate(() => { const P = window.__pokespire; P.stageHold(null); P.setQuality('full'); }); await sleep(300);
 		const a0 = await sc(); await sleep(1500); const a1 = await sc();

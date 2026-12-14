@@ -121,6 +121,7 @@ export class StageLayer extends SceneLayer {
 		//  the shadows' pictures, kept by the sprite they were made from)
 		this.lit = true; this.hour = 'day'; this.wx = null; this.units = []; this.shades = new Map();
 		this.fx = { shadows: true, shafts: true, mist: true };
+		this.made = 0;   // (how many meshes have been made for what stands in the scene: it must not grow as a fight is drawn again)
 	}
 	show(arena, opt) {
 		this.args = [arena, opt];
@@ -374,7 +375,11 @@ export class StageLayer extends SceneLayer {
 	/** M2: lay a shadow on the ground for each thing the page says stands on it (`quiet`: do not draw afterwards). */
 	castShadows(quiet = false) {
 		const W = this.world; if (!W || !W.deep) return;
-		for (const m of W.shadows) { W.scene.remove(m); m.geometry.dispose(); m.material.dispose(); const k = W.all.indexOf(m); if (k >= 0) W.all.splice(k, 1); }
+		// (A shadow's mesh is made ONCE for the Pokemon it belongs to and then only moved. The page draws the fight again
+		//  on every hit; making a new mesh each time threw its little program away and built it again, which costs nothing
+		//  on a graphics chip and a great deal where there is none: PR 1924's gate, 2026-12-14.)
+		const pool = W.shadePool || (W.shadePool = new Map());
+		for (const m of W.shadows) m.visible = false;
 		W.shadows = [];
 		const L = W.light, S = this.scene, T = this.T, D = DEPTH;
 		if (L && this.fx.shadows) for (const u of this.units || []) {
@@ -382,13 +387,23 @@ export class StageLayer extends SceneLayer {
 			if (rows < 10 || !u.src) continue;   // (it does not stand on the ground: on a phone the enemy is up on its platform in the sky)
 			const tex = this.shadeOf(u.src); if (!tex) continue;
 			const d = distOfRows(rows), q = shadowCorners((u.x - S.w / 2) * d, -D.F * d, (u.w / 2) * d, u.h * d, L), y = -D.CAM_H + 0.3;
-			const geo = new T.BufferGeometry();
-			geo.setAttribute('position', new T.Float32BufferAttribute([q[0][0], y, q[0][1], q[1][0], y, q[1][1], q[2][0], y, q[2][1], q[3][0], y, q[3][1]], 3));
-			geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2));
-			geo.setIndex([0, 1, 2, 2, 1, 3]);
-			const m = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: L.shadow.alpha, depthTest: false, depthWrite: false, side: T.DoubleSide }));
-			m.renderOrder = 4.5; m.frustumCulled = false; m.userData = { keepMap: true, id: u.id, corners: q };
-			W.scene.add(m); W.shadows.push(m); W.all.push(m);
+			let m = pool.get(u.id);
+			if (!m) {
+				const geo = new T.BufferGeometry();
+				geo.setAttribute('position', new T.Float32BufferAttribute(new Array(12).fill(0), 3));
+				geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2));
+				geo.setIndex([0, 1, 2, 2, 1, 3]);
+				m = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: L.shadow.alpha, depthTest: false, depthWrite: false, side: T.DoubleSide }));
+				m.renderOrder = 4.5; m.frustumCulled = false;
+				W.scene.add(m); W.all.push(m); pool.set(u.id, m); this.made++;
+			}
+			const P = m.geometry.attributes.position;
+			for (let k = 0; k < 4; k++) P.setXYZ(k, q[k][0], y, q[k][1]);
+			P.needsUpdate = true;
+			if (m.material.map !== tex) { m.material.map = tex; m.material.needsUpdate = false; }
+			m.material.opacity = L.shadow.alpha; m.visible = true;
+			m.userData = { keepMap: true, id: u.id, corners: q };
+			W.shadows.push(m);
 		}
 		if (!quiet) this.draw();
 	}
@@ -456,6 +471,7 @@ export class StageLayer extends SceneLayer {
 		const W = this.world, deep = !!(W && W.deep);
 		return { ...super.stats(), renderer: this.mode, why: this.why, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
 			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0,
+			made: this.made, programs: this.gl && this.gl.info && this.gl.info.programs ? this.gl.info.programs.length : 0,
 			litOn: this.lit, light: deep && W.light ? { hour: this.hour, sunX: W.light.sunX, sunY: W.light.sunY, disc: !!W.light.disc, glow: !!W.glow, mist: !!W.mist, shafts: W.shafts.length, shadows: W.shadows.map((m) => ({ id: m.userData.id, corners: m.userData.corners })), veil: W.veil.visible ? W.veil.material.opacity : 0, units: (this.units || []).length } : null };
 	}
 }
