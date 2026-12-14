@@ -18,7 +18,8 @@
 //     is the safety net, not "the phone version": a phone runs this.
 //
 // View only. Nothing here knows the rules of the game.
-import { SceneLayer, MARGIN, coloursOf, mix } from './scenery.js';
+import { SceneLayer, MARGIN, coloursOf, mix, lightOf } from './scenery.js';
+import { lightFor, litSheet, shadePixels, shadowCorners, discAt, mixHex, tintHex, SHAFT_LANDS } from './stagelight.js';
 
 export const THREE_URL = '/battlecards/vendor/three.module.min.js';
 /** What one frame may cost on the device this is measured on (a mid phone), in milliseconds. A test holds it to this. */
@@ -77,7 +78,7 @@ const GROUND_VERT = 'varying vec3 vW; void main() { vec4 p = modelMatrix * vec4(
 //  cells laid out by distance so a fleck is about as big on the screen wherever it lies, but belongs to its spot)
 const GROUND_FRAG = `precision highp float;
 varying vec3 vW;
-uniform vec3 cTop, cBot, cEdge, cDark, cLight; uniform float uG, uH, uF, uCamH;
+uniform vec3 cTop, cBot, cEdge, cDark, cLight, uTint; uniform float uG, uH, uF, uCamH, uW, uSide;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
 	float row = uH - gl_FragCoord.y;                       // (the screen row, top down)
@@ -98,6 +99,8 @@ void main() {
 		float u0 = hash(id + 13.0) * (14.0 - len), v0 = floor(hash(id + 29.0) * 5.0);
 		if (u >= u0 && u < u0 + len && v >= v0 && v < v0 + 1.0) col = hash(id + 41.0) < 0.5 ? cDark : cLight;
 	}
+	float across = (floor(gl_FragCoord.x / uW * 7.0) + 0.5) / 7.0 * 2.0 - 1.0;   // (seven flat steps from the left edge to the right)
+	col *= uTint * (1.0 + uSide * across);
 	gl_FragColor = vec4(col, 1.0);
 	#include <colorspace_fragment>
 }`;
@@ -114,8 +117,30 @@ export class StageLayer extends SceneLayer {
 		this.depth = true;   // (M1: on the lands that have it; setDepth(false) keeps every land flat)
 		this.focusRow = null;   // (the scene row your Pokemon's feet are on, as the page measured it; null: 36 rows under the horizon)
 		this.hold = null;       // (for the tests: the camera held this far along its sway, -1 to 1, whatever the clock says)
+		// (M2: light. The hour the scene is lit for; the weather's own veil; what stands on the ground and throws a shadow;
+		//  the shadows' pictures, kept by the sprite they were made from)
+		this.lit = true; this.hour = 'day'; this.wx = null; this.units = []; this.shades = new Map();
+		this.fx = { shadows: true, shafts: true, mist: true };
 	}
-	show(arena, opt) { this.args = [arena, opt]; if (opt && opt.focus != null) this.focusRow = opt.focus; return super.show(arena, opt); }
+	show(arena, opt) {
+		this.args = [arena, opt];
+		if (opt) {
+			if (opt.focus != null) this.focusRow = opt.focus;
+			if (opt.units) this.units = opt.units;
+			// (M2: a deep scene is painted FOR its hour: lit sheets, the sun's place. A new hour paints it again.)
+			const hr = lightOf(opt.land, opt.hour || 'day', null).hour;
+			if (hr !== this.hour && this.mode === '3d' && this.depth && DEPTH_LANDS.includes(opt.land)) this.scene = null;
+			this.hour = hr;
+			this.wx = opt.weather ? lightOf(opt.land, 'day', opt.weather) : null;
+		}
+		const r = super.show(arena, opt);
+		if (this.world && this.world.deep) this.castShadows();
+		return r;
+	}
+	/** M2: turn the light off (the deep scene as M1 left it: unlit, with the hour as a veil) or back on. */
+	setLight(on) { this.lit = !!on; const a = this.args; this.scene = null; if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]); }
+	/** M2: turn parts of the light on or off ({ shadows, shafts, mist }). For the tests. */
+	setFx(o) { Object.assign(this.fx, o || {}); const a = this.args; this.scene = null; if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]); }
 
 	/**
 	 * Go over to the graphics chip. Resolves true when the layer draws in 3D, false when it stays on the 2D canvas (and
@@ -160,7 +185,7 @@ export class StageLayer extends SceneLayer {
 	}
 	dispose() {
 		const W = this.world;
-		if (W) for (const m of W.all) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); }
+		if (W) for (const m of W.all) { if (m.material.map && !m.userData.keepMap) m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); }
 		this.world = null;
 	}
 
@@ -224,57 +249,148 @@ export class StageLayer extends SceneLayer {
 		this.cost.n++; this.cost.ms += ms; this.cost.max = Math.max(this.cost.max, ms); this.cost.calls = this.gl.info.render.calls;
 	}
 
-	/** M1: the scene as a space (see the head of this file). */
+	/** M1: the scene as a space (see the head of this file). M2: lit for its hour (stagelight.js). */
 	paintDeep() {
 		const T = this.T, S = this.scene, w = S.w, h = S.h, g = S.horizon, D = DEPTH, c = coloursOf(S.land);
+		const L = this.lit ? lightFor(this.hour) : null, amb = L ? L.amb : null;
 		const mk = (cw, ch) => { const cv = this.doc.createElement('canvas'); cv.width = cw; cv.height = ch; return cv; };
 		const tex = (cv, soft) => { const t = new T.CanvasTexture(cv); t.magFilter = soft ? T.LinearFilter : T.NearestFilter; t.minFilter = soft ? T.LinearFilter : T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t; };
 		const all = [], scene = new T.Scene();
-		const mat = (cv, soft) => new T.MeshBasicMaterial({ map: tex(cv, soft), transparent: true, depthTest: false, depthWrite: false });
+		// (a sheet's material; `tint` is the colour everything on it is multiplied by: the hour's)
+		const mat = (cv, soft, tint) => new T.MeshBasicMaterial({ map: tex(cv, soft), color: new T.Color(tint || '#ffffff'), transparent: true, depthTest: false, depthWrite: false });
+		const lit = (cv, k) => (L ? litSheet(cv, this.doc, L, k) : cv);
 		// (the lens: the horizon is the camera's eye level, and it lies at row g, under the middle of the picture. So the
 		//  camera looks at a picture 2g tall, of which the screen is the top h rows.)
 		const cam = new T.PerspectiveCamera((2 * Math.atan(g / D.F) * 180) / Math.PI, w / (2 * g), 10, 400000);
 		cam.setViewOffset(w, 2 * g, 0, 0, w, h);
 		scene.add(cam);
-		// (a sheet standing on the ground `dist` Pokemon-distances away, its row `foot` on the ground, drawn the size it
-		//  always was: so many units across as it has pixels, times its distance)
-		const stand = (cv, dist, foot, order, soft) => {
-			const k = dist, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, soft));
+		// (a sheet standing on the ground `dist` away, its row `foot` on the ground, drawn the size it always was)
+		const stand = (cv, dist, foot, order, soft, tint) => {
+			const k = dist, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, soft, tint));
 			m.position.set(0, -D.CAM_H + (foot - cv.height / 2) * k, -D.F * dist); m.renderOrder = order; m.userData = { dist, foot };
 			all.push(m); scene.add(m); return m;
 		};
 		// (a sheet at no distance: it rides the camera, and fills the screen)
-		const ride = (cv, order) => {
-			const zc = 100, k = zc / D.F, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, false));
+		const ride = (cv, order, tint) => {
+			const zc = 100, k = zc / D.F, m = new T.Mesh(new T.PlaneGeometry(cv.width * k, cv.height * k), mat(cv, false, tint));
 			m.position.set(0, (g - cv.height / 2) * k, -zc); m.renderOrder = order; all.push(m); cam.add(m); return m;
 		};
-		scene.background = tex(this.back, false);
+		// the sky, in the hour's colour; then its glow toward the horizon and the sun or moon itself, in flat steps
+		const sky = ride(this.back, 0, L ? L.sky : null);
+		let glow = null;
+		if (L && (L.glow > 0 || L.disc)) {
+			const gc = mk(w, h), gg = gc.getContext('2d');
+			if (gg) {
+				const top = Math.round(g * 0.38), step = Math.ceil((g - top) / 6);
+				for (let k = 0; k < 6 && L.glow > 0; k++) { gg.globalAlpha = L.glow * ((k + 1) / 6) * 0.6; gg.fillStyle = L.col; gg.fillRect(0, top + k * step, w, step); }
+				const circle = (cx, cy, r) => { for (let dy = -r; dy <= r; dy++) { const half = Math.round(Math.sqrt(r * r - dy * dy)); gg.fillRect(cx - half, cy + dy, half * 2, 1); } };
+				if (L.disc) {
+					const at = discAt(L, w, g), r = Math.round(L.disc.size / 2);
+					gg.fillStyle = L.col;
+					for (const [reach, al] of [[1, 0.1], [0.62, 0.14], [0.34, 0.2]]) { gg.globalAlpha = al; circle(at.x, at.y, Math.round(r + L.disc.halo * reach)); }
+					gg.globalAlpha = 1; gg.fillStyle = L.disc.col; circle(at.x, at.y, r);
+				}
+			}
+			glow = ride(gc, 0.5, null);
+		}
 		const behind = mk(w, h), between = mk(w, h);
-		const lifeA = ride(behind, 1);
-		// the ground
-		const col = (hex) => new T.Color(hex);
+		const lifeA = ride(behind, 1, null);
+		// the ground: its bands and flecks in the hour's colour, brighter toward a low sun
+		const col = (hx) => new T.Color(hx);
 		const ground = new T.Mesh(new T.PlaneGeometry(400000, 119985), new T.ShaderMaterial({ vertexShader: GROUND_VERT, fragmentShader: GROUND_FRAG, transparent: true, depthTest: false, depthWrite: false,
-			uniforms: { cTop: { value: col(c[3]) }, cBot: { value: col(c[4]) }, cEdge: { value: col(mix(c[3], '#ffffff', 0.22)) }, cDark: { value: col(mix(c[4], '#000000', 0.18)) }, cLight: { value: col(mix(c[3], '#ffffff', 0.14)) }, uG: { value: g }, uH: { value: h }, uF: { value: D.F }, uCamH: { value: D.CAM_H } } }));
+			uniforms: { cTop: { value: col(c[3]) }, cBot: { value: col(c[4]) }, cEdge: { value: col(mix(c[3], '#ffffff', 0.22)) }, cDark: { value: col(mix(c[4], '#000000', 0.18)) }, cLight: { value: col(mix(c[3], '#ffffff', 0.14)) }, uG: { value: g }, uH: { value: h }, uF: { value: D.F }, uCamH: { value: D.CAM_H },
+				uTint: { value: col(amb || '#ffffff') }, uW: { value: w }, uSide: { value: L ? 0.13 * Math.sign(L.sunX) * (1 - Math.min(1, L.sunY)) : 0 } } }));
 		// (it begins just before the lens: on a phone's tall screen the ground runs a long way down the picture)
 		ground.rotation.x = -Math.PI / 2; ground.position.set(0, -D.CAM_H, -(15 + 119985 / 2)); ground.renderOrder = 2; all.push(ground); scene.add(ground);
-		// the lands, each at its distance; the far one soft and hazed, the near one softer
-		const far = stand(softened(this.sheets[0], D.FAR_BLUR, this.doc, c[1], D.HAZE), D.FAR, g, 3, true);
-		// (a band of haze along the horizon, in the sky's low colour, in flat steps: it stands just before the far land,
-		//  from 16 rows over the horizon to 8 under it)
+		// the lands, each at its distance; the far one soft and hazed, the near one softer; each lit from the sun's side
+		const far = stand(lit(softened(this.sheets[0], D.FAR_BLUR, this.doc, c[1], D.HAZE), 0.5), D.FAR, g, 3, true, L ? mixHex(L.amb, L.col, 0.25) : null);
+		// (a band of haze along the horizon, in flat steps: it stands just before the far land, from 16 rows over the
+		//  horizon to 8 under it. Lit, it is the sky's low colour warmed by the light and dimmed by the hour.)
+		const hazeCol = L ? tintHex(mixHex(c[1], L.col, 0.4), L.sky) : c[1];
 		const hazeCv = mk(w + MARGIN * 2, 24), hg = hazeCv.getContext('2d');
-		if (hg) [0.06, 0.12, 0.2, 0.3, 0.2, 0.1].forEach((al, k) => { hg.globalAlpha = al; hg.fillStyle = c[1]; hg.fillRect(0, k * 4, hazeCv.width, 4); });
-		const haze = stand(hazeCv, D.FAR - 0.1, 19, 4, false);
-		const mid = stand(this.sheets[1], D.MID, g + 2, 5, false);
-		const lifeB = stand(between, D.MID, g + 2, 6, false);
+		if (hg) [0.06, 0.12, 0.2, 0.3, 0.2, 0.1].forEach((al, k) => { hg.globalAlpha = al; hg.fillStyle = hazeCol; hg.fillRect(0, k * 4, hazeCv.width, 4); });
+		const haze = stand(hazeCv, D.FAR - 0.1, 19, 4, false, null);
+		const mid = stand(lit(this.sheets[1], 1), D.MID, g + 2, 5, false, amb);
+		const lifeB = stand(between, D.MID, g + 2, 6, false, amb);
+		// a little number that is the same for the same scene: where its shafts and mist lie
+		let seed = 0; for (let k = 0; k < S.key.length; k++) seed = (seed * 31 + S.key.charCodeAt(k)) >>> 0;
+		const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+		// mist on the ground, before the middle land: soft patches on a sheet that slides slowly along
+		let mist = null;
+		if (L && L.mist > 0 && this.fx.mist) {
+			const mc = mk(w + MARGIN * 2, 22), mg = mc.getContext('2d');
+			if (mg) { mg.fillStyle = '#ffffff'; for (let k = 0; k < 26; k++) { const mx = Math.round(rnd() * mc.width), mw = 30 + Math.round(rnd() * 70), my = 6 + Math.round(rnd() * 10); mg.globalAlpha = 0.5 + rnd() * 0.4; for (const ox of [0, -mc.width]) mg.fillRect(mx + ox, my, mw, 3 + Math.round(rnd() * 5)); } }
+			const soft = softened(mc, 3, this.doc);
+			mist = stand(soft, 2, 21, 6.5, true, mixHex('#ffffff', L.col, 0.35));
+			mist.material.map.wrapS = T.RepeatWrapping; mist.material.opacity = L.mist;
+		}
+		// shafts of light through the trees: a few leaning strips of the light's colour, ADDED to what is behind them
+		const shafts = [];
+		if (L && L.shafts > 0 && this.fx.shafts && SHAFT_LANDS.includes(S.land)) {
+			const sc = mk(16, 48), sg = sc.getContext('2d');
+			if (sg) { sg.fillStyle = L.col; [0.25, 0.6, 1, 1, 1, 1, 0.6, 0.25].forEach((ax, x) => { for (let y = 0; y < 12; y++) { sg.globalAlpha = ax * (1 - y / 14); sg.fillRect(x * 2, y * 4, 2, 4); } }); }
+			const lean = (L.sunX < 0 ? -1 : 1) * (0.3 + 0.25 * (1 - Math.min(1, L.sunY))), dist = 1.6;
+			for (let k = 0; k < 4; k++) {
+				const wd = (20 + rnd() * 26) * dist, ht = (g * 0.9 + 30) * dist;
+				const m = new T.Mesh(new T.PlaneGeometry(wd, ht), new T.MeshBasicMaterial({ map: tex(sc, true), transparent: true, opacity: L.shafts, blending: T.AdditiveBlending, depthTest: false, depthWrite: false }));
+				m.position.set((((k + 0.2 + rnd() * 0.6) / 4) - 0.5) * w * dist, -D.CAM_H + ht / 2 - 12 * dist, -D.F * dist); m.rotation.z = lean; m.renderOrder = 6.8;
+				all.push(m); scene.add(m); shafts.push(m);
+			}
+		}
 		const nearDist = D.CAM_H / (h - 1 - g);   // (so the near tufts' foot is the bottom row of the picture, as it was)
-		const near = stand(softened(this.sheets[2], D.NEAR_BLUR, this.doc), nearDist, h - 1, 7, true);
+		const near = stand(lit(softened(this.sheets[2], D.NEAR_BLUR, this.doc), 0.6), nearDist, h - 1, 7, true, L ? tintHex(L.amb, '#cfcfcf') : null);
 		const veil = new T.Mesh(new T.PlaneGeometry(w * (100 / D.F), h * (100 / D.F)), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
 		veil.position.set(0, (g - h / 2) * (100 / D.F), -100); veil.renderOrder = 8; all.push(veil); cam.add(veil);
-		const W = { deep: true, scene, all, cam, behind, between, lifeA, lifeB, ground, far, haze, mid, near, veil, nearDist, dx: 0 };
+		const W = { deep: true, scene, all, cam, behind, between, sky, glow, lifeA, lifeB, ground, far, haze, mid, near, veil, mist, shafts, shadows: [], light: L, nearDist, dx: 0 };
 		W.hasA = S.life.some((b) => b.kind === 'stars' || b.kind === 'clouds');
 		W.hasB = S.life.some((b) => b.kind !== 'stars' && b.kind !== 'clouds');
 		lifeA.visible = W.hasA; lifeB.visible = W.hasB;
 		this.world = W;
+		this.castShadows(true);
+	}
+	/**
+	 * M2: the shadow of a sprite, as a picture (the sprite's own shape, black and soft), fetched once per sprite. Returns
+	 * null while it is still being fetched; the shadows are cast again when it arrives.
+	 */
+	shadeOf(src) {
+		const have = this.shades.get(src);
+		if (have) return have.tex;
+		const entry = { tex: null }; this.shades.set(src, entry);
+		if (typeof Image === 'undefined') return null;
+		const im = new Image();
+		im.onload = () => {
+			const cv = this.doc.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+			const g = cv.getContext('2d'); if (!g || !this.T) return;
+			g.drawImage(im, 0, 0);
+			const px = g.getImageData(0, 0, cv.width, cv.height); shadePixels(px.data, cv.width, cv.height); g.putImageData(px, 0, 0);
+			const t = new this.T.CanvasTexture(cv); t.magFilter = this.T.LinearFilter; t.minFilter = this.T.LinearFilter; t.generateMipmaps = false;
+			entry.tex = t;
+			this.castShadows();
+		};
+		im.onerror = () => { /* (no picture, no shadow) */ };
+		im.src = src;
+		return null;
+	}
+	/** M2: lay a shadow on the ground for each thing the page says stands on it (`quiet`: do not draw afterwards). */
+	castShadows(quiet = false) {
+		const W = this.world; if (!W || !W.deep) return;
+		for (const m of W.shadows) { W.scene.remove(m); m.geometry.dispose(); m.material.dispose(); const k = W.all.indexOf(m); if (k >= 0) W.all.splice(k, 1); }
+		W.shadows = [];
+		const L = W.light, S = this.scene, T = this.T, D = DEPTH;
+		if (L && this.fx.shadows) for (const u of this.units || []) {
+			const rows = u.row - S.horizon;
+			if (rows < 10 || !u.src) continue;   // (it does not stand on the ground: on a phone the enemy is up on its platform in the sky)
+			const tex = this.shadeOf(u.src); if (!tex) continue;
+			const d = distOfRows(rows), q = shadowCorners((u.x - S.w / 2) * d, -D.F * d, (u.w / 2) * d, u.h * d, L), y = -D.CAM_H + 0.3;
+			const geo = new T.BufferGeometry();
+			geo.setAttribute('position', new T.Float32BufferAttribute([q[0][0], y, q[0][1], q[1][0], y, q[1][1], q[2][0], y, q[2][1], q[3][0], y, q[3][1]], 3));
+			geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2));
+			geo.setIndex([0, 1, 2, 2, 1, 3]);
+			const m = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: L.shadow.alpha, depthTest: false, depthWrite: false, side: T.DoubleSide }));
+			m.renderOrder = 4.5; m.frustumCulled = false; m.userData = { keepMap: true, id: u.id, corners: q };
+			W.scene.add(m); W.shadows.push(m); W.all.push(m);
+		}
+		if (!quiet) this.draw();
 	}
 	/** How far away your Pokemon stands: the ground under the row the page measured its feet on. */
 	pivot() { const S = this.scene, rows = this.focusRow != null && S ? this.focusRow - S.horizon : DEPTH.CAM_H; return distOfRows(Math.max(16, Math.min(S ? S.h - S.horizon - 8 : 400, rows))); }
@@ -287,9 +403,12 @@ export class StageLayer extends SceneLayer {
 		W.cam.position.x = at.dx; W.cam.rotation.y = at.yaw;
 		if (W.hasA) { const g = W.behind.getContext('2d'); g.clearRect(0, 0, S.w, S.h); this.lifeBehind(g, t); W.lifeA.material.map.needsUpdate = true; }
 		if (W.hasB) { const g = W.between.getContext('2d'); g.clearRect(0, 0, S.w, S.h); this.lifeBetween(g, t, 0); W.lifeB.material.map.needsUpdate = true; }   // (the layer stands still: the camera moves)
-		const L = this.light;
+		// (M2: lit, the hour is in the light itself; the veil is only the weather's. Unlit, it is the hour's and the weather's.)
+		const L = W.light ? this.wx : this.light;
 		W.veil.visible = !!(L && L.alpha > 0);
 		if (W.veil.visible) { W.veil.material.color.set(L.veil); W.veil.material.opacity = L.alpha; }
+		if (W.mist) W.mist.material.map.offset.x = (t * 0.0016) % 1;
+		for (let k = 0; k < W.shafts.length; k++) W.shafts[k].material.opacity = W.light.shafts * (0.65 + 0.35 * Math.sin(t * 0.07 + k * 1.9));
 		this.gl.render(W.scene, W.cam);
 		const ms = (typeof performance !== 'undefined' ? performance.now() : 0) - t0;
 		this.cost.n++; this.cost.ms += ms; this.cost.max = Math.max(this.cost.max, ms); this.cost.calls = this.gl.info.render.calls;
@@ -336,6 +455,7 @@ export class StageLayer extends SceneLayer {
 		const c = this.cost;
 		const W = this.world, deep = !!(W && W.deep);
 		return { ...super.stats(), renderer: this.mode, why: this.why, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
-			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0 };
+			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0,
+			litOn: this.lit, light: deep && W.light ? { hour: this.hour, sunX: W.light.sunX, sunY: W.light.sunY, disc: !!W.light.disc, glow: !!W.glow, mist: !!W.mist, shafts: W.shafts.length, shadows: W.shadows.map((m) => ({ id: m.userData.id, corners: m.userData.corners })), veil: W.veil.visible ? W.veil.material.opacity : 0, units: (this.units || []).length } : null };
 	}
 }

@@ -69,6 +69,10 @@ try {
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		await page.evaluate(() => { try { localStorage.setItem('micatro_sfx', '0'); } catch { /* ignore */ } });
 		const up = await page.evaluate(() => window.__pokespire.stageReady());
+		// (M2 lit the forest, which is its own test's business, pokespire_light_test: shafts of light cross the sky and
+		//  shadows lie on the ground. This one is about the SPACE: where things stand and how they slide. It looks at the
+		//  scene unlit, as M1 left it.)
+		await page.evaluate(() => window.__pokespire.stageLight(false));
 		await page.evaluate(() => window.__pokespire.newRun('kanto'));
 		await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(); return !!v && v.phase === 'starter'; }), 8000);
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));

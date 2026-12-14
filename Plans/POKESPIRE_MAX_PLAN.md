@@ -248,6 +248,32 @@ Not done, and why it matters for judging the slice:
 - The sway is the only camera move (M4).
 - Not measured on a real phone.
 
+**M2, light, on the forest (2026-12-14, on "Start building M2").** `pokespire/js/stagelight.js`, `stage3d.js`,
+`overworld/tests/pokespire_light_test.mjs`. The slice's second third.
+
+- There is a sun or a moon in the forest's sky by the hour of the run: too high to see by day, low and orange at
+  dusk with the sky glowing round it, a moon with a halo at night, a low rose sun at dawn on the other side.
+- Everything takes the hour's colour. The hour is in the light itself now; the flat veil that used to be laid over
+  the picture is only the weather's.
+- The lands are lit from the sun's side: each shape is brighter toward the sun and darker away from it, with a thin
+  bright edge. Worked out from each sheet's own pixels, once, when the scene is painted.
+- The ground is brighter on the sun's side when the sun is low.
+- A Pokémon that stands on the ground throws a shadow away from the sun: short by day, more than three times as
+  long at dusk and dawn. It stands on the ground itself: the bright disc under it is not shown.
+- Shafts of light lean through the trees by day, dawn and dusk; mist lies on the ground, thickest at the cool hours.
+- Cost: up to 18 draw calls; a steady frame still a few milliseconds at most. A scene is painted once per hour.
+
+Not done:
+- **The Pokémon themselves are not lit.** They are still drawn by the page, with the old dimming at night. The same
+  lighting of a shape from its own pixels is what M3 will put on them, along with the shadow following their motion.
+- A shadow does not move when its Pokémon lunges or bobs (the page animates the sprite; the scene does not know).
+- No real glow pass over the picture (too dear for a phone at this stage): the sun's glow and the shafts are drawn
+  as flat shapes.
+- The forest's landmark gives no light of its own; lands whose landmarks do (the cabin, the lava, the lantern) come
+  at the rollout.
+- On a phone the enemy is on its platform in the sky and throws no shadow.
+- Not measured on a real phone.
+
 ## 8. What this cannot do
 
 - **It will not look like a big-budget 3D PS5 game.** No 3D Pokémon models, no realistic materials. The honest target
