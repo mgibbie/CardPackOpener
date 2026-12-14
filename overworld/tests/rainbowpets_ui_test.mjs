@@ -1135,6 +1135,19 @@ try {
 		await t.page.evaluate(async () => { const g = window.__rpets, a = g.R.legal(g.M.S, 'a').find((x) => x.t === 'paint'); await g.act(a); });
 		await sleep(300);
 		A(await t.page.evaluate(() => { const l = [...document.querySelectorAll('.rp-feed .rp-line')]; return l.length >= 2 && l.some((x) => x.classList.contains('t-paint') && !!x.querySelector('.rp-dot .rp-shape')) && l.some((x) => x.classList.contains('t-move') && !x.querySelector('.rp-dot')); }), 'the log: the line of a paint starts with that swatch (its color and shape); a move has none');
+		// (regression; the game's maker, 2026-12-12: "yellow bar highlighting current move does not resize to fit the text when
+		// text exceeds 1 line". The mark was one band across the bottom of the newest line's whole block: with the line wrapped
+		// to 2, its second line was all yellow and its first had none. It is on the words now, a stroke under each line.)
+		const mark = await t.page.evaluate(() => {
+			const feed = document.querySelector('.rp-feed'), row = feed.querySelector('.rp-line'), m = row.querySelector('.rp-mark');
+			feed.style.width = '110px'; feed.style.maxWidth = '110px'; feed.style.flex = 'none';   // (narrow, so the newest line wraps)
+			const lines = m ? [...m.getClientRects()].filter((r) => r.width > 2) : [], tops = [...new Set(lines.map((r) => Math.round(r.top)))];
+			const rowBg = getComputedStyle(row).backgroundImage, markBg = m ? getComputedStyle(m).backgroundImage : '', rr = row.getBoundingClientRect();
+			const out = { hasMark: !!m, wrapped: tops.length, rowBg, marked: /gradient/.test(markBg), rowH: Math.round(rr.height), lineH: lines.length ? Math.round(lines[0].height) : 0, within: lines.every((r) => r.left >= rr.left - 1 && r.right <= rr.right + 1), older: [...feed.querySelectorAll('.rp-line')].slice(1).every((x) => getComputedStyle(x.querySelector('.rp-mark')).backgroundImage === 'none') };
+			feed.style.width = ''; feed.style.maxWidth = ''; feed.style.flex = '';
+			return out;
+		});
+		A(mark.hasMark && mark.wrapped >= 2 && mark.rowBg === 'none' && mark.marked && mark.rowH > mark.lineH * 1.6 && mark.within && mark.older, 'the newest line of the log, wrapped to ' + mark.wrapped + ' lines: the yellow mark is under the words of each line (not one band across the block), and only the newest line has it', mark);
 		A(!t.errors.length, 'drag and aim: no page errors', t.errors.slice(0, 3));
 		await t.ctx.close();
 	}
