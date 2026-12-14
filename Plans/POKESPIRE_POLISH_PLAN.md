@@ -180,3 +180,13 @@ outside it, a title band, rows as inset strips, buttons as plates; a pop-up arri
 a pop-up took no press from a mouse or a finger (the kit's `.modal-layer` takes none until given `.open`, which this
 game never gave it), so Back in the Bag, a target and a card to forget could be chosen by key or pad only. Shortfalls:
 a card for sale has no price tag of the new kind (its price is in its foot, as before). Not judged by the owner yet.
+
+P8 (2026-12-14, on "Start building P8": `pokespire/js/main.js`, `pokespire/css/pixelui.css`, `pokespire/js/mapscene.js`,
+`overworld/tests/pokespire_fullmap_test.mjs`). As built: the map is the whole stage and its land runs to the edges, with no
+second land behind it; the top bar, the place's plates, the key and the log float on it and every node stands clear of
+them; a Hide button folds the plates down to the place's name, the nodes take the room (wider on a wide screen, taller
+on a phone), the roads and landmarks are repainted once where the nodes now stand, and the choice is kept on the
+device. FOUND AND FIXED (from P3): the rule for a place's canvas also caught the stop's name in the map's panel (both
+were `.ps-place`) and laid it over the whole stage behind everything. Shortfalls: the land has the same number of trees
+as when it was a box, so it is sparser; the log still takes a strip at the foot. With P8 every stage of this plan is
+built; none has been judged by the owner in motion.

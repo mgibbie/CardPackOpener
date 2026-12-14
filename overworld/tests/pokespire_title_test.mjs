@@ -122,7 +122,7 @@ try {
 		// (P5: the starters stand on their land at full strength too; it is on the map that the land behind is faint)
 		await page.evaluate(() => window.__pokespire.act({ t: 'pick', i: 0 }));
 		await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'map' && document.getElementById('stage').dataset.phase === 'map'), 8000); await sleep(200);
-		A(await page.evaluate(() => getComputedStyle(document.querySelector('canvas.ps-stagebg')).opacity === '0.6'), `[${name}] on the map the land behind is faint, as it was`);
+		A(await page.evaluate(() => !document.querySelector('canvas.ps-stagebg') && !!document.querySelector('.ps-map canvas.ps-mapscene')), `[${name}] on the map the title's land is gone: the map is its own land (P8)`);
 		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
 		await page.close();
 	}
