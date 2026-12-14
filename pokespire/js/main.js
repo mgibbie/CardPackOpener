@@ -19,6 +19,7 @@ import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
 import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
 import { faceHTML, nameInWho, nodeTrainer, storyHTML } from './story.js';
+import { FxLayer } from './particles.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
@@ -375,6 +376,10 @@ function mapScreen(main, v, L) {
 }
 
 // ---- a fight: the Pokemon stand on the land the map crosses (a Gym: its arena, in its type's colour)
+// G4: the drawn effect layer over the arena (pokespire/js/particles.js). One layer for the page: a fight's arena is
+// rebuilt every frame of its view, and what is in the air stays in the air.
+const FX = new FxLayer();
+{ const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (mq) { FX.setStill(mq.matches); const on = () => FX.setStill(mq.matches); if (mq.addEventListener) mq.addEventListener('change', on); } }
 let prevFight = null;   // what the last fight frame showed, to animate what changed: { key, units: { uid: { hp, block, energy, fainted } }, round }
 let BY_NAME = null;
 /** The last card the fight's log says was played (the log names it). */
@@ -411,6 +416,7 @@ function combatScreen(main, v, L) {
 	const gymType = (/\((\w+)\)$/.exec(fight.who || '') || [])[1] || null;   // (a Gym Leader's or an Elite Four member's type: their arena takes its colour)
 	const arena = h('div', 'ps-arena land-' + stop.land);
 	let shake = 0;   // (G1: the worst hit of this frame, 0 to 3; the arena shakes with it)
+	const landed = [];   // (G4: the hits of this frame: { uid, type, weight, dir }; each bursts where it landed)
 	arena.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act + ':' + (v.floor || 0), gymType ? TYPE_COL[gymType] : null);
 	if (C.field && C.field.weather) arena.classList.add('has-weather');
 	arena.insertAdjacentHTML('beforeend', terrainHTML(C.field && C.field.terrain, v.region.name + ':' + v.act + ':' + (v.floor || 0)));
@@ -458,6 +464,7 @@ function combatScreen(main, v, L) {
 				// (G1: the hit's WEIGHT is the share of its HP it took: 1 a tenth, 2 a quarter, 3 a half)
 				const share = u.maxHp > 0 ? (p.hp - u.hp) / u.maxHp : 0, weight = share >= 0.5 ? 3 : share >= 0.25 ? 2 : share >= 0.1 ? 1 : 0;
 				if (weight > shake) shake = weight;
+				landed.push({ uid: u.uid, type: (card && card.type) || 'Normal', weight, dir: u.side === 'foe' ? 1 : -1 });
 				e.dataset.weight = weight;
 				e.classList.add('fx-hit'); if (weight >= 2) e.classList.add('fx-heavy'); mon.appendChild(h('div', 'ps-burst', '')).style.setProperty('--fx', (card && TYPE_COL[card.type]) || '#fff'); mon.appendChild(h('div', 'ps-float dmg' + (weight >= 2 ? ' w-' + weight : ''), '-' + (p.hp - u.hp)));
 				if (card) addFx(mon, card, u.side === 'foe' ? 'left' : 'right'); else fxSound('hurt');
@@ -495,6 +502,20 @@ function combatScreen(main, v, L) {
 	arena.appendChild(yours);
 	arena.appendChild(foes);
 	main.appendChild(arena);
+	// (G4: the layer joins this arena, and each hit of the frame bursts on the Pokémon it landed on, at its middle.
+	//  After the rest of the screen is built: the arena takes its real size only once the hand is under it.)
+	queueMicrotask(() => {
+		if (!arena.isConnected) return;
+		FX.attach(arena);
+		if (!landed.length) return;
+		const ar = arena.getBoundingClientRect();
+		for (const hit of landed) {
+			const mon = arena.querySelector('.ps-unit[data-uid="' + String(hit.uid).replace(/["\\]/g, '') + '"] .ps-mon');
+			if (!mon || !ar.width || !ar.height) continue;
+			const r = mon.getBoundingClientRect();
+			FX.hit({ type: hit.type, weight: hit.weight, dir: hit.dir, seed: hit.uid + ':' + C.round + ':' + now.units[hit.uid].hp, x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height });
+		}
+	});
 	// the hand of the Pokemon picked
 	const u = mine.find((x) => x.uid === UI.sel);
 	const hand = h('div', 'ps-hand');
@@ -766,7 +787,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(),
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(),
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
 	wallet: () => Stars.stars(), pay: () => pay,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
