@@ -81,7 +81,26 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 		const gen = fs.readdirSync(path.join(ROOT, 'pokespire/faces')).filter((n) => n.endsWith('.png')), used = new Set(Object.values(St.FACES).flatMap((F) => Object.values(F)).filter((p) => p.startsWith('/pokespire/faces/')).map((p) => p.split('/').pop()));
 		A(gen.length === 30 && gen.every((n) => used.has(n)) && used.size === gen.length && gen.every((n) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/faces', n)); return b.readUInt32BE(16) === 16 && b.readUInt32BE(20) === 32 && b.length < 1200; }), 'the 30 faces cut for Pokespire (tools/pokespire_gen_faces.py) are each one 16 x 32 frame, and each is used', gen.filter((n) => !used.has(n)));
 	}
-	A(St.faceOf('unova', 'Elesa') === '' && St.faceHTML('unova', 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '' && St.faceOf('johto', 'Archer') === '', 'a trainer the game has no sprite of has no face (nothing is drawn in their place), and a random region\'s people have none');
+	A(St.faceOf('unova', 'Elesa') === '' && St.faceHTML('zzz', 'Elesa') === '' && St.faceHTML('unova', 'Nobody') === '' && St.faceHTML(null, 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '' && St.faceOf('johto', 'Archer') === '', 'a trainer the game has no sprite of has no sprite here either (nothing is drawn in their place), and a random region\'s people have none');
+	// ---- the ace stands in (owner, 2026-12-14: "Ace Pokémon" for the five regions with no sprites)
+	{
+		const { SPECIES } = await import('../../pokespire/js/species.js');
+		const none = [], noFile = [], wrong = [];
+		for (const id of CAMPAIGN_IDS) {
+			const C = CAMPAIGNS[id];
+			const people = [...C.gyms, ...C.e4, C.champion, C.villain.boss, C.rival].map((p) => [p.name, p.team[0]]).concat([[C.villain.name, C.villain.grunts[0]]]);
+			for (const [nm, lead] of people) {
+				const h = St.faceHTML(id, nm);
+				if (!h) { none.push(id + ':' + nm); continue; }
+				if (St.faceOf(id, nm)) { if (/ps-ace/.test(h)) wrong.push(id + ':' + nm); continue; }
+				const sp = St.aceOf(id, nm), first = people.find((q) => q[0] === nm)[1];
+				if (sp !== first || !h.includes('ps-ace') || !h.includes('data-ace="' + sp + '"') || !h.includes('/overworld/data/pokemon/' + SPECIES[sp].p) || !h.includes(SPECIES[sp].n)) wrong.push(id + ':' + nm);
+				if (!fs.existsSync(path.join(ROOT, 'overworld/data/pokemon', SPECIES[sp].p))) noFile.push(SPECIES[sp].p);
+			}
+		}
+		A(none.length === 0 && wrong.length === 0 && noFile.length === 0, 'everyone in all 9 campaigns now has a face: the game\'s sprite of them, or (with none) the Pokémon that leads their team, which is named beside theirs', { none, wrong, noFile });
+		A(St.aceOf('unova', 'Elesa') === 'zebstrika' && St.aceOf('galar', 'Leon') === 'dragapult' && St.aceOf('paldea', 'Team Star') === 'shroodle' && St.aceOf('johto', 'Archer') === 'houndoom' && /aria-label="Elesa: Zebstrika"/.test(St.faceHTML('unova', 'Elesa')) && St.aceOf('unova', 'Nobody') === '' && St.aceOf(null, 'Elesa') === '' && !/ps-ace/.test(St.faceHTML('kanto', 'Brock')), 'Elesa is shown by Zebstrika, Leon by Dragapult, Team Star by a Shroodle, Archer by Houndoom; Brock is still Brock');
+	}
 	A(/background-image:url\('\/overworld\/data\/people\/brock\.png'\)/.test(St.faceHTML('kanto', 'Brock')) && /aria-label="Brock"/.test(St.faceHTML('kanto', 'Brock')) && /lt_surge\.png/.test(St.faceHTML('kanto', 'Lt. Surge')) && /sinnoh_wake\.png/.test(St.faceHTML('sinnoh', 'Crasher Wake')), 'a face is that sheet, named for a screen reader (Lt. Surge and Crasher Wake find theirs)');
 	const whos = [['Gym Leader Brock (Rock)', 'Brock'], ['Lance of the Elite Four (Dragon)', 'Lance'], ['Champion Blue', 'Blue'], ['Blue, your rival', 'Blue'], ['Team Rocket grunts', 'Team Rocket'], ['Giovanni of Team Rocket', 'Giovanni'], ['', ''], ['A wild Pidgey', '']];
 	A(whos.every(([w, n]) => St.nameInWho(w) === n), 'a fight\'s banner is read for who it names (a leader, one of the Four, the Champion, the rival, the villains)', whos.map(([w]) => St.nameInWho(w)));
@@ -170,6 +189,10 @@ try {
 		const ch2 = await page.evaluate(() => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.act = 1; const mid = v.map[2] && v.map[2][0]; if (mid) mid.type = 'story'; P.draw(v); const n = document.querySelector('.ps-node.t-story .ps-face'); const out = { title: document.querySelector('.ps-storytitle').textContent, text: document.querySelector('.ps-story').textContent, rival: n ? n.getAttribute('aria-label') : null, gym: (document.querySelector('.ps-node.t-gym .ps-face') || { getAttribute: () => null }).getAttribute('aria-label') }; P.redraw(); return out; });
 		A(ch2.title === 'Chapter 2: Cerulean City' && /Boulder Badge/.test(ch2.text) && /Blue is on this road too/.test(ch2.text) && ch2.rival === 'Blue' && ch2.gym === 'Misty', `[${name}] chapter 2: the Boulder Badge is won, Blue is on the road (and on the story's node), Misty waits`, ch2);
 
+		// (a view of an Unova map: nobody there has a sprite, so the Gym's node and the panel beside the map show Elesa's ace)
+		const un = await page.evaluate(() => { const P = window.__pokespire, v = JSON.parse(JSON.stringify(P.view())); v.campaign = 'unova'; v.act = 3; v.region.gyms[3] = Object.assign({}, v.region.gyms[3], { leader: 'Elesa', type: 'Electric' }); P.draw(v); const n = document.querySelector('.ps-node.t-gym .ps-face.on-node'), b = document.querySelector('.ps-boss .ps-face'), m = document.querySelector('.ps-map').getBoundingClientRect(), r = n && n.getBoundingClientRect(); const out = { node: n && n.dataset.ace, cls: n && n.className, boss: b && b.dataset.ace, inMap: !!r && r.top >= m.top && r.bottom <= m.bottom && r.left >= m.left && r.right <= m.right, sq: !!n && n.offsetWidth === n.offsetHeight, pe: n && getComputedStyle(n).pointerEvents, title: document.querySelector('.ps-storytitle').textContent }; P.redraw(); return out; });
+		A(un.node === 'zebstrika' && /ps-ace/.test(un.cls) && un.boss === 'zebstrika' && un.inMap && un.sq && un.pe === 'none' && un.title === 'Chapter 4: Nimbasa City', `[${name}] on an Unova map Elesa's Zebstrika stands on the Gym's node and beside the map (whole inside the map, never in a tap's way)`, un);
+		await shot('1_map_unova');
 		// ---- into a fight
 		await page.evaluate(() => { const P = window.__pokespire; P.act(P.legal().find((a) => a.t === 'go')); });
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.view().phase === 'combat'), 8000), `[${name}] a fight begins`);
@@ -241,6 +264,11 @@ try {
 		const who = await page.evaluate(() => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face'), ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { text: w.textContent, face: f && f.getAttribute('aria-label'), file: f && f.style.backgroundImage, fits: wr.left >= ar.left && wr.right <= ar.right, h: f && f.offsetHeight }; });
 		A(who.text === 'Gym Leader Brock (Rock)' && who.face === 'Brock' && /brock\.png/.test(who.file) && who.fits && who.h >= 24, `[${name}] in Brock's Gym the banner shows his face beside his name, and still fits`, who);
 		await shot('6_gym');
+		// a region with no sprites of its people: the ace stands in
+		await draw(`v.campaign = 'unova'; v.fight.who = 'Gym Leader Elesa (Electric)';`);
+		const ace = await page.evaluate(async () => { const w = document.querySelector('.ps-arena .ps-who'), f = w.querySelector('.ps-face.ps-ace'); if (!f) return null; const u = (/url\("?([^")]+)"?\)/.exec(getComputedStyle(f).backgroundImage) || [])[1]; const ok = await new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = u; }); const ar = document.querySelector('.ps-arena').getBoundingClientRect(), wr = w.getBoundingClientRect(); return { label: f.getAttribute('aria-label'), ace: f.dataset.ace, ok, sq: f.offsetWidth === f.offsetHeight && f.offsetWidth >= 24, size: getComputedStyle(f).backgroundSize, fits: wr.left >= ar.left && wr.right <= ar.right, text: w.textContent }; });
+		A(!!ace && ace.label === 'Elesa: Zebstrika' && ace.ace === 'zebstrika' && ace.ok && ace.sq && ace.size === 'contain' && ace.fits && ace.text === 'Gym Leader Elesa (Electric)', `[${name}] in Unova, Elesa's banner shows her Zebstrika (the game's sprite, it loads, whole in a square) and still fits`, ace);
+		await shot('6_ace');
 		await draw(`v.fight.who = 'Gym Leader Zed (Rock)';`);
 		A(await page.evaluate(() => !document.querySelector('.ps-who .ps-face') && document.querySelector('.ps-arena .ps-who').textContent === 'Gym Leader Zed (Rock)'), `[${name}] a leader the game has no sprite of has a banner with no face`);
 
