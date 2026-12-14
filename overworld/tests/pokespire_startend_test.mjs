@@ -94,7 +94,7 @@ try {
 
 		// ---- back to the run
 		await page.evaluate(() => window.__pokespire.redraw()); await sleep(300);
-		A(await page.evaluate(() => document.getElementById('stage').dataset.phase === 'map' && !document.querySelector('.ps-lineup') && getComputedStyle(document.querySelector('canvas.ps-stagebg')).opacity === '0.6' && getComputedStyle(document.querySelector('canvas.ps-stagebg')).filter === 'none'), `[${name}] back on the map the land is faint and in colour again`);
+		A(await page.evaluate(() => document.getElementById('stage').dataset.phase === 'map' && !document.querySelector('.ps-lineup') && !document.querySelector('canvas.ps-stagebg') && getComputedStyle(document.querySelector('.ps-map canvas.ps-mapscene')).filter === 'none'), `[${name}] back on the map the end's grey land is gone, and the map is in colour`);
 		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
 		await page.close();
 	}

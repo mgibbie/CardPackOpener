@@ -89,7 +89,7 @@ try {
 
 		// ---- the map is as it was
 		const map = await look([]);
-		A(map.phase === 'map' && map.place.kind === null && !map.pc && map.bg === '0.6', `[${name}] on the map nothing changed: no place is drawn, and the land behind is faint`, { place: map.place.kind, bg: map.bg });
+		A(map.phase === 'map' && map.place.kind === null && !map.pc && map.bg === null, `[${name}] on the map no place is drawn (and no land behind it: the map is its own, P8)`, { place: map.place.kind, bg: map.bg });
 
 		// ---- a Pokémon Center: a room
 		await draw(`v.phase = 'rest'; v.pending = { rest: true };`, 'center');
@@ -154,7 +154,7 @@ try {
 		// ---- back to the run: the place leaves with its screen
 		await page.evaluate(() => window.__pokespire.redraw()); await sleep(300);
 		const back = await look([]);
-		A(back.phase === 'map' && back.place.kind === null && !back.pc && back.bg === '0.6' && !back.place.awake, `[${name}] back on the map the place is gone and asleep`, { place: back.place.kind, awake: back.place.awake });
+		A(back.phase === 'map' && back.place.kind === null && !back.pc && back.bg === null && !back.place.awake, `[${name}] back on the map the place is gone and asleep`, { place: back.place.kind, awake: back.place.awake });
 		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
 		await page.close();
 	}

@@ -273,7 +273,7 @@ html.q-still #stage .ps-menu .ps-mlist .btn::before { animation: none; }
    grass, an event and a reward were a heading and some buttons on a faint land. Each is a place now (places.js): a
    room for the Center and the Mart; the stop's own land at full strength for the other three, with tall grass, or a
    bend in the road and what the event is about, drawn on it. Here each screen is laid out round its place. */
-#stage .ps-place { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: -1; }
+#stage > canvas.ps-place { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: -1; }   /* (the CANVAS only: the map's side panel has a .ps-place of its own, the stop's name) */
 #stage[data-phase="grass"] .ps-stagebg, #stage[data-phase="event"] .ps-stagebg, #stage[data-phase="reward"] .ps-stagebg { opacity: 1; }
 /* (the choices of a Center and of an event: a column of pixel plates at the foot of the screen, to one side on a wide
     one, so the room or the road is seen) */
@@ -408,3 +408,31 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-replay-bar .ps-rp-lbl { background: #10131b; color: #fff6c8; padding: 4px 12px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1); }
 /* (a passing word: a pixel plate too. It is the page's, outside the stage.) */
 .ps-toast { border-radius: 0; background: #10131b; box-shadow: 0 0 0 3px #fff6c8, 0 6px 0 3px rgba(0, 0, 0, .5); }
+
+/* ================================================================ P8: THE MAP FILLS ITS SCREEN
+   (Plans/POKESPIRE_POLISH_PLAN.md; owner, 2026-12-14: "Start building P8"). The map was a box in the middle of its
+   screen with a panel beside it. Its land runs to the edges now, and the top bar, the place's plates, the key and the
+   log float on it. The plates fold away (main.js keeps the nodes clear of whatever floats). */
+#stage[data-phase="map"] .ps-main { justify-content: flex-end; }
+#stage[data-phase="map"] .ps-mapwrap { flex: 0 0 auto; display: block; min-height: 0; }
+#stage[data-phase="map"] .ps-map { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; flex: none; border: 0; box-shadow: none; z-index: 0; }
+#stage[data-phase="map"] .ps-log, #stage[data-phase="map"] .ps-legend { position: relative; z-index: 1; }
+#stage[data-phase="map"] .ps-hud { background: rgba(12, 14, 20, .78); }
+#stage[data-phase="map"] .ps-legend { align-self: center; color: #dfe8ee; background: rgba(12, 14, 20, .8); padding: 3px 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+/* (the plates: the place's name with its fold button; under it the chapter, the region's map and who waits ahead) */
+#stage[data-phase="map"] .ps-mapside { position: absolute; right: 12px; top: 122px; width: 304px; z-index: 1; flex: none; gap: 8px; padding: 10px; border-top: 0;
+	background: rgba(16, 19, 27, .88); box-shadow: 0 0 0 4px #10131b, 0 0 0 6px rgba(255, 246, 200, .4), 0 8px 0 6px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 255, 255, .08); }
+#stage[data-phase="map"] .ps-mapside.folded { width: auto; max-width: 304px; }
+#stage .ps-sidehead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#stage .ps-sidehead .ps-place { position: static; width: auto; height: auto; }
+#stage .ps-sidehead .btn { margin: 0; flex: 0 0 auto; font-size: 20px; padding: 4px 12px; box-shadow: 0 0 0 3px #10131b, 0 4px 0 3px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); }
+#stage .ps-sidehead .btn:hover:not(:disabled), #stage .ps-sidehead .btn:focus-visible { box-shadow: 0 0 0 3px #fff6c8, 0 4px 0 3px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); outline: none; }
+#stage .ps-sidebody { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+#stage[data-phase="map"] .ps-sidebody .ps-regionmap { max-height: 236px; }
+/* (the phone's tall screen: the plates lie across its foot, over the key and the log) */
+#stage.portrait[data-phase="map"] .ps-mapside { left: 8px; right: 8px; top: auto; bottom: 152px; width: auto; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+#stage.portrait[data-phase="map"] .ps-mapside.folded { left: auto; max-width: none; }
+#stage.portrait[data-phase="map"] .ps-sidebody { flex-direction: row; flex-wrap: wrap; align-items: center; }
+#stage.portrait[data-phase="map"] .ps-sidebody .ps-motto { flex: 1 1 100%; }
+#stage.portrait[data-phase="map"] .ps-sidebody .ps-story { flex: 1 1 100%; }
+#stage.portrait[data-phase="map"] .ps-sidebody .ps-regionmap { width: 150px; max-height: 150px; }

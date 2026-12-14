@@ -143,8 +143,9 @@ export class MapLayer {
 		if (!this.canvas || !map) return null;
 		const w = Math.max(8, R(map.clientWidth / PIXEL)), h = Math.max(8, R(map.clientHeight / PIXEL));
 		const pts = nodes.map((n) => ({ r: n.r, c: n.c, type: n.type, x: R(n.px * w), y: R(n.py * h) }));
-		const key = [land, seed, w, h, pts.length, edges.length, tint || ''].join('|');
-		if (!this.scene || this.scene.key !== key) { this.scene = mapSceneOf(land, seed, w, h, pts, edges, { tint }); this.canvas.width = w; this.canvas.height = h; this.paint(); }
+		// (P8: where the nodes stand is part of what the scene is: when the map's plates fold away the nodes move, and the roads and landmarks with them)
+		const key = [land, seed, w, h, pts.length, edges.length, tint || ''].join('|'), at = pts.length ? [pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y].join(',') : '';
+		if (!this.scene || this.scene.key !== key || this.at !== at) { this.at = at; this.scene = mapSceneOf(land, seed, w, h, pts, edges, { tint }); this.canvas.width = w; this.canvas.height = h; this.paint(); }
 		this.walked = walked.slice();
 		const first = map.querySelector('.ps-backdrop'), after = first ? first.nextSibling : map.firstChild;
 		if (this.canvas.parentNode !== map || this.canvas.previousSibling !== first) map.insertBefore(this.canvas, after === this.canvas ? this.canvas.nextSibling : after);

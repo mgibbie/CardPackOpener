@@ -243,10 +243,10 @@ function render(v, L) {
 	//  an event and a reward are out on the stop's own land: the very ground a fight there is fought on, at full strength.)
 	if (!v || v.phase !== 'combat') queueMicrotask(() => {
 		if (!stage.isConnected || stage.querySelector('.ps-arena')) return;
-		const ph = v ? v.phase : '', room = ph === 'rest' ? 'center' : ph === 'shop' ? 'mart' : '', out = ph === 'grass' || ph === 'event' || ph === 'reward';
+		const ph = v ? v.phase : '', room = ph === 'rest' ? 'center' : ph === 'shop' ? 'mart' : ph === 'map' ? 'map' : '', out = ph === 'grass' || ph === 'event' || ph === 'reward';   // (P8: the map is its own land, over the whole stage: none is drawn behind it)
 		const hour = v ? hourOf(v.floor || 0) : 'day', here = v && v.region ? v.region.name + ':' + v.act + ':' + (v.floor || 0) : '';
 		if (!room) BACKDROP.show(stage, v && v.region ? { land: stopOf(v).land, seed: out ? here : v.region.name + ':' + v.act + ':bg', hour } : { land: TITLE_LAND.land, seed: 'title:' + TITLE_LAND.land, hour: TITLE_LAND.hour });
-		const kind = room || (ph === 'grass' ? 'grass' : ph === 'event' ? 'event:' + ((v.pending && v.pending.event) || 'lostitem') : '');
+		const kind = (room === 'map' ? '' : room) || (ph === 'grass' ? 'grass' : ph === 'event' ? 'event:' + ((v.pending && v.pending.event) || 'lostitem') : '');
 		const bar = stage.querySelector(':scope > .ps-hud');   // (a room hangs nothing on its wall behind the top bar)
 		if (kind) PLACE.show(stage, { kind, seed: here, hour, top: bar ? bar.offsetTop + bar.offsetHeight : 0 }); else PLACE.hide();
 	});
@@ -420,12 +420,18 @@ function standHTML(species, types) {
 const MAPSCENE = new MapLayer();
 let mapTrail = null;   // (the roads walked on the map being shown: { key, at: {r,c} | null, roads: [[from, to]] }; the view only says where you are)
 const WALKED = [];   // (the last roads walked: 'r,c>r,c'; the tests read it)
+// P8: the map is the whole stage. Its land runs to the edges; the top bar, the chapter's plates, the key and the log
+// float on it. The nodes stand in the part of it that nothing floats over (in hundredths of the stage): the plates
+// can be folded away, and then the nodes take the room they leave.
+let MAPFOLD = (() => { try { return localStorage.getItem('pokespire_mapfold') === '1'; } catch { return false; } })();
+const mapBoxOf = (tall, folded) => (tall ? { x0: 2, x1: 98, y0: 26.5, y1: folded ? 86 : 66 } : { x0: 2, x1: folded ? 98 : 76, y0: 14.5, y1: 84.5 });
 function mapScreen(main, v, L) {
 	const rows = v.map || [], th = themeOf(v), stop = stopOf(v);
 	const wrap = h('div', 'ps-mapwrap');
 	const map = h('div', 'ps-map');
-	const n = rows.length, W = 7;
-	const pos = (r, c) => ({ x: ((c + 0.5) / W) * 100, y: 100 - ((r + 0.5) / n) * 100 });
+	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD);
+	map.dataset.box = [B.x0, B.x1, B.y0, B.y1].join(' ');
+	const pos = (r, c) => ({ x: B.x0 + ((c + 0.5) / W) * (B.x1 - B.x0), y: B.y1 - ((r + 0.5) / n) * (B.y1 - B.y0) });
 	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
 	for (const row of rows) for (const nd of row) for (const c of nd.next) { const a = pos(nd.r, nd.c), b = pos(nd.r + 1, c); svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`; }
 	svg += '</svg>';
@@ -456,7 +462,7 @@ function mapScreen(main, v, L) {
 	// (your lead Pokémon stands where you are: the game's own sprite of it, as on the team bar; before the first step it waits below the map)
 	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
 	if (lead) {
-		const here = at ? pos(at.r, at.c) : { x: 50, y: 100 - 0.12 * (100 / Math.max(1, n)) }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
+		const here = at ? pos(at.r, at.c) : { x: (B.x0 + B.x1) / 2, y: B.y1 - 0.12 * ((B.y1 - B.y0) / Math.max(1, n)) }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
 		const w = h('div', 'ps-walker' + (stepped ? ' walking' : ''), img(lead.species, false, 'ps-walkspr'));
 		w.dataset.species = lead.species; w.setAttribute('aria-hidden', 'true');
 		w.style.left = (was ? was.x : here.x) + '%'; w.style.top = (was ? was.y : here.y) + '%';
@@ -475,7 +481,14 @@ function mapScreen(main, v, L) {
 	const side = h('div', 'ps-mapside');
 	const foe = league ? `<div class="ps-boss"><div><div class="ps-faces">${[...(v.region.e4 || []).map((e) => e.name), v.region.champion].map((nm) => faceHTML(v.campaign, nm)).join('')}</div><div class="ps-bossname">The Pokémon League</div><div class="muted">${(v.region.e4 || []).map((e) => esc(e.name)).join(', ')}</div><div>then Champion <b>${esc(v.region.champion || '')}</b></div></div></div>`
 		: gym ? `<div class="ps-boss">${faceHTML(v.campaign, gym.leader)}<span class="ps-bossbadge">${badgeHTML(v, v.act, gym.type)}</span><div><div class="muted">${esc(v.region.towns[v.act] || '')} Gym</div><div class="ps-bossname">${esc(gym.leader)}</div><div>${typeChip(gym.type)}</div></div></div>` : '';
-	side.innerHTML = `<div class="ps-place">${esc(stop.place)}</div><div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${storyHTML(v)}${regionMapSVG(v)}${foe}`;
+	// (P8: the place's name stays; the chapter, the region's map and who waits ahead fold away under it)
+	const head = h('div', 'ps-sidehead', `<div class="ps-place">${esc(stop.place)}</div>`);
+	const fb = btn(MAPFOLD ? 'Show' : 'Hide', 'grey b-fold', () => { MAPFOLD = !MAPFOLD; try { localStorage.setItem('pokespire_mapfold', MAPFOLD ? '1' : '0'); } catch { /* not kept */ } render(V, legalNow()); }, { title: MAPFOLD ? 'Show the chapter, the region and who waits ahead' : 'Fold these away to see more of the map' });
+	fb.setAttribute('aria-expanded', MAPFOLD ? 'false' : 'true');
+	head.appendChild(fb);
+	side.appendChild(head);
+	if (MAPFOLD) side.classList.add('folded');
+	else side.appendChild(h('div', 'ps-sidebody', `<div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${storyHTML(v)}${regionMapSVG(v)}${foe}`));
 	wrap.appendChild(side);
 	main.appendChild(wrap);
 	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([k, nm]) => `<span class="ps-lg">${nodeIcon(k)} ${nm}</span>`).join(' · ')));
@@ -1022,7 +1035,7 @@ window.__pokespire = {
 	ask: (title, labels, cls = 'b-target') => choose(title, (labels || []).map((label) => ({ label: esc(label), fn: () => {}, cls }))), replayLink: () => (rec ? '/pokespire/?replay=' + SV.replayParam(rec.seed, rec.campaign, rec.acts) : null),
 	legal: () => legalNow(), act: (a) => act(a),
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
-	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(), title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
+	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(), mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
