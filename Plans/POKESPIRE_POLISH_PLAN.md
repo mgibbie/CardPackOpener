@@ -162,3 +162,12 @@ a field of grass with the wild Pokémon in it at fight size, a bend in the road 
 and the reward's cards lying askew on the ground. Shortfalls: no person stands in any room (by the plan); the Mart's
 goods are still flat slabs (P6) and cover its shelves; the log still takes a strip at the foot of these screens; the
 tall grass is green on every land, snow and desert too. Not judged by the owner yet.
+
+P5 (2026-12-14, on "Start building P5": `pokespire/css/pixelui.css`, `pokespire/js/main.js`,
+`overworld/tests/pokespire_startend_test.mjs`). As built: each starter stands at fight size (192) on a stepped platform in
+its type's colour (a second type is the rim), with one of each of its first cards fanned beside it and the number of
+copies on it; the written list stays under its name. A run won ends on the team lined up the same way under the
+campaign's last words with the 8 Gym badges in a row; a run lost ends on the same line-up in grey on a grey land, with
+the map it reached and its badges beside empty places. Shortfalls: the fanned cards are too small to read until pointed
+at (a finger gets the written list); the lost line-up is only greyed, not posed; nothing moves on these screens beyond
+the land. Not judged by the owner yet.
