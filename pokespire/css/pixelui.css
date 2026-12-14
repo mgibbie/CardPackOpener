@@ -267,3 +267,46 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 html.q-still #stage .ps-menu .ps-mlist .btn::before { animation: none; }
 #stage.portrait .ps-menu .ps-mlist { width: 520px; }
 #stage.portrait .ps-menu.sub .ps-mlist { width: 640px; }
+
+/* ================================================================ P3: A PLACE FOR EVERY STOP
+   (Plans/POKESPIRE_POLISH_PLAN.md; owner, 2026-12-14: "Start building P3"). A Pokemon Center, a Poke Mart, the tall
+   grass, an event and a reward were a heading and some buttons on a faint land. Each is a place now (places.js): a
+   room for the Center and the Mart; the stop's own land at full strength for the other three, with tall grass, or a
+   bend in the road and what the event is about, drawn on it. Here each screen is laid out round its place. */
+#stage .ps-place { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; z-index: -1; }
+#stage[data-phase="grass"] .ps-stagebg, #stage[data-phase="event"] .ps-stagebg, #stage[data-phase="reward"] .ps-stagebg { opacity: 1; }
+/* (the choices of a Center and of an event: a column of pixel plates at the foot of the screen, to one side on a wide
+    one, so the room or the road is seen) */
+#stage[data-phase="rest"] .ps-main, #stage[data-phase="event"] .ps-main { justify-content: space-between; padding-bottom: 30px; }
+#stage[data-phase="rest"] .ps-acts.col, #stage[data-phase="event"] .ps-acts.col { width: 500px; max-width: 100%; gap: 20px; align-self: flex-end; margin-right: 44px; }
+#stage.portrait[data-phase="rest"] .ps-acts.col, #stage.portrait[data-phase="event"] .ps-acts.col { width: 620px; align-self: center; margin-right: 0; }
+#stage[data-phase="rest"] .ps-acts.col .btn, #stage[data-phase="event"] .ps-acts.col .btn { margin: 0; box-shadow: 0 0 0 4px #10131b, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+#stage[data-phase="rest"] .ps-acts.col .btn:hover:not(:disabled), #stage[data-phase="rest"] .ps-acts.col .btn:focus-visible, #stage[data-phase="event"] .ps-acts.col .btn:hover:not(:disabled), #stage[data-phase="event"] .ps-acts.col .btn:focus-visible { box-shadow: 0 0 0 4px #fff6c8, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); outline: none; }
+#stage[data-phase="event"] .ps-main > .ps-head { max-width: 900px; font-size: 30px; }
+/* (the tall grass: the wild Pokemon stand in it at the size they fight at, a strip of grass before their feet) */
+#stage[data-phase="grass"] .ps-main { justify-content: flex-end; padding-bottom: 4px; gap: 8px; }   /* (low on the screen: their feet are IN the field) */
+#stage[data-phase="grass"] .ps-main > .ps-head { margin-bottom: auto; }
+#stage[data-phase="grass"] .ps-starters { gap: 26px; flex-wrap: nowrap; align-items: flex-end; }
+#stage[data-phase="grass"] .ps-starter { background: none; box-shadow: none; padding: 0; width: 250px; gap: 6px; }
+#stage[data-phase="grass"] .ps-wild { position: relative; width: 192px; height: 192px; }
+#stage[data-phase="grass"] .ps-bigspr { width: 192px; height: 192px; object-position: 50% 100%; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .25)); }
+#stage[data-phase="grass"] .ps-tuft { position: absolute; left: -22px; right: -22px; bottom: -8px; height: 36px; background-repeat: repeat-x; background-size: auto 100%; image-rendering: pixelated; pointer-events: none; }
+#stage[data-phase="grass"] .ps-sname { background: rgba(12, 14, 20, .8); padding: 2px 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+#stage[data-phase="grass"] .ps-starter .btn { box-shadow: 0 0 0 4px #10131b, 0 6px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); margin-top: 6px; }
+#stage.portrait[data-phase="grass"] .ps-starters { gap: 8px; flex-wrap: wrap; }
+#stage.portrait[data-phase="grass"] .ps-starter { width: 240px; }
+/* (a reward: the cards lie on the ground the fight was on, each a little askew, and straighten when pointed at) */
+#stage[data-phase="reward"] .ps-main { justify-content: flex-end; padding-bottom: 26px; gap: 14px; }
+#stage[data-phase="reward"] .ps-main > .ps-head { margin-bottom: auto; }
+#stage[data-phase="reward"] .ps-offer { gap: 26px; padding-bottom: 8px; }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn { filter: drop-shadow(0 12px 0 rgba(0, 0, 0, .3)); transition: rotate .12s steps(3), translate .12s steps(3); }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn:nth-child(4n+1) { rotate: -4deg; }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn:nth-child(4n+2) { rotate: 2deg; translate: 0 6px; }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn:nth-child(4n+3) { rotate: 5deg; }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn:nth-child(4n+4) { rotate: -2deg; translate: 0 4px; }
+#stage[data-phase="reward"] .ps-offer .ps-cardbtn:hover:not(:disabled), #stage[data-phase="reward"] .ps-offer .ps-cardbtn:focus-visible { rotate: 0deg; translate: 0 -8px; }
+#stage[data-phase="reward"] .ps-offer .pc-card { --cw: 176px; }
+#stage.portrait[data-phase="reward"] .ps-offer { gap: 14px; }
+#stage.portrait[data-phase="reward"] .ps-offer .pc-card { --cw: 150px; }
+
+#stage.portrait[data-phase="grass"] .ps-starter .btn { width: 224px; }

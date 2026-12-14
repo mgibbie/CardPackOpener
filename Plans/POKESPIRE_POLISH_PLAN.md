@@ -152,3 +152,13 @@ drifts no faster than behind any other menu; no Pokémon or figure stands in the
 - **Trainers:** only the figures drawn for Pokespire can be redrawn or given more. Those shown by the game's own
   sprites stay as they are.
 - **"As good as" is the owner's call,** made on each stage's before-and-after, never a test's or Claude's.
+
+
+P3 (2026-12-14, on "Start building P3": `pokespire/js/places.js`, `pokespire/css/pixelui.css`,
+`overworld/tests/pokespire_places_test.mjs`). As built: a Pokémon Center and a Poké Mart are rooms over the whole screen,
+drawn at twice the far land's pixel, with nothing hung behind the top bar and a window that shows the run's hour; the
+tall grass, an event and a reward are on the stop's own land at full strength (the same land and seed as a fight there):
+a field of grass with the wild Pokémon in it at fight size, a bend in the road with one prop for each of the 7 events,
+and the reward's cards lying askew on the ground. Shortfalls: no person stands in any room (by the plan); the Mart's
+goods are still flat slabs (P6) and cover its shelves; the log still takes a strip at the foot of these screens; the
+tall grass is green on every land, snow and desert too. Not judged by the owner yet.
