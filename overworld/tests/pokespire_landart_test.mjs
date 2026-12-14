@@ -134,5 +134,24 @@ const has = (rects, col) => rects.filter((r) => r[4] === col);
 	}
 }
 
+// ---- the third batch: a landmark of its own for each of the twelve natural lands
+{
+	const NATURAL = ['forest', 'meadow', 'coast', 'volcano', 'snow', 'desert', 'marsh', 'mountain', 'autumn', 'rainforest', 'tropical', 'graveyard'];
+	A(Object.keys(S.LANDMARKS).sort().join() === [...NATURAL].sort().join() && S.LANDS.filter((l) => !NATURAL.includes(l)).every((l) => S.landmarkOf(l, 'art', 728, 281) === null), 'each of the twelve natural lands has a landmark, and the seven built lands (which have their own buildings now) have none');
+	const marks = NATURAL.map((l) => S.landmarkOf(l, 'art', 728, 281));
+	A(marks.every((m) => m.rects.length >= 16 && m.rects.every((r) => r.slice(0, 4).every(Number.isInteger) && /^#[0-9a-f]{6}$/.test(r[4]) && r[2] > 0 && r[3] > 0 && r[0] % 2 === m.x % 2 && r[2] % 2 === 0 && r[3] % 2 === 0)), 'a landmark is 16 or more rectangles in real colours, in doubled pixels', marks.map((m) => [m.land, m.rects.length]));
+	const span = (m) => ({ l: Math.min(...m.rects.map((r) => r[0])), r: Math.max(...m.rects.map((r) => r[0] + r[2])), t: Math.min(...m.rects.map((r) => r[1])), b: Math.max(...m.rects.map((r) => r[1] + r[3])) });
+	A(marks.every((m) => { const s = span(m); return m.x >= 728 * 0.4 && m.x <= 728 * 0.6 && s.b >= 281 && s.b <= 281 + 6 && 281 - s.t >= 36 && 281 - s.t <= 90 && s.r - s.l >= 60 && s.r - s.l <= 180; }), 'it stands where the ground begins, in the middle of the scene between the two sides, tall enough to be seen (36 to 90) and no wider than 180', marks.map((m) => { const s = span(m); return [m.land, 281 - s.t, s.r - s.l]; }));
+	A(NATURAL.every((l) => span(S.landmarkOf(l, 'art', 712, 114)).t > -8), 'and it fits the shortest scene: none stands out of the top of it');
+	const sig = marks.map((m) => [...new Set(m.rects.map((r) => r[4]))].sort().join());
+	A(new Set(sig).size === 12, 'no two lands have the same landmark');
+	A(NATURAL.every((l) => JSON.stringify(S.landmarkOf(l, 'art', 728, 281)) === JSON.stringify(marks[NATURAL.indexOf(l)])) && NATURAL.some((l) => S.landmarkOf(l, 'other', 728, 281).x !== marks[NATURAL.indexOf(l)].x), 'the same stop has it in the same place, and another stop elsewhere');
+	// (it is IN the scene: on the middle layer, and nothing else of the scene moved to make room for it)
+	const inScene = NATURAL.map((l) => { const sc = S.sceneOf(l, 'art', W, H, {}), m = S.landmarkOf(l, 'art', sc.w + 2 * S.MARGIN, sc.horizon + 2), mid = sc.layers[1].rects; return m.rects.every((r, i) => JSON.stringify(mid[mid.length - m.rects.length + i]) === JSON.stringify(r)); });
+	A(inScene.every(Boolean), 'each is drawn in its land\'s scene, on the middle layer, over what already stood there');
+	const lit = (l, col) => S.landmarkOf(l, 'art', 728, 281).rects.some((r) => r[4] === col);
+	A(lit('snow', '#ffd86a') && lit('mountain', '#ffd86a') && lit('graveyard', '#ffd86a') && lit('rainforest', '#bfe8f4') && lit('volcano', '#e8602a') && lit('meadow', '#f4f0e0') && lit('desert', '#4a9a58') && lit('tropical', '#c8a040'), 'a lit window in the snow\'s cabin and the mountain\'s hut, a lantern at the graveyard\'s gate, falling water in the rainforest, lava by the volcano, sails on the meadow\'s windmill, a cactus in the desert, thatch on the tropical hut');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
