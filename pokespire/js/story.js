@@ -1,20 +1,23 @@
 // pokespire/js/story.js — THE STORY A CAMPAIGN TELLS, AND ITS TRAINERS' FACES (Plans/POKESPIRE_PLAN.md, stage 9; owner,
 // 2026-12-14). VIEW ONLY: words and pictures made from a run's view. Nothing here reads or changes a run.
 //
-// The faces are the game's OWN sprites (the people who walk its overworld: overworld/data/people and
-// overworld/people_extra), never a newly drawn likeness. A trainer the game has no sprite of has no face here: their
+// The faces are the game's OWN sprites (the people who walk its overworld, overworld/data/people, and those of the games it is
+// built from, cut to pokespire/faces), never a newly drawn likeness. A trainer the game has no sprite of has no face here: their
 // node keeps its badge or its icon.
 import { CAMPAIGNS, STORY, BADGES } from './campaigns.js';
 
-const D = '/overworld/data/people/', X = '/overworld/people_extra/';
+const D = '/overworld/data/people/';
 const d = (...names) => Object.fromEntries(names.map((n) => [n, D + n.toLowerCase().replace(/[^a-z]+/g, '_').replace(/_$/, '') + '.png']));
 const s = (...names) => Object.fromEntries(names.map((n) => [n, D + 'sinnoh_' + n.toLowerCase() + '.png']));
-const x = (...names) => Object.fromEntries(names.map((n) => [n, X + n.toLowerCase() + '.png']));
+// (cut by tools/pokespire_gen_faces.py from the sheets of the games the overworld is built from: one frame each, clear behind)
+const F = '/pokespire/faces/';
+const f = (region, ...names) => Object.fromEntries(names.map((n) => [n, F + region + '_' + n.toLowerCase() + '.png']));
 /** A campaign's people the game has a sprite of: { region: { name: the sheet's address } }. A sheet's first frame faces you. */
 export const FACES = {
 	kanto: { ...d('Brock', 'Misty', 'Lt. Surge', 'Erika', 'Koga', 'Sabrina', 'Blaine', 'Giovanni', 'Lorelei', 'Bruno', 'Agatha', 'Lance', 'Blue'), 'Team Rocket': D + 'rocket_m.png' },
-	johto: { ...d('Koga', 'Bruno', 'Lance'), ...s('Jasmine'), 'Team Rocket': D + 'rocket_m.png' },
-	hoenn: { ...x('Roxanne', 'Brawly', 'Wattson', 'Flannery', 'Norman', 'Winona', 'Wallace', 'Steven'), 'Tate & Liza': X + 'tate.png', May: D + 'rs_may.png' },
+	// (Johto's are Crystal's own people: half the height of the others, each at the foot of its frame)
+	johto: { ...f('johto', 'Falkner', 'Bugsy', 'Whitney', 'Morty', 'Chuck', 'Jasmine', 'Pryce', 'Clair', 'Will', 'Koga', 'Bruno', 'Karen', 'Lance'), Silver: F + 'johto_rival.png', 'Team Rocket': F + 'johto_rocket.png' },
+	hoenn: { ...f('hoenn', 'Roxanne', 'Brawly', 'Wattson', 'Flannery', 'Norman', 'Winona', 'Wallace', 'Steven', 'Sidney', 'Phoebe', 'Glacia', 'Drake', 'Archie'), 'Tate & Liza': F + 'hoenn_tate.png', 'Team Aqua': F + 'hoenn_aqua_member_m.png', May: D + 'rs_may.png' },
 	sinnoh: { ...s('Roark', 'Gardenia', 'Maylene', 'Fantina', 'Byron', 'Candice', 'Volkner', 'Aaron', 'Bertha', 'Flint', 'Lucian', 'Cynthia', 'Barry', 'Cyrus'), 'Crasher Wake': D + 'sinnoh_wake.png', 'Team Galactic': D + 'sinnoh_galaxy_grunt_m.png' },
 };
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

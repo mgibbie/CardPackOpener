@@ -66,14 +66,22 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 		const C = CAMPAIGNS[reg], names = [...C.gyms.map((g) => g.name), ...C.e4.map((e) => e.name), C.champion.name, C.rival.name, C.villain.name, C.villain.boss.name];
 		if (!names.includes(nm)) notIn.push(reg + ':' + nm);
 		const file = path.join(ROOT, f);
-		if (!/^\/overworld\/(data\/people|people_extra)\/[a-z_]+\.png$/.test(f) || !fs.existsSync(file)) { bad.push(f); continue; }
+		if (!/^\/(overworld\/data\/people|pokespire\/faces)\/[a-z_]+\.png$/.test(f) || !fs.existsSync(file)) { bad.push(f); continue; }
 		const buf = fs.readFileSync(file);
 		if (buf.readUInt32BE(20) !== 32 || buf.readUInt32BE(16) % 16 !== 0) bad.push(f + ' ' + buf.readUInt32BE(16) + 'x' + buf.readUInt32BE(20));
+		// (clear behind the person: a sheet whose background is a palette colour shows on a page as a box. Hoenn's did.)
+		if (!(buf[25] === 6 || buf[25] === 4 || buf.includes('tRNS'))) bad.push(f + ' has no clear background');
 	}
 	A(bad.length === 0 && notIn.length === 0, 'every face is a sprite sheet the game already has (the people of its overworld: 16 x 32 frames), of someone in that campaign', { bad, notIn });
 	const whole = (id) => { const C = CAMPAIGNS[id]; return [...C.gyms.map((g) => g.name), ...C.e4.map((e) => e.name), C.champion.name].every((n) => St.faceOf(id, n)); };
-	A(whole('kanto') && whole('sinnoh') && CAMPAIGNS.hoenn.gyms.every((g) => St.faceOf('hoenn', g.name)) && !!St.faceOf('hoenn', 'Steven'), 'Kanto and Sinnoh have every Gym Leader, Elite Four member and Champion; Hoenn every Gym Leader and its Champion');
-	A(St.faceOf('unova', 'Elesa') === '' && St.faceHTML('unova', 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '', 'a trainer the game has no sprite of has no face (nothing is drawn in their place), and a random region\'s people have none');
+	A(['kanto', 'johto', 'hoenn', 'sinnoh'].every(whole), 'Kanto, Johto, Hoenn and Sinnoh have every Gym Leader, Elite Four member and Champion');
+	{
+		const side = (id) => { const C = CAMPAIGNS[id]; return [C.rival.name, C.villain.name, C.villain.boss.name].filter((n) => !St.faceOf(id, n)); };
+		A(side('kanto').length === 0 && side('hoenn').length === 0 && side('sinnoh').length === 0 && side('johto').join() === 'Archer', 'and their rival, villain team and its boss (Johto\'s Archer is the one the games have no overworld sprite of)', ['kanto', 'johto', 'hoenn', 'sinnoh'].map(side));
+		const gen = fs.readdirSync(path.join(ROOT, 'pokespire/faces')).filter((n) => n.endsWith('.png')), used = new Set(Object.values(St.FACES).flatMap((F) => Object.values(F)).filter((p) => p.startsWith('/pokespire/faces/')).map((p) => p.split('/').pop()));
+		A(gen.length === 30 && gen.every((n) => used.has(n)) && used.size === gen.length && gen.every((n) => { const b = fs.readFileSync(path.join(ROOT, 'pokespire/faces', n)); return b.readUInt32BE(16) === 16 && b.readUInt32BE(20) === 32 && b.length < 1200; }), 'the 30 faces cut for Pokespire (tools/pokespire_gen_faces.py) are each one 16 x 32 frame, and each is used', gen.filter((n) => !used.has(n)));
+	}
+	A(St.faceOf('unova', 'Elesa') === '' && St.faceHTML('unova', 'Elesa') === '' && St.faceOf('', 'Brock') === '' && St.faceOf(null, 'Brock') === '' && St.faceOf('kanto', 'constructor') === '' && St.faceOf('johto', 'Brock') === '' && St.faceOf('johto', 'Archer') === '', 'a trainer the game has no sprite of has no face (nothing is drawn in their place), and a random region\'s people have none');
 	A(/background-image:url\('\/overworld\/data\/people\/brock\.png'\)/.test(St.faceHTML('kanto', 'Brock')) && /aria-label="Brock"/.test(St.faceHTML('kanto', 'Brock')) && /lt_surge\.png/.test(St.faceHTML('kanto', 'Lt. Surge')) && /sinnoh_wake\.png/.test(St.faceHTML('sinnoh', 'Crasher Wake')), 'a face is that sheet, named for a screen reader (Lt. Surge and Crasher Wake find theirs)');
 	const whos = [['Gym Leader Brock (Rock)', 'Brock'], ['Lance of the Elite Four (Dragon)', 'Lance'], ['Champion Blue', 'Blue'], ['Blue, your rival', 'Blue'], ['Team Rocket grunts', 'Team Rocket'], ['Giovanni of Team Rocket', 'Giovanni'], ['', ''], ['A wild Pidgey', '']];
 	A(whos.every(([w, n]) => St.nameInWho(w) === n), 'a fight\'s banner is read for who it names (a leader, one of the Four, the Champion, the rival, the villains)', whos.map(([w]) => St.nameInWho(w)));

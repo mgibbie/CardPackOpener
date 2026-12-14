@@ -545,9 +545,14 @@ sprite of has no face and keeps a badge or an icon.
 |---|---|
 | Kanto | every Gym Leader, the Elite Four, the Champion, the rival, Giovanni, Team Rocket |
 | Sinnoh | every Gym Leader, the Elite Four, the Champion, the rival, Cyrus, Team Galactic |
-| Hoenn | every Gym Leader, the Champion, the rival (not the Elite Four or Archie) |
-| Johto | Jasmine, Koga, Bruno, Lance, Team Rocket |
+| Hoenn | every Gym Leader, the Elite Four, the Champion, the rival, Archie, Team Aqua |
+| Johto | every Gym Leader, the Elite Four, the Champion, the rival, Team Rocket (not Archer) |
 | Unova, Kalos, Alola, Galar, Paldea | nobody |
+
+Hoenn's and Johto's are cut by `tools/pokespire_gen_faces.py` into `pokespire/faces` (one frame each, clear behind), from
+the sheets of the games the overworld is built from: Emerald's people for Hoenn, Crystal's for Johto. Crystal's people
+are half the height of the others. Before that (2026-12-14, the same day) Hoenn's leaders showed on a solid box, since
+their sheets keep the background as a palette colour.
 
 A face shows on the trainer's map node (beside the badge or icon), beside the map with the Gym's badge (the League: its
 four and the Champion in a row), and in the fight's banner. Random regions' made-up people have none.
