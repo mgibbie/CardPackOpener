@@ -19,7 +19,7 @@
 //
 // View only. Nothing here knows the rules of the game.
 import { SceneLayer, MARGIN, coloursOf, mix, lightOf } from './scenery.js';
-import { lightFor, litSheet, shadePixels, shadowCorners, discAt, mixHex, tintHex, SHAFT_LANDS } from './stagelight.js';
+import { lightFor, litSheet, lightPixels, shadePixels, shadowCorners, discAt, mixHex, tintHex, SHAFT_LANDS } from './stagelight.js';
 
 export const THREE_URL = '/battlecards/vendor/three.module.min.js';
 /** What one frame may cost on the device this is measured on (a mid phone), in milliseconds. A test holds it to this. */
@@ -118,6 +118,62 @@ export function chipName(gl) {
 	try { const c = gl.getContext(), x = c.getExtension('WEBGL_debug_renderer_info'); return String((x ? c.getParameter(x.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER)) || ''); } catch { return ''; }
 }
 
+// ================================================================ M3: POKEMON THAT ARE ALIVE
+// (Plans/POKESPIRE_MAX_PLAN.md; owner, 2026-12-14: "continue" after M2.) The Pokemon were pictures the page laid over
+// the scene. A Pokemon that stands on the ground is now IN the scene:
+//   - it stands on the ground at its own distance, so it belongs to the space (it slides with the camera's sway by
+//     what its distance says, like everything else);
+//   - it is LIT by the hour, from the sun's side, with the bright edge, by the same arithmetic on its own pixels that
+//     lit the lands (stagelight.js). The sprite is the game's own, 44 by 48: nothing is redrawn;
+//   - it is drawn on a soft mesh that bends: it breathes, sways a little, and LEANS the way it is moving;
+//   - everything the page already plays on it is played here too, frame for frame: the drop-in, the strike, the
+//     recoil, the heavy hit, the faint. The page still runs those (on a sprite it no longer shows); the scene reads
+//     where they have it and puts its own sprite there. So no motion had to be written twice;
+//   - a flash on the page's sprite is a flash of light here; a faint DISSOLVES it, pixel by pixel, with a bright edge;
+//   - it arrives in a burst of light, and its shadow goes where it goes and thins when it leaves the ground.
+// While any Pokemon is in the middle of a move the scene draws up to 30 times a second; at rest it keeps its own
+// slow pace. On the Still setting, and for a Pokemon that does not stand on the ground, the page's own sprite stays.
+export const SPRITE = Object.freeze({ FAST_FPS: 30, BREATH: 0.014, SWAY: 0.012, LEAN: 0.02, LEAN_MAX: 0.22, BURST_MS: 380, LINGER_MS: 300, GRID: [4, 8] });
+const SPRITE_VERT = `uniform float uLean, uBreath, uSway, uTime, uPhase;
+varying vec2 vUv;
+void main() {
+	vUv = uv;
+	vec3 p = position;                          // (a unit square, its foot at the origin: x -0.5..0.5, y 0..1)
+	float v = uv.y;
+	p.y *= 1.0 + uBreath * sin(uTime * 1.7 + uPhase) * (0.35 + 0.65 * v);
+	p.x += (uLean * v * v) + uSway * sin(uTime * 0.9 + uPhase) * v;
+	gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+const SPRITE_FRAG = `precision highp float;
+uniform sampler2D map; uniform vec3 uTint, uFlashCol; uniform float uFlash, uGone, uIce; uniform vec2 uSize;
+varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+	vec4 c = texture2D(map, vUv);
+	if (c.a < 0.5) discard;
+	float n = hash(floor(vUv * uSize));         // (one number for each pixel of the sprite)
+	if (n < uGone) discard;                     // (dissolving: its pixels go one by one)
+	vec3 col = c.rgb * uTint;
+	if (uIce > 0.5) { float l = dot(col, vec3(0.3, 0.59, 0.11)); col = mix(col, vec3(0.55, 0.85, 1.0) * (0.35 + l), 0.8); }   // (frozen)
+	if (uGone > 0.0 && n < uGone + 0.14) col = mix(col, vec3(1.0), 0.85);   // (the edge of what is going burns white)
+	col = mix(col, uFlashCol, clamp(uFlash, 0.0, 1.0));
+	gl_FragColor = vec4(col, 1.0);
+	#include <colorspace_fragment>
+}`;
+/**
+ * What the page is playing on a sprite right now, from its computed style: where it has moved it (in the stage's
+ * pixels, about the middle of its foot), how it has scaled and turned it, how much of it is left, and how brightly
+ * it is flashing. (The page's animations are on the sprite itself, about the middle of its foot: motion.css.)
+ */
+export function poseOf(transform, opacity, filter) {
+	let a = 1, b = 0, c = 0, d = 1, e = 0, f = 0;
+	const m = /matrix\(([^)]+)\)/.exec(transform || '');
+	if (m) { const v = m[1].split(',').map(Number); if (v.length === 6 && v.every(Number.isFinite)) [a, b, c, d, e, f] = v; }
+	const br = /brightness\(([\d.]+)\)/.exec(filter || ''), inv = /invert\(([\d.]+)\)/.exec(filter || '');
+	const bright = br ? Number(br[1]) : 1, flash = inv && Number(inv[1]) > 0.5 ? 1 : Math.max(0, Math.min(1, (bright - 1) / 0.8));
+	return { ice: /sepia\(/.test(filter || ''), x: e, y: f, sx: Math.hypot(a, b), sy: Math.hypot(c, d), turn: Math.atan2(b, a), left: Math.max(0, Math.min(1, Number(opacity == null || opacity === '' ? 1 : opacity))), flash, dim: bright < 1 && !(inv && Number(inv[1]) > 0.5) ? bright : 1 };
+}
+
 export class StageLayer extends SceneLayer {
 	constructor(doc = (typeof document !== 'undefined' ? document : null)) {
 		super(doc);
@@ -135,7 +191,8 @@ export class StageLayer extends SceneLayer {
 		// (M2: light. The hour the scene is lit for; the weather's own veil; what stands on the ground and throws a shadow;
 		//  the shadows' pictures, kept by the sprite they were made from)
 		this.lit = true; this.hour = 'day'; this.wx = null; this.units = []; this.shades = new Map();
-		this.fx = { shadows: true, shafts: true, mist: true };
+		this.fx = { shadows: true, shafts: true, mist: true, sprites: true };
+		this.lastTick = 0; this.lastDraw = 0; this.busy = false;   // (M3: the scene's own clock, and whether a Pokemon is mid-move)
 		this.made = 0;   // (how many meshes have been made for what stands in the scene: it must not grow as a fight is drawn again)
 	}
 	show(arena, opt) {
@@ -159,6 +216,7 @@ export class StageLayer extends SceneLayer {
 		return r;
 	}
 	/** M2: turn the light off (the deep scene as M1 left it: unlit, with the hour as a veil) or back on. */
+	setStill(on) { const was = this.still; super.setStill(on); if (was !== this.still && this.world && this.world.deep) this.castShadows(); }
 	setLight(on) { this.lit = !!on; const a = this.args; this.scene = null; if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]); }
 	/** M2: turn parts of the light on or off ({ shadows, shafts, mist }). For the tests. */
 	setFx(o) { Object.assign(this.fx, o || {}); const a = this.args; this.scene = null; if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]); }
@@ -213,6 +271,7 @@ export class StageLayer extends SceneLayer {
 		if (a && a[0] && a[0].isConnected) this.show(a[0], a[1]);
 	}
 	dispose() {
+		this.restSprites();
 		const W = this.world;
 		if (W) for (const m of W.all) { if (m.material.map && !m.userData.keepMap) m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); }
 		this.world = null;
@@ -371,7 +430,7 @@ export class StageLayer extends SceneLayer {
 		const near = stand(lit(softened(this.sheets[2], D.NEAR_BLUR, this.doc), 0.6), nearDist, h - 1, 7, true, L ? tintHex(L.amb, '#cfcfcf') : null);
 		const veil = new T.Mesh(new T.PlaneGeometry(w * (100 / D.F), h * (100 / D.F)), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
 		veil.position.set(0, (g - h / 2) * (100 / D.F), -100); veil.renderOrder = 8; all.push(veil); cam.add(veil);
-		const W = { deep: true, scene, all, cam, behind, between, sky, glow, lifeA, lifeB, ground, far, haze, mid, near, veil, mist, shafts, shadows: [], light: L, nearDist, dx: 0 };
+		const W = { deep: true, scene, all, cam, behind, between, sky, glow, lifeA, lifeB, ground, far, haze, mid, near, veil, mist, shafts, shadows: [], sprites: [], light: L, nearDist, dx: 0 };
 		W.hasA = S.life.some((b) => b.kind === 'stars' || b.kind === 'clouds');
 		W.hasB = S.life.some((b) => b.kind !== 'stars' && b.kind !== 'clouds');
 		lifeA.visible = W.hasA; lifeB.visible = W.hasB;
@@ -379,27 +438,41 @@ export class StageLayer extends SceneLayer {
 		this.castShadows(true);
 	}
 	/**
-	 * M2: the shadow of a sprite, as a picture (the sprite's own shape, black and soft), fetched once per sprite. Returns
-	 * null while it is still being fetched; the shadows are cast again when it arrives.
+	 * A sprite's pictures, fetched once per sprite and kept: { im, w, h, shade (its shadow: M2), lit: Map hour -> its
+	 * picture lit for that hour (M3) }. Returns null while it is still being fetched; what stands in the scene is set
+	 * out again when it arrives.
 	 */
-	shadeOf(src) {
+	spriteOf(src) {
 		const have = this.shades.get(src);
-		if (have) return have.tex;
-		const entry = { tex: null }; this.shades.set(src, entry);
+		if (have) return have.im ? have : null;
+		const entry = { im: null, w: 0, h: 0, shade: null, lit: new Map() }; this.shades.set(src, entry);
 		if (typeof Image === 'undefined') return null;
 		const im = new Image();
 		im.onload = () => {
+			if (!this.T) return;
 			const cv = this.doc.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
-			const g = cv.getContext('2d'); if (!g || !this.T) return;
+			const g = cv.getContext('2d'); if (!g) return;
 			g.drawImage(im, 0, 0);
 			const px = g.getImageData(0, 0, cv.width, cv.height); shadePixels(px.data, cv.width, cv.height); g.putImageData(px, 0, 0);
 			const t = new this.T.CanvasTexture(cv); t.magFilter = this.T.LinearFilter; t.minFilter = this.T.LinearFilter; t.generateMipmaps = false;
-			entry.tex = t;
+			entry.shade = t; entry.im = im; entry.w = im.naturalWidth; entry.h = im.naturalHeight;
 			this.castShadows();
 		};
-		im.onerror = () => { /* (no picture, no shadow) */ };
+		im.onerror = () => { /* (no picture: the page's own sprite stays, and throws no shadow) */ };
 		im.src = src;
 		return null;
+	}
+	shadeOf(src) { const e = this.spriteOf(src); return e ? e.shade : null; }
+	/** M3: a sprite's picture lit for the hour (by the arithmetic that lit the lands), made once per sprite and hour. */
+	litOf(entry, L) {
+		const key = L ? this.hour : 'plain';
+		if (entry.lit.has(key)) return entry.lit.get(key);
+		const T = this.T, cv = this.doc.createElement('canvas'); cv.width = entry.w; cv.height = entry.h;
+		const g = cv.getContext('2d');
+		if (g) { g.drawImage(entry.im, 0, 0); if (L) { const px = g.getImageData(0, 0, cv.width, cv.height); lightPixels(px.data, cv.width, cv.height, L, 1); g.putImageData(px, 0, 0); } }
+		const t = new T.CanvasTexture(cv); t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace;
+		entry.lit.set(key, t);
+		return t;
 	}
 	/** M2: lay a shadow on the ground for each thing the page says stands on it (`quiet`: do not draw afterwards). */
 	castShadows(quiet = false) {
@@ -410,6 +483,7 @@ export class StageLayer extends SceneLayer {
 		const pool = W.shadePool || (W.shadePool = new Map());
 		for (const m of W.shadows) m.visible = false;
 		W.shadows = [];
+		this.restSprites();
 		const L = W.light, S = this.scene, T = this.T, D = DEPTH;
 		if (L && this.fx.shadows) for (const u of this.units || []) {
 			const rows = u.row - S.horizon;
@@ -431,10 +505,139 @@ export class StageLayer extends SceneLayer {
 			P.needsUpdate = true;
 			if (m.material.map !== tex) { m.material.map = tex; m.material.needsUpdate = false; }
 			m.material.opacity = L.shadow.alpha; m.visible = true;
-			m.userData = { keepMap: true, id: u.id, corners: q };
+			m.userData = { keepMap: true, id: u.id, corners: q, at: { x: (u.x - S.w / 2) * d, z: -D.F * d, half: (u.w / 2) * d, tall: u.h * d }, alpha: L.shadow.alpha };
 			W.shadows.push(m);
 		}
+		this.standSprites();
 		if (!quiet) this.draw();
+	}
+	/** M3: put every sprite of the scene's away, and give the page's own sprites back. (Nothing is thrown away: see castShadows.) */
+	restSprites() {
+		const W = this.world; if (!W) return;
+		for (const sp of W.sprites || []) { sp.mesh.visible = false; if (sp.burst) sp.burst.visible = false; if (sp.box) sp.box.classList.remove('in3d'); }
+		W.sprites = [];
+	}
+	/**
+	 * M3: stand each Pokemon that is on the ground IN the scene, lit for the hour, and hide the page's sprite of it.
+	 * A Pokemon's mesh is made once and kept (by which Pokemon it is and which picture); drawn again, it is only moved.
+	 */
+	standSprites() {
+		const W = this.world; if (!W || !W.deep) return;
+		const S = this.scene, T = this.T, D = DEPTH, L = W.light;
+		if (!this.fx.sprites || this.still) return;
+		const pool = W.spritePool || (W.spritePool = new Map());
+		const list = (this.units || []).filter((u) => u.row - S.horizon >= 10 && u.src).sort((p, q) => p.row - q.row);   // (the farther one first)
+		for (const u of list) {
+			const entry = this.spriteOf(u.src); if (!entry) continue;
+			const key = u.id + '|' + u.src, d = distOfRows(u.row - S.horizon);
+			let sp = pool.get(key);
+			if (!sp) {
+				const geo = new T.PlaneGeometry(1, 1, SPRITE.GRID[0], SPRITE.GRID[1]);
+				geo.translate(0, 0.5, 0);
+				// ("transparent" only so that it is drawn IN ITS TURN with everything else here, after the land behind it: things
+				//  marked solid are all drawn first, and the sky would then be painted over them)
+				const mat = new T.ShaderMaterial({ vertexShader: SPRITE_VERT, fragmentShader: SPRITE_FRAG, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+					uniforms: { map: { value: null }, uTint: { value: new T.Color('#ffffff') }, uFlashCol: { value: new T.Color('#ffffff') }, uFlash: { value: 0 }, uGone: { value: 0 }, uSize: { value: new T.Vector2(entry.w, entry.h) }, uIce: { value: 0 },
+						uLean: { value: 0 }, uBreath: { value: SPRITE.BREATH }, uSway: { value: SPRITE.SWAY }, uTime: { value: 0 }, uPhase: { value: u.id * 1.7 } } });
+				const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; mesh.userData = { keepMap: true };
+				W.scene.add(mesh); W.all.push(mesh);
+				sp = { mesh, u, at: null, box: null, lean: 0, lastX: 0, pose: null, shadow: null, burst: null, born: 0, bursting: false, enteredBox: null };
+				pool.set(key, sp); this.made++;
+			}
+			const U = sp.mesh.material.uniforms;
+			U.map.value = this.litOf(entry, L);
+			U.uFlashCol.value.set(L ? L.col : '#ffffff');
+			sp.u = u;
+			sp.at = { x: (u.x - S.w / 2) * d, y: -D.CAM_H, z: -D.F * d, w: u.w * d, h: u.h * d, d };
+			sp.mesh.renderOrder = 6.9 + u.row * 0.0001; sp.mesh.visible = true;
+			sp.mesh.position.set(sp.at.x, sp.at.y, sp.at.z); sp.mesh.scale.set(sp.at.w, sp.at.h, 1);
+			sp.box = u.el && u.el.closest ? u.el.closest('.ps-unit') : null;
+			sp.shadow = W.shadows.find((m) => m.userData.id === u.id) || null;
+			// (it arrives in a burst of light, when the page is dropping it in: once for each time it is dropped in)
+			if (sp.box && /(^| )fx-enter( |$)/.test(sp.box.className) && !sp.bursting && sp.enteredKey !== u.enter) {
+				if (!sp.burst) {
+					sp.burst = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: new T.Color('#ffffff'), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthTest: false, depthWrite: false }));
+					sp.burst.renderOrder = 6.85; sp.burst.frustumCulled = false; W.scene.add(sp.burst); W.all.push(sp.burst); this.made++;
+				}
+				sp.burst.material.color.set(L ? L.col : '#ffffff'); sp.burst.position.set(sp.at.x, sp.at.y + sp.at.h * 0.5, sp.at.z); sp.burst.visible = true;
+				sp.bursting = true; sp.born = typeof performance !== 'undefined' ? performance.now() : 0;
+			}
+			sp.enteredKey = u.enter;
+			W.sprites.push(sp);
+			if (sp.box) sp.box.classList.add('in3d');
+		}
+	}
+	/** M3: put each sprite where the page has it this instant, and bend it by how it is moving. Returns whether any is mid-move. */
+	syncSprites(t) {
+		const W = this.world; if (!W || !W.sprites || !W.sprites.length) return false;
+		const now = typeof performance !== 'undefined' ? performance.now() : 0;
+		let busy = false;
+		for (const sp of W.sprites) {
+			const el = sp.u.el, at = sp.at, U = sp.mesh.material.uniforms;
+			let pose = { x: 0, y: 0, sx: 1, sy: 1, turn: 0, left: 1, flash: 0, dim: 1, ice: false };
+			if (el && el.isConnected && typeof getComputedStyle === 'function') {
+				const cs = getComputedStyle(el), hold = el.parentElement ? getComputedStyle(el.parentElement).opacity : 1;
+				pose = poseOf(cs.transform, cs.opacity, cs.filter);
+				pose.left *= Number(hold === '' ? 1 : hold);
+			}
+			// (mid-move: what the page is playing on it changed since the last look, or did so a moment ago. The page's
+			//  moves go in steps, so a still instant between two steps is not the end of one. Its slow idle bob is not a move.)
+			const was = sp.pose;
+			if (was && (Math.abs(pose.x - was.x) > 0.4 || Math.abs(pose.y - was.y) > 1.2 || Math.abs(pose.sx - was.sx) > 0.02 || Math.abs(pose.sy - was.sy) > 0.02 || Math.abs(pose.flash - was.flash) > 0.02 || Math.abs(pose.left - was.left) > 0.01)) sp.moved = now;
+			if (sp.moved && now - sp.moved < SPRITE.LINGER_MS) busy = true;
+			sp.pose = pose;
+			// (the page's pixels are twice the scene's; a unit of the space at this distance is a scene pixel times the distance)
+			const k = at.d / 2, dx = pose.x * k, up = -pose.y * k;
+			sp.mesh.position.set(at.x + dx, at.y + up, at.z);
+			sp.mesh.scale.set(at.w * pose.sx, at.h * pose.sy, 1);
+			sp.mesh.rotation.z = -pose.turn;
+			// (it leans the way it is going: by how far it has moved since the last look, eased)
+			const want = Math.max(-SPRITE.LEAN_MAX, Math.min(SPRITE.LEAN_MAX, (pose.x - sp.lastX) * SPRITE.LEAN));
+			sp.lean += (want - sp.lean) * 0.5; if (Math.abs(sp.lean) < 0.002) sp.lean = 0;
+			sp.lastX = pose.x;
+			if (sp.lean !== 0) busy = true;
+			U.uLean.value = sp.lean; U.uTime.value = t * 0.1; U.uGone.value = 1 - pose.left;
+			let flash = pose.flash;
+			if (sp.bursting && sp.burst) {
+				const p = Math.min(1, (now - sp.born) / SPRITE.BURST_MS);
+				flash = Math.max(flash, 1 - p);
+				sp.burst.scale.setScalar(at.h * (0.5 + 1.4 * p)); sp.burst.material.opacity = 0.75 * (1 - p);
+				if (p >= 1) { sp.burst.visible = false; sp.bursting = false; } else busy = true;
+			}
+			U.uFlash.value = flash;
+			const L = W.light, base = L ? mixHex(L.amb, '#ffffff', 0.4) : '#ffffff';
+			U.uTint.value.set(base); if (pose.dim < 1) U.uTint.value.multiplyScalar(pose.dim);
+			U.uIce.value = pose.ice ? 1 : 0;
+			// (its shadow goes where it goes, and thins and shrinks when it leaves the ground)
+			const sh = sp.shadow;
+			if (sh && L) {
+				const lift = Math.max(0, Math.min(1, up / Math.max(1, at.h))), a = sh.userData.at, shrink = 1 - 0.4 * lift;
+				const q = shadowCorners(a.x + dx, a.z, a.half * pose.sx * shrink, a.tall * pose.sy * shrink, L), y = -DEPTH.CAM_H + 0.3, P = sh.geometry.attributes.position;
+				P.setXYZ(0, q[0][0], y, q[0][1]); P.setXYZ(1, q[1][0], y, q[1][1]); P.setXYZ(2, q[2][0], y, q[2][1]); P.setXYZ(3, q[3][0], y, q[3][1]); P.needsUpdate = true;
+				sh.material.opacity = sh.userData.alpha * (1 - 0.6 * lift) * pose.left;
+				sh.userData.corners = q;
+			}
+		}
+		return busy;
+	}
+	/** M3: the scene's clock keeps its own slow pace, but while a Pokemon is mid-move the picture is drawn up to 30 times a second. */
+	wake() {
+		if (this.mode !== '3d') return super.wake();
+		if (this.raf || this.still || !this.scene || typeof requestAnimationFrame !== 'function') return;
+		this.prev = 0;
+		const loop = (now) => {
+			this.raf = 0;
+			if (this.mode !== '3d') return super.wake();   // (fallen back to the 2D canvas: its own clock takes over)
+			if (this.still || !this.canvas.isConnected) return;
+			if (this.prev && this.onGap) this.onGap(now - this.prev);
+			this.prev = now;
+			let due = false;
+			if (!this.lastTick || now - this.lastTick >= 1000 / this.fps) { this.lastTick = now; this.t++; this.frames++; due = true; }
+			if (!due && this.busy && now - this.lastDraw >= 1000 / SPRITE.FAST_FPS && (this.cost.n < 8 || this.cost.ms / this.cost.n <= FRAME_BUDGET_MS)) due = true;   // (only while the picture is cheap to draw)
+			if (due) { this.lastDraw = now; this.draw(); }
+			this.raf = requestAnimationFrame(loop);
+		};
+		this.raf = requestAnimationFrame(loop);
 	}
 	/** How far away your Pokemon stands: the ground under the row the page measured its feet on. */
 	pivot() { const S = this.scene, rows = this.focusRow != null && S ? this.focusRow - S.horizon : DEPTH.CAM_H; return distOfRows(Math.max(16, Math.min(S ? S.h - S.horizon - 8 : 400, rows))); }
@@ -453,6 +656,7 @@ export class StageLayer extends SceneLayer {
 		if (W.veil.visible) { W.veil.material.color.set(L.veil); W.veil.material.opacity = L.alpha; }
 		if (W.mist) W.mist.material.map.offset.x = (t * 0.0016) % 1;
 		for (let k = 0; k < W.shafts.length; k++) W.shafts[k].material.opacity = W.light.shafts * (0.65 + 0.35 * Math.sin(t * 0.07 + k * 1.9));
+		this.busy = this.syncSprites(t);
 		this.gl.render(W.scene, W.cam);
 		const ms = (typeof performance !== 'undefined' ? performance.now() : 0) - t0;
 		this.cost.n++; this.cost.ms += ms; this.cost.max = Math.max(this.cost.max, ms); this.cost.calls = this.gl.info.render.calls;
@@ -501,6 +705,7 @@ export class StageLayer extends SceneLayer {
 		return { ...super.stats(), renderer: this.mode, why: this.why, chip: this.chip, swaps: this.swaps, drawMs: c.n ? c.ms / c.n : 0, drawMax: c.max, drawn: c.n, calls: c.calls, planes: W ? W.all.length : 0,
 			deep, depthOn: this.depth, camX: deep ? W.dx : 0, pivot: deep ? W.pivot : 0, focusRow: this.focusRow, nearDist: deep ? W.nearDist : 0,
 			made: this.made, programs: this.gl && this.gl.info && this.gl.info.programs ? this.gl.info.programs.length : 0,
+			sprites: deep ? W.sprites.map((sp) => ({ id: sp.u.id, x: sp.mesh.position.x, y: sp.mesh.position.y, z: sp.mesh.position.z, w: sp.mesh.scale.x, h: sp.mesh.scale.y, turn: sp.mesh.rotation.z, lean: sp.lean, flash: sp.mesh.material.uniforms.uFlash.value, gone: sp.mesh.material.uniforms.uGone.value, burst: !!sp.bursting, ice: sp.mesh.material.uniforms.uIce.value, pose: sp.pose })) : [], busy: this.busy,
 			litOn: this.lit, light: deep && W.light ? { hour: this.hour, sunX: W.light.sunX, sunY: W.light.sunY, disc: !!W.light.disc, glow: !!W.glow, mist: !!W.mist, shafts: W.shafts.length, shadows: W.shadows.map((m) => ({ id: m.userData.id, corners: m.userData.corners })), veil: W.veil.visible ? W.veil.material.opacity : 0, units: (this.units || []).length } : null };
 	}
 }
