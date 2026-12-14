@@ -72,3 +72,35 @@
 	.ps-orb, .ps-pile .ps-stack i, .ps-pile b, #stage .ps-offer .ps-cardbtn { animation: none !important; }
 	#stage .ps-hpf { transition: none; }
 }
+
+/* ================================================================ G5: A MAP THAT IS A PLACE
+   (Plans/POKESPIRE_GRAPHICS_PLAN.md; owner, 2026-12-14: "Start building G5"; pokespire/js/mapscene.js).
+   The land is drawn on a canvas under the nodes. The old dimmed picture, its veil and the dotted lines stay in the
+   page as what shows if a canvas cannot, but are not shown over it. */
+.ps-mapscene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+#stage .ps-map.has-scene .ps-mapveil, #stage .ps-map.has-scene .ps-lines { visibility: hidden; }
+/* ---- a node is a marker on the land: a square tile with a hard edge, standing a step above the ground */
+#stage .btn.ps-node { border-radius: 0; border-width: 2px; border-color: #1c1c24; box-shadow: 0 4px 0 rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .55); width: 44px; height: 42px; }
+#stage .btn.ps-node.t-gym, #stage .btn.ps-node.t-champion { width: 76px; height: 70px; }
+#stage .btn.ps-node.past { opacity: .5; filter: saturate(.5); }
+#stage .btn.ps-node.here { box-shadow: 0 4px 0 rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .7), 0 0 0 3px var(--rg3); }
+#stage .btn.ps-node.can { border-color: var(--rg3); box-shadow: 0 4px 0 rgba(0, 0, 0, .5), inset 0 0 0 2px #fff, 0 0 0 3px var(--rg3); animation: g5-hop .8s steps(4) infinite; }
+@keyframes g5-hop { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 5px)); } }
+/* ---- your lead Pokemon stands where you are, and walks the road you take (in held steps) */
+.ps-walker { position: absolute; width: 40px; height: 40px; margin: -46px 0 0 -44px; pointer-events: none; z-index: 3; transition: none; }
+.ps-walker.walking { transition: left .5s steps(10), top .5s steps(10); }
+.ps-walker .ps-walkspr { width: 40px; height: 40px; image-rendering: pixelated; object-fit: contain; object-position: 50% 100%; display: block; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); animation: g5-bob .8s steps(2) infinite; }
+.ps-walker.walking .ps-walkspr { animation: g5-step .25s steps(2) infinite; }
+@keyframes g5-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes g5-step { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-4px) rotate(4deg); } }
+/* ---- a change of screen is wiped in: 8 bars lift away one after another */
+.ps-wipe { position: absolute; inset: 0; z-index: 80; display: flex; pointer-events: none; }
+.ps-wipe i { flex: 1; background: #0c0e14; transform-origin: 50% 0; animation: g5-wipe .36s steps(6) forwards; }
+.ps-wipe i:nth-child(2) { animation-delay: .03s; } .ps-wipe i:nth-child(3) { animation-delay: .06s; } .ps-wipe i:nth-child(4) { animation-delay: .09s; }
+.ps-wipe i:nth-child(5) { animation-delay: .12s; } .ps-wipe i:nth-child(6) { animation-delay: .15s; } .ps-wipe i:nth-child(7) { animation-delay: .18s; } .ps-wipe i:nth-child(8) { animation-delay: .21s; }
+@keyframes g5-wipe { 0% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) {
+	#stage .btn.ps-node.can, .ps-walker .ps-walkspr { animation: none !important; }
+	.ps-walker.walking { transition: none; }
+	.ps-wipe { display: none; }
+}
