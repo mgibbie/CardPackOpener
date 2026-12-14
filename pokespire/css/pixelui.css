@@ -436,3 +436,9 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage.portrait[data-phase="map"] .ps-sidebody .ps-motto { flex: 1 1 100%; }
 #stage.portrait[data-phase="map"] .ps-sidebody .ps-story { flex: 1 1 100%; }
 #stage.portrait[data-phase="map"] .ps-sidebody .ps-regionmap { width: 150px; max-height: 150px; }
+
+/* ================================================================ M2: LIGHT (Plans/POKESPIRE_MAX_PLAN.md)
+   In a lit scene (the forest, for now) a Pokemon that stands on the ground throws a real shadow on it, away from the
+   sun. The bright disc it used to stand on took no light and hid that shadow: it is not shown there. (A Pokemon that
+   does not stand on the ground, as the enemy on a phone's tall screen, keeps its disc.) */
+#stage .ps-arena.lit3d .ps-unit.grounded .ps-platform { visibility: hidden; }
