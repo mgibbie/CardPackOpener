@@ -46,15 +46,15 @@ export const INDOORS = Object.freeze(['cave', 'citynight', 'graveyard', 'league'
 // what stands in each land: far, middle and near shapes, and what lives there
 const RECIPE = Object.freeze({
 	forest: { far: 'hills', mid: 'pines', near: 'tufts', life: ['clouds', 'motes'] }, meadow: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds'] },
-	cave: { far: 'stalactites', mid: 'rocks', near: 'rocks', life: ['glints'] }, sea: { far: 'isles', mid: 'swell', near: 'none', life: ['clouds', 'glints'] },
-	coast: { far: 'sea', mid: 'dunes', near: 'rocks', life: ['clouds', 'glints'] }, city: { far: 'skyline', mid: 'skyline', near: 'none', life: ['clouds'] },
-	citynight: { far: 'skyline', mid: 'skyline', near: 'none', life: ['stars'] }, volcano: { far: 'peaks', mid: 'rocks', near: 'rocks', life: ['embers'] },
+	cave: { far: 'cavern', mid: 'rocks', near: 'rocks', life: ['glints'] }, sea: { far: 'isles', mid: 'swell', near: 'none', life: ['clouds', 'glints'] },
+	coast: { far: 'sea', mid: 'dunes', near: 'rocks', life: ['clouds', 'glints'] }, city: { far: 'downtown', mid: 'street', near: 'none', life: ['clouds'] },
+	citynight: { far: 'downtown', mid: 'street', near: 'none', life: ['stars'] }, volcano: { far: 'peaks', mid: 'rocks', near: 'rocks', life: ['embers'] },
 	snow: { far: 'peaks', mid: 'pines', near: 'drifts', life: ['clouds'] }, desert: { far: 'dunes', mid: 'dunes', near: 'rocks', life: [] },
 	marsh: { far: 'hills', mid: 'reeds', near: 'reeds', life: ['motes'] }, mountain: { far: 'peaks', mid: 'peaks', near: 'rocks', life: ['clouds'] },
 	autumn: { far: 'hills', mid: 'rounds', near: 'tufts', life: ['clouds', 'motes'] }, rainforest: { far: 'rounds', mid: 'rounds', near: 'tufts', life: ['motes'] },
 	tropical: { far: 'sea', mid: 'dunes', near: 'tufts', life: ['clouds', 'glints'] }, graveyard: { far: 'hills', mid: 'stones', near: 'stones', life: ['stars', 'motes'] },
-	castle: { far: 'keep', mid: 'ramparts', near: 'none', life: ['clouds', 'torches'] }, league: { far: 'pillars', mid: 'banners', near: 'none', life: ['torches'] },
-	arena: { far: 'stands', mid: 'banners', near: 'none', life: ['torches'] },
+	castle: { far: 'keep', mid: 'ramparts', near: 'none', life: ['clouds', 'torches'] }, league: { far: 'hall', mid: 'banners', near: 'none', life: ['torches'] },
+	arena: { far: 'stadium', mid: 'banners', near: 'none', life: ['torches'] },
 });
 export const recipeOf = (land) => (Object.prototype.hasOwnProperty.call(RECIPE, land) ? RECIPE[land] : RECIPE.meadow);
 export const coloursOf = (land) => (Object.prototype.hasOwnProperty.call(LAND, land) ? LAND[land] : LAND.meadow);
@@ -143,6 +143,107 @@ const SHAPES = {
 		for (let x = 0; x < W; x += 10) out.push([x, g - h - 3, 5, 3, dark(c, 0.12)], [x, g - h - 3, 5, 1, light(c, 0.15)]);
 		for (let x = 3; x < W; x += 14) out.push([x, g - h + 3, 1, h - 3, dark(c, 0.3)]);
 		for (let x = 26 + r() * 30; x < W; x += 70 + r() * 30) { const cx = R2(x), col = ['#d8503c', '#3a78c8', '#f0c040'][(r() * 3) | 0]; out.push([cx, g - h - 16, 1, 14, '#9a9aa8'], [cx + 1, g - h - 16, 8, 2, col], [cx + 1, g - h - 14, 6, 2, dark(col, 0.15)], [cx + 1, g - h - 12, 4, 2, col], [cx + 1, g - h - 10, 2, 1, dark(col, 0.15)]); }
+		return out;
+	},
+	// ---- (more pixel art, 2026-12-14: the city, the League's hall, the arena and the cave were the plainest scenes left)
+	// The city's far line: its skyline, and one tower that stands over it with a mast and a light.
+	downtown(r, W, g, s, c, opt) {
+		const out = SHAPES.skyline(r, W, g, s, c, opt), R2 = Math.round, cx = R2(W * (0.3 + r() * 0.4)), th = Math.min(84, g - 26), body = light(c, 0.1), lit = opt.night ? opt.lit : light(c, 0.4);
+		out.push([cx - 5, g - th, 10, th + 1, body], [cx + 3, g - th, 2, th + 1, dark(c, 0.15)], [cx - 5, g - th, 1, th + 1, light(c, 0.28)]);
+		out.push([cx - 10, g - th + 12, 20, 7, body], [cx - 10, g - th + 12, 20, 1, light(c, 0.3)], [cx - 8, g - th + 19, 16, 2, dark(c, 0.2)], [cx - 9, g - th + 14, 18, 2, lit]);
+		out.push([cx - 3, g - th - 5, 6, 5, body], [cx - 1, g - th - 9, 2, 4, dark(c, 0.1)], [cx, g - th - 22, 1, 13, '#9a9aa8'], [cx - 1, g - th - 24, 3, 2, '#ff5a4a']);
+		for (let y = g - th + 26; y < g - 4; y += 6) out.push([cx - 3, y, 2, 3, r() < 0.6 ? lit : dark(c, 0.2)], [cx + 1, y, 2, 3, r() < 0.6 ? lit : dark(c, 0.2)]);
+		return out;
+	},
+	// The street before it: a row of shops with striped awnings, lamp-posts and trees in planters (at twice the pixel).
+	street(r, W0, g, s, c, opt) {
+		const out = [], R2 = Math.round, W = Math.ceil(W0 / 2), night = !!opt.night, glass = night ? opt.lit : '#bfe0f4';
+		const walls = ['#d8b890', '#b8c8d8', '#d8a8a0', '#a8c8a8', '#c8b8d8', '#e0d0a0'], awn = [['#d8503c', '#f4f0e8'], ['#3a78c8', '#f4f0e8'], ['#3f9a58', '#f4f0e8'], ['#e0a030', '#f4f0e8']];
+		const dim = (col) => (night ? mix(col, '#141830', 0.62) : col);
+		for (let x = -3 + R2(r() * 6); x < W; ) {
+			const w = 20 + R2(r() * 10), h = 15 + R2(r() * 8), wall = dim(walls[(r() * walls.length) | 0]), [a1, a2] = awn[(r() * awn.length) | 0], top = g - h;
+			out.push([x, top, w, h + 1, wall], [x, top, w, 1, light(wall, 0.3)], [x + w - 2, top, 2, h + 1, dark(wall, 0.18)], [x - 1, top - 2, w + 2, 2, dark(wall, 0.3)]);
+			for (let wx = x + 3; wx < x + w - 5; wx += 7) out.push([wx, top + 3, 4, 4, r() < (night ? 0.6 : 1) ? glass : dark(wall, 0.3)], [wx, top + 3, 4, 1, light(glass, 0.3)], [wx - 1, top + 7, 6, 1, dark(wall, 0.25)]);
+			for (let ax = x + 1; ax < x + w - 1; ax += 2) out.push([ax, g - 10, 2, 3, dim(((ax - x) >> 1) % 2 ? a1 : a2)]);
+			out.push([x + 1, g - 7, w - 2, 1, dark(wall, 0.35)]);
+			const door = x + R2(w * 0.62);
+			out.push([door, g - 6, 4, 7, dim('#6a4426')], [door + 3, g - 3, 1, 1, '#f0c040'], [x + 3, g - 6, R2(w * 0.4), 4, glass], [x + 3, g - 6, R2(w * 0.4), 1, light(glass, 0.3)], [x + 3, g - 2, R2(w * 0.4), 1, dark(wall, 0.3)]);
+			x += w + 1;
+			const gap = 5 + R2(r() * 6);
+			if (r() < 0.55) {   // (a lamp-post in the gap; lit, it throws a pool of light)
+				const lx = x + R2(gap / 2);
+				out.push([lx, g - 17, 1, 18, '#3a3a4a'], [lx - 2, g - 19, 5, 2, '#3a3a4a'], [lx - 1, g - 17, 3, 2, night ? '#fff6a0' : '#e8ecf0']);
+				if (night) out.push([lx - 3, g - 15, 7, 2, mix(c, '#fff6a0', 0.45)], [lx - 4, g - 13, 9, 3, mix(c, '#fff6a0', 0.25)]);
+			} else {   // (or a tree in a planter)
+				const tx = x + R2(gap / 2), leaf = dim('#4a9a50');
+				out.push([tx - 2, g - 3, 5, 4, dim('#a8643a')], [tx, g - 9, 1, 6, dim('#6a4426')], [tx - 3, g - 14, 7, 6, leaf], [tx - 2, g - 16, 5, 2, light(leaf, 0.2)], [tx - 3, g - 10, 7, 1, dark(leaf, 0.2)]);
+			}
+			x += gap;
+		}
+		return out.map(([x, y, w, h, col]) => [x * 2, g + (y - g) * 2, w * 2, h * 2, col]);
+	},
+	// The League's hall: tall windows of coloured glass between its pillars, and a great door at the head of some steps.
+	hall(r, W, g, s, c, opt) {
+		const out = [], R2 = Math.round, cx = R2(W / 2), gold = '#c8a84a', wall = dark(c, 0.18), tint = opt.tint || '#8a6ae0';
+		out.push([0, 0, W, g + 1, wall]);
+		for (let y = 10; y < g - 6; y += 12) out.push([0, y, W, 1, dark(wall, 0.18)]);
+		const wh = R2(g * 0.5), wy = R2(g * 0.2);
+		for (let x = 27; x < W; x += R2(34 * s)) {
+			if (Math.abs(x + 5 - cx) < 40) continue;
+			const glass = [tint, '#e0a040', '#5ac8e0', '#e06a9a'][(r() * 4) | 0];
+			out.push([x - 1, wy - 1, 12, wh + 2, gold], [x + 1, wy - 3, 8, 2, gold], [x + 3, wy - 4, 4, 1, gold], [x, wy, 10, wh, mix(wall, glass, 0.55)], [x + 2, wy - 2, 6, 2, mix(wall, glass, 0.55)]);
+			for (let y = wy + 2; y < wy + wh - 2; y += 7) out.push([x + 1 + ((y / 7) | 0) % 2 * 4, y, 4, 5, mix(wall, glass, 0.85)]);
+			out.push([x + 4, wy - 2, 1, wh + 2, gold], [x, wy + R2(wh / 2), 10, 1, gold]);
+		}
+		// the great door, and the steps up to it
+		const dh = Math.min(76, g - 14), dw = 44, door = mix(wall, '#3a1e1e', 0.6);
+		out.push([cx - dw / 2 - 3, g - dh - 3, dw + 6, dh + 4, gold], [cx - dw / 2 + 2, g - dh - 6, dw - 4, 3, gold], [cx - dw / 2 + 7, g - dh - 8, dw - 14, 2, gold]);
+		out.push([cx - dw / 2, g - dh, dw, dh + 1, door], [cx - dw / 2 + 4, g - dh - 3, dw - 8, 3, door], [cx - 1, g - dh - 2, 2, dh + 3, gold], [cx - dw / 2 + 2, g - dh + 6, dw - 4, 1, dark(door, 0.3)], [cx - dw / 2 + 2, g - R2(dh / 2), dw - 4, 1, dark(door, 0.3)]);
+		out.push([cx - 5, g - R2(dh / 2) + 3, 3, 3, gold], [cx + 2, g - R2(dh / 2) + 3, 3, 3, gold]);
+		for (let k = 0; k < 4; k++) out.push([cx - 5 + k, g - dh + 10 + k, 10 - k * 2, 1, mix(door, tint, 0.8)]);   // (the League's mark over it, in the room's colour)
+		out.push([cx - 4, g - dh + 9, 8, 1, light(tint, 0.4)]);
+		for (let k = 0; k < 3; k++) out.push([cx - dw / 2 - 8 - k * 6, g - 6 + k * 2, dw + 16 + k * 12, 2, light(c, 0.2 - k * 0.06)], [cx - dw / 2 - 8 - k * 6, g - 6 + k * 2, dw + 16 + k * 12, 1, light(c, 0.34 - k * 0.06)]);
+		out.push([cx - 7, g - 6, 14, 7, mix(c, '#a02838', 0.7)]);   // (a red runner down the steps)
+		const pillars = SHAPES.pillars(r, W, g, s, c).filter((p) => p[2] >= W || p[0] + p[2] < cx - dw / 2 - 12 || p[0] > cx + dw / 2 + 12);
+		return out.concat(pillars);
+	},
+	// The arena: its stands, a great screen over them in the Gym's colour, and floodlights at either end.
+	stadium(r, W, g, s, c, opt) {
+		const out = SHAPES.stands(r, W, g, s, c), R2 = Math.round, cx = R2(W / 2), tint = opt.tint || '#3a78c8', frame = '#20202e';
+		const sh = Math.min(40, g - 48), sy = g - 40 - sh, sw = 140;
+		out.push([cx - sw / 2 - 3, sy - 3, sw + 6, sh + 6, frame], [cx - sw / 2 - 3, sy - 3, sw + 6, 1, '#4a4a60'], [cx - sw / 2, sy, sw, sh, mix(frame, tint, 0.5)]);
+		for (let y = sy + 1; y < sy + sh; y += 3) out.push([cx - sw / 2, y, sw, 1, mix(frame, tint, 0.62)]);
+		// (on it: two sides and what stands between them)
+		out.push([cx - 36, sy + R2(sh / 2) - 6, 20, 12, mix(tint, '#ffffff', 0.25)], [cx - 34, sy + R2(sh / 2) - 4, 16, 8, tint], [cx + 16, sy + R2(sh / 2) - 6, 20, 12, mix(tint, '#ffffff', 0.25)], [cx + 18, sy + R2(sh / 2) - 4, 16, 8, mix(tint, '#101018', 0.4)]);
+		out.push([cx - 5, sy + R2(sh / 2) - 5, 2, 10, '#ffffff'], [cx - 3, sy + R2(sh / 2) + 3, 2, 2, '#ffffff'], [cx - 1, sy + R2(sh / 2) - 5, 2, 10, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 5, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 1, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) + 3, 4, 2, '#ffffff'], [cx + 3, sy + R2(sh / 2) - 3, 2, 2, '#ffffff'], [cx + 5, sy + R2(sh / 2) + 1, 2, 2, '#ffffff']);
+		out.push([cx - sw / 2 + 8, sy + sh + 3, 4, g - 31 - sy - sh - 3, frame], [cx + sw / 2 - 12, sy + sh + 3, 4, g - 31 - sy - sh - 3, frame]);
+		for (const fx of [R2(W * 0.1), R2(W * 0.9)]) {
+			const top = Math.max(6, g - 30 - Math.min(52, g - 44));
+			out.push([fx, top, 3, g - 30 - top, '#3a3a4c'], [fx + 2, top, 1, g - 30 - top, '#22222e'], [fx - 9, top - 9, 21, 10, frame], [fx - 9, top - 9, 21, 1, '#4a4a60']);
+			for (let k = 0; k < 4; k++) for (let j = 0; j < 2; j++) out.push([fx - 7 + k * 5, top - 7 + j * 4, 3, 3, '#fff6c8']);
+			out.push([fx - 13, top + 1, 29, 2, mix(c, '#fff6c8', 0.3)], [fx - 17, top + 3, 37, 3, mix(c, '#fff6c8', 0.16)]);
+		}
+		return out;
+	},
+	// The cave: its hanging stone, columns that reach the floor, a way on into the dark, and crystals that glow.
+	cavern(r, W, g, s, c) {
+		const out = SHAPES.stalactites(r, W, g, s, c), R2 = Math.round, K = 2;
+		const big = (ox, oy, rects) => { for (const [x, y, w, h, col] of rects) out.push([ox + (x - ox) * K, oy + (y - oy) * K, w * K, h * K, col]); };
+		for (let x = 40 + r() * 60; x < W; x += 150 + r() * 110) {   // (columns: wide at roof and floor, narrow at the waist)
+			const cx = R2(x), w = 13 + R2(r() * 8);
+			for (let y = 0; y <= g; y += 2) { const k = Math.abs(y / g - 0.5) * 2, half = R2((w / 2) * (0.45 + 0.55 * k * k)); out.push([cx - half, y, half * 2 + 1, 2, y % 10 === 0 ? light(c, 0.1) : c], [cx - half, y, 1, 2, light(c, 0.22)]); }
+		}
+		const tx = R2(W * (0.22 + r() * 0.56)), mouth = [], dk = dark(c, 0.55);   // (the way on)
+		mouth.push([tx - 9, g - 16, 18, 17, dk], [tx - 7, g - 19, 14, 3, dk], [tx - 4, g - 21, 8, 2, dk], [tx - 11, g - 15, 2, 16, light(c, 0.14)], [tx + 9, g - 15, 2, 16, dark(c, 0.2)], [tx - 9, g - 18, 2, 3, light(c, 0.14)], [tx - 6, g - 21, 3, 2, light(c, 0.14)], [tx - 3, g - 23, 7, 2, light(c, 0.14)]);
+		big(tx, g + 1, mouth);
+		const hues = ['#6ad8f0', '#9a7af0', '#f07ad8'];
+		for (let x = 20 + r() * 50; x < W; x += 80 + r() * 90) {   // (crystals: a few shards leaning from one root, a glow on the stone under them)
+			const cx = R2(x), hue = hues[(r() * 3) | 0], shards = [];
+			if (Math.abs(cx - tx) < 34) continue;
+			shards.push([cx - 9, g - 1, 19, 2, mix(c, hue, 0.3)], [cx - 6, g - 3, 13, 2, mix(c, hue, 0.18)]);
+			for (let k = 0, n = 3 + R2(r() * 2); k < n; k++) { const sx = cx - 6 + k * 3 + R2(r()), h = 5 + R2(r() * 9), lean = k < n / 2 ? -1 : 1; for (let y = 0; y < h; y++) { const dx = R2((y / h) * 2) * lean; shards.push([sx + dx, g - y, y > h - 3 ? 1 : 2, 1, y > h - 3 ? light(hue, 0.6) : hue]); } shards.push([sx, g - R2(h * 0.6), 1, R2(h * 0.4), light(hue, 0.5)]); }
+			big(cx, g + 1, shards);
+		}
 		return out;
 	},
 	banners(r, W, g, s, c, opt) { const out = [], col = opt.tint || c; for (let x = 18; x < W; x += 52) { out.push([x, 2, 1, 30, '#8a8a9a'], [x + 1, 4, 12, 22, col], [x + 1, 4, 12, 2, light(col, 0.35)], [x + 11, 4, 2, 22, dark(col, 0.25)], [x + 1, 26, 3, 3, col], [x + 6, 26, 3, 2, col], [x + 10, 26, 3, 3, col], [x + 5, 11, 4, 4, light(col, 0.6)]); } return out; },
