@@ -255,3 +255,38 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - Small rules of single cards (for example "skills cost 0 and Exhaust") are not built until a row asks for them.
   - Prices and enemy decks read a card's cost as a number: an X card must be given a price when S5 adds the first one.
   - Charges and stances have no animation; they are squares and a word on the plate.
+
+### S5, batch 1: the checklist, and the first character's 75 cards (2026-12-15)
+- **The checklist** is `tools/pokespire/spire_map.json`: 367 rows (75 for each of that game's four characters, 35
+  colorless, 13 special, 5 status cards, 14 curses), each with what the card does and the Pokespire card that answers
+  it. It was written from memory; the owner may correct any row. **86 rows are answered, 281 are open.**
+- **Answered now:** all 75 of the first character, and the 5 status cards. 8 rows are answered by a move the game already
+  had (for example Tackle, Guard, Crunch, Swift, Mud Bomb, Double Kick, Trump Card, Mega Kick); the rest by new cards.
+- **The Spire set** (`pokespire/js/spirecards.js`, 72 cards):
+  - 42 **Trainer cards** any Pokémon may add, named after Pocket Enhanced's Items, Supporters and Stadiums (Blue, Brock,
+    Rare Candy, Professor's Research, Giovanni, Cynthia, ...). 14 of them are Powers.
+  - 25 **new attacks**, named after Pocket Enhanced attacks, each with a type. Owner, 2026-12-15: a Pokémon is offered
+    one only if it shares the card's type ("By type").
+  - 5 **status cards** (Bruise, Daze, Singe, Goo, Drained) that other cards put into a deck for one fight.
+  - The numbers are that game's, because a plain attack is worth the same here (6 damage for 1 energy). No name of that
+    game is used, and none of the game's own move names.
+- **Rules 5:** of the cards offered after a fight and at a Mart, about a fifth are Trainer cards and somewhat fewer are
+  new attacks of that Pokémon's type; the rest are its own moves as before. Common cards come up six times as often as
+  rare ones. Runs of rules 2, 3 and 4 are never offered one and play on unchanged.
+- **Small rules added for these cards:** damage equal to Block, Strength counted more than once, thorns, "no more cards
+  this turn", a cost that falls as HP is lost, Skills that cost 0 and Exhaust, max HP raised for the run, and triggers
+  for a card drawn, Block gained and HP paid.
+- **The test player** wins 6 of 60 runs under rules 5 (5 of 60 under rules 4): no real change.
+- Test: `pokespire_spire_test.mjs` (86 checks: the checklist, the set, each new card in a fight, what a run is offered).
+  A set is added to the test's `DONE` list as its batch lands, and the open count may only go down.
+- **Different from the plan, or weak:**
+  - **Types change the numbers.** A new attack has a type, so it hits harder or softer by the enemy's type, which the
+    card it answers never did.
+  - **Powers have no upgraded form** (14 Trainer cards), because S3 gave Powers none.
+  - **12 cards upgrade only by drawing a card** (the rule's last resort); each deserves a hand-written upgrade.
+  - "Deal 6, +2 for each card called Strike" became "+2 for each plain 1-cost Attack in your deck".
+  - The card that can be upgraded over and over gets one large upgrade instead (12 to 20).
+  - Enemies never use the Spire set.
+  - The checklist was not checked against a written source.
+- **Left:** the other three characters (225 rows, about 3 of them answered by Tackle and Guard), colorless and special
+  cards (48), and the curses (14).

@@ -37,7 +37,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
 
 // ================================================================= the upgraded forms
-const bases = [...CARD.values()].filter((c) => !c.up), ups = [...CARD.values()].filter((c) => c.up);
+// (the game's own moves; the Spire set's upgrades are checked in pokespire_spire_test)
+const bases = [...CARD.values()].filter((c) => !c.up && c.set !== 'spire'), ups = [...CARD.values()].filter((c) => c.up && c.set !== 'spire');
 A(bases.length === MOVE_CARDS.length + 1 && ups.length === bases.filter((c) => c.kind !== 'power').length && ups.length >= 880, `every move card (and Guard) has an upgraded form: ${ups.length} of them`, [bases.length, ups.length]);
 A(bases.every((c) => c.kind === 'power' || (CARD.get(upKey(c.id)) && CARD.get(upKey(c.id)).base === c.id)) && [...CARD.keys()].every((k) => isUpKey(k) === !!CARD.get(k).up) && baseKey('tackle+') === 'tackle' && baseKey('tackle') === 'tackle', 'it stands in the card table under the card\'s id with a "+"');
 A(ups.every((u) => upgradeCard(u) === null) && upgradeCard(null) === null && [...ABILITY.values()].every((a) => !CARD.has(upKey(a.id)) || CARD.get(a.id)) && upgradeCard({ id: 'x', kind: 'power', name: 'X' }) === null, 'a card is upgraded once only; an ability has no upgraded form');
@@ -153,7 +154,7 @@ try {
 			for (let n = 0; n < 4000; n++) { const R = X.run(); if (!R || R.phase === 'won' || R.phase === 'lost') return 'ended'; if (R.phase === 'rest') return 'ok'; X.act(chooseRun(R, legalRun, r)); }
 			return 'none';
 		});
-		A(met === 'ok' && (await page.evaluate(() => window.__pokespire.record().acts.startsWith('zz04'))), `[${name}] a run of rules 4 comes to a Pokemon Center`, met);
+		A(met === 'ok' && (await page.evaluate(() => /^zz0[4-9a-z]/.test(window.__pokespire.record().acts))), `[${name}] a run of rules 4 or later comes to a Pokemon Center`, met);
 		await sleep(900);
 		const KEY = { confirm: 'KeyZ', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
 		/** Press the first live button matching sel, with this pass's ONE input: a real mouse click, a real tap, or arrows and Z. */

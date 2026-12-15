@@ -16,11 +16,19 @@ import { newCombat, act, legal, view, CARD, typeEff } from './combat.js';
 import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { upKey, isUpKey } from './upgrades.js';
+import { SPIRE_OFFERED, SPIRE_ODDS } from './spirecards.js';
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 4;   // 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3)
+export const RUN_REV = 5;   // 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+/**
+ * S5: of the cards offered after a fight and at a Mart, this share is a Trainer card (any Pokemon may add one) and this
+ * share a new attack of the Pokemon's own type (owner, 2026-12-15: "By type"); the rest are its own moves, as before.
+ */
+export const SPIRE = { trainer: 0.2, attack: 0.15 };
+/** The price step of a card at a Mart: its cost (X counts as 2, more than 3 as 3), one step dearer for a rare card of the Spire set. */
+export const priceTier = (id) => { const c = CARD.get(id) || {}, n = c.cost === 'X' ? 2 : Math.max(0, Math.min(3, c.cost | 0)); return Math.min(3, n + (c.r === 'R' ? 1 : 0)); };
 /** The oldest rules a run may still be played by: a run begun before a change of rules is finished by the rules it began with. */
 export const RUN_REV_MIN = 2;
 /**
@@ -334,6 +342,7 @@ function afterCombat(R) {
 	R.inCombat.forEach((ti, k) => {
 		const m = R.team[ti], u = yours[k];
 		if (!u) return;
+		if (R.rev >= 5 && u.maxHpAdd > 0) { m.maxHp += u.maxHpAdd; m.bonusHp = (m.bonusHp || 0) + u.maxHpAdd; }   // (S5: a card that raises max HP for the run)
 		m.hp = Math.max(0, u.fainted ? 0 : u.hp);
 		const had = m.item;
 		if (had && !had.berry) {
@@ -350,7 +359,7 @@ function levelUp(R, m, over = 0, fainted = false) {
 	const cap = actsOf(R)[R.act].lv[1] + (R.act === lastAct(R) ? 3 : 0) + over;
 	if ((m.hp <= 0 && !fainted) || m.level >= cap) return;
 	m.level++;
-	const nm = hpFor(m.level, 'you');
+	const nm = hpFor(m.level, 'you') + (m.bonusHp || 0);   // (S5: max HP a card raised is kept through its levels)
 	if (m.hp > 0) m.hp += nm - m.maxHp;
 	m.maxHp = nm;
 	const ev = (SPECIES[m.species].e || []).find(([t, how, p]) => SPECIES[t] && how === 'level' && p != null && m.level >= p);
@@ -369,6 +378,13 @@ function cardOffer(R, n, bias) {
 	for (let k = 0; k < n * 4 && out.length < n; k++) {
 		const mi = R.team.indexOf(team[k % team.length]);
 		const m = R.team[mi];
+		if (R.rev >= 5) {
+			// (S5: sometimes a Trainer card, sometimes a new attack of this Pokemon's type; otherwise one of its own moves)
+			const roll = rnd(R), what = roll < SPIRE.trainer ? 'trainer' : roll < SPIRE.trainer + SPIRE.attack ? 'attack' : null;
+			const types = (SPECIES[m.species] || { t: [] }).t;
+			const pool = !what ? [] : SPIRE_OFFERED.filter((c) => (what === 'trainer' ? !!c.trainer : !c.trainer && types.includes(c.type)) && !out.some((o) => o.id === c.id)).map((c) => ({ id: c.id, w: SPIRE_ODDS[c.r] || 1 }));
+			if (pool.length) { out.push({ id: weighted(R, pool).id, m: mi }); continue; }
+		}
 		const w = moveWeights(m.species, m.level).map((x) => ({ ...x, w: x.w * (bias ? (1 + CARD.get(x.id).cost) ** bias : 1) }))
 			.filter((x) => !out.some((o) => o.id === x.id));
 		if (!w.length) continue;
@@ -463,7 +479,7 @@ function makeEvent(R) {
 
 function makeShop(R) {
 	const m = fx(R, 'shopMult') || 1, p = (n) => Math.round(n * m);
-	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: p(PRICE.card[CARD.get(c.id).cost]) }));
+	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: p(PRICE.card[R.rev >= 5 ? priceTier(c.id) : CARD.get(c.id).cost]) }));
 	const items = [0, 1, 2].map(() => itemDrop(R, { common: 5, uncommon: 3, rare: 1 })).map((id) => ({ kind: 'item', id, price: p(ITEMS.find((x) => x.id === id).price) }));
 	const k = newKey(R);
 	const keys = k ? [{ kind: 'key', id: k, price: p(KEY.get(k).price) }] : [];
