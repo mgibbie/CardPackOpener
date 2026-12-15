@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 6;   // (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 8;   // (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /**
  * S5: of the cards offered after a fight and at a Mart, this share is a Trainer card (any Pokemon may add one) and this
  * share a new attack of the Pokemon's own type (owner, 2026-12-15: "By type"); the rest are its own moves, as before.
@@ -327,7 +327,7 @@ function startCombat(R, type, level) {
 	const f = foesFor(R, type, level);
 	R.inCombat = R.team.map((m, i) => (m.hp > 0 ? i : -1)).filter((i) => i >= 0);
 	const relics = relicCards(R);
-	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics }; });
+	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
@@ -342,6 +342,9 @@ function afterCombat(R) {
 	R.inCombat.forEach((ti, k) => {
 		const m = R.team[ti], u = yours[k];
 		if (!u) return;
+		// (S5: a card that upgrades a random card of the deck for the run)
+		if (R.rev >= 8) for (let i = 0; i < (u.runUpgrade || 0); i++) { const can = m.deck.map((id, k) => (canUpgrade(id) ? k : -1)).filter((k) => k >= 0); if (!can.length) break; const k = can[ri(R, can.length)]; say(R, `${m.name}'s ${CARD.get(m.deck[k]).name} was upgraded.`); m.deck[k] = upKey(m.deck[k]); }
+		if (R.rev >= 7 && u.grown) m.grown = { ...u.grown };   // (S5: a card that grows each time it is played, for the run)
 		if (R.rev >= 5 && u.maxHpAdd > 0) { m.maxHp += u.maxHpAdd; m.bonusHp = (m.bonusHp || 0) + u.maxHpAdd; }   // (S5: a card that raises max HP for the run)
 		m.hp = Math.max(0, u.fainted ? 0 : u.hp);
 		const had = m.item;
@@ -413,7 +416,7 @@ function makeReward(R) {
 	} else if (t === 'e4') {
 		rw.money = between(R, MONEY.e4); rw.cards = cardOffer(R, n, 2);
 	}
-	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1));
+	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1)) + (R.rev >= 8 && S.reward && S.reward.bonus > 0 ? S.reward.bonus : 0);   // (S5: money a card found in the fight)
 	R.money += rw.money;
 	return rw;
 }
