@@ -313,3 +313,32 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - "Obtain a random potion" became "find a berry to hold if you hold nothing": this game has no potions.
   - The 0-cost attack and the three cards beside the first character's are close twins of earlier cards
     (Slashing Claw and Pierce both deal damage and draw a card).
+
+### S5, batch 3: the third character's cards, charges (2026-12-15)
+- **Answered:** the third character's 73 open rows. **233 of 367 rows are answered, 134 are open.**
+- **73 new cards** (`since: 7`): 50 Trainer cards (14 of them Powers) and 23 attacks by type. None was answered by a move
+  the game had: every one of them is about charges, or a rule the game's own moves do not have.
+- **Charges are now on cards.** A card says "Channel 1 Electric charge" or "Burst your first charge". Surge (that game's
+  Focus) makes each charge do more; a Tracked enemy takes half as much again from charges.
+- **Rules 7:** these cards are offered. Six runs recorded under rules 6 (`pokespire_rules6_records.json`) play to the
+  same end.
+- **BUG FOUND AND FIXED (it predates this plan):** what an ability does "at the end of each combat" never happened.
+  The fight was marked won before those abilities fired, and no effect runs once a fight is over. So Regenerator,
+  Pickup, Honey Gather and Illuminate have done nothing since the game was written. Fixed from rules 7; a run of older
+  rules keeps the old behaviour so that its record still plays. Regression: `pokespire_spire_test` (Regenerator heals at
+  the end of a fight; it fails with the fix taken out).
+- **Small rules added:** a card that grows each time it is played in a run (kept by the run), costs that fall with plays
+  or with Powers played, "the next card goes on top of the deck", a Ward against the next harmful condition, the next
+  Power twice, drawing and keeping only 0-cost cards, looking through the whole deck (shown in an order that does not
+  give away what is on top).
+- **The test player** wins 3 of 60 runs under rules 7 (4 of 60 under rules 6): within the noise of 60 runs.
+- Test: `pokespire_spire_test.mjs`, now 219 checks.
+- **Weak:**
+  - **A card cannot explain charges.** "Channel 1 Electric charge" says nothing of what a charge does; the plate shows a
+    coloured square. The game needs a place that explains charges, Surge and Tracked (a help page or a hint on the
+    plate). Not built.
+  - "The next Power twice" doubles only what a Power does at once. A Power's lasting effect is not doubled, because a
+    Pokémon holds each Power once.
+  - 15 more cards upgrade only by drawing a card.
+  - **Names are running out.** Every unused Item and Supporter name of Pocket Enhanced went into this batch. 23 Tools,
+    9 Stadiums and 1 Supporter are left, and the last character alone needs about 45.
