@@ -1,0 +1,152 @@
+# Pokespire: the Spire plan (difficulty, drag to play, a full card and relic set, upgrades)
+
+Owner, 2026-12-15: "I should be able to drag the card to the target. Also the game way too easy if I catch 2 guys and
+every enemy encounter stays 1 guy. I want to build a plan to fix this and have similar difficulty level to actual slay
+the spire. I also want there to be some equivalent of every slay the spire card & relic in this game, you can use the
+items & the moves from pocket enhanced to add this content. I also want to make cards upgradeable like in slay the
+spire."
+
+This is a plan only. Nothing in it is built.
+
+## 1. What the owner decided (2026-12-15)
+
+| Question | Answer |
+|---|---|
+| Which game's list | The FIRST Slay the Spire: a finished, fixed list. |
+| How enemy groups grow | They MATCH YOUR TEAM: a normal fight has as many enemies as you have Pokémon. |
+| Where equivalents no move covers go | TRAINER CARDS any Pokémon may add (Pocket Enhanced's Items and Supporters). Attack-like ones stay tied to who can learn the move. |
+| How hard | The base game tuned to that game's normal difficulty, then 20 HARDER LEVELS unlocked one at a time by winning. |
+
+## 2. Where the game stands today
+
+- **Targets.** A card is played by picking it and then picking the target (a finger picks, then plays). Nothing can be dragged.
+- **Enemy groups.** `run.js foesFor`: a normal fight is ONE enemy, with a 35% chance of a second from map 2 on. An elite is one
+  enemy. A Gym is one or two. Your team grows to three, each with its own hand and 3 energy, so a full team has three
+  times the actions of the fight it walks into.
+- **The numbers.** `tools/pokespire_sim.mjs` today: the simple test player wins 93-97% of normal fights and 77-92% of elite
+  fights one against one. It still wins only about 27% of whole runs, because it plays badly; a person does far better.
+- **Cards.** 882 move cards and 315 ability cards, all from the game's own data. No card can be upgraded. The engine has
+  Exhaust and Retain, Strength, Dexterity, Weak, Vulnerable and Frail. It has NO Ethereal, Innate, X cost, curses,
+  unplayable status cards, or cards that make other cards.
+- **Relics.** 18 badges, 12 key items, 48 held items. That game has about 180.
+- **Pocket Enhanced has** 47 Items, 88 Supporters, 28 Pokémon Tools, 14 Stadiums and 1,151 named attacks.
+
+## 3. The rules this plan keeps
+
+- **Not a copy.** The equivalents carry Pokémon names, Pokespire's own numbers and the game's own pictures. No name, card
+  text, art, enemy or event of Slay the Spire goes in. What is matched is what a card DOES.
+- **A real move first.** Where one of the 882 move cards or 315 abilities already does the job, that IS the equivalent and
+  nothing new is made.
+- **A buff never lowers a cost** (standing balance rule). So an upgrade here always gives MORE (damage, block, a longer
+  condition, a drawback removed), never a cheaper card, even where that game's upgrade makes a card cheaper.
+- **No run is reset.** Every rule change is a new rules revision (`RUN_REV`, `combat.js REV`). A run in progress, and
+  every saved replay, keeps playing on the revision it began on. The server pays stars by replaying the record, so the
+  server's copy changes in the same PR (`[full gate]`).
+- **Keyboard, controller and touch** all keep working; dragging is added, nothing is taken away.
+
+## 4. The stages
+
+### S1. Drag a card to its target
+- Mouse and finger: press a card, drag it; an arrow runs from the card to the pointer; legal targets light up; let go on
+  one to play it. Let go anywhere else and the card returns to the hand.
+- A card with no target (a block, a team effect) is played by dragging it up out of the hand past a line.
+- Picking then pressing the target still works. Keyboard and controller are unchanged.
+- View only: the engine still receives the same "play card X on target Y".
+- Test: a real mouse drag and a real finger drag (never a scripted click) onto each kind of target, a drag let go on
+  nothing, and the three control schemes alone as before.
+
+### S2. Enemy groups match your team
+- Normal fight: enemies = your Pokémon able to fight (1, 2 or 3).
+- Elite: a full group of that size, one of them the elite.
+- Gym, Elite Four, Champion: their own team, never smaller than yours, the ace as the boss.
+- Each enemy keeps aiming its cards at one named Pokémon, as now.
+- The total of the group is set by a budget (levels and HP shared out), so three enemies are not three times a lone one.
+- Catching a second Pokémon no longer makes the next fight easier by itself. That is the whole point of the stage.
+- Measured before and after with the sim at team sizes 1, 2 and 3. Target for this stage only: the win rate of a fight
+  is about the same whatever your team size.
+
+### S3. Upgrades
+- Every card has one upgraded form, shown with a "+" and its changed numbers in green, as in that game.
+- **By rule**, so all 1,197 cards get one without hand work: attacks about +30% damage (at least +2); block +3 or +30%;
+  a condition +1; draw +1 on cards that draw 2 or more; a drawback (Exhaust, recoil, self-damage) removed where the
+  card's only number is already large. A table of exceptions is hand-written for the cards the rule serves badly.
+- **Where:** at a Pokémon Center you choose: heal, OR upgrade one card of one Pokémon (that game's rest or smith). Some
+  events and a few relics upgrade cards too.
+- An evolved or caught Pokémon keeps its upgrades. Enemy decks are not upgraded at base difficulty.
+- The picture of the upgrade (card flips, numbers tick up) reuses the card flight and number tick already in the game.
+
+### S4. The engine's missing words
+Each is a small, tested addition to `combat.js`; all are needed before the card list can be finished.
+- Ethereal, Innate, X cost, cards that cannot be played.
+- Curses and status cards put into a deck or hand (by enemies, events and some relics).
+- Cards that make cards (copies, random cards, a card added to the draw pile).
+- Looking at the draw pile and discarding from it; effects that fire when a card is discarded or Exhausted.
+- **Charges** (that game's orbs): a Pokémon holds up to 3 type charges that act each turn and burst when pushed out.
+  Pocket Enhanced's attached Energy is the picture: Electric hits, Ice blocks, Dark builds up, Psychic gives energy.
+- **Stances**: Calm (energy on leaving), Rage (deal and take double), and a short peak form.
+- A counter of cards played this turn and of attacks played this fight, for the cards and relics that read them.
+
+### S5. An equivalent of every card
+- **S5a. The list.** One checked file, `tools/pokespire/spire_map.json`: a row for each of that game's about 360 cards (four
+  characters of 75, the colorless set, curses, statuses) saying what it does in one plain line, and which Pokespire card is
+  its equivalent. A test fails while any row has none.
+- **S5b. Matched to what exists.** Each row is first matched against the 882 moves and 315 abilities. My estimate is that
+  about half are already covered (plain attacks, blocks, Strength, Weak, Vulnerable, poison, draw).
+- **S5c. Trainer cards.** The rest that are not attacks become Trainer cards from Pocket Enhanced's 47 Items and 88
+  Supporters (and its 14 Stadiums as field cards), each given the effect of the row it answers. Any Pokémon may add one.
+  They are offered in card rewards beside the Pokémon's own moves, and sold at Marts.
+- **S5d. Attacks with no match.** Named after a Pocket Enhanced attack and added as a move card, learnable by the Pokémon
+  that have that attack in Pocket Enhanced.
+- **S5e. Curses and statuses** take Pokémon names (for example a burn or a wound card that clogs the hand).
+- Built in four batches of about 90 rows, one per character's list, each a PR with its own sim run.
+
+### S6. An equivalent of every relic
+- The same kind of list, about 180 rows, in `tools/pokespire/spire_relics.json`, with the same failing test.
+- Matched first to the 78 that exist (badges, key items, held items), then to Pocket Enhanced's 28 Tools, then to the main
+  game's own item list.
+- **Team-wide or held:** a relic that changes the run or the whole fight becomes a key item; one that helps a single
+  fighter becomes a held item.
+- **Boss relics:** after a Gym, with the badge, you pick 1 of 3 strong key items that each carry a cost, as that game's
+  boss relics do.
+- **Where they come from:** elites always drop one (today it is one time in three), treasure, Marts, events.
+
+### S7. As hard as Slay the Spire
+- **The yardstick.** That game at normal difficulty: a new player loses most runs, usually to the first or second boss; a
+  practised player wins most. Elites are a real risk taken for a relic. HP carries over between fights and is the thing
+  you manage.
+- **A better test player.** Today's is too weak to tune against. It gets a look-ahead of one turn (kill what can be
+  killed, block what is aimed at it). Tuning targets are set for BOTH players: the simple one should win under 5% of
+  runs, the better one 30-40%.
+- **What is tuned:** enemy group budgets, elite and boss HP and decks, healing at Centers (it now competes with
+  upgrading), money and prices, how often cards and relics are offered.
+- **The owner is the final measure.** After the tuning PR the owner plays; "too easy" or "too hard" from them beats the sim.
+- **20 harder levels.** Winning at a level unlocks the next, kept on the account and decided by the server. Each level
+  adds one thing and keeps all the earlier ones: stronger normal enemies, stronger elites, stronger bosses, less healing,
+  a curse at the start, upgraded enemy decks, dearer Marts, and so on to a second boss at the end at level 20.
+- Stars paid are unchanged by the level unless the owner says otherwise.
+
+## 5. Order
+
+1. **S1** drag to target. Small, stands alone.
+2. **S2** enemy groups. Fixes the complaint; can ship before anything else changes.
+3. **S3** upgrades.
+4. **S4** engine words.
+5. **S5** cards, four batches.
+6. **S6** relics.
+7. **S7** tuning and the 20 levels, last, because every stage before it moves the balance.
+
+S2 gets a first rough tuning of its own so the game is not left easy until S7.
+
+## 6. How it is tested
+- Every stage: its own test file, the three control schemes, and the sim table before and after in the PR.
+- The two list files are the proof of "every card and relic": a row with no equivalent, or an equivalent the engine
+  cannot run, fails the gate.
+- Old records: a set of recorded runs from before each rules change must still replay to the same end.
+
+## 7. What this cannot promise
+- **"Equivalent" is a judgement.** One character in that game holds a whole deck; here three Pokémon each hold a small one.
+  Some cards will play differently however carefully they are matched. The list file is where the owner can correct any row.
+- **The same difficulty cannot be measured exactly.** It is two different games. The plan measures against a test player and
+  then against the owner's own play.
+- **Size.** About 360 card rows and 180 relic rows, of which I estimate 150-200 cards and about 100 relics need something
+  new. That estimate is a guess until S5a and the relic list are written.
