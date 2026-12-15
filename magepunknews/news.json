@@ -1,5 +1,5 @@
 {
-	"generated": "2026-11-30",
+	"generated": "2026-12-14",
 	"micatroAtlas": {
 		"@poke_primal_orbs": {
 			"src": "/micatro/mods/pokermon/assets/2x/primal_orbs.png",
@@ -444,6 +444,22 @@
 		}
 	},
 	"entries": [
+		{
+			"sha": "8fe3d3b",
+			"date": "2026-12-12",
+			"kind": "patch",
+			"title": "Overworld battles: Grass Pelt raises Defense in Grassy Terrain (it did nothing) [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "f45ff1f",
+			"date": "2026-12-09",
+			"kind": "patch",
+			"title": "Link previews: every game, the home page and each game's replays have their own card",
+			"body": "",
+			"cards": []
+		},
 		{
 			"sha": "56f20c8",
 			"date": "2026-11-27",
