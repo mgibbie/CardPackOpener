@@ -334,6 +334,7 @@ function addCond(S, ctx, t, cond, n, f = {}) {
 	for (const p of mods(S, t, 'condMult')) if (arr(p.conds).includes(cond) && !p.from) n *= p.x;
 	if (src && viaAttack) for (const p of mods(S, src, 'condMult')) if (p.from === 'attack') n *= p.x;
 	for (const p of mods(S, t, 'condHalve')) if (p.cond === cond) n = Math.ceil(n / 2);
+	if (src && fromEnemy && n > 0) for (const p of mods(S, src, 'condPlus')) if (p.cond === cond) n += p.n;   // (S6: "whenever you apply X, apply 1 more")
 	// Snatch: the next buff an enemy gives itself goes to the snatcher
 	if (STATS.includes(cond) && n > 0 && src === t) {
 		const thief = foesOf(S, t).find((o) => o.c.snatch > 0);
@@ -423,6 +424,7 @@ export function calcHit(S, a, t, card, n, o = {}) {
 	d = Math.floor(d);
 	for (const p of mods(S, t, 'takenMinus', ig)) d -= p.n || p.minus || 1;
 	r.dmg = Math.max(0, d);
+	if (card.kind === 'attack' && r.dmg > 0) for (const p of mods(S, a, 'minDmg')) if (r.dmg < p.n) r.dmg = p.n;   // (S6: a small hit is never smaller than this)
 	return r;
 }
 function immuneTo(S, a, t, card, type, ig) {
@@ -1021,6 +1023,7 @@ export const IFS = {
 	notLastStanding: (S, c, v) => (alliesOf(S, c.u).length > 0) === v,
 	attackerNotType: (S, c, v) => !!c.src && !c.src.types.includes(v),
 	noBlock: (S, c, v) => (c.u.block <= 0) === v,
+	noAttackThisTurn: (S, c, v) => !(c.u.t.attack > 0) === v,
 	noKindInHand: (S, c, v) => !c.u.hand.some((x) => (CARD.get(x.id) || {}).kind === v),
 	playedMod: (S, c, v) => (c.u.t.played || 0) > 0 && (c.u.t.played || 0) % v === 0,
 	noHpLost: (S, c, v) => (c.u.hp >= c.u.hpAtTurn) === v,

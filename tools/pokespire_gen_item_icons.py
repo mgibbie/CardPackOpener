@@ -188,11 +188,19 @@ def item_ids():
     return json.loads(out.stdout)
 
 
+def spire_key_ids():
+    """The Spire relics' ids (S6): the ones that may wait for a picture."""
+    code = "const R = await import('./pokespire/js/relics.js'); console.log(JSON.stringify(R.SPIRE_KEYS.map((k) => k.id)));"
+    out = subprocess.run(['node', '--input-type=module', '-e', code], cwd=ROOT, capture_output=True, text=True)
+    return json.loads(out.stdout) if not out.returncode else []
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     index = json.load(open(os.path.join(ROOT, 'overworld', 'item_icons_index.json'), encoding='utf-8'))
     ids = item_ids()
-    table, drawn, cut, shown = {}, [], [], []
+    table, drawn, cut, shown, missing = {}, [], [], [], []
+    LATER = set(spire_key_ids())
     for i in ids:
         own = os.path.join(OUT, 'item_%s.png' % i)
         game = index.get(i)
@@ -207,6 +215,11 @@ def main():
             im = clear_background(os.path.join(GAME, game))
             im.save(own, optimize=True)
             cut.append(i)
+        elif i in LATER:
+            # (S6: a Spire relic named after a Pocket Enhanced Tool has no picture in the game. Until one is drawn the
+            #  page shows its plain key-item sign.)
+            missing.append(i)
+            continue
         else:
             sys.exit('no icon for %s: draw one in DRAWN' % i)
         table[i] = '/pokespire/icons/item_%s.png' % i
