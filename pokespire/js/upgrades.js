@@ -83,6 +83,7 @@ export function upgradeCard(c) {
 	// (where the changed words stand in the new text: the first place the two texts differ, if the words are there)
 	if (out.mark) { const old = String(c.text || ''); let i = 0; while (i < old.length && i < out.text.length && old[i] === out.text[i]) i++; const from = Math.max(0, i - out.mark.length), at = out.text.indexOf(out.mark, from); out.markAt = at >= 0 ? at : out.text.lastIndexOf(out.mark); }
 	if (made.exhaust === false) delete out.exhaust;
+	if (made.hooks) out.hooks = made.hooks;
 	delete out.upgrade;
 	return out;
 }

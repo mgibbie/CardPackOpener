@@ -290,3 +290,26 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - The checklist was not checked against a written source.
 - **Left:** the other three characters (225 rows, about 3 of them answered by Tackle and Guard), colorless and special
   cards (48), and the curses (14).
+
+### S5, batch 2: the second character's cards (2026-12-15)
+- **Answered:** the second character's 73 open rows, and the small attack its cards make. **160 of 367 rows are answered,
+  207 are open.** 4 rows are answered by moves the game had (Poison Powder, Smog, Vacuum Wave, Mud-Slap).
+- **70 new cards** (`since: 6`): 45 Trainer cards (11 of them Powers), 24 attacks by type, and the Sting, a 0-cost
+  attack that other cards put into the hand.
+- **Rules 6:** these cards are offered; a card carries the rules it came with (`since`), so a run of rules 5 is offered
+  batch 1 only and plays on unchanged (six runs recorded under rules 5: `pokespire_rules5_records.json`).
+- **POISON NOW ADDS UP** (owner, 2026-12-15: "make poison stack"). From rules 6 a dose on a Pokémon that is already
+  Poisoned is added to what it has. Before, a second dose did nothing, which made every poison card after the first
+  worthless. It holds for every card and for enemies' Poison on you. Runs of older rules keep the old rule.
+- **Small rules added:** effects set up for the next turn (Block, energy, double damage, copies of a card), a card that
+  is free until played, Strength taken away for one turn, Intangible, thorns as a Power, a mark that makes a knocked-out
+  enemy hurt the others, costs that move with discards or HP lost, "only with an empty deck", and a Power that asks the
+  player something at the start of a turn (it draws a card, then asks which to discard).
+- **The test player** wins 4 of 60 runs under rules 6 (6 of 60 under rules 5): within the noise of 60 runs.
+- Test: `pokespire_spire_test.mjs`, now 154 checks.
+- **Weak:**
+  - "At the end of your turn, keep 1 card" keeps the FIRST card of the hand; the player is not asked which.
+  - 11 more cards upgrade only by drawing a card.
+  - "Obtain a random potion" became "find a berry to hold if you hold nothing": this game has no potions.
+  - The 0-cost attack and the three cards beside the first character's are close twins of earlier cards
+    (Slashing Claw and Pierce both deal damage and draw a card).
