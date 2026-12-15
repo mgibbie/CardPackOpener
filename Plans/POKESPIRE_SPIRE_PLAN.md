@@ -460,3 +460,23 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     a screen that asks on picking a relic up, which does not exist.
   - **"Give up the cards for max HP" gives 2 max HP to every Pokémon**, not to one.
   - The reward screen's new button was not looked at on the page; the page suites pass with it.
+
+### S6, batch 3: the 33 rare relics (2026-12-15)
+- **Answered:** all 33 open rare rows. **111 of 180 rows are answered, 69 are open** (boss 30, shop 19, event 19, and 1 more).
+- **33 Spire relics** (`since: 12`, tier rare: the least often found, 300 Poké Dollars at a Mart), named after items of
+  the overworld game, each with the game's own icon (4 with the background made clear).
+- **Rules 12:** they are found. Six runs recorded under rules 11 (`pokespire_rules11_records.json`) play to the same end.
+- **New on the road:** at a Pokémon Center, training (Strength at the start of each combat, 3 times at most) and a
+  search for a key item, each instead of resting, and a forgetting that does not end the visit; a second set of cards
+  after a fight with wild Pokémon; going to a stop no path leads to (3 times); Poké Dollars on picking a relic up.
+- **New in a fight:** Plating (Block at the end of each turn, worn off by attacks that get through), Block that is only
+  partly lost, energy that is kept, small hits cut to 1, every loss of HP 1 less, healing made stronger, a card drawn
+  when the hand is empty, Vulnerable that comes with Weak, looking at more cards of the deck, a knocked-out enemy's
+  Poison moving on, every charge acting after HP was lost.
+- Test: `pokespire_relics_test.mjs`, now 130 checks.
+- **Different from that game, or weak:**
+  - **Peace Pipe's row is answered by Contest Pass**: forgetting a card at a Center was already possible here, so the
+    relic lets you forget one and still rest, upgrade or train.
+  - **Prayer Wheel's row (Friend Ball) offers the second set of cards after the first is taken**, not both at once.
+  - **Training gives Strength to the whole team**, as every key item works for the whole team.
+  - The new buttons at a Pokémon Center and the off-path stops on the map were not looked at on the page.
