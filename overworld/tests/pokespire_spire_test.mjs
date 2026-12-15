@@ -33,9 +33,9 @@ const throws = (fn) => { try { fn(); return false; } catch { return true; } };
 // ================================================================= the checklist
 const MAP = JSON.parse(fs.readFileSync(path.join(HERE, '../../tools/pokespire/spire_map.json'), 'utf8')).rows;
 /** The sets that are finished: none of their rows may be unanswered. (A batch adds its set here.) */
-const DONE = ['red', 'green', 'status'];
+const DONE = ['red', 'green', 'blue', 'purple', 'status'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 207;
+const TODO_AT_MOST = 53;
 const bySet = {}; for (const r of MAP) bySet[r[0]] = (bySet[r[0]] || 0) + 1;
 A(MAP.length === 367 && same(bySet, { red: 75, green: 75, blue: 75, purple: 75, colorless: 35, special: 13, status: 5, curse: 14 }), 'the checklist has a row for each of that game\'s 367 cards: 75 for each of its four characters, 35 colorless, 13 special, 5 status cards, 14 curses', bySet);
 A(MAP.every((r) => r.length === 7 && typeof r[1] === 'string' && 'ASPCT'.includes(r[2]) && (Number.isInteger(r[3]) || r[3] === 'X' || r[3] === '-') && 'BCURS'.includes(r[4]) && r[5].length > 5 && (r[6] === null || /^(move|card):[a-z0-9-]+$/.test(r[6]))), 'every row is whole: its set, name, kind, cost, rarity, what it does, and its answer or none yet');
@@ -51,19 +51,30 @@ const open = MAP.filter((r) => !r[6]);
 A(DONE.every((s) => !open.some((r) => r[0] === s)), `the sets that are done (${DONE.join(', ')}) have no row unanswered`, open.filter((r) => DONE.includes(r[0])).map((r) => r[1]));
 A(open.length <= TODO_AT_MOST, `${MAP.length - open.length} of ${MAP.length} rows are answered; the ${open.length} still open may only go down (it was ${TODO_AT_MOST})`, open.length);
 const used = new Set(MAP.filter((r) => r[6] && r[6].startsWith('card:')).map((r) => r[6].slice(5)));
-A(SPIRE_CARDS.every((c) => used.has(c.id)), 'every card of the Spire set is the answer to a row (none is there for nothing)', SPIRE_CARDS.filter((c) => !used.has(c.id)).map((c) => c.id));
+// (three are the options of one "choose one" card, which that game has as options too, not as cards of its list)
+const OPTIONS = ['tr-protein', 'tr-iron', 'tr-nugget'];
+A(SPIRE_CARDS.every((c) => used.has(c.id) || OPTIONS.includes(c.id)), 'every card of the Spire set is the answer to a row (none is there for nothing)', SPIRE_CARDS.filter((c) => !used.has(c.id) && !OPTIONS.includes(c.id)).map((c) => c.id));
 
 // ================================================================= the set
 const TYPES18 = ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
 const trainers = SPIRE_CARDS.filter((c) => c.trainer), attacks = SPIRE_CARDS.filter((c) => c.kind === 'attack'), junk = SPIRE_CARDS.filter((c) => c.kind === 'status');
 const b1 = SPIRE_CARDS.filter((c) => !c.since), b2 = SPIRE_CARDS.filter((c) => c.since === 6);
 A(b1.length === 72 && b1.filter((c) => c.trainer).length === 42 && b1.filter((c) => c.kind === 'attack').length === 25 && junk.length === 5 && new Set(SPIRE_CARDS.map((c) => c.id)).size === SPIRE_CARDS.length, 'batch 1: 42 Trainer cards, 25 attacks and the 5 status cards', [trainers.length, attacks.length, junk.length]);
-A(b2.length === 70 && b2.filter((c) => c.trainer).length === 45 && b2.filter((c) => c.kind === 'attack').length === 25 && SPIRE_CARDS.every((c) => !c.since || c.since === 6), 'batch 2 (from rules 6): 45 Trainer cards and 25 attacks, one of them the Sting that other cards make', [b2.length]);
-A(trainers.every((c) => /^tr-/.test(c.id) && (c.kind === 'skill' || c.kind === 'power') && 'CUR'.includes(c.r)) && attacks.every((c) => /^sx-/.test(c.id) && TYPES18.includes(c.type) && !c.trainer && 'CURS'.includes(c.r)) && junk.every((c) => /^st-/.test(c.id) && c.r === 'S') && CARD.get('sx-sting').r === 'S', 'a Trainer card is a Skill or a Power for anyone; an attack has a type; a status card is never offered');
-const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+A(b2.length === 70 && b2.filter((c) => c.trainer).length === 45 && b2.filter((c) => c.kind === 'attack').length === 25 && SPIRE_CARDS.every((c) => !c.since || [6, 7, 8].includes(c.since)), 'batch 2 (from rules 6): 45 Trainer cards and 25 attacks, one of them the Sting that other cards make', [b2.length]);
+const b3 = SPIRE_CARDS.filter((c) => c.since === 7);
+A(b3.length === 73 && b3.filter((c) => c.trainer).length === 50 && b3.filter((c) => c.kind === 'attack').length === 23, 'batch 3 (from rules 7): 50 Trainer cards and 23 attacks', [b3.length]);
+const b4 = SPIRE_CARDS.filter((c) => c.since === 8);
+A(b4.length === 84 && b4.filter((c) => c.trainer).length === 55 && b4.filter((c) => c.kind === 'attack').length === 29 && b4.filter((c) => c.r === 'S').length === 11, 'batch 4 (from rules 8): 55 Trainer cards and 29 attacks, 11 of the 84 being cards that other cards make', [b4.length]);
+A(trainers.every((c) => /^tr-/.test(c.id) && (c.kind === 'skill' || c.kind === 'power') && 'CURS'.includes(c.r)) && attacks.every((c) => /^sx-/.test(c.id) && TYPES18.includes(c.type) && !c.trainer && 'CURS'.includes(c.r)) && junk.every((c) => /^st-/.test(c.id) && c.r === 'S') && CARD.get('sx-sting').r === 'S', 'a Trainer card is a Skill or a Power for anyone; an attack has a type; a status card is never offered');
+const norm = (s) => String(s).toLowerCase().replace(/é/g, 'e').replace(/[^a-z0-9]/g, '');
+// (owner, 2026-12-15: past Pocket Enhanced's names, a Trainer card may bear the name of an item of the overworld game)
+const bagSrc = fs.readFileSync(path.join(HERE, '../bag.js'), 'utf8');
+const gameItem = new Set([...bagSrc.slice(bagSrc.indexOf('export const ITEMS = {')).matchAll(/^\t[a-z0-9_]+:\s*\{\s*name:\s*'([^']+)'/gm)].map((m) => norm(m[1])));
+const pocketTool = new Set(POCKET.filter((c) => c.kind === 'tool').map((c) => norm(c.name)));
 const pocketTrainer = new Set(POCKET.filter((c) => ['item', 'supporter', 'stadium', 'tool'].includes(c.kind)).map((c) => norm(c.name)));
 const pocketAttack = new Set(POCKET.filter((c) => c.kind === 'pokemon').flatMap((c) => (c.attacks || []).map((a) => norm(a.name))));
-A(trainers.every((c) => pocketTrainer.has(norm(c.name))), 'every Trainer card is named after a Trainer card of Pocket Enhanced', trainers.filter((c) => !pocketTrainer.has(norm(c.name))).map((c) => c.name));
+A(gameItem.size > 300 && trainers.every((c) => pocketTrainer.has(norm(c.name)) || gameItem.has(norm(c.name))), 'every Trainer card is named after a Trainer card of Pocket Enhanced, or after an item of the overworld game', trainers.filter((c) => !pocketTrainer.has(norm(c.name)) && !gameItem.has(norm(c.name))).map((c) => c.name));
+A(trainers.every((c) => !pocketTool.has(norm(c.name))) && trainers.filter((c) => !c.since || c.since < 8).every((c) => pocketTrainer.has(norm(c.name))), 'none is named after a Pocket Enhanced Tool (the owner keeps those for relics), and the first three batches use Pocket Enhanced names only', trainers.filter((c) => pocketTool.has(norm(c.name))).map((c) => c.name));
 A(attacks.every((c) => pocketAttack.has(norm(c.name))), 'every new attack is named after an attack of Pocket Enhanced', attacks.filter((c) => !pocketAttack.has(norm(c.name))).map((c) => c.name));
 const theirs = new Set(MAP.map((r) => norm(r[1]))), moves = new Set(MOVE_CARDS.map((c) => norm(c.name)));
 A(SPIRE_CARDS.every((c) => !theirs.has(norm(c.name))), 'no card bears a name of that game', SPIRE_CARDS.filter((c) => theirs.has(norm(c.name))).map((c) => c.name));
@@ -86,7 +97,7 @@ const me = (S) => view(S).units.find((u) => u.side === 'you'), foe = (S, i = 0) 
 const raw = (S) => S.units.find((u) => u.side === 'you');
 /** A fight whose first hand is exactly these cards (innate copies of them), over a deck of filler. */
 const withHand = (ids, filler = 't:zero', o = {}) => { const made = ids.map((id, i) => { const key = 'h' + i + ':' + id; const c = CARD.get(id); CARD.set(key, { ...c, id: key, innate: true, fx: (c.fx || []).map((f) => (f.op === 'addCard' && f.id === id ? { ...f, id: key } : f)) }); return key; }); return fight([...made, ...Array(o.fill == null ? 8 : o.fill).fill(filler)], o); };
-const P = (S, name, tgt) => { const h = me(S).hand.find((c) => c.id.replace(/^h\d+:/, '') === name); if (!h) throw new Error('not in hand: ' + name); const a = legal(S).find((x) => x.t === 'play' && x.h === h.h && (!tgt || x.tgt === tgt)); if (!a) throw new Error('cannot play ' + name + ': ' + h.why); return act(S, a); };
+const P = (S, name, tgt) => { const h = me(S).hand.find((c) => c.id.replace(/^h\d+:/, '') === name); if (!h) throw new Error('not in hand: ' + name); const L = legal(S).filter((x) => x.t === 'play' && x.h === h.h), a = L.find((x) => !tgt || x.tgt === tgt) || L.find((x) => !x.tgt); if (!a) throw new Error('cannot play ' + name + ': ' + h.why); return act(S, a); };
 const end = (S) => act(S, { t: 'end' });
 const pickK = (S, k) => act(S, legal(S).find((a) => a.t === 'pick' && a.k === k));
 const whyOf = (S, name) => me(S).hand.find((c) => c.id.replace(/^h\d+:/, '') === name).why;
@@ -376,6 +387,328 @@ T('t:foestr', { fx: [{ op: 'gain', cond: 'strength', n: 6 }] });
 	let Dw = withHand(['sx-dothewave'], 't:zero', { foes: 2, foe: 'machop' }); Dw = P(Dw, 'sx-dothewave');
 	A([0, 1].every((i) => foe(Dw, i).hp === 300 - 13) && raw(Dw).exhaust.length === 1, 'Do the Wave: 13 to ALL enemies, and it is Exhausted');
 }
+// ================================================================= batch 3 in a fight: charges
+T('t:power', { kind: 'power' });
+{
+	const ch = (S) => me(S).charges.map((c) => c.t).join();
+	// ---- channelling and bursting
+	let S = withHand(['tr-elesa', 'tr-lorelei', 'tr-rika', 'tr-iris', 't:energy'], 't:zero', { foe: 'machop' }); S = P(S, 't:energy'); const n0 = me(S).hand.length; S = P(S, 'tr-elesa'); S = P(S, 'tr-lorelei'); S = P(S, 'tr-rika');
+	A(ch(S) === 'Electric,Ice,Dark' && me(S).hand.length === n0 - 3 + 1, 'Elesa, Lorelei and Rika channel an Electric, an Ice (and a card) and a Dark charge');
+	const h0 = foe(S).hp; S = P(S, 'tr-iris');
+	A(ch(S) === 'Ice,Dark,Psychic' && h0 - foe(S).hp === 8, 'Iris channels a Psychic charge; the fourth pushes the Electric one out, which bursts for 8');
+	let W = withHand(['tr-elesa', 'tr-wally', 'tr-calem', 't:energy'], 't:zero', { foe: 'machop' }); W = P(W, 't:energy'); W = P(W, 'tr-elesa'); const w0 = foe(W).hp; W = P(W, 'tr-calem');
+	A(w0 - foe(W).hp === 8 && ch(W) === 'Electric', 'Calem bursts the first charge and channels it again');
+	const w1 = foe(W).hp; W = P(W, 'tr-wally');
+	A(w1 - foe(W).hp === 16 && ch(W) === '', 'Wally bursts the first charge twice');
+	let Rf = withHand(['tr-elesa', 'tr-rootfossil', 't:energy'], 't:zero', { foe: 'machop' }); Rf = P(Rf, 'tr-elesa'); const r0 = foe(Rf).hp; Rf = P(Rf, 'tr-rootfossil');
+	A(r0 - foe(Rf).hp === 16 && me(Rf).energy === 0, 'Root Fossil (X, with 2 energy left): the first charge bursts twice');
+	let Ja = withHand(['tr-jawfossil', 'tr-redcard']); Ja = P(Ja, 'tr-jawfossil'); const je = me(Ja).energy, jn = me(Ja).hand.length;
+	A(ch(Ja) === 'Electric,Ice,Dark', 'Jaw Fossil channels one of each of three');
+	Ja = P(Ja, 'tr-redcard');
+	A(ch(Ja) === '' && me(Ja).energy === je + 3 && me(Ja).hand.length === jn - 1 + 3, 'Red Card removes the charges: 1 energy and 1 card for each');
+	let Ma = withHand(['tr-marlon', 'tr-professorturo', 't:energy'], 't:zero', { foe: 'machop' }); Ma = P(Ma, 't:energy'); Ma = P(Ma, 'tr-professorturo'); const me0 = me(Ma).energy; Ma = P(Ma, 'tr-marlon');
+	A(me(Ma).slots === 5 && me(Ma).charges.length === 5 && me0 >= 5, 'Professor Turo (a Power): 2 more slots; Marlon (X): that many Electric charges', [me(Ma).slots, me(Ma).charges.length]);
+	let La = withHand(['tr-lana', 'tr-teamrocketsresearcher'], 't:zero', { foes: 2 }); La = P(La, 'tr-lana');
+	A(ch(La) === 'Ice,Ice', 'Lana channels an Ice charge for each enemy');
+	La = P(La, 'tr-teamrocketsresearcher');
+	A(me(La).charges.length === 3, 'Team Rocket\'s Researcher channels a random charge');
+	// ---- surge, and what charges answer to
+	let Su = withHand(['tr-professorsada', 'tr-teamrocketsboss', 'tr-elesa', 't:energy', 'tr-korrina'], 't:zero', { foe: 'machop' }); Su = P(Su, 't:energy'); Su = P(Su, 'tr-professorsada'); Su = P(Su, 'tr-teamrocketsboss');
+	A(me(Su).conds.surge === 3 && me(Su).slots === 2, 'Professor Sada: 1 Surge; Team Rocket\'s Boss: 2 Surge and a slot less');
+	Su = P(Su, 'tr-korrina'); Su = P(Su, 'tr-elesa'); const s0 = foe(Su).hp; Su = end(Su);
+	A(me(Su).conds.surge === 2 && me(Su).conds.strength === 1 && me(Su).conds.dexterity === 1 && s0 - foe(Su).hp === 3 + 2, 'Korrina trades 1 Surge for 1 Strength and 1 Dexterity; with 2 Surge an Electric charge hits for 5 at the end of the turn');
+	let Mp = withHand(['tr-teamrocketsmasterplan']); Mp = P(Mp, 'tr-teamrocketsmasterplan'); Mp = end(Mp);
+	A(me(Mp).conds.surge === 3, 'Team Rocket\'s Master Plan (a Power): 4 Surge, 1 less at the start of each turn');
+	let Pl = withHand(['tr-plumefossil'], 't:zero', { foes: 2, foe: 'machop' }); Pl = P(Pl, 'tr-plumefossil'); Pl = end(Pl);
+	A([0, 1].every((i) => foe(Pl, i).hp === 300 - 6), 'Plume Fossil (a Power): 2 Electric charges, and Electric charges hit ALL enemies');
+	let Ju = withHand(['tr-juliana', 'tr-elesa', 't:energy'], 't:zero', { foe: 'machop' }); Ju = P(Ju, 't:energy'); Ju = P(Ju, 'tr-juliana'); Ju = P(Ju, 'tr-elesa'); Ju = end(Ju);
+	A(foe(Ju).hp === 300 - 6, 'Juliana (a Power): the first charge acts at the start of the turn too');
+	let Pg = withHand(['tr-puppylovinggirl', 'tr-parasollady', 't:power', 't:energy'], 't:zero', { foeCard: 't:foehit' }); Pg = P(Pg, 't:energy'); Pg = P(Pg, 'tr-puppylovinggirl'); Pg = P(Pg, 'tr-parasollady'); Pg = P(Pg, 't:power');
+	A(ch(Pg) === 'Electric', 'Parasol Lady (a Power): a Power played channels an Electric charge');
+	Pg = end(Pg);
+	A(me(Pg).charges.length === 2, 'Puppy-Loving Girl (a Power): losing HP to an attack channels one');
+	let Ps = withHand(['sx-psyshot', 'tr-elesa'], 't:zero', { foe: 'machop' }); Ps = P(Ps, 'sx-psyshot', foe(Ps).uid); Ps = P(Ps, 'tr-elesa'); const p0 = foe(Ps).hp; Ps = end(Ps);
+	A(p0 - foe(Ps).hp === 4, 'Psyshot: a Tracked enemy takes half as much again from charges (3: 4)');
+	// ---- attacks
+	let Eb = withHand(['sx-electricball', 'sx-frostsmash', 'sx-assaultlaser', 'sx-zapkick', 't:energy'], 't:zero', { foe: 'machop' }); Eb = P(Eb, 't:energy'); Eb = P(Eb, 'sx-electricball', foe(Eb).uid); Eb = P(Eb, 'sx-frostsmash', foe(Eb).uid);
+	A(ch(Eb) === 'Electric,Ice' && foe(Eb).hp === 300 - 7 - 6, 'Electric Ball and Frost Smash deal their damage and channel a charge');
+	A(dealt(Eb, 'sx-assaultlaser')[0] === 8, 'Assault Laser: 4 for each charge held (2: 8)');
+	const zn = me(Eb).hand.length; Eb = P(Eb, 'sx-zapkick', foe(Eb).uid);
+	A(me(Eb).hand.length === zn - 1 + 2, 'Zap Kick draws a card for each different kind of charge held');
+	let Sn = withHand(['tr-sailfossil', 'sx-snowychilling', 't:energy'], 't:zero', { foes: 2, foe: 'machop' }); Sn = P(Sn, 't:energy'); Sn = P(Sn, 'tr-sailfossil'); Sn = P(Sn, 'sx-snowychilling');
+	A(me(Sn).block === 7 && [0, 1].every((i) => foe(Sn, i).hp === 300 - 4), 'Sail Fossil: 7 Block and 2 Ice charges; Snowy Chilling then deals 2 for each to ALL enemies');
+	let Lb = withHand(['tr-elesa', 'tr-elesa', 'sx-lightningball', 't:energy'], 't:zero', { foe: 'machop' }); Lb = P(Lb, 't:energy'); Lb = P(Lb, 'tr-elesa'); Lb = P(Lb, 'tr-elesa');
+	A(dealt(Lb, 'sx-lightningball')[0] === 14, 'Lightning Ball: 7 for each Electric charge channelled this combat');
+	let Pc = withHand(['sx-photonclaw', 'sx-photonclaw', 'sx-beam']); const [c1, Pc1] = dealt(Pc, 'sx-photonclaw');
+	A(c1 === 3 && dealt(Pc, 'sx-beam')[0] === 3, 'Photon Claw and Beam: 3 damage for nothing');
+	let Mb = withHand(['sx-machbolt', 't:energy'], 'sx-machbolt', { foe: 'geodude', fill: 6 }); Mb = P(Mb, 't:energy'); const m0 = me(Mb).hand.find((c) => /machbolt/.test(c.id)); Mb = act(Mb, legal(Mb).find((a) => a.t === 'play' && a.h === m0.h));
+	A(m0.cost === 2, 'Mach Bolt costs 2');
+	let Tb = withHand(['sx-tumblingattack', 't:block']); Tb = P(Tb, 'sx-tumblingattack', foe(Tb).uid); Tb = P(Tb, 't:block');
+	A(/t:block/.test(raw(Tb).draw[0].id) && !raw(Tb).draw.some((x) => /tumbling/.test(x.id)), 'Tumbling Attack: the next card played goes on top of the deck (not itself)');
+	let Sa = withHand(['sx-sandspray'], 't:zero', { foeCard: 't:foehit' }); Sa = P(Sa, 'sx-sandspray', foe(Sa).uid);
+	A(foe(Sa).conds.weak === 1, 'Sand Spray: 1 Weak if the target intends to attack');
+	let Hb = withHand(['sx-heatbreath']); Hb.units.find((u) => u.side === 'foe').block = 50; const [hd] = dealt(Hb, 'sx-heatbreath');
+	A(hd === 10, 'Heat Breath removes the target\'s Block first');
+	let Dg = fight(['sx-digclaws', ...Array(5).fill('t:zero'), ...Array(5).fill('t:block')].map((id, i) => (i === 0 ? (CARD.set('h0:sx-digclaws', { ...CARD.get('sx-digclaws'), id: 'h0:sx-digclaws', innate: true }), 'h0:sx-digclaws') : id)), { foe: 'machop' });
+	CARD.set('t:cost1', { ...CARD.get('t:block'), id: 't:cost1', cost: 1 });
+	let Dg2 = withHand(['sx-digclaws'], 't:cost1', { foe: 'machop', fill: 8 }); const dn = me(Dg2).hand.length; Dg2 = P(Dg2, 'sx-digclaws', foe(Dg2).uid);
+	A(me(Dg2).hand.length === dn - 1 && raw(Dg2).t.discarded === 4, 'Dig Claws draws 4 and discards those that cost more than 0');
+	let Lc = withHand(['sx-landcrush'], 't:zero', { foes: 2 }); Lc.units.find((u) => u.uid === 'f0').hp = 5; Lc = P(Lc, 'sx-landcrush', 'f0');
+	A(me(Lc).energy === 3, 'Land Crush: knocking its target out gives 3 energy back');
+	let Js = withHand(['t:zero', 't:zero', 'sx-junkspark', 't:cost1'], 't:cost1', { foe: 'machop' }); Js = P(Js, 't:zero'); Js = P(Js, 't:zero'); Js = P(Js, 't:cost1'); Js = P(Js, 'sx-junkspark', foe(Js).uid);
+	A(me(Js).hand.filter((c) => /t:zero/.test(c.id)).length === 2 && raw(Js).discard.some((x) => /t:cost1/.test(x.id)), 'Junk Spark brings the 0-cost cards back from the discard pile, and no others');
+	let Ec = withHand(['sx-energycrush'], 't:zero', { foeCard: 't:vuln' }); Ec = P(Ec, 'sx-energycrush', foe(Ec).uid); Ec = end(Ec);
+	A(!me(Ec).conds.vulnerable && !me(Ec).conds.ward, 'Energy Crush: a Ward turns the next harmful condition away');
+	let Od = withHand(['sx-overdrivesmash', 'sx-darkcutter', 't:energy'], 't:zero', { foes: 2 }); Od = P(Od, 't:energy'); Od = P(Od, 'sx-overdrivesmash'); Od = P(Od, 'sx-darkcutter');
+	A([0, 1].every((i) => foe(Od, i).hp === 300 - 26 - 10) && me(Od).conds.surge === -3 && ch(Od) === 'Dark' && me(Od).charges[0].v === 3, 'Overdrive Smash: 26 to ALL enemies and 3 Surge lost; Dark Cutter: 10 to ALL and a Dark charge (which then stores 3 less)', [me(Od).conds, me(Od).charges]);
+	// ---- the rest of the Trainer cards
+	let Ch = withHand(['tr-cheren', 'tr-skyla', 'tr-armorfossil', 't:energy']); Ch = P(Ch, 't:energy'); Ch = P(Ch, 'tr-armorfossil'); Ch = P(Ch, 'tr-cheren'); Ch = P(Ch, 'tr-skyla');
+	A(me(Ch).block === 11 + 7 + 9, 'Armor Fossil: 11 Block with none; Cheren 7; Skyla 9');
+	let Af = withHand(['t:block', 'tr-armorfossil']); Af = P(Af, 't:block'); Af = P(Af, 'tr-armorfossil');
+	A(me(Af).block === 5, 'with Block already, Armor Fossil gives nothing');
+	let Wa = fight(Array(8).fill('tr-wallace')); let blocks = []; for (let i = 0; i < 3; i++) { const b = me(Wa).block; Wa = act(Wa, legal(Wa).find((a) => a.t === 'play')); blocks.push(me(Wa).block - b); }
+	A(blocks.join() === '6,5,4', 'Wallace: 6 Block, 1 less each time it is played', blocks);
+	let Oa = withHand(['t:zero', 't:zero', 'tr-oldamber']); Oa = P(Oa, 't:zero'); Oa = P(Oa, 't:zero'); Oa = P(Oa, 'tr-oldamber');
+	A(me(Oa).block === 2, 'Old Amber: Block equal to the cards in the discard pile');
+	let Ts = withHand(['tr-teamstargrunt', 'tr-sweethoney']); Ts = P(Ts, 'tr-teamstargrunt'); Ts = P(Ts, 'tr-sweethoney');
+	A(me(Ts).energy === (3 + 2 - 1) * 2 && raw(Ts).discard.some((x) => x.id === 'st-drained'), 'Team Star Grunt: 2 energy and a Drained in the discard pile; Sweet Honey doubles energy');
+	let Pm = withHand(['tr-pokemartguy'], 't:zero', { fill: 12 }); const pe = me(Pm).energy; Pm = P(Pm, 'tr-pokemartguy');
+	A(me(Pm).energy === pe - 1 + 2, 'Poké Mart Guy: 1 energy for every 4 cards in the deck (8: 2)');
+	let Rs = fight([...Array(11).fill('t:zero'), 'tr-risingstar']);
+	A(me(Rs).hand.some((c) => c.id === 'tr-risingstar'), 'Rising Star is innate');
+	let Dr = withHand(['tr-drayden', 't:hit']); Dr = P(Dr, 'tr-drayden'); const keep = me(Dr).hand.map((c) => c.k); Dr = end(Dr);
+	A(keep.every((k) => me(Dr).hand.some((c) => c.k === k)) && me(Dr).hand.length === keep.length + 5, 'Drayden: 13 Block, and the hand is kept at the end of the turn');
+	let Df = withHand(['tr-domefossil', 't:power', 't:power']);
+	A(me(Df).hand.find((c) => /domefossil/.test(c.id)).cost === 4, 'Dome Fossil costs 4');
+	Df = P(Df, 't:power'); Df = P(Df, 't:power');
+	A(me(Df).hand.find((c) => /domefossil/.test(c.id)).cost === 2, 'and 1 less for each Power played this combat');
+	let Pb = withHand(['tr-pokeball', 'sx-machbolt', 't:zero'], 't:zero', { fill: 0 }); const be = me(Pb).energy; Pb = P(Pb, 'tr-pokeball'); Pb = pickK(Pb, view(Pb).pending.cards.find((c) => /machbolt/.test(c.id)).k);
+	A(me(Pb).energy === be - 1 + 2, 'Poké Ball Exhausts a card for energy equal to its cost');
+	let Cf = withHand(['tr-coverfossil']); Cf = P(Cf, 'tr-coverfossil');
+	A(me(Cf).block === 21, 'Cover Fossil (X, with 3 energy): 7 Block 3 times');
+	let Hh = withHand(['tr-hittinghammer', 'tr-lillie'], 't:zero', { fill: 10 }); const hn = me(Hh).hand.length; Hh = P(Hh, 'tr-hittinghammer'); Hh = P(Hh, 'tr-lillie');
+	A(me(Hh).hand.length === hn - 2 + 5 && raw(Hh).discard.some((x) => x.id === 'st-singe'), 'Hitting Hammer: 2 cards and a Singe in the discard pile; Lillie: 3 cards');
+	let Ar = withHand(['tr-arven', 't:power', 't:energy'], 't:zero', { fill: 8 }); Ar = P(Ar, 't:energy'); Ar = P(Ar, 'tr-arven'); const an = me(Ar).hand.length; Ar = P(Ar, 't:power');
+	A(me(Ar).hand.length === an - 1 + 1, 'Arven (a Power): a Power played draws a card');
+	let Ne = withHand(['tr-nemona', 'tr-mythicalslab', 't:energy']); Ne = P(Ne, 't:energy'); Ne = P(Ne, 'tr-nemona'); Ne = P(Ne, 'tr-mythicalslab'); Ne = end(Ne);
+	const added = me(Ne).hand.filter((c) => !/^(t:|h\d+:)/.test(c.id)).map((c) => CARD.get(c.id));
+	A(added.length === 2 && added.some((c) => c.kind === 'power') && added.every((c) => !c.up && c.r !== 'S'), 'Nemona and Mythical Slab (Powers): a random common card and a random Power at the start of each turn', added.map((c) => c.id));
+	let Fi = withHand(['tr-fisher']); Fi = P(Fi, 'tr-fisher'); const fp = me(Fi).hand.find((c) => !/^(t:|h\d+:)/.test(c.id));
+	A(fp && CARD.get(fp.id).kind === 'power' && fp.cost === 0, 'Fisher adds a random Power that costs 0 this turn');
+	let Bp = withHand(['tr-bluesprovocation', 'tr-giovanni', 't:energy']); Bp = P(Bp, 't:energy'); Bp = P(Bp, 'tr-bluesprovocation'); Bp = P(Bp, 'tr-giovanni');
+	A(me(Bp).conds.strength === 4, 'Blue\'s Provocation: the next Power\'s own effect happens twice (Giovanni: 4 Strength)');
+	let Fh = withHand(['tr-fullheal', 't:energy'], 't:zero', { foeCard: 't:foehit' }); Fh = P(Fh, 't:energy'); Fh = P(Fh, 'tr-fullheal'); const fh = me(Fh).hp; Fh = end(Fh);
+	A(me(Fh).hp === fh, 'Full Heal (a Power): the next loss of HP does not happen');
+	let Sc = withHand(['tr-serenaschoice', 't:energy'], 't:block'); Sc = P(Sc, 't:energy'); Sc = P(Sc, 'tr-serenaschoice'); Sc = end(Sc); const firstBlock = me(Sc).hand.find((c) => /t:block/.test(c.id)); Sc = act(Sc, legal(Sc).find((a) => a.t === 'play' && a.h === firstBlock.h));
+	A(me(Sc).block === 10, 'Serena\'s Choice (a Power): the first card of each turn is played twice');
+	let Cl = withHand(['tr-clawfossil']); Cl = P(Cl, 'tr-clawfossil'); Cl = end(Cl);
+	A(me(Cl).hand.length === 6, 'Claw Fossil (a Power): a card more each turn');
+	let Sp = withHand(['tr-superpotion', 't:zero', 't:zero'], 't:block', { fill: 5 }); Sp = P(Sp, 't:zero'); Sp = P(Sp, 'tr-superpotion');
+	A(me(Sp).hand.length === 4 && raw(Sp).discard.length === 0 && raw(Sp).draw.length === 8 - 1 - 4, 'Super Potion shuffles the hand and the discard pile into the deck and draws 4', [me(Sp).hand.length, raw(Sp).draw.length]);
+	let Po = withHand(['tr-potion'], 't:block', { fill: 4 }); raw(Po).draw.push({ k: 9002, id: 't:zero' }, { k: 9001, id: 't:hit' }, { k: 9003, id: 't:block' }); Po = P(Po, 'tr-potion');
+	const pv = view(Po).pending;
+	A(pv && pv.title === 'Take 1 card from your deck' && pv.cards.some((c) => c.k === 9001) && pv.cards.map((c) => c.id).join() === pv.cards.map((c) => c.id).slice().sort().join(), 'Potion shows the whole deck, in an order that does not give away what is on top');
+	Po = pickK(Po, 9001);
+	A(me(Po).hand.some((c) => c.k === 9001), 'and takes the card picked');
+	let Pk = withHand(['t:zero', 'tr-pokemoncommunication']); Pk = P(Pk, 't:zero'); Pk = P(Pk, 'tr-pokemoncommunication');
+	A(me(Pk).block === 3 && me(Pk).hand.some((c) => /t:zero/.test(c.id)), 'Pokémon Communication: 3 Block and a card back from the discard pile');
+	// ---- at the end of a fight, and across a run
+	let Pcl = withHand(['tr-pokemoncenterlady', 't:hit'], 't:hit', { foeHp: 5, hp: 20 }); Pcl = P(Pcl, 'tr-pokemoncenterlady'); Pcl = P(Pcl, 't:hit', foe(Pcl).uid);
+	A(Pcl.phase === 'won' && raw(Pcl).hp === 27, 'Pokémon Center Lady (a Power): 7 HP at the end of the combat');
+	// REGRESSION (2026-12-15): what an ability does "at the end of each combat" never happened (the fight was marked won
+	// before it fired, and nothing runs once a fight is over). Fixed from rules 7; older rules keep the old behaviour.
+	{ const reg = (rules) => { let Q = newCombat({ seed: 7, kind: 'normal', rules, you: [{ ...makeYou('bulbasaur', 10, { deck: Array(10).fill('tackle'), hp: 10 }), ability: 'regenerator' }], foe: [{ ...makeFoe('rattata', 3, 'normal', 5, { maxHp: 3 }), ability: null, deck: ['growl'] }] }); const max = Q.units[0].maxHp; Q = act(Q, legal(Q).find((x) => x.t === 'play')); return [Q.phase, Q.units[0].hp, max]; };
+		const [ph, hp, max] = reg(Run.RUN_REV), [ph6, hp6] = reg(6);
+		A(ph === 'won' && Math.abs(hp - 10 - max * 0.33) < 1, `Regenerator heals a third of max HP at the end of a combat (10 > ${hp} of ${max}): it never did before`, [ph, hp, max]);
+		A(ph6 === 'won' && hp6 === 10, 'in a run of rules 6 or older it still does not, so that such a run plays to the same end'); }
+	let He = withHand(['tr-helixfossil']); He = P(He, 'tr-helixfossil');
+	A(me(He).block === 1 && raw(He).grown['h0:tr-helixfossil'] === 1, 'Helix Fossil: 1 Block the first time');
+	const grown = newCombat({ seed: 3, kind: 'normal', rules: Run.RUN_REV, you: [{ ...makeYou('bulbasaur', 10, { deck: Array(10).fill('tr-helixfossil') }), ability: null, grown: { 'tr-helixfossil': 3 } }], foe: [{ ...makeFoe('snorlax', 10, 'normal', 5, { maxHp: 300 }), ability: null, deck: ['t:zero'] }] });
+	const g2 = act(grown, legal(grown).find((a) => a.t === 'play'));
+	A(view(g2).units[0].block === 7 && g2.units[0].grown['tr-helixfossil'] === 4, 'played for the fourth time in a run, 7');
+	{ let R = Run.newRun({ seed: 9, rev: Run.RUN_REV }); const r = lcg(2); let n = 0;
+		while (R.phase !== 'map' && n < 50) { R = Run.actRun(R, chooseRun(R, Run.legalRun, r)); n++; }
+		R.team[0].deck = Array(10).fill('tr-helixfossil'); const fights = () => R.stats.wins;
+		const w0 = fights(); while (fights() < w0 + 2 && R.phase !== 'lost' && n < 900) { R = Run.actRun(R, chooseRun(R, Run.legalRun, r)); n++; }
+		A((R.team[0].grown || {})['tr-helixfossil'] >= 1, 'and the run remembers how often it was played, from fight to fight', R.team[0].grown); }
+}
+// ================================================================= batch 4 in a fight: stances, kept cards, looking at the deck
+T('t:skill', {});
+{
+	const st = (S) => me(S).stance;
+	// ---- stances
+	let S = withHand(['tr-soothingshore', 'tr-escaperope', 'sx-magmapunch', 'tr-guardspec', 't:energy'], 't:zero', { foe: 'machop' }); S = P(S, 't:energy'); S = P(S, 'tr-soothingshore');
+	A(st(S) === 'calm' && me(S).block === 8, 'Soothing Shore: 8 Block, and Calm');
+	const e0 = me(S).energy; S = P(S, 'sx-magmapunch', foe(S).uid);
+	A(st(S) === 'rage' && me(S).energy === e0 - 2 + 2 && foe(S).hp === 300 - 9, 'Magma Punch: 9 damage, then Rage (leaving Calm gives 2 energy)');
+	const b0 = me(S).block; S = P(S, 'tr-guardspec');
+	A(me(S).block === b0 + 12, 'Guard Spec.: 3 Block, 9 more in Rage');
+	S = P(S, 'tr-escaperope');
+	A(st(S) === null && me(S).block === b0 + 12 + 7, 'Escape Rope: 7 Block, and the stance is left');
+	let Dh = withHand(['tr-direhit', 'tr-direhit', 'tr-moomoomilk', 'tr-moomoomilk', 't:energy'], 't:zero', { foes: 2 }); Dh = P(Dh, 't:energy'); Dh = P(Dh, 'tr-direhit');
+	A(st(Dh) === 'rage' && !foe(Dh).conds.vulnerable, 'Dire Hit: not in Rage, it enters Rage');
+	Dh = P(Dh, 'tr-direhit');
+	A([0, 1].every((i) => foe(Dh, i).conds.vulnerable === 3), 'in Rage, it applies 3 Vulnerable to ALL enemies');
+	Dh = P(Dh, 'tr-moomoomilk'); const dn = me(Dh).hand.length;
+	A(st(Dh) === 'calm', 'Moomoo Milk: not in Calm, it enters Calm');
+	Dh = P(Dh, 'tr-moomoomilk');
+	A(me(Dh).hand.length === dn - 1 + 3, 'in Calm, it draws 3');
+	let Xa = withHand(['tr-xattack', 'tr-freshwater', 'tr-xdefend']); Xa = end(Xa);
+	A(['xattack', 'freshwater', 'xdefend'].every((n) => me(Xa).hand.some((c) => c.id.endsWith('tr-' + n))) && me(Xa).hand.length === 8, 'X Attack, Fresh Water and X Defend are kept in the hand at the end of the turn');
+	Xa = P(Xa, 'tr-xattack'); const xs = st(Xa); Xa = P(Xa, 'tr-freshwater');
+	A(xs === 'rage' && st(Xa) === 'calm' && raw(Xa).exhaust.length === 2, 'X Attack enters Rage, Fresh Water Calm; both are Exhausted');
+	let Bf = withHand(['tr-boundedfield', 'tr-arcade', 'tr-xattack', 'sx-flap', 't:energy'], 't:zero', { foe: 'machop' }); Bf = P(Bf, 't:energy'); Bf = P(Bf, 'tr-boundedfield'); Bf = P(Bf, 'tr-arcade'); Bf = P(Bf, 'sx-flap', foe(Bf).uid); const bn = me(Bf).hand.length; Bf = P(Bf, 'tr-xattack');
+	A(me(Bf).block === 4 && me(Bf).hand.length === bn - 1 + 2 + 1 && me(Bf).hand.some((c) => /sx-flap/.test(c.id)), 'Bounded Field: 4 Block on a change of stance; Arcade: 2 cards on entering Rage; Flap comes back from the discard pile');
+	let Sb = withHand(['tr-shellbell', 'tr-freshwater', 't:energy']); Sb = P(Sb, 't:energy'); Sb = P(Sb, 'tr-shellbell'); Sb = P(Sb, 'tr-freshwater'); Sb = end(Sb);
+	A(st(Sb) === 'calm', 'Calm lasts from turn to turn');
+	let Ic = withHand(['sx-icicle', 'sx-punch'], 't:zero', { foeCard: 't:foehit' }); Ic = P(Ic, 'sx-icicle', foe(Ic).uid);
+	A(st(Ic) === 'calm', 'Icicle: Calm if the target intends to attack');
+	Ic = P(Ic, 'sx-punch', foe(Ic).uid);
+	A(st(Ic) === null, 'Punch: 9 damage, and the stance is left');
+	let Er = withHand(['tr-energyroot']); Er = P(Er, 'tr-energyroot'); Er = end(Er);
+	A(st(Er) === 'rage' && me(Er).hand.length === 7, 'Energy Root: Rage and 2 more cards at the start of the next turn');
+	let Bk = withHand(['tr-blackflute'], 't:zero', { foes: 1 }); const ke = me(Bk).energy; Bk = P(Bk, 'tr-blackflute');
+	A(st(Bk) === 'peak' && me(Bk).energy === ke - 1 + 3, 'Black Flute: the Peak (3 energy)');
+	Bk = end(Bk);
+	A(Bk.phase === 'lost' && raw(Bk).fainted, 'and the Pokemon faints at the start of its next turn');
+	let Ru = withHand(['sx-runaround'], 't:zero', { foe: 'geodude' }); Ru = P(Ru, 'sx-runaround', foe(Ru).uid);
+	A(st(Ru) === 'rage' && raw(Ru).draw.some((x) => /runaround/.test(x.id)) && !raw(Ru).discard.some((x) => /runaround/.test(x.id)), 'Run Around: Rage, and the card shuffles itself back into the deck');
+	// ---- mantra
+	let Mn = withHand(['tr-soothebell', 'tr-lavacookie', 'tr-maxether', 'sx-magicalshot', 't:energy'], 't:zero', { foe: 'geodude' }); Mn = P(Mn, 't:energy'); Mn = P(Mn, 'tr-soothebell'); Mn = P(Mn, 'tr-lavacookie');
+	A(me(Mn).conds.mantra === 5 && me(Mn).block === 4 && raw(Mn).draw.some((x) => x.id === 'tr-whiteherb'), 'Soothe Bell: 2 Mantra and 4 Block; Lava Cookie: 3 Mantra and a White Herb in the deck');
+	Mn = P(Mn, 'tr-maxether');
+	A(st(Mn) === 'peak' && !me(Mn).conds.mantra, 'Max Ether: 5 Mantra; at 10 the Pokemon enters its Peak');
+	A(dealt(Mn, 'sx-magicalshot')[0] === (12 + 10) * 3, 'Magical Shot: 12, +1 for each Mantra gained this combat (10), tripled at the Peak');
+	let Pi = withHand(['tr-pureincense']); Pi = P(Pi, 'tr-pureincense'); Pi = end(Pi);
+	A(me(Pi).conds.mantra === 2, 'Pure Incense (a Power): 2 Mantra at the start of each turn');
+	// ---- looking at the top of the deck
+	let Sc = withHand(['tr-xaccuracy', 'tr-cleansetag', 'sx-mumble', 't:energy'], 't:block', { foe: 'geodude', fill: 6 }); Sc = P(Sc, 't:energy'); Sc = P(Sc, 'tr-cleansetag'); Sc = P(Sc, 'sx-mumble', foe(Sc).uid); Sc = P(Sc, 'tr-xaccuracy');
+	const pv = view(Sc).pending;
+	A(pv && pv.upTo && pv.cards.length === 3 && me(Sc).block === 7, 'X Accuracy: 7 Block, then the top 3 cards of the deck are shown, any of them to be discarded');
+	Sc = pickK(Sc, pv.cards[0].k); Sc = act(Sc, { t: 'done' });
+	A(me(Sc).block === 10 && me(Sc).hand.some((c) => /sx-mumble/.test(c.id)), 'looked at: Cleanse Tag gives 3 Block, and Mumble comes back from the discard pile to the hand');
+	let Pz = withHand(['tr-peculiarplaza'], 't:block', { fill: 12 }); Pz = P(Pz, 'tr-peculiarplaza'); Pz = end(Pz);
+	A(view(Pz).pending && view(Pz).pending.upTo && view(Pz).pending.cards.length === 3 && me(Pz).hand.length === 5, 'Peculiar Plaza (a Power): at the start of each turn the player is shown the top 3 of the deck');
+	Pz = act(Pz, { t: 'done' });
+	A(!view(Pz).pending && legal(Pz).some((a) => a.t === 'end'), 'and may discard none');
+	let Sw = withHand(['sx-sweetsrelay', 'sx-psypunch'], 't:block', { foe: 'geodude', fill: 8 }); Sw = P(Sw, 'sx-sweetsrelay', foe(Sw).uid);
+	A(view(Sw).pending && view(Sw).pending.cards.length === 1, 'Sweets Relay shows the top card');
+	Sw = act(Sw, { t: 'done' });
+	A(me(Sw).block === 2 && foe(Sw).hp === 300 - 3, 'then 2 Block and 3 damage');
+	// ---- kept cards
+	let Ev = withHand(['tr-everstone', 'sx-speeddive', 'sx-bonebeatdown']); Ev = end(Ev); Ev = end(Ev);
+	const bb = me(Ev).hand.find((c) => /bonebeatdown/.test(c.id));
+	A(bb && bb.cost === 2, 'Bone Beatdown costs 4, 1 less for each turn it was kept (2 turns: 2)', bb);
+	Ev = P(Ev, 'tr-everstone');
+	A(me(Ev).block === 5 + 2 * 2, 'Everstone: 5 Block, +2 for each turn kept');
+	A(dealt(Ev, 'sx-speeddive')[0] === 7 + 2 * 4, 'Speed Dive: 7 damage, +4 for each turn kept');
+	let Pl = withHand(['tr-startingplains', 'sx-bonebeatdown']); Pl = P(Pl, 'tr-startingplains'); Pl = end(Pl);
+	A(me(Pl).hand.find((c) => /bonebeatdown/.test(c.id)).cost === 2, 'Starting Plains (a Power): a kept card costs 1 less again for each turn kept (Bone Beatdown after one turn: 2)');
+	let Ds = withHand(['sx-doublescratch']); Ds = end(Ds);
+	A(me(Ds).hand.some((c) => /doublescratch/.test(c.id)), 'Double Scratch is kept');
+	let Te = withHand(['t:hit', 'tr-tea', 't:zero'], 't:zero', { foe: 'geodude' }); Te = P(Te, 't:hit', foe(Te).uid); Te = P(Te, 'tr-tea'); if (view(Te).pending) Te = pickK(Te, view(Te).pending.cards.find((c) => /t:hit/.test(c.id)).k);
+	A(st(Te) === 'calm' && me(Te).hand.every((c) => c.why === 'its turn is over') && !legal(Te).some((a) => a.t === 'play'), 'Tea: a card back from the discard pile, Calm, and the Pokemon\'s turn is over: no more cards');
+	const keptK = me(Te).hand.find((c) => /t:hit/.test(c.id)).k; Te = end(Te);
+	A(me(Te).hand.some((c) => c.k === keptK) && !me(Te).hand.some((c) => c.why === 'its turn is over'), 'the card taken back is kept for the next turn, when cards can be played again');
+	// ---- what the last card was
+	let Lk = withHand(['t:skill', 'sx-hook', 'sx-tailwhap', 'sx-leafstep', 'tr-lemonade'], 't:skill', { foe: 'geodude' }); Lk = P(Lk, 't:skill'); Lk = P(Lk, 'sx-hook', foe(Lk).uid);
+	A(foe(Lk).conds.vulnerable === 1, 'Hook: 1 Vulnerable if the last card played was a Skill');
+	const le = me(Lk).energy; Lk = P(Lk, 'sx-tailwhap', foe(Lk).uid);
+	A(me(Lk).energy === le, 'Tail Whap gives its energy back if the last card was an Attack');
+	Lk = P(Lk, 'sx-leafstep', foe(Lk).uid);
+	A(foe(Lk).conds.weak === 1, 'Leaf Step: 1 Weak if the last card was an Attack');
+	let Lm = withHand(['t:skill', 'tr-lemonade'], 't:skill'); const ln = me(Lm).hand.length; Lm = P(Lm, 't:skill'); Lm = P(Lm, 'tr-lemonade');
+	A(me(Lm).block === 6 && me(Lm).hand.length === ln, 'Lemonade: 6 Block, and 2 cards if the last card was a Skill');
+	// ---- the rest
+	let Dk = withHand(['tr-destinyknot', 'tr-destinyknot', 't:energy'], 't:zero', { foes: 2 }); Dk = P(Dk, 't:energy'); Dk = P(Dk, 'tr-destinyknot', 'f0'); Dk = P(Dk, 'tr-destinyknot', 'f1');
+	A(foe(Dk, 0).hp === 300 - 16 && foe(Dk, 1).hp === 300 - 8, 'Destiny Knot: 8 Mark, then ALL enemies lose HP equal to their Mark (the first: 8 and 8 again)');
+	let Wl = withHand(['tr-widelens', 'tr-pokedoll', 'tr-ether']); Wl = P(Wl, 'tr-widelens'); Wl = P(Wl, 'tr-pokedoll');
+	A(me(Wl).block === 10 && me(Wl).hand.some((c) => c.id === 'tr-maxpotion') && raw(Wl).draw.some((x) => x.id === 'tr-whiteherb'), 'Wide Lens: 6 Block and a White Herb in the deck; Poké Doll: 4 Block and a Max Potion in the hand');
+	let Wf = withHand(['tr-whiteflute', 'sx-razorfin', 't:energy'], 't:zero', { foe: 'geodude' }); Wf = P(Wf, 't:energy'); Wf = P(Wf, 'tr-whiteflute'); Wf = P(Wf, 'sx-razorfin', foe(Wf).uid);
+	A(me(Wf).hand.filter((c) => c.id === 'sx-waterarrow').length === 1, 'Razor Fin adds a Water Arrow to the hand');
+	Wf = end(Wf);
+	A(me(Wf).hand.filter((c) => c.id === 'sx-waterarrow').length === 2, 'White Flute (a Power) adds one each turn; a Water Arrow is kept until it is played');
+	let Sd = withHand(['tr-stardust']); Sd = P(Sd, 'tr-stardust'); Sd = end(Sd);
+	A(me(Sd).hand.some((c) => c.id === 'tr-elixir+') && me(Sd).conds.collect === 2, 'Stardust (X, with 3 energy): an upgraded Elixir at the start of each of the next 3 turns');
+	const se = me(Sd).energy; Sd = P(Sd, 'tr-elixir+');
+	A(me(Sd).energy === se + 2, 'an upgraded Elixir gives 2 energy');
+	let Mb = withHand(['tr-machobrace']); Mb = P(Mb, 'tr-machobrace'); Mb = end(Mb);
+	A(me(Mb).conds.strength === 3 && me(Mb).conds.dexterity === 3 && me(Mb).energy === 2, 'Macho Brace (a Power): 3 Strength, 3 Dexterity, 1 energy less each turn');
+	let Mz = withHand(['tr-mesagoza']); Mz = P(Mz, 'tr-mesagoza');
+	A(view(Mz).pending && view(Mz).pending.kind === 'discover' && view(Mz).pending.cards.every((c) => CARD.get(c.id).kind === 'attack'), 'Mesagoza offers one of three Attacks');
+	let Kr = withHand(['tr-kidsroom', 't:energy']); Kr = P(Kr, 't:energy'); Kr = P(Kr, 'tr-kidsroom'); Kr = end(Kr);
+	A([...raw(Kr).draw, ...raw(Kr).hand].some((x) => x.id === 'tr-whiteherb'), 'Kid\'s Room (a Power): a White Herb into the deck at the end of each turn');
+	let Sm = withHand(['tr-smokeball', 'sx-magnumpunch', 't:hit'], 't:zero', { foe: 'geodude' });
+	A(whyOf(Sm, 'sx-magnumpunch') === 'only as the one Attack in hand', 'Magnum Punch can\'t be played beside another Attack');
+	Sm = P(Sm, 't:hit', foe(Sm).uid); Sm = P(Sm, 'tr-smokeball');
+	A(me(Sm).hand.find((c) => /magnumpunch/.test(c.id)).cost === 0, 'Smoke Ball: 8 Block, and the next Attack costs 0');
+	const sme = me(Sm).energy; Sm = P(Sm, 'sx-magnumpunch', foe(Sm).uid);
+	A(me(Sm).energy === sme && !me(Sm).conds.freeAttack, 'once');
+	let Bl = withHand(['tr-blueflute', 't:block', 't:block'], 't:zero', { foes: 2 }); Bl = P(Bl, 'tr-blueflute'); Bl = P(Bl, 't:block'); Bl = P(Bl, 't:block');
+	A([0, 1].every((i) => foe(Bl, i).conds.weak === 2), 'Blue Flute: each gain of Block that turn applies 1 Weak to ALL enemies');
+	let Fs = withHand(['tr-firestone', 't:hit', 't:hit']); Fs = P(Fs, 'tr-firestone'); const [f1, Fs2] = dealt(Fs, 't:hit');
+	A(f1 === 11 && dealt(Fs2, 't:hit')[0] === 6, 'Fire Stone: the next Attack deals 5 more, once');
+	let Eg = withHand(['tr-mysteryegg']); Eg = P(Eg, 'tr-mysteryegg');
+	A(raw(Eg).draw.some((x) => x.id === 'tr-oddkeystone'), 'Mystery Egg shuffles an Odd Keystone into the deck (which makes a Rainbow Wing)');
+	let Rw = withHand(['tr-rainbowwing', 't:energy'], 't:zero', { foes: 2 }); Rw = P(Rw, 't:energy'); Rw = P(Rw, 'tr-rainbowwing'); Rw = end(Rw);
+	A([0, 1].every((i) => foe(Rw, i).hp === 250), 'Rainbow Wing (a Power): 50 damage to ALL enemies at the end of each turn');
+	let Ma = withHand(['tr-metalalloy'], 't:zero', { fill: 0 }); Ma = P(Ma, 'tr-metalalloy');
+	const pike = raw(Ma).draw.find((x) => x.id === 'sx-pike');
+	A(pike && pike.xv === 3, 'Metal Alloy (X, with 3 energy) shuffles a Pike that hits 3 times into the deck');
+	Ma = end(Ma);
+	A(dealt(Ma, 'sx-pike')[0] === 27 && me(P(Ma, 'sx-pike', foe(Ma).uid)).energy === 2, 'the Pike costs 1 and hits its 3 times for 9');
+	let Sp = fight(['tr-starpiece', ...Array(4).fill('t:zero')]);
+	A(me(Sp).hand.filter((c) => c.id === 'tr-elixir').length === 2 && raw(Sp).exhaust.some((x) => x.id === 'tr-starpiece') && me(Sp).hand.length === 6, 'Star Piece: drawn, it becomes 2 Elixirs and is Exhausted');
+	let Mx = withHand(['tr-maxelixir', 't:energy']); Mx = P(Mx, 't:energy'); Mx = P(Mx, 'tr-maxelixir'); Mx = end(Mx); const m1 = me(Mx).energy; Mx = end(Mx);
+	A(m1 === 4 && me(Mx).energy === 5, 'Max Elixir (a Power): 1 more energy on the next turn, 2 more on the one after', [m1, me(Mx).energy]);
+	let Mb2 = withHand(['tr-masterball', 'tr-masterball'], 't:zero', { foes: 2 }); Mb2.units.find((u) => u.uid === 'f0').hp = 30; Mb2 = P(Mb2, 'tr-masterball', 'f0'); Mb2 = P(Mb2, 'tr-masterball', 'f1');
+	A(foe(Mb2, 0).fainted && foe(Mb2, 1).hp === 300, 'Master Ball: a target with 30 HP or less faints; one with more is untouched');
+	let Lc = withHand(['tr-lightclay', 'tr-pokedoll', 't:energy']); Lc = P(Lc, 't:energy'); Lc = P(Lc, 'tr-lightclay'); Lc = P(Lc, 'tr-pokedoll');
+	A(me(Lc).hand.some((c) => c.id === 'tr-maxpotion+'), 'Light Clay (a Power): a card made during combat is made upgraded');
+	let Dd = withHand(['tr-dubiousdisc', 't:energy'], 't:block', { fill: 1 }); raw(Dd).draw.push({ k: 9100, id: 't:hit' }, { k: 9101, id: 't:block' }); Dd = P(Dd, 't:energy'); Dd = P(Dd, 'tr-dubiousdisc');
+	Dd = pickK(Dd, 9101);
+	A(me(Dd).block === 10 && raw(Dd).exhaust.some((x) => x.id === 't:block'), 'Dubious Disc plays a card of the deck twice and Exhausts it', me(Dd).block);
+	let Jo = withHand(['tr-journal', 'tr-focusband', 't:energy'], 't:zero', { fill: 12 }); Jo = P(Jo, 't:energy'); Jo = P(Jo, 'tr-journal');
+	A(me(Jo).hand.length === 10, 'Journal draws until the hand is full (10)');
+	Jo = P(Jo, 'tr-focusband');
+	A(me(Jo).block === 27, 'Focus Band: 3 Block for each card in the hand (9: 27)');
+	let Cb = withHand(['tr-cabbie', 't:hit'], 't:hit', { foeCard: 't:foehit', foe: 'geodude' }); const ch = me(Cb).hp, cr = Cb.round; Cb = P(Cb, 'tr-cabbie');
+	A(me(Cb).hand.every((c) => c.why === 'its turn is over'), 'Cabbie: the Pokemon\'s turn is over');
+	Cb = end(Cb);
+	A(Cb.phase === 'player' && me(Cb).hp === ch && me(Cb).energy === 3 && me(Cb).hand.length === 5 && legal(Cb).some((a) => a.t === 'play') && foe(Cb).intent, 'and another turn begins at once: the enemy has not acted, and still intends what it did');
+	Cb = end(Cb);
+	A(me(Cb).hp < ch, 'after that turn the enemy acts as usual');
+	let Lg = withHand(['tr-legendcharm', 't:energy']); Lg = P(Lg, 't:energy'); Lg = P(Lg, 'tr-legendcharm');
+	const lp = view(Lg).pending;
+	A(lp && lp.title === 'Choose one' && lp.cards.map((c) => c.id).join() === 'tr-protein,tr-iron,tr-nugget', 'Legend Charm offers its three choices');
+	const L1 = pickK(Lg, 0), L2 = pickK(Lg, 1), L3 = pickK(Lg, 2);
+	A(me(L1).conds.strength === 3 && me(L2).conds.plating === 3 && L3.reward.bonus === 25 && !me(L1).hand.some((c) => c.id === 'tr-protein'), 'the one chosen happens at once: 3 Strength, or 3 Plating, or 25 more Poké Dollars');
+	const L2e = end(L2);
+	A(me(L2e).block === 0 && raw(L2).c.plating === 3, 'Plating gives its Block at the end of each turn (it is there for the enemy\'s attack)');
+	// ---- attacks
+	let Ws = withHand(['sx-wavesplash', 'sx-dazzledance'], 't:zero', { foes: 3, foe: 'machop' }); Ws = P(Ws, 'sx-wavesplash', 'f0');
+	A(foe(Ws, 0).hp === 300 - 21, 'Wave Splash: 7 for each enemy in the combat (3: 21)');
+	let Cs = withHand(['sx-cellstorm', 't:hit'], 't:zero', { foes: 2, foe: 'snorlax' }); Cs = P(Cs, 'sx-cellstorm');
+	A([0, 1].every((i) => foe(Cs, i).hp === 288) && me(Cs).hand.every((c) => c.why === 'its turn is over'), 'Cell Storm: 12 to ALL enemies, and the Pokemon\'s turn is over');
+	let Gl = withHand(['sx-glide'], 't:zero', { foe: 'geodude' }); Gl = P(Gl, 'sx-glide', foe(Gl).uid);
+	A(raw(Gl).draw.some((x) => x.id === 'sx-jetheadbutt'), 'Glide shuffles a Jet Headbutt (20 damage for nothing, kept, Exhausted) into the deck');
+	let Md = withHand(['sx-meddle', 't:hit', 't:hit', 't:energy']); Md = P(Md, 'sx-meddle', foe(Md).uid); Md = P(Md, 't:hit', foe(Md).uid); Md = P(Md, 't:hit', foe(Md).uid);
+	A(me(Md).block === 4, 'Meddle: each Attack on that enemy afterwards gives 2 Block');
+	let Sk = withHand(['sx-smack']); Sk = P(Sk, 'sx-smack', foe(Sk).uid);
+	A(me(Sk).block === 9, 'Smack: Block equal to the damage it dealt');
+	let Ki = withHand(['sx-kick'], 't:zero', { foe: 'geodude' }); const kn = me(Ki).hand.length; Ki = P(Ki, 'sx-kick', foe(Ki).uid);
+	A(me(Ki).hand.length === kn - 1 + 2, 'Kick: 15 damage and 2 cards');
+	let Zz = withHand(['sx-zzzap'], 't:zero', { foes: 2, foe: 'machop' }); Zz = P(Zz, 'sx-zzzap');
+	A(600 - foe(Zz, 0).hp - foe(Zz, 1).hp === 25, 'Zzzap: 5 damage to a random enemy, 5 times');
+	// ---- for the run
+	let Hy = withHand(['sx-hypnoblast'], 't:zero', { foeHp: 5 }); Hy = P(Hy, 'sx-hypnoblast', foe(Hy).uid);
+	A(Hy.phase === 'won' && raw(Hy).runUpgrade === 1, 'Hypnoblast: knocking its target out earns an upgrade for the run');
+	{ let R = Run.newRun({ seed: 12, rev: Run.RUN_REV }); const r = lcg(4); let n = 0;
+		while (!R.combat && n < 80) { R = Run.actRun(R, chooseRun(R, Run.legalRun, r)); n++; }
+		const money0 = R.money, ups0 = R.team[0].deck.filter((k) => CARD.get(k).up).length; const u = R.combat.units.find((x) => x.side === 'you'); u.runUpgrade = 1; R.combat.reward.bonus = 25; for (const x of R.combat.units) if (x.side === 'foe') x.hp = 1;
+		while (R.combat && n < 500) { R = Run.actRun(R, chooseRun(R, Run.legalRun, r)); n++; }
+		A(!R.combat && R.team[0].deck.filter((k) => CARD.get(k).up).length === ups0 + 1 && R.money >= money0 + 25, 'after the fight the run upgrades a random card of that Pokemon\'s deck, and the 25 Poké Dollars are added to the winnings', [R.money - money0]); }
+}
 for (const k of [...CARD.keys()]) if (/^(t:|h\d+:)/.test(k)) CARD.delete(k);
 
 // ================================================================= runs recorded under rules 5 still play to the same end
@@ -385,6 +718,12 @@ for (const k of [...CARD.keys()]) if (/^(t:|h\d+:)/.test(k)) CARD.delete(k);
 	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules5_records.json'), 'utf8'));
 	const bad = OLD.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 5 && same(digest(out.R), r.end) && out.R.team.every((m) => m.deck.every((k) => !(CARD.get(k) || {}).since))); });
 	A(OLD.length === 6 && OLD.every((r) => Rec.rulesOf(r.acts) === 5) && bad.length === 0, 'the six runs recorded under rules 5 play to the very same end, and hold no card of batch 2', bad.map((r) => r.seed));
+	const OLD6 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules6_records.json'), 'utf8'));
+	const bad6 = OLD6.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 6 && same(digest(out.R), r.end) && out.R.team.every((m) => m.deck.every((k) => ((CARD.get(k) || {}).since || 5) <= 6))); });
+	A(OLD6.length === 6 && OLD6.every((r) => Rec.rulesOf(r.acts) === 6) && OLD6.some((r) => r.end.phase === 'won') && bad6.length === 0, 'the six runs recorded under rules 6 play to the very same end, and hold no card of batch 3', bad6.map((r) => r.seed));
+	const OLD7 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules7_records.json'), 'utf8'));
+	const bad7 = OLD7.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 7 && same(digest(out.R), r.end) && out.R.team.every((m) => m.deck.every((k) => ((CARD.get(k) || {}).since || 5) <= 7))); });
+	A(OLD7.length === 6 && OLD7.every((r) => Rec.rulesOf(r.acts) === 7) && bad7.length === 0, 'the six runs recorded under rules 7 play to the very same end, and hold no card of batch 4', bad7.map((r) => r.seed));
 }
 
 // ================================================================= what a run is offered

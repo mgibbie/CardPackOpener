@@ -313,3 +313,59 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - "Obtain a random potion" became "find a berry to hold if you hold nothing": this game has no potions.
   - The 0-cost attack and the three cards beside the first character's are close twins of earlier cards
     (Slashing Claw and Pierce both deal damage and draw a card).
+
+### S5, batch 3: the third character's cards, charges (2026-12-15)
+- **Answered:** the third character's 73 open rows. **233 of 367 rows are answered, 134 are open.**
+- **73 new cards** (`since: 7`): 50 Trainer cards (14 of them Powers) and 23 attacks by type. None was answered by a move
+  the game had: every one of them is about charges, or a rule the game's own moves do not have.
+- **Charges are now on cards.** A card says "Channel 1 Electric charge" or "Burst your first charge". Surge (that game's
+  Focus) makes each charge do more; a Tracked enemy takes half as much again from charges.
+- **Rules 7:** these cards are offered. Six runs recorded under rules 6 (`pokespire_rules6_records.json`) play to the
+  same end.
+- **BUG FOUND AND FIXED (it predates this plan):** what an ability does "at the end of each combat" never happened.
+  The fight was marked won before those abilities fired, and no effect runs once a fight is over. So Regenerator,
+  Pickup, Honey Gather and Illuminate have done nothing since the game was written. Fixed from rules 7; a run of older
+  rules keeps the old behaviour so that its record still plays. Regression: `pokespire_spire_test` (Regenerator heals at
+  the end of a fight; it fails with the fix taken out).
+- **Small rules added:** a card that grows each time it is played in a run (kept by the run), costs that fall with plays
+  or with Powers played, "the next card goes on top of the deck", a Ward against the next harmful condition, the next
+  Power twice, drawing and keeping only 0-cost cards, looking through the whole deck (shown in an order that does not
+  give away what is on top).
+- **The test player** wins 3 of 60 runs under rules 7 (4 of 60 under rules 6): within the noise of 60 runs.
+- Test: `pokespire_spire_test.mjs`, now 219 checks.
+- **Weak:**
+  - **A card cannot explain charges.** "Channel 1 Electric charge" says nothing of what a charge does; the plate shows a
+    coloured square. The game needs a place that explains charges, Surge and Tracked (a help page or a hint on the
+    plate). Not built.
+  - "The next Power twice" doubles only what a Power does at once. A Power's lasting effect is not doubled, because a
+    Pokémon holds each Power once.
+  - 15 more cards upgrade only by drawing a card.
+  - **Names are running out.** Every unused Item and Supporter name of Pocket Enhanced went into this batch. 23 Tools,
+    9 Stadiums and 1 Supporter are left, and the last character alone needs about 45.
+
+### S5, batch 4: the fourth character's cards, stances (2026-12-15)
+- **Answered:** the fourth character's 73 open rows and 8 of the special cards. **314 of 367 rows are answered, 53 are
+  open:** the 35 colorless cards, 4 special cards and the 14 curses.
+- **84 new cards** (`since: 8`): 55 Trainer cards (13 of them Powers) and 29 attacks by type. 11 of the 84 are cards that
+  other cards make and are never offered (Elixir, White Herb, Max Potion, Water Arrow, Jet Headbutt, Pike, Odd
+  Keystone, Rainbow Wing, and the three choices of Legend Charm).
+- **Stances, Mantra, kept cards and looking at the deck are now on cards.**
+- **Names (owner, 2026-12-15):** past Pocket Enhanced's, a Trainer card is named after an item of the overworld game
+  (X Attack, Escape Rope, Soothe Bell, Master Ball, ...). Pocket Enhanced's Tool names are kept for relics.
+- **Rules 8:** these cards are offered. Six runs recorded under rules 7 (`pokespire_rules7_records.json`) play to the
+  same end.
+- **Small rules added:** a card that ends its Pokémon's turn; another turn at once (the enemies wait with what they
+  intend); cards that count the turns they were kept; cards that come back from the discard pile on a change of stance
+  or a look at the deck; "choose one of three effects"; a card that shuffles itself back; the next Attack free or
+  stronger; a mark that gives Block for each attack on it; fainting at the next turn; money won in a fight and a random
+  card upgraded for the run (both kept by the run).
+- **The test player** wins 4 of 60 runs under rules 8 (3 of 60 under rules 7).
+- Test: `pokespire_spire_test.mjs`, now 301 checks.
+- **Different from that game, or weak:**
+  - **"End your turn" ends that Pokémon's turn only.** Here every Pokémon has its own hand; the others may still play.
+  - **"Die next turn" is "this Pokémon faints at the start of its next turn"**, which loses the fight only if it is
+    the last one standing.
+  - "At the start of your turn, look at the top 3" happens after the hand is drawn, not before.
+  - "Play it twice" for a card of the deck asks nothing of the player while that card is played.
+  - 9 more cards upgrade only by drawing a card.
+  - As with charges, a card cannot explain stances or Mantra; the plate shows a word.
