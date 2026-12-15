@@ -505,3 +505,35 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - **A bug caught before it shipped:** the "no more berries" relic made a Poké Mart throw when a berry came up for
     its stock. `pokespire_campaign_test` caught it in the local run; a check in `pokespire_relics_test` pins it (it
     fails with the fix reverted).
+
+### S6, batch 5: the Mart's and the events' relics. EVERY relic is answered (2026-12-15)
+- **Answered:** the last 39 rows. **180 of 180 rows are answered.** S6's checklist is complete.
+- **38 Spire relics** (`since: 14`): 20 of tier shop, 18 of tier event (Circlet and Red Circlet share one answer).
+  Named after items of the overworld game and the last 7 unused Pocket Tools; 7 icons drawn (three capes, an apron, a
+  poncho, a balloon, a boat), the rest the game's own.
+- **Rules 14:**
+  - **every Poké Mart sells one key item of its own** (tier shop, 240 Poké Dollars), beside the one it always sold;
+  - **a new event on the road, the stranger, offers one event key item**: take it or leave. It is the only way to them.
+    Some are bad (no healing, 1 Weak each combat, an empty treasure) and three do nothing, as in that game.
+- **New on the road:** berries, a copied card, 5 cards, a full heal on pick-up; a Mart at half price; Attacks of any
+  type offered; rare cards three times as often; max HP after each win; Poké Dollars at each event; healing whenever
+  Poké Dollars come in; the next 3 combats against enemies with 1 HP.
+- **New in a fight:** X counting 2 more, Block broken applies Vulnerable, status cards playable, the next 3 cards of
+  the deck shown, Exhaust turned into a discard half the time, a choice of 3 cards from a key item's trigger, the
+  first dear Attack of a turn happening twice, no healing, Vulnerable made weaker, a card of the hand upgraded each turn.
+- **BUG FIXED (older than this work, live until rules 14):** three choices of the road's events never did anything.
+  A line with no braces made their `else`s belong to the wrong `if`: "Give it back: they pay you $40" paid nothing,
+  "Sneak past" cost no HP, and "Look" at the rustling grass started no fight. Fixed from rules 14 (older records play
+  as they did); a check in `pokespire_relics_test` fails with the fix reverted. Ambush fights now really happen.
+- Six runs recorded under rules 13 (`pokespire_rules13_records.json`, five of them won) play to the same end.
+- Test: `pokespire_relics_test.mjs`, now 219 checks.
+- **For S7's tuning:** the test player wins about 1 run in 6 of the three-map game, but the two eight-Gym campaign
+  runs recorded under rules 13 were both won: eight boss key items (mostly 1 more energy each) snowball.
+- **Different from that game, or weak:**
+  - **Orrery's answer (TM Thunderbolt) adds 5 cards without a choice**; Dolly's Mirror's copies a random card.
+  - **Frozen Eye's answer shows the next 3 cards** on the Pokémon's plate; there is no deck viewer to put in order.
+  - **Strange Spoon's answer spares any Exhausted card half the time**, not only a card that Exhausts itself.
+  - **Melange's answer looks at the deck once the hand is drawn**, not in the middle of a draw.
+  - **Nilry's Codex's answer offers its 3 cards at the start of the turn**, not the end.
+  - **All event relics come from one event**, not from an event each.
+  - The Mart's second key item, the stranger and the "Next:" line were not looked at on the page.

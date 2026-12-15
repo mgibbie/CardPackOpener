@@ -16,7 +16,7 @@ export const PLACE_FPS = 4;
 export const NEAR = 2;
 const nearBit = (b, k, ox = 0, oy = 0) => ({ ...b, x: ox + (b.x - ox) * k, y: oy + (b.y - oy) * k, ...(b.w != null ? { w: b.w * k } : {}), ...(b.h != null ? { h: b.h * k } : {}), ...(b.r != null ? { r: b.r * k } : {}), k });
 export const ROOMS = Object.freeze(['center', 'mart']);
-export const EVENT_PROPS = Object.freeze(['tutor', 'daycare', 'berrytree', 'hotspring', 'ambush', 'lostitem', 'rarecandy']);
+export const EVENT_PROPS = Object.freeze(['tutor', 'daycare', 'berrytree', 'hotspring', 'ambush', 'lostitem', 'rarecandy', 'stranger']);
 
 function rngOf(seed) {
 	let a = 2166136261 >>> 0;
@@ -198,6 +198,17 @@ const PROP = {
 		add(x - 5, y - 9, 11, 9, '#6aa8f0'); add(x - 5, y - 9, 11, 2, '#a8d0fa'); add(x - 5, y - 2, 11, 2, '#4a84cc'); add(x - 3, y - 7, 3, 2, '#ffffff');
 		add(x - 9, y - 8, 4, 7, '#f4f4f4'); add(x - 10, y - 9, 2, 3, '#d8e4f0'); add(x - 10, y - 3, 2, 3, '#d8e4f0'); add(x + 6, y - 8, 4, 7, '#f4f4f4'); add(x + 9, y - 9, 2, 3, '#d8e4f0'); add(x + 9, y - 3, 2, 3, '#d8e4f0');
 		life.push({ kind: 'spark', x: x + 8, y: y - 15, ph: 0, per: 12 }, { kind: 'spark', x: x - 11, y: y - 13, ph: 6, per: 12 });
+	},
+	// (S6: a stranger in a travelling cloak, a hand held out with something that glints)
+	stranger(add, life, x, y) {
+		add(x - 14, y + 1, 30, 4, 'rgba(0, 0, 0, .25)');
+		add(x - 9, y - 30, 18, 31, '#4a3a6a'); add(x - 11, y - 14, 22, 15, '#4a3a6a'); add(x - 9, y - 30, 3, 31, '#62508a'); add(x + 6, y - 28, 3, 29, '#32284a');   // (the cloak)
+		add(x - 7, y - 40, 14, 12, '#3a2e56'); add(x - 5, y - 42, 10, 3, '#4a3a6a'); add(x - 4, y - 35, 8, 6, '#1a1428');   // (the hood, and the dark under it)
+		add(x - 2, y - 33, 1, 1, '#f0e8c0'); add(x + 2, y - 33, 1, 1, '#f0e8c0');
+		add(x - 11, y - 1, 22, 2, '#32284a'); add(x + 9, y - 21, 9, 3, '#4a3a6a'); add(x + 17, y - 22, 4, 4, '#e8b890');   // (the hem; an arm held out; a hand)
+		add(x + 18, y - 26, 3, 3, '#f0c040'); add(x + 19, y - 27, 1, 1, '#fff6c0');   // (what it holds)
+		add(x - 15, y - 34, 2, 35, '#7a4a2a'); add(x - 16, y - 36, 4, 3, '#96603a');   // (a walking staff)
+		life.push({ kind: 'spark', x: x + 19, y: y - 31, ph: 0, per: 12 });
 	},
 	tutor(add, life, x, y) {
 		add(x - 26, y + 1, 54, 3, 'rgba(0, 0, 0, .22)');
