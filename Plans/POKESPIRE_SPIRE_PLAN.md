@@ -150,3 +150,18 @@ S2 gets a first rough tuning of its own so the game is not left easy until S7.
   then against the owner's own play.
 - **Size.** About 360 card rows and 180 relic rows, of which I estimate 150-200 cards and about 100 relics need something
   new. That estimate is a guess until S5a and the relic list are written.
+
+## 8. What is built
+
+### S1. Drag a card to its target (2026-12-15)
+- `pokespire/js/main.js`: a press on a hand card that moves 12px or more becomes a drag. The card stands up, an arrow of 12
+  squares runs from it to the pointer, and the Pokémon it may be played on are ringed. Let go on one and the same action
+  a click and a choice would send is sent. A card that needs no target shows a frame over the field above the hand and
+  is played by letting go inside it. Let go anywhere else and nothing happens.
+- A card whose only choice is WHICH ALLY joins in can be dropped on that ally.
+- A click, a finger's pick-then-play, the keys and the pad are unchanged.
+- Hooks for tests: `__pokespire.drags()`, `__pokespire.dragging()`.
+- Test: `overworld/tests/pokespire_drag_test.mjs` (port 8699, 43 checks, a real mouse and a real finger).
+- **Not done:** the card does not follow the pointer (it stands up in place and the arrow does the pointing); a
+  controller has no drag (it never did; it steps and confirms). With one enemy there is only one target to drop on, so
+  choosing AMONG several targets by drag is covered by the code path but waits for S2 for a real fight to test it in.

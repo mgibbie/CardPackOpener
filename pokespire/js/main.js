@@ -557,6 +557,85 @@ const byFinger = () => lastPointer === 'touch' && performance.now() - touchAt < 
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; if (lastPointer === 'touch') touchAt = performance.now(); if (lastPointer === 'touch' && !(e.target && e.target.closest && e.target.closest('.ps-hand .ps-cardbtn'))) for (const o of document.querySelectorAll('.ps-hand .ps-cardbtn.picked')) o.classList.remove('picked'); }, true);
 const PICKS = [];   // (the last cards picked by a finger before being played; the tests read it)
 const FLOWN = [];   // (the last cards flown: their ids; the tests read it)
+// S1 (Plans/POKESPIRE_SPIRE_PLAN.md; owner, 2026-12-15: "I should be able to drag the card to the target"): press a card
+// in the hand and drag it. An arrow of squares runs from the card to the pointer and the Pokemon it may be played on
+// light up; let go on one and it is played there. A card that needs no target is played by letting go above the hand.
+// Let go anywhere else and nothing happens. View only: the engine gets the same action a click and a choice would send.
+// A click, a finger's pick-then-play, the keys and the pad are as they were.
+const DRAGS = [];   // (the last drags: { id, tgt, played, by }; the tests read it)
+const DRAG_START = 12, DRAG_DOTS = 12;
+let DRAG = null, dragAt = -1e9;
+const dragUnits = (d) => (typeof document === 'undefined' ? [] : [...document.querySelectorAll('.ps-arena .ps-unit')]).filter((e) => d.plays.some((a) => String(d.aimed ? a.a.tgt : a.a.ally) === e.dataset.uid));
+/** What letting go at (x, y) would do: { uid } on a lit Pokemon, { free } above the hand for a card that needs no target, or null. */
+function dragOver(d, x, y) {
+	let best = null, bd = 1e9;
+	for (const e of dragUnits(d)) {
+		const r = e.getBoundingClientRect(), pad = 10;
+		if (x < r.left - pad || x > r.right + pad || y < r.top - pad || y > r.bottom + pad) continue;
+		const dd = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+		if (dd < bd) { bd = dd; best = e; }
+	}
+	if (best) return { uid: best.dataset.uid };
+	return !d.aimed && y < d.line ? { free: true } : null;
+}
+function dragDraw(d, x, y) {
+	const over = dragOver(d, x, y);
+	d.over = over;
+	const cx = (d.sx + x) / 2, cy = Math.min(d.sy, y) - 90;
+	d.dots.forEach((dot, i) => { const t = (i + 1) / DRAG_DOTS, q = 1 - t; dot.style.left = Math.round(q * q * d.sx + 2 * q * t * cx + t * t * x) + 'px'; dot.style.top = Math.round(q * q * d.sy + 2 * q * t * cy + t * t * y) + 'px'; });
+	d.arrow.classList.toggle('on', !!over);
+	for (const e of d.lit) e.classList.toggle('drop-on', !!over && over.uid === e.dataset.uid);
+	if (d.frame) d.frame.classList.toggle('on', !!over && !!over.free);
+}
+function dragBegin(d, x, y) {
+	d.live = true;
+	d.aimed = d.plays.some((a) => a.a.tgt);
+	const r = (d.b.querySelector('.pc-card') || d.b).getBoundingClientRect();
+	d.sx = r.left + r.width / 2; d.sy = r.top + 8; d.line = r.top - 24;
+	d.arrow = document.createElement('div'); d.arrow.className = 'ps-dragarrow'; d.arrow.setAttribute('aria-hidden', 'true');
+	d.dots = []; for (let i = 0; i < DRAG_DOTS; i++) { const dot = document.createElement('i'); if (i === DRAG_DOTS - 1) dot.className = 'head'; d.arrow.appendChild(dot); d.dots.push(dot); }
+	document.body.appendChild(d.arrow);
+	d.b.classList.add('dragging'); for (const o of document.querySelectorAll('.ps-hand .ps-cardbtn.picked')) o.classList.remove('picked');
+	d.lit = dragUnits(d); for (const e of d.lit) e.classList.add('drop-ok');
+	// (a card that needs no target: the part of the field above the hand is framed, and brightly once the pointer is in it)
+	const arena = document.querySelector('.ps-arena');
+	if (arena && !d.aimed) { const ar = arena.getBoundingClientRect(); d.frame = document.createElement('div'); d.frame.className = 'ps-dropframe'; d.frame.style.cssText = `left:${ar.left}px;top:${ar.top}px;width:${ar.width}px;height:${Math.max(0, d.line - ar.top)}px`; document.body.appendChild(d.frame); }
+	dragDraw(d, x, y);
+}
+function dragClear(d) {
+	if (d.arrow) d.arrow.remove();
+	if (d.frame) d.frame.remove();
+	d.b.classList.remove('dragging');
+	for (const e of d.lit || []) e.classList.remove('drop-ok', 'drop-on');
+}
+function dragDrop(d, x, y, by) {
+	const over = d.b.isConnected ? dragOver(d, x, y) : null;
+	dragClear(d); dragAt = performance.now();
+	const plays = !over ? [] : over.free ? d.plays : d.plays.filter((a) => String(d.aimed ? a.a.tgt : a.a.ally) === over.uid);
+	DRAGS.push({ id: d.c.id, tgt: over && over.uid ? over.uid : null, played: plays.length > 0, by }); if (DRAGS.length > 20) DRAGS.shift();
+	if (!plays.length) return;
+	const node = d.b.querySelector('.pc-card');
+	flyFrom = node && plays.length === 1 ? { id: d.c.id, rect: node.getBoundingClientRect(), node } : null;
+	playCard(d.u, d.c, plays); flyCard();
+}
+if (typeof document !== 'undefined') {
+	document.addEventListener('pointerdown', (e) => {
+		if (DRAG || e.button > 0) return;
+		const b = e.target && e.target.closest ? e.target.closest('.ps-hand .ps-cardbtn') : null;
+		if (!b || !b._drag || b.disabled) return;
+		DRAG = { b, ...b._drag, pid: e.pointerId, x0: e.clientX, y0: e.clientY, live: false };
+	}, true);
+	document.addEventListener('pointermove', (e) => {
+		const d = DRAG; if (!d || e.pointerId !== d.pid) return;
+		if (!d.b.isConnected) { if (d.live) dragClear(d); DRAG = null; return; }
+		if (!d.live) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < DRAG_START) return; dragBegin(d, e.clientX, e.clientY); return; }
+		dragDraw(d, e.clientX, e.clientY);
+	}, true);
+	document.addEventListener('pointerup', (e) => { const d = DRAG; if (!d || e.pointerId !== d.pid) return; DRAG = null; if (d.live) dragDrop(d, e.clientX, e.clientY, e.pointerType || 'mouse'); }, true);
+	document.addEventListener('pointercancel', (e) => { const d = DRAG; if (!d || e.pointerId !== d.pid) return; DRAG = null; if (d.live) { dragClear(d); dragAt = performance.now(); } }, true);
+	// (the click that a browser sends after a drag ends on the card it began on is not a press of that card)
+	document.addEventListener('click', (e) => { if (performance.now() - dragAt < 350 && e.target && e.target.closest && e.target.closest('.ps-hand .ps-cardbtn')) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
 let flyFrom = null;   // (the hand card just pressed: { id, rect, node }, taken before the hand is drawn again)
 function flyCard() {
 	const f = flyFrom; flyFrom = null;
@@ -782,6 +861,7 @@ function combatScreen(main, v, L) {
 				if (byFinger() && self && !self.classList.contains('picked')) { for (const o of hand.querySelectorAll('.ps-cardbtn.picked')) o.classList.remove('picked'); self.classList.add('picked'); PICKS.push(c.id); if (PICKS.length > 20) PICKS.shift(); return; } const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard();
 			 }, { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' });
 			one.style.setProperty('--o', (hi - (n - 1) / 2).toFixed(2)); one.style.zIndex = String(hi + 1);
+			if (plays.length) one._drag = { u, c, plays };   // (S1: it can be dragged to its target)
 			hand.appendChild(one);
 		});
 		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
@@ -1075,7 +1155,7 @@ window.__pokespire = {
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
-	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
+	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

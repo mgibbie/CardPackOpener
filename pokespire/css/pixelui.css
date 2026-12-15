@@ -449,3 +449,17 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-arena .ps-unit.in3d .ps-uspr { visibility: hidden; }
 /* (nor the dark patch the page kept at its feet: its real shadow is on the ground, and goes where it goes) */
 #stage .ps-arena.lit3d .ps-unit.in3d .ps-shadow { visibility: hidden; }
+
+/* S1: drag a card to its target (Plans/POKESPIRE_SPIRE_PLAN.md). An arrow of squares from the card to the pointer; the
+   Pokemon it may be played on are ringed, the one under the pointer brightly. */
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn { touch-action: none; -webkit-user-select: none; user-select: none; }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.dragging { z-index: 60 !important; }
+#stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.dragging .pc-card { translate: 0 -64px; rotate: calc(var(--o) * var(--rot) * -1); scale: 1.12; box-shadow: 0 0 0 4px var(--rg3); }
+.ps-dragarrow { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 9000; pointer-events: none; }
+.ps-dragarrow i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #f4efe2; box-shadow: 0 0 0 2px #1d2430; }
+.ps-dragarrow i.head { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.ps-dragarrow.on i { background: #ffd23f; }
+#stage .ps-arena .ps-unit.drop-ok .ps-plate { box-shadow: 0 0 0 3px #f4efe2, 0 4px 0 3px rgba(0, 0, 0, .4); }
+#stage .ps-arena .ps-unit.drop-on .ps-plate { box-shadow: 0 0 0 5px #ffd23f, 0 4px 0 5px rgba(0, 0, 0, .4); }
+body > .ps-dropframe { position: fixed; z-index: 8999; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(244, 239, 226, .6); }
+body > .ps-dropframe.on { box-shadow: inset 0 0 0 6px #ffd23f; }
