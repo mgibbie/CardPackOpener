@@ -5,7 +5,9 @@
 //     played on are ringed; over one, the arrow and its ring turn bright; let go there and it is played on it;
 //   - let go anywhere else and the card goes back: nothing is played, nothing is picked, no question is asked;
 //   - a card that needs no target is played by letting go above the hand;
-//   - a click, and a finger's pick-then-play, work as they did.
+//   - a click, and a finger's pick-then-play, work as they did;
+//   - S2 (enemy groups match your team): three against three all stand inside the screen, and a card dragged onto
+//     the LAST of three enemies is played on that one.
 // Every press here is a REAL mouse or finger press, never a scripted click. View only: the engine is not touched.
 //
 //   node overworld/tests/pokespire_drag_test.mjs        (POKESPIRE_SHOTS=<dir> keeps screenshots)
@@ -159,6 +161,40 @@ try {
 			A(await waitFor(async () => (await acts()) > b0, 3000) && s.last.played && s.last.tgt === null && s.last.id === c.id && !s.free && !s.aim && s.arrow === 0, `[${name}] let go there, it is played`, s.last);
 		}
 		await sleep(500);
+
+		// ---- S2: three against three (a new run played by the game's plain player until such a fight begins)
+		await P(() => window.__pokespire.newRun(''));
+		await sleep(400);
+		const met = await P(async () => {
+			const X = window.__pokespire, { chooseRun } = await import('/pokespire/js/autoplay.js'), { legalRun } = await import('/pokespire/js/run.js');
+			let x = 7; const r = () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+			for (let n = 0; n < 3000; n++) {
+				const R = X.run(); if (!R || R.phase === 'won' || R.phase === 'lost') return 'ended';
+				if (R.combat && R.combat.round <= 1 && R.combat.units.filter((u) => u.side === 'foe').length === 3 && R.team.filter((m) => m.hp > 0).length === 3) return 'ok';
+				X.act(chooseRun(R, legalRun, r));
+			}
+			return 'none';
+		});
+		A(met === 'ok', `[${name}] a team of three meets three enemies`, met);
+		await sleep(1200);
+		const six = await P(() => { const st = document.getElementById('stage').getBoundingClientRect(); return [...document.querySelectorAll('.ps-arena .ps-unit')].map((e) => { const r = e.getBoundingClientRect(), p = e.querySelector('.ps-plate').getBoundingClientRect(); return { uid: e.dataset.uid, foe: e.classList.contains('side-foe'), in: r.left >= st.left - 1 && r.right <= st.right + 1 && p.left >= st.left - 1 && p.right <= st.right + 1, x: Math.round(r.left) }; }); });
+		A(six.length === 6 && six.every((u) => u.in) && six.filter((u) => u.foe).length === 3, `[${name}] all six stand inside the screen, name plates too`, six);
+		c = (await hand()).find((x) => x.n > 0 && x.aimed && x.tgts.length === 3 && x.at);
+		A(!!c, `[${name}] a card in the hand may be played on any of the three`, await hand());
+		if (c) {
+			const lastFoe = six.filter((u) => u.foe).sort((a, b) => a.x - b.x)[2].uid, hp0 = await P((id) => window.__pokespire.view().combat.units.find((u) => u.uid === id).hp, lastFoe), others0 = await P((id) => window.__pokespire.view().combat.units.filter((u) => u.side === 'foe' && u.uid !== id).map((u) => u.hp), lastFoe);
+			b0 = await acts();
+			const to = await unitAt(lastFoe);
+			await down(c.at); await glide(c.at, to, 8);
+			s = await state();
+			A(s.lit === 3 && s.d && s.d.over && s.d.over.uid === lastFoe && (await unitAt(lastFoe)).on && six.filter((u) => u.foe && u.uid !== lastFoe).length === 2, `[${name}] dragged over the last of the three, all three are ringed and that one brightly`, s);
+			await shot('3_three');
+			await up();
+			s = await state();
+			const after = await P((id) => { const us = window.__pokespire.view().combat.units; return { hp: us.find((u) => u.uid === id).hp, others: us.filter((u) => u.side === 'foe' && u.uid !== id).map((u) => u.hp) }; }, lastFoe);
+			A(await waitFor(async () => (await acts()) > b0, 3000) && s.last.played && s.last.tgt === lastFoe && !s.modal, `[${name}] let go there, it is played on THAT one, with no question asked`, s.last);
+			A(JSON.stringify(after.others) === JSON.stringify(others0), `[${name}] and the other two are untouched`, { hp0, after, others0 });
+		}
 		A(errors.length === 0, `[${name}] no page errors`, errors.slice(0, 3));
 		await page.close();
 	}

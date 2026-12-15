@@ -66,8 +66,10 @@ try {
 	const off = [], broke = [];
 	let won = 0, lost = 0;
 	for (const id of CAMPAIGN_IDS) {
-		for (const s of [1, 2]) {
-			let Q = newRun({ seed: s, campaign: id }); const r = lcg(s * 31 + id.length); let n = 0;
+		// (S2, rules 3: enemy groups match your team, and the plain player wins few campaigns now. Two it is known to win by
+		//  rules 3 are played as well, and one by rules 2, which runs begun before the change still go by.)
+		for (const [s, rev] of [[1], [2], ...(id === 'johto' || id === 'paldea' ? [[3]] : []), ...(id === 'kanto' ? [[1, 2]] : [])]) {
+			let Q = newRun({ seed: s, campaign: id, ...(rev ? { rev } : {}) }); const r = lcg(s * 31 + id.length); let n = 0;
 			try {
 				while (!['won', 'lost'].includes(Q.phase) && n < 30000) {
 					Q = actRun(Q, chooseRun(Q, legalRun, r)); n++;
@@ -80,7 +82,7 @@ try {
 			else broke.push([id, 'never ended']);
 		}
 	}
-	A(broke.length === 0, '18 whole campaigns (2 a region) by a plain player: none throws, each ends, a won one holds all 8 badges', broke.slice(0, 5));
+	A(broke.length === 0, '21 whole campaigns (2 a region and three more) by a plain player: none throws, each ends, a won one holds all 8 badges', broke.slice(0, 5));
 	A(off.length === 0, 'in every one of them, every enemy and every Pokémon in the grass is from that region', off.slice(0, 8));
 	A(won >= 1 && lost >= 1, `campaigns are winnable and losable (${won} won, ${lost} lost) — and a loss ends it, as a run's does`);
 	{

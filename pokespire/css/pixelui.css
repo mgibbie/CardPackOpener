@@ -463,3 +463,7 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-arena .ps-unit.drop-on .ps-plate { box-shadow: 0 0 0 5px #ffd23f, 0 4px 0 5px rgba(0, 0, 0, .4); }
 .ps-dropframe { position: fixed; z-index: 8999; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(244, 239, 226, .6); }
 .ps-dropframe.on { box-shadow: inset 0 0 0 6px #ffd23f; }
+/* S2: enemy groups match your team, so a wide screen can hold six fighters in one row. They stand closer then. */
+#stage[data-phase="combat"] .ps-arena.crowd .ps-unit { width: 196px; }
+#stage[data-phase="combat"] .ps-arena.crowd .ps-side { gap: 8px; }
+#stage[data-phase="combat"] .ps-arena.crowd .ps-platform { width: 190px; margin-left: -95px; }
