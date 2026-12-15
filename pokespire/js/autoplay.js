@@ -2,7 +2,7 @@
 // one that leaves the best-looking state, until nothing beats ending the turn. tools/pokespire_sim.mjs uses it to tune
 // health (Plans/POKESPIRE_PLAN.md section 5), and the tests use it to pin that tuning. It plays plainly (it never plans a
 // turn ahead and undervalues Skills), so the win rates it finds are a floor for a real player's.
-import { act, legal, view } from './combat.js';
+import { act, legal, view, CARD } from './combat.js';
 
 /** How good S looks for your side. */
 export function score(S) {
@@ -79,7 +79,13 @@ export function chooseRun(R, legalRun, r) {
 			if (any('take').length) return any('take')[0];
 			return { t: 'done' };
 		}
-		case 'rest': return R.team.some((m) => m.hp < m.maxHp * 0.7) || !any('forget').length ? { t: 'heal' } : one(any('forget'));
+		case 'rest': {
+			if (R.team.some((m) => m.hp < m.maxHp * 0.7)) return { t: 'heal' };
+			// (S3: in good health it upgrades its dearest attack, the first such; where no card can be upgraded it does as it did)
+			const ups = any('upgrade');
+			if (ups.length) { const worth = (a) => { const c = CARD.get(R.team[a.m].deck[a.k]); return (c.kind === 'attack' ? 10 : 0) + (c.cost || 0); }; return ups.reduce((b, a) => (worth(a) > worth(b) ? a : b)); }
+			return any('forget').length ? one(any('forget')) : { t: 'heal' };
+		}
 		case 'shop': { const b = any('buy'); return b.length && r() < 0.7 ? one(b) : { t: 'leave' }; }
 		case 'event': return one(L);
 		case 'grass': { const c = any('catch').filter((a) => a.release == null); return c.length ? c[0] : { t: 'leave' }; }

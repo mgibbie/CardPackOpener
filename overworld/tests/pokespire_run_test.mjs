@@ -199,7 +199,9 @@ try {
 	// (S2, rules 3: enemy groups match your team, and the plain player now wins about 1 run in 12, so two seeds it is
 	//  known to win on stand in the list)
 	for (const s of [...Array.from({ length: 22 }, (_, i) => i + 1), 33, 80]) {
-		let Q = newRun({ seed: s }); const r = lcg(s * 7919); let n = 0;
+		// (those two are played by rules 3, which they were found under: a later change of rules moves every run)
+		const how = { seed: s, ...(s > 22 ? { rev: 3 } : {}) };
+		let Q = newRun(how); const r = lcg(s * 7919); let n = 0;
 		const actions = [];
 		try {
 			while (!['won', 'lost'].includes(Q.phase) && n < 20000) {
@@ -212,7 +214,7 @@ try {
 		if (Q.act === 3) leagues++;
 		catches += Q.stats.caught;
 		if (s <= 3) {
-			let P = newRun({ seed: s }); for (const a of actions) P = go(P, a);
+			let P = newRun(how); for (const a of actions) P = go(P, a);
 			A(JSON.stringify(P) === JSON.stringify(Q), `run ${s} replays exactly from its seed and actions (${actions.length} actions)`);
 		}
 		if (Q.phase === 'won') A(Q.badges === 4 && Q.act === 3, `a won run beat 3 Gym Leaders and the Champion (run ${s})`, [Q.badges, Q.act]);

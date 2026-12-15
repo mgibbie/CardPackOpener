@@ -916,11 +916,11 @@ function doCatch(L, i) {
 	if (opts.length === 1 && opts[0].release == null) { act(opts[0]); return; }
 	choose('Your team is full: release one?', opts.map((a) => ({ label: 'Release ' + esc(V.team[a.release].name), fn: () => act(a), cls: 'red b-release' })));
 }
-function pickCard(title, L, kind, done) {   // a Pokemon, then one of its cards (forgetting at a Center or a Mart)
+function pickCard(title, L, kind, done, shown = (id) => id, cls = 'b-forget') {   // a Pokemon, then one of its cards (forgetting at a Center or a Mart; S3: upgrading, where the card is shown as it will be)
 	const ms = [...new Set((L || []).filter((a) => a.t === kind).map((a) => a.m))];
 	const deckOf = (m) => modal(title + ': ' + V.team[m].name, (box) => {
 		const grid = h('div', 'ps-offer ps-deckgrid');
-		(L || []).filter((a) => a.t === kind && a.m === m).forEach((a) => grid.appendChild(cardBtn(V.team[m].deck[a.k], () => { closeAll(); done(a); }, { cls: 'b-forget' })));
+		(L || []).filter((a) => a.t === kind && a.m === m).forEach((a) => grid.appendChild(cardBtn(shown(V.team[m].deck[a.k]), () => { closeAll(); done(a); }, { cls })));
 		box.appendChild(grid);
 	});
 	if (ms.length === 1) deckOf(ms[0]); else choose(title, ms.map((m) => ({ label: esc(V.team[m].name), fn: () => deckOf(m) })));
@@ -930,9 +930,12 @@ function restScreen(main, v, L) {
 	const acts = h('div', 'ps-acts col');
 	acts.appendChild(btn('Rest: heal every Pokémon (and revive the fainted)', 'green big wide b-heal', () => act({ t: 'heal' }), { disabled: !has(L, { t: 'heal' }) }));
 	acts.appendChild(btn('Forget a card', 'orange wide b-forget-open', () => pickCard('Forget a card', L, 'forget', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'forget') }));
+	// (S3: or upgrade one card instead of resting. Each card is shown as it will be, the changed words green.)
+	if ((L || []).some((a) => a.t === 'upgrade')) acts.insertBefore(btn('Upgrade a card (instead of resting)', 'blue wide b-upgrade-open', () => pickCard('Upgrade a card', L, 'upgrade', (a) => { const m = V.team[a.m], id = m.deck[a.k], was = (CARD.get(id) || { name: id }).name; UPGRADED.push({ m: a.m, id }); if (UPGRADED.length > 20) UPGRADED.shift(); act(a); toast(`${m.name}'s ${was} became ${was}+`); }, (id) => id + '+', 'b-upgrade')), acts.children[1] || null);
 	acts.appendChild(btn('Leave', 'grey wide b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 	main.appendChild(acts);
 }
+const UPGRADED = [];   // (the last cards upgraded on this page: { m, id }; the tests read it)
 function shopScreen(main, v, L) {
 	const sh = (v.pending && v.pending.shop) || { stock: [] };
 	main.appendChild(h('div', 'ps-head', `${nodeIcon('shop')} Poké Mart <span class="money">$${v.money}</span>`));
@@ -1157,7 +1160,7 @@ window.__pokespire = {
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
-	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
+	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),

@@ -185,13 +185,18 @@ export const tierOf = (card) => (isFoil(card) ? 3 : card.cost === 2 ? 2 : 1);
  * A card as HTML: the frame in its type's colours, the energy gem, the name, the picture, the kind's ribbon, the type
  * and category, the words. opt: { cost (what it costs now), foot (a line under the words, HTML), cls }.
  */
+/** A card's words; on an upgraded card (S3) the words the upgrade changed are marked, to be shown green. */
+export function textHTML(card) {
+	const t = String(card.text || ''), m = card.up && card.mark ? String(card.mark) : '', at = m && Number.isInteger(card.markAt) ? card.markAt : -1;
+	return at >= 0 && t.slice(at, at + m.length) === m ? '<span>' + escH(t.slice(0, at)) + '<b class="pc-up">' + escH(m) + '</b>' + escH(t.slice(at + m.length)) + '</span>' : escH(t);   // (one span: the text box lays its children out side by side)
+}
 export function cardHTML(card, opt = {}) {
 	const c = TYPE_ART[card.type] || TYPE_ART.Normal, [ico, kind] = KIND[card.kind] || KIND.skill;
 	const cost = opt.cost != null ? opt.cost : card.cost;
 	const changed = opt.cost != null && card.cost != null && opt.cost !== card.cost ? (opt.cost < card.cost ? ' cheaper' : ' dearer') : '';
-	return `<div class="pc-card k-${escH(card.kind)}${isFoil(card) ? ' foil' : ''}${card.exhaust ? ' exhausts' : ''} tr-${tierOf(card)}${opt.cls ? ' ' + opt.cls : ''}" data-card="${escH(card.id)}" style="--t0:${c[0]};--t1:${c[1]};--t2:${c[2]};--t3:${c[3]}">`
+	return `<div class="pc-card k-${escH(card.kind)}${isFoil(card) ? ' foil' : ''}${card.exhaust ? ' exhausts' : ''}${card.up ? ' up' : ''} tr-${tierOf(card)}${opt.cls ? ' ' + opt.cls : ''}" data-card="${escH(card.id)}" style="--t0:${c[0]};--t1:${c[1]};--t2:${c[2]};--t3:${c[3]}">`
 		+ `<div class="pc-inner"><div class="pc-head"><span class="pc-cost${changed}">${cost == null ? '' : escH(cost)}</span><span class="pc-name">${escH(card.name)}</span></div>`
 		+ `<div class="pc-art">${artHTML(card)}<span class="pc-kind"><i>${ico}</i>${kind}</span></div>`
 		+ `<div class="pc-line"><span class="pc-type">${escH(card.type || 'Normal')}</span>${card.cat && card.cat !== 'Status' ? `<span class="pc-cat">${escH(card.cat)}</span>` : ''}${card.target === 'allEnemies' ? '<span class="pc-cat">All foes</span>' : ''}${card.exhaust ? '<span class="pc-cat">Exhaust</span>' : ''}</div>`
-		+ `<div class="pc-text">${escH(card.text)}</div>${opt.foot ? `<div class="pc-foot">${opt.foot}</div>` : ''}</div><div class="pc-sheen"></div></div>`;
+		+ `<div class="pc-text">${textHTML(card)}</div>${opt.foot ? `<div class="pc-foot">${opt.foot}</div>` : ''}</div><div class="pc-sheen"></div></div>`;
 }

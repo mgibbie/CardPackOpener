@@ -376,8 +376,8 @@ try {
 			const claim = await api('stars-earn', { game: 'pokespire', seed: sn, campaign: '', acts: oldWay.acts }, tok.payeve);
 			A(PSREC.rulesOf(oldWay.acts) === 2 && claim.status === 400 && /rules changed/.test(claim.error) && paidOut('payeve') === eN, 'a run begun since the rules changed cannot be paid as a record of the old rules', claim);
 			const newWay = play(sn), paidNew = await api('stars-earn', { game: 'pokespire', seed: sn, campaign: '', acts: newWay.acts }, tok.payeve);
-			A(PSREC.rulesOf(newWay.acts) === 3 && paidNew.status === 200 && paidNew.paid === PSREC.starsFor(newWay.R), 'the same seed played by the new rules is paid what it earned', [paidNew.paid, PSREC.starsFor(newWay.R), paidNew.error]);
-			A((await api('stars-earn', { game: 'pokespire', seed: await seedOf('payeve'), campaign: '', acts: 'zz09' + newWay.acts.slice(4) }, tok.payeve)).status === 400, 'a mark that names rules the game does not have is refused');
+			A(PSREC.rulesOf(newWay.acts) === PSRUN.RUN_REV && paidNew.status === 200 && paidNew.paid === PSREC.starsFor(newWay.R), 'the same seed played by the new rules is paid what it earned', [paidNew.paid, PSREC.starsFor(newWay.R), paidNew.error]);
+			A((await api('stars-earn', { game: 'pokespire', seed: await seedOf('payeve'), campaign: '', acts: 'zz0z' + newWay.acts.slice(4) }, tok.payeve)).status === 400, 'a mark that names rules the game does not have is refused');
 			globalThis.__pokespireRulesSince = { 3: Date.now() + 3600_000 };   // (the rules change in an hour: every seed asked for now is a run in progress on that day)
 			let so = '', ro = null;
 			for (let i = 0; i < 8 && !(ro && PSREC.starsFor(ro.R) > 0); i++) { so = await seedOf('payeve'); ro = play(so, '', Infinity, 2); }

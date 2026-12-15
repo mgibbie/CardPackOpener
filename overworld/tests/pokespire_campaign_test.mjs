@@ -68,7 +68,7 @@ try {
 	for (const id of CAMPAIGN_IDS) {
 		// (S2, rules 3: enemy groups match your team, and the plain player wins few campaigns now. Two it is known to win by
 		//  rules 3 are played as well, and one by rules 2, which runs begun before the change still go by.)
-		for (const [s, rev] of [[1], [2], ...(id === 'johto' || id === 'paldea' ? [[3]] : []), ...(id === 'kanto' ? [[1, 2]] : [])]) {
+		for (const [s, rev] of [[1], [2], ...(id === 'johto' || id === 'paldea' ? [[3, 3]] : []), ...(id === 'kanto' ? [[1, 2]] : [])]) {
 			let Q = newRun({ seed: s, campaign: id, ...(rev ? { rev } : {}) }); const r = lcg(s * 31 + id.length); let n = 0;
 			try {
 				while (!['won', 'lost'].includes(Q.phase) && n < 30000) {
