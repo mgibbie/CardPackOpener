@@ -461,5 +461,5 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 .ps-dragarrow.on i { background: #ffd23f; }
 #stage .ps-arena .ps-unit.drop-ok .ps-plate { box-shadow: 0 0 0 3px #f4efe2, 0 4px 0 3px rgba(0, 0, 0, .4); }
 #stage .ps-arena .ps-unit.drop-on .ps-plate { box-shadow: 0 0 0 5px #ffd23f, 0 4px 0 5px rgba(0, 0, 0, .4); }
-body > .ps-dropframe { position: fixed; z-index: 8999; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(244, 239, 226, .6); }
-body > .ps-dropframe.on { box-shadow: inset 0 0 0 6px #ffd23f; }
+.ps-dropframe { position: fixed; z-index: 8999; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(244, 239, 226, .6); }
+.ps-dropframe.on { box-shadow: inset 0 0 0 6px #ffd23f; }
