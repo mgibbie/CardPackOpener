@@ -36,9 +36,9 @@ const norm = (s) => String(s).toLowerCase().replace(/é/g, 'e').replace(/[^a-z0-
 // ================================================================= the checklist
 const MAP = JSON.parse(fs.readFileSync(path.join(HERE, '../../tools/pokespire/spire_relics.json'), 'utf8')).rows;
 /** The tiers that are finished: none of their rows may be unanswered. (A batch adds its tier here.) */
-const DONE = ['starter', 'common', 'uncommon'];
+const DONE = ['starter', 'common', 'uncommon', 'rare'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 102;
+const TODO_AT_MOST = 69;
 const byTier = {}; for (const r of MAP) byTier[r[0]] = (byTier[r[0]] || 0) + 1;
 A(MAP.length === 180 && same(byTier, { starter: 4, common: 36, uncommon: 36, rare: 34, boss: 30, shop: 20, event: 20 }), 'the checklist has a row for each of that game\'s 180 relics: 4 a character begins with, 36 common, 36 uncommon, 34 rare, 30 from bosses, 20 from the shop, 20 from events', byTier);
 A(MAP.every((r) => r.length === 5 && typeof r[1] === 'string' && ['', 'red', 'green', 'blue', 'purple'].includes(r[2]) && r[3].length > 8 && (r[4] === null || /^(key|item):[a-z0-9]+$/.test(r[4]))) && new Set(MAP.map((r) => r[1])).size === 180, 'every row is whole: its tier, name, whose it is, what it does, and its answer or none yet');
@@ -55,7 +55,7 @@ A(MAP.filter((r) => r[4] && !SPIRE_KEYS.some((k) => 'key:' + k.id === r[4])).len
 const bagSrc = fs.readFileSync(path.join(HERE, '../bag.js'), 'utf8');
 const gameItem = new Set([...bagSrc.slice(bagSrc.indexOf('export const ITEMS = {')).matchAll(/^\t[a-z0-9_]+:\s*\{\s*name:\s*'([^']+)'/gm)].map((m) => norm(m[1])));
 const pocketTool = new Set(POCKET.filter((c) => c.kind === 'tool').map((c) => norm(c.name)));
-A(SPIRE_KEYS.filter((k) => k.since === 10).length === 33 && new Set(SPIRE_KEYS.map((k) => k.id)).size === SPIRE_KEYS.length && SPIRE_KEYS.every((k) => k.kind === 'key' && [10, 11].includes(k.since) && k.text && k.price >= 180 && ['common', 'uncommon', 'rare', 'boss', 'shop', 'event'].includes(k.tier)), 'batch 1: 33 Spire relics, key items found from rules 10');
+A(SPIRE_KEYS.filter((k) => k.since === 10).length === 33 && new Set(SPIRE_KEYS.map((k) => k.id)).size === SPIRE_KEYS.length && SPIRE_KEYS.every((k) => k.kind === 'key' && [10, 11, 12].includes(k.since) && k.text && k.price >= 180 && ['common', 'uncommon', 'rare', 'boss', 'shop', 'event'].includes(k.tier)), 'batch 1: 33 Spire relics, key items found from rules 10');
 A(gameItem.size > 300 && SPIRE_KEYS.every((k) => pocketTool.has(norm(k.name)) || gameItem.has(norm(k.name))) && SPIRE_KEYS.filter((k) => pocketTool.has(norm(k.name))).length >= 14, 'each is named after a Tool of Pocket Enhanced or an item of the overworld game', SPIRE_KEYS.filter((k) => !pocketTool.has(norm(k.name)) && !gameItem.has(norm(k.name))).map((k) => k.name));
 const taken = new Set([...SPIRE_CARDS, ...MOVE_CARDS, ...ITEMS, ...KEY_ITEMS].map((x) => norm(x.name))), theirs = new Set(MAP.map((r) => norm(r[1])));
 A(SPIRE_KEYS.every((k) => !taken.has(norm(k.name)) && !theirs.has(norm(k.name))) && new Set(SPIRE_KEYS.map((k) => norm(k.name))).size === SPIRE_KEYS.length, 'none bears a name of that game, or one a card, a move, a held item or another key item already has', SPIRE_KEYS.filter((k) => taken.has(norm(k.name)) || theirs.has(norm(k.name))).map((k) => k.name));
@@ -264,6 +264,115 @@ const arrive = (R, type) => { const Q = JSON.parse(JSON.stringify(R)); const n =
 	A(L.relics.length === k0 + 2, 'both are yours');
 }
 
+// ================================================================= batch 3: the rare relics
+{
+	const T3 = (id, o) => CARD.set(id, { id, name: id, type: 'Normal', kind: 'skill', cost: 0, target: 'self', fx: [], cat: 'Status', tags: [], text: id, ...o });
+	T3('t:zero', {}); T3('t:hit', { kind: 'attack', target: 'enemy', cat: 'Physical', fx: [{ op: 'dmg', n: 6 }] }); T3('t:block', { fx: [{ op: 'block', n: 5 }] }); T3('t:power', { kind: 'power' });
+	T3('t:foehit', { kind: 'attack', target: 'enemy', cat: 'Physical', cost: 1, fx: [{ op: 'dmg', n: 6 }] }); T3('t:foetap', { kind: 'attack', target: 'enemy', cat: 'Physical', cost: 1, fx: [{ op: 'dmg', n: 2 }] });
+	T3('t:foeweak', { target: 'enemy', cost: 1, fx: [{ op: 'apply', cond: 'weak', n: 2, to: 'target' }, { op: 'apply', cond: 'frail', n: 2, to: 'target' }] });
+	T3('t:vuln', { target: 'enemy', fx: [{ op: 'apply', cond: 'vulnerable', n: 2, to: 'target' }] }); T3('t:pois', { target: 'enemy', fx: [{ op: 'apply', cond: 'poison', n: 5, to: 'target' }] });
+	T3('t:disc', { fx: [{ op: 'choose', from: 'hand', n: 1, random: true, then: 'discard' }] }); T3('t:look', { fx: [{ op: 'choose', from: 'draw', look: 1, n: 1, upTo: true, then: 'discard', scry: true }] });
+	T3('t:curse', { ...CARD.get('cu-ironball'), id: 't:curse', hooks: undefined });
+	const K3 = (...ids) => ids.map((id) => KEY.get(id));
+	const fight3 = (deck, relics, o = {}) => newCombat({ seed: o.seed || 7, kind: 'normal', rules: Run.RUN_REV, you: [{ ...makeYou('bulbasaur', 10, { deck, hp: o.hp }), ability: null, relics }], foe: [...Array(o.foes || 1)].map((_, i) => ({ ...makeFoe('snorlax', 10, 'normal', 5 + i, { maxHp: o.foeHp || 300 }), ability: null, deck: Array(8).fill(o.foeCard || 't:zero') })) });
+	const y = (S) => view(S).units.find((u) => u.side === 'you'), f = (S, i = 0) => view(S).units.filter((u) => u.side === 'foe')[i];
+	const pl = (S, id, tgt) => { const h = y(S).hand.find((c) => c.id === id); return act(S, legal(S).find((x) => x.t === 'play' && x.h === h.h && (!tgt || x.tgt === tgt))); };
+	const en = (S) => act(S, { t: 'end' });
+	const zeros = Array(12).fill('t:zero');
+	const b3 = SPIRE_KEYS.filter((k) => k.since === 12);
+	A(b3.length === 33 && b3.every((k) => k.tier === 'rare' && k.price === 300), 'batch 3: 33 rare Spire relics, found from rules 12, the dearest at a Mart');
+	// (what an enemy's hit costs with nothing in the way)
+	const lossTo = (rel, foeCard, o = {}) => { const S0 = fight3(zeros, rel, { foeCard, ...o }); return y(S0).hp - y(en(S0)).hp; };
+	const hit = lossTo([], 't:foehit'), tap = lossTo([], 't:foetap');
+	A(hit > 5 && tap >= 2 && tap <= 5, `(an enemy's plain hit costs ${hit} HP here, its small one ${tap})`);
+
+	let S = fight3(['t:power', ...zeros], K3('hyperpotion'), { hp: 20 }), S2 = fight3(['t:power', ...zeros], K3('hyperpotion', 'leafstone'), { hp: 20 });
+	const withPower = (Q) => { let n = 0; while (!y(Q).hand.some((c) => c.id === 't:power') && n++ < 6) Q = en(Q); return pl(Q, 't:power'); };
+	A(y(withPower(S)).hp === 22 && y(withPower(S2)).hp === 23, 'Hyper Potion: a Power played heals 2; Leaf Stone: healing in a combat heals 50% more (3)');
+	S = fight3(Array(12).fill('t:block'), K3('auspiciousarmor')); for (let i = 0; i < 4; i++) S = pl(S, 't:block');
+	A(y(S).block === 20 && y(en(S)).block === 5, 'Auspicious Armor: at the start of the turn 15 Block is lost, not all of it (20 > 5)');
+	S = fight3(zeros, K3('oldseamap', 'sachet', 'thunderstone')); S = en(S); const b2 = y(S).block; S = en(S);
+	A(b2 === 0 && y(S).block === 18, 'Old Sea Map: 18 Block at the start of the third turn');
+	S = en(en(en(S)));
+	A(y(S).turns === 6 ? y(S).conds.intangible === 1 : y(S).conds.intangible === 1, 'Sachet: 1 Intangible on the sixth turn', y(S).conds);
+	S = en(S); const h7 = f(S).hp; S = en(S);
+	A(h7 === 300 && f(S).hp === 248, 'Thunder Stone: 52 damage to ALL enemies at the end of the seventh turn', [h7, f(S).hp]);
+	S = fight3(['t:curse', 't:curse', ...zeros], K3('magmaemblem'));
+	A(y(S).conds.strength === 2 && !y(fight3(zeros, K3('magmaemblem'))).conds.strength, 'Magma Emblem: 1 Strength for each curse in the deck');
+	S = fight3(zeros, K3('revive'), { foeCard: 't:foehit' }); const r0 = y(S).hp; S = en(S); const r1 = y(S).hp; S = en(S);
+	A(r1 === r0 && y(S).hp === r0 - hit, 'Revive: the first loss of HP in a combat is none; the next is whole');
+	S = fight3(zeros, K3('tripass', 'blueshard', 'greenshard'));
+	A(S.pending && S.pending.kind === 'choose' && legal(S).some((a) => a.t === 'done') && legal(S).filter((a) => a.t === 'pick').length === y(S).hand.length, 'Tri-Pass: the combat begins by asking which cards of the hand to discard');
+	const n0 = y(S).hand.length; for (let i = 0; i < 2; i++) S = act(S, legal(S).find((a) => a.t === 'pick')); S = act(S, { t: 'done' });
+	A(!S.pending && y(S).hand.length === n0 && S.units[0].discard.length === 2, 'two are discarded, two are drawn');
+	A(f(S).hp === 300 - 6 && y(S).block === 6, 'Blue Shard: each card discarded deals 3 to a random enemy; Green Shard: and gives 3 Block');
+	const cursed = (rel) => y(en(fight3(zeros, rel, { foeCard: 't:foeweak' }))).conds;
+	A(cursed([]).weak > 0 && cursed([]).frail > 0 && !cursed(K3('awakening')).weak && cursed(K3('awakening')).frail > 0 && !cursed(K3('secretpotion')).frail && cursed(K3('secretpotion')).weak > 0, 'Awakening: never Weak; Secret Potion: never Frail');
+	const e0 = y(fight3(zeros, [])).energy;
+	A(y(en(fight3(zeros, K3('unremarkableteacup')))).energy === e0 * 2 && y(en(fight3(zeros, []))).energy === e0, 'Unremarkable Teacup: energy not spent is kept for the next turn');
+	const hand2 = (rel, plays) => { let Q = fight3(zeros, rel); for (let i = 0; i < plays; i++) Q = pl(Q, 't:zero'); return y(en(Q)).hand.length; };
+	A(hand2(K3('vsseeker'), 3) === hand2([], 3) + 3 && hand2(K3('vsseeker'), 4) === hand2([], 4), 'Vs. Seeker: 3 cards or fewer played in a turn: 3 more cards next turn; 4 played: none');
+	S = fight3(zeros, K3('galaricacuff'), { foeCard: 't:foehit' }); const p0 = y(S).conds.plated, g0 = y(S).hp; S = en(S);
+	A(p0 === 4 && g0 - y(S).hp === hit - 4 && y(S).conds.plated === 3, 'Galarica Cuff: 4 Plating gives 4 Block at the end of the turn, and an attack that gets through wears 1 off');
+	A(lossTo(K3('shinystone'), 't:foetap') === 1 && lossTo(K3('shinystone'), 't:foehit') === hit, `Shiny Stone: an enemy attack that would cost 5 HP or less costs 1 (${tap} > 1), a bigger one its all`);
+	A(lossTo(K3('electirizer'), 't:foehit') === hit - 1, 'Electirizer: every loss of HP is 1 less');
+	A(lossTo(K3('premierball'), 't:foehit') === Math.max(0, hit - y(fight3(zeros, [])).hand.length), 'Premier Ball: 1 Block for each card in hand at the end of the turn');
+	S = fight3(zeros, K3('acrobike')); const hn = y(S).hand.length; for (let i = 0; i < hn; i++) S = pl(S, 't:zero');
+	let Sn = fight3(zeros, []); for (let i = 0; i < hn; i++) Sn = pl(Sn, 't:zero');
+	A(y(S).hand.length === 1 && y(Sn).hand.length === 0, 'Acro Bike: with no card left in hand, one is drawn');
+	const inn = (id) => { CARD.set('h:' + id, { ...CARD.get(id), id: 'h:' + id, innate: true }); return 'h:' + id; };
+	S = pl(fight3([inn('t:vuln'), ...zeros], K3('xspecial')), 'h:t:vuln', 'f0');
+	A(f(S).conds.vulnerable === 2 && f(S).conds.weak === 1, 'X Special: Vulnerable applied comes with 1 Weak');
+	S = fight3([inn('cu-ironball'), ...zeros], K3('duskstone', 'energypowder', 'yellowshard')); const dn = y(S).hand.length; S = pl(S, 'h:cu-ironball');
+	A(y(S).hand.length === dn && f(S).hp === 297, 'a card Exhausted: Energy Powder adds a random card to the hand, Yellow Shard deals 3 to ALL enemies');
+	S = fight3([inn('t:pois'), inn('t:hit'), ...zeros], K3('devonscope'), { foes: 2, foeHp: 6 }); S = pl(S, 'h:t:pois', 'f0'); S = pl(S, 'h:t:hit', 'f0');
+	A(f(S, 0).fainted && f(S, 1).conds.poison === 5, 'Devon Scope: a knocked-out enemy\'s Poison moves to another enemy');
+	const charged = (rel) => { const Q = en(fight3(zeros, [...K3('futureboosterenergycapsule'), ...rel], { foeCard: 't:foehit' })); return 300 - f(Q).hp; };
+	A(charged([]) === 3 && charged(K3('levelball')) === 6, 'Level Ball: HP lost since the last turn began: every charge acts at the start of the turn (3 > 6)');
+	S = fight3([inn('t:look'), ...zeros], K3('gogoggles')); S = pl(S, 'h:t:look');
+	const Sg = pl(fight3(['h:t:look', ...zeros], []), 'h:t:look');
+	A(S.pending.cands.length === 3 && Sg.pending.cands.length === 1, 'Go-Goggles: looking at the top card of the deck looks at 3');
+	for (const k of [...CARD.keys()]) if (/^(t:|h:)/.test(k)) CARD.delete(k);
+
+	// ---- on the road
+	const base = runWith([]);
+	const ga = Run.gainKeyForTest(runWith([]), 'syrupyapple'), gc = Run.gainKeyForTest(runWith([]), 'dexcrown');
+	A(ga.team[0].maxHp === base.team[0].maxHp + 14 && gc.money === base.money + 300, 'Syrupy Apple: 14 max HP on picking it up; Dex Crown: 300 Poké Dollars');
+	let M = arrive(runWith(['machbike']), 'rest');
+	A(Run.legalRun(M).some((a) => a.t === 'train') && !Run.legalRun(arrive(runWith([]), 'rest')).some((a) => a.t === 'train'), 'Mach Bike: a Pokémon Center offers training');
+	M = step(M, { t: 'train' });
+	const Mf = arrive(M, 'fight');
+	A(M.trained === 1 && M.phase === 'map' && view(Mf.combat).units.filter((u) => u.side === 'you').every((u) => u.conds.strength === 1), 'trained once: the visit is over, and each Pokémon starts a combat with 1 Strength');
+	M.trained = 3;
+	A(!Run.legalRun(arrive(M, 'rest')).some((a) => a.t === 'train'), 'three times at most');
+	let D = arrive(runWith(['scanner']), 'rest'); const dk = D.relics.length;
+	A(Run.legalRun(D).some((a) => a.t === 'dig'), 'Scanner: a Pokémon Center offers a search');
+	D = step(D, { t: 'dig' });
+	A(D.relics.length === dk + 1 && D.phase === 'map', 'the search finds a key item, and the visit is over');
+	const fg = (ids) => { const Q = arrive(runWith(ids), 'rest'); return step(Q, Run.legalRun(Q).find((a) => a.t === 'forget')); };
+	const F = fg(['contestpass']), Fn = fg([]);
+	A(Fn.phase === 'map' && F.phase === 'rest' && F.team.reduce((n, m) => n + m.deck.length, 0) === Fn.team.reduce((n, m) => n + m.deck.length, 0) && Run.legalRun(F).some((a) => a.t === 'heal') && !Run.legalRun(F).some((a) => a.t === 'forget'), 'Contest Pass: a card is forgotten and the visit goes on (a rest is still offered, a second forgetting is not)');
+	A(step(F, { t: 'heal' }).phase === 'map', 'then the rest ends it');
+	const winOnce = (ids) => { let Q = arrive(runWith(ids), 'fight'); const r = lcg(8); let n = 0; for (const u of Q.combat.units) if (u.side === 'foe') u.hp = 1; while (Q.phase !== 'reward' && Q.phase !== 'lost' && n < 300) { Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); n++; } return Q; };
+	let W = winOnce(['friendball']); const decks = () => W.team.reduce((n, m) => n + m.deck.length, 0), d0 = decks();
+	W = step(W, { t: 'take', i: 0 });
+	A(W.phase === 'reward' && W.pending.reward.took === false && W.pending.reward.cards.length >= 3 && decks() === d0 + 1, 'Friend Ball: a card taken after a fight with wild Pokémon, and a second set is offered');
+	W = step(W, { t: 'take', i: 0 });
+	A(W.pending.reward.took === true && decks() === d0 + 2 && !Run.legalRun(W).some((a) => a.t === 'take'), 'a second card is taken, and that is all');
+	let B = Run.gainKeyForTest(runWith([]), 'fastball'); const from = B.map.rows[0].find((n) => n.next.length < B.map.rows[1].length); B.pos = { r: 0, c: from.c };
+	const Bn = runWith([]); Bn.pos = { r: 0, c: from.c };
+	const gos = (Q) => Run.legalRun(Q).filter((a) => a.t === 'go').map((a) => a.c);
+	A(B.wings === 3 && gos(Bn).length === from.next.length && gos(B).length === B.map.rows[1].length, 'Fast Ball: any stop of the next row may be gone to', [gos(Bn), gos(B)]);
+	const off = gos(B).find((c) => !from.next.includes(c)), B2 = step(B, { t: 'go', c: off }), B3 = step(B, { t: 'go', c: from.next[0] });
+	A(B2.wings === 2 && B2.pos.r === 1 && B2.pos.c === off && B3.wings === 3, 'going off the path uses one of its three; going by a path uses none');
+	let threw = false; try { step(Bn, { t: 'go', c: off }); } catch (e) { threw = true; }
+	A(threw, 'without it there is no going off the path');
+	// (found from rules 12 only)
+	const treasures = (rev) => { const got = new Set(); for (let i = 0; i < 300; i++) { const Q = JSON.parse(JSON.stringify(base)); Q.rev = rev; Q.rng = 1000 + i * 7919; const T = arrive(Q, 'treasure'); const k = T.pending.reward.key; if (k) got.add(k); } return [...got]; };
+	const t12 = treasures(12), t11 = treasures(11);
+	A(t12.some((id) => b3.some((k) => k.id === id)) && !t11.some((id) => b3.some((k) => k.id === id)), 'treasure of rules 12 holds rare ones now and then; treasure of rules 11 never does', t12.filter((id) => b3.some((k) => k.id === id)));
+}
+
 // ================================================================= how they are found
 {
 	/** Play a run with the plain player; note each key item found and each elite fight's reward. */
@@ -289,6 +398,9 @@ const arrive = (R, type) => { const Q = JSON.parse(JSON.stringify(R)); const n =
 	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules9_records.json'), 'utf8'));
 	const bad = OLD.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 9 && same(digest(out.R), r.end) && out.R.relics.every((x) => !spire.has(x.id))); });
 	A(OLD.length === 6 && OLD.every((r) => Rec.rulesOf(r.acts) === 9) && bad.length === 0, 'the six runs recorded under rules 9 play to the very same end, with no Spire relic', bad.map((r) => r.seed));
+	const OLD11 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules11_records.json'), 'utf8'));
+	const bad11 = OLD11.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 11 && same(digest(out.R), r.end) && out.R.relics.every((x) => !SPIRE_KEYS.some((k) => k.id === x.id && k.since > 11))); });
+	A(OLD11.length === 6 && OLD11.every((r) => Rec.rulesOf(r.acts) === 11) && bad11.length === 0, 'the six runs recorded under rules 11 play to the very same end, with no relic of batch 3', bad11.map((r) => r.seed));
 	const OLD10 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules10_records.json'), 'utf8'));
 	const bad10 = OLD10.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 10 && same(digest(out.R), r.end) && out.R.relics.every((x) => !SPIRE_KEYS.some((k) => k.id === x.id && k.since > 10))); });
 	A(OLD10.length === 6 && OLD10.every((r) => Rec.rulesOf(r.acts) === 10) && OLD10.some((r) => r.end.phase === 'won') && bad10.length === 0, 'the six runs recorded under rules 10 play to the very same end, with no relic of batch 2', bad10.map((r) => r.seed));

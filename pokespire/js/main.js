@@ -444,7 +444,7 @@ function mapScreen(main, v, L) {
 		const p = pos(nd.r, nd.c);
 		const name = NODE[nd.type] || nd.type, icon = NODE[nd.type] ? nodeIcon(nd.type) : '·';
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
-		const can = nd.r === nextRow && go.has(nd.c) && has(L, { t: 'go', c: nd.c });
+		const can = nd.r === nextRow && has(L, { t: 'go', c: nd.c });   // (S6: with the key item for it, a stop no path leads to as well)
 		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
 		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
@@ -947,6 +947,9 @@ function restScreen(main, v, L) {
 	acts.appendChild(btn('Forget a card', 'orange wide b-forget-open', () => pickCard('Forget a card', L, 'forget', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'forget') }));
 	// (S3: or upgrade one card instead of resting. Each card is shown as it will be, the changed words green.)
 	if ((L || []).some((a) => a.t === 'upgrade')) acts.insertBefore(btn('Upgrade a card (instead of resting)', 'blue wide b-upgrade-open', () => pickCard('Upgrade a card', L, 'upgrade', (a) => { const m = V.team[a.m], id = m.deck[a.k], was = (CARD.get(id) || { name: id }).name; UPGRADED.push({ m: a.m, id }); if (UPGRADED.length > 20) UPGRADED.shift(); act(a); toast(`${m.name}'s ${was} became ${was}+`); }, (id) => id + '+', 'b-upgrade')), acts.children[1] || null);
+	// (S6: what a key item lets you do here instead of resting)
+	if (has(L, { t: 'train' })) acts.appendChild(btn('Train (instead of resting): 1 more Strength at the start of each combat', 'blue wide b-train', () => act({ t: 'train' })));
+	if (has(L, { t: 'dig' })) acts.appendChild(btn('Search (instead of resting): find a key item', 'blue wide b-dig', () => act({ t: 'dig' })));
 	acts.appendChild(btn('Leave', 'grey wide b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 	main.appendChild(acts);
 }
