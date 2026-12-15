@@ -13,6 +13,8 @@ const T = (id, name, cost, r, text, o = {}) => ({ id: 'tr-' + id, name, type: 'N
 const P = (id, name, cost, r, text, o = {}) => T(id, name, cost, r, text, { kind: 'power', ...o });
 const A = (id, name, type, cost, r, text, o = {}) => ({ id: 'sx-' + id, name, type, kind: 'attack', cost, target: 'enemy', fx: [], cat: 'Physical', tags: [], text, set: 'spire', r, from: 'spire', ...o });
 const S = (id, name, text, o = {}) => ({ id: 'st-' + id, name, type: 'Normal', kind: 'status', cost: 0, target: 'self', fx: [], cat: 'Status', tags: [], text, set: 'spire', r: 'S', from: 'spire', ...o });
+/** A curse: a card that only harms, put into a deck for the run by an event, a relic or a harder level. Never offered. */
+const C = (id, name, text, o = {}) => ({ id: 'cu-' + id, name, type: 'Normal', kind: 'curse', cost: 0, target: 'self', fx: [], cat: 'Status', tags: [], text, set: 'spire', r: 'S', from: 'spire', unplayable: true, ...o });
 const notAttack = { notKind: 'attack' };
 
 export const SPIRE_CARDS = [
@@ -351,6 +353,65 @@ export const SPIRE_CARDS = [
 		A('hypnoblast', 'Hypnoblast', 'Psychic', 2, 'R', 'Deal 10 damage. If this knocks the target out, upgrade a random card in your deck for the run. Exhaust.', { exhaust: true, cat: 'Special', fx: [{ op: 'dmg', n: 10, onKill: [{ op: 'runUpgrade', n: 1 }] }] }),
 		A('zzzap', 'Zzzap', 'Electric', 3, 'R', 'Deal 5 damage to a random enemy 5 times.', { target: 'randomEnemy', cat: 'Special', fx: [{ op: 'dmgRandom', n: 5, times: 5 }], upgrade: { fx: [{ op: 'dmgRandom', n: 6, times: 6 }], text: 'Deal 6 damage to a random enemy 6 times.', mark: '6' } }),
 	].map((c) => ({ ...c, since: 8 })),
+
+	// ============================================================ batch 5 (offered from rules 9): cards of no character, and the curses
+	...[
+		// ------------------------------------------------------------ Trainer cards
+		T('sodapop', 'Soda Pop', 0, 'U', 'Heal 4 HP. Exhaust.', { exhaust: true, tags: ['heal'], fx: [{ op: 'heal', n: 4 }], upgrade: { fx: [{ op: 'heal', n: 6 }], text: 'Heal 6 HP. Exhaust.', mark: '6' } }),
+		T('laxincense', 'Lax Incense', 0, 'U', 'The target loses 9 Strength until the end of its turn. Exhaust.', { target: 'enemy', exhaust: true, fx: [{ op: 'sap', n: 9, to: 'target' }] }),
+		T('healpowder', 'Heal Powder', 0, 'U', 'Shuffle your discard pile into your deck. Draw 1 card.', { fx: [{ op: 'reshuffleDiscard' }, { op: 'draw', n: 1 }] }),
+		T('oldrod', 'Old Rod', 1, 'U', 'Choose 1 of 3 cards to add to your hand. It costs 0 this turn. Exhaust.', { exhaust: true, fx: [{ op: 'discover', n: 3, pool: {}, cc: 0 }] }),
+		T('ppup', 'PP Up', 0, 'U', 'This turn, the cards in your hand cost 1 at most.', { fx: [{ op: 'choose', from: 'hand', all: true, then: 'costMax1' }] }),
+		T('carbos', 'Carbos', 0, 'U', 'Gain 2 Block. Draw 1 card.', { fx: [{ op: 'block', n: 2 }, { op: 'draw', n: 1 }] }),
+		T('letter', 'Letter', 0, 'U', 'Put a card from your hand under your deck. It costs 0 until it is played.', { fx: [{ op: 'choose', from: 'hand', n: 1, then: 'drawBottom', free: true }] }),
+		T('hpup', 'HP Up', 0, 'U', 'Gain 6 Block.', { fx: [{ op: 'block', n: 6 }] }),
+		T('quickball', 'Quick Ball', 0, 'U', 'If you have no Attack in your hand, draw 2 cards.', { fx: [{ op: 'draw', n: 2, if: { noKindInHand: 'attack' } }] }),
+		T('goodrod', 'Good Rod', 0, 'U', 'Add a random Trainer card to your hand. Exhaust.', { exhaust: true, fx: [{ op: 'addCard', pool: { trainer: true }, to: 'hand' }] }),
+		T('ppmax', 'PP Max', 1, 'U', 'A random card in your hand costs 0 for the rest of the combat. Exhaust.', { exhaust: true, fx: [{ op: 'choose', from: 'hand', n: 1, random: true, then: 'zero' }] }),
+		T('antidote', 'Antidote', 0, 'U', 'Gain 1 Ward (the next harmful condition does nothing to you). Exhaust.', { exhaust: true, fx: [{ op: 'gain', cond: 'ward', n: 1 }] }),
+		T('protector', 'Protector', 0, 'U', 'Gain 30 Block. You can\'t gain Block from cards for 2 turns. Exhaust.', { exhaust: true, fx: [{ op: 'block', n: 30 }, { op: 'gain', cond: 'noBlockGain', n: 2 }] }),
+		T('burnheal', 'Burn Heal', 0, 'U', 'Exhaust up to 3 cards in your hand. Exhaust.', { exhaust: true, fx: [{ op: 'choose', from: 'hand', n: 3, upTo: true, then: 'exhaust' }] }),
+		T('upgrade', 'Up-Grade', 2, 'R', 'Upgrade ALL of your cards for the rest of the combat. Exhaust.', { exhaust: true, fx: [{ op: 'upgradeAll' }] }),
+		T('nestball', 'Nest Ball', 2, 'R', 'Shuffle 3 random Skills into your deck. They cost 0 this combat. Exhaust.', { exhaust: true, fx: [{ op: 'addCard', pool: { kind: 'skill' }, to: 'draw', n: 3, zero: true }] }),
+		P('lureball', 'Lure Ball', 2, 'R', 'At the start of your turn, add a random Trainer card to your hand.', { triggers: [{ on: 'handDrawn', fx: [{ op: 'addCard', pool: { trainer: true }, to: 'hand' }] }] }),
+		T('calcium', 'Calcium', 0, 'R', 'Draw 3 cards. Exhaust.', { exhaust: true, fx: [{ op: 'draw', n: 3 }] }),
+		P('luckincense', 'Luck Incense', 2, 'R', 'At the start of your turn, play the top card of your deck.', { triggers: [{ on: 'handDrawn', fx: [{ op: 'choose', from: 'draw', look: 1, all: true, then: 'play' }] }] }),
+		T('repeatball', 'Repeat Ball', 2, 'R', 'Shuffle 3 random Attacks into your deck. They cost 0 this combat. Exhaust.', { exhaust: true, fx: [{ op: 'addCard', pool: { kind: 'attack' }, to: 'draw', n: 3, zero: true }] }),
+		P('redscarf', 'Red Scarf', 0, 'R', 'Every time you play 5 cards in one turn, deal 10 damage to ALL enemies.', { triggers: [{ on: 'cardPlayed', if: { playedMod: 5 }, fx: [{ op: 'hurt', n: 10, to: 'allEnemies' }] }] }),
+		P('razorclaw', 'Razor Claw', 0, 'R', 'Whenever one of your cards applies a harmful condition to an enemy, it takes 5 damage.', { triggers: [{ on: 'debuff', fx: [{ op: 'hurt', n: 5, to: 'source' }] }] }),
+		T('superrod', 'Super Rod', 0, 'R', 'Put a Skill from your deck into your hand. Exhaust.', { exhaust: true, fx: [{ op: 'choose', from: 'draw', n: 1, then: 'hand', filter: { kind: 'skill' }, title: 'Take 1 Skill from your deck' }] }),
+		T('netball', 'Net Ball', 0, 'R', 'Put an Attack from your deck into your hand. Exhaust.', { exhaust: true, fx: [{ op: 'choose', from: 'draw', n: 1, then: 'hand', filter: { kind: 'attack' }, title: 'Take 1 Attack from your deck' }] }),
+		T('magmarizer', 'Magmarizer', 2, 'R', 'At the end of your third turn from now, deal 40 damage to ALL enemies.', { fx: [{ op: 'bomb', turns: 3, n: 40 }], upgrade: { fx: [{ op: 'bomb', turns: 3, n: 50 }], text: 'At the end of your third turn from now, deal 50 damage to ALL enemies.', mark: '50' } }),
+		T('famechecker', 'Fame Checker', 0, 'R', 'Draw 2 cards. Put a card from your hand on top of your deck. Exhaust.', { exhaust: true, fx: [{ op: 'draw', n: 2 }, { op: 'choose', from: 'hand', n: 1, then: 'drawTop' }] }),
+		T('prismscale', 'Prism Scale', 'X', 'R', 'Add X random Trainer cards to your hand. They cost 0 this turn. Exhaust.', { exhaust: true, fx: [{ op: 'x', fx: [{ op: 'addCard', pool: { trainer: true }, to: 'hand', cc: 0 }] }] }),
+		T('heavyball', 'Heavy Ball', 0, 'R', 'Put 3 random Attacks from your deck into your hand. Exhaust.', { exhaust: true, fx: [{ op: 'choose', from: 'draw', n: 3, random: true, then: 'hand', filter: { kind: 'attack' } }] }),
+		T('spookyplate', 'Spooky Plate', 1, 'S', 'Ethereal. Gain 1 Intangible (any HP you would lose is 1). Exhaust.', { ethereal: true, exhaust: true, fx: [{ op: 'gain', cond: 'intangible', n: 1 }] }),
+		T('zinc', 'Zinc', 0, 'S', 'Lose 3 HP. Gain 2 Strength.', { fx: [{ op: 'payHp', n: 3 }, { op: 'gain', cond: 'strength', n: 2 }] }),
+
+		// ------------------------------------------------------------ attacks, learned by type
+		A('blowthrough', 'Blow Through', 'Flying', 0, 'U', 'Innate. Deal 8 damage to ALL enemies. Exhaust.', { target: 'allEnemies', innate: true, exhaust: true, cat: 'Special', fx: [{ op: 'dmg', n: 8 }] }),
+		A('tailsmack', 'Tail Smack', 'Normal', 0, 'U', 'Deal 3 damage. Draw 1 card.', { fx: [{ op: 'dmg', n: 3 }, { op: 'draw', n: 1 }] }),
+		A('superpsybolt', 'Super Psy Bolt', 'Psychic', 2, 'U', 'Innate. Deal damage equal to the number of cards in your deck.', { innate: true, cat: 'Special', fx: [{ op: 'dmgPerPile', pile: 'draw' }] }),
+		A('lycanfang', 'Lycanfang', 'Rock', 2, 'R', 'Deal 20 damage. If this knocks the target out, win 20 more Poké Dollars from this combat.', { fx: [{ op: 'dmg', n: 20, onKill: [{ op: 'money', n: 20 }] }] }),
+		A('sharpfang', 'Sharp Fang', 'Dark', 1, 'S', 'Deal 7 damage. Heal 2 HP.', { tags: ['heal'], fx: [{ op: 'dmg', n: 7 }, { op: 'heal', n: 2 }] }),
+		A('fireclaws', 'Fire Claws', 'Fire', 1, 'S', 'Deal 15 damage, +3 for each enemy this card has knocked out this run. Exhaust.', { exhaust: true, fx: [{ op: 'dmgGrowKill', n: 15, per: 3 }], upgrade: { fx: [{ op: 'dmgGrowKill', n: 15, per: 5 }], text: 'Deal 15 damage, +5 for each enemy this card has knocked out this run. Exhaust.', mark: '5' } }),
+
+		// ------------------------------------------------------------ curses (named after things of the overworld game that weigh their holder down)
+		C('riftprism', 'Rift Prism', 'Unplayable. Ethereal. Can\'t be removed from your deck.', { ethereal: true, stuck: true }),
+		C('laggingtail', 'Lagging Tail', 'Unplayable. Ethereal.', { ethereal: true }),
+		C('clearbell', 'Clear Bell', 'Unplayable. Can\'t be removed from your deck.', { stuck: true }),
+		C('blacksludge', 'Black Sludge', 'Unplayable. At the end of your turn, lose 2 HP.', { hooks: { turnEnd: [{ op: 'loseHp', n: 2 }] } }),
+		C('oddincense', 'Odd Incense', 'Unplayable. At the end of your turn, gain 1 Weak.', { hooks: { turnEnd: [{ op: 'gain', cond: 'weak', n: 1 }] } }),
+		C('ironball', 'Iron Ball', 'Unplayable.'),
+		C('reapercloth', 'Reaper Cloth', 'Unplayable. If this card is Exhausted, it returns to your hand. Can\'t be removed from your deck.', { stuck: true, hooks: { exhausted: [{ op: 'addCard', id: 'cu-reapercloth', to: 'hand' }] } }),
+		C('slowpoketail', 'Slowpoketail', 'Unplayable. While this is in your hand, you can\'t play more than 3 cards a turn.', { hooks: { limit: 3 } }),
+		C('razorfang', 'Razor Fang', 'Unplayable. While this is in your hand, lose 1 HP whenever you play a card.', { hooks: { cardPlayed: [{ op: 'loseHp', n: 1 }] } }),
+		C('tinymushroom', 'Tinymushroom', 'Unplayable. If this card is removed from your deck, lose 3 max HP.', { onRemove: { maxHp: -3 } }),
+		C('goldteeth', 'Gold Teeth', 'Innate. At the end of your turn, put a copy of this card on top of your deck. Exhaust.', { cost: 1, unplayable: false, innate: true, exhaust: true, hooks: { turnEnd: [{ op: 'addCard', id: 'cu-goldteeth', to: 'drawTop' }] } }),
+		C('lostitem', 'Lost Item', 'Unplayable. At the end of your turn, lose 1 HP for each card in your hand.', { hooks: { turnEnd: [{ op: 'loseHpPerHand' }] } }),
+		C('crackedpot', 'Cracked Pot', 'Unplayable. At the end of your turn, gain 1 Frail.', { hooks: { turnEnd: [{ op: 'gain', cond: 'frail', n: 1 }] } }),
+		C('gripclaw', 'Grip Claw', 'Unplayable. Innate.', { innate: true }),
+	].map((c) => ({ ...c, since: 9 })),
 ];
 /** The Trainer cards and the new attacks a run may be offered (not the status cards). */
 export const SPIRE_OFFERED = SPIRE_CARDS.filter((c) => c.r !== 'S');

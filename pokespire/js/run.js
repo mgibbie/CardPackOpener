@@ -21,7 +21,10 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 8;   // (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 9;   // (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+/** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
+const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
+function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
 /**
  * S5: of the cards offered after a fight and at a Mart, this share is a Trainer card (any Pokemon may add one) and this
  * share a new attack of the Pokemon's own type (owner, 2026-12-15: "By type"); the rest are its own moves, as before.
@@ -543,7 +546,7 @@ export function legalRun(R) {
 		}
 		case 'rest': {
 			const out = [{ t: 'heal' }];
-			R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((_, k) => out.push({ t: 'forget', m: i, k })); });
+			R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((id, k) => { if (!stuck(R, id)) out.push({ t: 'forget', m: i, k }); }); });
 			// (S3, rules 4: or upgrade one card of one Pokemon instead of resting)
 			if (R.rev >= 4) R.team.forEach((m, i) => m.deck.forEach((id, k) => { if (canUpgrade(id)) out.push({ t: 'upgrade', m: i, k }); }));
 			return [...out, ...bagActs(R), { t: 'leave' }];
@@ -552,7 +555,7 @@ export function legalRun(R) {
 			const out = [];
 			P.shop.stock.forEach((x, i) => { if (!x.sold && R.money >= x.price) out.push({ t: 'buy', i }); });
 			const rp = P.shop.removePrice;
-			if (!P.shop.removeUsed && R.money >= rp) R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((_, k) => out.push({ t: 'remove', m: i, k })); });
+			if (!P.shop.removeUsed && R.money >= rp) R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((id, k) => { if (!stuck(R, id)) out.push({ t: 'remove', m: i, k }); }); });
 			return [...out, ...bagActs(R), { t: 'leave' }];
 		}
 		case 'event': return P.options.map((_, i) => ({ t: 'choose', i }));
@@ -642,7 +645,7 @@ export function actRun(R0, a) {
 		}
 		case 'rest': {
 			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || REST_HEAL; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.'); toMap(R); return R; }
-			if (a.t === 'forget') { const m = R.team[a.m]; if (!m || m.deck.length <= MIN_DECK || !m.deck[a.k]) throw new Error('can\'t forget that'); say(R, `${m.name} forgot ${CARD.get(m.deck[a.k]).name}.`); m.deck.splice(a.k, 1); toMap(R); return R; }
+			if (a.t === 'forget') { const m = R.team[a.m]; if (!m || m.deck.length <= MIN_DECK || !m.deck[a.k] || stuck(R, m.deck[a.k])) throw new Error('can\'t forget that'); say(R, `${m.name} forgot ${CARD.get(m.deck[a.k]).name}.`); lostCard(R, m, m.deck[a.k]); m.deck.splice(a.k, 1); toMap(R); return R; }
 			if (a.t === 'upgrade') { const m = R.team[a.m], id = m && m.deck[a.k]; if (R.rev < 4 || !id || !canUpgrade(id)) throw new Error('can\'t upgrade that'); m.deck[a.k] = upKey(id); R.stats.upgrades = (R.stats.upgrades || 0) + 1; say(R, `${m.name}'s ${CARD.get(id).name} became ${CARD.get(upKey(id)).name}.`); toMap(R); return R; }
 			if (a.t === 'leave') { toMap(R); return R; }
 			throw new Error('unknown action ' + a.t);
@@ -658,8 +661,8 @@ export function actRun(R0, a) {
 			}
 			if (a.t === 'remove') {
 				const m = R.team[a.m], price = sh.removePrice;
-				if (sh.removeUsed || !m || m.deck.length <= MIN_DECK || !m.deck[a.k] || R.money < price) throw new Error('can\'t remove that');
-				R.money -= price; sh.removeUsed = true; R.removals++; m.deck.splice(a.k, 1);
+				if (sh.removeUsed || !m || m.deck.length <= MIN_DECK || !m.deck[a.k] || R.money < price || stuck(R, m.deck[a.k])) throw new Error('can\'t remove that');
+				R.money -= price; sh.removeUsed = true; R.removals++; lostCard(R, m, m.deck[a.k]); m.deck.splice(a.k, 1);
 				return R;
 			}
 			if (a.t === 'leave') { toMap(R); return R; }
