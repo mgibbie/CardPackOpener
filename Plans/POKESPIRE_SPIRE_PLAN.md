@@ -423,15 +423,17 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   picked up, and two curses turned away (`addCurse`, the one place a curse enters a deck).
 - **The test player wins 11 of 60 runs under rules 10 (6 of 60 under rules 9).** The relics make the game easier, as
   they should; S7 has to take this into account.
-- Test: `pokespire_relics_test.mjs` (55 checks). Icons: 13 of the 33 use the overworld game's own item icon.
+- Test: `pokespire_relics_test.mjs` (55 checks). Icons: 13 of the 33 use the overworld game's own item icon; the other
+  20 are drawn for Pokespire by `tools/pokespire_gen_item_icons.py` (plain objects: a scarf, a mitten, capsules, a
+  helmet, plates...). `pokespire_stage9_test` requires every key item to have its own icon; the first push of this
+  batch missed that test and its gate failed on it.
 - **Different from the plan, or weak:**
   - **Every new relic is a key item for the whole team.** The plan said one that helps a single fighter would be a held
     item. A key item is simpler and nothing has to be equipped; the cost is that "gain 1 Strength at the start of
     combat" is worth three times as much with three Pokémon.
   - **"To ALL enemies at the start of combat" happens once for each of your Pokémon** (Dark Pendant gives 3 Vulnerable
     with a team of three).
-  - **20 relics have no picture** (the ones named after Pocket Enhanced Tools, and a few items the game has no icon for).
-    The page shows the plain key-item sign for them.
+  - **The 20 drawn icons are plain shapes.** They are distinct and readable at 24 pixels, and nothing more.
   - Relics about potions are answered by berries (Berry Pouch, Small Balloon); this game has no potions.
   - "While at or below half HP, 3 more Strength" became "the first time you fall to half HP in a combat, gain 3 Strength".
   - **Boss relics are not built.** "After a Gym, pick 1 of 3 strong key items that carry a cost" needs a new screen; it
