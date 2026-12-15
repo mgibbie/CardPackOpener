@@ -369,3 +369,36 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - "Play it twice" for a card of the deck asks nothing of the player while that card is played.
   - 9 more cards upgrade only by drawing a card.
   - As with charges, a card cannot explain stances or Mantra; the plate shows a word.
+
+### S5, batch 5: the cards of no character, the last special cards, the curses. S5 IS COMPLETE (2026-12-15)
+- **Every row of the checklist is answered: 367 of 367.** 21 rows by moves the game already had; 346 by cards of the Spire set.
+- **50 new cards** (`since: 9`): 30 Trainer cards (4 of them Powers), 6 attacks by type, and the **14 curses**. 3 rows are
+  answered by moves the game had (Growl, Leer, Aqua Jet).
+- **The Spire set is 349 cards:** 222 Trainer cards, 108 attacks, 5 status cards and 14 curses. 314 of them can be
+  offered; the rest are made by other cards, or are status cards or curses.
+- **Curses** are named after things of the overworld game that weigh their holder down (Black Sludge, Iron Ball,
+  Lagging Tail, Slowpoketail, ...). A curse has no upgraded form. Three cannot be removed from a deck; one costs 3 max HP
+  when it is removed. **NOTHING GIVES A CURSE YET:** that game hands them out through events, relics and its harder
+  levels, which are S6 and S7 here. Until then the curses exist, are tested, and are in no deck.
+- **Rules 9:** batch 5 is offered. Six runs recorded under rules 8 (`pokespire_rules8_records.json`) play to the same end.
+- **Changed, from rules 9: Intangible now runs down at the START of its holder's turn.** With batch 2 it ran down at the
+  end of the turn, so 1 Intangible was gone before any enemy attacked and did nothing. The card that gives 2 (Area Zero)
+  now covers two enemy turns, where it covered one. Runs of rules 6 to 8 keep the old behaviour.
+- **Small rules added:** a card free for the whole combat, "cost 1 at most this turn", no Block from cards for a while,
+  a delayed blast, upgrading every card for the combat, an attack that grows with each knock-out of the run, and a
+  Power that answers each harmful condition a card applies.
+- **The test player** wins 6 of 60 runs under rules 9 (4 of 60 under rules 8). Across the five batches it went 5, 6, 4, 3,
+  4, 6 of 60: the Spire set has not moved the difficulty the test player sees.
+- Test: `pokespire_spire_test.mjs`, 355 checks.
+
+### What S5 leaves undone (all five batches)
+- **The checklist was written from memory** and never checked against a written source. A wrong row means a card that
+  answers the wrong thing. The file is `tools/pokespire/spire_map.json`.
+- **Nobody has played with these cards.** Each does what its words say in a test; whether any of them is fun, too strong
+  or useless is unknown. S7 is where that is measured.
+- **A card cannot explain charges, stances, Mantra, Surge, Tracked, Ward, Intangible or Plating.** There is no help page.
+- **About 50 cards upgrade only by "also draw a card"**, the rule's last resort.
+- **Powers have no upgraded form** (56 Trainer cards).
+- **Enemies never use the Spire set.**
+- **The simple test player answers every "pick a card" with the first card.**
+- **No new card has been looked at on the page**, beyond the cards made for the S4 page test.
