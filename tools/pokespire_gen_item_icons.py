@@ -279,7 +279,66 @@ def gemstone(body, light):
     return finish(im)
 
 
+def cape(body, trim, clasp='#f8cc48'):
+    im, d = canvas()
+    d.polygon([(7, 4), (16, 4), (20, 20), (12, 22), (3, 20)], fill=rgb(body))
+    d.line([(7, 4), (16, 4)], fill=rgb(trim))
+    d.line([(4, 19), (12, 21), (19, 19)], fill=rgb(trim))
+    d.line([(10, 8), (9, 18)], fill=rgb(trim))
+    d.rectangle([11, 4, 12, 5], fill=rgb(clasp))
+    return finish(im)
+
+
+def apron():
+    im, d = canvas()
+    d.line([(8, 3), (8, 7)], fill=rgb('#8088a0'))
+    d.line([(15, 3), (15, 7)], fill=rgb('#8088a0'))
+    d.rounded_rectangle([6, 7, 17, 20], radius=2, fill=rgb('#a8b0c8'))
+    d.line([(8, 9), (15, 9)], fill=rgb('#e0e6f4'))
+    d.rectangle([9, 13, 14, 16], fill=rgb('#7880a0'))
+    d.point([(7, 12), (16, 12), (7, 18), (16, 18)], fill=rgb('#e0e6f4'))
+    return finish(im)
+
+
+def poncho():
+    im, d = canvas()
+    d.polygon([(12, 3), (21, 17), (12, 21), (2, 17)], fill=rgb('#e8c840'))
+    d.ellipse([9, 3, 14, 8], fill=rgb('#b89020'))
+    d.line([(6, 15), (12, 18), (17, 15)], fill=rgb('#fff0a0'))
+    d.point([(8, 11), (9, 10)], fill=rgb('#fff0a0'))
+    return finish(im)
+
+
+def big_balloon():
+    im, d = canvas()
+    d.ellipse([4, 1, 19, 14], fill=rgb('#f09030'))
+    d.line([(8, 3), (7, 11)], fill=rgb('#f8d060'))
+    d.line([(15, 3), (16, 11)], fill=rgb('#f8d060'))
+    d.point([(7, 4), (8, 3)], fill=rgb('#fff0c0'))
+    d.line([(8, 14), (10, 18)], fill=rgb('#c8ccd8'))
+    d.line([(15, 14), (13, 18)], fill=rgb('#c8ccd8'))
+    d.rectangle([9, 18, 14, 21], fill=rgb('#a07040'))
+    return finish(im)
+
+
+def boat():
+    im, d = canvas()
+    d.rounded_rectangle([2, 10, 21, 18], radius=4, fill=rgb('#f0b030'))
+    d.rounded_rectangle([6, 12, 17, 16], radius=2, fill=rgb('#7a5a30'))
+    d.line([(5, 11), (18, 11)], fill=rgb('#fff0a0'))
+    d.line([(9, 6), (4, 10)], fill=rgb('#a07040'))
+    d.rectangle([9, 4, 11, 6], fill=rgb('#a07040'))
+    return finish(im)
+
+
 DRAWN = {
+    'inflatableboat': boat,
+    'giantcape': lambda: cape('#7848b8', '#c8a8f0'),
+    'leafcape': lambda: cape('#48a048', '#b0e890', clasp='#a07040'),
+    'elegantcape': lambda: cape('#c83858', '#f8c0d0'),
+    'steelapron': apron,
+    'protectiveponcho': poncho,
+    'bigairballoon': big_balloon,
     'rescuescarf': lambda: scarf('#f08030', '#f8b860'),
     'luckymittens': lambda: mitten('#f090b0', '#f8f0f0'),
     'futureboosterenergycapsule': lambda: capsule('#58a8f0', '#e8f0f8', '#3060a8'),

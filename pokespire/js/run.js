@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 13;   // (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 14;   // (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -358,6 +358,7 @@ function startCombat(R, type, level) {
 	if (R.rev >= 12 && R.trained > 0) relics.push({ id: 'trained', name: 'Trained', passive: [], triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: R.trained }] }] });
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
+	if (R.rev >= 14 && R.weakFoes > 0) { R.weakFoes--; for (const u of R.combat.units) if (u.side === 'foe') u.hp = 1; }   // (S6)
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
 	R.stats.fights++;
@@ -414,7 +415,7 @@ function cardOffer(R, n, bias) {
 			// (S5: sometimes a Trainer card, sometimes a new attack of this Pokemon's type; otherwise one of its own moves)
 			const roll = rnd(R), what = roll < SPIRE.trainer ? 'trainer' : roll < SPIRE.trainer + SPIRE.attack ? 'attack' : null;
 			const types = (SPECIES[m.species] || { t: [] }).t;
-			const pool = !what ? [] : SPIRE_OFFERED.filter((c) => (c.since || 5) <= R.rev && (what === 'trainer' ? !!c.trainer : !c.trainer && types.includes(c.type)) && !out.some((o) => o.id === c.id)).map((c) => ({ id: c.id, w: SPIRE_ODDS[c.r] || 1 }));
+			const pool = !what ? [] : SPIRE_OFFERED.filter((c) => (c.since || 5) <= R.rev && (what === 'trainer' ? !!c.trainer : !c.trainer && (types.includes(c.type) || (R.rev >= 14 && !!fx(R, 'anyType')))) && !out.some((o) => o.id === c.id)).map((c) => ({ id: c.id, w: (SPIRE_ODDS[c.r] || 1) * (c.r === 'R' && R.rev >= 14 ? fx(R, 'rareMult') || 1 : 1) }));
 			if (pool.length) { out.push({ id: weighted(R, pool).id, m: mi }); continue; }
 		}
 		const w = moveWeights(m.species, m.level).map((x) => ({ ...x, w: x.w * (bias ? (1 + CARD.get(x.id).cost) ** bias : 1) }))
@@ -470,6 +471,7 @@ function endCombat(R) {
 	R.stats.wins++;
 	if (type === 'e4') R.stats.e4 = (R.stats.e4 || 0) + 1;   // (stars: 10 an Elite Four member, pokespire/js/record.js)
 	for (const i of R.inCombat) levelUp(R, R.team[i], 0, !!fx(R, 'faintedLevel'));
+	{ const hp = R.rev >= 14 ? fx(R, 'winMaxHp') : 0; if (hp) for (const m of R.team) { m.maxHp += hp; m.bonusHp = (m.bonusHp || 0) + hp; if (m.hp > 0) m.hp += hp; } }
 	const every = R.rev >= 13 && fx(R, 'noBerries') ? 0 : R.rev >= 11 && fx(R, 'berryEachWin') ? 1 : fx(R, 'itemfinder');
 	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }
 	if (type === 'champion') { R.combat = null; R.phase = 'won'; R.badges++; say(R, `You beat Champion ${R.region.champion}! You are the Champion of ${R.region.name}.`); return; }
@@ -484,6 +486,7 @@ function endCombat(R) {
 // ---------------------------------------------------------------- events (Pokespire's own)
 export const EVENTS = {
 	tutor: { text: 'A Move Tutor offers to teach one of your Pokémon a move.' },
+	stranger: { text: 'A stranger by the road holds out something odd.', since: 14 },   // (S6: the only way to the event key items)
 	daycare: { text: 'The Day Care couple offer to train one of your Pokémon: it gains 2 levels.' },
 	berrytree: { text: 'A berry tree, heavy with fruit.' },
 	hotspring: { text: 'A hot spring steams by the path.' },
@@ -492,10 +495,13 @@ export const EVENTS = {
 	rarecandy: { text: 'A Rare Candy lies on the path.' },
 };
 function makeEvent(R) {
-	const id = pick(R, Object.keys(EVENTS).sort().filter((e) => !(R.rev >= 10 && e === 'ambush' && fx(R, 'noAmbush'))));
+	const id = pick(R, Object.keys(EVENTS).sort().filter((e) => (EVENTS[e].since || 0) <= R.rev && !(e === 'stranger' && !eventKeys(R).length) && !(R.rev >= 10 && e === 'ambush' && fx(R, 'noAmbush'))));
 	const opts = [];
 	const team = R.team.map((m, i) => [m, i]).filter(([m]) => m.hp > 0);
-	if (id === 'tutor') {
+	if (id === 'stranger') {
+		const left = eventKeys(R), k = left[ri(R, left.length)];
+		opts.push({ label: `Take the ${KEY.get(k).name}: ${KEY.get(k).text}`, do: 'key', key: k });
+	} else if (id === 'tutor') {
 		const [m, i] = pick(R, team) || [R.team[0], 0];
 		const pool = otherMoves(m.species).filter((x) => CARD.has(x));
 		for (const x of shuffle(R, pool.slice()).slice(0, 3)) opts.push({ label: `Teach ${m.name} ${CARD.get(x).name}`, do: 'learn', m: i, card: x });
@@ -520,12 +526,15 @@ function makeEvent(R) {
 	return { event: id, text: EVENTS[id].text, options: opts };
 }
 
+const eventKeys = (R) => SPIRE_KEYS.filter((k) => k.tier === 'event' && k.since <= R.rev && !hasRelic(R, k.id)).map((k) => k.id);
 function makeShop(R) {
 	const m = fx(R, 'shopMult') || 1, p = (n) => Math.round(n * m);
 	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: p(PRICE.card[R.rev >= 5 ? priceTier(c.id) : CARD.get(c.id).cost]) }));
 	const items = [0, 1, 2].map(() => itemDrop(R, { common: 5, uncommon: 3, rare: 1 })).map((id) => ({ kind: 'item', id, price: p(ITEMS.find((x) => x.id === id).price) }));
 	const k = newKey(R);
 	const keys = k ? [{ kind: 'key', id: k, price: p(KEY.get(k).price) }] : [];
+	// (S6, rules 14: and one key item that only a Mart sells)
+	if (R.rev >= 14) { const own = SPIRE_KEYS.filter((x) => x.tier === 'shop' && x.since <= R.rev && !hasRelic(R, x.id)); if (own.length) { const x = own[ri(R, own.length)]; keys.push({ kind: 'key', id: x.id, price: p(x.price) }); } }
 	return { shop: { stock: [...cards, ...items, ...keys].map((x) => ({ ...x, sold: false })), removeUsed: false, removePrice: R.rev >= 10 && fx(R, 'removePrice') ? fx(R, 'removePrice') : p(PRICE.remove + PRICE.removeStep * R.removals) } };
 }
 
@@ -538,6 +547,7 @@ function enter(R, n) {
 		const bank = fx(R, 'bank'); if (bank && !R.bankSpent) R.money += bank;
 		if (n.type === 'rest') { const e = fx(R, 'afterRestEnergy'); if (e) R.restBoost = e; const dh = R.rev >= 11 ? fx(R, 'restDeckHeal') : 0; if (dh) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + dh * Math.floor(m.deck.length / 5)); }
 		if (n.type === 'shop') { const h = fx(R, 'shopHeal'); if (h) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + h); }
+		if (n.type === 'event' && R.rev >= 14) R.money += fx(R, 'eventGold') || 0;
 		if (n.type === 'event') { R.eventsSeen = (R.eventsSeen || 0) + 1; const every = fx(R, 'eventTreasure'); if (every && R.eventsSeen % every === 0) { const money = between(R, MONEY.treasure); R.money += money; say(R, `There was treasure by the road: $${money}.`); } }
 	}
 	const L = levelAt(R.act, n.r, R);
@@ -551,6 +561,7 @@ function enter(R, n) {
 			const money = between(R, MONEY.treasure);
 			R.money += money;
 			if (R.rev >= 13 && fx(R, 'chestCurse')) addCurse(R, ri(R, R.team.length), pick(R, CURSES()));   // (S6)
+			if (R.rev >= 14 && R.emptyChests > 0) { R.emptyChests--; say(R, 'The treasure was empty.'); R.pending = { reward: { money, cards: [], item: null, key: null, catch: [], took: true, tookItem: false, tookKey: false } }; return; }
 			const key = newKey(R);
 			if (R.rev >= 11 && R.doubleChests > 0 && key) { R.doubleChests--; gainKey(R, key); R.pending = { reward: { money, cards: [], item: null, key: newKey(R), catch: [], took: true, tookItem: false, tookKey: false } }; return; }   // (S6: this treasure holds two; the first is taken at once)
 			R.pending = { reward: { money, cards: [], item: key ? null : itemDrop(R, { common: 4, uncommon: 4, rare: 2 }, true), key, catch: [], took: true, tookItem: false, tookKey: false } };
@@ -642,6 +653,14 @@ function gainKey(R, id) {
 	if (g && g.curseWards) R.curseWards = (R.curseWards || 0) + g.curseWards;
 	if (g && g.doubleChests) R.doubleChests = (R.doubleChests || 0) + g.doubleChests;
 	if (g && g.money) R.money += g.money;
+	// (rules 14, the Mart's and the events' key items)
+	if (g && g.berries) for (let i = 0; i < g.berries; i++) R.bag.push(pick(R, ITEMS.filter((it) => it.berry)).id);
+	if (g && g.copyCard) { const can = R.team.flatMap((m, mi) => m.deck.filter((cid) => !stuck(R, cid) && (CARD.get(cid) || {}).kind !== 'curse').map((cid) => [mi, cid])); if (can.length) { const [mi, cid] = can[ri(R, can.length)]; R.team[mi].deck.push(cid); say(R, `${R.team[mi].name} has another ${CARD.get(cid).name}.`); } }
+	if (g && g.healAll) for (const m of R.team) if (m.hp > 0) m.hp = m.maxHp;
+	if (g && g.cards) for (const c of cardOffer(R, g.cards, 1)) R.team[c.m].deck.push(learned(R, c.id));
+	if (g && g.curse) addCurse(R, ri(R, R.team.length), pick(R, CURSES()));
+	if (g && g.emptyChests) R.emptyChests = (R.emptyChests || 0) + g.emptyChests;
+	if (g && g.weakFoes) R.weakFoes = (R.weakFoes || 0) + g.weakFoes;
 	// (rules 13, the boss key items)
 	const anyCards = () => R.team.flatMap((m, mi) => m.deck.map((cid, k) => (stuck(R, cid) ? null : [mi, k])).filter(Boolean));
 	if (g && g.transform) for (let i = 0; i < g.transform; i++) { const can = anyCards(); if (!can.length) break; const [mi, k] = can[ri(R, can.length)], m = R.team[mi], to = otherMove(R, m); if (!to) continue; lostCard(R, m, m.deck[k]); m.deck[k] = canUpgrade(to) ? upKey(to) : to; }
@@ -674,6 +693,11 @@ function toMap(R) {
 export function actRun(R0, a) {
 	const R = actRun0(R0, a);
 	if (R.rev >= 13 && R.money > R0.money && fx(R, 'noMoney')) R.money = R0.money;   // (S6: a key item that lets no Poke Dollars in)
+	if (R.rev >= 14) {
+		// (a key item that lets no healing in: outside a fight too. A Pokemon whose max HP grew keeps what it gained.)
+		if (fx(R, 'noHeal') && R.team.length === R0.team.length) R.team.forEach((m, i) => { const was = R0.team[i]; if (was.species === m.species && was.level === m.level && m.maxHp === was.maxHp && m.hp > was.hp && !R.combat) m.hp = was.hp; });
+		const gh = R.money > R0.money ? fx(R, 'goldHeal') : 0; if (gh) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + gh);
+	}
 	return R;
 }
 function actRun0(R0, a) {
@@ -765,9 +789,15 @@ function actRun0(R0, a) {
 			if (o.do === 'learn') R.team[o.m].deck.push(o.card);
 			else if (o.do === 'levels') for (let k = 0; k < o.n; k++) { const m = R.team[o.m]; const L = m.level; levelUp(R, m, 3); if (m.level === L) break; }
 			else if (o.do === 'items') { R.bag.push(...o.items); if (o.hurt && lead) lead.hp = Math.max(1, lead.hp - o.hurt); }
-			else if (o.do === 'heal') for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * o.pct));
+			else if (o.do === 'heal') { for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * o.pct)); }
+			// BUG FIXED (2026-12-15, from rules 14): the three choices below never did anything. The line above had no braces,
+			// so these `else`s belonged to its inner `if (m.hp > 0)` and were only ever looked at for a choice that heals.
+			// "Give it back: they pay you $40" paid nothing, "Sneak past" cost no HP and "Look" started no fight. A run of
+			// older rules keeps that, so that its record still plays to the same end.
+			else if (R.rev < 14) { /* (nothing, as it was) */ }
 			else if (o.do === 'hurt') { if (lead) lead.hp = Math.max(1, lead.hp - o.n); }
 			else if (o.do === 'money') R.money += o.n;
+			else if (o.do === 'key') gainKey(R, o.key);
 			else if (o.do === 'fight') { R.node = { type: 'ambush' }; startCombat(R, 'ambush', levelAt(R.act, R.floor, R)); return R; }
 			toMap(R);
 			return R;
