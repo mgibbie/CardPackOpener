@@ -914,6 +914,8 @@ function rewardScreen(main, v, L) {
 		const row = h('div', 'ps-offer');
 		rw.cards.forEach((c, i) => row.appendChild(cardBtn(c.id, () => act({ t: 'take', i }), { disabled: !has(L, { t: 'take', i }), foot: 'for ' + esc((v.team[c.m] || {}).name || ''), cls: 'b-take' })));
 		main.appendChild(row);
+		// (S6: with the key item for it, the cards may be given up for max HP)
+		if (has(L, { t: 'hpForCard' })) main.appendChild(btn('Give up the cards: each Pokémon gains max HP instead', 'blue wide b-hpforcard', () => act({ t: 'hpForCard' })));
 	}
 	const acts = h('div', 'ps-acts');
 	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));

@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 10;   // (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 11;   // (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -334,11 +334,18 @@ function newKey(R) {
 	}
 	const left = KEY_ITEMS.filter((k) => !hasRelic(R, k.id)); return left.length ? pick(R, left).id : null;
 }
+/** S6: the card as a Pokemon learns it: upgraded, if a key item says cards of its kind are (rules 11). */
+function learned(R, id) {
+	const c = CARD.get(id);
+	if (R.rev < 11 || !c || !canUpgrade(id)) return id;
+	return fx(R, c.kind === 'attack' ? 'upgradeAttack' : c.kind === 'skill' ? 'upgradeSkill' : c.kind === 'power' ? 'upgradePower' : 'none') ? upKey(id) : id;
+}
 /** S6: give a Pokemon a curse (unless something turns it away). Returns whether it took. */
 export function addCurse(R, mi, id) {
 	const m = R.team[mi]; if (!m || !CARD.has(id)) return false;
 	if (R.curseWards > 0) { R.curseWards--; say(R, 'A curse was turned away.'); return false; }
 	m.deck.push(id); say(R, `${m.name} is cursed: ${CARD.get(id).name}.`);
+	{ const hp = R.rev >= 11 ? fx(R, 'curseMaxHp') : 0; if (hp) { m.maxHp += hp; m.bonusHp = (m.bonusHp || 0) + hp; if (m.hp > 0) m.hp += hp; } }
 	return true;
 }
 function startCombat(R, type, level) {
@@ -347,7 +354,7 @@ function startCombat(R, type, level) {
 	const relics = relicCards(R);
 	// (S6: energy saved up at a Pokemon Center for the next fight)
 	if (R.rev >= 10 && R.restBoost > 0) { relics.push({ id: 'restboost', name: 'Rested', passive: [], triggers: [{ on: 'turnStart', if: { turn: 1 }, fx: [{ op: 'energy', n: R.restBoost }] }] }); R.restBoost = 0; }
-	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}) }; });
+	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
@@ -450,7 +457,7 @@ function endCombat(R) {
 	R.stats.wins++;
 	if (type === 'e4') R.stats.e4 = (R.stats.e4 || 0) + 1;   // (stars: 10 an Elite Four member, pokespire/js/record.js)
 	for (const i of R.inCombat) levelUp(R, R.team[i], 0, !!fx(R, 'faintedLevel'));
-	const every = fx(R, 'itemfinder');
+	const every = R.rev >= 11 && fx(R, 'berryEachWin') ? 1 : fx(R, 'itemfinder');
 	if (every && R.stats.wins % every === 0) { const b = pick(R, ITEMS.filter((it) => it.berry)).id; R.bag.push(b); say(R, `The Itemfinder found a ${ITEMS.find((x) => x.id === b).name}.`); }
 	if (type === 'champion') { R.combat = null; R.phase = 'won'; R.badges++; say(R, `You beat Champion ${R.region.champion}! You are the Champion of ${R.region.name}.`); return; }
 	if (type === 'gym') { R.badges++; const b = badgeOf(R.region.gyms[R.act].type); if (R.campaign && BADGES[R.campaign] && BADGES[R.campaign][R.act]) b.name = BADGES[R.campaign][R.act];   // (a canon region's own badge: the Boulder Badge)
@@ -516,7 +523,7 @@ function enter(R, n) {
 	if (R.rev >= 10) {
 		// (S6: what key items do on the road)
 		const bank = fx(R, 'bank'); if (bank && !R.bankSpent) R.money += bank;
-		if (n.type === 'rest') { const e = fx(R, 'afterRestEnergy'); if (e) R.restBoost = e; }
+		if (n.type === 'rest') { const e = fx(R, 'afterRestEnergy'); if (e) R.restBoost = e; const dh = R.rev >= 11 ? fx(R, 'restDeckHeal') : 0; if (dh) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + dh * Math.floor(m.deck.length / 5)); }
 		if (n.type === 'shop') { const h = fx(R, 'shopHeal'); if (h) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + h); }
 		if (n.type === 'event') { R.eventsSeen = (R.eventsSeen || 0) + 1; const every = fx(R, 'eventTreasure'); if (every && R.eventsSeen % every === 0) { const money = between(R, MONEY.treasure); R.money += money; say(R, `There was treasure by the road: $${money}.`); } }
 	}
@@ -531,6 +538,7 @@ function enter(R, n) {
 			const money = between(R, MONEY.treasure);
 			R.money += money;
 			const key = newKey(R);
+			if (R.rev >= 11 && R.doubleChests > 0 && key) { R.doubleChests--; gainKey(R, key); R.pending = { reward: { money, cards: [], item: null, key: newKey(R), catch: [], took: true, tookItem: false, tookKey: false } }; return; }   // (S6: this treasure holds two; the first is taken at once)
 			R.pending = { reward: { money, cards: [], item: key ? null : itemDrop(R, { common: 4, uncommon: 4, rare: 2 }), key, catch: [], took: true, tookItem: false, tookKey: false } };
 			return;
 		}
@@ -563,6 +571,7 @@ export function legalRun(R) {
 		case 'combat': return legal(R.combat).map((a) => ({ t: 'fight', a }));
 		case 'reward': {
 			const rw = P.reward, out = [];
+			if (!rw.took && R.rev >= 11 && rw.cards.length && fx(R, 'hpForCard')) out.push({ t: 'hpForCard' });
 			if (!rw.took) { rw.cards.forEach((_, i) => out.push({ t: 'take', i })); rw.catch.forEach((_, i) => releases(R).forEach((rel) => out.push({ t: 'catch', i, ...(rel != null ? { release: rel } : {}) }))); }
 			if (rw.item && !rw.tookItem) out.push({ t: 'takeItem' });
 			if (rw.key && !rw.tookKey) out.push({ t: 'takeKey' });
@@ -612,6 +621,9 @@ function gainKey(R, id) {
 	const g = R.rev >= 10 ? KEY.get(id).gain : null;
 	if (g && g.maxHp) for (const m of R.team) { m.maxHp += g.maxHp; m.bonusHp = (m.bonusHp || 0) + g.maxHp; if (m.hp > 0) m.hp += g.maxHp; }
 	if (g && g.curseWards) R.curseWards = (R.curseWards || 0) + g.curseWards;
+	if (g && g.doubleChests) R.doubleChests = (R.doubleChests || 0) + g.doubleChests;
+	// (a card kept ready: a random card of that kind, of a random Pokemon that has one)
+	if (g && g.bottle) { const can = R.team.flatMap((m, mi) => [...new Set(m.deck)].filter((cid) => (CARD.get(cid) || {}).kind === g.bottle && !(m.bottled || []).includes(cid)).map((cid) => [mi, cid])); if (can.length) { const [mi, cid] = can[ri(R, can.length)]; R.team[mi].bottled = [...(R.team[mi].bottled || []), cid]; say(R, `${R.team[mi].name} keeps ${CARD.get(cid).name} ready.`); } }
 	if (g && g.upgrade) for (let i = 0; i < g.upgrade.n; i++) { const can = R.team.flatMap((m, mi) => m.deck.map((cid, k) => (canUpgrade(cid) && CARD.get(cid).kind === g.upgrade.kind ? [mi, k] : null)).filter(Boolean)); if (!can.length) break; const [mi, k] = can[ri(R, can.length)]; say(R, `${R.team[mi].name}'s ${CARD.get(R.team[mi].deck[k]).name} was upgraded.`); R.team[mi].deck[k] = upKey(R.team[mi].deck[k]); }
 }
 function toMap(R) {
@@ -665,7 +677,8 @@ export function actRun(R0, a) {
 		}
 		case 'reward': {
 			const rw = P.reward;
-			if (a.t === 'take') { const c = !rw.took && rw.cards[a.i]; if (!c) throw new Error('no such card'); R.team[c.m].deck.push(c.id); rw.took = true; if (R.rev >= 10) R.money += fx(R, 'cardGold') || 0; say(R, `${R.team[c.m].name} learned ${CARD.get(c.id).name}.`); return R; }
+			if (a.t === 'hpForCard') { const hp = R.rev >= 11 && !rw.took && rw.cards.length ? fx(R, 'hpForCard') : 0; if (!hp) throw new Error('no cards to give up'); for (const m of R.team) { m.maxHp += hp; m.bonusHp = (m.bonusHp || 0) + hp; if (m.hp > 0) m.hp += hp; } rw.took = true; say(R, `The cards were given up: each Pokémon gained ${hp} max HP.`); return R; }
+			if (a.t === 'take') { const c = !rw.took && rw.cards[a.i]; if (!c) throw new Error('no such card'); R.team[c.m].deck.push(learned(R, c.id)); rw.took = true; if (R.rev >= 10) R.money += fx(R, 'cardGold') || 0; say(R, `${R.team[c.m].name} learned ${CARD.get(c.id).name}.`); return R; }
 			if (a.t === 'catch') { const w = !rw.took && rw.catch[a.i]; if (!w) throw new Error('nothing to catch'); catchOne(R, w.species, w.level, a.release); rw.took = true; return R; }
 			if (a.t === 'takeKey') { if (!rw.key || rw.tookKey) throw new Error('no key item'); gainKey(R, rw.key); rw.tookKey = true; return R; }
 			if (a.t === 'takeItem') { if (!rw.item || rw.tookItem) throw new Error('no item'); R.bag.push(rw.item); rw.tookItem = true; return R; }
@@ -689,7 +702,7 @@ export function actRun(R0, a) {
 				if (!x || x.sold || R.money < x.price) throw new Error('can\'t buy that');
 				R.money -= x.price; x.sold = true;
 				if (R.rev >= 10) { R.bankSpent = true; if (x.kind === 'card') R.money += fx(R, 'cardGold') || 0; }
-				if (x.kind === 'card') R.team[x.m].deck.push(x.id); else if (x.kind === 'key') gainKey(R, x.id); else R.bag.push(x.id);
+				if (x.kind === 'card') R.team[x.m].deck.push(learned(R, x.id)); else if (x.kind === 'key') gainKey(R, x.id); else R.bag.push(x.id);
 				return R;
 			}
 			if (a.t === 'remove') {
