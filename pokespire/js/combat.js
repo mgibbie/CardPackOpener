@@ -633,6 +633,7 @@ export function cantPlay(S, u, inst, free) {
 	const c = CARD.get(inst.id);
 	if (!c) return 'unknown card';
 	if (u.fainted || u.gone) return 'fainted';
+	if (u.side === 'you') { const lim = mods(S, u, 'cardLimit'); if (lim.length && (u.t.played || 0) >= Math.min(...lim.map((p) => p.n))) return 'card limit'; }   // (S6: no more cards this turn)
 	if (c.unplayable && !(c.kind === 'curse' && u.side === 'you' && hasMod(S, u, 'playCurses'))) return 'unplayable';
 	if (u.c.done > 0 && u.side === 'you') return 'its turn is over';   // (S5: a card that ends the Pokemon's turn)
 	if (c.playIf && c.playIf.soleAttack && u.side === 'you' && u.hand.some((x) => x.k !== inst.k && (CARD.get(x.id) || {}).kind === 'attack')) return 'only as the one Attack in hand';
@@ -1045,6 +1046,9 @@ export const IFS = {
 	bossFight: (S, c, v) => (S.kind === 'boss') === v,
 	hpAtMost: (S, c, v) => c.u.hp / c.u.maxHp <= v,
 	hurtLastTurn: (S, c, v) => !!c.u.hurtLast === v,
+	firstDiscard: (S, c, v) => ((c.u.t.discarded || 0) === 1) === v,
+	emptySlot: (S, c, v) => ((c.u.charges || []).length < c.u.slots) === v,
+	stanceFrom: (S, c, v) => (c.from || 'none') === v,
 	noKindInHand: (S, c, v) => !c.u.hand.some((x) => (CARD.get(x.id) || {}).kind === v),
 	playedMod: (S, c, v) => (c.u.t.played || 0) > 0 && (c.u.t.played || 0) % v === 0,
 	noHpLost: (S, c, v) => (c.u.hp >= c.u.hpAtTurn) === v,
@@ -1109,7 +1113,7 @@ function drawCards(S, u, n) {
 		const x = u.draw.shift();
 		if (!x) break;
 		delete x.cc;
-		if (u.c.confusion > 0) x.cc = ri(S, 4);
+		if (u.c.confusion > 0 || hasMod(S, u, 'randomCosts')) x.cc = ri(S, 4);
 		u.hand.push(x);
 		hook(S, u, x, 'drawn');
 		fire(S, u, 'draw', { card: CARD.get(x.id), inst: x });
@@ -1332,6 +1336,7 @@ export const OPS = {
 		if (ctx.card && ctx.card.kind !== 'attack' && ctx.card.kind !== 'trigger' && !ctx.targets.some((t) => enemies(ctx.u, t))) return;
 		const o = { leaveOne: hasOp(ctx.card || {}, 'leaveOne'), strMult: f.strMult };
 		if (ctx.card && ctx.card.kind === 'attack' && ctx.u.c.vigor > 0) f = { ...f, n: f.n + ctx.u.c.vigor };
+		if (ctx.card && ctx.card.kind === 'attack' && ctx.card.cost === 0) { const plus = mods(S, ctx.u, 'zeroPlus').reduce((x, p) => x + (p.n || 0), 0); if (plus) f = { ...f, n: f.n + plus }; }
 		if (ctx.card && isBasicAttack(ctx.card)) { const plus = mods(S, ctx.u, 'basicPlus').reduce((x, p) => x + (p.n || 0), 0); if (plus) f = { ...f, n: f.n + plus }; }
 		if (ctx.card && ctx.card.set === 'spire') { const plus = mods(S, ctx.u, 'dmgPlusCard').filter((p) => p.id === ctx.card.id).reduce((x, p) => x + (p.n || 0), 0); if (plus) f = { ...f, n: f.n + plus }; }
 		const bonus = (ctx.card && ctx.card.fx || []).filter((b) => BONUS[b.op]);
@@ -1618,6 +1623,7 @@ export const MODS = new Set(['absorb', 'berryAt', 'berryMult', 'blockDmgMult', '
 // ---------------------------------------------------------------- what a page shows
 /** The state as a page shows it: each Pokemon (HP, Block, conditions, item), your hands with costs, the enemies' intents. */
 export function view(S) {
+	const blind = S.units.some((u) => u.side === 'you' && !u.fainted && !u.gone && hasMod(S, u, 'hideIntents'));   // (S6: a key item that hides what the enemies intend)
 	const unit = (u) => ({
 		uid: u.uid, side: u.side, name: u.name, species: u.species, types: u.types, hp: u.hp, maxHp: u.maxHp, block: u.block,
 		conds: Object.fromEntries(Object.entries(u.c).filter(([k, v]) => typeof v === 'number' && v !== 0 && !k.endsWith('Id'))),
@@ -1625,7 +1631,7 @@ export function view(S) {
 		draw: u.draw.length, discard: u.discard.length, exhaust: u.exhaust.length,
 		charges: (u.charges || []).map((ch) => ({ t: ch.t, v: ch.v })), slots: u.slots == null ? SLOTS : u.slots, stance: u.stance || null,
 		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, k: x.k, cost: costOf(S, u, x), ...(CARD.get(x.id) && CARD.get(x.id).cost === 'X' && x.cc == null ? { x: true } : {}), why: S.phase !== 'player' ? 'not your turn' : S.pending ? 'pick a card first' : cantPlay(S, u, x) })) : undefined,
-		intent: u.intent ? intentView(S, u) : null,
+		intent: u.intent ? (blind ? { id: null, was: u.intent.id, name: '???', kind: 'hidden', target: null, hidden: true, asleep: u.intent.asleep || u.c.sleep > 0, frozen: u.c.freeze > 0 } : intentView(S, u)) : null,
 	});
 	return { phase: S.phase, round: S.round, kind: S.kind, field: S.field, units: S.units.map(unit), offer: S.offer, reward: S.reward, log: S.log.slice(-8), pending: pendingView(S) };
 }

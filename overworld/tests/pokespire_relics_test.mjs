@@ -36,9 +36,9 @@ const norm = (s) => String(s).toLowerCase().replace(/é/g, 'e').replace(/[^a-z0-
 // ================================================================= the checklist
 const MAP = JSON.parse(fs.readFileSync(path.join(HERE, '../../tools/pokespire/spire_relics.json'), 'utf8')).rows;
 /** The tiers that are finished: none of their rows may be unanswered. (A batch adds its tier here.) */
-const DONE = ['starter', 'common', 'uncommon', 'rare'];
+const DONE = ['starter', 'common', 'uncommon', 'rare', 'boss'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 69;
+const TODO_AT_MOST = 39;
 const byTier = {}; for (const r of MAP) byTier[r[0]] = (byTier[r[0]] || 0) + 1;
 A(MAP.length === 180 && same(byTier, { starter: 4, common: 36, uncommon: 36, rare: 34, boss: 30, shop: 20, event: 20 }), 'the checklist has a row for each of that game\'s 180 relics: 4 a character begins with, 36 common, 36 uncommon, 34 rare, 30 from bosses, 20 from the shop, 20 from events', byTier);
 A(MAP.every((r) => r.length === 5 && typeof r[1] === 'string' && ['', 'red', 'green', 'blue', 'purple'].includes(r[2]) && r[3].length > 8 && (r[4] === null || /^(key|item):[a-z0-9]+$/.test(r[4]))) && new Set(MAP.map((r) => r[1])).size === 180, 'every row is whole: its tier, name, whose it is, what it does, and its answer or none yet');
@@ -55,7 +55,7 @@ A(MAP.filter((r) => r[4] && !SPIRE_KEYS.some((k) => 'key:' + k.id === r[4])).len
 const bagSrc = fs.readFileSync(path.join(HERE, '../bag.js'), 'utf8');
 const gameItem = new Set([...bagSrc.slice(bagSrc.indexOf('export const ITEMS = {')).matchAll(/^\t[a-z0-9_]+:\s*\{\s*name:\s*'([^']+)'/gm)].map((m) => norm(m[1])));
 const pocketTool = new Set(POCKET.filter((c) => c.kind === 'tool').map((c) => norm(c.name)));
-A(SPIRE_KEYS.filter((k) => k.since === 10).length === 33 && new Set(SPIRE_KEYS.map((k) => k.id)).size === SPIRE_KEYS.length && SPIRE_KEYS.every((k) => k.kind === 'key' && [10, 11, 12].includes(k.since) && k.text && k.price >= 180 && ['common', 'uncommon', 'rare', 'boss', 'shop', 'event'].includes(k.tier)), 'batch 1: 33 Spire relics, key items found from rules 10');
+A(SPIRE_KEYS.filter((k) => k.since === 10).length === 33 && new Set(SPIRE_KEYS.map((k) => k.id)).size === SPIRE_KEYS.length && SPIRE_KEYS.every((k) => k.kind === 'key' && [10, 11, 12, 13].includes(k.since) && k.text && k.price >= 180 && ['common', 'uncommon', 'rare', 'boss', 'shop', 'event'].includes(k.tier)), 'batch 1: 33 Spire relics, key items found from rules 10');
 A(gameItem.size > 300 && SPIRE_KEYS.every((k) => pocketTool.has(norm(k.name)) || gameItem.has(norm(k.name))) && SPIRE_KEYS.filter((k) => pocketTool.has(norm(k.name))).length >= 14, 'each is named after a Tool of Pocket Enhanced or an item of the overworld game', SPIRE_KEYS.filter((k) => !pocketTool.has(norm(k.name)) && !gameItem.has(norm(k.name))).map((k) => k.name));
 const taken = new Set([...SPIRE_CARDS, ...MOVE_CARDS, ...ITEMS, ...KEY_ITEMS].map((x) => norm(x.name))), theirs = new Set(MAP.map((r) => norm(r[1])));
 A(SPIRE_KEYS.every((k) => !taken.has(norm(k.name)) && !theirs.has(norm(k.name))) && new Set(SPIRE_KEYS.map((k) => norm(k.name))).size === SPIRE_KEYS.length, 'none bears a name of that game, or one a card, a move, a held item or another key item already has', SPIRE_KEYS.filter((k) => taken.has(norm(k.name)) || theirs.has(norm(k.name))).map((k) => k.name));
@@ -373,6 +373,99 @@ const arrive = (R, type) => { const Q = JSON.parse(JSON.stringify(R)); const n =
 	A(t12.some((id) => b3.some((k) => k.id === id)) && !t11.some((id) => b3.some((k) => k.id === id)), 'treasure of rules 12 holds rare ones now and then; treasure of rules 11 never does', t12.filter((id) => b3.some((k) => k.id === id)));
 }
 
+// ================================================================= batch 4: the boss relics
+{
+	const T4 = (id, o) => CARD.set(id, { id, name: id, type: 'Normal', kind: 'skill', cost: 0, target: 'self', fx: [], cat: 'Status', tags: [], text: id, ...o });
+	T4('t:zero', {}); T4('t:hit', { kind: 'attack', target: 'enemy', cat: 'Physical', fx: [{ op: 'dmg', n: 6 }] }); T4('t:cost2', { cost: 2 });
+	T4('t:foehit', { kind: 'attack', target: 'enemy', cat: 'Physical', cost: 1, fx: [{ op: 'dmg', n: 6 }] });
+	T4('t:disc', { fx: [{ op: 'choose', from: 'hand', n: 1, random: true, then: 'discard' }] }); T4('t:rage', { fx: [{ op: 'stance', to: 'rage' }] });
+	const K4 = (...ids) => ids.map((id) => KEY.get(id));
+	const fight4 = (deck, relics, o = {}) => newCombat({ seed: o.seed || 7, kind: o.kind || 'normal', rules: Run.RUN_REV, you: [{ ...makeYou('bulbasaur', 10, { deck, hp: o.hp }), ability: null, relics }], foe: [...Array(o.foes || 1)].map((_, i) => ({ ...makeFoe('snorlax', 10, 'normal', 5 + i, { maxHp: o.foeHp || 300 }), ability: null, deck: Array(8).fill(o.foeCard || 't:zero') })) });
+	const y = (S) => view(S).units.find((u) => u.side === 'you'), f = (S, i = 0) => view(S).units.filter((u) => u.side === 'foe')[i];
+	const pl = (S, id, tgt) => { const h = y(S).hand.find((c) => c.id === id); return act(S, legal(S).find((x) => x.t === 'play' && x.h === h.h && (!tgt || x.tgt === tgt))); };
+	const en = (S) => act(S, { t: 'end' });
+	const zeros = Array(14).fill('t:zero');
+	const b4 = SPIRE_KEYS.filter((k) => k.since === 13);
+	A(b4.length === 30 && b4.every((k) => k.tier === 'boss') && !KEY_ODDS.boss, 'batch 4: 30 boss Spire relics, of rules 13, never found on the road');
+	const plain = fight4(zeros, []), e0 = y(plain).energy, h0 = y(plain).hand.length;
+	const plus1 = ['alolacharm', 'redapricorn', 'basementkey', 'moonball', 'blkapricorn', 'galarcharm', 'hisuicharm', 'waterstone', 'eviolite', 'pnkapricorn'];
+	A(plus1.every((id) => y(fight4(zeros, K4(id))).energy === e0 + 1 && y(en(fight4(zeros, K4(id)))).energy === e0 + 1), 'ten of them give 1 more energy each turn (at a price)', plus1.filter((id) => y(fight4(zeros, K4(id))).energy !== e0 + 1));
+	A(f(fight4(zeros, K4('galarcharm'))).conds.strength === 1 && !f(plain).conds.strength, 'Galar Charm: ALL enemies start with 1 Strength');
+	const seen = f(fight4(zeros, [], { foeCard: 't:foehit' })).intent, hid = f(fight4(zeros, K4('hisuicharm'), { foeCard: 't:foehit' })).intent;
+	A(seen.id === 't:foehit' && seen.dmg && hid.hidden === true && hid.id === null && !hid.dmg && hid.name === '???', 'Hisui Charm: what the enemies intend is not shown');
+	A(y(en(fight4(zeros, K4('secretkey')))).hand.length > h0 && y(en(plain)).hand.length === h0, 'Secret Key: the hand is kept at the end of the turn');
+	A(KEY.get('revivalherb').passive.some((p) => p.mod === 'berryMult' && p.x === 2), 'Revival Herb: berries do twice as much');
+	A(y(fight4(zeros, K4('ssticket'), { kind: 'elite' })).energy === e0 + 1 && y(fight4(zeros, K4('ssticket'))).energy === e0, 'S.S. Ticket: 1 more energy each turn against an elite, none in a plain fight');
+	const gb = [1, 2, 3, 4, 5, 6].map((seed) => y(fight4(Array(14).fill('t:cost2'), K4('greatball'), { seed })).hand);
+	A(gb.every((h) => h.length === h0 + 2 && h.every((c) => c.cost >= 0 && c.cost <= 3)) && gb.some((h) => h.some((c) => c.cost !== 2)) && y(fight4(Array(14).fill('t:cost2'), [])).hand.every((c) => c.cost === 2), 'Great Ball: 2 more cards each turn, and every card drawn costs 0 to 3');
+	let S = fight4(zeros, K4('eviolite', 'luckymittens')); for (let i = 0; i < 6; i++) S = pl(S, 't:zero');
+	A(y(S).hand.length >= 1 && y(S).hand.every((c) => c.why === 'card limit') && !legal(S).some((a) => a.t === 'play'), 'Eviolite: after 6 cards in a turn no more can be played');
+	S = en(S);
+	A(legal(S).some((a) => a.t === 'play'), 'the next turn they can again');
+	S = pl(fight4(Array(14).fill('t:hit'), K4('luckyegg'), { foeHp: 6, hp: 20 }), 't:hit', 'f0');
+	A(S.phase === 'won' && S.units[0].hp === 32, 'Lucky Egg: 12 HP at the end of each combat');
+	S = fight4(zeros, K4('pnkapricorn'));
+	A([...S.units[0].draw, ...S.units[0].hand].filter((x) => x.id === 'st-bruise').length === 2, 'Pnk Apricorn: 2 Bruises in the deck at the start of each combat');
+	A(y(en(fight4(zeros, K4('bluapricorn'), { foeCard: 't:foehit' }))).hand.length === h0 + 1, 'Blu Apricorn: a card drawn whenever HP is lost');
+	A(y(fight4(zeros, K4('ylwapricorn'))).hand.length === h0 + 1 && y(en(fight4(zeros, K4('ylwapricorn')))).hand.length === h0 + 1, 'Ylw Apricorn: 1 more card each turn');
+	const zhit = (rel) => { const Q = fight4(Array(14).fill('t:hit'), rel); return 300 - f(pl(Q, 't:hit', 'f0')).hp; };
+	A(zhit([]) === 6 && zhit(K4('jollymint')) === 10, 'Jolly Mint: an Attack that costs 0 deals 4 more (6 > 10)');
+	S = pl(fight4(Array(14).fill('t:disc'), K4('timidmint')), 't:disc'); const t1 = y(S).energy; S = pl(S, 't:disc');
+	A(t1 === e0 + 1 && y(S).energy === e0 + 1, 'Timid Mint: the first discard of a turn gives 1 energy, the second none');
+	S = en(fight4(zeros, K4('diveball', 'liftkey')));
+	A(same(y(S).charges.map((c) => c.t), ['Ice']) && y(S).slots === y(plain).slots + 1, 'Dive Ball: an empty charge slot at the end of the turn: an Ice charge; Lift Key: a charge slot more every second turn');
+	S = fight4(zeros, K4('shoalsalt', 'ultraball'));
+	A(same(y(S).charges.map((c) => c.t), ['Psychic']) && y(S).hand.filter((c) => c.id === 'tr-elixir').length === 3, 'Shoal Salt: a Psychic charge at the start of each combat; Ultra Ball: 3 Elixirs in the first hand');
+	const leave = (rel) => y(pl(fight4(Array(14).fill('t:rage'), [...K4('seaincense'), ...rel]), 't:rage')).energy;
+	A(leave(K4('loveball')) === leave([]) + 1, 'Love Ball: 1 more energy on leaving Calm');
+	for (const k of [...CARD.keys()]) if (/^(t:|h:)/.test(k)) CARD.delete(k);
+
+	// ---- on the road
+	const base = runWith([]), clone = (Q) => JSON.parse(JSON.stringify(Q)), cards = (Q) => Q.team.reduce((n, m) => n + m.deck.length, 0);
+	const weaken = (Q) => { if (Q.combat) for (const u of Q.combat.units) { if (u.side === 'foe' && !u.fainted) { u.hp = 1; u.block = 0; } else if (u.side === 'you' && !u.fainted) u.hp = u.maxHp; } };
+	const winAt = (Q0, type) => { let Q = arrive(Q0, type); const hp = Q.team.map((m) => m.hp); const r = lcg(8); let n = 0; while (Q.phase !== 'reward' && Q.phase !== 'lost' && n < 600) { weaken(Q); Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); n++; } return Q; };
+	// (one of three after a Gym)
+	const G = winAt(clone(base), 'gym'), rw = G.pending.reward;
+	A(G.phase === 'reward' && rw.boss.length === 3 && new Set(rw.boss).size === 3 && rw.boss.every((id) => KEY.get(id).tier === 'boss') && Run.legalRun(G).filter((a) => a.t === 'takeBoss').length === 3, 'after a Gym, three boss key items are offered');
+	const G1 = step(G, { t: 'takeBoss', i: 1 });
+	A(G1.relics.some((x) => x.id === rw.boss[1]) && G1.pending.reward.tookBoss === true && !Run.legalRun(G1).some((a) => a.t === 'takeBoss') && !G1.relics.some((x) => x.id === rw.boss[0]), 'one is taken, and the other two are gone');
+	const old = clone(base); old.rev = 12; const G12 = winAt(old, 'gym');
+	A(G12.phase === 'reward' && !G12.pending.reward.boss && !Run.legalRun(G12).some((a) => a.t === 'takeBoss'), 'a run of rules 12 is offered none');
+	const got = new Set(); for (let i = 0; i < 300; i++) { const Q = clone(base); Q.rng = 1000 + i * 7919; const k = arrive(Q, 'treasure').pending.reward.key; if (k) got.add(k); }
+	A(got.size > 20 && ![...got].some((id) => KEY.get(id).tier === 'boss'), 'no treasure holds one');
+	// (what they do to the run)
+	const gain = (id, Q0 = base) => Run.gainKeyForTest(clone(Q0), id);
+	const am = gain('adamantmint'), changed = am.team.reduce((n, m, i) => n + m.deck.filter((id, k) => id !== base.team[i].deck[k]).length, 0);
+	A(cards(am) === cards(base) && changed >= 1 && changed <= 3, 'Adamant Mint: up to 3 cards become other moves', changed);
+	const E = winAt(Run.gainKeyForTest(clone(base), 'galaricawreath'), 'elite'), En = winAt(clone(base), 'elite');
+	A(E.relics.length === En.relics.length + 2 && E.pending.reward.key && En.pending.reward.key, 'Galarica Wreath: an elite drops 2 key items (one is taken at once, one waits)');
+	A(winAt(gain('alolacharm'), 'fight').pending.reward.cards.length === 1 && winAt(clone(base), 'fight').pending.reward.cards.length === 3, 'Alola Charm: card rewards offer 2 fewer cards');
+	const rp = gain('rainbowpass');
+	A(rp.relics.length === base.relics.length + 4 && rp.team.some((m) => m.deck.some((id) => CARD.get(id).kind === 'curse')), 'Rainbow Pass: a curse and 3 key items');
+	const rest = (id) => Run.legalRun(arrive(gain(id), 'rest')).map((a) => a.t);
+	A(!rest('redapricorn').includes('heal') && rest('redapricorn').includes('upgrade') && rest('blkapricorn').includes('heal') && !rest('blkapricorn').includes('upgrade'), 'Red Apricorn: no resting at a Pokémon Center; Blk Apricorn: no upgrading there');
+	let threw = false; try { step(arrive(gain('redapricorn'), 'rest'), { t: 'heal' }); } catch (e) { threw = true; }
+	const botRest = arrive(gain('redapricorn'), 'rest'); botRest.team.forEach((m) => { m.hp = 1; });
+	A(threw && Run.legalRun(botRest).some((a) => a.t === chooseRun(botRest, Run.legalRun, lcg(3)).t), 'a rest is refused, and the test player does not ask for one');
+	const bk = arrive(gain('basementkey'), 'treasure');
+	A(bk.team.some((m) => m.deck.some((id) => CARD.get(id).kind === 'curse')) && !arrive(clone(base), 'treasure').team.some((m) => m.deck.some((id) => CARD.get(id).kind === 'curse')), 'Basement Key: every treasure comes with a curse');
+	const mb = gain('moonball'), mw = winAt(mb, 'fight'), mn = winAt(clone(base), 'fight');
+	// (a treasure reached by the map, as a player reaches it)
+	const toTreasure = (Q0) => { const Q = clone(Q0); const n = Q.map.rows[0][0]; n.type = 'treasure'; Q.pos = null; return step(Q, { t: 'go', c: n.c }); };
+	A(mw.money === mb.money && mn.money > base.money && toTreasure(mb).money === mb.money && toTreasure(base).money > base.money, 'Moon Ball: no Poké Dollars come in, from a fight or from treasure', [mb.money, mw.money, toTreasure(mb).money]);
+	A(cards(gain('sportball')) === cards(base) - 2, 'Sport Ball: 2 cards are forgotten');
+	const basics = (Q) => Q.team.reduce((n, m) => n + m.deck.filter((id) => { const c = CARD.get(id); return c.cost === 1 && (c.fx || []).length === 1 && ((c.kind === 'attack' && c.fx[0].op === 'dmg' && c.target === 'enemy' && !(c.fx[0].hits > 1)) || (c.kind === 'skill' && c.fx[0].op === 'block')); }).length, 0);
+	const mm = gain('modestmint');
+	A(basics(base) > 0 && basics(mm) < basics(base) && cards(mm) === cards(base), `Modest Mint: the plain 1-cost Attacks and Block cards become other moves (${basics(base)} > ${basics(mm)})`);
+	const ws = winAt(Run.gainKeyForTest(Run.gainKeyForTest(clone(base), 'wailmerpail'), 'waterstone'), 'fight'), wp = winAt(Run.gainKeyForTest(clone(base), 'wailmerpail'), 'fight');
+	A(wp.bag.length === base.bag.length + 1 && ws.bag.length === base.bag.length, 'Water Stone: no more berries are found (not even with the Wailmer Pail)');
+	// BUG FIXED while building this batch: with Water Stone a Mart threw when a berry came up for its stock (the campaign suite caught it)
+	let marts = 0, martErr = null; for (let i = 0; i < 60; i++) { const Q = gain('waterstone'); Q.rng = 500 + i * 7919; try { const M = arrive(Q, 'shop'); if (M.pending.shop.stock.every((x) => x.price > 0)) marts++; } catch (e) { martErr = e.message; } }
+	A(marts === 60 && !martErr, 'with Water Stone a Poké Mart still opens, 60 times of 60', martErr);
+	const dg = gain('devongoods');
+	A(dg.money === base.money + 50 && dg.team.every((m, i) => m.maxHp === base.team[i].maxHp + 5) && dg.bag.length === base.bag.length + 1 && cards(dg) === cards(base) + 1 && dg.team.some((m) => m.deck.some((id) => /\+$/.test(id))), 'Devon Goods: a berry, 50 Poké Dollars, 5 max HP each, a new card and an upgraded card');
+}
+
 // ================================================================= how they are found
 {
 	/** Play a run with the plain player; note each key item found and each elite fight's reward. */
@@ -398,6 +491,9 @@ const arrive = (R, type) => { const Q = JSON.parse(JSON.stringify(R)); const n =
 	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules9_records.json'), 'utf8'));
 	const bad = OLD.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 9 && same(digest(out.R), r.end) && out.R.relics.every((x) => !spire.has(x.id))); });
 	A(OLD.length === 6 && OLD.every((r) => Rec.rulesOf(r.acts) === 9) && bad.length === 0, 'the six runs recorded under rules 9 play to the very same end, with no Spire relic', bad.map((r) => r.seed));
+	const OLD12 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules12_records.json'), 'utf8'));
+	const bad12 = OLD12.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 12 && same(digest(out.R), r.end) && out.R.relics.every((x) => !SPIRE_KEYS.some((k) => k.id === x.id && k.since > 12))); });
+	A(OLD12.length === 6 && OLD12.every((r) => Rec.rulesOf(r.acts) === 12) && bad12.length === 0, 'the six runs recorded under rules 12 play to the very same end, with no relic of batch 4', bad12.map((r) => r.seed));
 	const OLD11 = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules11_records.json'), 'utf8'));
 	const bad11 = OLD11.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 11 && same(digest(out.R), r.end) && out.R.relics.every((x) => !SPIRE_KEYS.some((k) => k.id === x.id && k.since > 11))); });
 	A(OLD11.length === 6 && OLD11.every((r) => Rec.rulesOf(r.acts) === 11) && bad11.length === 0, 'the six runs recorded under rules 11 play to the very same end, with no relic of batch 3', bad11.map((r) => r.seed));

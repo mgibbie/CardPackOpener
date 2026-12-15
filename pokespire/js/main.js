@@ -740,7 +740,7 @@ function combatScreen(main, v, L) {
 	}
 	// which move did what: your play is the last card the log names; an enemy's is the intent it showed last frame
 	const played = lastPlayed(v), turned = !!was && C.round > was.round;
-	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
+	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id || was.units[x.uid].intent.was), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
 	const hzOf = (side) => (C.field && C.field.hazards && C.field.hazards[side]) || null;
 	const now = { key, round: C.round, hz: JSON.stringify([hzOf('you'), hzOf('foe')]), weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
 	for (const u of C.units) {
@@ -920,6 +920,8 @@ function rewardScreen(main, v, L) {
 	const acts = h('div', 'ps-acts');
 	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
 	if (rw.item && !rw.tookItem) acts.appendChild(btn(`${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}`, 'orange b-takeitem', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
+	// (S6: after a Gym, one of three boss key items)
+	if (rw.boss && rw.boss.length && !rw.tookBoss) { main.appendChild(h('div', 'ps-sub', 'Take one of these key items:')); const row = h('div', 'ps-acts col ps-bosskeys'); rw.boss.forEach((id, i) => row.appendChild(btn(`${itemIcon(id, 'key')} ${esc(itemName(id))}: <span class="muted">${esc(itemText(id))}</span>`, 'purple wide b-takeboss', () => act({ t: 'takeBoss', i }), { title: itemText(id), disabled: !has(L, { t: 'takeBoss', i }) }))); main.appendChild(row); }
 	if (rw.key && !rw.tookKey) acts.appendChild(btn(`${itemIcon(rw.key, 'key')} Take the ${esc(itemName(rw.key))}`, 'purple b-takekey', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
 	acts.appendChild(btn(rw.took || !(rw.cards || []).length ? 'Continue' : 'Skip', 'blue big b-done', () => act({ t: 'done' }), { disabled: !has(L, { t: 'done' }) }));
 	main.appendChild(acts);
