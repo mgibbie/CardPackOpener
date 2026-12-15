@@ -255,6 +255,10 @@ const pokespireEarn = async ({ body, store, username, now, sign }) => {
 	const age = sign ? seedAge(sign, username, 'pokespire', seed, now) : null;
 	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
 	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	// (a run is played and paid by the rules it began with; a run begun since the newer rules cannot claim the older ones)
+	const rules = Pokespire.rulesOf(acts);
+	if (rules == null) return no('that record does not play');
+	if (!Pokespire.rulesInTime(rules, now - age)) return no('that run was begun after the rules changed: it is played by the new ones');
 	let out = null; try { out = Pokespire.replay(seed, campaign, acts); } catch (e) { out = null; }
 	if (!out || !out.done || out.n !== Pokespire.count(acts)) return no('that record does not play');
 	if (out.R.phase !== 'won' && out.R.phase !== 'lost') return no('that run is not over yet');

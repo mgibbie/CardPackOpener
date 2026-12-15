@@ -341,8 +341,8 @@ try {
 		const seedOf = async (u) => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'pokespire' }, tok[u])).seed; };
 		const lcg = (x) => () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
 		/** A whole run on `seed` by the game's plain player: its record and the run it ends as. */
-		const play = (seed, campaign = '', stopAt = Infinity) => {
-			let Q = PSREC.startRun(seed, campaign), acts = '', n = 0; const r = lcg(PSREC.seedNum(seed));
+		const play = (seed, campaign = '', stopAt = Infinity, rules = PSRUN.RUN_REV) => {
+			let Q = PSREC.startRun(seed, campaign, rules), acts = rules > PSREC.RULES_UNMARKED ? PSREC.head(rules) : '', n = 0; const r = lcg(PSREC.seedNum(seed));   // (a record begins with the mark of its rules)
 			while (Q.phase !== 'won' && Q.phase !== 'lost' && n < stopAt) { const a = psChoose(Q, PSRUN.legalRun, r); acts += PSREC.encode(Q, a); Q = PSRUN.actRun(Q, a); n++; }
 			return { acts, R: Q };
 		};
@@ -367,14 +367,33 @@ try {
 		];
 		A(bad[0].status === 400 && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 403 && bad[5].status === 403 && paidOut('payeve') === e0 + due1, 'a record the rules refuse, one that is not a record, an unknown region: not paid; a typed seed, another account\'s, another game\'s: practice', bad.map((r) => r.status));
 		// a canon region's campaign, won: its stars and, the first time, 100 more (once an account)
+		// S2 (rules 3: enemy groups match your team). A run begun BEFORE the new rules is played and paid by its own; one
+		// begun since cannot claim the old, easier ones. (The day the rules changed is moved, so the test is the same on any day.)
+		A(PSREC.RULES_SINCE[3] === Date.UTC(2026, 11, 16), 'rules 3 are in force for runs begun from 2026-12-16 (UTC)');
+		{
+			globalThis.__pokespireRulesSince = { 3: Date.now() - 60_000 };   // (the rules changed a minute ago: every seed asked for now is a new run)
+			const sn = await seedOf('payeve'), oldWay = play(sn, '', Infinity, 2), eN = paidOut('payeve');
+			const claim = await api('stars-earn', { game: 'pokespire', seed: sn, campaign: '', acts: oldWay.acts }, tok.payeve);
+			A(PSREC.rulesOf(oldWay.acts) === 2 && claim.status === 400 && /rules changed/.test(claim.error) && paidOut('payeve') === eN, 'a run begun since the rules changed cannot be paid as a record of the old rules', claim);
+			const newWay = play(sn), paidNew = await api('stars-earn', { game: 'pokespire', seed: sn, campaign: '', acts: newWay.acts }, tok.payeve);
+			A(PSREC.rulesOf(newWay.acts) === 3 && paidNew.status === 200 && paidNew.paid === PSREC.starsFor(newWay.R), 'the same seed played by the new rules is paid what it earned', [paidNew.paid, PSREC.starsFor(newWay.R), paidNew.error]);
+			A((await api('stars-earn', { game: 'pokespire', seed: await seedOf('payeve'), campaign: '', acts: 'zz09' + newWay.acts.slice(4) }, tok.payeve)).status === 400, 'a mark that names rules the game does not have is refused');
+			globalThis.__pokespireRulesSince = { 3: Date.now() + 3600_000 };   // (the rules change in an hour: every seed asked for now is a run in progress on that day)
+			let so = '', ro = null;
+			for (let i = 0; i < 8 && !(ro && PSREC.starsFor(ro.R) > 0); i++) { so = await seedOf('payeve'); ro = play(so, '', Infinity, 2); }
+			const eO = paidOut('payeve'), paidOld = await api('stars-earn', { game: 'pokespire', seed: so, campaign: '', acts: ro.acts }, tok.payeve);
+			A(PSREC.starsFor(ro.R) > 0 && paidOld.status === 200 && paidOld.paid === PSREC.starsFor(ro.R) && paidOut('payeve') === eO + paidOld.paid, 'a run begun before the rules changed is played and paid by the rules it began with', [paidOld.paid, PSREC.starsFor(ro.R), paidOld.error]);
+		}
+		// (the campaign below is such a run too: the plain player wins about 1 Kanto campaign in 4 by rules 2, few by rules 3)
 		let sc = '', rc = null;
-		for (let i = 0; i < 24 && !(rc && rc.R.phase === 'won'); i++) { sc = await seedOf('payeve'); rc = play(sc, 'kanto'); }
+		for (let i = 0; i < 24 && !(rc && rc.R.phase === 'won'); i++) { sc = await seedOf('payeve'); rc = play(sc, 'kanto', Infinity, 2); }
 		if (rc.R.phase === 'won') {
 			const worth = PSREC.starsFor(rc.R), pc = await api('stars-earn', { game: 'pokespire', seed: sc, campaign: 'kanto', acts: rc.acts }, tok.payeve);
 			A(worth >= 100 && pc.status === 200 && pc.paid === worth + PSREC.STARS.firstChampion && row('starpay:payeve').once.includes('pokespire:champ:kanto'), `a Kanto campaign won pays its ${worth} stars and 100 more the first time (once an account)`, [pc.paid, worth, pc.error]);
 			const asRandom = await api('stars-earn', { game: 'pokespire', seed: sc, campaign: '', acts: rc.acts }, tok.payeve);
 			A(asRandom.paid === 0 || asRandom.status === 400, 'the same seed sent again as another mode is not paid again', asRandom);
 		} else A(false, 'no Kanto campaign was won in 24 tries by the plain player (about 1 in 4 is)', rc.R.act);
+		delete globalThis.__pokespireRulesSince;
 	}
 	// ---------------- POKETACTICA (capped: runs by ticket; milestones and daily tasks by id, at the server's own value)
 	{

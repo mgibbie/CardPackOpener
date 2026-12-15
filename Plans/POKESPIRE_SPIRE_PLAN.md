@@ -165,3 +165,36 @@ S2 gets a first rough tuning of its own so the game is not left easy until S7.
 - **Not done:** the card does not follow the pointer (it stands up in place and the arrow does the pointing); a
   controller has no drag (it never did; it steps and confirms). With one enemy there is only one target to drop on, so
   choosing AMONG several targets by drag is covered by the code path but waits for S2 for a real fight to test it in.
+
+### S2. Enemy groups match your team (2026-12-15)
+- **The rule (rules 3, `run.js` `RUN_REV = 3`, `foesFor`):** every fight has at least as many enemies as you have Pokémon
+  able to fight, three at most. A wild fight has exactly that many. An elite brings a group with the elite in it. A Gym
+  Leader, the Elite Four, the Champion, the rival and the villain team fill up to your number from their own Pokémon.
+- **The ones added** stand one level under the first and have 70% of their rank's health (`GROUP.follower`, the one
+  number to turn). The fight's own enemies are unchanged.
+- **Measured with the simple test player**, 60 whole runs each:
+
+  | | runs won | map reached (of 4) | fights won a run |
+  |---|---|---|---|
+  | before (rules 2) | 19 of 60 | 2.9 | 21 |
+  | added enemies at 45% health | 17 of 60 | 2.9 | 22 |
+  | at 60% | 8 of 60 | 2.5 | 19 |
+  | **at 70% (shipped)** | **5 of 60** | **2.2** | **16** |
+  | at 80% | 2 of 60 | 1.8 | 12 |
+
+  A single fight, three against three, is won by that player about as often as one against one was (93-98%) up to
+  level 15, and less often later (about 80% at level 30). Section 4's target for S7 is under 5% of runs for this player.
+- **Runs in progress keep their rules.** A record made from now on begins with a mark of its rules ("zz03", made of
+  the same letters as an action, so the save, a replay link and the server take it unchanged). A record with no mark
+  is of rules 2 and is played, replayed and paid by rules 2. Six runs recorded by the code as it was before the change
+  are kept in `overworld/tests/pokespire_rules2_records.json` and must play to the same end.
+- **The server** (`server/starpay.mjs`) pays a record of rules 2 only for a run begun before 2026-12-16 (UTC), so a
+  new run cannot claim the old, easier rules.
+- **The page:** six fighters in one row on a wide screen stand closer (`.ps-arena.crowd`); on a phone they were already
+  two rows of three.
+- Tests: `pokespire_groups_test.mjs` (27 checks, node), `pokespire_drag_test.mjs` now 55 (three against three inside
+  the screen; a card dragged onto the last of three enemies is played on that one), `starpay_server_test.mjs` (+4).
+  `pokespire_run_test` and `pokespire_campaign_test` name seeds the test player is known to win on, since it wins few now.
+- **Not done:** this is a first rough setting, not S7's tuning, and no person has played it yet. Late fights are harder
+  for a matched team than early ones. On a wide screen the six name plates touch. A random region can still put a
+  legendary Pokémon in an early wild group (it could before, as a lone enemy).

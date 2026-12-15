@@ -19,7 +19,16 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 2;   // 2: story campaigns
+export const RUN_REV = 3;   // 2: story campaigns; 3: enemy groups match your team (S2)
+/** The oldest rules a run may still be played by: a run begun before a change of rules is finished by the rules it began with. */
+export const RUN_REV_MIN = 2;
+/**
+ * S2 (Plans/POKESPIRE_SPIRE_PLAN.md; owner, 2026-12-15: "way too easy if I catch 2 guys and every enemy encounter stays
+ * 1 guy", and the answer "Match my team"): from rules 3 a fight has at least as many enemies as you have Pokemon able to
+ * fight. The ones added to make up the number have this share of their rank's health (measured with the test player:
+ * at full health a matched group was won 65-80% of the time and at 70% about as often as one against one, 93-98%).
+ */
+export const GROUP = { max: 3, follower: 0.7 };
 export const TEAM_MAX = 3;
 /** The 4 maps: levels from the first floor to the last, and how each ends. */
 export const ACTS = [
@@ -175,7 +184,7 @@ const nodeAt = (R, r, c) => (R.map.rows[r] || []).find((n) => n.c === c) || null
 // ---------------------------------------------------------------- making a run
 /** A new run: you pick your first Pokemon from 3 random ones (first stages, not legendary, of 3 different types). */
 export function newRun(opts = {}) {
-	const R = { rev: RUN_REV, seed: (opts.seed >>> 0) || 1, rng: (opts.seed >>> 0) || 1, phase: 'starter', act: 0, map: null, pos: null,
+	const R = { rev: Number.isInteger(opts.rev) && opts.rev >= RUN_REV_MIN && opts.rev <= RUN_REV ? opts.rev : RUN_REV, seed: (opts.seed >>> 0) || 1, rng: (opts.seed >>> 0) || 1, phase: 'starter', act: 0, map: null, pos: null,
 		team: [], bag: [], relics: [], money: MONEY.start, removals: 0, badges: 0, floor: 0, pending: null, combat: null, node: null, log: [], stats: { fights: 0, caught: 0, wins: 0 } };
 	if (opts.campaign) {
 		if (!CAMPAIGNS[opts.campaign]) throw new Error('no campaign ' + opts.campaign);
@@ -235,47 +244,58 @@ function walledBy(R, id) {
 	return atks.length > 0 && atks.every((c) => typeEff(c.type, SPECIES[id].t) === 0);
 }
 function foesFor(R, type, level) {
+	const f = foesBase(R, type, level), more = f.more;
+	delete f.more;
+	if (R.rev >= 3) {
+		// (as many as you have able to fight; a group that is already larger stays as it is)
+		const n = Math.max(1, Math.min(GROUP.max, R.team.filter((m) => m.hp > 0).length));
+		while (f.foes.length < n) { const [id, lv, rank = 'normal'] = more(f.foes.length), L = Math.max(1, lv); f.foes.push(makeFoe(id, L, rank, ri(R, 2 ** 31), { maxHp: Math.max(1, Math.round(hpFor(L, rank) * GROUP.follower)) })); }
+	}
+	return f;
+}
+/** The fight as its kind makes it, and `more(k)`: who would join as its k-th enemy ([species, level, rank]). */
+function foesBase(R, type, level) {
 	const act = R.act, seed = () => ri(R, 2 ** 31);
 	const foe = (id, lv, rank) => makeFoe(id, lv, rank, seed());
 	if (type === 'fight' || type === 'ambush') {
 		const pool = wildPool(R, act);
 		let a;
 		for (let k = 0; k < 12; k++) { a = pick(R, pool); if (!(act === 0 && R.floor < 4 && walledBy(R, a))) break; }
-		const two = act > 0 && rnd(R) < 0.35;
-		return { kind: 'normal', foes: [foe(a, level, 'normal'), ...(two ? [foe(pick(R, pool), Math.max(1, level - 2), 'normal')] : [])] };
+		const two = R.rev < 3 && act > 0 && rnd(R) < 0.35;   // (rules 2: sometimes a second; from rules 3 the group matches your team)
+		return { kind: 'normal', foes: [foe(a, level, 'normal'), ...(two ? [foe(pick(R, pool), Math.max(1, level - 2), 'normal')] : [])], more: () => [pick(R, pool), level - 1] };
 	}
-	if (type === 'elite') return { kind: 'elite', foes: [foe(pick(R, strongPool(R, act)), level + 2, 'elite')] };
+	if (type === 'elite') return { kind: 'elite', foes: [foe(pick(R, strongPool(R, act)), level + 2, 'elite')], more: () => [pick(R, wildPool(R, act)), level] };
 	if (type === 'gym') {
 		const g = R.region.gyms[act], p = strongPool(R, act, g.type), L = actsOf(R)[act].lv[1] + 1;
 		if (g.team) {
 			// a canon Gym: its leader's own ace, then partners as the badges mount
 			const team = [foe(g.team[0], L, 'boss')];
 			if (act >= 2 && g.team[1]) team.push(foe(g.team[1], L - 2, act >= 5 ? 'elite' : 'normal'));
-			return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})` };
+			return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})`, more: (k) => [g.team[k] || pick(R, p), L - 2] };
 		}
 		const team = [foe(pick(R, p), L, 'boss')];
 		if (act >= 1) team.push(foe(pick(R, p), L - 2, act >= 2 ? 'elite' : 'normal'));
-		return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})` };
+		return { kind: 'boss', foes: team, who: `Gym Leader ${g.leader} (${g.type})`, more: () => [pick(R, p), L - 2] };
 	}
 	if (type === 'e4') {
 		const e = R.region.e4[R.node.e4], p = strongPool(R, act, e.type);
 		const [a, b] = e.team || [pick(R, p), pick(R, p)];
-		return { kind: 'elite', foes: [foe(a, level + 1, 'elite'), foe(b || a, level, 'elite')], who: `${e.name} of the Elite Four (${e.type})` };
+		return { kind: 'elite', foes: [foe(a, level + 1, 'elite'), foe(b || a, level, 'elite')], who: `${e.name} of the Elite Four (${e.type})`, more: (k) => [(e.team && e.team[k]) || pick(R, p), level] };
 	}
 	if (type === 'champion') {
 		const p = R.region.pool.filter(isFinal), L = actsOf(R)[lastAct(R)].lv[1] + 2;
 		const t = R.region.championTeam || [pick(R, p), pick(R, p)];
-		return { kind: 'boss', foes: [foe(t[0], L, 'boss'), foe(t[1] || t[0], L - 1, 'elite')], who: `Champion ${R.region.champion}` };
+		return { kind: 'boss', foes: [foe(t[0], L, 'boss'), foe(t[1] || t[0], L - 1, 'elite')], who: `Champion ${R.region.champion}`, more: (k) => [(R.region.championTeam && R.region.championTeam[k]) || pick(R, p), L - 2] };
 	}
 	if (type === 'story') {
 		const C = CAMPAIGNS[R.campaign], what = STORY[act];
 		if (what === 'rival') {
 			const lead = evolveTo(R.rivalStarter || C.starters[0], act <= 2 ? 1 : act <= 5 ? 2 : 3);
-			return { kind: 'elite', foes: [foe(lead, level + 1, 'elite'), foe(pick(R, C.rival.team), level - 1, 'normal')], who: `${C.rival.name}, your rival` };
+			return { kind: 'elite', foes: [foe(lead, level + 1, 'elite'), foe(pick(R, C.rival.team), level - 1, 'normal')], who: `${C.rival.name}, your rival`, more: () => [pick(R, C.rival.team), level - 1] };
 		}
-		if (what === 'villain') return { kind: 'elite', foes: [foe(pick(R, C.villain.grunts), level, 'normal'), foe(pick(R, C.villain.grunts), level, 'normal')], who: `${C.villain.name} grunts` };
+		if (what === 'villain') return { kind: 'elite', foes: [foe(pick(R, C.villain.grunts), level, 'normal'), foe(pick(R, C.villain.grunts), level, 'normal')], who: `${C.villain.name} grunts`, more: () => [pick(R, C.villain.grunts), level] };
 		const b = C.villain.boss;
-		return { kind: 'elite', foes: [foe(b.team[0], level + 2, 'elite'), foe(b.team[1] || b.team[0], level, 'normal')], who: `${b.name} of ${C.villain.name}` };
+		return { kind: 'elite', foes: [foe(b.team[0], level + 2, 'elite'), foe(b.team[1] || b.team[0], level, 'normal')], who: `${b.name} of ${C.villain.name}`, more: () => [pick(R, C.villain.grunts), level] };
 	}
 	throw new Error('no fight for ' + type);
 }

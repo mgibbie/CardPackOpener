@@ -145,7 +145,7 @@ function finishRun() {
 }
 async function newRun(campaign = '') {
 	const seed = SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
-	rec = { seed, campaign, acts: '' };
+	rec = { seed, campaign, acts: Rec.head() };   // (S2: a record begins with the mark of the rules it is played by)
 	R = Rec.startRun(seed, campaign);
 	pay = null; UI.sel = null;
 	SV.saveRun(rec);
@@ -727,6 +727,8 @@ function combatScreen(main, v, L) {
 	arena.appendChild(h('div', 'ps-who', fight.who ? faceHTML(v.campaign, nameInWho(fight.who), 'in-who') + esc(fight.who) : esc(stop.place)));
 	const foes = h('div', 'ps-side foes');
 	const yours = h('div', 'ps-side yours');
+	// (S2: three against three is six in a row on a wide screen: each stands a little closer so that all six fit)
+	if (C.units.length >= 6 && !portrait) arena.classList.add('crowd');
 	const mine = C.units.filter((u) => u.side === 'you');
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
 	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
