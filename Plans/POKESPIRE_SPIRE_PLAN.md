@@ -402,3 +402,41 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
 - **Enemies never use the Spire set.**
 - **The simple test player answers every "pick a card" with the first card.**
 - **No new card has been looked at on the page**, beyond the cards made for the S4 page test.
+
+### S6, batch 1: the relic checklist, and the first 40 relics (2026-12-15)
+- **The checklist** is `tools/pokespire/spire_relics.json`: 180 rows (4 a character begins with, 36 common, 36 uncommon,
+  34 rare, 30 from bosses, 20 from the shop, 20 from events). Written from memory; the owner may correct any row.
+  **44 rows are answered, 136 are open.**
+- **Answered now:** the 4 starting relics and all 36 common ones, and 4 others that something the game had already
+  answers. 11 rows in all are answered by what the game had (Running Shoes, Bicycle, Town Map, Berry Pouch, Shiny Charm,
+  Coin Case, Amulet Coin; Rocky Helmet, Quick Claw, Scope Lens, Focus Sash).
+- **33 Spire relics** (`pokespire/js/relics.js` `SPIRE_KEYS`): key items, kept for the run, working for the whole team.
+  14 are named after Pocket Enhanced's Tools (Rescue Scarf, Light Ball, Heavy Helmet, ...), 19 after items of the
+  overworld game (Oval Stone, Sweet Apple, Heavy-Duty Boots, ...).
+- **Rules 10:**
+  - the Spire relics are found: from elites, treasure and Marts, the common ones most often;
+  - **an elite always drops a key item** (before: one time in three);
+  - a run of rules 9 never finds one; six runs recorded under rules 9 (`pokespire_rules9_records.json`) play to the same end.
+- **What they do on the road** (new in `run.js`): money for learning a card, money at each stop until a Mart purchase,
+  healing on entering a Mart, a fixed price for removing a card, a card offered when resting, energy saved at a Pokémon
+  Center for the next fight, no ambushes, treasure at every fourth event, weaker elites, max HP and upgrades on being
+  picked up, and two curses turned away (`addCurse`, the one place a curse enters a deck).
+- **The test player wins 11 of 60 runs under rules 10 (6 of 60 under rules 9).** The relics make the game easier, as
+  they should; S7 has to take this into account.
+- Test: `pokespire_relics_test.mjs` (55 checks). Icons: 13 of the 33 use the overworld game's own item icon; the other
+  20 are drawn for Pokespire by `tools/pokespire_gen_item_icons.py` (plain objects: a scarf, a mitten, capsules, a
+  helmet, plates...). `pokespire_stage9_test` requires every key item to have its own icon; the first push of this
+  batch missed that test and its gate failed on it.
+- **Different from the plan, or weak:**
+  - **Every new relic is a key item for the whole team.** The plan said one that helps a single fighter would be a held
+    item. A key item is simpler and nothing has to be equipped; the cost is that "gain 1 Strength at the start of
+    combat" is worth three times as much with three Pokémon.
+  - **"To ALL enemies at the start of combat" happens once for each of your Pokémon** (Dark Pendant gives 3 Vulnerable
+    with a team of three).
+  - **The 20 drawn icons are plain shapes.** They are distinct and readable at 24 pixels, and nothing more.
+  - Relics about potions are answered by berries (Berry Pouch, Small Balloon); this game has no potions.
+  - "While at or below half HP, 3 more Strength" became "the first time you fall to half HP in a combat, gain 3 Strength".
+  - **Boss relics are not built.** "After a Gym, pick 1 of 3 strong key items that carry a cost" needs a new screen; it
+    comes with the boss tier.
+  - **Still nothing gives a curse.** `addCurse` exists; the relics and events that hand curses out are in later tiers.
+- **Left:** uncommon (34 open), rare (33), boss (30), shop (19), event (19); then the relics test's tiers.

@@ -33,7 +33,54 @@ export const KEY_ITEMS = [
 	{ id: 'runningshoes', name: 'Running Shoes', text: 'Draw 1 more card on the first turn of each fight.', passive: [{ mod: 'drawMod', n: 1, firstTurns: 1 }] },
 	{ id: 'bicycle', name: 'Bicycle', text: 'Gain 1 more energy on the first turn of each fight.', triggers: [{ on: 'turnStart', if: { turn: 1 }, fx: [{ op: 'energy', n: 1 }] }] },
 ].map((k) => ({ ...k, kind: 'key', price: 180 }));
-export const KEY = new Map(KEY_ITEMS.map((k) => [k.id, k]));
+
+// ---------------------------------------------------------------- S6: THE SPIRE RELICS (Plans/POKESPIRE_SPIRE_PLAN.md)
+// tools/pokespire/spire_relics.json is the checklist: a row for each relic of that game and what answers it here. Where
+// a key item or a held item the game had already did the job, that IS the answer. The rest are these key items: kept for
+// the run, never held, working for the whole team (each of your Pokemon has the effect). Named after Pocket Enhanced's
+// Tools first, then after items of the overworld game (owner, 2026-12-15). No name or text of that game is used.
+// A run finds them only from rules 10 on. `tier` is how they are found: common, uncommon and rare from elites, treasure
+// and Marts; the others in their own ways. `run` changes the run (run.js reads it), `gain` happens once when it is picked up.
+const turn1 = (fx) => ({ on: 'turnStart', if: { turn: 1 }, fx });
+export const SPIRE_KEYS = [
+	// ---- batch 1: what a character begins with, and the common ones
+	{ id: 'rescuescarf', name: 'Rescue Scarf', tier: 'common', text: 'At the end of each combat, heal 6 HP.', triggers: [{ on: 'combatEnd', fx: [{ op: 'heal', n: 6 }] }] },
+	{ id: 'luckymittens', name: 'Lucky Mittens', tier: 'common', text: 'Draw 2 more cards on the first turn of each combat.', passive: [{ mod: 'drawMod', n: 2, firstTurns: 1 }] },
+	{ id: 'futureboosterenergycapsule', name: 'Future Booster Energy Capsule', tier: 'common', text: 'At the start of each combat, Channel 1 Electric charge.', triggers: [turn1([{ op: 'channel', type: 'Electric' }])] },
+	{ id: 'ancientboosterenergycapsule', name: 'Ancient Booster Energy Capsule', tier: 'common', text: 'At the start of each combat, add an Elixir to your hand.', triggers: [{ on: 'handDrawn', if: { turn: 1 }, fx: [{ op: 'addCard', id: 'tr-elixir', to: 'hand' }] }] },
+	{ id: 'lightball', name: 'Light Ball', tier: 'common', text: 'Your first Attack each combat deals 8 more damage.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'vigor', n: 8 }] }] },
+	{ id: 'heavyhelmet', name: 'Heavy Helmet', tier: 'common', text: 'Start each combat with 10 Block.', triggers: [turn1([{ op: 'block', n: 10 }])] },
+	{ id: 'masterpieceteacup', name: 'Masterpiece Teacup', tier: 'common', text: 'After a visit to a Pokémon Center, start the next combat with 2 more energy.', run: { afterRestEnergy: 2 } },
+	{ id: 'deceptiveneedle', name: 'Deceptive Needle', tier: 'common', text: 'If you play no Attack in a turn, gain 1 energy next turn.', triggers: [{ on: 'turnEnd', if: { noAttackThisTurn: true }, fx: [{ op: 'gain', cond: 'nextEnergy', n: 1 }] }] },
+	{ id: 'darkpendant', name: 'Dark Pendant', tier: 'common', text: 'At the start of each combat, apply 1 Vulnerable to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'vulnerable', n: 1, to: 'allEnemies' }] }] },
+	{ id: 'berryjuice', name: 'Berry Juice', tier: 'common', text: 'At the start of each combat, heal 2 HP.', triggers: [turn1([{ op: 'heal', n: 2 }])] },
+	{ id: 'memorylight', name: 'Memory Light', tier: 'common', text: 'The first time you lose HP each combat, draw 3 cards.', triggers: [{ on: 'damaged', once: true, fx: [{ op: 'draw', n: 3 }] }] },
+	{ id: 'pearl', name: 'Pearl', tier: 'common', text: 'Whenever a Pokémon of yours learns a card, gain 9 Poké Dollars.', run: { cardGold: 9 } },
+	{ id: 'lunarwing', name: 'Lunar Wing', tier: 'common', text: 'When you rest at a Pokémon Center, you may also take a card.', run: { restCards: true } },
+	{ id: 'superrepel', name: 'Super Repel', tier: 'common', text: 'No wild Pokémon ambush you on the road.', run: { noAmbush: true } },
+	{ id: 'bigpearl', name: 'Big Pearl', tier: 'common', text: 'Gain 12 Poké Dollars at each stop. It stops for good once you buy anything at a Poké Mart.', run: { bank: 12 } },
+	{ id: 'oldgateau', name: 'Old Gateau', tier: 'common', text: 'Whenever you enter a Poké Mart, your Pokémon heal 15 HP.', run: { shopHeal: 15 } },
+	{ id: 'electricalcord', name: 'Electrical Cord', tier: 'common', text: 'Every 10 Attacks you play, gain 1 energy.', triggers: [{ on: 'attackPlayed', every: 10, fx: [{ op: 'energy', n: 1 }] }] },
+	{ id: 'ovalstone', name: 'Oval Stone', tier: 'common', text: 'At the start of each combat, gain 1 Dexterity.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'dexterity', n: 1 }] }] },
+	{ id: 'clearveil', name: 'Clear Veil', tier: 'common', text: 'The next 2 curses you would get are turned away.', gain: { curseWards: 2 } },
+	{ id: 'metalcorebarrier', name: 'Metal Core Barrier', tier: 'common', text: 'If you end your turn with no Block, gain 6 Block.', triggers: [{ on: 'turnEnd', if: { noBlock: true }, fx: [{ op: 'block', n: 6 }] }] },
+	{ id: 'insectplate', name: 'Insect Plate', tier: 'common', text: 'Elite enemies have 25% less HP.', run: { eliteHpMult: 0.75 } },
+	{ id: 'bikevoucher', name: 'Bike Voucher', tier: 'common', text: 'Removing a card at a Poké Mart always costs 50 Poké Dollars.', run: { removePrice: 50 } },
+	{ id: 'sweetapple', name: 'Sweet Apple', tier: 'common', text: 'When you get this, each of your Pokémon gains 7 max HP.', gain: { maxHp: 7 } },
+	{ id: 'heavydutyboots', name: 'Heavy-Duty Boots', tier: 'common', text: 'An Attack of yours that would deal 4 damage or less deals 5.', passive: [{ mod: 'minDmg', n: 5 }] },
+	{ id: 'storagekey', name: 'Storage Key', tier: 'common', text: 'Every fourth event on the road also holds treasure.', run: { eventTreasure: 4 } },
+	{ id: 'smallballoon', name: 'Small Balloon', tier: 'common', text: 'Whenever a Pokémon of yours eats a berry, it heals 5 HP.', triggers: [{ on: 'itemUsed', fx: [{ op: 'heal', n: 5 }] }] },
+	{ id: 'beastite', name: 'Beastite', tier: 'common', text: 'At the start of each combat, gain 1 Strength.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: 1 }] }] },
+	{ id: 'powderjar', name: 'Powder Jar', tier: 'common', text: 'When you get this, 2 random Skills of your team are upgraded.', gain: { upgrade: { kind: 'skill', n: 2 } } },
+	{ id: 'dragonscale', name: 'Dragon Scale', tier: 'common', text: 'When you get this, 2 random Attacks of your team are upgraded.', gain: { upgrade: { kind: 'attack', n: 2 } } },
+	{ id: 'redshard', name: 'Red Shard', tier: 'common', text: 'The first time a Pokémon of yours falls to half its HP or less in a combat, it gains 3 Strength.', triggers: [{ on: 'lowHp', once: true, fx: [{ op: 'gain', cond: 'strength', n: 3 }] }] },
+	{ id: 'toxicplate', name: 'Toxic Plate', tier: 'common', text: 'Whenever you apply Poison, apply 1 more.', passive: [{ mod: 'condPlus', cond: 'poison', n: 1 }] },
+	{ id: 'zapplate', name: 'Zap Plate', tier: 'common', text: 'Start each combat with 1 Surge (each of your charges does 1 more).', triggers: [{ on: 'combatStart', fx: [{ op: 'surgeAdd', n: 1 }] }] },
+	{ id: 'mindplate', name: 'Mind Plate', tier: 'common', text: 'At the start of your turn, gain 1 Mantra.', triggers: [{ on: 'turnStart', fx: [{ op: 'mantra', n: 1 }] }] },
+].map((k) => ({ ...k, kind: 'key', since: 10, price: k.tier === 'rare' ? 300 : k.tier === 'uncommon' ? 240 : 180 }));
+/** How often a key item of each tier is found, against the others (the other tiers are never found at random). */
+export const KEY_ODDS = { common: 5, uncommon: 3, rare: 1 };
+export const KEY = new Map([...KEY_ITEMS, ...SPIRE_KEYS].map((k) => [k.id, k]));
 
 /** The run effect of this kind from the relics R holds (a number: multiplied or added; true/false). */
 export function runFx(relics, key) {

@@ -139,7 +139,167 @@ def shoes():
 
 
 # (the items the game has no icon of: each a plain object of our own)
+# ---- S6: the Spire relics the game has no icon of (most are named after Pocket Enhanced Tools). Plain objects of our own.
+def scarf(band, tail):
+    im, d = canvas()
+    d.polygon([(4, 7), (19, 5), (20, 10), (5, 12)], fill=rgb(band))
+    d.polygon([(8, 11), (13, 10), (12, 20), (8, 21)], fill=rgb(tail))
+    d.line([(8, 18), (11, 18)], fill=rgb(band))
+    d.point([(7, 8), (8, 8), (9, 7)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def mitten(body, cuff):
+    im, d = canvas()
+    d.rounded_rectangle([7, 3, 16, 16], radius=4, fill=rgb(body))
+    d.ellipse([3, 8, 9, 14], fill=rgb(body))
+    d.rectangle([7, 16, 16, 20], fill=rgb(cuff))
+    d.point([(10, 6), (11, 5), (10, 7)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def capsule(top, bottom, band):
+    im, d = canvas()
+    d.rounded_rectangle([8, 2, 15, 21], radius=4, fill=rgb(bottom))
+    d.rounded_rectangle([8, 2, 15, 11], radius=4, fill=rgb(top))
+    d.rectangle([8, 11, 15, 12], fill=rgb(band))
+    d.point([(10, 5), (10, 6), (10, 7)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def orb(body, light, spark):
+    im, d = canvas()
+    d.ellipse([5, 6, 18, 19], fill=rgb(body))
+    d.ellipse([8, 9, 11, 12], fill=rgb(light))
+    d.line([(12, 1), (12, 4)], fill=rgb(spark))
+    d.line([(19, 4), (17, 6)], fill=rgb(spark))
+    d.line([(4, 4), (6, 6)], fill=rgb(spark))
+    return finish(im)
+
+
+def helmet(dome, brim):
+    im, d = canvas()
+    d.pieslice([4, 4, 19, 22], 180, 360, fill=rgb(dome))
+    d.rectangle([3, 13, 20, 16], fill=rgb(brim))
+    d.rectangle([11, 4, 12, 12], fill=rgb(brim))
+    d.point([(7, 9), (8, 8), (7, 10)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def needle():
+    im, d = canvas()
+    d.line([(5, 19), (17, 7)], fill=rgb('#c8ccd8'), width=2)
+    d.ellipse([16, 3, 20, 7], fill=rgb('#b048c8'))
+    d.point([(4, 20), (3, 21)], fill=rgb('#8a8e9c'))
+    return finish(im)
+
+
+def pendant(gem, chain):
+    im, d = canvas()
+    d.arc([5, 1, 18, 14], 200, 340, fill=rgb(chain))
+    d.line([(6, 5), (11, 12)], fill=rgb(chain))
+    d.line([(17, 5), (12, 12)], fill=rgb(chain))
+    d.polygon([(11, 12), (15, 16), (11, 21), (8, 16)], fill=rgb(gem))
+    d.point([(11, 15), (10, 16)], fill=rgb('#e8d8ff'))
+    return finish(im)
+
+
+def lamp():
+    im, d = canvas()
+    d.ellipse([6, 2, 17, 13], fill=rgb('#f8e060'))
+    d.rectangle([9, 13, 14, 16], fill=rgb('#f8e060'))
+    d.rectangle([9, 17, 14, 20], fill=rgb('#8a8e9c'))
+    d.point([(9, 5), (10, 4), (9, 6)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def wing():
+    im, d = canvas()
+    d.pieslice([2, 2, 22, 22], 200, 330, fill=rgb('#c8d8f8'))
+    d.pieslice([6, 8, 20, 22], 200, 330, fill=rgb('#f8f0c0'))
+    d.line([(6, 14), (16, 9)], fill=rgb('#8898c8'))
+    return finish(im)
+
+
+def cake():
+    im, d = canvas()
+    d.polygon([(4, 18), (19, 18), (19, 10), (4, 14)], fill=rgb('#8a5a30'))
+    d.polygon([(4, 14), (19, 10), (19, 8), (4, 12)], fill=rgb('#f8f0e0'))
+    d.ellipse([10, 4, 14, 8], fill=rgb('#e84848'))
+    return finish(im)
+
+
+def cord():
+    im, d = canvas()
+    d.arc([4, 6, 16, 18], 20, 340, fill=rgb('#f0c030'), width=2)
+    d.rectangle([14, 9, 19, 14], fill=rgb('#404858'))
+    d.line([(20, 10), (21, 10)], fill=rgb('#c8ccd8'))
+    d.line([(20, 13), (21, 13)], fill=rgb('#c8ccd8'))
+    return finish(im)
+
+
+def veil():
+    im, d = canvas()
+    d.polygon([(5, 3), (18, 3), (20, 20), (15, 17), (11, 21), (8, 17), (3, 20)], fill=rgb('#c0f0f0'))
+    d.line([(8, 5), (7, 14)], fill=rgb('#ffffff'))
+    d.line([(13, 5), (13, 15)], fill=rgb('#88c8d0'))
+    return finish(im)
+
+
+def barrier():
+    im, d = canvas()
+    d.polygon([(11, 2), (19, 6), (19, 15), (11, 21), (4, 15), (4, 6)], fill=rgb('#a8b0c0'))
+    d.ellipse([8, 8, 14, 14], fill=rgb('#58c8e8'))
+    d.point([(10, 10)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def plate(body, light):
+    im, d = canvas()
+    d.rounded_rectangle([4, 6, 19, 18], radius=2, fill=rgb(body))
+    d.line([(6, 8), (17, 8)], fill=rgb(light))
+    d.rectangle([10, 11, 13, 14], fill=rgb(light))
+    return finish(im)
+
+
+def small_balloon():
+    im, d = canvas()
+    d.ellipse([8, 4, 16, 13], fill=rgb('#58a8e8'))
+    d.point([(10, 6), (11, 6)], fill=rgb('#d8f0ff'))
+    d.polygon([(11, 13), (13, 13), (12, 15)], fill=rgb('#3878b8'))
+    d.line([(12, 15), (11, 18), (13, 21)], fill=rgb('#c8ccd8'))
+    return finish(im)
+
+
+def gemstone(body, light):
+    im, d = canvas()
+    d.polygon([(8, 4), (16, 4), (20, 10), (12, 21), (4, 10)], fill=rgb(body))
+    d.line([(4, 10), (20, 10)], fill=rgb(light))
+    d.line([(8, 4), (12, 10), (16, 4)], fill=rgb(light))
+    return finish(im)
+
+
 DRAWN = {
+    'rescuescarf': lambda: scarf('#f08030', '#f8b860'),
+    'luckymittens': lambda: mitten('#f090b0', '#f8f0f0'),
+    'futureboosterenergycapsule': lambda: capsule('#58a8f0', '#e8f0f8', '#3060a8'),
+    'ancientboosterenergycapsule': lambda: capsule('#b87838', '#f0e0b8', '#7a4a20'),
+    'lightball': lambda: orb('#f8d030', '#fff8c0', '#f8a020'),
+    'heavyhelmet': lambda: helmet('#8890a0', '#586070'),
+    'deceptiveneedle': needle,
+    'darkpendant': lambda: pendant('#6848a8', '#585060'),
+    'memorylight': lamp,
+    'lunarwing': wing,
+    'oldgateau': cake,
+    'electricalcord': cord,
+    'clearveil': veil,
+    'metalcorebarrier': barrier,
+    'insectplate': lambda: plate('#98c048', '#d8f090'),
+    'toxicplate': lambda: plate('#a058b8', '#e0b0f0'),
+    'zapplate': lambda: plate('#f0c830', '#fff8b0'),
+    'mindplate': lambda: plate('#f070a0', '#ffd0e0'),
+    'smallballoon': small_balloon,
+    'beastite': lambda: gemstone('#b84848', '#f0a0a0'),
     'liechiberry': lambda: berry('#e84848', '#ffc0c0', [7, 8, 16, 21], spots=[(12, 15), (10, 17)]),
     'ganlonberry': lambda: berry('#7868c8', '#d0c8ff', [5, 9, 18, 20], leaf='#48a848', spots=[(13, 13), (9, 16), (14, 17)]),
     'salacberry': lambda: berry('#68b858', '#d8f8c0', [6, 10, 17, 21], leaf='#2a8a40', spots=[(12, 14), (14, 17)]),

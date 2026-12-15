@@ -95,8 +95,9 @@ const powerOf = (c) => { const d = (c.fx || []).find((f) => f.op === 'dmg'); ret
 			if (!(b[25] === 6 || b[25] === 4 || b.includes('tRNS'))) badItem.push(id + ' has no clear background');
 		}
 		const urls = ids.map((id) => ITEM_ICON[id]);
-		A(ids.length === 60 && badItem.length === 0 && Object.keys(ITEM_ICON).length === ids.length && new Set(urls).size === urls.length, 'each of the 48 held items and 12 key items has a 24 x 24 icon of its own with a clear background, and no two share one', badItem);
-		A(made.length === 14 && made.every((id) => ITEM_ICON[id] === '/pokespire/icons/item_' + id + '.png') && ['liechiberry', 'ganlonberry', 'salacberry', 'covertcloak', 'safetygoggles', 'airballoon', 'fairyfeather', 'pokeradar', 'berrypouch', 'runningshoes', 'choicespecs', 'expertbelt', 'muscleband', 'focussash'].every((id) => made.includes(id)), '14 are made for Pokespire (10 drawn for items the game has no icon of, 4 of the game\'s with a boxed background made clear), and each is used', made);
+		// (S6: 33 Spire relics joined the 12 key items; 20 of them, which the game has no icon of, are drawn for Pokespire)
+		A(ids.length === 93 && badItem.length === 0 && Object.keys(ITEM_ICON).length === ids.length && new Set(urls).size === urls.length, 'each of the 48 held items and 45 key items has a 24 x 24 icon of its own with a clear background, and no two share one', badItem);
+		A(made.length === 36 && made.every((id) => ITEM_ICON[id] === '/pokespire/icons/item_' + id + '.png') && ['liechiberry', 'ganlonberry', 'salacberry', 'covertcloak', 'safetygoggles', 'airballoon', 'fairyfeather', 'pokeradar', 'berrypouch', 'runningshoes', 'choicespecs', 'expertbelt', 'muscleband', 'focussash'].every((id) => made.includes(id)), '36 are made for Pokespire (30 drawn for items the game has no icon of, 6 of the game\'s with a boxed background made clear), and each is used', made);
 	}
 	// ---- the trainers: the game's OWN sprites, and only those
 	const bad = [], notIn = [];
