@@ -221,3 +221,37 @@ S2 gets a first rough tuning of its own so the game is not left easy until S7.
     least well (scaling attacks such as Flail, one-off effects such as Trick); each deserves a hand-written upgrade.
   - No event or relic upgrades a card yet (that comes with S5 and S6), and the upgrade has no animation of its own: the
     page shows a message.
+
+### S4. The engine's missing words (2026-12-15)
+All in `pokespire/js/combat.js`. **No card of the game uses any of it yet**, so no fight that was possible before goes
+differently: the runs recorded under rules 2, 3 and 4 play to the same end, and there is no new rules number.
+- **On a card:** `ethereal` (left in the hand at the end of the turn, it is Exhausted), `innate` (in the first hand),
+  cost `'X'` (takes all the energy; its `x` effects happen that many times), `unplayable`, and `hooks`: what a card does
+  from where it lies (`turnEnd`, `drawn`, `cardPlayed`, `discarded`, `exhausted`, and `limit`, cards a turn). Kinds
+  `curse` and `status`.
+- **Cards that make cards:** `addCard` (a named or a random card, into the hand, the deck or the discard pile, yours or an
+  enemy's target's; "free this turn").
+- **The player picks, in the middle of a card:** `choose` (from the hand, the top of the deck, the discard or Exhaust pile;
+  then discard, Exhaust, take, put on or under the deck, upgrade for the fight, copy, play, keep, make free; effects for
+  each card chosen) and `discover` (one of three offered). The card WAITS: the only moves are the picks; then it goes on.
+  With nothing to choose between it does not ask. An enemy, an ability, or a pick inside a repeated effect picks for itself.
+- **Charges** (that game's orbs): up to 3 a Pokémon. Electric hits an enemy for 3 at the end of each turn and for 8 when it
+  bursts; Ice gives 2 Block and 5; Dark stores 6 a turn and hits the weakest enemy for all of it; Psychic gives 1 energy
+  each turn and 2. A fourth pushes the first out, which bursts. `surge` makes each stronger; `slots` changes the number.
+- **Stances:** Calm (2 energy on leaving), Rage (deals and takes double), Peak (3 energy on entering, deals triple, ends
+  at the next turn); `mantra` gathers to 10 and enters Peak.
+- **Also:** the next Attack or Skill twice (`doubleAttack`, `doubleSkill`), the first cards of a turn twice (`echo`),
+  Block kept between turns (`keepBlock`), more energy a turn (`energyMod`), and questions a card can ask (its stance,
+  cards played this turn, the kind of the last card, charges held, cards discarded this turn).
+- **The page:** a waiting card shows ITS cards where the hand was, under what it asks, with "None of them" / "Done"
+  where none need be picked; an X card shows "X"; a curse is dimmed and marked; a Pokémon's plate shows its stance and
+  its charges, one square a slot.
+- Tests: `pokespire_words_test.mjs` (74 checks, node: every word with cards made for the test, the recorded runs, a
+  whole run and a whole fight by the plain player) and `pokespire_wordsui_test.mjs` (75 checks: the page by mouse, by
+  finger and by keys alone).
+- **Not done, left for S5 as its rows need them:**
+  - The plain player answers a question by taking the first card offered; it does not think about it.
+  - A card played by another card ("play the top card of your deck") cannot wait for the player; it picks for itself.
+  - Small rules of single cards (for example "skills cost 0 and Exhaust") are not built until a row asks for them.
+  - Prices and enemy decks read a card's cost as a number: an X card must be given a price when S5 adds the first one.
+  - Charges and stances have no animation; they are squares and a word on the plate.

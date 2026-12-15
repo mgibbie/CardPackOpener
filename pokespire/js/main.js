@@ -749,7 +749,10 @@ function combatScreen(main, v, L) {
 		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : '') + (worn.length ? ' has-st st-' + worn[0] : '') + (!u.fainted && !u.gone && u.maxHp > 0 && u.hp > 0 && u.hp * 4 < u.maxHp ? ' low' : ''));   // (G1: under a quarter of its HP it pants)
 		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
-		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('');
+		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('')
+			// (S4: the stance it is in, and the charges it holds: one square a slot, a Dark one showing what it has stored)
+			+ (u.stance ? `<span class="ps-stance s-${esc(u.stance)}">${esc(COND_NAME(u.stance))}</span>` : '')
+			+ ((u.charges || []).length ? `<span class="ps-charges" title="Charges">${u.charges.map((ch) => `<i class="ps-charge c-${esc(String(ch.t).toLowerCase())}" title="${esc(ch.t)} charge">${ch.t === 'Dark' ? ch.v : ''}</i>`).join('')}${'<i class="ps-charge empty"></i>'.repeat(Math.max(0, (u.slots || 0) - u.charges.length))}</span>` : '');
 		let intent = '';
 		if (u.side === 'foe' && u.intent && !u.fainted) {
 			const it = u.intent, tgt = C.units.find((x) => x.uid === it.target);
@@ -843,9 +846,19 @@ function combatScreen(main, v, L) {
 		}
 	});
 	// the hand of the Pokemon picked
-	const u = mine.find((x) => x.uid === UI.sel);
+	// (S4: a card that waits for the player to pick shows ITS cards where the hand was, whoever's hand was open)
+	const PEND = C.pending || null;
+	const u = PEND ? mine.find((x) => x.uid === PEND.u) : mine.find((x) => x.uid === UI.sel);
 	const hand = h('div', 'ps-hand');
-	if (u && u.hand) {
+	if (PEND && u) {
+		hand.classList.add('ps-choice');
+		const got = PEND.cards.filter((c) => c.picked).length, by = (CARD.get(PEND.card) || { name: '' }).name;
+		hand.appendChild(h('div', 'ps-choicehead', `${by ? `<span class="muted">${esc(by)}:</span> ` : ''}<b>${esc(PEND.title)}</b>${PEND.need > 1 ? ` <span class="muted">(${got} of ${PEND.need})</span>` : ''}`));
+		const row = h('div', 'ps-choicerow');
+		for (const c of PEND.cards) { const a = (L || []).find((x) => x.t === 'fight' && x.a.t === 'pick' && x.a.k === c.k); row.appendChild(cardBtn(c.id, () => { if (a) act(a); }, { disabled: !a, cls: 'b-choice' + (c.picked ? ' chosen' : '') })); }
+		hand.appendChild(row);
+		if (has(L, { t: 'fight', a: { t: 'done' } })) hand.appendChild(btn(got ? 'Done' : 'None of them', 'green b-choice-done', () => act({ t: 'fight', a: { t: 'done' } })));
+	} else if (u && u.hand) {
 		// (P2: the hand is a FAN. Each card knows where it sits in it (--o: 0 in the middle, negative to the left), and the
 		//  hand how much its cards must overlap to fit (--ov). With a FINGER the first tap on a card picks it (it lifts, so
 		//  it can be read) and a second tap on the same card plays it; a mouse points and clicks, a pad steps and confirms.)
@@ -861,7 +874,7 @@ function combatScreen(main, v, L) {
 			const one = cardBtn(c.id, (e) => {
 				const self = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null;
 				if (byFinger() && self && !self.classList.contains('picked')) { for (const o of hand.querySelectorAll('.ps-cardbtn.picked')) o.classList.remove('picked'); self.classList.add('picked'); PICKS.push(c.id); if (PICKS.length > 20) PICKS.shift(); return; } const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard();
-			 }, { cost: c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' });
+			 }, { cost: c.x ? 'X' : c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' });
 			one.style.setProperty('--o', (hi - (n - 1) / 2).toFixed(2)); one.style.zIndex = String(hi + 1);
 			if (plays.length) one._drag = { u, c, plays };   // (S1: it can be dragged to its target)
 			hand.appendChild(one);
