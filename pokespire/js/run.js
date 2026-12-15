@@ -15,11 +15,12 @@
 import { newCombat, act, legal, view, CARD, typeEff } from './combat.js';
 import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
+import { upKey, isUpKey } from './upgrades.js';
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 3;   // 2: story campaigns; 3: enemy groups match your team (S2)
+export const RUN_REV = 4;   // 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3)
 /** The oldest rules a run may still be played by: a run begun before a change of rules is finished by the rules it began with. */
 export const RUN_REV_MIN = 2;
 /**
@@ -211,6 +212,8 @@ function member(id, level) {
 }
 const say = (R, s) => { R.log.push(s); if (R.log.length > 40) R.log.shift(); };
 const standingTeam = (R) => R.team.filter((m) => m.hp > 0);
+/** May this card of a deck be upgraded? (Once only, and only a card that has an upgraded form.) */
+export const canUpgrade = (id) => !isUpKey(id) && CARD.has(upKey(id));
 /** The level of the enemies on this floor of this map. */
 export function levelAt(act, r, R = null) {
 	const A = (R ? actsOf(R) : ACTS)[act], F = A.league ? 10 : A.floors;
@@ -522,6 +525,8 @@ export function legalRun(R) {
 		case 'rest': {
 			const out = [{ t: 'heal' }];
 			R.team.forEach((m, i) => { if (m.deck.length > MIN_DECK) m.deck.forEach((_, k) => out.push({ t: 'forget', m: i, k })); });
+			// (S3, rules 4: or upgrade one card of one Pokemon instead of resting)
+			if (R.rev >= 4) R.team.forEach((m, i) => m.deck.forEach((id, k) => { if (canUpgrade(id)) out.push({ t: 'upgrade', m: i, k }); }));
 			return [...out, ...bagActs(R), { t: 'leave' }];
 		}
 		case 'shop': {
@@ -619,6 +624,7 @@ export function actRun(R0, a) {
 		case 'rest': {
 			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || REST_HEAL; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.'); toMap(R); return R; }
 			if (a.t === 'forget') { const m = R.team[a.m]; if (!m || m.deck.length <= MIN_DECK || !m.deck[a.k]) throw new Error('can\'t forget that'); say(R, `${m.name} forgot ${CARD.get(m.deck[a.k]).name}.`); m.deck.splice(a.k, 1); toMap(R); return R; }
+			if (a.t === 'upgrade') { const m = R.team[a.m], id = m && m.deck[a.k]; if (R.rev < 4 || !id || !canUpgrade(id)) throw new Error('can\'t upgrade that'); m.deck[a.k] = upKey(id); R.stats.upgrades = (R.stats.upgrades || 0) + 1; say(R, `${m.name}'s ${CARD.get(id).name} became ${CARD.get(upKey(id)).name}.`); toMap(R); return R; }
 			if (a.t === 'leave') { toMap(R); return R; }
 			throw new Error('unknown action ' + a.t);
 		}

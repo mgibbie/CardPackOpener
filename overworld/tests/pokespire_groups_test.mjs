@@ -24,11 +24,11 @@ const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.mo
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // ---- the mark of a record's rules
-A(Run.RUN_REV === 3 && Run.RUN_REV_MIN === 2 && Run.newRun({ seed: 1 }).rev === 3 && Run.newRun({ seed: 1, rev: 2 }).rev === 2 && Run.newRun({ seed: 1, rev: 1 }).rev === 3 && Run.newRun({ seed: 1, rev: 9 }).rev === 3, 'a new run is of rules 3; one may still be begun under rules 2, and under no others');
-A(Rec.head() === 'zz03' && Rec.ACTS_RE.test(Rec.head()) && Rec.rulesOf('zz03') === 3 && Rec.rulesOf('zz030a0b') === 3 && Rec.rulesOf('') === 2 && Rec.rulesOf('0a0b') === 2, 'a new record begins with the mark of its rules; a record with no mark is of rules 2');
-A(Rec.rulesOf('zz09') === null && Rec.rulesOf('zz02') === null && Rec.rulesOf('zz') === null && Rec.replay('abc', '', 'zz09') === null && Rec.replay('abc', '', 'zz090000') === null, 'a mark that names rules this game does not have is refused');
+A(Run.RUN_REV >= 3 && Run.RUN_REV_MIN === 2 && Run.newRun({ seed: 1 }).rev === Run.RUN_REV && Run.newRun({ seed: 1, rev: 2 }).rev === 2 && Run.newRun({ seed: 1, rev: 3 }).rev === 3 && Run.newRun({ seed: 1, rev: 1 }).rev === Run.RUN_REV && Run.newRun({ seed: 1, rev: 99 }).rev === Run.RUN_REV, 'a new run is of the newest rules; one may still be begun under rules 2 or 3, and under none the game does not have');
+A(Rec.head(3) === 'zz03' && Rec.head() === 'zz' + Run.RUN_REV.toString(36).padStart(2, '0') && Rec.ACTS_RE.test(Rec.head()) && Rec.rulesOf('zz03') === 3 && Rec.rulesOf('zz030a0b') === 3 && Rec.rulesOf('') === 2 && Rec.rulesOf('0a0b') === 2, 'a new record begins with the mark of its rules; a record with no mark is of rules 2');
+A(Rec.rulesOf('zz0z') === null && Rec.replay('abc', '', 'zz0z') === null && Rec.rulesOf('zz02') === null && Rec.rulesOf('zz') === null && Rec.replay('abc', '', 'zz09') === null && Rec.replay('abc', '', 'zz090000') === null, 'a mark that names rules this game does not have is refused');
 A(Rec.bodyOf('zz030a0b') === '0a0b' && Rec.bodyOf('0a0b') === '0a0b' && Rec.count('zz030a0b') === 2 && Rec.count('0a0b') === 2 && Rec.count('zz03') === 0, 'the mark is not counted as an action');
-A(Rec.replay('abc', '', 'zz03').R.rev === 3 && Rec.replay('abc', '', '').R.rev === 2 && Rec.startRun('abc').rev === 3 && Rec.startRun('abc', '', 2).rev === 2, 'a record is played by the rules its mark names');
+A(Rec.replay('abc', '', 'zz03').R.rev === 3 && Rec.replay('abc', '', '').R.rev === 2 && Rec.startRun('abc').rev === Run.RUN_REV && Rec.startRun('abc', '', 2).rev === 2, 'a record is played by the rules its mark names');
 {
 	// ("zz" can never be an action: the place it stands for is refused)
 	const R = Run.newRun({ seed: 3 }); let threw = false;
@@ -38,7 +38,7 @@ A(Rec.replay('abc', '', 'zz03').R.rev === 3 && Rec.replay('abc', '', '').R.rev =
 {
 	// (the server's pay: older rules only for a run begun before the newer ones existed)
 	const day = Rec.RULES_SINCE[3];
-	A(day === Date.UTC(2026, 11, 16) && Rec.rulesInTime(2, day - 1) && !Rec.rulesInTime(2, day) && !Rec.rulesInTime(2, day + 86_400_000) && Rec.rulesInTime(3, day - 1) && Rec.rulesInTime(3, day + 86_400_000), 'a record of rules 2 is paid only for a run begun before rules 3 existed; a record of rules 3 always');
+	A(day === Date.UTC(2026, 11, 16) && Rec.rulesInTime(2, day - 1) && !Rec.rulesInTime(2, day) && !Rec.rulesInTime(2, day + 86_400_000) && Rec.rulesInTime(3, day - 1) && Rec.rulesInTime(3, day + 3_600_000) && Rec.rulesInTime(Run.RUN_REV, day + 400 * 86_400_000), 'a record of rules 2 is paid only for a run begun before rules 3 existed; a record of the newest rules always');
 }
 
 // ---- runs recorded before the change still play to the very same end
@@ -49,7 +49,7 @@ for (const r of OLD) {
 	const out = Rec.replay(r.seed, r.campaign, r.acts);
 	A(!!out && out.done && out.n === Rec.count(r.acts) && out.R.rev === 2 && same(digest(out.R), r.end), `the run "${r.seed}" (${r.campaign || 'random region'}, ${Rec.count(r.acts)} actions) plays to the same end as when it was recorded`, out && { done: out.done, n: out.n, end: digest(out.R), was: r.end });
 	// (the same letters under rules 3: this is what a run in progress would have met without its own rules)
-	let o3 = null; try { o3 = Rec.replay(r.seed, r.campaign, Rec.head() + r.acts); } catch { o3 = null; }
+	let o3 = null; try { o3 = Rec.replay(r.seed, r.campaign, Rec.head(3) + r.acts); } catch { o3 = null; }
 	if (!o3 || !o3.done || !same(digest(o3.R), r.end)) moved++;
 }
 A(moved >= 4, 'played by rules 3 instead, the same letters go somewhere else (so the rules 2 path is what keeps them)', moved);

@@ -198,3 +198,26 @@ S2 gets a first rough tuning of its own so the game is not left easy until S7.
 - **Not done:** this is a first rough setting, not S7's tuning, and no person has played it yet. Late fights are harder
   for a matched team than early ones. On a wide screen the six name plates touch. A random region can still put a
   legendary Pokémon in an early wild group (it could before, as a lone enemy).
+
+### S3. Upgrades (2026-12-15)
+- **Every move card has one upgraded form** (`pokespire/js/upgrades.js`, 883 forms): its name with a "+", one thing made
+  better, never cheaper. It is the same card otherwise (same picture, same effects on the field).
+- **The rule, the first that fits:** damage about 30% more, at least +2 (586 cards); a condition +1 (119); it also draws
+  a card (110); Exhaust removed (23); weather, terrain or a screen 2 turns more (17); a heal 10 points more (14); a card
+  that already draws, 1 more (7); Block about 30% more, at least +3 (5). `UPGRADE_BY_HAND` is the table for exceptions.
+- **Where (rules 4):** at a Pokémon Center you rest, OR upgrade one card of one Pokémon, OR forget a card, as before. A
+  card is upgraded once. The page shows each card as it will be, the changed words green, and says what became what.
+- **Enemies** never hold upgraded cards. A Pokémon keeps its upgrades through its fights, levels and evolutions.
+- **Runs in progress** under rules 2 and 3 have no upgrades and play on unchanged; six runs recorded under rules 3
+  (`overworld/tests/pokespire_rules3_records.json`) must play to the same end.
+- **The test player** upgrades its dearest attack when its team is in good health. Its results did not move: 5 of 60
+  runs won under rules 3 and under rules 4.
+- Test: `pokespire_upgrades_test.mjs` (73 checks: the rule on every card, a real fight, the Center by mouse, by finger
+  and by keys alone, the recorded runs).
+- **Different from the plan:**
+  - Ability cards have NO upgraded form. They are a Pokémon's own powers, never cards in a deck, so there is nothing to
+    upgrade at a Center. The plan said all 1,197 cards.
+  - The exceptions table holds one card (Guard). The 110 cards that only "also draw a card" are the ones the rule serves
+    least well (scaling attacks such as Flail, one-off effects such as Trick); each deserves a hand-written upgrade.
+  - No event or relic upgrades a card yet (that comes with S5 and S6), and the upgrade has no animation of its own: the
+    page shows a message.

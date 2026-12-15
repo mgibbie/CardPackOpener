@@ -8,6 +8,7 @@
 // Pokemon standing; escapes end only normal fights, with no reward. The plan's section 3 defines the conditions, section 4
 // the turn and the rules the engine had to choose.
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
+import { upgradeCard } from './upgrades.js';
 import { CHART } from '../../overworld/rules/tables.js';
 
 /** Pokespire's own cards that are not a move: Guard, the Block card in every starter deck (the owner, 2026-12-13). */
@@ -19,6 +20,9 @@ export const COMBAT_REV = 3;   // 2: Guard, sudden death; 3: held items' effects
 export const SUDDEN_DEATH = 20;
 export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS].map((c) => [c.id, c]));
 export const ABILITY = new Map(ABILITY_CARDS.map((c) => [c.id, c]));
+// (S3: each move card's upgraded form stands in the same table under "<id>+". Its `id` is still the card's own, so its
+//  picture, its effects on the field and every rule that names a card know it for the same card.)
+for (const c of [...CARD.values()]) { const u = upgradeCard(c); if (u) CARD.set(u.key, u); }
 const cardOf = (id) => CARD.get(id) || ABILITY.get(id) || null;
 
 export const HAND_SIZE = 5, ENERGY = 3, MAX_HAND = 10;
