@@ -440,3 +440,23 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     comes with the boss tier.
   - **Still nothing gives a curse.** `addCurse` exists; the relics and events that hand curses out are in later tiers.
 - **Left:** uncommon (34 open), rare (33), boss (30), shop (19), event (19); then the relics test's tiers.
+
+### S6, batch 2: the 34 uncommon relics (2026-12-15)
+- **Answered:** all 34 open uncommon rows. **78 of 180 rows are answered, 102 are open** (rare 33, boss 30, shop 19,
+  event 19, and 1 more).
+- **34 Spire relics** (`since: 11`), all named after items of the overworld game and all with the game's own icon
+  (3 of them with its background made clear). Each has an icon of its own: one was renamed (Teachy TV) because the two
+  bows share Silk Scarf's icon.
+- **Rules 11:** they are found (240 Poké Dollars at a Mart). Six runs recorded under rules 10
+  (`pokespire_rules10_records.json`) play to the same end.
+- **New on the road:** a card kept ready for the first hand of each fight, cards learned upgraded, cards given up for
+  max HP (a button on the reward screen), a berry after every win, treasures that hold two key items, healing on entering
+  a Pokémon Center by the size of the deck, max HP with each curse.
+- **New in a fight:** a curse that may be played (1 HP, Exhausted), every third Attack or Skill of a turn, Vulnerable and
+  Weak made stronger, a shuffle of the deck as something a relic answers to, Dexterity for one turn.
+- Test: `pokespire_relics_test.mjs`, now 90 checks.
+- **Different from that game, or weak:**
+  - **"Choose a card to start each combat with" picks the card at random** (Ruby, Sapphire, Dawn Stone). Choosing needs
+    a screen that asks on picking a relic up, which does not exist.
+  - **"Give up the cards for max HP" gives 2 max HP to every Pokémon**, not to one.
+  - The reward screen's new button was not looked at on the page; the page suites pass with it.
