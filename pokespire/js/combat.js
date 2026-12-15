@@ -8,7 +8,7 @@
 // Pokemon standing; escapes end only normal fights, with no reward. The plan's section 3 defines the conditions, section 4
 // the turn and the rules the engine had to choose.
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
-import { upgradeCard } from './upgrades.js';
+import { upgradeCard, upKey } from './upgrades.js';
 import { CHART } from '../../overworld/rules/tables.js';
 
 /** Pokespire's own cards that are not a move: Guard, the Block card in every starter deck (the owner, 2026-12-13). */
@@ -26,6 +26,18 @@ for (const c of [...CARD.values()]) { const u = upgradeCard(c); if (u) CARD.set(
 const cardOf = (id) => CARD.get(id) || ABILITY.get(id) || null;
 
 export const HAND_SIZE = 5, ENERGY = 3, MAX_HAND = 10;
+// S4 (Plans/POKESPIRE_SPIRE_PLAN.md): the words the fight lacked. None of them is on a card of the game yet, so no fight
+// that was possible before goes differently (the recorded runs of rules 2, 3 and 4 must still play to the same end).
+//   a card:  ethereal (left in the hand at the end of the turn, it is Exhausted), innate (in the first hand),
+//            cost 'X' (it takes all the energy; its `x` effects happen that many times), unplayable,
+//            hooks { turnEnd, drawn, cardPlayed, discarded, exhausted: fx; limit: n } (what it does from the hand: curses)
+//   effects: addCard, choose (the player picks cards: to discard, Exhaust, take, put on the deck, upgrade, play...),
+//            discover (one of three offered), x, channel / evoke / slots (charges), stance / mantra
+//   charges: a Pokemon holds up to SLOTS of them. Each acts at the end of its turn and bursts when pushed out or evoked.
+//   stances: calm (2 energy on leaving), rage (deals and takes double), peak (3 energy on entering, deals triple, one turn)
+export const SLOTS = 3;
+export const CHARGE = { Electric: { passive: 3, evoke: 8 }, Ice: { passive: 2, evoke: 5 }, Dark: { passive: 6, evoke: 0 }, Psychic: { passive: 1, evoke: 2 } };
+export const STANCES = ['calm', 'rage', 'peak'], MANTRA = 10;
 const STATUS = ['burn', 'poison', 'toxic', 'paralysis', 'sleep', 'freeze'];
 const DEBUFF = ['weak', 'vulnerable', 'frail'];
 const STATS = ['strength', 'dexterity'];
@@ -36,7 +48,7 @@ const TIMED = ['weak', 'vulnerable', 'frail', 'paralysis', 'confusion', 'taunt',
 const ROUND = ['flinch', 'wideguard', 'quickguard', 'snatch', 'magiccoat', 'powder', 'electrified', 'quashed', 'spotlight',
 	'destinybond', 'grudge'];
 /** Every condition the engine knows (pokespire_combat_test checks each one the cards use is here). */
-export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'buffer', 'bound', 'stockpile', 'trapped',
+export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'surge', 'doubleAttack', 'doubleSkill', 'mantra', 'buffer', 'bound', 'stockpile', 'trapped',
 	'discount', 'perish', 'identified', 'charged', 'regen', 'empower', 'empowered', 'focus', 'lockon', 'nightmare', 'bide', 'endure',
 	'drowsy', 'substitute', 'imprison', 'seeded', 'gulp', 'same', 'random', 'status', 'any']);
 
@@ -86,11 +98,13 @@ export function newCombat(opts) {
 			uid: (side === 'you' ? 'y' : 'f') + i, side, i, species: u.species || u.name, name: u.name || u.species,
 			types: (u.types || ['Normal']).slice(), maxHp: u.maxHp, hp: u.hp == null ? u.maxHp : Math.min(u.hp, u.maxHp),
 			rank: u.rank || (side === 'foe' ? S.kind : 'normal'), block: 0, c: {}, ab, item: u.item ? { ...u.item } : null,
-			usedItem: null, lostItem: false, draw: shuffle(S, deck), hand: [], discard: [], exhaust: [], energy: 0, fainted: false,
+			usedItem: null, lostItem: false, draw: innateFirst(shuffle(S, deck)), hand: [], charges: [], slots: SLOTS, stance: null, discard: [], exhaust: [], energy: 0, fainted: false,
 			gone: false, turns: 0, t: {}, ctr: {}, once: {}, every: {}, delayed: [], nextDraw: 0, form: null, intent: null,
 			lastPlayed: null, taken: { all: 0, Physical: 0, Special: 0, last: 0, by: null }, hpAtTurn: 0, plays: {},
 		};
 	};
+	// (S4: a card that is innate starts on top of the draw pile; a deck with none is left as it was shuffled)
+	const innateFirst = (d) => (d.some((x) => CARD.get(x.id).innate) ? [...d.filter((x) => CARD.get(x.id).innate), ...d.filter((x) => !CARD.get(x.id).innate)] : d);
 	(opts.you || []).forEach((u, i) => S.units.push(mk('you', u, i)));
 	(opts.foe || []).forEach((u, i) => S.units.push(mk('foe', u, i)));
 	for (const u of S.units) fire(S, u, 'combatStart', {});
@@ -385,6 +399,8 @@ export function calcHit(S, a, t, card, n, o = {}) {
 	if (a.c.empower > 0) d *= 1.5;
 	if (a.c['empowered:' + type] > 0 || a.c['empowered:any'] > 0) d *= 1.5;
 	if (a.form === 'blade') d *= 1.5; else if (a.form === 'shield') d *= 0.5;
+	if (a.stance === 'rage') d *= 2; else if (a.stance === 'peak') d *= 3;
+	if (t.stance === 'rage') d *= 2;
 	if (a.c.focus > 0 && !(t.c.luckychant > 0)) d *= 1.5;
 	if (card.cost === 0 && tags.includes('priority') && t.c.quickguard > 0) d = 0;
 	d = Math.floor(d);
@@ -544,6 +560,7 @@ const canLoseItem = (S, u, ig) => u.item && !(mods(S, u, 'noSteal', ig).some((p)
 function costOf(S, u, inst) {
 	const c = CARD.get(inst.id);
 	if (!c) return 0;
+	if (c.cost === 'X') return inst.cc != null ? inst.cc : Math.max(0, u.energy);   // (S4: X takes all the energy there is)
 	let cost = inst.cc != null ? inst.cc : c.cost;
 	if (S.field.rooms.trickroom > 0) cost = cost >= 2 ? cost - 1 : cost === 0 ? 1 : cost;
 	for (const p of mods(S, u, 'costMinus')) {
@@ -564,10 +581,14 @@ const hasOp = (c, op) => { const w = (fx) => (fx || []).some((f) => f.op === op 
 const fxOf = (c, op) => { const out = []; const w = (fx) => (fx || []).forEach((f) => { if (f.op === op) out.push(f); w(f.fx); }); w(c.fx); return out; };
 
 /** Why u can't play this card now (null: it can). */
+/** S4: the fewest cards a turn that a card held in the hand allows (null: no limit). */
+function handLimit(u) { let lim = null; for (const x of u.hand) { const c = CARD.get(x.id), n = c && c.hooks && c.hooks.limit; if (n != null) lim = lim == null ? n : Math.min(lim, n); } return lim; }
 export function cantPlay(S, u, inst, free) {
 	const c = CARD.get(inst.id);
 	if (!c) return 'unknown card';
 	if (u.fainted || u.gone) return 'fainted';
+	if (c.unplayable) return 'unplayable';
+	if (u.side === 'you') { const lim = handLimit(u); if (lim != null && (u.t.played || 0) >= lim) return 'no more cards this turn'; }
 	if (!free && costOf(S, u, inst) > u.energy) return 'not enough energy';
 	if (c.kind === 'attack' && (u.c.sleep > 0 || u.c.freeze > 0) && !(u.c.sleep > 0 && fxOf(c, 'requires').some((f) => f.cond === 'sleep'))) return u.c.freeze > 0 ? 'frozen' : 'asleep';
 	if (c.kind === 'skill' && u.c.taunt > 0) return 'taunted';
@@ -618,6 +639,7 @@ const needsAlly = (c) => { const w = (fx) => (fx || []).some((f) => f.to === 'al
 /** Everything the player may do now: [{ t:'play', u, h, tgt?, ally? }, { t:'flee' }, { t:'end' }]. */
 export function legal(S) {
 	if (S.phase !== 'player') return [];
+	if (S.pending) return pendingLegal(S);   // (S4: a card is waiting for the player to pick)
 	const out = [];
 	for (const u of standing(S, 'you')) {
 		u.hand.forEach((inst, h) => {
@@ -645,6 +667,7 @@ export function label(S, a) {
 export function act(S0, a) {
 	const S = structuredClone(S0);
 	if (S.phase !== 'player') throw new Error('the combat is over');
+	if (S.pending) { pickAct(S, a); return S; }
 	if (a.t === 'end') { endPlayerTurn(S); return S; }
 	if (a.t === 'flee') { if (!S.offer) throw new Error('no escape offered'); S.phase = 'fled'; S.reward.none = true; return S; }
 	if (a.t !== 'play') throw new Error('unknown action ' + a.t);
@@ -657,10 +680,11 @@ export function act(S0, a) {
 	const c = CARD.get(inst.id);
 	const tg = targetChoices(S, u, c);
 	if ((c.target === 'enemy' || c.target === 'any' || c.target === 'ally') && !tg.includes(a.tgt)) throw new Error('bad target');
-	u.energy -= costOf(S, u, inst);
+	const paid = costOf(S, u, inst);
+	u.energy -= paid;
 	if (u.c.discount > 0) delete u.c.discount;
 	u.hand.splice(a.h, 1);
-	playCard(S, u, inst, a.tgt ? byUid(S, a.tgt) : null, a.ally ? byUid(S, a.ally) : null);
+	playCard(S, u, inst, a.tgt ? byUid(S, a.tgt) : null, a.ally ? byUid(S, a.ally) : null, c.cost === 'X' ? { x: paid } : {});
 	return S;
 }
 
@@ -677,20 +701,40 @@ function playCard(S, u, inst, tgt, ally, opt = {}) {
 	// Powder: a Fire attack doesn't happen, and the user loses 25%
 	if (c.kind === 'attack' && c.type === 'Fire' && u.c.powder > 0) { loseHp(S, u, u.maxHp * 0.25, 'self'); toPile(S, u, inst, c, opt); return; }
 	u.t.played = (u.t.played || 0) + 1;
+	u.ctr.played = (u.ctr.played || 0) + 1;
 	u.t[c.kind] = (u.t[c.kind] || 0) + 1;
 	if (c.kind === 'attack') { u.ctr.attacks = (u.ctr.attacks || 0) + 1; if (hasMod(S, u, 'choiceLock') && !u.t.lockId) u.t.lockId = c.id; }
 	u.plays[c.id] = (u.plays[c.id] || 0) + 1;
 	const ctx = { u, card: c, inst, targets, target: targets[0], ally: ally || pick(S, alliesOf(S, u)) || null, dealt: 0 };
 	const fx = c.fx || [];
+	ctx.x = opt.x != null ? opt.x : c.cost === 'X' ? (u.side === 'you' ? u.energy : ENERGY) : 0;
+	if (!opt.noAsk) { ctx.topFx = fx; ctx.topBase = 0; }
 	const di = fx.findIndex((f) => f.op === 'delay');
 	if (di >= 0) {
 		u.delayed.push({ due: (u.turns || 0) + (fx[di].turns || 1), id: c.id, fx: fx.filter((f) => f.op !== 'delay'), tgt: targets.map((t) => t.uid), ally: ctx.ally && ctx.ally.uid });
 		say(S, `${c.name} will land later.`);
+		ctx.replayed = true;
 	} else run(S, ctx, fx);
+	if (S.pending) { S.pending.opt = { copy: !!opt.copy }; return; }   // (S4: the player picks; pickAct finishes the card)
+	finishPlay(S, u, inst, c, ctx, opt);
+}
+/** What follows a card's effects: it may happen twice, the triggers fire, it goes to its pile. */
+function finishPlay(S, u, inst, c, ctx, opt) {
+	const fx = c.fx || [], targets = ctx.targets;
+	// (S4: the next Attack or Skill twice, or the first cards of each turn twice. The second time asks nothing.)
+	if (!opt.copy && !ctx.replayed && !u.fainted && (S.phase === 'player' || S.phase === 'enemy')) {
+		let again = false;
+		if (c.kind === 'attack' && u.c.doubleAttack > 0) { again = true; u.c.doubleAttack--; if (!u.c.doubleAttack) delete u.c.doubleAttack; }
+		else if (c.kind === 'skill' && u.c.doubleSkill > 0) { again = true; u.c.doubleSkill--; if (!u.c.doubleSkill) delete u.c.doubleSkill; }
+		else { const n = mods(S, u, 'echo').reduce((a, p) => a + (p.n || 1), 0); if (n > 0 && (u.t.echoed || 0) < n && (u.t.played || 0) <= n) { again = true; u.t.echoed = (u.t.echoed || 0) + 1; } }
+		if (again) { ctx.replayed = true; ctx.topFx = null; say(S, `${c.name} happens again.`); run(S, ctx, fx); }
+	}
 	u.lastPlayed = c.id;
 	S.lastCard = { id: c.id, by: u.uid };
 	if (!u.fainted) fire(S, u, c.kind === 'attack' ? 'attackPlayed' : 'skillPlayed', { card: c, type: c.type, tags: c.tags || [], cat: c.cat, targetsSet: targets });
 	if (!u.fainted) fire(S, u, 'cardPlayed', { card: c });
+	u.lastKind = c.kind;
+	if (!opt.copy && u.side === 'you' && !u.fainted) for (const x of u.hand.slice()) hook(S, u, x, 'cardPlayed');
 	if (!opt.copy) for (const o of foesOf(S, u)) fire(S, o, 'enemyPlays', { src: u, card: c, tags: c.tags || [], type: c.type });
 	for (const o of foesOf(S, u)) for (const p of mods(S, o, 'foeMill')) for (let i = 0; i < p.n; i++) { refill(S, u); const x = u.draw.shift(); if (x) u.discard.push(x); }
 	if (!ctx.sketched) toPile(S, u, inst, c, opt);
@@ -699,8 +743,161 @@ function playCard(S, u, inst, tgt, ally, opt = {}) {
 function toPile(S, u, inst, c, opt) {
 	if (opt.copy) return;
 	if (c.kind === 'power') { if (!u.ab.includes(c.id)) u.ab.push(c.id); return; }
-	if (c.exhaust || inst.exhaustOnce) { u.exhaust.push(inst); fire(S, u, 'exhaust', { card: c, inst }); }
+	if (c.exhaust || inst.exhaustOnce) exhaustInst(S, u, inst);
 	else u.discard.push(inst);
+}
+/** A card goes to the Exhaust pile. */
+function exhaustInst(S, u, inst) {
+	const c = CARD.get(inst.id);
+	u.exhaust.push(inst); u.ctr.exhausted = (u.ctr.exhausted || 0) + 1;
+	fire(S, u, 'exhaust', { card: c, inst });
+	hook(S, u, inst, 'exhausted');
+}
+/** S4: a card is discarded by an effect (not at the end of the turn). */
+function discardInst(S, u, inst) {
+	u.discard.push(inst); u.t.discarded = (u.t.discarded || 0) + 1;
+	fire(S, u, 'discard', { card: CARD.get(inst.id), inst });
+	hook(S, u, inst, 'discarded');
+}
+/** S4: what a card does from where it lies (a curse at the end of the turn, a card when it is drawn or discarded). */
+function hook(S, u, inst, name) {
+	const c = CARD.get(inst.id), fx = c && c.hooks && c.hooks[name];
+	if (!Array.isArray(fx) || u.fainted || u.gone || (S.phase !== 'player' && S.phase !== 'enemy')) return;
+	run(S, { u, card: c, inst, targets: [u], target: u, ally: null, dealt: 0, x: 0 }, fx);
+}
+/** S4: a new card into one of u's piles. */
+function putCard(S, u, inst, to) {
+	if (to === 'draw') u.draw.splice(ri(S, u.draw.length + 1), 0, inst);
+	else if (to === 'drawTop') u.draw.unshift(inst);
+	else if (to === 'drawBottom') u.draw.push(inst);
+	else if (to === 'discard' || u.side !== 'you' || u.hand.length >= MAX_HAND) u.discard.push(inst);
+	else u.hand.push(inst);
+}
+/** S4: the cards an effect may make at random: never an upgraded form, a curse or a status. */
+export function cardPool(p = {}) {
+	return [...CARD.values()].filter((c) => !c.up && c.kind !== 'curse' && c.kind !== 'status' && !c.unplayable && c.id !== 'struggle'
+		&& (!p.kind || arr(p.kind).includes(c.kind)) && (!p.type || arr(p.type).includes(c.type)) && (!p.set || c.set === p.set)
+		&& (p.cost == null || c.cost === p.cost) && (p.maxCost == null || (c.cost !== 'X' && c.cost <= p.maxCost)) && (!p.tag || (c.tags || []).includes(p.tag))).map((c) => c.id);
+}
+const fits = (inst, flt) => { if (!flt) return true; const c = CARD.get(inst.id); return !!c && (!flt.kind || arr(flt.kind).includes(c.kind)) && (!flt.notKind || !arr(flt.notKind).includes(c.kind)) && (!flt.type || c.type === flt.type) && (flt.up == null || !!c.up === flt.up) && (flt.canUp == null || (!c.up && CARD.has(upKey(c.id))) === flt.canUp) && (flt.maxCost == null || (c.cost !== 'X' && c.cost <= flt.maxCost)); };
+const pileOf = (u, from, look) => (from === 'draw' ? u.draw.slice(0, look || u.draw.length) : from === 'discard' ? u.discard.slice() : from === 'exhaust' ? u.exhaust.slice() : u.hand.slice());
+const takeOut = (u, inst) => { for (const p of ['hand', 'draw', 'discard', 'exhaust']) { const i = u[p].findIndex((x) => x.k === inst.k); if (i >= 0) return u[p].splice(i, 1)[0]; } return null; };
+const TITLE = { discard: 'Discard', exhaust: 'Exhaust', hand: 'Take', drawTop: 'Put on top of the deck', drawBottom: 'Put under the deck', upgrade: 'Upgrade', copy: 'Copy', play: 'Play', retain: 'Keep', cost0: 'Make free' };
+/** S4: do to the chosen cards what the effect says. */
+function applyChoice(S, ctx, f, insts) {
+	const u = ctx.u, then = f.then || 'discard';
+	let cost = 0;
+	for (const inst of insts) {
+		const c = CARD.get(inst.id);
+		cost += c && Number.isFinite(c.cost) ? c.cost : 0;
+		if (then === 'upgrade') { if (c && !c.up && CARD.has(upKey(c.id))) inst.id = upKey(c.id); continue; }
+		if (then === 'copy') { for (let i = 0; i < (f.copies || 1); i++) putCard(S, u, { k: ++S.k, id: inst.id }, f.to || 'hand'); continue; }
+		if (then === 'retain') { inst.keep = true; continue; }
+		if (then === 'cost0') { inst.cc = 0; if (!f.ccKeep) inst.ccTurn = true; continue; }
+		if (!takeOut(u, inst)) continue;
+		if (then === 'exhaust') exhaustInst(S, u, inst);
+		else if (then === 'hand') { if (f.cc != null) { inst.cc = f.cc; inst.ccTurn = true; } putCard(S, u, inst, 'hand'); }
+		else if (then === 'drawTop' || then === 'drawBottom') putCard(S, u, inst, then);
+		else if (then === 'play') playCard(S, u, inst, pick(S, foesOf(S, u)), null, { noAsk: true });
+		else discardInst(S, u, inst);
+	}
+	ctx.chosen = insts.length; ctx.chosenCost = cost;
+	if (f.per && insts.length) { const keep = ctx.topFx; ctx.topFx = null; for (let i = 0; i < insts.length; i++) run(S, ctx, f.per); ctx.topFx = keep; }
+}
+const pendingOf = (ctx, at, more) => ({ u: ctx.u.uid, at, card: ctx.card.key || ctx.card.id, inst: ctx.inst || null, tgts: (ctx.targets || []).map((t) => t.uid), ally: ctx.ally ? ctx.ally.uid : null, dealt: ctx.dealt || 0, x: ctx.x || 0, sketched: !!ctx.sketched, replayed: !!ctx.replayed, picked: [], ...more });
+/** S4: the effects that may ask the player. Each returns true when it has asked (the card waits), false when it is done. */
+const ASK = {
+	choose: (S, ctx, f, at) => {
+		const u = ctx.u, cands = pileOf(u, f.from || 'hand', f.look).filter((x) => !(ctx.inst && x.k === ctx.inst.k) && fits(x, f.filter));
+		if (!cands.length) { ctx.chosen = 0; return false; }
+		const n = f.all ? cands.length : Math.min(f.n || 1, cands.length);
+		const ask = at != null && u.side === 'you' && S.phase === 'player' && !f.random && !f.all && (f.upTo || cands.length > n);
+		if (!ask) {
+			const pool = cands.slice(), got = [];
+			if (!(f.upTo && !f.random && !f.all)) while (got.length < n && pool.length) got.push(f.random ? pool.splice(ri(S, pool.length), 1)[0] : pool.shift());
+			applyChoice(S, ctx, f, got);
+			return false;
+		}
+		S.pending = pendingOf(ctx, at, { kind: 'choose', f, cands: cands.map((x) => x.k), need: n, upTo: !!f.upTo, title: f.title || `${TITLE[f.then || 'discard']} ${f.upTo ? 'up to ' : ''}${n} card${n > 1 ? 's' : ''}` });
+		return true;
+	},
+	discover: (S, ctx, f, at) => {
+		const u = ctx.u, pool = cardPool(f.pool || {}), offers = [];
+		while (offers.length < (f.n || 3) && pool.length) offers.push(pool.splice(ri(S, pool.length), 1)[0]);
+		if (!offers.length) return false;
+		if (!(at != null && u.side === 'you' && S.phase === 'player') || offers.length === 1) { gain(S, u, f, pick(S, offers)); return false; }
+		S.pending = pendingOf(ctx, at, { kind: 'discover', f, offers, need: 1, upTo: false, title: f.title || 'Take a card' });
+		return true;
+	},
+};
+function gain(S, u, f, id) { const inst = { k: ++S.k, id: f.up && CARD.has(upKey(id)) ? upKey(id) : id }; if (f.cc != null) { inst.cc = f.cc; if (!f.ccKeep) inst.ccTurn = true; } if (f.exhaustOnce) inst.exhaustOnce = true; putCard(S, u, inst, f.to || 'hand'); }
+/** What the player may do while a card waits: pick one of its cards, or say that is all. */
+function pendingLegal(S) {
+	const P = S.pending, out = [];
+	if (P.kind === 'discover') P.offers.forEach((_, k) => out.push({ t: 'pick', u: P.u, k }));
+	else for (const k of P.cands) if (!P.picked.includes(k)) out.push({ t: 'pick', u: P.u, k });
+	if (P.upTo) out.push({ t: 'done' });
+	return out;
+}
+function pickAct(S, a) {
+	const P = S.pending, u = byUid(S, P.u);
+	if (a.t === 'done') { if (!P.upTo) throw new Error('pick a card first'); }
+	else if (a.t === 'pick') {
+		if (P.kind === 'discover') { if (!(a.k >= 0 && a.k < P.offers.length)) throw new Error('no such card'); P.picked.push(a.k); }
+		else { if (!P.cands.includes(a.k) || P.picked.includes(a.k)) throw new Error('no such card'); P.picked.push(a.k); }
+		if (P.picked.length < P.need) return;
+	} else throw new Error('pick a card first');
+	S.pending = null;
+	const card = CARD.get(P.card), targets = P.tgts.map((id) => byUid(S, id)).filter(Boolean);
+	const ctx = { u, card, inst: P.inst, targets, target: targets[0], ally: P.ally ? byUid(S, P.ally) : null, dealt: P.dealt, x: P.x, sketched: P.sketched, replayed: P.replayed };
+	if (P.kind === 'discover') gain(S, u, P.f, P.offers[P.picked[0]]);
+	else applyChoice(S, ctx, P.f, P.picked.map((k) => [...u.hand, ...u.draw, ...u.discard, ...u.exhaust].find((x) => x.k === k)).filter(Boolean));
+	const rest = (card.fx || []).slice(P.at);
+	ctx.topFx = rest; ctx.topBase = P.at;
+	run(S, ctx, rest);
+	if (S.pending) { S.pending.opt = P.opt; return; }
+	finishPlay(S, u, P.inst, card, ctx, P.opt || {});
+}
+
+// ---------------------------------------------------------------- S4: charges and stances
+const surge = (u) => u.c.surge || 0;
+function chargeHit(S, u, type, n, lowest) {
+	const foes = foesOf(S, u); if (!foes.length || n <= 0) return;
+	const t = lowest ? foes.reduce((b, x) => (x.hp < b.hp ? x : b)) : pick(S, foes);
+	strike(S, { u, card: { type, kind: 'trigger', cat: 'Special', tags: [] } }, t, n, { fixed: true });
+}
+/** A charge bursts: Electric hits a random enemy, Ice gives Block, Dark hits the weakest enemy for all it stored, Psychic gives energy. */
+function evokeCharge(S, u, ch) {
+	if (ch.t === 'Electric') chargeHit(S, u, 'Electric', CHARGE.Electric.evoke + surge(u));
+	else if (ch.t === 'Ice') gainBlock(S, u, CHARGE.Ice.evoke + surge(u), false);
+	else if (ch.t === 'Dark') chargeHit(S, u, 'Dark', ch.v, true);
+	else if (ch.t === 'Psychic') u.energy += CHARGE.Psychic.evoke;
+	fire(S, u, 'evoke', { type: ch.t });
+}
+function channel(S, u, type) {
+	if (!CHARGE[type] || u.slots <= 0) return;
+	while (u.charges.length >= u.slots) evokeCharge(S, u, u.charges.shift());
+	u.charges.push({ t: type, v: type === 'Dark' ? CHARGE.Dark.passive + surge(u) : 0 });
+	u.ctr.channeled = (u.ctr.channeled || 0) + 1;
+	fire(S, u, 'channel', { type });
+}
+/** At the end of its turn each charge acts (Psychic acts at the start instead: 1 energy). */
+function chargesPassive(S, u) {
+	for (const ch of (u.charges || []).slice()) {
+		if (u.fainted || (S.phase !== 'player' && S.phase !== 'enemy')) return;
+		if (ch.t === 'Electric') chargeHit(S, u, 'Electric', CHARGE.Electric.passive + surge(u));
+		else if (ch.t === 'Ice') gainBlock(S, u, CHARGE.Ice.passive + surge(u), false);
+		else if (ch.t === 'Dark') ch.v += CHARGE.Dark.passive + surge(u);
+	}
+}
+function setStance(S, u, to) {
+	const from = u.stance || null; to = STANCES.includes(to) ? to : null;
+	if (from === to) return;
+	if (from === 'calm') u.energy += 2;
+	if (to === 'peak') u.energy += 3;
+	u.stance = to; u.ctr.stances = (u.ctr.stances || 0) + 1;
+	say(S, to ? `${u.name} enters ${to[0].toUpperCase() + to.slice(1)}.` : `${u.name} leaves ${from[0].toUpperCase() + from.slice(1)}.`);
+	fire(S, u, 'stanceChange', { from, to });
 }
 
 // ---------------------------------------------------------------- running effects
@@ -720,10 +917,14 @@ function resolve(S, ctx, to, def) {
 }
 /** Run an effect list. */
 export function run(S, ctx, fx) {
-	for (const f of fx || []) {
+	const list = fx || [];
+	for (let i = 0; i < list.length; i++) {
+		const f = list[i];
 		if (S.phase !== 'player' && S.phase !== 'enemy') return;
 		if (ctx.u.fainted && !ctx.ignoreFaint) return;
 		if (f.if && !test(S, ctx, f.if, 'op:' + (ctx.card ? ctx.card.id : '') + ':' + f.op)) continue;
+		// (S4: an effect that asks the player stops the card here; only a card's own list can wait, anything deeper picks for itself)
+		if (ASK[f.op]) { if (ASK[f.op](S, ctx, f, ctx.topFx && list === ctx.topFx ? (ctx.topBase || 0) + i + 1 : null)) return; continue; }
 		const h = OPS[f.op];
 		if (h) h(S, ctx, f);
 	}
@@ -763,6 +964,17 @@ export const IFS = {
 	maxLayers: (S, c, v) => { const side = c.src ? c.src.side : 'foe'; return (S.field.hazards[side].toxicspikes || 0) < v; },
 	teamHas: (S, c, v) => teamHas(S, c.u, v),
 	teamLacks: (S, c, v) => !teamHas(S, c.u, v),
+	// S4
+	stance: (S, c, v) => arr(v).includes(c.u.stance || 'none'),
+	playedAtLeast: (S, c, v) => (c.u.t.played || 0) >= v,
+	playedAtMost: (S, c, v) => (c.u.t.played || 0) <= v,
+	lastKind: (S, c, v) => c.u.lastKind === v,
+	chargesAtLeast: (S, c, v) => (c.u.charges || []).length >= v,
+	handAtMost: (S, c, v) => c.u.hand.length <= v,
+	discardedAtLeast: (S, c, v) => (c.u.t.discarded || 0) >= v,
+	xAtLeast: (S, c, v) => (c.x || 0) >= v,
+	chosenAtLeast: (S, c, v) => (c.chosen || 0) >= v,
+	cardKind: (S, c, v) => !!c.card && arr(v).includes((c.trigCard || c.card).kind),
 };
 function test(S, ctx, cond, key) {
 	for (const [k, v] of Object.entries(cond)) {
@@ -776,7 +988,7 @@ function test(S, ctx, cond, key) {
 
 /** The trigger names (pokespire_combat_test checks each one the cards use is fired). */
 export const TRIGGERS = new Set(['combatStart', 'combatEnd', 'turnStart', 'turnEnd', 'cardPlayed', 'attackPlayed', 'skillPlayed', 'hit',
-	'attacked', 'damaged', 'lowHp', 'statusApplied', 'enemyDies', 'allyFaints', 'faint', 'weather', 'terrain', 'itemUsed', 'enemyPlays', 'exhaust', 'heal']);
+	'attacked', 'damaged', 'lowHp', 'statusApplied', 'enemyDies', 'allyFaints', 'faint', 'weather', 'terrain', 'itemUsed', 'enemyPlays', 'exhaust', 'heal', 'discard', 'stanceChange', 'channel', 'evoke']);
 /** Fire u's ability triggers named `on`. */
 function fire(S, u, on, x) {
 	if ((u.fainted && !x.ignoreFaint) || u.gone) return;
@@ -809,6 +1021,7 @@ function drawCards(S, u, n) {
 		delete x.cc;
 		if (u.c.confusion > 0) x.cc = ri(S, 4);
 		u.hand.push(x);
+		hook(S, u, x, 'drawn');
 	}
 }
 
@@ -824,9 +1037,10 @@ function startRound(S) {
 function startTurn(S, u) {
 	u.turns++;
 	u.t = {};
-	u.block = 0;
+	if (!hasMod(S, u, 'keepBlock')) u.block = 0;
 	u.hpAtTurn = u.hp;
-	u.energy = ENERGY;
+	u.energy = ENERGY + mods(S, u, 'energyMod').reduce((a, p) => a + (p.n || 0), 0) + (u.charges || []).filter((ch) => ch.t === 'Psychic').length * CHARGE.Psychic.passive;
+	if (u.stance === 'peak') setStance(S, u, null);
 	u.form = u.form || null;
 	if (u.c.bide > 0) { const d = Math.floor((u.taken.all - (u.ctr.bideFrom || 0)) * 2); delete u.c.bide; const src = byUid(S, u.taken.by); if (src && !src.fainted && d > 0) strike(S, { u, card: { type: 'Normal', kind: 'attack', cat: 'Physical', tags: [] } }, src, d, { fixed: true }); }
 	// the delayed cards land
@@ -867,6 +1081,8 @@ function planIntent(S, u) {
 	if (!inst) { u.intent = null; return; }
 	// an enemy can't plan a card it can't play (Taunt, Disable, Torment, Imprison...): it takes the next one
 	for (let tries = 0; tries < 4 && cantPlay(S, u, inst, true); tries++) { u.discard.push(inst); refill(S, u); inst = u.draw.shift(); if (!inst) break; }
+	// (S4: a card that can never be played, a status card put in its deck, is never planned)
+	if (inst && CARD.get(inst.id) && CARD.get(inst.id).unplayable) { u.discard.push(inst); inst = null; }
 	if (!inst) { u.intent = null; return; }
 	const c = CARD.get(inst.id);
 	let tgt = null;
@@ -883,6 +1099,7 @@ function endTurnFor(S, u) {
 	if (u.fainted || u.gone) return;
 	fire(S, u, 'turnEnd', {});
 	if (u.fainted) return;
+	if (u.charges && u.charges.length) { chargesPassive(S, u); endCheck(S); if (u.fainted || (S.phase !== 'player' && S.phase !== 'enemy')) return; }
 	// damage over time
 	const tick = (cond, n, down) => { if (!(u.c[cond] > 0)) return; loseHp(S, u, n, cond); if (down) { u.c[cond] -= 1; if (u.c[cond] <= 0) delete u.c[cond]; } };
 	const heals = mods(S, u, 'statusHeals').flatMap((p) => arr(p.cond));
@@ -911,9 +1128,17 @@ function endTurnFor(S, u) {
 		// the hand: retained cards stay, the rest go to the discard pile
 		let keep = 0;
 		for (const p of mods(S, u, 'retain')) keep = p.n === 'all' ? 99 : Math.max(keep, p.n || 0);
-		const kept = [];
-		for (const x of u.hand) { const c = CARD.get(x.id); if (c && c.retain) kept.push(x); else if (keep > 0) { kept.push(x); keep--; } else u.discard.push(x); }
+		// (S4: what a card does from the hand at the end of the turn; then an ethereal card left in the hand is Exhausted)
+		for (const x of u.hand.slice()) hook(S, u, x, 'turnEnd');
+		if (u.fainted || (S.phase !== 'player' && S.phase !== 'enemy')) return;
+		const kept = [], gone = [];
+		for (const x of u.hand) {
+			const c = CARD.get(x.id);
+			if (x.ccTurn) { delete x.cc; delete x.ccTurn; }
+			if (x.keep) { delete x.keep; kept.push(x); } else if (c && c.retain) kept.push(x); else if (c && c.ethereal) gone.push(x); else if (keep > 0) { kept.push(x); keep--; } else u.discard.push(x);
+		}
 		u.hand = kept;
+		for (const x of gone) exhaustInst(S, u, x);
 	}
 }
 
@@ -1041,7 +1266,7 @@ export const OPS = {
 			heal(S, t, t.maxHp * N(ctx, pct));
 		}
 	},
-	loseHp: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) { if (f.whereHas && !(t.c[f.whereHas] > 0)) continue; loseHp(S, t, t.maxHp * f.pct, t === ctx.u ? 'cost' : 'attack', ctx.u); } },
+	loseHp: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) { if (f.whereHas && !(t.c[f.whereHas] > 0)) continue; loseHp(S, t, f.n != null ? f.n : t.maxHp * f.pct, t === ctx.u ? 'cost' : 'attack', ctx.u); } },   // (S4: or an exact amount, `n`)
 	revive: (S, ctx, f) => { const t = S.units.find((x) => x.side === ctx.u.side && x.fainted && !x.gone); if (!t) return; t.fainted = false; t.hp = Math.max(1, Math.floor(t.maxHp * f.pct)); t.c = {}; },
 	faintSelf: (S, ctx) => { const u = ctx.u; if (!alliesOf(S, u).length) return; u.hp = 0; ctx.ignoreFaint = true; checkFaint(S, u, null); },
 	// conditions
@@ -1064,6 +1289,14 @@ export const OPS = {
 	// cards, energy
 	draw: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) if (t.side === 'you') drawCards(S, t, f.n); },
 	drawNext: (S, ctx, f) => { ctx.u.nextDraw += f.n; },
+	// S4
+	addCard: (S, ctx, f) => { for (const t of resolve(S, ctx, f.who, 'self')) for (let i = 0; i < (f.n || 1); i++) { const id = f.id || pick(S, cardPool(f.pool || {})); if (id && CARD.has(id)) gain(S, t, f, id); } },
+	x: (S, ctx, f) => { const keep = ctx.topFx, n = Math.max(0, (ctx.x || 0) + (f.plus || 0)); ctx.topFx = null; for (let i = 0; i < n; i++) run(S, ctx, f.fx); ctx.topFx = keep; },
+	channel: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) for (let i = 0; i < (f.n || 1); i++) channel(S, t, f.type); },
+	evoke: (S, ctx, f) => { const u = ctx.u; for (let k = 0; k < (f.all ? u.charges.length + k : f.n || 1) && u.charges.length; k++) { const ch = u.charges.shift(); for (let i = 0; i < (f.times || 1); i++) evokeCharge(S, u, ch); } },
+	slots: (S, ctx, f) => { const u = ctx.u; u.slots = Math.max(0, Math.min(10, u.slots + f.n)); while (u.charges.length > u.slots) u.charges.pop(); },
+	stance: (S, ctx, f) => { for (const t of resolve(S, ctx, f.who, 'self')) setStance(S, t, f.to || null); },
+	mantra: (S, ctx, f) => { const u = ctx.u; u.c.mantra = (u.c.mantra || 0) + f.n; if (u.c.mantra >= MANTRA) { u.c.mantra -= MANTRA; if (!u.c.mantra) delete u.c.mantra; setStance(S, u, 'peak'); } },
 	energy: (S, ctx, f) => { if (f.set != null) ctx.u.energy = f.set; else ctx.u.energy += f.n; },
 	copyCard: (S, ctx, f) => {
 		const u = ctx.u, src = f.from === 'targetLast' ? (ctx.target && ctx.target.lastPlayed) : (ctx.trigCard && ctx.trigCard.id) || (S.lastCard && S.lastCard.id);
@@ -1216,10 +1449,18 @@ export function view(S) {
 		conds: Object.fromEntries(Object.entries(u.c).filter(([k, v]) => typeof v === 'number' && v !== 0 && !k.endsWith('Id'))),
 		item: u.item && u.item.name, fainted: u.fainted, gone: u.gone, energy: u.energy, ability: u.ab[0] || null,
 		draw: u.draw.length, discard: u.discard.length, exhaust: u.exhaust.length,
-		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, cost: costOf(S, u, x), why: S.phase === 'player' ? cantPlay(S, u, x) : 'not your turn' })) : undefined,
+		charges: (u.charges || []).map((ch) => ({ t: ch.t, v: ch.v })), slots: u.slots == null ? SLOTS : u.slots, stance: u.stance || null,
+		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, k: x.k, cost: costOf(S, u, x), ...(CARD.get(x.id) && CARD.get(x.id).cost === 'X' && x.cc == null ? { x: true } : {}), why: S.phase !== 'player' ? 'not your turn' : S.pending ? 'pick a card first' : cantPlay(S, u, x) })) : undefined,
 		intent: u.intent ? intentView(S, u) : null,
 	});
-	return { phase: S.phase, round: S.round, kind: S.kind, field: S.field, units: S.units.map(unit), offer: S.offer, reward: S.reward, log: S.log.slice(-8) };
+	return { phase: S.phase, round: S.round, kind: S.kind, field: S.field, units: S.units.map(unit), offer: S.offer, reward: S.reward, log: S.log.slice(-8), pending: pendingView(S) };
+}
+/** S4: what a waiting card asks of the player: { u, title, cards: [{ k, id, picked }], need, upTo }. */
+function pendingView(S) {
+	const P = S.pending; if (!P) return null;
+	const u = byUid(S, P.u), all = u ? [...u.hand, ...u.draw, ...u.discard, ...u.exhaust] : [];
+	const cards = P.kind === 'discover' ? P.offers.map((id, k) => ({ k, id, picked: false })) : P.cands.map((k) => ({ k, id: (all.find((x) => x.k === k) || { id: null }).id, picked: P.picked.includes(k) }));
+	return { u: P.u, kind: P.kind, title: P.title, cards, need: P.need, upTo: !!P.upTo, card: P.card };
 }
 function intentView(S, u) {
 	const it = u.intent, c = CARD.get(it.id);

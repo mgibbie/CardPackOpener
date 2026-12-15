@@ -172,7 +172,7 @@ export const artHTML = (card) => (paintedSrc(card.id) ? `<img class="ps-art ps-a
 
 // ---------------------------------------------------------------- the whole card (its frame, pokespire/css/card.css)
 const escH = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const KIND = { attack: ['⚔', 'Attack'], skill: ['✦', 'Skill'], power: ['❖', 'Power'] };
+const KIND = { attack: ['⚔', 'Attack'], skill: ['✦', 'Skill'], power: ['❖', 'Power'], curse: ['☠', 'Curse'], status: ['✖', 'Status'] };   // (S4: curses and status cards)
 /** A card that costs 3 is foil (it shimmers all the time); every card catches the light when it is pointed at. */
 export const isFoil = (card) => card.cost >= 3;
 /**
@@ -193,8 +193,8 @@ export function textHTML(card) {
 export function cardHTML(card, opt = {}) {
 	const c = TYPE_ART[card.type] || TYPE_ART.Normal, [ico, kind] = KIND[card.kind] || KIND.skill;
 	const cost = opt.cost != null ? opt.cost : card.cost;
-	const changed = opt.cost != null && card.cost != null && opt.cost !== card.cost ? (opt.cost < card.cost ? ' cheaper' : ' dearer') : '';
-	return `<div class="pc-card k-${escH(card.kind)}${isFoil(card) ? ' foil' : ''}${card.exhaust ? ' exhausts' : ''}${card.up ? ' up' : ''} tr-${tierOf(card)}${opt.cls ? ' ' + opt.cls : ''}" data-card="${escH(card.id)}" style="--t0:${c[0]};--t1:${c[1]};--t2:${c[2]};--t3:${c[3]}">`
+	const changed = card.cost !== 'X' && opt.cost !== 'X' && opt.cost != null && card.cost != null && opt.cost !== card.cost ? (opt.cost < card.cost ? ' cheaper' : ' dearer') : '';   // (S4: an X card's cost is all the energy there is, neither cheaper nor dearer)
+	return `<div class="pc-card k-${escH(card.kind)}${isFoil(card) ? ' foil' : ''}${card.exhaust ? ' exhausts' : ''}${card.up ? ' up' : ''}${card.unplayable ? ' unplayable' : ''}${card.ethereal ? ' ethereal' : ''} tr-${tierOf(card)}${opt.cls ? ' ' + opt.cls : ''}" data-card="${escH(card.id)}" style="--t0:${c[0]};--t1:${c[1]};--t2:${c[2]};--t3:${c[3]}">`
 		+ `<div class="pc-inner"><div class="pc-head"><span class="pc-cost${changed}">${cost == null ? '' : escH(cost)}</span><span class="pc-name">${escH(card.name)}</span></div>`
 		+ `<div class="pc-art">${artHTML(card)}<span class="pc-kind"><i>${ico}</i>${kind}</span></div>`
 		+ `<div class="pc-line"><span class="pc-type">${escH(card.type || 'Normal')}</span>${card.cat && card.cat !== 'Status' ? `<span class="pc-cat">${escH(card.cat)}</span>` : ''}${card.target === 'allEnemies' ? '<span class="pc-cat">All foes</span>' : ''}${card.exhaust ? '<span class="pc-cat">Exhaust</span>' : ''}</div>`

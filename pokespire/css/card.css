@@ -123,3 +123,8 @@
 /* S3: an upgraded card. Its name is green, and so are the words the upgrade changed. */
 .pc-card.up .pc-name { color: #8df28a; }
 .pc-text .pc-up { color: #0f7a22; font-weight: normal; background: rgba(120, 220, 120, .45); padding: 0 .12em; }
+
+/* S4: a card that can never be played (a curse, a status card) is dimmed; an ethereal card is pale. */
+.pc-card.unplayable .pc-art { filter: grayscale(1) brightness(.7); }
+.pc-card.unplayable .pc-cost { visibility: hidden; }
+.pc-card.ethereal .pc-inner { opacity: .82; }
