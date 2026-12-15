@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 5;   // 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 6;   // (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /**
  * S5: of the cards offered after a fight and at a Mart, this share is a Trainer card (any Pokemon may add one) and this
  * share a new attack of the Pokemon's own type (owner, 2026-12-15: "By type"); the rest are its own moves, as before.
@@ -328,7 +328,7 @@ function startCombat(R, type, level) {
 	R.inCombat = R.team.map((m, i) => (m.hp > 0 ? i : -1)).filter((i) => i >= 0);
 	const relics = relicCards(R);
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics }; });
-	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes });
+	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
 	R.stats.fights++;
@@ -382,7 +382,7 @@ function cardOffer(R, n, bias) {
 			// (S5: sometimes a Trainer card, sometimes a new attack of this Pokemon's type; otherwise one of its own moves)
 			const roll = rnd(R), what = roll < SPIRE.trainer ? 'trainer' : roll < SPIRE.trainer + SPIRE.attack ? 'attack' : null;
 			const types = (SPECIES[m.species] || { t: [] }).t;
-			const pool = !what ? [] : SPIRE_OFFERED.filter((c) => (what === 'trainer' ? !!c.trainer : !c.trainer && types.includes(c.type)) && !out.some((o) => o.id === c.id)).map((c) => ({ id: c.id, w: SPIRE_ODDS[c.r] || 1 }));
+			const pool = !what ? [] : SPIRE_OFFERED.filter((c) => (c.since || 5) <= R.rev && (what === 'trainer' ? !!c.trainer : !c.trainer && types.includes(c.type)) && !out.some((o) => o.id === c.id)).map((c) => ({ id: c.id, w: SPIRE_ODDS[c.r] || 1 }));
 			if (pool.length) { out.push({ id: weighted(R, pool).id, m: mi }); continue; }
 		}
 		const w = moveWeights(m.species, m.level).map((x) => ({ ...x, w: x.w * (bias ? (1 + CARD.get(x.id).cost) ** bias : 1) }))
