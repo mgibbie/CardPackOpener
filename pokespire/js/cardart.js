@@ -197,6 +197,6 @@ export function cardHTML(card, opt = {}) {
 	return `<div class="pc-card k-${escH(card.kind)}${isFoil(card) ? ' foil' : ''}${card.exhaust ? ' exhausts' : ''}${card.up ? ' up' : ''}${card.unplayable ? ' unplayable' : ''}${card.ethereal ? ' ethereal' : ''} tr-${tierOf(card)}${opt.cls ? ' ' + opt.cls : ''}" data-card="${escH(card.id)}" style="--t0:${c[0]};--t1:${c[1]};--t2:${c[2]};--t3:${c[3]}">`
 		+ `<div class="pc-inner"><div class="pc-head"><span class="pc-cost${changed}">${cost == null ? '' : escH(cost)}</span><span class="pc-name">${escH(card.name)}</span></div>`
 		+ `<div class="pc-art">${artHTML(card)}<span class="pc-kind"><i>${ico}</i>${kind}</span></div>`
-		+ `<div class="pc-line"><span class="pc-type">${escH(card.type || 'Normal')}</span>${card.cat && card.cat !== 'Status' ? `<span class="pc-cat">${escH(card.cat)}</span>` : ''}${card.target === 'allEnemies' ? '<span class="pc-cat">All foes</span>' : ''}${card.exhaust ? '<span class="pc-cat">Exhaust</span>' : ''}</div>`
+		+ `<div class="pc-line"><span class="pc-type">${escH(card.trainer ? 'Trainer' : card.type || 'Normal')}</span>${card.cat && card.cat !== 'Status' ? `<span class="pc-cat">${escH(card.cat)}</span>` : ''}${card.target === 'allEnemies' ? '<span class="pc-cat">All foes</span>' : ''}${card.exhaust ? '<span class="pc-cat">Exhaust</span>' : ''}</div>`
 		+ `<div class="pc-text">${textHTML(card)}</div>${opt.foot ? `<div class="pc-foot">${opt.foot}</div>` : ''}</div><div class="pc-sheen"></div></div>`;
 }

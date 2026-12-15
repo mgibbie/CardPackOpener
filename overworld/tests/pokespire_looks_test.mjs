@@ -36,7 +36,7 @@ const looks = {};
 // ---- cards: 30 of them, two frames each (the first cards by id of each type, so every motif is among them)
 {
 	const byType = new Map();
-	for (const c of [...CARD.values()].filter((c) => !c.up).sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!byType.has(c.type)) byType.set(c.type, []); if (byType.get(c.type).length < 2) byType.get(c.type).push(c); }
+	for (const c of [...CARD.values()].filter((c) => !c.up && c.set !== 'spire').sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!byType.has(c.type)) byType.set(c.type, []); if (byType.get(c.type).length < 2) byType.get(c.type).push(c); }
 	const picked = [...byType.values()].flat().slice(0, 30);
 	for (const c of picked) for (const f of [0, 2]) { const g = rec(); X.paintCard(g, c, f); looks['card:' + c.id + ':' + f] = sha(g.ops.join(';')); }
 }
@@ -92,7 +92,7 @@ A(fresh.length === 0, 'every look drawn is one that is kept' + (fresh.length ? '
 A(gone.length === 0, 'and every look kept is still drawn' + (gone.length ? ': ' + gone.length + ' are gone.' + HOW : ''), gone.length ? tell(gone) : null);
 // (the pin itself works: one pixel of one picture moved is seen)
 {
-	const c = [...CARD.values()].filter((c) => !c.up).sort((a, b) => (a.id < b.id ? -1 : 1))[0], g1 = rec(), g2 = rec();
+	const c = [...CARD.values()].filter((c) => !c.up && c.set !== 'spire').sort((a, b) => (a.id < b.id ? -1 : 1))[0], g1 = rec(), g2 = rec();
 	X.paintCard(g1, c, 0); X.paintCard(g2, c, 0);
 	const same = sha(g1.ops.join(';')) === sha(g2.ops.join(';'));
 	g2.ops[5] = g2.ops[5].replace(/^(-?\d+)/, (m) => String(+m + 1));

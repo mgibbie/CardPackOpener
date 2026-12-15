@@ -83,7 +83,7 @@ export function chooseRun(R, legalRun, r) {
 			if (R.team.some((m) => m.hp < m.maxHp * 0.7)) return { t: 'heal' };
 			// (S3: in good health it upgrades its dearest attack, the first such; where no card can be upgraded it does as it did)
 			const ups = any('upgrade');
-			if (ups.length) { const worth = (a) => { const c = CARD.get(R.team[a.m].deck[a.k]); return (c.kind === 'attack' ? 10 : 0) + (c.cost || 0); }; return ups.reduce((b, a) => (worth(a) > worth(b) ? a : b)); }
+			if (ups.length) { const worth = (a) => { const c = CARD.get(R.team[a.m].deck[a.k]); return (c.kind === 'attack' ? 10 : 0) + (Number.isFinite(c.cost) ? c.cost : 2); }; return ups.reduce((b, a) => (worth(a) > worth(b) ? a : b)); }
 			return any('forget').length ? one(any('forget')) : { t: 'heal' };
 		}
 		case 'shop': { const b = any('buy'); return b.length && r() < 0.7 ? one(b) : { t: 'leave' }; }

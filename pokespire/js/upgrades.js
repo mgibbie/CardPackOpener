@@ -77,10 +77,12 @@ function byRule(c) {
 /** The upgraded form of a card (null for a card that has none: a power, or a form that is already upgraded). */
 export function upgradeCard(c) {
 	if (!c || c.up || c.kind === 'power' || !c.id) return null;
-	const made = (UPGRADE_BY_HAND[c.id] && UPGRADE_BY_HAND[c.id](c)) || byRule(c);
+	// (a card may carry its own upgrade, written with it: `upgrade: { fx, text, mark }`, as the Spire set's do where the rule would be wrong)
+	const made = (c.upgrade && { ...c.upgrade, how: 'hand' }) || (UPGRADE_BY_HAND[c.id] && UPGRADE_BY_HAND[c.id](c)) || byRule(c);
 	const out = { ...c, key: upKey(c.id), base: c.id, up: true, name: c.name + UP_MARK, fx: made.fx || c.fx, text: made.text, mark: made.mark || '', how: made.how || 'hand' };
 	// (where the changed words stand in the new text: the first place the two texts differ, if the words are there)
 	if (out.mark) { const old = String(c.text || ''); let i = 0; while (i < old.length && i < out.text.length && old[i] === out.text[i]) i++; const from = Math.max(0, i - out.mark.length), at = out.text.indexOf(out.mark, from); out.markAt = at >= 0 ? at : out.text.lastIndexOf(out.mark); }
 	if (made.exhaust === false) delete out.exhaust;
+	delete out.upgrade;
 	return out;
 }

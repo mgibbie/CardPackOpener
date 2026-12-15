@@ -33,7 +33,7 @@ for (const rules of [2, 3, 4]) {
 	const bad = OLD.filter((r) => { const out = Rec.replay(r.seed, r.campaign, r.acts); return !(out && out.done && out.n === Rec.count(r.acts) && out.R.rev === rules && same(digest(out.R), r.end)); });
 	A(OLD.length === 6 && bad.length === 0, `the six runs recorded under rules ${rules} still play to the very same end`, bad.map((r) => r.seed));
 }
-A([...CARD.values()].every((c) => !c.ethereal && !c.innate && c.cost !== 'X' && !c.unplayable && !c.hooks && c.kind !== 'curse' && c.kind !== 'status'), 'no card of the game uses the new words yet');
+A([...CARD.values()].filter((c) => c.set !== 'spire').every((c) => !c.ethereal && !c.innate && c.cost !== 'X' && !c.unplayable && !c.hooks && c.kind !== 'curse' && c.kind !== 'status'), 'no move of the game itself uses the new words (only the Spire set does, from rules 5)');
 
 // ================================================================= cards made for this test
 const T = (id, o) => CARD.set(id, { id, name: id, type: 'Normal', kind: 'skill', cost: 1, target: 'self', fx: [], cat: 'Status', tags: [], text: id, ...o });
