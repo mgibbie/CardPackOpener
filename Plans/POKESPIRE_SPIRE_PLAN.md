@@ -480,3 +480,28 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - **Prayer Wheel's row (Friend Ball) offers the second set of cards after the first is taken**, not both at once.
   - **Training gives Strength to the whole team**, as every key item works for the whole team.
   - The new buttons at a Pokémon Center and the off-path stops on the map were not looked at on the page.
+
+### S6, batch 4: the 30 boss relics (2026-12-15)
+- **Answered:** all 30 boss rows. **141 of 180 rows are answered, 39 are open** (shop 19, event 19, and 1 more).
+- **30 Spire relics** (`since: 13`, tier boss), named after items of the overworld game (two after unused Pocket Tools),
+  each with the game's own icon. 21 first names clashed with Trainer cards and were changed.
+- **Rules 13: after each Gym, three boss key items are offered and one may be taken** (`rw.boss`, action `takeBoss`, a
+  row of buttons on the reward screen). They are never in treasure, never dropped and never sold.
+- Ten give 1 more energy each turn at a price: fewer cards offered, no resting, no upgrading, a curse with each
+  treasure, no Poké Dollars, no berries, enemies with Strength, hidden intents, 6 cards a turn, Bruises in the deck.
+- **New on the road:** cards changed into other moves, cards forgotten on pick-up, a curse with 3 key items, elites
+  that drop 2, a small bundle of everything. **New in a fight:** hidden enemy intents, a cap on cards a turn, random
+  costs for drawn cards, 0-cost Attacks made stronger, energy on the first discard of a turn and on leaving Calm.
+- Six runs recorded under rules 12 (`pokespire_rules12_records.json`) play to the same end.
+- Test: `pokespire_relics_test.mjs`, now 166 checks.
+- **Different from that game, or weak:**
+  - **"Transform" picks another of the Pokémon's own moves**; the three cards Astrolabe's answer changes are random,
+    not chosen.
+  - **Snecko Eye's answer (Great Ball) gives random costs without Confusion**, because Confusion here also makes a
+    Pokémon hurt itself.
+  - **Sozu's answer (Water Stone) stops berries being found**; a Mart still sells them.
+  - **The "replaces the starter relic" ones are plain relics**: there is no starter relic to replace.
+  - The row of three on the reward screen and the hidden intents were not looked at on the page.
+  - **A bug caught before it shipped:** the "no more berries" relic made a Poké Mart throw when a berry came up for
+    its stock. `pokespire_campaign_test` caught it in the local run; a check in `pokespire_relics_test` pins it (it
+    fails with the fix reverted).

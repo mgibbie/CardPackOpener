@@ -72,6 +72,7 @@ export function chooseRun(R, legalRun, r) {
 		case 'reward': {
 			const eq = any('equip').find((a) => !R.team[a.m].item);
 			if (eq) return eq;
+			if (any('takeBoss').length) return any('takeBoss')[0];
 			if (any('takeKey').length) return any('takeKey')[0];
 			if (any('takeItem').length) return any('takeItem')[0];
 			const c = any('catch').filter((a) => a.release == null);
@@ -80,6 +81,7 @@ export function chooseRun(R, legalRun, r) {
 			return { t: 'done' };
 		}
 		case 'rest': {
+			if (!any('heal').length) return { t: 'leave' };   // (S6: a key item may forbid resting)
 			if (R.team.some((m) => m.hp < m.maxHp * 0.7)) return { t: 'heal' };
 			// (S3: in good health it upgrades its dearest attack, the first such; where no card can be upgraded it does as it did)
 			const ups = any('upgrade');
