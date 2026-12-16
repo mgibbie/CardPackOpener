@@ -1,0 +1,49 @@
+# Pokespire: the node map
+
+Owner, 2026-12-16: "I would like a plan to improve the node map as well." The plan was shown the same day and the
+owner chose: **the map scrolls and follows you**; on a phone **the first tap shows a stop, the second goes**; and
+**all six stages are built**, one PR each, cut from main.
+
+Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it is).
+
+## What was wrong (looked at on a desktop, a phone upright and a phone on its side)
+
+- All 16 rows were squeezed onto one screen: the stops stood on each other in towers, and no row could be told
+  from the next.
+- A stop was 23 x 22 px on an upright phone and 19 x 18 px on its side. A finger needs about 44.
+- Where you can go next had only a thin coloured border, and your Pokemon stood on the stop you were on.
+- The roads were thin dotted lines that crossed under the towers.
+- Nothing said what a stop was before you went: its name was a hover tooltip (touch never sees one), and the key
+  was one line of small text.
+- No help in choosing a route: what a stop leads to, how many Centers or Marts lie on a road.
+- The Gym's tile covered the stop under it, and the plates took a fifth of a wide screen.
+
+## The stages
+
+1. **Room for every stop** — DONE (`pokespire_mapscroll_test.mjs`, 70 checks). A stop is at least 44 px on the
+   device (56 on a desktop); as many rows are shown as fit at that size (7 on a desktop, 4 on a phone, 7 upright
+   with the plates folded); the map is as tall as it needs and scrolls. It opens, and after each step glides, to
+   keep you near the foot of the screen. A finger's drag, the wheel, a mouse's drag, the strip at its left (the
+   whole map small, the part on the screen framed) and the Ahead / You buttons look further; the arrow keys and a
+   controller reach those buttons, and the ring follows the scroll. Where you looked is kept while you stand at the
+   same stop.
+2. **The next step is obvious.** The stops you can go to are large, bright and move; the rest are quiet; the road
+   you walked stays drawn; your Pokemon stands beside its stop, not on it.
+3. **Roads you can read.** Solid roads; the ones leaving your stop are lit.
+4. **Know before you go.** A stop that is focused (hover, a first tap, or the keys or a controller moving to it)
+   shows a small card: what it is, what it gives, and for a Gym who waits and their type. On touch the first tap
+   shows the card and the second (or its Go button) travels; a mouse's click and a key still go at once.
+5. **Choosing a route.** Focusing any stop ahead lights every road from you to it and on to the Gym, with a count
+   of what lies along the way.
+6. **Tidy.** The Gym has a row of its own; the plates begin folded on a phone; the key is icons whose names can be
+   pressed.
+
+Each stage: tests on the three screens, with the keyboard, a controller's path and touch.
+
+## Decisions and what is different from the plan
+
+- Stage 1 changed two older tests that held the whole map on one screen (`pokespire_fullmap_test.mjs`: the window
+  on the map is the whole stage, the land is as tall as the map scrolls, and what must be clear of the floating
+  plates is every stop you can GO to; `pokespire_stage9_test.mjs` needed no change once a stop's icon stayed a whole
+  multiple of its 16 pixels).
+- The map's left edge moved in to make room for the strip.
