@@ -117,6 +117,10 @@ function draw() {
 
 /** STARS ARE EARNED ON THE ACCOUNT (server/starpay.mjs): a run begun with the server's seed sends its record when it ends,
  *  the server plays it again and pays what it earned, once. A guest earns nothing; a run on any other seed is practice. */
+/** S7: the harder levels. LEVEL_OPEN is what the account has opened (the server says; a guest has none); LEVEL is the one chosen for the next run. */
+let LEVEL_OPEN = 0, LEVEL = 0;
+const setOpen = (n) => { const was = LEVEL_OPEN; LEVEL_OPEN = Math.max(0, Math.min(Run.MAX_LEVEL, Math.floor(+n) || 0)); if (LEVEL > LEVEL_OPEN) LEVEL = LEVEL_OPEN; return was !== LEVEL_OPEN; };
+async function askLevels() { if (!signedIn()) return; let r = null; try { r = await net.call('stars-earned', {}); } catch (e) { r = null; } if (r && r.levels && setOpen(r.levels.pokespire) && !R) render(null, null); }
 let pay = null;   // { worth, state: 'wait' | 'paid' | 'guest' | 'practice' | 'no', paid, why }
 const signedIn = () => !!(net && net.isLoggedIn && net.isLoggedIn());
 const payWords = () => (!pay ? '' : pay.state === 'wait' ? 'Paying ' + pay.worth + ' ★ …' : pay.state === 'paid' ? '+' + pay.paid + ' ★ paid to your account'
@@ -129,6 +133,7 @@ async function bankStars() {
 	let r = null;
 	try { r = await net.call('stars-earn', { game: 'pokespire', seed: rec.seed, campaign: rec.campaign || '', acts: rec.acts }); } catch (e) { r = null; }
 	if (r && r.wallet) Stars.absorb(r.wallet);
+	if (r && r.levels && setOpen(r.levels.pokespire)) { mine.opened = LEVEL_OPEN; toast('Level ' + LEVEL_OPEN + ' is open'); }
 	done(!r ? { state: 'no', why: 'you seem to be offline' } : r.error ? (/practice/.test(r.error) ? { state: 'practice' } : { state: 'no', why: String(r.error) }) : { state: 'paid', paid: Math.max(0, Math.floor(+r.paid) || 0) });
 }
 async function paidSeed() {
@@ -145,8 +150,10 @@ function finishRun() {
 }
 async function newRun(campaign = '') {
 	const seed = SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
-	rec = { seed, campaign, acts: Rec.head() };   // (S2: a record begins with the mark of the rules it is played by)
-	R = Rec.startRun(seed, campaign);
+	// (a harder level is for a run the server will pay: a guest's or a practice run is the plain game)
+	const level = !SEED_PARAM && signedIn() && /-/.test(seed) ? Math.min(LEVEL, LEVEL_OPEN) : 0;
+	rec = { seed, campaign, acts: Rec.head(Run.RUN_REV, level) };   // (S2: a record begins with the mark of the rules it is played by; S7: and of its level)
+	R = Rec.startRun(seed, campaign, Run.RUN_REV, level);
 	pay = null; UI.sel = null;
 	SV.saveRun(rec);
 	closeAll();
@@ -275,7 +282,7 @@ function render(v, L) {
 function hud(v, L) {
 	const top = h('div', 'ps-hud');
 	const where = v.phase === 'starter' ? 'Choose your first Pokémon' : v.phase === 'won' ? 'Champion!' : v.phase === 'lost' ? 'Run over' : (v.map && v.region ? (v.act + 1 >= (v.acts || 4) ? 'The Pokémon League' : `Map ${v.act + 1} of ${(v.acts || 4) - 1} · to ${esc(v.region.towns[v.act] || '')}`) : '');
-	top.appendChild(h('div', 'ps-where', `<div class="ps-region">${esc(v.region ? v.region.name : 'Pokespire')}${v.campaign ? '' : ' <span class="muted">region</span>'}</div><div class="muted">${where}</div>`));
+	top.appendChild(h('div', 'ps-where', `<div class="ps-region">${esc(v.region ? v.region.name : 'Pokespire')}${v.campaign ? '' : ' <span class="muted">region</span>'}${v.level ? ` <span class="ps-hudlevel" title="${esc(Run.LEVELS[v.level - 1])}">Level ${v.level}</span>` : ''}</div><div class="muted">${where}</div>`));
 	const team = h('div', 'ps-team');
 	for (const m of v.team || []) {
 		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
@@ -363,6 +370,15 @@ function menuScreen() {
 		if (SV.loadRun()) list.appendChild(btn('Continue', 'green big wide b-continue', () => { if (!resumeRun()) toast('That run could not be resumed'); }));
 		list.appendChild(btn('New run: a random region', 'blue big wide b-new', () => newRun('')));
 		list.appendChild(btn('Story campaigns', 'orange big wide b-campaigns', () => { UI.menu = 'campaigns'; render(null, null); }));
+		// (S7: the harder levels the account has opened)
+		if (LEVEL_OPEN > 0) {
+			const row = h('div', 'ps-levelrow');
+			row.appendChild(btn('−', 'grey b-level-down', () => { LEVEL = Math.max(0, LEVEL - 1); render(null, null); }, { disabled: LEVEL <= 0, title: 'An easier level' }));
+			row.appendChild(h('div', 'ps-levelname', LEVEL ? `Level <b>${LEVEL}</b> of ${LEVEL_OPEN} open` : `The plain game <span class="muted">(${LEVEL_OPEN} harder level${LEVEL_OPEN > 1 ? 's' : ''} open)</span>`));
+			row.appendChild(btn('+', 'grey b-level-up', () => { LEVEL = Math.min(LEVEL_OPEN, LEVEL + 1); render(null, null); }, { disabled: LEVEL >= LEVEL_OPEN, title: 'A harder level' }));
+			list.appendChild(row);
+			if (LEVEL) list.appendChild(h('div', 'ps-leveltext', esc(Run.LEVELS[LEVEL - 1]) + (LEVEL > 1 ? ` <span class="ps-levelmore">And everything of level${LEVEL > 2 ? 's 1 to ' + (LEVEL - 1) : ' 1'}.</span>` : '')));
+		}
 		const reps = SV.replays();
 		if (reps.length) list.appendChild(btn('Replays (' + reps.length + ')', 'grey wide b-replays', () => replaysModal()));
 		soundButtons(list, 'grey');
@@ -1184,6 +1200,9 @@ window.__pokespire = {
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
 	newRun: (campaign = '') => newRun(campaign), menu: () => toMenu(),
+	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
+	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
+	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	engine: Run, record_: Rec, save: SV,
@@ -1199,7 +1218,7 @@ async function boot() {
 	document.getElementById('boot-loading')?.remove();
 	if (MODE === 'spectate') startSpectating();
 	else if (MODE === 'replay') startReplay();
-	else render(null, null);
+	else { render(null, null); askLevels(); }   // (S7: which harder levels has this account opened)
 	window.__pokespire.ready = true;
 }
 boot().catch((e) => { console.error(e); const l = document.getElementById('boot-loading'); if (l) l.textContent = 'Pokespire failed to load: ' + e.message; });

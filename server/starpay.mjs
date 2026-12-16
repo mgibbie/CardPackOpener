@@ -258,15 +258,22 @@ const pokespireEarn = async ({ body, store, username, now, sign }) => {
 	// (a run is played and paid by the rules it began with; a run begun since the newer rules cannot claim the older ones)
 	const rules = Pokespire.rulesOf(acts);
 	if (rules == null) return no('that record does not play');
+	// (S7: a harder level is the account's to have opened: the run below it, won, played here again and paid)
+	const level = Pokespire.levelOf(acts);
+	if (level == null) return no('that record does not play');
 	if (!Pokespire.rulesInTime(rules, now - age)) return no('that run was begun after the rules changed: it is played by the new ones');
 	let out = null; try { out = Pokespire.replay(seed, campaign, acts); } catch (e) { out = null; }
 	if (!out || !out.done || out.n !== Pokespire.count(acts)) return no('that record does not play');
 	if (out.R.phase !== 'won' && out.R.phase !== 'lost') return no('that run is not over yet');
 	const row0 = await store.get('starpay:' + username);
+	if (level > 0 && !paidOnce(row0, Pokespire.LEVEL_KEY(level))) return no('that level is not open on this account yet: win the one below it first', 403);
+	const opens = Pokespire.opensLevel(out.R);
 	const once = Pokespire.onceFor(out.R).filter((name) => !paidOnce(row0, name));
 	const stars = Pokespire.starsFor(out.R) + once.length * Pokespire.STARS.firstChampion;
-	return { run: 'run:' + seed, stars, max: POKESPIRE_MAX, change: (row) => { for (const name of once) if (!row.once.includes(name)) row.once = [...row.once, name]; } };
+	return { run: 'run:' + seed, stars, max: POKESPIRE_MAX, change: (row) => { for (const name of [...once, ...(opens ? [Pokespire.LEVEL_KEY(opens)] : [])]) if (!row.once.includes(name)) row.once = [...row.once, name]; } };
 };
+/** S7: the highest Pokespire level open on an account (0: only the plain game). */
+export const pokespireLevel = (row) => { let n = 0; while (n < Pokespire.MAX_LEVEL && paidOnce(row, Pokespire.LEVEL_KEY(n + 1))) n++; return n; };
 // POKETACTICA (capped). Its battles are not played again here (the figurines are on the device). Three kinds of claim:
 //   run    a battle, a Tower Defense run or a Mystery Maze run, reported with a ticket: once a ticket, at most RUN_MAX,
 //          and DAY_MAX a day from runs;
@@ -457,7 +464,7 @@ export async function handleStarpay(ctx) {
 	if (!username) return json({ error: 'sign in to earn stars' }, 401);
 	if (action === 'stars-earned') {   // (what the account has earned here, and its Path: for a page that has just signed in)
 		const row = cleanRow(await store.get('starpay:' + username), now), wallet = await settle(store, username, now);
-		return json({ wallet, stars: balance(wallet), total: row.total, by: row.by, cleared: row.rp.cleared });
+		return json({ wallet, stars: balance(wallet), total: row.total, by: row.by, cleared: row.rp.cleared, levels: { pokespire: pokespireLevel(row) } });
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
@@ -471,5 +478,5 @@ export async function handleStarpay(ctx) {
 	if (r.error) return json({ error: r.error }, r.status || 400);
 	const a = await award(store, username, game, r.run, r.stars, now, r.change, r.max || PAY_MAX);
 	if (!a) return json({ error: 'busy: try again' }, 409);
-	return json({ paid: a.paid, already: a.already, wallet: a.wallet, stars: balance(a.wallet), cleared: a.row.rp.cleared });
+	return json({ paid: a.paid, already: a.already, wallet: a.wallet, stars: balance(a.wallet), cleared: a.row.rp.cleared, ...(game === 'pokespire' ? { levels: { pokespire: pokespireLevel(a.row) } } : {}) });
 }

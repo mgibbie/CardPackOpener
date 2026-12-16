@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 15;   // (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 16;   // (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -68,6 +68,38 @@ export const REST_HEAL = 0.3, MIN_DECK = 5;
  */
 export const TUNE = { hp: { normal: 1.1, elite: 1.5, boss: 1.9 }, hpGrow: 0.4, str: [0, 2], restHeal: REST_HEAL };
 const tuneOf = (R) => (R.rev >= 15 ? globalThis.__pokespireTune || TUNE : null);   // (the global is a test lever: tools try a tuning without editing this file)
+/**
+ * S7 (rules 16): THE 20 HARDER LEVELS. A run is begun at a level (0 is the game as it is). Each level adds one thing and
+ * keeps every earlier one. Winning a run at a level opens the next on the account (server/starpay.mjs decides; the
+ * record carries its level). Stars are the same at every level.
+ */
+export const LEVELS = Object.freeze([
+	'Wild and trainer Pokémon have 10% more HP.',
+	'Elite enemies have 15% more HP.',
+	'Gym Leaders, the Elite Four\'s aces and the Champion have 15% more HP.',
+	'A rest at a Pokémon Center heals 25%, not 30%.',
+	'Your first Pokémon starts with a curse in its deck.',
+	'Wild and trainer Pokémon start each combat with 1 more Strength.',
+	'Elite enemies start each combat with 1 more Strength.',
+	'Bosses start each combat with 1 more Strength.',
+	'Everything at a Poké Mart costs 15% more.',
+	'Fights pay 25% fewer Poké Dollars.',
+	'Wild and trainer Pokémon play upgraded cards.',
+	'Elite enemies play upgraded cards.',
+	'Bosses play upgraded cards.',
+	'Card rewards offer 1 fewer card.',
+	'A treasure holds a key item only half the time.',
+	'You begin with half the Poké Dollars.',
+	'Wild and trainer Pokémon have 15% more HP again.',
+	'Every enemy starts each combat with 1 more Strength.',
+	'A rest at a Pokémon Center heals 20%.',
+	'Every Pokémon of the Champion\'s has a boss\'s HP.',
+]);
+export const MAX_LEVEL = LEVELS.length;
+const lv = (R, n) => R.rev >= 16 && (R.level || 0) >= n;
+const levelHp = (R, rank) => (rank === 'normal' ? (lv(R, 1) ? 1.1 : 1) * (lv(R, 17) ? 1.15 : 1) : rank === 'elite' ? (lv(R, 2) ? 1.15 : 1) : rank === 'boss' ? (lv(R, 3) ? 1.15 : 1) : 1);
+const levelStr = (R, rank) => (lv(R, 18) ? 1 : 0) + (rank === 'normal' ? +lv(R, 6) : rank === 'elite' ? +lv(R, 7) : rank === 'boss' ? +lv(R, 8) : 0);
+const levelRest = (R, pct) => (lv(R, 19) ? Math.min(pct, 0.2) : lv(R, 4) ? Math.min(pct, 0.25) : pct);
 const progress = (R) => R.act / Math.max(1, actsOf(R).length - 1);
 /** The chance an elite also drops a key item (treasure always holds one while any are left). */
 export const KEY_FROM_ELITE = 1 / 3;
@@ -207,6 +239,7 @@ const nodeAt = (R, r, c) => (R.map.rows[r] || []).find((n) => n.c === c) || null
 export function newRun(opts = {}) {
 	const R = { rev: Number.isInteger(opts.rev) && opts.rev >= RUN_REV_MIN && opts.rev <= RUN_REV ? opts.rev : RUN_REV, seed: (opts.seed >>> 0) || 1, rng: (opts.seed >>> 0) || 1, phase: 'starter', act: 0, map: null, pos: null,
 		team: [], bag: [], relics: [], money: MONEY.start, removals: 0, badges: 0, floor: 0, pending: null, combat: null, node: null, log: [], stats: { fights: 0, caught: 0, wins: 0 } };
+	if (R.rev >= 16 && Number.isInteger(opts.level) && opts.level >= 1 && opts.level <= MAX_LEVEL) R.level = opts.level;   // (S7: a harder level)
 	if (opts.campaign) {
 		if (!CAMPAIGNS[opts.campaign]) throw new Error('no campaign ' + opts.campaign);
 		R.campaign = opts.campaign;
@@ -276,7 +309,10 @@ function foesFor(R, type, level) {
 		while (f.foes.length < n) { const [id, lv, rank = 'normal'] = more(f.foes.length), L = Math.max(1, lv); f.foes.push(makeFoe(id, L, rank, ri(R, 2 ** 31), { maxHp: Math.max(1, Math.round(hpFor(L, rank) * GROUP.follower)) })); }
 	}
 	const T = tuneOf(R);
-	if (T) for (const u of f.foes) u.maxHp = Math.max(1, Math.round(u.maxHp * (T.hp[u.rank] || 1) * (1 + T.hpGrow * progress(R))));
+	if (T && type === 'champion' && lv(R, 20)) for (const u of f.foes) if (u.rank !== 'boss') u.maxHp = hpFor(u.level, 'boss');   // (level 20: each is an ace)
+	if (T) for (const u of f.foes) u.maxHp = Math.max(1, Math.round(u.maxHp * (T.hp[type === 'champion' && lv(R, 20) ? 'boss' : u.rank] || 1) * (1 + T.hpGrow * progress(R)) * levelHp(R, u.rank)));
+	// (levels 11 to 13: enemies of a rank play their cards upgraded)
+	if (R.rev >= 16) for (const u of f.foes) if (lv(R, u.rank === 'boss' ? 13 : u.rank === 'elite' ? 12 : 11)) u.deck = u.deck.map((id) => (canUpgrade(id) ? upKey(id) : id));
 	return f;
 }
 /** The fight as its kind makes it, and `more(k)`: who would join as its k-th enemy ([species, level, rank]). */
@@ -369,12 +405,16 @@ function startCombat(R, type, level) {
 	if (R.rev >= 12 && R.trained > 0) relics.push({ id: 'trained', name: 'Trained', passive: [], triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: R.trained }] }] });
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
-	{ const T = tuneOf(R), n = T ? Math.round(T.str[0] + (T.str[1] - T.str[0]) * progress(R)) : 0; if (n > 0) for (const u of R.combat.units) if (u.side === 'foe') u.c.strength = (u.c.strength || 0) + n; }
+	{ const T = tuneOf(R), n = T ? Math.round(T.str[0] + (T.str[1] - T.str[0]) * progress(R)) : 0; for (const u of R.combat.units) if (u.side === 'foe') { const s = n + levelStr(R, u.rank || 'normal'); if (s > 0) u.c.strength = (u.c.strength || 0) + s; } }
 	if (R.rev >= 14 && R.weakFoes > 0) { R.weakFoes--; for (const u of R.combat.units) if (u.side === 'foe') u.hp = 1; }   // (S6)
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
 	R.stats.fights++;
 	if (f.who) say(R, `${f.who} challenges you!`);
+	// BUG FIXED (2026-12-15, from rules 16): a fight that was over as it began (every enemy knocked out by what happens
+	// at the start of a combat: a key item's damage, an ability) left the run in a fight with nothing to do, for good.
+	// Found with frail enemies in a test; in the game it needed an enemy of very few HP, so it was rare, not impossible.
+	if (R.rev >= 16 && R.combat.phase !== 'player') endCombat(R);
 }
 
 /** After a fight: HP, items and Sketch's deck changes go back to the team. */
@@ -453,7 +493,7 @@ function makeReward(R) {
 	const t = R.fight.type, S = R.combat;
 	const mult = (S.reward && S.reward.mult) || 1, extra = (S.reward && S.reward.choices) || 0;
 	const rw = { money: 0, cards: [], item: null, key: null, catch: [], took: false, tookItem: false, tookKey: false };
-	const n = Math.max(1, 3 + extra + (fx(R, 'extraCards') || 0));
+	const n = Math.max(1, 3 + extra + (fx(R, 'extraCards') || 0) - (lv(R, 14) ? 1 : 0));
 	if (t === 'fight' || t === 'ambush') {
 		rw.money = between(R, MONEY.fight) * (t === 'ambush' ? 1.5 : 1);
 		rw.cards = cardOffer(R, n, 0);
@@ -469,7 +509,7 @@ function makeReward(R) {
 	} else if (t === 'e4') {
 		rw.money = between(R, MONEY.e4); rw.cards = cardOffer(R, n, 2);
 	}
-	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1)) + (R.rev >= 8 && S.reward && S.reward.bonus > 0 ? S.reward.bonus : 0);   // (S5: money a card found in the fight)
+	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1) * (lv(R, 10) ? 0.75 : 1)) + (R.rev >= 8 && S.reward && S.reward.bonus > 0 ? S.reward.bonus : 0);   // (S5: money a card found in the fight)
 	R.money += rw.money;
 	return rw;
 }
@@ -540,7 +580,7 @@ function makeEvent(R) {
 
 const eventKeys = (R) => SPIRE_KEYS.filter((k) => k.tier === 'event' && k.since <= R.rev && !hasRelic(R, k.id)).map((k) => k.id);
 function makeShop(R) {
-	const m = fx(R, 'shopMult') || 1, p = (n) => Math.round(n * m);
+	const m = (fx(R, 'shopMult') || 1) * (lv(R, 9) ? 1.15 : 1), p = (n) => Math.round(n * m);
 	const cards = cardOffer(R, 5, 1).map((c) => ({ ...c, kind: 'card', price: p(PRICE.card[R.rev >= 5 ? priceTier(c.id) : CARD.get(c.id).cost]) }));
 	const items = [0, 1, 2].map(() => itemDrop(R, { common: 5, uncommon: 3, rare: 1 })).map((id) => ({ kind: 'item', id, price: p(ITEMS.find((x) => x.id === id).price) }));
 	const k = newKey(R);
@@ -574,7 +614,7 @@ function enter(R, n) {
 			R.money += money;
 			if (R.rev >= 13 && fx(R, 'chestCurse')) addCurse(R, ri(R, R.team.length), pick(R, CURSES()));   // (S6)
 			if (R.rev >= 14 && R.emptyChests > 0) { R.emptyChests--; say(R, 'The treasure was empty.'); R.pending = { reward: { money, cards: [], item: null, key: null, catch: [], took: true, tookItem: false, tookKey: false } }; return; }
-			const key = newKey(R);
+			const key = lv(R, 15) && rnd(R) < 0.5 ? null : newKey(R);
 			if (R.rev >= 11 && R.doubleChests > 0 && key) { R.doubleChests--; gainKey(R, key); R.pending = { reward: { money, cards: [], item: null, key: newKey(R), catch: [], took: true, tookItem: false, tookKey: false } }; return; }   // (S6: this treasure holds two; the first is taken at once)
 			R.pending = { reward: { money, cards: [], item: key ? null : itemDrop(R, { common: 4, uncommon: 4, rare: 2 }, true), key, catch: [], took: true, tookItem: false, tookKey: false } };
 			return;
@@ -732,6 +772,8 @@ function actRun0(R0, a) {
 			const id = P.options[a.i];
 			if (a.t !== 'pick' || !id) throw new Error('pick one of the 3');
 			R.team.push(member(id, actsOf(R)[0].lv[0]));
+			if (lv(R, 5)) addCurse(R, 0, pick(R, CURSES()));
+			if (lv(R, 16)) R.money = Math.floor(R.money / 2);
 			if (R.campaign) R.rivalStarter = CAMPAIGNS[R.campaign].starters[(a.i + 1) % 3];
 			say(R, `You chose ${SPECIES[id].n}!`);
 			startAct(R, 0);
@@ -764,7 +806,7 @@ function actRun0(R0, a) {
 		case 'rest': {
 			if (a.t === 'heal' && R.rev >= 13 && fx(R, 'noRest')) throw new Error('you can\'t rest');
 			if (a.t === 'upgrade' && R.rev >= 13 && fx(R, 'noUpgrade')) throw new Error('you can\'t upgrade');
-			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || (tuneOf(R) || { restHeal: REST_HEAL }).restHeal; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
+			if (a.t === 'heal') { const pct = levelRest(R, fx(R, 'restHeal') || (tuneOf(R) || { restHeal: REST_HEAL }).restHeal); for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
 				// (S6: with the key item for it, a rest also offers a card)
 				if (R.rev >= 10 && fx(R, 'restCards')) { R.phase = 'reward'; R.pending = { reward: { money: 0, cards: cardOffer(R, 3, 0), item: null, key: null, catch: [], took: false, tookItem: false, tookKey: false } }; return R; }
 				toMap(R); return R; }
@@ -826,7 +868,7 @@ function actRun0(R0, a) {
 export function viewRun(R) {
 	return {
 		phase: R.phase, act: R.act, region: { name: R.region.name, towns: R.region.towns, gyms: R.region.gyms, e4: R.region.e4, champion: R.region.champion },
-		badges: R.badges, relics: relicCards(R).map((r) => ({ id: r.id, name: r.name, kind: r.kind, text: r.text })), money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
+		level: R.level || 0, badges: R.badges, relics: relicCards(R).map((r) => ({ id: r.id, name: r.name, kind: r.kind, text: r.text })), money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
 		map: R.map && R.map.rows.map((row) => row.map((n) => ({ r: n.r, c: n.c, type: n.type, next: n.next }))),
 		next: R.phase === 'map' ? nextNodes(R).map((n) => n.c) : [],
 		team: R.team.map((m) => ({ species: m.species, name: m.name, types: m.types, level: m.level, hp: m.hp, maxHp: m.maxHp, deck: m.deck.slice(), ability: m.ability, item: m.item && m.item.id })),

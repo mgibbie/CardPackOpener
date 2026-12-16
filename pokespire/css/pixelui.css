@@ -258,6 +258,14 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 #stage .ps-menu.sub .ps-mlist { width: 660px; gap: 20px; }
 #stage .ps-menu .ps-mlist .btn { position: relative; margin: 0; box-shadow: 0 0 0 4px #10131b, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
 #stage .ps-menu .ps-mlist .btn.big { font-size: 32px; padding-top: 12px; padding-bottom: 12px; }
+/* (S7: the harder levels: a minus, the level, a plus; and what the level adds) */
+#stage .ps-menu .ps-levelrow { display: flex; align-items: center; gap: 16px; }
+#stage .ps-menu .ps-levelrow .btn { flex: 0 0 96px; font-size: 36px; padding: 18px 0; }
+#stage .ps-menu .ps-levelrow .ps-levelname { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: 24px; color: #f4f0e0; background: rgba(16, 19, 27, .88); box-shadow: 0 0 0 4px #10131b; }
+#stage .ps-menu .ps-levelrow .ps-levelname .muted { color: #a8b0c4; }
+#stage .ps-menu .ps-leveltext { font-size: 20px; text-align: center; margin-top: -12px; padding: 8px 12px; color: #e8e4d4; background: rgba(16, 19, 27, .88); box-shadow: 0 0 0 4px #10131b; }
+#stage .ps-menu .ps-leveltext .ps-levelmore { color: #a8b0c4; }
+#stage .ps-hud .ps-hudlevel { margin-left: 8px; padding: 0 6px; background: #c8402c; color: #fff; font-size: .8em; }
 #stage .ps-menu .ps-mlist .btn:hover:not(:disabled), #stage .ps-menu .ps-mlist .btn:focus-visible { box-shadow: 0 0 0 4px #fff6c8, 0 8px 0 4px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .2); outline: none; }
 #stage .ps-menu .ps-mlist .btn::before { content: ''; position: absolute; left: -40px; top: 50%; width: 20px; height: 28px; margin-top: -14px; background: #fff6c8; opacity: 0;
 	clip-path: polygon(0 0, 20% 0, 20% 14.3%, 40% 14.3%, 40% 28.6%, 60% 28.6%, 60% 42.9%, 100% 42.9%, 100% 57.1%, 60% 57.1%, 60% 71.4%, 40% 71.4%, 40% 85.7%, 20% 85.7%, 20% 100%, 0 100%);
