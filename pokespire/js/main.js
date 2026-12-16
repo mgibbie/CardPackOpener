@@ -619,7 +619,7 @@ function mapScreen(main, v, L) {
 		const nodes = rows.flat().map((nd) => { const p = pos(nd.r, nd.c); return { r: nd.r, c: nd.c, type: nd.type, px: p.x / 100, py: p.y / 100 }; });
 		const ix = new Map(nodes.map((nd, i) => [nd.r + ',' + nd.c, i])), edges = [];
 		for (const nd of rows.flat()) for (const c of nd.next) { const j = ix.get((nd.r + 1) + ',' + c); if (j != null) edges.push([ix.get(nd.r + ',' + nd.c), j]); }
-		MAPSCENE.show(map, { land: stop.land, seed: v.region.name + ':' + v.act, nodes, edges, walked: mapTrail.roads, tint: gym ? TYPE_COL[gym.type] : null, animate: stepped });
+		MAPSCENE.show(map, { land: stop.land, seed: v.region.name + ':' + v.act, nodes, edges, walked: mapTrail.roads, lit: at ? [...go].filter((c) => has(L, { t: 'go', c })).map((c) => [{ r: at.r, c: at.c }, { r: at.r + 1, c }]) : [], tint: gym ? TYPE_COL[gym.type] : null, animate: stepped });
 	});
 	// beside it: where you are in the region, and who waits at the end of this map
 	const side = h('div', 'ps-mapside');
