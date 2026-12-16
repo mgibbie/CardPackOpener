@@ -402,7 +402,9 @@ try {
 			const playL = (seed, level) => { let Q = PSREC.startRun(seed, '', PSRUN.RUN_REV, level), acts = PSREC.head(PSRUN.RUN_REV, level), n = 0; const r = lcg(PSREC.seedNum(seed)); while (Q.phase !== 'won' && Q.phase !== 'lost' && n++ < 6000) { const a = psChoose(Q, PSRUN.legalRun, r); acts += PSREC.encode(Q, a); Q = PSRUN.actRun(Q, a); } return { acts, R: Q }; };
 			const wonAt = async (level) => { let s = '', r = null; for (let i = 0; i < 10 && !(r && r.R.phase === 'won'); i++) { s = await seedOf('payeve'); r = playL(s, level); } return { s, r }; };
 			const open = async () => (await api('stars-earned', {}, tok.payeve)).levels;
-			const send = (s, acts) => api('stars-earn', { game: 'pokespire', seed: s, campaign: '', acts }, tok.payeve);
+			// (30 'stars-earn' a minute for an account, by the clock's minute: this account sends about that many in the whole suite, so one
+			//  told "slow down" waits for the next minute and asks again. The gate failed here when the suite fit inside one minute.)
+			const send = async (s, acts) => { const ask = () => api('stars-earn', { game: 'pokespire', seed: s, campaign: '', acts }, tok.payeve); let r = await ask(); if (r && r.status === 429) { console.log('   (told to slow down: waiting for the next minute)'); await new Promise((ok) => setTimeout(ok, 60_000 - (Date.now() % 60_000) + 250)); r = await ask(); } return r; };
 			const lv0 = await open();
 			A(lv0 && lv0.pokespire === 0 && !row('starpay:payeve').once.some((x) => /^pokespire:level:/.test(x)), 'Pokespire levels: an account begins with none opened (stars-earned says so)', lv0);
 			const early = await wonAt(1), eE = paidOut('payeve'), refused = await send(early.s, early.r.acts);

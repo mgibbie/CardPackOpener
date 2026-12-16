@@ -74,7 +74,7 @@ export async function realServer(port) {
 	const register = async (name) => { tokens[name] = (await call('register', { username: name, password: 'solo-e2e-pass' })).token; return tokens[name]; };
 	return { server, call, log, tokens, register };
 }
-export const launch = () => puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+export const launch = () => puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });   // (the software renderer: a runner without a GPU still has WebGL; poketactica_auto_test failed on one that had none)
 
 /**
  * Open /<id>/<query> in its own browser context. opts: {vp, pad, storage: {key: value}, account: {token, state}}.
