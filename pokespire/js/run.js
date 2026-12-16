@@ -21,7 +21,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 14;   // (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 15;   // (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -60,6 +60,15 @@ export const NODE_ODDS = { fight: 0.45, event: 0.2, elite: 0.1, rest: 0.1, grass
 export const MONEY = { start: 99, fight: [10, 20], elite: [25, 35], gym: [90, 110], e4: [40, 50], treasure: [20, 40] };
 export const PRICE = { card: [40, 50, 75, 110], remove: 75, removeStep: 25 };
 export const REST_HEAL = 0.3, MIN_DECK = 5;
+/**
+ * S7 (rules 15): THE TUNING. Measured with two test players (pokespire/js/autoplay.js): the plain one and the better one,
+ * which looks a turn ahead. `hp`: each enemy's health by its rank, times (1 + hpGrow x how far through the run its map
+ * is, 0 to 1). `str`: the Strength every enemy starts a combat with, from the first map to the last. `restHeal`: what a
+ * rest at a Pokemon Center heals. A run of older rules is untouched.
+ */
+export const TUNE = { hp: { normal: 1.1, elite: 1.5, boss: 1.9 }, hpGrow: 0.4, str: [0, 2], restHeal: REST_HEAL };
+const tuneOf = (R) => (R.rev >= 15 ? globalThis.__pokespireTune || TUNE : null);   // (the global is a test lever: tools try a tuning without editing this file)
+const progress = (R) => R.act / Math.max(1, actsOf(R).length - 1);
 /** The chance an elite also drops a key item (treasure always holds one while any are left). */
 export const KEY_FROM_ELITE = 1 / 3;
 
@@ -266,6 +275,8 @@ function foesFor(R, type, level) {
 		const n = Math.max(1, Math.min(GROUP.max, R.team.filter((m) => m.hp > 0).length));
 		while (f.foes.length < n) { const [id, lv, rank = 'normal'] = more(f.foes.length), L = Math.max(1, lv); f.foes.push(makeFoe(id, L, rank, ri(R, 2 ** 31), { maxHp: Math.max(1, Math.round(hpFor(L, rank) * GROUP.follower)) })); }
 	}
+	const T = tuneOf(R);
+	if (T) for (const u of f.foes) u.maxHp = Math.max(1, Math.round(u.maxHp * (T.hp[u.rank] || 1) * (1 + T.hpGrow * progress(R))));
 	return f;
 }
 /** The fight as its kind makes it, and `more(k)`: who would join as its k-th enemy ([species, level, rank]). */
@@ -358,6 +369,7 @@ function startCombat(R, type, level) {
 	if (R.rev >= 12 && R.trained > 0) relics.push({ id: 'trained', name: 'Trained', passive: [], triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: R.trained }] }] });
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
+	{ const T = tuneOf(R), n = T ? Math.round(T.str[0] + (T.str[1] - T.str[0]) * progress(R)) : 0; if (n > 0) for (const u of R.combat.units) if (u.side === 'foe') u.c.strength = (u.c.strength || 0) + n; }
 	if (R.rev >= 14 && R.weakFoes > 0) { R.weakFoes--; for (const u of R.combat.units) if (u.side === 'foe') u.hp = 1; }   // (S6)
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
@@ -752,7 +764,7 @@ function actRun0(R0, a) {
 		case 'rest': {
 			if (a.t === 'heal' && R.rev >= 13 && fx(R, 'noRest')) throw new Error('you can\'t rest');
 			if (a.t === 'upgrade' && R.rev >= 13 && fx(R, 'noUpgrade')) throw new Error('you can\'t upgrade');
-			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || REST_HEAL; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
+			if (a.t === 'heal') { const pct = fx(R, 'restHeal') || (tuneOf(R) || { restHeal: REST_HEAL }).restHeal; for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
 				// (S6: with the key item for it, a rest also offers a card)
 				if (R.rev >= 10 && fx(R, 'restCards')) { R.phase = 'reward'; R.pending = { reward: { money: 0, cards: cardOffer(R, 3, 0), item: null, key: null, catch: [], took: false, tookItem: false, tookKey: false } }; return R; }
 				toMap(R); return R; }
