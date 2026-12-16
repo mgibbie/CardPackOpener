@@ -661,3 +661,10 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-mapscroll .btn.ps-node.ahead { cursor: help; }
 #stage .ps-stopcard.docked .ps-stophead { flex-wrap: wrap; }
 #stage .ps-stopcard.docked .ps-stoprow { margin-left: 0; flex: 1 1 100%; }
+
+/* ================================================================ CHOOSING A ROUTE (Plans/POKESPIRE_MAP_PLAN.md, stage 5) */
+#stage .ps-way { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; border-top: 2px solid rgba(191, 239, 255, .35); }
+#stage .ps-waytitle { font-size: .8em; color: #bfefff; }
+#stage .ps-waykinds { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+#stage .ps-waykind { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#stage .ps-waykind .ps-nicon { width: 32px; height: 32px; }

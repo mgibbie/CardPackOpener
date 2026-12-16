@@ -535,6 +535,41 @@ const STOP_TEXT = {
 	gym: 'The Gym Leader: the fight that ends this map.',
 	e4: 'A member of the Elite Four.', champion: 'The Champion: the last fight.', story: 'A fight the story brings.',
 };
+/** CHOOSING A ROUTE (Plans/POKESPIRE_MAP_PLAN.md, stage 5). For the stop that is pointed at: every road of every way from
+ *  where you stand (or from the first row, before the first step) to it and on to the end of the map, and how few and
+ *  how many of each kind of stop such a way passes (the stop itself counted, where you stand not). rows: the view's map.
+ *  -> { roads: [[{r,c},{r,c}]...], count: { type: [fewest, most] }, ways } or null when no road leads there. */
+function routeThrough(rows, pos, nd) {
+	const key = (r, c) => r + ',' + c, at = (r, c) => (rows[r] || []).find((x) => x.c === c);
+	const start = pos ? [at(pos.r, pos.c)].filter(Boolean) : (rows[0] || []).slice();
+	if (!start.length || nd.r < (pos ? pos.r + 1 : 0)) return null;
+	// (the stops from which nd can be reached, and the stops nd leads to)
+	const toNd = new Set([key(nd.r, nd.c)]);
+	for (let r = nd.r - 1; r >= 0; r--) for (const x of rows[r] || []) if (x.next.some((c) => toNd.has(key(r + 1, c)))) toNd.add(key(r, x.c));
+	const from = start.filter((x) => (pos ? toNd.has(key(x.r, x.c)) : toNd.has(key(x.r, x.c))));
+	if (!from.length) return null;
+	const roads = [], KINDS = ['rest', 'shop', 'elite', 'treasure', 'event', 'grass', 'fight'];
+	// (fewest and most of each kind on a way from the start to each stop: a walk up the rows)
+	const best = new Map(), zero = () => Object.fromEntries(KINDS.map((k) => [k, [0, 0]])), own = (x) => (k) => (x.type === k ? 1 : 0);
+	const put = (x, prev) => { const k0 = key(x.r, x.c), o = own(x), cur = best.get(k0); const got = Object.fromEntries(KINDS.map((k) => [k, [prev[k][0] + o(k), prev[k][1] + o(k)]])); best.set(k0, cur ? Object.fromEntries(KINDS.map((k) => [k, [Math.min(cur[k][0], got[k][0]), Math.max(cur[k][1], got[k][1])]])) : got); };
+	const seen = new Set(from.map((x) => key(x.r, x.c)));
+	for (const x of from) { if (pos) best.set(key(x.r, x.c), zero()); else put(x, zero()); }
+	const last = rows.length - 1, after = new Set([key(nd.r, nd.c)]);
+	for (let r = from[0].r; r < last; r++) for (const x of rows[r] || []) {
+		const k0 = key(r, x.c); if (!seen.has(k0)) continue;
+		for (const c of x.next) {
+			const k1 = key(r + 1, c), y = at(r + 1, c); if (!y) continue;
+			const ok = r + 1 <= nd.r ? toNd.has(k1) : after.has(k0);   // (below the stop: only towards it; above: only from it)
+			if (!ok) continue;
+			if (r + 1 > nd.r) after.add(k1);
+			seen.add(k1); roads.push([{ r, c: x.c }, { r: r + 1, c }]); put(y, best.get(k0));
+		}
+	}
+	const ends = (rows[last] || []).filter((x) => seen.has(key(last, x.c)) && (last === nd.r ? x.c === nd.c : after.has(key(last, x.c))));
+	const count = zero();
+	if (ends.length) for (const k of KINDS) count[k] = [Math.min(...ends.map((x) => best.get(key(last, x.c))[k][0])), Math.max(...ends.map((x) => best.get(key(last, x.c))[k][1]))];
+	return { roads, count, ends: ends.length };
+}
 let MAPSEL = null;        // (the stop whose card is up: { key, r, c, by: 'hover' | 'tap' | 'press' | 'ring' })
 let MAPFOCUS = null;      // (the map's ear for the keys' ring: (element) => void, while a map is shown)
 const STOPCARDS = [];     // (the cards SHOWN: 'type@r,c:by'; the tests read it)
@@ -657,13 +692,21 @@ function mapScreen(main, v, L) {
 		const lead = nd.type === 'gym' && gym ? `<div class="ps-stopwho">${faceHTML(v.campaign, gym.leader)}<span><b>${esc(gym.leader)}</b> ${typeChip(gym.type)}</span></div>` : who ? `<div class="ps-stopwho">${faceHTML(v.campaign, who)}<span><b>${esc(who)}</b></span></div>` : '';
 		const where = nd.r < nextRow ? (v.pos && v.pos.r === nd.r && v.pos.c === nd.c ? 'You are here' : 'Behind you') : I.can ? (I.off ? 'Off the path: Fast Ball' : 'You can go here now') : nd.r - nextRow === 0 ? 'No road from where you stand' : `${nd.r - nextRow + 1} stops ahead`;
 		card.innerHTML = `<div class="ps-stophead">${NODE[nd.type] ? nodeIcon(nd.type) : ''}<b>${esc(I.name)}</b><span class="ps-stoprow">Row ${nd.r + 1} of ${n}</span></div>${lead}<div class="ps-stoptext">${esc(STOP_TEXT[nd.type] || '')}</div><div class="ps-stopwhere${I.can ? ' can' : ''}">${esc(where)}</div>`;
+		// (stage 5: the ways through this stop to the end of the map are lit, and what lies on them is counted)
+		const way = nd.r >= nextRow && !I.off ? routeThrough(rows, v.pos, nd) : null;
+		if (way && way.roads.length) {
+			const shown = ['rest', 'shop', 'elite', 'treasure'].map((k) => { const [lo, hi] = way.count[k]; return `<span class="ps-waykind" data-kind="${k}" data-lo="${lo}" data-hi="${hi}" title="${esc(NODE[k])}" aria-label="${esc(NODE[k])}: ${lo === hi ? lo : lo + ' to ' + hi}">${nodeIcon(k)} ${lo === hi ? lo : lo + '–' + hi}</span>`; }).join('');
+			card.insertAdjacentHTML('beforeend', `<div class="ps-way"><div class="ps-waytitle">${nd.r === n - 1 ? 'On the way there' : 'Through here to the ' + esc(NODE[(rows[n - 1][0] || {}).type] || 'end')}</div><div class="ps-waykinds">${shown}</div></div>`);
+		} else if (nd.r >= nextRow && !I.can) card.querySelector('.ps-stopwhere').textContent = 'No road leads here from where you stand';
+		MAPSEL.route = way ? way.roads.length : 0;
+		MAPSCENE.setRoute(way ? way.roads : []);
 		card.dataset.r = nd.r; card.dataset.c = nd.c; card.dataset.type = nd.type;
 		if (I.can) card.appendChild(btn('Go', 'green b-stopgo', () => act({ t: 'go', c: nd.c }), { title: 'Go to this stop' }));
 		card.hidden = false;
 		STOPCARDS.push(nd.type + '@' + nd.r + ',' + nd.c + ':' + by); if (STOPCARDS.length > 40) STOPCARDS.shift();
 		placeStop();
 	};
-	hideStop = () => { if (card.hidden) return; card.hidden = true; MAPSEL = null; for (const o of map.querySelectorAll('.ps-node.sel')) o.classList.remove('sel'); };
+	hideStop = () => { if (card.hidden) return; card.hidden = true; MAPSEL = null; MAPSCENE.setRoute([]); for (const o of map.querySelectorAll('.ps-node.sel')) o.classList.remove('sel'); };
 	// (a mouse over a stop shows it; off every stop, a card the mouse brought leaves)
 	scroller.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || ev.buttons) return; const e = document.elementFromPoint(ev.clientX, ev.clientY), b = e && e.closest ? e.closest('.ps-node') : null; if (b) { const I = INFO.get(b.dataset.r + ',' + b.dataset.c); if (I) showStop(I.nd, 'hover'); } else if (MAPSEL && MAPSEL.by === 'hover') hideStop(); });
 	scroller.addEventListener('pointerleave', () => { if (MAPSEL && MAPSEL.by === 'hover') hideStop(); });
@@ -1464,7 +1507,8 @@ window.__pokespire = {
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
-	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by } : null; }, stopCards: () => STOPCARDS.slice(),
+	routeThrough: (nd) => (V && V.map ? routeThrough(V.map, V.pos, nd) : null),
+	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by, route: (MAPSEL && MAPSEL.route) || 0, way: Object.fromEntries([...c.querySelectorAll('.ps-waykind')].map((e) => [e.dataset.kind, [+e.dataset.lo, +e.dataset.hi]])) } : null; }, stopCards: () => STOPCARDS.slice(),
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
