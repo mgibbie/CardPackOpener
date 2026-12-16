@@ -537,3 +537,40 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - **Nilry's Codex's answer offers its 3 cards at the start of the turn**, not the end.
   - **All event relics come from one event**, not from an event each.
   - The Mart's second key item, the stranger and the "Next:" line were not looked at on the page.
+
+### S7, part 1: the better test player, and the tuning (2026-12-15)
+- **A better test player** (`chooseBetter`, `chooseRunBetter` in `pokespire/js/autoplay.js`). It weighs where the turn
+  would end: who would be knocked out by what the enemies show, which enemy is nearly down, Block that would be wasted.
+  On the road it rests when hurt, keeps away from elites when weak, catches until the team is full, takes only cards
+  worth having and buys key items first. It sees only what a player sees. With `deep` it also tries each card that
+  could follow (about 8 times slower).
+- **What it showed: the game was far too easy.** Under rules 14 the better player won 29 of 36 runs, and with the
+  second look 35 of 36. The plain player won 16 of 60. Nothing built before this could have shown that: the plain
+  player was the only measure.
+- **The tuning, rules 15** (`TUNE` in `pokespire/js/run.js`): every enemy has more health by its rank (normal 1.1 times,
+  elite 1.5, boss 1.9), up to 40% more again by the last map, and enemies start with Strength on the later maps (none
+  on the first, 2 on the last). Healing at a Center is unchanged at 30%.
+- **Measured at that setting** (60 runs each of the random three-map game, 36 for the deep one):
+
+  | player | rules 14 | rules 15 | the plan's target |
+  |---|---|---|---|
+  | plain | 27% | 5% | under 5% |
+  | better | 81% | 38% | 30-40% |
+  | better, deep | 97% | 50% | (none set) |
+
+  Where the better player loses now: mostly the third Gym and the Elite Four, then the first Gym. Before, the few
+  losses were scattered. On the Kanto campaign (36 runs): better 50%, plain 8%, the plain one nearly always at Brock.
+- **Five settings were tried.** Lighter (health 1.25-1.3, Strength to 2): better 44%, plain 4%, but the losses were in
+  ordinary fights on the first map. Heavier (1.4-1.5 and Strength 1 to 3): 23%. Heaviest (1.6-1.8, Strength 1 to 4): 0%.
+- `tools/pokespire_tune.mjs` makes the measure; `globalThis.__pokespireTune` lets it try a setting without an edit.
+- Six runs recorded under rules 14 (`pokespire_rules14_records.json`) play to the same end.
+- Test: `pokespire_tuning_test.mjs` (17 checks), with a small pin of the measure: of 8 runs the plain player wins at
+  most 2 and the better player between 1 and 6.
+- **What this is not:**
+  - **No person has played it.** The plan says the owner is the final measure; this is the sim's answer only.
+  - **Only two things were tuned**: enemy health and enemy Strength. Elite and boss decks, money, prices and how often
+    cards and relics are offered were left alone. Healing was tried at 25% in the heavier settings, not on its own.
+  - **The campaign is easier than the three-map game** for the better player (50% against 38%): eight boss key items
+    still add up. It was measured on Kanto only.
+  - The plain player sits at the edge of its target (3 of 60), not under it.
+- **Still to build:** the 20 harder levels.
