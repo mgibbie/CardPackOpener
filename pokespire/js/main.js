@@ -14,7 +14,7 @@ import * as Run from './run.js';
 import * as Rec from './record.js';
 import * as SV from './save.js';
 import * as Stars from '/site/stars.js';
-import { CARD } from './combat.js';
+import { CARD, act as fightAct, view as fightView } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
 import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
@@ -97,19 +97,64 @@ const UI = { sel: null, menu: 'main' };
 
 const legalNow = () => (MODE === 'normal' && R ? Run.legalRun(R) : null);
 /** Do one of legalRun's actions: the run moves, the record grows by its two letters, the save follows. */
-function act(a) {
+function act(a, instant = false) {   // (instant: a test's own step, drawn at once; a player's press gets the fight's last moment and the closing bars)
 	if (MODE !== 'normal' || !R) return;
 	let two;
 	try { two = Rec.encode(R, a); } catch (e) { sfx.error(); return; }
 	const before = R.phase;
+	endOutro(); endClosing();
+	// (the blow that ends a fight: the engine goes straight to what comes next, so the fight's last moment is worked out here, to be shown)
+	let last = null;
+	if (!instant && before === 'combat' && a.t === 'fight' && R.combat && V && V.combat && QUALITY.budget().wipes) { try { const S1 = fightAct(R.combat, a.a); if (S1.phase !== 'player') last = { ...V, combat: fightView(S1), how: S1.phase }; } catch (e) { last = null; } }
+	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
 	R = Run.actRun(R, a);
 	rec.acts += two;
 	if (R.phase === 'won' || R.phase === 'lost') finishRun();
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
-	draw();
+	if (last && R.phase !== 'combat') { showOutro(last); return; }
+	if (before !== R.phase && !instant) closeThenDraw(); else draw();
 }
+/** THE CHANGE OF SCREEN (owner, 2026-12-16: "add polish to all of the scene transitions"). The new screen used to be cut
+ *  to black and wiped in. Now 8 bars CLOSE over the screen that is leaving (a quarter of a second, nothing under them can
+ *  be pressed), the new screen is drawn behind them, and they open on it. The run has already moved on: V is the new view. */
+let CLOSING = null;
+const CLOSES = [];   // (the last ones: the phase that was left; the tests read it)
+function closeThenDraw() {
+	if (!QUALITY.budget().wipes || !stage.children.length || !R) { draw(); return; }
+	const from = stage.dataset.phase || '';
+	V = Run.viewRun(R);
+	for (const o of stage.querySelectorAll(':scope > .ps-wipe')) o.remove();
+	const bars = h('div', 'ps-wipe closing', '<i></i>'.repeat(8));
+	bars.dataset.from = from; bars.setAttribute('aria-hidden', 'true');
+	stage.appendChild(bars);
+	CLOSES.push(from); if (CLOSES.length > 20) CLOSES.shift();
+	CLOSING = setTimeout(() => { CLOSING = null; draw(); }, 250);
+}
+function endClosing() { if (CLOSING) { clearTimeout(CLOSING); CLOSING = null; } }
+/** THE END OF A FIGHT, SHOWN (owner, 2026-12-16: "when my enemy faints the transition to the next scene is very abrupt").
+ *  The fight's last moment stays up for a second: the blow lands, the Pokemon faints, a word says how it went. Then the
+ *  next screen is wiped in. Any press skips the wait. The run itself has already moved on (V is the real view). */
+let OUTRO = null;
+const OUTROS = [];   // (the last ones: 'won' | 'lost' | 'fled'; the tests read it)
+function showOutro(last) {
+	V = Run.viewRun(R);
+	const how = last.how === 'won' ? 'won' : last.how === 'fled' ? 'fled' : 'lost';
+	render({ ...last, log: V.log }, []);
+	stage.classList.add('ps-outro');
+	const word = h('div', 'ps-outroword how-' + how, how === 'won' ? 'Victory!' : how === 'fled' ? 'Got away!' : 'Your team fainted…');
+	word.setAttribute('role', 'status');
+	stage.appendChild(word);
+	OUTROS.push(how); if (OUTROS.length > 20) OUTROS.shift();
+	OUTRO = setTimeout(() => { OUTRO = null; closeThenDraw(); }, how === 'won' ? 1250 : 1500);
+}
+/** The wait is over now (a press, or the next action): the real screen is drawn if the wait was on. */
+function endOutro(drawNow) { if (!OUTRO) return false; clearTimeout(OUTRO); OUTRO = null; stage.classList.remove('ps-outro'); if (drawNow) draw(); return true; }
+addEventListener('pointerdown', () => { endOutro(true); }, true);
+addEventListener('keydown', (e) => { if (!e.repeat) endOutro(true); }, true);
 function draw() {
+	if (OUTRO) { clearTimeout(OUTRO); OUTRO = null; }
+	endClosing(); stage.classList.remove('ps-outro');
 	V = R ? Run.viewRun(R) : null;
 	render(V, legalNow());
 	if (publisher && publisher.push) publisher.push();
@@ -466,7 +511,7 @@ function mapScreen(main, v, L) {
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
 		const can = nd.r === nextRow && has(L, { t: 'go', c: nd.c });   // (S6: with the key item for it, a stop no path leads to as well)
 		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
-		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: name });
+		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : '') + (can && v.pos && !go.has(nd.c) ? ' fly' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: can && v.pos && !go.has(nd.c) ? name + ' (off the path: Fast Ball)' : name });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
 		b.dataset.r = nd.r; b.dataset.c = nd.c;
 		const who = nodeTrainer(v, nd);   // (a campaign's Gym Leader, Elite Four member, Champion, rival or villains: the game's own sprite of them)
@@ -513,6 +558,8 @@ function mapScreen(main, v, L) {
 	wrap.appendChild(side);
 	main.appendChild(wrap);
 	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([k, nm]) => `<span class="ps-lg">${nodeIcon(k)} ${nm}</span>`).join(' · ')));
+	// (S6, the Fast Ball: the stops no path leads to are marked, and how many times it is still good for is said)
+	if (v.wings > 0 && v.pos && rows[nextRow]) main.appendChild(h('div', 'ps-flynote', `${itemIcon('fastball', 'key')} Fast Ball: you may go to any stop of the next row, off the path too (<b>${v.wings}</b> left). Those stops are marked blue.`));
 }
 
 // ---- a fight: the Pokemon stand on the land the map crosses (a Gym: its arena, in its type's colour)
@@ -751,6 +798,9 @@ function combatScreen(main, v, L) {
 	if (C.units.length >= 6 && !portrait) arena.classList.add('crowd');
 	const mine = C.units.filter((u) => u.side === 'you');
 	if (!UI.sel || !mine.some((u) => u.uid === UI.sel && !u.fainted)) UI.sel = (mine.find((u) => !u.fainted && !u.gone) || mine[0] || {}).uid;
+	// (ANY ORDER: every Pokemon of yours can play at any time. Which can play something right now is counted, to be shown on its tab.)
+	const canPlay = (uid) => (L || []).filter((a) => a.t === 'fight' && a.a.t === 'play' && a.a.u === uid).reduce((set, a) => set.add(a.a.h), new Set()).size;
+	if (UI.advance) { UI.advance = false; if (!C.pending && !canPlay(UI.sel)) { const next = mine.find((u) => !u.fainted && !u.gone && canPlay(u.uid)); if (next) UI.sel = next.uid; } }
 	const key = (v.act || 0) + ':' + (v.floor || 0) + ':' + C.units.map((u) => u.uid + u.species).join(',');
 	const was = prevFight && prevFight.key === key ? prevFight : null;
 	// (G6: as a trainer's fight OPENS, a card says who it is, against which of your Pokémon; it takes no tap and leaves by itself)
@@ -762,7 +812,12 @@ function combatScreen(main, v, L) {
 	const played = lastPlayed(v), turned = !!was && C.round > was.round;
 	const foeCards = turned ? C.units.filter((x) => x.side === 'foe' && was.units[x.uid] && was.units[x.uid].intent && !was.units[x.uid].fainted).map((x) => ({ card: CARD.get(was.units[x.uid].intent.id || was.units[x.uid].intent.was), target: was.units[x.uid].intent.target, by: x.uid })).filter((x) => x.card) : [];
 	const hzOf = (side) => (C.field && C.field.hazards && C.field.hazards[side]) || null;
-	const now = { key, round: C.round, hz: JSON.stringify([hzOf('you'), hzOf('foe')]), weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
+	// (what each enemy played last: it stays written under its name until it plays again)
+	const lastPlay = { ...((was && was.lastPlay) || {}) };
+	const skipped = (name) => (v.log || []).some((line) => line.startsWith(name + ' flinched') || line.startsWith(name + ' is asleep') || line.startsWith(name + ' is frozen') || line.startsWith(name + ' hurt itself'));
+	const shownPlays = foeCards.filter((x) => { const who = C.units.find((y) => y.uid === x.by); return who && !skipped(who.name); });
+	for (const x of shownPlays) lastPlay[x.by] = x.card.id;
+	const now = { key, lastPlay, round: C.round, hz: JSON.stringify([hzOf('you'), hzOf('foe')]), weather: C.field && C.field.weather ? C.field.weather.w : null, terrain: C.field && C.field.terrain ? C.field.terrain.t : null, units: {} };
 	for (const u of C.units) {
 		now.units[u.uid] = { hp: u.hp, block: u.block, energy: u.energy, fainted: u.fainted, hand: u.hand ? u.hand.length : 0, conds: JSON.stringify(u.conds || {}), intent: u.intent && !u.intent.asleep && !u.intent.frozen ? { id: u.intent.id, target: u.intent.target } : null };
 		const worn = u.fainted || u.gone ? [] : statusOf(u.conds);   // (stage 9: a status is worn by the Pokemon that has it)
@@ -818,7 +873,30 @@ function combatScreen(main, v, L) {
 			if (u.side === 'you' && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && C.round > was.round) e.classList.add('fx-lunge');
 		} else if (!u.fainted) { e.classList.add('fx-enter'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }
-		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') e.querySelector('.ps-plate').appendChild(btn('Hand', 'grey ps-selbtn b-sel-' + u.uid, () => { UI.sel = u.uid; render(V, legalNow()); }));
+		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') {
+			// (its hand opens from its plate's button, from its tab over the hand, or by pressing the Pokemon itself)
+			e.querySelector('.ps-plate').appendChild(btn(u.uid === UI.sel ? 'Hand open' : 'Open hand', 'grey ps-selbtn b-sel-' + u.uid + (u.uid === UI.sel ? ' on' : ''), () => { UI.sel = u.uid; render(V, legalNow()); }));
+			const monEl = e.querySelector('.ps-mon'); if (monEl && u.uid !== UI.sel) { monEl.classList.add('can-open'); monEl.addEventListener('click', () => { if (DRAG && DRAG.live) return; UI.sel = u.uid; render(V, legalNow()); }); }
+		}
+		if (u.side === 'foe' && !u.fainted && !u.gone) {
+			// (WHAT THE ENEMY PLAYS: its intent can be pressed to read the whole card; the card it has just played stands by it for
+			//  two seconds; and what it played last stays written on its plate)
+			const it = u.intent, chip = e.querySelector('.ps-intent');
+			if (chip && it && it.id && CARD.get(it.id)) { chip.classList.add('can'); chip.setAttribute('role', 'button'); chip.tabIndex = 0; chip.title = 'Press to read ' + CARD.get(it.id).name; const open = () => showFoeCard(u.name + ' intends to play', it.id); chip.addEventListener('click', open); chip.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); }
+			const lp = lastPlay[u.uid] && CARD.get(lastPlay[u.uid]);
+			if (lp) { const line = btn('Played: ' + esc(lp.name), 'grey ps-lastplay b-lastplay', () => showFoeCard(u.name + ' played', lp.id), { title: lp.text || '' }); e.querySelector('.ps-plate').appendChild(line); }
+		}
+		if (u.side === 'foe' && !u.gone) {
+			// (the card it has just played is shown even if playing it made it faint)
+			const just = shownPlays.findIndex((x) => x.by === u.uid);
+			if (just >= 0 && !STILL()) {
+				const pop = h('div', 'ps-foeplay'); pop.setAttribute('aria-hidden', 'true'); pop.style.setProperty('--i', String(just));
+				pop.appendChild(h('div', 'ps-foeplayname', esc(u.name) + ' played'));
+				pop.appendChild(cardEl(shownPlays[just].card.id, {}));
+				e.appendChild(pop); FOEPLAYS.push(shownPlays[just].card.id); if (FOEPLAYS.length > 30) FOEPLAYS.shift();
+				setTimeout(() => pop.remove(), 2600 + just * 350);
+			}
+		}
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
 	// the weather has just changed: its sign shows over the arena once
@@ -901,6 +979,19 @@ function combatScreen(main, v, L) {
 		});
 		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
 	}
+	// (ANY ORDER: a tab for each of your Pokemon, over the hand. It says how much energy it has and how many of its cards
+	//  can be played now; pressing it opens that hand. Nothing makes you finish one Pokemon before the next.)
+	const alive = mine.filter((x) => !x.fainted && !x.gone);
+	if (alive.length > 1 && MODE === 'normal' && !PEND) {
+		const tabs = h('div', 'ps-handtabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Whose hand');
+		for (const x of alive) {
+			const n = canPlay(x.uid), on = x.uid === UI.sel;
+			const t = btn(`${img(x.species, false, 'ps-tabspr')}<span class="ps-tabname">${esc(x.name)}</span><span class="ps-tabinfo">${uiIcon('orb')}${x.energy} · ${n ? n + (n === 1 ? ' card' : ' cards') : 'nothing to play'}</span>`, 'grey ps-handtab b-tab-' + x.uid + (on ? ' on' : '') + (n ? ' ready' : ' spent'), () => { UI.sel = x.uid; render(V, legalNow()); }, { title: `${x.name}: ${x.hand ? x.hand.length : 0} in hand` });
+			t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', on ? 'true' : 'false');
+			tabs.appendChild(t);
+		}
+		main.appendChild(tabs);
+	}
 	main.appendChild(hand);
 	const bar = h('div', 'ps-cbar');
 	{
@@ -918,6 +1009,9 @@ function combatScreen(main, v, L) {
 	bar.appendChild(btn('End turn', 'red big b-end', () => act({ t: 'fight', a: { t: 'end' } }), { disabled: !has(L, { t: 'fight', a: { t: 'end' } }) }));
 	main.appendChild(bar);
 }
+const FOEPLAYS = [];   // (the cards enemies were SHOWN playing; the tests read it)
+/** An enemy's card, whole, in a pop-up: what it intends to play, or what it played. */
+function showFoeCard(title, id) { modal(title, (box) => { const w = h('div', 'ps-foecard'); w.appendChild(cardEl(id, {})); box.appendChild(w); }); }
 function playCard(u, c, plays) {
 	if (!plays.length) return;
 	if (plays.length === 1) { act(plays[0]); return; }
@@ -1200,7 +1294,7 @@ window.__pokespire = {
 	view: () => V, run: () => R, record: () => (rec ? { ...rec } : null),
 	refresh: () => { V = R ? Run.viewRun(R) : null; render(V, legalNow()); },   // (a test that set its own run somewhere shows it)
 	ask: (title, labels, cls = 'b-target') => choose(title, (labels || []).map((label) => ({ label: esc(label), fn: () => {}, cls }))), replayLink: () => (rec ? '/pokespire/?replay=' + SV.replayParam(rec.seed, rec.campaign, rec.acts) : null),
-	legal: () => legalNow(), act: (a) => act(a),
+	legal: () => legalNow(), act: (a) => act(a, true), press: (a) => act(a),   // (act: a test's step, drawn at once. press: as a player's press, with the transitions.)
 	// (tests: draw a view as a spectator's screen would, without touching the run; redraw() puts the real one back)
 	draw: (v) => render(v, null), redraw: () => render(V, legalNow()), heard: () => HEARD.slice(), fx: () => FX.stats(), scene: () => SCENE.stats(), backdrop: () => BACKDROP.stats(), place: () => PLACE.stats(),
 	// (M0: the stage renderer. stageReady resolves when the fight's scene has gone over to the chip, or could not.)
@@ -1215,7 +1309,7 @@ window.__pokespire = {
 	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
 	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
-	wallet: () => Stars.stars(), pay: () => pay,
+	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	engine: Run, record_: Rec, save: SV,
 };

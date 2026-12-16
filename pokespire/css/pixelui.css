@@ -534,3 +534,68 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-goods .ps-gkind { grid-column: 2; grid-row: 2; align-self: start; }
 #stage .ps-goods .ps-itext { grid-column: 1 / span 2; grid-row: 3; align-self: start; }
 #stage .ps-goods .ps-gtag { grid-column: 1 / span 2; grid-row: 4; }
+
+
+/* ================================================================ THE OWNER'S THREE NOTES (2026-12-16)
+   "I can't really tell what cards my opponents are playing."
+   "I need to be able to use my mons in whatever order I would like no forced order."
+   "When my enemy faints the transition to the next scene is very abrupt. Add polish to all of the scene transitions." */
+/* ---- any order: a tab for each of your Pokemon (a column by the piles on a wide screen, a row in the bar on a phone) */
+#stage[data-phase="combat"] .ps-handtabs { position: absolute; left: 18px; bottom: 118px; z-index: 4; display: flex; flex-direction: column; gap: 10px; }
+#stage .ps-handtab { margin: 0; display: grid; grid-template-columns: 44px auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; min-width: 200px; padding: 4px 14px 4px 6px; font-size: 21px; color: #fff; background: #3a4656;
+	box-shadow: 0 0 0 3px #10131b, 0 4px 0 3px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .16); }
+#stage .ps-handtab:hover:not(:disabled), #stage .ps-handtab:focus-visible { box-shadow: 0 0 0 3px #fff6c8, 0 4px 0 3px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(255, 255, 255, .16); outline: none; }
+#stage .ps-tabspr { grid-row: 1 / span 2; width: 44px; height: 44px; object-fit: contain; image-rendering: pixelated; }
+#stage .ps-tabname { line-height: 1; }
+#stage .ps-tabinfo { display: flex; align-items: center; gap: 4px; font-size: 16px; line-height: 1; color: #c9d2dc; }
+#stage .ps-tabinfo .ps-nicon { width: 16px; height: 16px; margin: 0; }
+#stage .ps-handtab.ready .ps-tabinfo { color: #a6f0b4; }
+#stage .ps-handtab.spent:not(.on) { filter: brightness(.72); }
+#stage .ps-handtab.on { color: #10131b; background: #fff6c8; box-shadow: 0 0 0 3px #10131b, 0 0 0 6px #f2c230, 0 6px 0 6px rgba(0, 0, 0, .5); }
+#stage .ps-handtab.on .ps-tabinfo { color: #4a5262; }
+#stage .ps-handtab.on.ready .ps-tabinfo { color: #1d7a3a; }
+#stage.portrait[data-phase="combat"] .ps-handtabs { left: 150px; right: 232px; bottom: 16px; flex-direction: row; justify-content: center; gap: 10px; }
+#stage.portrait .ps-handtab { min-width: 0; grid-template-columns: 34px auto; padding: 3px 8px 3px 4px; font-size: 16px; }
+#stage.portrait .ps-tabspr { width: 34px; height: 34px; }
+#stage.portrait .ps-tabinfo { font-size: 13px; }
+#stage .btn.ps-selbtn.on { color: #10131b; background: #fff6c8; }
+#stage .ps-mon.can-open { cursor: pointer; }
+
+/* ---- what the enemies play: the intent can be pressed, the card just played stands over the enemy, the last one stays written */
+#stage .ps-arena .ps-intent.can { cursor: pointer; }
+#stage .ps-arena .ps-intent.can:hover, #stage .ps-arena .ps-intent.can:focus-visible { outline: 3px solid #fff6c8; outline-offset: 2px; }
+#stage .btn.ps-lastplay { margin: 4px 0 0; padding: 2px 8px; font-size: 15px; line-height: 1.1; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0 0 2px #10131b, inset 0 0 0 2px rgba(255, 255, 255, .14); }
+#stage .ps-foeplay { position: absolute; left: 50%; top: 34%; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; translate: -50% 0;
+	animation: foe-play 2.4s steps(24) both; animation-delay: calc(var(--i, 0) * .35s); }
+#stage .ps-foeplay .pc-card { --cw: 168px; box-shadow: 0 0 0 4px #10131b, 0 0 0 7px #e0503c, 0 10px 0 7px rgba(0, 0, 0, .45); }
+#stage .ps-foeplayname { padding: 2px 10px; font-size: 18px; line-height: 1.1; color: #fff; background: #c8402c; box-shadow: 0 0 0 3px #10131b; white-space: nowrap; }
+@keyframes foe-play { 0% { opacity: 0; scale: .6; } 8% { opacity: 1; scale: 1.08; } 14% { scale: 1; } 86% { opacity: 1; scale: 1; translate: -50% 0; } 100% { opacity: 0; scale: .9; translate: -50% -16px; } }
+#stage.portrait .ps-foeplay .pc-card { --cw: 140px; }
+.ps-foecard { display: flex; justify-content: center; padding: 12px 0 4px; }
+.ps-foecard .pc-card { --cw: 250px; }
+
+/* ---- the end of a fight: its last moment stays up, with a word; the hand and the bar sink away */
+#stage .ps-outroword { position: absolute; left: 50%; top: 23%; z-index: 60; translate: -50% -50%; padding: 12px 44px; font-size: 76px; line-height: 1; white-space: nowrap; color: #fff6c8; background: rgba(12, 14, 20, .86); pointer-events: none;
+	box-shadow: 0 0 0 4px #10131b, 0 0 0 8px rgba(255, 246, 200, .55), 0 12px 0 8px rgba(0, 0, 0, .45); text-shadow: 0 5px 0 rgba(0, 0, 0, .5); animation: outro-word .5s steps(6) .35s both; }
+#stage .ps-outroword.how-lost { color: #ffb0a2; font-size: 52px; }
+#stage.portrait .ps-outroword { top: 40%; font-size: 52px; padding: 10px 26px; }
+#stage.portrait .ps-outroword.how-lost { font-size: 34px; }
+@keyframes outro-word { 0% { opacity: 0; scale: 1.6; } 60% { opacity: 1; scale: .96; } 100% { opacity: 1; scale: 1; } }
+#stage.ps-outro .ps-hand, #stage.ps-outro .ps-cbar, #stage.ps-outro .ps-handtabs { animation: outro-sink .3s steps(5) both; pointer-events: none; }
+@keyframes outro-sink { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 70px; } }
+
+/* ---- every change of screen: the bars CLOSE over the screen that is leaving (then open on the new one, as before) */
+.ps-wipe.closing { pointer-events: auto; }
+.ps-wipe.closing i { transform: scaleY(0); transform-origin: 50% 100%; animation: g5-close .18s steps(5) forwards; }
+.ps-wipe.closing i:nth-child(2) { animation-delay: .01s; } .ps-wipe.closing i:nth-child(3) { animation-delay: .02s; } .ps-wipe.closing i:nth-child(4) { animation-delay: .03s; }
+.ps-wipe.closing i:nth-child(5) { animation-delay: .04s; } .ps-wipe.closing i:nth-child(6) { animation-delay: .05s; } .ps-wipe.closing i:nth-child(7) { animation-delay: .06s; } .ps-wipe.closing i:nth-child(8) { animation-delay: .07s; }
+@keyframes g5-close { 0% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { #stage .ps-foeplay, #stage .ps-outroword, #stage.ps-outro .ps-hand, #stage.ps-outro .ps-cbar, #stage.ps-outro .ps-handtabs { animation-duration: .01s; animation-delay: 0s; } }
+
+/* ---- the Fast Ball: a stop no path leads to is marked blue, and the map says how many times it is still good for */
+#stage .btn.ps-node.can.fly { border-color: #4aa8ff; box-shadow: 0 4px 0 rgba(0, 0, 0, .5), inset 0 0 0 2px #fff, 0 0 0 3px #4aa8ff; }
+#stage[data-phase="map"] .ps-flynote { position: relative; z-index: 1; align-self: center; padding: 3px 14px; font-size: 18px; color: #dff0ff; background: rgba(12, 14, 20, .86); box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px #4aa8ff; }
+/* (an upright phone: the three tabs share the room between the piles and the Log button, whatever the names; a long name is cut) */
+#stage.portrait[data-phase="combat"] .ps-handtabs { overflow: hidden; padding: 6px; margin: -6px; }
+#stage.portrait .ps-handtab { flex: 1 1 0; grid-template-columns: 34px minmax(0, 1fr); overflow: hidden; }
+#stage.portrait .ps-tabname, #stage.portrait .ps-tabinfo { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

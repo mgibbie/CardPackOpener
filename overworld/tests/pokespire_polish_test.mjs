@@ -94,7 +94,7 @@ try {
 		// ---- the Mart: every good and both buttons can be pressed
 		await stand(page, { go: 'shop', relics: ['shoalshell'] });
 		const m = await look(page);
-		await shot('mart');
+		await shot('mart'); if (SHOTS) { await sleep(1000); await shot('mart_settled'); }   // (a headless browser paints first when it is photographed: the second picture is the Mart once its cards have been dealt)
 		A(m.buys.length >= 9 && m.buys.filter((b) => b.good).length >= 4, `[${name}] the Mart shows its cards and its goods (${m.buys.length})`);
 		A(m.leave.hit && m.forget.hit && m.leave.b <= m.log.t + 1 && m.forget.b <= m.log.t + 1 && inside(m.leave, m.stage), `[${name}] "Forget a card" and "Leave" are above the log and can be pressed`, [m.leave, m.forget, m.log]);
 		A(m.buys.every((b) => b.hit && inside(b, m.stage) && b.t >= m.hud.b - 1 && b.b <= m.log.t + 1), `[${name}] every card and good for sale is on the screen, between the bar and the log`, m.buys.filter((b) => !(b.hit && inside(b, m.stage) && b.t >= m.hud.b - 1 && b.b <= m.log.t + 1)));
@@ -142,6 +142,45 @@ try {
 		A(w.head && /You won!/.test(w.head.text), `[${name}] a fight won still says "You won!"`);
 		A(w.hpFor && /gains 2 max HP/.test(w.hpFor.text) && w.hpFor.hit && inside(w.hpFor, w.stage) && w.hpFor.w < w.stage.w * 0.9, `[${name}] the cards may be given up for 2 max HP each, and the button says the 2`, w.hpFor);
 		A(w.takes.every((b) => b.hit) && w.done.hit, `[${name}] with the cards and Skip still pressable`);
+
+		// ---- the Friend Ball: after a wild fight, taking a card brings a SECOND set of cards
+		await stand(page, { go: 'winFight', relics: ['friendball'] });
+		const fb0 = await page.evaluate(() => ({ cards: [...document.querySelectorAll('.b-take')].map((e) => e.textContent), second: !!window.__pokespire.run().pending.reward.second }));
+		await page.evaluate(() => window.__pokespire.act({ t: 'take', i: 0 }));
+		await sleep(500);
+		const fb1 = await look(page);
+		const fb1c = await page.evaluate(() => ({ cards: [...document.querySelectorAll('.b-take')].map((e) => e.textContent), rw: window.__pokespire.run().pending.reward, deck: window.__pokespire.run().team[0].deck.length }));
+		await shot('friendball');
+		A(fb0.second && fb0.cards.length >= 3 && fb1c.cards.length >= 3 && !fb1c.rw.took && !fb1c.rw.second, `[${name}] Friend Ball: a card taken, and a second set of cards is on the screen`, [fb0.cards.length, fb1c.cards.length, fb1c.rw.took]);
+		A(fb1.takes.every((b) => b.hit && b.t >= fb1.hud.b - 1 && b.b <= fb1.log.t + 1) && fb1.done.hit, `[${name}] every card of the second set can be pressed, and Skip`);
+		await page.evaluate(() => window.__pokespire.act({ t: 'take', i: 0 }));
+		await sleep(400);
+		const fb2 = await page.evaluate(() => ({ cards: document.querySelectorAll('.b-take').length, deck: window.__pokespire.run().team[0].deck.length, done: document.querySelector('.b-done') ? document.querySelector('.b-done').textContent : null }));
+		A(fb2.cards === 0 && fb2.deck === fb1c.deck + 1 && /Continue/.test(fb2.done || ''), `[${name}] the second card taken: no third set, and "Continue"`, fb2);
+
+		// ---- the Fast Ball: after the first step, EVERY stop of the next row can be gone to; the others are marked, and counted
+		const fly = await page.evaluate(async () => {
+			const P = window.__pokespire, E = P.engine, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+			P.newRun(''); for (let i = 0; i < 100 && !(P.view() && P.view().phase === 'starter'); i++) await wait(50);
+			P.act({ t: 'pick', i: 0 }); for (let i = 0; i < 100 && P.view().phase !== 'map'; i++) await wait(50);
+			const R = P.run();
+			// (stand on a first-row stop whose paths do not reach the whole second row, as if it had been walked to)
+			const start = R.map.rows[0].find((n) => n && n.next.length < R.map.rows[1].filter(Boolean).length) || R.map.rows[0].find(Boolean);
+			R.pos = { r: start.r, c: start.c }; R.floor = 1; R.phase = 'map'; R.pending = null;
+			P.refresh(); await wait(200);
+			const plain = { can: document.querySelectorAll('.ps-node.can').length, fly: document.querySelectorAll('.ps-node.fly').length, note: !!document.querySelector('.ps-flynote') };
+			E.gainKeyForTest(R, 'fastball');
+			P.refresh(); await wait(200);
+			return { plain, row: R.map.rows[1].filter(Boolean).length, paths: start.next.length, wings: R.wings, view: P.view().wings };
+		});
+		const fl = await page.evaluate((hitSrc) => { const hit = eval(hitSrc), st = document.getElementById('stage').getBoundingClientRect(), n = document.querySelector('.ps-flynote'), r = n ? n.getBoundingClientRect() : null; return { can: document.querySelectorAll('.ps-node.can').length, fly: [...document.querySelectorAll('.ps-node.fly')].map((e) => ({ hit: hit(e), off: e.disabled, title: e.title, col: getComputedStyle(e).borderTopColor })), note: n ? n.textContent : null, noteIn: !!r && r.left >= st.left - 1 && r.right <= st.right + 1 && hit(n), plainCol: (() => { const e = document.querySelector('.ps-node.can:not(.fly)'); return e ? getComputedStyle(e).borderTopColor : null; })() }; }, `(e) => { if (!e) return false; const r = e.getBoundingClientRect(); const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!at && (at === e || e.contains(at)); }`);
+		await shot('fastball');
+		A(fly.plain.can === fly.paths && fly.plain.fly === 0 && !fly.plain.note && fly.paths < fly.row, `[${name}] without the Fast Ball: only the stops a path leads to (${fly.paths} of ${fly.row})`, fly);
+		A(fly.wings === 3 && fly.view === 3 && fl.can === fly.row && fl.fly.length === fly.row - fly.paths, `[${name}] with it: every stop of the next row can be gone to (${fl.can}), ${fl.fly.length} of them off the path`, [fl.can, fl.fly.length]);
+		A(fl.fly.every((e) => e.hit && !e.off && /off the path/.test(e.title) && e.col !== fl.plainCol), `[${name}] the stops off the path are marked in their own colour and can be pressed`, fl.fly);
+		A(/Fast Ball/.test(fl.note || '') && /3 left/.test(fl.note || '') && fl.noteIn, `[${name}] and the map says what the Fast Ball does and that 3 are left`, fl.note);
+		const went = await page.evaluate(async () => { const P = window.__pokespire, f = document.querySelector('.ps-node.fly'); const c = +f.dataset.c; f.click(); await new Promise((r) => setTimeout(r, 60)); return { wings: P.run().wings, pos: P.run().pos, c, log: P.run().log.slice(-3) }; });
+		A(went.wings === 2 && went.pos && went.pos.c === went.c && went.pos.r === 1, `[${name}] pressing one goes there and uses one up (2 left)`, went);
 
 		A(errors.length === 0, `[${name}] no errors on the page`, errors.slice(0, 3));
 		await page.close();
