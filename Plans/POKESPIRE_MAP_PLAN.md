@@ -50,8 +50,17 @@ Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it 
    Centers, Poke Marts, Ace Trainers and Treasures such a way passes (the stop itself counted, where you stand not).
    A stop no road leads to from where you stand says so and lights nothing. The test walks every way through every
    stop of the map, one by one, and compares.
-6. **Tidy.** The Gym has a row of its own; the plates begin folded on a phone; the key is icons whose names can be
-   pressed.
+6. **Tidy** — DONE (`pokespire_maptidy_test.mjs`, 51 checks).
+   - With no choice made, the plates begin folded on an UPRIGHT phone (not on one held sideways: there the stop's card
+     stands on them). A choice made by hand is kept.
+   - The key is buttons: a kind pressed is outlined on the map and marked on the strip the whole map long, the others
+     go quiet, and a line says what it gives, how many there are and how many are still ahead. On a phone each is
+     tall enough for a finger (two rows of four upright, one row sideways), and the key still fits its screen.
+   - Before the first step your Pokemon waits in a free column of the first row, on no stop.
+   - The Gym has had a row of its own since stage 1.
+   - The stop's card: under its stop; with no room there, on the plates (a wide screen); else at the head of the
+     map's window, so the stops beside and just ahead of the one pointed at can still be read and pressed.
+   - Four older suites that read the plates open on an upright phone now ask for them open.
 
 Each stage: tests on the three screens, with the keyboard, a controller's path and touch.
 

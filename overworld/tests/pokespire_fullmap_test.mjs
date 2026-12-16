@@ -39,6 +39,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 try {
 	for (const [name, vp] of [['desktop', { width: 1600, height: 900, deviceScaleFactor: 1 }], ['portrait', { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }]]) {
 		const page = await (await browser.createBrowserContext()).newPage();
+		await page.evaluateOnNewDocument(() => { try { if (localStorage.getItem('pokespire_mapfold') == null) localStorage.setItem('pokespire_mapfold', '0'); } catch { /* none */ } });   // (map plan, stage 6: an upright phone begins with the plates folded; this suite reads them open)
 		await page.setViewport(vp);
 		const errors = [];
 		page.on('pageerror', (e) => errors.push(e.message));
