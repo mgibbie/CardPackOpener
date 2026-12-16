@@ -229,10 +229,15 @@ export class StageLayer extends SceneLayer {
 		if (this.mode === '3d') return true;
 		if (!this.doc) { this.why = 'no page'; return false; }
 		try {
-			const T = await load();
 			const cv = this.doc.createElement('canvas');
+			// (no WebGL at all on this device: say so and stay on the 2D canvas, before the 3D library is fetched. Asking the
+			//  library for a picture it cannot have made it write an error to the console; a gate runner without WebGL failed on it.)
+			const opts = { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' };
+			const ctx = typeof cv.getContext === 'function' ? cv.getContext('webgl2', opts) : undefined;
+			if (ctx === null) { this.why = 'no WebGL on this device: the 2D canvas stays'; return false; }
+			const T = await load();
 			cv.className = this.flat.className; cv.setAttribute('aria-hidden', 'true'); cv.dataset.renderer = '3d';
-			const gl = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
+			const gl = new T.WebGLRenderer({ canvas: cv, ...(ctx ? { context: ctx } : {}), antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
 			// (no graphics chip: the picture would be drawn by the processor, dearer than the 2D canvas. Stay on it. `chip`
 			//  lets a test say what is drawing.)
 			this.chip = chip != null ? String(chip) : chipName(gl);
