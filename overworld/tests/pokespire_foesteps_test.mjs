@@ -77,7 +77,7 @@ const foresee = (page) => page.evaluate(async () => {
 		result: JSON.stringify(one), phase: one.phase, round0: S0.round, round1: one.round,
 		order: S0.units.filter((u) => u.side === 'foe' && !u.fainted && !u.gone).map((u) => u.uid),
 		intents: Object.fromEntries(S0.units.filter((u) => u.side === 'foe' && u.intent).map((u) => [u.uid, u.intent.id])),
-		frames: two.frames.map((f, i) => ({ by: f.by, id: f.id, played: f.played, tgt: f.tgt, phase: f.S.phase, round: f.S.round, hp: hpOf(f.S), acted: f.S.units.find((u) => u.uid === f.by).intent === null, waiting: two.frames.slice(i + 1).every((g) => { const u = f.S.units.find((x) => x.uid === g.by); return !u || u.fainted || !g.id || (u.intent && u.intent.id === g.id); }) })),
+		frames: two.frames.map((f, i) => ({ by: f.by, id: f.id, played: f.played, last: !!f.last, tgt: f.tgt, phase: f.S.phase, round: f.S.round, hp: hpOf(f.S), acted: f.S.units.find((u) => u.uid === f.by).intent === null, waiting: two.frames.slice(i + 1).every((g) => { const u = f.S.units.find((x) => x.uid === g.by); return !u || u.fainted || !g.id || (u.intent && u.intent.id === g.id); }) })),
 	};
 });
 /** What the page is showing right now. */
@@ -87,7 +87,7 @@ const look = (page) => page.evaluate(() => {
 	const pops = [...document.querySelectorAll('.ps-foeplay')].map((e) => { const r = e.getBoundingClientRect(); return { by: e.closest('.ps-unit') && e.closest('.ps-unit').dataset.uid, in: r.left >= -2 && r.top >= -2 && r.right <= innerWidth + 2 && r.bottom <= innerHeight + 2, w: Math.round(r.width) }; });
 	const hp = Object.fromEntries([...document.querySelectorAll('.ps-unit.side-you')].map((e) => [e.dataset.uid, (/(\d+)\s*\/\s*\d+/.exec(e.querySelector('.ps-plate').textContent) || [])[1] | 0]));
 	return { stepping: P.stepping(), cls: st.classList.contains('ps-foeturn'), phase: st.dataset.phase, acting, pops, hp, n: P.foeSteps().length, plays: P.foePlays().length, round: P.run().combat ? P.run().combat.round : null, runPhase: P.run().phase,
-		endBtn: [...document.querySelectorAll('#stage button')].filter((b) => /end turn/i.test(b.textContent) && !b.disabled).length, cards: document.querySelectorAll('.ps-hand .pc-card').length, lastplays: document.querySelectorAll('.b-lastplay').length, idle: document.querySelectorAll('.ps-float.idle').length };
+		endBtn: [...document.querySelectorAll('#stage button')].filter((b) => /end turn/i.test(b.textContent) && !b.disabled).length, cards: document.querySelectorAll('.ps-hand .pc-card').length, lastplays: document.querySelectorAll('.b-lastplay').length, note: (document.querySelector('.ps-foeturnnote') || {}).textContent || '', tabs: document.querySelectorAll('.ps-handtab').length, word: (document.querySelector('.ps-outroword') || {}).textContent || '', outro: P.outro(), idle: document.querySelectorAll('.ps-float.idle').length };
 });
 
 try {
@@ -115,7 +115,7 @@ try {
 		const t0 = Date.now();
 		await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
 		const seen = [];   // (one entry for each enemy's turn seen on the page)
-		let together = 0, strays = 0, out = 0, pressable = 0, hpWrong = 0;
+		let together = 0, strays = 0, out = 0, pressable = 0, hpWrong = 0, unsaid = 0;
 		while (Date.now() - t0 < 12000) {
 			const s = await look(page);
 			if (!s.stepping) break;
@@ -124,6 +124,7 @@ try {
 			if (s.pops.some((p) => p.by !== s.acting[0])) strays++;
 			if (s.pops.some((p) => !p.in)) out++;
 			if (s.endBtn || s.cards) pressable++;
+			if (!/Enemies' turn/.test(s.note) || !/skip/.test(s.note) || /No cards in hand/.test(s.hand || '') || s.tabs) unsaid++;
 			const k = s.n - before.n - 1, fr = fs0.frames[k];
 			if (fr && Object.entries(fr.hp).some(([uid, hp]) => s.hp[uid] != null && s.hp[uid] !== hp)) hpWrong++;
 			if (!seen.length || seen[seen.length - 1].by !== s.acting[0]) { seen.push({ by: s.acting[0], pop: s.pops.length, idle: s.idle }); if (seen.length === 1) await shot('1_first'); if (seen.length === 2) await shot('2_second'); }
@@ -136,13 +137,14 @@ try {
 		A(seen.every((x, i) => (fs0.frames[i].played ? x.pop === 1 && !x.idle : x.pop === 0 && x.idle === 1)), `[${name}] an enemy that plays shows its card; one that cannot move says so`, seen);
 		A(out === 0, `[${name}] the card shown is whole on the screen`, out);
 		A(pressable === 0, `[${name}] nothing of yours can be played while the enemies move`, pressable);
+		A(unsaid === 0, `[${name}] where your hand was, it says it is the enemies' turn and that a press skips it (no "nothing to play" tabs)`, unsaid);
 		A(hpWrong === 0, `[${name}] your HP falls as each enemy's card lands, not all at once`, hpWrong);
 		const stepMs = await page.evaluate(() => window.__pokespire.stepMs);
 		const least = fs0.frames.slice(0, -1).reduce((n, f) => n + (f.played ? stepMs.played : stepMs.idle), 0);
 		A(took >= least - 200, `[${name}] each enemy has its moment (${took}ms for ${fs0.frames.length} enemies)`, { took, least });
 		const after = await look(page);
 		await shot('3_yourturn');
-		A(!after.stepping && !after.cls && after.acting.length === 0 && after.phase === 'combat' && after.round === fs0.round1 && after.endBtn >= 1, `[${name}] then it is your turn again`, after);
+		A(!after.stepping && !after.cls && after.acting.length === 0 && after.phase === 'combat' && after.round === fs0.round1 && after.endBtn >= 1 && !after.note && after.tabs >= 2, `[${name}] then it is your turn again`, after);
 		A(after.pops.length === 0 && after.plays - before.plays === fs0.frames.filter((f) => f.played).length, `[${name}] no card is shown a second time when your turn begins`, { pops: after.pops.length, plays: after.plays - before.plays });
 		A(after.lastplays >= Math.min(1, fs0.frames.filter((f) => f.played).length), `[${name}] what each played stays written on its plate`, after.lastplays);
 		A((await page.evaluate(() => JSON.stringify(window.__pokespire.run().combat))) === fs0.result, `[${name}] the fight itself is exactly what the engine's one step made it`);
@@ -181,6 +183,32 @@ try {
 			A(!still.stepping && still.n === n0 && still.endBtn >= 1, `[${name}] on Still graphics the enemies' turn is drawn at once`, still);
 			await page.evaluate(() => window.__pokespire.setQuality('full'));
 		}
+		// ================================================= THE CARD THAT ENDS THE FIGHT IS SHOWN TOO
+		await fight(page);
+		let fl = null;
+		for (let g = 0; g < 30; g++) {
+			await page.evaluate(() => { const P = window.__pokespire; for (const u of P.run().combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; } else { u.hp = u.maxHp; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } } P.refresh(); });
+			fl = await foresee(page);
+			if (fl.phase !== 'player') break;
+			await page.evaluate(() => window.__pokespire.act({ t: 'fight', a: { t: 'end' } }));
+		}
+		const lastFrame = fl.frames[fl.frames.length - 1];
+		A(fl.phase === 'lost' && lastFrame && lastFrame.last && lastFrame.played && lastFrame.phase === 'lost', `[${name}] the engine gives the card that ends the fight as the last frame`, { phase: fl.phase, frames: fl.frames.map((x) => [x.by, x.id, x.last]) });
+		await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
+		let killer = null, early = 0;
+		const t1 = Date.now();
+		while (Date.now() - t1 < 12000) {
+			const s2 = await look(page);
+			if (!s2.stepping) break;
+			if (s2.word) early++;
+			killer = { by: s2.acting[0], pops: s2.pops, n: s2.n };
+			await sleep(60);
+		}
+		await shot('4_lastblow');
+		A(killer && killer.by === lastFrame.by && killer.pops.length === 1 && killer.pops[0].by === lastFrame.by && killer.pops[0].in, `[${name}] the enemy that ends the fight is lit and its card stands over it`, { killer, want: lastFrame.by });
+		const end = await look(page);
+		A(early === 0 && end.outro && /fainted/.test(end.word) && end.phase === 'combat' && end.runPhase === 'lost', `[${name}] and only then does the fight say your team fainted`, { early, word: end.word, outro: end.outro, phase: end.phase, run: end.runPhase });
+		A(await waitFor(() => page.evaluate(() => document.getElementById('stage').dataset.phase === 'lost'), 4000), `[${name}] then the end of the run`);
 		A(errors.length === 0, `[${name}] no errors on the page`, errors.slice(0, 3));
 		await page.close();
 	}

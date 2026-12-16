@@ -108,7 +108,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	if (!instant && before === 'combat' && a.t === 'fight' && R.combat && V && V.combat && QUALITY.budget().wipes) { try { const S1 = fightAct(R.combat, a.a); if (S1.phase !== 'player') last = { ...V, combat: fightView(S1), how: S1.phase }; } catch (e) { last = null; } }
 	// (the enemies' turn: the engine plays it as one step, so what the fight looked like after each enemy is worked out here, to be shown)
 	let steps = null;
-	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = fightFrames(R.combat, a.a).frames.map((x) => ({ by: x.by, id: x.id, tgt: x.tgt, played: x.played, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
+	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = fightFrames(R.combat, a.a).frames.map((x, i, all) => ({ by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
 	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
 	R = Run.actRun(R, a);
 	rec.acts += two;
@@ -132,7 +132,7 @@ function showSteps(list, then) {
 		STEP = x;
 		try { render(x.v, []); } finally { STEP = null; }
 		stage.classList.add('ps-foeturn');
-		FOESTEPS.push({ by: x.by, id: x.id, played: x.played }); if (FOESTEPS.length > 40) FOESTEPS.shift();
+		FOESTEPS.push({ by: x.by, id: x.id, played: x.played, last: x.last }); if (FOESTEPS.length > 40) FOESTEPS.shift();
 		STEPS = { t: setTimeout(next, x.played ? STEP_MS.played : STEP_MS.idle), then };
 	};
 	next();
@@ -1004,12 +1004,14 @@ function combatScreen(main, v, L) {
 			if (plays.length) one._drag = { u, c, plays };   // (S1: it can be dragged to its target)
 			hand.appendChild(one);
 		});
-		if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
+		// (while the enemies move, the hand's place says whose turn it is and that a press skips it)
+		if (step) { const note = h('div', 'ps-foeturnnote', `<b>Enemies' turn</b><span>${step.n > 1 ? `${step.i + 1} of ${step.n} · ` : ''}press to skip</span>`); note.setAttribute('role', 'status'); hand.appendChild(note); }
+		else if (!u.hand.length) hand.appendChild(h('div', 'muted', 'No cards in hand.'));
 	}
 	// (ANY ORDER: a tab for each of your Pokemon, over the hand. It says how much energy it has and how many of its cards
 	//  can be played now; pressing it opens that hand. Nothing makes you finish one Pokemon before the next.)
 	const alive = mine.filter((x) => !x.fainted && !x.gone);
-	if (alive.length > 1 && MODE === 'normal' && !PEND) {
+	if (alive.length > 1 && MODE === 'normal' && !PEND && !step) {
 		const tabs = h('div', 'ps-handtabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Whose hand');
 		for (const x of alive) {
 			const n = canPlay(x.uid), on = x.uid === UI.sel;
@@ -1294,6 +1296,7 @@ function makePad() {
 	let startAlone = false, inp = null;
 	const onAction = (a, info) => {
 		src = info.source === 'key' ? 'key' : 'pad';
+		if (endOutro(true) || endSteps(true)) return true;   // (a controller's button skips the fight's last moment and the enemies' turn, and does nothing else)
 		if (['up', 'down', 'left', 'right'].includes(a)) { move(a); showHints(); return true; }
 		if (a === 'confirm') confirm();
 		else if (a === 'cancel') cancel();

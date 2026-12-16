@@ -657,3 +657,6 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     "End turn" is drawn from those: the enemy whose turn it is is lit, its card alone stands over it, what the card did is
     drawn, then the next (1.3 seconds each; 0.6 for one that is asleep, frozen or flinched, which says "No move"). Any
     press goes straight to your turn and does nothing else. A test's own step and Still graphics draw it at once.
+    Then (the same day): the card that ENDS the fight is a frame too (`last`) and is shown before "Your team fainted…";
+    where the hand was it says "Enemies' turn · 2 of 3 · press to skip" (no "nothing to play" tabs); a controller's
+    button skips the enemies' turn and the fight's last moment. `pokespire_foesteps_test.mjs` is 78 checks.
