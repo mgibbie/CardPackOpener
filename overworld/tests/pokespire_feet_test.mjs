@@ -61,7 +61,9 @@ const show = (page, mine, foes) => page.evaluate(async (mine, foes) => {
 		const top = (el) => { let y = 0; for (let e = el; e && e !== st; e = e.offsetParent) y += e.offsetTop; return y; };
 		const empty = pad(im), per = im.offsetHeight / Math.max(im.naturalWidth, im.naturalHeight);
 		const feet = top(im) + im.offsetHeight - empty * per, line = top(mon) + mon.offsetHeight, pr = plat ? { t: top(plat), b: top(plat) + plat.offsetHeight } : null;
-		return { src: im.getAttribute('src').split('/').pop(), side: u.classList.contains('side-you') ? 'you' : 'foe', empty, of: im.naturalHeight, emptyPx: Math.round(empty * per * k * 10) / 10, off: Math.round((feet - line) * k * 10) / 10, was: Math.round((top(im) - parseFloat(im.style.top || 0) + im.offsetHeight - empty * per - line) * k * 10) / 10, onPlat: !!pr && feet >= pr.t - 1 && feet <= pr.b + 1, set: parseFloat(im.style.top) || 0, foot: +im.dataset.foot };
+		// (one that flies or floats keeps what its picture left under it, between a twentieth and a tenth of the picture)
+		const flies = u.dataset.hover === '1', air = flies ? Math.max(P.hoverLeast * im.offsetHeight, Math.min(empty * per, P.hover * im.offsetHeight)) : 0;
+		return { flies, air: Math.round(air * k * 10) / 10, src: im.getAttribute('src').split('/').pop(), side: u.classList.contains('side-you') ? 'you' : 'foe', empty, of: im.naturalHeight, emptyPx: Math.round(empty * per * k * 10) / 10, off: Math.round((feet - line) * k * 10) / 10, was: Math.round((top(im) - parseFloat(im.style.top || 0) + im.offsetHeight - empty * per - line) * k * 10) / 10, onPlat: !!pr && feet >= pr.t - 1 && feet <= pr.b + 1, set: parseFloat(im.style.top) || 0, foot: +im.dataset.foot };
 	});
 }, mine, foes);
 
@@ -81,7 +83,7 @@ try {
 		if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `feet_${name}_quaxly.png`) });
 		const back = q.find((u) => u.side === 'you'), front = q.find((u) => u.side === 'foe');
 		A(back && back.empty > 0 && back.was < -4, `[${name}] Quaxly's picture from behind has ${back && back.empty} empty rows of ${back && back.of} under its feet: it hung ${back && -back.was} px over its platform's line`, back);
-		A(back && Math.abs(back.off) <= 2 && back.onPlat && back.set > 0, `[${name}] now its feet are on the line (${back && back.off} px off), on its platform`, back);
+		A(back && !back.flies && Math.abs(back.off) <= 2 && back.onPlat && back.set > 0, `[${name}] now its feet are on the line (${back && back.off} px off), on its platform`, back);
 		A(front && Math.abs(front.off) <= 2 && front.onPlat, `[${name}] and the one seen from the front stands on its own (${front && front.off} px off)`, front);
 
 		// ================================================= A SPREAD OF THE WHOLE LIST
@@ -90,11 +92,20 @@ try {
 		const seen = [];
 		for (let i = 0; i < sample.length; i += 2) seen.push(...(await show(page, [sample[i]], [sample[i + 1] || sample[0]])));
 		const real = seen.filter((u) => !u.none);
-		const offLine = real.filter((u) => Math.abs(u.off) > 2 || !u.onPlat), floated = real.filter((u) => u.was < -2);
-		A(real.length >= sample.length - 2 && offLine.length === 0, `[${name}] ${real.length} more sprites (every ${step}th species, from behind and from the front): each one's lowest drawn row is within 2 px of its platform's line`, offLine.slice(0, 5));
+		const offLine = real.filter((u) => Math.abs(u.off + u.air) > 2 || (!u.flies && !u.onPlat)), floated = real.filter((u) => u.was < -2);
+		A(real.length >= sample.length - 2 && offLine.length === 0, `[${name}] ${real.length} more sprites (every ${step}th species, from behind and from the front): each one's lowest drawn row is within 2 px of its platform's line (of its hover's height, for one that flies)`, offLine.slice(0, 5));
 		A(floated.length >= 3, `[${name}] ${floated.length} of them hung in the air before (the most: ${Math.max(0, ...real.map((u) => -u.was))} px)`, floated.length);
-		const flat = real.filter((u) => u.empty === 0);
-		A(flat.every((u) => u.set === 0 && u.foot === 0), `[${name}] the ${flat.length} with nothing empty under them stay where they were`, flat.filter((u) => u.set !== 0).slice(0, 3));
+		// ---- the ones that fly or float keep some air under them (owner: "let flying mons keep some hover height")
+		const S2 = await page.evaluate(async () => { const S = (await import('/pokespire/js/species.js')).SPECIES; return Object.keys(S).filter((k) => S[k].p && ((S[k].t || []).includes('Flying') || (S[k].a || []).includes('levitate'))); });
+		const fl = [];
+		for (let i = 0; i < 12; i += 2) fl.push(...(await show(page, [S2[(i * 17 + 3) % S2.length]], [S2[(i * 17 + 20) % S2.length]])));
+		if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `feet_${name}_flyers.png`) });
+		const fr = fl.filter((u) => !u.none), high = fr.filter((u) => u.air > 2), box = await page.evaluate(() => { const im = document.querySelector('.ps-arena img.ps-uspr'), st = document.getElementById('stage'); return im.offsetHeight * (st.getBoundingClientRect().width / st.offsetWidth); });
+		A(S2.length > 80 && fr.length >= 10 && fr.every((u) => u.flies), `[${name}] ${S2.length} species fly or float (Flying-type, or Levitate); ${fr.length} of them shown`, fr.filter((u) => !u.flies).map((u) => u.src));
+		A(high.length === fr.length && fr.every((u) => Math.abs(u.off + u.air) <= 2), `[${name}] every one of them is off the ground: ${Math.min(...fr.map((u) => u.air))} to ${Math.max(...fr.map((u) => u.air))} px over its platform's line`, fr.map((u) => [u.src, u.off, u.air]));
+		A(fr.every((u) => u.air >= box * 0.05 - 1 && u.air <= box * 0.1 + 1) && fr.some((u) => u.emptyPx > box * 0.1 + 2), `[${name}] between a twentieth and a tenth of the sprite (${Math.round(box * 0.05)} to ${Math.round(box * 0.1)} px), however much its picture left under it`, fr.map((u) => [u.src, u.air, u.emptyPx]));
+		const flat = real.filter((u) => u.empty === 0 && !u.flies);
+		A(flat.every((u) => u.set === 0 && u.foot === 0), `[${name}] the ${flat.length} that do not fly and have nothing empty under them stay where they were`, flat.filter((u) => u.set !== 0).slice(0, 3));
 
 		// ---- the shadow and the scene follow: they read where the sprite is laid out
 		if (name === 'desktop') {

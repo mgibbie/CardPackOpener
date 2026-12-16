@@ -115,7 +115,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	if (R.phase === 'won' || R.phase === 'lost') finishRun();
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
-	const then = () => { if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
+	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
 	if (steps && steps.length) showSteps(steps, then); else then();
 }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (owner, 2026-12-16: "show the enemies' cards one at a time"). Each enemy in turn:
@@ -126,7 +126,9 @@ const FOESTEPS = [];   // (the steps SHOWN: { by, id, played }; the tests read i
 const STEP_MS = { played: 1300, idle: 600 };
 function showSteps(list, then) {
 	let i = 0;
+	const mine = rec;   // (the run these steps belong to: left for the menu or for another run, they stop. They used to go on, drew a fight over the menu and threw on the run that was gone.)
 	const next = () => {
+		if (rec !== mine) { STEPS = null; stage.classList.remove('ps-foeturn'); return; }
 		if (i >= list.length) { STEPS = null; stage.classList.remove('ps-foeturn'); then(); return; }
 		const x = list[i++];
 		STEP = x;
@@ -240,7 +242,7 @@ function resumeRun() {
 	draw();
 	return true;
 }
-function toMenu() { R = null; rec = null; V = null; closeAll(); UI.menu = 'main'; if (publisher) { publisher.stop(); publisher = null; } render(null, null); }
+function toMenu() { endOutro(); endClosing(); endSteps(); R = null; rec = null; V = null; closeAll(); UI.menu = 'main'; if (publisher) { publisher.stop(); publisher = null; } render(null, null); }
 
 // ------------------------------------------------------------------ live broadcast (signed in)
 const snapshot = () => (V ? { game: 'pokespire', v: V } : null);
@@ -804,6 +806,11 @@ const SCENE = new StageLayer();
  *  with anything drawn on it) and is set down by that much, so every Pokemon's feet are on its platform. It is the
  *  sprite's own place that moves, so its shadow and the 3D scene, which read where it is laid out, follow. */
 const FOOT = new Map();   // (a picture's address -> the share of its longer side that is empty under the feet)
+/** (owner, the same day: "let flying mons keep some hover height". A Flying-type, or one whose ability is Levitate, keeps
+ *  a little air under it: what its picture left under it, between a twentieth and a tenth of the picture. So every one
+ *  of them is seen to be off the ground, and none hangs as high as Quaxly did.) */
+const HOVER = 0.1, HOVER_LEAST = 0.05;
+const hovers = (sp) => { const x = SPECIES[sp]; return !!x && ((x.t || []).includes('Flying') || (x.a || []).includes('levitate')); };
 function footOf(im) {
 	try {
 		const w = im.naturalWidth, hh = im.naturalHeight; if (!w || !hh) return 0;
@@ -818,7 +825,7 @@ let footRedraw = 0;
 function ground(arena) {
 	for (const im of arena.querySelectorAll('img.ps-uspr')) {
 		const src = im.getAttribute('src'); if (!src) continue;
-		const set = () => { const k = FOOT.get(src) || 0; im.style.top = Math.round(k * im.offsetHeight) + 'px'; im.dataset.foot = k.toFixed(4); };
+		const set = () => { const k = FOOT.get(src) || 0, unit = im.closest('.ps-unit'), air = unit && unit.dataset.hover ? Math.max(HOVER_LEAST, Math.min(k, HOVER)) : 0; im.style.top = Math.round((k - air) * im.offsetHeight) + 'px'; im.dataset.foot = k.toFixed(4); im.dataset.air = air.toFixed(4); };
 		if (FOOT.has(src)) { set(); continue; }
 		const read = (late) => {
 			if (!FOOT.has(src)) FOOT.set(src, footOf(im));
@@ -1085,6 +1092,7 @@ function combatScreen(main, v, L) {
 		const e = h('div', 'ps-unit side-' + u.side + (u.fainted ? ' fainted' : '') + (u.gone ? ' gone' : '') + (u.uid === UI.sel ? ' sel' : '') + (worn.length ? ' has-st st-' + worn[0] : '') + (!u.fainted && !u.gone && u.maxHp > 0 && u.hp > 0 && u.hp * 4 < u.maxHp ? ' low' : ''));   // (G1: under a quarter of its HP it pants)
 		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
+		if (hovers(u.species)) e.dataset.hover = '1';   // (it flies or floats: it keeps some air under it)
 		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('')
 			// (S4: the stance it is in, and the charges it holds: one square a slot, a Dark one showing what it has stored)
 			+ (u.stance ? `<span class="ps-stance s-${esc(u.stance)}">${esc(COND_NAME(u.stance))}</span>` : '')
@@ -1576,7 +1584,7 @@ window.__pokespire = {
 	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by, route: (MAPSEL && MAPSEL.route) || 0, way: Object.fromEntries([...c.querySelectorAll('.ps-waykind')].map((e) => [e.dataset.kind, [+e.dataset.lo, +e.dataset.hi]])) } : null; }, stopCards: () => STOPCARDS.slice(),
 	mapKind: () => { const nt = document.querySelector('.ps-kindnote'); return MAPKIND && nt && !nt.hidden ? { kind: MAPKIND.kind, all: +nt.dataset.all, ahead: +nt.dataset.ahead, text: nt.textContent, nodes: document.querySelectorAll('.ps-mapscroll .ps-node.kind').length, dots: document.querySelectorAll('.ps-minidot.kind').length } : null; },
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
-	feet: () => [...document.querySelectorAll('.ps-arena img.ps-uspr')].map((im) => ({ src: im.getAttribute('src'), foot: +im.dataset.foot || 0, top: parseFloat(im.style.top) || 0 })), footOf: (src) => FOOT.get(src),
+	feet: () => [...document.querySelectorAll('.ps-arena img.ps-uspr')].map((im) => ({ src: im.getAttribute('src'), foot: +im.dataset.foot || 0, air: +im.dataset.air || 0, top: parseFloat(im.style.top) || 0 })), hover: HOVER, hoverLeast: HOVER_LEAST, footOf: (src) => FOOT.get(src),
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
