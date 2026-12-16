@@ -33,7 +33,10 @@ Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it 
    one you stand at ringed red. Your Pokemon stands beside its stop: at its left, or at its right in the first column.
    The road you walked is kept on the device (`pokespire_trail`), so the map opened again still shows it; a kept trail
    that does not end where you stand, along this map's roads, is not believed.
-3. **Roads you can read.** Solid roads; the ones leaving your stop are lit.
+3. **Roads you can read** — DONE (`pokespire_maproads_test.mjs`, 32 checks). The roads you can take from where you
+   stand are drawn wider and gold, over everything (mapscene.js `roadRects(a, b, 'lit')`); the rest stay as they were
+   (they were already solid: what read as dots was the towers of stops); the road you walked keeps its own look. The
+   land is not painted again for them.
 4. **Know before you go.** A stop that is focused (hover, a first tap, or the keys or a controller moving to it)
    shows a small card: what it is, what it gives, and for a Gym who waits and their type. On touch the first tap
    shows the card and the second (or its Go button) travels; a mouse's click and a key still go at once.
