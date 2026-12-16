@@ -574,3 +574,36 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     still add up. It was measured on Kanto only.
   - The plain player sits at the edge of its target (3 of 60), not under it.
 - **Still to build:** the 20 harder levels.
+
+### S7, part 2: the 20 harder levels (2026-12-15). The plan is built.
+- **20 levels** (`LEVELS` in `pokespire/js/run.js`, rules 16). Each adds one thing and keeps every earlier one:
+  1 wild and trainer Pokémon +10% HP · 2 elites +15% HP · 3 bosses +15% HP · 4 a rest heals 25% · 5 a curse in the
+  first Pokémon's deck · 6, 7, 8 normal enemies, elites, bosses start with 1 Strength · 9 Marts 15% dearer · 10 fights
+  pay 25% less · 11, 12, 13 normal enemies, elites, bosses play upgraded cards · 14 one card fewer in rewards · 15 a
+  treasure holds a key item half the time · 16 half the starting Poké Dollars · 17 normal enemies +15% HP again ·
+  18 every enemy 1 more Strength · 19 a rest heals 20% · 20 every Pokémon of the Champion's has a boss's HP.
+- **The level rides in the record**: "zz0gzy05" is rules 16, level 5. A save, a replay link, a spectator and the server
+  all play it the same.
+- **Opened on the account, by the server** (`server/starpay.mjs`): a run WON at a level, played again by the server,
+  opens the one above (`pokespire:level:<n>` in the account's row). A run at a level that is not opened is refused. No
+  level is skipped. `stars-earned` and the pay's answer say which is the highest opened. **Stars are the same at every
+  level**, as the plan said.
+- **On the page:** the menu shows a minus, the level and a plus once any level is opened, and under it what the level
+  adds. Mouse, keyboard (arrows and Z), controller (the same ring) and touch. A run shows "Level n" in the top bar.
+  A guest's run and a practice run are the plain game.
+- **Measured, the better player, 48 runs each:** level 0: 35% · level 5: 17% · level 10: 17% · level 15: 4% · level 20: 0%.
+- **BUG FIXED (from rules 16):** a fight that was over as it began (every enemy knocked out by what happens at the start
+  of a combat) left the run in a fight with nothing to do, for good. Found by the server test's frail enemies; in the
+  game it needed an enemy of very few HP. A check fails with the fix reverted.
+- Six runs recorded under rules 15 (`pokespire_rules15_records.json`) play to the same end.
+- Tests: `pokespire_levels_test.mjs` (53 checks: each level against the one below it, the record, the page on desktop
+  and phone), and 9 more in `starpay_server_test.mjs` (99).
+- **Different from the plan, or weak:**
+  - **Level 20 is not "a second boss at the end"**: a fight here holds 3 enemies at most, so it gives the Champion's
+    whole team a boss's HP.
+  - **The levels are my list.** The plan named the kinds; which thing each level adds, and by how much, was not
+    decided by the owner.
+  - **No level was tuned on its own.** The curve above is what the list gives. Level 20 was not won once in 48 runs by
+    the better player; whether a person can win it is not known.
+  - **The menu was looked at** (desktop and phone) with a level opened by a test hook. A signed-in account opening a
+    level by really winning a run was tested on the server and in the engine, not end to end in a browser.
