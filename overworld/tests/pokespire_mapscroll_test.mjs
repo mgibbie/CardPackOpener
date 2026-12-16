@@ -146,6 +146,7 @@ try {
 		const f0 = (await look(page)).view.follows;
 		const goTo = (await look(page)).nodes.find((n) => n.can);
 		await press({ x: goTo.x, y: goTo.y });
+		if (touch) { await sleep(250); await press({ x: goTo.x, y: goTo.y }); }   // (stage 4: a finger's first tap shows the stop, its second goes)
 		A(await waitFor(() => page.evaluate(() => window.__pokespire.run().pos != null), 6000), `[${name}] a real ${touch ? 'tap' : 'click'} on a stop you can go to takes that road`);
 		for (let step = 0; step < 3; step++) {
 			await page.evaluate(async () => {

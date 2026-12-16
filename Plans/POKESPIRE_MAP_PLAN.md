@@ -37,9 +37,13 @@ Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it 
    stand are drawn wider and gold, over everything (mapscene.js `roadRects(a, b, 'lit')`); the rest stay as they were
    (they were already solid: what read as dots was the towers of stops); the road you walked keeps its own look. The
    land is not painted again for them.
-4. **Know before you go.** A stop that is focused (hover, a first tap, or the keys or a controller moving to it)
-   shows a small card: what it is, what it gives, and for a Gym who waits and their type. On touch the first tap
-   shows the card and the second (or its Go button) travels; a mouse's click and a key still go at once.
+4. **Know before you go** — DONE (`pokespire_mapcard_test.mjs`, 49 checks). A stop that is pointed at (a mouse over
+   it, a finger's first tap, the keys' or a controller's ring moving onto it) shows a card: its name, its row, what it
+   gives, how far it is, and at the Gym its Leader and type. A finger's first tap shows and does not go; the second tap
+   on the same stop, or the card's Go, goes. A mouse's click and Enter on a stop you can go to still go at once. The
+   stops further on are no longer dead buttons (they can be pointed at; pressing one goes nowhere). The card stands
+   under its stop so the road ahead stays in sight; with no room under, on a wide screen it stands on the place's
+   plates, over no stop. Three older tests that went with ONE tap on a phone now tap twice.
 5. **Choosing a route.** Focusing any stop ahead lights every road from you to it and on to the Gym, with a count
    of what lies along the way.
 6. **Tidy.** The Gym has a row of its own; the plates begin folded on a phone; the key is icons whose names can be

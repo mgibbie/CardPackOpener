@@ -520,6 +520,24 @@ const mapBoxOf = (tall, folded) => (tall ? { x0: 14.5, x1: 98, y0: 26.5, y1: fol
  *  the device, as many rows are shown as fit at that size, and the map is as tall as it needs: it scrolls to keep you
  *  near the foot of the screen, and a drag, the wheel, the strip at its left or the Ahead / You buttons look further. */
 const MAPVIEW = { key: null, mkey: null, top: null, rows: 0, stop: 0, follows: 0 };
+/** KNOW BEFORE YOU GO (Plans/POKESPIRE_MAP_PLAN.md, stage 4; owner, 2026-12-16: "first tap shows, second goes"). A stop
+ *  that is pointed at (a mouse over it, a finger's first tap, the keys or a controller moving to it) shows a card: what
+ *  it is, what it gives, and at a Gym who waits. A mouse's click and a key still go at once; a finger's second tap on
+ *  the same stop, or the card's Go, goes. */
+const STOP_TEXT = {
+	fight: 'A fight with wild Pokémon. Win for a card to learn and Poké Dollars, and you may catch one.',
+	elite: 'A fight with a strong trainer, two levels above the wild Pokémon here.',
+	rest: 'Rest to heal every Pokémon and revive the fainted, or upgrade a card instead. A card can be forgotten here.',
+	shop: 'Spend Poké Dollars on cards, items and key items. A card can be removed for a price.',
+	event: 'Something by the road, with a choice to make.',
+	treasure: 'Poké Dollars, and a key item or an item. No fight.',
+	grass: 'Catch one of the wild Pokémon here. No fight.',
+	gym: 'The Gym Leader: the fight that ends this map.',
+	e4: 'A member of the Elite Four.', champion: 'The Champion: the last fight.', story: 'A fight the story brings.',
+};
+let MAPSEL = null;        // (the stop whose card is up: { key, r, c, by: 'hover' | 'tap' | 'press' | 'ring' })
+let MAPFOCUS = null;      // (the map's ear for the keys' ring: (element) => void, while a map is shown)
+const STOPCARDS = [];     // (the cards SHOWN: 'type@r,c:by'; the tests read it)
 const mapFitOf = (B, n) => {
 	const s = stage.offsetWidth ? stage.getBoundingClientRect().width / stage.offsetWidth : 1;
 	const ns = Math.round(Math.max(56, Math.min(104, 44 / (s || 1))));   // (the stop's side on the stage, for 44 px on the device)
@@ -544,6 +562,8 @@ function mapScreen(main, v, L) {
 	map.innerHTML = backdropSVG(stop.land, v.region.name + ':' + v.act) + '<div class="ps-mapveil"></div>' + svg;
 	const go = new Set(v.next || []);
 	const nextRow = v.pos ? v.pos.r + 1 : 0;
+	const INFO = new Map();
+	let showStop = () => {}, hideStop = () => {}, placeStop = () => {};
 	const league = v.act + 1 >= (v.acts || 4), gym = !league && v.region.gyms ? v.region.gyms[v.act] : null;
 	for (const row of rows) for (const nd of row) {
 		const p = pos(nd.r, nd.c);
@@ -551,7 +571,14 @@ function mapScreen(main, v, L) {
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
 		const can = nd.r === nextRow && has(L, { t: 'go', c: nd.c });   // (S6: with the key item for it, a stop no path leads to as well)
 		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
-		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : !here && nd.r >= nextRow ? ' ahead' : '') + (can && v.pos && !go.has(nd.c) ? ' fly' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: can && v.pos && !go.has(nd.c) ? name + ' (off the path: Fast Ball)' : name });
+		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : !here && nd.r >= nextRow ? ' ahead' : '') + (can && v.pos && !go.has(nd.c) ? ' fly' : ''), () => {
+			// (a finger's first tap shows the stop; its second, a mouse's click or a key goes. A stop further on only shows.)
+			const mine = MAPSEL && MAPSEL.r === nd.r && MAPSEL.c === nd.c && MAPSEL.by !== 'hover';
+			if (!can || (byFinger() && !mine)) { showStop(nd, byFinger() ? 'tap' : 'press'); return; }
+			act({ t: 'go', c: nd.c });
+		}, { disabled: nd.r < nextRow, title: can && v.pos && !go.has(nd.c) ? name + ' (off the path: Fast Ball)' : name });
+		if (!can && nd.r >= nextRow) b.setAttribute('aria-disabled', 'true');
+		INFO.set(nd.r + ',' + nd.c, { nd, can, name, off: can && !!v.pos && !go.has(nd.c) });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
 		b.dataset.r = nd.r; b.dataset.c = nd.c;
 		const who = nodeTrainer(v, nd);   // (a campaign's Gym Leader, Elite Four member, Champion, rival or villains: the game's own sprite of them)
@@ -599,7 +626,55 @@ function mapScreen(main, v, L) {
 	strip.appendChild(mini); strip.appendChild(ahead); strip.appendChild(you);
 	if (F.vis < n) wrap.appendChild(strip);
 	mini.addEventListener('pointerdown', (ev) => { const r = mini.getBoundingClientRect(); if (!r.height) return; ev.preventDefault(); const f = (ev.clientY - r.top) / r.height, sh = scroller.clientHeight; glide(f * (n * F.pitch / 100) * sh - ((B.y1 - B.y0) / 200) * sh); });
-	scroller.addEventListener('scroll', () => { MAPVIEW.top = scroller.scrollTop; frame(); }, { passive: true });
+	scroller.addEventListener('scroll', () => { MAPVIEW.top = scroller.scrollTop; frame(); placeStop(); }, { passive: true });
+	// ---- the stop's card
+	const card = h('div', 'ps-stopcard'); card.hidden = true; card.setAttribute('role', 'status');
+	wrap.appendChild(card);
+	const nodeEl = (r, c) => map.querySelector(`.ps-node[data-r="${r}"][data-c="${c}"]`);
+	placeStop = () => {
+		if (card.hidden || !MAPSEL) return;
+		const b = nodeEl(MAPSEL.r, MAPSEL.c); if (!b) return;
+		const sr = stage.getBoundingClientRect(), k = sr.width / (stage.offsetWidth || 1) || 1, r = b.getBoundingClientRect();
+		const x = (r.left + r.width / 2 - sr.left) / k, top = (r.top - sr.top) / k, bot = (r.bottom - sr.top) / k, SW = stage.offsetWidth, SH = stage.offsetHeight;
+		card.classList.remove('docked'); card.style.width = '';
+		let w = card.offsetWidth, hh = card.offsetHeight; const floor = (B.y0 / 100) * SH, foot = (B.y1 / 100) * SH;
+		card.classList.toggle('away', bot < floor - 4 || top > foot + 4);   // (its stop has scrolled out from between the plates)
+		// (under its stop, so that the road ahead stays in sight. With no room under: on a wide screen it stands on the
+		//  place's plates, over no stop at all; else over its stop.)
+		const above = bot + 16 + hh > SH - 8, plates = wrap.querySelector('.ps-mapside:not(.folded)');
+		if (above && !portrait && plates) { const pr = plates.getBoundingClientRect(); card.classList.add('docked'); card.style.width = Math.round(pr.width / k) + 'px'; card.style.left = Math.round((pr.left - sr.left) / k) + 'px'; card.style.top = Math.round(Math.max(8, Math.min(SH - card.offsetHeight - 8, (pr.top - sr.top) / k))) + 'px'; return; }
+		card.style.left = Math.round(Math.max(8, Math.min(SW - w - 8, x - w / 2))) + 'px';
+		card.style.top = Math.round(above ? top - 16 - hh : Math.min(SH - hh - 8, bot + 16)) + 'px';
+		card.classList.toggle('under', !above);
+	};
+	showStop = (nd, by) => {
+		const I = INFO.get(nd.r + ',' + nd.c); if (!I) return;
+		if (MAPSEL && MAPSEL.r === nd.r && MAPSEL.c === nd.c && !card.hidden) { if (by !== 'hover') MAPSEL.by = by; return; }
+		for (const o of map.querySelectorAll('.ps-node.sel')) o.classList.remove('sel');
+		const b = nodeEl(nd.r, nd.c); if (b) b.classList.add('sel');
+		MAPSEL = { key: viewKey, r: nd.r, c: nd.c, by };
+		const who = nd.type === 'gym' && gym ? gym.leader : nodeTrainer(v, nd);
+		const lead = nd.type === 'gym' && gym ? `<div class="ps-stopwho">${faceHTML(v.campaign, gym.leader)}<span><b>${esc(gym.leader)}</b> ${typeChip(gym.type)}</span></div>` : who ? `<div class="ps-stopwho">${faceHTML(v.campaign, who)}<span><b>${esc(who)}</b></span></div>` : '';
+		const where = nd.r < nextRow ? (v.pos && v.pos.r === nd.r && v.pos.c === nd.c ? 'You are here' : 'Behind you') : I.can ? (I.off ? 'Off the path: Fast Ball' : 'You can go here now') : nd.r - nextRow === 0 ? 'No road from where you stand' : `${nd.r - nextRow + 1} stops ahead`;
+		card.innerHTML = `<div class="ps-stophead">${NODE[nd.type] ? nodeIcon(nd.type) : ''}<b>${esc(I.name)}</b><span class="ps-stoprow">Row ${nd.r + 1} of ${n}</span></div>${lead}<div class="ps-stoptext">${esc(STOP_TEXT[nd.type] || '')}</div><div class="ps-stopwhere${I.can ? ' can' : ''}">${esc(where)}</div>`;
+		card.dataset.r = nd.r; card.dataset.c = nd.c; card.dataset.type = nd.type;
+		if (I.can) card.appendChild(btn('Go', 'green b-stopgo', () => act({ t: 'go', c: nd.c }), { title: 'Go to this stop' }));
+		card.hidden = false;
+		STOPCARDS.push(nd.type + '@' + nd.r + ',' + nd.c + ':' + by); if (STOPCARDS.length > 40) STOPCARDS.shift();
+		placeStop();
+	};
+	hideStop = () => { if (card.hidden) return; card.hidden = true; MAPSEL = null; for (const o of map.querySelectorAll('.ps-node.sel')) o.classList.remove('sel'); };
+	// (a mouse over a stop shows it; off every stop, a card the mouse brought leaves)
+	scroller.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || ev.buttons) return; const e = document.elementFromPoint(ev.clientX, ev.clientY), b = e && e.closest ? e.closest('.ps-node') : null; if (b) { const I = INFO.get(b.dataset.r + ',' + b.dataset.c); if (I) showStop(I.nd, 'hover'); } else if (MAPSEL && MAPSEL.by === 'hover') hideStop(); });
+	scroller.addEventListener('pointerleave', () => { if (MAPSEL && MAPSEL.by === 'hover') hideStop(); });
+	// (a press on the open land puts the card away)
+	// (by the pointer's own down and up, not the browser's click: after quick taps a phone does not always send one)
+	{ let down = null;
+		scroller.addEventListener('pointerdown', (ev) => { down = ev.target.closest && ev.target.closest('.ps-node') ? null : { x: ev.clientX, y: ev.clientY, id: ev.pointerId, top: scroller.scrollTop }; });
+		scroller.addEventListener('pointerup', (ev) => { if (down && ev.pointerId === down.id && Math.hypot(ev.clientX - down.x, ev.clientY - down.y) < 10 && Math.abs(scroller.scrollTop - down.top) < 4) hideStop(); down = null; });
+		scroller.addEventListener('pointercancel', () => { down = null; }); }
+	// (the keys' and a controller's ring: moving onto a stop shows it)
+	MAPFOCUS = (e) => { if (!map.isConnected) return; const b = e && e.closest ? e.closest('.ps-mapscroll .ps-node') : null; if (b) { const I = INFO.get(b.dataset.r + ',' + b.dataset.c); if (I) showStop(I.nd, 'ring'); } else if (MAPSEL && MAPSEL.by === 'ring' && !(e && e.closest && e.closest('.ps-stopcard'))) hideStop(); };
 	scroller.addEventListener('focusin', (ev) => { const b = ev.target && ev.target.closest ? ev.target.closest('.ps-node') : null; if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' }); });
 	// (a mouse drags the map as a finger does)
 	{ let drag = null;
@@ -616,6 +691,8 @@ function mapScreen(main, v, L) {
 		else { scroller.scrollTop = want; MAPVIEW.follows++; }
 		MAPVIEW.key = viewKey; MAPVIEW.mkey = mkey; MAPVIEW.top = scroller.scrollTop; MAPVIEW.rows = F.vis; MAPVIEW.stop = F.ns;
 		frame();
+		// (the card that was up is up again when the same screen is drawn again)
+		if (MAPSEL && MAPSEL.key === viewKey && MAPSEL.by !== 'hover') { const I = INFO.get(MAPSEL.r + ',' + MAPSEL.c), by = MAPSEL.by; MAPSEL = null; if (I) showStop(I.nd, by); } else MAPSEL = null;
 		const nodes = rows.flat().map((nd) => { const p = pos(nd.r, nd.c); return { r: nd.r, c: nd.c, type: nd.type, px: p.x / 100, py: p.y / 100 }; });
 		const ix = new Map(nodes.map((nd, i) => [nd.r + ',' + nd.c, i])), edges = [];
 		for (const nd of rows.flat()) for (const c of nd.next) { const j = ix.get((nd.r + 1) + ',' + c); if (j != null) edges.push([ix.get(nd.r + ',' + nd.c), j]); }
@@ -1295,7 +1372,7 @@ function makePad() {
 	const stops = () => { const m = topModal(); return [...(m || stage).querySelectorAll('.btn, a')].filter((e) => (m || !e.closest('.modal-layer')) && shown(e)); };
 	const center = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 	const home = (list) => list.find((e) => e.matches('.b-continue, .b-pick, .ps-node.can, .b-hand, .b-take, .b-heal, .b-buy, .b-choose, .b-catch, .b-done, .b-rp-play, .b-menu, .b-new')) || list[0];
-	function setFocus(e) { focus = e || null; if (e && e.closest && e.closest('.ps-mapscroll') && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); draw(); }   // (a stop of the map that is off the screen is brought onto it)
+	function setFocus(e) { focus = e || null; if (MAPFOCUS) { try { MAPFOCUS(e); } catch (err) { /* the map has gone */ } } if (e && e.closest && e.closest('.ps-mapscroll') && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); draw(); }   // (a stop of the map that is off the screen is brought onto it)
 	addEventListener('scroll', () => draw(), true);   // (the ring stays on what it marks while the map scrolls)
 	function draw() {
 		if (!ringOn || !focus || !focus.isConnected) { ret.style.display = 'none'; return; }
@@ -1387,6 +1464,7 @@ window.__pokespire = {
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
+	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by } : null; }, stopCards: () => STOPCARDS.slice(),
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)

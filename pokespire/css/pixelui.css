@@ -643,3 +643,21 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-mapscroll .ps-walker.beside .ps-walkspr { width: var(--ws, 40px); height: var(--ws, 40px); }
 html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .ps-mapscroll .btn.ps-node.can::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { #stage .ps-mapscroll .btn.ps-node.can::after { animation: none; } }
+
+/* ================================================================ KNOW BEFORE YOU GO (Plans/POKESPIRE_MAP_PLAN.md, stage 4)
+   The card of the stop that is pointed at: what it is, what it gives, who waits. */
+#stage .ps-stopcard { position: absolute; z-index: 3; width: calc(var(--ns, 56px) * 5.9); max-width: calc(100% - 16px); display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; color: #fff; background: rgba(16, 19, 27, .96); box-shadow: 0 0 0 4px #10131b, 0 0 0 6px #ffd23c, 0 8px 0 6px rgba(0, 0, 0, .45); font-size: calc(var(--ns, 56px) * .36); line-height: 1.15; pointer-events: none; }
+#stage .ps-stopcard[hidden], #stage .ps-stopcard.away { display: none; }
+#stage .ps-stopcard .btn { pointer-events: auto; }
+#stage .ps-stophead { display: flex; align-items: center; gap: 8px; font-size: 1.2em; }
+#stage .ps-stophead .ps-nicon { width: 32px; height: 32px; }
+#stage .ps-stoprow { margin-left: auto; font-size: .7em; color: #aab4c8; white-space: nowrap; }
+#stage .ps-stopwho { display: flex; align-items: center; gap: 8px; }
+#stage .ps-stoptext { color: #dfe8ee; }
+#stage .ps-stopwhere { font-size: .85em; color: #aab4c8; }
+#stage .ps-stopwhere.can { color: #ffd23c; }
+#stage .btn.b-stopgo { margin: 2px 0 0; align-self: stretch; min-height: var(--ns, 56px); font-size: 1.3em; padding: 4px 12px; }
+#stage .ps-mapscroll .btn.ps-node.sel { outline: 4px solid #fff; outline-offset: 3px; z-index: 3; }
+#stage .ps-mapscroll .btn.ps-node.ahead { cursor: help; }
+#stage .ps-stopcard.docked .ps-stophead { flex-wrap: wrap; }
+#stage .ps-stopcard.docked .ps-stoprow { margin-left: 0; flex: 1 1 100%; }
