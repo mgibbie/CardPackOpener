@@ -720,7 +720,8 @@ export function label(S, a) {
 /** S6: with the key item for it, a Pokemon of yours with no card in hand in your turn draws one. */
 function topUp(S) { if (S.phase !== 'player' || S.pending) return; for (const u of standing(S, 'you')) if (!u.hand.length && hasMod(S, u, 'topUp')) drawCards(S, u, 1); }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (for a page to show; the rules do not change). The same step as act(), and
- *  also what the fight looked like just after each enemy's own turn: { S, frames: [{ by, id, played, S }] }. `played` is
+ *  also what the fight looked like just after each enemy's own turn: { S, frames: [{ by, id, played, S, last? }] }
+ *  (`last`: its card ended the fight). `played` is
  *  false when it was asleep, frozen, flinched or hurt itself instead. Nothing is kept in the state. */
 let REC = null;
 export function actFrames(S0, a) {
@@ -1291,7 +1292,8 @@ function endPlayerTurn(S) {
 		startTurn(S, u);
 		if (u.fainted || S.phase !== 'enemy') continue;
 		const did = enemyAct(S, u);
-		if (S.phase !== 'enemy') break;
+		// (the card that ends the fight is a frame too: `last`)
+		if (S.phase !== 'enemy') { if (REC && did) REC.push({ by: u.uid, id: meant || null, tgt: did.tgt || tgt0 || null, played: true, last: true, S: structuredClone(S) }); break; }
 		endTurnFor(S, u);
 		if (REC && S.phase === 'enemy') REC.push({ by: u.uid, id: meant || null, tgt: (did && did.tgt) || tgt0 || null, played: !!did, S: structuredClone(S) });
 	}
