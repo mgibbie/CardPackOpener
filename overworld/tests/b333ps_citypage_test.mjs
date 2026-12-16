@@ -45,11 +45,20 @@ async function open(vp) {
 		try { localStorage.setItem('micatro_sfx', '0'); } catch (e) { /* ignore */ }
 		const pad = { id: 'Pro Controller (STANDARD GAMEPAD Vendor: 057e)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
 		window.__owFakePads = [pad]; window.__pad = pad;
+		// (every line the pop-up shows, in order: a later one, as "New order on your phone", can take a line's place before the test
+		//  reads it. The gate failed on that: the delivery was paid and starred, and the pop-up already said the next thing.)
+		window.__pops = [];
+		addEventListener('DOMContentLoaded', () => { const el = document.getElementById('b3-pop'); if (!el) return; new MutationObserver(() => { const x = el.textContent; if (x && window.__pops[window.__pops.length - 1] !== x) window.__pops.push(x); }).observe(el, { childList: true, characterData: true, subtree: true }); });
 	});
 	await page.goto(`http://localhost:${PORT}/b333ps/city.html`, { waitUntil: 'domcontentloaded' });
 	await page.waitForFunction(() => window.__b333psCity && window.__b333psCity.frames().frames > 3, { timeout: 60000 }); await page.evaluate(() => window.__b333psCity.calm());   // (tickets and weather have their own test: b333ps_lawpage_test)
 	const t = { ctx, page, errors, F: (fn, ...a) => page.evaluate(fn, ...a), state: () => page.evaluate(() => window.__b333psCity.state()), shot: async (name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); } };
 	t.going = (v, ms = 25000) => waitFor(async () => (await t.state()).speed >= v, ms);
+	// (the game reads a controller once a frame: wait for FRAMES, not for a length of time. On a slow runner half a second
+	//  can be less than one frame, and then a button let go and pressed again was never seen let go. The gate failed on that.)
+	t.frames = async (n = 3, ms = 20000) => { const f0 = await page.evaluate(() => window.__b333psCity.frames().frames); return waitFor(() => page.evaluate((f1, k) => window.__b333psCity.frames().frames >= f1 + k, f0, n), ms); };
+	t.popSince = (from, re) => page.evaluate((from0, src) => { const rx = new RegExp(src); return window.__pops.slice(from0).find((x) => rx.test(x)) || document.getElementById('b3-pop').textContent; }, from, re.source);
+	t.pops = () => page.evaluate(() => window.__pops.length);
 	t.pad = (b, on, value) => page.evaluate((b, on, value) => { window.__pad.buttons[b] = { pressed: on, value: on ? (value == null ? 1 : value) : 0, touched: on }; window.__pad.timestamp++; }, b, on, value);
 	return t;
 }
@@ -198,8 +207,8 @@ try {
 	const mapped = await d.F(() => { const C = window.__b333psCity; document.querySelector('#b3-phone .b3-ph-map').click(); const out = { map: C.bigMap.isOpen(), phone: C.phone.isOpen() }; C.bigMap.close(); C.phone.open(); return out; });
 	A(!clk.hidden && clk.phase === 'Speedy' && clk.w > 50 && clk.w <= 100 && /^To pick up: .* · Speedy for \d+ s/.test(clk.text) && mapped.map && !mapped.phone, 'the order in hand has a clock on the phone, nearly full and Speedy; the Map tile opens the whole map', J([clk, mapped]));
 	await d.page.keyboard.press('KeyX'); const shut = !(await ph()).open;
-	await d.pad(5, true); await waitFor(async () => (await ph()).open, 4000); await d.pad(5, false); await sleep(500); const padOpen = (await ph()).open;   // (the game must see the button let go before it is pressed again)
-	await d.pad(5, true); await waitFor(async () => !(await ph()).open, 4000); await d.pad(5, false); await sleep(500);
+	await d.pad(5, true); await waitFor(async () => (await ph()).open, 10000); await d.pad(5, false); await d.frames(3); const padOpen = (await ph()).open;   // (the game must see the button let go before it is pressed again)
+	await d.pad(5, true); await waitFor(async () => !(await ph()).open, 10000); await d.pad(5, false); await d.frames(3);
 	A(locked && shut && padOpen && !(await ph()).open, 'with an order in hand the other offers say "Finish yours first"; X puts the phone away; a controller\'s right shoulder takes it out and puts it back', J([locked, shut, padOpen]));
 
 	// ---------- an order, carried on foot from the restaurant's door to the customer's
@@ -221,20 +230,23 @@ try {
 	const atDoor = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Pick up'), 10000);
 	await d.page.keyboard.up('ArrowUp');
 	await d.shot('city_pickup');
+	const pop1 = await d.pops();
 	await d.page.keyboard.press('KeyZ');
 	const picked = await waitFor(() => d.F(() => window.__b333psCity.orders.now.got === true), 4000);
-	const p1 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, task: document.getElementById('b3-task').textContent, bag: window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.geometry.type === 'BoxGeometry' && m.material.color.getHexString() === '06c167') }));
+	const p1 = await d.F(() => ({ task: document.getElementById('b3-task').textContent, bag: window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.geometry.type === 'BoxGeometry' && m.material.color.getHexString() === '06c167') }));
+	p1.pop = await d.popSince(pop1, /Picked up at /);
 	A(farWord && atDoor && picked && /Picked up at /.test(p1.pop) && p1.pop.includes(o0.from) && / · Take .* to [A-Z][a-z]+ [A-Z][a-z]+, \d+ \S/.test(p1.task) && p1.bag, `out of the car and up to ${o0.from}'s door: the button says "Pick up"; Z takes the bag (it is in his hand), and the dashboard says whose door it goes to`, J([farWord, atDoor, picked, p1]));
 	await d.F((door, yaw) => { const C = window.__b333psCity; C.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); C.lookFrom(yaw); }, o0.to, o0.toYaw);
 	await d.page.keyboard.down('ArrowUp');
 	const atCust = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Hand over'), 10000);
 	await d.page.keyboard.up('ArrowUp');
 	await d.shot('city_handover');
-	const tips0 = await d.F(() => window.__b333psCity.tips());
+	const tips0 = await d.F(() => window.__b333psCity.tips()), pop2 = await d.pops();
 	await d.page.keyboard.press('KeyZ');
 	const delivered = await waitFor(async () => (await d.state()).done === 1, 4000);
-	const p2 = await d.F(() => ({ pop: document.getElementById('b3-pop').textContent, tips: window.__b333psCity.tips(), none: window.__b333psCity.orders.now === null, stars: window.__b333psCity.orders.stars.slice(), task: document.getElementById('b3-task').textContent }));
+	const p2 = await d.F(() => ({ tips: window.__b333psCity.tips(), none: window.__b333psCity.orders.now === null, stars: window.__b333psCity.orders.stars.slice(), task: document.getElementById('b3-task').textContent }));
 	await waitFor(() => d.F(() => !window.__b333psCity.beeps.parts.foreR.children.some((m) => m.visible && m.material.color && m.material.color.getHexString() === '06c167')), 3000);
+	p2.pop = await d.popSince(pop2, /(Speedy|Normal|Slow)!/);
 	A(atCust && delivered && /(Speedy|Normal|Slow)!  ★+  \+\$/.test(p2.pop) && p2.tips > tips0 && p2.none && p2.stars.length === 1 && /No order in hand .* 1 delivered/.test(p2.task), `at the customer's door the button says "Hand over"; Z delivers it (${p2.pop.trim()}): it pays, the customer gives stars, and there is no order in hand until the next is accepted`, J([atCust, delivered, p2, tips0]));
 	await d.page.keyboard.press('KeyC'); await waitFor(async () => (await d.state()).mode === 'drive', 4000);
 	// ---------- tips: with the bag in the car, a close pass of another car that is not a crash adds to the tip; a crash spills it
