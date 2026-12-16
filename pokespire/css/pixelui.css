@@ -497,3 +497,40 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-charge.c-dark { background: #5a4a6a; }
 #stage .ps-charge.c-psychic { background: #e8679a; }
 #stage .ps-charge.empty { background: rgba(244, 239, 226, .14); }
+
+/* ================================================================ POLISH AFTER S7 (owner, 2026-12-16: "Continue to polish this up")
+   The screens S6 and S7 added, looked at on the page at last (desktop, a phone upright, a phone on its side):
+   - the top bar's purse was a tall stack (money, icons, Bag, Relics), and every key item added an icon: sixty of them
+     made a bar 350px tall. Money and icons share a line now, the two buttons share a line, and 8 icons at most show;
+   - after a Gym the three key items stood UNDER the cards and pushed them off the top: they stand beside them;
+   - a Mart's cards and goods wrapped as one shelf, and "Forget a card" and "Leave" ended up behind the log: the cards
+     have a shelf, the goods the next, and on a wide screen a good is a flat plate (its icon, the same size, beside its name). */
+#stage .ps-purse { min-width: 0; justify-content: flex-start; }
+#stage .ps-pursetop { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+#stage .ps-pursetop .ps-relics { max-width: none; white-space: nowrap; }
+#stage .ps-relicmore { display: inline-flex; vertical-align: middle; margin-right: 4px; padding: 0 5px; font-size: 18px; line-height: 22px; color: #fff6c8; background: rgba(255, 255, 255, .14); }
+#stage .ps-pursebtns { display: flex; justify-content: flex-end; gap: 8px; }
+#stage .ps-pursebtns .btn { margin: 0; }
+#stage.portrait .ps-pursetop .ps-relics { white-space: normal; text-align: right; }
+
+#stage .ps-rewardcols { display: flex; align-items: flex-end; justify-content: center; gap: 44px; max-width: 100%; }
+#stage .ps-rewardcol { display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+#stage .ps-rewardcol > .ps-sub { background: rgba(12, 14, 20, .78); padding: 4px 14px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .12); }
+#stage .ps-rewardcol .ps-bosskeys { width: 520px; max-width: 100%; }
+#stage.portrait .ps-rewardcols { flex-direction: column; align-items: center; gap: 14px; }
+#stage.portrait .ps-rewardcol .ps-bosskeys { width: 660px; }
+#stage .ps-bosskeys .btn { margin: 0; }
+/* (what a key item or an item does, on its button: a finger has no tooltip. Pale on the button's colour, not grey.) */
+#stage .ps-does { color: #fbf6ff; opacity: .9; }
+#stage .btn.ps-withtext { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; max-width: 460px; }
+#stage .btn.ps-withtext .ps-does { font-size: 17px; line-height: 1.1; white-space: normal; }
+#stage .btn.b-hpforcard { margin: 0; }
+
+#stage[data-phase="shop"] .ps-main { gap: 12px; }
+#stage .ps-goods { flex-wrap: nowrap; gap: 14px; }
+#stage .ps-goods .btn.ps-itembtn { width: 250px; flex: 0 1 250px; min-width: 0; display: grid; grid-template-columns: 84px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 10px; row-gap: 2px; align-items: center; justify-items: center; padding: 16px 10px 10px; }
+#stage .ps-goods .ps-gicon { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; }
+#stage .ps-goods .ps-iname { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 21px; align-self: end; }
+#stage .ps-goods .ps-gkind { grid-column: 2; grid-row: 2; align-self: start; }
+#stage .ps-goods .ps-itext { grid-column: 1 / span 2; grid-row: 3; align-self: start; }
+#stage .ps-goods .ps-gtag { grid-column: 1 / span 2; grid-row: 4; }
