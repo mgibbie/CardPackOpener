@@ -1347,13 +1347,19 @@ try {
 			A(top.row && top.right <= top.w - 50, 'portrait: the Menu button is on the title line, clear of the settings gear', top);
 		}
 		const v = await t.V(), card = v.hand.find((c) => c.c !== 'N');
+		// (FLAKE, gate run 49907745712 shard 6, four times: these two failed on the phone's screen. Each step read the game a
+		//  fixed quarter second after its tap; on a loaded runner the page had not yet ringed the symbols, or shown Move, and
+		//  the next tap went to nothing. Each step now waits for what the tap before it brings.)
+		const targets = () => t.page.evaluate(() => [...document.querySelectorAll('.rp-sym.is-target')].map((s) => s.dataset.sym).filter((x) => !x.startsWith('a0:')));   // (not on Sunset: it moves next)
 		await t.click(`.rp-card[data-card="${card.id}"]`);
-		const tg = await t.page.evaluate(() => [...document.querySelectorAll('.rp-sym.is-target')].map((s) => s.dataset.sym).filter((x) => !x.startsWith('a0:')));   // (not on Sunset: it moves next)
+		if (!(await waitFor(async () => (await targets()).length > 0, 6000))) { await t.click(`.rp-card[data-card="${card.id}"]`); await waitFor(async () => (await targets()).length > 0, 6000); }   // (a tap the page was too busy to take: once more)
+		const tg = await targets();
 		await t.click(`.rp-sym[data-sym="${tg[0]}"]`);
-		A((await t.V()).used.paint, `${name}: tap a card, tap a ringed symbol: painted`);
+		A(await waitFor(async () => (await t.V()).used.paint, 6000), `${name}: tap a card, tap a ringed symbol: painted`, tg);
 		await t.click('.rp-pet[data-uid="a0"]');
+		await waitFor(() => t.page.evaluate(() => { const b = document.querySelector('.b-move'); return !!b && !b.disabled && b.getBoundingClientRect().width > 0; }), 6000);
 		await t.click('.b-move');
-		A((await t.V()).used.move, `${name}: tap Sunset, tap Move: on the Canvas`);
+		A(await waitFor(async () => (await t.V()).used.move, 6000), `${name}: tap Sunset, tap Move: on the Canvas`);
 		const n0 = (await t.V()).n;
 		await t.click('.b-pass');
 		A(await myTurnAgain(t, n0), `${name}: tap Pass; the computer plays; my turn again`);
