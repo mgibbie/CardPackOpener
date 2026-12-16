@@ -719,6 +719,14 @@ export function label(S, a) {
 /** The next state after the player's action (S itself is not changed). Throws on an illegal action. */
 /** S6: with the key item for it, a Pokemon of yours with no card in hand in your turn draws one. */
 function topUp(S) { if (S.phase !== 'player' || S.pending) return; for (const u of standing(S, 'you')) if (!u.hand.length && hasMod(S, u, 'topUp')) drawCards(S, u, 1); }
+/** THE ENEMIES' TURN, ONE ENEMY AT A TIME (for a page to show; the rules do not change). The same step as act(), and
+ *  also what the fight looked like just after each enemy's own turn: { S, frames: [{ by, id, played, S }] }. `played` is
+ *  false when it was asleep, frozen, flinched or hurt itself instead. Nothing is kept in the state. */
+let REC = null;
+export function actFrames(S0, a) {
+	REC = [];
+	try { const S = act(S0, a); return { S, frames: REC }; } finally { REC = null; }
+}
 export function act(S0, a) {
 	const S = structuredClone(S0);
 	if (S.phase !== 'player') throw new Error('the combat is over');
@@ -1279,11 +1287,13 @@ function endPlayerTurn(S) {
 	for (const u of order) {
 		if (S.phase !== 'enemy') break;
 		if (u.fainted || u.gone) continue;
+		const meant = u.intent && u.intent.id, tgt0 = u.intent && u.intent.tgt;
 		startTurn(S, u);
 		if (u.fainted || S.phase !== 'enemy') continue;
-		enemyAct(S, u);
+		const did = enemyAct(S, u);
 		if (S.phase !== 'enemy') break;
 		endTurnFor(S, u);
+		if (REC && S.phase === 'enemy') REC.push({ by: u.uid, id: meant || null, tgt: (did && did.tgt) || tgt0 || null, played: !!did, S: structuredClone(S) });
 	}
 	if (S.phase !== 'enemy') return;
 	// the field counts down
@@ -1329,6 +1339,7 @@ function enemyAct(S, u) {
 		if (!tgt || tgt.fainted || tgt.gone) tgt = pick(S, standing(S, 'you'));
 	}
 	playCard(S, u, it.inst, tgt, null);
+	return { tgt: tgt ? tgt.uid : null };
 }
 
 // ---------------------------------------------------------------- the ops

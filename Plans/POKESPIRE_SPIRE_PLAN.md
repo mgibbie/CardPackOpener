@@ -651,5 +651,9 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
   - **The Fast Ball** worked but said nothing: the stops off the path are marked blue now and the map says what it
     does and how many are left. **The Friend Ball's** second set of cards and **the Mart on an upright phone** were
     looked at and are right.
-  - **Not done:** the enemies' cards are shown together (staggered a third of a second), not one enemy's turn at a
-    time; the engine plays the whole enemy turn as one step.
+  - **The enemies' cards one at a time** (owner, 2026-12-16, the same day; `pokespire_foesteps_test.mjs`, 63 checks). The
+    engine still plays the enemies' turn as one step and the rules did not change (`RUN_REV` stays 16): `actFrames` in
+    combat.js gives the same result as `act` and also the fight as it stood after each enemy's own turn. A player's
+    "End turn" is drawn from those: the enemy whose turn it is is lit, its card alone stands over it, what the card did is
+    drawn, then the next (1.3 seconds each; 0.6 for one that is asleep, frozen or flinched, which says "No move"). Any
+    press goes straight to your turn and does nothing else. A test's own step and Still graphics draw it at once.

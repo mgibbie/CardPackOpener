@@ -162,10 +162,12 @@ try {
 		await sleep(250);
 		await page.evaluate(() => { const R = window.__pokespire.run(); for (const u of R.combat.units) { if (u.side === 'foe') { u.block = 0; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } else if (!u.fainted) u.hp = u.maxHp; } });
 		await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
-		await sleep(700);
-		const played = await page.evaluate((hitSrc) => { const hit = eval(hitSrc), P = window.__pokespire; return { phase: P.run().phase, shown: P.foePlays(), pops: [...document.querySelectorAll('.ps-foeplay')].map((p) => ({ who: p.querySelector('.ps-foeplayname').textContent, card: p.querySelector('.pc-card') ? p.querySelector('.pc-card').textContent : '', w: p.getBoundingClientRect().width, op: +getComputedStyle(p).opacity, pe: getComputedStyle(p).pointerEvents })), last: [...document.querySelectorAll('.b-lastplay')].map((b) => b.textContent), up: P.view().combat.units.filter((u) => u.side === 'foe' && !u.fainted && !u.gone).map((u) => u.uid), end: hit(document.querySelector('.b-end')) }; }, hitOf);
+		const played = await page.evaluate(async (hitSrc) => { const hit = eval(hitSrc), P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms)); const pops = []; let most = 0;
+			// (the enemies move one at a time: each one's card is gathered while it is up)
+			for (let g = 0; g < 200; g++) { const now = [...document.querySelectorAll('.ps-foeplay')]; most = Math.max(most, now.length); for (const p of now) { const who = p.querySelector('.ps-foeplayname').textContent, op = +getComputedStyle(p).opacity, had = pops.find((x) => x.who === who); if (had) had.op = Math.max(had.op, op); else pops.push({ who, card: p.querySelector('.pc-card') ? p.querySelector('.pc-card').textContent : '', w: p.getBoundingClientRect().width, op, pe: getComputedStyle(p).pointerEvents }); } if (!P.stepping()) break; await wait(50); }
+			return { phase: P.run().phase, shown: P.foePlays(), most, pops, last: [...document.querySelectorAll('.b-lastplay')].map((b) => b.textContent), up: P.view().combat.units.filter((u) => u.side === 'foe' && !u.fainted && !u.gone).map((u) => u.uid), end: hit(document.querySelector('.b-end')) }; }, hitOf);
 		await shot('foeplay');
-		A(played.phase === 'combat' && played.pops.length === before.intents.length && played.pops.length >= 1, `[${name}] as the enemies act, the card each one played stands over it (${played.pops.length})`, [played.pops.length, before.intents]);
+		A(played.phase === 'combat' && played.pops.length === before.intents.length && played.pops.length >= 1 && played.most === 1, `[${name}] as the enemies act, the card each one played stands over it, one at a time (${played.pops.length})`, [played.pops.length, before.intents]);
 		A(played.pops.every((p) => before.intents.some((i) => p.who.includes(i.name) && p.card.includes(i.card)) && p.w > 30 && p.pe === 'none'), `[${name}] each says who played it and is the very card it intended; it takes no press`, played.pops.map((p) => [p.who, p.card.slice(0, 30), p.w, p.pe]));
 		A(played.pops.some((p) => p.op > 0.9), `[${name}] and can be seen`, played.pops.map((p) => p.op));
 		A(before.intents.filter((i) => played.up.includes(i.uid)).every((i) => played.last.includes('Played: ' + i.card)) && played.last.length >= 1, `[${name}] what each enemy played last stays written on its plate`, played.last);
@@ -220,6 +222,7 @@ try {
 			const P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 			let g = 0;
 			while (P.run().phase === 'combat' && g++ < 30) { const R = P.run(); for (const u of R.combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; } else { u.hp = u.maxHp; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; } } const L = P.legal(); P.press(L.find((x) => x.t === 'fight' && x.a.t === 'end') || L[0]); if (P.run().phase === 'combat') await wait(20); }
+			for (let k = 0; k < 200 && P.stepping(); k++) await wait(30);   // (the enemies that moved before the last blow are shown first)
 			const w = document.querySelector('.ps-outroword');
 			return { run: P.run().phase, dom: document.getElementById('stage').dataset.phase, outro: P.outro(), word: w ? w.textContent : null, how: P.outros().slice(-1)[0] };
 		});
