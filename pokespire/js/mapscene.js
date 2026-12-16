@@ -82,8 +82,14 @@ export const MARKS = Object.freeze(Object.keys(MARK));
 
 /** The pixels of a road from a to b, as rectangles: a trodden path 3 wide with a dark edge. k: how much of it (0..1).
  *  walked: true for a road you took (lighter, footprinted); 'lit' for a road you can take now (wider, gold). */
-export const LIT = '#ffe86a', LIT_EDGE = '#6a4a08';
+export const LIT = '#ffe86a', LIT_EDGE = '#6a4a08', ROUTE = '#bfefff', ROUTE_EDGE = '#1c4a6a';
 export function roadRects(a, b, walked = false, k = 1) {
+	if (walked === 'route') {   // (stage 5 of the map plan: a road of the route through the stop that is pointed at)
+		const out = [], n = Math.max(1, R(Math.hypot(b.x - a.x, b.y - a.y)));
+		for (let i = 0; i <= n; i++) { const x = R(a.x + ((b.x - a.x) * i) / n), y = R(a.y + ((b.y - a.y) * i) / n); out.push([x - 2, y - 2, 5, 4, ROUTE_EDGE]); }
+		for (let i = 0; i <= n; i++) { const x = R(a.x + ((b.x - a.x) * i) / n), y = R(a.y + ((b.y - a.y) * i) / n); out.push([x - 1, y - 1, 3, 2, ROUTE]); }
+		return out;
+	}
 	if (walked === 'lit') {
 		const out = [], n = Math.max(1, R(Math.hypot(b.x - a.x, b.y - a.y)));
 		for (let i = 0; i <= n; i++) { const x = R(a.x + ((b.x - a.x) * i) / n), y = R(a.y + ((b.y - a.y) * i) / n); out.push([x - 3, y - 2, 7, 5, LIT_EDGE]); }
@@ -161,7 +167,7 @@ export class MapLayer {
 		const key = [land, seed, w, h, pts.length, edges.length, tint || ''].join('|'), at = pts.length ? [pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y].join(',') : '';
 		if (!this.scene || this.scene.key !== key || this.at !== at) { this.at = at; this.scene = mapSceneOf(land, seed, w, h, pts, edges, { tint }); this.canvas.width = w; this.canvas.height = h; this.paint(); }
 		this.walked = walked.slice();
-		this.lit = lit.slice();   // (stage 3 of the map plan: the roads you can take now, [[{r,c},{r,c}]...])
+		this.lit = lit.slice(); this.route = [];   // (stage 3 of the map plan: the roads you can take now, [[{r,c},{r,c}]...])
 		const first = map.querySelector('.ps-backdrop'), after = first ? first.nextSibling : map.firstChild;
 		if (this.canvas.parentNode !== map || this.canvas.previousSibling !== first) map.insertBefore(this.canvas, after === this.canvas ? this.canvas.nextSibling : after);
 		map.classList.add('has-scene');
@@ -181,6 +187,8 @@ export class MapLayer {
 		this.fill(g, S.marks);
 		this.base = cv; this.painted++;
 	}
+	/** The route to show (roads [[{r,c},{r,c}]...]), or none: drawn at once, the land is not painted again. */
+	setRoute(roads) { this.route = (roads || []).slice(); if (this.scene) this.draw(); }
 	roadOf(a, b) { return this.scene.roads.find((rd) => rd.a.r === a.r && rd.a.c === a.c && rd.b.r === b.r && rd.b.c === b.c) || null; }
 	draw() {
 		const c = this.canvas, S = this.scene; if (!c || !S || !this.base || !c.getContext) return;
@@ -188,6 +196,8 @@ export class MapLayer {
 		g.globalAlpha = 1; g.drawImage(this.base, 0, 0);
 		// the roads you have walked, over the rest; the last one only as far as it has drawn itself
 		this.walked.forEach(([a, b], i) => { const rd = this.roadOf(a, b); if (!rd) return; const k = this.anim && i === this.walked.length - 1 ? Math.min(1, this.anim.t / WALK_FRAMES) : 1; this.fill(g, roadRects(rd.from, rd.to, true, k)); });
+		// the route through the stop that is pointed at, in pale blue, under the gold
+		for (const [a, b] of this.route || []) { const rd = this.roadOf(a, b); if (rd) this.fill(g, roadRects(rd.from, rd.to, 'route', 1)); }
 		// the roads you can take from where you stand, over everything: wider and gold
 		for (const [a, b] of this.lit || []) { const rd = this.roadOf(a, b); if (rd) this.fill(g, roadRects(rd.from, rd.to, 'lit', 1)); }
 		this.frames++;
@@ -204,5 +214,5 @@ export class MapLayer {
 		};
 		this.raf = requestAnimationFrame(loop);
 	}
-	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, roads: S ? S.roads.length : 0, things: S ? S.things.length : 0, marks: S ? S.marks.length : 0, nodes: S ? S.nodes : 0, walked: this.walked.length, lit: (this.lit || []).length, walking: !!this.anim, walks: this.walks, painted: this.painted, frames: this.frames, running: !!this.raf, still: this.still }; }
+	stats() { const S = this.scene; return { land: S && S.land, key: S && S.key, w: this.canvas ? this.canvas.width : 0, h: this.canvas ? this.canvas.height : 0, roads: S ? S.roads.length : 0, things: S ? S.things.length : 0, marks: S ? S.marks.length : 0, nodes: S ? S.nodes : 0, walked: this.walked.length, lit: (this.lit || []).length, route: (this.route || []).length, walking: !!this.anim, walks: this.walks, painted: this.painted, frames: this.frames, running: !!this.raf, still: this.still }; }
 }

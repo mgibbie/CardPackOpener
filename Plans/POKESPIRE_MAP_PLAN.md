@@ -44,8 +44,12 @@ Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it 
    stops further on are no longer dead buttons (they can be pointed at; pressing one goes nowhere). The card stands
    under its stop so the road ahead stays in sight; with no room under, on a wide screen it stands on the place's
    plates, over no stop. Three older tests that went with ONE tap on a phone now tap twice.
-5. **Choosing a route.** Focusing any stop ahead lights every road from you to it and on to the Gym, with a count
-   of what lies along the way.
+5. **Choosing a route** — DONE (`pokespire_maproute_test.mjs`, 46 checks). For the stop that is pointed at, every
+   road of every way from where you stand to it and on to the end of the map is lit pale blue (the gold roads stay
+   gold over it; drawn at once, the land is not painted again), and its card counts the fewest and the most Pokemon
+   Centers, Poke Marts, Ace Trainers and Treasures such a way passes (the stop itself counted, where you stand not).
+   A stop no road leads to from where you stand says so and lights nothing. The test walks every way through every
+   stop of the map, one by one, and compares.
 6. **Tidy.** The Gym has a row of its own; the plates begin folded on a phone; the key is icons whose names can be
    pressed.
 
