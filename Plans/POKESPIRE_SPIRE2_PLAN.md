@@ -28,20 +28,31 @@ not kept in this repository). `tools/pokespire/gen_spire2_lists.mjs` wrote them 
 the Necrobinder 89, colorless 43, from events 13, made by other cards 13, quests 4, status cards 7, curses 8.
 **Relics to make, by tier:** starter 6, common 8, uncommon 22, rare 22, shop 18, event 30, ancient 91.
 
-## 2. What is new in that game, and what answers it here (my choices; the owner may change any)
+## 2. What is new in that game, and what answers it here
+
+The owner's answers (2026-12-16, by the questions dialog) are marked **owner**; the rest are my choices and the owner
+may change any.
 
 | That game | Here |
 |---|---|
-| **Stars** (the Regent's second thing to spend) | **Stardust**: a second count each Pokemon holds through a fight. Cards give it and cards cost it. |
-| **Forge** and the blade it makes | **Steel Wing-like growing card**: "Temper N" makes a blade card in hand (once a fight) and adds N to its damage. |
-| **Osty** (the Necrobinder's companion) and **Summon** | **Substitute**: a doll that stands in front of its Pokemon with HP of its own, takes attacks first, and strikes when a card says so. "Summon N" gives it N HP. |
-| **Doom** (dies at the end of its turn if its HP is no more than its Doom) | **Perish**: the same count, on an enemy. |
+| **Stars** (the Regent's second thing to spend) | **owner: folded into energy.** No second resource. A card that gives Stars gives energy or a discount; a card that costs Stars costs more energy. |
+| **Forge** and the blade it makes | "Temper N" makes a blade card in hand (once a fight) and adds N to its damage. |
+| **Osty** (the Necrobinder's companion) and **Summon** | **owner: a Substitute doll.** It stands in front of its Pokemon with HP of its own, takes attacks first, and strikes when a card says so. "Summon N" gives it N HP. |
+| **Doom** (dies at the end of its turn if its HP is no more than its Doom) | The same count on an enemy, under a Pokemon name (not "Perish" or "Doom": the engine has both words already, for other things). |
 | **Soul** cards | **Wisp** cards: made by other cards, draw when played. |
-| **Sly** (played for free when discarded from the hand) | **Sly**: the same word. |
+| **Sly** (played for free when discarded from the hand) | The same word. |
 | **Eternal** (cannot be removed or transformed) | **Bound**: the same. |
-| "**another player**", "ALL allies" (that game is played by up to four) | **Another of your Pokemon**, or all of yours: your team of three is the party. |
+| "**another player**", "ALL allies" (that game is played by up to four) | **Another of your Pokemon**, or all of yours: your team of three is the party. Alone, such a card works on the Pokemon that plays it where that makes sense. |
 | **Ancients** and their 102 relics | Key items of a new tier, offered as the boss key items are (one of three after a Gym). |
 | **Enchantments, afflictions, potions** | Not in this plan: the owner asked for cards and relics. Where a card or relic needs one, it is answered by the nearest thing the game has (an upgrade, a status card, an item). |
+
+**Names (owner).** Pocket Enhanced's Items, Supporters and Stadiums, which named the first set, are used up (2 left).
+A new card takes **a Poketactica item's name, or a name made as a variation on a name already used** (it shares a
+word with one). **Never a Pocket Enhanced attack's name**: "those will eventually become real moves".
+**Relics (owner):** the overworld game's remaining items first, then items from any game mode of the project.
+
+`pokespire/js/spire2cards.js` is the second set. Its cards have `set: 'spire'` like the first set's (everything
+that tells a Spire card from a move reads that) and `from: 'spire2'`.
 
 ## 3. The batches (each a PR from main, `[full gate]`, with its own rules revision and recorded runs)
 
@@ -56,7 +67,6 @@ the Necrobinder 89, colorless 43, from events 13, made by other cards 13, quests
 8. **Relics: shop and event: 48.**
 9. **Relics: ancient: 91**, in two PRs.
 
-A batch's cards are named after Pocket Enhanced's Items, Supporters, Stadiums and attacks, as the first game's were.
 `overworld/tests/pokespire_spire2_test.mjs` fails while a finished set has a row unanswered, and plays each new card in
 a fight to check it does what its words say.
 
@@ -67,3 +77,28 @@ a fight to check it does what its words say.
   the first game's work made; 403 and 197 are open.
 - **Weak:** a returning card is counted as answered by its name and kind alone. Where that game changed what the card
   does, the equivalent here still does what the first game's card did.
+
+### Batch 1: the first character's 50 cards (2026-12-16). Rules 17.
+- **Answered:** all 50 open rows of the first character, and the rock another card makes. **243 of 595 rows are
+  answered, 352 are open.** One row is answered by a card the first set already had (Lt. Surge: the next Attack twice).
+- **The cards** (`pokespire/js/spire2cards.js`, 50): 28 Trainer cards (16 Skills and 12 Powers) named after Poketactica
+  items, 21 attacks with a type (offered to a Pokemon of that type), and 1 card only another card makes.
+- **Rules 17:** a run is offered them as it is the first set's. Eight runs recorded under rules 16
+  (`pokespire_rules16_records.json`, three at a harder level) play to the same end.
+- **New in a fight:** Block the first card of a turn gives is doubled; half damage from an attacker that is Vulnerable
+  (for a turn); a share of damage a team-mate takes for you; a card that happens again each turn from the Exhaust pile;
+  a cost that falls with the Attacks of the turn or with every card your team has Exhausted; a card played only with
+  3 cards Exhausted; "the third Attack of the turn", "you Exhausted a card this turn", "you lost HP this turn"; Block
+  by your Strength; Block given to a team-mate; draw until a card that is not an Attack; an Attack that takes another's
+  damage for the fight; a drawn plain Attack that plays itself.
+- A "random card" in a fight of older rules is never one of the second set (the run recorded then plays the same).
+- Test: `pokespire_spire2_test.mjs`, now 90 checks (each card played in a fight).
+- **Different from that game, or weak:**
+  - **Types change the numbers**, as with the first set: an attack hits harder or softer by the enemy's type.
+  - **"Another player"** became another of your Pokemon. With one Pokemon, Muscle Wrap gives its Strength to the
+    Pokemon that plays it, and Shell Chime only costs its 1 HP.
+  - **"Whenever you lose HP on your turn"** (Fire Paint) is HP that a card or a Power costs you, not every loss.
+  - **"A card containing Strike"** (Magma Kit) is a plain 1-cost Attack, as in the first set.
+  - **The ancient card** of this character (Shattering Punch) is offered as a rare card: there are no Ancients yet.
+  - **11 Powers have no upgraded form** (Black Sash has its own); the rest upgrade by the rule.
+  - Nobody has played with these cards, and none has been looked at on the page.
