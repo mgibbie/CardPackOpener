@@ -209,6 +209,18 @@ try {
 		const end = await look(page);
 		A(early === 0 && end.outro && /fainted/.test(end.word) && end.phase === 'combat' && end.runPhase === 'lost', `[${name}] and only then does the fight say your team fainted`, { early, word: end.word, outro: end.outro, phase: end.phase, run: end.runPhase });
 		A(await waitFor(() => page.evaluate(() => document.getElementById('stage').dataset.phase === 'lost'), 4000), `[${name}] then the end of the run`);
+		// ================================================= THE RUN LEFT WHILE THE ENEMIES STILL MOVE
+		// (REGRESSION, main's gate 49911107462: the steps went on after the run was gone, drew a fight over the menu and
+		//  threw "Cannot read properties of null (reading 'phase')".)
+		if (name === 'desktop') {
+			await fight(page);
+			await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
+			const was = await page.evaluate(() => window.__pokespire.stepping());
+			await page.evaluate(() => window.__pokespire.menu());
+			await sleep(4500);
+			const left = await page.evaluate(() => ({ stepping: window.__pokespire.stepping(), phase: document.getElementById('stage').dataset.phase, units: document.querySelectorAll('.ps-unit').length, cls: document.getElementById('stage').classList.contains('ps-foeturn'), run: !!window.__pokespire.run() }));
+			A(was && !left.stepping && !left.run && left.units === 0 && !left.cls && errors.length === 0, `[${name}] the run left for the menu while the enemies still move: they stop, the menu stays, and nothing throws`, [was, left, errors.slice(0, 2)]);
+		}
 		A(errors.length === 0, `[${name}] no errors on the page`, errors.slice(0, 3));
 		await page.close();
 	}
