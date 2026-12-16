@@ -77,7 +77,7 @@ try {
 		};
 		/** Put the ring on the first live button matching sel and pick it, with this viewport's own input only. */
 		const pick = async (sel) => {
-			if (how === 'touch') { const ok = await tap(sel); if (ok && /b-hand/.test(sel)) { await sleep(120); await page.evaluate(() => { const p = document.querySelector('.ps-hand .ps-cardbtn.picked .pc-card'), r = p && p.getBoundingClientRect(); window.__pickedAt = r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }); const at = await page.evaluate(() => window.__pickedAt); if (at) { await page.touchscreen.tap(at.x, at.y); await sleep(60); } } return ok; }   // (P2: a finger's first tap PICKS a card, its second plays it)
+			if (how === 'touch') { let ok = await tap(sel); if (ok && /ps-node/.test(sel)) { await sleep(250); ok = await tap(sel); }   /* (map plan, stage 4: a finger's first tap shows the stop, its second goes) */ if (ok && /b-hand/.test(sel)) { await sleep(120); await page.evaluate(() => { const p = document.querySelector('.ps-hand .ps-cardbtn.picked .pc-card'), r = p && p.getBoundingClientRect(); window.__pickedAt = r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }); const at = await page.evaluate(() => window.__pickedAt); if (at) { await page.touchscreen.tap(at.x, at.y); await sleep(60); } } return ok; }   // (P2: a finger's first tap PICKS a card, its second plays it)
 			const onIt = () => page.evaluate((s) => { const f = window.__pokespire.focus(); return !!(f && f.matches(s)); }, sel);
 			// (with no ring showing, the first press only shows it; with one, wait for it to settle on the new screen)
 			await waitFor(() => page.evaluate(() => !!window.__pokespire.focus()), 400);
@@ -122,7 +122,7 @@ try {
 		A(await page.evaluate(() => { const m = document.querySelector('.ps-regionmap'), b = document.querySelector('.ps-boss'); return !!m && m.querySelectorAll('circle').length >= 9 && !!m.querySelector('.now') && /Brock/.test(b.textContent) && /Rock/.test(b.textContent); }), `[${name}] the region's map shows its Gym towns and where you are headed; the Gym ahead is Brock's (Rock)`);
 		A(await waitFor(() => page.evaluate(() => { const i = document.querySelector('.ps-node.t-gym img.ps-badge-art'); return !!i && /kanto_boulder.png$/.test(i.src) && i.naturalWidth > 0; }), 5000), `[${name}] the Gym node wears the game's own Boulder Badge art`);
 		// every enabled button is a move the rules take: the page can offer nothing else
-		A(await page.evaluate(() => { const L = window.__pokespire.legal(); const can = [...document.querySelectorAll('.ps-node:not(:disabled)')].map((e) => +e.dataset.c); return can.length > 0 && can.every((c) => L.some((a) => a.t === 'go' && a.c === c)); }), `[${name}] only the nodes the rules allow can be entered`);
+		A(await page.evaluate(() => { const L = window.__pokespire.legal(); const can = [...document.querySelectorAll('.ps-node.can')].map((e) => +e.dataset.c);   /* (map plan, stage 4: a stop further on can be pointed at, to read it; only these can be entered) */ return can.length > 0 && can.every((c) => L.some((a) => a.t === 'go' && a.c === c)); }), `[${name}] only the nodes the rules allow can be entered`);
 		{
 			// (regression: a pressed node lost its centring to the kit's .btn:active transform and slid half its size away, so on
 			// a phone the click that follows the touch landed on the map behind it and the tap did nothing)

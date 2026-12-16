@@ -102,6 +102,7 @@ try {
 		const go = again.nodes.find((n) => n.can);
 		const b0 = await page.evaluate(() => window.__pokespire.record().acts.length);
 		await press(go.x, go.y);
+		if (name !== 'desktop') { await sleep(250); await press(go.x, go.y); }   // (map plan, stage 4: a finger's first tap shows the stop, its second goes)
 		A(await waitFor(() => page.evaluate((b) => window.__pokespire.record().acts.length > b && window.__pokespire.view().phase !== 'map' || window.__pokespire.view().pos != null, b0), 5000), `[${name}] a real press on a node you can go to takes that road`, go);
 		A(await waitFor(() => page.evaluate(() => { const v = window.__pokespire.view(), st = document.getElementById('stage'); return st.dataset.phase === v.phase && (v.phase !== 'combat' || !st.querySelector('.ps-map')); }), 5000), `[${name}] and the map leaves with its screen`);
 		await page.evaluate(() => { try { localStorage.removeItem('pokespire_mapfold'); } catch { /* ignore */ } });
