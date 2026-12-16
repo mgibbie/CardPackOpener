@@ -102,3 +102,29 @@ a fight to check it does what its words say.
   - **The ancient card** of this character (Shattering Punch) is offered as a rare card: there are no Ancients yet.
   - **11 Powers have no upgraded form** (Black Sash has its own); the rest upgrade by the rule.
   - Nobody has played with these cards, and none has been looked at on the page.
+
+### Batch 2: the second character's 43 cards, and Sly (2026-12-16). Rules 18.
+- **Answered:** all 43 open rows of the second character. **286 of 595 rows are answered, 309 are open.**
+- **The cards** (44): 30 Trainer cards (21 Skills and 9 Powers) named after Poketactica items, 13 attacks with a type,
+  and the Ink Sting another card makes (a Sting that also applies 1 Weak: that game's "Inky" copy).
+- **Sly** is in: a Sly card that an effect discards from your hand is played at once, for nothing. The discard at the
+  end of the turn is not such an effect. A Power can be Sly. Toy Magnet makes a Skill Sly for the turn, Wise Monocle
+  every Skill you play for the combat.
+- **Rules 18.** Eight runs recorded under rules 17 (`pokespire_rules17_records.json`, one of them won) play to the same
+  end. `tools/pokespire/record_rules.mjs` records such runs before a revision; `tools/pokespire/replay_check.mjs` checks
+  every recorded run from rules 15 on in a few seconds.
+- **New in a fight:** Poison counted more than once a turn, and at once; the next Skill free; a cost that falls with the
+  Skills of the turn; a card that makes itself cheaper for the combat; a card that hits every enemy by leave of a Power;
+  the first card of a kind each turn hitting harder; a kind of card kept in hand by a Power; Block doubled for a turn;
+  double damage from your other Pokemon for a turn; half again from your Attacks on a Weak enemy; an attack that repeats
+  for each knock-out; Poison lent to a team-mate's Attacks; Poison for each card drawn; "during your turn" (not the
+  hand drawn at its start); cards drawn this combat, counted.
+- Test: `pokespire_spire2_test.mjs`, now 152 checks.
+- **Different from that game, or weak:**
+  - **"Artifact"** is the game's ward. **"Shiv"** is the first set's Sting.
+  - **"Another player"**: Black Glue and Silver Glitter work on the Pokemon that plays them when it stands alone.
+  - **Choice Goggles** (double damage from "other players") does nothing for a Pokemon that stands alone.
+  - **Hunter's Fang**: "an additional card reward" is 1 more card to choose from after the combat.
+  - Three Skills had nothing to grow by and upgrade by drawing a card or a little Block (Choice Goggles, Mystic
+    Droplet, Shiny Paint). **8 Powers have no upgraded form** (Miracle Bud has its own).
+  - Nobody has played with these cards, and none has been looked at on the page.
