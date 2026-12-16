@@ -535,7 +535,7 @@ function mapScreen(main, v, L) {
 	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD);
 	map.dataset.box = [B.x0, B.x1, B.y0, B.y1].join(' ');
 	const F = mapFitOf(B, n);
-	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
+	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); wrap.style.setProperty('--ws', Math.round(F.ns * 0.8) + 'px'); wrap.style.setProperty('--nc', Math.round(Math.max(F.ns, Math.min(F.ns * 1.12, (((B.x1 - B.x0) / 100) * (stage.offsetWidth || 1400)) / W - 8))) + 'px');   // (a stop you can go to is larger, as far as its column has room) map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
 	map.dataset.rows = F.vis;
 	const pos = (r, c) => ({ x: B.x0 + ((c + 0.5) / W) * (B.x1 - B.x0), y: ((B.y0 + (n - r - 0.5) * F.pitch) / F.tall) * 100 });
 	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
@@ -551,7 +551,7 @@ function mapScreen(main, v, L) {
 		const here = v.pos && v.pos.r === nd.r && v.pos.c === nd.c;
 		const can = nd.r === nextRow && has(L, { t: 'go', c: nd.c });   // (S6: with the key item for it, a stop no path leads to as well)
 		const face = nd.type === 'gym' && gym ? badgeHTML(v, v.act, gym.type) : icon;
-		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : '') + (can && v.pos && !go.has(nd.c) ? ' fly' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: can && v.pos && !go.has(nd.c) ? name + ' (off the path: Fast Ball)' : name });
+		const b = btn(face, 'ps-node t-' + nd.type + (here ? ' here' : '') + (nd.r < nextRow ? ' past' : '') + (can ? ' can' : !here && nd.r >= nextRow ? ' ahead' : '') + (can && v.pos && !go.has(nd.c) ? ' fly' : ''), () => act({ t: 'go', c: nd.c }), { disabled: !can, title: can && v.pos && !go.has(nd.c) ? name + ' (off the path: Fast Ball)' : name });
 		b.style.left = p.x + '%'; b.style.top = p.y + '%';
 		b.dataset.r = nd.r; b.dataset.c = nd.c;
 		const who = nodeTrainer(v, nd);   // (a campaign's Gym Leader, Elite Four member, Champion, rival or villains: the game's own sprite of them)
@@ -560,16 +560,22 @@ function mapScreen(main, v, L) {
 	}
 	// (G5: the road you have walked on this map, remembered from frame to frame; a step to a node the last one leads to is a road walked)
 	const mkey = v.region.name + ':' + (v.campaign || '') + ':' + v.act + ':' + rows.length, at = v.pos ? { r: v.pos.r, c: v.pos.c } : null;
-	if (!mapTrail || mapTrail.key !== mkey) mapTrail = { key: mkey, at: null, roads: [] };
+	if (!mapTrail || mapTrail.key !== mkey) {
+		mapTrail = { key: mkey, at: null, roads: [] };
+		// (stage 2 of the map plan: the road walked is kept on the device, so the map opened again still shows it; only a
+		//  trail that ends where you stand, along roads this map has, is believed)
+		try { const k = JSON.parse(localStorage.getItem('pokespire_trail') || 'null'); const ok = k && k.key === mkey + ':' + ((rec && rec.seed) || '') && at && k.at && k.at.r === at.r && k.at.c === at.c && Array.isArray(k.roads) && k.roads.length === at.r && k.roads.every(([a, b], i) => a && b && a.r === i && b.r === i + 1 && (rows[a.r] || []).some((nd) => nd.c === a.c && nd.next.includes(b.c))) && k.roads.every(([, b], i) => i === k.roads.length - 1 || (k.roads[i + 1][0].c === b.c)); if (ok) { mapTrail.roads = k.roads; mapTrail.at = k.at; } } catch (e) { /* none kept */ }
+	}
 	let stepped = false;
 	if (at && mapTrail.at && (at.r !== mapTrail.at.r || at.c !== mapTrail.at.c)) { const from = rows[mapTrail.at.r] && rows[mapTrail.at.r].find((nd) => nd.c === mapTrail.at.c); if (from && at.r === mapTrail.at.r + 1 && from.next.includes(at.c)) { mapTrail.roads.push([mapTrail.at, at]); stepped = true; WALKED.push(mapTrail.at.r + ',' + mapTrail.at.c + '>' + at.r + ',' + at.c); if (WALKED.length > 30) WALKED.shift(); } else mapTrail.roads = []; }
 	const cameFrom = stepped ? mapTrail.at : null;
 	mapTrail.at = at;
+	if (stepped) { try { localStorage.setItem('pokespire_trail', JSON.stringify({ key: mkey + ':' + ((rec && rec.seed) || ''), at, roads: mapTrail.roads })); } catch (e) { /* not kept */ } }
 	// (your lead Pokémon stands where you are: the game's own sprite of it, as on the team bar; before the first step it waits below the map)
 	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
 	if (lead) {
 		const here = at ? pos(at.r, at.c) : { x: (B.x0 + B.x1) / 2, y: pos(-0.38, 0).y }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
-		const w = h('div', 'ps-walker' + (stepped ? ' walking' : ''), img(lead.species, false, 'ps-walkspr'));
+		const w = h('div', 'ps-walker' + (stepped ? ' walking' : '') + (at ? ' beside' + (at.c === 0 ? ' right' : '') : ''), img(lead.species, false, 'ps-walkspr'));   // (beside its stop, not on it: at its left, or at its right in the first column)
 		w.dataset.species = lead.species; w.setAttribute('aria-hidden', 'true');
 		w.style.left = (was ? was.x : here.x) + '%'; w.style.top = (was ? was.y : here.y) + '%';
 		map.appendChild(w);

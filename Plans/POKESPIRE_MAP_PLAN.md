@@ -27,8 +27,12 @@ Display only: no stage changes a rule, a map or a record (`RUN_REV` stays as it 
    whole map small, the part on the screen framed) and the Ahead / You buttons look further; the arrow keys and a
    controller reach those buttons, and the ring follows the scroll. Where you looked is kept while you stand at the
    same stop.
-2. **The next step is obvious.** The stops you can go to are large, bright and move; the rest are quiet; the road
-   you walked stays drawn; your Pokemon stands beside its stop, not on it.
+2. **The next step is obvious** — DONE (`pokespire_mapnext_test.mjs`, 52 checks). A stop you can go to is bright,
+   wears a gold ring that moves (it holds still on Lighter and Still graphics) and is larger where its column has room
+   (not on an upright phone: seven columns leave none). The stops further on are quiet, the ones behind you dim, the
+   one you stand at ringed red. Your Pokemon stands beside its stop: at its left, or at its right in the first column.
+   The road you walked is kept on the device (`pokespire_trail`), so the map opened again still shows it; a kept trail
+   that does not end where you stand, along this map's roads, is not believed.
 3. **Roads you can read.** Solid roads; the ones leaving your stop are lit.
 4. **Know before you go.** A stop that is focused (hover, a first tap, or the keys or a controller moving to it)
    shows a small card: what it is, what it gives, and for a Gym who waits and their type. On touch the first tap
