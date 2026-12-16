@@ -115,7 +115,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	if (R.phase === 'won' || R.phase === 'lost') finishRun();
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
-	const then = () => { if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
+	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
 	if (steps && steps.length) showSteps(steps, then); else then();
 }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (owner, 2026-12-16: "show the enemies' cards one at a time"). Each enemy in turn:
@@ -126,7 +126,9 @@ const FOESTEPS = [];   // (the steps SHOWN: { by, id, played }; the tests read i
 const STEP_MS = { played: 1300, idle: 600 };
 function showSteps(list, then) {
 	let i = 0;
+	const mine = rec;   // (the run these steps belong to: left for the menu or for another run, they stop. They used to go on, drew a fight over the menu and threw on the run that was gone.)
 	const next = () => {
+		if (rec !== mine) { STEPS = null; stage.classList.remove('ps-foeturn'); return; }
 		if (i >= list.length) { STEPS = null; stage.classList.remove('ps-foeturn'); then(); return; }
 		const x = list[i++];
 		STEP = x;
@@ -240,7 +242,7 @@ function resumeRun() {
 	draw();
 	return true;
 }
-function toMenu() { R = null; rec = null; V = null; closeAll(); UI.menu = 'main'; if (publisher) { publisher.stop(); publisher = null; } render(null, null); }
+function toMenu() { endOutro(); endClosing(); endSteps(); R = null; rec = null; V = null; closeAll(); UI.menu = 'main'; if (publisher) { publisher.stop(); publisher = null; } render(null, null); }
 
 // ------------------------------------------------------------------ live broadcast (signed in)
 const snapshot = () => (V ? { game: 'pokespire', v: V } : null);
