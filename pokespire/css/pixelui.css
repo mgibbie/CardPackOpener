@@ -599,3 +599,10 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage.portrait[data-phase="combat"] .ps-handtabs { overflow: hidden; padding: 6px; margin: -6px; }
 #stage.portrait .ps-handtab { flex: 1 1 0; grid-template-columns: 34px minmax(0, 1fr); overflow: hidden; }
 #stage.portrait .ps-tabname, #stage.portrait .ps-tabinfo { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- THE ENEMIES' TURN, ONE AT A TIME
+   (owner, 2026-12-16) the enemy whose turn it is stands lit; the others wait dimmed; your hand is away. */
+#stage.ps-foeturn .ps-unit.side-foe:not(.acting):not(.fainted) .ps-mon { filter: brightness(.62); }
+#stage.ps-foeturn .ps-unit.acting .ps-plate { box-shadow: 0 0 0 3px #10131b, 0 0 0 6px #ffd23c; }
+#stage.ps-foeturn .ps-foeplay { animation-duration: 1.3s; }
+#stage .ps-float.idle { color: #c9d2e6; font-size: 18px; }
