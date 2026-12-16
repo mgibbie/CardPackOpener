@@ -798,6 +798,38 @@ const FX = new FxLayer();
 // from the same data and to the same picture; the 2D canvas is what it falls back to by itself. ?stage=classic keeps
 // it on the 2D canvas. The 3D library is fetched after the page is up, never before the first screen.
 const SCENE = new StageLayer();
+/** FEET ON THE GROUND (owner, 2026-12-16: "Quaxly is kinda floating. Can you fix this type of thing for all mons").
+ *  A sprite's picture often has empty rows under the Pokemon's feet, more for some than for others, and the picture's
+ *  bottom edge was what stood on the platform: those Pokemon hung in the air. Each picture is read once (the lowest row
+ *  with anything drawn on it) and is set down by that much, so every Pokemon's feet are on its platform. It is the
+ *  sprite's own place that moves, so its shadow and the 3D scene, which read where it is laid out, follow. */
+const FOOT = new Map();   // (a picture's address -> the share of its longer side that is empty under the feet)
+function footOf(im) {
+	try {
+		const w = im.naturalWidth, hh = im.naturalHeight; if (!w || !hh) return 0;
+		const cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
+		const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+		const px = g.getImageData(0, 0, w, hh).data;
+		for (let y = hh - 1; y >= 0; y--) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 24) return (hh - 1 - y) / Math.max(w, hh);
+		return 0;
+	} catch (e) { return 0; }
+}
+let footRedraw = 0;
+function ground(arena) {
+	for (const im of arena.querySelectorAll('img.ps-uspr')) {
+		const src = im.getAttribute('src'); if (!src) continue;
+		const set = () => { const k = FOOT.get(src) || 0; im.style.top = Math.round(k * im.offsetHeight) + 'px'; im.dataset.foot = k.toFixed(4); };
+		if (FOOT.has(src)) { set(); continue; }
+		const read = (late) => {
+			if (!FOOT.has(src)) FOOT.set(src, footOf(im));
+			set();
+			// (a picture that came after the screen was drawn: the scene under it alone is shown once more, where the sprite now stands.
+			//  Not the whole screen: a card that is being picked would be let go.)
+			if (late && FOOT.get(src) > 0 && !footRedraw) footRedraw = setTimeout(() => { footRedraw = 0; if (arena.isConnected && arena._rescene) arena._rescene(); }, 60);
+		};
+		if (im.complete && im.naturalWidth) read(false); else im.addEventListener('load', () => read(true), { once: true });
+	}
+}
 /** M1: the scene row (the arena's height in scene pixels, top down) that your Pokemon's feet are on: what the camera sways about. */
 function feetRow(arena) {
 	const mine = arena.querySelector('.ps-unit.side-you .ps-mon');
@@ -1147,10 +1179,14 @@ function combatScreen(main, v, L) {
 	//  After the rest of the screen is built: the arena takes its real size only once the hand is under it.)
 	queueMicrotask(() => {
 		if (!arena.isConnected) return;
+		ground(arena);   // (every Pokemon's feet on its platform, before the scene reads where each stands)
 		// (G3: this place's scene, at the hour this floor is fought, under this weather; a Gym's room in its type's colour)
-		SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
+		const scene = () => {
+			SCENE.show(arena, { land: stop.land, seed: v.region.name + ':' + v.act + ':' + (v.floor || 0), tint: gymType ? TYPE_COL[gymType] : null, hour: hourOf(v.floor || 0), weather: (C.field && C.field.weather) || null, focus: feetRow(arena), units: standing(arena) });
 		// (M2: in a lit scene a Pokemon that stands on the ground throws a shadow on it, and needs no disc to stand on)
-		{ const st = SCENE.stats(), on = !!(st.deep && st.litOn); arena.classList.toggle('lit3d', on); arena.classList.toggle('deep3d', !!st.deep); const us = arena.querySelectorAll('.ps-unit'); standing(arena).forEach((u) => { if (us[u.id]) us[u.id].classList.toggle('grounded', on && u.row - st.horizon >= 10); }); }
+			{ const st = SCENE.stats(), on = !!(st.deep && st.litOn); arena.classList.toggle('lit3d', on); arena.classList.toggle('deep3d', !!st.deep); const us = arena.querySelectorAll('.ps-unit'); standing(arena).forEach((u) => { if (us[u.id]) us[u.id].classList.toggle('grounded', on && u.row - st.horizon >= 10); }); }
+		};
+		scene(); arena._rescene = scene;   // (shown again, alone, when a sprite that came late has been set down)
 		FX.attach(arena);
 		const ar = arena.getBoundingClientRect();
 		if (!ar.width || !ar.height) return;
@@ -1540,6 +1576,7 @@ window.__pokespire = {
 	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by, route: (MAPSEL && MAPSEL.route) || 0, way: Object.fromEntries([...c.querySelectorAll('.ps-waykind')].map((e) => [e.dataset.kind, [+e.dataset.lo, +e.dataset.hi]])) } : null; }, stopCards: () => STOPCARDS.slice(),
 	mapKind: () => { const nt = document.querySelector('.ps-kindnote'); return MAPKIND && nt && !nt.hidden ? { kind: MAPKIND.kind, all: +nt.dataset.all, ahead: +nt.dataset.ahead, text: nt.textContent, nodes: document.querySelectorAll('.ps-mapscroll .ps-node.kind').length, dots: document.querySelectorAll('.ps-minidot.kind').length } : null; },
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
+	feet: () => [...document.querySelectorAll('.ps-arena img.ps-uspr')].map((im) => ({ src: im.getAttribute('src'), foot: +im.dataset.foot || 0, top: parseFloat(im.style.top) || 0 })), footOf: (src) => FOOT.get(src),
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
