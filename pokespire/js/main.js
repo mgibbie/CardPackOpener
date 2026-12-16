@@ -514,14 +514,30 @@ const WALKED = [];   // (the last roads walked: 'r,c>r,c'; the tests read it)
 // float on it. The nodes stand in the part of it that nothing floats over (in hundredths of the stage): the plates
 // can be folded away, and then the nodes take the room they leave.
 let MAPFOLD = (() => { try { return localStorage.getItem('pokespire_mapfold') === '1'; } catch { return false; } })();
-const mapBoxOf = (tall, folded) => (tall ? { x0: 2, x1: 98, y0: 26.5, y1: folded ? 86 : 66 } : { x0: 2, x1: folded ? 98 : 76, y0: 14.5, y1: 84.5 });
+const mapBoxOf = (tall, folded) => (tall ? { x0: 14.5, x1: 98, y0: 26.5, y1: folded ? 86 : 66 } : { x0: 9, x1: folded ? 98 : 76, y0: 14.5, y1: 84.5 });   // (the left of it: the strip that shows the whole map)
+/** THE MAP SCROLLS (Plans/POKESPIRE_MAP_PLAN.md, stage 1; owner, 2026-12-16: "Scroll, follows you"). All 16 rows used to be
+ *  squeezed onto one screen: the stops stood on each other and were 20 px under a finger. Now a stop is at least 44 px on
+ *  the device, as many rows are shown as fit at that size, and the map is as tall as it needs: it scrolls to keep you
+ *  near the foot of the screen, and a drag, the wheel, the strip at its left or the Ahead / You buttons look further. */
+const MAPVIEW = { key: null, mkey: null, top: null, rows: 0, stop: 0, follows: 0 };
+const mapFitOf = (B, n) => {
+	const s = stage.offsetWidth ? stage.getBoundingClientRect().width / stage.offsetWidth : 1;
+	const ns = Math.round(Math.max(56, Math.min(104, 44 / (s || 1))));   // (the stop's side on the stage, for 44 px on the device)
+	const boxH = ((B.y1 - B.y0) / 100) * (stage.offsetHeight || 900);
+	const vis = Math.max(3, Math.min(n, Math.floor(boxH / (ns * 1.5))));
+	const pitch = (B.y1 - B.y0) / vis, tall = B.y0 + n * pitch + (100 - B.y1);   // (a row, and the whole map, in hundredths of the stage's height)
+	return { ns, vis, pitch, tall };
+};
 function mapScreen(main, v, L) {
 	const rows = v.map || [], th = themeOf(v), stop = stopOf(v);
 	const wrap = h('div', 'ps-mapwrap');
 	const map = h('div', 'ps-map');
 	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD);
 	map.dataset.box = [B.x0, B.x1, B.y0, B.y1].join(' ');
-	const pos = (r, c) => ({ x: B.x0 + ((c + 0.5) / W) * (B.x1 - B.x0), y: B.y1 - ((r + 0.5) / n) * (B.y1 - B.y0) });
+	const F = mapFitOf(B, n);
+	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
+	map.dataset.rows = F.vis;
+	const pos = (r, c) => ({ x: B.x0 + ((c + 0.5) / W) * (B.x1 - B.x0), y: ((B.y0 + (n - r - 0.5) * F.pitch) / F.tall) * 100 });
 	let svg = '<svg class="ps-lines" viewBox="0 0 100 100" preserveAspectRatio="none">';
 	for (const row of rows) for (const nd of row) for (const c of nd.next) { const a = pos(nd.r, nd.c), b = pos(nd.r + 1, c); svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" />`; }
 	svg += '</svg>';
@@ -552,16 +568,48 @@ function mapScreen(main, v, L) {
 	// (your lead Pokémon stands where you are: the game's own sprite of it, as on the team bar; before the first step it waits below the map)
 	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
 	if (lead) {
-		const here = at ? pos(at.r, at.c) : { x: (B.x0 + B.x1) / 2, y: B.y1 - 0.12 * ((B.y1 - B.y0) / Math.max(1, n)) }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
+		const here = at ? pos(at.r, at.c) : { x: (B.x0 + B.x1) / 2, y: pos(-0.38, 0).y }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
 		const w = h('div', 'ps-walker' + (stepped ? ' walking' : ''), img(lead.species, false, 'ps-walkspr'));
 		w.dataset.species = lead.species; w.setAttribute('aria-hidden', 'true');
 		w.style.left = (was ? was.x : here.x) + '%'; w.style.top = (was ? was.y : here.y) + '%';
 		map.appendChild(w);
 		if (was) requestAnimationFrame(() => requestAnimationFrame(() => { w.style.left = here.x + '%'; w.style.top = here.y + '%'; }));
 	}
-	wrap.appendChild(map);
+	const scroller = h('div', 'ps-mapscroll');
+	scroller.appendChild(map);
+	wrap.appendChild(scroller);
+	// (the strip: the whole map small, the part on the screen framed; under it, Ahead and You for a key or a controller)
+	const strip = h('div', 'ps-mapstrip'), mini = h('div', 'ps-mini'), win = h('div', 'ps-miniwin');
+	strip.style.left = '12px'; strip.style.top = B.y0 + '%'; strip.style.height = (B.y1 - B.y0) + '%'; strip.style.width = `calc(${B.x0}% - 20px)`;
+	mini.setAttribute('aria-hidden', 'true');
+	for (const row of rows) for (const nd of row) { const d = h('i', 'ps-minidot t-' + nd.type + (nd.r < nextRow ? ' past' : '') + (v.pos && v.pos.r === nd.r && v.pos.c === nd.c ? ' here' : '') + (nd.r === nextRow && has(L, { t: 'go', c: nd.c }) ? ' can' : '')); d.style.left = ((nd.c + 0.5) / W) * 100 + '%'; d.style.top = ((n - nd.r - 0.5) / n) * 100 + '%'; mini.appendChild(d); }
+	mini.appendChild(win);
+	const rowPx = () => (F.pitch / 100) * scroller.clientHeight, maxTop = () => Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+	const followTop = () => { const sh = scroller.clientHeight, nextY = ((B.y0 + (n - nextRow - 0.5) * F.pitch) / 100) * sh; return Math.max(0, Math.min(maxTop(), Math.round(nextY - ((B.y1 - 1.5 * F.pitch) / 100) * sh))); };
+	const glide = (top) => { top = Math.max(0, Math.min(maxTop(), top)); if (STILL() || !scroller.scrollTo) scroller.scrollTop = top; else scroller.scrollTo({ top, behavior: 'smooth' }); };
+	const frame = () => { const sh = scroller.clientHeight, all = (n * F.pitch / 100) * sh; win.style.top = Math.max(0, Math.min(100, (scroller.scrollTop / all) * 100)) + '%'; win.style.height = Math.min(100, (F.vis / n) * 100) + '%'; };
+	const ahead = btn('▲ Ahead', 'grey ps-mapnav b-mapahead', () => glide(scroller.scrollTop - Math.max(1, F.vis - 2) * rowPx()), { title: 'Look further up the road' });
+	const you = btn('● You', 'grey ps-mapnav b-mapyou', () => glide(followTop()), { title: 'Back to where you are' });
+	strip.appendChild(mini); strip.appendChild(ahead); strip.appendChild(you);
+	if (F.vis < n) wrap.appendChild(strip);
+	mini.addEventListener('pointerdown', (ev) => { const r = mini.getBoundingClientRect(); if (!r.height) return; ev.preventDefault(); const f = (ev.clientY - r.top) / r.height, sh = scroller.clientHeight; glide(f * (n * F.pitch / 100) * sh - ((B.y1 - B.y0) / 200) * sh); });
+	scroller.addEventListener('scroll', () => { MAPVIEW.top = scroller.scrollTop; frame(); }, { passive: true });
+	scroller.addEventListener('focusin', (ev) => { const b = ev.target && ev.target.closest ? ev.target.closest('.ps-node') : null; if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' }); });
+	// (a mouse drags the map as a finger does)
+	{ let drag = null;
+		scroller.addEventListener('pointerdown', (ev) => { if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target.closest && ev.target.closest('button'))) return; drag = { y: ev.clientY, top: scroller.scrollTop, id: ev.pointerId }; });
+		scroller.addEventListener('pointermove', (ev) => { if (!drag || ev.pointerId !== drag.id) return; const k = scroller.clientHeight / (scroller.getBoundingClientRect().height || 1); scroller.scrollTop = drag.top - (ev.clientY - drag.y) * k; });
+		const drop = () => { drag = null; }; scroller.addEventListener('pointerup', drop); scroller.addEventListener('pointercancel', drop); scroller.addEventListener('pointerleave', drop); }
+	const viewKey = mkey + ':' + (at ? at.r + ',' + at.c : 'start') + ':' + (MAPFOLD ? 1 : 0) + ':' + (portrait ? 1 : 0);
 	queueMicrotask(() => {
 		if (!map.isConnected) return;
+		// (where the map stands: as you left it while you are at the same stop; after a step it glides on to keep you near the foot)
+		const want = followTop();
+		if (MAPVIEW.key === viewKey && MAPVIEW.top != null) scroller.scrollTop = MAPVIEW.top;
+		else if (MAPVIEW.mkey === mkey && MAPVIEW.top != null && stepped && !STILL()) { scroller.scrollTop = MAPVIEW.top; MAPVIEW.follows++; glide(want); }
+		else { scroller.scrollTop = want; MAPVIEW.follows++; }
+		MAPVIEW.key = viewKey; MAPVIEW.mkey = mkey; MAPVIEW.top = scroller.scrollTop; MAPVIEW.rows = F.vis; MAPVIEW.stop = F.ns;
+		frame();
 		const nodes = rows.flat().map((nd) => { const p = pos(nd.r, nd.c); return { r: nd.r, c: nd.c, type: nd.type, px: p.x / 100, py: p.y / 100 }; });
 		const ix = new Map(nodes.map((nd, i) => [nd.r + ',' + nd.c, i])), edges = [];
 		for (const nd of rows.flat()) for (const c of nd.next) { const j = ix.get((nd.r + 1) + ',' + c); if (j != null) edges.push([ix.get(nd.r + ',' + nd.c), j]); }
@@ -1241,7 +1289,8 @@ function makePad() {
 	const stops = () => { const m = topModal(); return [...(m || stage).querySelectorAll('.btn, a')].filter((e) => (m || !e.closest('.modal-layer')) && shown(e)); };
 	const center = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 	const home = (list) => list.find((e) => e.matches('.b-continue, .b-pick, .ps-node.can, .b-hand, .b-take, .b-heal, .b-buy, .b-choose, .b-catch, .b-done, .b-rp-play, .b-menu, .b-new')) || list[0];
-	function setFocus(e) { focus = e || null; draw(); }
+	function setFocus(e) { focus = e || null; if (e && e.closest && e.closest('.ps-mapscroll') && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); draw(); }   // (a stop of the map that is off the screen is brought onto it)
+	addEventListener('scroll', () => draw(), true);   // (the ring stays on what it marks while the map scrolls)
 	function draw() {
 		if (!ringOn || !focus || !focus.isConnected) { ret.style.display = 'none'; return; }
 		const r = focus.getBoundingClientRect();
@@ -1332,6 +1381,7 @@ window.__pokespire = {
 	scenePixels: () => SCENE.pixels(),
 	// (M1: depth. stageDepth(false) draws every land flat; stageAt(t) sets the scene's clock and draws that moment; stagePoint(d) is where the ground d Pokemon-distances ahead is on the screen.)
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
+	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },
