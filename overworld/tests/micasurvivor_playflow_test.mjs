@@ -142,7 +142,7 @@ const SPANISH = /[¡¿ñáíóú]|\b(de|del|las|los|con|para|tipo|modo|monedas|p
 const errors = [];
 let browser;
 try {
-	browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+	browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });   // (the software renderer: a runner without a GPU still has WebGL; the gate failed on one that had none)
 	const device = async (o, vp = { width: 1280, height: 720 }) => {
 		const ctx = await browser.createBrowserContext();
 		const page = await ctx.newPage();
