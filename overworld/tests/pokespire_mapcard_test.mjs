@@ -96,7 +96,8 @@ try {
 			await page.keyboard.press('ArrowUp'); await sleep(120);
 			let k = await look(page), walked = [k.card && [k.card.r, k.card.c, k.card.by]];
 			A(k.card && k.card.by === 'ring' && k.card.go, `[${name}] the keys' ring on a stop shows its card`, k.card);
-			for (let i = 0; i < 10 && !(k.card && !k.card.go); i++) { await page.keyboard.press(k.card ? 'ArrowUp' : 'ArrowRight');   /* (from the first column ArrowUp may reach the strip's buttons: ArrowRight comes back to the stops) */ await sleep(120); k = await look(page); walked.push(k.card && [k.card.r, k.card.c, k.card.go]); }
+			const stuck = new Set();   // (stops from which ArrowUp left the stops: go along the row first)
+			for (let i = 0; i < 14 && !(k.card && !k.card.go); i++) { const here = k.card && k.card.r + ',' + k.card.c, key = !k.card || stuck.has(here) ? 'ArrowRight' : 'ArrowUp', was = here; await page.keyboard.press(key); if (key === 'ArrowUp') stuck.add(was);   /* (from the first column ArrowUp may reach the strip's buttons: ArrowRight comes back to the stops) */ await sleep(120); k = await look(page); walked.push(k.card && [k.card.r, k.card.c, k.card.go]); }
 			A(k.card && !k.card.go && k.card.r >= 1 && k.card.by === 'ring', `[${name}] ArrowUp moves the ring to a stop further on, and its card follows`, walked);
 			await page.keyboard.press('Enter'); await sleep(200);
 			const k2 = await look(page);

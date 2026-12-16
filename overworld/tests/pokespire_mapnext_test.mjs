@@ -74,7 +74,7 @@ try {
 		A(ahead.length > 15 && ahead.every((n) => !n.ring && /saturate/.test(n.filter) && /brightness/.test(n.filter)), `[${name}] the ${ahead.length} stops further on are quiet, with no ring`, ahead.filter((n) => n.ring || !/saturate/.test(n.filter)).length);
 		if (name === 'portrait') A(can.every((n) => n.box.w >= plain.box.w - 0.5), `[${name}] (its columns have no room for a larger stop: the same size, never smaller)`, [can[0].box.w, plain.box.w]);
 		else A(can.every((n) => n.box.w > plain.box.w * 1.06), `[${name}] and it is larger than the others (${Math.round(can[0].box.w)} to ${Math.round(plain.box.w)} px)`, [can[0].box.w, plain.box.w]);
-		A(!/beside/.test(a.wcls) && a.walker && a.walker.b <= a.sr.b, `[${name}] before the first step your Pokemon waits under the first row`, [a.wcls, a.walker]);
+		A(!/beside/.test(a.wcls) && a.walker && a.walker.b <= a.sr.b, `[${name}] before the first step your Pokemon waits by the first row, beside no stop yet`, [a.wcls, a.walker]);
 		await shot('1_open');
 
 		// ================================================= YOU, BESIDE YOUR STOP

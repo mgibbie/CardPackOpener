@@ -513,8 +513,14 @@ const WALKED = [];   // (the last roads walked: 'r,c>r,c'; the tests read it)
 // P8: the map is the whole stage. Its land runs to the edges; the top bar, the chapter's plates, the key and the log
 // float on it. The nodes stand in the part of it that nothing floats over (in hundredths of the stage): the plates
 // can be folded away, and then the nodes take the room they leave.
-let MAPFOLD = (() => { try { return localStorage.getItem('pokespire_mapfold') === '1'; } catch { return false; } })();
-const mapBoxOf = (tall, folded) => (tall ? { x0: 14.5, x1: 98, y0: 26.5, y1: folded ? 86 : 66 } : { x0: 9, x1: folded ? 98 : 76, y0: 14.5, y1: 84.5 });   // (the left of it: the strip that shows the whole map)
+let MAPFOLD = (() => {
+	// (stage 6 of the map plan: with no choice made, the plates begin folded on an upright phone, where they lay over half the map)
+	const phone = () => { try { return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth * 1.1; } catch { return false; } };
+	try { const k = localStorage.getItem('pokespire_mapfold'); return k === '1' || (k == null && phone()); } catch { return false; }
+})();
+let MAPKIND = null;   // (the kind of stop the key is pointing out: { key, kind } | null)
+const COARSE = () => { try { return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; } catch { return false; } };   // (a finger, not a mouse)
+const mapBoxOf = (tall, folded, finger = false) => (tall ? { x0: 14.5, x1: 98, y0: 26.5, y1: folded ? 78 : 57 } : { x0: 9, x1: folded ? 98 : 76, y0: 14.5, y1: finger ? 81 : 84.5 });   // (a phone on its side: the key's buttons are taller, for a finger)   // (the left of it: the strip that shows the whole map)
 /** THE MAP SCROLLS (Plans/POKESPIRE_MAP_PLAN.md, stage 1; owner, 2026-12-16: "Scroll, follows you"). All 16 rows used to be
  *  squeezed onto one screen: the stops stood on each other and were 20 px under a finger. Now a stop is at least 44 px on
  *  the device, as many rows are shown as fit at that size, and the map is as tall as it needs: it scrolls to keep you
@@ -577,7 +583,7 @@ const mapFitOf = (B, n) => {
 	const s = stage.offsetWidth ? stage.getBoundingClientRect().width / stage.offsetWidth : 1;
 	const ns = Math.round(Math.max(56, Math.min(104, 44 / (s || 1))));   // (the stop's side on the stage, for 44 px on the device)
 	const boxH = ((B.y1 - B.y0) / 100) * (stage.offsetHeight || 900);
-	const vis = Math.max(3, Math.min(n, Math.floor(boxH / (ns * 1.5))));
+	const vis = Math.max(3, Math.min(n, Math.floor(boxH / (ns * 1.45))));
 	const pitch = (B.y1 - B.y0) / vis, tall = B.y0 + n * pitch + (100 - B.y1);   // (a row, and the whole map, in hundredths of the stage's height)
 	return { ns, vis, pitch, tall };
 };
@@ -585,7 +591,7 @@ function mapScreen(main, v, L) {
 	const rows = v.map || [], th = themeOf(v), stop = stopOf(v);
 	const wrap = h('div', 'ps-mapwrap');
 	const map = h('div', 'ps-map');
-	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD);
+	const n = rows.length, W = 7, B = mapBoxOf(portrait, MAPFOLD, COARSE());
 	map.dataset.box = [B.x0, B.x1, B.y0, B.y1].join(' ');
 	const F = mapFitOf(B, n);
 	map.style.setProperty('--mh', F.tall + '%'); wrap.style.setProperty('--ns', F.ns + 'px'); wrap.style.setProperty('--ws', Math.round(F.ns * 0.8) + 'px'); wrap.style.setProperty('--nc', Math.round(Math.max(F.ns, Math.min(F.ns * 1.12, (((B.x1 - B.x0) / 100) * (stage.offsetWidth || 1400)) / W - 8))) + 'px');   // (a stop you can go to is larger, as far as its column has room) map.style.setProperty('--ni', 16 * Math.max(2, Math.floor((F.ns * 0.66) / 16)) + 'px');   // (its icon: a whole multiple of its 16 pixels)
@@ -636,8 +642,10 @@ function mapScreen(main, v, L) {
 	// (your lead Pokémon stands where you are: the game's own sprite of it, as on the team bar; before the first step it waits below the map)
 	const lead = (v.team || []).find((m) => m.hp > 0) || (v.team || [])[0];
 	if (lead) {
-		const here = at ? pos(at.r, at.c) : { x: (B.x0 + B.x1) / 2, y: pos(-0.38, 0).y }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
-		const w = h('div', 'ps-walker' + (stepped ? ' walking' : '') + (at ? ' beside' + (at.c === 0 ? ' right' : '') : ''), img(lead.species, false, 'ps-walkspr'));   // (beside its stop, not on it: at its left, or at its right in the first column)
+		// (before the first step it waits in the first row, in a column no stop stands in: the nearest to the middle)
+		const free = [3, 2, 4, 1, 5, 0, 6].find((c) => !(rows[0] || []).some((nd) => nd.c === c));
+		const here = at ? pos(at.r, at.c) : free != null ? pos(0, free) : { x: (B.x0 + B.x1) / 2, y: pos(-0.8, 0).y }, was = cameFrom ? pos(cameFrom.r, cameFrom.c) : null;
+		const w = h('div', 'ps-walker' + (stepped ? ' walking' : '') + (at ? ' beside' + (at.c === 0 ? ' right' : '') : ' waiting'), img(lead.species, false, 'ps-walkspr'));   // (beside its stop, not on it: at its left, or at its right in the first column)
 		w.dataset.species = lead.species; w.setAttribute('aria-hidden', 'true');
 		w.style.left = (was ? was.x : here.x) + '%'; w.style.top = (was ? was.y : here.y) + '%';
 		map.appendChild(w);
@@ -679,8 +687,10 @@ function mapScreen(main, v, L) {
 		const above = bot + 16 + hh > SH - 8, plates = wrap.querySelector('.ps-mapside:not(.folded)');
 		if (above && !portrait && plates) { const pr = plates.getBoundingClientRect(); card.classList.add('docked'); card.style.width = Math.round(pr.width / k) + 'px'; card.style.left = Math.round((pr.left - sr.left) / k) + 'px'; card.style.top = Math.round(Math.max(8, Math.min(SH - card.offsetHeight - 8, (pr.top - sr.top) / k))) + 'px'; return; }
 		card.style.left = Math.round(Math.max(8, Math.min(SW - w - 8, x - w / 2))) + 'px';
-		card.style.top = Math.round(above ? top - 16 - hh : Math.min(SH - hh - 8, bot + 16)) + 'px';
-		card.classList.toggle('under', !above);
+		// (no room under and no plates to stand on: at the head of the map's window, over the rows furthest from you, so
+		//  that the stops beside and just ahead of the one pointed at can still be read and pressed)
+		card.style.top = Math.round(above ? floor + 8 : Math.min(SH - hh - 8, bot + 16)) + 'px';
+		card.classList.toggle('under', !above); card.classList.toggle('pinned', above);
 	};
 	showStop = (nd, by) => {
 		const I = INFO.get(nd.r + ',' + nd.c); if (!I) return;
@@ -755,7 +765,26 @@ function mapScreen(main, v, L) {
 	else side.appendChild(h('div', 'ps-sidebody', `<div class="ps-motto muted">${esc(v.region.name)}: ${esc(th.motto)}</div>${storyHTML(v)}${regionMapSVG(v)}${foe}`));
 	wrap.appendChild(side);
 	main.appendChild(wrap);
-	main.appendChild(h('div', 'ps-legend muted', Object.entries(NODE).filter(([k]) => rows.flat().some((nd) => nd.type === k)).map(([k, nm]) => `<span class="ps-lg">${nodeIcon(k)} ${nm}</span>`).join(' · ')));
+	// (stage 6 of the map plan: the key's names can be pressed. A kind pressed is pointed out on the map and on the strip,
+	//  with what it gives and how many there are; pressed again, or another, it is let go.)
+	const note = h('div', 'ps-kindnote'); note.hidden = true; note.setAttribute('role', 'status');
+	const legend = h('div', 'ps-legend' + (COARSE() ? ' finger' : ''));
+	const showKind = (kind) => {
+		MAPKIND = kind ? { key: mkey, kind } : null;
+		if (kind) map.dataset.kind = kind; else delete map.dataset.kind;
+		for (const b of map.querySelectorAll('.ps-node')) b.classList.toggle('kind', !!kind && b.classList.contains('t-' + kind));
+		for (const d of wrap.querySelectorAll('.ps-minidot')) d.classList.toggle('kind', !!kind && d.classList.contains('t-' + kind));
+		for (const b of legend.querySelectorAll('.ps-lg')) { const on = b.dataset.kind === kind; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+		if (!kind) { note.hidden = true; return; }
+		const all = rows.flat().filter((nd) => nd.type === kind), ahead = all.filter((nd) => nd.r >= nextRow).length;
+		note.innerHTML = `${nodeIcon(kind)}<span><b>${esc(NODE[kind])}</b> · ${all.length} on this map, ${ahead} still ahead. ${esc(STOP_TEXT[kind] || '')}</span>`;
+		note.dataset.kind = kind; note.dataset.all = all.length; note.dataset.ahead = ahead;
+		note.hidden = false;
+	};
+	for (const [k, nm] of Object.entries(NODE).filter(([k0]) => rows.flat().some((nd) => nd.type === k0))) { const b = btn(`${nodeIcon(k)} ${nm}`, 'grey ps-lg b-kind-' + k, () => showKind(MAPKIND && MAPKIND.kind === k ? null : k), { title: 'Point out every ' + nm + ' on the map' }); b.dataset.kind = k; b.setAttribute('aria-pressed', 'false'); legend.appendChild(b); }
+	main.appendChild(note);
+	main.appendChild(legend);
+	if (MAPKIND && MAPKIND.key === mkey) showKind(MAPKIND.kind); else MAPKIND = null;
 	// (S6, the Fast Ball: the stops no path leads to are marked, and how many times it is still good for is said)
 	if (v.wings > 0 && v.pos && rows[nextRow]) main.appendChild(h('div', 'ps-flynote', `${itemIcon('fastball', 'key')} Fast Ball: you may go to any stop of the next row, off the path too (<b>${v.wings}</b> left). Those stops are marked blue.`));
 }
@@ -1509,6 +1538,7 @@ window.__pokespire = {
 	stageDepth: (on) => SCENE.setDepth(on), stageLight: (on) => SCENE.setLight(on), stageFx: (o) => SCENE.setFx(o), stageAt: (t) => { SCENE.t = t; SCENE.draw(); return SCENE.stats(); }, stageHold: (along) => { SCENE.hold = along; SCENE.draw(); return SCENE.stats(); }, stagePoint: (d) => SCENE.groundPoint(d),   // (this frame's picture, whichever canvas it is on: { w, h, data })
 	routeThrough: (nd) => (V && V.map ? routeThrough(V.map, V.pos, nd) : null),
 	stopCard: () => { const c = document.querySelector('.ps-stopcard'); return c && !c.hidden ? { r: +c.dataset.r, c: +c.dataset.c, type: c.dataset.type, text: c.textContent, go: !!c.querySelector('.b-stopgo'), away: c.classList.contains('away'), by: MAPSEL && MAPSEL.by, route: (MAPSEL && MAPSEL.route) || 0, way: Object.fromEntries([...c.querySelectorAll('.ps-waykind')].map((e) => [e.dataset.kind, [+e.dataset.lo, +e.dataset.hi]])) } : null; }, stopCards: () => STOPCARDS.slice(),
+	mapKind: () => { const nt = document.querySelector('.ps-kindnote'); return MAPKIND && nt && !nt.hidden ? { kind: MAPKIND.kind, all: +nt.dataset.all, ahead: +nt.dataset.ahead, text: nt.textContent, nodes: document.querySelectorAll('.ps-mapscroll .ps-node.kind').length, dots: document.querySelectorAll('.ps-minidot.kind').length } : null; },
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)

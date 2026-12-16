@@ -43,6 +43,7 @@ try {
 	for (const [name, vp, how] of VIEWPORTS) {
 		const ctx = await browser.createBrowserContext();
 		const page = await ctx.newPage();
+		await page.evaluateOnNewDocument(() => { try { if (localStorage.getItem('pokespire_mapfold') == null) localStorage.setItem('pokespire_mapfold', '0'); } catch { /* none */ } });   // (map plan, stage 6: an upright phone begins with the plates folded; this suite reads them open)
 		await page.setViewport(vp);
 		const errors = [];
 		page.on('pageerror', (e) => errors.push(e.message));
@@ -194,6 +195,7 @@ try {
 	{
 		const ctx = await browser.createBrowserContext();
 		const page = await ctx.newPage();
+		await page.evaluateOnNewDocument(() => { try { if (localStorage.getItem('pokespire_mapfold') == null) localStorage.setItem('pokespire_mapfold', '0'); } catch { /* none */ } });   // (map plan, stage 6: an upright phone begins with the plates folded; this suite reads them open)
 		await page.setViewport({ width: 1400, height: 900 });
 		const errors = [];
 		page.on('pageerror', (e) => errors.push(e.message));
