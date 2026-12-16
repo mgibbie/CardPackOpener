@@ -607,3 +607,21 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     the better player; whether a person can win it is not known.
   - **The menu was looked at** (desktop and phone) with a level opened by a test hook. A signed-in account opening a
     level by really winning a run was tested on the server and in the engine, not end to end in a browser.
+
+- **Polish after S7: the new screens, looked at** (2026-12-16, owner: "Continue to polish this up";
+  `pokespire_polish_test.mjs`, 63 checks on a desktop, a phone upright and a phone on its side). No rules changed, so
+  there is no new rules number. What S6 and S7 added had been tested in the engine and never stood on the page:
+  - **A Mart's "Forget a card" and "Leave" were behind the log** on a wide screen (only a sliver could be clicked).
+    The cards have a shelf and the goods the next; a good is a flat plate there (its icon beside its name).
+  - **After a Gym the cards and "You won!" were pushed off the top** by the three key items. They stand beside the
+    cards on a wide screen.
+  - **Every key item added an icon to the top bar**: sixty made it 350px tall, over the map. It shows 7 and "+53";
+    Relics lists all. Money and icons share a line, Bag and Relics share a line, so the bar is shorter everywhere.
+  - **On the map the road's plate covered the Relics button.** The shorter bar ends above the plate.
+  - **A treasure said "You won!".** It says "Treasure!" and what it held.
+  - **A finger could not read what a key item or an item does** before taking it (it was a tooltip): it is written
+    on the button. The Shoal Shell's button says how much max HP.
+  - Looked at and found right: the Center's train and search buttons, hidden intents, the "Next:" line, the stranger,
+    the level in the top bar.
+  - **Still not looked at:** a signed-in account opening a level by really winning (server and engine tested, not a
+    browser end to end); the Fast Ball's "any stop of the next row" after the first step.

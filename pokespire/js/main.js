@@ -279,6 +279,7 @@ function render(v, L) {
 	prevPhase = v.phase;
 }
 
+const RELICS_SHOWN = 8;
 function hud(v, L) {
 	const top = h('div', 'ps-hud');
 	const where = v.phase === 'starter' ? 'Choose your first Pokémon' : v.phase === 'won' ? 'Champion!' : v.phase === 'lost' ? 'Run over' : (v.map && v.region ? (v.act + 1 >= (v.acts || 4) ? 'The Pokémon League' : `Map ${v.act + 1} of ${(v.acts || 4) - 1} · to ${esc(v.region.towns[v.act] || '')}`) : '');
@@ -292,10 +293,13 @@ function hud(v, L) {
 	}
 	top.appendChild(team);
 	const right = h('div', 'ps-purse');
-	right.innerHTML = `<div class="money" data-to="$${v.money || 0}">$${v.money || 0}</div><div class="ps-relics">${(() => { let b = 0; return (v.relics || []).map((r) => `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span>`).join(''); })()}</div>`;
+	// (a run can hold dozens of key items: the bar shows 8 of them at most, the newest ones, and how many more there are. "Relics" lists them all.)
+	right.innerHTML = `<div class="ps-pursetop"><div class="ps-relics">${(() => { const all = v.relics || [], cut = all.length > RELICS_SHOWN ? all.length - (RELICS_SHOWN - 1) : 0; let b = 0; return (cut ? `<span class="ps-relicmore" title="${cut} more: press Relics">+${cut}</span>` : '') + all.map((r, i) => { const art = r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key'); return i < cut ? '' : `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${art}</span>`; }).join(''); })()}</div><div class="money" data-to="$${v.money || 0}">$${v.money || 0}</div></div>`;
 	{ const m = right.querySelector('.money'), to = v.money || 0; if (m) tickNumber(m, prevMoney != null && prevMoney.run === (v.seed || v.region.name) ? prevMoney.n : null, to, (n) => '$' + n); prevMoney = { run: v.seed || v.region.name, n: to }; }
-	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') right.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
-	if (v.relics && v.relics.length) right.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	const pb = h('div', 'ps-pursebtns');
+	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') pb.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
+	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	if (pb.children.length) right.appendChild(pb);
 	top.appendChild(right);
 	return top;
 }
@@ -922,23 +926,29 @@ function playCard(u, c, plays) {
 }
 
 // ---- after a fight / treasure
+/** "2 " when the run's key items say how much max HP the cards are given up for (the view carries their words, not their numbers). */
+function hpForCards(v) { let n = 0; for (const r of v.relics || []) { const k = KEY.get(r.id); if (k && k.run && k.run.hpForCard) n += k.run.hpForCard; } return n ? n + ' ' : ''; }
 function rewardScreen(main, v, L) {
 	const rw = (v.pending && v.pending.reward) || {};
-	main.appendChild(h('div', 'ps-head', rw.money ? `You won! <span class="money">+$${rw.money}</span>` : 'Treasure!'));
+	const here = v.pos && v.map && v.map[v.pos.r] ? v.map[v.pos.r].find((n) => n.c === v.pos.c) : null, chest = !!(here && here.type === 'treasure');
+	main.appendChild(h('div', 'ps-head', chest || !rw.money ? `Treasure!${rw.money ? ` <span class="money">+$${rw.money}</span>` : ''}` : `You won! <span class="money">+$${rw.money}</span>`));
+	// (after a Gym there are cards AND three key items: on a wide screen they stand side by side, or the cards are pushed off the top)
+	const cols = rw.boss && rw.boss.length && !rw.tookBoss ? h('div', 'ps-rewardcols') : null, left = cols ? h('div', 'ps-rewardcol') : main, rightCol = cols ? h('div', 'ps-rewardcol') : main;
+	if (cols) { main.appendChild(cols); if (rw.cards && rw.cards.length && !rw.took) cols.appendChild(left); cols.appendChild(rightCol); }
 	if (rw.cards && rw.cards.length && !rw.took) {
-		main.appendChild(h('div', 'ps-sub', rw.catch && rw.catch.length ? 'Take a card, or catch the wild Pokémon instead:' : 'Take a card:'));
+		left.appendChild(h('div', 'ps-sub', rw.catch && rw.catch.length ? 'Take a card, or catch the wild Pokémon instead:' : 'Take a card:'));
 		const row = h('div', 'ps-offer');
 		rw.cards.forEach((c, i) => row.appendChild(cardBtn(c.id, () => act({ t: 'take', i }), { disabled: !has(L, { t: 'take', i }), foot: 'for ' + esc((v.team[c.m] || {}).name || ''), cls: 'b-take' })));
-		main.appendChild(row);
+		left.appendChild(row);
 		// (S6: with the key item for it, the cards may be given up for max HP)
-		if (has(L, { t: 'hpForCard' })) main.appendChild(btn('Give up the cards: each Pokémon gains max HP instead', 'blue wide b-hpforcard', () => act({ t: 'hpForCard' })));
+		if (has(L, { t: 'hpForCard' })) left.appendChild(btn(`Give up the cards: each Pokémon gains ${hpForCards(v)}max HP instead`, 'blue b-hpforcard', () => act({ t: 'hpForCard' })));
 	}
 	const acts = h('div', 'ps-acts');
 	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
-	if (rw.item && !rw.tookItem) acts.appendChild(btn(`${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}`, 'orange b-takeitem', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
+	if (rw.item && !rw.tookItem) acts.appendChild(btn(`<span>${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}</span><span class="ps-does">${esc(itemText(rw.item))}</span>`, 'orange b-takeitem ps-withtext', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
 	// (S6: after a Gym, one of three boss key items)
-	if (rw.boss && rw.boss.length && !rw.tookBoss) { main.appendChild(h('div', 'ps-sub', 'Take one of these key items:')); const row = h('div', 'ps-acts col ps-bosskeys'); rw.boss.forEach((id, i) => row.appendChild(btn(`${itemIcon(id, 'key')} ${esc(itemName(id))}: <span class="muted">${esc(itemText(id))}</span>`, 'purple wide b-takeboss', () => act({ t: 'takeBoss', i }), { title: itemText(id), disabled: !has(L, { t: 'takeBoss', i }) }))); main.appendChild(row); }
-	if (rw.key && !rw.tookKey) acts.appendChild(btn(`${itemIcon(rw.key, 'key')} Take the ${esc(itemName(rw.key))}`, 'purple b-takekey', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
+	if (rw.boss && rw.boss.length && !rw.tookBoss) { rightCol.appendChild(h('div', 'ps-sub', 'Take one of these key items:')); const row = h('div', 'ps-acts col ps-bosskeys'); rw.boss.forEach((id, i) => row.appendChild(btn(`${itemIcon(id, 'key')} ${esc(itemName(id))}: <span class="ps-does">${esc(itemText(id))}</span>`, 'purple wide b-takeboss', () => act({ t: 'takeBoss', i }), { title: itemText(id), disabled: !has(L, { t: 'takeBoss', i }) }))); rightCol.appendChild(row); }
+	if (rw.key && !rw.tookKey) acts.appendChild(btn(`<span>${itemIcon(rw.key, 'key')} Take the ${esc(itemName(rw.key))}</span><span class="ps-does">${esc(itemText(rw.key))}</span>`, 'purple b-takekey ps-withtext', () => act({ t: 'takeKey' }), { title: itemText(rw.key), disabled: !has(L, { t: 'takeKey' }) }));
 	acts.appendChild(btn(rw.took || !(rw.cards || []).length ? 'Continue' : 'Skip', 'blue big b-done', () => act({ t: 'done' }), { disabled: !has(L, { t: 'done' }) }));
 	main.appendChild(acts);
 }
@@ -975,14 +985,16 @@ const UPGRADED = [];   // (the last cards upgraded on this page: { m, id }; the 
 function shopScreen(main, v, L) {
 	const sh = (v.pending && v.pending.shop) || { stock: [] };
 	main.appendChild(h('div', 'ps-head', `${nodeIcon('shop')} Poké Mart <span class="money">$${v.money}</span>`));
-	const row = h('div', 'ps-offer ps-shop');
+	// (a wide screen: the cards on one shelf, the goods on the next, or the two buttons end up behind the log. An upright phone wraps them as one shelf.)
+	const row = h('div', 'ps-offer ps-shop'), goods = stage.classList.contains('portrait') ? row : h('div', 'ps-offer ps-shop ps-goods');
 	sh.stock.forEach((x, i) => {
 		const can = has(L, { t: 'buy', i });
 		if (x.kind === 'card') row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: x.sold ? 'sold' : `<span class="money">$${x.price}</span> · for ${esc((v.team[x.m] || {}).name || '')}` }));
 		// (P6: an item or a key item for sale is a pixel plate: its own icon large, its name, what it does, and a price tag)
-		else row.appendChild(btn(`<div class="ps-gicon">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')}</div><div class="ps-iname">${esc(itemName(x.id))}</div><div class="ps-gkind">${x.kind === 'key' ? 'Key item' : 'Held item'}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div class="ps-gtag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn k-' + (x.kind === 'key' ? 'key purple' : 'held orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
+		else goods.appendChild(btn(`<div class="ps-gicon">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')}</div><div class="ps-iname">${esc(itemName(x.id))}</div><div class="ps-gkind">${x.kind === 'key' ? 'Key item' : 'Held item'}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div class="ps-gtag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn k-' + (x.kind === 'key' ? 'key purple' : 'held orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
 	});
-	main.appendChild(row);
+	if (row.children.length) main.appendChild(row);
+	if (goods !== row && goods.children.length) main.appendChild(goods);
 	const acts = h('div', 'ps-acts');
 	acts.appendChild(btn(`Forget a card ($${sh.removePrice != null ? sh.removePrice : 75})`, 'orange b-remove-open', () => pickCard('Forget a card', L, 'remove', (a) => act(a)), { disabled: !(L || []).some((a) => a.t === 'remove') }));
 	acts.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
