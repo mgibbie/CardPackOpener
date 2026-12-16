@@ -56,7 +56,9 @@ try {
 		const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${name}_${n}.png`) }); };
 		const ready = () => waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);
 		const view = () => page.evaluate(() => window.__pokespire.view());
-		const phase = async () => ((await view()) || {}).phase || 'menu';
+		// (the screen the PLAYER is on: a press changes the run at once, and the screen a quarter of a second later, once the bars
+		//  have closed over the old one. Until the stage shows the new screen, this says 'changing'.)
+		const phase = () => page.evaluate(() => { const P = window.__pokespire, v = P.view(), ph = (v || {}).phase || 'menu'; return (P.closing && P.closing()) || (P.outro && P.outro()) || document.getElementById('stage').dataset.phase !== ph ? 'changing' : ph; });
 		const frames = (n) => page.evaluate((k) => new Promise((res) => { const f = () => (k-- > 0 ? requestAnimationFrame(f) : res()); f(); }), n);
 		// (site/gamepad.js: the owner's Nintendo layout, the RIGHT face button confirms)
 		const PAD = { confirm: 1, cancel: 0, context: 2, secondary: 3, prev: 4, next: 5, select: 8, menu: 9, up: 12, down: 13, left: 14, right: 15 };

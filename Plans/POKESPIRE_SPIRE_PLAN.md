@@ -625,3 +625,31 @@ differently: the runs recorded under rules 2, 3 and 4 play to the same end, and 
     the level in the top bar.
   - **Still not looked at:** a signed-in account opening a level by really winning (server and engine tested, not a
     browser end to end); the Fast Ball's "any stop of the next row" after the first step.
+
+- **The owner's three notes on a fight, and the four things not yet looked at** (2026-12-16;
+  `pokespire_fightfeel_test.mjs` 103 checks, `pokespire_levelopen_e2e_test.mjs` 26, `pokespire_polish_test.mjs` now 87).
+  No rules changed.
+  - **"I can't really tell what cards my opponents are playing."** The enemies' whole turn lands in one frame, and all
+    that showed was a name on a chip. Now the card each enemy has just played stands over it for about two seconds
+    (the real card face, "X played"); what it played last stays written on its plate ("Played: …", which opens the
+    card); and an intent can be pressed to read the whole card before it is played.
+  - **"I need to be able to use my mons in whatever order."** The engine never had an order: any of your Pokemon could
+    always play any card. The PAGE showed one hand, switched by a small "Hand" button on a plate. Now there is a tab for
+    each of your Pokemon by the hand (its energy and how many cards it can play), pressing a Pokemon opens its hand,
+    and when the open hand has nothing left to play the next Pokemon that can play opens by itself (it can still be
+    opened again to look).
+  - **"When my enemy faints the transition … is very abrupt. Add polish to all of the scene transitions."** The last
+    blow was never drawn: the page went from the frame before it straight to the reward. Now the fight's last moment
+    stays up for about a second (the blow, the faint, "Victory!" / "Your team fainted…"; the hand sinks away) and any
+    press skips it. And at every change of screen the 8 bars CLOSE over the screen that is leaving (a quarter of a
+    second) before they open on the new one; it used to cut to black. On Lighter and Still graphics there is neither.
+    A test's own step (`__pokespire.act`) is drawn at once; `__pokespire.press` is a player's press.
+  - **A level opened by really winning, in a browser**: the real server over sqlite, a real account, a seed the server
+    issued, the run played to its last action by the better test player, the page resuming it and making the winning
+    move. The server pays, says level 1 is open, the page says so, the menu's picker appears, a run at level 1 carries
+    it, another device signed in has it, and another account does not.
+  - **The Fast Ball** worked but said nothing: the stops off the path are marked blue now and the map says what it
+    does and how many are left. **The Friend Ball's** second set of cards and **the Mart on an upright phone** were
+    looked at and are right.
+  - **Not done:** the enemies' cards are shown together (staggered a third of a second), not one enemy's turn at a
+    time; the engine plays the whole enemy turn as one step.
