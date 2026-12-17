@@ -54,7 +54,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
 - **Test:** every status the engine knows that the page can show has an entry, and so has every keyword found in any
   card's words; the panel by mouse, finger and keys; nothing covers the hand.
 
-### Stage 2. The new mechanics, drawn
+### Stage 2. The new mechanics, drawn (DONE 2026-12-17)
 - **The Doll:** a small stitched doll (an original sprite, by the pixel-art tool) on the ground in front of its
   Pokemon, with its own short HP bar. It arrives with a hop when first Stitched, grows a touch as it gains HP, jolts
   when it takes a hit, bursts into stuffing when it breaks, and leans forward when "your Doll deals" is played.

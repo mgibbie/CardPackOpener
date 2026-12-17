@@ -1916,10 +1916,11 @@ export function view(S) {
 	const unit = (u) => ({
 		uid: u.uid, side: u.side, name: u.name, species: u.species, types: u.types, hp: u.hp, maxHp: u.maxHp, block: u.block,
 		conds: Object.fromEntries(Object.entries(u.c).filter(([k, v]) => typeof v === 'number' && v !== 0 && !k.endsWith('Id'))),
+		...(u.c.doll > 0 ? { dollMax: Math.max(u.dollMax || 0, u.c.doll) } : {}),   // (polish 2, stage 2: the Doll's bar)
 		item: u.item && u.item.name, fainted: u.fainted, gone: u.gone, energy: u.energy, ability: u.ab[0] || null,
 		draw: u.draw.length, discard: u.discard.length, exhaust: u.exhaust.length,
 		charges: (u.charges || []).map((ch) => ({ t: ch.t, v: ch.v })), slots: u.slots == null ? SLOTS : u.slots, stance: u.stance || null,
-		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, k: x.k, cost: costOf(S, u, x), ...(CARD.get(x.id) && CARD.get(x.id).cost === 'X' && x.cc == null ? { x: true } : {}), ...(x.eth || x.ret || x.replay ? { marks: [x.eth && 'Ethereal', x.ret && 'Retain', x.replay && 'Played twice'].filter(Boolean) } : {}), why: S.phase !== 'player' ? 'not your turn' : S.pending ? 'pick a card first' : cantPlay(S, u, x) })) : undefined,
+		hand: u.side === 'you' ? u.hand.map((x, h) => ({ h, id: x.id, k: x.k, cost: costOf(S, u, x), ...(CARD.get(x.id) && CARD.get(x.id).cost === 'X' && x.cc == null ? { x: true } : {}), ...(x.eth || x.ret || x.replay ? { marks: [x.eth && 'Ethereal', x.ret && 'Retain', x.replay && 'Played twice'].filter(Boolean) } : {}), ...(x.bonus ? { bonus: x.bonus } : {}), ...(x.more ? { more: x.more } : {}),   /* (polish 2, stage 2: what the page draws on the card; the view only) */ why: S.phase !== 'player' ? 'not your turn' : S.pending ? 'pick a card first' : cantPlay(S, u, x) })) : undefined,
 		...(u.side === 'you' && hasMod(S, u, 'seeDraw') ? { next: u.draw.slice(0, 3).map((x) => x.id) } : {}),   // (S6: a key item that shows what is drawn next)
 		intent: u.intent ? (blind ? { id: null, was: u.intent.id, name: '???', kind: 'hidden', target: null, hidden: true, asleep: u.intent.asleep || u.c.sleep > 0, frozen: u.c.freeze > 0 } : intentView(S, u)) : null,
 	});

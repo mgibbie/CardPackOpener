@@ -306,6 +306,18 @@ function holdToExplain(el, fn) {
 	el.addEventListener('pointermove', (e) => { if (t && (Math.abs(e.movementX) > 6 || Math.abs(e.movementY) > 6)) stop(); });
 	el.addEventListener('click', (e) => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
+const DOLLFX = [];   // (what the Dolls last did; the tests read it)
+/** What is on a hand card is drawn on it: Ethereal (pale, see-through at its edge), Retain (a pin), played twice ("x2"), costs more
+ *  (its cost in the warning colour), and the Sacred Blade's damage as it stands, the Tempered part in its own colour. */
+function markCard(el, c) {
+	const card = CARD.get(c.id) || {}, m = c.marks || [];
+	if (card.ethereal || m.includes('Ethereal')) el.classList.add('m-eth');
+	if (card.retain || m.includes('Retain')) { el.classList.add('m-ret'); el.appendChild(h('i', 'ps-cmark pin', '')).title = 'Retain: it stays in your hand'; }
+	if (m.includes('Played twice')) { el.classList.add('m-x2'); el.appendChild(h('i', 'ps-cmark x2', 'x2')).title = 'It is played twice'; }
+	if (c.more > 0) el.classList.add('m-more');
+	const fx = (card.fx || []).find((f) => f.op === 'dmgBonus');
+	if (fx) { const b = c.bonus || 0; if (b > 0) el.classList.add('m-temper'); el.appendChild(h('i', 'ps-cmark blade', String(fx.n) + (b > 0 ? '<b>+' + b + '</b>' : ''))).title = 'Its damage now' + (b > 0 ? ': ' + fx.n + ', and ' + b + ' Tempered' : ''); }
+}
 const EXPLAINED = [];   // (what the panel last showed: { units, words }; the tests read it)
 /** The panel: what is on each Pokemon of the fight (or on one, `only`), and what the words on the cards in sight mean. */
 function explain(only) {
@@ -457,7 +469,10 @@ function tickNumber(el, from, to, fmt = (n) => String(n)) {
 	const step = () => { if (!el.isConnected) return; i++; el.textContent = fmt(i >= steps ? to : Math.round(from + ((to - from) * i) / steps)); if (i >= steps) el.classList.remove('ps-tick'); else setTimeout(step, 60); };
 	setTimeout(step, 60);
 }
-const hpBar = (hp, max) => `<div class="ps-hp${hp * 4 < max ? ' hp-low' : hp * 2 < max ? ' hp-mid' : ''}"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div><span>${Math.max(0, hp)}/${max}</span></div>`;
+// (polish 2, stage 2: `hex` puts a mark on the bar at the Hex number; at or under it the bar beats)
+const hpBar = (hp, max, hex = 0) => `<div class="ps-hp${hp * 4 < max ? ' hp-low' : hp * 2 < max ? ' hp-mid' : ''}${hex > 0 && hp > 0 && hp <= hex ? ' hexed' : ''}"><div class="ps-hpf" style="width:${Math.max(0, Math.min(100, (100 * hp) / Math.max(1, max)))}%"></div>${hex > 0 ? `<i class="ps-hexmark" style="left:${Math.max(0, Math.min(100, (100 * hex) / Math.max(1, max)))}%" title="Hex ${hex}"></i>` : ''}<span>${Math.max(0, hp)}/${max}</span></div>`;
+/** The Doll that stands by its Pokemon: a stitched doll with its own short bar. */
+const dollHTML = (u) => { const d = (u.conds && u.conds.doll) || 0; if (!(d > 0) || u.fainted || u.gone) return ''; const max = Math.max(u.dollMax || 0, d); return `<div class="ps-doll" data-hp="${d}" style="--grow:${Math.min(1.45, 1 + d / 50).toFixed(2)}" title="Doll ${d}: an enemy Attack that gets past Block hits it first"><img src="icons/doll.png" alt="" draggable="false"><div class="ps-dollhp"><i style="width:${Math.round((100 * d) / max)}%"></i><span>${d}</span></div></div>`; };
 
 function cardEl(id, opt = {}) {
 	const c = CARD.get(id) || { id, name: id, cost: '?', type: 'Normal', kind: 'skill', text: '' };
@@ -1161,13 +1176,13 @@ function combatScreen(main, v, L) {
 			intent = `<div class="ps-intent k-${esc(it.kind)}">${uiIcon(it.asleep ? 'sleep' : it.frozen ? 'ice' : it.kind === 'attack' ? 'sword' : 'spark')} ${esc(it.name)}${dmg ? ` <b class="ps-bad">${dmg}</b>` : ''}${tgt ? ` → ${esc(tgt.name)}` : ''}</div>`;
 		}
 		const energy = u.side === 'you' && !u.fainted ? orbsHTML(u.energy, was && was.units[u.uid] && !was.units[u.uid].fainted ? was.units[u.uid].energy : null) : '';
-		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${u.next && u.next.length ? `<div class="ps-unext muted">Next: ${u.next.map((id) => esc((CARD.get(id) || { name: id }).name)).join(', ')}</div>` : ''}${u.item ? `<div class="ps-uitem muted">${itemIcon(ITEM_ID_OF_NAME.get(u.item) || u.item)} ${esc(u.item)}</div>` : ''}</div>`
-			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div><div class="ps-shadow"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}</div>`;
+		e.innerHTML = `${intent}<div class="ps-plate"><div class="ps-uname">${esc(u.name)}</div><div class="ps-utypes">${(u.types || []).map(typeChip).join(' ')}</div>${hpBar(u.hp, u.maxHp, (u.conds && u.conds.hex) || 0)}<div class="ps-ustat">${u.block ? `<span class="ps-block">${uiIcon('shield')} ${u.block}</span>` : ''}${energy}</div><div class="ps-conds">${conds}</div>${!u.fainted && !u.gone && u.conds && u.conds.hex > 0 && u.hp > 0 && u.hp <= u.conds.hex ? '<div class="ps-hexline">Hex takes it at the end of its turn</div>' : ''}${u.next && u.next.length ? `<div class="ps-unext muted">Next: ${u.next.map((id) => esc((CARD.get(id) || { name: id }).name)).join(', ')}</div>` : ''}${u.item ? `<div class="ps-uitem muted">${itemIcon(ITEM_ID_OF_NAME.get(u.item) || u.item)} ${esc(u.item)}</div>` : ''}</div>`
+			+ `<div class="ps-mon"><div class="ps-platform" style="--pf:${platformOf(stop.land)}"></div><div class="ps-shadow"></div>${img(u.species, u.side === 'you', 'ps-uspr')}${worn.length ? statusHTML(u.conds) : ''}${dollHTML(u)}</div>`;
 		// what changed since the last frame: a hit (a flash, a shake and the number), a heal, new Block, fainting, a lunge
 		const p = was && was.units[u.uid];
 		if (p) {
 			const mon = e.querySelector('.ps-mon');
-			const acted = u.side === 'you' ? !step && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round : !u.fainted && (step ? step.by === u.uid && step.played : turned);
+			const acted = u.side === 'you' ? !step && !u.fainted && (u.energy < p.energy || (u.hand ? u.hand.length : 0) < p.hand) && C.round === was.round : !u.fainted && (step ? step.by === u.uid && step.played : turned);
 			const changed = JSON.stringify(u.conds || {}) !== p.conds;
 			// a status it did not have a frame ago: it settles on with a pop, and is heard
 			if (worn.length) { let had = {}; try { had = JSON.parse(p.conds) || {}; } catch (err) { /* none */ } const fresh = worn.find((k) => !(had[k] > 0)); if (fresh) { e.classList.add('fx-status'); fxSound('status', STATUS[fresh].type); } }
@@ -1195,8 +1210,15 @@ function combatScreen(main, v, L) {
 			}
 			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); fxSound('mend'); }
 			if (u.block > p.block) { e.classList.add('fx-block'); fxSound('block'); }
+			{	// (polish 2, stage 2: the Doll)
+				let had = {}; try { had = JSON.parse(p.conds) || {}; } catch (err) { /* none */ }
+				const d0 = had.doll || 0, d1 = (u.conds && u.conds.doll) || 0, dEl = e.querySelector('.ps-doll');
+				if (dEl) { if (!d0) dEl.classList.add('fx-in'); else if (d1 > d0) dEl.classList.add('fx-grow'); else if (d1 < d0) dEl.classList.add('fx-jolt'); if (acted && u.side === 'you' && played && played.doll) dEl.classList.add('fx-lean'); DOLLFX.push({ uid: u.uid, fx: [...dEl.classList].filter((c) => c.startsWith('fx-')).join(' ') }); }
+				else if (d0 > 0 && !u.fainted && !u.gone) { const gone = h('div', 'ps-doll gone', '<img src="icons/doll.png" alt="" draggable="false"><i class="ps-stuff s1"></i><i class="ps-stuff s2"></i><i class="ps-stuff s3"></i><i class="ps-stuff s4"></i>'); mon.appendChild(gone); setTimeout(() => gone.remove(), 900); DOLLFX.push({ uid: u.uid, fx: 'gone' }); }
+				if (DOLLFX.length > 30) DOLLFX.shift();
+			}
 			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }   // (it topples and lands in a puff of dust: motion.css)
-			if (u.side === 'you' && !step && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
+			if (u.side === 'you' && !step && !u.fainted && (u.energy < p.energy || (u.hand ? u.hand.length : 0) < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && (step ? step.by === u.uid && step.played : C.round > was.round && (!was.stepped || p.intent))) e.classList.add('fx-lunge');   // (after its own turn was shown, it does not lunge again)
 		} else if (!u.fainted) { e.classList.add('fx-enter'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }
 		if (u.side === 'you' && mine.length > 1 && !u.fainted && MODE === 'normal') {
@@ -1306,6 +1328,7 @@ function combatScreen(main, v, L) {
 				if (byFinger() && self && !self.classList.contains('picked')) { for (const o of hand.querySelectorAll('.ps-cardbtn.picked')) o.classList.remove('picked'); self.classList.add('picked'); PICKS.push(c.id); if (PICKS.length > 20) PICKS.shift(); return; } const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard();
 			 }, { cost: c.x ? 'X' : c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : c.marks ? esc(c.marks.join(' · ')) : '' });   // (spire 2, batch 5: what another card put on this one is written under it)
 			one.style.setProperty('--o', (hi - (n - 1) / 2).toFixed(2)); one.style.zIndex = String(hi + 1);
+			markCard(one, c);   // (polish 2, stage 2: what is on this card is drawn on it)
 			if (plays.length) one._drag = { u, c, plays };   // (S1: it can be dragged to its target)
 			hand.appendChild(one);
 		});
@@ -1652,6 +1675,7 @@ window.__pokespire = {
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
 	explained: () => EXPLAINED.slice(), explain: (uid) => explain(uid),   // (polish 2, stage 1)
 	engine: Run, record_: Rec, save: SV,
 };

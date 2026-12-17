@@ -185,3 +185,24 @@
 	.ps-dust, .ps-fxcanvas { display: none; }
 	.ps-arena .ps-unit.st-sleep .ps-uspr { transform: none; }
 }
+
+/* ---- polish round 2, stage 2: the Doll moves, the Hexed bar beats, a Tempered blade glints */
+@keyframes p2-doll-in { 0% { transform: translateY(-26px) scale(.4); opacity: 0; } 55% { transform: translateY(0) scale(calc(var(--grow, 1) * 1.15), calc(var(--grow, 1) * .85)); opacity: 1; } 75% { transform: translateY(-7px) scale(var(--grow, 1)); } 100% { transform: scale(var(--grow, 1)); } }
+@keyframes p2-doll-grow { 0%, 100% { transform: scale(var(--grow, 1)); } 45% { transform: scale(calc(var(--grow, 1) * 1.28)); } }
+@keyframes p2-doll-jolt { 0%, 100% { transform: scale(var(--grow, 1)); filter: none; } 15% { transform: translateX(calc(var(--away, 1) * 6px)) rotate(calc(var(--away, 1) * 14deg)) scale(var(--grow, 1)); filter: brightness(3); } 45% { transform: translateX(calc(var(--away, 1) * -3px)) rotate(calc(var(--away, 1) * -8deg)) scale(var(--grow, 1)); } }
+@keyframes p2-doll-lean { 0%, 100% { transform: scale(var(--grow, 1)); } 35% { transform: translateX(calc(var(--away, 1) * -12px)) rotate(calc(var(--away, 1) * -22deg)) scale(var(--grow, 1)); } }
+@keyframes p2-doll-gone { 0% { opacity: 1; transform: scale(1); filter: brightness(3); } 100% { opacity: 0; transform: scale(1.5, .3); } }
+@keyframes p2-stuff { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
+@keyframes p2-hexbeat { 0%, 100% { box-shadow: inset 0 0 0 2px #c77dff; } 50% { box-shadow: inset 0 0 0 2px #c77dff, 0 0 0 3px rgba(199, 125, 255, .7); } }
+@keyframes p2-glint { 0%, 70%, 100% { box-shadow: 0 0 0 2px #c9c9d6; } 80% { box-shadow: 0 0 0 2px #fff, 0 0 8px 3px #7fe3ff; } }
+@media (prefers-reduced-motion: no-preference) {
+	#stage .ps-doll.fx-in { animation: p2-doll-in .5s steps(8) both; }
+	#stage .ps-doll.fx-grow { animation: p2-doll-grow .4s steps(6); }
+	#stage .ps-doll.fx-jolt { animation: p2-doll-jolt .4s steps(6); }
+	#stage .ps-doll.fx-lean { animation: p2-doll-lean .45s steps(6); }
+	#stage .ps-doll.gone img { animation: p2-doll-gone .35s steps(5) both; }
+	#stage .ps-doll.gone .ps-stuff { animation: p2-stuff .7s steps(7) both; }
+	#stage .ps-stuff.s1 { --sx: -22px; --sy: -26px; } #stage .ps-stuff.s2 { --sx: 20px; --sy: -30px; } #stage .ps-stuff.s3 { --sx: -12px; --sy: -40px; } #stage .ps-stuff.s4 { --sx: 26px; --sy: -14px; }
+	#stage .ps-hp.hexed { animation: p2-hexbeat .9s steps(4) infinite; }
+	#stage .ps-cardbtn.m-temper .ps-cmark.blade { animation: p2-glint 2.4s steps(12) infinite; }
+}
