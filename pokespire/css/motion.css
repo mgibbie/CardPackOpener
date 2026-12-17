@@ -229,3 +229,13 @@
 	#stage .ps-relic.fx-work { animation: p2-keywork .6s steps(6); z-index: 2; }
 	#stage .ps-reveal { animation: p2-reveal .3s steps(5) both; }
 }
+
+/* ---- polish round 2, stage 6: something happens at an event's prop (sparks for a thing taken, steam for the spring, leaves for the grass) */
+@keyframes p2-evbit { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--ex), var(--ey)); } }
+@keyframes p2-evline { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+	.ps-evfx i { animation: p2-evbit .9s steps(9) both; }
+	.ps-evfx i:nth-child(1) { --ex: -26px; --ey: -34px; } .ps-evfx i:nth-child(2) { --ex: 24px; --ey: -40px; animation-delay: .08s; } .ps-evfx i:nth-child(3) { --ex: -8px; --ey: -56px; animation-delay: .16s; } .ps-evfx i:nth-child(4) { --ex: 34px; --ey: -18px; animation-delay: .24s; }
+	.ps-evfx.f-steam i { --ex: 0px; animation-duration: 1.1s; }
+	#stage .ps-evline { animation: p2-evline .25s steps(4) both; }
+}

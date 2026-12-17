@@ -103,7 +103,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	let two;
 	try { two = Rec.encode(R, a); } catch (e) { sfx.error(); return; }
 	const before = R.phase;
-	endOutro(); endClosing(); endSteps();
+	endOutro(); endClosing(); endSteps(); endEventScene();
 	// (the blow that ends a fight: the engine goes straight to what comes next, so the fight's last moment is worked out here, to be shown)
 	let last = null;
 	if (!instant && before === 'combat' && a.t === 'fight' && R.combat && V && V.combat && QUALITY.budget().wipes) { try { const S1 = fightAct(R.combat, a.a); if (S1.phase !== 'player') last = { ...V, combat: fightView(S1), how: S1.phase }; } catch (e) { last = null; } }
@@ -114,12 +114,14 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t !== 'end' && a.a.t !== 'flee' && R.combat && V && V.combat && !STILL()) { try { const fm = fightMoves(R.combat, a.a); made = fm.moves; worked = fm.fired; } catch (e) { made = null; worked = null; } }
 	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = (FM = fightMoves(R.combat, a.a)).frames.map((x, i, all) => ({ moves: FM.moves.filter((m) => m.f === i), fired: FM.fired.filter((m) => m.f === i), by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
 	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
+	// (polish 2, stage 6: an event's choice is followed by a short scene)
+	const evOpt = !instant && before === 'event' && a.t === 'choose' && V && V.pending && V.pending.options && QUALITY.budget().wipes ? V.pending.options[a.i] : null, evId = V && V.pending ? V.pending.event : null, log0 = R.log.length, logEnd = R.log[R.log.length - 1];
 	R = Run.actRun(R, a);
 	rec.acts += two;
 	if (R.phase === 'won' || R.phase === 'lost') finishRun();
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
-	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
+	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (evOpt && evOpt.do !== 'leave' && R.phase !== 'combat' && R.phase !== 'event' && R.phase !== 'won' && R.phase !== 'lost') showEventScene(evOpt, a.i, R.log.length >= log0 && R.log[log0 - 1] === logEnd ? R.log.slice(log0) : R.log.slice(-1), evId); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
 	if (steps && steps.length) showSteps(steps, then); else { then(); if (made && made.length && R && R.phase === 'combat' && before === 'combat') flyCards(made, a.a.u); if (worked && worked.length && R && R.phase === 'combat' && before === 'combat') flashKeys(worked); }
 }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (owner, 2026-12-16: "show the enemies' cards one at a time"). Each enemy in turn:
@@ -190,7 +192,8 @@ addEventListener('keydown', (e) => { if (e.repeat) return; if (endOutro(true)) r
 function draw() {
 	if (OUTRO) { clearTimeout(OUTRO); OUTRO = null; }
 	if (STEPS) { clearTimeout(STEPS.t); STEPS = null; }
-	endClosing(); stage.classList.remove('ps-outro', 'ps-foeturn', 'ko-beat');
+	if (EVSCENE) { clearTimeout(EVSCENE); EVSCENE = null; }
+	endClosing(); stage.classList.remove('ps-outro', 'ps-foeturn', 'ko-beat', 'ps-evdone');
 	V = R ? Run.viewRun(R) : null;
 	render(V, legalNow());
 	if (publisher && publisher.push) publisher.push();
@@ -1602,11 +1605,84 @@ function shopScreen(main, v, L) {
 	acts.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 	main.appendChild(acts);
 }
+// ------------------------------------------------------------------ polish 2, stage 6: EVENTS
+/** What a choice gives, as an icon: the key item or the item itself, a card (its type's colour), money, a heal, levels, a fight, a hurt. */
+function choiceIcon(o) {
+	const wrap = (kind, inner) => `<i class="ps-chicon k-${kind}" data-kind="${kind}" aria-hidden="true">${inner}</i>`;
+	if (o.do === 'key' && o.key) return wrap('key', itemIcon(o.key, 'key'));
+	if (o.do === 'items' && o.items && o.items.length) return wrap('item', itemIcon(o.items[0]) + (o.items.length > 1 ? '<b>x' + o.items.length + '</b>' : ''));
+	if (o.do === 'learn' && o.card && CARD.get(o.card)) return wrap('card', `<u style="background:${TYPE_COL[CARD.get(o.card).type] || '#aaa'}"></u>`);
+	if (o.do === 'money') return wrap('money', '<b>$</b>');
+	if (o.do === 'heal') return wrap('heal', nodeIcon('rest'));
+	if (o.do === 'levels') return wrap('levels', '<b>Lv+</b>');
+	if (o.do === 'fight') return wrap('fight', nodeIcon('fight'));
+	if (o.do === 'hurt') return wrap('hurt', '<b>-HP</b>');
+	return '';
+}
+/** AFTER A CHOICE, A SHORT SCENE, not a jump to the map: the choice taken stays lit, something happens at the prop, one line
+ *  says what happened, and what was gained flies to where it goes (a card or levels to the Pokemon, a key item to the bar, an item
+ *  to the Bag, money to the purse). Then the next screen. Any press skips it. The run itself has already moved on. */
+/** One line for what a choice did, in the game's own names. */
+function eventLine(o) {
+	const T = (V && V.team) || [], nm = (m) => (T[m] ? T[m].name : 'Your Pokémon'), lead = (T.find((m) => m.hp > 0) || T[0] || { name: 'Your Pokémon' }).name;
+	if (o.do === 'learn' && CARD.get(o.card)) return nm(o.m) + ' learned ' + CARD.get(o.card).name + '.';
+	if (o.do === 'levels') return nm(o.m) + ' gained ' + o.n + (o.n > 1 ? ' levels.' : ' level.');
+	if (o.do === 'items') return 'You got ' + (o.items || []).map((id) => 'a ' + itemName(id)).join(' and ') + '.' + (o.hurt ? ' ' + lead + ' lost ' + o.hurt + ' HP.' : '');
+	if (o.do === 'heal') return 'Your Pokémon rest: each heals ' + Math.round((o.pct || 0) * 100) + '%.';
+	if (o.do === 'hurt') return lead + ' lost ' + o.n + ' HP.';
+	if (o.do === 'money') return 'You got $' + o.n + '.';
+	if (o.do === 'key' && KEY.get(o.key)) return 'You got the ' + KEY.get(o.key).name + '.';
+	return '';
+}
+let EVSCENE = null;
+const EVSCENES = [];   // (the last ones: { event, do, i, line, flew: [{ what, to }], prop }; the tests read it)
+const EVSCENE_MS = 1700;
+function showEventScene(opt, i, lines, event) {
+	const done = { event, do: opt.do, i, line: '', flew: [], prop: false };
+	EVSCENES.push(done); if (EVSCENES.length > 20) EVSCENES.shift();
+	stage.classList.add('ps-evdone');
+	for (const b of stage.querySelectorAll('.b-choose')) { b.disabled = true; if (b.dataset.i === String(i)) b.classList.add('chosen'); }
+	// (one line says what happened: what the run's log gained, the last of it)
+	void lines; done.line = eventLine(opt);
+	if (done.line) { const el = h('div', 'ps-evline', esc(done.line)); el.setAttribute('role', 'status'); (stage.querySelector('.ps-acts') || stage).insertAdjacentElement('afterend', el); }
+	// (something happens at the prop: where the place layer drew it)
+	const cv = PLACE.canvas, pr = PLACE.place && PLACE.place.prop, st = stage.getBoundingClientRect();
+	let from = { x: st.left + st.width / 2, y: st.top + st.height * 0.45 };
+	if (cv && cv.isConnected && pr && cv.width) {
+		const r = cv.getBoundingClientRect(); from = { x: r.left + (pr.x / cv.width) * r.width, y: r.top + (pr.y / cv.height) * r.height };
+		const fx = h('div', 'ps-evfx f-' + (opt.do === 'heal' ? 'steam' : opt.do === 'hurt' ? 'rustle' : 'take'), '<i></i><i></i><i></i><i></i>'); fx.setAttribute('aria-hidden', 'true');
+		fx.style.left = from.x + 'px'; fx.style.top = from.y + 'px'; document.body.appendChild(fx); setTimeout(() => fx.remove(), 1200); done.prop = true;
+	}
+	// (what was gained flies to where it goes)
+	const tm = (m) => stage.querySelectorAll('.ps-team .ps-tm')[m] || stage.querySelector('.ps-tm');
+	const gains = [];
+	if (opt.do === 'key' && opt.key && KEY.get(opt.key)) gains.push({ what: KEY.get(opt.key).name, to: 'relics', el: stage.querySelector('.ps-relics') || stage.querySelector('.ps-purse') });
+	if (opt.do === 'items') for (const id of opt.items || []) gains.push({ what: itemName(id), to: 'bag', el: stage.querySelector('.b-bag') || stage.querySelector('.ps-purse') });
+	if (opt.do === 'money') gains.push({ what: '+$' + opt.n, to: 'purse', el: stage.querySelector('.ps-purse .money') });
+	if (opt.do === 'learn' && CARD.get(opt.card)) gains.push({ what: CARD.get(opt.card).name, to: 'team:' + opt.m, el: tm(opt.m) });
+	if (opt.do === 'levels') gains.push({ what: '+' + opt.n + (opt.n > 1 ? ' levels' : ' level'), to: 'team:' + opt.m, el: tm(opt.m) });
+	if (opt.do === 'heal') stage.querySelectorAll('.ps-team .ps-tm').forEach((el, m) => gains.push({ what: '+HP', to: 'team:' + m, el }));
+	if (opt.hurt || opt.do === 'hurt') gains.push({ what: '-' + (opt.hurt || opt.n) + ' HP', to: 'team:0', el: tm(0), warn: true });
+	const still = STILL() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+	gains.forEach((g, n) => {
+		done.flew.push({ what: g.what, to: g.to });
+		if (still || !g.el || !document.body.animate) return;
+		const r = g.el.getBoundingClientRect(), p1 = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+		const el = h('div', 'ps-flycard how-gain' + (g.warn ? ' warn' : ''), esc(g.what)); el.setAttribute('aria-hidden', 'true');
+		el.style.left = from.x + 'px'; el.style.top = from.y + 'px'; document.body.appendChild(el);
+		const an = el.animate([{ transform: 'translate(0, 0) scale(1)', opacity: 0 }, { transform: 'translate(0, -26px) scale(1.15)', opacity: 1, offset: 0.3 }, { transform: `translate(${p1.x - from.x}px, ${p1.y - from.y}px) scale(.6)`, opacity: 1 }], { duration: 800, delay: 150 + n * 130, easing: 'steps(14)', fill: 'both' });
+		const gone = () => el.remove(); an.onfinish = () => { g.el.classList.add('fx-got'); setTimeout(() => g.el.classList.remove('fx-got'), 400); gone(); }; an.oncancel = gone; setTimeout(gone, 2200);
+	});
+	EVSCENE = setTimeout(() => { EVSCENE = null; stage.classList.remove('ps-evdone'); closeThenDraw(); }, still ? 900 : EVSCENE_MS);
+}
+function endEventScene(drawNow) { if (!EVSCENE) return false; clearTimeout(EVSCENE); EVSCENE = null; stage.classList.remove('ps-evdone'); for (const o of document.querySelectorAll('.ps-evfx, .ps-flycard.how-gain')) o.remove(); if (drawNow) draw(); return true; }
+addEventListener('pointerdown', () => { endEventScene(true); }, true);
+addEventListener('keydown', (e) => { if (!e.repeat) endEventScene(true); }, true);
 function eventScreen(main, v, L) {
 	const P = v.pending || {};
 	main.appendChild(h('div', 'ps-head', nodeIcon('event') + ' ' + esc(P.text || '')));
 	const acts = h('div', 'ps-acts col');
-	(P.options || []).forEach((o, i) => acts.appendChild(btn(esc(o.label), (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) })));
+	(P.options || []).forEach((o, i) => { const b = btn(choiceIcon(o) + '<span>' + esc(o.label) + '</span>', (o.do === 'leave' ? 'grey' : 'blue') + ' wide b-choose', () => act({ t: 'choose', i }), { disabled: !has(L, { t: 'choose', i }) }); b.dataset.i = String(i); b.dataset.do = o.do || ''; acts.appendChild(b); });   // (polish 2, stage 6: what it gives is drawn beside its words)
 	main.appendChild(acts);
 }
 function grassScreen(main, v, L) {
@@ -1824,7 +1900,7 @@ window.__pokespire = {
 	level: () => ({ open: LEVEL_OPEN, chosen: LEVEL, run: R ? R.level || 0 : null }), setLevel: (n) => { LEVEL = Math.max(0, Math.min(LEVEL_OPEN, n | 0)); if (!R) render(null, null); return LEVEL; }, askLevels: () => askLevels(),
 	// (a test's hook: as if the server had said so. It opens nothing on the account: the server refuses to pay a level it has not opened.)
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
-	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
+	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO || !!EVSCENE, evScenes: () => EVSCENES.slice(), evScene: () => !!EVSCENE, evSceneMs: () => EVSCENE_MS, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
 	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)

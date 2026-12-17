@@ -101,7 +101,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
   the page can only see that a pile's count changed).
 - **Test:** an enemy's status card; a Shade; a card turned into a helper; three at once.
 
-### Stage 6. Events
+### Stage 6. Events (DONE 2026-12-17; what happens at the prop is one of three effects, not a scene of its own for each prop: the props are painted into the backdrop)
 - An event's choice is followed by a short scene, not a jump to the map: the prop does something (the egg is taken
   from the nest, the stranger's hand closes, the spring steams), one line says what happened ("Cupra carries a Flying
   Egg: it will hatch at your next rest"), and what was gained flies to where it goes (a card to the Pokemon's deck, a

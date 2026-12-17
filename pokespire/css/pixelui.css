@@ -776,3 +776,23 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-float.keyname { font-size: 22px; color: #fff6c8; white-space: nowrap; top: calc(-26px - var(--row, 0) * 24px); }
 
 #stage .ps-relicmore.fx-work { filter: brightness(2.2); }
+
+/* ---- polish round 2, stage 6: EVENTS. A choice shows what it gives; after it, a short scene: the choice taken stays lit, one line
+        says what happened, something happens at the prop and what was gained flies to where it goes. */
+#stage .b-choose { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#stage .ps-chicon { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 26px; height: 26px; padding: 0 3px; font-style: normal; background: rgba(0, 0, 0, .35); box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+#stage .ps-chicon b { font-weight: normal; font-size: 15px; line-height: 1; color: #fff6c8; }
+#stage .ps-chicon.k-hurt b { color: #ffb0a2; }
+#stage .ps-chicon u { display: block; width: 14px; height: 20px; box-shadow: 0 0 0 2px #f4efe2; }
+#stage.ps-evdone .b-choose { opacity: .4; }
+#stage.ps-evdone .b-choose.chosen { opacity: 1; box-shadow: 0 0 0 3px #fff6c8; }
+#stage .ps-evline { margin: 14px auto 0; max-width: 760px; padding: 10px 16px; font-size: 24px; line-height: 1.2; text-align: center; color: #fff6c8; background: rgba(12, 14, 20, .86); box-shadow: 0 0 0 3px #10131b, 0 0 0 5px rgba(255, 246, 200, .5); }
+#stage.portrait .ps-evline { font-size: 18px; }
+#stage .fx-got { filter: brightness(1.9); }
+.ps-flycard.how-gain { color: #1a1d28; background: #fff6c8; box-shadow: 0 0 0 2px #1a1d28, 0 3px 0 2px rgba(0, 0, 0, .4); width: auto; min-width: 70px; margin-left: -35px; padding: 5px 8px; }
+.ps-flycard.how-gain.warn { color: #ffd0c8; background: #4a161c; box-shadow: 0 0 0 2px #ff6a5a; }
+.ps-evfx { position: fixed; z-index: 69; width: 0; height: 0; pointer-events: none; }
+.ps-evfx i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: #fff6c8; opacity: 0; }
+.ps-evfx.f-steam i { background: #e8f4ff; width: 12px; height: 12px; }
+.ps-evfx.f-rustle i { background: #9ad06a; }
+#stage.ps-evdone .b-choose.chosen:disabled { opacity: 1; filter: none; }
