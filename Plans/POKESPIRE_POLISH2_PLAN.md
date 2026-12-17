@@ -41,7 +41,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
 - **A limit that shaped it:** the 3D stage redraws a sprite from its move, turn, flash and fade only. A "sink below the
   ground line" would need a clip that the 3D stage can't follow. Stage 4 may add that to the 3D stage if wanted.
 
-### Stage 1. Words explained
+### Stage 1. Words explained (DONE 2026-12-17)
 - **One table of words** (`pokespire/js/words.js`): for every status the page can show and every keyword a card can
   carry, its name as shown, one or two plain sentences, and whether it is good or bad for its holder. The status
   chips, the card faces and this table read the same names (today a chip's name is made from the engine's key).
