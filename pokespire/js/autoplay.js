@@ -60,6 +60,7 @@ export function playOut(S, maxActions = 600) {
  */
 export function chooseRun(R, legalRun, r) {
 	const L = legalRun(R);
+	{ const pc = L.filter((a) => a.t === 'pickCard'); if (pc.length) return pc[Math.floor(r() * pc.length)]; }   // (rules 29: a key item asks which card: any)
 	const any = (t) => L.filter((a) => a.t === t);
 	const one = (list) => list[Math.floor(r() * list.length)];
 	switch (R.phase) {
@@ -163,6 +164,7 @@ export function chooseBetter(S, deep = false) {
 /** The better player for a whole run. `r` gives numbers in [0, 1), so a run plays the same way each time. */
 export function chooseRunBetter(R, legalRun, r) {
 	const L = legalRun(R);
+	{ const pc = L.filter((a) => a.t === 'pickCard'); if (pc.length) return pc[Math.floor(r() * pc.length)]; }   // (rules 29: a key item asks which card: any)
 	const any = (t) => L.filter((a) => a.t === t);
 	const one = (list) => list[Math.floor(r() * list.length)];
 	const alive = R.team.filter((m) => m.hp > 0), health = alive.reduce((n, m) => n + m.hp, 0) / Math.max(1, R.team.reduce((n, m) => n + m.maxHp, 0));

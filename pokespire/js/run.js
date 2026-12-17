@@ -24,7 +24,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, ALL_SPIRE_KEYS as SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 28;   // (28: the owner's tuning of the second Spire set: 6 cards cost 1 more, 4 cards and 3 key items have new numbers) (27: givers: elites and Gym Leaders hold a card that gives a status card; three events give the quest cards) (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 29;   // (29: the chooser: a key item that upgraded, changed, copied or forgot a card at random now asks which) (28: the owner's tuning of the second Spire set: 6 cards cost 1 more, 4 cards and 3 key items have new numbers) (27: givers: elites and Gym Leaders hold a card that gives a status card; three events give the quest cards) (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -734,6 +734,7 @@ const bagActs = (R) => {
 };
 /** Everything that may be done now. */
 export function legalRun(R) {
+	if (choosing(R)) return choiceCards(R, R.choices[0]).map(([m, k]) => ({ t: 'pickCard', m, k }));   // (rules 29: a key item asks which card)
 	const P = R.pending;
 	switch (R.phase) {
 		case 'starter': return P.options.map((_, i) => ({ t: 'pick', i }));
@@ -786,6 +787,60 @@ function catchOne(R, sp, level, release) {
 	R.stats.caught++;
 	say(R, `You caught ${m.name}!`);
 }
+// ---------------------------------------------------------------- rules 29: THE CHOOSER (owner, 2026-12-17: "Build a chooser")
+// A key item that upgraded, changed, copied, kept ready or forgot a RANDOM card now asks which. What it asks waits in
+// R.choices; while anything waits there, the only moves are { t: 'pickCard', m, k } (a Pokemon and a card of its deck),
+// whatever the run was doing. A record holds them as it holds any move (the place in legalRun).
+const CHOICE_TITLE = { upgrade: 'Upgrade a card', forget: 'Forget a card', stash: 'Put a card aside (it comes back upgraded)', transform: 'Change a card into another move', into: 'Change a plain card into a card of the Ancients', become: 'Turn a card into', copy: 'Copy a card', bottle: 'Keep a card ready' };
+const plainCard = (cid) => { const c = CARD.get(cid); return isBasicAttack(c) || isBasicBlock(c); };
+const hasOther = (m) => moveWeights(m.species, m.level).some((x) => !plainCard(x.id));
+function choiceCards(R, c) {
+	const each = (test) => R.team.flatMap((m, mi) => m.deck.map((cid, k) => (test(m, cid) ? [mi, k] : null)).filter(Boolean));
+	switch (c.kind) {
+		case 'upgrade': { const all = each((m, cid) => canUpgrade(cid) && (!c.cardKind || CARD.get(cid).kind === c.cardKind)), plain = c.plain ? all.filter(([mi, k]) => plainCard(R.team[mi].deck[k])) : []; return plain.length ? plain : all; }
+		case 'forget': case 'stash': return each((m, cid) => !stuck(R, cid) && m.deck.length > MIN_DECK);
+		case 'transform': return each((m, cid) => !stuck(R, cid) && (!c.plain || plainCard(cid)) && hasOther(m));
+		case 'into': return each((m, cid) => !stuck(R, cid) && plainCard(cid));
+		case 'become': return each((m, cid) => !stuck(R, cid) && cid !== c.id);
+		case 'copy': return each((m, cid) => !stuck(R, cid) && (CARD.get(cid) || {}).kind !== 'curse');
+		case 'bottle': return each((m, cid) => (CARD.get(cid) || {}).kind === c.cardKind && !(m.bottled || []).includes(cid));
+		default: return [];
+	}
+}
+/** What is asked and can't be answered (no card left for it) is dropped. */
+function settleChoices(R) { while (R.choices && R.choices.length && (R.choices[0].n <= 0 || !choiceCards(R, R.choices[0]).length)) R.choices.shift(); if (R.choices && !R.choices.length) delete R.choices; }
+function askCards(R, c) { if (!(c.n > 0)) return; R.choices = [...(R.choices || []), c]; settleChoices(R); }
+/** The parts of a key item's `gain` that pick a card are asked; what is left is returned, to happen as it always did. */
+function askFor(R, g, by) {
+	const rest = { ...g }, ask = (c) => askCards(R, { ...c, by });
+	if (g.upgrade) { ask({ kind: 'upgrade', n: g.upgrade.n, cardKind: g.upgrade.kind }); delete rest.upgrade; }
+	if (g.upgradeAny) { ask({ kind: 'upgrade', n: g.upgradeAny }); delete rest.upgradeAny; }
+	if (g.upgradePlain) { ask({ kind: 'upgrade', n: g.upgradePlain, plain: true }); delete rest.upgradePlain; }
+	if (g.removeBasics) { ask({ kind: 'forget', n: g.removeBasics }); delete rest.removeBasics; }
+	if (g.stash) { ask({ kind: 'stash', n: g.stash }); delete rest.stash; }
+	if (g.transform) { ask({ kind: 'transform', n: g.transform }); delete rest.transform; }
+	if (g.transformPlain) { ask({ kind: 'transform', n: g.transformPlain, plain: true }); delete rest.transformPlain; }
+	if (g.basicInto) { ask({ kind: 'into', n: 1, ids: g.basicInto.filter((cid) => CARD.has(cid)) }); delete rest.basicInto; }
+	if (g.become && CARD.has(g.become.id)) { ask({ kind: 'become', n: g.become.n, id: g.become.id }); delete rest.become; }
+	if (g.copyCard) { ask({ kind: 'copy', n: 1 }); delete rest.copyCard; }
+	if (g.bottle) { ask({ kind: 'bottle', n: 1, cardKind: g.bottle }); delete rest.bottle; }
+	return rest;
+}
+function pickCard(R, mi, k) {
+	const c = R.choices && R.choices[0];
+	if (!c || !choiceCards(R, c).some(([m, kk]) => m === mi && kk === k)) throw new Error('not a card to choose');
+	const m = R.team[mi], cid = m.deck[k], name = CARD.get(cid).name;
+	if (c.kind === 'upgrade') { m.deck[k] = upKey(cid); say(R, `${m.name}'s ${name} was upgraded.`); }
+	else if (c.kind === 'forget') { say(R, `${m.name} forgot ${name}.`); lostCard(R, m, cid); m.deck.splice(k, 1); }
+	else if (c.kind === 'stash') { R.stash = [...(R.stash || []), [mi, cid]]; m.deck.splice(k, 1); say(R, `${m.name} put ${name} aside.`); }
+	else if (c.kind === 'transform') { const to = otherMove(R, m); if (to) { lostCard(R, m, cid); m.deck[k] = canUpgrade(to) ? upKey(to) : to; say(R, `${m.name}'s ${name} became ${CARD.get(m.deck[k]).name}.`); } }
+	else if (c.kind === 'into') { const to = pick(R, c.ids); m.deck[k] = to; say(R, `${m.name}'s ${name} became ${CARD.get(to).name}.`); }
+	else if (c.kind === 'become') { m.deck[k] = c.id; say(R, `${m.name}'s ${name} became ${CARD.get(c.id).name}.`); }
+	else if (c.kind === 'copy') { m.deck.push(cid); say(R, `${m.name} has another ${name}.`); }
+	else if (c.kind === 'bottle') { m.bottled = [...(m.bottled || []), cid]; say(R, `${m.name} keeps ${name} ready.`); }
+	c.n--; settleChoices(R);
+}
+const choosing = (R) => R.rev >= 29 && !!(R.choices && R.choices.length) && R.phase !== 'won' && R.phase !== 'lost';
 /** Spire 2, batch 9: the team forgets n cards: a plain 1-cost one first, never a card that is stuck, never below the smallest deck. */
 function forgetCards(R, n) {
 	for (let i = 0; i < n; i++) {
@@ -804,7 +859,8 @@ export function gainKey(R, id) {
 	R.relics.push({ kind: 'key', id });
 	say(R, `You got the ${KEY.get(id).name}!`);
 	// (S6: what happens once, on picking it up)
-	const g = R.rev >= 10 ? KEY.get(id).gain : null;
+	let g = R.rev >= 10 ? KEY.get(id).gain : null;
+	if (g && R.rev >= 29) g = askFor(R, g, KEY.get(id).name);   // (rules 29: what it did to a random card, it now asks about; the rest happens as before)
 	if (g && g.maxHp) for (const m of R.team) { m.maxHp += g.maxHp; m.bonusHp = (m.bonusHp || 0) + g.maxHp; if (m.hp > 0) m.hp += g.maxHp; }
 	if (g && g.curseWards) R.curseWards = (R.curseWards || 0) + g.curseWards;
 	if (g && g.doubleChests) R.doubleChests = (R.doubleChests || 0) + g.doubleChests;
@@ -892,6 +948,7 @@ export function actRun(R0, a) {
 function actRun0(R0, a) {
 	const R = structuredClone(R0);
 	const P = R.pending;
+	if (choosing(R)) { if (a.t !== 'pickCard') throw new Error('choose a card first'); pickCard(R, a.m, a.k); return R; }   // (rules 29)
 	if (a.t === 'equip') {
 		if (R.phase === 'combat' || R.phase === 'starter' || !R.bag[a.b] || !R.team[a.m]) throw new Error('can\'t equip now');
 		const m = R.team[a.m], id = R.bag.splice(a.b, 1)[0];
@@ -1020,6 +1077,8 @@ export function viewRun(R) {
 		pending: R.pending, fight: R.phase === 'combat' ? R.fight : null, combat: R.combat ? view(R.combat) : null, log: R.log.slice(-8),
 		starters: R.phase === 'starter' ? R.pending.options.map((id) => ({ species: id, name: SPECIES[id].n, types: SPECIES[id].t, deck: starterDeck(id, actsOf(R)[0].lv[0]) })) : null,
 		campaign: R.campaign || null, acts: actsOf(R).length,
+		// (rules 29: what a key item is asking: which kind of choice, how many more, and by whom)
+		choice: choosing(R) ? { kind: R.choices[0].kind, title: CHOICE_TITLE[R.choices[0].kind] + (R.choices[0].kind === 'become' ? ' ' + CARD.get(R.choices[0].id).name : ''), left: R.choices[0].n, by: R.choices[0].by || null, more: R.choices.length - 1 } : null,
 	};
 }
 
@@ -1027,7 +1086,8 @@ export function viewRun(R) {
 // The run's own steps, made reachable so that a test can stand a run in a place without playing its way there. They
 // change the run they are given, exactly as the run would; the page never calls them.
 export const arriveForTest = (R, n) => { enter(R, n); return R; };
-export const gainKeyForTest = (R, id) => { gainKey(R, id); return R; };
+// (rules 29: what the key item asks is answered here by the run's own dice, so that a test of what it GIVES need not play the chooser)
+export const gainKeyForTest = (R, id) => { gainKey(R, id); while (choosing(R)) { const L = choiceCards(R, R.choices[0]), [m, k] = L[ri(R, L.length)]; pickCard(R, m, k); } return R; };
 export const levelUpForTest = (R, mi) => { levelUp(R, R.team[mi], 99); return R; };
 export const hpForTest = (level) => hpFor(level, 'you');
 export const eventIdForTest = (R) => makeEvent(R).event;

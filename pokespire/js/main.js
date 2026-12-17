@@ -420,6 +420,16 @@ function render(v, L) {
 	}
 	prevPhase = v.phase;
 	firstWords(v);
+	// (rules 29, THE CHOOSER: a key item asks which card. Nothing else can be done until it is answered: a bar says what is
+	//  asked, and the picker opens by itself; closed, the bar opens it again.)
+	if (v.choice && (L || []).some((a) => a.t === 'pickCard')) {
+		const open = () => pickCard(v.choice.title + (v.choice.left > 1 ? ' (' + v.choice.left + ' to choose)' : ''), L, 'pickCard', (a) => act(a), (id) => (v.choice.kind === 'upgrade' && CARD.has(id + '+') ? id + '+' : id), 'b-choice');
+		const bar = h('div', 'ps-choicebar');
+		bar.appendChild(h('div', 'ps-choicewhat', esc((v.choice.by ? v.choice.by + ': ' : '') + v.choice.title + (v.choice.left > 1 ? ' (' + v.choice.left + ' to choose)' : ''))));
+		bar.appendChild(btn('Choose a card', 'green big b-choice-open', open));
+		stage.appendChild(bar);
+		if (!topModal()) setTimeout(() => { if (!topModal() && V && V.choice) open(); }, 0);
+	}
 }
 
 const RELICS_SHOWN = 8;
