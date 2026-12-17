@@ -44,7 +44,7 @@ export function rollback() { const p = raw(PREV_KEY); if (p == null) return fals
 const okRecord = (r) => !!r && SEED_RE.test(String(r.seed)) && CAMPAIGN_RE.test(String(r.campaign || '')) && ACTS_RE.test(String(r.acts)) && String(r.acts).length <= MAX_ACTS;
 /** The saved run's record, or null. */
 export function loadRun() { const s = readSave(); return okRecord(s.run) ? s.run : null; }
-export const saveRun = (rec) => write({ run: rec ? { seed: rec.seed, campaign: rec.campaign || '', acts: rec.acts, paid: !!rec.paid } : null });
+export const saveRun = (rec) => write({ run: rec ? { seed: rec.seed, campaign: rec.campaign || '', acts: rec.acts, paid: !!rec.paid, ...(rec.ms > 0 ? { ms: Math.round(rec.ms) } : {}) }   /* (ms: how long it has been played, kept beside the record: polish 2, stage 7) */ : null });
 export const clearRun = () => write({ run: null });
 
 export function stats() { const s = readSave().stats || {}; return { runs: +s.runs || 0, wins: +s.wins || 0 }; }
