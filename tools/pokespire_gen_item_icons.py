@@ -331,7 +331,231 @@ def boat():
     return finish(im)
 
 
+# ---- the second Spire set's key items (spire2relics.js): shapes of our own, each with its colours
+def doll():
+    im, d = canvas()
+    d.ellipse([7, 2, 16, 11], fill=rgb('#f0b8c8'))
+    d.ellipse([5, 1, 9, 5], fill=rgb('#f0b8c8'))
+    d.ellipse([14, 1, 18, 5], fill=rgb('#f0b8c8'))
+    d.rounded_rectangle([8, 11, 15, 20], radius=2, fill=rgb('#f8d8e0'))
+    d.rectangle([5, 12, 8, 14], fill=rgb('#f0b8c8'))
+    d.rectangle([15, 12, 18, 14], fill=rgb('#f0b8c8'))
+    d.point([(10, 6), (13, 6)], fill=rgb('#383840'))
+    return finish(im)
+
+
+def bow(body, light, dots=False):
+    im, d = canvas()
+    d.polygon([(3, 6), (11, 11), (3, 17)], fill=rgb(body))
+    d.polygon([(20, 6), (12, 11), (20, 17)], fill=rgb(body))
+    d.rectangle([10, 9, 13, 13], fill=rgb(light))
+    if dots:
+        d.point([(5, 9), (6, 13), (18, 9), (17, 13), (7, 11), (16, 11)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def gear():
+    im, d = canvas()
+    d.ellipse([5, 5, 18, 18], fill=rgb('#a8b0c0'))
+    for box in ([10, 2, 13, 5], [10, 18, 13, 21], [2, 10, 5, 13], [18, 10, 21, 13]):
+        d.rectangle(box, fill=rgb('#a8b0c0'))
+    d.ellipse([9, 9, 14, 14], fill=rgb('#586070'))
+    d.point([(7, 8), (8, 7)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def mail(body, seal):
+    im, d = canvas()
+    d.rectangle([3, 6, 20, 18], fill=rgb(body))
+    d.line([(3, 6), (11, 12), (12, 12), (20, 6)], fill=rgb('#a09880'))
+    d.ellipse([10, 11, 13, 14], fill=rgb(seal))
+    return finish(im)
+
+
+def recorder():
+    im, d = canvas()
+    d.rounded_rectangle([3, 6, 20, 18], radius=2, fill=rgb('#d04848'))
+    d.rectangle([6, 9, 14, 15], fill=rgb('#b8e0f0'))
+    d.ellipse([16, 10, 18, 12], fill=rgb('#f8f8f8'))
+    d.point([(7, 10), (8, 10)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def ticket(body, pips):
+    im, d = canvas()
+    d.rectangle([3, 7, 20, 17], fill=rgb(body))
+    d.line([(15, 7), (15, 17)], fill=rgb('#ffffff'))
+    for i in range(pips):
+        d.rectangle([5 + i * 3, 11, 6 + i * 3, 13], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def key(body, light):
+    im, d = canvas()
+    d.ellipse([3, 7, 11, 15], fill=rgb(body))
+    d.ellipse([5, 9, 8, 12], fill=(0, 0, 0, 0))
+    d.rectangle([11, 10, 20, 12], fill=rgb(body))
+    d.rectangle([16, 12, 17, 15], fill=rgb(body))
+    d.rectangle([19, 12, 20, 14], fill=rgb(body))
+    d.point([(4, 9), (12, 10)], fill=rgb(light))
+    return finish(im)
+
+
+def ball(top, bottom, band='#383840'):
+    im, d = canvas()
+    d.ellipse([4, 4, 19, 19], fill=rgb(bottom))
+    d.pieslice([4, 4, 19, 19], 180, 360, fill=rgb(top))
+    d.rectangle([4, 11, 19, 12], fill=rgb(band))
+    d.ellipse([10, 9, 13, 14], fill=rgb('#f8f8f8'))
+    d.point([(7, 7), (8, 6)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def shell():
+    im, d = canvas()
+    d.pieslice([3, 5, 20, 24], 180, 360, fill=rgb('#c8b890'))
+    d.rectangle([3, 14, 20, 17], fill=rgb('#a89468'))
+    d.line([(8, 8), (8, 14)], fill=rgb('#a89468'))
+    d.line([(12, 6), (12, 14)], fill=rgb('#a89468'))
+    d.line([(16, 8), (16, 14)], fill=rgb('#a89468'))
+    return finish(im)
+
+
+def jar(body, lid, light):
+    im, d = canvas()
+    d.rounded_rectangle([6, 8, 17, 20], radius=3, fill=rgb(body))
+    d.rectangle([8, 5, 15, 8], fill=rgb(lid))
+    d.line([(8, 11), (8, 16)], fill=rgb(light))
+    d.line([(11, 2), (12, 4)], fill=rgb(light))
+    return finish(im)
+
+
+def box():
+    im, d = canvas()
+    d.rectangle([4, 7, 19, 19], fill=rgb('#c89858'))
+    d.rectangle([11, 7, 12, 19], fill=rgb('#f0e0b8'))
+    d.rectangle([4, 12, 19, 13], fill=rgb('#f0e0b8'))
+    return finish(im)
+
+
+def flower(petal, heart):
+    im, d = canvas()
+    d.line([(12, 13), (12, 21)], fill=rgb('#48a048'), width=2)
+    d.ellipse([13, 15, 17, 18], fill=rgb('#58b848'))
+    for box_ in ([9, 2, 14, 7], [4, 6, 9, 11], [14, 6, 19, 11], [6, 10, 11, 15], [12, 10, 17, 15]):
+        d.ellipse(box_, fill=rgb(petal))
+    d.ellipse([10, 7, 13, 10], fill=rgb(heart))
+    return finish(im)
+
+
+def charm():
+    im, d = canvas()
+    d.line([(12, 1), (12, 6)], fill=rgb('#a07040'))
+    d.polygon([(12, 5), (18, 12), (12, 21), (6, 12)], fill=rgb('#b89050'))
+    d.ellipse([10, 10, 14, 14], fill=rgb('#e8d090'))
+    return finish(im)
+
+
+def root():
+    im, d = canvas()
+    d.polygon([(8, 3), (16, 3), (14, 13), (12, 21), (10, 13)], fill=rgb('#b88850'))
+    d.line([(10, 12), (5, 17)], fill=rgb('#b88850'), width=2)
+    d.line([(14, 12), (19, 16)], fill=rgb('#b88850'), width=2)
+    d.rectangle([9, 1, 15, 3], fill=rgb('#58b848'))
+    return finish(im)
+
+
+def case(body, clasp):
+    im, d = canvas()
+    d.rounded_rectangle([3, 7, 20, 19], radius=2, fill=rgb(body))
+    d.rectangle([3, 12, 20, 13], fill=rgb(clasp))
+    d.rectangle([10, 11, 13, 14], fill=rgb('#f8f8f8'))
+    d.rectangle([9, 4, 14, 7], fill=rgb(clasp))
+    return finish(im)
+
+
+def scale(body, light):
+    im, d = canvas()
+    d.polygon([(12, 2), (19, 9), (16, 20), (8, 20), (5, 9)], fill=rgb(body))
+    d.line([(12, 4), (12, 18)], fill=rgb(light))
+    d.line([(8, 9), (12, 13), (16, 9)], fill=rgb(light))
+    return finish(im)
+
+
+def machine():
+    im, d = canvas()
+    d.rounded_rectangle([5, 7, 18, 20], radius=2, fill=rgb('#5878b8'))
+    d.rectangle([7, 9, 16, 14], fill=rgb('#b8f0c0'))
+    d.line([(8, 7), (5, 2)], fill=rgb('#a8b0c0'))
+    d.line([(15, 7), (18, 2)], fill=rgb('#a8b0c0'))
+    d.point([(9, 17), (12, 17), (15, 17)], fill=rgb('#f8d030'))
+    return finish(im)
+
+
+def wing2(body, inner, line):
+    im, d = canvas()
+    d.pieslice([2, 2, 22, 22], 200, 330, fill=rgb(body))
+    d.pieslice([6, 8, 20, 22], 200, 330, fill=rgb(inner))
+    d.line([(6, 14), (16, 9)], fill=rgb(line))
+    return finish(im)
+
+
 DRAWN = {
+    'berry': lambda: berry('#5888d8', '#c8dcff', [7, 9, 16, 20]),
+    'goldberry': lambda: berry('#e8b830', '#fff4b0', [6, 8, 17, 20], spots=[(12, 14), (14, 16)]),
+    'przcureberry': lambda: berry('#f0d840', '#fffad0', [7, 10, 16, 21], leaf='#2a8a40'),
+    'psncureberry': lambda: berry('#f090b8', '#ffe0ec', [6, 9, 17, 20], leaf='#48a848', spots=[(10, 15)]),
+    'mysteryberry': lambda: berry('#9868c8', '#e0d0f8', [7, 8, 16, 20], spots=[(11, 13), (13, 16), (10, 17)]),
+    'bitterberry': lambda: berry('#588848', '#c8e8b8', [6, 10, 17, 21], leaf='#a07040'),
+    'fullrestore': lambda: capsule('#58b858', '#f0f8f0', '#2a7a3a'),
+    'parlyzheal': lambda: capsule('#f0c830', '#fff8e0', '#a88018'),
+    'iceheal': lambda: capsule('#88d8e8', '#f0fcff', '#4898b0'),
+    'pokedoll': doll,
+    'polkadotbow': lambda: bow('#e85888', '#f8a8c0', dots=True),
+    'pinkbow': lambda: bow('#f090b8', '#f8c8d8'),
+    'adamantorb': lambda: orb('#5888d8', '#d0e0ff', '#88b0f0'),
+    'lustrousorb': lambda: orb('#e898c8', '#fff0f8', '#f0b8d8'),
+    'machinepart': gear,
+    'dracoplate': lambda: plate('#6858c8', '#c0b8f8'),
+    'ironplate': lambda: plate('#98a0b0', '#e0e4ec'),
+    'flameplate': lambda: plate('#e85830', '#f8c090'),
+    'dreadplate': lambda: plate('#584868', '#a898b8'),
+    'skyplate': lambda: plate('#88b8f0', '#e0f0ff'),
+    'fistplate': lambda: plate('#c85838', '#f0b098'),
+    'stoneplate': lambda: plate('#a89060', '#e0d0a8'),
+    'icicleplate': lambda: plate('#88d8e8', '#e8f8ff'),
+    'earthplate': lambda: plate('#b89048', '#e8d098'),
+    'splashplate': lambda: plate('#4888e0', '#b8d8ff'),
+    'meadowplate': lambda: plate('#58b848', '#c0f0a8'),
+    'flowermail': lambda: mail('#f8e8f0', '#e85888'),
+    'eonmail': lambda: mail('#e8f0f8', '#5888d8'),
+    'vsrecorder': recorder,
+    'coupon1': lambda: ticket('#e8a030', 1),
+    'coupon2': lambda: ticket('#58a8e0', 2),
+    'coupon3': lambda: ticket('#58b858', 3),
+    'pass': lambda: ticket('#b868c8', 0),
+    'bluecard': lambda: ticket('#3868c8', 0),
+    'workskey': lambda: key('#a8b0c0', '#f0f4f8'),
+    'suitekey': lambda: key('#e8c040', '#fff8c0'),
+    'galactickey': lambda: key('#8868c8', '#d8c8f8'),
+    'duskball': lambda: ball('#386838', '#484850', '#e87830'),
+    'healball': lambda: ball('#f098c0', '#f8f8f8', '#5888d8'),
+    'gsball': lambda: ball('#e8c040', '#c8ccd8', '#806020'),
+    'pokeball': lambda: ball('#e84040', '#f8f8f8'),
+    'shedshell': shell,
+    'rockincense': lambda: jar('#a89060', '#786038', '#e0d0a8'),
+    'waveincense': lambda: jar('#4888e0', '#2858a8', '#b8d8ff'),
+    'roseincense': lambda: jar('#e85888', '#a83058', '#f8c0d0'),
+    'fullincense': lambda: jar('#a868c8', '#684088', '#e0c8f0'),
+    'honey': lambda: jar('#f0b030', '#a87020', '#fff0a0'),
+    'parcel': box,
+    'gracidea': lambda: flower('#f090b8', '#f8e060'),
+    'oldcharm': charm,
+    'bigroot': root,
+    'pokeblockcase': lambda: case('#e85858', '#f8d030'),
+    'redscale': lambda: scale('#d83838', '#f8a0a0'),
+    'dowsingmchn': machine,
+    'silverwing': lambda: wing2('#d0d8e8', '#f8f8ff', '#8890a8'),
     'inflatableboat': boat,
     'giantcape': lambda: cape('#7848b8', '#c8a8f0'),
     'leafcape': lambda: cape('#48a048', '#b0e890', clasp='#a07040'),

@@ -21,10 +21,10 @@ import { SPIRE2_OFFERED } from './spire2cards.js';
 /** Every card of the Spire sets a run may be offered, each from the rules its batch says (`since`). The first set first: a run of older rules is offered what it always was. */
 const SPIRE_OFFERED = [...SPIRE1_OFFERED, ...SPIRE2_OFFERED];
 import { ITEMS, itemOf } from './items.js';
-import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
+import { badgeOf, KEY_ITEMS, KEY, runFx, ALL_SPIRE_KEYS as SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 22;   // (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 23;   // (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -511,6 +511,18 @@ export const CURSES = (R) => [...CARD.values()].filter((c) => c.kind === 'curse'
 const isBasicBlock = (c) => !!c && c.kind === 'skill' && c.cost === 1 && (c.fx || []).length === 1 && c.fx[0].op === 'block';
 /** S6: another move of this Pokemon's own (not a plain one), or null. */
 function otherMove(R, m) { const w = moveWeights(m.species, m.level).filter((x) => !isBasicAttack(CARD.get(x.id)) && !isBasicBlock(CARD.get(x.id))); return w.length ? weighted(R, w).id : null; }
+/** Spire 2, batch 7: one more card for a reward, of a kind a key item names (a Trainer card: any Pokemon may learn it). */
+function extraOffer(R, cards, ok) {
+	const pool = SPIRE_OFFERED.filter((c) => c.trainer && (c.since || 5) <= R.rev && ok(c) && !cards.some((o) => o.id === c.id));
+	const team = standingTeam(R).length ? standingTeam(R) : R.team;
+	return pool.length ? { id: pick(R, pool).id, m: R.team.indexOf(pick(R, team)) } : null;
+}
+/** Spire 2, batch 7: a Pokemon of yours learned a card (a key item heals the team for every 5). */
+function cardAdded(R) {
+	const h = R.rev >= 23 ? fx(R, 'cardHeal') : 0; if (!h) return;
+	R.cardsAdded = (R.cardsAdded || 0) + 1;
+	if (R.cardsAdded % 5 === 0) { for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + h); say(R, 'Your team feels better for what it has learned.'); }
+}
 function makeReward(R) {
 	const t = R.fight.type, S = R.combat;
 	const mult = (S.reward && S.reward.mult) || 1, extra = (S.reward && S.reward.choices) || 0;
@@ -519,10 +531,12 @@ function makeReward(R) {
 	if (t === 'fight' || t === 'ambush') {
 		rw.money = between(R, MONEY.fight) * (t === 'ambush' ? 1.5 : 1);
 		rw.cards = cardOffer(R, n, 0);
+		if (R.rev >= 23 && fx(R, 'powerOffer') && R.stats.wins % 2 === 0) { const x = extraOffer(R, rw.cards, (c) => c.kind === 'power'); if (x) rw.cards.push(x); }   // (spire 2, batch 7)
 		if (R.rev >= 12 && t === 'fight' && fx(R, 'secondCard')) rw.second = true;
 		rw.catch = S.units.filter((u) => u.side === 'foe').map((u, i) => (u.gone ? null : R.fight.foes[i])).filter(Boolean);
 	} else if (t === 'elite' || t === 'story') {
 		rw.money = between(R, MONEY.elite); rw.cards = cardOffer(R, n, 1); rw.item = itemDrop(R, { common: 5, uncommon: 4, rare: 1 }, true);
+		if (R.rev >= 23 && fx(R, 'eliteRare')) { const x = extraOffer(R, rw.cards, (c) => c.r === 'R'); if (x) rw.cards.push(x); }   // (spire 2, batch 7)
 		if (R.rev >= 10 ? true : rnd(R) < KEY_FROM_ELITE) rw.key = newKey(R);   // (S6, rules 10: an elite always drops one)
 		if (R.rev >= 13 && rw.key && fx(R, 'eliteKeys')) { gainKey(R, rw.key); rw.key = newKey(R); }   // (two: the first is taken at once)
 	} else if (t === 'gym') {
@@ -532,6 +546,7 @@ function makeReward(R) {
 		rw.money = between(R, MONEY.e4); rw.cards = cardOffer(R, n, 2);
 	}
 	rw.money = Math.round(rw.money * mult * (fx(R, 'moneyMult') || 1) * (lv(R, 10) ? 0.75 : 1)) + (R.rev >= 8 && S.reward && S.reward.bonus > 0 ? S.reward.bonus : 0);
+	if (R.rev >= 23) rw.money += fx(R, 'fightGold') || 0;   // (spire 2, batch 7)
 	if (R.rev >= 22 && S.reward && S.reward.debt > 0) rw.money = Math.max(0, rw.money - S.reward.debt);   // (spire 2, batch 6: a curse that makes a fight pay less)   // (S5: money a card found in the fight)
 	R.money += rw.money;
 	return rw;
@@ -623,6 +638,7 @@ function enter(R, n) {
 		if (n.type === 'rest') { const e = fx(R, 'afterRestEnergy'); if (e) R.restBoost = e; const dh = R.rev >= 11 ? fx(R, 'restDeckHeal') : 0; if (dh) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + dh * Math.floor(m.deck.length / 5)); }
 		if (n.type === 'shop') { const h = fx(R, 'shopHeal'); if (h) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + h); }
 		if (n.type === 'event' && R.rev >= 14) R.money += fx(R, 'eventGold') || 0;
+		if (n.type === 'event' && R.rev >= 23) { const h = fx(R, 'eventHeal'); if (h) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + h); }   // (spire 2, batch 7)
 		if (n.type === 'event') questTick(R, 'event');   // (spire 2, batch 6)
 		if (n.type === 'event') { R.eventsSeen = (R.eventsSeen || 0) + 1; const every = fx(R, 'eventTreasure'); if (every && R.eventsSeen % every === 0) { const money = between(R, MONEY.treasure); R.money += money; say(R, `There was treasure by the road: $${money}.`); } }
 	}
@@ -819,7 +835,7 @@ function actRun0(R0, a) {
 		case 'reward': {
 			const rw = P.reward;
 			if (a.t === 'hpForCard') { const hp = R.rev >= 11 && !rw.took && rw.cards.length ? fx(R, 'hpForCard') : 0; if (!hp) throw new Error('no cards to give up'); for (const m of R.team) { m.maxHp += hp; m.bonusHp = (m.bonusHp || 0) + hp; if (m.hp > 0) m.hp += hp; } rw.took = true; say(R, `The cards were given up: each Pokémon gained ${hp} max HP.`); return R; }
-			if (a.t === 'take') { const c = !rw.took && rw.cards[a.i]; if (!c) throw new Error('no such card'); R.team[c.m].deck.push(learned(R, c.id)); rw.took = true; if (R.rev >= 12 && rw.second) { rw.second = false; rw.cards = cardOffer(R, rw.cards.length, 0); rw.catch = []; rw.took = false; } if (R.rev >= 10) R.money += fx(R, 'cardGold') || 0; say(R, `${R.team[c.m].name} learned ${CARD.get(c.id).name}.`); return R; }
+			if (a.t === 'take') { const c = !rw.took && rw.cards[a.i]; if (!c) throw new Error('no such card'); R.team[c.m].deck.push(learned(R, c.id)); rw.took = true; if (R.rev >= 12 && rw.second) { rw.second = false; rw.cards = cardOffer(R, rw.cards.length, 0); rw.catch = []; rw.took = false; } if (R.rev >= 10) R.money += fx(R, 'cardGold') || 0; cardAdded(R); say(R, `${R.team[c.m].name} learned ${CARD.get(c.id).name}.`); return R; }
 			if (a.t === 'catch') { const w = !rw.took && rw.catch[a.i]; if (!w) throw new Error('nothing to catch'); catchOne(R, w.species, w.level, a.release); rw.took = true; return R; }
 			if (a.t === 'takeBoss') { const id = rw.boss && !rw.tookBoss && rw.boss[a.i]; if (!id) throw new Error('no such key item'); rw.tookBoss = true; gainKey(R, id); return R; }
 			if (a.t === 'takeKey') { if (!rw.key || rw.tookKey) throw new Error('no key item'); gainKey(R, rw.key); rw.tookKey = true; return R; }
@@ -830,6 +846,7 @@ function actRun0(R0, a) {
 		case 'rest': {
 			if (a.t === 'heal' && R.rev >= 13 && fx(R, 'noRest')) throw new Error('you can\'t rest');
 			if (a.t === 'upgrade' && R.rev >= 13 && fx(R, 'noUpgrade')) throw new Error('you can\'t upgrade');
+			if (a.t === 'heal' && R.rev >= 23) { const b = fx(R, 'restBerries') || 0; for (let i = 0; i < b; i++) R.bag.push(pick(R, ITEMS.filter((it) => it.berry)).id); if (b) say(R, `You found ${b} berries at the Pokémon Center.`); }   // (spire 2, batch 7)
 			if (a.t === 'heal') questTick(R, 'rest');   // (spire 2, batch 6)
 			if (a.t === 'heal') { const pct = levelRest(R, fx(R, 'restHeal') || (tuneOf(R) || { restHeal: REST_HEAL }).restHeal); for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
 				// (S6: with the key item for it, a rest also offers a card)
@@ -848,7 +865,7 @@ function actRun0(R0, a) {
 				const x = sh.stock[a.i];
 				if (!x || x.sold || R.money < x.price) throw new Error('can\'t buy that');
 				R.money -= x.price; x.sold = true;
-				if (R.rev >= 10) { R.bankSpent = true; if (x.kind === 'card') R.money += fx(R, 'cardGold') || 0; }
+				if (R.rev >= 10) { R.bankSpent = true; if (x.kind === 'card') { R.money += fx(R, 'cardGold') || 0; cardAdded(R); } }
 				if (x.kind === 'card') R.team[x.m].deck.push(learned(R, x.id)); else if (x.kind === 'key') gainKey(R, x.id); else R.bag.push(x.id);
 				return R;
 			}

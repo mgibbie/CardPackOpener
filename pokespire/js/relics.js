@@ -2,6 +2,8 @@
 // Relics"): kept for the whole run, never held, never used up. A relic's `passive` / `triggers` (the ability cards'
 // words) are in play on every one of your Pokemon in every fight; its `run` effect changes the run itself (run.js reads
 // it). The list and the badge names are Pokespire's own; the owner may correct any.
+import { SPIRE2_KEYS } from './spire2relics.js';
+export { SPIRE2_KEYS };
 
 /** A Gym's badge, by the Leader's type: your team's attacks of that type deal 20% more, and you take 20% less from them. */
 export const BADGE_NAME = {
@@ -229,7 +231,9 @@ export const SPIRE_KEYS = [
 ].map((k) => ({ ...k, kind: 'key', since: k.since || 10, price: k.tier === 'rare' ? 300 : k.tier === 'uncommon' || k.tier === 'shop' ? 240 : 180 }));
 /** How often a key item of each tier is found, against the others (the other tiers are never found at random). */
 export const KEY_ODDS = { common: 5, uncommon: 3, rare: 1 };
-export const KEY = new Map([...KEY_ITEMS, ...SPIRE_KEYS].map((k) => [k.id, k]));
+/** Both Spire sets' key items (the second set's are in spire2relics.js). */
+export const ALL_SPIRE_KEYS = [...SPIRE_KEYS, ...SPIRE2_KEYS];
+export const KEY = new Map([...KEY_ITEMS, ...ALL_SPIRE_KEYS].map((k) => [k.id, k]));
 
 /** The run effect of this kind from the relics R holds (a number: multiplied or added; true/false). */
 export function runFx(relics, key) {
