@@ -253,3 +253,28 @@ a fight to check it does what its words say.
     item (there: it opens an event). **Copy Splash** offers any 3 Attacks. **Lucky Bounty**'s Powers are not upgraded.
   - **Guard Strap**: "a Defend" is a card that costs 1 and only gives Block.
   - The numbers are not tuned and nobody has played with these cards.
+
+### Batch 7: key items 1: what a character begins with, common, uncommon, rare (2026-12-17). Rules 23.
+- **Answered:** 58 relic rows: 55 by new key items (`pokespire/js/spire2relics.js`), 3 by key items there already were
+  (Bicycle, Galarica Cuff, Masterpiece Teacup). **159 of 298 relic rows are answered, 139 are open** (shop 18, event 30,
+  ancient 91).
+- **The key items** (55): 9 common, 22 uncommon, 24 rare, found as the first set's are (elites, treasure, Marts), by a
+  run of rules 23 or later. 44 work in a fight; 8 change the road (money, card rewards, berries at a rest, healing at an
+  event or for cards learned); 3 are both.
+- **Names:** all 55 are items of the overworld game that Pokespire had not used (the owner: those first). 36 are left;
+  after them come items of the other games (Micatro's Pokermon items, MicaSurvivor's, then the rest).
+- **Icons:** all 55 drawn by `tools/pokespire_gen_item_icons.py` (plates, keys, balls, jars, tickets and so on, as shapes of
+  our own: where the game had an icon of the item, another Pokespire item was using it).
+- **Rules 23.** Eight runs recorded under rules 22 (`pokespire_rules22_records.json`) play to the same end.
+- Test: `pokespire_spire2_test.mjs`, now 566 checks (the road ones play a run to a fight, an event and a rest).
+- **Different from that game, or weak:**
+  - **Stars are energy** (as the cards): "7 Stars at the start of a combat" is 2 energy on the first turn; "3 Stars" is
+    the Bicycle's 1; "1 Star at the end of your turn" is 1 energy next turn, which is a lot: a tuning pass should look.
+    "The first Star spent each turn: 1 Strength" is the first card that costs 2 or more.
+  - **A key item works for each of your Pokemon**, as the first set's: one that deals damage or applies something at the
+    start of a combat does it once for each Pokemon standing.
+  - **Potions** are held items and berries here: "use a potion" is "a Pokemon uses its held item"; "procure a potion" is
+    a berry, or (for the rock) 15 damage at the start of the combat.
+  - **Full Incense** doubles the first Block of the combat, from a card or not. **Machine Part** channels 3 Electric
+    charges and does not make them stronger. **Poke Ball**'s and **Mysteryberry**'s extra card is a Trainer card.
+  - The numbers are not tuned and nobody has played with these.

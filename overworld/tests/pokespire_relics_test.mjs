@@ -17,7 +17,7 @@ import { fileURLToPath } from 'url';
 import * as Rec from '../../pokespire/js/record.js';
 import * as Run from '../../pokespire/js/run.js';
 import { CARD, newCombat, act, legal, view } from '../../pokespire/js/combat.js';
-import { KEY, KEY_ITEMS, SPIRE_KEYS, KEY_ODDS, runFx } from '../../pokespire/js/relics.js';
+import { KEY, KEY_ITEMS, SPIRE_KEYS, SPIRE2_KEYS, KEY_ODDS, runFx } from '../../pokespire/js/relics.js';
 import { ITEM, ITEMS } from '../../pokespire/js/items.js';
 import { SPIRE_CARDS } from '../../pokespire/js/spirecards.js';
 import { MOVE_CARDS } from '../../pokespire/js/cards.js';
@@ -59,7 +59,7 @@ A(SPIRE_KEYS.filter((k) => k.since === 10).length === 33 && new Set(SPIRE_KEYS.m
 A(gameItem.size > 300 && SPIRE_KEYS.every((k) => pocketTool.has(norm(k.name)) || gameItem.has(norm(k.name))) && SPIRE_KEYS.filter((k) => pocketTool.has(norm(k.name))).length >= 14, 'each is named after a Tool of Pocket Enhanced or an item of the overworld game', SPIRE_KEYS.filter((k) => !pocketTool.has(norm(k.name)) && !gameItem.has(norm(k.name))).map((k) => k.name));
 const taken = new Set([...SPIRE_CARDS, ...MOVE_CARDS, ...ITEMS, ...KEY_ITEMS].map((x) => norm(x.name))), theirs = new Set(MAP.map((r) => norm(r[1])));
 A(SPIRE_KEYS.every((k) => !taken.has(norm(k.name)) && !theirs.has(norm(k.name))) && new Set(SPIRE_KEYS.map((k) => norm(k.name))).size === SPIRE_KEYS.length, 'none bears a name of that game, or one a card, a move, a held item or another key item already has', SPIRE_KEYS.filter((k) => taken.has(norm(k.name)) || theirs.has(norm(k.name))).map((k) => k.name));
-A(SPIRE_KEYS.every((k) => k.passive || k.triggers || k.run || k.gain) && KEY.size === KEY_ITEMS.length + SPIRE_KEYS.length && KEY_ODDS.common > KEY_ODDS.uncommon && KEY_ODDS.uncommon > KEY_ODDS.rare, 'each does something: in a fight, on the road, or once when it is picked up');
+A(SPIRE_KEYS.every((k) => k.passive || k.triggers || k.run || k.gain) && KEY.size === KEY_ITEMS.length + SPIRE_KEYS.length + SPIRE2_KEYS.length && KEY_ODDS.common > KEY_ODDS.uncommon && KEY_ODDS.uncommon > KEY_ODDS.rare, 'each does something: in a fight, on the road, or once when it is picked up');
 
 // ================================================================= in a fight
 const T = (id, o) => CARD.set(id, { id, name: id, type: 'Normal', kind: 'skill', cost: 0, target: 'self', fx: [], cat: 'Status', tags: [], text: id, ...o });

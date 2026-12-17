@@ -24,7 +24,8 @@ import { chooseRun } from '../../pokespire/js/autoplay.js';
 import { CARDS as POCKET } from '../../pocketenhanced/js/data/cards.js';
 import * as GOODS from '../../poketactica/js/goods.js';
 import { GEMS } from '../../poketactica/js/gear.js';
-import { KEY } from '../../pokespire/js/relics.js';
+import { KEY, KEY_ITEMS, SPIRE_KEYS, SPIRE2_KEYS } from '../../pokespire/js/relics.js';
+import { ITEM_ICON } from '../../pokespire/js/itemicons.js';
 import { ITEM } from '../../pokespire/js/items.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -65,8 +66,8 @@ A(open.length <= TODO_AT_MOST, `${MAP.length - open.length} of ${MAP.length} car
 
 // ================================================================= the relic checklist
 const RMAP = read('spire2_relics.json'), RFIRST = read('spire_relics.json');
-const RDONE = [];
-const RTODO_AT_MOST = 197;
+const RDONE = ['starter', 'common', 'uncommon', 'rare'];
+const RTODO_AT_MOST = 139;
 A(RMAP.length === 298 && same(count(RMAP, (r) => r[0]), { starter: 10, common: 30, uncommon: 40, rare: 50, shop: 30, event: 35, ancient: 102, none: 1 }), 'the relic checklist has a row for each of that game\'s 298 relics: 10 starter, 30 common, 40 uncommon, 50 rare, 30 from the shop, 35 from events, 102 from its Ancients, and 1 more', count(RMAP, (r) => r[0]));
 A(RMAP.every((r) => r.length === 6 && typeof r[1] === 'string' && ['', 'red', 'green', 'blue', 'regent', 'necro'].includes(r[2]) && r[3].length > 5 && (r[4] === null || /^(key|item):[a-z0-9-]+$/.test(r[4])) && (r[5] === '' || r[5] === 'first')), 'every row is [tier, name, whose, what it does, answer, how]');
 A(new Set(RMAP.map((r) => r[1])).size === RMAP.length, 'no relic is listed twice (a name ending in ??? is the weaker copy of a relic, from one event: a row of its own)');
@@ -119,7 +120,7 @@ TC('t:vuln', { target: 'enemy', fx: [{ op: 'apply', cond: 'vulnerable', n: 2, to
 TC('t:str', { fx: [{ op: 'gain', cond: 'strength', n: 2 }] }); TC('t:energy', { fx: [{ op: 'energy', n: 20 }] }); TC('t:pay', { fx: [{ op: 'payHp', n: 1 }] });
 TC('t:foehit', { kind: 'attack', target: 'enemy', cat: 'Physical', fx: [{ op: 'dmg', n: 10 }] });
 TC('t:basic', { kind: 'attack', target: 'enemy', cat: 'Physical', cost: 1, fx: [{ op: 'dmg', n: 6 }] });
-const fight = (deck, o = {}) => newCombat({ seed: o.seed || 7, kind: 'normal', rules: o.rules == null ? Run.RUN_REV : o.rules, you: [...Array(o.mine || 1)].map((_, i) => ({ ...makeYou(i ? 'charmander' : 'bulbasaur', 10, { deck: i ? Array(10).fill('t:zero') : deck, hp: o.hp }), ability: null })), foe: [...Array(o.foes || 1)].map((_, i) => ({ ...makeFoe(o.foe || 'snorlax', 10, 'normal', 5 + i, { maxHp: o.foeHp || 300 }), ability: null, deck: Array(8).fill(o.foeCard || 't:zero') })) });
+const fight = (deck, o = {}) => newCombat({ seed: o.seed || 7, kind: 'normal', rules: o.rules == null ? Run.RUN_REV : o.rules, you: [...Array(o.mine || 1)].map((_, i) => ({ ...makeYou(i ? 'charmander' : 'bulbasaur', 10, { deck: i ? Array(10).fill('t:zero') : deck, hp: o.hp }), ability: null, ...(o.relics ? { relics: o.relics.map((id) => KEY.get(id)) } : {}) })), foe: [...Array(o.foes || 1)].map((_, i) => ({ ...makeFoe(o.foe || 'snorlax', 10, 'normal', 5 + i, { maxHp: o.foeHp || 300 }), ability: null, deck: Array(8).fill(o.foeCard || 't:zero') })) });
 const me = (S, i = 0) => view(S).units.filter((u) => u.side === 'you')[i], foe = (S, i = 0) => view(S).units.filter((u) => u.side === 'foe')[i];
 const raw = (S, i = 0) => S.units.filter((u) => u.side === 'you')[i], rawFoe = (S, i = 0) => S.units.filter((u) => u.side === 'foe')[i];
 const withHand = (cards, filler = 't:zero', o = {}) => { const made = cards.map((id, i) => { const key = 'h' + i + ':' + id; const c = CARD.get(id); CARD.set(key, { ...c, id: key, innate: true, fx: (c.fx || []).map((f) => (f.op === 'addCard' && f.id === id ? { ...f, id: key } : f)) }); return key; }); return fight([...made, ...Array(o.fill == null ? 12 : o.fill).fill(filler)], o); };
@@ -991,6 +992,101 @@ const playId = (S, re) => act(S, legal(S).find((a) => a.t === 'play' && re.test(
 	{ const [t, , ph] = win((Q, mm) => { mm.deck.push('cu-guiltygrudge'); mm.fade = { 'cu-guiltygrudge': 4 }; }); A(!t.deck.includes('cu-guiltygrudge') && ph !== 'lost', 'Guilty Grudge leaves the deck after its 5th combat', ph); }
 	{ const [t] = win((Q, mm) => { mm.deck.push('cu-guiltygrudge'); }); A(t.deck.includes('cu-guiltygrudge') && t.fade['cu-guiltygrudge'] === 1, 'and not before'); }
 	{ const [t, mh, ph] = win((Q, mm, u) => { u.maxHpAdd = -2; }); A(t.maxHp <= mh - 2 + 12 && ph !== 'lost' && t.bonusHp <= -2 + 12, 'max HP a card cost in a fight is lost for the run', [t.maxHp, mh, t.bonusHp]); }
+}
+// ================================================================= the second set's KEY ITEMS, batch 7 (rules 23): starter, common, uncommon, rare
+const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, filler, { ...o, relics: ids });
+{
+	const K7 = SPIRE2_KEYS.filter((k) => k.since === 23), k7 = new Set(K7.map((k) => k.id));
+	A(K7.length === 55 && same(count(K7, (k) => k.tier), { common: 9, rare: 24, uncommon: 22 }) && K7.every((k) => k.kind === 'key' && k.from === 'spire2' && k.text.length > 8 && (k.passive || k.triggers || k.run) && k.price >= 180 && KEY.get(k.id) === k), 'batch 7 is 55 key items: 9 common, 22 uncommon, 24 rare; each does something in a fight or on the road', count(K7, (k) => k.tier));
+	const bagSrc = fs.readFileSync(path.join(HERE, '../bag.js'), 'utf8');
+	const gameItem = new Set([...bagSrc.slice(bagSrc.indexOf('export const ITEMS = {')).matchAll(/^\t[a-z0-9_]+:\s*\{\s*name:\s*'([^']+)'/gm)].map((m) => norm2(m[1])));
+	const theirs = new Set([...RMAP, ...MAP].map((r) => norm2(r[1]))), old = new Set([...SPIRE_KEYS, ...KEY_ITEMS, ...ITEM.values(), ...SPIRE_CARDS, ...MOVE_CARDS, ...SPIRE2_CARDS].map((x) => norm2(x.name)));
+	A(K7.every((k) => gameItem.has(norm2(k.name))), 'each is named after an item of the overworld game (the owner: its remaining items first)', K7.filter((k) => !gameItem.has(norm2(k.name))).map((k) => k.name));
+	A(SPIRE2_KEYS.every((k) => !old.has(norm2(k.name)) && !theirs.has(norm2(k.name)) && !KEY_ITEMS.some((x) => x.id === k.id) && !SPIRE_KEYS.some((x) => x.id === k.id)) && new Set(SPIRE2_KEYS.map((k) => norm2(k.name))).size === SPIRE2_KEYS.length, 'none takes a name or an id in use, or a name of that game', SPIRE2_KEYS.filter((k) => old.has(norm2(k.name)) || theirs.has(norm2(k.name))).map((k) => k.name));
+	const used = new Set(RMAP.filter((r) => r[4] && r[5] !== 'first').map((r) => r[4]));
+	A(SPIRE2_KEYS.every((k) => used.has('key:' + k.id)) && RMAP.filter((r) => r[4] && r[5] !== 'first' && !SPIRE2_KEYS.some((k) => 'key:' + k.id === r[4])).map((r) => r[4]).sort().join() === 'key:bicycle,key:galaricacuff,key:masterpieceteacup', 'every one is the answer to a row; 3 more rows are answered by a key item there already was (Bicycle, Galarica Cuff, Masterpiece Teacup)');
+	A(SPIRE2_KEYS.every((k) => ITEM_ICON[k.id]), 'each has its icon', SPIRE2_KEYS.filter((k) => !ITEM_ICON[k.id]).map((k) => k.id));
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules22_records.json'), 'utf8'));
+	const mine = [...CARD.entries()].filter(([k]) => /^(t:|h:|h\d+:)/.test(k)); for (const [k] of mine) CARD.delete(k);
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 22 && same(digest(o.R), r.end) && !o.R.relics.some((x) => k7.has(x.id))); });
+	for (const [k, v] of mine) CARD.set(k, v);
+	A(Run.RUN_REV >= 23 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 22) && bad.length === 0, 'the eight runs recorded under rules 22 play to the very same end, and find no key item of batch 7', bad.map((r) => r.seed));
+}
+// ---- in a fight
+{
+	let d, S = RL(['pokedoll']); A(me(S).conds.doll === 1 && me(end(S)).conds.doll === 2, 'Poke Doll: Stitch 1 at the start of each turn');
+	S = RL(['polkadotbow']); A(me(S).conds.doll === 7 && me(end(S)).conds.doll === 9, 'Polkadot Bow: Stitch 5 at the start of the combat and 2 each turn');
+	S = RL(['adamantorb']); A(me(S).energy === 5 && me(end(S)).energy === 3, 'Adamant Orb: 2 more energy on the first turn');
+	S = RL(['machinepart']); A(me(S).charges.length === 3 && me(S).charges.every((c) => c.t === 'Electric'), 'Machine Part: 3 Electric charges at the start of the combat');
+	S = RL(['dracoplate']); { const h1 = me(S).hand.length; S = end(S); S = end(S); const h3 = me(S).hand.length; S = end(S); A(h1 === 7 && h3 === 7 && me(S).hand.length === 5, 'Draco Plate: 2 more cards on each of the first 3 turns', [h1, h3, me(S).hand.length]); }
+	S = RL(['pinkbow'], ['tr-dollguard', 'sx-dollpoke', 't:hit']); S = PL(S, 'tr-dollguard'); S = PL(S, 't:hit', foe(S).uid); A(me(S).block === 0, 'Pink Bow: nothing for an Attack of your own'); S = PL(S, 'sx-dollpoke', foe(S).uid); A(me(S).block === 2, 'and 2 Block when your Doll attacks');
+	S = RL(['ironplate']); A(raw(S).hand.some((x) => x.id === 'sx-sacredblade' && x.bonus === 10), 'Iron Plate: Temper 10 at the start of the combat');
+	S = RL(['flameplate'], [], { foes: 2 }); A(foe(S, 0).hp === 291 && foe(S, 1).hp === 291, 'Flame Plate: 9 damage to ALL enemies at the start of the combat');
+	S = RL(['vsrecorder']); S = end(S); const v2 = me(S).hand.length; S = end(S); A(v2 === 5 && me(S).hand.length === 6, 'Vs. Recorder: 1 more card every third turn');
+	S = RL(['dreadplate'], ['tr-cursescript'], { foes: 2 }); rawFoe(S, 0).hp = 5; raw(S).hp -= 10; { const hp = me(S).hp; S = PL(S, 'tr-cursescript', foe(S, 0).uid); S = end(S); A(rawFoe(S, 0).fainted && me(S).hp === hp + 3, 'Dread Plate: 3 HP healed when Hex takes an enemy', [me(S).hp, hp]); }
+	S = RL(['workskey', 'suitekey', 'roseincense']); const e1 = me(S).energy; S = end(S); const e2 = me(S).energy; S = end(S); A(e1 === 3 && e2 === 5 && me(S).energy === 6 && me(S).conds.strength === 1 && me(S).conds.dexterity === 1, 'Works Key: 2 energy on turn 2; Suite Key: 3 energy on turn 3; Rose Incense: 1 Strength and 1 Dexterity on turn 3');
+	S = RL(['duskball']); A(raw(S).draw.filter((x) => x.id === 'tr-shade').length + raw(S).hand.filter((x) => x.id === 'tr-shade').length === 3, 'Dusk Ball: 3 Shades into the draw pile at the start of the combat');
+	S = RL(['skyplate'], ['t:two', 't:two', 't:two', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 't:two'); S = PL(S, 't:two'); A(me(S).block === 0, 'Sky Plate: nothing for 4 energy spent'); S = PL(S, 't:two'); A(me(S).block === 10, 'and 10 Block at the 5th');
+	S = RL(['eonmail'], ['t:ex', 't:ex', 't:ex', 't:ex', 't:ex']); for (let i = 0; i < 4; i++) S = PL(S, 't:ex'); A(me(S).hand.length === 1, 'Eon Mail: nothing for 4 cards Exhausted'); S = PL(S, 't:ex'); A(me(S).hand.length === 1, 'the 5th draws a card');
+	S = RL(['fistplate'], ['t:hit', 't:hit', 't:hit']); S = PL(S, 't:hit', foe(S).uid); S = PL(S, 't:hit', foe(S).uid); A(foe(S).hp === 288, 'Fist Plate: two Attacks are two Attacks'); S = PL(S, 't:hit', foe(S).uid); A(foe(S).hp === 276, 'the third in a turn deals 6 more to a random enemy');
+	S = RL(['stoneplate'], ['t:zero']); raw(S).hand.push({ k: 9900, id: 'sx-megastrike+' }, { k: 9901, id: 'sx-megastrike' }); raw(S).energy = 5; { const h0 = foe(S).hp; S = playId(S, /^sx-megastrike\+$/); const h1 = foe(S).hp; S = playId(S, /^sx-megastrike$/); A(h0 - h1 === 23 && h1 - foe(S).hp === 14, 'Stone Plate: an upgraded Attack deals 3 more (20 becomes 23); a plain one does not'); }
+	S = RL(['shedshell', 'waveincense'], ['tr-megaguard']); S = PL(S, 'tr-megaguard'); S = end(S); A(foe(S).hp === 294, 'Shed Shell: ending the turn with 10 Block or more deals 6 to a random enemy (Wave Incense gave 4 more Block for a turn with no Attack)');
+	S = RL(['waveincense'], ['t:hit']); S = PL(S, 't:hit', foe(S).uid); { const Q = raw(S); S = act(S, { t: 'end' }); A(foe(S).hp === 294, 'Wave Incense: nothing in a turn with an Attack'); }
+	S = RL(['icicleplate', 'coupon3'], ['tr-doubletraining', 'tr-bonestuffing', 't:energy']); S = PL(S, 't:energy'); { const hn = me(S).hand.length; S = PL(S, 'tr-doubletraining'); S = PL(S, 'tr-bonestuffing'); A(me(S).block === 7 && me(S).hand.length === hn, 'Icicle Plate: 7 Block for the first Power of the combat only; Coupon 3: a card for each Power played'); }
+	S = RL(['rockincense']); A(foe(S).hp === 285, 'Rock Incense: 15 damage to a random enemy at the start of the combat');
+	S = RL(['parcel'], ['tr-shadowwarden', 'tr-shadowwarden']); S = PL(S, 'tr-shadowwarden'); S = PL(S, 'tr-shadowwarden'); A(me(S).block === 16 + 4, 'Parcel: 4 Block the first time a card of yours makes a card each turn');
+	S = RL(['earthplate']); A([...raw(S).draw, ...raw(S).hand].filter((x) => /\+$/.test(x.id)).length <= 2, 'Earth Plate: up to 2 cards of the draw pile are upgraded at the start of the combat');
+	{ const Q = fight(['tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard'], { relics: ['earthplate'] }); A([...raw(Q).draw, ...raw(Q).hand].filter((x) => x.id === 'tr-megaguard+').length === 2, 'with cards that can be upgraded: exactly 2'); }
+	S = RL(['splashplate'], [], {}, 't:zero'); raw(S).every = raw(S).every || {}; for (let i = 0; i < 5; i++) S = PL(S, 't:zero'); S = end(S); for (let i = 0; i < 4; i++) S = PL(S, 't:zero'); A(me(S).block === 0, 'Splash Plate: nothing for 9 Skills'); S = PL(S, 't:zero'); A(me(S).block === 7, 'the 10th Skill of the combat gives 7 Block');
+	S = RL(['fullincense'], ['t:block', 't:block']); S = PL(S, 't:block'); S = PL(S, 't:block'); A(me(S).block === 15, 'Full Incense: the first Block of the combat is doubled (5 and 5, then 5)');
+	S = RL(['fullrestore'], [], { foeCard: 't:foehit', foes: 4 }); { const hp = me(S).hp; S = end(S); A(me(S).hp === hp - 20, 'Full Restore: no more than 20 HP lost in a round (four hits of 10)', hp - me(S).hp); const h2 = me(S).hp; S = end(S); A(me(S).hp === Math.max(0, h2 - 20) || S.phase === 'lost', 'and again the round after'); }
+	{ const Q = fight(['tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard', 'tr-megaguard'], { relics: ['gracidea'] }); A(raw(Q).hand.length === 5 && raw(Q).hand.every((x) => x.id === 'tr-megaguard+') && raw(Q).draw.every((x) => x.id === 'tr-megaguard'), 'Gracidea: the first hand of the combat is upgraded'); }
+	S = RL(['oldcharm']); A(raw(S).hand.length === 7 && raw(S).hand.slice(-2).every((x) => CARD.get(x.id).ethereal), 'Old Charm: 2 random Ethereal cards at the start of the combat');
+	S = RL(['pass'], ['sx-reapingslash']); S = end(S); A(costIn(S, 'sx-reapingslash') === 2, 'Pass: a card kept in the hand costs 1 less'); S = end(S); A(costIn(S, 'sx-reapingslash') === 1, 'and 1 less again the turn after, until it is played');
+	S = RL(['bigroot'], ['t:pay', 't:pay']); raw(S).hp -= 5; { const hp = me(S).hp; S = PL(S, 't:pay'); A(me(S).hp === hp, 'Big Root: the first HP you lose during your turn is healed'); S = PL(S, 't:pay'); A(me(S).hp === hp - 1, 'not the second'); }
+	S = RL(['psncureberry'], ['t:block']); raw(S).hand.push({ k: 9902, id: 'sx-sting' }); S = playId(S, /^sx-sting$/); A(me(S).conds.dexterity === 1 && !me(end(S)).conds.dexterity, 'Psncureberry: a Sting played gives 1 Dexterity until the end of the turn');
+	TC('t:three', { cost: 3 }); S = RL(['meadowplate', 'galactickey', 'lustrousorb'], ['t:two', 't:two', 't:three', 't:zero', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 't:zero'); A(me(S).block === 0 && !me(S).conds.strength, 'a card that costs 0 does nothing for them');
+	S = PL(S, 't:two'); S = PL(S, 't:two'); { const e = me(S).energy; S = PL(S, 't:three'); A(me(S).block === 12 && me(S).conds.strength === 1 && me(S).energy === e - 3 + 1, 'Meadow Plate: 4 Block for a card that costs 2 or more; Lustrous Orb: 1 Strength for the first of them each turn; Galactic Key: 1 energy for one that costs 3'); }
+	S = RL(['silverwing']); A(me(S).energy === 3 && me(end(S)).energy === 4, 'Silver Wing: 1 more energy next turn, at the end of each turn');
+	S = RL(['gsball'], [], { foes: 2 }); TC('t:chan', { fx: [{ op: 'channel', type: 'Ice' }] }); S = RL(['gsball'], ['t:chan'], { foes: 2 }, 't:chan'); for (let i = 0; i < 5; i++) S = PL(S, 't:chan'); S = end(S); S = PL(S, 't:chan'); A(foe(S, 1).hp > 270 + 0 && rawFoe(S, 1).hp === foe(S, 1).hp, 'GS Ball: 6 charges are 6 charges'); { const h = foe(S, 1).hp; S = PL(S, 't:chan'); A(h - foe(S, 1).hp >= 30, 'the 7th Channelled in a combat deals 30 to ALL enemies', h - foe(S, 1).hp); }
+	S = RL(['pokeblockcase']); A(raw(S).hand.length === 7 && raw(S).hand.slice(-2).every((x) => CARD.get(x.id).trainer), 'Pokeblock Case: 2 random Trainer cards at the start of the combat');
+	{ const Q = fight(['t:two', 't:two', 't:two', 't:two', 't:two', 't:two', 't:zero', 't:zero', 't:two', 't:two'], { relics: ['przcureberry'], seed: 11 }); A(raw(Q).hand.filter((x) => x.id === 't:zero').length === 2, 'Przcureberry: 2 cards that cost 0 come from the draw pile at the start of the combat', raw(Q).hand.map((x) => x.id)); }
+	S = RL(['redscale'], ['t:hit', 't:zero', 'tr-doubletraining', 'tr-bonestuffing', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 't:hit', foe(S).uid); A(!me(S).conds.strength, 'Red Scale: an Attack and a Skill...'); S = PL(S, 'tr-bonestuffing'); S = PL(S, 't:zero'); A(me(S).conds.strength === 1 && me(S).conds.dexterity === 1, '...played in one turn give 1 Strength and 1 Dexterity, once');
+	S = RL(['parlyzheal'], ['t:zero']); raw(S).hand.push({ k: 9903, id: 'tr-megaguard' }); S = playId(S, /^tr-megaguard$/); A(me(S).block === 11 && raw(S).discard.some((x) => x.id === 'tr-megaguard+'), 'Parlyz Heal: a Skill played is upgraded for the rest of the combat');
+	S = RL(['iceheal'], ['t:str', 't:str']); S = PL(S, 't:str'); S = PL(S, 't:str'); A(me(S).conds.strength === 6, 'Ice Heal: the first Strength gained in a combat is doubled (2 and 2, then 2)');
+	S = RL(['healball'], ['tr-megaguard', 't:block']); S = PL(S, 'tr-megaguard'); S = PL(S, 't:block'); S = end(S); A(me(S).block === 10, 'Heal Ball: up to 10 Block is kept (of 16)'); S = end(S); A(me(S).block === 10, 'and kept again');
+	S = RL(['dowsingmchn'], ['t:vuln', 't:vuln']); S = PL(S, 't:vuln', foe(S).uid); S = PL(S, 't:vuln', foe(S).uid); A(foe(S).conds.vulnerable === 6, 'Dowsing Mchn: the first debuff of the combat is applied twice (2 and 2, then 2)');
+	S = RL(['berry']); A(raw(S).hand.length === 6 && me(S).hand[5].cost === 0, 'Berry: a random card at the start of the combat; it costs 0 this turn');
+	S = RL(['bitterberry']); A(KEY.get('bitterberry').triggers[0].on === 'itemUsed' && KEY.get('bitterberry').triggers[0].if.by === 'self', 'Bitter Berry listens for a held item used by the Pokemon itself');
+}
+// ---- on the road
+{
+	const { chooseRun } = await import('../../pokespire/js/autoplay.js');
+	const lcg = (x) => () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+	const K = (id) => ({ kind: 'key', id });
+	const win = (keys, prep) => {
+		let Q = Run.newRun({ seed: 4242, rev: Run.RUN_REV }); const r = lcg(4242); for (let n = 0; n < 300 && !(Q.combat && Q.combat.phase === 'player'); n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		Q.relics.push(...keys.map(K)); if (prep) prep(Q); for (const u of Q.combat.units) if (u.side === 'foe') u.hp = 1;
+		const money = Q.money;
+		for (let n = 0; n < 400 && Q.combat && Q.combat.phase !== 'won' && Q.phase !== 'lost'; n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		return [Q, Q.money - money];
+	};
+	const base = win([])[1], gold = win(['goldberry'])[1], more = win(['coupon1'])[1];
+	A(base > 0 && gold === base + 15, 'Gold Berry: a fight won pays 15 more', [base, gold]);
+	A(more === Math.round(base * 1.25), 'Coupon 1: fights pay 25% more', [base, more]);
+	{ const [Q] = win([]), [P] = win(['mysteryberry'], (q) => { q.stats.wins = 1; }), [O] = win(['mysteryberry']); const n = Q.pending.reward.cards.length, extra = P.pending.reward.cards[P.pending.reward.cards.length - 1];
+		A(P.pending.reward.cards.length === n + 1 && CARD.get(extra.id).kind === 'power' && O.pending.reward.cards.length === n, 'Mysteryberry: every other fight won, the card reward has 1 more card, a Power', [n, P.pending.reward.cards.length, O.pending.reward.cards.length]); }
+	{ const [E] = win([], (q) => { q.fight.type = 'elite'; }), [P] = win(['pokeball'], (q) => { q.fight.type = 'elite'; }); const extra = P.pending.reward.cards[P.pending.reward.cards.length - 1];
+		A(P.pending.reward.cards.length === E.pending.reward.cards.length + 1 && CARD.get(extra.id).r === 'R', 'Poke Ball: an elite\'s card reward has 1 more card, a Rare one'); }
+	{ let [Q] = win(['flowermail', 'coupon2'], (q) => { q.cardsAdded = 4; }); for (const m of Q.team) if (m.hp > 0) m.hp = Math.min(m.hp, 2); const money = Q.money, hp = Q.team.map((m) => m.hp); Q = Run.actRun(Q, Run.legalRun(Q).find((a) => a.t === 'take'));
+		A(Q.money === money + 15 && Q.team.every((m, i) => hp[i] <= 0 || m.hp === Math.min(m.maxHp, hp[i] + 20)), 'Coupon 2: 15 Poke Dollars for a card learned; Flower Mail: the 5th card learned heals the team 20 HP', [Q.money - money, hp, Q.team.map((m) => m.hp)]); }
+	// (an event and a rest, found by playing on)
+	const until = (keys, test) => { for (const seed of [11, 12, 13, 14, 15, 16]) { let Q = Run.newRun({ seed, rev: Run.RUN_REV }); const r = lcg(seed); for (let n = 0; n < 900 && Q.phase !== 'won' && Q.phase !== 'lost'; n++) { const a = chooseRun(Q, Run.legalRun, r); const got = test(Q, a, keys); if (got) return got; Q = Run.actRun(Q, a); } } return null; };
+	const ev = until(['bluecard'], (Q, a, keys) => { const P = structuredClone(Q); P.relics.push(...keys.map(K)); for (const m of P.team) if (m.hp > 0) m.hp = 1; let N; try { N = Run.actRun(P, a); } catch (e) { return null; } return N.phase === 'event' && Q.phase !== 'event' ? N.team.filter((m) => m.hp > 0).map((m) => m.hp) : null; });
+	A(ev && ev.length > 0 && ev.every((hp) => hp === 6), 'Blue Card: coming to an event heals your Pokemon 5 HP', ev);
+	const rest = until(['honey'], (Q, a, keys) => { if (a.t !== 'heal') return null; const P = structuredClone(Q); P.relics.push(...keys.map(K)); const n = P.bag.length; const N = Run.actRun(P, a); return [N.bag.length - n, N.bag.slice(-2).every((id) => ITEM.get(id).berry)]; });
+	A(rest && rest[0] === 2 && rest[1], 'Honey: a rest at a Pokemon Center finds 2 berries', rest);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
