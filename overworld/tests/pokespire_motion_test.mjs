@@ -145,7 +145,7 @@ try {
 		await draw('');
 		await draw(U + `foe.hp = 0; foe.fainted = true;`);
 		foe = await look('foe');
-		A(/fx-faint/.test(foe.cls) && /^g1-faint$/.test(foe.anim) && /steps\(1|step-end/.test(foe.timing) && /g1-shadow-faint/.test(foe.shAnim) && await page.evaluate(() => getComputedStyle(document.querySelector('.ps-unit.side-foe .ps-mon')).animationName === 'g1-faint-hold'), `[${name}] a Pokémon that faints sinks to the ground (the fall wins over the hit that caused it) and its shadow fades`, foe);
+		A(/fx-faint/.test(foe.cls) && /^g1-faint$/.test(foe.anim) && /steps\(1|step-end/.test(foe.timing) && /g1-shadow-faint/.test(foe.shAnim) && await page.evaluate(() => getComputedStyle(document.querySelector('.ps-unit.side-foe .ps-mon')).animationName === 'g1-faint-hold'), `[${name}] a Pokémon that faints goes down (the fall wins over the hit that caused it) and its shadow fades`, foe);
 		await shot('5_faint');
 		A(await waitFor(() => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.ps-unit.side-foe .ps-mon')).opacity) === 0), 3000), `[${name}] and then it is gone`);
 		await draw(U + `foe.hp = 0; foe.fainted = true;`);

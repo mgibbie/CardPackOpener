@@ -1139,7 +1139,7 @@ function combatScreen(main, v, L) {
 			}
 			else if (u.hp > p.hp) { e.classList.add('fx-heal'); mon.appendChild(h('div', 'ps-float heal', '+' + (u.hp - p.hp))); fxSound('mend'); }
 			if (u.block > p.block) { e.classList.add('fx-block'); fxSound('block'); }
-			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); }
+			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }   // (it topples and lands in a puff of dust: motion.css)
 			if (u.side === 'you' && !step && !u.fainted && (u.energy < p.energy || u.hand < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && (step ? step.by === u.uid && step.played : C.round > was.round && (!was.stepped || p.intent))) e.classList.add('fx-lunge');   // (after its own turn was shown, it does not lunge again)
 		} else if (!u.fainted) { e.classList.add('fx-enter'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }
