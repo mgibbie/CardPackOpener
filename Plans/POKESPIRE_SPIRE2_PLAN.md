@@ -319,3 +319,28 @@ a fight to check it does what its words say.
   - **Steady Hand** upgrades 4 Skills (there: 4 cards gain "draw 2 when played").
   - These are strong: seven of them are 1 more energy every turn. The first set's boss key items are the measure, and
     nobody has played with either.
+
+### Batch 10: key items 4: that game's Ancients', the last 45 (2026-12-17). Rules 26. EVERY RELIC ROW IS ANSWERED.
+- **Answered:** the last 45 relic rows. **298 of 298 relic rows and 595 of 595 card rows are answered.** The second
+  set is 400 cards and 192 key items; 5 more relic rows are answered by key items there already were, and 101 by the
+  first set's.
+- **The key items** (45, tier "ancient"): 37 give something once when you get them (cards, key items, upgrades, cards
+  forgotten, a few with a price), 8 change the road.
+- **Givers:** they hand out the cards that game's events and Ancients give (Ancient Fury, Bright Flame, Piercing
+  Whistle, Long Rest, Mauling Claw, a "card of the Ancients") and two more of the new curses.
+- **Names:** items of Inkwell, Loaded, Descent, Flatlands, Micatro's Pokermon and MicaSurvivor. All 45 icons drawn.
+- **Rules 26.** Eight runs recorded under rules 25 (`pokespire_rules25_records.json`) play to the same end.
+- Tests: `pokespire_spire2_test.mjs` (the cards, 491 checks) and `pokespire_spire2_keys_test.mjs` (the key items, 216): the one suite had outgrown the gate's five minutes and was split.
+- **Different from that game, or weak:**
+  - **Where that game lets you choose, most of these choose at random** (a card to learn, a card to change or forget):
+    a key item is picked up outside a fight and the page has no chooser there. Forgetting takes a plain card first.
+  - **Dash Boots** gives everything a Poke Mart sells, every time: as theirs, and as strong.
+  - **Extra Turn** (there: reroll a card reward once) offers 2 more cards. **Lawn Mower** (there: cook at a rest) makes
+    a Pokemon forget a plain card for 4 max HP. **Swift Boots** counts card rewards left untouched (there: you give
+    them up by a button). **Lantern Pendant** (there: the next chapter's map is one road) is 5 steps off the path.
+  - **Lowball**'s 5 key items are real ones that are lost one by one (there: wax copies).
+  - Max HP and HP numbers are scaled to this game, as in batch 9.
+  - **STILL WITHOUT A GIVER:** 9 of the 10 status cards of batch 6 (that game's enemies give them; no enemy here
+    does), and 3 of the 4 quest cards (its events give them). 2 of the 8 new curses come only from what gives a
+    random curse.
+  - Nothing here is tuned, and nobody has played with any of the second set.

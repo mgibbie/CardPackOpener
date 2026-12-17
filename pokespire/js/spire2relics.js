@@ -10,6 +10,9 @@
 const turn1 = (fx) => ({ on: 'turnStart', if: { turn: 1 }, fx });
 const hand1 = (fx) => ({ on: 'handDrawn', if: { turn: 1 }, fx });   // (once the first hand is drawn)
 const turnN = (n, fx) => ({ on: 'turnStart', if: { turn: n }, fx });
+/** (batch 10) the cards that game's Ancients give, and the cards that help a team-mate: what some key items hand out. */
+const ANCIENT_CARDS = ['tr-luckybounty', 'tr-brightflame', 'sx-maulingclaw', 'sx-ancientfury', 'tr-longrest', 'sx-piercingwhistle', 'sx-dollprotector', 'tr-cursetome'];
+const TEAM_CARDS = ['tr-helpingcheer', 'tr-helpingsignal', 'tr-helpinglift', 'tr-teamhuddle', 'tr-teamrally', 'sx-tagtackle', 'sx-passingball', 'tr-mirrorguard'];
 
 export const SPIRE2_KEYS = [
 	// ============================================================ batch 7 (rules 23): what a character begins with, and the common, uncommon and rare ones
@@ -181,4 +184,56 @@ export const SPIRE2_KEYS = [
 		{ id: 'lampoil', name: 'Lamp Oil', text: 'When you get this, find 2 more random key items, and a Pokémon of yours is cursed.', gain: { bell: 2 }, run: {} },
 		{ id: 'eggcharm', name: 'Egg Charm', text: 'When you get this, your Pokémon learn 5 cards.', gain: { cards: 5 }, run: {} },
 	].map((k) => ({ ...k, tier: 'ancient', since: 25 })),
+	// ============================================================ batch 10 (rules 26): that game's Ancients' relics, the last 45
+	// (named after items of Inkwell, Loaded, Descent, Flatlands, Micatro's Pokermon and MicaSurvivor)
+	...[
+		// ---- when you get them: cards
+		{ id: 'shortstory', name: 'Short Story', text: 'When you get this, a Pokémon of yours learns a random Rare Trainer card.', gain: { rareCards: 1 } },
+		{ id: 'skull', name: 'Skull', text: 'When you get this, a plain 1-cost card of a Pokémon of yours becomes a card of the Ancients.', gain: { basicInto: ANCIENT_CARDS } },
+		{ id: 'wyrmscale', name: 'Wyrm Scale', text: 'When you get this, 3 cards of your Pokémon (plain ones first) become Mauling Claws.', gain: { become: { n: 3, id: 'sx-maulingclaw' } } },
+		{ id: 'floatycape', name: 'Floaty Cape', text: 'When you get this, your Pokémon are cursed twice and learn 3 Spooky Plates.', gain: { curses: 2, card: ['tr-spookyplate', 'tr-spookyplate', 'tr-spookyplate'] } },
+		{ id: 'bookends', name: 'Bookends', text: 'When you get this, a Pokémon of yours learns a card of the Ancients.', gain: { cardOf: ANCIENT_CARDS } },
+		{ id: 'manastar', name: 'Mana Star', text: 'When you get this, a Skill of a Pokémon of yours is kept ready (it starts each combat in the hand).', gain: { bottle: 'skill' } },
+		{ id: 'rock', name: 'Rock', text: 'When you get this, a Pokémon of yours learns a random Rare Trainer card, and one is cursed with an Iron Ball.', gain: { rareCards: 1, curseId: 'cu-ironball' } },
+		{ id: 'lockbox', name: 'Lockbox', text: 'When you get this, a Pokémon of yours learns Upgrade (all its cards are upgraded for a combat).', gain: { card: 'tr-upgrade' } },
+		{ id: 'doubletake', name: 'Double Take', text: 'When you get this, your Pokémon learn 2 cards.', gain: { cards: 2 } },
+		{ id: 'crateofropes', name: 'Crate of Ropes', text: 'When you get this, find 2 more random key items; a Pokémon of yours learns another of its plain Attack and of its plain Block card.', gain: { keys: 2, basics: 1 } },
+		{ id: 'spareink', name: 'Spare Ink', text: 'When you get this, a Pokémon of yours learns a random Trainer card.', gain: { trainerCards: 1 } },
+		{ id: 'healingdraught', name: 'Healing Draught', text: 'When you get this, 2 plain 1-cost cards of your Pokémon become better moves of their own, and each Pokémon loses 6 max HP.', gain: { transformPlain: 2, loseMaxHp: 6 } },
+		{ id: 'crateofbombs', name: 'Crate of Bombs', text: 'When you get this, a Pokémon of yours learns a card and you find a berry.', gain: { cards: 1, berries: 1 } },
+		{ id: 'longhand', name: 'Long Hand', text: 'When you get this, a Pokémon of yours learns a card that helps its team-mates.', gain: { cardOf: TEAM_CARDS } },
+		{ id: 'hearttonic', name: 'Heart Tonic', text: 'When you get this, find a berry; a Pokémon of yours is cursed with a Guilty Grudge (it leaves after 5 combats).', gain: { berries: 1, curseId: 'cu-guiltygrudge' } },
+		{ id: 'lifeshard', name: 'Life Shard', text: 'When you get this, 2 plain 1-cost cards of your Pokémon are upgraded.', gain: { upgradePlain: 2 } },
+		{ id: 'emberidol', name: 'Ember Idol', text: 'When you get this, a Pokémon of yours learns Ancient Fury.', gain: { card: 'sx-ancientfury' } },
+		{ id: 'extrapage', name: 'Extra Page', text: 'When you get this, a random card of a Pokémon of yours becomes another of its moves, upgraded.', gain: { transform: 1 } },
+		{ id: 'bighand', name: 'Big Hand', text: 'When you get this, every plain 1-cost Attack of your Pokémon is upgraded.', gain: { upgradeBasics: 'attack' } },
+		{ id: 'hardedges', name: 'Hard Edges', text: 'When you get this, every plain 1-cost Block card of your Pokémon is upgraded.', gain: { upgradeBasics: 'block' } },
+		{ id: 'pairswell', name: 'Pairs Well', text: 'When you get this, a Pokémon of yours learns a second copy of one of its cards.', gain: { copyCard: true } },
+		{ id: 'cloudinajar', name: 'Cloud In A Jar', text: 'When you get this, your Pokémon learn 2 Long Rests.', gain: { card: ['tr-longrest', 'tr-longrest'] } },
+		{ id: 'oldgear', name: 'Old Gear', text: 'When you get this, your Pokémon forget 5 cards (plain ones first). After each combat you win, one of them comes back upgraded.', gain: { stash: 5 } },
+		{ id: 'bomb', name: 'Bomb', text: 'When you get this, your Pokémon forget 2 cards (plain ones first), and each loses 16 HP (never its last).', gain: { removeBasics: 2, loseHp: 16 } },
+		{ id: 'wingdust', name: 'Wing Dust', text: 'When you get this, your Pokémon forget 3 cards (plain ones first), and one is cursed with a Fool\'s Trick.', gain: { removeBasics: 3, curseId: 'cu-foolstrick' } },
+		{ id: 'openvowels', name: 'Open Vowels', text: 'When you get this, your Pokémon learn 3 cards.', gain: { cards: 3 } },
+		{ id: 'lastword', name: 'Last Word', text: 'When you get this, your Pokémon learn 4 cards.', gain: { cards: 4 } },
+		{ id: 'antlercharm', name: 'Antler Charm', text: 'When you get this, each of your Pokémon loses 5 max HP, and they learn 3 Legend Charms.', gain: { loseMaxHp: 5, card: ['tr-legendcharm', 'tr-legendcharm', 'tr-legendcharm'] } },
+		{ id: 'plural', name: 'Plural', text: 'When you get this, a Pokémon of yours learns Bright Flame.', gain: { card: 'tr-brightflame' } },
+		{ id: 'openingline', name: 'Opening Line', text: 'When you get this, a Pokémon of yours learns Piercing Whistle.', gain: { card: 'sx-piercingwhistle' } },
+		{ id: 'oncemore', name: 'Once More', text: 'When you get this, 3 random Attacks of your Pokémon are upgraded, and one is kept ready (it starts each combat in the hand).', gain: { upgrade: { n: 3, kind: 'attack' }, bottle: 'attack' } },
+		// ---- when you get them: the rest
+		{ id: 'lanternpendant', name: 'Lantern Pendant', text: 'Five times, you may go to any stop of the next row, whatever the paths.', gain: { wings: 5 } },
+		{ id: 'springanklet', name: 'Spring Anklet', text: 'When you get this, lose all your Poké Dollars. The cards of your next card reward are upgraded.', gain: { loseMoney: true, rewardUp: 1 } },
+		{ id: 'reliccrown', name: 'Relic Crown', text: 'The cards of your next 3 card rewards are upgraded. The next treasure you open is empty.', gain: { rewardUp: 3, emptyChests: 1 } },
+		{ id: 'skyfeather', name: 'Sky Feather', text: 'When you get this, find a random Rare key item.', gain: { rareKey: 1 } },
+		{ id: 'lowball', name: 'Lowball', text: 'When you get this, find 5 random key items. After every 3 combats you win, the first of them left is lost.', gain: { wax: 5 } },
+		{ id: 'microwave', name: 'Microwave', text: 'The next Gym you beat gives you 2 more random key items.', gain: { gymBonus: 2 } },
+		// ---- on the road
+		{ id: 'extraturn', name: 'Extra Turn', text: 'Card rewards offer 2 more cards.', run: { extraCards: 2 } },
+		{ id: 'vinehook', name: 'Vine Hook', text: 'Every 3rd fight with wild Pokémon or a Trainer you win, a random card of your Pokémon is upgraded.', run: { fightUpgrade: 3 } },
+		{ id: 'washingmachine', name: 'Washing Machine', text: 'The cards of every card reward are upgraded.', run: { rewardUpgradeAll: true } },
+		{ id: 'dashboots', name: 'Dash Boots', text: 'When you come to a Poké Mart, you are given everything it sells.', run: { shopAll: true } },
+		{ id: 'lawnmower', name: 'Lawn Mower', text: 'When you rest at a Pokémon Center, a Pokémon of yours forgets a plain 1-cost card and gains 4 max HP.', run: { restForget: 4 } },
+		{ id: 'swiftboots', name: 'Swift Boots', text: 'Every 2nd card reward you leave without taking a card gives you a random key item.', run: { skipKey: 2 } },
+		{ id: 'springsoles', name: 'Spring Soles', text: 'When you rest at a Pokémon Center, each of your Pokémon gains 3 max HP.', run: { restMaxHp: 3 } },
+		{ id: 'rope', name: 'Rope', text: 'Whenever you beat an elite, 4 random cards of your Pokémon are upgraded.', run: { eliteUpgrade: 4 } },
+	].map((k) => ({ run: {}, ...k, tier: 'ancient', since: 26 })),
 ].map((k) => ({ ...k, kind: 'key', from: 'spire2', price: k.tier === 'rare' ? 300 : k.tier === 'uncommon' || k.tier === 'shop' ? 240 : 180 }));
