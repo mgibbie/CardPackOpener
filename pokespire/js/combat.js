@@ -27,6 +27,12 @@ export const ABILITY = new Map(ABILITY_CARDS.map((c) => [c.id, c]));
 // (S3: each move card's upgraded form stands in the same table under "<id>+". Its `id` is still the card's own, so its
 //  picture, its effects on the field and every rule that names a card know it for the same card.)
 for (const c of [...CARD.values()]) { const u = upgradeCard(c); if (u) CARD.set(u.key, u); }
+/** Rules 28 (the owner's tuning, 2026-12-17): a card that was changed keeps what it WAS in `old`; a fight of earlier rules plays it as it was
+ *  (its cost and what it does), upgraded form and all. Everything else reads the card as it is now. */
+export const TUNED = 28;
+const OLD = new Map();
+for (const c of [...CARD.values()]) if (c.old && !c.up) { const o = { ...c, ...c.old }; delete o.old; OLD.set(c.id, o); const u = upgradeCard(o); if (u) OLD.set(u.key, u); }
+const cardIn = (S, id) => (S.rules < TUNED && OLD.get(id)) || CARD.get(id);
 const cardOf = (id) => CARD.get(id) || ABILITY.get(id) || null;
 const baseId = (id) => String(id || '').replace(/^h\d+:/, '').replace(/\+$/, '');   // (a card's own id, whatever its upgrade)
 
@@ -615,7 +621,7 @@ const canLoseItem = (S, u, ig) => u.item && !(mods(S, u, 'noSteal', ig).some((p)
 
 // ---------------------------------------------------------------- costs and what may be played
 function costOf(S, u, inst) {
-	const c = CARD.get(inst.id);
+	const c = cardIn(S, inst.id);
 	if (!c) return 0;
 	if (inst.free || inst.zero) return 0;   // (S5: free until it is played; or free for the whole combat)
 	{ const ff = mods(S, u, 'freeFirst').reduce((x, p) => Math.max(x, p.n || 1), 0); if (ff > 0 && (u.t.played || 0) < ff && c.cost !== 'X') return 0; }   // (spire 2, batch 4)
@@ -799,7 +805,7 @@ export function act(S0, a) {
 
 /** Play a card's effect (the cost is paid). For a player's card or an enemy's intent. */
 function playCard(S, u, inst, tgt, ally, opt = {}) {
-	const c = CARD.get(inst.id);
+	const c = cardIn(S, inst.id);
 	const targets = c.target === 'self' ? [u] : c.target === 'allEnemies' ? foesOf(S, u) : c.target === 'randomEnemy' ? [pick(S, foesOf(S, u))].filter(Boolean)
 		: c.target === 'ally' ? [tgt || pick(S, alliesOf(S, u)) || u] : [tgt || pick(S, foesOf(S, u))].filter(Boolean);
 	if (c.target === 'enemy' && mods(S, u, 'hitsAll').some((p) => p.id === baseId(c.id))) { targets.length = 0; targets.push(...foesOf(S, u)); }   // (spire 2, batch 2)

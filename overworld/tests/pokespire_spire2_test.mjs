@@ -57,8 +57,10 @@ const firstBy = new Map(FIRST.map((r) => [norm(r[1]), r]));
 const carried = MAP.filter((r) => r[8] === 'first');
 A(carried.length === 192 && carried.every((r) => { const f = firstBy.get(norm(r[1])); return f && f[2] === r[2] && f[6] === r[7]; }), `${carried.length} rows have the name and kind of a row of the first game's checklist and take its answer`, carried.filter((r) => { const f = firstBy.get(norm(r[1])); return !(f && f[2] === r[2] && f[6] === r[7]); }).map((r) => r[1]));
 // (owner, 2026-12-16: Stars are folded into energy: a card that cost Stars there costs 1 more energy here for every 2, rounded up)
+// (rules 28: where the owner's tuning made a card cost 1 more, the cost it was made with is the one that answers the row)
+const costWas = (c) => (c && c.old && c.old.cost != null ? c.old.cost : c && c.cost);
 const wantCost = (r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]); return !m ? r[3] : m[1] === 'X' ? 'X' : r[3] + Math.ceil(+m[1] / 2); };
-const offCost = MAP.filter((r) => r[8] !== 'first' && r[7] && r[7].startsWith('card:') && r[3] !== '-' && answerOf(r).cost !== wantCost(r));
+const offCost = MAP.filter((r) => r[8] !== 'first' && r[7] && r[7].startsWith('card:') && r[3] !== '-' && costWas(answerOf(r)) !== wantCost(r));
 A(offCost.length === 0, 'a card made for THIS list costs what the card it answers costs (and 1 more for every 2 Stars it cost there)', offCost.map((r) => [r[1], wantCost(r), answerOf(r).cost]));
 const open = MAP.filter((r) => !r[7]);
 A(DONE.every((s) => !open.some((r) => r[0] === s)), `the sets that are done (${DONE.join(', ') || 'none yet'}) have no row unanswered`, open.filter((r) => DONE.includes(r[0])).map((r) => r[1]));
@@ -228,7 +230,7 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	A(costIn(S, 'sx-heavystomp') === 3, 'Heavy Stomp costs 3');
 	S = PL(S, 't:hit', foe(S).uid); S = PL(S, 't:hit', foe(S).uid);
 	A(costIn(S, 'sx-heavystomp') === 1, 'and 1 less for each Attack played this turn');
-	S = PL(S, 'sx-heavystomp'); A(foe(S, 1).hp === 288, 'it deals 12 to ALL enemies');
+	S = PL(S, 'sx-heavystomp'); A(foe(S, 1).hp === 284, 'it deals 16 to ALL enemies');
 	S = withHand(['sx-relentlessslam', 't:foehit', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'sx-relentlessslam', foe(S).uid);
 	A(foe(S).hp === 286 && costIn(S, 't:foehit') === 0, 'Relentless Slam: 14 damage, and your next Attack costs 0');
 	S = withHand(['sx-blazingwave'], 't:zero', { foes: 2 }); S = PL(S, 'sx-blazingwave');
@@ -273,7 +275,7 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 {
 	TC('t:disc', { fx: [{ op: 'choose', from: 'hand', n: 1, then: 'discard' }] }); TC('t:discall', { fx: [{ op: 'choose', from: 'hand', all: true, then: 'discard' }] });
 	let S = withHand(['t:discall', 'tr-whippedputty', 'sx-flipkick'], 't:zero', { foes: 2, fill: 0 }); const e0 = me(S).energy; S = PL(S, 't:discall');
-	A(me(S).block === 6 && foe(S, 0).hp === 293 && foe(S, 1).hp === 293 && me(S).energy === e0 && raw(S).discard.filter((x) => /whippedputty|flipkick/.test(x.id)).length === 2, 'Sly: a Sly card an effect discards is played at once, for nothing (Whipped Putty: 6 Block; Flip Kick: 7 to ALL enemies), and lies in the discard pile after');
+	A(me(S).block === 10 && foe(S, 0).hp === 293 && foe(S, 1).hp === 293 && me(S).energy === e0 && raw(S).discard.filter((x) => /whippedputty|flipkick/.test(x.id)).length === 2, 'Sly: a Sly card an effect discards is played at once, for nothing (Whipped Putty: 10 Block; Flip Kick: 7 to ALL enemies), and lies in the discard pile after');
 	S = withHand(['tr-whippedputty'], 't:zero', { fill: 0 }); S = end(S);
 	A(me(S).block === 0, 'the discard at the end of the turn is not such an effect: nothing is played');
 	S = withHand(['t:discall', 'tr-basesand', 'tr-sachetcharm'], 't:zero', { fill: 0 }); S = PL(S, 't:discall');
@@ -371,7 +373,7 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	A(dealt(S, 'sx-grimfang')[0] === 9 + 8, 'Grim Fang: 9 damage, +4 for each card discarded this turn (2: 17)');
 	S = withHand(['sx-pinpointneedle', 't:zero', 't:zero']); A(costIn(S, 'sx-pinpointneedle') === 3, 'Pinpoint Needle costs 3');
 	S = PL(S, 't:zero'); S = PL(S, 't:zero');
-	A(costIn(S, 'sx-pinpointneedle') === 1 && dealt(S, 'sx-pinpointneedle')[0] === 15, 'and 1 less for each Skill played this turn; 15 damage');
+	A(costIn(S, 'sx-pinpointneedle') === 1 && dealt(S, 'sx-pinpointneedle')[0] === 20, 'and 1 less for each Skill played this turn; 20 damage');
 	S = withHand(['sx-ambushfang', 'tr-whippedputty', 't:foehit']); S = PL(S, 'sx-ambushfang', foe(S).uid);
 	A(foe(S).hp === 286 && costIn(S, 'tr-whippedputty') === 0 && costIn(S, 't:foehit') === 0 + CARD.get('t:foehit').cost, 'Ambush Fang: 14 damage, and your next Skill this turn costs 0 (an Attack costs what it did)');
 	S = PL(S, 'tr-whippedputty'); A(!raw(S).c.freeSkill, 'one Skill only');
@@ -538,7 +540,7 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	A(cardPool({ rules: 19 }).every((id) => !b4.has(id)) && cardPool({ rules: 20 }).some((id) => b4.has(id)), 'a "random card" in a fight of rules 19 is never one of batch 4');
 	// (Stars folded into energy: the checklist's Star costs against what these cards cost)
 	const star = MAP.filter((r) => r[0] === 'regent' && / Costs (\d+|X) Stars?\./.test(r[5]));
-	A(star.length === 23 && star.every((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = CARD.get(r[7].split(':')[1]); return m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2); }), 'the 23 cards that cost Stars there cost 1 more energy here for every 2 Stars, rounded up (X Stars: X energy)', star.filter((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = CARD.get(r[7].split(':')[1]); return !(m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2)); }).map((r) => [r[1], r[3], CARD.get(r[7].split(':')[1]).cost]));
+	A(star.length === 23 && star.every((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = { cost: costWas(CARD.get(r[7].split(':')[1])) }; return m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2); }), 'the 23 cards that cost Stars there cost 1 more energy here for every 2 Stars, rounded up (X Stars: X energy)', star.filter((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = { cost: costWas(CARD.get(r[7].split(':')[1])) }; return !(m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2)); }).map((r) => [r[1], r[3], CARD.get(r[7].split(':')[1]).cost]));
 }
 // ---- energy banked for next turn, and the Powers that hear energy
 {
@@ -801,7 +803,7 @@ const playId = (S, re) => act(S, legal(S).find((a) => a.t === 'play' && re.test(
 	S = PL(S, 't:vuln', foe(S).uid); [d, S] = dealt(S, 't:hit'); A(d === 12, 'Vulnerable is twice as strong on it (6 becomes 12, not 9)');
 	S = withHand(['sx-sharedpain', 't:vuln', 'tr-cursescript'], 't:zero', { foes: 2 }); S = PL(S, 't:vuln', foe(S, 0).uid); S = PL(S, 'tr-cursescript', foe(S, 0).uid); S = PL(S, 'sx-sharedpain', foe(S, 0).uid);
 	A(foe(S, 1).conds.vulnerable === 2 && foe(S, 1).conds.hex === 13 && foe(S, 1).hp === 300, 'Shared Pain: the Vulnerable and the Hex on the enemy are applied to the other enemies');
-	S = withHand(['sx-shadowsnare', 'sx-shadowsnare', 'sx-shadowsnare'], 't:zero', { foe: 'pikachu' }); [d, S] = dealt(S, 'sx-shadowsnare'); const d1 = d; [d, S] = dealt(S, 'sx-shadowsnare'); const d2 = d; [d, S] = dealt(S, 'sx-shadowsnare');
+	S = withHand(['sx-shadowsnare', 'sx-shadowsnare', 'sx-shadowsnare'], 't:zero', { foe: 'pikachu' }); raw(S).energy = 6; [d, S] = dealt(S, 'sx-shadowsnare'); const d1 = d; [d, S] = dealt(S, 'sx-shadowsnare'); const d2 = d; [d, S] = dealt(S, 'sx-shadowsnare');
 	A(d1 === 10 && d2 === 20 && d === 40, 'Shadow Snare: 10 damage, and each one played on an enemy doubles the next (10, 20, 40)', [d1, d2, d]);
 	S = withHand(['tr-drainingtouch', 'tr-toxicrot', 'tr-shareddestiny', 'tr-spitefulguard', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-drainingtouch', foe(S).uid); A(rawFoe(S).c.strength === -8 && rawFoe(S).c.regain === 8, 'Draining Touch: an enemy loses 8 Strength until the end of its turn');
 	S = PL(S, 'tr-toxicrot', foe(S).uid); S = PL(S, 'tr-shareddestiny', foe(S).uid); S = PL(S, 'tr-spitefulguard', foe(S).uid);
@@ -930,7 +932,7 @@ const playId = (S, re) => act(S, legal(S).find((a) => a.t === 'play' && re.test(
 	S = withHand(['sx-megastrike', 'sx-rockvolley']); [d, S] = dealt(S, 'sx-megastrike'); A(d === 14, 'Mega Strike: 14 damage'); { const hp = foe(S).hp; S = PL(S, 'sx-rockvolley'); A(hp - foe(S).hp === 20 && me(S).energy === 0, 'Rock Volley (X of 2): 10 damage to a random enemy twice'); }
 	S = withHand(['sx-goldenslash', 't:zero', 't:zero']); S = PL(S, 't:zero'); S = PL(S, 't:zero'); [d, S] = dealt(S, 'sx-goldenslash'); A(d === 3, 'Golden Slash: damage equal to the cards you have played this combat (itself too: 3)');
 	S = withHand(['sx-luckyjackpot']); { const hn = me(S).hand.length; [d, S] = dealt(S, 'sx-luckyjackpot'); A(d === 25 && me(S).hand.length === hn + 2 && raw(S).hand.slice(-3).every((x) => CARD.get(x.id).cost === 0), 'Lucky Jackpot: 25 damage, and 3 random cards that cost 0'); }
-	S = withHand(['sx-trippingkick']); [d, S] = dealt(S, 'sx-trippingkick'); A(d === 15 && rawFoe(S).c.flanked === 1, 'Tripping Kick: 10 damage (15 on a Normal-type); the enemy takes double from your other Pokemon this turn');
+	S = withHand(['sx-trippingkick']); [d, S] = dealt(S, 'sx-trippingkick'); A(d === 27 && rawFoe(S).c.flanked === 1, 'Tripping Kick: 18 damage (27 on a Normal-type); the enemy takes double from your other Pokemon this turn');
 	S = withHand(['sx-tearingclaw', 't:vuln', 'tr-cursescript']); S = PL(S, 't:vuln', foe(S).uid); S = PL(S, 'tr-cursescript', foe(S).uid); [d, S] = dealt(S, 'sx-tearingclaw'); A(d === 30, 'Tearing Claw: 10 damage, +5 for each different status and debuff on the enemy (Vulnerable and Hex: 20, half as much again on the Vulnerable)', d);
 	S = withHand(['t:zero']); raw(S).hand.push({ k: 9810, id: 'sx-maulingclaw' }, { k: 9811, id: 'sx-maulingclaw' }); { const h0 = foe(S).hp; S = playId(S, /^sx-maulingclaw$/); const h1 = foe(S).hp; S = playId(S, /^sx-maulingclaw$/); A(h0 - h1 === 10 && h1 - foe(S).hp === 14, 'Mauling Claw: 5 damage twice; each one played this combat adds 2 (10, then 14)', [h0 - h1, h1 - foe(S).hp]); }
 	S = withHand(['sx-ancientfury', 't:block', 't:zero']); S = PL(S, 't:block'); S = PL(S, 't:zero'); S = PL(S, 'sx-ancientfury', foe(S).uid); for (let i = 0; i < 2 && S.pending && legal(S).some((a) => a.t === 'pick'); i++) S = pickK(S); if (S.pending) S = act(S, legal(S).find((a) => a.t === 'done'));

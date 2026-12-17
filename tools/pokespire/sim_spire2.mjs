@@ -19,20 +19,22 @@ import { SPIRE2_OFFERED } from '../../pokespire/js/spire2cards.js';
 import { SPIRE2_KEYS } from '../../pokespire/js/relics.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 ? process.argv[i + 1] : d; };
-const SEEDS = +arg('seeds', 12), OUT = arg('out', null);
+const SEEDS = +arg('seeds', 12), OUT = arg('out', null), STR = +arg('str', 3);
 const BASE = ['tackle', 'tackle', 'tackle', 'tackle', 'tackle', 'guard', 'guard', 'guard', 'guard', 'guard'];
 for (const id of new Set(BASE)) if (!CARD.has(id)) throw new Error('no card ' + id);
 // the fights: one tough enemy; two ordinary ones; an elite. A Normal-type takes nothing from Ghost and more from Fighting: those cards meet an Electric-type.
 const FIGHTS = [
-	{ kind: 'normal', foes: [['L', 12, 'normal', 1.6]] },
-	{ kind: 'normal', foes: [['L', 9, 'normal', 1], ['L', 9, 'normal', 1]] },
-	{ kind: 'elite', foes: [['L', 11, 'elite', 1]] },
+	{ kind: 'normal', foes: [['L', 14, 'normal', 2.2]] },
+	{ kind: 'normal', foes: [['L', 12, 'normal', 1.3], ['L', 12, 'normal', 1.3]] },
+	{ kind: 'elite', foes: [['L', 14, 'elite', 1.4]] },
 ];
 const foeOf = (type) => (type === 'Ghost' || type === 'Fighting' ? 'pikachu' : 'snorlax');
 function fight(deck, relics, type, fi, seed) {
 	const F = FIGHTS[fi], sp = foeOf(type);
 	const foe = F.foes.map(([, lv, rank, hp], i) => { const u = makeFoe(sp, lv, rank, seed * 31 + i); return { ...u, maxHp: Math.round(u.maxHp * hp), hp: Math.round(u.maxHp * hp), ability: null }; });
 	let S = newCombat({ seed, kind: F.kind, rules: Run.RUN_REV, you: [{ ...makeYou('eevee', 10, { deck }), ability: null, ...(relics.length ? { relics } : {}) }], foe });
+	// (the enemies are made tougher than a run's: with a plain deck the auto-player must not win every time, or nothing can be told apart)
+	S.units.filter((u) => u.side === 'foe').forEach((u, i) => { const hp = F.foes[i][3]; u.maxHp = Math.round(u.maxHp * hp); u.hp = u.maxHp; u.c.strength = (u.c.strength || 0) + STR; });
 	for (let n = 0; n < 500 && (S.phase === 'player' || S.phase === 'enemy'); n++) {
 		let a = null; try { a = chooseBetter(S); } catch (e) { a = null; }
 		const L = legal(S); if (!a || !L.length) a = L.find((x) => x.t === 'pick') || L.find((x) => x.t === 'done') || { t: 'end' };

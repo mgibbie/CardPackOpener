@@ -105,5 +105,37 @@ const playId = (S, re) => act(S, legal(S).find((a) => a.t === 'play' && re.test(
 	const took = Object.entries(QUEST).map(([e, card]) => { const Q = e27[e]; if (!Q) return false; const i = Q.pending.options.findIndex((o) => o.do === 'learn' && o.card === card); if (i < 0) return false; const m = Q.pending.options[i].m, n = Q.team[m].deck.length; const N = Run.actRun(Q, Run.legalRun(Q).find((a) => a.t === 'choose' && a.i === i)); return N.team[m].deck.length === n + 1 && N.team[m].deck[n] === card && Q.pending.options.some((o) => o.do === 'leave'); });
 	A(took.every(Boolean), 'each offers its quest card to a Pokemon (Flying Egg, Hidden Map, Lantern Light, Hidden Treasure), or to leave it', took);
 }
+// ================================================================= rules 28: THE OWNER'S TUNING (2026-12-17, from the simulator's list). A nerf is +1 cost; a buff never lowers a cost.
+{
+	const { chooseRun } = await import('../../pokespire/js/autoplay.js');
+	const lcg = (x) => () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+	const NERF = { 'sx-quellingblow': [0, 1], 'sx-shatteringpunch': [1, 2], 'sx-meteorrain': [1, 2], 'sx-shadowsnare': [1, 2], 'sx-brawlingpunch': [1, 2], 'sx-piercingwhistle': [2, 3] };
+	A(Object.entries(NERF).every(([id, [was, now]]) => CARD.get(id).cost === now && CARD.get(id).old.cost === was && CARD.get(id + '+').cost === now), 'the six cards the owner chose cost 1 more: Quelling Blow 1, Shattering Punch 2, Meteor Rain 2, Shadow Snare 2, Brawling Punch 2, Piercing Whistle 3 (and so do their upgraded forms)');
+	A(SPIRE2_CARDS.filter((c) => c.old).length === 10 && SPIRE2_CARDS.filter((c) => c.old && c.old.cost != null).every((c) => c.cost === c.old.cost + 1) && SPIRE2_CARDS.filter((c) => c.old && c.old.cost == null).every((c) => c.old.fx && c.old.text && c.text !== c.old.text), 'ten cards are tuned and no more: six cost exactly 1 more, four have bigger numbers at the same cost');
+	// (the cards are put into the hand under their own ids: the copies withHand makes have ids of their own, which no rules know)
+	const costAt = (id, rules) => { const Q = fight(Array(10).fill('t:zero'), { rules }); raw(Q).hand.push({ k: 9995, id }); return me(Q).hand.find((c) => c.id === id).cost; };
+	A(Object.entries(NERF).every(([id, [was, now]]) => costAt(id, 27) === was && costAt(id, 28) === now), 'in a fight of rules 27 each costs what it did; in a fight of rules 28, 1 more', Object.entries(NERF).map(([id]) => [id, costAt(id, 27), costAt(id, 28)]));
+	const hit = (id, rules, o = {}) => { let Q = fight(Array(10).fill('t:zero'), { rules, ...o }); raw(Q).energy = 20; raw(Q).hand.push({ k: 9996, id }); const h = foe(Q).hp, b = me(Q).block; Q = playId(Q, new RegExp('^' + id + '$')); return [h - foe(Q).hp, me(Q).block - b]; };
+	A(hit('sx-heavystomp', 27)[0] === 12 && hit('sx-heavystomp', 28)[0] === 16, 'Heavy Stomp: 12 damage under rules 27, 16 under rules 28');
+	A(hit('sx-pinpointneedle', 27)[0] === 15 && hit('sx-pinpointneedle', 28)[0] === 20, 'Pinpoint Needle: 15, then 20');
+	A(hit('sx-trippingkick', 27)[0] === 15 && hit('sx-trippingkick', 28)[0] === 27, 'Tripping Kick: 10, then 18 (a Fighting attack on a Normal-type: 15, then 27)');
+	A(hit('tr-whippedputty', 27)[1] === 6 && hit('tr-whippedputty', 28)[1] === 10, 'Whipped Putty: 6 Block, then 10');
+	{ const up = (rules) => { let Q = withHand(['t:energy'], 't:zero', { rules }); Q = PL(Q, 't:energy'); raw(Q).hand.push({ k: 9990, id: 'sx-trippingkick+' }, { k: 9991, id: 'sx-heavystomp+' }); const h = foe(Q).hp; Q = playId(Q, /^sx-trippingkick\+$/); const a = h - foe(Q).hp; Q = playId(Q, /^sx-heavystomp\+$/); return [a, h - a - foe(Q).hp]; };
+		const u27 = up(27), u28 = up(28); A(u27[0] === 21 && u28[0] === 33 && u28[1] > u27[1] && ['sx-heavystomp', 'tr-whippedputty', 'sx-pinpointneedle', 'sx-trippingkick'].every((id) => CARD.get(id + '+').cost === CARD.get(id).cost), 'their upgraded forms follow: Tripping Kick+ 14 then 22 (21, then 33), Heavy Stomp+ more than it was; a buff changes no cost', [u27, u28]); }
+	// (the three key items)
+	A(['olivecharm', 'polkadotbow', 'openingshot'].every((id) => KEY.get(id).old && KEY.get(id).old.text !== KEY.get(id).text) && SPIRE2_KEYS.filter((k) => k.old).length === 3, 'three key items are tuned and no more: Olive Charm, Polkadot Bow, Opening Shot');
+	const first = (rev, keys) => { let Q = Run.newRun({ seed: 4242, rev }); const r = lcg(4242); Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); Q.relics.push(...keys.map((id) => ({ kind: 'key', id }))); for (let n = 0; n < 300 && !(Q.combat && Q.combat.phase === 'player'); n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); return Q; };
+	{ const a = first(27, ['olivecharm', 'polkadotbow']).combat.units.find((u) => u.side === 'you'), b = first(28, ['olivecharm', 'polkadotbow']).combat.units.find((u) => u.side === 'you');
+		A(a.block === 7 && a.c.doll === 7 && b.block === 4 && b.c.doll === 6, 'in a run of rules 27 Olive Charm gives 7 Block and Polkadot Bow Stitches 5 and 2; in a run of rules 28, 4 Block and 5 and 1', [a.block, a.c.doll, b.block, b.c.doll]); }
+	{ let Q = first(28, ['openingshot']); const u = () => Q.combat.units.find((x) => x.side === 'you'); const c1 = u().hand[u().hand.length - 1].cc; for (const x of Q.combat.units) if (x.side === 'foe') { x.hp = x.maxHp = 9999; } Q = Run.actRun(Q, { t: 'fight', a: { t: 'end' } }); const last = u().hand[u().hand.length - 1];
+		let P = first(27, ['openingshot']); for (const x of P.combat.units) if (x.side === 'foe') { x.hp = x.maxHp = 9999; } P = Run.actRun(P, { t: 'fight', a: { t: 'end' } }); const old = P.combat.units.find((x) => x.side === 'you'); const lastOld = old.hand[old.hand.length - 1];
+		A(c1 === 0 && CARD.get(last.id).kind === 'attack' && last.cc == null && lastOld.cc === 0, 'Opening Shot: its Attack is free on the first turn only (in a run of rules 27: every turn)', [c1, last.cc, lastOld.cc]); }
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules27_records.json'), 'utf8'));
+	const mine = [...CARD.entries()].filter(([k]) => /^(t:|h:|h\d+:)/.test(k)); for (const [k] of mine) CARD.delete(k);
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 27 && same(digest(o.R), r.end)); });
+	for (const [k, v] of mine) CARD.set(k, v);
+	A(Run.RUN_REV >= 28 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 27) && bad.length === 0, 'the eight runs recorded under rules 27 play to the very same end', bad.map((r) => r.seed));
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

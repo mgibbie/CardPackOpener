@@ -361,3 +361,24 @@ until the owner picks).
 - Test: `pokespire_spire2_givers_test.mjs` (11 checks; it plays runs of rules 26 and 27 and counts who holds what).
 - **Weak:** an enemy plays about one card of its deck a turn, so a status card arrives every few turns of an elite or
   Gym fight: mild. Not tuned.
+
+### Tuning 1: the owner's picks from the simulator's list (2026-12-17). Rules 28.
+- **The simulator** (`tools/pokespire/sim_spire2.mjs --seeds 14 --str 3`): each card twice in a plain deck (5 Tackle, 5
+  Guard), each key item with that deck, 42 fights each by the better auto-player against toughened enemies (the plain
+  deck wins 69%). The measure is the fight's margin against the plain deck. Within 0.1 either way is noise. It plays one
+  Pokemon, so it can't judge team cards; it undervalues card draw; it sees no deck built around a card.
+- **The owner chose** (by the dialog, from the list):
+  - **+1 cost** (a nerf is +1 cost): Quelling Blow 0 > 1, Shattering Punch 1 > 2, Meteor Rain 1 > 2, Shadow Snare
+    1 > 2, Brawling Punch 1 > 2, Piercing Whistle 2 > 3. Frost Lance was on the list and NOT chosen.
+  - **Key items, smaller numbers:** Olive Charm 7 > 4 Block a turn; Polkadot Bow Stitch 2 > 1 a turn (the 5 at the
+    start stays); Opening Shot's Attack is free on the first turn of a combat only.
+  - **Buffs at the same cost** (a buff never lowers a cost): Tripping Kick 10 > 18 damage (upgraded 14 > 22), Whipped
+    Putty 6 > 10 Block, Pinpoint Needle 15 > 20, Heavy Stomp 12 > 16.
+- **How a run of earlier rules stays what it was:** a tuned card or key item keeps what it WAS in `old`. A fight of
+  rules before 28 plays the card as it was (combat.js `cardIn`: cost and effect, upgraded form too); a run of rules
+  before 28 holds the key item as it was (run.js `relicCards`). Eight runs recorded under rules 27 play to the same end.
+- Test: `pokespire_spire2_givers_test.mjs` (now 23 checks): each change is pinned under rules 27 and under rules 28.
+- **Weak:** a run of earlier rules that is still going shows the NEW numbers on a card's face outside a fight (its deck,
+  a reward), while its fights use the old ones. Such runs are few and end soon.
+- **Not chosen, still odd in the list:** Shade Snatch and Shadow Sever scored weak, but they make card-draw cards,
+  which the auto-player plays badly; Heavy Armor and Frost Lance scored strong at 3 energy.
