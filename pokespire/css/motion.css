@@ -206,3 +206,10 @@
 	#stage .ps-hp.hexed { animation: p2-hexbeat .9s steps(4) infinite; }
 	#stage .ps-cardbtn.m-temper .ps-cmark.blade { animation: p2-glint 2.4s steps(12) infinite; }
 }
+
+/* ---- polish round 2, stage 4: KNOCK-OUTS LAND. While the fight holds on the blow, nothing in it moves (the one knocked out stays
+        white, in the first frame of its fall); then all of it goes on from where it stood. */
+.ps-arena.ko-hold, .ps-arena.ko-hold * { animation-play-state: paused !important; }
+.ps-arena.ko-hold .ps-unit.fx-faint .ps-uspr { filter: brightness(4) !important; }
+/* the beat before the reward: the word waits for the fall */
+#stage.ko-beat .ps-outroword { animation-delay: 1.1s; }

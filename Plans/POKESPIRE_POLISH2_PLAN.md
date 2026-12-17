@@ -80,7 +80,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
   on each icon; the full list (the "Relics" button) groups them by what they do: in a fight, on the road, done.
 - **Test:** a run given twenty key items; each kind of count; a fight where three fire in one turn.
 
-### Stage 4. Knock-outs land
+### Stage 4. Knock-outs land (DONE 2026-12-17; the optional sink below the ground is not built: the owner chose the topple)
 - **The blow that does it:** the fight holds still for a few frames on the hit that knocks a Pokemon out (longer for
   the last enemy), with the flash; then the fall of stage 0.
 - **Its own cry:** the Pokemon's cry from the overworld game (`overworld/data/sounds/cries`), lower and slower, in

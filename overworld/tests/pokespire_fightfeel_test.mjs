@@ -194,7 +194,7 @@ try {
 		A(end.fainted >= 1, `[${name}] and the enemy is seen fainting`, end.fainted);
 		const held = await page.evaluate(() => ({ dom: document.getElementById('stage').dataset.phase, takes: document.querySelectorAll('.b-take').length }));
 		A(held.dom === 'combat' && held.takes === 0, `[${name}] it is still up two thirds of a second later`, held);
-		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.ps-wipe.closing')), 1500), `[${name}] then the bars close over it`);
+		A(await waitFor(() => page.evaluate(() => !!document.querySelector('.ps-wipe.closing')), 2600), `[${name}] then the bars close over it`);   // (polish 2, stage 4: the last enemy's knock-out adds a beat)
 		A(await waitFor(() => page.evaluate(() => document.getElementById('stage').dataset.phase === 'reward' && !!document.querySelector('.b-done')), 2000), `[${name}] and open on the reward`);
 		const w1 = await page.evaluate(() => { const P = window.__pokespire; return { wipes: P.wipes(), outros: P.outros(), closes: P.closes(), outro: P.outro(), word: !!document.querySelector('.ps-outroword') }; });
 		A(w1.wipes.slice(-1)[0] === 'combat>reward' && w1.outros.length === w0.outros + 1 && w1.outros.slice(-1)[0] === 'won' && w1.closes.slice(-1)[0] === 'combat' && !w1.outro && !w1.word, `[${name}] one wipe from the fight to the reward; the word is gone`, w1);
