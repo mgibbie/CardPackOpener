@@ -735,3 +735,6 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-cmark.blade { top: 30px; left: -4px; background: #1a1d28; color: #fff; font-size: 17px; line-height: 1; padding: 3px 5px; box-shadow: 0 0 0 2px #c9c9d6; }
 #stage .ps-cmark.blade b { color: #7fe3ff; font-weight: normal; }
 #stage .ps-cardbtn.m-more .pc-cost { color: #ff7a6a; }
+/* (rules 29, the chooser: a key item asks which card. A bar across the top of the stage says what is asked and opens the picker) */
+#stage .ps-choicebar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 16px; padding: 12px 18px; max-width: 92%; background: #10131b; border: 3px solid #f0c040; border-radius: 10px; box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
+#stage .ps-choicewhat { color: #fff6c0; font-size: 22px; line-height: 1.2; }

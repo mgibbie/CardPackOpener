@@ -382,3 +382,18 @@ until the owner picks).
   a reward), while its fights use the old ones. Such runs are few and end soon.
 - **Not chosen, still odd in the list:** Shade Snatch and Shadow Sever scored weak, but they make card-draw cards,
   which the auto-player plays badly; Heavy Armor and Frost Lance scored strong at 3 energy.
+
+### The chooser (2026-12-17). Rules 29.
+- **What changed:** a key item that upgraded, changed, copied, kept ready, put aside or forgot a RANDOM card now asks
+  which card. It covers every key item's `upgrade`, `upgradeAny`, `upgradePlain`, `removeBasics`, `stash`, `transform`,
+  `transformPlain`, `basicInto`, `become`, `copyCard` and `bottle`: about 21 of the second set's key items and the
+  first set's that do the same (Powder Jar, Dragon Scale, Ruby, Sapphire and others).
+- **How:** what is asked waits on the run (`R.choices`). While anything waits, the only moves are
+  `{ t: 'pickCard', m, k }`, whatever the run was doing; a record holds them as it holds any move. The page shows a bar
+  ("TM Calm Mind: Upgrade a card (3 to choose)") and opens the picker it already had for a Center's "Upgrade a card":
+  a Pokemon, then one of its cards, an upgrade shown as it will be. Mouse, finger and keys (so a controller too).
+- **Rules 29.** A run of rules 28 picks at random as it always did. Eight runs recorded under rules 28 play to the same end.
+- Test: `pokespire_chooser_test.mjs` (62 checks; the page by mouse, by finger and by keys).
+- **Not asked, still random:** WHICH card is learned (a random Rare card, "a card of the Ancients", a reward of 5
+  cards) and WHICH Pokemon learns or is cursed; the first set's `removeCards`. Forgetting no longer takes a plain card
+  first: it is the player's choice now.
