@@ -1070,7 +1070,7 @@ function actRun0(R0, a) {
 export function viewRun(R) {
 	return {
 		phase: R.phase, act: R.act, region: { name: R.region.name, towns: R.region.towns, gyms: R.region.gyms, e4: R.region.e4, champion: R.region.champion },
-		level: R.level || 0, wings: R.wings || 0, badges: R.badges, relics: relicCards(R).map((r) => ({ id: r.id, name: r.name, kind: r.kind, text: r.text })), money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
+		level: R.level || 0, wings: R.wings || 0, counts: { wings: R.wings || 0, weakFoes: R.weakFoes || 0, doubleChests: R.doubleChests || 0, curseWards: R.curseWards || 0 }, badges: R.badges, relics: relicCards(R).map((r) => ({ id: r.id, name: r.name, kind: r.kind, text: r.text })), money: R.money, bag: R.bag.slice(), floor: R.floor, pos: R.pos,
 		map: R.map && R.map.rows.map((row) => row.map((n) => ({ r: n.r, c: n.c, type: n.type, next: n.next }))),
 		next: R.phase === 'map' ? nextNodes(R).map((n) => n.c) : [],
 		team: R.team.map((m) => ({ species: m.species, name: m.name, types: m.types, level: m.level, hp: m.hp, maxHp: m.maxHp, deck: m.deck.slice(), ability: m.ability, item: m.item && m.item.id })),

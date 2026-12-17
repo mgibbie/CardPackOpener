@@ -772,11 +772,11 @@ let REC = null;
 // (polish 2, stage 5: THE CARDS AN ACTION MADE AND MOVED, for a page to show; the rules do not change and nothing is kept in the
 //  state. Each: { uid (whose pile), k, id, how: 'made' | 'exhaust' | 'flip', to: 'hand' | 'draw' | 'discard' | 'exhaust', f (during
 //  which enemy's turn, as an index into the frames; 0 for your own action), was (a flipped card's old id) }.)
-let MOV = null;
+let MOV = null, FIR = null;   // (FIR, stage 3: the triggers that fired: { uid, id, f })
 const moved = (u, inst, how, to, was) => { if (MOV) MOV.push({ uid: u.uid, k: inst.k, id: inst.id, how, to, f: REC ? REC.length : 0, ...(was ? { was } : {}) }); };
 export function actMoves(S0, a) {
-	MOV = []; REC = [];
-	try { const S = act(S0, a); return { S, frames: REC, moves: MOV }; } finally { MOV = null; REC = null; }
+	MOV = []; REC = []; FIR = [];
+	try { const S = act(S0, a); return { S, frames: REC, moves: MOV, fired: FIR }; } finally { MOV = null; REC = null; FIR = null; }
 }
 export function actFrames(S0, a) {
 	REC = [];
@@ -1269,6 +1269,7 @@ function fire(S, u, on, x) {
 		if (!test(S, ctx, iff, key)) return;
 		if (t.every) { u.every[key + 'e'] = (u.every[key + 'e'] || 0) + 1; if (u.every[key + 'e'] % t.every !== 0) return; }
 		if (t.once) u.once[key] = 1;
+		if (FIR) FIR.push({ uid: u.uid, id: c.id, f: REC ? REC.length : 0 });
 		const card = x.card; ctx.trigCard = card; ctx.card = { ...cardOf(c.id), kind: 'trigger', type: card ? card.type : u.types[0], tags: [] };
 		ctx.fromTrigger = true;
 		run(S, ctx, t.fx);
@@ -1933,7 +1934,8 @@ export function view(S) {
 	const unit = (u) => ({
 		uid: u.uid, side: u.side, name: u.name, species: u.species, types: u.types, hp: u.hp, maxHp: u.maxHp, block: u.block,
 		conds: Object.fromEntries(Object.entries(u.c).filter(([k, v]) => typeof v === 'number' && v !== 0 && !k.endsWith('Id'))),
-		...(u.c.doll > 0 ? { dollMax: Math.max(u.dollMax || 0, u.c.doll) } : {}),   // (polish 2, stage 2: the Doll's bar)
+		...(u.c.doll > 0 ? { dollMax: Math.max(u.dollMax || 0, u.c.doll) } : {}),
+		...(u.side === 'you' && u.every && Object.keys(u.every).length ? { every: { ...u.every } } : {}),   // (polish 2, stage 3: how far each "every Nth" has counted)   // (polish 2, stage 2: the Doll's bar)
 		item: u.item && u.item.name, fainted: u.fainted, gone: u.gone, energy: u.energy, ability: u.ab[0] || null,
 		draw: u.draw.length, discard: u.discard.length, exhaust: u.exhaust.length,
 		charges: (u.charges || []).map((ch) => ({ t: ch.t, v: ch.v })), slots: u.slots == null ? SLOTS : u.slots, stance: u.stance || null,

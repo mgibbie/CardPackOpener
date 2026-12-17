@@ -744,3 +744,35 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 .ps-flycard { position: fixed; z-index: 70; left: 0; top: 0; margin: -13px 0 0 -46px; width: 92px; padding: 5px 3px; box-sizing: border-box; text-align: center; font-family: 'm6x11', monospace; font-size: 15px; line-height: 1; color: #1a1d28; background: #f4efe2; box-shadow: 0 0 0 2px #1a1d28, 0 3px 0 2px rgba(0, 0, 0, .4); pointer-events: none; white-space: nowrap; overflow: hidden; }
 .ps-flycard.warn { color: #ffd0c8; background: #4a161c; box-shadow: 0 0 0 2px #ff6a5a, 0 3px 0 2px rgba(0, 0, 0, .4); }
 .ps-flycard.how-exhaust { color: #fff6c8; background: #5a3a1a; box-shadow: 0 0 0 2px #ffb04a; }
+
+/* ---- polish round 2, stage 3: KEY ITEMS HAVE A PRESENCE. The tier's colour under each icon; the number left on the ones that count;
+        "+N" is a button that folds the rest open; a key item just got is shown large; one that works pulses. */
+#stage .ps-relic { position: relative; }
+#stage .ps-relic.t-common { box-shadow: inset 0 -3px 0 #b8c0cc; }
+#stage .ps-relic.t-uncommon { box-shadow: inset 0 -3px 0 #6fd08a; }
+#stage .ps-relic.t-rare { box-shadow: inset 0 -3px 0 #ffd24a; }
+#stage .ps-relic.t-boss, #stage .ps-relic.t-ancient { box-shadow: inset 0 -3px 0 #ff6a5a; }
+#stage .ps-relic.t-shop { box-shadow: inset 0 -3px 0 #7fe3ff; }
+#stage .ps-relic.t-event { box-shadow: inset 0 -3px 0 #c77dff; }
+#stage .ps-relic.spent { opacity: .45; }
+#stage .ps-rcount { position: absolute; right: -3px; bottom: -4px; min-width: 12px; padding: 0 2px; font-size: 14px; line-height: 14px; font-weight: normal; text-align: center; color: #1a1d28; background: #fff6c8; box-shadow: 0 0 0 1px #1a1d28; pointer-events: none; }
+#stage button.ps-relicmore { border: 0; cursor: pointer; font-family: inherit; margin: 0 0 0 4px; }
+#stage .ps-pursetop .ps-relics.open { white-space: normal; max-width: 420px; }
+#stage .ps-rleft { color: #fff6c8; font-weight: normal; background: rgba(255, 255, 255, .14); padding: 0 5px; }
+.ps-modal .ps-keylist { display: flex; flex-direction: column; gap: 4px; max-height: 62vh; overflow-y: auto; text-align: left; }
+.ps-modal .ps-keygroup.g-done { color: #9aa3b5; }
+#stage .ps-reveal { position: absolute; left: 50%; top: 18%; z-index: 65; translate: -50% 0; width: min(520px, 86%); padding: 14px 18px 16px; text-align: center; color: #f4efe2; background: rgba(12, 14, 20, .94); box-shadow: 0 0 0 4px #10131b, 0 0 0 8px #fff6c8, 0 12px 0 8px rgba(0, 0, 0, .45); pointer-events: none; }
+#stage .ps-reveal.t-uncommon { box-shadow: 0 0 0 4px #10131b, 0 0 0 8px #6fd08a, 0 12px 0 8px rgba(0, 0, 0, .45); }
+#stage .ps-reveal.t-rare { box-shadow: 0 0 0 4px #10131b, 0 0 0 8px #ffd24a, 0 12px 0 8px rgba(0, 0, 0, .45); }
+#stage .ps-reveal.t-boss, #stage .ps-reveal.t-ancient { box-shadow: 0 0 0 4px #10131b, 0 0 0 8px #ff6a5a, 0 12px 0 8px rgba(0, 0, 0, .45); }
+#stage .ps-revealtop { font-size: 20px; color: #9aa3b5; }
+#stage .ps-revealicon { height: 96px; display: flex; align-items: center; justify-content: center; }
+#stage .ps-revealicon .ps-nicon { transform: scale(4); image-rendering: pixelated; }
+#stage .ps-revealname { font-size: 38px; line-height: 1.1; color: #fff6c8; }
+#stage .ps-revealtext { font-size: 20px; line-height: 1.25; margin-top: 6px; }
+#stage.portrait .ps-reveal { top: 26%; }
+#stage.portrait .ps-revealname { font-size: 28px; }
+#stage.portrait .ps-revealtext { font-size: 16px; }
+#stage .ps-float.keyname { font-size: 22px; color: #fff6c8; white-space: nowrap; top: calc(-26px - var(--row, 0) * 24px); }
+
+#stage .ps-relicmore.fx-work { filter: brightness(2.2); }

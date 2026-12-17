@@ -221,3 +221,11 @@
 	#stage .ps-pile.tick b { display: inline-block; animation: p2-tick .4s steps(5); }
 	#stage .ps-cardbtn.fx-flip .pc-card { animation: p2-flip .45s steps(8); }
 }
+
+/* ---- polish round 2, stage 3: a key item that works pulses; one just got comes in with a pop */
+@keyframes p2-keywork { 0%, 100% { transform: scale(1); filter: none; } 30% { transform: scale(1.7); filter: brightness(2.2); } }
+@keyframes p2-reveal { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+	#stage .ps-relic.fx-work { animation: p2-keywork .6s steps(6); z-index: 2; }
+	#stage .ps-reveal { animation: p2-reveal .3s steps(5) both; }
+}

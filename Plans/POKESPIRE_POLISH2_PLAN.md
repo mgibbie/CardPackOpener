@@ -68,7 +68,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
 - **What the engine must show:** a hand card's Temper (it shows marks already, from the second set's batch 5).
 - **Test:** each mark and each state by a fight set up for it, at three sizes; the looks suite for the Doll.
 
-### Stage 3. Key items have a presence
+### Stage 3. Key items have a presence (DONE 2026-12-17; the flash covers key items that work as triggers, and "every Nth" counts; the ones that count by other means have no number yet)
 - **A reveal:** getting a key item (a reward, a Mart, an event, another key item) shows it large with its name and
   its words, and a sound, for a moment or until pressed; several in a row queue. The chooser's bar (rules 29) comes
   after it.
