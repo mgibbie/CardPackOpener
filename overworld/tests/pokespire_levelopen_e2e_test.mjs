@@ -89,7 +89,7 @@ try {
 		const page = await (await browser.createBrowserContext()).newPage();
 		await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 1 });
 		const errors = [];
-		page.on('pageerror', (e) => errors.push(e.message));
+		page.on('pageerror', (e) => errors.push(e.message + ' @ ' + String(e.stack || '').split('\n').slice(1, 4).map((l) => l.trim().replace(/https?:\/\/[^/]+/, '')).join(' | ')));
 		await page.evaluateOnNewDocument((tok, st, sv) => { try { localStorage.setItem('micatro_sfx', '0'); localStorage.setItem('magepunk_mp_token_v1', tok); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st)); if (sv && !localStorage.getItem('magepunk_pokespire_v1')) localStorage.setItem('magepunk_pokespire_v1', sv); } catch { /* ignore */ } }, tokens[who], await stateOf(who), save || null);
 		await page.goto(`http://localhost:${PORT}/pokespire/`, { waitUntil: 'domcontentloaded' });
 		await waitFor(() => page.evaluate(() => !!(window.__pokespire && window.__pokespire.ready)), 20000);

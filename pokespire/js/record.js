@@ -36,7 +36,7 @@ export function rulesOf(acts) {
  * run and claim the old, easier ones for it. (The server's code is tested as one bundled file, which a test cannot
  * reach into: `globalThis.__pokespireRulesSince`, which nothing but that test sets, stands in for this table when it is there.)
  */
-export const RULES_SINCE = { 3: Date.UTC(2026, 11, 16), 4: Date.UTC(2026, 11, 17), 5: Date.UTC(2026, 11, 18), 6: Date.UTC(2026, 11, 19), 7: Date.UTC(2026, 11, 20), 8: Date.UTC(2026, 11, 21), 9: Date.UTC(2026, 11, 22), 10: Date.UTC(2026, 11, 23), 11: Date.UTC(2026, 11, 24), 12: Date.UTC(2026, 11, 25), 13: Date.UTC(2026, 11, 26), 14: Date.UTC(2026, 11, 27), 15: Date.UTC(2026, 11, 28), 16: Date.UTC(2026, 11, 29), 17: Date.UTC(2026, 11, 30), 18: Date.UTC(2026, 11, 31), 19: Date.UTC(2027, 0, 1), 20: Date.UTC(2027, 0, 2) };
+export const RULES_SINCE = { 3: Date.UTC(2026, 11, 16), 4: Date.UTC(2026, 11, 17), 5: Date.UTC(2026, 11, 18), 6: Date.UTC(2026, 11, 19), 7: Date.UTC(2026, 11, 20), 8: Date.UTC(2026, 11, 21), 9: Date.UTC(2026, 11, 22), 10: Date.UTC(2026, 11, 23), 11: Date.UTC(2026, 11, 24), 12: Date.UTC(2026, 11, 25), 13: Date.UTC(2026, 11, 26), 14: Date.UTC(2026, 11, 27), 15: Date.UTC(2026, 11, 28), 16: Date.UTC(2026, 11, 29), 17: Date.UTC(2026, 11, 30), 18: Date.UTC(2026, 11, 31), 19: Date.UTC(2027, 0, 1), 20: Date.UTC(2027, 0, 2), 21: Date.UTC(2027, 0, 3) };
 const sinceOf = (r) => ((typeof globalThis !== 'undefined' && globalThis.__pokespireRulesSince) || RULES_SINCE)[r];
 /** May a run begun at `began` (ms) be paid as a record of rules `rev`? Not when newer rules already existed then. */
 export const rulesInTime = (rev, began) => { for (let r = rev + 1; r <= RUN_REV; r++) if (sinceOf(r) != null && began >= sinceOf(r)) return false; return true; };

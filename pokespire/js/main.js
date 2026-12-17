@@ -1246,7 +1246,7 @@ function combatScreen(main, v, L) {
 			const one = cardBtn(c.id, (e) => {
 				const self = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null;
 				if (byFinger() && self && !self.classList.contains('picked')) { for (const o of hand.querySelectorAll('.ps-cardbtn.picked')) o.classList.remove('picked'); self.classList.add('picked'); PICKS.push(c.id); if (PICKS.length > 20) PICKS.shift(); return; } const b = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('.ps-cardbtn') : null, node = b && b.querySelector('.pc-card'); flyFrom = node && plays.length === 1 ? { id: c.id, rect: node.getBoundingClientRect(), node } : null; playCard(u, c, plays); flyCard();
-			 }, { cost: c.x ? 'X' : c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : '' });
+			 }, { cost: c.x ? 'X' : c.cost, disabled: !plays.length, title: c.why || '', cls: 'b-hand', foot: !plays.length && c.why ? esc(c.why) : c.marks ? esc(c.marks.join(' · ')) : '' });   // (spire 2, batch 5: what another card put on this one is written under it)
 			one.style.setProperty('--o', (hi - (n - 1) / 2).toFixed(2)); one.style.zIndex = String(hi + 1);
 			if (plays.length) one._drag = { u, c, plays };   // (S1: it can be dragged to its target)
 			hand.appendChild(one);
