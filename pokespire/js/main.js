@@ -110,9 +110,9 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	// (the enemies' turn: the engine plays it as one step, so what the fight looked like after each enemy is worked out here, to be shown)
 	let steps = null, FM = null;
 	// (polish 2, stage 5: the cards this action makes and moves, worked out here to be shown flying)
-	let made = null;
-	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t !== 'end' && a.a.t !== 'flee' && R.combat && V && V.combat && !STILL()) { try { made = fightMoves(R.combat, a.a).moves; } catch (e) { made = null; } }
-	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = (FM = fightMoves(R.combat, a.a)).frames.map((x, i, all) => ({ moves: FM.moves.filter((m) => m.f === i), by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
+	let made = null, worked = null;
+	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t !== 'end' && a.a.t !== 'flee' && R.combat && V && V.combat && !STILL()) { try { const fm = fightMoves(R.combat, a.a); made = fm.moves; worked = fm.fired; } catch (e) { made = null; worked = null; } }
+	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = (FM = fightMoves(R.combat, a.a)).frames.map((x, i, all) => ({ moves: FM.moves.filter((m) => m.f === i), fired: FM.fired.filter((m) => m.f === i), by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
 	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
 	R = Run.actRun(R, a);
 	rec.acts += two;
@@ -120,7 +120,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
 	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
-	if (steps && steps.length) showSteps(steps, then); else { then(); if (made && made.length && R && R.phase === 'combat' && before === 'combat') flyCards(made, a.a.u); }
+	if (steps && steps.length) showSteps(steps, then); else { then(); if (made && made.length && R && R.phase === 'combat' && before === 'combat') flyCards(made, a.a.u); if (worked && worked.length && R && R.phase === 'combat' && before === 'combat') flashKeys(worked); }
 }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (owner, 2026-12-16: "show the enemies' cards one at a time"). Each enemy in turn:
  *  it is lit, its card stands over it, and what the card did is drawn, before the next one moves. An enemy that is asleep,
@@ -137,7 +137,8 @@ function showSteps(list, then) {
 		const x = list[i++];
 		STEP = x;
 		try { render(x.v, []); } finally { STEP = null; }
-		if (x.moves && x.moves.length) flyCards(x.moves, x.by);   // (polish 2, stage 5: the cards its card made)
+		if (x.moves && x.moves.length) flyCards(x.moves, x.by);
+		if (x.fired && x.fired.length) flashKeys(x.fired);   // (polish 2, stage 5: the cards its card made)
 		stage.classList.add('ps-foeturn');
 		FOESTEPS.push({ by: x.by, id: x.id, played: x.played, last: x.last }); if (FOESTEPS.length > 40) FOESTEPS.shift();
 		STEPS = { t: setTimeout(next, x.played ? STEP_MS.played : STEP_MS.idle), then };
@@ -314,6 +315,69 @@ function holdToExplain(el, fn) {
 	el.addEventListener('pointermove', (e) => { if (t && (Math.abs(e.movementX) > 6 || Math.abs(e.movementY) > 6)) stop(); });
 	el.addEventListener('click', (e) => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
+// ------------------------------------------------------------------ polish 2, stage 3: KEY ITEMS HAVE A PRESENCE
+const RUN_COUNTS = ['wings', 'weakFoes', 'doubleChests', 'curseWards'];
+/** The number left on a key item that counts: the uses left of one that is used up ("3 times off the path", "the next 3 combats"),
+ *  or, in a fight, how many more until an "every Nth" works (for the Pokemon whose hand is open). null: it does not count. */
+function keyCount(v, r) {
+	const k = r && r.kind !== 'badge' ? KEY.get(r.id) : null; if (!k) return null;
+	for (const name of RUN_COUNTS) if (k.gain && k.gain[name]) return (v.counts || {})[name] || 0;
+	const i = (k.triggers || []).findIndex((t) => t.every > 1);
+	if (i < 0 || v.phase !== 'combat' || !v.combat) return null;
+	const mine = v.combat.units.filter((u) => u.side === 'you' && !u.fainted && !u.gone), u = mine.find((x) => x.uid === UI.sel) || mine[0];
+	if (!u) return null;
+	const N = k.triggers[i].every, c = ((u.every || {})['relic:' + r.id + ':' + i + 'e'] || 0) % N;
+	return N - c;
+}
+/** Where a key item belongs in the full list: 'fight' (it works in fights), 'done' (used up, or it did its one thing when you got it), 'road'. */
+function keyGroup(v, r) {
+	const k = r.kind !== 'badge' ? KEY.get(r.id) : null; if (!k) return 'road';
+	if ((k.triggers && k.triggers.length) || (k.passive && k.passive.length) || k.start) return 'fight';
+	const n = keyCount(v, r); if (n === 0) return 'done';
+	if (n == null && k.gain && !k.run) return 'done';
+	return 'road';
+}
+/** A REVEAL: a key item just got is shown large, with its name and its words, and heard; for a moment, or until a press. Several
+ *  queue. It takes no press from what is under it. */
+const REVEALS = [];   // (the key items revealed; the tests read it)
+let seenKeys = null, revealQ = [], revealT = null;
+function revealKeys(v) {
+	const ids = (v && v.relics ? v.relics : []).filter((r) => r.kind !== 'badge').map((r) => r.id), run = rec;
+	if (!v || !seenKeys || seenKeys.run !== run) { seenKeys = { run, ids: new Set(ids) }; revealQ = []; endReveal(false); return; }
+	for (const id of ids) if (!seenKeys.ids.has(id)) { seenKeys.ids.add(id); if (MODE === 'normal') revealQ.push(id); }
+	if (!revealT && revealQ.length) nextReveal();
+}
+function nextReveal() {
+	for (const o of document.querySelectorAll('.ps-reveal')) o.remove();
+	revealT = null;
+	const id = revealQ.shift(), k = id && KEY.get(id); if (!k) { if (revealQ.length) nextReveal(); return; }
+	const el = h('div', 'ps-reveal' + (k.tier ? ' t-' + k.tier : ''), `<div class="ps-revealtop">You got a key item${revealQ.length ? ' <span class="muted">(' + revealQ.length + ' more)</span>' : ''}</div><div class="ps-revealicon">${itemIcon(id, 'key')}</div><div class="ps-revealname">${esc(k.name)}</div><div class="ps-revealtext">${esc(k.text)}</div>`);
+	el.setAttribute('role', 'status'); el.dataset.key = id;
+	stage.appendChild(el);
+	REVEALS.push(id); if (REVEALS.length > 40) REVEALS.shift();
+	const sd = soundOf('mend'); if (sd) sfx.play(sd.name, 1.35, sd.vol);
+	revealT = setTimeout(() => endReveal(true), REVEAL_MS);
+}
+const REVEAL_MS = 2600;
+function endReveal(next) { if (revealT) { clearTimeout(revealT); revealT = null; } for (const o of document.querySelectorAll('.ps-reveal')) o.remove(); if (next && revealQ.length) nextReveal(); }
+addEventListener('pointerdown', () => { if (revealT) setTimeout(() => endReveal(true), 0); }, true);
+addEventListener('keydown', (e) => { if (!e.repeat && revealT) setTimeout(() => endReveal(true), 0); }, true);
+/** A FLASH WHEN ONE WORKS: the icon of a key item that just did something pulses, and its name floats once by the Pokemon it worked for. */
+const KEYFX = [];   // (the key items shown working: { id, uid }; the tests read it)
+function flashKeys(fired) {
+	const mine = new Set(((V && V.relics) || []).filter((r) => r.kind !== 'badge').map((r) => r.id)), seen = new Set();
+	let n = 0;
+	for (const f0 of fired || []) {
+		if (!/^relic:/.test(String(f0.id))) continue;   // (in a fight a key item goes by 'relic:<id>')
+		const f = { uid: f0.uid, id: String(f0.id).slice(6) };
+		if (!mine.has(f.id) || seen.has(f.id + '|' + f.uid) || n >= 4) continue;
+		seen.add(f.id + '|' + f.uid); n++;
+		KEYFX.push({ id: f.id, uid: f.uid }); if (KEYFX.length > 40) KEYFX.shift();
+		const icon = stage.querySelector('.ps-relics .ps-relic[data-key="' + f.id + '"]') || stage.querySelector('.ps-relics .ps-relicmore'); /* (folded away: the "+N" pulses for it) */ if (icon) { icon.classList.remove('fx-work'); void icon.offsetWidth; icon.classList.add('fx-work'); setTimeout(() => icon.classList.remove('fx-work'), 700); }
+		const mon = stage.querySelector('.ps-unit[data-uid="' + f.uid + '"] .ps-mon');
+		if (mon) { const fl = h('div', 'ps-float keyname', esc(KEY.get(f.id).name)); fl.style.setProperty('--row', String(n - 1)); mon.appendChild(fl); setTimeout(() => fl.remove(), 1400); }
+	}
+}
 const ARRIVALS = [];   // (the cards last shown arriving or leaving: { id, how, to, by, uid, warn, dest, flown }; the tests read it)
 /** CARDS ARRIVING (polish 2, stage 5). A card an effect makes flies, small, from the Pokemon that made it to the pile (or the
  *  hand) it goes to, and the pile's count ticks as it lands; a status card or a curse comes in the warning colour. A card that is
@@ -458,6 +522,7 @@ function render(v, L) {
 	}
 	prevPhase = v.phase;
 	firstWords(v);
+	revealKeys(v);   // (polish 2, stage 3: a key item just got is shown)
 	// (rules 29, THE CHOOSER: a key item asks which card. Nothing else can be done until it is answered: a bar says what is
 	//  asked, and the picker opens by itself; closed, the bar opens it again.)
 	if (v.choice && (L || []).some((a) => a.t === 'pickCard')) {
@@ -485,12 +550,14 @@ function hud(v, L) {
 	top.appendChild(team);
 	const right = h('div', 'ps-purse');
 	// (a run can hold dozens of key items: the bar shows 8 of them at most, the newest ones, and how many more there are. "Relics" lists them all.)
-	right.innerHTML = `<div class="ps-pursetop"><div class="ps-relics">${(() => { const all = v.relics || [], cut = all.length > RELICS_SHOWN ? all.length - (RELICS_SHOWN - 1) : 0; let b = 0; return (cut ? `<span class="ps-relicmore" title="${cut} more: press Relics">+${cut}</span>` : '') + all.map((r, i) => { const art = r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key'); return i < cut ? '' : `<span class="ps-relic ${r.kind}" title="${esc(r.name + ': ' + r.text)}">${art}</span>`; }).join(''); })()}</div><div class="money" data-to="$${v.money || 0}">$${v.money || 0}</div></div>`;
+	// (polish 2, stage 3: newest first, the tier's colour on each, the number left on the ones that count; "+N" folds the rest open)
+	right.innerHTML = `<div class="ps-pursetop"><div class="ps-relics${UI.relicsOpen ? ' open' : ''}">${(() => { const all = v.relics || [], cut = !UI.relicsOpen && all.length > RELICS_SHOWN ? all.length - (RELICS_SHOWN - 1) : 0; let b = 0; const icons = all.map((r) => { const art = r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key'); const k = KEY.get(r.id), n = keyCount(v, r); return `<span class="ps-relic ${r.kind}${k && k.tier ? ' t-' + k.tier : ''}${n === 0 ? ' spent' : ''}" data-key="${esc(r.id || '')}" title="${esc(r.name + ': ' + r.text + (n != null ? ' (' + n + ' left)' : ''))}">${art}${n != null && n > 0 ? `<b class="ps-rcount">${n}</b>` : ''}</span>`; }); return icons.slice(cut).reverse().join('') + (cut ? `<button type="button" class="ps-relicmore" title="${cut} more: press to show them all">+${cut}</button>` : UI.relicsOpen && all.length > RELICS_SHOWN ? '<button type="button" class="ps-relicmore less" title="Fold them away">less</button>' : ''); })()}</div><div class="money" data-to="$${v.money || 0}">$${v.money || 0}</div></div>`;
 	{ const m = right.querySelector('.money'), to = v.money || 0; if (m) tickNumber(m, prevMoney != null && prevMoney.run === (v.seed || v.region.name) ? prevMoney.n : null, to, (n) => '$' + n); prevMoney = { run: v.seed || v.region.name, n: to }; }
+	{ const more = right.querySelector('.ps-relicmore'); if (more) more.addEventListener('click', () => { UI.relicsOpen = !UI.relicsOpen; sfx.button && sfx.button(); render(V, legalNow()); }); }
 	const pb = h('div', 'ps-pursebtns');
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') pb.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
 	pb.appendChild(btn('?', 'grey b-words', () => explain(), { title: 'What is this? (Backspace)' }));   // (polish 2, stage 1: what the words on the screen mean)
-	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
+	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; const rows = v.relics.map((r) => { const k = KEY.get(r.id), n = keyCount(v, r); return { g: keyGroup(v, r), el: h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}${k && k.tier ? ' t-' + k.tier : ''}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b>${n != null ? ` <b class="ps-rleft">${n} left</b>` : ''} <span class="muted">${esc(r.text)}</span>`) }; }); const list = h('div', 'ps-keylist'); for (const [g, name] of [['fight', 'In a fight'], ['road', 'On the road'], ['done', 'Done']]) { const mine = rows.filter((x) => x.g === g).reverse(); if (!mine.length) continue; list.appendChild(h('div', 'ps-whead ps-keygroup g-' + g, name + ' <span class="muted">(' + mine.length + ')</span>')); for (const x of mine) list.appendChild(x.el); } box.appendChild(list); }, { cls: 'ps-keys' })));
 	if (pb.children.length) right.appendChild(pb);
 	top.appendChild(right);
 	return top;
@@ -1759,6 +1826,7 @@ window.__pokespire = {
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
 	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)
 	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
