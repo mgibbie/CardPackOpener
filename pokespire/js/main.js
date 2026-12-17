@@ -115,6 +115,8 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t !== 'end' && a.a.t !== 'flee' && R.combat && V && V.combat && !STILL()) { try { const fm = fightMoves(R.combat, a.a); made = fm.moves; worked = fm.fired; } catch (e) { made = null; worked = null; } }
 	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = (FM = fightMoves(R.combat, a.a)).frames.map((x, i, all) => ({ moves: FM.moves.filter((m) => m.f === i), fired: FM.fired.filter((m) => m.f === i), by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
 	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
+	if (before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end') TURN_ENDED = true;
+	HANDWAS = before === 'combat' ? [...stage.querySelectorAll('.ps-hand .ps-cardbtn[data-k]')].map((el) => { const r = (el.querySelector('.pc-card') || el).getBoundingClientRect(); return { k: el.dataset.k, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }) : [];
 	// (polish 2, stage 6: an event's choice is followed by a short scene)
 	const evOpt = !instant && before === 'event' && a.t === 'choose' && V && V.pending && V.pending.options && QUALITY.budget().wipes ? V.pending.options[a.i] : null, evId = V && V.pending ? V.pending.event : null, log0 = R.log.length, logEnd = R.log[R.log.length - 1];
 	R = Run.actRun(R, a);
@@ -382,6 +384,56 @@ function flashKeys(fired) {
 		const mon = stage.querySelector('.ps-unit[data-uid="' + f.uid + '"] .ps-mon');
 		if (mon) { const fl = h('div', 'ps-float keyname', esc(KEY.get(f.id).name)); fl.style.setProperty('--row', String(n - 1)); mon.appendChild(fl); setTimeout(() => fl.remove(), 1400); }
 	}
+}
+// ------------------------------------------------------------------ CARDS ARE SEEN MOVING between the deck, the hand and the discard pile
+// (owner, 2026-12-17: "you see the cards sort of move from the deck to hand and hand to discard pile and when the deck is empty
+//  you see the discard pile go refill the deck. All of that seems missing.") The piles only ticked. Now a card that is drawn
+//  flies, face down, from the draw pile to its place in the hand and turns up there; a card that is discarded flies from where it
+//  stood to the discard pile; and when the deck is shuffled the discard pile is seen going back to the draw pile first.
+//  What flies is a small card back over the page: the hand's own buttons never move, so a press always lands. Nothing on Still.
+let HANDWAS = [], TURN_ENDED = false;   // (where the hand's cards stood before the last action; and whether that action ended the turn)
+const PILEFX = [];   // (the last flights: { kind: 'draw' | 'discard' | 'shuffle', n, flown }; the tests read it)
+const PILE_MS = { fly: 300, gap: 60, shuffle: 380 };
+function pileFlights(pp, u, shuffled) {
+	const was = new Set(pp.ks || []), now = (u.hand || []).map((c) => String(c.k)), nowSet = new Set(now);
+	const drawn = now.filter((k) => !was.has(k)), left = (pp.ks || []).filter((k) => !nowSet.has(k));
+	// (the turn ended: what was in the hand went to the discard pile, but for what was Exhausted there (Ethereal). And if more was
+	//  drawn than the deck held, the discard pile went back to it first, though the counts of one frame cannot show that.)
+	const ended = TURN_ENDED; TURN_ENDED = false;
+	if (ended && drawn.length > pp.draw) shuffled = true;
+	const toDiscard = ended ? Math.max(0, left.length - Math.max(0, (u.exhaust || 0) - (pp.exhaust || 0))) : Math.max(0, Math.min(left.length, shuffled ? left.length : u.discard - pp.discard));   // (the rest were played away or Exhausted: they have flights of their own)
+	const old = HANDWAS.slice(); HANDWAS = [];
+	const still = STILL() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !document.body.animate;
+	const note = (kind, n) => { if (n > 0) { PILEFX.push({ kind, n, flown: !still }); if (PILEFX.length > 40) PILEFX.shift(); } };
+	note('discard', toDiscard); if (shuffled) note('shuffle', Math.min(6, Math.max(1, pp.discard + toDiscard))); note('draw', drawn.length);
+	if (still || (!drawn.length && !toDiscard && !shuffled)) return;
+	const mine = rec;
+	requestAnimationFrame(() => {
+		if (rec !== mine) return;
+		const mid = (el) => { if (!el || !el.isConnected) return null; const r = el.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+		const pDraw = mid(stage.querySelector('.ps-pile.p-draw .ps-stack')) || mid(stage.querySelector('.ps-pile.p-draw')), pDisc = mid(stage.querySelector('.ps-pile.p-discard .ps-stack')) || mid(stage.querySelector('.ps-pile.p-discard'));
+		if (!pDraw || !pDisc) return;
+		const fly = (from, to, delay, cls, end = {}) => {
+			const el = h('i', 'ps-cardback ' + cls, ''); el.setAttribute('aria-hidden', 'true'); el.style.left = from.x + 'px'; el.style.top = from.y + 'px'; el.style.opacity = '0';   // (not seen until its own moment comes)
+			document.body.appendChild(el);
+			const an = el.animate([{ transform: 'translate(0, 0) scale(' + (end.s0 || 1) + ')', opacity: 1 }, { transform: `translate(${(to.x - from.x) * 0.55}px, ${(to.y - from.y) * 0.55 - 26}px) scale(${((end.s0 || 1) + (end.s1 || 1)) / 2})`, opacity: 1, offset: 0.55 }, { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${end.s1 || 1})`, opacity: end.o1 == null ? 1 : end.o1 }], { duration: PILE_MS.fly, delay, easing: 'steps(9)', fill: 'forwards' });
+			const gone = () => el.remove(); an.onfinish = gone; an.oncancel = gone; setTimeout(gone, delay + PILE_MS.fly + 400);
+		};
+		// 1. the cards that left the hand for the discard pile, from where each stood
+		let t = 0;
+		const leaving = left.map((k) => old.find((o) => o.k === k)).filter(Boolean).slice(0, toDiscard);
+		leaving.forEach((o, i) => fly({ x: o.x, y: o.y }, pDisc, i * 40, 'to-discard', { s0: 2.2, s1: 1 }));
+		if (leaving.length) t = Math.min(200, leaving.length * 40) + 120;
+		// 2. the deck was empty: the discard pile is seen going back to the draw pile
+		if (shuffled) { const n = Math.min(6, Math.max(1, pp.discard + toDiscard)); for (let i = 0; i < n; i++) fly(pDisc, pDraw, t + i * 45, 'to-draw'); t += PILE_MS.shuffle; }
+		// 3. the cards drawn: each flies face down to its place, and turns up there
+		drawn.forEach((k, i) => {
+			const b = stage.querySelector('.ps-hand .ps-cardbtn[data-k="' + k + '"]'), face = b && b.querySelector('.pc-card'), to = mid(face || b); if (!to) return;
+			const d = t + i * PILE_MS.gap;
+			fly(pDraw, to, d, 'to-hand', { s0: 1, s1: 2.2, o1: 0.6 });
+			if (face) face.animate([{ opacity: 0 }, { opacity: 0, offset: 0.999 }, { opacity: 1 }], { duration: d + PILE_MS.fly - 40, fill: 'backwards' }), face.animate([{ filter: 'brightness(2.4)' }, { filter: 'none' }], { duration: 160, delay: d + PILE_MS.fly - 40, easing: 'steps(3)', fill: 'backwards' });
+		});
+	});
 }
 const ARRIVALS = [];   // (the cards last shown arriving or leaving: { id, how, to, by, uid, warn, dest, flown }; the tests read it)
 /** CARDS ARRIVING (polish 2, stage 5). A card an effect makes flies, small, from the Pokemon that made it to the pile (or the
@@ -1514,7 +1566,8 @@ function combatScreen(main, v, L) {
 		const piles = h('div', 'ps-piles', u ? pileHTML('draw', u.draw, 'Draw', shuffled ? 'shuffled' : dealt ? 'dealt' : '') + pileHTML('discard', u.discard, 'Discard', tossed ? 'tossed' : '') + (u.exhaust ? pileHTML('exhaust', u.exhaust, 'Gone') : '') : '');
 		if (u) { piles.setAttribute('role', 'img'); piles.setAttribute('aria-label', `${u.name}: draw ${u.draw}, discard ${u.discard}${u.exhaust ? ', exhausted ' + u.exhaust : ''}`); piles.title = piles.getAttribute('aria-label'); }
 		bar.appendChild(piles);
-		prevPiles = u ? { key: pk, draw: u.draw, discard: u.discard } : null;
+		if (u && pp) pileFlights(pp, u, shuffled);
+		prevPiles = u ? { key: pk, draw: u.draw, discard: u.discard, exhaust: u.exhaust || 0, ks: (u.hand || []).map((c) => String(c.k)) } : null;
 	}
 	if (has(L, { t: 'fight', a: { t: 'flee' } })) bar.appendChild(btn('Escape', 'orange b-flee', () => act({ t: 'fight', a: { t: 'flee' } })));
 	// (P1: in a fight the log is a button, so the scene has the whole screen; the last lines are what it opens on)
@@ -1948,6 +2001,7 @@ window.__pokespire = {
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
 	runStats: () => (RUNSTATS ? RUNSTATS.s : null), recMs: () => (rec ? rec.ms || 0 : 0), resume: () => resumeRun(),   // (polish 2, stage 7)
+	pileFx: () => PILEFX.slice(), pileMs: () => ({ ...PILE_MS }),   // (cards seen moving between the piles and the hand)
 	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)
 	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)

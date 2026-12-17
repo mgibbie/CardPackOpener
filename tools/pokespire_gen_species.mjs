@@ -9,6 +9,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MOVE_CARDS, ABILITY_CARDS } from '../pokespire/js/cards.js';
 
+/** A regional form is named as it is said (owner, 2026-12-17: "Qwilfish-Hisui ... should be Hisuian Qwilfish"): the game's data
+ *  writes "Qwilfish-Hisui", "Tauros-Paldea-Aqua". A further form stays in brackets: "Paldean Tauros (Aqua)". Other names are kept. */
+const REGIONAL = { Alola: 'Alolan', Galar: 'Galarian', Hisui: 'Hisuian', Paldea: 'Paldean' };
+export function shownName(name) {
+	const m = /^(.+?)-(Alola|Galar|Hisui|Paldea)(?:-(.+))?$/.exec(String(name));
+	return m ? REGIONAL[m[2]] + ' ' + m[1] + (m[3] ? ' (' + m[3].replace(/-/g, ' ') + ')' : '') : name;
+}
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'overworld/data', f), 'utf8'));
 const BATTLE = read('species_battle.json'), EXTRA = read('species_extra.json'), ABIL = read('species_abilities.json');
@@ -25,7 +32,7 @@ for (const id of Object.keys(BATTLE).sort()) {
 	if (!lv.length) { skipped++; continue; }
 	const lvSet = new Set(lv.map(([, m]) => m));
 	const other = [...new Set((x.learn || []).filter((m) => CARD.has(m) && !lvSet.has(m)))].sort();
-	const s = { n: b.name, t: b.types, l: lv.flatMap(([L, m]) => [L, IDX.get(m)]) };
+	const s = { n: shownName(b.name), t: b.types, l: lv.flatMap(([L, m]) => [L, IDX.get(m)]) };
 	if (other.length) s.o = other.map((m) => IDX.get(m));
 	const ab = (ABIL[id] || []).filter((a) => ABCARD.has(a));
 	if (ab.length) s.a = ab;
