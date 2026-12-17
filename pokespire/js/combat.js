@@ -10,7 +10,7 @@
 import { MOVE_CARDS, ABILITY_CARDS } from './cards.js';
 import { upgradeCard, upKey } from './upgrades.js';
 import { SPIRE_CARDS } from './spirecards.js';
-import { SPIRE2_CARDS } from './spire2cards.js';
+import { SPIRE2_CARDS, FOE_CARDS } from './spire2cards.js';
 import { CHART } from '../../overworld/rules/tables.js';
 
 /** Pokespire's own cards that are not a move: Guard, the Block card in every starter deck (the owner, 2026-12-13). */
@@ -22,7 +22,7 @@ export const COMBAT_REV = 3;   // 2: Guard, sudden death; 3: held items' effects
 export const SUDDEN_DEATH = 20;
 // (S5: the Spire set, pokespire/js/spirecards.js: Trainer cards any Pokemon may add, new attacks learned by type, status cards.
 //  They are in the table whatever a run's rules are; only a run of rules 5 or later is ever offered one.)
-export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS, ...SPIRE_CARDS, ...SPIRE2_CARDS].map((c) => [c.id, c]));   // (SPIRE2_CARDS: the second game's set, Plans/POKESPIRE_SPIRE2_PLAN.md, from rules 17)
+export const CARD = new Map([...MOVE_CARDS, ...BASIC_CARDS, ...SPIRE_CARDS, ...SPIRE2_CARDS, ...FOE_CARDS].map((c) => [c.id, c]));   // (SPIRE2_CARDS: the second game's set, Plans/POKESPIRE_SPIRE2_PLAN.md, from rules 17)
 export const ABILITY = new Map(ABILITY_CARDS.map((c) => [c.id, c]));
 // (S3: each move card's upgraded form stands in the same table under "<id>+". Its `id` is still the card's own, so its
 //  picture, its effects on the field and every rule that names a card know it for the same card.)
