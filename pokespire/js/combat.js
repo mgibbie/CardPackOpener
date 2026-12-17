@@ -367,6 +367,11 @@ function addCond(S, ctx, t, cond, n, f = {}) {
 	}
 	if (cond === 'substitute') {
 		const hp = Math.floor(t.maxHp * (f.pctMaxHp || 0.25));
+		// BUG FIXED (2026-12-17, from rules 30): SUBSTITUTE COST ITS HP TWICE. The card pays ("Lose 25% of your max HP") and then
+		// this took the same amount again: half of its max HP for a Substitute worth a quarter. And one played at low HP, or with
+		// a Substitute up, paid and got nothing. From rules 30 the card's own payment is the only one, and such a card can't be
+		// played then (cantPlay). A run of older rules keeps the old way, so that its record still plays to the same end.
+		if (S.rules >= 30) { if (t.c.substitute > 0) return false; t.c.substitute = hp; return true; }
 		if (t.hp <= hp || t.c.substitute > 0) return false;
 		t.hp -= hp; t.c.substitute = hp; return true;
 	}
@@ -677,6 +682,8 @@ export function cantPlay(S, u, inst, free) {
 	const c = CARD.get(inst.id);
 	if (!c) return 'unknown card';
 	if (u.fainted || u.gone) return 'fainted';
+	// (rules 30: a card that makes a Substitute is not played for nothing: not with one up, nor with too little HP to pay for it)
+	if (S.rules >= 30) { const sub = (c.fx || []).find((f) => f.op === 'gain' && f.cond === 'substitute'); if (sub) { if (u.c.substitute > 0) return 'a Substitute is up already'; if (u.hp <= Math.floor(u.maxHp * (sub.pctMaxHp || 0.25))) return 'too little HP for a Substitute'; } }
 	if (u.side === 'you') { const lim = mods(S, u, 'cardLimit'); if (lim.length && (u.t.played || 0) >= Math.min(...lim.map((p) => p.n))) return 'card limit'; }   // (S6: no more cards this turn)
 	if (c.unplayable && !(c.kind === 'curse' && u.side === 'you' && hasMod(S, u, 'playCurses')) && !(c.kind === 'status' && u.side === 'you' && hasMod(S, u, 'playStatus'))) return 'unplayable';
 	if (u.c.done > 0 && u.side === 'you') return 'its turn is over';   // (S5: a card that ends the Pokemon's turn)
