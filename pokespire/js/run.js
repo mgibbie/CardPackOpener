@@ -24,7 +24,7 @@ import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, ALL_SPIRE_KEYS as SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 24;   // (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 25;   // (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -410,9 +410,11 @@ function startCombat(R, type, level) {
 		const t = R.teas;
 		if (t.str > 0) { t.str--; relics.push({ id: 'tea-str', name: 'Bulked Up', passive: [], triggers: [{ on: 'turnStart', if: { turn: 1 }, fx: [{ op: 'gain', cond: 'strength', n: 2 }] }] }); }
 		if (t.up > 0) { t.up--; relics.push({ id: 'tea-up', name: 'Energized', passive: [], triggers: [{ on: 'handDrawn', if: { turn: 1 }, fx: [{ op: 'upgradeHand' }] }] }); }
+		if (t.candle > 0) { t.candle--; relics.push({ id: 'tea-candle', name: 'Lit', passive: [{ mod: 'energyMod', n: 1 }], triggers: [] }); }   // (batch 9)
 		if (t.daze > 0) { t.daze--; relics.push({ id: 'tea-daze', name: 'Dizzy', passive: [], triggers: [{ on: 'combatStart', fx: [{ op: 'addCard', id: 'st-daze', n: 2, to: 'draw' }] }] }); }
 	}
 	if (R.rev >= 12 && R.trained > 0) relics.push({ id: 'trained', name: 'Trained', passive: [], triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: R.trained }] }] });
+	if (R.rev >= 25 && fx(R, 'berryRefill')) for (const i of R.inCombat) { const m = R.team[i]; if (!m.item) m.item = itemOf(pick(R, ITEMS.filter((it) => it.berry)).id); }   // (spire 2, batch 9)
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
 	{ const T = tuneOf(R), n = T ? Math.round(T.str[0] + (T.str[1] - T.str[0]) * progress(R)) : 0; for (const u of R.combat.units) if (u.side === 'foe') { const s = n + levelStr(R, u.rank || 'normal'); if (s > 0) u.c.strength = (u.c.strength || 0) + s; } }
@@ -515,7 +517,7 @@ function itemDrop(R, tiers, found) {
 	return id;
 }
 /** S6 (rules 13): the boss key items offered after a Gym: up to 3 the run does not have. */
-function bossKeys(R, n) { const left = SPIRE_KEYS.filter((k) => k.tier === 'boss' && k.since <= R.rev && !hasRelic(R, k.id)).map((k) => k.id), out = []; while (out.length < n && left.length) out.push(left.splice(ri(R, left.length), 1)[0]); return out; }
+function bossKeys(R, n) { const left = SPIRE_KEYS.filter((k) => (k.tier === 'boss' || (R.rev >= 25 && k.tier === 'ancient')) && k.since <= R.rev && !hasRelic(R, k.id)).map((k) => k.id), out = []; while (out.length < n && left.length) out.push(left.splice(ri(R, left.length), 1)[0]); return out; }
 export const CURSES = (R) => [...CARD.values()].filter((c) => c.kind === 'curse' && /^cu-/.test(c.id) && !isUpKey(c.id) && ((c.since || 0) < 17 || R.rev >= c.since)).map((c) => c.id);   // (a curse of the second set: only from the rules of its batch)
 const isBasicBlock = (c) => !!c && c.kind === 'skill' && c.cost === 1 && (c.fx || []).length === 1 && c.fx[0].op === 'block';
 /** S6: another move of this Pokemon's own (not a plain one), or null. */
@@ -759,6 +761,15 @@ function catchOne(R, sp, level, release) {
 	R.stats.caught++;
 	say(R, `You caught ${m.name}!`);
 }
+/** Spire 2, batch 9: the team forgets n cards: a plain 1-cost one first, never a card that is stuck, never below the smallest deck. */
+function forgetCards(R, n) {
+	for (let i = 0; i < n; i++) {
+		const all = R.team.flatMap((m, mi) => (m.deck.length > MIN_DECK ? m.deck.map((cid, k) => (stuck(R, cid) ? null : [mi, k])).filter(Boolean) : []));
+		const plain = all.filter(([mi, k]) => { const c = CARD.get(R.team[mi].deck[k]); return isBasicAttack(c) || isBasicBlock(c); }), can = plain.length ? plain : all;
+		if (!can.length) break;
+		const [mi, k] = can[ri(R, can.length)], m = R.team[mi]; say(R, `${m.name} forgot ${CARD.get(m.deck[k]).name}.`); lostCard(R, m, m.deck[k]); m.deck.splice(k, 1);
+	}
+}
 /** Spire 2, batch 8: n random cards of the team are upgraded for the run. */
 function upgradeRandom(R, n) {
 	for (let i = 0; i < n; i++) { const can = R.team.flatMap((m, mi) => m.deck.map((cid, k) => (canUpgrade(cid) ? [mi, k] : null)).filter(Boolean)); if (!can.length) break; const [mi, k] = can[ri(R, can.length)]; say(R, `${R.team[mi].name}'s ${CARD.get(R.team[mi].deck[k]).name} was upgraded.`); R.team[mi].deck[k] = upKey(R.team[mi].deck[k]); }
@@ -794,7 +805,11 @@ export function gainKey(R, id) {
 		const ups = R.team.flatMap((m, mi) => m.deck.map((cid, k) => (canUpgrade(cid) ? [mi, k] : null)).filter(Boolean)); if (ups.length) { const [mi, k] = ups[ri(R, ups.length)]; R.team[mi].deck[k] = upKey(R.team[mi].deck[k]); }
 	}
 	// (spire 2, batch 8)
-	if (g && g.card && CARD.has(g.card)) { const m = pick(R, R.team); m.deck.push(g.card); say(R, `${m.name} learned ${CARD.get(g.card).name}.`); }
+	if (g && g.card) for (const cid of [].concat(g.card)) if (CARD.has(cid)) { const m = pick(R, R.team); m.deck.push(cid); say(R, `${m.name} learned ${CARD.get(cid).name}.`); }
+	// (spire 2, batch 9)
+	if (g && g.curseId && CARD.has(g.curseId)) addCurse(R, ri(R, R.team.length), g.curseId);
+	if (g && g.removeBasics) forgetCards(R, g.removeBasics);
+	for (let i = 0; i < ((g && g.keys) || 0); i++) { const k = newKey(R); if (k) gainKey(R, k); }
 	if (g && g.loseHp) for (const m of R.team) if (m.hp > 0) m.hp = Math.max(1, m.hp - g.loseHp);
 	if (g && g.healPct) for (const m of R.team) if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.ceil(m.maxHp * g.healPct));
 	if (g && g.upgradeAny) upgradeRandom(R, g.upgradeAny);
@@ -882,6 +897,7 @@ function actRun0(R0, a) {
 			if (a.t === 'upgrade' && R.rev >= 13 && fx(R, 'noUpgrade')) throw new Error('you can\'t upgrade');
 			if (a.t === 'heal' && R.rev >= 23) { const b = fx(R, 'restBerries') || 0; for (let i = 0; i < b; i++) R.bag.push(pick(R, ITEMS.filter((it) => it.berry)).id); if (b) say(R, `You found ${b} berries at the Pokémon Center.`); }   // (spire 2, batch 7)
 			if (a.t === 'heal' && R.rev >= 24) upgradeRandom(R, fx(R, 'restUpgrade') || 0);   // (spire 2, batch 8)
+			if (a.t === 'heal' && R.rev >= 25) for (const r of R.relics) { const k = r.kind === 'key' && KEY.get(r.id); if (k && k.restTea) { R.teas = R.teas || {}; Object.assign(R.teas, k.restTea); } }   // (spire 2, batch 9: a rest lights it again)
 			if (a.t === 'heal') questTick(R, 'rest');   // (spire 2, batch 6)
 			if (a.t === 'heal') { const pct = levelRest(R, fx(R, 'restHeal') || (tuneOf(R) || { restHeal: REST_HEAL }).restHeal); for (const m of R.team) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); say(R, 'Your Pokémon rested at the Pokémon Center.');
 				// (S6: with the key item for it, a rest also offers a card)

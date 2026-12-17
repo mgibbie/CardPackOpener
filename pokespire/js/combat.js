@@ -55,7 +55,7 @@ const TIMED = ['weak', 'vulnerable', 'frail', 'paralysis', 'confusion', 'taunt',
 const ROUND = ['flinch', 'wideguard', 'quickguard', 'snatch', 'magiccoat', 'powder', 'electrified', 'quashed', 'spotlight',
 	'destinybond', 'grudge', 'thorns', 'choke'];   // (S5: thorns, until your next turn)
 /** Every condition the engine knows (pokespire_combat_test checks each one the cards use is here). */
-export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'surge', 'doubleAttack', 'doubleSkill', 'mantra', 'flex', 'noDraw', 'rageBlock', 'nextBlock', 'nextEnergy', 'doubleNext', 'doubleDmg', 'blur', 'regain', 'corpse', 'rebound', 'ward', 'doublePower', 'dexTemp', 'plated', 'scryDue', 'mark', 'collect', 'done', 'nextRage', 'freeAttack', 'colossus', 'freeSkill', 'concoct', 'corrode', 'flanked', 'meld', 'surgeTemp', 'rod', 'iceShare', 'freePower', 'mimic', 'monologue', 'reflect', 'conquered', 'doll', 'hex', 'nextDoll', 'gambit', 'costUp', 'freeFading', 'hounded', 'snare', 'haunted', 'omen', 'handmark', 'wave', 'vigor', 'doom', 'plating', 'buffer', 'bound', 'stockpile', 'trapped',
+export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'surge', 'doubleAttack', 'doubleSkill', 'mantra', 'flex', 'noDraw', 'rageBlock', 'nextBlock', 'nextEnergy', 'doubleNext', 'doubleDmg', 'blur', 'regain', 'corpse', 'rebound', 'ward', 'doublePower', 'dexTemp', 'plated', 'scryDue', 'mark', 'collect', 'done', 'nextRage', 'freeAttack', 'colossus', 'freeSkill', 'concoct', 'corrode', 'flanked', 'meld', 'surgeTemp', 'rod', 'iceShare', 'freePower', 'mimic', 'monologue', 'reflect', 'conquered', 'doll', 'hex', 'nextDoll', 'gambit', 'doubleAny', 'costUp', 'freeFading', 'hounded', 'snare', 'haunted', 'omen', 'handmark', 'wave', 'vigor', 'doom', 'plating', 'buffer', 'bound', 'stockpile', 'trapped',
 	'discount', 'perish', 'identified', 'charged', 'regen', 'empower', 'empowered', 'focus', 'lockon', 'nightmare', 'bide', 'endure',
 	'drowsy', 'substitute', 'imprison', 'seeded', 'gulp', 'same', 'random', 'status', 'any']);
 
@@ -619,6 +619,7 @@ function costOf(S, u, inst) {
 	if (!c) return 0;
 	if (inst.free || inst.zero) return 0;   // (S5: free until it is played; or free for the whole combat)
 	{ const ff = mods(S, u, 'freeFirst').reduce((x, p) => Math.max(x, p.n || 1), 0); if (ff > 0 && (u.t.played || 0) < ff && c.cost !== 'X') return 0; }   // (spire 2, batch 4)
+	if (c.cost !== 'X' && mods(S, u, 'freeNth').some((p) => (u.t.played || 0) === (p.n || 5) - 1)) return 0;   // (batch 9: a key item: the Nth card of the turn)
 	if (u.c.freeAttack > 0 && c.kind === 'attack' && c.cost !== 'X') return 0;
 	if (u.c.freeSkill > 0 && c.kind === 'skill' && c.cost !== 'X') return 0;   // (spire 2, batch 2: the next Skill costs 0)
 	if (u.c.freePower > 0 && c.kind === 'power' && c.cost !== 'X') return 0;   // (batch 3: the next Power)
@@ -838,7 +839,8 @@ function finishPlay(S, u, inst, c, ctx, opt) {
 		if (c.kind === 'attack' && u.c.doubleAttack > 0 && !(S.rules >= 22 && (c.fx || []).some((f) => f.cond === 'doubleAttack'))) { again = true; u.c.doubleAttack--; if (!u.c.doubleAttack) delete u.c.doubleAttack; }
 		else if (c.kind === 'skill' && u.c.doubleSkill > 0) { again = true; u.c.doubleSkill--; if (!u.c.doubleSkill) delete u.c.doubleSkill; }
 		else if (baseId(c.id) === BLADE && hasMod(S, u, 'bladeEcho')) again = true;   // (spire 2, batch 4)
-		else if (inst.replay) again = true;   // (batch 5: a card told to happen twice)
+		else if (inst.replay) again = true;
+		else if (u.c.doubleAny > 0) { again = true; delete u.c.doubleAny; }   // (batch 9: a key item: the first card of the combat)   // (batch 5: a card told to happen twice)
 		else if (c.kind === 'power' && u.c.doublePower > 0) { again = true; u.c.doublePower--; if (!u.c.doublePower) delete u.c.doublePower; }
 		else if (c.kind === 'attack' && Number(c.cost) >= 2 && !u.t.bigEcho && hasMod(S, u, 'echoBig')) { again = true; u.t.bigEcho = 1; }   // (S6: the first dear Attack of the turn)
 		else { const n = mods(S, u, 'echo').reduce((a, p) => a + (p.n || 1), 0); if (n > 0 && (u.t.echoed || 0) < n && (u.t.played || 0) <= n) { again = true; u.t.echoed = (u.t.echoed || 0) + 1; } }
@@ -989,7 +991,7 @@ const ASK = {
 };
 function gain(S, u, f, id, ctx) {
 	if (f.then === 'play') { playCard(S, u, { k: ++S.k, id }, pick(S, foesOf(S, u)), null, { copy: true, noAsk: true }); return; }   // (S5: "choose one": the option chosen happens at once)
-	const inst = { k: ++S.k, id: (f.up || hasMod(S, u, 'makeUp')) && CARD.has(upKey(id)) ? upKey(id) : id }; if (f.xFromX && ctx) inst.xv = ctx.x || 0; if (f.zero) inst.zero = true; if (f.cc != null) { inst.cc = f.cc; if (!f.ccKeep) inst.ccTurn = true; } if (f.exhaustOnce) inst.exhaustOnce = true; if (f.eth) inst.eth = true; putCard(S, u, inst, f.to || 'hand');
+	const inst = { k: ++S.k, id: (f.up || hasMod(S, u, 'makeUp')) && CARD.has(upKey(id)) ? upKey(id) : id }; if (f.xFromX && ctx) inst.xv = ctx.x || 0; if (f.zero) inst.zero = true; if (f.cc != null) { inst.cc = f.cc; if (!f.ccKeep) inst.ccTurn = true; } if (f.exhaustOnce) inst.exhaustOnce = true; if (f.eth) inst.eth = true; if (f.ret) inst.ret = true; putCard(S, u, inst, f.to || 'hand');
 	if (ctx && ctx.u && ctx.u.side === 'you' && u === ctx.u && !u.fainted) { u.ctr.made = (u.ctr.made || 0) + 1; fire(S, u, 'cardMade', { card: CARD.get(inst.id) }); }   // (spire 2, batch 4: "whenever you create a card")
 	// (spire 2, batch 3: "whenever you create a status card")
 	if ((CARD.get(inst.id) || {}).kind === 'status' && ctx && ctx.u && ctx.u.side === 'you' && !ctx.u.fainted) { const m = ctx.u; for (const p of ['hand', 'draw', 'discard']) for (const x of m[p]) if ((CARD.get(x.id) || {}).cheaperByStatus) x.sl = (x.sl || 0) + 1; fire(S, m, 'statusMade', { card: CARD.get(inst.id) }); }
@@ -1205,6 +1207,9 @@ export const IFS = {
 	duringTurn: (S, c, v) => (!!c.u.t.handReady && S.phase === 'player') === v,
 	holdsCharge: (S, c, v) => (c.u.charges || []).some((ch) => ch.t === v),
 	evokedType: (S, c, v) => c.type === v,
+	// (spire 2, batch 9: the key items)
+	turnAtLeast: (S, c, v) => c.u.turns >= v,
+	energyLeft: (S, c, v) => (c.u.energy > 0) === v,
 	// (spire 2, batch 7: the key items)
 	cardDoll: (S, c, v) => !!(c.card && c.card.doll) === v,
 	turnEvery: (S, c, v) => c.u.turns > 0 && c.u.turns % v === 0,
@@ -1648,6 +1653,9 @@ export const OPS = {
 	},
 	fetchUp: (S, ctx, f) => { const u = ctx.u, pool = u.discard.filter((x) => (CARD.get(x.id) || {}).kind === (f.kind || 'attack')); if (!pool.length || u.side !== 'you') return; const x = pool[ri(S, pool.length)]; if (!takeOut(u, x)) return; const c = CARD.get(x.id); if (c && !c.up && CARD.has(upKey(c.id))) x.id = upKey(c.id); putCard(S, u, x, 'hand'); },
 	// ---- spire 2, batch 4
+	// (spire 2, batch 9: the key items)
+	doubleBlockCool: (S, ctx, f) => { const u = ctx.u; if ((u.ctr.coolTill || 0) > u.turns || !(ctx.amount > 0)) return; u.ctr.coolTill = u.turns + (f.cool || 2) + 1; gainBlock(S, u, ctx.amount, false); },
+	autoPlay: (S, ctx) => { const u = ctx.u; if (u.side !== 'you') return; for (let g = 0; g < 20 && !u.fainted && S.phase === 'player' && !S.pending; g++) { const can = u.hand.filter((x) => !cantPlay(S, u, x)); if (!can.length) break; const x = can[ri(S, can.length)]; u.energy -= costOf(S, u, x); takeOut(u, x); playCard(S, u, x, pick(S, foesOf(S, u)), null, { noAsk: true }); } if (!u.fainted) u.c.done = 1; },
 	// (spire 2, batch 8: the key items)
 	replayLastAttack: (S, ctx) => { const u = ctx.u; if (!u.lastAttack || !CARD.has(u.lastAttack) || u.side !== 'you') return; say(S, `${CARD.get(u.lastAttack).name} happens again.`); playCard(S, u, { k: ++S.k, id: u.lastAttack }, pick(S, foesOf(S, u)), null, { noAsk: true, copy: true }); },
 	hurtTurn: (S, ctx) => { const u = ctx.u; for (const t of foesOf(S, u)) strike(S, { u, card: { type: 'Normal', kind: 'trigger', cat: 'Special', tags: [] } }, t, u.turns, { fixed: true }); endCheck(S); },
@@ -1893,7 +1901,7 @@ const BONUS = {
 const weight = (S, u) => mods(S, u, 'weightMult').reduce((m, p) => m * p.x, 1);
 
 /** Every passive mod the engine reads (pokespire_combat_test checks each one the cards use is here). */
-export const MODS = new Set(['hexWeak', 'upPlusFirst', 'helperDouble', 'basicEthereal', 'hexHeal', 'upPlus', 'hpLossCap', 'upgradePlayed', 'keepBlockUpTo', 'drawEnergy', 'guardPlus', 'firstTop', 'dollPlus', 'dollEcho', 'reaper', 'drawToll', 'firstAttackMult', 'absorb', 'berryAt', 'berryMult', 'blockDmgMult', 'blockMult', 'blockPriority', 'canFlee', 'choiceLock', 'condHalve',
+export const MODS = new Set(['freeNth', 'hexWeak', 'upPlusFirst', 'helperDouble', 'basicEthereal', 'hexHeal', 'upPlus', 'hpLossCap', 'upgradePlayed', 'keepBlockUpTo', 'drawEnergy', 'guardPlus', 'firstTop', 'dollPlus', 'dollEcho', 'reaper', 'drawToll', 'firstAttackMult', 'absorb', 'berryAt', 'berryMult', 'blockDmgMult', 'blockMult', 'blockPriority', 'canFlee', 'choiceLock', 'condHalve',
 	'condMult', 'convertType', 'costMinus', 'costMod', 'countsAsAsleep', 'crit', 'dmgMult', 'drawAttacks', 'drawMod', 'extra', 'fieldTurns',
 	'foeMill', 'foeNoBerries', 'foresee', 'ignore', 'ignoreAbilities', 'ignoreBlock', 'ignoreBurnWeak', 'ignoreImmune', 'ignoreStats', 'immune',
 	'invertAura', 'invertStats', 'maxHits', 'mirrorGains', 'negateDebuff', 'noBlowAway', 'noCond', 'noContact', 'noDrawLoss', 'noHazard',

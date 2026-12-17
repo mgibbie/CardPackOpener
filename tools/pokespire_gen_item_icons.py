@@ -557,7 +557,213 @@ def fridge():
     return finish(im)
 
 
+# ---- the second Spire set's key items, batches 9 and 10 (that game's Ancients'): charms and small objects of the other games
+def fruitcharm(body, light, leaf='#58b848'):
+    im, d = canvas()
+    d.arc([7, 0, 16, 9], 180, 360, fill=rgb('#a07040'))
+    d.ellipse([5, 8, 18, 21], fill=rgb(body))
+    d.ellipse([11, 5, 15, 8], fill=rgb(leaf))
+    d.point([(8, 11), (9, 10), (8, 12)], fill=rgb(light))
+    return finish(im)
+
+
+def marble(body, swirl):
+    im, d = canvas()
+    d.ellipse([5, 5, 18, 18], fill=rgb(body))
+    d.arc([7, 7, 16, 16], 30, 200, fill=rgb(swirl))
+    d.point([(8, 8), (9, 7)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def dice(body, pips):
+    im, d = canvas()
+    d.rounded_rectangle([4, 4, 19, 19], radius=3, fill=rgb(body))
+    for p in pips:
+        d.rectangle([p[0], p[1], p[0] + 1, p[1] + 1], fill=rgb('#383840'))
+    return finish(im)
+
+
+def bird():
+    im, d = canvas()
+    d.ellipse([6, 7, 17, 18], fill=rgb('#f8d030'))
+    d.ellipse([11, 3, 18, 10], fill=rgb('#f8d030'))
+    d.polygon([(18, 6), (22, 7), (18, 8)], fill=rgb('#f08030'))
+    d.point([(15, 6)], fill=rgb('#383840'))
+    d.line([(10, 18), (10, 21)], fill=rgb('#f08030'))
+    d.line([(13, 18), (13, 21)], fill=rgb('#f08030'))
+    return finish(im)
+
+
+def pickaxe(head, haft):
+    im, d = canvas()
+    d.line([(6, 20), (16, 8)], fill=rgb(haft), width=2)
+    d.arc([6, 2, 22, 16], 180, 300, fill=rgb(head), width=3)
+    return finish(im)
+
+
+def stick(body, cap):
+    im, d = canvas()
+    d.rounded_rectangle([8, 7, 15, 21], radius=2, fill=rgb(body))
+    d.line([(11, 7), (11, 3), (15, 1)], fill=rgb(cap))
+    d.point([(16, 1), (17, 0)], fill=rgb('#f8d030'))
+    d.line([(8, 12), (15, 12)], fill=rgb(cap))
+    return finish(im)
+
+
+def pack(body, flap):
+    im, d = canvas()
+    d.rounded_rectangle([5, 6, 18, 20], radius=3, fill=rgb(body))
+    d.rectangle([5, 6, 18, 11], fill=rgb(flap))
+    d.rectangle([10, 10, 13, 13], fill=rgb('#f8d030'))
+    d.arc([8, 1, 15, 8], 180, 360, fill=rgb(flap))
+    return finish(im)
+
+
+def pig():
+    im, d = canvas()
+    d.ellipse([3, 7, 19, 19], fill=rgb('#f8a8c0'))
+    d.ellipse([17, 11, 21, 15], fill=rgb('#f088a8'))
+    d.rectangle([9, 6, 13, 7], fill=rgb('#a05878'))
+    d.point([(15, 10)], fill=rgb('#383840'))
+    d.rectangle([6, 19, 7, 21], fill=rgb('#f088a8'))
+    d.rectangle([14, 19, 15, 21], fill=rgb('#f088a8'))
+    return finish(im)
+
+
+def hat(body, band):
+    im, d = canvas()
+    d.ellipse([2, 13, 21, 19], fill=rgb(body))
+    d.rounded_rectangle([7, 5, 16, 16], radius=3, fill=rgb(body))
+    d.rectangle([7, 12, 16, 13], fill=rgb(band))
+    return finish(im)
+
+
+def arrowmark(body):
+    im, d = canvas()
+    d.line([(4, 19), (17, 6)], fill=rgb(body), width=2)
+    d.polygon([(20, 3), (13, 5), (18, 10)], fill=rgb(body))
+    d.line([(4, 19), (2, 15)], fill=rgb('#c8ccd8'))
+    d.line([(4, 19), (8, 21)], fill=rgb('#c8ccd8'))
+    return finish(im)
+
+
+def book(body, page):
+    im, d = canvas()
+    d.rectangle([4, 5, 19, 19], fill=rgb(body))
+    d.rectangle([6, 7, 17, 17], fill=rgb(page))
+    d.line([(11, 5), (11, 19)], fill=rgb(body))
+    d.line([(7, 10), (10, 10)], fill=rgb(body))
+    d.line([(13, 10), (16, 10)], fill=rgb(body))
+    return finish(im)
+
+
+def boot(body, sole):
+    im, d = canvas()
+    d.rectangle([7, 3, 13, 15], fill=rgb(body))
+    d.rounded_rectangle([7, 13, 19, 19], radius=2, fill=rgb(body))
+    d.rectangle([6, 19, 20, 20], fill=rgb(sole))
+    d.point([(9, 5), (9, 6)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def sword(blade, hilt):
+    im, d = canvas()
+    d.line([(6, 18), (18, 4)], fill=rgb(blade), width=2)
+    d.line([(5, 14), (10, 19)], fill=rgb(hilt), width=2)
+    d.point([(4, 20), (3, 21)], fill=rgb(hilt))
+    return finish(im)
+
+
+def staff(wood, gem):
+    im, d = canvas()
+    d.line([(7, 21), (15, 7)], fill=rgb(wood), width=2)
+    d.ellipse([13, 2, 19, 8], fill=rgb(gem))
+    d.point([(15, 4)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def fish(body, fin):
+    im, d = canvas()
+    d.ellipse([4, 8, 17, 16], fill=rgb(body))
+    d.polygon([(16, 12), (21, 7), (21, 17)], fill=rgb(fin))
+    d.point([(7, 11)], fill=rgb('#383840'))
+    return finish(im)
+
+
+def skull():
+    im, d = canvas()
+    d.ellipse([5, 3, 18, 16], fill=rgb('#f0ece0'))
+    d.rectangle([8, 14, 15, 19], fill=rgb('#f0ece0'))
+    d.rectangle([8, 8, 10, 11], fill=rgb('#383840'))
+    d.rectangle([13, 8, 15, 11], fill=rgb('#383840'))
+    d.line([(10, 17), (10, 19)], fill=rgb('#383840'))
+    d.line([(13, 17), (13, 19)], fill=rgb('#383840'))
+    return finish(im)
+
+
+def coil():
+    im, d = canvas()
+    d.ellipse([4, 6, 19, 18], fill=rgb('#c8a060'))
+    d.ellipse([8, 9, 15, 15], fill=(0, 0, 0, 0))
+    d.arc([5, 7, 18, 17], 0, 360, fill=rgb('#a07840'))
+    d.line([(18, 14), (21, 20)], fill=rgb('#c8a060'), width=2)
+    return finish(im)
+
+
+def appliance(body, door):
+    im, d = canvas()
+    d.rounded_rectangle([4, 4, 19, 20], radius=2, fill=rgb(body))
+    d.ellipse([8, 9, 15, 16], fill=rgb(door))
+    d.point([(6, 6), (8, 6)], fill=rgb('#f8f8f8'))
+    return finish(im)
+
+
 DRAWN = {
+    'canary': bird,
+    'rhubarbcharm': lambda: fruitcharm('#d84868', '#f8b0c0'),
+    'blaster': lambda: stick('#c83838', '#585060'),
+    'hotstreak': lambda: marble('#f08030', '#f8d030'),
+    'oddjob': lambda: dice('#f0f0e8', [(7, 7), (11, 11), (15, 15)]),
+    'openingshot': lambda: marble('#5888d8', '#d0e0ff'),
+    'gemcutter': lambda: gemstone('#88d8e8', '#f0fcff'),
+    'steadyhands': lambda: pickaxe('#a8b0c0', '#a07040'),
+    'rubbermarbles': lambda: marble('#58b858', '#d0f0c8'),
+    'prospector': lambda: hat('#a07040', '#583818'),
+    'echo': lambda: marble('#9868c8', '#e0d0f8'),
+    'sparemarble': lambda: marble('#d8dce8', '#8890a8'),
+    'lastcall': lambda: marble('#383858', '#a0a0d0'),
+    'longfall': lambda: marble('#48a0a0', '#c8f0f0'),
+    'coconutcharm': lambda: fruitcharm('#8a5a30', '#d0a878'),
+    'evenmoney': lambda: dice('#58b858', [(7, 7), (15, 7), (7, 15), (15, 15)]),
+    'lastlight': lambda: jar('#f8e060', '#585060', '#ffffff'),
+    'olivecharm': lambda: fruitcharm('#788838', '#c8d888'),
+    'boxcars': lambda: dice('#e84848', [(7, 6), (7, 11), (7, 16), (15, 6), (15, 11), (15, 16)]),
+    'dynamite': lambda: stick('#e84848', '#a07040'),
+    'coppertop': lambda: hat('#c87838', '#f8d030'),
+    'mule': lambda: pack('#a07040', '#785028'),
+    'crabapplecharm': lambda: fruitcharm('#e86048', '#f8c0b0'),
+    'grapecharm': lambda: fruitcharm('#8858c0', '#d8c0f0'),
+    'goldrush': lambda: marble('#e8c040', '#fff8c0'),
+    'eggplantcharm': lambda: fruitcharm('#583878', '#b098d0'),
+    'pumpkincharm': lambda: fruitcharm('#f08828', '#f8d098', leaf='#487830'),
+    'limecharm': lambda: fruitcharm('#98d038', '#e0f8a8'),
+    'piggybank': pig,
+    'luckystrike': lambda: pickaxe('#e8c040', '#a07040'),
+    'pineapplecharm': lambda: fruitcharm('#e8b830', '#fff0a0', leaf='#2a8a40'),
+    'plumcharm': lambda: fruitcharm('#784898', '#c8a8e0'),
+    'snakeeyes': lambda: dice('#f0f0e8', [(11, 11)]),
+    'geologist': lambda: pickaxe('#788090', '#583818'),
+    'plainsailing': lambda: marble('#88c8f0', '#ffffff'),
+    'biggerpack': lambda: pack('#58a858', '#387038'),
+    'manzanacharm': lambda: fruitcharm('#e83838', '#f8b0b0'),
+    'onioncharm': lambda: fruitcharm('#e8d8b0', '#ffffff', leaf='#88b848'),
+    'persimmoncharm': lambda: fruitcharm('#f07030', '#f8c8a0'),
+    'edgework': lambda: marble('#c8ccd8', '#484858'),
+    'steadyhand': lambda: dice('#5888d8', [(7, 7), (15, 15)]),
+    'lastthrow': lambda: dice('#383840', []),
+    'straightshooter': lambda: arrowmark('#e84848'),
+    'lampoil': lambda: jar('#c89030', '#584020', '#f8e0a0'),
+    'eggcharm': lambda: fruitcharm('#f8f0e0', '#ffffff', leaf='#c8a060'),
     'tmflamethrower': lambda: disc('#f08030', '#f8d0a0'),
     'tmshadowball': lambda: disc('#705898', '#c8b8e0'),
     'tmxscissor': lambda: disc('#a8b820', '#e0e890'),
