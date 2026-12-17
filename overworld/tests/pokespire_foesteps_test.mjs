@@ -187,13 +187,13 @@ try {
 		await fight(page);
 		let fl = null;
 		for (let g = 0; g < 30; g++) {
-			await page.evaluate(() => { const P = window.__pokespire; for (const u of P.run().combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; } else { u.hp = u.maxHp; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } } P.refresh(); });
+			await page.evaluate(() => { const P = window.__pokespire; for (const u of P.run().combat.units) { if (u.fainted) continue; if (u.side === 'you') { u.hp = 1; u.block = 0; u.c = {}; } else { u.hp = u.maxHp; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } } const F = P.run().combat.field; F.weather = null; P.refresh(); });   // (only an enemy's card may end it: nothing the Pokemon carries, no weather)
 			fl = await foresee(page);
 			if (fl.phase !== 'player') break;
 			await page.evaluate(() => window.__pokespire.act({ t: 'fight', a: { t: 'end' } }));
 		}
 		const lastFrame = fl.frames[fl.frames.length - 1];
-		A(fl.phase === 'lost' && lastFrame && lastFrame.last && lastFrame.played && lastFrame.phase === 'lost', `[${name}] the engine gives the card that ends the fight as the last frame`, { phase: fl.phase, frames: fl.frames.map((x) => [x.by, x.id, x.last]) });
+		A(fl.phase === 'lost' && lastFrame && lastFrame.last && lastFrame.played && lastFrame.phase === 'lost', `[${name}] the engine gives the card that ends the fight as the last frame`, { phase: fl.phase, frames: fl.frames.map((x) => [x.by, x.id, x.last]), log: await page.evaluate(() => (window.__pokespire.run().combat || { log: [] }).log.slice(-6)) });
 		await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
 		let killer = null, early = 0;
 		const t1 = Date.now();

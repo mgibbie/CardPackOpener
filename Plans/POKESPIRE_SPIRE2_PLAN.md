@@ -225,3 +225,31 @@ a fight to check it does what its words say.
   - Nine cards had no upgrade to copy that this game allows (theirs gets cheaper): each got a small one of its own.
     **The 20 Powers have no upgraded form.**
   - Nine of the attacks are Ghost-type: they do nothing to a Normal-type, as every Ghost attack of this game.
+
+### Batch 6: the cards of no character; status, curse and quest cards (2026-12-17). Rules 22. EVERY CARD ROW IS ANSWERED.
+- **Answered:** the last 79 rows: 43 cards any character may find, 13 from events, 5 that other things make, 6 status
+  cards, 8 curses, 4 quest cards. **595 of 595 card rows are answered.** The second set is 400 cards.
+- **The cards** (79): 56 a run may offer (22 Skills, 11 Powers, 23 attacks), 1 another card makes (Light Spark), 10
+  status cards, 8 curses, 4 quest cards.
+- **Curses:** the 8 new ones join the curses an event, a chest or a key item gives, in a run of rules 22 or later
+  (`CURSES(R)`). One fades after 5 combats; one must be played before anything else; one makes a fight pay less.
+- **Quest cards** (unplayable; `quest` on the card, `questTick` in run.js): one hatches at the next rest, one becomes a
+  card after 5 events, two turn into money or a key item at the next chapter.
+- **Rules 22.** Eight runs recorded under rules 21 (`pokespire_rules21_records.json`) play to the same end.
+- **New in a fight:** a card that returns to the hand next turn; Block at the start of the next turns; a card that
+  passes itself to a team-mate, stronger; "the first Attack or Skill of the turn goes on top of the deck"; a card of the
+  draw pile played twice from now on; a risky Block (an Attack that gets through is the end); a curse that must be
+  played first; max HP a card costs, lost for the run.
+- Test: `pokespire_spire2_test.mjs`, now 498 checks. (The runs it replays are played with the test's own cards put
+  away: a "random card" in a recorded run found one of them.)
+- **Different from that game, or weak:**
+  - **NOTHING HANDS OUT the 10 status cards, the 4 quest cards or Light Spark yet.** There, enemies, events and relics
+    do. They are made, tested and in the gallery; the relic batches (and enemies, if the owner wants) are where they get
+    a giver. The curses ARE given, by what gives curses already.
+  - **"Another player"** is another of your Pokemon; alone, most of these work on the Pokemon itself, and the text of
+    each says which do nothing.
+  - **Sand Escape** (there: a boss's sand pit) takes Hex off yourself. **Hidden Jewel** makes a card play twice (there:
+    2 more times). **Seeking Strike** shows the top 3 cards (there: 3 random ones). **Lantern Light** turns into a key
+    item (there: it opens an event). **Copy Splash** offers any 3 Attacks. **Lucky Bounty**'s Powers are not upgraded.
+  - **Guard Strap**: "a Defend" is a card that costs 1 and only gives Block.
+  - The numbers are not tuned and nobody has played with these cards.
