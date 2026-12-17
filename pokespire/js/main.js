@@ -217,7 +217,8 @@ function finishRun() {
 	SV.recordRun(R.phase === 'won');
 	SV.addReplay({ seed: rec.seed, campaign: rec.campaign, acts: rec.acts, won: R.phase === 'won', badges: R.badges, region: R.region.name });
 	bankStars();
-	if (publisher) { const p = publisher; publisher = null; const end = snapshot(); p.endRun(end); setTimeout(() => p.finish({ won: R.phase === 'won', replay: SV.replayParam(rec.seed, rec.campaign, rec.acts) }).catch(() => {}), 1500); }
+	// (what the last word says is read NOW: a second and a half later the player may be back at the menu, with no run)
+	if (publisher) { const p = publisher; publisher = null; const end = snapshot(), last = { won: R.phase === 'won', replay: SV.replayParam(rec.seed, rec.campaign, rec.acts) }; p.endRun(end); setTimeout(() => p.finish(last).catch(() => {}), 1500); }
 }
 async function newRun(campaign = '') {
 	const seed = SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
