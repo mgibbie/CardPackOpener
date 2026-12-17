@@ -738,3 +738,9 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 /* (rules 29, the chooser: a key item asks which card. A bar across the top of the stage says what is asked and opens the picker) */
 #stage .ps-choicebar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 16px; padding: 12px 18px; max-width: 92%; background: #10131b; border: 3px solid #f0c040; border-radius: 0; box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
 #stage .ps-choicewhat { color: #fff6c0; font-size: 22px; line-height: 1.2; }
+
+/* ---- polish round 2, stage 5: CARDS ARRIVING. A small card flies from the Pokemon that made it to where it goes (it is drawn over
+        the page, at the screen's own pixels); a status card or a curse is in the warning colour. */
+.ps-flycard { position: fixed; z-index: 70; left: 0; top: 0; margin: -13px 0 0 -46px; width: 92px; padding: 5px 3px; box-sizing: border-box; text-align: center; font-family: 'm6x11', monospace; font-size: 15px; line-height: 1; color: #1a1d28; background: #f4efe2; box-shadow: 0 0 0 2px #1a1d28, 0 3px 0 2px rgba(0, 0, 0, .4); pointer-events: none; white-space: nowrap; overflow: hidden; }
+.ps-flycard.warn { color: #ffd0c8; background: #4a161c; box-shadow: 0 0 0 2px #ff6a5a, 0 3px 0 2px rgba(0, 0, 0, .4); }
+.ps-flycard.how-exhaust { color: #fff6c8; background: #5a3a1a; box-shadow: 0 0 0 2px #ffb04a; }

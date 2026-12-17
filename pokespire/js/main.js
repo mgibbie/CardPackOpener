@@ -14,7 +14,7 @@ import * as Run from './run.js';
 import * as Rec from './record.js';
 import * as SV from './save.js';
 import * as Stars from '/site/stars.js';
-import { CARD, act as fightAct, actFrames as fightFrames, view as fightView } from './combat.js';
+import { CARD, act as fightAct, actFrames as fightFrames, actMoves as fightMoves, view as fightView } from './combat.js';
 import { cardHTML, loadPainted } from './cardart.js';
 import { REGIONS, themeOf, stopOf, backdropSVG, platformOf, regionMapSVG, badgeArt, badgeSVG, isCrystal } from './themes.js';
 import { moveFx, fxHTML, weatherHTML, terrainHTML, soundOf, statusHTML, statusOf, STATUS, hazardsHTML } from './movefx.js';
@@ -108,8 +108,11 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	let last = null;
 	if (!instant && before === 'combat' && a.t === 'fight' && R.combat && V && V.combat && QUALITY.budget().wipes) { try { const S1 = fightAct(R.combat, a.a); if (S1.phase !== 'player') last = { ...V, combat: fightView(S1), how: S1.phase }; } catch (e) { last = null; } }
 	// (the enemies' turn: the engine plays it as one step, so what the fight looked like after each enemy is worked out here, to be shown)
-	let steps = null;
-	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = fightFrames(R.combat, a.a).frames.map((x, i, all) => ({ by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
+	let steps = null, FM = null;
+	// (polish 2, stage 5: the cards this action makes and moves, worked out here to be shown flying)
+	let made = null;
+	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t !== 'end' && a.a.t !== 'flee' && R.combat && V && V.combat && !STILL()) { try { made = fightMoves(R.combat, a.a).moves; } catch (e) { made = null; } }
+	if (!instant && before === 'combat' && a.t === 'fight' && a.a && a.a.t === 'end' && R.combat && V && V.combat && !STILL()) { try { steps = (FM = fightMoves(R.combat, a.a)).frames.map((x, i, all) => ({ moves: FM.moves.filter((m) => m.f === i), by: x.by, id: x.id, tgt: x.tgt, played: x.played, last: !!x.last, i, n: all.length, v: { ...V, combat: fightView(x.S) } })); } catch (e) { steps = null; } }
 	if (a.t === 'fight' && a.a && a.a.t === 'play') UI.advance = true;   // (a card played: if that hand has nothing left to play, the next Pokemon's opens)
 	R = Run.actRun(R, a);
 	rec.acts += two;
@@ -117,7 +120,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
 	const then = () => { if (!R) { draw(); return; } if (last && R.phase !== 'combat') showOutro(last); else if (before !== R.phase && !instant) closeThenDraw(); else draw(); };
-	if (steps && steps.length) showSteps(steps, then); else then();
+	if (steps && steps.length) showSteps(steps, then); else { then(); if (made && made.length && R && R.phase === 'combat' && before === 'combat') flyCards(made, a.a.u); }
 }
 /** THE ENEMIES' TURN, ONE ENEMY AT A TIME (owner, 2026-12-16: "show the enemies' cards one at a time"). Each enemy in turn:
  *  it is lit, its card stands over it, and what the card did is drawn, before the next one moves. An enemy that is asleep,
@@ -134,6 +137,7 @@ function showSteps(list, then) {
 		const x = list[i++];
 		STEP = x;
 		try { render(x.v, []); } finally { STEP = null; }
+		if (x.moves && x.moves.length) flyCards(x.moves, x.by);   // (polish 2, stage 5: the cards its card made)
 		stage.classList.add('ps-foeturn');
 		FOESTEPS.push({ by: x.by, id: x.id, played: x.played, last: x.last }); if (FOESTEPS.length > 40) FOESTEPS.shift();
 		STEPS = { t: setTimeout(next, x.played ? STEP_MS.played : STEP_MS.idle), then };
@@ -310,10 +314,44 @@ function holdToExplain(el, fn) {
 	el.addEventListener('pointermove', (e) => { if (t && (Math.abs(e.movementX) > 6 || Math.abs(e.movementY) > 6)) stop(); });
 	el.addEventListener('click', (e) => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
+const ARRIVALS = [];   // (the cards last shown arriving or leaving: { id, how, to, by, uid, warn, dest, flown }; the tests read it)
+/** CARDS ARRIVING (polish 2, stage 5). A card an effect makes flies, small, from the Pokemon that made it to the pile (or the
+ *  hand) it goes to, and the pile's count ticks as it lands; a status card or a curse comes in the warning colour. A card that is
+ *  Exhausted burns away to the Exhaust pile; one turned into another flips where it lies. `by`: the Pokemon whose card did it. */
+function flyCards(moves, by) {
+	const C = V && V.combat; if (!C) return;
+	const yours = C.units.filter((u) => u.side === 'you' && !u.fainted && !u.gone);
+	const still = STILL() || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+	const mid = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+	const unit = (uid) => stage.querySelector('.ps-unit[data-uid="' + uid + '"]');
+	let n = 0;
+	for (const m of moves.slice(0, 8)) {
+		const c = CARD.get(m.id) || { name: m.id }, warn = c.kind === 'status' || c.kind === 'curse';
+		const me = yours.find((u) => u.uid === m.uid), shown = !!me && (yours.length === 1 || m.uid === UI.sel);   // (its piles are on the screen)
+		const plate = unit(m.uid) && unit(m.uid).querySelector('.ps-plate');
+		const a = { id: m.id, how: m.how, to: m.to, by: by == null ? m.uid : by, uid: m.uid, warn, dest: 'plate', flown: false };
+		ARRIVALS.push(a); if (ARRIVALS.length > 40) ARRIVALS.shift();
+		if (m.how === 'flip') { const el = shown && stage.querySelector('.ps-hand .ps-cardbtn[data-k="' + m.k + '"]'); a.dest = 'hand'; if (el) { el.classList.add('fx-flip'); a.flown = true; } continue; }
+		const pile = shown ? stage.querySelector(m.to === 'hand' ? '.ps-hand' : '.ps-pile.p-' + m.to) : null;
+		if (pile) a.dest = m.to;
+		const fromEl = m.how === 'exhaust' ? (shown ? stage.querySelector('.ps-hand') : plate) : unit(a.by) && unit(a.by).querySelector('.ps-mon');
+		const p0 = mid(fromEl), p1 = mid(pile || plate);
+		if (pile && m.to !== 'hand') { pile.classList.remove('tick'); setTimeout(() => { pile.classList.add('tick'); setTimeout(() => pile.classList.remove('tick'), 420); }, still ? 0 : 380 + n * 110); }
+		if (still || !p0 || !p1 || !document.body.animate) continue;
+		const el = h('div', 'ps-flycard how-' + m.how + (warn ? ' warn' : ''), esc(c.name)); el.setAttribute('aria-hidden', 'true');
+		el.style.left = p0.x + 'px'; el.style.top = p0.y + 'px';
+		document.body.appendChild(el); a.flown = true;
+		const end = m.how === 'exhaust' ? { transform: `translate(${p1.x - p0.x}px, ${p1.y - p0.y}px) scale(.3)`, opacity: 0, filter: 'brightness(3) sepia(1) saturate(6) hue-rotate(-20deg)' } : { transform: `translate(${p1.x - p0.x}px, ${p1.y - p0.y}px) scale(.55)`, opacity: 1 };
+		const an = el.animate([{ transform: 'translate(0, -18px) scale(1)', opacity: 0 }, { transform: 'translate(0, -30px) scale(1)', opacity: 1, offset: 0.25 }, end], { duration: 460, delay: n * 110, easing: 'steps(10)', fill: 'both' });
+		const done = () => el.remove(); an.onfinish = done; an.oncancel = done; setTimeout(done, 1600);
+		n++;
+	}
+}
 const DOLLFX = [];   // (what the Dolls last did; the tests read it)
 /** What is on a hand card is drawn on it: Ethereal (pale, see-through at its edge), Retain (a pin), played twice ("x2"), costs more
  *  (its cost in the warning colour), and the Sacred Blade's damage as it stands, the Tempered part in its own colour. */
 function markCard(el, c) {
+	if (c.k != null) el.dataset.k = String(c.k);
 	const card = CARD.get(c.id) || {}, m = c.marks || [];
 	if (card.ethereal || m.includes('Ethereal')) el.classList.add('m-eth');
 	if (card.retain || m.includes('Retain')) { el.classList.add('m-ret'); el.appendChild(h('i', 'ps-cmark pin', '')).title = 'Retain: it stays in your hand'; }
@@ -1721,6 +1759,7 @@ window.__pokespire = {
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)
 	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
 	explained: () => EXPLAINED.slice(), explain: (uid) => explain(uid),   // (polish 2, stage 1)

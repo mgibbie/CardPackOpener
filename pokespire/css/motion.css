@@ -213,3 +213,11 @@
 .ps-arena.ko-hold .ps-unit.fx-faint .ps-uspr { filter: brightness(4) !important; }
 /* the beat before the reward: the word waits for the fall */
 #stage.ko-beat .ps-outroword { animation-delay: 1.1s; }
+
+/* ---- polish round 2, stage 5: the pile's count ticks as a card lands; a card turned into another flips */
+@keyframes p2-tick { 0% { transform: scale(1.7); color: #ffd24a; } 100% { transform: scale(1); } }
+@keyframes p2-flip { 0% { transform: scaleX(1); } 45% { transform: scaleX(0); filter: brightness(3); } 100% { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+	#stage .ps-pile.tick b { display: inline-block; animation: p2-tick .4s steps(5); }
+	#stage .ps-cardbtn.fx-flip .pc-card { animation: p2-flip .45s steps(8); }
+}

@@ -91,7 +91,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
   below the ground line as in the handheld games.
 - **Test:** the order and the timing by the page's own clock; on Still graphics none of it waits.
 
-### Stage 5. Cards arriving
+### Stage 5. Cards arriving (DONE 2026-12-17; "put aside" has no flight of its own yet)
 - A card that an effect puts into your hand, your draw pile or your discard pile flies there from the Pokemon that
   made it (yours or an enemy's), small, and the pile's count ticks up as it lands. A status card or a curse comes in
   the warning colour, so that a hand that got worse says why.

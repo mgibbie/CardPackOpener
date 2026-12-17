@@ -769,6 +769,15 @@ function topUp(S) { if (S.phase !== 'player' || S.pending) return; for (const u 
  *  (`last`: its card ended the fight). `played` is
  *  false when it was asleep, frozen, flinched or hurt itself instead. Nothing is kept in the state. */
 let REC = null;
+// (polish 2, stage 5: THE CARDS AN ACTION MADE AND MOVED, for a page to show; the rules do not change and nothing is kept in the
+//  state. Each: { uid (whose pile), k, id, how: 'made' | 'exhaust' | 'flip', to: 'hand' | 'draw' | 'discard' | 'exhaust', f (during
+//  which enemy's turn, as an index into the frames; 0 for your own action), was (a flipped card's old id) }.)
+let MOV = null;
+const moved = (u, inst, how, to, was) => { if (MOV) MOV.push({ uid: u.uid, k: inst.k, id: inst.id, how, to, f: REC ? REC.length : 0, ...(was ? { was } : {}) }); };
+export function actMoves(S0, a) {
+	MOV = []; REC = [];
+	try { const S = act(S0, a); return { S, frames: REC, moves: MOV }; } finally { MOV = null; REC = null; }
+}
 export function actFrames(S0, a) {
 	REC = [];
 	try { const S = act(S0, a); return { S, frames: REC }; } finally { REC = null; }
@@ -899,6 +908,7 @@ function toPile(S, u, inst, c, opt) {
 function exhaustInst(S, u, inst) {
 	const c = CARD.get(inst.id);
 	if (hasMod(S, u, 'spoon') && ri(S, 2) === 0) { u.discard.push(inst); return; }   // (S6: half the time it is discarded instead)
+	moved(u, inst, 'exhaust', 'exhaust');
 	u.exhaust.push(inst); u.ctr.exhausted = (u.ctr.exhausted || 0) + 1; u.t.exhausted = (u.t.exhausted || 0) + 1;
 	fire(S, u, 'exhaust', { card: c, inst });
 	hook(S, u, inst, 'exhausted');
@@ -919,6 +929,7 @@ function hook(S, u, inst, name) {
 }
 /** S4: a new card into one of u's piles. */
 function putCard(S, u, inst, to) {
+	moved(u, inst, 'made', to === 'draw' || to === 'drawTop' || to === 'drawBottom' ? 'draw' : to === 'discard' || u.side !== 'you' || u.hand.length >= MAX_HAND ? 'discard' : 'hand');
 	if (to === 'draw') u.draw.splice(ri(S, u.draw.length + 1), 0, inst);
 	else if (to === 'drawTop') u.draw.unshift(inst);
 	else if (to === 'drawBottom') u.draw.push(inst);
@@ -946,12 +957,12 @@ function applyChoice(S, ctx, f, insts) {
 		if (then === 'copy') { for (let i = 0; i < (f.copies || 1); i++) putCard(S, u, { k: ++S.k, id: inst.id }, f.to || 'hand'); continue; }
 		if (then === 'retain') { inst.keep = true; continue; }
 		if (then === 'sly') { inst.sly = true; inst.slyTurn = true; continue; }   // (spire 2, batch 2)
-		if (then === 'transformRandom') { const pool = cardPool({ ...(f.pool || {}), rules: S.rules }); if (pool.length) { inst.id = pick(S, pool); delete inst.cc; delete inst.bonus; delete inst.less; } continue; }   // (batch 6)
+		if (then === 'transformRandom') { const pool = cardPool({ ...(f.pool || {}), rules: S.rules }); if (pool.length) { const was = inst.id; inst.id = pick(S, pool); moved(u, inst, 'flip', 'hand', was); delete inst.cc; delete inst.bonus; delete inst.less; } continue; }   // (batch 6)
 		if (then === 'ethereal') { inst.eth = true; continue; }   // (batch 5: for the combat)
 		if (then === 'retainAll') { inst.ret = true; continue; }
 		if (then === 'replay') { inst.replay = true; inst.more = (inst.more || 0) + 1; continue; }
 		if (then === 'runRemove') { if (takeOut(u, inst)) u.runDeckCut = [...(u.runDeckCut || []), inst.id]; continue; }
-		if (then === 'transform') { if (CARD.has(f.into)) { inst.id = f.into; delete inst.cc; delete inst.bonus; delete inst.less; } continue; }   // (batch 4)
+		if (then === 'transform') { if (CARD.has(f.into)) { const was = inst.id; inst.id = f.into; moved(u, inst, 'flip', 'hand', was); delete inst.cc; delete inst.bonus; delete inst.less; } continue; }   // (batch 4)
 		if (then === 'cost0') { inst.cc = 0; if (!f.ccKeep) inst.ccTurn = true; continue; }
 		if (then === 'zero') { inst.zero = true; continue; }
 		if (then === 'costMax1') { if (c && c.cost !== 'X' && costOf(S, u, inst) > 1) { inst.cc = 1; inst.ccTurn = true; } continue; }
@@ -1647,7 +1658,7 @@ export const OPS = {
 	blockFromOwn: (S, ctx, f) => { const n = ctx.u.block; for (const t of resolve(S, ctx, f.to, 'ally')) if (n > 0 && t !== ctx.u) gainBlock(S, t, n, false); },
 	drawUntil: (S, ctx, f) => { const u = ctx.u; if (u.side !== 'you') return; for (let i = 0; i < 30; i++) { const before = u.hand.length; drawCards(S, u, 1); if (u.hand.length <= before) return; const c = CARD.get(u.hand[u.hand.length - 1].id); if (!c || c.kind !== f.kind) return; } },
 	gainPerTargetCond: (S, ctx, f) => { const t = ctx.target, n = t ? Math.max(0, t.c[f.of] || 0) * (f.per || 1) : 0; if (n > 0) addCond(S, ctx, ctx.u, f.cond, n, f); },
-	transformHand: (S, ctx, f) => { const u = ctx.u; for (const x of u.hand) { const c = CARD.get(x.id); if (ctx.inst && x.k === ctx.inst.k) continue; if (c && c.kind === f.kind && CARD.has(f.into)) { x.id = f.into; delete x.cc; delete x.bonus; } } },
+	transformHand: (S, ctx, f) => { const u = ctx.u; for (const x of u.hand) { const c = CARD.get(x.id); if (ctx.inst && x.k === ctx.inst.k) continue; if (c && c.kind === f.kind && CARD.has(f.into)) { const was = x.id; x.id = f.into; moved(u, x, 'flip', 'hand', was); delete x.cc; delete x.bonus; } } },
 	dmgHitsPerCtr: (S, ctx, f) => { dealAttack(S, ctx, f.n, { hits: 1 + (ctx.u.ctr[f.ctr] || 0) }, {}); },
 	dmgAbsorb: (S, ctx, f) => {
 		const u = ctx.u, inst = ctx.inst || {};
