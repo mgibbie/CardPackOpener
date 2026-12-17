@@ -83,7 +83,7 @@ A(fs.existsSync(KEPT), 'the looks are kept (overworld/tests/pokespire_looks.json
 const kept = fs.existsSync(KEPT) ? JSON.parse(fs.readFileSync(KEPT, 'utf8')) : {};
 const group = (k) => k.split(':')[0] + (k.startsWith('file:') ? ':' + k.slice(5).split('/')[0] : '');
 const counts = {}; for (const k of names) counts[group(k)] = (counts[group(k)] || 0) + 1;
-A(counts.card === 60 && counts.scene === 40 && counts.map === 19 && counts.mark === 20 && counts.head === 15 && counts.bits === 18 && counts['file:faces'] === 107 && counts['file:frames'] === 77 && counts['file:portraits'] === 77 && counts['file:icons'] === 155, 'what is pinned: 60 card pictures, 40 battle scenes, 19 maps, 35 move figures, 18 types\' bits, and 416 art files', counts);
+A(counts.card === 60 && counts.scene === 40 && counts.map === 19 && counts.mark === 20 && counts.head === 15 && counts.bits === 18 && counts['file:faces'] === 107 && counts['file:frames'] === 77 && counts['file:portraits'] === 77 && counts['file:icons'] === 202, 'what is pinned: 60 card pictures, 40 battle scenes, 19 maps, 35 move figures, 18 types\' bits, and 463 art files', counts);
 const changed = names.filter((k) => kept[k] && kept[k] !== looks[k]), fresh = names.filter((k) => !kept[k]), gone = Object.keys(kept).filter((k) => !(k in looks));
 const tell = (list) => { const by = {}; for (const k of list) (by[group(k)] = by[group(k)] || []).push(k.replace(/^[a-z]+:/, '')); return Object.entries(by).map(([g, v]) => `${g}: ${v.slice(0, 6).join(', ')}${v.length > 6 ? ` (+${v.length - 6} more)` : ''}`).join(' | '); };
 const HOW = ' If this was meant, run: node overworld/tests/pokespire_looks_test.mjs --update (and say in the PR which looks changed and why).';

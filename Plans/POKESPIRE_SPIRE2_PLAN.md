@@ -278,3 +278,24 @@ a fight to check it does what its words say.
   - **Full Incense** doubles the first Block of the combat, from a card or not. **Machine Part** channels 3 Electric
     charges and does not make them stronger. **Poke Ball**'s and **Mysteryberry**'s extra card is a Trainer card.
   - The numbers are not tuned and nobody has played with these.
+
+### Batch 8: key items 2: the Poke Mart's own and the events' (2026-12-17). Rules 24.
+- **Answered:** 48 relic rows: 47 by new key items, 1 by a key item there already was (Starf Berry). **207 of 298 relic
+  rows are answered; the 91 open are all that game's Ancients'.**
+- **The key items** (47): 18 a Poke Mart sells (its own shelf, as the first set's), 29 that events offer.
+- **Names:** the overworld game's last 33 unused items (26 TMs and 7 HMs), then 12 items of Micatro's Pokermon, 1 of
+  MicaSurvivor's and a charm of Pair of Pears (`tools/pokespire/item_names.json`, made by `gen_item_names.mjs`).
+  All 47 icons are drawn (a disc for each TM and HM in the colour of its move's type, and a few objects).
+- **Rules 24.** Eight runs recorded under rules 23 (`pokespire_rules23_records.json`) play to the same end.
+- **New on the road:** key items that work for the next combats only (noted on the run, used up as fights begin); one
+  that turns into another after 5 elites; one that pays 3 key items after 5 wins; a second copy of a card taken; cards
+  of a reward upgraded (one, or all after a combat with no HP lost); a card learned by a key item.
+- Test: `pokespire_spire2_test.mjs`, now 616 checks.
+- **Different from that game, or weak:**
+  - **Enchantments are upgrades.** That game's shop relics that Enchant cards upgrade cards here (3 Attacks, 3 Skills,
+    one card and one kept ready), and "Enchanted Attacks deal 9 more" is "your first upgraded Attack each turn".
+  - **"Choose any number of options at a rest"** is "a rest also upgrades a random card". **"Card rewards can hold
+    colorless cards"** is 1 more card in every reward, a Trainer card.
+  - **The pet** that follows you there is not here: HM02 Fly only teaches its card.
+  - Three do nothing or harm, as theirs (Fan, Fridge, TM Toxic, TM Thunder Wave): events give them in trade.
+  - The numbers are not tuned and nobody has played with these.
