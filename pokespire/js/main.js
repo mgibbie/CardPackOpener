@@ -30,6 +30,7 @@ import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
+import { statusWord, wordsOfCard, NEW_WORDS } from './words.js';
 import { ITEM_ICON } from './itemicons.js';
 import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
 import { sfx } from '/site/ui/sfx.js';
@@ -69,7 +70,7 @@ const uiIcon = (name) => `<span class="ps-nicon ps-ui" data-icon="${name}" aria-
 const itemIcon = (id, fallback = 'bag') => (Object.prototype.hasOwnProperty.call(ITEM_ICON, id) ? `<span class="ps-nicon ps-item" data-item="${id}" aria-hidden="true" style="background-image:url('${ITEM_ICON[id]}')"></span>` : uiIcon(fallback));
 const ITEM_ID_OF_NAME = new Map([...ITEM.values(), ...KEY.values()].map((x) => [x.name, x.id]));
 const nodeIcon = (type) => `<span class="ps-nicon" data-icon="${type}" aria-hidden="true" style="background-image:url('/pokespire/icons/node_${type}.png')"></span>`;
-const COND_NAME = (k) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+const COND_NAME = (k) => statusWord(k).name;   // (polish 2, stage 1: a status has a name and words of its own: words.js)
 const itemName = (id) => (ITEM.get(id) || KEY.get(id) || { name: id }).name;
 const itemText = (id) => (ITEM.get(id) || KEY.get(id) || { text: '' }).text;
 
@@ -273,6 +274,7 @@ function banner() {
 
 // ------------------------------------------------------------------ modals
 const mstack = [];
+let heldAt = 0;   // (when a held press last opened a panel: polish 2, stage 1)
 function modal(title, build, { cls = '', back = true } = {}) {
 	const layer = h('div', 'modal-layer ps-modal ' + cls);
 	const box = h('div', 'modal-box');
@@ -280,7 +282,7 @@ function modal(title, build, { cls = '', back = true } = {}) {
 	build(box);
 	if (back) box.appendChild(btn('Back', 'grey b-back', () => closeModal()));
 	layer.appendChild(box);
-	layer.addEventListener('click', (e) => { if (e.target === layer && back) closeModal(); });
+	layer.addEventListener('click', (e) => { if (e.target === layer && back && Date.now() - heldAt > 700) closeModal(); });   // (not the click that ends the held press that opened it)
 	stage.appendChild(layer);
 	mstack.push(layer);
 	if (pad) pad.refresh(true);
@@ -292,8 +294,60 @@ const topModal = () => mstack[mstack.length - 1] || null;
 function choose(title, options) {   // options: [{ label, fn, cls? }]
 	modal(title, (box) => { const list = h('div', 'ps-mlist'); for (const o of options) list.appendChild(btn(o.label, (o.cls || 'blue') + ' wide', () => { closeModal(); o.fn(); })); box.appendChild(list); });
 }
+// ------------------------------------------------------------------ polish 2, stage 1: WHAT THE WORDS MEAN (words.js)
+/** A press that is held (a finger, or a mouse button) on el asks about it; the click that ends such a hold does nothing else. */
+function holdToExplain(el, fn) {
+	let t = null, held = false;
+	const stop = () => { clearTimeout(t); t = null; };
+	el.addEventListener('pointerdown', (e) => { if (e.button > 0) return; held = false; stop(); t = setTimeout(() => { held = true; t = null; heldAt = Date.now(); fn(); }, 480); });
+	// (a finger held long makes the browser ask for its own menu: that is this, and no menu)
+	el.addEventListener('contextmenu', (e) => { e.preventDefault(); stop(); if (!held && Date.now() - heldAt > 700) { held = true; heldAt = Date.now(); fn(); } });
+	for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) el.addEventListener(ev, stop);
+	el.addEventListener('pointermove', (e) => { if (t && (Math.abs(e.movementX) > 6 || Math.abs(e.movementY) > 6)) stop(); });
+	el.addEventListener('click', (e) => { if (held) { held = false; e.stopPropagation(); e.preventDefault(); } }, true);
+}
+const EXPLAINED = [];   // (what the panel last showed: { units, words }; the tests read it)
+/** The panel: what is on each Pokemon of the fight (or on one, `only`), and what the words on the cards in sight mean. */
+function explain(only) {
+	const C = V && V.phase === 'combat' && V.combat ? V.combat : null;
+	const units = C ? C.units.filter((u) => !u.fainted && !u.gone && (!only || u.uid === only)) : [];
+	const ids = new Set();
+	const root = topModal() || stage;
+	for (const el of root.querySelectorAll('.pc-card[data-card]')) ids.add(el.dataset.card);
+	if (C && !only) for (const u of C.units) if (u.intent && u.intent.id) ids.add(u.intent.id);
+	const words = []; for (const id of ids) for (const w of wordsOfCard(CARD.get(id))) if (!words.some((x) => x.name === w.name)) words.push(w);
+	EXPLAINED.length = 0; EXPLAINED.push({ units: units.map((u) => ({ uid: u.uid, conds: Object.keys(u.conds || {}) })), words: words.map((w) => w.name) });
+	{ const t = document.getElementById('ps-toast'); if (t) t.hidden = true; }   // (a note that is up makes way for the panel)
+	modal(only && units[0] ? 'On ' + units[0].name : 'What is this?', (box) => {
+		const list = h('div', 'ps-wlist');
+		for (const u of units) {
+			const cs = Object.entries(u.conds || {}).filter(([, n]) => n);
+			list.appendChild(h('div', 'ps-whead', esc(u.name) + (u.side === 'foe' ? ' <span class="muted">(enemy)</span>' : '')));
+			if (u.stance) { const w = wordsOfCard({ text: 'stance' })[0]; list.appendChild(h('div', 'ps-wrow', `<b>${esc(COND_NAME(u.stance))}</b><span>${esc(w ? w.text : '')}</span>`)); }
+			if (!cs.length && !u.stance) list.appendChild(h('div', 'ps-wrow none', '<span>Nothing is on it.</span>'));
+			for (const [k, n] of cs) { const w = statusWord(k); list.appendChild(h('div', 'ps-wrow' + (w.good === true ? ' w-good' : w.good === false ? ' w-bad' : ''), `<b>${esc(w.name)} ${n}</b><span>${esc(w.text || 'No words for this yet.')}</span>`)); }
+		}
+		if (!only && words.length) {
+			list.appendChild(h('div', 'ps-whead', 'Words on the cards'));
+			for (const w of words) list.appendChild(h('div', 'ps-wrow', `<b>${esc(w.name)}</b><span>${esc(w.text)}</span>`));
+		}
+		if (!units.length && !words.length) list.appendChild(h('div', 'ps-wrow none', '<span>Nothing here needs explaining.</span>'));
+		box.appendChild(list);
+	}, { cls: 'ps-words' });
+}
+/** The first time a word of the second set is on the screen, one line says what it is, once a device. */
+function firstWords(v) {
+	if (!v || v.phase !== 'combat' || !v.combat || MODE !== 'normal') return;
+	let seen = []; try { seen = JSON.parse(localStorage.getItem('pokespire_words') || '[]'); } catch (e) { /* none kept */ }
+	const here = new Set();
+	for (const u of v.combat.units) { if (u.conds && u.conds.doll > 0) here.add('Stitch'); if (u.conds && u.conds.hex > 0) here.add('Hex'); for (const c of u.hand || []) for (const w of wordsOfCard(CARD.get(c.id))) here.add(w.name); }
+	const name = NEW_WORDS.find((n) => here.has(n) && !seen.includes(n)); if (!name) return;
+	const w = wordsOfCard({ text: name === 'Stitch' ? 'Stitch' : name })[0]; if (!w) return;
+	try { localStorage.setItem('pokespire_words', JSON.stringify([...seen, name])); } catch (e) { /* not kept */ }
+	toast(w.name + ': ' + w.text.split('. ')[0].replace(/\.$/, '') + '. (Press ? for more.)', 6500);   // (its first sentence: the panel has the rest)
+}
 let toastT = null;
-function toast(s) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200); }
+function toast(s, ms = 2200) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); }
 
 // ------------------------------------------------------------------ rendering
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -349,6 +403,7 @@ function render(v, L) {
 		setTimeout(() => wipe.remove(), 620);
 	}
 	prevPhase = v.phase;
+	firstWords(v);
 }
 
 const RELICS_SHOWN = 8;
@@ -370,6 +425,7 @@ function hud(v, L) {
 	{ const m = right.querySelector('.money'), to = v.money || 0; if (m) tickNumber(m, prevMoney != null && prevMoney.run === (v.seed || v.region.name) ? prevMoney.n : null, to, (n) => '$' + n); prevMoney = { run: v.seed || v.region.name, n: to }; }
 	const pb = h('div', 'ps-pursebtns');
 	if (MODE === 'normal' && v.phase !== 'combat' && v.phase !== 'starter' && v.phase !== 'won' && v.phase !== 'lost') pb.appendChild(btn('Bag (' + (v.bag || []).length + ')', 'orange b-bag', () => bagModal(v, L)));
+	pb.appendChild(btn('?', 'grey b-words', () => explain(), { title: 'What is this? (Backspace)' }));   // (polish 2, stage 1: what the words on the screen mean)
 	if (v.relics && v.relics.length) pb.appendChild(btn('Relics', 'grey b-relics', () => modal('Badges and key items', (box) => { let b = 0; for (const r of v.relics) box.appendChild(h('div', 'ps-mrow', `<span class="ps-relic ${r.kind}">${r.kind === 'badge' ? badgeHTML(v, b++, (v.region.gyms[b - 1] || {}).type) : itemIcon(r.id, 'key')}</span> <b>${esc(r.name)}</b> <span class="muted">${esc(r.text)}</span>`)); })));
 	if (pb.children.length) right.appendChild(pb);
 	top.appendChild(right);
@@ -1094,7 +1150,7 @@ function combatScreen(main, v, L) {
 		if (worn.length) e.dataset.st = worn.join(' ');
 		e.dataset.uid = u.uid;
 		if (hovers(u.species)) e.dataset.hover = '1';   // (it flies or floats: it keeps some air under it)
-		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('')
+		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => { const w = statusWord(k); return `<span class="ps-cond c-${esc(k)}${w.good === true ? ' w-good' : w.good === false ? ' w-bad' : ''}" data-cond="${esc(k)}" title="${esc(w.name + (w.text ? ': ' + w.text : ''))}">${esc(w.name)} ${n}</span>`; }).join('')
 			// (S4: the stance it is in, and the charges it holds: one square a slot, a Dark one showing what it has stored)
 			+ (u.stance ? `<span class="ps-stance s-${esc(u.stance)}">${esc(COND_NAME(u.stance))}</span>` : '')
 			+ ((u.charges || []).length ? `<span class="ps-charges" title="Charges">${u.charges.map((ch) => `<i class="ps-charge c-${esc(String(ch.t).toLowerCase())}" title="${esc(ch.t)} charge">${ch.t === 'Dark' || ch.t === 'Steel' ? ch.v : ''}</i>`).join('')}${'<i class="ps-charge empty"></i>'.repeat(Math.max(0, (u.slots || 0) - u.charges.length))}</span>` : '');
@@ -1168,6 +1224,7 @@ function combatScreen(main, v, L) {
 			}
 		}
 		if (step && step.by === u.uid) { e.classList.add('acting'); if (!step.played && !u.fainted) e.querySelector('.ps-mon').appendChild(h('div', 'ps-float idle', 'No move')); }
+		holdToExplain(e, () => explain(u.uid));   // (a finger held on a Pokemon, or a mouse button held: what is on it)
 		(u.side === 'foe' ? foes : yours).appendChild(e);
 	}
 	// the weather has just changed: its sign shows over the arena once
@@ -1554,7 +1611,7 @@ function makePad() {
 		else if (a === 'context') context();
 		else if (a === 'secondary') secondary();
 		else if (a === 'menu') { if (src === 'pad') { startAlone = !(inp && inp.held('select')); return true; } if (seen()) confirm(); else options(); }
-		else if (a === 'select') { startAlone = false; return true; }
+		else if (a === 'select') { startAlone = false; if (src === 'key' && !topModal()) { explain(); showHints(); } return true; }   // (Backspace: what the words on the screen mean)
 		else return false;
 		showHints();
 		return true;
@@ -1595,6 +1652,7 @@ window.__pokespire = {
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	explained: () => EXPLAINED.slice(), explain: (uid) => explain(uid),   // (polish 2, stage 1)
 	engine: Run, record_: Rec, save: SV,
 };
 async function boot() {
