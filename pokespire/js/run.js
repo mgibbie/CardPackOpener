@@ -16,12 +16,15 @@ import { newCombat, act, legal, view, CARD, typeEff, isBasicAttack } from './com
 import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { upKey, isUpKey } from './upgrades.js';
-import { SPIRE_OFFERED, SPIRE_ODDS } from './spirecards.js';
+import { SPIRE_OFFERED as SPIRE1_OFFERED, SPIRE_ODDS } from './spirecards.js';
+import { SPIRE2_OFFERED } from './spire2cards.js';
+/** Every card of the Spire sets a run may be offered, each from the rules its batch says (`since`). The first set first: a run of older rules is offered what it always was. */
+const SPIRE_OFFERED = [...SPIRE1_OFFERED, ...SPIRE2_OFFERED];
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 16;   // (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 17;   // (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
