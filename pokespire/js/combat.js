@@ -55,7 +55,7 @@ const TIMED = ['weak', 'vulnerable', 'frail', 'paralysis', 'confusion', 'taunt',
 const ROUND = ['flinch', 'wideguard', 'quickguard', 'snatch', 'magiccoat', 'powder', 'electrified', 'quashed', 'spotlight',
 	'destinybond', 'grudge', 'thorns', 'choke'];   // (S5: thorns, until your next turn)
 /** Every condition the engine knows (pokespire_combat_test checks each one the cards use is here). */
-export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'surge', 'doubleAttack', 'doubleSkill', 'mantra', 'flex', 'noDraw', 'rageBlock', 'nextBlock', 'nextEnergy', 'doubleNext', 'doubleDmg', 'blur', 'regain', 'corpse', 'rebound', 'ward', 'doublePower', 'dexTemp', 'plated', 'scryDue', 'mark', 'collect', 'done', 'nextRage', 'freeAttack', 'colossus', 'freeSkill', 'concoct', 'corrode', 'flanked', 'meld', 'surgeTemp', 'rod', 'iceShare', 'freePower', 'mimic', 'handmark', 'wave', 'vigor', 'doom', 'plating', 'buffer', 'bound', 'stockpile', 'trapped',
+export const CONDS = new Set([...STATUS, ...DEBUFF, ...STATS, ...TIMED, ...ROUND, 'surge', 'doubleAttack', 'doubleSkill', 'mantra', 'flex', 'noDraw', 'rageBlock', 'nextBlock', 'nextEnergy', 'doubleNext', 'doubleDmg', 'blur', 'regain', 'corpse', 'rebound', 'ward', 'doublePower', 'dexTemp', 'plated', 'scryDue', 'mark', 'collect', 'done', 'nextRage', 'freeAttack', 'colossus', 'freeSkill', 'concoct', 'corrode', 'flanked', 'meld', 'surgeTemp', 'rod', 'iceShare', 'freePower', 'mimic', 'monologue', 'reflect', 'conquered', 'handmark', 'wave', 'vigor', 'doom', 'plating', 'buffer', 'bound', 'stockpile', 'trapped',
 	'discount', 'perish', 'identified', 'charged', 'regen', 'empower', 'empowered', 'focus', 'lockon', 'nightmare', 'bide', 'endure',
 	'drowsy', 'substitute', 'imprison', 'seeded', 'gulp', 'same', 'random', 'status', 'any']);
 
@@ -510,6 +510,7 @@ function strike(S, ctx, t, n, o = {}) {
 		const need = Math.ceil(d * bm);
 		const used = Math.min(t.block, need);
 		t.block -= used; took = used;
+		if (t.c.reflect > 0 && used > 0 && enemies(a, t) && ctx.card && ctx.card.kind === 'attack' && !a.fainted && !o.reflected) strike(S, { u: t, card: { type: 'Normal', kind: 'trigger', cat: 'Special', tags: [] } }, a, used, { fixed: true, reflected: true });   // (spire 2, batch 4)
 		if (t.block === 0 && used > 0 && enemies(a, t)) for (const p of mods(S, a, 'breakVuln')) addCond(S, ctx, t, 'vulnerable', p.n || 1);   // (S6: Block broken)
 		d = Math.max(0, d - Math.floor(used / bm));
 	}
@@ -559,6 +560,7 @@ function dealAttack(S, ctx, n, f = {}, o = {}) {
 			if (got > 0 && !(hasMod(S, a, 'noContact'))) contactBack(S, a, t);
 			{ const th = (t.c.thorns || 0) + mods(S, t, 'thorns').reduce((x, p) => x + (p.n || 0), 0); if (th > 0 && !a.fainted && ctx.card && ctx.card.kind === 'attack') strike(S, { u: t, card: { type: 'Normal', kind: 'trigger', cat: 'Physical', tags: [] } }, a, th, { fixed: true }); }
 			if (got > 0) fire(S, a, 'hit', { src: t, target: t, card: ctx.card, amount: got, targetsSet: [t] });
+			if (got > 0 && ctx.card && ctx.card.kind === 'attack') { a.t.hitsOn = a.t.hitsOn || {}; a.t.hitsOn[t.uid] = (a.t.hitsOn[t.uid] || 0) + 1; }
 			if (got > 0 && a.c.concoct > 0 && ctx.card && ctx.card.kind === 'attack' && !t.fainted) addCond(S, { u: a }, t, 'poison', a.c.concoct);   // (spire 2, batch 2)
 			if (t.c.handmark > 0 && ctx.card && ctx.card.kind === 'attack' && !a.fainted) gainBlock(S, a, t.c.handmark, false);
 		}
@@ -607,6 +609,7 @@ function costOf(S, u, inst) {
 	const c = CARD.get(inst.id);
 	if (!c) return 0;
 	if (inst.free || inst.zero) return 0;   // (S5: free until it is played; or free for the whole combat)
+	{ const ff = mods(S, u, 'freeFirst').reduce((x, p) => Math.max(x, p.n || 1), 0); if (ff > 0 && (u.t.played || 0) < ff && c.cost !== 'X') return 0; }   // (spire 2, batch 4)
 	if (u.c.freeAttack > 0 && c.kind === 'attack' && c.cost !== 'X') return 0;
 	if (u.c.freeSkill > 0 && c.kind === 'skill' && c.cost !== 'X') return 0;   // (spire 2, batch 2: the next Skill costs 0)
 	if (u.c.freePower > 0 && c.kind === 'power' && c.cost !== 'X') return 0;   // (batch 3: the next Power)
@@ -767,6 +770,7 @@ export function act(S0, a) {
 	else if (u.c.freeSkill > 0 && c.kind === 'skill' && c.cost !== 'X' && !inst.free) { u.c.freeSkill--; if (!u.c.freeSkill) delete u.c.freeSkill; }
 	else if (u.c.freePower > 0 && c.kind === 'power' && c.cost !== 'X' && !inst.free) { u.c.freePower--; if (!u.c.freePower) delete u.c.freePower; }
 	u.energy -= paid; u.t.spent = (u.t.spent || 0) + paid;
+	if (paid > 0) { fire(S, u, 'energySpent', { amount: paid }); if (hasMod(S, u, 'orbit')) { const was = u.ctr.orbit || 0; u.ctr.orbit = was + paid; const back = Math.floor(u.ctr.orbit / 4) - Math.floor(was / 4); if (back > 0) u.energy += back; } }   // (spire 2, batch 4)
 	if (u.c.discount > 0) delete u.c.discount;
 	u.hand.splice(a.h, 1);
 	playCard(S, u, inst, a.tgt ? byUid(S, a.tgt) : null, a.ally ? byUid(S, a.ally) : null, c.cost === 'X' ? { x: paid + mods(S, u, 'xPlus').reduce((x, p) => x + (p.n || 0), 0) } : {});
@@ -814,6 +818,7 @@ function finishPlay(S, u, inst, c, ctx, opt) {
 		let again = false;
 		if (c.kind === 'attack' && u.c.doubleAttack > 0) { again = true; u.c.doubleAttack--; if (!u.c.doubleAttack) delete u.c.doubleAttack; }
 		else if (c.kind === 'skill' && u.c.doubleSkill > 0) { again = true; u.c.doubleSkill--; if (!u.c.doubleSkill) delete u.c.doubleSkill; }
+		else if (baseId(c.id) === BLADE && hasMod(S, u, 'bladeEcho')) again = true;   // (spire 2, batch 4)
 		else if (c.kind === 'power' && u.c.doublePower > 0) { again = true; u.c.doublePower--; if (!u.c.doublePower) delete u.c.doublePower; }
 		else if (c.kind === 'attack' && Number(c.cost) >= 2 && !u.t.bigEcho && hasMod(S, u, 'echoBig')) { again = true; u.t.bigEcho = 1; }   // (S6: the first dear Attack of the turn)
 		else { const n = mods(S, u, 'echo').reduce((a, p) => a + (p.n || 1), 0); if (n > 0 && (u.t.echoed || 0) < n && (u.t.played || 0) <= n) { again = true; u.t.echoed = (u.t.echoed || 0) + 1; } }
@@ -825,6 +830,8 @@ function finishPlay(S, u, inst, c, ctx, opt) {
 	if (!u.fainted) fire(S, u, 'cardPlayed', { card: c });
 	if (c.kind === 'attack' && !opt.copy) for (const o of alliesOf(S, u)) for (const p of mods(S, o, 'allyAttackBlock')) gainBlock(S, o, p.n || 1, false);   // (spire 2, batch 2)
 	if (c.kind === 'skill' && !opt.copy && hasMod(S, u, 'skillsSly')) inst.sly = true;
+	if (!opt.copy && u.c.monologue > 0 && !u.fainted && !(c.fx || []).some((f) => f.cond === 'monologue')) { u.c.strength = (u.c.strength || 0) + u.c.monologue; u.c.flex = (u.c.flex || 0) + u.c.monologue; }   // (spire 2, batch 4)
+	if (c.kind === 'skill' && !opt.copy && u.side === 'you' && (u.t.skill || 0) % 3 === 0) for (const p of ['draw', 'discard']) for (const x of u[p].slice()) if ((CARD.get(x.id) || {}).skillCall && u.hand.length < MAX_HAND && takeOut(u, x)) u.hand.push(x);
 	// (spire 2, batch 3: a team-mate was told to copy this Pokemon's next Powers)
 	if (c.kind === 'power' && !opt.copy && u.c.mimic > 0) { const by = byUid(S, u.mimicBy); u.c.mimic--; if (!u.c.mimic) { delete u.c.mimic; delete u.mimicBy; } if (by && !by.fainted && !by.gone && by !== u) { say(S, `${by.name} copies ${c.name}.`); playCard(S, by, { k: ++S.k, id: inst.id }, pick(S, foesOf(S, by)), null, { noAsk: true, copy: true }); if (!by.ab.includes(c.id)) by.ab.push(c.id); } }
 	u.lastKind = c.kind;
@@ -845,6 +852,7 @@ function toPile(S, u, inst, c, opt) {
 	if (c.kind === 'power') { if (!u.ab.includes(c.id)) u.ab.push(c.id); return; }
 	if (c.kind === 'curse' && c.unplayable) { loseHp(S, u, 1, 'cost', u); exhaustInst(S, u, inst); return; }
 	if (c.kind === 'status' && c.unplayable) { exhaustInst(S, u, inst); return; }   // (S6: a status card played by leave of a key item is Exhausted)   // (S6: a curse played by leave of a key item costs 1 HP and is Exhausted)
+	if ((c.returns === 'hand' || c.returns === 'drawTop') && !inst.exhaustOnce) { putCard(S, u, inst, c.returns); return; }   // (spire 2, batch 4)
 	if (c.returns === 'draw' && !inst.exhaustOnce) { putCard(S, u, inst, 'draw'); return; }   // (S5: a card that shuffles itself back)
 	if (c.exhaust || inst.exhaustOnce || mods(S, u, 'exhaustKind').some((p) => p.kind === c.kind)) exhaustInst(S, u, inst);
 	else if (u.c.rebound > 0 && !(c.hooks && c.hooks.setsRebound)) { delete u.c.rebound; u.draw.unshift(inst); }
@@ -886,7 +894,7 @@ export function cardPool(p = {}) {
 		&& c.r !== 'S' && ((c.since || 0) < 17 || (p.rules | 0) >= c.since) && (p.trainer == null || !!c.trainer === p.trainer) && (!p.r || c.r === p.r || (p.r === 'C' && !c.set && c.cost <= 1)) && (!p.kind || arr(p.kind).includes(c.kind)) && (!p.type || arr(p.type).includes(c.type)) && (!p.set || c.set === p.set)
 		&& (p.cost == null || c.cost === p.cost) && (p.maxCost == null || (c.cost !== 'X' && c.cost <= p.maxCost)) && (!p.tag || (c.tags || []).includes(p.tag))).map((c) => c.id);
 }
-const fits = (inst, flt) => { if (!flt) return true; const c = CARD.get(inst.id); return !!c && (!flt.kind || arr(flt.kind).includes(c.kind)) && (!flt.notKind || !arr(flt.notKind).includes(c.kind)) && (!flt.type || c.type === flt.type) && (flt.up == null || !!c.up === flt.up) && (flt.canUp == null || (!c.up && CARD.has(upKey(c.id))) === flt.canUp) && (flt.maxCost == null || (c.cost !== 'X' && c.cost <= flt.maxCost)); };
+const fits = (inst, flt) => { if (!flt) return true; const c = CARD.get(inst.id); return !!c && (flt.trainer == null || !!c.trainer === flt.trainer) && (!flt.kind || arr(flt.kind).includes(c.kind)) && (!flt.notKind || !arr(flt.notKind).includes(c.kind)) && (!flt.type || c.type === flt.type) && (flt.up == null || !!c.up === flt.up) && (flt.canUp == null || (!c.up && CARD.has(upKey(c.id))) === flt.canUp) && (flt.maxCost == null || (c.cost !== 'X' && c.cost <= flt.maxCost)); };
 const pileOf = (u, from, look) => (from === 'draw' && !look ? u.draw.slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.k - b.k)) : from === 'draw' ? u.draw.slice(0, look || u.draw.length) : from === 'discard' ? u.discard.slice() : from === 'exhaust' ? u.exhaust.slice() : u.hand.slice());
 const takeOut = (u, inst) => { for (const p of ['hand', 'draw', 'discard', 'exhaust']) { const i = u[p].findIndex((x) => x.k === inst.k); if (i >= 0) return u[p].splice(i, 1)[0]; } return null; };
 const TITLE = { discard: 'Discard', exhaust: 'Exhaust', hand: 'Take', drawTop: 'Put on top of the deck', drawBottom: 'Put under the deck', upgrade: 'Upgrade', copy: 'Copy', play: 'Play', retain: 'Keep', cost0: 'Make free' };
@@ -901,6 +909,7 @@ function applyChoice(S, ctx, f, insts) {
 		if (then === 'copy') { for (let i = 0; i < (f.copies || 1); i++) putCard(S, u, { k: ++S.k, id: inst.id }, f.to || 'hand'); continue; }
 		if (then === 'retain') { inst.keep = true; continue; }
 		if (then === 'sly') { inst.sly = true; inst.slyTurn = true; continue; }   // (spire 2, batch 2)
+		if (then === 'transform') { if (CARD.has(f.into)) { inst.id = f.into; delete inst.cc; delete inst.bonus; delete inst.less; } continue; }   // (batch 4)
 		if (then === 'cost0') { inst.cc = 0; if (!f.ccKeep) inst.ccTurn = true; continue; }
 		if (then === 'zero') { inst.zero = true; continue; }
 		if (then === 'costMax1') { if (c && c.cost !== 'X' && costOf(S, u, inst) > 1) { inst.cc = 1; inst.ccTurn = true; } continue; }
@@ -947,6 +956,7 @@ const ASK = {
 function gain(S, u, f, id, ctx) {
 	if (f.then === 'play') { playCard(S, u, { k: ++S.k, id }, pick(S, foesOf(S, u)), null, { copy: true, noAsk: true }); return; }   // (S5: "choose one": the option chosen happens at once)
 	const inst = { k: ++S.k, id: (f.up || hasMod(S, u, 'makeUp')) && CARD.has(upKey(id)) ? upKey(id) : id }; if (f.xFromX && ctx) inst.xv = ctx.x || 0; if (f.zero) inst.zero = true; if (f.cc != null) { inst.cc = f.cc; if (!f.ccKeep) inst.ccTurn = true; } if (f.exhaustOnce) inst.exhaustOnce = true; putCard(S, u, inst, f.to || 'hand');
+	if (ctx && ctx.u && ctx.u.side === 'you' && u === ctx.u && !u.fainted) { u.ctr.made = (u.ctr.made || 0) + 1; fire(S, u, 'cardMade', { card: CARD.get(inst.id) }); }   // (spire 2, batch 4: "whenever you create a card")
 	// (spire 2, batch 3: "whenever you create a status card")
 	if ((CARD.get(inst.id) || {}).kind === 'status' && ctx && ctx.u && ctx.u.side === 'you' && !ctx.u.fainted) { const m = ctx.u; for (const p of ['hand', 'draw', 'discard']) for (const x of m[p]) if ((CARD.get(x.id) || {}).cheaperByStatus) x.sl = (x.sl || 0) + 1; fire(S, m, 'statusMade', { card: CARD.get(inst.id) }); }
 }
@@ -981,6 +991,15 @@ function pickAct(S, a) {
 }
 
 // ---------------------------------------------------------------- S4: charges and stances
+export const BLADE = 'sx-sacredblade';
+const bladeOf = (u) => { for (const p of ['hand', 'draw', 'discard', 'exhaust']) { const x = u[p].find((y) => baseId(y.id) === BLADE); if (x) return x; } return null; };
+function temper(S, u, n, spread = true) {
+	if (u.side !== 'you' || u.fainted || !CARD.has(BLADE)) return;
+	let b = bladeOf(u);
+	if (!b) { b = { k: ++S.k, id: BLADE }; putCard(S, u, b, 'hand'); u.ctr.made = (u.ctr.made || 0) + 1; fire(S, u, 'cardMade', { card: CARD.get(BLADE) }); }
+	b.bonus = (b.bonus || 0) + n;
+	if (spread && hasMod(S, u, 'temperAll')) for (const o of alliesOf(S, u)) temper(S, o, n, false);
+}
 const surge = (u) => u.c.surge || 0;
 const hitAll = (S, u, type, n) => { if (n > 0) for (const t of foesOf(S, u)) strike(S, { u, card: { type, kind: 'trigger', cat: 'Special', tags: [] } }, t, t.c.tracked > 0 ? Math.floor(n * 1.5) : n, { fixed: true }); };
 /** (spire 2, batch 3) Block an Ice charge gives; for a turn it may give it to the holder's team-mates too. */
@@ -1145,7 +1164,7 @@ function test(S, ctx, cond, key) {
 
 /** The trigger names (pokespire_combat_test checks each one the cards use is fired). */
 export const TRIGGERS = new Set(['combatStart', 'combatEnd', 'turnStart', 'turnEnd', 'cardPlayed', 'attackPlayed', 'skillPlayed', 'hit',
-	'attacked', 'damaged', 'lowHp', 'statusApplied', 'enemyDies', 'allyFaints', 'faint', 'weather', 'terrain', 'itemUsed', 'enemyPlays', 'exhaust', 'heal', 'discard', 'stanceChange', 'channel', 'evoke', 'draw', 'blockGained', 'hpCost', 'handDrawn', 'scry', 'debuff', 'shuffle', 'statusMade']);
+	'attacked', 'damaged', 'lowHp', 'statusApplied', 'enemyDies', 'allyFaints', 'faint', 'weather', 'terrain', 'itemUsed', 'enemyPlays', 'exhaust', 'heal', 'discard', 'stanceChange', 'channel', 'evoke', 'draw', 'blockGained', 'hpCost', 'handDrawn', 'scry', 'debuff', 'shuffle', 'statusMade', 'energySpent', 'energyGain', 'cardMade']);
 /** Fire u's ability triggers named `on`. */
 function fire(S, u, on, x) {
 	if ((u.fainted && !x.ignoreFaint) || u.gone) return;
@@ -1205,7 +1224,7 @@ function startTurn(S, u) {
 	u.energy = saved + ENERGY + mods(S, u, 'energyMod').reduce((a, p) => a + (p.n || 0), 0) + (u.charges || []).filter((ch) => ch.t === 'Psychic').length * CHARGE.Psychic.passive;
 	if (u.stance === 'peak') setStance(S, u, null);
 	// (S5: what was set up for this turn)
-	delete u.c.colossus;   // (spire 2: it lasted until your next turn)
+	delete u.c.colossus; delete u.c.reflect;   // (spire 2: they lasted until your next turn)
 	if (u.c.rod > 0) { u.c.rod--; if (!u.c.rod) delete u.c.rod; channel(S, u, 'Electric'); }   // (batch 3: a charge at the start of the next turns)
 	if (u.c.nextEnergy > 0) { u.energy += u.c.nextEnergy; delete u.c.nextEnergy; }
 	if (u.c.nextBlock > 0) { const b = u.c.nextBlock; delete u.c.nextBlock; gainBlock(S, u, b, false); }
@@ -1227,6 +1246,7 @@ function startTurn(S, u) {
 	if (u.fainted || S.phase !== 'player' && S.phase !== 'enemy') return;
 	if (u.side === 'foe') hazardsOnTurn(S, u);
 	fire(S, u, 'turnStart', {});
+	if (u.side === 'you' && !u.fainted) for (const x of u.exhaust.slice()) { const c = CARD.get(x.id); if (c && c.hauntsStart && (S.phase === 'player' || S.phase === 'enemy')) { say(S, `${c.name} falls again.`); playCard(S, u, { ...x, k: ++S.k }, pick(S, foesOf(S, u)), null, { noAsk: true, copy: true }); } }   // (spire 2, batch 4)
 	if (u.side === 'you') {
 		let n = HAND_SIZE + u.nextDraw;
 		u.nextDraw = 0;
@@ -1276,6 +1296,9 @@ function endTurnFor(S, u) {
 	if (u.fainted || u.gone) return;
 	fire(S, u, 'turnEnd', {});
 	if (u.fainted) return;
+	// (spire 2, batch 4: a busy turn draws more next turn; a card on top of the deck that plays itself)
+	for (const p of mods(S, u, 'busyDraw')) if ((u.t.played || 0) >= (p.at || 5)) u.nextDraw += p.n || 1;
+	if (u.side === 'you' && u.draw[0] && (CARD.get(u.draw[0].id) || {}).topPlay && (S.phase === 'player' || S.phase === 'enemy')) { const x = u.draw.shift(); say(S, `${CARD.get(x.id).name} plays itself.`); playCard(S, u, x, pick(S, foesOf(S, u)), null, { noAsk: true }); if (u.fainted) return; }
 	// (spire 2: a card that haunts: at the end of the turn, from the Exhaust pile, it happens again)
 	if (u.side === 'you') for (const x of u.exhaust.slice()) { const c = CARD.get(x.id); if (c && c.haunts && (S.phase === 'player' || S.phase === 'enemy')) { say(S, `${c.name} howls from where it lies.`); playCard(S, u, { ...x, k: ++S.k }, pick(S, foesOf(S, u)), null, { noAsk: true, copy: true }); } }
 	if (u.fainted) return;
@@ -1311,6 +1334,7 @@ function endTurnFor(S, u) {
 	if (u.c.dexTemp > 0) { u.c.dexterity = (u.c.dexterity || 0) - u.c.dexTemp; if (!u.c.dexterity) delete u.c.dexterity; delete u.c.dexTemp; }
 	if (u.c.flex > 0) { u.c.strength = (u.c.strength || 0) - u.c.flex; if (!u.c.strength) delete u.c.strength; delete u.c.flex; }
 	delete u.c.concoct; delete u.c.corrode; delete u.c.meld; delete u.c.freeSkill;   // (spire 2, batch 2: they lasted the turn)
+	delete u.c.monologue; if (u.side === 'you') for (const o of foesOf(S, u)) delete o.c.conquered;   // (batch 4)
 	delete u.c.iceShare; delete u.c.freePower; if (u.c.surgeTemp) { u.c.surge = (u.c.surge || 0) - u.c.surgeTemp; if (!u.c.surge) delete u.c.surge; delete u.c.surgeTemp; }   // (batch 3)
 	if (u.side === 'you') for (const o of foesOf(S, u)) if (o.flankBy === u.uid) { delete o.c.flanked; delete o.flankBy; }
 	delete u.c.noDraw; delete u.c.rageBlock; delete u.c.doubleDmg; delete u.c.rebound; delete u.c.done; delete u.c.wave;
@@ -1543,6 +1567,25 @@ export const OPS = {
 		if (takeOut(u, x)) { exhaustInst(S, u, x); inst.bonus = (inst.bonus || 0) + d; }
 	},
 	fetchUp: (S, ctx, f) => { const u = ctx.u, pool = u.discard.filter((x) => (CARD.get(x.id) || {}).kind === (f.kind || 'attack')); if (!pool.length || u.side !== 'you') return; const x = pool[ri(S, pool.length)]; if (!takeOut(u, x)) return; const c = CARD.get(x.id); if (c && !c.up && CARD.has(upKey(c.id))) x.id = upKey(c.id); putCard(S, u, x, 'hand'); },
+	// ---- spire 2, batch 4
+	temper: (S, ctx, f) => { for (const t of resolve(S, ctx, f.to, 'self')) temper(S, t, f.n); },
+	temperPerHit: (S, ctx, f) => { const k = ctx.target ? ((ctx.u.t.hitsOn || {})[ctx.target.uid] || 0) : 0; temper(S, ctx.u, f.n + f.per * Math.max(0, k - (f.own || 0))); },
+	fetchBlade: (S, ctx) => { const u = ctx.u, b = bladeOf(u); if (b && !u.hand.includes(b) && takeOut(u, b)) putCard(S, u, b, 'hand'); },
+	dmgBonus: (S, ctx, f) => {
+		const u = ctx.u, blade = ctx.card && baseId(ctx.card.id) === BLADE;
+		let n = f.n + ((ctx.inst && ctx.inst.bonus) || 0);
+		if (blade && ctx.target && ctx.target.c.conquered > 0 && ctx.targets.length === 1) n *= 2;
+		dealAttack(S, ctx, n, {}, {});
+		if (blade && !ctx.replayed) for (const p of mods(S, u, 'bladeBlock')) gainBlock(S, u, p.n || 0, true);
+	},
+	bonusSelf: (S, ctx, f) => { if (ctx.inst) ctx.inst.bonus = (ctx.inst.bonus || 0) + f.n; },
+	hurtPerAmount: (S, ctx, f) => { const n = (ctx.amount || 0) * (f.per || 1); if (n > 0) for (const t of foesOf(S, ctx.u)) strike(S, { u: ctx.u, card: { type: f.type || 'Normal', kind: 'trigger', cat: 'Special', tags: [] } }, t, n, { fixed: true }); },
+	blockPerAmount: (S, ctx, f) => { const n = (ctx.amount || 0) * (f.per || 1); if (n > 0) gainBlock(S, ctx.u, n, false); },
+	drawNextTeam: (S, ctx, f) => { for (const t of standing(S, ctx.u.side)) t.nextDraw += f.n; },
+	keepHand: (S, ctx) => { for (const x of ctx.u.hand) x.keep = true; },
+	fillHand: (S, ctx, f) => { const u = ctx.u; while (u.hand.length < MAX_HAND && CARD.has(f.id)) u.hand.push({ k: ++S.k, id: f.id }); },
+	dmgPerDeck: (S, ctx, f) => { const u = ctx.u, k = [...u.hand, ...u.draw, ...u.discard].filter((x) => !(ctx.inst && x.k === ctx.inst.k) && Number((CARD.get(x.id) || {}).cost) >= (f.minCost || 0)).length; dealAttack(S, ctx, f.n + k * (f.per || 1), {}, {}); },
+	dmgXHits: (S, ctx, f) => { const x = ctx.x || 0, k = x >= (f.doubleAt || 99) ? x * 2 : x; if (k > 0) dealAttack(S, ctx, f.n, { hits: k }, {}); },
 	// ---- spire 2, batch 3
 	surgeTurn: (S, ctx, f) => { const u = ctx.u, n = f.perUnique ? new Set((u.charges || []).map((ch) => ch.t)).size * (f.n || 1) : f.n; if (!n) return; u.c.surge = (u.c.surge || 0) + n; u.c.surgeTemp = (u.c.surgeTemp || 0) + n; },
 	zeroSelf: (S, ctx) => { if (ctx.inst) ctx.inst.zero = true; },
@@ -1573,7 +1616,7 @@ export const OPS = {
 	markPop: (S, ctx) => { for (const o of foesOf(S, ctx.u)) if (o.c.mark > 0) loseHp(S, o, o.c.mark, 'attack', ctx.u); endCheck(S); },
 	blockKept: (S, ctx, f) => { gainBlock(S, ctx.u, f.n + ((ctx.inst && ctx.inst.kept) || 0) * f.per, true); },
 	dmgKept: (S, ctx, f) => { dealAttack(S, ctx, f.n + ((ctx.inst && ctx.inst.kept) || 0) * f.per, {}, {}); },
-	dmgPlusCtr: (S, ctx, f) => { dealAttack(S, ctx, f.n + (ctx.u.ctr[f.ctr] || 0), {}, {}); },
+	dmgPlusCtr: (S, ctx, f) => { dealAttack(S, ctx, f.n + (ctx.u.ctr[f.ctr] || 0) * (f.per || 1), {}, {}); },
 	blockDealt: (S, ctx) => { if (ctx.dealt > 0) gainBlock(S, ctx.u, ctx.dealt, false); },
 	exhaustSelf: (S, ctx) => { const u = ctx.u; if (ctx.inst && takeOut(u, ctx.inst)) exhaustInst(S, u, ctx.inst); },
 	energyRamp: (S, ctx) => { const u = ctx.u; u.ctr.ramp = (u.ctr.ramp || 0) + 1; u.energy += u.ctr.ramp; },
@@ -1598,7 +1641,8 @@ export const OPS = {
 	slots: (S, ctx, f) => { const u = ctx.u; u.slots = Math.max(0, Math.min(10, u.slots + f.n)); while (u.charges.length > u.slots) u.charges.pop(); },
 	stance: (S, ctx, f) => { for (const t of resolve(S, ctx, f.who, 'self')) setStance(S, t, f.to || null); },
 	mantra: (S, ctx, f) => { const u = ctx.u; u.ctr.mantra = (u.ctr.mantra || 0) + f.n; u.c.mantra = (u.c.mantra || 0) + f.n; if (u.c.mantra >= MANTRA) { u.c.mantra -= MANTRA; if (!u.c.mantra) delete u.c.mantra; setStance(S, u, 'peak'); } },
-	energy: (S, ctx, f) => { if (f.set != null) ctx.u.energy = f.set; else ctx.u.energy += f.n; },
+	energy: (S, ctx, f) => { if (f.set != null) { ctx.u.energy = f.set; return; } for (const t of resolve(S, ctx, f.to, 'self')) { t.energy += f.n; if (f.n > 0 && ctx.card && ctx.card.kind !== 'trigger') { t.t.energyGained = (t.t.energyGained || 0) + f.n; fire(S, t, 'energyGain', { amount: f.n }); } } },   // (spire 2, batch 4: to a team-mate too; energy a card gives is heard)
+	bank: (S, ctx, f) => { const u = ctx.u; u.c.nextEnergy = (u.c.nextEnergy || 0) + f.n; u.t.energyGained = (u.t.energyGained || 0) + f.n; fire(S, u, 'energyGain', { amount: f.n }); },
 	copyCard: (S, ctx, f) => {
 		const u = ctx.u, src = f.from === 'targetLast' ? (ctx.target && ctx.target.lastPlayed) : (ctx.trigCard && ctx.trigCard.id) || (S.lastCard && S.lastCard.id);
 		if (!src || !CARD.has(src)) return;

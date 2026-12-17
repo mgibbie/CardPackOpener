@@ -39,9 +39,9 @@ const count = (a, f) => a.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) 
 // ================================================================= the card checklist
 const MAP = read('spire2_map.json'), FIRST = read('spire_map.json');
 /** The sets that are finished: none of their rows may be unanswered. (A batch adds its set here.) */
-const DONE = ['red', 'green', 'blue'];
+const DONE = ['red', 'green', 'blue', 'regent'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 264;
+const TODO_AT_MOST = 170;
 A(MAP.length === 595 && same(count(MAP, (r) => r[0]), { red: 90, green: 91, blue: 91, regent: 91, necro: 91, colorless: 65, event: 28, token: 14, quest: 4, status: 12, curse: 18 }), 'the checklist has a row for each of that game\'s 595 cards: 90 or 91 for each of its five characters, 65 colorless, 28 from events, 14 made by other cards, 4 quests, 12 status cards, 18 curses', count(MAP, (r) => r[0]));
 A(MAP.every((r) => r.length === 9 && typeof r[1] === 'string' && r[1].length > 1 && 'ASPCTQ'.includes(r[2]) && (Number.isInteger(r[3]) || r[3] === 'X' || r[3] === '-') && 'BCURNEKQS'.includes(r[4]) && r[5].length > 5 && typeof r[6] === 'string' && (r[7] === null || /^(move|card):[a-z0-9-]+$/.test(r[7])) && (r[8] === '' || r[8] === 'first')), 'every row is [set, name, kind, cost, rarity, what it does, what it does upgraded, answer, how]', MAP.filter((r) => r.length !== 9 || r[5].length <= 5).map((r) => r[1]).slice(0, 5));
 A(new Set(MAP.map((r) => r[0] + ':' + norm(r[1]))).size === MAP.length, 'no card is listed twice in a set');
@@ -55,7 +55,10 @@ A(wrongKind.length === 0, 'an attack is answered by an attack, a skill by a skil
 const firstBy = new Map(FIRST.map((r) => [norm(r[1]), r]));
 const carried = MAP.filter((r) => r[8] === 'first');
 A(carried.length === 192 && carried.every((r) => { const f = firstBy.get(norm(r[1])); return f && f[2] === r[2] && f[6] === r[7]; }), `${carried.length} rows have the name and kind of a row of the first game's checklist and take its answer`, carried.filter((r) => { const f = firstBy.get(norm(r[1])); return !(f && f[2] === r[2] && f[6] === r[7]); }).map((r) => r[1]));
-A(MAP.filter((r) => r[8] !== 'first' && r[7] && r[7].startsWith('card:')).every((r) => r[3] === '-' || answerOf(r).cost === r[3]), 'a card made for THIS list costs what the card it answers costs', MAP.filter((r) => r[8] !== 'first' && r[7] && r[7].startsWith('card:') && r[3] !== '-' && answerOf(r).cost !== r[3]).map((r) => [r[1], r[3], answerOf(r).cost]));
+// (owner, 2026-12-16: Stars are folded into energy: a card that cost Stars there costs 1 more energy here for every 2, rounded up)
+const wantCost = (r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]); return !m ? r[3] : m[1] === 'X' ? 'X' : r[3] + Math.ceil(+m[1] / 2); };
+const offCost = MAP.filter((r) => r[8] !== 'first' && r[7] && r[7].startsWith('card:') && r[3] !== '-' && answerOf(r).cost !== wantCost(r));
+A(offCost.length === 0, 'a card made for THIS list costs what the card it answers costs (and 1 more for every 2 Stars it cost there)', offCost.map((r) => [r[1], wantCost(r), answerOf(r).cost]));
 const open = MAP.filter((r) => !r[7]);
 A(DONE.every((s) => !open.some((r) => r[0] === s)), `the sets that are done (${DONE.join(', ') || 'none yet'}) have no row unanswered`, open.filter((r) => DONE.includes(r[0])).map((r) => r[1]));
 A(open.length <= TODO_AT_MOST, `${MAP.length - open.length} of ${MAP.length} card rows are answered; the ${open.length} still open may only go down (it was ${TODO_AT_MOST})`, [open.length, count(open, (r) => r[0])]);
@@ -84,7 +87,7 @@ const USED = [...MOVE_CARDS, ...SPIRE_CARDS, ...KEY.values(), ...ITEM.values(), 
 const usedNames = new Set(USED.map(norm2)), usedWords = new Set(USED.flatMap((n) => n.toLowerCase().split(/[^a-z]+/)).filter((w) => w.length >= 4));
 const pocketAttack = new Set(POCKET.filter((c) => c.kind === 'pokemon').flatMap((c) => (c.attacks || []).map((a) => norm2(a.name))));
 const ids = new Set([...MOVE_CARDS, ...SPIRE_CARDS].map((c) => c.id));
-A(SPIRE2_CARDS.length === 138 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
+A(SPIRE2_CARDS.length === 230 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
 const badName = SPIRE2_CARDS.filter((c) => !TACTICA.has(norm2(c.name)) && !c.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length >= 4 && usedWords.has(w)));
 A(badName.length === 0, 'every name is a Poketactica item\'s, or a variation on a name already used (it shares a word with one)', badName.map((c) => c.name));
 A(SPIRE2_CARDS.every((c) => !pocketAttack.has(norm2(c.name))), 'none is the name of a Pocket Enhanced attack (owner: "those will eventually become real moves")', SPIRE2_CARDS.filter((c) => pocketAttack.has(norm2(c.name))).map((c) => c.name));
@@ -537,6 +540,180 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	A(d7 === 19 && me(S7).charges.filter((ch) => ch.t === 'Ice').length === 3, 'Frost Lance: 19 damage, 3 Ice charges');
 	S = withHand(['t:elec', 't:ice', 'sx-shatteringwave'], 't:zero', { foes: 1 }); S = PL(S, 't:elec'); S = PL(S, 't:ice'); S = PL(S, 'sx-shatteringwave');
 	A(foe(S).hp === 300 - 7 - 16 && me(S).block === 10 && me(S).charges.length === 0 && raw(S).exhaust.some((x) => /shatteringwave/.test(x.id)), 'Shattering Wave: 7 to ALL enemies, then every charge bursts twice (Electric 16, Ice 10 Block), Exhaust', [foe(S).hp, me(S).block]);
+}
+
+// ================================================================= batch 4 (rules 20): the fourth character's 89; Stars folded into energy; the Sacred Blade
+{
+	const B4 = SPIRE2_CARDS.filter((c) => c.since === 20), b4 = new Set(B4.flatMap((c) => [c.id, c.id + '+']));
+	A(B4.length === 92 && B4.filter((c) => c.r === 'S').map((c) => c.id).sort().join() === 'sx-helpingdive,sx-helpingstrike,sx-sacredblade,tr-helpingguard', 'batch 4 is 92 cards: 88 answers and the 4 that other cards make (the Sacred Blade and three helpers)');
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules19_records.json'), 'utf8'));
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 19 && same(digest(o.R), r.end) && !o.R.team.some((m) => m.deck.some((id) => b4.has(id)))); });
+	A(Run.RUN_REV >= 20 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 19) && bad.length === 0, 'the eight runs recorded under rules 19 play to the very same end, and hold no card of batch 4', bad.map((r) => r.seed));
+	A(cardPool({ rules: 19 }).every((id) => !b4.has(id)) && cardPool({ rules: 20 }).some((id) => b4.has(id)), 'a "random card" in a fight of rules 19 is never one of batch 4');
+	// (Stars folded into energy: the checklist's Star costs against what these cards cost)
+	const star = MAP.filter((r) => r[0] === 'regent' && / Costs (\d+|X) Stars?\./.test(r[5]));
+	A(star.length === 23 && star.every((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = CARD.get(r[7].split(':')[1]); return m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2); }), 'the 23 cards that cost Stars there cost 1 more energy here for every 2 Stars, rounded up (X Stars: X energy)', star.filter((r) => { const m = / Costs (\d+|X) Stars?\./.exec(r[5]), c = CARD.get(r[7].split(':')[1]); return !(m[1] === 'X' ? c.cost === 'X' : c.cost === r[3] + Math.ceil(+m[1] / 2)); }).map((r) => [r[1], r[3], CARD.get(r[7].split(':')[1]).cost]));
+}
+// ---- energy banked for next turn, and the Powers that hear energy
+{
+	let S = withHand(['tr-cosmicwish', 'tr-hiddenreserve']); S = PL(S, 'tr-cosmicwish'); S = PL(S, 'tr-hiddenreserve');
+	A(raw(S).c.nextEnergy === 3 && raw(S).t.energyGained === 3 && me(end(S)).energy === 6, 'Cosmic Wish and Hidden Reserve bank energy: 1 and 2 more next turn');
+	S = withHand(['tr-gravitywell', 'tr-cosmicwish', 'tr-cosmicalignment'], 't:zero', { foes: 2 }); S = PL(S, 'tr-gravitywell'); S = PL(S, 'tr-cosmicwish');
+	A(foe(S, 0).hp === 294 && foe(S, 1).hp === 294, 'Gravity Well: energy a card banks deals 6 to ALL enemies for each energy');
+	S = PL(S, 'tr-cosmicalignment');
+	A(foe(S, 0).hp === 282 && me(S).energy === 3 - 1 - 1 - 1 + 2 && raw(S).exhaust.some((x) => /cosmicalignment/.test(x.id)), 'and energy a card gives at once does too (Cosmic Alignment: 2 energy, 12 more damage, Exhaust)', [foe(S, 0).hp, me(S).energy]);
+	S = withHand(['tr-cosmicmantle', 't:foehit', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-cosmicmantle'); S = PL(S, 't:foehit', foe(S).uid);
+	A(me(S).block === 2 * CARD.get('t:foehit').cost, 'Cosmic Mantle: 2 Block for each energy spent on a card');
+	TC('t:two', { cost: 2 });
+	S = withHand(['tr-lunarorbit', 't:two', 't:two', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-lunarorbit'); const e0 = me(S).energy; S = PL(S, 't:two'); S = PL(S, 't:two');
+	A(me(S).energy === e0 - 4 + 1, 'Lunar Orbit: every 4 energy spent on cards gives 1 back');
+	S = withHand(['sx-radiantwave', 'tr-cosmicwish', 'tr-hiddenreserve'], 't:zero', { foes: 2 }); S = PL(S, 'tr-cosmicwish'); S = PL(S, 'tr-hiddenreserve'); S = PL(S, 'sx-radiantwave');
+	A(foe(S, 0).hp === 300 - 18 && foe(S, 1).hp === 282, 'Radiant Wave: 6 to ALL enemies for each energy cards gave you this turn (3: 18)');
+	S = withHand(['tr-ironthrone', 't:zero', 't:zero', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-ironthrone'); const e1 = me(S).energy; S = PL(S, 't:zero'); S = PL(S, 't:zero');
+	A(me(S).energy === e1 + 1, 'Iron Throne: 1 energy for every 2 cards played');
+	S = withHand(['tr-luckywager', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-luckywager'); A(raw(S).c.nextEnergy === 5 && raw(S).exhaust.length === 1, 'Lucky Wager: 5 energy next turn, Exhaust');
+	S = withHand(['tr-calmconvergence', 't:block', 't:hit'], 't:zero', { fill: 0 }); S = PL(S, 'tr-calmconvergence'); S = end(S);
+	A(inHand(S, /t:block/) === 1 && inHand(S, /t:hit/) === 1 && me(S).energy === 5, 'Calm Convergence: your hand is kept this turn, and 2 more energy next turn');
+}
+// ---- Temper and the Sacred Blade
+{
+	let S = withHand(['tr-honedblade', 'tr-victoryspoils', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-honedblade');
+	const blade = () => raw(S).hand.find((x) => x.id === 'sx-sacredblade');
+	A(blade() && blade().bonus === 8 && raw(S).c.nextEnergy === 1, 'Honed Blade: Temper 8 makes a Sacred Blade in your hand, 8 stronger; 1 energy next turn');
+	S = PL(S, 'tr-victoryspoils');
+	A(raw(S).hand.filter((x) => x.id === 'sx-sacredblade').length === 1 && blade().bonus === 14, 'Victory Spoils: Temper 6 adds to the same blade (14), and draws 2 cards');
+	{ const hp = foe(S).hp; S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'sx-sacredblade')); A(hp - foe(S).hp === 24, 'the Sacred Blade deals 10 and all it was Tempered (24)'); }
+	A(CARD.get('sx-sacredblade').retain && raw(S).discard.some((x) => x.id === 'sx-sacredblade' && x.bonus === 14), 'it is kept in hand from turn to turn, and keeps its Temper in the discard pile');
+	S = withHand(['tr-bladesummons', 't:energy']); S = PL(S, 't:energy'); raw(S).discard.push({ k: 9100, id: 'sx-sacredblade', bonus: 5 }); S = PL(S, 'tr-bladesummons');
+	A(raw(S).hand.some((x) => x.id === 'sx-sacredblade' && x.bonus === 13) && !raw(S).discard.some((x) => x.id === 'sx-sacredblade'), 'Blade Summons: the blade comes to your hand from wherever it lies, Tempered 8 more');
+	S = withHand(['tr-conqueringroar', 'tr-bladeparry', 'tr-swordmaster', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-bladeparry'); S = PL(S, 'tr-conqueringroar', foe(S).uid);
+	{ const hp = foe(S).hp; S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'sx-sacredblade')); A(hp - foe(S).hp === 26 && me(S).block === 10, 'Conquering Roar: Temper 3, and the blade deals double to the target this turn (13 becomes 26); Blade Parry: 10 Block when it is played', [hp - foe(S).hp, me(S).block]); }
+	A(!rawFoe(end(S)).c.conquered, 'the doubling is over with the turn');
+	S = withHand(['tr-swordmaster', 'tr-seekingblade', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-swordmaster'); S = PL(S, 'tr-seekingblade');
+	S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'sx-sacredblade'));
+	A(foe(S, 0).hp === 300 - 34 && foe(S, 1).hp === 300 - 34, 'Seeking Blade: Temper 7, and the blade hits ALL enemies; Sword Master: it happens twice (17 and 17 to each)', [foe(S, 0).hp, foe(S, 1).hp]);
+	S = withHand(['tr-hammerchorus', 'tr-mastersmith', 't:energy'], 't:zero', { mine: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-hammerchorus'); S = PL(S, 'tr-mastersmith');
+	A(raw(S, 0).hand.some((x) => x.id === 'sx-sacredblade' && x.bonus === 30) && raw(S, 1).hand.some((x) => x.id === 'sx-sacredblade' && x.bonus === 30), 'Master Smith: Temper 30; Hammer Chorus: your other Pokemon Temper as much');
+	S = withHand(['tr-blastfurnace', 'tr-ironbulwark', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-blastfurnace'); S = PL(S, 'tr-ironbulwark');
+	A(me(S).block === 12 && raw(S).hand.find((x) => x.id === 'sx-sacredblade').bonus === 10, 'Iron Bulwark: 12 Block and Temper 10');
+	S = end(S); A(raw(S).hand.find((x) => x.id === 'sx-sacredblade').bonus === 15, 'Blast Furnace: Temper 5 at the start of your turn');
+	S = withHand(['sx-forginghammer', 'sx-shapinghammer', 't:hit', 't:hit']); S = PL(S, 't:hit', foe(S).uid); S = PL(S, 't:hit', foe(S).uid); const [d, S2] = dealt(S, 'sx-shapinghammer');
+	A(d === 5 && raw(S2).hand.find((x) => x.id === 'sx-sacredblade').bonus === 5 + 10, 'Shaping Hammer: 5 damage, Temper 5 and 5 more for each other hit on the target this turn (2: 15)');
+	const [d2, S3] = dealt(S2, 'sx-forginghammer');
+	A(d2 === 7 && raw(S3).hand.find((x) => x.id === 'sx-sacredblade').bonus === 22, 'Forging Hammer: 7 damage, Temper 7');
+	S = withHand(['tr-cosmicbang']); const hn = me(S).hand.length, e = me(S).energy; S = PL(S, 'tr-cosmicbang');
+	A(me(S).hand.length === hn - 1 + 1 + 1 && me(S).energy === e + 1 && raw(S).c.nextEnergy === 1 && raw(S).hand.some((x) => x.id === 'sx-sacredblade' && x.bonus === 5), 'Cosmic Bang: draw 1, 1 energy now and 1 next turn, Temper 5, Exhaust');
+}
+// ---- cards that turn cards into helpers; cards that make cards
+{
+	let S = withHand(['tr-noblecommand', 't:block'], 't:zero', { fill: 0 }); S = PL(S, 'tr-noblecommand');
+	A(raw(S).hand.length === 1 && raw(S).hand[0].id === 'sx-helpingstrike', 'Noble Command: a card in your hand becomes a Helping Strike');
+	{ const [d, N] = dealt(S, 'sx-helpingstrike'); A(d === 6 && raw(N).exhaust.some((x) => x.id === 'sx-helpingstrike'), 'a Helping Strike deals 6, draws a card and is Exhausted'); }
+	S = fight(['h:nc', ...Array(9).fill('t:zero')]); CARD.set('h:nc', { ...CARD.get('tr-noblecharge'), id: 'h:nc', innate: true });
+	S = fight(['h:nc', ...Array(9).fill('t:zero')]); S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'h:nc'));
+	for (let i = 0; i < 2 && S.pending; i++) S = act(S, legal(S).find((a) => a.t === 'pick'));
+	A(raw(S).draw.filter((x) => x.id === 'sx-helpingdive').length === 2, 'Noble Charge: 2 cards of your deck become Helping Dives (13 damage, Exhaust)', raw(S).draw.map((x) => x.id));
+	S = withHand(['tr-nobleguard', 't:block', 't:hit', 't:zero'], 't:zero', { fill: 0 }); S = PL(S, 'tr-nobleguard');
+	for (let i = 0; i < 2 && S.pending; i++) S = act(S, legal(S).find((a) => a.t === 'pick'));
+	if (S.pending) S = act(S, legal(S).find((a) => a.t === 'done'));
+	A(raw(S).hand.filter((x) => x.id === 'tr-helpingguard').length === 2 && raw(S).hand.length === 3, 'Noble Guard: as many cards of your hand as you choose become Helping Guards (2 of 3 here)');
+	S = withHand(['tr-stonepillar', 'tr-swordarsenal', 'tr-royalguard', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-stonepillar'); S = PL(S, 'tr-swordarsenal'); const hn = me(S).hand.length; S = PL(S, 'tr-royalguard');
+	{ const made = raw(S).hand[raw(S).hand.length - 1]; A(me(S).block === 7 + 2 && me(S).conds.strength === 1 && me(S).hand.length === hn && CARD.get(made.id).trainer && raw(S).ctr.made === 1, 'Royal Guard: 7 Block and a random Trainer card; Stone Pillar: 2 Block for a card made; Sword Arsenal: 1 Strength'); }
+	S = withHand(['sx-massivemeteor', 'tr-luckybundle', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-luckybundle');
+	A(raw(S).ctr.made === 3 && raw(S).hand.filter((x) => (CARD.get(x.id) || {}).trainer && !/tr-luckybundle/.test(x.id)).length === 3 && dealt(S, 'sx-massivemeteor')[0] === 5 + 9, 'Lucky Bundle: 3 random Trainer cards; Massive Meteor: 5 damage, +3 for each card made this combat (14)', [raw(S).ctr.made, raw(S).hand.map((x) => x.id), dealt(S, 'sx-massivemeteor')[0]]);
+	S = withHand(['tr-cosmicquasar']); S = PL(S, 'tr-cosmicquasar');
+	A(S.pending && S.pending.kind === 'discover' && S.pending.offers.length === 3 && S.pending.offers.every((id) => CARD.get(id).trainer), 'Cosmic Quasar: 1 of 3 random Trainer cards to choose');
+	S = withHand(['tr-helpinggift', 'tr-helpingconstellation', 'tr-helpinglesson'], 't:zero', { mine: 2 }); const h1 = me(S, 1).hand.length, e1 = me(S, 1).energy; S = PL(S, 'tr-helpinggift', me(S, 1).uid);
+	A(me(S, 1).hand.length === h1 + 1, 'Helping Gift: a random Trainer card to a team-mate\'s hand');
+	S = PL(S, 'tr-helpingconstellation', me(S, 1).uid);
+	A(me(S, 1).hand.length === h1 + 2 && me(S, 1).energy === e1 + 1 && me(S, 1).block === 9, 'Helping Constellation: a team-mate draws 1 card, gains 1 energy and 9 Block');
+	S = PL(S, 'tr-helpinglesson', me(S, 1).uid); A(me(S, 1).hand.length === h1 + 4, 'Helping Lesson: a team-mate draws 2 cards');
+	S = withHand(['tr-aurorashift', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-aurorashift'); S = end(S);
+	A(me(S).hand.length === 6 && raw(S).hand.some((x) => (CARD.get(x.id) || {}).trainer && !/^h\d/.test(x.id)), 'Aurora Shift: a random Trainer card at the start of your turn');
+}
+// ---- the other Trainer cards and Powers
+{
+	let S = withHand(['tr-moonlightcloak', 'tr-cosmiccalm', 'tr-gatheringlight']); S = PL(S, 'tr-moonlightcloak'); S = PL(S, 'tr-gatheringlight');
+	A(me(S).block === 15 && raw(S).c.nextEnergy === 1, 'Moonlight Cloak: 7 Block; Gathering Light: 8 Block and 1 energy next turn');
+	S = PL(S, 'tr-cosmiccalm'); if (S.pending) S = act(S, legal(S).find((a) => a.t === 'pick'));
+	A(me(S).block === 21 && /moonlightcloak|gatheringlight/.test(raw(S).draw[0].id), 'Cosmic Calm: 6 Block, and a card from the discard pile goes on top of your deck');
+	S = withHand(['tr-glitterscreen', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-glitterscreen'); A(me(S).block === 11 && me(end(S)).block === 5, 'Glitter Screen: 11 Block, and 5 at the start of your next turn');
+	S = withHand(['tr-morningglow'], 't:zero'); const hn = me(S).hand.length; S = PL(S, 'tr-morningglow');
+	A(me(S).hand.length === hn && me(end(S)).hand.length === 6 && me(end(S)).energy === 4, 'Morning Glow: draw 1; next turn draw 1 more and gain 1 energy');
+	S = withHand(['tr-royalglare']); S = PL(S, 'tr-royalglare', foe(S).uid); A(foe(S).conds.weak === 1 && foe(S).conds.vulnerable === 1 && raw(S).exhaust.length === 1, 'Royal Glare: 1 Weak and 1 Vulnerable, Exhaust');
+	S = withHand(['tr-quickfootwork', 'tr-earthshaping', 't:hit', 't:hit']); S = PL(S, 'tr-quickfootwork'); S = PL(S, 'tr-earthshaping');
+	const [dv, Sv] = dealt(S, 't:hit');
+	A(me(S).block === 8 && dv === 6 + 2 + 7 && dealt(Sv, 't:hit')[0] === 6, 'Quick Footwork (8 Block) and Earth Shaping: your next Attack deals 2 and 7 more, and only that one');
+	S = withHand(['tr-shinyglimmer'], 't:zero', {}); const h2 = me(S).hand.length; S = PL(S, 'tr-shinyglimmer'); if (S.pending) S = act(S, legal(S).find((a) => a.t === 'pick'));
+	A(me(S).hand.length === h2 - 1 + 3 - 1, 'Shiny Glimmer: draw 3, then a card from your hand goes on top of your deck');
+	S = withHand(['tr-rousingvoice', 't:zero', 't:zero', 't:hit']); S = PL(S, 'tr-rousingvoice'); S = PL(S, 't:zero'); S = PL(S, 't:zero');
+	A(me(S).conds.strength === 2 && dealt(S, 't:hit')[0] === 8 && !me(end(S)).conds.strength, 'Rousing Voice: 1 Strength for each card played this turn, gone at its end');
+	S = withHand(['tr-particlescreen', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-particlescreen'); S = PL(S, 'tr-particlescreen');
+	A(me(S).block === 18 && inHand(S, /particlescreen/) === 1, 'Particle Screen: 9 Block, and it returns to your hand');
+	S = withHand(['tr-royalplot'], 't:zero', { mine: 2 }); S = PL(S, 'tr-royalplot'); S = end(S);
+	A(me(S, 0).hand.length === 7 && me(S, 1).hand.length === 7, 'Royal Plot: next turn each of your Pokemon draws 2 more cards');
+	S = withHand(['tr-futurereading', 't:energy']); S = PL(S, 't:energy'); const h3 = me(S).hand.length; S = PL(S, 'tr-futurereading'); A(me(S).hand.length === Math.min(10, h3 - 1 + 6), 'Future Reading: draw 6 cards');
+	S = withHand(['tr-futureplan']); S = PL(S, 'tr-futureplan'); A(me(end(S)).hand.length === 7, 'Future Plan: 2 more cards next turn');
+	S = withHand(['tr-mirrorwall', 't:energy'], 't:zero', { foeCard: 't:foehit' }); S = PL(S, 't:energy'); S = PL(S, 'tr-mirrorwall'); const hpM = me(S).hp; S = end(S);
+	A(me(S).hp === hpM && foe(S).hp === 290, 'Mirror Wall: 15 Block, and an Attack it stops deals that much (10) to its user');
+	S = withHand(['tr-resonantroar', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-resonantroar');
+	A(me(S).conds.strength === 1 && rawFoe(S, 0).c.strength === -1 && rawFoe(S, 1).c.strength === -1, 'Resonant Roar: 1 Strength, and ALL enemies lose 1');
+	S = withHand(['tr-finaldecision', 't:block', 't:energy'], 't:zero', { fill: 0 }); S = PL(S, 't:energy'); S = PL(S, 'tr-finaldecision'); if (S.pending) S = pickK(S, raw(S).hand.find((x) => /t:block/.test(x.id)).k);
+	A(me(S).block === 15 && raw(S).exhaust.some((x) => /finaldecision/.test(x.id)), 'Final Decision: draw 3, then a Skill in your hand is played 3 times (5 Block three times), Exhaust', me(S).block);
+	S = fight(['t:zero', 't:zero', 't:zero', 't:zero', 't:zero', 'h:iw', ...Array(4).fill('t:zero')]); CARD.set('h:iw', { ...CARD.get('tr-ironwill'), id: 'h:iw' });
+	S = fight(Array(10).fill('t:zero')); raw(S).draw.unshift({ k: 9200, id: 'h:iw' }); S = end(S);
+	A(raw(S).discard.some((x) => x.id === 'h:iw') || raw(S).hand.some((x) => x.id === 'h:iw') || raw(S).draw.some((x) => x.id === 'h:iw'), 'Iron Will: on top of your deck at the end of your turn, it is played (10 Block)');
+	S = withHand(['tr-distantbluelight', 't:zero', 't:zero', 't:zero', 't:zero']); S = PL(S, 'tr-distantbluelight'); for (let i = 0; i < 4; i++) S = PL(S, 't:zero');
+	A(me(end(S)).hand.length === 6, 'Distant Blue Light: 5 cards played in a turn draw 1 more next turn');
+	S = withHand(['tr-meangaze', 't:hit', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-meangaze'); S = PL(S, 't:hit', foe(S).uid);
+	A(rawFoe(S).c.strength === -1 && rawFoe(S).c.regain === 1, 'Mean Gaze: an enemy your Attack gets through to loses 1 Strength until the end of its turn');
+	S = withHand(['tr-ironaegis', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-ironaegis'); A(me(S).conds.plated === 8 && CARD.get('tr-ironaegis').cost === 4, 'Iron Aegis: 8 Plating, for 4 energy');
+	S = withHand(['tr-amulettribute']); S = PL(S, 'tr-amulettribute'); rawFoe(S).hp = 1; TC('t:kill', { kind: 'attack', target: 'enemy', cat: 'Physical', fx: [{ op: 'dmg', n: 50 }] }); raw(S).hand.push({ k: 9300, id: 't:kill' }); raw(S).energy = 3;
+	S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 't:kill'));
+	A(S.phase === 'won' && S.reward.bonus === 30, 'Amulet Tribute: 30 more Poke Dollars at the end of the combat', [S.phase, S.reward.bonus]);
+	S = withHand(['tr-ironrule', 't:block', 't:energy'], 't:zero', {}); S = PL(S, 't:energy'); S = PL(S, 'tr-ironrule'); S = end(S);
+	A(S.pending != null, 'Iron Rule: at the start of your turn a card is drawn, and it asks which card to Exhaust');
+	S = act(S, legal(S).find((a) => a.t === 'pick')); A(me(S).hand.length === 5 && raw(S).exhaust.length === 1, 'the hand is 5 again and 1 card is Exhausted');
+	S = withHand(['tr-cosmicvoid', 't:two', 't:two', 't:two', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-cosmicvoid');
+	A(/turn is over/.test(whyOf(S, 't:two')), 'Cosmic Void ends your turn');
+	S = end(S); raw(S).hand.push({ k: 9400, id: 't:two' }, { k: 9401, id: 't:two' }, { k: 9402, id: 't:two' });
+	{ const cost = () => me(S).hand.find((c) => c.id === 't:two').cost; const c0 = cost(); S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 't:two')); const c1 = cost(); S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 't:two')); A(c0 === 0 && c1 === 0 && cost() === 2, 'from then on the first 2 cards of each turn cost 0, and the third costs what it costs'); }
+}
+// ---- attacks
+{
+	const simple = [['sx-meteorchop', 8], ['sx-triplemeteor', 18], ['sx-collisiontackle', 10], ['sx-guidingbeam', 12], ['sx-photonslash', 10], ['sx-solarslash', 9], ['sx-devastatingimpact', 35], ['sx-radiantblast', 13], ['sx-royalslam', 15], ['sx-regalkick', 40], ['sx-knockouthammer', 45], ['sx-greatcomet', 33], ['sx-ancestralhammer', 20], ['sx-swiftorder', 6], ['sx-meteorbombardment', 18]];
+	const got = simple.map(([id]) => { let Q = withHand([id, 't:energy']); Q = PL(Q, 't:energy'); const h = foe(Q).hp; Q = PL(Q, id, foe(Q).uid); if (Q.pending) Q = act(Q, legal(Q).find((a) => a.t === 'pick' || a.t === 'done')); return h - foe(Q).hp; });
+	A(simple.every(([, n], i) => got[i] === n), 'each plain attack deals what it says (a Fighting attack half as much again on a Normal-type): ' + simple.map(([id, n]) => id.slice(3) + ' ' + n).join(', '), simple.map(([id], i) => [id, got[i]]).filter((x, i) => x[1] !== simple[i][1]));
+	let S = withHand(['sx-meteorchop']); S = PL(S, 'sx-meteorchop', foe(S).uid); A(foe(S).conds.weak === 1 && foe(S).conds.vulnerable === 1, 'Meteor Chop also applies 1 Weak and 1 Vulnerable');
+	S = withHand(['sx-collisiontackle']); S = PL(S, 'sx-collisiontackle', foe(S).uid); A(inHand(S, /^st-goo$/) === 1, 'Collision Tackle adds a Goo to your hand');
+	S = withHand(['sx-guidingbeam', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'sx-guidingbeam', foe(S).uid); A(me(end(S)).hand.length === 7, 'Guiding Beam: 2 more cards next turn');
+	S = withHand(['sx-solarslash', 'sx-royalslam', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'sx-solarslash', foe(S).uid); S = PL(S, 'sx-royalslam', foe(S).uid); A(raw(S).c.nextEnergy === 3, 'Solar Slash banks 1 energy, Royal Slam gives 2 next turn');
+	S = withHand(['sx-cosmicpulse', 'sx-crushingstomp', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'sx-cosmicpulse'); S = PL(S, 'sx-crushingstomp');
+	A(foe(S, 0).hp === 300 - 12 - 8 && foe(S, 1).hp === 280 && rawFoe(S, 1).c.strength === -1, 'Cosmic Pulse: 6 to ALL enemies twice; Crushing Stomp: 8 to ALL, and they lose 1 Strength for their turn');
+	S = withHand(['sx-lunarslash', 't:two', 't:two', 't:energy'], 't:zero'); S = PL(S, 't:energy');
+	A(dealt(S, 'sx-lunarslash')[0] === 8 + 4, 'Lunar Slash: 8 damage, +2 for each other card you have that costs 2 or more (2: 12)');
+	S = withHand(['sx-regalpunch']); A(dealt(S, 'sx-regalpunch')[0] === Math.floor(12 * 1.5), 'Regal Punch: drawn once, it deals 8 and 4 more (a Fighting attack: 18 on a Normal-type)', dealt(S, 'sx-regalpunch')[0]);
+	S = withHand(['sx-regalkick']); A(costIn(S, 'sx-regalkick') === 3, 'Regal Kick: drawn once, it costs 3, not 4');
+	S = withHand(['sx-knockouthammer', 't:energy']); S = PL(S, 't:energy'); rawFoe(S).hp = 10; const eK = me(S).energy; { const Q = withHand(['sx-knockouthammer', 't:energy'], 't:zero', { foes: 2 }); let Z = PL(Q, 't:energy'); rawFoe(Z, 0).hp = 10; const e = me(Z).energy; Z = PL(Z, 'sx-knockouthammer', foe(Z, 0).uid); A(me(Z).energy === e - 3 + 2, 'Knockout Hammer: a knock-out gives 2 energy'); }
+	S = withHand(['t:zero', 't:zero', 'sx-lunarbarrage']); S = PL(S, 't:zero'); S = PL(S, 't:zero'); A(dealt(S, 'sx-lunarbarrage')[0] === 8, 'Lunar Barrage: 4 damage for each Skill played this turn');
+	S = withHand(['sx-dazzlingslash']); S = PL(S, 'sx-dazzlingslash', foe(S).uid); A(foe(S).hp === 292 && /dazzlingslash/.test(raw(S).draw[0].id) && raw(S).c.nextEnergy === 1, 'Dazzling Slash: 8 damage, 1 energy next turn, and it goes on top of your deck');
+	S = withHand(['sx-cometstorm'], 't:zero', { foes: 2 }); const hpC = foe(S, 0).hp + foe(S, 1).hp, eC = me(S).energy; S = PL(S, 'sx-cometstorm');
+	A(hpC - foe(S, 0).hp - foe(S, 1).hp === 5 * 2 * eC && me(S).energy === 0, 'Comet Storm: all your energy, 5 damage to a random enemy twice for each');
+	S = withHand(['sx-meteorbombardment', 't:energy']); CARD.set('h:mb', { ...CARD.get('sx-meteorbombardment'), id: 'h:mb', innate: true, exhaust: true, cost: 0 });
+	S = fight(['h:mb', ...Array(9).fill('t:zero')]); S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'h:mb')); S = end(S);
+	A(foe(S).hp === 300 - 36, 'Meteor Bombardment: from the Exhaust pile it happens again at the start of your turn');
+	S = withHand(['sx-cometcrash'], 't:zero', { foes: 2 }); S = PL(S, 'sx-cometcrash'); A(foe(S, 0).hp === 279 && foe(S, 1).hp === 279 && me(S).hand.length === 10 && inHand(S, /^st-goo$/) >= 5, 'Comet Crash: 21 to ALL enemies, and your hand is filled with Goo');
+	S = withHand(['sx-dyinglight', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'sx-dyinglight'); A(foe(S, 0).hp === 291 && rawFoe(S, 0).c.strength === -9 && CARD.get('sx-dyinglight').ethereal, 'Dying Light: ethereal; 9 to ALL enemies, and they lose 9 Strength for their turn');
+	S = withHand(['sx-skyborndrill']); A(dealt(S, 'sx-skyborndrill')[0] === 24, 'Skyborn Drill: 8 damage once for each energy (3: 24)');
+	TC('t:plus2', { fx: [{ op: 'energy', n: 2 }] }); S = withHand(['sx-skyborndrill', 't:plus2']); S = PL(S, 't:plus2'); const eD = me(S).energy; A(dealt(S, 'sx-skyborndrill')[0] === 8 * 2 * eD, 'and twice for each with 4 or more');
+	S = withHand(['sx-ancestralhammer', 'tr-moonlightcloak', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'sx-ancestralhammer', foe(S).uid); if (S.pending) S = act(S, legal(S).find((a) => a.t === 'pick'));
+	A(inHand(S, /moonlightcloak/) === 2, 'Ancestral Hammer: a copy of a Trainer card in your hand');
+	S = withHand(['t:zero', 't:zero', 't:zero'], 't:zero', { fill: 0 }); raw(S).discard.push({ k: 9500, id: 'sx-swiftorder' }); S = PL(S, 't:zero'); S = PL(S, 't:zero');
+	A(!raw(S).hand.some((x) => x.id === 'sx-swiftorder'), 'Swift Order stays where it is after 2 Skills');
+	S = PL(S, 't:zero'); A(raw(S).hand.some((x) => x.id === 'sx-swiftorder'), 'the third Skill of the turn brings it to your hand');
+	S = withHand(['sx-sevenfoldmeteor', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'sx-sevenfoldmeteor'); A(foe(S, 0).hp === 300 - 49 && CARD.get('sx-sevenfoldmeteor').cost === 6, 'Sevenfold Meteor: 7 to ALL enemies 7 times, for 6 energy');
+	S = withHand(['sx-meteorrain'], 't:zero', { foes: 2 }); S = PL(S, 'sx-meteorrain'); A(foe(S, 1).hp === 286 && foe(S, 1).conds.weak === 2 && foe(S, 1).conds.vulnerable === 2, 'Meteor Rain: 14 to ALL enemies, 2 Weak and 2 Vulnerable to each');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

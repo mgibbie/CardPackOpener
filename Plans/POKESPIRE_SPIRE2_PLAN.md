@@ -155,3 +155,40 @@ a fight to check it does what its words say.
   - **9 of Poketactica's 96 item names are left** for cards; the later batches will mostly use variations on names
     already used.
   - Nobody has played with these cards. The Steel charge has not been looked at on the page.
+
+### Batch 4: the fourth character's 89 cards; Stars folded into energy; the Sacred Blade (2026-12-16). Rules 20.
+- **Answered:** all 89 open rows of the fourth character, the 4 cards its cards make, and one status card (its
+  "Debris" is the game's Goo). **425 of 595 rows are answered, 170 are open.** One row is answered by a card of batch 1
+  (Sun Paint: 1 more energy each turn).
+- **The cards** (92): 58 Trainer cards (39 Skills, 18 Powers and the Helping Guard another card makes) and 34 attacks
+  (31 offered; the Sacred Blade and two helpers are made by other cards). Built in one PR, not the two the plan said.
+- **Stars are folded into energy** (owner). The rule used for every card:
+  - a card that COST Stars there costs **1 more energy for every 2 Stars**, rounded up (X Stars: X energy). The test
+    checks all 23 against the checklist;
+  - a card that GAVE Stars **banks energy**: "Next turn, gain N energy", 1 for every 2 Stars, rounded up;
+  - "whenever you spend or gain a Star" became "whenever a card gives you energy, now or for next turn", and "for each
+    Star spent" became "for each energy spent on a card".
+- **Temper and the Sacred Blade** (that game's Forge): "Temper N" makes a Sacred Blade in the hand of a Pokemon that has
+  none, and the blade deals N more for the combat. It is kept in hand. Powers make it hit ALL enemies, happen twice,
+  give Block, or deal double to one enemy for a turn; one makes your other Pokemon Temper as much.
+- **Rules 20.** Eight runs recorded under rules 19 (`pokespire_rules19_records.json`) play to the same end.
+- **New in a fight:** energy banked for next turn; energy spent and given, heard by Powers; "whenever a card of yours
+  makes a card"; the first 2 cards of each turn free; a card that returns to the hand, or to the top of the deck; a card
+  that plays itself from the top of the deck, or again from the Exhaust pile at the start of the turn; a card called to
+  the hand by every third Skill; cards turned into helper cards (one, two of the deck, or as many of the hand as you
+  choose); damage and cost that change each time a card is drawn; an Attack your Block stops thrown back; hits on an
+  enemy this turn, counted.
+- Test: `pokespire_spire2_test.mjs`, now 297 checks.
+- **Different from that game, or weak:**
+  - **The numbers are not tuned.** Half a Star does not exist here: 1 Star gained is a whole energy next turn (Solar
+    Slash, Gathering Light, Morning Glow, Dazzling Slash are generous for it), and Cosmic Wish (pay 1 now, 1 next
+    turn) is weak. A later tuning pass should look at these first.
+  - **Cosmic Alignment** is Exhausted (there it is not): "1 energy for 2 energy" every time it is drawn would be free
+    energy.
+  - **"Colorless card"** is a Trainer card. **"Another player"**: the helping cards work on the Pokemon that plays
+    them when it stands alone.
+  - **Helping Lesson** (there: another player chooses a card from their deck) draws 2 cards for a team-mate.
+    **Future Plan** (there: choose 2 cards of the deck for next turn) draws 2 more cards next turn.
+  - **Iron Rule** asks which card to Exhaust after the hand is drawn.
+  - **18 Powers have no upgraded form.** Skills and attacks with nothing written for them upgrade by the rule.
+  - Nobody has played with these cards. A cost of 6 (Sevenfold Meteor) and of 4 have not been looked at on a card.
