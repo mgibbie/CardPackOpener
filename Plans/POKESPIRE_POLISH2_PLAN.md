@@ -109,7 +109,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
 - The choices themselves show what they give as an icon beside the words.
 - **Test:** each of the 12 events' choices; by keys and by finger.
 
-### Stage 7. The end of a run
+### Stage 7. The end of a run (DONE 2026-12-17; the road is shown as rows of stop icons, one row a map, not on the small map itself)
 - The screen that says how the run ended also says how it went: each Pokemon with its level and its deck (opened by a
   press), the key items, the road taken on the small map, and the numbers: fights won, cards played, the hardest hit
   dealt and taken, the card played most, how long it took.

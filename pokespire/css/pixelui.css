@@ -796,3 +796,21 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 .ps-evfx.f-steam i { background: #e8f4ff; width: 12px; height: 12px; }
 .ps-evfx.f-rustle i { background: #9ad06a; }
 #stage.ps-evdone .b-choose.chosen:disabled { opacity: 1; filter: none; }
+
+/* ---- polish round 2, stage 7: THE END OF A RUN says how it went: the numbers, what beat you, the road, the key items, the decks */
+#stage .ps-went { margin: 10px auto; max-width: 980px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+#stage .ps-beat { font-size: 22px; color: #ffb0a2; background: rgba(12, 14, 20, .8); padding: 8px 14px; box-shadow: 0 0 0 2px #ff6a5a; }
+#stage .ps-beat b { color: #fff6c8; font-weight: normal; }
+#stage .ps-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#stage .ps-num { display: flex; flex-direction: column; align-items: center; min-width: 120px; max-width: 250px; padding: 8px 10px; background: rgba(12, 14, 20, .8); box-shadow: inset 0 -3px 0 rgba(255, 246, 200, .35); }
+#stage .ps-num b { font-size: 28px; line-height: 1.05; color: #fff6c8; font-weight: normal; text-align: center; }
+#stage .ps-num span { font-size: 16px; color: #9aa3b5; }
+#stage .ps-num em { font-style: normal; font-size: 14px; line-height: 1.15; color: #c9cedb; text-align: center; }
+#stage .ps-roads { display: flex; flex-direction: column; gap: 4px; align-items: center; max-width: 100%; }
+#stage .ps-road1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; padding: 4px 8px; background: rgba(12, 14, 20, .6); }
+#stage .ps-road1 span { font-size: 15px; color: #9aa3b5; margin-right: 8px; }
+#stage .ps-road1 i { display: inline-block; width: 6px; height: 2px; background: rgba(255, 255, 255, .35); }
+#stage .ps-wentkeys { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 100%; }
+#stage .ps-wentdecks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ps-modal.ps-wentmodal .ps-wentdeck { max-height: 62vh; overflow-y: auto; }
+#stage.portrait .ps-num { min-width: 96px; } #stage.portrait .ps-num b { font-size: 22px; }

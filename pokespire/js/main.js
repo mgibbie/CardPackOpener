@@ -31,6 +31,7 @@ import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
 import { statusWord, wordsOfCard, NEW_WORDS } from './words.js';
+import { runStats, timeWords } from './runstats.js';
 import { ITEM_ICON } from './itemicons.js';
 import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
 import { sfx } from '/site/ui/sfx.js';
@@ -118,6 +119,7 @@ function act(a, instant = false) {   // (instant: a test's own step, drawn at on
 	const evOpt = !instant && before === 'event' && a.t === 'choose' && V && V.pending && V.pending.options && QUALITY.budget().wipes ? V.pending.options[a.i] : null, evId = V && V.pending ? V.pending.event : null, log0 = R.log.length, logEnd = R.log[R.log.length - 1];
 	R = Run.actRun(R, a);
 	rec.acts += two;
+	{ const now = Date.now(); if (MODE === 'normal') { if (playedAt.rec === rec) rec.ms = (rec.ms || 0) + Math.max(0, Math.min(60000, now - playedAt.at)); playedAt = { rec, at: now }; } }   // (polish 2, stage 7)
 	if (R.phase === 'won' || R.phase === 'lost') finishRun();
 	else SV.saveRun(rec);
 	if (before !== R.phase) closeAll();
@@ -233,10 +235,10 @@ function finishRun() {
 	// (what the last word says is read NOW: a second and a half later the player may be back at the menu, with no run)
 	if (publisher) { const p = publisher; publisher = null; const end = snapshot(), last = { won: R.phase === 'won', replay: SV.replayParam(rec.seed, rec.campaign, rec.acts) }; p.endRun(end); setTimeout(() => p.finish(last).catch(() => {}), 1500); }
 }
-async function newRun(campaign = '') {
-	const seed = SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
+async function newRun(campaign = '', again = '') {   // (again: the seed of the run just ended, for "The same seed again": a practice run at the plain level)
+	const seed = again || SEED_PARAM || (await paidSeed()) || ('p' + Math.floor(Math.random() * 36 ** 8).toString(36));
 	// (a harder level is for a run the server will pay: a guest's or a practice run is the plain game)
-	const level = !SEED_PARAM && signedIn() && /-/.test(seed) ? Math.min(LEVEL, LEVEL_OPEN) : 0;
+	const level = !again && !SEED_PARAM && signedIn() && /-/.test(seed) ? Math.min(LEVEL, LEVEL_OPEN) : 0;
 	rec = { seed, campaign, acts: Rec.head(Run.RUN_REV, level) };   // (S2: a record begins with the mark of the rules it is played by; S7: and of its level)
 	R = Rec.startRun(seed, campaign, Run.RUN_REV, level);
 	pay = null; UI.sel = null;
@@ -250,7 +252,7 @@ function resumeRun() {
 	if (!r) return false;
 	const out = Rec.replay(r.seed, r.campaign, r.acts);
 	if (!out || !out.done || out.R.phase === 'won' || out.R.phase === 'lost') return false;
-	rec = { seed: r.seed, campaign: r.campaign || '', acts: r.acts };
+	rec = { seed: r.seed, campaign: r.campaign || '', acts: r.acts, ...(r.ms > 0 ? { ms: +r.ms } : {}) };
 	R = out.R;
 	startBroadcast();
 	draw();
@@ -1699,6 +1701,37 @@ function grassScreen(main, v, L) {
 	main.appendChild(row);
 	main.appendChild(btn('Leave', 'grey big b-leave', () => act({ t: 'leave' }), { disabled: !has(L, { t: 'leave' }) }));
 }
+// ------------------------------------------------------------------ polish 2, stage 7: THE END OF A RUN
+let playedAt = { rec: null, at: 0 };   // (when this run's last action was taken: the clock is kept out of the record)
+let RUNSTATS = null;   // (the numbers last shown: { key, s }; the tests read it)
+const FIGHT_NAME = { fight: 'a wild fight', elite: 'an Ace Trainer', gym: 'a Gym Leader', e4: 'the Elite Four', champion: 'the Champion', story: 'a story fight' };
+/** HOW THE RUN WENT: the numbers (counted by playing the record again, so nothing is kept in the run and an old run has
+ *  them too), what beat you, each Pokemon's deck by a press, the key items, and the road taken. */
+function howItWent(main, v, rc) {
+	const key = rc.seed + '|' + (rc.campaign || '') + '|' + rc.acts.length;
+	const box = h('div', 'ps-went'); box.dataset.key = key; main.appendChild(box);
+	const fill = (s) => {
+		if (!s || !box.isConnected) return;
+		const N = (label, value, sub = '') => `<div class="ps-num" data-num="${label}"><b>${esc(String(value))}</b><span>${esc(label)}</span>${sub ? '<em>' + esc(sub) + '</em>' : ''}</div>`;
+		let html = '';
+		if (s.beat) html += `<div class="ps-beat">${s.beat.by ? 'Beaten by <b>' + esc(s.beat.by) + '</b>' + (s.beat.card ? ' with <b>' + esc(s.beat.card) + '</b>' : '') : 'Your last Pokémon fainted'}${s.beat.turn ? ', on turn ' + s.beat.turn : ''}${FIGHT_NAME[s.beat.fight] ? ' of ' + FIGHT_NAME[s.beat.fight] : ''}.</div>`;
+		html += '<div class="ps-nums">' + N('Fights won', s.wins, 'of ' + s.fights) + N('Turns', s.turns) + N('Cards played', s.cards)
+			+ (s.most ? N('Played most', s.most.name, s.most.n + ' times') : '') + (s.dealt ? N('Hardest hit dealt', s.dealt.n, s.dealt.card + ' on ' + s.dealt.to) : '')
+			+ (s.taken ? N('Hardest hit taken', s.taken.n, (s.taken.card ? s.taken.card + ' by ' : 'by ') + s.taken.by + ', on ' + s.taken.who) : '') + (rc.ms > 0 ? N('Time', timeWords(rc.ms)) : '') + '</div>';
+		// (the road taken: the stops of each map, in the order they were entered)
+		const maps = []; for (const st of s.road) { (maps[st.act] = maps[st.act] || []).push(st.type); }
+		html += '<div class="ps-roads">' + maps.map((m, i) => (m ? `<div class="ps-road1" data-map="${i}"><span>Map ${i + 1}</span>${m.map((t) => nodeIcon(t === 'story' ? 'fight' : t)).join('<i></i>')}</div>` : '')).join('') + '</div>';
+		if (s.relics.length) html += '<div class="ps-wentkeys">' + s.relics.map((id) => `<span class="ps-relic key${KEY.get(id) && KEY.get(id).tier ? ' t-' + KEY.get(id).tier : ''}" data-key="${esc(id)}" title="${esc(itemName(id) + ': ' + itemText(id))}">${itemIcon(id, 'key')}</span>`).join('') + '</div>';
+		box.innerHTML = html;
+		const decks = h('div', 'ps-wentdecks');
+		s.team.forEach((m, i) => decks.appendChild(btn(esc(m.name) + ' Lv ' + m.level + ': ' + m.deck.length + ' cards', 'grey b-wentdeck', () => modal(m.name + '\'s deck', (mb) => { const g = h('div', 'ps-pick ps-wentdeck'); for (const id of m.deck.slice().sort((a, b) => (CARD.get(a) || { name: a }).name.localeCompare((CARD.get(b) || { name: b }).name))) g.appendChild(cardEl(id, {})); mb.appendChild(g); }, { cls: 'ps-wentmodal' }), { title: 'See its deck' })).dataset.m = String(i));
+		box.appendChild(decks);
+		if (pad) pad.refresh(true);
+	};
+	if (RUNSTATS && RUNSTATS.key === key) { fill(RUNSTATS.s); return; }
+	box.innerHTML = '<div class="muted">Counting how it went…</div>';
+	setTimeout(() => { let s = null; try { s = runStats(rc.seed, rc.campaign || '', rc.acts); } catch (e) { s = null; } RUNSTATS = { key, s }; if (s) fill(s); else if (box.isConnected) box.remove(); }, 0);
+}
 function overScreen(main, v) {
 	const won = v.phase === 'won';
 	main.appendChild(h('div', 'ps-head ' + (won ? 'ps-good' : 'ps-bad'), won ? `${nodeIcon('champion')} You are the Champion of ${esc(v.region.name)}!` : 'Your team fainted. The run is over.'));
@@ -1712,13 +1745,16 @@ function overScreen(main, v) {
 	if (gyms.length) main.appendChild(h('div', 'ps-badgerow', gyms.map((g, i) => `<span class="ps-bslot${i < got ? ' got' : ''}" title="${esc((v.region.towns[i] || '') + ' Gym')}">${i < got ? badgeHTML(v, i, g.type) : ''}</span>`).join('')));
 	const far = v.act + 1 >= (v.acts || 4) ? 'Reached the Pokémon League' : `Reached map ${v.act + 1} of ${(v.acts || 4) - 1}, the road to ${esc((v.region.towns || [])[v.act] || '')}`;
 	main.appendChild(h('div', 'ps-sub ps-far', won ? `${v.badges} badges · ${(v.team || []).map((m) => esc(m.name) + ' Lv ' + m.level).join(', ')}` : `${far} · ${v.badges} badges`));
+	if (rec && rec.acts) howItWent(main, v, rec);   // (polish 2, stage 7: how the run went)
 	const p = h('div', 'ps-pay'); main.appendChild(p);
 	main.appendChild(h('div', 'ps-sub', `★ <span class="ps-wallet">${Stars.stars()}</span> in your star wallet`));
 	const acts = h('div', 'ps-acts');
 	if (MODE === 'normal' && rec) {
 		const rp = SV.replayParam(rec.seed, rec.campaign, rec.acts);
 		acts.appendChild(btn('Watch replay', 'green b-watch-replay', () => { location.href = '/pokespire/?replay=' + rp; }));
-		acts.appendChild(btn('Main menu', 'blue big b-menu', () => toMenu()));
+		acts.appendChild(btn('New run', 'blue big b-newrun', () => { const c = rec.campaign || ''; toMenu(); newRun(c); }));
+		if (Rec.SEED_RE.test(String(rec.seed))) acts.appendChild(btn('The same seed again', 'orange b-sameseed', () => { const c = rec.campaign || '', sd = String(rec.seed); toMenu(); newRun(c, sd); }, { title: 'A practice run with the same roads and the same fights. It pays no stars.' }));
+		acts.appendChild(btn('Main menu', 'blue b-menu', () => toMenu()));
 	}
 	if (MODE === 'spectate' && specMeta.replay) acts.appendChild(btn('Watch the full run', 'green b-spec-replay', () => { location.href = '/pokespire/?replay=' + specMeta.replay; }));
 	main.appendChild(acts);
@@ -1903,6 +1939,7 @@ window.__pokespire = {
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO || !!EVSCENE, evScenes: () => EVSCENES.slice(), evScene: () => !!EVSCENE, evSceneMs: () => EVSCENE_MS, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
 	reveals: () => REVEALS.slice(), revealing: () => !!revealT, keyFx: () => KEYFX.slice(), keyCount: (id) => keyCount(V, { id, kind: 'key' }), revealMs: () => REVEAL_MS,   // (polish 2, stage 3)
+	runStats: () => (RUNSTATS ? RUNSTATS.s : null), recMs: () => (rec ? rec.ms || 0 : 0), resume: () => resumeRun(),   // (polish 2, stage 7)
 	arrivals: () => ARRIVALS.slice(),   // (polish 2, stage 5)
 	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
