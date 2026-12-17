@@ -426,7 +426,7 @@ const arrive = (R, type) => { const Q = JSON.parse(JSON.stringify(R)); const n =
 	const winAt = (Q0, type) => { let Q = arrive(Q0, type); const hp = Q.team.map((m) => m.hp); const r = lcg(8); let n = 0; while (Q.phase !== 'reward' && Q.phase !== 'lost' && n < 600) { weaken(Q); Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); n++; } return Q; };
 	// (one of three after a Gym)
 	const G = winAt(clone(base), 'gym'), rw = G.pending.reward;
-	A(G.phase === 'reward' && rw.boss.length === 3 && new Set(rw.boss).size === 3 && rw.boss.every((id) => KEY.get(id).tier === 'boss') && Run.legalRun(G).filter((a) => a.t === 'takeBoss').length === 3, 'after a Gym, three boss key items are offered');
+	A(G.phase === 'reward' && rw.boss.length === 3 && new Set(rw.boss).size === 3 && rw.boss.every((id) => ['boss', 'ancient'].includes(KEY.get(id).tier)) && Run.legalRun(G).filter((a) => a.t === 'takeBoss').length === 3, 'after a Gym, three boss key items are offered (from rules 25, the ancient ones of the second set among them)');
 	const G1 = step(G, { t: 'takeBoss', i: 1 });
 	A(G1.relics.some((x) => x.id === rw.boss[1]) && G1.pending.reward.tookBoss === true && !Run.legalRun(G1).some((a) => a.t === 'takeBoss') && !G1.relics.some((x) => x.id === rw.boss[0]), 'one is taken, and the other two are gone');
 	const old = clone(base); old.rev = 12; const G12 = winAt(old, 'gym');

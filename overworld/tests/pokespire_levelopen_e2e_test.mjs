@@ -125,6 +125,9 @@ try {
 	A(await waitFor(async () => (await menu(a.page)).row, 3000), 'back on the menu, the level picker has appeared');
 	const m1 = await menu(a.page);
 	A(/plain game/i.test(m1.name || '') && /1 harder level open/.test(m1.name || '') && m1.lv.chosen === 0, 'it stands on the plain game, with 1 harder level open', m1.name);
+	// (the run that was won said its last word to the watchers 1.5 s after it ended: by then the player is here, at the menu, with no run. It read the run then, and threw.)
+	await sleep(1700);
+	A(a.errors.length === 0, 'the menu, 1.7 s after the run ended: the last word to the watchers threw nothing', a.errors.slice(0, 3));
 	await a.page.click('.b-level-up');
 	await sleep(150);
 	const m2 = await menu(a.page);

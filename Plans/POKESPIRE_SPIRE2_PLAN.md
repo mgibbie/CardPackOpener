@@ -299,3 +299,23 @@ a fight to check it does what its words say.
   - **The pet** that follows you there is not here: HM02 Fly only teaches its card.
   - Three do nothing or harm, as theirs (Fan, Fridge, TM Toxic, TM Thunder Wave): events give them in trade.
   - The numbers are not tuned and nobody has played with these.
+
+### Batch 9: key items 3: that game's Ancients', the first 45 (2026-12-17). Rules 25.
+- **Answered:** 46 relic rows: 45 by new key items, 1 by a key item there already was (Fast Ball). **253 of 298 relic
+  rows are answered, 45 are open.**
+- **A new tier, "ancient"**: offered with the boss key items (one of three after a Gym), in a run of rules 25 or later.
+- **The key items** (45): 28 that work in fights (seven give 1 more energy each turn, each with its price), 17 that give
+  something once when you get them.
+- **Givers at last:** one hands out a Light Spark each combat, one a Hidden Treasure (a quest card), one a Sooty Smog
+  at every shuffle (a status card), and two give the curses Captivating Song and Covet Stone.
+- **Names:** charms of Pair of Pears (14), Marblefall (11), Deepvein (13) and Loaded (7). All 45 icons are drawn.
+- **Rules 25.** Eight runs recorded under rules 24 (`pokespire_rules24_records.json`) play to the same end.
+- Test: `pokespire_spire2_test.mjs`, now 674 checks.
+- **Different from that game, or weak:**
+  - **Max HP and potions are scaled to this game**: 31 max HP there is 16 here, 11 is 6; a potion is a berry.
+  - **"Remove a card" forgets a random card, a plain 1-cost one first** (there you choose). A deck never goes below 5.
+  - **Mule** plays your first turn at random, as far as the energy goes (there another character plays it).
+  - **Gold Rush** takes its 3 Poke Dollars from what the fight pays (there: from your purse, each turn).
+  - **Steady Hand** upgrades 4 Skills (there: 4 cards gain "draw 2 when played").
+  - These are strong: seven of them are 1 more energy every turn. The first set's boss key items are the measure, and
+    nobody has played with either.
