@@ -121,7 +121,7 @@ const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, fille
 // ---- in a fight
 {
 	let d, S = RL(['pokedoll']); A(me(S).conds.doll === 1 && me(end(S)).conds.doll === 2, 'Poke Doll: Stitch 1 at the start of each turn');
-	S = RL(['polkadotbow']); A(me(S).conds.doll === 7 && me(end(S)).conds.doll === 9, 'Polkadot Bow: Stitch 5 at the start of the combat and 2 each turn');
+	S = RL(['polkadotbow']); A(me(S).conds.doll === 6 && me(end(S)).conds.doll === 7, 'Polkadot Bow: Stitch 5 at the start of the combat and 1 each turn');
 	S = RL(['adamantorb']); A(me(S).energy === 5 && me(end(S)).energy === 3, 'Adamant Orb: 2 more energy on the first turn');
 	S = RL(['machinepart']); A(me(S).charges.length === 3 && me(S).charges.every((c) => c.t === 'Electric'), 'Machine Part: 3 Electric charges at the start of the combat');
 	S = RL(['dracoplate']); { const h1 = me(S).hand.length; S = end(S); S = end(S); const h3 = me(S).hand.length; S = end(S); A(h1 === 7 && h3 === 7 && me(S).hand.length === 5, 'Draco Plate: 2 more cards on each of the first 3 turns', [h1, h3, me(S).hand.length]); }
@@ -297,7 +297,7 @@ const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, fille
 	{ const Q = newCombat({ seed: 7, kind: 'elite', rules: Run.RUN_REV, you: [{ ...makeYou('bulbasaur', 10, { deck: Array(12).fill('t:zero') }), ability: null, relics: [KEY.get('blaster')] }], foe: [{ ...makeFoe('snorlax', 10, 'normal', 5, { maxHp: 300 }), ability: null, deck: Array(8).fill('t:zero') }] }); A(me(Q).energy === 4 && me(Q).hand.length === 7, 'against an elite: 2 more cards and 1 energy at the start'); }
 	S = RL(['hotstreak'], ['t:two'], {}, 't:zero'); for (let i = 0; i < 4; i++) S = PL(S, 't:zero'); A(costIn(S, 't:two') === 0, 'Hot Streak: the 5th card of the turn costs 0'); { const Q = RL(['hotstreak'], ['t:two']); A(costIn(Q, 't:two') === 2, 'the 1st does not'); }
 	S = RL(['oddjob']); A(S.pending && S.pending.kind === 'discover' && S.pending.offers.length === 5, 'Odd Job: 1 of 5 random cards to choose at the start of the combat'); S = act(S, legal(S).find((a) => a.t === 'pick')); A(raw(S).hand.length === 6 && raw(S).hand[5].ret === true, 'the card taken gains Retain');
-	S = RL(['openingshot']); A(raw(S).hand.length === 6 && CARD.get(raw(S).hand[5].id).kind === 'attack' && me(S).hand[5].cost === 0, 'Opening Shot: a random Attack each turn, free this turn'); S = end(S); A(raw(S).hand.length === 6, 'and each turn');
+	S = RL(['openingshot']); A(raw(S).hand.length === 6 && CARD.get(raw(S).hand[5].id).kind === 'attack' && me(S).hand[5].cost === 0, 'Opening Shot: a random Attack each turn, free on the first turn'); S = end(S); A(raw(S).hand.length === 6 && raw(S).hand[5].cc == null, 'and one each turn after, at its own cost');
 	S = RL(['gemcutter'], [], { foeCard: 't:foehit' }); A(me(S).block === 20, 'Gem Cutter: 20 Block at the start of the combat'); S = end(S); A(me(S).block === 10, 'and the Block is kept at the start of the 2nd turn (20, a hit of 10)'); S = end(S); A(me(S).block === 0, 'not at the 3rd');
 	S = RL(['steadyhands'], ['t:draw']); A(me(S).hand.length === 7, 'Steady Hands: 2 more cards each turn'); S = PL(S, 't:draw'); A(me(S).hand.length === 6, 'and no card drawn during the turn');
 	S = RL(['rubbermarbles'], [], {}, 't:zero'); for (let i = 0; i < 3; i++) S = PL(S, 't:zero'); A(me(S).hand.length === 2, 'Rubber Marbles: 3 cards played are 3 cards played'); S = PL(S, 't:zero'); A(me(S).hand.length === 2, 'the 4th draws a card');
@@ -309,7 +309,7 @@ const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, fille
 	S = RL(['coconutcharm'], ['t:block', 't:block'], {}, 't:block'); S = PL(S, 't:block'); S = PL(S, 't:block'); A(me(S).block === 15, 'Coconut Charm: the Block of a card is doubled (5 becomes 10), and not the next (5)'); S = end(S); S = PL(S, 't:block'); S = end(S); S = PL(S, 't:block'); const cc = me(S).block; S = end(S); S = PL(S, 't:block'); A(cc === 5 && me(S).block === 10, 'it rests for 2 turns, then doubles again', [cc, me(S).block]);
 	S = RL(['evenmoney'], ['t:two']); A(me(end(S)).energy === 5, 'Even Money: energy left at the end of the turn gives 2 more next turn'); S = RL(['evenmoney'], ['t:three']); S = PL(S, 't:three'); A(me(end(S)).energy === 3, 'none left: none more');
 	S = RL(['lastlight']); A(inHand(S, /^tr-lightspark$/) === 1, 'Last Light: a Light Spark in the hand at the start of the combat');
-	S = RL(['olivecharm']); A(me(S).block === 7 && me(end(S)).block === 7, 'Olive Charm: 7 Block at the start of each turn');
+	S = RL(['olivecharm']); A(me(S).block === 4 && me(end(S)).block === 4, 'Olive Charm: 4 Block at the start of each turn');
 	S = RL(['boxcars'], ['t:block', 't:block']); S = PL(S, 't:block'); S = PL(S, 't:block'); A(me(S).block === 15, 'Boxcars: the first card of the combat happens twice (5 and 5), the second once');
 	S = RL(['dynamite']); A(S.pending && S.pending.kind === 'choose' && me(S).conds.strength === 1, 'Dynamite: 1 Strength at the start of the turn, and it asks which card to Exhaust'); S = pickK(S); A(raw(S).exhaust.length === 1 && raw(S).hand.length === 4, 'the card is Exhausted');
 	S = RL(['coppertop']); A(me(S).energy === 7 && me(end(S)).energy === 3, 'Copper Top: 4 more energy on the first turn');
