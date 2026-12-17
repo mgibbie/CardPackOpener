@@ -39,9 +39,9 @@ const count = (a, f) => a.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) 
 // ================================================================= the card checklist
 const MAP = read('spire2_map.json'), FIRST = read('spire_map.json');
 /** The sets that are finished: none of their rows may be unanswered. (A batch adds its set here.) */
-const DONE = ['red', 'green'];
+const DONE = ['red', 'green', 'blue'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 309;
+const TODO_AT_MOST = 264;
 A(MAP.length === 595 && same(count(MAP, (r) => r[0]), { red: 90, green: 91, blue: 91, regent: 91, necro: 91, colorless: 65, event: 28, token: 14, quest: 4, status: 12, curse: 18 }), 'the checklist has a row for each of that game\'s 595 cards: 90 or 91 for each of its five characters, 65 colorless, 28 from events, 14 made by other cards, 4 quests, 12 status cards, 18 curses', count(MAP, (r) => r[0]));
 A(MAP.every((r) => r.length === 9 && typeof r[1] === 'string' && r[1].length > 1 && 'ASPCTQ'.includes(r[2]) && (Number.isInteger(r[3]) || r[3] === 'X' || r[3] === '-') && 'BCURNEKQS'.includes(r[4]) && r[5].length > 5 && typeof r[6] === 'string' && (r[7] === null || /^(move|card):[a-z0-9-]+$/.test(r[7])) && (r[8] === '' || r[8] === 'first')), 'every row is [set, name, kind, cost, rarity, what it does, what it does upgraded, answer, how]', MAP.filter((r) => r.length !== 9 || r[5].length <= 5).map((r) => r[1]).slice(0, 5));
 A(new Set(MAP.map((r) => r[0] + ':' + norm(r[1]))).size === MAP.length, 'no card is listed twice in a set');
@@ -84,7 +84,7 @@ const USED = [...MOVE_CARDS, ...SPIRE_CARDS, ...KEY.values(), ...ITEM.values(), 
 const usedNames = new Set(USED.map(norm2)), usedWords = new Set(USED.flatMap((n) => n.toLowerCase().split(/[^a-z]+/)).filter((w) => w.length >= 4));
 const pocketAttack = new Set(POCKET.filter((c) => c.kind === 'pokemon').flatMap((c) => (c.attacks || []).map((a) => norm2(a.name))));
 const ids = new Set([...MOVE_CARDS, ...SPIRE_CARDS].map((c) => c.id));
-A(SPIRE2_CARDS.length === 94 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
+A(SPIRE2_CARDS.length === 138 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
 const badName = SPIRE2_CARDS.filter((c) => !TACTICA.has(norm2(c.name)) && !c.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length >= 4 && usedWords.has(w)));
 A(badName.length === 0, 'every name is a Poketactica item\'s, or a variation on a name already used (it shares a word with one)', badName.map((c) => c.name));
 A(SPIRE2_CARDS.every((c) => !pocketAttack.has(norm2(c.name))), 'none is the name of a Pocket Enhanced attack (owner: "those will eventually become real moves")', SPIRE2_CARDS.filter((c) => pocketAttack.has(norm2(c.name))).map((c) => c.name));
@@ -399,6 +399,144 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	A(S.reward.choices === c0 + 1, 'Hunter\'s Fang: a knock-out adds 1 card to choose from after the combat');
 	S = withHand(['sx-quellingblow']); const [d3, S3] = dealt(S, 'sx-quellingblow');
 	A(d3 === Math.floor(11 * 1.5) && foe(S3).conds.weak === 3 && CARD.get('sx-quellingblow').innate, 'Quelling Blow: innate, 11 damage (a Fighting attack: 16 on a Normal-type), 3 Weak');
+}
+
+// ================================================================= batch 3 (rules 19): the third character's 44, and the Steel charge
+{
+	const B3 = SPIRE2_CARDS.filter((c) => c.since === 19), b3 = new Set(B3.flatMap((c) => [c.id, c.id + '+']));
+	A(B3.length === 44 && B3.filter((c) => c.r === 'S').map((c) => c.id).join() === 'tr-charcoalchip', 'batch 3 is 44 cards: 43 answers and the Charcoal Chip another card makes');
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules18_records.json'), 'utf8'));
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 18 && same(digest(o.R), r.end) && !o.R.team.some((m) => m.deck.some((id) => b3.has(id)))); });
+	A(Run.RUN_REV >= 19 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 18) && bad.length === 0, 'the eight runs recorded under rules 18 play to the very same end, and hold no card of batch 3', bad.map((r) => r.seed));
+	A(cardPool({ rules: 18 }).every((id) => !b3.has(id)) && cardPool({ rules: 19 }).some((id) => b3.has(id)), 'a "random card" in a fight of rules 18 is never one of batch 3');
+	// (a random charge in a fight of older rules is never Steel)
+	TC('t:rand', { fx: [{ op: 'channel', type: 'random', n: 1 }] });
+	const kinds = (rules) => { const got = new Set(); for (let seed = 1; seed <= 60; seed++) { let Q = fight(Array(10).fill('t:rand'), { seed, rules }); for (let i = 0; i < 3; i++) Q = act(Q, legal(Q).find((a) => a.t === 'play')); for (const ch of me(Q).charges) got.add(ch.t); } return [...got].sort().join(); };
+	A(kinds(18) === 'Dark,Electric,Ice,Psychic' && kinds(19) === 'Dark,Electric,Ice,Psychic,Steel', 'a random charge may be Steel from rules 19 on, and never before', [kinds(18), kinds(19)]);
+}
+// ---- the Steel charge
+{
+	TC('t:steel', { fx: [{ op: 'channel', type: 'Steel', n: 1 }] }); TC('t:ice', { fx: [{ op: 'channel', type: 'Ice', n: 1 }] }); TC('t:elec', { fx: [{ op: 'channel', type: 'Electric', n: 1 }] }); TC('t:burst', { fx: [{ op: 'evoke', n: 1 }] });
+	TC('t:daze', { fx: [{ op: 'addCard', id: 'st-daze', to: 'discard' }] });
+	let S = withHand(['t:steel', 't:burst'], 't:zero', { foes: 2 }); S = PL(S, 't:steel');
+	A(me(S).charges.length === 1 && me(S).charges[0].t === 'Steel' && me(S).charges[0].v === 4, 'a Steel charge is held, counting 4');
+	let E = end(S);
+	A(foe(E, 0).hp === 296 && foe(E, 1).hp === 296 && me(E).charges[0].v === 3, 'at the end of your turn it deals its count (4) to ALL enemies, and wears down by 1');
+	S = PL(S, 't:burst');
+	A(foe(S, 0).hp === 292 && foe(S, 1).hp === 292 && me(S).charges.length === 0, 'burst, it deals 8 to ALL enemies');
+}
+// ---- Trainer cards
+{
+	let S = withHand(['tr-leftoverclay']); S = PL(S, 'tr-leftoverclay');
+	A(me(S).block === 6 && raw(S).discard.some((x) => x.id === 'st-daze'), 'Leftover Clay: 6 Block, and a Daze in your discard pile');
+	S = withHand(['tr-electrickit', 't:elec', 't:burst']); S = PL(S, 'tr-electrickit'); S = PL(S, 't:elec'); S = PL(S, 't:burst');
+	A(foe(S).hp === 300 - 10 && !raw(end(S)).c.surge && raw(S).exhaust.some((x) => /electrickit/.test(x.id)), 'Electric Kit: 2 Surge until the end of your turn (an Electric charge bursts for 10, not 8), Exhaust', foe(S).hp);
+	S = withHand(['tr-metallacquer']); S = PL(S, 'tr-metallacquer'); S = end(S);
+	A(me(S).charges.length === 1 && me(S).charges[0].t === 'Electric', 'Metal Lacquer: 4 Block, and an Electric charge at the start of your next turn');
+	S = end(S); S = end(S);
+	A(raw(S).ctr.chElectric === 2, 'and of the turn after that; then no more', raw(S).ctr.chElectric);
+	S = withHand(['tr-upgradekit', 'st-daze', 'st-bruise', 't:block']); S = PL(S, 'tr-upgradekit');
+	A(me(S).block === 6 && inHand(S, /^tr-charcoalchip$/) === 2 && inHand(S, /t:block/) === 1, 'Upgrade Kit: 6 Block, and every status card in your hand becomes a Charcoal Chip');
+	{ const e = me(S).energy; S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'tr-charcoalchip')); A(me(S).energy === e + 1 && raw(S).exhaust.some((x) => x.id === 'tr-charcoalchip'), 'a Charcoal Chip gives 1 energy and is Exhausted'); }
+	S = withHand(['tr-lumbead'], 't:zero', { mine: 2 }); const e2 = [me(S, 0).energy, me(S, 1).energy]; S = PL(S, 'tr-lumbead');
+	A(me(S, 0).energy === e2[0] - 1 + 2 && me(S, 1).energy === e2[1] + 2, 'Lum Bead: each of your Pokemon gains 2 energy');
+	S = withHand(['tr-persimbead']); S = PL(S, 'tr-persimbead');
+	A(me(S).block === 13 && raw(S).discard.filter((x) => x.id === 'st-bruise').length === 2, 'Persim Bead: 13 Block and 2 Bruises');
+	S = withHand(['tr-nevermeltresin']); S = PL(S, 'tr-nevermeltresin');
+	A(me(S).block === 5 && me(S).charges[0].t === 'Steel', 'Never-Melt Resin: 5 Block and a Steel charge');
+	S = withHand(['tr-icepaint'], 't:zero', { mine: 2 }); S = PL(S, 'tr-icepaint');
+	A(me(S).charges.filter((ch) => ch.t === 'Ice').length === 2, 'Ice Paint: 2 Ice charges');
+	S = end(S);
+	A(me(S, 1).block === 0 && raw(S, 0).c.iceShare == null, '(Block is gone at the start of the next turn, and the sharing with it)');
+	S = withHand(['tr-icepaint', 't:burst', 't:energy'], 't:zero', { mine: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-icepaint'); S = PL(S, 't:burst');
+	A(me(S, 0).block === 5 && me(S, 1).block === 5, 'this turn the Block an Ice charge gives goes to your other Pokemon too (a burst: 5 and 5)');
+	S = withHand(['tr-dawnpaint'], 't:zero', { mine: 2 }); S = PL(S, 'tr-dawnpaint', me(S, 1).uid);
+	A(me(S, 1).charges.length === 1 && me(S, 1).charges[0].t === 'Psychic' && me(S, 0).charges.length === 0, 'Dawn Paint: another of your Pokemon Channels a Psychic charge');
+	S = withHand(['tr-chestobead', 't:block'], 't:zero', { fill: 0 }); S = PL(S, 'tr-chestobead'); S = end(S);
+	A(raw(S).exhaust.some((x) => /t:block/.test(x.id)) && me(S).energy === 5, 'Chesto Bead: a card Exhausted, and 2 more energy next turn');
+	S = withHand(['tr-deepseadecal']); S = PL(S, 'tr-deepseadecal');
+	A(me(S).block === 11 && me(S).charges[0].t === 'Dark', 'Deep Sea Decal: 11 Block and a Dark charge');
+	S = withHand(['t:ice', 't:elec', 't:elec', 'tr-choiceribbon']); S = PL(S, 't:ice'); S = PL(S, 't:elec'); S = PL(S, 't:elec'); S = PL(S, 'tr-choiceribbon');
+	A(raw(S).c.surge === 2 && !raw(end(S)).c.surge, 'Choice Ribbon: 1 Surge for the turn for each different kind of charge held (2 kinds: 2)');
+	TC('t:pow', { kind: 'power', fx: [{ op: 'gain', cond: 'strength', n: 1 }] });
+	S = withHand(['tr-plushamethyst', 't:energy'], 't:zero', { mine: 2 }); S = PL(S, 'tr-plushamethyst', me(S, 1).uid);
+	{ const mate = raw(S, 1); mate.hand.push({ k: 9003, id: 't:pow' }); S = act(S, legal(S).find((x) => x.t === 'play' && x.u === mate.uid && S.units.find((u) => u.uid === x.u).hand[x.h].id === 't:pow')); A(me(S, 1).conds.strength === 1 && me(S, 0).conds.strength === 1 && raw(S, 1).c.mimic === 1, 'Plush Amethyst: the next Powers a team-mate plays, this Pokemon plays too (1 of 2 used)'); }
+	S = withHand(['tr-plushtopaz']); const sl = me(S).slots, hn = me(S).hand.length; S = PL(S, 'tr-plushtopaz');
+	{ const x = raw(S).discard.find((y) => /plushtopaz/.test(y.id)); A(me(S).slots === sl + 1 && me(S).hand.length === hn && x.less === -1, 'Plush Topaz: 1 more charge can be held, a card is drawn, and it costs 1 more for the rest of the combat'); }
+	S = withHand(['tr-rarepolish']); const e3 = me(S).energy; S = PL(S, 'tr-rarepolish'); A(me(S).energy === e3 + 4, 'Rare Polish: 4 energy');
+	S = withHand(['t:elec', 't:elec', 'tr-plushsapphire', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 't:elec'); S = PL(S, 't:elec'); S = PL(S, 'tr-plushsapphire');
+	A(raw(S).ctr.chElectric === 4, 'Plush Sapphire: an Electric charge for each one Channeled this combat (2: 2 more)');
+	S = withHand(['t:ice', 't:elec', 'tr-masterpieceminicup']); S = PL(S, 't:ice'); S = PL(S, 't:elec'); S = PL(S, 'tr-masterpieceminicup');
+	A(foe(S).hp === 300 - 32 && me(S).charges.length === 1 && me(S).charges[0].t === 'Ice', 'Masterpiece Mini Cup: your last charge bursts 4 times (Electric: 32), the others stay');
+}
+// ---- Powers
+{
+	let S = withHand(['tr-lifemarble']); const sl = me(S).slots; S = PL(S, 'tr-lifemarble');
+	A(me(S).slots === sl - 1 && me(S).conds.strength === 2 && me(S).conds.dexterity === 2, 'Life Marble: 1 charge less can be held; 2 Strength and 2 Dexterity');
+	S = withHand(['tr-leafpaint', 't:hit', 't:hit', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-leafpaint'); S = PL(S, 't:hit', foe(S).uid);
+	A(inHand(S, /t:hit/) === 2, 'Leaf Paint: the first 0-cost Attack of the turn returns to your hand');
+	S = PL(S, 't:hit', foe(S).uid); A(inHand(S, /t:hit/) === 1, 'the second does not');
+	S = withHand(['tr-aspearbead', 't:ice'], 't:zero', { foes: 2 }); S = PL(S, 'tr-aspearbead'); let N = end(S);
+	A(foe(N, 0).hp === 300, 'Aspear Bead does nothing with no Ice charge held');
+	S = PL(S, 't:ice'); N = end(S);
+	A(foe(N, 0).hp === 294 && foe(N, 1).hp === 294, 'with one, it deals 6 to ALL enemies at the end of your turn');
+	S = fight(['h:ob', 't:energy', ...Array(4).fill('st-bruise'), ...Array(6).fill('t:zero')], { seed: 2 }); CARD.set('h:ob', { ...CARD.get('tr-oranbead'), id: 'h:ob', innate: true, cost: 0 });
+	S = fight(['h:ob', ...Array(5).fill('st-bruise'), ...Array(8).fill('t:zero')], { seed: 2 });
+	{ S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'h:ob')); S = end(S); const n = me(S).hand.length, st = raw(S).hand.filter((x) => x.id === 'st-bruise').length; A(st >= 1 ? n === 7 : n === 5, 'Oran Bead: the first status card drawn each turn draws 2 more (a hand of 7), once a turn', [n, st]); }
+	S = withHand(['tr-cheribead', 't:daze', 't:daze', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-cheribead'); S = PL(S, 't:daze');
+	A(foe(S, 0).hp === 295 && foe(S, 1).hp === 295, 'Cheri Bead: a status card made deals 5 damage to ALL enemies');
+	S = withHand(['tr-pechabead', 't:pow', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-pechabead'); const e4 = me(S).energy; S = PL(S, 't:pow');
+	A(me(S).energy === e4 + 1, 'Pecha Bead: a Power played gives 1 energy');
+	S = withHand(['tr-rawstbead', 't:elec', 't:burst', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-rawstbead'); S = PL(S, 't:elec'); S = PL(S, 't:burst');
+	A(foe(S).hp === 300 - 8 - 8, 'Rawst Bead: an Electric charge that bursts deals 8 more to a random enemy');
+	S = withHand(['tr-plushgarnet', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-plushgarnet');
+	A(me(S).charges.filter((ch) => ch.t === 'Dark').length === 2, 'Plush Garnet: 2 Dark charges');
+	S = end(S); A(me(S).charges.length === 1 && foe(S).hp < 300, 'and at the end of your turn your first charge bursts');
+	S = withHand(['tr-whitemoss', 't:ice', 't:elec', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-whitemoss'); S = PL(S, 't:ice'); S = PL(S, 't:elec'); S = end(S);
+	A(me(S).block === 4, 'White Moss: at the start of your turn, 2 Block for each different kind of charge held (2 kinds: 4)', me(S).block);
+	S = withHand(['tr-galaricagarland', 't:hit', 't:energy'], 't:zero', { mine: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-galaricagarland');
+	A(dealt(S, 't:hit')[0] === 9, 'Galarica Garland: a 0-cost Attack deals 3 more (6 becomes 9)');
+	{ const mate = raw(S, 1); mate.hand.push({ k: 9004, id: 't:hit' }); const hp = foe(S).hp; const Q = act(S, legal(S).find((x) => x.t === 'play' && x.u === mate.uid && S.units.find((u) => u.uid === x.u).hand[x.h].id === 't:hit')); A(hp - foe(Q).hp === 9, 'and so does a team-mate\'s'); }
+	S = withHand(['tr-plushemerald']); S = PL(S, 'tr-plushemerald'); S = end(S);
+	A(me(S).charges.length === 1 && me(S).charges[0].t === 'Steel', 'Plush Emerald: a Steel charge at the start of your turn');
+	S = withHand(['tr-crackedminipot', 't:daze', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-crackedminipot'); S = PL(S, 't:daze');
+	A(me(S).charges.length === 1, 'Cracked Mini Pot: a status card made Channels a random charge');
+}
+// ---- attacks
+{
+	let S = withHand(['sx-focusedslash']); const [d1, S1] = dealt(S, 'sx-focusedslash');
+	A(d1 === 9 && raw(S1).c.surge === 1 && !raw(end(S1)).c.surge, 'Focused Slash: 9 damage, 1 Surge for the turn');
+	S = withHand(['sx-sludgeflurry']); const [d2, S2] = dealt(S, 'sx-sludgeflurry');
+	A(d2 === 12 && raw(S2).discard.some((x) => x.id === 'st-goo'), 'Sludge Flurry: 4 damage 3 times, and a Goo in your discard pile');
+	S = withHand(['sx-momentumtackle']); const [d3, S3] = dealt(S, 'sx-momentumtackle');
+	{ const x = raw(S3).discard.find((y) => /momentumtackle/.test(y.id)); A(d3 === 11 && x.zero === true, 'Momentum Tackle: 11 damage, and it costs 0 for the rest of the combat'); }
+	S = fight(['h:wu', ...Array(9).fill('t:hit')]); CARD.set('h:wu', { ...CARD.get('sx-wilduproar'), id: 'h:wu', innate: true });
+	S = fight(['h:wu', ...Array(9).fill('t:hit')]);
+	{ const hp = foe(S).hp; S = act(S, legal(S).find((a) => a.t === 'play' && me(S).hand[a.h].id === 'h:wu')); A(hp - foe(S).hp === 12 + 6, 'Wild Uproar: 6 damage twice, then a random Attack from your deck is played (6 more)', hp - foe(S).hp); }
+	S = withHand(['sx-nullpulse']); const [d4, S4] = dealt(S, 'sx-nullpulse');
+	A(d4 === 10 && foe(S4).conds.weak === 1 && me(S4).charges[0].t === 'Dark', 'Null Pulse: 10 damage, 1 Weak, a Dark charge');
+	S = withHand(['sx-refractingbeam']); const [d5, S5] = dealt(S, 'sx-refractingbeam');
+	A(d5 === 20 && me(S5).charges.filter((ch) => ch.t === 'Steel').length === 2, 'Refracting Beam: 10 damage twice, 2 Steel charges');
+	S = withHand(['sx-pistonpunch', 't:daze', 't:daze']); A(costIn(S, 'sx-pistonpunch') === 2, 'Piston Punch costs 2');
+	S = PL(S, 't:daze'); S = PL(S, 't:daze');
+	A(costIn(S, 'sx-pistonpunch') === 0, 'and 1 less for each status card made since it was last played');
+	{ const hn = me(S).hand.length; const [d, Q] = dealt(S, 'sx-pistonpunch'); const x = raw(Q).discard.find((y) => /pistonpunch/.test(y.id)); A(d === 13 && me(Q).hand.length === hn && !x.sl, 'it deals 13, draws a card, and costs 2 again'); }
+	CARD.set('t:pow2', { ...CARD.get('t:pow'), id: 't:pow2', cost: 2 });
+	S = withHand(['sx-catalystclaw', 't:pow2']); S = PL(S, 'sx-catalystclaw', foe(S).uid);
+	A(foe(S).hp === 286 && costIn(S, 't:pow2') === 0, 'Catalyst Claw: 14 damage, and your next Power this turn costs 0');
+	S = withHand(['t:elec', 't:elec', 'sx-coilspark']); S = PL(S, 't:elec'); S = PL(S, 't:elec');
+	A(dealt(S, 'sx-coilspark')[0] === 3 + 3 + 3, 'Coil Spark: 3 damage, and each Electric charge held acts against the target (2: 3 and 3)');
+	S = withHand(['sx-adaptiveslash']); const [d6, S6] = dealt(S, 'sx-adaptiveslash');
+	{ const copies = raw(S6).discard.filter((y) => /adaptiveslash/.test(y.id)); A(d6 === 18 && copies.length === 2 && copies.filter((y) => y.zero).length === 1, 'Adaptive Slash: 18 damage, and a copy that costs 0 goes to your discard pile'); }
+	S = withHand(['sx-scrapcannon', 'st-bruise', 'st-daze', 't:daze']); S = PL(S, 't:daze'); const hpC = foe(S).hp; S = PL(S, 'sx-scrapcannon');
+	A(hpC - foe(S).hp === 24 && raw(S).exhaust.filter((x) => /st-/.test(x.id)).length === 3, 'Scrap Cannon: every status card you have is Exhausted (hand and discard pile: 3), 8 damage for each');
+	S = withHand(['t:foehit', 'sx-spiraldrill', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 't:foehit', foe(S).uid); const hpD = foe(S).hp;
+	A(dealt(S, 'sx-spiraldrill')[0] === 3 * CARD.get('t:foehit').cost && hpD === 290, 'Spiral Drill: 3 damage for each energy spent on other cards this turn');
+	S = withHand(['sx-frostlance']); const [d7, S7] = dealt(S, 'sx-frostlance');
+	A(d7 === 19 && me(S7).charges.filter((ch) => ch.t === 'Ice').length === 3, 'Frost Lance: 19 damage, 3 Ice charges');
+	S = withHand(['t:elec', 't:ice', 'sx-shatteringwave'], 't:zero', { foes: 1 }); S = PL(S, 't:elec'); S = PL(S, 't:ice'); S = PL(S, 'sx-shatteringwave');
+	A(foe(S).hp === 300 - 7 - 16 && me(S).block === 10 && me(S).charges.length === 0 && raw(S).exhaust.some((x) => /shatteringwave/.test(x.id)), 'Shattering Wave: 7 to ALL enemies, then every charge bursts twice (Electric 16, Ice 10 Block), Exhaust', [foe(S).hp, me(S).block]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

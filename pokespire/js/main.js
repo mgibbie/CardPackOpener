@@ -1096,7 +1096,7 @@ function combatScreen(main, v, L) {
 		const conds = Object.entries(u.conds || {}).filter(([, n]) => n).map(([k, n]) => `<span class="ps-cond c-${esc(k)}" title="${esc(COND_NAME(k))}">${esc(COND_NAME(k))} ${n}</span>`).join('')
 			// (S4: the stance it is in, and the charges it holds: one square a slot, a Dark one showing what it has stored)
 			+ (u.stance ? `<span class="ps-stance s-${esc(u.stance)}">${esc(COND_NAME(u.stance))}</span>` : '')
-			+ ((u.charges || []).length ? `<span class="ps-charges" title="Charges">${u.charges.map((ch) => `<i class="ps-charge c-${esc(String(ch.t).toLowerCase())}" title="${esc(ch.t)} charge">${ch.t === 'Dark' ? ch.v : ''}</i>`).join('')}${'<i class="ps-charge empty"></i>'.repeat(Math.max(0, (u.slots || 0) - u.charges.length))}</span>` : '');
+			+ ((u.charges || []).length ? `<span class="ps-charges" title="Charges">${u.charges.map((ch) => `<i class="ps-charge c-${esc(String(ch.t).toLowerCase())}" title="${esc(ch.t)} charge">${ch.t === 'Dark' || ch.t === 'Steel' ? ch.v : ''}</i>`).join('')}${'<i class="ps-charge empty"></i>'.repeat(Math.max(0, (u.slots || 0) - u.charges.length))}</span>` : '');
 		let intent = '';
 		if (u.side === 'foe' && u.intent && !u.fainted) {
 			const it = u.intent, tgt = C.units.find((x) => x.uid === it.target);
