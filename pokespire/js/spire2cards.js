@@ -480,5 +480,20 @@ export const SPIRE2_CARDS = [
 		QU('hiddenmap', 'Hidden Map', 'Unplayable. At the start of the next chapter, it turns into 600 Poké Dollars.', { quest: { on: 'act', money: 600 } }),
 	].map((c) => ({ ...c, since: 22 })),
 ];
+/** ENEMY CARDS (owner, 2026-12-17: the status cards nothing gave out are given by "elites and Gym Leaders only"). From rules 27 an
+ *  elite's leader holds one of these and a Gym Leader two (run.js startCombat). Never offered, never in a "random card". */
+const F = (id, name, text, fx, o = {}) => ({ id: 'fo-' + id, name, type: 'Normal', kind: 'skill', cost: 1, target: 'enemy', fx, cat: 'Status', tags: [], text, set: 'spire', r: 'S', from: 'spire2', since: 27, foeOnly: true, ...o });
+const give = (id, to = 'discard', n = 1) => ({ op: 'addCard', id, n, to, who: 'target' });
+export const FOE_CARDS = [
+	F('rockfall', 'Rock Fall', 'Add a Crumbling Rock to an enemy\'s discard pile.', [give('st-crumblingrock')]),
+	F('mindfog', 'Mind Fog', 'Add a Mind Haze to an enemy\'s draw pile.', [give('st-mindhaze', 'draw')]),
+	F('bigyawn', 'Big Yawn', 'Add a Slacking Yawn to an enemy\'s draw pile.', [give('st-slackingyawn', 'draw')]),
+	F('leechingdrain', 'Leeching Drain', 'Add a Wasting Drain to an enemy\'s draw pile.', [give('st-wastingdrain', 'draw')]),
+	F('beckoningcall', 'Beckoning Call', 'Add a Beckoning Shadow to an enemy\'s draw pile.', [give('st-beckoningshadow', 'draw')]),
+	F('sporeburst', 'Spore Burst', 'Add 2 Spore Infections to an enemy\'s discard pile.', [give('st-sporeinfection', 'discard', 2)]),
+	F('sludgetoss', 'Sludge Toss', 'Add a Toxic Sludge to an enemy\'s discard pile.', [give('st-toxicsludge')]),
+	F('witheringwind', 'Withering Wind', 'Add 2 Withering Leaves to an enemy\'s discard pile.', [give('st-witheringleaf', 'discard', 2)]),
+	F('sandpit', 'Sand Pit', 'Apply 5 Hex. Add a Sand Escape to an enemy\'s discard pile.', [{ op: 'hex', n: 5, to: 'target' }, give('st-sandescape')], { gymOnly: true }),
+];
 /** The Trainer cards and the new attacks a run may be offered (not the cards other cards make). */
 export const SPIRE2_OFFERED = SPIRE2_CARDS.filter((c) => c.r !== 'S');

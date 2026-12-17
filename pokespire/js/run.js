@@ -17,14 +17,14 @@ import { SPECIES } from './species.js';
 import { makeYou, makeFoe, moveWeights, hpFor, otherMoves, starterDeck } from './monsters.js';
 import { upKey, isUpKey } from './upgrades.js';
 import { SPIRE_OFFERED as SPIRE1_OFFERED, SPIRE_ODDS } from './spirecards.js';
-import { SPIRE2_OFFERED } from './spire2cards.js';
+import { SPIRE2_OFFERED, FOE_CARDS } from './spire2cards.js';
 /** Every card of the Spire sets a run may be offered, each from the rules its batch says (`since`). The first set first: a run of older rules is offered what it always was. */
 const SPIRE_OFFERED = [...SPIRE1_OFFERED, ...SPIRE2_OFFERED];
 import { ITEMS, itemOf } from './items.js';
 import { badgeOf, KEY_ITEMS, KEY, runFx, ALL_SPIRE_KEYS as SPIRE_KEYS, KEY_ODDS } from './relics.js';
 import { CAMPAIGNS, DEX, FORMS, STORY, BADGES } from './campaigns.js';
 
-export const RUN_REV = 26;   // (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
+export const RUN_REV = 27;   // (27: givers: elites and Gym Leaders hold a card that gives a status card; three events give the quest cards) (26: the second Spire set's key items, batch 4: the last 45 of that game's Ancients') (25: the second Spire set's key items, batch 3: 45 of that game's Ancients') (24: the second Spire set's key items, batch 2: the Mart's and the events') (23: the second Spire set's key items, batch 1: 55 of them, common to rare) (22: the second Spire set, batch 6: the cards of no character; status, curse and quest cards) (21: the second Spire set, batch 5: the fifth character's 89 cards; the Doll, Hex, Shades) (20: the second Spire set, batch 4: the fourth character's 89 cards; Stars folded into energy, the Sacred Blade) (19: the second Spire set, batch 3: the third character's 44 cards, and the Steel charge) (18: the second Spire set, batch 2: the second character's 43 cards, and Sly) (17: the second Spire set, batch 1: the first character's 50 cards, Plans/POKESPIRE_SPIRE2_PLAN.md) (16: S7, the 20 harder levels) (15: S7, the tuning) (14: the Spire relics of Marts and events: every relic is answered) (13: the boss Spire relics, one of three after each Gym) (12: the rare Spire relics) (11: the uncommon Spire relics) (10: the Spire relics are found, S6) (9: the fifth batch, and curses) (8: the fourth batch) (7: the third batch) (6: the Spire set's second batch is offered) 2: story campaigns; 3: enemy groups match your team (S2); 4: cards can be upgraded at a Pokemon Center (S3); 5: the Spire set is offered (S5)
 /** S5: a card that can't be taken out of a deck (some curses), and what losing a card costs (a curse that takes max HP with it). */
 const stuck = (R, id) => R.rev >= 9 && !!(CARD.get(id) || {}).stuck;
 function lostCard(R, m, id) { const c = CARD.get(id) || {}; if (R.rev >= 9 && c.onRemove && c.onRemove.maxHp) { m.maxHp = Math.max(1, m.maxHp + c.onRemove.maxHp); m.bonusHp = (m.bonusHp || 0) + c.onRemove.maxHp; m.hp = Math.min(m.hp, m.maxHp); say(R, `${m.name} lost ${-c.onRemove.maxHp} max HP with it.`); } }
@@ -418,6 +418,8 @@ function startCombat(R, type, level) {
 	const you = R.inCombat.map((i) => { const m = R.team[i]; return { ...makeYou(m.species, m.level, { deck: m.deck, hp: m.hp, maxHp: m.maxHp, ability: m.ability, item: m.item }), relics, ...(R.rev >= 7 && m.grown ? { grown: { ...m.grown } } : {}), ...(R.rev >= 11 && m.bottled ? { bottled: m.bottled.slice() } : {}) }; });
 	R.combat = newCombat({ seed: ri(R, 2 ** 31), kind: f.kind, you, foe: f.foes, rules: R.rev });
 	{ const T = tuneOf(R), n = T ? Math.round(T.str[0] + (T.str[1] - T.str[0]) * progress(R)) : 0; for (const u of R.combat.units) if (u.side === 'foe') { const s = n + levelStr(R, u.rank || 'normal'); if (s > 0) u.c.strength = (u.c.strength || 0) + s; } }
+	// (rules 27; owner, 2026-12-17: "Elites and Gym Leaders only": the leader of an elite fight holds 1 card that gives a status card, a Gym Leader 2)
+	if (R.rev >= 27 && (type === 'elite' || type === 'gym')) { const lead = R.combat.units.find((u) => u.side === 'foe'), pool = FOE_CARDS.filter((c) => type === 'gym' || !c.gymOnly); if (lead) for (let i = 0; i < (type === 'gym' ? 2 : 1); i++) lead.draw.splice(ri(R, lead.draw.length + 1), 0, { k: ++R.combat.k, id: pick(R, pool).id }); }
 	if (R.rev >= 14 && R.weakFoes > 0) { R.weakFoes--; for (const u of R.combat.units) if (u.side === 'foe') u.hp = 1; }   // (S6)
 	R.fight = { type, kind: f.kind, who: f.who || null, foes: f.foes.map((u) => ({ species: u.species, level: u.level })) };
 	R.phase = 'combat';
@@ -617,6 +619,18 @@ export const EVENTS = {
 	ambush: { text: 'Something rustles in the long grass.' },
 	lostitem: { text: 'A trainer ahead dropped something and hasn\'t noticed.' },
 	rarecandy: { text: 'A Rare Candy lies on the path.' },
+	// (rules 27: the quest cards of the second Spire set have their givers)
+	nest: { text: 'A nest by the road, with one warm egg in it and no bird in sight.', since: 27 },
+	oldmap: { text: 'A torn map is nailed to a signpost. Something is marked on the next region.', since: 27 },
+	lantern: { text: 'A lantern burns on a stone, with nobody near. It is warm, and it does not go out.', since: 27 },
+	divining: { text: 'An old man with a forked stick says there is treasure about, if one keeps looking.', since: 27 },
+};
+/** Rules 27: the events that give a quest card: [the card, what the choice says of it]. */
+const QUEST_EVENT = {
+	nest: ['qu-flyingegg', 'it can\'t be played; at your next rest it hatches into Swooping Dive'],
+	oldmap: ['qu-hiddenmap', 'it can\'t be played; at the next chapter it is 600 Poké Dollars'],
+	lantern: ['qu-lanternlight', 'it can\'t be played; at the next chapter it is a key item'],
+	divining: ['qu-hiddentreasure', 'it can\'t be played; after 5 more events it is a Lucky Bounty'],
 };
 function makeEvent(R) {
 	const id = pick(R, Object.keys(EVENTS).sort().filter((e) => (EVENTS[e].since || 0) <= R.rev && !(e === 'stranger' && !eventKeys(R).length) && !(R.rev >= 10 && e === 'ambush' && fx(R, 'noAmbush'))));
@@ -646,6 +660,7 @@ function makeEvent(R) {
 	} else if (id === 'rarecandy') {
 		for (const [m, i] of team) opts.push({ label: `Give it to ${m.name} (+1 level)`, do: 'levels', m: i, n: 1 });
 	}
+	if (QUEST_EVENT[id]) { const [m, i] = pick(R, team) || [R.team[0], 0], [card, what] = QUEST_EVENT[id]; opts.push({ label: `${m.name} takes it: ${CARD.get(card).name} (${what})`, do: 'learn', m: i, card }); }
 	opts.push({ label: 'Leave', do: 'leave' });
 	return { event: id, text: EVENTS[id].text, options: opts };
 }

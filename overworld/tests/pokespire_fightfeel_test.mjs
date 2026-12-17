@@ -61,6 +61,8 @@ const fight = (page, type) => page.evaluate(async (type) => {
 	R.phase = 'map'; R.pending = null;
 	for (const m of R.team) m.hp = m.maxHp;
 	E.arriveForTest(R, node(type));
+	// (rules 27: an elite's or a Gym Leader's card that gives a status card is taken out: these checks are about how a fight looks, and count energy and cards)
+	if (R.combat) for (const u of R.combat.units) if (u.side === 'foe') for (const p of ['draw', 'hand', 'discard']) u[p] = u[p].filter((x) => !/^fo-/.test(x.id));
 	P.refresh();
 	await wait(300);
 	return { team: R.team.length, phase: R.phase, foes: R.combat ? R.combat.units.filter((u) => u.side === 'foe').length : 0 };

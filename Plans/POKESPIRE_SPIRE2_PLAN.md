@@ -344,3 +344,20 @@ a fight to check it does what its words say.
     does), and 3 of the 4 quest cards (its events give them). 2 of the 8 new curses come only from what gives a
     random curse.
   - Nothing here is tuned, and nobody has played with any of the second set.
+
+## After the lists: the owner's three answers (2026-12-17)
+Asked once every row was answered: (1) the status cards with no giver: **"Elites and Gym Leaders only"**; (2) the key
+items that choose at random: **"Build a chooser"**; (3) tuning: **"Simulate, then show me a list"** (nothing changes
+until the owner picks).
+
+### Givers (2026-12-17). Rules 27.
+- **Status cards:** 9 enemy cards (`FOE_CARDS` in spire2cards.js, ids `fo-…`), one for each status card that had no
+  giver. From rules 27 the leader of an elite fight holds 1 of them and a Gym Leader 2 (run.js startCombat). Ordinary
+  fights are as they were, and so are the Elite Four and the Champion (the owner's words name elites and Gym Leaders).
+  One of the nine (Sand Pit: 5 Hex on you, and the Sand Escape that takes Hex off) is a Gym Leader's only.
+- **Quest cards:** four new events (nest, oldmap, lantern, divining), each offering its quest card to a Pokemon, or to
+  leave it. All 4 quest cards, all 10 status cards and the made card now have a giver.
+- **Rules 27.** Eight runs recorded under rules 26 play to the same end.
+- Test: `pokespire_spire2_givers_test.mjs` (11 checks; it plays runs of rules 26 and 27 and counts who holds what).
+- **Weak:** an enemy plays about one card of its deck a turn, so a status card arrives every few turns of an elite or
+  Gym fight: mild. Not tuned.

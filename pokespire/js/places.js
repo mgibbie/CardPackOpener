@@ -16,7 +16,7 @@ export const PLACE_FPS = 4;
 export const NEAR = 2;
 const nearBit = (b, k, ox = 0, oy = 0) => ({ ...b, x: ox + (b.x - ox) * k, y: oy + (b.y - oy) * k, ...(b.w != null ? { w: b.w * k } : {}), ...(b.h != null ? { h: b.h * k } : {}), ...(b.r != null ? { r: b.r * k } : {}), k });
 export const ROOMS = Object.freeze(['center', 'mart']);
-export const EVENT_PROPS = Object.freeze(['tutor', 'daycare', 'berrytree', 'hotspring', 'ambush', 'lostitem', 'rarecandy', 'stranger']);
+export const EVENT_PROPS = Object.freeze(['tutor', 'daycare', 'berrytree', 'hotspring', 'ambush', 'lostitem', 'rarecandy', 'stranger', 'nest', 'oldmap', 'lantern', 'divining']);
 
 function rngOf(seed) {
 	let a = 2166136261 >>> 0;
@@ -198,6 +198,34 @@ const PROP = {
 		add(x - 5, y - 9, 11, 9, '#6aa8f0'); add(x - 5, y - 9, 11, 2, '#a8d0fa'); add(x - 5, y - 2, 11, 2, '#4a84cc'); add(x - 3, y - 7, 3, 2, '#ffffff');
 		add(x - 9, y - 8, 4, 7, '#f4f4f4'); add(x - 10, y - 9, 2, 3, '#d8e4f0'); add(x - 10, y - 3, 2, 3, '#d8e4f0'); add(x + 6, y - 8, 4, 7, '#f4f4f4'); add(x + 9, y - 9, 2, 3, '#d8e4f0'); add(x + 9, y - 3, 2, 3, '#d8e4f0');
 		life.push({ kind: 'spark', x: x + 8, y: y - 15, ph: 0, per: 12 }, { kind: 'spark', x: x - 11, y: y - 13, ph: 6, per: 12 });
+	},
+	// (rules 27: the four events that give a quest card)
+	nest(add, life, x, y) {
+		add(x - 16, y + 1, 34, 3, 'rgba(0, 0, 0, .22)');
+		add(x - 15, y - 6, 30, 8, '#8a6a3a'); add(x - 13, y - 8, 26, 3, '#a8864a'); add(x - 15, y - 1, 30, 2, '#6a4e28'); add(x - 10, y - 5, 6, 1, '#c8a868'); add(x + 3, y - 3, 8, 1, '#c8a868');   // (the nest)
+		add(x - 5, y - 17, 10, 11, '#f4f0e4'); add(x - 3, y - 19, 6, 3, '#f4f0e4'); add(x - 5, y - 9, 10, 2, '#d8d0bc'); add(x - 3, y - 15, 2, 3, '#ffffff'); add(x + 1, y - 12, 2, 2, '#7ab8e8');   // (the egg, with a speck of sky on it)
+		life.push({ kind: 'spark', x: x + 6, y: y - 21, ph: 0, per: 16 });
+	},
+	oldmap(add, life, x, y) {
+		add(x - 8, y + 1, 18, 3, 'rgba(0, 0, 0, .22)');
+		add(x - 2, y - 34, 4, 35, '#7a4a2a'); add(x - 2, y - 34, 1, 35, '#96603a'); add(x - 14, y - 32, 28, 4, '#8a5a34');   // (the signpost)
+		add(x - 12, y - 27, 24, 16, '#e8dcb4'); add(x - 12, y - 27, 24, 2, '#f4ecd0'); add(x - 12, y - 13, 24, 2, '#c8b88a'); add(x + 9, y - 14, 3, 3, '#c8b88a');   // (the map, a corner torn)
+		add(x - 9, y - 23, 8, 1, '#7a6a4a'); add(x - 2, y - 22, 1, 5, '#7a6a4a'); add(x - 2, y - 18, 7, 1, '#7a6a4a'); add(x + 4, y - 20, 3, 3, '#d03a3a'); add(x, y - 28, 1, 2, '#5a5a62');   // (a road, a red mark, a nail)
+		life.push({ kind: 'spark', x: x + 6, y: y - 21, ph: 3, per: 14 });
+	},
+	lantern(add, life, x, y) {
+		add(x - 12, y + 1, 26, 3, 'rgba(0, 0, 0, .25)');
+		add(x - 11, y - 6, 22, 7, '#7a8088'); add(x - 9, y - 8, 18, 3, '#a0a6ae'); add(x - 11, y - 1, 22, 2, '#5a6068');   // (the stone)
+		add(x - 5, y - 20, 10, 12, '#f8d860'); add(x - 3, y - 18, 6, 8, '#fff6c0'); add(x - 6, y - 22, 12, 3, '#4a4a52'); add(x - 6, y - 9, 12, 2, '#4a4a52'); add(x - 6, y - 20, 1, 12, '#4a4a52'); add(x + 5, y - 20, 1, 12, '#4a4a52'); add(x - 1, y - 26, 2, 4, '#4a4a52');   // (the lantern)
+		life.push({ kind: 'blink', x: x - 1, y: y - 15, w: 2, h: 3, col: '#ffffff', ph: 0, per: 10 }, { kind: 'spark', x: x + 9, y: y - 24, ph: 5, per: 12 });
+	},
+	divining(add, life, x, y) {
+		add(x - 12, y + 1, 26, 4, 'rgba(0, 0, 0, .25)');
+		add(x - 8, y - 26, 16, 27, '#7a6a4a'); add(x - 8, y - 26, 3, 27, '#94825e'); add(x - 10, y - 1, 20, 2, '#5a4c34');   // (an old coat)
+		add(x - 6, y - 36, 12, 11, '#e8b890'); add(x - 7, y - 39, 14, 4, '#d8d8d8'); add(x - 5, y - 29, 10, 4, '#d8d8d8'); add(x - 3, y - 33, 1, 1, '#3a2a1a'); add(x + 2, y - 33, 1, 1, '#3a2a1a');   // (a head, white hair and beard)
+		add(x + 8, y - 20, 8, 3, '#7a6a4a'); add(x + 15, y - 21, 3, 4, '#e8b890');   // (an arm held out)
+		add(x + 17, y - 22, 9, 2, '#8a5a34'); add(x + 25, y - 26, 2, 5, '#8a5a34'); add(x + 25, y - 21, 2, 5, '#8a5a34');   // (the forked stick)
+		life.push({ kind: 'spark', x: x + 28, y: y - 14, ph: 0, per: 12 });
 	},
 	// (S6: a stranger in a travelling cloak, a hand held out with something that glints)
 	stranger(add, life, x, y) {
