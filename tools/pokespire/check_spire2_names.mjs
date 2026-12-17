@@ -17,7 +17,7 @@ for (const c of SPIRE2_CARDS) {
 	if (names.has(norm(c.name)) || seen.has(norm(c.name))) { bad++; console.log('NAME TAKEN', c.name); }
 	if (theirs.has(norm(c.name)) && !moves.has(norm(c.name))) { bad++; console.log('THAT GAME\'S NAME', c.name); }
 	seen.add(c.id); seen.add(norm(c.name));
-	if (c.kind !== 'power' && !CARD.has(c.id + '+')) { bad++; console.log('NO UPGRADE', c.id); }
+	if (c.kind !== 'power' && c.kind !== 'status' && c.kind !== 'curse' && !CARD.has(c.id + '+')) { bad++; console.log('NO UPGRADE', c.id); }
 }
 console.log(bad ? bad + ' problems' : 'all ' + SPIRE2_CARDS.length + ' cards are clear');
 process.exit(bad ? 1 : 0);
