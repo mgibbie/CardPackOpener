@@ -39,9 +39,9 @@ const count = (a, f) => a.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) 
 // ================================================================= the card checklist
 const MAP = read('spire2_map.json'), FIRST = read('spire_map.json');
 /** The sets that are finished: none of their rows may be unanswered. (A batch adds its set here.) */
-const DONE = ['red', 'green', 'blue', 'regent'];
+const DONE = ['red', 'green', 'blue', 'regent', 'necro'];
 /** How many rows had no answer when this was last counted. It may only go down. */
-const TODO_AT_MOST = 170;
+const TODO_AT_MOST = 79;
 A(MAP.length === 595 && same(count(MAP, (r) => r[0]), { red: 90, green: 91, blue: 91, regent: 91, necro: 91, colorless: 65, event: 28, token: 14, quest: 4, status: 12, curse: 18 }), 'the checklist has a row for each of that game\'s 595 cards: 90 or 91 for each of its five characters, 65 colorless, 28 from events, 14 made by other cards, 4 quests, 12 status cards, 18 curses', count(MAP, (r) => r[0]));
 A(MAP.every((r) => r.length === 9 && typeof r[1] === 'string' && r[1].length > 1 && 'ASPCTQ'.includes(r[2]) && (Number.isInteger(r[3]) || r[3] === 'X' || r[3] === '-') && 'BCURNEKQS'.includes(r[4]) && r[5].length > 5 && typeof r[6] === 'string' && (r[7] === null || /^(move|card):[a-z0-9-]+$/.test(r[7])) && (r[8] === '' || r[8] === 'first')), 'every row is [set, name, kind, cost, rarity, what it does, what it does upgraded, answer, how]', MAP.filter((r) => r.length !== 9 || r[5].length <= 5).map((r) => r[1]).slice(0, 5));
 A(new Set(MAP.map((r) => r[0] + ':' + norm(r[1]))).size === MAP.length, 'no card is listed twice in a set');
@@ -87,7 +87,7 @@ const USED = [...MOVE_CARDS, ...SPIRE_CARDS, ...KEY.values(), ...ITEM.values(), 
 const usedNames = new Set(USED.map(norm2)), usedWords = new Set(USED.flatMap((n) => n.toLowerCase().split(/[^a-z]+/)).filter((w) => w.length >= 4));
 const pocketAttack = new Set(POCKET.filter((c) => c.kind === 'pokemon').flatMap((c) => (c.attacks || []).map((a) => norm2(a.name))));
 const ids = new Set([...MOVE_CARDS, ...SPIRE_CARDS].map((c) => c.id));
-A(SPIRE2_CARDS.length === 230 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
+A(SPIRE2_CARDS.length === 321 && SPIRE2_CARDS.every((c) => !ids.has(c.id) && !usedNames.has(norm2(c.name))) && new Set(SPIRE2_CARDS.map((c) => c.id)).size === SPIRE2_CARDS.length && new Set(SPIRE2_CARDS.map((c) => norm2(c.name))).size === SPIRE2_CARDS.length, `the second set has ${SPIRE2_CARDS.length} cards; none takes the id or the name of a card, move, key item or held item there already was, and no two share one`, SPIRE2_CARDS.filter((c) => ids.has(c.id) || usedNames.has(norm2(c.name))).map((c) => c.name));
 const badName = SPIRE2_CARDS.filter((c) => !TACTICA.has(norm2(c.name)) && !c.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length >= 4 && usedWords.has(w)));
 A(badName.length === 0, 'every name is a Poketactica item\'s, or a variation on a name already used (it shares a word with one)', badName.map((c) => c.name));
 A(SPIRE2_CARDS.every((c) => !pocketAttack.has(norm2(c.name))), 'none is the name of a Pocket Enhanced attack (owner: "those will eventually become real moves")', SPIRE2_CARDS.filter((c) => pocketAttack.has(norm2(c.name))).map((c) => c.name));
@@ -716,5 +716,165 @@ const inHand = (S, re) => raw(S).hand.filter((x) => re.test(x.id)).length;
 	S = withHand(['sx-meteorrain'], 't:zero', { foes: 2 }); S = PL(S, 'sx-meteorrain'); A(foe(S, 1).hp === 286 && foe(S, 1).conds.weak === 2 && foe(S, 1).conds.vulnerable === 2, 'Meteor Rain: 14 to ALL enemies, 2 Weak and 2 Vulnerable to each');
 }
 
+// ================================================================= batch 5 (rules 21): the fifth character's 89; the Doll, Hex, Shades
+{
+	const B5 = SPIRE2_CARDS.filter((c) => c.since === 21), b5 = new Set(B5.flatMap((c) => [c.id, c.id + '+']));
+	A(B5.length === 91 && B5.filter((c) => c.r === 'S').map((c) => c.id).sort().join() === 'sx-dollgaze,tr-shade', 'batch 5 is 91 cards: 89 answers and the 2 that other cards make (the Shade and the Doll Gaze)');
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules20_records.json'), 'utf8'));
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 20 && same(digest(o.R), r.end) && !o.R.team.some((m) => m.deck.some((id) => b5.has(id)))); });
+	A(Run.RUN_REV >= 21 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 20) && bad.length === 0, 'the eight runs recorded under rules 20 play to the very same end, and hold no card of batch 5', bad.map((r) => r.seed));
+	A(cardPool({ rules: 20 }).every((id) => !b5.has(id)) && cardPool({ rules: 21 }).some((id) => b5.has(id)), 'a "random card" in a fight of rules 20 is never one of batch 5');
+}
+TC('t:draw', { fx: [{ op: 'draw', n: 1 }] }); TC('t:draw2', { fx: [{ op: 'draw', n: 2 }] }); TC('t:two', { cost: 2 });
+const playId = (S, re) => act(S, legal(S).find((a) => a.t === 'play' && re.test(me(S).hand[a.h].id)));
+// ---- the Doll
+{
+	let d, S = withHand(['tr-dollguard', 'tr-dolldecoy'], 't:zero', { foeCard: 't:foehit' }); S = PL(S, 'tr-dollguard');
+	A(me(S).conds.doll === 5 && raw(S).dollMax === 5, 'Doll Guard: Stitch 5 gives the Doll 5 HP');
+	S = PL(S, 'tr-dolldecoy'); A(me(S).conds.doll === 9 && raw(S).dollMax === 9 && me(S).block === 7, 'Doll Decoy: Stitch 4 more (9) and 7 Block');
+	{ const hp = me(S).hp; S = end(S); A(me(S).hp === hp && me(S).conds.doll === 6, 'an enemy Attack that gets past Block hits the Doll first (10: 7 on the Block, 3 on the Doll)', [me(S).hp, hp, me(S).conds.doll]); }
+	S = withHand(['tr-dollguard'], 't:zero', { foeCard: 't:foehit' }); S = PL(S, 'tr-dollguard'); { const hp = me(S).hp; S = end(S); A(me(S).hp === hp - 5 && !me(S).conds.doll && S.dollsLost === 1, 'a hit larger than the Doll breaks it, and the rest gets through (10: 5 on the Doll, 5 HP)'); }
+	S = withHand(['sx-dollpoke', 'tr-dollguard', 'sx-dollrush', 'sx-dollslam']);
+	A(/needs your Doll/.test(whyOf(S, 'sx-dollpoke')), 'a card in which the Doll attacks needs the Doll');
+	S = PL(S, 'tr-dollguard'); A(costIn(S, 'sx-dollslam') === 2, 'Doll Slam costs 2');
+	[d, S] = dealt(S, 'sx-dollpoke'); A(d === 6 && costIn(S, 'sx-dollslam') === 0, 'Doll Poke: the Doll deals 6; Doll Slam costs 0 once the Doll has attacked this turn');
+	[d, S] = dealt(S, 'sx-dollslam'); A(d === 12, 'Doll Slam: 12');
+	[d, S] = dealt(S, 'sx-dollrush'); A(d === 11, 'Doll Rush: 6 and the Doll\'s HP (5)');
+	S = withHand(['tr-bonestuffing', 'tr-dollguard', 'sx-dollpoke', 'sx-bonerattle', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-bonestuffing'); S = PL(S, 'tr-dollguard');
+	[d, S] = dealt(S, 'sx-dollpoke'); A(d === 10, 'Bone Stuffing: the Doll\'s attacks deal 4 more');
+	[d, S] = dealt(S, 'sx-bonerattle'); A(d === 22, 'Bone Rattle: 7 (and 4), once more for each other attack the Doll made this turn');
+	S = withHand(['tr-dollguard', 'sx-dollfetch', 'sx-dollprotector', 'sx-dollhug', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-dollguard'); { const hn = me(S).hand.length; [d, S] = dealt(S, 'sx-dollfetch'); A(d === 3 && me(S).hand.length === hn, 'Doll Fetch: 3 damage, and a card the first time each turn'); }
+	[d, S] = dealt(S, 'sx-dollprotector'); A(d === 15, 'Doll Protector: 10 and the Doll\'s max HP (5)');
+	[d, S] = dealt(S, 'sx-dollhug'); A(d === 35, 'Doll Hug: 25, +5 for each other card in which the Doll attacks (2)');
+	S = withHand(['tr-dollguard', 'sx-dollhand', 't:two']); S = PL(S, 'tr-dollguard'); [d, S] = dealt(S, 'sx-dollhand'); A(d === 4 && inHand(S, /dollhand/) === 0, 'Doll Hand: 4 damage');
+	S = PL(S, 't:two'); A(inHand(S, /dollhand/) === 1, 'a card that costs 2 or more brings it back from the discard pile');
+	S = withHand(['tr-dollguard', 'sx-dollchase', 'sx-dollpoke', 'sx-dollsnap', 't:block']); S = PL(S, 'tr-dollguard'); [d, S] = dealt(S, 'sx-dollchase'); A(d === 5 && me(S).conds.doll === 5, 'Doll Chase: 5 damage');
+	[d, S] = dealt(S, 'sx-dollpoke'); A(me(S).conds.doll === 8, 'when the Doll hits that enemy again this turn, Stitch 3');
+	S = PL(S, 'sx-dollsnap', foe(S).uid); if (S.pending) S = pickK(S, raw(S).hand.find((x) => /t:block/.test(x.id)).k);
+	A(me(S).conds.doll === 11 && raw(S).hand.find((x) => /t:block/.test(x.id)).ret === true, 'Doll Snap: 7 damage, and a card in your hand gains Retain');
+	S = end(S); A(inHand(S, /t:block/) === 1 && !rawFoe(S).c.hounded, 'the card is kept in hand; the chase is over with the turn'); S = end(S); A(inHand(S, /t:block/) === 1, 'and kept again the turn after');
+	S = withHand(['tr-greatsubstitute', 'sx-dollclap', 'sx-boneburst', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-greatsubstitute'); S = PL(S, 'sx-dollclap');
+	A(me(S).conds.doll === 20 && foe(S, 0).hp === 289 && foe(S, 1).hp === 289 && foe(S, 1).conds.vulnerable === 2 && raw(S).exhaust.length === 1, 'Great Substitute: Stitch 20, Exhaust; Doll Clap: 11 to ALL enemies and 2 Vulnerable to each');
+	S = PL(S, 'sx-boneburst'); A(foe(S, 0).hp === 289 - 13 && foe(S, 1).hp === 276 && me(S).block === 9 && !me(S).conds.doll && S.dollsLost === 1, 'Bone Burst: the Doll deals 9 to ALL enemies (13 on the Vulnerable), 9 Block, and the Doll is given up', [foe(S, 0).hp, me(S).block]);
+	S = withHand(['tr-greatsubstitute', 'tr-dollmending', 'tr-dolloffering', 't:energy'], 't:zero', { foeCard: 't:foehit' }); A(/needs your Doll/.test(whyOf(S, 'tr-dolloffering')), 'Doll Offering needs the Doll');
+	S = PL(S, 't:energy'); S = PL(S, 'tr-greatsubstitute'); S = end(S); A(me(S).conds.doll === 10 && inHand(S, /dollmending|dolloffering/) === 2, 'Doll Mending and Doll Offering are kept in hand');
+	S = PL(S, 'tr-dollmending'); A(me(S).conds.doll === 18 && raw(S).dollMax === 23, 'Doll Mending: Stitch 3, and the Doll heals 5 (10 of 20: 18 of 23)');
+	S = PL(S, 'tr-dolloffering'); A(me(S).block === 69 && !me(S).conds.doll, 'Doll Offering: the Doll is given up for Block of 3 times its max HP (69)', me(S).block);
+	S = withHand(['tr-dollguard', 'tr-sadmemento', 'sx-boneburst']); A(costIn(S, 'tr-sadmemento') === 3, 'Sad Memento costs 3'); S = PL(S, 'tr-dollguard'); S = PL(S, 'sx-boneburst'); A(costIn(S, 'tr-sadmemento') === 2, 'and 1 less for a Doll that has fallen');
+	S = withHand(['tr-bonelegion'], 't:zero', { mine: 2 }); S = PL(S, 'tr-bonelegion'); A(raw(S, 0).c.doll === 6 && raw(S, 1).c.doll === 6, 'Bone Legion: each of your Pokemon Stitches 6');
+	S = withHand(['tr-nightcalling']); S = PL(S, 'tr-nightcalling'); S = end(S); A(me(S).conds.doll === 2 && me(S).energy === 5, 'Night Calling: next turn, Stitch 2 and 2 energy');
+	S = withHand(['tr-phantomsong']); S = PL(S, 'tr-phantomsong'); A(me(S).conds.doll === 9 && raw(S).draw.filter((x) => x.id === 'tr-shade').length === 3 && raw(S).exhaust.length === 1, 'Phantom Song (X of 3): Stitch 3 three times, 3 Shades into the draw pile, Exhaust');
+	S = withHand(['tr-dollrefresh']); S = PL(S, 'tr-dollrefresh'); if (S.pending) S = pickK(S); A(me(S).conds.doll === 3 && raw(S).exhaust.length === 1, 'Doll Refresh: Stitch 3, and a card of your draw pile is Exhausted');
+	S = withHand(['tr-dollmastery'], 't:zero', { foeCard: 't:foehit', foes: 2 }); S = PL(S, 'tr-dollmastery'); S = end(S);
+	A(foe(S, 0).hp === 295 && foe(S, 1).hp === 295 && !me(S).conds.doll, 'Doll Mastery: Stitch 5; whenever the Doll loses HP, ALL enemies lose that much (5)', [foe(S, 0).hp, foe(S, 1).hp]);
+	S = withHand(['tr-dollsentry']); S = PL(S, 'tr-dollsentry'); S = end(S); A(inHand(S, /^sx-dollgaze$/) === 1, 'Doll Sentry: a Doll Gaze at the start of your turn');
+	raw(S).c.doll = 4; raw(S).dollMax = 4; { const hp = foe(S).hp; S = playId(S, /^sx-dollgaze$/); A(hp - foe(S).hp === 10 && raw(S).exhaust.some((x) => x.id === 'sx-dollgaze') && raw(S).ctr.ethPlayed === 1, 'a Doll Gaze: the Doll deals 10 to a random enemy; Ethereal, Exhaust'); }
+}
+// ---- Shades
+{
+	let d, S = withHand(['tr-shadowwarden', 'tr-shadesnatch', 'tr-nighthaunting', 'tr-shadeeater', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-nighthaunting'); S = PL(S, 'tr-shadeeater'); S = PL(S, 'tr-shadowwarden');
+	A(me(S).block === 8 && raw(S).draw.filter((x) => x.id === 'tr-shade').length === 1, 'Shadow Warden: 8 Block and a Shade into the draw pile');
+	S = PL(S, 'tr-shadesnatch', foe(S).uid); A(foe(S).hp === 297 && raw(S).draw.filter((x) => x.id === 'tr-shade').length === 4, 'Shade Snatch: an enemy loses 3 HP; 3 Shades into the draw pile');
+	raw(S).hand.push({ k: 9600, id: 'tr-shade' }); { const hn = me(S).hand.length; S = playId(S, /^tr-shade$/); A(me(S).hand.length === hn + 1 && raw(S).exhaust.some((x) => x.id === 'tr-shade') && CARD.get('tr-shade').cost === 0, 'a Shade: draw 2 cards, Exhaust, for 0'); }
+	A(foe(S).hp === 290 && me(S).conds.doll === 1, 'Night Haunting: a Shade played makes a random enemy lose 7 HP; Shade Eater: and Stitches 1');
+	S = withHand(['tr-shadebond', 'tr-shadowwarden', 'tr-dreamglimpse'], 't:zero', { mine: 2 }); S = PL(S, 'tr-shadebond'); S = PL(S, 'tr-shadowwarden');
+	A(raw(S, 1).draw.filter((x) => x.id === 'tr-shade').length === 1 && raw(S, 0).draw.filter((x) => x.id === 'tr-shade').length === 1, 'Shade Bond: a Shade you make gives each of your other Pokemon one');
+	S = withHand(['tr-dreamglimpse'], 't:zero', { mine: 2 }); S = PL(S, 'tr-dreamglimpse'); A(raw(S, 0).draw.filter((x) => x.id === 'tr-shade').length === 3 && raw(S, 1).draw.filter((x) => x.id === 'tr-shade').length === 3 && raw(S).exhaust.length === 1, 'Dream Glimpse: 3 Shades into the draw pile of each of your Pokemon, Exhaust');
+	S = withHand(['sx-shadeslash', 'sx-shadowsever', 'sx-shadestorm', 't:energy'], 't:zero', { foe: 'pikachu' }); S = PL(S, 't:energy'); [d, S] = dealt(S, 'sx-shadeslash');
+	A(d === 10 && raw(S).draw.filter((x) => x.id === 'tr-shade').length === 1, 'Shade Slash: 10 damage and a Shade into the draw pile');
+	[d, S] = dealt(S, 'sx-shadowsever'); A(d === 13 && raw(S).draw.filter((x) => x.id === 'tr-shade').length === 2 && inHand(S, /^tr-shade$/) === 1 && raw(S).discard.filter((x) => x.id === 'tr-shade').length === 1, 'Shadow Sever: 13 damage; a Shade into the draw pile, the hand and the discard pile');
+	raw(S).exhaust.push({ k: 9601, id: 'tr-shade' }, { k: 9602, id: 'tr-shade+' }); [d, S] = dealt(S, 'sx-shadestorm'); A(d === 17, 'Shade Storm: 9, +4 for each Shade in the Exhaust pile (2: 17)');
+	S = withHand(['tr-nightritual']); S = PL(S, 'tr-nightritual'); if (S.pending) S = pickK(S); A(raw(S).draw.filter((x) => x.id === 'tr-shade').length === 1 && raw(S).ctr.ethPlayed === 1, 'Night Ritual: a card of your draw pile becomes a Shade');
+}
+// ---- Hex
+{
+	let d, S = withHand(['tr-cursescript'], 't:zero', { foeHp: 12 }); S = PL(S, 'tr-cursescript', foe(S).uid); A(foe(S).conds.hex === 13 && foe(S).hp === 12 && S.phase === 'player', 'Curse Script: 13 Hex; nothing happens at once');
+	S = end(S); A(S.phase === 'won', 'at the end of its turn, an enemy with no more HP than Hex faints');
+	S = withHand(['tr-curseveil', 'tr-cursescript', 'tr-destinydoor', 'tr-destinydoor']); { const Q = PL(S, 'tr-destinydoor'); A(me(Q).block === 6, 'Destiny Door: 6 Block with no Hex applied this turn'); }
+	S = PL(S, 'tr-curseveil'); { const hn = me(S).hand.length; S = PL(S, 'tr-cursescript', foe(S).uid); A(me(S).block === 3 && me(S).hand.length === hn && foe(S).conds.hex === 13, 'Curse Script draws 1 card; Curse Veil: 3 Block whenever you apply Hex'); }
+	S = PL(S, 'tr-destinydoor'); A(me(S).block === 21, 'Destiny Door: 6 Block three times after Hex was applied this turn');
+	S = withHand(['tr-hexpulse', 'tr-cursebringer', 'tr-meantrap', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); S = PL(S, 'tr-hexpulse'); A(me(S).block === 5 && foe(S, 0).conds.hex === 7 && foe(S, 1).conds.hex === 7, 'Hex Pulse: 5 Block, 7 Hex to ALL enemies');
+	S = PL(S, 'tr-cursebringer'); A(foe(S, 1).conds.hex === 28 && foe(S, 1).conds.weak === 1, 'Curse Bringer: 21 Hex and 1 Weak to ALL enemies');
+	S = PL(S, 'tr-meantrap', foe(S, 0).uid); A(foe(S, 0).conds.hex === 28 + 10 + 10 && foe(S, 1).conds.hex === 28, 'Mean Trap: 10 Hex, +5 for every 10 Hex the enemy has (28: 20 in all)');
+	S = withHand(['tr-finalcurse', 't:energy'], 't:zero', { foes: 2 }); S = PL(S, 't:energy'); rawFoe(S, 0).hp = 25; S = PL(S, 'tr-finalcurse');
+	A(rawFoe(S, 0).fainted && !rawFoe(S, 1).fainted && rawFoe(S, 1).c.hex === 29, 'Final Curse: 29 Hex to ALL enemies, and an enemy with no more HP than Hex faints at once');
+	S = withHand(['sx-cursestrike', 'sx-cursetoll', 't:energy']); S = PL(S, 't:energy'); [d, S] = dealt(S, 'sx-cursestrike'); A(d === 8 && foe(S).conds.hex === 8, 'Curse Strike: 8 damage, and Hex equal to the damage dealt');
+	[d, S] = dealt(S, 'sx-cursetoll'); A(d === 8, 'Curse Toll: damage equal to the enemy\'s Hex');
+	S = withHand(['tr-perishcount']); S = PL(S, 'tr-perishcount'); S = end(S); A(foe(S).conds.hex === 6, 'Perish Count: 6 Hex to a random enemy at the start of your turn');
+	S = withHand(['tr-hauntinggrudge', 't:zero', 't:zero']); S = PL(S, 'tr-hauntinggrudge', foe(S).uid); A(!foe(S).conds.hex, 'Haunting Grudge itself applies no Hex'); S = PL(S, 't:zero'); S = PL(S, 't:zero');
+	A(foe(S).conds.hex === 6 && !rawFoe(end(S)).c.haunted, 'each card played after it this turn applies 3 Hex to the enemy; it is over with the turn');
+	S = withHand(['tr-shadowrealm', 't:hit'], 't:hit'); S = PL(S, 'tr-shadowrealm'); S = PL(S, 't:hit', foe(S).uid); A(foe(S).conds.hex === 6 && raw(S).exhaust.length === 1, 'Shadow Realm (alone): this turn Attack damage is applied as Hex too; Exhaust');
+	S = end(S); S = PL(S, 't:hit', foe(S).uid); A(foe(S).conds.hex === 6, 'and only this turn');
+	S = withHand(['tr-shadowrealm', 't:hit'], 't:hit', { mine: 2 }); S = PL(S, 'tr-shadowrealm'); S = PL(S, 't:hit', foe(S).uid); A(!foe(S).conds.hex, 'with a team-mate, its own Attacks apply none');
+	S = withHand(['tr-reapingshadow', 't:hit', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-reapingshadow'); S = PL(S, 't:hit', foe(S).uid); A(foe(S).conds.hex === 6, 'Reaping Shadow: your Attacks apply Hex equal to the damage they deal');
+	S = withHand(['tr-spitefultrick', 't:vuln', 'tr-cursescript', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-spitefultrick'); S = PL(S, 't:vuln', foe(S).uid); A(foe(S).hp === 291, 'Spiteful Trick: an enemy a card of yours makes Vulnerable takes 9 damage');
+	S = PL(S, 'tr-cursescript', foe(S).uid); A(foe(S).hp === 282, 'and one it Hexes');
+	S = withHand(['tr-nightmaresurge']); { const e = me(S).energy, hn = me(S).hand.length; S = PL(S, 'tr-nightmaresurge'); A(me(S).energy === e + 3 && me(S).hand.length === hn + 1, 'Nightmare Surge: 3 energy and 2 cards, for 0'); }
+	S = end(S); A(me(S).conds.hex === 3, 'and 3 Hex on yourself at the start of each turn'); raw(S).hp = 3; S = end(S); A(S.phase === 'lost', 'with no more HP than Hex at the end of your turn, you faint');
+	S = withHand(['sx-cripplingfang', 't:vuln', 't:hit', 't:hit']); [d, S] = dealt(S, 'sx-cripplingfang'); A(d === 10 && foe(S).conds.exposed === 2, 'Crippling Fang: 10 damage'); [d, S] = dealt(S, 't:hit'); A(d === 6, 'a hit on an enemy that is not Vulnerable is as it was');
+	S = PL(S, 't:vuln', foe(S).uid); [d, S] = dealt(S, 't:hit'); A(d === 12, 'Vulnerable is twice as strong on it (6 becomes 12, not 9)');
+	S = withHand(['sx-sharedpain', 't:vuln', 'tr-cursescript'], 't:zero', { foes: 2 }); S = PL(S, 't:vuln', foe(S, 0).uid); S = PL(S, 'tr-cursescript', foe(S, 0).uid); S = PL(S, 'sx-sharedpain', foe(S, 0).uid);
+	A(foe(S, 1).conds.vulnerable === 2 && foe(S, 1).conds.hex === 13 && foe(S, 1).hp === 300, 'Shared Pain: the Vulnerable and the Hex on the enemy are applied to the other enemies');
+	S = withHand(['sx-shadowsnare', 'sx-shadowsnare', 'sx-shadowsnare'], 't:zero', { foe: 'pikachu' }); [d, S] = dealt(S, 'sx-shadowsnare'); const d1 = d; [d, S] = dealt(S, 'sx-shadowsnare'); const d2 = d; [d, S] = dealt(S, 'sx-shadowsnare');
+	A(d1 === 10 && d2 === 20 && d === 40, 'Shadow Snare: 10 damage, and each one played on an enemy doubles the next (10, 20, 40)', [d1, d2, d]);
+	S = withHand(['tr-drainingtouch', 'tr-toxicrot', 'tr-shareddestiny', 'tr-spitefulguard', 't:energy']); S = PL(S, 't:energy'); S = PL(S, 'tr-drainingtouch', foe(S).uid); A(rawFoe(S).c.strength === -8 && rawFoe(S).c.regain === 8, 'Draining Touch: an enemy loses 8 Strength until the end of its turn');
+	S = PL(S, 'tr-toxicrot', foe(S).uid); S = PL(S, 'tr-shareddestiny', foe(S).uid); S = PL(S, 'tr-spitefulguard', foe(S).uid);
+	A(foe(S).conds.weak === 3 && foe(S).conds.vulnerable === 2 && rawFoe(S).c.strength === -10 && raw(S).c.strength === -2 && me(S).block === 6 && raw(S).exhaust.length === 2, 'Toxic Rot: 2 Weak and 2 Vulnerable, Exhaust; Shared Destiny: you and an enemy lose 2 Strength, Exhaust; Spiteful Guard: 6 Block and 1 Weak', [foe(S).conds, raw(S).c.strength, me(S).block]);
+}
+// ---- Ethereal, Retain and "twice" put on a card; the rest
+{
+	let d, S = withHand(['tr-ashveil', 'sx-shadowchisel', 'sx-veilbreaker', 't:two', 'sx-phantompull'], 't:zero', { foe: 'pikachu' }); S = PL(S, 'tr-ashveil'); S = PL(S, 'sx-shadowchisel', foe(S).uid); if (S.pending) S = pickK(S, raw(S).hand.find((x) => /t:two/.test(x.id)).k);
+	A(foe(S).hp === 291 && raw(S).hand.find((x) => /t:two/.test(x.id)).eth === true && costIn(S, 't:two') === 2, 'Shadow Chisel: 9 damage, and a card in your hand becomes Ethereal');
+	[d, S] = dealt(S, 'sx-veilbreaker'); A(d === 10 && costIn(S, 't:two') === 0, 'Veil Breaker: 10 damage, and the next Ethereal card costs 0');
+	S = PL(S, 't:two'); A(me(S).block === 4 && raw(S).ctr.ethPlayed === 1 && !me(S).conds.freeFading && me(S).energy === 0, 'Ash Veil: 4 Block whenever you play an Ethereal card');
+	raw(S).energy = 1; [d, S] = dealt(S, 'sx-phantompull'); A(d === 5, 'Phantom Pull: 5 damage for each Ethereal card played this combat');
+	S = withHand(['sx-shadowchisel', 't:block'], 't:zero', { fill: 0, foe: 'pikachu' }); S = PL(S, 'sx-shadowchisel', foe(S).uid); S = end(S); A(raw(S).exhaust.some((x) => /t:block/.test(x.id)), 'a card made Ethereal and left in the hand is Exhausted at the end of the turn');
+	S = withHand(['sx-phantomcry']); A(costIn(S, 'sx-phantomcry') === 9, 'Phantom Cry costs 9'); raw(S).ctr.ethPlayed = 3; A(costIn(S, 'sx-phantomcry') === 3, 'and 2 less for each Ethereal card played this combat');
+	S = withHand(['tr-paperstorm', 't:draw']); S = PL(S, 'tr-paperstorm'); raw(S).draw.unshift({ k: 9700, id: 'sx-fadingclaw' }); { const hn = me(S).hand.length; S = PL(S, 't:draw'); A(me(S).hand.length === hn + 1, 'Paper Storm: an Ethereal card drawn draws 1 more'); }
+	S = withHand(['tr-keenclaw', 't:hit', 't:hit']); S = PL(S, 'tr-keenclaw'); [d, S] = dealt(S, 't:hit'); const k1 = d; [d, S] = dealt(S, 't:hit'); A(k1 === 9 && d === 6 && CARD.get('tr-keenclaw').ethereal, 'Keen Claw (Ethereal): your first Attack each turn deals 50% more (9, then 6)', [k1, d]);
+	S = withHand(['tr-phantomgift']); S = PL(S, 'tr-phantomgift'); S = end(S); A(raw(S).hand.some((x) => x.eth && CARD.get(x.id).trainer), 'Phantom Gift: a random Trainer card at the start of your turn, Ethereal');
+	S = withHand(['tr-shadowdomain']); S = PL(S, 'tr-shadowdomain'); S = end(S); A(me(S).energy === 4 && me(S).hand.length === 6, 'Shadow Domain: 1 more energy and 1 more card each turn');
+	S = withHand(['tr-phantomparade', 'sx-fadingclaw'], 't:zero', { foe: 'pikachu' }); S = end(S); A(raw(S).exhaust.some((x) => /fadingclaw/.test(x.id)), 'Fading Claw, not played, is Exhausted');
+	raw(S).hand.push({ k: 9701, id: 'tr-phantomparade' }); S = playId(S, /^tr-phantomparade$/); A(foe(S).hp === 300 - 13 && !raw(S).exhaust.some((x) => /fadingclaw/.test(x.id)), 'Phantom Parade: every Ethereal card in the Exhaust pile is played (Fading Claw: 13)', foe(S).hp);
+	S = withHand(['tr-nightreading', 'tr-emberwisp', 'tr-nightstall']); { const hn = me(S).hand.length; S = PL(S, 'tr-nightreading'); S = PL(S, 'tr-emberwisp'); A(me(S).hand.length === hn + 1 && me(S).energy === 3, 'Night Reading: draw 3; Ember Wisp: 1 energy, Exhaust'); }
+	S = PL(S, 'tr-nightstall'); A(me(S).block === 11 && me(end(S)).energy === 4, 'Night Stall: 11 Block, and 1 energy next turn');
+	S = withHand(['tr-doubletrick', 't:block']); S = PL(S, 'tr-doubletrick'); if (S.pending) S = pickK(S, raw(S).hand.find((x) => /t:block/.test(x.id)).k); A(costIn(S, 't:block') === 1, 'Double Trick: the card costs 1 more'); S = PL(S, 't:block'); A(me(S).block === 10, 'and is played twice');
+	S = withHand(['tr-endlessshadow']); S = PL(S, 'tr-endlessshadow'); A(me(S).block === 7 && raw(S).discard.filter((x) => /endlessshadow/.test(x.id)).length === 2, 'Endless Shadow: 7 Block and a copy of it in the discard pile');
+	S = withHand(['tr-trickhour', 't:two']); S = PL(S, 'tr-trickhour'); A(me(S).energy === 6 && costIn(S, 't:two') === 3 && !me(end(S)).conds.costUp, 'Trick Hour: 4 energy; your cards cost 1 more this turn');
+	S = withHand(['tr-shadowsalvage', 't:zero', 't:block', 't:hit'], 't:two', { fill: 4 }); S = PL(S, 't:zero'); S = PL(S, 't:block'); S = PL(S, 't:hit', foe(S).uid); S = PL(S, 'tr-shadowsalvage'); A(inHand(S, /t:zero|t:block|t:hit/) === 3 && raw(S).discard.length === 0, 'Shadow Salvage: 3 cards from the discard pile into your hand, Exhaust');
+	S = withHand(['sx-boneblast', 't:block']); S = PL(S, 't:block'); [d, S] = dealt(S, 'sx-boneblast'); A(d === 4 && inHand(S, /t:block/) === 1, 'Bone Blast: 4 damage, and a card from the discard pile into your hand');
+	S = withHand(['sx-drainingslash']); raw(S).discard.push({ k: 9702, id: 'tr-dollguard' }, { k: 9703, id: 'tr-shade' }); [d, S] = dealt(S, 'sx-drainingslash'); A(d === 10 && raw(S).discard.filter((x) => /\+$/.test(x.id)).length === 2, 'Draining Slash: 10 damage, and 2 random cards in the discard pile are upgraded');
+	S = withHand(['sx-nightmarch', 't:draw2']); S = PL(S, 't:draw2'); [d, S] = dealt(S, 'sx-nightmarch'); A(d === 16, 'Night March: 8 damage, +4 for each card drawn during your turn (2: 16)');
+	S = withHand(['sx-nightscythe']); [d, S] = dealt(S, 'sx-nightscythe'); A(d === 13 && raw(S).grown['sx-nightscythe'] === 5 && raw(S).exhaust.length === 1, 'Night Scythe: 13 damage, 5 more for the rest of the run, Exhaust');
+	S = withHand(['sx-darkbarrage']); [d, S] = dealt(S, 'sx-darkbarrage'); A(d === 33 && CARD.get('sx-darkbarrage').retain, 'Dark Barrage (X of 3): 11 damage 3 times; Retain');
+	const simple = [['sx-earthburial', 52, 'snorlax'], ['sx-reapingslash', 27, 'snorlax'], ['sx-fadingclaw', 13, 'pikachu'], ['sx-scaryslash', 7, 'pikachu']];
+	const got = simple.map(([id, , f]) => { let Q = withHand([id, 't:energy'], 't:zero', { foe: f }); Q = PL(Q, 't:energy'); return dealt(Q, id)[0]; });
+	A(simple.every(([, n], i) => got[i] === n) && CARD.get('sx-reapingslash').retain && CARD.get('sx-scaryslash').ethereal, 'Earth Burial 52, Reaping Slash 27 (Retain), Fading Claw 13 and Scary Slash 7 (Ethereal; a Ghost attack does nothing to a Normal-type)', got);
+	S = withHand(['sx-scaryslash'], 't:zero', { foe: 'pikachu' }); S = PL(S, 'sx-scaryslash', foe(S).uid); A(foe(S).conds.vulnerable === 1, 'Scary Slash applies 1 Vulnerable');
+	S = withHand(['sx-nightsweep'], 't:zero', { foes: 2 }); S = PL(S, 'sx-nightsweep'); A(foe(S, 0).hp === 292 && foe(S, 1).hp === 292 && CARD.get('sx-nightsweep').retain, 'Night Sweep: 8 to ALL enemies; Retain');
+	S = withHand(['tr-echoedchorus', 't:draw']); S = PL(S, 'tr-echoedchorus'); raw(S).ctr.toll = 32; S = PL(S, 't:draw'); A(foe(S).hp === 234, 'Echoed Chorus: the 33rd card your Pokemon draw deals 66 damage to a random enemy');
+	S = withHand(['tr-bonedance', 't:two', 't:zero']); S = PL(S, 'tr-bonedance'); S = PL(S, 't:zero'); A(me(S).block === 0, 'Bone Dance: nothing for a card that costs 0'); S = PL(S, 't:two'); A(me(S).block === 4, 'and 4 Block for one that costs 2');
+	S = withHand(['tr-dollfriend']); S = PL(S, 'tr-dollfriend'); A(raw(S).c.strength === -2 && me(end(S)).energy === 4, 'Doll Friend: lose 2 Strength; 1 more energy each turn');
+	S = withHand(['tr-cursetome', 't:block'], 't:zero', { fill: 0 }); S = PL(S, 'tr-cursetome'); A(raw(S).runDeckCut.length === 1 && /t:block/.test(raw(S).runDeckCut[0]) && raw(S).hand.length === 0 && raw(S).exhaust.length === 0, 'Curse Tome: a card in your hand is marked to leave the deck, and leaves the fight');
+}
+// ---- Curse Tome in a run: the card is gone from the deck after the fight (never below 5 cards)
+{
+	const { chooseRun } = await import('../../pokespire/js/autoplay.js');
+	const lcg = (x) => () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+	const toFight = (seed) => { let Q = Run.newRun({ seed, rev: Run.RUN_REV }); const r = lcg(seed); for (let n = 0; n < 300 && !(Q.combat && Q.combat.phase === 'player'); n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); return [Q, r]; };
+	const cut = (padTo) => {
+		let [Q, r] = toFight(4242); const ti = Q.inCombat[0], m = Q.team[ti];
+		if (padTo) m.deck = m.deck.slice(0, padTo);
+		const id = m.deck[0], had = m.deck.filter((x) => x === id).length, len = m.deck.length;
+		Q.combat.units.filter((u) => u.side === 'you')[0].runDeckCut = [id]; for (const u of Q.combat.units) if (u.side === 'foe') u.hp = 1;
+		for (let n = 0; n < 400 && Q.combat && Q.combat.phase !== 'won' && Q.phase !== 'lost'; n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		for (let n = 0; n < 5 && Q.team[ti].deck.length === len && Q.phase !== 'lost' && Q.combat; n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		return [Q.team[ti].deck.filter((x) => x === id).length - had, Q.phase];
+	};
+	const a = cut(0), b = cut(5);
+	A(a[0] === -1 && a[1] !== 'lost', 'in a run, the card Curse Tome marked is out of the deck when the fight is won', a);
+	A(b[0] === 0, 'and a deck of 5 cards loses none', b);
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

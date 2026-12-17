@@ -192,3 +192,36 @@ a fight to check it does what its words say.
   - **Iron Rule** asks which card to Exhaust after the hand is drawn.
   - **18 Powers have no upgraded form.** Skills and attacks with nothing written for them upgrade by the rule.
   - Nobody has played with these cards. A cost of 6 (Sevenfold Meteor) and of 4 have not been looked at on a card.
+
+### Batch 5: the fifth character's 89 cards; the Doll, Hex, Shades (2026-12-16). Rules 21.
+- **Answered:** all 89 open rows of the fifth character and the 2 cards its cards make. **516 of 595 rows are
+  answered, 79 are open.**
+- **The cards** (91): 55 Trainer cards (35 Skills, 20 Powers), 34 attacks, and the 2 other cards make (the Shade, the
+  Doll Gaze).
+- **The Doll** (owner: that game's companion is a Substitute doll). "Stitch N" gives a Pokemon's Doll N HP and N max
+  HP. An enemy Attack that gets past Block hits the Doll first; a hit larger than the Doll breaks it and the rest gets
+  through. A card that says "your Doll deals" needs the Doll, and its damage is an Attack of the Pokemon's (its
+  Strength counts). The engine's old `substitute` (the move Substitute) is left as it was.
+- **Hex** (that game's Doom; the engine's `doom` and `perish` are other things): at the end of its turn, one with no
+  more HP than Hex faints. It does not run down. It works on an elite and a boss as on anything else.
+- **A Shade** (that game's Soul): a card other cards make: draw 2 cards, Exhaust, for 0.
+- **Rules 21.** Eight runs recorded under rules 20 (`pokespire_rules20_records.json`) play to the same end.
+- **New in a fight:** a card made Ethereal, given Retain, or told to be played twice, for the combat (the hand writes
+  it under the card); the next Ethereal card free; cards that cost more for a turn; a cost that falls with the Ethereal
+  cards played, or with each Pokemon and Doll fallen; the first Attack of each turn stronger; Weak and Vulnerable twice
+  as strong on an enemy; every Ethereal card of the Exhaust pile played; a card that calls itself back when a dear card
+  is played; damage that grows for the run; a card removed from the deck for the run from inside a fight.
+- Test: `pokespire_spire2_test.mjs`, now 411 checks (one plays a run to a fight and checks the deck after it).
+- **Different from that game, or weak:**
+  - **The numbers are not tuned**, and nobody has played with these cards. Hex and the Doll are whole new ways to win
+    and to defend; the enemies were not made with them in mind.
+  - **Curse Tome** (there: at the end of each combat you may remove a card) removes the card you choose from your hand
+    when it is played, once a combat; a deck never goes below 5 cards. It can itself be removed.
+  - **Shade Bond** (there: choose one ally) gives a Shade to EACH other Pokemon, and does nothing alone.
+    **Shadow Realm** works on the Pokemon's own Attacks when it stands alone.
+  - **Phantom Gift**'s random card is a Trainer card.
+  - **Shared Pain** spreads Weak, Vulnerable, Frail, Poison, Burn, Hex and the mark of Crippling Fang; no other status.
+  - A Doll attack with no Doll cannot be played (there it is played and does nothing).
+  - Nine cards had no upgrade to copy that this game allows (theirs gets cheaper): each got a small one of its own.
+    **The 20 Powers have no upgraded form.**
+  - Nine of the attacks are Ghost-type: they do nothing to a Normal-type, as every Ghost attack of this game.
