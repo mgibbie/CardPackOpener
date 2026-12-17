@@ -119,7 +119,7 @@ lies. Its shadow slides out under it and its plate greys as it goes down.
   this stage shows the numbers it has.
 - **Test:** a won run and a lost run played by the auto-player: every number against the record played again.
 
-### Stage 8. Card pictures by what a card does
+### Stage 8. Card pictures by what a card does (DONE 2026-12-17; the wisp is kept to attacks that leave a Shade: a Skill that also leaves one keeps the figure of what else it does, so that the fight still shows it on its user)
 - A card's picture is drawn from its type and a figure for what it does (a slash, a beam, a shield...). The second
   set's own ideas have no figure, so those cards look like any card of their type.
 - New figures: a doll (Doll cards), a mark that closes like an eye (Hex), a blade with a shine (Temper and the Sacred

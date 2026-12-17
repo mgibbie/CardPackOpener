@@ -12,11 +12,21 @@ export const MOTION = {
 	shield: 'self', heal: 'self', up: 'self', aura: 'self', cards: 'self',
 	down: 'foe', spiral: 'foe', spikes: 'foe',
 	sun: 'field', rain: 'field', snow: 'field', sand: 'field',
+	// (polish 2, stage 8: the second set's own ideas. Each is shown where it is played: on its user, or on the enemy it marks.)
+	doll: 'self', blade: 'self', hands: 'self', coin: 'self', chain: 'self', fade: 'self', hexeye: 'foe',
 };
 export const FIGURES = Object.keys(MOTION);
 
 // each figure, drawn in a 100 x 100 box in the move's colour (c) with a white core; a shot is drawn flying to the right
 const DRAW = {
+	// (polish 2, stage 8)
+	doll: (c) => `<rect x="34" y="8" width="32" height="30" fill="#e8d2a8" stroke="#8a6a48" stroke-width="4"/><rect x="40" y="18" width="6" height="8" fill="#2a1c18"/><path d="M54 18 l8 8 m0 -8 l-8 8" stroke="#2a1c18" stroke-width="3"/><rect x="30" y="40" width="40" height="34" fill="${c}" stroke="#fff" stroke-width="3"/><rect x="14" y="42" width="14" height="10" fill="#e8d2a8"/><rect x="72" y="42" width="14" height="10" fill="#e8d2a8"/><rect x="34" y="76" width="12" height="18" fill="#c2a377"/><rect x="54" y="76" width="12" height="18" fill="#c2a377"/>`,
+	hexeye: (c) => `<path d="M6 50 Q50 20 94 50 Q50 74 6 50 Z" fill="#2a0d3d" stroke="#c77dff" stroke-width="6"/><circle cx="50" cy="48" r="11" fill="${c}"/><circle cx="50" cy="48" r="5" fill="#fff"/><path d="M22 66 L14 84 M38 72 L34 92 M62 72 L66 92 M78 66 L86 84" stroke="#c77dff" stroke-width="5" stroke-linecap="square"/>`,
+	blade: (c) => `<path d="M22 84 L80 12 L90 10 L88 20 L30 92 Z" fill="#dfe6f2" stroke="#8a93a8" stroke-width="3"/><path d="M12 70 L44 96" stroke="${c}" stroke-width="9" stroke-linecap="square"/><rect x="8" y="86" width="10" height="10" fill="#ffd24a"/><path d="M62 28 h14 m-7 -7 v14" stroke="#fff" stroke-width="4"/>`,
+	hands: (c) => `<rect x="2" y="38" width="16" height="24" fill="${c}"/><rect x="18" y="36" width="26" height="28" fill="#e8d2a8" stroke="#8a6a48" stroke-width="3"/><rect x="82" y="38" width="16" height="24" fill="${c}"/><rect x="56" y="36" width="26" height="28" fill="#e8d2a8" stroke="#8a6a48" stroke-width="3"/><path d="M50 8 v16 M38 14 l6 12 M62 14 l-6 12" stroke="#fff" stroke-width="4" stroke-linecap="square"/>`,
+	coin: (c) => `<circle cx="50" cy="50" r="36" fill="#ffd24a" stroke="#c8901a" stroke-width="7"/><rect x="45" y="28" width="10" height="44" fill="#c8901a"/><circle cx="34" cy="34" r="5" fill="#fff"/><circle cx="50" cy="50" r="46" fill="none" stroke="${c}" stroke-width="3" opacity=".6"/>`,
+	chain: (c) => `<ellipse cx="22" cy="50" rx="18" ry="12" fill="none" stroke="#dfe6f2" stroke-width="7"/><ellipse cx="78" cy="50" rx="18" ry="12" fill="none" stroke="#dfe6f2" stroke-width="7"/><ellipse cx="50" cy="50" rx="12" ry="20" fill="none" stroke="${c}" stroke-width="7"/>`,
+	fade: (c) => `<path d="M28 8 H72 V62 H28 Z" fill="#fff" stroke="${c}" stroke-width="5"/><rect x="36" y="16" width="28" height="20" fill="${c}"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="${30 + i * 9}" y="${68 + (i % 2) * 8}" width="6" height="6" fill="#fff" opacity=".7"/><rect x="${34 + i * 9}" y="${84 - (i % 2) * 6}" width="5" height="5" fill="${c}" opacity=".5"/>`).join('')}`,
 	beam: (c) => `<rect x="0" y="40" width="100" height="20" rx="10" fill="${c}" opacity=".75"/><rect x="0" y="46" width="100" height="8" rx="4" fill="#fff"/><circle cx="92" cy="50" r="14" fill="#fff" opacity=".85"/>`,
 	orb: (c) => `<circle cx="60" cy="50" r="26" fill="${c}" opacity=".8"/><circle cx="60" cy="50" r="14" fill="#fff"/><path d="M6 50 L40 40 L40 60 Z" fill="${c}" opacity=".5"/>`,
 	bullet: (c) => `<ellipse cx="68" cy="50" rx="22" ry="12" fill="${c}"/><ellipse cx="74" cy="48" rx="9" ry="4" fill="#fff"/><path d="M4 44 H44 M10 56 H46 M0 50 H40" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".6"/>`,
@@ -231,6 +241,8 @@ export function hazardsHTML(hz, seed = '') {
 // the site already uses), at a pitch of its own. A figure's sound is { n: the kit's sound, p: pitch, v: volume }; a move's
 // TYPE shifts the pitch a little (a Fire beam does not sound like an Ice one). Sound only: a fight plays the same with it off.
 export const SOUND = Object.freeze({
+	// (polish 2, stage 8: the second set's own ideas, by the kit's own sounds)
+	doll: { n: 'paper1', p: 0.8, v: 0.55 }, hexeye: { n: 'holo1', p: 0.55, v: 0.45 }, blade: { n: 'slice1', p: 1.35, v: 0.5 }, hands: { n: 'paper1', p: 1.4, v: 0.5 }, coin: { n: 'glass1', p: 1.8, v: 0.35 }, chain: { n: 'glass3', p: 1.3, v: 0.35 }, fade: { n: 'whoosh1', p: 0.7, v: 0.4 },
 	// shots
 	beam: { n: 'whoosh', p: 1.5, v: 0.55 }, orb: { n: 'holo1', p: 1.2, v: 0.5 }, bullet: { n: 'whoosh1', p: 1.6, v: 0.5 }, flame: { n: 'whoosh2', p: 0.9, v: 0.6 }, drop: { n: 'whoosh1', p: 1.1, v: 0.5 },
 	shard: { n: 'glass1', p: 1.4, v: 0.4 }, sting: { n: 'slice1', p: 1.5, v: 0.45 }, wisp: { n: 'holo1', p: 0.7, v: 0.45 }, streak: { n: 'whoosh1', p: 1.3, v: 0.5 }, wind: { n: 'whoosh2', p: 1.2, v: 0.55 },

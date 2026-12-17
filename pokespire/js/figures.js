@@ -10,7 +10,8 @@
 /** How many ticks a head is in the air (30 ticks a second). */
 export const TRAVEL_TICKS = Object.freeze({ shot: 6, fall: 5 });
 /** How long each mark is shown, in ticks. */
-export const MARK_LIFE = Object.freeze({ fist: 8, fangs: 10, slash: 9, impact: 8, burst: 10, skull: 14, eye: 12, wave: 12, shield: 14, heal: 16, up: 14, aura: 14, cards: 12, down: 14, spiral: 14, spikes: 12, sun: 14, rain: 14, snow: 14, sand: 14 });
+export const MARK_LIFE = Object.freeze({ fist: 8, fangs: 10, slash: 9, impact: 8, burst: 10, skull: 14, eye: 12, wave: 12, shield: 14, heal: 16, up: 14, aura: 14, cards: 12, down: 14, spiral: 14, spikes: 12, sun: 14, rain: 14, snow: 14, sand: 14,
+	doll: 14, hexeye: 14, blade: 12, hands: 14, coin: 12, chain: 14, fade: 14 });   // (polish 2, stage 8: the second set's own ideas)
 /** The figures that fly (their mark is a head). */
 export const HEADS = Object.freeze(['beam', 'orb', 'bullet', 'flame', 'drop', 'shard', 'sting', 'wisp', 'streak', 'wind', 'sound', 'leafstorm', 'bolt', 'boulder', 'starfall']);
 
@@ -129,6 +130,51 @@ export function drawMark(g, m, cols) {
 		case 'rain': g.fillStyle = '#6fb4ff'; for (let i = 0; i < 7; i++) { const rx = x - 12 + i * 4, ry = y - 18 + ((a * 3 + i * 5) % 26); line(g, rx, ry, rx - 1, ry + 3); } break;
 		case 'snow': g.fillStyle = '#e8f6ff'; for (let i = 0; i < 7; i++) { const rx = x - 12 + i * 4 + Math.sin(a * 0.5 + i) * 2, ry = y - 18 + ((a + i * 4) % 26); dot(g, rx, ry, i % 2 ? 1 : 2); } break;
 		case 'sand': g.fillStyle = '#e2c27a'; for (let i = 0; i < 3; i++) { const yy = y - 8 + i * 6; for (let j = -12; j <= 12; j += 2) dot(g, x + j + ((a * 2) % 4), yy + Math.sin((j + a * 2) * 0.5) * 2); } break;
+		// ---- polish 2, stage 8: the figures of the second set's own ideas. Each is drawn on a grid of z pixels (2 on a card's
+		//      picture, 1 in a fight), from its middle: P(gx, gy, w, h, colour).
+		case 'doll': case 'hexeye': case 'blade': case 'hands': case 'coin': case 'chain': case 'fade': {
+			const z = b >= 1.4 ? 2 : 1, P = (gx, gy, w, h, col) => { g.fillStyle = col; g.fillRect(R(x) + gx * z, R(y) + gy * z, w * z, h * z); };
+			const SKIN = '#e8d2a8', DARK = '#2a1c18';
+			if (m.kind === 'doll') {   // (a stitched doll that hops)
+				const hop = -R(2 * Math.sin(Math.min(1, k * 1.4) * 3.1416));
+				P(-5, -3 + hop, 2, 3, SKIN); P(3, -3 + hop, 2, 3, SKIN);   // (its arms)
+				P(-3, 3 + hop, 2, 3, '#c2a377'); P(1, 3 + hop, 2, 3, '#c2a377');   // (its legs)
+				P(-3, -3 + hop, 6, 6, '#c8504a'); P(0, -1 + hop, 2, 2, '#4a78b8'); P(-2, -2 + hop, 1, 1, W);   // (its body, a patch, a button)
+				P(-3, -9 + hop, 6, 6, SKIN); P(-2, -10 + hop, 4, 1, SKIN); P(-4, -8 + hop, 1, 4, '#c2a377'); P(3, -8 + hop, 1, 4, '#c2a377');   // (its cloth head)
+				P(-2, -7 + hop, 1, 2, DARK); P(1, -7 + hop, 2, 1, DARK); P(1, -6 + hop, 1, 1, DARK); P(-1, -5 + hop, 2, 1, '#8a2f2c');   // (a button eye, a stitched one, its mouth)
+			} else if (m.kind === 'hexeye') {   // (a mark that closes like an eye)
+				const open = 1 - Math.min(1, k * 1.25), ry = Math.max(1, R(5 * z * open));
+				g.fillStyle = '#c77dff'; ring(g, x, y, 8 * z, ry + 1); ring(g, x, y, 8 * z - 1, ry);
+				if (open > 0.25) { g.fillStyle = '#2a0d3d'; disc(g, x, y, Math.max(1, R(2 * z * open))); g.fillStyle = W; dot(g, x - z, y - z, z); }
+				g.fillStyle = '#c77dff'; for (let n = -2; n <= 2; n++) line(g, x + n * 3 * z, y + ry + 2, x + n * 4 * z, y + ry + 2 + 2 * z, z);   // (its lashes)
+			} else if (m.kind === 'blade') {   // (a blade with a shine that runs along it)
+				const L = 8 * z;
+				g.fillStyle = '#8a93a8'; line(g, x - L + 1, y + L, x + L + 1, y - L, z + 1);
+				g.fillStyle = '#dfe6f2'; line(g, x - L, y + L - 1, x + L, y - L - 1, z);
+				g.fillStyle = c0; line(g, x - L - z, y + L - 3 * z, x - L + 3 * z, y + L + z, z + 1);   // (the guard)
+				g.fillStyle = '#ffd24a'; dot(g, x - L - 2 * z, y + L + z, z + 1);   // (the pommel)
+				{ const t = Math.min(1, k * 1.6), sx = x - L + 2 * L * t, sy = y + L - 2 * L * t; g.fillStyle = W; g.fillRect(R(sx) - 2 * z, R(sy), 4 * z + 1, 1); g.fillRect(R(sx), R(sy) - 2 * z, 1, 4 * z + 1); }
+			} else if (m.kind === 'hands') {   // (two hands that meet)
+				const t = Math.min(1, k * 1.5), gap = R(4 * (1 - t));
+				for (const sd of [-1, 1]) { const hx = sd < 0 ? -5 - gap : 1 + gap; P(hx + (sd < 0 ? -3 : 4), -2, 3, 4, c1); P(hx, -2, 4, 4, SKIN); P(hx + (sd < 0 ? 4 : -1), -1, 1, 2, SKIN); P(hx + (sd < 0 ? 1 : 1), -3, 2, 1, SKIN); }
+				if (t >= 1) { g.fillStyle = W; for (let n = 0; n < 4; n++) { const an = n * 1.5708 + 0.7854; line(g, x + Math.cos(an) * 3 * z, y - 5 * z + Math.sin(an) * 2 * z, x + Math.cos(an) * 5 * z, y - 5 * z + Math.sin(an) * 3 * z); } }
+			} else if (m.kind === 'coin') {   // (a coin that turns)
+				const w = Math.abs(Math.cos(k * 3.1416)), r = 4 * z + 1;
+				for (let yy = -r; yy <= r; yy++) { const half = R(Math.sqrt(r * r - yy * yy) * Math.max(0.15, w)); g.fillStyle = '#c8901a'; g.fillRect(R(x) - half, R(y) + yy, half * 2 + 1, 1); if (half > 1) { g.fillStyle = '#ffd24a'; g.fillRect(R(x) - half + 1, R(y) + yy, half * 2 - 1, 1); } }
+				if (w > 0.5) { g.fillStyle = '#c8901a'; g.fillRect(R(x) - (z > 1 ? 1 : 0), R(y) - 2 * z, z, 4 * z + 1); g.fillStyle = W; dot(g, x - 2 * z, y - 3 * z, z); }
+			} else if (m.kind === 'chain') {   // (three links, pulled tight)
+				const tug = a % 4 < 2 ? 0 : 1;
+				for (let n = -1; n <= 1; n++) { g.fillStyle = n ? '#dfe6f2' : '#ffd24a'; const cx = x + n * 5 * z + (n ? tug * n : 0); ring(g, cx, y, n ? 3 * z + 1 : 2 * z, n ? 2 * z : 3 * z + 1); ring(g, cx, y, (n ? 3 * z + 1 : 2 * z) - 1, (n ? 2 * z : 3 * z + 1) - 1); }
+			} else {   // (fade: a card that fades away from its foot)
+				const gone = R(12 * Math.min(1, k * 1.2));
+				for (let yy = 0; yy < 12; yy++) for (let xx = 0; xx < 8; xx++) {
+					const edge = xx === 0 || xx === 7 || yy === 0 || yy === 11, from = 11 - yy;   // (rows from the foot)
+					if (from < gone - 3) continue; if (from < gone && (xx + yy + a) % 2) continue;
+					P(-4 + xx, -6 + yy, 1, 1, edge ? W : yy < 5 ? c1 : yy === 5 ? W : '#dfe6f2');
+				}
+			}
+			break;
+		}
 		default: g.fillStyle = c1; ring(g, x, y, 4 + 8 * k);
 	}
 	g.globalAlpha = 1;
