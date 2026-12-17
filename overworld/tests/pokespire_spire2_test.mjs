@@ -66,8 +66,8 @@ A(open.length <= TODO_AT_MOST, `${MAP.length - open.length} of ${MAP.length} car
 
 // ================================================================= the relic checklist
 const RMAP = read('spire2_relics.json'), RFIRST = read('spire_relics.json');
-const RDONE = ['starter', 'common', 'uncommon', 'rare'];
-const RTODO_AT_MOST = 139;
+const RDONE = ['starter', 'common', 'uncommon', 'rare', 'shop', 'event'];
+const RTODO_AT_MOST = 91;
 A(RMAP.length === 298 && same(count(RMAP, (r) => r[0]), { starter: 10, common: 30, uncommon: 40, rare: 50, shop: 30, event: 35, ancient: 102, none: 1 }), 'the relic checklist has a row for each of that game\'s 298 relics: 10 starter, 30 common, 40 uncommon, 50 rare, 30 from the shop, 35 from events, 102 from its Ancients, and 1 more', count(RMAP, (r) => r[0]));
 A(RMAP.every((r) => r.length === 6 && typeof r[1] === 'string' && ['', 'red', 'green', 'blue', 'regent', 'necro'].includes(r[2]) && r[3].length > 5 && (r[4] === null || /^(key|item):[a-z0-9-]+$/.test(r[4])) && (r[5] === '' || r[5] === 'first')), 'every row is [tier, name, whose, what it does, answer, how]');
 A(new Set(RMAP.map((r) => r[1])).size === RMAP.length, 'no relic is listed twice (a name ending in ??? is the weaker copy of a relic, from one event: a row of its own)');
@@ -1004,7 +1004,7 @@ const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, fille
 	A(K7.every((k) => gameItem.has(norm2(k.name))), 'each is named after an item of the overworld game (the owner: its remaining items first)', K7.filter((k) => !gameItem.has(norm2(k.name))).map((k) => k.name));
 	A(SPIRE2_KEYS.every((k) => !old.has(norm2(k.name)) && !theirs.has(norm2(k.name)) && !KEY_ITEMS.some((x) => x.id === k.id) && !SPIRE_KEYS.some((x) => x.id === k.id)) && new Set(SPIRE2_KEYS.map((k) => norm2(k.name))).size === SPIRE2_KEYS.length, 'none takes a name or an id in use, or a name of that game', SPIRE2_KEYS.filter((k) => old.has(norm2(k.name)) || theirs.has(norm2(k.name))).map((k) => k.name));
 	const used = new Set(RMAP.filter((r) => r[4] && r[5] !== 'first').map((r) => r[4]));
-	A(SPIRE2_KEYS.every((k) => used.has('key:' + k.id)) && RMAP.filter((r) => r[4] && r[5] !== 'first' && !SPIRE2_KEYS.some((k) => 'key:' + k.id === r[4])).map((r) => r[4]).sort().join() === 'key:bicycle,key:galaricacuff,key:masterpieceteacup', 'every one is the answer to a row; 3 more rows are answered by a key item there already was (Bicycle, Galarica Cuff, Masterpiece Teacup)');
+	A(SPIRE2_KEYS.every((k) => used.has('key:' + k.id)) && RMAP.filter((r) => r[4] && r[5] !== 'first' && !SPIRE2_KEYS.some((k) => 'key:' + k.id === r[4])).map((r) => r[4]).sort().join() === 'key:bicycle,key:galaricacuff,key:masterpieceteacup,key:starfberry', 'every one is the answer to a row; 4 more rows are answered by a key item there already was (Bicycle, Galarica Cuff, Masterpiece Teacup, Starf Berry)');
 	A(SPIRE2_KEYS.every((k) => ITEM_ICON[k.id]), 'each has its icon', SPIRE2_KEYS.filter((k) => !ITEM_ICON[k.id]).map((k) => k.id));
 	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
 	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules22_records.json'), 'utf8'));
@@ -1087,6 +1087,90 @@ const RL = (ids, cards = [], o = {}, filler = 't:zero') => withHand(cards, fille
 	A(ev && ev.length > 0 && ev.every((hp) => hp === 6), 'Blue Card: coming to an event heals your Pokemon 5 HP', ev);
 	const rest = until(['honey'], (Q, a, keys) => { if (a.t !== 'heal') return null; const P = structuredClone(Q); P.relics.push(...keys.map(K)); const n = P.bag.length; const N = Run.actRun(P, a); return [N.bag.length - n, N.bag.slice(-2).every((id) => ITEM.get(id).berry)]; });
 	A(rest && rest[0] === 2 && rest[1], 'Honey: a rest at a Pokemon Center finds 2 berries', rest);
+}
+// ================================================================= the second set's KEY ITEMS, batch 8 (rules 24): the Mart's own and the events'
+{
+	const K8 = SPIRE2_KEYS.filter((k) => k.since === 24), k8 = new Set(K8.map((k) => k.id));
+	A(K8.length === 47 && same(count(K8, (k) => k.tier), { shop: 18, event: 29 }) && K8.every((k) => k.kind === 'key' && k.text.length > 8 && (k.passive || k.triggers || k.run || k.gain) && KEY.get(k.id) === k), 'batch 8 is 47 key items: 18 the Poke Mart sells and 29 that events give', count(K8, (k) => k.tier));
+	const bagSrc = fs.readFileSync(path.join(HERE, '../bag.js'), 'utf8');
+	const gameItem = new Set([...bagSrc.slice(bagSrc.indexOf('export const ITEMS = {')).matchAll(/^\t[a-z0-9_]+:\s*\{\s*name:\s*'([^']+)'/gm)].map((m) => norm2(m[1])));
+	const OTHER = JSON.parse(fs.readFileSync(path.join(HERE, '../../tools/pokespire/item_names.json'), 'utf8')), otherBy = new Map(Object.entries(OTHER).map(([n, f]) => [norm2(n), f]));
+	const src = (k) => (gameItem.has(norm2(k.name)) ? 'overworld' : otherBy.get(norm2(k.name)) || null);
+	A(SPIRE2_KEYS.every((k) => src(k)) && K8.filter((k) => src(k) === 'overworld').length === 33, 'every key item of the second set is named after an item of the project: the overworld game\'s first (33 of this batch: its last TMs and HMs), then the other games\'', SPIRE2_KEYS.filter((k) => !src(k)).map((k) => k.name));
+	A(Object.values(OTHER).every((f) => fs.existsSync(path.join(HERE, '../..', f))) && same(count(K8.filter((k) => src(k) !== 'overworld'), (k) => src(k).split('/')[0]), { micatro: 12, micasurvivor: 1, pairofpears: 1 }), 'the other 14 are items of Micatro\'s Pokermon (12), one of MicaSurvivor\'s and a charm of Pair of Pears', count(K8.filter((k) => src(k) !== 'overworld'), (k) => src(k).split('/')[0]));
+	const digest = (R) => ({ phase: R.phase, act: R.act, floor: R.floor, money: R.money, badges: R.badges, stats: R.stats, team: R.team.map((m) => [m.species, m.level, m.hp, m.maxHp, m.deck.length]), relics: R.relics.map((r) => r.id), rng: R.rng });
+	const OLD = JSON.parse(fs.readFileSync(path.join(HERE, 'pokespire_rules23_records.json'), 'utf8'));
+	const mine = [...CARD.entries()].filter(([k]) => /^(t:|h:|h\d+:)/.test(k)); for (const [k] of mine) CARD.delete(k);
+	const bad = OLD.filter((r) => { const o = Rec.replay(r.seed, r.campaign, r.acts); return !(o && o.done && o.n === Rec.count(r.acts) && o.R.rev === 23 && same(digest(o.R), r.end) && !o.R.relics.some((x) => k8.has(x.id))); });
+	for (const [k, v] of mine) CARD.set(k, v);
+	A(Run.RUN_REV >= 24 && OLD.length === 8 && OLD.every((r) => Rec.rulesOf(r.acts) === 23) && bad.length === 0, 'the eight runs recorded under rules 23 play to the very same end, and find no key item of batch 8', bad.map((r) => r.seed));
+}
+// ---- in a fight
+{
+	let d, S = RL(['hm04strength']); A(me(S).conds.dexterity === 2, 'HM04 Strength: 2 Dexterity at the start of the combat for a Pokemon that holds no item');
+	S = RL(['hm03surf']); A(me(S).energy === 1 && me(end(S)).energy === 4, 'HM03 Surf: 2 less energy on the first turn, 1 more on the others');
+	S = RL(['tmflamethrower'], ['t:ex', 't:ex']); S = PL(S, 't:ex'); const n1 = inHand(S, /t:ex/); S = PL(S, 't:ex'); S = PL(S, 't:ex'); A(n1 === 2 && inHand(S, /t:ex/) === 0, 'TM Flamethrower: the first Skill Exhausted each combat comes back as a copy, once');
+	S = RL(['tmshadowball'], ['t:basic', 'tr-megaguard', 't:block']); S = end(S); A(raw(S).exhaust.filter((x) => /t:basic|megaguard/.test(x.id)).length === 2 && !raw(S).exhaust.some((x) => /t:block/.test(x.id)), 'TM Shadow Ball: a plain 1-cost Attack and a plain 1-cost Block card left in the hand are Exhausted; other cards are not');
+	S = RL(['tmflashcannon'], ['t:zero']); raw(S).hand.push({ k: 9950, id: 'sx-megastrike+' }, { k: 9951, id: 'sx-megastrike+' }); raw(S).energy = 5; { const h0 = foe(S).hp; S = playId(S, /^sx-megastrike\+$/); const h1 = foe(S).hp; S = playId(S, /^sx-megastrike\+$/); A(h0 - h1 === 29 && h1 - foe(S).hp === 20, 'TM Flash Cannon: the first upgraded Attack of the turn deals 9 more (20 becomes 29), the second does not'); }
+	S = RL(['hm05flash'], ['t:block']); S = end(S); A(me(S).hand.length === 10, 'HM05 Flash: the hand is kept on the first turn'); S = end(S); A(me(S).hand.length === 5, 'and only then');
+	S = RL(['tmearthquake'], ['t:zero'], { fill: 0, foes: 2 }); S = PL(S, 't:zero'); S = end(S); A(foe(S, 0).hp === 280 && foe(S, 1).hp === 280, 'TM Earthquake: ending the turn with an empty hand deals 20 to ALL enemies');
+	S = RL(['tmdarkpulse'], ['tr-cursescript'], { foeCard: 't:foehit', foeHp: 300 }); rawFoe(S).c.hex = 400; { const hp = me(S).hp; const Q = end(RL(['tmdarkpulse'], [], { foeCard: 't:foehit' })); A(hp - me(Q).hp === 10, 'an enemy with less Hex than HP hits as it does (10)'); }
+	S = fight(Array(10).fill('t:zero'), { foeCard: 't:foehit', relics: ['tmdarkpulse'], foes: 2 }); rawFoe(S, 0).c.hex = 300; rawFoe(S, 0).hp = 300; rawFoe(S, 1).hp = 300; { const hp = me(S).hp; S = end(S); A(hp - me(S).hp === 5 + 10, 'TM Dark Pulse: an enemy with no more HP than Hex deals half damage (5; the other 10)', hp - me(S).hp); }
+	S = RL(['thickclub'], ['t:zero']); raw(S).hand.push({ k: 9952, id: 'sx-helpingstrike' }, { k: 9953, id: 'tr-helpingguard' }); { const h0 = foe(S).hp; S = playId(S, /^sx-helpingstrike$/); const dd = h0 - foe(S).hp; const b0 = me(S).block; S = playId(S, /^tr-helpingguard$/); const plain = fight(Array(10).fill('t:zero')); raw(plain).hand.push({ k: 9954, id: 'sx-helpingstrike' }, { k: 9955, id: 'tr-helpingguard' }); let P = playId(plain, /^sx-helpingstrike$/); const pd = 300 - foe(P).hp; P = playId(P, /^tr-helpingguard$/); A(dd === pd * 2 && me(S).block - b0 === me(P).block * 2 && pd > 0, 'Thick Club: Helping Strikes deal double damage and Helping Guards give double Block', [dd, pd, me(S).block, me(P).block]); }
+	S = RL(['tmprotect', 'mysteryberryjuice', 'tmtoxic', 'tmswordsdance']); A(me(S).block === 4 && me(S).conds.strength === 3 && me(S).hp === me(S).maxHp - 4, 'TM Protect: 4 Block at the start of the combat; TM Swords Dance: 3 Strength; TM Toxic: 4 HP lost (Mystery Berry Juice heals 1 first, at full HP)', [me(S).block, me(S).hp, me(S).maxHp]);
+	S = RL(['mysteryberryjuice'], [], { hp: 20 }); A(me(S).hp === 21, 'Mystery Berry Juice: 1 HP healed at the start of the combat');
+	S = RL(['leek']); A(me(S).hand.length === 3 && me(end(S)).hand.length === 5, 'Leek: 2 fewer cards on the first turn');
+	S = RL(['tmaerialace'], ['t:hit', 't:hit', 't:block']); S = PL(S, 't:hit', foe(S).uid); S = PL(S, 't:hit', foe(S).uid); A(me(S).block === 2, 'TM Aerial Ace: 1 Block for each Attack played');
+	S = RL(['ghostlyberryjuice'], ['t:ex', 't:ex']); S = PL(S, 't:ex'); S = PL(S, 't:ex'); A(foe(S).hp === 298, 'Ghostly Berry Juice: 1 damage to a random enemy for each card Exhausted');
+	S = RL(['tmenergyball', 'tmwaterpulse']); for (let i = 0; i < 3; i++) S = end(S); const t4 = [me(S).hand.length, me(S).energy]; S = end(S); A(t4[0] === 7 && t4[1] === 3 && me(S).energy === 4 && me(S).hand.length === 5, 'TM Water Pulse: 2 more cards on every 4th turn; TM Energy Ball: 1 energy on every 5th', [t4, me(S).hand.length, me(S).energy]);
+	S = RL(['occultberryjuice'], ['t:hit']); S = PL(S, 't:hit', foe(S).uid); S = end(S); A(foe(S).hp === 288, 'Occult Berry Juice: at the start of your turn the last Attack you played happens again'); S = end(S); A(foe(S).hp === 282, 'and again the turn after');
+	S = RL(['tmwillowisp'], ['tr-doubletraining'], { foes: 2 }); S = PL(S, 'tr-doubletraining'); A(foe(S, 0).hp === 292 && foe(S, 1).hp === 292, 'TM Will-O-Wisp: a Power played deals 8 to ALL enemies');
+	S = RL(['tmstealthrock'], [], { foes: 2 }); const s1 = foe(S, 1).hp; S = end(S); const s2 = foe(S, 1).hp; S = end(S); A(s1 === 299 && s2 === 297 && foe(S, 1).hp === 294, 'TM Stealth Rock: the number of the turn as damage to ALL enemies at the start of each turn (1, 2, 3)');
+	S = RL(['hm06rocksmash'], [], { foeCard: 't:foehit' }); { const hp = me(S).hp; S = end(S); A(hp - me(S).hp === 7, 'HM06 Rock Smash: 3 Block at the end of a turn with none (a hit of 10: 7)'); }
+	S = RL(['tmthunderwave']); A(me(S).conds.confusion > 0, 'TM Thunder Wave: you start each combat Confused');
+	S = RL(['tmbrickbreak'], ['t:basic', 't:hit']); A(dealt(S, 't:basic')[0] === 7 && dealt(S, 't:hit')[0] === 6, 'TM Brick Break: a plain 1-cost Attack deals 1 more');
+	A(['fan', 'fridge'].every((id) => same(KEY.get(id).run, {}) && !KEY.get(id).triggers && !KEY.get(id).passive && !KEY.get(id).gain), 'Fan and Fridge do nothing at all');
+}
+// ---- on the road
+{
+	const { chooseRun } = await import('../../pokespire/js/autoplay.js');
+	const lcg = (x) => () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+	const K = (id) => ({ kind: 'key', id });
+	const fresh = (seed = 5150) => { let Q = Run.newRun({ seed, rev: Run.RUN_REV }); Q = Run.actRun(Q, Run.legalRun(Q).find((a) => a.t === 'pick')); return Q; };
+	const win = (keys, prep, seed = 4242) => {
+		let Q = Run.newRun({ seed, rev: Run.RUN_REV }); const r = lcg(seed); for (let n = 0; n < 300 && !(Q.combat && Q.combat.phase === 'player'); n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		Q.relics.push(...keys.map(K)); if (prep) prep(Q); for (const u of Q.combat.units) if (u.side === 'foe') u.hp = 1;
+		for (let n = 0; n < 400 && Q.combat && Q.combat.phase !== 'won' && Q.phase !== 'lost'; n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		return Q;
+	};
+	const ups = (Q) => Q.team.reduce((n, m) => n + m.deck.filter((id) => /\+$/.test(id)).length, 0);
+	{ const Q = fresh(); const u0 = ups(Q); Run.gainKey(Q, 'tmxscissor'); const u1 = ups(Q); Run.gainKey(Q, 'tmcalmmind'); A(u1 - u0 === 3 && Q.team.flatMap((m) => m.deck).filter((id) => /\+$/.test(id) && CARD.get(id).kind === 'attack').length === 3 && ups(Q) > u1, 'TM X-Scissor: 3 random Attacks are upgraded when you get it; TM Calm Mind: Skills', [u0, u1, ups(Q)]); }
+	{ const Q = fresh(); Run.gainKey(Q, 'tmdragonclaw'); Run.gainKey(Q, 'tmnastyplot'); const kept = Q.team.flatMap((m) => m.bottled || []); A(ups(Q) >= 1 && kept.length >= 1 && kept.some((id) => CARD.get(id).kind === 'attack'), 'TM Dragon Claw and TM Nasty Plot: a card is upgraded and one is kept ready', [ups(Q), kept]); }
+	{ const Q = fresh(); const mh = Q.team.map((m) => m.maxHp); Run.gainKey(Q, 'leek'); Run.gainKey(Q, 'mangocharm'); A(Q.team.every((m, i) => m.maxHp === mh[i] + 13), 'Leek: 10 max HP for each Pokemon when you get it; Mango Charm: 3'); }
+	{ const Q = fresh(); const n = Q.team.reduce((a, m) => a + m.deck.filter((id) => id === 'sx-swoopingdive').length, 0); Run.gainKey(Q, 'hm02fly'); A(Q.team.reduce((a, m) => a + m.deck.filter((id) => id === 'sx-swoopingdive').length, 0) === n + 1, 'HM02 Fly: a Pokemon learns Swooping Dive'); }
+	{ const Q = fresh(); for (const m of Q.team) m.hp = Math.min(m.hp, 20); const hp = Q.team.map((m) => m.hp); const u0 = ups(Q); Run.gainKey(Q, 'tmsludgebomb'); const mid = Q.team.map((m) => m.hp); Run.gainKey(Q, 'starryberryjuice');
+		A(Q.team.every((m, i) => mid[i] === Math.max(1, hp[i] - 15) && m.hp === Math.min(m.maxHp, mid[i] + Math.ceil(m.maxHp * 0.1))) && ups(Q) === u0 + 2, 'TM Sludge Bomb: each Pokemon loses 15 HP (never its last) and 2 random cards are upgraded; Starry Berry Juice: each heals 10% of its max HP', [hp, mid, Q.team.map((m) => m.hp)]); }
+	{ const Q = fresh(); Run.gainKey(Q, 'energizedberryjuice'); Run.gainKey(Q, 'tmbulkup'); Run.gainKey(Q, 'hm08dive'); A(same(Q.teas, { up: 1, str: 5, daze: 1 }), 'the three that work for the next combats are noted on the run'); }
+	{ const Q = win([], (q) => { q.teas = { up: 1, str: 5, daze: 1 }; }); A(same(Q.teas, { up: 1, str: 5, daze: 1 }), 'a fight that had begun before them is not counted'); }
+	{ let Q = Run.newRun({ seed: 4242, rev: Run.RUN_REV }); const r = lcg(4242); Q.teas = { up: 1, str: 2, daze: 1 }; for (let n = 0; n < 300 && !(Q.combat && Q.combat.phase === 'player'); n++) Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r));
+		const u = Q.combat.units.filter((x) => x.side === 'you')[0]; A(same(Q.teas, { up: 0, str: 1, daze: 0 }) && u.c.strength === 2 && u.hand.every((x) => /\+$/.test(x.id) || !CARD.has(x.id + '+')) && [...u.draw, ...u.hand, ...u.discard].filter((x) => /^st-daze/.test(x.id)).length === 2, 'in the next combat: 2 Strength (TM Bulk Up, 5 combats), the first hand upgraded (Energized Berry Juice, once), 2 Daze in the draw pile (HM08 Dive, once)', [Q.teas, u.c.strength, u.hand.map((x) => x.id)]); }
+	{ const A0 = win([]), B0 = win(['bottlecap']); const extra = B0.pending.reward.cards[B0.pending.reward.cards.length - 1]; A(B0.pending.reward.cards.length === A0.pending.reward.cards.length + 1 && CARD.get(extra.id).trainer, 'Bottle Cap: every card reward has 1 more card, a Trainer card'); }
+	{ const A0 = win([]), B0 = win(['megastone']); A(B0.team.every((m, i) => m.maxHp === A0.team[i].maxHp + 1), 'Mega Stone: a fight that pays gives each Pokemon 1 max HP'); }
+	{ const B0 = win(['tmicebeam']), C0 = win(['tmicebeam'], (q) => { q.combat.units.filter((u) => u.side === 'you')[0].ctr.hpLost = 3; }); A(B0.pending.reward.cards.every((c) => /\+$/.test(c.id) || !CARD.has(c.id + '+')) && C0.pending.reward.cards.some((c) => !/\+$/.test(c.id)), 'TM Ice Beam: after a combat with no HP lost the cards of the reward are upgraded; not after one with HP lost'); }
+	{ const A0 = win([]), B0 = win(['tmdazzlinggleam']); A(A0.pending.reward.cards.filter((c) => /\+$/.test(c.id)).length === 0 && B0.pending.reward.cards.filter((c) => /\+$/.test(c.id)).length === 1, 'TM Dazzling Gleam: a random card of each card reward is upgraded'); }
+	{ let Q = win(['tmsubstitute']); const a = Run.legalRun(Q).find((x) => x.t === 'take'), c = Q.pending.reward.cards[a.i], n = Q.team[c.m].deck.length; Q = Run.actRun(Q, a); A(Q.team[c.m].deck.length === n + 2 && Q.team[c.m].deck.slice(-2).every((id) => id === c.id), 'TM Substitute: a card taken from a reward is learned twice'); }
+	{ let Q = win(['teraorb'], null); const cards = Q.pending.reward.cards; cards[0].id = 'tr-megaguard'; const a = Run.legalRun(Q).find((x) => x.t === 'take' && x.i === 0), m = cards[0].m; Q = Run.actRun(Q, a); A(Q.team[m].deck[Q.team[m].deck.length - 1] === 'tr-megaguard+', 'Tera Orb: a card that gives Block is upgraded when it is learned'); }
+	{ const Q = win(['tmrockslide'], (q) => { q.fight.type = 'elite'; q.evolve = { tmrockslide: 4 }; }), P = win(['tmrockslide'], (q) => { q.evolve = { tmrockslide: 4 }; }); A(Q.relics.some((r) => r.id === 'tmswordsdance') && !Q.relics.some((r) => r.id === 'tmrockslide') && P.relics.some((r) => r.id === 'tmrockslide'), 'TM Rock Slide: the 5th elite beaten turns it into the TM Swords Dance; a fight that is no elite does not count'); }
+	{ const Q = win(['itemizedberryjuice'], (q) => { q.evolve = { itemizedberryjuice: 4 }; }), P = win(['itemizedberryjuice']); A(Q.relics.length === P.relics.length + 3 && Q.evolve.itemizedberryjuice === 'done', 'Itemized Berry Juice: after 5 combats won it gives 3 random key items, once'); }
+	{ const Q = fresh(); A(Run.runFxOf(Q, 'afterRestEnergy') == null, 'no rest energy with no key item'); Q.relics.push(K('hm07waterfall')); A(Run.runFxOf(Q, 'afterRestEnergy') === 1, 'HM07 Waterfall: 1 more energy in the combat after a rest'); }
+	const until = (keys, test) => { for (const seed of [11, 12, 13, 14, 15, 16]) { let Q = Run.newRun({ seed, rev: Run.RUN_REV }); const r = lcg(seed); for (let n = 0; n < 900 && Q.phase !== 'won' && Q.phase !== 'lost'; n++) { const a = chooseRun(Q, Run.legalRun, r); const got = test(Q, a, keys); if (got) return got; Q = Run.actRun(Q, a); } } return null; };
+	const rest = until(['tmroost'], (Q, a, keys) => { if (a.t !== 'heal') return null; const P = structuredClone(Q); P.relics.push(...keys.map(K)); const n = ups(P); return [ups(Run.actRun(P, a)) - n]; });
+	A(rest && rest[0] === 1, 'TM Roost: a rest at a Pokemon Center upgrades a random card too', rest);
+	const offered = (rev) => { const shop = new Set(), ev = new Set(); for (let i = 0; i < 30; i++) { let Q = Run.newRun({ seed: 3000 + i * 53, rev }); const r = lcg(3000 + i); for (let n = 0; n < 500 && Q.phase !== 'won' && Q.phase !== 'lost'; n++) { if (Q.phase === 'shop' && Q.pending && Q.pending.shop) for (const x of Q.pending.shop.stock) if (x.kind === 'key') shop.add(x.id); if (Q.phase === 'event' && Q.pending && Q.pending.options) for (const o of Q.pending.options) if (o.key) ev.add(o.key); Q = Run.actRun(Q, chooseRun(Q, Run.legalRun, r)); } } return [shop, ev]; };
+	const [shop24, ev24] = offered(Run.RUN_REV), [shop23, ev23] = offered(23);
+	const K8 = SPIRE2_KEYS.filter((k) => k.since === 24);
+	A([...shop24].some((id) => K8.some((k) => k.id === id && k.tier === 'shop')) && [...ev24].some((id) => K8.some((k) => k.id === id && k.tier === 'event')), 'in runs of these rules a Poke Mart sells one of the 18 and an event offers one of the 29', [[...shop24].length, [...ev24].length]);
+	A(![...shop23, ...ev23].some((id) => K8.some((k) => k.id === id)), 'in runs of rules 23 none of them is seen');
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

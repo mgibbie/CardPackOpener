@@ -500,7 +500,111 @@ def wing2(body, inner, line):
     return finish(im)
 
 
+# ---- the second Spire set's key items, batch 8: a disc for each TM and HM (its colour is the move's type), and a few objects
+def disc(body, light, band=None):
+    im, d = canvas()
+    d.ellipse([3, 3, 20, 20], fill=rgb(body))
+    d.ellipse([9, 9, 14, 14], fill=rgb('#f0f0f0'))
+    d.ellipse([11, 11, 12, 12], fill=rgb('#606068'))
+    d.arc([5, 5, 18, 18], 200, 260, fill=rgb(light))
+    if band:
+        d.rectangle([3, 16, 20, 17], fill=rgb(band))
+    return finish(im)
+
+
+def leek():
+    im, d = canvas()
+    d.line([(6, 20), (15, 8)], fill=rgb('#f0f0d8'), width=3)
+    d.line([(15, 8), (20, 3)], fill=rgb('#58b848'), width=3)
+    d.line([(16, 9), (21, 8)], fill=rgb('#48a040'), width=2)
+    return finish(im)
+
+
+def club():
+    im, d = canvas()
+    d.line([(5, 20), (13, 10)], fill=rgb('#c8b890'), width=3)
+    d.ellipse([11, 3, 20, 12], fill=rgb('#e0d4b0'))
+    d.point([(14, 6), (15, 5)], fill=rgb('#ffffff'))
+    return finish(im)
+
+
+def cap():
+    im, d = canvas()
+    d.ellipse([4, 7, 19, 18], fill=rgb('#c8ccd8'))
+    d.ellipse([7, 9, 16, 15], fill=rgb('#e8b830'))
+    for x in (5, 9, 13, 17):
+        d.point([(x, 19)], fill=rgb('#c8ccd8'))
+    return finish(im)
+
+
+def fan():
+    im, d = canvas()
+    d.ellipse([4, 2, 19, 15], fill=rgb('#e8ecf4'))
+    d.ellipse([10, 7, 13, 10], fill=rgb('#f08030'))
+    d.line([(11, 3), (11, 14)], fill=rgb('#a8b0c0'))
+    d.line([(5, 8), (18, 8)], fill=rgb('#a8b0c0'))
+    d.rectangle([10, 15, 13, 19], fill=rgb('#f08030'))
+    d.rectangle([7, 19, 16, 21], fill=rgb('#c86020'))
+    return finish(im)
+
+
+def fridge():
+    im, d = canvas()
+    d.rounded_rectangle([6, 2, 17, 21], radius=2, fill=rgb('#f08030'))
+    d.line([(6, 9), (17, 9)], fill=rgb('#c86020'))
+    d.rectangle([14, 5, 15, 7], fill=rgb('#f8f8f8'))
+    d.rectangle([14, 11, 15, 15], fill=rgb('#f8f8f8'))
+    return finish(im)
+
+
 DRAWN = {
+    'tmflamethrower': lambda: disc('#f08030', '#f8d0a0'),
+    'tmshadowball': lambda: disc('#705898', '#c8b8e0'),
+    'tmxscissor': lambda: disc('#a8b820', '#e0e890'),
+    'tmcalmmind': lambda: disc('#f85888', '#f8c0d0'),
+    'tmicebeam': lambda: disc('#98d8d8', '#e8f8f8'),
+    'tmroost': lambda: disc('#a890f0', '#e0d8f8'),
+    'tmflashcannon': lambda: disc('#b8b8d0', '#f0f0f8'),
+    'tmdragonclaw': lambda: disc('#7038f8', '#c8b0f8'),
+    'tmnastyplot': lambda: disc('#705848', '#c0a890'),
+    'tmearthquake': lambda: disc('#e0c068', '#f8e8b8'),
+    'tmdarkpulse': lambda: disc('#504038', '#a89080'),
+    'tmdazzlinggleam': lambda: disc('#ee99ac', '#f8e0e8'),
+    'tmprotect': lambda: disc('#a8a878', '#e0e0c0'),
+    'tmsubstitute': lambda: disc('#c8c8a0', '#f0f0d8'),
+    'tmaerialace': lambda: disc('#88a8f8', '#d8e4f8'),
+    'tmbulkup': lambda: disc('#c03028', '#f0a098'),
+    'tmsludgebomb': lambda: disc('#a040a0', '#e0a8e0'),
+    'tmenergyball': lambda: disc('#78c850', '#d0f0b8'),
+    'tmwillowisp': lambda: disc('#f8a050', '#f8e0b8'),
+    'tmstealthrock': lambda: disc('#b8a038', '#e8d890'),
+    'tmwaterpulse': lambda: disc('#6890f0', '#c8d8f8'),
+    'tmtoxic': lambda: disc('#804890', '#c8a0d8'),
+    'tmthunderwave': lambda: disc('#f8d030', '#fff4b0'),
+    'tmbrickbreak': lambda: disc('#d05848', '#f0b0a8'),
+    'tmswordsdance': lambda: disc('#d8d8b8', '#ffffff'),
+    'tmrockslide': lambda: disc('#907830', '#d8c080'),
+    'hm02fly': lambda: disc('#a890f0', '#e0d8f8', band='#484858'),
+    'hm03surf': lambda: disc('#6890f0', '#c8d8f8', band='#484858'),
+    'hm04strength': lambda: disc('#c03028', '#f0a098', band='#484858'),
+    'hm05flash': lambda: disc('#f8d030', '#fff4b0', band='#484858'),
+    'hm06rocksmash': lambda: disc('#b8a038', '#e8d890', band='#484858'),
+    'hm07waterfall': lambda: disc('#4878d8', '#b8ccf8', band='#484858'),
+    'hm08dive': lambda: disc('#3858a8', '#a0b8e8', band='#484858'),
+    'bottlecap': cap,
+    'megastone': lambda: gemstone('#58b8a8', '#c8f0e8'),
+    'thickclub': club,
+    'leek': leek,
+    'mysteryberryjuice': lambda: jar('#9868c8', '#585060', '#e0d0f8'),
+    'energizedberryjuice': lambda: jar('#f0c830', '#585060', '#fff8c0'),
+    'ghostlyberryjuice': lambda: jar('#705898', '#383840', '#c8b8e0'),
+    'occultberryjuice': lambda: jar('#383858', '#202030', '#a0a0d0'),
+    'starryberryjuice': lambda: jar('#5888d8', '#585060', '#fff8c0'),
+    'itemizedberryjuice': lambda: jar('#58b858', '#585060', '#d0f0c8'),
+    'teraorb': lambda: orb('#58c8c8', '#e0ffff', '#f090c0'),
+    'mangocharm': lambda: pendant('#f0a030', '#a07040'),
+    'fan': fan,
+    'fridge': fridge,
     'berry': lambda: berry('#5888d8', '#c8dcff', [7, 9, 16, 20]),
     'goldberry': lambda: berry('#e8b830', '#fff4b0', [6, 8, 17, 20], spots=[(12, 14), (14, 16)]),
     'przcureberry': lambda: berry('#f0d840', '#fffad0', [7, 10, 16, 21], leaf='#2a8a40'),
