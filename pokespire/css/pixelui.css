@@ -814,3 +814,13 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .ps-wentdecks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .ps-modal.ps-wentmodal .ps-wentdeck { max-height: 62vh; overflow-y: auto; }
 #stage.portrait .ps-num { min-width: 96px; } #stage.portrait .ps-num b { font-size: 22px; }
+
+/* (the end screen keeps to one line of it and a button, so that it still fits the screen; the button opens all of it) */
+#stage .ps-went:not(.ps-wentfull) { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 4px auto; }
+#stage .ps-wentline { font-size: 20px; color: #c9cedb; background: rgba(12, 14, 20, .8); padding: 6px 12px; }
+#stage .ps-wentline b { color: #fff6c8; font-weight: normal; }
+#stage .ps-went .btn.b-went { padding-top: 4px; padding-bottom: 4px; }
+.ps-modal.ps-wentall .modal-box { max-width: 1040px; }
+.ps-modal.ps-wentall .ps-wentfull { max-height: 64vh; overflow-y: auto; margin: 0 auto; }
+#stage.portrait .ps-wentline { font-size: 15px; }
+#stage .ps-went[hidden] { display: none; }

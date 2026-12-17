@@ -1722,14 +1722,22 @@ function howItWent(main, v, rc) {
 		const maps = []; for (const st of s.road) { (maps[st.act] = maps[st.act] || []).push(st.type); }
 		html += '<div class="ps-roads">' + maps.map((m, i) => (m ? `<div class="ps-road1" data-map="${i}"><span>Map ${i + 1}</span>${m.map((t) => nodeIcon(t === 'story' ? 'fight' : t)).join('<i></i>')}</div>` : '')).join('') + '</div>';
 		if (s.relics.length) html += '<div class="ps-wentkeys">' + s.relics.map((id) => `<span class="ps-relic key${KEY.get(id) && KEY.get(id).tier ? ' t-' + KEY.get(id).tier : ''}" data-key="${esc(id)}" title="${esc(itemName(id) + ': ' + itemText(id))}">${itemIcon(id, 'key')}</span>`).join('') + '</div>';
-		box.innerHTML = html;
+		// (the end screen must fit the screen: it shows one line and a button; the button opens all of it)
+		const full = h('div', 'ps-went ps-wentfull', html);
 		const decks = h('div', 'ps-wentdecks');
 		s.team.forEach((m, i) => decks.appendChild(btn(esc(m.name) + ' Lv ' + m.level + ': ' + m.deck.length + ' cards', 'grey b-wentdeck', () => modal(m.name + '\'s deck', (mb) => { const g = h('div', 'ps-pick ps-wentdeck'); for (const id of m.deck.slice().sort((a, b) => (CARD.get(a) || { name: a }).name.localeCompare((CARD.get(b) || { name: b }).name))) g.appendChild(cardEl(id, {})); mb.appendChild(g); }, { cls: 'ps-wentmodal' }), { title: 'See its deck' })).dataset.m = String(i));
-		box.appendChild(decks);
+		full.appendChild(decks);
+		// (a run that was lost says what beat it, in one line; a run that was won has its story there already. The button stands with the others.)
+		box.innerHTML = s.beat ? `<span class="ps-wentline">${s.beat.by ? 'Beaten by <b>' + esc(s.beat.by) + '</b>' + (s.beat.card ? ' with <b>' + esc(s.beat.card) + '</b>' : '') : 'Your last Pokémon fainted'}${s.beat.turn ? ', on turn ' + s.beat.turn : ''}${FIGHT_NAME[s.beat.fight] ? ' of ' + FIGHT_NAME[s.beat.fight] : ''}.</span>` : '';
+		box.hidden = !s.beat;
+		const row = main.querySelector('.ps-acts:last-of-type') || main;
+		for (const o of row.querySelectorAll('.b-went')) o.remove();
+		row.insertBefore(btn('How it went', 'grey b-went', () => modal('How it went', (mb) => mb.appendChild(full), { cls: 'ps-wentall' })), row.firstChild);
 		if (pad) pad.refresh(true);
 	};
-	if (RUNSTATS && RUNSTATS.key === key) { fill(RUNSTATS.s); return; }
-	box.innerHTML = '<div class="muted">Counting how it went…</div>';
+	box.hidden = true;
+	if (RUNSTATS && RUNSTATS.key === key) { const kept = RUNSTATS.s; setTimeout(() => fill(kept), 0); return; }   // (once the screen's buttons are there)
+	box.hidden = true;
 	setTimeout(() => { let s = null; try { s = runStats(rc.seed, rc.campaign || '', rc.acts); } catch (e) { s = null; } RUNSTATS = { key, s }; if (s) fill(s); else if (box.isConnected) box.remove(); }, 0);
 }
 function overScreen(main, v) {
