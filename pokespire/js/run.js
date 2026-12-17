@@ -632,8 +632,8 @@ const QUEST_EVENT = {
 	lantern: ['qu-lanternlight', 'it can\'t be played; at the next chapter it is a key item'],
 	divining: ['qu-hiddentreasure', 'it can\'t be played; after 5 more events it is a Lucky Bounty'],
 };
-function makeEvent(R) {
-	const id = pick(R, Object.keys(EVENTS).sort().filter((e) => (EVENTS[e].since || 0) <= R.rev && !(e === 'stranger' && !eventKeys(R).length) && !(R.rev >= 10 && e === 'ambush' && fx(R, 'noAmbush'))));
+function makeEvent(R, want) {
+	const id = want || pick(R, Object.keys(EVENTS).sort().filter((e) => (EVENTS[e].since || 0) <= R.rev && !(e === 'stranger' && !eventKeys(R).length) && !(R.rev >= 10 && e === 'ambush' && fx(R, 'noAmbush'))));
 	const opts = [];
 	const team = R.team.map((m, i) => [m, i]).filter(([m]) => m.hp > 0);
 	if (id === 'stranger') {
@@ -1091,3 +1091,4 @@ export const gainKeyForTest = (R, id) => { gainKey(R, id); while (choosing(R)) {
 export const levelUpForTest = (R, mi) => { levelUp(R, R.team[mi], 99); return R; };
 export const hpForTest = (level) => hpFor(level, 'you');
 export const eventIdForTest = (R) => makeEvent(R).event;
+export const eventForTest = (R, id) => { R.phase = 'event'; R.pending = makeEvent(R, id); return R; };   // (polish 2, stage 6: a run put at a named event)
