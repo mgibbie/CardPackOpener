@@ -107,6 +107,19 @@ const TYPE_FIG = { Fire: 'flame', Electric: 'bolt', Water: 'drop', Ice: 'shard',
 /** Which figure a card gets (from what it does, never from its name). */
 export function figureOf(card) {
 	const fx = card.fx || [], tags = card.tags || [], has = (op) => fx.some((f) => f.op === op);
+	// (polish 2, stage 8: THE SECOND SET'S OWN IDEAS have figures of their own. By rule, from what the card does, so that a new card
+	//  needs no list: a doll, a mark that closes like an eye, a blade with a shine, a wisp, two hands, a coin, a chain, a card fading.)
+	{
+		const does = JSON.stringify([fx, card.triggers || []]);   // (what it does when played, and what it does from then on)
+		if (card.doll || /"op":"doll/.test(does) || /"cond":"nextDoll"/.test(does)) return 'doll';
+		if (/"op":"hex/.test(does) || /"cond":"(hex|haunted|omen)"/.test(does)) return 'hexeye';
+		if (/"op":"(temper|temperPerHit|dmgBonus|fetchBlade)"/.test(does)) return 'blade';
+		if (card.kind === 'attack' && /"id":"tr-shade\+?"/.test(does)) return 'wisp';   // (an attack that leaves a Shade: a wisp flies. A card that is not an attack keeps the figure of what else it does.)
+		if (card.kind !== 'attack' && (card.target === 'ally' || /"to":"(ally|team)"/.test(does) || /"op":"(teamEnergy|drawNextTeam|blockShare|mimic)"/.test(does))) return 'hands';
+		if (/"op":"(rewardMoney|money)"/.test(does)) return 'coin';   // (not "bank": that is energy kept for the next turn)
+		if (card.kind !== 'attack' && card.retain) return 'chain';
+		if (card.kind !== 'attack' && card.ethereal) return 'fade';
+	}
 	if (card.kind === 'power') return 'aura';
 	if (card.kind === 'attack') {
 		if (tags.includes('ohko') || tags.includes('selfKO')) return 'skull';
@@ -139,6 +152,8 @@ export function figureOf(card) {
 	return 'spiral';
 }
 
+/** The vector drawing under the pixel one has no figure for the newer ideas: each wears the nearest older one there. */
+const SVG_AS = { doll: 'aura', hexeye: 'eye', blade: 'slash', hands: 'up', coin: 'burst', chain: 'shield', fade: 'spiral' };
 let uid = 0;
 /** The card's picture: an <svg> string (160 x 96, scaled by its frame). */
 export function artSVG(card) {
@@ -151,7 +166,7 @@ export function artSVG(card) {
 		+ `<filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`
 		+ `<rect width="${W}" height="${H}" fill="url(#${id}s)"/>`
 		+ `<g class="ps-art-motif">${(MOTIF[card.type] || MOTIF.Normal)(r, c)}</g>`
-		+ `<g class="ps-art-fig">${FIG[fig](r, c, id, fig === 'slash' ? Math.min(3, (hits && hits.hits) || (r() < 0.4 ? 2 : 1)) : 1)}</g>`
+		+ `<g class="ps-art-fig">${(FIG[fig] || FIG[SVG_AS[fig]] || FIG.spiral)(r, c, id, fig === 'slash' ? Math.min(3, (hits && hits.hits) || (r() < 0.4 ? 2 : 1)) : 1)}</g>`
 		+ `<g class="ps-art-dust">${many(6, () => star(r() * W, r() * H, 1 + r() * 2.2, c[3], 0.5 + r() * 0.4))}</g>`
 		+ `<rect width="${W}" height="${H}" fill="url(#${id}v)"/></svg>`;
 }
