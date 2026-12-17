@@ -75,12 +75,14 @@ const finish = (page) => page.evaluate(async () => {
 	const P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 	let g = 0;
 	while (P.run().phase === 'combat' && g++ < 80) {
-		const R = P.run(); for (const u of R.combat.units) { if (u.fainted) continue; if (u.side === 'foe') { u.hp = 1; u.block = 0; } else u.hp = u.maxHp; }
+		const R = P.run(); for (const u of R.combat.units) { if (u.fainted) continue; if (u.side === 'foe') { u.hp = 1; u.block = 0; u.c.identified = 1; for (const k of ['endure', 'buffer', 'substitute', 'intangible', 'doll', 'wideguard', 'quickguard']) delete u.c[k]; } else u.hp = u.maxHp; }   // (identified: no type keeps it from being hit)
 		const L = P.legal(); P.press(L.find((x) => x.t === 'fight' && x.a.t === 'play' && x.a.tgt) || L.find((x) => x.t === 'fight' && x.a.t === 'pick') || L.find((x) => x.t === 'fight' && x.a.t === 'done') || L.find((x) => x.t === 'fight' && x.a.t === 'end'));
 		if (P.run().phase === 'combat') await wait(20);
 	}
 	const st = document.getElementById('stage'), w = document.querySelector('.ps-outroword');
-	return { run: P.run().phase, view: P.view().phase, dom: st.dataset.phase, outro: P.outro(), word: w ? w.textContent : null, fainted: document.querySelectorAll('.ps-unit.side-foe.fainted').length, arena: !!document.querySelector('.ps-arena'), cls: st.classList.contains('ps-outro') };
+	// (if the fight is still on, what was left says why)
+	const stuck = P.run().phase === 'combat' ? { loops: g, foes: P.run().combat.units.filter((u) => u.side === 'foe' && !u.fainted).map((u) => [u.name, u.hp, u.types, Object.keys(u.c)]), hands: P.run().combat.units.filter((u) => u.side === 'you').map((u) => [u.name, u.fainted, u.energy, u.hand.map((x) => x.id)]), legal: P.legal().map((x) => x.a && x.a.t).join() } : null;
+	return { stuck, run: P.run().phase, view: P.view().phase, dom: st.dataset.phase, outro: P.outro(), word: w ? w.textContent : null, fainted: document.querySelectorAll('.ps-unit.side-foe.fainted').length, arena: !!document.querySelector('.ps-arena'), cls: st.classList.contains('ps-outro') };
 });
 const hitOf = `(e) => { if (!e) return false; const r = e.getBoundingClientRect(); const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!at && (at === e || e.contains(at)); }`;
 
@@ -155,6 +157,10 @@ try {
 		A(adv.down || (await tabs()).sel === mid, `[${name}] a spent hand can still be opened and looked at`);
 
 		// ================================================= WHAT THE ENEMIES PLAY
+		// (FLAKE FIXED, 2026-12-17: the enemies are woken and thawed BEFORE the ones that will play are listed. An enemy asleep at
+		//  this moment used to be left off the list, then woken below, then play: one card more than the list had.)
+		await page.evaluate(() => { const P = window.__pokespire, R = P.run(); for (const u of R.combat.units) { if (u.side === 'foe') { u.block = 0; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; if (u.intent) { u.intent.asleep = false; u.intent.frozen = false; } } else if (!u.fainted) u.hp = u.maxHp; } P.refresh(); });
+		await sleep(150);
 		const before = await page.evaluate(() => { const P = window.__pokespire; return { intents: P.view().combat.units.filter((u) => u.side === 'foe' && !u.fainted && u.intent && u.intent.id && !u.intent.asleep && !u.intent.frozen).map((u) => ({ uid: u.uid, name: u.name, card: u.intent.name })), shown: P.foePlays().length }; });
 		// (the intent can be pressed: the whole card)
 		const chip = await page.evaluate(() => { const c = document.querySelector('.ps-intent.can'); if (!c) return null; c.click(); return c.textContent; });
@@ -164,7 +170,6 @@ try {
 		A(chip && pop && before.intents.some((i) => pop.text.includes(i.card)) && pop.w > 80, `[${name}] pressing an enemy's intent opens the whole card`, [chip, pop]);
 		await page.keyboard.press('Escape');
 		await sleep(250);
-		await page.evaluate(() => { const R = window.__pokespire.run(); for (const u of R.combat.units) { if (u.side === 'foe') { u.block = 0; delete u.c.sleep; delete u.c.freeze; delete u.c.flinch; delete u.c.confusion; } else if (!u.fainted) u.hp = u.maxHp; } });
 		await page.evaluate(() => window.__pokespire.press({ t: 'fight', a: { t: 'end' } }));
 		const played = await page.evaluate(async (hitSrc) => { const hit = eval(hitSrc), P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms)); const pops = []; let most = 0;
 			// (the enemies move one at a time: each one's card is gathered while it is up)
