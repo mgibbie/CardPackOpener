@@ -128,3 +128,30 @@ a fight to check it does what its words say.
   - Three Skills had nothing to grow by and upgrade by drawing a card or a little Block (Choice Goggles, Mystic
     Droplet, Shiny Paint). **8 Powers have no upgraded form** (Miracle Bud has its own).
   - Nobody has played with these cards, and none has been looked at on the page.
+
+### Batch 3: the third character's 44 cards, and the Steel charge (2026-12-16). Rules 19.
+- **Answered:** all 44 open rows of the third character, and the fuel another card makes. **331 of 595 rows are
+  answered, 264 are open.** One row is answered by a card the first set already had (Blue's Provocation: the next Power
+  twice).
+- **The cards** (44): 30 Trainer cards (17 Skills, 12 Powers and the Charcoal Chip another card makes) named after
+  Poketactica items, and 14 attacks with a type.
+- **A fifth charge, Steel** (that game's "Glass"): at the end of your turn it deals its count (4 at first) to ALL
+  enemies and wears down by 1; burst, it deals 8 to ALL enemies. It is grey on the page and shows its count. A random
+  charge may be Steel only from rules 19 on.
+- **Rules 19.** Eight runs recorded under rules 18 (`pokespire_rules18_records.json`) play to the same end.
+- **New in a fight:** Surge for one turn; a charge at the start of the next turns; the Block of Ice charges shared with
+  the team for a turn; "whenever you make a status card" (its trigger, and a card that grows cheaper by it until
+  played); the first 0-cost Attack of the turn returning to the hand; the next Power free; a team-mate's next Powers
+  copied; 0-cost Attacks hitting harder for the whole team; energy spent this turn, counted; a card that costs 0, or
+  1 more, for the rest of the combat; every status card Exhausted at once; your last charge burst.
+- Test: `pokespire_spire2_test.mjs`, now 212 checks. `tools/pokespire/check_spire2_names.mjs` looks for a taken id or
+  name, a name that is that game's own, and a card with no upgraded form.
+- **Different from that game, or weak:**
+  - **"Focus"** is the game's Surge, **"Evoke"** its Burst, **"Dazed / Slimed / Wound"** its Daze, Goo and Bruise.
+  - **Rawst Bead** ("deal 8 damage to each enemy hit" when Lightning is evoked) deals its 8 to a random enemy.
+  - **"Another player"**: Dawn Paint works on the Pokemon that plays it when it stands alone; Plush Amethyst does
+    nothing then.
+  - Two Skills upgrade by drawing a card (Dawn Paint, Plush Sapphire). **12 Powers have no upgraded form.**
+  - **9 of Poketactica's 96 item names are left** for cards; the later batches will mostly use variations on names
+    already used.
+  - Nobody has played with these cards. The Steel charge has not been looked at on the page.

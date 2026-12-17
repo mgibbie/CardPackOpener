@@ -496,6 +496,7 @@ html.q-still #stage .ps-modal .modal-box { animation: none; }
 #stage .ps-charge.c-ice { background: #8fd8ea; }
 #stage .ps-charge.c-dark { background: #5a4a6a; }
 #stage .ps-charge.c-psychic { background: #e8679a; }
+#stage .ps-charge.c-steel { background: #8f9bb0; }
 #stage .ps-charge.empty { background: rgba(244, 239, 226, .14); }
 
 /* ================================================================ POLISH AFTER S7 (owner, 2026-12-16: "Continue to polish this up")
