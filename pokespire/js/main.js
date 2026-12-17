@@ -162,6 +162,7 @@ function endClosing() { if (CLOSING) { clearTimeout(CLOSING); CLOSING = null; } 
  *  The fight's last moment stays up for a second: the blow lands, the Pokemon faints, a word says how it went. Then the
  *  next screen is wiped in. Any press skips the wait. The run itself has already moved on (V is the real view). */
 let OUTRO = null;
+const OUTRO_MS = [];   // (how long each wait was set for: polish 2, stage 4)
 const OUTROS = [];   // (the last ones: 'won' | 'lost' | 'fled'; the tests read it)
 function showOutro(last) {
 	V = Run.viewRun(R);
@@ -172,7 +173,10 @@ function showOutro(last) {
 	word.setAttribute('role', 'status');
 	stage.appendChild(word);
 	OUTROS.push(how); if (OUTROS.length > 20) OUTROS.shift();
-	OUTRO = setTimeout(() => { OUTRO = null; closeThenDraw(); }, how === 'won' ? 1250 : 1500);
+	const ko = KOS[KOS.length - 1], beat = how === 'won' && ko && ko.last && performance.now() - ko.at < 200 && !STILL() ? KO_BEAT + ko.hold : 0;
+	if (beat) stage.classList.add('ko-beat');
+	OUTRO_MS.push((how === 'won' ? 1250 : 1500) + beat); if (OUTRO_MS.length > 20) OUTRO_MS.shift();
+	OUTRO = setTimeout(() => { OUTRO = null; stage.classList.remove('ko-beat'); closeThenDraw(); }, (how === 'won' ? 1250 : 1500) + beat);
 }
 /** The wait is over now (a press, or the next action): the real screen is drawn if the wait was on. */
 function endOutro(drawNow) { if (!OUTRO) return false; clearTimeout(OUTRO); OUTRO = null; stage.classList.remove('ps-outro'); if (drawNow) draw(); return true; }
@@ -181,7 +185,7 @@ addEventListener('keydown', (e) => { if (e.repeat) return; if (endOutro(true)) r
 function draw() {
 	if (OUTRO) { clearTimeout(OUTRO); OUTRO = null; }
 	if (STEPS) { clearTimeout(STEPS.t); STEPS = null; }
-	endClosing(); stage.classList.remove('ps-outro', 'ps-foeturn');
+	endClosing(); stage.classList.remove('ps-outro', 'ps-foeturn', 'ko-beat');
 	V = R ? Run.viewRun(R) : null;
 	render(V, legalNow());
 	if (publisher && publisher.push) publisher.push();
@@ -1097,6 +1101,28 @@ const hitsOf = (c) => ((c.fx || []).find((f) => f.op === 'dmg') || {}).hits || 1
 // before the first press). One sound of a kind in a frame, 4 at most, so a turn of many hits is not a wall of noise.
 const HEARD = [];   // (the last sounds asked for: [key, the kit's sound, pitch]; the tests read it)
 let frameSounds = new Set();
+// (polish 2, stage 4: KNOCK-OUTS LAND)
+const KO_HOLD = 110, KO_HOLD_LAST = 230, KO_BEAT = 650;   // (ms: the hold on the blow; on the last enemy's; the beat more before the reward)
+const KOS = [], CRIES = [];   // (the last knock-outs and the last cries asked for; the tests read them)
+const cryOf = (sp) => (SPECIES[sp] ? '/overworld/data/sounds/cries/' + String(sp).toLowerCase() + '.ogg' : '');
+/** A Pokemon that faints is heard by its OWN cry (the overworld game's), lower and slower. Where it has none, or it will not
+ *  play, the kit's faint sound is heard as before. With sound off, neither. */
+function faintCry(u) {
+	const sd = soundOf('faint');
+	if (!sd || frameSounds.has(sd.name) || frameSounds.size >= 4) return;
+	frameSounds.add(sd.name);
+	HEARD.push(['faint', sd.name, sd.pitch]); if (HEARD.length > 80) HEARD.shift();
+	const url = cryOf(u.species), kit = () => sfx.play(sd.name, sd.pitch, sd.vol);
+	const c = { uid: u.uid, species: u.species, url, rate: 0.72, how: !url ? 'kit' : !sfx.enabled() ? 'off' : !sfx.unlocked() ? 'locked' : 'cry' };
+	CRIES.push(c); if (CRIES.length > 30) CRIES.shift();
+	if (c.how !== 'cry') { if (c.how === 'kit') kit(); return; }
+	try {
+		const a = new Audio(url); let fell = false; const fall = () => { if (!fell) { fell = true; c.how = 'kit'; kit(); } };
+		a.preservesPitch = false; a.playbackRate = c.rate; a.volume = Math.max(0, Math.min(1, 0.5 * sfx.volume()));
+		a.addEventListener('error', fall, { once: true });
+		const p = a.play(); if (p && p.catch) p.catch(fall);
+	} catch (err) { c.how = 'kit'; kit(); }
+}
 function fxSound(key, type) {
 	const sd = soundOf(key, type);
 	if (!sd || frameSounds.has(sd.name) || frameSounds.size >= 4) return;
@@ -1217,7 +1243,7 @@ function combatScreen(main, v, L) {
 				else if (d0 > 0 && !u.fainted && !u.gone) { const gone = h('div', 'ps-doll gone', '<img src="icons/doll.png" alt="" draggable="false"><i class="ps-stuff s1"></i><i class="ps-stuff s2"></i><i class="ps-stuff s3"></i><i class="ps-stuff s4"></i>'); mon.appendChild(gone); setTimeout(() => gone.remove(), 900); DOLLFX.push({ uid: u.uid, fx: 'gone' }); }
 				if (DOLLFX.length > 30) DOLLFX.shift();
 			}
-			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); fxSound('faint'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }   // (it topples and lands in a puff of dust: motion.css)
+			if (u.fainted && !p.fainted) { e.classList.add('fx-faint'); faintCry(u); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }   // (it topples and lands in a puff of dust: motion.css)
 			if (u.side === 'you' && !step && !u.fainted && (u.energy < p.energy || (u.hand ? u.hand.length : 0) < p.hand) && C.round === was.round) e.classList.add('fx-lunge');
 			if (u.side === 'foe' && !u.fainted && (step ? step.by === u.uid && step.played : C.round > was.round && (!was.stepped || p.intent))) e.classList.add('fx-lunge');   // (after its own turn was shown, it does not lunge again)
 		} else if (!u.fainted) { e.classList.add('fx-enter'); const mon = e.querySelector('.ps-mon'); mon.appendChild(h('div', 'ps-dust d-l', '')); mon.appendChild(h('div', 'ps-dust d-r', '')); }
@@ -1251,6 +1277,16 @@ function combatScreen(main, v, L) {
 	}
 	// the weather has just changed: its sign shows over the arena once
 	if (shake) { arena.classList.add('shake-' + shake); arena.dataset.shake = shake; }
+	{	// (polish 2, stage 4: THE BLOW THAT DOES IT. The fight holds still for a few frames on the hit that knocks a Pokemon out,
+		//  longer for the last enemy; then the fall. On Still graphics nothing waits.)
+		const down = [...yours.querySelectorAll('.ps-unit.fx-faint'), ...foes.querySelectorAll('.ps-unit.fx-faint')].map((x) => x.dataset.uid);
+		if (down.length) {
+			const last = C.units.some((u) => u.side === 'foe' && down.includes(String(u.uid))) && !C.units.some((u) => u.side === 'foe' && !u.fainted && !u.gone);
+			const hold = STILL() ? 0 : last ? KO_HOLD_LAST : KO_HOLD;
+			KOS.push({ uids: down, last, hold, at: performance.now() }); if (KOS.length > 30) KOS.shift();
+			if (hold) { arena.classList.add('ko-hold'); setTimeout(() => arena.classList.remove('ko-hold'), hold); }
+		}
+	}
 	if (was && now.weather && now.weather !== was.weather) { const sign = { hail: 'snow' }[now.weather] || now.weather; arena.insertAdjacentHTML('beforeend', fxHTML(sign, '#fff')); fxSound(sign); signs.push({ fig: sign, type: { sun: 'Fire', rain: 'Water', snow: 'Ice', sand: 'Ground' }[sign] || 'Normal' }); }
 	// a terrain has just spread: a ring of its color over the arena, once
 	if (was && now.terrain && now.terrain !== was.terrain) { arena.insertAdjacentHTML('beforeend', fxHTML('aura', { electric: '#f7d02c', grassy: '#7ac74c', misty: '#f0a8d0', psychic: '#c77dff' }[now.terrain] || '#fff').replace('mf-self', 'mf-field')); fxSound('terrain'); }
@@ -1675,6 +1711,7 @@ window.__pokespire = {
 	levelsOpen: (n) => { setOpen(n); if (!R) render(null, null); return LEVEL_OPEN; },
 	wallet: () => Stars.stars(), pay: () => pay, outros: () => OUTROS.slice(), outro: () => !!OUTRO, closes: () => CLOSES.slice(), closing: () => !!CLOSING, foePlays: () => FOEPLAYS.slice(), foeSteps: () => FOESTEPS.slice(), stepping: () => !!STEPS, stepMs: STEP_MS, hand: () => UI.sel,
 	focus: () => (pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null),
+	kos: () => KOS.slice(), cries: () => CRIES.slice(), outroMs: () => OUTRO_MS.slice(), koTimes: () => ({ hold: KO_HOLD, last: KO_HOLD_LAST, beat: KO_BEAT }),   // (polish 2, stage 4)
 	dollFx: () => DOLLFX.slice(),   // (polish 2, stage 2)
 	explained: () => EXPLAINED.slice(), explain: (uid) => explain(uid),   // (polish 2, stage 1)
 	engine: Run, record_: Rec, save: SV,
