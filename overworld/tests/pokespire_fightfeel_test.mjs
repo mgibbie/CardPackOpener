@@ -62,7 +62,8 @@ const fight = (page, type) => page.evaluate(async (type) => {
 	for (const m of R.team) m.hp = m.maxHp;
 	E.arriveForTest(R, node(type));
 	// (rules 27: an elite's or a Gym Leader's card that gives a status card is taken out: these checks are about how a fight looks, and count energy and cards)
-	if (R.combat) for (const u of R.combat.units) if (u.side === 'foe') for (const p of ['draw', 'hand', 'discard']) u[p] = u[p].filter((x) => !/^fo-/.test(x.id));
+	// (it is CHANGED for another card of that enemy's, in its piles and in what it means to play first: taken out only, an enemy that meant to play it would play nothing)
+	if (R.combat) for (const u of R.combat.units) if (u.side === 'foe') { const all = [...u.draw, ...u.hand, ...u.discard], sub = (all.find((x) => !/^fo-/.test(x.id)) || {}).id; if (!sub) continue; for (const x of all) if (/^fo-/.test(x.id)) x.id = sub; if (u.intent && /^fo-/.test(u.intent.id || '')) u.intent.id = sub; }
 	P.refresh();
 	await wait(300);
 	return { team: R.team.length, phase: R.phase, foes: R.combat ? R.combat.units.filter((u) => u.side === 'foe').length : 0 };
@@ -113,7 +114,8 @@ try {
 		A(t1.sel === third && t1.tabs[2].on && !t1.tabs[0].on, `[${name}] pressing the third tab opens the third Pokémon's hand`, [t1.sel, third]);
 		const order = await page.evaluate(async (third) => {
 			const P = window.__pokespire, wait = (ms) => new Promise((r) => setTimeout(r, ms));
-			const en = () => Object.fromEntries(P.view().combat.units.filter((u) => u.side === 'you').map((u) => [u.uid, u.energy]));
+			// (who has played is read from the fight's own count of cards played, not from energy: a hand may hold only cards that cost 0)
+			const en = () => Object.fromEntries(P.run().combat.units.filter((u) => u.side === 'you').map((u) => [u.uid, (u.ctr && u.ctr.played) || 0]));
 			const e0 = en(), first = P.view().combat.units.find((u) => u.side === 'you').uid;
 			const play = (uid) => { const a = P.legal().find((x) => x.t === 'fight' && x.a.t === 'play' && x.a.u === uid && P.engine); if (a) P.press(a); return !!a; };
 			// (a card with a cost, so that the energy shows who played)
@@ -126,7 +128,7 @@ try {
 			const e2 = en();
 			return { first, third, e0, e1, e2, phase: P.run().phase, play: typeof play };
 		}, third);
-		A(order.e1[order.third] < order.e0[order.third] && order.e1[order.first] === order.e0[order.first] && order.e2[order.first] < order.e1[order.first], `[${name}] the third Pokémon played first, then the first one: no order is forced`, order);
+		A(order.e1[order.third] > order.e0[order.third] && order.e1[order.first] === order.e0[order.first] && order.e2[order.first] > order.e1[order.first], `[${name}] the third Pokémon played first, then the first one: no order is forced`, order);
 		// (pressing the Pokemon itself opens its hand)
 		const mid = t0.tabs[1].uid;
 		await page.evaluate((uid) => { const m = document.querySelector('.ps-unit[data-uid="' + uid + '"] .ps-mon'); m.click(); }, mid);
@@ -169,7 +171,8 @@ try {
 			for (let g = 0; g < 200; g++) { const now = [...document.querySelectorAll('.ps-foeplay')]; most = Math.max(most, now.length); for (const p of now) { const who = p.querySelector('.ps-foeplayname').textContent, op = +getComputedStyle(p).opacity, had = pops.find((x) => x.who === who); if (had) had.op = Math.max(had.op, op); else pops.push({ who, card: p.querySelector('.pc-card') ? p.querySelector('.pc-card').textContent : '', w: p.getBoundingClientRect().width, op, pe: getComputedStyle(p).pointerEvents }); } if (!P.stepping()) break; await wait(50); }
 			return { phase: P.run().phase, shown: P.foePlays(), most, pops, last: [...document.querySelectorAll('.b-lastplay')].map((b) => b.textContent), up: P.view().combat.units.filter((u) => u.side === 'foe' && !u.fainted && !u.gone).map((u) => u.uid), end: hit(document.querySelector('.b-end')) }; }, hitOf);
 		await shot('foeplay');
-		A(played.phase === 'combat' && played.pops.length === before.intents.length && played.pops.length >= 1 && played.most === 1, `[${name}] as the enemies act, the card each one played stands over it, one at a time (${played.pops.length})`, [played.pops.length, before.intents]);
+		// (the cards are gathered by the enemy's NAME: two enemies of one species are one name)
+		A(played.phase === 'combat' && played.pops.length === new Set(before.intents.map((i) => i.name)).size && played.pops.length >= 1 && played.most === 1, `[${name}] as the enemies act, the card each one played stands over it, one at a time (${played.pops.length})`, [played.pops.length, before.intents]);
 		A(played.pops.every((p) => before.intents.some((i) => p.who.includes(i.name) && p.card.includes(i.card)) && p.w > 30 && p.pe === 'none'), `[${name}] each says who played it and is the very card it intended; it takes no press`, played.pops.map((p) => [p.who, p.card.slice(0, 30), p.w, p.pe]));
 		A(played.pops.some((p) => p.op > 0.9), `[${name}] and can be seen`, played.pops.map((p) => p.op));
 		A(before.intents.filter((i) => played.up.includes(i.uid)).every((i) => played.last.includes('Played: ' + i.card)) && played.last.length >= 1, `[${name}] what each enemy played last stays written on its plate`, played.last);

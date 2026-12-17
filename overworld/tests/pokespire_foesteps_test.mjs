@@ -60,7 +60,8 @@ const fight = (page, type = 'elite') => page.evaluate(async (type) => {
 	for (const m of R.team) m.hp = m.maxHp;
 	E.arriveForTest(R, node(type));
 	// (rules 27: an elite's or a Gym Leader's card that gives a status card is taken out: these checks are about how a fight looks, and count energy and cards)
-	if (R.combat) for (const u of R.combat.units) if (u.side === 'foe') for (const p of ['draw', 'hand', 'discard']) u[p] = u[p].filter((x) => !/^fo-/.test(x.id));
+	// (it is CHANGED for another card of that enemy's, in its piles and in what it means to play first: taken out only, an enemy that meant to play it would play nothing)
+	if (R.combat) for (const u of R.combat.units) if (u.side === 'foe') { const all = [...u.draw, ...u.hand, ...u.discard], sub = (all.find((x) => !/^fo-/.test(x.id)) || {}).id; if (!sub) continue; for (const x of all) if (/^fo-/.test(x.id)) x.id = sub; if (u.intent && /^fo-/.test(u.intent.id || '')) u.intent.id = sub; }
 	for (const u of R.combat.units) if (u.side === 'you') { u.maxHp = 900; u.hp = 900; }   // (sturdy: no enemies' turn ends this fight)
 	P.refresh();
 	await wait(300);
