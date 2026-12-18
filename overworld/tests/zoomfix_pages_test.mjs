@@ -46,8 +46,15 @@ await new Promise(r => server.listen(PORT, r));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
 try {
 	for (const [url, locks] of PAGES) {
-		const page = await browser.newPage();
-		await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+		const page = await browser.newPage(), t0 = Date.now();
+		// (FLAKE, 2026-12-18: this suite timed out on CI about one full gate in two, always after the classic build's "zoom guard
+		//  installed": the next call into the page (a 600 ms wait inside it) never came back in 180 s. The classic build and 3D
+		//  Expedition draw a canvas, on CI in software; at 3 device pixels a pixel that is 9 times the work, and the page's own thread
+		//  has no time left to answer. What is checked here (the zoom guard, touch-action) does not depend on the pixel density, so
+		//  those two pages are opened at 1. And a call that does not come back in 60 s now fails ITS check and says which page,
+		//  instead of ending the whole suite with no word of where it stood.)
+		const HEAVY = url.includes('scoundrel/classic') || url.includes('micasurvivor/m3d');
+		await page.setViewport({ width: 390, height: 844, deviceScaleFactor: HEAVY ? 1 : 3, isMobile: true, hasTouch: true });
 		await page.evaluateOnNewDocument(st => {
 			localStorage.setItem('magepunk_mp_token_v1', st.username);
 			localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st));
@@ -66,7 +73,7 @@ try {
 		A(r.canvas == null || r.canvas === 'none', `${url}: the game canvas keeps full touch control (none)`, JSON.stringify(r));
 		A(r.guard === locks, `${url}: zoom guard ${locks ? 'installed (page locks zoom)' : 'NOT installed (page allows zoom on purpose)'}`, JSON.stringify(r));
 		if (locks) {
-			const n = await page.evaluate(async () => {
+			const n = await Promise.race([page.evaluate(async () => {
 				const vv = window.visualViewport, meta = document.querySelector('meta[name="viewport"]');
 				let k = 0; const mo = new MutationObserver(() => k++); mo.observe(meta, { attributes: true });
 				Object.defineProperty(vv, 'scale', { configurable: true, get: () => 2 });
@@ -74,10 +81,11 @@ try {
 				await new Promise(r => setTimeout(r, 600));
 				delete vv.scale; mo.disconnect();
 				return k;
-			});
+			}), new Promise((r) => setTimeout(() => r('no answer from the page in 60 s (' + Math.round((Date.now() - t0) / 1000) + ' s on this page)'), 60000))]);
 			A(n >= 2, `${url}: a zoom (scale 2) is snapped back`, n);
 		}
-		await page.close();
+		console.log(`      (${url}: ${Math.round((Date.now() - t0) / 100) / 10} s)`);
+		await page.close().catch(() => {});
 	}
 	// 3D Expedition: the pinch itself is refused (two thumbs are how it is played)
 	{
