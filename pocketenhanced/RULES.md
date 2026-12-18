@@ -1153,3 +1153,43 @@ match, offline or online, under **Pocket's own decks** (they open by set), and l
 * It is how a card is drawn and nothing more: no rule reads it (`cleanPrints` in the engine keeps a choice only where
   the printing is one of that card's own and the card is in the deck). Ownership is checked by the page.
 * The choice is per card, not per copy. A printing no longer owned goes back to the standard card.
+
+## Legend of the Silver Ocean (C2)
+
+The twenty-fourth set (released 2026-12-15): 132 printings, 87 new cards, one booster (Silver Ocean) on the shiny table.
+Three Mega Evolution Pokémon ex (Mega Delphox ex, Mega Starmie ex, Mega Eelektross ex); Mega Delphox ex is printed Fire
+and Psychic. When the set was added the open dataset listed its cards (names, rarity, pack) but had no stats for them
+yet, so every card's stats and text, read from the card pages, were checked one by one against a third source
+(`tools/pocket_check_serebii.mjs`): 132 of 132 agree. The dataset has no pull rates for the set, so its pack uses the
+usual shiny tables.
+
+* **Poltergeist (Polteageist).** It looks at the hand of the Defending Pokémon's owner: 40 for each Trainer card there
+  (Items, Tools, Supporters and Stadiums). The log says how many; the cards themselves are not shown to the table.
+* **Zip-Zap Surfing (Alolan Raichu).** The Paralysis comes only if Raichu moved from the Bench to an Active slot this
+  turn (either slot).
+* **Dual Draw (Sinistea).** "Each player" is every player at the table, its user first.
+* **Goal-Saving Chop (Machamp).** The owner of the Defending Pokémon gets no points during their next turn: a Knock Out
+  they make in that turn still happens, and gives nothing. Points taken outside their own turn are not touched.
+* **Doom Desire (Jirachi).** The Defending Pokémon is Knocked Out at the end of its owner's next turn, if it is still
+  in play and the effect has not left it (moving to the Bench clears it, as it does any attack's effect). The point
+  goes to Jirachi's player.
+* **Dragon Darts (Dragapult).** 60 to 2 Pokémon of ONE player, of its user's choice: the target, and a second one.
+* **Stinging Scales (Venomoth).** 10 to each damaged Pokémon of every opponent.
+* **Cheering Tailwind (Togekiss).** +30 for attacks of your Basic Pokémon into any opponent's Active Pokémon. It stacks
+  with a second Togekiss (the card does not say it doesn't).
+* **Seal in Clay (Claydol).** While any Claydol is in play, no player at the table can attach a Pokémon Tool from the
+  hand. Tools already attached stay; a Tool put on by another effect is not stopped.
+* **Silver Feather.** 2 Water Energy from your own discard pile to your Lugia ex in an Active slot (either slot). It
+  cannot be played without one there, or with no Water Energy in the pile; with only 1, that 1 is attached.
+* **Giant Bomb.** A Pokémon Tool that stays one turn: it is discarded at the end of the turn of the player after you
+  (the next player, at a table of three or four as well). While it is there, an attack of any opponent that does 120
+  or more damage to its Pokémon in an Active slot does 80 back to the Attacking Pokémon.
+* **Canari.** 2 random Basic Lightning Pokémon from your deck (fewer if the deck holds fewer, or the hand is full).
+* **Grimsley.** One coin; on heads your Liepard and Bisharp do +100 this turn into an opposing Active Pokémon.
+* **Young Expeditioner.** Until your next turn, your Basic Pokémon take 20 less from every opponent's attacks.
+* **Sunken Temple (Stadium).** No Benched Pokémon takes damage from another player's attack or Ability. Damage a player
+  does to their own Benched Pokémon, and damage that is not from an attack or an Ability (Poison, a Burn), is not
+  prevented.
+* **Combat Types.** Its 27 new attacks were given theirs by the four written rules (see
+  `data/ATTACK_TYPE_REVIEW.md`): for example Sea Guardian's Storm is Flying (Aeroblast), Slashing Strike Dark,
+  Galaxy Knuckle Psychic.

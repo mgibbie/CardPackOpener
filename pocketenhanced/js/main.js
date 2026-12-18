@@ -858,7 +858,7 @@ function playTrainer(i, c, pen) {   // (pen: the effect Penny found, used as her
 	else if (f.k === 'driveOff') pick(`${c.name}: choose an opposing Active Pokémon (its owner picks the replacement)`, oppSeats(V).filter(s => V.players[s].bench.some(Boolean)).flatMap(s => locsOf(V, s, ['active'])).filter(l => !f.basic || def(at(V, l)).stage === 0), l => go({ target: l }));
 	else if (c.kind === 'tool') pick(`${c.name}: choose one of your Pokémon with room for a Pokémon Tool`, own.filter(l => { const k2 = at(V, l), ab2 = def(k2).ability; return !k2.tool || (!k2.tool2 && ab2 && ab2.fx.k === 'dualTools'); }), l => go({ at: l }));
 	else if (f.k === 'attachDiscard' && f.ub) pick(`${c.name}: choose one of your Ultra Beasts`, own.filter(l => def(at(V, l)).ub), l => go({ at: l }));
-	else if (f.k === 'attachDiscard') pick(`${c.name}: choose your ${f.names.join(' or ')}`, own.filter(named), l => go({ at: l }));
+	else if (f.k === 'attachDiscard') pick(`${c.name}: choose your ${f.names.join(' or ')}${f.active ? ' in an Active slot' : ''}`, own.filter(named).filter(l => !f.active || l.zone === 'active'), l => go({ at: l }));
 	else if (f.k === 'swapPokemon') {
 		const me = V.players[you], grid = h('div', 'pe-grid');
 		me.hand.forEach((id, n) => { const d = card(id); if (n === i || d.kind !== 'pokemon') return; const e = handCard(d, null); e.classList.add('small'); e.dataset.k = 'sw' + n; e.addEventListener('click', () => { closeAll(); go({ pick: n }); }); grid.appendChild(e); });
