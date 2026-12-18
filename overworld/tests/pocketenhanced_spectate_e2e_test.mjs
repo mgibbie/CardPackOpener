@@ -305,14 +305,22 @@ try {
 			return 'slow';
 		});
 		const turnNo = () => erin.page.evaluate(() => (window.__pocket.view() || {}).turn || 0);
-		for (let i = 0; i < 6 && (await turnNo()) < 4; i++) await erinTurn();
-		await sleep(2500);
-		const t0 = Date.now();
-		let played = 0;
-		// (an 18 s window, a turn every ~2 s while the match lasts; its end is one more publish, the final one)
-		let over = false;
-		while (Date.now() - t0 < 18000) { if (!over && (await erinTurn()) === 'ok') played++; else over = true; await sleep(2000); }
-		const n = callsSince('publish-pocket', t0, tokens.erin), secs = (Date.now() - t0) / 1000;
+		// (the window needs a match that lasts at least 3 of erin's turns in it. Which computer opponents a seed draws depends on
+		//  how many decks there are to draw from, so a seed's match can end sooner when decks are added: Legend of the Silver
+		//  Ocean's three starters made 'live-d' end after 2. A match that ends too soon is set aside and the next seed is tried.)
+		let t0 = 0, played = 0, n = 0, secs = 0;
+		for (const seed of ['live-d', 'live-d2', 'live-d3', 'live-d4']) {
+			if (seed !== 'live-d') await newMatch(seed);
+			for (let i = 0; i < 6 && (await turnNo()) < 4; i++) await erinTurn();
+			await sleep(2500);
+			t0 = Date.now(); played = 0;
+			// (an 18 s window, a turn every ~2 s while the match lasts; its end is one more publish, the final one)
+			let over = false;
+			while (Date.now() - t0 < 18000) { if (!over && (await erinTurn()) === 'ok') played++; else over = true; await sleep(2000); }
+			n = callsSince('publish-pocket', t0, tokens.erin); secs = (Date.now() - t0) / 1000;
+			if (played >= 3) break;
+			console.log(`      (${seed}: the match ended after ${played} turns in the window; the next seed)`);
+		}
 		A(played >= 3 && n <= 3, `unwatched: a match past its betting mark publishes ~6/min at most, not on every change (${n} in ${secs.toFixed(0)} s = ${(n * 60 / secs).toFixed(1)}/min, ${played} turns)`);
 		// a new match (the last one may have ended), still unwatched; then bob arrives: a table at once (the last
 		// beacon's), and he follows erin's turns once her publisher has heard him
@@ -431,7 +439,7 @@ try {
 		};
 		const openPack = async (p, k) => {   // through the page's own buttons
 			await p.page.evaluate(() => { window.__pocket.menu(); });
-			await press(p, '.modal:last-child [data-k="packs"]', () => document.querySelectorAll('.pe-pack').length === 35);
+			await press(p, '.modal:last-child [data-k="packs"]', () => document.querySelectorAll('.pe-pack').length === 36);
 			await press(p, '.modal:last-child [data-k="pack' + k + '"]', () => !!document.querySelector('.modal:last-child .pe-sealed'));
 			await press(p, '.modal:last-child [data-k="open"]', () => document.querySelectorAll('.pe-pull.down').length === 5);
 			await press(p, '.modal:last-child [data-k="flipall"]', () => !document.querySelector('.pe-pull.down'));
@@ -439,10 +447,10 @@ try {
 		const wallet = (u) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get('stars:' + u); if (!r) return null; const w = JSON.parse(r.value), t = (o) => Object.values(o || {}).reduce((x, y) => x + y, 0); return t(w.e) - t(w.s); };
 		const own = a => Object.values((a && a.own) || {}).reduce((x, y) => x + y, 0);
 		const dave1 = await open('dave', '/pocketenhanced/?seed=col-1'); await ready(dave1.page);
-		A(await waitFor(async () => (await col(dave1)).sync === 'saved' && !!acct('dave'), 10000) && (await col(dave1)).n === 80 && (await col(dave1)).packs === 0 && own(acct('dave')) === 175, "a signed-in player's new collection (the four decks, five packs of each booster) is saved to the account", await col(dave1));
+		A(await waitFor(async () => (await col(dave1)).sync === 'saved' && !!acct('dave'), 10000) && (await col(dave1)).n === 80 && (await col(dave1)).packs === 0 && own(acct('dave')) === 180, "a signed-in player's new collection (the four decks, five packs of each booster) is saved to the account", await col(dave1));
 		// (her five Charizard packs are opened first, on the server's copy, so that the packs below are bought ones)
 		for (let i = 0; i < 5; i++) await openPack(dave1, 'C');
-		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 5 && sum(a) === 105 && own(a) === 170 && !(a.own || {}).C; }, 15000), 'five packs in hand opened on one device reach the account: twenty-five cards, 170 packs left, none of them Charizard', acct('dave') && [acct('dave').opened, own(acct('dave'))]);
+		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 5 && sum(a) === 105 && own(a) === 175 && !(a.own || {}).C; }, 15000), 'five packs in hand opened on one device reach the account: twenty-five cards, 175 packs left, none of them Charizard', acct('dave') && [acct('dave').opened, own(acct('dave'))]);
 		// packs are bought with stars: she has three packs' worth (as a few matches would pay), and they reach her account
 		// (the wallet is locked, owner 2026-12-10: a device cannot say it earned stars. The SERVER holds them: the test pays the account
 		// as the server would, and her page takes them in at its next sync)
@@ -451,12 +459,12 @@ try {
 		await dave1.page.evaluate(async () => { const S = await import('/site/stars.js'), N = await import('/pocketenhanced/js/net.js'); await S.sync((a, b) => N.call(a, b)); });
 		A(wallet('dave') === 300 && await waitFor(() => dave1.page.evaluate(() => window.__pocket.stars() === 300), 10000), 'her stars are on her account, and her page has them', String(wallet('dave')));
 		await openPack(dave1, 'C');
-		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 6 && sum(a) === 110 && a.packs === 0 && own(a) === 170 && wallet('dave') === 200; }, 10000), 'a pack bought and opened on one device reaches the account: five cards more, a hundred stars fewer', [acct('dave') && sum(acct('dave')), wallet('dave')]);
+		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 6 && sum(a) === 110 && a.packs === 0 && own(a) === 175 && wallet('dave') === 200; }, 10000), 'a pack bought and opened on one device reaches the account: five cards more, a hundred stars fewer', [acct('dave') && sum(acct('dave')), wallet('dave')]);
 		const dave2 = await open('dave', '/pocketenhanced/?seed=col-2'); await ready(dave2.page);
 		A(await waitFor(async () => { const c = await col(dave2); return c.opened === 6 && c.n === 110 && c.packs === 0 && c.sync === 'saved'; }, 10000) && await waitFor(() => dave2.page.evaluate(() => window.__pocket.stars() === 200), 10000), 'a second device signed in as the same player has the same cards and the same stars (not a second new-player grant)', await col(dave2));
 		// both devices open a pack, neither having seen the other's
 		await openPack(dave2, 'C'); await openPack(dave1, 'C');   // (Charizard: her five in hand are gone, so both are bought)
-		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 8 && sum(a) === 120 && a.packs === 0 && own(a) === 170 && wallet('dave') === 0; }, 15000), 'a pack bought and opened on each device: the account has both, and both were paid for (neither device overwrote the other)', [acct('dave') && sum(acct('dave')), wallet('dave')]);
+		A(await waitFor(() => { const a = acct('dave'); return !!a && a.opened === 8 && sum(a) === 120 && a.packs === 0 && own(a) === 175 && wallet('dave') === 0; }, 15000), 'a pack bought and opened on each device: the account has both, and both were paid for (neither device overwrote the other)', [acct('dave') && sum(acct('dave')), wallet('dave')]);
 		await dave1.page.reload({ waitUntil: 'domcontentloaded' }); await ready(dave1.page);
 		A(await waitFor(async () => { const c = await col(dave1); return c.opened === 8 && c.n === 120 && c.packs === 0; }, 10000) && await waitFor(() => dave1.page.evaluate(() => window.__pocket.stars() === 0), 10000), 'after a reload the first device shows all eight packs opened and no stars left', await col(dave1));
 		A(await dave1.page.evaluate(() => { window.__pocket.menu(); return true; }) && await press(dave1, '.modal:last-child [data-k="collection"]', () => /Saved to your account/.test(document.querySelector('.pe-sync')?.textContent || '')), 'the Collection says it is saved to the account');
