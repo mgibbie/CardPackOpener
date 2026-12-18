@@ -50,5 +50,6 @@ const out = `// pokespire/js/species.js — WRITTEN BY tools/pokespire_gen_speci
 export const MOVE_IDS = ${JSON.stringify(MOVE_IDS)};
 export const SPECIES = ${JSON.stringify(species)};
 `;
-fs.writeFileSync(path.join(ROOT, 'pokespire/js/species.js'), out);
-console.log(`species.js: ${Object.keys(species).length} species (${skipped} with no level-up moves left out), ${(out.length / 1024).toFixed(0)} KB`);
+// (the file is written only when this tool is RUN. A test imports shownName from here: importing must not rewrite species.js.)
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) fs.writeFileSync(path.join(ROOT, 'pokespire/js/species.js'), out);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(`species.js: ${Object.keys(species).length} species (${skipped} with no level-up moves left out), ${(out.length / 1024).toFixed(0)} KB`);
