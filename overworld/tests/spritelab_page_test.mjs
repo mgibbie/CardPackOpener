@@ -5,6 +5,8 @@
 //   * spin through the 8 directions; pick an animation by number; pause and step its frames
 //   * attack the dummy: Attack plays and the dummy is hit
 //   * Yes / No / Reroll by key and by button reach the server; "Next to review" skips what has a verdict
+//   * New creature: an image dropped in (a real drag and drop) or chosen as a file, with a name idea and notes, is sent as a task
+//     (creature-request); the open ones are listed with their image; Escape closes the panel
 //   * a stand-in sheet (two rows, the rest mirrored) and a creature with no sheet are shown without an error
 //   node overworld/tests/spritelab_page_test.mjs        (SPRITELAB_SHOTS=<dir> keeps screenshots)
 import fs from 'fs';
@@ -23,14 +25,15 @@ const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch { /* retry */ } await sleep(40); } return false; }
 
-const calls = [];
+const calls = [], sent = [];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
 const server = http.createServer(async (req, res) => {
 	const u = decodeURIComponent(req.url.split('?')[0]);
 	if (u === '/api/mp') {
 		let b = ''; for await (const c of req) b += c;
 		const body = JSON.parse(b || '{}'); calls.push(body);
-		const out = body.action === 'spritelab-verdicts' ? { verdicts: { 'real/2': { v: 'yes', ts: 1 } } } : body.action === 'spritelab-verdict' ? { ok: true, verdict: body.v ? { v: body.v, ...(body.note ? { note: body.note } : {}), ts: Date.now() } : null } : {};
+		if (body.action === 'creature-request') sent.push(body);
+		const out = body.action === 'creature-request' ? { ok: true, id: '1797000000000-mgibbie', image: 'creatureimg:1797000000000' } : body.action === 'bug-list' ? { bugs: sent.map((x, i) => ({ id: i + '-mgibbie', ts: i, title: 'New creature' + (x.name ? ': ' + x.name : ' from an image'), context: { kind: 'creature', image: 'creatureimg:' + i } })) } : body.action === 'creature-image' ? { image: (sent[+body.key.split(':')[1]] || {}).image } : body.action === 'spritelab-verdicts' ? { verdicts: { 'real/2': { v: 'yes', ts: 1 } } } : body.action === 'spritelab-verdict' ? { ok: true, verdict: body.v ? { v: body.v, ...(body.note ? { note: body.note } : {}), ts: Date.now() } : null } : {};
 		res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(out)); return;
 	}
 	const f = u.endsWith('/') ? u + 'index.html' : u;
@@ -112,6 +115,38 @@ try {
 	A((await S(page)).set === 'standin', 'a stand-in sheet (fewer rows, the rest mirrored) is shown and walked');
 	await page.evaluate(() => window.__lab.useSet('missing')); await sleep(600); s = await S(page);
 	A(s.set === 'missing' && s.num < 0, 'a creature with no sheet yet (a fakemon) is shown by its battle sprite', s);
+	// ---- a new creature from an image
+	await page.click('.b-newcreature');
+	A(await page.$eval('#nc', (e) => !e.hidden), 'New creature opens its panel');
+	A(await page.$eval('.b-nc-send', (e) => e.disabled), 'Send is off until there is an image');
+	const sprite = fs.readFileSync(path.join(ROOT, 'overworld/data/pokemon/s1856.png')).toString('base64');
+	// (a real drag and drop: a File in a DataTransfer, dropped on the drop area)
+	await page.evaluate((b64) => {
+		const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+		const dt = new DataTransfer(); dt.items.add(new File([u], 'emberpup.png', { type: 'image/png' }));
+		const el = document.querySelector('.nc-drop');
+		el.dispatchEvent(new DragEvent('dragover', { dataTransfer: dt, bubbles: true, cancelable: true }));
+		el.dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
+	}, sprite);
+	await waitFor(() => page.$eval('.b-nc-send', (e) => !e.disabled), 4000);
+	A(await page.$eval('.nc-preview', (e) => !e.hidden && e.naturalWidth > 0), 'a dropped image is shown, ready to send');
+	await page.type('.nc-name', 'Emberpup'); await page.type('.nc-notes', 'Fire type');
+	await page.click('.b-nc-send'); await waitFor(() => sent.length === 1, 4000);
+	A(sent[0] && /^data:image\/png;base64,/.test(sent[0].image) && sent[0].image.includes(sprite.slice(0, 40)) && sent[0].name === 'Emberpup' && sent[0].notes === 'Fire type', 'Send sends it as a task: the image as it is (a sprite is not resized), the name idea and the notes', sent[0] && { name: sent[0].name, notes: sent[0].notes, len: sent[0].image.length });
+	await waitFor(() => page.$$eval('.nc-item', (e) => e.length === 1), 4000);
+	A(await page.$eval('.nc-msg', (e) => /bug-report list/.test(e.textContent)) && await page.$eval('.nc-preview', (e) => e.hidden), 'it says where it went, and the drop area is empty again');
+	A(await waitFor(() => page.$eval('.nc-item img', (e) => e.naturalWidth > 0), 4000) && /Emberpup/.test(await page.$eval('.nc-item', (e) => e.textContent)), 'it is listed under Waiting to be made, with its image');
+	// (a large image chosen as a file is scaled to 512 px)
+	const bigPng = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const x = c.getContext('2d'); x.fillStyle = '#c44'; x.fillRect(100, 100, 800, 600); return c.toDataURL('image/png').split(',')[1]; });
+	const tmp = path.join(fs.mkdtempSync(path.join((await import('os')).tmpdir(), 'nc-')), 'big.png'); fs.writeFileSync(tmp, Buffer.from(bigPng, 'base64'));
+	await (await page.$('.nc-file')).uploadFile(tmp);
+	await waitFor(() => page.$eval('.b-nc-send', (e) => !e.disabled), 4000);
+	A(/sent at 512 × 288/.test(await page.$eval('.nc-msg', (e) => e.textContent)), 'a large image chosen as a file is sent at 512 px', await page.$eval('.nc-msg', (e) => e.textContent));
+	await page.click('.b-nc-send'); await waitFor(() => sent.length === 2, 4000);
+	const dims = await page.evaluate((d) => new Promise((ok) => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.src = d; }), sent[1].image);
+	A(JSON.stringify(dims) === '[512,288]' && !sent[1].name, 'and it arrives at that size, with no name idea', dims);
+	await page.keyboard.press('Escape');
+	A(await page.$eval('#nc', (e) => e.hidden), 'Escape closes the panel');
 	A(errors.length === 0, 'no page errors', errors.slice(0, 3));
 	await page.close();
 

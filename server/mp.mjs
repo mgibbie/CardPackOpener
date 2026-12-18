@@ -1036,7 +1036,8 @@ const RATE_LIMITS = {
 	'ow-save': [60, 60_000], 'run-save': [60, 60_000], 'base-save': [20, 60_000],
 	'replay-playlist-put': [10, 60_000], // one per finished run — deliberate, never hot
 	'save-deck': [30, 60_000], 'open-pack': [60, 60_000],
-	'spritelab-verdict': [240, 60_000], // the owner's Yes / No / Reroll in the Sprite Lab — a review queue goes quickly
+	'spritelab-verdict': [240, 60_000],
+	'creature-request': [20, 60_000], // the owner dropping an image to become a new creature — deliberate, never hot // the owner's Yes / No / Reroll in the Sprite Lab — a review queue goes quickly
 	'joker-design-add': [30, 60_000], // the owner filing a joker design from the wiki — deliberate, never hot
 };
 const HIT_LIMIT = [240, 60_000];    // per-IP analytics beacon
@@ -1054,7 +1055,8 @@ const ART_OVERRIDE_SLOTS = 20;      // bounded: fold into the repo before saving
 // must be applied (500 x ~4 KB stays well under D1's row limit)
 const JOKER_DESIGN_MAX = { ability: 2000, notes: 2000, name: 60, rarity: 40, entries: 1000 };
 const BUG_TEXT_MAX = 60_000;        // a bug report: up to ~60KB of markdown (testers write long ones)
-const BUG_OPEN_MAX = 60;            // per reporter, open (un-reviewed) reports
+const BUG_OPEN_MAX = 60;
+const CREATURE_IMAGE_MAX = 900_000;   // a creature request's image, as a data URL (the page sends it at 512 px at most: a few hundred KB)            // per reporter, open (un-reviewed) reports
 const REPAIR_MAX_BYTES = 600_000;   // one queued save repair (a full save export)
 // Micatro's refused-actions log (micatro-refused): entries per send, per day row (the last ones kept), and the row's size
 const MICATRO_REFUSED = { batch: 50, entries: 200, bytes: 80_000 };
@@ -2512,8 +2514,49 @@ export default async function handler(req, env) {
 		// bug-done: the exact ids reviewed — there is deliberately no clear-all
 		const ids = (Array.isArray(body.ids) ? body.ids : [body.id]).map(String).filter(id => /^\d{10,16}-[a-z0-9_]+$/i.test(id));
 		if (!ids.length) return json({ error: 'no ids' }, 400);
-		await store.deleteKeys(ids.map(id => 'bug:' + id));
+		// (a creature request's image is its own row: it goes with its report, by its exact key)
+		const imgs = [];
+		for (const id of ids) { const v = await store.get('bug:' + id); const k = v && v.context && v.context.image; if (typeof k === 'string' && /^creatureimg:\d{10,16}$/.test(k)) imgs.push(k); }
+		await store.deleteKeys([...ids.map(id => 'bug:' + id), ...imgs]);
 		return json({ ok: true, removed: ids.length });
+	}
+
+	// A NEW CREATURE FROM AN IMAGE (owner, 2026-12-18: "an owner only module that i can drop an image into that will add a task to
+	// the bug/reports that is basically to scale that image into a full pokemon with a name/moves/stats and then integrate it into all
+	// of the games"). The Sprite Lab's "New creature" panel sends the image (a data URL, scaled to 512 px at most) with an optional name
+	// idea and notes. The image is kept in its own row, 'creatureimg:<ts>' (no GC prefix covers it); the task is an ordinary bug report
+	// ('bug:<ts>-<owner>', severity 'idea', context.kind 'creature', context.image the image's key), so "do the bug report review list"
+	// finds it beside the rest, and bug-done removes the image with it. Owner only.
+	if (action === 'creature-request' || action === 'creature-image') {
+		if (!isAdmin(username)) return json({ error: 'owner only' }, 403);
+		if (action === 'creature-image') {
+			const k = String(body.key || '');
+			if (!/^creatureimg:\d{10,16}$/.test(k)) return json({ error: 'bad key' }, 400);
+			const v = await store.get(k);
+			return v && v.image ? json({ image: v.image }) : json({ error: 'no such image' }, 404);
+		}
+		const image = String(body.image || '');
+		if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(image)) return json({ error: 'send a PNG, JPEG, WebP or GIF image' }, 400);
+		if (image.length > CREATURE_IMAGE_MAX) return json({ error: 'the image is too large' }, 400);
+		const name = String(body.name || '').trim().slice(0, 40), notes = String(body.notes || '').trim().slice(0, 4000);
+		const open = (await store.list('bug:')).filter(r => r.value && r.value.user === username).length;
+		if (open >= BUG_OPEN_MAX) return json({ error: `you have ${open} open reports — review some first` }, 429);
+		const ts = Date.now(), imgKey = 'creatureimg:' + ts;
+		await store.setJSON(imgKey, { ts, image });
+		const text = [
+			`# New creature from an image${name ? ': ' + name : ''}`,
+			'',
+			"The owner dropped an image into the Sprite Lab's New creature panel. Make it a full creature of the games:",
+			'',
+			'1. **Design it**: an original name (the idea below, if one was given), its types, base stats, abilities and a learnset of existing moves, by the game rules for fakemon; an evolution line only if the notes ask for one.',
+			"2. **Its art**: a 96x96 front and back battle sprite in the overworld's style, made from the image (tools/pixel_art.py and the pixel-art skill), and its Mystery Dungeon sheet (the Sprite Completion Project's creature tool), put in the Sprite Lab for the owner's Yes / No / Reroll.",
+			'3. **Every game**: the species data and the overworld (catchable, an encounter, the Pokédex), MicaSurvivor, Poketactica, Pokespire, and any other game that lists every species; each game\'s own tests pass.',
+			`4. The image: context.image (${imgKey}); read it with the 'creature-image' action.`,
+			...(notes ? ['', "## The owner's notes", '', notes] : []),
+		].join('\n');
+		const rec = { ts, user: username, title: `New creature${name ? ': ' + name : ' from an image'}`, area: 'site', severity: 'idea', text, context: { kind: 'creature', image: imgKey, ...(name ? { name } : {}) } };
+		await store.setJSON(`bug:${ts}-${username}`, rec);
+		return json({ ok: true, id: `${ts}-${username}`, image: imgKey });
 	}
 
 	// ---------- gifts ----------

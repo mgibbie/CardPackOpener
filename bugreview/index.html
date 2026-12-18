@@ -120,7 +120,9 @@
 			el.innerHTML = `<div class="top"><span class="sev ${esc(b.severity)}">${esc(b.severity)}</span><span class="title">${esc(b.title || '(untitled)')}</span><button class="done">✓ Done</button></div>
 				<div class="meta">${esc(NAMES[b.user] || b.user)} · ${esc(b.area)} · ${esc(new Date(b.ts).toLocaleString())} · <code>${esc(b.id)}</code></div>
 				${ctx ? `<div class="ctx">${esc(ctx)}</div>` : ''}
+				${b.context && b.context.kind === 'creature' ? '<img class="creature" alt="the image for this creature" style="max-width:240px;max-height:240px;image-rendering:pixelated;display:block;margin:6px 0">' : ''}
 				<details${shown.length <= 3 ? ' open' : ''}><summary>Report (${Math.round((b.text || '').length / 100) / 10}k chars)</summary><div class="text">${esc(b.text)}</div></details>`;
+			if (b.context && b.context.kind === 'creature') MP.call('creature-image', { key: b.context.image }).then(x => { if (x && x.image) el.querySelector('img.creature').src = x.image; });   // (a creature request: its image)
 			el.querySelector('.done').addEventListener('click', async () => {
 				el.style.opacity = '0.4';
 				try {
