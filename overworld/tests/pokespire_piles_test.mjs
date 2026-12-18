@@ -96,14 +96,17 @@ try {
 		const e1 = await page.evaluate(async () => {
 			const X = window.__pokespire, n0 = X.pileFx().length, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 			const me0 = X.run().combat.units.find((u) => u.side === 'you'), hand0 = me0.hand.length;
-			const seen = { 'to-discard': 0, 'to-hand': 0, 'to-draw': 0 }; let firstDiscard = null, firstHand = null; const t0 = performance.now();
+			const seen = { 'to-discard': 0, 'to-hand': 0, 'to-draw': 0 }; let firstDiscard = null, firstHand = null; const t0 = performance.now(); let idle = 0;
 			X.press({ t: 'fight', a: { t: 'end' } });
 			for (let g = 0; g < 600; g++) {
 				const now = [...document.querySelectorAll('.ps-cardback')].filter((e) => +getComputedStyle(e).opacity > 0);
 				for (const k of Object.keys(seen)) { const n = now.filter((e) => e.classList.contains(k)).length; seen[k] = Math.max(seen[k], n); }
 				if (seen['to-discard'] && firstDiscard == null) firstDiscard = performance.now() - t0; if (seen['to-hand'] && firstHand == null) firstHand = performance.now() - t0;
 				const R = X.run(); if (!R || R.phase !== 'combat') break;
-				if (!X.stepping() && R.combat.phase === 'player' && performance.now() - t0 > 600 && !now.length && g > 20) break;
+				// (FLAKE FIXED, 2026-12-18: the watch ended when no card back could be SEEN. After a shuffle the cards drawn wait their
+				//  moment, unseen, while the discard pile goes back to the deck: on a slow machine the watch ended in that gap, before
+				//  one was seen. It ends now when none is left on the page at all, and the new hand has had its time to start.)
+				if (!X.stepping() && R.combat.phase === 'player' && performance.now() - t0 > 600 && !document.querySelector('.ps-cardback') && g > 20) { idle = (idle || 0) + 1; if (idle > 30) break; } else idle = 0;
 				await wait(16);
 			}
 			const me1 = X.run() && X.run().combat ? X.run().combat.units.find((u) => u.side === 'you') : null;
