@@ -43,11 +43,23 @@ const server = http.createServer(async (req, res) => {
 	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
 });
 await new Promise(r => server.listen(PORT, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+// (2026-12-18: started as the 3D game's own suites start it, with WebGL drawn in software. Without these flags the CI's Chrome
+//  gives a page no WebGL at all: 3D Expedition never became ready here ("ready": false after 30 s) while its own suites passed.)
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
+const NOT_LOADED = [];   // (the classic build's game files, kept from loading: see below)
 try {
 	for (const [url, locks] of PAGES) {
-		const page = await browser.newPage();
-		await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+		const page = await browser.newPage(), t0 = Date.now();
+		// (FLAKE, 2026-12-18: this suite timed out on CI about one full gate in two, always after the classic build's "zoom guard
+		//  installed": the next call into that page (a 600 ms wait inside it) never came back. A first try, opening the two pages
+		//  that draw a canvas at 1 device pixel a pixel, changed nothing: its own gate said "no answer from the page in 60 s" for the
+		//  classic build, and 3D Expedition, opened after it in the same browser, never became ready. So on CI the classic build's
+		//  GAME (love.js, drawn in software there) takes the page's thread and does not give it back. This suite is about the page
+		//  and its zoom guard, not the game: the game's own files are not loaded here. A call that does not come back in 60 s fails
+		//  ITS check and says which page, and each page's time is printed.)
+		const HEAVY = url.includes('scoundrel/classic') || url.includes('micasurvivor/m3d');
+		if (url.includes('scoundrel/classic')) { await page.setRequestInterception(true); page.on('request', (rq) => { if (/\/scoundrel\/classic\/(love\.js|game\.js|love\.wasm|game\.data)(\?|$)/.test(rq.url())) { NOT_LOADED.push(rq.url().split('/').pop()); rq.abort().catch(() => {}); } else rq.continue().catch(() => {}); }); }
+		await page.setViewport({ width: 390, height: 844, deviceScaleFactor: HEAVY ? 1 : 3, isMobile: true, hasTouch: true });
 		await page.evaluateOnNewDocument(st => {
 			localStorage.setItem('magepunk_mp_token_v1', st.username);
 			localStorage.setItem('magepunk_mp_state_v1', JSON.stringify(st));
@@ -66,7 +78,7 @@ try {
 		A(r.canvas == null || r.canvas === 'none', `${url}: the game canvas keeps full touch control (none)`, JSON.stringify(r));
 		A(r.guard === locks, `${url}: zoom guard ${locks ? 'installed (page locks zoom)' : 'NOT installed (page allows zoom on purpose)'}`, JSON.stringify(r));
 		if (locks) {
-			const n = await page.evaluate(async () => {
+			const n = await Promise.race([page.evaluate(async () => {
 				const vv = window.visualViewport, meta = document.querySelector('meta[name="viewport"]');
 				let k = 0; const mo = new MutationObserver(() => k++); mo.observe(meta, { attributes: true });
 				Object.defineProperty(vv, 'scale', { configurable: true, get: () => 2 });
@@ -74,11 +86,13 @@ try {
 				await new Promise(r => setTimeout(r, 600));
 				delete vv.scale; mo.disconnect();
 				return k;
-			});
+			}), new Promise((r) => setTimeout(() => r('no answer from the page in 60 s (' + Math.round((Date.now() - t0) / 1000) + ' s on this page)'), 60000))]);
 			A(n >= 2, `${url}: a zoom (scale 2) is snapped back`, n);
 		}
-		await page.close();
+		console.log(`      (${url}: ${Math.round((Date.now() - t0) / 100) / 10} s)`);
+		await page.close().catch(() => {});
 	}
+	A(NOT_LOADED.length >= 1, 'the classic build\'s game was kept from starting (its page and its zoom guard are what is checked here)', NOT_LOADED);
 	// 3D Expedition: the pinch itself is refused (two thumbs are how it is played)
 	{
 		const page = await browser.newPage();
