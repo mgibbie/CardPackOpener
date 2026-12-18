@@ -49,7 +49,10 @@ export function finalizeReplay(winner, resultOverride) {
 	// keep the promise so the post-game buttons can await the saved id (the overlay
 	// is built synchronously in the same gameOver tick, before finish() resolves)
 	lastReplayPromise = Rec.finish({ winner: winner == null ? null : winner, result }).then(id => { lastReplayId = id; return id; }).catch(() => null);
-	stashRunFightReplay(result); // fire-and-forget: builds the run's "super replay" playlist as you go
+	// (its label is worked out NOW, while the run is still at this fight: worked out after the upload, a slow one, it took the
+	//  NEXT fight's number and enemy, and an F7 loss was filed as "Fight 8 — Nissa (loss)" though F8 was won, a 2026-11-17 report)
+	let label = null; try { const io = activeRunIO(), run = io && io.load(); if (run && run.active) label = RunRep.fightLabel(run, result); } catch (e) { label = null; }
+	stashRunFightReplay(result, label); // fire-and-forget: builds the run's "super replay" playlist as you go
 }
 
 // During a run, park every fight's SHAREABLE tape id on the run itself. It has to
@@ -57,7 +60,7 @@ export function finalizeReplay(winner, resultOverride) {
 // and a 12-win run is ~14 fights, so the opening fights would be evicted long before
 // the run is cleared. Only the 8-char ids live on the run, so this costs it nothing.
 // Best-effort throughout — a failed upload just leaves that fight out of the playlist.
-async function stashRunFightReplay(result) {
+export async function stashRunFightReplay(result, label) {
 	try {
 		const io = activeRunIO();
 		if (!io || replayMode || spectateMode || !MP_ON) return;
@@ -68,7 +71,7 @@ async function stashRunFightReplay(result) {
 		const run = io.load();
 		if (!run || !run.active) return; // the run ended / was cleared while we uploaded
 		const before = RunRep.playlistFights(run).length;
-		run.fightReplays = RunRep.appendFightReplay(run.fightReplays, { id: shareId, result, label: RunRep.fightLabel(run, result) });
+		run.fightReplays = RunRep.appendFightReplay(run.fightReplays, { id: shareId, result, label: label || RunRep.fightLabel(run, result) });
 		if (run.fightReplays.length !== before) io.save(run);
 	} catch (e) { /* a replay is a bonus — never let it disturb a run */ }
 }
