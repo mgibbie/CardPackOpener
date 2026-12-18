@@ -6,7 +6,12 @@ import './padnav.js';   // keyboard + controller navigation (everyone; Plans/CON
 import { isTyping } from '../site/input.js';
 
 const MP = MPX.wantsMp() && MPX.hasToken();
-const backHref = MP ? '/overworld/?mp=1' : 'start.html';
+// A run mode's page (a Lorequest fight, its run screen, the Dungeon...) goes back one level, to the Battlecards home where the
+// modes are, signed in or not. It went to the overworld, so leaving a lost Lorequest fight left Lorequest altogether (a
+// 2026-11-23 report: "the normal Back button on the ended fight screen navigated to /overworld/?mp=1").
+export const RUN_MODE_PARAMS = ['dungeon', 'heist', 'tombs', 'duels', 'arena', 'lorequest', 'middleearth', 'swordcoast', 'finalfantasy', 'multiverse'];
+const inRunMode = (() => { try { const q = new URLSearchParams(location.search); return RUN_MODE_PARAMS.some(m => q.has(m)); } catch (e) { return false; } })();
+const backHref = inRunMode ? 'start.html' : MP ? '/overworld/?mp=1' : 'start.html';
 const goBack = () => { location.href = backHref; };
 
 // Balatro's orange Back button from the site UI kit (site/ui/balatro.css). Every page that loads nav.js links the
@@ -18,7 +23,7 @@ const btn = document.createElement('button');
 btn.id = 'mp-back';
 btn.className = 'bal-btn bal-orange bal-back bal-sm';
 btn.textContent = '← Back';
-btn.title = (MP ? 'Back to the overworld' : 'Back to Battlecards') + ' (Esc / X)';
+btn.title = (backHref.startsWith('/overworld') ? 'Back to the overworld' : 'Back to Battlecards') + ' (Esc / X)';
 Object.assign(btn.style, { position: 'fixed', top: '10px', left: '10px', zIndex: '10000' });
 btn.addEventListener('click', goBack);
 document.body.appendChild(btn);
