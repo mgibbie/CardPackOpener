@@ -45,7 +45,10 @@ try {
 			const seat = S.pending ? S.pending.seat : S.phase === 'setup' ? (S.players.find(p => !p.setup) || {}).seat : S.current; if (seat !== 0) { await new Promise(r => setTimeout(r, 30)); continue; }
 			const banned = new Set(); for (let k = 0; k < 20; k++) { const a = nextAction(P.engine.view(S, 0), banned) || { t: 'execute', seat: 0, commands: [null, null] }; if (await P.act(a) !== false) break; banned.add(JSON.stringify(a)); } await new Promise(r => setTimeout(r, 30)); }
 		return 'gave up'; }, cond);
-	const koMarks = () => page.evaluate(() => [...document.querySelectorAll('.pe-kofx')].map(e => e.parentElement.dataset.k));
+	// (the marks that are being SHOWN. A mark plays for a second and ends unseen, and its element stays until the board is next
+	//  drawn: one left from the Knock Out that ended the opponent's turn is not a mark played again. Counting elements passed only
+	//  while this seed's match happened to end that turn without a Knock Out.)
+	const koMarks = () => page.evaluate(() => [...document.querySelectorAll('.pe-kofx')].filter(e => { const a = e.getAnimations()[0]; return !a || a.playState !== 'finished'; }).map(e => e.parentElement.dataset.k));
 
 	// ===== 1. the KO mark =====
 	await page.evaluate(() => window.__pocket.start({ players: 2, seed: 'ko3', singles: true }));
