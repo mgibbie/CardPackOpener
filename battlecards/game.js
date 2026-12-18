@@ -705,10 +705,19 @@ function fightGoFor(run) {
 }
 // server is authoritative on boot: overwrite the localStorage run caches with the server's copies
 const _runsEndedAtBoot = new Set();   // run keys whose stale local copy the boot put away
+// How long a Fight! boot waits for the server's copy before going on with this tab's own (FIGHT_LOAD_WAIT_MS). That tab saved
+// the run a moment before reloading, so its copy is the newest; with a slow or unreachable server the boot sat on a blank
+// "Shuffling the card library" for up to 20 s per request (Lorequest reports, 2026-11-15..23: "clicking Fight freezes",
+// "intermittent blank transition"). Any other boot still waits for the server (another device may hold a newer copy), and
+// says so on the screen after a moment.
+export const FIGHT_LOAD_WAIT_MS = 4000;
 async function hydrateRunsFromServer() {
 	if (!MP_ON) return;
+	const slow = setTimeout(() => banner('Reaching the server…', 0), 1500);
 	try {
-		const r = await MPX.call('run-load');
+		const ask = MPX.call('run-load');
+		const r = _fightGo ? await Promise.race([ask, new Promise(ok => setTimeout(() => ok(null), FIGHT_LOAD_WAIT_MS))]) : await ask;
+		if (!r && _fightGo) console.warn('run-load: no answer in ' + FIGHT_LOAD_WAIT_MS + 'ms after Fight! — going on with this tab\'s own copy of the run');
 		const runs = r && r.runs;
 		if (runs && typeof runs === 'object') for (const [key, entry] of Object.entries(runs)) {
 			// the server says this very run is OVER: a local copy of it is a zombie (its
@@ -733,6 +742,7 @@ async function hydrateRunsFromServer() {
 			safeSave(key, entry.run);
 		}
 	} catch (e) { /* offline / logged out -> keep the localStorage cache */ }
+	finally { clearTimeout(slow); const bn = $('banner'); if (bn && /Reaching the server/.test(bn.textContent)) bn.style.opacity = 0; }
 }
 try {
 	// hidden is the first event of a tab close (and on phones often the last one that runs):
