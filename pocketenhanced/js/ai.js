@@ -245,7 +245,7 @@ export function nextAction(v, banned = new Set()) {
 		// Goo-zooka: on the opponent nearest to winning, whose Active Pokémon then cost more to pull back
 		else if (f.k === 'gooRetreat') { const q = opp.slice().sort((a, b) => b.points - a.points)[0]; if (q && q.active.some(k => k && k.dmg > 0)) T({ opp: q.seat }); }
 		else if (f.k === 'chooseOne') { const evo = mineAll.filter(x => def(x.k).evolvesFrom === f.from); if (evo.some(x => x.k.dmg >= f.heal)) T({ pick: 1 }); else if (evo.some(x => x.loc.zone === 'active' && def(x.k).attacks.some(q => q.damage > 0 && usable(v, me, x.k, q)))) T({ pick: 0 }); }
-		else if (f.k === 'attachDiscard') { const m = mineAll.find(x => f.names.includes(def(x.k).name)); if (m && (P.energyDiscard || []).includes(f.type)) T({ at: m.loc }); }
+		else if (f.k === 'attachDiscard') { const m = mineAll.find(x => f.names.includes(def(x.k).name) && (!f.active || x.loc.zone === 'active')); if (m && (P.energyDiscard || []).includes(f.type)) T({ at: m.loc }); }
 		else if (f.k === 'healCureActive') { const m = mineAll.filter(x => x.loc.zone === 'active' && (x.k.status.length || x.k.dmg >= f.n)).sort((a, b) => b.k.status.length - a.k.status.length)[0]; if (m) T({ at: m.loc }); }
 		else if (f.k === 'peekShuffle') T({});
 		else if (f.k === 'discardTools') { if (opp.some(o => [...o.active, ...o.bench].some(k => k && k.tool))) T({}); }
@@ -308,6 +308,8 @@ export function nextAction(v, banned = new Set()) {
 		else if (f.k === 'discardDraw') { const d = deadCard(-1); if (d >= 0) A({ hand: d }); }   // Garchomp: a card with no use yet, for a new one
 		else if (f.k === 'gatherFrom') { const to = mineAll.find(x => x.loc.zone === 'active' && unlocks(x.k, f.type)), from = P.bench.findIndex(b => b && def(b).cardType === f.type && b.energy.includes(f.type)); if (to && from >= 0) A({ bench: from, at: to.loc }); }
 		else if (f.k === 'pokemonToHand') { if (P.hand.length < 10) A({}); }
+		else if (f.k === 'pingDamagedAll') { if (foes.some(x => x.k.dmg > 0)) A({}); }
+		else if (f.k === 'abilityDraw') { if (P.hand.length < 10 && P.deck > 0) A({}); }
 		else if (f.k === 'coinPull') { const t = foes.filter(x => x.loc.zone === 'bench').sort((x, y) => left(x.k) - left(y.k))[0]; if (t) { const o = v.players[t.loc.seat], slot = [0, 1].find(sl => o.active[sl]); if (slot != null) A({ target: { seat: o.seat, zone: 'active', idx: slot }, bench: t.loc.idx }); } }
 		else if (f.k === 'millOpp') { if (opp.length) A({ opp: opp[0].seat }); }
 		else if (f.k === 'portrait') { const q = opp.slice().sort((x, y) => y.handCount - x.handCount)[0]; if (q && q.handCount > 0 && !P.flags.penny) A({ opp: q.seat }); }

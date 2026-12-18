@@ -94136,7 +94136,8 @@ export const CARDS = deepFreeze([
 			"B4-037",
 			"B4-183",
 			"B4-197",
-			"B4b-068"
+			"B4b-068",
+			"C2-128"
 		]
 	},
 	{
@@ -94992,7 +94993,8 @@ export const CARDS = deepFreeze([
 			"B4-055",
 			"B4-184",
 			"B4-202",
-			"B4b-093"
+			"B4b-093",
+			"C2-129"
 		]
 	},
 	{
@@ -102985,7 +102987,8 @@ export const CARDS = deepFreeze([
 		"printings": [
 			"C1-005",
 			"C1-153",
-			"C1-171"
+			"C1-171",
+			"C2-127"
 		]
 	},
 	{
@@ -109183,7 +109186,9 @@ export const CARDS = deepFreeze([
 		"ability": null,
 		"dex": 653,
 		"printings": [
-			"SP1-017"
+			"SP1-017",
+			"C2-012",
+			"C2-090"
 		]
 	},
 	{
@@ -112828,6 +112833,3938 @@ export const CARDS = deepFreeze([
 		"note": "\"The Active Spot\" is either of your two Active slots.",
 		"printings": [
 			"P-C-009"
+		]
+	},
+	{
+		"id": "C2-001",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Oddish",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Grass",
+			"Poison"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Stampede",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Grass"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-001:1"
+			}
+		],
+		"ability": null,
+		"dex": 43,
+		"printings": [
+			"C2-001"
+		]
+	},
+	{
+		"id": "C2-002",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Gloom",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Grass",
+			"Poison"
+		],
+		"hp": 70,
+		"stage": 1,
+		"evolvesFrom": "Oddish",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Slap",
+				"combatType": "Normal",
+				"typeBasis": "named",
+				"cost": [
+					"Grass"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-002:1"
+			}
+		],
+		"ability": null,
+		"dex": 44,
+		"printings": [
+			"C2-002"
+		]
+	},
+	{
+		"id": "C2-003",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Bellossom",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Grass"
+		],
+		"hp": 130,
+		"stage": 2,
+		"evolvesFrom": "Gloom",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Petal Blizzard",
+				"combatType": "Grass",
+				"typeBasis": "move",
+				"cost": [
+					"Grass",
+					"Grass"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "allOppDamage",
+						"n": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "This attack does 40 damage to each of your opponent's Pokémon.",
+				"adapted": "Choose an opponent (by targeting one of their Active Pokémon). This attack does 40 damage to each of that player's Pokémon.",
+				"note": "It hits every Pokémon of one opponent: the owner of the Pokémon you target.",
+				"id": "C2-003:1"
+			}
+		],
+		"ability": null,
+		"dex": 182,
+		"printings": [
+			"C2-003",
+			"C2-089"
+		]
+	},
+	{
+		"id": "C2-004",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Venonat",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Bug",
+			"Poison"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Beam",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-004:1"
+			}
+		],
+		"ability": null,
+		"dex": 48,
+		"printings": [
+			"C2-004",
+			"C2-117"
+		]
+	},
+	{
+		"id": "C2-005",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Venomoth",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Bug",
+			"Poison"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Venonat",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Flap",
+				"combatType": "Flying",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-005:1"
+			}
+		],
+		"ability": {
+			"name": "Stinging Scales",
+			"fx": {
+				"k": "pingDamagedAll",
+				"n": 10,
+				"once": true
+			},
+			"text": "Once during your turn, you may use this Ability. Do 10 damage to each of your opponent's Pokémon that has damage on it.",
+			"adapted": "Once during your turn, you may use this Ability. Do 10 damage to each opposing Pokémon that has damage on it.",
+			"note": "It reaches the damaged Pokémon of every opponent."
+		},
+		"dex": 49,
+		"printings": [
+			"C2-005",
+			"C2-118"
+		]
+	},
+	{
+		"id": "C2-006",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Shuckle",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Bug",
+			"Rock"
+		],
+		"hp": 80,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Double Whip",
+				"combatType": "Grass",
+				"typeBasis": "decided",
+				"cost": [
+					"Grass"
+				],
+				"damage": 30,
+				"damageMode": "x",
+				"fx": [
+					{
+						"k": "coinsMul",
+						"coins": 2,
+						"per": 30
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip 2 coins. This attack does 30 damage for each heads.",
+				"adapted": "Flip 2 coins. This attack does 30 damage for each heads.",
+				"note": null,
+				"id": "C2-006:1"
+			}
+		],
+		"ability": null,
+		"dex": 213,
+		"printings": [
+			"C2-006"
+		]
+	},
+	{
+		"id": "C2-007",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Wimpod",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Bug",
+			"Water"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Ram",
+				"combatType": "Normal",
+				"typeBasis": "named",
+				"cost": [
+					"Grass",
+					"Colorless"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-007:1"
+			}
+		],
+		"ability": null,
+		"dex": 767,
+		"printings": [
+			"C2-007",
+			"C2-119"
+		]
+	},
+	{
+		"id": "C2-008",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Golisopod",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Bug",
+			"Water"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Wimpod",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Armor Press",
+				"combatType": "Bug",
+				"typeBasis": "decided",
+				"cost": [
+					"Grass",
+					"Grass",
+					"Colorless"
+				],
+				"damage": 60,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "selfReduce",
+						"n": 30
+					}
+				],
+				"target": "oppActive",
+				"text": "During your opponent's next turn, this Pokémon takes −30 damage from attacks.",
+				"adapted": "Until your next turn, this Pokémon takes -30 damage from attacks.",
+				"note": "\"During your opponent's next turn\" becomes \"until your next turn\", so it covers every opponent's turn.",
+				"id": "C2-008:1"
+			}
+		],
+		"ability": null,
+		"dex": 768,
+		"printings": [
+			"C2-008",
+			"C2-120"
+		]
+	},
+	{
+		"id": "C2-009",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Dhelmise",
+		"kind": "pokemon",
+		"cardType": "Grass",
+		"combatTypes": [
+			"Ghost",
+			"Grass"
+		],
+		"hp": 100,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Push Down",
+				"combatType": "Grass",
+				"typeBasis": "decided",
+				"cost": [
+					"Grass",
+					"Grass"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "switchTarget"
+					}
+				],
+				"target": "oppActive",
+				"text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+				"adapted": "The Defending Pokémon's owner switches it with one of their Benched Pokémon of their choice. It keeps the same Active slot.",
+				"note": "You choose the opposing Active Pokémon; its owner still chooses the replacement, which takes the same slot.",
+				"id": "C2-009:1"
+			}
+		],
+		"ability": null,
+		"dex": 781,
+		"printings": [
+			"C2-009"
+		]
+	},
+	{
+		"id": "C2-010",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Larvesta",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"combatTypes": [
+			"Bug",
+			"Fire"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Water",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Ram",
+				"combatType": "Normal",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 10,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-010:1"
+			}
+		],
+		"ability": null,
+		"dex": 636,
+		"printings": [
+			"C2-010"
+		]
+	},
+	{
+		"id": "C2-011",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Volcarona",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"combatTypes": [
+			"Bug",
+			"Fire"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Larvesta",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Water",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Heat Wave",
+				"combatType": "Fire",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "status",
+						"s": "burned"
+					}
+				],
+				"target": "oppActive",
+				"text": "Your opponent's Active Pokémon is now Burned.",
+				"adapted": "The Defending Pokémon is now Burned.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-011:1"
+			}
+		],
+		"ability": null,
+		"dex": 637,
+		"printings": [
+			"C2-011"
+		]
+	},
+	{
+		"id": "C2-013",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Braixen",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"combatTypes": [
+			"Fire"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Fennekin",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Water",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Alluring Fireball",
+				"combatType": "Fire",
+				"typeBasis": "named",
+				"cost": [
+					"Fire",
+					"Fire"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "pullThenHit",
+						"n": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 40 damage to the new Active Pokémon.",
+				"adapted": "Switch in 1 Benched Pokémon of the Defending Pokémon's owner to the Defending Pokémon's Active slot. If you do, this attack does 40 damage to the new Active Pokémon.",
+				"note": "You choose the opposing Active Pokémon and which of its owner's Benched Pokémon takes its slot.",
+				"id": "C2-013:1"
+			}
+		],
+		"ability": null,
+		"dex": 654,
+		"printings": [
+			"C2-013",
+			"C2-091"
+		]
+	},
+	{
+		"id": "C2-014",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Mega Delphox ex",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"cardType2": "Psychic",
+		"combatTypes": [
+			"Fire",
+			"Psychic"
+		],
+		"hp": 210,
+		"stage": 2,
+		"evolvesFrom": "Braixen",
+		"ex": true,
+		"retreat": 1,
+		"weakness": "Water",
+		"points": 3,
+		"attacks": [
+			{
+				"name": "Mystic Flare",
+				"combatType": "Fire",
+				"typeBasis": "named",
+				"cost": [
+					"Fire",
+					"Fire",
+					"Colorless"
+				],
+				"damage": 110,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "status",
+						"s": "burned"
+					},
+					{
+						"k": "status",
+						"s": "confused"
+					}
+				],
+				"target": "oppActive",
+				"text": "Your opponent's Active Pokémon is now Burned and Confused.",
+				"adapted": "The Defending Pokémon is now Burned. The Defending Pokémon is now Confused.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-014:1"
+			}
+		],
+		"ability": null,
+		"dex": 655,
+		"printings": [
+			"C2-014",
+			"C2-100",
+			"C2-109"
+		]
+	},
+	{
+		"id": "C2-015",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Sizzlipede",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"combatTypes": [
+			"Fire",
+			"Bug"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Water",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Flare",
+				"combatType": "Fire",
+				"typeBasis": "named",
+				"cost": [
+					"Fire",
+					"Colorless"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-015:1"
+			}
+		],
+		"ability": null,
+		"dex": 850,
+		"printings": [
+			"C2-015"
+		]
+	},
+	{
+		"id": "C2-016",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Centiskorch",
+		"kind": "pokemon",
+		"cardType": "Fire",
+		"combatTypes": [
+			"Fire",
+			"Bug"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Sizzlipede",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Water",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Heat Crawler",
+				"combatType": "Fire",
+				"typeBasis": "named",
+				"cost": [
+					"Fire",
+					"Fire",
+					"Fire",
+					"Colorless"
+				],
+				"damage": 120,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-016:1"
+			}
+		],
+		"ability": null,
+		"dex": 851,
+		"printings": [
+			"C2-016"
+		]
+	},
+	{
+		"id": "C2-017",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Horsea",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Razor Fin",
+				"combatType": "Water",
+				"typeBasis": "decided",
+				"cost": [
+					"Water"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-017:1"
+			}
+		],
+		"ability": null,
+		"dex": 116,
+		"printings": [
+			"C2-017"
+		]
+	},
+	{
+		"id": "C2-018",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Seadra",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Horsea",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Sharp Fin",
+				"combatType": "Water",
+				"typeBasis": "decided",
+				"cost": [
+					"Water"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-018:1"
+			}
+		],
+		"ability": null,
+		"dex": 117,
+		"printings": [
+			"C2-018"
+		]
+	},
+	{
+		"id": "C2-019",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Kingdra",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water",
+			"Dragon"
+		],
+		"hp": 150,
+		"stage": 2,
+		"evolvesFrom": "Seadra",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Aqua Burst",
+				"combatType": "Water",
+				"typeBasis": "named",
+				"cost": [
+					"Water"
+				],
+				"damage": 30,
+				"damageMode": "x",
+				"fx": [
+					{
+						"k": "perSelfEnergy",
+						"per": 30,
+						"type": "Water"
+					}
+				],
+				"target": "oppActive",
+				"text": "This attack does 30 damage for each {W} Energy attached to this Pokémon.",
+				"adapted": "This attack does 30 damage for each {W} Energy attached to this Pokémon.",
+				"note": null,
+				"id": "C2-019:1"
+			}
+		],
+		"ability": null,
+		"dex": 230,
+		"printings": [
+			"C2-019",
+			"C2-121"
+		]
+	},
+	{
+		"id": "C2-020",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Staryu",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spinning Attack",
+				"combatType": "Normal",
+				"typeWas": "Steel",
+				"typeBasis": "decided",
+				"cost": [
+					"Water",
+					"Water"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-020:1"
+			}
+		],
+		"ability": null,
+		"dex": 120,
+		"printings": [
+			"C2-020"
+		]
+	},
+	{
+		"id": "C2-021",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Mega Starmie ex",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water",
+			"Psychic"
+		],
+		"hp": 190,
+		"stage": 1,
+		"evolvesFrom": "Staryu",
+		"ex": true,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 3,
+		"attacks": [
+			{
+				"name": "Galaxy Knuckle",
+				"combatType": "Psychic",
+				"typeBasis": "decided",
+				"cost": [
+					"Water",
+					"Water",
+					"Water"
+				],
+				"damage": 150,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "selfDamage",
+						"n": 20
+					}
+				],
+				"target": "oppActive",
+				"text": "This Pokémon also does 20 damage to itself.",
+				"adapted": "This Pokémon also does 20 damage to itself.",
+				"note": null,
+				"id": "C2-021:1"
+			}
+		],
+		"ability": null,
+		"dex": 121,
+		"printings": [
+			"C2-021",
+			"C2-101",
+			"C2-110"
+		]
+	},
+	{
+		"id": "C2-022",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Lapras",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water",
+			"Ice"
+		],
+		"hp": 100,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Tornado Shot",
+				"combatType": "Water",
+				"typeBasis": "decided",
+				"cost": [
+					"Water",
+					"Water"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "discardSelfEnergy",
+						"type": "Water",
+						"n": 1
+					},
+					{
+						"k": "alsoBench",
+						"n": 30
+					}
+				],
+				"target": "oppActive",
+				"text": "Discard a {W} Energy from this Pokémon, and this attack also does 30 damage to 1 of your opponent's Benched Pokémon.",
+				"adapted": "Discard 1 {W} Energy from this Pokémon. This attack also does 30 damage to 1 Benched Pokémon of any opponent.",
+				"note": "The second hit may go to a Benched Pokémon of any opponent.",
+				"id": "C2-022:1"
+			}
+		],
+		"ability": null,
+		"dex": 131,
+		"printings": [
+			"C2-022"
+		]
+	},
+	{
+		"id": "C2-023",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Wailmer",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 100,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Hold Still",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "heal",
+						"n": 30
+					}
+				],
+				"target": "none",
+				"text": "Heal 30 damage from this Pokémon.",
+				"adapted": "Heal 30 damage from this Pokémon.",
+				"note": null,
+				"id": "C2-023:1"
+			}
+		],
+		"ability": null,
+		"dex": 320,
+		"printings": [
+			"C2-023",
+			"C2-122"
+		]
+	},
+	{
+		"id": "C2-024",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Wailord",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 200,
+		"stage": 1,
+		"evolvesFrom": "Wailmer",
+		"ex": false,
+		"retreat": 4,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Heavy Impact",
+				"combatType": "Steel",
+				"typeBasis": "named",
+				"cost": [
+					"Water",
+					"Water",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 100,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-024:1"
+			}
+		],
+		"ability": null,
+		"dex": 321,
+		"printings": [
+			"C2-024"
+		]
+	},
+	{
+		"id": "C2-025",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Piplup ex",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 120,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": true,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 2,
+		"attacks": [
+			{
+				"name": "Bratty Bubble",
+				"combatType": "Water",
+				"typeBasis": "named",
+				"cost": [
+					"Water"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "attachZone",
+						"type": "Water",
+						"to": "bench",
+						"n": 1,
+						"a": true
+					}
+				],
+				"target": "oppActive",
+				"text": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+				"adapted": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+				"note": null,
+				"id": "C2-025:1"
+			}
+		],
+		"ability": null,
+		"dex": 393,
+		"printings": [
+			"C2-025",
+			"C2-102",
+			"C2-111",
+			"C2-131"
+		]
+	},
+	{
+		"id": "C2-026",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Wishiwashi",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Water"
+		],
+		"hp": 30,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Dive",
+				"combatType": "Water",
+				"typeBasis": "move",
+				"cost": [
+					"Water"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "coinPrevent"
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+				"adapted": "Flip a coin. If heads, until your next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+				"note": "\"During your opponent's next turn\" becomes \"until your next turn\", so it covers every opponent's turn.",
+				"id": "C2-026:1"
+			}
+		],
+		"ability": null,
+		"dex": 746,
+		"printings": [
+			"C2-026",
+			"C2-092"
+		]
+	},
+	{
+		"id": "C2-027",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Mareanie",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Poison",
+			"Water"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Peck",
+				"combatType": "Flying",
+				"typeBasis": "move",
+				"cost": [
+					"Water"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-027:1"
+			}
+		],
+		"ability": null,
+		"dex": 747,
+		"printings": [
+			"C2-027"
+		]
+	},
+	{
+		"id": "C2-028",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Toxapex",
+		"kind": "pokemon",
+		"cardType": "Water",
+		"combatTypes": [
+			"Poison",
+			"Water"
+		],
+		"hp": 110,
+		"stage": 1,
+		"evolvesFrom": "Mareanie",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Pin Missile",
+				"combatType": "Bug",
+				"typeBasis": "move",
+				"cost": [
+					"Water",
+					"Water"
+				],
+				"damage": 40,
+				"damageMode": "x",
+				"fx": [
+					{
+						"k": "coinsMul",
+						"coins": 4,
+						"per": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip 4 coins. This attack does 40 damage for each heads.",
+				"adapted": "Flip 4 coins. This attack does 40 damage for each heads.",
+				"note": null,
+				"id": "C2-028:1"
+			}
+		],
+		"ability": null,
+		"dex": 748,
+		"printings": [
+			"C2-028"
+		]
+	},
+	{
+		"id": "C2-029",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Pikachu",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Volt Switch",
+				"combatType": "Electric",
+				"typeBasis": "move",
+				"cost": [
+					"Lightning"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "switchSelf",
+						"type": "Lightning"
+					}
+				],
+				"target": "oppActive",
+				"text": "Switch this Pokémon with 1 of your Benched {L} Pokémon.",
+				"adapted": "Switch this Pokémon with 1 of your Benched {L} Pokémon. It keeps the same Active slot.",
+				"note": "The Pokémon switched in takes the same Active slot.",
+				"id": "C2-029:1"
+			}
+		],
+		"ability": null,
+		"dex": 25,
+		"printings": [
+			"C2-029"
+		]
+	},
+	{
+		"id": "C2-030",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Alolan Raichu",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric",
+			"Psychic"
+		],
+		"hp": 110,
+		"stage": 1,
+		"evolvesFrom": "Pikachu",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Zip-Zap Surfing",
+				"combatType": "Electric",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning",
+					"Lightning",
+					"Lightning"
+				],
+				"damage": 80,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "movedUpStatus",
+						"s": "paralyzed"
+					}
+				],
+				"target": "oppActive",
+				"text": "During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now Paralyzed.",
+				"adapted": "If this Pokémon moved from your Bench to an Active slot this turn, the Defending Pokémon is now Paralyzed.",
+				"note": "\"The Active Spot\" is either of your two Active slots.",
+				"id": "C2-030:1"
+			}
+		],
+		"ability": null,
+		"dex": 26,
+		"sprite": "s833.png",
+		"printings": [
+			"C2-030",
+			"C2-115"
+		]
+	},
+	{
+		"id": "C2-031",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Chinchou",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Water",
+			"Electric"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Gentle Slap",
+				"combatType": "Normal",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-031:1"
+			}
+		],
+		"ability": null,
+		"dex": 170,
+		"printings": [
+			"C2-031"
+		]
+	},
+	{
+		"id": "C2-032",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Lanturn",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Water",
+			"Electric"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Chinchou",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Aqua Spark",
+				"combatType": "Electric",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 60,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "hasEnergyBonus",
+						"type": "Water",
+						"bonus": 60
+					}
+				],
+				"target": "oppActive",
+				"text": "If this Pokémon has any {W} Energy attached, this attack does 60 more damage.",
+				"adapted": "If this Pokémon has any {W} Energy attached, this attack does 60 more damage.",
+				"note": null,
+				"id": "C2-032:1"
+			}
+		],
+		"ability": null,
+		"dex": 171,
+		"printings": [
+			"C2-032"
+		]
+	},
+	{
+		"id": "C2-033",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Rotom",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric",
+			"Ghost"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Junk Spark",
+				"combatType": "Electric",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning",
+					"Lightning"
+				],
+				"damage": 10,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "perDiscardItem",
+						"n": 10
+					}
+				],
+				"target": "oppActive",
+				"text": "This attack does 10 more damage for each Item card in your discard pile.",
+				"adapted": "This attack does 10 more damage for each Item card in your discard pile.",
+				"note": null,
+				"id": "C2-033:1"
+			}
+		],
+		"ability": null,
+		"dex": 479,
+		"printings": [
+			"C2-033"
+		]
+	},
+	{
+		"id": "C2-034",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Tynamo",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric"
+		],
+		"hp": 40,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Thunder Wave",
+				"combatType": "Electric",
+				"typeBasis": "move",
+				"cost": [
+					"Lightning"
+				],
+				"damage": 10,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "status",
+						"s": "paralyzed",
+						"coin": true
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+				"adapted": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-034:1"
+			}
+		],
+		"ability": null,
+		"dex": 602,
+		"printings": [
+			"C2-034",
+			"C2-123"
+		]
+	},
+	{
+		"id": "C2-035",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Eelektrik",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Tynamo",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Static Shock",
+				"combatType": "Electric",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-035:1"
+			}
+		],
+		"ability": null,
+		"dex": 603,
+		"printings": [
+			"C2-035",
+			"C2-124"
+		]
+	},
+	{
+		"id": "C2-036",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Mega Eelektross ex",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric"
+		],
+		"hp": 220,
+		"stage": 2,
+		"evolvesFrom": "Eelektrik",
+		"ex": true,
+		"retreat": 3,
+		"weakness": "Fighting",
+		"points": 3,
+		"attacks": [
+			{
+				"name": "Thunderstrike Cannon",
+				"combatType": "Electric",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning",
+					"Lightning",
+					"Lightning"
+				],
+				"damage": 120,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "extraEnergyBonus",
+						"need": 2,
+						"type": "Lightning",
+						"bonus": 80
+					}
+				],
+				"target": "oppActive",
+				"text": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+				"adapted": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+				"note": null,
+				"id": "C2-036:1"
+			}
+		],
+		"ability": null,
+		"dex": 604,
+		"printings": [
+			"C2-036",
+			"C2-103",
+			"C2-112",
+			"C2-130"
+		]
+	},
+	{
+		"id": "C2-037",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Stunfisk",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Ground",
+			"Electric"
+		],
+		"hp": 90,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Flop",
+				"combatType": "Normal",
+				"typeBasis": "named",
+				"cost": [
+					"Lightning"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-037:1"
+			}
+		],
+		"ability": {
+			"name": "Body Trap",
+			"fx": {
+				"k": "counter",
+				"n": 20,
+				"passive": true
+			},
+			"text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, do 20 damage to the Attacking Pokémon.",
+			"adapted": "If this Pokémon is in an Active slot and is damaged by an attack from an opposing Pokémon, do 20 damage to the Attacking Pokémon.",
+			"note": "\"The Active Spot\" is either of your two Active slots."
+		},
+		"dex": 618,
+		"printings": [
+			"C2-037"
+		]
+	},
+	{
+		"id": "C2-038",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Morpeko",
+		"kind": "pokemon",
+		"cardType": "Lightning",
+		"combatTypes": [
+			"Electric",
+			"Dark"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Electro Ball",
+				"combatType": "Electric",
+				"typeBasis": "move",
+				"cost": [
+					"Lightning"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-038:1"
+			}
+		],
+		"ability": null,
+		"dex": 877,
+		"printings": [
+			"C2-038",
+			"C2-125"
+		]
+	},
+	{
+		"id": "C2-039",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Togepi",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Fairy"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Metal",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Fairy Wind",
+				"combatType": "Fairy",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 10,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-039:1"
+			}
+		],
+		"ability": null,
+		"dex": 175,
+		"printings": [
+			"C2-039"
+		]
+	},
+	{
+		"id": "C2-040",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Togetic",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Fairy",
+			"Flying"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Togepi",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Metal",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Flap",
+				"combatType": "Flying",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-040:1"
+			}
+		],
+		"ability": null,
+		"dex": 176,
+		"printings": [
+			"C2-040"
+		]
+	},
+	{
+		"id": "C2-041",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Togekiss",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Fairy",
+			"Flying"
+		],
+		"hp": 140,
+		"stage": 2,
+		"evolvesFrom": "Togetic",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Metal",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Speed Wing",
+				"combatType": "Flying",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 60,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-041:1"
+			}
+		],
+		"ability": {
+			"name": "Cheering Tailwind",
+			"fx": {
+				"k": "basicBoost",
+				"n": 30,
+				"passive": true
+			},
+			"text": "As long as this Pokémon is in play, attacks used by your Basic Pokémon do +30 damage to your opponent's Active Pokémon.",
+			"adapted": "As long as this Pokémon is in play, attacks used by your Basic Pokémon do +30 damage to opposing Active Pokémon.",
+			"note": "The bonus applies into any opponent's Active Pokémon."
+		},
+		"dex": 468,
+		"printings": [
+			"C2-041",
+			"C2-093"
+		]
+	},
+	{
+		"id": "C2-042",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Natu",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Psychic",
+			"Flying"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Triple Strike",
+				"combatType": "Flying",
+				"typeBasis": "decided",
+				"cost": [
+					"Psychic"
+				],
+				"damage": 10,
+				"damageMode": "x",
+				"fx": [
+					{
+						"k": "coinsMul",
+						"coins": 3,
+						"per": 10
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip 3 coins. This attack does 10 damage for each heads.",
+				"adapted": "Flip 3 coins. This attack does 10 damage for each heads.",
+				"note": null,
+				"id": "C2-042:1"
+			}
+		],
+		"ability": null,
+		"dex": 177,
+		"printings": [
+			"C2-042"
+		]
+	},
+	{
+		"id": "C2-043",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Xatu",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Psychic",
+			"Flying"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Natu",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Psychic",
+				"combatType": "Psychic",
+				"typeBasis": "move",
+				"cost": [
+					"Psychic",
+					"Psychic"
+				],
+				"damage": 10,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "perTargetEnergy",
+						"n": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon.",
+				"adapted": "This attack does 40 more damage for each Energy attached to the Defending Pokémon.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-043:1"
+			}
+		],
+		"ability": null,
+		"dex": 178,
+		"printings": [
+			"C2-043"
+		]
+	},
+	{
+		"id": "C2-044",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Sigilyph",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Psychic",
+			"Flying"
+		],
+		"hp": 80,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Powerjack",
+				"combatType": "Psychic",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 10,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "targetAbilityBonus",
+						"bonus": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "If your opponent's Active Pokémon has an Ability, this attack does 40 more damage.",
+				"adapted": "If the Defending Pokémon has an Ability, this attack does 40 more damage.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-044:1"
+			}
+		],
+		"ability": null,
+		"dex": 561,
+		"printings": [
+			"C2-044",
+			"C2-126"
+		]
+	},
+	{
+		"id": "C2-045",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Frillish",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Water",
+			"Ghost"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Rain Splash",
+				"combatType": "Water",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-045:1"
+			}
+		],
+		"ability": null,
+		"dex": 592,
+		"printings": [
+			"C2-045"
+		]
+	},
+	{
+		"id": "C2-046",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Jellicent",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Water",
+			"Ghost"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Frillish",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Wave Splash",
+				"combatType": "Water",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 70,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-046:1"
+			}
+		],
+		"ability": null,
+		"dex": 593,
+		"printings": [
+			"C2-046"
+		]
+	},
+	{
+		"id": "C2-047",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Hoopa",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Psychic",
+			"Ghost"
+		],
+		"hp": 120,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Devilish Hands",
+				"combatType": "Psychic",
+				"typeBasis": "decided",
+				"cost": [
+					"Psychic",
+					"Psychic",
+					"Psychic"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "randomHits",
+						"times": 6,
+						"n": 20
+					}
+				],
+				"target": "oppActive",
+				"text": "1 of your opponent's Pokémon is chosen at random 6 times. For each time a Pokémon was chosen, do 20 damage to it.",
+				"adapted": "Choose an opponent (by targeting one of their Active Pokémon). One of that player's Pokémon is chosen at random 6 times. For each time a Pokémon was chosen, do 20 damage to it.",
+				"note": "The random Pokémon are chosen among one opponent's, the one you target.",
+				"id": "C2-047:1"
+			}
+		],
+		"ability": null,
+		"dex": 720,
+		"printings": [
+			"C2-047"
+		]
+	},
+	{
+		"id": "C2-048",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Sinistea",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Ghost"
+		],
+		"hp": 30,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Dual Draw",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "allDraw",
+						"n": 1
+					}
+				],
+				"target": "none",
+				"text": "Each player draws a card.",
+				"adapted": "Each player draws a card.",
+				"note": null,
+				"id": "C2-048:1"
+			}
+		],
+		"ability": null,
+		"dex": 854,
+		"printings": [
+			"C2-048"
+		]
+	},
+	{
+		"id": "C2-049",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Polteageist",
+		"kind": "pokemon",
+		"cardType": "Psychic",
+		"combatTypes": [
+			"Ghost"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Sinistea",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Darkness",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Poltergeist",
+				"combatType": "Ghost",
+				"typeBasis": "move",
+				"cost": [
+					"Psychic"
+				],
+				"damage": 40,
+				"damageMode": "x",
+				"fx": [
+					{
+						"k": "perOppHandTrainer",
+						"per": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "Look at your opponent's hand, and this attack does 40 damage for each Trainer card you find there.",
+				"adapted": "Look at the hand of the Defending Pokémon's owner, and this attack does 40 damage for each Trainer card you find there.",
+				"note": "\"Your opponent\" is the owner of the Defending Pokémon; \"their next turn\" is that player's.",
+				"id": "C2-049:1"
+			}
+		],
+		"ability": null,
+		"dex": 855,
+		"printings": [
+			"C2-049",
+			"C2-094"
+		]
+	},
+	{
+		"id": "C2-050",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Machop",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Fighting"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Psychic",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Training",
+				"combatType": "Fighting",
+				"typeBasis": "decided",
+				"cost": [
+					"Fighting"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "attachZone",
+						"type": "Fighting",
+						"to": "self",
+						"a": true
+					}
+				],
+				"target": "none",
+				"text": "Take a {F} Energy from your Energy Zone and attach it to this Pokémon.",
+				"adapted": "Take a {F} Energy from your Energy Zone and attach it to this Pokémon.",
+				"note": null,
+				"id": "C2-050:1"
+			}
+		],
+		"ability": null,
+		"dex": 66,
+		"printings": [
+			"C2-050"
+		]
+	},
+	{
+		"id": "C2-051",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Machoke",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Fighting"
+		],
+		"hp": 100,
+		"stage": 1,
+		"evolvesFrom": "Machop",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Psychic",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Beatdown",
+				"combatType": "Fighting",
+				"typeBasis": "decided",
+				"cost": [
+					"Fighting",
+					"Fighting",
+					"Fighting"
+				],
+				"damage": 70,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-051:1"
+			}
+		],
+		"ability": null,
+		"dex": 67,
+		"printings": [
+			"C2-051"
+		]
+	},
+	{
+		"id": "C2-052",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Machamp",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Fighting"
+		],
+		"hp": 150,
+		"stage": 2,
+		"evolvesFrom": "Machoke",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Psychic",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Goal-Saving Chop",
+				"combatType": "Fighting",
+				"typeBasis": "named",
+				"cost": [
+					"Fighting",
+					"Fighting",
+					"Fighting",
+					"Colorless"
+				],
+				"damage": 100,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "noPoints"
+					}
+				],
+				"target": "oppActive",
+				"text": "During your opponent's next turn, they can't get any points.",
+				"adapted": "During its owner's next turn, the owner of the Defending Pokémon can't get any points.",
+				"note": "\"Your opponent\" is the owner of the Defending Pokémon; \"their next turn\" is that player's.",
+				"id": "C2-052:1"
+			}
+		],
+		"ability": null,
+		"dex": 68,
+		"printings": [
+			"C2-052",
+			"C2-095"
+		]
+	},
+	{
+		"id": "C2-053",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Barboach",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Water",
+			"Ground"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Slight Intrusion",
+				"combatType": "Ground",
+				"typeBasis": "decided",
+				"cost": [
+					"Fighting"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "selfDamage",
+						"n": 10
+					}
+				],
+				"target": "oppActive",
+				"text": "This Pokémon also does 10 damage to itself.",
+				"adapted": "This Pokémon also does 10 damage to itself.",
+				"note": null,
+				"id": "C2-053:1"
+			}
+		],
+		"ability": null,
+		"dex": 339,
+		"printings": [
+			"C2-053"
+		]
+	},
+	{
+		"id": "C2-054",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Whiscash",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Water",
+			"Ground"
+		],
+		"hp": 120,
+		"stage": 1,
+		"evolvesFrom": "Barboach",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Fight Back",
+				"combatType": "Fighting",
+				"typeBasis": "named",
+				"cost": [
+					"Fighting",
+					"Fighting"
+				],
+				"damage": 40,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "selfDamagedBonus",
+						"bonus": 60
+					}
+				],
+				"target": "oppActive",
+				"text": "If this Pokémon has damage on it, this attack does 60 more damage.",
+				"adapted": "If this Pokémon has damage on it, this attack does 60 more damage.",
+				"note": null,
+				"id": "C2-054:1"
+			}
+		],
+		"ability": null,
+		"dex": 340,
+		"printings": [
+			"C2-054"
+		]
+	},
+	{
+		"id": "C2-055",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Baltoy",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Ground",
+			"Psychic"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Sand Spray",
+				"combatType": "Ground",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-055:1"
+			}
+		],
+		"ability": null,
+		"dex": 343,
+		"printings": [
+			"C2-055"
+		]
+	},
+	{
+		"id": "C2-056",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Claydol",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Ground",
+			"Psychic"
+		],
+		"hp": 100,
+		"stage": 1,
+		"evolvesFrom": "Baltoy",
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spinning Attack",
+				"combatType": "Normal",
+				"typeWas": "Steel",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-056:1"
+			}
+		],
+		"ability": {
+			"name": "Seal in Clay",
+			"fx": {
+				"k": "noToolsAll",
+				"passive": true
+			},
+			"text": "As long as this Pokémon is in play, each player can't attach any Pokémon Tools from their hand.",
+			"adapted": "As long as this Pokémon is in play, no player can attach a Pokémon Tool from their hand.",
+			"note": "It binds every player at the table."
+		},
+		"dex": 344,
+		"printings": [
+			"C2-056"
+		]
+	},
+	{
+		"id": "C2-057",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Relicanth",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Water",
+			"Rock"
+		],
+		"hp": 90,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Dive",
+				"combatType": "Water",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "coinPrevent"
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+				"adapted": "Flip a coin. If heads, until your next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+				"note": "\"During your opponent's next turn\" becomes \"until your next turn\", so it covers every opponent's turn.",
+				"id": "C2-057:1"
+			}
+		],
+		"ability": null,
+		"dex": 369,
+		"printings": [
+			"C2-057"
+		]
+	},
+	{
+		"id": "C2-058",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Sandygast",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Ghost",
+			"Ground"
+		],
+		"hp": 80,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Hook",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Fighting",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-058:1"
+			}
+		],
+		"ability": null,
+		"dex": 769,
+		"printings": [
+			"C2-058"
+		]
+	},
+	{
+		"id": "C2-059",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Palossand",
+		"kind": "pokemon",
+		"cardType": "Fighting",
+		"combatTypes": [
+			"Ghost",
+			"Ground"
+		],
+		"hp": 140,
+		"stage": 1,
+		"evolvesFrom": "Sandygast",
+		"ex": false,
+		"retreat": 4,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spooky Sand",
+				"combatType": "Ghost",
+				"typeBasis": "named",
+				"cost": [
+					"Fighting",
+					"Colorless",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 100,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-059:1"
+			}
+		],
+		"ability": null,
+		"dex": 770,
+		"printings": [
+			"C2-059"
+		]
+	},
+	{
+		"id": "C2-060",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Carvanha",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Water",
+			"Dark"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Darkness Fang",
+				"combatType": "Dark",
+				"typeBasis": "named",
+				"cost": [
+					"Darkness",
+					"Darkness"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-060:1"
+			}
+		],
+		"ability": null,
+		"dex": 318,
+		"printings": [
+			"C2-060"
+		]
+	},
+	{
+		"id": "C2-061",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Sharpedo",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Water",
+			"Dark"
+		],
+		"hp": 100,
+		"stage": 1,
+		"evolvesFrom": "Carvanha",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Crunch",
+				"combatType": "Dark",
+				"typeBasis": "move",
+				"cost": [
+					"Darkness",
+					"Darkness",
+					"Darkness"
+				],
+				"damage": 70,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "discardTargetEnergy"
+					}
+				],
+				"target": "oppActive",
+				"text": "Discard a random Energy from your opponent's Active Pokémon.",
+				"adapted": "Discard a random Energy from the Defending Pokémon.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-061:1"
+			}
+		],
+		"ability": null,
+		"dex": 319,
+		"printings": [
+			"C2-061"
+		]
+	},
+	{
+		"id": "C2-062",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Purrloin",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Dark"
+		],
+		"hp": 50,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Cat Kick",
+				"combatType": "Fighting",
+				"typeBasis": "decided",
+				"cost": [
+					"Darkness"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-062:1"
+			}
+		],
+		"ability": null,
+		"dex": 509,
+		"printings": [
+			"C2-062"
+		]
+	},
+	{
+		"id": "C2-063",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Liepard",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Dark"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Purrloin",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spike Draw",
+				"combatType": "Psychic",
+				"typeBasis": "decided",
+				"cost": [
+					"Darkness"
+				],
+				"damage": 30,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "draw",
+						"n": 1
+					}
+				],
+				"target": "oppActive",
+				"text": "Draw a card.",
+				"adapted": "Draw a card.",
+				"note": null,
+				"id": "C2-063:1"
+			}
+		],
+		"ability": null,
+		"dex": 510,
+		"printings": [
+			"C2-063",
+			"C2-096"
+		]
+	},
+	{
+		"id": "C2-064",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Pawniard",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Dark",
+			"Steel"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Cut",
+				"combatType": "Normal",
+				"typeBasis": "move",
+				"cost": [
+					"Darkness"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-064:1"
+			}
+		],
+		"ability": null,
+		"dex": 624,
+		"printings": [
+			"C2-064"
+		]
+	},
+	{
+		"id": "C2-065",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Bisharp",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Dark",
+			"Steel"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Pawniard",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Slashing Strike",
+				"combatType": "Dark",
+				"typeBasis": "decided",
+				"cost": [
+					"Darkness",
+					"Colorless"
+				],
+				"damage": 90,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "selfCantUse",
+						"name": "Slashing Strike"
+					}
+				],
+				"target": "oppActive",
+				"text": "During your next turn, this Pokémon can't use Slashing Strike.",
+				"adapted": "During your next turn, this Pokémon can't use Slashing Strike.",
+				"note": null,
+				"id": "C2-065:1"
+			}
+		],
+		"ability": null,
+		"dex": 625,
+		"printings": [
+			"C2-065"
+		]
+	},
+	{
+		"id": "C2-066",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Kingambit",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Dark",
+			"Steel"
+		],
+		"hp": 150,
+		"stage": 2,
+		"evolvesFrom": "Bisharp",
+		"ex": false,
+		"retreat": 3,
+		"weakness": "Grass",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Slashing Strike",
+				"combatType": "Dark",
+				"typeBasis": "decided",
+				"cost": [
+					"Darkness",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 130,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "selfCantUse",
+						"name": "Slashing Strike"
+					}
+				],
+				"target": "oppActive",
+				"text": "During your next turn, this Pokémon can't use Slashing Strike.",
+				"adapted": "During your next turn, this Pokémon can't use Slashing Strike.",
+				"note": null,
+				"id": "C2-066:1"
+			}
+		],
+		"ability": null,
+		"dex": 983,
+		"printings": [
+			"C2-066"
+		]
+	},
+	{
+		"id": "C2-067",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Skrelp",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Poison",
+			"Water"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spit Poison",
+				"combatType": "Poison",
+				"typeBasis": "named",
+				"cost": [
+					"Darkness"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "status",
+						"s": "poisoned"
+					}
+				],
+				"target": "oppActive",
+				"text": "Your opponent's Active Pokémon is now Poisoned.",
+				"adapted": "The Defending Pokémon is now Poisoned.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-067:1"
+			}
+		],
+		"ability": null,
+		"dex": 690,
+		"printings": [
+			"C2-067"
+		]
+	},
+	{
+		"id": "C2-068",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Dragalge",
+		"kind": "pokemon",
+		"cardType": "Darkness",
+		"combatTypes": [
+			"Poison",
+			"Dragon"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Skrelp",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Smokescreen",
+				"combatType": "Normal",
+				"typeBasis": "move",
+				"cost": [
+					"Darkness"
+				],
+				"damage": 40,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "smokescreen"
+					}
+				],
+				"target": "oppActive",
+				"text": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen.",
+				"adapted": "During its owner's next turn, if the Defending Pokémon tries to use an attack, its owner flips a coin. If tails, that attack doesn't happen.",
+				"note": "\"Your opponent\" is the owner of the Defending Pokémon; \"their next turn\" is that player's.",
+				"id": "C2-068:1"
+			}
+		],
+		"ability": null,
+		"dex": 691,
+		"printings": [
+			"C2-068"
+		]
+	},
+	{
+		"id": "C2-069",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Galarian Meowth",
+		"kind": "pokemon",
+		"cardType": "Metal",
+		"combatTypes": [
+			"Steel"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Metal Claw",
+				"combatType": "Steel",
+				"typeBasis": "move",
+				"cost": [
+					"Metal"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-069:1"
+			}
+		],
+		"ability": null,
+		"dex": 52,
+		"sprite": "s1666.png",
+		"printings": [
+			"C2-069"
+		]
+	},
+	{
+		"id": "C2-070",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Galarian Perrserker ex",
+		"kind": "pokemon",
+		"cardType": "Metal",
+		"combatTypes": [
+			"Steel"
+		],
+		"hp": 150,
+		"stage": 1,
+		"evolvesFrom": "Galarian Meowth",
+		"ex": true,
+		"retreat": 2,
+		"weakness": "Fire",
+		"points": 2,
+		"attacks": [
+			{
+				"name": "Scritch-Scratch Nails",
+				"combatType": "Steel",
+				"typeBasis": "decided",
+				"cost": [
+					"Metal",
+					"Colorless"
+				],
+				"damage": 70,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "coinsDiscardOrNothing",
+						"coins": 2,
+						"soft": true
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon.",
+				"adapted": "Flip 2 coins. For each heads, discard a random Energy from the Defending Pokémon.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-070:1"
+			}
+		],
+		"ability": null,
+		"dex": 863,
+		"printings": [
+			"C2-070",
+			"C2-104",
+			"C2-113"
+		]
+	},
+	{
+		"id": "C2-071",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Mawile",
+		"kind": "pokemon",
+		"cardType": "Metal",
+		"combatTypes": [
+			"Steel",
+			"Fairy"
+		],
+		"hp": 70,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Surprise Attack",
+				"combatType": "Dark",
+				"typeBasis": "decided",
+				"cost": [
+					"Metal"
+				],
+				"damage": 60,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "coinNothing"
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip a coin. If tails, this attack does nothing.",
+				"adapted": "Flip a coin. If tails, this attack does nothing.",
+				"note": null,
+				"id": "C2-071:1"
+			}
+		],
+		"ability": null,
+		"dex": 303,
+		"printings": [
+			"C2-071"
+		]
+	},
+	{
+		"id": "C2-072",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Jirachi",
+		"kind": "pokemon",
+		"cardType": "Metal",
+		"combatTypes": [
+			"Steel",
+			"Psychic"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fire",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Doom Desire",
+				"combatType": "Steel",
+				"typeBasis": "move",
+				"cost": [
+					"Metal",
+					"Colorless"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "discardSelfEnergy",
+						"type": null,
+						"n": "all"
+					},
+					{
+						"k": "doom",
+						"ko": true
+					}
+				],
+				"target": "oppActive",
+				"text": "Discard all Energy from this Pokémon. At the end of your opponent's next turn, Knock Out the Defending Pokémon.",
+				"adapted": "Discard all Energy from this Pokémon. At the end of its owner's next turn, Knock Out the Defending Pokémon.",
+				"note": "\"Your opponent\" is the owner of the Defending Pokémon; \"their next turn\" is that player's.",
+				"id": "C2-072:1"
+			}
+		],
+		"ability": null,
+		"dex": 385,
+		"printings": [
+			"C2-072",
+			"C2-132"
+		]
+	},
+	{
+		"id": "C2-073",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Dreepy",
+		"kind": "pokemon",
+		"cardType": "Dragon",
+		"combatTypes": [
+			"Dragon",
+			"Ghost"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": null,
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Bite",
+				"combatType": "Dark",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-073:1"
+			}
+		],
+		"ability": null,
+		"dex": 885,
+		"printings": [
+			"C2-073"
+		]
+	},
+	{
+		"id": "C2-074",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Drakloak",
+		"kind": "pokemon",
+		"cardType": "Dragon",
+		"combatTypes": [
+			"Dragon",
+			"Ghost"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Dreepy",
+		"ex": false,
+		"retreat": 1,
+		"weakness": null,
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Dragon Headbutt",
+				"combatType": "Dragon",
+				"typeBasis": "named",
+				"cost": [
+					"Fire",
+					"Psychic"
+				],
+				"damage": 60,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-074:1"
+			}
+		],
+		"ability": null,
+		"dex": 886,
+		"printings": [
+			"C2-074"
+		]
+	},
+	{
+		"id": "C2-075",
+		"set": "C2",
+		"rarity": "Three Diamond",
+		"name": "Dragapult",
+		"kind": "pokemon",
+		"cardType": "Dragon",
+		"combatTypes": [
+			"Dragon",
+			"Ghost"
+		],
+		"hp": 150,
+		"stage": 2,
+		"evolvesFrom": "Drakloak",
+		"ex": false,
+		"retreat": 1,
+		"weakness": null,
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Dragon Darts",
+				"combatType": "Dragon",
+				"typeBasis": "move",
+				"cost": [
+					"Fire",
+					"Psychic",
+					"Colorless"
+				],
+				"damage": 0,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "snipe",
+						"n": 60,
+						"zone": "any"
+					},
+					{
+						"k": "alsoAny",
+						"n": 60,
+						"of": 2
+					}
+				],
+				"target": "oppAny",
+				"text": "This attack does 60 damage to 2 of your opponent's Pokémon.",
+				"adapted": "This attack does 60 damage to 1 Pokémon of any opponent. It also does 60 damage to a second Pokémon of that player.",
+				"note": "With several opponents, you choose which one (or which of their Pokémon) this affects.",
+				"id": "C2-075:1"
+			}
+		],
+		"ability": null,
+		"dex": 887,
+		"printings": [
+			"C2-075",
+			"C2-097"
+		]
+	},
+	{
+		"id": "C2-076",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Pidgey",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Normal",
+			"Flying"
+		],
+		"hp": 50,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Quick Attack",
+				"combatType": "Normal",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 10,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "coinBonus",
+						"bonus": 20
+					}
+				],
+				"target": "oppActive",
+				"text": "Flip a coin. If heads, this attack does 20 more damage.",
+				"adapted": "Flip a coin. If heads, this attack does 20 more damage.",
+				"note": null,
+				"id": "C2-076:1"
+			}
+		],
+		"ability": null,
+		"dex": 16,
+		"printings": [
+			"C2-076"
+		]
+	},
+	{
+		"id": "C2-077",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Pidgeotto",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Normal",
+			"Flying"
+		],
+		"hp": 80,
+		"stage": 1,
+		"evolvesFrom": "Pidgey",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Peck Bugs",
+				"combatType": "Flying",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 30,
+				"damageMode": "+",
+				"fx": [
+					{
+						"k": "targetTypeBonus",
+						"type": "Grass",
+						"bonus": 40
+					}
+				],
+				"target": "oppActive",
+				"text": "If your opponent's Active Pokémon is a {G} Pokémon, this attack does 40 more damage.",
+				"adapted": "If the Defending Pokémon is a {G} Pokémon, this attack does 40 more damage.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-077:1"
+			}
+		],
+		"ability": null,
+		"dex": 17,
+		"printings": [
+			"C2-077"
+		]
+	},
+	{
+		"id": "C2-078",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Pidgeot",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Normal",
+			"Flying"
+		],
+		"hp": 130,
+		"stage": 2,
+		"evolvesFrom": "Pidgeotto",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Lightning",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Wing Attack",
+				"combatType": "Flying",
+				"typeBasis": "move",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 70,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-078:1"
+			}
+		],
+		"ability": {
+			"name": "Mach Draw",
+			"fx": {
+				"k": "abilityDraw",
+				"n": 1,
+				"once": true
+			},
+			"text": "Once during your turn, you may use this Ability. Draw a card.",
+			"adapted": "Once during your turn, you may use this Ability. Draw a card.",
+			"note": null
+		},
+		"dex": 18,
+		"printings": [
+			"C2-078"
+		]
+	},
+	{
+		"id": "C2-079",
+		"set": "C2",
+		"rarity": "Four Diamond",
+		"name": "Lugia ex",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Psychic",
+			"Flying"
+		],
+		"hp": 150,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": true,
+		"retreat": 2,
+		"weakness": "Lightning",
+		"points": 2,
+		"attacks": [
+			{
+				"name": "Cutting Wind",
+				"combatType": "Flying",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-079:1"
+			},
+			{
+				"name": "Sea Guardian's Storm",
+				"combatType": "Flying",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless",
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 200,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "discardSelfEnergy",
+						"type": null,
+						"n": "all"
+					}
+				],
+				"target": "oppActive",
+				"text": "Discard all Energy from this Pokémon.",
+				"adapted": "Discard all Energy from this Pokémon.",
+				"note": null,
+				"id": "C2-079:2"
+			}
+		],
+		"ability": null,
+		"dex": 249,
+		"printings": [
+			"C2-079",
+			"C2-105",
+			"C2-114",
+			"C2-116"
+		]
+	},
+	{
+		"id": "C2-080",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Oranguru",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Normal",
+			"Psychic"
+		],
+		"hp": 100,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 2,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Whap Down",
+				"combatType": "Normal",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-080:1"
+			}
+		],
+		"ability": null,
+		"dex": 765,
+		"printings": [
+			"C2-080"
+		]
+	},
+	{
+		"id": "C2-081",
+		"set": "C2",
+		"rarity": "One Diamond",
+		"name": "Shroodle",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Poison",
+			"Normal"
+		],
+		"hp": 60,
+		"stage": 0,
+		"evolvesFrom": null,
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Spray Fluid",
+				"combatType": "Poison",
+				"typeBasis": "decided",
+				"cost": [
+					"Colorless"
+				],
+				"damage": 20,
+				"damageMode": "",
+				"fx": [],
+				"target": "oppActive",
+				"text": "",
+				"adapted": "",
+				"note": null,
+				"id": "C2-081:1"
+			}
+		],
+		"ability": null,
+		"dex": 944,
+		"printings": [
+			"C2-081",
+			"C2-098"
+		]
+	},
+	{
+		"id": "C2-082",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Grafaiai",
+		"kind": "pokemon",
+		"cardType": "Colorless",
+		"combatTypes": [
+			"Poison",
+			"Normal"
+		],
+		"hp": 90,
+		"stage": 1,
+		"evolvesFrom": "Shroodle",
+		"ex": false,
+		"retreat": 1,
+		"weakness": "Fighting",
+		"points": 1,
+		"attacks": [
+			{
+				"name": "Venomous Hit",
+				"combatType": "Poison",
+				"typeBasis": "named",
+				"cost": [
+					"Colorless",
+					"Colorless"
+				],
+				"damage": 50,
+				"damageMode": "",
+				"fx": [
+					{
+						"k": "status",
+						"s": "poisoned"
+					}
+				],
+				"target": "oppActive",
+				"text": "Your opponent's Active Pokémon is now Poisoned.",
+				"adapted": "The Defending Pokémon is now Poisoned.",
+				"note": "\"Your opponent's Active Pokémon\" is the Defending Pokémon: the one this attack targets, since there are several.",
+				"id": "C2-082:1"
+			}
+		],
+		"ability": null,
+		"dex": 945,
+		"printings": [
+			"C2-082"
+		]
+	},
+	{
+		"id": "C2-083",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Silver Feather",
+		"kind": "item",
+		"fx": {
+			"k": "attachDiscard",
+			"names": [
+				"Lugia ex"
+			],
+			"n": 2,
+			"type": "Water",
+			"active": true
+		},
+		"text": "Attach 2 {W} Energy from your discard pile to your Active Lugia ex.",
+		"adapted": "Attach 2 {W} Energy from your discard pile to your Lugia ex in an Active slot.",
+		"note": "With several opponents, one of them having a point is enough.",
+		"printings": [
+			"C2-083",
+			"C2-099"
+		]
+	},
+	{
+		"id": "C2-084",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Giant Bomb",
+		"kind": "tool",
+		"fx": {
+			"k": "toolBomb",
+			"min": 120,
+			"n": 80
+		},
+		"text": "If this card is attached to a Pokémon, discard it at the end of your opponent's turn. If the Pokémon this card is attached to is in the Active Spot and takes 120 or more damage from an attack from your opponent's Pokémon, do 80 damage to the Attacking Pokémon.",
+		"adapted": "If this card is attached to a Pokémon, discard it at the end of the next player's turn. If the Pokémon this card is attached to is in an Active slot and takes 120 or more damage from an attack from an opposing Pokémon, do 80 damage to the Attacking Pokémon.",
+		"note": "It is discarded at the end of the turn of the player after you. It answers an attack from any opponent.",
+		"printings": [
+			"C2-084"
+		]
+	},
+	{
+		"id": "C2-085",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Canari",
+		"kind": "supporter",
+		"fx": {
+			"k": "smallBasicsToHand",
+			"n": 2,
+			"hp": 999,
+			"type": "Lightning"
+		},
+		"text": "Put 2 random Basic {L} Pokémon from your deck into your hand.",
+		"adapted": "Put 2 random Basic {L} Pokémon from your deck into your hand.",
+		"note": null,
+		"printings": [
+			"C2-085",
+			"C2-106"
+		]
+	},
+	{
+		"id": "C2-086",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Grimsley",
+		"kind": "supporter",
+		"fx": {
+			"k": "boost",
+			"n": 100,
+			"names": [
+				"Liepard",
+				"Bisharp"
+			],
+			"coin": true
+		},
+		"text": "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +100 damage to your opponent's Active Pokémon.",
+		"adapted": "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +100 damage to opposing Active Pokémon.",
+		"note": "The bonus applies into any opponent's Pokémon.",
+		"printings": [
+			"C2-086",
+			"C2-107"
+		]
+	},
+	{
+		"id": "C2-087",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Young Expeditioner",
+		"kind": "supporter",
+		"fx": {
+			"k": "guard",
+			"n": 20,
+			"basic": true
+		},
+		"text": "During your opponent's next turn, all of your Basic Pokémon take −20 damage from attacks from your opponent's Pokémon.",
+		"adapted": "Until your next turn, all of your Basic Pokémon take -20 damage from attacks from opposing Pokémon.",
+		"note": "\"During your opponent's next turn\" becomes \"until your next turn\", so it covers every opponent's turn.",
+		"printings": [
+			"C2-087",
+			"C2-108"
+		]
+	},
+	{
+		"id": "C2-088",
+		"set": "C2",
+		"rarity": "Two Diamond",
+		"name": "Sunken Temple",
+		"kind": "stadium",
+		"fx": {
+			"k": "stadiumBenchShield"
+		},
+		"text": "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities.",
+		"adapted": "Prevent all damage done to Benched Pokémon (every player's) by other players' attacks and Abilities.",
+		"note": "It covers every player's Bench against every other player.",
+		"printings": [
+			"C2-088"
 		]
 	}
 ]);

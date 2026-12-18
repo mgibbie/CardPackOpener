@@ -13,7 +13,7 @@ common takes the type of the plain mainline move it most resembles (usually Norm
 
 A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **Rock** in combat (decided).
 
-## Decided (595)
+## Decided (609)
 
 | Attack | Used by | Combat Type | Why |
 |---|---|---|---|
@@ -25,6 +25,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Air Crash | Corviknight ex | Flying | air |
 | Amass | Meltan | Steel | Meltan gathers metal |
 | Ambush | Duskull | Ghost | Duskull's own; Shadow Sneak |
+| Armor Press | Golisopod | Bug | Golisopod's own |
 | Arrogant Impact | Ting-Lu | Dark | Ting-Lu's own |
 | Ascension | Zorua | Dark | Zorua's own |
 | Assault Laser | Rotom | Electric | Rotom's |
@@ -40,6 +41,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Beam | Porygon | Normal | Porygon's |
 | Beat | Croagunk | Fighting | Croagunk's |
 | Beat Punk | Blacephalon | Fire | Blacephalon's own |
+| Beatdown | Machoke | Fighting | Machoke's own |
 | Bedrock Breaker | Conkeldurr | Rock | bedrock |
 | Berserk | Drampa | Dragon | Drampa's own |
 | Best Punch | Vigoroth | Normal | Mega Punch |
@@ -137,6 +139,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Dede-Circuit | Dedenne ex | Electric | Dedenne's own |
 | Defensive Unit | Probopass ex | Steel | Probopass's |
 | Derisive Roasting | Team Rocket's Magmar | Fire | a roasting |
+| Devilish Hands | Hoopa | Psychic | Hoopa's own |
 | Dimensional Storm | Palkia ex | Dragon | Palkia's; Spacial Rend |
 | Dirty Throw | Sableye | Dark | Fling |
 | Disconnect | Vikavolt | Electric | Vikavolt's own |
@@ -147,6 +150,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Double Lariat | Golurk | Fighting | Golurk's punches |
 | Double Smash | Darmanitan | Normal | a plain blow |
 | Double Spin | Steenee | Normal | Rapid Spin |
+| Double Whip | Shuckle | Grass | Power Whip |
 | Double-Punching Family | Mega Kangaskhan ex | Normal | Parental Bond |
 | Drain Slap | Audino | Normal | a slap |
 | Dream Dance | Musharna | Psychic | Musharna's own |
@@ -155,6 +159,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Drool | Gloom | Poison | Gloom's |
 | Drum Rush | Rillaboom | Grass | Drum Beating |
 | Dual Blades | Doublade | Steel | Doublade's own |
+| Dual Draw | Sinistea | Normal | drawing cards |
 | Dual Impact | Mega Mewtwo X ex | Fighting | Mega Mewtwo X's own |
 | Dust Gathering | Cosmog | Psychic | Cosmog's own |
 | Dynamic Chop | Barbaracle | Fighting | a chop, like Karate Chop |
@@ -215,6 +220,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Frozen Splash | Sealeo | Ice | frozen |
 | Gaia Blast | Groudon | Ground | the earth |
 | Gaia Impact | Landorus | Ground | the earth |
+| Galaxy Knuckle | Mega Starmie ex | Psychic | Mega Starmie's own |
 | Gale Thrust | Scizor | Flying | a gale |
 | Gas Bomb | Koffing | Poison | gas |
 | Gatling Slug | Mega Metagross ex | Steel | Mega Metagross's own |
@@ -380,6 +386,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Powered Ball | Porygon | Normal | Porygon's own |
 | Powerful Friends | Heracross | Bug | Heracross's own |
 | Powerful Vise | Mawile | Normal | Vise Grip |
+| Powerjack | Sigilyph | Psychic | Sigilyph's own |
 | Pre-Dawn Strike | Breloom | Fighting | Breloom's own |
 | Prelude | Pheromosa | Bug | Pheromosa's own |
 | Prickly Powder | Budew | Grass | a powder |
@@ -394,6 +401,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Punch and Draw | Oranguru | Normal | a punch |
 | Punish | Marowak | Ground | Marowak's own |
 | Puppy Pile | Lillipup | Normal | Lillipup's own |
+| Push Down | Dhelmise | Grass | Dhelmise's own |
 | Push Out | Hariyama | Fighting | Hariyama's own; Arm Thrust |
 | Quick Blow | Type: Null | Normal | Quick Attack |
 | Quick Straight | Hitmonchan ex | Fighting | a punch |
@@ -435,8 +443,10 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | School Storm | Wishiwashi ex | Water | Wishiwashi's own |
 | Scintillating Surfing | Gholdengo | Steel | Gholdengo's; Make It Rain |
 | Scratching Nails | Weavile ex | Dark | Weavile's claws |
+| Scritch-Scratch Nails | Galarian Perrserker ex | Steel | Metal Claw |
 | Scrounge-and-Scarf | Alolan Raticate | Dark | Alolan Raticate's own |
 | Scrunch | Chansey | Normal | Chansey's own |
+| Sea Guardian's Storm | Lugia ex | Flying | Aeroblast |
 | Seashell Attack | Shelmet | Bug | Shelmet's own |
 | Second Strike | Bruxish | Water | Bruxish's |
 | Secret Guidance | Mew ex | Psychic | Mew's own |
@@ -448,6 +458,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Share | Applin | Grass | Applin's own |
 | Sharp Claws | Houndour | Dark | Houndour's own |
 | Sharp Fang | Stoutland | Normal | Hyper Fang |
+| Sharp Fin | Seadra | Water | Seadra's own |
 | Sharp Scythe | Scyther | Normal | used by Scyther and Gabite: a cut, like Slash |
 | Sharp Sting | Beedrill | Bug | Beedrill's; could be Poison |
 | Shatter | Machop | Fighting | Brick Break |
@@ -470,6 +481,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Slapping Knockdown | Hariyama | Fighting | Arm Thrust |
 | Slappy Knuckle | Tyrogue | Fighting | Tyrogue's own |
 | Slashing Claw | Liepard | Normal | Slash |
+| Slashing Strike | Bisharp | Dark | Night Slash |
 | Sleepy Lullaby | Igglybuff | Normal | Sing |
 | Slicing Blade | Aegislash | Steel | Aegislash's own |
 | Slicing Snipe | Grovyle | Grass | Leaf Blade |
@@ -583,6 +595,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Triple Slap | Shuckle ex | Normal | Double Slap |
 | Triple Smash | Bewear | Fighting | Bewear's own |
 | Triple Spin | Galarian Mr. Rime | Ice | Galarian Mr. Rime's own |
+| Triple Strike | Natu | Flying | Natu's own |
 | Triple Whip | Wugtrio | Water | Wugtrio's own |
 | Tropical Hammer | Alolan Exeggutor | Dragon | Alolan Exeggutor's own; Dragon Hammer |
 | Tropical Swing | Exeggutor ex | Grass | Exeggutor's |
@@ -600,6 +613,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Volcanic Kaboom | Mega Camerupt ex | Fire | a volcano |
 | Wellspring Dance | Wellspring Mask Ogerpon | Water | Ivy Cudgel in the Wellspring Mask |
 | Whale Pump | Wailord | Water | Hydro Pump |
+| Whap Down | Oranguru | Normal | Oranguru's own |
 | Whiny Voice | Purrloin | Dark | Fake Tears |
 | Wild Spin | Archeops | Rock | Archeops's own |
 | Wild Swing | Gyarados | Normal | Thrash |
@@ -613,15 +627,18 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Zappy Shot | Elekid | Electric | Elekid's own |
 | Zone Smash | Origin Forme Palkia | Dragon | Origin Forme Palkia's; Spacial Rend |
 
-## Named (310)
+## Named (322)
 
 | Attack | Used by | Combat Type | Why |
 |---|---|---|---|
+| Alluring Fireball | Braixen | Fire | its name |
 | Ancient Whirlpool | Omastar | Water | its name |
 | Aqua Bullet | Seaking | Water | its name |
+| Aqua Burst | Kingdra | Water | its name |
 | Aqua Edge | Golduck | Water | its name |
 | Aqua Liner | Lumineon | Water | its name |
 | Aqua Shower | Clawitzer | Water | its name |
+| Aqua Spark | Lanturn | Electric | Spark |
 | Aqua Turbo | Phione | Water | its name |
 | Assisting Heater | Flareon | Fire | its name |
 | Barrier Attack | Mr. Mime | Psychic | Barrier |
@@ -636,6 +653,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Blizzlock | Walrein | Ice | Blizzard |
 | Bone Beatdown | Marowak | Ground | the Bone moves |
 | Boulder Crush | Regirock | Rock | its name |
+| Bratty Bubble | Piplup ex | Water | Bubble |
 | Bubble Drain | Vaporeon | Water | its name |
 | Buddy Spark | Minun | Electric | Spark |
 | Burning Bonemerang | Alolan Marowak | Fire | its name |
@@ -680,6 +698,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Draconic Whip | Dragalge ex | Dragon | its name |
 | Dragon Arcana | Altaria | Dragon | its name |
 | Dragon Dive | Salamence | Dragon | its name |
+| Dragon Headbutt | Drakloak | Dragon | its name |
 | Dragon Impact | Rayquaza | Dragon | its name |
 | Dragon Wave | Dragonite | Dragon | its name |
 | Dual Blizzard | Dewgong | Ice | Blizzard |
@@ -732,6 +751,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Giant Bloom | Venusaur ex | Grass | its name |
 | Gigashock | Raichu | Electric | its name |
 | Glide | Zubat | Flying | its name |
+| Goal-Saving Chop | Machamp | Fighting | Karate Chop |
 | Grimhound Flare | Mega Houndoom ex | Fire | a flare |
 | Group Beatdown | Croagunk | Dark | Beat Up |
 | Guillotine Rush | Pinsir | Normal | Guillotine |
@@ -743,6 +763,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Heat Blast | Moltres ex | Fire | its name |
 | Heat Breath | Heat Rotom | Fire | its name |
 | Heat Charged | Team Rocket's Moltres ex | Fire | heat |
+| Heat Crawler | Centiskorch | Fire | its name |
 | Heat Tackle | Arcanine | Fire | its name |
 | Heated Poison | Salazzle | Poison | its name |
 | Heavy Impact | Melmetal | Steel | Heavy Slam |
@@ -806,6 +827,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Mind Boost | Uxie | Psychic | its name |
 | Mind Jack | Beheeyem | Psychic | its name |
 | Mini-Metronome | Clefairy | Normal | Metronome |
+| Mystic Flare | Mega Delphox ex | Fire | Mystical Fire |
 | Ocean Cyclone | Dondozo | Water | its name |
 | Oceanic Gift | Manaphy | Water | its name |
 | Paired Tackle | Luvdisc | Normal | Tackle |
@@ -871,8 +893,10 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Sparking Gadget | Pachirisu ex | Electric | its name |
 | Speed Wing | Pidgeotto | Flying | Wing Attack |
 | Spiral Kick | Mienshao | Fighting | its name |
+| Spit Poison | Skrelp | Poison | its name |
 | Splash of Darkness | Mega Greninja ex | Dark | its name |
 | Splashing Turn | Quaxwell | Water | its name |
+| Spooky Sand | Palossand | Ghost | its name |
 | Spooky Shot | Gengar ex | Ghost | its name |
 | Sprinkle Water | Pyukumuku | Water | its name |
 | Sprinting Flare | Rapidash ex | Fire | its name |
@@ -900,6 +924,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Thunder Spear | Zebstrika | Electric | its name |
 | Thunderclaw | Team Rocket's Zapdos ex | Electric | its name |
 | Thundering Hurricane | Zapdos ex | Electric | its name |
+| Thunderstrike Cannon | Mega Eelektross ex | Electric | its name |
 | Thundertail | Pikachu ex | Electric | its name |
 | Tiny Bolt | Tynamo | Electric | its name |
 | Triplet Headbutt | Alolan Dugtrio ex | Normal | Headbutt |
@@ -926,9 +951,10 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Zap Kick | Blitzle | Electric | its name |
 | Zapping Bullet | Ampharos | Electric | its name |
 | Zen Shard | Indeedee | Psychic | its name |
+| Zip-Zap Surfing | Alolan Raichu | Electric | its name |
 | Zzzap | Oricorio | Electric | its name |
 
-## From a mainline move (246)
+## From a mainline move (250)
 
 | Attack | Used by | Combat Type |
 |---|---|---|
@@ -983,12 +1009,14 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Disarming Voice | Hattrem | Fairy |
 | Dive | Cramorant | Water |
 | Dizzy Punch | Kangaskhan | Normal |
+| Doom Desire | Jirachi | Steel |
 | Double Hit | Ambipom | Normal |
 | Double Kick | Flamigo | Fighting |
 | Double-Edge | Golem | Normal |
 | Draco Meteor | Dragonite | Dragon |
 | Dragon Breath | Drampa | Dragon |
 | Dragon Claw | Druddigon | Dragon |
+| Dragon Darts | Dragapult | Dragon |
 | Dragon Pulse | Flygon ex | Dragon |
 | Draining Kiss | Slurpuff | Fairy |
 | Drill Peck | Dodrio | Flying |
@@ -1089,6 +1117,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Poison Jab | Paldean Wooper | Poison |
 | Poison Powder | Venomoth | Poison |
 | Poison Sting | Whirlipede | Poison |
+| Poltergeist | Polteageist | Ghost |
 | Pound | Mienfoo | Normal |
 | Powder Snow | Frosmoth | Ice |
 | Power Gem | Boldore | Rock |
@@ -1159,6 +1188,7 @@ A fossil (Helix Fossil, Dome Fossil, Old Amber) is Colorless on the card and **R
 | Thunder Fang | Eelektross | Electric |
 | Thunder Punch | Electabuzz | Electric |
 | Thunder Shock | Pincurchin | Electric |
+| Thunder Wave | Tynamo | Electric |
 | Thunderbolt | Raichu | Electric |
 | Toxic | Toxicroak | Poison |
 | Twister | Pidgeot | Dragon |

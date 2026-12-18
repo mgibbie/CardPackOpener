@@ -7,7 +7,7 @@
 //   4. a full-art, rainbow, immersive, gold or shiny-full printing fills the card and leaves the rules text out;
 //      a shiny keeps the frame; each is drawn as its kind
 //   5. in the game: the Collection shows a card as the best printing owned; the card font is loaded; no name runs past
-//      its line and no card's text runs past the card (all 2485)
+//      its line and no card's text runs past the card (all 2572)
 //   6. the hover panel: the mouse over a card shows the whole card with its text beside it, inside the screen, and
 //      names the printing; it goes when the mouse leaves; a touch does not open it (a tap opens the inspect view,
 //      which names the printing too)
@@ -131,7 +131,7 @@ try {
 	// ===== 5. in the game =====
 	await page.evaluate(() => window.__pocket.menu());
 	await page.click('.modal:last-child [data-k="collection"]');
-	A(await waitFor(() => page.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2485), 20000), 'the Collection opens with all 2485 cards');
+	A(await waitFor(() => page.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2572), 20000), 'the Collection opens with all 2572 cards');
 	await page.evaluate(() => document.fonts.ready); await sleep(600);
 	A(await page.evaluate(() => document.fonts.check('700 16px Cabin') && /Cabin/.test(getComputedStyle(document.querySelector('.pe-col .pe-card')).fontFamily)), 'the card font (Cabin) is loaded and used');
 	const shown = await page.evaluate(() => { const g = k => { const e = document.querySelector(`.pe-col [data-k="c${k}"]`); return e ? { cls: e.className, look: e.dataset.look || null, face: e.querySelector('.f').className, tip: e.dataset.tip } : null; }; return { zard: g('A1-036'), molt: g('A1-047'), sq: g('A1-053'), pika: g('A1-094') }; });
@@ -196,7 +196,7 @@ try {
 	await ph.page.evaluate(() => window.__pocket.menu()); await sleep(600);
 	const tapSel = async sel => { const p = await ph.page.evaluate(sel => { const e = document.querySelector(sel); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel); await ph.page.touchscreen.tap(p[0], p[1]); };
 	await tapSel('.modal:last-child [data-k="collection"]');
-	await waitFor(() => ph.page.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2485), 20000);
+	await waitFor(() => ph.page.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2572), 20000);
 	await sleep(800);
 	for (let i = 0; i < 3 && !(await ph.page.evaluate(() => !!document.querySelector('.pe-insp'))); i++) { await tapSel('.pe-col [data-k="cA1-036"]'); await waitFor(() => ph.page.evaluate(() => !!document.querySelector('.pe-insp')), 2500); }
 	A(await ph.page.evaluate(() => window.__pocket.tip() === null && !!document.querySelector('.pe-insp .big .f.lk-gold')), 'by touch there is no hover panel: a tap opens the inspect view, with the gold card and its full text');

@@ -75,6 +75,10 @@ export const STARTERS = Object.freeze([
 	// Dual Fusion
 	{ id: 'megamewtwox', name: 'Mega Mewtwo X', energy: ['Psychic'], cards: TWO(['Mega Mewtwo X ex', 'C1-057', 'C1-064', 'C1-065', 'C1-066', 'C1-062', 'Abandoned Station', 'Rare Candy', 'Poké Ball', "Professor's Research"]) },
 	{ id: 'megagreninja', name: 'Mega Greninja', energy: ['Water'], cards: TWO(['C1-040', 'C1-041', 'Mega Greninja ex', 'C1-037', 'C1-032', 'C1-033', 'Lorelei', 'Super Potion', 'Poké Ball', "Professor's Research"]) },
+	// Legend of the Silver Ocean
+	{ id: 'silverlugia', name: 'Lugia of the Silver Ocean', energy: ['Water'], cards: TWO(['C2-079', 'Piplup ex', 'C2-017', 'C2-018', 'Kingdra', 'Silver Feather', 'Sunken Temple', 'Young Expeditioner', 'Poké Ball', "Professor's Research"]) },
+	{ id: 'megadelphox', name: 'Mega Delphox', energy: ['Fire', 'Psychic'], cards: TWO(['Fennekin', 'C2-013', 'Mega Delphox ex', 'C2-042', 'C2-048', 'C2-049', 'C2-047', 'Giant Bomb', 'Poké Ball', "Professor's Research"]) },
+	{ id: 'grimsley', name: "Grimsley's Blades", energy: ['Darkness'], cards: TWO(['C2-062', 'C2-063', 'C2-064', 'C2-065', 'C2-066', 'C2-067', 'Grimsley', 'Giant Bomb', 'Poké Ball', "Professor's Research"]) },
 	// the promo series
 	{ id: 'megamewtwoy', name: 'Mega Mewtwo Y', energy: ['Psychic'], cards: TWO(['Mega Mewtwo Y ex', 'Cresselia ex', 'P-C-004', 'P-C-005', 'C1-053', 'C1-054', 'C1-055', 'Genome Converter Y', 'Poké Ball', "Professor's Research"]) },
 ]);

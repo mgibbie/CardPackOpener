@@ -336,25 +336,25 @@ try {
 		const few = await col();
 		await page.evaluate(() => { window.__pocket.earnStars(500 - window.__pocket.stars()); });   // (five packs' worth: the first five Charizard packs below are the ones a new player starts with, the next five are bought)
 		const c0 = await col();
-		A(few.packs === 0 && few.own === 5 && few.ownAll === 175 && few.stars === 0 && c0.stars === 500 && c0.n === 100 && c0.opened === 0, `[${name}] the player holds five packs of each booster, no stars from their match (a guest), and their cards`, [few, c0]);
-		A(await page.evaluate(() => /175 packs/.test(document.querySelector('[data-k="packs"]').textContent)), `[${name}] the menu says how many packs are in hand`);
-		A(await press(T('packs'), () => document.querySelectorAll('.pe-pack').length === 35 && [...document.querySelectorAll('.pe-pack .n5')].every(e => e.textContent === '×5 in hand')), `[${name}] Open packs offers the thirty-five boosters of the twenty-four sets and three promo series, five of each in hand`);
+		A(few.packs === 0 && few.own === 5 && few.ownAll === 180 && few.stars === 0 && c0.stars === 500 && c0.n === 100 && c0.opened === 0, `[${name}] the player holds five packs of each booster, no stars from their match (a guest), and their cards`, [few, c0]);
+		A(await page.evaluate(() => /180 packs/.test(document.querySelector('[data-k="packs"]').textContent)), `[${name}] the menu says how many packs are in hand`);
+		A(await press(T('packs'), () => document.querySelectorAll('.pe-pack').length === 36 && [...document.querySelectorAll('.pe-pack .n5')].every(e => e.textContent === '×5 in hand')), `[${name}] Open packs offers the thirty-six boosters of the twenty-five sets and three promo series, five of each in hand`);
 		A(await press(T('packC'), () => !!document.querySelector('.modal:last-child .pe-sealed') && !!document.querySelector('.modal:last-child .pe-ring') && !document.querySelector('.pe-pull')) && (await col()).opened === 0 && (await col()).own === 5, `[${name}] choosing a booster shows its sealed pack beside the ring: nothing is opened or spent yet`);
 		A(await press(T('open'), () => document.querySelectorAll('.pe-pull.down').length === 5), `[${name}] opening it deals five face-down cards`);
 		const c1 = await col();
-		A(c1.packs === 0 && c1.own === 4 && c1.ownAll === 174 && c1.stars === c0.stars && c1.n === c0.n + 5 && c1.points === 5 && c1.opened === 1, `[${name}] opening a Charizard pack uses one of the five in hand (no stars), and adds its five cards and 5 pack points at once (closing the page loses nothing)`, c1);
+		A(c1.packs === 0 && c1.own === 4 && c1.ownAll === 179 && c1.stars === c0.stars && c1.n === c0.n + 5 && c1.points === 5 && c1.opened === 1, `[${name}] opening a Charizard pack uses one of the five in hand (no stars), and adds its five cards and 5 pack points at once (closing the page loses nothing)`, c1);
 		A(await press(T('pull0'), () => document.querySelectorAll('.pe-pull.down').length === 4 && document.querySelector('[data-k="pull0"]').matches('.up') && !!document.querySelector('[data-k="pull0"] .rar')), `[${name}] pressing a card turns it over and shows its rarity`);
 		A(await press(T('flipall'), () => !document.querySelector('.pe-pull.down') && /new card|No new cards/.test(document.querySelector('.modal:last-child .pe-note').textContent)), `[${name}] Turn all over shows the rest and counts the new cards`);
 		await shot('8_pack');
 		for (let i = 0; i < 9; i++) { const want = c1.opened + i + 1; await press(T('again'), () => !!document.querySelector('.modal:last-child .pe-sealed')); await press(T('open'), () => document.querySelectorAll('.pe-pull.down').length === 5); await press(T('flipall'), () => !document.querySelector('.pe-pull.down')); if ((await col()).opened !== want) break; }
 		const c2 = await col();
-		A(c2.opened === 10 && c2.n === c0.n + 50 && c2.points === 50 && c2.packs === 0 && c2.own === 0 && c2.ownAll === 170 && c2.stars === 0 && await page.evaluate(() => document.querySelector('.modal:last-child [data-k="again"]').disabled), `[${name}] ten Charizard packs opened: the five in hand, then five for five hundred stars; fifty cards, fifty pack points, and with no stars left there is no eleventh`, c2);
+		A(c2.opened === 10 && c2.n === c0.n + 50 && c2.points === 50 && c2.packs === 0 && c2.own === 0 && c2.ownAll === 175 && c2.stars === 0 && await page.evaluate(() => document.querySelector('.modal:last-child [data-k="again"]').disabled), `[${name}] ten Charizard packs opened: the five in hand, then five for five hundred stars; fifty cards, fifty pack points, and with no stars left there is no eleventh`, c2);
 		await tap(T('back'));
 		A(await waitFor(() => page.evaluate(() => /^0 ★/.test(document.querySelector('.modal:last-child .pe-stars')?.textContent || '') && [...document.querySelectorAll('.modal:last-child .pe-pack')].every(b => (b.dataset.k === 'packC') === b.disabled) && document.querySelector('.modal:last-child [data-k="packC"] .n5').textContent === '5 cards' && /A pack costs 100 ★/.test(document.querySelector('.modal:last-child').textContent)), 3000), `[${name}] back on the packs screen the stars are current: none left, so no Charizard pack can be opened (the other boosters still have their five), and the screen says what a pack costs`);
 		// ---------- the collection ----------
-		A(await press(T('collection'), () => document.querySelectorAll('.pe-col .pe-card').length === 2485), `[${name}] the Collection lists all 2485 cards`);
+		A(await press(T('collection'), () => document.querySelectorAll('.pe-col .pe-card').length === 2572), `[${name}] the Collection lists all 2572 cards`);
 		const owned = await page.evaluate(() => ({ head: document.querySelector('.pe-colhead').textContent, lack: document.querySelectorAll('.pe-col .pe-card.lack').length, uniq: document.querySelectorAll('.pe-col .pe-card:not(.lack)').length }));
-		A(owned.uniq > 15 && owned.lack === 2485 - owned.uniq && owned.head.startsWith(`${owned.uniq} / 2485 cards`), `[${name}] owned cards show their count, the rest are greyed`, owned);
+		A(owned.uniq > 15 && owned.lack === 2572 - owned.uniq && owned.head.startsWith(`${owned.uniq} / 2572 cards`), `[${name}] owned cards show their count, the rest are greyed`, owned);
 		A(await press(T('sown'), () => document.querySelectorAll('.pe-col .pe-card').length > 0 && !document.querySelector('.pe-col .pe-card.lack')), `[${name}] the Owned filter shows only owned cards`);
 		await press(T('slack'), () => document.querySelectorAll('.pe-col .pe-card.lack').length === document.querySelectorAll('.pe-col .pe-card').length);
 		// exchange pack points for a card not owned (a one-diamond card costs 35)
@@ -369,8 +369,8 @@ try {
 		await shot('9_collection');
 		await tap(T('back')); await tap(T('back'));
 		// ---------- the deck builder ----------
-		A(await press(T('decks'), () => document.querySelectorAll('.pe-db .pool .pe-card').length === 2485), `[${name}] the deck builder lists all 2485 cards`);
-		{	// every card carries all its rules text, and it fits on the card (all 2485, at the builder's card size)
+		A(await press(T('decks'), () => document.querySelectorAll('.pe-db .pool .pe-card').length === 2572), `[${name}] the deck builder lists all 2572 cards`);
+		{	// every card carries all its rules text, and it fits on the card (all 2572, at the builder's card size)
 			const fitCheck = () => page.evaluate(async () => {
 				const { CARDS } = await import('/pocketenhanced/js/data/cards.js');
 				const norm = t => t.replace(/\{ex\}/g, 'ex').replace(/\{[A-Z]\}/g, '').replace(/\s+/g, ' ').trim();
@@ -390,7 +390,7 @@ try {
 			// a device whose font runs wide (CI's Linux has no Segoe UI: Victreebel's text ran off its card there): still all on the card
 			await page.addStyleTag({ content: '.pe .pf { font-family: Verdana, "DejaVu Sans", sans-serif !important; letter-spacing: .04em !important; }' });
 			await tap(T('fGrass')); await tap(T('fAll'));
-			await waitFor(() => page.evaluate(() => document.querySelectorAll('.pe-db .pool .pe-card').length === 2485), 4000);
+			await waitFor(() => page.evaluate(() => document.querySelectorAll('.pe-db .pool .pe-card').length === 2572), 4000);
 			const wide = await fitCheck();
 			A(wide.over.length === 0 && wide.missing.length === 0, `[${name}] in a wider font too: the text is set tighter until it fits`, { over: wide.over.slice(0, 12), missing: wide.missing.slice(0, 4) });
 			await page.evaluate(() => { [...document.querySelectorAll('style')].filter(x => /Verdana/.test(x.textContent)).forEach(x => x.remove()); });
@@ -741,7 +741,7 @@ try {
 			const size = name => { const d = document.createElement('div'); d.className = 'pe-card pf'; d.style.cssText = 'font-size:16px;width:10em;height:14em;position:relative'; d.innerHTML = window.__pocket.face(CARDS.find(c => c.name === name).id); w.replaceChildren(d); const a = d.querySelector('.art').getBoundingClientRect(), s = d.querySelector('.drawn svg').getBoundingClientRect(); return [Math.round(a.width), Math.round(a.height), Math.round(s.width), Math.round(s.height)]; };
 			for (const c of CARDS) { if (c.kind === 'pokemon' || seen.has(c.name)) continue; seen.add(c.name); const d = document.createElement('div'); d.innerHTML = window.__pocket.face(c.id); if (d.querySelector('.art .ph')) ph.push(c.name); const k = d.querySelector('.art .drawn.scene') ? 'scene' : d.querySelector('.art .drawn.fig') ? 'fig' : d.querySelector('.art .drawn') ? 'icon' : d.querySelector('.art .person') ? 'sheet' : d.querySelector('.art img.icon') ? 'img' : 'none'; kinds[k] = (kinds[k] || 0) + 1; }
 			const r = { n: seen.size, ph, kinds, icon: size('Giant Cape'), scene: size('Mesagoza'), fig: size('Iono') }; w.remove(); return r; });
-		A(art.n > 170 && art.ph.length === 0 && !art.kinds.none && art.kinds.scene === 14 && art.kinds.fig > 40 && art.kinds.icon > 40, '[art] every Trainer card shows a picture (a sprite, an icon or this game\'s own drawing), none the placeholder', art);
+		A(art.n > 170 && art.ph.length === 0 && !art.kinds.none && art.kinds.scene === 15 && art.kinds.fig > 40 && art.kinds.icon > 40, '[art] every Trainer card shows a picture (a sprite, an icon or this game\'s own drawing), none the placeholder', art);
 		A(art.icon[2] > 40 && Math.abs(art.icon[2] - art.icon[3]) <= 1 && art.icon[3] < art.icon[1] && art.scene[2] >= art.scene[0] - 1 && art.scene[3] >= art.scene[1] - 1 && Math.abs(art.fig[3] - art.fig[2] * 2) <= 1, '[art] an icon sits inside the art window, a Stadium fills it, a person stands twice as tall as wide', art);
 		A(errors.length === 0, '[solo] no page errors', errors.slice(0, 4));
 		await ctx.close();
@@ -820,7 +820,7 @@ try {
 		await p2.goto(`http://localhost:${PORT}/pocketenhanced/?seed=art`, { waitUntil: 'domcontentloaded' });
 		await p2.waitForFunction(() => window.__pocket && window.__pocket.ready, { timeout: 30000 });
 		await p2.evaluate(() => { [...document.querySelectorAll('.modal [data-k="collection"]')].pop().click(); }); await sleep(800);
-		A(asked2.length === 0 && await p2.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2485 && !document.querySelector('img.own') && !!document.querySelector('.pe-col .art.bg-Fire') && !!document.querySelector('.pe-col .art.bg-Water')), '[art] by default nothing is requested, and each card has the painted background of its type');
+		A(asked2.length === 0 && await p2.evaluate(() => document.querySelectorAll('.pe-col .pe-card').length === 2572 && !document.querySelector('img.own') && !!document.querySelector('.pe-col .art.bg-Fire') && !!document.querySelector('.pe-col .art.bg-Water')), '[art] by default nothing is requested, and each card has the painted background of its type');
 		await ctx2.close();
 	}
 } finally {

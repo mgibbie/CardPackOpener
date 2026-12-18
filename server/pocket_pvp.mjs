@@ -37,7 +37,7 @@ import { DRAFT_BOOSTERS, openPool, poolDeck, draftDeckError } from '../pocketenh
 import { profileOf, emblemOf } from './pocket_profile.mjs';
 import { makeBets } from './bets.mjs';   // (spectator bets on who wins a tournament: settled when it ends)
 
-export const PKPVP_PROTOCOL = 28;   // 6: Celestial Guardians; 5: Shining Revelry; 4: Triumphant Light; 3: Space-Time Smackdown; 2: Mythical Island (a page without its cards must reload before it joins a match that may hold them)
+export const PKPVP_PROTOCOL = 29;   // 29: Legend of the Silver Ocean (C2); 6: Celestial Guardians; 5: Shining Revelry; 4: Triumphant Light; 3: Space-Time Smackdown; 2: Mythical Island (a page without its cards must reload before it joins a match that may hold them)
 export const PK = { SEEN_MS: 8_000, LOBBY_IDLE_MS: 10 * 60_000, GUEST_IDLE_MS: 90_000, GRACE_MS: 120_000, TURN_MS: 180_000, MAX_ACTIONS: 3000, MAX_ACTION_CHARS: 1500, CLOSED_KEEP_MS: 6 * 3600_000 };
 const ID_RE = /^[0-9a-f]{12}$/;
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

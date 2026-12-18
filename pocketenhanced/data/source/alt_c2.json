@@ -1,0 +1,4514 @@
+{
+	"note": "Card data for Legend of the Silver Ocean (C2), which TCGdex does not have. Rules text and stats as shown by the Limitless TCG Pocket card database (pocket.limitlesstcg.com); rarity and booster packs from the open dataset pokemon-tcg-pocket-database (MIT). No flavour text, illustrator or image is taken. Kept as fetched: this is the ORIGINAL printed card data and is never edited. tools/gen_pocket_cards.mjs builds the game data from it.",
+	"fetched": "2026-12-18",
+	"set": {
+		"id": "C2",
+		"name": "Legend of the Silver Ocean",
+		"releaseDate": "2026-12-16",
+		"boosters": [
+			{
+				"name": "Legend of the Silver Ocean"
+			}
+		],
+		"pullRates": null
+	},
+	"cards": [
+		{
+			"id": "C2-001",
+			"localId": "001",
+			"name": "Oddish",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Grass"
+					],
+					"name": "Stampede",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-002",
+			"localId": "002",
+			"name": "Gloom",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Oddish",
+			"attacks": [
+				{
+					"cost": [
+						"Grass"
+					],
+					"name": "Slap",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-003",
+			"localId": "003",
+			"name": "Bellossom",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 130,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Gloom",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass"
+					],
+					"name": "Petal Blizzard",
+					"effect": "This attack does 40 damage to each of your opponent's Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-004",
+			"localId": "004",
+			"name": "Venonat",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Beam",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-005",
+			"localId": "005",
+			"name": "Venomoth",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Venonat",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Stinging Scales",
+					"effect": "Once during your turn, you may use this Ability. Do 10 damage to each of your opponent's Pokémon that has damage on it."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Flap",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-006",
+			"localId": "006",
+			"name": "Shuckle",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Grass"
+					],
+					"name": "Double Whip",
+					"effect": "Flip 2 coins. This attack does 30 damage for each heads.",
+					"damage": "30×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-007",
+			"localId": "007",
+			"name": "Wimpod",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Colorless"
+					],
+					"name": "Ram",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-008",
+			"localId": "008",
+			"name": "Golisopod",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Wimpod",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass",
+						"Colorless"
+					],
+					"name": "Armor Press",
+					"effect": "During your opponent's next turn, this Pokémon takes −30 damage from attacks.",
+					"damage": "60"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-009",
+			"localId": "009",
+			"name": "Dhelmise",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass"
+					],
+					"name": "Push Down",
+					"effect": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-010",
+			"localId": "010",
+			"name": "Larvesta",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Fire"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Ram",
+					"damage": "10"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-011",
+			"localId": "011",
+			"name": "Volcarona",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Fire"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Larvesta",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Heat Wave",
+					"effect": "Your opponent's Active Pokémon is now Burned.",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-012",
+			"localId": "012",
+			"name": "Fennekin",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Fire"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fire"
+					],
+					"name": "Scratch",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-013",
+			"localId": "013",
+			"name": "Braixen",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Fire"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Fennekin",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire"
+					],
+					"name": "Alluring Fireball",
+					"effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 40 damage to the new Active Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-014",
+			"localId": "014",
+			"name": "Mega Delphox ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 210,
+			"types": [
+				"Fire",
+				"Psychic"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Braixen",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire",
+						"Colorless"
+					],
+					"name": "Mystic Flare",
+					"effect": "Your opponent's Active Pokémon is now Burned and Confused.",
+					"damage": "110"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-015",
+			"localId": "015",
+			"name": "Sizzlipede",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Fire"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Colorless"
+					],
+					"name": "Flare",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-016",
+			"localId": "016",
+			"name": "Centiskorch",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Fire"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Sizzlipede",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire",
+						"Fire",
+						"Colorless"
+					],
+					"name": "Heat Crawler",
+					"damage": "120"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-017",
+			"localId": "017",
+			"name": "Horsea",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Razor Fin",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-018",
+			"localId": "018",
+			"name": "Seadra",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Horsea",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Sharp Fin",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-019",
+			"localId": "019",
+			"name": "Kingdra",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Seadra",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Aqua Burst",
+					"effect": "This attack does 30 damage for each {W} Energy attached to this Pokémon.",
+					"damage": "30×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-020",
+			"localId": "020",
+			"name": "Staryu",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water"
+					],
+					"name": "Spinning Attack",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-021",
+			"localId": "021",
+			"name": "Mega Starmie ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 190,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Staryu",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water",
+						"Water"
+					],
+					"name": "Galaxy Knuckle",
+					"effect": "This Pokémon also does 20 damage to itself.",
+					"damage": "150"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-022",
+			"localId": "022",
+			"name": "Lapras",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water"
+					],
+					"name": "Tornado Shot",
+					"effect": "Discard a {W} Energy from this Pokémon, and this attack also does 30 damage to 1 of your opponent's Benched Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-023",
+			"localId": "023",
+			"name": "Wailmer",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Hold Still",
+					"effect": "Heal 30 damage from this Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-024",
+			"localId": "024",
+			"name": "Wailord",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 200,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Wailmer",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Heavy Impact",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 4
+		},
+		{
+			"id": "C2-025",
+			"localId": "025",
+			"name": "Piplup ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Bratty Bubble",
+					"effect": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-026",
+			"localId": "026",
+			"name": "Wishiwashi",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 30,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Dive",
+					"effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-027",
+			"localId": "027",
+			"name": "Mareanie",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Peck",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-028",
+			"localId": "028",
+			"name": "Toxapex",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 110,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Mareanie",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water"
+					],
+					"name": "Pin Missile",
+					"effect": "Flip 4 coins. This attack does 40 damage for each heads.",
+					"damage": "40×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-029",
+			"localId": "029",
+			"name": "Pikachu",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Volt Switch",
+					"effect": "Switch this Pokémon with 1 of your Benched {L} Pokémon.",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-030",
+			"localId": "030",
+			"name": "Alolan Raichu",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 110,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Pikachu",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Zip-Zap Surfing",
+					"effect": "During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now Paralyzed.",
+					"damage": "80"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-031",
+			"localId": "031",
+			"name": "Chinchou",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Gentle Slap",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-032",
+			"localId": "032",
+			"name": "Lanturn",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Chinchou",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Aqua Spark",
+					"effect": "If this Pokémon has any {W} Energy attached, this attack does 60 more damage.",
+					"damage": "60+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-033",
+			"localId": "033",
+			"name": "Rotom",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Junk Spark",
+					"effect": "This attack does 10 more damage for each Item card in your discard pile.",
+					"damage": "10+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-034",
+			"localId": "034",
+			"name": "Tynamo",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 40,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Thunder Wave",
+					"effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+					"damage": "10"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-035",
+			"localId": "035",
+			"name": "Eelektrik",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Tynamo",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Static Shock",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-036",
+			"localId": "036",
+			"name": "Mega Eelektross ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 220,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Eelektrik",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Thunderstrike Cannon",
+					"effect": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+					"damage": "120+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-037",
+			"localId": "037",
+			"name": "Stunfisk",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Body Trap",
+					"effect": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, do 20 damage to the Attacking Pokémon."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Flop",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-038",
+			"localId": "038",
+			"name": "Morpeko",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Electro Ball",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-039",
+			"localId": "039",
+			"name": "Togepi",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Fairy Wind",
+					"damage": "10"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Metal",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-040",
+			"localId": "040",
+			"name": "Togetic",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Togepi",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Flap",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Metal",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-041",
+			"localId": "041",
+			"name": "Togekiss",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 140,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Togetic",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Cheering Tailwind",
+					"effect": "As long as this Pokémon is in play, attacks used by your Basic Pokémon do +30 damage to your opponent's Active Pokémon."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Speed Wing",
+					"damage": "60"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Metal",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-042",
+			"localId": "042",
+			"name": "Natu",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Psychic"
+					],
+					"name": "Triple Strike",
+					"effect": "Flip 3 coins. This attack does 10 damage for each heads.",
+					"damage": "10×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-043",
+			"localId": "043",
+			"name": "Xatu",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Natu",
+			"attacks": [
+				{
+					"cost": [
+						"Psychic",
+						"Psychic"
+					],
+					"name": "Psychic",
+					"effect": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon.",
+					"damage": "10+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-044",
+			"localId": "044",
+			"name": "Sigilyph",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Powerjack",
+					"effect": "If your opponent's Active Pokémon has an Ability, this attack does 40 more damage.",
+					"damage": "10+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-045",
+			"localId": "045",
+			"name": "Frillish",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Rain Splash",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-046",
+			"localId": "046",
+			"name": "Jellicent",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Frillish",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Wave Splash",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-047",
+			"localId": "047",
+			"name": "Hoopa",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Psychic",
+						"Psychic",
+						"Psychic"
+					],
+					"name": "Devilish Hands",
+					"effect": "1 of your opponent's Pokémon is chosen at random 6 times. For each time a Pokémon was chosen, do 20 damage to it."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-048",
+			"localId": "048",
+			"name": "Sinistea",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 30,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Dual Draw",
+					"effect": "Each player draws a card."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-049",
+			"localId": "049",
+			"name": "Polteageist",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Sinistea",
+			"attacks": [
+				{
+					"cost": [
+						"Psychic"
+					],
+					"name": "Poltergeist",
+					"effect": "Look at your opponent's hand, and this attack does 40 damage for each Trainer card you find there.",
+					"damage": "40×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-050",
+			"localId": "050",
+			"name": "Machop",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting"
+					],
+					"name": "Training",
+					"effect": "Take a {F} Energy from your Energy Zone and attach it to this Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Psychic",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-051",
+			"localId": "051",
+			"name": "Machoke",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Machop",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Fighting",
+						"Fighting"
+					],
+					"name": "Beatdown",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Psychic",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-052",
+			"localId": "052",
+			"name": "Machamp",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Machoke",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Fighting",
+						"Fighting",
+						"Colorless"
+					],
+					"name": "Goal-Saving Chop",
+					"effect": "During your opponent's next turn, they can't get any points.",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Psychic",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-053",
+			"localId": "053",
+			"name": "Barboach",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting"
+					],
+					"name": "Slight Intrusion",
+					"effect": "This Pokémon also does 10 damage to itself.",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-054",
+			"localId": "054",
+			"name": "Whiscash",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Barboach",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Fighting"
+					],
+					"name": "Fight Back",
+					"effect": "If this Pokémon has damage on it, this attack does 60 more damage.",
+					"damage": "40+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-055",
+			"localId": "055",
+			"name": "Baltoy",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Sand Spray",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-056",
+			"localId": "056",
+			"name": "Claydol",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Baltoy",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Seal in Clay",
+					"effect": "As long as this Pokémon is in play, each player can't attach any Pokémon Tools from their hand."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Spinning Attack",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-057",
+			"localId": "057",
+			"name": "Relicanth",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Dive",
+					"effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-058",
+			"localId": "058",
+			"name": "Sandygast",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Hook",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-059",
+			"localId": "059",
+			"name": "Palossand",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 140,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Sandygast",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Spooky Sand",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 4
+		},
+		{
+			"id": "C2-060",
+			"localId": "060",
+			"name": "Carvanha",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness",
+						"Darkness"
+					],
+					"name": "Darkness Fang",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-061",
+			"localId": "061",
+			"name": "Sharpedo",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Carvanha",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness",
+						"Darkness",
+						"Darkness"
+					],
+					"name": "Crunch",
+					"effect": "Discard a random Energy from your opponent's Active Pokémon.",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-062",
+			"localId": "062",
+			"name": "Purrloin",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 50,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Cat Kick",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-063",
+			"localId": "063",
+			"name": "Liepard",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Purrloin",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Spike Draw",
+					"effect": "Draw a card.",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-064",
+			"localId": "064",
+			"name": "Pawniard",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Cut",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-065",
+			"localId": "065",
+			"name": "Bisharp",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Pawniard",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness",
+						"Colorless"
+					],
+					"name": "Slashing Strike",
+					"effect": "During your next turn, this Pokémon can't use Slashing Strike.",
+					"damage": "90"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-066",
+			"localId": "066",
+			"name": "Kingambit",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Bisharp",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Slashing Strike",
+					"effect": "During your next turn, this Pokémon can't use Slashing Strike.",
+					"damage": "130"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-067",
+			"localId": "067",
+			"name": "Skrelp",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Spit Poison",
+					"effect": "Your opponent's Active Pokémon is now Poisoned."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-068",
+			"localId": "068",
+			"name": "Dragalge",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Skrelp",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Smokescreen",
+					"effect": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-069",
+			"localId": "069",
+			"name": "Galarian Meowth",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Metal"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Metal"
+					],
+					"name": "Metal Claw",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-070",
+			"localId": "070",
+			"name": "Galarian Perrserker ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Metal"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Galarian Meowth",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Metal",
+						"Colorless"
+					],
+					"name": "Scritch-Scratch Nails",
+					"effect": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon.",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-071",
+			"localId": "071",
+			"name": "Mawile",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Metal"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Metal"
+					],
+					"name": "Surprise Attack",
+					"effect": "Flip a coin. If tails, this attack does nothing.",
+					"damage": "60"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-072",
+			"localId": "072",
+			"name": "Jirachi",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Metal"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Metal",
+						"Colorless"
+					],
+					"name": "Doom Desire",
+					"effect": "Discard all Energy from this Pokémon. At the end of your opponent's next turn, Knock Out the Defending Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-073",
+			"localId": "073",
+			"name": "Dreepy",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Dragon"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Bite",
+					"damage": "20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-074",
+			"localId": "074",
+			"name": "Drakloak",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Dragon"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Dreepy",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Psychic"
+					],
+					"name": "Dragon Headbutt",
+					"damage": "60"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-075",
+			"localId": "075",
+			"name": "Dragapult",
+			"rarity": "Three Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Dragon"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Drakloak",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Psychic",
+						"Colorless"
+					],
+					"name": "Dragon Darts",
+					"effect": "This attack does 60 damage to 2 of your opponent's Pokémon."
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-076",
+			"localId": "076",
+			"name": "Pidgey",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 50,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Quick Attack",
+					"effect": "Flip a coin. If heads, this attack does 20 more damage.",
+					"damage": "10+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-077",
+			"localId": "077",
+			"name": "Pidgeotto",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Pidgey",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Peck Bugs",
+					"effect": "If your opponent's Active Pokémon is a {G} Pokémon, this attack does 40 more damage.",
+					"damage": "30+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-078",
+			"localId": "078",
+			"name": "Pidgeot",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 130,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Pidgeotto",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Mach Draw",
+					"effect": "Once during your turn, you may use this Ability. Draw a card."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Wing Attack",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-079",
+			"localId": "079",
+			"name": "Lugia ex",
+			"rarity": "Four Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Cutting Wind",
+					"damage": "50"
+				},
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Sea Guardian's Storm",
+					"effect": "Discard all Energy from this Pokémon.",
+					"damage": "200"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-080",
+			"localId": "080",
+			"name": "Oranguru",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Whap Down",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-081",
+			"localId": "081",
+			"name": "Shroodle",
+			"rarity": "One Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Spray Fluid",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-082",
+			"localId": "082",
+			"name": "Grafaiai",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Shroodle",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Venomous Hit",
+					"effect": "Your opponent's Active Pokémon is now Poisoned.",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-083",
+			"localId": "083",
+			"name": "Silver Feather",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Item",
+			"effect": "Attach 2 {W} Energy from your discard pile to your Active Lugia ex."
+		},
+		{
+			"id": "C2-084",
+			"localId": "084",
+			"name": "Giant Bomb",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Tool",
+			"effect": "If this card is attached to a Pokémon, discard it at the end of your opponent's turn. If the Pokémon this card is attached to is in the Active Spot and takes 120 or more damage from an attack from your opponent's Pokémon, do 80 damage to the Attacking Pokémon."
+		},
+		{
+			"id": "C2-085",
+			"localId": "085",
+			"name": "Canari",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "Put 2 random Basic {L} Pokémon from your deck into your hand."
+		},
+		{
+			"id": "C2-086",
+			"localId": "086",
+			"name": "Grimsley",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +100 damage to your opponent's Active Pokémon."
+		},
+		{
+			"id": "C2-087",
+			"localId": "087",
+			"name": "Young Expeditioner",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "During your opponent's next turn, all of your Basic Pokémon take −20 damage from attacks from your opponent's Pokémon."
+		},
+		{
+			"id": "C2-088",
+			"localId": "088",
+			"name": "Sunken Temple",
+			"rarity": "Two Diamond",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Stadium",
+			"effect": "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities."
+		},
+		{
+			"id": "C2-089",
+			"localId": "089",
+			"name": "Bellossom",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 130,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Gloom",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass"
+					],
+					"name": "Petal Blizzard",
+					"effect": "This attack does 40 damage to each of your opponent's Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-090",
+			"localId": "090",
+			"name": "Fennekin",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Fire"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Fire"
+					],
+					"name": "Scratch",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-091",
+			"localId": "091",
+			"name": "Braixen",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Fire"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Fennekin",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire"
+					],
+					"name": "Alluring Fireball",
+					"effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 40 damage to the new Active Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-092",
+			"localId": "092",
+			"name": "Wishiwashi",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 30,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Dive",
+					"effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-093",
+			"localId": "093",
+			"name": "Togekiss",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 140,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Togetic",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Cheering Tailwind",
+					"effect": "As long as this Pokémon is in play, attacks used by your Basic Pokémon do +30 damage to your opponent's Active Pokémon."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Speed Wing",
+					"damage": "60"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Metal",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-094",
+			"localId": "094",
+			"name": "Polteageist",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Sinistea",
+			"attacks": [
+				{
+					"cost": [
+						"Psychic"
+					],
+					"name": "Poltergeist",
+					"effect": "Look at your opponent's hand, and this attack does 40 damage for each Trainer card you find there.",
+					"damage": "40×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-095",
+			"localId": "095",
+			"name": "Machamp",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Fighting"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Machoke",
+			"attacks": [
+				{
+					"cost": [
+						"Fighting",
+						"Fighting",
+						"Fighting",
+						"Colorless"
+					],
+					"name": "Goal-Saving Chop",
+					"effect": "During your opponent's next turn, they can't get any points.",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Psychic",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-096",
+			"localId": "096",
+			"name": "Liepard",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 90,
+			"types": [
+				"Darkness"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Purrloin",
+			"attacks": [
+				{
+					"cost": [
+						"Darkness"
+					],
+					"name": "Spike Draw",
+					"effect": "Draw a card.",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Grass",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-097",
+			"localId": "097",
+			"name": "Dragapult",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Dragon"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Drakloak",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Psychic",
+						"Colorless"
+					],
+					"name": "Dragon Darts",
+					"effect": "This attack does 60 damage to 2 of your opponent's Pokémon."
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-098",
+			"localId": "098",
+			"name": "Shroodle",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Spray Fluid",
+					"damage": "20"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-099",
+			"localId": "099",
+			"name": "Silver Feather",
+			"rarity": "One Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Item",
+			"effect": "Attach 2 {W} Energy from your discard pile to your Active Lugia ex."
+		},
+		{
+			"id": "C2-100",
+			"localId": "100",
+			"name": "Mega Delphox ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 210,
+			"types": [
+				"Fire",
+				"Psychic"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Braixen",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire",
+						"Colorless"
+					],
+					"name": "Mystic Flare",
+					"effect": "Your opponent's Active Pokémon is now Burned and Confused.",
+					"damage": "110"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-101",
+			"localId": "101",
+			"name": "Mega Starmie ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 190,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Staryu",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water",
+						"Water"
+					],
+					"name": "Galaxy Knuckle",
+					"effect": "This Pokémon also does 20 damage to itself.",
+					"damage": "150"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-102",
+			"localId": "102",
+			"name": "Piplup ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Bratty Bubble",
+					"effect": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-103",
+			"localId": "103",
+			"name": "Mega Eelektross ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 220,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Eelektrik",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Thunderstrike Cannon",
+					"effect": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+					"damage": "120+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-104",
+			"localId": "104",
+			"name": "Galarian Perrserker ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Metal"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Galarian Meowth",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Metal",
+						"Colorless"
+					],
+					"name": "Scritch-Scratch Nails",
+					"effect": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon.",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-105",
+			"localId": "105",
+			"name": "Lugia ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Cutting Wind",
+					"damage": "50"
+				},
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Sea Guardian's Storm",
+					"effect": "Discard all Energy from this Pokémon.",
+					"damage": "200"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-106",
+			"localId": "106",
+			"name": "Canari",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "Put 2 random Basic {L} Pokémon from your deck into your hand."
+		},
+		{
+			"id": "C2-107",
+			"localId": "107",
+			"name": "Grimsley",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +100 damage to your opponent's Active Pokémon."
+		},
+		{
+			"id": "C2-108",
+			"localId": "108",
+			"name": "Young Expeditioner",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Trainer",
+			"trainerType": "Supporter",
+			"effect": "During your opponent's next turn, all of your Basic Pokémon take −20 damage from attacks from your opponent's Pokémon."
+		},
+		{
+			"id": "C2-109",
+			"localId": "109",
+			"name": "Mega Delphox ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 210,
+			"types": [
+				"Fire",
+				"Psychic"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Braixen",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Fire",
+						"Fire",
+						"Colorless"
+					],
+					"name": "Mystic Flare",
+					"effect": "Your opponent's Active Pokémon is now Burned and Confused.",
+					"damage": "110"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Water",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-110",
+			"localId": "110",
+			"name": "Mega Starmie ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 190,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Staryu",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water",
+						"Water"
+					],
+					"name": "Galaxy Knuckle",
+					"effect": "This Pokémon also does 20 damage to itself.",
+					"damage": "150"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-111",
+			"localId": "111",
+			"name": "Piplup ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Bratty Bubble",
+					"effect": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-112",
+			"localId": "112",
+			"name": "Mega Eelektross ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 220,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Eelektrik",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Thunderstrike Cannon",
+					"effect": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+					"damage": "120+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-113",
+			"localId": "113",
+			"name": "Galarian Perrserker ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Metal"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Galarian Meowth",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Metal",
+						"Colorless"
+					],
+					"name": "Scritch-Scratch Nails",
+					"effect": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon.",
+					"damage": "70"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-114",
+			"localId": "114",
+			"name": "Lugia ex",
+			"rarity": "Two Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Cutting Wind",
+					"damage": "50"
+				},
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Sea Guardian's Storm",
+					"effect": "Discard all Energy from this Pokémon.",
+					"damage": "200"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-115",
+			"localId": "115",
+			"name": "Alolan Raichu",
+			"rarity": "Three Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 110,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Pikachu",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Zip-Zap Surfing",
+					"effect": "During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now Paralyzed.",
+					"damage": "80"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-116",
+			"localId": "116",
+			"name": "Lugia ex",
+			"rarity": "Three Star",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Colorless"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Cutting Wind",
+					"damage": "50"
+				},
+				{
+					"cost": [
+						"Colorless",
+						"Colorless",
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Sea Guardian's Storm",
+					"effect": "Discard all Energy from this Pokémon.",
+					"damage": "200"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-117",
+			"localId": "117",
+			"name": "Venonat",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Beam",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-118",
+			"localId": "118",
+			"name": "Venomoth",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Venonat",
+			"abilities": [
+				{
+					"type": "Ability",
+					"name": "Stinging Scales",
+					"effect": "Once during your turn, you may use this Ability. Do 10 damage to each of your opponent's Pokémon that has damage on it."
+				}
+			],
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Flap",
+					"damage": "50"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-119",
+			"localId": "119",
+			"name": "Wimpod",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 70,
+			"types": [
+				"Grass"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Colorless"
+					],
+					"name": "Ram",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-120",
+			"localId": "120",
+			"name": "Golisopod",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Wimpod",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass",
+						"Colorless"
+					],
+					"name": "Armor Press",
+					"effect": "During your opponent's next turn, this Pokémon takes −30 damage from attacks.",
+					"damage": "60"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 2
+		},
+		{
+			"id": "C2-121",
+			"localId": "121",
+			"name": "Kingdra",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 150,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Seadra",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Aqua Burst",
+					"effect": "This attack does 30 damage for each {W} Energy attached to this Pokémon.",
+					"damage": "30×"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-122",
+			"localId": "122",
+			"name": "Wailmer",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 100,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless",
+						"Colorless"
+					],
+					"name": "Hold Still",
+					"effect": "Heal 30 damage from this Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-123",
+			"localId": "123",
+			"name": "Tynamo",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 40,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Thunder Wave",
+					"effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+					"damage": "10"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-124",
+			"localId": "124",
+			"name": "Eelektrik",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Tynamo",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Static Shock",
+					"damage": "30"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-125",
+			"localId": "125",
+			"name": "Morpeko",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning"
+					],
+					"name": "Electro Ball",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-126",
+			"localId": "126",
+			"name": "Sigilyph",
+			"rarity": "One Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 80,
+			"types": [
+				"Psychic"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Colorless"
+					],
+					"name": "Powerjack",
+					"effect": "If your opponent's Active Pokémon has an Ability, this attack does 40 more damage.",
+					"damage": "10+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Darkness",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-127",
+			"localId": "127",
+			"name": "Alolan Exeggutor ex",
+			"rarity": "Two Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 180,
+			"types": [
+				"Grass"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Exeggcute",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Grass",
+						"Grass",
+						"Grass"
+					],
+					"name": "Long-Neck Hammering",
+					"effect": "1 of your opponent's Benched Pokémon is chosen at random. This attack also does 50 damage to it.",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 4
+		},
+		{
+			"id": "C2-128",
+			"localId": "128",
+			"name": "Wailord ex",
+			"rarity": "Two Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 250,
+			"types": [
+				"Water"
+			],
+			"stage": "Stage1",
+			"evolveFrom": "Wailmer",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water",
+						"Water",
+						"Water",
+						"Water"
+					],
+					"name": "Wondrous Waves",
+					"effect": "This Pokémon recovers from all Special Conditions.",
+					"damage": "100"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 4
+		},
+		{
+			"id": "C2-129",
+			"localId": "129",
+			"name": "Rotom ex",
+			"rarity": "Two Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Junk Spark",
+					"effect": "This attack does 10 more damage for each Item card in your discard pile.",
+					"damage": "30+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-130",
+			"localId": "130",
+			"name": "Mega Eelektross ex",
+			"rarity": "Two Shiny",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 220,
+			"types": [
+				"Lightning"
+			],
+			"stage": "Stage2",
+			"evolveFrom": "Eelektrik",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Lightning",
+						"Lightning",
+						"Lightning"
+					],
+					"name": "Thunderstrike Cannon",
+					"effect": "If this Pokémon has at least 2 extra {L} Energy attached, this attack does 80 more damage.",
+					"damage": "120+"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fighting",
+					"value": "+20"
+				}
+			],
+			"retreat": 3
+		},
+		{
+			"id": "C2-131",
+			"localId": "131",
+			"name": "Piplup ex",
+			"rarity": "Crown",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 120,
+			"types": [
+				"Water"
+			],
+			"stage": "Basic",
+			"suffix": "EX",
+			"attacks": [
+				{
+					"cost": [
+						"Water"
+					],
+					"name": "Bratty Bubble",
+					"effect": "Take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+					"damage": "40"
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Lightning",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		},
+		{
+			"id": "C2-132",
+			"localId": "132",
+			"name": "Jirachi",
+			"rarity": "Crown",
+			"boosters": [
+				{
+					"name": "Legend of the Silver Ocean"
+				}
+			],
+			"category": "Pokemon",
+			"hp": 60,
+			"types": [
+				"Metal"
+			],
+			"stage": "Basic",
+			"attacks": [
+				{
+					"cost": [
+						"Metal",
+						"Colorless"
+					],
+					"name": "Doom Desire",
+					"effect": "Discard all Energy from this Pokémon. At the end of your opponent's next turn, Knock Out the Defending Pokémon."
+				}
+			],
+			"weaknesses": [
+				{
+					"type": "Fire",
+					"value": "+20"
+				}
+			],
+			"retreat": 1
+		}
+	]
+}
