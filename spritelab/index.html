@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sprite Lab</title>
+<script src="/site/account_silo.js"></script>
+<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/site/ui/balatro.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="bal-page bal-felt">
+<!-- The Sprite Lab: the owner's test bench for the Mystery Dungeon style sheets of every creature (the Sprite Completion Project,
+     2026-12-18). Owner only. See lab.js. -->
+<main id="lab" class="lab" hidden>
+	<header class="lab-top bal-panel bal-flat">
+		<button class="bal-btn b-prev" type="button" title="Previous (Q)">◀</button>
+		<div class="lab-who"><div class="lab-name bal-h3">…</div><div class="lab-sub bal-muted"></div></div>
+		<button class="bal-btn b-next" type="button" title="Next (E)">▶</button>
+		<select class="lab-set" aria-label="Which sheets"></select>
+		<button class="bal-btn bal-orange b-queue" type="button" title="Next not yet reviewed (Enter)">Next to review</button>
+	</header>
+	<section class="lab-stage">
+		<canvas class="lab-field" width="320" height="208"></canvas>
+		<div class="lab-pad" aria-label="Walk">
+			<button class="bal-btn pad-u" type="button" data-d="up" aria-label="Up">▲</button>
+			<button class="bal-btn pad-l" type="button" data-d="left" aria-label="Left">◀</button>
+			<button class="bal-btn pad-r" type="button" data-d="right" aria-label="Right">▶</button>
+			<button class="bal-btn pad-d" type="button" data-d="down" aria-label="Down">▼</button>
+		</div>
+	</section>
+	<section class="lab-controls bal-panel bal-flat">
+		<div class="lab-anims"></div>
+		<div class="lab-row">
+			<button class="bal-btn bal-red b-attack" type="button" title="Attack the dummy (Z)">Attack the dummy</button>
+			<button class="bal-btn bal-purple b-spin" type="button" title="Spin through the 8 directions (V)">Spin</button>
+			<button class="bal-btn b-play" type="button" title="Play / pause (Space)">Pause</button>
+			<button class="bal-btn b-step-back" type="button" title="Back one frame (,)">⟨ frame</button>
+			<button class="bal-btn b-step" type="button" title="On one frame (.)">frame ⟩</button>
+			<span class="lab-frame bal-muted"></span>
+		</div>
+		<div class="lab-row lab-overlays">
+			<label><input type="checkbox" data-o="anchor" checked> anchor</label>
+			<label><input type="checkbox" data-o="shadow" checked> shadow</label>
+			<label><input type="checkbox" data-o="base"> ground line</label>
+			<label><input type="checkbox" data-o="box"> frame box</label>
+			<label><input type="checkbox" data-o="big"> large</label>
+		</div>
+	</section>
+	<aside class="lab-side bal-panel bal-flat">
+		<div class="lab-sprites"><figure><img class="lab-front" alt=""><figcaption>front</figcaption></figure><figure><img class="lab-back" alt=""><figcaption>back</figcaption></figure></div>
+		<dl class="lab-facts"></dl>
+		<div class="lab-verdict">
+			<div class="lab-now bal-muted">No verdict yet</div>
+			<button class="bal-btn bal-green b-yes" type="button" title="Keep this sheet (Y)">Yes</button>
+			<button class="bal-btn bal-red b-no" type="button" title="Turn it down (N)">No</button>
+			<button class="bal-btn bal-blue b-reroll" type="button" title="Make it again (R)">Reroll</button>
+			<input class="lab-note" type="text" maxlength="300" placeholder="a note (optional)" aria-label="A note on this sheet">
+		</div>
+		<div class="lab-count bal-muted"></div>
+	</aside>
+</main>
+<section id="lab-closed" class="bal-panel lab-closed" hidden>
+	<h1 class="bal-h2">Sprite Lab</h1>
+	<p>This page is for the site's owner. Sign in as the owner to use it.</p>
+	<a class="bal-btn bal-blue" href="/">Home</a>
+</section>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

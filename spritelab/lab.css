@@ -1,0 +1,43 @@
+/* The Sprite Lab (owner only). The site's Balatro kit for every control; the field is drawn on a canvas at its own pixels. */
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: 'top top' 'stage side' 'ctl side'; gap: 12px; padding: 12px; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+.lab-top { grid-area: top; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lab-who { flex: 1; min-width: 160px; }
+.lab-name { margin: 0; }
+.lab-set { font: inherit; font-size: 18px; padding: 6px 8px; border-radius: 8px; background: var(--bal-panel-d); color: var(--bal-text); border: 0; max-width: 100%; }
+.lab-stage { grid-area: stage; position: relative; min-width: 0; }
+.lab-field { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 12px; background: #3a7d44; touch-action: none; }
+.lab-pad { position: absolute; right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px; opacity: .88; }
+.lab-pad .bal-btn { padding: 0; min-width: 0; font-size: 18px; touch-action: none; }
+.lab-pad .pad-u { grid-column: 2; grid-row: 1; } .lab-pad .pad-l { grid-column: 1; grid-row: 2; } .lab-pad .pad-r { grid-column: 3; grid-row: 2; } .lab-pad .pad-d { grid-column: 2; grid-row: 3; }
+.lab-controls { grid-area: ctl; display: flex; flex-direction: column; gap: 8px; }
+.lab-anims, .lab-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lab-anims .bal-btn { font-size: 16px; padding: 6px 10px; }
+.lab-anims .bal-btn.is-on { --bal-b: var(--bal-blue); --bal-bd: var(--bal-blue-d); }
+.lab-anims .bal-btn.is-missing { opacity: .45; }
+.lab-overlays label { font-size: 17px; display: inline-flex; gap: 4px; align-items: center; margin-right: 8px; }
+.lab-frame { font-size: 17px; margin-left: 6px; }
+.lab-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; }
+.lab-sprites { display: flex; gap: 8px; justify-content: center; }
+.lab-sprites figure { margin: 0; text-align: center; background: var(--bal-panel-d); border-radius: 10px; padding: 6px; }
+.lab-sprites img { width: 96px; height: 96px; image-rendering: pixelated; object-fit: contain; display: block; }
+.lab-sprites figcaption { font-size: 15px; color: var(--bal-text-muted); }
+.lab-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 16px; }
+.lab-facts dt { color: var(--bal-text-muted); }
+.lab-facts dd { margin: 0; }
+.lab-facts .is-bad { color: var(--bal-red); }
+.lab-verdict { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lab-now { width: 100%; font-size: 18px; }
+.lab-now.v-yes { color: var(--bal-green); } .lab-now.v-no { color: var(--bal-red); } .lab-now.v-reroll { color: var(--bal-blue); }
+.lab-note { width: 100%; font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 8px; border: 0; background: var(--bal-panel-d); color: var(--bal-text); box-sizing: border-box; }
+.lab-count { font-size: 15px; }
+.lab-closed { max-width: 480px; margin: 12vh auto; text-align: center; }
+@media (max-width: 860px) {
+	.lab { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'stage' 'ctl' 'side'; padding: 8px; }
+	.lab-pad { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px); }
+}
+@media (hover: hover) and (pointer: fine) { .lab-pad { opacity: .55; } }
+/* (on a phone the verdict comes right under the field, so a review needs no scrolling) */
+@media (max-width: 860px) {
+	.lab { grid-template-areas: 'top' 'stage' 'side' 'ctl'; }
+	.lab-verdict { order: -1; }
+}
