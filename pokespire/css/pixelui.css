@@ -207,7 +207,9 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
    The hand was a flat row of small cards. Its cards are larger now, overlap along the bottom edge and lean outward
    from the middle; the one pointed at, focused or picked by a finger stands up straight, lifts and grows, over the rest.
    main.js gives each card --o (its place: 0 in the middle) and the hand --ov (how much its cards overlap to fit). */
-#stage[data-phase="combat"] .ps-hand.fan { position: absolute; left: 0; right: 0; bottom: -46px; z-index: 2; display: flex; flex-wrap: nowrap; gap: 0; justify-content: center; align-items: flex-end; width: auto; pointer-events: none; }
+/* (a tester, 2026-12-18: "its hard to read cards rn". The fan hung 46px off the bottom, and with it every card's words: it stands
+    on the bottom edge now, its words in sight, and the Pokemon stand higher to make room) */
+#stage[data-phase="combat"] .ps-hand.fan { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 2; display: flex; flex-wrap: nowrap; gap: 0; justify-content: center; align-items: flex-end; width: auto; pointer-events: none; }
 #stage[data-phase="combat"] .ps-hand.fan .pc-card { --cw: var(--hcw); }
 #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn { pointer-events: auto; position: relative; margin-left: calc(var(--hcw) * var(--ov) * -1); transform-origin: 50% 130%;
 	transform: translateY(calc(var(--o) * var(--o) * var(--drop))) rotate(calc(var(--o) * var(--rot))); }
@@ -218,7 +220,7 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 #stage[data-phase="combat"] .ps-hand.fan .pc-card { transform-origin: 50% 100%; transition: translate .12s steps(3), rotate .12s steps(3), scale .12s steps(3); }
 #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled), #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked { z-index: 40 !important; }
 #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled) .pc-card, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible .pc-card, #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card {
-	translate: 0 -96px; rotate: calc(var(--o) * var(--rot) * -1); scale: 1.2; }
+	translate: 0 -64px; rotate: calc(var(--o) * var(--rot) * -1); scale: 1.32; }
 #stage[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card { box-shadow: 0 0 0 4px var(--rg3); }
 /* (a replay's bar lies along the bottom: the fan and the piles stand on it, and it stays on top) */
 #stage[data-phase="combat"] .ps-replay-bar { z-index: 6; }
@@ -231,7 +233,7 @@ html.q-light #stage .ps-wipe, html.q-light #stage .ps-dust { display: none !impo
 #stage[data-phase="combat"] .ps-cbar > * { pointer-events: auto; }
 #stage[data-phase="combat"] .ps-cbar .ps-piles { margin-right: auto; }
 /* (with the hand along the bottom edge the Pokemon stand on the scene's floor, lower than before) */
-#stage[data-phase="combat"] .ps-arena { padding-bottom: 268px; }
+#stage[data-phase="combat"] .ps-arena { padding-bottom: 286px; }
 /* (the phone's narrow screen: the fan above a row of the piles and the buttons) */
 #stage.portrait[data-phase="combat"] .ps-hand.fan { bottom: 128px; }
 #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:hover:not(:disabled) .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn:focus-visible .pc-card, #stage.portrait[data-phase="combat"] .ps-hand.fan .ps-cardbtn.picked .pc-card { translate: 0 -40px; scale: 1.3; }
@@ -837,3 +839,17 @@ html.q-light #stage .ps-mapscroll .btn.ps-node.can::after, html.q-still #stage .
 #stage .btn.b-levelup { box-shadow: inset 0 3px 0 #7fe3ff; }
 #stage .btn.b-levelup b { color: #fff6c8; font-weight: normal; }
 .ps-modal.ps-levelpick .ps-leveloffer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ================================================================ WHAT A CARD'S WORDS MEAN, BESIDE IT (main.js TIPS)
+   (a tester, 2026-12-18). One box per word, in the page's own panel look; drawn at the stage's size (main.js scales it). */
+.ps-ctips { position: fixed; z-index: 90; width: 260px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; transform-origin: 0 0; font-family: inherit; }
+.ps-ctips[hidden] { display: none; }
+.ps-ctip { background: #10131b; color: #e9edf2; border: 3px solid #f2c230; box-shadow: 0 4px 0 rgba(0, 0, 0, .55); padding: 7px 10px 8px; font-size: 17px; line-height: 1.25; }
+.ps-ctip b { display: block; color: #f2c230; font-size: 19px; margin-bottom: 2px; }
+
+/* (the shop: which Pokemon a card is for, and its price, in the card's foot made a bright plate: main.js shopScreen) */
+#stage .ps-shop .b-buy .pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 2px 6px 2px 2px; background: #10131b; border-top: 2px solid #f2c230; color: #e9edf2; font-size: 15px; line-height: 1; }
+#stage .ps-shop .ps-for { display: flex; align-items: center; gap: 3px; min-width: 0; white-space: nowrap; overflow: hidden; }
+#stage .ps-shop .ps-for b { color: #f2c230; font-weight: normal; }
+#stage .ps-shop .ps-for .ps-ispr { width: 22px; height: 22px; image-rendering: pixelated; object-fit: contain; flex: none; }
+#stage .ps-shop .ps-ctag .money { color: #ffd040; }

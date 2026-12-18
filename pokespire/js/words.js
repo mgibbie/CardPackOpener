@@ -188,5 +188,18 @@ export function wordsOfCard(card) {
 	return K.filter(([name, re]) => flag[name] || re.test(t)).map(([name, , text]) => ({ name, text }));
 }
 export const KEYWORD_NAMES = K.map((k) => k[0]);
+/** What the boxes beside a card say (a tester, 2026-12-18: "There should be like descriptions of keywords when you hover over the
+ *  card"): its keywords (wordsOfCard), then every status its words name that no keyword already explains ("Apply 1 Paralysis",
+ *  "gets 2 Regen"), with the status's own words. [{ name, text }]. */
+export function tipsOfCard(card) {
+	const out = wordsOfCard(card), t = String((card || {}).text || ''), have = new Set(out.map((w) => w.name.toLowerCase()));
+	for (const k of STATUS_KEYS) {
+		const [name, text] = S[k];
+		if (!text || have.has(name.toLowerCase())) continue;
+		const re = new RegExp('\\b' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+		if (re.test(t)) { out.push({ name, text }); have.add(name.toLowerCase()); }
+	}
+	return out;
+}
 /** The first-time notes: the words of the second set a player has not met. */
 export const NEW_WORDS = ['Stitch', 'Hex', 'Temper', 'Shade', 'Sly'];

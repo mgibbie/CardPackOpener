@@ -30,7 +30,7 @@ import { startCardPaint, startCardTilt } from './cardpaint.js';
 import { SPECIES } from './species.js';
 import { ITEM } from './items.js';
 import { KEY } from './relics.js';
-import { statusWord, wordsOfCard, NEW_WORDS } from './words.js';
+import { statusWord, wordsOfCard, tipsOfCard, NEW_WORDS } from './words.js';
 import { runStats, timeWords } from './runstats.js';
 import { ITEM_ICON } from './itemicons.js';
 import { CAMPAIGNS, CAMPAIGN_IDS } from './campaigns.js';
@@ -521,6 +521,52 @@ function firstWords(v) {
 	try { localStorage.setItem('pokespire_words', JSON.stringify([...seen, name])); } catch (e) { /* not kept */ }
 	toast(w.name + ': ' + w.text.split('. ')[0].replace(/\.$/, '') + '. (Press ? for more.)', 6500);   // (its first sentence: the panel has the rest)
 }
+// ------------------------------------------------------------------ WHAT A CARD'S WORDS MEAN, BESIDE IT
+// (a tester, 2026-12-18: "There should be like descriptions of keywords when you hover over the card"). Whichever card is in
+// question, a mouse over it, the keyboard's or the pad's focus on it, or a finger's first tap that picked it, has a box beside it
+// (to its right, or its left where there is no room) for each word on it that means something: its keywords and the statuses it
+// names (words.js tipsOfCard). Any card on the page: the hand, a reward, the shop, the deck. None while one is dragged.
+const TIPS = { el: null, card: null, of: null, mouse: null, raf: 0 };   // (mouse: where the mouse is, while it is the pointer in use)
+function tipsTarget() {
+	if (document.querySelector('.ps-cardbtn.dragging')) return null;
+	const live = (e) => e && e.isConnected && e.matches('.pc-card[data-card]') ? e : null;
+	// (what is under the mouse: a card, or the button a card's face lifted out of; looked up afresh, so a page drawn again is no matter)
+	const under = TIPS.mouse && document.elementFromPoint(TIPS.mouse.x, TIPS.mouse.y), host = under && under.closest && (under.closest('.ps-cardbtn') || under.closest('.pc-card[data-card]'));
+	let c = host ? live(host.matches('.pc-card') ? host : host.querySelector('.pc-card[data-card]')) : null;
+	// (the keyboard's and the pad's ring: makePad; or the browser's own focus)
+	const ring = typeof pad !== 'undefined' && pad && pad.ringOn && pad.focus && pad.focus.isConnected ? pad.focus : null;
+	if (!c && ring) c = live(ring.matches('.pc-card') ? ring : ring.querySelector && ring.querySelector('.pc-card[data-card]'));
+	if (!c) { const a = document.activeElement; if (a && a !== document.body && a.matches(':focus-visible')) c = live(a.matches('.pc-card') ? a : a.querySelector && a.querySelector('.pc-card[data-card]')); }
+	if (!c) c = live(document.querySelector('.ps-cardbtn.picked .pc-card[data-card]'));
+	return c;
+}
+function placeTips() {
+	TIPS.raf = 0;
+	const t = TIPS.el, c = TIPS.of; if (!t || t.hidden || !c || !c.isConnected) return;
+	const r = c.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = stage.offsetWidth ? sr.width / stage.offsetWidth : 1;
+	t.style.transform = 'scale(' + k + ')';
+	const w = t.offsetWidth * k, hh = t.offsetHeight * k, gap = 10 * k;
+	let x = r.right + gap; if (x + w > innerWidth - 6) x = r.left - gap - w; if (x < 6) x = Math.max(6, Math.min(innerWidth - w - 6, r.left));
+	const y = Math.max(6, Math.min(innerHeight - hh - 6, r.top));
+	t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
+	TIPS.raf = requestAnimationFrame(placeTips);   // (it follows the card while it lifts and leans)
+}
+const TIPWORDS = new Map();   // (a card's boxes, worked out once)
+function syncTips() {
+	const c = tipsTarget(), id = c ? c.dataset.card : null;
+	let words = id ? TIPWORDS.get(id) : []; if (id && !words) { words = tipsOfCard(CARD.get(id)); TIPWORDS.set(id, words); }
+	if (!words.length) { if (TIPS.el) TIPS.el.hidden = true; TIPS.card = null; TIPS.of = null; if (TIPS.raf) cancelAnimationFrame(TIPS.raf); TIPS.raf = 0; return; }
+	if (!TIPS.el) { TIPS.el = h('div', 'ps-ctips'); TIPS.el.setAttribute('role', 'tooltip'); TIPS.el.id = 'ps-ctips'; document.body.appendChild(TIPS.el); }
+	if (TIPS.card !== id) { TIPS.el.innerHTML = words.map((w) => `<div class="ps-ctip"><b>${esc(w.name)}</b><span>${esc(w.text)}</span></div>`).join(''); TIPS.card = id; }
+	TIPS.of = c; TIPS.el.hidden = false;
+	if (!TIPS.raf) placeTips();
+}
+addEventListener('pointermove', (e) => { TIPS.mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; syncTips(); }, true);
+document.documentElement.addEventListener('pointerleave', () => { TIPS.mouse = null; syncTips(); });
+addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') TIPS.mouse = null; }, true);
+for (const ev of ['focusin', 'focusout', 'pointerup', 'keyup']) addEventListener(ev, () => setTimeout(syncTips, 0), true);
+setInterval(syncTips, 200);   // (a card picked by a tap, a page drawn again under the pointer: the box keeps up)
+
 let toastT = null;
 function toast(s, ms = 2200) { let t = document.getElementById('ps-toast'); if (!t) { t = h('div', 'ps-toast'); t.id = 'ps-toast'; document.body.appendChild(t); } t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms); }
 
@@ -1662,7 +1708,13 @@ function shopScreen(main, v, L) {
 	const row = h('div', 'ps-offer ps-shop'), goods = stage.classList.contains('portrait') ? row : h('div', 'ps-offer ps-shop ps-goods');
 	sh.stock.forEach((x, i) => {
 		const can = has(L, { t: 'buy', i });
-		if (x.kind === 'card') row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: x.sold ? 'sold' : `<span class="money">$${x.price}</span> · for ${esc((v.team[x.m] || {}).name || '')}` }));
+		// (a tester, 2026-12-18: "when you buy Cards in the shop it doesn't tell you what Pokemon they're for". It did, in small grey
+		//  letters in the card's foot, where it was missed: the foot is a bright plate now, the Pokemon's own sprite and name, then
+		//  the price. In the same strip, so the shelf is no taller and the buttons stay above the log.)
+		if (x.kind === 'card') {
+			const m = v.team[x.m] || {};
+			row.appendChild(cardBtn(x.id, () => act({ t: 'buy', i }), { disabled: !can, cls: 'b-buy' + (x.sold ? ' sold' : ''), foot: `<span class="ps-for" data-for="${esc(m.name || '')}">${m.species ? img(m.species, false, 'ps-ispr') : ''}<span>For <b>${esc(m.name || '')}</b></span></span><span class="ps-ctag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</span>` }));
+		}
 		// (P6: an item or a key item for sale is a pixel plate: its own icon large, its name, what it does, and a price tag)
 		else goods.appendChild(btn(`<div class="ps-gicon">${itemIcon(x.id, x.kind === 'key' ? 'key' : 'bag')}</div><div class="ps-iname">${esc(itemName(x.id))}</div><div class="ps-gkind">${x.kind === 'key' ? 'Key item' : 'Held item'}</div><div class="ps-itext">${esc(itemText(x.id))}</div><div class="ps-gtag">${x.sold ? 'sold' : `<span class="money">$${x.price}</span>`}</div>`, 'ps-itembtn k-' + (x.kind === 'key' ? 'key purple' : 'held orange') + ' b-buy' + (x.sold ? ' sold' : ''), () => act({ t: 'buy', i }), { disabled: !can }));
 	});
@@ -2003,6 +2055,7 @@ window.__pokespire = {
 	mapKind: () => { const nt = document.querySelector('.ps-kindnote'); return MAPKIND && nt && !nt.hidden ? { kind: MAPKIND.kind, all: +nt.dataset.all, ahead: +nt.dataset.ahead, text: nt.textContent, nodes: document.querySelectorAll('.ps-mapscroll .ps-node.kind').length, dots: document.querySelectorAll('.ps-minidot.kind').length } : null; },
 	mapView: () => { const sc = document.querySelector('.ps-mapscroll'); return { ...MAPVIEW, top: sc ? sc.scrollTop : null, max: sc ? sc.scrollHeight - sc.clientHeight : 0 }; },
 	feet: () => [...document.querySelectorAll('.ps-arena img.ps-uspr')].map((im) => ({ src: im.getAttribute('src'), foot: +im.dataset.foot || 0, air: +im.dataset.air || 0, top: parseFloat(im.style.top) || 0 })), hover: HOVER, hoverLeast: HOVER_LEAST, footOf: (src) => FOOT.get(src),
+	tips: () => (TIPS.el && !TIPS.el.hidden ? { card: TIPS.card, words: [...TIPS.el.querySelectorAll('.ps-ctip b')].map((b) => b.textContent), box: (() => { const r = TIPS.el.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; })() } : null),
 	mapFold: () => MAPFOLD, setMapFold: (on) => { MAPFOLD = !!on; render(V, legalNow()); }, title: () => ({ ...TITLE_LAND, art: TITLE_ART ? TITLE_ART.stats() : null }), quality: () => ({ level: QUALITY.level(), chosen: QUALITY.chosen(), auto: QUALITY.auto(), budget: QUALITY.budget(), watch: SLOW.stats() }), setQuality: (l) => QUALITY.set(l), feedGap: (gap, n = 1) => { let hit = false; for (let i = 0; i < n; i++) if (SLOW.feed(gap) && QUALITY.slow()) { hit = true; toast('Graphics set to Lighter: this device was running slowly. Change it in Options.'); } return hit; }, vs: () => VS_SHOWN.slice(), mapScene: () => MAPSCENE.stats(), walked: () => WALKED.slice(), wipes: () => WIPES.slice(), ticks: () => TICKS.slice(), cards: () => CARDPAINT.stats(), paintCardsNow: () => CARDPAINT.now(), tilt: () => CARDTILT.stats(), flown: () => FLOWN.slice(), picks: () => PICKS.slice(), upgraded: () => UPGRADED.slice(), cardText: (id) => (CARD.get(id) || { text: null }).text, drags: () => DRAGS.slice(), dragging: () => (DRAG && DRAG.live ? { id: DRAG.c.id, aimed: DRAG.aimed, over: DRAG.over || null, lit: DRAG.lit.map((e) => e.dataset.uid) } : null), setPointer: (t) => { lastPointer = t; touchAt = t === 'touch' ? performance.now() : -1e9; },
 	// (a test's hook: play one card's figure and its hit on the first enemy, on the effect layer only; the fight is not touched)
 	fxPlay: (id) => { const card = CARD.get(id), arena = document.querySelector('.ps-arena'), foe = arena && arena.querySelector('.ps-unit.side-foe:not(.fainted) .ps-mon'), me = arena && arena.querySelector('.ps-unit.side-you:not(.fainted) .ps-mon'); if (!card || !foe) return null; const ar = arena.getBoundingClientRect(), at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - ar.left) / ar.width, y: (r.top + r.height * 0.58 - ar.top) / ar.height }; }; const fxm = moveFx(card), before = FX.stats(), to = at(foe); const lands = FX.play({ fig: fxm.fig, motion: fxm.motion, id, type: card.type, to, from: me && fxm.motion === 'shot' ? at(me) : null, dir: 1, seed: 'test:' + id }); FX.hit({ type: card.type, weight: 1, dir: 1, delay: lands, seed: 'test:' + id, x: to.x, y: to.y }); return { lands, before, after: FX.stats() }; },

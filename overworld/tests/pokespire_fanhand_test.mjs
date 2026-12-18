@@ -83,11 +83,12 @@ try {
 		const playable = await page.evaluate(() => [...document.querySelectorAll('.ps-hand .ps-cardbtn')].map((b, i) => (b.disabled ? -1 : i)).filter((i) => i >= 0));
 		const [i1, i2] = playable;
 		if (name === 'desktop') {
-			// ---- pointed at, a card stands up, lifts over the rest, and stays up
+			// ---- pointed at, a card stands up, lifts over the rest, and stays up (it grows to 1.32 since 2026-12-18: a tester on a
+			//      Steam Deck found the cards hard to read at 1.2, pokespire_cardtips_test)
 			const at0 = await mid(i1);
 			await page.mouse.move(at0.x, at0.y); await sleep(320);
 			const up = await page.evaluate((k) => { const b = document.querySelectorAll('.ps-hand .ps-cardbtn')[k], c = b.querySelector('.pc-card'), r = c.getBoundingClientRect(), st = getComputedStyle(c), m = new DOMMatrix(getComputedStyle(b).transform); return { top: r.top, btnTop: b.getBoundingClientRect().top, w: r.width, h: r.height, lean: Math.round(Math.atan2(m.b, m.a) * 1800 / Math.PI) / 10, back: parseFloat(st.rotate), scale: parseFloat(st.scale), z: +getComputedStyle(b).zIndex, hover: b.matches(':hover'), bottom: r.bottom, vh: innerHeight }; }, i1);
-			A(up.hover && up.top < at0.top - 60 && Math.abs(up.lean + up.back) < 0.11 && up.scale === 1.2 && up.z === 40 && Math.abs(up.btnTop - at0.btnTop) < 0.5, `[${name}] a card pointed at stands up straight, grows and lifts over the rest`, { before: Math.round(at0.top), up });
+			A(up.hover && up.top < at0.top - 60 && Math.abs(up.lean + up.back) < 0.11 && up.scale === 1.32 && up.z === 40 && Math.abs(up.btnTop - at0.btnTop) < 0.5, `[${name}] a card pointed at stands up straight, grows and lifts over the rest`, { before: Math.round(at0.top), up });
 			// (it must STAY up: sampled over half a second with the pointer still, at the fan's outer edge where it used to slide away)
 			const held = []; for (let q = 0; q < 8; q++) { await sleep(60); held.push(await page.evaluate((k) => { const b = document.querySelectorAll('.ps-hand .ps-cardbtn')[k]; return b.matches(':hover') && Math.round(b.querySelector('.pc-card').getBoundingClientRect().top); }, i1)); }
 			A(held.every((t) => t !== false && t === held[0]), `[${name}] and it stays up with the pointer still (it does not drop and rise, over and over)`, held);
