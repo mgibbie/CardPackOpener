@@ -271,6 +271,21 @@ def small_balloon():
     return finish(im)
 
 
+def crest(body, light, mark):
+    """A crest: a shield in its type's colour with a bright band and a mark of its own (rules 31: the key item evolving gives)."""
+    im, d = canvas()
+    d.polygon([(5, 3), (18, 3), (18, 13), (12, 21), (11, 21), (5, 13)], fill=rgb(body))
+    d.line([(6, 4), (17, 4)], fill=rgb(light))
+    d.line([(6, 5), (6, 12)], fill=rgb(light))
+    for i in range(18):
+        if (mark >> i) & 1:
+            d.point((9 + i % 6, 8 + (i // 6) * 3), fill=rgb(light))
+            d.point((9 + i % 6, 9 + (i // 6) * 3), fill=rgb(light))
+    d.point((11, 18), fill=rgb(light))
+    d.point((12, 18), fill=rgb(light))
+    return finish(im)
+
+
 def gemstone(body, light):
     im, d = canvas()
     d.polygon([(8, 4), (16, 4), (20, 10), (12, 21), (4, 10)], fill=rgb(body))
@@ -719,6 +734,24 @@ def appliance(body, door):
 
 
 DRAWN = {
+    'plaincrest': lambda: crest('#a8a77a', '#e0dfb8', 41381),
+    'embercrest': lambda: crest('#ee8130', '#ffd0a0', 148777),
+    'tidecrest': lambda: crest('#6390f0', '#c0d8ff', 256173),
+    'sproutcrest': lambda: crest('#7ac74c', '#d0f0b0', 101425),
+    'sparkcrest': lambda: crest('#f7d02c', '#fff6b0', 208821),
+    'frostcrest': lambda: crest('#96d9d6', '#e8ffff', 54073),
+    'fistcrest': lambda: crest('#c22e28', '#f0a8a0', 161469),
+    'venomcrest': lambda: crest('#a33ea1', '#e8b0e8', 6689),
+    'dunecrest': lambda: crest('#e2bf65', '#fff0c0', 114085),
+    'galecrest': lambda: crest('#a98ff3', '#e0d8ff', 213289),
+    'mindcrest': lambda: crest('#f95587', '#ffc8d8', 58541),
+    'swarmcrest': lambda: crest('#a6b91a', '#e4f090', 165937),
+    'stonecrest': lambda: crest('#b6a136', '#ece0a0', 11189),
+    'shadecrest': lambda: crest('#735797', '#c8b8e0', 118585),
+    'drakecrest': lambda: crest('#6f35fc', '#c8b0ff', 225981),
+    'nightcrest': lambda: crest('#705746', '#c0a898', 71265),
+    'ironcrest': lambda: crest('#b7b7ce', '#f0f0ff', 178661),
+    'charmcrest': lambda: crest('#d685ad', '#ffd8ec', 23913),
     'shortstory': lambda: book('#5878b8', '#f0ece0'),
     'skull': skull,
     'wyrmscale': lambda: scale('#48a078', '#b8f0d0'),

@@ -600,7 +600,7 @@ function hud(v, L) {
 	const team = h('div', 'ps-team');
 	for (const m of v.team || []) {
 		const t = h('div', 'ps-tm' + (m.hp <= 0 ? ' fainted' : ''));
-		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
+		t.innerHTML = `${img(m.species, false, 'ps-tspr')}<div class="ps-tinfo"><div>${esc(m.name)} <span class="muted">Lv ${m.level}</span></div>${hpBar(m.hp, m.maxHp)}${xpBar(m)}<div class="ps-titem">${m.item ? itemIcon(m.item) + ' ' + esc(itemName(m.item)) : '<span class="muted">no item</span>'}</div></div>`;
 		t.title = `${m.name}: ${m.deck.length} cards`;
 		team.appendChild(t);
 	}
@@ -1588,10 +1588,12 @@ function playCard(u, c, plays) {
 // ---- after a fight / treasure
 /** "2 " when the run's key items say how much max HP the cards are given up for (the view carries their words, not their numbers). */
 function hpForCards(v) { let n = 0; for (const r of v.relics || []) { const k = KEY.get(r.id); if (k && k.run && k.run.hpForCard) n += k.run.hpForCard; } return n ? n + ' ' : ''; }
+/** Rules 31: a Pokemon's XP toward its next level, as a thin bar under its HP (a run of older rules has none). */
+const xpBar = (m) => (m && m.xpNeed > 0 ? `<div class="ps-xp" title="${m.xp} of ${m.xpNeed} XP to level ${m.level + 1}" data-xp="${m.xp}" data-need="${m.xpNeed}"><i style="width:${Math.max(0, Math.min(100, Math.round((100 * m.xp) / m.xpNeed)))}%"></i></div>` : '');
 function rewardScreen(main, v, L) {
 	const rw = (v.pending && v.pending.reward) || {};
 	const here = v.pos && v.map && v.map[v.pos.r] ? v.map[v.pos.r].find((n) => n.c === v.pos.c) : null, chest = !!(here && here.type === 'treasure');
-	main.appendChild(h('div', 'ps-head', chest || !rw.money ? `Treasure!${rw.money ? ` <span class="money">+$${rw.money}</span>` : ''}` : `You won! <span class="money">+$${rw.money}</span>`));
+	main.appendChild(h('div', 'ps-head', chest || !rw.money ? `Treasure!${rw.money ? ` <span class="money">+$${rw.money}</span>` : ''}` : `You won! <span class="money">+$${rw.money}</span>${rw.xp && rw.xp.n > 0 ? ` <span class="ps-xpgain" title="Each Pokémon that fought gained it">+${rw.xp.n} XP</span>` : ''}`));   // (rules 31: and the XP the fight gave)
 	// (after a Gym there are cards AND three key items: on a wide screen they stand side by side, or the cards are pushed off the top)
 	const cols = rw.boss && rw.boss.length && !rw.tookBoss ? h('div', 'ps-rewardcols') : null, left = cols ? h('div', 'ps-rewardcol') : main, rightCol = cols ? h('div', 'ps-rewardcol') : main;
 	if (cols) { main.appendChild(cols); if (rw.cards && rw.cards.length && !rw.took) cols.appendChild(left); cols.appendChild(rightCol); }
@@ -1604,6 +1606,17 @@ function rewardScreen(main, v, L) {
 		if (has(L, { t: 'hpForCard' })) left.appendChild(btn(`Give up the cards: each Pokémon gains ${hpForCards(v)}max HP instead`, 'blue b-hpforcard', () => act({ t: 'hpForCard' })));
 	}
 	const acts = h('div', 'ps-acts');
+	// (rules 31: a level-up that offers a card is a button here; it opens its three cards, of that Pokemon's own moves. Leaving takes none.)
+	(rw.levels || []).forEach((o, i) => {
+		if (o.took) return;
+		const m = v.team[o.m] || { name: '' };
+		const b = btn(`${img(m.species, false, 'ps-ispr')} ${esc(m.name)} reached <b>Lv ${o.level}</b>: learn a move`, 'blue b-levelup', () => modal(m.name + ' reached level ' + o.level + ': learn a move?', (box) => {
+			const row = h('div', 'ps-offer ps-leveloffer');
+			o.cards.forEach((id, k) => row.appendChild(cardBtn(id, () => { closeModal(); act({ t: 'learn', i, k }); }, { disabled: !has(L, { t: 'learn', i, k }), foot: 'for ' + esc(m.name), cls: 'b-learn' })));
+			box.appendChild(row);
+		}, { cls: 'ps-levelpick' }), { disabled: !o.cards.some((_, k) => has(L, { t: 'learn', i, k })) });
+		b.dataset.i = String(i); acts.appendChild(b);
+	});
 	if (!rw.took) (rw.catch || []).forEach((w, i) => acts.appendChild(btn(`${img(w.species, false, 'ps-ispr')} Catch ${esc(SPECIES[w.species] ? SPECIES[w.species].n : w.species)} <span class="muted">Lv ${w.level}</span>`, 'green b-catch', () => doCatch(L, i), { disabled: !(L || []).some((a) => a.t === 'catch' && a.i === i) })));
 	if (rw.item && !rw.tookItem) acts.appendChild(btn(`<span>${itemIcon(rw.item)} Take the ${esc(itemName(rw.item))}</span><span class="ps-does">${esc(itemText(rw.item))}</span>`, 'orange b-takeitem ps-withtext', () => act({ t: 'takeItem' }), { title: itemText(rw.item), disabled: !has(L, { t: 'takeItem' }) }));
 	// (S6: after a Gym, one of three boss key items)

@@ -233,7 +233,30 @@ export const SPIRE_KEYS = [
 export const KEY_ODDS = { common: 5, uncommon: 3, rare: 1 };
 /** Both Spire sets' key items (the second set's are in spire2relics.js). */
 export const ALL_SPIRE_KEYS = [...SPIRE_KEYS, ...SPIRE2_KEYS];
-export const KEY = new Map([...KEY_ITEMS, ...ALL_SPIRE_KEYS].map((k) => [k.id, k]));
+/** Rules 31 (owner, 2026-12-17: "evolving should also give a relic": "A new one of its own type"): THE CRESTS, one a type. A
+ *  Pokemon that evolves gives the crest of its new form's type. They are found no other way (tier 'evolve' is in no pool). */
+export const CRESTS = [
+	{ id: 'plaincrest', name: 'Plain Crest', tier: 'evolve', type: 'Normal', since: 31, text: 'When you get this, each of your Pokémon gains 6 max HP.', gain: { maxHp: 6 } },
+	{ id: 'embercrest', name: 'Ember Crest', tier: 'evolve', type: 'Fire', since: 31, text: 'At the start of each combat, apply 2 Burn to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'burn', n: 2, to: 'allEnemies' }] }] },
+	{ id: 'tidecrest', name: 'Tide Crest', tier: 'evolve', type: 'Water', since: 31, text: 'At the start of each combat, gain 3 Regen.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'regen', n: 3 }] }] },
+	{ id: 'sproutcrest', name: 'Sprout Crest', tier: 'evolve', type: 'Grass', since: 31, text: 'At the start of each combat, ALL enemies are Seeded for 2 turns.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'seeded', n: 2, to: 'allEnemies' }] }] },
+	{ id: 'sparkcrest', name: 'Spark Crest', tier: 'evolve', type: 'Electric', since: 31, text: 'Start each combat with 1 more energy.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'nextEnergy', n: 1 }] }] },
+	{ id: 'frostcrest', name: 'Frost Crest', tier: 'evolve', type: 'Ice', since: 31, text: 'At the start of each combat, apply 2 Frail to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'frail', n: 2, to: 'allEnemies' }] }] },
+	{ id: 'fistcrest', name: 'Fist Crest', tier: 'evolve', type: 'Fighting', since: 31, text: 'At the start of each combat, gain 1 Strength.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'strength', n: 1 }] }] },
+	{ id: 'venomcrest', name: 'Venom Crest', tier: 'evolve', type: 'Poison', since: 31, text: 'At the start of each combat, apply 3 Poison to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'poison', n: 3, to: 'allEnemies' }] }] },
+	{ id: 'dunecrest', name: 'Dune Crest', tier: 'evolve', type: 'Ground', since: 31, text: 'Start each combat with 6 Block.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'nextBlock', n: 6 }] }] },
+	{ id: 'galecrest', name: 'Gale Crest', tier: 'evolve', type: 'Flying', since: 31, text: 'At the start of each combat, gain 1 Dexterity.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'dexterity', n: 1 }] }] },
+	{ id: 'mindcrest', name: 'Mind Crest', tier: 'evolve', type: 'Psychic', since: 31, text: 'At the start of each combat, apply 1 Weak to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'weak', n: 1, to: 'allEnemies' }] }] },
+	{ id: 'swarmcrest', name: 'Swarm Crest', tier: 'evolve', type: 'Bug', since: 31, text: 'Your first Attack each combat deals 6 more damage.', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'vigor', n: 6 }] }] },
+	{ id: 'stonecrest', name: 'Stone Crest', tier: 'evolve', type: 'Rock', since: 31, text: 'At the start of each combat, gain 3 Plating (Block each turn; a hit that gets through wears 1 off).', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'plated', n: 3 }] }] },
+	{ id: 'shadecrest', name: 'Shade Crest', tier: 'evolve', type: 'Ghost', since: 31, text: 'At the start of each combat, apply 4 Hex to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'hex', n: 4, to: 'allEnemies' }] }] },
+	{ id: 'drakecrest', name: 'Drake Crest', tier: 'evolve', type: 'Dragon', since: 31, text: 'At the start of each combat, gain 1 Focus (the next Attack deals 50% more).', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'focus', n: 1 }] }] },
+	{ id: 'nightcrest', name: 'Night Crest', tier: 'evolve', type: 'Dark', since: 31, text: 'At the start of each combat, apply 1 Vulnerable to ALL enemies.', triggers: [{ on: 'combatStart', if: { once: true }, fx: [{ op: 'apply', cond: 'vulnerable', n: 1, to: 'allEnemies' }] }] },
+	{ id: 'ironcrest', name: 'Iron Crest', tier: 'evolve', type: 'Steel', since: 31, text: 'At the start of each combat, gain 2 lasting Plating (2 Block at the end of each turn).', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'plating', n: 2 }] }] },
+	{ id: 'charmcrest', name: 'Charm Crest', tier: 'evolve', type: 'Fairy', since: 31, text: 'At the start of each combat, gain 1 Ward (the next harmful status is turned away).', triggers: [{ on: 'combatStart', fx: [{ op: 'gain', cond: 'ward', n: 1 }] }] },
+];
+export const crestOf = (type) => CRESTS.find((k) => k.type === type) || null;
+export const KEY = new Map([...KEY_ITEMS, ...ALL_SPIRE_KEYS, ...CRESTS].map((k) => [k.id, k]));
 
 /** The run effect of this kind from the relics R holds (a number: multiplied or added; true/false). */
 export function runFx(relics, key) {
