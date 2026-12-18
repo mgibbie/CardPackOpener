@@ -15,14 +15,17 @@ const A = (ok, msg, extra) => { if (ok) { pass++; console.log('ok  - ' + msg); }
 const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
 // ---- the data
-A(PRINTS.length === 4577 && PRINTS.every(p => card(p[0]) && card(p[0]).id === p[1]), 'every printing of the source is listed, and plays as its card');
+A(PRINTS.length === 4709 && PRINTS.every(p => card(p[0]) && card(p[0]).id === p[1]), 'every printing of the source is listed, and plays as its card');
+// (Legend of the Silver Ocean, C2: one booster)
+{ const mine = PRINTS.filter(p => p[0].startsWith('C2-')), b = C.BOOSTERS.find(x => x.set === 'Legend of the Silver Ocean'), by = r => mine.filter(p => p[2] === r).length;
+	A(mine.length === 132 && b && b.id === '0' && C.BOOSTERS.filter(x => x.id === b.id).length === 1 && mine.every(p => p[3] === '0') && by('1D') === 44 && by('2D') === 28 && by('3D') === 10 && by('4D') === 6 && by('1S') === 11 && by('2S') === 15 && by('3S') === 2 && by('1H') === 10 && by('2H') === 4 && by('CR') === 2, 'the Silver Ocean booster holds all 132 Legend of the Silver Ocean printings (44/28/10/6 diamonds, 11 one-star, 15 two-star, 2 immersive, 10 + 4 shiny, 2 crown)', [mine.length, b, by('1D'), by('2D'), by('1S'), by('2S')]); }
 A(CARDS.every(c => c.printings.every(p => C.printInfo(p))), 'the printings of every card are in the pack data');
 for (const b of C.BOOSTERS.filter(x => x.set === 'Genetic Apex')) {
 	const n = r => PRINTS.filter(p => p[3].includes(b.id) && p[2] === r).length;
 	A(n('1D') === 50 && n('2D') === 35 && n('3D') === 14 && n('4D') === 5 && n('1S') === 8 && n('3S') === 1 && n('CR') === 3 && n('2S') >= 9, `the ${b.name} booster has its rarities (50/35/14/5 diamonds, 8 one-star, 1 immersive, 3 crowns)`);
 }
 { const n = r => PRINTS.filter(p => p[3] === 'W' && p[2] === r).length;
-	A(C.BOOSTERS.length === 35 && n('1D') === 32 && n('2D') === 23 && n('3D') === 8 && n('4D') === 5 && n('1S') === 6 && n('2S') === 10 && n('3S') === 1 && n('CR') === 1 && PRINTS.filter(p => p[0].startsWith('A1a-')).every(p => p[3] === 'W'), 'the Mew booster holds all 86 Mythical Island printings (32/23/8/5 diamonds, 6 one-star, 10 two-star, 1 immersive, 1 crown)'); }
+	A(C.BOOSTERS.length === 36 && n('1D') === 32 && n('2D') === 23 && n('3D') === 8 && n('4D') === 5 && n('1S') === 6 && n('2S') === 10 && n('3S') === 1 && n('CR') === 1 && PRINTS.filter(p => p[0].startsWith('A1a-')).every(p => p[3] === 'W'), 'the Mew booster holds all 86 Mythical Island printings (32/23/8/5 diamonds, 6 one-star, 10 two-star, 1 immersive, 1 crown)'); }
 { const n = (b, r) => PRINTS.filter(p => p[3].includes(b) && p[2] === r).length;
 	A(n('D', '1D') === 46 && n('K', '1D') === 44 && ['D', 'K'].every(b => n(b, '4D') === 5 && n(b, '3D') === 14 && n(b, '1S') === 12 && n(b, '2S') === 12 && n(b, '3S') === 1 && n(b, 'CR') === 2) && n('D', '2D') === 34 && n('K', '2D') === 36 && PRINTS.filter(p => p[0].startsWith('A2-')).every(p => /^(D|K|DK)$/.test(p[3]) && p[2] !== 'N'), 'the Dialga and Palkia boosters hold all 207 Space-Time Smackdown printings between them, every one with a rarity'); }
 { const n = r => PRINTS.filter(p => p[3] === 'A' && p[2] === r).length;

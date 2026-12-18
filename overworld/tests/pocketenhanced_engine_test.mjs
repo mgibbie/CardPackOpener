@@ -4009,5 +4009,145 @@ function playOut(cfg, limit = 4000) {
 	A(new Set(Object.values(DRAWN_ITEMS)).size === Object.keys(DRAWN_ITEMS).length && new Set(Object.values(DRAWN_SCENES)).size === Object.keys(DRAWN_SCENES).length, 'no two Items, Tools or Stadiums share a drawing');
 }
 
+/// ===== 34. Legend of the Silver Ocean (C2): each new effect, played =====
+{
+	const so = name => { const c = CARDS.find(x => x.set === 'C2' && x.name === name) || CARDS.find(x => x.name === name); if (!c) throw new Error('no card ' + name); return c.id; };
+	const putId = (S, seat, zone, idx, cid, o = {}) => { const k = E.makePoke(S, cid); k.turnPlayed = -1; Object.assign(k, o); S.players[seat][zone][idx] = k; return k; };
+	const G = (S, seat, zone, idx, name, o) => putId(S, seat, zone, idx, so(name), o);
+	const dmgs = S => S.log.filter(e => e.k === 'damage').map(e => e.msg);
+	const T0 = { target: L(1, 'active', 0) };
+	const base = (S, n, i = 0) => new RegExp('base ' + n + '\\b').test(dmgs(S)[i] || '');
+	const N = (t, n) => Array(n).fill(t);
+	const refused = fn => { try { fn(); return ''; } catch (e) { return String(e.message || e); } };
+	let S, x, y, z, w;
+
+	// --- the data ---
+	{ const recs = JSON.parse(fs.readFileSync(path.join(ROOT, 'pocketenhanced/data/source/alt_c2.json'), 'utf8')).cards, mine = CARDS.filter(c => c.set === 'C2');
+		A(recs.length === 132 && mine.length === 87 && mine.filter(c => c.points === 3).map(c => c.name).sort().join() === 'Mega Delphox ex,Mega Eelektross ex,Mega Starmie ex' && mine.filter(c => c.cardType2).map(c => c.name + ':' + c.cardType + '/' + c.cardType2).join() === 'Mega Delphox ex:Fire/Psychic' && mine.filter(c => c.kind !== 'pokemon').map(c => c.name + ':' + c.kind).sort().join() === 'Canari:supporter,Giant Bomb:tool,Grimsley:supporter,Silver Feather:item,Sunken Temple:stadium,Young Expeditioner:supporter',
+			'Legend of the Silver Ocean: 132 printings add 87 gameplay cards; three Mega Evolution Pokémon ex; Mega Delphox ex is printed with two types; six Trainer cards', [recs.length, mine.length]);
+		A(mine.every(c => c.kind !== 'pokemon' || (c.attacks || []).every(a => a.combatType && a.fx.every(q => q.k))) && card(so('Lugia ex')).points === 2 && card(so('Piplup ex')).points === 2, 'every attack of the set has a Combat Type and effects the engine knows; its Pokémon ex are worth 2 points'); }
+
+	// --- attacks ---
+	S = arena(2); G(S, 0, 'active', 0, 'Polteageist', { energy: ['Psychic'] }); x = put(S, 1, 'active', 0, 'Snorlax'); S.players[1].hand = [id('Giovanni'), id('Potion'), id('Snorlax'), so('Giant Bomb')];
+	exec(S, { attack: 0, ...T0 });
+	A(base(S, 120) && x.dmg === 120 && S.log.some(e => /looks at P2's hand: 3 Trainer cards/.test(e.msg)), 'Poltergeist does 40 for each Trainer card in the hand of the Defending Pokémon\'s owner (3 of 4 cards)', dmgs(S));
+	S = arena(2); G(S, 0, 'active', 0, 'Polteageist', { energy: ['Psychic'] }); x = put(S, 1, 'active', 0, 'Snorlax'); S.players[1].hand = [id('Snorlax')];
+	exec(S, { attack: 0, ...T0 }); A(x.dmg === 0, 'and nothing with no Trainer card there');
+	S = arena(2); G(S, 0, 'active', 0, 'Kingdra', { energy: ['Water', 'Water', 'Fire', 'Water'] }); x = put(S, 1, 'active', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 }); A(base(S, 90) && x.dmg === 90, 'Aqua Burst does 30 for each Water Energy on Kingdra (3 of its 4 Energy)', dmgs(S));
+	S = arena(2); x = G(S, 0, 'active', 0, 'Alolan Raichu', { energy: N('Lightning', 3) }); y = put(S, 1, 'active', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 }); A(y.dmg === 80 && !y.status.paralyzed, 'Zip-Zap Surfing: 80, and no Paralysis for a Raichu that did not move up this turn');
+	S = arena(2); x = G(S, 0, 'active', 0, 'Alolan Raichu', { energy: N('Lightning', 3) }); x.movedUp = S.turn; y = put(S, 1, 'active', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 }); A(y.dmg === 80 && !!y.status.paralyzed, 'one that moved from the Bench to an Active slot this turn leaves the Defending Pokémon Paralyzed');
+	S = arena(3); G(S, 0, 'active', 0, 'Sinistea', { energy: ['Psychic'] }); put(S, 1, 'active', 0, 'Snorlax'); put(S, 2, 'active', 0, 'Snorlax');
+	{ const h = S.players.map(p => p.hand.length); exec(S, { attack: 0, ...T0 });
+		A(S.players[0].hand.length === h[0] + 1 && S.players[2].hand.length === h[2] + 1 && S.players[1].hand.length === h[1] + 2, 'Dual Draw: each player at the table draws a card (three of them; the next player then draws for their turn as well)', [h, S.players.map(p => p.hand.length)]); }
+	// Goal-Saving Chop: the Defending Pokémon's owner gets no points in their next turn
+	S = arena(2); x = G(S, 0, 'active', 0, 'Machamp', { energy: N('Fighting', 4) }); y = put(S, 1, 'active', 0, 'Snorlax', { energy: N('Colorless', 4) }); put(S, 1, 'bench', 0, 'Snorlax'); put(S, 0, 'bench', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 });
+	A(base(S, 100) && S.players[1].noPoints === 1 && S.current === 1, 'Goal-Saving Chop does 100, and its target\'s owner is told: no points next turn', [dmgs(S), S.players[1].noPoints, S.current]);
+	x.dmg = card(so('Machamp')).hp - 10; exec(S, { attack: 0, target: L(0, 'active', 0) });
+	A(!S.players[0].active.includes(x) && S.players[1].points === 0 && S.log.some(e => /can't get points this turn/.test(e.msg)), 'in that turn their Snorlax Knocks Machamp Out, and takes no points for it', [S.players[1].points]);
+	A(!(S.players[1].noPoints > 0), 'the turn after, they can again');
+	// Doom Desire: all Energy discarded; the Defending Pokémon is Knocked Out at the end of its owner's next turn
+	S = arena(2); x = G(S, 0, 'active', 0, 'Jirachi', { energy: ['Metal', 'Fire'] }); y = put(S, 1, 'active', 0, 'Snorlax'); z = put(S, 1, 'bench', 0, 'Snorlax'); put(S, 0, 'bench', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 });
+	A(x.energy.length === 0 && y.dmg === 0 && y.fx.some(q => q.k === 'doom' && q.ko), 'Doom Desire discards all of Jirachi\'s Energy and does nothing at once');
+	exec(S);
+	A(!S.players[1].active.includes(y) && S.players[0].points === 1 && z.dmg === 0, 'at the end of its owner\'s next turn the Defending Pokémon is Knocked Out, and Jirachi\'s player takes the point', [S.players[0].points]);
+	// Dragon Darts: 60 to 2 of one player's Pokémon
+	S = arena(2); G(S, 0, 'active', 0, 'Dragapult', { energy: ['Fire', 'Psychic', 'Fire'] }); x = put(S, 1, 'active', 0, 'Snorlax'); y = put(S, 1, 'bench', 0, 'Snorlax'); z = put(S, 1, 'bench', 1, 'Snorlax');
+	exec(S, { attack: 0, target: L(1, 'bench', 1), also: L(1, 'active', 0) });
+	A(z.dmg === 60 && x.dmg === 60 && y.dmg === 0, 'Dragon Darts does 60 to 2 of a player\'s Pokémon, of its user\'s choice (a Benched one and an Active one)', [x.dmg, y.dmg, z.dmg]);
+	A(card(so('Lugia ex')).attacks[1].damage === 200 && card(so('Mega Delphox ex')).attacks[0].fx.map(q => q.s).join() === 'burned,confused', 'Sea Guardian\'s Storm is 200; Mystic Flare leaves its target Burned and Confused');
+
+	// --- Abilities ---
+	S = arena(3); x = G(S, 0, 'bench', 0, 'Venomoth'); put(S, 0, 'active', 0, 'Snorlax'); y = put(S, 1, 'active', 0, 'Snorlax', { dmg: 30 }); z = put(S, 1, 'bench', 0, 'Snorlax'); w = put(S, 2, 'bench', 0, 'Snorlax', { dmg: 10 }); put(S, 2, 'active', 0, 'Snorlax');
+	E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} });
+	A(y.dmg === 40 && z.dmg === 0 && w.dmg === 20, 'Stinging Scales does 10 to each opposing Pokémon that has damage on it, every opponent\'s (and none to an unhurt one)', [y.dmg, z.dmg, w.dmg]);
+	A(/once|already/i.test(refused(() => E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} }))), 'once a turn');
+	S = arena(2); G(S, 0, 'bench', 0, 'Venomoth'); put(S, 0, 'active', 0, 'Snorlax'); put(S, 1, 'active', 0, 'Snorlax');
+	A(/no opposing Pokémon has damage/.test(refused(() => E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} }))), 'and not at all when no opposing Pokémon is hurt');
+	S = arena(2); G(S, 0, 'bench', 0, 'Togekiss'); G(S, 0, 'active', 0, 'Lugia ex', { energy: N('Water', 3) }); G(S, 0, 'active', 1, 'Kingdra', { energy: ['Water'] }); x = put(S, 1, 'active', 0, 'Snorlax'); y = put(S, 1, 'active', 1, 'Snorlax');
+	exec(S, { attack: 0, ...T0 }, { attack: 0, target: L(1, 'active', 1) });
+	A(/\+30 Cheering Tailwind/.test(dmgs(S)[0]) && x.dmg === 80 && y.dmg === 30, 'Cheering Tailwind: +30 for the attack of a Basic Pokémon (Lugia ex, 50 + 30), none for a Stage 2 (Kingdra, 30)', dmgs(S));
+	S = arena(2); G(S, 1, 'bench', 0, 'Claydol'); put(S, 1, 'active', 0, 'Snorlax'); x = put(S, 0, 'active', 0, 'Snorlax'); S.players[0].hand = [id('Giant Cape')];
+	A(/Seal in Clay/.test(refused(() => E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'active', 0) } }))) && !x.tool, 'Seal in Clay: with a Claydol in play (anyone\'s), no player can attach a Pokémon Tool from their hand');
+	S.players[1].bench[0] = null; E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'active', 0) } });
+	A(!!x.tool, 'with it gone, they can');
+	S = arena(2); G(S, 0, 'bench', 0, 'Pidgeot'); put(S, 0, 'active', 0, 'Snorlax'); put(S, 1, 'active', 0, 'Snorlax');
+	{ const h = S.players[0].hand.length; E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} });
+		A(S.players[0].hand.length === h + 1 && /once|already/i.test(refused(() => E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} }))), 'Mach Draw draws a card, once a turn'); }
+
+	// --- Trainers ---
+	S = arena(2); x = G(S, 0, 'active', 0, 'Lugia ex'); y = G(S, 0, 'bench', 0, 'Lugia ex'); put(S, 1, 'active', 0, 'Snorlax'); S.players[0].hand = [so('Silver Feather'), so('Silver Feather')]; S.players[0].energyDiscard = ['Water', 'Fire', 'Water', 'Water'];
+	A(/Active slot/.test(refused(() => E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'bench', 0) } }))), 'Silver Feather is for a Lugia ex in an Active slot, not a Benched one');
+	E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'active', 0) } });
+	A(x.energy.join() === 'Water,Water' && S.players[0].energyDiscard.join() === 'Fire,Water', 'it attaches 2 Water Energy from its player\'s discard pile to that Lugia ex', [x.energy, S.players[0].energyDiscard]);
+	S = arena(2); put(S, 0, 'active', 0, 'Snorlax'); put(S, 1, 'active', 0, 'Snorlax'); S.players[0].hand = [so('Silver Feather')]; S.players[0].energyDiscard = ['Water'];
+	A(refused(() => E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'active', 0) } })) !== '', 'and it can\'t be played on another Pokémon');
+	// Giant Bomb: 80 back for a hit of 120 or more; discarded at the end of the next player's turn
+	S = arena(2); x = G(S, 0, 'active', 0, 'Lugia ex', { energy: N('Water', 4) }); y = put(S, 1, 'active', 0, 'Snorlax', { tool: so('Giant Bomb') }); put(S, 1, 'bench', 0, 'Snorlax');
+	exec(S, { attack: 0, ...T0 });
+	A(base(S, 50) && x.dmg === 0 && !S.log.some(e => /Giant Bomb: .* takes/.test(e.msg)), 'Giant Bomb: a hit of 50 sets nothing off', dmgs(S));
+	S = arena(2); x = G(S, 0, 'active', 0, 'Lugia ex', { energy: N('Water', 4) }); y = put(S, 1, 'active', 0, 'Snorlax', { tool: so('Giant Bomb') }); put(S, 1, 'bench', 0, 'Snorlax'); put(S, 0, 'bench', 0, 'Snorlax');
+	exec(S, { attack: 1, ...T0 });
+	A(x.dmg === 80 && S.log.some(e => /Giant Bomb: .* takes 80 damage/.test(e.msg)), 'a hit of 200 does: 80 damage to the Attacking Pokémon', [x.dmg]);
+	S = arena(2); x = put(S, 0, 'active', 0, 'Snorlax'); put(S, 1, 'active', 0, 'Snorlax'); S.players[0].hand = [so('Giant Bomb')];
+	E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: { at: L(0, 'active', 0) } }); exec(S);
+	A(x.tool === so('Giant Bomb') && S.current === 1, 'attached in your turn, it is still there when your turn ends');
+	exec(S);
+	A(!x.tool && S.players[0].discard.includes(so('Giant Bomb')), 'and is discarded at the end of the next player\'s turn');
+	S = arena(2); put(S, 0, 'active', 0, 'Snorlax'); put(S, 1, 'active', 0, 'Snorlax'); S.players[0].hand = [so('Canari')]; S.players[0].deck = [id('Snorlax'), so('Alolan Raichu'), id('Pikachu'), id('Potion'), id('Pikachu'), id('Charmander')];
+	E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: {} });
+	A(S.players[0].hand.length === 2 && S.players[0].hand.every(c => card(c).name === 'Pikachu') && S.players[0].deck.length === 4, 'Canari puts 2 random Basic Lightning Pokémon from the deck into the hand (not a Stage 1, not another type)', S.players[0].hand.map(c => card(c).name));
+	// Grimsley: a coin; heads, +100 for Liepard and Bisharp this turn
+	{ let heads = 0, tails = 0;
+		for (let i = 0; i < 12 && !(heads && tails); i++) {
+			S = arena(2, 'grimsley' + i); G(S, 0, 'active', 0, 'Bisharp', { energy: ['Darkness', 'Fire'] }); G(S, 0, 'active', 1, 'Kingdra', { energy: ['Water'] }); x = put(S, 1, 'active', 0, 'Snorlax', { tool: id('Giant Cape') }); y = put(S, 1, 'active', 1, 'Snorlax'); S.players[0].hand = [so('Grimsley')];
+			E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: {} });
+			const up = (S.players[0].flags.boost || []).length === 1; exec(S, { attack: 0, ...T0 }, { attack: 0, target: L(1, 'active', 1) });
+			if (up && !heads) { heads = 1; A(x.dmg === 190 && y.dmg === 30 && /\+100 Grimsley/.test(dmgs(S)[0]), 'Grimsley, heads: Bisharp\'s attack does +100 this turn (90 + 100); a Pokémon he does not name gets nothing', dmgs(S)); }
+			if (!up && !tails) { tails = 1; A(x.dmg === 90 && S.log.some(e => /Grimsley: tails/.test(e.msg)), 'tails: nothing'); }
+		}
+		A(heads && tails, 'both faces of his coin were seen'); }
+	S = arena(2); x = G(S, 0, 'active', 0, 'Lugia ex'); y = G(S, 0, 'active', 1, 'Kingdra'); put(S, 1, 'active', 0, 'Snorlax', { energy: N('Colorless', 4) }); put(S, 1, 'active', 1, 'Snorlax', { energy: N('Colorless', 4) }); S.players[0].hand = [so('Young Expeditioner')];
+	E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: {} }); exec(S);
+	{ const d0 = x.dmg, d1 = y.dmg; exec(S, { attack: 0, target: L(0, 'active', 0) }, { attack: 0, target: L(0, 'active', 1) });
+		const hits = dmgs(S).slice(-2);
+		A(x.dmg > d0 && y.dmg > d1 && /Lugia ex.*-20 Young Expeditioner/.test(hits[0]) && /Kingdra/.test(hits[1]) && !/Young Expeditioner/.test(hits[1]), 'Young Expeditioner: until your next turn your Basic Pokémon take 20 less from attacks (Lugia ex), your evolved ones the full amount (Kingdra)', hits); }
+	// Sunken Temple: no damage to a Benched Pokémon from another player's attack or Ability
+	S = arena(2); G(S, 0, 'active', 0, 'Dragapult', { energy: ['Fire', 'Psychic', 'Fire'] }); x = put(S, 1, 'active', 0, 'Snorlax'); y = put(S, 1, 'bench', 0, 'Snorlax'); S.players[0].hand = [so('Sunken Temple')];
+	E.apply(S, { t: 'trainer', seat: 0, hand: 0, args: {} });
+	A(S.stadium && S.stadium.id === so('Sunken Temple'), 'Sunken Temple is a Stadium: it is put on the table');
+	exec(S, { attack: 0, target: L(1, 'active', 0), also: L(1, 'bench', 0) });
+	A(x.dmg === 60 && y.dmg === 0 && dmgs(S).some(m => /prevented by Sunken Temple/.test(m)), 'under it an attack does nothing to a Benched Pokémon (Dragon Darts: 60 to the Active one, none to the Benched one)', dmgs(S));
+	S = arena(2); G(S, 0, 'bench', 0, 'Venomoth'); put(S, 0, 'active', 0, 'Snorlax'); x = put(S, 1, 'active', 0, 'Snorlax', { dmg: 10 }); y = put(S, 1, 'bench', 0, 'Snorlax', { dmg: 10 }); S.stadium = { id: so('Sunken Temple'), seat: 1 };
+	E.apply(S, { t: 'ability', seat: 0, at: L(0, 'bench', 0), args: {} });
+	A(x.dmg === 20 && y.dmg === 10, 'nor does an Ability (Stinging Scales: the Active one takes 10, the Benched one none)', [x.dmg, y.dmg]);
+
+	// --- decks of the set, played by the computer ---
+	{ const Nn = n => so(n), two = a => a.flatMap(c => [c, c]);
+		const decks = [
+			{ deck: two([Nn('Lugia ex'), Nn('Piplup ex'), Nn('Horsea'), Nn('Seadra'), Nn('Kingdra'), Nn('Silver Feather'), Nn('Sunken Temple'), Nn('Young Expeditioner'), Nn('Poké Ball'), Nn("Professor's Research")]), energy: ['Water'] },
+			{ deck: two([Nn('Fennekin'), Nn('Braixen'), Nn('Mega Delphox ex'), Nn('Natu'), Nn('Sinistea'), Nn('Polteageist'), Nn('Togekiss'), Nn('Giant Bomb'), Nn('Poké Ball'), Nn("Professor's Research")]), energy: ['Fire', 'Psychic'] },
+			{ deck: two([Nn('Purrloin'), Nn('Liepard'), Nn('Pawniard'), Nn('Bisharp'), Nn('Kingambit'), Nn('Skrelp'), Nn('Grimsley'), Nn('Giant Bomb'), Nn('Poké Ball'), Nn("Professor's Research")]), energy: ['Darkness'] }];
+		A(decks.every(d => E.deckError(d.deck, d.energy) === null), 'three Legend of the Silver Ocean decks are legal (Lugia ex, Mega Delphox ex, Grimsley)', decks.map(d => E.deckError(d.deck, d.energy)));
+		let over = 0; const bad = [], played = new Set();
+		for (let g = 0; g < 12; g++) {
+			const config = { seed: 'silver' + g, rules: E.RULES, players: [0, 1, 2, 3].slice(0, 2 + (g % 3)).map(n => ({ name: 'P' + n, ai: true, ...decks[(n + g) % 3] })) }, S2 = E.createGame(config);
+			try {
+				for (let step = 0; step < 5000 && !S2.over; step++) {
+					const seat = S2.pending ? S2.pending.seat : S2.phase === 'setup' ? S2.players.find(p => !p.setup).seat : S2.current, banned = new Set();
+					let done = false;
+					for (let t = 0; t < 40 && !done; t++) { const a = nextAction(E.view(S2, seat), banned) || { t: 'execute', seat, commands: [null, null] }; try { if (a.t === 'trainer') played.add(card(S2.players[seat].hand[a.hand]).name); E.apply(S2, a); done = true; } catch (e) { if (!e.refused) throw e; banned.add(JSON.stringify(a)); } }
+					if (!done) { bad.push(g + ': stuck'); break; }
+				}
+				if (S2.over) over++;
+			} catch (e) { bad.push('game ' + g + ': ' + String(e.message || e).slice(0, 160)); }
+		}
+		A(over === 12 && bad.length === 0, 'twelve matches between them are played to their end by the computer, with no action refused', { over, bad: bad.slice(0, 3), played: [...played].filter(n => CARDS.find(c => c.name === n && c.set === 'C2')) }); }
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -42,6 +42,7 @@ export const BOOSTERS = Object.freeze([
 	Object.freeze({ id: '3', name: 'Deluxe Mega', dex: 384, type: 'Dragon', set: 'Deluxe Pack: Mega' }),
 	Object.freeze({ id: '4', name: 'Mega Mewtwo X', dex: 150, type: 'Psychic', set: 'Dual Fusion' }),
 	Object.freeze({ id: '5', name: 'Pikachu', dex: 25, type: 'Lightning', set: 'Dual Fusion' }),
+	Object.freeze({ id: '0', name: 'Silver Ocean', dex: 249, type: 'Water', set: 'Legend of the Silver Ocean' }),   // (C2, 2026-12: one booster, Lugia's)
 	Object.freeze({ id: '6', name: 'First Partners', dex: 151, type: 'Psychic', set: 'Special Pack: First Partners' }),
 	Object.freeze({ id: '7', name: 'Promo A', dex: 52, type: 'Colorless', set: 'Promo-A' }),
 	Object.freeze({ id: '8', name: 'Promo B', dex: 718, type: 'Fighting', set: 'Promo-B' }),

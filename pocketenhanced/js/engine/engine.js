@@ -735,6 +735,7 @@ function* runAttack(S, ctx) {
 			while (n-- > 0) { const i = f.type ? ctx.poke.energy.indexOf(f.type) : 0; if (i < 0 || !ctx.poke.energy.length) break; ed(me).push(ctx.poke.energy.splice(i, 1)[0]); gone++; }
 			log(S, { k: 'energy', msg: `${pokeName(ctx.poke)} discards ${gone} Energy.` });
 		} else if (f.k === 'draw') draw(S, me, f.n);
+		else if (f.k === 'allDraw') { for (let i = 0; i < S.players.length; i++) { const q = S.players[(ctx.seat + i) % S.players.length]; if (!q.eliminated) draw(S, q, f.n); } }   // (Sinistea: every player, its user first)
 		else if (f.k === 'discardSelfRandom') { for (let i = f.n || 1; i > 0 && ctx.poke.energy.length; i--) { const e = ctx.poke.energy.splice(S.rand.int(ctx.poke.energy.length), 1)[0]; ed(me).push(e); log(S, { k: 'energy', msg: `${pokeName(ctx.poke)} discards a ${e} Energy.` }); } }
 		else if (f.k === 'selfStatus') { if (locate(S, ctx.poke)) setStatus(S, ctx.poke, f.s, ctx.seat); }
 		else if (f.k === 'selfVulnerable') ctx.poke.fx.push({ k: 'vulnerable', n: f.n, until: { seat: ctx.seat, at: 'start' } });
@@ -813,7 +814,6 @@ function* runAttack(S, ctx) {
 		else if (f.k === 'coinStatuses') { if (f.sure || flip(S, ctx.seat, a.name)) for (const st of f.list) setStatus(S, T, st, ctx.seat); }
 		else if (f.k === 'doom') { T.fx.push({ k: 'doom', n: f.n || 0, ...(f.ko ? { ko: true } : {}), by: ctx.seat, from: a.name, until: { seat: tLoc.seat, at: 'end' } }); log(S, { k: 'status', msg: f.ko ? `At the end of ${tOwner.name}'s next turn, ${pokeName(T)} will be Knocked Out.` : `At the end of ${tOwner.name}'s next turn, ${pokeName(T)} will take ${f.n} damage.` }); }   // (ko: Jirachi's Doom Desire)
 		else if (f.k === 'movedUpStatus') { if (ctx.poke.movedUp === S.turn) setStatus(S, T, f.s, ctx.seat); }   // (Alolan Raichu)
-		else if (f.k === 'allDraw') { for (let i = 0; i < S.players.length; i++) { const q = S.players[(ctx.seat + i) % S.players.length]; if (!q.eliminated) draw(S, q, f.n); } }   // (Sinistea: every player, its user first)
 		else if (f.k === 'noPoints') { tOwner.noPoints = 1; log(S, { k: 'status', msg: `${tOwner.name} can't get any points during their next turn.` }); }   // (Machamp's Goal-Saving Chop)
 		else if (f.k === 'devolveTarget') {
 			if (T.cards.length > 1) { const got = T.cards.pop(); tOwner.hand.push(got); ctx.credit.set(T.uid, ctx.seat); log(S, { k: 'note', msg: `${a.name}: ${tOwner.name}'s ${card(got).name} devolves into ${pokeName(T)}; ${card(got).name} goes to their hand.` }); }
