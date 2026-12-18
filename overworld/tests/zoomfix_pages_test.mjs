@@ -43,7 +43,9 @@ const server = http.createServer(async (req, res) => {
 	fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
 });
 await new Promise(r => server.listen(PORT, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+// (2026-12-18: started as the 3D game's own suites start it, with WebGL drawn in software. Without these flags the CI's Chrome
+//  gives a page no WebGL at all: 3D Expedition never became ready here ("ready": false after 30 s) while its own suites passed.)
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const NOT_LOADED = [];   // (the classic build's game files, kept from loading: see below)
 try {
 	for (const [url, locks] of PAGES) {
