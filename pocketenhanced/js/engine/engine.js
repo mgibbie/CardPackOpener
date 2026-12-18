@@ -256,6 +256,7 @@ function attackDamage(S, ctx, target, base, note) {
 			{ const tr = stadiumFx('stadiumStageBoost'); if (tr && top(ctx.poke).stage === tr.stage) { d += tr.n; parts.push(`+${tr.n} ${card(S.stadium.id).name}`); } }
 			{ const ar = stadiumFx('stadiumTypeBoostEx'); if (ar && isT(ctx.poke, ar.type) && top(target).ex) { d += ar.n; parts.push(`+${ar.n} ${card(S.stadium.id).name}`); } }
 			{ const bd = passive(ctx.poke, 'buddy'); if (bd && inPlay(atkP).some(m => m !== ctx.poke && pokeName(m) === bd.name)) { d += bd.plus; parts.push(`+${bd.plus} ${top(ctx.poke).ability.name}`); } }
+			if (top(ctx.poke).stage === 0) for (const m of inPlay(atkP)) { const f = passive(m, 'basicBoost'); if (f) { d += f.n; parts.push(`+${f.n} ${top(m).ability.name}`); } }
 			for (const m of inPlay(atkP)) { const f = passive(m, 'typesBoost'); if (f && f.types.some(ty => isT(ctx.poke, ty))) { d += f.n; parts.push(`+${f.n} ${top(m).ability.name}`); } }
 			for (const m of inPlay(atkP)) { const f = passive(m, 'unownPower'); if (f && unownOn(atkP, m)) { d += f.n; parts.push(`+${f.n} ${top(m).ability.name}`); } }
 		}
@@ -273,7 +274,7 @@ function attackDamage(S, ctx, target, base, note) {
 		const ite = ctx.attack.fx.some(f => f.k === 'ignoreTargetEffects');   // Morgrem: effects on the Defending Pokémon do not change this damage
 		const red = passive(target, 'reduce'); if (red) { d -= red.n; parts.push(`-${red.n} ${top(target).ability.name}`); }
 		if (!ite) for (const f of target.fx) if (f.k === 'reduce') { d -= f.n; parts.push(`-${f.n} (guarding)`); } else if (f.k === 'vulnerable' && (f.only == null || (S.current === f.only && S.turn > f.made))) { d += f.n; parts.push(`+${f.n} (exposed)`); }
-		const cover = S.players[tLoc.seat].guard; if (cover && tLoc.seat !== ctx.seat && (!cover.type || isT(target, cover.type)) && (!cover.ub || top(target).ub) && (!cover.names || cover.names.includes(pokeName(target))) && (!cover.fromEx || top(ctx.poke).ex)) { d -= cover.n; parts.push(`-${cover.n} ${cover.from}`); }
+		const cover = S.players[tLoc.seat].guard; if (cover && tLoc.seat !== ctx.seat && (!cover.type || isT(target, cover.type)) && (!cover.ub || top(target).ub) && (!cover.names || cover.names.includes(pokeName(target))) && (!cover.basic || top(target).stage === 0) && (!cover.fromEx || top(ctx.poke).ex)) { d -= cover.n; parts.push(`-${cover.n} ${cover.from}`); }
 		if (tLoc.seat !== ctx.seat) {
 			for (const m of inPlay(S.players[tLoc.seat])) { const f = passive(m, 'unownGuard'); if (f && unownOn(S.players[tLoc.seat], m)) { d -= f.n; parts.push(`-${f.n} ${top(m).ability.name}`); } }
 			{ const ev = toolFx(target, 'toolBasicReduce'); if (ev && top(target).stage === 0) { d -= ev.n; parts.push(`-${ev.n} ${toolNm(target, 'toolBasicReduce')}`); } }
@@ -293,6 +294,7 @@ function attackDamage(S, ctx, target, base, note) {
 	if (tLoc.seat !== ctx.seat && d > 0 && poncho(S, target)) { d = 0; parts.push(`prevented by ${toolNm(target, 'toolPoncho')}`); }
 	if (tLoc.seat !== ctx.seat && d > 0 && passive(target, 'disguise') && !target.disguised) { target.disguised = true; d = 0; parts.push(`prevented by ${top(target).ability.name}`); }
 	if (passive(target, 'benchShield') && tLoc.zone === 'bench' && d > 0) { d = 0; parts.push(`prevented by ${top(target).ability.name}`); }
+	if (stadiumFx('stadiumBenchShield') && tLoc.zone === 'bench' && tLoc.seat !== ctx.seat && d > 0) { d = 0; parts.push(`prevented by ${card(S.stadium.id).name}`); }
 	if (!ite2 && (hasFx(target, 'prevent') || hasFx(target, 'preventDamage')) && tLoc.seat !== ctx.seat) { d = 0; parts.push('prevented'); }
 	if (!ite2 && tLoc.seat !== ctx.seat && d > 0) { const ps = target.fx.find(f => f.k === 'preventSmall'); if ((ps && d <= ps.n) || (hasFx(target, 'preventFromBasic') && top(ctx.poke).stage === 0)) { d = 0; parts.push('prevented'); } }
 	{ const cb = passive(target, 'coinPreventDamage'); if (cb && d > 0 && flip(S, tLoc.seat, top(target).ability.name)) { d = 0; parts.push(`prevented by ${top(target).ability.name}`); } }
@@ -318,6 +320,7 @@ function attackDamage(S, ctx, target, base, note) {
 		{ const ks = passive(target, 'koSplash'); if (ks && tLoc.zone === 'active' && target.dmg >= hpOf(target)) { log(S, { k: 'note', msg: `${top(target).ability.name}:` }); for (const m of inPlay(atkP)) if (!poncho(S, m)) { m.dmg += ks.n; m.hitBy = tLoc.seat; ctx.credit.set(m.uid, tLoc.seat); log(S, { k: 'damage', seat: tLoc.seat, msg: `${pokeName(m)} takes ${ks.n} damage.` }); } } }
 		const kc = passive(target, 'koCounter'); if (kc && tLoc.zone === 'active' && target.dmg >= hpOf(target)) { ctx.poke.dmg += kc.n; log(S, { k: 'damage', seat: tLoc.seat, msg: `${top(target).ability.name}: ${pokeName(ctx.poke)} takes ${kc.n} damage.` }); ctx.credit.set(ctx.poke.uid, tLoc.seat); }
 	}
+	{ const bomb = toolFx(target, 'toolBomb'); if (bomb && bomb.k === 'toolBomb' && d >= bomb.min && tLoc.zone === 'active' && tLoc.seat !== ctx.seat && locate(S, ctx.poke)) { ctx.poke.dmg += bomb.n; log(S, { k: 'damage', seat: tLoc.seat, msg: `${toolNm(target, 'toolBomb')}: ${pokeName(ctx.poke)} takes ${bomb.n} damage.` }); ctx.credit.set(ctx.poke.uid, tLoc.seat); } }
 	const helmet = toolFx(target, 'toolCounter');
 	if (d > 0 && helmet && helmet.k === 'toolCounter' && tLoc.zone === 'active' && tLoc.seat !== ctx.seat && locate(S, ctx.poke)) { ctx.poke.dmg += helmet.n; log(S, { k: 'damage', seat: tLoc.seat, msg: `${toolNm(target, 'toolCounter')}: ${pokeName(ctx.poke)} takes ${helmet.n} damage.` }); ctx.credit.set(ctx.poke.uid, tLoc.seat); }
 	if (d > 0) { ctx.credit.set(target.uid, ctx.seat); if (tLoc.seat !== ctx.seat) target.hitBy = ctx.seat; }
@@ -344,7 +347,8 @@ function* settle(S, credit, fallbackSeat, byAttack) {
 		{ const kb = to != null && to !== p.seat ? S.players[to].flags.koBonus : null, kl0 = locate(S, k);   // Iris: one more point for an opposing Active Pokémon her Pokémon Knocked Out with an attack
 			if (kb && byAttack && kb.names.includes(byAttack.name) && credit && credit.get(k.uid) === to && kl0 && kl0.zone === 'active') { pts += kb.n; log(S, { k: 'note', msg: `${kb.from}: ${kb.n} more point.` }); } }
 		log(S, { k: 'ko', seat: p.seat, to, zone: (locate(S, k) || {}).zone || null, idx: (locate(S, k) || {}).idx ?? null, atk: !!(byAttack && credit && credit.has(k.uid)), msg: `${p.name}'s ${pokeName(k)} is Knocked Out!` + (to != null ? ` ${who(S, to)} takes ${pts} point${pts > 1 ? 's' : ''}.` : ' No one takes points for it.') });
-		if (to != null) { S.players[to].points += pts; lastTo = to; }
+		if (to != null && S.players[to].noPoints > 0 && S.current === to) log(S, { k: 'note', msg: `${S.players[to].name} can't get points this turn: none are taken.` });
+		else if (to != null) { S.players[to].points += pts; lastTo = to; }
 		p.fallen = (p.fallen || 0) + 1;   // (Kingambit counts them)
 		if (byAttack && credit && credit.has(k.uid) && p.seat !== S.current) { p.koByAttack = true; p.koTypes = [...(p.koTypes || []), ...typesOf(k)]; }
 		{ const egg = toolFx(k, 'toolKoDraw');   // Lucky Egg: its holder Knocked Out by an opposing attack: its player draws up to that many cards in hand
@@ -510,6 +514,9 @@ function* runAttack(S, ctx) {
 		else if (f.k === 'perTargetStatus') { if (T) base += f.n * Object.keys(T.status).length; }
 		else if (f.k === 'perHandCard') base = f.per * me.hand.length;
 		else if (f.k === 'topNameMul') { const seen = me.deck.slice(0, f.n), hit = seen.filter(i => card(i).kind === 'pokemon' && card(i).name.includes(f.text)).length; base = f.per * hit; log(S, { k: 'reveal', seat: ctx.seat, msg: `${me.name} reveals ${seen.map(i => card(i).name).join(', ') || 'no cards'} from the top of their deck.` }); S.rand.shuffle(me.deck); }
+		// Legend of the Silver Ocean (C2)
+		else if (f.k === 'perOppHandTrainer') { const q = T ? S.players[locate(S, T).seat] : null, n = q ? q.hand.filter(i => card(i).kind !== 'pokemon').length : 0; base = f.per * n; if (q) log(S, { k: 'reveal', seat: ctx.seat, msg: `${me.name} looks at ${q.name}'s hand: ${n} Trainer card${n === 1 ? '' : 's'}.` }); }
+		else if (f.k === 'perSelfEnergy') base = f.per * ctx.poke.energy.filter(x => !f.type || x === f.type).length;
 		else if (f.k === 'perHandNamed') { const n = me.hand.filter(i => card(i).name === f.name).length; base = f.per * n; log(S, { k: 'reveal', seat: ctx.seat, msg: `${me.name} reveals ${n} ${f.name} in their hand.` }); }
 		else if (f.k === 'targetNameHasBonus') { if (T && pokeName(T).includes(f.text)) base += f.bonus; }
 		else if (f.k === 'selfDamagedMinus') { if (ctx.poke.dmg > 0) base = Math.max(0, base - f.n); }
@@ -804,7 +811,10 @@ function* runAttack(S, ctx) {
 			const got = tOwner.hand.splice(opts.includes(pick) ? pick : opts[0], 1)[0]; tOwner.discard.push(got); log(S, { k: 'discard', msg: `${tOwner.name} discards ${card(got).name} from their hand.` });
 		}
 		else if (f.k === 'coinStatuses') { if (f.sure || flip(S, ctx.seat, a.name)) for (const st of f.list) setStatus(S, T, st, ctx.seat); }
-		else if (f.k === 'doom') { T.fx.push({ k: 'doom', n: f.n, by: ctx.seat, from: a.name, until: { seat: tLoc.seat, at: 'end' } }); log(S, { k: 'status', msg: `At the end of ${tOwner.name}'s next turn, ${pokeName(T)} will take ${f.n} damage.` }); }
+		else if (f.k === 'doom') { T.fx.push({ k: 'doom', n: f.n || 0, ...(f.ko ? { ko: true } : {}), by: ctx.seat, from: a.name, until: { seat: tLoc.seat, at: 'end' } }); log(S, { k: 'status', msg: f.ko ? `At the end of ${tOwner.name}'s next turn, ${pokeName(T)} will be Knocked Out.` : `At the end of ${tOwner.name}'s next turn, ${pokeName(T)} will take ${f.n} damage.` }); }   // (ko: Jirachi's Doom Desire)
+		else if (f.k === 'movedUpStatus') { if (ctx.poke.movedUp === S.turn) setStatus(S, T, f.s, ctx.seat); }   // (Alolan Raichu)
+		else if (f.k === 'allDraw') { for (let i = 0; i < S.players.length; i++) { const q = S.players[(ctx.seat + i) % S.players.length]; if (!q.eliminated) draw(S, q, f.n); } }   // (Sinistea: every player, its user first)
+		else if (f.k === 'noPoints') { tOwner.noPoints = 1; log(S, { k: 'status', msg: `${tOwner.name} can't get any points during their next turn.` }); }   // (Machamp's Goal-Saving Chop)
 		else if (f.k === 'devolveTarget') {
 			if (T.cards.length > 1) { const got = T.cards.pop(); tOwner.hand.push(got); ctx.credit.set(T.uid, ctx.seat); log(S, { k: 'note', msg: `${a.name}: ${tOwner.name}'s ${card(got).name} devolves into ${pokeName(T)}; ${card(got).name} goes to their hand.` }); }
 		}
@@ -900,6 +910,7 @@ function* endTurn(S) {
 	// Pokémon Checkup: this player's Pokémon, and Pokémon whose condition this player caused (RULES.md "Checkup")
 	delete p.flags.will;
 	for (const q of S.players) if (q.seat !== p.seat) for (const k of inPlay(q)) { const t = toolFx(k, 'toolBarrier'); if (t && t.k === 'toolBarrier') dropTool(S, k, 'the end of the turn', 'toolBarrier'); }
+	for (const q of S.players) if (q.seat !== p.seat) for (const k of inPlay(q)) { const t = toolFx(k, 'toolBomb'); if (t && t.k === 'toolBomb') dropTool(S, k, 'the end of the turn', 'toolBomb'); }
 	for (const q of S.players) for (const k of inPlay(q)) { const t = toolFx(k, 'toolBerry'); if (t && t.k === 'toolBerry' && k.dmg > 0 && hpOf(k) - k.dmg <= hpOf(k) / 2 && !blockHeal(S)) { const h = hl(S, t.n, k.dmg); k.dmg -= h; log(S, { k: 'heal', msg: `${toolNm(k, 'toolBerry')}: ${q.name}'s ${pokeName(k)} heals ${h} damage.` }); dropTool(S, k, null, 'toolBerry'); } }
 	for (const k of actives(p)) {   // "at the end of your turn, if ... is in the Active Spot, heal"
 		const ab = passive(k, 'endTurnHeal'), tf = toolFx(k, 'toolEndHeal');
@@ -944,7 +955,7 @@ function* endTurn(S) {
 		if (st.asleep && (q.seat === p.seat || st.asleep.by === p.seat)) { if (Array.from({ length: st.asleep.coins || 1 }, () => flip(S, q.seat, `${pokeName(k)} is Asleep`)).every(Boolean)) { delete st.asleep; log(S, { k: 'status', msg: `${pokeName(k)} wakes up.` }); } }
 		if (st.paralyzed && q.seat === p.seat && st.paralyzed.turn !== S.turn) { delete st.paralyzed; log(S, { k: 'status', msg: `${pokeName(k)} is no longer Paralyzed.` }); }
 		if (q.seat === p.seat && p.spots && p.spots.length) { const l2 = locate(S, k); for (const sp of p.spots) if (l2 && l2.zone === sp.zone && l2.idx === sp.idx && !poncho(S, k)) { if (sp.ko) k.dmg = Math.max(k.dmg, hpOf(k)); else k.dmg += sp.n; k.hitBy = sp.by; credit.set(k.uid, sp.by); log(S, { k: 'damage', seat: sp.by, msg: sp.ko ? `${sp.from}: ${q.name}'s ${pokeName(k)} is Knocked Out.` : `${sp.from} does ${sp.n} damage to ${q.name}'s ${pokeName(k)}.` }); } }
-		if (q.seat === p.seat) for (const f of k.fx) if (f.k === 'doom' && !(f.until && f.until.skip)) { k.dmg += f.n; k.hitBy = f.by; credit.set(k.uid, f.by); log(S, { k: 'damage', seat: f.by, msg: `${f.from} does ${f.n} damage to ${q.name}'s ${pokeName(k)}.` }); }
+		if (q.seat === p.seat) for (const f of k.fx) if (f.k === 'doom' && !(f.until && f.until.skip)) { k.dmg = f.ko ? Math.max(k.dmg, hpOf(k)) : k.dmg + f.n; k.hitBy = f.by; credit.set(k.uid, f.by); log(S, { k: 'damage', seat: f.by, msg: `${f.from} does ${f.n} damage to ${q.name}'s ${pokeName(k)}.` }); }
 		if (q.seat === p.seat) k.fx = k.fx.filter(f => { if (!(f.until && f.until.seat === p.seat && f.until.at === 'end')) return true; if (f.until.skip) { f.until.skip--; return true; } return false; });   // (skip: it lasts through this player's NEXT turn)
 	}
 	if (p.spots) p.spots = null;
@@ -952,6 +963,7 @@ function* endTurn(S) {
 	if (S.over) return;
 	if (p.noSupporter > 0) p.noSupporter--;
 	if (p.noItems > 0) p.noItems--;
+	if (p.noPoints > 0) p.noPoints--;
 	if (p.noTrainers > 0) p.noTrainers--;
 	if (p.noEvolve > 0) p.noEvolve--;
 	p.lastTurnPts = p.points - (p.ptsAtStart != null ? p.ptsAtStart : p.points);
@@ -1288,7 +1300,7 @@ const HANDLERS = {
 		else if (f.k === 'attachDiscard' && f.ub) { if (!opponents(S, p.seat).some(q => q.points > 0)) no('no opponent has gotten a point yet'); k = ownAt(S, p, x.at); if (!top(k).ub) no('choose one of your Ultra Beasts'); }
 		else if (f.k === 'revealHand' || f.k === 'redCard') { opp = S.players[x.opp]; if (!opp || opp.seat === p.seat || opp.eliminated) no('choose an opponent'); }
 		else if (f.k === 'basicToHand' && p.hand.length - 1 >= LIMITS.maxHand) no('your hand is full');
-		else if (c.kind === 'tool') { k = ownAt(S, p, x.at); if (k.tool && !(passive(k, 'dualTools') && !k.tool2)) no(`${pokeName(k)} already has ${k.tool2 ? '2 Pokémon Tools' : 'a Pokémon Tool'}`); }
+		else if (c.kind === 'tool') { const seal = S.players.flatMap(q => inPlay(q)).find(m => passive(m, 'noToolsAll')); if (seal) no(`${top(seal).ability.name}: no player can attach a Pokémon Tool from their hand`); k = ownAt(S, p, x.at); if (k.tool && !(passive(k, 'dualTools') && !k.tool2)) no(`${pokeName(k)} already has ${k.tool2 ? '2 Pokémon Tools' : 'a Pokémon Tool'}`); }
 		else if (c.kind === 'stadium') { if (opponents(S, p.seat).some(q => actives(q).some(m => passive(m, 'blockStadiums')))) no("an opposing Pokémon's Ability stops you playing Stadium cards"); if (S.stadium && card(S.stadium.id).name === c.name) no('that Stadium is already in play'); if (p.flags.stadium) no('you have already played a Stadium this turn'); }
 		else if (f.k === 'healActiveReturn') { k = ownAt(S, p, x.at); if (x.at.zone !== 'active') no('choose one of your Pokémon in an Active slot'); if (!k.dmg) no('that Pokémon has no damage'); }
 		else if (f.k === 'healForEnergy') { k = ownAt(S, p, x.at); if (!isT(k, f.type) || k.energy.filter(en => en === f.type).length < f.need) no(`choose one of your ${f.type} Pokémon with ${f.need} or more ${f.type} Energy`); if (!k.dmg) no('that Pokémon has no damage'); }
@@ -1299,7 +1311,7 @@ const HANDLERS = {
 			if (!p.deck.some(i => card(i).kind === 'pokemon')) no('there is no Pokémon in your deck');
 		}
 		else if (f.k === 'pullDamaged') { if (f.need && !hasNamed(p, f.need)) no(`you need ${f.need.join(' or ')} in play`); k = oppAt(S, p, x.target, 'active'); const b = S.players[x.target.seat].bench[x.bench]; if (!b || (!f.any && !b.dmg)) no(f.any ? "choose one of that player's Benched Pokémon" : "choose one of that player's Benched Pokémon that has damage on it"); }
-		else if (f.k === 'attachDiscard' && !f.ub) k = named();
+		else if (f.k === 'attachDiscard' && !f.ub) { k = named(); if (f.active && x.at.zone !== 'active') no(`choose your ${f.names.join(' or ')} in an Active slot`); if (f.active && !ed(p).includes(f.type)) no(`there is no ${f.type} Energy in your discard pile`); }
 		else if (f.k === 'moveEnergyAny') { k = ownAt(S, p, x.at); if (x.at.zone !== 'active') no('choose one of your Pokémon in an Active slot'); const b = p.bench[x.bench]; if (!b || !b.energy.length) no('choose one of your Benched Pokémon with Energy'); }
 		else if (f.k === 'shuffleInDraw') { if (p.hand.length - 1 < f.n) no(`you need ${f.n} other cards in your hand`); }
 		else if (f.k === 'mars') { opp = S.players[x.opp]; if (!opp || opp.seat === p.seat || opp.eliminated) no('choose an opponent'); }
@@ -1318,6 +1330,7 @@ const HANDLERS = {
 		else if (f.k === 'flipDiscardEnergy') { const q = S.players[x.target.seat]; let h = 0; while (flip(S, p.seat, c.name)) h++; let gone = 0; for (let i = 0; i < h && k.energy.length; i++) { ed(q).push(k.energy.splice(S.rand.int(k.energy.length), 1)[0]); gone++; } log(S, { k: 'energy', msg: `${q.name}'s ${pokeName(k)} loses ${gone} Energy.` }); }
 		else if (f.k === 'iono') { for (const seat of S.order) { const q = S.players[seat]; if (q.eliminated) continue; const n = q.hand.length; q.deck.push(...q.hand); q.hand = []; S.rand.shuffle(q.deck); draw(S, q, n, true); } log(S, { k: 'note', msg: 'Every player shuffles their hand into their deck and draws as many cards.' }); }
 		else if (f.k === 'flipAttach') { let h = 0; while (flip(S, p.seat, c.name)) h++; for (let i = 0; i < h; i++) yield* attachFromZone(S, p, k, f.type, c.name); if (!h) log(S, { k: 'note', msg: 'No Energy is attached.' }); }
+		else if (f.k === 'boost' && f.coin && !flip(S, p.seat, c.name)) log(S, { k: 'note', msg: `${c.name}: tails. Nothing happens.` });   // (Grimsley)
 		else if (f.k === 'boost') (p.flags.boost = p.flags.boost || []).push({ n: f.n, names: f.names, from: c.name, ex: !!f.ex, any: !!f.any, ...(f.cardType ? { cardType: f.cardType } : {}) });
 		else if (f.k === 'healNamedCure') { const h = hl(S, f.n, k.dmg); k.dmg -= h; let cured = false; for (const st of ['asleep', 'paralyzed', 'confused']) if (k.status[st]) { delete k.status[st]; cured = true; } log(S, { k: 'heal', msg: `${pokeName(k)} heals ${h} damage${cured ? ' and recovers' : ''}.` }); }
 		else if (f.k === 'healActiveReturn') { const h = hl(S, f.n, k.dmg); k.dmg -= h; log(S, { k: 'heal', msg: `${pokeName(k)} heals ${h} damage.` }); if (h && flip(S, p.seat, c.name)) { const i = p.discard.lastIndexOf(id); if (i >= 0) { p.discard.splice(i, 1); p.hand.push(id); log(S, { k: 'note', msg: `${c.name} returns to ${p.name}'s hand.` }); } } }
@@ -1359,7 +1372,7 @@ const HANDLERS = {
 		}
 		else if (f.k === 'attachZoneEachNamed') { let any = false; for (const m of inPlay(p)) if (f.names.includes(pokeName(m))) { any = true; yield* attachFromZone(S, p, m, f.type, c.name); } if (!any) log(S, { k: 'note', msg: `${p.name} has no ${f.names.join(' or ')} in play.` }); }
 		else if (f.k === 'copycat') { p.deck.push(...p.hand); p.hand = []; S.rand.shuffle(p.deck); log(S, { k: 'note', msg: `${p.name} shuffles their hand into their deck.` }); draw(S, p, opp.hand.length); }
-		else if (f.k === 'smallBasicsToHand') { const got = []; for (let i = 0; i < f.n && p.hand.length + got.length < LIMITS.maxHand; i++) { const idxs = p.deck.map((d, n) => (card(d).kind === 'pokemon' && card(d).stage === 0 && card(d).hp <= f.hp ? n : -1)).filter(n => n >= 0); if (!idxs.length) break; got.push(p.deck.splice(S.rand.pick(idxs), 1)[0]); } p.hand.push(...got); S.rand.shuffle(p.deck); log(S, { k: 'draw', seat: p.seat, msg: `${p.name} puts ${got.length} Basic Pokémon from their deck into their hand.`, privateTo: p.seat, privateMsg: `You put ${got.map(i => card(i).name).join(' and ') || 'nothing'} into your hand.` }); }
+		else if (f.k === 'smallBasicsToHand') { const got = []; for (let i = 0; i < f.n && p.hand.length + got.length < LIMITS.maxHand; i++) { const idxs = p.deck.map((d, n) => (card(d).kind === 'pokemon' && card(d).stage === 0 && card(d).hp <= f.hp && (!f.type || card(d).cardType === f.type || card(d).cardType2 === f.type) ? n : -1)).filter(n => n >= 0); if (!idxs.length) break; got.push(p.deck.splice(S.rand.pick(idxs), 1)[0]); } p.hand.push(...got); S.rand.shuffle(p.deck); log(S, { k: 'draw', seat: p.seat, msg: `${p.name} puts ${got.length} Basic Pokémon from their deck into their hand.`, privateTo: p.seat, privateMsg: `You put ${got.map(i => card(i).name).join(' and ') || 'nothing'} into your hand.` }); }
 		else if (f.k === 'will') { p.flags.will = true; log(S, { k: 'note', msg: `The next coin ${p.name} flips this turn will be heads.` }); }
 		else if (f.k === 'moveEnergyTypes') { const b = p.bench[x.bench]; b.energy.splice(b.energy.indexOf(x.type), 1); k.energy.push(x.type); log(S, { k: 'energy', seat: p.seat, msg: `A ${x.type} Energy moves from ${pokeName(b)} to ${pokeName(k)}.` }); }
 		else if (f.k === 'discardOppEnergy') { const q = S.players[x.target.seat]; k.energy.splice(k.energy.indexOf(f.type), 1); ed(q).push(f.type); log(S, { k: 'energy', msg: `${q.name}'s ${pokeName(k)} loses a ${f.type} Energy.` }); }
@@ -1479,7 +1492,7 @@ const HANDLERS = {
 		else if (f.k === 'healWithEnergy') { let any = false; for (const m of inPlay(p)) if (m.energy.includes(f.type) && m.dmg) { const h = hl(S, f.n, m.dmg); m.dmg -= h; any = true; log(S, { k: 'heal', msg: `${pokeName(m)} heals ${h} damage.` }); } if (!any) log(S, { k: 'note', msg: 'Nothing is healed.' }); }
 		else if (f.k === 'basicFromDiscard') { const idxs = p.discard.map((i, n) => (card(i).kind === 'pokemon' && card(i).stage === 0 && (!f.type || card(i).cardType === f.type) ? n : -1)).filter(n => n >= 0); if (idxs.length) { const got = p.discard.splice(S.rand.pick(idxs), 1)[0]; p.hand.push(got); log(S, { k: 'draw', seat: p.seat, msg: `${p.name} puts ${card(got).name} from their discard pile into their hand.` }); } else log(S, { k: 'note', msg: 'There is no Basic Pokémon in the discard pile.' }); }
 		else if (f.k === 'costLess') { (p.flags.costLess = p.flags.costLess || []).push({ n: f.n, names: f.names }); log(S, { k: 'status', msg: `This turn, attacks used by ${p.name}'s ${f.names.join(', ')} cost ${f.n} less Colorless Energy.` }); }
-		else if (f.k === 'guard') { p.guard = { n: f.n, from: c.name, type: f.type || null, ub: !!f.ub, names: f.names || null, ...(f.fromEx ? { fromEx: true } : {}) }; log(S, { k: 'status', msg: `Until ${p.name}'s next turn, their Pokémon take -${f.n} damage from opposing attacks.` }); }
+		else if (f.k === 'guard') { p.guard = { n: f.n, from: c.name, type: f.type || null, ub: !!f.ub, names: f.names || null, ...(f.basic ? { basic: true } : {}), ...(f.fromEx ? { fromEx: true } : {}) }; log(S, { k: 'status', msg: `Until ${p.name}'s next turn, their Pokémon take -${f.n} damage from opposing attacks.` }); }
 		else if (f.k === 'fluteBench') { const got = opp.discard.splice(x.pick, 1)[0]; opp.bench[opp.bench.indexOf(null)] = makePoke(S, got); log(S, { k: 'play', seat: opp.seat, msg: `${card(got).name} goes from ${opp.name}'s discard pile onto their Bench.` }); }
 		else if (f.k === 'slab') {
 			const t0 = p.deck[0], tc = t0 != null ? card(t0) : null;
@@ -1527,7 +1540,9 @@ const HANDLERS = {
 		if (k.abilityUsed === S.turn && !f.repeat) no(`${ab.name} has already been used this turn`);
 		if (f.active && a.at.zone !== 'active') no(`${pokeName(k)} must be in an Active slot`);
 		let t = null;
-		if (f.k === 'ping') { if (f.need && !hasNamed(p, f.need)) no(`${ab.name} needs ${f.need.join(' or ')} in play`); t = oppAt(S, p, x.target, f.zone || 'any'); }
+		if (f.k === 'pingDamagedAll') { if (!opponents(S, p.seat).some(q => inPlay(q).some(m => m.dmg > 0))) no('no opposing Pokémon has damage on it'); }
+		else if (f.k === 'abilityDraw') { if (!p.deck.length) no('your deck is empty'); if (p.hand.length >= LIMITS.maxHand) no('your hand is full'); }
+		else if (f.k === 'ping') { if (f.need && !hasNamed(p, f.need)) no(`${ab.name} needs ${f.need.join(' or ')} in play`); t = oppAt(S, p, x.target, f.zone || 'any'); }
 		else if (f.k === 'attachZoneAnyType') { t = ownAt(S, p, x.at); if (!isT(t, f.type)) no(`choose one of your ${f.type} Pokémon`); }
 		else if (f.k === 'peekAny') { if (!S.players[x.seat] || S.players[x.seat].eliminated) no('choose a player'); }
 		else if (f.k === 'coinSleep' || f.k === 'poisonActive' || f.k === 'coinPoison') t = oppAt(S, p, x.target, 'active');
@@ -1566,6 +1581,9 @@ const HANDLERS = {
 		const credit = new Map();
 		if (f.k === 'healAll') { for (const m of inPlay(p)) { const h = !f.type || isT(m, f.type) ? hl(S, f.n, m.dmg) : 0; if (h) { m.dmg -= h; log(S, { k: 'heal', msg: `${pokeName(m)} heals ${h} damage.` }); } } }
 		else if (f.k === 'portrait') { const q = S.players[x.opp], idxs = q.hand.map((d, n) => (card(d).kind === 'supporter' ? n : -1)).filter(n => n >= 0); if (!idxs.length) log(S, { k: 'note', msg: `${q.name} has no Supporter card in hand.` }); else { const got = q.hand[S.rand.pick(idxs)]; p.flags.penny = got; p.flags.pennyBy = ab.name; log(S, { k: 'reveal', seat: p.seat, msg: `${p.name} looks at a random Supporter card in ${q.name}'s hand.`, privateTo: p.seat, privateMsg: `It is ${card(got).name}. You may use its effect this turn.` }); } }
+		else if (f.k === 'pingDamagedAll') { for (const q of opponents(S, p.seat)) for (const m of inPlay(q)) { if (!(m.dmg > 0)) continue; const ml = locate(S, m); if (poncho(S, m) || (stadiumFx('stadiumBenchShield') && ml && ml.zone === 'bench')) { log(S, { k: 'note', msg: `The damage to ${q.name}'s ${pokeName(m)} is prevented.` }); continue; } m.dmg += f.n; credit.set(m.uid, p.seat); log(S, { k: 'damage', msg: `${ab.name} does ${f.n} damage to ${q.name}'s ${pokeName(m)}.` }); } }   // (Venomoth)
+		else if (f.k === 'abilityDraw') draw(S, p, f.n);   // (Pidgeot)
+		else if (f.k === 'ping' && stadiumFx('stadiumBenchShield') && x.target && x.target.zone === 'bench') log(S, { k: 'note', msg: `${card(S.stadium.id).name} prevents the damage to ${pokeName(t)}.` });   // (Sunken Temple: an Ability too)
 		else if (f.k === 'ping' && poncho(S, t)) log(S, { k: 'note', msg: `${toolNm(t, 'toolPoncho')} prevents the damage to ${pokeName(t)}.` });
 		else if (f.k === 'ping') { t.dmg += f.n; credit.set(t.uid, p.seat); log(S, { k: 'damage', msg: `${ab.name} does ${f.n} damage to ${label(S, x.target)}.` }); }
 		else if (f.k === 'attachZoneSelf') yield* attachFromZone(S, p, k, f.type, ab.name);

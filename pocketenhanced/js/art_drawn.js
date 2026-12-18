@@ -23,6 +23,9 @@ const balloon = (x, y, r, f) => E(x, y, r, r * 1.15, f) + P(`M${x - 1.2} ${y + r
 const capsule = (a, b, mark) => `<g transform="rotate(-35 16 16)">` + R(5, 11, 22, 10, 5, a) + P('M16 11h6a5 5 0 0 1 0 10h-6z', b) + L('M16 11v10') + `</g>` + mark;
 
 export const DRAWN_ITEMS = Object.freeze({
+	// ---- Legend of the Silver Ocean (C2) ----
+	'Silver Feather': P('M8 26c1-9 6-17 16-20-1 9-6 16-16 20z', '#dfe6f2') + L('M8 26c5-6 10-13 16-20M13 21l5-1M15 17l5-2M18 13l4-2', '#8a93a8', 1.1) + shine(19, 10, 1.4),
+	'Giant Bomb': C(15, 19, 9, '#3a3f52') + R(12.5, 7, 5, 4, 1, '#6b7280') + L('M15 7c0-4 4-5 7-3', '#c9a070', 1.6) + P('M22 2l1.2 2.2 2.4.3-1.8 1.6.5 2.4-2.3-1.2-2.1 1.2.4-2.4-1.7-1.6 2.3-.3z', '#ffd43b', O, .8) + shine(11.5, 15.5, 2),
 	// ---- Fossils: a rock, and what is in it ----
 	'Armor Fossil': rock('#b9a58a') + P('M10 12h12l-1 9c-3 3-7 3-10 0z', '#5f6672') + L('M13 15h6M13 18h6', '#c9d0d8', 1.2),
 	'Cover Fossil': rock('#b9a58a') + P('M9 20c0-6 3-9 7-9s7 3 7 9z', '#4f7fa6') + L('M12 20c0-4 2-6 4-6s4 2 4 6M16 11v9', '#cfe3f1', 1.1),
@@ -89,6 +92,8 @@ const F = (d, f) => `<path d="${d}" fill="${f}"/>`;
 const tree = (x, y, s, f = '#2f8f46') => F(`M${x} ${y - 9 * s}l${4 * s} ${6 * s}h-${2 * s}l${3 * s} ${4 * s}h-${10 * s}l${3 * s}-${4 * s}h-${2 * s}z`, f) + `<rect x="${x - .7 * s}" y="${y + s}" width="${1.4 * s}" height="${3 * s}" fill="#7a4f2a"/>`;
 const cloud = (x, y, s = 1) => `<g fill="#fff" opacity=".9"><ellipse cx="${x}" cy="${y}" rx="${5 * s}" ry="${2 * s}"/><ellipse cx="${x - 2 * s}" cy="${y - 1.4 * s}" rx="${2.4 * s}" ry="${1.8 * s}"/><ellipse cx="${x + 1.6 * s}" cy="${y - 1.8 * s}" rx="${2.8 * s}" ry="${2.2 * s}"/></g>`;
 export const DRAWN_SCENES = Object.freeze({
+	// (Legend of the Silver Ocean: a temple under the sea)
+	'Sunken Temple': sky('#0f4c75', '#1b6ca8') + F('M0 25h48v7H0z', '#c9b98a') + F('M12 12h24v3H12z', '#9fb4c4') + F('M10 10l14-6 14 6z', '#b7c9d6') + F('M14 15h3v10h-3zM20 15h3v10h-3zM26 15h3v10h-3zM32 15h3v10h-3z', '#d6e2ea') + F('M11 24h26v2H11z', '#9fb4c4') + `<g fill="#bfeaf7" opacity=".75"><circle cx="6" cy="8" r="1.2"/><circle cx="8" cy="14" r=".8"/><circle cx="42" cy="6" r="1"/><circle cx="40" cy="17" r=".7"/></g>` + F('M3 25c1-4 2-6 1-9 2 3 2 6 1 9zM44 25c-1-4 0-7 1-10 1 4 1 7 0 10z', '#2f8f46'),
 	'Abandoned Station': sky('#3a4660', '#8b93a6') + F('M0 20h48v12H0z', '#55596a') + F('M4 8h40v12H4z', '#70788c') + F('M2 6h44v3H2z', '#3a3f52') + F('M9 12h6v8H9zM21 12h6v8h-6zM33 12h6v8h-6z', '#262a38') + F('M0 26h48v1.2H0zM0 29h48v1.2H0z', '#2a2d3d') + F('M6 25h2v6H6zM16 25h2v6h-2zM26 25h2v6h-2zM36 25h2v6h-2z', '#7a5a3a') + F('M22 4h4v3h-4z', '#c9b458'),
 	Arcade: sky('#2a1f5c', '#7a3fb0') + F('M0 23h48v9H0z', '#3b2f7a') + F('M6 9h10v15H6zM19 7h10v17H19zM32 9h10v15H32z', '#20264a') + F('M7.5 11h7v5h-7z', '#7ef0ff') + F('M20.5 9h7v6h-7z', '#ffd43b') + F('M33.5 11h7v5h-7z', '#ff7ad1') + F('M9 18h4v1.5H9zM22 17h4v1.5h-4zM35 18h4v1.5h-4z', '#e5484d') + `<g fill="#fff"><circle cx="4" cy="4" r=".7"/><circle cx="17" cy="3" r=".7"/><circle cx="31" cy="4" r=".7"/><circle cx="45" cy="5" r=".7"/></g>`,
 	'Area Zero': sky('#7fb6e8', '#e9f6ff') + F('M0 14l8-6 6 5 7-8 8 9 7-5 12 7v16H0z', '#7f9a8a') + F('M0 20c8-4 16 2 24-1s16-3 24 1v12H0z', '#5fae6a') + F('M18 22c3-1 9-1 12 0l-2 10h-8z', '#7fd6f4') + `<g fill="#fff" opacity=".85"><path d="M12 22l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M36 19l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"/><path d="M27 12l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z"/></g>` + cloud(9, 6, .8),
@@ -112,6 +117,10 @@ export const DRAWN_SCENES = Object.freeze({
 //   scarf tie chain stripe vest bag gloves (clothes), camera balls (in the hands)
 const SK = { l: '#f8d0a8', m: '#e0a878', d: '#9a6238' };
 const FIG = {
+	// (Legend of the Silver Ocean (C2): figures of our own under the cards' names)
+	Canari: ['short', '#f2d24a', SK.l, '#f2c230', '#3a3f52', 'headphones:#3a3f52 stripe:#2a2d3d'],
+	Grimsley: ['short', '#2a2d3d', SK.l, '#2a2d3d', '#33405c', 'scarf:#f2c230 streak:#f4f4f4'],
+	'Young Expeditioner': ['short', '#5a3a1a', SK.l, '#8fb7a0', '#7a6a4a', 'hat:#d9c48a bag:#5a4a3a shorts scarf:#3f7fd6'],
 	Acerola: ['bob', '#8a5fd0', SK.l, '#4b4f8f', '#4b4f8f', 'dress clip:#f2c230 stripe:#8a8fd0'],
 	Adaman: ['pony', '#3b5fa8', SK.l, '#2fa7a0', '#33405c', 'band:#f2c230 scarf:#f4f4f4'],
 	Arven: ['long', '#c9a070', SK.l, '#f2f0e8', '#3a3f52', 'streak:#6b4a2a vest:#c96a2a bag:#e8c070'],

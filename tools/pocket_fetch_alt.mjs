@@ -4,14 +4,17 @@
 //     Abilities and rules text. Its flavour text, illustrator credits and card images are NOT taken.
 //   - the open dataset pokemon-tcg-pocket-database (github.com/flibustier, MIT): rarity, booster packs, and the same stats.
 // A card whose HP, Stage, Retreat Cost, Weakness or name differ between the two is reported and the run fails: nothing is guessed.
-//   node tools/pocket_fetch_alt.mjs <setId> <out.json> [--allow-mismatch]
+//   node tools/pocket_fetch_alt.mjs <setId> <out.json> [--allow-mismatch] [--no-stats]
+// --no-stats: for a set so new that the dataset has its card list (names, rarity, packs) but not yet its stats. Those three are
+// still taken from the dataset and the names still checked; the stats are then the card page's alone, and MUST be checked against
+// another source before the file is used: tools/pocket_check_serebii.mjs does that (Legend of the Silver Ocean, C2, 2026-12-18).
 import fs from 'fs';
-const [setId, out] = process.argv.slice(2), ALLOW = process.argv.includes('--allow-mismatch');
+const [setId, out] = process.argv.slice(2), ALLOW = process.argv.includes('--allow-mismatch'), NO_STATS = process.argv.includes('--no-stats');
 if (!setId || !out) { console.error('usage: node tools/pocket_fetch_alt.mjs <setId> <out.json>'); process.exit(2); }
 const UA = { 'user-agent': 'generic-client' };
 const get = async (u, json) => { for (let i = 0; i < 4; i++) { try { const r = await fetch(u, { headers: UA }); if (r.ok) return json ? await r.json() : await r.text(); } catch (e) { /* retry */ } await new Promise(r => setTimeout(r, 900)); } throw new Error('failed ' + u); };
 const DB = 'https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/';
-const [html, extra, sets, pulls] = await Promise.all([get(`https://pocket.limitlesstcg.com/cards/${setId}?display=full`), get(DB + 'cards.extra.json', true), get(DB + 'sets.json', true), get(DB + 'pullRates.json', true)]);
+const [html, extra, sets, pulls, listed] = await Promise.all([get(`https://pocket.limitlesstcg.com/cards/${setId}?display=full`), get(DB + 'cards.extra.json', true), get(DB + 'sets.json', true), get(DB + 'pullRates.json', true), NO_STATS ? get(DB + 'cards.json', true) : []]);
 // a set whose packs hold foil versions of its diamond cards (the Deluxe Packs): the dataset's pull rates list them (CF, UF, RF),
 // and the foil printing is the card's second image variant
 // Disagreements looked into and settled for the card page (each checked on a third source, Serebii's page for the card).
@@ -20,6 +23,9 @@ const DS = setId.replace(/^P-/, 'PROMO-');   // (the dataset's code for a promo 
 const FOILS = JSON.stringify(pulls[DS] || {}).includes('"CF"');
 const meta = Object.values(sets).flat().find(s => s.code === DS); if (!meta) throw new Error(`the dataset has no set ${setId}`);
 const stats = new Map(extra.filter(c => c.set === DS).map(c => [c.number, c]));
+// (--no-stats: a card the dataset lists but has no stats for yet: its name, rarity and packs only)
+const unchecked = [];
+if (NO_STATS) for (const c of listed.filter(c => c.set === DS)) if (!stats.has(c.number)) { stats.set(c.number, { ...c, listOnly: true }); unchecked.push(c.number); }
 
 const TYPE = { G: 'Grass', R: 'Fire', W: 'Water', L: 'Lightning', P: 'Psychic', F: 'Fighting', D: 'Darkness', M: 'Metal', C: 'Colorless', N: 'Dragon' };
 const RARITY = { C: 'One Diamond', U: 'Two Diamond', R: 'Three Diamond', RR: 'Four Diamond', AR: 'One Star', SR: 'Two Star', SAR: 'Two Star', IM: 'Three Star', UR: 'Crown', S: 'One Shiny', SSR: 'Two Shiny' };
@@ -74,7 +80,7 @@ for (const b of html.split('<div class="card-page-main">').slice(1)) {
 		if (el && el !== c.types[0]) differs.push(`type ${el} vs ${c.types[0]}`);
 		if (stg && stg !== c.stage) differs.push(`stage ${stg} vs ${c.stage}`);
 		if (st.retreatCost != null && st.retreatCost !== c.retreat) differs.push(`Retreat Cost ${st.retreatCost} vs ${c.retreat}`);
-		if ((st.weakness || null) !== (wk && wk !== 'none' ? wk.toLowerCase() : null)) differs.push(`Weakness ${st.weakness} vs ${wk}`);
+		if (!st.listOnly && (st.weakness || null) !== (wk && wk !== 'none' ? wk.toLowerCase() : null)) differs.push(`Weakness ${st.weakness} vs ${wk}`);
 		if (SETTLED[id] && SETTLED[id].differs === differs.join(', ')) { differs.length = 0; if (SETTLED[id].hp) c.hp = SETTLED[id].hp; }
 		if (differs.length) problems.push(`${id} ${name}: the sources differ: ${differs.join(', ')}`);
 	} else {
@@ -93,4 +99,5 @@ if (problems.length && !ALLOW) { console.error(`${problems.length} problem(s): n
 cards.sort((a, b) => +a.localId - +b.localId);
 fs.writeFileSync(out, JSON.stringify({ note: `Card data for ${meta.name.en} (${setId}), which TCGdex does not have. Rules text and stats as shown by the Limitless TCG Pocket card database (pocket.limitlesstcg.com); rarity and booster packs from the open dataset pokemon-tcg-pocket-database (MIT). No flavour text, illustrator or image is taken. Kept as fetched: this is the ORIGINAL printed card data and is never edited. tools/gen_pocket_cards.mjs builds the game data from it.`, fetched: new Date().toISOString().slice(0, 10), set: { id: setId, name: meta.name.en, releaseDate: meta.releaseDate || null, boosters: (meta.packs || []).map(n => ({ name: n })), pullRates: pulls[DS] || null }, cards }, null, '\t') + '\n');
 const by = {}; for (const c of cards) by[c.category + '/' + c.rarity] = (by[c.category + '/' + c.rarity] || 0) + 1;
+if (unchecked.length) console.log(`NOT YET CHECKED against a second source: the stats of ${unchecked.length} cards (the dataset lists them without stats). Run tools/pocket_check_serebii.mjs on the file.`);
 console.log(meta.name.en, meta.releaseDate, cards.length, 'written', JSON.stringify(by), 'packs', JSON.stringify(meta.packs || []), problems.length ? `(${problems.length} problems allowed)` : '');

@@ -26,7 +26,7 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check'), SURVEY = process.argv.includes('--survey'), gaps = [];
 // the sets, in release order: Genetic Apex (with the Promo-A starter Trainers), Mythical Island, Space-Time Smackdown, Triumphant Light, Shining Revelry, Celestial Guardians, Extradimensional Crisis, Eevee Grove, Wisdom of Sea and Sky, Secluded Springs, Deluxe Pack ex (from the second source: tools/pocket_fetch_alt.mjs), Mega Rising, Crimson Blaze, Fantastical Parade, Paldean Wonders
-const SOURCES = ['tcgdex_a1.json', 'tcgdex_a1a.json', 'tcgdex_a2.json', 'tcgdex_a2a.json', 'tcgdex_a2b.json', 'tcgdex_a3.json', 'tcgdex_a3a.json', 'tcgdex_a3b.json', 'tcgdex_a4.json', 'tcgdex_a4a.json', 'alt_a4b.json', 'tcgdex_b1.json', 'tcgdex_b1a.json', 'tcgdex_b2.json', 'tcgdex_b2a.json', 'alt_b2b.json', 'alt_b3.json', 'alt_b3a.json', 'alt_b3b.json', 'alt_b4.json', 'alt_b4a.json', 'alt_b4b.json', 'alt_c1.json', 'alt_sp1.json', 'alt_pa.json', 'alt_pb.json', 'alt_pc.json'];
+const SOURCES = ['tcgdex_a1.json', 'tcgdex_a1a.json', 'tcgdex_a2.json', 'tcgdex_a2a.json', 'tcgdex_a2b.json', 'tcgdex_a3.json', 'tcgdex_a3a.json', 'tcgdex_a3b.json', 'tcgdex_a4.json', 'tcgdex_a4a.json', 'alt_a4b.json', 'tcgdex_b1.json', 'tcgdex_b1a.json', 'tcgdex_b2.json', 'tcgdex_b2a.json', 'alt_b2b.json', 'alt_b3.json', 'alt_b3a.json', 'alt_b3b.json', 'alt_b4.json', 'alt_b4a.json', 'alt_b4b.json', 'alt_c1.json', 'alt_sp1.json', 'alt_pa.json', 'alt_pb.json', 'alt_pc.json', 'alt_c2.json'];
 const SRC = (seen => SOURCES.flatMap(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'pocketenhanced/data/source', f), 'utf8')).cards).filter(c => !seen.has(c.id) && seen.add(c.id)))(new Set());   // (a card two files hold, as the first seven Promo-A cards are, is read from the first)
 const setOf = id => id.slice(0, id.lastIndexOf('-'));
 // Two gaps in some records, filled from the record itself or from the card's other printings (never from outside the source):
@@ -243,6 +243,12 @@ const ATTACK_TYPE = {
 	'Secret Guidance': ['Psychic', J, "Mew's own"], 'Psyburn': ['Psychic', N], 'Brainwave': ['Psychic', J, 'the mind'], 'Dust Gathering': ['Psychic', J, "Cosmog's own"], 'Wings of the Moone': ['Ghost', J, 'Moongeist Beam'], 'Elbow Strike': ['Fighting', J, 'a strike'], 'Paw Shake Punch': ['Fighting', J, 'a punch'],
 	'Severe Gas': ['Poison', J, 'gas'], 'Twilight Poison': ['Poison', N], 'Moonlit Raid': ['Dark', J, "Umbreon's own"], 'Crushing Rampage': ['Rock', J, "Mega Tyranitar's own"], 'Shredding Claw': ['Steel', J, 'Metal Claw'], 'Claws of the Sunne': ['Steel', J, 'Sunsteel Strike'], 'Draconic Meteor': ['Dragon', N],
 	'Clean Hit': ['Flying', J, "Pidgeot's own"], 'Powered Ball': ['Normal', J, "Porygon's own"], 'Hyper Lariat': ['Fighting', J, 'a lariat'],
+	// Legend of the Silver Ocean (C2)
+	'Double Whip': ['Grass', J, 'Power Whip'], 'Armor Press': ['Bug', J, "Golisopod's own"], 'Push Down': ['Grass', J, "Dhelmise's own"], 'Alluring Fireball': ['Fire', N], 'Mystic Flare': ['Fire', N, 'Mystical Fire'], 'Heat Crawler': ['Fire', N],
+	'Sharp Fin': ['Water', J, "Seadra's own"], 'Aqua Burst': ['Water', N], 'Galaxy Knuckle': ['Psychic', J, "Mega Starmie's own"], 'Bratty Bubble': ['Water', N, 'Bubble'], 'Zip-Zap Surfing': ['Electric', N], 'Aqua Spark': ['Electric', N, 'Spark'],
+	'Thunderstrike Cannon': ['Electric', N], 'Triple Strike': ['Flying', J, "Natu's own"], 'Powerjack': ['Psychic', J, "Sigilyph's own"], 'Devilish Hands': ['Psychic', J, "Hoopa's own"], 'Dual Draw': ['Normal', J, 'drawing cards'],
+	'Beatdown': ['Fighting', J, "Machoke's own"], 'Goal-Saving Chop': ['Fighting', N, 'Karate Chop'], 'Spooky Sand': ['Ghost', N], 'Slashing Strike': ['Dark', J, 'Night Slash'], 'Spit Poison': ['Poison', N],
+	'Scritch-Scratch Nails': ['Steel', J, 'Metal Claw'], 'Dragon Headbutt': ['Dragon', N], "Sea Guardian's Storm": ['Flying', J, 'Aeroblast'], 'Whap Down': ['Normal', J, "Oranguru's own"],
 	// the promo series (P-A, P-B, P-C)
 	'Psychic Flash': ['Psychic', N], 'Spiral Rush': ['Dragon', J, "Rayquaza's own"], 'Shed Skin': ['Normal', J, 'it heals itself'], 'Drain Slap': ['Normal', J, 'a slap'], 'Luring Glow': ['Electric', J, "Chinchou's light"], 'Happy Punch': ['Normal', J, 'a punch'], 'Hurricane Punch': ['Fighting', J, 'a punch'],
 	'Giant Twister': ['Flying', J, 'Hurricane'], 'Expert Splasher': ['Water', J, 'a splash'], 'Sonic Impulse': ['Dragon', J, "Mega Latios's own"], 'Chakra Fist': ['Fighting', N, 'a fist'], 'Nutrients': ['Grass', J, "Smoliv's own"], 'Cell Storm': ['Ground', J, "Zygarde's own"], 'Land Laser': ['Ground', J, "Land's Wrath"],
@@ -410,6 +416,14 @@ const ATTACK_FX = [
 	[/^If this Pokémon has any \{(\w)\} Energy attached, this attack does (\d+) more damage\. This attack's damage isn't affected by any effects on your opponent's Active Pokémon\.$/, m => [{ k: 'hasEnergyBonus', type: en(m[1]), bonus: +m[2] }, { k: 'ignoreTargetEffects' }]],
 	[/^Reveal the top (\d) cards of your deck\. This attack does (\d+) damage for each Pokémon you find there that has .(.+?). in its name\. Shuffle the revealed cards back into your deck\.$/, m => [{ k: 'topNameMul', n: +m[1], per: +m[2], text: m[3] }]],
 	[/^Discard the top (\d) cards of each player's deck\.$/, m => [{ k: 'millAll', n: +m[1] }]],
+	// Legend of the Silver Ocean (C2)
+	[/^Look at your opponent's hand, and this attack does (\d+) damage for each Trainer card you find there\.$/, m => [{ k: 'perOppHandTrainer', per: +m[1] }]],
+	[/^Discard all Energy from this Pokémon\. At the end of your opponent's next turn, Knock Out the Defending Pokémon\.$/, () => [{ k: 'discardSelfEnergy', type: null, n: 'all' }, { k: 'doom', ko: true }]],
+	[/^This attack does (\d+) damage to 2 of your opponent's Pokémon\.$/, m => [{ k: 'snipe', n: +m[1], zone: 'any' }, { k: 'alsoAny', n: +m[1] }]],
+	[/^This attack does (\d+) damage for each \{(\w)\} Energy attached to this Pokémon\.$/, m => [{ k: 'perSelfEnergy', per: +m[1], type: en(m[2]) }]],
+	[/^During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now (\w+)\.$/, m => [{ k: 'movedUpStatus', s: m[1].toLowerCase() }]],
+	[/^Each player draws a card\.$/, () => [{ k: 'allDraw', n: 1 }]],
+	[/^During your opponent's next turn, they can't get any points\.$/, () => [{ k: 'noPoints' }]],
 	// Dual Fusion (C1)
 	[/^Reveal all of the (.+) in your hand, and this attack does (\d+) damage for each card you revealed in this way\.$/, m => [{ k: 'perHandNamed', name: m[1], per: +m[2] }]],
 	[/^Look at a random card from your opponent's hand and shuffle it into their deck\.$/, () => [{ k: 'coinHandToDeck', look: true, sure: true }]],
@@ -718,6 +732,11 @@ const ABILITY_FX = [
 	// the promo series
 	[/^Whenever you attach a \{(\w)\} Energy from your Energy Zone to this Pokémon, heal (\d+) damage from this Pokémon\.$/, m => ({ k: 'attachHealSelf', type: en(m[1]), n: +m[2], passive: true })],
 	[/^This Pokémon takes -(\d+) damage from attacks from \{(\w)\} Pokémon\.$/, m => ({ k: 'reduceFrom', n: +m[1], types: [en(m[2])], passive: true })],
+	// Legend of the Silver Ocean (C2)
+	[/^Once during your turn, you may use this Ability\. Do (\d+) damage to each of your opponent's Pokémon that has damage on it\.$/, m => ({ k: 'pingDamagedAll', n: +m[1], once: true })],
+	[/^As long as this Pokémon is in play, attacks used by your Basic Pokémon do \+(\d+) damage to your opponent's Active Pokémon\.$/, m => ({ k: 'basicBoost', n: +m[1], passive: true })],
+	[/^As long as this Pokémon is in play, each player can't attach any Pokémon Tools from their hand\.$/, () => ({ k: 'noToolsAll', passive: true })],
+	[/^Once during your turn, you may use this Ability\. Draw a card\.$/, () => ({ k: 'abilityDraw', n: 1, once: true })],
 	// Dual Fusion (C1)
 	[/^Once during your turn, you may use this Ability\. Put a (.+) rental card into your hand\.$/, m => ({ k: 'rentalToHand', name: m[1], once: true })],
 	[/^As long as this Pokémon is in play, flip (\d) more coins for the (.+) attack used by your Pokémon\.$/, m => ({ k: 'moreCoins', n: +m[1], attack: m[2], passive: true })],
@@ -889,6 +908,13 @@ const TRAINER_FX = [
 	[/^Once during each player's turn, that player may flip a coin\. If heads, that player puts a random Pokémon from their deck into their hand\.$/, () => ({ k: 'stadiumCoinPokemon' })],   // (Mesagoza as the second source writes it: without the Stadium rule's reminder)
 	// the promo series
 	[/^Move all \{(\w)\} Energy from 1 of your Benched \{\w\} Pokémon to your (.+) in the Active Spot\.$/, m => ({ k: 'moveAllToNamed', type: en(m[1]), name: m[2] })],
+	// Legend of the Silver Ocean (C2)
+	[/^Attach (\d) \{(\w)\} Energy from your discard pile to your Active (.+)\.$/, m => ({ k: 'attachDiscard', names: [m[3]], n: +m[1], type: en(m[2]), active: true })],
+	[/^If this card is attached to a Pokémon, discard it at the end of your opponent's turn\. If the Pokémon this card is attached to is in the Active Spot and takes (\d+) or more damage from an attack from your opponent's Pokémon, do (\d+) damage to the Attacking Pokémon\.$/, m => ({ k: 'toolBomb', min: +m[1], n: +m[2] })],
+	[/^Put (\d) random Basic \{(\w)\} Pokémon from your deck into your hand\.$/, m => ({ k: 'smallBasicsToHand', n: +m[1], hp: 999, type: en(m[2]) })],
+	[/^Flip a coin\. If heads, during this turn, attacks used by your (\w+) or (\w+) do \+(\d+) damage to your opponent's Active Pokémon\.$/, m => ({ k: 'boost', n: +m[3], names: [m[1], m[2]], coin: true })],
+	[/^During your opponent's next turn, all of your Basic Pokémon take -(\d+) damage from attacks from your opponent's Pokémon\.$/, m => ({ k: 'guard', n: +m[1], basic: true })],
+	[/^Prevent all damage done to Benched Pokémon \(both yours and your opponent's\) by the opponent's attacks and Abilities\.$/, () => ({ k: 'stadiumBenchShield' })],
 	// Dual Fusion (C1)
 	[/^Choose 1 of your Pokémon, and then flip a coin until you get tails\. For each heads, heal (\d+) damage from that Pokémon\.$/, m => ({ k: 'healFlips', n: +m[1] })],
 	[/^Heal (\d+) damage from 1 of your Pokémon that has any Energy attached\. If you healed any damage in this way, discard a random Energy from that Pokémon\.$/, m => ({ k: 'healForRandomEnergy', n: +m[1] })],
@@ -1077,6 +1103,8 @@ const NOTES = {
 	'TR:moveOppEnergy': N_SLOT + ' ' + N_CHOOSE, 'TR:extraRandomHit': 'The attack chooses among the Pokémon of the opponent it is aimed at.', 'TR:switchActiveStage': N_SLOT,
 	perTargetStatus: N_DEF, targetNameHasBonus: N_DEF, poisonedHealSelf: N_DEF, perOppLastTurnPoint: N_OWNER, 'AB:drawActive': N_SLOT, 'AB:onEvolveStatuses': N_CHOOSE, 'AB:onEvolveSteal': N_CHOOSE, 'AB:spyOps': N_CHOOSE,
 	'AB:luxuryCoin': 'It covers the coins of an Item or Supporter you play, and of a Stadium you played when you use it.', 'TR:thievingMachine': N_CHOOSE, 'TR:gooRetreat': N_CHOOSE, 'TR:masterPlan': N_CHOOSE + ' ' + N_SLOT + ' On tails the first of your Active Pokémon is Confused unless you choose the other.', 'TR:bossBench': N_CHOOSE,
+	perOppHandTrainer: N_OWNER, movedUpStatus: N_SLOT, noPoints: N_OWNER, allDraw: 'Every player at the table draws.', 'AB:pingDamagedAll': 'It reaches the damaged Pokémon of every opponent.', 'AB:basicBoost': 'The bonus applies into any opponent\'s Active Pokémon.', 'AB:noToolsAll': 'It binds every player at the table.',
+	'TR:toolBomb': 'It is discarded at the end of the turn of the player after you. It answers an attack from any opponent.', 'TR:stadiumBenchShield': 'It covers every player\'s Bench against every other player.', 'TR:attachDiscard': N_SLOT,
 	alsoAny: N_CHOOSE, perHandNamed: null, 'AB:typeGuard': 'It covers attacks from every opponent.', 'TR:cureActive': N_SLOT, 'TR:toolBasicReduce': 'It covers attacks from every opponent.', 'TR:toolNamedBoost': 'The bonus applies into any opponent\'s Active Pokémon.', 'TR:switchIfTypes': N_SLOT,
 	'TR:moveAllToNamed': N_SLOT,
 	'TR:stadiumCoinPokemon': 'It serves every player, each on their own turn. The rules reminder printed on the card is the Stadium rule itself (RULES.md).',
@@ -1224,6 +1252,12 @@ const ADAPT_ATTACK = {
 	// the promo series
 	topNameMul: f => `Reveal the top ${f.n} cards of your deck. This attack does ${f.per} damage for each Pokémon you find there that has “${f.text}” in its name. Shuffle the revealed cards back into your deck.`,
 	millAll: f => `Discard the top ${f.n} cards of each player's deck.`,
+	// Legend of the Silver Ocean (C2)
+	perOppHandTrainer: f => `Look at the hand of the Defending Pokémon's owner, and this attack does ${f.per} damage for each Trainer card you find there.`,
+	perSelfEnergy: f => `This attack does ${f.per} damage for each ${f.type ? E(f.type) + ' ' : ''}Energy attached to this Pokémon.`,
+	movedUpStatus: f => `If this Pokémon moved from your Bench to an Active slot this turn, the Defending Pokémon is now ${f.s[0].toUpperCase() + f.s.slice(1)}.`,
+	allDraw: f => `Each player draws ${f.n === 1 ? 'a card' : f.n + ' cards'}.`,
+	noPoints: () => "During its owner's next turn, the owner of the Defending Pokémon can't get any points.",
 	// Dual Fusion (C1)
 	perHandNamed: f => `Reveal all of the ${f.name} in your hand, and this attack does ${f.per} damage for each card you revealed in this way.`,
 	alsoAny: f => `It also does ${f.n} damage to a second Pokémon of that player.`,
@@ -1354,7 +1388,7 @@ const ADAPT_ATTACK = {
 	discardToolsBonus: f => `Discard up to ${f.max} Pokémon Tool cards from your hand. This attack does ${f.per} damage for each card you discarded in this way.`,
 	perAllBench: f => `This attack does ${f.per} ${f.more ? 'more ' : ''}damage for each Benched Pokémon (both yours and the Defending Pokémon's owner's).`,
 	damagedCost: f => `If this Pokémon has damage on it, this attack can be used for 1 ${E(f.cost[0])} Energy.`,
-	doom: f => `At the end of its owner's next turn, do ${f.n} damage to the Defending Pokémon.`,
+	doom: f => (f.ko ? "At the end of its owner's next turn, Knock Out the Defending Pokémon." : `At the end of its owner's next turn, do ${f.n} damage to the Defending Pokémon.`),
 	millSelfBonus: f => (f.item ? `Discard the top card of your deck, and if that card is an Item, this attack does ${f.bonus} more damage.` : `Discard the top card of your deck. If that card is a ${E(f.type)} Pokémon, this attack does ${f.bonus} more damage.`),
 	hasEnergyBonus: f => `If this Pokémon has any ${E(f.type)} Energy attached, this attack does ${f.bonus} more damage.`,
 	targetNameBonus: f => `If the Defending Pokémon is ${f.name}, this attack does ${f.bonus} more damage.`,
@@ -1412,6 +1446,11 @@ const ADAPT_ABILITY = {
 	pokemonToHand: f => `Once during your turn, you may put a random ${f.kind === 'tool' ? 'Pokémon Tool card' : 'Pokémon'} from your deck into your hand.`,
 	// the promo series
 	attachHealSelf: f => `Whenever you attach a ${E(f.type)} Energy from your Energy Zone to this Pokémon, heal ${f.n} damage from this Pokémon.`,
+	// Legend of the Silver Ocean (C2)
+	pingDamagedAll: f => `Once during your turn, you may use this Ability. Do ${f.n} damage to each opposing Pokémon that has damage on it.`,
+	basicBoost: f => `As long as this Pokémon is in play, attacks used by your Basic Pokémon do +${f.n} damage to opposing Active Pokémon.`,
+	noToolsAll: () => "As long as this Pokémon is in play, no player can attach a Pokémon Tool from their hand.",
+	abilityDraw: f => `Once during your turn, you may use this Ability. Draw ${f.n === 1 ? 'a card' : f.n + ' cards'}.`,
 	// Dual Fusion (C1)
 	rentalToHand: f => `Once during your turn, you may use this Ability. Put a ${f.name} rental card into your hand.`,
 	moreCoins: f => `As long as this Pokémon is in play, flip ${f.n} more coins for the ${f.attack} attack used by your Pokémon.`,
@@ -1560,6 +1599,9 @@ const ADAPT_TRAINER = {
 	peekShuffle: () => 'Look at the top card of your deck. Then, you may shuffle your deck.',
 	// the promo series
 	moveAllToNamed: f => `Move all ${E(f.type)} Energy from 1 of your Benched ${E(f.type)} Pokémon to your ${f.name} in an Active slot.`,
+	// Legend of the Silver Ocean (C2)
+	toolBomb: f => `If this card is attached to a Pokémon, discard it at the end of the next player's turn. If the Pokémon this card is attached to is in an Active slot and takes ${f.min} or more damage from an attack from an opposing Pokémon, do ${f.n} damage to the Attacking Pokémon.`,
+	stadiumBenchShield: () => "Prevent all damage done to Benched Pokémon (every player's) by other players' attacks and Abilities.",
 	// Dual Fusion (C1)
 	healFlips: f => `Choose 1 of your Pokémon, and then flip a coin until you get tails. For each heads, heal ${f.n} damage from that Pokémon.`,
 	healForRandomEnergy: f => `Heal ${f.n} damage from 1 of your Pokémon that has any Energy attached. If you healed any damage in this way, discard a random Energy from that Pokémon.`,
@@ -1642,7 +1684,7 @@ const ADAPT_TRAINER = {
 	may: f => `Put ${f.n} random Pokémon from your deck into your hand. For each Pokémon you put into your hand in this way, choose a Pokémon to shuffle from your hand into your deck.`,
 	attachZoneEachNamed: f => `Take a ${E(f.type)} Energy from your Energy Zone and attach it to each of your ${f.names.join(' and ')}.`,
 	copycat: () => "Choose an opponent. Shuffle your hand into your deck. Draw a card for each card in that player's hand.",
-	smallBasicsToHand: f => `Put ${f.n} random Basic Pokémon with ${f.hp} HP or less from your deck into your hand.`,
+	smallBasicsToHand: f => (f.type ? `Put ${f.n} random Basic ${E(f.type)} Pokémon from your deck into your hand.` : `Put ${f.n} random Basic Pokémon with ${f.hp} HP or less from your deck into your hand.`),
 	// Secluded Springs (A4a)
 	toolRetreatLess: f => `The Retreat Cost of the ${E(f.type)} Pokémon this card is attached to is ${f.n} less.`,
 	toolMemory: () => 'The Pokémon this card is attached to can use any attack from its previous Evolutions. (You still need the necessary Energy to use each attack.)',
@@ -1670,7 +1712,7 @@ const ADAPT_TRAINER = {
 	iono: () => 'Each player shuffles the cards in their hand into their deck, then draws that many cards.',
 	flipDiscardEnergy: () => 'Choose an opposing Active Pokémon. Flip a coin until you get tails. For each heads, discard a random Energy from it.',
 	flipAttach: f => `Choose 1 of your ${E(f.type)} Pokémon, and flip a coin until you get tails. For each heads, take a ${E(f.type)} Energy from your Energy Zone and attach it to that Pokémon.`,
-	boost: f => `During this turn, attacks used by your ${f.names ? list(f.names) : 'Pokémon'} do +${f.n} damage to opposing ${f.any && f.names && f.names.length === 3 ? '' : 'Active '}Pokémon${f.ex ? ' ex' : ''}.`,
+	boost: f => (f.coin ? 'Flip a coin. If heads, during ' : 'During ') + `this turn, attacks used by your ${f.names ? list(f.names) : 'Pokémon'} do +${f.n} damage to opposing ${f.any && f.names && f.names.length === 3 ? '' : 'Active '}Pokémon${f.ex ? ' ex' : ''}.`,
 	returnActive: f => `Put your ${list(f.names)} in an Active slot into your hand.`,
 	attachNamed: f => (f.n > 1 ? `Choose 1 of your ${list(f.names)}. Take ${f.n} ${E(f.type)} Energy from your Energy Zone and attach it to that Pokémon.` : `Take 1 ${E(f.type)} Energy from your Energy Zone and attach it to your ${list(f.names)}.`) + (f.endsTurn ? ' Your turn ends.' : ''),
 	driveOff: f => `Choose an opposing Active ${f.basic ? 'Basic ' : f.stage != null ? 'Stage ' + f.stage + ' ' : ''}Pokémon. Its owner switches it with one of their Benched Pokémon of their choice. It keeps the same Active slot.`,
@@ -1684,7 +1726,7 @@ const ADAPT_TRAINER = {
 	// Mythical Island (A1a)
 	fluteBench: () => "Choose an opponent. Put a Basic Pokémon of your choice from that player's discard pile onto their Bench.",
 	slab: f => `Look at the top card of your deck. If that card is a ${E(f.type)} Pokémon, put it into your hand. If it is not a ${E(f.type)} Pokémon, put it on the bottom of your deck.`,
-	guard: f => (f.needNoPoints ? "You can use this card only if no opponent has gotten any points. " : '') + `Until your next turn, all of your ${f.names ? f.names.join(' and ') : f.ub ? 'Ultra Beasts' : (f.type ? E(f.type) + ' ' : '') + 'Pokémon'} take -${f.n} damage from attacks from opposing Pokémon.`,
+	guard: f => (f.needNoPoints ? "You can use this card only if no opponent has gotten any points. " : '') + `Until your next turn, all of your ${f.names ? f.names.join(' and ') : f.ub ? 'Ultra Beasts' : f.basic ? 'Basic Pokémon' : (f.type ? E(f.type) + ' ' : '') + 'Pokémon'} take -${f.n} damage from attacks from opposing Pokémon.`,
 	toolKoEnergy: f => `If the ${E(f.type)} Pokémon this card is attached to is in an Active slot and is Knocked Out by damage from an attack from an opposing Pokémon, move ${f.n} ${E(f.type)} Energy from that Pokémon and attach 1 Energy each to ${f.n} of your Benched Pokémon.`,
 	toolPointBoost: f => `Attacks used by the Ultra Beast this card is attached to do +${f.n} damage to opposing Active Pokémon for each point you have gotten.`,
 	revealSupporters: () => 'Choose an opponent. That player reveals all of the Supporter cards in their deck to you.',
@@ -1695,7 +1737,7 @@ const ADAPT_TRAINER = {
 	toolCure: () => 'At the end of each turn, if the Pokémon this card is attached to is affected by any Special Conditions, it recovers from all of them, and discard this card.',
 	pullDamaged: f => (f.need ? `You can use this card only if you have ${list(f.need)} in play. ` : '') + (f.any ? "Choose an opponent, one of their Benched Pokémon, and one of their Active Pokémon: those two switch places." : "Choose an opponent, one of their Benched Pokémon that has damage on it, and one of their Active Pokémon: those two switch places."),
 	namedToHand: f => `Put 1 random ${f.names.length > 2 ? f.names.slice(0, -1).join(', ') + ', or ' + f.names[f.names.length - 1] : list(f.names)} from your deck into your hand.`,
-	attachDiscard: f => (f.ub ? `You can use this card only if an opponent has gotten at least 1 point. Choose 1 of your Ultra Beasts. Attach ${f.n} random Energy from your discard pile to that Pokémon.` : `Choose 1 of your ${list(f.names)}. Attach ${f.n} ${E(f.type)} Energy from your discard pile to that Pokémon.`),
+	attachDiscard: f => (f.ub ? `You can use this card only if an opponent has gotten at least 1 point. Choose 1 of your Ultra Beasts. Attach ${f.n} random Energy from your discard pile to that Pokémon.` : f.active ? `Attach ${f.n} ${E(f.type)} Energy from your discard pile to your ${list(f.names)} in an Active slot.` : `Choose 1 of your ${list(f.names)}. Attach ${f.n} ${E(f.type)} Energy from your discard pile to that Pokémon.`),
 	moveEnergyAny: () => 'Move an Energy from 1 of your Benched Pokémon to one of your Pokémon in an Active slot.',
 	mars: () => 'Choose an opponent. That player shuffles their hand into their deck and draws a card for each of their remaining points needed to win.',
 	// Triumphant Light (A2a)
