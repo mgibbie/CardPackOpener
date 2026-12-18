@@ -429,7 +429,7 @@ function playOut(cfg, limit = 4000) {
 			const { S, acts } = playOut(cfg); res.n++;
 			if (S.over) { res.over++; res.turns.push(S.turn); }
 			if (E.digest(E.replay(cfg, acts)) !== E.digest(S)) res.bad.push(g + ': replay differs');
-			for (const p of S.players) { const total = p.deck.length + p.hand.length + p.discard.length + [...p.active, ...p.bench].filter(Boolean).reduce((a, k) => a + k.cards.length + (k.tool ? 1 : 0), 0) + (S.stadium && S.stadium.seat === p.seat ? 1 : 0); if (total !== 20) res.bad.push(`${g}: P${p.seat + 1} has ${total} cards`); }   // (a Stadium in play is on the table, not in a pile)
+			for (const p of S.players) { const total = p.deck.length + p.hand.length + p.discard.length + [...p.active, ...p.bench].filter(Boolean).reduce((a, k) => a + k.cards.length + (k.tool ? 1 : 0) + (k.tool2 ? 1 : 0), 0) + (S.stadium && S.stadium.seat === p.seat ? 1 : 0); if (total !== 20) res.bad.push(`${g}: P${p.seat + 1} has ${total} cards`); }   // (tool2: a Pokémon that holds two Tools was not counted; with three more starter decks the matches fell differently, and one ended with two Tools on a Pokémon)   // (a Stadium in play is on the table, not in a pile)
 			if (S.over && S.over.winner != null && !(S.players[S.over.winner].points >= 3 || S.players.filter(p => !p.eliminated).length === 1)) res.bad.push(g + ': winner without a reason');
 			if (E.view(S, 0).players.some(p => [...p.active, ...p.bench].filter(Boolean).some(k => k.dmg >= k.hp)))   // (the engine's own HP: tools, Abilities and Stadiums can raise it)
 				 res.bad.push(g + ': a knocked out Pokémon is still in play');

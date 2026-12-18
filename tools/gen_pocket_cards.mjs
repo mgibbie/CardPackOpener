@@ -419,7 +419,7 @@ const ATTACK_FX = [
 	// Legend of the Silver Ocean (C2)
 	[/^Look at your opponent's hand, and this attack does (\d+) damage for each Trainer card you find there\.$/, m => [{ k: 'perOppHandTrainer', per: +m[1] }]],
 	[/^Discard all Energy from this Pokémon\. At the end of your opponent's next turn, Knock Out the Defending Pokémon\.$/, () => [{ k: 'discardSelfEnergy', type: null, n: 'all' }, { k: 'doom', ko: true }]],
-	[/^This attack does (\d+) damage to 2 of your opponent's Pokémon\.$/, m => [{ k: 'snipe', n: +m[1], zone: 'any' }, { k: 'alsoAny', n: +m[1] }]],
+	[/^This attack does (\d+) damage to (\d) of your opponent's Pokémon\.$/, m => [{ k: 'snipe', n: +m[1], zone: 'any' }, { k: 'alsoAny', n: +m[1], of: +m[2] }]],   // (of: how many Pokémon in all, as the card says: 2)
 	[/^This attack does (\d+) damage for each \{(\w)\} Energy attached to this Pokémon\.$/, m => [{ k: 'perSelfEnergy', per: +m[1], type: en(m[2]) }]],
 	[/^During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now (\w+)\.$/, m => [{ k: 'movedUpStatus', s: m[1].toLowerCase() }]],
 	[/^Each player draws a card\.$/, () => [{ k: 'allDraw', n: 1 }]],

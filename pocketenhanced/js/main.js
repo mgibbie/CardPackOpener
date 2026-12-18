@@ -2494,7 +2494,7 @@ function finish() {
 }
 
 // ------------------------------------------------------------------ online: a lobby by code, a match the server holds
-const PKV = { pv: 28, ev: E.ENGINE_VERSION };
+const PKV = { pv: 29, ev: E.ENGINE_VERSION };
 let pkFails = 0;
 const pk = async (action, body = {}) => {
 	// (a deck is checked against the collection on the account: what this device has pulled goes up first)

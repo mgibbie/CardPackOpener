@@ -116275,7 +116275,8 @@ export const CARDS = deepFreeze([
 					},
 					{
 						"k": "alsoAny",
-						"n": 60
+						"n": 60,
+						"of": 2
 					}
 				],
 				"target": "oppAny",

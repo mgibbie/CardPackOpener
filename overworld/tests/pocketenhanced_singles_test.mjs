@@ -54,6 +54,9 @@ try {
 	await sleep(2200);
 	const backwards = await page.evaluate(() => { const L = window.__pocket.view().log; return L.some((e, i) => i && e.n < L[i - 1].n); });
 	A(backwards, "(the match's log has lines whose number goes backwards: a draw of 1 card reads n: 1)");
+	// (a Knock Out that has only just happened still shows its own mark: that one is let go first. With three more starter
+	//  decks in the pool (Legend of the Silver Ocean) this seed's match ends its last turn on a Knock Out.)
+	for (let i = 0; i < 40 && (await koMarks()).length; i++) await sleep(200);
 	const k0 = await koMarks();
 	await page.evaluate(async () => { await window.__pocket.act({ t: 'attach', seat: 0, to: { seat: 0, zone: 'active', idx: 0 } }); });
 	await sleep(200);
