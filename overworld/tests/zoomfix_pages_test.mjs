@@ -44,16 +44,19 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(PORT, r));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] });
+const NOT_LOADED = [];   // (the classic build's game files, kept from loading: see below)
 try {
 	for (const [url, locks] of PAGES) {
 		const page = await browser.newPage(), t0 = Date.now();
 		// (FLAKE, 2026-12-18: this suite timed out on CI about one full gate in two, always after the classic build's "zoom guard
-		//  installed": the next call into the page (a 600 ms wait inside it) never came back in 180 s. The classic build and 3D
-		//  Expedition draw a canvas, on CI in software; at 3 device pixels a pixel that is 9 times the work, and the page's own thread
-		//  has no time left to answer. What is checked here (the zoom guard, touch-action) does not depend on the pixel density, so
-		//  those two pages are opened at 1. And a call that does not come back in 60 s now fails ITS check and says which page,
-		//  instead of ending the whole suite with no word of where it stood.)
+		//  installed": the next call into that page (a 600 ms wait inside it) never came back. A first try, opening the two pages
+		//  that draw a canvas at 1 device pixel a pixel, changed nothing: its own gate said "no answer from the page in 60 s" for the
+		//  classic build, and 3D Expedition, opened after it in the same browser, never became ready. So on CI the classic build's
+		//  GAME (love.js, drawn in software there) takes the page's thread and does not give it back. This suite is about the page
+		//  and its zoom guard, not the game: the game's own files are not loaded here. A call that does not come back in 60 s fails
+		//  ITS check and says which page, and each page's time is printed.)
 		const HEAVY = url.includes('scoundrel/classic') || url.includes('micasurvivor/m3d');
+		if (url.includes('scoundrel/classic')) { await page.setRequestInterception(true); page.on('request', (rq) => { if (/\/scoundrel\/classic\/(love\.js|game\.js|love\.wasm|game\.data)(\?|$)/.test(rq.url())) { NOT_LOADED.push(rq.url().split('/').pop()); rq.abort().catch(() => {}); } else rq.continue().catch(() => {}); }); }
 		await page.setViewport({ width: 390, height: 844, deviceScaleFactor: HEAVY ? 1 : 3, isMobile: true, hasTouch: true });
 		await page.evaluateOnNewDocument(st => {
 			localStorage.setItem('magepunk_mp_token_v1', st.username);
@@ -87,6 +90,7 @@ try {
 		console.log(`      (${url}: ${Math.round((Date.now() - t0) / 100) / 10} s)`);
 		await page.close().catch(() => {});
 	}
+	A(NOT_LOADED.length >= 1, 'the classic build\'s game was kept from starting (its page and its zoom guard are what is checked here)', NOT_LOADED);
 	// 3D Expedition: the pinch itself is refused (two thumbs are how it is played)
 	{
 		const page = await browser.newPage();
