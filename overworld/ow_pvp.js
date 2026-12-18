@@ -14,7 +14,7 @@ import { safeLoad, safeSave } from './safestore.js';
 import * as TL from './ow_tradelog.js';
 // main.js's own declarations (a safe cycle: only used inside functions)
 import { battleLabel, frontier } from './ow_frontier.js';
-import { getBox, setBox } from './ow_menukeys.js';
+import { getBox, setBox, shopMenu } from './ow_menukeys.js';
 import { mailMenu, openDeckSelect } from './ow_screens.js';
 import { POS_KEY } from './ow_input.js';
 import { saveBeforeLeave } from './ow_leaveguard.js';
@@ -91,7 +91,9 @@ export function shopStockNow() {
 		? [...Bag.SHOP_STOCK, ...PREMIUM_STOCK] : Bag.SHOP_STOCK;
 	// the League counters sell MEGA STONES to that region's champion (ow_mega.js)
 	const mega = megaStockAt(id);
-	return mega.length ? [...stock, ...mega] : stock;
+	// (a clerk's own goods, from its decomp list: overworld/mart_extras.js, set when its script opened the counter)
+	const own = shopMenu.open && Array.isArray(shopMenu.extra) ? shopMenu.extra.filter((x) => Bag.ITEMS[x]) : [];
+	return mega.length || own.length ? [...stock, ...own, ...mega] : stock;
 }
 
 // ---- mail battles (correspondence Pokémon) ----
