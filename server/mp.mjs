@@ -1036,6 +1036,7 @@ const RATE_LIMITS = {
 	'ow-save': [60, 60_000], 'run-save': [60, 60_000], 'base-save': [20, 60_000],
 	'replay-playlist-put': [10, 60_000], // one per finished run — deliberate, never hot
 	'save-deck': [30, 60_000], 'open-pack': [60, 60_000],
+	'spritelab-verdict': [240, 60_000], // the owner's Yes / No / Reroll in the Sprite Lab — a review queue goes quickly
 	'joker-design-add': [30, 60_000], // the owner filing a joker design from the wiki — deliberate, never hot
 };
 const HIT_LIMIT = [240, 60_000];    // per-IP analytics beacon
@@ -2388,6 +2389,31 @@ export default async function handler(req, env) {
 	// applied. Owner-only (isAdmin; the username comes from the verified token above). Every write is guarded on the row's
 	// length (setIfLength) and retried on a conflict, so an append never clobbers another append or a clear; a clear names
 	// exact timestamps (no clear-everything, as todo-done).
+	// THE SPRITE LAB'S VERDICTS (owner, 2026-12-18: the Sprite Completion Project; /spritelab/). The owner walks around as each
+	// creature, plays its animations, and says Yes / No / Reroll on its sheet. Kept in ONE row, 'spritelab:verdicts' (the ':' keeps it
+	// out of the username keyspace; no GC prefix covers it): { "<set>/<id>": { v, note, ts } }, read back by a dev session that
+	// regenerates what was turned down. Owner-only (isAdmin). Each write names one sheet, is guarded on the row's length and retried, so
+	// two quick verdicts never clobber each other; v null clears that one sheet's verdict (never the whole row).
+	if (action === 'spritelab-verdict' || action === 'spritelab-verdicts') {
+		if (!isAdmin(username)) return json({ error: 'owner only' }, 403);
+		const KEY = 'spritelab:verdicts', MAX = 8000;
+		if (action === 'spritelab-verdicts') return json({ verdicts: (await store.get(KEY)) || {} });
+		const set = String(body.set || ''), id = String(body.id ?? ''), v = body.v == null ? null : String(body.v), note = String(body.note || '').trim();
+		if (!/^[a-z0-9_-]{1,24}$/.test(set)) return json({ error: 'bad set' }, 400);
+		if (!/^-?[0-9]{1,6}$/.test(id)) return json({ error: 'bad id' }, 400);
+		if (v != null && !['yes', 'no', 'reroll'].includes(v)) return json({ error: 'a verdict is yes, no or reroll' }, 400);
+		if (note.length > 300) return json({ error: 'the note is too long' }, 400);
+		const k = set + '/' + id;
+		for (let attempt = 0; attempt < 12; attempt++) {
+			if (attempt) await new Promise(r => setTimeout(r, Math.random() * 10 * attempt));
+			const cur = await store.getWithLength(KEY);
+			const all = cur.value && typeof cur.value === 'object' && !Array.isArray(cur.value) ? { ...cur.value } : {};
+			if (v == null) delete all[k];
+			else { if (!all[k] && Object.keys(all).length >= MAX) return json({ error: 'the verdict list is full' }, 400); all[k] = { v, ...(note ? { note } : {}), ts: Date.now() }; }
+			if (await store.setIfLength(KEY, Object.keys(all).length ? all : null, cur.n)) return json({ ok: true, verdict: all[k] || null, count: Object.keys(all).length });
+		}
+		return json({ error: 'the verdict list is busy — try again' }, 409);
+	}
 	if (action === 'joker-design-add' || action === 'joker-design-list' || action === 'joker-design-done') {
 		if (!isAdmin(username)) return json({ error: 'owner only' }, 403);
 		const KEY = 'owner_todo:jokers';

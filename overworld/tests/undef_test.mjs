@@ -30,6 +30,14 @@ A(!problems.length, 'no module uses an undeclared, un-imported name', problems.s
 	A(!bcProblems.length, 'no Battlecards module uses an undeclared, un-imported name', bcProblems.slice(0, 10).join(' | '));
 }
 
+// ---------- the Sprite Lab (owner only; the Sprite Completion Project) ----------
+{
+	const sl = await eslint.lintFiles(['spritelab/*.js']);
+	A(sl.length >= 1 && sl.some(r => path.basename(r.filePath) === 'lab.js'), `linted the Sprite Lab (${sl.length})`);
+	const slProblems = sl.flatMap(r => r.messages.map(m => `${path.basename(r.filePath)}:${m.line} ${m.message}`));
+	A(!slProblems.length, 'the Sprite Lab uses no undeclared, un-imported name', slProblems.slice(0, 10).join(' | '));
+}
+
 // ---------- Pocket Enhanced: the same net for its engine, data, computer player and page ----------
 {
 	const pe = await eslint.lintFiles(['pocketenhanced/js/**/*.js']);

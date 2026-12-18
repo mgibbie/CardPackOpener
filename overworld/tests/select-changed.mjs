@@ -87,6 +87,8 @@ export const LANES = [
 	// Bubblebop (/bubblebop/, a poker puzzle run on Micatro's engine and drawn on Micatro's table: owner, 2026-12-11)
 	{ name: 'bubblebop', paths: /^bubblebop\/|^site\/solorun\.|^micatro\/js\/engine\/|^micatro\/js\/ui\/|^micatro\/css\//, suites: /^bubblebop_/, smoke: ['bubblebop_engine_test.mjs', 'bubblebop_ui_test.mjs'] },
 // Pokespire (/pokespire/, the owner's Pokemon deckbuilder roguelike: owner, 2026-12-12; the cards, the engine, the run, the campaigns and the page)
+// The Sprite Lab (/spritelab/, owner only: the Sprite Completion Project's test bench) and its verdicts on the server
+{ name: 'spritelab', paths: /^spritelab\//, suites: /^spritelab_/, smoke: ['spritelab_page_test.mjs', 'spritelab_server_test.mjs'] },
 { name: 'pokespire', paths: /^pokespire\/|^tools\/pokespire/, suites: /^pokespire_/, smoke: ['pokespire_combat_test.mjs', 'pokespire_run_test.mjs', 'pokespire_ui_test.mjs'] },
 	// Loaded (/loaded/, a solo run game: owner, 2026-12-09)
 	{ name: 'loaded', paths: /^loaded\/|^site\/solorun\./, suites: /^loaded_/, smoke: ['loaded_engine_test.mjs', 'loaded_ui_test.mjs'] },
