@@ -596,9 +596,12 @@ export class Cutscene {
 			// most Johto/Kanto clerks): the transpile dropped the decomp's item-list
 			// pointer, so this opens the standard shop. Waits like a message so the
 			// rest of the clerk's script resumes when the counter closes.
-			case 'openmart':
-				if (ctx.openMart?.() === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
+			// (it says which label opened it: that clerk's own goods are added, overworld/mart_extras.js)
+			case 'openmart': {
+				const top = c.frames && c.frames[c.frames.length - 1], at = top ? Object.keys(c.program).find(k => c.program[k] === top.ops) || null : null;
+				if (ctx.openMart?.(at) === 'wait') { this._advance(); c.sub = { kind: 'special' }; return; }
 				break;
+			}
 				case 'setmetatile': ctx.setMetatile?.(op.x, op.y, op.tile, op.impassable); break;
 				// Crystal changeblock, restored by tools/gen_crystal_scriptvar.mjs as the
 				// block's four converted grid cells at its 16px origin

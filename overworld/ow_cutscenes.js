@@ -9,6 +9,7 @@ import { crystalObjectEvent } from './crystal_object_consts.js';
 import { dexMilestoneCheck } from './ow_follower.js';
 import { buildMonForGift } from './ow_gamecorner.js';
 import { shopMenu } from './ow_menukeys.js';
+import { MART_EXTRAS } from './mart_extras.js';
 import { startScriptedWildBattle } from './ow_scaling.js';
 import { S } from './ow_state.js';
 import { runSpecial, setTrainerBeaten, startScriptedBattle, trainerBeaten } from './ow_story.js';
@@ -201,9 +202,10 @@ export function cutsceneCtx(talker, scriptLabel) {
 		wildBattle: (species, level) => startScriptedWildBattle(species, level),
 		// a clerk's `openmart`: raise the standard shop counter and hold the script
 		// until it closes (shopKey resumes the cutscene on exit)
-		openMart: () => {
+		openMart: (label) => {
 			shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null;
 			shopMenu.fromScript = true;
+			shopMenu.extra = (label && MART_EXTRAS[label]) || [];   // (this clerk's own goods the standard shop lacks)
 			return 'wait';
 		},
 		special: (name, store, op) => runSpecial(name, store, op), // handlers write `store`; unknown -> 0

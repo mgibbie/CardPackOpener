@@ -1,6 +1,7 @@
 // ow_input.js — keyboard input: held-key tracking, the movement gates, the run button, and the item/repel helpers bound to input.
 // Split out of main.js (Plans/MAIN_JS_SPLIT_PLAN.md, phase 3); cut and paste only.
 import { megaNpcTalk } from './ow_mega.js';
+import { MART_EXTRAS } from './mart_extras.js';
 import { phoneTalkDefeated } from './phone.js';
 import * as Bag from './bag.js';
 import { elevCompatible } from './engine.js';
@@ -305,12 +306,27 @@ function postBattleAction(label) {
 			continue;
 		}
 		if (o.op === 'msg') {
+			// (the line is followed by the story going on: an item handed over, a flag, someone leaving. A beaten trainer whose
+			//  script stopped after the battle (a battle resumed after a reload marks the win and ends there) must still do it:
+			//  the Rusturf Tunnel grunt kept the DEVON GOODS for good, 2026-11-18 (remytest). Run the rest, from this line on.)
+			if (storyFollows(ops, j)) { const k = label + '__afterBattle'; S.mapScripts[k] = ops.slice(j); return { label: k }; }
 			const raw = (S.mapStrings && S.mapStrings[o.text]) || null;
 			return raw ? { line: Story.normalizeText(raw, cutsceneCtx()) } : null;
 		}
 		return null;
 	}
 	return null;
+}
+// after a beaten trainer's line, is there a story step the script has NOT yet taken (until it ends)? A flag it sets that is
+// still clear. Once that step is done the line alone is said, so nothing is handed over twice (34 scripts go on after the
+// line: Giovanni, Steven, Sage Li's HM05...; only those whose flag is still clear run).
+function storyFollows(ops, from) {
+	for (let j = from + 1; j < ops.length; j++) {
+		const o = ops[j];
+		if (o.op === 'end' || o.op === 'return') return false;
+		if (o.op === 'setflag' && o.flag && !Story.getFlag(o.flag)) return true;
+	}
+	return false;
 }
 // does this script branch on an EVENT_BEAT_* flag before its first battle? Then
 // it handles an already-beaten talk itself (never re-fights)
@@ -423,7 +439,13 @@ export function interact() {
 		return;
 	}
 	if (svc === 'pc') { sfx('pc_on'); pcMenu.open = true; pcMenu.side = 0; pcMenu.idx = 0; return; }
-	if (svc === 'shop') { shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null; return; }
+	if (svc === 'shop') {
+		// (the clerk faced: its own goods from its decomp list, overworld/mart_extras.js, beside the standard stock)
+		const clerk = npcs.list.find(n => (n.covers ? n.covers(fx, fy) : n.tx === fx && n.ty === fy));
+		shopMenu.open = true; shopMenu.idx = 0; shopMenu.mode = 'buy'; shopMenu.flash = null; shopMenu.fromScript = false;
+		shopMenu.extra = (clerk && clerk.ev && MART_EXTRAS[clerk.ev.script]) || [];
+		return;
+	}
 	if (svc === 'ferry') { ferryMenu.list = null; ferryMenu.open = true; ferryMenu.idx = 0; return; }
 	if (svc === 'bugcontest') { bugOfficerTalk(); return; }
 	if (svc === 'bikeshop') { bikeShopTalk(); return; }
