@@ -279,8 +279,65 @@ function wire() {
 	sfx.wire(document);
 }
 
+// ---------------------------------------------------------------- a new creature from an image (owner)
+// The owner drops an image (or pastes one, or chooses a file); it is sent, scaled to 512 px at most, with an optional name idea and
+// notes, and becomes a task in the bug-report list (server: creature-request). "Waiting to be made" lists the open ones.
+const NC = { box: $('#nc'), drop: $('.nc-drop'), file: $('.nc-file'), img: $('.nc-preview'), dropText: $('.nc-drop-text'), name: $('.nc-name'), notes: $('.nc-notes'), send: $('.b-nc-send'), msg: $('.nc-msg'), list: $('.nc-list'), data: null, busy: false };
+const NCMAX = 512;
+async function ncRead(file) {
+	if (!file || !/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { NC.msg.textContent = 'that is not a PNG, JPEG, WebP or GIF image'; return; }
+	const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+	const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('unreadable image')); i.src = url; });
+	// (a large image is scaled down to 512 px on its longer side; a small one, a sprite, is sent as it is, every pixel kept)
+	let data = url;
+	const k = Math.min(1, NCMAX / Math.max(im.naturalWidth, im.naturalHeight));
+	if (k < 1 || file.type === 'image/gif') {
+		const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+		const x = c.getContext('2d'); x.imageSmoothingEnabled = k < 1; x.drawImage(im, 0, 0, c.width, c.height);
+		data = c.toDataURL('image/png'); if (data.length > 880000) data = c.toDataURL('image/webp', 0.9);
+	}
+	NC.data = data; NC.img.src = data; NC.img.hidden = false; NC.dropText.hidden = true; NC.send.disabled = false;
+	NC.msg.textContent = `ready: ${im.naturalWidth} × ${im.naturalHeight}${k < 1 ? ', sent at ' + Math.round(im.naturalWidth * k) + ' × ' + Math.round(im.naturalHeight * k) : ''}`;
+}
+async function ncSend() {
+	if (!NC.data || NC.busy) return;
+	NC.busy = true; NC.send.disabled = true; NC.msg.textContent = 'sending…';
+	const r = await call('creature-request', { image: NC.data, name: NC.name.value.trim(), notes: NC.notes.value.trim() });
+	NC.busy = false;
+	if (!r || r.error) { NC.send.disabled = false; NC.msg.textContent = 'not sent: ' + (r && r.error || 'no answer'); return; }
+	LAB.requests.push(r.id);
+	NC.data = null; NC.img.hidden = true; NC.img.removeAttribute('src'); NC.dropText.hidden = false; NC.name.value = ''; NC.notes.value = '';
+	NC.msg.textContent = 'sent: it is in the bug-report list as a task'; ncList();
+}
+async function ncList() {
+	const r = await call('bug-list', {});
+	const mine = ((r && r.bugs) || []).filter((b) => b.context && b.context.kind === 'creature').sort((a, b) => b.ts - a.ts);
+	NC.list.textContent = mine.length ? '' : 'none yet';
+	for (const b of mine) {
+		const it = document.createElement('div'); it.className = 'nc-item';
+		const img = document.createElement('img'); img.alt = ''; it.appendChild(img);
+		const t = document.createElement('span'); t.textContent = b.title.replace(/^New creature:?\s*/, '') || 'from an image'; it.appendChild(t);
+		NC.list.appendChild(it);
+		call('creature-image', { key: b.context.image }).then((x) => { if (x && x.image) img.src = x.image; });
+	}
+}
+function ncOpen() { NC.box.hidden = false; NC.msg.textContent = ''; ncList(); setTimeout(() => NC.drop.focus(), 0); }
+function ncClose() { NC.box.hidden = true; }
+function wireNc() {
+	$('.b-newcreature').addEventListener('click', ncOpen);
+	$('.b-nc-close').addEventListener('click', ncClose);
+	NC.send.addEventListener('click', ncSend);
+	NC.file.addEventListener('change', () => ncRead(NC.file.files[0]));
+	NC.drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); NC.file.click(); } });
+	for (const ev of ['dragenter', 'dragover']) NC.drop.addEventListener(ev, (e) => { e.preventDefault(); NC.drop.classList.add('is-over'); });
+	for (const ev of ['dragleave', 'drop']) NC.drop.addEventListener(ev, () => NC.drop.classList.remove('is-over'));
+	NC.drop.addEventListener('drop', (e) => { e.preventDefault(); ncRead(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+	addEventListener('paste', (e) => { if (NC.box.hidden) return; const f = [...((e.clipboardData && e.clipboardData.files) || [])][0]; if (f) { e.preventDefault(); ncRead(f); } });
+	addEventListener('keydown', (e) => { if (!NC.box.hidden && e.key === 'Escape') ncClose(); });
+}
+
 // ---------------------------------------------------------------- start
-const LAB = window.__lab = { ready: false, saved: [], state: () => ({ set: L.set && L.set.id, i: L.i, n: L.list.length, num: L.cur && L.cur.num, name: L.cur && L.cur.name, anim: L.anim, dir: L.dir, frame: L.frame, playing: L.playing, spin: L.spin, x: L.x, y: L.y, dummyHit: L.dummy.hit, verdict: verdict() }),
+const LAB = window.__lab = { ready: false, saved: [], requests: [], openNew: () => ncOpen(), state: () => ({ set: L.set && L.set.id, i: L.i, n: L.list.length, num: L.cur && L.cur.num, name: L.cur && L.cur.name, anim: L.anim, dir: L.dir, frame: L.frame, playing: L.playing, spin: L.spin, x: L.x, y: L.y, dummyHit: L.dummy.hit, verdict: verdict() }),
 	sets: () => SETS.map((s) => ({ id: s.id, name: s.name, n: entriesOf(s).length })), useSet: (id) => useSet(id), select: (i) => select(i), find: (num) => { const j = L.list.findIndex((s) => s.num === num); if (j >= 0) select(j); return j; },
 	colours: () => { const a = animOf(L.anim); return a ? L.colours.get(sheetUrl(L.anim)) || null : null; } };
 (async () => {
@@ -293,7 +350,7 @@ const LAB = window.__lab = { ready: false, saved: [], state: () => ({ set: L.set
 	if (r && r.verdicts) L.verdicts = r.verdicts;
 	// (on a small screen the creature is drawn at twice its size from the start)
 	if (innerWidth < 860) { L.over.big = true; const b = document.querySelector('.lab-overlays [data-o="big"]'); if (b) b.checked = true; }
-	wire();
+	wire(); wireNc();
 	useSet(new URLSearchParams(location.search).get('set') || 'real');
 	const want = Number(new URLSearchParams(location.search).get('id'));
 	if (Number.isFinite(want) && want) LAB.find(want);
