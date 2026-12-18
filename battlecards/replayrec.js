@@ -254,8 +254,28 @@ export async function repackSlim(id) {
 	} catch { return rec.code; }
 }
 
+// A tape is uploaded ONCE: its short id is kept on its index entry (shareId), and any later ask for a link gets that id. A run
+// uploads every fight as it ends (its playlist); "Copy replay link" on the same fight then uploaded it again, and when that
+// second call failed the player got the raw replay code, never a /r/ link (instinctgauntlet, 2026-12-03: nine reports, fights
+// of every length). A failed upload is tried once more before giving up.
+const _uploading = new Map();   // (a tape being uploaded: its promise, so two asks at once share one upload)
 export async function uploadReplay(id) {
 	if (!MPX.mpMode()) return null; // not logged in → caller copies the code instead (no 401/logout)
+	const known = (loadIndex().find(r => r.id === id) || {}).shareId;
+	if (known) return known;
+	if (_uploading.has(id)) return _uploading.get(id);
+	const p = (async () => {
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const sid = await uploadOnce(id);
+			if (sid) { const list = loadIndex(), rec = list.find(r => r.id === id); if (rec) { rec.shareId = sid; store(list); } return sid; }
+			if (attempt === 0) await new Promise(r => setTimeout(r, 1500));
+		}
+		return null;
+	})();
+	_uploading.set(id, p);
+	try { return await p; } finally { _uploading.delete(id); }
+}
+async function uploadOnce(id) {
 	const code = await repackSlim(id); // old fat tapes shrink before they hit the size cap
 	if (!code) return null;
 	// (the label names it in the account's replay library: the Watch page, the profile)

@@ -185,9 +185,11 @@ register('summon-copy-self', ({ state, pi, target, source, enemies, scaled, hm, 
 
 register('resummon-remembered', ({ state, pi, target, source, enemies, scaled, hm, pickEnemy, enemyHero, chosenCreature, healCreature, buffCreature, boost }, e) => {
 			// Moat Lurker's Deathrattle (count>1: Carnivorous Cube summons 2 copies)
-			if (source?.moatVictim && state.cardsById[source.moatVictim]) {
-				for (let i = 0; i < (e.count || 1); i++) summon(state, pi, state.cardsById[source.moatVictim]);
-			}
+			// (on the creature that remembered, or on the game when a spell did: Reincarnate)
+			const holder = source?.moatVictim ? source : state.moatVictim ? state : null;
+			const def = holder && (state.cardsById[holder.moatVictim] || holder.moatVictimDef);
+			if (def) for (let i = 0; i < (e.count || 1); i++) summon(state, pi, def);
+			if (holder === state) { state.moatVictim = null; state.moatVictimDef = null; }
 });
 
 
@@ -1086,7 +1088,9 @@ register('summon-from-deck-keyword', ({ state, pi, target, source, enemies, scal
 register('summon-random-died-game', ({ state, pi, target, source, enemies, scaled, hm, pickEnemy, enemyHero, chosenCreature, healCreature, buffCreature, boost }, e) => { {
 			// Psychopomp: summon a random friendly creature that died this game, optionally granting a keyword
 			const p = state.players[pi];
-			const pool = [...new Set(p.deathLogIds)].map(id => state.cardsById[id]).filter(d => d && d.type === 'creature' && (!e.requireKeyword || (d.keywords || []).includes(e.requireKeyword)) && (e.maxCost == null || (d.cost || 0) <= e.maxCost) && (e.minCost == null || (d.cost || 0) >= e.minCost)); // Wakener of Souls / Ravenous Felhunter / Ferocious Felbat
+			// (differentFromSelf: Wakener of Souls resurrects "a different friendly Deathrattle creature": it brought back more
+			//  Wakeners, a wall that grew with every trade, a 2026-11-15 report)
+			const pool = [...new Set(p.deathLogIds)].filter(id => !(e.differentFromSelf && source && id === source.id)).map(id => state.cardsById[id]).filter(d => d && d.type === 'creature' && (!e.requireKeyword || (d.keywords || []).includes(e.requireKeyword)) && (e.maxCost == null || (d.cost || 0) <= e.maxCost) && (e.minCost == null || (d.cost || 0) >= e.minCost)); // Wakener of Souls / Ravenous Felhunter / Ferocious Felbat
 			if (pool.length) { const def = pool[Math.floor(state.rng() * pool.length)]; for (let n = 0; n < (e.count || 1); n++) { const c = summon(state, pi, def); if (c && e.grant && !c.keywords.includes(e.grant)) c.keywords.push(e.grant); } } // count 2 = resurrect + a copy
 } });
 

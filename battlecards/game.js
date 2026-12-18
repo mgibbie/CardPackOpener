@@ -65,6 +65,7 @@ function modifierLinesHtml(card) {
 // replay (?amreplay=, amreplay-get) is public in the same way.
 if (!/[?&](rshare|replay|rrun|amreplay)=/.test(location.search)) MPX.requireLogin();
 export const MP_ON = MPX.mpMode();
+Col.goldIsAccounts(MP_ON);   // (signed in, gold is the account's: the offline wallet is not counted on: collection.js)
 import { CARD_W, CARD_H, CARD_D, makeFaceTexture, makeBackTexture, classNameOf, classColorOf, drawCardFace, makeTokenTexture, TOKEN_W, TOKEN_H, drawHeroPortrait, drawPowerOrb, artListeners, artIdOf, generatedCardIds } from './cardart.js';
 import * as Rec from './replayrec.js';
 import * as RunRep from './runreplay.js';
@@ -4207,7 +4208,14 @@ function nextEvent() {
 			floatText('✦', '#c9b8ff', creaturePos(ev.card.uid));
 			delay = 240;
 			break;
-		case 'walkerArrived': delay = 300; break; // the generic play event already logs it
+		// (a card's Start of Game effect, run from the deck before the first turn, said nothing: Ysera, Emerald Aspect gave BOTH
+		//  players +5 maximum Mana, and a fight opening at 1/6 Mana read as a bug, 2026-11-13 and 11-23 reports. Now it is said.)
+		case 'startOfGame': {
+			const d = GS.state && GS.state.cardsById && GS.state.cardsById[ev.cardId], m = d && /Start of Game:\s*([^.]*\.)/.exec(d.description || '');
+			log(`✨ Start of Game: ${possOf(ev.player)} ${ev.name}${m ? ' — ' + m[1] : ''}`);
+			break;
+		}
+				case 'walkerArrived': delay = 300; break; // the generic play event already logs it
 		case 'walkerAbility': {
 			log(`${possOf(ev.player)} ${ev.card.name}: ${ev.text}`);
 			const ent = entities.get(ev.card.uid);
@@ -4506,7 +4514,10 @@ function pick(ev, excludeUid = null) {
 	// a card being dragged floats under the cursor; skip it so drops read the
 	// creature/hero behind it, not the card in your hand
 	const meshes = [];
-	for (const e of entities.values()) if (e.mesh.userData.uid !== excludeUid) meshes.push(e.mesh);
+	// (and a card that is no longer anywhere in the game is looked through too: a creature gone mid-ability left its mesh in
+	//  `entities`, raycast though unseen, and every click on the hand hit it. Jace's +1 Scry and -2 bounce "froze" the canvas this
+	//  way three times, the hover stuck on a dead Roaming Throne: 2026-11-15/16 reports)
+	for (const e of entities.values()) { const u = e.mesh.userData.uid; if (u !== excludeUid && (u == null || cardOf(u))) meshes.push(e.mesh); }
 	if (heroPanelMesh.visible && excludeUid !== 'heropanel') meshes.push(heroPanelMesh);
 	const hits = raycaster.intersectObjects(meshes);
 	if (!hits.length) return null;
@@ -5150,7 +5161,7 @@ renderer.domElement.addEventListener('pointerdown', ev => {
 	menuDragCandidate = null; // each press starts a fresh gesture
 	if (spectateMode || replayMode || duel.busy) return;
 	if (ev.button !== 0 || !GS.state || GS.state.over) return;
-	let uid = pick(ev);
+	let uid = pick(ev, GS.pending && GS.pending.card ? GS.pending.card.uid : null);   // (mid-targeting, look through the card being played: tryCommitTargetAt)
 	// a hovered hand card lifts clear of the cursor (fitCardOnScreen); a press
 	// still under it in its column is aimed at that card, so grab it
 	if (uid == null && GS.hoverUid != null && !GS.pending && !GS.selectedAttacker) {
@@ -5486,7 +5497,10 @@ function heroPanelAt(x, y) {
 }
 
 function tryCommitTargetAt(ev) {
-	const uid = pick(ev);
+	// (the card being played is shown large over the board while its target is chosen: a click on a creature behind it hit the
+	//  card itself, and nothing was chosen. Heroes worked, their panels are found another way. A 2026-12-03 report: Hunt and
+	//  Firemaw could not be aimed at a creature.) The card in question is looked through.
+	const uid = pick(ev, GS.pending && GS.pending.card ? GS.pending.card.uid : null);
 	const card = cardOf(uid);
 	const heroPi = heroPanelAt(ev.clientX, ev.clientY);
 	const slop = TOUCH ? 44 : 14; // release-side fat-finger reach (see nearestTargetAt)
@@ -5959,6 +5973,8 @@ window.__game = {
 	armAttack(uid) { GS.selectedAttacker = uid; updateHud(); },
 	// what a press at this point of the screen would land on (a card's uid, 'heropanel' or null): for a test to say why a press did nothing
 	pickAt(x, y) { return pick({ clientX: x, clientY: y }); },
+	// (a test's hook: lay one card's mesh just over another's, toward the camera, as a leftover mesh of a gone card might lie)
+	meshOver(uid, overUid) { const A = entities.get(uid), B = entities.get(overUid); if (!A || !B) return false; A.mesh.position.copy(B.mesh.position).lerp(camera.position, 0.05); A.mesh.quaternion.copy(B.mesh.quaternion); A.mesh.updateMatrixWorld(true); return true; },
 	get telegraphs() { return GS.telegraphs.map(t => ({ ...t })); }, // attack-forecast arrows (enemy turns + replays)
 	// 3D hero-panel test hooks: screen positions of the orb and the panel body
 	get hoverUid() { return GS.hoverUid; }, get handMini() { return GS.handMini; }, get heroOrbCost() { return heroOrbCost; }, get weaponBadgeUV() { return weaponBadgeUV && { ...weaponBadgeUV }; },
@@ -5996,6 +6012,7 @@ window.__game = {
 	duel,
 	get HUMAN() { return GS.HUMAN; },
 	actPlay: (...a) => actPlay(...a),
+	playFromHand: (uid, x, y) => { const c = cardOf(uid); if (c) playFromHand(c, x != null ? { clientX: x, clientY: y } : null, undefined); },   // (a hand card dropped at (x, y), as a drag would: its target prompt opens)
 	actEndTurn: () => actEndTurn(),
 	actAttack: (...a) => actAttack(...a),
 	publishDuel: () => publishDuel(),

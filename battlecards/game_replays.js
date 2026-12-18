@@ -10,7 +10,7 @@ import { clipStart, clipButton } from '../site/clip.js';
 import {
 	$, MP_ON, activeRunIO, aiMatchId, amreplayId, arenaRunMode, asyncGame, banner, buildPanels, buildSlotMarkers, duel,
 	duelsRunMode, dungeonOverlay, dungeonRunMode, finalfantasyRunMode, frameCamera, heistRunMode,
-	logFull, logHistory, logLinks, lorequestRunMode, middleearthRunMode, multiverseRunMode, nameOf,
+	log, logFull, logHistory, logLinks, lorequestRunMode, middleearthRunMode, multiverseRunMode, nameOf,
 	overlayButton, pendingFx, renderLogFull, replayId, replayMode, rrunId, rshareId, runModeName,
 	saveAsyncSnapshot, saveRunSnapshot, spectateMode, swordcoastRunMode, tombsRunMode, updateHud,
 	wake, watchResultLine,
@@ -124,7 +124,9 @@ export function addReplayButtons(el) {
 		banner('Preparing share link…', 1500);
 		const shareId = await Rec.uploadReplay(id);
 		if (shareId) {
-			copyText(location.origin + '/r/' + shareId, 'Replay link copied — anyone can watch it.');
+			const url = location.origin + '/r/' + shareId;
+			copyText(url, 'Replay link copied — anyone can watch it.');
+			log('🔗 Replay link: ' + url);   // (on screen too, to select by hand where the clipboard is blocked: a 2026-11-15 report)
 		} else {
 			const code = Rec.exportCode(id);
 			if (code && code.length > 1_400_000) copyText(code, 'This replay is too large for a short link — copied the full replay code instead (import it via Replays → Import).');

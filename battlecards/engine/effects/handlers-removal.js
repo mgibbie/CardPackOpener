@@ -25,7 +25,7 @@ import {
 	installSecret, addCoin, damageHero, hp, availableMana, isDead,
 	opponentsOf, freezeCreature, STARTING_LIFE, KW, MAX_BASE_MANA, CTHUN_BASE, MAX_HERO_POWERS, BOOST_TABLES,
 	applyGift, schoolOf, recomputeAuras, sweepDeaths, counterStackEntry,
-	findCreature, silenceCreature, isSpellType, heroAttackValue, fireOngoing,
+	copyDefOf, findCreature, silenceCreature, isSpellType, heroAttackValue, fireOngoing,
 	checkGameOver, questTick, disguiseCreature,
 	spendMana, breakWeapon, resolveCombat, addCardToHand, syncCthun, degradeWeapon,
 	runBattlecry, kindredActive, firePonder,
@@ -156,7 +156,10 @@ register('repeat-last-battlecry', ({ state, pi, target, source, enemies, scaled,
 register('destroy-and-remember', ({ state, pi, target, source, enemies, scaled, hm, pickEnemy, enemyHero, chosenCreature, healCreature, buffCreature, boost }, e) => {
 			// Moat Lurker: destroy a creature; its Deathrattle brings it back
 			const t = chosenCreature();
-			if (t && source) { source.moatVictim = t.id; t.damage = t.maxHealth; t.shield = false; emit(state, { type: 'destroy', uid: t.uid }); }
+			// (Reincarnate is a spell: with no creature to hold the memory the game holds it. A token made inline, Lair of the Hydra's
+			//  Hydra, has no card to look up by id: its own definition is kept. A 2026-11-13 report: the Hydra died and never came back.)
+			const holder = source || state;
+			if (t) { holder.moatVictim = t.id; holder.moatVictimDef = state.cardsById[t.id] ? null : copyDefOf(state, t); t.damage = t.maxHealth; t.shield = false; emit(state, { type: 'destroy', uid: t.uid }); }
 });
 
 
@@ -662,7 +665,10 @@ register('sacrifice-friendly', ({ state, pi, target, source, enemies, scaled, hm
 			// with no Wisp the whole spell fizzles, draw included).
 			const pool = state.players[pi].board.filter(c => c !== source && !isDead(c) && c.type === 'creature' && (!e.name || c.name === e.name));
 			if (!pool.length) return;
-			const victim = pool[Math.floor(state.rng() * pool.length)];
+			// (a chosen friendly creature, when the card asks for one: Ob Nixilis's Cruelty took a random one, not the one meant, a
+			//  2026-11-16 report. With no choice (an AI, a card that names no target) a random one, as before)
+			const chosen = target && target.type === 'creature' ? chosenCreature() : null;
+			const victim = chosen && pool.includes(chosen) ? chosen : pool[Math.floor(state.rng() * pool.length)];
 			const mv = victim.cost || 0;
 			if (e.tempBuffTeam && mv > 0) {
 				for (const c of state.players[pi].board) {
@@ -999,10 +1005,12 @@ register('damage-adjacent', ({ state, pi, target, source, enemies, scaled, hm, p
 				const board = state.players[t.controller].board;
 				const idx = board.indexOf(t);
 				const neighbors = [board[idx - 1], board[idx + 1]].filter(Boolean);
-				let hurt = damageCreature(state, t, boost(e.value), null) || 0;
+				// (noDamage: a freeze of the creature and its neighbours with no damage, Bitter End. Written as 0 damage and 1 splash,
+				//  it hurt both neighbours, so its "destroy any that are damaged" always took them; Spell Damage would boost a 0 too)
+				let hurt = e.noDamage ? 0 : damageCreature(state, t, boost(e.value), null) || 0;
 				if (e.freeze) freezeCreature(state, t);
 				for (const nb of neighbors) {
-					hurt += damageCreature(state, nb, boost(e.splash), null) || 0;
+					if (!e.noDamage) hurt += damageCreature(state, nb, boost(e.splash), null) || 0;
 					if (e.freeze) freezeCreature(state, nb);
 				}
 				if (e.lifesteal && hurt > 0) healHero(state, pi, hurt); // Felscream Blast
@@ -1397,11 +1405,15 @@ register('damage-then', ({ state, pi, target, source, enemies, scaled, hm, pickE
 			}
 			const t = chosenCreature();
 			if (t) {
+				const was = t.damage || 0;
 				damageCreature(state, t, v, null);
+				// (Eternal Firebolt: "Lifesteal. Deal 3 damage..." dealt it and healed nothing, a 2026-11-17 report)
+				if (e.lifesteal) { const hurt = Math.max(0, (t.damage || 0) - was); if (hurt > 0) healHero(state, pi, hurt); }
 				const branch = isDead(t) ? e.ifDies : e.ifSurvives;
 				if (branch) execEffects(state, pi, branch, target, source);
 			} else if (target?.type === 'hero') {
 				damageHero(state, target.player, v, pi);
+				if (e.lifesteal && v > 0) healHero(state, pi, v);
 				if (e.ifSurvives) execEffects(state, pi, e.ifSurvives, target, source); // heroes survive
 			}
 } });
@@ -1756,6 +1768,14 @@ register('destroy-all', ({ state, pi, target, source, enemies, scaled, hm, pickE
 			const all = [];
 			const wipeBoards = e.side === 'enemy' ? enemies.map(o => state.players[o]) : state.players;
 			for (const pl of wipeBoards) for (const c of pl.board) if (!isDead(c)) all.push(c);
+			// (targetAndNeighbors: only the chosen creature and the two beside it. Bitter End, "Freeze a creature and its neighbors.
+			//  Destroy any that are damaged.", destroyed every damaged creature on the board, its caster's too: a 2026-11-13 report)
+			if (e.targetAndNeighbors) {
+				const t = target && target.type === 'creature' ? findCreature(state, target.uid) : null;
+				const row = t ? state.players[t.controller].board : [], at = t ? row.indexOf(t) : -1;
+				const near = new Set(at < 0 ? [] : [row[at - 1], t, row[at + 1]].filter(Boolean));
+				for (let k = all.length - 1; k >= 0; k--) if (!near.has(all[k])) all.splice(k, 1);
+			}
 			let spare = null;
 			if (e.others && source) spare = source;
 			if (e.spareRandom && all.length) spare = all[Math.floor(state.rng() * all.length)];
