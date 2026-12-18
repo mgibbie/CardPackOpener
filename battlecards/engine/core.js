@@ -2329,6 +2329,7 @@ export function playCard(state, pi, cardUid, target, choice, position, useAlt, k
 	if (card.type === 'weapon' && p.nextWeaponDiscount > 0) p.nextWeaponDiscount = 0; // Space Pirate: spent by the next weapon
 	if (card.id === 'gdb_launch_starship' && p.nextLaunchDiscount > 0) p.nextLaunchDiscount = 0; // SCV: spent by the launch
 	if (p.nextNameDiscount && (card.name || '').includes(p.nextNameDiscount.substr)) p.nextNameDiscount = null; // Murloc Rafaam: spent
+	if (p.nextStaticDiscount && card.type === 'creature' && card.static?.type === p.nextStaticDiscount.static) p.nextStaticDiscount = null; // Primordial Studies: spent
 	if (isSpellType(card) && p.nextSchoolDiscount && schoolOf(card) === p.nextSchoolDiscount.school) p.nextSchoolDiscount = null; // Holy Cowboy: spent by the next matching spell
 	if (card.type === 'creature' && p.nextTribeDiscount && p.nextTribeDiscount.count > 0 && (card.tribe || '').includes(p.nextTribeDiscount.tribe)) { if (p.nextTribeDiscount.overload) p.overloadPending = (p.overloadPending || 0) + p.nextTribeDiscount.overload; p.nextTribeDiscount.count -= 1; if (p.nextTribeDiscount.count <= 0) p.nextTribeDiscount = null; } // Clownfish / Planetary Navigator
 	if (p.nextCardsDiscount && p.nextCardsDiscount.count > 0) { p.nextCardsDiscount.count -= 1; if (p.nextCardsDiscount.count <= 0) p.nextCardsDiscount = null; } // Scabbs: consumed per card

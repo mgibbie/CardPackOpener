@@ -127,6 +127,8 @@ export function pickTarget(state, pi, card) {
 			// generic effect-driven cards: aim helpful effects at ourselves,
 			// harmful ones at the biggest enemy (combo line replaces base effects)
 			const fxList = (card.combo && state.players[pi].cardsPlayedThisTurn >= 1) ? card.combo : card.effects;
+			// (a chosen sacrifice, Ob Nixilis's Cruelty: give up the least of its own creatures)
+			if (fxList?.some(e => e.type === 'sacrifice-friendly' && e.target)) return myCreatures.length ? [...myCreatures].sort((a, b) => threatScore(creatureOf(state, a)) - threatScore(creatureOf(state, b)))[0] : null;
 			const first = fxList?.find(e => CHOSEN_TYPES.has(e.type));
 			if (first?.type === 'set-hero-health') {
 				// only worth it against a healthier enemy hero
@@ -155,7 +157,9 @@ export function pickTarget(state, pi, card) {
 			if (HOSTILE_TYPES.has(first?.type)) {
 				if (enemyCreatures.length) return byThreat(enemyCreatures)[0];
 				if (['damage', 'destroy', 'damage-then', 'draw-damage', 'conditional'].includes(first.type)) {
-					return weakestHero(state, enemyHeroes) || legal[0];
+					// (never its own side: with no enemy to hit, Gideon's Defeat killed Gideon's own Avenger, Heartless Act Lukka's own
+					//  Batty Barker, 2026-11-23 reports. Nothing to aim at: no target, and a Choose One takes its other branch)
+					return weakestHero(state, enemyHeroes) || legal.find(t => t.player !== pi) || null;
 				}
 				return null; // debuffs/steals are wasted without an enemy creature
 			}

@@ -24,7 +24,14 @@ export function getGold() {
 	}
 	return v;
 }
+// Signed in, gold is the ACCOUNT's (the server pays it; game.js accountGold), and this browser's counter is the offline
+// wallet only. It used to go on counting signed-in rewards too, never saved to the account, so a fresh session showed it
+// "rolled back" to whatever it last was there, beside a much larger account balance (instinctgauntlet, 2026-11-13..17: eight
+// reports of 125 to 6,050 gold "lost", and "two different balances coexist"). Signed in, it is left alone.
+let accountGold = false;
+export function goldIsAccounts(on) { accountGold = !!on; }
 export function earnGold(n) {
+	if (accountGold) return;
 	safeSaveStr(GOLD_KEY, getGold() + n);
 }
 export function spendGold(n) {

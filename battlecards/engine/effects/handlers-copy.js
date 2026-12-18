@@ -770,6 +770,20 @@ register('copy-each-friendly-to-hand', ({ state, pi }) => { {
 } });
 
 
+register('summon-attack-each-enemy', ({ state, pi, enemies }, e) => {
+	// Impfestation: "Summon a 3/3 Dread Imp for each enemy creature. They attack them, then die." (a 2026-11-17 report: it made one
+	// idle 3/3 named "Dread Imp to attack each enemy", from a garbled import)
+	const foes = [];
+	for (const o of enemies) for (const fc of state.players[o].board) if (!isDead(fc) && fc.type === 'creature') foes.push(fc);
+	// (summonId: the token whose art it wears, the Imp's)
+	const def = { id: e.summonId || 'token_imp', name: e.name || 'Dread Imp', type: 'creature', cost: e.attack || 3, rarity: 'common', attack: e.attack || 3, health: e.health || 3, tribe: e.tribe || 'Demon', token: true, keywords: [] };
+	const made = [];
+	for (const t of foes) { const c = summon(state, pi, def); if (c) made.push([c, t]); }
+	for (const [c, t] of made) if (!isDead(c) && !isDead(t)) { c.sick = false; resolveCombat(state, pi, c.uid, { type: 'creature', uid: t.uid, player: t.controller }); }
+	for (const [c] of made) if (!isDead(c) && c.zone === 'board') { c.damage = c.maxHealth; c.doomed = true; c.shield = false; emit(state, { type: 'destroy', uid: c.uid }); }
+});
+
+
 register('summon-enemy-copy-attack-original', ({ state, pi, chosenCreature, enemies }, e) => { {
 			// Funhouse Mirror: summon a copy of an enemy minion under your control; it attacks the original.
 			// Soul Mirror (all): every enemy creature gets a copy, and each attacks its original.
@@ -856,6 +870,12 @@ register('transform', ({ state, pi, target, source, enemies, scaled, hm, pickEne
 					attack: opt.attack, health: opt.health,
 					keywords: opt.keywords || [],
 				}, t.controller);
+				// (Baroness Vashj: "If this would transform into a creature, create that creature instead." She stays; the new one is
+				//  summoned beside her, if there is room. A 2026-11-14 report: Mutate replaced her like any other.)
+				if (state.cardsById[t.id]?.transformCreates) {
+					summon(state, t.controller, { id: tok.id, name: tok.name, type: 'creature', cost: 0, rarity: 'common', token: true, description: tok.description, attack: tok.attack, health: tok.maxHealth, keywords: [...(tok.keywords || [])], artFrom: tok.artFrom });
+					return;
+				}
 				tok.zone = 'board';
 				tok.sick = t.sick;
 				const board = state.players[t.controller].board;
@@ -967,7 +987,10 @@ register('discover', ({ state, pi, target, source, enemies, scaled, hm, pickEnem
 			const enemyHandDefs = () => { const foe = enemies[0]; return foe == null ? [] : state.players[foe].hand.map(c => state.cardsById[c.id] || c).filter(d => d && !d.token); }; // Madame Lazul
 			const diedDefs = () => [...new Set(state.players[pi].deathLogIds)].map(id => state.cardsById[id]).filter(d => d && d.type === 'creature'); // Body Wrapper
 			const discoverCost = e.costFromMana ? availableMana(state.players[pi]) : e.cost; // Scrappy Scavenger: Cost = your remaining Mana
-			const discoverPool = () => (e.fromEnemyDeck ? enemyDeckDefs() : e.fromEnemyHand ? enemyHandDefs() : e.fromDied ? diedDefs() : e.fromOwnDeck ? ownDeckDefs() : Object.values(state.cardsById)).filter(d => {
+			// (ids: exactly these cards, e.g. Malfurion's Gift's Feral Rage, Wild Growth or Swipe. cardClass 'enemy': a card of the
+			//  opponent's class, Spore Hallucination; a 2026-11-14 report: both offered any card of the wrong pool)
+			const enemyClass = enemies[0] != null ? state.players[enemies[0]].heroClass : null;
+			const discoverPool = () => e.ids ? e.ids.map(id => state.cardsById[id]).filter(Boolean) : (e.fromEnemyDeck ? enemyDeckDefs() : e.fromEnemyHand ? enemyHandDefs() : e.fromDied ? diedDefs() : e.fromOwnDeck ? ownDeckDefs() : Object.values(state.cardsById)).filter(d => {
 				// correspondence-only alternates exist solely in play-by-mail games
 				// (the format that bans countering); normal pools never offer them
 				if (d.corrOnly && !state.noInstantResponses) return false;
@@ -995,6 +1018,7 @@ register('discover', ({ state, pi, target, source, enemies, scaled, hm, pickEnem
 				if (e.requireRewind && !(d.rewind > 0)) return false; // Morchie: a Rewind card
 				if (e.requireCorrupt && !d.corrupt) return false; // Gift of the Old Gods (Duels): a Corrupt card
 				if (e.requireKeyword && !(d.keywords || []).includes(e.requireKeyword)) return false;
+				if (e.cardClass === 'enemy' && enemyClass && !((d.cardClass || 'neutral') === enemyClass || (d.cardClass || '').split('__').includes(enemyClass))) return false;
 				if (e.cardClasses && !e.cardClasses.includes(d.cardClass || 'neutral')) return false; // Grimestreet Informant / Kabal Courier / Lotus Agents
 				if (e.requireOverload && !((d.overload || 0) > 0)) return false; // Finders Keepers: a card with Overload
 				if (e.chooseOne && !(Array.isArray(d.choices) && d.choices.length)) return false; // Worthy Expedition: a Choose One card

@@ -273,6 +273,7 @@ export function effectiveCost(state, pi, card) {
 		c = Math.max(0, c - (card.costReducePerTribe.value || 1) * n);
 	}
 	if (p.nextNameDiscount && (card.name || '').includes(p.nextNameDiscount.substr)) c = Math.max(0, c - p.nextNameDiscount.value); // Murloc Rafaam
+	if (p.nextStaticDiscount && card.type === 'creature' && card.static?.type === p.nextStaticDiscount.static) c = Math.max(0, c - p.nextStaticDiscount.value); // Primordial Studies
 	if (p.mugMagic && card.type === 'creature' && (p.creaturesPlayedThisTurn || 0) === 0) c = Math.max(0, c - 2); // Mug's Magic: first minion each turn
 	if (card.temporary && p.nextTempDiscount > 0) c = Math.max(0, c - p.nextTempDiscount); // Spelunker
 	if (p.leylineDiscount > 0 && (card.name || '').includes('Leyline')) c = Math.max(0, c - p.leylineDiscount); // Ley Walker

@@ -132,6 +132,7 @@ const CHOSEN = {
 	'double-attack': { creature: 'creature', 'friendly-creature': 'friendly-creature' },
 	bounce: { creature: 'creature', 'enemy-creature': 'enemy-creature', 'friendly-creature': 'friendly-creature', permanent: 'permanent' },
 	'mind-control': { 'enemy-creature': 'enemy-creature' },
+	'sacrifice-friendly': { 'friendly-creature': 'friendly-creature' }, // Ob Nixilis's Cruelty: the one you choose
 	transform: { creature: 'creature', 'enemy-creature': 'enemy-creature', 'friendly-creature': 'friendly-creature' },
 	'transform-into-chosen': { creature: 'creature', 'enemy-creature': 'enemy-creature', 'friendly-creature': 'friendly-creature' },
 	'transform-copy': { creature: 'creature', 'friendly-creature': 'friendly-creature', 'enemy-creature': 'enemy-creature' },
@@ -238,7 +239,10 @@ export function targetSpec(state, pi, card, choice) {
 	// passes the CHOSEN target down to its branches (the conditional handler hands
 	// `target` to execEffects), so the branches decide what to ask for — Karn's Touch,
 	// Chandra's Fury, Sensory Deprivation (2026-10-12: the card resolved untargeted)
-	const _expand = list => list.flatMap(e => (!e.target && (e.then || e.else)) ? [e, ..._expand([...(e.then || []), ...(e.else || [])])] : [e]);
+	// (the same for a Corpse spend: its handler hands the chosen target to the effects it pays for. Marrow Manipulator hit the
+	//  enemy hero untargeted, and Morbid Swarm's 4 damage hit nothing: a 2026-11-16/17 report)
+	const PASS_TARGET = new Set(['spend-corpses', 'spend-corpses-up-to']);
+	const _expand = list => list.flatMap(e => (!e.target && (e.then || e.else)) ? [e, ..._expand([...(e.then || []), ...(e.else || [])])] : (!e.target && PASS_TARGET.has(e.type) && Array.isArray(e.effects)) ? [e, ..._expand(e.effects)] : [e]);
 	for (const e of _expand(_specEffects)) {
 		if (gateUnmet(state, pi, e, card)) continue; // Gyreworm with no Elemental last turn: no prompt for a 0-damage battlecry
 		let kind = CHOSEN[e.type]?.[e.target];

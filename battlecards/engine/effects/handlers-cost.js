@@ -139,6 +139,12 @@ register('set-self-hp-cost', ({ state, pi, target, source, enemies, scaled, hm, 
 });
 
 
+register('next-static-discount', ({ state, pi }, e) => {
+	// Primordial Studies: "Your next one [a Spell Damage creature] costs (1) less." (it had no such effect: a 2026-11-16 report)
+	state.players[pi].nextStaticDiscount = { static: e.hasStatic, value: e.value || 1 };
+});
+
+
 register('next-name-discount', ({ state, pi, target, source, enemies, scaled, hm, pickEnemy, enemyHero, chosenCreature, healCreature, buffCreature, boost }, e) => {
 			// Murloc Rafaam: the next card matching a name costs less
 			state.players[pi].nextNameDiscount = { substr: e.substr, value: e.value || 0 };
