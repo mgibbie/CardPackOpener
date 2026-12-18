@@ -36,3 +36,6 @@ tools/micasurvivor/__pycache__/
 overworld/tests/*.png
 # b333ps simulator: the songs (deployed to their own Pages project, magepunk-b333ps-audio: npm run deploy-b333ps-audio)
 b333ps/audio/
+
+# the Sprite Completion Project: raw image-model output (large; the packed sheets go in spritelab/sets/)
+tools/sprites/raw/

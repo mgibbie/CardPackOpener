@@ -1,1 +1,8 @@
-[]
+[
+	{
+		"id": "gemini-pilot",
+		"name": "Gemini pilot",
+		"base": "/spritelab/sets/gemini-pilot/",
+		"meta": "/spritelab/sets/gemini-pilot/meta.json"
+	}
+]
