@@ -116,6 +116,20 @@ function say(V, e) {
 		case 'hide': return `${petName(V, e.uid)} hid under ${petName(V, e.under)}`;
 		case 'reveal': return `${petName(V, e.uid)} was revealed!`;
 		case 'retreat': return `${petName(V, e.uid)} flew back to the Palette`;
+		// (rules rev 10: the second printing's first batch)
+		case 'blizzard': return `❄ ${seatName(V, e.seat)}'s Rivals can't move to the Canvas until ${seatName(V, e.seat)}'s next turn`;
+		case 'thawcanvas': return `The Canvas thaws: everyone can move to it again`;
+		case 'beam': return `🔊 The next power a Rival of ${seatName(V, e.seat)}'s sets off won't work`;
+		case 'beamoff': return null;
+		case 'beamed': return `🔊 ${petName(V, e.uid)}'s ${e.name} doesn't work (Sound Beam)`;
+		case 'shrink': return `${petName(V, e.uid)} shrinks and hides: ${e.k ? e.k + ' color' + (e.k === 1 ? '' : 's') + ' back to the hand' : 'nothing on her'}`;
+		case 'blast': return e.k ? `${e.k} card${e.k === 1 ? '' : 's'} blasted from ${seatName(V, e.seat)}'s deck into the scrap pile` : null;
+		case 'flowered': return `${seatName(V, e.seat)}'s Flower Shield keeps their cards`;
+		case 'mindblown': return `🤯 ${petName(V, e.uid)} is painted with ${e.k} color${e.k === 1 ? '' : 's'} from the scrap pile`;
+		case 'destruction': return `💥 ${petName(V, e.uid)}: every Pet on the Canvas is wiped out!`;
+		case 'mischief': return `🌙 ${petName(V, e.hit)} can only throw colors at its teammates now (Midnight Mischief)`;
+		case 'noheal': return `Pets can't be healed (Bad Vibes)`;
+		case 'stuck': return `${petName(V, e.uid)} sticks to the Canvas (Sticky Caramel)`;
 		default: return null;
 	}
 }

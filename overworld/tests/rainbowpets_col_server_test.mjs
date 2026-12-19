@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { DatabaseSync } from 'node:sqlite';
 import { buildSync } from 'esbuild';
 import * as C from '../../rainbowpets/js/collection.js';
+import { ROSTER } from '../../rainbowpets/js/pets.js';
 import * as W from '../../site/stars.js';
 import { STAR_DEVICE, cleanKit } from '../../server/rpcol.mjs';
 import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
@@ -61,7 +62,7 @@ try {
 	for (const a of ['rpcol-get', 'rpcol-open', 'rpcol-sell', 'rpcol-fuse', 'rpcol-kit']) { const r = await api(a, { free: true, id: 'p1', f: 0 }); if (r.status !== 401) A(false, a + ' without signing in', r); }
 	A(!row('rpcol:undefined') && !row('rpcol:null'), 'nothing is done for a guest (401 from all 5 actions, nothing written)');
 	const g0 = await api('rpcol-get', {}, tok.colann);
-	A(g0.status === 200 && C.same(g0.col, C.empty()) && BASE === 12 && C.ownedPets(g0.col).length === BASE && ['p11', 'p12', 'p13', 'p18', 'p26', 'p41'].every((id) => C.count(g0.col, id, 0) === 1) && C.freePack(g0.col) && g0.stars === 0 && g0.kit === null && !row('rpcol:colann'), 'a new account owns every Pet (a Plain card of each of the 12, with no pack opened and nothing written), a free pack waiting, no stars', g0);
+	A(g0.status === 200 && C.same(g0.col, C.empty()) && BASE === ROSTER.length && BASE >= 12 && C.ownedPets(g0.col).length === BASE && ['p11', 'p12', 'p13', 'p18', 'p26', 'p41'].every((id) => C.count(g0.col, id, 0) === 1) && C.freePack(g0.col) && g0.stars === 0 && g0.kit === null && !row('rpcol:colann'), 'a new account owns every Pet (a Plain card of each one in the game, with no pack opened and nothing written), a free pack waiting, no stars', g0);
 
 	// ---------- the free pack, once
 	dice(NEWPACK);

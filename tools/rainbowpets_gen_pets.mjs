@@ -254,7 +254,7 @@ export function layout(header) {
 }
 
 const clean = (s) => String(s || '').trim().replace(/;t\b/g, "'t").replace(/beause/g, 'because').replace(/’/g, "'");
-const keyOf = (name) => { const w = name.match(/[A-Za-z]+/g) || []; return w[0].toLowerCase() + w.slice(1).map((x) => x[0].toUpperCase() + x.slice(1).toLowerCase()).join(''); };
+const keyOf = (name) => { const w = name.replace(/['’]/g, '').match(/[A-Za-z]+/g) || []; return w[0].toLowerCase() + w.slice(1).map((x) => x[0].toUpperCase() + x.slice(1).toLowerCase()).join(''); };
 const at = (r, i) => (i >= 0 ? r[i] : '');
 
 /** One form's powers: the sheet's banner and type where it gives them, else ASSUMED (noted in `assumed`). */
@@ -280,7 +280,9 @@ function powersOf(r, side, from) {
 // as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
 // A Pet named here is in the data (its card, its powers' text) but NOT THE GAME: no `done`, so not in ROSTER, and it is
 // marked `soon`. (Owner, 2026-12-19: each of the second printing's Pets joins the game when its powers are built.)
-export const NOT_BUILT = Object.keys(SET2);
+// (rules rev 10 built White Out, Good Morning / Bad Evening, Mushy / Fireball Mushy, Screblbebl and Umber / Omni)
+export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber'];
+export const NOT_BUILT = Object.keys(SET2).filter((n) => !BUILT_SET2.includes(n));
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };

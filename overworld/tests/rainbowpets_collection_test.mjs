@@ -27,10 +27,12 @@ const IDS = R.ROSTER.map((p) => p.id);
 {
 	const B = C.empty(), n = C.counts(B);
 	A(C.PACK_COST === 100 && C.PACK_SIZE === 3 && C.FINISHES.join() === 'Plain,Glossy,Rainbow' && C.FUSE === 3, 'a pack is 100 stars and 3 cards; the finishes are Plain, Glossy and Rainbow; 3 copies fuse');
-	A(J(C.STARTERS) === J(IDS) && IDS.length === 12 && J(Object.keys(n).sort()) === J(IDS.map((id) => id + ':0').sort()) && Object.values(n).every((v) => v === 1), 'a new painter owns every Pet in the game, 1 Plain card of each (none is locked behind packs)', n);
+	A(J(C.STARTERS) === J(IDS) && IDS.length === R.ROSTER.length && IDS.length >= 12 && J(Object.keys(n).sort()) === J(IDS.map((id) => id + ':0').sort()) && Object.values(n).every((v) => v === 1), 'a new painter owns every Pet in the game, 1 Plain card of each (none is locked behind packs)', n);
 	A(C.ownedPets(B).length === IDS.length && IDS.every((id) => C.owns(B, id)) && C.freePack(B) && C.packsOpened(B) === 0, 'that is before any pack is opened; their free pack is waiting');
 	const pr = C.progress(B, R.ROSTER);
-	A(pr.pets === 12 && pr.ofPets === 12 && pr.cards === 12 && pr.ofCards === 36, 'the collection is 12 Pets and 36 cards; a new painter has all 12 Pets and 12 of the cards (the Glossy and Rainbow finishes are what packs are for)', pr);
+	// (the roster grows as the maker's cards are built: 12, then 17 from rules rev 10)
+	const N = IDS.length;
+	A(pr.pets === N && pr.ofPets === N && pr.cards === N && pr.ofCards === N * 3, `the collection is the ${N} Pets of the game and ${N * 3} cards; a new painter has all ${N} Pets and ${N} of the cards (the Glossy and Rainbow finishes are what packs are for)`, pr);
 	{
 		// every team of 6 there is can be played by a painter who has opened nothing: here the 6 that used to come from packs
 		const late = ['p11', 'p12', 'p13', 'p18', 'p26', 'p41'];
@@ -48,10 +50,10 @@ const IDS = R.ROSTER.map((p) => p.id);
 		if (cards.length !== 3 || cards.some((c) => !IDS.includes(c.id) || ![0, 1, 2].includes(c.f))) bad++;
 		B = C.addPack(B, cards, k === 0);
 	}
-	A(bad === 0 && C.ownedPets(B).length === IDS.length, 'a pack is 3 cards, each a Pet in the game in a finish; opening packs never changes which Pets can be played (all 12, before and after)');
+	A(bad === 0 && C.ownedPets(B).length === IDS.length, 'a pack is 3 cards, each a Pet in the game in a finish; opening packs never changes which Pets can be played (all of them, before and after)');
 	A(!C.freePack(B) && C.packsOpened(B) === packs && C.clean(B).paid === packs - 1, 'the free pack is taken once; packs opened and packs paid for are counted apart', C.clean(B));
 	const total = Object.values(C.counts(B)).reduce((a, v) => a + v, 0);
-	A(total === 12 + packs * 3, 'every card of every pack is in the book (the 12 a painter starts with + 3 a pack)', total);
+	A(total === IDS.length + packs * 3, `every card of every pack is in the book (the ${IDS.length} a painter starts with + 3 a pack)`, total);
 	{
 		// a book from before 2026-12-13 (its Narbubble came from a pack while she was locked) is read unchanged: nothing is lost
 		const old = { g: { 'p11:0': 1, 'p12:1': 1, 'p10:0': 1 }, l: {}, packs: 1, paid: 0, free: true, sold: 0 };
@@ -60,8 +62,8 @@ const IDS = R.ROSTER.map((p) => p.id);
 	const seen = [0, 0, 0]; const pets = new Set(); const r2 = rng(2026);
 	for (let i = 0; i < 4000; i++) for (const c of C.rollPack(B, R.ROSTER, r2)) { seen[c.f]++; pets.add(c.id); }
 	const pct = seen.map((v) => +(v / 120).toFixed(1));
-	A(C.ODDS.reduce((a, v) => a + v, 0) === 100 && Math.abs(pct[0] - C.ODDS[0]) < 2 && Math.abs(pct[1] - C.ODDS[1]) < 2 && Math.abs(pct[2] - C.ODDS[2]) < 1 && pets.size === 12, 'over 4000 packs the finishes come at their odds (80 / 17 / 3 in 100), and every Pet turns up', pct);
-	A(J(C.rollPack(B, R.ROSTER, rng(5))) === J(C.rollPack(B, R.ROSTER, rng(5))) && J(C.rollPack(B, R.ROSTER, () => 0.999999)) === J([{ id: IDS[11], f: 2 }, { id: IDS[11], f: 2 }, { id: IDS[11], f: 2 }]), 'a pack is rolled only from the randomness it is handed (the edge of it too)');
+	A(C.ODDS.reduce((a, v) => a + v, 0) === 100 && Math.abs(pct[0] - C.ODDS[0]) < 2 && Math.abs(pct[1] - C.ODDS[1]) < 2 && Math.abs(pct[2] - C.ODDS[2]) < 1 && pets.size === IDS.length, 'over 4000 packs the finishes come at their odds (80 / 17 / 3 in 100), and every Pet turns up', pct);
+	A(J(C.rollPack(B, R.ROSTER, rng(5))) === J(C.rollPack(B, R.ROSTER, rng(5))) && J(C.rollPack(B, R.ROSTER, () => 0.999999)) === J([{ id: IDS[IDS.length - 1], f: 2 }, { id: IDS[IDS.length - 1], f: 2 }, { id: IDS[IDS.length - 1], f: 2 }]), 'a pack is rolled only from the randomness it is handed (the edge of it too)');
 }
 // ---------- a pack never pays for itself
 {

@@ -20,7 +20,7 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 // ---------- the roster's pictures
 {
 	const missing = ROSTER.filter((p) => !ART[p.id] || (p.alt && ART[p.id] < 2) || (!p.alt && ART[p.id] !== 1));
-	A(ROSTER.length === 12 && missing.length === 0, 'each of the 12 Pets in the game has its card\'s picture, and its second form\'s where it has one', missing.map((p) => p.name));
+	A(ROSTER.length >= 12 && missing.length === 0, `each of the ${ROSTER.length} Pets in the game has its card's picture, and its second form's where it has one`, missing.map((p) => p.name));
 	const want = Object.entries(ART).flatMap(([id, n]) => [id, ...(n > 1 ? [id + '_2'] : [])].flatMap((b) => [`pets/${b}.webp`, `pets/${b}_art.webp`]));
 	const there = fs.readdirSync(path.join(DIR, 'pets')).map((f) => 'pets/' + f).sort();
 	A(J(want.slice().sort()) === J(there) && want.every(has) && want.length === 94, `artlist.js is exactly the ${there.length} files there (the whole card and the drawing on it, for each of 47 cards: the first 21 and the second printing's 26)`, [want.length, there.length]);
@@ -30,7 +30,7 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 	const total = size('pets') + size('colors') + size('mats');
 	// (4 MB since the second printing, 2026-12-19: 47 cards, about 37 KB each; a page loads only the ones it shows)
 	A(total < 4 * 1024 * 1024, `the pictures are small enough to ship with the game (${Math.round(total / 1024)} KB, under 4 MB)`, total);
-	const set2 = PETS.filter((p) => p.soon);
+	const set2 = PETS.filter((p) => ['Crimson Knight', 'Firebright', 'Fuzzybear', 'Good Morning', 'Macey', 'Mimifly', 'Mush-Kit', 'Mushy', 'Otis', 'Pom-Pow', 'Raiyofo', 'Roller', 'Screblbebl', 'Snaboom', 'Sword of Ragnorok', 'The Scammer', 'Umber', 'White Out'].includes(p.name));
 	A(set2.length === 18 && set2.every((p) => ART[p.id] === (p.alt ? 2 : 1)), "each of the 18 Pets of the second printing has its card, and its second form's where it has one", set2.filter((p) => ART[p.id] !== (p.alt ? 2 : 1)).map((p) => p.name));
 	A(T.COLOR_W * 2 === T.CARD_W, 'a Color Card is made half as wide as a Pet card: a quarter of its size');
 }

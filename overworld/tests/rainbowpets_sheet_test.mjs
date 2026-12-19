@@ -104,7 +104,7 @@ const GEN3 = [HEAD, ['12', 'Sushpan', 'Claire', '1', 'R', 'Y', 'Love Bomb', 'Mov
 	A(G.petsJs(plain) === src, 'pets.js is exactly the generator\'s output (it was not edited by hand)');
 	const all = PETS.flatMap((p) => [...(p.powers || []), ...((p.alt && p.alt.powers) || [])]);
 	const soon = PETS.filter((p) => p.soon);
-	A(PETS.length === 62 && PETS.every((p, i) => p.n === i + 1) && PETS[1].name === 'Watermelon Friends' && J(soon.map((p) => p.name).sort()) === J(Object.keys(G.SET2).sort()) && soon.every((p) => !p.done && p.powers && p.powers.length >= 1), 'all 62 Pets under their own numbers (Watermelon Friends, gone from the sheet, too); the 18 of the second printing are there with their printed powers, marked soon, not done', soon.map((p) => p.n + ' ' + p.name));
+	A(PETS.length === 62 && PETS.every((p, i) => p.n === i + 1) && PETS[1].name === 'Watermelon Friends' && J(soon.map((p) => p.name).sort()) === J(G.NOT_BUILT.slice().sort()) && soon.every((p) => !p.done && p.powers && p.powers.length >= 1) && G.BUILT_SET2.every((n) => PETS.find((p) => p.name === n).done && !PETS.find((p) => p.name === n).soon), "all 62 Pets under their own numbers (Watermelon Friends, gone from the sheet, too); the second printing's are there with their printed powers: the ones built are the game, the others marked soon, not done", soon.map((p) => p.n + ' ' + p.name));
 	const set2 = (n) => PETS.find((p) => p.name === n);
 	A(set2('Fuzzybear').n === 23 && set2('Snaboom').n === 25 && set2('Otis').n === 28 && set2('Roller').n === 29 && set2('Good Morning').n === 40 && set2('Raiyofo').n === 50 && set2('White Out').n === 62 && PETS.filter((p) => p.name === 'Snaboom').length === 1, 'the Pets the sheet already had keep their numbers (Fuzzybear 23 ... Good Morning 40), Snaboom, on the sheet twice, is one Pet, the new ones follow from 50');
 	A(J(set2('Pom-Pow').alt.powers.map((x) => [x.key, x.name])) === J([['lightningStrikeLighter', 'Lightning Strike'], ['cosmicSpell', 'Cosmic Spell']]) && set2('Narbubble').powers.some((x) => x.key === 'lightningStrike'), "Lighter's Lightning Strike has its own key (Narbubble has one of the same name), and shows the printed name");
@@ -117,8 +117,8 @@ const GEN3 = [HEAD, ['12', 'Sushpan', 'Claire', '1', 'R', 'Y', 'Love Bomb', 'Mov
 {
 	const roster = PETS.filter((p) => p.done), forms = roster.flatMap((p) => [p, p.alt].filter(Boolean));
 	const of = (n) => (forms.find((f) => f.name === n) || {}).blurb || '';
-	A(roster.length === 12 && /scaredy-cat/.test(of('Cosmo')) && /stormy weather/.test(of('Lightning Ball')) && /plenty of space/.test(of('Crinkle')), 'Cosmo, Lightning Ball and Crinkle have the descriptions the maker wrote for them');
-	A(forms.every((f) => !f.blurb || (f.blurb.length > 10 && /[.!?]$/.test(f.blurb))) && forms.filter((f) => f.blurb).length >= 20, 'every description a roster Pet or its second form has is a finished sentence', forms.filter((f) => !f.blurb).map((f) => f.name));
+	A(roster.length >= 12 && /scaredy-cat/.test(of('Cosmo')) && /stormy weather/.test(of('Lightning Ball')) && /plenty of space/.test(of('Crinkle')), 'Cosmo, Lightning Ball and Crinkle have the descriptions the maker wrote for them');
+	A(forms.every((f) => !f.blurb || (f.blurb.length > 10 && /[.!?]["”]?$/.test(f.blurb))) && forms.filter((f) => f.blurb).length >= 20, 'every description a roster Pet or its second form has is a finished sentence', forms.filter((f) => !f.blurb).map((f) => f.name));
 	A(!JSON.stringify(PETS).includes('raound') && /all around/.test(of('Rainbow Star')), 'a slip of the keyboard in the sheet ("raound") is put right as it is read, not shipped');
 	const row = (desc) => [HEAD, ['77', 'Typo Pet', 'Kid', '1', 'R', 'Y', '', '', '', '', desc, '', '', '', '', '', '', '', '', '']];   // (as the Starters tab is read: a head row, then a Pet with only a description)
 	const made = G.buildPets(row('It flies all raound the room.'), GEN3).pets.find((p) => p.name === 'Typo Pet');
