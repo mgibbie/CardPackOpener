@@ -19,7 +19,8 @@ import { bbox, crop, speciesByNum, targetHeight, packSet } from './pack.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..'), RAW = path.join(ROOT, 'tools/sprites/raw');
 const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const flag = (k) => process.argv.includes('--' + k);
-const BUDGET = +(process.env.SPRITE_BUDGET || 100);   // (the owner, 2026-12-18: the cap is $100, image calls and facing checks together)
+const DESCRIBE = flag('describe') ? JSON.parse(fs.readFileSync(path.join(HERE, 'describe.json'), 'utf8')) : null;
+const BUDGET =+(process.env.SPRITE_BUDGET || 100);   // (the owner, 2026-12-18: the cap is $100, image calls and facing checks together)
 const MODEL = arg('model') || 'gemini-nano-banana-3';
 // (a call's cost from its own token counts: image output, text and thinking output, input; set on the high side)
 const PRICE = { image: 30e-6, text: 12e-6, input: 2e-6 };
@@ -60,7 +61,18 @@ const ACT = {
 	attack: '4 frames of a physical attack: wind up, lunge forward, strike, recover',
 };
 // the grid image: 4:5, about 900 x 1120 px; a cell is ~224 px tall, the creature ~60% of it
-export function promptFor(anim, height) {
+// desc: a creature described in words instead of its two pictures (tools/sprites/describe.json) — for the ones Gemini's filter
+// refuses from their sprites (2026-12-19: Tubjaw and Tubareel, every animation, every retry). The packer still pulls the colours
+// to the battle sprite's palette.
+export function promptFor(anim, height, desc = null) {
+	const p = promptFromPictures(anim, height);
+	if (!desc) return p;
+	return p.replace(/^Image 1 is this creature's FRONT view, image 2 its BACK view \(pixel art from a handheld game\)\./, `The creature: ${desc}`)
+		.replace(' (we see its face and front, like image 1)', ' (we see its face and front)')
+		.replace(' (we see only its back, like image 2)', ' (we see only its back)')
+		.replace(/as in the references \(never make it stand up on two legs unless it does in the references\)/, 'as described (never make it stand up on two legs)');
+}
+function promptFromPictures(anim, height) {
 	const block = Math.max(3, Math.min(10, Math.round(134 / height)));
 	return `Image 1 is this creature's FRONT view, image 2 its BACK view (pixel art from a handheld game).
 Make a sprite sheet of THIS SAME creature for a top-down dungeon-crawler game, seen from a camera above and in front of it, looking down at about 30 degrees, so the top of its head and back are a little visible.
@@ -114,7 +126,7 @@ async function main() {
 	const est = jobs.length * 0.045, spent = ledger().total;
 	console.log(`${jobs.length} calls, about $${est.toFixed(2)}; spent so far $${spent.toFixed(2)} of $${BUDGET}`);
 	if (spent + est > BUDGET) { console.log('that would pass the budget: nothing made'); process.exit(1); }
-	if (flag('dry')) { if (jobs[0]) console.log(promptFor(jobs[0].anim, jobs[0].height)); return; }
+	if (flag('dry')) { if (jobs[0]) console.log(promptFor(jobs[0].anim, jobs[0].height, DESCRIBE && DESCRIBE[jobs[0].num])); return; }
 	const k = key(); if (!k) { console.log('no GEMINI_API_KEY'); process.exit(1); }
 	let i = 0, failed = 0;
 	const worker = async () => {
@@ -123,7 +135,10 @@ async function main() {
 			if (ledger().total + 0.06 > BUDGET) { console.log('budget reached: stopping'); return; }
 			try {
 				const t0 = Date.now();
-				const j = await call(k, [{ text: promptFor(job.anim, job.height) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }]);
+				// --describe: the words only, no pictures (the pictures are what the filter refused)
+				const desc = DESCRIBE && DESCRIBE[job.num];
+				const parts = desc ? [{ text: promptFor(job.anim, job.height, desc) }] : [{ text: promptFor(job.anim, job.height) }, { inline_data: { mime_type: 'image/png', data: reference(job.front) } }, { inline_data: { mime_type: 'image/png', data: reference(job.back) } }];
+				const j = await call(k, parts);
 				const u = j.usageMetadata || {}, imgTok = ((u.candidatesTokensDetails || []).find((d) => d.modality === 'IMAGE') || {}).tokenCount || u.candidatesTokenCount || 0;
 				const usd = imgTok * PRICE.image + ((u.candidatesTokenCount || 0) - imgTok + (u.thoughtsTokenCount || 0)) * PRICE.text + (u.promptTokenCount || 0) * PRICE.input;
 				const total = record({ ts: Date.now(), set, num: job.num, anim: job.anim, model: MODEL, usd: +usd.toFixed(4), tokens: { in: u.promptTokenCount, out: u.candidatesTokenCount, thought: u.thoughtsTokenCount } });
