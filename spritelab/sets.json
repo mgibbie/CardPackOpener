@@ -4,5 +4,11 @@
 		"name": "Gemini pilot",
 		"base": "/spritelab/sets/gemini-pilot/",
 		"meta": "/spritelab/sets/gemini-pilot/meta.json"
+	},
+	{
+		"id": "gemini-canon",
+		"name": "Gemini: canon with no sheet (42)",
+		"base": "/spritelab/sets/gemini-canon/",
+		"meta": "/spritelab/sets/gemini-canon/meta.json"
 	}
 ]
