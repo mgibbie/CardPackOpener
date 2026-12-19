@@ -10,5 +10,11 @@
 		"name": "Gemini: canon with no sheet (42)",
 		"base": "/spritelab/sets/gemini-canon/",
 		"meta": "/spritelab/sets/gemini-canon/meta.json"
+	},
+	{
+		"id": "gemini-b1",
+		"name": "Gemini batch 1 (100 fakemon)",
+		"base": "/spritelab/sets/gemini-b1/",
+		"meta": "/spritelab/sets/gemini-b1/meta.json"
 	}
 ]
