@@ -23,8 +23,8 @@ import * as TL from './ow_tradelog.js';
 import { safeLoad, safeSave, safeSaveStr } from './safestore.js';
 
 const PARTY_KEY = 'magepunk_party_v1', BOX_KEY = 'magepunk_box_v1', BAG_KEY = 'magepunk_bag_v1', REV_KEY = 'magepunk_ow_rev';
-// what the game sends to the account (ow_saves.js OW_KEYS: the save without the battle in progress and the device-only notes)
-const NOT_SENT = ['magepunk_battle_v1', 'magepunk_battle_ended_v1', 'magepunk_ow_conflict', 'magepunk_ow_conflict_archive', 'magepunk_ow_story_conflict'];
+// what the game sends to the account (ow_saves.js OW_KEYS: the save without the device-only notes)
+const NOT_SENT = ['magepunk_ow_conflict', 'magepunk_ow_conflict_archive', 'magepunk_ow_story_conflict'];   // (the battle in progress is sent since 2026-12-18)
 export const SENT_KEYS = OW_RESET_KEYS.filter(k => !NOT_SENT.includes(k));
 const arr = k => { const v = safeLoad(k, []); return Array.isArray(v) ? v : []; };
 const call = async (a, b) => { try { return await MP.call(a, b || {}); } catch (e) { return null; } };

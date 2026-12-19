@@ -1122,6 +1122,18 @@ export function silenceCreature(state, c) {
 	c.stealthed = false;
 	c.frozen = null;
 	c.marked = false;
+	// ...and its stat changes: back to its printed Attack and Health (the owner, 2026-12-18, on a tester's question about Petrified
+	// Ogre keeping its +2/+2 growth: "Silence removes buffs too"). Damage taken stays, but never more than the new Health holds,
+	// as in Hearthstone: a 7/7 with 1 Health left goes to 5/5 with 1 left; an undamaged one to a full 5/5. What other
+	// creatures' auras give it (auraAttack / auraHealth) is theirs, and stays.
+	if (c.type === 'creature' || c.printedHealth) {
+		const cur = c.maxHealth - (c.damage || 0);
+		c.tempAttack = 0; c.tempHealth = 0;
+		c.attack = Math.max(0, (c.printedAttack ?? c.attack) + (c.auraAttack || 0));
+		c.maxHealth = Math.max(1, (c.printedHealth ?? c.maxHealth) + (c.auraHealth || 0));
+		c.damage = Math.max(0, c.maxHealth - Math.min(cur, c.maxHealth));
+		emit(state, { type: 'buff', uid: c.uid, attack: c.attack, hp: hp(c) });
+	}
 	emit(state, { type: 'silenced', uid: c.uid });
 	recomputeAuras(state);
 }

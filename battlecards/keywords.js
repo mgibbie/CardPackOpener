@@ -75,7 +75,7 @@ const K = [
 	{ p: ['Contraption'], t: 'A gadget loaded into your Sprocket. It stays in its slot and activates each time the indicator cycles onto it.' },
 	{ p: ['Overkill'], t: 'When this deals more than enough damage to kill a creature on your turn, the excess triggers a bonus effect.' },
 	{ p: ['Dormant'], t: 'Enters asleep: it can’t attack or be targeted, and awakens (firing its effect) after a set number of your turns.' },
-	{ p: ['Silence'], t: 'Remove a creature’s card text, keywords, enchantments, and effects, leaving a plain creature.' },
+	{ p: ['Silence'], t: 'Remove a creature’s card text, keywords, enchantments, effects and stat changes: it is a plain creature with its printed Attack and Health (damage it has taken stays).' },
 	{ p: ['Aura'], t: 'An enchantment that attaches to something (see its Enchant line) and applies its effect while attached.' },
 	{ p: ['Forgetful'], t: 'When it attacks, there is a 50% chance it hits the wrong target instead.' },
 	{ p: ['Time Travel'], t: 'Transform this location into its next era (Past → Present → Future).' },
