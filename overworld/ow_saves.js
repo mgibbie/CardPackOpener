@@ -63,9 +63,12 @@ export function syncOverworldAchievements() {
 // cache); a deduped push keeps it current. This used to cover only nine keys (party/region/
 // position/boxes/money...), which meant story flags, badges, the bag, and the dex silently did NOT
 // follow you across devices — and the server's automatic daily backups could only protect a
-// fraction of the game. Now the whole canonical inventory syncs, except the live mid-battle
-// snapshot: it changes every battle action (churn), and a stale copy resuming on another device
-// after the fight already ended locally would replay a finished battle.
+// fraction of the game. Now the whole canonical inventory syncs, the battle in progress too (the owner, 2026-12-18: an
+// unfinished battle "follow[s] the account"; a tester paused mid-fight with Rayquaza, opened a fresh session, and the fight was
+// gone). It once stayed on the device for two reasons, both handled: churn (it changes every action, but the push runs at most
+// every 30 s and on leaving the page, deduped), and a stale copy replaying a finished battle on another device: the battle's
+// end removes it from the save, so the next push carries no battle, and the id of the last battle that ended
+// (magepunk_battle_ended_v1) travels with it, so a copy of that battle is refused wherever it turns up (ow_battleresume.js).
 // LOCAL-ONLY keys never sync. The conflict stash used to ride in the snapshot, so
 // every remote copy it preserved already held the PREVIOUS stash, which held the
 // one before: each same-revision divergence nested a whole save inside the next,
@@ -74,7 +77,7 @@ export function syncOverworldAchievements() {
 // push failed. The stash protects THIS device's view of a divergence; the server
 // keeps its own daily backups.
 const LOCAL_ONLY_KEYS = ['magepunk_ow_conflict', 'magepunk_ow_conflict_archive', 'magepunk_ow_story_conflict'];
-export const OW_KEYS = OW_RESET_KEYS.filter(k => k !== 'magepunk_battle_v1' && k !== 'magepunk_battle_ended_v1' && !LOCAL_ONLY_KEYS.includes(k));
+export const OW_KEYS = OW_RESET_KEYS.filter(k => !LOCAL_ONLY_KEYS.includes(k));
 export function owSnapshot() {
 	const o = {}; for (const k of OW_KEYS) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch (e) {} } return o;
 }
