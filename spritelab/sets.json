@@ -28,5 +28,17 @@
 		"name": "Gemini batch 3 (40 fakemon)",
 		"base": "/spritelab/sets/gemini-b3/",
 		"meta": "/spritelab/sets/gemini-b3/meta.json"
+	},
+	{
+		"id": "refused-words",
+		"name": "Refused: drawn from words (2)",
+		"base": "/spritelab/sets/refused-words/",
+		"meta": "/spritelab/sets/refused-words/meta.json"
+	},
+	{
+		"id": "refused-code",
+		"name": "Refused: built in code (2)",
+		"base": "/spritelab/sets/refused-code/",
+		"meta": "/spritelab/sets/refused-code/meta.json"
 	}
 ]

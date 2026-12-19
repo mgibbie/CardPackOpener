@@ -11,6 +11,7 @@
 //   * all 7 animations, Charge / Hurt / Faint made from Idle with the real sheets' frame counts, and meta of the games' shape
 //   node overworld/tests/spritelab_pack_test.mjs
 import path from 'path';
+import fs0 from 'fs';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -194,6 +195,24 @@ try {
 		} finally {
 			fs.rmSync(rawDir, { recursive: true, force: true }); fs.rmSync(outDir, { recursive: true, force: true }); fs.writeFileSync(setsFile, setsBefore);
 		}
+	}
+	// ---- the creatures Gemini refuses (2026-12-19: Tubjaw and Tubareel): built in code from the front sprite, or drawn from words
+	{
+		const PU = await import(pathToFileURL(path.join(ROOT, 'tools/sprites/puppet.mjs')).href);
+		// a side-view fish facing LEFT: body, a fin on top, an eye at the left (its head)
+		const fish = { w: 40, h: 24, d: new Uint8ClampedArray(40 * 24 * 4) };
+		const put = (x, y, c) => { const i = (y * 40 + x) * 4; fish.d[i] = c[0]; fish.d[i + 1] = c[1]; fish.d[i + 2] = c[2]; fish.d[i + 3] = 255; };
+		for (let y = 8; y < 20; y++) for (let x = 4; x < 34; x++) put(x, y, (y === 8 || y === 19 || x === 4 || x === 33) ? [20, 20, 40] : [100, 110, 220]);
+		for (let y = 3; y < 8; y++) for (let x = 14; x < 20; x++) put(x, y, [80, 40, 150]);
+		for (let y = 10; y < 18; y++) for (let x = 34; x < 39; x++) put(x, y, [80, 40, 150]);
+		for (let y = 11; y < 14; y++) for (let x = 7; x < 10; x++) put(x, y, [240, 240, 0]);
+		const g = PU.puppetGrids(fish, 'left');
+		const out = P.packCreature({ raws: { Idle: g.idle, Walk: g.walk, Attack: g.attack }, height: 20 });
+		A(out.report.warnings.length === 0 && ['Idle', 'Walk', 'Attack'].every((k) => out.meta.a[k] && out.meta.a[k].r === 8), 'a code-built sheet packs cleanly: every cell found, no warnings, all 8 directions', out.report.warnings);
+		const aw = out.meta.a.Walk, eyeX = (r) => { const fr = P.crop(out.sheets.Walk, 0, r * aw.h, aw.w, aw.h), b = P.bbox(fr); let sx = 0, n = 0; for (let y = 0; y < fr.h; y++) for (let x = 0; x < fr.w; x++) { const i = (y * fr.w + x) * 4; if (fr.d[i + 3] && fr.d[i] > 150 && fr.d[i + 1] > 150 && fr.d[i + 2] < 110) { sx += x; n++; } } return n ? (sx / n - b.x0) / b.w : null; };
+		A(eyeX(2) > 0.5 && eyeX(6) < 0.5, 'the sprite faces left, so the Right row is its mirror (eye on the right) and the Left row the sprite as drawn', [eyeX(2), eyeX(6)]);
+		const G = fs0.readFileSync(path.join(ROOT, 'tools/sprites/gen.mjs'), 'utf8');
+		A(/const DESCRIBE = flag\('describe'\)/.test(G) && /const parts = desc \? \[\{ text: promptFor\(job\.anim, job\.height, desc\) \}\]/.test(G), 'gen.mjs --describe sends the words alone, no pictures');
 	}
 	// ---- a facing answer once given is never paid for again
 	{
