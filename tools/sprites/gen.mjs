@@ -7,7 +7,7 @@
 //   node tools/sprites/gen.mjs --set gemini-pilot --nums 58,23,-153 [--anims idle,walk,attack] [--force] [--dry] [--model ...]
 //   node tools/sprites/gen.mjs --spend        (what has been spent)
 // The key: the Windows user environment variable GEMINI_API_KEY (read, never printed). Every call is recorded in
-// tools/sprites/raw/spend.json, and no call is made past the budget (SPRITE_BUDGET, default $300: the owner's cap).
+// tools/sprites/raw/spend.json, and no call is made past the budget (SPRITE_BUDGET, default $100: the owner's cap).
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -19,7 +19,7 @@ import { bbox, crop, speciesByNum, targetHeight, packSet } from './pack.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..'), RAW = path.join(ROOT, 'tools/sprites/raw');
 const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const flag = (k) => process.argv.includes('--' + k);
-const BUDGET = +(process.env.SPRITE_BUDGET || 300);
+const BUDGET = +(process.env.SPRITE_BUDGET || 100);   // (the owner, 2026-12-18: the cap is $100, image calls and facing checks together)
 const MODEL = arg('model') || 'gemini-nano-banana-3';
 // (a call's cost from its own token counts: image output, text and thinking output, input; set on the high side)
 const PRICE = { image: 30e-6, text: 12e-6, input: 2e-6 };
@@ -96,7 +96,7 @@ function toPng(buf, out) {
 }
 
 async function main() {
-	if (flag('spend')) { const l = ledger(); console.log(`spent $${l.total.toFixed(2)} of $${BUDGET} on ${l.calls.length} calls`); return; }
+	if (flag('spend')) { const l = ledger(); const fc = l.facing || { calls: 0, usd: 0 }; console.log(`spent $${l.total.toFixed(2)} of $${BUDGET}: ${l.calls.length} image calls, ${fc.calls} facing checks ($${fc.usd.toFixed(2)})`); return; }
 	const set = arg('set'), nums = (arg('nums') || '').split(',').filter(Boolean).map(Number);
 	const anims = (arg('anims') || 'idle,walk,attack').split(',');
 	if (!set || !nums.length) { console.log('usage: node tools/sprites/gen.mjs --set <id> --nums 58,-153 [--anims idle,walk,attack] [--force] [--dry]'); process.exit(1); }

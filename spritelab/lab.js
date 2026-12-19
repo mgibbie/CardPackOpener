@@ -56,15 +56,25 @@ async function loadData() {
 	for (const x of await getJson('/spritelab/sets.json', [])) {
 		if (!x || !/^[a-z0-9_-]{1,24}$/.test(x.id || '') || !x.base || !x.meta) continue;
 		const meta = await getJson(x.meta, {});
-		SETS.push({ id: x.id, name: `${x.name || x.id} (${Object.keys(meta).length})`, base: x.base, meta });
+		SETS.push({ id: x.id, name: `${x.name || x.id} (${Object.keys(meta).length})`, base: x.base, meta, group: 'new' });
+	}
+	// the new sheets' own category (the owner, 2026-12-18): every set the project made, together. Each entry keeps its batch
+	// (_set: where its verdict is saved) and that batch's folder (_base); a creature in two batches shows its newest.
+	const made = SETS.filter((s) => s.group === 'new');
+	if (made.length) {
+		const all = {};
+		for (const s of made) for (const [k, m] of Object.entries(s.meta)) all[k] = { ...m, _set: s.id, _base: s.base };
+		SETS.push({ id: 'new', name: `All new sheets (${Object.keys(all).length})`, base: null, meta: all, group: 'new', first: true });
 	}
 }
+// which batch a creature of the shown set belongs to (its verdict is saved there, whichever list it was reviewed from)
+const setOf = (num) => { const m = L.set && L.set.meta[num]; return (m && m._set) || (L.set && L.set.id) || ''; };
 const entriesOf = (set) => SPECIES.filter((s) => (set.only ? set.only.has(s.num) : !!set.meta[s.num]));
 const metaOf = () => (L.set && L.cur ? L.set.meta[L.cur.num] || null : null);
 const animOf = (name) => { const m = metaOf(); return m && m.a ? m.a[name] || null : null; };
 function sheetUrl(name) {
-	const m = metaOf(); if (!m || !L.set.base) return null;
-	return `${L.set.base}${m.al || L.cur.num}/${m.src ? m.src + '/' : ''}${name}.png`;
+	const m = metaOf(), base = (m && m._base) || L.set.base; if (!m || !base) return null;
+	return `${base}${m.al || L.cur.num}/${m.src ? m.src + '/' : ''}${name}.png`;
 }
 function image(url) {
 	if (!url) return null;
@@ -104,7 +114,7 @@ function select(i) {
 	buttons(); facts(); showVerdict();
 	for (const a of ANIMS) image(animOf(a) ? sheetUrl(a) : null);   // (load them all now: switching is then at once)
 }
-const key = () => (L.set && L.cur ? L.set.id + '/' + L.cur.num : '');
+const key = () => (L.set && L.cur ? setOf(L.cur.num) + '/' + L.cur.num : '');
 const verdict = () => L.verdicts[key()] || null;
 
 // ---------------------------------------------------------------- the panel
@@ -120,14 +130,15 @@ function buttons() {
 function facts() {
 	if (!L.cur) { el.facts.textContent = ''; return; }
 	const m = metaOf(), a = animOf(L.anim), url = a ? sheetUrl(L.anim) : null, col = url ? L.colours.get(url) : null;
-	const rows = [['Set', L.set.name.replace(/ \(\d+\)$/, '')], ['Kind', m ? (m.src ? 'stand-in: ' + m.src : 'full sheet') : 'none']];
+	const shownSet = (m && m._set && SETS.find((s) => s.id === m._set)) || L.set;
+	const rows = [['Set', shownSet.name.replace(/ \(\d+\)$/, '')],['Kind', m ? (m.src ? 'stand-in: ' + m.src : 'full sheet') : 'none']];
 	if (a) rows.push(['Animation', L.anim], ['Frame', `${a.w} × ${a.h}`], ['Frames', String(a.n)], ['Rows', a.r === 8 ? '8 directions' : a.r + ' (the rest mirrored or shared)'], ['Anchor', `${a.ax}, ${a.ay}`], ['Shadow', ['small', 'normal', 'large'][m.s] || String(m.s)]);
 	if (col) rows.push(['Colours', col.n == null ? '?' : String(col.n)], ['Soft pixels', col.soft == null ? '?' : String(col.soft)]);
 	// side rows the facing check turned round, and the ones it could not decide (tools/sprites/pack.mjs facingFlips): look at those
 	if (m && m.turned && Object.keys(m.turned).length) rows.push(['Turned', Object.entries(m.turned).map(([k, r]) => `${k} ${r.map((x) => DIRS[x]).join(', ')}`).join('; ')]);
 	if (m && m.check && m.check.length) rows.push(['Check facing', m.check.join('; ')]);
 	el.facts.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd${(k === 'Colours' && col && col.n > 15) || (k === 'Soft pixels' && col && col.soft > 0) || k === 'Check facing' ? ' class="is-bad"' : ''}>${String(v).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'))}</dd>`).join('');
-	const have = L.list.filter((s) => L.verdicts[L.set.id + '/' + s.num]).length;
+	const have = L.list.filter((s) => L.verdicts[setOf(s.num) + '/' + s.num]).length;
 	el.count.textContent = `${have} of ${L.list.length} reviewed in this set`;
 }
 function showVerdict() {
@@ -146,12 +157,12 @@ async function judge(v) {
 	if (!L.cur) return;
 	const k = key(), note = el.note.value.trim(), was = L.verdicts[k];
 	L.verdicts[k] = { v, ...(note ? { note } : {}), ts: Date.now() }; showVerdict(); facts();
-	const r = await call('spritelab-verdict', { set: L.set.id, id: String(L.cur.num), v, note });
+	const r = await call('spritelab-verdict', { set: setOf(L.cur.num), id: String(L.cur.num), v, note });
 	if (!r || r.error) { if (was) L.verdicts[k] = was; else delete L.verdicts[k]; showVerdict(); facts(); flash('not saved: ' + (r && r.error || 'no answer')); return; }
 	L.verdicts[k] = r.verdict; showVerdict(); facts(); LAB.saved.push({ k, v });
 }
 function nextToReview() {
-	for (let d = 1; d <= L.list.length; d++) { const j = (L.i + d) % L.list.length; if (!L.verdicts[L.set.id + '/' + L.list[j].num]) { select(j); return; } }
+	for (let d = 1; d <= L.list.length; d++) { const j = (L.i + d) % L.list.length; if (!L.verdicts[setOf(L.list[j].num) + '/' + L.list[j].num]) { select(j); return; } }
 	flash('every sheet in this set has a verdict');
 }
 let flashT = 0, flashMsg = '';
@@ -348,7 +359,10 @@ const LAB = window.__lab = { ready: false, saved: [], requests: [], openNew: () 
 	if (who !== OWNER) { el.closed.hidden = false; LAB.closed = true; LAB.ready = true; return; }
 	el.lab.hidden = false;
 	await loadData();
-	for (const s of SETS) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; el.set.appendChild(o); }
+	// two categories: what the games use now, and the new sheets ("All new sheets" first, then each batch)
+	const group = (label, list) => { if (!list.length) return; const g = document.createElement('optgroup'); g.label = label; for (const s of list) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; g.appendChild(o); } el.set.appendChild(g); };
+	group('In the games', SETS.filter((s) => s.group !== 'new'));
+	group('New sheets', SETS.filter((s) => s.group === 'new').sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0)));
 	const r = await call('spritelab-verdicts', {});
 	if (r && r.verdicts) L.verdicts = r.verdicts;
 	// (on a small screen the creature is drawn at twice its size from the start)
