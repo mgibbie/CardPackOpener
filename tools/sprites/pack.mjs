@@ -292,7 +292,9 @@ export const targetHeight = (battle, bst) => { const b = battle && bbox(battle);
 
 // ------------------------------------------------------------------ one creature
 // raws: { Idle, Walk, Attack } raw grid images (any may be missing: Walk is needed; Idle falls back to Walk's first frames)
-export function packCreature({ raws, battle = null, height = 24, cols = 4 }) {
+// flips: { Idle|Walk|Attack: [rows] } — side rows (1 DownRight, 2 Right, 3 UpRight) the model drew facing LEFT, turned round
+// before the left-hand rows are mirrored from them (packSet's facing check finds them; the owner, 2026-12-18: Aurumoth's were)
+export function packCreature({ raws, battle = null, height = 24, cols = 4, flips = null }) {
 	const report = { warnings: [] };
 	const grids = {};
 	for (const [k, img] of Object.entries(raws)) if (img) grids[k] = cells(img, cols);
@@ -325,6 +327,9 @@ export function packCreature({ raws, battle = null, height = 24, cols = 4 }) {
 			return fs.map((x) => ({ img: x.img, dx: keep ? Math.max(-6, Math.min(6, Math.round(x.ox - mx))) : 0, dy: keep ? Math.max(-4, Math.min(4, Math.round(x.oy - my))) : 0 }));
 		});
 	}
+	// (rows drawn facing the wrong way, turned round: the frame mirrored, its sideways motion with it)
+	for (const [k, rows] of Object.entries(flips || {})) if (small[k]) for (const r of rows) small[k][r] = small[k][r].map((x) => ({ img: mirror(x.img), dx: -x.dx, dy: x.dy }));
+	report.flipped = flips ? Object.fromEntries(Object.entries(flips).filter(([, v]) => v.length)) : {};
 	// 4. one palette for every frame
 	const all = Object.values(small).flatMap((g) => g.flat().map((x) => x.img));
 	const pal = paletteOf(all, battle);
@@ -359,7 +364,41 @@ export function speciesByNum() {
 	// (a number's regional or other forms share it: the base form, the one with no "-Form" in its name, wins)
 	const m = new Map(); for (const v of Object.values(B)) if (v && v.num) { const o = m.get(v.num); if (!o || (/-/.test(o.name) && !/-/.test(v.name))) m.set(v.num, v); } return m;
 }
-export function packSet(set, nums, { name } = {}) {
+// Which side rows of each model-drawn animation face LEFT. Every frame of DownRight, Right and UpRight is asked of `facing`
+// (one frame alone is wrong about 1 time in 10), and `decide` turns a row's answers into 'left' (turn it), 'right' (leave
+// it) or null: the answers disagree, so the row is left as drawn and named in `unsure` for the owner to look at.
+// { flips: { Walk: [2] }, seen: { Walk: ['RRRR', 'LLLL', 'RR?R'] }, unsure: ['Walk UpRight'] }
+const DIR_NAMES = ['Down', 'DownRight', 'Right', 'UpRight', 'Up'];
+// The rule, chosen on 30 real sheets (each side row as drawn and mirrored, 4 frames asked; tools/sprites/facing.mjs --validate):
+// one frame alone was right 146/180; a row's own majority 157/180, the three-quarter BACK row worst (its face is hidden: 45/60).
+// So the Right row (else DownRight) is the anchor, only when its frames all but agree (ahead by 3 or more), and every side
+// row takes the anchor's answer, unless its own frames say the other way at least 3 to 0: then that row is left as drawn and
+// flagged. No anchor: all three flagged, nothing turned. With the answers given room to think (maxOutputTokens 4000; at 400
+// many were cut off), 171/180 right, 9 flagged (7 of 60 sheets), 0 wrong. A looser anchor (a plain majority) turned rows wrongly.
+const tally = (v) => [v.filter((x) => x === 'left').length, v.filter((x) => x === 'right').length];
+const ahead3 = (v) => { const [l, r] = tally(v); return l - r >= 3 ? 'left' : r - l >= 3 ? 'right' : null; };
+const strongly = (v) => { const [l, r] = tally(v); return l >= 3 && !r ? 'left' : r >= 3 && !l ? 'right' : null; };
+export function decideRows(votes) {   // votes: { 1: [...], 2: [...], 3: [...] } -> [d1, d2, d3], each 'left' | 'right' | null
+	const anchor = ahead3(votes[2]) ?? ahead3(votes[1]);
+	return [1, 2, 3].map((r) => { if (!anchor) return null; const own = strongly(votes[r]); return own && own !== anchor ? null : anchor; });
+}
+export async function facingFlips(out, raws, facing) {
+	const flips = {}, seen = {}, unsure = [];
+	for (const k of ['Idle', 'Walk', 'Attack']) {
+		if (!raws[k] || !out.sheets[k]) continue;
+		const a = out.meta.a[k], votes = {}; flips[k] = []; seen[k] = [];
+		// (an animation's questions all at once: about 12, each a second or more)
+		await Promise.all([1, 2, 3].map(async (r) => {
+			votes[r] = await Promise.all(Array.from({ length: a.n || 1 }, (_, c) => facing(crop(out.sheets[k], c * a.w, r * a.h, a.w, a.h))));
+		}));
+		for (const r of [1, 2, 3]) seen[k].push(votes[r].map((x) => (x === 'left' ? 'L' : x === 'right' ? 'R' : '?')).join(''));
+		decideRows(votes).forEach((d, i) => { if (d === 'left') flips[k].push(i + 1); else if (d == null) unsure.push(`${k} ${DIR_NAMES[i + 1]}`); });
+	}
+	return { flips, seen, unsure };
+}
+// facing: an async (frame) => 'left' | 'right' | null (facing.mjs facingOf). Given, each model-drawn animation's side rows are
+// checked once packed, and the creature is packed again with the rows that face left turned round.
+export async function packSet(set, nums, { name, facing = null } = {}) {
 	if (!/^[a-z0-9_-]{1,24}$/.test(set)) throw new Error('bad set id');
 	const SP = speciesByNum(), rawDir = path.join(ROOT, 'tools/sprites/raw', set), outDir = path.join(ROOT, 'spritelab/sets', set);
 	const metaFile = path.join(outDir, 'meta.json');
@@ -374,7 +413,17 @@ export function packSet(set, nums, { name } = {}) {
 		const battle = fs.existsSync(battleFile) ? readPng(battleFile) : null;
 		const bst = Object.values(sp.baseStats || {}).reduce((a, b) => a + b, 0);
 		try {
-			const out = packCreature({ raws: { Idle: raw('idle'), Walk: raw('walk'), Attack: raw('attack') }, battle, height: targetHeight(battle, bst) });
+			const raws = { Idle: raw('idle'), Walk: raw('walk'), Attack: raw('attack') }, height = targetHeight(battle, bst);
+			let out = packCreature({ raws, battle, height });
+			if (facing) {
+				const { flips, seen, unsure } = await facingFlips(out, raws, facing);
+				if (Object.values(flips).some((v) => v.length)) out = packCreature({ raws, battle, height, flips });
+				out.report.facing = seen;
+				for (const u of unsure) out.report.warnings.push(`${u}: facing unclear, check it`);
+				// (in the set's meta too, so Sprite Lab shows them beside the sheet)
+				if (unsure.length) out.meta.check = unsure;
+				if (Object.keys(out.report.flipped || {}).length) out.meta.turned = out.report.flipped;
+			}
 			const cd = path.join(outDir, String(num)); fs.mkdirSync(cd, { recursive: true });
 			for (const [k, img] of Object.entries(out.sheets)) writePng(path.join(cd, k + '.png'), img);
 			meta[num] = out.meta; reports[num] = { name: sp.name, ...out.report };
@@ -386,10 +435,13 @@ export function packSet(set, nums, { name } = {}) {
 	return reports;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+// (in a function, not awaited at the top: facing.mjs imports this module, so it must finish loading first)
+async function cli() {
 	const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
-	const set = arg('set'); if (!set) { console.log('usage: node tools/sprites/pack.mjs --set <id> [--nums 58,-153] [--name "Shown name"]'); process.exit(1); }
+	const set = arg('set'); if (!set) { console.log('usage: node tools/sprites/pack.mjs --set <id> [--nums 58,-153] [--name "Shown name"] [--check-facing]'); process.exit(1); }
 	const nums = arg('nums') ? arg('nums').split(',').map(Number) : fs.readdirSync(path.join(ROOT, 'tools/sprites/raw', set)).filter((d) => /^-?\d+$/.test(d)).map(Number);
-	const r = packSet(set, nums, { name: arg('name') });
-	for (const [n, x] of Object.entries(r)) console.log(n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : `h ${x.height} (target ${x.target}, native ${x.nativeHeight}, block ${x.block}) colours ${x.colours.n}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
+	const facing = process.argv.includes('--check-facing') ? (await import('./facing.mjs')).facingOf : null;
+	const r = await packSet(set, nums, { name: arg('name'), facing });
+	for (const [n, x] of Object.entries(r)) console.log(n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : `h ${x.height} (target ${x.target}, native ${x.nativeHeight}, block ${x.block}) colours ${x.colours.n}${x.flipped && Object.keys(x.flipped).length ? ' turned ' + JSON.stringify(x.flipped) : ''}${x.facing ? ' facing ' + JSON.stringify(x.facing) : ''}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
 }
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) cli();
