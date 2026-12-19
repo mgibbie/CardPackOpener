@@ -115,6 +115,33 @@ try {
 	A((await S(page)).set === 'standin', 'a stand-in sheet (fewer rows, the rest mirrored) is shown and walked');
 	await page.evaluate(() => window.__lab.useSet('missing')); await sleep(600); s = await S(page);
 	A(s.set === 'missing' && s.num < 0, 'a creature with no sheet yet (a fakemon) is shown by its battle sprite', s);
+	// ---- the new sheets' own category (the owner, 2026-12-18: "make a category for these new ones")
+	{
+		const groups = await page.$$eval('.lab-set optgroup', (gs) => gs.map((g) => ({ label: g.label, ids: [...g.querySelectorAll('option')].map((o) => o.value) })));
+		const made = JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets.json'), 'utf8')).map((x) => x.id);
+		const neu = groups.find((g) => g.label === 'New sheets'), old = groups.find((g) => g.label === 'In the games');
+		A(old && ['real', 'standin', 'missing'].every((id) => old.ids.includes(id)) && neu && neu.ids[0] === 'new' && made.every((id) => neu.ids.includes(id)) && !made.some((id) => old.ids.includes(id)),
+			'the list has two categories: In the games, and New sheets ("All new sheets" first, then each batch)', groups);
+		await page.evaluate(() => window.__lab.useSet('new')); await sleep(600);
+		s = await S(page);
+		const pooled = new Set(); for (const id of made) for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets', id, 'meta.json'), 'utf8')))) pooled.add(+k);
+		A(s.set === 'new' && s.n === pooled.size, `"All new sheets" holds every made creature once (${s.n} of ${pooled.size})`, s);
+		const before = calls.length;
+		await page.evaluate(() => document.activeElement && document.activeElement.blur());
+		await page.keyboard.press('KeyY'); await waitFor(() => calls.slice(before).some((c) => c.action === 'spritelab-verdict'), 3000);
+		const v = calls.slice(before).find((c) => c.action === 'spritelab-verdict');
+		const own = made.filter((id) => fs.existsSync(path.join(ROOT, 'spritelab/sets', id, 'meta.json')) && JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets', id, 'meta.json'), 'utf8'))[s.num]);
+		A(v && own.includes(v.set) && v.id === String(s.num), 'a verdict given from "All new sheets" is saved under the creature\'s own batch', { v: v && { set: v.set, id: v.id }, own });
+		const facts = await page.$eval('.lab-facts', (e) => e.innerText);
+		A(!/All new sheets/.test(facts.split('\n').slice(0, 2).join(' ')), 'and the panel names that batch, not "All new sheets"', facts.split('\n').slice(0, 2));
+	}
+	// ---- its tile on the home page: the owner sees it, nobody else does
+	{
+		const tile = async (who) => { const p = await (await browser.createBrowserContext()).newPage(); await p.evaluateOnNewDocument((w) => { if (w) { localStorage.setItem('magepunk_mp_token_v1', 'tok-' + w); localStorage.setItem('magepunk_mp_state_v1', JSON.stringify({ username: w })); } }, who); await p.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' }); await waitFor(() => p.evaluate(() => !!document.getElementById('tile-spritelab') && !document.getElementById('tile-bugreview').hidden === (localStorage.getItem('magepunk_mp_state_v1') || '').includes('mgibbie')), 8000); await sleep(400); const r = await p.evaluate(() => { const a = document.getElementById('tile-spritelab'); return a ? { hidden: a.hidden, href: a.getAttribute('href'), text: a.textContent.trim() } : null; }); await p.close(); return r; };
+		const mine = await tile('mgibbie'), theirs = await tile('somebody'), nobody = await tile(null);
+		A(mine && !mine.hidden && mine.href === 'spritelab/' && /Sprite Lab/.test(mine.text), 'the home page shows the owner a Sprite Lab tile', mine);
+		A(theirs && theirs.hidden && nobody && nobody.hidden, '...and hides it from anyone else, signed in or not', { theirs, nobody });
+	}
 	// ---- the facing check's notes, beside the sheet (the owner, 2026-12-18: Aurumoth's left and right were swapped)
 	{
 		const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets/gemini-pilot/meta.json'), 'utf8'));

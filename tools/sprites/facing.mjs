@@ -18,6 +18,19 @@ function key() {
 	if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
 	try { return execFileSync('powershell', ['-NoProfile', '-Command', "[Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User')"]).toString().trim(); } catch { return ''; }
 }
+// what the checks cost, added to the sprite ledger (tools/sprites/raw/spend.json, the same total the budget is held to): one
+// running sum, not a line per call (a run makes thousands). Priced on the high side for Flash: input $0.50/M, output and
+// thinking $3/M tokens.
+const SPEND = path.join(ROOT, 'tools/sprites/raw/spend.json');
+export function charge(u) {
+	const usd = (u.promptTokenCount || 0) * 0.5e-6 + ((u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0)) * 3e-6;
+	// (sync read-modify-write: the parallel checks never interleave inside it)
+	const l = fs.existsSync(SPEND) ? JSON.parse(fs.readFileSync(SPEND, 'utf8')) : { total: 0, calls: [] };
+	l.facing = l.facing || { calls: 0, usd: 0 };
+	l.facing.calls++; l.facing.usd = +(l.facing.usd + usd).toFixed(5); l.total = +(l.total + usd).toFixed(5);
+	fs.mkdirSync(path.dirname(SPEND), { recursive: true }); fs.writeFileSync(SPEND, JSON.stringify(l, null, 1));
+	return usd;
+}
 // a frame cut to its creature, drawn 6x by nearest pixel on mid grey, as a PNG (base64)
 export function framePicture(frame) {
 	const b = bbox(frame); if (!b) return null;
@@ -60,6 +73,7 @@ export async function facingOf(frame, k = key(), tries = 3) {
 		try {
 			const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${FACING_MODEL}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': k }, body: JSON.stringify({ contents: [{ parts: [{ text: PROMPT }, { inline_data: { mime_type: 'image/png', data: pic } }] }], generationConfig: { temperature: 0, maxOutputTokens: 4000 } }) });
 			const j = await r.json().catch(() => ({}));
+			if (r.ok) charge(j.usageMetadata || {});
 			if (r.status === 429 || r.status >= 500) { await new Promise((ok) => setTimeout(ok, 3000 * (t + 1))); continue; }
 			const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join(' ').toLowerCase();
 			const first = /\bfirst\b/.test(txt), second = /\bsecond\b/.test(txt);
