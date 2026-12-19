@@ -32,7 +32,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 // ---------- the data, and the option
 {
 	const withP = R.PETS.filter((p) => p.powers);
-	A(withP.length === 23 && withP.every((p) => p.powers.length === 2 && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), '23 Pets have 2 powers each: a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)');
+	A(withP.length === 41 && withP.every((p) => p.powers.length === (p.name === 'The Scammer' ? 1 : 2) && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), "41 Pets have 2 powers each (The Scammer's card prints 1): a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)");
 	A(['Sunset', 'Narbubble', 'Flame', 'Sushpan'].every((n) => R.PETS.find((p) => p.name === n).alt) && R.PETS.find((p) => p.name === 'Sunset').alt.name === 'Luna', 'the 2-sided Pets: Sunset/Luna, Narbubble/Bubbleshield, Flame/Lava, Sushpan/Sushfang');
 	A(R.OPTION_KEYS.includes('powers') && /banner/.test(R.OPTIONS.powers.say), 'Pet Powers is an option (the full game)');
 	const quickBanners = withP.flatMap((p) => p.powers.filter((x) => x.type === 'quick' && x.banner && x.assumed && x.assumed.includes('banner')).map((x) => [p, x]));

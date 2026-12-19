@@ -23,12 +23,15 @@ const DIR = path.join(ROOT, 'rainbowpets/art'), has = (f) => fs.existsSync(path.
 	A(ROSTER.length === 12 && missing.length === 0, 'each of the 12 Pets in the game has its card\'s picture, and its second form\'s where it has one', missing.map((p) => p.name));
 	const want = Object.entries(ART).flatMap(([id, n]) => [id, ...(n > 1 ? [id + '_2'] : [])].flatMap((b) => [`pets/${b}.webp`, `pets/${b}_art.webp`]));
 	const there = fs.readdirSync(path.join(DIR, 'pets')).map((f) => 'pets/' + f).sort();
-	A(J(want.slice().sort()) === J(there) && want.every(has) && want.length === 42, `artlist.js is exactly the ${there.length} files there (the whole card and the drawing on it, for each of 21 cards)`, [want.length, there.length]);
+	A(J(want.slice().sort()) === J(there) && want.every(has) && want.length === 94, `artlist.js is exactly the ${there.length} files there (the whole card and the drawing on it, for each of 47 cards: the first 21 and the second printing's 26)`, [want.length, there.length]);
 	A(Object.keys(ART).every((id) => PETS.some((p) => p.id === id)) && fs.readFileSync(path.join(ROOT, 'rainbowpets/js/artlist.js'), 'utf8').replace(/\r\n/g, '\n') === T.listJs(ART), 'artlist.js is the tool\'s own output (not edited by hand), and every id in it is a Pet');
 	A(['R', 'O', 'Y', 'G', 'B', 'P', 'W', 'K', 'N', 'back'].every((c) => has(`colors/${c}.webp`)) && has('mats/canvas.webp') && has('mats/palette.webp'), 'the 8 Color Cards, the Newspaper and the card back; the Canvas and Palette mats');
 	const size = (d) => fs.readdirSync(path.join(DIR, d)).reduce((a, f) => a + fs.statSync(path.join(DIR, d, f)).size, 0);
 	const total = size('pets') + size('colors') + size('mats');
-	A(total < 3 * 1024 * 1024, `the pictures are small enough to ship with the game (${Math.round(total / 1024)} KB, under 3 MB)`, total);
+	// (4 MB since the second printing, 2026-12-19: 47 cards, about 37 KB each; a page loads only the ones it shows)
+	A(total < 4 * 1024 * 1024, `the pictures are small enough to ship with the game (${Math.round(total / 1024)} KB, under 4 MB)`, total);
+	const set2 = PETS.filter((p) => p.soon);
+	A(set2.length === 18 && set2.every((p) => ART[p.id] === (p.alt ? 2 : 1)), "each of the 18 Pets of the second printing has its card, and its second form's where it has one", set2.filter((p) => ART[p.id] !== (p.alt ? 2 : 1)).map((p) => p.name));
 	A(T.COLOR_W * 2 === T.CARD_W, 'a Color Card is made half as wide as a Pet card: a quarter of its size');
 }
 // ---------- the tool reads the maker's file names
