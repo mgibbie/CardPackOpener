@@ -130,6 +130,15 @@ function say(V, e) {
 		case 'mischief': return `🌙 ${petName(V, e.hit)} can only throw colors at its teammates now (Midnight Mischief)`;
 		case 'noheal': return `Pets can't be healed (Bad Vibes)`;
 		case 'stuck': return `${petName(V, e.uid)} sticks to the Canvas (Sticky Caramel)`;
+		// (rules rev 11)
+		case 'take': return `${seatName(V, e.seat)} took the ${c} off ${petName(V, e.uid)}${e.name ? ' (' + e.name + ')' : ''}`;
+		case 'peek': return `👀 ${seatName(V, e.seat)} looks at the Rivals' hands`;
+		case 'kaboom': return `💣 ${petName(V, e.uid)}: every Pet on ${seatName(V, e.seat)}'s Palette is wiped out!`;
+		case 'hop': return `🔥 ${petName(V, e.uid)} hops to the ${CN[e.to]} spot`;
+		case 'handscrap': return `${seatName(V, e.seat)} scrapped a ${c} from the hand`;
+		case 'lavaflow': return `🌋 ${petName(V, e.uid)}'s lava scraps the ${c}`;
+		case 'handshow': return `${seatName(V, e.seat)} shows their hand: ${e.cs.length ? e.cs.map((x) => (x === 'N' ? 'a Newspaper' : CN[x])).join(', ') : 'nothing'}`;
+		case 'coolscrap': return e.k ? `${e.k} cool color${e.k === 1 ? '' : 's'} scrapped from ${seatName(V, e.seat)}'s hand` : null;
 		default: return null;
 	}
 }

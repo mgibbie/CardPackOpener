@@ -83,7 +83,14 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   moving them off, and a Pet whose color changes stays on its spot; Sound Beam stops the next power a Rival's Pet sets off
 //   (Quick, or an If/Then that waits its turn); "the next turn" is the power's painter's; Destruction wipes out covered Pets
 //   on the Canvas too; a color taken into a hand (Shrink and Hide) is that painter's card from then on.
-export const RP_RULES_REV = 10;
+// 11 (2026-12-19, the second printing, batch 2): Mush-Kit / Mush-Cat, Snaboom, Sword of Ragnorok, Raiyofo and Firebright
+//   (`since: 11`). The owner's calls: WARM is red, orange, yellow and COOL green, blue, purple (white, black and a Newspaper
+//   are neither); a color TAKEN from a Pet goes into the taker's hand, as their card. This engine's readings (for the maker):
+//   Glow's look at the Rivals' hands lasts the rest of that turn, for its painter only; Steal takes from every painted Pet
+//   in play but Snaboom, the first warm swatch of each (left, then right); Kaboom! wipes out covered Pets on that Palette too;
+//   Lightning Blast draws its second card only after a throw; Fire Hop goes to its blend's spot (Red) without the turn's
+//   Move, and not if that spot is barred to it; Lava Flow counts the Pets showing on the Canvas.
+export const RP_RULES_REV = 11;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -990,7 +997,128 @@ const EFFECT = {
 		for (const u of all) { if (shielded(S, u)) ev(S, { t: 'saved', uid: u }); else wipe(S, u, 'power'); }
 		return null;
 	},
+	// ---- rules rev 11: the second printing, batch 2
+	// (Mush-Kit) "Take 1 color from a painted pet." Into the taker's hand (the owner, 2026-12-19).
+	poisonBite: (S, e) => {
+		if ('pick' in e) { const v = take(e); if (v && S.pets[v.uid].slots[v.slot].length) takeCard(S, e.who, v.uid, v.slot, e.name); return null; }
+		return ask('Poison Bite: take 1 color from which Pet?', scrapOpts(S, allInPlay(S).filter((u) => !guardedFrom(S, e.who, u, false))), 'None');
+	},
+	// (Mush-Kit) "Look at each Rival's hand, then transform Mush-Kit!" Its painter sees them for the rest of this turn (view).
+	glow: (S, e) => { (S.pw.peek = S.pw.peek || {})[e.who] = S.turn; ev(S, { t: 'peek', seat: e.who }); return transformStep(S, e); },
+	// (Mush-Cat) "Take 1 color from 3 painted pets, then wipe out those pets." 3 different Pets, while there are any.
+	poisonClaw: (S, e) => {
+		e.hit = e.hit || [];
+		if ('pick' in e) { const v = take(e); if (v && S.pets[v.uid].slots[v.slot].length) { takeCard(S, e.who, v.uid, v.slot, e.name); e.hit.push(v.uid); } else e.hit.push(null); }
+		const left = e.hit.length < 3 && e.hit[e.hit.length - 1] !== null ? scrapOpts(S, allInPlay(S).filter((u) => !e.hit.includes(u) && !guardedFrom(S, e.who, u, false))) : [];
+		if (left.length) return ask(`Poison Claw: take 1 color (${e.hit.length + 1} of 3)`, left, e.hit.length ? 'No more' : 'None');
+		for (const u of e.hit) if (u && notWiped(S, u)) { if (shielded(S, u)) ev(S, { t: 'saved', uid: u }); else wipe(S, u, 'power'); }
+		return null;
+	},
+	// (Mush-Cat) "Heal all of your wiped-out pets."
+	healing: (S, e) => { healAll(S, e.who); return null; },
+	// (Snaboom) "Take 1 warm color from each painted pet." Every painted Pet in play but Snaboom: its first warm swatch.
+	steal: (S, e) => {
+		for (const u of allInPlay(S)) {
+			if (u === e.uid || guardedFrom(S, e.who, u, false)) continue;
+			const k = [0, 1].find((j) => S.pets[u].slots[j].length && WARM.includes(S.cards[topOf(S.pets[u].slots[j])].c));
+			if (k !== undefined && notWiped(S, u)) takeCard(S, e.who, u, k, e.name);
+		}
+		return null;
+	},
+	// (Snaboom) "Wipe out all the pets on 1 Rival's palette." Covered ones too. (Its banner, 2 blacks, is a wipe-out: a last act.)
+	kaboom: (S, e) => pickRival(S, e, "Kaboom!: wipe out the Pets on which Rival's Palette?", (r) => {
+		const all = P_(S, r).palette.flatMap((st) => st.slice());
+		ev(S, { t: 'kaboom', uid: e.uid, seat: r, k: all.length });
+		for (const u of all) { if (shielded(S, u)) ev(S, { t: 'saved', uid: u }); else wipe(S, u, 'power'); }
+	}),
+	// (Sword of Ragnorok) "Scrap 1 color from up to 3 different pets."
+	spikeWave: (S, e) => {
+		e.hit = e.hit || [];
+		if ('pick' in e) { const v = take(e); if (!v) return null; if (S.pets[v.uid].slots[v.slot].length) scrapTop(S, v.uid, v.slot); e.hit.push(v.uid); }
+		if (e.hit.length >= 3) return null;
+		return ask(`Spike Wave: scrap 1 color (${e.hit.length + 1} of up to 3)`, scrapOpts(S, allInPlay(S).filter((u) => !e.hit.includes(u) && !guardedFrom(S, e.who, u, false) && !flowered(S, e.who, u))), e.hit.length ? 'No more' : 'None');
+	},
+	// (Sword of Ragnorok) "Take 1 card from each player's scrap pile and throw them." Each painter's pile in turn: a color,
+	// then a Pet; a Newspaper can stop any. A pile with no color to throw is passed over.
+	lavaExplosion: (S, e) => {
+		if (!e.seats) { e.seats = S.players.filter((Q) => !Q.out).map((Q) => Q.seat); e.i = 0; }
+		for (let n = 0; n < 40 && e.i < e.seats.length; n++) {
+			if (S.over || !inPlay(S, e.uid)) return null;
+			const Q = P_(S, e.seats[e.i]);
+			if ('pick' in e) {
+				const v = take(e);
+				if (e.card == null) { if (!v) { e.i++; continue; } e.card = v; continue; }
+				const cid = e.card; e.card = null; e.i++;
+				if (v && Q.scrap.includes(cid)) { Q.scrap.splice(Q.scrap.indexOf(cid), 1); powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); if (S.pending) return null; }
+				continue;
+			}
+			if (e.card == null) {
+				const seen = new Set(), o = [];
+				for (const cid of Q.scrap) { const c = S.cards[cid].c; if (seen.has(c) || !throwable(S, c)) continue; seen.add(c); o.push({ label: COLOR_NAME[c], v: cid }); }
+				if (!o.length) { e.i++; continue; }
+				return ask(`Lava Explosion: take which color from ${Q.name}'s scrap pile?`, o, 'None');
+			}
+			const r = ask(`Lava Explosion: throw the ${COLOR_NAME[S.cards[e.card].c]} at`, throwOpts(S, e.who, e.uid), 'Leave it');
+			if (r) return r;
+			e.card = null; e.i++;
+		}
+		return null;
+	},
+	// (Raiyofo) "Move Raiyofo to the Canvas, then scrap 1 color from your hand." To its blend's spot, without the turn's Move.
+	fireHop: (S, e) => {
+		if (!e.st) {
+			e.st = 1;
+			const w = whereIs(S, e.uid), m = trueColor(S, e.uid), to = m.cs.find((c) => !blockedFor(S, c, e.uid));
+			const frozen = S.pw.bliz && Object.keys(S.pw.bliz).some((k) => !allies(S, k, e.who));
+			if (w.zone === 'palette' && w.top && to && !frozen) { takeOut(S, e.uid); putOn(S, S.canvas[to], e.uid); ev(S, { t: 'hop', uid: e.uid, to }); checkWin(S); }
+		}
+		if ('pick' in e) { const cid = take(e); const P = P_(S, e.who); if (cid && P.hand.includes(cid)) { P.hand.splice(P.hand.indexOf(cid), 1); P.scrap.push(cid); ev(S, { t: 'handscrap', seat: e.who, c: S.cards[cid].c }); } return null; }
+		const P = P_(S, e.who), seen = new Set(), o = [];
+		for (const cid of P.hand) { const c = S.cards[cid].c; if (c === 'N' || seen.has(c)) continue; seen.add(c); o.push({ label: COLOR_NAME[c], v: cid }); }
+		return ask('Fire Hop: scrap which color from your hand?', o);
+	},
+	// (Firebright) "Draw 1 card. If it's a warm color, you can throw it, then draw 1 card." The second draw follows a throw.
+	lightningBlast: (S, e) => {
+		const P = P_(S, e.who);
+		if (!e.st) {
+			e.st = 1; if (!P.deck.length) return null;
+			e.card = topOf(P.deck); drawN(S, e.who, 1);
+			ev(S, { t: 'show', seat: e.who, c: S.cards[e.card].c, name: e.name });
+			if (!WARM.includes(S.cards[e.card].c) || !inPlay(S, e.uid)) return null;
+			return ask(`Lightning Blast: throw the ${COLOR_NAME[S.cards[e.card].c]}?`, throwOpts(S, e.who, e.uid), 'Keep it');
+		}
+		if (e.st === 1) {
+			e.st = 2;
+			const v = 'pick' in e ? take(e) : null;
+			if (!v || !P.hand.includes(e.card)) return null;
+			P.hand.splice(P.hand.indexOf(e.card), 1);
+			powerThrow(S, e.who, e.uid, e.card, v.uid, v.slot);
+			if (S.pending) return null;
+		}
+		if (e.st === 2) { e.st = 3; drawN(S, e.who, 1); }
+		return null;
+	},
+	// (Firebright) "Each Rival reveals their hand. Scrap all their cool colors." (A Rival with Flower Shield shows, and keeps.)
+	fireLight: (S, e) => {
+		for (const r of rivalsOf(S, e.who)) {
+			const Q = P_(S, r);
+			ev(S, { t: 'handshow', seat: r, cs: Q.hand.map((c) => S.cards[c].c), name: e.name });
+			if (flowerSeat(S, e.who, r)) { ev(S, { t: 'flowered', seat: r }); continue; }
+			const cool = Q.hand.filter((c) => COOL.includes(S.cards[c].c));
+			for (const c of cool) { Q.hand.splice(Q.hand.indexOf(c), 1); Q.scrap.push(c); }
+			ev(S, { t: 'coolscrap', seat: r, k: cool.length });
+		}
+		return null;
+	},
 };
+const COOL = ['G', 'B', 'P'];
+/** A color taken off a Pet (Poison Bite, Steal): into the taker's hand, theirs from now on (the owner, 2026-12-19). */
+function takeCard(S, who, uid, slot, name) {
+	const cid = S.pets[uid].slots[slot].pop(); if (!cid) return;
+	S.cards[cid].owner = who; P_(S, who).hand.push(cid);
+	ev(S, { t: 'take', seat: who, uid, c: S.cards[cid].c, name });
+	settle(S, uid);
+}
 EFFECT.playtime = EFFECT.floatingCarrot;   // (Poppy: "Move a color from 1 pet to another pet", the same words as Floating Carrot)
 /**
  * The end of a turn. Soak Up the Sun (Palee): "If Palee is not painted at the end of your turn: take 1 color from your scrap
@@ -1175,6 +1303,8 @@ export function act(S, seat, a) {
 function land(S, cid, to, toSlot, from = null) {
 	if (!inPlay(S, to)) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'miss', c: S.cards[cid].c }); return; }   // (the target left play meanwhile)
 	if (powerOn(S, to, 'electricForceField') || powerOn(S, to, 'solidGoldArmor')) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'zap', uid: to, c: S.cards[cid].c }); return; }
+	// Lava Flow (Raiyofo): "If Raiyofo is the only pet on the Canvas: scrap any color thrown at Raiyofo."
+	if (PW(S) && S.rev >= 11 && powerOn(S, to, 'lavaFlow')) { const tops = canvasTops(S); if (tops.length === 1 && tops[0] === to) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'lavaflow', uid: to, c: S.cards[cid].c }); return; } }
 	S.pets[to].slots[toSlot].push(cid);
 	ev(S, { t: 'splat', uid: to, slot: toSlot, c: S.cards[cid].c });
 	// Midnight Mischief (Bad Evening): "If Bad Evening splats a Rival's pet: that pet can only throw colors at its teammates
@@ -1248,7 +1378,9 @@ export function view(S, seat = null) {
 		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
 	// Lightning Glow (Mia): "Your Rivals play with their hands revealed." Those hands' colors are shown to everybody.
 	const glow = PW(S) ? withPower(S, 'lightningGlow').map((u) => S.pets[u].owner) : [];
-	const bared = (P) => glow.some((o) => !allies(S, o, P.seat));
+	// Glow (Mush-Kit): its painter looks at each Rival's hand, for the rest of that turn; nobody else sees them.
+	const peek = PW(S) && seat && S.pw.peek && S.pw.peek[seat] === S.turn;
+	const bared = (P) => glow.some((o) => !allies(S, o, P.seat)) || (peek && !allies(S, seat, P.seat));
 	return {
 		game: 'rpets', rev: S.rev, seed: S.seed, opts: { ...S.opts }, turn: S.turn, cur: curPlayer(S).seat, used: { ...S.used, ...(S.used.free ? { free: S.used.free.slice() } : {}) }, phase: S.phase, over: S.over ? JSON.parse(JSON.stringify(S.over)) : null, n: S.n, me: seat,
 		teams: S.teams ? S.teams.map((t) => t.slice()) : null,
