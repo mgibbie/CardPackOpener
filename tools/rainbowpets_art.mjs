@@ -47,7 +47,9 @@ if (isMain) {
 	const sharp = createRequire(path.join(ROOT, 'package.json'))('sharp');
 	const { PETS } = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/pets.js')).href);
 	for (const d of ['pets', 'colors', 'mats']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
-	const list = {}; let bytes = 0;
+	// (a folder of only NEW cards adds to the list: the Pets already pictured keep theirs. 2026-12-19, the second printing)
+	const { ART: had } = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/artlist.js')).href);
+	const list = { ...had }; let bytes = 0;
 	const put = async (img, to, q = 80) => { await img.webp({ quality: q }).toFile(to); bytes += fs.statSync(to).size; };
 	for (const f of fs.readdirSync(path.join(SRC, 'starters')).sort()) {
 		const r = readName(f), pet = r && petOf(r.name, PETS);
@@ -59,7 +61,7 @@ if (isMain) {
 		await put(sharp(src).extract(box).resize({ width: ART_W }), path.join(OUT, 'pets', base + '_art.webp'), 78);
 		list['p' + pet.n] = Math.max(list['p' + pet.n] || 0, r.form);
 	}
-	for (const f of fs.readdirSync(path.join(SRC, 'colors')).sort()) {
+	for (const f of (fs.existsSync(path.join(SRC, 'colors')) ? fs.readdirSync(path.join(SRC, 'colors')) : []).sort()) {
 		const c = COLOR_FILE[f.replace(/\.png$/i, '')];
 		if (c) await put(sharp(path.join(SRC, 'colors', f)).resize({ width: COLOR_W }), path.join(OUT, 'colors', c + '.webp'), 82);
 	}

@@ -62,7 +62,56 @@ export const CARDS = {
 	'Throw Hands': ['quick', 'RB', 'Move 1 pet off the Canvas. If that pet has any color cards on it, it is wiped out.', 6], 'Car Crash': ['ifthen', null, 'If Baaz moves to the Canvas: move 1 other pet off the Canvas.', 6],
 	'Switchmo': ['quick', 'OP', 'Choose 2 pets. They swap colors with each other.', 6], 'Painto': ['quick', 'RP', 'Paint 1 pet, then transform Crinkle into Crokle!', 6],
 	'Blowboom': ['quick', 'RP', 'Move all pets off the Canvas.', 6], 'Topow': ['ifthen', null, 'If another pet tries to cover Crokle: Crokle covers that pet instead.', 6],
+	// (the maker's second printing, uploaded 2026-12-18: 18 new Pets, read from the card images. Played from rules rev 10 on;
+	// each joins the game when its powers are built: NOT_BUILT. A banner is read off its 2 swatch symbols: Crimson Knight's
+	// "Orange" is red + yellow, Sword of Ragnorok's is 2 oranges. A name two cards share gets "(Pet)" after it: the key is
+	// its own, the card's name is shown.)
+	'None Shall Pass': ['ifthen', 'RY', "If a Rival's pet throws a color at a pet on your Palette: scrap that color, then wipe out that Rival's pet.", 10],
+	'Endless Watch': ['constant', null, 'Your Rivals play with their hands revealed.', 10],
+	'Lightning Blast': ['quick', 'OG', "Draw 1 card. If it's a warm color, you can throw it, then draw 1 card.", 10],
+	'Fire Light': ['quick', 'YB', 'Each Rival reveals their hand. Scrap all their cool colors.', 10],
+	'Chill': ['quick', 'PW', 'Other pets have no powers until your next turn.', 10], 'Dark Flash': ['quick', 'RK', 'Transform Fuzzybear into Dark Fuzzybear!', 10],
+	'Death Stare': ['ifthen', null, "At the end of your turn, if Dark Fuzzybear didn't move this turn: wipe out 1 pet.", 10],
+	'Creepy Tea Fireworks': ['quick', 'RB', "Each Rival draws 1 card and reveals it. They can't paint with that color for the rest of the game.", 10],
+	'Joy to the World': ['constant', 'YW', "Pets can't be wiped out.", 10], "It's Getting Dark": ['quick', 'RP', 'Transform Good Morning into Bad Evening!', 10],
+	'Bad Vibes': ['constant', 'RP', "Pets can't be healed.", 10],
+	'Midnight Mischief': ['ifthen', null, "If Bad Evening splats a Rival's pet: that pet can only throw colors at its teammates for the rest of the game.", 10],
+	'Lightning': ['quick', 'YK', 'Wipe out 1 pet, then scrap all the colors from pets next to it. Scrap all the colors from Macey.', 10],
+	'Fake-Out': ['ifthen', null, 'If Macey is painted and gets wiped out: scrap 1 color from Macey, and she is not wiped out.', 10],
+	'Small but Mighty': ['ifthen', null, "If a Rival's pet moves Mimifly off the canvas: that pet is wiped out.", 10],
+	'Camouflage': ['quick', 'OG', 'Choose 1 pet on the Canvas. Search your deck for 2 colors that match that pet and paint Mimifly with them.', 10],
+	'Poison Bite': ['quick', 'GP', 'Take 1 color from a painted pet.', 10], 'Glow': ['quick', 'YB', "Look at each Rival's hand, then transform Mush-Kit!", 10],
+	'Poison Claw': ['quick', 'PK', 'Take 1 color from 3 painted pets, then wipe out those pets.', 10], 'Healing': ['quick', 'BW', 'Heal all of your wiped-out pets.', 10],
+	'Shrink and Hide': ['quick', 'YG', "Mushy can't be wiped out until your next turn. Put Mushy's colors back in your hand.", 10],
+	'Heat Up': ['quick', 'OY', 'Transform Mushy into Fireball Mushy!', 10],
+	'Fireballs': ['quick', 'RO', 'Take 2 colors from your scrap pile and throw them at other pets.', 10],
+	'Sticky Caramel': ['constant', 'OY', "Your pets can't be moved off the Canvas (unless they are wiped out).", 10],
+	'Crystal Chaos': ['quick', 'OW', 'Heal 1 wiped-out Pet. If you do, wipe out 1 Pet. Then, scrap 1 color from Otis.', 10],
+	'Erase': ['quick', 'RW', 'Shuffle your scrap pile back into your deck, then transform Otis!', 10],
+	'Void Claws': ['ifthen', null, "If a Rival's pet splats Skratch: that pet is wiped out.", 10], 'War-Forged Heart': ['ifthen', null, 'If a pet is wiped out: draw 2 cards.', 10],
+	'Planet Watcher': ['ifthen', 'GB', 'If a pet moves to or from the Canvas: draw 1 card.', 10],
+	'Stellar Caster': ['quick', 'YK', 'Shuffle your scrap pile into your deck, then transform Pom-Pow into Lighter!', 10],
+	'Lightning Strike (Lighter)': ['quick', 'YW', 'Move all pets off of the Canvas.', 10],
+	'Cosmic Spell': ['quick', 'YB', 'Search your deck for a red, yellow, and blue card. Reveal them, then put them in your hand.', 10],
+	'Fire Hop': ['quick', 'RR', 'Move Raiyofo to the Canvas, then scrap 1 color from your hand.', 10],
+	'Lava Flow': ['ifthen', null, 'If Raiyofo is the only pet on the Canvas: scrap any color thrown at Raiyofo.', 10],
+	'Paint Splash': ['quick', 'OG', "Paint 1 pet. If you painted a Rival's pet, draw 1 card.", 10], 'Splash-Eye': ['quick', 'BK', 'Transform Roller into Roller VStar!', 10],
+	'Fire Breath': ['quick', 'RK', "Scrap 1 Rival's whole hand.", 10], 'Lava Paint': ['ifthen', null, 'If a pet gets painted with red: that pet is wiped out.', 10],
+	'Super Blast': ['quick', 'RK', "Scrap 2 cards from each player's deck.", 10],
+	'Mind Blown': ['quick', 'BB', 'Take all the colors from your scrap pile and paint Screblbebl with them.', 10],
+	'Steal': ['quick', 'RP', 'Take 1 warm color from each painted pet.', 10], 'Kaboom!': ['quick', 'KK', "Wipe out all the pets on 1 Rival's palette.", 10],
+	'Spike Wave': ['quick', 'RR', 'Scrap 1 color from up to 3 different pets.', 10],
+	'Lava Explosion': ['quick', 'OO', "Take 1 card from each player's scrap pile and throw them.", 10],
+	'Blox Fruits Rolex': ['ifthen', null, "If The Scammer is wiped out: swap him with a Rival's Extra Pet. (If no Rivals have any Extra Pets, this power does nothing.)", 10],
+	'Sound Beam': ['quick', 'YW', "Until your next turn, the next power a Rival's pet tries to use does not work.", 10],
+	'Full Potential': ['quick', 'YY', 'Draw 1 card, then transform Umber into Omni!', 10],
+	'Dimension Clash': ['constant', 'YW', "Pets on the Palette can only throw colors at pets on other players' Palettes.", 10],
+	'Destruction': ['quick', 'WK', 'Wipe out every pet on the Canvas.', 10],
+	'Frost Breath': ['quick', 'BW', 'Choose 1 Rival. Their pets have no powers until your next turn.', 10],
+	'Max Blizzard': ['quick', 'WW', "Rival pets can't move to the Canvas until your next turn.", 10],
 };
+/** A CARDS name -> the name the card prints ("Lightning Strike (Lighter)" -> "Lightning Strike"). */
+export const shownName = (n) => n.replace(/ \([^)]*\)$/, '');
 
 /** A printed power by its name, however the sheet cases it -> [the card's name for it, its entry] or [name, undefined]. */
 export const cardOf = (name) => { const k = Object.keys(CARDS).find((x) => x.toLowerCase() === String(name).toLowerCase()); return k ? [k, CARDS[k]] : [name, undefined]; };
@@ -76,6 +125,38 @@ export const PRINTED = {
 		alt: { name: 'Crokle', c: ['R', 'P'], powers: ['Blowboom', 'Topow'], blurb: 'This pet is super powerful. It can fly up to space, then dive down at extreme speeds.' } },
 };
 
+// THE SECOND PRINTING (uploaded 2026-12-18): 18 Pets, each as its card prints it (artist, the 2 swatches, powers, the
+// flavor text, the second form). THE CARD WINS: a Pet the sheet has too (Fuzzybear, Good Morning, Otis, Roller, Snaboom,
+// Raiyofo, Screblbebl, Mushy, Mush-Kit) takes these values and keeps its number; the others are added after the last number.
+// The flavor text is as printed, slips and all ("fiersome", "powerul").
+export const SET2 = {
+	'Crimson Knight': { by: 'Adrian', c: ['R', 'K'], powers: ['None Shall Pass', 'Endless Watch'], blurb: 'This fiersome warrior is sworn to guard the midnight throne for all eternity.' },
+	'Firebright': { by: 'Annie', c: ['O', 'Y'], powers: ['Lightning Blast', 'Fire Light'], blurb: 'Firebright is always mad or happy, likes to fly, and sleeps in volcanoes.' },
+	'Fuzzybear': { by: 'Aura', c: ['O', 'P'], powers: ['Chill', 'Dark Flash'], blurb: 'Fuzzybear is camping, and it can be very scary...',
+		alt: { name: 'Dark Fuzzybear', c: ['R', 'K'], powers: ['Death Stare', 'Creepy Tea Fireworks'], blurb: 'He is very scary.' } },
+	'Good Morning': { by: 'Blanca', c: ['Y', 'W'], powers: ['Joy to the World', "It's Getting Dark"], blurb: 'When she rises over the eastern horizon, the birds sing beautiful songs of peace.',
+		alt: { name: 'Bad Evening', c: ['R', 'P'], powers: ['Bad Vibes', 'Midnight Mischief'], blurb: 'Just before she dips below the western horizon, she fills the birds with bad vibes.' } },
+	'Macey': { by: 'Lineyeis', c: ['O', 'P'], powers: ['Lightning', 'Fake-Out'], blurb: 'Macey is always funny and nice, but when she puts on her hood, she gets serious.' },
+	'Mimifly': { by: 'Leo', c: ['O', 'Y'], powers: ['Small but Mighty', 'Camouflage'], blurb: "The patterns on its wings mimic whatever it lands on. It's nice to other flying pets." },
+	'Mush-Kit': { by: 'Heejin', c: ['G', 'B'], powers: ['Poison Bite', 'Glow'], blurb: 'Her poison can paralyze you. Be careful in the mushroom forest!',
+		alt: { name: 'Mush-Cat', c: ['B', 'K'], powers: ['Poison Claw', 'Healing'], blurb: 'Very sneaky. Better not break a mushroom, or else...' } },
+	'Mushy': { by: 'Roa', c: ['G', 'B'], powers: ['Shrink and Hide', 'Heat Up'], blurb: 'A very noisy and playful pet. Mushy loves to swim, read, and eat vegetables.',
+		alt: { name: 'Fireball Mushy', c: ['R', 'O'], powers: ['Fireballs', 'Sticky Caramel'], blurb: 'A very noisy and playful pet. Mushy loves to swim, read, and eat vegetables.' } },
+	'Otis': { by: 'Lilly', c: ['O', 'K'], powers: ['Crystal Chaos', 'Erase'], blurb: 'A dark mother, a light father... From his safe galaxy, he uses a crystal to end the war.',
+		alt: { name: 'Skratch', c: ['R', 'K'], powers: ['Void Claws', 'War-Forged Heart'], blurb: "Welp, that's what happens when the other side takes over." } },
+	'Pom-Pow': { by: 'Hannah', c: ['G', 'K'], powers: ['Planet Watcher', 'Stellar Caster'], blurb: 'She was just a panda living in China, until she was called to lead the Stellar Heroes!',
+		alt: { name: 'Lighter', c: ['Y', 'K'], powers: ['Lightning Strike (Lighter)', 'Cosmic Spell'], blurb: 'Born from Pom-Pow, this planetary bear can generate a powerul lightning field.' } },
+	'Raiyofo': { by: 'Ariam', c: ['R', 'O'], powers: ['Fire Hop', 'Lava Flow'], blurb: 'Raiyofo plays in the lava that pours from volcanoes. Its movements are beautiful.' },
+	'Roller': { by: 'Daniel D', c: ['G', 'B'], powers: ['Paint Splash', 'Splash-Eye'], blurb: 'A kind paint roller that goes wherever it wants. Seeing it makes others feel happy.',
+		alt: { name: 'Roller VStar', c: ['R', 'K'], powers: ['Fire Breath', 'Lava Paint'], blurb: "It got paint in its eye, and now it's mad! It rolls over anything with lava-hot paint." } },
+	'Screblbebl': { by: 'Josephine', c: ['B', 'K'], powers: ['Super Blast', 'Mind Blown'], blurb: 'He is a scribble and he has a crazy dream.' },
+	'Snaboom': { by: 'Manolo', c: ['R', 'Y'], powers: ['Steal', 'Kaboom!'], blurb: 'Snaboom zooms around gobbling up infernal demons to save human beings.' },
+	'Sword of Ragnorok': { by: 'Maël', c: ['R', 'K'], powers: ['Spike Wave', 'Lava Explosion'], blurb: 'Created by the king of Ragnorok. Lava pours from the handle to burn the unworthy.' },
+	'The Scammer': { by: 'Saidullah', c: ['K', 'W'], powers: ['Blox Fruits Rolex'], blurb: "A super annoying guy. He will scam anybody. Don't fall for his tricks!" },
+	'Umber': { by: 'Nathan', c: ['R', 'W'], powers: ['Sound Beam', 'Full Potential'], blurb: "As fast as sound. Don't mess with Umber, or else they unlock their full potential...",
+		alt: { name: 'Omni', c: ['Y', 'W'], powers: ['Dimension Clash', 'Destruction'], blurb: '"Guess I\'m going all-out after all."' } },
+	'White Out': { by: 'Arav', c: ['Y', 'B'], powers: ['Frost Breath', 'Max Blizzard'], blurb: 'It lurks in ice caves and lets out such a cold chill, even looking at it will freeze you!' },
+};
 // power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
 // (These were guessed before the maker said a banner is a blend; they stand, as 2 of the color, until each card is printed.)
 // How they were picked: a Quick power's banner is a color 1 paint away and NOT the Pet's printed color (so it does not go
@@ -197,12 +278,15 @@ function powersOf(r, side, from) {
 }
 // Pets whose printed powers this game does not play yet (their effects are not built): they are dealt without powers,
 // as before, until they are. Take a name out of here when its effects are in rules.js and its powers in CARDS.
-export const NOT_BUILT = [];   // (all 12 are built)
+// A Pet named here is in the data (its card, its powers' text) but NOT THE GAME: no `done`, so not in ROSTER, and it is
+// marked `soon`. (Owner, 2026-12-19: each of the second printing's Pets joins the game when its powers are built.)
+export const NOT_BUILT = Object.keys(SET2);
 function petOf(r, L) {
 	const [a, b] = L;
 	const p = { name: clean(at(r, a.name)), by: clean(at(r, a.by)), form: parseInt(at(r, a.form) || '0', 10) || 0, c: [at(r, a.c1).trim(), at(r, a.c2).trim()] };
 	if (String(at(r, a.done)).trim()) p.done = true;   // (any mark: the maker writes "D" done, "C" checked, "i" in progress; all 12 are the game)
-	if (NOT_BUILT.includes(p.name)) return p;
+	if (SET2[p.name]) return p;   // (its card wins: buildPets fills it in from SET2)
+	if (NOT_BUILT.includes(p.name)) return p;   // (not the game yet: no powers dealt)
 	const pw = powersOf(r, a, p.name);
 	if (pw.length) p.powers = pw;
 	// (a Pet whose card is printed but whose row the sheet has not filled in yet: its powers, and its other side, from PRINTED)
@@ -230,7 +314,8 @@ function petOf(r, L) {
  * 'p' + n): one already known keeps the number it had, wherever its row now is; a new one takes the next free number; one
  * the sheet no longer has stays as it was (noted), till the owner says to drop it. Without `was`: numbered in sheet order.
  */
-export function buildPets(starterRows, gen3Rows, was = null) {
+// set2: the second printing (SET2); a test of the sheet's own rows passes {}.
+export function buildPets(starterRows, gen3Rows, was = null, set2 = SET2) {
 	const LS = layout(starterRows[0]), L3 = layout(gen3Rows[0]);
 	const starters = starterRows.slice(1).filter((r) => clean(at(r, LS[0].name))).map((r) => petOf(r, LS));
 	const gen3 = gen3Rows.slice(1).filter((r) => clean(at(r, L3[0].name)) && clean(at(r, L3[0].powers[0].name))).map((r) => petOf(r, L3));
@@ -244,6 +329,24 @@ export function buildPets(starterRows, gen3Rows, was = null) {
 		if (g.alt) s.alt = g.alt;
 		if (g.blurb) s.blurb = g.blurb;
 	}
+	// (a name the sheet has twice — Snaboom, 2026-12-18: an old unmarked row and a new marked one — is one Pet: the marked row)
+	for (let i = starters.length - 1; i >= 0; i--) {
+		const j = starters.findIndex((q) => q.name === starters[i].name);
+		if (j === i) continue;
+		const [keep, drop] = starters[i].done && !starters[j].done ? [i, j] : [j, i];
+		notes.push(`${starters[i].name}: on the sheet twice; kept the ${starters[keep].done ? 'marked ' : 'first '}row`);
+		starters.splice(drop, 1); if (drop < i) i--;
+	}
+	// (the second printing: the card's values win; a Pet the sheet lacks is added at the end)
+	for (const [name, s] of Object.entries(set2)) {
+		const made = (names) => names.map((n) => { const c = CARDS[n], x = { key: keyOf(n), name: shownName(n), text: c[2], type: c[0], banner: c[1] }; if (/transform/i.test(x.text)) x.transform = true; if (c[3]) x.since = c[3]; return x; });
+		const p = { name, by: s.by, form: s.alt ? 1 : 0, c: s.c.slice(), powers: made(s.powers), blurb: s.blurb };
+		if (s.alt) { p.alt = { name: s.alt.name, c: s.alt.c.slice(), powers: made(s.alt.powers), blurb: s.alt.blurb }; p.alt.since = Math.min(...p.alt.powers.map((x) => x.since)); }
+		const k = starters.findIndex((q) => q.name === name);
+		if (k >= 0) starters[k] = p; else starters.push(p);
+	}
+	// (not yet the game: out of ROSTER till its powers are built)
+	for (const p of starters) if (NOT_BUILT.includes(p.name) && (set2[p.name] || !SET2[p.name])) { delete p.done; p.soon = true; } else if (set2[p.name]) p.done = true;
 	for (const p of starters) for (const c of [...p.c, ...(p.alt ? p.alt.c : [])]) if (!/^[ROYGBPWK]$/.test(c)) throw new Error(`${p.name}: a bad color ${JSON.stringify(c)}`);
 	if (!was) return { pets: starters.map((p, i) => ({ n: i + 1, ...p })), notes };
 	const old = new Map(was.map((p) => [p.name, p])); let next = Math.max(0, ...was.map((p) => p.n)) + 1;
