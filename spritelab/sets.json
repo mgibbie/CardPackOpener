@@ -16,5 +16,11 @@
 		"name": "Gemini batch 1 (100 fakemon)",
 		"base": "/spritelab/sets/gemini-b1/",
 		"meta": "/spritelab/sets/gemini-b1/meta.json"
+	},
+	{
+		"id": "gemini-b2",
+		"name": "Gemini batch 2 (100 fakemon)",
+		"base": "/spritelab/sets/gemini-b2/",
+		"meta": "/spritelab/sets/gemini-b2/meta.json"
 	}
 ]
