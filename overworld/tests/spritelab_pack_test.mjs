@@ -43,14 +43,14 @@ function creature(dir, frame) {
 }
 const KEY = [0, 255, 0], B = 8, CW = 300, CH = 230;
 // one animation's grid as an image model draws it
-function modelGrid({ touch = false } = {}) {
+function modelGrid({ touch = false, backwards = [] } = {}) {
 	const W = CW * 4, H = CH * 5, img = { w: W, h: H, d: new Uint8ClampedArray(W * H * 4) };
 	for (let i = 0; i < W * H; i++) { img.d[i * 4] = KEY[0]; img.d[i * 4 + 1] = KEY[1]; img.d[i * 4 + 2] = KEY[2]; img.d[i * 4 + 3] = 255; }
 	const truth = [];
 	for (let r = 0; r < 5; r++) {
 		truth.push([]);
 		for (let c = 0; c < 4; c++) {
-			const cr = creature(r, c); truth[r].push(cr);
+			let cr = creature(r, c); if (backwards.includes(r)) cr = P.mirror(cr); truth[r].push(cr);
 			const jx = Math.round((rnd() - 0.5) * 30), jy = Math.round((rnd() - 0.5) * 16);
 			let ox = c * CW + (CW - cr.w * B) / 2 + jx, oy = r * CH + (CH - cr.h * B) / 2 + jy;
 			// (row 2's first two frames drawn so close that they touch)
@@ -138,6 +138,38 @@ try {
 	let threw = null; try { P.packCreature({ raws: { Idle: idle.img }, height: 22 }); } catch (e) { threw = e.message; }
 	A(threw === 'no Walk grid', 'with no Walk at all it refuses', threw);
 	A(P.targetHeight(walk.truth[0][0], 300) >= 16 && P.targetHeight(walk.truth[0][0], 300) <= 56, 'a creature\'s target height stays within the real sheets\' range');
+	// ---- the facing check (the owner, 2026-12-18: Aurumoth's side rows were drawn facing LEFT, so every left-hand row faced right)
+	{
+		// a stand-in for the model's answer: where its head is (the top of its body), against the body's middle
+		const facing = async (fr) => { const b = P.bbox(fr); if (!b) return null; let all = 0, n = 0, top = 0, m = 0; for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) if (fr.d[(y * fr.w + x) * 4 + 3]) { all += x; n++; if (y < b.y0 + b.h * 0.4) { top += x; m++; } } return top / m > all / n ? 'right' : 'left'; };
+		const g = modelGrid({ backwards: [1, 2, 3] });
+		const raws = { Walk: g.img, Idle: idle.img, Attack: attack.img };
+		const first = P.packCreature({ raws, height: 22 });
+		const { flips, seen } = await P.facingFlips(first, raws, facing);
+		A(JSON.stringify(flips.Walk) === '[1,2,3]' && seen.Walk.every((s) => /^L+$/.test(s)) && seen.Walk[0].length === first.meta.a.Walk.n, `the check asks every frame and finds the side rows drawn facing left (Walk ${seen.Walk}), and the others facing right (Idle ${seen.Idle})`, { flips, seen });
+		// answers that disagree: the row is left as drawn, and named for the owner to check
+		let calls = 0;
+		const split = async (fr) => (++calls % 2 ? 'left' : 'right');
+		const s2 = await P.facingFlips(first, raws, split);
+		A(Object.values(s2.flips).every((v) => v.length === 0) && s2.unsure.includes('Walk Right') && s2.unsure.length === 9, 'answers split 2 to 2: nothing turned, every such row named as unclear', s2.unsure);
+		// the rule: the Right row anchors; a row strongly the other way is flagged, a weak dissent follows the anchor
+		const L = 'left', R = 'right';
+		A(JSON.stringify(P.decideRows({ 1: [R, R, R, R], 2: [L, L, L, L], 3: [R, L, null, R] })) === '[null,"left","left"]', 'Aurumoth\'s case: the Right row faces left, so it is turned; a DownRight that strongly disagrees is flagged; a split UpRight follows');
+		A(JSON.stringify(P.decideRows({ 1: [R, R, L, R], 2: [R, R, R, null], 3: [L, L, R, L] })) === '["right","right","right"]', 'a sheet drawn right: nothing turned, a back row\'s 3-to-1 doubt (it reads worst) does not flag it');
+		A(JSON.stringify(P.decideRows({ 1: [null, null, null, null], 2: [L, R, L, R], 3: [L, L, L, L] })) === '[null,null,null]', 'no anchor (Right row split, DownRight unclear): all three flagged, nothing turned');
+		A(flips.Idle.length === 0 && flips.Attack.length === 0, '...and leaves the rows drawn the right way alone');
+		const fixed = P.packCreature({ raws, height: 22, flips });
+		const aw2 = fixed.meta.a.Walk, rowFace = async (r) => facing(P.crop(fixed.sheets.Walk, 0, r * aw2.h, aw2.w, aw2.h));
+		const faces = []; for (const r of [1, 2, 3, 5, 6, 7]) faces.push(await rowFace(r));
+		A(JSON.stringify(faces) === JSON.stringify(['right', 'right', 'right', 'left', 'left', 'left']), 'packed again with them turned: DownRight, Right and UpRight face right, their mirrors face left', faces);
+		A(JSON.stringify(fixed.report.flipped) === '{"Walk":[1,2,3]}', 'and the report says which rows were turned', fixed.report.flipped);
+	}
+	// ---- a creature with its real sheets is never made (the owner, 2026-12-18: keep the real Pidgey and Butterfree)
+	{
+		const { execFileSync } = await import('child_process');
+		const out = execFileSync(process.execPath, [path.join(ROOT, 'tools/sprites/gen.mjs'), '--set', 'probe', '--nums', '16,12,-27', '--dry'], { cwd: ROOT }).toString();
+		A(/16 Pidgey has its real sheets: skipped/.test(out) && /12 Butterfree has its real sheets: skipped/.test(out) && /^3 calls/m.test(out), 'the generator skips Pidgey and Butterfree (real sheets) and makes Aurumoth (3 calls)', out.split('\n').slice(0, 3));
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

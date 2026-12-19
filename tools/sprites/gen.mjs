@@ -27,6 +27,20 @@ const SPEND = path.join(RAW, 'spend.json');
 const ledger = () => (fs.existsSync(SPEND) ? JSON.parse(fs.readFileSync(SPEND, 'utf8')) : { total: 0, calls: [] });
 function record(entry) { const l = ledger(); l.calls.push(entry); l.total = +(l.total + entry.usd).toFixed(4); fs.mkdirSync(RAW, { recursive: true }); fs.writeFileSync(SPEND, JSON.stringify(l, null, 1)); return l.total; }
 
+// real Mystery Dungeon sheets (SpriteCollab) already in the game: micasurvivor's sprite meta lists them, not borrowed (src) ones
+let REAL = null;
+export function hasRealSheets(num) {
+	if (!REAL) {
+		REAL = new Set();
+		try {
+			const txt = fs.readFileSync(path.join(ROOT, 'micasurvivor/js/data/sprites-meta.js'), 'utf8');
+			const g = {}; new Function('G', txt.replace(/^\s*G\./m, 'G.'))(g);
+			const M = g.SPRITE_META || {};
+			for (const [n, m] of Object.entries(M)) if (m && !m.src && m.a && m.a.Walk && fs.existsSync(path.join(ROOT, 'micasurvivor/assets/pokemon', n, 'Walk.png'))) REAL.add(Number(n));
+		} catch { /* no meta: nothing counts as real */ }
+	}
+	return REAL.has(Number(num));
+}
 function key() {
 	if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
 	try { return execFileSync('powershell', ['-NoProfile', '-Command', "[Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User')"]).toString().trim(); } catch { return ''; }
@@ -89,6 +103,9 @@ async function main() {
 	const SP = speciesByNum(), jobs = [];
 	for (const num of nums) {
 		const sp = SP.get(num); if (!sp) { console.log(num, 'no such species'); continue; }
+		// a creature that already has its real sheets keeps them (the owner, 2026-12-18: Pidgey and Butterfree were made in the pilot
+		// though "we already have" them): only made with --remake-real, for comparing
+		if (hasRealSheets(num) && !flag('remake-real')) { console.log(num, sp.name, 'has its real sheets: skipped'); continue; }
 		const front = path.join(ROOT, 'overworld/data/pokemon', sp.sprite), back = front.replace(/\.png$/, '-b.png');
 		if (!fs.existsSync(front) || !fs.existsSync(back)) { console.log(num, sp.name, 'no front or back sprite'); continue; }
 		const height = targetHeight(readPng(front), Object.values(sp.baseStats || {}).reduce((a, b) => a + b, 0));
@@ -119,8 +136,10 @@ async function main() {
 		}
 	};
 	await Promise.all([worker(), worker(), worker()]);
-	const r = packSet(set, [...new Set(nums)], { name: arg('name') || undefined });
-	for (const [n, x] of Object.entries(r)) console.log('packed', n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : `h ${x.height} colours ${x.colours.n}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
+	// (each side row's facing checked, and a row drawn facing left turned round: facing.mjs)
+	const { facingOf } = await import('./facing.mjs');
+	const r = await packSet(set, [...new Set(nums)], { name: arg('name') || undefined, facing: flag('no-facing') ? null : facingOf });
+	for (const [n, x] of Object.entries(r)) console.log('packed', n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : `h ${x.height} colours ${x.colours.n}${x.facing ? ' facing ' + JSON.stringify(x.facing) : ''}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
 	if (failed) process.exit(2);
 }
 main();

@@ -123,7 +123,10 @@ function facts() {
 	const rows = [['Set', L.set.name.replace(/ \(\d+\)$/, '')], ['Kind', m ? (m.src ? 'stand-in: ' + m.src : 'full sheet') : 'none']];
 	if (a) rows.push(['Animation', L.anim], ['Frame', `${a.w} × ${a.h}`], ['Frames', String(a.n)], ['Rows', a.r === 8 ? '8 directions' : a.r + ' (the rest mirrored or shared)'], ['Anchor', `${a.ax}, ${a.ay}`], ['Shadow', ['small', 'normal', 'large'][m.s] || String(m.s)]);
 	if (col) rows.push(['Colours', col.n == null ? '?' : String(col.n)], ['Soft pixels', col.soft == null ? '?' : String(col.soft)]);
-	el.facts.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd${(k === 'Colours' && col && col.n > 15) || (k === 'Soft pixels' && col && col.soft > 0) ? ' class="is-bad"' : ''}>${String(v).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'))}</dd>`).join('');
+	// side rows the facing check turned round, and the ones it could not decide (tools/sprites/pack.mjs facingFlips): look at those
+	if (m && m.turned && Object.keys(m.turned).length) rows.push(['Turned', Object.entries(m.turned).map(([k, r]) => `${k} ${r.map((x) => DIRS[x]).join(', ')}`).join('; ')]);
+	if (m && m.check && m.check.length) rows.push(['Check facing', m.check.join('; ')]);
+	el.facts.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd${(k === 'Colours' && col && col.n > 15) || (k === 'Soft pixels' && col && col.soft > 0) || k === 'Check facing' ? ' class="is-bad"' : ''}>${String(v).replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'))}</dd>`).join('');
 	const have = L.list.filter((s) => L.verdicts[L.set.id + '/' + s.num]).length;
 	el.count.textContent = `${have} of ${L.list.length} reviewed in this set`;
 }

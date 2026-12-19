@@ -115,6 +115,18 @@ try {
 	A((await S(page)).set === 'standin', 'a stand-in sheet (fewer rows, the rest mirrored) is shown and walked');
 	await page.evaluate(() => window.__lab.useSet('missing')); await sleep(600); s = await S(page);
 	A(s.set === 'missing' && s.num < 0, 'a creature with no sheet yet (a fakemon) is shown by its battle sprite', s);
+	// ---- the facing check's notes, beside the sheet (the owner, 2026-12-18: Aurumoth's left and right were swapped)
+	{
+		const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'spritelab/sets/gemini-pilot/meta.json'), 'utf8'));
+		const n = Object.keys(meta).find((k) => meta[k].check && meta[k].check.length && meta[k].turned);
+		if (n) {
+			await page.evaluate(() => window.__lab.useSet('gemini-pilot')); await sleep(600);
+			await page.evaluate((num) => { const L = window.__lab; for (let i = 0; i < L.state().n; i++) { L.select(i); if (L.state().num === num) return; } }, Number(n));
+			await sleep(300);
+			const facts = await page.$eval('.lab-facts', (e) => e.innerText).catch(() => '');
+			A(/Turned/.test(facts) && /Check facing/.test(facts) && facts.includes(meta[n].check[0]), `the panel names the rows the check turned round, and the ones to look at (#${n}: ${meta[n].check.join(', ')})`, facts.slice(0, 300));
+		} else A(true, '(no creature in the pilot set has both turned and flagged rows)');
+	}
 	// ---- a new creature from an image
 	await page.click('.b-newcreature');
 	A(await page.$eval('#nc', (e) => !e.hidden), 'New creature opens its panel');
