@@ -138,8 +138,8 @@ async function main() {
 	await Promise.all([worker(), worker(), worker()]);
 	// (each side row's facing checked, and a row drawn facing left turned round: facing.mjs)
 	const { facingOf } = await import('./facing.mjs');
-	const r = await packSet(set, [...new Set(nums)], { name: arg('name') || undefined, facing: flag('no-facing') ? null : facingOf });
-	for (const [n, x] of Object.entries(r)) console.log('packed', n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : `h ${x.height} colours ${x.colours.n}${x.facing ? ' facing ' + JSON.stringify(x.facing) : ''}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
+	const r = await packSet(set, [...new Set(nums)], { name: arg('name') || undefined, facing: flag('no-facing') ? null : facingOf, skipDone: !flag('repack') });
+	for (const [n, x] of Object.entries(r)) console.log('packed', n.padStart(5), (x.name || '').padEnd(12), x.error ? 'ERROR ' + x.error : x.skipped ? 'already packed' : `h ${x.height} colours ${x.colours.n}${x.facing ? ' facing ' + JSON.stringify(x.facing) : ''}${x.warnings.length ? '  ! ' + x.warnings.join('; ') : ''}`);
 	if (failed) process.exit(2);
 }
 main();

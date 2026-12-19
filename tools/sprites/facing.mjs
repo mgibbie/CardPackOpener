@@ -8,6 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { createHash } from 'crypto';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { readPng, encodePng, blank } from './png.mjs';
 import { crop, bbox, mirror } from './pack.mjs';
@@ -22,6 +23,16 @@ function key() {
 // running sum, not a line per call (a run makes thousands). Priced on the high side for Flash: input $0.50/M, output and
 // thinking $3/M tokens.
 const SPEND = path.join(ROOT, 'tools/sprites/raw/spend.json');
+// every answer given, by the model and a fingerprint of the exact picture asked about (one line each, appended: a run of
+// thousands never rewrites the file). gitignored with the rest of tools/sprites/raw.
+const ANSWERS = path.join(ROOT, 'tools/sprites/raw/facing-answers.jsonl');
+let _answers = null;
+export function answers() {
+	if (_answers) return _answers;
+	_answers = {};
+	try { for (const line of fs.readFileSync(ANSWERS, 'utf8').split('\n')) if (line) { const [id, ans] = JSON.parse(line); _answers[id] = ans; } } catch { /* none yet */ }
+	return _answers;
+}
 export function charge(u) {
 	const usd = (u.promptTokenCount || 0) * 0.5e-6 + ((u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0)) * 3e-6;
 	// (sync read-modify-write: the parallel checks never interleave inside it)
@@ -69,6 +80,11 @@ export async function facingOf(frame, k = key(), tries = 3) {
 	let h = 0; for (let i = 0; i < frame.d.length; i += 37) h = (h * 31 + frame.d[i]) | 0;
 	const swap = (h & 1) === 1;
 	const pic = pairPicture(frame, swap); if (!pic) return null;
+	// asked before (a run stopped part way and started again): the answer it gave, free
+	const id = FACING_MODEL + ':' + createHash('sha1').update(pic).digest('hex');
+	const known = answers();
+	if (id in known) return known[id];
+	const remember = (ans) => { known[id] = ans; try { fs.appendFileSync(ANSWERS, JSON.stringify([id, ans]) + '\n'); } catch { /* no cache: still answered */ } return ans; };
 	for (let t = 0; t < tries; t++) {
 		try {
 			const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${FACING_MODEL}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': k }, body: JSON.stringify({ contents: [{ parts: [{ text: PROMPT }, { inline_data: { mime_type: 'image/png', data: pic } }] }], generationConfig: { temperature: 0, maxOutputTokens: 4000 } }) });
@@ -77,9 +93,10 @@ export async function facingOf(frame, k = key(), tries = 3) {
 			if (r.status === 429 || r.status >= 500) { await new Promise((ok) => setTimeout(ok, 3000 * (t + 1))); continue; }
 			const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join(' ').toLowerCase();
 			const first = /\bfirst\b/.test(txt), second = /\bsecond\b/.test(txt);
-			if (first === second) return null;
+			if (!r.ok) continue;
+			if (first === second) return remember(null);
 			// the copy that faces right is the frame itself (shown first unless swapped): then the frame faces right
-			return first === !swap ? 'right' : 'left';
+			return remember(first === !swap ? 'right' : 'left');
 		} catch { await new Promise((ok) => setTimeout(ok, 2000)); }
 	}
 	return null;

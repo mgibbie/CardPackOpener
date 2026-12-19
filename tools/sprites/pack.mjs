@@ -398,7 +398,10 @@ export async function facingFlips(out, raws, facing) {
 }
 // facing: an async (frame) => 'left' | 'right' | null (facing.mjs facingOf). Given, each model-drawn animation's side rows are
 // checked once packed, and the creature is packed again with the rows that face left turned round.
-export async function packSet(set, nums, { name, facing = null } = {}) {
+// skipDone: a creature already in the set's meta, with its sheets on disk, is left as it is (a run stopped part way — the
+// system once killed one for low memory — carries on without paying for its facing checks again). The meta is written
+// after every creature, so a stop loses at most the one being packed.
+export async function packSet(set, nums, { name, facing = null, skipDone = false } = {}) {
 	if (!/^[a-z0-9_-]{1,24}$/.test(set)) throw new Error('bad set id');
 	const SP = speciesByNum(), rawDir = path.join(ROOT, 'tools/sprites/raw', set), outDir = path.join(ROOT, 'spritelab/sets', set);
 	const metaFile = path.join(outDir, 'meta.json');
@@ -408,6 +411,7 @@ export async function packSet(set, nums, { name, facing = null } = {}) {
 	for (const num of nums) {
 		const sp = SP.get(num), dir = path.join(rawDir, String(num));
 		if (!sp) { reports[num] = { error: 'no such species' }; continue; }
+		if (skipDone && meta[num] && fs.existsSync(path.join(outDir, String(num), 'Walk.png'))) { reports[num] = { name: sp.name, skipped: true }; continue; }
 		const raw = (k) => { const f = path.join(dir, k + '.png'); return fs.existsSync(f) ? readPng(f) : null; };
 		const battleFile = path.join(ROOT, 'overworld/data/pokemon', sp.sprite);
 		const battle = fs.existsSync(battleFile) ? readPng(battleFile) : null;
@@ -427,6 +431,7 @@ export async function packSet(set, nums, { name, facing = null } = {}) {
 			const cd = path.join(outDir, String(num)); fs.mkdirSync(cd, { recursive: true });
 			for (const [k, img] of Object.entries(out.sheets)) writePng(path.join(cd, k + '.png'), img);
 			meta[num] = out.meta; reports[num] = { name: sp.name, ...out.report };
+			fs.writeFileSync(metaFile, JSON.stringify(meta));
 		} catch (e) { reports[num] = { name: sp.name, error: String(e.message || e) }; }
 	}
 	fs.writeFileSync(metaFile, JSON.stringify(meta));

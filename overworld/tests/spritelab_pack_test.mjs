@@ -170,6 +170,37 @@ try {
 		const out = execFileSync(process.execPath, [path.join(ROOT, 'tools/sprites/gen.mjs'), '--set', 'probe', '--nums', '16,12,-27', '--dry'], { cwd: ROOT }).toString();
 		A(/16 Pidgey has its real sheets: skipped/.test(out) && /12 Butterfree has its real sheets: skipped/.test(out) && /^3 calls/m.test(out), 'the generator skips Pidgey and Butterfree (real sheets) and makes Aurumoth (3 calls)', out.split('\n').slice(0, 3));
 	}
+	// ---- a run stopped part way carries on (2026-12-18: the system twice killed a batch for low memory mid-packing, and the
+	// meta, written only at the end, lost every packed creature and their paid facing checks)
+	{
+		const fs = await import('fs');
+		const SET = 'zz-packtest', rawDir = path.join(ROOT, 'tools/sprites/raw', SET), outDir = path.join(ROOT, 'spritelab/sets', SET);
+		const setsFile = path.join(ROOT, 'spritelab/sets.json'), setsBefore = fs.readFileSync(setsFile, 'utf8');
+		try {
+			const g = modelGrid();
+			for (const num of [-1, -2]) {
+				fs.mkdirSync(path.join(rawDir, String(num)), { recursive: true });
+				fs.writeFileSync(path.join(rawDir, String(num), 'walk.png'), encodePng(g.img));
+				fs.writeFileSync(path.join(rawDir, String(num), 'idle.png'), encodePng(idle.img));
+				fs.writeFileSync(path.join(rawDir, String(num), 'attack.png'), encodePng(attack.img));
+			}
+			let asked = 0, metaAfterFirst = null;
+			const facing = async () => { asked++; if (!metaAfterFirst && fs.existsSync(path.join(outDir, 'meta.json'))) metaAfterFirst = Object.keys(JSON.parse(fs.readFileSync(path.join(outDir, 'meta.json'), 'utf8'))); return 'right'; };
+			await P.packSet(SET, [-1, -2], { facing, skipDone: true });
+			A(metaAfterFirst && metaAfterFirst.includes('-1'), 'the meta is saved after each creature (the first is on disk while the second is checked)', metaAfterFirst);
+			const firstAsked = asked; asked = 0;
+			const again = await P.packSet(SET, [-1, -2], { facing, skipDone: true });
+			A(firstAsked > 0 && asked === 0 && again[-1].skipped && again[-2].skipped, `started again, finished creatures are skipped: no facing question asked twice (${firstAsked} the first time, ${asked} now)`, again);
+		} finally {
+			fs.rmSync(rawDir, { recursive: true, force: true }); fs.rmSync(outDir, { recursive: true, force: true }); fs.writeFileSync(setsFile, setsBefore);
+		}
+	}
+	// ---- a facing answer once given is never paid for again
+	{
+		const fs = await import('fs');
+		const src = fs.readFileSync(path.join(ROOT, 'tools/sprites/facing.mjs'), 'utf8');
+		A(/facing-answers\.jsonl/.test(src) && /if \(id in known\) return known\[id\]/.test(src) && /appendFileSync\(ANSWERS/.test(src), 'facing.mjs keeps every answer by a fingerprint of its picture, and answers a repeat from it');
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
