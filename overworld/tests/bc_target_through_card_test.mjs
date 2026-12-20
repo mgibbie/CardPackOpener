@@ -41,9 +41,14 @@ async function scenario(label, vp, touch) {
 	const booted = await waitFor(() => page.evaluate(() => !!(window.__game && window.__game.state && window.__game.state.players?.length && window.__game.targeting)), 45000);
 	A(booted, `[${label}] booted`);
 	if (!booted) { await page.close(); return; }
-	await sleep(2500);
-	await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /keep hand/i.test(x.textContent)); if (b) { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); } });
-	await sleep(800);
+	// the opening mulligan: wait for its "Keep hand", press it, and wait for the screen to go. (It was pressed once after a
+	// fixed 2.5 s: when the screen came later the button was not there yet, the mulligan stayed up over the board, and the
+	// tap meant for the creature landed on a mulligan card instead: PR 2007's shard 10, 2026-12-19; 2 in 5 runs here.)
+	const keepHand = () => page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /keep hand/i.test(x.textContent) && x.offsetParent); if (!b) return false; b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); return true; });
+	await waitFor(keepHand, 15000);
+	const mullGone = await waitFor(() => page.evaluate(() => ![...document.querySelectorAll('.scry-cell')].some((x) => x.offsetParent)), 8000);
+	A(mullGone, `[${label}] the opening mulligan is closed before the test plays`);
+	await sleep(400);
 	// the fight: Firemaw in hand, one enemy creature (it stands in the middle of their board), plenty of Mana
 	const ids = await page.evaluate(() => {
 		const g = window.__game, s = g.state, E = g.E, me = s.players[g.HUMAN], foe = s.players[1 - g.HUMAN];
