@@ -783,10 +783,64 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 	act(E, 'b', { t: 'throw', from: 'b2', slot: 1, to: 'a0', toSlot: 0 });
 	A(R.whereIs(E, 'b2').zone === 'wiped' && E.log.some((e) => e.t === 'voidclaws' && e.hit === 'b2') && R.playerOf(E, 'a').hand.length === h0 + 2 && E.log.some((e) => e.t === 'warheart'), "the Rival's Palee splats Skratch: Void Claws wipes her out, and War-Forged Heart draws his painter 2 cards");
 }
+// ---------- RULES REV 13: the second printing, batch 4: Pom-Pow / Lighter, Roller / Roller VStar, Crimson Knight, The Scammer
+{   // Pom-Pow (green + black): Planet Watcher (If/Then, Turquoise), Stellar Caster (Quick, Hazel) -> Lighter (yellow + black):
+	// Lightning Strike (Quick, Buttermilk), Cosmic Spell (Quick, Green: yellow + blue)
+	const S = match(['Pom-Pow', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 1, 'B');
+	A(pw(S, 'a0', 'planetWatcher').on, 'green + blue (Turquoise): Planet Watcher is on');
+	turnOf(S, 'b'); const h0 = R.playerOf(S, 'a').hand.length;
+	act(S, 'b', { t: 'move', pet: 'b0' });
+	A(R.playerOf(S, 'a').hand.length === h0 + 1 && S.log.some((e) => e.t === 'watch' && e.uid === 'a0'), "the Rival's Beeza moves to the Canvas: her painter draws 1");
+	{ const P = R.playerOf(S, 'a'); for (let i = 0; i < 2; i++) P.scrap.push(P.deck.pop()); }
+	turnOf(S, 'a', ['K', 'Y']); paint(S, 'a', 'a0', 1, 'K'); paint2(S, 'a', 'a0', 0, 'Y');   // (black over the blue, then yellow over her green)
+	A(fired(S, 'Stellar Caster') === 1 && R.view(S, 'a').pets.a0.name === 'Lighter' && R.playerOf(S, 'a').scrap.length === 3, 'yellow + black (Hazel): Stellar Caster shuffles the scrap pile in, then Pom-Pow is Lighter (the 3 colors on her, blue and black on one swatch, yellow on the other, scrapped as she transforms)', R.playerOf(S, 'a').scrap.length);
+	place(S, 'b1', 'R');
+	turnOf(S, 'a', ['W']); const h1 = R.playerOf(S, 'a').hand.length; paint(S, 'a', 'a0', 1, 'W');
+	A(fired(S, 'Lightning Strike') === 1 && !R.WHEEL.some((c) => S.canvas[c].length) && R.playerOf(S, 'a').hand.length === h1 - 1, "yellow + white (Buttermilk): Lighter's Lightning Strike moves every Pet off the Canvas (and nobody draws for it: Lighter has no Planet Watcher)");
+	const C = match(['Pom-Pow', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	C.pets.a0.f = 1; C.pw.prev.a0 = 0;
+	turnOf(C, 'a', ['B']); const h2 = R.playerOf(C, 'a').hand.length; paint(C, 'a', 'a0', 1, 'B');
+	const got = R.playerOf(C, 'a').hand.map((c) => C.cards[c].c);
+	A(fired(C, 'Cosmic Spell') === 1 && R.playerOf(C, 'a').hand.length === h2 - 1 + 3 && ['R', 'Y', 'B'].every((c) => got.includes(c)), 'yellow + blue (Green): Cosmic Spell puts a red, a yellow and a blue from the deck into the hand', got);
+}
+{   // Roller (green + blue): Paint Splash (Quick, Olive), Splash-Eye (Quick, Midnight) -> Roller VStar (red + black): Fire Breath
+	// (Quick, Maroon: at once, printed so), Lava Paint (If/Then)
+	const S = match(['Roller', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['O', 'W']); const h0 = R.playerOf(S, 'a').hand.length; paint(S, 'a', 'a0', 1, 'O');
+	A(fired(S, 'Paint Splash') === 1 && S.choice && S.choice.opts.some((o) => o.v && S.pets[o.v.uid].owner === 'b'), 'green + orange (Olive): Paint Splash, any Pet in play');
+	pick(S, 'a', (x) => x.v && x.v.uid === 'b1' && S.cards[x.v.card].c === 'W');
+	A(S.pets.b1.slots.flat().some((c) => S.cards[c].c === 'W') && R.playerOf(S, 'a').hand.length === h0 - 1 - 1 + 1, "white painted on the Rival's Poppy: a Rival's Pet, so 1 card drawn");
+	turnOf(S, 'b', ['R', 'B']);
+	turnOf(S, 'a', ['B', 'K']); paint(S, 'a', 'a0', 1, 'B'); paint2(S, 'a', 'a0', 0, 'K');   // (blue over the orange, then black over her green)
+	const v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Splash-Eye') === 1 && v.name === 'Roller VStar' && fired(S, 'Fire Breath') === 1 && R.playerOf(S, 'b').hand.length === 0, 'black + blue (Midnight): Splash-Eye, Roller VStar; printed red + black (Maroon), Fire Breath scraps the only Rival\'s whole hand');
+	turnOf(S, 'b', ['R']); paint(S, 'b', 'b2', 0, 'R');
+	A(R.whereIs(S, 'b2').zone === 'wiped' && S.log.some((e) => e.t === 'lavapaint' && e.uid === 'b2'), 'Lava Paint: a Pet painted with red (the Rival paints her own Palee) is wiped out');
+}
+{   // Crimson Knight (red + black): None Shall Pass (If/Then, Orange: red + yellow), Endless Watch (Constant)
+	const S = match(['Crimson Knight', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	A(R.view(S, null).players.find((p) => p.seat === 'b').shown && !R.view(S, null).players.find((p) => p.seat === 'a').shown, "Endless Watch: the Rival plays with her hand revealed (to everyone); his own is not");
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 1, 'Y');
+	A(pw(S, 'a0', 'noneShallPass').on, 'red + yellow (Orange): None Shall Pass is on');
+	place(S, 'b2', 'O'); turnOf(S, 'b', ['O']); paint(S, 'b', 'b2', 1, 'O');
+	const before = R.colorsOf(S, 'a1').join();
+	act(S, 'b', { t: 'throw', from: 'b2', slot: 1, to: 'a1', toSlot: 0 });
+	A(R.colorsOf(S, 'a1').join() === before && R.whereIs(S, 'b2').zone === 'wiped' && S.log.some((e) => e.t === 'nonepass' && e.hit === 'b2'), "the Rival's Palee throws at a Pet on his Palette: the color is scrapped and Palee is wiped out");
+}
+{   // The Scammer (black + white): Blox Fruits Rolex (If/Then): wiped out, he swaps with a Rival's Extra Pet
+	const S = R.newMatch({ seed: 'scam', seats: [{ name: 'Ann', pets: ['The Scammer', 'Mia', 'Seven Sisters'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Poppy', 'Palee', 'Furball'].map(id) }], opts: { powers: true } });
+	turnOf(S, 'a', ['K']); paint(S, 'a', 'a0', 1, 'K');   // (black + black: a wipe-out)
+	A(fired(S, 'Blox Fruits Rolex') === 1 && S.pets.a0.owner === 'b' && R.playerOf(S, 'b').extra.includes('a0') && S.pets.b3.owner === 'a' && R.playerOf(S, 'a').extra.includes('b3') && !R.playerOf(S, 'a').wiped.includes('a0'), "black + black, a wipe-out: he is not wiped out, he goes to the Rival's Extra Pets (and plays for her) and her Furball comes to his painter's", { a0: S.pets.a0.owner, b3: S.pets.b3.owner });
+	A(R.legal(S, 'a').some((x) => x.t === 'extra' && x.pet === 'b3'), 'his painter can bring the Furball in');
+	const T = match(['The Scammer', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(T, 'a', ['K']); paint(T, 'a', 'a0', 1, 'K');
+	A(R.playerOf(T, 'a').wiped.includes('a0') && fired(T, 'Blox Fruits Rolex') === 0, 'no Rival has an Extra Pet: the power does nothing, he is wiped out');
+}
 {   // the computer plays matches with the new Pets
-	const five = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis'].map(id);
+	const five = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer'].map(id);
 	let ended = 0, same = true, seen = new Set();
-	for (let g = 0; g < 8; g++) {
+	for (let g = 0; g < 12; g++) {
 		const others = R.ROSTER.map((p) => p.id).filter((x) => !five.includes(x));
 		const seats = [0, 1].map((i) => ({ name: 'P' + i, pets: [five[(g * 2 + i * 3) % five.length], five[(g * 2 + i * 3 + 1) % five.length], others[(g * 3 + i) % others.length], others[(g * 3 + i + 4) % others.length], others[(g + i * 5 + 2) % others.length], others[(g * 7 + i + 6) % others.length]].filter((x, k, a) => a.indexOf(x) === k), cpu: i ? 'easy' : 'normal' }));
 		const setup = { seed: 'set2-' + g, seats, opts: { powers: true } }, S = R.newMatch(setup), acts = [];
@@ -795,7 +849,7 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 		if (S.over) ended++;
 		if (J(R.replay({ setup, actions: acts })) !== J(S)) same = false;
 	}
-	A(ended === 8 && same, '8 computer matches with the first batch\'s Pets: all end, each rebuilt from its recipe', { ended, same });
+	A(ended === 12 && same, "12 computer matches with the second printing's Pets: all end, each rebuilt from its recipe", { ended, same });
 }
 
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it

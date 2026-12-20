@@ -149,6 +149,13 @@ function say(V, e) {
 		case 'warheart': return `${petName(V, e.uid)}'s War-Forged Heart: 2 cards drawn`;
 		case 'voidclaws': return `${petName(V, e.uid)}'s Void Claws wipe out ${petName(V, e.hit)}`;
 		case 'reshuffle': return `${seatName(V, e.seat)} shuffled ${e.k} card${e.k === 1 ? '' : 's'} from the scrap pile into the deck`;
+		// (rules rev 13)
+		case 'scam': return `💸 ${petName(V, e.uid)} would be wiped out... but he has a deal to offer`;
+		case 'scammed': return `💸 ${petName(V, e.uid)} swaps with ${petName(V, e.with)}: ${seatName(V, e.to)} has him now, ${seatName(V, e.from)} has ${petName(V, e.with)}`;
+		case 'watch': return `🔭 ${petName(V, e.uid)} watches the Canvas: 1 card drawn`;
+		case 'lavapaint': return `🌋 Painted with red: ${petName(V, e.uid)} is wiped out (Lava Paint)`;
+		case 'nonepass': return `🛡 None shall pass: the ${c} is scrapped and ${petName(V, e.hit)} is wiped out`;
+		case 'handgone': return `🔥 ${seatName(V, e.seat)}'s whole hand (${e.k}) was scrapped`;
 		default: return null;
 	}
 }
