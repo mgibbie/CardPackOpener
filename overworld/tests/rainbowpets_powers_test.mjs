@@ -831,8 +831,15 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 {   // The Scammer (black + white): Blox Fruits Rolex (If/Then): wiped out, he swaps with a Rival's Extra Pet
 	const S = R.newMatch({ seed: 'scam', seats: [{ name: 'Ann', pets: ['The Scammer', 'Mia', 'Seven Sisters'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Poppy', 'Palee', 'Furball'].map(id) }], opts: { powers: true } });
 	turnOf(S, 'a', ['K']); paint(S, 'a', 'a0', 1, 'K');   // (black + black: a wipe-out)
-	A(fired(S, 'Blox Fruits Rolex') === 1 && S.pets.a0.owner === 'b' && R.playerOf(S, 'b').extra.includes('a0') && S.pets.b3.owner === 'a' && R.playerOf(S, 'a').extra.includes('b3') && !R.playerOf(S, 'a').wiped.includes('a0'), "black + black, a wipe-out: he is not wiped out, he goes to the Rival's Extra Pets (and plays for her) and her Furball comes to his painter's", { a0: S.pets.a0.owner, b3: S.pets.b3.owner });
-	A(R.legal(S, 'a').some((x) => x.t === 'extra' && x.pet === 'b3'), 'his painter can bring the Furball in');
+	// (rules rev 14, the maker: "the rival's extra pet moves to the player's in-play position, and the scammer moves to the
+	// rival's extra pets position")
+	const wb = R.whereIs(S, 'b3');
+	A(fired(S, 'Blox Fruits Rolex') === 1 && S.pets.a0.owner === 'b' && R.playerOf(S, 'b').extra.includes('a0') && S.pets.b3.owner === 'a' && wb.zone === 'palette' && wb.spot === 0 && R.inPlay(S, 'b3') && R.playerOf(S, 'a').palette[0].includes('b3') && !R.playerOf(S, 'a').extra.includes('b3') && !R.playerOf(S, 'a').wiped.includes('a0'), "black + black, a wipe-out: it is a trade, the Rival's Furball takes The Scammer's place in play (his Palette spot) for his painter, and he goes to the Rival's Extra Pets", { a0: S.pets.a0.owner, b3: wb });
+	turnOf(S, 'a', ['R']);
+	A(R.legal(S, 'a').some((x) => x.t === 'paint' && x.pet === 'b3') && S.log.some((e) => e.t === 'scammed' && e.into === 'palette'), 'his painter plays the Furball from that spot (paints it on his turn)');
+	const O = R.newMatch({ seed: 'scam', rev: 13, seats: [{ name: 'Ann', pets: ['The Scammer', 'Mia', 'Seven Sisters'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Poppy', 'Palee', 'Furball'].map(id) }], opts: { powers: true } });
+	turnOf(O, 'a', ['K']); paint(O, 'a', 'a0', 1, 'K');
+	A(O.rev === 13 && R.playerOf(O, 'a').extra.includes('b3') && !R.inPlay(O, 'b3'), 'a match begun on rev 13 keeps the trade it was played with (the Furball among his Extra Pets)');
 	const T = match(['The Scammer', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
 	turnOf(T, 'a', ['K']); paint(T, 'a', 'a0', 1, 'K');
 	A(R.playerOf(T, 'a').wiped.includes('a0') && fired(T, 'Blox Fruits Rolex') === 0, 'no Rival has an Extra Pet: the power does nothing, he is wiped out');
