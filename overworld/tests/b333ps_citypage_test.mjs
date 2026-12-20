@@ -238,6 +238,15 @@ try {
 	A(farWord && atDoor && picked && /Picked up at /.test(p1.pop) && p1.pop.includes(o0.from) && / · Take .* to [A-Z][a-z]+ [A-Z][a-z]+, \d+ \S/.test(p1.task) && p1.bag, `out of the car and up to ${o0.from}'s door: the button says "Pick up"; Z takes the bag (it is in his hand), and the dashboard says whose door it goes to`, J([farWord, atDoor, picked, p1]));
 	await d.F((door, yaw) => { const C = window.__b333psCity; C.walker.put(door.x - Math.sin(yaw) * 3.5, door.z - Math.cos(yaw) * 3.5, yaw); C.lookFrom(yaw); }, o0.to, o0.toYaw);
 	await d.page.keyboard.down('ArrowUp');
+	// (2026-12-20: a delivery's pay and the next order's ping in the same instant: the pay was replaced before it was drawn,
+	// and the player never saw it. The ping is a SOFT line now: it waits for the pay to have its moment.)
+	{
+		const n0 = await d.pops();
+		await d.F(() => { window.__b333psCity.pop('Speedy!  ★★★  +$9.99'); window.__b333psCity.pop('New order on your phone', 1300, true); });
+		const both = await waitFor(() => d.F((k) => { const p = window.__pops.slice(k); return p.indexOf('Speedy!  ★★★  +$9.99') >= 0 && p.indexOf('New order on your phone') > p.indexOf('Speedy!  ★★★  +$9.99'); }, n0), 3000);
+		A(both, "a delivery's pay and the next order's ping at the same moment: the pay is shown first, then the ping (a soft line: it no longer replaces the pay before it is seen)");
+		await sleep(1500);
+	}
 	const atCust = await waitFor(() => d.F(() => document.querySelector('.b3-tb-drift').textContent === 'Hand over'), 10000);
 	await d.page.keyboard.up('ArrowUp');
 	await d.shot('city_handover');

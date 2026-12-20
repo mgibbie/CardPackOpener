@@ -90,7 +90,7 @@ export async function startDrive({ hook, makePlace }) {
 	// (a place may say something on the dashboard, and take tips away: a crash spills them)
 	const beeps = makeBeeps(THREE);
 	let tips = 0;   // (the dollars on the dashboard. Before the place is made: a place with a save pays them in as it loads)
-	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, sun, tune: tuneNow, beeps, pop: (text, ms) => pop(text, ms), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide, grip: setWet });
+	const place = await makePlace({ THREE, R: RAPIER, world, scene, flat, sun, tune: tuneNow, beeps, pop: (text, ms, soft) => pop(text, ms, soft), spill: (n) => { tips = Math.max(0, tips - n); }, earn: (n, quiet) => { tips = Math.max(0, tips + n); if (n > 0 && !quiet) sfx.coin(); }, sfx, ride: setRide, grip: setWet });
 	const [fogNear, fogFar] = place.fog || [120, 420];
 	scene.fog = new THREE.Fog('#8fd3ff', fogNear, fogFar);
 	const car = makeCar(RAPIER, world, { x: place.start.x, z: place.start.z, yaw: place.start.yaw, y: 0.9 }, tuneWet());
@@ -256,9 +256,22 @@ export async function startDrive({ hook, makePlace }) {
 		const got = place.style ? place.style(what, t) : (tips += t, t);
 		if (got > 0) pop(what + ' ' + secs.toFixed(1) + ' s  +$' + got.toFixed(2));
 	}
-	let popTimer = 0;
-	/** A line in the middle of the screen for a moment. ms: how long (a long one, a text message, is set smaller and may wrap). */
-	function pop(text, ms = 1300) { const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); el.classList.toggle('b3-long', ms > 2000); clearTimeout(popTimer); popTimer = setTimeout(() => el.classList.remove('b3-on'), ms); }
+	let popTimer = 0, popAt = 0, popSoft = 0;
+	const POP_MIN = 800;
+	/**
+	 * A line in the middle of the screen for a moment. ms: how long (a long one, a text message, is set smaller and may wrap).
+	 * soft: a line that may wait (the next order's ping): if another line went up less than POP_MIN ago, this one waits until
+	 * that has had its moment, instead of replacing it. (2026-12-20: a delivery's "Speedy! ★ +$" and "New order on your phone"
+	 * came in the same instant, and the pay was replaced before it was ever drawn: the player never saw it.) Every other line
+	 * replaces the one showing at once, as before.
+	 */
+	function pop(text, ms = 1300, soft = false) {
+		const since = performance.now() - popAt;
+		if (soft && popAt && since < POP_MIN) { clearTimeout(popSoft); popSoft = setTimeout(() => pop(text, ms, true), POP_MIN - since); return; }
+		const el = $('b3-pop'); el.textContent = text; el.classList.add('b3-on'); el.classList.toggle('b3-long', ms > 2000);
+		clearTimeout(popTimer); popAt = performance.now();
+		popTimer = setTimeout(() => { el.classList.remove('b3-on'); popAt = 0; }, ms);
+	}
 
 	// ---------------------------------------------------------------- the controls: one input a tick
 	const touch = { steer: 0, up: 0, gas: false, brake: false, drift: false };
@@ -444,6 +457,7 @@ export async function startDrive({ hook, makePlace }) {
 		/** Drives n ticks with an input (a test's clock; the page's own loop should be paused). */
 		drive(n, inputNow = {}) { for (let i = 0; i < n; i++) tick(inputNow); draw(); },
 		lookFrom(yaw) { camYaw = yaw; },   // (a test that puts him somewhere puts the camera behind him too)
+		pop: (text, ms, soft) => pop(text, ms, soft),   // (a test's line on the screen)
 		state: () => { const p = car.pose(); return { mode, foot: walker.out ? { x: walker.x, y: walker.y, z: walker.z, yaw: walker.yaw, moving: walker.moving } : null, x: p.x, y: p.y, z: p.z, speed: car.speed, heading: car.heading(), drift: car.st.drift, charge: car.st.charge, boost: car.st.boost, rev: car.st.rev, grounded: car.st.grounded, mark: run ? run.at : -1, done: run ? run.done : (place.done ? place.done() : 0) }; },
 		...(place.hook || {}),
 	};
