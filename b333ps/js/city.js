@@ -671,7 +671,7 @@ await startDrive({
 				if (e.k === 'hello') { pop(e.name + ' is here', 2200); sfx.play('button', 1.5, 0.6); }
 				else if (e.k === 'offers' && !mine) {
 					O.offersIn(e.list);
-					const top = Math.max(0, ...O.offers.map((o) => o.id)); if (top > offersSeen && offersSeen && !O.now && !O.called && !phone.isOpen()) { pop('New order on your phone'); sfx.play('button', 1.5, 0.6); } offersSeen = Math.max(offersSeen, top);
+					const top = Math.max(0, ...O.offers.map((o) => o.id)); if (top > offersSeen && offersSeen && !O.now && !O.called && !phone.isOpen()) { pop('New order on your phone', 1300, true); sfx.play('button', 1.5, 0.6); } offersSeen = Math.max(offersSeen, top);
 				}
 				else if (e.k === 'ask' && mine) { const o = O.pull(e.id); co.grant(REGION, e.from, e.id, !!o); offersSaid = ''; }
 				else if (e.k === 'grant') { const got = O.grant(e.id, e.ok, here); if (got) { pop('Accepted: ' + got.from.name); sfx.play('button'); } else { pop('Someone else took that one'); sfx.play('cancel'); } }
@@ -1075,7 +1075,7 @@ await startDrive({
 				here = onFoot ? { x: onFoot.x, z: onFoot.z } : { x: p.x, z: p.z };
 				atSky(); O.tick(here);
 				for (const e of O.events) {
-					if (e.k === 'offer') { if (!O.now && !phone.isOpen()) pop('New order on your phone'); sfx.play('button', 1.5, 0.6); }
+					if (e.k === 'offer') { if (!O.now && !phone.isOpen()) pop('New order on your phone', 1300, true); sfx.play('button', 1.5, 0.6); }
 					else if (e.k === 'text') { pop(e.text, 4200); sfx.play('button', 1.5, 0.6); }
 					else if (e.k === 'cancelled') { pay(-e.cost); pop((e.got ? 'Cancelled! You eat it  -$' + e.cost.toFixed(2) : 'Too slow: order cancelled') + (e.felt ? '  ' + e.felt.who.split(' ')[0] + ' is ' + moodOf(e.felt.happy).toLowerCase() + ' ▼' : '')); sfx.play('cancel'); }
 				}
