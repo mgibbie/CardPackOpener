@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { DatabaseSync } from 'node:sqlite';
 import { buildSync } from 'esbuild';
 import puppeteer from 'puppeteer-core';
+import { ROSTER } from '../../rainbowpets/js/pets.js';
 import { RPVP_PROTOCOL } from '../../server/rpets_pvp.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -233,7 +234,10 @@ try {
 		await carol.click('.b-pack-open');
 		A(await waitFor(() => carol.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3 && window.__rpets.col().opened === 1), 8000), 'carol opens her free pack: the server answers with 3 cards');
 		const acct = rowOf('rpcol:carol');
-		A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:2'] === 1 && acct.free === true, 'they are on her ACCOUNT, as the server rolled them', acct && acct.g);
+		// (which Pets the dice give depends on the roster's size, 12 then 17 from rules rev 10: the finishes are what is fixed,
+		// Glossy, Glossy, Rainbow; the cards are read back from the account)
+		const rolled = acct ? Object.keys(acct.g) : [], finishes = rolled.flatMap((k) => Array(acct.g[k]).fill(+k.split(':')[1])).sort().join();
+		A(acct && finishes === '1,1,2' && rolled.every((k) => ROSTER.some((p) => p.id === k.split(':')[0])) && acct.free === true, 'they are on her ACCOUNT, as the server rolled them (Glossy, Glossy, Rainbow)', acct && acct.g);
 		// she builds a team; that goes to the account too
 		await carol.page.evaluate(() => { window.__rpets.teams(); document.querySelector('.b-team-new').click(); for (const id of ['p11', 'p1', 'p3', 'p4', 'p5', 'p6']) document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); document.querySelector('.b-build-done').click(); });
 		A(await waitFor(() => { const r = rowOf('rpcol:carol'); return !!(r && r.kit && r.kit.teams.length === 1 && r.kit.teams[0].pets.join() === 'p11,p1,p3,p4,p5,p6'); }, 8000), 'and the team she builds');
@@ -241,10 +245,10 @@ try {
 		await carol.page.evaluate(() => { localStorage.removeItem('magepunk_rpets_v1'); });
 		await carol.page.reload({ waitUntil: 'domcontentloaded' });
 		A(await carol.ready(), 'carol on a device that has never seen her cards: the page is ready');
-		const back = await waitFor(() => carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return c.opened === 1 && c.counts['p11:1'] === 1 && c.counts['p11:2'] === 1 && c.pets.includes('p11') && g.savedTeams().length === 1; }), 12000);
+		const back = await waitFor(() => carol.page.evaluate((g0) => { const g = window.__rpets, c = g.col(); return c.opened === 1 && Object.entries(g0).every(([k, n]) => c.counts[k] >= n) && g.savedTeams().length === 1; }, acct ? acct.g : {}), 12000);
 		const seen = await carol.page.evaluate(() => { const g = window.__rpets, c = g.col(); return { opened: c.opened, pets: c.pets.length, free: c.free, teams: g.savedTeams().map((t) => t.pets.join()), tile: (document.querySelector('.b-packs') || {}).textContent, teamsTile: (document.querySelector('.b-teams') || {}).textContent }; });
-		A(back && !seen.free && seen.pets === 12 && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', 'her cards and her team are there (all 12 Pets, as everyone has; the free pack is not offered a second time)', seen);
-		A(/15 of 36 cards/.test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
+		A(back && !seen.free && seen.pets === ROSTER.length && seen.teams[0] === 'p11,p1,p3,p4,p5,p6', `her cards and her team are there (all ${ROSTER.length} Pets, as everyone has; the free pack is not offered a second time)`, seen);
+		A(new RegExp(`${ROSTER.length + 3} of ${ROSTER.length * 3} cards`).test(seen.tile || '') && !/free/.test(seen.tile || '') && /1 saved/.test(seen.teamsTile || ''), 'and the menu was drawn again with them', seen);
 		// online: the server takes Narbubble in carol's team, and in bob's too, who never opened her (before 2026-12-13 it refused him: 403)
 		const mine = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.carol), his = await call('rpvp-create', { pv: 1, size: 2, cpus: 1, team: ['p11', 'p1', 'p3'] }, tokens.bob);
 		A(mine.lobby && mine.lobby.id && !/not yours/.test(his.error || '') && ((his.lobby && his.lobby.id) || /in a match/.test(his.error || '')), 'online, the server takes Narbubble in carol\'s team and in bob\'s, who has never opened her: no Pet is locked behind packs', [mine.error, his.error]);
