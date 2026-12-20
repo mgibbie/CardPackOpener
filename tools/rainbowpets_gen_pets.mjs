@@ -70,25 +70,25 @@ export const CARDS = {
 	'Endless Watch': ['constant', null, 'Your Rivals play with their hands revealed.', 10],
 	'Lightning Blast': ['quick', 'OG', "Draw 1 card. If it's a warm color, you can throw it, then draw 1 card.", 11],
 	'Fire Light': ['quick', 'YB', 'Each Rival reveals their hand. Scrap all their cool colors.', 11],
-	'Chill': ['quick', 'PW', 'Other pets have no powers until your next turn.', 10], 'Dark Flash': ['quick', 'RK', 'Transform Fuzzybear into Dark Fuzzybear!', 10],
-	'Death Stare': ['ifthen', null, "At the end of your turn, if Dark Fuzzybear didn't move this turn: wipe out 1 pet.", 10],
-	'Creepy Tea Fireworks': ['quick', 'RB', "Each Rival draws 1 card and reveals it. They can't paint with that color for the rest of the game.", 10],
+	'Chill': ['quick', 'PW', 'Other pets have no powers until your next turn.', 12], 'Dark Flash': ['quick', 'RK', 'Transform Fuzzybear into Dark Fuzzybear!', 12],
+	'Death Stare': ['ifthen', null, "At the end of your turn, if Dark Fuzzybear didn't move this turn: wipe out 1 pet.", 12],
+	'Creepy Tea Fireworks': ['quick', 'RB', "Each Rival draws 1 card and reveals it. They can't paint with that color for the rest of the game.", 12],
 	'Joy to the World': ['constant', 'YW', "Pets can't be wiped out.", 10], "It's Getting Dark": ['quick', 'RP', 'Transform Good Morning into Bad Evening!', 10],
 	'Bad Vibes': ['constant', 'RP', "Pets can't be healed.", 10],
 	'Midnight Mischief': ['ifthen', null, "If Bad Evening splats a Rival's pet: that pet can only throw colors at its teammates for the rest of the game.", 10],
-	'Lightning': ['quick', 'YK', 'Wipe out 1 pet, then scrap all the colors from pets next to it. Scrap all the colors from Macey.', 10],
-	'Fake-Out': ['ifthen', null, 'If Macey is painted and gets wiped out: scrap 1 color from Macey, and she is not wiped out.', 10],
-	'Small but Mighty': ['ifthen', null, "If a Rival's pet moves Mimifly off the canvas: that pet is wiped out.", 10],
-	'Camouflage': ['quick', 'OG', 'Choose 1 pet on the Canvas. Search your deck for 2 colors that match that pet and paint Mimifly with them.', 10],
+	'Lightning': ['quick', 'YK', 'Wipe out 1 pet, then scrap all the colors from pets next to it. Scrap all the colors from Macey.', 12],
+	'Fake-Out': ['ifthen', null, 'If Macey is painted and gets wiped out: scrap 1 color from Macey, and she is not wiped out.', 12],
+	'Small but Mighty': ['ifthen', null, "If a Rival's pet moves Mimifly off the canvas: that pet is wiped out.", 12],
+	'Camouflage': ['quick', 'OG', 'Choose 1 pet on the Canvas. Search your deck for 2 colors that match that pet and paint Mimifly with them.', 12],
 	'Poison Bite': ['quick', 'GP', 'Take 1 color from a painted pet.', 11], 'Glow': ['quick', 'YB', "Look at each Rival's hand, then transform Mush-Kit!", 11],
 	'Poison Claw': ['quick', 'PK', 'Take 1 color from 3 painted pets, then wipe out those pets.', 11], 'Healing': ['quick', 'BW', 'Heal all of your wiped-out pets.', 11],
 	'Shrink and Hide': ['quick', 'YG', "Mushy can't be wiped out until your next turn. Put Mushy's colors back in your hand.", 10],
 	'Heat Up': ['quick', 'OY', 'Transform Mushy into Fireball Mushy!', 10],
 	'Fireballs': ['quick', 'RO', 'Take 2 colors from your scrap pile and throw them at other pets.', 10],
 	'Sticky Caramel': ['constant', 'OY', "Your pets can't be moved off the Canvas (unless they are wiped out).", 10],
-	'Crystal Chaos': ['quick', 'OW', 'Heal 1 wiped-out Pet. If you do, wipe out 1 Pet. Then, scrap 1 color from Otis.', 10],
-	'Erase': ['quick', 'RW', 'Shuffle your scrap pile back into your deck, then transform Otis!', 10],
-	'Void Claws': ['ifthen', null, "If a Rival's pet splats Skratch: that pet is wiped out.", 10], 'War-Forged Heart': ['ifthen', null, 'If a pet is wiped out: draw 2 cards.', 10],
+	'Crystal Chaos': ['quick', 'OW', 'Heal 1 wiped-out Pet. If you do, wipe out 1 Pet. Then, scrap 1 color from Otis.', 12],
+	'Erase': ['quick', 'RW', 'Shuffle your scrap pile back into your deck, then transform Otis!', 12],
+	'Void Claws': ['ifthen', null, "If a Rival's pet splats Skratch: that pet is wiped out.", 12], 'War-Forged Heart': ['ifthen', null, 'If a pet is wiped out: draw 2 cards.', 12],
 	'Planet Watcher': ['ifthen', 'GB', 'If a pet moves to or from the Canvas: draw 1 card.', 10],
 	'Stellar Caster': ['quick', 'YK', 'Shuffle your scrap pile into your deck, then transform Pom-Pow into Lighter!', 10],
 	'Lightning Strike (Lighter)': ['quick', 'YW', 'Move all pets off of the Canvas.', 10],
@@ -281,8 +281,9 @@ function powersOf(r, side, from) {
 // A Pet named here is in the data (its card, its powers' text) but NOT THE GAME: no `done`, so not in ROSTER, and it is
 // marked `soon`. (Owner, 2026-12-19: each of the second printing's Pets joins the game when its powers are built.)
 // (rules rev 10 built White Out, Good Morning / Bad Evening, Mushy / Fireball Mushy, Screblbebl and Umber / Omni)
+// (rules rev 12 built Fuzzybear, Macey, Mimifly, Otis)
 // (rules rev 11 built Mush-Kit, Snaboom, Sword of Ragnorok, Raiyofo, Firebright)
-export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright'];
+export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis'];
 export const NOT_BUILT = Object.keys(SET2).filter((n) => !BUILT_SET2.includes(n));
 function petOf(r, L) {
 	const [a, b] = L;

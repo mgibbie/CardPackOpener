@@ -139,6 +139,16 @@ function say(V, e) {
 		case 'lavaflow': return `🌋 ${petName(V, e.uid)}'s lava scraps the ${c}`;
 		case 'handshow': return `${seatName(V, e.seat)} shows their hand: ${e.cs.length ? e.cs.map((x) => (x === 'N' ? 'a Newspaper' : CN[x])).join(', ') : 'nothing'}`;
 		case 'coolscrap': return e.k ? `${e.k} cool color${e.k === 1 ? '' : 's'} scrapped from ${seatName(V, e.seat)}'s hand` : null;
+		// (rules rev 12)
+		case 'chill': return `🧊 ${petName(V, e.uid)}: every other Pet has no powers until ${seatName(V, e.seat)}'s next turn`;
+		case 'unchill': return 'Every Pet has its powers back';
+		case 'curse': return `${seatName(V, e.seat)} can't paint with ${c} for the rest of the game`;
+		case 'fakeout': return `🎭 ${petName(V, e.uid)} fakes it out: not wiped out`;
+		case 'scorch': return `⚡ The colors on ${petName(V, e.uid)} were scrapped`;
+		case 'mighty': return `${petName(V, e.uid)} is small but mighty: ${petName(V, e.hit)} is wiped out`;
+		case 'warheart': return `${petName(V, e.uid)}'s War-Forged Heart: 2 cards drawn`;
+		case 'voidclaws': return `${petName(V, e.uid)}'s Void Claws wipe out ${petName(V, e.hit)}`;
+		case 'reshuffle': return `${seatName(V, e.seat)} shuffled ${e.k} card${e.k === 1 ? '' : 's'} from the scrap pile into the deck`;
 		default: return null;
 	}
 }
