@@ -105,7 +105,14 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   a hand, a deck or a scrap pile), not a splat; None Shall Pass answers a throw by a power too; THE SCAMMER'S SWAP: he is
 //   not wiped out, he goes to that Rival's Extra Pets and plays for them, and the Extra Pet he is swapped with comes to his
 //   painter's Extra Pets and plays for them (his painter chooses which).
-export const RP_RULES_REV = 13;
+// 14 (2026-12-20, the maker's answer, by text to the owner): THE SCAMMER'S TRADE: "It is a trade. The Scammer is only wiped
+//   out when it comes into play, so the rival's extra pet moves to the player's in-play position, and the scammer moves to the
+//   rival's extra pets position." The Rival's Extra Pet takes The Scammer's very place (his Palette spot or Canvas spot, at
+//   his place in its stack), plays for his painter, and settles there like any Pet whose colors are new to that spot; The
+//   Scammer goes to that Rival's Extra Pets. (Rev 13 put the traded Pet among his painter's Extra Pets.) His other answers
+//   confirm what is built: powers first, then wipe-outs, then moves; Steal takes from your own Pets too; "take" always means
+//   into your hand.
+export const RP_RULES_REV = 14;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -441,9 +448,12 @@ function scam(S, uid) {
 	if (!PW(S) || S.rev < 13 || !powerOn(S, uid, 'bloxFruitsRolex')) return false;
 	const owner = S.pets[uid].owner;
 	if (!rivalsOf(S, owner).some((r) => P_(S, r).extra.length)) return false;
+	// (rev 14: where he stood, for the Pet he is traded for: the spot and his place in its stack)
+	const w = whereIs(S, uid), st = w.zone === 'palette' ? P_(S, owner).palette[w.spot] : w.zone === 'canvas' ? S.canvas[w.spot] : null;
+	const at = st ? { zone: w.zone, spot: w.spot, k: st.indexOf(uid) } : 1;
 	takeOut(S, uid);
 	for (const st of S.pets[uid].slots) { for (const cid of st) P_(S, S.cards[cid].owner).scrap.push(cid); st.length = 0; }
-	(S.pw.limbo = S.pw.limbo || {})[uid] = 1;
+	(S.pw.limbo = S.pw.limbo || {})[uid] = at;
 	ev(S, { t: 'scam', uid });
 	S.q.push({ key: 'bloxFruitsRolex', name: 'Blox Fruits Rolex', uid, who: owner });
 	return true;
@@ -1303,12 +1313,17 @@ const EFFECT = {
 		else if (opts.length === 1) u = opts[0].v;
 		else if (opts.length > 1) return ask('Blox Fruits Rolex: swap The Scammer with which Extra Pet?', opts);
 		if (!u || !opts.some((o) => o.v === u)) { limboOut(S, e.uid); return null; }   // (no Extra Pet left by now: he is wiped out after all)
+		const at = S.pw.limbo[e.uid];
 		delete S.pw.limbo[e.uid];
 		const r = S.pets[u].owner, Rp = P_(S, r), Op = P_(S, owner);
 		Rp.extra.splice(Rp.extra.indexOf(u), 1);
-		S.pets[u].owner = owner; Op.extra.push(u);
+		S.pets[u].owner = owner;
 		S.pets[e.uid].owner = r; Rp.extra.push(e.uid);
-		ev(S, { t: 'scammed', uid: e.uid, with: u, from: owner, to: r });
+		// rev 14 (the maker): the traded Pet takes his place in play; rev 13 put it among his painter's Extra Pets
+		const st = S.rev >= 14 && at && at.zone ? (at.zone === 'palette' ? Op.palette[at.spot] : S.canvas[at.spot]) : null;
+		if (st) st.splice(Math.min(at.k, st.length), 0, u); else Op.extra.push(u);
+		ev(S, { t: 'scammed', uid: e.uid, with: u, from: owner, to: r, ...(st ? { into: at.zone, spot: at.spot } : {}) });
+		if (st) settle(S, u);   // (its colors may not be that spot's: it moves as any Pet would)
 		return null;
 	},
 };
