@@ -501,6 +501,131 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	}
 	A(R.RP_RULES_REV >= 7 && mk(undefined, ['Beeza', 'Furball', 'Mia'], ['Palee', 'Poppy', 'Cosmo']).rev === R.RP_RULES_REV, 'a new match is played on the rules of today (rev 7 or later)');
 }
+// ---------- RULES REV 10: the second printing, first batch (the maker's cards, uploaded 2026-12-18): White Out, Good
+// Morning / Bad Evening, Mushy / Fireball Mushy, Screblbebl, Umber / Omni. And the LAST ACT: a Quick power whose banner is a
+// wipe-out blend goes off, then its Pet is wiped out.
+{   // White Out (yellow + blue): Frost Breath (Quick, Sky), Max Blizzard (Quick, White: 2 whites, a wipe-out)
+	const S = match(['White Out', 'Mia', 'Palee'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['W', 'W']); paint(S, 'a', 'a0', 0, 'W');
+	A(fired(S, 'Frost Breath') === 1 && S.pw.muted.b === 'a' && R.view(S, 'a').pets.b0.powers.every((p) => !p.on), 'white + blue (Sky): Frost Breath, the only Rival\'s Pets lose their powers', S.pw.muted);
+	paint2(S, 'a', 'a0', 1, 'W');
+	const iP = S.log.findIndex((e) => e.t === 'power' && e.name === 'Max Blizzard'), iW = S.log.findIndex((e) => e.t === 'wipe' && e.uid === 'a0');
+	A(iP >= 0 && iW > iP && S.pw.bliz && S.pw.bliz.a === 1 && R.playerOf(S, 'a').wiped.includes('a0'), 'white + white, a wipe-out: Max Blizzard goes off FIRST (a last act), then White Out is wiped out', { iP, iW });
+	turnOf(S, 'b');   // (the Rival's Beeza, red + blue, is Purple: a Canvas color)
+	const mv = R.legal(S, 'b').filter((x) => x.t === 'move');
+	A(mv.length === 0 && /Max Blizzard/.test(act(S, 'b', { t: 'move', pet: 'b0' }) || ''), "the Rival's Pets can't move to the Canvas", mv);
+	A(R.legal(R.fromView(R.view(S, 'b')), 'b').filter((x) => x.t === 'move').length === 0, '...read from the Rival\'s own view too (an online page)');
+	S.cur = 1; S.used = {}; act(S, 'b', { t: 'pass' });
+	A(R.curPlayer(S).seat === 'a' && !S.pw.bliz && !S.pw.muted.b, 'both last until White Out\'s painter\'s next turn');
+}
+{   // Good Morning (yellow + white, Buttermilk at once): Joy to the World (Constant), It's Getting Dark (Quick, Magenta) -> Bad
+	// Evening (red + purple, Magenta): Bad Vibes (Constant), Midnight Mischief (If/Then)
+	const S = R.newMatch({ seed: 'gm', seats: [{ name: 'Ann', pets: ['Good Morning', 'Mia', 'Palee'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Poppy', 'Palee'].map(id) }], opts: { powers: true, whiteHeal: true } });
+	A(pw(S, 'a0', 'joyToTheWorld').on, 'printed yellow + white: Joy to the World is on from the start');
+	turnOf(S, 'b', ['Y']); paint(S, 'b', 'b2', 0, 'Y');   // (the Rival's Palee, orange + purple: yellow over her orange, yellow + purple are opposites)
+	A(R.colorsOf(S, 'b2').join() === 'Y,P' && R.inPlay(S, 'b2') && !R.playerOf(S, 'b').wiped.includes('b2') && S.log.some((e) => e.t === 'saved' && e.uid === 'b2'), "Joy to the World: a Pet whose blend is a wipe-out (yellow + purple) is not wiped out, any painter's", R.colorsOf(S, 'b2'));
+	turnOf(S, 'a', ['R', 'P']); paint(S, 'a', 'a0', 0, 'R'); paint2(S, 'a', 'a0', 1, 'P');
+	let v = R.view(S, 'a').pets.a0;
+	A(fired(S, "It's Getting Dark") === 1 && v.name === 'Bad Evening' && v.printed.join() === 'R,P' && v.powers.find((p) => p.key === 'badVibes').on, "red + purple (Magenta): It's Getting Dark, Good Morning transforms into Bad Evening; she is Magenta: Bad Vibes is on", v.name);
+	wipeOut(S, 'b2');
+	turnOf(S, 'b', ['W']);
+	A(/Bad Vibes/.test(act(S, 'b', { t: 'heal', pet: 'b2', card: card(S, 'b', 'W') }) || '') && !R.legal(S, 'b').some((x) => x.t === 'heal'), "Bad Vibes: Pets can't be healed (the White Card heal is refused)");
+	// Midnight Mischief: Bad Evening's throw splats a Rival's Pet; that Pet throws only at its own side from then on
+	turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 0, 'W');   // (white over her red: Lavender; Mischief has no banner)
+	place(S, 'b0', 'P'); S.pets.b0.slots[0].length = 0; S.pets.b0.slots[1].length = 0;
+	A(act(S, 'a', { t: 'throw', from: 'a0', slot: 0, to: 'b0', toSlot: 0 }) === null && S.pw.mischief && S.pw.mischief.b0 === 1 && S.log.some((e) => e.t === 'mischief' && e.hit === 'b0'), 'Bad Evening splats the Rival\'s Beeza: Midnight Mischief marks her');
+	turnOf(S, 'b', ['Y']); paint(S, 'b', 'b0', 1, 'Y');
+	const at = (to) => act(R.clone(S), 'b', { t: 'throw', from: 'b0', slot: 1, to, toSlot: 0 });
+	A(/Midnight Mischief/.test(at('a1') || '') && at('b1') === null && !R.legal(R.fromView(R.view(S, 'b')), 'b').some((x) => x.t === 'throw' && x.from === 'b0' && S.pets[x.to].owner === 'a'), 'for the rest of the game she throws only at her own painter\'s Pets (also as her page reads it)');
+}
+{   // Mushy (green + blue): Shrink and Hide (Quick, Lime), Heat Up (Quick, Saffron) -> Fireball Mushy (red + orange): Fireballs
+	// (Quick, Scarlet: at once, printed so), Sticky Caramel (Constant, Saffron)
+	const S = match(['Mushy', 'Beeza', 'Palee'], ['Poppy', 'Mia', 'Palee']);
+	turnOf(S, 'a', ['Y']); const y = card(S, 'a', 'Y'); paint(S, 'a', 'a0', 1, 'Y');
+	A(fired(S, 'Shrink and Hide') === 1 && S.pw.guard.a0 === 'a' && R.playerOf(S, 'a').hand.includes(y) && R.view(S, 'a').pets.a0.stacks.join() === '0,0', 'green + yellow (Lime): Shrink and Hide, Mushy can\'t be wiped out till her painter\'s next turn and her colors go back to the hand');
+	turnOf(S, 'b', ['O']); place(S, 'b2', 'Y');   // (a Rival's Palee on the Canvas throws orange onto Mushy's blue: opposites)
+	S.pets.b2.slots[0].push(card(S, 'b', 'O')); R.playerOf(S, 'b').hand.splice(R.playerOf(S, 'b').hand.indexOf(S.pets.b2.slots[0][0]), 1);
+	act(S, 'b', { t: 'throw', from: 'b2', slot: 0, to: 'a0', toSlot: 1 });
+	A(R.colorsOf(S, 'a0').join() === 'G,O' && !R.playerOf(S, 'a').wiped.includes('a0') || R.mix(...R.colorsOf(S, 'a0')).wipe === false, 'guarded: not wiped out', R.colorsOf(S, 'a0'));
+	const T = match(['Mushy', 'Beeza', 'Palee'], ['Poppy', 'Mia', 'Palee']);
+	turnOf(T, 'a', ['Y', 'O']); paint(T, 'a', 'a0', 0, 'Y'); paint2(T, 'a', 'a0', 1, 'O');
+	let v = R.view(T, 'a').pets.a0;
+	A(fired(T, 'Heat Up') === 1 && v.name === 'Fireball Mushy' && fired(T, 'Fireballs') === 1 && T.choice && /scrap pile/.test(T.choice.prompt), 'yellow + orange (Saffron): Heat Up, Fireball Mushy; printed red + orange (Scarlet), Fireballs goes off at once: which color from the scrap pile', T.choice && T.choice.prompt);
+	const n0 = R.playerOf(T, 'a').scrap.length;
+	act(T, 'a', { t: 'choose', i: 0 });
+	A(T.choice && /throw the/.test(T.choice.prompt) && T.choice.opts.every((o) => !o.v || o.v.uid !== 'a0'), 'then at which other Pet');
+	const tgt = T.choice.opts.findIndex((o) => o.v && S.pets[o.v.uid] && T.pets[o.v.uid].owner === 'b');
+	act(T, 'a', { t: 'choose', i: tgt });
+	A(R.playerOf(T, 'a').scrap.length === n0 - 1 && T.log.some((e) => e.t === 'throw' && e.power && e.uid === 'a0') && T.choice && /2 of 2/.test(T.choice.prompt), 'the color leaves the scrap pile and is thrown; then the second', T.choice && T.choice.prompt);
+	act(T, 'a', { t: 'choose', i: T.choice.opts.length - 1 });   // (Stop)
+	// Sticky Caramel: red + orange -> yellow + orange (Saffron): her painter's Pets stay on the Canvas
+	turnOf(T, 'a', ['Y']); paint(T, 'a', 'a0', 0, 'Y');
+	A(pw(T, 'a0', 'stickyCaramel').on, 'yellow over her red (Saffron): Sticky Caramel is on');
+	place(T, 'a1', 'P');   // (Beeza, red + blue: Purple)
+	turnOf(T, 'b', ['W']); place(T, 'b2', 'Y'); T.pets.b2.slots[0].push(card(T, 'b', 'W')); R.playerOf(T, 'b').hand.splice(R.playerOf(T, 'b').hand.indexOf(T.pets.b2.slots[0][0]), 1);
+	act(T, 'b', { t: 'throw', from: 'b2', slot: 0, to: 'a1', toSlot: 1 });
+	A(R.colorsOf(T, 'a1').join() === 'R,W' && T.canvas.P.includes('a1') && T.log.some((e) => e.t === 'stuck' && e.uid === 'a1'), 'a Pet of hers whose blend has no Canvas spot (Pink) stays on its spot: it can\'t be moved off', R.colorsOf(T, 'a1'));
+}
+{   // Screblbebl (blue + black): Super Blast (Quick, Maroon), Mind Blown (Quick, Blue)
+	const S = match(['Screblbebl', 'Mia', 'Palee'], ['Poppy', 'Beeza', 'Palee']);
+	turnOf(S, 'a', ['R', 'B']);
+	const d0 = S.players.map((Q) => [Q.deck.length, Q.scrap.length]);
+	paint(S, 'a', 'a0', 0, 'R');
+	A(fired(S, 'Super Blast') === 1 && S.players.every((Q, i) => Q.deck.length === d0[i][0] - 2 && Q.scrap.length === d0[i][1] + 2), 'red over his blue (Maroon): Super Blast scraps 2 cards from each player\'s deck (his painter\'s too)', S.players.map((Q) => Q.deck.length));
+	// Mind Blown: his painter's scrap pile is made to hold 1 blue (and any Newspapers): painted onto him, he stays Blue
+	const A_ = R.playerOf(S, 'a');
+	for (const c of A_.scrap.filter((x) => S.cards[x].c !== 'N')) { A_.scrap.splice(A_.scrap.indexOf(c), 1); A_.deck.unshift(c); }
+	turnOf(S, 'a', ['B', 'B', 'B']);
+	{ const b = card(S, 'a', 'B'); A_.hand.splice(A_.hand.indexOf(b), 1); A_.scrap.push(b); }
+	paint(S, 'a', 'a0', 1, 'B');   // (blue over his black: red + blue, Purple)
+	paint2(S, 'a', 'a0', 0, 'B');   // (blue over the red: blue + blue)
+	A(fired(S, 'Mind Blown') === 1 && !A_.scrap.some((c) => S.cards[c].c !== 'N') && S.pets.a0.slots[0].length + S.pets.a0.slots[1].length === 4 && R.colorsOf(S, 'a0').join() === 'B,B', "blue + blue: Mind Blown paints him with the color in his painter's scrap pile (4 cards on him now), and he is still Blue", S.pets.a0.slots.map((s) => s.length));
+}
+{   // Umber (red + white): Sound Beam (Quick, Buttermilk), Full Potential (Quick, Yellow) -> Omni (yellow + white): Dimension Clash
+	// (Constant, Buttermilk), Destruction (Quick, Grey: black + white, a wipe-out: a last act)
+	const S = match(['Umber', 'Mia', 'Palee'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y');
+	A(fired(S, 'Sound Beam') === 1 && S.pw.beam && S.pw.beam.a === 1, 'yellow over his red (Buttermilk): Sound Beam');
+	turnOf(S, 'b', ['W']); paint(S, 'b', 'b0', 0, 'W');   // (the Rival's Beeza white + blue: Sky, Healing Sting)
+	A(fired(S, 'Healing Sting') === 0 && S.log.some((e) => e.t === 'beamed' && e.name === 'Healing Sting' && e.by === 'a') && !S.pw.beam, "the next power a Rival's Pet sets off does not work (and the beam is spent)");
+	turnOf(S, 'a', ['Y']); const h0 = R.playerOf(S, 'a').hand.length; paint(S, 'a', 'a0', 1, 'Y');
+	let v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Full Potential') === 1 && v.name === 'Omni' && R.playerOf(S, 'a').hand.length === h0 && pw(S, 'a0', 'dimensionClash').on, 'yellow + yellow: Full Potential draws 1 and Umber is Omni (printed yellow + white: Dimension Clash on)', R.playerOf(S, 'a').hand.length - h0);
+	// Dimension Clash: from a Palette, only at other players' Palettes
+	turnOf(S, 'b', ['R']); paint(S, 'b', 'b1', 0, 'R'); place(S, 'a1', 'Y');   // (Mia on the Canvas)
+	const th = (to) => act(R.clone(S), 'b', { t: 'throw', from: 'b1', slot: 0, to, toSlot: 0 });
+	A(/Dimension Clash/.test(th('a1') || '') && /Dimension Clash/.test(th('b0') || '') && th('a2') === null, "Dimension Clash: from her Palette the Rival's Poppy can't throw at the Canvas or her own Palette, only at another player's Palette");
+	// Destruction, a last act
+	place(S, 'b0', 'G'); place(S, 'b2', 'O');
+	turnOf(S, 'a', ['K']); paint(S, 'a', 'a0', 0, 'K');
+	const iD = S.log.findIndex((e) => e.t === 'destruction'), iO = S.log.findIndex((e) => e.t === 'wipe' && e.uid === 'a0');
+	A(fired(S, 'Destruction') === 1 && iD >= 0 && iO > iD && ['b0', 'b2', 'a1'].every((u) => R.whereIs(S, u).zone === 'wiped') && WHEEL_EMPTY(S), 'black over his yellow (Grey, a wipe-out): Destruction wipes out every Pet on the Canvas, THEN Omni is wiped out', { iD, iO });
+}
+/** A second paint in the same turn (the turn's Paint is used again, for the test). */
+function paint2(S, s, uid, slot, col) { S.used = {}; return paint(S, s, uid, slot, col); }
+function WHEEL_EMPTY(S) { return R.WHEEL.every((c) => !S.canvas[c].length); }
+{   // a rev 9 match plays as it did: no last act (a power with a wipe-out banner is not reached), Joy to the World unknown
+	const S = match(['Beeza', 'Mia', 'Palee'], ['Poppy', 'Mia', 'Palee']);
+	A(S.rev === 10, 'a new match is on rules rev 10');
+	const old = R.newMatch({ seed: 'old9', rev: 9, seats: [{ name: 'Ann', pets: ['Beeza', 'Mia', 'Palee'].map(id) }, { name: 'Bo', pets: ['Poppy', 'Mia', 'Palee'].map(id) }], opts: { powers: true } });
+	turnOf(old, 'a', ['K']); paint(old, 'a', 'a1', 0, 'K');   // (Mia yellow + white: black on her yellow, black + white: a wipe-out)
+	A(old.rev === 9 && R.playerOf(old, 'a').wiped.includes('a1'), 'a rev 9 match: a wipe-out blend wipes the Pet out at once, as before');
+}
+{   // the computer plays matches with the new Pets
+	const five = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber'].map(id);
+	let ended = 0, same = true, seen = new Set();
+	for (let g = 0; g < 8; g++) {
+		const others = R.ROSTER.map((p) => p.id).filter((x) => !five.includes(x));
+		const seats = [0, 1].map((i) => ({ name: 'P' + i, pets: [five[(g + i * 2) % 5], five[(g + i * 2 + 1) % 5], others[(g * 3 + i) % others.length], others[(g * 3 + i + 4) % others.length], others[(g + i * 5 + 2) % others.length], others[(g * 7 + i + 6) % others.length]].filter((x, k, a) => a.indexOf(x) === k), cpu: i ? 'easy' : 'normal' }));
+		const setup = { seed: 'set2-' + g, seats, opts: { powers: true } }, S = R.newMatch(setup), acts = [];
+		for (let k = 0; k < 3000 && !S.over; k++) { const n0 = acts.length; runCpus(S, (s) => R.playerOf(S, s).cpu, (s, a) => acts.push([s, a]), 1); if (acts.length === n0) break; }
+		for (const e of S.log) if (e.t === 'power') seen.add(e.name);
+		if (S.over) ended++;
+		if (J(R.replay({ setup, actions: acts })) !== J(S)) same = false;
+	}
+	A(ended === 8 && same, '8 computer matches with the first batch\'s Pets: all end, each rebuilt from its recipe', { ended, same });
+}
+
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it
 {
 	const powered = R.PETS.filter((p) => p.powers).map((p) => p.id);
