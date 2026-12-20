@@ -130,6 +130,32 @@ function say(V, e) {
 		case 'mischief': return `🌙 ${petName(V, e.hit)} can only throw colors at its teammates now (Midnight Mischief)`;
 		case 'noheal': return `Pets can't be healed (Bad Vibes)`;
 		case 'stuck': return `${petName(V, e.uid)} sticks to the Canvas (Sticky Caramel)`;
+		// (rules rev 11)
+		case 'take': return `${seatName(V, e.seat)} took the ${c} off ${petName(V, e.uid)}${e.name ? ' (' + e.name + ')' : ''}`;
+		case 'peek': return `👀 ${seatName(V, e.seat)} looks at the Rivals' hands`;
+		case 'kaboom': return `💣 ${petName(V, e.uid)}: every Pet on ${seatName(V, e.seat)}'s Palette is wiped out!`;
+		case 'hop': return `🔥 ${petName(V, e.uid)} hops to the ${CN[e.to]} spot`;
+		case 'handscrap': return `${seatName(V, e.seat)} scrapped a ${c} from the hand`;
+		case 'lavaflow': return `🌋 ${petName(V, e.uid)}'s lava scraps the ${c}`;
+		case 'handshow': return `${seatName(V, e.seat)} shows their hand: ${e.cs.length ? e.cs.map((x) => (x === 'N' ? 'a Newspaper' : CN[x])).join(', ') : 'nothing'}`;
+		case 'coolscrap': return e.k ? `${e.k} cool color${e.k === 1 ? '' : 's'} scrapped from ${seatName(V, e.seat)}'s hand` : null;
+		// (rules rev 12)
+		case 'chill': return `🧊 ${petName(V, e.uid)}: every other Pet has no powers until ${seatName(V, e.seat)}'s next turn`;
+		case 'unchill': return 'Every Pet has its powers back';
+		case 'curse': return `${seatName(V, e.seat)} can't paint with ${c} for the rest of the game`;
+		case 'fakeout': return `🎭 ${petName(V, e.uid)} fakes it out: not wiped out`;
+		case 'scorch': return `⚡ The colors on ${petName(V, e.uid)} were scrapped`;
+		case 'mighty': return `${petName(V, e.uid)} is small but mighty: ${petName(V, e.hit)} is wiped out`;
+		case 'warheart': return `${petName(V, e.uid)}'s War-Forged Heart: 2 cards drawn`;
+		case 'voidclaws': return `${petName(V, e.uid)}'s Void Claws wipe out ${petName(V, e.hit)}`;
+		case 'reshuffle': return `${seatName(V, e.seat)} shuffled ${e.k} card${e.k === 1 ? '' : 's'} from the scrap pile into the deck`;
+		// (rules rev 13)
+		case 'scam': return `💸 ${petName(V, e.uid)} would be wiped out... but he has a deal to offer`;
+		case 'scammed': return `💸 ${petName(V, e.uid)} swaps with ${petName(V, e.with)}: ${seatName(V, e.to)} has him now, ${seatName(V, e.from)} has ${petName(V, e.with)}`;
+		case 'watch': return `🔭 ${petName(V, e.uid)} watches the Canvas: 1 card drawn`;
+		case 'lavapaint': return `🌋 Painted with red: ${petName(V, e.uid)} is wiped out (Lava Paint)`;
+		case 'nonepass': return `🛡 None shall pass: the ${c} is scrapped and ${petName(V, e.hit)} is wiped out`;
+		case 'handgone': return `🔥 ${seatName(V, e.seat)}'s whole hand (${e.k}) was scrapped`;
 		default: return null;
 	}
 }

@@ -498,9 +498,11 @@ const act = (S, s, a) => R.act(S, s, a);
 // rev 10, 2026-12-19, the second printing's first 5 too, in number order: Good Morning is 40)
 {
 	const { PATH } = await import('../../rainbowpets/js/solo.js');
-	const names = ['Beeza', 'Furball', 'Mia', 'Poppy', 'Seven Sisters', 'Sunset', 'Narbubble', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle', 'Good Morning', 'Banini', 'Screblbebl', 'Mushy', 'Umber', 'White Out'];
-	A(J(R.ROSTER.map((p) => p.name)) === J(names) && R.ROSTER.every((p) => p.done && R.playable(p.id) && R.petById(p.id) === p), 'the roster is the Pets whose card is done and whose powers are built: the first 12, then White Out, Good Morning, Mushy, Screblbebl and Umber (rules rev 10)', R.ROSTER.map((p) => p.name));
-	A(R.PETS.length === 62 && R.PETS.filter((p) => !p.done).length === 62 - R.ROSTER.length && !R.playable('p2') && !R.playable('p48') && !R.playable('p23') && !R.playable('p50') && !R.playable('zz') && R.petById('p2').name === 'Watermelon Friends', 'the others (Watermelon Friends, the Gen 3 Pets, and the second printing till their powers are built) are not in the game; they keep their numbers, for the matches recorded with them');
+	const first = ['Beeza', 'Furball', 'Mia', 'Poppy', 'Seven Sisters', 'Sunset', 'Narbubble', 'Palee', 'Cosmo', 'Lightning Ball', 'Crinkle', 'Banini'];
+	const { BUILT_SET2, NOT_BUILT } = await import('../../tools/rainbowpets_gen_pets.mjs');
+	const names = R.ROSTER.map((p) => p.name);
+	A(first.every((n) => names.includes(n)) && BUILT_SET2.every((n) => names.includes(n)) && !NOT_BUILT.some((n) => names.includes(n)) && names.length === first.length + BUILT_SET2.length && R.ROSTER.every((p, k) => p.done && R.playable(p.id) && R.petById(p.id) === p && (!k || R.ROSTER[k - 1].n < p.n)), "the roster is the Pets whose card is done and whose powers are built: the first 12, and each of the second printing built so far (the generator's BUILT_SET2), none still to be built, in number order", names);
+	A(R.PETS.length === 62 && R.PETS.filter((p) => !p.done).length === 62 - R.ROSTER.length && !R.playable('p2') && !R.playable('p48') && R.PETS.filter((p) => p.soon).every((p) => !R.playable(p.id)) && !R.playable('zz') && R.petById('p2').name === 'Watermelon Friends', 'the others (Watermelon Friends, the Gen 3 Pets, and the second printing till their powers are built) are not in the game; they keep their numbers, for the matches recorded with them');
 	A(R.replay({ setup: { seed: 'old', rev: 2, seats: [{ pets: ['p2', 'p7', 'p48'] }, { pets: ['p43', 'p9', 'p14'] }] }, actions: [] }) !== null, 'a match recorded with them still replays');
 	const foes = PATH.flatMap((s) => s.foes);
 	A(foes.length === 13 && foes.every((f) => f.pets.length >= R.TEAM_MIN && new Set(f.pets).size === f.pets.length && f.pets.every(R.playable)), 'every painter of the Path plays Pets of the roster, none twice in a team', foes.filter((f) => !f.pets.every(R.playable)).map((f) => f.name));

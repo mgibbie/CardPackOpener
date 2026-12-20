@@ -606,24 +606,250 @@ function paint2(S, s, uid, slot, col) { S.used = {}; return paint(S, s, uid, slo
 function WHEEL_EMPTY(S) { return R.WHEEL.every((c) => !S.canvas[c].length); }
 {   // a rev 9 match plays as it did: no last act (a power with a wipe-out banner is not reached), Joy to the World unknown
 	const S = match(['Beeza', 'Mia', 'Palee'], ['Poppy', 'Mia', 'Palee']);
-	A(S.rev === 10, 'a new match is on rules rev 10');
+	A(S.rev === R.RP_RULES_REV && S.rev >= 10, 'a new match is on the current rules rev (10 or later)');
 	const old = R.newMatch({ seed: 'old9', rev: 9, seats: [{ name: 'Ann', pets: ['Beeza', 'Mia', 'Palee'].map(id) }, { name: 'Bo', pets: ['Poppy', 'Mia', 'Palee'].map(id) }], opts: { powers: true } });
 	turnOf(old, 'a', ['K']); paint(old, 'a', 'a1', 0, 'K');   // (Mia yellow + white: black on her yellow, black + white: a wipe-out)
 	A(old.rev === 9 && R.playerOf(old, 'a').wiped.includes('a1'), 'a rev 9 match: a wipe-out blend wipes the Pet out at once, as before');
 }
+// ---------- RULES REV 11: the second printing, batch 2: Mush-Kit / Mush-Cat, Snaboom, Sword of Ragnorok, Raiyofo, Firebright.
+// The owner's calls: warm = red, orange, yellow; cool = green, blue, purple; a taken color goes into the taker's hand.
+const dress = (S, uid, slot, col) => { const P = R.playerOf(S, S.pets[uid].owner), k = P.deck.findIndex((x) => S.cards[x].c === col); S.pets[uid].slots[slot].push(P.deck.splice(k, 1)[0]); };
+const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 0) throw new Error('no such option in ' + S.choice.prompt); return act(S, s, { t: 'choose', i }); };
+{   // Mush-Kit (green + blue): Poison Bite (Quick, Slate), Glow (Quick, Green) -> Mush-Cat (blue + black): Poison Claw (Quick,
+	// Eggplant), Healing (Quick, Sky)
+	const S = match(['Mush-Kit', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	dress(S, 'b1', 0, 'O');   // (the Rival's Poppy: an orange on her red)
+	turnOf(S, 'a', ['P']); paint(S, 'a', 'a0', 1, 'P');
+	A(fired(S, 'Poison Bite') === 1 && S.choice && /take 1 color/.test(S.choice.prompt), 'green + purple (Slate): Poison Bite asks which painted Pet');
+	const o = S.pets.b1.slots[0][0];
+	pick(S, 'a', (x) => x.v && x.v.uid === 'b1');
+	A(R.playerOf(S, 'a').hand.includes(o) && S.cards[o].owner === 'a' && !S.pets.b1.slots[0].length && S.log.some((e) => e.t === 'take' && e.uid === 'b1'), "the orange is taken off the Rival's Poppy into her painter's hand, hers now");
+	const T = match(['Mush-Kit', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(T, 'a', ['Y']); paint(T, 'a', 'a0', 0, 'Y');
+	const va = R.view(T, 'a'), vb = R.view(T, 'b'), vn = R.view(T, null);
+	A(fired(T, 'Glow') === 1 && va.players.find((p) => p.seat === 'b').shown && !vb.players.find((p) => p.seat === 'a').shown && !vn.players.find((p) => p.seat === 'b').shown && va.pets.a0.name === 'Mush-Cat', "yellow + blue (Green): Glow, her painter sees the Rival's hand (nobody else does), and Mush-Kit is Mush-Cat");
+	T.cur = 0; T.used = {}; act(T, 'a', { t: 'pass' });
+	A(!R.view(T, 'a').players.find((p) => p.seat === 'b').shown, 'the look lasts that turn only');
+	// Poison Claw: 3 painted Pets lose a color each, then are wiped out
+	dress(T, 'b0', 0, 'R'); dress(T, 'b1', 0, 'R'); dress(T, 'b2', 0, 'O');
+	turnOf(T, 'a', ['P']); const h0 = R.playerOf(T, 'a').hand.length; paint(T, 'a', 'a0', 0, 'P');
+	A(fired(T, 'Poison Claw') === 1 && /1 of 3/.test(T.choice.prompt), 'purple + black (Eggplant): Poison Claw');
+	for (const u of ['b0', 'b1', 'b2']) pick(T, 'a', (x) => x.v && x.v.uid === u);
+	A(['b0', 'b1', 'b2'].every((u) => R.whereIs(T, u).zone === 'wiped') && R.playerOf(T, 'a').hand.length === h0 - 1 + 3, '3 colors taken into her hand, then those 3 Pets are wiped out');
+	const H = match(['Mush-Kit', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	H.pets.a0.f = 1; wipeOut(H, 'a1');
+	turnOf(H, 'a', ['W']); paint(H, 'a', 'a0', 1, 'W');
+	A(fired(H, 'Healing') === 1 && R.playerOf(H, 'a').extra.includes('a1'), 'blue + white (Sky): Healing heals all of her painter\'s wiped-out Pets');
+}
+{   // Snaboom (red + yellow): Steal (Quick, Magenta), Kaboom! (Quick, Black: 2 blacks, a wipe-out: a last act)
+	const S = match(['Snaboom', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	dress(S, 'b0', 0, 'R'); dress(S, 'b1', 1, 'G'); dress(S, 'a2', 0, 'O');
+	const [r, g, oo] = [S.pets.b0.slots[0][0], S.pets.b1.slots[1][0], S.pets.a2.slots[0][0]];
+	turnOf(S, 'a', ['P']); paint(S, 'a', 'a0', 1, 'P');
+	const H = R.playerOf(S, 'a').hand;
+	A(fired(S, 'Steal') === 1 && H.includes(r) && H.includes(oo) && !H.includes(g) && S.pets.b1.slots[1].includes(g), 'red + purple (Magenta): Steal takes the warm colors off every painted Pet (the red, and his own side\'s orange), not the green');
+	const T = match(['Snaboom', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(T, 'a', ['K', 'K']); paint(T, 'a', 'a0', 0, 'K'); paint2(T, 'a', 'a0', 1, 'K');
+	const iK = T.log.findIndex((e) => e.t === 'kaboom'), iS = T.log.findIndex((e) => e.t === 'wipe' && e.uid === 'a0');
+	A(fired(T, 'Kaboom!') === 1 && iK >= 0 && iS > iK && ['b0', 'b1', 'b2'].every((u) => R.whereIs(T, u).zone === 'wiped'), "black + black (a wipe-out): Kaboom! wipes out every Pet on the only Rival's Palette, then Snaboom is wiped out");
+}
+{   // Sword of Ragnorok (red + black): Spike Wave (Quick, Red), Lava Explosion (Quick, Orange: 2 oranges)
+	const S = match(['Sword of Ragnorok', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	dress(S, 'b0', 0, 'O'); dress(S, 'b1', 0, 'O'); dress(S, 'b2', 0, 'Y');
+	turnOf(S, 'a', ['R']); paint(S, 'a', 'a0', 1, 'R');
+	A(fired(S, 'Spike Wave') === 1 && /1 of up to 3/.test(S.choice.prompt), 'red + red: Spike Wave');
+	pick(S, 'a', (x) => x.v && x.v.uid === 'b0'); pick(S, 'a', (x) => x.v && x.v.uid === 'b1');
+	A(/3 of up to 3/.test(S.choice.prompt) && !S.choice.opts.some((x) => x.v && ['b0', 'b1'].includes(x.v.uid)), 'up to 3 DIFFERENT Pets');
+	act(S, 'a', { t: 'choose', i: S.choice.opts.length - 1 });
+	A(!S.pets.b0.slots[0].length && !S.pets.b1.slots[0].length && S.pets.b2.slots[0].length === 1 && !S.choice, '2 colors scrapped; "No more" stops it');
+	const T = match(['Sword of Ragnorok', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	for (const s of ['a', 'b']) { const P = R.playerOf(T, s), k = P.deck.findIndex((x) => T.cards[x].c === 'Y'); P.scrap.push(P.deck.splice(k, 1)[0]); }
+	turnOf(T, 'a', ['O', 'O']); paint(T, 'a', 'a0', 0, 'O'); paint2(T, 'a', 'a0', 1, 'O');
+	A(fired(T, 'Lava Explosion') === 1 && new RegExp(R.playerOf(T, 'a').name + "'s scrap pile").test(T.choice.prompt), 'orange + orange: Lava Explosion, starting with its painter\'s own scrap pile');
+	for (let n = 0; n < 2; n++) { pick(T, 'a', (x) => !!x.v); pick(T, 'a', (x) => x.v && T.pets[x.v.uid].owner === 'b'); }
+	A(T.log.filter((e) => e.t === 'throw' && e.power && e.uid === 'a0').length === 2 && !T.choice && T.players.every((Q) => !Q.scrap.some((c) => T.cards[c].c === 'Y')), '1 card from each painter\'s scrap pile, each thrown');
+}
+{   // Raiyofo (red + orange): Fire Hop (Quick, Red), Lava Flow (If/Then)
+	const S = match(['Raiyofo', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['R', 'G']); const g = card(S, 'a', 'G'); paint(S, 'a', 'a0', 1, 'R');
+	A(fired(S, 'Fire Hop') === 1 && S.canvas.R.includes('a0') && !S.used.move && S.choice && /scrap which color/.test(S.choice.prompt), 'red + red: Fire Hop moves Raiyofo to the red spot (not the turn\'s Move), then asks which color to scrap from the hand');
+	pick(S, 'a', (x) => x.v === g);
+	A(R.playerOf(S, 'a').scrap.includes(g) && !R.playerOf(S, 'a').hand.includes(g), 'the green is scrapped from her hand');
+	turnOf(S, 'b', ['Y']); paint(S, 'b', 'b1', 0, 'Y');   // (the Rival's Poppy: yellow over red, on her Palette)
+	const before = R.colorsOf(S, 'a0').join();
+	act(S, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a0', toSlot: 0 });
+	A(R.colorsOf(S, 'a0').join() === before && S.log.some((e) => e.t === 'lavaflow' && e.uid === 'a0'), 'alone on the Canvas: Lava Flow scraps the color thrown at her');
+	place(S, 'b0', 'P'); turnOf(S, 'b', ['Y']); paint(S, 'b', 'b1', 0, 'Y');
+	act(S, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a0', toSlot: 0 });
+	A(R.colorsOf(S, 'a0').join() === 'Y,R' && S.canvas.O.includes('a0'), 'with another Pet on the Canvas the color lands (yellow + red, Orange: she moves to the orange spot)', R.colorsOf(S, 'a0'));
+}
+{   // Firebright (orange + yellow): Lightning Blast (Quick, Olive), Fire Light (Quick, Green)
+	const S = match(['Firebright', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	place(S, 'b0', 'P');
+	turnOf(S, 'a', ['G']); const P = R.playerOf(S, 'a');
+	{ const k = P.deck.findIndex((x) => S.cards[x].c === 'R'); P.deck.push(P.deck.splice(k, 1)[0]); }
+	const top = P.deck[P.deck.length - 1], h0 = P.hand.length;
+	paint(S, 'a', 'a0', 1, 'G');
+	A(fired(S, 'Lightning Blast') === 1 && S.log.some((e) => e.t === 'show' && e.c === 'R') && S.choice && /throw the red/.test(S.choice.prompt), 'orange + green (Olive): Lightning Blast draws 1 and shows it: red, a warm color, may be thrown');
+	pick(S, 'a', (x) => x.v && x.v.uid === 'b0');
+	A(S.log.some((e) => e.t === 'throw' && e.power && e.c === 'R') && !P.hand.includes(top) && P.hand.length === h0, "thrown at the Rival's Beeza, then 1 more card drawn (the hand: the green painted, the red drawn and thrown, 1 drawn)", P.hand.length - h0);
+	const T = match(['Firebright', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(T, 'b', ['G', 'R', 'B']);
+	turnOf(T, 'a', ['B']); paint(T, 'a', 'a0', 0, 'B');
+	const Bh = R.playerOf(T, 'b').hand.map((c) => T.cards[c].c);
+	A(fired(T, 'Fire Light') === 1 && T.log.some((e) => e.t === 'handshow' && e.seat === 'b') && Bh.join() === 'R' && R.playerOf(T, 'b').scrap.filter((c) => ['G', 'B'].includes(T.cards[c].c)).length === 2, "blue + yellow (Green): Fire Light shows the Rival's hand and scraps its cool colors (green, blue); the red stays", Bh);
+}
+// ---------- RULES REV 12: the second printing, batch 3: Fuzzybear / Dark Fuzzybear, Macey, Mimifly, Otis / Skratch
+{   // Fuzzybear (orange + purple): Chill (Quick, Lavender), Dark Flash (Quick, Maroon) -> Dark Fuzzybear (red + black): Death
+	// Stare (If/Then), Creepy Tea Fireworks (Quick, Purple: red + blue)
+	const S = match(['Fuzzybear', 'Mia', 'Seven Sisters'], ['Good Morning', 'Poppy', 'Beeza']);
+	A(pw(S, 'b0', 'joyToTheWorld').on, "the Rival's Good Morning: Joy to the World is on");
+	turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 0, 'W');
+	A(fired(S, 'Chill') === 1 && !pw(S, 'b0', 'joyToTheWorld').on && R.view(S, 'b').pw.chill, 'white + purple (Lavender): Chill, every other Pet has no powers (shown in the view)');
+	S.cur = 0; S.used = {}; act(S, 'a', { t: 'pass' }); S.cur = 1; S.used = {}; act(S, 'b', { t: 'pass' });
+	A(R.curPlayer(S).seat === 'a' && !S.pw.chill && pw(S, 'b0', 'joyToTheWorld').on, "until her painter's next turn");
+	turnOf(S, 'a', ['R', 'K']); paint(S, 'a', 'a0', 0, 'R'); paint2(S, 'a', 'a0', 1, 'K');
+	let v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Dark Flash') === 1 && v.name === 'Dark Fuzzybear' && v.printed.join() === 'R,K', 'red + black (Maroon): Dark Flash, Dark Fuzzybear');
+	// Death Stare: she did not move this turn: at its end, wipe out 1 Pet (a Rival team without Good Morning, whose Joy to the
+	// World would save it)
+	const D = match(['Fuzzybear', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	D.pets.a0.f = 1; D.pw.prev.a0 = 0;
+	turnOf(D, 'a', ['K']); paint(D, 'a', 'a1', 1, 'K');   // (a turn's action, so the powers are looked at)
+	act(D, 'a', { t: 'pass' });
+	A(fired(D, 'Death Stare') === 1 && D.choice && /wipe out which/.test(D.choice.prompt) && R.curPlayer(D).seat === 'a', "she didn't move this turn: at the end of it, Death Stare asks which Pet to wipe out (the turn waits)");
+	pick(D, 'a', (x) => x.v === 'b1');
+	A(R.whereIs(D, 'b1').zone === 'wiped' && R.curPlayer(D).seat === 'b', "the Rival's Poppy is wiped out, then the turn passes");
+	const M = match(['Fuzzybear', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	M.pets.a0.f = 1; M.pw.prev.a0 = 0;
+	turnOf(M, 'a', ['K']); paint(M, 'a', 'a1', 1, 'K');
+	M.used.moved = ['a0']; act(M, 'a', { t: 'pass' });
+	A(fired(M, 'Death Stare') === 0, 'one that moved this turn stares at nobody');
+	// Creepy Tea Fireworks: blue over her black, red + blue
+	const T = match(['Fuzzybear', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	T.pets.a0.f = 1; T.pw.prev.a0 = 0;
+	{ const B = R.playerOf(T, 'b'), k = B.deck.findIndex((x) => T.cards[x].c === 'G'); B.deck.push(B.deck.splice(k, 1)[0]); }
+	turnOf(T, 'a', ['B']); paint(T, 'a', 'a0', 1, 'B');
+	A(fired(T, 'Creepy Tea Fireworks') === 1 && T.log.some((e) => e.t === 'show' && e.seat === 'b' && e.c === 'G') && J(T.pw.curse) === J({ b: ['G'] }), 'red + blue (Purple): Creepy Tea Fireworks, the Rival draws and shows a green');
+	turnOf(T, 'b', ['G']);
+	A(/rest of the game/.test(paint(T, 'b', 'b0', 0, 'G') || '') && !R.legal(R.fromView(R.view(T, 'b')), 'b').some((x) => x.t === 'paint' && T.cards[x.card] && T.cards[x.card].c === 'G'), "she can't paint with green for the rest of the game (also as her page reads it)");
+}
+{   // Macey (orange + purple): Lightning (Quick, Hazel), Fake-Out (If/Then)
+	const S = match(['Macey', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	dress(S, 'b0', 0, 'O'); dress(S, 'b2', 1, 'B');
+	turnOf(S, 'a', ['K', 'Y']); paint(S, 'a', 'a0', 1, 'K'); paint2(S, 'a', 'a0', 0, 'Y');
+	A(fired(S, 'Lightning') === 1 && S.choice, 'yellow + black (Hazel): Lightning asks which Pet to wipe out');
+	pick(S, 'a', (x) => x.v === 'b1');
+	A(R.whereIs(S, 'b1').zone === 'wiped' && !S.pets.b0.slots[0].length && !S.pets.b2.slots[1].length && R.view(S, 'a').pets.a0.stacks.join() === '0,0', "the Rival's Poppy (the middle of her Palette) is wiped out, the colors on the Pets beside her are scrapped, and Macey's own too");
+	const F = match(['Macey', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(F, 'a', ['Y']); paint(F, 'a', 'a0', 0, 'Y');   // (yellow + purple: opposites)
+	A(R.inPlay(F, 'a0') && R.colorsOf(F, 'a0').join() === 'O,P' && F.log.some((e) => e.t === 'fakeout' && e.uid === 'a0') && !R.playerOf(F, 'a').wiped.includes('a0'), 'painted into opposites: Fake-Out scraps the yellow and she is not wiped out');
+}
+{   // Mimifly (orange + yellow): Small but Mighty (If/Then), Camouflage (Quick, Olive)
+	const S = match(['Mimifly', 'Mia', 'Seven Sisters'], ['Cosmo', 'Poppy', 'Palee']);
+	place(S, 'a0', 'O');
+	S.pets.b0.f = 1; S.pw.prev.b0 = 0;   // (the Rival's Cosmo is Baaz, red + blue: Throw Hands goes off when the powers are looked at)
+	turnOf(S, 'b', ['B']); paint(S, 'b', 'b1', 1, 'B');
+	A(fired(S, 'Throw Hands') === 1 && S.choice, "the Rival's Baaz: Throw Hands");
+	pick(S, 'b', (x) => x.v === 'a0');
+	A(R.whereIs(S, 'a0').zone === 'palette' && R.whereIs(S, 'b0').zone === 'wiped' && S.log.some((e) => e.t === 'mighty' && e.uid === 'a0' && e.hit === 'b0'), "Baaz moves Mimifly off the Canvas: Small but Mighty, Baaz is wiped out");
+	const C = match(['Mimifly', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	place(C, 'b0', 'P');
+	turnOf(C, 'a', ['G']); const d0 = R.playerOf(C, 'a').deck.length; paint(C, 'a', 'a0', 1, 'G');
+	A(fired(C, 'Camouflage') === 1 && C.choice && C.choice.opts.some((o) => o.v === 'b0'), 'orange + green (Olive): Camouflage, which Pet on the Canvas');
+	pick(C, 'a', (x) => x.v === 'b0');
+	A(R.colorsOf(C, 'a0').join() === 'R,B' && R.playerOf(C, 'a').deck.length === d0 - 2, "the Rival's Beeza is red + blue: a red and a blue from her painter's deck, and Mimifly is red + blue", R.colorsOf(C, 'a0'));
+}
+{   // Otis (orange + black): Crystal Chaos (Quick, Peach), Erase (Quick, Pink) -> Skratch (red + black): Void Claws, War-Forged Heart
+	const S = match(['Otis', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	wipeOut(S, 'a1');
+	turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 1, 'W');
+	A(fired(S, 'Crystal Chaos') === 1 && /heal which/.test(S.choice.prompt), 'orange + white (Peach): Crystal Chaos, heal which wiped-out Pet');
+	pick(S, 'a', (x) => x.v === 'a1');
+	A(R.playerOf(S, 'a').extra.includes('a1') && /wipe out which/.test(S.choice.prompt), 'his own Mia is healed, so: wipe out which Pet');
+	pick(S, 'a', (x) => x.v === 'b1');
+	A(R.whereIs(S, 'b1').zone === 'wiped' && R.colorsOf(S, 'a0').join() === 'O,K' && !S.choice, 'the Rival\'s Poppy is wiped out, then the white is scrapped from Otis (he is orange + black again)');
+	const N = match(['Otis', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(N, 'a', ['W']); paint(N, 'a', 'a0', 1, 'W');
+	A(fired(N, 'Crystal Chaos') === 1 && !N.choice && R.colorsOf(N, 'a0').join() === 'O,W', 'no wiped-out Pet anywhere: Crystal Chaos does nothing (nothing healed, so nothing more)');
+	const E = match(['Otis', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	{ const P = R.playerOf(E, 'a'); for (let i = 0; i < 3; i++) P.scrap.push(P.deck.pop()); }
+	turnOf(E, 'a', ['R', 'W']); const d0 = R.playerOf(E, 'a').deck.length; paint(E, 'a', 'a0', 0, 'R'); paint2(E, 'a', 'a0', 1, 'W');
+	let v = R.view(E, 'a').pets.a0;
+	A(fired(E, 'Erase') === 1 && v.name === 'Skratch' && R.playerOf(E, 'a').scrap.length === 2 && R.playerOf(E, 'a').deck.length === d0 + 3, 'red + white (Pink): Erase shuffles the scrap pile into the deck, then Otis is Skratch (the 2 colors on him are scrapped as he transforms)', [R.playerOf(E, 'a').scrap.length, R.playerOf(E, 'a').deck.length - d0]);
+	// Void Claws, War-Forged Heart
+	place(E, 'b2', 'O'); turnOf(E, 'b', ['O']); paint(E, 'b', 'b2', 1, 'O');   // (the Rival's Palee: orange over her purple, 2 oranges: she stays on the orange spot)
+	const h0 = R.playerOf(E, 'a').hand.length;
+	act(E, 'b', { t: 'throw', from: 'b2', slot: 1, to: 'a0', toSlot: 0 });
+	A(R.whereIs(E, 'b2').zone === 'wiped' && E.log.some((e) => e.t === 'voidclaws' && e.hit === 'b2') && R.playerOf(E, 'a').hand.length === h0 + 2 && E.log.some((e) => e.t === 'warheart'), "the Rival's Palee splats Skratch: Void Claws wipes her out, and War-Forged Heart draws his painter 2 cards");
+}
+// ---------- RULES REV 13: the second printing, batch 4: Pom-Pow / Lighter, Roller / Roller VStar, Crimson Knight, The Scammer
+{   // Pom-Pow (green + black): Planet Watcher (If/Then, Turquoise), Stellar Caster (Quick, Hazel) -> Lighter (yellow + black):
+	// Lightning Strike (Quick, Buttermilk), Cosmic Spell (Quick, Green: yellow + blue)
+	const S = match(['Pom-Pow', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 1, 'B');
+	A(pw(S, 'a0', 'planetWatcher').on, 'green + blue (Turquoise): Planet Watcher is on');
+	turnOf(S, 'b'); const h0 = R.playerOf(S, 'a').hand.length;
+	act(S, 'b', { t: 'move', pet: 'b0' });
+	A(R.playerOf(S, 'a').hand.length === h0 + 1 && S.log.some((e) => e.t === 'watch' && e.uid === 'a0'), "the Rival's Beeza moves to the Canvas: her painter draws 1");
+	{ const P = R.playerOf(S, 'a'); for (let i = 0; i < 2; i++) P.scrap.push(P.deck.pop()); }
+	turnOf(S, 'a', ['K', 'Y']); paint(S, 'a', 'a0', 1, 'K'); paint2(S, 'a', 'a0', 0, 'Y');   // (black over the blue, then yellow over her green)
+	A(fired(S, 'Stellar Caster') === 1 && R.view(S, 'a').pets.a0.name === 'Lighter' && R.playerOf(S, 'a').scrap.length === 3, 'yellow + black (Hazel): Stellar Caster shuffles the scrap pile in, then Pom-Pow is Lighter (the 3 colors on her, blue and black on one swatch, yellow on the other, scrapped as she transforms)', R.playerOf(S, 'a').scrap.length);
+	place(S, 'b1', 'R');
+	turnOf(S, 'a', ['W']); const h1 = R.playerOf(S, 'a').hand.length; paint(S, 'a', 'a0', 1, 'W');
+	A(fired(S, 'Lightning Strike') === 1 && !R.WHEEL.some((c) => S.canvas[c].length) && R.playerOf(S, 'a').hand.length === h1 - 1, "yellow + white (Buttermilk): Lighter's Lightning Strike moves every Pet off the Canvas (and nobody draws for it: Lighter has no Planet Watcher)");
+	const C = match(['Pom-Pow', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	C.pets.a0.f = 1; C.pw.prev.a0 = 0;
+	turnOf(C, 'a', ['B']); const h2 = R.playerOf(C, 'a').hand.length; paint(C, 'a', 'a0', 1, 'B');
+	const got = R.playerOf(C, 'a').hand.map((c) => C.cards[c].c);
+	A(fired(C, 'Cosmic Spell') === 1 && R.playerOf(C, 'a').hand.length === h2 - 1 + 3 && ['R', 'Y', 'B'].every((c) => got.includes(c)), 'yellow + blue (Green): Cosmic Spell puts a red, a yellow and a blue from the deck into the hand', got);
+}
+{   // Roller (green + blue): Paint Splash (Quick, Olive), Splash-Eye (Quick, Midnight) -> Roller VStar (red + black): Fire Breath
+	// (Quick, Maroon: at once, printed so), Lava Paint (If/Then)
+	const S = match(['Roller', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(S, 'a', ['O', 'W']); const h0 = R.playerOf(S, 'a').hand.length; paint(S, 'a', 'a0', 1, 'O');
+	A(fired(S, 'Paint Splash') === 1 && S.choice && S.choice.opts.some((o) => o.v && S.pets[o.v.uid].owner === 'b'), 'green + orange (Olive): Paint Splash, any Pet in play');
+	pick(S, 'a', (x) => x.v && x.v.uid === 'b1' && S.cards[x.v.card].c === 'W');
+	A(S.pets.b1.slots.flat().some((c) => S.cards[c].c === 'W') && R.playerOf(S, 'a').hand.length === h0 - 1 - 1 + 1, "white painted on the Rival's Poppy: a Rival's Pet, so 1 card drawn");
+	turnOf(S, 'b', ['R', 'B']);
+	turnOf(S, 'a', ['B', 'K']); paint(S, 'a', 'a0', 1, 'B'); paint2(S, 'a', 'a0', 0, 'K');   // (blue over the orange, then black over her green)
+	const v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Splash-Eye') === 1 && v.name === 'Roller VStar' && fired(S, 'Fire Breath') === 1 && R.playerOf(S, 'b').hand.length === 0, 'black + blue (Midnight): Splash-Eye, Roller VStar; printed red + black (Maroon), Fire Breath scraps the only Rival\'s whole hand');
+	turnOf(S, 'b', ['R']); paint(S, 'b', 'b2', 0, 'R');
+	A(R.whereIs(S, 'b2').zone === 'wiped' && S.log.some((e) => e.t === 'lavapaint' && e.uid === 'b2'), 'Lava Paint: a Pet painted with red (the Rival paints her own Palee) is wiped out');
+}
+{   // Crimson Knight (red + black): None Shall Pass (If/Then, Orange: red + yellow), Endless Watch (Constant)
+	const S = match(['Crimson Knight', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	A(R.view(S, null).players.find((p) => p.seat === 'b').shown && !R.view(S, null).players.find((p) => p.seat === 'a').shown, "Endless Watch: the Rival plays with her hand revealed (to everyone); his own is not");
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 1, 'Y');
+	A(pw(S, 'a0', 'noneShallPass').on, 'red + yellow (Orange): None Shall Pass is on');
+	place(S, 'b2', 'O'); turnOf(S, 'b', ['O']); paint(S, 'b', 'b2', 1, 'O');
+	const before = R.colorsOf(S, 'a1').join();
+	act(S, 'b', { t: 'throw', from: 'b2', slot: 1, to: 'a1', toSlot: 0 });
+	A(R.colorsOf(S, 'a1').join() === before && R.whereIs(S, 'b2').zone === 'wiped' && S.log.some((e) => e.t === 'nonepass' && e.hit === 'b2'), "the Rival's Palee throws at a Pet on his Palette: the color is scrapped and Palee is wiped out");
+}
+{   // The Scammer (black + white): Blox Fruits Rolex (If/Then): wiped out, he swaps with a Rival's Extra Pet
+	const S = R.newMatch({ seed: 'scam', seats: [{ name: 'Ann', pets: ['The Scammer', 'Mia', 'Seven Sisters'].map(id) }, { name: 'Bo', pets: ['Beeza', 'Poppy', 'Palee', 'Furball'].map(id) }], opts: { powers: true } });
+	turnOf(S, 'a', ['K']); paint(S, 'a', 'a0', 1, 'K');   // (black + black: a wipe-out)
+	A(fired(S, 'Blox Fruits Rolex') === 1 && S.pets.a0.owner === 'b' && R.playerOf(S, 'b').extra.includes('a0') && S.pets.b3.owner === 'a' && R.playerOf(S, 'a').extra.includes('b3') && !R.playerOf(S, 'a').wiped.includes('a0'), "black + black, a wipe-out: he is not wiped out, he goes to the Rival's Extra Pets (and plays for her) and her Furball comes to his painter's", { a0: S.pets.a0.owner, b3: S.pets.b3.owner });
+	A(R.legal(S, 'a').some((x) => x.t === 'extra' && x.pet === 'b3'), 'his painter can bring the Furball in');
+	const T = match(['The Scammer', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);
+	turnOf(T, 'a', ['K']); paint(T, 'a', 'a0', 1, 'K');
+	A(R.playerOf(T, 'a').wiped.includes('a0') && fired(T, 'Blox Fruits Rolex') === 0, 'no Rival has an Extra Pet: the power does nothing, he is wiped out');
+}
 {   // the computer plays matches with the new Pets
-	const five = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber'].map(id);
+	const five = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer'].map(id);
 	let ended = 0, same = true, seen = new Set();
-	for (let g = 0; g < 8; g++) {
+	for (let g = 0; g < 12; g++) {
 		const others = R.ROSTER.map((p) => p.id).filter((x) => !five.includes(x));
-		const seats = [0, 1].map((i) => ({ name: 'P' + i, pets: [five[(g + i * 2) % 5], five[(g + i * 2 + 1) % 5], others[(g * 3 + i) % others.length], others[(g * 3 + i + 4) % others.length], others[(g + i * 5 + 2) % others.length], others[(g * 7 + i + 6) % others.length]].filter((x, k, a) => a.indexOf(x) === k), cpu: i ? 'easy' : 'normal' }));
+		const seats = [0, 1].map((i) => ({ name: 'P' + i, pets: [five[(g * 2 + i * 3) % five.length], five[(g * 2 + i * 3 + 1) % five.length], others[(g * 3 + i) % others.length], others[(g * 3 + i + 4) % others.length], others[(g + i * 5 + 2) % others.length], others[(g * 7 + i + 6) % others.length]].filter((x, k, a) => a.indexOf(x) === k), cpu: i ? 'easy' : 'normal' }));
 		const setup = { seed: 'set2-' + g, seats, opts: { powers: true } }, S = R.newMatch(setup), acts = [];
 		for (let k = 0; k < 3000 && !S.over; k++) { const n0 = acts.length; runCpus(S, (s) => R.playerOf(S, s).cpu, (s, a) => acts.push([s, a]), 1); if (acts.length === n0) break; }
 		for (const e of S.log) if (e.t === 'power') seen.add(e.name);
 		if (S.over) ended++;
 		if (J(R.replay({ setup, actions: acts })) !== J(S)) same = false;
 	}
-	A(ended === 8 && same, '8 computer matches with the first batch\'s Pets: all end, each rebuilt from its recipe', { ended, same });
+	A(ended === 12 && same, "12 computer matches with the second printing's Pets: all end, each rebuilt from its recipe", { ended, same });
 }
 
 // ---------- the computer plays the full game: every match ends, every action legal, a replay rebuilds it
