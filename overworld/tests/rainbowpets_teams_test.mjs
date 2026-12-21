@@ -61,7 +61,7 @@ const J = JSON.stringify, playable = (id) => R.playable(id);
 {
 	A(T.wearOf({ p10: 1 }, 'p10', [0, 1, 2]) === 1 && T.wearOf({ p10: 2 }, 'p10', [0, 1]) === 1 && T.wearOf({}, 'p10', [0, 2]) === 2 && T.wearOf(null, 'p10', []) === 0 && T.wearOf({ p10: 0 }, 'p10', [0, 2]) === 0, 'a Pet wears the finish chosen if it is owned; else the best one owned (a finish fused or sold away is not worn)');
 	A(T.nextWear(0, [0, 2]) === 2 && T.nextWear(2, [0, 2]) === 0 && T.nextWear(1, [1]) === 1 && T.nextWear(0, []) === 0 && T.nextWear(1, [0, 2]) === 0, 'changing it goes round the finishes that are owned');
-	A(J(T.cleanWear({ p10: 2, p3: 7, 'x<y': 1, p4: '1', p5: 0 })) === J({ p10: 2, p5: 0 }) && J(T.cleanWear('no')) === '{}', 'what is saved of it is made safe when read');
+	A(J(T.cleanWear({ p10: 2, p3: 7, 'x<y': 1, p4: '1', p5: 0 }, 2)) === J({ p10: 2, p5: 0 }) && J(T.cleanWear('no', 2)) === '{}' && J(T.cleanWear({ p10: 2 })) === J({ p10: 3 }), 'what is saved of it is made safe when read (and a map from before the 4 finishes wears its Rainbow as Polychrome)');
 }
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

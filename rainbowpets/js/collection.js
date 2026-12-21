@@ -21,23 +21,31 @@
 // Pure: no page, no storage, no randomness of its own (the caller hands in `rnd`).
 import { ROSTER } from './pets.js';
 
-export const FINISHES = Object.freeze(['Plain', 'Glossy', 'Rainbow']);
+// (the owner, 2026-12-21: "I don't like Rainbow & Glossy. Do Foil, Holo, & Polychrome based on the Micatro game": Balatro's
+// editions, drawn with Micatro's own shaders: editions.js. Plain stays the base; Polychrome is the rarest.)
+export const FINISHES = Object.freeze(['Plain', 'Foil', 'Holo', 'Polychrome']);
+/** The book's finish format: 2 = these 4. A book from before (no `fv`) had Plain, Glossy, Rainbow: its Glossy (1) is Foil
+ *  (1), and its Rainbow (2) is POLYCHROME (3) (the owner: the rarest stays the rarest). clean() reads either. */
+export const FINISH_V = 2;
 export const PACK_COST = 100, PACK_SIZE = 3, FUSE = 3;
 /** Of 100 cards, how many are of each finish. */
-export const ODDS = Object.freeze([80, 17, 3]);
-/** What an extra copy sells for, by finish (3 Rainbows, the best pack there is, sell for 90: less than the pack cost). */
-export const SELL = Object.freeze([3, 10, 30]);
+export const ODDS = Object.freeze([75, 17, 6, 2]);
+/** What an extra copy sells for, by finish (3 Polychromes, the best pack there is, sell for 120: and that is 1 pack in
+ *  125,000; a pack sells for less than its cost on average, and in all but the rarest). */
+export const SELL = Object.freeze([3, 10, 20, 40]);
 /** The Pets every painter has from the start: every Pet in the game (a Pet added to the roster later is everyone's too). */
 export const STARTERS = Object.freeze(ROSTER.map((p) => p.id));
 const MAX = 1e6;
 
 export const keyOf = (id, f = 0) => id + ':' + f;
 export const partsOf = (key) => { const [id, f] = String(key).split(':'); return { id, f: +f || 0 }; };
-const okKey = (k) => /^p\d{1,3}:[0-2]$/.test(k);
+const okKey = (k) => /^p\d{1,3}:[0-3]$/.test(k);
+/** An old book's key, in today's finishes (Rainbow, 2, is Polychrome, 3). */
+const upKey = (k) => (k.endsWith(':2') ? k.slice(0, -1) + '3' : k);
 const num = (v) => (Number.isFinite(+v) && +v > 0 ? Math.min(MAX, Math.floor(+v)) : 0);
-function row(o) { const out = {}; if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (okKey(k) && num(v)) out[k] = num(v); return out; }
+function row(o, old) { const out = {}; if (o && typeof o === 'object') for (const [k0, v] of Object.entries(o)) { const k = old ? upKey(k0) : k0; if (okKey(k) && num(v)) out[k] = (out[k] || 0) + num(v); } return out; }
 /** A book, made safe: only real card keys, whole counts, nothing else. */
-export const clean = (B) => ({ g: row(B && B.g), l: row(B && B.l), packs: num(B && B.packs), paid: num(B && B.paid), free: !!(B && B.free), sold: num(B && B.sold) });
+export const clean = (B) => { const old = !!B && !(B.fv >= FINISH_V); return { fv: FINISH_V, g: row(B && B.g, old), l: row(B && B.l, old), packs: num(B && B.packs), paid: num(B && B.paid), free: !!(B && B.free), sold: num(B && B.sold) }; };
 export const empty = () => clean(null);
 export const same = (a, b) => { const c = (B) => { const x = clean(B); return JSON.stringify([Object.entries(x.g).sort(), Object.entries(x.l).sort(), x.packs, x.paid, x.free, x.sold]); }; return c(a) === c(b); };
 
@@ -55,12 +63,13 @@ export const count = (B, id, f = 0) => counts(B)[keyOf(id, f)] || 0;
 export const ownedPets = (B) => [...new Set(Object.keys(counts(B)).map((k) => partsOf(k).id))];
 export const owns = (B, id) => ownedPets(B).includes(id);
 /** The finishes of a Pet a painter owns, lowest first ([] if none). */
-export const finishesOf = (B, id) => [0, 1, 2].filter((f) => count(B, id, f) > 0);
+export const FIN_IDS = Object.freeze(FINISHES.map((_, f) => f));
+export const finishesOf = (B, id) => FIN_IDS.filter((f) => count(B, id, f) > 0);
 export const packsOpened = (B) => clean(B).packs;
 /** Is the free first pack still to be taken? */
 export const freePack = (B) => !clean(B).free;
 /** How far the collection is: Pets owned, cards (Pet + finish) owned, of how many. */
-export function progress(B, roster) { const n = counts(B), ids = roster.map((p) => p.id || p); return { pets: ids.filter((id) => [0, 1, 2].some((f) => n[keyOf(id, f)])).length, ofPets: ids.length, cards: ids.reduce((a, id) => a + [0, 1, 2].filter((f) => n[keyOf(id, f)]).length, 0), ofCards: ids.length * 3 }; }
+export function progress(B, roster) { const n = counts(B), ids = roster.map((p) => p.id || p); return { pets: ids.filter((id) => FIN_IDS.some((f) => n[keyOf(id, f)])).length, ofPets: ids.length, cards: ids.reduce((a, id) => a + FIN_IDS.filter((f) => n[keyOf(id, f)]).length, 0), ofCards: ids.length * FINISHES.length }; }
 
 const bump = (B, s, key, k = 1) => { const c = clean(B); c[s] = { ...c[s], [key]: Math.min(MAX, (c[s][key] || 0) + k) }; return c; };
 
@@ -103,4 +112,4 @@ export function fuse(B, id, f) {
 	return bump(bump(B, 'l', keyOf(id, f), FUSE), 'g', keyOf(id, f + 1));
 }
 /** The most stars a set of cards could ever be sold for, fused the best way (for the tests: a pack never pays for itself). */
-export const worth = (cards) => cards.reduce((a, c) => a + Math.max(SELL[c.f], ...[1, 2].filter((up) => c.f + up <= 2).map((up) => SELL[c.f + up] / FUSE ** up)), 0);
+export const worth = (cards) => cards.reduce((a, c) => a + Math.max(SELL[c.f], ...FIN_IDS.slice(1).filter((up) => c.f + up <= FINISHES.length - 1).map((up) => SELL[c.f + up] / FUSE ** up)), 0);

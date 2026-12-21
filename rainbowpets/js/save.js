@@ -43,12 +43,14 @@ export const setAcct = (a) => write({ acct: a });
 /** The painter's saved teams (teams.js) and the finish each Pet wears: as written; teams.js makes them safe when they are read. */
 export const teams = () => { const t = readSave().teams; return Array.isArray(t) ? t : []; };
 export const setTeams = (list) => write({ teams: list, kitAt: Date.now() });
-export const wear = () => readSave().wear || {};
-export const setWear = (w) => write({ wear: w, kitAt: Date.now() });
+// (wearFv: the finish format the finishes worn are in, collection.js FINISH_V; a save from before has none: its Rainbow
+// (2) worn is now Polychrome (3))
+export const wear = () => { const s = readSave(), w = s.wear || {}; if (s.wearFv >= 2) return w; const out = {}; for (const [k, f] of Object.entries(w)) out[k] = f === 2 ? 3 : f; return out; };
+export const setWear = (w) => write({ wear: w, wearFv: 2, kitAt: Date.now() });
 /** When the teams or the finishes worn were last changed by the painter (0: never): the newer copy wins on the account (server/rpcol.mjs). */
 export const kitAt = () => +readSave().kitAt || 0;
 /** The account's newer teams and finishes, taken whole (with ITS time, not now). */
-export const setKit = (k) => write({ teams: k.teams, wear: k.wear, kitAt: k.at });
+export const setKit = (k) => write({ teams: k.teams, wear: k.wear, wearFv: 2, kitAt: k.at });   // (the server's kit is in today's finishes)
 /** How this painter likes the game shown (main.js applyLook): text 0 | 1 | 2 (normal, large, larger), contrast (high), still (less motion), letters (on swatches). */
 export const look = () => { const o = readSave().look || {}; return { text: [0, 1, 2].includes(o.text) ? o.text : 0, contrast: !!o.contrast, still: !!o.still, letters: !!o.letters }; };
 export const setLook = (patch) => write({ look: { ...look(), ...patch } });
@@ -73,7 +75,7 @@ const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').rep
 const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4))));
 /** { setup, actions: [[seat, action]] } -> a ?replay= param (null if it would be too long). */
 export function packReplay(rec) {
-	const s = rec.setup, out = { v: 1, s: { seed: s.seed, o: Object.keys(s.opts || {}).filter((k) => s.opts[k]), p: s.seats.map((x) => [x.name, x.pets, x.cpu || 0]), ...(s.tagTeam ? { t: 1 } : {}), ...(Number.isInteger(s.rev) ? { r: s.rev } : {}) },
+	const s = rec.setup, out = { v: 1, s: { seed: s.seed, o: Object.keys(s.opts || {}).filter((k) => s.opts[k]), p: s.seats.map((x) => [x.name, x.pets, x.cpu || 0, ...(x.wear && Object.keys(x.wear).length ? [x.wear] : [])]), ...(s.tagTeam ? { t: 1 } : {}), ...(Number.isInteger(s.rev) ? { r: s.rev } : {}) },
 		a: rec.actions.map(([seat, a]) => [SEATS.indexOf(seat), ...(PACK[a.t] ? PACK[a.t](a) : ['.'])]) };
 	const p = b64(JSON.stringify(out));
 	return p.length <= PARAM_MAX ? p : null;
@@ -85,7 +87,7 @@ export function unpackReplay(p) {
 		const o = JSON.parse(unb64(String(p)));
 		if (!o || o.v !== 1 || !o.s || !Array.isArray(o.s.p) || !Array.isArray(o.a)) return null;
 		const opts = {}; for (const k of o.s.o || []) opts[String(k)] = true;
-		const setup = { seed: String(o.s.seed || ''), opts, ...(o.s.t === 1 ? { tagTeam: true } : {}), ...(Number.isInteger(o.s.r) && o.s.r >= 1 ? { rev: o.s.r } : {}), seats: o.s.p.map((x) => ({ name: String(x[0] || ''), pets: Array.isArray(x[1]) ? x[1].map(String) : [], ...(x[2] ? { cpu: x[2] } : {}) })) };
+		const setup = { seed: String(o.s.seed || ''), opts, ...(o.s.t === 1 ? { tagTeam: true } : {}), ...(Number.isInteger(o.s.r) && o.s.r >= 1 ? { rev: o.s.r } : {}), seats: o.s.p.map((x) => ({ name: String(x[0] || ''), pets: Array.isArray(x[1]) ? x[1].map(String) : [], ...(x[2] ? { cpu: x[2] } : {}), ...(x[3] && typeof x[3] === 'object' ? { wear: x[3] } : {}) })) };   // (x[3]: the finishes worn)
 		const actions = o.a.filter((x) => Array.isArray(x) && SEATS[x[0]] && UNPACK[x[1]]).map((x) => [SEATS[x[0]], UNPACK[x[1]](x.slice(1))]);
 		return { setup, actions };
 	} catch (e) { return null; }

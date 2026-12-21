@@ -25,7 +25,7 @@
 // Every write is compare-and-set on the row's `rev`, so two requests at once cannot both win one write.
 import { cleanWallet, balance, spent, walletNotes } from '../site/stars.js';
 import * as C from '../rainbowpets/js/collection.js';
-import { cleanTeams, cleanWear } from '../rainbowpets/js/teams.js';
+import { cleanTeams, cleanWear, wearOf } from '../rainbowpets/js/teams.js';
 import { ROSTER, playable } from '../rainbowpets/js/rules.js';
 
 export const STAR_DEVICE = 'rpacks0';   // (the wallet's counter for packs bought and cards sold here: site/stars.js)
@@ -36,10 +36,20 @@ export function cleanKit(k, now) {
 	if (!k || typeof k !== 'object') return null;
 	const at = Number.isFinite(+k.at) && +k.at > 0 ? Math.min(Math.floor(+k.at), now + FUTURE_MS) : 0;
 	if (!at) return null;
-	return { teams: cleanTeams(k.teams, playable), wear: cleanWear(k.wear), at };
+	return { teams: cleanTeams(k.teams, playable), wear: cleanWear(k.wear, k.fv), fv: C.FINISH_V, at };   // (fv: a kit from before the 4 finishes reads its Rainbow as Polychrome)
 }
 /** The Pets an account owns: every Pet in the game (owner, 2026-12-13: none is locked behind packs), for the online lobby (server/rpets_pvp.mjs). */
 export async function ownedPets(store, username) { return new Set(C.ownedPets(await store.get('rpcol:' + username))); }
+/**
+ * The finish each of these Pets wears for this account, decided HERE from its own book and kit (the owner, 2026-12-21: "The
+ * finish also needs to show in game for all players"): the one chosen if it is owned, else the best owned; Plain is left out.
+ * -> { petId: 1 | 2 | 3 } for a match's setup (server/rpets_pvp.mjs), so every painter and watcher sees it.
+ */
+export async function wornOf(store, username, pets) {
+	const row = await store.get('rpcol:' + username), book = C.clean(row), kit = cleanKit(row && row.kit, Date.now() + FUTURE_MS), wear = kit ? kit.wear : {}, out = {};
+	for (const id of pets || []) { const f = wearOf(wear, id, C.finishesOf(book, id)); if (f > 0) out[id] = f; }
+	return out;
+}
 
 export async function handleRpcol({ action, body, store, username, json, now, rnd }) {
 	if (!username) return json({ error: 'sign in to keep a collection' }, 401);
@@ -97,7 +107,7 @@ export async function handleRpcol({ action, body, store, username, json, now, rn
 
 	if (action === 'rpcol-sell' || action === 'rpcol-fuse') {
 		const id = String((body && body.id) || ''), f = Number(body && body.f);
-		if (!playable(id) || ![0, 1, 2].includes(f)) return json({ error: 'no such card' }, 400);
+		if (!playable(id) || !C.FIN_IDS.includes(f)) return json({ error: 'no such card' }, 400);
 		for (let i = 0; i < TRIES; i++) {
 			const s = await settle(); if (!s) break;
 			if (action === 'rpcol-sell') {
