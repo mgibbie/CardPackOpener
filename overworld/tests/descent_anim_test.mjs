@@ -61,4 +61,18 @@ const POSES = { idle: {}, walk: { vx: 230 }, run: { vx: 448, run: 1 }, rise: { m
 	const legs = (x) => { const lines = []; const c2 = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'lineTo' ? (a, b) => lines.push(Math.round(a * 10) + ',' + Math.round(b * 10)) : typeof k === 'string' && /^[a-z]/.test(k) ? () => {} : undefined), set: (t, k, v) => { t[k] = v; return true; } }); D.drawThingForTest(c2, { k: 'rat', id: 1, x, y: 0, vx: 300, vy: 0, face: 1, stun: 0, dead: 0, cool: 0, fire: 0 }, 3, x / 256 * 3, 0, 1000); return lines.slice(0, 4).join(' '); };
 	A(legs(2560) !== legs(2560 + 400), "a running rat's legs move as it goes");
 }
+{
+	// THE THROW (part 3): read from the thing just thrown, never from anything the game keeps on the adventurer
+	const p = base(), near = (age, why = 'that you threw', dx = 6) => ({ things: [{ k: 'rock', x: p.x + dx * 256, y: p.y, age, why }] });
+	A(D.thrownBy(near(0), p) === 0 && D.thrownBy(near(9), p) === 9 && D.thrownBy(near(10), p) === -1 && D.thrownBy(near(2, 'thrown by a blast'), p) === -1 && D.thrownBy(near(2, 'that you threw', 80), p) === -1 && D.thrownBy({ things: [] }, p) === -1,
+		'a throw is seen in a thing that left these hands under 10 ticks ago, still near them (not one a blast threw, nor one far off)');
+	const t0 = P({}, 1000), t1 = D.poseOf({ ...p }, 1000, 0), t9 = D.poseOf({ ...p }, 1000, 9);
+	A(J(D.poseOf({ ...p }, 1000, -1)) === J(t0) && t1.throwing && t1.hands[1][0] > 6 && t1.hands[1][1] > t9.hands[1][1] && t1.lean > t9.lean, 'throwing: the near arm flung out ahead and up, coming down as the thing flies; no throw, no change');
+	A(!D.poseOf({ ...p, hold: 4 }, 1000, 0).throwing && !D.poseOf({ ...p, mode: 'climb' }, 1000, 0).throwing && !D.poseOf({ ...p, swing: 7 }, 1000, 0).throwing, 'not while carrying, climbing or swinging');
+	// the eel ripples along its body; the armour's legs march with the ground it covers
+	const lines = (th, t) => { const L = []; const c = new Proxy({}, { get: (o, k) => (k in o ? o[k] : k === 'lineTo' || k === 'moveTo' ? (x, y) => L.push(Math.round(x) + ',' + Math.round(y)) : k === 'fill' ? () => L.push('|') : typeof k === 'string' && /^[a-z]/.test(k) ? () => {} : undefined), set: (o, k, v) => { o[k] = v; return true; } }); D.drawThingForTest(c, { id: 1, y: 0, vx: 0, vy: 0, face: 1, stun: 0, dead: 0, cool: 0, fire: 0, st: 1, ax: 0, ...th }, 3, 0, 0, t); return L.join(' '); };
+	A(lines({ k: 'eel', x: 0 }, 1000) !== lines({ k: 'eel', x: 0 }, 1080) && lines({ k: 'eel', x: 0, dead: 1 }, 1000) === lines({ k: 'eel', x: 0, dead: 1 }, 1080), 'the eel ripples as time goes; dead, it lies still');
+	const legs = (x) => lines({ k: 'armour', x, vx: 100 }, 1000).split(' ').slice(6, 14).map((q) => q.split(',').map(Number)).map(([a]) => a - Math.round(x / 256 * 3)).join();
+	A(legs(2000) !== legs(2000 + 600), "the armour's legs march as it walks", [legs(2000), legs(2600)]);
+}
 A.done();
