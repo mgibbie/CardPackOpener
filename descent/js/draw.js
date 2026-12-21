@@ -51,6 +51,50 @@ const FX_TEXT = { got: (e) => GOT[e.it] || '', boon: (e) => BOON[e.it] || '', al
 const hash = (x, y, k = 0) => { let h = Math.imul(x * 73856093 ^ y * 19349663 ^ k * 83492791, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
 const poly = (ctx, pts) => { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); };
 
+// ---- COLOURED LIGHT (stage B): the light map says how bright; this says what colour. Each source a soft glow of its
+// colour, added over the shade ('lighter'): warm lanterns and torches, hot magma and fire, cold doors, violet spirits.
+export const GLOW = Object.freeze({ lantern: '255,196,120', torch: '255,170,80', fire: '255,128,40', magma: '255,96,24', exit: '255,224,138', entrance: '150,175,190', door: '120,200,255', spirit: '180,130,255', boom: '255,230,170' });
+const GLOW_A = { lantern: 0.10, torch: 0.22, fire: 0.24, magma: 0.16, exit: 0.16, entrance: 0.10, door: 0.14, spirit: 0.24, boom: 0.35 };
+const GLOW_OF = Object.fromEntries(Object.entries(GLOW).map(([k, v]) => [v, GLOW_A[k]]));
+export function glows(ctx, src, s, k, time, W, H) {
+	ctx.save(); ctx.globalCompositeOperation = 'lighter';
+	let n = 0;
+	for (const q of src) {
+		if (!q.c || n >= 48) continue;   // (48 glows a frame at most: magma has many sources)
+		const x = (q.x * T + T / 2 - s.cam.x) * k, y = (q.y * T + T / 2 - s.cam.y) * k, r = (24 + q.level / 255 * 60) * k * (1 + 0.04 * Math.sin(time / 230 + q.x * 3 + q.y));
+		if (x < -r || y < -r || x > W + r || y > H + r) continue;
+		const a = GLOW_OF[q.c] || 0.15, gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+		gr.addColorStop(0, `rgba(${q.c},${a})`); gr.addColorStop(0.45, `rgba(${q.c},${(a * 0.45).toFixed(3)})`); gr.addColorStop(1, `rgba(${q.c},0)`);
+		ctx.fillStyle = gr; ctx.fillRect(x - r, y - r, r * 2, r * 2); n++;
+	}
+	ctx.restore();
+}
+// ---- THE AIR (stage B): particles with no state of their own: each one's place is a function of the clock and its
+// number, so nothing is kept, saved or replayed. Dust everywhere (lit only near the light: drawn under the shade); and
+// each area's own, glowing over it: the Forge's embers rising, the Rootworks' spores, the Archive's motes; the Cisterns'
+// drips falling under it.
+const AIR = { roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
+export function motes(ctx, s, k, time, glowing) {
+	const area = s.lvl.area || 'roots', A = AIR[area] || AIR.roots, Wv = VIEW_W + 40, Hv = VIEW_H + 40, cam = s.cam;
+	const at = (i, salt, vx, vy, par) => { const q = hash(i, salt, s.level); return [wrapA((q % 997) - cam.x * par + time * vx, Wv) - 20, wrapA(((q >>> 10) % 991) - cam.y * par + time * vy, Hv) - 20, q]; };
+	if (!glowing) {
+		ctx.fillStyle = 'rgba(220,225,215,0.55)';
+		for (let i = 0; i < 28; i++) { const [x, y, q] = at(i, 51, 0.004 + (q0(i) % 5) * 0.001, 0.0015, 1); const sz = q % 3 ? k : 1.5 * k; ctx.fillRect(x * k, y * k, sz, sz); }
+		if (A.drip) { ctx.fillStyle = A.drip; for (let i = 0; i < A.n; i++) { const [x, y] = at(i, 53, 0, 0.09 + (q0(i) % 4) * 0.02, 1); ctx.fillRect(x * k, y * k, k, 3 * k); } }
+		return;
+	}
+	if (!A.glow) return;
+	ctx.save(); ctx.globalCompositeOperation = 'lighter';
+	for (let i = 0; i < A.n; i++) {
+		const rise = area === 'forge' ? -0.03 - (q0(i) % 5) * 0.006 : -0.006;
+		const [x0, y, q] = at(i, 57, area === 'forge' ? 0 : 0.002, rise, 1), x = x0 + Math.sin(time / 600 + i) * 4, a = 0.35 + 0.35 * Math.sin(time / 300 + i * 1.7);
+		ctx.fillStyle = `rgba(${A.glow},${a.toFixed(3)})`; const sz = (q % 2 ? 1 : 1.6) * k; ctx.fillRect(x * k, y * k, sz, sz);
+	}
+	ctx.restore();
+}
+const q0 = (i) => hash(i, 59, 3);
+const wrapA = (v, m) => ((v % m) + m) % m;   // (the air's own: draw.js's backdrop has a wrap of its own)
+
 // ---- THE DECORATION PASS (Plans/DESCENT_2_PLAN.md stage B; the owner: "rich drawn-by-code"): so no two walls look alike.
 // Every choice is a steady hash of the tile's place, drawn once into the chunk cache (drawing only: the rules never see it).
 // Each area's own: what grows on its floors, hangs from its roofs, lies in its rock.
@@ -396,21 +440,22 @@ export function makeRenderer(canvas) {
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
+			motes(ctx, s, k, time, false);   // (what the light shows in the air: dust, drips; the shade darkens them away from it)
 			// ---- light: the lantern, the doors' glow; everything else falls to near-black
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
-			const src = [{ x: Math.floor((p.x / 256 + 5) / T), y: Math.floor((p.y / 256 + 8) / T), level: 255 }];
-			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) src.push({ x: Math.floor((m.p.x / 256 + 5) / T), y: Math.floor((m.p.y / 256 + 8) / T), level: 255 });   // their lanterns
-			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170 }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110 });
-			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140 });
-			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215 });
-			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220 });
-			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170 });
-			for (const th of s.things) if (th.layer === s.layer && !th.gone && ((th.k === 'ember' && !th.dead) || th.k === 'wisp' || th.k === 'relic' || (th.k === 'idol' && th.var === 1))) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.k === 'relic' ? 190 : 150 });
-			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190 });   // magma glows
-			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
-			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
+			const src = [{ x: Math.floor((p.x / 256 + 5) / T), y: Math.floor((p.y / 256 + 8) / T), level: 255, c: GLOW.lantern }];
+			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) src.push({ x: Math.floor((m.p.x / 256 + 5) / T), y: Math.floor((m.p.y / 256 + 8) / T), level: 255, c: GLOW.lantern });   // their lanterns
+			if (s.layer === 0) src.push({ x: s.lvl.exit.x, y: s.lvl.exit.y, level: 170, c: GLOW.exit }, { x: s.lvl.entrance.x, y: s.lvl.entrance.y, level: 110, c: GLOW.entrance });
+			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140, c: GLOW.door });
+			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215, c: GLOW.fire });
+			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220, c: GLOW.fire });
+			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170, c: GLOW.fire });
+			for (const th of s.things) if (th.layer === s.layer && !th.gone && ((th.k === 'ember' && !th.dead) || th.k === 'wisp' || th.k === 'relic' || (th.k === 'idol' && th.var === 1))) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.k === 'relic' ? 190 : 150, c: th.k === 'ember' ? GLOW.fire : th.k === 'idol' ? GLOW.exit : GLOW.spirit });
+			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190, c: GLOW.magma });   // magma glows
+			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120, c: GLOW.fire });
+			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255, c: GLOW.boom });
 			const dark = s.layer === 0 && s.lvl.feature === 'pitch dark';   // (a feeling, rules 11: the light low; its torches burn)
-			if (dark) for (const tc of s.lvl.torches || []) src.push({ x: tc.x, y: tc.y, level: 200 });
+			if (dark) for (const tc of s.lvl.torches || []) src.push({ x: tc.x, y: tc.y, level: 200, c: GLOW.torch });
 			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: dark ? 22 : 15, wallFall: 60, ambient: dark ? 10 : 72 });
 			const px = simg.data;
 			for (let i = 0; i < lights.v.length; i++) { px[i * 4] = 4; px[i * 4 + 1] = 6; px[i * 4 + 2] = 9; px[i * 4 + 3] = Math.max(0, 242 - lights.v[i] * 1.25); }
@@ -418,6 +463,8 @@ export function makeRenderer(canvas) {
 			ctx.imageSmoothingEnabled = true;
 			ctx.drawImage(shade, (lx0 * T - s.cam.x - T / 2) * k, (ly0 * T - s.cam.y - T / 2) * k, lights.w * t, lights.h * t);
 			ctx.imageSmoothingEnabled = false;
+			glows(ctx, src, s, k, time, W, canvas.height);   // (coloured light, over the shade: stage B)
+			motes(ctx, s, k, time, true);                     // (what glows in the air: embers, spores, motes)
 			// ---- the Hollowing: from 2:30 the edges of the view darken; from 3:00 the shade is here
 			if (s.t >= HARM.WARN && s.phase !== 'won') {
 				const a = Math.min(1, (s.t - HARM.WARN) / (HARM.HOLLOW - HARM.WARN)) * (0.75 + 0.15 * Math.sin(time / 300));
