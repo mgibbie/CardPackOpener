@@ -11,7 +11,7 @@ let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null && extra !== '' ? '  ' + JSON.stringify(extra).slice(0, 500) : '')); } };
 const J = JSON.stringify;
 const id = (name) => R.PETS.find((p) => p.name === name).id;
-const match = (a, b, powers = true, seed = 'pw') => R.newMatch({ seed, seats: [{ name: 'Ann', pets: a.map(id) }, { name: 'Bo', pets: b.map(id) }], opts: powers ? { powers: true } : {} });
+const match = (a, b, powers = true, seed = 'pw', rev) => R.newMatch({ seed, ...(rev ? { rev } : {}), seats: [{ name: 'Ann', pets: a.map(id) }, { name: 'Bo', pets: b.map(id) }], opts: powers ? { powers: true } : {} });
 /** Make seat `s` the one to act, with these cards in hand (colors), nothing used, and no Newspapers in any hand. */
 function turnOf(S, s, hand = []) {
 	S.cur = S.players.findIndex((p) => p.seat === s); S.used = {}; S.pending = null; S.phase = 'play';
@@ -897,6 +897,76 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 	A(ended === 10 && same, '10 computer matches with Pet Powers (2-4 players, Tag-Team): all end, each rebuilt exactly from its recipe', { ended, same });
 	A(agree, 'a seat\'s actions read from its view are the engine\'s (questions included)');
 	A(choices > 5 && powersSeen.size >= 10, `the computers answer the powers' questions (${choices} answers; ${powersSeen.size} different powers went off)`);
+}
+
+// ---------- the third printing, batch 2 (rules 16): Fluffy / Lighty, Cocororo (both forms), Cookie Man
+{   // Fluffy (red + yellow): Gentle Glide (Saffron) is Playtime's power
+	const S = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	turnOf(S, 'a', ['O']); paint(S, 'a', 'a0', 0, 'O');
+	A(fired(S, 'Gentle Glide') === 1 && S.choice && /^Gentle Glide: move a color from which Pet/.test(S.choice.prompt), 'Fluffy turns Saffron (orange + yellow): Gentle Glide asks which color to move', S.choice && S.choice.prompt);
+}
+{   // Zap! (Hazel: yellow + black): a card out of the Rival's hand, then Fluffy is Lighty
+	const S = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	const B = R.playerOf(S, 'b'), h0 = B.hand.length, s0 = B.scrap.length;
+	turnOf(S, 'a', ['K']); paint(S, 'a', 'a0', 0, 'K');
+	const v = R.view(S, 'a').pets.a0;
+	A(fired(S, 'Zap!') === 1 && B.hand.length === h0 - 1 && B.scrap.length === s0 + 1 && S.log.some((e) => e.t === 'zaphand' && e.seat === 'b'), "Fluffy turns Hazel: Zap! scraps 1 card from the Rival's hand (1 Rival: no question)");
+	A(S.pets.a0.f === 1 && v.name === 'Lighty' && v.printed.join() === 'Y,K' && pw(S, 'a0', 'lightningLighty').on, 'then Fluffy transforms into Lighty (yellow + black: her Lightning, Hazel, is on)');
+}
+{   // Lighty's Lightning: a Rival's Pet that throws at a Pet on her painter's Palette is wiped out (the color still lands)
+	const S = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	S.pets.a0.f = 1;   // (Lighty)
+	place(S, 'b1', 'P'); dress(S, 'b1', 0, 'R');   // (Poppy, red + blue: purple, on the Canvas with a red to throw)
+	turnOf(S, 'b', []);
+	A(act(S, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a1', toSlot: 0 }) === null && R.whereIs(S, 'b1').zone === 'wiped' && S.log.some((e) => e.t === 'lightning' && e.hit === 'b1' && e.at === 'a1') && S.log.some((e) => e.t === 'splat' && e.uid === 'a1'), "Poppy throws at Furball on Lighty's Palette: Lightning wipes Poppy out; the red still splats Furball");
+	const T = match(['Fluffy', 'Furball', 'Mia'], ['Mush-Kit', 'Poppy', 'Furball']);
+	T.pets.a0.f = 1; dress(T, 'a1', 0, 'R');   // (Furball has a color to take)
+	turnOf(T, 'b', ['P']); paint(T, 'b', 'b0', 1, 'P');   // Mush-Kit green + purple: Poison Bite
+	A(fired(T, 'Poison Bite') === 1 && T.choice && T.choice.opts.some((o) => o.v && o.v.uid === 'a1'), 'set up: Mush-Kit\'s Poison Bite asks which color to take');
+	act(T, 'b', { t: 'choose', i: T.choice.opts.findIndex((o) => o.v && o.v.uid === 'a1') });
+	A(R.whereIs(T, 'b0').zone === 'wiped' && T.log.some((e) => e.t === 'lightning' && e.hit === 'b0') && T.log.some((e) => e.t === 'take' && e.uid === 'a1'), "a power that picks a Pet on Lighty's Palette targets it too: Poison Bite takes the red, then Mush-Kit is wiped out");
+	const U = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	place(U, 'b1', 'P'); dress(U, 'b1', 0, 'R'); turnOf(U, 'b', []);
+	A(act(U, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a1', toSlot: 0 }) === null && R.whereIs(U, 'b1').zone === 'canvas' && !U.log.some((e) => e.t === 'lightning'), 'no Lighty (Fluffy has not transformed): the thrower is fine');
+	const O = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball'], true, 'pw', 15);
+	O.pets.a0.f = 1; place(O, 'b1', 'P'); dress(O, 'b1', 0, 'R'); turnOf(O, 'b', []);
+	A(O.rev === 15 && act(O, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a1', toSlot: 0 }) === null && R.whereIs(O, 'b1').zone === 'canvas', 'a match begun on rules 15 replays without it');
+}
+{   // Cocororo (yellow + green): Thunk (Buttermilk) hides it; revealed, Moonlight transforms it into the golem
+	const S = match(['Cocororo', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	turnOf(S, 'a', ['W']); paint(S, 'a', 'a0', 1, 'W');
+	A(fired(S, 'Thunk') === 1 && S.choice && /^Thunk: hide Cocororo under which Pet/.test(S.choice.prompt) && !S.choice.opts.some((o) => o.v === 'a0'), 'Cocororo turns Buttermilk (yellow + white): Thunk asks which other Pet to hide under');
+	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === 'a1') });
+	A(!R.inPlay(S, 'a0') && S.pw.hidden.a0, 'Cocororo is hidden under Furball');
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a1', 0, 'B'); act(S, 'a', { t: 'move', pet: 'a1' });
+	const v = R.view(S, 'a').pets.a0;
+	A(R.inPlay(S, 'a0') && fired(S, 'Moonlight') === 1 && S.pets.a0.f === 1 && v.printed.join() === 'O,O' && pw(S, 'a0', 'stoneGuardian').on, 'Furball moves away: Cocororo is revealed, and Moonlight turns it into the golem (orange + orange: Stone Guardian on)');
+	// Stone Guardian: "Your other pets can't be splatted."
+	place(S, 'b1', 'P'); dress(S, 'b1', 0, 'R'); turnOf(S, 'b', []);
+	const why = act(S, 'b', { t: 'throw', from: 'b1', slot: 0, to: 'a2', toSlot: 0 });
+	A(/Stone Guardian/.test(why || '') && !R.legal(S, 'b').some((a) => a.t === 'throw' && a.to === 'a2'), "the golem's other Pets can't be splatted (Mia: refused, and not offered)", why);
+	A(R.legal(S, 'b').some((a) => a.t === 'throw' && a.to === 'a0'), 'the golem itself can be');
+}
+{   // Daylight: the golem, wiped out, turns back into Cocororo instead
+	const S = match(['Cocororo', 'Mia', 'Seven Sisters'], ['Snaboom', 'Poppy', 'Palee']);
+	S.pets.a0.f = 1;   // (the golem)
+	turnOf(S, 'b', ['K', 'K']); paint(S, 'b', 'b0', 0, 'K'); paint2(S, 'b', 'b0', 1, 'K');   // Snaboom: Kaboom!
+	A(fired(S, 'Kaboom!') === 1 && R.whereIs(S, 'a0').zone === 'palette' && !S.pets.a0.f && S.log.some((e) => e.t === 'daylight' && e.uid === 'a0') && ['a1', 'a2'].every((u) => R.whereIs(S, u).zone === 'wiped'), 'Kaboom! wipes out the Palette: the golem turns back into Cocororo instead (Daylight); the others are wiped out');
+}
+{   // Cookie Man (yellow + blue): Chocolate Chip Blaster (Saffron) throws 1 of his colors at any Pet
+	const S = match(['Cookie Man', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	turnOf(S, 'a', ['O']); paint(S, 'a', 'a0', 1, 'O');
+	A(fired(S, 'Chocolate Chip Blaster') === 1 && S.choice && /throw the orange at which Pet/.test(S.choice.prompt) && S.choice.opts.some((o) => o.v && o.v.uid === 'b1'), "Cookie Man turns Saffron: he throws his orange (his only color card) at any Pet, a Rival's on its Palette too");
+	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'b1' && o.v.slot === 0) });
+	A(!S.pets.a0.slots[1].length && R.colorsOf(S, 'a0').join() === 'Y,B' && S.log.some((e) => e.t === 'splat' && e.uid === 'b1' && e.c === 'O'), 'the orange leaves Cookie Man (yellow + blue again) and splats Poppy');
+}
+{   // Chocolate Kick (Indigo: blue + purple): a Pet off the Canvas, and all its colors into the hand
+	const S = match(['Cookie Man', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	place(S, 'b1', 'P'); dress(S, 'b1', 0, 'R'); const red = S.pets.b1.slots[0][0];
+	turnOf(S, 'a', ['P']); paint(S, 'a', 'a0', 0, 'P');
+	A(fired(S, 'Chocolate Kick') === 1 && S.choice && S.choice.opts.some((o) => o.v === 'b1'), 'Cookie Man turns Indigo: Chocolate Kick asks which Pet to move off the Canvas');
+	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === 'b1') });
+	A(R.whereIs(S, 'b1').zone === 'palette' && !S.pets.b1.slots[0].length && R.playerOf(S, 'a').hand.includes(red), "Poppy is moved off the Canvas, and her red goes into Cookie Man's painter's hand");
 }
 
 console.log(`${pass} passed, ${fail} failed`);

@@ -116,15 +116,15 @@ export const CARDS = {
 	'Blueberry Flavor': ['quick', 'BW', "Reveal the bottom card of your deck. If it's a blue card, wipe out all pets on the Canvas.", 15],
 	'Ice Power': ['quick', 'BW', 'Choose a Rival. Their pets have no powers until your next turn.', 15],
 	'Egg Shell': ['ifthen', 'YW', "If Chicky is on the Palette: it can't be wiped out.", 15],
-	'Thunk': ['quick', 'YW', 'Hide Cocororo under another pet.', 15],
-	'Moonlight': ['ifthen', null, 'If Cocororo is revealed: transform Cocororo!', 15],
-	'Stone Guardian': ['constant', 'OO', "Your other pets can't be splatted.", 15],
-	'Daylight': ['ifthen', null, 'If Cocororo is wiped out: transform Cocororo instead!', 15],
-	'Chocolate Chip Blaster': ['quick', 'OY', 'Cookie Man throws 1 color at any pet.', 15],
-	'Chocolate Kick': ['quick', 'BP', 'Move 1 pet off the Canvas and take all of its colors.', 15],
-	'Gentle Glide': ['quick', 'OY', 'Move a color from 1 pet to another pet.', 15],
-	'Zap!': ['quick', 'YK', "Scrap 1 card from a Rival's hand, then transform Fluffy into Lighty!", 15],
-	'Lightning (Lighty)': ['ifthen', 'YK', "If a Rival's pet targets a pet on your Palette: wipe out that Rival's pet.", 15],
+	'Thunk': ['quick', 'YW', 'Hide Cocororo under another pet.', 16],
+	'Moonlight': ['ifthen', null, 'If Cocororo is revealed: transform Cocororo!', 16],
+	'Stone Guardian': ['constant', 'OO', "Your other pets can't be splatted.", 16],
+	'Daylight': ['ifthen', null, 'If Cocororo is wiped out: transform Cocororo instead!', 16],
+	'Chocolate Chip Blaster': ['quick', 'OY', 'Cookie Man throws 1 color at any pet.', 16],
+	'Chocolate Kick': ['quick', 'BP', 'Move 1 pet off the Canvas and take all of its colors.', 16],
+	'Gentle Glide': ['quick', 'OY', 'Move a color from 1 pet to another pet.', 16],
+	'Zap!': ['quick', 'YK', "Scrap 1 card from a Rival's hand, then transform Fluffy into Lighty!", 16],
+	'Lightning (Lighty)': ['ifthen', 'YK', "If a Rival's pet targets a pet on your Palette: wipe out that Rival's pet.", 16],
 	'Super Boosters': ['quick', 'OG', 'Move 1 of your pets to the Canvas, if possible.', 15],
 	'Explore': ['ifthen', 'GB', 'If Frogonot moves: search your deck for 1 card and put it in your hand. Then, shuffle your deck.', 15],
 	'Hide': ['quick', 'BW', 'Hide Fuki under a pet.', 15],
@@ -325,7 +325,8 @@ function powersOf(r, side, from) {
 // (rules rev 12 built Fuzzybear, Macey, Mimifly, Otis)
 // (rules rev 11 built Mush-Kit, Snaboom, Sword of Ragnorok, Raiyofo, Firebright)
 export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer',
-	'Chicky', 'Perica', 'Fuki'];   // (the third printing, rules 15: batch 1)
+	'Chicky', 'Perica', 'Fuki',   // (the third printing, rules 15: batch 1)
+	'Fluffy', 'Cocororo', 'Cookie Man'];   // (rules 16: batch 2)
 export const NOT_BUILT = Object.keys(SET2).filter((n) => !BUILT_SET2.includes(n));
 function petOf(r, L) {
 	const [a, b] = L;

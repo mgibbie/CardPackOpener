@@ -156,6 +156,11 @@ function say(V, e) {
 		case 'lavapaint': return `🌋 Painted with red: ${petName(V, e.uid)} is wiped out (Lava Paint)`;
 		case 'nonepass': return `🛡 None shall pass: the ${c} is scrapped and ${petName(V, e.hit)} is wiped out`;
 		case 'handgone': return `🔥 ${seatName(V, e.seat)}'s whole hand (${e.k}) was scrapped`;
+		// (rules rev 16)
+		case 'zaphand': return `⚡ ${petName(V, e.uid)} zaps a card out of ${seatName(V, e.seat)}'s hand: ${e.c === 'N' ? 'a Newspaper' : CN[e.c]}, scrapped`;
+		case 'lightning': return `⚡ ${petName(V, e.uid)}'s Lightning: ${petName(V, e.hit)} targeted ${petName(V, e.at)} and is wiped out`;
+		case 'daylight': return `☀ ${petName(V, e.uid)} would be wiped out... it turns back instead (Daylight)`;
+		case 'stone': return `🪨 Stone Guardian: the ${c} can't splat ${petName(V, e.uid)}`;
 		default: return null;
 	}
 }
