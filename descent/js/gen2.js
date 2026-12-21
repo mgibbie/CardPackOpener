@@ -31,12 +31,13 @@
 // gives (engine.js load()). Not yet the game's: the engine still builds levels with gen.js until a rules rev turns this on.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isLedge } from './tiles.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isLedge } from './tiles.js';
 import { reach } from './gen.js';
 import { parse, setting, chanceAt } from './lvl.js';
 import GENERIC from '../levels/generic.js';
 import ROOTS from '../levels/roots.js';
 import CISTERNS from '../levels/cisterns.js';
+import FORGE from '../levels/forge.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
 export const CHUNK_W = 5, CHUNK_H = 3;
@@ -58,16 +59,18 @@ export const FEELINGS = Object.freeze({ dark: 'pitch dark', echoes: 'echoing' })
 export const BACK = 'room2_';
 /** The built-in tile codes. (A file's \? codes add to them; a file may not redefine these.) */
 export const BUILTIN = Object.freeze({ '#': 'rock', '.': 'empty', H: 'ladder', v: 'vine', '=': 'platform', w: 'water', m: 'magma', '^': 'spikes', c: 'crumble', g: 'gold', E: 'empty',
+	// the machines (the engine finds them by their tiles: forge.js, traps.js): F a flame vent in a floor, P a press in a roof, S a slab in a roof
+	F: 'vent', P: 'press', S: 'slab',
 	// marks (empty tiles that say what stands there): D a layer door, K the shop's keeper, G a shop's good, A the altar, V a vault's hoard
 	D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty' });
-const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER };
+const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER, vent: VENT, press: PRESS, slab: SLAB };
 /** What the shop sells, and for how much (gen.js's goods and prices, the same each level deeper). */
 export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 });
 /** Caps when an area's file names none (\-max_<name> n). */
-const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30 };
+const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30, magma: 60, ember: 4 };
 
 /** Each area's template set: the generic file under its own. */
-const FILES = { roots: ROOTS, cisterns: CISTERNS };
+const FILES = { roots: ROOTS, cisterns: CISTERNS, forge: FORGE };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {
@@ -123,8 +126,23 @@ export function checkSet(set) {
 			}
 			for (const c of Object.keys(CHUNKS)) if (back.some((r) => r.includes(c))) out.push(`${at}: no chunks in a back room`);
 		} else if (count(t.rows, 'D')) out.push(`${at}: a D (a door to the back) belongs in a dual template`);
+		magmaProblems(t.rows).forEach((p) => out.push(`${at}: ${p}`));
 		edgeProblems(name, t.rows).forEach((p) => out.push(`${at}: ${p}`));
 	});
+	return out;
+}
+/** A template's magma pools: each held, its floor solid and its rim a tile higher than its top (else the magma's surface
+ *  is level with the rim, and it spills over). */
+export function magmaProblems(rows) {
+	const out = [], at = (x, y) => (rows[y] || '')[x], hard = (c) => c === '#' || c === 'F' || c === 'P' || c === 'S' || c === 'g';
+	for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
+		if (at(x, y) !== 'm' || at(x - 1, y) === 'm') continue;
+		let x1 = x; while (at(x1 + 1, y) === 'm') x1++;
+		if (!hard(at(x - 1, y)) || !hard(at(x1 + 1, y))) out.push(`magma at ${x},${y} is not held at its sides`);
+		for (let i = x; i <= x1; i++) if (!(hard(at(i, y + 1)) || at(i, y + 1) === 'm')) out.push(`magma at ${i},${y} has no floor`);
+		const top = [...Array(x1 - x + 1).keys()].every((k) => at(x + k, y - 1) !== 'm');
+		if (top && !(hard(at(x - 1, y - 1)) && hard(at(x1 + 1, y - 1))) && ![...Array(x1 - x + 1).keys()].every((k) => hard(at(x + k, y - 1)))) out.push(`magma at ${x},${y}: its rim is not a tile above it`);
+	}
 	return out;
 }
 /** A room template's edges: the openings its kind promises (a gap 2 tall on each side; a gap 2 wide in the floor / roof). */
@@ -311,6 +329,21 @@ function build(seed, level, attempt, area, opts) {
 	if (!entrance || !exit) return null;
 	// the door stands on floor with head room (its chunk promises it; the codes around it may not)
 	for (const d of [entrance, exit]) { if (front.get(d.x, d.y - 1) !== EMPTY || (front.get(d.x, d.y + 1) !== ROCK && front.get(d.x, d.y + 1) !== BORDER)) return null; }
+	{   // the magma: cut to what the liquid can hold (\-max_magma, 60; a pool may then start part full)
+		const hotQ = liquids.filter((q) => q.k === 1);
+		if (hotQ.length > cap('magma')) {   // (whole pools, in a random order, while they fit: a pool kept is kept full, so its magma stays put)
+			const at = new Map(hotQ.map((q) => [q.x + ',' + q.y, q])), seen = new Set(), pools = [];
+			for (const q of hotQ) {
+				if (seen.has(q)) continue;
+				const pool = [], todo = [q]; seen.add(q);
+				while (todo.length) { const p = todo.pop(); pool.push(p); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = at.get((p.x + dx) + ',' + (p.y + dy)); if (n && !seen.has(n)) { seen.add(n); todo.push(n); } } }
+				pools.push(pool);
+			}
+			const keep = new Set(); let n = 0;
+			for (const pool of S('gen2-magma:' + level + ':' + attempt).shuffle(pools)) if (n + pool.length <= cap('magma')) { for (const p of pool) keep.add(p); n += pool.length; }
+			const rest = liquids.filter((q) => q.k !== 1 || keep.has(q)); liquids.length = 0; liquids.push(...rest);
+		}
+	}
 	const hot = new Set(liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
 	const far = (a, b, d) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) > d;
 	const kept = (x, y) => { const rm = roomOf(x, y); return !!rm && SPECIAL.includes(rm.kind); };   // (traps keep out of the special rooms)
@@ -420,7 +453,7 @@ function build(seed, level, attempt, area, opts) {
 		for (const c of cells) {   // what lies about, and what lives there (no creature near the entrance)
 			for (const name of ['pot', 'rock', 'skull', 'gold']) if (roll(name, chance(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0, ...(name === 'gold' ? { more: { val: prng.chance(1, 6) ? 800 : 200 } } : {}) }); break; }
 			if (!free(c) || near(c, entrance, 10)) continue;
-			for (const name of ['rat', 'maw']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }
+			for (const name of ['rat', 'maw', 'ember']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }   // (ember: the Forge's living coals)
 		}
 		const roofs = [];   // under roofs with room below: gloomwings roosting, threadlings on their threads
 		for (let y = 2; y < H - 5; y++) for (let x = 3; x < W - 3; x++) {
@@ -432,7 +465,7 @@ function build(seed, level, attempt, area, opts) {
 		}
 		const hung = chance('hung_pot');
 		if (hung) for (let y = 2; y < H - 3; y++) for (let x = 2; x < W - 2; x++) {
-			if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && prng.chance(1, hung)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });
+			if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && !hot.has(x + ',' + (y + 1)) && prng.chance(1, hung)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });   // (not into magma)
 		}
 	}
 	for (const t of things) if (t.k === 'pot') t.more = { ...(t.more || {}), loot: [0, 1, 2, 3][prng.weighted([4, 4, 1, 1])] };

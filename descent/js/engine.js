@@ -47,7 +47,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 12;
+export const RULES_REV = 13;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -56,7 +56,9 @@ export const FEEL_REV = 11;
 /** Rules 12 (stage A4): the Drowned Cisterns are built by gen2 too (descent/levels/cisterns.js); spikes only on flat floor. */
 export const CIST_REV = 12;
 /** Which of gen2's areas this run's rules build with it. */
-const GEN2_AREAS = (rev) => (rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
+/** Rules 13 (stage A4): the Ember Forge by gen2 (descent/levels/forge.js): magma, flame vents and presses from its templates. */
+export const FORGE_REV = 13;
+const GEN2_AREAS = (rev) => (rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
