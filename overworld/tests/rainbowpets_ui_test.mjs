@@ -17,7 +17,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { ROSTER } from '../../rainbowpets/js/pets.js';
 // THE ROSTER GROWS (the maker's second printing joins it batch by batch from rules rev 10: 12, then 17, ...): the counts
 // here follow it. N Pets, 3 finishes each; the Gallery shows each Pet's forms; a pack's dice are aimed at a Pet by its place.
-const N = ROSTER.length, CARDS3 = N * 3, FORMS = ROSTER.reduce((k, p) => k + (p.alt ? 2 : 1), 0), GAL = FORMS + 12;
+const N = ROSTER.length, CARDS3 = N * 4, FORMS = ROSTER.reduce((k, p) => k + (p.alt ? 2 : 1), 0), GAL = FORMS + 12;
 const IDS_SORTED = ROSTER.map((p) => p.id).sort().join();
 const diceFor = (id) => (ROSTER.findIndex((p) => p.id === id) + 0.5) / N;
 import { buildSync } from 'esbuild';
@@ -61,7 +61,7 @@ let apiN = 0;
 const api = async (action, body = {}, token) => (await handler(new Request('http://localhost/api/mp', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '10.5.' + (1 + (apiN >> 8 & 0xff)) + '.' + (1 + (apiN++ & 0xff)), ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify({ action, ...body }) }), { MP_DB })).json();
 const dbRow = (k) => { const r = sqlite.prepare('SELECT value FROM mp_store WHERE key = ?').get(k); return r ? JSON.parse(r.value) : null; };
 /** What an account owns, written as its packs would have (g: cards gained beside the starters). */
-const ownOnAccount = (user, g, more = {}) => { const cur = dbRow('rpcol:' + user); sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('rpcol:' + user, JSON.stringify({ rev: (cur ? cur.rev : 0) + 1, g, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now(), ...more }), Date.now()); };
+const ownOnAccount = (user, g, more = {}) => { const cur = dbRow('rpcol:' + user); sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('rpcol:' + user, JSON.stringify({ rev: (cur ? cur.rev : 0) + 1, fv: 2, g, l: {}, packs: 2, paid: 1, free: true, sold: 0, pend: null, kit: null, at: Date.now(), ...more }), Date.now()); };
 /** The server's dice for the next packs (the page has none: the server rolls). */
 const serverDice = (seq) => { let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; };
 const accounts = {};
@@ -562,8 +562,8 @@ try {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
-		// a painter with a Glossy Narbubble and a Rainbow Palee from packs (every Pet is hers, Plain, as it is everyone's); no team yet
-		ownOnAccount(USER, { 'p11:0': 1, 'p11:1': 1, 'p12:2': 1 });
+		// a painter with a Foil Narbubble and a Polychrome Palee from packs (every Pet is hers, Plain, as it is everyone's); no team yet
+		ownOnAccount(USER, { 'p11:0': 1, 'p11:1': 1, 'p12:3': 1 });
 		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
 		await t.click('.b-teams'); await sleep(400);
@@ -576,11 +576,11 @@ try {
 		// Pets are added in the order pressed
 		const add = await t.page.evaluate(() => { const press = (id) => document.querySelector(`.rp-build-add[data-pet="${id}"]`).click(); const afterLocked = window.__rpets.savedTeams()[0].pets.length, toast = ''; for (const id of ['p10', 'p11', 'p12', 'p1', 'p3', 'p4']) press(id); const full = window.__rpets.savedTeams()[0].pets.join(); press('p5'); return { afterLocked, toast, full, after7: window.__rpets.savedTeams()[0].pets.join(), toast7: document.querySelector('.rp-toast').textContent, pool: [...document.querySelectorAll('.rp-build-add')].map((p) => p.dataset.pet).join(), say: document.querySelector('.rp-build-say').textContent, slots: [...document.querySelectorAll('.rp-build-slot')].map((s) => s.dataset.pet + ':' + s.querySelector('.rp-face').dataset.card.split(':')[1]).join() }; });
 		A(add.afterLocked === 0 && add.full === 'p10,p11,p12,p1,p3,p4' && add.after7 === add.full && /team is full/.test(add.toast7), tag + '6 Pets are added, in the order pressed; a 7th is refused', add);
-		A(add.slots === 'p10:0,p11:1,p12:2,p1:0,p3:0,p4:0' && !/p10|p11|p12/.test(add.pool) && /✓ Ready to play/.test(add.say) && /Sunset, Narbubble/.test(add.say) && /can go to the Canvas/.test(add.say), tag + 'each wears her best finish (Glossy Narbubble, Rainbow Palee); they leave "Your Pets"; the team is ready, and says who can go to the Canvas as she is', add);
+		A(add.slots === 'p10:0,p11:1,p12:3,p1:0,p3:0,p4:0' && !/p10|p11|p12/.test(add.pool) && /✓ Ready to play/.test(add.say) && /Sunset, Narbubble/.test(add.say) && /can go to the Canvas/.test(add.say), tag + 'each wears her best finish (Foil Narbubble, Polychrome Palee); they leave "Your Pets"; the team is ready, and says who can go to the Canvas as she is', add);
 		// moving, the finish, taking out: each is kept at once
 		const mv = await t.page.evaluate(() => { const g = window.__rpets, q = (s) => document.querySelector(s); q('.rp-build-slot[data-pet="p1"] .b-mv-l').click(); const a = g.savedTeams()[0].pets.join(); const firstL = q('.rp-build-slot[data-pet="p10"] .b-mv-l').disabled, lastR = q('.rp-build-slot[data-pet="p4"] .b-mv-r').disabled; const wearBtns = [...document.querySelectorAll('.b-wear')].map((b) => b.closest('.rp-build-slot').dataset.pet).join(); q('.rp-build-slot[data-pet="p11"] .b-wear').click(); const worn = g.wearOf('p11'), face = q('.rp-build-slot[data-pet="p11"] .rp-face').dataset.card, label = q('.rp-build-slot[data-pet="p11"] .b-wear').getAttribute('aria-label'); q('.rp-build-slot[data-pet="p11"] .b-wear').click(); const back = g.wearOf('p11'); q('.rp-build-slot[data-pet="p3"] .b-out').click(); return { a, firstL, lastR, wearBtns, worn, face, label, back, out: g.savedTeams()[0].pets.join(), say: q('.rp-build-say').textContent, inPool: !!q('.rp-build-add[data-pet="p3"]'), mvLabel: q('.rp-build-slot[data-pet="p1"] .b-mv-l').getAttribute('aria-label') }; });
 		A(mv.a === 'p10,p11,p1,p12,p3,p4' && mv.firstL && mv.lastR && mv.mvLabel === 'Move Beeza toward the front', tag + '◀ moves Beeza from Extra 1 onto the Palette (the first cannot go further front, nor the last further back)', mv);
-		A(mv.wearBtns === 'p11,p12' && mv.worn === 0 && mv.face === 'p11:0' && /Narbubble wears Plain/.test(mv.label) && mv.back === 1, tag + 'Narbubble and Palee have 2 finishes each (the Plain everyone has, and the one from a pack): Narbubble\'s button changes the one she wears (Glossy, Plain, Glossy again)', mv);
+		A(mv.wearBtns === 'p11,p12' && mv.worn === 0 && mv.face === 'p11:0' && /Narbubble wears Plain/.test(mv.label) && mv.back === 1, tag + 'Narbubble and Palee have 2 finishes each (the Plain everyone has, and the one from a pack): Narbubble\'s button changes the one she wears (Foil, Plain, Foil again)', mv);
 		A(mv.out === 'p10,p11,p1,p12,p4' && /1 more to pick/.test(mv.say) && mv.inPool, tag + '✕ takes Furball out: she is back among my Pets, and the team says "1 more to pick"', mv);
 		await t.page.evaluate(() => document.querySelector('.rp-build-add[data-pet="p3"]').click());
 		// its name
@@ -595,7 +595,7 @@ try {
 		}
 		await t.click('.b-build-done'); await sleep(300);
 		const list = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-teamcard')]; return { n: c.length, head: c[0].querySelector('.rp-teamcard-head').textContent, faces: [...c[0].querySelectorAll('.rp-face')].map((f) => f.dataset.card).join(), pal: c[0].querySelectorAll('.rp-teamslot.pal').length, hscroll: document.documentElement.scrollWidth > innerWidth + 1 }; });
-		A(list.n === 1 && /Sky high/.test(list.head) && /✓ ready/.test(list.head) && list.faces === 'p10:0,p11:1,p1:0,p12:2,p4:0,p3:0' && list.pal === 3 && !list.hscroll, tag + 'Done: the team is in the list as its 6 cards in their finishes, the 3 of the Palette marked, "ready"', list);
+		A(list.n === 1 && /Sky high/.test(list.head) && /✓ ready/.test(list.head) && list.faces === 'p10:0,p11:1,p1:0,p12:3,p4:0,p3:0' && list.pal === 3 && !list.hscroll, tag + 'Done: the team is in the list as its 6 cards in their finishes, the 3 of the Palette marked, "ready"', list);
 		// a second team that is not whole: 3 Pets (Crinkle among them, who came only from packs before 2026-12-13)
 		await t.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('magepunk_rpets_v1')); s.teams.push({ name: 'Odd ones', pets: ['p3', 'p26', 'p5'] }); localStorage.setItem('magepunk_rpets_v1', JSON.stringify(s)); window.__rpets.teams(); });
 		await sleep(300);
@@ -611,7 +611,7 @@ try {
 		// on the table my Pets wear their finish (mine only)
 		await t.page.evaluate(() => { document.querySelector('.b-team-0').click(); document.querySelector('.b-start').click(); }); await sleep(700);
 		const wear = await t.page.evaluate(() => { const V = window.__rpets.view(), cls = (uid) => { const e = document.querySelector(`.rp-pet[data-uid="${uid}"]`); return e ? [...e.classList].filter((c) => c.startsWith('rp-wear-')).join() : null; }; const mine = Object.values(V.pets).filter((p) => p.owner === 'a'), theirs = Object.values(V.pets).filter((p) => p.owner !== 'a'); return { narb: cls(mine.find((p) => p.id === 'p11').uid), sunset: cls(mine.find((p) => p.id === 'p10').uid), theirs: theirs.map((p) => cls(p.uid)).filter(Boolean).join(''), team: V.players[0].palette.flat().concat(V.players[0].extra).map((u) => V.pets[u].id).join() }; });
-		A(wear.team === 'p10,p11,p1,p12,p4,p3' && wear.narb === 'rp-wear-1' && wear.sunset === '' && wear.theirs === '', tag + 'the match starts with that team in its order; my Glossy Narbubble shines on the table, a Plain Pet and my Rival\'s Pets do not', wear);
+		A(wear.team === 'p10,p11,p1,p12,p4,p3' && wear.narb === 'rp-wear-1' && wear.sunset === '' && wear.theirs === '', tag + 'the match starts with that team in its order; my Foil Narbubble shines on the table, a Plain Pet and my Rival\'s Pets do not', wear);
 		// dropping a team asks first
 		await t.page.evaluate(() => window.__rpets.teams()); await sleep(300);
 		await t.click('.b-team-drop-2'); await sleep(200);
@@ -633,9 +633,9 @@ try {
 		const t = await open(phone ? { width: w, height: hh, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { width: w, height: hh, deviceScaleFactor: 1 }, { user: USER });
 		await t.ready(); await sleep(300);
 		const tag = `${w} x ${hh}: `;
-		// a painter some packs in: 3 Plain + 1 Glossy Narbubble, a Rainbow Palee, 3 Glossy Cosmo, 3 Plain Sunset, a Glossy Mia
+		// a painter some packs in: 3 Plain + 1 Foil Narbubble, a Polychrome Palee, 3 Foil Cosmo, 3 Plain Sunset, a Foil Mia
 		// (of each Pet 1 Plain card is everyone's from the start: the book holds what the packs added)
-		ownOnAccount(USER, { 'p11:0': 2, 'p11:1': 1, 'p12:2': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 });
+		ownOnAccount(USER, { 'p11:0': 2, 'p11:1': 1, 'p12:3': 1, 'p10:0': 2, 'p13:1': 3, 'p4:1': 1 });
 		await t.page.evaluate(async () => { localStorage.removeItem('magepunk_stars_v1'); localStorage.removeItem('magepunk_rpets_v1'); await window.__rpets.syncCollection(true); window.__rpets.menu(); });
 		await sleep(200);
 		A(await t.page.evaluate((want) => new RegExp(want).test(document.querySelector('.b-collection').textContent) && /every card/.test(document.querySelector('.b-gallery').textContent), `${N + 4} of ${CARDS3} cards`), tag + 'the menu has Collection (how far it is) and Gallery');
@@ -645,7 +645,7 @@ try {
 			return { n: tiles.length, missing: tiles.filter((x) => x.classList.contains('is-missing')).map((x) => [x.dataset.pet, x.querySelector('.rp-coltile-name').textContent, x.getAttribute('aria-label')]), head: document.querySelector('.rp-colhead').textContent, bar: document.querySelector('.rp-colbar').getAttribute('aria-label'), p11: pips('p11'), p12: pips('p12'), p13: pips('p13'), p1: pips('p1'), faces: { p11: T('p11').querySelector('.rp-face').dataset.card, p12: T('p12').querySelector('.rp-face').dataset.card, p1: T('p1').querySelector('.rp-face').dataset.card }, fuse: tiles.filter((x) => x.querySelector('.rp-badge')).map((x) => x.dataset.pet).sort().join(), label: T('p11').getAttribute('aria-label'), perRow: tiles.filter((x) => x.offsetTop === tiles[0].offsetTop).length, hscroll: document.documentElement.scrollWidth > innerWidth + 1, w: Math.round(tiles[0].getBoundingClientRect().width) };
 		});
 		A(col.n === N && col.missing.length === 0 && new RegExp(`${N} of ${N} Pets · ${N + 4} of ${CARDS3} cards · ${N + 10} cards in all`).test(col.head) && col.bar === `${N + 4} of ${CARDS3} cards`, tag + `the Collection: all ${N} Pets are hers, none a grey shape (3 were before 2026-12-13); ${N + 4} of ${CARDS3} cards, ${N + 10} cards in all`, col);
-		A(col.p11 === '×3|×1|' && col.p12 === '×1||×1' && col.p13 === '×1|×3|' && col.p1 === '×1||' && col.faces.p11 === 'p11:1' && col.faces.p12 === 'p12:2' && col.faces.p1 === 'p1:0' && col.label === 'Narbubble: 3 Plain, 1 Glossy' && col.fuse === 'p10,p11,p13', tag + 'each Pet shows its best finish and how many of each it has; the ones with 3 of a card say "fuse!"', col);
+		A(col.p11 === '×3|×1||' && col.p12 === '×1|||×1' && col.p13 === '×1|×3||' && col.p1 === '×1|||' && col.faces.p11 === 'p11:1' && col.faces.p12 === 'p12:3' && col.faces.p1 === 'p1:0' && col.label === 'Narbubble: 3 Plain, 1 Foil' && col.fuse === 'p10,p11,p13', tag + 'each Pet shows its best finish and how many of each it has; the ones with 3 of a card say "fuse!"', col);
 		A(col.perRow === (phone ? 3 : 6) && !col.hscroll && col.w >= (phone ? 96 : 130), tag + (phone ? '3 across on a phone' : '6 across on a desktop') + ', no sideways scroll', col);
 		const tabs = await t.page.evaluate(() => { const n = () => document.querySelectorAll('.rp-coltile').length; document.querySelector('.b-col-mine').click(); const mine = n(); document.querySelector('.b-col-missing').click(); const miss = n(); const pressed = document.querySelector('.b-col-missing').getAttribute('aria-pressed'); const dlg = !!document.querySelector('.rp-detail-bg'); const toast = null; document.querySelector('.b-col-all').click(); return { mine, miss, pressed, dlg, toast: toast && toast.textContent, all: n() }; });
 		A(tabs.mine === N && tabs.miss === 0 && tabs.pressed === 'true' && !tabs.dlg && tabs.all === N, tag + `Mine shows all ${N}; Not yet is empty`, tabs);
@@ -654,7 +654,7 @@ try {
 		const det = () => t.page.evaluate(() => { const m = document.querySelector('.rp-detail'); if (!m) return null; const rows = [...m.querySelectorAll('.rp-finrow')], r = m.getBoundingClientRect(); return { role: m.getAttribute('role'), label: m.getAttribute('aria-label'), h3: m.querySelector('h3').textContent, face: m.querySelector('.rp-face').dataset.card, bg: m.querySelector('.rp-face').style.backgroundImage, born: m.querySelector('.rp-face').classList.contains('is-born'), words: m.querySelector('.rp-detail-words').textContent, rows: rows.map((x) => x.textContent.replace(/\s+/g, ' ').trim()), sell: [...m.querySelectorAll('.b-sell')].map((b) => b.textContent), fuse: [...m.querySelectorAll('.b-fuse')].map((b) => b.textContent), disabled: [...m.querySelectorAll('.rp-finpick')].map((b) => b.disabled), ask: (m.querySelector('.rp-detail-ask') || {}).textContent || null, flip: (m.querySelector('.b-flip') || {}).textContent || null, inWin: r.left >= 0 && r.right <= innerWidth + 1, counts: window.__rpets.col().counts, stars: window.__rpets.wallet(), shownStars: document.getElementById('rp-stars').textContent }; });
 		const d0 = await det();
 		A(d0 && d0.role === 'dialog' && d0.label === 'Narbubble: your cards' && d0.h3 === 'Narbubble' && d0.face === 'p11:1' && /by Hailey/.test(d0.words) && /Electric Force Field/.test(d0.words) && /yellow \+.*blue = Green/.test(d0.words) && d0.inWin, tag + 'Narbubble opens her card: big, in her best finish, with who drew her, her blend and her powers', d0);
-		A(d0.sell.join() === 'Sell 1 · 3 ★' && d0.fuse.join() === 'Fuse 3 → Glossy' && /Glossy\s*×1\s*2 more to fuse/.test(d0.rows[1]) && /Rainbow\s*none yet/.test(d0.rows[2]) && d0.disabled.join() === 'false,false,true', tag + '3 Plain: one can be sold, or the 3 fused; 1 Glossy: nothing to sell, 2 more to fuse; no Rainbow yet', d0);
+		A(d0.sell.join() === 'Sell 1 · 3 ★' && d0.fuse.join() === 'Fuse 3 → Foil' && /Foil\s*×1\s*2 more to fuse/.test(d0.rows[1]) && /Holo\s*none yet/.test(d0.rows[2]) && /Polychrome\s*none yet/.test(d0.rows[3]) && d0.disabled.join() === 'false,false,true,true', tag + '3 Plain: one can be sold, or the 3 fused; 1 Foil: nothing to sell, 2 more to fuse; no Holo or Polychrome yet', d0);
 		// a sale is asked about, every time
 		await t.click('.b-sell-0'); await sleep(200);
 		const a1 = await det();
@@ -676,19 +676,19 @@ try {
 		const fl = await det();
 		A(/Bubbleshield/.test(fl.h3) && /p11_2\.webp/.test(fl.bg) && /Show Narbubble/.test(fl.flip), tag + '"Turn over" shows her second form, Bubbleshield', fl);
 		await t.click('.b-detail-done'); await sleep(200);
-		A(await t.page.evaluate(() => !document.querySelector('.rp-detail-bg') && [...document.querySelector('.rp-coltile[data-pet="p11"]').querySelectorAll('.rp-pip')].map((x) => x.textContent).join('|') === '×1|×1|' && !document.querySelector('.rp-coltile[data-pet="p11"] .rp-badge')), tag + 'Done: the Collection shows what is left of her (and no more "fuse!")');
-		// fusing: 3 Glossy Cosmo into 1 Rainbow
+		A(await t.page.evaluate(() => !document.querySelector('.rp-detail-bg') && [...document.querySelector('.rp-coltile[data-pet="p11"]').querySelectorAll('.rp-pip')].map((x) => x.textContent).join('|') === '×1|×1||' && !document.querySelector('.rp-coltile[data-pet="p11"] .rp-badge')), tag + 'Done: the Collection shows what is left of her (and no more "fuse!")');
+		// fusing: 3 Foil Cosmo into 1 Holo
 		await t.page.evaluate(() => { window.__rpets.ink.splats = 0; });
 		await t.click('.rp-coltile[data-pet="p13"]'); await sleep(300);
 		await t.click('.b-fuse-1'); await sleep(200);
 		const f1 = await det();
-		A(/Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo\? The 3 are used up\./.test(f1.ask) && f1.counts['p13:1'] === 3, tag + 'Fuse asks first: "Fuse 3 Glossy Cosmo into 1 Rainbow Cosmo? The 3 are used up."', f1);
+		A(/Fuse 3 Foil Cosmo into 1 Holo Cosmo\? The 3 are used up\./.test(f1.ask) && f1.counts['p13:1'] === 3, tag + 'Fuse asks first: "Fuse 3 Foil Cosmo into 1 Holo Cosmo? The 3 are used up."', f1);
 		await t.click('.b-ask-yes');
 		await waitFor(() => t.page.evaluate(() => window.__rpets.col().counts['p13:2'] === 1 && !!document.querySelector('.rp-detail .rp-face.is-born, .rp-detail .rp-face[data-card="p13:2"]')), 6000); await sleep(150);
 		const f2 = await det();
-		A(!f2.counts['p13:1'] && f2.counts['p13:2'] === 1 && f2.face === 'p13:2' && f2.stars === 6 && /Rainbow\s*×1/.test(f2.rows[2]) && await t.page.evaluate(() => window.__rpets.ink.splats >= 3 && window.__rpets.col().pets.includes('p13')), tag + 'fused: 1 Rainbow Cosmo, shown at once with paint; no Glossy left; Cosmo is still mine; it cost no stars', f2);
+		A(!f2.counts['p13:1'] && f2.counts['p13:2'] === 1 && f2.face === 'p13:2' && f2.stars === 6 && /Holo\s*×1/.test(f2.rows[2]) && await t.page.evaluate(() => window.__rpets.ink.splats >= 3 && window.__rpets.col().pets.includes('p13')), tag + 'fused: 1 Holo Cosmo, shown at once with paint; no Foil left; Cosmo is still mine; it cost no stars', f2);
 		await t.click('.b-detail-done'); await sleep(200);
-		A(await t.page.evaluate((want) => new RegExp(want).test(document.querySelector('.rp-colhead').textContent), `${N} of ${N} Pets · ${N + 4} of ${CARDS3} cards · ${N + 6} cards in all`), tag + `the tally follows: still ${N + 4} of ${CARDS3} cards (a Glossy Cosmo became a Rainbow one), ${N + 6} cards in all (2 sold, 3 fused into 1)`);
+		A(await t.page.evaluate((want) => new RegExp(want).test(document.querySelector('.rp-colhead').textContent), `${N} of ${N} Pets · ${N + 4} of ${CARDS3} cards · ${N + 6} cards in all`), tag + `the tally follows: still ${N + 4} of ${CARDS3} cards (a Foil Cosmo became a Holo one), ${N + 6} cards in all (2 sold, 3 fused into 1)`);
 		// THE GALLERY: everything, big, whether owned or not
 		await t.click('.b-back'); await sleep(200); await t.click('.b-gallery'); await sleep(600);
 		const gal = await t.page.evaluate(async () => {
@@ -791,24 +791,24 @@ try {
 		await t.click('.b-back'); await sleep(300); await t.click('.b-packs'); await sleep(400);
 		const scr = await t.page.evaluate(() => { const p = document.querySelector('.rp-pack'), r = p.getBoundingClientRect(), b = document.querySelector('.b-pack-open'); return { pack: r.width > 100 && r.top >= 0 && r.bottom <= innerHeight, name: p.textContent.replace(/\s+/g, ' '), label: p.getAttribute('aria-label'), btn: b.textContent, disabled: b.disabled, info: document.querySelector('.rp-packinfo').textContent, hscroll: document.documentElement.scrollWidth > innerWidth + 1, btnIn: b.getBoundingClientRect().bottom <= innerHeight + 1 }; });
 		A(scr.pack && /Rainbow\s*Pets/.test(scr.name) && /3 cards/.test(scr.name) && /pack of 3/.test(scr.label) && scr.btn === 'Open your free pack' && !scr.disabled && /Every Pet is yours to play already/.test(scr.info) && new RegExp(`${N} of ${CARDS3} cards`).test(scr.info) && !/first card/.test(scr.info) && !scr.hscroll && scr.btnIn, tag + 'the Packs screen: a pack of 3 cards on screen, what it holds, and "Open your free pack"', scr);
-		// the free pack: Narbubble in Glossy, Mia in Glossy, Narbubble in Rainbow
+		// the free pack: Narbubble in Foil, Mia in Foil, Narbubble in Polychrome
 		serverDice([diceFor('p11'), 0.9, diceFor('p4'), 0.85, diceFor('p11'), 0.99]);   // (the SERVER rolls the pack: these are its dice, aimed at Narbubble, Mia, Narbubble)
 		await t.page.evaluate(() => { window.__rpets.ink.splats = 0; });
 		await t.click('.b-pack-open');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard').length === 3), 5000), tag + 'the pack is opened: it bursts, and 3 cards lie face down');
 		const down = await t.page.evaluate(() => { const g = window.__rpets.col(), c = [...document.querySelectorAll('.rp-packcard')]; return { up: c.filter((x) => x.classList.contains('is-up')).length, labels: c.map((x) => x.getAttribute('aria-label')), names: c.map((x) => getComputedStyle(x.querySelector('.rp-packcard-name')).visibility), backs: c.every((x) => /colors\/back\.webp/.test(x.querySelector('.rp-packcard-back').style.backgroundImage)), counts: g.counts, free: g.free, opened: g.opened, stars: window.__rpets.wallet(), splats: window.__rpets.ink.splats, inRow: new Set(c.map((x) => x.offsetTop)).size === 1, inWin: c.every((x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; }) }; });
 		A(down.up === 0 && down.labels.every((x) => /face down/.test(x)) && down.names.every((x) => x === 'hidden') && down.backs && down.inRow && down.inWin, tag + 'none is turned yet: each shows the back of a card and says nothing of what it is; the 3 are a row on the screen', down);
-		A(down.counts['p11:1'] === 1 && down.counts['p4:1'] === 1 && down.counts['p11:2'] === 1 && !down.free && down.opened === 1 && down.stars === 0 && down.splats >= 6, tag + 'the cards are already mine (the server put them on my account before they are shown), the free pack is taken, and it cost no stars', down);
-		{ const acct = dbRow('rpcol:' + USER); A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:2'] === 1 && acct.free === true && acct.packs === 1 && acct.paid === 0, tag + 'the ACCOUNT holds them: the server rolled the pack and wrote it', acct && acct.g); }
+		A(down.counts['p11:1'] === 1 && down.counts['p4:1'] === 1 && down.counts['p11:3'] === 1 && !down.free && down.opened === 1 && down.stars === 0 && down.splats >= 6, tag + 'the cards are already mine (the server put them on my account before they are shown), the free pack is taken, and it cost no stars', down);
+		{ const acct = dbRow('rpcol:' + USER); A(acct && acct.g['p11:1'] === 1 && acct.g['p4:1'] === 1 && acct.g['p11:3'] === 1 && acct.fv === 2 && acct.free === true && acct.packs === 1 && acct.paid === 0, tag + 'the ACCOUNT holds them: the server rolled the pack and wrote it', acct && acct.g); }
 		// one is turned over by hand
 		await t.click('.rp-packcard[data-i="0"]'); await sleep(250);
 		const up1 = await t.page.evaluate(() => { const c = document.querySelector('.rp-packcard[data-i="0"]'), f = c.querySelector('.rp-face'); return { up: c.classList.contains('is-up') && c.classList.contains('f1'), label: c.getAttribute('aria-label'), name: c.querySelector('.rp-packcard-name').textContent, shown: getComputedStyle(c.querySelector('.rp-packcard-name')).visibility, face: f.dataset.card, fin: f.classList.contains('rp-fin-1'), art: /pets\/p11\.webp/.test(f.style.backgroundImage), badge: (c.querySelector('.rp-badge') || {}).textContent, said: document.getElementById('rp-live') && document.getElementById('rp-live').textContent, sounds: window.__rpets.sounds().slice(-3).map((x) => x[0]), others: document.querySelectorAll('.rp-packcard.is-up').length }; });
-		A(up1.up && up1.label === 'Narbubble, Glossy, a new finish' && /Narbubble/.test(up1.name) && /Glossy/.test(up1.name) && up1.shown === 'visible' && up1.face === 'p11:1' && up1.fin && up1.art && up1.badge === 'new finish' && up1.others === 1, tag + 'a card turned over: Narbubble, Glossy, the maker\'s card with a band of light, marked as a new finish (never "NEW PET": she was mine already; the other 2 stay down)', up1);
-		A(up1.sounds.includes('pop') && up1.sounds.includes('sparkle'), tag + 'it pops, and a Glossy sparkles', up1.sounds);
+		A(up1.up && up1.label === 'Narbubble, Foil, a new finish' && /Narbubble/.test(up1.name) && /Foil/.test(up1.name) && up1.shown === 'visible' && up1.face === 'p11:1' && up1.fin && up1.art && up1.badge === 'new finish' && up1.others === 1, tag + 'a card turned over: Narbubble, Foil, the maker\'s card in its foil, marked as a new finish (never "NEW PET": she was mine already; the other 2 stay down)', up1);
+		A(up1.sounds.includes('pop') && up1.sounds.includes('sparkle'), tag + 'it pops, and a Foil sparkles', up1.sounds);
 		await t.click('.b-pack-all');
 		A(await waitFor(() => t.page.evaluate(() => document.querySelectorAll('.rp-packcard.is-up').length === 3 && !!document.querySelector('.b-pack-done')), 6000), tag + '"Turn them all over" turns the rest, and then offers Done');
-		const all = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-packcard')]; return { labels: c.map((x) => x.getAttribute('aria-label')), rainbow: c[2].classList.contains('f2') && c[2].querySelector('.rp-face').classList.contains('rp-fin-2'), badges: c.map((x) => (x.querySelector('.rp-badge') || {}).textContent || ''), again: document.querySelector('.b-pack-open').disabled, info: document.querySelector('.rp-packinfo').textContent, splats: window.__rpets.ink.splats }; });
-		A(all.labels[1] === 'Mia, Glossy, a new finish' && all.labels[2] === 'Narbubble, Rainbow, a new finish' && all.rainbow && all.badges.join('|') === 'new finish|new finish|new finish' && all.splats >= 12, tag + 'a Glossy Mia and a Rainbow Narbubble (paint flies for it) are marked as new finishes', all);
+		const all = await t.page.evaluate(() => { const c = [...document.querySelectorAll('.rp-packcard')]; return { labels: c.map((x) => x.getAttribute('aria-label')), rainbow: c[2].classList.contains('f3') && c[2].querySelector('.rp-face').classList.contains('rp-fin-3'), badges: c.map((x) => (x.querySelector('.rp-badge') || {}).textContent || ''), again: document.querySelector('.b-pack-open').disabled, info: document.querySelector('.rp-packinfo').textContent, splats: window.__rpets.ink.splats }; });
+		A(all.labels[1] === 'Mia, Foil, a new finish' && all.labels[2] === 'Narbubble, Polychrome, a new finish' && all.rainbow && all.badges.join('|') === 'new finish|new finish|new finish' && all.splats >= 12, tag + 'a Foil Mia and a Polychrome Narbubble (paint flies for it) are marked as new finishes', all);
 		A(all.again && new RegExp(`${N + 3} of ${CARDS3} cards · 0 ★ left`).test(all.info) && !new RegExp(`of ${N} Pets`).test(all.info), tag + `with no stars "Open another" is not offered; the collection has grown from ${N} to ${N + 3} of ${CARDS3} cards`, all);
 		// stars buy the next one; too few do not
 		await giveStars(t, 150);

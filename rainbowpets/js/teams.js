@@ -37,4 +37,7 @@ export function move(t, id, dir) {
 export const wearOf = (wear, id, finishes) => (finishes.includes(wear && wear[id]) ? wear[id] : finishes.length ? finishes[finishes.length - 1] : 0);
 /** The next finish to wear, going round the ones owned. */
 export const nextWear = (cur, finishes) => (finishes.length ? finishes[(finishes.indexOf(cur) + 1) % finishes.length] : 0);
-export function cleanWear(w) { const out = {}; if (w && typeof w === 'object') for (const [id, f] of Object.entries(w)) if (/^p\d{1,3}$/.test(id) && [0, 1, 2].includes(f)) out[id] = f; return out; }
+/** The finishes worn, made safe. fv: the finish format they were written in (collection.js FINISH_V, 2: Plain, Foil, Holo,
+ *  Polychrome); written before it (no fv: Plain, Glossy, Rainbow), a Rainbow (2) worn is a Polychrome (3). */
+// (no default: a map with no fv IS an old one; the page's own, already read in the 4 finishes, passes 2)
+export function cleanWear(w, fv) { const out = {}; if (w && typeof w === 'object') for (const [id, f0] of Object.entries(w)) { const f = !(fv >= 2) && f0 === 2 ? 3 : f0; if (/^p\d{1,3}$/.test(id) && [0, 1, 2, 3].includes(f)) out[id] = f; } return out; }

@@ -68,7 +68,7 @@ try {
 	dice(NEWPACK);
 	const f1 = await api('rpcol-open', { free: true }, tok.colann);
 	A(f1.status === 200 && f1.cards.length === 3 && f1.cards.every((c) => C.owns(f1.col, c.id)) && !C.freePack(f1.col) && C.packsOpened(f1.col) === 1 && f1.col.paid === 0 && f1.stars === 0 && total(f1.col) === BASE + 3, 'the free pack: the server rolls 3 cards, puts them in the book, and takes no stars', f1.cards);
-	A(f1.cards[0].f === 1 && f1.cards[1].f === 1 && f1.cards[2].f === 2 && C.ownedPets(f1.col).length === BASE, 'its cards are the dice of the server, not of the page (Glossy, Glossy, Rainbow): finishes of Pets she could already play', f1.cards);
+	A(f1.cards[0].f === 1 && f1.cards[1].f === 1 && f1.cards[2].f === 3 && C.ownedPets(f1.col).length === BASE, 'its cards are the dice of the server, not of the page (Foil, Foil, Polychrome): finishes of Pets she could already play', f1.cards);
 	const f2 = await api('rpcol-open', { free: true }, tok.colann);
 	A(f2.status === 400 && /already/.test(f2.error) && total(row('rpcol:colann')) === BASE + 3, 'the free pack is not opened twice', f2);
 

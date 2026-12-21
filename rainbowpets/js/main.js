@@ -22,6 +22,7 @@ import { sound } from '../../micatro/js/ui/sound.js';
 import { paintSfx, paintLog } from './paintsfx.js';
 import * as LEARN from './learn.js';
 import * as COL from './collection.js';
+import * as EDITIONS from './editions.js';
 import * as TEAMS from './teams.js';
 import { loadFont } from '../../micatro/js/ui/assets.js';
 
@@ -566,7 +567,7 @@ function howTo(back = menu) {
 		<h3>Throwing</h3><ul><li>A Pet with a throwable swatch (a Color Card on it) can throw the top one at another Pet. From your Palette it can only reach the Canvas or your own Palette; from the Canvas, any Pet.</li><li>A Pet on the Canvas whose blend changes moves to its new color's spot, or back to its Palette.</li><li>A <b>Newspaper</b> 📰 blocks a Pet's throw at any Pet, on anyone's turn (never a painter painting a Pet). Every throw takes 4 seconds on the table, whoever holds a Newspaper: that is the time there is to play one. Then the throw lands. A color thrown by a Pet's power takes its 4 seconds too, and can be stopped the same way.</li></ul>
 		<h3>Pet Powers (the full game)</h3><p>Turn on the <b>Pet Powers</b> option. A power works while its Pet is the <b>blend</b> on its banner: both swatches, exactly (Saffron needs one orange and one yellow; no banner: always). <b>Quick</b> ⚡ powers go off once, when the Pet becomes that blend; <b>Constant</b> ones last while it is; <b>If/Then</b> ones act each time their cause happens. A power that asks something asks its painter. Some Pets <b>transform</b> into their other side (the cards on them are scrapped). V reads a Pet's powers.</p>
 		<h3>Help on the table</h3><ul><li>Pick a card: each ringed swatch shows what its Pet would become: ✓ a Canvas color, 💥 a wipe-out.</li><li>A Pet with a ➜ can move to the Canvas now; pick it and its spot glows (Move here).</li><li>The tag on a Pet on the Canvas says whose it is; each painter's name is in their color.</li><li>The Blend guide (beside the table) shows the blends that reach the Canvas and the clashes.</li></ul>
-		<h3>Packs and your Pets</h3><ul><li>Your cards are kept on your <b>account</b>: sign in (the top bar) to open packs, and they are yours on every device.</li><li><b>Every Pet is yours from the start</b>, signed in or not: any of them can join your team. You also get <b>1 free pack</b>.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. Packs are for <b>finishes</b> and extra copies: they never unlock a Pet.</li><li>A card comes <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches, <b>signed in</b>: the server checks the match and pays your account. A guest plays for fun.</li></ul>
+		<h3>Packs and your Pets</h3><ul><li>Your cards are kept on your <b>account</b>: sign in (the top bar) to open packs, and they are yours on every device.</li><li><b>Every Pet is yours from the start</b>, signed in or not: any of them can join your team. You also get <b>1 free pack</b>.</li><li>A <b>pack</b> costs ${COL.PACK_COST} stars and holds ${COL.PACK_SIZE} cards. Packs are for <b>finishes</b> and extra copies: they never unlock a Pet.</li><li>A card comes <b>Plain</b>, <b>Foil</b>, <b>Holo</b> or (rarely) <b>Polychrome</b>. That is only how it looks: it plays the same.</li><li>In your <b>Collection</b>, an extra copy of a card can be sold for stars (the last copy is kept), and ${COL.FUSE} copies fuse into the next finish. The <b>Gallery</b> shows every card big, with who drew it.</li><li>In <b>Teams</b> you build and name up to ${TEAMS.MAX_TEAMS} teams of 6 Pets, and choose the finish each Pet wears. A saved team is picked in one press when a match starts.</li><li>Stars are won by winning matches, <b>signed in</b>: the server checks the match and pays your account. A guest plays for fun.</li></ul>
 		<h3>Controls</h3><p>Tap or click. Keyboard: arrows move, Z picks, X steps back, C passes, V reads a Pet, Enter is the menu. A controller works the same way.</p>
 		<p class="muted">Where the rulebook is silent this game chooses: colors next to each other on the wheel (or with white or black) make no Canvas color; a full Palette is covered from the left; the deck is 4 of each rainbow color, 2 white, 2 black, 2 Newspapers; when every deck is empty the match ends after 10 more rounds (most Pets on the Canvas wins). A power's banner and type are the printed card's where the card is made; for the others this game assumes them (shown on each power).</p>`);
 	screen('How to Play', [d, btn('Back', 'grey b-back', back)]);
@@ -655,13 +656,14 @@ async function syncCollection(force = false) {
 }
 /** The saved teams and finishes worn, sent to the account (soon; a burst of changes is one sending). A guest's stay here. */
 let kitT = null;
-const pushKit = () => { if (!signedIn()) return; clearTimeout(kitT); kitT = setTimeout(async () => { const at = SV.kitAt(); if (!at) return; const r = await acctCall('rpcol-kit', { kit: { teams: teamsNow(), wear: TEAMS.cleanWear(SV.wear()), at } }); if (r.kit && r.kit.at > SV.kitAt()) SV.setKit(r.kit); }, 400); };
+const pushKit = () => { if (!signedIn()) return; clearTimeout(kitT); kitT = setTimeout(async () => { const at = SV.kitAt(); if (!at) return; const r = await acctCall('rpcol-kit', { kit: { teams: teamsNow(), wear: TEAMS.cleanWear(SV.wear(), COL.FINISH_V), fv: COL.FINISH_V, at } }); if (r.kit && r.kit.at > SV.kitAt()) SV.setKit(r.kit); }, 400); };
 const packMs = (ms) => Math.round(ms * (window.__rpPackSpeed == null ? 1 : window.__rpPackSpeed));   // (the tests hurry it)
 /** A card of the collection, drawn: the maker's card in its finish. o.n: how many are owned; o.form: 1 its second form. */
 function cardFace(id, f, o = {}) {
 	const p = R.petById(id), d = o.form && p.alt ? p.alt : p, url = cardUrl(id, o.form ? 1 : 0);
 	const el = h('div', 'rp-face rp-fin-' + f, url ? '' : petPic(id, p.n, o.form ? 1 : 0, R.mix(d.c[0], d.c[1]).hex));
 	if (url) el.style.backgroundImage = `url("${url}")`;
+	if (url && f) EDITIONS.attach(el, url, f);   // (Foil, Holo, Polychrome: Micatro's shaders over the card)
 	el.dataset.card = COL.keyOf(id, f); el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${d.name}, ${COL.FINISHES[f]}`);
 	return el;
 }
@@ -679,7 +681,7 @@ function packsScreen(back = menu) {
 		const pack = h('div', 'rp-pack', `<span class="rp-pack-top"></span><span class="rp-pack-name"><span class="r1">Rain</span><span class="r2">bow</span><br><span class="r4">P</span><span class="r5">e</span><span class="r6">ts</span></span><span class="rp-pack-say">${COL.PACK_SIZE} cards</span><span class="rp-pack-bot"></span>`);
 		pack.setAttribute('role', 'img'); pack.setAttribute('aria-label', 'A pack of ' + COL.PACK_SIZE + ' Rainbow Pets cards');
 		stage.appendChild(pack);
-		info.innerHTML = `A pack holds <b>${COL.PACK_SIZE} cards</b>. Each is a Pet, <b>Plain</b>, <b>Glossy</b> or (rarely) <b>Rainbow</b>. Every Pet is yours to play already: a pack is for its finishes.<br><span class="muted">You own ${pr.cards} of ${pr.ofCards} cards · ${COL.packsOpened(L)} packs opened</span>`;
+		info.innerHTML = `A pack holds <b>${COL.PACK_SIZE} cards</b>. Each is a Pet, <b>Plain</b>, <b>Foil</b>, <b>Holo</b> or (rarely) <b>Polychrome</b>. Every Pet is yours to play already: a pack is for its finishes.<br><span class="muted">You own ${pr.cards} of ${pr.ofCards} cards · ${COL.packsOpened(L)} packs opened</span>`;
 		row.innerHTML = '';
 		const ob = btn(free ? 'Open your free pack' : `Open a pack · ${COL.PACK_COST} ★`, 'green b-pack-open', () => open());
 		if (!signedIn()) { ob.disabled = true; ob.title = 'Sign in first'; }
@@ -735,8 +737,9 @@ function packsScreen(back = menu) {
 					speak(b.getAttribute('aria-label'));
 					const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
 					psfx('pop'); sound.play('cardSlide1');
-					if (c.f === 1) { psfx('sparkle'); inkBurst(x, y, '#ffffff', { n: 16, power: 0.8, up: 0.6 }); }
-					if (c.f === 2) { psfx('sparkle', { pitch: 1.3 }); psfx('splat', { c: 'P' }); R.WHEEL.forEach((col, j) => inkSplat(x + Math.cos(j) * r.width * 0.7, y + Math.sin(j) * r.height * 0.5, CH[col], r.width * 0.5, { drops: 12, power: 1.4 })); }
+					if (c.f === 1) { psfx('sparkle'); inkBurst(x, y, '#dfe9ff', { n: 16, power: 0.8, up: 0.6 }); }   // (Foil: a cold sparkle)
+					if (c.f === 2) { psfx('sparkle', { pitch: 1.15 }); inkBurst(x, y, '#ff8fb0', { n: 20, power: 1, up: 0.7 }); inkBurst(x, y, '#8cc4ff', { n: 14, power: 0.9, up: 0.6 }); }   // (Holo: red and blue)
+					if (c.f === 3) { psfx('sparkle', { pitch: 1.3 }); psfx('splat', { c: 'P' }); R.WHEEL.forEach((col, j) => inkSplat(x + Math.cos(j) * r.width * 0.7, y + Math.sin(j) * r.height * 0.5, CH[col], r.width * 0.5, { drops: 12, power: 1.4 })); }
 					else if (news[i] === 'new') inkSplat(x, y, R.mix(p.c[0], p.c[1]).hex || '#ffd23f', r.width * 0.8, { drops: 14 });
 					if (turned === cards.length) setTimeout(done, packMs(500));
 				});
@@ -781,17 +784,17 @@ function collectionScreen(back = menu) {
 			if ((show === 'mine' && !have) || (show === 'missing' && have)) continue;
 			const b = h('button', 'rp-coltile rp-nav' + (have ? '' : ' is-missing')); b.type = 'button'; b.dataset.pet = p.id;
 			b.appendChild(cardFace(p.id, have ? fins[fins.length - 1] : 0));
-			const pips = h('span', 'rp-pips'); for (const f of [0, 1, 2]) { const k = n[COL.keyOf(p.id, f)] || 0; pips.appendChild(h('span', 'rp-pip f' + f + (k ? ' on' : ''), k ? '×' + k : '')); }
+			const pips = h('span', 'rp-pips'); for (const f of COL.FIN_IDS) { const k = n[COL.keyOf(p.id, f)] || 0; pips.appendChild(h('span', 'rp-pip f' + f + (k ? ' on' : ''), k ? '×' + k : '')); }
 			b.append(h('span', 'rp-coltile-name', esc(have ? p.name : '???')), pips);
-			if (have && [0, 1].some((f) => COL.canFuse(L, p.id, f))) b.appendChild(h('i', 'rp-badge', 'fuse!'));
-			b.setAttribute('aria-label', have ? `${p.name}: ${[0, 1, 2].filter((f) => n[COL.keyOf(p.id, f)]).map((f) => n[COL.keyOf(p.id, f)] + ' ' + COL.FINISHES[f]).join(', ')}` : 'A Pet you do not own yet: it comes in packs');
+			if (have && COL.FIN_IDS.some((f) => COL.canFuse(L, p.id, f))) b.appendChild(h('i', 'rp-badge', 'fuse!'));
+			b.setAttribute('aria-label', have ? `${p.name}: ${COL.FIN_IDS.filter((f) => n[COL.keyOf(p.id, f)]).map((f) => n[COL.keyOf(p.id, f)] + ' ' + COL.FINISHES[f]).join(', ')}` : 'A Pet you do not own yet: it comes in packs');
 			b.addEventListener('click', () => { sound.play('button'); if (have) cardDetail(p.id, draw); else { toast('That Pet is not yours yet: it comes in packs'); } });
 			grid.appendChild(b);
 		}
 		if (!grid.children.length) grid.appendChild(h('div', 'muted', show === 'missing' ? 'You own every Pet!' : 'Nothing here yet.'));
 		const w = document.getElementById('rp-stars'); if (w) w.textContent = Stars.stars();
 	};
-	const guestNote = signedIn() ? null : h('div', 'rp-banner rp-signin', 'Every Pet is yours to play, as a Plain card. Sign in (the top bar) to open packs for Glossy and Rainbow finishes: your cards are kept on your account.');
+	const guestNote = signedIn() ? null : h('div', 'rp-banner rp-signin', 'Every Pet is yours to play, as a Plain card. Sign in (the top bar) to open packs for Foil, Holo and Polychrome finishes: your cards are kept on your account.');
 	syncCollection().then((r) => { if (r === 'changed' && grid.isConnected) draw(); });
 	screen('Collection', [guestNote, head, tabs, grid, h('div', 'rp-row', ''), (() => { const r = h('div', 'rp-row'); r.append(btn('Packs', 'orange b-col-packs', () => packsScreen(() => collectionScreen(back))), btn('Back', 'grey b-back', back)); return r; })()]);
 	draw();
@@ -821,7 +824,7 @@ function cardDetail(id, after) {
 			q.appendChild(r); right.appendChild(q);
 		} else {
 			const list = h('div', 'rp-finlist');
-			for (const f of [0, 1, 2]) {
+			for (const f of COL.FIN_IDS) {
 				const k = n[COL.keyOf(id, f)] || 0, row = h('div', 'rp-finrow' + (k ? '' : ' is-none') + (f === fin ? ' is-shown' : ''));
 				const pick = h('button', 'rp-finpick rp-nav f' + f); pick.type = 'button'; pick.disabled = !k; pick.dataset.f = f;
 				pick.innerHTML = `<span class="rp-fin-name f${f}">${COL.FINISHES[f]}</span><b>${k ? '×' + k : 'none yet'}</b>`;
@@ -869,7 +872,7 @@ function cardDetail(id, after) {
 // ------------------------------------------------------------------ TEAMS: the deckbuilder (teams.js; owner 2026-12-10)
 const teamsNow = () => TEAMS.cleanTeams(SV.teams(), (id) => R.playable(id));
 /** The finish a Pet of mine wears: the one chosen, if owned; else the best owned. */
-const wearNow = (id) => TEAMS.wearOf(TEAMS.cleanWear(SV.wear()), id, COL.finishesOf(colNow(), id));
+const wearNow = (id) => TEAMS.wearOf(TEAMS.cleanWear(SV.wear(), COL.FINISH_V), id, COL.finishesOf(colNow(), id));
 /** Teams: the saved teams, each as its 6 cards; make one, change one, drop one. */
 function teamsScreen(back = menu) {
 	M = null; sel = null; mood('menu');
@@ -927,7 +930,7 @@ function teamBuilder(i, back) {
 			const acts = h('div', 'rp-build-acts');
 			const mv = (dir, label, say2) => { const b = btn(label, 'grey small b-mv b-mv-' + (dir < 0 ? 'l' : 'r'), () => { put(TEAMS.move(get(), id, dir)); draw(`.rp-build-slot[data-pet="${id}"] .b-mv-${dir < 0 ? 'l' : 'r'}`); }); b.disabled = dir < 0 ? k === 0 : k === tm.pets.length - 1; b.setAttribute('aria-label', `Move ${p.name} ${say2}`); return b; };
 			acts.append(mv(-1, '◀', 'toward the front'), mv(1, '▶', 'toward the back'));
-			if (fins.length > 1) { const fb = btn(COL.FINISHES[f], 'grey small b-wear f' + f, () => { SV.setWear({ ...TEAMS.cleanWear(SV.wear()), [id]: TEAMS.nextWear(f, fins) }); pushKit(); draw(`.rp-build-slot[data-pet="${id}"] .b-wear`); }); fb.setAttribute('aria-label', `${p.name} wears ${COL.FINISHES[f]}: change her finish`); acts.appendChild(fb); }
+			if (fins.length > 1) { const fb = btn(COL.FINISHES[f], 'grey small b-wear f' + f, () => { SV.setWear({ ...TEAMS.cleanWear(SV.wear(), COL.FINISH_V), [id]: TEAMS.nextWear(f, fins) }); pushKit(); draw(`.rp-build-slot[data-pet="${id}"] .b-wear`); }); fb.setAttribute('aria-label', `${p.name} wears ${COL.FINISHES[f]}: change her finish`); acts.appendChild(fb); }
 			const out = btn('✕', 'red small b-out', () => { put(TEAMS.remove(get(), id)); draw(`.rp-build-add[data-pet="${id}"]`); }); out.setAttribute('aria-label', `Take ${p.name} out of the team`);
 			acts.appendChild(out); slot.appendChild(acts); slots.appendChild(slot);
 		}
@@ -1057,6 +1060,8 @@ function pathScreen() {
 // ------------------------------------------------------------------ a match on this device
 function startLocal(setup, more) {
 	setup = { ...setup, rev: more.rev || R.RP_RULES_REV };   // (the rules it is played on, kept with its recipe; more.rev: an older rev, for the tests)
+	// (my Pets in the finishes I wear: in the setup, so the table, its watchers and its replay all show them)
+	if (setup.seats[0] && !setup.seats[0].cpu && !setup.seats[0].wear) { const wear = {}; for (const id of setup.seats[0].pets) { const f = wearNow(id); if (f > 0) wear[id] = f; } if (Object.keys(wear).length) setup = { ...setup, seats: [{ ...setup.seats[0], wear }, ...setup.seats.slice(1)] }; }
 	const S = R.newMatch(setup);
 	if (!S) { toast('That match could not be set up'); return; }
 	M = { kind: 'local', S, setup, actions: [], seat: 'a', mode: more.mode, stage: more.stage || null };
@@ -1491,8 +1496,9 @@ function petNode(V, uid, legal, size) {
 	const canGo = !sel && mine && spotsOf(pv).length && legal.some((a) => a.t === 'move' && a.pet === uid);
 	const onCv = size === 'sm' && Object.values(V.canvas).some((st) => st[st.length - 1] === uid);
 	const owner = onCv ? { name: isYou(V, pv.owner) ? 'You' : seatName(V, pv.owner), hue: seatHue(pv.owner) } : null;
-	const worn = playing() && isYou(V, pv.owner) ? wearNow(pv.id) : 0;   // (the finish I chose for her: on my own screen)
+	const worn = pv.wear || 0;   // (the finish her painter wears her in: everyone at the table, and every watcher, sees it)
 	const card = petCard(pv, (size || '') + (worn ? ' rp-wear-' + worn : '') + ' rp-nav' + (mine ? ' is-mine' : '') + (sel && (sel.uid === uid || sel.from === uid) ? ' is-sel' : '') + (canGo ? ' can-go' : ''), null, { preview, owner, go: canGo ? spotsOf(pv) : null, say: petSay(V, pv, { go: canGo ? spotsOf(pv) : null, sel: !!(sel && (sel.uid === uid || sel.from === uid)) }) });
+	if (worn) { const art = card.querySelector('.rp-art img'); if (art && art.getAttribute('src')) EDITIONS.attach(card.querySelector('.rp-art'), art.getAttribute('src'), worn); }   // (her finish, drawn over her drawing)
 	let target = false;
 	card.querySelectorAll('.rp-sym').forEach((s) => {
 		const k = +s.dataset.slot;
@@ -1934,7 +1940,7 @@ function onAction(action, o = {}) {
 }
 
 // ------------------------------------------------------------------ boot
-window.__rpets = { ready: false, R, ink: inkStats, inkSet, lookFx: lookStats, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, paidSeed, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
+window.__rpets = { ready: false, R, editions: () => EDITIONS.stats(), ink: inkStats, inkSet, lookFx: lookStats, get M() { return M; }, view: () => V_(), act: (a) => doAct(a), wallet: () => Stars.stars(), menu, startLocal, startLearn, paidSeed, packs: () => packsScreen(), syncCollection: (f) => syncCollection(f), signedIn: () => signedIn(), collection: () => collectionScreen(), gallery: () => galleryScreen(), teams: () => teamsScreen(), savedTeams: () => teamsNow(), wearOf: (id) => wearNow(id), col: () => ({ counts: COL.counts(colNow()), pets: COL.ownedPets(colNow()), free: COL.freePack(colNow()), opened: COL.packsOpened(colNow()), raw: colNow(), signedIn: signedIn() }), look: () => SV.look(), petSay: (uid) => { const V = V_(); return V && V.pets[uid] ? petSay(V, V.pets[uid]) : null; }, learn: () => (M && M.learn ? { step: M.learn.step, id: (learnStep() || {}).id || 'done', nudges: M.learn.nudges } : null), refresh: () => refresh(), get sel() { return sel; }, get stains() { return stains.map((s) => ({ ...s })); }, outcome: (uid, k) => { const V = V_(); return V ? outcomeOf(V, uid, k) : null; }, get drag() { return drag ? { kind: drag.kind, id: drag.id, on: drag.on, target: !!drag.target } : null; }, sounds: () => paintLog() };
 (async function boot() {
 	applyLook();
 	await loadFont().catch(() => {});

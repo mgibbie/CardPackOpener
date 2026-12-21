@@ -95,13 +95,15 @@ try {
 		const F = await page.evaluate(() => {
 			const rows = [...document.querySelectorAll('.rp-wiki-finishes tbody tr')].map(r => [...r.children].map(td => td.textContent.trim()));
 			const fins = [...document.querySelectorAll('.rp-wiki-showcase .rp-wiki-fin')].map(fg => { const f = fg.querySelector('.rp-face'); return { cls: f.className, bg: f.style.backgroundImage, wear: !!fg.querySelector('.rp-wear-' + f.dataset.fin), label: f.getAttribute('aria-label') }; });
-			const anim = (sel, pseudo) => { const e = document.querySelector(sel); return e ? getComputedStyle(e, pseudo).animationName : null; };
-			return { rows, fins, gloss: anim('.rp-wiki-showcase .rp-fin-1', '::after'), rainbow: anim('.rp-wiki-showcase .rp-fin-2', '::before'), rainbowGloss: anim('.rp-wiki-showcase .rp-fin-2', '::after'), wearShadow: getComputedStyle(document.querySelector('.rp-wiki-showcase .rp-wear-1')).boxShadow, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin) };
+			// (the effect: Micatro's shaders on a canvas over the card, once drawn (data-ed); without WebGL, the CSS look)
+			const look = (f) => { const e = document.querySelector('.rp-wiki-showcase .rp-fin-' + f); return e ? (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName) : null; };
+			return { rows, fins, looks: [1, 2, 3].map(look), canvases: document.querySelectorAll('.rp-wiki-showcase .rp-ed').length, wearShadow: getComputedStyle(document.querySelector('.rp-wiki-showcase .rp-wear-1')).boxShadow, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin) };
 		});
-		A(F.rows.length === 3 && C.FINISHES.every((n, f) => F.rows[f][0] === n && F.rows[f][2] === C.ODDS[f] + ' in 100 cards' && F.rows[f][3] === C.SELL[f] + ' stars'), `${name}: card finishes: Plain, Glossy and Rainbow, each with its pack odds and sell price from the game`, J(F.rows));
-		A(F.fins.length === 3 && F.fins.every((x, f) => x.cls.includes('rp-fin-' + f) && /art\/pets\/p\d+\.webp/.test(x.bg) && x.wear) && F.fins[0].label.endsWith(', Plain') && F.fins[2].label.endsWith(', Rainbow'), `${name}: a Pet's card in all 3 finishes side by side, on its own card image, and each as it is worn on the table`, J(F.fins.map(x => x.cls)));
-		A(F.gloss === 'rp-gloss' && F.rainbow === 'rp-rainbow' && F.rainbowGloss === 'rp-gloss' && /rgb/.test(F.wearShadow), `${name}: the effects are the game's own (Glossy's light band, Rainbow's paint and light, the worn glow)`, J([F.gloss, F.rainbow, F.rainbowGloss]));
-		A(F.grid.length === R.ROSTER.length && F.grid.every(x => x === '2'), `${name}: every Pet (${R.ROSTER.length}) shown in a finish (Rainbow first)`, String(F.grid.length));
+		A(F.rows.length === C.FINISHES.length && C.FINISHES.join() === 'Plain,Foil,Holo,Polychrome' && C.FINISHES.every((n, f) => F.rows[f][0] === n && F.rows[f][2] === C.ODDS[f] + ' in 100 cards' && F.rows[f][3] === C.SELL[f] + ' stars'), `${name}: card finishes: Plain, Foil, Holo and Polychrome, each with its pack odds and sell price from the game`, J(F.rows));
+		A(F.fins.length === 4 && F.fins.every((x, f) => x.cls.includes('rp-fin-' + f) && /art\/pets\/p\d+\.webp/.test(x.bg) && x.wear) && F.fins[0].label.endsWith(', Plain') && F.fins[3].label.endsWith(', Polychrome'), `${name}: a Pet's card in all 4 finishes side by side, on its own card image, and each as it is worn on the table`, J(F.fins.map(x => x.cls)));
+		const shaders = F.looks.join() === 'shader:foil,shader:holo,shader:polychrome', css = F.looks.join() === 'css:rp-sheen,css:rp-holo,css:rp-poly';
+		A((shaders || css) && F.canvases >= 3 && /rgb/.test(F.wearShadow), `${name}: the effects are the game's own: Micatro's foil, holo and polychrome shaders over the cards (or, with no WebGL, the game's CSS look), and the worn glow`, J(F.looks));
+		A(F.grid.length === R.ROSTER.length && F.grid.every(x => x === '3'), `${name}: every Pet (${R.ROSTER.length}) shown in a finish (Polychrome first)`, String(F.grid.length));
 		const two = R.ROSTER.find(p => p.alt);
 		const G2 = await page.evaluate(async (id) => {
 			const sel = document.querySelector('.rp-wiki-pick'); sel.value = id; sel.dispatchEvent(new Event('change'));
@@ -111,8 +113,8 @@ try {
 			document.querySelector('.rp-wiki-finbtn[data-show="1"]').click();
 			return { before, after, hidden: side.hidden, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin), pressed: document.querySelector('.rp-wiki-finbtn[data-show="1"]').getAttribute('aria-pressed') };
 		}, two.id);
-		A(!G2.hidden && G2.before.startsWith(two.name + ',') && G2.after.length === 3 && G2.after.every(x => x.startsWith(two.alt.name + ',') && /_2\.webp/.test(x)), `${name}: pick a Pet (${two.name}); a 2-sided Pet's other side (${two.alt.name}) in every finish too`, J(G2.after.slice(0, 1)));
-		A(G2.pressed === 'true' && G2.grid.length === R.ROSTER.length && G2.grid.every(x => x === '1'), `${name}: every Pet as Glossy, at a press`, String(G2.grid.length));
+		A(!G2.hidden && G2.before.startsWith(two.name + ',') && G2.after.length === 4 && G2.after.every(x => x.startsWith(two.alt.name + ',') && /_2\.webp/.test(x)), `${name}: pick a Pet (${two.name}); a 2-sided Pet's other side (${two.alt.name}) in every finish too`, J(G2.after.slice(0, 1)));
+		A(G2.pressed === 'true' && G2.grid.length === R.ROSTER.length && G2.grid.every(x => x === '1'), `${name}: every Pet as Foil, at a press`, String(G2.grid.length));
 		A(W.overflow <= 1, `${name}: no sideways scroll (the wide tables scroll in their own box)`, String(W.overflow));
 		A(errors.length === 0, `${name}: no console errors`, errors.slice(0, 3).join(' | '));
 		await page.close();

@@ -82,16 +82,23 @@ try {
 	A((await cyd.call('rpvp-join', { code, team: TEAM.cyd })).status === 409, 'the lobby is full (2 people + 1 computer)');
 	A((await bob.call('rpvp-start', { id: lid })).status === 403, 'only the host starts');
 	A((await ann.call('rpvp-start', { id: lid })).status === 400, 'not while someone is not ready');
+	// (the owner, 2026-12-21: "The finish also needs to show in game for all players": the server puts each painter's finishes
+	// worn, from THEIR account, into the match: ann owns a Polychrome Beeza (p1) and wears it; bob owns a Foil Narbubble (p11) but
+	// has chosen to wear her Plain; neither can wear a finish they do not own)
+	const putCol = (u, g, wear) => sqlite.prepare('INSERT INTO mp_store (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run('rpcol:' + u, JSON.stringify({ rev: 1, fv: 2, g, l: {}, packs: 1, paid: 0, free: true, sold: 0, pend: null, kit: { teams: [], wear, fv: 2, at: Date.now() - 1000 }, at: Date.now() }), Date.now());
+	putCol('rpann', { 'p1:3': 1 }, { p3: 2 }); putCol('rpbob', { 'p11:1': 1 }, { p11: 0 });
 	await bob.call('rpvp-update', { id: lid, ready: true });
 	r = await ann.call('rpvp-start', { id: lid });
 	A(r.lobby && r.lobby.started, 'everyone ready: the match starts', r);
 	const m = row('rpvp:' + lid).m;
+	A(JSON.stringify(m.setup.seats[0].wear) === JSON.stringify({ p1: 3 }) && !m.setup.seats[1].wear && !m.setup.seats[2].wear, "the match's setup has each painter's finishes worn, decided from their own account: ann's Polychrome Beeza (not the Holo she chose for a Pet she has no Holo of); bob's Narbubble Plain, as he chose; the computer's Plain", m.setup.seats.map((x) => x.wear || null));
 	A(m.setup.seats.length === 3 && m.setup.seats[2].cpu === 'easy' && m.setup.seats[2].pets.length === R.TEAM_SIZE && new Set(m.setup.seats[2].pets).size === R.TEAM_SIZE && m.setup.seats[2].pets.every((p) => R.playable(p)) && m.setup.seats[2].pets.filter((p) => !TEAM.ann.includes(p) && !TEAM.bob.includes(p)).length === Math.min(R.TEAM_SIZE, R.ROSTER.length - TEAM.ann.length - TEAM.bob.length), 'the computer painter gets a team of 6 of the roster: the Pets nobody else has first (all 6, once the roster has enough), then ones another painter has too');
 
 	// ---------- the match the server plays
 	const sa = (await ann.call('rpvp-sync', { id: lid, n: -1 })).match, sb = (await bob.call('rpvp-sync', { id: lid, n: -1 })).match;
 	A(sa.seat === 'a' && sb.seat === 'b' && sa.view.players[0].hand && sa.view.players[1].hand === null && sb.view.players[1].hand && sb.view.players[0].hand === null, 'each player sees their own hand, and only a count of the others');
 	A(!JSON.stringify(sa).includes('"deck":[') && !sa.recipe, 'no decks, and no recipe until it is over');
+	A(sa.view.pets.a0.wear === 3 && sb.view.pets.a0.wear === 3 && !sb.view.pets.b1.wear, "every painter sees ann's Polychrome Beeza on the table (bob too); bob's Plain Narbubble wears nothing", [sa.view.pets.a0.wear, sb.view.pets.a0.wear, sb.view.pets.b1.wear]);
 	const local = () => R.replay({ setup: row('rpvp:' + lid).m.setup, actions: row('rpvp:' + lid).m.actions });
 	let S = local();
 	// (a throw is held for RP.THROW_MS by the server: the test's clock is moved past it)

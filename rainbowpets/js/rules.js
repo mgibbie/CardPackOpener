@@ -238,7 +238,9 @@ export function newMatch(setup) {
 	setup.seats.forEach((s, i) => {
 		const seat = SEATS[i], P = { seat, name: String(s.name || 'Player ' + (i + 1)).slice(0, 24), cpu: s.cpu === 'easy' || s.cpu === 'normal' ? s.cpu : null,
 			deck: [], hand: [], scrap: [], palette: [[], [], []], extra: [], wiped: [], out: false };
-		s.pets.forEach((id, k) => { const uid = seat + k; S.pets[uid] = { uid, id, owner: seat, slots: [[], []] }; if (k < PALETTE) P.palette[k].push(uid); else P.extra.push(uid); });
+		// (s.wear: the finish each of its Pets wears, by Pet id: 1 Foil, 2 Holo, 3 Polychrome. A look, nothing more, kept on the
+		// Pet as `w` only when it is one, so a match without them is as it always was; every painter and watcher sees it)
+		s.pets.forEach((id, k) => { const uid = seat + k, w = s.wear && [1, 2, 3].includes(s.wear[id]) ? s.wear[id] : 0; S.pets[uid] = { uid, id, owner: seat, slots: [[], []], ...(w ? { w } : {}) }; if (k < PALETTE) P.palette[k].push(uid); else P.extra.push(uid); });
 		let n = 0;
 		for (const [c, k] of Object.entries(DECK)) for (let j = 0; j < k; j++) { const cid = seat + (n++); S.cards[cid] = { id: cid, c, owner: seat }; P.deck.push(cid); }
 		for (let j = P.deck.length - 1; j > 0; j--) { const r = Math.floor(rng() * (j + 1)); [P.deck[j], P.deck[r]] = [P.deck[r], P.deck[j]]; }
@@ -1811,7 +1813,7 @@ export function legal(S, seat) {
  */
 export function view(S, seat = null) {
 	const petView = (u) => { const p = S.pets[u], d = petData(S, u), m = trueColor(S, u); return { uid: u, id: p.id, name: d.name, by: petById(p.id).by, owner: p.owner, printed: d.c.slice(), colors: colorsOf(S, u), stacks: p.slots.map((st) => st.length), color: m.c, spots: m.cs.slice(), wipeRisk: m.wipe, hue: m.hex, shade: m.name,
-		...(p.f ? { f: 1 } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
+		...(p.f ? { f: 1 } : {}), ...(p.w ? { wear: p.w } : {}), ...(PW(S) && d.powers ? { powers: d.powers.map((x) => ({ key: x.key, name: x.name, text: x.text, type: x.type, banner: x.banner, ...(x.transform ? { transform: true } : {}), ...(x.assumed ? { assumed: x.assumed.slice() } : {}), on: powerOn(S, u, x.key) })) } : {}), ...(PW(S) && S.pw.hidden[u] ? { hidden: true } : {}) }; };
 	// Lightning Glow (Mia): "Your Rivals play with their hands revealed." Those hands' colors are shown to everybody.
 	const glow = PW(S) ? [...withPower(S, 'lightningGlow'), ...(S.rev >= 13 ? withPower(S, 'endlessWatch') : [])].map((u) => S.pets[u].owner) : [];   // (and Endless Watch, Crimson Knight)
 	// Glow (Mush-Kit): its painter looks at each Rival's hand, for the rest of that turn; nobody else sees them.
@@ -1848,7 +1850,7 @@ export function fromView(V) {
 	let k = 0;
 	for (const pv of Object.values(V.pets)) {
 		const slots = [0, 1].map((j) => { const st = []; for (let i = 0; i < pv.stacks[j]; i++) { const cid = 'v' + (k++); S.cards[cid] = { id: cid, c: pv.colors[j], owner: pv.owner }; st.push(cid); } return st; });
-		S.pets[pv.uid] = { uid: pv.uid, id: pv.id, owner: pv.owner, slots, ...(pv.f ? { f: 1 } : {}) };
+		S.pets[pv.uid] = { uid: pv.uid, id: pv.id, owner: pv.owner, slots, ...(pv.f ? { f: 1 } : {}), ...(pv.wear ? { w: pv.wear } : {}) };
 	}
 	for (const c of WHEEL) S.canvas[c] = (V.canvas[c] || []).slice();
 	V.players.forEach((p, i) => {

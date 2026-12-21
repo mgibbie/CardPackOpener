@@ -423,7 +423,8 @@ html[data-text="1"] .rp-end-stars, html[data-text="2"] .rp-end-stars { font-size
 .rp-packcard:not(.is-up):hover, .rp-packcard:not(.is-up)[data-focus] { translate: 0 -10px; }
 .rp-packcard[data-focus] { outline: none; box-shadow: none; } .rp-packcard[data-focus] .rp-packcard-in { outline: 4px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 6px var(--mark); }
 .rp-packcard.is-up.f1 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 7px #bfe3ff, 0 0 30px #8ecbff; }
-.rp-packcard.is-up.f2 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 4px #ff5f55, 0 0 0 8px #ffd23f, 0 0 0 12px #6fb2ff, 0 0 44px #c48cf0; }
+.rp-packcard.is-up.f2 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 7px #ffc2d2, 0 0 34px #ff6f91; }
+.rp-packcard.is-up.f3 .rp-packcard-front { box-shadow: 0 7px 0 rgba(31, 27, 46, .85), 0 0 0 4px #ff5f55, 0 0 0 8px #ffd23f, 0 0 0 12px #6fb2ff, 0 0 44px #c48cf0; }
 .rp-packcard-name { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.1; visibility: hidden; opacity: 0; transition: opacity .3s ease .35s; min-height: 44px; }
 .rp-packcard.is-up .rp-packcard-name { visibility: visible; opacity: 1; }
 .rp-packcard-name b { font-size: 20px; font-weight: 700; } .rp-packcard-name small { font-size: 16px; }
@@ -466,7 +467,7 @@ html[data-text="1"] .rp-packcard-name b, html[data-text="2"] .rp-packcard-name b
 .rp-coltile-name { font-size: 16px; font-weight: 700; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rp-pips { display: flex; gap: 4px; }
 .rp-pip { min-width: 26px; height: 20px; border-radius: 10px; border: 2px solid var(--ink); font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; padding: 0 4px; box-sizing: border-box; background: var(--card); opacity: .3; }
-.rp-pip.on { opacity: 1; } .rp-pip.f1.on { background: #cfe8ff; } .rp-pip.f2.on { background: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
+.rp-pip.on { opacity: 1; } .rp-pip.f1.on { background: #cfe8ff; } .rp-pip.f2.on { background: #ffc2d2; } .rp-pip.f3.on { background: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
 .rp-coltile .rp-badge { top: -8px; right: -8px; }
 /* one Pet's cards */
 .rp-detail { max-width: min(900px, 96vw); display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: 12px 22px; align-items: start; text-align: left; max-height: 94vh; overflow-y: auto; }
@@ -550,7 +551,7 @@ html[data-text="1"] .rp-coltile-name, html[data-text="2"] .rp-coltile-name, html
 .rp-build-name-of { font-size: 15px; font-weight: 700; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rp-build-acts { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
 .rp-build-acts .btn.small { font-size: 13px; padding: 1px 7px 2px; min-width: 30px; border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
-.btn.b-wear.f1 { --b: #cfe8ff; } .btn.b-wear.f2 { --b: #ffe9a3; background-image: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
+.btn.b-wear.f1 { --b: #cfe8ff; } .btn.b-wear.f2 { --b: #ffc2d2; } .btn.b-wear.f3 { --b: #ffe9a3; background-image: linear-gradient(90deg, #ffb3ad, #ffe9a3, #b9f0c6, #bcdcff, #e2c9f8); }
 .rp-build-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; width: min(1180px, 100%); }
 .rp-build-add { --cw: clamp(78px, 8.4vw, 118px); width: var(--cw); padding: 0; border: 0; background: none; font-family: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: translate .12s ease; }
 .rp-build-add:hover, .rp-build-add[data-focus] { translate: 0 -5px; }

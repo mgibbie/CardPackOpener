@@ -25,7 +25,7 @@ export function tagSeats(humans, cpus, split) {
 }
 import * as R from '../rainbowpets/js/rules.js';
 import { choose } from '../rainbowpets/js/ai.js';
-import { ownedPets } from './rpcol.mjs';
+import { ownedPets, wornOf } from './rpcol.mjs';
 import { award } from './starpay.mjs';
 import { ONLINE_WIN } from '../rainbowpets/js/solo.js';
 
@@ -219,7 +219,8 @@ export async function handleRpvp(ctx) {
 			if (!lb.players.every((p) => p.ready || p.name === lb.host)) return fail('not everyone is ready');
 			const taken = new Set(lb.players.flatMap((p) => p.team));
 			const cpuTeam = () => R.dealTeam(() => ctx.rnd(), taken);   // (Pets nobody has yet, while there are any)
-			const people = lb.players.map((p) => ({ name: p.name, pets: p.team.slice() })), computers = Array.from({ length: lb.cpus }, (_, k) => ({ name: CPU_NAMES[k], pets: cpuTeam(k), cpu: lb.level }));
+			// (each painter's Pets in the finishes they wear, from their own account: every painter and watcher sees them)
+			const people = await Promise.all(lb.players.map(async (p) => { const wear = await wornOf(store, p.name, p.team); return { name: p.name, pets: p.team.slice(), ...(Object.keys(wear).length ? { wear } : {}) }; })), computers = Array.from({ length: lb.cpus }, (_, k) => ({ name: CPU_NAMES[k], pets: cpuTeam(k), cpu: lb.level }));
 			if (lb.tag && seats !== 4) return fail('Tag-Team needs 4 players: add computer players, or wait for friends');
 			const setup = { seed: ctx.randomHex(8), rev: R.RP_RULES_REV, opts: { ...lb.opts }, seats: lb.tag ? tagSeats(people, computers, lb.split) : [...people, ...computers], ...(lb.tag ? { tagTeam: true } : {}) };
 			if (!R.newMatch(setup)) return fail('that match cannot be set up');

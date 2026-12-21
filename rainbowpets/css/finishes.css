@@ -1,21 +1,33 @@
-/* rainbowpets/css/finishes.css — a card's FINISH (collection.js FINISHES: Plain, Glossy, Rainbow), as the game draws it:
- * on a card (.rp-face.rp-fin-<f>) and worn by a Pet on the table (.rp-pet.rp-wear-<f>). Shared: the game's page and the
- * design wiki (#/rainbow-pets, Card finishes) both load this file, so the wiki shows the very effects the game does. */
-/* a card of the collection, in its finish. Plain: as printed. Glossy: a band of light crosses it. Rainbow: paint on it. */
+/* rainbowpets/css/finishes.css — a card's FINISH (collection.js FINISHES: Plain, Foil, Holo, Polychrome; the owner, 2026-12-21:
+ * "Do Foil, Holo, & Polychrome based on the Micatro game"), on a card (.rp-face.rp-fin-<f>) and worn by a Pet on the table
+ * (.rp-pet.rp-wear-<f>). THE EFFECT ITSELF is Micatro's shaders (js/editions.js), drawn on a canvas over the card
+ * (.rp-ed): once it draws, the element is marked data-ed and the CSS stands aside. Without WebGL, the CSS below is the
+ * finish. Shared: the game's page and the design wiki (#/rainbow-pets, Card finishes) both load this file. */
 .rp-face { position: relative; width: 100%; aspect-ratio: 716 / 1000; border-radius: 6.5% / 4.6%; background: var(--card, #fffdf8) center / cover no-repeat; overflow: hidden; display: flex; align-items: center; justify-content: center; isolation: isolate; }
 .rp-face svg { width: 80%; height: auto; }
-.rp-face.rp-fin-1::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .0) 42%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, 0) 58%, transparent 62%); background-size: 260% 100%; animation: rp-gloss 2.8s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
-.rp-face.rp-fin-1 { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85), inset 0 0 18px rgba(255, 255, 255, .5); }
-.rp-face.rp-fin-2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(125deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0, #ff5f55); background-size: 300% 300%; animation: rp-rainbow 5s linear infinite; mix-blend-mode: color; opacity: .55; pointer-events: none; z-index: 1; }
-.rp-face.rp-fin-2::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); background-size: 260% 100%; animation: rp-gloss 2.2s ease-in-out infinite; mix-blend-mode: soft-light; pointer-events: none; z-index: 2; }
-.rp-face.rp-fin-2 { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .9), inset 0 0 26px rgba(255, 255, 255, .6); }
-@keyframes rp-gloss { 0%, 20% { background-position: 130% 0; } 70%, 100% { background-position: -60% 0; } }
-@keyframes rp-rainbow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+/* the shaders' canvas: over the whole card (or the Pet's drawing), taking no clicks */
+.rp-ed { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; border-radius: inherit; }
+/* WITHOUT WEBGL: Foil, a cold silver-blue sheen crossing it; Holo, red and blue lines that shift; Polychrome, every color in turn */
+.rp-face.rp-fin-1:not([data-ed])::after, .rp-face.rp-fin-2:not([data-ed])::after, .rp-face.rp-fin-3:not([data-ed])::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.rp-face.rp-fin-1:not([data-ed])::after { background: linear-gradient(115deg, rgba(140, 170, 230, .0) 30%, rgba(170, 200, 255, .55) 45%, rgba(255, 255, 255, .8) 50%, rgba(170, 200, 255, .55) 55%, rgba(140, 170, 230, 0) 70%); background-size: 260% 100%; animation: rp-sheen 2.6s ease-in-out infinite; mix-blend-mode: screen; }
+.rp-face.rp-fin-2:not([data-ed])::after { background: repeating-linear-gradient(100deg, rgba(255, 70, 110, .35) 0 6px, rgba(80, 140, 255, .35) 6px 12px, rgba(255, 255, 255, 0) 12px 22px); background-size: 200% 100%; animation: rp-holo 4s linear infinite; mix-blend-mode: overlay; }
+.rp-face.rp-fin-3:not([data-ed])::after { background: linear-gradient(125deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0, #ff5f55); background-size: 300% 300%; animation: rp-poly 5s linear infinite; mix-blend-mode: color; opacity: .6; }
+.rp-face.rp-fin-1 { box-shadow: inset 0 0 0 3px rgba(190, 215, 255, .9); }
+.rp-face.rp-fin-2 { box-shadow: inset 0 0 0 3px rgba(255, 120, 150, .85); }
+.rp-face.rp-fin-3 { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .9), inset 0 0 22px rgba(196, 140, 240, .6); }
+@keyframes rp-sheen { 0%, 20% { background-position: 130% 0; } 70%, 100% { background-position: -60% 0; } }
+@keyframes rp-holo { from { background-position: 0 0; } to { background-position: 200% 0; } }
+@keyframes rp-poly { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
 .rp-fin-name { font-weight: 700; }
-.rp-fin-name.f1 { color: #0f6fb8; } .rp-fin-name.f2 { background: linear-gradient(90deg, #d0281f, #c56a00, #8a7400, #17853f, #1a5fc0, #7a36b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* a Pet of mine on the table wears its finish: a band of light over her drawing, or a rainbow edge */
-.rp-pet.rp-wear-1 .rp-art, .rp-pet.rp-wear-2 .rp-art { position: relative; overflow: hidden; border-radius: 8px; }
-.rp-pet.rp-wear-1 .rp-art::after, .rp-pet.rp-wear-2 .rp-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .8) 50%, transparent 62%); background-size: 260% 100%; animation: rp-gloss 3s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
-.rp-pet.rp-wear-1 { box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 0 2px #fff, 0 0 10px #8ecbff; }
-.rp-pet.rp-wear-2 { border-image: linear-gradient(135deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0) 1; border-radius: 0; box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 12px #c48cf0; }
-@media (prefers-reduced-motion: reduce) { .rp-pet .rp-art::after { animation: none !important; } }
+.rp-fin-name.f1 { color: #3a6fb0; } .rp-fin-name.f2 { color: #c2185b; }
+.rp-fin-name.f3 { background: linear-gradient(90deg, #d0281f, #c56a00, #8a7400, #17853f, #1a5fc0, #7a36b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* a Pet on the table wears its finish (every painter and watcher sees it): its drawing through the shaders, and a ring of its color */
+.rp-pet.rp-wear-1 .rp-art, .rp-pet.rp-wear-2 .rp-art, .rp-pet.rp-wear-3 .rp-art { position: relative; overflow: hidden; border-radius: 8px; }
+.rp-pet.rp-wear-1 .rp-art:not([data-ed])::after, .rp-pet.rp-wear-2 .rp-art:not([data-ed])::after, .rp-pet.rp-wear-3 .rp-art:not([data-ed])::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.rp-pet.rp-wear-1 .rp-art:not([data-ed])::after { background: linear-gradient(115deg, transparent 35%, rgba(190, 215, 255, .8) 50%, transparent 65%); background-size: 260% 100%; animation: rp-sheen 3s ease-in-out infinite; mix-blend-mode: screen; }
+.rp-pet.rp-wear-2 .rp-art:not([data-ed])::after { background: repeating-linear-gradient(100deg, rgba(255, 70, 110, .35) 0 5px, rgba(80, 140, 255, .35) 5px 10px, transparent 10px 18px); background-size: 200% 100%; animation: rp-holo 4s linear infinite; mix-blend-mode: overlay; }
+.rp-pet.rp-wear-3 .rp-art:not([data-ed])::after { background: linear-gradient(125deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0, #ff5f55); background-size: 300% 300%; animation: rp-poly 5s linear infinite; mix-blend-mode: color; opacity: .6; }
+.rp-pet.rp-wear-1 { box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 0 2px #dfe9ff, 0 0 10px #8ecbff; }
+.rp-pet.rp-wear-2 { box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 0 2px #ffd0dc, 0 0 10px #ff6f91; }
+.rp-pet.rp-wear-3 { border-image: linear-gradient(135deg, #ff5f55, #ffb14a, #ffe066, #6fe08a, #6fb2ff, #c48cf0) 1; border-radius: 0; box-shadow: 0 4px 0 rgba(31, 27, 46, .55), 0 0 12px #c48cf0; }
+@media (prefers-reduced-motion: reduce) { .rp-face::after, .rp-pet .rp-art::after { animation: none !important; } }

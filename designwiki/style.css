@@ -631,7 +631,7 @@ html, body { overscroll-behavior-x: none; }
 .rp-wiki-finbtn[aria-pressed="true"] { background: #ffd23f; color: #1f1b2e; border-color: #1f1b2e; }
 .rp-wiki-side:focus-visible, .rp-wiki-finbtn:focus-visible, .rp-wiki-pick:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
 .rp-wiki-showcase { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
-.rp-wiki-fin { margin: 0; width: min(220px, 100%); text-align: center; }
+.rp-wiki-fin { margin: 0; width: min(200px, 100%); text-align: center; }
 .rp-wiki-fin figcaption { margin: 6px 0; font-size: 16px; }
 .rp-wiki-face { border-radius: 10px; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
 .rp-wiki-face:not(.big) { width: 150px; }
@@ -643,6 +643,7 @@ html, body { overscroll-behavior-x: none; }
 .rp-wiki-fincard { margin: 0; text-align: center; } .rp-wiki-fincard figcaption { font-size: 15px; margin-top: 6px; }
 @media (max-width: 480px) { .rp-wiki-fin { width: calc(50% - 10px); } .rp-wiki-face:not(.big) { width: 120px; } }
 /* (the finish names, bright enough for the wiki's dark page: the game's own are for its light paper) */
-#rp-finishes .rp-fin-name.f1 { color: #8ecbff; }
-#rp-finishes .rp-fin-name.f2 { background: linear-gradient(90deg, #ff8a80, #ffbe66, #ffe680, #86ec9e, #8cc4ff, #d6a6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#rp-finishes .rp-fin-name.f1 { color: #b8d4ff; }
+#rp-finishes .rp-fin-name.f2 { color: #ff8fb0; }
+#rp-finishes .rp-fin-name.f3 { background: linear-gradient(90deg, #ff8a80, #ffbe66, #ffe680, #86ec9e, #8cc4ff, #d6a6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #rp-finishes .rp-fin-name { font-size: 17px; }
