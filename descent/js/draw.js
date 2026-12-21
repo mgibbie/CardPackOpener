@@ -551,47 +551,97 @@ export const CHAR_LOOKS = Object.freeze([
 	{ cloak: '#5fc7c0', shade: '#2c7f7a', eye: '#fff6c8' },   // the Tinker
 	{ cloak: '#c8506a', shade: '#7d2a40', eye: '#ffe9c8' },   // the Wanderer
 ]);
+// ---- THE ADVENTURER, RIGGED (stage B, animation): legs with knees and feet, arms with hands, a hood, and a cloak whose hem
+// trails the motion. Each pose from the controller's own state; the walk cycle from the distance walked (the feet do not
+// slide); the rest from the clock. Drawing only.
+const RIG = { leg: '#2b3038', foot: '#191c21', hand: '#e9d6b2' };
+/** A limb from a to c through a knee or elbow pushed `bend` to the side (the facing): a thick round-capped stroke. */
+function limb(ctx, ax, ay, cx2, cy2, bend, width, color) {
+	const mx = (ax + cx2) / 2, my = (ay + cy2) / 2, dx = cx2 - ax, dy = cy2 - ay, len = Math.hypot(dx, dy) || 1;
+	const kx = mx - (dy / len) * bend, ky = my + (dx / len) * bend;
+	ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(kx, ky); ctx.lineTo(cx2, cy2); ctx.stroke();
+}
+/** The pose: where each joint is, in the body's own frame (x forward along the facing, y up from the feet, in px). */
+export function poseOf(p, time) {
+	const mode = p.mode, swim = !!p.swim, spd = Math.abs(p.vx || 0), moving = spd > 20;
+	const stride = p.run || spd > 300 ? 4.6 : 3.2, ph = (p.x / 256) / (stride * 0.9);   // (a step for each stride walked)
+	const breathe = Math.sin(time / 520) * 0.4;
+	const P = { hip: [0, 9], neck: [0.3, 16 + breathe], head: [0.6, 19 + breathe], feet: [[-1.5, 0], [1.5, 0]], hands: [[-3, 11], [3.5, 11]], lean: 0, hem: 0, armBend: 1.5, legBend: 1.2 };
+	if (swim) {   // a stroke: legs kicking, arms sweeping, the body tilted forward
+		const kick = Math.sin(time / 90);
+		Object.assign(P, { lean: 3, hip: [-1, 9], feet: [[-5, 3 + kick * 2], [-5, 3 - kick * 2]], hands: [[5 + kick * 2, 15], [4 - kick * 2, 12]], hem: -2, legBend: 0.6 });
+	} else if (mode === 'climb') {   // hand over hand, foot over foot
+		const c = Math.sin(time / 120) * 2.5;
+		Object.assign(P, { feet: [[-2, 1 + c], [2, 1 - c]], hands: [[-3, 20 - c], [3, 20 + c]], armBend: -1, legBend: 1.5 });
+	} else if (mode === 'hang' || mode === 'mantle') {   // both hands on the ledge, legs hanging, a little swing
+		const sw = Math.sin(time / 300) * 1.2;
+		Object.assign(P, { feet: [[-1 + sw, -1], [1.5 + sw, 0]], hands: [[3.5, 23], [5.5, 23]], armBend: -0.5, legBend: 0.8 });
+	} else if (mode === 'air') {   // rising: knees up; falling: legs apart, arms out
+		if ((p.vy || 0) < 0) Object.assign(P, { feet: [[-2, 4], [2.5, 2.5]], hands: [[-4, 15], [5, 16]], legBend: 2.6, hem: -1.5 });
+		else Object.assign(P, { feet: [[-3, -0.5], [3, 0.5]], hands: [[-6, 14], [6, 15]], legBend: 1, hem: 2.5 });
+		P.lean = Math.max(-1.5, Math.min(1.5, (p.vx || 0) * (p.face || 1) / 300));
+	} else if (mode === 'ground' && moving) {   // the walk / run cycle
+		const s0 = Math.sin(ph), s1 = Math.sin(ph + Math.PI), lift = (v) => Math.max(0, -v) * (p.run ? 2.4 : 1.6);
+		Object.assign(P, { feet: [[s0 * stride, lift(Math.cos(ph))], [s1 * stride, lift(Math.cos(ph + Math.PI))]], hands: [[-s0 * 3, 11 + Math.abs(s0)], [-s1 * 3 + 1, 11 + Math.abs(s1)]], lean: Math.min(2, spd / 220), hem: -Math.min(3, spd / 150) });
+		P.hip = [0, 9 + Math.abs(Math.cos(ph)) * 0.6];
+	}
+	if (p.hold && mode !== 'climb' && mode !== 'hang') P.hands = [[4, 15], [6, 15]];   // (carrying: both hands out in front)
+	return P;
+}
 function drawPlayer(ctx, p, k, camX, camY, time, who) {
 	const L = CHAR_LOOKS[who] || CHAR_LOOKS[0];
 	const flat = p.mode === 'stun', crawl = p.mode === 'crawl' || flat, h = height(p) / 256, w = M.W / 256;
 	let x = p.x / 256, y = p.y / 256;
 	if (p.mode === 'mantle') { const f = 1 - p.timer / M.MANTLE; x += (p.mx / 256 - x) * f; y += ((p.my - (M.H - M.HC)) / 256 - y) * f; }
-	const X = (v) => (x + v) * k - camX, Y = (v) => (y + v) * k - camY, f = p.face;
-	const cx = w / 2, run = p.mode === 'ground' && p.vx ? Math.sin(time / 55) : 0;
-	ctx.fillStyle = L.shade;
-	if (crawl) {
-		poly(ctx, [X(cx - 8 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 6 * f), Y(h - 7), X(cx - 2 * f), Y(h - 10)]);
-		ctx.fillStyle = L.cloak; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 5 * f), Y(h - 6)]);
+	const X = (v) => (x + v) * k - camX, Y = (v) => (y + v) * k - camY, f = p.face || 1;
+	const cx = w / 2;
+	const B = (lx, ly) => [X(cx + lx * f), Y(h - ly)];   // (the body's frame: forward, up from the feet)
+	if (crawl) {   // low, on hands and knees: the limbs paddle as it goes
+		const ph = (p.x / 256) / 2.2, m = Math.abs(p.vx || 0) > 20 && !flat ? 1 : 0;
+		for (const [i, side] of [[0, -1], [1, 1]]) { const sw = Math.sin(ph + i * Math.PI) * 2 * m; const [ax, ay] = B(-4, 3), [fx, fy] = B(-6 + sw, 0); limb(ctx, ax, ay, fx, fy, -0.8 * k, 2 * k, RIG.leg); const [sx, sy] = B(4, 4), [hx, hy] = B(6 - sw * side * side, 0); limb(ctx, sx, sy, hx, hy, 0.6 * k, 1.8 * k, L.shade); }
+		ctx.fillStyle = L.shade;
+		poly(ctx, [X(cx - 8 * f), Y(h - 1), X(cx + 8 * f), Y(h - 1), X(cx + 6 * f), Y(h - 7), X(cx - 2 * f), Y(h - 10)]);
+		ctx.fillStyle = L.cloak; poly(ctx, [X(cx - 6 * f), Y(h - 1), X(cx + 8 * f), Y(h - 1), X(cx + 5 * f), Y(h - 6)]);
 		if (flat) {   // knocked flat: no eye, three sparks turning over the hood
 			ctx.fillStyle = PAL.spark;
 			for (let i = 0; i < 3; i++) { const a = time / 160 + i * 2.1; ctx.fillRect(X(cx + Math.cos(a) * 6) - k / 2, Y(h - 13 + Math.sin(a) * 2), k * 1.6, k * 1.6); }
 		} else { ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5); }
 		return;
 	}
-	const lean = p.mode === 'ground' ? Math.max(-2, Math.min(2, p.vx / 200)) : p.mode === 'air' ? Math.max(-1.5, Math.min(1.5, p.vx / 300)) : 0;
-	// the cloak: a tall triangle, its point the hood
-	poly(ctx, [X(cx + lean), Y(-1), X(cx + 7), Y(h), X(cx - 7), Y(h)]);
-	ctx.fillStyle = L.cloak; poly(ctx, [X(cx + lean), Y(-1), X(cx + 7 * f), Y(h), X(cx - 1 * f), Y(h)]);
-	// legs: two flicks under the hem when moving
-	if (run) { ctx.fillStyle = L.shade; poly(ctx, [X(cx - 3), Y(h), X(cx - 3 + run * 3), Y(h + 2), X(cx - 1), Y(h)]); poly(ctx, [X(cx + 3), Y(h), X(cx + 3 - run * 3), Y(h + 2), X(cx + 1), Y(h)]); }
-	// the face: a dark notch with a bright eye
-	ctx.fillStyle = '#12161a'; poly(ctx, [X(cx + lean + 1 * f), Y(5), X(cx + 5 * f), Y(10), X(cx + 1 * f), Y(11)]);
-	ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 2.4 * f) - k / 2, Y(8), k * 1.6, k * 1.6);
-	// the blade: one bright stroke (up over the head while hanging or climbing)
+	const P = poseOf(p, time), lw = 2.2 * k;
+	const [hx, hy] = B(P.hip[0] + P.lean * 0.3, P.hip[1]), [nx, ny] = B(P.neck[0] + P.lean, P.neck[1]);
+	// the far leg and arm first (darker), then the cloak, then the near ones
+	const leg = (i, col) => { const [fx, fy] = B(P.feet[i][0], P.feet[i][1]); limb(ctx, hx + (i ? 1 : -1) * k * f, hy, fx, fy, -P.legBend * k * f, lw, col); ctx.fillStyle = RIG.foot; ctx.fillRect(fx - (f > 0 ? 0.5 : 2.5) * k, fy - k, 3 * k, 1.6 * k); };
+	const arm = (i, col) => { const [ax, ay] = B(P.neck[0] + P.lean - 0.5, P.neck[1] - 1.5), [wx, wy] = B(P.hands[i][0], P.hands[i][1]); limb(ctx, ax, ay, wx, wy, P.armBend * k * f, 1.8 * k, col); ctx.fillStyle = RIG.hand; ctx.fillRect(wx - 0.9 * k, wy - 0.9 * k, 1.8 * k, 1.8 * k); };
+	// the legs first (the cloak falls to the knee over them), and the far arm
+	leg(0, '#20242b'); leg(1, RIG.leg); arm(0, L.shade);
+	// the cloak: from the hood down to a hem at the knee that trails the motion
+	const [hdx, hdy] = B(P.head[0] + P.lean, P.head[1] + 3), hemB = B(-6 + P.hem, 5.5), hemF = B(5.5 + P.hem * 0.4, 6.5);
+	ctx.fillStyle = L.shade; poly(ctx, [hdx, hdy, hemF[0], hemF[1], ...B(P.hem * 0.6, 4.5), hemB[0], hemB[1]]);
+	ctx.fillStyle = L.cloak; poly(ctx, [hdx, hdy, hemF[0], hemF[1], ...B(1 + P.hem * 0.5, 5)]);
+	// the hood and face: a dark notch with a bright eye, inside the hood
+	const hx0 = P.head[0] + P.lean;
+	ctx.fillStyle = '#12161a'; poly(ctx, [...B(hx0 + 0.6, P.head[1] - 1.5), ...B(hx0 + 3.4, P.head[1] - 5.5), ...B(hx0 + 0.4, P.head[1] - 6.5)]);
+	ctx.fillStyle = L.eye; { const [ex, ey] = B(hx0 + 1.3, P.head[1] - 4.2); ctx.fillRect(ex - k / 2, ey - k / 2, k * 1.4, k * 1.4); }
+	// the blade: in the near hand, or slung over the back while climbing or hanging
 	ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, k); ctx.beginPath();
-	if (p.mode === 'hang' || p.mode === 'mantle') { ctx.moveTo(X(cx + 4 * p.hang), Y(4)); ctx.lineTo(X(cx + 7 * p.hang), Y(-2)); }
-	else if (p.mode === 'climb') { const b = Math.sin(time / 120) * 2; ctx.moveTo(X(cx - 4), Y(8 + b)); ctx.lineTo(X(cx - 6), Y(1 + b)); ctx.moveTo(X(cx + 4), Y(8 - b)); ctx.lineTo(X(cx + 6), Y(1 - b)); }
-	else { ctx.moveTo(X(cx - 4 * f), Y(13)); ctx.lineTo(X(cx - 9 * f), Y(19 + run)); }
+	if (p.mode === 'hang' || p.mode === 'mantle' || p.mode === 'climb' || p.hold) { const [bx, by] = B(-3, 18), [ex2, ey2] = B(-7, 7); ctx.moveTo(bx, by); ctx.lineTo(ex2, ey2); }
+	else { const [wx, wy] = B(P.hands[1][0], P.hands[1][1]); ctx.moveTo(wx, wy); ctx.lineTo(wx + 3 * k * f, wy - 6 * k); }
 	ctx.stroke();
+	arm(1, L.cloak);
 	// the sword's arc, while it swings
 	if (p.swing > 0) {
-		const a = 1 - p.swing / P.SWING, r = P.REACH + 2;
+		const a = 1 - p.swing / P_SWING(), r = PREACH() + 2;
 		ctx.fillStyle = 'rgba(207,232,255,' + (0.85 - a * 0.6) + ')';
 		poly(ctx, [X(cx + 4 * f), Y(2 + a * 6), X(cx + (4 + r) * f), Y(-3 + a * 12), X(cx + (2 + r) * f), Y(10 + a * 10), X(cx + 5 * f), Y(12 + a * 4)]);
 	}
-	// the lantern at the belt
-	ctx.fillStyle = PAL.lantern; poly(ctx, [X(cx + 5 * f), Y(13), X(cx + 7 * f), Y(15), X(cx + 5 * f), Y(17), X(cx + 3 * f), Y(15)]);
+	// the lantern at the belt, swinging with the motion
+	{ const sw = Math.max(-2, Math.min(2, -(p.vx || 0) / 160)) + Math.sin(time / 260) * 0.4, [lx, ly] = B(4 + sw, 6.5); ctx.fillStyle = PAL.lantern; poly(ctx, [lx, ly - 2 * k, lx + 2 * k, ly, lx, ly + 2 * k, lx - 2 * k, ly]); }
 }
+const P_SWING = () => P.SWING, PREACH = () => P.REACH;
+/** (for the tests: the adventurer drawn by itself) */
+export const drawPlayerForTest = (...a) => drawPlayer(...a);
 
 function flame(ctx, x, y, u, time) {
 	const a = Math.sin(time / 70), b = Math.sin(time / 43 + 1);
