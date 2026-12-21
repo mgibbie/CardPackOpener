@@ -30,12 +30,35 @@ const POSES = { idle: {}, walk: { vx: 230 }, run: { vx: 448, run: 1 }, rise: { m
 	A(Math.max(...ri.feet.map(([x]) => Math.abs(x))) > Math.max(...wa.feet.map(([x]) => Math.abs(x))) || ri.lean > wa.lean, 'running: longer strides, more lean than walking');
 }
 {
+	// THE SWING: the blade hand sweeps from up behind the head, over and down to the front, the body leaning into it
+	const at = (left) => P({ swing: left });
+	const start = at(13), mid = at(7), end = at(1);
+	A(start.hands[1][1] > end.hands[1][1] && start.hands[1][0] < end.hands[1][0] && start.swingAng > mid.swingAng && mid.swingAng > end.swingAng, 'the swing: the blade hand goes from high and behind to low and in front, its angle falling all the way', [start.hands[1], mid.hands[1], end.hands[1]]);
+	A(mid.lean > 0.9 && P({}).swingAng === undefined, 'mid-swing the body leans into it; at rest there is no swing');
+}
+{
 	// every pose draws, both ways, every character
 	let calls = 0, ok = true;
 	const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : typeof k === 'string' && /^[a-z]/.test(k) && !['fillStyle', 'strokeStyle', 'lineWidth', 'lineCap', 'lineJoin', 'globalAlpha'].includes(k) ? (...a) => { calls++; if (a.some((v) => typeof v === 'number' && !Number.isFinite(v))) ok = false; } : undefined), set: (t, k, v) => { t[k] = v; return true; } });
-	for (const o of [...Object.values(POSES), { mode: 'crawl', vx: 100 }, { mode: 'stun' }]) for (const face of [1, -1]) for (const who of [0, 1, 2, 3]) {
+	for (const o of [...Object.values(POSES), { mode: 'crawl', vx: 100 }, { mode: 'stun' }, { swing: 9 }, { hp: 0 }]) for (const face of [1, -1]) for (const who of [0, 1, 2, 3]) {
 		try { D.drawPlayerForTest(ctx, { ...base(), ...o, face }, 3, 0, 0, 1000, who); } catch (e) { ok = false; console.log(e.message); }
 	}
 	A(ok && calls > 500, `every pose draws, facing either way, for each of the 4 adventurers (${calls} draw calls, every number finite)`);
+}
+{
+	// THE CREATURES: each draws in every state (asleep, about, moving, rising, falling, stunned, dead), the canvas left as it was found
+	const { KINDS } = await import('../../descent/js/things.js');
+	let calls = 0, ok = true, depth = 0, bad = [];
+	const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'save' ? () => depth++ : k === 'restore' ? () => depth-- : typeof k === 'string' && /^[a-z]/.test(k) && !['fillStyle', 'strokeStyle', 'lineWidth', 'lineCap', 'lineJoin', 'globalAlpha'].includes(k) ? (...a) => { calls++; if (a.some((v) => typeof v === 'number' && !Number.isFinite(v))) ok = false; } : undefined), set: (t, k, v) => { t[k] = v; return true; } });
+	const kinds = ['rat', 'wing', 'spider', 'maw', 'eel', 'ember', 'armour', 'grasp', 'wisp'].filter((k) => KINDS[k]);
+	for (const k of kinds) for (const st of [{ st: 0 }, { st: 1 }, { st: 1, vx: 300, x: 9000 }, { st: 1, vy: -300 }, { st: 1, vy: 300 }, { st: 1, stun: 30 }, { st: 1, dead: 1 }]) for (const face of [1, -1]) {
+		depth = 0;
+		try { D.drawThingForTest(ctx, { k, id: 3, x: 4000, y: 4000, vx: 0, vy: 0, face, stun: 0, dead: 0, cool: 0, fire: 0, ay: 2, ax: 0, ...st }, 3, 0, 0, 1000); } catch (e) { ok = false; bad.push(k + ': ' + e.message); }
+		if (depth !== 0) bad.push(k + ' ' + J(st) + ' left the canvas ' + depth + ' save(s) deep');
+	}
+	A(ok && !bad.length && calls > 300 && kinds.length >= 8, `every creature (${kinds.join(', ')}) draws in every state, facing either way, and leaves the canvas as it found it`, bad.slice(0, 3));
+	// the rat's legs scurry with the distance it runs; the maw is taller leaping than landing
+	const legs = (x) => { const lines = []; const c2 = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'lineTo' ? (a, b) => lines.push(Math.round(a * 10) + ',' + Math.round(b * 10)) : typeof k === 'string' && /^[a-z]/.test(k) ? () => {} : undefined), set: (t, k, v) => { t[k] = v; return true; } }); D.drawThingForTest(c2, { k: 'rat', id: 1, x, y: 0, vx: 300, vy: 0, face: 1, stun: 0, dead: 0, cool: 0, fire: 0 }, 3, x / 256 * 3, 0, 1000); return lines.slice(0, 4).join(' '); };
+	A(legs(2560) !== legs(2560 + 400), "a running rat's legs move as it goes");
 }
 A.done();

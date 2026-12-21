@@ -587,6 +587,11 @@ export function poseOf(p, time) {
 		P.hip = [0, 9 + Math.abs(Math.cos(ph)) * 0.6];
 	}
 	if (p.hold && mode !== 'climb' && mode !== 'hang') P.hands = [[4, 15], [6, 15]];   // (carrying: both hands out in front)
+	// THE SWING (or a throw): the near arm sweeps from up behind the head down to the front, the body leaning into it
+	if (p.swing > 0) {
+		const a = 1 - p.swing / P_SWING(), ang = (125 - a * 165) * Math.PI / 180;
+		P.hands = [P.hands[0], [Math.cos(ang) * 7, 15 + Math.sin(ang) * 7]]; P.swingAng = ang; P.lean = Math.max(P.lean, 1.2 * Math.sin(a * Math.PI)); P.armBend = 0.4;
+	}
 	return P;
 }
 function drawPlayer(ctx, p, k, camX, camY, time, who) {
@@ -609,6 +614,15 @@ function drawPlayer(ctx, p, k, camX, camY, time, who) {
 		} else { ctx.fillStyle = L.eye; ctx.fillRect(X(cx + 4 * f) - k / 2, Y(h - 5), k * 1.5, k * 1.5); }
 		return;
 	}
+	if (p.hp <= 0) {   // DOWN: fallen on its side, the cloak in a heap, the lantern out
+		ctx.fillStyle = L.shade; poly(ctx, [X(cx - 9 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 5 * f), Y(h - 5), X(cx - 4 * f), Y(h - 7)]);
+		ctx.fillStyle = L.cloak; poly(ctx, [X(cx - 7 * f), Y(h), X(cx + 8 * f), Y(h), X(cx + 3 * f), Y(h - 4)]);
+		const [ax, ay] = B(-8, 1), [bx, by] = B(-13, 0.5); limb(ctx, ax, ay, bx, by, 0, 2 * k, RIG.leg);
+		ctx.strokeStyle = '#12161a'; ctx.lineWidth = Math.max(1, k * 0.8); const [ex, ey] = B(5, 3.5);
+		ctx.beginPath(); ctx.moveTo(ex - k, ey - k); ctx.lineTo(ex + k, ey + k); ctx.moveTo(ex + k, ey - k); ctx.lineTo(ex - k, ey + k); ctx.stroke();
+		ctx.fillStyle = '#6e5433'; poly(ctx, [...B(10, 1), ...B(12, 3), ...B(14, 1), ...B(12, -1)]);
+		return;
+	}
 	const P = poseOf(p, time), lw = 2.2 * k;
 	const [hx, hy] = B(P.hip[0] + P.lean * 0.3, P.hip[1]), [nx, ny] = B(P.neck[0] + P.lean, P.neck[1]);
 	// the far leg and arm first (darker), then the cloak, then the near ones
@@ -627,6 +641,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who) {
 	// the blade: in the near hand, or slung over the back while climbing or hanging
 	ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, k); ctx.beginPath();
 	if (p.mode === 'hang' || p.mode === 'mantle' || p.mode === 'climb' || p.hold) { const [bx, by] = B(-3, 18), [ex2, ey2] = B(-7, 7); ctx.moveTo(bx, by); ctx.lineTo(ex2, ey2); }
+	else if (P.swingAng !== undefined) { const [wx, wy] = B(P.hands[1][0], P.hands[1][1]); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.cos(P.swingAng) * 8 * k * f, wy - Math.sin(P.swingAng) * 8 * k); }   // (the blade along the arm's arc)
 	else { const [wx, wy] = B(P.hands[1][0], P.hands[1][1]); ctx.moveTo(wx, wy); ctx.lineTo(wx + 3 * k * f, wy - 6 * k); }
 	ctx.stroke();
 	arm(1, L.cloak);
@@ -642,6 +657,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who) {
 const P_SWING = () => P.SWING, PREACH = () => P.REACH;
 /** (for the tests: the adventurer drawn by itself) */
 export const drawPlayerForTest = (...a) => drawPlayer(...a);
+export const drawThingForTest = (...a) => drawThing(...a);
 
 function flame(ctx, x, y, u, time) {
 	const a = Math.sin(time / 70), b = Math.sin(time / 43 + 1);
@@ -668,12 +684,22 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = hot && th.fuse < 40 ? '#b3261e' : PAL.iron; poly(ctx, [X(w / 2), Y(0), X(w), Y(h / 2), X(w / 2), Y(h), X(0), Y(h / 2)]);
 		ctx.fillStyle = PAL.stoneDark; poly(ctx, [X(w / 2), Y(1), X(w - 1.5), Y(h / 2), X(w / 2), Y(3.5)]);
 		if (th.fuse > 0) { ctx.fillStyle = hot ? PAL.fireHot : PAL.fire; poly(ctx, [X(w / 2 - 1.5), Y(0), X(w / 2 + 1), Y(-3.5 - (hot ? 1.5 : 0)), X(w / 2 + 2), Y(0)]); }
-	} else if (th.k === 'rat') {
-		const f = th.face, cx = w / 2, down = th.dead || th.stun > 0;
-		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.ratDark; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 3 * f), Y(down ? 3 : 1), X(cx - 4 * f), Y(2)]);
-		ctx.fillStyle = th.dead ? PAL.stone : PAL.rat; poly(ctx, [X(cx - 3 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 2 * f), Y(down ? 4 : 2)]);
-		ctx.strokeStyle = PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 5 * f), Y(h - 2)); ctx.lineTo(X(cx - 9 * f), Y(h - 4)); ctx.stroke();
-		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5), u * 1.4, u * 1.4); }
+	} else if (th.k === 'rat') {   // (stage B: legs that scurry with the distance run, a tail that wiggles; dead, on its back)
+		const f = th.face, cx = w / 2, dead = th.dead, stun = th.stun > 0, moving = !dead && !stun && Math.abs(th.vx || 0) > 30;
+		const ph = (th.x / 256) / 1.6, bob = moving ? Math.abs(Math.sin(ph)) * 0.8 : 0, tail = Math.sin(time / 140 + th.id) * (moving ? 2 : 1);
+		ctx.strokeStyle = dead ? PAL.stoneDark : PAL.ratDark; ctx.lineWidth = Math.max(1, u); ctx.lineCap = 'round';
+		if (dead) {   // belly up, legs in the air
+			ctx.fillStyle = PAL.stoneDark; poly(ctx, [X(cx - 6 * f), Y(h - 3), X(cx + 6 * f), Y(h - 3), X(cx + 4 * f), Y(h), X(cx - 5 * f), Y(h)]);
+			ctx.beginPath(); for (let i = 0; i < 4; i++) { const lx = cx + (-4 + i * 2.6) * f; ctx.moveTo(X(lx), Y(h - 3)); ctx.lineTo(X(lx + 0.6), Y(h - 6)); } ctx.stroke();
+		} else {
+			ctx.beginPath();
+			for (let i = 0; i < 4; i++) { const lx = cx + (-4 + i * 2.6) * f, sw = moving ? Math.sin(ph + i * Math.PI / 2) * 1.3 : 0; ctx.moveTo(X(lx), Y(h - 2 - bob)); ctx.lineTo(X(lx + sw * f), Y(h)); }
+			ctx.moveTo(X(cx - 5 * f), Y(h - 2 - bob)); ctx.lineTo(X(cx - 8 * f), Y(h - 4 + tail)); ctx.lineTo(X(cx - 11 * f), Y(h - 3 - tail)); ctx.stroke();
+			ctx.fillStyle = PAL.ratDark; poly(ctx, [X(cx - 6 * f), Y(h - 1 - bob), X(cx + 6 * f), Y(h - 1 - bob), X(cx + 3 * f), Y((stun ? 3 : 1) - bob), X(cx - 4 * f), Y(2 - bob)]);
+			ctx.fillStyle = PAL.rat; poly(ctx, [X(cx - 3 * f), Y(h - 1 - bob), X(cx + 6 * f), Y(h - 1 - bob), X(cx + 2 * f), Y((stun ? 4 : 2) - bob)]);
+			ctx.fillStyle = PAL.ratDark; poly(ctx, [X(cx + 1.5 * f), Y(1.5 - bob), X(cx + 2.5 * f), Y(-0.8 - bob), X(cx + 3.6 * f), Y(1.8 - bob)]);   // an ear
+			ctx.fillStyle = stun ? PAL.spark : '#ff5a4a'; ctx.fillRect(X(cx + 3.5 * f) - u / 2, Y(h - 4.5 - bob), u * 1.4, u * 1.4);
+		}
 	}
 	else if (th.k === 'idol') {
 		const whole = th.var === 1, gl = whole ? 0.75 + 0.25 * Math.sin(time / 200) : 1;
@@ -823,20 +849,25 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = PAL.spike; poly(ctx, [X(f > 0 ? w : 0), Y(1.5), X(f > 0 ? w - 4 : 4), Y(-0.5), X(f > 0 ? w - 4 : 4), Y(3.5)]);
 	} else if (th.k === 'wing') {
 		const cx = w / 2, down = th.dead || th.stun > 0, flap = th.st === 0 || down ? 0 : Math.sin(time / 45 + th.id) * 4;
+		if (th.st !== 0 && !down) { const by = Math.sin(time / 45 + th.id + 1.2) * 0.9 * u; ctx.save(); ctx.translate(0, by); }   // (flying: the body rises and falls with each beat)
 		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.wingDark;
 		if (th.st === 0 && !down) poly(ctx, [X(cx - 4), Y(0), X(cx + 4), Y(0), X(cx + 2), Y(h), X(cx - 2), Y(h)]);   // roosting: folded, hanging from the roof
 		else { poly(ctx, [X(cx), Y(3), X(cx - 9), Y(1 - flap), X(cx - 4), Y(6)]); poly(ctx, [X(cx), Y(3), X(cx + 9), Y(1 - flap), X(cx + 4), Y(6)]); }
 		ctx.fillStyle = th.dead ? PAL.stone : PAL.wing; poly(ctx, [X(cx - 3), Y(2), X(cx + 3), Y(2), X(cx), Y(h)]);
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(cx - 2) - u / 2, Y(3.2), u * 1.2, u * 1.2); ctx.fillRect(X(cx + 1.4) - u / 2, Y(3.2), u * 1.2, u * 1.2); }
+		if (th.st !== 0 && !down) ctx.restore();
 	} else if (th.k === 'spider') {
 		const cx = w / 2;
 		if (th.st === 0 && !th.dead) { ctx.strokeStyle = 'rgba(230,240,235,0.75)'; ctx.lineWidth = Math.max(1, u * 0.8); ctx.beginPath(); ctx.moveTo(X(cx), Y(0)); ctx.lineTo(X(cx), (th.ay + 1) * T * k - camY); ctx.stroke(); }   // its thread, plain to see
 		ctx.strokeStyle = th.dead ? PAL.stoneDark : PAL.spiderLit; ctx.lineWidth = Math.max(1, u);
-		ctx.beginPath(); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { ctx.moveTo(X(cx + sx * 2), Y(3 + i)); ctx.lineTo(X(cx + sx * (5 + i % 2)), Y(1 + i * 2)); ctx.lineTo(X(cx + sx * 6), Y(h)); } ctx.stroke();
+		const walk = !th.dead && th.stun <= 0 && (Math.abs(th.vx || 0) > 20 || Math.abs(th.vy || 0) > 20) ? 1 : 0.25;   // (its legs work as it goes; at rest they twitch)
+		ctx.beginPath(); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const lg = Math.sin(time / 70 + i * 2.1 + (sx > 0 ? Math.PI : 0) + th.id) * walk; ctx.moveTo(X(cx + sx * 2), Y(3 + i)); ctx.lineTo(X(cx + sx * (5 + i % 2)), Y(1 + i * 2 - lg)); ctx.lineTo(X(cx + sx * (6 + lg * 0.6)), Y(h)); } ctx.stroke();
 		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.spider; poly(ctx, [X(cx), Y(0), X(cx + 4), Y(4), X(cx), Y(h), X(cx - 4), Y(4)]);
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(cx - 1.6) - u / 2, Y(4), u * 1.1, u * 1.1); ctx.fillRect(X(cx + 1.2) - u / 2, Y(4), u * 1.1, u * 1.1); }
 	} else if (th.k === 'maw') {
 		const f = th.face, cx = w / 2, chew = th.cool > 0 && !th.dead ? Math.abs(Math.sin(time / 90)) * 2 : 0;
+		const sy = th.dead ? 1 : (th.vy || 0) < -20 ? 1.14 : (th.vy || 0) > 20 ? 0.94 : 1 + Math.sin(time / 420 + th.id) * 0.045;   // (a breath; tall as it leaps, squat as it drops)
+		ctx.save(); ctx.translate(X(cx), Y(h)); ctx.scale(1 / Math.sqrt(sy), sy); ctx.translate(-X(cx), -Y(h));
 		ctx.fillStyle = th.dead ? PAL.stoneDark : PAL.mawDark; poly(ctx, [X(cx - 7 * f), Y(h), X(cx - 6 * f), Y(3), X(cx), Y(0), X(cx + 7 * f), Y(4), X(cx + 7 * f), Y(h)]);
 		ctx.fillStyle = th.dead ? PAL.stone : PAL.maw; poly(ctx, [X(cx - 5 * f), Y(h), X(cx - 4 * f), Y(4), X(cx), Y(1), X(cx + 3 * f), Y(5), X(cx + 2 * f), Y(h)]);
 		if (!th.dead) {
@@ -844,6 +875,7 @@ function drawThing(ctx, th, k, camX, camY, time) {
 			ctx.fillStyle = PAL.spike; for (let i = 0; i < 3; i++) poly(ctx, [X(cx + (2 + i * 2) * f), Y(6.5 - chew), X(cx + (3 + i * 2) * f), Y(8.5 - chew), X(cx + (4 + i * 2) * f), Y(6.5 - chew)]);
 			ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.fireHot; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(3), u * 1.6, u * 1.6);
 		}
+		ctx.restore();
 	}
 	if (th.fire > 0) flame(ctx, X(w / 2), Y(2), u * 0.9, time + th.id * 53);
 }
