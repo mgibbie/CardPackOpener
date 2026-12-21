@@ -116,7 +116,15 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   Their powers were built from the sheet's texts; the cards keep the words and print other banners: Ice Power and Hide are
 //   Sky (blue + white: the Pet's own colors, so, like any Quick power, they go off when the Pet turns Sky again, not at the
 //   start), Egg Shell is Buttermilk (yellow + white), Cloud Walk is Blue, Little Footprints and Secret Dance are always on.
-export const RP_RULES_REV = 15;
+// 16 (2026-12-20, the third printing, batch 2): Fluffy / Lighty, Cocororo (both forms) and Cookie Man (`since: 16`). This
+//   engine's readings: Gentle Glide is Playtime's words, so Playtime's power; Zap! scraps a card at random from the Rival's
+//   hand (it is hidden); LIGHTY'S LIGHTNING (the owner, 2026-12-20: "targets" = any throw or power that picks the pet): a
+//   Rival's Pet that throws a color at, or picks with a power, a Pet on Lighty's painter's Palette is wiped out after it
+//   (the throw or the power still happens); Thunk is Hide's power; Moonlight goes off when Cocororo is revealed; Daylight:
+//   wiped out, the golem turns back into Cocororo instead (its colors scrapped); Stone Guardian: no color lands on the
+//   golem painter's other Pets, from any thrower; Chocolate Chip Blaster throws 1 of Cookie Man's own colors at any Pet in
+//   play (wherever he stands); Chocolate Kick moves 1 Pet off the Canvas, then takes every color on it into the hand.
+export const RP_RULES_REV = 16;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -417,6 +425,7 @@ function toPalette(S, uid) {
 }
 function wipe(S, uid, why) {
 	if (fakeOut(S, uid)) return;   // (rules rev 12, Macey)
+	if (daylight(S, uid)) return;  // (rules rev 16, Cocororo's golem)
 	if (scam(S, uid)) return;      // (rules rev 13, The Scammer)
 	const pet = S.pets[uid], P = P_(S, pet.owner);
 	const shield = powerOn(S, uid, 'lightningShield'), kept = [];   // (Lightning Shield: its colors are thrown, not scrapped)
@@ -442,6 +451,33 @@ function fakeOut(S, uid) {
 	ev(S, { t: 'fakeout', uid });
 	scrapTop(S, uid, k);
 	return true;
+}
+/** Daylight (Cocororo, its golem form): "If Cocororo is wiped out: transform Cocororo instead!" -> true: not wiped out. */
+function daylight(S, uid) {
+	if (!PW(S) || S.rev < 16 || !powerOn(S, uid, 'daylight')) return false;
+	ev(S, { t: 'daylight', uid });
+	transform(S, uid);
+	return true;
+}
+/** Stone Guardian (Cocororo's golem): "Your other pets can't be splatted." Force Field (Pebble) comes later. Why no color
+ *  of `c` may land on this Pet now (a string), or null. */
+function unsplat(S, uid, c) {
+	if (!PW(S) || S.rev < 16 || !S.pets[uid]) return null;
+	const g = withPower(S, 'stoneGuardian').find((k) => k !== uid && S.pets[k].owner === S.pets[uid].owner);
+	if (g) return `${nameOf(S, uid)} can't be splatted (${nameOf(S, g)}'s Stone Guardian)`;
+	return null;
+}
+/**
+ * Lightning (Lighty; the owner, 2026-12-20: "targets" is any throw or power that picks the pet): "If a Rival's pet targets
+ * a pet on your Palette: wipe out that Rival's pet." `from` (a Pet) has just thrown at, or picked with a power, Pet `to`.
+ */
+function struck(S, from, to, zone) {
+	if (!PW(S) || S.rev < 16 || !from || !S.pets[from] || !S.pets[to] || !notWiped(S, from)) return;
+	if ((zone || whereIs(S, to).zone) !== 'palette' || allies(S, S.pets[from].owner, S.pets[to].owner)) return;
+	const lighty = withPower(S, 'lightningLighty').find((k) => allies(S, S.pets[k].owner, S.pets[to].owner));
+	if (!lighty) return;
+	ev(S, { t: 'lightning', uid: lighty, hit: from, at: to });
+	if (shielded(S, from)) ev(S, { t: 'saved', uid: from }); else wipe(S, from, 'power');
 }
 /**
  * Blox Fruits Rolex (The Scammer): "If The Scammer is wiped out: swap him with a Rival's Extra Pet. (If no Rivals have any
@@ -626,7 +662,11 @@ function sweep(S, prime = false) {
 	for (const u of Object.keys(S.pw.hidden)) {
 		const w = whereIs(S, u);
 		if (w.zone === 'wiped' || w.zone === 'extra') delete S.pw.hidden[u];
-		else if (w.top) { delete S.pw.hidden[u]; ev(S, { t: 'reveal', uid: u }); settle(S, u); }
+		else if (w.top) {
+			delete S.pw.hidden[u]; ev(S, { t: 'reveal', uid: u }); settle(S, u);
+			// Moonlight (Cocororo): "If Cocororo is revealed: transform Cocororo!"
+			if (S.rev >= 16 && powerOn(S, u, 'moonlight')) S.q.push({ key: 'moonlight', name: 'Moonlight', uid: u, who: S.pets[u].owner });
+		}
 	}
 	const tops = WHEEL.map((c) => topOf(S.canvas[c])).filter(Boolean);
 	for (const u of Object.keys(S.pets)) {
@@ -657,7 +697,9 @@ function resolve(S) {
 			sweep(S); checkWin(S); continue;
 		}
 		if (!e.said) { e.said = 1; ev(S, { t: 'power', uid: e.uid, seat: e.who, name: e.name }); }
+		const hit = 'pick' in e ? pickedPet(S, e.pick) : null, hitZone = hit ? whereIs(S, hit).zone : null;
 		const ask = EFFECT[e.key] ? EFFECT[e.key](S, e) : null;
+		if (hit) struck(S, e.uid, hit, hitZone);   // (Lighty: a power that picked a Pet on her Palette)
 		if (S.pending) return;   // (it threw a color and a Newspaper may answer: the power goes on when the throw is settled)
 		if (ask) { S.choice = { seat: e.who, uid: e.uid, name: e.name, prompt: ask.prompt, opts: ask.opts }; return; }
 		S.q.shift();
@@ -680,6 +722,8 @@ const petLabel = (S, uid) => `${nameOf(S, uid)} (${P_(S, S.pets[uid].owner).name
 const SYM = ['left swatch', 'right swatch'];   // (the maker's word for 1 color on a Pet, 2026-12-08)
 const topC = (S, uid, k) => COLOR_NAME[S.cards[topOf(S.pets[uid].slots[k])].c];
 const take = (e) => { const v = e.pick; delete e.pick; return v; };
+/** The Pet a power's answer picks, if it picks one (a Pet's id, or { uid, ... }). */
+const pickedPet = (S, v) => (typeof v === 'string' && S.pets[v] ? v : v && typeof v === 'object' && typeof v.uid === 'string' && S.pets[v.uid] ? v.uid : null);
 const ask = (prompt, opts, skip) => (opts.length ? { prompt, opts: skip ? [...opts, { label: skip, v: null }] : opts } : null);
 /**
  * NO PETS IN PLAY (rules rev 8, the maker): none of this painter's Pets is showing on their Palette or the Canvas, and they
@@ -731,12 +775,14 @@ function healOne(S, e) {
 	return ask('Heal which of your wiped-out Pets?', w.map((u) => ({ label: nameOf(S, u), v: u })));
 }
 const healAll = (S, seat) => { for (const u of P_(S, seat).wiped.slice()) healPet(S, u); };
-const throwOpts = (S, seat, from) => allInPlay(S).filter((u) => u !== from && !guardedFrom(S, seat, u) && !(mischiefOf(S, from) && !allies(S, S.pets[from].owner, S.pets[u].owner))).flatMap((u) => [0, 1].map((k) => ({ label: `at ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } })));
+const throwOpts = (S, seat, from) => allInPlay(S).filter((u) => u !== from && !guardedFrom(S, seat, u) && !unsplat(S, u) && !(mischiefOf(S, from) && !allies(S, S.pets[from].owner, S.pets[u].owner))).flatMap((u) => [0, 1].map((k) => ({ label: `at ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } })));
 function powerThrow(S, seat, from, cid, to, k) {
 	if (!inPlay(S, to) || !throwable(S, S.cards[cid].c)) { P_(S, S.cards[cid].owner).scrap.push(cid); return; }
 	to = redirect(S, seat, to);
 	if (wardOf(S, S.pets[to].owner) === S.cards[cid].c) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'warded', uid: to, c: S.cards[cid].c }); return; }   // (Flutter By)
+	if (unsplat(S, to, S.cards[cid].c)) { P_(S, S.cards[cid].owner).scrap.push(cid); ev(S, { t: 'stone', uid: to, c: S.cards[cid].c }); return; }   // (Stone Guardian)
 	ev(S, { t: 'throw', seat, uid: from, to, toSlot: k, c: S.cards[cid].c, power: true });
+	struck(S, from, to);   // (Lighty)
 	if (S.rev >= 7) {   // (the maker, 2026-12-09: a Newspaper can answer a color a power throws, too)
 		const asked = paperHolders(S, seat);
 		if (asked.length) { S.pending = { by: seat, card: cid, to, toSlot: k, ask: asked, ...(from ? { from } : {}) }; S.phase = 'react'; return; }
@@ -953,7 +999,7 @@ const EFFECT = {
 		}
 		if (!inPlay(S, e.uid)) return null;
 		const covers = [...P_(S, e.who).palette.map(topOf), ...WHEEL.map((c) => topOf(S.canvas[c]))].filter((u) => u && u !== e.uid);
-		return ask(`Hide: hide ${nameOf(S, e.uid)} under which Pet?`, covers.map((u) => ({ label: `under ${petLabel(S, u)}`, v: u })), "Don't hide");
+		return ask(`${e.name}: hide ${nameOf(S, e.uid)} under which Pet?`, covers.map((u) => ({ label: `under ${petLabel(S, u)}`, v: u })), "Don't hide");
 	},
 	secretDance: (S, e) => {
 		if (!e.st) { e.st = 1; drawN(S, e.who, 5); }
@@ -1356,6 +1402,58 @@ function takeCard(S, who, uid, slot, name) {
 	settle(S, uid);
 }
 EFFECT.playtime = EFFECT.floatingCarrot;   // (Poppy: "Move a color from 1 pet to another pet", the same words as Floating Carrot)
+// ---- the third printing, batch 2 (rules 16)
+EFFECT.gentleGlide = EFFECT.floatingCarrot;   // (Fluffy: Playtime's words)
+EFFECT.thunk = (S, e) => (powerOf(S, e.uid, 'thunk') ? EFFECT.hide(S, e) : null);   // (Cocororo: "Hide Cocororo under another pet." Not the golem's: revealed, Moonlight may have turned it first)
+EFFECT.moonlight = transformStep;             // (Cocororo: revealed, it turns into the golem)
+// (Fluffy) "Scrap 1 card from a Rival's hand, then transform Fluffy into Lighty!" The card is one at random: hands are hidden.
+EFFECT.zap = (S, e) => {
+	if (!e.st) {
+		const r = pickRival(S, e, "Zap!: scrap 1 card from whose hand?", (rv) => {
+			const H = P_(S, rv).hand; if (!H.length) return;
+			const rr = makeRng(0).at(S.rng), cid = H.splice(Math.floor(rr() * H.length), 1)[0]; S.rng = rr.state();
+			P_(S, S.cards[cid].owner).scrap.push(cid);
+			ev(S, { t: 'zaphand', uid: e.uid, seat: rv, c: S.cards[cid].c });
+		});
+		if (r) return r;
+		e.st = 1;
+	}
+	return transformStep(S, e);
+};
+// (Cookie Man) "Cookie Man throws 1 color at any pet." One of his own colors (a Color Card on him), at any Pet in play.
+EFFECT.chocolateChipBlaster = (S, e) => {
+	if (!inPlay(S, e.uid)) return null;
+	const ks = [0, 1].filter((k) => S.pets[e.uid].slots[k].length);
+	if (e.slot == null) {
+		if (!ks.length) return null;
+		if (ks.length === 1) e.slot = ks[0];
+		else if ('pick' in e) { e.slot = take(e); if (e.slot == null) return null; }
+		else return ask('Chocolate Chip Blaster: throw which of Cookie Man\'s colors?', ks.map((k) => ({ label: `${topC(S, e.uid, k)} (${SYM[k]})`, v: k })), 'None');
+	}
+	if (!S.pets[e.uid].slots[e.slot].length) return null;   // (the color is gone meanwhile)
+	if (!('pick' in e)) {
+		const c = S.cards[topOf(S.pets[e.uid].slots[e.slot])].c;
+		return ask(`Chocolate Chip Blaster: throw the ${COLOR_NAME[c]} at which Pet?`, allInPlay(S).filter((u) => u !== e.uid && !guardedFrom(S, e.who, u) && !unsplat(S, u)).flatMap((u) => [0, 1].map((k) => ({ label: `at ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } }))), 'None');
+	}
+	const v = take(e);
+	if (!v || !inPlay(S, v.uid) || !S.pets[e.uid].slots[e.slot].length) return null;
+	const cid = S.pets[e.uid].slots[e.slot].pop();
+	settle(S, e.uid);   // (throwing happens first: the thrower's own colors change)
+	powerThrow(S, e.who, e.uid, cid, v.uid, v.slot);
+	return null;
+};
+// (Cookie Man) "Move 1 pet off the Canvas and take all of its colors." Off the Canvas, then every color on it into the hand.
+EFFECT.chocolateKick = (S, e) => {
+	if ('pick' in e) {
+		const u = take(e);
+		if (u && whereIs(S, u).zone === 'canvas' && !stuck(S, u)) {
+			ev(S, { t: 'shove', uid: e.uid, hit: u }); pushOff(S, e.uid, u);
+			for (let n = 0; n < 12 && notWiped(S, u) && (S.pets[u].slots[0].length || S.pets[u].slots[1].length); n++) takeCard(S, e.who, u, S.pets[u].slots[1].length ? 1 : 0, 'Chocolate Kick');
+		}
+		return null;
+	}
+	return ask('Chocolate Kick: move which Pet off the Canvas (and take its colors)?', canvasTops(S).filter((u) => !guardedFrom(S, e.who, u, false) && !stuck(S, u)).map((u) => ({ label: petLabel(S, u), v: u })), 'None');
+};
 /**
  * The end of a turn. Soak Up the Sun (Palee): "If Palee is not painted at the end of your turn: take 1 color from your scrap
  * pile and paint Palee with it." It is asked before the turn passes; the turn passes when it is answered (S.ending).
@@ -1467,6 +1565,7 @@ export function why(S, seat, a) {
 			const g = guardedFrom(S, seat, a.to); if (g) return g;
 			const tc = S.cards[topOf(S.pets[a.from].slots[a.slot])].c;
 			if (wardOf(S, S.pets[a.to].owner) === tc) return `${P_(S, S.pets[a.to].owner).name}'s Pets can't be splatted by ${COLOR_NAME[tc]} until their next turn (Flutter By)`;
+			const us = unsplat(S, a.to, tc); if (us) return us;
 		}
 		return null;
 	}
@@ -1530,6 +1629,7 @@ export function act(S, seat, a) {
 		settle(S, a.from);   // (throwing happens first: the thrower's own colors change)
 		checkWin(S);
 		if (S.over) { P_(S, S.cards[cid].owner).scrap.push(cid); return null; }
+		struck(S, a.from, to);   // (Lighty: the thrower is wiped out; its color still flies)
 		// a Newspaper can stop it: everyone else holding one is asked, in turn order from the thrower
 		const ask = [];
 		for (let k = 1; k <= S.players.length; k++) { const Q = S.players[(S.cur + k) % S.players.length]; if (!Q.out && Q.seat !== seat && Q.hand.some((x) => S.cards[x].c === 'N')) ask.push(Q.seat); }
