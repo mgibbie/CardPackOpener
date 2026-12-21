@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-14",
+	"generated": "2026-12-21",
 	"micatroAtlas": {
 		"@poke_primal_orbs": {
 			"src": "/micatro/mods/pokermon/assets/2x/primal_orbs.png",
@@ -444,6 +444,38 @@
 		}
 	},
 	"entries": [
+		{
+			"sha": "19ee5c9",
+			"date": "2026-12-18",
+			"kind": "patch",
+			"title": "Silence removes stat changes; an unfinished overworld battle follows the account [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "35171f6",
+			"date": "2026-12-18",
+			"kind": "patch",
+			"title": "Lorequest: Fight! boots the next fight in seconds when the server is slow [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "1107620",
+			"date": "2026-12-18",
+			"kind": "patch",
+			"title": "Battlecards/Lorequest: playtester reports batch 1 (15 cards, target prompts, frozen canvas, replay links, gold) [full gate]",
+			"body": "",
+			"cards": []
+		},
+		{
+			"sha": "7930fad",
+			"date": "2026-12-18",
+			"kind": "patch",
+			"title": "Overworld: shops sell their own goods (Poké Doll), a beaten trainer still takes the story step (Rusturf) [full gate]",
+			"body": "",
+			"cards": []
+		},
 		{
 			"sha": "8fe3d3b",
 			"date": "2026-12-12",
