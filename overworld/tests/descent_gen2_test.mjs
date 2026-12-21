@@ -13,6 +13,7 @@
 import * as L from '../../descent/js/lvl.js';
 import * as G from '../../descent/js/gen2.js';
 import { reach } from '../../descent/js/gen.js';
+import * as G1 from '../../descent/js/gen.js';
 import { streams } from '../../site/plat/rng.js';
 import { hashJSON } from '../../site/plat/tape.js';
 import { findMachines } from '../../descent/js/forge.js';
@@ -145,7 +146,7 @@ ab
 		doorsOk: 0, doors: 0, backOk: 0, spaced: 0, noDoor: 0, tunnels: 0, tunnelOk: 0, onFloor: 0, onFloorOf: 0, capsOk: 0, noNear: 0, spikesL1: 0, spikesLate: 0, arrowsOk: 0, roofOk: 0, roofOf: 0, one: 0 };
 	const solid = (g, x, y) => isSolid(g.get(x, y));
 	for (let s = 1; s <= N; s++) {
-		const k = 1 + (s % 4), lv = G.makeLevel2(s, k, 'roots', { areaLevel: k, areaLevels: 4 });
+		const k = 1 + (s % 4), lv = G.makeLevel2(s, k, 'roots', { areaLevel: k, areaLevels: 4, rev: 12 })   // (stage A2's rules: before the gold budget trimmed hoards);
 		const hot = new Set(), R = reach(lv.front, lv.entrance.x, lv.entrance.y, hot);
 		const special = lv.rooms.map((r, i) => ({ ...r, i })).filter((r) => G.SPECIAL.includes(r.kind));
 		if (k >= 2) stat.lateLevels++;
@@ -338,6 +339,53 @@ ab
 	A(embers > N && noMaw, `embers (${embers}); no maw toads, no strider`);
 	A(vents > N * 3 && presses > N * 3 && machinesOk, `flame vents (${vents}) and presses (${presses}) from the templates, found by the engine as machines; every press hangs from rock`);
 	A(tries / N < 2, `a level is rarely thrown away (${(tries / N).toFixed(2)} extra tries on average)`);
+}
+
+// ---------- stage A4 part 3 (rules 14): the Vaults and the Hidden Archive by gen2; every area's gold as before
+{
+	// (fingerprints of the levels runs on rules 13 play: the Rootworks' 4, the Cisterns' 3 and the Forge's 3 for each seed,
+	// gen2 rules 12, taken before rules 14 was written)
+	const PIN13 = [2998071925, 1667687156, 1731107401, 2560751225, 2837571376, 381228378, 438544414, 3974685430, 1979511495, 24655313, 283437167, 873010667, 3868669341, 1517012759, 1990089446, 997754698, 3024783186, 1317718707, 2848867058, 3978179158, 1314227048, 591175102, 2589631839, 4143858560, 578308279, 4049824833, 220661294, 3329831804, 517948671, 1096186314, 983066362, 2076540196, 3786501544, 1758048801, 1671907170, 1085044940, 1245300272, 2515584810, 3655826706, 1499035888, 1440399322, 3469968689, 913398914, 1231052914, 1668593840, 1335491811, 1666510999, 514012003, 1676839512, 3447590870, 3868366664, 4133189418, 3641006441, 1104434531, 2192075043, 2725598459, 511287769, 641971128, 1750408337, 2189045237, 2828674537, 558083527, 2317285859, 2376602139, 2229880192, 589121645, 2218930243, 1344772220, 2544564267, 2570935270, 3317189922, 4186345211, 3841834709, 2490952777, 2800407642, 666158868, 2143255523, 143491196, 3018818088, 3593113747];
+	const fp = (lv) => hashJSON([lv.front.snapshot(), lv.back.snapshot(), lv.things, lv.traps, lv.doors, lv.shop, lv.shrine, lv.exit2, lv.liquids, lv.spring]);
+	const got = [];
+	for (const seed of [1, 7, 42, 99, 314, 2718, 4096, 65537]) { for (let n = 1; n <= 4; n++) got.push(fp(G.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: 12 }))); for (const area of ['cisterns', 'forge']) for (let n = 1; n <= 3; n++) got.push(fp(G.makeLevel2(seed, 4 + n, area, { areaLevel: n, areaLevels: 3, rev: 12 }))); }
+	A(J(got) === J(PIN13), 'gen2 rules 12 (what runs on rules 12 and 13 play): the very levels they gave before rules 14 (80 pinned)');
+	for (const area of ['vaults', 'archive']) { const set = G.setOf(area); A(G.checkSet(set).length === 0 && G.KINDS.every((k) => set.templates[k] && set.templates[k].length >= 2), `the ${area === 'vaults' ? 'Vaults\'' : "Archive's"} templates are sound: every kind`, G.checkSet(set)); }
+	const N = 600;
+	let finish = 0, keyed = 0, armour = 0, armourOk = true, slabs = 0, slabOk = true, noMaw = true;
+	for (let s = 1; s <= N; s++) {
+		const k = 1 + (s % 3), lv = G.makeLevel2(s, 7 + k, 'vaults', { areaLevel: k, areaLevels: 3 });
+		if (reach(lv.front, lv.entrance.x, lv.entrance.y, new Set()).on(lv.exit.x, lv.exit.y)) finish++;
+		if (lv.things.some((t) => t.k === 'key') && lv.things.some((t) => t.k === 'box')) keyed++;
+		for (const t of lv.things) { if (t.k === 'armour') { armour++; if (Math.abs(t.x - lv.entrance.x) + Math.abs(t.y - lv.entrance.y) <= 6 || lv.front.get(t.x, t.y) !== EMPTY || !isSolid(lv.front.get(t.x, t.y + 1))) armourOk = false; } if (t.k === 'maw' || t.k === 'strider') noMaw = false; }
+		const M = findMachines(lv.front); slabs += M.slabs.length; if (M.slabs.some((q) => !isSolid(lv.front.get(q.x, q.y - 1)))) slabOk = false;
+	}
+	A(finish === N, `${N} Vaults levels, every one finishable without bombs or rope`);
+	A(keyed === N && noMaw, 'every Vaults level has a key and its lockbox; no maw toads, no strider');
+	A(armour > N && armourOk, `suits of armour (${armour}) at the templates' marks, on floor, never by the entrance`);
+	A(slabs > N * 3 && slabOk, `slabs in the roofs (${slabs}), found by the engine, every one hanging from rock`);
+	let afin = 0, relic = 0, relicFar = 0, wisps = 0, wispFar = true, quiet = true;
+	for (let s = 1; s <= 300; s++) {
+		const lv = G.makeLevel2(s, 11, 'archive', { areaLevel: 1, areaLevels: 1 });
+		if (reach(lv.front, lv.entrance.x, lv.entrance.y, new Set()).on(lv.exit.x, lv.exit.y)) afin++;
+		const r = lv.things.filter((t) => t.k === 'relic');
+		if (r.length === 1) { relic++; const d = Math.abs(r[0].x - lv.entrance.x) + Math.abs(r[0].y - lv.entrance.y); if (d >= 30) relicFar++; }
+		for (const t of lv.things) { if (t.k === 'wisp') { wisps++; if (Math.abs(t.x - lv.entrance.x) + Math.abs(t.y - lv.entrance.y) <= 12) wispFar = false; } if (['rat', 'maw', 'wing', 'spider', 'strider', 'armour'].includes(t.k)) quiet = false; }
+	}
+	A(afin === 300 && relic === 300 && relicFar > 250, `the Archive: finishable (${afin}/300); its Seal on every level, far from the entrance (${relicFar} at 30+ tiles)`);
+	A(wisps === 900 && wispFar && quiet, 'its 3 wisps, more than 12 tiles from the entrance; nothing of the upper cave lives there');
+	// the gold, area by area: about what gen.js gave (within 10%)
+	const sum = (lv) => lv.things.filter((t) => t.k === 'gold').reduce((a, t) => a + t.more.val, 0);
+	const near = [];
+	for (const [area, levels, first] of [['roots', 4, 1], ['cisterns', 3, 5], ['forge', 3, 5], ['vaults', 3, 8], ['archive', 1, 11]]) {
+		let a = 0, b = 0; const n = 200;
+		for (let s = 1; s <= n; s++) { const k = 1 + (s % levels); a += sum(G1.makeLevel(s, first + k - 1, area)); b += sum(G.makeLevel2(s, first + k - 1, area, { areaLevel: k, areaLevels: levels })); }
+		near.push([area, Math.round(a / n), Math.round(b / n)]);
+	}
+	A(near.every(([, a, b]) => Math.abs(b - a) <= a * 0.1), 'rules 14 (the owner: "Match the old gold"): each area\'s gold about what the old levels gave', J(near));
+	// (and on gen2 rules 12, what rules 10-13 runs play, the gold is as it was: no budget)
+	let more = 0; for (let s = 1; s <= 50; s++) if (sum(G.makeLevel2(s, 1, 'roots', { areaLevel: 1, areaLevels: 4, rev: 12 })) > sum(G.makeLevel2(s, 1, 'roots', { areaLevel: 1, areaLevels: 4 }))) more++;
+	A(more > 20, 'gen2 rules 12 keeps its gold (the budget is rules 13 on)');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

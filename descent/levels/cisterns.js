@@ -3,6 +3,9 @@
 // sides; a drop's floor is open across its middle and a landing's roof across its middle. The shared rooms (shop, altar,
 // vault, the back rooms) and the chunks are generic.js's.
 export default String.raw`
+// the gold budget (rules 13: about what the old levels gave): the templates' treasure is trimmed to it
+\-gold_budget 1080
+
 \-size 4 4
 
 // ---- chance lines: one value for each of the area's 3 levels (the last repeats); 0 never

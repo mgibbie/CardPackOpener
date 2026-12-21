@@ -22,7 +22,7 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 const gridsOf = (s) => hashJSON(s.grids.map((g) => g.snapshot()));
 const levelGrids = (lv) => hashJSON([lv.front, lv.back].map((g) => g.snapshot()));
 
-A(E.RULES_REV === 13 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && E.FORGE_REV === 13 && RP.REPLAY_FORMAT === 13, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns by gen2; 13: the Ember Forge (and replays know rules 13)');
+A(E.RULES_REV === 14 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && E.FORGE_REV === 13 && E.VAULT_REV === 14 && RP.REPLAY_FORMAT === 14, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns; 13: the Ember Forge; 14: the Vaults and the Archive, and the old gold (and replays know rules 14)');
 
 // ---------- rules 10: the Rootworks from gen2, level by level; the Cisterns as before
 {
@@ -30,7 +30,7 @@ A(E.RULES_REV === 13 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV ===
 	for (const rev of [10, 11, 12]) for (const seed of [3, 17, 41, 90, 123]) {
 		const s = E.newRun(seed, rev);
 		for (let n = 1; n <= 4; n++) {
-			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: Math.min(rev, 12) });
+			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: rev >= 14 ? 13 : Math.min(rev, 12) });
 			if (s.level === n && gridsOf(s) === levelGrids(want)) ok++;
 			if (s.lvl.w === want.w && s.lvl.h === want.h && (rev >= 11 || (s.lvl.w === 4 * G2.RW + 2 && s.lvl.h === 4 * G2.RH + 2))) sized++;
 			if (s.lvl.feature === want.feature && J(s.lvl.torches || []) === J(want.torches) && (rev >= 11 || !want.feature)) felt++;
@@ -103,6 +103,23 @@ A(E.RULES_REV === 13 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV ===
 		if (s.lvl.machines.vents.length + s.lvl.machines.presses.length > 0) machines++;
 	}
 	A(still === 8 && machines === 8, `8 gen2 Forge levels in the engine: after 10 s every drop of magma is in its pool (a tile it began in, or bobbing just over one) (${still}/8), and each has its vents and presses (${machines}/8)`);
+}
+
+// ---------- every area's gen2 levels in the engine: they load, they run, a snapshot restores them exactly
+{
+	const { streams } = await import(pathToFileURL(path.resolve(ROOT, 'site/plat/rng.js')).href);
+	let ok = 0, n = 0, why = '';
+	for (const [area, levels, first] of [['cisterns', 3, 5], ['forge', 3, 5], ['vaults', 3, 8], ['archive', 1, 11]]) for (let sd = 1; sd <= 8; sd++) {
+		n++;
+		try {
+			const k = 1 + (sd % levels), st = E.runOn(G2.makeLevel2(sd, first + k - 1, area, { areaLevel: k, areaLevels: levels }), sd), r = streams(sd)('pad');
+			for (let t = 0; t < 600; t++) E.step(st, r.int(256));
+			const back = E.restore(JSON.parse(JSON.stringify(E.snapshot(st))));
+			for (let t = 0; t < 60; t++) { E.step(st, 3); E.step(back, 3); }
+			if (JSON.stringify(E.snapshot(st)) === JSON.stringify(E.snapshot(back))) ok++; else why = why || area + ': the snapshot differs';
+		} catch (e) { why = why || area + ': ' + e.message; }
+	}
+	A(ok === n, `gen2 levels of the Cisterns, the Forge, the Vaults and the Archive in the engine: 600 random frames each, a snapshot restores exactly (${ok}/${n})`, why);
 }
 
 A.done();
