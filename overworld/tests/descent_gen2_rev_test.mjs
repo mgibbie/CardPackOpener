@@ -22,29 +22,29 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 const gridsOf = (s) => hashJSON(s.grids.map((g) => g.snapshot()));
 const levelGrids = (lv) => hashJSON([lv.front, lv.back].map((g) => g.snapshot()));
 
-A(E.RULES_REV === 11 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && RP.REPLAY_FORMAT === 11, 'rules 10: the Rootworks by gen2; rules 11: its machine rooms and feelings (and replays know rules 11)');
+A(E.RULES_REV === 12 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && RP.REPLAY_FORMAT === 12, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns by gen2 (and replays know rules 12)');
 
 // ---------- rules 10: the Rootworks from gen2, level by level; the Cisterns as before
 {
 	let ok = 0, sized = 0, below = 0, branch = 0, felt = 0;
-	for (const rev of [10, 11]) for (const seed of [3, 17, 41, 90, 123]) {
+	for (const rev of [10, 11, 12]) for (const seed of [3, 17, 41, 90, 123]) {
 		const s = E.newRun(seed, rev);
 		for (let n = 1; n <= 4; n++) {
-			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev });
+			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: Math.min(rev, 12) });
 			if (s.level === n && gridsOf(s) === levelGrids(want)) ok++;
-			if (s.lvl.w === want.w && s.lvl.h === want.h && (rev === 11 || (s.lvl.w === 4 * G2.RW + 2 && s.lvl.h === 4 * G2.RH + 2))) sized++;
-			if (s.lvl.feature === want.feature && J(s.lvl.torches || []) === J(want.torches) && (rev === 11 || !want.feature)) felt++;
+			if (s.lvl.w === want.w && s.lvl.h === want.h && (rev >= 11 || (s.lvl.w === 4 * G2.RW + 2 && s.lvl.h === 4 * G2.RH + 2))) sized++;
+			if (s.lvl.feature === want.feature && J(s.lvl.torches || []) === J(want.torches) && (rev >= 11 || !want.feature)) felt++;
 			if (n === 4 && s.lvl.exit2 && s.lvl.exit2.x === want.exit2.x && s.lvl.exit2.y === want.exit2.y) branch++;
 			through(s, s.lvl.exit);
 		}
-		const area = E.whereIs(s).area;
-		if (s.level === 5 && gridsOf(s) === levelGrids(G1.makeLevel(seed, 5, area)) && s.lvl.w === G1.LEVEL_W) below++;
+		const area = E.whereIs(s).area, old = G1.makeLevel(seed, 5, area), cist = area === 'cisterns' && G2.makeLevel2(seed, 5, 'cisterns', { areaLevel: 1, areaLevels: 3, rev: 12 });
+		if (s.level === 5 && (rev >= 12 ? gridsOf(s) === levelGrids(cist) && s.lvl.area === 'cisterns' : gridsOf(s) === levelGrids(old) && s.lvl.w === G1.LEVEL_W)) below++;
 	}
-	A(ok === 40, `a run on rules 10 or 11: each of the Rootworks' 4 levels is gen2's on that run's rules, built for its place in the area (${ok}/40)`);
-	A(sized === 40, 'rules 10: 4 x 4 rooms of 10 x 8 (42 x 34 tiles); rules 11: the size gen2 gave (an echoing level is bigger)');
-	A(felt === 40, "the level's feeling and its torches are gen2's (none on rules 10)");
-	A(branch === 10, 'the Rootworks\' last level has its second way down (the branch), where gen2 put it');
-	A(below === 10, 'the area below is built as before (gen.js, 50 x 38)');
+	A(ok === 60, `a run on rules 10, 11 or 12: each of the Rootworks' 4 levels is gen2's on that run's rules, built for its place in the area (${ok}/60)`);
+	A(sized === 60, 'rules 10: 4 x 4 rooms of 10 x 8 (42 x 34 tiles); rules 11: the size gen2 gave (an echoing level is bigger)');
+	A(felt === 60, "the level's feeling and its torches are gen2's (none on rules 10)");
+	A(branch === 15, 'the Rootworks\' last level has its second way down (the branch), where gen2 put it');
+	A(below === 15, 'the area below: rules 10 and 11 build it as before (gen.js, 50 x 38); rules 12, the Cisterns by gen2');
 }
 
 // ---------- rules 9 and older: the levels they always had

@@ -36,6 +36,7 @@ import { reach } from './gen.js';
 import { parse, setting, chanceAt } from './lvl.js';
 import GENERIC from '../levels/generic.js';
 import ROOTS from '../levels/roots.js';
+import CISTERNS from '../levels/cisterns.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
 export const CHUNK_W = 5, CHUNK_H = 3;
@@ -48,8 +49,9 @@ export const SPECIAL = Object.freeze(['shop', 'altar', 'vault']);
  *  in the middle columns, a tall one where it drops from one room into the one below (middle columns), a big one in a
  *  2 x 2 block of side rooms. Size in rooms. */
 export const MACHINES = Object.freeze({ machine_wide: [2, 1], machine_tall: [1, 2], machine_big: [2, 2] });
-/** The generator's own rules revs (the engine passes the run's): 10 the first; 11 machine rooms and feelings. */
-export const GEN2_LATEST = 11;
+/** The generator's own rules revs (the engine passes the run's): 10 the first; 11 machine rooms and feelings; 12 the
+ *  Drowned Cisterns, and spikes only on flat floor. */
+export const GEN2_LATEST = 12;
 /** FEELINGS (rules 11): a whole level's mood. Its words show under the level's name. */
 export const FEELINGS = Object.freeze({ dark: 'pitch dark', echoes: 'echoing' });
 /** The back layer's rooms are the templates named room2_<kind> (the kind is the door's: nook, den, nest, cell, ...). */
@@ -62,10 +64,10 @@ const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: P
 /** What the shop sells, and for how much (gen.js's goods and prices, the same each level deeper). */
 export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 });
 /** Caps when an area's file names none (\-max_<name> n). */
-const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8 };
+const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30 };
 
 /** Each area's template set: the generic file under its own. */
-const FILES = { roots: ROOTS };
+const FILES = { roots: ROOTS, cisterns: CISTERNS };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {
@@ -320,7 +322,9 @@ function build(seed, level, attempt, area, opts) {
 	{
 		const floorCells = [];
 		for (let y = 2; y < H - 1; y++) for (let x = 2; x < W - 2; x++) if (front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && far({ x, y }, entrance, 5) && far({ x, y }, exit, 1) && !kept(x, y) && !marked.has(x + ',' + y)) floorCells.push({ x, y });
-		rollEach(floorCells, chance('spikes'), cap('spikes'), (c) => { front.set(c.x, c.y, SPIKES); rolled.spikes.push(c); return true; });
+		// (rules 12: only on flat floor, floor to both sides: a spike on a 1-tile bump would have to be landed on)
+		const flat = (c) => opts.rev < 12 || [-1, 1].every((d) => front.get(c.x + d, c.y) === EMPTY && front.get(c.x + d, c.y + 1) === ROCK);
+		rollEach(floorCells.filter(flat), chance('spikes'), cap('spikes'), (c) => { front.set(c.x, c.y, SPIKES); rolled.spikes.push(c); return true; });
 		const walls = [];
 		for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
 			if (front.get(x, y) !== ROCK || kept(x, y)) continue;
@@ -473,6 +477,25 @@ function build(seed, level, attempt, area, opts) {
 		}
 		rollEach(veins, chance('vein'), cap('vein'), (c) => { front.set(c.x, c.y, GOLD); return true; });
 	}
+	// ---- what lives in the water (an area's \+eel and \+grasp): eels in deep pools (water over water, the floor under it,
+	// water to both sides), graspers on the floor of others; then the water is cut to what the liquid can hold (\-max_water,
+	// 75: a pool may start part full). And a flooding level (\%flooding): a spring in the roof over the entrance.
+	let spring = null, flood = '';
+	if (!feel && chance('flooding') && S('gen2-flood:' + level + ':' + attempt).chance(1, chance('flooding'))) {
+		let y = entrance.y; while (y > 1 && !isSolid(front.get(entrance.x, y - 1))) y--;   // (up to the roof)
+		spring = { x: entrance.x, y }; flood = 'flooding';
+	}
+	if (liquids.length) {
+		const wrng = S('gen2-water:' + level + ':' + attempt), wet = new Set(liquids.filter((q) => !q.k).map((q) => q.x + ',' + q.y)), has = (x, y) => wet.has(x + ',' + y);
+		const deep = wrng.shuffle(liquids.filter((q) => !q.k && has(q.x, q.y - 1) && front.get(q.x, q.y + 1) === ROCK && has(q.x - 1, q.y) && has(q.x + 1, q.y)));
+		let ne = 0, ng = 0;
+		for (const q of deep) {
+			if (ne < cap('eel') && creature('eel') && wrng.chance(1, creature('eel'))) { things.push({ k: 'eel', x: q.x, y: q.y, hang: 0 }); ne++; continue; }
+			if (ng < cap('grasp') && creature('grasp') && wrng.chance(1, creature('grasp')) && !things.some((t) => t.k === 'eel' && Math.abs(t.x - q.x) < 3 && t.y === q.y)) { things.push({ k: 'grasp', x: q.x, y: q.y, hang: 0 }); ng++; }
+		}
+		const most = flood ? cap('flood_water') : cap('water');   // (a flooding level starts low: its spring fills it)
+		if (liquids.filter((q) => !q.k).length > most) { const keep = wrng.shuffle(liquids.filter((q) => !q.k)).slice(0, most), hot2 = liquids.filter((q) => q.k); liquids.length = 0; liquids.push(...keep, ...hot2); }
+	}
 	// a dark level (rules 11): torches on the walls by reachable floor, where the light falls (the engine's lighting)
 	const torches = [];
 	if (feel === 'dark') {
@@ -490,7 +513,7 @@ function build(seed, level, attempt, area, opts) {
 		let best = -1; for (let i = 0; i < far2.length; i++) if (best < 0 || Math.abs(far2[i].x - exit.x) + Math.abs(far2[i].y - exit.y) < Math.abs(far2[best].x - exit.x) + Math.abs(far2[best].y - exit.y)) best = i;
 		if (best >= 0) exit2 = { x: far2[best].x, y: far2[best].y };
 	}
-	return { gen: 2, w: W, h: H, cols, rows, front, back, entrance, exit, doors: doors.map(({ x, y, kind }) => ({ x, y, kind })), tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring: null, feature: feel ? FEELINGS[feel] : '', feeling: feel, torches, machineRooms: machines.map(({ kind, c, r }) => ({ kind, c, r })), exit2, marks, rolled };
+	return { gen: 2, w: W, h: H, cols, rows, front, back, entrance, exit, doors: doors.map(({ x, y, kind }) => ({ x, y, kind })), tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring, feature: feel ? FEELINGS[feel] : flood, feeling: feel, torches, machineRooms: machines.map(({ kind, c, r }) => ({ kind, c, r })), exit2, marks, rolled };
 }
 
 /**

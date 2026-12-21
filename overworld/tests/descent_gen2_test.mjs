@@ -272,5 +272,42 @@ ab
 	A(torchOk, 'a pitch-dark level has its torches (1 to 6, in the open, spaced); no other level has any');
 }
 
+// ---------- stage A4 (rules 12): the Drowned Cisterns by gen2; rules 11 levels unchanged
+{
+	// (fingerprints of rules-11 levels, taken from main before rules 12 was written)
+	const PIN11 = [3984770962, 2977970238, 1675150854, 1942259513, 100177897, 382639459, 279970711, 1239679179, 2105247829, 2008821708, 2712515435, 143528085, 3891471070, 4263442230, 567994048, 3025754442, 1585210584, 4089770670, 1048329829, 1281379227, 728531772, 4076299977, 4163728421, 1012719812, 2724295760, 2103423809, 629982414, 2908093913, 2598341055, 3482233400, 641084865, 4095568434];
+	const got = [];
+	for (const seed of [1, 7, 42, 99, 314, 2718, 4096, 65537]) for (let n = 1; n <= 4; n++) { const lv = G.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: 11 }); got.push(hashJSON([lv.front.snapshot(), lv.back.snapshot(), lv.things, lv.traps, lv.doors, lv.shop, lv.shrine, lv.exit2])); }
+	A(J(got) === J(PIN11), 'rules 11: the very levels it gave before rules 12 (32 pinned)');
+	const set = G.setOf('cisterns');
+	A(G.checkSet(set).length === 0 && G.KINDS.every((k) => set.templates[k] && set.templates[k].length >= 2) && set.templates.shop && set.templates.room2_den, 'the Cisterns\' templates are sound: every kind, and the shared rooms (shop, back rooms) from generic.js', G.checkSet(set));
+	const N = 900;
+	let finish = 0, inWater = true, capped = true, flood = 0, springOk = true, noMaw = true, eels = 0, grasp = 0, wet = 0, tries = 0, flatSpikes = true;
+	for (let s = 1; s <= N; s++) {
+		const k = 1 + (s % 3), lv = G.makeLevel2(s, 4 + k, 'cisterns', { areaLevel: k, areaLevels: 3 });
+		tries += lv.attempt;
+		if (reach(lv.front, lv.entrance.x, lv.entrance.y, new Set()).on(lv.exit.x, lv.exit.y)) finish++;
+		const water = new Set(lv.liquids.filter((q) => !q.k).map((q) => q.x + ',' + q.y));
+		if (water.size > 75) capped = false;
+		if (water.size) wet++;
+		for (const t of lv.things) {
+			if (t.k === 'eel' || t.k === 'grasp') { if (t.k === 'eel') eels++; else grasp++; if (lv.front.get(t.x, t.y + 1) !== ROCK) inWater = false; }
+			if (t.k === 'maw' || t.k === 'strider') noMaw = false;
+		}
+		if (lv.feature === 'flooding') {
+			flood++;
+			const sp = lv.spring;
+			if (!sp || sp.x !== lv.entrance.x || sp.y > lv.entrance.y || !isSolid(lv.front.get(sp.x, sp.y - 1))) springOk = false;
+		} else if (lv.spring) springOk = false;
+		for (const c of lv.rolled.spikes) if (![-1, 1].every((d) => !isSolid(lv.front.get(c.x + d, c.y)) && isSolid(lv.front.get(c.x + d, c.y + 1)))) flatSpikes = false;
+	}
+	A(finish === N, `${N} Cisterns levels, every one finishable without bombs or rope`);
+	A(wet === N && capped, 'every level has water, never more than the liquid can hold (75 tiles)');
+	A(eels > N && grasp > N / 3 && inWater && noMaw, `eels (${eels}) and graspers (${grasp}) on pools' floors; no maw toads, no strider`);
+	A(flood > N * 0.15 && flood < N * 0.5 && springOk, `a flooding level about 1 time in 3 (${flood} of ${N}; none with a feeling): a spring in the roof over the entrance`);
+	A(flatSpikes, 'rules 12: the spikes the rules roll stand on flat floor (never on a 1-tile bump that would have to be landed on)');
+	A(tries / N < 2, `a level is rarely thrown away (${(tries / N).toFixed(2)} extra tries on average)`);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

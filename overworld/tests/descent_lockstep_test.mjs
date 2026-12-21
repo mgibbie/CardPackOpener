@@ -121,8 +121,9 @@ const buttons = (seed) => { const r = [0, 1, 2, 3].map((i) => new Rng(seed + i))
 	for (const [key, h] of cmp) { const [tick, seat] = key.split(':'); if (seat !== '0') continue; for (const o of ['1', '2']) if (cmp.has(tick + ':' + o)) { total++; if (cmp.get(tick + ':' + o) === h) same++; } }
 	A(total > 10 && same === total && !t.players.some((p) => p.co.session.broken || p.co.session.desync >= 0), 'rejoin: and hold the same state as the others, tick for tick (' + total + ' comparisons)', J([same, total]));
 	const xr = back.co.state.team[1].p.x; let pressed = false;
-	t.play(120, (seat) => (seat === 1 ? k('right') : 0));
+	t.play(120, (seat) => (seat === 1 ? k('right') : 0));   // (right, then left: a wall may stand on one side)
 	pressed = back.co.state.team[1].out === 1 || t.players[0].co.state.team[1].p.x !== xr;
+	if (!pressed) { t.play(120, (seat) => (seat === 1 ? k('left') : 0)); pressed = back.co.state.team[1].out === 1 || t.players[0].co.state.team[1].p.x !== xr; }
 	A(pressed, 'rejoin: their buttons count again (the others see them move)');
 	A(t.room.run.log.key !== null && t.room.run.log.line.every((l) => l.from === t.room.run.log.key.at), 'rejoin: the relay keeps the last keyframe and only the buttons since it', J(t.room.run.log.key && t.room.run.log.key.at));
 
