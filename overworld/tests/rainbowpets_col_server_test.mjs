@@ -53,7 +53,7 @@ try {
 	const total = (book) => Object.values(C.counts(book)).reduce((a, v) => a + v, 0);
 	// (the server's dice: the test hands them in, so a pack is known)
 	const dice = (seq) => { let i = 0; globalThis.__rpcolRnd = () => seq[i++ % seq.length]; };
-	const NEWPACK = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99];   // 3 Pets: a Glossy, a Glossy, a Rainbow
+	const NEWPACK = [0.1, 0.9, 0.2, 0.85, 0.5, 0.99];   // 3 Pets: a Foil, a Foil, a Polychrome
 	// (owner, 2026-12-13: "No cards in rainbow pets should be locked behind the packs we should start with all cards": an
 	// account has a Plain card of each of the 12 Pets before any pack; it was the 6 starters before)
 	const BASE = C.STARTERS.length;
@@ -139,7 +139,7 @@ try {
 	A(soldN === 2 && C.count(row('rpcol:colann'), 'p13', 1) === 1 && paidHere('colann') === 16 + 2 * 10, '3 sales of the same card at once (3 copies): 2 are sold for 20 stars, the last copy is kept', sellRace.map((r) => r.status));
 	put('rpcol:colann', { ...row('rpcol:colann'), rev: row('rpcol:colann').rev + 1, g: { 'p13:1': 3 }, l: {} });
 	const u1 = await api('rpcol-fuse', { id: 'p13', f: 1 }, tok.colann), u2 = await api('rpcol-fuse', { id: 'p13', f: 1 }, tok.colann), u3 = await api('rpcol-fuse', { id: 'p13', f: 2 }, tok.colann);
-	A(u1.status === 200 && C.count(u1.col, 'p13', 2) === 1 && C.count(u1.col, 'p13', 1) === 0 && u2.status === 400 && u3.status === 400 && C.owns(row('rpcol:colann'), 'p13') && paidHere('colann') === 36, '3 Glossy Cosmo fused into 1 Rainbow by the server; not twice; a Rainbow does not fuse; no stars come of it', [u1.status, u2.status, u3.status]);
+	A(u1.status === 200 && C.count(u1.col, 'p13', 2) === 1 && C.count(u1.col, 'p13', 1) === 0 && u2.status === 400 && u3.status === 400 && C.owns(row('rpcol:colann'), 'p13') && paidHere('colann') === 36, '3 Foil Cosmo fused into 1 Rainbow by the server; not twice; a Rainbow does not fuse; no stars come of it', [u1.status, u2.status, u3.status]);
 
 	// ---------- the census
 	for (const u of ['colann', 'colbob', 'colcyd']) {
