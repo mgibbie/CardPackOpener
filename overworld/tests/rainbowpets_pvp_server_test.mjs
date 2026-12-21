@@ -63,7 +63,7 @@ try {
 	// ---------- what the page may send
 	A(cleanTeam(['p1', 'p3', 'p4']) && !cleanTeam(['p1', 'p3']) && !cleanTeam(['p1', 'p1', 'p3']) && !cleanTeam(['p1', 'p3', 'zz']) && !cleanTeam('p1'), 'a team: 3 to 6 Pets, none twice');
 	// (the owner with the game's maker, 2026-12-08: "lets just do 12"; the Pets with no finished card are not in the game)
-	A(R.ROSTER.length >= 12 && R.petById('p2') && R.petById('p48') && !cleanTeam(['p1', 'p3', 'p2']) && !cleanTeam(['p1', 'p3', 'p48']) && !cleanTeam(['p7', 'p8', 'p9']), 'only the Pets of the roster: a team with a Pet whose card is not done (Watermelon Friends, Mega Dino, Chicky) is refused');
+	A(R.ROSTER.length >= 12 && R.petById('p2') && R.petById('p48') && !cleanTeam(['p1', 'p3', 'p2']) && !cleanTeam(['p1', 'p3', 'p48']) && !cleanTeam(['p1', 'p3', 'p15']) && !!cleanTeam(['p7', 'p8', 'p9']), 'only the Pets of the roster: a team with a Pet whose card is not done (Watermelon Friends, Mega Dino, Frogonot) is refused; Chicky, Perica and Fuki play since rules 15');
 	// (the game's maker, 2026-12-08: a team is 6 Pets)
 	A(R.TEAM_SIZE === 6 && cleanTeam(['p1', 'p3', 'p4', 'p5', 'p6', 'p10']).length === 6 && cleanTeam(['p1', 'p3', 'p4', 'p5', 'p6', 'p10', 'p11']).length === 6, 'a team of 6 is taken whole (a 7th Pet is dropped)');
 	A((({ t, pet, slot, card, evil }) => t === 'paint' && pet === 'a0' && slot === 1 && card === 'a12' && evil === undefined)(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })) && Object.keys(cleanAction({ t: 'paint', pet: 'a0', slot: 1, card: 'a12', evil: 'x' })).length === 4 && cleanAction({ t: 'nuke' }) === null && cleanAction({ t: 'paint', slot: 99 }).slot === undefined, 'an action is kept to the fields the engine reads');

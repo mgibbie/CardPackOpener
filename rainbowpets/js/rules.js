@@ -112,7 +112,11 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   Scammer goes to that Rival's Extra Pets. (Rev 13 put the traded Pet among his painter's Extra Pets.) His other answers
 //   confirm what is built: powers first, then wipe-outs, then moves; Steal takes from your own Pets too; "take" always means
 //   into your hand.
-export const RP_RULES_REV = 14;
+// 15 (2026-12-20, the maker's third printing, batch 1): Chicky, Perica and Fuki play, as their cards print them (`since: 15`).
+//   Their powers were built from the sheet's texts; the cards keep the words and print other banners: Ice Power and Hide are
+//   Sky (blue + white: the Pet's own colors, so, like any Quick power, they go off when the Pet turns Sky again, not at the
+//   start), Egg Shell is Buttermilk (yellow + white), Cloud Walk is Blue, Little Footprints and Secret Dance are always on.
+export const RP_RULES_REV = 15;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
