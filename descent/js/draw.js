@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -51,11 +51,89 @@ const FX_TEXT = { got: (e) => GOT[e.it] || '', boon: (e) => BOON[e.it] || '', al
 const hash = (x, y, k = 0) => { let h = Math.imul(x * 73856093 ^ y * 19349663 ^ k * 83492791, 0x45d9f3b); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return h >>> 0; };
 const poly = (ctx, pts) => { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); };
 
+// ---- THE DECORATION PASS (Plans/DESCENT_2_PLAN.md stage B; the owner: "rich drawn-by-code"): so no two walls look alike.
+// Every choice is a steady hash of the tile's place, drawn once into the chunk cache (drawing only: the rules never see it).
+// Each area's own: what grows on its floors, hangs from its roofs, lies in its rock.
+export const DECOR = {
+	roots: { blade: '#7fc46a', bladeDark: '#3f7a3c', cap: '#d88a5a', capDot: '#f3d2b0', root: '#6b4a2e', rootLit: '#8f6a44', fossil: '#cfc8b0', pebble: '#55636a' },
+	cisterns: { algae: '#4fa98f', algaeDark: '#2c6b5c', drip: '#9fc8d8', mortar: 'rgba(8,14,20,0.55)', streak: 'rgba(160,215,235,0.16)' },
+	forge: { slag: '#5a3b2e', slagLit: '#8a5a3a', ember: '#ff8a2a', emberHot: '#ffd27a', soot: 'rgba(10,6,4,0.45)' },
+	vaults: { mortar: 'rgba(14,12,8,0.55)', trim: '#c9a43a', trimDark: '#7a5f1e', chain: '#4a4f55', chainLit: '#7d858c' },
+	archive: { crystal: '#b48cff', crystalLit: '#e2d2ff', crystalDark: '#5f3fa8', rune: 'rgba(190,150,255,0.55)', mortar: 'rgba(10,8,16,0.5)' },
+};
+DECOR.boss = DECOR.roots;
+function decorate(ctx, g, tx, ty, x, y, t, u, h, pal) {
+	const area = pal.area || 'roots', D = DECOR[area] || DECOR.roots, solid = (dx, dy) => isSolid(g.get(tx + dx, ty + dy));
+	const up = !solid(0, -1), down = !solid(0, 1), left = !solid(-1, 0), right = !solid(1, 0);
+	const deep = !up && !down && !left && !right && solid(-1, -1) && solid(1, -1) && solid(-1, 1) && solid(1, 1);
+	// depth: rock far from the open is darker, so the cave reads at a glance
+	if (deep) { ctx.fillStyle = solid(0, -2) && solid(0, 2) && solid(-2, 0) && solid(2, 0) ? 'rgba(0,0,0,0.34)' : 'rgba(0,0,0,0.18)'; ctx.fillRect(x, y, t, t); }
+	// built areas: their rock is masonry (mortar lines, courses offset)
+	if (area === 'cisterns' || area === 'vaults' || area === 'archive') {
+		ctx.fillStyle = D.mortar;
+		const course = area === 'vaults' ? 8 : 5.33, off = (ty % 2) * 8;
+		for (let k = 1; k * course < 15; k++) ctx.fillRect(x, y + k * course * u, t, Math.max(1, 0.6 * u));
+		ctx.fillRect(x + ((off + (area === 'vaults' ? 0 : 4)) % 16) * u, y, Math.max(1, 0.6 * u), t);
+	}
+	// inside the rock, now and then
+	if (deep) {
+		if (area === 'roots' && h % 41 === 0) { ctx.fillStyle = D.fossil; ctx.fillRect(x + 3 * u, y + 7 * u, 9 * u, 1.5 * u); for (let k = 0; k < 3; k++) ctx.fillRect(x + (4 + k * 3) * u, y + 5 * u, u, 5.5 * u); }
+		else if (area === 'roots' && h % 9 === 1) { ctx.fillStyle = D.pebble; for (let k = 0; k < 3; k++) { const q = hash(tx, ty, 40 + k); poly(ctx, [x + (2 + q % 10) * u, y + (4 + (q >>> 4) % 8) * u, x + (4 + q % 10) * u, y + (3 + (q >>> 4) % 8) * u, x + (5 + q % 10) * u, y + (5 + (q >>> 4) % 8) * u]); } }
+		else if (area === 'forge' && h % 6 === 0) { ctx.strokeStyle = D.ember; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 2 * u, y + (4 + h % 6) * u); ctx.lineTo(x + 7 * u, y + (7 + (h >>> 3) % 4) * u); ctx.lineTo(x + 10 * u, y + (5 + (h >>> 5) % 5) * u); ctx.lineTo(x + 14 * u, y + (9 + (h >>> 7) % 4) * u); ctx.stroke(); ctx.fillStyle = D.emberHot; ctx.fillRect(x + 7 * u, y + (7 + (h >>> 3) % 4) * u - 0.5 * u, u, u); }
+		else if (area === 'archive' && h % 17 === 0) { ctx.strokeStyle = D.rune; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 4 * u); ctx.lineTo(x + 8 * u, y + 12 * u); ctx.lineTo(x + 11 * u, y + 4 * u); ctx.moveTo(x + 6 * u, y + 8 * u); ctx.lineTo(x + 10 * u, y + 8 * u); ctx.stroke(); }
+		else if (area === 'vaults' && h % 23 === 0) { ctx.fillStyle = D.trimDark; ctx.fillRect(x + 4 * u, y + 4 * u, 8 * u, 8 * u); ctx.fillStyle = D.trim; ctx.fillRect(x + 6 * u, y + 6 * u, 4 * u, 4 * u); }
+	}
+	// a floor's own skin (what reaches up into the open is drawn by the open tile: overhang(), so no chunk edge clips it)
+	if (up) {
+		if (area === 'cisterns' && h % 3 === 0) { ctx.fillStyle = D.algae; poly(ctx, [x, y + u, x + t, y + u, x + t, y + 2.5 * u, x + t * 0.6, y + 3.5 * u, x + t * 0.3, y + 2 * u, x, y + 3 * u]); ctx.fillStyle = D.algaeDark; ctx.fillRect(x + (h % 10) * u, y + 2.5 * u, 2 * u, 2.5 * u); }
+		else if (area === 'vaults') { ctx.fillStyle = D.trimDark; ctx.fillRect(x, y + 2.5 * u, t, u); if (h % 5 === 0) { ctx.fillStyle = D.trim; ctx.fillRect(x + 6 * u, y + 2.5 * u, 4 * u, u); } }
+	}
+	if (down && area === 'forge' && h % 3 === 1) { ctx.fillStyle = D.soot; ctx.fillRect(x, y + t - 5 * u, t, 5 * u); }
+	// the sides that face the open
+	if ((left || right) && !up) {
+		if (area === 'cisterns' && h % 2 === 0) { ctx.fillStyle = D.streak; ctx.fillRect(left ? x + u : x + t - 3 * u, y, 2 * u, t); }
+		else if (area === 'roots' && h % 5 === 0) { ctx.fillStyle = D.bladeDark; poly(ctx, [left ? x : x + t, y + 3 * u, left ? x + 3 * u : x + t - 3 * u, y + 6 * u, left ? x : x + t, y + 10 * u]); }
+		else if (area === 'forge' && h % 6 === 0 && !solid(left ? -1 : 1, 1)) { ctx.fillStyle = D.ember; ctx.fillRect(left ? x : x + t - u, y + t - 3 * u, u, 2 * u); }
+	}
+	// an outer corner (open on 2 sides that meet): cut on the slant, so the rock is no grid of squares
+	const cut = (cx, cy, dx, dy) => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; poly(ctx, [cx, cy, cx + dx * 3 * u, cy, cx, cy + dy * 3 * u]); ctx.restore(); };
+	if (up && left && !solid(-1, -1)) cut(x, y, 1, 1);
+	if (up && right && !solid(1, -1)) cut(x + t, y, -1, 1);
+	if (down && left && !solid(-1, 1)) cut(x, y + t, 1, -1);
+	if (down && right && !solid(1, 1)) cut(x + t, y + t, -1, -1);
+}
+
+/** What grows up from the rock below this open tile, and hangs from the rock above it (the decoration pass's reach into the
+ *  open: drawn here, in the open tile, keyed to the rock's own hash). */
+function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
+	const area = pal.area || 'roots', D = DECOR[area] || DECOR.roots;
+	if (g.get(tx, ty + 1) === ROCK) {   // a floor below: y0 is its top
+		const h = hash(tx, ty + 1), y0 = y + t;
+		if (area === 'roots') {
+			if (h % 3 === 0) for (let k = 0; k < 3; k++) { const q = hash(tx, ty + 1, 60 + k), bx = x + (1 + q % 13) * u, tall = (2 + (q >>> 5) % 4) * u; ctx.fillStyle = k % 2 ? D.bladeDark : D.blade; poly(ctx, [bx, y0, bx + u, y0 - tall, bx + 2 * u, y0]); }
+			if (h % 13 === 5) { const mx = x + (4 + (h >>> 4) % 8) * u; ctx.fillStyle = D.capDot; ctx.fillRect(mx + u, y0 - 3 * u, 1.2 * u, 3 * u); ctx.fillStyle = D.cap; poly(ctx, [mx - u, y0 - 3 * u, mx + 1.6 * u, y0 - 6 * u, mx + 4.2 * u, y0 - 3 * u]); ctx.fillStyle = D.capDot; ctx.fillRect(mx + 1.2 * u, y0 - 4.6 * u, 0.8 * u, 0.8 * u); }
+		} else if (area === 'forge') {
+			if (h % 4 === 0) { const sx = x + (2 + (h >>> 3) % 9) * u; ctx.fillStyle = D.slag; poly(ctx, [sx, y0, sx + 2 * u, y0 - 3 * u, sx + 5 * u, y0 - 2.5 * u, sx + 6 * u, y0]); ctx.fillStyle = D.slagLit; ctx.fillRect(sx + 2 * u, y0 - 2.5 * u, 2 * u, u); }
+			if (h % 9 === 2) { ctx.fillStyle = D.ember; ctx.fillRect(x + (3 + (h >>> 6) % 10) * u, y0 - u, u, u); }
+		} else if (area === 'archive') {
+			if (h % 4 === 0) { const cx0 = x + (3 + (h >>> 3) % 9) * u, tall = (4 + (h >>> 7) % 5) * u; ctx.fillStyle = D.crystalDark; poly(ctx, [cx0 - 1.5 * u, y0, cx0, y0 - tall, cx0 + 1.5 * u, y0]); ctx.fillStyle = D.crystal; poly(ctx, [cx0 - 0.4 * u, y0, cx0, y0 - tall, cx0 + 1.5 * u, y0]); ctx.fillStyle = D.crystalLit; ctx.fillRect(cx0 - 0.2 * u, y0 - tall * 0.6, 0.6 * u, tall * 0.4); }
+		}
+	}
+	if (g.get(tx, ty - 1) === ROCK) {   // a roof above: y is its underside
+		const h = hash(tx, ty - 1);
+		if (area === 'roots' && h % 4 === 1) for (let k = 0; k < 2; k++) { const q = hash(tx, ty - 1, 80 + k), rx = x + (2 + q % 12) * u, len = (4 + (q >>> 5) % 9) * u; ctx.fillStyle = k ? D.rootLit : D.root; poly(ctx, [rx, y, rx + 1.5 * u, y, rx + ((q >>> 9) % 3) * u, y + len]); }
+		else if (area === 'cisterns' && h % 3 === 1) { const dx = x + (3 + (h >>> 4) % 10) * u, len = (3 + (h >>> 8) % 5) * u; ctx.fillStyle = PAL.rockDeep; poly(ctx, [dx - 1.5 * u, y, dx + 1.5 * u, y, dx, y + len]); ctx.fillStyle = D.drip; ctx.fillRect(dx - 0.5 * u, y + len - 0.5 * u, u, 1.4 * u); }
+		else if (area === 'vaults' && h % 9 === 4) { const cx0 = x + 8 * u, len = 4 + (h >>> 5) % 4; for (let k = 0; k < len; k++) { ctx.fillStyle = k % 2 ? D.chainLit : D.chain; ctx.fillRect(cx0 - (k % 2 ? 0.5 : 1) * u, y + k * 2 * u, (k % 2 ? 1 : 2) * u, 2 * u); } }
+		else if (area === 'archive' && h % 5 === 2) { const cx0 = x + (3 + (h >>> 3) % 9) * u, len = (3 + (h >>> 7) % 4) * u; ctx.fillStyle = D.crystalDark; poly(ctx, [cx0 - 1.2 * u, y, cx0 + 1.2 * u, y, cx0, y + len]); ctx.fillStyle = D.crystal; poly(ctx, [cx0, y, cx0 + 1.2 * u, y, cx0, y + len]); }
+	}
+}
+
 /** Paints tiles tx0..tx1-1, ty0..ty1-1 of a layer into a chunk's canvas ((0, 0) = tile (tx0, ty0)'s corner). */
-function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
+export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	const u = t / 16;
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
+		if (v === 0 && !pal.plain) { overhang(ctx, g, tx, ty, x, y, t, u, pal); continue; }   // (an open tile: only what reaches into it)
 		if (v === SPIKES) {   // danger is the sharpest, brightest thing on the screen
 			for (let i = 0; i < 4; i++) { const sx = x + i * 4 * u, tall = (hash(tx, ty, i) % 3 + 9) * u; ctx.fillStyle = PAL.spikeDark; poly(ctx, [sx, y + t, sx + 2 * u, y + t - tall, sx + 4 * u, y + t]); ctx.fillStyle = PAL.spike; poly(ctx, [sx + u, y + t, sx + 2 * u, y + t - tall, sx + 2.6 * u, y + t]); }
 			continue;
@@ -69,17 +147,18 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			}
 			ctx.fillStyle = pal.rock[h % 3]; ctx.fillRect(x, y, t, t);
 			// a facet or two inside the mass
-			if (h % 5 < 2) { ctx.fillStyle = pal.rock[(h >> 3) % 3]; const a = (h >> 5) % 8 * u, b = (h >> 9) % 8 * u; poly(ctx, [x + a, y, x + t, y + b, x + t, y + t, x + a + 3 * u, y + t]); }
+			if (h % 5 < 2) { ctx.fillStyle = pal.rock[(h >>> 3) % 3]; const a = (h >>> 5) % 8 * u, b = (h >>> 9) % 8 * u; poly(ctx, [x + a, y, x + t, y + b, x + t, y + t, x + a + 3 * u, y + t]); }
 			if (h % 7 === 0) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x + 4 * u, y + 5 * u, x + 11 * u, y + 7 * u, x + 6 * u, y + 12 * u]); }
 			// edges that face open space: hard, bright, jagged
 			if (open(0, -1)) {
-				ctx.fillStyle = pal.lit; const j = 2 + (h >> 4) % 3;
-				poly(ctx, [x, y, x + t, y, x + t, y + (1 + (h >> 7) % 3) * u, x + t * 0.6, y + j * u, x + t * 0.3, y + (1 + (h >> 11) % 2) * u, x, y + j * u]);
-				if (pal.top) { ctx.fillStyle = (h >> 2) % 3 ? pal.topDark : pal.top; poly(ctx, [x, y, x + t, y, x + t * 0.8, y + 2 * u, x + t * 0.45, y + u, x + t * 0.2, y + 2 * u]); }
+				ctx.fillStyle = pal.lit; const j = 2 + (h >>> 4) % 3;
+				poly(ctx, [x, y, x + t, y, x + t, y + (1 + (h >>> 7) % 3) * u, x + t * 0.6, y + j * u, x + t * 0.3, y + (1 + (h >>> 11) % 2) * u, x, y + j * u]);
+				if (pal.top) { ctx.fillStyle = (h >>> 2) % 3 ? pal.topDark : pal.top; poly(ctx, [x, y, x + t, y, x + t * 0.8, y + 2 * u, x + t * 0.45, y + u, x + t * 0.2, y + 2 * u]); }
 			}
-			if (open(0, 1)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x, y + t, x + t, y + t, x + t * 0.75, y + t - (2 + (h >> 6) % 3) * u, x + t * 0.4, y + t - u, x + t * 0.2, y + t - 3 * u]); }
-			if (open(-1, 0)) { ctx.fillStyle = pal.lit; poly(ctx, [x, y, x + (1 + (h >> 8) % 2) * u, y + t * 0.35, x + u, y + t, x, y + t]); }
-			if (open(1, 0)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x + t, y, x + t - (1 + (h >> 10) % 2) * u, y + t * 0.6, x + t - u, y + t, x + t, y + t]); }
+			if (open(0, 1)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x, y + t, x + t, y + t, x + t * 0.75, y + t - (2 + (h >>> 6) % 3) * u, x + t * 0.4, y + t - u, x + t * 0.2, y + t - 3 * u]); }
+			if (open(-1, 0)) { ctx.fillStyle = pal.lit; poly(ctx, [x, y, x + (1 + (h >>> 8) % 2) * u, y + t * 0.35, x + u, y + t, x, y + t]); }
+			if (open(1, 0)) { ctx.fillStyle = PAL.rockDeep; poly(ctx, [x + t, y, x + t - (1 + (h >>> 10) % 2) * u, y + t * 0.6, x + t - u, y + t, x + t, y + t]); }
+			if (v === ROCK && !pal.plain) decorate(ctx, g, tx, ty, x, y, t, u, h, pal);
 			if (v === ARROW_L || v === ARROW_R) {   // a face in the wall: two slit eyes, and a mouth on the side it shoots from
 				const d = v === ARROW_R ? 1 : -1, mx = d > 0 ? x + t - 5 * u : x;
 				ctx.fillStyle = '#0a0d10'; ctx.fillRect(x + 2 * u, y + 2 * u, t - 4 * u, t - 4 * u);
@@ -97,7 +176,7 @@ function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 				ctx.fillStyle = PAL.iron; ctx.fillRect(x, y + 2 * u, t, t - 2 * u);
 				ctx.fillStyle = PAL.ironLit; ctx.fillRect(x, y + t - 3 * u, t, 3 * u);
 			} else if (v === GOLD) {   // a vein: bright shards in the rock
-				for (let i = 0; i < 4; i++) { const hx = hash(tx, ty, 20 + i), gx = x + (2 + hx % 11) * u, gy = y + (2 + (hx >> 5) % 11) * u; ctx.fillStyle = i % 2 ? PAL.gold : PAL.goldDark; poly(ctx, [gx, gy + 2 * u, gx + 2 * u, gy, gx + 3.5 * u, gy + 2.5 * u, gx + 1.5 * u, gy + 4 * u]); }
+				for (let i = 0; i < 4; i++) { const hx = hash(tx, ty, 20 + i), gx = x + (2 + hx % 11) * u, gy = y + (2 + (hx >>> 5) % 11) * u; ctx.fillStyle = i % 2 ? PAL.gold : PAL.goldDark; poly(ctx, [gx, gy + 2 * u, gx + 2 * u, gy, gx + 3.5 * u, gy + 2.5 * u, gx + 1.5 * u, gy + 4 * u]); }
 			} else if (v === CRUMBLE) {   // cracked through, paler than sound rock
 				ctx.fillStyle = 'rgba(210,200,170,0.18)'; ctx.fillRect(x, y, t, t);
 				ctx.strokeStyle = '#0c1013'; ctx.lineWidth = Math.max(1, u);
@@ -145,7 +224,7 @@ export function makeRenderer(canvas) {
 				cacheOf = s.grids[0];
 				const mk = (grid, pal) => new ChunkCache({ grid, tile: t, drawChunk: (c, gr, a, b, c1, d, tt) => drawTiles(c, gr, a, b, c1, d, tt, pal) });
 				const look = AREA_LOOK[s.lvl.area] || AREA_LOOK.roots;
-				caches = [mk(s.grids[0], look), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, top: null })];
+				caches = [mk(s.grids[0], { ...look, area: s.lvl.area }), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, top: null, area: s.lvl.area })];
 			}
 			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
 			const amp = blast ? (blast.k === 'boom' ? 3 : 1) * k : 0;
@@ -202,7 +281,7 @@ export function makeRenderer(canvas) {
 			}
 			for (const q of s.quakes) {   // the roof is about to let go here
 				ctx.fillStyle = PAL.stone;
-				for (let i = 0; i < 6; i++) { const hx = hash(q.x, i, q.t >> 2); ctx.fillRect((q.x * T + 2 + hx % 12) * k - camX, (2 * T + 6 + (hx >> 4) % 26 + (34 - q.t)) * k - camY, k * 1.4, k * 1.4); }
+				for (let i = 0; i < 6; i++) { const hx = hash(q.x, i, q.t >> 2); ctx.fillRect((q.x * T + 2 + hx % 12) * k - camX, (2 * T + 6 + (hx >>> 4) % 26 + (34 - q.t)) * k - camY, k * 1.4, k * 1.4); }
 			}
 			if (s.lvl.shrine && s.layer === 0) {   // the altar: a slab on two stones, a rune that breathes
 				const ax = s.lvl.shrine.x * t - camX, ay = s.lvl.shrine.y * t - camY, u = k;
