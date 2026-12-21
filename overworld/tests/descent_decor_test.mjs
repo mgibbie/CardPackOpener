@@ -19,7 +19,7 @@ function recorder() {
 	const pt = (x, y) => { path.push([x, y]); };
 	const ctx = {
 		fillStyle: '', strokeStyle: '', lineWidth: 1, globalCompositeOperation: 'source-over', globalAlpha: 1,
-		save() {}, restore() {}, beginPath() { path = []; }, closePath() {}, moveTo: pt, lineTo: pt, stroke() { ops.push(['s', this.strokeStyle]); for (const [x, y] of path) grow(x, y); },
+		save() {}, restore() {}, arc(x, y) { path.push([x, y]); }, beginPath() { path = []; }, closePath() {}, moveTo: pt, lineTo: pt, stroke() { ops.push(['s', this.strokeStyle]); for (const [x, y] of path) grow(x, y); },
 		fill() { ops.push(['f', this.fillStyle, this.globalCompositeOperation]); for (const [x, y] of path) grow(x, y); },
 		fillRect(x, y, w, h) { ops.push(['r', this.fillStyle, Math.round(x * 10), Math.round(y * 10)]); grow(x, y); grow(x + w, y + h); },
 	};
@@ -44,5 +44,20 @@ for (const [area, levels, first] of [['roots', 4, 1], ['cisterns', 3, 5], ['forg
 	A(WANT[area].every((k) => seen.has(k)), `${area}: its walls carry its own decoration (${[...seen].sort().join(', ')})`);
 	A(steady, `${area}: the same tiles draw the very same strokes twice`);
 	A(inside, `${area}: a chunk's drawing stays inside the chunk (what grows into the open is drawn by the open tile)`);
+}
+// ---------- the backdrop: each area's own far cave and what stands in it (parallax), steady, and cheap enough for every frame
+{
+	const opsOf = (area, cam, time) => { const r = recorder(); D.drawBackdrop(r.ctx, { lvl: { area }, level: 3, cam }, 3, time, 1200, 675); return r.ops; };
+	const sigs = {}; let steady = true, cheap = true, drifts = true;
+	for (const area of ['roots', 'cisterns', 'forge', 'vaults', 'archive']) {
+		const a = opsOf(area, { x: 200, y: 120 }, 5000), b = opsOf(area, { x: 200, y: 120 }, 5000);
+		if (J(a) !== J(b)) steady = false;
+		if (a.length > 600) cheap = false;
+		if (J(opsOf(area, { x: 600, y: 120 }, 5000)) === J(a)) drifts = false;
+		sigs[area] = J(a.map((o) => o[1]).filter((c) => typeof c === 'string').sort());
+	}
+	A(steady && drifts, 'the backdrop: the same place and time draw the same; moving the camera moves it (parallax)');
+	A(new Set(Object.values(sigs)).size === 5, "each area's backdrop is its own (roots, an aqueduct, chimneys and gears, columns and banners, shelves)");
+	A(cheap, 'and it is cheap: under 600 draw calls a frame in every area');
 }
 A.done();
