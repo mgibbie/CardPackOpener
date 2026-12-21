@@ -128,6 +128,82 @@ function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
 	}
 }
 
+// ---- THE BACKDROP (stage B): behind the rock, each area's own far cave in 2 layers that drift slower than the level
+// (parallax). Far: a jagged roof and floor of the cave beyond. Near: what stands in it (roots, an aqueduct and its falls,
+// chimneys and gears, columns and banners, shelves of books). Drawing only; steady from the level's number and the place.
+const BACKDROP = {
+	roots: { far: '#0b1114', mid: '#111b1f', accent: '#1c3324', lit: '#26402c' },
+	cisterns: { far: '#0a1116', mid: '#11212b', accent: '#1f4250', lit: 'rgba(120,200,230,0.22)' },
+	forge: { far: '#140b09', mid: '#21130f', accent: '#4a2414', lit: 'rgba(255,130,50,0.30)' },
+	vaults: { far: '#12100b', mid: '#1d1a12', accent: '#3d3218', lit: '#5a1e22' },
+	archive: { far: '#0f0c16', mid: '#19141f', accent: '#30244a', lit: 'rgba(190,150,255,0.45)' },
+};
+BACKDROP.boss = BACKDROP.roots;
+const wrap = (v, m) => ((v % m) + m) % m;
+export function drawBackdrop(ctx, s, k, time, W, H) {
+	const area = s.lvl.area || 'roots', B = BACKDROP[area] || BACKDROP.roots, salt = s.level * 7 + 1;
+	ctx.fillStyle = PAL.void; ctx.fillRect(0, 0, W, H);
+	const X = (v) => v * k, cam = s.cam;
+	// far: the cave beyond, its roof and floor jagged (drift 0.12)
+	{
+		const d = 0.12, ox = cam.x * d, oy = cam.y * d * 0.5, step = 22, P = 22 * 40;
+		ctx.fillStyle = B.far;
+		for (const top of [true, false]) {
+			ctx.beginPath();
+			const base = top ? -oy + 4 : VIEW_H - oy * 0.6 + 30;
+			ctx.moveTo(0, top ? 0 : H);
+			for (let vx = -step; vx <= VIEW_W + step; vx += step) {
+				const i = Math.floor((vx + ox) / step), q = hash(wrap(i, P / step), top ? 3 : 5, salt), deep = 14 + q % 46, x = (i * step - ox);
+				ctx.lineTo(X(x), X(top ? base + deep : base - deep));
+				ctx.lineTo(X(x + step * 0.5), X(top ? base + deep * 0.55 : base - deep * 0.6));
+			}
+			ctx.lineTo(W, top ? 0 : H); ctx.closePath(); ctx.fill();
+		}
+	}
+	// near: the area's own things (drift 0.3), one every gap, by a hash of its slot
+	const d = 0.3, gap = 120, ox = cam.x * d, oy = cam.y * d;
+	for (let slot = Math.floor(ox / gap) - 1; slot <= Math.floor((ox + VIEW_W) / gap) + 1; slot++) {
+		const q = hash(slot, 9, salt), x = slot * gap - ox + (q % 40), y0 = -oy * 0.4;
+		if (q % 4 === 3) continue;   // (a gap now and then)
+		if (area === 'roots' || area === 'boss') {   // a curtain of roots from the roof
+			for (let r = 0; r < 4; r++) {
+				const qr = hash(slot, 20 + r, salt), rx = x + r * 9 + qr % 6, len = 50 + qr % 90, sway = Math.sin(time / 1700 + slot + r) * 3;
+				ctx.fillStyle = r % 2 ? B.accent : B.mid;
+				poly(ctx, [X(rx), X(y0), X(rx + 6), X(y0), X(rx + 3 + sway), X(y0 + len)]);
+				if (qr % 3 === 0) { ctx.fillStyle = B.lit; poly(ctx, [X(rx + 3 + sway * 0.6), X(y0 + len * 0.6), X(rx + 9 + sway * 0.6), X(y0 + len * 0.55), X(rx + 4 + sway * 0.6), X(y0 + len * 0.7)]); }
+			}
+		} else if (area === 'cisterns') {   // an aqueduct: piers and arches, and now and then a fall of water
+			const top = 70 - oy * 0.4, w = 80;
+			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(12));
+			ctx.fillRect(X(x), X(top), X(10), X(VIEW_H + 200)); ctx.fillRect(X(x + w - 10), X(top), X(10), X(VIEW_H + 200));
+			ctx.fillStyle = PAL.void; ctx.beginPath(); ctx.arc(X(x + w / 2), X(top + 40), X(w / 2 - 10), Math.PI, 0); ctx.lineTo(X(x + w - 10), X(top + 200)); ctx.lineTo(X(x + 10), X(top + 200)); ctx.closePath(); ctx.fill();
+			ctx.fillStyle = B.accent; ctx.fillRect(X(x), X(top + 12), X(w), X(2));
+			if (q % 3 === 0) { ctx.fillStyle = B.lit; for (let i = 0; i < 6; i++) { const fy = wrap(time / 6 + i * 37 + q % 50, 220); ctx.fillRect(X(x + w / 2 - 3 + (i % 3) * 2), X(top + 14 + fy), X(1.5), X(14)); } }
+		} else if (area === 'forge') {   // a chimney with lit windows; a gear turning
+			const w = 26, top = 30 + q % 60 - oy * 0.4;
+			ctx.fillStyle = B.mid; poly(ctx, [X(x), X(VIEW_H + 120), X(x + 3), X(top), X(x + w - 3), X(top), X(x + w), X(VIEW_H + 120)]);
+			ctx.fillStyle = B.lit; for (let i = 0; i < 3; i++) if ((q >>> i) & 1) ctx.fillRect(X(x + 9), X(top + 18 + i * 22), X(8), X(10));
+			if (q % 3 === 1) {
+				const gx = x + 60, gy = 100 - oy * 0.4 + (q >>> 5) % 40, r = 18 + q % 10, a0 = time / 2400 * (q % 2 ? 1 : -1);
+				ctx.fillStyle = B.accent; ctx.beginPath();
+				for (let t = 0; t < 16; t++) { const a = a0 + t / 16 * Math.PI * 2, rr = t % 2 ? r : r + 5; ctx.lineTo(X(gx + Math.cos(a) * rr), X(gy + Math.sin(a) * rr)); }
+				ctx.closePath(); ctx.fill();
+				ctx.fillStyle = B.far; ctx.beginPath(); ctx.arc(X(gx), X(gy), X(r * 0.35), 0, Math.PI * 2); ctx.fill();
+			}
+		} else if (area === 'vaults') {   // a column, its capital and base; a banner between some
+			const w = 18, top = 20 - oy * 0.4;
+			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(VIEW_H + 160));
+			ctx.fillStyle = B.accent; ctx.fillRect(X(x - 4), X(top), X(w + 8), X(6)); ctx.fillRect(X(x + 3), X(top), X(2), X(VIEW_H + 160)); ctx.fillRect(X(x + w - 5), X(top), X(2), X(VIEW_H + 160));
+			if (q % 3 === 0) { const bx = x + 50; ctx.fillStyle = B.lit; poly(ctx, [X(bx), X(top + 10), X(bx + 22), X(top + 10), X(bx + 22), X(top + 70), X(bx + 11), X(top + 60), X(bx), X(top + 70)]); ctx.fillStyle = B.accent; ctx.fillRect(X(bx), X(top + 10), X(22), X(3)); }
+		} else if (area === 'archive') {   // a tall shelf of books; a rune that breathes
+			const w = 44, top = 24 - oy * 0.4;
+			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(VIEW_H + 160));
+			for (let row = 0; row < 8; row++) { const ry = top + 8 + row * 26; ctx.fillStyle = B.far; ctx.fillRect(X(x + 2), X(ry + 18), X(w - 4), X(3)); for (let b = 0; b < 6; b++) { const qb = hash(slot, row * 8 + b, salt); ctx.fillStyle = qb % 3 ? B.accent : B.mid; ctx.fillRect(X(x + 4 + b * 6.5), X(ry + 18 - (10 + qb % 7)), X(5), X(10 + qb % 7)); } }
+			if (q % 3 === 0) { ctx.globalAlpha = 0.5 + 0.5 * Math.sin(time / 900 + slot); ctx.strokeStyle = B.lit; ctx.lineWidth = Math.max(1, k); ctx.beginPath(); const rx = x + w + 20, ry = 90 - oy * 0.4; ctx.moveTo(X(rx), X(ry)); ctx.lineTo(X(rx + 8), X(ry + 18)); ctx.lineTo(X(rx + 16), X(ry)); ctx.moveTo(X(rx + 3), X(ry + 9)); ctx.lineTo(X(rx + 13), X(ry + 9)); ctx.stroke(); ctx.globalAlpha = 1; }
+		}
+	}
+}
+
 /** Paints tiles tx0..tx1-1, ty0..ty1-1 of a layer into a chunk's canvas ((0, 0) = tile (tx0, ty0)'s corner). */
 export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	const u = t / 16;
@@ -229,15 +305,8 @@ export function makeRenderer(canvas) {
 			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
 			const amp = blast ? (blast.k === 'boom' ? 3 : 1) * k : 0;
 			const camX = s.cam.x * k + Math.round(Math.sin(time / 13) * amp), camY = s.cam.y * k + Math.round(Math.cos(time / 9) * amp), W = canvas.width, H = canvas.height;
-			// ---- far wall: flat shards that drift slower than the level
-			ctx.fillStyle = PAL.void; ctx.fillRect(0, 0, W, H);
-			const mod = (v, m) => ((v % m) + m) % m;
-			const shard = (i, salt, drift, size) => {
-				const hx = hash(i, s.level, salt), bx = mod(hx % 900 - s.cam.x * drift, VIEW_W + 220) - 110, by = mod((hx >>> 8) % 500 - s.cam.y * drift, VIEW_H + 200) - 100;
-				poly(ctx, [(bx - size * 0.6) * k, (by + size) * k, (bx + (hx >>> 4) % 40) * k, (by - size * 0.5) * k, (bx + size * 1.2) * k, (by + size * 1.2) * k]);
-			};
-			ctx.fillStyle = PAL.far; for (let i = 0; i < 9; i++) shard(i, 7, 0.3, 90);
-			ctx.fillStyle = PAL.farEdge; for (let i = 0; i < 6; i++) shard(i, 11, 0.5, 50);
+			// ---- the backdrop: the area's far cave and what stands in it, slower than the level (backdrop())
+			drawBackdrop(ctx, s, k, time, W, H);
 			// ---- the level
 			caches[s.layer].draw(ctx, camX, camY, W, H);
 			// ---- doors
