@@ -20,7 +20,8 @@ import { follow } from '../../site/plat/canvas.js';
 import { T } from './tiles.js';
 import { M, BUTTONS, makePlayer, stepPlayer, grounded, height } from './move.js';
 import { TEAM, makeSeat, sit, goldOf, viewOf } from './team.js';
-import { makeLevel } from './gen.js';
+import { makeLevel as makeLevel1 } from './gen.js';
+import { makeLevel2 } from './gen2.js';
 import { P, KINDS, addThing, thingById, stepThings, thingToPick, pickUp, throwHeld, useBomb, useRope, stepSwing, packThing, unpackThing } from './things.js';
 import { H, SRC, hurtPlayer, stunPlayer, stepHollowing } from './harm.js';
 import { landedOnSpikes, stepTraps } from './traps.js';
@@ -46,7 +47,14 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 9;
+export const RULES_REV = 10;
+/** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
+export const GEN2_REV = 10;
+/** The level `level` of this run, by the generator its rules use. */
+function makeLevel(s, level) {
+	const here = whereIs(s, level);
+	return s.rev >= GEN2_REV && here.area === 'roots' ? makeLevel2(s.seed, level, 'roots', { areaLevel: here.n, areaLevels: here.of }) : makeLevel1(s.seed, level, here.area);
+}
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
 export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
@@ -140,11 +148,11 @@ export function newRun(seed, rev = RULES_REV, opts = null) {
 	if (opts && !s.team && rev >= SHORT.REV && (opts.start === 2 || opts.start === 3)) {   // a tunnel run: it begins in the second or third area, with the kit
 		s.start = opts.start; s.branch = opts.branch === 'forge' ? 'forge' : 'cisterns';
 		const level = skipped(s) + 1;
-		load(s, makeLevel(s.seed, level, whereIs(s, level).area), level);
+		load(s, makeLevel(s, level), level);
 		s.p.bombs = SHORT.BOMBS; s.p.ropes = SHORT.ROPES; s.bank = { levels: level - 1, gold: 0 };
 		return s;
 	}
-	load(s, makeLevel(s.seed, 1), 1);
+	load(s, makeLevel(s, 1), 1);
 	return s;
 }
 /** The training course (course.js): one safe level. Not a run: it pays nothing, and nothing comes for you. */
@@ -207,7 +215,7 @@ function act(s, held, hit) {
 				else if (at.to) s.branch = at.to;   // the way down is chosen
 			s.bank = { levels: s.level, gold: goldOf(s) };   // what an abandoned run still pays: what you had at the last exit
 			if (s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
-			load(s, s.level === levelsOf(s) ? arena() : makeLevel(s.seed, s.level + 1, whereIs(s, s.level + 1).area), s.level + 1);
+			load(s, s.level === levelsOf(s) ? arena() : makeLevel(s, s.level + 1), s.level + 1);
 			return true;
 		}
 		if (at && at.kind === 'sealed') s.fx.push({ k: 'twang', x: s.p.x, y: s.p.y, layer: 0, t: 10 });
