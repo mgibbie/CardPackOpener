@@ -60,6 +60,11 @@ A(E.RULES_REV === 10 && E.GEN2_REV === 10 && RP.REPLAY_FORMAT === 10, 'rules 10:
 	through(s, s.lvl.exit);
 	const keeper = s.things.find((t) => t.id === s.shop.keeper);
 	A(found && s.level === 2 && s.shop && s.shop.layer === 0 && keeper && keeper.k === 'keeper' && s.things.filter((t) => t.k === 'item' && t.shop).length >= 2, `a shop on a rules-10 level: in the front layer, its keeper and goods the engine's (seed ${found})`);
+	// the stall the engine guards is the shop room's: a good carried out of it unpaid is stolen (the guild turns hostile)
+	const TS = 16 * 256, good = s.things.find((t) => t.k === 'item' && t.shop && !t.paid), inside = (t) => { const tx = Math.floor((t.x + 5 * 256) / TS), ty = Math.floor((t.y + 5 * 256) / TS); return tx >= s.shop.x0 && tx <= s.shop.x1 && ty >= s.shop.y0 && ty <= s.shop.y1; };
+	const wasIn = inside(good), calm = s.guild.hostile === 0;
+	good.x = (s.shop.dir > 0 ? s.shop.x1 + 3 : s.shop.x0 - 3) * TS; run(s, '', 2);
+	A(wasIn && calm && good.paid && s.guild.hostile, 'its goods start inside the guarded stall; one carried out unpaid is stolen, and the guild turns hostile');
 }
 
 // ---------- replays and tunnel runs

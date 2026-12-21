@@ -150,7 +150,9 @@ const settle = (s, n = 40) => run(s, '', n);
 	A(striders >= 38, 'levels: the cave strider is met once a run (on level 2 or 3)', String(striders));
 	// a real stall: go behind its door, take a crate to the counter and buy it; then walk out with the other
 	const s = E.newRun(15485863 * 2);   // seed 2 -> level 3; so make level 2 of another seed
-	let run2 = null; for (let seed = 1; seed < 40 && !run2; seed++) { const r = E.newRun(seed); r.things = []; r.traps = []; Object.assign(r.p, MV.makePlayer(r.lvl.exit.x, r.lvl.exit.y), { mode: 'ground' }); run(r, ''); run(r, 'door'); run(r, '', 2); if (r.level === 2 && r.shop) run2 = r; }
+	// (gen.js's stall, behind a layer door: rules 9. From rules 10 the Rootworks' shop is gen2's, a room of its own in the front
+	// layer: descent_gen2_rev_test and descent_gen2_test)
+	let run2 = null; for (let seed = 1; seed < 40 && !run2; seed++) { const r = E.newRun(seed, 9); r.things = []; r.traps = []; Object.assign(r.p, MV.makePlayer(r.lvl.exit.x, r.lvl.exit.y), { mode: 'ground' }); run(r, ''); run(r, 'door'); run(r, '', 2); if (r.level === 2 && r.shop) run2 = r; }
 	const r = run2; r.things = r.things.filter((t) => !TH.KINDS[t.k].creature || t.k === 'keeper'); r.traps = []; r.p.gold = 9000;
 	const d = r.lvl.doors.find((x) => x.kind === 'stall');
 	Object.assign(r.p, MV.makePlayer(d.x, d.y), { mode: 'ground', gold: 9000, bombs: r.p.bombs, ropes: r.p.ropes, hp: 4 }); run(r, ''); tap(r, 'door'); run(r, '', E.DOOR_TICKS + 4);
