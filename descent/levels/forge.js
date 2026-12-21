@@ -2,6 +2,9 @@
 // m is magma (a pool on a path is at most 3 wide, or bridged: the way may never go through it); F a flame vent in a floor;
 // P a press in a roof (rock above it). The shared rooms (shop, altar, vault, the back rooms) and the chunks are generic.js's.
 export default String.raw`
+// the gold budget (rules 13: about what the old levels gave): the templates' treasure is trimmed to it
+\-gold_budget 1240
+
 \-size 4 4
 
 // ---- chance lines: one value for each of the area's 3 levels (the last repeats); 0 never

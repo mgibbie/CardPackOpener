@@ -2,6 +2,9 @@
 // path room keeps a way out on both sides; a drop's floor is open across its middle and a landing's roof across its middle,
 // so the two meet whichever way either is turned.
 export default String.raw`
+// the gold budget (rules 13: about what the old levels gave): the templates' treasure is trimmed to it
+\-gold_budget 1140
+
 \-size 4 4
 
 // ---- chance lines: 1 in N, one value for each of the area's 4 levels (the last repeats); 0 never

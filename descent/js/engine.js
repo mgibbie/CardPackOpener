@@ -47,7 +47,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 13;
+export const RULES_REV = 14;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -58,11 +58,14 @@ export const CIST_REV = 12;
 /** Which of gen2's areas this run's rules build with it. */
 /** Rules 13 (stage A4): the Ember Forge by gen2 (descent/levels/forge.js): magma, flame vents and presses from its templates. */
 export const FORGE_REV = 13;
-const GEN2_AREAS = (rev) => (rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
+/** Rules 14 (stage A4): the Vaults and the Hidden Archive by gen2 too (vaults.js, archive.js): every area. And each area's gold
+ *  as it was before gen2 (the owner, 2026-12-21: "Match the old gold"): the templates' treasure trimmed to a budget. */
+export const VAULT_REV = 14;
+const GEN2_AREAS = (rev) => (rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
-	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
+	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });

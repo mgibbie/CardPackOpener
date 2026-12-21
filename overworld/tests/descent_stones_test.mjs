@@ -23,7 +23,7 @@ const HALL = (e, extra = {}) => { const rows = ['########################', '#..
 // ---------- the rules
 {
 	A(E.RULES_REV >= 8 && ST.REV === 8 && RP.REPLAY_FORMAT >= 8, 'rules: the stones came with rules 8');
-	const now = E.newRun(21), old = E.newRun(21, 7);
+	const now = E.newRun(21, 8), old = E.newRun(21, 7);   // (rules 8 against 7: from rules 14 the Vaults are gen2's, a different level)
 	for (const s of [now, old]) for (let i = 0; i < 7; i++) through(s, s.lvl.exit);
 	const rest = (s) => J(s.things.filter((t) => t.k !== 'stone').map((t) => [t.k, t.x, t.y, t.layer]));
 	const n = of(now, 'stone').length;
@@ -31,8 +31,10 @@ const HALL = (e, extra = {}) => { const rows = ['########################', '#..
 		'rules: a Vaults level has 1 or 2 stones; the same run on rules 7 has none, and everything else is where it was', J([n, of(old, 'stone').length]));
 	const first = E.newRun(21);
 	A(of(first, 'stone').length === 0, 'rules: no stones above the Vaults');
-	const again = E.newRun(21); for (let i = 0; i < 7; i++) through(again, again.lvl.exit);
+	const again = E.newRun(21, 8); for (let i = 0; i < 7; i++) through(again, again.lvl.exit);
 	A(J(E.snapshot(again)) === J(E.snapshot(now)), 'rules: the same seed, the same stones');
+	const gen2 = E.newRun(21); for (let i = 0; i < 7; i++) through(gen2, gen2.lvl.exit);
+	A(gen2.rev >= 14 && E.place(gen2) === 'The Vaults 1 of 3' && of(gen2, 'stone').length >= 1 && of(gen2, 'stone').length <= ST.MOST, 'rules 14: a Vaults level built by gen2 has its stones too', String(of(gen2, 'stone').length));
 }
 
 // ---------- where they are put

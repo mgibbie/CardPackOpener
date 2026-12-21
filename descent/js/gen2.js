@@ -38,6 +38,8 @@ import GENERIC from '../levels/generic.js';
 import ROOTS from '../levels/roots.js';
 import CISTERNS from '../levels/cisterns.js';
 import FORGE from '../levels/forge.js';
+import VAULTS from '../levels/vaults.js';
+import ARCHIVE from '../levels/archive.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
 export const CHUNK_W = 5, CHUNK_H = 3;
@@ -51,8 +53,8 @@ export const SPECIAL = Object.freeze(['shop', 'altar', 'vault']);
  *  2 x 2 block of side rooms. Size in rooms. */
 export const MACHINES = Object.freeze({ machine_wide: [2, 1], machine_tall: [1, 2], machine_big: [2, 2] });
 /** The generator's own rules revs (the engine passes the run's): 10 the first; 11 machine rooms and feelings; 12 the
- *  Drowned Cisterns, and spikes only on flat floor. */
-export const GEN2_LATEST = 12;
+ *  Drowned Cisterns, and spikes only on flat floor; 13 the Vaults and the Archive, and each area's gold budget. */
+export const GEN2_LATEST = 13;
 /** FEELINGS (rules 11): a whole level's mood. Its words show under the level's name. */
 export const FEELINGS = Object.freeze({ dark: 'pitch dark', echoes: 'echoing' });
 /** The back layer's rooms are the templates named room2_<kind> (the kind is the door's: nook, den, nest, cell, ...). */
@@ -62,7 +64,8 @@ export const BUILTIN = Object.freeze({ '#': 'rock', '.': 'empty', H: 'ladder', v
 	// the machines (the engine finds them by their tiles: forge.js, traps.js): F a flame vent in a floor, P a press in a roof, S a slab in a roof
 	F: 'vent', P: 'press', S: 'slab',
 	// marks (empty tiles that say what stands there): D a layer door, K the shop's keeper, G a shop's good, A the altar, V a vault's hoard
-	D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty' });
+	// X a suit of armour (the Vaults)
+	D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty', X: 'empty' });
 const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER, vent: VENT, press: PRESS, slab: SLAB };
 /** What the shop sells, and for how much (gen.js's goods and prices, the same each level deeper). */
 export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 });
@@ -70,12 +73,12 @@ export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, sole
 const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30, magma: 60, ember: 4 };
 
 /** Each area's template set: the generic file under its own. */
-const FILES = { roots: ROOTS, cisterns: CISTERNS, forge: FORGE };
+/** Each area's files, laid over generic.js in turn (the Hidden Archive is the Vaults' rooms under its own rules). */
+const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE] };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {
-		const generic = parse(GENERIC);
-		SETS[area] = FILES[area] ? parse(FILES[area], generic) : generic;
+		SETS[area] = (FILES[area] || []).reduce((set, text) => parse(text, set), parse(GENERIC));
 		const bad = checkSet(SETS[area]);
 		if (bad.length) throw new Error(`descent: the ${area} templates are broken: ${bad.slice(0, 3).join('; ')}`);
 	}
@@ -127,6 +130,7 @@ export function checkSet(set) {
 			for (const c of Object.keys(CHUNKS)) if (back.some((r) => r.includes(c))) out.push(`${at}: no chunks in a back room`);
 		} else if (count(t.rows, 'D')) out.push(`${at}: a D (a door to the back) belongs in a dual template`);
 		magmaProblems(t.rows).forEach((p) => out.push(`${at}: ${p}`));
+		t.rows.forEach((r, y) => [...r].forEach((c, x) => { if ((c === 'P' || c === 'S') && !(y > 0 && '#PSg'.includes(t.rows[y - 1][x]))) out.push(`${at}: the ${c === 'P' ? 'press' : 'slab'} at ${x},${y} does not hang from rock`); }));
 		edgeProblems(name, t.rows).forEach((p) => out.push(`${at}: ${p}`));
 	});
 	return out;
@@ -283,7 +287,7 @@ function stampRows(set, g, rows, x0, y0, rng, liquids) {
 		g.set(x0 + x, y0 + y, TILE[tile]);
 		if (liquids && (tile === 'water' || tile === 'magma')) liquids.push({ x: x0 + x, y: y0 + y, k: tile === 'magma' ? 1 : 0 });
 		if (tile === 'treasure') marks.push({ c: 't', x: x0 + x, y: y0 + y });
-		else if ('DKGAV'.includes(ch)) marks.push({ c: ch, x: x0 + x, y: y0 + y });
+		else if ('DKGAVX'.includes(ch)) marks.push({ c: ch, x: x0 + x, y: y0 + y });
 	}
 	return marks;
 }
@@ -482,10 +486,14 @@ function build(seed, level, attempt, area, opts) {
 		}
 		if (rooms[i].kind === 'altar') { const A = here.find((m) => m.c === 'A'); shrine = { x: A.x, y: A.y }; }
 	}
+	// (an area's treasure: \-treasure_val, and now and then \%treasure_big worth \-treasure_big_val; the Vaults' own stream)
+	const treasures = [], hoards = [];   // (the gold the templates put: the budget trims these, rules 13)
+	let vr = null; const vrng = () => vr || (vr = S('gen2-vault:' + level + ':' + attempt));
+	const treasureVal = () => (chance('treasure_big') && vrng().chance(1, chance('treasure_big')) ? setting(set, 'treasure_big_val', [1500])[0] : setting(set, 'treasure_val', [500])[0]);
 	for (const m of marks) {
 		const g = m.layer ? back : front, lies = (x, y) => g.get(x, y) === EMPTY && (isSolid(g.get(x, y + 1)) || isLedge(g, x, y + 1));   // (a gold piece is small: no head room needed)
-		if (m.c === 'V' && lies(m.x, m.y)) things.push({ k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: 1000 } });
-		else if (m.c === 't' && lies(m.x, m.y)) things.push({ k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: 500 } });
+		if (m.c === 'V' && lies(m.x, m.y)) { const t = { k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: 1000 } }; things.push(t); hoards.push(t); }
+		else if (m.c === 't' && lies(m.x, m.y)) { const t = { k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: treasureVal() } }; things.push(t); treasures.push(t); }
 	}
 	// the level's one-offs, far from the entrance
 	const spare = cells.filter((c) => free(c) && !near(c, entrance, 10)), next = () => spare.shift() || null;
@@ -503,6 +511,37 @@ function build(seed, level, attempt, area, opts) {
 		else { const c = next(); if (c) take(c, { k: 'pal', x: c.x, y: c.y, hang: 0, more: { var: variety } }); }
 	}
 	if (level === 2 + (seed >>> 0) % 2) { const c = next(); if (c) take(c, { k: 'strider', x: c.x, y: c.y, hang: 0 }); }   // (once a run, as gen.js)
+	// ---- the Vaults: suits of armour at the templates' X (\+armour each, under \-max_armour; not by the entrance or exit)
+	if (creature('armour')) {
+		let n = 0;
+		for (const m of vrng().shuffle(marks.filter((q) => q.c === 'X' && !q.layer))) {
+			if (n >= cap('armour')) break;
+			if (stand(front, m.x, m.y) && far(m, entrance, 6) && far(m, exit, 2) && !used.has('0:' + m.x + ',' + m.y) && vrng().chance(1, creature('armour'))) { take(m, { k: 'armour', x: m.x, y: m.y, hang: 0 }); n++; }
+		}
+	}
+	// ---- the Hidden Archive: its gold worth more (\-gold_mul), its Seal (\-relic: the farthest free floor from the entrance),
+	// its wisps (\-wisps, more than \-wisp_far from the entrance)
+	{
+		const mul = setting(set, 'gold_mul', [1])[0];
+		if (mul !== 1) for (const t of things) if (t.k === 'gold' && t.more && t.more.val < 1000) t.more = { ...t.more, val: t.more.val * mul };
+		const rest = () => cells.filter((c) => free(c));
+		if (setting(set, 'relic', [0])[0]) {
+			const fr = rest(); let best = -1;
+			for (let i = 0; i < fr.length; i++) if (best < 0 || Math.abs(fr[i].x - entrance.x) + Math.abs(fr[i].y - entrance.y) > Math.abs(fr[best].x - entrance.x) + Math.abs(fr[best].y - entrance.y)) best = i;
+			if (best < 0) return null;
+			take(fr[best], { k: 'relic', x: fr[best].x, y: fr[best].y, hang: 0 });
+		}
+		// THE GOLD BUDGET (gen2 rules 13; the owner, 2026-12-21: "Match the old gold"): a level's gold about what gen.js gave
+		// (\-gold_budget). The loose gold stays; the templates' treasure goes, in a random order, then the hoard, until it fits.
+		const budget = setting(set, 'gold_budget', [0])[0];
+		if (opts.rev >= 13 && budget) {
+			let total = things.filter((t) => t.k === 'gold').reduce((a, t) => a + t.more.val, 0);
+			const grng = S('gen2-gold:' + level + ':' + attempt);
+			for (const t of [...grng.shuffle(treasures.slice()), ...grng.shuffle(hoards.slice())]) { if (total <= budget) break; things.splice(things.indexOf(t), 1); total -= t.more.val; }
+		}
+		const nw = setting(set, 'wisps', [0])[0];
+		if (nw) { const fr = S('gen2-wisp:' + level + ':' + attempt).shuffle(rest().filter((c) => far(c, entrance, setting(set, 'wisp_far', [12])[0]))); for (let i = 0; i < Math.min(nw, fr.length); i++) take(fr[i], { k: 'wisp', x: fr[i].x, y: fr[i].y, hang: 0 }); }
+	}
 	{   // veins: rock that shows a face to the open, not a floor's top
 		const veins = [];
 		for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
