@@ -32,7 +32,7 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 // ---------- the data, and the option
 {
 	const withP = R.PETS.filter((p) => p.powers);
-	A(withP.length === 41 && withP.every((p) => p.powers.length === (p.name === 'The Scammer' ? 1 : 2) && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), "41 Pets have 2 powers each (The Scammer's card prints 1): a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)");
+	A(withP.length === 47 && withP.every((p) => p.powers.length === (p.name === 'The Scammer' ? 1 : 2) && p.powers.every((x) => ['quick', 'constant', 'ifthen'].includes(x.type) && (x.banner === null || (R.BLEND[x.banner] && R.blendKey(x.banner[0], x.banner[1]) === x.banner)) && x.key && x.text)), "47 Pets have 2 powers each (The Scammer's card prints 1): a type (Quick, Constant, If/Then) and a banner (a blend, its 2 swatches; or none)");
 	A(['Sunset', 'Narbubble', 'Flame', 'Sushpan'].every((n) => R.PETS.find((p) => p.name === n).alt) && R.PETS.find((p) => p.name === 'Sunset').alt.name === 'Luna', 'the 2-sided Pets: Sunset/Luna, Narbubble/Bubbleshield, Flame/Lava, Sushpan/Sushfang');
 	A(R.OPTION_KEYS.includes('powers') && /banner/.test(R.OPTIONS.powers.say), 'Pet Powers is an option (the full game)');
 	const quickBanners = withP.flatMap((p) => p.powers.filter((x) => x.type === 'quick' && x.banner && x.assumed && x.assumed.includes('banner')).map((x) => [p, x]));
@@ -145,24 +145,34 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	turnOf(S, 'a', ['R']); paint(S, 'a', 'a0', 1, 'R');
 	A(act(S, 'a', { t: 'move', pet: 'a0' }) === null && !S.used.move && act(S, 'a', { t: 'move', pet: 'a1' }) === null && S.used.move && /moved/.test(act(S, 'a', { t: 'move', pet: 'a2' }) || ''), 'Flowerbun red on the Canvas: a second Move this turn, not a third');
 }
+// ---------- the third printing, batch 1 (rules 15): Chicky, Perica and Fuki as their cards print them
 {
-	const S = match(['Perica', 'Furball', 'Mia'], ['Crinkle', 'Poppy', 'Furball']);   // (Crinkle, blue + purple; Cosmo cannot move: Hide Away)
-	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B'); act(S, 'a', { t: 'move', pet: 'a0' });
-	A(S.pw.blocked.B === 'a0', 'Perica moves to the blue spot with Little footprints on');
+	const S = match(['Perica', 'Furball', 'Mia'], ['Crinkle', 'Poppy', 'Furball']);   // (Crinkle, blue + purple)
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');   // Perica: green + blue -> blue + blue (Blue)
+	A(S.choice && /Cloud Walk/.test(S.choice.prompt) && S.choice.opts.length > 0 && S.choice.opts.every((o) => !o.v || ['G', 'B', 'P'].includes(S.cards[o.v.card || o.v.cid || o.v.c] ? S.cards[o.v.card || o.v.cid || o.v.c].c : o.v.color || 'G')), 'Perica turns Blue: Cloud Walk offers a cool color from the deck', S.choice && S.choice.opts.slice(0, 3));
+	const k = S.choice.opts.findIndex((o) => o.v && o.v.uid === 'a2');
+	const deck0 = R.playerOf(S, 'a').deck.length;
+	act(S, 'a', { t: 'choose', i: k >= 0 ? k : 0 });
+	A(!S.choice && R.playerOf(S, 'a').deck.length === deck0 - 1 && ['G', 'B', 'P'].some((c) => R.colorsOf(S, 'a2').includes(c)), 'Cloud Walk paints Mia with it, out of the deck', R.colorsOf(S, 'a2'));
+	act(S, 'a', { t: 'move', pet: 'a0' });
+	A(S.pw.blocked.B === 'a0' && R.view(S, null).pets.a0.powers.find((x) => x.key === 'littleFootprints').banner === null, 'Perica moves to the blue spot: Little Footprints (always on) marks it');
 	turnOf(S, 'b', ['B']); paint(S, 'b', 'b0', 1, 'B');
 	A(R.trueColor(S, 'b0').c === 'B' && /footprints/.test(act(S, 'b', { t: 'move', pet: 'b0' }) || ''), 'no other Pet can move to that spot for the rest of the game');
 }
-// ---------- Ice Power: a Rival's Pets lose their powers until your next turn
+// ---------- Ice Power (Sky): a Rival's Pets lose their powers until your next turn; Egg Shell (Buttermilk) on the Palette
 {
 	const S = match(['Chicky', 'Furball', 'Mia'], ['Narbubble', 'Poppy', 'Cosmo']);
+	A(fired(S, 'Ice Power') === 0 && pw(S, 'a0', 'icePower').banner === 'BW', 'Chicky starts Sky (blue + white): Ice Power does not go off at the start');
 	turnOf(S, 'b', ['W']); paint(S, 'b', 'b0', 1, 'W');   // (Narbubble Buttermilk: her Force Field is on)
-	A(pw(S, 'b0', 'electricForceField').on, 'set up: the Rival\'s Narbubble has her Force Field on');
-	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 1, 'B');
-	A(fired(S, 'Ice Power') === 1 && S.pw.muted.b === 'a' && !pw(S, 'b0', 'electricForceField').on, 'Chicky blue: Ice Power (1 Rival: no question); Narbubble\'s Force Field is off');
+	A(pw(S, 'b0', 'electricForceField').on, "set up: the Rival's Narbubble has her Force Field on");
+	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y');   // Chicky: yellow + white (Buttermilk)
+	A(pw(S, 'a0', 'eggShell').on && pw(S, 'a0', 'eggShell').banner === 'YW', 'Chicky turns Buttermilk: Egg Shell is on');
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');   // and Sky again
+	A(fired(S, 'Ice Power') === 1 && S.pw.muted.b === 'a' && !pw(S, 'b0', 'electricForceField').on, "Chicky turns Sky again: Ice Power (1 Rival: no question); Narbubble's Force Field is off");
 	act(S, 'a', { t: 'pass' });
-	A(R.curPlayer(S).seat === 'b' && S.pw.muted.b, 'it lasts through the Rival\'s turn');
+	A(R.curPlayer(S).seat === 'b' && S.pw.muted.b, "it lasts through the Rival's turn");
 	act(S, 'b', { t: 'pass' });
-	A(!S.pw.muted.b && pw(S, 'b0', 'electricForceField').on && S.log.some((e) => e.t === 'thaw'), 'and ends when Chicky\'s owner\'s next turn starts');
+	A(!S.pw.muted.b && pw(S, 'b0', 'electricForceField').on && S.log.some((e) => e.t === 'thaw'), "and ends when Chicky's owner's next turn starts");
 }
 // ---------- Transform: Sundown (Sunset Indigo: blue + purple, her card) -> Luna; Shadow Sneak moves without the turn's Move
 {
@@ -177,20 +187,14 @@ const pw = (S, uid, key) => R.view(S, null).pets[uid].powers.find((p) => p.key =
 	const back = R.replay({ setup: { seed: 'pw', seats: [{ name: 'Ann', pets: ['p10', 'p3', 'p4'] }, { name: 'Bo', pets: ['p13', 'p5', 'p3'] }], opts: { powers: true } }, actions: [] });
 	A(back && !back.pets.a0.f, '(a new match starts on the printed side)');
 }
-// ---------- Fly Around: Fluffy yellow goes to the Canvas and back without the Move
-{
-	const S = match(['Fluffy', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
-	turnOf(S, 'a', ['Y']); paint(S, 'a', 'a0', 0, 'Y');
-	A(pw(S, 'a0', 'flyAround').on && act(S, 'a', { t: 'move', pet: 'a0' }) === null && !S.used.move, 'Fluffy yellow flies to the Canvas, Move unused');
-	A(/flown/.test(act(S, 'a', { t: 'retreat', pet: 'a0' }) || ''), 'once a turn');
-	turnOf(S, 'a', []);
-	A(R.legal(S, 'a').some((a) => a.t === 'retreat') && act(S, 'a', { t: 'retreat', pet: 'a0' }) === null && R.whereIs(S, 'a0').zone === 'palette' && !S.used.move, 'next turn it flies back to the Palette');
-}
+// (Fly Around was Fluffy's sheet power; her card prints Gentle Glide and Zap!: they come with the next batch.)
 // ---------- Hide, and being revealed
 {
 	const S = match(['Fuki', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
-	turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 0, 'G'); turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 1, 'G');
-	A(S.choice && /Hide/.test(S.choice.prompt) && S.choice.opts.some((o) => o.v === 'a1'), 'Fuki green: Hide asks which Pet to hide under');
+	turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 0, 'G');   // Fuki: blue + white -> green + white
+	A(!S.choice, 'Fuki starts Sky (her own colors): Hide waits');
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');   // and Sky again
+	A(S.choice && /Hide/.test(S.choice.prompt) && S.choice.opts.some((o) => o.v === 'a1'), 'Fuki turns Sky (blue + white, her card): Hide asks which Pet to hide under');
 	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === 'a1') });
 	A(!R.inPlay(S, 'a0') && R.whereIs(S, 'a0').zone === 'palette' && S.pw.hidden.a0 && R.view(S, 'b').pets.a0.hidden, 'Fuki is hidden under Furball (out of play)');
 	turnOf(S, 'a', ['B']); paint(S, 'a', 'a1', 0, 'B'); act(S, 'a', { t: 'move', pet: 'a1' });
@@ -640,6 +644,16 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 	H.pets.a0.f = 1; wipeOut(H, 'a1');
 	turnOf(H, 'a', ['W']); paint(H, 'a', 'a0', 1, 'W');
 	A(fired(H, 'Healing') === 1 && R.playerOf(H, 'a').extra.includes('a1'), 'blue + white (Sky): Healing heals all of her painter\'s wiped-out Pets');
+}
+{   // Egg Shell: Chicky Buttermilk on her Palette; Snaboom's Kaboom! wipes out the Pets on it (a wipe that leaves her colors be)
+	const S = match(['Snaboom', 'Mia', 'Seven Sisters'], ['Chicky', 'Poppy', 'Palee']);
+	dress(S, 'b0', 0, 'Y');
+	A(pw(S, 'b0', 'eggShell').on, 'set up: Chicky yellow + white (Buttermilk) on her Palette: Egg Shell is on');
+	turnOf(S, 'a', ['K', 'K']); paint(S, 'a', 'a0', 0, 'K'); paint2(S, 'a', 'a0', 1, 'K');
+	A(fired(S, 'Kaboom!') === 1 && R.whereIs(S, 'b0').zone === 'palette' && ['b1', 'b2'].every((u) => R.whereIs(S, u).zone === 'wiped'), 'Kaboom! wipes out her Palette: Chicky (Egg Shell) is not wiped out, the others are', R.whereIs(S, 'b0'));
+	const U = match(['Snaboom', 'Mia', 'Seven Sisters'], ['Chicky', 'Poppy', 'Palee']);
+	turnOf(U, 'a', ['K', 'K']); paint(U, 'a', 'a0', 0, 'K'); paint2(U, 'a', 'a0', 1, 'K');
+	A(R.whereIs(U, 'b0').zone === 'wiped', 'Chicky Sky (Egg Shell off): she is wiped out like the rest');
 }
 {   // Snaboom (red + yellow): Steal (Quick, Magenta), Kaboom! (Quick, Black: 2 blacks, a wipe-out: a last act)
 	const S = match(['Snaboom', 'Mia', 'Seven Sisters'], ['Beeza', 'Poppy', 'Palee']);

@@ -109,6 +109,32 @@ export const CARDS = {
 	'Destruction': ['quick', 'WK', 'Wipe out every pet on the Canvas.', 10],
 	'Frost Breath': ['quick', 'BW', 'Choose 1 Rival. Their pets have no powers until your next turn.', 10],
 	'Max Blizzard': ['quick', 'WW', "Rival pets can't move to the Canvas until your next turn.", 10],
+	// (the maker's third printing, uploaded 2026-12-20: 11 Pets, read from the card images. The 4th item is a placeholder rev
+	// until each power is built (THIRD_REV): a Pet is not dealt before then (NOT_BUILT). The card prints "CHOCLATE KICK"; the
+	// owner, 2026-12-20: show it as "Chocolate Kick".)
+	'Secret Hatch': ['quick', 'OW', 'Move 1 card from your hand to the bottom of your deck.', 15],
+	'Blueberry Flavor': ['quick', 'BW', "Reveal the bottom card of your deck. If it's a blue card, wipe out all pets on the Canvas.", 15],
+	'Ice Power': ['quick', 'BW', 'Choose a Rival. Their pets have no powers until your next turn.', 15],
+	'Egg Shell': ['ifthen', 'YW', "If Chicky is on the Palette: it can't be wiped out.", 15],
+	'Thunk': ['quick', 'YW', 'Hide Cocororo under another pet.', 15],
+	'Moonlight': ['ifthen', null, 'If Cocororo is revealed: transform Cocororo!', 15],
+	'Stone Guardian': ['constant', 'OO', "Your other pets can't be splatted.", 15],
+	'Daylight': ['ifthen', null, 'If Cocororo is wiped out: transform Cocororo instead!', 15],
+	'Chocolate Chip Blaster': ['quick', 'OY', 'Cookie Man throws 1 color at any pet.', 15],
+	'Chocolate Kick': ['quick', 'BP', 'Move 1 pet off the Canvas and take all of its colors.', 15],
+	'Gentle Glide': ['quick', 'OY', 'Move a color from 1 pet to another pet.', 15],
+	'Zap!': ['quick', 'YK', "Scrap 1 card from a Rival's hand, then transform Fluffy into Lighty!", 15],
+	'Lightning (Lighty)': ['ifthen', 'YK', "If a Rival's pet targets a pet on your Palette: wipe out that Rival's pet.", 15],
+	'Super Boosters': ['quick', 'OG', 'Move 1 of your pets to the Canvas, if possible.', 15],
+	'Explore': ['ifthen', 'GB', 'If Frogonot moves: search your deck for 1 card and put it in your hand. Then, shuffle your deck.', 15],
+	'Hide': ['quick', 'BW', 'Hide Fuki under a pet.', 15],
+	'Secret Dance': ['ifthen', null, 'If Fuki becomes the only pet on the Canvas: draw 5 cards, then paint Fuki 2 times.', 15],
+	'Shrink the Lava!': ['constant', 'OP', "Choose 3 spots on the Canvas. Pets can't move to those spots.", 15],
+	'Fast Mode': ['constant', 'GB', 'Players draw 2 cards instead of 1 at the start of their turn.', 15],
+	'Force Field': ['constant', null, "Pets on your Palette can't be splatted by any color, except red.", 15],
+	'Withdraw': ['quick', 'GW', "Pebble can't be splatted, painted, moved, or wiped out until your next turn.", 15],
+	'Cloud Walk': ['quick', 'BB', 'Search your deck for a cool color and paint 1 of your pets with it. Then, shuffle your deck.', 15],
+	'Little Footprints': ['ifthen', null, "If Perica moves to a spot on the Canvas: other pets can't move to that spot for the rest of the game.", 15],
 };
 /** A CARDS name -> the name the card prints ("Lightning Strike (Lighter)" -> "Lightning Strike"). */
 export const shownName = (n) => n.replace(/ \([^)]*\)$/, '');
@@ -156,6 +182,20 @@ export const SET2 = {
 	'Umber': { by: 'Nathan', c: ['R', 'W'], powers: ['Sound Beam', 'Full Potential'], blurb: "As fast as sound. Don't mess with Umber, or else they unlock their full potential...",
 		alt: { name: 'Omni', c: ['Y', 'W'], powers: ['Dimension Clash', 'Destruction'], blurb: '"Guess I\'m going all-out after all."' } },
 	'White Out': { by: 'Arav', c: ['Y', 'B'], powers: ['Frost Breath', 'Max Blizzard'], blurb: 'It lurks in ice caves and lets out such a cold chill, even looking at it will freeze you!' },
+	// THE THIRD PRINTING (uploaded 2026-12-20): 11 Pets the sheet has rows for (they keep their numbers); the card wins
+	// (Fluffy's sheet powers, Floating Carrot and Fly Around, are replaced by the card's).
+	'Bananacat': { by: 'Sloane', c: ['O', 'Y'], powers: ['Secret Hatch', 'Blueberry Flavor'], blurb: 'Bananacat was born in a sudden factory explosion. But who could have caused it?' },
+	'Chicky': { by: 'Emmy', c: ['B', 'W'], powers: ['Ice Power', 'Egg Shell'], blurb: 'When monsters come, chicky fights the monsters!' },
+	'Cocororo': { by: 'Mason', c: ['Y', 'G'], powers: ['Thunk', 'Moonlight'], blurb: 'At night, Cocororo turns into a golem. In the morning, it turns back into a rock.',
+		alt: { name: 'Cocororo', c: ['O', 'O'], powers: ['Stone Guardian', 'Daylight'], blurb: 'When Cocororo is in its golem form, it protects the forest from danger.' } },
+	'Cookie Man': { by: 'Cameron', c: ['Y', 'B'], powers: ['Chocolate Chip Blaster', 'Chocolate Kick'], blurb: 'He can throw people into space and they turn little.' },
+	'Fluffy': { by: 'Mira', c: ['R', 'Y'], powers: ['Gentle Glide', 'Zap!'], blurb: 'This peaceful creature just likes to hang around and fly over rolling green hills.',
+		alt: { name: 'Lighty', c: ['Y', 'K'], powers: ['Lightning (Lighty)'], blurb: 'Lighty likes to spend time alone, but will unleash powers when attackers appear.' } },
+	'Frogonot': { by: 'Oliver', c: ['G', 'P'], powers: ['Super Boosters', 'Explore'], blurb: 'Frogonot likes to fly around in space. It also likes to visit different planets.' },
+	'Fuki': { by: 'Ruby', c: ['B', 'W'], powers: ['Hide', 'Secret Dance'], blurb: 'Fuki likes to be alone and dance. If people show up, she tries to hide.' },
+	'Lava Survivors': { by: 'Leo', c: ['B', 'P'], powers: ['Shrink the Lava!', 'Fast Mode'], blurb: 'These four friends are all stuck on a rock surrounded by lava. They will survive!' },
+	'Pebble': { by: 'Mati', c: ['G', 'B'], powers: ['Force Field', 'Withdraw'], blurb: "Pebble is not aggressive at all. It's very kind and likes to go into the forest." },
+	'Perica': { by: 'Lilu', c: ['G', 'B'], powers: ['Cloud Walk', 'Little Footprints'], blurb: 'Perica is a sea turtle that walks on clouds and leaves little footprints.' },
 };
 // power name -> [type, banner]. type: quick | constant | ifthen. banner: ONE color (read as 2 of it: 'R' is the blend Red), or null (always on).
 // (These were guessed before the maker said a banner is a blend; they stand, as 2 of the color, until each card is printed.)
@@ -284,7 +324,8 @@ function powersOf(r, side, from) {
 // (rules rev 13 built Pom-Pow, Roller, Crimson Knight, The Scammer)
 // (rules rev 12 built Fuzzybear, Macey, Mimifly, Otis)
 // (rules rev 11 built Mush-Kit, Snaboom, Sword of Ragnorok, Raiyofo, Firebright)
-export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer'];
+export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer',
+	'Chicky', 'Perica', 'Fuki'];   // (the third printing, rules 15: batch 1)
 export const NOT_BUILT = Object.keys(SET2).filter((n) => !BUILT_SET2.includes(n));
 function petOf(r, L) {
 	const [a, b] = L;
