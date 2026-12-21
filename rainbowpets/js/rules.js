@@ -133,11 +133,20 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   the moment its banner comes on, and no Pet can move to them while it stays on (Pets already there stay); Fast Mode:
 //   every painter draws 2 at the start of a turn while it is on; Force Field: no color but red lands on a Pet on Pebble's
 //   painter's Palette; Withdraw: until its painter's next turn Pebble can't be splatted, painted, moved or wiped out.
-export const RP_RULES_REV = 17;
+//   REV 18 (the maker, 2026-12-21): a Quick power printed in its Pet's own colors (Chicky's Ice Power, Fuki's Hide, ...)
+//   goes off at the START when the Pet is on a Palette, as it would coming onto the Palette from the extra zone.
+export const RP_RULES_REV = 18;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
-export const COLOR_HEX = Object.freeze({ R: '#e8403a', O: '#f28c28', Y: '#f5d02f', G: '#3fb55a', B: '#2f7fe0', P: '#8e4fc9', W: '#f4f1ea', K: '#2a2530' });
+// (the maker's own colors: his sheet's Blends tab, "Hexadecimal", 2026-12-21. A single color is its 2-of-a-kind row)
+export const COLOR_HEX = Object.freeze({ R: '#ff3243', O: '#f7963b', Y: '#fff36a', G: '#82d868', B: '#61b7ff', P: '#b85ed6', W: '#fffcf7', K: '#27272a' });
+/** Every named blend's color, as the maker gives it (keyed as blendKey does: 'BW' is Sky). Display only: no rule reads it. */
+export const BLEND_HEX = Object.freeze({
+	RR: '#ff3243', RO: '#f87534', OO: '#f7963b', OY: '#ffcb4e', YY: '#fff36a', YG: '#d7f87a', GG: '#82d868', GB: '#54dedf', BB: '#61b7ff', BP: '#6f82ba',
+	PP: '#b85ed6', RP: '#e950bc', OP: '#d08888', OG: '#c5b862', GP: '#aeafa8', RK: '#7a3737', RW: '#ffc6cd', OK: '#a77b43', OW: '#ffdfaa', YK: '#8b8544',
+	YW: '#fffcba', GK: '#5f7b46', GW: '#dbffcf', BK: '#3768a3', BW: '#b6e4ff', PK: '#83439e', PW: '#e0c9e9', KK: '#27272a', WW: '#fffcf7', WK: '#a9abb4',
+});
 export const OPPOSITE = Object.freeze({ R: 'G', G: 'R', O: 'B', B: 'O', Y: 'P', P: 'Y', W: 'K', K: 'W' });
 export const SEATS = Object.freeze(['a', 'b', 'c', 'd']);
 export const PALETTE = 3, HAND_START = 3, ACTIONS = Object.freeze(['paint', 'move', 'throw']);
@@ -182,6 +191,13 @@ export const PRIMARY = Object.freeze(new Set(['R', 'Y', 'B']));
  * Rules rev 3 (the maker, 2026-12-08): two secondaries have NO spot (cs: []), and a mix is called by its blend's name.
  */
 export function mix(a, b, opts = {}, rev = RP_RULES_REV) {
+	const m = mixOf(a, b, opts, rev), k = blendKey(a, b);
+	// (a pair the maker names and colors shows in his color: its blend's, or, where the rules make it a single color, that color's)
+	// (not with White Clears, where white + red is just red; and opposites are a muddy mess, but for white + black: Grey)
+	const clear = opts.whiteClear && (a === 'W' || b === 'W') && a !== b;
+	return BLEND_HEX[k] && !clear && (OPPOSITE[a] !== b || k === 'WK') ? { ...m, hex: BLEND_HEX[k] } : m;
+}
+function mixOf(a, b, opts = {}, rev = RP_RULES_REV) {
 	const m = mix1(a, b, opts, rev);
 	if (rev >= 3) { delete m.either; if (!m.wipe && !(opts.whiteClear && (a === 'W' || b === 'W') && a !== b)) m.name = blendName(a, b); }
 	m.cs = m.either || (m.c ? [m.c] : []);
@@ -252,6 +268,7 @@ export function newMatch(setup) {
 	S.rng = rng.state();
 	if (opts.powers) { S.pw = { prev: {}, muted: {}, blocked: {}, guard: {}, hidden: {}, alone: {}, noWipe: false }; S.q = []; S.choice = null; sweep(S, true); }
 	startTurn(S);
+	if (opts.powers && S.rev >= 18) startingPowers(S);
 	return S;
 }
 
@@ -723,6 +740,24 @@ function sweep(S, prime = false) {
 			S.pw.alone[u] = alone;
 		}
 	}
+}
+/** RULES REV 18 (the maker, Dan, 2026-12-21, on Chicky's Ice Power and Fuki's Hide, printed in the Pet's own colors: "my
+ * original thought with those powers was that the Pets would essentially 'turn that color' when they come into play. So
+ * basically at the start of the game if they're on your Palette, or upon hitting the Palette if they're in your extra pets
+ * zone"). A Pet coming from the extra zone already sets its power off as it lands (it becomes the color there). At the
+ * start, every Pet on a Palette whose Quick banner is on sets it off, the first painter's first and then round the table,
+ * once the first turn has begun (so a power lasting "until your next turn" lasts a full round). */
+function startingPowers(S) {
+	const n = S.players.length;
+	for (let i = 0; i < n; i++) {
+		const P = S.players[(S.cur + i) % n];
+		for (const st of P.palette) {
+			const u = topOf(st); if (!u) continue;
+			const pw = petData(S, u).powers || [];
+			pw.forEach((p, k) => { if (p.type === 'quick' && (S.pw.prev[u] & (1 << k))) S.q.push({ key: p.key, name: p.name, uid: u, who: P.seat }); });
+		}
+	}
+	if (S.q.length) { resolve(S); checkWin(S); }
 }
 /** Resolve the powers waiting, oldest first, until one needs its owner's choice. */
 function resolve(S) {

@@ -512,5 +512,15 @@ const act = (S, s, a) => R.act(S, s, a);
 	const mine = new Set(['p1', 'p3', 'p4', 'p5', 'p6', 'p10']), d = R.dealTeam(rnd, mine);
 	A(d.every((x) => !['p1', 'p3', 'p4', 'p5', 'p6', 'p10'].includes(x)), 'a computer painter is dealt the 6 Pets I did not pick', d);
 }
+// ---------- THE MAKER'S COLORS (Dan, 2026-12-21: "I also just added hexadecimal codes for the color blends on the
+// spreadsheet"). His sheet's Blends tab, every row: the blend's name, its hex, its 2 swatches
+{
+	const SHEET = 'Red #ff3243 RR, Scarlet #f87534 RO, Orange #f7963b OO, Saffron #ffcb4e OY, Yellow #FFF36A YY, Lime #D7F87A YG, Green #82d868 GG, Turquoise #54dedf GB, Blue #61b7ff BB, Indigo #6F82BA BP, Purple #b85ed6 PP, Magenta #e950bc PR, Russet #d08888 PO, Olive #c5b862 OG, Slate #aeafa8 GP, Maroon #7A3737 RK, Pink #ffc6cd RW, Brown #a77b43 OK, Peach #ffdfaa OW, Hazel #8B8544 YK, Buttermilk #fffcba YW, Forest #5f7b46 GK, Celadon #dbffcf GW, Midnight #3768a3 BK, Sky #b6e4ff BW, Eggplant #83439e PK, Lavender #e0c9e9 PW, Black #27272A KK, White #fffcf7 WW, Grey #a9abb4 KW'
+		.split(', ').map((r) => r.split(' '));
+	const bad = SHEET.filter(([name, hex, sw]) => { const m = R.mix(sw[0], sw[1]), k = R.blendKey(sw[0], sw[1]); return m.hex.toLowerCase() !== hex.toLowerCase() || R.mix(sw[1], sw[0]).hex !== m.hex || (R.BLEND[k] && R.BLEND[k] !== name); });
+	A(SHEET.length === 30 && !bad.length, "every one of the maker's 30 blends shows in his own color (either way round), under his name for it", bad.slice(0, 3));
+	A(['R', 'O', 'Y', 'G', 'B', 'P', 'W', 'K'].every((c) => R.COLOR_HEX[c].toLowerCase() === SHEET.find((x) => x[2] === c + c)[1].toLowerCase()) && R.mix('R', 'Y').hex === R.COLOR_HEX.O, 'a single color is his 2-of-a-kind color (red + yellow is his Orange)');
+	A(R.mix('R', 'G').wipe && R.mix('R', 'W', { whiteClear: true }).hex === R.COLOR_HEX.R && R.mix('R', 'W').hex === '#ffc6cd', 'opposites are still a muddy mess; with White Clears, red + white is just red (Pink otherwise)');
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

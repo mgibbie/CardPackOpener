@@ -3476,7 +3476,7 @@ async function rainbowPetsView() {
         [b('Win: '), '3 of the team\'s Pets on the Canvas, or every Rival Pet wiped out. A partner who leaves is out; their Pets stay with the team.'])),
     section('powers', 'Pet Powers (the full game)', 'Turn on the Pet Powers option. A power works while its Pet is the BLEND on its banner: both of its 2 swatches, exactly (no banner: always).',
       list(
-        [b('Quick '), 'powers go off once, when the Pet BECOMES the banner\'s blend (not when it already is at the start). Leave the blend and come back: it goes off again.'],
+        [b('Quick '), 'powers go off once, when the Pet BECOMES the banner\'s blend. Leave the blend and come back: it goes off again. A Pet whose Quick banner is its own printed blend is that blend as it comes into play: on a Palette at the start of the game, or coming onto the Palette from the extra Pets (the game\'s maker, 2026-12-21).'],
         [b('Constant '), 'powers last while the Pet is that blend, on everyone\'s turn.'],
         [b('If/Then '), 'powers act each time their cause happens ("If …: …").'],
         [b('Only a Pet in play '), '(showing on a Palette or the Canvas) has its powers. A power that asks something asks its owner.'],
