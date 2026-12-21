@@ -20,7 +20,7 @@
 
 export const FLAGS = Object.freeze(['flip', 'onlyflip', 'rare', 'hard', 'liquid', 'dual']);
 /** The tiles a code may stand for (gen2.js turns them into the engine's tiles). */
-export const TILE_NAMES = Object.freeze(['empty', 'rock', 'ladder', 'vine', 'platform', 'water', 'magma', 'spikes', 'crumble', 'gold', 'treasure', 'border']);
+export const TILE_NAMES = Object.freeze(['empty', 'rock', 'ladder', 'vine', 'platform', 'water', 'magma', 'spikes', 'crumble', 'gold', 'treasure', 'border', 'vent', 'press', 'slab']);
 
 /** "1/12" -> 12 (the chance is 1 in 12); "0" -> 0 (never). */
 export function readChance(s) {

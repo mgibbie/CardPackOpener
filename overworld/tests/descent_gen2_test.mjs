@@ -15,6 +15,7 @@ import * as G from '../../descent/js/gen2.js';
 import { reach } from '../../descent/js/gen.js';
 import { streams } from '../../site/plat/rng.js';
 import { hashJSON } from '../../site/plat/tape.js';
+import { findMachines } from '../../descent/js/forge.js';
 import { EMPTY, ROCK, BORDER, SPIKES, ARROW_L, ARROW_R, isSolid, isLedge } from '../../descent/js/tiles.js';
 import * as E from '../../descent/js/engine.js';
 const CREATURES = ['rat', 'maw', 'wing', 'spider'];
@@ -306,6 +307,36 @@ ab
 	A(eels > N && grasp > N / 3 && inWater && noMaw, `eels (${eels}) and graspers (${grasp}) on pools' floors; no maw toads, no strider`);
 	A(flood > N * 0.15 && flood < N * 0.5 && springOk, `a flooding level about 1 time in 3 (${flood} of ${N}; none with a feeling): a spring in the roof over the entrance`);
 	A(flatSpikes, 'rules 12: the spikes the rules roll stand on flat floor (never on a 1-tile bump that would have to be landed on)');
+	A(tries / N < 2, `a level is rarely thrown away (${(tries / N).toFixed(2)} extra tries on average)`);
+}
+
+// ---------- stage A4 part 2 (rules 13): the Ember Forge by gen2; rules 12 levels unchanged
+{
+	// (fingerprints of rules-12 levels, the Rootworks' 4 and the Cisterns' 3 for each seed, taken before the Forge was written)
+	const PIN12 = [2998071925, 1667687156, 1731107401, 2560751225, 2837571376, 381228378, 438544414, 283437167, 873010667, 3868669341, 1517012759, 1990089446, 997754698, 3024783186, 1314227048, 591175102, 2589631839, 4143858560, 578308279, 4049824833, 220661294, 983066362, 2076540196, 3786501544, 1758048801, 1671907170, 1085044940, 1245300272, 1440399322, 3469968689, 913398914, 1231052914, 1668593840, 1335491811, 1666510999, 3868366664, 4133189418, 3641006441, 1104434531, 2192075043, 2725598459, 511287769, 2828674537, 558083527, 2317285859, 2376602139, 2229880192, 589121645, 2218930243, 3317189922, 4186345211, 3841834709, 2490952777, 2800407642, 666158868, 2143255523];
+	const fp = (lv) => hashJSON([lv.front.snapshot(), lv.back.snapshot(), lv.things, lv.traps, lv.doors, lv.shop, lv.shrine, lv.exit2, lv.liquids, lv.spring]);
+	const got = [];
+	for (const seed of [1, 7, 42, 99, 314, 2718, 4096, 65537]) { for (let n = 1; n <= 4; n++) got.push(fp(G.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: 12 }))); for (let n = 1; n <= 3; n++) got.push(fp(G.makeLevel2(seed, 4 + n, 'cisterns', { areaLevel: n, areaLevels: 3, rev: 12 }))); }
+	A(J(got) === J(PIN12), 'rules 12: the Rootworks and the Cisterns give the very levels they gave before the Forge (56 pinned)');
+	const set = G.setOf('forge');
+	A(G.checkSet(set).length === 0 && G.KINDS.every((k) => set.templates[k] && set.templates[k].length >= 2), "the Forge's templates are sound: every kind", G.checkSet(set));
+	const N = 900;
+	let finish = 0, capped = true, hotFree = true, noMaw = true, embers = 0, vents = 0, presses = 0, tries = 0, machinesOk = true;
+	for (let s = 1; s <= N; s++) {
+		const k = 1 + (s % 3), lv = G.makeLevel2(s, 4 + k, 'forge', { areaLevel: k, areaLevels: 3 });
+		tries += lv.attempt;
+		const hot = new Set(lv.liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
+		if (reach(lv.front, lv.entrance.x, lv.entrance.y, hot).on(lv.exit.x, lv.exit.y)) finish++;
+		if (hot.size > 60) capped = false;
+		for (const t of lv.things) { if (t.k === 'ember') embers++; if (t.k === 'maw' || t.k === 'strider') noMaw = false; if (!t.layer && hot.has(t.x + ',' + t.y)) hotFree = false; }
+		const M = findMachines(lv.front);
+		vents += M.vents.length; presses += M.presses.length;
+		if (M.presses.some((p) => !isSolid(lv.front.get(p.x, p.y - 1)))) machinesOk = false;   // (a press hangs from rock)
+	}
+	A(finish === N, `${N} Forge levels, every one finishable without bombs or rope, the way never through magma`);
+	A(capped && hotFree, 'the magma never more than the liquid can hold (60 tiles); nothing is put in it');
+	A(embers > N && noMaw, `embers (${embers}); no maw toads, no strider`);
+	A(vents > N * 3 && presses > N * 3 && machinesOk, `flame vents (${vents}) and presses (${presses}) from the templates, found by the engine as machines; every press hangs from rock`);
 	A(tries / N < 2, `a level is rarely thrown away (${(tries / N).toFixed(2)} extra tries on average)`);
 }
 

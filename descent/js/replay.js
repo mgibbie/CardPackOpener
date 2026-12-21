@@ -16,9 +16,9 @@ import { Tape } from '../../site/plat/tape.js';
 // From rules 6 a sixth byte follows the seed: who played (bits 0-1) and who lay in the run's crypt (bits 2-3; crew.js).
 // From rules 7 the same byte also says where a tunnel run began (bits 4-5: 0 the top, 1 the second area, 2 the third)
 // and which way down it took (bit 6: the Forge).
-// Rules 8 (the Vaults' rolling stones) 9 (the Cisterns' currents) and 10 (the Rootworks built by gen2.js), 11 (gen2's machine rooms and feelings), 12 (the Cisterns by gen2)
+// Rules 8 (the Vaults' rolling stones) 9 (the Cisterns' currents) and 10 (the Rootworks built by gen2.js), 11 (gen2's machine rooms and feelings), 12 (the Cisterns by gen2), 13 (the Forge by gen2)
 // changed no byte.
-export const REPLAY_FORMAT = 12;
+export const REPLAY_FORMAT = 13;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;

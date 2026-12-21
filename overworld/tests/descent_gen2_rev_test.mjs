@@ -22,7 +22,7 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 const gridsOf = (s) => hashJSON(s.grids.map((g) => g.snapshot()));
 const levelGrids = (lv) => hashJSON([lv.front, lv.back].map((g) => g.snapshot()));
 
-A(E.RULES_REV === 12 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && RP.REPLAY_FORMAT === 12, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns by gen2 (and replays know rules 12)');
+A(E.RULES_REV === 13 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && E.FORGE_REV === 13 && RP.REPLAY_FORMAT === 13, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns by gen2; 13: the Ember Forge (and replays know rules 13)');
 
 // ---------- rules 10: the Rootworks from gen2, level by level; the Cisterns as before
 {
@@ -75,7 +75,7 @@ A(E.RULES_REV === 12 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV ===
 	const now = RP.unpack(RP.pack(9, tape, E.RULES_REV)), then = RP.unpack(RP.pack(9, tape, 9)), newer = RP.unpack(RP.pack(9, tape, E.RULES_REV + 1));
 	A(now && now.rev === E.RULES_REV && then && then.rev === 9 && newer === null, "a replay says which rules it was played on (today's, or 9 for an older one); one from newer rules is refused");
 	const t = E.newRun(31, E.RULES_REV, { start: 2, branch: 'forge' }), old = E.newRun(31, 9, { start: 2, branch: 'forge' });
-	A(t.level === 5 && gridsOf(t) === gridsOf(old) && gridsOf(t) === levelGrids(G1.makeLevel(31, 5, 'forge')), 'a tunnel run starts below the Rootworks on the level it always had');
+	A(t.level === 5 && old.level === 5 && gridsOf(old) === levelGrids(G1.makeLevel(31, 5, 'forge')) && gridsOf(t) === levelGrids(G2.makeLevel2(31, 5, 'forge', { areaLevel: 1, areaLevels: 3, rev: 12 })), "a tunnel run into the Forge: on rules 9 the level it always had; on rules 13 gen2's Forge");
 }
 
 // ---------- rules 11: a pitch-dark level in the engine: its torches, kept by a snapshot
@@ -86,6 +86,23 @@ A(E.RULES_REV === 12 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV ===
 	while (s.level < found[1]) through(s, s.lvl.exit);
 	const back = E.restore(JSON.parse(JSON.stringify(E.snapshot(s))));
 	A(s.lvl.feature === 'pitch dark' && s.lvl.torches.length >= 3 && J(back.lvl.torches) === J(s.lvl.torches) && back.lvl.feature === 'pitch dark', `a pitch-dark level (seed ${found[0]}, level ${found[1]}): the engine has its ${s.lvl.torches.length} torches, and a snapshot keeps them`);
+}
+
+// ---------- rules 13: gen2's Forge in the engine: its magma stays in its pools, its machines run
+{
+	const TS = 16 * 256;
+	let still = 0, machines = 0;
+	for (const seed of [3, 11, 29, 47, 61, 83, 97, 131]) {
+		const s = E.newRun(seed, E.RULES_REV, { start: 2, branch: 'forge' });
+		s.things = []; s.traps = []; s.p.hp = 99; s.p.inv = 99999;   // (nothing to fall in and splash it)
+		const tiles = new Set(); for (let i = 0; i < s.drops.x.length; i++) tiles.add(Math.floor(s.drops.x[i] / TS) + ',' + Math.floor(s.drops.y[i] / TS));
+		const n0 = s.drops.x.length;
+		run(s, '', 600);
+		let out = 0; for (let i = 0; i < s.drops.x.length; i++) { const x = Math.floor(s.drops.x[i] / TS), y = Math.floor(s.drops.y[i] / TS); if (!tiles.has(x + ',' + y) && !tiles.has(x + ',' + (y + 1))) out++; }   // (a drop at a pool's surface may bob into the tile above)
+		if (s.lvl.area === 'forge' && n0 > 0 && s.drops.x.length === n0 && out === 0) still++;
+		if (s.lvl.machines.vents.length + s.lvl.machines.presses.length > 0) machines++;
+	}
+	A(still === 8 && machines === 8, `8 gen2 Forge levels in the engine: after 10 s every drop of magma is in its pool (a tile it began in, or bobbing just over one) (${still}/8), and each has its vents and presses (${machines}/8)`);
 }
 
 A.done();

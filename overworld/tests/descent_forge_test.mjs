@@ -16,6 +16,7 @@ import { E, MV, TL, TH, HM, G, LQ, CR, Grid, Rng, M, P, H, SUB, TS, J, k, run, t
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RM = await import(pathToFileURL(path.resolve(HERE, '../../descent/js/rooms.js')).href), FO = await import(pathToFileURL(path.resolve(HERE, '../../descent/js/forge.js')).href);
+const G2 = await import(pathToFileURL(path.resolve(HERE, '../../descent/js/gen2.js')).href);
 const A = checker(), FG = FO.FG;
 const { RW, RH, FORGE_ROOMS } = RM;
 const mirror = (rows) => rows.map((r) => [...r].reverse().join(''));
@@ -115,7 +116,7 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 // ---------- a real Forge level: its magma stays put
 {
 	const s = E.newRun(77); for (let i = 0; i < 3; i++) through(s, s.lvl.exit); through(s, s.lvl.exit2);
-	const lv = G.makeLevel(77, 5, 'forge'), tiles = new Set(lv.liquids.map((q) => q.x + ',' + q.y));
+	const lv = s.rev >= E.FORGE_REV ? G2.makeLevel2(77, 5, 'forge', { areaLevel: 1, areaLevels: 3, rev: 12 }) : G.makeLevel(77, 5, 'forge'), tiles = new Set(lv.liquids.map((q) => q.x + ',' + q.y));   // (rules 13: the Forge is gen2's)
 	s.things = s.things.filter((t) => !TH.KINDS[t.k].creature); s.traps = []; s.p.hp = 99; s.p.inv = 99999;
 	const n0 = s.drops.x.length; run(s, '', 900);
 	let out = 0; for (let i = 0; i < s.drops.x.length; i++) { const tx = Math.floor(s.drops.x[i] / TS), ty = Math.floor(s.drops.y[i] / TS); if (!tiles.has(tx + ',' + ty)) out++; }
