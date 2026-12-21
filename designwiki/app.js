@@ -3304,8 +3304,10 @@ async function flatlandsView() {
 // the choices the engine makes where the rulebook is silent).
 let rpetsPromise = null;
 function loadRainbowPets() {
-  if (!rpetsPromise) rpetsPromise = Promise.all([import('../rainbowpets/js/rules.js' + CB), import('../rainbowpets/js/solo.js' + CB), import('../rainbowpets/js/art.js' + CB)])
-    .then(([R, S, A]) => ({ R, S, A }));
+  if (!rpetsPromise) rpetsPromise = Promise.all([import('../rainbowpets/js/rules.js' + CB), import('../rainbowpets/js/solo.js' + CB), import('../rainbowpets/js/art.js' + CB), import('../rainbowpets/js/collection.js' + CB)])
+    .then(([R, S, A, C]) => ({ R, S, A, C }));
+  // (the cards' finishes are the game's own stylesheet: the very effects the game draws)
+  if (!document.querySelector('link[data-rp-finishes]')) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '../rainbowpets/css/finishes.css?v=1' })).setAttribute('data-rp-finishes', '');
   return rpetsPromise;
 }
 /** "12 of 35 banners and 30 of 35 types are assumed", from pets.js's `assumed` marks. */
@@ -3315,11 +3317,53 @@ function assumedCount(R) {
   if (!n('banner') && !n('type')) return 'every banner and type is the sheet\'s';
   return n('banner') + ' of ' + all.length + ' banners and ' + n('type') + ' of ' + all.length + ' types are assumed';
 }
+/**
+ * Card finishes (#rp-finishes; the owner, 2026-12-21: "see the cards at all the different rarities with the foil/holo
+ * effects"): the 3 finishes a card comes in (collection.js: how often a pack gives each, what an extra sells for, the fuse),
+ * any Pet's card in all 3 side by side, as it is worn on the table, and every Pet in one finish. The effects are the game's
+ * own (rainbowpets/css/finishes.css), on the game's own card images.
+ */
+function finishesSection(R, A, C, section, table, b) {
+  const NAME = C.FINISHES, HOW = ['Every Pet is everyone\'s, as a Plain card, from the start.', 'From a pack, or ' + C.FUSE + ' Plain copies fused.', 'From a pack (rarely), or ' + C.FUSE + ' Glossy copies fused.'];
+  const SAY = ['As the maker printed it.', 'A band of light crosses it, and its edge shines.', 'Paint washes over it in every color of the wheel, and the light crosses it too.'];
+  const face = (p, f, side, big) => {
+    const d = side && p.alt ? p.alt : p, url = A.cardUrl(p.id, side ? 1 : 0);
+    return h('div', { class: 'rp-face rp-fin-' + f + (big ? ' rp-wiki-face big' : ' rp-wiki-face'), role: 'img', 'aria-label': d.name + ', ' + NAME[f], 'data-fin': String(f), style: url ? 'background-image:url("' + url + '")' : '', html: url ? '' : A.petPic(p.id, p.n, side ? 1 : 0, R.mix(d.c[0], d.c[1]).hex) });
+  };
+  const worn = (p, f, side) => { const d = side && p.alt ? p.alt : p; return h('div', { class: 'rp-pet rp-wiki-wear rp-wear-' + f, 'data-wear': String(f) }, h('div', { class: 'rp-art', html: A.petPic(p.id, p.n, side ? 1 : 0, R.mix(d.c[0], d.c[1]).hex, { size: 72 }) })); };
+  const odds = f => C.ODDS[f] + ' in 100 cards';
+  // the showcase: one Pet, its 3 finishes big, and worn
+  const pick = h('select', { class: 'rp-wiki-pick', 'aria-label': 'Which Pet' }, ...R.ROSTER.map(p => h('option', { value: p.id }, p.n + '. ' + p.name + (p.alt ? ' / ' + p.alt.name : ''))));
+  const sideBtn = h('button', { type: 'button', class: 'rp-wiki-side', 'aria-pressed': 'false' }, 'Show its other side');
+  const stage = h('div', { class: 'rp-wiki-showcase', 'aria-live': 'polite' });
+  let side = 0;
+  const show = () => {
+    const p = R.ROSTER.find(x => x.id === pick.value) || R.ROSTER[0];
+    if (!p.alt) side = 0;
+    sideBtn.hidden = !p.alt; sideBtn.setAttribute('aria-pressed', side ? 'true' : 'false'); sideBtn.textContent = side ? 'Show its first side' : 'Show its other side';
+    stage.replaceChildren(...[0, 1, 2].map(f => h('figure', { class: 'rp-wiki-fin', 'data-finish': NAME[f] }, face(p, f, side, true), h('figcaption', null, h('span', { class: 'rp-fin-name f' + f }, NAME[f])), h('div', { class: 'rp-wiki-wearbox' }, worn(p, f, side), h('span', { class: 'muted' }, 'on the table')))));
+  };
+  pick.addEventListener('change', () => { side = 0; show(); });
+  sideBtn.addEventListener('click', () => { side = side ? 0 : 1; show(); });
+  show();
+  // every Pet, in the finish chosen
+  const grid = h('div', { class: 'rp-wiki-fingrid' });
+  const btns = [0, 1, 2].map(f => h('button', { type: 'button', class: 'rp-wiki-finbtn', 'data-show': String(f), 'aria-pressed': f === 2 ? 'true' : 'false' }, NAME[f]));
+  const all = f => { grid.replaceChildren(...R.ROSTER.map(p => h('figure', { class: 'rp-wiki-fincard', 'data-fincard': p.id }, face(p, f, 0, false), h('figcaption', null, b(p.name))))); btns.forEach((x, i) => x.setAttribute('aria-pressed', i === f ? 'true' : 'false')); };
+  btns.forEach((x, f) => x.addEventListener('click', () => all(f)));
+  all(2);
+  return section('finishes', 'Card finishes', 'Every card comes in a finish: how it looks, nothing more (a Rainbow card plays just as a Plain one does). A pack (' + C.PACK_COST + ' stars) holds ' + C.PACK_SIZE + ' cards, each in a finish by these odds; ' + C.FUSE + ' copies of a card fuse into 1 of the next finish; an extra copy sells for stars.',
+    table(['Finish', 'Looks', 'In a pack', 'An extra sells for', 'How to get one'], [0, 1, 2].map(f => ({ attrs: { 'data-finish': NAME[f] }, cells: [h('span', { class: 'rp-fin-name f' + f }, NAME[f]), SAY[f], odds(f), C.SELL[f] + ' stars', HOW[f]] })), 'rp-wiki-finishes'),
+    h('div', { class: 'rp-wiki-pickrow' }, h('label', null, 'See a Pet in every finish: ', pick), ' ', sideBtn),
+    stage,
+    h('div', { class: 'rp-wiki-pickrow', role: 'group', 'aria-label': 'Show every Pet as' }, 'Every Pet as: ', ...btns),
+    grid);
+}
 async function rainbowPetsView() {
   content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', { class: 'muted' }, 'Loading…'));
   let G;
   try { G = await loadRainbowPets(); } catch (e) { return content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', null, 'Could not load the game\'s rules: ' + e.message)); }
-  const { R, S, A } = G;
+  const { R, S, A, C } = G;
   const table = (head, rows, cls) => h('table', cls ? { class: cls } : null,
     h('thead', null, h('tr', null, ...head.map(c => h('th', null, c)))),
     h('tbody', null, ...rows.map(r => h('tr', r.attrs || null, ...(r.cells || r).map(c => h('td', null, c))))));
@@ -3361,7 +3405,7 @@ async function rainbowPetsView() {
     h('h1', null, 'Rainbow Pets'),
     h('p', null, 'A color-mixing card game by ', b('Daniel Espinoza'), ', for 2 to 4 players. Paint your Pets with Color Cards, move them onto the Canvas when their color matches a spot, and throw colors at your Rivals\' Pets. Every Pet was drawn by a young artist, named on its card. ',
       h('a', { href: '../rainbowpets/' }, 'Play it →'), ' · ', h('a', { href: '../learnmagepunk/#rainbow-pets' }, 'Learn it →')),
-    h('p', { class: 'muted' }, 'On this page: ', ...[['match', 'a match'], ['turn', 'a turn'], ['colors', 'colors'], ['options', 'optional rules'], ['tagteam', 'Tag-Team'], ['powers', 'Pet Powers'], ['pets', 'the ' + R.ROSTER.length + ' Pets'], ['path', 'Painter\'s Path'], ['stars', 'stars'], ['choices', 'engine choices']]
+    h('p', { class: 'muted' }, 'On this page: ', ...[['match', 'a match'], ['turn', 'a turn'], ['colors', 'colors'], ['options', 'optional rules'], ['tagteam', 'Tag-Team'], ['powers', 'Pet Powers'], ['pets', 'the ' + R.ROSTER.length + ' Pets'], ['finishes', 'card finishes'], ['path', 'Painter\'s Path'], ['stars', 'stars'], ['choices', 'engine choices']]
       .flatMap(([id, t], i) => [i ? ' · ' : '', h('a', { href: '#rp-' + id, onclick: ppJump }, t)])),
     section('match', 'A match', null,
       list(
@@ -3418,6 +3462,7 @@ async function rainbowPetsView() {
           p.alt && A.cardUrl(p.id, 1) ? h('img', { src: A.cardUrl(p.id, 1), alt: p.alt.name + ': the other side of ' + p.name, loading: 'lazy' }) : null),
         h('figcaption', null, b(p.name), p.alt ? ' / ' + p.alt.name : '', h('span', { class: 'muted' }, ' by ' + p.by))))),
       h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Innate swatches', 'Blend', 'Powers'], pets, 'rp-wiki-pets'))),
+    finishesSection(R, A, C, section, table, b),
     section('path', 'The Painter\'s Path', S.PATH.length + ' matches against named painters, each a little harder. A first win pays the stage\'s stars; a win after that pays ' + S.PATH_REPEAT + '.',
       h('div', { class: 'rp-wiki-scroll' }, table(['', 'Stage', 'What to expect', 'Rivals', 'Rules', 'Stars'], stages, 'rp-wiki-path'))),
     section('stars', 'Stars', 'Stars won here go in your star wallet, shared with the site\'s other games.',

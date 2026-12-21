@@ -19,11 +19,12 @@ const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Applicatio
 const PORT = 9579;
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra != null ? '  ' + extra : '')); } };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
+const TYPES = { '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ogg': 'audio/ogg' };
 const J = JSON.stringify;
 
 const R = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/rules.js')).href);
 const S = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/solo.js')).href);
+const C = await import(pathToFileURL(path.join(ROOT, 'rainbowpets/js/collection.js')).href);
 const TYPE = { quick: 'Quick', constant: 'Constant', ifthen: 'If/Then' };
 const powersAll = [];
 for (const p of R.ROSTER) for (const d of [p, ...(p.alt ? [p.alt] : [])]) for (const x of d.powers || []) powersAll.push({ pet: d.name, ...x });
@@ -90,6 +91,28 @@ try {
 		await page.waitForNetworkIdle({ idleTime: 400, timeout: 8000 }).catch(() => {});   // (a late load re-draws the page and undoes an early jump: 1 run in 5)
 		await page.evaluate(() => document.querySelector('a[href="#rp-powers"]').click());
 		const jt = [await page.evaluate(() => location.hash), await settledTop(page, 'rp-powers')]; A(jt[0] === '#/rainbow-pets' && jt[1] >= -5 && jt[1] < 260, `${name}: an in-page link jumps to its section (and keeps the route)`, J(jt));
+		// ---- card finishes (the owner, 2026-12-21: "see the cards at all the different rarities with the foil/holo effects")
+		const F = await page.evaluate(() => {
+			const rows = [...document.querySelectorAll('.rp-wiki-finishes tbody tr')].map(r => [...r.children].map(td => td.textContent.trim()));
+			const fins = [...document.querySelectorAll('.rp-wiki-showcase .rp-wiki-fin')].map(fg => { const f = fg.querySelector('.rp-face'); return { cls: f.className, bg: f.style.backgroundImage, wear: !!fg.querySelector('.rp-wear-' + f.dataset.fin), label: f.getAttribute('aria-label') }; });
+			const anim = (sel, pseudo) => { const e = document.querySelector(sel); return e ? getComputedStyle(e, pseudo).animationName : null; };
+			return { rows, fins, gloss: anim('.rp-wiki-showcase .rp-fin-1', '::after'), rainbow: anim('.rp-wiki-showcase .rp-fin-2', '::before'), rainbowGloss: anim('.rp-wiki-showcase .rp-fin-2', '::after'), wearShadow: getComputedStyle(document.querySelector('.rp-wiki-showcase .rp-wear-1')).boxShadow, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin) };
+		});
+		A(F.rows.length === 3 && C.FINISHES.every((n, f) => F.rows[f][0] === n && F.rows[f][2] === C.ODDS[f] + ' in 100 cards' && F.rows[f][3] === C.SELL[f] + ' stars'), `${name}: card finishes: Plain, Glossy and Rainbow, each with its pack odds and sell price from the game`, J(F.rows));
+		A(F.fins.length === 3 && F.fins.every((x, f) => x.cls.includes('rp-fin-' + f) && /art\/pets\/p\d+\.webp/.test(x.bg) && x.wear) && F.fins[0].label.endsWith(', Plain') && F.fins[2].label.endsWith(', Rainbow'), `${name}: a Pet's card in all 3 finishes side by side, on its own card image, and each as it is worn on the table`, J(F.fins.map(x => x.cls)));
+		A(F.gloss === 'rp-gloss' && F.rainbow === 'rp-rainbow' && F.rainbowGloss === 'rp-gloss' && /rgb/.test(F.wearShadow), `${name}: the effects are the game's own (Glossy's light band, Rainbow's paint and light, the worn glow)`, J([F.gloss, F.rainbow, F.rainbowGloss]));
+		A(F.grid.length === R.ROSTER.length && F.grid.every(x => x === '2'), `${name}: every Pet (${R.ROSTER.length}) shown in a finish (Rainbow first)`, String(F.grid.length));
+		const two = R.ROSTER.find(p => p.alt);
+		const G2 = await page.evaluate(async (id) => {
+			const sel = document.querySelector('.rp-wiki-pick'); sel.value = id; sel.dispatchEvent(new Event('change'));
+			const side = document.querySelector('.rp-wiki-side'), before = document.querySelector('.rp-wiki-showcase .rp-face').getAttribute('aria-label');
+			side.click();
+			const after = [...document.querySelectorAll('.rp-wiki-showcase .rp-face')].map(f => f.getAttribute('aria-label') + '|' + f.style.backgroundImage);
+			document.querySelector('.rp-wiki-finbtn[data-show="1"]').click();
+			return { before, after, hidden: side.hidden, grid: [...document.querySelectorAll('.rp-wiki-fingrid .rp-face')].map(f => f.dataset.fin), pressed: document.querySelector('.rp-wiki-finbtn[data-show="1"]').getAttribute('aria-pressed') };
+		}, two.id);
+		A(!G2.hidden && G2.before.startsWith(two.name + ',') && G2.after.length === 3 && G2.after.every(x => x.startsWith(two.alt.name + ',') && /_2\.webp/.test(x)), `${name}: pick a Pet (${two.name}); a 2-sided Pet's other side (${two.alt.name}) in every finish too`, J(G2.after.slice(0, 1)));
+		A(G2.pressed === 'true' && G2.grid.length === R.ROSTER.length && G2.grid.every(x => x === '1'), `${name}: every Pet as Glossy, at a press`, String(G2.grid.length));
 		A(W.overflow <= 1, `${name}: no sideways scroll (the wide tables scroll in their own box)`, String(W.overflow));
 		A(errors.length === 0, `${name}: no console errors`, errors.slice(0, 3).join(' | '));
 		await page.close();
