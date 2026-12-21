@@ -620,6 +620,11 @@ html, body { overscroll-behavior-x: none; }
 
 .rp-wiki-card-imgs { display: flex; gap: 8px; justify-content: center; }
 .rp-wiki-card-imgs img { display: block; width: 150px; height: auto; aspect-ratio: 716 / 1000; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 0 rgba(0,0,0,.35); background: #f4f1ea; transition: transform .12s; }
+.rp-face.rp-wiki-cardface { width: 150px; flex: none; box-shadow: 0 4px 0 rgba(0,0,0,.35); transition: transform .12s; }
+.rp-face.rp-wiki-cardface:hover { transform: translateY(-4px) scale(1.03); }
+.rp-wiki-printrow { display: block; max-width: 260px; margin: 0 0 14px; }
+.rp-wiki-printrow .adv-select { min-width: 200px; }
+@media (max-width: 520px) { .rp-face.rp-wiki-cardface { width: 120px; } }
 .rp-wiki-card-imgs img:hover { transform: translateY(-4px) scale(1.03); }
 @media (max-width: 520px) { .rp-wiki-cards { gap: 12px; justify-content: center; } .rp-wiki-card-imgs img { width: 41vw; max-width: 160px; } }
 @media (prefers-reduced-motion: reduce) { .rp-wiki-card-imgs img { transition: none; } }

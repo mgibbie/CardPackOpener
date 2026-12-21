@@ -3366,6 +3366,7 @@ function finishesSection(R, A, C, E, section, table, b) {
     h('div', { class: 'rp-wiki-pickrow', role: 'group', 'aria-label': 'Show every Pet as' }, 'Every Pet as: ', ...btns),
     grid);
 }
+let rpPrinting = 0;   // (the Rainbow Pets gallery's printing: kept while the wiki is open)
 async function rainbowPetsView() {
   content.replaceChildren(h('h1', null, 'Rainbow Pets'), h('p', { class: 'muted' }, 'Loading…'));
   let G;
@@ -3395,6 +3396,27 @@ async function rainbowPetsView() {
     h('tbody', null, ...R.COLORS.map(a => h('tr', null, h('th', null, dot(a, true)), ...R.COLORS.map(c => h('td', { 'data-mix': a + c }, swatch(R.mix(a, c, opts))))))));
   const deckRows = Object.entries(R.DECK).map(([c, n]) => [c === 'N' ? h('span', null, '📰 ', b('Newspaper')) : h('span', null, dot(c), ' ', b(cname(c))), String(n)]);
   const deckTotal = Object.values(R.DECK).reduce((x, y) => x + y, 0);
+  // the 40 cards, in the printing chosen
+  const gallery = h('div', { class: 'rp-wiki-cards' });
+  const side = (p, alt, f) => {
+    const url = A.cardUrl(p.id, alt ? 1 : 0), name = alt ? p.alt.name : p.name;
+    const el = h('div', { class: 'rp-face rp-fin-' + f + ' rp-wiki-cardface', role: 'img', 'data-fin': String(f), 'aria-label': (alt ? name + ': the other side of ' + p.name : name + ': its card') + ', ' + C.FINISHES[f], style: 'background-image:url("' + url + '")' });
+    if (f) E.attach(el, url, f);
+    return el;
+  };
+  const drawGallery = () => {
+    const f = rpPrinting;
+    gallery.dataset.printing = C.FINISHES[f];
+    gallery.replaceChildren(...R.ROSTER.map(p => h('figure', { class: 'rp-wiki-card' + (p.alt ? ' two' : ''), 'data-card': p.id },
+      h('div', { class: 'rp-wiki-card-imgs' }, side(p, 0, f), p.alt && A.cardUrl(p.id, 1) ? side(p, 1, f) : null),
+      h('figcaption', null, b(p.name), p.alt ? ' / ' + p.alt.name : '', h('span', { class: 'muted' }, ' by ' + p.by)))));
+  };
+  const printingFilter = () => {
+    const sel = h('select', { class: 'adv-select rp-wiki-printing', onchange: e => { rpPrinting = Number(e.target.value) || 0; drawGallery(); } }, ...C.FIN_IDS.map(f => h('option', { value: String(f) }, C.FINISHES[f])));
+    sel.value = String(rpPrinting);
+    return h('div', { class: 'filter-fields rp-wiki-printrow' }, h('label', { class: 'adv-field' }, h('span', null, 'Printing'), sel));
+  };
+  drawGallery();
   const pets = R.ROSTER.map(p => {
     const m = R.mix(p.c[0], p.c[1]);
     return { attrs: { 'data-pet': p.id }, cells: [String(p.n), h('span', { class: 'rp-wiki-name' }, art(p), ' ', b(p.name)), p.by, h('span', null, dot(p.c[0]), ' ', dot(p.c[1])), swatch(m),
@@ -3462,12 +3484,9 @@ async function rainbowPetsView() {
         [b('From the sheet, or assumed: '), 'a power\'s banner and type come from the owner\'s sheet where it gives them. Where it does not, the game assumes them (a Quick power\'s banner is one paint away and never the Pet\'s printed color), shown in ', h('i', null, 'italics'), '. Now: ' + assumedCount(R) + '.']),
       h('div', { class: 'rp-wiki-scroll' }, table(['Pet', 'Power', 'Type', 'Banner', 'Effect'], powerRows, 'rp-wiki-powers'))),
     section('pets', 'The ' + R.ROSTER.length + ' Pets', 'The Pets in the game: the ones whose card is finished. Each with its artist, its 2 printed swatches and the blend they make.',
-      // (the cards themselves, as the game's maker printed them: a 2-sided Pet shows both sides)
-      h('div', { class: 'rp-wiki-cards' }, ...R.ROSTER.map(p => h('figure', { class: 'rp-wiki-card' + (p.alt ? ' two' : ''), 'data-card': p.id },
-        h('div', { class: 'rp-wiki-card-imgs' },
-          h('img', { src: A.cardUrl(p.id, 0), alt: p.name + ': its card', loading: 'lazy' }),
-          p.alt && A.cardUrl(p.id, 1) ? h('img', { src: A.cardUrl(p.id, 1), alt: p.alt.name + ': the other side of ' + p.name, loading: 'lazy' }) : null),
-        h('figcaption', null, b(p.name), p.alt ? ' / ' + p.alt.name : '', h('span', { class: 'muted' }, ' by ' + p.by))))),
+      // (the cards themselves: a 2-sided Pet shows both sides. The owner, 2026-12-21: a filter shifts the PRINTING of all of
+      // them, as the Battlecards page's "Card size" filter does: Plain, Foil, Holo or Polychrome, drawn with the game's shaders)
+      printingFilter(), gallery,
       h('div', { class: 'rp-wiki-scroll' }, table(['#', 'Pet', 'By', 'Innate swatches', 'Blend', 'Powers'], pets, 'rp-wiki-pets'))),
     finishesSection(R, A, C, E, section, table, b),
     section('path', 'The Painter\'s Path', S.PATH.length + ' matches against named painters, each a little harder. A first win pays the stage\'s stars; a win after that pays ' + S.PATH_REPEAT + '.',

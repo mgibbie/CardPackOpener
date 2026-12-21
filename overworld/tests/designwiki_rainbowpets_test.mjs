@@ -72,10 +72,28 @@ try {
 		// (polish, 2026-12-09: the cards themselves and the maker's mats are on the page; the contents line said "the 49 Pets")
 		const pics = await page.evaluate(async () => {
 			const load = (im) => new Promise((res) => { im.loading = 'eager'; if (im.complete && im.naturalWidth) return res(im.naturalWidth); im.onload = () => res(im.naturalWidth); im.onerror = () => res(0); });
-			const cards = [...document.querySelectorAll('.rp-wiki-card')], imgs = [...document.querySelectorAll('.rp-wiki-card img')], mats = [...document.querySelectorAll('.rp-wiki-mats img')];
-			return { cards: cards.map(c => c.dataset.card), two: cards.filter(c => c.querySelectorAll('img').length === 2).length, widths: await Promise.all(imgs.map(load)), mats: await Promise.all(mats.map(load)), toc: document.querySelector('a[href="#rp-pets"]').textContent };
+			// (a card is drawn as its printing: the card image is the face's background)
+			const cards = [...document.querySelectorAll('.rp-wiki-card')], imgs = [...document.querySelectorAll('.rp-wiki-card .rp-wiki-cardface')].map((el) => { const im = new Image(); im.src = (/url\("?([^")]+)"?\)/.exec(el.style.backgroundImage) || [])[1] || ''; return im; }), mats = [...document.querySelectorAll('.rp-wiki-mats img')];
+			return { cards: cards.map(c => c.dataset.card), two: cards.filter(c => c.querySelectorAll('.rp-wiki-cardface').length === 2).length, widths: await Promise.all(imgs.map(load)), mats: await Promise.all(mats.map(load)), toc: document.querySelector('a[href="#rp-pets"]').textContent };
 		});
 		A(pics.cards.join() === R.ROSTER.map(p => p.id).join() && pics.two === R.ROSTER.filter(p => p.alt).length && pics.widths.length === R.ROSTER.length + pics.two && pics.widths.every(w => w > 200), `${name}: every Pet's card is pictured (loaded), a 2-sided Pet with both sides`, J(pics));
+		// THE PRINTING FILTER (the owner, 2026-12-21: "a filter that can shift the printing of the 40 cards displayed just like the
+		// size filters on the Battlecards part of the wiki"): a labelled select like Battlecards' "Card size", Plain at first
+		const prn = [];
+		for (const f of [0, 3, 1, 2, 0]) {
+			prn.push(await page.evaluate(async (f) => {
+				const sel = document.querySelector('.rp-wiki-printrow select.adv-select.rp-wiki-printing');
+				if (!sel) return null;
+				const before = sel.value; sel.value = String(f); sel.dispatchEvent(new Event('change', { bubbles: true }));
+				await new Promise((r) => setTimeout(r, 400));
+				const faces = [...document.querySelectorAll('.rp-wiki-cards .rp-wiki-cardface')];
+				const look = (e) => (e.dataset.ed ? 'shader:' + e.dataset.ed : 'css:' + getComputedStyle(e, '::after').animationName);
+				return { before, label: sel.closest('label').querySelector('span').textContent, options: [...sel.options].map((o) => o.textContent), printing: document.querySelector('.rp-wiki-cards').dataset.printing, n: faces.length, all: faces.every((e) => e.dataset.fin === String(f) && e.classList.contains('rp-fin-' + f)), looks: [...new Set(faces.slice(0, 6).map(look))], labelled: faces.every((e) => e.getAttribute('aria-label').endsWith(', ' + sel.options[f].textContent)) };
+			}, f));
+		}
+		const LOOK = ['css:none', 'shader:foil|css:rp-sheen', 'shader:holo|css:rp-holo', 'shader:polychrome|css:rp-poly'];
+		A(prn[0] && prn[0].before === '0' && prn[0].label === 'Printing' && prn[0].options.join() === C.FINISHES.join(), `${name}: the 40 cards have a Printing filter like Battlecards' Card size (Plain, Foil, Holo, Polychrome), Plain at first`, J(prn[0]));
+		A(prn.every((x, i) => x && x.n === pics.widths.length && x.all && x.labelled && x.printing === C.FINISHES[[0, 3, 1, 2, 0][i]] && x.looks.length === 1 && LOOK[[0, 3, 1, 2, 0][i]].split('|').includes(x.looks[0])), `${name}: choosing a printing redraws every card (both sides of a 2-sided Pet) in it, with the game's effect (Polychrome, Foil, Holo, back to Plain)`, J(prn.map((x) => x && [x.printing, x.n, x.all, x.looks])));
 		A(pics.mats.length === 2 && pics.mats.every(w => w > 300), `${name}: the Canvas mat and a Palette mat are pictured`, J(pics.mats));
 		A(pics.toc === 'the ' + R.ROSTER.length + ' Pets', `${name}: the contents line counts the Pets in the game (${R.ROSTER.length})`, pics.toc);
 		const petsOk = W.pets.length === R.ROSTER.length && R.ROSTER.every((p, i) => { const c = W.pets[i].cells, m = R.mix(p.c[0], p.c[1]); return W.pets[i].id === p.id && c[0] === String(p.n) && c[1] === p.name && c[2] === p.by && c[4] === (m.c ? R.COLOR_NAME[m.c] : m.wipe ? '💥' : m.name); });
