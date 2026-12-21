@@ -124,7 +124,16 @@ import { petByIdRev2 } from './pets_rev2.js';
 //   wiped out, the golem turns back into Cocororo instead (its colors scrapped); Stone Guardian: no color lands on the
 //   golem painter's other Pets, from any thrower; Chocolate Chip Blaster throws 1 of Cookie Man's own colors at any Pet in
 //   play (wherever he stands); Chocolate Kick moves 1 Pet off the Canvas, then takes every color on it into the hand.
-export const RP_RULES_REV = 16;
+// 17 (2026-12-20, the third printing, batch 3: all 11 now play): Frogonot, Bananacat, Lava Survivors and Pebble (`since: 17`).
+//   This engine's readings: Super Boosters moves 1 of your Palette's Pets to the Canvas as a Move would (its spot, the
+//   footprints and lava, Max Blizzard) without using the turn's Move; EXPLORE goes off whenever Frogonot's place changes
+//   while it is in play (a Move, a power's, a shift on the Canvas, back to the Palette); Secret Hatch puts a card from the
+//   hand at the bottom of the deck; Blueberry Flavor shows the bottom card: a Blue Color Card wipes out every Pet on the
+//   Canvas (covered ones too, like Destruction); SHRINK THE LAVA (the owner, 2026-12-20): its painter picks 3 Canvas spots
+//   the moment its banner comes on, and no Pet can move to them while it stays on (Pets already there stay); Fast Mode:
+//   every painter draws 2 at the start of a turn while it is on; Force Field: no color but red lands on a Pet on Pebble's
+//   painter's Palette; Withdraw: until its painter's next turn Pebble can't be splatted, painted, moved or wiped out.
+export const RP_RULES_REV = 17;
 export const WHEEL = Object.freeze(['R', 'O', 'Y', 'G', 'B', 'P']);
 export const COLORS = Object.freeze([...WHEEL, 'W', 'K']);
 export const COLOR_NAME = Object.freeze({ R: 'red', O: 'orange', Y: 'yellow', G: 'green', B: 'blue', P: 'purple', W: 'white', K: 'black' });
@@ -306,6 +315,7 @@ function startTurn(S) {
 		if (S.pw.bar && S.pw.bar[P.seat]) { delete S.pw.bar[P.seat]; if (!Object.keys(S.pw.bar).length) delete S.pw.bar; }   // (Shy Smile: until its owner's next turn)
 		if (S.pw.ward && S.pw.ward[P.seat]) { delete S.pw.ward[P.seat]; if (!Object.keys(S.pw.ward).length) delete S.pw.ward; }   // (Flutter By: until its owner's next turn)
 		if (S.pw.chill && S.pw.chill.by === P.seat) { delete S.pw.chill; ev(S, { t: 'unchill', seat: P.seat }); }   // (Chill: until its painter's next turn)
+		if (S.pw.withdrawn) { for (const u of Object.keys(S.pw.withdrawn)) if (S.pw.withdrawn[u] === P.seat) { delete S.pw.withdrawn[u]; ev(S, { t: 'unwithdraw', uid: u }); } if (!Object.keys(S.pw.withdrawn).length) delete S.pw.withdrawn; }   // (Withdraw, Pebble)
 		for (const k of ['bliz', 'beam']) if (S.pw[k] && S.pw[k][P.seat]) { delete S.pw[k][P.seat]; if (!Object.keys(S.pw[k]).length) delete S.pw[k]; ev(S, { t: k === 'bliz' ? 'thawcanvas' : 'beamoff', seat: P.seat }); }   // (Max Blizzard, Sound Beam: until their painter's next turn)
 	}
 	if (S.opts.tempWipe && P.wiped.length && !noHeal(S)) { for (const u of P.wiped) P.extra.push(u); ev(S, { t: 'healall', seat: P.seat, n: P.wiped.length }); P.wiped = []; }
@@ -320,7 +330,8 @@ function startTurn(S) {
 			return;
 		}
 	}
-	if (P.deck.length) { P.hand.push(P.deck.pop()); ev(S, { t: 'draw', seat: P.seat }); }
+	const fast = PW(S) && S.rev >= 17 && withPower(S, 'fastMode').length ? 2 : 1;   // (Fast Mode, Lava Survivors)
+	if (P.deck.length) { for (let n = 0; n < fast && P.deck.length; n++) { P.hand.push(P.deck.pop()); ev(S, { t: 'draw', seat: P.seat }); } }
 	else if (S.opts.deckOut) { knockOut(S, P, 'deck'); return; }
 	ev(S, { t: 'turn', seat: P.seat, turn: S.turn });
 	rainbowWin(S, [P]);   // (the card just drawn may be the sixth color)
@@ -404,6 +415,19 @@ function takeOut(S, uid) {
 	for (const st of [...P.palette, ...Object.values(S.canvas)]) { const k = st.indexOf(uid); if (k >= 0) { st.splice(k, 1); return; } }
 	const k = P.extra.indexOf(uid); if (k >= 0) P.extra.splice(k, 1);
 }
+/** A Pet moves from its Palette to Canvas spot c (a Move, or Super Boosters'), and what a move to the Canvas sets off. */
+function goCanvas(S, seat, uid, c, more = {}) {
+	const under = topOf(S.canvas[c]);
+	takeOut(S, uid); putOn(S, S.canvas[c], uid);
+	(S.used.moved = S.used.moved || []).push(uid);   // (Death Stare: did it move this turn)
+	ev(S, { t: 'move', seat, uid, to: c, ...(under ? { covers: under } : {}), ...more });
+	watched(S);   // (Planet Watcher)
+	if (powerOn(S, uid, 'littleFootprints') && !S.pw.blocked[c]) { S.pw.blocked[c] = uid; ev(S, { t: 'footprints', uid, spot: c }); }
+	if (powerOn(S, uid, 'carCrash')) S.q.push({ key: 'carCrash', name: 'Car Crash', uid, who: S.pets[uid].owner });
+	// Boiling Water: "If Blob is on the Canvas and another pet moves to the Canvas: that pet is wiped out." (A Blob the
+	// mover has just covered is not in play, so it boils nobody. Any painter's Pet, its own owner's too.)
+	if (PW(S)) { const blob = withPower(S, 'boilingWater').find((u) => u !== uid && whereIs(S, u).zone === 'canvas'); if (blob) { ev(S, { t: 'boil', uid: blob, hit: uid }); if (shielded(S, uid)) ev(S, { t: 'saved', uid }); else wipe(S, uid, 'power'); } }
+}
 /** Back to its own Palette: an open spot, else covering the spot with the fewest Pets. */
 /**
  * Put a Pet on a spot's stack. Topow (Crokle): "If another pet tries to cover Crokle: Crokle covers that pet instead":
@@ -465,6 +489,9 @@ function unsplat(S, uid, c) {
 	if (!PW(S) || S.rev < 16 || !S.pets[uid]) return null;
 	const g = withPower(S, 'stoneGuardian').find((k) => k !== uid && S.pets[k].owner === S.pets[uid].owner);
 	if (g) return `${nameOf(S, uid)} can't be splatted (${nameOf(S, g)}'s Stone Guardian)`;
+	if (withdrawn(S, uid)) return `${nameOf(S, uid)} can't be splatted until its painter's next turn (Withdraw)`;
+	// Force Field (Pebble): "Pets on your Palette can't be splatted by any color, except red." (c unknown: not refused here)
+	if (S.rev >= 17 && c && c !== 'R' && whereIs(S, uid).zone === 'palette') { const p = withPower(S, 'forceField').find((k) => S.pets[k].owner === S.pets[uid].owner); if (p) return `${nameOf(S, uid)} can't be splatted by ${COLOR_NAME[c]} (${nameOf(S, p)}'s Force Field: only red)`; }
 	return null;
 }
 /**
@@ -602,7 +629,11 @@ function doom(S, uid) {
 /** Bad Vibes (Bad Evening): "Pets can't be healed." */
 const noHeal = (S) => PW(S) && S.rev >= 10 && withPower(S, 'badVibes').length > 0;
 /** Sticky Caramel (Fireball Mushy): "Your pets can't be moved off the Canvas (unless they are wiped out)." */
-const stuck = (S, uid) => PW(S) && S.rev >= 10 && whereIs(S, uid).zone === 'canvas' && withPower(S, 'stickyCaramel').some((f) => allies(S, S.pets[f].owner, S.pets[uid].owner));
+const stuck = (S, uid) => (PW(S) && S.rev >= 10 && whereIs(S, uid).zone === 'canvas' && withPower(S, 'stickyCaramel').some((f) => allies(S, S.pets[f].owner, S.pets[uid].owner))) || withdrawn(S, uid);
+/** Withdraw (Pebble): "Pebble can't be splatted, painted, moved, or wiped out until your next turn." */
+const withdrawn = (S, uid) => PW(S) && S.rev >= 17 && !!S.pw.withdrawn && !!S.pw.withdrawn[uid];
+/** Shrink the Lava! (Lava Survivors): is Canvas spot c lava now (picked while its power is on)? */
+const lavaSpot = (S, c) => PW(S) && S.rev >= 17 && !!S.pw.lava && Object.keys(S.pw.lava).some((u) => S.pw.lava[u].includes(c) && powerOn(S, u, 'shrinkTheLava'));
 /** Midnight Mischief marked this Pet: "that pet can only throw colors at its teammates for the rest of the game". */
 const mischiefOf = (S, uid) => PW(S) && !!(S.pw.mischief && S.pw.mischief[uid]);
 /** Flower Shield on a whole painter: "Rival pets can't make you or your pets scrap any cards." */
@@ -616,7 +647,7 @@ const painted = (S, uid) => S.pets[uid].slots.some((st) => st.length > 0);
 const freeMove = (S, uid) => PW(S) && (powerOn(S, uid, 'shadowSneak') || powerOn(S, uid, 'flyAround') || (powerOn(S, uid, 'petalFly') && painted(S, uid))) && !(S.used.free || []).includes(uid);
 /** Flower Shield (Sunshine Poppy): "Rival pets can't make you or your pets scrap any cards." Is `uid` kept from a power of `seat`'s? */
 const flowered = (S, seat, uid) => PW(S) && !allies(S, seat, S.pets[uid].owner) && withPower(S, 'flowerShield').some((f) => allies(S, S.pets[f].owner, S.pets[uid].owner));
-const blockedFor = (S, spot, uid) => PW(S) && !!S.pw.blocked[spot] && S.pw.blocked[spot] !== uid;
+const blockedFor = (S, spot, uid) => PW(S) && ((!!S.pw.blocked[spot] && S.pw.blocked[spot] !== uid) || lavaSpot(S, spot));
 /** Can't this Pet be wiped out now. */
 function shielded(S, uid, butThud = false) {
 	if (!PW(S)) return false;
@@ -624,6 +655,7 @@ function shielded(S, uid, butThud = false) {
 	if (S.rev >= 10 && withPower(S, 'joyToTheWorld').length) return true;   // (Good Morning: "Pets can't be wiped out.")
 	if (!butThud && powerOn(S, uid, 'thud')) return true;   // (Rockball: "can only be wiped out by being splatted with orange": land())
 	if (powerOn(S, uid, 'eggShell') && whereIs(S, uid).zone === 'palette') return true;
+	if (withdrawn(S, uid)) return true;   // (Withdraw, Pebble)
 	const pet = S.pets[uid];
 	return pet.slots.some((st) => st.some((c) => S.cards[c].c === 'K')) && withPower(S, 'darkStarPattern').some((u) => S.pets[u].owner === pet.owner);
 }
@@ -674,6 +706,13 @@ function sweep(S, prime = false) {
 		const ip = inPlay(S, u), owner = S.pets[u].owner;
 		let now = 0; pw.forEach((p, k) => { if (ip && bannerOn(S, u, p)) now |= 1 << k; });
 		const was = S.pw.prev[u] || 0; S.pw.prev[u] = now;
+		if (S.rev >= 17) {
+			// Explore (Frogonot): "If Frogonot moves: ..." -- its place changed while it stayed in play
+			if (powerOf(S, u, 'explore')) { const w = whereIs(S, u), at = ip ? w.zone + ':' + w.spot : '', had = (S.pw.at || {})[u]; (S.pw.at = S.pw.at || {})[u] = at; if (!prime && at && had && had !== at && powerOn(S, u, 'explore')) S.q.push({ key: 'explore', name: 'Explore', uid: u, who: owner }); }
+			// Shrink the Lava! (Lava Survivors): picked when it comes on; gone when it goes off
+			const kl = pw.findIndex((p) => p.key === 'shrinkTheLava');
+			if (kl >= 0) { if (!(now & (1 << kl)) && S.pw.lava && S.pw.lava[u]) { delete S.pw.lava[u]; if (!Object.keys(S.pw.lava).length) delete S.pw.lava; ev(S, { t: 'lavaoff', uid: u }); } else if (!prime && (now & (1 << kl)) && !(was & (1 << kl)) && !S.pw.muted[owner] && !chilled(S, u)) S.q.push({ key: 'shrinkTheLava', name: 'Shrink the Lava!', uid: u, who: owner }); }
+		}
 		if (prime || S.pw.muted[owner] || P_(S, owner).out || chilled(S, u)) continue;
 		pw.forEach((p, k) => { if (p.type === 'quick' && (now & (1 << k)) && !(was & (1 << k))) S.q.push({ key: p.key, name: p.name, uid: u, who: owner }); });
 		if (powerOf(S, u, 'secretDance')) {   // (If Fuki BECOMES the only Pet on the Canvas)
@@ -743,7 +782,7 @@ function drawN(S, seat, n) { const P = P_(S, seat); let k = 0; for (; k < n && P
 function shuffleDeck(S, seat) { const r = makeRng(0).at(S.rng), D = P_(S, seat).deck; for (let j = D.length - 1; j > 0; j--) { const x = Math.floor(r() * (j + 1)); [D[j], D[x]] = [D[x], D[j]]; } S.rng = r.state(); }
 function paintWith(S, seat, v, from) {   // (a power's painting: a card from the hand or the deck onto a Pet in play)
 	const P = P_(S, seat), src = from === 'deck' ? P.deck : P.hand;
-	if (!v || !src.includes(v.card) || !inPlay(S, v.uid) || barred(S, seat, S.cards[v.card].c)) return;
+	if (!v || !src.includes(v.card) || !inPlay(S, v.uid) || barred(S, seat, S.cards[v.card].c) || withdrawn(S, v.uid)) return;
 	src.splice(src.indexOf(v.card), 1);
 	S.pets[v.uid].slots[v.slot].push(v.card);
 	ev(S, { t: 'paint', seat, uid: v.uid, slot: v.slot, c: S.cards[v.card].c, power: true });
@@ -756,7 +795,7 @@ function paintOpts(S, seat, pets, from = 'hand', colors = COLORS) {
 		const c = S.cards[cid].c;
 		if (c === 'N' || !colors.includes(c) || seen.has(c) || barred(S, seat, c)) continue;
 		seen.add(c);
-		for (const u of pets) if (inPlay(S, u)) for (const k of [0, 1]) out.push({ label: `${COLOR_NAME[c]}${from === 'deck' ? ' from your deck' : ''} on ${petLabel(S, u)}, ${SYM[k]}`, v: { card: cid, uid: u, slot: k } });
+		for (const u of pets) if (inPlay(S, u) && !withdrawn(S, u)) for (const k of [0, 1]) out.push({ label: `${COLOR_NAME[c]}${from === 'deck' ? ' from your deck' : ''} on ${petLabel(S, u)}, ${SYM[k]}`, v: { card: cid, uid: u, slot: k } });
 	}
 	return out;
 }
@@ -775,7 +814,7 @@ function healOne(S, e) {
 	return ask('Heal which of your wiped-out Pets?', w.map((u) => ({ label: nameOf(S, u), v: u })));
 }
 const healAll = (S, seat) => { for (const u of P_(S, seat).wiped.slice()) healPet(S, u); };
-const throwOpts = (S, seat, from) => allInPlay(S).filter((u) => u !== from && !guardedFrom(S, seat, u) && !unsplat(S, u) && !(mischiefOf(S, from) && !allies(S, S.pets[from].owner, S.pets[u].owner))).flatMap((u) => [0, 1].map((k) => ({ label: `at ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } })));
+const throwOpts = (S, seat, from, c) => allInPlay(S).filter((u) => u !== from && !guardedFrom(S, seat, u) && !unsplat(S, u, c) && !(mischiefOf(S, from) && !allies(S, S.pets[from].owner, S.pets[u].owner))).flatMap((u) => [0, 1].map((k) => ({ label: `at ${petLabel(S, u)}, ${SYM[k]}`, v: { uid: u, slot: k } })));
 function powerThrow(S, seat, from, cid, to, k) {
 	if (!inPlay(S, to) || !throwable(S, S.cards[cid].c)) { P_(S, S.cards[cid].owner).scrap.push(cid); return; }
 	to = redirect(S, seat, to);
@@ -947,7 +986,7 @@ const EFFECT = {
 				for (const cid of P.hand) { const c = S.cards[cid].c; if (seen.has(c) || e.kept.includes(c) || !throwable(S, c)) continue; seen.add(c); o.push({ label: COLOR_NAME[c], v: cid }); }
 				return ask('Sushi Bomb: throw which color from your hand?', o, 'Stop throwing');
 			}
-			const r = ask(`Sushi Bomb: throw ${COLOR_NAME[S.cards[e.card].c]}`, throwOpts(S, e.who, e.uid), 'Keep it');
+			const r = ask(`Sushi Bomb: throw ${COLOR_NAME[S.cards[e.card].c]}`, throwOpts(S, e.who, e.uid, S.cards[e.card].c), 'Keep it');
 			if (r) return r;
 			return null;
 		}
@@ -1051,7 +1090,7 @@ const EFFECT = {
 			if (S.over) return null;
 			const cid = e.cards[0];
 			if ('pick' in e) { const v = take(e); e.cards.shift(); if (v) { powerThrow(S, e.who, e.uid, cid, v.uid, v.slot); if (S.pending) return null; } else P_(S, S.cards[cid].owner).scrap.push(cid); continue; }
-			const r = throwable(S, S.cards[cid].c) && ask(`Lightning Shield: throw ${COLOR_NAME[S.cards[cid].c]}`, throwOpts(S, e.who, e.uid), 'Let it drop');
+			const r = throwable(S, S.cards[cid].c) && ask(`Lightning Shield: throw ${COLOR_NAME[S.cards[cid].c]}`, throwOpts(S, e.who, e.uid, S.cards[cid].c), 'Let it drop');
 			if (r) return r;
 			e.cards.shift(); P_(S, S.cards[cid].owner).scrap.push(cid);
 		}
@@ -1099,7 +1138,7 @@ const EFFECT = {
 				for (const cid of P.scrap) { const c = S.cards[cid].c; if (seen.has(c) || !throwable(S, c)) continue; seen.add(c); o.push({ label: COLOR_NAME[c], v: cid }); }
 				return ask(`Fireballs: throw which color from your scrap pile? (${e.k + 1} of 2)`, o, 'Stop');
 			}
-			return ask(`Fireballs: throw the ${COLOR_NAME[S.cards[e.card].c]} at`, throwOpts(S, e.who, e.uid), 'Keep it');
+			return ask(`Fireballs: throw the ${COLOR_NAME[S.cards[e.card].c]} at`, throwOpts(S, e.who, e.uid, S.cards[e.card].c), 'Keep it');
 		}
 		return null;
 	},
@@ -1195,7 +1234,7 @@ const EFFECT = {
 				if (!o.length) { e.i++; continue; }
 				return ask(`Lava Explosion: take which color from ${Q.name}'s scrap pile?`, o, 'None');
 			}
-			const r = ask(`Lava Explosion: throw the ${COLOR_NAME[S.cards[e.card].c]} at`, throwOpts(S, e.who, e.uid), 'Leave it');
+			const r = ask(`Lava Explosion: throw the ${COLOR_NAME[S.cards[e.card].c]} at`, throwOpts(S, e.who, e.uid, S.cards[e.card].c), 'Leave it');
 			if (r) return r;
 			e.card = null; e.i++;
 		}
@@ -1222,7 +1261,7 @@ const EFFECT = {
 			e.card = topOf(P.deck); drawN(S, e.who, 1);
 			ev(S, { t: 'show', seat: e.who, c: S.cards[e.card].c, name: e.name });
 			if (!WARM.includes(S.cards[e.card].c) || !inPlay(S, e.uid)) return null;
-			return ask(`Lightning Blast: throw the ${COLOR_NAME[S.cards[e.card].c]}?`, throwOpts(S, e.who, e.uid), 'Keep it');
+			return ask(`Lightning Blast: throw the ${COLOR_NAME[S.cards[e.card].c]}?`, throwOpts(S, e.who, e.uid, S.cards[e.card].c), 'Keep it');
 		}
 		if (e.st === 1) {
 			e.st = 2;
@@ -1402,6 +1441,50 @@ function takeCard(S, who, uid, slot, name) {
 	settle(S, uid);
 }
 EFFECT.playtime = EFFECT.floatingCarrot;   // (Poppy: "Move a color from 1 pet to another pet", the same words as Floating Carrot)
+// ---- the third printing, batch 3 (rules 17)
+// (Frogonot) "Move 1 of your pets to the Canvas, if possible." Not the turn's Move; where a Move could go.
+EFFECT.superBoosters = (S, e) => {
+	const by = S.pw.bliz && Object.keys(S.pw.bliz).find((k) => !allies(S, k, e.who));
+	const spots = (u) => trueColor(S, u).cs.filter((c) => !blockedFor(S, c, u));
+	const can = by ? [] : P_(S, e.who).palette.map(topOf).filter((u) => u && inPlay(S, u) && !withdrawn(S, u) && !powerOn(S, u, 'hideAway') && spots(u).length);
+	if ('pick' in e) { const v = take(e); if (v && can.includes(v.uid) && spots(v.uid).includes(v.to)) goCanvas(S, e.who, v.uid, v.to, { power: true }); return null; }
+	return ask('Super Boosters: move which of your Pets to the Canvas?', can.flatMap((u) => spots(u).map((c) => ({ label: `${petLabel(S, u)} to ${COLOR_NAME[c]}`, v: { uid: u, to: c } }))), 'None');
+};
+// (Frogonot) "If Frogonot moves: search your deck for 1 card and put it in your hand. Then, shuffle your deck."
+EFFECT.explore = (S, e) => {
+	const P = P_(S, e.who);
+	if ('pick' in e) { const cid = take(e); if (cid && P.deck.includes(cid)) { P.deck.splice(P.deck.indexOf(cid), 1); P.hand.push(cid); ev(S, { t: 'explore', uid: e.uid, seat: e.who }); } shuffleDeck(S, e.who); return null; }
+	const seen = new Set(), o = [];
+	for (const cid of P.deck) { const c = S.cards[cid].c; if (seen.has(c)) continue; seen.add(c); o.push({ label: c === 'N' ? 'a Newspaper' : COLOR_NAME[c], v: cid }); }
+	if (!o.length) { shuffleDeck(S, e.who); return null; }
+	return ask('Explore: put which card from your deck into your hand?', o, 'None');
+};
+// (Bananacat) "Move 1 card from your hand to the bottom of your deck."
+EFFECT.secretHatch = (S, e) => {
+	const P = P_(S, e.who);
+	if ('pick' in e) { const cid = take(e); if (cid && P.hand.includes(cid)) { P.hand.splice(P.hand.indexOf(cid), 1); P.deck.unshift(cid); ev(S, { t: 'hatch', uid: e.uid, seat: e.who }); } return null; }
+	const seen = new Set(), o = [];
+	for (const cid of P.hand) { const c = S.cards[cid].c; if (seen.has(c)) continue; seen.add(c); o.push({ label: c === 'N' ? 'a Newspaper' : COLOR_NAME[c], v: cid }); }
+	return o.length ? ask('Secret Hatch: put which card from your hand at the bottom of your deck?', o, 'None') : null;
+};
+// (Bananacat) "Reveal the bottom card of your deck. If it's a blue card, wipe out all pets on the Canvas."
+EFFECT.blueberryFlavor = (S, e) => {
+	const P = P_(S, e.who); if (!P.deck.length) return null;
+	const c = S.cards[P.deck[0]].c;
+	ev(S, { t: 'bottom', uid: e.uid, seat: e.who, c });
+	if (c === 'B') EFFECT.destruction(S, e);
+	return null;
+};
+// (Lava Survivors) "Choose 3 spots on the Canvas. Pets can't move to those spots." (While it is on: sweep.)
+EFFECT.shrinkTheLava = (S, e) => {
+	if (!powerOn(S, e.uid, 'shrinkTheLava')) return null;
+	const L = (S.pw.lava = S.pw.lava || {}), got = (L[e.uid] = L[e.uid] || []);
+	if ('pick' in e) { const c = take(e); if (WHEEL.includes(c) && !got.includes(c)) { got.push(c); ev(S, { t: 'lava', uid: e.uid, spot: c }); } }
+	if (got.length >= 3) return null;
+	return ask(`Shrink the Lava!: which spot turns to lava? (${got.length + 1} of 3)`, WHEEL.filter((c) => !got.includes(c)).map((c) => ({ label: COLOR_NAME[c], v: c })));
+};
+// (Pebble) "Pebble can't be splatted, painted, moved, or wiped out until your next turn."
+EFFECT.withdraw = (S, e) => { if (inPlay(S, e.uid)) { (S.pw.withdrawn = S.pw.withdrawn || {})[e.uid] = e.who; ev(S, { t: 'withdraw', uid: e.uid }); } return null; };
 // ---- the third printing, batch 2 (rules 16)
 EFFECT.gentleGlide = EFFECT.floatingCarrot;   // (Fluffy: Playtime's words)
 EFFECT.thunk = (S, e) => (powerOf(S, e.uid, 'thunk') ? EFFECT.hide(S, e) : null);   // (Cocororo: "Hide Cocororo under another pet." Not the golem's: revealed, Moonlight may have turned it first)
@@ -1519,12 +1602,14 @@ export function why(S, seat, a) {
 		if (barred(S, seat, S.cards[a.card].c)) return `you can't paint with ${COLOR_NAME[S.cards[a.card].c]} until your Rival's next turn (Shy Smile)`;
 		if (!isMine(S, seat, a.pet)) return 'you can only paint your own Pets';
 		if (!inPlay(S, a.pet)) return 'that Pet is not in play';
+		if (withdrawn(S, a.pet)) return `${nameOf(S, a.pet)} can't be painted until its painter's next turn (Withdraw)`;
 		if (a.slot !== 0 && a.slot !== 1) return 'choose a swatch';
 		return null;
 	}
 	if (a.t === 'move') {
 		if (!isMine(S, seat, a.pet)) return 'that is not your Pet';
 		if (PW(S) && powerOn(S, a.pet, 'hideAway')) return `${nameOf(S, a.pet)} can't move or throw colors (Hide Away)`;
+		if (withdrawn(S, a.pet)) return `${nameOf(S, a.pet)} can't be moved until its painter's next turn (Withdraw)`;
 		{ const by = PW(S) && S.pw.bliz && Object.keys(S.pw.bliz).find((k) => !allies(S, k, S.pets[a.pet].owner)); if (by) return `${P_(S, by).name}'s Rivals can't move to the Canvas until ${P_(S, by).name}'s next turn (Max Blizzard)`; }
 		if (S.used.move && !freeMove(S, a.pet)) return 'you have moved this turn';
 		const w = whereIs(S, a.pet);
@@ -1534,6 +1619,7 @@ export function why(S, seat, a) {
 		if (a.to !== undefined && !m.cs.includes(a.to)) return `it can't go to that spot (it is ${m.name})`;
 		if (a.to === undefined && m.cs.length > 1) return `choose its spot: ${m.name}`;
 		const c = a.to !== undefined ? a.to : m.cs[0];
+		if (lavaSpot(S, c)) return `the ${COLOR_NAME[c]} spot is lava: no Pet can move there (Shrink the Lava!)`;
 		if (blockedFor(S, c, a.pet)) return `the ${COLOR_NAME[c]} spot has ${nameOf(S, S.pw.blocked[c])}'s little footprints: no other Pet can move there`;
 		return null;
 	}
@@ -1609,18 +1695,10 @@ export function act(S, seat, a) {
 		lavaPaint(S, a.pet, S.cards[a.card].c);
 	} else if (a.t === 'move') {
 		const free = freeMove(S, a.pet);   // (Shadow Sneak / Fly Around: without using the turn's Move)
-		const c = a.to !== undefined ? a.to : trueColor(S, a.pet).cs[0], under = topOf(S.canvas[c]);
-		takeOut(S, a.pet); putOn(S, S.canvas[c], a.pet);
-		(S.used.moved = S.used.moved || []).push(a.pet);   // (Death Stare: did it move this turn)
+		const c = a.to !== undefined ? a.to : trueColor(S, a.pet).cs[0];
 		if (free) (S.used.free = S.used.free || []).push(a.pet);
 		else { S.used.moves = (S.used.moves || 0) + 1; if (S.used.moves >= moveLimit(S)) S.used.move = true; if (S.teams) S.tmove = S.used.moves; }
-		ev(S, { t: 'move', seat, uid: a.pet, to: c, ...(under ? { covers: under } : {}), ...(free ? { free: true } : {}) });
-		watched(S);   // (Planet Watcher)
-		if (powerOn(S, a.pet, 'littleFootprints') && !S.pw.blocked[c]) { S.pw.blocked[c] = a.pet; ev(S, { t: 'footprints', uid: a.pet, spot: c }); }
-		if (powerOn(S, a.pet, 'carCrash')) S.q.push({ key: 'carCrash', name: 'Car Crash', uid: a.pet, who: S.pets[a.pet].owner });
-		// Boiling Water: "If Blob is on the Canvas and another pet moves to the Canvas: that pet is wiped out." (A Blob the
-		// mover has just covered is not in play, so it boils nobody. Any painter's Pet, its own owner's too.)
-		if (PW(S)) { const blob = withPower(S, 'boilingWater').find((u) => u !== a.pet && whereIs(S, u).zone === 'canvas'); if (blob) { ev(S, { t: 'boil', uid: blob, hit: a.pet }); if (shielded(S, a.pet)) ev(S, { t: 'saved', uid: a.pet }); else wipe(S, a.pet, 'power'); } }
+		goCanvas(S, seat, a.pet, c, free ? { free: true } : {});
 	} else if (a.t === 'throw') {
 		S.used.throw = true;
 		const cid = S.pets[a.from].slots[a.slot].pop();
@@ -1743,7 +1821,7 @@ export function view(S, seat = null) {
 		game: 'rpets', rev: S.rev, seed: S.seed, opts: { ...S.opts }, turn: S.turn, cur: curPlayer(S).seat, used: { ...S.used, ...(S.used.free ? { free: S.used.free.slice() } : {}) }, phase: S.phase, over: S.over ? JSON.parse(JSON.stringify(S.over)) : null, n: S.n, me: seat,
 		teams: S.teams ? S.teams.map((t) => t.slice()) : null,
 		pw: PW(S) ? { muted: { ...S.pw.muted }, blocked: { ...S.pw.blocked }, guard: { ...S.pw.guard }, hidden: { ...S.pw.hidden }, noWipe: S.pw.noWipe, ...(S.pw.ward ? { ward: { ...S.pw.ward } } : {}), ...(S.pw.bar ? { bar: { ...S.pw.bar } } : {}),
-			...['mischief', 'bliz', 'beam', 'chill'].reduce((o, k) => (S.pw[k] ? { ...o, [k]: { ...S.pw[k] } } : o), {}), ...(S.pw.curse ? { curse: Object.fromEntries(Object.entries(S.pw.curse).map(([k, v]) => [k, v.slice()])) } : {}) } : null,
+			...['mischief', 'bliz', 'beam', 'chill', 'withdrawn', 'at'].reduce((o, k) => (S.pw[k] ? { ...o, [k]: { ...S.pw[k] } } : o), {}), ...(S.pw.lava ? { lava: Object.fromEntries(Object.entries(S.pw.lava).map(([k, v]) => [k, v.slice()])) } : {}), ...(S.pw.curse ? { curse: Object.fromEntries(Object.entries(S.pw.curse).map(([k, v]) => [k, v.slice()])) } : {}) } : null,
 		choice: S.choice ? { seat: S.choice.seat, uid: S.choice.uid, name: S.choice.name, prompt: S.choice.prompt, n: S.choice.opts.length, opts: S.choice.seat === seat ? S.choice.opts.map((o) => o.label) : null } : null,
 		toAct: toAct(S), pending: S.pending ? { by: S.pending.by, to: S.pending.to, toSlot: S.pending.toSlot, c: S.cards[S.pending.card].c, ask: S.pending.ask[0] } : null,
 		canvas: Object.fromEntries(WHEEL.map((c) => [c, S.canvas[c].slice()])),
@@ -1763,7 +1841,7 @@ export function fromView(V) {
 	const S = { v: 1, rev: V.rev, seed: V.seed, opts: { ...V.opts }, players: [], pets: {}, cards: {}, canvas: {}, turn: V.turn, cur: 0, used: { ...V.used }, phase: V.phase,
 		...(V.teams ? { teams: V.teams.map((t) => t.slice()), tmove: V.used.moves || !!V.used.move } : {}),
 		...(V.pw ? { pw: { prev: {}, alone: {}, muted: { ...V.pw.muted }, blocked: { ...V.pw.blocked }, guard: { ...V.pw.guard }, hidden: { ...V.pw.hidden }, noWipe: !!V.pw.noWipe, ...(V.pw.ward ? { ward: { ...V.pw.ward } } : {}), ...(V.pw.bar ? { bar: { ...V.pw.bar } } : {}),
-			...['mischief', 'bliz', 'beam', 'chill'].reduce((o, k) => (V.pw[k] ? { ...o, [k]: { ...V.pw[k] } } : o), {}), ...(V.pw.curse ? { curse: Object.fromEntries(Object.entries(V.pw.curse).map(([k, v]) => [k, v.slice()])) } : {}) }, q: [] } : {}),
+			...['mischief', 'bliz', 'beam', 'chill', 'withdrawn', 'at'].reduce((o, k) => (V.pw[k] ? { ...o, [k]: { ...V.pw[k] } } : o), {}), ...(V.pw.lava ? { lava: Object.fromEntries(Object.entries(V.pw.lava).map(([k, v]) => [k, v.slice()])) } : {}), ...(V.pw.curse ? { curse: Object.fromEntries(Object.entries(V.pw.curse).map(([k, v]) => [k, v.slice()])) } : {}) }, q: [] } : {}),
 		choice: V.choice ? { seat: V.choice.seat, uid: V.choice.uid, name: V.choice.name, prompt: V.choice.prompt, opts: Array.from({ length: V.choice.n }, (_, i) => ({ label: V.choice.opts ? V.choice.opts[i] : '', v: null })) } : null,
 		pending: V.pending ? { by: V.pending.by, to: V.pending.to, toSlot: V.pending.toSlot, card: 'pend', ask: [V.pending.ask] } : null, over: V.over, n: V.n, log: [] };
 	if (V.pending) S.cards.pend = { id: 'pend', c: V.pending.c, owner: V.pending.by };

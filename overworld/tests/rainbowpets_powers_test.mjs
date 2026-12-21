@@ -969,5 +969,79 @@ const pick = (S, s, test) => { const i = S.choice.opts.findIndex(test); if (i < 
 	A(R.whereIs(S, 'b1').zone === 'palette' && !S.pets.b1.slots[0].length && R.playerOf(S, 'a').hand.includes(red), "Poppy is moved off the Canvas, and her red goes into Cookie Man's painter's hand");
 }
 
+// ---------- the third printing, batch 3 (rules 17): Frogonot, Bananacat, Lava Survivors, Pebble
+{   // Frogonot (green + purple): Super Boosters (Olive) moves 1 of your Pets to the Canvas, not the turn's Move
+	const S = match(['Frogonot', 'Poppy', 'Mia'], ['Cosmo', 'Furball', 'Palee']);
+	turnOf(S, 'a', ['O']); paint(S, 'a', 'a0', 1, 'O');
+	A(fired(S, 'Super Boosters') === 1 && S.choice && S.choice.opts.some((o) => o.v && o.v.uid === 'a1' && o.v.to === 'P') && !S.choice.opts.some((o) => o.v && o.v.uid === 'a2'), 'Frogonot turns Olive: Super Boosters offers the Pets that can go (Poppy, purple), not Mia');
+	act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v && o.v.uid === 'a1') });
+	A(R.whereIs(S, 'a1').zone === 'canvas' && R.whereIs(S, 'a1').spot === 'P' && !S.used.move, 'Poppy moves to the purple spot; the turn\'s Move is still there');
+}
+{   // Explore (Turquoise): Frogonot moves -> a card from the deck into the hand, then a shuffle
+	const S = match(['Frogonot', 'Poppy', 'Mia'], ['Cosmo', 'Furball', 'Palee']);
+	turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 1, 'G'); act(S, 'a', { t: 'move', pet: 'a0' });   // green + green: to the green spot
+	A(R.whereIs(S, 'a0').spot === 'G' && fired(S, 'Explore') === 0, 'set up: Frogonot (green) on the green spot; Explore is not on (not Turquoise)');
+	turnOf(S, 'a', ['B']); const h0 = R.playerOf(S, 'a').hand.length - 1; paint(S, 'a', 'a0', 1, 'B');   // green + blue: Turquoise, no spot: back to the Palette
+	A(R.whereIs(S, 'a0').zone === 'palette' && fired(S, 'Explore') === 1 && S.choice && /^Explore/.test(S.choice.prompt), 'turned Turquoise, Frogonot goes back to its Palette: it moved, so Explore asks for a card from the deck');
+	act(S, 'a', { t: 'choose', i: 0 });
+	A(R.playerOf(S, 'a').hand.length === h0 + 1 && S.log.some((e) => e.t === 'explore'), 'the card goes into the hand');
+}
+{   // Bananacat (orange + yellow): Secret Hatch (Peach) puts a card from the hand at the bottom of the deck
+	const S = match(['Bananacat', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	turnOf(S, 'a', ['W', 'R']); paint(S, 'a', 'a0', 1, 'W');
+	A(fired(S, 'Secret Hatch') === 1 && S.choice && /^Secret Hatch/.test(S.choice.prompt), 'Bananacat turns Peach (orange + white): Secret Hatch asks which card');
+	const red = card(S, 'a', 'R'); act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === red) });
+	A(R.playerOf(S, 'a').deck[0] === red && !R.playerOf(S, 'a').hand.includes(red), 'the red goes to the bottom of the deck');
+}
+for (const bottom of ['B', 'R']) {   // Blueberry Flavor (Sky): the bottom card; blue wipes out every Pet on the Canvas
+	const S = match(['Bananacat', 'Furball', 'Mia'], ['Cosmo', 'Poppy', 'Furball']);
+	place(S, 'b1', 'P');
+	turnOf(S, 'a', ['B', 'W']); paint(S, 'a', 'a0', 0, 'B');
+	const D = R.playerOf(S, 'a').deck, k = D.findIndex((x) => S.cards[x].c === bottom); D.unshift(D.splice(k, 1)[0]);   // (the bottom card, after the hand went back)
+	paint2(S, 'a', 'a0', 1, 'W');
+	const hit = R.whereIs(S, 'b1').zone === 'wiped';
+	A(fired(S, 'Blueberry Flavor') === 1 && S.log.some((e) => e.t === 'bottom' && e.c === bottom) && hit === (bottom === 'B'), bottom === 'B' ? 'Bananacat turns Sky: the bottom card is blue: every Pet on the Canvas is wiped out' : 'the bottom card is red: nothing is wiped out');
+}
+{   // Lava Survivors (blue + purple): Shrink the Lava! (Russet): 3 spots picked when it comes on, closed while it is on
+	const S = match(['Lava Survivors', 'Furball', 'Mia'], ['Poppy', 'Cosmo', 'Furball']);
+	turnOf(S, 'a', ['O']); paint(S, 'a', 'a0', 0, 'O');   // orange + purple
+	A(fired(S, 'Shrink the Lava!') === 1 && S.choice && /1 of 3/.test(S.choice.prompt) && S.choice.opts.length === 6, 'Lava Survivors turns Russet: Shrink the Lava! asks for 3 spots of the 6');
+	for (const c of ['P', 'O', 'Y']) act(S, 'a', { t: 'choose', i: S.choice.opts.findIndex((o) => o.v === c) });
+	A(!S.choice && J(S.pw.lava.a0) === J(['P', 'O', 'Y']), 'purple, orange and yellow are lava');
+	turnOf(S, 'b', []);
+	A(/lava/.test(act(S, 'b', { t: 'move', pet: 'b0' }) || '') && !R.legal(S, 'b').some((a) => a.t === 'move' && a.pet === 'b0'), 'Poppy (purple) can\'t move to the purple spot');
+	const V = R.fromView(R.view(S, 'b'));
+	A(J(V.pw.lava) === J(S.pw.lava), 'the lava is in the view (the computers and the spectators know)');
+	turnOf(S, 'a', ['B']); paint(S, 'a', 'a0', 0, 'B');   // blue + purple again: off
+	turnOf(S, 'b', []);
+	A(!S.pw.lava && S.log.some((e) => e.t === 'lavaoff') && act(S, 'b', { t: 'move', pet: 'b0' }) === null, 'the power goes off: the lava cools and Poppy can move there');
+}
+{   // Fast Mode (Turquoise): every painter draws 2 at the start of a turn while it is on
+	const S = match(['Lava Survivors', 'Furball', 'Mia'], ['Poppy', 'Cosmo', 'Furball']);
+	turnOf(S, 'a', ['G']); paint(S, 'a', 'a0', 1, 'G');   // blue + green
+	const h = R.playerOf(S, 'b').hand.length; act(S, 'a', { t: 'pass' });
+	A(pw(S, 'a0', 'fastMode').on && R.curPlayer(S).seat === 'b' && R.playerOf(S, 'b').hand.length === h + 2, 'Lava Survivors Turquoise: the Rival draws 2 at the start of their turn');
+}
+{   // Pebble (green + blue): Force Field: a Pet on Pebble's Palette can't be splatted by any color but red
+	const S = match(['Pebble', 'Furball', 'Mia'], ['Poppy', 'Cosmo', 'Furball']);
+	place(S, 'b0', 'P'); dress(S, 'b0', 0, 'R'); dress(S, 'b0', 1, 'Y');
+	turnOf(S, 'b', []);
+	A(/Force Field/.test(act(S, 'b', { t: 'throw', from: 'b0', slot: 1, to: 'a1', toSlot: 0 }) || ''), 'yellow at Furball on Pebble\'s Palette: refused (Force Field)');
+	A(act(S, 'b', { t: 'throw', from: 'b0', slot: 0, to: 'a1', toSlot: 0 }) === null && S.log.some((e) => e.t === 'splat' && e.uid === 'a1' && e.c === 'R'), 'red still splats');
+}
+{   // Withdraw (Celadon): Pebble can't be splatted, painted, moved or wiped out until its painter's next turn
+	const S = match(['Pebble', 'Furball', 'Mia'], ['Poppy', 'Cosmo', 'Furball']);
+	turnOf(S, 'a', ['W', 'Y']); paint(S, 'a', 'a0', 1, 'W');   // green + white
+	A(fired(S, 'Withdraw') === 1 && S.pw.withdrawn && S.pw.withdrawn.a0 === 'a' && /Withdraw/.test(paint2(S, 'a', 'a0', 0, 'Y') || ''), 'Pebble turns Celadon: Withdraw; it can\'t be painted');
+	place(S, 'b0', 'P'); dress(S, 'b0', 0, 'R'); act(S, 'a', { t: 'pass' });
+	A(/Withdraw/.test(act(S, 'b', { t: 'throw', from: 'b0', slot: 0, to: 'a0', toSlot: 0 }) || ''), 'it can\'t be splatted (not by red either) through the Rival\'s turn');
+	act(S, 'b', { t: 'pass' });
+	A(!S.pw.withdrawn && S.log.some((e) => e.t === 'unwithdraw'), 'and it comes out at its painter\'s next turn');
+}
+{   // a match begun on rules 16 has none of batch 3
+	const S = match(['Pebble', 'Lava Survivors', 'Frogonot'], ['Poppy', 'Cosmo', 'Bananacat'], true, 'pw', 16);
+	A(S.rev === 16 && ['a0', 'a1', 'a2', 'b2'].every((u) => !(R.view(S, null).pets[u].powers || []).length), 'a match begun on rules 16 replays without their powers');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

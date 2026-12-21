@@ -112,8 +112,8 @@ export const CARDS = {
 	// (the maker's third printing, uploaded 2026-12-20: 11 Pets, read from the card images. The 4th item is a placeholder rev
 	// until each power is built (THIRD_REV): a Pet is not dealt before then (NOT_BUILT). The card prints "CHOCLATE KICK"; the
 	// owner, 2026-12-20: show it as "Chocolate Kick".)
-	'Secret Hatch': ['quick', 'OW', 'Move 1 card from your hand to the bottom of your deck.', 15],
-	'Blueberry Flavor': ['quick', 'BW', "Reveal the bottom card of your deck. If it's a blue card, wipe out all pets on the Canvas.", 15],
+	'Secret Hatch': ['quick', 'OW', 'Move 1 card from your hand to the bottom of your deck.', 17],
+	'Blueberry Flavor': ['quick', 'BW', "Reveal the bottom card of your deck. If it's a blue card, wipe out all pets on the Canvas.", 17],
 	'Ice Power': ['quick', 'BW', 'Choose a Rival. Their pets have no powers until your next turn.', 15],
 	'Egg Shell': ['ifthen', 'YW', "If Chicky is on the Palette: it can't be wiped out.", 15],
 	'Thunk': ['quick', 'YW', 'Hide Cocororo under another pet.', 16],
@@ -125,14 +125,14 @@ export const CARDS = {
 	'Gentle Glide': ['quick', 'OY', 'Move a color from 1 pet to another pet.', 16],
 	'Zap!': ['quick', 'YK', "Scrap 1 card from a Rival's hand, then transform Fluffy into Lighty!", 16],
 	'Lightning (Lighty)': ['ifthen', 'YK', "If a Rival's pet targets a pet on your Palette: wipe out that Rival's pet.", 16],
-	'Super Boosters': ['quick', 'OG', 'Move 1 of your pets to the Canvas, if possible.', 15],
-	'Explore': ['ifthen', 'GB', 'If Frogonot moves: search your deck for 1 card and put it in your hand. Then, shuffle your deck.', 15],
+	'Super Boosters': ['quick', 'OG', 'Move 1 of your pets to the Canvas, if possible.', 17],
+	'Explore': ['ifthen', 'GB', 'If Frogonot moves: search your deck for 1 card and put it in your hand. Then, shuffle your deck.', 17],
 	'Hide': ['quick', 'BW', 'Hide Fuki under a pet.', 15],
 	'Secret Dance': ['ifthen', null, 'If Fuki becomes the only pet on the Canvas: draw 5 cards, then paint Fuki 2 times.', 15],
-	'Shrink the Lava!': ['constant', 'OP', "Choose 3 spots on the Canvas. Pets can't move to those spots.", 15],
-	'Fast Mode': ['constant', 'GB', 'Players draw 2 cards instead of 1 at the start of their turn.', 15],
-	'Force Field': ['constant', null, "Pets on your Palette can't be splatted by any color, except red.", 15],
-	'Withdraw': ['quick', 'GW', "Pebble can't be splatted, painted, moved, or wiped out until your next turn.", 15],
+	'Shrink the Lava!': ['constant', 'OP', "Choose 3 spots on the Canvas. Pets can't move to those spots.", 17],
+	'Fast Mode': ['constant', 'GB', 'Players draw 2 cards instead of 1 at the start of their turn.', 17],
+	'Force Field': ['constant', null, "Pets on your Palette can't be splatted by any color, except red.", 17],
+	'Withdraw': ['quick', 'GW', "Pebble can't be splatted, painted, moved, or wiped out until your next turn.", 17],
 	'Cloud Walk': ['quick', 'BB', 'Search your deck for a cool color and paint 1 of your pets with it. Then, shuffle your deck.', 15],
 	'Little Footprints': ['ifthen', null, "If Perica moves to a spot on the Canvas: other pets can't move to that spot for the rest of the game.", 15],
 };
@@ -326,7 +326,8 @@ function powersOf(r, side, from) {
 // (rules rev 11 built Mush-Kit, Snaboom, Sword of Ragnorok, Raiyofo, Firebright)
 export const BUILT_SET2 = ['White Out', 'Good Morning', 'Mushy', 'Screblbebl', 'Umber', 'Mush-Kit', 'Snaboom', 'Sword of Ragnorok', 'Raiyofo', 'Firebright', 'Fuzzybear', 'Macey', 'Mimifly', 'Otis', 'Pom-Pow', 'Roller', 'Crimson Knight', 'The Scammer',
 	'Chicky', 'Perica', 'Fuki',   // (the third printing, rules 15: batch 1)
-	'Fluffy', 'Cocororo', 'Cookie Man'];   // (rules 16: batch 2)
+	'Fluffy', 'Cocororo', 'Cookie Man',   // (rules 16: batch 2)
+	'Frogonot', 'Bananacat', 'Lava Survivors', 'Pebble'];   // (rules 17: batch 3, the last)
 export const NOT_BUILT = Object.keys(SET2).filter((n) => !BUILT_SET2.includes(n));
 function petOf(r, L) {
 	const [a, b] = L;

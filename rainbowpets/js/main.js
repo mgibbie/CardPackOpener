@@ -161,6 +161,14 @@ function say(V, e) {
 		case 'lightning': return `⚡ ${petName(V, e.uid)}'s Lightning: ${petName(V, e.hit)} targeted ${petName(V, e.at)} and is wiped out`;
 		case 'daylight': return `☀ ${petName(V, e.uid)} would be wiped out... it turns back instead (Daylight)`;
 		case 'stone': return `🪨 Stone Guardian: the ${c} can't splat ${petName(V, e.uid)}`;
+		// (rules rev 17)
+		case 'explore': return `🚀 ${petName(V, e.uid)} explores: ${seatName(V, e.seat)} takes a card from the deck`;
+		case 'hatch': return `🐱 ${petName(V, e.uid)}: ${seatName(V, e.seat)} puts a card at the bottom of the deck`;
+		case 'bottom': return `🫐 ${petName(V, e.uid)}: the bottom card of ${seatName(V, e.seat)}'s deck is ${e.c === 'N' ? 'a Newspaper' : CN[e.c]}${e.c === 'B' ? '!' : ''}`;
+		case 'lava': return `🌋 The ${CN[e.spot]} spot turns to lava: no Pet can move there`;
+		case 'lavaoff': return `${petName(V, e.uid)}'s lava cools: the spots are open again`;
+		case 'withdraw': return `🐢 ${petName(V, e.uid)} withdraws into its shell until its painter's next turn`;
+		case 'unwithdraw': return `${petName(V, e.uid)} comes out of its shell`;
 		default: return null;
 	}
 }
