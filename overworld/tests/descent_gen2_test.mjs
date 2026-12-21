@@ -14,6 +14,7 @@ import * as L from '../../descent/js/lvl.js';
 import * as G from '../../descent/js/gen2.js';
 import { reach } from '../../descent/js/gen.js';
 import { streams } from '../../site/plat/rng.js';
+import { hashJSON } from '../../site/plat/tape.js';
 import { EMPTY, ROCK, BORDER, SPIKES, ARROW_L, ARROW_R, isSolid, isLedge } from '../../descent/js/tiles.js';
 import * as E from '../../descent/js/engine.js';
 const CREATURES = ['rat', 'maw', 'wing', 'spider'];
@@ -109,7 +110,7 @@ ab
 	for (let s = 1; s <= N; s++) {
 		const late = s % 2 === 0, lv = G.makeLevel2(s, 1 + (s % 4), 'roots', { areaLevel: late ? 4 : 1, areaLevels: 4 });
 		built++; attempts += lv.attempt;
-		if (lv.w !== 4 * G.RW + 2 || lv.h !== 4 * G.RH + 2 || lv.rooms.length !== 16) size = false;
+		{ const n = lv.feeling === 'echoes' ? 6 : 4; if (lv.w !== n * G.RW + 2 || lv.h !== n * G.RH + 2 || lv.rooms.length !== n * n) size = false; }
 		const hot = new Set(lv.liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
 		if (reach(lv.front, lv.entrance.x, lv.entrance.y, hot).on(lv.exit.x, lv.exit.y)) finish++;
 		if ([lv.entrance, lv.exit].every((d) => lv.front.get(d.x, d.y) === EMPTY && lv.front.get(d.x, d.y - 1) === EMPTY && isSolid(lv.front.get(d.x, d.y + 1)))) doors++;
@@ -126,7 +127,7 @@ ab
 		if (s <= 200 && sig(lv) === sig(G.makeLevel2(s, 1 + (s % 4), 'roots', { areaLevel: late ? 4 : 1, areaLevels: 4 }))) same++;
 	}
 	A(built === N && finish === N, `${N} levels: every one built, and every one finishable from the entrance without bombs or rope`, { built, finish });
-	A(size, 'each is a 4 x 4 grid of 10 x 8 rooms in a 1-tile border (42 x 34)');
+	A(size, 'each is a 4 x 4 grid of 10 x 8 rooms in a 1-tile border (42 x 34); an echoing one 6 x 6 (62 x 50)');
 	A(inRooms === N && doors === N, 'the entrance is in the path\'s first room (an entrance template), the exit in its last (an exit template); both doors stand on floor with head room', { inRooms, doors });
 	A(same === 200, 'the same seed and level give the same level (200 checked)');
 	A(attempts / N < 2, `a level is rarely thrown away (${(attempts / N).toFixed(2)} extra tries on average)`);
@@ -230,6 +231,45 @@ ab
 		} catch (e) { why = why || e.stack.split('\n').slice(0, 3).join(' | '); }
 	}
 	A(ran === 40 && round === 40, `the engine loads 40 gen2 levels and plays 600 frames of each; a snapshot restores exactly (${ran}, ${round})`, why);
+}
+
+// ---------- stage A3 (rules 11): machine rooms and feelings; rules 10 levels unchanged
+{
+	// (fingerprints of rules-10 levels, taken before rules 11 was written: a rules-10 run must keep the levels it was played on)
+	const PIN = [3598225501, 4061811517, 1771175296, 2076328124, 772566301, 382639459, 279970711, 1239679179, 1259600726, 2008821708, 2712515435, 3282154359, 2847955502, 712582844, 1075849463, 3025754442, 1585210584, 4089770670, 1048329829, 1281379227, 1755951817, 4076299977, 3481474079, 722725187, 2724295760, 2103423809, 116004802, 2908093913, 2598341055, 3591232459, 641084865, 4095568434];
+	const got = [];
+	for (const seed of [1, 7, 42, 99, 314, 2718, 4096, 65537]) for (let n = 1; n <= 4; n++) { const lv = G.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev: 10 }); got.push(hashJSON([lv.front.snapshot(), lv.back.snapshot(), lv.things, lv.traps, lv.doors, lv.shop, lv.shrine, lv.exit2])); }
+	A(J(got) === J(PIN), 'rules 10: the very levels it gave before rules 11 (32 pinned), with no machine rooms and no feelings');
+	const N = 1600, seen = { machine_wide: 0, machine_tall: 0, machine_big: 0 };
+	let placed = true, why = '', finish = 0, dark = 0, echo = 0, torchOk = true, early = 0, darkCap = true;
+	for (let s = 1; s <= N; s++) {
+		const n = 1 + (s % 4), lv = G.makeLevel2(s, n, 'roots', { areaLevel: n, areaLevels: 4 });
+		const R = reach(lv.front, lv.entrance.x, lv.entrance.y, new Set());
+		if (R.on(lv.exit.x, lv.exit.y)) finish++;
+		const roomAt = (c, r) => lv.rooms[r * lv.cols + c];
+		for (const m of lv.machineRooms) {
+			seen[m.kind]++;
+			const [w, h] = G.MACHINES[m.kind], parts = [];
+			for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) parts.push(roomAt(m.c + x, m.r + y));
+			const steps = parts.map((q) => q.step);
+			if (!parts.every((q) => q.kind === m.kind)) { placed = false; why = 'a part of ' + m.kind + ' is not its'; }
+			if (m.kind === 'machine_wide' && !(m.c >= 1 && m.c + 1 <= lv.cols - 2 && steps.every((x) => x >= 0) && Math.abs(steps[0] - steps[1]) === 1)) { placed = false; why = 'a wide room off the path or the middle columns'; }
+			if (m.kind === 'machine_tall' && !(m.c >= 1 && m.c <= lv.cols - 2 && steps[1] === steps[0] + 1)) { placed = false; why = 'a tall room not where the path drops'; }
+			if (m.kind === 'machine_big' && !steps.every((x) => x < 0)) { placed = false; why = 'a big room on the path'; }
+		}
+		if (lv.feeling && n === 1) early++;
+		if (lv.feeling === 'echoes') echo++;
+		if (lv.feeling === 'dark') {
+			dark++;
+			if (!lv.torches.length || lv.torches.length > 6 || lv.feature !== 'pitch dark' || !lv.torches.every((t) => lv.front.get(t.x, t.y) === EMPTY && lv.torches.every((u) => u === t || Math.abs(u.x - t.x) + Math.abs(u.y - t.y) > 7))) torchOk = false;
+		} else if (lv.torches.length) torchOk = false;
+	}
+	for (let s = 1; s <= 400; s++) { let d = 0; for (let n = 1; n <= 4; n++) if (G.makeLevel2(s, n, 'roots', { areaLevel: n, areaLevels: 4 }).feeling === 'dark') d++; if (d > 2) darkCap = false; }
+	A(finish === N, `rules 11: ${N} levels with machine rooms and feelings, every one finishable without bombs or rope`);
+	A(placed && Object.values(seen).every((v) => v > 20), `machine rooms where the rules put them: wide on 2 path rooms side by side in the middle columns, tall where the path drops, big in 2 x 2 side rooms (${J(seen)})`, why);
+	A(early === 0 && dark > N * 0.1 && echo > N * 0.02, `feelings: never on an area's first level; pitch dark (${dark}) and echoing (${echo}) at their rates`);
+	A(darkCap, 'pitch dark at most 2 levels an area (400 runs)');
+	A(torchOk, 'a pitch-dark level has its torches (1 to 6, in the open, spaced); no other level has any');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

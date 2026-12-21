@@ -9,7 +9,7 @@
 //   node overworld/tests/descent_gen2_rev_test.mjs
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { E, MV, TH, LQ, M, run, checker } from './descent_lib.mjs';
+import { E, MV, TH, LQ, M, J, run, checker } from './descent_lib.mjs';
 import { hashJSON, Tape } from '../../site/plat/tape.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../');
@@ -22,27 +22,29 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 const gridsOf = (s) => hashJSON(s.grids.map((g) => g.snapshot()));
 const levelGrids = (lv) => hashJSON([lv.front, lv.back].map((g) => g.snapshot()));
 
-A(E.RULES_REV === 10 && E.GEN2_REV === 10 && RP.REPLAY_FORMAT === 10, 'rules 10: the Rootworks by gen2 (and replays know rules 10)');
+A(E.RULES_REV === 11 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && RP.REPLAY_FORMAT === 11, 'rules 10: the Rootworks by gen2; rules 11: its machine rooms and feelings (and replays know rules 11)');
 
 // ---------- rules 10: the Rootworks from gen2, level by level; the Cisterns as before
 {
-	let ok = 0, sized = 0, below = 0, branch = 0;
-	for (const seed of [3, 17, 41, 90, 123]) {
-		const s = E.newRun(seed);
+	let ok = 0, sized = 0, below = 0, branch = 0, felt = 0;
+	for (const rev of [10, 11]) for (const seed of [3, 17, 41, 90, 123]) {
+		const s = E.newRun(seed, rev);
 		for (let n = 1; n <= 4; n++) {
-			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4 });
+			const want = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4, rev });
 			if (s.level === n && gridsOf(s) === levelGrids(want)) ok++;
-			if (s.lvl.w === 4 * G2.RW + 2 && s.lvl.h === 4 * G2.RH + 2) sized++;
+			if (s.lvl.w === want.w && s.lvl.h === want.h && (rev === 11 || (s.lvl.w === 4 * G2.RW + 2 && s.lvl.h === 4 * G2.RH + 2))) sized++;
+			if (s.lvl.feature === want.feature && J(s.lvl.torches || []) === J(want.torches) && (rev === 11 || !want.feature)) felt++;
 			if (n === 4 && s.lvl.exit2 && s.lvl.exit2.x === want.exit2.x && s.lvl.exit2.y === want.exit2.y) branch++;
 			through(s, s.lvl.exit);
 		}
 		const area = E.whereIs(s).area;
 		if (s.level === 5 && gridsOf(s) === levelGrids(G1.makeLevel(seed, 5, area)) && s.lvl.w === G1.LEVEL_W) below++;
 	}
-	A(ok === 20, `a run on rules 10: each of the Rootworks' 4 levels is gen2's, built for its place in the area (${ok}/20)`);
-	A(sized === 20, 'its levels are 4 x 4 rooms of 10 x 8 (42 x 34 tiles)');
-	A(branch === 5, 'the Rootworks\' last level has its second way down (the branch), where gen2 put it');
-	A(below === 5, 'the area below is built as before (gen.js, 50 x 38)');
+	A(ok === 40, `a run on rules 10 or 11: each of the Rootworks' 4 levels is gen2's on that run's rules, built for its place in the area (${ok}/40)`);
+	A(sized === 40, 'rules 10: 4 x 4 rooms of 10 x 8 (42 x 34 tiles); rules 11: the size gen2 gave (an echoing level is bigger)');
+	A(felt === 40, "the level's feeling and its torches are gen2's (none on rules 10)");
+	A(branch === 10, 'the Rootworks\' last level has its second way down (the branch), where gen2 put it');
+	A(below === 10, 'the area below is built as before (gen.js, 50 x 38)');
 }
 
 // ---------- rules 9 and older: the levels they always had
@@ -71,9 +73,19 @@ A(E.RULES_REV === 10 && E.GEN2_REV === 10 && RP.REPLAY_FORMAT === 10, 'rules 10:
 {
 	const tape = new Tape(); for (let i = 0; i < 40; i++) tape.push(i % 3);
 	const now = RP.unpack(RP.pack(9, tape, E.RULES_REV)), then = RP.unpack(RP.pack(9, tape, 9)), newer = RP.unpack(RP.pack(9, tape, E.RULES_REV + 1));
-	A(now && now.rev === 10 && then && then.rev === 9 && newer === null, 'a replay says which rules it was played on (10, or 9 for an older one); one from newer rules is refused');
+	A(now && now.rev === E.RULES_REV && then && then.rev === 9 && newer === null, "a replay says which rules it was played on (today's, or 9 for an older one); one from newer rules is refused");
 	const t = E.newRun(31, E.RULES_REV, { start: 2, branch: 'forge' }), old = E.newRun(31, 9, { start: 2, branch: 'forge' });
 	A(t.level === 5 && gridsOf(t) === gridsOf(old) && gridsOf(t) === levelGrids(G1.makeLevel(31, 5, 'forge')), 'a tunnel run starts below the Rootworks on the level it always had');
+}
+
+// ---------- rules 11: a pitch-dark level in the engine: its torches, kept by a snapshot
+{
+	let found = null;
+	for (let seed = 1; seed < 300 && !found; seed++) for (let n = 2; n <= 4 && !found; n++) { const lv = G2.makeLevel2(seed, n, 'roots', { areaLevel: n, areaLevels: 4 }); if (lv.feeling === 'dark') found = [seed, n]; }
+	const s = E.newRun(found[0]);
+	while (s.level < found[1]) through(s, s.lvl.exit);
+	const back = E.restore(JSON.parse(JSON.stringify(E.snapshot(s))));
+	A(s.lvl.feature === 'pitch dark' && s.lvl.torches.length >= 3 && J(back.lvl.torches) === J(s.lvl.torches) && back.lvl.feature === 'pitch dark', `a pitch-dark level (seed ${found[0]}, level ${found[1]}): the engine has its ${s.lvl.torches.length} torches, and a snapshot keeps them`);
 }
 
 A.done();
