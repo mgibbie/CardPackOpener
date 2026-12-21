@@ -4,6 +4,40 @@
 export default String.raw`
 \-size 4 4
 
+// ---- chance lines: 1 in N, one value for each of the area's 4 levels (the last repeats); 0 never
+// special rooms (once a level at most)
+\%shop 0 1/3 1/2 1/2
+\%altar 1/6 1/4 1/2 1/4
+\%vault 1/8 1/6
+// the back layer: a room behind a room; two side by side joined
+\%back_room 1/5
+\%interconnect 1/5
+// traps, a roll for each tile that could hold one
+\%spikes 1/70 1/40 1/30
+\%arrow_trap 1/200 1/80 1/60
+\%crumble 1/30
+\%vine 1/28
+// what lies about, a roll for each reachable floor tile
+\%pot 1/12
+\%rock 1/14
+\%skull 1/28
+\%gold 1/18
+\%hung_pot 1/3
+\%vein 1/30
+// the level's one-offs
+\%chest 1/2
+\%key 1/3
+\%pal 1/1
+// what lives here
+\+rat 1/22 1/18
+\+maw 1/150 1/50
+\+wing 1/40 1/20 1/15
+\+spider 1/60 1/25 1/20
+// caps
+\-max_spikes 2 4 5 5
+\-max_rat 4
+\-max_wing 5
+
 // ---- path: through, left to right
 \.path
 \!flip
@@ -420,5 +454,171 @@ export default String.raw`
 ...55555..
 ..........
 ..........
+##########
+
+// a side room with a room behind it (dual: the front room, a space, the back room; D the door, the same place in both)
+\.side
+\!dual
+\!flip
+########## ##########
+#........# ##########
+#..====..# ###....###
+#........# ##..tt..##
+.......... ##.====.##
+.......... ##......##
+....D..... ##..D...##
+########## ##########
+
+\.side
+\!dual
+##2####2## ##########
+#........# ##########
+#........# ##########
+#..####..# ###v..v###
+.......... ##......##
+.......... ##......##
+.......D.. ##t....D##
+########## ##########
+
+// ---- special rooms (in the place of side rooms, by the chance lines above)
+// the shop: open on its right (the generator turns it to face the path); K the keeper, G its goods on the keeper's row
+\.shop
+##########
+##########
+##########
+####......
+#.........
+#.........
+#K..G.G.G.
+##########
+
+\.shop
+##########
+##########
+#########.
+###.......
+#..==.....
+#.........
+#.K.G.G...
+##########
+
+// the altar: open on both sides, A where it stands
+\.altar
+##########
+##########
+#........#
+#..=..=..#
+..........
+..........
+....A.....
+##########
+
+\.altar
+\!flip
+##########
+#........#
+#........#
+#...##...#
+..........
+..........
+......A...
+##########
+
+// the vault: shut; bombs open it. V its hoard
+\.vault
+##########
+##########
+##########
+###....###
+###VVVV###
+##########
+##########
+##########
+
+\.vault
+\!flip
+##########
+##########
+##########
+##########
+##.V.V..##
+##########
+##########
+##########
+
+// ---- back rooms (room2_<the door's kind>): D the door, on rock, where the front room's floor is
+\.room2_nook
+\!flip
+##########
+##########
+##########
+##########
+##########
+###....###
+###.D..###
+##########
+
+\.room2_den
+\!flip
+##########
+##########
+##########
+##.....###
+##.===..##
+##......##
+##..D...##
+##########
+
+\.room2_nest
+\!flip
+##########
+##########
+##########
+##v..v..##
+##......##
+##......##
+#..#..D..#
+##########
+
+\.room2_cell
+\!flip
+##########
+##########
+##########
+##########
+##########
+####..####
+####D.####
+##########
+
+\.room2_vault
+\!flip
+##########
+##########
+##########
+##tt..tt##
+##=#..#=##
+##......##
+##..D...##
+##########
+
+\.room2_den
+##########
+##########
+##########
+#........#
+#........#
+#........#
+#.D......#
+##########
+
+\.room2_nook
+##########
+##########
+##########
+##########
+##########
+#........#
+#......D.#
 ##########
 `;
