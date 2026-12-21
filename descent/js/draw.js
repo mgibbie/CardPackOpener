@@ -429,10 +429,10 @@ export function makeRenderer(canvas) {
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
 			for (const th of s.things) if (th.layer === s.layer && th.held !== 1) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
 			// (a team, team.js: the others on this layer, behind you)
-			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) { ctx.globalAlpha = m.p.inv > 0 && Math.floor(time / 70) % 2 ? 0.35 : 1; drawPlayer(ctx, m.p, k, camX, camY, time, m.char); }
+			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) { ctx.globalAlpha = m.p.inv > 0 && Math.floor(time / 70) % 2 ? 0.35 : 1; drawPlayer(ctx, m.p, k, camX, camY, time, m.char, thrownBy(s, m.p)); }
 			ctx.globalAlpha = 1;
 			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
-			drawPlayer(ctx, p, k, camX, camY, time, s.char);
+			drawPlayer(ctx, p, k, camX, camY, time, s.char, thrownBy(s, p));
 			ctx.globalAlpha = 1;
 			for (const th of s.things) if (th.layer === s.layer && th.held === 1) drawThing(ctx, th, k, camX, camY, time);
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
@@ -563,7 +563,15 @@ function limb(ctx, ax, ay, cx2, cy2, bend, width, color) {
 	ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(kx, ky); ctx.lineTo(cx2, cy2); ctx.stroke();
 }
 /** The pose: where each joint is, in the body's own frame (x forward along the facing, y up from the feet, in px). */
-export function poseOf(p, time) {
+/** (stage B: the throw is drawn from what was thrown: a thing that left these hands a few ticks ago, still near them.
+ * The game keeps no "throwing" on the adventurer, and drawing must not add any.) -1: no throw */
+const THROW_TICKS = 10;
+export function thrownBy(s, p) {
+	let best = -1;
+	for (const th of s.things) if ((th.why === 'that you threw' || (th.k === 'bomb' && th.why === 'that you threw')) && th.age < THROW_TICKS && Math.abs(th.x - p.x) < 40 * 256 && Math.abs(th.y - p.y) < 30 * 256 && (best < 0 || th.age < best)) best = th.age;
+	return best;
+}
+export function poseOf(p, time, thrown = -1) {
 	const mode = p.mode, swim = !!p.swim, spd = Math.abs(p.vx || 0), moving = spd > 20;
 	const stride = p.run || spd > 300 ? 4.6 : 3.2, ph = (p.x / 256) / (stride * 0.9);   // (a step for each stride walked)
 	const breathe = Math.sin(time / 520) * 0.4;
@@ -587,6 +595,11 @@ export function poseOf(p, time) {
 		P.hip = [0, 9 + Math.abs(Math.cos(ph)) * 0.6];
 	}
 	if (p.hold && mode !== 'climb' && mode !== 'hang') P.hands = [[4, 15], [6, 15]];   // (carrying: both hands out in front)
+	// THE THROW: the near arm flung out ahead and up, coming back down as the thing flies; the body follows through
+	if (thrown >= 0 && !p.hold && !(p.swing > 0) && mode !== 'climb' && mode !== 'hang') {
+		const a = thrown / THROW_TICKS, ang = (35 - a * 45) * Math.PI / 180;
+		P.hands = [[-4, 12], [Math.cos(ang) * 8, 15 + Math.sin(ang) * 8]]; P.armBend = 0.2; P.lean = Math.max(P.lean, 1.6 * (1 - a)); P.throwing = 1;
+	}
 	// THE SWING (or a throw): the near arm sweeps from up behind the head down to the front, the body leaning into it
 	if (p.swing > 0) {
 		const a = 1 - p.swing / P_SWING(), ang = (125 - a * 165) * Math.PI / 180;
@@ -594,7 +607,7 @@ export function poseOf(p, time) {
 	}
 	return P;
 }
-function drawPlayer(ctx, p, k, camX, camY, time, who) {
+function drawPlayer(ctx, p, k, camX, camY, time, who, thrown = -1) {
 	const L = CHAR_LOOKS[who] || CHAR_LOOKS[0];
 	const flat = p.mode === 'stun', crawl = p.mode === 'crawl' || flat, h = height(p) / 256, w = M.W / 256;
 	let x = p.x / 256, y = p.y / 256;
@@ -623,7 +636,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who) {
 		ctx.fillStyle = '#6e5433'; poly(ctx, [...B(10, 1), ...B(12, 3), ...B(14, 1), ...B(12, -1)]);
 		return;
 	}
-	const P = poseOf(p, time), lw = 2.2 * k;
+	const P = poseOf(p, time, thrown), lw = 2.2 * k;
 	const [hx, hy] = B(P.hip[0] + P.lean * 0.3, P.hip[1]), [nx, ny] = B(P.neck[0] + P.lean, P.neck[1]);
 	// the far leg and arm first (darker), then the cloak, then the near ones
 	const leg = (i, col) => { const [fx, fy] = B(P.feet[i][0], P.feet[i][1]); limb(ctx, hx + (i ? 1 : -1) * k * f, hy, fx, fy, -P.legBend * k * f, lw, col); ctx.fillStyle = RIG.foot; ctx.fillRect(fx - (f > 0 ? 0.5 : 2.5) * k, fy - k, 3 * k, 1.6 * k); };
@@ -640,7 +653,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who) {
 	ctx.fillStyle = L.eye; { const [ex, ey] = B(hx0 + 1.3, P.head[1] - 4.2); ctx.fillRect(ex - k / 2, ey - k / 2, k * 1.4, k * 1.4); }
 	// the blade: in the near hand, or slung over the back while climbing or hanging
 	ctx.strokeStyle = PAL.blade; ctx.lineWidth = Math.max(1, k); ctx.beginPath();
-	if (p.mode === 'hang' || p.mode === 'mantle' || p.mode === 'climb' || p.hold) { const [bx, by] = B(-3, 18), [ex2, ey2] = B(-7, 7); ctx.moveTo(bx, by); ctx.lineTo(ex2, ey2); }
+	if (p.mode === 'hang' || p.mode === 'mantle' || p.mode === 'climb' || p.hold || P.throwing) { const [bx, by] = B(-3, 18), [ex2, ey2] = B(-7, 7); ctx.moveTo(bx, by); ctx.lineTo(ex2, ey2); }
 	else if (P.swingAng !== undefined) { const [wx, wy] = B(P.hands[1][0], P.hands[1][1]); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.cos(P.swingAng) * 8 * k * f, wy - Math.sin(P.swingAng) * 8 * k); }   // (the blade along the arm's arc)
 	else { const [wx, wy] = B(P.hands[1][0], P.hands[1][1]); ctx.moveTo(wx, wy); ctx.lineTo(wx + 3 * k * f, wy - 6 * k); }
 	ctx.stroke();
@@ -713,6 +726,7 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 0.6), Y(h / 2 - 2 + bob), u * 1.2, u * 1.2);
 	} else if (th.k === 'wisp') {
 		const pulse = 0.55 + 0.25 * Math.sin(time / 160 + th.id), away = th.cool > 0;
+		for (let i = 3; i >= 1; i--) { const sway = Math.sin(time / 130 + th.id + i) * 1.5; ctx.globalAlpha = (away ? 0.12 : 0.28) / i; ctx.fillStyle = '#b48cff'; const r = 3 - i * 0.6; poly(ctx, [X(w / 2 - th.face * i * 2.2 + sway - r), Y(h / 2 + i * 1.6), X(w / 2 - th.face * i * 2.2 + sway), Y(h / 2 + i * 1.6 - r), X(w / 2 - th.face * i * 2.2 + sway + r), Y(h / 2 + i * 1.6), X(w / 2 - th.face * i * 2.2 + sway), Y(h / 2 + i * 1.6 + r)]); }   // (stage B: a trail of fading puffs)
 		ctx.globalAlpha = away ? 0.3 : pulse; ctx.fillStyle = '#b48cff'; poly(ctx, [X(w / 2), Y(-2), X(w + 1), Y(h / 2), X(w / 2 + 2), Y(h + 2), X(w / 2), Y(h - 1), X(w / 2 - 2), Y(h + 2), X(-1), Y(h / 2)]);
 		ctx.globalAlpha = away ? 0.5 : 1; ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 2.5 + th.face), Y(3.5), u * 1.4, u * 1.4); ctx.fillRect(X(w / 2 + 1 + th.face), Y(3.5), u * 1.4, u * 1.4);
 		ctx.globalAlpha = 1;
@@ -731,28 +745,42 @@ function drawThing(ctx, th, k, camX, camY, time) {
 	} else if (th.k === 'armour') {
 		const f = th.face, cx = w / 2, awake = th.st !== 0 && !th.dead, rising = awake && th.ax > 0, bob = awake && !rising ? Math.round(Math.sin(time / 120)) : 0;
 		const steel = th.dead ? PAL.stoneDark : awake ? '#8d949c' : '#5b5f66', dark = th.dead ? '#20242a' : awake ? '#555b63' : '#3a3d43';
-		ctx.fillStyle = dark; poly(ctx, [X(cx - 5), Y(h), X(cx - 6), Y(8), X(cx - 4), Y(5), X(cx + 4), Y(5), X(cx + 6), Y(8), X(cx + 5), Y(h)]);   // body and legs
+		const march = awake && !rising && Math.abs(th.vx || 0) > 20 ? Math.sin((th.x / 256) / 2.2) * 2 : 0;   // (stage B: its legs step with the ground it covers)
+		ctx.fillStyle = dark; poly(ctx, [X(cx - 5), Y(15), X(cx - 6), Y(8), X(cx - 4), Y(5), X(cx + 4), Y(5), X(cx + 6), Y(8), X(cx + 5), Y(15)]);   // the body
+		poly(ctx, [X(cx - 4.5), Y(15), X(cx - 0.8), Y(15), X(cx - 1.2 + march), Y(h), X(cx - 5 + march), Y(h)]); poly(ctx, [X(cx + 0.8), Y(15), X(cx + 4.5), Y(15), X(cx + 5 - march), Y(h), X(cx + 1.2 - march), Y(h)]);   // and its 2 legs
 		ctx.fillStyle = steel; poly(ctx, [X(cx - 4), Y(13), X(cx - 5), Y(7), X(cx), Y(5), X(cx + 5), Y(7), X(cx + 4), Y(13), X(cx), Y(15)]);   // breastplate
-		ctx.fillStyle = dark; ctx.fillRect(X(cx - 0.5), Y(15), u, (h - 15) * u);
 		ctx.fillStyle = steel; poly(ctx, [X(cx - 3), Y(5 + bob), X(cx - 3), Y(1 + bob), X(cx), Y(-1 + bob), X(cx + 3), Y(1 + bob), X(cx + 3), Y(5 + bob)]);   // helm
 		ctx.fillStyle = '#e8c14a'; ctx.fillRect(X(cx - 4), Y(7), 8 * u, u);
 		if (awake) { ctx.fillStyle = th.stun > 0 ? PAL.spark : rising && Math.floor(time / 80) % 2 ? PAL.fireHot : PAL.danger; ctx.fillRect(X(cx - 2 + f), Y(2 + bob), 4 * u, 1.3 * u); }   // its visor lights
 		else if (!th.dead) { ctx.fillStyle = '#15181c'; ctx.fillRect(X(cx - 2), Y(2), 4 * u, 1.3 * u); }
-		ctx.fillStyle = steel; poly(ctx, [X(cx + f * 6), Y(h - 2), X(cx + f * 7), Y(awake ? 3 : 6), X(cx + f * 8), Y(h - 2)]);   // its blade, point up
+		const lift = rising ? 4 : 0;   // (rising to strike: the blade comes up)
+		ctx.fillStyle = steel; poly(ctx, [X(cx + f * 6), Y(h - 2 - lift), X(cx + f * 7), Y((awake ? 3 : 6) - lift * 1.5), X(cx + f * 8), Y(h - 2 - lift)]);   // its blade, point up
 	} else if (th.k === 'ember') {
 		const hop = th.vy !== 0, gl = Math.sin(time / 110 + th.id) > 0;
+		const sq = th.dead ? 1 : th.vy < -20 ? 1.18 : th.vy > 20 ? 1.05 : 0.9 + Math.abs(Math.sin(time / 150 + th.id)) * 0.08;   // (stage B: tall leaping, squat on the ground, pulsing as it waits)
+		ctx.save(); ctx.translate(X(w / 2), Y(h)); ctx.scale(1 / Math.sqrt(sq), sq); ctx.translate(-X(w / 2), -Y(h));
+		if (!th.dead) { const lick = Math.sin(time / 70 + th.id * 2); ctx.fillStyle = PAL.fire; poly(ctx, [X(w / 2 - 1.5), Y(1), X(w / 2 + lick), Y(-3.5 - Math.abs(lick)), X(w / 2 + 1.5), Y(1)]); }
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#a8320f'; poly(ctx, [X(w / 2), Y(hop ? -2 : 0), X(w), Y(h / 2), X(w - 1), Y(h), X(1), Y(h), X(0), Y(h / 2)]);
 		if (!th.dead) { ctx.fillStyle = gl ? PAL.fireHot : PAL.fire; poly(ctx, [X(w / 2), Y(2), X(w - 2), Y(h - 1), X(2), Y(h - 1)]); ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 + th.face) - u / 2, Y(4), u * 1.3, u * 1.3); }
-	} else if (th.k === 'eel') {
-		const f = th.face, wave = Math.sin(time / 90 + th.id) * 1.5;
-		ctx.fillStyle = th.dead ? PAL.stoneDark : '#1f6f86'; poly(ctx, [X(f > 0 ? 0 : w), Y(3 + wave), X(w / 2), Y(0.5 - wave), X(f > 0 ? w : 0), Y(2), X(f > 0 ? w : 0), Y(4.5), X(w / 2), Y(h + wave), X(f > 0 ? 2 : w - 2), Y(4 + wave)]);
-		ctx.fillStyle = th.dead ? PAL.stone : '#7fe3f5'; poly(ctx, [X(w / 2), Y(1.5 - wave), X(f > 0 ? w : 0), Y(2.5), X(w / 2), Y(3.5)]);
-		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(f > 0 ? w - 3 : 2) - u / 2, Y(2), u * 1.2, u * 1.2); }
+		ctx.restore();
+	} else if (th.k === 'eel') {   // (stage B: a ripple runs down its body from the head to the tail; dead, it lies still)
+		const f = th.face, dead = th.dead, n = 7, head = f > 0 ? w - 1 : 1, tail = f > 0 ? 0 : w;
+		const pt = (i) => { const t = i / (n - 1), x = head + (tail - head) * t, y = h / 2 + (dead ? 0 : Math.sin(time / 80 + th.id - t * 5) * 1.6 * t); return [X(x), Y(y)]; };
+		ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		for (const [col, wd] of [[dead ? PAL.stoneDark : '#1f6f86', 4.2], [dead ? PAL.stone : '#7fe3f5', 1.6]]) {
+			ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, wd * u); ctx.beginPath();
+			for (let i = 0; i < n; i++) { const [px, py] = pt(i); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke();
+		}
+		{ const [tx, ty] = pt(n - 1), fl = dead ? 0 : Math.sin(time / 60 + th.id) * 1.5; ctx.fillStyle = dead ? PAL.stoneDark : '#1f6f86'; poly(ctx, [tx, ty, tx - f * 2.5 * u, ty - (1.8 + fl) * u, tx - f * 2.5 * u, ty + (1.8 - fl) * u]); }   // its tail fin
+		if (!dead) { const [hx, hy] = pt(0); ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(hx - f * 1.2 * u - u / 2, hy - 1.4 * u, u * 1.2, u * 1.2); }
 	} else if (th.k === 'grasp') {
 		const hold = th.st === 2, reach = hold ? 9 : 3 + Math.sin(time / 300 + th.id) * 1.5;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#243a44'; poly(ctx, [X(0), Y(h), X(2), Y(3), X(w - 2), Y(3), X(w), Y(h)]);
 		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#4fc3d9'; ctx.lineWidth = Math.max(1, u * 1.3);
-		ctx.beginPath(); for (const fx0 of [2, 6, 10]) { ctx.moveTo(X(fx0), Y(3)); ctx.lineTo(X(fx0 + (fx0 - 6) * 0.3), Y(3 - reach)); } ctx.stroke();
+		// (stage B: each finger has a knuckle; they flex one after another as it waits, and close as it holds)
+		ctx.lineCap = 'round'; ctx.beginPath();
+		[2, 6, 10].forEach((fx0, i) => { const fl = th.dead ? 0 : hold ? 2.5 : Math.sin(time / 180 + th.id + i * 1.3) * 1.4, sp = (fx0 - 6) * 0.3; ctx.moveTo(X(fx0), Y(3)); ctx.lineTo(X(fx0 + sp), Y(3 - reach * 0.55)); ctx.lineTo(X(fx0 + sp * 1.4 - (hold ? sp * 2 : 0) + fl * 0.5), Y(3 - reach + Math.abs(fl) * 0.4)); });
+		ctx.stroke();
 		if (!th.dead) { ctx.fillStyle = hold ? PAL.danger : PAL.fireHot; ctx.fillRect(X(w / 2) - u, Y(5), u * 2, u * 1.6); }
 	} else if (th.k === 'gearmaw') {
 		const f = th.face, open = th.st === 3, warn = th.st === 1, flash = th.tp > 0, jx = warn ? Math.sin(time / 14) * 1.5 : 0;
