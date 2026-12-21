@@ -7,20 +7,33 @@
 //      end: that room holds the exit. (A move back onto the path goes on the way it was going.)
 //   3. EACH ROOM'S KIND from where the path goes through it: side (off the path), path, path_drop (it goes on down),
 //      path_land (it came from above), path_drop_land, entrance / entrance_drop (the first), exit / exit_land (the last)
-//   4. a TEMPLATE of that kind from the area's files (descent/levels/), by its flags: flip (may be mirrored), onlyflip
-//      (always mirrored), rare (about 1 in 20), hard (only the area's last 2 levels)
-//   5. CHUNKS: a 5 x 3 block of 5 in a template is a chunk_ground, of 6 a chunk_air, of 8 a chunk_door (it holds the
+//   4. SPECIAL ROOMS take the place of side rooms, each by its chance line (\%shop, \%altar, \%vault: one value for each
+//      of the area's levels): the shop beside the path, turned to open onto it; the altar beside the path; the vault
+//      anywhere off it, shut (bombs open it)
+//   5. a TEMPLATE of that kind from the area's files (descent/levels/), by its flags: flip (may be mirrored), onlyflip
+//      (always mirrored), rare (about 1 in 20), hard (only the area's last 2 levels), dual (a front room and the back room
+//      behind it, joined by a door at their D)
+//   6. CHUNKS: a 5 x 3 block of 5 in a template is a chunk_ground, of 6 a chunk_air, of 8 a chunk_door (it holds the
 //      entrance or exit, at its E); each may be mirrored
-//   6. TILE CODES: the built-in ones (below), and the files' \? codes with their chances
-//   7. THE GUARANTEE: the exit can be reached from the entrance with no bombs and no rope (gen.js reach(), a careful model
-//      of the controller); a level that fails is thrown away and built again from the next sub-seed
-// Pure and deterministic: a seed, a level number and an area always give the same level. Not yet the game's: the engine
-// still builds levels with gen.js (stage A's next part brings traps, creatures, treasure, the back layer and a rules rev).
+//   7. TILE CODES: the built-in ones (below), and the files' \? codes with their chances
+//   8. TRAPS by chance lines, a roll for each tile that could hold one (\%spikes, \%arrow_trap, \%crumble), each up to
+//      its \-max_; then vines from roofs
+//   9. THE GUARANTEE: the exit can be reached from the entrance with no bombs and no rope (gen.js reach(), a careful model
+//      of the controller), and so can the shop and the altar; a level that fails is thrown away and built again from the
+//      next sub-seed
+//  10. THE BACK LAYER: behind a room, now and then (\%back_room), a room2_ template whose door (D) stands on the front
+//      room's floor where it can be reached; two side by side may be joined by a tunnel (\%interconnect)
+//  11. PROCEDURAL SPAWNS, a roll for each tile that could hold one: on reachable floor what lies about (\%pot, \%rock,
+//      \%skull, \%gold) and what lives there (\+rat, \+maw); under roofs \+wing and \+spider; pots hung from vines; then
+//      the level's one-offs (\%chest, \%key and its lockbox, \%pal, the strider once a run), treasure at the templates'
+//      t marks, the vault's hoard, gold veins in rock faces (\%vein); and the branch's second way down
+// Pure and deterministic: a seed, a level number and an area always give the same level, in the shape gen.js makeLevel
+// gives (engine.js load()). Not yet the game's: the engine still builds levels with gen.js until a rules rev turns this on.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, CRUMBLE, GOLD } from './tiles.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, isSolid, isLedge } from './tiles.js';
 import { reach } from './gen.js';
-import { parse, setting } from './lvl.js';
+import { parse, setting, chanceAt } from './lvl.js';
 import GENERIC from '../levels/generic.js';
 import ROOTS from '../levels/roots.js';
 
@@ -28,9 +41,20 @@ export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
 export const CHUNK_W = 5, CHUNK_H = 3;
 export const KINDS = Object.freeze(['side', 'path', 'path_drop', 'path_land', 'path_drop_land', 'entrance', 'entrance_drop', 'exit', 'exit_land']);
 export const CHUNKS = Object.freeze({ 5: 'chunk_ground', 6: 'chunk_air', 8: 'chunk_door' });
+/** Rooms put in the place of side rooms by the rules: the shop (open on its right; turned to face the path), the altar
+ *  (open on both sides), the vault (shut). */
+export const SPECIAL = Object.freeze(['shop', 'altar', 'vault']);
+/** The back layer's rooms are the templates named room2_<kind> (the kind is the door's: nook, den, nest, cell, ...). */
+export const BACK = 'room2_';
 /** The built-in tile codes. (A file's \? codes add to them; a file may not redefine these.) */
-export const BUILTIN = Object.freeze({ '#': 'rock', '.': 'empty', H: 'ladder', v: 'vine', '=': 'platform', w: 'water', m: 'magma', '^': 'spikes', c: 'crumble', g: 'gold', E: 'empty' });
+export const BUILTIN = Object.freeze({ '#': 'rock', '.': 'empty', H: 'ladder', v: 'vine', '=': 'platform', w: 'water', m: 'magma', '^': 'spikes', c: 'crumble', g: 'gold', E: 'empty',
+	// marks (empty tiles that say what stands there): D a layer door, K the shop's keeper, G a shop's good, A the altar, V a vault's hoard
+	D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty' });
 const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER };
+/** What the shop sells, and for how much (gen.js's goods and prices, the same each level deeper). */
+export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 });
+/** Caps when an area's file names none (\-max_<name> n). */
+const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8 };
 
 /** Each area's template set: the generic file under its own. */
 const FILES = { roots: ROOTS };
@@ -44,16 +68,20 @@ export function setOf(area) {
 	}
 	return SETS[area];
 }
-/** Every problem with a set (empty when it is sound): sizes, unknown codes, chunk blocks, a door in every entrance / exit. */
+const count = (rows, c) => rows.join('').split(c).length - 1;
+const find = (rows, c) => { for (let y = 0; y < rows.length; y++) { const x = rows[y].indexOf(c); if (x >= 0) return { x, y }; } return null; };
+/** Every problem with a set (empty when it is sound): sizes, unknown codes, chunk blocks, a door in every entrance / exit,
+ *  the special rooms' marks, the back rooms' doors. */
 export function checkSet(set) {
-	const out = [], known = (c) => BUILTIN[c] || set.codes[c] || CHUNKS[c] || c === 'E';
+	const out = [], known = (c) => BUILTIN[c] || set.codes[c] || CHUNKS[c];
 	for (const [c] of Object.entries(set.codes)) if (BUILTIN[c] || CHUNKS[c]) out.push(`code ${c} is built in`);
-	for (const k of [...KINDS, ...Object.values(CHUNKS)]) if (!(set.templates[k] || []).some((t) => !t.flags.includes('hard') && !t.flags.includes('rare'))) out.push(`no plain ${k} template`);
+	for (const k of [...KINDS, ...Object.values(CHUNKS), ...SPECIAL]) if (!(set.templates[k] || []).some((t) => !t.flags.includes('hard') && !t.flags.includes('rare'))) out.push(`no plain ${k} template`);
+	if (!Object.keys(set.templates).some((k) => k.startsWith(BACK))) out.push(`no ${BACK} (back room) templates`);
 	for (const [name, list] of Object.entries(set.templates)) list.forEach((t, i) => {
 		const chunk = Object.values(CHUNKS).includes(name), w = chunk ? CHUNK_W : RW, h = chunk ? CHUNK_H : RH;
 		const at = `${name} #${i + 1}`;
 		if (t.rows.length !== h || t.rows.some((r) => r.length !== w)) { out.push(`${at}: not ${w} x ${h}`); return; }
-		for (const r of t.rows) for (const c of r) if (!known(c)) out.push(`${at}: unknown code "${c}"`);
+		for (const r of [...t.rows, ...(t.back || [])]) for (const c of r) if (!known(c)) out.push(`${at}: unknown code "${c}"`);
 		if (!chunk) {
 			for (const [c] of Object.entries(CHUNKS)) {   // each chunk mark is whole 5 x 3 blocks
 				const cells = []; t.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === c) cells.push([x, y]); }));
@@ -63,10 +91,28 @@ export function checkSet(set) {
 					for (let dy = 0; dy < CHUNK_H; dy++) for (let dx = 0; dx < CHUNK_W; dx++) { if ((t.rows[y + dy] || '')[x + dx] !== c) { out.push(`${at}: a ${c} block is not ${CHUNK_W} x ${CHUNK_H} at ${x},${y}`); return; } covered.add((x + dx) + ',' + (y + dy)); }
 				}
 			}
-			const doors = t.rows.join('').split('8').length - 1;
+			const doors = count(t.rows, '8');
 			if (/^(entrance|exit)/.test(name) && doors !== CHUNK_W * CHUNK_H) out.push(`${at}: an entrance or exit holds one door chunk (a 5 x 3 block of 8)`);
 			if (!/^(entrance|exit)/.test(name) && doors) out.push(`${at}: only an entrance or exit holds a door chunk`);
-		} else if (name === 'chunk_door' && t.rows.join('').split('E').length !== 2) out.push(`${at}: a door chunk has one E (where the door stands)`);
+		} else if (name === 'chunk_door' && count(t.rows, 'E') !== 1) out.push(`${at}: a door chunk has one E (where the door stands)`);
+		if (!chunk && count(t.rows, 'E')) out.push(`${at}: an E belongs in a door chunk`);
+		if (name === 'altar' && count(t.rows, 'A') !== 1) out.push(`${at}: an altar room has one A (where the altar stands)`);
+		if (name === 'shop' && (count(t.rows, 'K') !== 1 || count(t.rows, 'G') < 2)) out.push(`${at}: a shop has one keeper (K) and two or more goods (G)`);
+		if (name === 'shop') { const k = find(t.rows, 'K'); if (k && t.rows.some((r, y) => y !== k.y && r.includes('G'))) out.push(`${at}: a shop's goods stand on its keeper's row`); }
+		if (name === 'vault' && !count(t.rows, 'V')) out.push(`${at}: a vault holds a hoard (V)`);
+		// doors to the back: a back room has one D on rock; a dual template has its D at the same place front and back
+		const back = name.startsWith(BACK) ? t.rows : t.back;
+		if (name.startsWith(BACK) && t.flags.includes('dual')) out.push(`${at}: a back room is not dual`);
+		if (back) {
+			const d = find(back, 'D');
+			if (count(back, 'D') !== 1 || !d) out.push(`${at}: a back room has one door (D)`);
+			else {
+				if (d.y === RH - 1 || back[d.y + 1][d.x] !== '#') out.push(`${at}: a back room's door stands on rock`);
+				if (d.y === 0 || back[d.y - 1][d.x] === '#') out.push(`${at}: a back room's door has head room`);
+				if (t.back && (count(t.rows, 'D') !== 1 || t.rows[d.y][d.x] !== 'D')) out.push(`${at}: a dual template's front and back doors are at the same place`);
+			}
+			for (const c of Object.keys(CHUNKS)) if (back.some((r) => r.includes(c))) out.push(`${at}: no chunks in a back room`);
+		} else if (count(t.rows, 'D')) out.push(`${at}: a D (a door to the back) belongs in a dual template`);
 		edgeProblems(name, t.rows).forEach((p) => out.push(`${at}: ${p}`));
 	});
 	return out;
@@ -74,10 +120,11 @@ export function checkSet(set) {
 /** A room template's edges: the openings its kind promises (a gap 2 tall on each side; a gap 2 wide in the floor / roof). */
 export function edgeProblems(name, rows) {
 	const out = [];
-	if (Object.values(CHUNKS).includes(name) || name === 'side') return out;
+	if (Object.values(CHUNKS).includes(name) || name === 'side' || name === 'vault' || name.startsWith(BACK)) return out;
 	const solid = (c) => c === '#' || c === 'g';   // (codes may be either: only certain rock closes a way)
 	const sideGap = (x) => { for (let y = 0; y < RH - 1; y++) if (!solid(rows[y][x]) && !solid(rows[y + 1][x])) return true; return false; };
 	const rowGap = (y) => { for (let x = 0; x < RW - 1; x++) if (!solid(rows[y][x]) && !solid(rows[y][x + 1])) return true; return false; };
+	if (name === 'shop') { if (!sideGap(RW - 1)) out.push('a shop with no way in on its right'); return out; }
 	if (!sideGap(0)) out.push('no way out on the left');
 	if (!sideGap(RW - 1)) out.push('no way out on the right');
 	if (/drop/.test(name) && !rowGap(RH - 1)) out.push('a drop with no way down through its floor');
@@ -125,6 +172,22 @@ export function kindsOf(path, cols, rows) {
 	}
 	return kinds;
 }
+/**
+ * SPECIAL ROOMS (the rule): which side rooms become the shop, the altar, the vault. -> [kind or null] for each room.
+ * k: the level's place in its area (1-based), for the chance lines.
+ */
+export function specialRooms(set, rng, kinds, cols, rows, k) {
+	const out = kinds.map(() => null), onPath = (c, r) => c >= 0 && c < cols && kinds[r * cols + c] !== 'side';
+	const free = (i) => kinds[i] === 'side' && !out[i];
+	const beside = (i) => { const c = i % cols, r = (i - c) / cols; return onPath(c - 1, r) || onPath(c + 1, r); };
+	const roll = (name) => { const n = chanceAt(set.chances, name, k); return n > 0 && rng.chance(1, n); };
+	for (const name of SPECIAL) {
+		if (!roll(name)) continue;
+		const pool = kinds.map((_, i) => i).filter((i) => free(i) && (name === 'vault' || beside(i)));
+		if (pool.length) out[rng.pick(pool)] = name;
+	}
+	return out;
+}
 
 /** A room's rows with its chunks laid in: -> { rows (codes), door: { x, y } | null } */
 function layChunks(set, rows, rng, hard) {
@@ -139,43 +202,233 @@ function layChunks(set, rows, rng, hard) {
 	}
 	return { rows: cells.map((r) => r.join('')), door };
 }
+/** Writes rows of codes into a grid at (x0, y0), rolling each code's chance. -> the marks met: [{ c, x, y }] */
+function stampRows(set, g, rows, x0, y0, rng, liquids) {
+	const marks = [];
+	for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
+		const ch = rows[y][x], code = BUILTIN[ch] ? { tile: BUILTIN[ch], pct: 100, alt: 'empty' } : set.codes[ch];
+		const tile = !code ? 'empty' : code.pct >= 100 || rng.int(100) < code.pct ? code.tile : code.alt;
+		g.set(x0 + x, y0 + y, TILE[tile]);
+		if (liquids && (tile === 'water' || tile === 'magma')) liquids.push({ x: x0 + x, y: y0 + y, k: tile === 'magma' ? 1 : 0 });
+		if (tile === 'treasure') marks.push({ c: 't', x: x0 + x, y: y0 + y });
+		else if ('DKGAV'.includes(ch)) marks.push({ c: ch, x: x0 + x, y: y0 + y });
+	}
+	return marks;
+}
+const bordered = (W, H, fill) => {
+	const g = new Grid(W, H, { fill, outside: BORDER });
+	for (let x = 0; x < W; x++) { g.set(x, 0, BORDER); g.set(x, H - 1, BORDER); }
+	for (let y = 0; y < H; y++) { g.set(0, y, BORDER); g.set(W - 1, y, BORDER); }
+	return g;
+};
 
 function build(seed, level, attempt, area, opts) {
-	const set = setOf(area), S = streams(seed), rng = S('gen2:' + level + ':' + attempt);
+	const set = setOf(area), S = streams(seed), rng = S('gen2:' + level + ':' + attempt), k = opts.areaLevel;
 	const [cols, rows] = setting(set, 'size', [4, 4]);
 	const W = cols * RW + 2, H = rows * RH + 2;
 	const hard = opts.areaLevel >= opts.areaLevels - 1;   // (the rule: hard templates only in an area's last 2 levels)
-	const front = new Grid(W, H, { fill: EMPTY, outside: BORDER });
-	for (let x = 0; x < W; x++) { front.set(x, 0, BORDER); front.set(x, H - 1, BORDER); }
-	for (let y = 0; y < H; y++) { front.set(0, y, BORDER); front.set(W - 1, y, BORDER); }
+	const chance = (name) => chanceAt(set.chances, name, k), creature = (name) => chanceAt(set.creatures, name, k);
+	const cap = (name) => { const v = setting(set, 'max_' + name, [MAX[name] || 0]); return v[Math.min(v.length, k) - 1]; };   // (like a chance line: one for each level, the last repeating)
+	const front = bordered(W, H, EMPTY), back = bordered(W, H, ROCK);
 	const path = walkPath(rng, cols, rows), kinds = kindsOf(path, cols, rows);
-	const rooms = [], liquids = [], marks = { treasure: [] };
+	const special = specialRooms(set, S('gen2-special:' + level + ':' + attempt), kinds, cols, rows, k);
+	const rooms = [], liquids = [], marks = [], doors = [];
+	const roomOf = (x, y) => rooms[Math.floor((y - 1) / RH) * cols + Math.floor((x - 1) / RW)];
 	let entrance = null, exit = null;
 	for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-		const kind = kinds[r * cols + c], { t, flip } = choose(set, kind, rng, hard);
+		const i = r * cols + c, kind = special[i] || kinds[i];
+		let { t, flip } = choose(set, kind, rng, hard);
+		if (kind === 'shop') flip = c + 1 >= cols || kinds[i + 1] === 'side';   // it opens on its right: turned, it opens onto the path on its left
 		const laid = layChunks(set, flip ? mirror(t.rows) : t.rows, rng, hard);
 		const x0 = 1 + c * RW, y0 = 1 + r * RH;
-		for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
-			const ch = laid.rows[y][x], code = BUILTIN[ch] ? { tile: BUILTIN[ch], pct: 100, alt: 'empty' } : set.codes[ch];
-			const tile = !code ? 'empty' : code.pct >= 100 || rng.int(100) < code.pct ? code.tile : code.alt;
-			front.set(x0 + x, y0 + y, TILE[tile]);
-			if (tile === 'water' || tile === 'magma') liquids.push({ x: x0 + x, y: y0 + y, k: tile === 'magma' ? 1 : 0 });
-			else if (tile === 'treasure') marks.treasure.push({ x: x0 + x, y: y0 + y });
+		for (const m of stampRows(set, front, laid.rows, x0, y0, rng, liquids)) marks.push({ ...m, layer: 0, room: i });
+		if (t.back) {   // a dual template: the room behind it too
+			for (const m of stampRows(set, back, flip ? mirror(t.back) : t.back, x0, y0, rng, null)) if (m.c === 'D') doors.push({ x: m.x, y: m.y, kind: 'den', room: i }); else marks.push({ ...m, layer: 1, room: i });
 		}
 		if (laid.door) { const d = { x: x0 + laid.door.x, y: y0 + laid.door.y }; if (/^entrance/.test(kind)) entrance = d; else if (/^exit/.test(kind)) exit = d; }
-		rooms.push({ c, r, kind, n: set.templates[kind].indexOf(t), flip, step: path.findIndex((q) => q.c === c && q.r === r) });
+		rooms.push({ c, r, kind, n: set.templates[kind].indexOf(t), flip, step: path.findIndex((q) => q.c === c && q.r === r), back: !!t.back });
 	}
 	if (!entrance || !exit) return null;
 	// the door stands on floor with head room (its chunk promises it; the codes around it may not)
 	for (const d of [entrance, exit]) { if (front.get(d.x, d.y - 1) !== EMPTY || (front.get(d.x, d.y + 1) !== ROCK && front.get(d.x, d.y + 1) !== BORDER)) return null; }
 	const hot = new Set(liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
-	if (!reach(front, entrance.x, entrance.y, hot).on(exit.x, exit.y)) return null;
-	return { gen: 2, w: W, h: H, cols, rows, front, entrance, exit, rooms, path, attempt, liquids, marks, area };
+	const far = (a, b, d) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) > d;
+	const kept = (x, y) => { const rm = roomOf(x, y); return !!rm && SPECIAL.includes(rm.kind); };   // (traps keep out of the special rooms)
+	const marked = new Set(marks.filter((m) => m.layer === 0).map((m) => m.x + ',' + m.y).concat(doors.map((d) => d.x + ',' + d.y)));
+
+	// ---- traps: a roll for each tile that could hold one, each kind up to its cap
+	const zrng = S('gen2-traps:' + level + ':' + attempt), traps = [], rolled = { spikes: [] };
+	const rollEach = (cells, n, max, put) => { if (!n) return; let got = 0; for (const c of zrng.shuffle(cells)) { if (got >= max) break; if (zrng.chance(1, n) && put(c)) got++; } };
+	{
+		const floorCells = [];
+		for (let y = 2; y < H - 1; y++) for (let x = 2; x < W - 2; x++) if (front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && far({ x, y }, entrance, 5) && far({ x, y }, exit, 1) && !kept(x, y) && !marked.has(x + ',' + y)) floorCells.push({ x, y });
+		rollEach(floorCells, chance('spikes'), cap('spikes'), (c) => { front.set(c.x, c.y, SPIKES); rolled.spikes.push(c); return true; });
+		const walls = [];
+		for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+			if (front.get(x, y) !== ROCK || kept(x, y)) continue;
+			for (const dir of [-1, 1]) {
+				let run = 0;
+				while (run < 6 && front.get(x + dir * (run + 1), y) === EMPTY && front.get(x + dir * (run + 1), y + 1) === ROCK) run++;
+				if (run >= 4 && far({ x, y }, entrance, 8)) walls.push({ x, y, dir });
+			}
+		}
+		rollEach(walls, chance('arrow_trap'), cap('arrow_trap'), (t) => { if (front.get(t.x, t.y) !== ROCK) return false; front.set(t.x, t.y, t.dir > 0 ? ARROW_R : ARROW_L); traps.push({ x: t.x, y: t.y, l: 0, dir: t.dir, armed: 1 }); return true; });
+		const thin = [];
+		for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) if (front.get(x, y) === ROCK && front.get(x, y - 1) === EMPTY && front.get(x, y - 2) === EMPTY && front.get(x, y + 1) === EMPTY && far({ x, y }, entrance, 4) && !kept(x, y)) thin.push({ x, y });
+		rollEach(thin, chance('crumble'), cap('crumble'), (c) => { front.set(c.x, c.y, CRUMBLE); return true; });
+		// vines: now and then, from a roof with room under it
+		const vine = chance('vine');
+		if (vine) for (let y = 2; y < H - 4; y++) for (let x = 2; x < W - 2; x++) {
+			if (front.get(x, y) !== EMPTY || front.get(x, y - 1) !== ROCK || kept(x, y) || marked.has(x + ',' + y) || !zrng.chance(1, vine)) continue;
+			let len = 0;
+			const door = (yy) => [entrance, exit].some((d) => d.x === x && (d.y === yy || d.y - 1 === yy));   // (not over a door: it keeps its head room)
+			while (len < 4 && front.get(x, y + len) === EMPTY && front.get(x, y + len + 1) === EMPTY && !marked.has(x + ',' + (y + len)) && !door(y + len)) len++;
+			if (len >= 2) { const n = zrng.range(2, len); for (let q = 0; q < n; q++) front.set(x, y + q, VINE); }
+		}
+	}
+
+	// ---- the guarantee: the exit, and the shop and the altar, can be reached without bombs or rope
+	const R = reach(front, entrance.x, entrance.y, hot);
+	if (!R.on(exit.x, exit.y)) return null;
+	for (const m of marks) if (m.layer === 0 && 'KGA'.includes(m.c) && !R.on(m.x, m.y)) return null;
+	for (let i = doors.length - 1; i >= 0; i--) {   // (a dual room's door must be reachable, and keep its distance like any other)
+		const d = doors[i];
+		if (!R.on(d.x, d.y) || front.get(d.x, d.y + 1) !== ROCK || !far(d, entrance, 3) || !far(d, exit, 3) || doors.some((o, j) => j < i && !far(o, d, 8))) doors.splice(i, 1);
+	}
+	const stand = (g, x, y) => g.get(x, y) === EMPTY && g.get(x, y - 1) === EMPTY && (isSolid(g.get(x, y + 1)) || isLedge(g, x, y + 1));
+
+	// ---- the back layer: room2_ templates behind rooms, now and then; two side by side may be joined
+	const brng = S('gen2-back:' + level + ':' + attempt);
+	{
+		const backs = Object.keys(set.templates).filter((n) => n.startsWith(BACK));
+		const fits = (x, y) => front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && R.on(x, y) && !hot.has(x + ',' + y)
+			&& far({ x, y }, entrance, 3) && far({ x, y }, exit, 3) && !marked.has(x + ',' + y) && doors.every((d) => far(d, { x, y }, 8));
+		const tryRoom = (i) => {
+			const rm = rooms[i], x0 = 1 + rm.c * RW, y0 = 1 + rm.r * RH, tries = [];
+			if (rm.back || SPECIAL.includes(rm.kind)) return false;
+			for (const name of backs) for (const t of set.templates[name]) for (const flip of t.flags.includes('flip') ? [false, true] : [false]) tries.push({ name, t, flip });
+			for (const q of brng.shuffle(tries)) {
+				const rws = q.flip ? mirror(q.t.rows) : q.t.rows, d = find(rws, 'D');
+				if (!fits(x0 + d.x, y0 + d.y)) continue;
+				for (const m of stampRows(set, back, rws, x0, y0, brng, null)) if (m.c !== 'D') marks.push({ ...m, layer: 1, room: i });
+				doors.push({ x: x0 + d.x, y: y0 + d.y, kind: q.name.slice(BACK.length), room: i });
+				rm.back = true;
+				return true;
+			}
+			return false;
+		};
+		const order = brng.shuffle(rooms.map((_, i) => i)), n = chance('back_room');
+		for (const i of order) if (n && brng.chance(1, n)) tryRoom(i);
+		if (!doors.length) for (const i of order) if (tryRoom(i)) break;   // (every level has a way behind: the crypt, the idol and the companion use one)
+		if (!doors.length) return null;
+	}
+	const carve = (x, y, v) => { if (x > 0 && y > 0 && x < W - 1 && y < H - 1) back.set(x, y, v); };
+	let tunnel = null;
+	{
+		const link = chance('interconnect'), pairs = [];
+		for (let a = 0; a < doors.length; a++) for (let b = a + 1; b < doors.length; b++) { const ra = rooms[doors[a].room], rb = rooms[doors[b].room]; if (ra.r === rb.r && Math.abs(ra.c - rb.c) === 1) pairs.push([a, b]); }
+		if (pairs.length && link && brng.chance(1, link)) {   // a crawl along the lower door's row, a ladder up to the higher one
+			const [a, b] = brng.pick(pairs), [lo, hi] = doors[a].y >= doors[b].y ? [doors[a], doors[b]] : [doors[b], doors[a]];
+			for (let x = Math.min(lo.x, hi.x); x <= Math.max(lo.x, hi.x); x++) { carve(x, lo.y, EMPTY); if (back.get(x, lo.y + 1) !== BORDER && !isSolid(back.get(x, lo.y + 1))) carve(x, lo.y + 1, ROCK); }
+			for (let y = hi.y + 1; y <= lo.y; y++) carve(hi.x, y, LADDER);
+			carve(hi.x, hi.y, EMPTY); carve(hi.x, hi.y - 1, EMPTY);
+			tunnel = [doors.indexOf(lo), doors.indexOf(hi)];
+			lo.kind = hi.kind = 'tunnel';
+		}
+		for (const d of doors) {   // whatever was carved, every door still has head room and a floor
+			if (isSolid(back.get(d.x, d.y))) back.set(d.x, d.y, EMPTY);
+			if (isSolid(back.get(d.x, d.y - 1))) back.set(d.x, d.y - 1, EMPTY);
+			if (!isSolid(back.get(d.x, d.y + 1)) && !isLedge(back, d.x, d.y + 1)) back.set(d.x, d.y + 1, PLATFORM);
+		}
+	}
+
+	// ---- procedural spawns: a roll for each tile that could hold one
+	const prng = S('gen2-spawn:' + level + ':' + attempt), things = [], used = new Set();
+	const near = (a, b, d) => !far(a, b, d);
+	const take = (c, thing) => { used.add((thing.layer || 0) + ':' + c.x + ',' + c.y); things.push(thing); };
+	const free = (c, layer = 0) => !used.has(layer + ':' + c.x + ',' + c.y);
+	const cells = [];
+	for (let y = 2; y < H - 1; y++) for (let x = 2; x < W - 2; x++) {
+		const c = { x, y };
+		if (front.get(x, y) === EMPTY && front.get(x, y - 1) === EMPTY && front.get(x, y + 1) === ROCK && R.on(x, y) && !hot.has(x + ',' + y) && !near(c, entrance, 2) && !near(c, exit, 1) && !doors.some((d) => near(c, d, 1)) && !kept(x, y) && !marked.has(x + ',' + y)) cells.push(c);
+	}
+	prng.shuffle(cells);
+	{
+		const got = {}, roll = (name, n) => n > 0 && (got[name] || 0) < cap(name) && prng.chance(1, n) && ((got[name] = (got[name] || 0) + 1), true);
+		for (const c of cells) {   // what lies about, and what lives there (no creature near the entrance)
+			for (const name of ['pot', 'rock', 'skull', 'gold']) if (roll(name, chance(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0, ...(name === 'gold' ? { more: { val: prng.chance(1, 6) ? 800 : 200 } } : {}) }); break; }
+			if (!free(c) || near(c, entrance, 10)) continue;
+			for (const name of ['rat', 'maw']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }
+		}
+		const roofs = [];   // under roofs with room below: gloomwings roosting, threadlings on their threads
+		for (let y = 2; y < H - 5; y++) for (let x = 3; x < W - 3; x++) {
+			if (front.get(x, y) === EMPTY && front.get(x, y - 1) === ROCK && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && front.get(x, y + 3) === EMPTY && !near({ x, y }, entrance, 9) && !kept(x, y)) roofs.push({ x, y });
+		}
+		for (const c of prng.shuffle(roofs)) {
+			if (roll('wing', creature('wing'))) things.push({ k: 'wing', x: c.x, y: c.y, hang: 0, roof: 1 });
+			else if (roll('spider', creature('spider'))) things.push({ k: 'spider', x: c.x, y: c.y + 1, hang: 0, roof: 2 });
+		}
+		const hung = chance('hung_pot');
+		if (hung) for (let y = 2; y < H - 3; y++) for (let x = 2; x < W - 2; x++) {
+			if (front.get(x, y) === VINE && front.get(x, y + 1) === EMPTY && front.get(x, y + 2) === EMPTY && prng.chance(1, hung)) things.push({ k: 'pot', x, y: y + 1, hang: 1 });
+		}
+	}
+	for (const t of things) if (t.k === 'pot') t.more = { ...(t.more || {}), loot: [0, 1, 2, 3][prng.weighted([4, 4, 1, 1])] };
+	// the special rooms' marks: the shop's keeper and goods, the altar, the vault's hoard; treasure where templates say
+	let shop = null, shrine = null;
+	for (const i of rooms.keys()) {
+		const here = marks.filter((m) => m.room === i && m.layer === 0);
+		if (rooms[i].kind === 'shop') {
+			const K = here.find((m) => m.c === 'K'), G = here.filter((m) => m.c === 'G').sort((a, b) => a.x - b.x), x0 = 1 + rooms[i].c * RW;
+			const goods = prng.shuffle(Object.keys(PRICE)).slice(0, Math.min(3, G.length));
+			goods.forEach((it, j) => things.push({ k: 'item', x: G[j].x, y: G[j].y, layer: 0, hang: 0, more: { it, price: PRICE[it] + (level - 1) * 250, shop: 1 } }));
+			things.push({ k: 'keeper', x: K.x, y: K.y, layer: 0, hang: 0 });
+			shop = { layer: 0, x0: x0 + 1, x1: x0 + RW - 2, y0: K.y - 2, y1: K.y, dir: rooms[i].flip ? -1 : 1, goods, room: i };
+		}
+		if (rooms[i].kind === 'altar') { const A = here.find((m) => m.c === 'A'); shrine = { x: A.x, y: A.y }; }
+	}
+	for (const m of marks) {
+		const g = m.layer ? back : front, lies = (x, y) => g.get(x, y) === EMPTY && (isSolid(g.get(x, y + 1)) || isLedge(g, x, y + 1));   // (a gold piece is small: no head room needed)
+		if (m.c === 'V' && lies(m.x, m.y)) things.push({ k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: 1000 } });
+		else if (m.c === 't' && lies(m.x, m.y)) things.push({ k: 'gold', x: m.x, y: m.y, layer: m.layer, hang: 0, more: { val: 500 } });
+	}
+	// the level's one-offs, far from the entrance
+	const spare = cells.filter((c) => free(c) && !near(c, entrance, 10)), next = () => spare.shift() || null;
+	if (chance('chest') && prng.chance(1, chance('chest'))) { const c = next(); if (c) take(c, { k: 'chest', x: c.x, y: c.y, hang: 0 }); }
+	if (chance('key') && prng.chance(1, chance('key')) && spare.length > 4) {
+		const key = next();
+		let best = 0; for (let i = 1; i < spare.length; i++) if (Math.abs(spare[i].x - key.x) + Math.abs(spare[i].y - key.y) > Math.abs(spare[best].x - key.x) + Math.abs(spare[best].y - key.y)) best = i;
+		const lock = spare.splice(best, 1)[0];
+		take(key, { k: 'key', x: key.x, y: key.y, hang: 0 }); take(lock, { k: 'box', x: lock.x, y: lock.y, hang: 0 });
+	}
+	if (chance('pal') && prng.chance(1, chance('pal'))) {   // a lost companion: behind a quiet door when there is one, else somewhere far off
+		const quiet = doors.find((d) => d.kind !== 'tunnel' && [1, -1].some((dx) => back.get(d.x + dx, d.y) === EMPTY && isSolid(back.get(d.x + dx, d.y + 1))));
+		const variety = prng.int(3);
+		if (quiet) { const dx = [1, -1].find((v) => back.get(quiet.x + v, quiet.y) === EMPTY && isSolid(back.get(quiet.x + v, quiet.y + 1))); take({ x: quiet.x + dx, y: quiet.y }, { k: 'pal', x: quiet.x + dx, y: quiet.y, layer: 1, hang: 0, more: { var: variety } }); }
+		else { const c = next(); if (c) take(c, { k: 'pal', x: c.x, y: c.y, hang: 0, more: { var: variety } }); }
+	}
+	if (level === 2 + (seed >>> 0) % 2) { const c = next(); if (c) take(c, { k: 'strider', x: c.x, y: c.y, hang: 0 }); }   // (once a run, as gen.js)
+	{   // veins: rock that shows a face to the open, not a floor's top
+		const veins = [];
+		for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+			if (front.get(x, y) === ROCK && front.get(x, y - 1) === ROCK && !kept(x, y) && (front.get(x - 1, y) === EMPTY || front.get(x + 1, y) === EMPTY || front.get(x, y + 1) === EMPTY)) veins.push({ x, y });
+		}
+		rollEach(veins, chance('vein'), cap('vein'), (c) => { front.set(c.x, c.y, GOLD); return true; });
+	}
+	// the branch: a second way down, a little off from the first (the engine opens it on the Rootworks' last level)
+	let exit2 = null;
+	{
+		const far2 = cells.filter((c) => free(c) && far(c, exit, 3) && Math.abs(c.y - exit.y) <= 9 && !doors.some((d) => near(c, d, 1)));
+		let best = -1; for (let i = 0; i < far2.length; i++) if (best < 0 || Math.abs(far2[i].x - exit.x) + Math.abs(far2[i].y - exit.y) < Math.abs(far2[best].x - exit.x) + Math.abs(far2[best].y - exit.y)) best = i;
+		if (best >= 0) exit2 = { x: far2[best].x, y: far2[best].y };
+	}
+	return { gen: 2, w: W, h: H, cols, rows, front, back, entrance, exit, doors: doors.map(({ x, y, kind }) => ({ x, y, kind })), tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring: null, feature: '', exit2, marks, rolled };
 }
 
 /**
  * The level `level` of the run with this seed, in `area`. opts.areaLevel / opts.areaLevels: which of the area's levels it
- * is (1-based) and how many it has (for hard templates; default its first of 4). Always succeeds: it tries sub-seeds.
+ * is (1-based) and how many it has (for hard templates and the chance lines; default its first of 4). Always succeeds: it
+ * tries sub-seeds.
  */
 export function makeLevel2(seed, level, area = 'roots', opts = {}) {
 	const o = { areaLevel: opts.areaLevel || 1, areaLevels: opts.areaLevels || 4 };

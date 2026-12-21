@@ -14,7 +14,9 @@ import * as L from '../../descent/js/lvl.js';
 import * as G from '../../descent/js/gen2.js';
 import { reach } from '../../descent/js/gen.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, isSolid } from '../../descent/js/tiles.js';
+import { EMPTY, ROCK, BORDER, SPIKES, ARROW_L, ARROW_R, isSolid, isLedge } from '../../descent/js/tiles.js';
+import * as E from '../../descent/js/engine.js';
+const CREATURES = ['rat', 'maw', 'wing', 'spider'];
 
 let pass = 0, fail = 0;
 const A = (c, m, extra) => { if (c) { pass++; console.log('ok  - ' + m); } else { fail++; console.log('FAIL: ' + m + (extra !== undefined ? '  ' + JSON.stringify(extra).slice(0, 400) : '')); } };
@@ -110,7 +112,7 @@ ab
 		if (lv.w !== 4 * G.RW + 2 || lv.h !== 4 * G.RH + 2 || lv.rooms.length !== 16) size = false;
 		const hot = new Set(lv.liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
 		if (reach(lv.front, lv.entrance.x, lv.entrance.y, hot).on(lv.exit.x, lv.exit.y)) finish++;
-		if ([lv.entrance, lv.exit].every((d) => lv.front.get(d.x, d.y) === EMPTY && lv.front.get(d.x, d.y - 1) === EMPTY && [ROCK, BORDER].includes(lv.front.get(d.x, d.y + 1)))) doors++;
+		if ([lv.entrance, lv.exit].every((d) => lv.front.get(d.x, d.y) === EMPTY && lv.front.get(d.x, d.y - 1) === EMPTY && isSolid(lv.front.get(d.x, d.y + 1)))) doors++;
 		const first = lv.rooms.find((r) => r.step === 0), last = lv.rooms.find((r) => r.step === lv.path.length - 1);
 		const inside = (d, r) => d.x >= 1 + r.c * G.RW && d.x < 1 + (r.c + 1) * G.RW && d.y >= 1 + r.r * G.RH && d.y < 1 + (r.r + 1) * G.RH;
 		if (inside(lv.entrance, first) && inside(lv.exit, last) && /^entrance/.test(first.kind) && /^exit/.test(last.kind)) inRooms++;
@@ -119,7 +121,7 @@ ab
 			const t = set.templates[r.kind][r.n];
 			if (isHard(r)) { if (late) hardLate++; else hardEarly++; }
 			if (t.flags.includes('rare')) rareRooms++;
-			if (r.flip && !t.flags.includes('flip') && !t.flags.includes('onlyflip')) badFlip++;
+			if (r.flip && r.kind !== 'shop' && !t.flags.includes('flip') && !t.flags.includes('onlyflip')) badFlip++;   // (the shop is turned to face the path)
 		}
 		if (s <= 200 && sig(lv) === sig(G.makeLevel2(s, 1 + (s % 4), 'roots', { areaLevel: late ? 4 : 1, areaLevels: 4 }))) same++;
 	}
@@ -131,7 +133,103 @@ ab
 	A(hardEarly === 0 && hardLate > 0, `hard templates only in an area's last 2 levels (${hardLate} in late levels, ${hardEarly} early)`);
 	const rarePct = 100 * rareRooms / rooms;
 	A(rarePct > 0.5 && rarePct < 8, `rare templates about 1 time in 20 where a kind has them (${rarePct.toFixed(1)}% of all rooms)`);
-	A(badFlip === 0, 'a template is mirrored only when its flags allow it');
+	A(badFlip === 0, 'a template is mirrored only when its flags allow it (the shop: when the path is on its left)');
+}
+
+// ---------- stage A2: special rooms, traps, the back layer, procedural spawns (and the engine takes the level)
+{
+	const N = 1200, set = G.setOf('roots');
+	const stat = { shopL1: 0, shopLate: 0, lateLevels: 0, shopFaces: 0, shops: 0, shopReach: 0, goodsIn: 0, altars: 0, altarReach: 0, vaults: 0, vaultShut: 0, hoard: 0, hoardWant: 0,
+		doorsOk: 0, doors: 0, backOk: 0, spaced: 0, noDoor: 0, tunnels: 0, tunnelOk: 0, onFloor: 0, onFloorOf: 0, capsOk: 0, noNear: 0, spikesL1: 0, spikesLate: 0, arrowsOk: 0, roofOk: 0, roofOf: 0, one: 0 };
+	const solid = (g, x, y) => isSolid(g.get(x, y));
+	for (let s = 1; s <= N; s++) {
+		const k = 1 + (s % 4), lv = G.makeLevel2(s, k, 'roots', { areaLevel: k, areaLevels: 4 });
+		const hot = new Set(), R = reach(lv.front, lv.entrance.x, lv.entrance.y, hot);
+		const special = lv.rooms.map((r, i) => ({ ...r, i })).filter((r) => G.SPECIAL.includes(r.kind));
+		if (k >= 2) stat.lateLevels++;
+		if (lv.rooms.filter((r) => r.kind === 'shop').length > 1 || special.filter((r) => r.kind === 'altar').length > 1 || special.filter((r) => r.kind === 'vault').length > 1) stat.one++;
+		for (const r of special) {
+			const pathAt = (c) => lv.rooms.find((q) => q.c === c && q.r === r.r && q.step >= 0);
+			if (r.kind === 'shop') {
+				stat.shops++; if (k === 1) stat.shopL1++; else stat.shopLate++;
+				// it opens onto a path room: flipped (open on its left) when the path is on its left
+				const onto = r.flip ? pathAt(r.c - 1) : pathAt(r.c + 1);
+				if (onto) stat.shopFaces++;
+				const keeper = lv.things.find((t) => t.k === 'keeper'), goods = lv.things.filter((t) => t.k === 'item' && t.more && t.more.shop);
+				if (keeper && goods.length >= 2 && R.on(keeper.x, keeper.y) && goods.every((g) => R.on(g.x, g.y))) stat.shopReach++;
+				const b = lv.shop;
+				if (b && b.layer === 0 && goods.every((g) => g.x >= b.x0 && g.x <= b.x1 && g.y >= b.y0 && g.y <= b.y1) && keeper.x >= b.x0 && keeper.x <= b.x1) stat.goodsIn++;
+			}
+			if (r.kind === 'altar') { stat.altars++; if (lv.shrine && R.on(lv.shrine.x, lv.shrine.y)) stat.altarReach++; }
+			if (r.kind === 'vault') {
+				stat.vaults++;
+				const x0 = 1 + r.c * G.RW, y0 = 1 + r.r * G.RH, inside = (t) => t.x >= x0 && t.x < x0 + G.RW && t.y >= y0 && t.y < y0 + G.RH;
+				const hoard = lv.things.filter((t) => t.k === 'gold' && t.more && t.more.val === 1000 && !t.layer && inside(t));
+				const want = set.templates.vault[r.n].rows.join('').split('V').length - 1;
+				stat.hoard += hoard.length; stat.hoardWant += want;
+				if (hoard.every((t) => !R.on(t.x, t.y))) stat.vaultShut++;
+			}
+		}
+		if (!lv.shop && lv.things.some((t) => t.k === 'keeper' || (t.k === 'item' && t.more && t.more.shop))) stat.one++;
+		// the back layer
+		if (!lv.doors.length) stat.noDoor++;
+		for (const d of lv.doors) {
+			stat.doors++;
+			if (R.on(d.x, d.y) && lv.front.get(d.x, d.y - 1) === EMPTY && solid(lv.front, d.x, d.y + 1)) stat.doorsOk++;
+			if (lv.back.get(d.x, d.y) === EMPTY && !solid(lv.back, d.x, d.y - 1) && (solid(lv.back, d.x, d.y + 1) || isLedge(lv.back, d.x, d.y + 1))) stat.backOk++;
+			if (lv.doors.every((o) => o === d || Math.abs(o.x - d.x) + Math.abs(o.y - d.y) > 8) && Math.abs(d.x - lv.entrance.x) + Math.abs(d.y - lv.entrance.y) > 3 && Math.abs(d.x - lv.exit.x) + Math.abs(d.y - lv.exit.y) > 3) stat.spaced++;
+		}
+		if (lv.tunnel) {
+			stat.tunnels++;
+			const [a, b] = lv.tunnel.map((i) => lv.doors[i]);
+			if (a.kind === 'tunnel' && b.kind === 'tunnel' && reach(lv.back, a.x, a.y, hot).on(b.x, b.y)) stat.tunnelOk++;
+		}
+		// what lies about: on reachable floor (the vault's hoard and the back layer's aside), within caps, none near the entrance
+		const front0 = lv.things.filter((t) => !t.layer && !t.hang && !t.roof && !(t.k === 'gold' && t.more && t.more.val >= 500));   // (treasure at a template's t, and a vault's hoard, may need bombs)
+		for (const t of front0) { stat.onFloorOf++; if (R.on(t.x, t.y) && solid(lv.front, t.x, t.y + 1)) stat.onFloor++; }
+		const cnt = (kk) => lv.things.filter((t) => t.k === kk && !t.hang).length;
+		const capAt = (name, d) => { const v = (set.settings['max_' + name] || [d]); return v[Math.min(v.length, k) - 1]; };
+		{
+			const spikes = lv.rolled.spikes.length;   // (the rules' spikes; a template's own are its business)
+			if (!lv.rolled.spikes.every((c) => lv.front.get(c.x, c.y) === SPIKES)) stat.capsOk--;
+			if (spikes <= capAt('spikes', 5) && lv.traps.length <= capAt('arrow_trap', 2) && cnt('rat') <= capAt('rat', 4) && cnt('wing') <= capAt('wing', 5) && cnt('spider') <= capAt('spider', 4) && cnt('maw') <= capAt('maw', 2)) stat.capsOk++;
+			if (k === 1) stat.spikesL1 += spikes; else if (k >= 3) stat.spikesLate += spikes;
+			const nearE = lv.rolled.spikes.some((c) => Math.abs(c.x - lv.entrance.x) + Math.abs(c.y - lv.entrance.y) <= 5);
+			if (!nearE && lv.things.filter((t) => CREATURES.includes(t.k) && !t.layer).every((t) => Math.abs(t.x - lv.entrance.x) + Math.abs(t.y - lv.entrance.y) > 8)) stat.noNear++;
+		}
+		if (lv.traps.every((t) => lv.front.get(t.x, t.y) === (t.dir > 0 ? ARROW_R : ARROW_L))) stat.arrowsOk++;
+		for (const t of lv.things.filter((q) => q.roof)) { stat.roofOf++; const y = t.roof === 2 ? t.y - 1 : t.y; if (solid(lv.front, t.x, y - 1) && lv.front.get(t.x, y) === EMPTY) stat.roofOk++; }
+	}
+	const levels = N, early = levels / 4, late = levels / 2;
+	A(stat.shopL1 === 0 && stat.shopLate > stat.lateLevels * 0.2, `a shop never on an area's first level, on many after (${stat.shopLate} in ${stat.lateLevels} later levels)`);
+	A(stat.one === 0, 'never two of a special room in a level, and no keeper or goods without the shop');
+	A(stat.shops > 0 && stat.shopFaces === stat.shops, `every shop sits beside the path and opens onto it (${stat.shopFaces}/${stat.shops})`);
+	A(stat.shopReach === stat.shops && stat.goodsIn === stat.shops, `its keeper and goods can be reached, and stand inside the stall the engine guards (${stat.shopReach}, ${stat.goodsIn} of ${stat.shops})`);
+	A(stat.altars > 0 && stat.altarReach === stat.altars, `every altar can be reached (${stat.altarReach}/${stat.altars})`);
+	A(stat.vaults > 0 && stat.vaultShut === stat.vaults && stat.hoard === stat.hoardWant, `every vault is shut (its hoard out of reach without bombs) and holds a gold piece at each V (${stat.vaults} vaults, ${stat.hoard} pieces)`);
+	A(stat.backOk === stat.doors, `behind every door, open space with head room and a floor (${stat.backOk}/${stat.doors})`);
+	A(stat.noDoor === 0 && stat.doorsOk === stat.doors && stat.spaced === stat.doors, `every level has a door to the back; every door on reachable floor with head room, more than 8 tiles from another, the entrance and the exit (${stat.doors} doors)`);
+	A(stat.tunnels > 0 && stat.tunnelOk === stat.tunnels, `a tunnel joins two back rooms side by side, and leads from one door to the other (${stat.tunnelOk}/${stat.tunnels})`);
+	A(stat.onFloor === stat.onFloorOf, `everything lying about stands on reachable floor (${stat.onFloor}/${stat.onFloorOf})`);
+	A(stat.capsOk === levels, 'the spikes the rules roll, arrow traps and creatures stay within their caps');
+	A(stat.noNear === levels, 'no rolled spikes within 5 tiles of the entrance, no creature within 8');
+	A(stat.spikesL1 / early < stat.spikesLate / late, `fewer spikes on an area's first level (${(stat.spikesL1 / early).toFixed(2)} a level) than its last two (${(stat.spikesLate / late).toFixed(2)})`);
+	A(stat.arrowsOk === levels, 'every arrow trap is in the level as its tile, facing its way');
+	A(stat.roofOf > 0 && stat.roofOk === stat.roofOf, `gloomwings and threadlings hang under rock (${stat.roofOf})`);
+	// the engine takes a gen2 level as it takes gen.js's: it loads, it runs, a snapshot restores it exactly
+	let ran = 0, round = 0, why = '';
+	for (let s = 1; s <= 40; s++) {
+		try {
+			const lv = G.makeLevel2(s, 1 + (s % 4), 'roots', { areaLevel: 1 + (s % 4) }), st = E.runOn(lv, s);
+			const r = streams(s)('pad');
+			for (let t = 0; t < 600; t++) E.step(st, r.int(256));
+			ran++;
+			const snap = JSON.stringify(E.snapshot(st)), back = E.restore(JSON.parse(snap));
+			for (let t = 0; t < 60; t++) { E.step(st, 3); E.step(back, 3); }
+			if (JSON.stringify(E.snapshot(st)) === JSON.stringify(E.snapshot(back))) round++;
+		} catch (e) { why = why || e.stack.split('\n').slice(0, 3).join(' | '); }
+	}
+	A(ran === 40 && round === 40, `the engine loads 40 gen2 levels and plays 600 frames of each; a snapshot restores exactly (${ran}, ${round})`, why);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
