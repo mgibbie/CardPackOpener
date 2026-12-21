@@ -44,6 +44,14 @@ export const CHUNKS = Object.freeze({ 5: 'chunk_ground', 6: 'chunk_air', 8: 'chu
 /** Rooms put in the place of side rooms by the rules: the shop (open on its right; turned to face the path), the altar
  *  (open on both sides), the vault (shut). */
 export const SPECIAL = Object.freeze(['shop', 'altar', 'vault']);
+/** MACHINE ROOMS (rules 11; the rule's 2 x 1, 1 x 2 and 2 x 2): a wide one where the path runs through 2 rooms side by side
+ *  in the middle columns, a tall one where it drops from one room into the one below (middle columns), a big one in a
+ *  2 x 2 block of side rooms. Size in rooms. */
+export const MACHINES = Object.freeze({ machine_wide: [2, 1], machine_tall: [1, 2], machine_big: [2, 2] });
+/** The generator's own rules revs (the engine passes the run's): 10 the first; 11 machine rooms and feelings. */
+export const GEN2_LATEST = 11;
+/** FEELINGS (rules 11): a whole level's mood. Its words show under the level's name. */
+export const FEELINGS = Object.freeze({ dark: 'pitch dark', echoes: 'echoing' });
 /** The back layer's rooms are the templates named room2_<kind> (the kind is the door's: nook, den, nest, cell, ...). */
 export const BACK = 'room2_';
 /** The built-in tile codes. (A file's \? codes add to them; a file may not redefine these.) */
@@ -78,7 +86,7 @@ export function checkSet(set) {
 	for (const k of [...KINDS, ...Object.values(CHUNKS), ...SPECIAL]) if (!(set.templates[k] || []).some((t) => !t.flags.includes('hard') && !t.flags.includes('rare'))) out.push(`no plain ${k} template`);
 	if (!Object.keys(set.templates).some((k) => k.startsWith(BACK))) out.push(`no ${BACK} (back room) templates`);
 	for (const [name, list] of Object.entries(set.templates)) list.forEach((t, i) => {
-		const chunk = Object.values(CHUNKS).includes(name), w = chunk ? CHUNK_W : RW, h = chunk ? CHUNK_H : RH;
+		const chunk = Object.values(CHUNKS).includes(name), mc = MACHINES[name], w = chunk ? CHUNK_W : mc ? mc[0] * RW : RW, h = chunk ? CHUNK_H : mc ? mc[1] * RH : RH;
 		const at = `${name} #${i + 1}`;
 		if (t.rows.length !== h || t.rows.some((r) => r.length !== w)) { out.push(`${at}: not ${w} x ${h}`); return; }
 		for (const r of [...t.rows, ...(t.back || [])]) for (const c of r) if (!known(c)) out.push(`${at}: unknown code "${c}"`);
@@ -120,7 +128,12 @@ export function checkSet(set) {
 /** A room template's edges: the openings its kind promises (a gap 2 tall on each side; a gap 2 wide in the floor / roof). */
 export function edgeProblems(name, rows) {
 	const out = [];
-	if (Object.values(CHUNKS).includes(name) || name === 'side' || name === 'vault' || name.startsWith(BACK)) return out;
+	if (Object.values(CHUNKS).includes(name) || name === 'side' || name === 'vault' || name === 'machine_big' || name.startsWith(BACK)) return out;
+	if (MACHINES[name]) {   // (a wide one is crossed side to side; a tall one may be come into and left by either side, above and below)
+		const W = rows[0].length, open = (x, y0, y1) => { for (let y = y0; y < y1 - 1; y++) if (!'#g'.includes(rows[y][x]) && !'#g'.includes(rows[y + 1][x])) return true; return false; };
+		for (let y0 = 0; y0 < rows.length; y0 += RH) { if (!open(0, y0, y0 + RH)) out.push(`no way out on the left (rows ${y0}-${y0 + RH - 1})`); if (!open(W - 1, y0, y0 + RH)) out.push(`no way out on the right (rows ${y0}-${y0 + RH - 1})`); }
+		return out;
+	}
 	const solid = (c) => c === '#' || c === 'g';   // (codes may be either: only certain rock closes a way)
 	const sideGap = (x) => { for (let y = 0; y < RH - 1; y++) if (!solid(rows[y][x]) && !solid(rows[y + 1][x])) return true; return false; };
 	const rowGap = (y) => { for (let x = 0; x < RW - 1; x++) if (!solid(rows[y][x]) && !solid(rows[y][x + 1])) return true; return false; };
@@ -189,11 +202,50 @@ export function specialRooms(set, rng, kinds, cols, rows, k) {
 	return out;
 }
 
+/** MACHINE ROOMS (rules 11): -> [{ kind, c, r }] (top-left room), at most one of each, by its chance line. */
+export function machineRooms(set, rng, kinds, special, cols, rows, path, k) {
+	const out = [], used = new Set(), free = (c, r) => c >= 0 && r >= 0 && c < cols && r < rows && !special[r * cols + c] && !used.has(r * cols + c);
+	const roll = (name) => { const n = chanceAt(set.chances, name, k); return n > 0 && (set.templates[name] || []).length > 0 && rng.chance(1, n); };
+	const mid = (c) => c >= 1 && c <= cols - 2, kind = (q) => kinds[q.r * cols + q.c];
+	const take = (name, c, r) => { const [w, h] = MACHINES[name]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) used.add((r + y) * cols + c + x); out.push({ kind: name, c, r }); };
+	if (roll('machine_wide')) {
+		const at = [];
+		for (let i = 0; i + 1 < path.length; i++) { const a = path[i], b = path[i + 1]; if (a.r === b.r && kind(a) === 'path' && kind(b) === 'path' && mid(a.c) && mid(b.c) && free(a.c, a.r) && free(b.c, b.r)) at.push([Math.min(a.c, b.c), a.r]); }
+		if (at.length) take('machine_wide', ...rng.pick(at));
+	}
+	if (roll('machine_tall')) {
+		const at = [];
+		for (let i = 0; i + 1 < path.length; i++) { const a = path[i], b = path[i + 1]; if (b.r === a.r + 1 && a.c === b.c && kind(a) === 'path_drop' && kind(b) === 'path_land' && mid(a.c) && free(a.c, a.r) && free(b.c, b.r)) at.push([a.c, a.r]); }
+		if (at.length) take('machine_tall', ...rng.pick(at));
+	}
+	if (roll('machine_big')) {
+		const at = [];
+		for (let r = 0; r + 1 < rows; r++) for (let c = 0; c + 1 < cols; c++) if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([x, y]) => free(c + x, r + y) && kinds[(r + y) * cols + c + x] === 'side')) at.push([c, r]);
+		if (at.length) take('machine_big', ...rng.pick(at));
+	}
+	return out;
+}
+/**
+ * FEELINGS (rules 11): this level's ('' for none). The area's levels are rolled in turn from one stream, so "dark at most
+ * 2 an area" (\-max_dark) holds whatever level is asked for. Both chances are rolled on every level (the stream stays put).
+ */
+export function feelingOf(set, seed, level, area, o) {
+	if (o.rev < 11) return '';
+	const first = level - o.areaLevel + 1, r = streams(seed)('gen2-feel:' + area + ':' + first), most = setting(set, 'max_dark', [2])[0];
+	let dark = 0, f = '';
+	for (let k = 1; k <= o.areaLevel; k++) {
+		const nd = chanceAt(set.chances, 'dark', k), ne = chanceAt(set.chances, 'echoes', k);
+		const d = nd > 0 && r.chance(1, nd), e = ne > 0 && r.chance(1, ne);
+		f = d && dark < most ? 'dark' : e ? 'echoes' : '';
+		if (f === 'dark') dark++;
+	}
+	return f;
+}
 /** A room's rows with its chunks laid in: -> { rows (codes), door: { x, y } | null } */
 function layChunks(set, rows, rng, hard) {
 	const cells = rows.map((r) => [...r]);
 	let door = null;
-	for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+	for (let y = 0; y < cells.length; y++) for (let x = 0; x < cells[y].length; x++) {
 		const name = CHUNKS[cells[y][x]];
 		if (!name) continue;
 		const { t, flip } = choose(set, name, rng, hard);
@@ -224,7 +276,8 @@ const bordered = (W, H, fill) => {
 
 function build(seed, level, attempt, area, opts) {
 	const set = setOf(area), S = streams(seed), rng = S('gen2:' + level + ':' + attempt), k = opts.areaLevel;
-	const [cols, rows] = setting(set, 'size', [4, 4]);
+	const feel = feelingOf(set, seed, level, area, opts);
+	const [cols, rows] = feel === 'echoes' ? setting(set, 'echoes_size', [6, 6]) : setting(set, 'size', [4, 4]);   // (echoes: a bigger level)
 	const W = cols * RW + 2, H = rows * RH + 2;
 	const hard = opts.areaLevel >= opts.areaLevels - 1;   // (the rule: hard templates only in an area's last 2 levels)
 	const chance = (name) => chanceAt(set.chances, name, k), creature = (name) => chanceAt(set.creatures, name, k);
@@ -232,12 +285,17 @@ function build(seed, level, attempt, area, opts) {
 	const front = bordered(W, H, EMPTY), back = bordered(W, H, ROCK);
 	const path = walkPath(rng, cols, rows), kinds = kindsOf(path, cols, rows);
 	const special = specialRooms(set, S('gen2-special:' + level + ':' + attempt), kinds, cols, rows, k);
+	const machines = opts.rev >= 11 ? machineRooms(set, S('gen2-machine:' + level + ':' + attempt), kinds, special, cols, rows, path, k) : [];
+	const blockAt = {};
+	for (const m of machines) { const [w, h] = MACHINES[m.kind]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) blockAt[(m.r + y) * cols + m.c + x] = m; }
 	const rooms = [], liquids = [], marks = [], doors = [];
 	const roomOf = (x, y) => rooms[Math.floor((y - 1) / RH) * cols + Math.floor((x - 1) / RW)];
 	let entrance = null, exit = null;
 	for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-		const i = r * cols + c, kind = special[i] || kinds[i];
+		const i = r * cols + c, blk = blockAt[i], kind = blk ? blk.kind : special[i] || kinds[i], step = path.findIndex((q) => q.c === c && q.r === r);
+		if (blk && (blk.c !== c || blk.r !== r)) { rooms.push({ c, r, kind, n: blk.n, flip: blk.flip, step, back: false, part: 1 }); continue; }   // (a machine room's other parts: laid with its first)
 		let { t, flip } = choose(set, kind, rng, hard);
+		if (blk) { blk.n = set.templates[kind].indexOf(t); blk.flip = flip; }
 		if (kind === 'shop') flip = c + 1 >= cols || kinds[i + 1] === 'side';   // it opens on its right: turned, it opens onto the path on its left
 		const laid = layChunks(set, flip ? mirror(t.rows) : t.rows, rng, hard);
 		const x0 = 1 + c * RW, y0 = 1 + r * RH;
@@ -246,7 +304,7 @@ function build(seed, level, attempt, area, opts) {
 			for (const m of stampRows(set, back, flip ? mirror(t.back) : t.back, x0, y0, rng, null)) if (m.c === 'D') doors.push({ x: m.x, y: m.y, kind: 'den', room: i }); else marks.push({ ...m, layer: 1, room: i });
 		}
 		if (laid.door) { const d = { x: x0 + laid.door.x, y: y0 + laid.door.y }; if (/^entrance/.test(kind)) entrance = d; else if (/^exit/.test(kind)) exit = d; }
-		rooms.push({ c, r, kind, n: set.templates[kind].indexOf(t), flip, step: path.findIndex((q) => q.c === c && q.r === r), back: !!t.back });
+		rooms.push({ c, r, kind, n: set.templates[kind].indexOf(t), flip, step, back: !!t.back });
 	}
 	if (!entrance || !exit) return null;
 	// the door stands on floor with head room (its chunk promises it; the codes around it may not)
@@ -415,6 +473,16 @@ function build(seed, level, attempt, area, opts) {
 		}
 		rollEach(veins, chance('vein'), cap('vein'), (c) => { front.set(c.x, c.y, GOLD); return true; });
 	}
+	// a dark level (rules 11): torches on the walls by reachable floor, where the light falls (the engine's lighting)
+	const torches = [];
+	if (feel === 'dark') {
+		const trng = S('gen2-torch:' + level + ':' + attempt), want = setting(set, 'torches', [6])[0];
+		const wall = (q) => isSolid(front.get(q.x - 1, q.y - 1)) || isSolid(front.get(q.x + 1, q.y - 1)), open = cells.filter((q) => front.get(q.x, q.y - 1) === EMPTY);   // (on a wall first; then on any floor)
+		for (const c of [...trng.shuffle(open.filter(wall)), ...trng.shuffle(open.filter((q) => !wall(q)))]) {
+			if (torches.length >= want) break;
+			if (torches.every((t) => far(t, { x: c.x, y: c.y - 1 }, 7))) torches.push({ x: c.x, y: c.y - 1 });
+		}
+	}
 	// the branch: a second way down, a little off from the first (the engine opens it on the Rootworks' last level)
 	let exit2 = null;
 	{
@@ -422,7 +490,7 @@ function build(seed, level, attempt, area, opts) {
 		let best = -1; for (let i = 0; i < far2.length; i++) if (best < 0 || Math.abs(far2[i].x - exit.x) + Math.abs(far2[i].y - exit.y) < Math.abs(far2[best].x - exit.x) + Math.abs(far2[best].y - exit.y)) best = i;
 		if (best >= 0) exit2 = { x: far2[best].x, y: far2[best].y };
 	}
-	return { gen: 2, w: W, h: H, cols, rows, front, back, entrance, exit, doors: doors.map(({ x, y, kind }) => ({ x, y, kind })), tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring: null, feature: '', exit2, marks, rolled };
+	return { gen: 2, w: W, h: H, cols, rows, front, back, entrance, exit, doors: doors.map(({ x, y, kind }) => ({ x, y, kind })), tunnel, rooms, path, attempt, things, traps, shop, shrine, area, liquids, spring: null, feature: feel ? FEELINGS[feel] : '', feeling: feel, torches, machineRooms: machines.map(({ kind, c, r }) => ({ kind, c, r })), exit2, marks, rolled };
 }
 
 /**
@@ -431,7 +499,7 @@ function build(seed, level, attempt, area, opts) {
  * tries sub-seeds.
  */
 export function makeLevel2(seed, level, area = 'roots', opts = {}) {
-	const o = { areaLevel: opts.areaLevel || 1, areaLevels: opts.areaLevels || 4 };
+	const o = { areaLevel: opts.areaLevel || 1, areaLevels: opts.areaLevels || 4, rev: opts.rev || GEN2_LATEST };
 	for (let attempt = 0; attempt < 400; attempt++) {
 		const lv = build(seed, level, attempt, area, o);
 		if (lv) return lv;

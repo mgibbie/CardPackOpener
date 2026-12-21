@@ -244,6 +244,7 @@ export function makeRenderer(canvas) {
 			ctx.globalAlpha = 1;
 			for (const th of s.things) if (th.layer === s.layer && th.held === 1) drawThing(ctx, th, k, camX, camY, time);
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
+			if (s.layer === 0) for (const tc of s.lvl.torches || []) { ctx.fillStyle = PAL.textDim; ctx.fillRect((tc.x * T + 7) * k - camX, (tc.y * T + 9) * k - camY, 2 * k, 6 * k); flame(ctx, (tc.x * T + 8) * k - camX, (tc.y * T + 10) * k - camY, k * 0.7, time + tc.x * 131); }   // (a dark level's torches: a stick and its flame)
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
@@ -260,7 +261,9 @@ export function makeRenderer(canvas) {
 			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190 });   // magma glows
 			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120 });
 			for (const e of s.fx) if (e.layer === s.layer && e.k === 'boom') src.push({ x: Math.floor(e.x / 256 / T), y: Math.floor(e.y / 256 / T), level: 255 });
-			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: 15, wallFall: 60, ambient: 72 });
+			const dark = s.layer === 0 && s.lvl.feature === 'pitch dark';   // (a feeling, rules 11: the light low; its torches burn)
+			if (dark) for (const tc of s.lvl.torches || []) src.push({ x: tc.x, y: tc.y, level: 200 });
+			lights.compute(lx0, ly0, (x, y) => isSolid(g.get(x, y)), src, { fall: dark ? 22 : 15, wallFall: 60, ambient: dark ? 10 : 72 });
 			const px = simg.data;
 			for (let i = 0; i < lights.v.length; i++) { px[i * 4] = 4; px[i * 4 + 1] = 6; px[i * 4 + 2] = 9; px[i * 4 + 3] = Math.max(0, 242 - lights.v[i] * 1.25); }
 			sctx.putImageData(simg, 0, 0);
