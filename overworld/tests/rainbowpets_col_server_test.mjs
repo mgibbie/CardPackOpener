@@ -139,7 +139,7 @@ try {
 	A(soldN === 2 && C.count(row('rpcol:colann'), 'p13', 1) === 1 && paidHere('colann') === 16 + 2 * 10, '3 sales of the same card at once (3 copies): 2 are sold for 20 stars, the last copy is kept', sellRace.map((r) => r.status));
 	put('rpcol:colann', { ...row('rpcol:colann'), rev: row('rpcol:colann').rev + 1, g: { 'p13:1': 3 }, l: {} });
 	const u1 = await api('rpcol-fuse', { id: 'p13', f: 1 }, tok.colann), u2 = await api('rpcol-fuse', { id: 'p13', f: 1 }, tok.colann), u3 = await api('rpcol-fuse', { id: 'p13', f: 2 }, tok.colann);
-	A(u1.status === 200 && C.count(u1.col, 'p13', 2) === 1 && C.count(u1.col, 'p13', 1) === 0 && u2.status === 400 && u3.status === 400 && C.owns(row('rpcol:colann'), 'p13') && paidHere('colann') === 36, '3 Foil Cosmo fused into 1 Rainbow by the server; not twice; a Rainbow does not fuse; no stars come of it', [u1.status, u2.status, u3.status]);
+	A(u1.status === 200 && C.count(u1.col, 'p13', 2) === 1 && C.count(u1.col, 'p13', 1) === 0 && u2.status === 400 && u3.status === 400 && C.owns(row('rpcol:colann'), 'p13') && paidHere('colann') === 36, '3 Foil Cosmo fused into 1 Holo by the server; not twice; 1 Holo is not enough to fuse; no stars come of it', [u1.status, u2.status, u3.status]);
 
 	// ---------- the census
 	for (const u of ['colann', 'colbob', 'colcyd']) {
