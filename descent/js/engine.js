@@ -47,16 +47,20 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 11;
+export const RULES_REV = 12;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
  *  echoing: a 6 x 6 level). The run's rev goes to gen2, so a rules-10 run keeps the very levels it had. */
 export const FEEL_REV = 11;
+/** Rules 12 (stage A4): the Drowned Cisterns are built by gen2 too (descent/levels/cisterns.js); spikes only on flat floor. */
+export const CIST_REV = 12;
+/** Which of gen2's areas this run's rules build with it. */
+const GEN2_AREAS = (rev) => (rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
-	return s.rev >= GEN2_REV && here.area === 'roots' ? makeLevel2(s.seed, level, 'roots', { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
+	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
