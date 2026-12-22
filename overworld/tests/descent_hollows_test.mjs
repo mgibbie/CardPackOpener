@@ -18,7 +18,7 @@ function dropOnto(s, col, rows) { Object.assign(s.p, MV.makePlayer(col, 13 - row
 const top = (s, ticks, keys = '') => { let min = s.p.y; for (let i = 0; i < ticks; i++) { run(s, keys); min = Math.min(min, s.p.y); } return min; };
 {
 	const s = room(); s.grids[0].set(10, 14, TL.CAP);
-	A(s.rev === 16 && TL.isSolid(TL.CAP), 'rules 16; a bounce cap is solid floor');
+	A(s.rev >= 16 && TL.isSolid(TL.CAP), 'rules 16 on; a bounce cap is solid floor');
 	dropOnto(s, 10, 3);
 	const y0 = s.p.y, peak = top(s, 120);
 	const rose = (13 * TS - peak) / TS;
@@ -90,5 +90,42 @@ const top = (s, ticks, keys = '') => { let min = s.p.y; for (let i = 0; i < tick
 	// a run on rules 16 that goes deeper builds its Hollows from the new templates, and calls the area the Hollows
 	const s = E.newRun(11); s.level = E.levelsOf(s) + 2; s.act = 2;
 	A(E.whereIs(s).area === 'hollows', 'a rules-16 run deeper is in the Fungal Hollows');
+}
+// ---------- CREEPING MOULD (rules 17)
+{
+	/** A real run, walked through the Gearmaw and deeper, into the Hollows. */
+	const deeper = (rev) => {
+		const s = E.newRun(11, rev);
+		for (let lvl = 1; lvl <= E.LEVELS; lvl++) { s.things = []; s.traps = []; Object.assign(s.p, MV.makePlayer(s.lvl.exit.x, s.lvl.exit.y), { mode: 'ground' }); run(s, ''); run(s, 'door'); run(s, '', 2); }
+		const b = s.things.find((t) => t.k === 'gearmaw'); b.hp = 0; b.dead = 1; s.things = [b]; run(s, '', 3);
+		s.things = []; Object.assign(s.p, MV.makePlayer(s.lvl.exit2.x, s.lvl.exit2.y), { mode: 'ground' }); run(s, ''); run(s, 'door'); run(s, '', 2);
+		return s;
+	};
+	const s = deeper(17);
+	A(s.rev === 17 && E.MOULD_REV === 17 && s.lvl.area === 'hollows' && s.mould && s.mould.at.length >= 3 && s.mould.at.length <= HO.MO.SEEDS && s.mould.max === s.mould.at.length * HO.MO.CAP, `entering the Hollows on rules 17: ${s.mould && s.mould.at.length} patches of mould on its floors`, s.mould);
+	const again = deeper(17);
+	A(J(again.mould) === J(s.mould), 'placed from the level\'s seed: the same run has the same mould');
+	const old = deeper(16);
+	A(old.lvl.area === 'hollows' && !old.mould && !E.snapshot(old).mould, 'rules 16: no mould (its levels as they were)');
+	// sticky
+	const g = s.grids[0], [mx, my] = s.mould.at[0].split(',').map(Number);
+	s.things = []; Object.assign(s.p, MV.makePlayer(mx, my), { mode: 'ground', run: 1 }); s.p.x = mx * TS + 3 * SUB;
+	let fast = 0; for (let i = 0; i < 12; i++) { run(s, 'right'); if (HO.onMould(s, s.p)) fast = Math.max(fast, Math.abs(s.p.vx)); }
+	A(fast > 0 && fast <= HO.MO.SPEED && HO.MO.SPEED * 2 <= MV.M.WALK + 1, `on mould you go no faster than half a walk (${fast} of a walk's ${MV.M.WALK})`);
+	// a save keeps it
+	const back = E.restore(JSON.parse(J(E.snapshot(s))));
+	A(J(back.mould) === J(s.mould), 'a save keeps the mould');
+	// it creeps, but no further than its cap
+	const c = E.restore(JSON.parse(J(E.snapshot(s)))); c.things = []; c.p.inv = 1e6; c.p.hp = 99;
+	const n0 = c.mould.at.length; for (let i = 0; i < HO.MO.EVERY * 40; i++) { if (c.phase !== 'play') break; run(c, ''); }
+	A(c.mould && c.mould.at.length > n0 && c.mould.at.length <= c.mould.max, `left alone it creeps (${n0} -> ${c.mould && c.mould.at.length} patches, at most ${c.mould && c.mould.max})`);
+	A(c.mould.at.every((k) => { const [x, y] = k.split(',').map(Number); return !TL.isSolid(g.get(x, y)) && TL.isSolid(g.get(x, y + 1)); }), 'it creeps only along floors');
+	// fire and blasts
+	const f = E.restore(JSON.parse(J(E.snapshot(s)))), [fx0, fy0] = f.mould.at[0].split(',').map(Number);
+	f.grids[0].set(fx0, fy0 - 1, TL.VINE); f.fires.push({ x: fx0, y: fy0 - 1, l: 0, t: 60 }); run(f, '');   // (a vine over it, alight)
+	A(!HO.mouldAt(f, fx0, fy0) && f.mould.at.length === s.mould.at.length - 1, 'fire beside it burns it away (the rest is left)');
+	const bl = E.restore(JSON.parse(J(E.snapshot(s)))), [bx0, by0] = bl.mould.at[1].split(',').map(Number);
+	bl.fx.push({ k: 'boom', x: bx0 * TS + 8 * SUB, y: by0 * TS + 8 * SUB, layer: 0, t: 26 }); run(bl, '');
+	A(!HO.mouldAt(bl, bx0, by0), 'a blast clears it');
 }
 A.done();

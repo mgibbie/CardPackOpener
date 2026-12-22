@@ -409,7 +409,15 @@ export function makeRenderer(canvas) {
 			drawBackdrop(ctx, s, k, time, W, H);
 			// ---- the level
 			caches[s.layer].draw(ctx, camX, camY, W, H);
-			if (s.layer === 1) depthShade(ctx, g, t, camX, camY, W, H);   // (the back layer: its rooms and passages stand out of the rock)
+			if (s.layer === 1) depthShade(ctx, g, t, camX, camY, W, H);
+			if (s.layer === 0 && s.mould) for (const key of s.mould.at) {   // (rules 17) creeping mould: a fuzzy crust on the floor, tendrils reaching up, breathing
+				const [mx, my] = key.split(',').map(Number), px = mx * t - camX, py = (my + 1) * t - camY, u = k, hh = hash(mx, my, 7);
+				if (px < -t || px > W || py < -t || py > H + t) continue;
+				ctx.fillStyle = '#6f7d4c'; poly(ctx, [px, py, px, py - 3 * u, px + 3 * u, py - 5 * u, px + 8 * u, py - 4 * u, px + 12 * u, py - 6 * u, px + t, py - 3.5 * u, px + t, py]);
+				ctx.fillStyle = '#a9b878'; poly(ctx, [px + u, py - 3 * u, px + 3 * u, py - 4.5 * u, px + 8 * u, py - 3.5 * u, px + 12 * u, py - 5 * u, px + 14 * u, py - 3.5 * u, px + 8 * u, py - 2.5 * u]);
+				ctx.fillStyle = '#d4e09a'; for (let i = 0; i < 6; i++) { const fx0 = px + (1 + ((hh >>> (i * 3)) % 14)) * u, tall = (2.5 + ((hh >>> (i * 2 + 1)) % 3) + Math.sin(time / 400 + i + mx) * 0.8) * u; ctx.fillRect(fx0, py - 4 * u - tall, Math.max(1, 0.8 * u), tall); ctx.fillRect(fx0 - 0.5 * u, py - 4 * u - tall, 1.6 * u, 1.2 * u); }
+				ctx.fillStyle = 'rgba(214,230,150,' + (0.35 + 0.25 * Math.sin(time / 600 + mx * 1.7)) + ')'; ctx.fillRect(px + (4 + hh % 7) * u, py - 5 * u, u, u);
+			}   // (the back layer: its rooms and passages stand out of the rock)
 			// ---- doors
 			const door = (d, col, big) => {
 				const x = d.x * t - camX, y = d.y * t - camY, u = k, hgt = big ? 26 : 22, w = big ? 16 : 12;

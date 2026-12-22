@@ -20,7 +20,8 @@ import { Tape } from '../../site/plat/tape.js';
 // changed no byte.
 // Rules 15 (act 2: the Gearmaw's hall's way deeper, the Fungal Hollows) changed no byte either.
 // Rules 16 (the Fungal Hollows' bounce caps, puffballs and spores) changed no byte.
-export const REPLAY_FORMAT = 16;
+// Rules 17 (the Hollows' creeping mould) changed no byte.
+export const REPLAY_FORMAT = 17;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;

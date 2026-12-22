@@ -37,7 +37,7 @@ import { findMachines, stepForge } from './forge.js';
 import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
 import { ST, placeStones, stepStones } from './stones.js';
 import { CU, findCurrents, stepCurrents } from './currents.js';
-import { HOLLOW_REV, stepSpores } from './hollows.js';
+import { HOLLOW_REV, MOULD_REV, stepSpores, placeMould, stepMould, stick } from './hollows.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -48,7 +48,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 16;
+export const RULES_REV = 17;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -69,6 +69,9 @@ export const DEEP_REV = 15;
 /** Rules 16 (stage C, the owner's pick: the Fungal Hollows' own mechanics): bounce caps, puffballs and their sleeping
  *  spores (hollows.js), from the Hollows' rules-16 templates (descent/levels/hollows2.js; rules 15's are kept as they were). */
 export { HOLLOW_REV };
+/** Rules 17 (stage C, the owner's pick): the Hollows' CREEPING MOULD (hollows.js): sticky patches on its floors that creep,
+ *  and burn. Placed when a level is entered, from its seed: rules 16's levels are built as they were. */
+export { MOULD_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev) => (rev >= DEEP_REV ? ['hollows'] : []);
 const GEN2_AREAS = (rev) => (rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -145,6 +148,7 @@ function load(s, lv, level) {
 	if (s.rev >= SE.REV && level === SE.IDOL_LEVEL && lv.area === 'roots' && lv.doors.length) placeIdol(s, lv);
 	if (s.rev >= CW.REV && s.crypt && !s.rescued && level === cryptLevel(s.seed) && lv.area === 'roots' && lv.doors && lv.doors.length) placeCrypt(s, lv);
 	if (s.rev >= ST.REV && lv.area === 'vaults' && !lv.boss) placeStones(s, lv, level);
+	if (s.rev >= MOULD_REV) { s.mould = null; if (lv.area === 'hollows' && !lv.boss) placeMould(s, lv, level); }
 	if (lv.shop) { const keeper = s.things.find((t) => t.k === 'keeper'); s.shop = { layer: lv.shop.layer === undefined ? 1 : lv.shop.layer, x0: lv.shop.x0, x1: lv.shop.x1, y0: lv.shop.y0, y1: lv.shop.y1, keeper: keeper ? keeper.id : 0 }; }
 	// the guild remembers a robbery: an enforcer stands at the exit of every level after it
 	if (s.guild.hostile) addThing(s, 'keeper', lv.exit.x * TS + (TS >> 1), (lv.exit.y + 1) * TS, 0);
@@ -259,6 +263,7 @@ function act(s, held, hit) {
 		else if (at) { s.lock = DOOR_TICKS; s.p.vx = 0; s.p.look = 0; }
 	}
 	if (s.lock === 0) stepAdventurer(s, held, hit);
+	if (s.rev >= MOULD_REV && s.mould) stick(s);   // (on mould: no faster than half a walk)
 	return false;
 }
 /** The world's part of a tick. */
@@ -266,6 +271,7 @@ function world(s) {
 	stepStones(s);
 	stepThings(s, { get jump() { return !!(s.prev & B.bit.jump); } });   // (is the seated adventurer holding Jump: a stomp's bounce)
 	if (s.rev >= HOLLOW_REV) stepSpores(s);   // (the puffballs' clouds)
+	if (s.rev >= MOULD_REV) stepMould(s);   // (the Hollows' mould: burnt, and creeping)
 	stepTrade(s);
 	stepBonds(s);
 	if (s.lvl.spring && s.t % 4 === 0 && s.drops.x.length < 1200) { const d = s.drops; d.x.push(s.lvl.spring.x * TS + (TS >> 1) + ((s.t >> 2) % 5 - 2) * 2 * SUB); d.y.push(s.lvl.spring.y * TS + 3 * SUB); d.vx.push(0); d.vy.push(0); d.k.push(0); }   // a flooding level's spring
@@ -379,6 +385,7 @@ export function snapshot(s) {
 	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
 	if (s.act) j.act = s.act;   // (rules 15: in act 2; only then, so older snapshots are as they were)
 	if (s.spores && s.spores.length) j.spores = s.spores.map((c) => ({ ...c }));   // (rules 16: spore clouds, only while there are any)
+	if (s.mould) j.mould = { at: [...s.mould.at], max: s.mould.max };   // (rules 17: the mould, only while there is any)
 	return j;
 }
 /** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
@@ -406,6 +413,7 @@ export function restore(j) {
 	}
 	if (j.act) s.act = j.act;
 	if (j.spores) s.spores = j.spores.map((c) => ({ ...c }));
+	if (j.mould) s.mould = { at: [...j.mould.at], max: j.mould.max }; else if (s.rev >= MOULD_REV) s.mould = null;
 	recount(s);
 	return s;
 }
