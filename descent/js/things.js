@@ -85,6 +85,12 @@ export const KINDS = Object.freeze({
 	gear: { w: 8, h: 8, mass: 2, fragile: 1, dmg: 1 },     // what it spits
 	// (the Fungal Hollows, rules 16, hollows.js)
 	puff: { w: 10, h: 9, mass: 1, pick: 1, fragile: 1, floats: 1 },   // a puffball: broken (a blow, a throw, a blast) it bursts into a cloud of spores
+	// (the Hollows' creatures, rules 18, fauna.js. fungus: the spores do not put it to sleep)
+	sporeling: { w: 10, h: 10, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1, prey: 1, fungus: 1 },   // it hops at you; killed, it bursts into spores
+	moth: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1 },                            // a glowmoth: drawn to your lantern, it hovers, then swoops
+	slug: { w: 14, h: 7, mass: 3, pick: 1, creature: 1, burns: 1, hp: 3 },                                      // a mould slug: harmless, slow; it leaves creeping mould
+	spitter: { w: 12, h: 12, mass: 9, creature: 1, hp: 2, fungus: 1 },                                           // a puff spitter: rooted; it spits spore balls at you
+	sporeball: { w: 6, h: 6, mass: 1, fragile: 1 },                                                              // what it spits: it bursts where it lands or touches you
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -149,7 +155,7 @@ const fast = (th) => Math.abs(th.vx) >= P.HURT || Math.abs(th.vy) >= P.HURT;
 export function breakThing(s, th) {
 	if (th.gone) return;
 	th.gone = 1; th.held = 0;
-	if (th.k === 'puff' && hooks.onPuff) hooks.onPuff(s, th);   // (its spores: hollows.js)
+	if ((th.k === 'puff' || th.k === 'sporeball') && hooks.onPuff) hooks.onPuff(s, th);   // (its spores: hollows.js)
 	unhold(s, th.id);
 	fx(s, 'shards', th.x + (kw(th) >> 1), th.y + (kh(th) >> 1), th.layer, 18);
 	if (hooks.onBreak) hooks.onBreak(s, th);

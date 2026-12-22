@@ -921,6 +921,33 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = '#5f3fa8'; poly(ctx, [X(w / 2), Y(-2 + bob), X(w), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 1 + bob), X(0), Y(h / 2 - 1 + bob)]);
 		ctx.fillStyle = '#b48cff'; poly(ctx, [X(w / 2), Y(0 + bob), X(w - 2), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 3 + bob), X(2), Y(h / 2 - 1 + bob)]);
 		ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 0.6), Y(h / 2 - 2 + bob), u * 1.2, u * 1.2);
+	} else if (th.k === 'sporeling') {   // (rules 18) a little cap on two legs: squat on the ground, stretched in a hop
+		const f = th.face, cx = w / 2, air = th.vy !== 0 && !th.dead, D = DECOR.hollows, lg = air ? 1.5 : Math.abs(Math.sin(time / 120 + th.id)) * 0.8;
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#d8cbb0'; ctx.lineWidth = Math.max(1, u); ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(X(cx - 2), Y(6)); ctx.lineTo(X(cx - 2.5 - lg), Y(h)); ctx.moveTo(X(cx + 2), Y(6)); ctx.lineTo(X(cx + 2.5 + lg), Y(h)); ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : D.capDark; poly(ctx, [X(cx - 5), Y(6.5), X(cx - 3.5), Y(air ? 0.5 : 2), X(cx + 3.5), Y(air ? 0.5 : 2), X(cx + 5), Y(6.5)]);
+		ctx.fillStyle = th.dead ? PAL.stone : D.cap; poly(ctx, [X(cx - 4), Y(5.5), X(cx - 2.5), Y(air ? 1.5 : 3), X(cx + 2), Y(air ? 1.5 : 3), X(cx + 1), Y(5)]);
+		if (!th.dead) { ctx.fillStyle = D.capLit; ctx.fillRect(X(cx - 2), Y(3.5), u, u); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2b1a2e'; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(7), u, u); }
+	} else if (th.k === 'moth') {   // (rules 18) a glowmoth: wide soft wings that beat, a glowing body; swooping, its wings fold back
+		const cx = w / 2, swoop = th.st === 2, flap = th.dead ? 0 : Math.sin(time / (swoop ? 40 : 70) + th.id) * (swoop ? 1.5 : 3.5);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#c9b8e8';
+		poly(ctx, [X(cx), Y(4), X(cx - 7), Y(1 - flap), X(cx - 6), Y(6), X(cx - 2), Y(7)]); poly(ctx, [X(cx), Y(4), X(cx + 7), Y(1 - flap), X(cx + 6), Y(6), X(cx + 2), Y(7)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#fff3b0'; poly(ctx, [X(cx - 1.2), Y(2), X(cx + 1.2), Y(2), X(cx + 1), Y(h), X(cx - 1), Y(h)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : PAL.danger; ctx.fillRect(X(cx - 1.2), Y(2.5), u * 0.9, u * 0.9); ctx.fillRect(X(cx + 0.4), Y(2.5), u * 0.9, u * 0.9); }
+	} else if (th.k === 'slug') {   // (rules 18) a mould slug: a low ridged body that ripples as it creeps; stalks with eyes
+		const f = th.face, cx = w / 2, rip = th.dead ? 0 : Math.sin(time / 160 + th.x / 512) * 0.6;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#4e5d3a'; poly(ctx, [X(cx - 7 * f), Y(h), X(cx - 6 * f), Y(3 + rip), X(cx - 1 * f), Y(1.5 - rip), X(cx + 4 * f), Y(2 + rip), X(cx + 7 * f), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#8f9e62'; for (let i = 0; i < 4; i++) ctx.fillRect(X(cx + (-5 + i * 3) * f), Y(3 + (i % 2) * 0.5), u, u);
+		if (!th.dead) { ctx.strokeStyle = '#8f9e62'; ctx.lineWidth = Math.max(1, 0.7 * u); ctx.beginPath(); ctx.moveTo(X(cx + 4 * f), Y(2)); ctx.lineTo(X(cx + 6 * f), Y(-1.5)); ctx.moveTo(X(cx + 3 * f), Y(2)); ctx.lineTo(X(cx + 4 * f), Y(-1.5)); ctx.stroke(); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#e8f0c8'; ctx.fillRect(X(cx + 6 * f) - u / 2, Y(-2), u, u); ctx.fillRect(X(cx + 4 * f) - u / 2, Y(-2), u, u); }
+	} else if (th.k === 'spitter') {   // (rules 18) a puff spitter: a squat bulb on a stalk, its mouth a ring that swells before it spits
+		const f = th.face, cx = w / 2, D = DECOR.hollows, swell = th.dead ? 0 : th.cool > 150 ? 1.5 : th.cool < 20 ? (20 - th.cool) / 13 : 0;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b5a3c'; ctx.fillRect(X(cx - 1.5), Y(7), 3 * u, (h - 7) * u);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#8a7350'; poly(ctx, [X(cx - 6 - swell), Y(8), X(cx - 5 - swell), Y(2), X(cx), Y(-swell), X(cx + 5 + swell), Y(2), X(cx + 6 + swell), Y(8)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#b8a27a'; poly(ctx, [X(cx - 4), Y(6), X(cx - 3), Y(2.5), X(cx + 1), Y(1.5), X(cx - 1), Y(5)]);
+		if (!th.dead) { ctx.fillStyle = '#3b2a1e'; ctx.fillRect(X(cx + 3 * f) - u, Y(3.5), 2.2 * u, 2.2 * u); ctx.fillStyle = D.glow; ctx.fillRect(X(cx + 3 * f) - u / 2, Y(4), u, u); }
+	} else if (th.k === 'sporeball') {   // what it spits: a pale ball trailing dust
+		ctx.fillStyle = '#d6e696'; poly(ctx, [X(3), Y(0), X(6), Y(3), X(3), Y(6), X(0), Y(3)]);
+		ctx.fillStyle = 'rgba(214,230,150,0.5)'; ctx.fillRect(X(3 - Math.sign(th.vx || 1) * 4), Y(2), 2 * u, 2 * u);
 	} else if (th.k === 'puff') {   // (rules 16) a puffball: a pale round of fungus, freckled, that breathes a little
 		const br = Math.sin(time / 500 + th.id) * 0.5;
 		ctx.fillStyle = '#b8a27a'; poly(ctx, [X(1), Y(h), X(0), Y(4 - br), X(2), Y(1 - br), X(5), Y(0 - br), X(8), Y(1 - br), X(w), Y(4 - br), X(w - 1), Y(h)]);
@@ -1132,6 +1159,8 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'spit') {   // (rules 18) a puff spitter spits: a ring of dust at its mouth
+		const a = 1 - e.t / 10; ctx.strokeStyle = 'rgba(214,230,150,' + (0.8 * (1 - a)) + ')'; ctx.lineWidth = Math.max(1, k); ctx.beginPath(); ctx.arc(x, y + 3 * k, (3 + a * 6) * k, 0, Math.PI * 2); ctx.stroke();
 	} else if (e.k === 'zzz') {   // asleep in the spores: Zs drifting up
 		const age = 150 - e.t;
 		ctx.fillStyle = '#e8f4ff';

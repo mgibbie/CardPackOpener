@@ -20,7 +20,7 @@ export function burst(s, x, y, layer) {
 	(s.spores = s.spores || []).push({ x, y, l: layer, t: SP.TICKS });
 	s.fx.push({ k: 'spores', x, y, layer, t: 24 });
 }
-thingHooks.onPuff = (s, th) => { if (s.rev >= HOLLOW_REV) burst(s, th.x + ((KINDS.puff.w * SUB) >> 1), th.y + ((KINDS.puff.h * SUB) >> 1), th.layer); };
+thingHooks.onPuff = (s, th) => { if (s.rev >= HOLLOW_REV) burst(s, th.x + ((KINDS[th.k].w * SUB) >> 1), th.y + ((KINDS[th.k].h * SUB) >> 1), th.layer); };
 
 const inCloud = (c, x, y) => { const dx = x - c.x, dy = y - c.y; return dx * dx + dy * dy <= SP.R * SP.R; };
 
@@ -38,7 +38,7 @@ export function stepSpores(s) {
 		} else if (p.drowse) { p.drowse = Math.max(0, p.drowse - 2); if (!p.drowse) delete p.drowse; }
 	});
 	for (const th of s.things) {
-		if (th.gone || th.dead || !KINDS[th.k].creature || KINDS[th.k].boss) continue;
+		if (th.gone || th.dead || !KINDS[th.k].creature || KINDS[th.k].boss || KINDS[th.k].fungus) continue;   // (the Hollows' own fungi breathe spores)
 		const w = KINDS[th.k].w * SUB, h = KINDS[th.k].h * SUB;
 		if (s.spores.some((c) => c.l === th.layer && inCloud(c, th.x + (w >> 1), th.y + (h >> 1)))) th.stun = Math.max(th.stun || 0, SP.CREATURE_SLEEP);
 	}
