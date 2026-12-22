@@ -829,6 +829,7 @@ function depthShade(ctx, g, t, camX, camY, W, H) {
 	ctx.imageSmoothingEnabled = sm;
 }
 
+const FF_SHOW = 100;   // (a frost brute holds its next snowball once it has rested this far from its last throw)
 /** (stage B polish) The camera looks ahead: the view eases toward where the adventurer faces and runs, up to 40 px,
  * kept inside the level. The renderer's own memory: the game's camera (s.cam) is not changed. calm: none (stills, tests). */
 const LOOK_MAX = 40, LOOK_EASE = 0.05;
@@ -984,6 +985,38 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#8a7350'; poly(ctx, [X(cx - 6 - swell), Y(8), X(cx - 5 - swell), Y(2), X(cx), Y(-swell), X(cx + 5 + swell), Y(2), X(cx + 6 + swell), Y(8)]);
 		ctx.fillStyle = th.dead ? PAL.stone : '#b8a27a'; poly(ctx, [X(cx - 4), Y(6), X(cx - 3), Y(2.5), X(cx + 1), Y(1.5), X(cx - 1), Y(5)]);
 		if (!th.dead) { ctx.fillStyle = '#3b2a1e'; ctx.fillRect(X(cx + 3 * f) - u, Y(3.5), 2.2 * u, 2.2 * u); ctx.fillStyle = D.glow; ctx.fillRect(X(cx + 3 * f) - u / 2, Y(4), u, u); }
+	} else if (th.k === 'rimewing') {   // (rules 22) a frost bat: pale, frosted wings; folded on its roost
+		const cx = w / 2, down = th.dead || th.stun > 0, flap = th.st === 0 || down ? 0 : Math.sin(time / 45 + th.id) * 4;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#7fb2d0';
+		if (th.st === 0 && !down) poly(ctx, [X(cx - 4), Y(0), X(cx + 4), Y(0), X(cx + 2), Y(h), X(cx - 2), Y(h)]);
+		else { poly(ctx, [X(cx), Y(3), X(cx - 9), Y(1 - flap), X(cx - 4), Y(6)]); poly(ctx, [X(cx), Y(3), X(cx + 9), Y(1 - flap), X(cx + 4), Y(6)]); ctx.fillStyle = 'rgba(242,251,255,0.7)'; ctx.fillRect(X(cx - 7), Y(2 - flap * 0.8), u, u); ctx.fillRect(X(cx + 6), Y(2 - flap * 0.8), u, u); }
+		ctx.fillStyle = th.dead ? PAL.stone : '#d8eef8'; poly(ctx, [X(cx - 3), Y(2), X(cx + 3), Y(2), X(cx), Y(h)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx - 2) - u / 2, Y(3.2), u * 1.2, u * 1.2); ctx.fillRect(X(cx + 1.4) - u / 2, Y(3.2), u * 1.2, u * 1.2); }
+	} else if (th.k === 'seal') {   // (rules 22) a skate seal: sleek, low, its belly pale; leaning into its slide
+		const f = th.face, cx = w / 2, sl = Math.min(1, Math.abs(th.ay || 0) / 400);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#4f6a80'; poly(ctx, [X(cx - 8 * f), Y(h), X(cx - 7 * f), Y(4 + sl), X(cx - 2 * f), Y(2), X(cx + 5 * f), Y(1.5 + sl), X(cx + 8 * f), Y(4 + sl), X(cx + 7 * f), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#c9dde8'; poly(ctx, [X(cx - 6 * f), Y(h), X(cx + 6 * f), Y(h), X(cx + 3 * f), Y(h - 2.5)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#3a4f60'; poly(ctx, [X(cx - 8 * f), Y(h - 1), X(cx - 11 * f), Y(h - 3 - sl), X(cx - 10 * f), Y(h)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c1418'; ctx.fillRect(X(cx + 5 * f) - u / 2, Y(3), u * 1.2, u * 1.2); if (sl > 0.5) { ctx.fillStyle = 'rgba(242,251,255,0.6)'; ctx.fillRect(X(cx - 10 * f), Y(h - 1), 2 * u, u); } }
+	} else if (th.k === 'lurker') {   // (rules 22) a snow lurker: hidden, a mound of snow with a glint of eyes; out, a white maw on legs
+		const cx = w / 2;
+		if (th.st === 0 && !th.dead) {
+			ctx.fillStyle = DECOR.frost.iceLit; poly(ctx, [X(0), Y(h), X(2), Y(h - 3), X(cx), Y(h - 4.5), X(w - 2), Y(h - 3), X(w), Y(h)]);
+			if (Math.floor(time / 900 + th.id) % 3 === 0) { ctx.fillStyle = '#2f8aa8'; ctx.fillRect(X(cx - 2), Y(h - 3), u, 0.6 * u); ctx.fillRect(X(cx + 1), Y(h - 3), u, 0.6 * u); }
+		} else {
+			const f = th.face, open = th.dead ? 0 : Math.abs(Math.sin(time / 120)) * 1.5;
+			ctx.fillStyle = th.dead ? PAL.stoneDark : '#e8f4fa'; poly(ctx, [X(cx - 7), Y(h), X(cx - 6), Y(2), X(cx), Y(0), X(cx + 6), Y(2), X(cx + 7), Y(h)]);
+			if (!th.dead) { ctx.fillStyle = '#5a1e2a'; poly(ctx, [X(cx + 1 * f), Y(4 - open), X(cx + 6 * f), Y(3.5 - open), X(cx + 6 * f), Y(6), X(cx + 1 * f), Y(6)]); ctx.fillStyle = '#ffffff'; for (let i = 0; i < 3; i++) poly(ctx, [X(cx + (2 + i * 1.5) * f), Y(4 - open), X(cx + (2.7 + i * 1.5) * f), Y(5.3 - open), X(cx + (3.4 + i * 1.5) * f), Y(4 - open)]); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx - 2 * f) - u / 2, Y(2), u * 1.2, u * 1.2); }
+		}
+	} else if (th.k === 'brute') {   // (rules 22) a frost brute: a hulk of white fur, horns, a snowball raised to throw
+		const f = th.face, cx = w / 2, throwing = th.st === 2 && th.ax > 0, step = th.dead ? 0 : Math.sin((th.x / 256) / 3) * 1.2;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#9ab0bf'; poly(ctx, [X(cx - 5 + step), Y(h), X(cx - 5), Y(14), X(cx - 1), Y(14), X(cx - 1 - step), Y(h)]); poly(ctx, [X(cx + 1 + step), Y(h), X(cx + 1), Y(14), X(cx + 5), Y(14), X(cx + 5 - step), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#e8f4fa'; poly(ctx, [X(cx - 8), Y(16), X(cx - 7), Y(5), X(cx - 3), Y(2), X(cx + 3), Y(2), X(cx + 7), Y(5), X(cx + 8), Y(16)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#bcd4e0'; poly(ctx, [X(cx - 3), Y(15), X(cx - 4), Y(8), X(cx + 2 * f), Y(7), X(cx + 3), Y(15)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b5a4a'; poly(ctx, [X(cx - 4), Y(2.5), X(cx - 6), Y(-1.5), X(cx - 2.5), Y(1.5)]); poly(ctx, [X(cx + 4), Y(2.5), X(cx + 6), Y(-1.5), X(cx + 2.5), Y(1.5)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(4.5), u * 1.3, u * 1.3); const hx = throwing ? cx + 4 * f : cx + 8 * f, hy = throwing ? 0 : 11; ctx.strokeStyle = '#e8f4fa'; ctx.lineWidth = Math.max(1, 2 * u); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(cx + 6 * f), Y(7)); ctx.lineTo(X(hx), Y(hy)); ctx.stroke(); if (th.cool > FF_SHOW) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(X(hx), Y(hy - 1), 2 * u, 0, Math.PI * 2); ctx.fill(); } }
+	} else if (th.k === 'snowball') {
+		ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(X(3), Y(3), 3 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#c9dde8'; ctx.fillRect(X(3), Y(3), 2 * u, 2 * u);
 	} else if (th.k === 'icicle') {   // (rules 21) a great icicle; it trembles before it drops
 		const jit = th.st === 1 ? (Math.floor(time / 40) % 2 ? 0.6 : -0.6) : 0, D = DECOR.frost;
 		ctx.fillStyle = D.iceDark; poly(ctx, [X(0 + jit), Y(0), X(w + jit), Y(0), X(w / 2 + jit), Y(h)]);
@@ -1236,6 +1269,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'snowburst') {   // (rules 22) a puff of snow: a lurker bursting up, a snowball bursting
+		const a = 1 - e.t / 20; ctx.fillStyle = 'rgba(242,251,255,' + (0.9 * (1 - a)) + ')';
+		for (let i = 0; i < 9; i++) { const ang = Math.PI + i * Math.PI / 8, r = (2 + a * 14) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.8, 2 * k, 2 * k); }
 	} else if (e.k === 'iceshards') {   // (rules 21) a lid of ice breaks: shards flung up
 		const a = 1 - e.t / 20; ctx.fillStyle = 'rgba(220,240,255,' + (1 - a) + ')';
 		for (let i = 0; i < 8; i++) { const ang = Math.PI + i * Math.PI / 7, r = (3 + a * 16) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r - a * 6 * k, 2 * k, 1.2 * k); }

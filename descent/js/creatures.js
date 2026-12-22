@@ -227,6 +227,7 @@ export function touch(s, KINDS, input) {
 		const ph = height(p);
 		if (!overlap(th.x, th.y, w, h, p.x, p.y, M.W, ph)) continue;
 		if (th.k === 'wisp') { if (th.cool === 0 && hurtPlayer(s, 1, srcBite(th))) th.cool = C.WISP_REST; continue; }   // no stomping a wisp
+		if (th.k === 'lurker' && th.st === 0) continue;   // (rules 22) under the snow: unseen, it neither bites nor is stomped
 		// landing on it: a stomp (also on a stunned one). Not in the moment after a hit: being knocked up by a bite and
 		// coming down on the biter is not a stomp
 		if (p.mode === 'air' && p.vy > 0 && p.inv <= H.BLINK - C.STOMP_AFTER_HIT && p.y + ph - th.y <= C.STOMP_REACH * SUB + p.vy) {
@@ -244,7 +245,8 @@ export function touch(s, KINDS, input) {
 		const dir = sign(p.x + (M.W >> 1) - (th.x + (w >> 1))) || 1;
 		if (K.bite >= 2) stunPlayer(s, H.STUN, dir * 700, -500, srcBite(th));
 		else if (p.mode !== 'stun') { if (p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle') p.mode = 'air'; p.vx = dir * 520; p.vy = -380; }
-		if (th.k === 'wing') th.cool = C.WING_AWAY;
+		if (th.k === 'wing' || th.k === 'rimewing') th.cool = C.WING_AWAY;
+		if (K.cold) p.chill = 180;   // (rules 22) a cold bite: chilled (frost.js)
 		if (th.k === 'maw') th.cool = C.MAW_REST;
 		if (th.k === 'armour') th.cool = C.ARMOUR_REST;
 	}

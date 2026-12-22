@@ -14,6 +14,13 @@ import { sitNear } from './team.js';
 import { burst } from './hollows.js';
 
 export const FAUNA_REV = 18;
+/** A lob that comes down about `dx` away: its usual rise, or a higher one when that is too short at its top speed across
+ *  (rules 22: before, a spitter's spore ball reached under 2 tiles though it spat at you from 9). -> { vx, vy } */
+export function lob(dx, vy0, vxMax, vyMax = 1400) {   // (vxMax under 900, things.js P.HURT: a lob is not a knock-down)
+	let air = fdiv(2 * vy0, 84);
+	if (Math.abs(dx) > vxMax * air) air = Math.min(fdiv(2 * vyMax, 84), Math.ceil(Math.abs(dx) / vxMax));
+	return { vx: clamp(fdiv(dx, Math.max(1, air)), -vxMax, vxMax), vy: -Math.min(vyMax, air * 42) };
+}
 export const FA = Object.freeze({
 	SPORE_SEES: 7 * 16, SPORE_HOP_X: 380, SPORE_HOP_Y: 700, SPORE_REST: 60,
 	MOTH_KEEP: 40, MOTH_SPEED: 150, MOTH_SWOOP: 330, MOTH_EVERY: 150, MOTH_SWOOP_FOR: 32, MOTH_SEES: 10 * 16,
@@ -86,8 +93,8 @@ wills.spitter = (s, th, g, w, h) => {
 	if (th.cool === 0) {
 		// an arc that comes down about where you stand: the time aloft is the rise and the fall of SPIT_VY
 		const flight = fdiv(2 * -FA.SPIT_VY, 84);   // (things.js P.GRAV)
-		const vx = clamp(fdiv(to.dx, Math.max(1, flight)), -FA.SPIT_MAX_VX, FA.SPIT_MAX_VX);
-		addThing(s, 'sporeball', th.x + (w >> 1) + th.face * 6 * SUB, th.y + 4 * SUB, th.layer, { vx, vy: FA.SPIT_VY, by: th.id, why: 'a puff spitter\'s spore ball' });
+		const old = { vx: clamp(fdiv(to.dx, Math.max(1, flight)), -FA.SPIT_MAX_VX, FA.SPIT_MAX_VX), vy: FA.SPIT_VY }, aim = s.rev >= 22 ? lob(to.dx, -FA.SPIT_VY, 880) : old;   // (rules 22: it reaches you)
+		addThing(s, 'sporeball', th.x + (w >> 1) + th.face * 6 * SUB, th.y + 4 * SUB, th.layer, { vx: aim.vx, vy: aim.vy, by: th.id, why: 'a puff spitter\'s spore ball' });
 		s.fx.push({ k: 'spit', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 10 });
 		th.cool = FA.SPIT_REST;
 	}

@@ -14,11 +14,12 @@ import { M, height } from './move.js';
 import { KINDS } from './things.js';
 
 export const FROST_REV = 21;
+export const hooks = { fauna: null };
 export const FR = Object.freeze({ ICE_RUNS: 1, ICE_MIN: 3, ICICLES: 7, ICICLE_UNDER: 12, ICICLE_SEES: 8, ICICLE_SHAKE: 24, BREAK_V: 1100, CHILL: 180, CHILL_SPEED: 270, AWAY: 6 });
 const TS = T * SUB;
 
 /** Lays the Frost on a freshly built level (lv: gen2's), from its seed. -> lv */
-export function frostify(lv, seed, level) {
+export function frostify(lv, seed, level, rev = 21) {
 	const g = lv.front, rng = streams(seed)('frost:' + level);
 	const wet = new Set((lv.liquids || []).map((q) => q.x + ',' + q.y));
 	const near = (x, y, p, d) => Math.abs(x - p.x) + Math.abs(y - p.y) < d;
@@ -49,6 +50,7 @@ export function frostify(lv, seed, level) {
 	const taken = [];
 	for (const p of spots) { if (taken.length >= FR.ICICLES) break; if (taken.every((q) => Math.abs(q.x - p.x) > 2 || q.y !== p.y)) taken.push(p); }
 	for (const p of taken) (lv.things = lv.things || []).push({ k: 'icicle', x: p.x, y: p.y, hang: 1 });
+	if (rev >= 22 && hooks.fauna) hooks.fauna(lv, rng, level);   // (rules 22: its creatures, frostfauna.js)
 	return lv;
 }
 
