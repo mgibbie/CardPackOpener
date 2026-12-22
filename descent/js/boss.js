@@ -108,4 +108,6 @@ export function stepBoss(s) {
 	s.fx.push({ k: 'boom', x: th.x + (w >> 1), y: th.y + (h >> 1), layer: th.layer, t: 26 });
 	th.gone = 1;
 	s.lvl.exit = { x: s.boss.way.x, y: s.boss.way.y };   // the way out opens
+	// (rules 15, the owner: cash out or go deeper) and beside it, the way DEEPER, into act 2
+	if (s.rev >= 15) s.lvl.exit2 = { x: s.boss.way.x - 7, y: s.boss.way.y, to: 'deeper' };
 }

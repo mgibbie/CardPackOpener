@@ -47,7 +47,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 14;
+export const RULES_REV = 15;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -61,7 +61,13 @@ export const FORGE_REV = 13;
 /** Rules 14 (stage A4): the Vaults and the Hidden Archive by gen2 too (vaults.js, archive.js): every area. And each area's gold
  *  as it was before gen2 (the owner, 2026-12-21: "Match the old gold"): the templates' treasure trimmed to a budget. */
 export const VAULT_REV = 14;
-const GEN2_AREAS = (rev) => (rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
+/** Rules 15 (stage C, the owner 2026-12-21: "3 acts, Gearmaw ends act 1"; "Choose: cash out or go deeper"): the Gearmaw's
+ *  hall opens 2 ways when it falls. Its way out ends the run, won, as before; the other goes DEEPER, into act 2 (the Fungal
+ *  Hollows first, descent/levels/hollows.js). Going deeper keeps the Gearmaw's stars; act 2's levels add theirs. */
+export const DEEP_REV = 15;
+/** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
+export const ACT2 = (rev) => (rev >= DEEP_REV ? ['hollows'] : []);
+const GEN2_AREAS = (rev) => (rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
@@ -69,7 +75,7 @@ function makeLevel(s, level) {
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
-export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 } });
+export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 }, hollows: { name: 'The Fungal Hollows', levels: 3 } });
 /** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken; archive: the sealed door was opened). */
 export const route = (rev, branch, archive) => (rev >= 4 ? (archive ? ['roots', branch || 'cisterns', 'vaults', 'archive'] : ['roots', branch || 'cisterns', 'vaults']) : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
 /** How many generated levels a run has before the Gearmaw. */
@@ -78,14 +84,21 @@ export const levelsOf = (s) => route(s.rev, s.branch, s.archive).reduce((n, a) =
 export function whereIs(s, level = s.level) {
 	let left = level;
 	for (const a of route(s.rev, s.branch, s.archive)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels }; left -= AREAS[a].levels; }
+	if (left === 1) return { area: 'boss', n: 1, of: 1 };
+	left -= 1;   // (past the Gearmaw's hall: act 2, rules 15)
+	for (const a of ACT2(s.rev)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels, act: 2 }; left -= AREAS[a].levels; }
 	return { area: 'boss', n: 1, of: 1 };
 }
+/** Act 2's levels (0 before rules 15). */
+export const deepLevels = (s) => ACT2(s.rev).reduce((n, a) => n + AREAS[a].levels, 0);
+/** Levels cleared: the whole of act 1 and the hall once the Gearmaw is beaten and left; then act 2's. */
+export const cleared = (s) => (s.phase === 'won' ? (s.act === 2 ? s.level : levelsOf(s) + 1) : s.level - 1);
 export const B = buttons(BUTTONS);
 export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 11)
 export const LEVELS = 10;                  // a run by today's rules: 4 + 3 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
 export const BOSS_NAME = 'The Gearmaw';
 // stars are paid once, when a run ends (plan section 12): 1 a level cleared, 1 per 2,000 gold, 25 for the Gearmaw
-export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15 });
+export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15, DEEP: 10 });   // (DEEP: act 2 come through, rules 15)
 export const DOOR_TICKS = 18;              // a layer door takes this long; nothing else happens meanwhile
 export const AREA = 'The Rootworks';
 const TS = T * SUB;
@@ -200,8 +213,8 @@ export function doorAt(s) {
 	const paying = atCounter(s);
 	if (paying) return { kind: 'buy', th: paying };
 	// (the Rootworks' last level has two ways down: each door says where it goes)
-	if (s.layer === 0 && tx === s.lvl.exit.x && ty === s.lvl.exit.y) return { kind: 'exit', to: s.lvl.exit2 ? 'cisterns' : '' };
-	if (s.layer === 0 && s.lvl.exit2 && tx === s.lvl.exit2.x && ty === s.lvl.exit2.y) return { kind: 'exit', to: 'forge' };
+	if (s.layer === 0 && tx === s.lvl.exit.x && ty === s.lvl.exit.y) return { kind: 'exit', to: s.lvl.exit2 && s.lvl.exit2.to !== 'deeper' ? 'cisterns' : '' };
+	if (s.layer === 0 && s.lvl.exit2 && tx === s.lvl.exit2.x && ty === s.lvl.exit2.y) return { kind: 'exit', to: s.lvl.exit2.to || 'forge' };   // (the Rootworks' second way: the Forge; the Gearmaw's hall's: deeper)
 	// (the sealed door, secret.js: it opens only to the restored idol)
 	if (s.layer === 0 && s.lvl.seal && tx === s.lvl.seal.x && ty === s.lvl.seal.y) return hasRestoredIdol(s) ? { kind: 'exit', to: 'archive' } : { kind: 'sealed' };
 	const door = s.lvl.doors.find((d) => d.x === tx && d.y === ty);
@@ -224,9 +237,11 @@ function act(s, held, hit) {
 			if (s.train) { s.phase = 'won'; return true; }   // the course is done
 			companionsHome(s);
 			if (at.to === 'archive') { s.archive = 1; s.secret = Math.max(s.secret, 3); const idol = thingById(s, s.p.hold); if (idol) { idol.gone = 1; s.p.hold = 0; } }   // the door keeps the idol
+				else if (at.to === 'deeper') s.act = 2;   // (rules 15) past the Gearmaw, into act 2: its stars are kept
 				else if (at.to) s.branch = at.to;   // the way down is chosen
 			s.bank = { levels: s.level, gold: goldOf(s) };   // what an abandoned run still pays: what you had at the last exit
-			if (s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
+			if (s.act !== 2 && s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
+			if (s.act === 2 && s.level >= levelsOf(s) + 1 + deepLevels(s)) { s.phase = 'won'; return true; }   // (act 2's last level, for now: up and out, won)
 			load(s, s.level === levelsOf(s) ? arena() : makeLevel(s, s.level + 1), s.level + 1);
 			return true;
 		}
@@ -356,6 +371,7 @@ export function snapshot(s) {
 		drops: { x: s.drops.x.slice(), y: s.drops.y.slice(), vx: s.drops.vx.slice(), vy: s.drops.vy.slice(), k: s.drops.k.slice() },
 	};
 	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
+	if (s.act) j.act = s.act;   // (rules 15: in act 2; only then, so older snapshots are as they were)
 	return j;
 }
 /** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
@@ -381,6 +397,7 @@ export function restore(j) {
 		s.team = j.team.map((m) => ({ p: older(m.p), layer: m.layer, lock: m.lock, prev: m.prev, cam: { x: m.cam.x, y: m.cam.y }, hist: m.hist.map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char | 0 }));
 		const first = s.team[0]; s.p = first.p; s.cam = first.cam; s.hist = first.hist;
 	}
+	if (j.act) s.act = j.act;
 	recount(s);
 	return s;
 }
@@ -392,19 +409,19 @@ export const view = (s) => s;
 export function stars(s) {
 	if (s.train) return 0;
 	const won = s.phase === 'won';
-	const n = ((won ? levelsOf(s) + 1 : s.level - 1) - skipped(s)) * STARS.LEVEL + fdiv(goldOf(s), STARS.GOLD_PER) + (won ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0);
+	const n = (cleared(s) - skipped(s)) * STARS.LEVEL + fdiv(goldOf(s), STARS.GOLD_PER) + (won || s.act === 2 ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0) + (won && s.act === 2 ? STARS.DEEP : 0);
 	return s.start ? fdiv(n, 2) : n;   // a tunnel run pays half
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
-export const starsBanked = (s) => { if (s.train) return 0; const n = Math.max(0, s.bank.levels - skipped(s)) * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER) + (s.archive ? STARS.ARCHIVE : 0); return s.start ? fdiv(n, 2) : n; };
+export const starsBanked = (s) => { if (s.train) return 0; const n = Math.max(0, s.bank.levels - skipped(s)) * STARS.LEVEL + fdiv(s.bank.gold, STARS.GOLD_PER) + (s.archive ? STARS.ARCHIVE : 0) + (s.act === 2 ? STARS.BOSS : 0); return s.start ? fdiv(n, 2) : n; };
 /** For spectator bets: the levels cleared so far. */
-export const progress = (s) => (s.phase === 'won' ? levelsOf(s) + 1 : s.level - 1);
+export const progress = (s) => cleared(s);
 
 /** Where a level is, in words: "The Rootworks 2 of 4", or "The Gearmaw". */
 export const place = (s) => { if (s.train) return 'The training course'; const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + (w.of > 1 ? ' ' + w.n + ' of ' + w.of : ''); };
 /** The name of the area a run is in. */
 export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name; };
-export const label = (s) => (s.phase === 'won' ? BOSS_NAME + ' is beaten' : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+export const label = (s) => (s.phase === 'won' ? (s.act === 2 ? 'Through ' + AREAS[ACT2(s.rev)[ACT2(s.rev).length - 1]].name.replace(/^The /, 'the ') : BOSS_NAME + ' is beaten') : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };

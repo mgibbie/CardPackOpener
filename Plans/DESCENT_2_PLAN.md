@@ -170,6 +170,13 @@ C is the bulk: 5 new areas, ~65 creatures, ~50 items. It will take many sessions
 4. **Scope: past Spelunky 2.** The counts of section 3 C: 16+ places, 80+ creatures, 3 bosses + 8 mini-bosses, 60+ items,
    20 characters, the Arena, an endless deep mode.
 
+5. **(2026-12-21) The run's shape: 3 acts, the Gearmaw ends act 1.** Act 1 is today's run, unchanged. Act 2: a new area,
+   a second branch (2 new areas, one taken), a new area, then boss 2. Act 3: a last new area, then the final boss.
+6. **(2026-12-21) After the Gearmaw: cash out or go deeper.** Its hall opens 2 ways: out (the run won, paid as before) or
+   deeper, into act 2. Going deeper keeps the Gearmaw's stars.
+7. **(2026-12-21) The first new area: the Fungal Hollows** (glowing caps, spores that put you to sleep, bounce mushrooms,
+   creeping mould). Built: rules 15 (the way deeper, the Hollows' levels and look); its mechanics and creatures next.
+
 ## 6. Sources (read 2026-12-20)
 - Spelunky Classic's generator: tinysubversions.com/spelunkyGen/ and /spelunkyGen2/; tinysubversions.com 2010 modding tutorial.
 - Spelunky 2:

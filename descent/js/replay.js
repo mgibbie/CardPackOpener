@@ -18,7 +18,8 @@ import { Tape } from '../../site/plat/tape.js';
 // and which way down it took (bit 6: the Forge).
 // Rules 8 (the Vaults' rolling stones) 9 (the Cisterns' currents) and 10 (the Rootworks built by gen2.js), 11 (gen2's machine rooms and feelings), 12 (the Cisterns by gen2), 13 (the Forge by gen2), 14 (the Vaults and the Archive by gen2; the old gold)
 // changed no byte.
-export const REPLAY_FORMAT = 14;
+// Rules 15 (act 2: the Gearmaw's hall's way deeper, the Fungal Hollows) changed no byte either.
+export const REPLAY_FORMAT = 15;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
