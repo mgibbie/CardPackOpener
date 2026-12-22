@@ -43,6 +43,8 @@ import HOLLOWS from '../levels/hollows.js';
 import HOLLOWS2 from '../levels/hollows2.js';
 import HOLLOWS3 from '../levels/hollows3.js';
 import HOLLOWS4 from '../levels/hollows4.js';
+import FROST from '../levels/frost.js';
+import CRYSTAL from '../levels/crystal.js';
 import ARCHIVE from '../levels/archive.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
@@ -78,7 +80,7 @@ const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, g
 
 /** Each area's template set: the generic file under its own. */
 /** Each area's files, laid over generic.js in turn (the Hidden Archive is the Vaults' rooms under its own rules). */
-const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS], hollows2: [HOLLOWS2], hollows3: [HOLLOWS3], hollows4: [HOLLOWS4] };
+const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS], hollows2: [HOLLOWS2], hollows3: [HOLLOWS3], hollows4: [HOLLOWS4], frost: [FROST], crystal: [CRYSTAL] };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {

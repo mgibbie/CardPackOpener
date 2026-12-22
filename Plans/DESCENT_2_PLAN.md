@@ -177,6 +177,14 @@ C is the bulk: 5 new areas, ~65 creatures, ~50 items. It will take many sessions
 7. **(2026-12-21) The first new area: the Fungal Hollows** (glowing caps, spores that put you to sleep, bounce mushrooms,
    creeping mould). Built: rules 15 (the way deeper, the Hollows' levels and look); its mechanics and creatures next.
 
+8. **(2026-12-22) The rest of act 2.** Below the Fungal Hollows, a BRANCH: the **Frost Deeps** (ice that slides, icicles
+   that drop, frozen pools you can break, cold that slows you) or the **Crystal Mines** (mine-cart rails, crystals that
+   reflect light and lasers, gem veins, cave-ins), chosen by **two doors on the Hollows' last level, like the Rootworks'**.
+   Then act 2's last area for every run, the **Clockwork Depths** (a buried machine: gears, pistons, conveyor floors,
+   timed doors, steam vents; ties back to the Gearmaw). Then **boss 2, Mother Cap**: a giant fungal queen rooted in her
+   hall, spawning sporelings, flooding the room with spore clouds, her weak spot under her cap when she rears. Act 2 is
+   Hollows -> Frost Deeps | Crystal Mines -> Clockwork Depths -> Mother Cap; there, cash out or go on to act 3.
+
 ## 6. Sources (read 2026-12-20)
 - Spelunky Classic's generator: tinysubversions.com/spelunkyGen/ and /spelunkyGen2/; tinysubversions.com 2010 modding tutorial.
 - Spelunky 2:

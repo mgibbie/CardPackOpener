@@ -23,7 +23,8 @@ import { Tape } from '../../site/plat/tape.js';
 // Rules 17 (the Hollows' creeping mould) changed no byte.
 // Rules 18 (the Hollows' first four creatures) changed no byte.
 // Rules 19 (the Hollows' second four creatures) changed no byte.
-export const REPLAY_FORMAT = 19;
+// Rules 20 (act 2's branch: the Frost Deeps or the Crystal Mines) changed no byte.
+export const REPLAY_FORMAT = 20;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;

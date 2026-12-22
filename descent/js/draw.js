@@ -24,6 +24,8 @@ const AREA_LOOK = {
 	vaults: { rock: ['#35322a', '#3d3a30', '#2c2a23'], lit: '#a39a7c', top: '#e8c14a', topDark: '#8a6f1e' },
 	archive: { rock: ['#2c2838', '#342f42', '#25212f'], lit: '#9186ad', top: '#b48cff', topDark: '#5f3fa8' },
 	hollows: { rock: ['#2a2535', '#312b3e', '#231f2d'], lit: '#8a7fa8', top: '#5ee0c8', topDark: '#2a8a7c' },   // (act 2: violet rock, glowing moss)
+	frost: { rock: ['#2b3a48', '#324454', '#25323f'], lit: '#a9cbe0', top: '#eef8ff', topDark: '#8fbcd8' },     // (rules 20: blue ice-rock under snow)
+	crystal: { rock: ['#2a2a33', '#31313c', '#23232b'], lit: '#9aa0b8', top: '#d08cff', topDark: '#6a3fa8' },  // (rules 20: slate, crystal-studded)
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -74,7 +76,7 @@ export function glows(ctx, src, s, k, time, W, H) {
 // number, so nothing is kept, saved or replayed. Dust everywhere (lit only near the light: drawn under the shade); and
 // each area's own, glowing over it: the Forge's embers rising, the Rootworks' spores, the Archive's motes; the Cisterns'
 // drips falling under it.
-const AIR = { hollows: { glow: '140,255,220', n: 24 }, roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
+const AIR = { frost: { drip: 'rgba(240,250,255,0.75)', n: 26 }, crystal: { glow: '220,150,255', n: 16 }, hollows: { glow: '140,255,220', n: 24 }, roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
 export function motes(ctx, s, k, time, glowing) {
 	const area = s.lvl.area || 'roots', A = AIR[area] || AIR.roots, Wv = VIEW_W + 40, Hv = VIEW_H + 40, cam = s.cam;
 	const at = (i, salt, vx, vy, par) => { const q = hash(i, salt, s.level); return [wrapA((q % 997) - cam.x * par + time * vx, Wv) - 20, wrapA(((q >>> 10) % 991) - cam.y * par + time * vy, Hv) - 20, q]; };
@@ -113,6 +115,8 @@ export const DECOR = {
 	forge: { slag: '#5a3b2e', slagLit: '#8a5a3a', ember: '#ff8a2a', emberHot: '#ffd27a', soot: 'rgba(10,6,4,0.45)' },
 	vaults: { mortar: 'rgba(14,12,8,0.55)', trim: '#c9a43a', trimDark: '#7a5f1e', chain: '#4a4f55', chainLit: '#7d858c' },
 	archive: { crystal: '#b48cff', crystalLit: '#e2d2ff', crystalDark: '#5f3fa8', rune: 'rgba(190,150,255,0.55)', mortar: 'rgba(10,8,16,0.5)' },
+	frost: { ice: '#bfe4f5', iceLit: '#f2fbff', iceDark: '#7fb2d0', glint: 'rgba(242,251,255,0.8)' },
+	crystal: { gem: '#d08cff', gemLit: '#f3dcff', gemDark: '#6a3fa8', gem2: '#7fe0f5', gem2Dark: '#2f8aa8', beam: '#6b4a2e', beamLit: '#8f6a44' },
 	hollows: { cap: '#b85fd0', capDark: '#7a3a92', capLit: '#f0b8ff', stem: '#e8dccb', glow: '#7ff5df', glowDark: '#2fa894', bracket: '#c9a46a', bracketDark: '#8a6a3c', myc: 'rgba(225,240,255,0.42)', vein: 'rgba(127,245,223,0.55)' },
 };
 DECOR.boss = DECOR.roots;
@@ -135,6 +139,8 @@ function decorate(ctx, g, tx, ty, x, y, t, u, h, pal) {
 		else if (area === 'roots' && h % 9 === 1) { ctx.fillStyle = D.pebble; for (let k = 0; k < 3; k++) { const q = hash(tx, ty, 40 + k); poly(ctx, [x + (2 + q % 10) * u, y + (4 + (q >>> 4) % 8) * u, x + (4 + q % 10) * u, y + (3 + (q >>> 4) % 8) * u, x + (5 + q % 10) * u, y + (5 + (q >>> 4) % 8) * u]); } }
 		else if (area === 'forge' && h % 6 === 0) { ctx.strokeStyle = D.ember; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 2 * u, y + (4 + h % 6) * u); ctx.lineTo(x + 7 * u, y + (7 + (h >>> 3) % 4) * u); ctx.lineTo(x + 10 * u, y + (5 + (h >>> 5) % 5) * u); ctx.lineTo(x + 14 * u, y + (9 + (h >>> 7) % 4) * u); ctx.stroke(); ctx.fillStyle = D.emberHot; ctx.fillRect(x + 7 * u, y + (7 + (h >>> 3) % 4) * u - 0.5 * u, u, u); }
 		else if (area === 'archive' && h % 17 === 0) { ctx.strokeStyle = D.rune; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 4 * u); ctx.lineTo(x + 8 * u, y + 12 * u); ctx.lineTo(x + 11 * u, y + 4 * u); ctx.moveTo(x + 6 * u, y + 8 * u); ctx.lineTo(x + 10 * u, y + 8 * u); ctx.stroke(); }
+		else if (area === 'frost' && h % 13 === 0) { ctx.fillStyle = D.glint; ctx.fillRect(x + (3 + h % 9) * u, y + (4 + (h >>> 4) % 8) * u, 1.5 * u, 1.5 * u); ctx.fillRect(x + (8 + (h >>> 3) % 5) * u, y + (9 + (h >>> 6) % 4) * u, u, u); }
+		else if (area === 'crystal' && h % 7 === 0) { const gx = x + (3 + h % 9) * u, gy = y + (4 + (h >>> 4) % 8) * u; ctx.fillStyle = h % 2 ? D.gemDark : D.gem2Dark; poly(ctx, [gx, gy + 2 * u, gx + 1.5 * u, gy, gx + 3 * u, gy + 2 * u, gx + 1.5 * u, gy + 3.5 * u]); ctx.fillStyle = h % 2 ? D.gem : D.gem2; ctx.fillRect(gx + u, gy + u, u, u); }
 		else if (area === 'hollows' && h % 11 === 0) { ctx.strokeStyle = D.vein; ctx.lineWidth = Math.max(1, 0.7 * u); ctx.beginPath(); ctx.moveTo(x + 2 * u, y + (3 + h % 8) * u); ctx.lineTo(x + 7 * u, y + (6 + (h >>> 3) % 6) * u); ctx.lineTo(x + 13 * u, y + (4 + (h >>> 6) % 8) * u); ctx.stroke(); ctx.fillStyle = D.glow; ctx.fillRect(x + 7 * u, y + (6 + (h >>> 3) % 6) * u - 0.5 * u, 1.2 * u, 1.2 * u); }
 		else if (area === 'vaults' && h % 23 === 0) { ctx.fillStyle = D.trimDark; ctx.fillRect(x + 4 * u, y + 4 * u, 8 * u, 8 * u); ctx.fillStyle = D.trim; ctx.fillRect(x + 6 * u, y + 6 * u, 4 * u, 4 * u); }
 	}
@@ -171,6 +177,11 @@ function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
 		} else if (area === 'forge') {
 			if (h % 4 === 0) { const sx = x + (2 + (h >>> 3) % 9) * u; ctx.fillStyle = D.slag; poly(ctx, [sx, y0, sx + 2 * u, y0 - 3 * u, sx + 5 * u, y0 - 2.5 * u, sx + 6 * u, y0]); ctx.fillStyle = D.slagLit; ctx.fillRect(sx + 2 * u, y0 - 2.5 * u, 2 * u, u); }
 			if (h % 9 === 2) { ctx.fillStyle = D.ember; ctx.fillRect(x + (3 + (h >>> 6) % 10) * u, y0 - u, u, u); }
+		} else if (area === 'frost') {   // snow lying on the floor, a lump of ice now and then
+			ctx.fillStyle = D.iceLit; poly(ctx, [x, y0, x, y0 - u, x + t * 0.3, y0 - 1.8 * u, x + t * 0.7, y0 - 1.2 * u, x + t, y0 - 2 * u, x + t, y0]);
+			if (h % 6 === 1) { const ix = x + (3 + (h >>> 4) % 8) * u; ctx.fillStyle = D.iceDark; poly(ctx, [ix, y0, ix + u, y0 - 4 * u, ix + 3 * u, y0 - 5 * u, ix + 4 * u, y0]); ctx.fillStyle = D.ice; poly(ctx, [ix + u, y0, ix + 1.6 * u, y0 - 3.5 * u, ix + 2.6 * u, y0 - 4 * u, ix + 2 * u, y0]); }
+		} else if (area === 'crystal') {   // a cluster of crystals growing up from the floor, some glowing
+			if (h % 3 === 0) for (let kk = 0; kk < 1 + (h >>> 3) % 3; kk++) { const q = hash(tx, ty + 1, 130 + kk), cx0 = x + (2 + q % 11) * u, tall = (3 + (q >>> 4) % 5) * u, two = q % 2; ctx.fillStyle = two ? D.gemDark : D.gem2Dark; poly(ctx, [cx0 - 1.5 * u, y0, cx0 - 0.4 * u, y0 - tall, cx0 + 0.6 * u, y0 - tall - u, cx0 + 1.5 * u, y0]); ctx.fillStyle = two ? D.gem : D.gem2; poly(ctx, [cx0 - 0.5 * u, y0, cx0, y0 - tall + u, cx0 + 0.6 * u, y0 - tall, cx0 + 0.4 * u, y0]); }
 		} else if (area === 'hollows') {
 			if (h % 3 === 0) for (let k = 0; k < 1 + (h >>> 3) % 3; k++) {   // a clump of caps
 				const q = hash(tx, ty + 1, 90 + k), mx = x + (2 + q % 11) * u, tall = (2 + (q >>> 4) % 4) * u, r = (1.6 + (q >>> 8) % 3 * 0.7) * u, glow = HOLLOW_GLOW(h, k);
@@ -193,6 +204,8 @@ function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
 		const h = hash(tx, ty - 1);
 		if (area === 'roots' && h % 4 === 1) for (let k = 0; k < 2; k++) { const q = hash(tx, ty - 1, 80 + k), rx = x + (2 + q % 12) * u, len = (4 + (q >>> 5) % 9) * u; ctx.fillStyle = k ? D.rootLit : D.root; poly(ctx, [rx, y, rx + 1.5 * u, y, rx + ((q >>> 9) % 3) * u, y + len]); }
 		else if (area === 'cisterns' && h % 3 === 1) { const dx = x + (3 + (h >>> 4) % 10) * u, len = (3 + (h >>> 8) % 5) * u; ctx.fillStyle = PAL.rockDeep; poly(ctx, [dx - 1.5 * u, y, dx + 1.5 * u, y, dx, y + len]); ctx.fillStyle = D.drip; ctx.fillRect(dx - 0.5 * u, y + len - 0.5 * u, u, 1.4 * u); }
+		else if (area === 'frost' && h % 2 === 1) for (let kk = 0; kk < 2; kk++) { const q = hash(tx, ty - 1, 140 + kk), ix = x + (2 + q % 12) * u, len = (3 + (q >>> 5) % 7) * u; ctx.fillStyle = D.iceDark; poly(ctx, [ix - 1.4 * u, y, ix + 1.4 * u, y, ix, y + len]); ctx.fillStyle = D.iceLit; poly(ctx, [ix - 0.5 * u, y, ix + 0.3 * u, y, ix, y + len * 0.7]); }   // icicles
+		else if (area === 'crystal' && h % 4 === 2) { const cx0 = x + (3 + (h >>> 3) % 9) * u, len = (3 + (h >>> 7) % 4) * u; ctx.fillStyle = D.gemDark; poly(ctx, [cx0 - 1.2 * u, y, cx0 + 1.2 * u, y, cx0, y + len]); ctx.fillStyle = D.gem; poly(ctx, [cx0 - 0.3 * u, y, cx0 + 0.5 * u, y, cx0, y + len * 0.7]); }   // a crystal hanging from the roof
 		else if (area === 'hollows' && h % 3 === 1) for (let k = 0; k < 2; k++) { const q = hash(tx, ty - 1, 110 + k), rx = x + (2 + q % 12) * u, len = (3 + (q >>> 5) % 8) * u; ctx.fillStyle = D.myc; ctx.fillRect(rx, y, Math.max(1, 0.5 * u), len); if (q % 3 === 0) { ctx.fillStyle = D.glow; ctx.fillRect(rx - 0.4 * u, y + len, 1.3 * u, 1.3 * u); } }   // threads of mould, a glowing bead on some
 		else if (area === 'vaults' && h % 9 === 4) { const cx0 = x + 8 * u, len = 4 + (h >>> 5) % 4; for (let k = 0; k < len; k++) { ctx.fillStyle = k % 2 ? D.chainLit : D.chain; ctx.fillRect(cx0 - (k % 2 ? 0.5 : 1) * u, y + k * 2 * u, (k % 2 ? 1 : 2) * u, 2 * u); } }
 		else if (area === 'archive' && h % 5 === 2) { const cx0 = x + (3 + (h >>> 3) % 9) * u, len = (3 + (h >>> 7) % 4) * u; ctx.fillStyle = D.crystalDark; poly(ctx, [cx0 - 1.2 * u, y, cx0 + 1.2 * u, y, cx0, y + len]); ctx.fillStyle = D.crystal; poly(ctx, [cx0, y, cx0 + 1.2 * u, y, cx0, y + len]); }
@@ -208,6 +221,8 @@ const BACKDROP = {
 	forge: { far: '#140b09', mid: '#21130f', accent: '#4a2414', lit: 'rgba(255,130,50,0.30)' },
 	vaults: { far: '#12100b', mid: '#1d1a12', accent: '#3d3218', lit: '#5a1e22' },
 	archive: { far: '#0f0c16', mid: '#19141f', accent: '#30244a', lit: 'rgba(190,150,255,0.45)' },
+	frost: { far: '#0a1018', mid: '#13202c', accent: '#24394a', lit: 'rgba(200,235,255,0.30)' },
+	crystal: { far: '#0c0b12', mid: '#17151f', accent: '#2c2338', lit: 'rgba(208,140,255,0.35)' },
 	hollows: { far: '#0d0a14', mid: '#17121f', accent: '#2a1f38', lit: 'rgba(127,245,223,0.30)' },
 };
 BACKDROP.boss = BACKDROP.roots;
@@ -267,6 +282,16 @@ export function drawBackdrop(ctx, s, k, time, W, H) {
 			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(VIEW_H + 160));
 			ctx.fillStyle = B.accent; ctx.fillRect(X(x - 4), X(top), X(w + 8), X(6)); ctx.fillRect(X(x + 3), X(top), X(2), X(VIEW_H + 160)); ctx.fillRect(X(x + w - 5), X(top), X(2), X(VIEW_H + 160));
 			if (q % 3 === 0) { const bx = x + 50; ctx.fillStyle = B.lit; poly(ctx, [X(bx), X(top + 10), X(bx + 22), X(top + 10), X(bx + 22), X(top + 70), X(bx + 11), X(top + 60), X(bx), X(top + 70)]); ctx.fillStyle = B.accent; ctx.fillRect(X(bx), X(top + 10), X(22), X(3)); }
+		} else if (area === 'frost') {   // a frozen fall: a column of ice from roof to floor, and great icicles
+			const w = 18 + q % 12, top = -oy * 0.4;
+			ctx.fillStyle = B.mid; poly(ctx, [X(x), X(VIEW_H + 160), X(x + 2), X(top), X(x + w - 2), X(top), X(x + w), X(VIEW_H + 160)]);
+			ctx.fillStyle = B.lit; ctx.fillRect(X(x + 4), X(top), X(2), X(VIEW_H + 160)); ctx.fillRect(X(x + w - 7), X(top), X(1), X(VIEW_H + 160));
+			if (q % 2) for (let i = 0; i < 3; i++) { const ix = x + 40 + i * 18 + (q >>> (i + 2)) % 8, len = 30 + (q >>> (i * 3)) % 50; ctx.fillStyle = B.accent; poly(ctx, [X(ix - 5), X(top), X(ix + 5), X(top), X(ix), X(top + len)]); }
+		} else if (area === 'crystal') {   // a mine: a timber frame, and a great crystal glowing beyond it
+			const top = 30 - oy * 0.4;
+			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(6), X(VIEW_H + 160)); ctx.fillRect(X(x + 60), X(top), X(6), X(VIEW_H + 160)); ctx.fillRect(X(x - 4), X(top), X(74), X(6));
+			ctx.fillStyle = B.accent; poly(ctx, [X(x + 6), X(top + 6), X(x + 20), X(top + 6), X(x + 6), X(top + 20)]); poly(ctx, [X(x + 60), X(top + 6), X(x + 46), X(top + 6), X(x + 60), X(top + 20)]);
+			if (q % 3 === 0) { const gx = x + 90, gy = 120 - oy * 0.4 + (q >>> 5) % 30, r = 16 + q % 10; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(time / 1100 + slot); ctx.fillStyle = B.lit; poly(ctx, [X(gx), X(gy - r * 1.6), X(gx + r * 0.6), X(gy), X(gx), X(gy + r * 0.6), X(gx - r * 0.6), X(gy)]); ctx.globalAlpha = 1; }
 		} else if (area === 'hollows') {   // a giant mushroom: a stem up from the floor, a broad cap, its gills glowing
 			const sw = 10 + q % 8, top = 50 + q % 70 - oy * 0.4, r = 34 + q % 26;
 			ctx.fillStyle = B.mid; poly(ctx, [X(x - sw * 0.4), X(VIEW_H + 160), X(x), X(top), X(x + sw), X(top), X(x + sw * 1.4), X(VIEW_H + 160)]);
@@ -356,6 +381,11 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			ctx.fillStyle = PAL.rope; const sgn = (tx + ty) % 2 ? 1 : -1;
 			poly(ctx, [x + 7 * u, y, x + 9 * u, y, x + (9 + sgn) * u, y + 8 * u, x + 9 * u, y + t, x + 7 * u, y + t, x + (7 + sgn) * u, y + 8 * u]);
 			ctx.fillStyle = PAL.woodDark; ctx.fillRect(x + 6.5 * u, y + 7 * u, 3 * u, 2 * u);
+		} else if (v === PLATFORM && pal.area === 'frost') {   // (rules 20) an ice shelf: clear blue, a bright top, a drip under it
+			const D = DECOR.frost;
+			ctx.fillStyle = D.iceDark; poly(ctx, [x, y, x + t, y, x + t, y + 3 * u, x + t * 0.6, y + 4.5 * u, x + t * 0.3, y + 3.5 * u, x, y + 3 * u]);
+			ctx.fillStyle = D.ice; ctx.fillRect(x, y + 0.6 * u, t, 1.6 * u); ctx.fillStyle = D.iceLit; ctx.fillRect(x, y, t, 0.8 * u);
+			if (h % 3 === 0) { ctx.fillStyle = D.iceDark; poly(ctx, [x + 7 * u, y + 4 * u, x + 9 * u, y + 4 * u, x + 8 * u, y + 7 * u]); }
 		} else if (v === PLATFORM && pal.area === 'hollows') {   // (the Hollows: a shelf of fungus, ridged underneath, its rim lit)
 			const D = DECOR.hollows, l = g.get(tx - 1, ty) === PLATFORM, r = g.get(tx + 1, ty) === PLATFORM;
 			ctx.fillStyle = D.bracketDark; poly(ctx, [x, y + u, x + t, y + u, x + t, y + (r ? 4 : 2.5) * u, x + t * 0.5, y + 5.5 * u, x, y + (l ? 4 : 2.5) * u]);
@@ -428,8 +458,8 @@ export function makeRenderer(canvas) {
 				ctx.globalAlpha = 1;
 			};
 			if (s.layer === 0) {
-				door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, s.lvl.exit2 ? AREA_LOOK.cisterns.top : PAL.exit, true);
-				if (s.lvl.exit2) door(s.lvl.exit2, s.lvl.exit2.to === 'deeper' ? AREA_LOOK.hollows.top : AREA_LOOK.forge.top, true);   // the other way down (from the Gearmaw's hall: deeper)
+				door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, s.lvl.exit2 ? (AREA_LOOK[s.lvl.exit2.main] || AREA_LOOK.cisterns).top : PAL.exit, true);   // (two ways down: each door in the colour of where it goes)
+				if (s.lvl.exit2) door(s.lvl.exit2, (AREA_LOOK[s.lvl.exit2.to === 'deeper' ? 'hollows' : s.lvl.exit2.to] || AREA_LOOK.forge).top, true);   // the other way down (from the Gearmaw's hall: deeper)
 				if (s.lvl.seal) {   // the sealed door (secret.js): the idol's shape is cut in it
 					const held = s.things.find((th) => th.id === s.p.hold), open = !!held && held.k === 'idol' && held.var === 1;
 					door(s.lvl.seal, open ? AREA_LOOK.archive.top : '#4a4458', true);
