@@ -39,6 +39,7 @@ import { ST, placeStones, stepStones } from './stones.js';
 import { CU, findCurrents, stepCurrents } from './currents.js';
 import { HOLLOW_REV, MOULD_REV, stepSpores, placeMould, stepMould, stick } from './hollows.js';
 import { FAUNA_REV, FAUNA2_REV, stepFauna, stepFauna2 } from './fauna.js';
+import { FROST_REV, frostify, stepIcicles, afterMove } from './frost.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -49,7 +50,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 20;
+export const RULES_REV = 21;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -82,6 +83,9 @@ export { FAUNA2_REV };
 /** Rules 20 (stage C, the owner 2026-12-22): act 2's BRANCH below the Hollows: the Frost Deeps or the Crystal Mines
  *  (descent/levels/frost.js, crystal.js), by two doors on the Hollows' last level as the Rootworks' (s.branch2). */
 export const BRANCH_REV = 20;
+/** Rules 21 (stage C, the owner's pick): the Frost Deeps' own mechanics (frost.js): ice floors that slide, icicles that drop,
+ *  frozen pools, the cold. Laid on a Frost level as it is built, from its seed: rules 20's levels are as they were. */
+export { FROST_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev, branch2 = '') => (rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
 const GEN2_AREAS = (rev) => (rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -91,6 +95,7 @@ function makeLevel(s, level) {
 	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA2_REV ? 'hollows4' : s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	// (the branch's two areas share their level numbers: each its own seed, or both ways down would be the same cave)
 	const seed = here.area === 'frost' ? (s.seed ^ 0x5f3d1) >>> 0 : here.area === 'crystal' ? (s.seed ^ 0xc4a7b) >>> 0 : s.seed;
+	if (here.area === 'frost' && s.rev >= FROST_REV) return frostify(makeLevel2(seed, level, 'frost', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level);   // (rules 21: the ice laid on)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
@@ -276,7 +281,9 @@ function act(s, held, hit) {
 		else if (at && at.kind === 'off') dismount(s);
 		else if (at) { s.lock = DOOR_TICKS; s.p.vx = 0; s.p.look = 0; }
 	}
+	const was = { air: s.p.mode === 'air', vy: s.p.vy };
 	if (s.lock === 0) stepAdventurer(s, held, hit);
+	if (s.rev >= FROST_REV && s.lvl.area === 'frost') afterMove(s, was);   // (rules 21: a hard landing on a lid of ice; the cold)
 	if (s.rev >= MOULD_REV && s.mould) stick(s);   // (on mould: no faster than half a walk)
 	return false;
 }
@@ -286,6 +293,7 @@ function world(s) {
 	stepThings(s, { get jump() { return !!(s.prev & B.bit.jump); } });   // (is the seated adventurer holding Jump: a stomp's bounce)
 	if (s.rev >= HOLLOW_REV) stepSpores(s);   // (the puffballs' clouds)
 	if (s.rev >= FAUNA_REV) stepFauna(s);   // (a sporeling's death, a spore ball's burst)
+	if (s.rev >= FROST_REV) stepIcicles(s);   // (the Frost's icicles: they shake, then drop)
 	if (s.rev >= FAUNA2_REV) stepFauna2(s);   // (a shambler's spores when hit, a mycelid's tangle)
 	if (s.rev >= MOULD_REV) stepMould(s);   // (the Hollows' mould: burnt, and creeping)
 	stepTrade(s);

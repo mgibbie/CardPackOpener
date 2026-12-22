@@ -23,7 +23,7 @@ function hollowsEnd(rev, seed = 11) {
 }
 {
 	const s = hollowsEnd();
-	A(s.rev === 20 && E.BRANCH_REV === 20 && E.place(s) === 'The Fungal Hollows 3 of 3', 'a rules-20 run, on the Hollows\' last level', E.place(s));
+	A(s.rev >= 20 && E.BRANCH_REV === 20 && E.place(s) === 'The Fungal Hollows 3 of 3', 'a rules-20 run, on the Hollows\' last level', E.place(s));
 	const e2 = s.lvl.exit2;
 	A(e2 && e2.to === 'crystal' && e2.main === 'frost' && (e2.x !== s.lvl.exit.x || e2.y !== s.lvl.exit.y), 'it has two ways down: its exit, and a second door', e2);
 	Object.assign(s.p, MV.makePlayer(s.lvl.exit.x, s.lvl.exit.y), { mode: 'ground' }); run(s, '', 2);
