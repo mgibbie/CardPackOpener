@@ -42,6 +42,7 @@ import { FAUNA_REV, FAUNA2_REV, stepFauna, stepFauna2 } from './fauna.js';
 import { FROST_REV, frostify, stepIcicles, afterMove, hooks as frostHooks } from './frost.js';
 import { FROSTFAUNA_REV, FROSTFAUNA2_REV, placeFrostFauna, placeFrostFauna2, stepFrostFauna, stepFrostFauna2 } from './frostfauna.js';
 frostHooks.fauna = placeFrostFauna; frostHooks.fauna2 = placeFrostFauna2;
+import { MINESFAUNA_REV, placeMinesFauna, stepMinesFauna } from './minesfauna.js';
 import { MINES_REV, MINES2_REV, minify, railify, stepMines, cartPre, cartPost, dig } from './mines.js';
 
 wills.gearmaw = thinkBoss;
@@ -53,7 +54,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 25;
+export const RULES_REV = 26;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -100,6 +101,10 @@ export { FROSTFAUNA2_REV };
 export { MINES_REV };
 /** Rules 25 (stage C): the Crystal Mines' carts on their rails and digging gems from the veins (mines.js part 2). */
 export { MINES2_REV };
+/** Rules 26 (stage C): the Crystal Mines' eight creatures (minesfauna.js): rock moles, crystal golems, kobold sappers, glint flies,
+ *  lost miners, tunnel worms, quartz rams and geode slimes, laid on after the lasers, roofs and rails. And a hit taken in a
+ *  mine cart is yours (on rules 25 the cart took it, as a strider does, and broke). */
+export { MINESFAUNA_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev, branch2 = '') => (rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
 const GEN2_AREAS = (rev) => (rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -109,7 +114,7 @@ function makeLevel(s, level) {
 	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA2_REV ? 'hollows4' : s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	// (the branch's two areas share their level numbers: each its own seed, or both ways down would be the same cave)
 	const seed = here.area === 'frost' ? (s.seed ^ 0x5f3d1) >>> 0 : here.area === 'crystal' ? (s.seed ^ 0xc4a7b) >>> 0 : s.seed;
-	if (here.area === 'crystal' && s.rev >= MINES_REV) { const lv = minify(makeLevel2(seed, level, 'crystal', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level); return s.rev >= MINES2_REV ? railify(lv, seed, level) : lv; }   // (rules 24: the mines' lasers and weak roofs)
+	if (here.area === 'crystal' && s.rev >= MINES_REV) { const lv = minify(makeLevel2(seed, level, 'crystal', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level); if (s.rev < MINES2_REV) return lv; railify(lv, seed, level); return s.rev >= MINESFAUNA_REV ? placeMinesFauna(lv, seed, level) : lv; }   // (rules 24: the mines' lasers and weak roofs)
 	if (here.area === 'frost' && s.rev >= FROST_REV) return frostify(makeLevel2(seed, level, 'frost', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level, s.rev);   // (rules 21: the ice laid on)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
@@ -315,7 +320,8 @@ function world(s) {
 	if (s.rev >= FROST_REV) stepIcicles(s);
 	if (s.rev >= FROSTFAUNA_REV) stepFrostFauna(s);   // (a brute's snowballs)
 	if (s.rev >= FROSTFAUNA2_REV) stepFrostFauna2(s);   // (a spinner's webs)
-	if (s.rev >= MINES_REV) stepMines(s);   // (the mines' lasers and cave-ins)   // (the Frost's icicles: they shake, then drop)
+	if (s.rev >= MINES_REV) stepMines(s);   // (the mines' lasers and cave-ins)
+	if (s.rev >= MINESFAUNA_REV) stepMinesFauna(s);   // (a lost miner's theft, a slime's split)   // (the Frost's icicles: they shake, then drop)
 	if (s.rev >= FAUNA2_REV) stepFauna2(s);   // (a shambler's spores when hit, a mycelid's tangle)
 	if (s.rev >= MOULD_REV) stepMould(s);   // (the Hollows' mould: burnt, and creeping)
 	stepTrade(s);

@@ -45,6 +45,14 @@ export const ENTRIES = Object.freeze([
 	[C, 'spinner', 'Rime spinner', 'It hangs under a roof and spits frost webs down at you. A web that hits roots you a moment, and chills you.'],
 	[C, 'crab', 'Shardcrab', 'It scuttles its floor. With you on its row it fires an ice shard straight along it, hard enough to knock you flat.'],
 	[C, 'tortoise', 'Glacier tortoise', 'Slow and tough: four hits, one a stomp. The floor it walks on freezes to ice behind it.'],
+	[C, 'mole', 'Rock mole', 'It tunnels through the rock of the Crystal Mines straight toward you, a tile at a time, and bites when it gets there.'],
+	[C, 'golem', 'Crystal golem', 'Slow and very tough: six hits, one a stomp. Close by, it rears up and slams its floor: on that floor you are knocked flat. Jump as it comes down.'],
+	[C, 'sapper', 'Kobold sapper', 'It lobs lit bombs at you, three in all, and runs from you after each. A bomb is a bomb, whoever lit it.'],
+	[C, 'glint', 'Glint fly', 'Tiny crystal flies, three to a swarm. They dart at you, and a single hit ends each.'],
+	[C, 'miner', 'Lost miner', 'A ghost with a lantern. It drifts through rock toward you; its touch does not hurt, but it takes your gold and flees. Kill it and it drops what it took.'],
+	[C, 'worm', 'Tunnel worm', 'Hidden in a wall beside a floor. Come within three tiles along that floor and it lunges out of the rock, then draws back.'],
+	[C, 'ram', 'Quartz ram', 'With you on its row it paws the ground, then charges. A charge into a wall leaves it dazed.'],
+	[C, 'slime', 'Geode slime', 'It hops at you. Kill it and it splits into two small ones.'],
 
 	[I, 'rock', 'Rock', 'Thrown, it stuns and hurts. Thrown past an arrow trap, it spends the arrow.'],
 	[I, 'pot', 'Pot', 'Breaks when thrown or dropped. Some hold gold; some hold something alive.'],
@@ -112,7 +120,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
