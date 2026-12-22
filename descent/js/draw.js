@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, EMPTY, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, EMPTY, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, BELT_L, BELT_R, GATE, GATE_OPEN, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -17,6 +17,7 @@ import { KINDS, P } from './things.js';
 import { VIEW_W, VIEW_H, DOOR_TICKS, place, areaName, whereIs } from './engine.js';
 import { beamOf as beamOfDraw } from './mines.js';
 import { MF as MFD } from './minesfauna.js';
+import { sawAt, WK } from './works.js';
 const MF_REAR = MFD.GOLEM_REAR;
 
 // each area: its stone, the lit edge, and its one accent (the plan: moss green, cold cyan)
@@ -29,6 +30,7 @@ const AREA_LOOK = {
 	hollows: { rock: ['#2a2535', '#312b3e', '#231f2d'], lit: '#8a7fa8', top: '#5ee0c8', topDark: '#2a8a7c' },   // (act 2: violet rock, glowing moss)
 	frost: { rock: ['#2b3a48', '#324454', '#25323f'], lit: '#a9cbe0', top: '#eef8ff', topDark: '#8fbcd8' },     // (rules 20: blue ice-rock under snow)
 	crystal: { rock: ['#2a2a33', '#31313c', '#23232b'], lit: '#9aa0b8', top: '#d08cff', topDark: '#6a3fa8' },  // (rules 20: slate, crystal-studded)
+	clockwork: { rock: ['#2e2a26', '#36312c', '#27231f'], lit: '#a08e70', top: '#d4a64a', topDark: '#7a5a22' },  // (rules 27: iron-dark rock, brass-trimmed)
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -79,7 +81,7 @@ export function glows(ctx, src, s, k, time, W, H) {
 // number, so nothing is kept, saved or replayed. Dust everywhere (lit only near the light: drawn under the shade); and
 // each area's own, glowing over it: the Forge's embers rising, the Rootworks' spores, the Archive's motes; the Cisterns'
 // drips falling under it.
-const AIR = { frost: { drip: 'rgba(240,250,255,0.75)', n: 26 }, crystal: { glow: '220,150,255', n: 16 }, hollows: { glow: '140,255,220', n: 24 }, roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
+const AIR = { clockwork: { glow: '255,200,110', n: 12 }, frost: { drip: 'rgba(240,250,255,0.75)', n: 26 }, crystal: { glow: '220,150,255', n: 16 }, hollows: { glow: '140,255,220', n: 24 }, roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
 export function motes(ctx, s, k, time, glowing) {
 	const area = s.lvl.area || 'roots', A = AIR[area] || AIR.roots, Wv = VIEW_W + 40, Hv = VIEW_H + 40, cam = s.cam;
 	const at = (i, salt, vx, vy, par) => { const q = hash(i, salt, s.level); return [wrapA((q % 997) - cam.x * par + time * vx, Wv) - 20, wrapA(((q >>> 10) % 991) - cam.y * par + time * vy, Hv) - 20, q]; };
@@ -119,6 +121,7 @@ export const DECOR = {
 	vaults: { mortar: 'rgba(14,12,8,0.55)', trim: '#c9a43a', trimDark: '#7a5f1e', chain: '#4a4f55', chainLit: '#7d858c' },
 	archive: { crystal: '#b48cff', crystalLit: '#e2d2ff', crystalDark: '#5f3fa8', rune: 'rgba(190,150,255,0.55)', mortar: 'rgba(10,8,16,0.5)' },
 	frost: { ice: '#bfe4f5', iceLit: '#f2fbff', iceDark: '#7fb2d0', glint: 'rgba(242,251,255,0.8)' },
+	clockwork: { brass: '#d4a64a', brassLit: '#f3d48a', brassDark: '#7a5a22', iron: '#3a3d44', ironLit: '#6a707a', rivet: '#b89a5a', belt: '#24262b', beltLit: '#4a4e58' },
 	crystal: { gem: '#d08cff', gemLit: '#f3dcff', gemDark: '#6a3fa8', gem2: '#7fe0f5', gem2Dark: '#2f8aa8', beam: '#6b4a2e', beamLit: '#8f6a44' },
 	hollows: { cap: '#b85fd0', capDark: '#7a3a92', capLit: '#f0b8ff', stem: '#e8dccb', glow: '#7ff5df', glowDark: '#2fa894', bracket: '#c9a46a', bracketDark: '#8a6a3c', myc: 'rgba(225,240,255,0.42)', vein: 'rgba(127,245,223,0.55)' },
 };
@@ -226,6 +229,7 @@ const BACKDROP = {
 	archive: { far: '#0f0c16', mid: '#19141f', accent: '#30244a', lit: 'rgba(190,150,255,0.45)' },
 	frost: { far: '#0a1018', mid: '#13202c', accent: '#24394a', lit: 'rgba(200,235,255,0.30)' },
 	crystal: { far: '#0c0b12', mid: '#17151f', accent: '#2c2338', lit: 'rgba(208,140,255,0.35)' },
+	clockwork: { far: '#100d0a', mid: '#1c1712', accent: '#3a2c18', lit: 'rgba(240,190,100,0.30)' },
 	hollows: { far: '#0d0a14', mid: '#17121f', accent: '#2a1f38', lit: 'rgba(127,245,223,0.30)' },
 };
 BACKDROP.boss = BACKDROP.roots;
@@ -290,6 +294,18 @@ export function drawBackdrop(ctx, s, k, time, W, H) {
 			ctx.fillStyle = B.mid; poly(ctx, [X(x), X(VIEW_H + 160), X(x + 2), X(top), X(x + w - 2), X(top), X(x + w), X(VIEW_H + 160)]);
 			ctx.fillStyle = B.lit; ctx.fillRect(X(x + 4), X(top), X(2), X(VIEW_H + 160)); ctx.fillRect(X(x + w - 7), X(top), X(1), X(VIEW_H + 160));
 			if (q % 2) for (let i = 0; i < 3; i++) { const ix = x + 40 + i * 18 + (q >>> (i + 2)) % 8, len = 30 + (q >>> (i * 3)) % 50; ctx.fillStyle = B.accent; poly(ctx, [X(ix - 5), X(top), X(ix + 5), X(top), X(ix), X(top + len)]); }
+		} else if (area === 'clockwork') {   // the works: great gears meshed and turning, a shaft between them
+			const top = -oy * 0.4, r = 26 + q % 16, gx = x + 30, gy = 90 + (q >>> 4) % 60 - oy * 0.4, a0 = time / 2600 * (q % 2 ? 1 : -1);
+			ctx.fillStyle = B.mid; ctx.fillRect(X(x + 26), X(top), X(8), X(VIEW_H + 200));
+			for (const [cx0, cy0, rr, dir] of [[gx, gy, r, 1], [gx + r * 1.7, gy + r * 0.9, r * 0.62, -1.6]]) {
+				ctx.fillStyle = B.accent; ctx.beginPath();
+				const teeth = Math.round(rr / 2.2);
+				for (let t = 0; t < teeth * 2; t++) { const a = a0 * dir + t / (teeth * 2) * Math.PI * 2, e = t % 2 ? rr : rr + 5; ctx.lineTo(X(cx0 + Math.cos(a) * e), X(cy0 + Math.sin(a) * e)); }
+				ctx.closePath(); ctx.fill();
+				ctx.fillStyle = B.mid; ctx.beginPath(); ctx.arc(X(cx0), X(cy0), X(rr * 0.62), 0, Math.PI * 2); ctx.fill();
+				ctx.fillStyle = B.accent; for (let i = 0; i < 4; i++) { const a = a0 * dir + i * Math.PI / 2; ctx.save(); ctx.translate(X(cx0), X(cy0)); ctx.rotate(a); ctx.fillRect(0, X(-2), X(rr * 0.62), X(4)); ctx.restore(); }
+				ctx.fillStyle = B.lit; ctx.beginPath(); ctx.arc(X(cx0), X(cy0), X(rr * 0.18), 0, Math.PI * 2); ctx.fill();
+			}
 		} else if (area === 'crystal') {   // a mine: a timber frame, and a great crystal glowing beyond it
 			const top = 30 - oy * 0.4;
 			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(6), X(VIEW_H + 160)); ctx.fillRect(X(x + 60), X(top), X(6), X(VIEW_H + 160)); ctx.fillRect(X(x - 4), X(top), X(74), X(6));
@@ -315,6 +331,20 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
 		if (v === 0 && !pal.plain) { overhang(ctx, g, tx, ty, x, y, t, u, pal); continue; }   // (an open tile: only what reaches into it)
+		if (v === BELT_L || v === BELT_R) {   // (the Clockwork Depths, rules 27) a conveyor belt: a dark belt over rollers, in a brass frame (brass arrows: which way it runs)
+			const D = DECOR.clockwork; ctx.fillStyle = D.iron; ctx.fillRect(x, y, t, t); ctx.fillStyle = D.belt; ctx.fillRect(x, y, t, 5 * u); ctx.fillStyle = D.beltLit; ctx.fillRect(x, y, t, u);
+			const d = v === BELT_R ? 1 : -1; ctx.fillStyle = D.brass; for (const ax of [3, 10]) poly(ctx, [x + (ax + (d < 0 ? 3 : 0)) * u, y + 1.2 * u, x + (ax + (d < 0 ? 0 : 3)) * u, y + 2.6 * u, x + (ax + (d < 0 ? 3 : 0)) * u, y + 4 * u]);   // (which way it runs)
+			ctx.fillStyle = D.brassDark; ctx.fillRect(x, y + 5 * u, t, 1.5 * u); for (const rx of [4, 12]) { ctx.fillStyle = D.ironLit; ctx.beginPath(); ctx.arc(x + rx * u, y + 10 * u, 2.5 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = D.rivet; ctx.fillRect(x + (rx - 0.5) * u, y + 9.5 * u, u, u); }
+			continue;
+		}
+		if (v === GATE || v === GATE_OPEN) {   // (rules 27) a clock gate: iron bars in a brass frame; open, the bars are drawn up into the roof
+			const D = DECOR.clockwork, upper = g.get(tx, ty - 1) !== v, shut = v === GATE;
+			ctx.fillStyle = D.brassDark; ctx.fillRect(x, y, 2 * u, t); ctx.fillRect(x + t - 2 * u, y, 2 * u, t);
+			if (upper) { ctx.fillStyle = D.brass; ctx.fillRect(x, y, t, 2 * u); }
+			if (shut) { ctx.fillStyle = D.iron; for (let i = 0; i < 4; i++) ctx.fillRect(x + (3 + i * 3) * u, y, 1.6 * u, t); ctx.fillStyle = D.ironLit; ctx.fillRect(x + 2 * u, y + (upper ? 6 : 8) * u, t - 4 * u, 1.4 * u); if (!upper) { ctx.fillStyle = D.ironLit; for (let i = 0; i < 4; i++) poly(ctx, [x + (3 + i * 3) * u, y + t - u, x + (3.8 + i * 3) * u, y + t, x + (4.6 + i * 3) * u, y + t - u]); } }
+			else if (upper) { ctx.fillStyle = D.iron; for (let i = 0; i < 4; i++) ctx.fillRect(x + (3 + i * 3) * u, y + 2 * u, 1.6 * u, 3 * u); ctx.fillStyle = D.ironLit; for (let i = 0; i < 4; i++) poly(ctx, [x + (3 + i * 3) * u, y + 5 * u, x + (3.8 + i * 3) * u, y + 6 * u, x + (4.6 + i * 3) * u, y + 5 * u]); }
+			continue;
+		}
 		if (v === LASER) {   // (the Mines, rules 24) a laser emitter: an iron housing in the rock, its red lens to the open side
 			ctx.fillStyle = '#3a3d44'; ctx.fillRect(x, y, t, t); ctx.fillStyle = '#5a5f68'; ctx.fillRect(x + u, y + u, t - 2 * u, t - 2 * u);
 			const right = !isSolid(g.get(tx + 1, ty)); ctx.fillStyle = '#7a1e22'; ctx.fillRect(right ? x + t - 4 * u : x, y + 5 * u, 4 * u, 6 * u); ctx.fillStyle = '#ff5a4a'; ctx.fillRect(right ? x + t - 3 * u : x + u, y + 6.5 * u, 2 * u, 3 * u);
@@ -565,6 +595,16 @@ export function makeRenderer(canvas) {
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
+			if (s.works && s.layer === 0) {   // (rules 27) the saw blades on their tracks, spinning
+				const D = DECOR.clockwork;
+				for (const q of s.works.saws) {
+					const c = sawAt(s, q), cx0 = c.x / 256 * k - camX, cy0 = c.y / 256 * k - camY, r = WK.SAW_R * k, a0 = time / 60;
+					ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect((q.x0 * T + 8) * k - camX, cy0 - 0.5 * k, (q.x1 - q.x0) * T * k, k);
+					ctx.save(); ctx.beginPath(); ctx.rect(cx0 - 3 * r, cy0 - 3 * r, 6 * r, 3 * r); ctx.clip();   // (half sunk in the floor)
+					ctx.fillStyle = '#c9ccd4'; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = a0 + i / 16 * Math.PI * 2, e = i % 2 ? r : r + 1.6 * k; ctx.lineTo(cx0 + Math.cos(a) * e, cy0 + Math.sin(a) * e); } ctx.closePath(); ctx.fill();
+					ctx.fillStyle = '#8a8e98'; ctx.beginPath(); ctx.arc(cx0, cy0, r * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = D.brass; ctx.beginPath(); ctx.arc(cx0, cy0, r * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+				}
+			}
 			if (s.mines && s.mines.rails && s.layer === 0) for (const r of s.mines.rails) {   // (rules 25) a rail along the floor: sleepers, two iron lines
 				const y0 = (r.y + 1) * T * k - camY, xa = r.x0 * T * k - camX, xb = (r.x1 + 1) * T * k - camX;
 				if (xb < 0 || xa > W || y0 < 0 || y0 > H + T * k) continue;
