@@ -353,6 +353,7 @@ export function makeRenderer(canvas) {
 			drawBackdrop(ctx, s, k, time, W, H);
 			// ---- the level
 			caches[s.layer].draw(ctx, camX, camY, W, H);
+			if (s.layer === 1) depthShade(ctx, g, t, camX, camY, W, H);   // (the back layer: its rooms and passages stand out of the rock)
 			// ---- doors
 			const door = (d, col, big) => {
 				const x = d.x * t - camX, y = d.y * t - camY, u = k, hgt = big ? 26 : 22, w = big ? 16 : 12;
@@ -680,11 +681,40 @@ const P_SWING = () => P.SWING, PREACH = () => P.REACH;
 export const drawPlayerForTest = (...a) => drawPlayer(...a);
 export const drawThingForTest = (...a) => drawThing(...a);
 export const liquidBodiesForTest = (...a) => liquidBodies(...a);
+export const depthShadeForTest = (...a) => depthShade(...a);
 
 function flame(ctx, x, y, u, time) {
 	const a = Math.sin(time / 70), b = Math.sin(time / 43 + 1);
 	ctx.fillStyle = PAL.fire; poly(ctx, [x - 5 * u, y, x + (a * 2) * u, y - (11 + b * 3) * u, x + 5 * u, y]);
 	ctx.fillStyle = PAL.fireHot; poly(ctx, [x - 2.5 * u, y, x + (b * 1.5) * u, y - (6 + a * 2) * u, x + 2.5 * u, y]);
+}
+
+/** (stage B: back-layer walls you can read) Solid rock fades into the dark the further it is from open space: a tile next
+ * to a room is as drawn, 1 further a shade darker, and so on to 4. Only the tiles in view, every frame (bombs change it). */
+const DEPTH_R = 4, DEPTH_A = [0, 0.3, 0.52, 0.7, 0.82];
+export function depthOf(g, tx, ty) {
+	if (!isSolid(g.get(tx, ty))) return 0;
+	for (let r = 1; r <= DEPTH_R; r++) {
+		for (let d = -r; d <= r; d++) if (!isSolid(g.get(tx + d, ty - r)) || !isSolid(g.get(tx + d, ty + r)) || !isSolid(g.get(tx - r, ty + d)) || !isSolid(g.get(tx + r, ty + d))) return r;
+	}
+	return DEPTH_R;
+}
+let depthCan = null;
+function depthShade(ctx, g, t, camX, camY, W, H) {
+	// (one pixel a tile on a small canvas, drawn up smoothly: the dark fades in, rather than stepping a tile at a time)
+	const tx0 = Math.max(0, Math.floor(camX / t) - 1), ty0 = Math.max(0, Math.floor(camY / t) - 1), tx1 = Math.min(g.w - 1, Math.floor((camX + W) / t) + 1), ty1 = Math.min(g.h - 1, Math.floor((camY + H) / t) + 1);
+	const w = tx1 - tx0 + 1, h = ty1 - ty0 + 1;
+	if (w <= 0 || h <= 0) return;
+	if (!depthCan) { depthCan = document.createElement('canvas'); }
+	const dc = depthCan.getContext && depthCan.getContext('2d');
+	if (!dc) { for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) { const d = depthOf(g, tx, ty); if (d >= 2) { ctx.fillStyle = 'rgba(8,5,12,' + DEPTH_A[d] + ')'; ctx.fillRect(tx * t - camX, ty * t - camY, t, t); } } return; }
+	if (depthCan.width !== w || depthCan.height !== h) { depthCan.width = w; depthCan.height = h; }
+	const img = dc.createImageData(w, h), px = img.data;
+	for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = DEPTH_A[depthOf(g, tx0 + x, ty0 + y)], o = (y * w + x) * 4; px[o] = 8; px[o + 1] = 5; px[o + 2] = 12; px[o + 3] = Math.round(a * 255); }
+	dc.putImageData(img, 0, 0);
+	const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true;
+	ctx.drawImage(depthCan, tx0 * t - camX, ty0 * t - camY, w * t, h * t);
+	ctx.imageSmoothingEnabled = sm;
 }
 
 /** (stage B) The pools of water and magma, drawn as bodies from the drops counted per tile (s.wetW / s.wetM, 16 to a full
