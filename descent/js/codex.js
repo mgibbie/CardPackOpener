@@ -25,6 +25,7 @@ export const ENTRIES = Object.freeze([
 	[C, 'armour', 'Suit of armour', 'A statue until you come within 3 tiles. It takes half a second to rise, strikes for 2 hearts, then rests.'],
 	[C, 'wisp', 'Wisp', 'Drifts through the rock itself and can not be harmed. A touch costs a heart, and it backs away for 3 seconds.'],
 	[C, 'gearmaw', 'The Gearmaw', 'Nothing but a bomb hurts it, and only while it hangs open after charging into a wall.'],
+	[C, 'mothercap', 'Mother Cap', 'Rooted in her grotto, she never moves. Her cap turns everything but a bomb. After she heaves her spore balls she breathes, her gills glowing open: then everything hurts her. Then the floor rumbles: move, before her roots burst up. She buds sporelings, two at a time.'],
 	[C, 'shade', 'The Hollowing', 'After 3 minutes on a level it comes in through the rock, growing, and kills on touch. Leave.'],
 	[C, 'hound', 'Cave hound', 'A lost companion. It follows you. Bring it to the exit for a heart.'],
 	[C, 'owl', 'Lamp owl', 'A lost companion. It follows you. Bring it to the exit for a heart.'],
@@ -106,6 +107,7 @@ export const ENTRIES = Object.freeze([
 	[P, 'cisterns', 'The Drowned Cisterns', 'Three flooded levels, through the cyan door.'],
 	[P, 'forge', 'The Ember Forge', 'Three levels of magma and machinery, through the orange door.'],
 	[P, 'vaults', 'The Vaults', 'Three levels under both. There is always a key and its lockbox.'],
+	[P, 'grotto', 'Mother Cap\'s grotto', 'Below the Clockwork Depths, at the heart of the mycelium that feeds the Hollows. Act 2 ends here: when she falls, the way out opens, and the run is won.'],
 	[P, 'boss', 'The Gearmaw\'s hall', 'Under the last level. When it falls, two ways open: out, and the run is won; or deeper.'],
 	[P, 'hollows', 'The Fungal Hollows', 'Below the Gearmaw, three levels deep. Caps that glow, shelves of fungus, threads of mould. Its stars come on top of the Gearmaw\'s.'],
 	[P, 'frost', 'The Frost Deeps', 'Below the Hollows, through the pale door. Blue ice under snow, icicles, ice shelves and still pools. Three levels.'],
@@ -133,7 +135,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [BELT_L]: 'belt', [BELT_R]: 'belt', [GATE]: 'gate', [GATE_OPEN]: 'gate', [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime', cogling: 'cogling', hopper: 'hopper', turret: 'turret', roller: 'roller', sentry: 'sentry', drone: 'drone', boiler: 'boiler', magnet: 'magnet' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime', mothercap: 'mothercap', cogling: 'cogling', hopper: 'hopper', turret: 'turret', roller: 'roller', sentry: 'sentry', drone: 'drone', boiler: 'boiler', magnet: 'magnet' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
@@ -143,7 +145,7 @@ export function observe(s, seen) {
 	const x0 = s.cam.x, y0 = s.cam.y, x1 = x0 + VIEW_W, y1 = y0 + VIEW_H;
 	const inView = (px, py) => px >= x0 && px <= x1 && py >= y0 && py <= y1;
 
-	mark(s.lvl.area);
+	mark(s.boss && s.lvl.area === 'hollows' ? 'grotto' : s.lvl.area);   // (Mother Cap's grotto wears the Hollows' look)
 	if (s.layer) mark('behind');
 	if (s.layer && s.shop && s.shop.layer === s.layer) { const tx = Math.floor(s.p.x / 256 / T), ty = Math.floor(s.p.y / 256 / T); if (tx >= s.shop.x0 && tx <= s.shop.x1 && ty >= s.shop.y0 && ty <= s.shop.y1) mark('stall'); }
 	if (s.lvl.shrine && s.layer === 0 && inView(s.lvl.shrine.x * T + 8, s.lvl.shrine.y * T + 8)) mark('altar');

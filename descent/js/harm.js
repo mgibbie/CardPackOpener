@@ -22,7 +22,7 @@ export const H = Object.freeze({
 });
 
 export const NAMES = Object.freeze({ cogling: 'a cogling', hopper: 'a spring hopper', turret: 'a brass turret', bolt: 'a brass bolt', roller: 'a roller', sentry: 'a sentry', drone: 'a copper drone', spark: 'a spark', boiler: 'a boiler imp', magnet: 'a magnet bot', mole: 'a rock mole', golem: 'a crystal golem', sapper: 'a kobold sapper', glint: 'a glint fly', miner: 'a lost miner', worm: 'a tunnel worm', ram: 'a quartz ram', slime: 'a geode slime', slimelet: 'a geode slime', wraith: 'an ice wraith', spinner: 'a rime spinner', web: 'a frost web', crab: 'a shardcrab', shard: 'an ice shard', tortoise: 'a glacier tortoise', rimewing: 'a rimewing', seal: 'a skate seal', lurker: 'a snow lurker', brute: 'a frost brute', snowball: 'a snowball', icicle: 'an icicle', puff: 'a puffball', sporeball: 'a spore ball', sporeling: 'a sporeling', moth: 'a glowmoth', slug: 'a mould slug', spitter: 'a puff spitter', shambler: 'a shroom shambler', mycelid: 'a mycelid', beetle: 'a hollow beetle', toad: 'a cap toad', rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
-	gearmaw: 'the Gearmaw', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab', stone: 'a rolling stone', idol: 'an idol', relic: 'a seal', wisp: 'a wisp',
+	gearmaw: 'the Gearmaw', mothercap: 'Mother Cap', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab', stone: 'a rolling stone', idol: 'an idol', relic: 'a seal', wisp: 'a wisp',
 	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', crypt: 'a crypt', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
 export function srcThing(th, creature) {
@@ -76,8 +76,8 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 /** A creature takes damage: stunned, pushed, and dead at 0 (its body stays: it can be carried). */
 export function hurtCreature(s, th, n, kx, ky) {
 	if (th.dead || th.k === 'wisp') return;   // (nothing harms a wisp)
-	if (th.k === 'gearmaw') {   // armoured unless it hangs open (st 3): then everything bites; else only a bomb does, for 1
-		if (th.st !== 3) { if (n < 3) { s.fx.push({ k: 'clang', x: th.x + 15 * SUB, y: th.y + 6 * SUB, layer: th.layer, t: 12 }); return; } n = 1; }
+	if (th.k === 'gearmaw' || th.k === 'mothercap') {   // armoured unless it hangs open (the Gearmaw: st 3; Mother Cap breathing: st 2): then everything bites; else only a bomb does, for 1
+		if (th.st !== (th.k === 'gearmaw' ? 3 : 2)) { if (n < 3) { s.fx.push({ k: 'clang', x: th.x + 15 * SUB, y: th.y + 6 * SUB, layer: th.layer, t: 12 }); return; } n = 1; }
 		th.hp -= n; th.tp = 12;   // (tp: ticks it flashes for, on the page)
 		if (th.hp <= 0) { th.hp = 0; th.dead = 1; }
 		return;

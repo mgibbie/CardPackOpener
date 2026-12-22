@@ -82,6 +82,7 @@ export const KINDS = Object.freeze({
 	grasp: { w: 12, h: 8, mass: 4, creature: 1, hp: 2 },             // a grasper: on a pool's floor, it holds a swimmer down
 	// (the Gearmaw, boss.js)
 	gearmaw: { w: 30, h: 28, mass: 60, creature: 1, hp: 12, bite: 2, tough: 1, boss: 1 },
+	mothercap: { w: 40, h: 36, mass: 99, creature: 1, hp: 14, bite: 2, tough: 1, boss: 1 },   // (act 2's boss, rules 29: mothercap.js)
 	gear: { w: 8, h: 8, mass: 2, fragile: 1, dmg: 1 },     // what it spits
 	// (the Fungal Hollows, rules 16, hollows.js)
 	puff: { w: 10, h: 9, mass: 1, pick: 1, fragile: 1, floats: 1 },   // a puffball: broken (a blow, a throw, a blast) it bursts into a cloud of spores
