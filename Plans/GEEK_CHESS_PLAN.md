@@ -118,7 +118,7 @@ counts are not copied.)
 ## 5. Stages of work
 
 0. **Study gameplay** for each ruleset before it is built (the owner: match the real rules): /watch on gameplay videos of
-   Passant first, then The Rookery, Usurper, Gambonanza; the findings go into `Plans/geekchess/<game>_rules.md`.
+   Passant first, then The Rookery, Usurper, Gambonanza.
 1. **Engine core** — board, Betza move generation, standard chess passing perft, turn slots, win predicates, drops,
    terrain hooks, item hooks, seeded RNG, replay; node tests.
 2. **AI** — alpha-beta over the engine, in a Worker, levels; AI-vs-AI sims.
@@ -141,3 +141,13 @@ All three, mixed (the owner): **geek culture** (robots, wizards, dice, sci-fi an
 fantasy** (courtly pieces and fairy pieces: Archduke, Cannon, Dragon Bishop, Princess, Empress) and **the site's own
 worlds** (Magepunk, Battlecards and the site's other games). Each ruleset leans on its source game's flavour; items and
 bosses draw from all three. Original art only.
+
+## 8. The study (done 2026-12-22)
+
+Kept **outside this public repo**, in the owner's `Desktop/Research/geekchess/`, because it quotes the four games' text
+word for word (much of it read from the owner's own installed copies): per game a `<game>_catalogue.md` (every item,
+piece, boss, difficulty level with exact text, prices and numbers) and, for Passant, Usurper and Gambonanza, a
+`<game>_rules.md` (the rules as seen in 17 gameplay videos watched by Gemini, with timestamps, conflicts and unknowns).
+The Rookery's rules come from its catalogue (read from the game's own code). **The owner (2026-12-22): Geek Chess keeps the
+mechanics and numbers, but every badge, relic, gambit, piece and boss gets its own Geek Chess name and wording**, in its
+theme (section 7). Nothing from the catalogues is copied into the repo.
