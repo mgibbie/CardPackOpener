@@ -374,11 +374,19 @@ export function makeRenderer(canvas) {
 			}
 			for (const d of s.lvl.doors) door(d, PAL.door, false);
 			HOSTILE = s.guild.hostile;
-			if (s.layer === 0 && s.drops.x.length) {   // water and magma: each drop a small hard square, the magma bright
-				const d = s.drops, sz = 4.6 * k, x0 = camX - sz, y0 = camY - sz, x1 = camX + W, y1 = camY + canvas.height;
+			if (s.layer === 0 && s.drops.x.length) {   // water and magma
+				// (stage B: a pool is drawn as a body, from the drops counted in each tile: filled to its level, darker the deeper,
+				// a surface that shimmers (water) or bubbles (magma). Drops not in a pool -- falls, spray, a stream -- stay small
+				// hard squares.)
+				const pooled = liquidBodies(ctx, s, k, camX, camY, time, W, canvas.height);
+				const d = s.drops, sz = 4.6 * k, x0 = camX - sz, y0 = camY - sz, x1 = camX + W, y1 = camY + canvas.height, TS_ = T * 256, LW = s.lvl.w;
 				for (let pass = 0; pass < 2; pass++) {
 					ctx.fillStyle = pass ? (Math.floor(time / 140) % 2 ? '#ff8a2a' : '#ffa53a') : 'rgba(90,200,235,0.72)';
-					for (let i = 0; i < d.x.length; i++) { if (d.k[i] !== pass) continue; const dx = d.x[i] / 256 * k, dy = d.y[i] / 256 * k; if (dx < x0 || dy < y0 || dx > x1 || dy > y1) continue; ctx.fillRect(dx - camX - sz / 2, dy - camY - sz / 2, sz, sz); }
+					for (let i = 0; i < d.x.length; i++) {
+						if (d.k[i] !== pass) continue; const dx = d.x[i] / 256 * k, dy = d.y[i] / 256 * k; if (dx < x0 || dy < y0 || dx > x1 || dy > y1) continue;
+						if (pooled && pooled[Math.floor(d.y[i] / TS_) * LW + Math.floor(d.x[i] / TS_)] === pass + 1) continue;   // (in a pool: drawn as its body)
+						ctx.fillRect(dx - camX - sz / 2, dy - camY - sz / 2, sz, sz);
+					}
 				}
 			}
 			if (s.layer === 0 && s.lvl.currents && s.lvl.currents.length && s.wetW) {   // a current: pale marks running its way through the water
@@ -671,11 +679,64 @@ const P_SWING = () => P.SWING, PREACH = () => P.REACH;
 /** (for the tests: the adventurer drawn by itself) */
 export const drawPlayerForTest = (...a) => drawPlayer(...a);
 export const drawThingForTest = (...a) => drawThing(...a);
+export const liquidBodiesForTest = (...a) => liquidBodies(...a);
 
 function flame(ctx, x, y, u, time) {
 	const a = Math.sin(time / 70), b = Math.sin(time / 43 + 1);
 	ctx.fillStyle = PAL.fire; poly(ctx, [x - 5 * u, y, x + (a * 2) * u, y - (11 + b * 3) * u, x + 5 * u, y]);
 	ctx.fillStyle = PAL.fireHot; poly(ctx, [x - 2.5 * u, y, x + (b * 1.5) * u, y - (6 + a * 2) * u, x + 2.5 * u, y]);
+}
+
+/** (stage B) The pools of water and magma, drawn as bodies from the drops counted per tile (s.wetW / s.wetM, 16 to a full
+ * tile). Returns the tiles drawn so (1 water, 2 magma), so their drops are not drawn again; null when none. */
+const LQ_FULL = 16, LQ_POOL = 5;
+const LQ_LOOK = [
+	{ body: ['rgba(80,180,225,0.6)', 'rgba(22,76,135,0.8)'], top: 'rgba(210,248,255,0.85)', glint: 'rgba(255,255,255,0.9)' },
+	{ body: ['#ffa53a', '#b8400e'], top: '#ffd25a', glint: '#fff2b0' },
+];
+function liquidBodies(ctx, s, k, camX, camY, time, W, H) {
+	if (!s.wetW || !s.wetM) return null;
+	const tk = T * k, LW = s.lvl.w, LH = s.lvl.h;
+	const tx0 = Math.max(0, Math.floor(camX / tk) - 1), ty0 = Math.max(0, Math.floor(camY / tk)), tx1 = Math.min(LW - 1, Math.floor((camX + W) / tk) + 1), ty1 = Math.min(LH - 1, Math.floor((camY + H) / tk));
+	let out = null;
+	for (let kind = 0; kind < 2; kind++) {
+		const C = kind ? s.wetM : s.wetW, look = LQ_LOOK[kind], wet = (x, y) => x >= 0 && y >= 0 && x < LW && y < LH && C[y * LW + x] >= LQ_POOL;
+		// each column's pools: the runs of pooled tiles, top to bottom; a run's surface in pixels (its top tile filled to its count)
+		const runs = [];
+		for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
+			if (!wet(tx, ty) || wet(tx, ty - 1)) continue;
+			let by = ty; while (by + 1 < LH && wet(tx, by + 1)) by++;
+			runs.push({ tx, ty, by, top: (ty + 1 - Math.min(1, C[ty * LW + tx] / LQ_FULL)) * T });
+		}
+		// (a pool's surface lies level: runs side by side that overlap, their surfaces within a tile, share their average level)
+		const byX = new Map(); for (const r of runs) { if (!byX.has(r.tx)) byX.set(r.tx, []); byX.get(r.tx).push(r); }
+		const next = (r) => (byX.get(r.tx + 1) || []).find((q) => q.even === undefined && q.ty <= r.by && q.by >= r.ty && Math.abs(q.top - r.top) <= T);
+		for (const r of runs) {
+			if (r.even !== undefined) continue;
+			const row = [r]; r.even = 0; for (let q = next(r); q; q = next(q)) { q.even = 0; row.push(q); }
+			const lv = row.reduce((a, q) => a + q.top, 0) / row.length; for (const q of row) q.even = lv;
+		}
+		for (const r of runs) {
+			const px = r.tx * tk - camX, top = r.even * k - camY, bot = (r.by + 1) * tk - camY;
+			const gr = ctx.createLinearGradient(0, top, 0, top + Math.max(tk, Math.min(bot - top, 3 * tk)));
+			gr.addColorStop(0, look.body[0]); gr.addColorStop(1, look.body[1]);
+			ctx.fillStyle = gr; ctx.fillRect(px, top, tk, bot - top);
+			const wave = (x) => Math.sin(time / (kind ? 420 : 260) + (r.tx * T + x) * 0.35) * (kind ? 0.6 : 0.9) * k;
+			ctx.fillStyle = look.top; ctx.beginPath(); ctx.moveTo(px, top + wave(0));
+			for (let x = 4; x <= T; x += 4) ctx.lineTo(px + x * k, top + wave(x));
+			for (let x = T; x >= 0; x -= 4) ctx.lineTo(px + x * k, top + wave(x) + 1.4 * k);
+			ctx.closePath(); ctx.fill();
+			const hsh = ((r.tx * 73856093) ^ (r.ty * 19349663)) >>> 0, ph = (time / (kind ? 900 : 1400) + (hsh % 97) / 97) % 1;
+			if (kind) {   // magma: a bubble rises, swells and pops on the surface
+				if (ph < 0.6) { const rr = (0.8 + ph * 2.2) * k; ctx.fillStyle = look.glint; ctx.beginPath(); ctx.arc(px + (3 + hsh % 10) * k, top - rr * 0.2, rr, Math.PI, 0); ctx.fill(); }
+			} else if (ph < 0.3) {   // water: a glint runs along it now and then
+				ctx.fillStyle = look.glint; ctx.fillRect(px + (2 + ((hsh >> 4) % 10)) * k + ph * 10 * k, top + wave(6), 2.5 * k, Math.max(1, 0.8 * k));
+			}
+			out = out || new Uint8Array(LW * LH);
+			for (let y = r.ty; y <= r.by; y++) out[y * LW + r.tx] = kind + 1;
+		}
+	}
+	return out;
 }
 
 function drawThing(ctx, th, k, camX, camY, time) {
