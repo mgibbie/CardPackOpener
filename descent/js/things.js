@@ -90,7 +90,7 @@ export const KINDS = Object.freeze({
 	moth: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1 },                            // a glowmoth: drawn to your lantern, it hovers, then swoops
 	slug: { w: 14, h: 7, mass: 3, pick: 1, creature: 1, burns: 1, hp: 3 },                                      // a mould slug: harmless, slow; it leaves creeping mould
 	spitter: { w: 12, h: 12, mass: 9, creature: 1, hp: 2, fungus: 1 },                                           // a puff spitter: rooted; it spits spore balls at you
-	sporeball: { w: 6, h: 6, mass: 1, fragile: 1 },                                                              // what it spits: it bursts where it lands or touches you
+	sporeball: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },                                                              // what it spits: it bursts where it lands or touches you
 	// (the Hollows' creatures, the second four, rules 19)
 	shambler: { w: 14, h: 18, mass: 10, creature: 1, hp: 4, bite: 2, tough: 1, fungus: 1 },   // a shroom shambler: slow, tough; every hit on it puffs spores
 	mycelid: { w: 10, h: 10, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, fungus: 1 },     // it hangs from a roof and drops on you; its touch tangles
@@ -98,6 +98,12 @@ export const KINDS = Object.freeze({
 	toad: { w: 12, h: 10, mass: 3, pick: 1, creature: 1, burns: 1, hp: 2, bite: 1 },           // a cap toad: it leaps at you, higher off a bounce cap
 	// (the Frost Deeps, rules 21, frost.js)
 	icicle: { w: 6, h: 14, mass: 4, fragile: 1, dmg: 2 },   // it hangs from a roof; pass under and it shakes, then drops for 2 hearts
+	// (the Frost Deeps' creatures, rules 22, frostfauna.js. cold: its bite chills you)
+	rimewing: { w: 10, h: 8, mass: 1, pick: 1, creature: 1, hp: 1, bite: 1, cold: 1 },        // a frost bat: it roosts, wakes, swoops; its bite chills
+	seal: { w: 16, h: 9, mass: 6, creature: 1, hp: 3, bite: 2, tough: 1 },                    // a skate seal: it slides at you over ice, slow to turn
+	lurker: { w: 14, h: 8, mass: 4, creature: 1, hp: 2, bite: 2 },                             // a snow lurker: hidden under snow, it bursts up when you come near
+	brute: { w: 16, h: 22, mass: 14, creature: 1, hp: 5, bite: 2, tough: 1 },                  // a frost brute: slow and tough; it throws snowballs
+	snowball: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },                                              // what a brute throws: it bursts, and chills what it hits
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -334,6 +340,7 @@ export function stepThings(s, input) {
 		a.tp = s.team ? (touching ? a.tp | mine : a.tp & ~mine) : touching;
 		if (!first || a.hang || !fast(a) || p.mode === 'stun' || (a.by === 0 && a.age < P.SAFE)) continue;
 		if (KINDS[a.k].creature && !a.dead && a.stun === 0) continue;   // alive and willing (a threadling dropping on you): that is its bite, creatures.js
+		if (KINDS[a.k].soft) continue;   // (a spore ball, a snowball: it bursts on you, it does not knock you flat: fauna.js, frostfauna.js)
 		const src = srcThing(a, KINDS[a.k].creature);
 		hurtPlayer(s, KINDS[a.k].dmg || 1, src);
 		stunPlayer(s, P.STUN, fdiv(a.vx, 2), -350, src);

@@ -37,6 +37,10 @@ export const ENTRIES = Object.freeze([
 	[C, 'mycelid', 'Mycelid', 'A knot of threads hanging from a roof. It drops on you as you pass under, and its touch tangles you for a moment.'],
 	[C, 'beetle', 'Hollow beetle', 'It walks its floor. When it sees you on its row it curls up and rolls at you, fast. A wall dazes it.'],
 	[C, 'toad', 'Cap toad', 'It leaps at you from far off. Off a bounce cap, much higher.'],
+	[C, 'rimewing', 'Rimewing', 'A frost bat of the Frost Deeps. It roosts until you come near below it, then swoops. Its bite chills you: slower, for 3 seconds.'],
+	[C, 'skateseal', 'Skate seal', 'It slides at you along its floor, fast on ice and slow to turn. Jump it as it comes. Two hearts.'],
+	[C, 'lurker', 'Snow lurker', 'Hidden under the snow: a mound you can hardly tell from the rest. Come within 3 tiles and it bursts up and hops at you.'],
+	[C, 'brute', 'Frost brute', 'Slow and tough: five hits, one a stomp. It plods toward you and throws snowballs that hurt and chill.'],
 
 	[I, 'rock', 'Rock', 'Thrown, it stuns and hurts. Thrown past an arrow trap, it spends the arrow.'],
 	[I, 'pot', 'Pot', 'Breaks when thrown or dropped. Some hold gold; some hold something alive.'],
@@ -100,7 +104,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
