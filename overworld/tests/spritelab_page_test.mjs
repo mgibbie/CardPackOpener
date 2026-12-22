@@ -187,6 +187,18 @@ try {
 	await page.keyboard.press('Escape');
 	A(await page.$eval('#nc', (e) => e.hidden), 'Escape closes the panel');
 	A(errors.length === 0, 'no page errors', errors.slice(0, 3));
+	// ---- a sheet packed again is never drawn from a cached old image (the owner, 2026-12-22: Feleng and Felunge "glitchy/
+	// scrolling between images": the phone kept a week-cached sheet of 32 x 40 frames and drew it with the new 48 x 48 sizes)
+	{
+		const made = (await page.evaluate(() => window.__lab.sets())).find((x) => x.id && x.id.endsWith('-polished'));
+		if (made) {
+			await page.evaluate((id) => window.__lab.useSet(id), made.id); await sleep(800);
+			const u = await page.evaluate(() => window.__lab.sheetUrl('Idle'));
+			const after = await page.evaluate(() => { const m = window.__lab.meta(); if (!m) return null; const was = window.__lab.sheetUrl('Idle'); m.a.Idle.w += 8; const now = window.__lab.sheetUrl('Idle'); m.a.Idle.w -= 8; const v0 = m.v; m.v = 'other'; const stamped = window.__lab.sheetUrl('Idle'); m.v = v0; return { was, now, stamped }; });
+			A(u && /\/Idle\.png\?v=[a-f0-9]{10}-\d+x\d+x\d+$/.test(u), "a made sheet's address carries its stamp and frame size", u);
+			A(after && after.now !== after.was && after.stamped !== after.was, 'a new frame size, or a new stamp, is a new address: the browser fetches the new sheet', after);
+		} else console.log('skip - no improved set listed');
+	}
 	await page.close();
 
 	// ---- by finger, on a phone
