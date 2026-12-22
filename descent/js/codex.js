@@ -33,6 +33,10 @@ export const ENTRIES = Object.freeze([
 	[C, 'moth', 'Glowmoth', 'Drawn to your lantern. It hovers a few tiles off, then swoops in to bite. One hit.'],
 	[C, 'slug', 'Mould slug', 'Slow, and it does not bite. But where it crawls it leaves creeping mould. Three hits.'],
 	[C, 'spitter', 'Puff spitter', 'Rooted in the floor. It turns to face you and spits a spore ball that bursts where it lands, or on you. Its mouth swells before it spits. Two hits.'],
+	[C, 'shambler', 'Shroom shambler', 'Slow, and hard to hurt: four hits, one a stomp. Its bite is heavy. Every hit you land puffs spores around it.'],
+	[C, 'mycelid', 'Mycelid', 'A knot of threads hanging from a roof. It drops on you as you pass under, and its touch tangles you for a moment.'],
+	[C, 'beetle', 'Hollow beetle', 'It walks its floor. When it sees you on its row it curls up and rolls at you, fast. A wall dazes it.'],
+	[C, 'toad', 'Cap toad', 'It leaps at you from far off. Off a bounce cap, much higher.'],
 
 	[I, 'rock', 'Rock', 'Thrown, it stuns and hurts. Thrown past an arrow trap, it spends the arrow.'],
 	[I, 'pot', 'Pot', 'Breaks when thrown or dropped. Some hold gold; some hold something alive.'],
@@ -92,7 +96,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */

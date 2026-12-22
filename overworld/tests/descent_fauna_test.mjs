@@ -79,4 +79,51 @@ A(E.RULES_REV >= 18 && E.FAUNA_REV === 18, 'rules 18');
 	const old = G.makeLevel2(7, 13, 'hollows2', { areaLevel: 1, areaLevels: 3, rev: 13 });
 	A(!old.things.some((t) => ['sporeling', 'moth', 'slug', 'spitter'].includes(t.k)), 'rules 16-17 Hollows do not');
 }
+// ---------- the second four (rules 19)
+{
+	A(E.RULES_REV >= 19 && E.FAUNA2_REV === 19, 'rules 19');
+	// the shambler: slow, tough; a hit on it puffs spores
+	const s = room(); stand(s, 38); const sh = add(s, 'shambler', 5); sh.face = 1; const x0 = sh.x; run(s, '', 60);
+	A(sh.x > x0 && (sh.x - x0) / SUB <= 60 * FA.FB.SHAMBLE / SUB + 1, 'a shroom shambler walks slowly');
+	HM.hurtCreature(s, sh, 1, 0, 0); run(s, '');
+	A(!sh.dead && sh.hp === 3 && s.spores && s.spores.length === 1, 'a hit on it puffs spores around it (and it takes 4 hits)');
+	// the mycelid: drops when you pass under, tangles you
+	const m = room(); stand(m, 30); m.p.inv = 0; m.grids[0].set(12, 3, 1); const my = TH.addThing(m, 'mycelid', 12 * TS + 8 * SUB, 4 * TS + 10 * SUB, 0, {});   // (just under a roof 5 tiles up: it watches 7 tiles down)
+	run(m, '', 10);
+	A(my.st === 0 && my.y === 4 * TS, 'a mycelid hangs from its roof while you are not under it', [my.st]);
+	stand(m, 12); m.p.inv = 0; const hp0 = m.p.hp; let tangled = false;
+	for (let i = 0; i < 120 && !tangled; i++) { run(m, ''); if (m.p.mode === 'stun' && m.fx.some((e) => e.k === 'tangle')) tangled = true; }
+	A(my.st === 1 && tangled && m.p.hp === hp0 - 1, 'it drops when you pass under, and its touch tangles you (held, a heart)');
+	// the beetle: curls and rolls at you; a wall dazes it
+	const b = room(); stand(b, 20); b.p.inv = 9999; const be = add(b, 'beetle', 14); be.face = -1;
+	let rolled = 0, st1 = false; for (let i = 0; i < 40; i++) { const bx = be.x; run(b, ''); if (be.st === 1) st1 = true; if (be.st === 2) rolled = Math.max(rolled, Math.abs(be.x - bx)); }
+	A(st1 && rolled >= FA.FB.BEETLE_ROLL, 'a hollow beetle seeing you on its row curls up, then rolls at you fast', [rolled]);
+	const w2 = room(); stand(w2, 3); w2.p.inv = 9999; const be2 = add(w2, 'beetle', 12); be2.face = -1; be2.st = 2; Object.assign(w2.p, MV.makePlayer(3, 5), { mode: 'air' });
+	let dazed = false; for (let i = 0; i < 200 && !dazed; i++) { run(w2, ''); if (be2.cool > 0 && be2.st === 0) dazed = true; }
+	A(dazed, 'rolling into a wall dazes it');
+	// the toad: leaps at you; off a cap, higher
+	const leap = (cap) => { const t = room(); stand(t, 20); t.p.inv = 9999; const td = add(t, 'toad', 14); if (cap) t.grids[0].set(14, 10, 15); run(t, '', 2); let top = td.y; for (let i = 0; i < 80; i++) { run(t, ''); top = Math.min(top, td.y); } return [(10 * TS - top) / TS, td.x]; };
+	const [plain, px] = leap(false), [capped] = leap(true);
+	A(plain > 1.5 && px > 14 * TS && capped > plain + 1, `a cap toad leaps at you (${plain.toFixed(1)} tiles high), and off a cap higher (${capped.toFixed(1)})`);
+}
+{
+	// (rules 16's spores, fixed here: a death soon after falling asleep was told "knocked flat by undefined")
+	const s = room(); stand(s, 20); HO.burst(s, s.p.x + 5 * SUB, s.p.y + 10 * SUB, 0); run(s, '', 50);
+	HM.hurtPlayer(s, 99, { by: 'a sporeling', verb: 'bitten by a sporeling' }, { kill: true });
+	const told = HM.recap(s);
+	A(/the spores/.test(told) && !/undefined/.test(told), 'a death after the spores is told plainly ("knocked flat by the spores, then ...")', told);
+}
+{
+	let fin = 0, n = 0; const seen = {};
+	for (let seed = 1; seed <= 150; seed++) {
+		const a = 1 + (seed % 3), lv = G.makeLevel2(seed, 12 + a, 'hollows4', { areaLevel: a, areaLevels: 3, rev: 13 });
+		const hot = new Set(lv.liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y));
+		n++; if (G1.reach(lv.front, lv.entrance.x, lv.entrance.y, hot).on(lv.exit.x, lv.exit.y)) fin++;
+		for (const t of lv.things) seen[t.k] = (seen[t.k] || 0) + 1;
+	}
+	const eight = ['sporeling', 'moth', 'slug', 'spitter', 'shambler', 'mycelid', 'beetle', 'toad'];
+	A(fin === n && eight.every((k) => seen[k] > 20), `the rules-19 Hollows have all eight of their creatures (${eight.map((k) => k + ' ' + seen[k]).join(', ')} in ${n} levels), always finishable`);
+	const r18 = G.makeLevel2(7, 13, 'hollows3', { areaLevel: 1, areaLevels: 3, rev: 13 });
+	A(!r18.things.some((t) => ['shambler', 'mycelid', 'beetle', 'toad'].includes(t.k)), "rules 18's Hollows do not have the second four");
+}
 A.done();

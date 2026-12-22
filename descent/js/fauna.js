@@ -109,3 +109,98 @@ export function stepFauna(s) {
 		}
 	}
 }
+
+// ---------------------------------------------------------------- the second four (rules 19)
+//   SHROOM SHAMBLER slow and tough (4 hits, 1 a stomp), a heavy bite; every hit it takes puffs spores around it.
+//   MYCELID         it hangs from a roof; when you pass under, it drops, and its touch TANGLES you (held a moment).
+//   HOLLOW BEETLE   it walks its floor; seeing you on its row it curls up and rolls at you, fast, until a wall dazes it.
+//   CAP TOAD        it leaps at you from far off; off a bounce cap, much higher.
+import { CAP } from './tiles.js';
+import { hurtPlayer, stunPlayer, srcBite } from './harm.js';
+export const FAUNA2_REV = 19;
+export const FB = Object.freeze({
+	SHAMBLE: 50, SHAMBLE_SEES: 8 * 16,
+	MYC_UNDER: 14, MYC_TANGLE: 45, MYC_REST: 90,
+	BEETLE_WALK: 70, BEETLE_ROLL: 470, BEETLE_SEES: 7 * 16, BEETLE_CURL: 20, BEETLE_DAZE: 90,
+	TOAD_SEES: 9 * 16, TOAD_VY: 1150, TOAD_VY_CAP: 1600, TOAD_REST: 110,
+});
+const walkOn = (th, g, w, h, speed) => {
+	const ahead = th.face > 0 ? th.x + w : th.x - 1, wall = isSolid(g.get(fdiv(ahead, TS), fdiv(th.y + h - 1, TS)));
+	const edge = !floorUnder(g, th.face > 0 ? th.x + w : th.x - SUB, th.y + h, SUB, true);
+	if (wall || edge) { th.face = -th.face; return wall ? 'wall' : 'edge'; }
+	th.x += th.face * speed;
+	if (boxSolid(g, th.x, th.y, w, h)) { th.x -= th.face * speed; th.face = -th.face; return 'wall'; }
+	return '';
+};
+
+wills.shambler = (s, th, g, w, h) => {
+	if (!onFloor(th, g, w, h)) return false;
+	th.vx = 0;
+	const to = toPlayer(s, th, w, h);
+	if (to.here && Math.abs(to.dx) < FB.SHAMBLE_SEES * SUB && Math.abs(to.dy) < 3 * 16 * SUB && to.dx) th.face = sign(to.dx);
+	walkOn(th, g, w, h, FB.SHAMBLE);
+	return true;
+};
+
+wills.mycelid = (s, th, g, w, h) => {
+	if (th.cool > 0) th.cool--;
+	const to = toPlayer(s, th, w, h);
+	if (th.st === 0) {   // hanging: it drops when its roof goes, or when you pass under it
+		th.vx = 0; th.vy = 0;
+		const roof = isSolid(g.get(fdiv(th.x + (w >> 1), TS), fdiv(th.y - 1, TS)));
+		if (!roof || (to.here && Math.abs(to.dx) < FB.MYC_UNDER * SUB && to.dy > 0 && to.dy < 7 * 16 * SUB)) th.st = 1;
+		return th.st === 0;
+	}
+	if (!onFloor(th, g, w, h)) return false;
+	if (to.here && to.dx) th.face = sign(to.dx);
+	walkOn(th, g, w, h, 60);
+	return true;
+};
+
+wills.beetle = (s, th, g, w, h) => {
+	if (th.cool > 0) { th.cool--; th.vx = 0; return onFloor(th, g, w, h); }   // dazed
+	if (!onFloor(th, g, w, h)) return false;
+	th.vx = 0;
+	const to = toPlayer(s, th, w, h);
+	if (th.st === 2) {   // rolling: on until a wall (it dazes itself) or an edge (it stops)
+		const hit = walkOn(th, g, w, h, FB.BEETLE_ROLL);
+		if (hit) { th.face = -th.face; th.st = 0; if (hit === 'wall') { th.cool = FB.BEETLE_DAZE; s.fx.push({ k: 'clang', x: th.x + (w >> 1), y: th.y, layer: th.layer, t: 12 }); } }
+		return true;
+	}
+	if (th.st === 1) { if (++th.ax >= FB.BEETLE_CURL) { th.st = 2; th.ax = 0; } return true; }   // curling up
+	if (to.here && Math.abs(to.dx) < FB.BEETLE_SEES * SUB && Math.abs(to.dy) < 16 * SUB && to.dx) { th.face = sign(to.dx); th.st = 1; th.ax = 0; return true; }
+	walkOn(th, g, w, h, FB.BEETLE_WALK);
+	return true;
+};
+
+wills.toad = (s, th, g, w, h) => {
+	if (th.cool > 0) th.cool--;
+	if (!onFloor(th, g, w, h)) return false;
+	const to = toPlayer(s, th, w, h);
+	if (th.cool === 0 && to.here && Math.abs(to.dx) < FB.TOAD_SEES * SUB && Math.abs(to.dy) < 6 * 16 * SUB) {
+		const row = fdiv(th.y + h, TS), x0 = fdiv(th.x, TS), x1 = fdiv(th.x + w - 1, TS);
+		let cap = false; for (let x = x0; x <= x1; x++) if (g.get(x, row) === CAP) cap = true;
+		const vy = cap ? FB.TOAD_VY_CAP : FB.TOAD_VY, air = fdiv(2 * vy, 84);
+		th.face = sign(to.dx) || th.face; th.vx = clamp(fdiv(to.dx, Math.max(1, air)), -560, 560); th.vy = -vy; th.cool = FB.TOAD_REST;
+	}
+	return false;
+};
+
+/** The second four's part of a tick: the shambler's spores when hit, the mycelid's tangle. */
+export function stepFauna2(s) {
+	for (const th of s.things) {
+		if (th.gone || th.dead) continue;
+		const K = KINDS[th.k];
+		if (th.k === 'shambler') {
+			if (!th.val) th.val = th.hp;   // (its health, last tick)
+			if (th.hp < th.val) burst(s, th.x + ((K.w * SUB) >> 1), th.y + 6 * SUB, th.layer);
+			th.val = th.hp;
+		} else if (th.k === 'mycelid' && th.st === 1 && th.cool === 0 && th.layer === s.layer && th.stun === 0) {
+			const p = s.p, w = K.w * SUB, h = K.h * SUB;
+			if (p.x < th.x + w && th.x < p.x + M.W && p.y < th.y + h && th.y < p.y + height(p) && p.mode !== 'stun' && s.phase === 'play') {
+				hurtPlayer(s, 1, srcBite(th)); stunPlayer(s, FB.MYC_TANGLE, 0, 0, srcBite(th)); th.cool = FB.MYC_REST;
+				s.fx.push({ k: 'tangle', x: p.x, y: p.y, layer: s.layer, t: FB.MYC_TANGLE });
+			}
+		}
+	}
+}

@@ -13,6 +13,8 @@ import { stunPlayer } from './harm.js';
 import { eachSeat } from './team.js';
 
 export const HOLLOW_REV = 16;
+/** The spores as a source, for the death's telling ("put to sleep by the spores, then ..."). */
+export const SPORES = Object.freeze({ by: 'the spores', verb: 'put to sleep by the spores' });
 export const SP = Object.freeze({ TICKS: 180, R: 26 * SUB, DROWSE: 45, SLEEP: 150, CREATURE_SLEEP: 150 });
 
 /** A puffball bursts: a cloud where it was. */
@@ -34,7 +36,7 @@ export function stepSpores(s) {
 		const breathing = p.hp > 0 && !p.swim && s.spores.some((c) => c.l === s.layer && inCloud(c, cx, cy));
 		if (breathing) {
 			p.drowse = (p.drowse || 0) + 1;
-			if (p.drowse >= SP.DROWSE) { p.drowse = 0; stunPlayer(s, SP.SLEEP, 0, 0, 'the spores'); s.fx.push({ k: 'zzz', x: p.x, y: p.y, layer: s.layer, t: SP.SLEEP }); }
+			if (p.drowse >= SP.DROWSE) { p.drowse = 0; stunPlayer(s, SP.SLEEP, 0, 0, SPORES); s.fx.push({ k: 'zzz', x: p.x, y: p.y, layer: s.layer, t: SP.SLEEP }); }
 		} else if (p.drowse) { p.drowse = Math.max(0, p.drowse - 2); if (!p.drowse) delete p.drowse; }
 	});
 	for (const th of s.things) {
