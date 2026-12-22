@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -23,6 +23,7 @@ const AREA_LOOK = {
 	forge: { rock: ['#3a2c2a', '#433230', '#322624'], lit: '#9a7a6c', top: '#ff8a2a', topDark: '#a04a14' },
 	vaults: { rock: ['#35322a', '#3d3a30', '#2c2a23'], lit: '#a39a7c', top: '#e8c14a', topDark: '#8a6f1e' },
 	archive: { rock: ['#2c2838', '#342f42', '#25212f'], lit: '#9186ad', top: '#b48cff', topDark: '#5f3fa8' },
+	hollows: { rock: ['#2a2535', '#312b3e', '#231f2d'], lit: '#8a7fa8', top: '#5ee0c8', topDark: '#2a8a7c' },   // (act 2: violet rock, glowing moss)
 	boss: { rock: ['#2c383d', '#334046', '#263136'], lit: '#70868c', top: '#c79a3a', topDark: '#7a5a1e' },
 };
 export const PAL = {
@@ -53,8 +54,8 @@ const poly = (ctx, pts) => { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (l
 
 // ---- COLOURED LIGHT (stage B): the light map says how bright; this says what colour. Each source a soft glow of its
 // colour, added over the shade ('lighter'): warm lanterns and torches, hot magma and fire, cold doors, violet spirits.
-export const GLOW = Object.freeze({ lantern: '255,196,120', torch: '255,170,80', fire: '255,128,40', magma: '255,96,24', exit: '255,224,138', entrance: '150,175,190', door: '120,200,255', spirit: '180,130,255', boom: '255,230,170' });
-const GLOW_A = { lantern: 0.10, torch: 0.22, fire: 0.24, magma: 0.16, exit: 0.16, entrance: 0.10, door: 0.14, spirit: 0.24, boom: 0.35 };
+export const GLOW = Object.freeze({ spore: '127,245,223', lantern: '255,196,120', torch: '255,170,80', fire: '255,128,40', magma: '255,96,24', exit: '255,224,138', entrance: '150,175,190', door: '120,200,255', spirit: '180,130,255', boom: '255,230,170' });
+const GLOW_A = { spore: 0.18, lantern: 0.10, torch: 0.22, fire: 0.24, magma: 0.16, exit: 0.16, entrance: 0.10, door: 0.14, spirit: 0.24, boom: 0.35 };
 const GLOW_OF = Object.fromEntries(Object.entries(GLOW).map(([k, v]) => [v, GLOW_A[k]]));
 export function glows(ctx, src, s, k, time, W, H) {
 	ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -73,7 +74,7 @@ export function glows(ctx, src, s, k, time, W, H) {
 // number, so nothing is kept, saved or replayed. Dust everywhere (lit only near the light: drawn under the shade); and
 // each area's own, glowing over it: the Forge's embers rising, the Rootworks' spores, the Archive's motes; the Cisterns'
 // drips falling under it.
-const AIR = { roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
+const AIR = { hollows: { glow: '140,255,220', n: 24 }, roots: { glow: '150,230,120', n: 10 }, cisterns: { drip: 'rgba(150,210,235,0.7)', n: 16 }, forge: { glow: '255,140,50', n: 26 }, vaults: { glow: '255,215,120', n: 6 }, archive: { glow: '190,150,255', n: 18 } };
 export function motes(ctx, s, k, time, glowing) {
 	const area = s.lvl.area || 'roots', A = AIR[area] || AIR.roots, Wv = VIEW_W + 40, Hv = VIEW_H + 40, cam = s.cam;
 	const at = (i, salt, vx, vy, par) => { const q = hash(i, salt, s.level); return [wrapA((q % 997) - cam.x * par + time * vx, Wv) - 20, wrapA(((q >>> 10) % 991) - cam.y * par + time * vy, Hv) - 20, q]; };
@@ -98,12 +99,21 @@ const wrapA = (v, m) => ((v % m) + m) % m;   // (the air's own: draw.js's backdr
 // ---- THE DECORATION PASS (Plans/DESCENT_2_PLAN.md stage B; the owner: "rich drawn-by-code"): so no two walls look alike.
 // Every choice is a steady hash of the tile's place, drawn once into the chunk cache (drawing only: the rules never see it).
 // Each area's own: what grows on its floors, hangs from its roofs, lies in its rock.
+/** (the Hollows) Which caps in a clump glow, and where a glowing cap stands (for the light): steady from the rock's hash. */
+const HOLLOW_GLOW = (h, k) => ((h >>> (5 + k * 3)) & 7) === 2;
+export function glowCapAt(g, tx, ty) {
+	if (g.get(tx, ty) !== EMPTY || g.get(tx, ty + 1) !== ROCK) return false;
+	const h = hash(tx, ty + 1); if (h % 3 !== 0) return false;
+	for (let k = 0; k < 1 + (h >>> 3) % 3; k++) if (HOLLOW_GLOW(h, k)) return true;
+	return false;
+}
 export const DECOR = {
 	roots: { blade: '#7fc46a', bladeDark: '#3f7a3c', cap: '#d88a5a', capDot: '#f3d2b0', root: '#6b4a2e', rootLit: '#8f6a44', fossil: '#cfc8b0', pebble: '#55636a' },
 	cisterns: { algae: '#4fa98f', algaeDark: '#2c6b5c', drip: '#9fc8d8', mortar: 'rgba(8,14,20,0.55)', streak: 'rgba(160,215,235,0.16)' },
 	forge: { slag: '#5a3b2e', slagLit: '#8a5a3a', ember: '#ff8a2a', emberHot: '#ffd27a', soot: 'rgba(10,6,4,0.45)' },
 	vaults: { mortar: 'rgba(14,12,8,0.55)', trim: '#c9a43a', trimDark: '#7a5f1e', chain: '#4a4f55', chainLit: '#7d858c' },
 	archive: { crystal: '#b48cff', crystalLit: '#e2d2ff', crystalDark: '#5f3fa8', rune: 'rgba(190,150,255,0.55)', mortar: 'rgba(10,8,16,0.5)' },
+	hollows: { cap: '#b85fd0', capDark: '#7a3a92', capLit: '#f0b8ff', stem: '#e8dccb', glow: '#7ff5df', glowDark: '#2fa894', bracket: '#c9a46a', bracketDark: '#8a6a3c', myc: 'rgba(225,240,255,0.42)', vein: 'rgba(127,245,223,0.55)' },
 };
 DECOR.boss = DECOR.roots;
 function decorate(ctx, g, tx, ty, x, y, t, u, h, pal) {
@@ -125,6 +135,7 @@ function decorate(ctx, g, tx, ty, x, y, t, u, h, pal) {
 		else if (area === 'roots' && h % 9 === 1) { ctx.fillStyle = D.pebble; for (let k = 0; k < 3; k++) { const q = hash(tx, ty, 40 + k); poly(ctx, [x + (2 + q % 10) * u, y + (4 + (q >>> 4) % 8) * u, x + (4 + q % 10) * u, y + (3 + (q >>> 4) % 8) * u, x + (5 + q % 10) * u, y + (5 + (q >>> 4) % 8) * u]); } }
 		else if (area === 'forge' && h % 6 === 0) { ctx.strokeStyle = D.ember; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 2 * u, y + (4 + h % 6) * u); ctx.lineTo(x + 7 * u, y + (7 + (h >>> 3) % 4) * u); ctx.lineTo(x + 10 * u, y + (5 + (h >>> 5) % 5) * u); ctx.lineTo(x + 14 * u, y + (9 + (h >>> 7) % 4) * u); ctx.stroke(); ctx.fillStyle = D.emberHot; ctx.fillRect(x + 7 * u, y + (7 + (h >>> 3) % 4) * u - 0.5 * u, u, u); }
 		else if (area === 'archive' && h % 17 === 0) { ctx.strokeStyle = D.rune; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); ctx.moveTo(x + 5 * u, y + 4 * u); ctx.lineTo(x + 8 * u, y + 12 * u); ctx.lineTo(x + 11 * u, y + 4 * u); ctx.moveTo(x + 6 * u, y + 8 * u); ctx.lineTo(x + 10 * u, y + 8 * u); ctx.stroke(); }
+		else if (area === 'hollows' && h % 11 === 0) { ctx.strokeStyle = D.vein; ctx.lineWidth = Math.max(1, 0.7 * u); ctx.beginPath(); ctx.moveTo(x + 2 * u, y + (3 + h % 8) * u); ctx.lineTo(x + 7 * u, y + (6 + (h >>> 3) % 6) * u); ctx.lineTo(x + 13 * u, y + (4 + (h >>> 6) % 8) * u); ctx.stroke(); ctx.fillStyle = D.glow; ctx.fillRect(x + 7 * u, y + (6 + (h >>> 3) % 6) * u - 0.5 * u, 1.2 * u, 1.2 * u); }
 		else if (area === 'vaults' && h % 23 === 0) { ctx.fillStyle = D.trimDark; ctx.fillRect(x + 4 * u, y + 4 * u, 8 * u, 8 * u); ctx.fillStyle = D.trim; ctx.fillRect(x + 6 * u, y + 6 * u, 4 * u, 4 * u); }
 	}
 	// a floor's own skin (what reaches up into the open is drawn by the open tile: overhang(), so no chunk edge clips it)
@@ -137,6 +148,7 @@ function decorate(ctx, g, tx, ty, x, y, t, u, h, pal) {
 	if ((left || right) && !up) {
 		if (area === 'cisterns' && h % 2 === 0) { ctx.fillStyle = D.streak; ctx.fillRect(left ? x + u : x + t - 3 * u, y, 2 * u, t); }
 		else if (area === 'roots' && h % 5 === 0) { ctx.fillStyle = D.bladeDark; poly(ctx, [left ? x : x + t, y + 3 * u, left ? x + 3 * u : x + t - 3 * u, y + 6 * u, left ? x : x + t, y + 10 * u]); }
+		else if (area === 'hollows' && h % 4 === 1) { const by = y + (4 + (h >>> 4) % 7) * u, sx = left ? x : x + t, d = left ? -1 : 1; ctx.fillStyle = D.bracketDark; poly(ctx, [sx, by - 2 * u, sx + d * 4.5 * u, by - 0.5 * u, sx + d * 4 * u, by + 0.8 * u, sx, by + 0.6 * u]); ctx.fillStyle = D.bracket; poly(ctx, [sx, by - 2 * u, sx + d * 4.5 * u, by - 0.5 * u, sx, by - 0.6 * u]); }
 		else if (area === 'forge' && h % 6 === 0 && !solid(left ? -1 : 1, 1)) { ctx.fillStyle = D.ember; ctx.fillRect(left ? x : x + t - u, y + t - 3 * u, u, 2 * u); }
 	}
 	// an outer corner (open on 2 sides that meet): cut on the slant, so the rock is no grid of squares
@@ -159,6 +171,20 @@ function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
 		} else if (area === 'forge') {
 			if (h % 4 === 0) { const sx = x + (2 + (h >>> 3) % 9) * u; ctx.fillStyle = D.slag; poly(ctx, [sx, y0, sx + 2 * u, y0 - 3 * u, sx + 5 * u, y0 - 2.5 * u, sx + 6 * u, y0]); ctx.fillStyle = D.slagLit; ctx.fillRect(sx + 2 * u, y0 - 2.5 * u, 2 * u, u); }
 			if (h % 9 === 2) { ctx.fillStyle = D.ember; ctx.fillRect(x + (3 + (h >>> 6) % 10) * u, y0 - u, u, u); }
+		} else if (area === 'hollows') {
+			if (h % 3 === 0) for (let k = 0; k < 1 + (h >>> 3) % 3; k++) {   // a clump of caps
+				const q = hash(tx, ty + 1, 90 + k), mx = x + (2 + q % 11) * u, tall = (2 + (q >>> 4) % 4) * u, r = (1.6 + (q >>> 8) % 3 * 0.7) * u, glow = HOLLOW_GLOW(h, k);
+				ctx.fillStyle = D.stem; ctx.fillRect(mx - 0.5 * u, y0 - tall, u, tall);
+				ctx.fillStyle = glow ? D.glowDark : D.capDark; poly(ctx, [mx - r, y0 - tall + 0.4 * u, mx, y0 - tall - r * 0.9, mx + r, y0 - tall + 0.4 * u]);
+				ctx.fillStyle = glow ? D.glow : D.cap; poly(ctx, [mx - r * 0.7, y0 - tall, mx, y0 - tall - r * 0.8, mx + r * 0.2, y0 - tall - r * 0.2]);
+			}
+			if (h % 17 === 3) {   // now and then a tall one, its gills lit
+				const mx = x + 8 * u, tall = 9 * u, r = 5 * u;
+				ctx.fillStyle = D.stem; poly(ctx, [mx - u, y0, mx - 0.6 * u, y0 - tall, mx + 0.6 * u, y0 - tall, mx + u, y0]);
+				ctx.fillStyle = D.capDark; poly(ctx, [mx - r, y0 - tall + u, mx - r * 0.6, y0 - tall - r * 0.7, mx + r * 0.6, y0 - tall - r * 0.7, mx + r, y0 - tall + u]);
+				ctx.fillStyle = D.cap; poly(ctx, [mx - r * 0.8, y0 - tall, mx - r * 0.4, y0 - tall - r * 0.6, mx + r * 0.3, y0 - tall - r * 0.6]);
+				ctx.fillStyle = D.glow; ctx.fillRect(mx - r * 0.8, y0 - tall + 0.6 * u, r * 1.6, 0.6 * u);
+			}
 		} else if (area === 'archive') {
 			if (h % 4 === 0) { const cx0 = x + (3 + (h >>> 3) % 9) * u, tall = (4 + (h >>> 7) % 5) * u; ctx.fillStyle = D.crystalDark; poly(ctx, [cx0 - 1.5 * u, y0, cx0, y0 - tall, cx0 + 1.5 * u, y0]); ctx.fillStyle = D.crystal; poly(ctx, [cx0 - 0.4 * u, y0, cx0, y0 - tall, cx0 + 1.5 * u, y0]); ctx.fillStyle = D.crystalLit; ctx.fillRect(cx0 - 0.2 * u, y0 - tall * 0.6, 0.6 * u, tall * 0.4); }
 		}
@@ -167,6 +193,7 @@ function overhang(ctx, g, tx, ty, x, y, t, u, pal) {
 		const h = hash(tx, ty - 1);
 		if (area === 'roots' && h % 4 === 1) for (let k = 0; k < 2; k++) { const q = hash(tx, ty - 1, 80 + k), rx = x + (2 + q % 12) * u, len = (4 + (q >>> 5) % 9) * u; ctx.fillStyle = k ? D.rootLit : D.root; poly(ctx, [rx, y, rx + 1.5 * u, y, rx + ((q >>> 9) % 3) * u, y + len]); }
 		else if (area === 'cisterns' && h % 3 === 1) { const dx = x + (3 + (h >>> 4) % 10) * u, len = (3 + (h >>> 8) % 5) * u; ctx.fillStyle = PAL.rockDeep; poly(ctx, [dx - 1.5 * u, y, dx + 1.5 * u, y, dx, y + len]); ctx.fillStyle = D.drip; ctx.fillRect(dx - 0.5 * u, y + len - 0.5 * u, u, 1.4 * u); }
+		else if (area === 'hollows' && h % 3 === 1) for (let k = 0; k < 2; k++) { const q = hash(tx, ty - 1, 110 + k), rx = x + (2 + q % 12) * u, len = (3 + (q >>> 5) % 8) * u; ctx.fillStyle = D.myc; ctx.fillRect(rx, y, Math.max(1, 0.5 * u), len); if (q % 3 === 0) { ctx.fillStyle = D.glow; ctx.fillRect(rx - 0.4 * u, y + len, 1.3 * u, 1.3 * u); } }   // threads of mould, a glowing bead on some
 		else if (area === 'vaults' && h % 9 === 4) { const cx0 = x + 8 * u, len = 4 + (h >>> 5) % 4; for (let k = 0; k < len; k++) { ctx.fillStyle = k % 2 ? D.chainLit : D.chain; ctx.fillRect(cx0 - (k % 2 ? 0.5 : 1) * u, y + k * 2 * u, (k % 2 ? 1 : 2) * u, 2 * u); } }
 		else if (area === 'archive' && h % 5 === 2) { const cx0 = x + (3 + (h >>> 3) % 9) * u, len = (3 + (h >>> 7) % 4) * u; ctx.fillStyle = D.crystalDark; poly(ctx, [cx0 - 1.2 * u, y, cx0 + 1.2 * u, y, cx0, y + len]); ctx.fillStyle = D.crystal; poly(ctx, [cx0, y, cx0 + 1.2 * u, y, cx0, y + len]); }
 	}
@@ -181,6 +208,7 @@ const BACKDROP = {
 	forge: { far: '#140b09', mid: '#21130f', accent: '#4a2414', lit: 'rgba(255,130,50,0.30)' },
 	vaults: { far: '#12100b', mid: '#1d1a12', accent: '#3d3218', lit: '#5a1e22' },
 	archive: { far: '#0f0c16', mid: '#19141f', accent: '#30244a', lit: 'rgba(190,150,255,0.45)' },
+	hollows: { far: '#0d0a14', mid: '#17121f', accent: '#2a1f38', lit: 'rgba(127,245,223,0.30)' },
 };
 BACKDROP.boss = BACKDROP.roots;
 const wrap = (v, m) => ((v % m) + m) % m;
@@ -239,6 +267,11 @@ export function drawBackdrop(ctx, s, k, time, W, H) {
 			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(VIEW_H + 160));
 			ctx.fillStyle = B.accent; ctx.fillRect(X(x - 4), X(top), X(w + 8), X(6)); ctx.fillRect(X(x + 3), X(top), X(2), X(VIEW_H + 160)); ctx.fillRect(X(x + w - 5), X(top), X(2), X(VIEW_H + 160));
 			if (q % 3 === 0) { const bx = x + 50; ctx.fillStyle = B.lit; poly(ctx, [X(bx), X(top + 10), X(bx + 22), X(top + 10), X(bx + 22), X(top + 70), X(bx + 11), X(top + 60), X(bx), X(top + 70)]); ctx.fillStyle = B.accent; ctx.fillRect(X(bx), X(top + 10), X(22), X(3)); }
+		} else if (area === 'hollows') {   // a giant mushroom: a stem up from the floor, a broad cap, its gills glowing
+			const sw = 10 + q % 8, top = 50 + q % 70 - oy * 0.4, r = 34 + q % 26;
+			ctx.fillStyle = B.mid; poly(ctx, [X(x - sw * 0.4), X(VIEW_H + 160), X(x), X(top), X(x + sw), X(top), X(x + sw * 1.4), X(VIEW_H + 160)]);
+			ctx.fillStyle = B.accent; poly(ctx, [X(x + sw / 2 - r), X(top + 6), X(x + sw / 2 - r * 0.7), X(top - r * 0.45), X(x + sw / 2), X(top - r * 0.6), X(x + sw / 2 + r * 0.7), X(top - r * 0.45), X(x + sw / 2 + r), X(top + 6)]);
+			ctx.globalAlpha = 0.6 + 0.4 * Math.sin(time / 1300 + slot); ctx.fillStyle = B.lit; ctx.fillRect(X(x + sw / 2 - r * 0.9), X(top + 4), X(r * 1.8), X(2)); ctx.globalAlpha = 1;
 		} else if (area === 'archive') {   // a tall shelf of books; a rune that breathes
 			const w = 44, top = 24 - oy * 0.4;
 			ctx.fillStyle = B.mid; ctx.fillRect(X(x), X(top), X(w), X(VIEW_H + 160));
@@ -314,6 +347,12 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 			ctx.fillStyle = PAL.rope; const sgn = (tx + ty) % 2 ? 1 : -1;
 			poly(ctx, [x + 7 * u, y, x + 9 * u, y, x + (9 + sgn) * u, y + 8 * u, x + 9 * u, y + t, x + 7 * u, y + t, x + (7 + sgn) * u, y + 8 * u]);
 			ctx.fillStyle = PAL.woodDark; ctx.fillRect(x + 6.5 * u, y + 7 * u, 3 * u, 2 * u);
+		} else if (v === PLATFORM && pal.area === 'hollows') {   // (the Hollows: a shelf of fungus, ridged underneath, its rim lit)
+			const D = DECOR.hollows, l = g.get(tx - 1, ty) === PLATFORM, r = g.get(tx + 1, ty) === PLATFORM;
+			ctx.fillStyle = D.bracketDark; poly(ctx, [x, y + u, x + t, y + u, x + t, y + (r ? 4 : 2.5) * u, x + t * 0.5, y + 5.5 * u, x, y + (l ? 4 : 2.5) * u]);
+			ctx.fillStyle = D.bracket; poly(ctx, [x, y, x + t, y, x + t, y + 2 * u, x, y + 2 * u]);
+			ctx.fillStyle = D.glowDark; for (let i = 0; i < 4; i++) ctx.fillRect(x + (1.5 + i * 4) * u, y + 2.5 * u, Math.max(1, 0.6 * u), (1.5 + (h >>> i) % 2) * u);
+			if (h % 5 === 0) { ctx.fillStyle = D.glow; ctx.fillRect(x + (h % 12 + 2) * u, y - 0.4 * u, 1.4 * u, 0.8 * u); }
 		} else if (v === PLATFORM) {
 			ctx.fillStyle = PAL.wood; poly(ctx, [x, y, x + t, y, x + t, y + 3 * u, x + t * 0.5, y + 4 * u, x, y + 3 * u]);
 			ctx.fillStyle = PAL.woodDark; poly(ctx, [x + 2 * u, y + 3 * u, x + 5 * u, y + 3 * u, x + 3 * u, y + 8 * u]); poly(ctx, [x + 11 * u, y + 3 * u, x + 14 * u, y + 3 * u, x + 13 * u, y + 8 * u]);
@@ -373,7 +412,7 @@ export function makeRenderer(canvas) {
 			};
 			if (s.layer === 0) {
 				door(s.lvl.entrance, PAL.textDim, false); door(s.lvl.exit, s.lvl.exit2 ? AREA_LOOK.cisterns.top : PAL.exit, true);
-				if (s.lvl.exit2) door(s.lvl.exit2, AREA_LOOK.forge.top, true);   // the other way down
+				if (s.lvl.exit2) door(s.lvl.exit2, s.lvl.exit2.to === 'deeper' ? AREA_LOOK.hollows.top : AREA_LOOK.forge.top, true);   // the other way down (from the Gearmaw's hall: deeper)
 				if (s.lvl.seal) {   // the sealed door (secret.js): the idol's shape is cut in it
 					const held = s.things.find((th) => th.id === s.p.hold), open = !!held && held.k === 'idol' && held.var === 1;
 					door(s.lvl.seal, open ? AREA_LOOK.archive.top : '#4a4458', true);
@@ -466,7 +505,11 @@ export function makeRenderer(canvas) {
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140, c: GLOW.door });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215, c: GLOW.fire });
 			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220, c: GLOW.fire });
-			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170, c: GLOW.fire });
+			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170, c: s.lvl.exit2.to === 'deeper' ? GLOW.spore : GLOW.fire });
+			if (s.lvl.area === 'hollows') {   // (the Hollows: the glowing caps light the cave around them)
+				const tx0 = Math.max(0, Math.floor(s.cam.x / T) - 2), ty0 = Math.max(0, Math.floor(s.cam.y / T) - 2), tx1 = Math.min(s.lvl.w - 1, tx0 + Math.ceil(VIEW_W / T) + 4), ty1 = Math.min(s.lvl.h - 1, ty0 + Math.ceil(VIEW_H / T) + 4);
+				for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) if (glowCapAt(g, tx, ty)) src.push({ x: tx, y: ty, level: 150, c: GLOW.spore });
+			}
 			for (const th of s.things) if (th.layer === s.layer && !th.gone && ((th.k === 'ember' && !th.dead) || th.k === 'wisp' || th.k === 'relic' || (th.k === 'idol' && th.var === 1))) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.k === 'relic' ? 190 : 150, c: th.k === 'ember' ? GLOW.fire : th.k === 'idol' ? GLOW.exit : GLOW.spirit });
 			if (s.layer === 0) for (let i = 0; i < s.drops.k.length; i += 24) if (s.drops.k[i]) src.push({ x: Math.floor(s.drops.x[i] / 256 / T), y: Math.floor(s.drops.y[i] / 256 / T), level: 190, c: GLOW.magma });   // magma glows
 			for (const th of s.things) if (th.layer === s.layer && (th.fire > 0 || th.fuse > 0)) src.push({ x: Math.floor(th.x / 256 / T), y: Math.floor(th.y / 256 / T), level: th.fire > 0 ? 200 : 120, c: GLOW.fire });

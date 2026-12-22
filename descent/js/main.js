@@ -192,7 +192,7 @@ function goLive() {
 	if (publisher) { try { publisher.stop(); } catch (e) { /* already gone */ } publisher = null; }
 	if (!net || !net.isLoggedIn()) return;
 	publisher = net.startPublisher(() => ({ v: 1, s: run.save() }), () => E.label(run.state).slice(0, 48), {
-		bet: () => ({ run: String(run.state.seed), prog: E.progress(run.state), res: run.state.phase === 'won' ? 'win' : run.state.phase === 'dead' ? 'lose' : null }),
+		bet: () => ({ run: String(run.state.seed), prog: E.progress(run.state), res: run.state.phase === 'won' || (run.state.act === 2 && run.state.phase === 'dead') ? 'win' : run.state.phase === 'dead' ? 'lose' : null   /* (rules 15: the Gearmaw beaten is a win, whatever happens deeper) */ }),
 	});
 }
 import('./net.js').then((m) => { net = m; askTicket(); if (run && run.state.phase === 'play') goLive(); syncCamp(); openRun(); }).catch(() => { /* no account pieces here (a bare test server): the game plays on */ });
