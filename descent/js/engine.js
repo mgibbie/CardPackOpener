@@ -38,6 +38,7 @@ import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
 import { ST, placeStones, stepStones } from './stones.js';
 import { CU, findCurrents, stepCurrents } from './currents.js';
 import { HOLLOW_REV, MOULD_REV, stepSpores, placeMould, stepMould, stick } from './hollows.js';
+import { FAUNA_REV, stepFauna } from './fauna.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -48,7 +49,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 17;
+export const RULES_REV = 18;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -72,13 +73,16 @@ export { HOLLOW_REV };
 /** Rules 17 (stage C, the owner's pick): the Hollows' CREEPING MOULD (hollows.js): sticky patches on its floors that creep,
  *  and burn. Placed when a level is entered, from its seed: rules 16's levels are built as they were. */
 export { MOULD_REV };
+/** Rules 18 (stage C): the Hollows' own creatures, the first four (fauna.js): sporelings, glowmoths, mould slugs, puff
+ *  spitters, from the Hollows' rules-18 templates (hollows3.js; rules 16-17 keep hollows2.js). */
+export { FAUNA_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev) => (rev >= DEEP_REV ? ['hollows'] : []);
 const GEN2_AREAS = (rev) => (rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
-	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
+	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
@@ -271,6 +275,7 @@ function world(s) {
 	stepStones(s);
 	stepThings(s, { get jump() { return !!(s.prev & B.bit.jump); } });   // (is the seated adventurer holding Jump: a stomp's bounce)
 	if (s.rev >= HOLLOW_REV) stepSpores(s);   // (the puffballs' clouds)
+	if (s.rev >= FAUNA_REV) stepFauna(s);   // (a sporeling's death, a spore ball's burst)
 	if (s.rev >= MOULD_REV) stepMould(s);   // (the Hollows' mould: burnt, and creeping)
 	stepTrade(s);
 	stepBonds(s);
