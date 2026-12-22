@@ -245,7 +245,7 @@ export function touch(s, KINDS, input) {
 		const dir = sign(p.x + (M.W >> 1) - (th.x + (w >> 1))) || 1;
 		if (K.bite >= 2) stunPlayer(s, H.STUN, dir * 700, -500, srcBite(th));
 		else if (p.mode !== 'stun') { if (p.mode === 'hang' || p.mode === 'climb' || p.mode === 'mantle') p.mode = 'air'; p.vx = dir * 520; p.vy = -380; }
-		if (th.k === 'wing' || th.k === 'rimewing') th.cool = C.WING_AWAY;
+		if (th.k === 'wing' || th.k === 'rimewing' || th.k === 'glint') th.cool = C.WING_AWAY;   // (a bat, or a glint fly: off a moment after a bite)
 		if (K.cold) p.chill = 180;   // (rules 22) a cold bite: chilled (frost.js)
 		if (th.k === 'maw') th.cool = C.MAW_REST;
 		if (th.k === 'armour') th.cool = C.ARMOUR_REST;

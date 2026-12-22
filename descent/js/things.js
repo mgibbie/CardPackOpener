@@ -103,16 +103,26 @@ export const KINDS = Object.freeze({
 	seal: { w: 16, h: 9, mass: 6, creature: 1, hp: 3, bite: 2, tough: 1 },                    // a skate seal: it slides at you over ice, slow to turn
 	lurker: { w: 14, h: 8, mass: 4, creature: 1, hp: 2, bite: 2 },                             // a snow lurker: hidden under snow, it bursts up when you come near
 	brute: { w: 16, h: 22, mass: 14, creature: 1, hp: 5, bite: 2, tough: 1 },                  // a frost brute: slow and tough; it throws snowballs
-	snowball: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },
+	snowball: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },                                     // what a brute throws: it bursts, and chills what it hits
 	// (the Frost Deeps' second four, rules 23)
 	wraith: { w: 10, h: 12, mass: 1, creature: 1, hp: 1, bite: 1, cold: 1 },                    // an ice wraith: through rock, toward you; its touch chills
 	spinner: { w: 10, h: 8, mass: 1, creature: 1, burns: 1, hp: 1 },                            // a rime spinner: under a roof, it spits frost webs
 	web: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },                                           // a frost web: it roots you a moment, and chills
 	crab: { w: 12, h: 8, mass: 3, pick: 1, creature: 1, hp: 2, bite: 1 },                        // a shardcrab: it shoots ice shards along its row
 	shard: { w: 8, h: 3, mass: 1, fragile: 1, dmg: 1, flies: 1 },                               // an ice shard: straight and fast
-	tortoise: { w: 16, h: 11, mass: 12, creature: 1, hp: 4, bite: 1, tough: 1 },
+	tortoise: { w: 16, h: 11, mass: 12, creature: 1, hp: 4, bite: 1, tough: 1 },                 // a glacier tortoise: the floor it walks freezes
 	// (the Crystal Mines, rules 25, mines.js)
-	cart: { w: 16, h: 10, mass: 20 },   // a mine cart on its rail: Door gets you in, left and right roll it                // a glacier tortoise: the floor it walks freezes                                              // what a brute throws: it bursts, and chills what it hits
+	cart: { w: 16, h: 10, mass: 20 },                                                             // a mine cart on its rail: Door gets you in, left and right roll it
+	// (the Crystal Mines' creatures, rules 26, minesfauna.js)
+	mole: { w: 12, h: 10, mass: 3, pick: 1, creature: 1, hp: 2, bite: 1 },                       // a rock mole: it tunnels through rock toward you
+	golem: { w: 16, h: 20, mass: 16, creature: 1, hp: 6, bite: 2, tough: 1 },                    // a crystal golem: it rears up and slams its floor
+	sapper: { w: 10, h: 12, mass: 3, pick: 1, creature: 1, burns: 1, hp: 1, bite: 1 },           // a kobold sapper: it lobs lit bombs, then runs
+	glint: { w: 6, h: 5, mass: 1, pick: 1, creature: 1, hp: 1, bite: 1 },                         // a glint fly: a swarm of three dart at you
+	miner: { w: 10, h: 14, mass: 1, creature: 1, hp: 2 },                                         // a lost miner: through rock; its touch takes your gold
+	worm: { w: 16, h: 8, mass: 4, creature: 1, hp: 2, bite: 1 },                                  // a tunnel worm: it lunges out of a wall
+	ram: { w: 16, h: 12, mass: 10, creature: 1, hp: 3, bite: 2, tough: 1 },                       // a quartz ram: it paws, then charges along its row
+	slime: { w: 12, h: 9, mass: 4, pick: 1, creature: 1, hp: 2, bite: 1 },                        // a geode slime: it hops at you; killed, it splits in two
+	slimelet: { w: 7, h: 5, mass: 1, pick: 1, creature: 1, hp: 1, bite: 1 },                     // half a geode slime
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 

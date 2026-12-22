@@ -16,6 +16,8 @@ import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
 import { VIEW_W, VIEW_H, DOOR_TICKS, place, areaName, whereIs } from './engine.js';
 import { beamOf as beamOfDraw } from './mines.js';
+import { MF as MFD } from './minesfauna.js';
+const MF_REAR = MFD.GOLEM_REAR;
 
 // each area: its stone, the lit edge, and its one accent (the plan: moss green, cold cyan)
 const AREA_LOOK = {
@@ -592,6 +594,7 @@ export function makeRenderer(canvas) {
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140, c: GLOW.door });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215, c: GLOW.fire });
 			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220, c: GLOW.fire });
+			for (const th of s.things) if (th.k === 'miner' && !th.gone && !th.dead && th.layer === s.layer) src.push({ x: Math.floor((th.x + 2560) / 4096), y: Math.floor((th.y + 2048) / 4096), level: 110, c: GLOW.lantern });   // (rules 26) a lost miner's lantern
 			if (s.mines && s.layer === 0) for (const L of s.mines.lasers) { const b = beamOfDraw(s, L); if (b && b.state === 'on') for (let i = 0; i < b.tiles.length; i += 3) src.push({ x: b.tiles[i].x, y: b.tiles[i].y, level: 160, c: GLOW.fire }); }   // (a beam lights the mines)
 			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170, c: s.lvl.exit2.to === 'deeper' ? GLOW.spore : GLOW.fire });
 			if (s.lvl.area === 'hollows') {   // (the Hollows: the glowing caps light the cave around them)
@@ -1073,6 +1076,55 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		if (!th.dead) { ctx.fillStyle = '#4f6a80'; poly(ctx, [X(cx + 5 * f), Y(aim ? 2 : 4), X(cx + 9 * f), Y(aim ? 1 : 3.5), X(cx + 8 * f), Y(aim ? 4 : 6)]); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c1418'; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(3.5), u, u); }
 	} else if (th.k === 'shard') {
 		ctx.fillStyle = '#e8f4fa'; poly(ctx, [X(0), Y(1.5), X(w), Y(0), X(w), Y(h)]);
+	} else if (th.k === 'mole') {   // (rules 26) a rock mole: a stout brown body, great digging claws, a pink nose
+		const f = th.face, cx = w / 2, dig = th.dead ? 0 : (th.cool > 10 ? 1 : 0);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#5a4636'; poly(ctx, [X(cx - 6), Y(h), X(cx - 5), Y(3), X(cx), Y(1), X(cx + 5), Y(3), X(cx + 6), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#7a6250'; poly(ctx, [X(cx - 4), Y(h - 3), X(cx - 3), Y(3.5), X(cx + 1), Y(2.5), X(cx - 1), Y(h - 3)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#d8c8b0'; for (const d of [-1, 1]) for (let i = 0; i < 3; i++) poly(ctx, [X(cx + 5 * f + i * f), Y(h - 3 - dig), X(cx + 6.5 * f + i * f), Y(h - 1 - dig), X(cx + 5.5 * f + i * f), Y(h - 1 - dig)]);
+		if (!th.dead) { ctx.fillStyle = '#e88a9a'; ctx.fillRect(X(cx + 5 * f) - u, Y(4), 2 * u, 1.5 * u); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c0c10'; ctx.fillRect(X(cx + 2.5 * f) - u / 2, Y(3.5), u, u * 0.6); }
+	} else if (th.k === 'golem') {   // (rules 26) a crystal golem: a body of slate, crystal growing from its shoulders; it rears up before it slams
+		const f = th.face, cx = w / 2, D = DECOR.crystal, rear = th.st === 2 ? Math.min(4, (MF_REAR - th.ax) / 6) : 0, step = th.dead ? 0 : Math.sin((th.x / 256) / 3) * 1;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#3a3d48'; poly(ctx, [X(cx - 6 + step), Y(h), X(cx - 6), Y(h - 6), X(cx - 2), Y(h - 6), X(cx - 2 - step), Y(h)]); poly(ctx, [X(cx + 2 + step), Y(h), X(cx + 2), Y(h - 6), X(cx + 6), Y(h - 6), X(cx + 6 - step), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#4a4e5c'; poly(ctx, [X(cx - 7), Y(h - 6), X(cx - 8), Y(6 - rear), X(cx - 3), Y(3 - rear), X(cx + 3), Y(3 - rear), X(cx + 8), Y(6 - rear), X(cx + 7), Y(h - 6)]);
+		ctx.fillStyle = th.dead ? PAL.stone : D.gem; poly(ctx, [X(cx - 7), Y(6 - rear), X(cx - 6), Y(-1 - rear), X(cx - 4), Y(4 - rear)]); poly(ctx, [X(cx + 4), Y(4 - rear), X(cx + 6), Y(-2 - rear), X(cx + 7), Y(6 - rear)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#4a4e5c'; for (const d of [-1, 1]) ctx.fillRect(X(cx + d * 8.5 - 1.5), Y(7 - rear * 2), 3 * u, (7 + rear) * u);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : D.gem2; ctx.fillRect(X(cx + 2 * f) - u, Y(6 - rear), 2 * u, u); }
+	} else if (th.k === 'sapper') {   // (rules 26) a kobold sapper: small, scaly, a miner's cap, a lit bomb in its hand while it has one
+		const f = th.face, cx = w / 2, run = th.dead ? 0 : Math.sin((th.x / 256) / 1.5) * 1.2;
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#8a5a3a'; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 1), Y(h - 3)); ctx.lineTo(X(cx - 2 + run), Y(h)); ctx.moveTo(X(cx + 1), Y(h - 3)); ctx.lineTo(X(cx + 2 - run), Y(h)); ctx.moveTo(X(cx - 3 * f), Y(h - 4)); ctx.lineTo(X(cx - 6 * f), Y(h - 2)); ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#b0703e'; poly(ctx, [X(cx - 3), Y(h - 3), X(cx - 3), Y(5), X(cx + 3), Y(5), X(cx + 3), Y(h - 3)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#b0703e'; poly(ctx, [X(cx - 2.5), Y(5), X(cx - 2), Y(2), X(cx + 2 + f * 2), Y(2.5), X(cx + 2.5 + f * 2), Y(5)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#c9a43a'; poly(ctx, [X(cx - 3), Y(2.5), X(cx - 2), Y(0), X(cx + 2), Y(0), X(cx + 3), Y(2.5)]);
+		if (!th.dead) { ctx.fillStyle = '#fff2a8'; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(0.5), u, u); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#ffd070'; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(3), u, u);
+			if (th.val < 3 && th.st !== 2) { ctx.fillStyle = PAL.iron; ctx.beginPath(); ctx.arc(X(cx + 5 * f), Y(6), 2 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = (Math.floor(time / 80) % 2) ? '#ffb040' : '#fff2a8'; ctx.fillRect(X(cx + 5 * f) - u / 2, Y(3.5), u, u); } }
+	} else if (th.k === 'glint') {   // (rules 26) a glint fly: a speck of crystal on blurred wings, glittering
+		const flap = Math.floor(time / 40 + th.id) % 2;
+		ctx.fillStyle = 'rgba(230,240,255,0.55)'; poly(ctx, [X(3), Y(2), X(0), Y(flap ? -1 : 1), X(1), Y(3)]); poly(ctx, [X(3), Y(2), X(6), Y(flap ? -1 : 1), X(5), Y(3)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : (Math.floor(time / 120 + th.id) % 3 === 0 ? DECOR.crystal.gemLit : DECOR.crystal.gem2); poly(ctx, [X(3), Y(1), X(4.5), Y(3), X(3), Y(5), X(1.5), Y(3)]);
+	} else if (th.k === 'miner') {   // (rules 26) a lost miner: a pale shape in a miner's helmet, its lantern swinging; it fades as it drifts
+		const f = th.face, cx = w / 2, bob = th.dead ? 0 : Math.sin(time / 260 + th.id) * 0.8, a = th.dead ? 0.4 : 0.55 + 0.15 * Math.sin(time / 300 + th.id);
+		ctx.fillStyle = 'rgba(200,215,230,' + a + ')'; poly(ctx, [X(cx - 4), Y(h + bob), X(cx - 4.5), Y(5 + bob), X(cx - 2), Y(3 + bob), X(cx + 2), Y(3 + bob), X(cx + 4.5), Y(5 + bob), X(cx + 4), Y(h + bob), X(cx + 2), Y(h - 2 + bob), X(cx), Y(h + bob), X(cx - 2), Y(h - 2 + bob)]);
+		ctx.fillStyle = 'rgba(120,110,80,' + a + ')'; poly(ctx, [X(cx - 4), Y(3.5 + bob), X(cx - 3), Y(0.5 + bob), X(cx + 3), Y(0.5 + bob), X(cx + 4), Y(3.5 + bob)]);
+		if (!th.dead) { ctx.fillStyle = 'rgba(12,16,24,0.9)'; ctx.fillRect(X(cx + 1 * f) - u / 2, Y(5 + bob), u, u); ctx.fillRect(X(cx + 3 * f) - u / 2, Y(5 + bob), u, u);
+			ctx.fillStyle = '#ffd070'; ctx.fillRect(X(cx + 5.5 * f) - u, Y(8 + bob + Math.sin(time / 200) * 0.5), 2 * u, 2.5 * u);
+			if (th.val > 0) { ctx.fillStyle = PAL.spark; ctx.fillRect(X(cx - 5 * f) - u, Y(9 + bob), 2 * u, 2 * u); } }
+	} else if (th.k === 'worm') {   // (rules 26) a tunnel worm: ringed, grey-pink, a round mouth of teeth (only what is out of the rock shows)
+		const f = th.face, D = DECOR.crystal;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#a07a84'; ctx.fillRect(X(0), Y(1), w * u, (h - 2) * u);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#7a5a64'; for (let i = 1; i < 5; i++) ctx.fillRect(X(i * 3.2), Y(1), 0.8 * u, (h - 2) * u);
+		if (!th.dead) { const mx = f > 0 ? w - 1 : 1; ctx.fillStyle = '#2a1018'; ctx.beginPath(); ctx.arc(X(mx), Y(h / 2), 3 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = D.gemLit; for (let i = 0; i < 5; i++) { const a2 = i * 1.25; ctx.fillRect(X(mx) + Math.cos(a2) * 2.2 * u - u / 3, Y(h / 2) + Math.sin(a2) * 2.2 * u - u / 3, 0.7 * u, 0.7 * u); } }
+	} else if (th.k === 'ram') {   // (rules 26) a quartz ram: a woolly grey body, great horns of quartz; head down when it charges
+		const f = th.face, cx = w / 2, D = DECOR.crystal, down = th.st === 3 ? 2 : th.st === 2 ? (Math.floor(time / 60) % 2) : 0, step = th.dead ? 0 : Math.sin((th.x / 256) / (th.st === 3 ? 1 : 2)) * 1;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#5a5560'; for (const lx of [cx - 5, cx - 2, cx + 2, cx + 5]) ctx.fillRect(X(lx - 0.7 + step * Math.sign(lx - cx)), Y(h - 4), 1.4 * u, 4 * u);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#a8a4b0'; ctx.beginPath(); ctx.ellipse(X(cx - f), Y(h - 6.5), 6.5 * u, 3.5 * u, 0, 0, Math.PI * 2); ctx.fill();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6a6670'; poly(ctx, [X(cx + 5 * f), Y(h - 8 + down), X(cx + 8.5 * f), Y(h - 7 + down), X(cx + 8 * f), Y(h - 4 + down), X(cx + 5 * f), Y(h - 5 + down)]);
+		ctx.fillStyle = th.dead ? PAL.stone : D.gemLit; poly(ctx, [X(cx + 5 * f), Y(h - 9 + down), X(cx + 3 * f), Y(h - 12 + down), X(cx + 7 * f), Y(h - 11 + down), X(cx + 8 * f), Y(h - 8 + down), X(cx + 6.5 * f), Y(h - 6 + down)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c0c10'; ctx.fillRect(X(cx + 7 * f) - u / 2, Y(h - 6.5 + down), u, u); }
+	} else if (th.k === 'slime' || th.k === 'slimelet') {   // (rules 26) a geode slime: a translucent violet blob with crystals inside
+		const D = DECOR.crystal, sq = th.dead ? 0 : (th.vy < 0 ? -0.8 : th.vy > 0 ? 0.4 : Math.sin(time / 180 + th.id) * 0.4);
+		ctx.fillStyle = th.dead ? 'rgba(90,80,100,0.8)' : 'rgba(170,110,230,0.75)'; ctx.beginPath(); ctx.ellipse(X(w / 2), Y(h / 2 + 0.5 - sq / 2), (w / 2 + sq) * u, (h / 2 - sq / 2) * u, 0, 0, Math.PI * 2); ctx.fill();
+		ctx.fillStyle = th.dead ? PAL.stone : D.gem2; poly(ctx, [X(w * 0.35), Y(h - 1.5), X(w * 0.42), Y(h * 0.35), X(w * 0.5), Y(h - 1.5)]); ctx.fillStyle = th.dead ? PAL.stone : D.gemLit; poly(ctx, [X(w * 0.55), Y(h - 1.5), X(w * 0.65), Y(h * 0.45), X(w * 0.72), Y(h - 1.5)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#1a0c28'; ctx.fillRect(X(w / 2 - 1.5 + th.face * 1.5), Y(h * 0.35), u * 0.8, u); ctx.fillRect(X(w / 2 + 0.7 + th.face * 1.5), Y(h * 0.35), u * 0.8, u); }
 	} else if (th.k === 'tortoise') {   // (rules 23) a glacier tortoise: a shell of glacier ice on stumpy legs, frost spreading under it
 		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin((th.x / 256) / 2) * 0.8;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b7a5a'; poly(ctx, [X(cx - 6 + step), Y(h), X(cx - 6), Y(h - 3), X(cx - 3), Y(h - 3), X(cx - 3 - step), Y(h)]); poly(ctx, [X(cx + 3 + step), Y(h), X(cx + 3), Y(h - 3), X(cx + 6), Y(h - 3), X(cx + 6 - step), Y(h)]);
@@ -1334,6 +1386,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'slam') {   // (rules 26) a golem's slam: a crack of dust running along its floor, both ways
+		const a = 1 - e.t / 24, r = (8 + a * 72) * k; ctx.fillStyle = 'rgba(190,180,200,' + (1 - a) + ')';
+		for (const d of [-1, 1]) for (let i = 0; i < 5; i++) ctx.fillRect(x + d * (r - i * 6 * k), y - (2 + (i % 3) * 2) * k * (1 - a), 2 * k, 2 * k);
 	} else if (e.k === 'chip') {   // (rules 25) the sword at a gem vein: chips of crystal fly
 		const a = 1 - e.t / 10; ctx.fillStyle = 'rgba(243,220,255,' + (1 - a) + ')';
 		for (let i = 0; i < 6; i++) { const ang = i * 1.05 + e.x % 3, r = (2 + a * 8) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r - a * 3 * k, 1.5 * k, 1.5 * k); }

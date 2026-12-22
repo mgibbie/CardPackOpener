@@ -21,7 +21,7 @@ export const H = Object.freeze({
 	SHADE_SPEED: 128, SHADE_R: 12, SHADE_GROW: 300, SHADE_MAX: 44,   // half a pixel a tick; 12 px, a pixel more every 5 s, up to 44
 });
 
-export const NAMES = Object.freeze({ wraith: 'an ice wraith', spinner: 'a rime spinner', web: 'a frost web', crab: 'a shardcrab', shard: 'an ice shard', tortoise: 'a glacier tortoise', rimewing: 'a rimewing', seal: 'a skate seal', lurker: 'a snow lurker', brute: 'a frost brute', snowball: 'a snowball', icicle: 'an icicle', puff: 'a puffball', sporeball: 'a spore ball', sporeling: 'a sporeling', moth: 'a glowmoth', slug: 'a mould slug', spitter: 'a puff spitter', shambler: 'a shroom shambler', mycelid: 'a mycelid', beetle: 'a hollow beetle', toad: 'a cap toad', rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
+export const NAMES = Object.freeze({ mole: 'a rock mole', golem: 'a crystal golem', sapper: 'a kobold sapper', glint: 'a glint fly', miner: 'a lost miner', worm: 'a tunnel worm', ram: 'a quartz ram', slime: 'a geode slime', slimelet: 'a geode slime', wraith: 'an ice wraith', spinner: 'a rime spinner', web: 'a frost web', crab: 'a shardcrab', shard: 'an ice shard', tortoise: 'a glacier tortoise', rimewing: 'a rimewing', seal: 'a skate seal', lurker: 'a snow lurker', brute: 'a frost brute', snowball: 'a snowball', icicle: 'an icicle', puff: 'a puffball', sporeball: 'a spore ball', sporeling: 'a sporeling', moth: 'a glowmoth', slug: 'a mould slug', spitter: 'a puff spitter', shambler: 'a shroom shambler', mycelid: 'a mycelid', beetle: 'a hollow beetle', toad: 'a cap toad', rock: 'a rock', pot: 'a pot', skull: 'a skull', bomb: 'a bomb', arrow: 'an arrow', rat: 'a cave rat', wing: 'a gloomwing', spider: 'a threadling', maw: 'a maw toad',
 	gearmaw: 'the Gearmaw', gear: 'a gear', eel: 'an eel', grasp: 'a grasper', ember: 'an ember', armour: 'a suit of armour', slab: 'a slab', stone: 'a rolling stone', idol: 'an idol', relic: 'a seal', wisp: 'a wisp',
 	keeper: 'a tollkeeper', pal: 'a lost companion', strider: 'a cave strider', gold: 'a nugget', chest: 'a chest', crypt: 'a crypt', key: 'a key', box: 'a lockbox', item: 'a crate' });
 /** A thing as a source: "a pot that fell from a burning rope". */
@@ -58,8 +58,9 @@ export function hurtPlayer(s, hearts, src, opts = {}) {
 	const p = s.p;
 	if (s.phase !== 'play' || isOut(s)) return false;
 	if (p.inv > 0 && !opts.kill && !opts.through) return false;
-	if (p.mount && !opts.kill && !opts.through) {   // the strider takes the first hit for you, and that is the end of it
-		const th = s.things.find((t) => t.id === p.mount);
+	const ridden = p.mount ? s.things.find((t) => t.id === p.mount) : null;
+	if (p.mount && !opts.kill && !opts.through && !(ridden && ridden.k === 'cart' && s.rev >= 26)) {   // the strider takes the first hit for you, and that is the end of it (from rules 26 a mine cart does not: you take it; on rules 25 it broke)
+		const th = ridden;
 		p.mount = 0; p.inv = H.BLINK;
 		if (th) { th.held = 0; th.dead = 1; th.hp = 0; th.stun = H.STUN; th.vy = -400; }
 		return true;
