@@ -125,3 +125,100 @@ export function placeFrostFauna(lv, rng, level) {
 	if (level % 3 !== 1 || rng.chance(1, 2)) for (const p of pick(floors, 1)) put('brute', p.x, p.y);
 	return lv;
 }
+
+// ---------------------------------------------------------------- the second four (rules 23)
+//   ICE WRAITH      a pale spirit: it drifts slowly through rock straight toward you; its touch chills (1 hit kills it).
+//   RIME SPINNER    it hangs under a roof and spits frost webs down at you: a web that hits roots you a moment, and chills.
+//   SHARDCRAB       it scuttles its floor; with you on its row it fires an ice shard straight along it (a knock-down).
+//   GLACIER TORTOISE slow and tough; the floor it walks on freezes to ice behind it (a slide for you), up to a limit.
+import { stunPlayer } from './harm.js';
+export const FROSTFAUNA2_REV = 23;
+export const FG = Object.freeze({
+	WRAITH_SPEED: 70, WRAITH_SEES: 12 * 16,
+	SPIN_SEES: 7 * 16, SPIN_EVERY: 120, SPIN_ROOT: 40, WEB_LIFE: 120,
+	CRAB_WALK: 90, CRAB_SEES: 8 * 16, CRAB_EVERY: 120, SHARD_V: 900,
+	TORT_WALK: 30, TORT_ICE: 30,
+});
+
+wills.wraith = (s, th, g, w, h) => {
+	th.vx = 0; th.vy = 0;
+	const to = toPlayer(s, th, w, h);
+	if (!to.here || Math.abs(to.dx) > FG.WRAITH_SEES * SUB || Math.abs(to.dy) > FG.WRAITH_SEES * SUB) return true;
+	th.x = clamp(th.x + clamp(to.dx, -FG.WRAITH_SPEED, FG.WRAITH_SPEED), TS, (s.lvl.w - 1) * TS - w);
+	th.y = clamp(th.y + clamp(to.dy, -FG.WRAITH_SPEED, FG.WRAITH_SPEED), TS, (s.lvl.h - 1) * TS - h);
+	if (to.dx) th.face = sign(to.dx);
+	return true;
+};
+
+wills.spinner = (s, th, g, w, h) => {
+	if (th.cool > 0) th.cool--;
+	th.vx = 0; th.vy = 0;
+	const roof = isSolid(g.get(fdiv(th.x + (w >> 1), TS), fdiv(th.y - 1, TS)));
+	if (!roof) return false;   // its roof gone: it falls
+	const to = toPlayer(s, th, w, h);
+	if (th.cool === 0 && to.here && to.dy > 0 && to.dy < FG.SPIN_SEES * SUB && Math.abs(to.dx) < 5 * 16 * SUB) {
+		const ticks = Math.max(8, fdiv(to.dy, 500)), vx = clamp(fdiv(to.dx, ticks), -600, 600);
+		addThing(s, 'web', th.x + (w >> 1), th.y + h + 6 * SUB, th.layer, { vx, vy: 260, by: th.id, why: 'a rime spinner\'s web' });
+		th.cool = FG.SPIN_EVERY;
+	}
+	return true;
+};
+
+wills.crab = (s, th, g, w, h) => {
+	if (th.cool > 0) th.cool--;
+	if (!onFloor(th, g, w, h)) return false;
+	th.vx = 0;
+	const to = toPlayer(s, th, w, h);
+	if (to.here && Math.abs(to.dy) < 12 * SUB && Math.abs(to.dx) < FG.CRAB_SEES * SUB && to.dx) {
+		th.face = sign(to.dx);
+		if (th.cool === 0) { addThing(s, 'shard', th.x + (w >> 1) + th.face * 8 * SUB, th.y + h - 2 * SUB, th.layer, { vx: th.face * FG.SHARD_V, by: th.id, why: 'that a shardcrab shot', age: 0 }); th.cool = FG.CRAB_EVERY; }
+		return true;
+	}
+	const nx = th.x + th.face * FG.CRAB_WALK;
+	if (boxSolid(g, nx, th.y, w, h) || !floorUnder(g, th.face > 0 ? nx + w - SUB : nx, th.y + h, SUB, true)) th.face = -th.face; else th.x = nx;
+	return true;
+};
+
+wills.tortoise = (s, th, g, w, h) => {
+	if (!onFloor(th, g, w, h)) return false;
+	th.vx = 0;
+	const nx = th.x + th.face * FG.TORT_WALK;
+	if (boxSolid(g, nx, th.y, w, h) || !floorUnder(g, th.face > 0 ? nx + w - SUB : nx, th.y + h, SUB, true)) th.face = -th.face; else th.x = nx;
+	if (th.val < FG.TORT_ICE && s.rev >= FROSTFAUNA2_REV) {   // the floor under it freezes
+		const row = fdiv(th.y + h, TS), x = fdiv(th.x + (w >> 1), TS);
+		if (g.get(x, row) === 1) { g.set(x, row, ICE); th.val++; }   // (rock only: tiles.js ROCK)
+	}
+	return true;
+};
+
+/** The second four's part: a web bursts where it lands or on you (rooted, and chilled). */
+export function stepFrostFauna2(s) {
+	for (const th of s.things) {
+		if (th.gone || th.k !== 'web') continue;
+		const K = KINDS.web, w = K.w * SUB, h = K.h * SUB, g = s.grids[th.layer], p = s.p;
+		const touching = th.layer === s.layer && p.x < th.x + w && th.x < p.x + M.W && p.y < th.y + h && th.y < p.y + height(p);
+		const landed = th.age > 2 && th.vy === 0 && floorUnder(g, th.x, th.y + h, w, true), walled = boxSolid(g, th.x + sign(th.vx) * SUB, th.y, w, h);
+		if (touching && s.phase === 'play' && p.mode !== 'stun') { stunPlayer(s, FG.SPIN_ROOT, 0, 0, srcBite(th)); p.chill = FR.CHILL; s.fx.push({ k: 'tangle', x: p.x, y: p.y, layer: s.layer, t: FG.SPIN_ROOT }); }
+		if (touching || landed || walled || th.age > FG.WEB_LIFE) breakThing(s, th);
+	}
+}
+
+/** The second four laid on a rules-23 Frost level, after the first four (so those are where they were). */
+export function placeFrostFauna2(lv, rng) {
+	const g = lv.front, things = lv.things, near = (x, y, d) => Math.abs(x - lv.entrance.x) + Math.abs(y - lv.entrance.y) < d;
+	const taken = new Set(things.map((t) => t.x + ',' + t.y)), put = (k, x, y) => { taken.add(x + ',' + y); things.push({ k, x, y, hang: 0 }); };
+	const floors = [], roofs = [], open = [];
+	for (let y = 2; y < lv.h - 2; y++) for (let x = 2; x < lv.w - 2; x++) {
+		if (taken.has(x + ',' + y) || near(x, y, 9) || g.get(x, y) !== 0) continue;
+		if (g.get(x, y - 1) === 0 && isSolid(g.get(x, y + 1))) floors.push({ x, y });
+		if (isSolid(g.get(x, y - 1)) && g.get(x, y + 1) === 0 && g.get(x, y + 2) === 0 && g.get(x, y + 3) === 0) roofs.push({ x, y });
+		if (g.get(x, y + 1) === 0 && g.get(x, y - 1) === 0) open.push({ x, y });
+	}
+	rng.shuffle(floors); rng.shuffle(roofs); rng.shuffle(open);
+	const pick = (list, n) => { const out = []; for (const p of list) { if (out.length >= n) break; if (!taken.has(p.x + ',' + p.y) && out.every((q) => Math.abs(q.x - p.x) + Math.abs(q.y - p.y) > 5)) { out.push(p); taken.add(p.x + ',' + p.y); } } return out; };
+	for (const p of pick(open, 2)) put('wraith', p.x, p.y);
+	for (const p of pick(roofs, 2)) put('spinner', p.x, p.y);
+	for (const p of pick(floors, 2)) put('crab', p.x, p.y);
+	for (const p of pick(floors, 1)) put('tortoise', p.x, p.y);
+	return lv;
+}
