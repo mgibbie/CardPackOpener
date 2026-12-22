@@ -8,7 +8,8 @@
 //
 // A thing is met when it is on the adventurer's side of the level and inside the view. A secret is marked only once
 // its step has been done (s.secret, secret.js). `seen` lives in the camp's save (camp.js), across runs.
-import { T, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
+import { sawAt } from './works.js';
+import { T, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, BELT_L, BELT_R, GATE, GATE_OPEN, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
 
 export const GROUPS = Object.freeze([['creatures', 'Creatures'], ['items', 'Items'], ['traps', 'Traps'], ['places', 'Places'], ['people', 'People'], ['secrets', 'Secrets']]);
 
@@ -78,6 +79,9 @@ export const ENTRIES = Object.freeze([
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
+	[TR, 'belt', 'Conveyor belt', 'A floor in the Clockwork Depths that carries you, and what lies on it, the way its arrows point: a little slower than a walk. Run against it for slow headway. A bomb breaks it.'],
+	[TR, 'gate', 'Clock gate', 'Iron bars across a low passage in the Clockwork Depths, on a clock: open a while, shut a while. It never shuts on a body, and nothing breaks it. Wait for it.'],
+	[TR, 'saw', 'Saw blade', 'A blade half sunk in the floor of the Clockwork Depths, running back and forth along its track: a heart and a knock if it meets you. Jump it. It cuts creatures too.'],
 	[TR, 'laser', 'Laser', 'An emitter in the rock of the Crystal Mines. It flickers, then fires a beam across the cave, then rests: a heart if it touches you. It runs on a clock.'],
 	[TR, 'mirror', 'Crystal mirror', 'A slanted crystal standing in the open. You walk through it, but a laser beam turns on it. A bomb breaks it, and the beam goes on straight.'],
 	[TR, 'cart', 'Mine cart', 'On its rail in the Crystal Mines. Door gets you in; left and right roll it, faster than you run, and it coasts to a stop at the end of its rail. Jump gets you out. At speed it knocks creatures out of its way.'],
@@ -97,6 +101,7 @@ export const ENTRIES = Object.freeze([
 	[P, 'boss', 'The Gearmaw\'s hall', 'Under the last level. When it falls, two ways open: out, and the run is won; or deeper.'],
 	[P, 'hollows', 'The Fungal Hollows', 'Below the Gearmaw, three levels deep. Caps that glow, shelves of fungus, threads of mould. Its stars come on top of the Gearmaw\'s.'],
 	[P, 'frost', 'The Frost Deeps', 'Below the Hollows, through the pale door. Blue ice under snow, icicles, ice shelves and still pools. Three levels.'],
+	[P, 'clockwork', 'The Clockwork Depths', 'Below the Frost Deeps or the Crystal Mines: old works of iron and brass, gears turning in the dark. Presses and flame vents, conveyor belts, gates on a clock and saw blades on their tracks. Three levels: the last of act 2.'],
 	[P, 'crystal', 'The Crystal Mines', 'Below the Hollows, through the violet door. Ladders up the old shafts, crystals growing from the rock, gem veins everywhere. Three levels.'],
 	[P, 'behind', 'Behind the level', 'Blue doors lead to rooms behind the rock.'],
 	[P, 'stall', 'A guild stall', 'Carry a crate to the counter and press Door to pay.'],
@@ -118,7 +123,7 @@ export const ENTRIES = Object.freeze([
 ].map(([group, id, name, text]) => Object.freeze({ group, id, name, text })));
 
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
-const TILE_ID = { [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
+const TILE_ID = { [BELT_L]: 'belt', [BELT_R]: 'belt', [GATE]: 'gate', [GATE_OPEN]: 'gate', [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
 	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime' };
 const VIEW_W = 400, VIEW_H = 225;
@@ -135,6 +140,7 @@ export function observe(s, seen) {
 	if (s.layer && s.shop && s.shop.layer === s.layer) { const tx = Math.floor(s.p.x / 256 / T), ty = Math.floor(s.p.y / 256 / T); if (tx >= s.shop.x0 && tx <= s.shop.x1 && ty >= s.shop.y0 && ty <= s.shop.y1) mark('stall'); }
 	if (s.lvl.shrine && s.layer === 0 && inView(s.lvl.shrine.x * T + 8, s.lvl.shrine.y * T + 8)) mark('altar');
 	if (s.shade && inView(s.shade.x / 256, s.shade.y / 256)) mark('shade');
+	if (s.works && s.layer === 0 && s.works.saws.some((q) => { const c = sawAt(s, q); return inView(c.x / 256, c.y / 256); })) mark('saw');
 	if (s.fx && s.fx.some((e) => e.k === 'rumble' && e.layer === s.layer && inView(e.x / 256, e.y / 256))) mark('cavein');
 	if (s.mould && s.layer === 0 && s.mould.at.some((k) => { const [x, y] = k.split(',').map(Number); return inView(x * T + 8, y * T + 8); })) mark('mould');
 

@@ -42,7 +42,7 @@ for (const [way, door, name] of [['frost', 'exit', 'The Frost Deeps'], ['crystal
 	through(s); through(s);
 	A(E.place(s) === name + ' 3 of 3', `${name} 3 of 3`);
 	through(s);
-	A(s.phase === 'won' && E.label(s).startsWith('Through ' + name.replace(/^The /, 'the ')) && E.progress(s) === E.LEVELS + 1 + 6 && E.stars(s) >= (E.LEVELS + 7) * E.STARS.LEVEL + E.STARS.BOSS + E.STARS.DEEP, `out of its last level: won (for now), "${E.label(s)}"`, [E.label(s), E.stars(s)]);
+	A(s.phase === 'play' && E.place(s) === 'The Clockwork Depths 1 of 3' && E.progress(s) === E.LEVELS + 1 + 6, `out of its last level: on to the Clockwork Depths (rules 27; descent_clockwork_test plays them through)`, [E.place(s), E.progress(s)]);
 	A(E.stars(s) <= 150, "within the server's cap for a run", E.stars(s));
 }
 {
