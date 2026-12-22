@@ -42,6 +42,7 @@ import { FAUNA_REV, FAUNA2_REV, stepFauna, stepFauna2 } from './fauna.js';
 import { FROST_REV, frostify, stepIcicles, afterMove, hooks as frostHooks } from './frost.js';
 import { FROSTFAUNA_REV, FROSTFAUNA2_REV, placeFrostFauna, placeFrostFauna2, stepFrostFauna, stepFrostFauna2 } from './frostfauna.js';
 frostHooks.fauna = placeFrostFauna; frostHooks.fauna2 = placeFrostFauna2;
+import { MINES_REV, minify, stepMines } from './mines.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -52,7 +53,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 23;
+export const RULES_REV = 24;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -94,6 +95,9 @@ export { FROSTFAUNA_REV };
 /** Rules 23 (stage C): the Frost Deeps' second four creatures (frostfauna.js): ice wraiths, rime spinners, shardcrabs,
  *  glacier tortoises, placed after the first four as the level is built. */
 export { FROSTFAUNA2_REV };
+/** Rules 24 (stage C, the owner's pick): the Crystal Mines' lasers, crystal mirrors and cave-ins (mines.js), laid on as the
+ *  level is built: rules 23's levels are as they were. */
+export { MINES_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev, branch2 = '') => (rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
 const GEN2_AREAS = (rev) => (rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -103,6 +107,7 @@ function makeLevel(s, level) {
 	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA2_REV ? 'hollows4' : s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	// (the branch's two areas share their level numbers: each its own seed, or both ways down would be the same cave)
 	const seed = here.area === 'frost' ? (s.seed ^ 0x5f3d1) >>> 0 : here.area === 'crystal' ? (s.seed ^ 0xc4a7b) >>> 0 : s.seed;
+	if (here.area === 'crystal' && s.rev >= MINES_REV) return minify(makeLevel2(seed, level, 'crystal', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level);   // (rules 24: the mines' lasers and weak roofs)
 	if (here.area === 'frost' && s.rev >= FROST_REV) return frostify(makeLevel2(seed, level, 'frost', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level, s.rev);   // (rules 21: the ice laid on)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
@@ -158,6 +163,7 @@ function load(s, lv, level) {
 	s.p = fresh[0];
 	s.rs = streams(s.seed)('rolls:' + level).state; s.confirm = null; s.asked = 0; s.shop = null;
 	s.boss = lv.boss ? { way: { x: lv.way.x, y: lv.way.y }, dead: 0 } : null; s.quakes = [];
+	if (s.rev >= MINES_REV) s.mines = lv.mines ? JSON.parse(JSON.stringify(lv.mines)) : null;   // (rules 24)
 	s.drops = noDrops(); s.wetW = null; s.wetM = null;
 	for (const q of lv.liquids || []) addDrops(s, q.x * T, q.y * T, (q.x + 1) * T, (q.y + 1) * T, q.k);   // a tile of water (0) or magma (1)
 	recount(s);
@@ -303,7 +309,8 @@ function world(s) {
 	if (s.rev >= FAUNA_REV) stepFauna(s);   // (a sporeling's death, a spore ball's burst)
 	if (s.rev >= FROST_REV) stepIcicles(s);
 	if (s.rev >= FROSTFAUNA_REV) stepFrostFauna(s);   // (a brute's snowballs)
-	if (s.rev >= FROSTFAUNA2_REV) stepFrostFauna2(s);   // (a spinner's webs)   // (the Frost's icicles: they shake, then drop)
+	if (s.rev >= FROSTFAUNA2_REV) stepFrostFauna2(s);   // (a spinner's webs)
+	if (s.rev >= MINES_REV) stepMines(s);   // (the mines' lasers and cave-ins)   // (the Frost's icicles: they shake, then drop)
 	if (s.rev >= FAUNA2_REV) stepFauna2(s);   // (a shambler's spores when hit, a mycelid's tangle)
 	if (s.rev >= MOULD_REV) stepMould(s);   // (the Hollows' mould: burnt, and creeping)
 	stepTrade(s);
@@ -419,6 +426,7 @@ export function snapshot(s) {
 	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
 	if (s.act) j.act = s.act;   // (rules 15: in act 2; only then, so older snapshots are as they were)
 	if (s.branch2) j.branch2 = s.branch2;   // (rules 20: the way taken below the Hollows)
+	if (s.mines) j.mines = JSON.parse(JSON.stringify(s.mines));   // (rules 24: the mines' lasers and weak roofs, on their levels only)
 	if (s.spores && s.spores.length) j.spores = s.spores.map((c) => ({ ...c }));   // (rules 16: spore clouds, only while there are any)
 	if (s.mould) j.mould = { at: [...s.mould.at], max: s.mould.max };   // (rules 17: the mould, only while there is any)
 	return j;
@@ -448,6 +456,7 @@ export function restore(j) {
 	}
 	if (j.act) s.act = j.act;
 	if (j.branch2) s.branch2 = j.branch2;
+	if (j.mines) s.mines = JSON.parse(JSON.stringify(j.mines)); else if (s.rev >= MINES_REV) s.mines = null;
 	if (j.spores) s.spores = j.spores.map((c) => ({ ...c }));
 	if (j.mould) s.mould = { at: [...j.mould.at], max: j.mould.max }; else if (s.rev >= MOULD_REV) s.mould = null;
 	recount(s);

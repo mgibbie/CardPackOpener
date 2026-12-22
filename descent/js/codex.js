@@ -8,7 +8,7 @@
 //
 // A thing is met when it is on the adventurer's side of the level and inside the view. A secret is marked only once
 // its step has been done (s.secret, secret.js). `seen` lives in the camp's save (camp.js), across runs.
-import { T, CAP, ICE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
+import { T, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
 
 export const GROUPS = Object.freeze([['creatures', 'Creatures'], ['items', 'Items'], ['traps', 'Traps'], ['places', 'Places'], ['people', 'People'], ['secrets', 'Secrets']]);
 
@@ -70,6 +70,9 @@ export const ENTRIES = Object.freeze([
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
+	[TR, 'laser', 'Laser', 'An emitter in the rock of the Crystal Mines. It flickers, then fires a beam across the cave, then rests: a heart if it touches you. It runs on a clock.'],
+	[TR, 'mirror', 'Crystal mirror', 'A slanted crystal standing in the open. You walk through it, but a laser beam turns on it. A bomb breaks it, and the beam goes on straight.'],
+	[TR, 'cavein', 'Cave-in', 'A weak roof in the Crystal Mines. Go under it and it rumbles; a moment later its rocks come down. Once.'],
 	[TR, 'ice', 'Ice', 'The floors of the Frost Deeps: slow to get going on, slower to stop. Over a pool it is a thin lid: a bomb breaks it, and so does a hard landing, into the cold water under it. Out of that water you are chilled, and slower, for 3 seconds.'],
 	[TR, 'icicle', 'Icicle', 'A great icicle under a roof. Pass beneath it and it trembles, then drops for 2 hearts. Run.'],
 	[TR, 'mould', 'Creeping mould', 'Sticky stuff on the floor: on it you go no faster than half a walk. It creeps a little further every few seconds. Fire burns it away, and so does a blast.'],
@@ -106,7 +109,7 @@ export const ENTRIES = Object.freeze([
 ].map(([group, id, name, text]) => Object.freeze({ group, id, name, text })));
 
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
-const TILE_ID = { [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
+const TILE_ID = { [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
 	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise' };
 const VIEW_W = 400, VIEW_H = 225;
@@ -123,6 +126,7 @@ export function observe(s, seen) {
 	if (s.layer && s.shop && s.shop.layer === s.layer) { const tx = Math.floor(s.p.x / 256 / T), ty = Math.floor(s.p.y / 256 / T); if (tx >= s.shop.x0 && tx <= s.shop.x1 && ty >= s.shop.y0 && ty <= s.shop.y1) mark('stall'); }
 	if (s.lvl.shrine && s.layer === 0 && inView(s.lvl.shrine.x * T + 8, s.lvl.shrine.y * T + 8)) mark('altar');
 	if (s.shade && inView(s.shade.x / 256, s.shade.y / 256)) mark('shade');
+	if (s.fx && s.fx.some((e) => e.k === 'rumble' && e.layer === s.layer && inView(e.x / 256, e.y / 256))) mark('cavein');
 	if (s.mould && s.layer === 0 && s.mould.at.some((k) => { const [x, y] = k.split(',').map(Number); return inView(x * T + 8, y * T + 8); })) mark('mould');
 
 	for (const th of s.things) {
