@@ -68,6 +68,26 @@ Studied with `/watch` (2026-12-21): an RPG walk cycle (youtube w1EsWjlQL48), "Pi
 | too few colours (115), short ramps (87) | partly: richer shadows; adding shades needs a redraw |
 | too big: 30 px vs 24 (39) | flag: rescaling pixel art spoils it; regenerate at the right size |
 
+## Where the detail went (the owner, 2026-12-22: "a massive degradation of quality between the input and the output")
+Look at the RAW Gemini drawing first (`tools/sprites/raw/<set>/<num>/*.png`, kept locally, gitignored): Felunge's raw
+drawing had the battle sprite's green eyes, pink ears, ruff and stripes. **The packing lost them, not the generation:**
+1. The palette kept the most common colours (median cut). The small bright ones, which are the eyes and the inside of
+   an ear, were exactly what got dropped.
+2. Creatures were shrunk well under PMD's size for them (Felunge 23 px; PMD's norm is 0.36 x the battle sprite's
+   height, about 34).
+
+The fix is the packer's DETAIL mode (`packCreature({ detail: true, battle, battleBack, height: pmdHeight(battle) })`):
+- the palette is the battle sprites' own colours (front AND back: the back views need the back's colours), chosen by how
+  much they matter (`salientPalette`: a rare saturated or very dark/light colour counts like a common one);
+- each pixel of the shrink is a vote among those colours, and a salient one wins with a third of the votes
+  (`downsampleVote`);
+- the height is PMD's (`pmdHeight`).
+
+`node tools/sprites/repack.mjs --set <id>` re-packs a set this way from its raw drawings, with no AI call (the facing
+turns come from the set's meta), polishes it, and writes `<id>-polished` ("— improved" in the Sprite Lab). Result over
+296 creatures: height / battle 0.365 (PMD 0.364), 11 colours (was 9; PMD 12). Still off: a little brighter than PMD
+(value / battle 0.83 vs 0.72), stiff walks, few inner lines.
+
 ## How to work
 1. Measure before changing anything: `compare` for a set, `check` for one creature.
 2. Code fixes first (polish.mjs), each one that can't spoil a sprite: run it on a REAL sheet, it must change ~nothing
