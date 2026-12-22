@@ -1165,6 +1165,59 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? 'rgba(90,80,100,0.8)' : 'rgba(170,110,230,0.75)'; ctx.beginPath(); ctx.ellipse(X(w / 2), Y(h / 2 + 0.5 - sq / 2), (w / 2 + sq) * u, (h / 2 - sq / 2) * u, 0, 0, Math.PI * 2); ctx.fill();
 		ctx.fillStyle = th.dead ? PAL.stone : D.gem2; poly(ctx, [X(w * 0.35), Y(h - 1.5), X(w * 0.42), Y(h * 0.35), X(w * 0.5), Y(h - 1.5)]); ctx.fillStyle = th.dead ? PAL.stone : D.gemLit; poly(ctx, [X(w * 0.55), Y(h - 1.5), X(w * 0.65), Y(h * 0.45), X(w * 0.72), Y(h - 1.5)]);
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#1a0c28'; ctx.fillRect(X(w / 2 - 1.5 + th.face * 1.5), Y(h * 0.35), u * 0.8, u); ctx.fillRect(X(w / 2 + 0.7 + th.face * 1.5), Y(h * 0.35), u * 0.8, u); }
+	} else if (th.k === 'cogling' || th.k === 'hopper' || th.k === 'turret' || th.k === 'roller' || th.k === 'sentry' || th.k === 'drone' || th.k === 'boiler' || th.k === 'magnet') {   // (rules 28) the Clockwork Depths' automata: brass and iron
+		const f = th.face, cx = w / 2, B = DECOR.clockwork, dead = th.dead, brass = dead ? PAL.stoneDark : B.brass, lit = dead ? PAL.stone : B.brassLit, iron = dead ? PAL.stoneDark : B.iron, eye = th.stun > 0 ? PAL.spark : '#ff7a3a';
+		const step = dead ? 0 : Math.sin((th.x / 256) / 1.6) * 1;
+		if (th.k === 'cogling') {   // a little wind-up walker, its key turning on its back
+			ctx.strokeStyle = iron; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 2), Y(h - 3)); ctx.lineTo(X(cx - 2 + step), Y(h)); ctx.moveTo(X(cx + 2), Y(h - 3)); ctx.lineTo(X(cx + 2 - step), Y(h)); ctx.stroke();
+			ctx.fillStyle = brass; ctx.beginPath(); ctx.arc(X(cx), Y(h - 5), 3.5 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = lit; ctx.fillRect(X(cx - 2), Y(h - 7.5), 2 * u, u);
+			const kt = dead ? 0 : Math.sin(time / 90 + th.id); ctx.fillStyle = iron; ctx.fillRect(X(cx - 4 * f) - u / 2, Y(h - 6), u, 2 * u); ctx.fillRect(X(cx - 5.5 * f) - u / 2, Y(h - 7 + kt), u, (2 - kt) * u);
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(h - 6), u, u); }
+		} else if (th.k === 'hopper') {   // a body on a coiled spring
+			const sq = th.vy < 0 ? 2 : th.vy > 0 ? 1 : 0;
+			ctx.strokeStyle = dead ? PAL.stone : '#9aa0b8'; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); for (let i = 0; i <= 4; i++) { const yy = h - i * (1 + sq * 0.4); ctx.lineTo(X(cx + (i % 2 ? 2 : -2)), Y(yy)); } ctx.stroke();
+			ctx.fillStyle = brass; poly(ctx, [X(cx - 5), Y(h - 5 - sq * 2), X(cx - 4), Y(0), X(cx + 4), Y(0), X(cx + 5), Y(h - 5 - sq * 2)]); ctx.fillStyle = lit; ctx.fillRect(X(cx - 3), Y(1), 2 * u, (h - 8) * u);
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx + 2 * f) - u, Y(2.5), 2 * u, u); }
+		} else if (th.k === 'turret') {   // a squat housing bolted down, its barrel to you
+			ctx.fillStyle = iron; poly(ctx, [X(0), Y(h), X(1), Y(h - 3), X(w - 1), Y(h - 3), X(w), Y(h)]);
+			ctx.fillStyle = brass; ctx.beginPath(); ctx.arc(X(cx), Y(h - 4), 5 * u, Math.PI, 0); ctx.fill(); ctx.fillStyle = lit; ctx.fillRect(X(cx - 3), Y(h - 8), 2 * u, u);
+			ctx.fillStyle = iron; ctx.fillRect(f > 0 ? X(cx + 2) : X(cx - 8), Y(h - 7), 6 * u, 2 * u); if (!dead && th.cool > 100) { ctx.fillStyle = '#ffd070'; ctx.fillRect(f > 0 ? X(cx + 8) : X(cx - 9), Y(h - 7.5), u, 3 * u); }
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx - u / 2 / u), Y(h - 6), u, u); }
+		} else if (th.k === 'roller') {   // a spoked wheel with an eye at its hub
+			const a0 = (th.x / 256) / 6;
+			ctx.fillStyle = iron; ctx.beginPath(); ctx.arc(X(cx), Y(h / 2), 6 * u, 0, Math.PI * 2); ctx.fill();
+			ctx.strokeStyle = brass; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.arc(X(cx), Y(h / 2), 5 * u, 0, Math.PI * 2); ctx.stroke();
+			ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = a0 + i * Math.PI / 3; ctx.moveTo(X(cx) + Math.cos(a) * 5 * u, Y(h / 2) + Math.sin(a) * 5 * u); ctx.lineTo(X(cx) - Math.cos(a) * 5 * u, Y(h / 2) - Math.sin(a) * 5 * u); } ctx.stroke();
+			if (!dead) { ctx.fillStyle = th.st === 2 ? '#ffd070' : eye; ctx.beginPath(); ctx.arc(X(cx), Y(h / 2), 1.6 * u, 0, Math.PI * 2); ctx.fill(); }
+		} else if (th.k === 'sentry') {   // an armoured automaton, its shield to the front
+			ctx.fillStyle = iron; ctx.fillRect(X(cx - 4 + step), Y(h - 6), 3 * u, 6 * u); ctx.fillRect(X(cx + 1 - step), Y(h - 6), 3 * u, 6 * u);
+			ctx.fillStyle = dead ? PAL.stoneDark : '#4a4e58'; poly(ctx, [X(cx - 5), Y(h - 6), X(cx - 5), Y(5), X(cx), Y(3), X(cx + 5), Y(5), X(cx + 5), Y(h - 6)]);
+			ctx.fillStyle = brass; poly(ctx, [X(cx - 3.5), Y(5), X(cx - 3), Y(0), X(cx + 3), Y(0), X(cx + 3.5), Y(5)]);
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx - 2), Y(2.5), 4 * u, u); }
+			ctx.fillStyle = brass; poly(ctx, [X(cx + 5 * f), Y(5), X(cx + 8 * f), Y(6), X(cx + 8 * f), Y(h - 5), X(cx + 5 * f), Y(h - 3)]); ctx.fillStyle = lit; ctx.fillRect(X(cx + 6.5 * f) - u / 2, Y(7), u, (h - 13) * u);
+		} else if (th.k === 'drone') {   // a copper body under a whirring rotor
+			const blur = Math.floor(time / 30) % 2;
+			ctx.fillStyle = 'rgba(220,220,230,0.6)'; ctx.fillRect(X(blur ? 0 : 1), Y(0), (blur ? w : w - 2) * u, 0.8 * u); ctx.fillStyle = iron; ctx.fillRect(X(cx - 0.5), Y(0.5), u, 2 * u);
+			ctx.fillStyle = dead ? PAL.stoneDark : '#b8703a'; poly(ctx, [X(1), Y(3), X(w - 1), Y(3), X(w - 2), Y(h), X(2), Y(h)]); ctx.fillStyle = dead ? PAL.stone : '#e0a070'; ctx.fillRect(X(2), Y(3.5), (w - 4) * u, u);
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(5), u, u); }
+		} else if (th.k === 'boiler') {   // a round boiler on stumpy legs; it shakes and glows when it hisses
+			const hiss = th.st === 2 && !dead, jit = hiss ? (Math.floor(time / 30) % 2 ? 0.6 : -0.6) : 0;
+			ctx.fillStyle = iron; ctx.fillRect(X(cx - 4 + step), Y(h - 3), 2 * u, 3 * u); ctx.fillRect(X(cx + 2 - step), Y(h - 3), 2 * u, 3 * u);
+			ctx.fillStyle = hiss ? '#c85a2a' : brass; ctx.beginPath(); ctx.arc(X(cx + jit), Y(h - 7), 5.5 * u, 0, Math.PI * 2); ctx.fill();
+			ctx.fillStyle = iron; ctx.fillRect(X(cx - 5.5 + jit), Y(h - 7.5), 11 * u, u); ctx.fillRect(X(cx - 1 + jit), Y(0), 2 * u, 2 * u);
+			if (hiss) { ctx.fillStyle = 'rgba(235,235,240,0.7)'; for (let i = 0; i < 3; i++) ctx.fillRect(X(cx - 1 + jit + i), Y(-1 - i * 1.5 - (time / 40 % 2)), 2 * u, u); }
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx + 2 * f + jit) - u / 2, Y(h - 9.5), u, u); }
+		} else {   // a magnet bot: a squat body under a great horseshoe, sparks between its poles when it draws you
+			ctx.fillStyle = iron; poly(ctx, [X(1), Y(h), X(2), Y(h - 5), X(w - 2), Y(h - 5), X(w - 1), Y(h)]);
+			ctx.strokeStyle = dead ? PAL.stoneDark : '#c83a3a'; ctx.lineWidth = Math.max(1, 2.4 * u); ctx.beginPath(); ctx.arc(X(cx), Y(h - 6), 4 * u, Math.PI, 0); ctx.stroke();
+			ctx.fillStyle = dead ? PAL.stone : '#d8dce4'; ctx.fillRect(X(cx - 5.2), Y(h - 6.5), 2.4 * u, 1.5 * u); ctx.fillRect(X(cx + 2.8), Y(h - 6.5), 2.4 * u, 1.5 * u);
+			if (!dead && th.st === 2) { ctx.strokeStyle = 'rgba(150,200,255,0.8)'; ctx.lineWidth = Math.max(1, 0.6 * u); ctx.beginPath(); for (let i = 0; i < 3; i++) { const r = 6 + ((time / 50 + i * 3) % 9); ctx.arc(X(cx + f * 2), Y(h - 6), r * u, f > 0 ? -0.5 : Math.PI - 0.5, f > 0 ? 0.5 : Math.PI + 0.5); } ctx.stroke(); }
+			if (!dead) { ctx.fillStyle = eye; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(h - 3.5), u, u); }
+		}
+	} else if (th.k === 'bolt') {   // (rules 28) a turret's bolt
+		const d = th.vx < 0 ? -1 : 1, P0 = (v) => X(d > 0 ? v : w - v); ctx.fillStyle = DECOR.clockwork.brass; poly(ctx, [P0(0), Y(0.5), P0(w - 2), Y(0.5), P0(w), Y(1.5), P0(w - 2), Y(h - 0.5), P0(0), Y(h - 0.5)]);   // (point first)
+	} else if (th.k === 'spark') {   // (rules 28) a drone's spark
+		ctx.fillStyle = Math.floor(time / 50) % 2 ? '#fff2a8' : '#ffb040'; poly(ctx, [X(2), Y(0), X(4), Y(2), X(2), Y(4), X(0), Y(2)]);
 	} else if (th.k === 'tortoise') {   // (rules 23) a glacier tortoise: a shell of glacier ice on stumpy legs, frost spreading under it
 		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin((th.x / 256) / 2) * 0.8;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b7a5a'; poly(ctx, [X(cx - 6 + step), Y(h), X(cx - 6), Y(h - 3), X(cx - 3), Y(h - 3), X(cx - 3 - step), Y(h)]); poly(ctx, [X(cx + 3 + step), Y(h), X(cx + 3), Y(h - 3), X(cx + 6), Y(h - 3), X(cx + 6 - step), Y(h)]);
@@ -1426,6 +1479,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'steam') {   // (rules 28) a boiler imp's burst: a billow of white steam
+		const a = 1 - e.t / 30; ctx.fillStyle = 'rgba(235,238,245,' + (0.75 * (1 - a)) + ')';
+		for (let i = 0; i < 9; i++) { const ang = i * 0.7, r = (6 + a * 34) * k; ctx.beginPath(); ctx.arc(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7 - a * 10 * k, (4 + a * 6) * k, 0, Math.PI * 2); ctx.fill(); }
 	} else if (e.k === 'slam') {   // (rules 26) a golem's slam: a crack of dust running along its floor, both ways
 		const a = 1 - e.t / 24, r = (8 + a * 72) * k; ctx.fillStyle = 'rgba(190,180,200,' + (1 - a) + ')';
 		for (const d of [-1, 1]) for (let i = 0; i < 5; i++) ctx.fillRect(x + d * (r - i * 6 * k), y - (2 + (i % 3) * 2) * k * (1 - a), 2 * k, 2 * k);

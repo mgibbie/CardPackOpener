@@ -45,7 +45,7 @@ export const P = Object.freeze({
 });
 
 /** What trade.js adds to these rules (it imports this file, so it hands its parts in here). */
-export const hooks = { onBreak: null, onClear: null, onPick: null, onSwing: null };
+export const hooks = { onBreak: null, onClear: null, onPick: null, onSwing: null, guard: null };   // (guard: a sword stroke a thing turns aside: clockfauna.js's sentry)
 
 export const KINDS = Object.freeze({
 	rock: { w: 8, h: 8, mass: 3, pick: 1 },
@@ -123,6 +123,17 @@ export const KINDS = Object.freeze({
 	ram: { w: 16, h: 12, mass: 10, creature: 1, hp: 3, bite: 2, tough: 1 },                       // a quartz ram: it paws, then charges along its row
 	slime: { w: 12, h: 9, mass: 4, pick: 1, creature: 1, hp: 2, bite: 1 },                        // a geode slime: it hops at you; killed, it splits in two
 	slimelet: { w: 7, h: 5, mass: 1, pick: 1, creature: 1, hp: 1, bite: 1 },                     // half a geode slime
+	// (the Clockwork Depths' automata, rules 28, clockfauna.js)
+	cogling: { w: 9, h: 9, mass: 2, pick: 1, creature: 1, hp: 1, bite: 1 },                       // a cogling: it runs at you along its row
+	hopper: { w: 10, h: 11, mass: 3, pick: 1, creature: 1, hp: 2, bite: 1 },                      // a spring hopper: it bounds at you
+	turret: { w: 12, h: 11, mass: 10, creature: 1, hp: 3, tough: 1 },                              // a brass turret: it fires bolts along its row
+	bolt: { w: 8, h: 3, mass: 1, fragile: 1, dmg: 1, flies: 1 },                                  // a turret's bolt: straight and fast
+	roller: { w: 12, h: 12, mass: 6, creature: 1, hp: 2, bite: 1 },                               // a roller: it rolls its floor fast
+	sentry: { w: 12, h: 20, mass: 14, creature: 1, hp: 4, bite: 2, tough: 1 },                    // a sentry: its shield turns the sword from its front
+	drone: { w: 10, h: 7, mass: 1, creature: 1, hp: 1 },                                          // a copper drone: it drops sparks from above
+	spark: { w: 4, h: 4, mass: 1, fragile: 1, soft: 1 },                                          // a drone's spark: it burns where it touches
+	boiler: { w: 12, h: 12, mass: 5, creature: 1, burns: 1, hp: 2 },                              // a boiler imp: it hisses, then bursts in steam
+	magnet: { w: 12, h: 12, mass: 8, creature: 1, hp: 3, bite: 1, tough: 1 },                     // a magnet bot: it draws you in along its row
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -463,6 +474,7 @@ export function stepSwing(s) {
 		th.hitN = tag;
 		const K = KINDS[th.k];
 		if (th.id === p.mount || th.k === 'gold') continue;
+		if (hooks.guard && hooks.guard(s, th)) continue;
 		if (hooks.onSwing && hooks.onSwing(s, th)) continue;
 		if (K.fragile) breakThing(s, th);
 		else if (K.creature) hurtCreature(s, th, p.mount ? 2 : 1, p.face * 500, -350);
