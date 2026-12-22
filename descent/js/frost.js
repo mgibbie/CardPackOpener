@@ -14,7 +14,7 @@ import { M, height } from './move.js';
 import { KINDS } from './things.js';
 
 export const FROST_REV = 21;
-export const hooks = { fauna: null };
+export const hooks = { fauna: null, fauna2: null };
 export const FR = Object.freeze({ ICE_RUNS: 1, ICE_MIN: 3, ICICLES: 7, ICICLE_UNDER: 12, ICICLE_SEES: 8, ICICLE_SHAKE: 24, BREAK_V: 1100, CHILL: 180, CHILL_SPEED: 270, AWAY: 6 });
 const TS = T * SUB;
 
@@ -51,6 +51,7 @@ export function frostify(lv, seed, level, rev = 21) {
 	for (const p of spots) { if (taken.length >= FR.ICICLES) break; if (taken.every((q) => Math.abs(q.x - p.x) > 2 || q.y !== p.y)) taken.push(p); }
 	for (const p of taken) (lv.things = lv.things || []).push({ k: 'icicle', x: p.x, y: p.y, hang: 1 });
 	if (rev >= 22 && hooks.fauna) hooks.fauna(lv, rng, level);   // (rules 22: its creatures, frostfauna.js)
+	if (rev >= 23 && hooks.fauna2) hooks.fauna2(lv, rng);   // (rules 23: the second four, after the first)
 	return lv;
 }
 

@@ -1015,6 +1015,36 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stone : '#bcd4e0'; poly(ctx, [X(cx - 3), Y(15), X(cx - 4), Y(8), X(cx + 2 * f), Y(7), X(cx + 3), Y(15)]);
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b5a4a'; poly(ctx, [X(cx - 4), Y(2.5), X(cx - 6), Y(-1.5), X(cx - 2.5), Y(1.5)]); poly(ctx, [X(cx + 4), Y(2.5), X(cx + 6), Y(-1.5), X(cx + 2.5), Y(1.5)]);
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(4.5), u * 1.3, u * 1.3); const hx = throwing ? cx + 4 * f : cx + 8 * f, hy = throwing ? 0 : 11; ctx.strokeStyle = '#e8f4fa'; ctx.lineWidth = Math.max(1, 2 * u); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(cx + 6 * f), Y(7)); ctx.lineTo(X(hx), Y(hy)); ctx.stroke(); if (th.cool > FF_SHOW) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(X(hx), Y(hy - 1), 2 * u, 0, Math.PI * 2); ctx.fill(); } }
+	} else if (th.k === 'wraith') {   // (rules 23) an ice wraith: a pale veil, see-through, trailing frost, two cold eyes
+		const cx = w / 2, sway = Math.sin(time / 220 + th.id) * 1.2;
+		ctx.globalAlpha = th.dead ? 0.3 : 0.6 + 0.15 * Math.sin(time / 300 + th.id);
+		ctx.fillStyle = '#d8eef8'; poly(ctx, [X(cx), Y(0), X(cx + 5), Y(4), X(cx + 4 + sway), Y(h), X(cx + 1.5), Y(h - 2), X(cx - 1 + sway), Y(h), X(cx - 4 + sway), Y(h - 1), X(cx - 5), Y(4)]);
+		ctx.globalAlpha = 1;
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx - 2.5), Y(4), 1.3 * u, 1.3 * u); ctx.fillRect(X(cx + 1.2), Y(4), 1.3 * u, 1.3 * u); }
+	} else if (th.k === 'spinner') {   // (rules 23) a rime spinner: a frosted spider under its roof, legs splayed
+		const cx = w / 2, twitch = Math.sin(time / 90 + th.id) * 0.6;
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#bcd4e0'; ctx.lineWidth = Math.max(1, u);
+		ctx.beginPath(); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { ctx.moveTo(X(cx + sx * 2), Y(3 + i)); ctx.lineTo(X(cx + sx * (5 + i % 2)), Y(1 + i * 2 - twitch)); ctx.lineTo(X(cx + sx * 6.5), Y(h)); } ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#e8f4fa'; poly(ctx, [X(cx), Y(0), X(cx + 3.5), Y(3.5), X(cx), Y(h), X(cx - 3.5), Y(3.5)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx - 1.6), Y(3.5), u, u); ctx.fillRect(X(cx + 0.8), Y(3.5), u, u); }
+	} else if (th.k === 'web') {
+		ctx.strokeStyle = 'rgba(230,245,255,0.9)'; ctx.lineWidth = Math.max(1, 0.6 * u); ctx.beginPath();
+		for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; ctx.moveTo(X(3 + Math.cos(a) * 3), Y(3 + Math.sin(a) * 3)); ctx.lineTo(X(3 - Math.cos(a) * 3), Y(3 - Math.sin(a) * 3)); } ctx.stroke();
+	} else if (th.k === 'crab') {   // (rules 23) a shardcrab: a blue-white shell bristling with ice, a claw raised to shoot
+		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin((th.x / 256) / 1.2) * 0.8, aim = th.cool > 100;
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#4f6a80'; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); for (let i = 0; i < 3; i++) { const lx = cx - 4 + i * 4; ctx.moveTo(X(lx), Y(h - 2)); ctx.lineTo(X(lx + step), Y(h)); } ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#7fb2d0'; poly(ctx, [X(cx - 6), Y(h - 1.5), X(cx - 5), Y(3), X(cx + 5), Y(3), X(cx + 6), Y(h - 1.5)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#e8f4fa'; for (let i = 0; i < 3; i++) poly(ctx, [X(cx - 4 + i * 3), Y(3), X(cx - 3 + i * 3), Y(0.5), X(cx - 2 + i * 3), Y(3)]);
+		if (!th.dead) { ctx.fillStyle = '#4f6a80'; poly(ctx, [X(cx + 5 * f), Y(aim ? 2 : 4), X(cx + 9 * f), Y(aim ? 1 : 3.5), X(cx + 8 * f), Y(aim ? 4 : 6)]); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c1418'; ctx.fillRect(X(cx + 2 * f) - u / 2, Y(3.5), u, u); }
+	} else if (th.k === 'shard') {
+		ctx.fillStyle = '#e8f4fa'; poly(ctx, [X(0), Y(1.5), X(w), Y(0), X(w), Y(h)]);
+	} else if (th.k === 'tortoise') {   // (rules 23) a glacier tortoise: a shell of glacier ice on stumpy legs, frost spreading under it
+		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin((th.x / 256) / 2) * 0.8;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b7a5a'; poly(ctx, [X(cx - 6 + step), Y(h), X(cx - 6), Y(h - 3), X(cx - 3), Y(h - 3), X(cx - 3 - step), Y(h)]); poly(ctx, [X(cx + 3 + step), Y(h), X(cx + 3), Y(h - 3), X(cx + 6), Y(h - 3), X(cx + 6 - step), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b7a5a'; poly(ctx, [X(cx + 6 * f), Y(h - 3), X(cx + 9 * f), Y(h - 5), X(cx + 9 * f), Y(h - 2)]);
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#7fb2d0'; poly(ctx, [X(cx - 8), Y(h - 2), X(cx - 6), Y(2), X(cx), Y(0), X(cx + 6), Y(2), X(cx + 8), Y(h - 2)]);
+		ctx.fillStyle = th.dead ? PAL.stone : '#d8eef8'; poly(ctx, [X(cx - 5), Y(h - 4), X(cx - 4), Y(3), X(cx + 1), Y(1.5), X(cx - 1), Y(h - 4)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#0c1418'; ctx.fillRect(X(cx + 8 * f) - u / 2, Y(h - 4.5), u, u); }
 	} else if (th.k === 'snowball') {
 		ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(X(3), Y(3), 3 * u, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#c9dde8'; ctx.fillRect(X(3), Y(3), 2 * u, 2 * u);
 	} else if (th.k === 'icicle') {   // (rules 21) a great icicle; it trembles before it drops

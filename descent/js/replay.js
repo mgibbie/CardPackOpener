@@ -26,7 +26,8 @@ import { Tape } from '../../site/plat/tape.js';
 // Rules 20 (act 2's branch: the Frost Deeps or the Crystal Mines) changed no byte.
 // Rules 21 (the Frost Deeps' ice, icicles, frozen pools and cold) changed no byte.
 // Rules 22 (the Frost Deeps' first four creatures) changed no byte.
-export const REPLAY_FORMAT = 22;
+// Rules 23 (the Frost Deeps' second four creatures) changed no byte.
+export const REPLAY_FORMAT = 23;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;

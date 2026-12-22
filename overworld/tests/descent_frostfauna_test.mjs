@@ -60,4 +60,37 @@ A(E.RULES_REV >= 22 && E.FROSTFAUNA_REV === 22, 'rules 22');
 	const now = land(22), then = land(21);
 	A(now !== null && Math.abs(now) < 1.5 && then !== null && Math.abs(then) > 2, `a puff spitter's spore ball now reaches you 6 tiles off (lands ${now && now.toFixed(1)} tiles from you; before, ${then && then.toFixed(1)})`);
 }
+// ---------- the second four (rules 23)
+{
+	A(E.RULES_REV >= 23 && E.FROSTFAUNA2_REV === 23, 'rules 23');
+	// the wraith: through rock, toward you; its touch chills
+	const s = room(false); stand(s, 20); s.grids[0].set(16, 9, TL.ROCK); s.grids[0].set(16, 8, TL.ROCK);
+	const wr = TH.addThing(s, 'wraith', 10 * TS, 10 * TS, 0, {});
+	let through = false, chilled = false; for (let i = 0; i < 900 && !chilled; i++) { run(s, ''); if (TL.isSolid(s.grids[0].get(Math.floor((wr.x + 5 * SUB) / TS), Math.floor((wr.y + 6 * SUB) / TS)))) through = true; if (s.p.chill > 0) chilled = true; }
+	A(through && chilled, 'an ice wraith drifts through rock toward you, and its touch chills', [through, chilled]);
+	// the spinner: a web roots you and chills
+	const p = room(false); stand(p, 12); p.grids[0].set(12, 4, TL.ROCK);
+	const sp = TH.addThing(p, 'spinner', 12 * TS + 8 * SUB, 5 * TS + 8 * SUB, 0, {});
+	let rooted = false; for (let i = 0; i < 120 && !rooted; i++) { run(p, ''); if (p.p.mode === 'stun' && p.p.chill > 0) rooted = true; }
+	A(rooted && sp.y === 5 * TS, 'a rime spinner stays under its roof and spits a web that roots you and chills you');
+	// the crab: a shard along its row knocks you flat
+	const c = room(false); stand(c, 20); c.p.hp = 9; const cr = add(c, 'crab', 14);
+	let shard = null, flat = false; for (let i = 0; i < 80 && !flat; i++) { run(c, ''); shard = shard || c.things.find((t) => t.k === 'shard'); if (c.p.mode === 'stun' && c.p.hp < 9) flat = true; }
+	A(cr.face === 1 && shard && Math.abs(shard.vx) === FF.FG.SHARD_V && flat, 'a shardcrab with you on its row fires an ice shard along it that knocks you flat');
+	const c2 = room(false); stand(c2, 20); c2.p.y -= 4 * TS; c2.p.mode = 'air'; const cr2 = add(c2, 'crab', 14); cr2.cool = 0; run(c2, '', 3);
+	A(!c2.things.some((t) => t.k === 'shard'), 'not when you are off its row (above it)');
+	// the tortoise: the floor it walks freezes
+	const t = room(false); stand(t, 35, 99); t.p.inv = 1e6; const to = add(t, 'tortoise', 10); to.face = 1; run(t, '', 400);
+	let ice = 0; for (let x = 1; x < 39; x++) if (t.grids[0].get(x, 10) === TL.ICE) ice++;
+	A(ice >= 4 && ice <= FF.FG.TORT_ICE, `a glacier tortoise freezes the floor it walks on (${ice} tiles of ice), up to a limit`);
+}
+{
+	let fin = 0; const seen = {};
+	for (let seed = 1; seed <= 100; seed++) { const a = 1 + (seed % 3), lv = FR.frostify(G.makeLevel2(seed, 15 + a, 'frost', { areaLevel: a, areaLevels: 3, rev: 13 }), seed, 15 + a, 23); const hot = new Set(lv.liquids.filter((q) => q.k === 1).map((q) => q.x + ',' + q.y)); if (G1.reach(lv.front, lv.entrance.x, lv.entrance.y, hot).on(lv.exit.x, lv.exit.y)) fin++; for (const t of lv.things) seen[t.k] = (seen[t.k] || 0) + 1; }
+	const eight = ['rimewing', 'seal', 'lurker', 'brute', 'wraith', 'spinner', 'crab', 'tortoise'];
+	A(fin === 100 && eight.every((k) => seen[k] > 40), `rules-23 Frost levels have all eight (${eight.map((k) => k + ' ' + seen[k]).join(', ')} in 100), always finishable`);
+	const a22 = FR.frostify(G.makeLevel2(5, 16, 'frost', { areaLevel: 1, areaLevels: 3, rev: 13 }), 5, 16, 22), a23 = FR.frostify(G.makeLevel2(5, 16, 'frost', { areaLevel: 1, areaLevels: 3, rev: 13 }), 5, 16, 23);
+	const first = (l) => JSON.stringify(l.things.filter((x) => ['rimewing', 'seal', 'lurker', 'brute', 'icicle'].includes(x.k)));
+	A(first(a22) === first(a23) && !a22.things.some((x) => ['wraith', 'spinner', 'crab', 'tortoise'].includes(x.k)), 'the first four are where they were on rules 22; rules 22 has none of the second four');
+}
 A.done();
