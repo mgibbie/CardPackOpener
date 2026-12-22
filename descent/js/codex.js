@@ -74,6 +74,8 @@ export const ENTRIES = Object.freeze([
 	[P, 'vaults', 'The Vaults', 'Three levels under both. There is always a key and its lockbox.'],
 	[P, 'boss', 'The Gearmaw\'s hall', 'Under the last level. When it falls, two ways open: out, and the run is won; or deeper.'],
 	[P, 'hollows', 'The Fungal Hollows', 'Below the Gearmaw, three levels deep. Caps that glow, shelves of fungus, threads of mould. Its stars come on top of the Gearmaw\'s.'],
+	[P, 'frost', 'The Frost Deeps', 'Below the Hollows, through the pale door. Blue ice under snow, icicles, ice shelves and still pools. Three levels.'],
+	[P, 'crystal', 'The Crystal Mines', 'Below the Hollows, through the violet door. Ladders up the old shafts, crystals growing from the rock, gem veins everywhere. Three levels.'],
 	[P, 'behind', 'Behind the level', 'Blue doors lead to rooms behind the rock.'],
 	[P, 'stall', 'A guild stall', 'Carry a crate to the counter and press Door to pay.'],
 	[P, 'altar', 'An altar', 'Lay dead creatures on it. Every 3 favour is a boon: a curse lifted, poison cured, a heart, bombs or ropes.'],
