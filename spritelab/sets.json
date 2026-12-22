@@ -6,10 +6,22 @@
 		"meta": "/spritelab/sets/gemini-pilot/meta.json"
 	},
 	{
+		"id": "gemini-pilot-polished",
+		"name": "Gemini pilot — polished",
+		"base": "/spritelab/sets/gemini-pilot-polished/",
+		"meta": "/spritelab/sets/gemini-pilot-polished/meta.json"
+	},
+	{
 		"id": "gemini-canon",
 		"name": "Gemini: canon with no sheet (42)",
 		"base": "/spritelab/sets/gemini-canon/",
 		"meta": "/spritelab/sets/gemini-canon/meta.json"
+	},
+	{
+		"id": "gemini-canon-polished",
+		"name": "Gemini: canon with no sheet (42) — polished",
+		"base": "/spritelab/sets/gemini-canon-polished/",
+		"meta": "/spritelab/sets/gemini-canon-polished/meta.json"
 	},
 	{
 		"id": "gemini-b1",
@@ -18,10 +30,22 @@
 		"meta": "/spritelab/sets/gemini-b1/meta.json"
 	},
 	{
+		"id": "gemini-b1-polished",
+		"name": "Gemini batch 1 (100 fakemon) — polished",
+		"base": "/spritelab/sets/gemini-b1-polished/",
+		"meta": "/spritelab/sets/gemini-b1-polished/meta.json"
+	},
+	{
 		"id": "gemini-b2",
 		"name": "Gemini batch 2 (100 fakemon)",
 		"base": "/spritelab/sets/gemini-b2/",
 		"meta": "/spritelab/sets/gemini-b2/meta.json"
+	},
+	{
+		"id": "gemini-b2-polished",
+		"name": "Gemini batch 2 (100 fakemon) — polished",
+		"base": "/spritelab/sets/gemini-b2-polished/",
+		"meta": "/spritelab/sets/gemini-b2-polished/meta.json"
 	},
 	{
 		"id": "gemini-b3",
@@ -30,15 +54,33 @@
 		"meta": "/spritelab/sets/gemini-b3/meta.json"
 	},
 	{
+		"id": "gemini-b3-polished",
+		"name": "Gemini batch 3 (40 fakemon) — polished",
+		"base": "/spritelab/sets/gemini-b3-polished/",
+		"meta": "/spritelab/sets/gemini-b3-polished/meta.json"
+	},
+	{
 		"id": "refused-words",
 		"name": "Refused: drawn from words (2)",
 		"base": "/spritelab/sets/refused-words/",
 		"meta": "/spritelab/sets/refused-words/meta.json"
 	},
 	{
+		"id": "refused-words-polished",
+		"name": "Refused: drawn from words (2) — polished",
+		"base": "/spritelab/sets/refused-words-polished/",
+		"meta": "/spritelab/sets/refused-words-polished/meta.json"
+	},
+	{
 		"id": "refused-code",
 		"name": "Refused: built in code (2)",
 		"base": "/spritelab/sets/refused-code/",
 		"meta": "/spritelab/sets/refused-code/meta.json"
+	},
+	{
+		"id": "refused-code-polished",
+		"name": "Refused: built in code (2) — polished",
+		"base": "/spritelab/sets/refused-code-polished/",
+		"meta": "/spritelab/sets/refused-code-polished/meta.json"
 	}
 ]
