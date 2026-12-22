@@ -52,7 +52,7 @@ export const ENTRIES = Object.freeze([
 	[I, 'bomb', 'Bomb', 'Breaks rock, lights what burns, and sets off other bombs. With Down held it is set at your feet.'],
 	[I, 'rope', 'Rope', 'Flies up and hangs from where it catches. It burns.'],
 	[I, 'gold', 'Gold', 'Your score. A nugget is 200, a gem 800. Every 2,000 is a star when the run ends.'],
-	[I, 'vein', 'Gold vein', 'Gold in the rock. A bomb breaks it out.'],
+	[I, 'vein', 'Gold vein', 'Gold in the rock. A bomb breaks it out. In the Crystal Mines the sword chips at it too: three blows, and a gem falls out.'],
 	[I, 'chest', 'Chest', 'Door, or the sword, opens it.'],
 	[I, 'key', 'Key', 'Carry it to its lockbox.'],
 	[I, 'box', 'Lockbox', 'The level\'s richest prize. Only the key opens it.'],
@@ -72,6 +72,7 @@ export const ENTRIES = Object.freeze([
 	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
 	[TR, 'laser', 'Laser', 'An emitter in the rock of the Crystal Mines. It flickers, then fires a beam across the cave, then rests: a heart if it touches you. It runs on a clock.'],
 	[TR, 'mirror', 'Crystal mirror', 'A slanted crystal standing in the open. You walk through it, but a laser beam turns on it. A bomb breaks it, and the beam goes on straight.'],
+	[TR, 'cart', 'Mine cart', 'On its rail in the Crystal Mines. Door gets you in; left and right roll it, faster than you run, and it coasts to a stop at the end of its rail. Jump gets you out. At speed it knocks creatures out of its way.'],
 	[TR, 'cavein', 'Cave-in', 'A weak roof in the Crystal Mines. Go under it and it rumbles; a moment later its rocks come down. Once.'],
 	[TR, 'ice', 'Ice', 'The floors of the Frost Deeps: slow to get going on, slower to stop. Over a pool it is a thin lid: a bomb breaks it, and so does a hard landing, into the cold water under it. Out of that water you are chilled, and slower, for 3 seconds.'],
 	[TR, 'icicle', 'Icicle', 'A great icicle under a roof. Pass beneath it and it trembles, then drops for 2 hearts. Run.'],
@@ -111,7 +112,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */

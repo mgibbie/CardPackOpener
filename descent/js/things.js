@@ -110,7 +110,9 @@ export const KINDS = Object.freeze({
 	web: { w: 6, h: 6, mass: 1, fragile: 1, soft: 1 },                                           // a frost web: it roots you a moment, and chills
 	crab: { w: 12, h: 8, mass: 3, pick: 1, creature: 1, hp: 2, bite: 1 },                        // a shardcrab: it shoots ice shards along its row
 	shard: { w: 8, h: 3, mass: 1, fragile: 1, dmg: 1, flies: 1 },                               // an ice shard: straight and fast
-	tortoise: { w: 16, h: 11, mass: 12, creature: 1, hp: 4, bite: 1, tough: 1 },                // a glacier tortoise: the floor it walks freezes                                              // what a brute throws: it bursts, and chills what it hits
+	tortoise: { w: 16, h: 11, mass: 12, creature: 1, hp: 4, bite: 1, tough: 1 },
+	// (the Crystal Mines, rules 25, mines.js)
+	cart: { w: 16, h: 10, mass: 20 },   // a mine cart on its rail: Door gets you in, left and right roll it                // a glacier tortoise: the floor it walks freezes                                              // what a brute throws: it bursts, and chills what it hits
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 

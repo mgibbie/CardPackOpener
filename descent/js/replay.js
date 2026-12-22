@@ -28,7 +28,8 @@ import { Tape } from '../../site/plat/tape.js';
 // Rules 22 (the Frost Deeps' first four creatures) changed no byte.
 // Rules 23 (the Frost Deeps' second four creatures) changed no byte.
 // Rules 24 (the Crystal Mines' lasers, mirrors and cave-ins) changed no byte.
-export const REPLAY_FORMAT = 24;
+// Rules 25 (the Crystal Mines' carts and digging) changed no byte.
+export const REPLAY_FORMAT = 25;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
