@@ -3027,7 +3027,7 @@ async function descentView() {
     ['2', h('span', null, b(E.AREAS.cisterns.name), ' or ', b(E.AREAS.forge.name)), String(E.AREAS.cisterns.levels), 'The cyan door: water, currents, eels, graspers. The orange door: magma, flame vents, presses.'],
     ['3', b(E.AREAS.vaults.name), String(E.AREAS.vaults.levels), 'Falling slabs, rolling stones and suits of armour. Always a key and its lockbox.'],
     ['4', b(E.BOSS_NAME), '1', 'Nothing but a bomb hurts it, and only while it hangs open after charging into a wall. When it falls its hall opens 2 ways: out (the run is won) or deeper.'],
-    ...E.ACT2(E.RULES_REV).map((k, i) => [String(5 + i), b(E.AREAS[k].name), String(E.AREAS[k].levels), 'Act 2, through the way deeper. Glowing caps light it; shelves of fungus to stand on, threads of mould, damp hollows.']),
+    ...E.ACT2(E.RULES_REV).map((k, i) => [String(5 + i), b(E.AREAS[k].name), String(E.AREAS[k].levels), 'Act 2, through the way deeper. Glowing caps light it; shelves of fungus to stand on, damp hollows. Bounce caps in the floors spring you high (hold Jump: higher; hold Down: stand). Puffballs burst into spores that put you, or anything, to sleep.']),
   ];
   const starRows = [
     ['Each level cleared', String(E.STARS.LEVEL)],

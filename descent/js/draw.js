@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, EMPTY, CAP, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -287,6 +287,15 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
 		if (v === 0 && !pal.plain) { overhang(ctx, g, tx, ty, x, y, t, u, pal); continue; }   // (an open tile: only what reaches into it)
+		if (v === CAP) {   // (the Hollows, rules 16) a bounce cap: a springy dome of a mushroom, spotted, set in the floor
+			const D = DECOR.hollows;
+			ctx.fillStyle = D.stem; ctx.fillRect(x + 4 * u, y + 7 * u, 8 * u, t - 7 * u);
+			ctx.fillStyle = D.capDark; poly(ctx, [x - u, y + 8 * u, x + 2 * u, y + 2 * u, x + 8 * u, y, x + t - 2 * u, y + 2 * u, x + t + u, y + 8 * u]);
+			ctx.fillStyle = D.cap; poly(ctx, [x + u, y + 6 * u, x + 3 * u, y + 2.5 * u, x + 8 * u, y + 1.2 * u, x + 12 * u, y + 3 * u, x + 10 * u, y + 5 * u]);
+			ctx.fillStyle = D.capLit; for (const [px, py] of [[4, 4], [9, 2.5], [12, 5]]) ctx.fillRect(x + px * u, y + py * u, 1.5 * u, 1.2 * u);
+			ctx.fillStyle = D.glow; ctx.fillRect(x, y + 8 * u, t, 0.8 * u);   // (its gills, lit: it is not rock)
+			continue;
+		}
 		if (v === SPIKES) {   // danger is the sharpest, brightest thing on the screen
 			for (let i = 0; i < 4; i++) { const sx = x + i * 4 * u, tall = (hash(tx, ty, i) % 3 + 9) * u; ctx.fillStyle = PAL.spikeDark; poly(ctx, [sx, y + t, sx + 2 * u, y + t - tall, sx + 4 * u, y + t]); ctx.fillStyle = PAL.spike; poly(ctx, [sx + u, y + t, sx + 2 * u, y + t - tall, sx + 2.6 * u, y + t]); }
 			continue;
@@ -496,6 +505,10 @@ export function makeRenderer(canvas) {
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
+			if (s.spores) for (const c of s.spores) if (c.l === s.layer) {   // (rules 16) a cloud of spores: soft blobs that drift and thin away
+				const cx = c.x / 256 * k - camX, cy = c.y / 256 * k - camY, fade = Math.min(1, c.t / 40);
+				for (let i = 0; i < 9; i++) { const ang = i * 0.7 + time / 900, r = (6 + (i % 3) * 6) * k, bx = cx + Math.cos(ang) * r, by = cy + Math.sin(ang * 1.3) * r * 0.6; ctx.fillStyle = 'rgba(200,222,140,' + (0.16 * fade) + ')'; ctx.beginPath(); ctx.arc(bx, by, (8 + (i % 4) * 2) * k, 0, Math.PI * 2); ctx.fill(); }
+			}
 			motes(ctx, s, k, time, false);   // (what the light shows in the air: dust, drips; the shade darkens them away from it)
 			// ---- light: the lantern, the doors' glow; everything else falls to near-black
 			const lx0 = Math.floor(s.cam.x / T) - 2, ly0 = Math.floor(s.cam.y / T) - 2;
@@ -900,6 +913,11 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = '#5f3fa8'; poly(ctx, [X(w / 2), Y(-2 + bob), X(w), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 1 + bob), X(0), Y(h / 2 - 1 + bob)]);
 		ctx.fillStyle = '#b48cff'; poly(ctx, [X(w / 2), Y(0 + bob), X(w - 2), Y(h / 2 - 1 + bob), X(w / 2), Y(h - 3 + bob), X(2), Y(h / 2 - 1 + bob)]);
 		ctx.fillStyle = '#ffffff'; ctx.fillRect(X(w / 2 - 0.6), Y(h / 2 - 2 + bob), u * 1.2, u * 1.2);
+	} else if (th.k === 'puff') {   // (rules 16) a puffball: a pale round of fungus, freckled, that breathes a little
+		const br = Math.sin(time / 500 + th.id) * 0.5;
+		ctx.fillStyle = '#b8a27a'; poly(ctx, [X(1), Y(h), X(0), Y(4 - br), X(2), Y(1 - br), X(5), Y(0 - br), X(8), Y(1 - br), X(w), Y(4 - br), X(w - 1), Y(h)]);
+		ctx.fillStyle = '#e8dcb8'; poly(ctx, [X(1.5), Y(4 - br), X(3), Y(1.5 - br), X(6), Y(1 - br), X(4), Y(4 - br)]);
+		ctx.fillStyle = '#8a7350'; for (const [px, py] of [[3, 5], [6, 3], [7, 6]]) ctx.fillRect(X(px), Y(py - br), u, u);
 	} else if (th.k === 'wisp') {
 		const pulse = 0.55 + 0.25 * Math.sin(time / 160 + th.id), away = th.cool > 0;
 		for (let i = 3; i >= 1; i--) { const sway = Math.sin(time / 130 + th.id + i) * 1.5; ctx.globalAlpha = (away ? 0.12 : 0.28) / i; ctx.fillStyle = '#b48cff'; const r = 3 - i * 0.6; poly(ctx, [X(w / 2 - th.face * i * 2.2 + sway - r), Y(h / 2 + i * 1.6), X(w / 2 - th.face * i * 2.2 + sway), Y(h / 2 + i * 1.6 - r), X(w / 2 - th.face * i * 2.2 + sway + r), Y(h / 2 + i * 1.6), X(w / 2 - th.face * i * 2.2 + sway), Y(h / 2 + i * 1.6 + r)]); }   // (stage B: a trail of fading puffs)
@@ -1102,6 +1120,15 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / (e.k === 'gulp' ? 20 : 10);
 		ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - a)) + ')'; ctx.lineWidth = Math.max(1, k);
 		ctx.beginPath(); for (let i = 0; i < 5; i++) { const ang = -Math.PI * (0.15 + i * 0.175), r0 = (3 + a * 5) * k, r1 = (6 + a * 9) * k; ctx.moveTo(x + Math.cos(ang) * r0, y + Math.sin(ang) * r0); ctx.lineTo(x + Math.cos(ang) * r1, y + Math.sin(ang) * r1); } ctx.stroke();
+	} else if (e.k === 'spores') {   // (rules 16) a puffball bursts: a puff of spores flung out
+		const a = 1 - e.t / 24;
+		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
+		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'zzz') {   // asleep in the spores: Zs drifting up
+		const age = 150 - e.t;
+		ctx.fillStyle = '#e8f4ff';
+		for (let i = 0; i < 3; i++) { const t0 = (age + i * 20) % 60, zx = x + (8 + i * 3 + Math.sin(t0 / 9) * 2) * k, zy = y - (4 + t0 * 0.35) * k, z = (2 + i) * k * 0.8; ctx.globalAlpha = Math.max(0, 1 - t0 / 60); ctx.fillRect(zx, zy, z * 2, z * 0.5); ctx.fillRect(zx + z * 1.5, zy, z * 0.5, z * 0.5 + z); ctx.fillRect(zx, zy + z * 1.5, z * 2, z * 0.5); }
+		ctx.globalAlpha = 1;
 	} else if (e.k === 'shards') {
 		const a = 1 - e.t / 18;
 		ctx.fillStyle = 'rgba(224,160,112,' + (1 - a) + ')';

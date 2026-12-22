@@ -26,7 +26,7 @@ function through(s, door = s.lvl.exit) { s.things = []; s.traps = []; Object.ass
 {
 	const s = beaten(11);
 	const out = s.lvl.exit, deep = s.lvl.exit2;
-	A(s.rev === 15 && s.boss.dead === 1 && out.x === s.boss.way.x && deep && deep.to === 'deeper' && deep.y === out.y && Math.abs(deep.x - out.x) >= 4, 'the Gearmaw falls: its hall opens the way out, and beside it a way deeper', [out, deep]);
+	A(s.rev >= 15 && s.boss.dead === 1 && out.x === s.boss.way.x && deep && deep.to === 'deeper' && deep.y === out.y && Math.abs(deep.x - out.x) >= 4, 'the Gearmaw falls: its hall opens the way out, and beside it a way deeper', [out, deep]);
 	Object.assign(s.p, MV.makePlayer(deep.x, deep.y), { mode: 'ground' }); run(s, '', 2);
 	A(J(E.doorAt(s)) === J({ kind: 'exit', to: 'deeper' }), 'standing at it, the door says it goes deeper');
 	Object.assign(s.p, MV.makePlayer(out.x, out.y), { mode: 'ground' }); run(s, '', 2);

@@ -37,6 +37,7 @@ import { findMachines, stepForge } from './forge.js';
 import { SE, placeIdol, stepSecret, hasRestoredIdol } from './secret.js';
 import { ST, placeStones, stepStones } from './stones.js';
 import { CU, findCurrents, stepCurrents } from './currents.js';
+import { HOLLOW_REV, stepSpores } from './hollows.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -47,7 +48,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 15;
+export const RULES_REV = 16;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -65,12 +66,16 @@ export const VAULT_REV = 14;
  *  hall opens 2 ways when it falls. Its way out ends the run, won, as before; the other goes DEEPER, into act 2 (the Fungal
  *  Hollows first, descent/levels/hollows.js). Going deeper keeps the Gearmaw's stars; act 2's levels add theirs. */
 export const DEEP_REV = 15;
+/** Rules 16 (stage C, the owner's pick: the Fungal Hollows' own mechanics): bounce caps, puffballs and their sleeping
+ *  spores (hollows.js), from the Hollows' rules-16 templates (descent/levels/hollows2.js; rules 15's are kept as they were). */
+export { HOLLOW_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev) => (rev >= DEEP_REV ? ['hollows'] : []);
 const GEN2_AREAS = (rev) => (rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
+	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
@@ -260,6 +265,7 @@ function act(s, held, hit) {
 function world(s) {
 	stepStones(s);
 	stepThings(s, { get jump() { return !!(s.prev & B.bit.jump); } });   // (is the seated adventurer holding Jump: a stomp's bounce)
+	if (s.rev >= HOLLOW_REV) stepSpores(s);   // (the puffballs' clouds)
 	stepTrade(s);
 	stepBonds(s);
 	if (s.lvl.spring && s.t % 4 === 0 && s.drops.x.length < 1200) { const d = s.drops; d.x.push(s.lvl.spring.x * TS + (TS >> 1) + ((s.t >> 2) % 5 - 2) * 2 * SUB); d.y.push(s.lvl.spring.y * TS + 3 * SUB); d.vx.push(0); d.vy.push(0); d.k.push(0); }   // a flooding level's spring
@@ -372,6 +378,7 @@ export function snapshot(s) {
 	};
 	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
 	if (s.act) j.act = s.act;   // (rules 15: in act 2; only then, so older snapshots are as they were)
+	if (s.spores && s.spores.length) j.spores = s.spores.map((c) => ({ ...c }));   // (rules 16: spore clouds, only while there are any)
 	return j;
 }
 /** The adventurer from a save: fields a run saved by an older build lacks take their starting values. */
@@ -398,6 +405,7 @@ export function restore(j) {
 		const first = s.team[0]; s.p = first.p; s.cam = first.cam; s.hist = first.hist;
 	}
 	if (j.act) s.act = j.act;
+	if (j.spores) s.spores = j.spores.map((c) => ({ ...c }));
 	recount(s);
 	return s;
 }
