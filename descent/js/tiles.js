@@ -16,13 +16,16 @@ export const CRUMBLE = 10;      // a ledge that shakes for 0.4 s when stood on, 
 export const GOLD = 11;         // rock with a vein of gold in it: a bomb breaks the gold out
 export const VENT = 12;         // a flame vent (the Ember Forge): solid; fire comes out of its top, on and off (forge.js)
 export const PRESS = 13;        // a press (the Ember Forge): solid, in a roof; it slams down to the floor, on and off
+export const LASER = 17;        // a laser emitter in a rock wall (the Crystal Mines, rules 24): solid; it fires a beam on a clock (mines.js)
+export const MIRROR_UP = 18;    // a crystal mirror '/' (rules 24): you walk through it; it turns a beam 90 degrees; a bomb breaks it
+export const MIRROR_DN = 19;    // a crystal mirror '\'
 export const ICE = 16;          // ice (the Frost Deeps, rules 21): solid floor that slides (move.js); a bomb breaks it, a lid over water breaks under a hard landing (frost.js)
 export const CAP = 15;          // a bounce cap (the Fungal Hollows, rules 16): solid; landing on it springs you up (move.js)
 export const SLAB = 14;         // a slab (the Vaults): solid, in a roof; it shakes when a body passes under it, then falls (traps.js)
 
-export const isSolid = (v) => v === ROCK || v === BORDER || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === GOLD || v === VENT || v === PRESS || v === SLAB || v === CAP || v === ICE;
+export const isSolid = (v) => v === ROCK || v === BORDER || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === GOLD || v === VENT || v === PRESS || v === SLAB || v === CAP || v === ICE || v === LASER;
 /** A bomb breaks it. */
-export const isBreakable = (v) => v === ROCK || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === SPIKES || v === GOLD || v === VENT || v === PRESS || v === SLAB || v === CAP || v === ICE;
+export const isBreakable = (v) => v === ROCK || v === ARROW_L || v === ARROW_R || v === CRUMBLE || v === SPIKES || v === GOLD || v === VENT || v === PRESS || v === SLAB || v === CAP || v === ICE || v === LASER || v === MIRROR_UP || v === MIRROR_DN;
 export const isClimb = (v) => v === LADDER || v === VINE || v === ROPE;
 export const isBurnable = (v) => v === LADDER || v === VINE || v === PLATFORM || v === ROPE;
 /** Hangs from the tile above it: gone when that is gone. */

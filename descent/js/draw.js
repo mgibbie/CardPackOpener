@@ -9,12 +9,13 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, EMPTY, CAP, ICE, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, EMPTY, CAP, ICE, LASER, MIRROR_UP, MIRROR_DN, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
 import { KINDS, P } from './things.js';
 import { VIEW_W, VIEW_H, DOOR_TICKS, place, areaName, whereIs } from './engine.js';
+import { beamOf as beamOfDraw } from './mines.js';
 
 // each area: its stone, the lit edge, and its one accent (the plan: moss green, cold cyan)
 const AREA_LOOK = {
@@ -312,6 +313,17 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
 		if (v === 0 && !pal.plain) { overhang(ctx, g, tx, ty, x, y, t, u, pal); continue; }   // (an open tile: only what reaches into it)
+		if (v === LASER) {   // (the Mines, rules 24) a laser emitter: an iron housing in the rock, its red lens to the open side
+			ctx.fillStyle = '#3a3d44'; ctx.fillRect(x, y, t, t); ctx.fillStyle = '#5a5f68'; ctx.fillRect(x + u, y + u, t - 2 * u, t - 2 * u);
+			const right = !isSolid(g.get(tx + 1, ty)); ctx.fillStyle = '#7a1e22'; ctx.fillRect(right ? x + t - 4 * u : x, y + 5 * u, 4 * u, 6 * u); ctx.fillStyle = '#ff5a4a'; ctx.fillRect(right ? x + t - 3 * u : x + u, y + 6.5 * u, 2 * u, 3 * u);
+			continue;
+		}
+		if (v === MIRROR_UP || v === MIRROR_DN) {   // (rules 24) a crystal mirror standing in the open: a prism, its face on the slant
+			const D = DECOR.crystal, up = v === MIRROR_UP;
+			ctx.fillStyle = D.gemDark; poly(ctx, up ? [x + 2 * u, y + t, x + t, y + 2 * u, x + t, y + t] : [x, y + 2 * u, x + t - 2 * u, y + t, x, y + t]);
+			ctx.fillStyle = D.gemLit; ctx.lineWidth = Math.max(1, 1.2 * u); ctx.strokeStyle = D.gemLit; ctx.beginPath(); if (up) { ctx.moveTo(x + 2 * u, y + t); ctx.lineTo(x + t, y + 2 * u); } else { ctx.moveTo(x, y + 2 * u); ctx.lineTo(x + t - 2 * u, y + t); } ctx.stroke();
+			continue;
+		}
 		if (v === ICE) {   // (the Frost, rules 21) ice: clear and blue, a bright skin, streaks; a lid over water is thin, the water showing through
 			const D = DECOR.frost, lid = !isSolid(g.get(tx, ty + 1));
 			ctx.fillStyle = lid ? 'rgba(127,178,208,0.75)' : D.iceDark; ctx.fillRect(x, y, t, lid ? 7 * u : t);
@@ -551,6 +563,16 @@ export function makeRenderer(canvas) {
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
+			if (s.mines && s.layer === 0) for (const L of s.mines.lasers) {   // (rules 24) a laser's beam: a flicker of warning, then the beam, mirror to mirror
+				const b = beamOfDraw(s, L); if (!b || !b.tiles.length) continue;
+				const pts = [[L.x, L.y], ...b.tiles.map((q) => [q.x, q.y])];
+				ctx.lineCap = 'round';
+				for (const [col, wd] of b.state === 'on' ? [['rgba(255,90,74,0.35)', 5], ['#ff5a4a', 2], ['#fff0e8', 0.8]] : [['rgba(255,90,74,' + (Math.floor(time / 60) % 2 ? 0.55 : 0.15) + ')', 0.8]]) {
+					ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, wd * k); ctx.beginPath();
+					pts.forEach(([px, py], i) => { const sx = (px * T + 8) * k - camX, sy = (py * T + 8) * k - camY; if (i) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
+					ctx.stroke();
+				}
+			}
 			if (s.spores) for (const c of s.spores) if (c.l === s.layer) {   // (rules 16) a cloud of spores: soft blobs that drift and thin away
 				const cx = c.x / 256 * k - camX, cy = c.y / 256 * k - camY, fade = Math.min(1, c.t / 40);
 				for (let i = 0; i < 9; i++) { const ang = i * 0.7 + time / 900, r = (6 + (i % 3) * 6) * k, bx = cx + Math.cos(ang) * r, by = cy + Math.sin(ang * 1.3) * r * 0.6; ctx.fillStyle = 'rgba(200,222,140,' + (0.16 * fade) + ')'; ctx.beginPath(); ctx.arc(bx, by, (8 + (i % 4) * 2) * k, 0, Math.PI * 2); ctx.fill(); }
@@ -564,6 +586,7 @@ export function makeRenderer(canvas) {
 			for (const d of s.lvl.doors) src.push({ x: d.x, y: d.y, level: 140, c: GLOW.door });
 			for (const fr of s.fires) if (fr.l === s.layer) src.push({ x: fr.x, y: fr.y, level: 215, c: GLOW.fire });
 			if (s.layer === 0 && s.lvl.machines) for (const v of s.lvl.machines.vents) if (ventPhase(s, v) === 'on') src.push({ x: v.x, y: v.y - 1, level: 220, c: GLOW.fire });
+			if (s.mines && s.layer === 0) for (const L of s.mines.lasers) { const b = beamOfDraw(s, L); if (b && b.state === 'on') for (let i = 0; i < b.tiles.length; i += 3) src.push({ x: b.tiles[i].x, y: b.tiles[i].y, level: 160, c: GLOW.fire }); }   // (a beam lights the mines)
 			if (s.layer === 0 && s.lvl.exit2) src.push({ x: s.lvl.exit2.x, y: s.lvl.exit2.y, level: 170, c: s.lvl.exit2.to === 'deeper' ? GLOW.spore : GLOW.fire });
 			if (s.lvl.area === 'hollows') {   // (the Hollows: the glowing caps light the cave around them)
 				const tx0 = Math.max(0, Math.floor(s.cam.x / T) - 2), ty0 = Math.max(0, Math.floor(s.cam.y / T) - 2), tx1 = Math.min(s.lvl.w - 1, tx0 + Math.ceil(VIEW_W / T) + 4), ty1 = Math.min(s.lvl.h - 1, ty0 + Math.ceil(VIEW_H / T) + 4);
@@ -1299,6 +1322,10 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'rumble') {   // (rules 24) a weak roof about to go: dust sifting down, a crack running
+		const a = 1 - e.t / 40; ctx.fillStyle = 'rgba(180,170,190,' + (0.7 * (1 - a * 0.5)) + ')';
+		for (let i = 0; i < 10; i++) { const dx = ((i * 37 + e.t * 3) % 48 - 24) * k, dy = ((e.t * 2 + i * 13) % 40) * k * 0.5; ctx.fillRect(x + dx, y + dy, k, k); }
+		ctx.strokeStyle = 'rgba(20,16,24,0.8)'; ctx.lineWidth = Math.max(1, k); ctx.beginPath(); ctx.moveTo(x - 20 * k * a, y - k); ctx.lineTo(x, y + k); ctx.lineTo(x + 20 * k * a, y - k); ctx.stroke();
 	} else if (e.k === 'snowburst') {   // (rules 22) a puff of snow: a lurker bursting up, a snowball bursting
 		const a = 1 - e.t / 20; ctx.fillStyle = 'rgba(242,251,255,' + (0.9 * (1 - a)) + ')';
 		for (let i = 0; i < 9; i++) { const ang = Math.PI + i * Math.PI / 8, r = (2 + a * 14) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.8, 2 * k, 2 * k); }
