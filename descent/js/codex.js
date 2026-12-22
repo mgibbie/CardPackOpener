@@ -54,6 +54,14 @@ export const ENTRIES = Object.freeze([
 	[C, 'worm', 'Tunnel worm', 'Hidden in a wall beside a floor. Come within three tiles along that floor and it lunges out of the rock, then draws back.'],
 	[C, 'ram', 'Quartz ram', 'With you on its row it paws the ground, then charges. A charge into a wall leaves it dazed.'],
 	[C, 'slime', 'Geode slime', 'It hops at you. Kill it and it splits into two small ones.'],
+	[C, 'cogling', 'Cogling', 'A little wind-up walker of the Clockwork Depths. It potters along its floor; with you on its row and near, it runs at you.'],
+	[C, 'hopper', 'Spring hopper', 'A body on a coiled spring. It bounds at you, high and far.'],
+	[C, 'turret', 'Brass turret', 'Bolted to its floor. It turns to you and fires a bolt along its row, hard enough to knock you flat. Three hits, one a stomp; its touch does no harm.'],
+	[C, 'roller', 'Roller', 'A wheel with a will. It rolls its floor fast, and faster still toward you. Jump it.'],
+	[C, 'sentry', 'Sentry', 'An armoured automaton with a shield: the sword glances off its front. Strike it from behind, stomp it, or bomb it. Its blow knocks you flat.'],
+	[C, 'drone', 'Copper drone', 'It flies above you, keeping its height, and drops sparks that burn. One hit brings it down.'],
+	[C, 'boiler', 'Boiler imp', 'It waddles at you, and close by it hisses, shakes, then bursts in a scald of steam: a heart and a knock. Kill it while it hisses and it does not.'],
+	[C, 'magnet', 'Magnet bot', 'With you on its row it draws you in toward it, a step at a time, and bites when you arrive. Leave its row to slip it.'],
 
 	[I, 'rock', 'Rock', 'Thrown, it stuns and hurts. Thrown past an arrow trap, it spends the arrow.'],
 	[I, 'pot', 'Pot', 'Breaks when thrown or dropped. Some hold gold; some hold something alive.'],
@@ -125,7 +133,7 @@ export const ENTRIES = Object.freeze([
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
 const TILE_ID = { [BELT_L]: 'belt', [BELT_R]: 'belt', [GATE]: 'gate', [GATE_OPEN]: 'gate', [LASER]: 'laser', [MIRROR_UP]: 'mirror', [MIRROR_DN]: 'mirror', [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle', rimewing: 'rimewing', seal: 'skateseal', lurker: 'lurker', brute: 'brute', wraith: 'wraith', spinner: 'spinner', crab: 'crab', tortoise: 'tortoise', cart: 'cart', mole: 'mole', golem: 'golem', sapper: 'sapper', glint: 'glint', miner: 'miner', worm: 'worm', ram: 'ram', slime: 'slime', slimelet: 'slime', cogling: 'cogling', hopper: 'hopper', turret: 'turret', roller: 'roller', sentry: 'sentry', drone: 'drone', boiler: 'boiler', magnet: 'magnet' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */
