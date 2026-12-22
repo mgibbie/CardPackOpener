@@ -42,6 +42,7 @@ import VAULTS from '../levels/vaults.js';
 import HOLLOWS from '../levels/hollows.js';
 import HOLLOWS2 from '../levels/hollows2.js';
 import HOLLOWS3 from '../levels/hollows3.js';
+import HOLLOWS4 from '../levels/hollows4.js';
 import ARCHIVE from '../levels/archive.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
@@ -77,7 +78,7 @@ const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, g
 
 /** Each area's template set: the generic file under its own. */
 /** Each area's files, laid over generic.js in turn (the Hidden Archive is the Vaults' rooms under its own rules). */
-const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS], hollows2: [HOLLOWS2], hollows3: [HOLLOWS3] };
+const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS], hollows2: [HOLLOWS2], hollows3: [HOLLOWS3], hollows4: [HOLLOWS4] };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {
@@ -460,7 +461,7 @@ function build(seed, level, attempt, area, opts) {
 		for (const c of cells) {   // what lies about, and what lives there (no creature near the entrance)
 			for (const name of ['pot', 'rock', 'skull', 'gold', 'puff']) if (roll(name, chance(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0, ...(name === 'gold' ? { more: { val: prng.chance(1, 6) ? 800 : 200 } } : {}) }); break; }
 			if (!free(c) || near(c, entrance, 10)) continue;
-			for (const name of ['rat', 'maw', 'ember', 'sporeling', 'slug', 'spitter']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }   // (ember: the Forge's living coals)
+			for (const name of ['rat', 'maw', 'ember', 'sporeling', 'slug', 'spitter', 'shambler', 'beetle', 'toad']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }   // (ember: the Forge's living coals)
 		}
 		const roofs = [];   // under roofs with room below: gloomwings roosting, threadlings on their threads
 		for (let y = 2; y < H - 5; y++) for (let x = 3; x < W - 3; x++) {
@@ -470,6 +471,7 @@ function build(seed, level, attempt, area, opts) {
 			if (roll('wing', creature('wing'))) things.push({ k: 'wing', x: c.x, y: c.y, hang: 0, roof: 1 });
 			else if (roll('spider', creature('spider'))) things.push({ k: 'spider', x: c.x, y: c.y + 1, hang: 0, roof: 2 });
 			else if (roll('moth', creature('moth'))) things.push({ k: 'moth', x: c.x, y: c.y + 1, hang: 0 });   // (the Hollows' glowmoths, hollows3.js)
+			else if (roll('mycelid', creature('mycelid'))) things.push({ k: 'mycelid', x: c.x, y: c.y, hang: 0 });   // (hanging from the roof, hollows4.js)
 		}
 		const hung = chance('hung_pot');
 		if (hung) for (let y = 2; y < H - 3; y++) for (let x = 2; x < W - 2; x++) {

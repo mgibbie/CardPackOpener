@@ -91,6 +91,11 @@ export const KINDS = Object.freeze({
 	slug: { w: 14, h: 7, mass: 3, pick: 1, creature: 1, burns: 1, hp: 3 },                                      // a mould slug: harmless, slow; it leaves creeping mould
 	spitter: { w: 12, h: 12, mass: 9, creature: 1, hp: 2, fungus: 1 },                                           // a puff spitter: rooted; it spits spore balls at you
 	sporeball: { w: 6, h: 6, mass: 1, fragile: 1 },                                                              // what it spits: it bursts where it lands or touches you
+	// (the Hollows' creatures, the second four, rules 19)
+	shambler: { w: 14, h: 18, mass: 10, creature: 1, hp: 4, bite: 2, tough: 1, fungus: 1 },   // a shroom shambler: slow, tough; every hit on it puffs spores
+	mycelid: { w: 10, h: 10, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, fungus: 1 },     // it hangs from a roof and drops on you; its touch tangles
+	beetle: { w: 12, h: 9, mass: 5, creature: 1, hp: 2, bite: 2, tough: 1 },                 // a hollow beetle: it curls up and rolls at you
+	toad: { w: 12, h: 10, mass: 3, pick: 1, creature: 1, burns: 1, hp: 2, bite: 1 },           // a cap toad: it leaps at you, higher off a bounce cap
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 

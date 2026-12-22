@@ -22,7 +22,8 @@ import { Tape } from '../../site/plat/tape.js';
 // Rules 16 (the Fungal Hollows' bounce caps, puffballs and spores) changed no byte.
 // Rules 17 (the Hollows' creeping mould) changed no byte.
 // Rules 18 (the Hollows' first four creatures) changed no byte.
-export const REPLAY_FORMAT = 18;
+// Rules 19 (the Hollows' second four creatures) changed no byte.
+export const REPLAY_FORMAT = 19;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;

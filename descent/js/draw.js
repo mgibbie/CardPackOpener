@@ -945,6 +945,40 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#8a7350'; poly(ctx, [X(cx - 6 - swell), Y(8), X(cx - 5 - swell), Y(2), X(cx), Y(-swell), X(cx + 5 + swell), Y(2), X(cx + 6 + swell), Y(8)]);
 		ctx.fillStyle = th.dead ? PAL.stone : '#b8a27a'; poly(ctx, [X(cx - 4), Y(6), X(cx - 3), Y(2.5), X(cx + 1), Y(1.5), X(cx - 1), Y(5)]);
 		if (!th.dead) { ctx.fillStyle = '#3b2a1e'; ctx.fillRect(X(cx + 3 * f) - u, Y(3.5), 2.2 * u, 2.2 * u); ctx.fillStyle = D.glow; ctx.fillRect(X(cx + 3 * f) - u / 2, Y(4), u, u); }
+	} else if (th.k === 'shambler') {   // (rules 19) a shroom shambler: a hulking stalk under a broad cap, arms of root, a slow sway
+		const f = th.face, cx = w / 2, D = DECOR.hollows, sway = th.dead ? 0 : Math.sin(time / 300 + th.id) * 0.8, step = th.dead ? 0 : Math.sin((th.x / 256) / 3) * 1.2;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#cfc2a2'; poly(ctx, [X(cx - 4 + step), Y(h), X(cx - 4), Y(8), X(cx + 4), Y(8), X(cx + 4 - step), Y(h)]);
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : '#8a7350'; ctx.lineWidth = Math.max(1, 1.5 * u); ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(X(cx - 4), Y(10)); ctx.lineTo(X(cx - 7 + sway), Y(15)); ctx.moveTo(X(cx + 4), Y(10)); ctx.lineTo(X(cx + 7 + sway), Y(15)); ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stoneDark : D.capDark; poly(ctx, [X(cx - 8 + sway), Y(9), X(cx - 6 + sway), Y(2), X(cx + sway), Y(-1), X(cx + 6 + sway), Y(2), X(cx + 8 + sway), Y(9)]);
+		ctx.fillStyle = th.dead ? PAL.stone : D.cap; poly(ctx, [X(cx - 6 + sway), Y(7), X(cx - 4 + sway), Y(2.5), X(cx + 1 + sway), Y(1), X(cx - 1 + sway), Y(6)]);
+		if (!th.dead) { ctx.fillStyle = D.capLit; for (const [px, py] of [[-4, 4], [2, 3], [5, 6]]) ctx.fillRect(X(cx + px + sway), Y(py), 1.3 * u, 1.3 * u); ctx.fillStyle = th.stun > 0 ? PAL.spark : D.glow; ctx.fillRect(X(cx + 2 * f), Y(11), 1.2 * u, 1.2 * u); }
+	} else if (th.k === 'mycelid') {   // (rules 19) a mycelid: a knot of pale threads; hanging, a strand to its roof; down, it crawls on them
+		const cx = w / 2, hang = th.st === 0 && !th.dead, wav = Math.sin(time / 200 + th.id);
+		ctx.strokeStyle = th.dead ? PAL.stoneDark : 'rgba(230,235,245,0.85)'; ctx.lineWidth = Math.max(1, 0.7 * u);
+		ctx.beginPath(); if (hang) { ctx.moveTo(X(cx), Y(0)); ctx.lineTo(X(cx), Y(-4)); }
+		for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + wav * 0.3; ctx.moveTo(X(cx), Y(5)); ctx.lineTo(X(cx + Math.cos(a) * 5), Y(5 + Math.sin(a) * (hang ? 5 : 4) + (hang ? 1 : 0))); }
+		ctx.stroke();
+		ctx.fillStyle = th.dead ? PAL.stone : '#e8e4f0'; poly(ctx, [X(cx - 2.5), Y(5), X(cx), Y(2.5), X(cx + 2.5), Y(5), X(cx), Y(7.5)]);
+		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : DECOR.hollows.glow; ctx.fillRect(X(cx - 0.6), Y(4.4), 1.2 * u, 1.2 * u); }
+	} else if (th.k === 'beetle') {   // (rules 19) a hollow beetle: a domed shell on six legs; curling, then a rolling ball with spinning ridges
+		const f = th.face, cx = w / 2, ball = th.st >= 1 && !th.dead, dazed = th.cool > 0 && !th.dead;
+		if (ball) {
+			const spin = th.st === 2 ? (th.x / 256) / 3 * f : 0, r = 4.5;
+			ctx.fillStyle = '#3e3550'; poly(ctx, Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return [X(cx + Math.cos(a) * r), Y(h - r + Math.sin(a) * r)]; }).flat());
+			ctx.strokeStyle = '#8a7fa8'; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = spin + i * Math.PI / 3; ctx.moveTo(X(cx + Math.cos(a) * r), Y(h - r + Math.sin(a) * r)); ctx.lineTo(X(cx - Math.cos(a) * r), Y(h - r - Math.sin(a) * r)); } ctx.stroke();
+		} else {
+			ctx.strokeStyle = th.dead ? PAL.stoneDark : '#2a2433'; ctx.lineWidth = Math.max(1, 0.8 * u); ctx.beginPath(); for (let i = 0; i < 3; i++) { const lx = cx - 4 + i * 4, k2 = th.dead ? 0 : Math.sin((th.x / 256) / 1.5 + i) * 1.2; ctx.moveTo(X(lx), Y(h - 2)); ctx.lineTo(X(lx + k2), Y(h)); } ctx.stroke();
+			ctx.fillStyle = th.dead ? PAL.stoneDark : '#3e3550'; poly(ctx, [X(cx - 6), Y(h - 1.5), X(cx - 5), Y(3), X(cx), Y(1.5), X(cx + 5), Y(3), X(cx + 6), Y(h - 1.5)]);
+			ctx.fillStyle = th.dead ? PAL.stone : '#8a7fa8'; poly(ctx, [X(cx - 4), Y(h - 3), X(cx - 3), Y(3.5), X(cx + 1), Y(2.5), X(cx - 1), Y(h - 3)]);
+			if (!th.dead) { ctx.fillStyle = th.stun > 0 || dazed ? PAL.spark : PAL.danger; ctx.fillRect(X(cx + 5 * f) - u / 2, Y(4), u, u); }
+		}
+	} else if (th.k === 'toad') {   // (rules 19) a cap toad: a squat, warty, cap-spotted frog; stretched long in a leap
+		const f = th.face, cx = w / 2, air = th.vy !== 0 && !th.dead, D = DECOR.hollows, sq = air ? 1.25 : 1;
+		ctx.fillStyle = th.dead ? PAL.stoneDark : '#4f7a5a'; poly(ctx, [X(cx - 6), Y(h), X(cx - 6), Y(h - 5 * sq), X(cx - 2), Y(h - 8 * sq), X(cx + 4 * f), Y(h - 7 * sq), X(cx + 6), Y(h - 3), X(cx + 6), Y(h)]);
+		ctx.fillStyle = th.dead ? PAL.stone : D.cap; for (const [px, py] of [[-3, 6], [0, 7.5], [2, 5]]) ctx.fillRect(X(cx + px), Y(h - py * sq), 1.4 * u, 1.2 * u);
+		if (air) { ctx.strokeStyle = '#4f7a5a'; ctx.lineWidth = Math.max(1, u); ctx.beginPath(); ctx.moveTo(X(cx - 4 * f), Y(h - 1)); ctx.lineTo(X(cx - 8 * f), Y(h + 2)); ctx.stroke(); }
+		if (!th.dead) { ctx.fillStyle = '#f0e8a0'; ctx.fillRect(X(cx + 3 * f) - u / 2, Y(h - 7.5 * sq), 1.4 * u, 1.4 * u); ctx.fillStyle = th.stun > 0 ? PAL.spark : '#1a1420'; ctx.fillRect(X(cx + 3.4 * f) - u / 3, Y(h - 7.2 * sq), 0.7 * u, 0.7 * u); }
 	} else if (th.k === 'sporeball') {   // what it spits: a pale ball trailing dust
 		ctx.fillStyle = '#d6e696'; poly(ctx, [X(3), Y(0), X(6), Y(3), X(3), Y(6), X(0), Y(3)]);
 		ctx.fillStyle = 'rgba(214,230,150,0.5)'; ctx.fillRect(X(3 - Math.sign(th.vx || 1) * 4), Y(2), 2 * u, 2 * u);
@@ -1159,6 +1193,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'tangle') {   // (rules 19) a mycelid's threads, wound about you while you are held
+		ctx.strokeStyle = 'rgba(230,235,245,' + Math.min(0.8, e.t / 20) + ')'; ctx.lineWidth = Math.max(1, 0.7 * k); ctx.beginPath();
+		for (let i = 0; i < 5; i++) { const yy = y + (3 + i * 4) * k; ctx.moveTo(x - 2 * k, yy); ctx.lineTo(x + 12 * k, yy + 2 * k); } ctx.stroke();
 	} else if (e.k === 'spit') {   // (rules 18) a puff spitter spits: a ring of dust at its mouth
 		const a = 1 - e.t / 10; ctx.strokeStyle = 'rgba(214,230,150,' + (0.8 * (1 - a)) + ')'; ctx.lineWidth = Math.max(1, k); ctx.beginPath(); ctx.arc(x, y + 3 * k, (3 + a * 6) * k, 0, Math.PI * 2); ctx.stroke();
 	} else if (e.k === 'zzz') {   // asleep in the spores: Zs drifting up
