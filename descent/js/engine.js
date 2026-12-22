@@ -42,7 +42,7 @@ import { FAUNA_REV, FAUNA2_REV, stepFauna, stepFauna2 } from './fauna.js';
 import { FROST_REV, frostify, stepIcicles, afterMove, hooks as frostHooks } from './frost.js';
 import { FROSTFAUNA_REV, FROSTFAUNA2_REV, placeFrostFauna, placeFrostFauna2, stepFrostFauna, stepFrostFauna2 } from './frostfauna.js';
 frostHooks.fauna = placeFrostFauna; frostHooks.fauna2 = placeFrostFauna2;
-import { MINES_REV, minify, stepMines } from './mines.js';
+import { MINES_REV, MINES2_REV, minify, railify, stepMines, cartPre, cartPost, dig } from './mines.js';
 
 wills.gearmaw = thinkBoss;
 
@@ -53,7 +53,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 24;
+export const RULES_REV = 25;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -98,6 +98,8 @@ export { FROSTFAUNA2_REV };
 /** Rules 24 (stage C, the owner's pick): the Crystal Mines' lasers, crystal mirrors and cave-ins (mines.js), laid on as the
  *  level is built: rules 23's levels are as they were. */
 export { MINES_REV };
+/** Rules 25 (stage C): the Crystal Mines' carts on their rails and digging gems from the veins (mines.js part 2). */
+export { MINES2_REV };
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev, branch2 = '') => (rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
 const GEN2_AREAS = (rev) => (rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -107,7 +109,7 @@ function makeLevel(s, level) {
 	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA2_REV ? 'hollows4' : s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
 	// (the branch's two areas share their level numbers: each its own seed, or both ways down would be the same cave)
 	const seed = here.area === 'frost' ? (s.seed ^ 0x5f3d1) >>> 0 : here.area === 'crystal' ? (s.seed ^ 0xc4a7b) >>> 0 : s.seed;
-	if (here.area === 'crystal' && s.rev >= MINES_REV) return minify(makeLevel2(seed, level, 'crystal', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level);   // (rules 24: the mines' lasers and weak roofs)
+	if (here.area === 'crystal' && s.rev >= MINES_REV) { const lv = minify(makeLevel2(seed, level, 'crystal', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level); return s.rev >= MINES2_REV ? railify(lv, seed, level) : lv; }   // (rules 24: the mines' lasers and weak roofs)
 	if (here.area === 'frost' && s.rev >= FROST_REV) return frostify(makeLevel2(seed, level, 'frost', { areaLevel: here.n, areaLevels: here.of, rev: 13 }), seed, level, s.rev);   // (rules 21: the ice laid on)
 	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
@@ -187,7 +189,7 @@ function load(s, lv, level) {
 	// what was in your hands, and what you were riding, comes down with you (a companion goes home instead)
 	fresh.forEach((p, i) => {
 		const { carried, ridden } = hands[i];
-		if (ridden && !ridden.gone && !ridden.dead) { const th = addThing(s, 'strider', p.x, p.y + M.H, 0, { hp: ridden.hp, held: 2 }); p.mount = th.id; }
+		if (ridden && !ridden.gone && !ridden.dead && ridden.k !== 'cart') { const th = addThing(s, 'strider', p.x, p.y + M.H, 0, { hp: ridden.hp, held: 2 }); p.mount = th.id; }
 		if (carried && !carried.gone && carried.k !== 'pal') { const th = addThing(s, carried.k, p.x, p.y, 0, { hp: carried.hp, stun: carried.stun, dead: carried.dead, fuse: carried.fuse, fire: carried.fire, held: 1, by: 0, val: carried.val, it: carried.it, price: carried.price, paid: carried.paid, var: carried.var }); p.hold = th.id; }
 	});
 	const carried = s.team ? null : hands[0].carried;
@@ -295,8 +297,11 @@ function act(s, held, hit) {
 		else if (at && at.kind === 'off') dismount(s);
 		else if (at) { s.lock = DOOR_TICKS; s.p.vx = 0; s.p.look = 0; }
 	}
-	const was = { air: s.p.mode === 'air', vy: s.p.vy };
+	const was = { air: s.p.mode === 'air', vy: s.p.vy }, x0 = s.p.x;
+	if (s.rev >= MINES2_REV && s.p.mount && s.lock === 0) cartPre(s, hit, dismount);   // (rules 25: Jump gets you out of a cart)
 	if (s.lock === 0) stepAdventurer(s, held, hit);
+	if (s.rev >= MINES2_REV && s.p.mount && s.lock === 0) cartPost(s, held, x0);   // (in a cart, its rail decides where you go)
+	if (s.rev >= MINES2_REV && s.lvl.area === 'crystal') dig(s);   // (the sword at a gem vein)
 	if (s.rev >= FROST_REV && s.lvl.area === 'frost') afterMove(s, was);   // (rules 21: a hard landing on a lid of ice; the cold)
 	if (s.rev >= MOULD_REV && s.mould) stick(s);   // (on mould: no faster than half a walk)
 	return false;

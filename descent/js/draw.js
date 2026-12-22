@@ -550,19 +550,25 @@ export function makeRenderer(canvas) {
 				ctx.strokeStyle = PAL.exit; ctx.lineWidth = Math.max(1, k); ctx.strokeRect(c.x * t - camX + jx, c.y * t - camY + jy, t, t);
 			}
 			// ---- things (what is carried is drawn over the adventurer), fire, the sword's arc
-			for (const th of s.things) if (th.layer === s.layer && th.held !== 1) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
+			for (const th of s.things) if (th.layer === s.layer && th.held !== 1 && !(th.held === 2 && th.k === 'cart')) drawThing(ctx, th, k, camX, camY, time);   // (the strider you ride is under you)
 			// (a team, team.js: the others on this layer, behind you)
 			if (s.mates) for (const m of s.mates) if (!m.out && m.layer === s.layer) { ctx.globalAlpha = m.p.inv > 0 && Math.floor(time / 70) % 2 ? 0.35 : 1; drawPlayer(ctx, m.p, k, camX, camY, time, m.char, thrownBy(s, m.p)); }
 			ctx.globalAlpha = 1;
 			if (p.inv > 0 && s.phase === 'play' && Math.floor(time / 70) % 2) ctx.globalAlpha = 0.35;   // blinking: just hit
 			drawPlayer(ctx, p, k, camX, camY, time, s.char, thrownBy(s, p));
 			ctx.globalAlpha = 1;
-			for (const th of s.things) if (th.layer === s.layer && th.held === 1) drawThing(ctx, th, k, camX, camY, time);
+			for (const th of s.things) if (th.layer === s.layer && (th.held === 1 || (th.held === 2 && th.k === 'cart'))) drawThing(ctx, th, k, camX, camY, time);   // (a ridden cart over its rider: they sit in it)
 			for (const fr of s.fires) if (fr.l === s.layer) flame(ctx, (fr.x * T + 8) * k - camX, (fr.y * T + 15) * k - camY, k * 1.1, time + fr.x * 97);
 			if (s.layer === 0) for (const tc of s.lvl.torches || []) { ctx.fillStyle = PAL.textDim; ctx.fillRect((tc.x * T + 7) * k - camX, (tc.y * T + 9) * k - camY, 2 * k, 6 * k); flame(ctx, (tc.x * T + 8) * k - camX, (tc.y * T + 10) * k - camY, k * 0.7, time + tc.x * 131); }   // (a dark level's torches: a stick and its flame)
 			TAGS.length = 0;
 			for (const th of s.things) if (th.layer === s.layer && th.k === 'item' && th.shop && !th.paid) TAGS.push({ x: th.x / 256 + 5 - s.cam.x, y: th.y / 256 - 7 - s.cam.y, text: String(th.price), ok: p.gold >= th.price });
 			for (const e of s.fx) if (e.layer === s.layer) drawFx(ctx, e, k, camX, camY);
+			if (s.mines && s.mines.rails && s.layer === 0) for (const r of s.mines.rails) {   // (rules 25) a rail along the floor: sleepers, two iron lines
+				const y0 = (r.y + 1) * T * k - camY, xa = r.x0 * T * k - camX, xb = (r.x1 + 1) * T * k - camX;
+				if (xb < 0 || xa > W || y0 < 0 || y0 > H + T * k) continue;
+				ctx.fillStyle = '#5a3f28'; for (let x = r.x0 * T; x < (r.x1 + 1) * T; x += 5) ctx.fillRect(x * k - camX, y0 - 1.5 * k, 2.5 * k, 1.5 * k);
+				ctx.fillStyle = '#b8bed0'; ctx.fillRect(xa, y0 - 3 * k, xb - xa, 1.2 * k); ctx.fillStyle = '#6b7080'; ctx.fillRect(xa, y0 - 1.8 * k, xb - xa, 0.8 * k);
+			}
 			if (s.mines && s.layer === 0) for (const L of s.mines.lasers) {   // (rules 24) a laser's beam: a flicker of warning, then the beam, mirror to mirror
 				const b = beamOfDraw(s, L); if (!b || !b.tiles.length) continue;
 				const pts = [[L.x, L.y], ...b.tiles.map((q) => [q.x, q.y])];
@@ -1038,6 +1044,12 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stone : '#bcd4e0'; poly(ctx, [X(cx - 3), Y(15), X(cx - 4), Y(8), X(cx + 2 * f), Y(7), X(cx + 3), Y(15)]);
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b5a4a'; poly(ctx, [X(cx - 4), Y(2.5), X(cx - 6), Y(-1.5), X(cx - 2.5), Y(1.5)]); poly(ctx, [X(cx + 4), Y(2.5), X(cx + 6), Y(-1.5), X(cx + 2.5), Y(1.5)]);
 		if (!th.dead) { ctx.fillStyle = th.stun > 0 ? PAL.spark : '#2f8aa8'; ctx.fillRect(X(cx + 1.5 * f) - u / 2, Y(4.5), u * 1.3, u * 1.3); const hx = throwing ? cx + 4 * f : cx + 8 * f, hy = throwing ? 0 : 11; ctx.strokeStyle = '#e8f4fa'; ctx.lineWidth = Math.max(1, 2 * u); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(cx + 6 * f), Y(7)); ctx.lineTo(X(hx), Y(hy)); ctx.stroke(); if (th.cool > FF_SHOW) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(X(hx), Y(hy - 1), 2 * u, 0, Math.PI * 2); ctx.fill(); } }
+	} else if (th.k === 'cart') {   // (rules 25) a mine cart: an iron tub on two wheels that turn as it rolls
+		const roll = (th.x / 256) / 2.5, D = DECOR.crystal;
+		ctx.fillStyle = '#3a3d44'; poly(ctx, [X(0), Y(1), X(w), Y(1), X(w - 1.5), Y(h - 3), X(1.5), Y(h - 3)]);
+		ctx.fillStyle = '#5a5f68'; ctx.fillRect(X(0), Y(1), w * u, 1.2 * u); ctx.fillRect(X(2), Y(4), (w - 4) * u, u);
+		ctx.fillStyle = D.gem; if (!th.held) { ctx.fillRect(X(4), Y(-0.5), 2 * u, 1.5 * u); ctx.fillStyle = D.gem2; ctx.fillRect(X(8), Y(-1), 2 * u, 2 * u); }
+		for (const wx of [3.5, w - 3.5]) { ctx.fillStyle = '#23232b'; ctx.beginPath(); ctx.arc(X(wx), Y(h - 2), 2 * u, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#9aa0b8'; ctx.lineWidth = Math.max(1, 0.6 * u); ctx.beginPath(); ctx.moveTo(X(wx) + Math.cos(roll) * 1.6 * u, Y(h - 2) + Math.sin(roll) * 1.6 * u); ctx.lineTo(X(wx) - Math.cos(roll) * 1.6 * u, Y(h - 2) - Math.sin(roll) * 1.6 * u); ctx.stroke(); }
 	} else if (th.k === 'wraith') {   // (rules 23) an ice wraith: a pale veil, see-through, trailing frost, two cold eyes
 		const cx = w / 2, sway = Math.sin(time / 220 + th.id) * 1.2;
 		ctx.globalAlpha = th.dead ? 0.3 : 0.6 + 0.15 * Math.sin(time / 300 + th.id);
@@ -1322,6 +1334,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'chip') {   // (rules 25) the sword at a gem vein: chips of crystal fly
+		const a = 1 - e.t / 10; ctx.fillStyle = 'rgba(243,220,255,' + (1 - a) + ')';
+		for (let i = 0; i < 6; i++) { const ang = i * 1.05 + e.x % 3, r = (2 + a * 8) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r - a * 3 * k, 1.5 * k, 1.5 * k); }
 	} else if (e.k === 'rumble') {   // (rules 24) a weak roof about to go: dust sifting down, a crack running
 		const a = 1 - e.t / 40; ctx.fillStyle = 'rgba(180,170,190,' + (0.7 * (1 - a * 0.5)) + ')';
 		for (let i = 0; i < 10; i++) { const dx = ((i * 37 + e.t * 3) % 48 - 24) * k, dy = ((e.t * 2 + i * 13) % 40) * k * 0.5; ctx.fillRect(x + dx, y + dy, k, k); }

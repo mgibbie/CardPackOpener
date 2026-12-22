@@ -109,3 +109,80 @@ export function stepMines(s) {
 		}
 	}
 }
+
+// ---------------------------------------------------------------- part 2 (rules 25): MINE CARTS and DIGGING GEMS
+//   CARTS   a rail runs along a long stretch of floor, a cart at one end. Door gets you in; left and right roll it, fast
+//           (700, faster than a run), and it coasts to a stop; it can not leave its rail (it stops at either end). Jump
+//           gets you out (the cart stays). A cart at speed knocks the creatures in its way flying. It does not go down
+//           with you to the next level.
+//   DIGGING the sword chips at a gem vein (tiles.js GOLD) in the mines: 3 blows and it breaks, and a gem falls out.
+import { approach, sign } from '../../site/plat/fixed.js';
+import { GOLD } from './tiles.js';
+import { P as THP } from './things.js';
+export const MINES2_REV = 25;
+export const MC = Object.freeze({ RAILS: 2, RAIL_MIN: 9, CART: 700, ACC: 40, COAST: 8, RAM: 300, DIG: 3, GEM: 600 });
+
+/** Rails and their carts on a mines level (after minify, on its own stream, so rules 24's lasers are where they were). */
+export function railify(lv, seed, level) {
+	const g = lv.front, rng = streams(seed)('rails:' + level), far = (x, y) => Math.abs(x - lv.entrance.x) + Math.abs(y - lv.entrance.y) >= 6;
+	const used = new Set((lv.things || []).map((t) => t.x + ',' + t.y)), runs = [];
+	for (let y = 2; y < lv.h - 1; y++) {
+		let x = 1;
+		const ok = (xx) => g.get(xx, y) === EMPTY && g.get(xx, y - 1) === EMPTY && isSolid(g.get(xx, y + 1));
+		while (x < lv.w - 1) {
+			if (!ok(x)) { x++; continue; }
+			let e = x; while (e + 1 < lv.w - 1 && ok(e + 1)) e++;
+			if (e - x + 1 >= MC.RAIL_MIN && far(x, y) && far(e, y)) runs.push({ y, x0: x, x1: e });
+			x = e + 1;
+		}
+	}
+	rng.shuffle(runs);
+	const rails = [];
+	for (const r of runs) { if (rails.length >= MC.RAILS) break; if (rails.every((q) => q.y !== r.y)) rails.push(r); }
+	lv.mines = lv.mines || { lasers: [], weak: [] };
+	lv.mines.rails = rails;
+	lv.things = lv.things || [];
+	rails.forEach((r, i) => { const x = rng.chance(1, 2) ? r.x0 : r.x1; if (!used.has(x + ',' + r.y)) lv.things.push({ k: 'cart', x, y: r.y, hang: 0, more: { var: i } }); });
+	return lv;
+}
+const railOf = (s, th) => (s.mines && s.mines.rails ? s.mines.rails[th.var] : null);
+const cartOf = (s) => { const p = s.p; if (!p.mount) return null; const th = s.things.find((t) => t.id === p.mount); return th && th.k === 'cart' ? th : null; };
+/** Before the adventurer's step: in a cart, Jump gets you out (the cart stays). -> true if you got out */
+export function cartPre(s, hit, dismount) { const c = cartOf(s); if (c && hit('jump')) { dismount(s); c.ay = 0; return true; } return false; }
+/** After it: in a cart, the rail decides where you go: rolled by left and right, coasting, held between its ends. */
+export function cartPost(s, held, x0) {
+	const c = cartOf(s), p = s.p;
+	if (!c) return;
+	const r = railOf(s, c);
+	if (!r) return;
+	const dir = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
+	c.ay = approach(c.ay || 0, dir * MC.CART, dir ? MC.ACC : MC.COAST);
+	const hi = r.x1 * TS + TS - M.W;
+	let nx = x0 + c.ay;
+	if (nx < r.x0 * TS) { nx = r.x0 * TS; c.ay = 0; }
+	if (nx > hi) { nx = hi; c.ay = 0; }
+	p.x = nx; p.vx = c.ay;
+	if (dir) p.face = dir;
+	// at speed it rams what is in its way
+	if (Math.abs(c.ay) >= MC.RAM) {
+		const w = KINDS.cart.w * SUB, cx = p.x + ((M.W - w) >> 1), cy = p.y + height(p) - KINDS.cart.h * SUB;
+		for (const th of s.things) if (!th.gone && !th.dead && th.layer === s.layer && KINDS[th.k].creature && !KINDS[th.k].friend && !KINDS[th.k].boss && th.x < cx + w && cx < th.x + KINDS[th.k].w * SUB && th.y < cy + KINDS.cart.h * SUB && cy < th.y + KINDS[th.k].h * SUB) {
+			hurtCreature(s, th, 2, sign(c.ay) * 700, -500);
+		}
+	}
+}
+/** The sword at a gem vein: 3 blows break it, and a gem falls out. (Called each tick; it acts on the blow's first tick.) */
+export function dig(s) {
+	const p = s.p, MS = s.mines;
+	if (!MS || s.layer !== 0 || p.swing !== THP.SWING - 3) return;
+	const g = s.grids[0], tx = fdiv(p.face > 0 ? p.x + M.W + 6 * SUB : p.x - 6 * SUB, TS);
+	for (const ty of new Set([fdiv(p.y + 4 * SUB, TS), fdiv(p.y + height(p) - 4 * SUB, TS)])) {
+		if (g.get(tx, ty) !== GOLD) continue;
+		const key = tx + ',' + ty;
+		MS.cracks = MS.cracks || {};
+		MS.cracks[key] = (MS.cracks[key] || 0) + 1;
+		s.fx.push({ k: 'chip', x: tx * TS + 8 * SUB, y: ty * TS + 8 * SUB, layer: 0, t: 10 });
+		if (MS.cracks[key] >= MC.DIG) { g.set(tx, ty, EMPTY); delete MS.cracks[key]; addThing(s, 'gold', tx * TS + 8 * SUB, (ty + 1) * TS, 0, { val: MC.GEM, vy: -300 }); }
+		break;
+	}
+}

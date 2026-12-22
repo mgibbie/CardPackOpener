@@ -105,7 +105,7 @@ export function companionsHome(s) {
 export function mountAt(s) {
 	const p = s.p;
 	if (p.mount || p.hold || p.mode !== 'ground' || !grounded(p, s.grids[s.layer])) return null;
-	return s.things.find((t) => t.k === 'strider' && !t.gone && !t.dead && t.stun === 0 && t.layer === s.layer && overlap(p.x - 4 * SUB, p.y, M.W + 8 * SUB, height(p), t.x, t.y, KINDS.strider.w * SUB, KINDS.strider.h * SUB)) || null;
+	return s.things.find((t) => (t.k === 'strider' || t.k === 'cart') && !t.gone && !t.dead && t.stun === 0 && t.layer === s.layer && overlap(p.x - 4 * SUB, p.y, M.W + 8 * SUB, height(p), t.x, t.y, KINDS[t.k].w * SUB, KINDS[t.k].h * SUB)) || null;
 }
 export function ride(s, th) { s.p.mount = th.id; th.held = 2; th.vx = 0; th.vy = 0; }
 export function dismount(s) {
@@ -121,5 +121,5 @@ export function stepMount(s) {
 	if (!th || th.gone || th.dead) { p.mount = 0; if (th) th.held = 0; return; }
 	if (p.mode === 'stun' || p.mode === 'crawl' || p.mode === 'climb' || p.mode === 'hang' || p.mode === 'mantle') { dismount(s); return; }
 	th.layer = s.layer; th.face = p.face; th.vx = 0; th.vy = 0;
-	th.x = p.x + ((M.W - KINDS.strider.w * SUB) >> 1); th.y = p.y + height(p) - KINDS.strider.h * SUB;
+	th.x = p.x + ((M.W - KINDS[th.k].w * SUB) >> 1); th.y = p.y + height(p) - KINDS[th.k].h * SUB;   // (a strider, or a mine cart: mines.js)
 }
