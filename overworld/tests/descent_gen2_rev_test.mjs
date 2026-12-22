@@ -22,7 +22,7 @@ const through = (s, c) => { at(s, c); run(s, 'door'); run(s, '', 2); };
 const gridsOf = (s) => hashJSON(s.grids.map((g) => g.snapshot()));
 const levelGrids = (lv) => hashJSON([lv.front, lv.back].map((g) => g.snapshot()));
 
-A(E.RULES_REV === 15 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && E.FORGE_REV === 13 && E.VAULT_REV === 14 && E.DEEP_REV === 15 && RP.REPLAY_FORMAT === 15, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns; 13: the Ember Forge; 14: the Vaults and the Archive, and the old gold; 15: act 2, the way deeper (and replays know rules 15)');
+A(E.RULES_REV === 16 && E.HOLLOW_REV === 16 && E.GEN2_REV === 10 && E.FEEL_REV === 11 && E.CIST_REV === 12 && E.FORGE_REV === 13 && E.VAULT_REV === 14 && E.DEEP_REV === 15 && RP.REPLAY_FORMAT === 16, 'rules 10: the Rootworks by gen2; 11: its machine rooms and feelings; 12: the Drowned Cisterns; 13: the Ember Forge; 14: the Vaults and the Archive, and the old gold; 15: act 2, the way deeper; 16: the Hollows caps and spores (and replays know rules 16)');
 
 // ---------- rules 10: the Rootworks from gen2, level by level; the Cisterns as before
 {

@@ -13,7 +13,7 @@
 //   a tap is a 1-tile hop
 //   at a run, a jump crosses a 4-tile gap
 import { SUB, fdiv, approach } from '../../site/plat/fixed.js';
-import { T, isSolid, isClimb, isLedge } from './tiles.js';
+import { T, CAP, isSolid, isClimb, isLedge } from './tiles.js';
 
 const TS = T * SUB;   // a tile, in subpixels
 export const M = Object.freeze({
@@ -30,6 +30,7 @@ export const M = Object.freeze({
 	REGRAB: 12,                  // ticks after letting go before a ledge or ladder is caught again
 	DROP: 8,                     // ticks a Down + Jump ignores platforms
 	LOOK_AFTER: 30, LOOK: 56,    // hold Up / Down this long, standing still, to look 56 px that way
+	BOUNCE: 1400, BOUNCE_HI: 1700,   // a bounce cap (the Fungal Hollows): landing springs you this fast (about 4 tiles; holding Jump, about 6)
 });
 
 // the buttons of a mask (site/plat/tape.js buttons()); the engine passes its own B in
@@ -120,6 +121,8 @@ function moveY(p, g, h) {
  * `g` is the grid of the layer the adventurer is in.
  */
 const jumpSpeed = (p) => (p.mount ? M.JUMP_RIDE : p.soles ? M.JUMP_SOLES : M.JUMP);
+/** Is a bounce cap under the feet? (only the Hollows' levels of rules 16 have them) */
+export const capUnder = (p, g) => { const ty = fdiv(p.y + height(p), TS), x0 = fdiv(p.x, TS), x1 = fdiv(p.x + M.W - 1, TS); for (let tx = x0; tx <= x1; tx++) if (g.get(tx, ty) === CAP) return true; return false; };
 
 export function stepPlayer(p, g, held, hit) {
 	const riding = p.mount > 0;   // no crawling, climbing or ledges from the saddle
@@ -142,6 +145,8 @@ export function stepPlayer(p, g, held, hit) {
 	if (p.mode === 'climb') return stepClimb(p, g, held, dir);
 
 	let onFloor = grounded(p, g);
+	// ---- a bounce cap: coming down onto one springs you up again (Down held: you land, and stand on it)
+	if (onFloor && p.mode === 'air' && !riding && !held('down') && capUnder(p, g)) { p.vy = -(held('jump') ? M.BOUNCE_HI : M.BOUNCE); p.rise = 0; p.coyote = 0; p.buffer = 0; onFloor = false; }
 	if (onFloor) {
 		// Down on a ladder's top goes down the ladder
 		const cx = fdiv(p.x + (M.W >> 1), TS), footRow = fdiv(p.y + height(p), TS);
@@ -180,7 +185,7 @@ export function stepPlayer(p, g, held, hit) {
 		if (onFloor && p.mode === 'crawl' && held('down') && onlyLedgesUnder(p, g)) { p.drop = M.DROP; p.buffer = 0; p.coyote = 0; onFloor = false; }
 		else if (p.mode !== 'crawl' || canStand(p, g)) {
 			if (p.mode === 'crawl') p.y -= M.H - M.HC;
-			p.mode = 'air'; p.vy = -jumpSpeed(p); p.rise = 1; p.buffer = 0; p.coyote = 0;
+			p.mode = 'air'; p.vy = onFloor && !riding && capUnder(p, g) ? -M.BOUNCE_HI : -jumpSpeed(p); p.rise = 1; p.buffer = 0; p.coyote = 0;   // (off a bounce cap: high)
 			moveX(p, g, M.H); moveY(p, g, M.H);
 			return;
 		}

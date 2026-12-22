@@ -31,7 +31,7 @@
 // gives (engine.js load()). Not yet the game's: the engine still builds levels with gen.js until a rules rev turns this on.
 import { Grid } from '../../site/plat/grid.js';
 import { streams } from '../../site/plat/rng.js';
-import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isLedge } from './tiles.js';
+import { EMPTY, ROCK, BORDER, LADDER, VINE, PLATFORM, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, CAP, isSolid, isLedge } from './tiles.js';
 import { reach } from './gen.js';
 import { parse, setting, chanceAt } from './lvl.js';
 import GENERIC from '../levels/generic.js';
@@ -40,6 +40,7 @@ import CISTERNS from '../levels/cisterns.js';
 import FORGE from '../levels/forge.js';
 import VAULTS from '../levels/vaults.js';
 import HOLLOWS from '../levels/hollows.js';
+import HOLLOWS2 from '../levels/hollows2.js';
 import ARCHIVE from '../levels/archive.js';
 
 export const RW = 10, RH = 8;          // a room, in tiles (the rule's size)
@@ -65,17 +66,17 @@ export const BUILTIN = Object.freeze({ '#': 'rock', '.': 'empty', H: 'ladder', v
 	// the machines (the engine finds them by their tiles: forge.js, traps.js): F a flame vent in a floor, P a press in a roof, S a slab in a roof
 	F: 'vent', P: 'press', S: 'slab',
 	// marks (empty tiles that say what stands there): D a layer door, K the shop's keeper, G a shop's good, A the altar, V a vault's hoard
-	// X a suit of armour (the Vaults)
-	D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty', X: 'empty' });
-const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER, vent: VENT, press: PRESS, slab: SLAB };
+	// X a suit of armour (the Vaults); b a bounce cap (the Fungal Hollows, rules 16: hollows2.js only)
+	b: 'cap', D: 'empty', K: 'empty', G: 'empty', A: 'empty', V: 'empty', X: 'empty' });
+const TILE = { empty: EMPTY, rock: ROCK, ladder: LADDER, vine: VINE, platform: PLATFORM, water: EMPTY, magma: EMPTY, spikes: SPIKES, crumble: CRUMBLE, gold: GOLD, treasure: EMPTY, border: BORDER, vent: VENT, press: PRESS, slab: SLAB, cap: CAP };
 /** What the shop sells, and for how much (gen.js's goods and prices, the same each level deeper). */
 export const PRICE = Object.freeze({ bombs: 1500, ropes: 1000, tonic: 2500, soles: 4000, antidote: 800 });
 /** Caps when an area's file names none (\-max_<name> n). */
-const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30, magma: 60, ember: 4 };
+const MAX = { spikes: 5, arrow_trap: 2, crumble: 3, pot: 7, rock: 5, skull: 3, gold: 6, rat: 4, maw: 2, wing: 5, spider: 4, vein: 8, eel: 3, grasp: 2, water: 75, flood_water: 30, magma: 60, ember: 4, puff: 5 };
 
 /** Each area's template set: the generic file under its own. */
 /** Each area's files, laid over generic.js in turn (the Hidden Archive is the Vaults' rooms under its own rules). */
-const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS] };
+const FILES = { roots: [ROOTS], cisterns: [CISTERNS], forge: [FORGE], vaults: [VAULTS], archive: [VAULTS, ARCHIVE], hollows: [HOLLOWS], hollows2: [HOLLOWS2] };
 const SETS = {};
 export function setOf(area) {
 	if (!SETS[area]) {
@@ -456,7 +457,7 @@ function build(seed, level, attempt, area, opts) {
 	{
 		const got = {}, roll = (name, n) => n > 0 && (got[name] || 0) < cap(name) && prng.chance(1, n) && ((got[name] = (got[name] || 0) + 1), true);
 		for (const c of cells) {   // what lies about, and what lives there (no creature near the entrance)
-			for (const name of ['pot', 'rock', 'skull', 'gold']) if (roll(name, chance(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0, ...(name === 'gold' ? { more: { val: prng.chance(1, 6) ? 800 : 200 } } : {}) }); break; }
+			for (const name of ['pot', 'rock', 'skull', 'gold', 'puff']) if (roll(name, chance(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0, ...(name === 'gold' ? { more: { val: prng.chance(1, 6) ? 800 : 200 } } : {}) }); break; }
 			if (!free(c) || near(c, entrance, 10)) continue;
 			for (const name of ['rat', 'maw', 'ember']) if (roll(name, creature(name))) { take(c, { k: name, x: c.x, y: c.y, hang: 0 }); break; }   // (ember: the Forge's living coals)
 		}

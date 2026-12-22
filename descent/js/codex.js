@@ -8,7 +8,7 @@
 //
 // A thing is met when it is on the adventurer's side of the level and inside the view. A secret is marked only once
 // its step has been done (s.secret, secret.js). `seen` lives in the camp's save (camp.js), across runs.
-import { T, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
+import { T, CAP, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
 
 export const GROUPS = Object.freeze([['creatures', 'Creatures'], ['items', 'Items'], ['traps', 'Traps'], ['places', 'Places'], ['people', 'People'], ['secrets', 'Secrets']]);
 
@@ -53,6 +53,8 @@ export const ENTRIES = Object.freeze([
 	[TR, 'stone', 'Rolling stone', 'Shudders when you step into its row, then rolls at you faster than you run: 2 hearts. Jump it. It breaks on the first wall.'],
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
+	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
+	[TR, 'puff', 'Puffball', 'Break it, with a blow, a throw or a blast, and it bursts into spores. Breathe them and you fall asleep where you stand. So does anything else.'],
 	[TR, 'water', 'Water', 'You sink slowly, and Jump is a stroke upwards. With your head under, your breath lasts 10 seconds.'],
 	[TR, 'current', 'Current', 'A stretch of a pool that runs one way and carries you with it. Swim against it and you gain slowly. Grab a ledge to stop.'],
 	[TR, 'magma', 'Magma', 'Burns for a heart. Going under it is the end. Water turns it to stone.'],
@@ -83,9 +85,9 @@ export const ENTRIES = Object.freeze([
 ].map(([group, id, name, text]) => Object.freeze({ group, id, name, text })));
 
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
-const TILE_ID = { [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
+const TILE_ID = { [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */

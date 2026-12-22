@@ -18,7 +18,7 @@
 //     lights the tiles it touches; a vine or rope falls when the tile it hangs from is gone
 //   - STUN: the adventurer, knocked flat, is moved by these same rules until they get up
 import { SUB, fdiv, approach, isqrt, muldiv, clamp } from '../../site/plat/fixed.js';
-import { T, EMPTY, VINE, ROPE, SPIKES, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
+import { T, EMPTY, VINE, ROPE, SPIKES, CAP, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
 import { think, touch, hooks as creatureHooks } from './creatures.js';
@@ -30,7 +30,7 @@ export const P = Object.freeze({
 	GRAV: 84, FALL_MAX: 1400, SPEED_MAX: 3000,   // (always under a tile a tick, so nothing passes through a wall)
 	HURT: 900,            // a thing moving at least this fast (subpixels a tick, on either axis) hurts what it hits
 	BREAK: 900,           // a fragile thing landing or hitting a wall at least this fast breaks
-	FRICTION: 40, BOUNCE_MIN: 500,
+	FRICTION: 40, BOUNCE_MIN: 500, CAP_BOUNCE: 1100,   // (a bounce cap, rules 16: a thing that lands hard on one springs up at least this fast)
 	SAFE: 20,             // ticks a thrown thing can not hurt its thrower
 	STUN: H.STUN,         // 1.2 s flat
 	SPIKE_V: 200,         // landing on spikes at least this fast kills
@@ -83,6 +83,8 @@ export const KINDS = Object.freeze({
 	// (the Gearmaw, boss.js)
 	gearmaw: { w: 30, h: 28, mass: 60, creature: 1, hp: 12, bite: 2, tough: 1, boss: 1 },
 	gear: { w: 8, h: 8, mass: 2, fragile: 1, dmg: 1 },     // what it spits
+	// (the Fungal Hollows, rules 16, hollows.js)
+	puff: { w: 10, h: 9, mass: 1, pick: 1, fragile: 1, floats: 1 },   // a puffball: broken (a blow, a throw, a blast) it bursts into a cloud of spores
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -138,6 +140,7 @@ function physics(b, g, w, h) {
 		}
 		if (hitY) { hit = Math.max(hit, Math.abs(b.vy)); if (b.vy > 0) landed = b.vy; b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; }
 		b.y = ny;
+		if (hitY && landed >= P.BOUNCE_MIN) { const row = fdiv(b.y + h, TS), x0 = fdiv(b.x, TS), x1 = fdiv(b.x + w - 1, TS); for (let tx = x0; tx <= x1; tx++) if (g.get(tx, row) === CAP) { b.vy = -Math.max(P.CAP_BOUNCE, fdiv(landed * 3, 4)); break; } }   // (a bounce cap springs it up)
 	}
 	return hit;
 }
@@ -146,6 +149,7 @@ const fast = (th) => Math.abs(th.vx) >= P.HURT || Math.abs(th.vy) >= P.HURT;
 export function breakThing(s, th) {
 	if (th.gone) return;
 	th.gone = 1; th.held = 0;
+	if (th.k === 'puff' && hooks.onPuff) hooks.onPuff(s, th);   // (its spores: hollows.js)
 	unhold(s, th.id);
 	fx(s, 'shards', th.x + (kw(th) >> 1), th.y + (kh(th) >> 1), th.layer, 18);
 	if (hooks.onBreak) hooks.onBreak(s, th);
