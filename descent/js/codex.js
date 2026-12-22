@@ -54,6 +54,7 @@ export const ENTRIES = Object.freeze([
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
+	[TR, 'mould', 'Creeping mould', 'Sticky stuff on the floor: on it you go no faster than half a walk. It creeps a little further every few seconds. Fire burns it away, and so does a blast.'],
 	[TR, 'puff', 'Puffball', 'Break it, with a blow, a throw or a blast, and it bursts into spores. Breathe them and you fall asleep where you stand. So does anything else.'],
 	[TR, 'water', 'Water', 'You sink slowly, and Jump is a stroke upwards. With your head under, your breath lasts 10 seconds.'],
 	[TR, 'current', 'Current', 'A stretch of a pool that runs one way and carries you with it. Swim against it and you gain slowly. Grab a ledge to stop.'],
@@ -102,6 +103,7 @@ export function observe(s, seen) {
 	if (s.layer && s.shop && s.shop.layer === s.layer) { const tx = Math.floor(s.p.x / 256 / T), ty = Math.floor(s.p.y / 256 / T); if (tx >= s.shop.x0 && tx <= s.shop.x1 && ty >= s.shop.y0 && ty <= s.shop.y1) mark('stall'); }
 	if (s.lvl.shrine && s.layer === 0 && inView(s.lvl.shrine.x * T + 8, s.lvl.shrine.y * T + 8)) mark('altar');
 	if (s.shade && inView(s.shade.x / 256, s.shade.y / 256)) mark('shade');
+	if (s.mould && s.layer === 0 && s.mould.at.some((k) => { const [x, y] = k.split(',').map(Number); return inView(x * T + 8, y * T + 8); })) mark('mould');
 
 	for (const th of s.things) {
 		if (th.gone || th.layer !== s.layer || !inView(th.x / 256, th.y / 256)) continue;
