@@ -13,7 +13,7 @@
 //   a tap is a 1-tile hop
 //   at a run, a jump crosses a 4-tile gap
 import { SUB, fdiv, approach } from '../../site/plat/fixed.js';
-import { T, CAP, isSolid, isClimb, isLedge } from './tiles.js';
+import { T, CAP, ICE, isSolid, isClimb, isLedge } from './tiles.js';
 
 const TS = T * SUB;   // a tile, in subpixels
 export const M = Object.freeze({
@@ -30,6 +30,7 @@ export const M = Object.freeze({
 	REGRAB: 12,                  // ticks after letting go before a ledge or ladder is caught again
 	DROP: 8,                     // ticks a Down + Jump ignores platforms
 	LOOK_AFTER: 30, LOOK: 56,    // hold Up / Down this long, standing still, to look 56 px that way
+	ACC_ICE: 18, DEC_ICE: 7,          // on ice (the Frost Deeps): speed gained and lost slowly, so you slide
 	BOUNCE: 1400, BOUNCE_HI: 1700,   // a bounce cap (the Fungal Hollows): landing springs you this fast (about 4 tiles; holding Jump, about 6)
 });
 
@@ -121,6 +122,8 @@ function moveY(p, g, h) {
  * `g` is the grid of the layer the adventurer is in.
  */
 const jumpSpeed = (p) => (p.mount ? M.JUMP_RIDE : p.soles ? M.JUMP_SOLES : M.JUMP);
+/** Is ice under the feet? (only the Frost Deeps of rules 21 have it) */
+export const iceUnder = (p, g) => { const ty = fdiv(p.y + height(p), TS), x0 = fdiv(p.x, TS), x1 = fdiv(p.x + M.W - 1, TS); for (let tx = x0; tx <= x1; tx++) if (g.get(tx, ty) === ICE) return true; return false; };
 /** Is a bounce cap under the feet? (only the Hollows' levels of rules 16 have them) */
 export const capUnder = (p, g) => { const ty = fdiv(p.y + height(p), TS), x0 = fdiv(p.x, TS), x1 = fdiv(p.x + M.W - 1, TS); for (let tx = x0; tx <= x1; tx++) if (g.get(tx, ty) === CAP) return true; return false; };
 
@@ -175,8 +178,9 @@ export function stepPlayer(p, g, held, hit) {
 
 	// ---- left and right
 	const top = p.mode === 'crawl' ? M.CRAWL : p.swim ? M.SWIM : riding ? (p.run ? M.RUN_RIDE : M.WALK) : p.run ? M.RUN : M.WALK;
-	if (dir) p.vx = approach(p.vx, dir * top, onFloor ? (p.vx * dir < 0 || p.vx * dir > top ? M.DEC : M.ACC) : M.ACC_AIR);
-	else if (onFloor) p.vx = approach(p.vx, 0, M.DEC);
+	const ice = onFloor && iceUnder(p, g);   // (on ice: slow to speed up, slower to stop)
+	if (dir) p.vx = approach(p.vx, dir * top, onFloor ? (p.vx * dir < 0 || p.vx * dir > top ? (ice ? M.DEC_ICE : M.DEC) : (ice ? M.ACC_ICE : M.ACC)) : M.ACC_AIR);
+	else if (onFloor) p.vx = approach(p.vx, 0, ice ? M.DEC_ICE : M.DEC);
 
 	// ---- in water, Jump is a stroke upwards: from anywhere, as often as you like
 	if (p.swim && p.buffer > 0 && !onFloor && p.mode !== 'crawl') { p.vy = -M.STROKE; p.buffer = 0; p.rise = 0; }

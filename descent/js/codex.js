@@ -8,7 +8,7 @@
 //
 // A thing is met when it is on the adventurer's side of the level and inside the view. A secret is marked only once
 // its step has been done (s.secret, secret.js). `seen` lives in the camp's save (camp.js), across runs.
-import { T, CAP, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
+import { T, CAP, ICE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, ROPE, LADDER, VINE } from './tiles.js';
 
 export const GROUPS = Object.freeze([['creatures', 'Creatures'], ['items', 'Items'], ['traps', 'Traps'], ['places', 'Places'], ['people', 'People'], ['secrets', 'Secrets']]);
 
@@ -62,6 +62,8 @@ export const ENTRIES = Object.freeze([
 	[TR, 'vent', 'Flame vent', 'Glows, then fires for a moment: a heart, and it lights you. It runs on a clock.'],
 	[TR, 'press', 'Press', 'Shakes, then slams to the floor. It kills. It runs on a clock.'],
 	[TR, 'cap', 'Bounce cap', 'A giant mushroom in the floor. Land on it and it springs you up, higher still if you hold Jump. Hold Down to land and stand on it.'],
+	[TR, 'ice', 'Ice', 'The floors of the Frost Deeps: slow to get going on, slower to stop. Over a pool it is a thin lid: a bomb breaks it, and so does a hard landing, into the cold water under it. Out of that water you are chilled, and slower, for 3 seconds.'],
+	[TR, 'icicle', 'Icicle', 'A great icicle under a roof. Pass beneath it and it trembles, then drops for 2 hearts. Run.'],
 	[TR, 'mould', 'Creeping mould', 'Sticky stuff on the floor: on it you go no faster than half a walk. It creeps a little further every few seconds. Fire burns it away, and so does a blast.'],
 	[TR, 'puff', 'Puffball', 'Break it, with a blow, a throw or a blast, and it bursts into spores. Breathe them and you fall asleep where you stand. So does anything else.'],
 	[TR, 'water', 'Water', 'You sink slowly, and Jump is a stroke upwards. With your head under, your breath lasts 10 seconds.'],
@@ -96,9 +98,9 @@ export const ENTRIES = Object.freeze([
 ].map(([group, id, name, text]) => Object.freeze({ group, id, name, text })));
 
 export const BY_ID = Object.freeze(Object.fromEntries(ENTRIES.map((e) => [e.id, e])));
-const TILE_ID = { [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
+const TILE_ID = { [ICE]: 'ice', [CAP]: 'cap', [SPIKES]: 'spikes', [ARROW_L]: 'arrow', [ARROW_R]: 'arrow', [CRUMBLE]: 'crumble', [GOLD]: 'vein', [VENT]: 'vent', [PRESS]: 'press', [SLAB]: 'slab', [ROPE]: 'rope' };
 const THING_ID = { rat: 'rat', wing: 'wing', spider: 'spider', maw: 'maw', eel: 'eel', grasp: 'grasp', ember: 'ember', armour: 'armour', wisp: 'wisp', gearmaw: 'gearmaw', strider: 'strider',
-	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad' };
+	rock: 'rock', pot: 'pot', skull: 'skull', bomb: 'bomb', gold: 'gold', chest: 'chest', crypt: 'crypt', key: 'key', box: 'box', slab: 'slab', stone: 'stone', arrow: 'arrow', puff: 'puff', sporeling: 'sporeling', moth: 'moth', slug: 'slug', spitter: 'spitter', shambler: 'shambler', mycelid: 'mycelid', beetle: 'beetle', toad: 'toad', icicle: 'icicle' };
 const VIEW_W = 400, VIEW_H = 225;
 
 /** Marks in `seen` what this moment of the run shows. -> the new ids, in the order they were found. */

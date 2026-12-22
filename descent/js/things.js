@@ -18,7 +18,7 @@
 //     lights the tiles it touches; a vine or rope falls when the tile it hangs from is gone
 //   - STUN: the adventurer, knocked flat, is moved by these same rules until they get up
 import { SUB, fdiv, approach, isqrt, muldiv, clamp } from '../../site/plat/fixed.js';
-import { T, EMPTY, VINE, ROPE, SPIKES, CAP, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
+import { T, EMPTY, VINE, ROPE, SPIKES, CAP, ICE, isSolid, isLedge, isClimb, isBurnable, isHanging, isBreakable } from './tiles.js';
 import { M, boxSolid, floorUnder, height } from './move.js';
 import { H, SRC, hurtPlayer, hurtCreature, stunPlayer, srcThing, srcBlast } from './harm.js';
 import { think, touch, hooks as creatureHooks } from './creatures.js';
@@ -96,6 +96,8 @@ export const KINDS = Object.freeze({
 	mycelid: { w: 10, h: 10, mass: 1, pick: 1, creature: 1, burns: 1, hp: 1, fungus: 1 },     // it hangs from a roof and drops on you; its touch tangles
 	beetle: { w: 12, h: 9, mass: 5, creature: 1, hp: 2, bite: 2, tough: 1 },                 // a hollow beetle: it curls up and rolls at you
 	toad: { w: 12, h: 10, mass: 3, pick: 1, creature: 1, burns: 1, hp: 2, bite: 1 },           // a cap toad: it leaps at you, higher off a bounce cap
+	// (the Frost Deeps, rules 21, frost.js)
+	icicle: { w: 6, h: 14, mass: 4, fragile: 1, dmg: 2 },   // it hangs from a roof; pass under and it shakes, then drops for 2 hearts
 });
 const kw = (th) => KINDS[th.k].w * SUB, kh = (th) => KINDS[th.k].h * SUB;
 
@@ -130,7 +132,7 @@ function physics(b, g, w, h) {
 	const onFloor = b.vy >= 0 && floorUnder(g, b.x, b.y + h, w, true);
 	if (onFloor) {
 		if (b.vy > 0) { hit = b.vy; landed = b.vy; }   // it came down exactly onto the floor last tick: that was a landing too
-		b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; b.vx = approach(b.vx, 0, P.FRICTION);
+		b.vy = b.vy >= P.BOUNCE_MIN ? -fdiv(b.vy, 4) : 0; b.vx = approach(b.vx, 0, g.get(fdiv(b.x + (w >> 1), TS), fdiv(b.y + h, TS)) === ICE ? 4 : P.FRICTION);   // (on ice a thing slides on)
 	} else b.vy = Math.min(P.FALL_MAX, b.vy + P.GRAV);
 	b.vx = clamp(b.vx, -P.SPEED_MAX, P.SPEED_MAX); b.vy = Math.max(-P.SPEED_MAX, b.vy);
 	if (b.vx) {
@@ -279,7 +281,7 @@ export function stepThings(s, input) {
 		if (th.held) continue;
 		if (th.hang) {   // hanging from the vine or rope right above it
 			const hx = fdiv(th.x + (w >> 1), TS), hy = fdiv(th.y - 1, TS);
-			if (isHanging(g.get(hx, hy))) continue;
+			if (isHanging(g.get(hx, hy)) || (th.k === 'icicle' && th.st !== 2 && isSolid(g.get(hx, hy)))) continue;   // (an icicle holds to its rock until it has shaken loose: frost.js)
 			th.hang = 0;
 			const cut = s.cuts.find((c) => c.x === hx && c.y === hy && c.l === th.layer);
 			th.why = cut ? cut.why : 'that fell';

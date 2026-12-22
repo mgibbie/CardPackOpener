@@ -9,7 +9,7 @@
 import { ChunkCache } from '../../site/plat/canvas.js';
 import { LightMap } from '../../site/plat/light.js';
 import { font } from '../../site/ui/canvas.js';
-import { T, EMPTY, CAP, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
+import { T, EMPTY, CAP, ICE, ROCK, BORDER, LADDER, VINE, PLATFORM, ROPE, SPIKES, ARROW_L, ARROW_R, CRUMBLE, GOLD, VENT, PRESS, SLAB, isSolid, isClimb } from './tiles.js';
 import { FG, ventPhase, pressPhase, pressReach } from './forge.js';
 import { H as HARM } from './harm.js';
 import { M, height } from './move.js';
@@ -312,6 +312,14 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 	for (let ty = ty0; ty < ty1; ty++) for (let tx = tx0; tx < tx1; tx++) {
 		const v = g.get(tx, ty), x = (tx - tx0) * t, y = (ty - ty0) * t, h = hash(tx, ty);
 		if (v === 0 && !pal.plain) { overhang(ctx, g, tx, ty, x, y, t, u, pal); continue; }   // (an open tile: only what reaches into it)
+		if (v === ICE) {   // (the Frost, rules 21) ice: clear and blue, a bright skin, streaks; a lid over water is thin, the water showing through
+			const D = DECOR.frost, lid = !isSolid(g.get(tx, ty + 1));
+			ctx.fillStyle = lid ? 'rgba(127,178,208,0.75)' : D.iceDark; ctx.fillRect(x, y, t, lid ? 7 * u : t);
+			ctx.fillStyle = D.ice; ctx.fillRect(x, y + u, t, (lid ? 4 : 5) * u);
+			ctx.fillStyle = D.iceLit; ctx.fillRect(x, y, t, u); ctx.fillRect(x + (2 + h % 6) * u, y + 2 * u, 3 * u, 0.7 * u);
+			ctx.strokeStyle = 'rgba(242,251,255,0.55)'; ctx.lineWidth = Math.max(1, 0.6 * u); ctx.beginPath(); ctx.moveTo(x + (h % 9) * u, y + (lid ? 6 : t / u - 2) * u); ctx.lineTo(x + (4 + h % 9) * u, y + 3 * u); ctx.stroke();
+			continue;
+		}
 		if (v === CAP) {   // (the Hollows, rules 16) a bounce cap: a springy dome of a mushroom, spotted, set in the floor
 			const D = DECOR.hollows;
 			ctx.fillStyle = D.stem; ctx.fillRect(x + 4 * u, y + 7 * u, 8 * u, t - 7 * u);
@@ -748,6 +756,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who, thrown = -1) {
 		return;
 	}
 	const P = poseOf(p, time, thrown), lw = 2.2 * k;
+	if (p.chill > 0) { const [fx0, fy0] = B(0, 14); ctx.fillStyle = 'rgba(200,235,255,0.5)'; ctx.fillRect(fx0 - 6 * k + (Math.floor(time / 50) % 2) * k, fy0 - 10 * k, 12 * k, 14 * k); const [bx, by] = B(3, 19); ctx.fillStyle = 'rgba(240,250,255,' + (0.4 + 0.3 * Math.sin(time / 300)) + ')'; ctx.fillRect(bx + f * (2 + (time / 120) % 3) * k, by, 2 * k, 1.5 * k); }   // (rules 21) chilled: frosted over, shivering, breath in the cold
 	if (p.inv > HARM.BLINK - 6 && p.inv <= HARM.BLINK) { const [hx, hy] = B(0, 11); hitStar(ctx, hx, hy, k, HARM.BLINK - p.inv, '#ff8a80'); }   // (stage B polish: just hit)
 	const [hx, hy] = B(P.hip[0] + P.lean * 0.3, P.hip[1]), [nx, ny] = B(P.neck[0] + P.lean, P.neck[1]);
 	// the far leg and arm first (darker), then the cloak, then the near ones
@@ -975,6 +984,10 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#8a7350'; poly(ctx, [X(cx - 6 - swell), Y(8), X(cx - 5 - swell), Y(2), X(cx), Y(-swell), X(cx + 5 + swell), Y(2), X(cx + 6 + swell), Y(8)]);
 		ctx.fillStyle = th.dead ? PAL.stone : '#b8a27a'; poly(ctx, [X(cx - 4), Y(6), X(cx - 3), Y(2.5), X(cx + 1), Y(1.5), X(cx - 1), Y(5)]);
 		if (!th.dead) { ctx.fillStyle = '#3b2a1e'; ctx.fillRect(X(cx + 3 * f) - u, Y(3.5), 2.2 * u, 2.2 * u); ctx.fillStyle = D.glow; ctx.fillRect(X(cx + 3 * f) - u / 2, Y(4), u, u); }
+	} else if (th.k === 'icicle') {   // (rules 21) a great icicle; it trembles before it drops
+		const jit = th.st === 1 ? (Math.floor(time / 40) % 2 ? 0.6 : -0.6) : 0, D = DECOR.frost;
+		ctx.fillStyle = D.iceDark; poly(ctx, [X(0 + jit), Y(0), X(w + jit), Y(0), X(w / 2 + jit), Y(h)]);
+		ctx.fillStyle = D.iceLit; poly(ctx, [X(1 + jit), Y(0), X(2.5 + jit), Y(0), X(w / 2 + jit), Y(h - 3)]);
 	} else if (th.k === 'shambler') {   // (rules 19) a shroom shambler: a hulking stalk under a broad cap, arms of root, a slow sway
 		const f = th.face, cx = w / 2, D = DECOR.hollows, sway = th.dead ? 0 : Math.sin(time / 300 + th.id) * 0.8, step = th.dead ? 0 : Math.sin((th.x / 256) / 3) * 1.2;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#cfc2a2'; poly(ctx, [X(cx - 4 + step), Y(h), X(cx - 4), Y(8), X(cx + 4), Y(8), X(cx + 4 - step), Y(h)]);
@@ -1223,6 +1236,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'iceshards') {   // (rules 21) a lid of ice breaks: shards flung up
+		const a = 1 - e.t / 20; ctx.fillStyle = 'rgba(220,240,255,' + (1 - a) + ')';
+		for (let i = 0; i < 8; i++) { const ang = Math.PI + i * Math.PI / 7, r = (3 + a * 16) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r - a * 6 * k, 2 * k, 1.2 * k); }
 	} else if (e.k === 'tangle') {   // (rules 19) a mycelid's threads, wound about you while you are held
 		ctx.strokeStyle = 'rgba(230,235,245,' + Math.min(0.8, e.t / 20) + ')'; ctx.lineWidth = Math.max(1, 0.7 * k); ctx.beginPath();
 		for (let i = 0; i < 5; i++) { const yy = y + (3 + i * 4) * k; ctx.moveTo(x - 2 * k, yy); ctx.lineTo(x + 12 * k, yy + 2 * k); } ctx.stroke();
