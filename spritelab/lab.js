@@ -74,7 +74,12 @@ const metaOf = () => (L.set && L.cur ? L.set.meta[L.cur.num] || null : null);
 const animOf = (name) => { const m = metaOf(); return m && m.a ? m.a[name] || null : null; };
 function sheetUrl(name) {
 	const m = metaOf(), base = (m && m._base) || L.set.base; if (!m || !base) return null;
-	return `${base}${m.al || L.cur.num}/${m.src ? m.src + '/' : ''}${name}.png`;
+	// (the sheets are cached for a week, the meta for minutes: a sheet packed again at a new frame size must not be drawn from
+	// the old image with the new sizes, which shows pieces of 2 frames at once (the owner, 2026-12-22: Feleng and Felunge
+	// "glitchy/scrolling between images"). So its address carries the version of what it is: the set's own stamp when it
+	// has one, and always its frame size)
+	const a = m.a && m.a[name], v = [m.v, a && a.w + 'x' + a.h + 'x' + (a.n || 0)].filter(Boolean).join('-');
+	return `${base}${m.al || L.cur.num}/${m.src ? m.src + '/' : ''}${name}.png${v ? '?v=' + encodeURIComponent(v) : ''}`;
 }
 function image(url) {
 	if (!url) return null;
@@ -351,7 +356,7 @@ function wireNc() {
 }
 
 // ---------------------------------------------------------------- start
-const LAB = window.__lab = { ready: false, saved: [], requests: [], openNew: () => ncOpen(), state: () => ({ set: L.set && L.set.id, i: L.i, n: L.list.length, num: L.cur && L.cur.num, name: L.cur && L.cur.name, anim: L.anim, dir: L.dir, frame: L.frame, playing: L.playing, spin: L.spin, x: L.x, y: L.y, dummyHit: L.dummy.hit, verdict: verdict() }),
+const LAB = window.__lab = { ready: false, saved: [], requests: [], openNew: () => ncOpen(), sheetUrl: (n) => sheetUrl(n), meta: () => metaOf(), state: () => ({ set: L.set && L.set.id, i: L.i, n: L.list.length, num: L.cur && L.cur.num, name: L.cur && L.cur.name, anim: L.anim, dir: L.dir, frame: L.frame, playing: L.playing, spin: L.spin, x: L.x, y: L.y, dummyHit: L.dummy.hit, verdict: verdict() }),
 	sets: () => SETS.map((s) => ({ id: s.id, name: s.name, n: entriesOf(s).length })), useSet: (id) => useSet(id), select: (i) => select(i), find: (num) => { const j = L.list.findIndex((s) => s.num === num); if (j >= 0) select(j); return j; },
 	colours: () => { const a = animOf(L.anim); return a ? L.colours.get(sheetUrl(L.anim)) || null : null; } };
 (async () => {

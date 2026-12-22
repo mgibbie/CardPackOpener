@@ -8,14 +8,18 @@
 // writes spritelab/sets/<out>/ (default <set>-polished, replacing the first polish) and its meta.json, and names it in
 // spritelab/sets.json "<the set's name> — improved".
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { readPng, writePng } from './png.mjs';
+import { readPng, writePng, encodePng } from './png.mjs';
 import { packCreature, pmdHeight, speciesByNum } from './pack.mjs';
 import { cleanCell, shadowMap, applyMap } from './polish.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
+/** A short stamp of a creature's sheets (the Sprite Lab puts it on their addresses, so a changed sheet is never drawn from a
+ *  cached old one). */
+export const stampOf = (sheets) => { const h = crypto.createHash('sha1'); for (const k of Object.keys(sheets).sort()) h.update(k).update(encodePng(sheets[k])); return h.digest('hex').slice(0, 10); };
 /** One creature, from its raw drawings. -> { sheets, meta, report } */
 export function repackCreature(rawDir, battle, turned = null, battleBack = null) {
 	const raw = (k) => { const f = path.join(rawDir, k + '.png'); return fs.existsSync(f) ? readPng(f) : null; };
@@ -51,7 +55,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 			const out = repackCreature(rawDir, readPng(bf), m.turned || null, fs.existsSync(bb) ? readPng(bb) : null);
 			fs.mkdirSync(path.join(dst, num), { recursive: true });
 			for (const [k, img] of Object.entries(out.sheets)) writePng(path.join(dst, num, k + '.png'), img);
-			meta[num] = { ...out.meta, ...(m.check ? { check: m.check } : {}), ...(m.turned ? { turned: m.turned } : {}), improved: { height: out.report.pmdHeight, palette: out.report.palette } };
+			meta[num] = { ...out.meta, v: stampOf(out.sheets), ...(m.check ? { check: m.check } : {}), ...(m.turned ? { turned: m.turned } : {}), improved: { height: out.report.pmdHeight, palette: out.report.palette } };
 			n++;
 		} catch (e) { console.log(num, 'failed:', e.message); bad++; }
 	}
