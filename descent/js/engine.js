@@ -49,7 +49,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 19;
+export const RULES_REV = 20;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -79,18 +79,23 @@ export { FAUNA_REV };
 /** Rules 19 (stage C): the Hollows' second four creatures (fauna.js): shroom shamblers, mycelids, hollow beetles, cap
  *  toads, from hollows4.js (rules 18 keeps hollows3.js). */
 export { FAUNA2_REV };
+/** Rules 20 (stage C, the owner 2026-12-22): act 2's BRANCH below the Hollows: the Frost Deeps or the Crystal Mines
+ *  (descent/levels/frost.js, crystal.js), by two doors on the Hollows' last level as the Rootworks' (s.branch2). */
+export const BRANCH_REV = 20;
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
-export const ACT2 = (rev) => (rev >= DEEP_REV ? ['hollows'] : []);
-const GEN2_AREAS = (rev) => (rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
+export const ACT2 = (rev, branch2 = '') => (rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
+const GEN2_AREAS = (rev) => (rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
 /** The level `level` of this run, by the generator its rules use. */
 function makeLevel(s, level) {
 	const here = whereIs(s, level);
 	if (here.area === 'hollows' && s.rev >= HOLLOW_REV) { const lv = makeLevel2(s.seed, level, s.rev >= FAUNA2_REV ? 'hollows4' : s.rev >= FAUNA_REV ? 'hollows3' : 'hollows2', { areaLevel: here.n, areaLevels: here.of, rev: 13 }); lv.area = 'hollows'; return lv; }   // (rules 16: its own templates)
-	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(s.seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
+	// (the branch's two areas share their level numbers: each its own seed, or both ways down would be the same cave)
+	const seed = here.area === 'frost' ? (s.seed ^ 0x5f3d1) >>> 0 : here.area === 'crystal' ? (s.seed ^ 0xc4a7b) >>> 0 : s.seed;
+	return GEN2_AREAS(s.rev).includes(here.area) ? makeLevel2(seed, level, here.area, { areaLevel: here.n, areaLevels: here.of, rev: s.rev >= VAULT_REV ? 13 : s.rev >= CIST_REV ? 12 : s.rev >= FEEL_REV ? 11 : 10 }) : makeLevel1(s.seed, level, here.area);
 }
 /** Tunnel runs (plan section 7): a run that starts at the second or third area, with a fixed kit, for half stars. */
 export const SHORT = Object.freeze({ REV: 7, BOMBS: 6, ROPES: 6, ITEM: 'pot' });
-export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 }, hollows: { name: 'The Fungal Hollows', levels: 3 } });
+export const AREAS = Object.freeze({ roots: { name: 'The Rootworks', levels: 4 }, cisterns: { name: 'The Drowned Cisterns', levels: 3 }, forge: { name: 'The Ember Forge', levels: 3 }, vaults: { name: 'The Vaults', levels: 3 }, archive: { name: 'The Hidden Archive', levels: 1 }, hollows: { name: 'The Fungal Hollows', levels: 3 }, frost: { name: 'The Frost Deeps', levels: 3 }, crystal: { name: 'The Crystal Mines', levels: 3 } });
 /** The areas a run goes through, in order (branch: the way taken down from the Rootworks, once it is taken; archive: the sealed door was opened). */
 export const route = (rev, branch, archive) => (rev >= 4 ? (archive ? ['roots', branch || 'cisterns', 'vaults', 'archive'] : ['roots', branch || 'cisterns', 'vaults']) : rev >= 2 ? ['roots', rev >= 3 && branch ? branch : 'cisterns'] : ['roots']);
 /** How many generated levels a run has before the Gearmaw. */
@@ -101,11 +106,11 @@ export function whereIs(s, level = s.level) {
 	for (const a of route(s.rev, s.branch, s.archive)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels }; left -= AREAS[a].levels; }
 	if (left === 1) return { area: 'boss', n: 1, of: 1 };
 	left -= 1;   // (past the Gearmaw's hall: act 2, rules 15)
-	for (const a of ACT2(s.rev)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels, act: 2 }; left -= AREAS[a].levels; }
+	for (const a of ACT2(s.rev, s.branch2)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels, act: 2 }; left -= AREAS[a].levels; }
 	return { area: 'boss', n: 1, of: 1 };
 }
 /** Act 2's levels (0 before rules 15). */
-export const deepLevels = (s) => ACT2(s.rev).reduce((n, a) => n + AREAS[a].levels, 0);
+export const deepLevels = (s) => ACT2(s.rev, s.branch2).reduce((n, a) => n + AREAS[a].levels, 0);
 /** Levels cleared: the whole of act 1 and the hall once the Gearmaw is beaten and left; then act 2's. */
 export const cleared = (s) => (s.phase === 'won' ? (s.act === 2 ? s.level : levelsOf(s) + 1) : s.level - 1);
 export const B = buttons(BUTTONS);
@@ -127,6 +132,7 @@ function load(s, lv, level) {
 	s.grids = [lv.front, lv.back];
 	const here = whereIs(s, level);
 	s.lvl = { seal: s.rev >= SE.REV && here.area === 'vaults' && here.n === here.of && lv.area === 'vaults' && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, exit2: s.rev >= 3 && level === AREAS.roots.levels && lv.exit2 ? { x: lv.exit2.x, y: lv.exit2.y } : null, machines: findMachines(lv.front), area: lv.area || (lv.boss ? 'boss' : 'roots'), feature: lv.feature || '', ...(lv.torches && lv.torches.length ? { torches: lv.torches.map((t) => ({ x: t.x, y: t.y })) } : {}), spring: lv.spring ? { x: lv.spring.x, y: lv.spring.y } : null, w: lv.w, h: lv.h, entrance: { ...lv.entrance }, exit: { ...lv.exit }, doors: lv.doors.map((d) => ({ x: d.x, y: d.y, kind: d.kind })), crumbly: lv.front.count((v) => v === 10) > 0 ? 1 : 0, shrine: lv.shrine ? { x: lv.shrine.x, y: lv.shrine.y } : null };
+	if (s.rev >= BRANCH_REV && here.area === 'hollows' && here.n === here.of && lv.exit2) s.lvl.exit2 = { x: lv.exit2.x, y: lv.exit2.y, to: 'crystal', main: 'frost' };   // (rules 20: the Hollows' last level opens 2 ways down)
 	s.lvl.currents = s.rev >= CU.REV && lv.area === 'cisterns' ? findCurrents(s.seed, lv, level) : [];
 	const fresh = olds.map((old, i) => {
 		const p = makePlayer(lv.entrance.x, lv.entrance.y); p.mode = 'ground';
@@ -229,7 +235,7 @@ export function doorAt(s) {
 	const paying = atCounter(s);
 	if (paying) return { kind: 'buy', th: paying };
 	// (the Rootworks' last level has two ways down: each door says where it goes)
-	if (s.layer === 0 && tx === s.lvl.exit.x && ty === s.lvl.exit.y) return { kind: 'exit', to: s.lvl.exit2 && s.lvl.exit2.to !== 'deeper' ? 'cisterns' : '' };
+	if (s.layer === 0 && tx === s.lvl.exit.x && ty === s.lvl.exit.y) return { kind: 'exit', to: s.lvl.exit2 ? s.lvl.exit2.main || (s.lvl.exit2.to !== 'deeper' ? 'cisterns' : '') : '' };   // (exit2.main: where the first door goes, rules 20)
 	if (s.layer === 0 && s.lvl.exit2 && tx === s.lvl.exit2.x && ty === s.lvl.exit2.y) return { kind: 'exit', to: s.lvl.exit2.to || 'forge' };   // (the Rootworks' second way: the Forge; the Gearmaw's hall's: deeper)
 	// (the sealed door, secret.js: it opens only to the restored idol)
 	if (s.layer === 0 && s.lvl.seal && tx === s.lvl.seal.x && ty === s.lvl.seal.y) return hasRestoredIdol(s) ? { kind: 'exit', to: 'archive' } : { kind: 'sealed' };
@@ -254,6 +260,7 @@ function act(s, held, hit) {
 			companionsHome(s);
 			if (at.to === 'archive') { s.archive = 1; s.secret = Math.max(s.secret, 3); const idol = thingById(s, s.p.hold); if (idol) { idol.gone = 1; s.p.hold = 0; } }   // the door keeps the idol
 				else if (at.to === 'deeper') s.act = 2;   // (rules 15) past the Gearmaw, into act 2: its stars are kept
+				else if (at.to === 'frost' || at.to === 'crystal') s.branch2 = at.to;   // (rules 20) the way down from the Hollows
 				else if (at.to) s.branch = at.to;   // the way down is chosen
 			s.bank = { levels: s.level, gold: goldOf(s) };   // what an abandoned run still pays: what you had at the last exit
 			if (s.act !== 2 && s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
@@ -393,6 +400,7 @@ export function snapshot(s) {
 	};
 	if (s.team) j.team = s.team.map((m, i) => ({ p: { ...m.p }, layer: i ? m.layer : s.layer, lock: i ? m.lock : s.lock, prev: i ? m.prev : s.prev, cam: i ? { x: m.cam.x, y: m.cam.y } : { x: s.cam.x, y: s.cam.y }, hist: (i ? m.hist : s.hist).map((h) => ({ ...h })), out: m.out, death: m.death ? { ...m.death } : null, char: m.char }));
 	if (s.act) j.act = s.act;   // (rules 15: in act 2; only then, so older snapshots are as they were)
+	if (s.branch2) j.branch2 = s.branch2;   // (rules 20: the way taken below the Hollows)
 	if (s.spores && s.spores.length) j.spores = s.spores.map((c) => ({ ...c }));   // (rules 16: spore clouds, only while there are any)
 	if (s.mould) j.mould = { at: [...s.mould.at], max: s.mould.max };   // (rules 17: the mould, only while there is any)
 	return j;
@@ -421,6 +429,7 @@ export function restore(j) {
 		const first = s.team[0]; s.p = first.p; s.cam = first.cam; s.hist = first.hist;
 	}
 	if (j.act) s.act = j.act;
+	if (j.branch2) s.branch2 = j.branch2;
 	if (j.spores) s.spores = j.spores.map((c) => ({ ...c }));
 	if (j.mould) s.mould = { at: [...j.mould.at], max: j.mould.max }; else if (s.rev >= MOULD_REV) s.mould = null;
 	recount(s);
@@ -446,7 +455,7 @@ export const progress = (s) => cleared(s);
 export const place = (s) => { if (s.train) return 'The training course'; const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + (w.of > 1 ? ' ' + w.n + ' of ' + w.of : ''); };
 /** The name of the area a run is in. */
 export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name; };
-export const label = (s) => (s.phase === 'won' ? (s.act === 2 ? 'Through ' + AREAS[ACT2(s.rev)[ACT2(s.rev).length - 1]].name.replace(/^The /, 'the ') : BOSS_NAME + ' is beaten') : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+export const label = (s) => (s.phase === 'won' ? (s.act === 2 ? 'Through ' + AREAS[ACT2(s.rev, s.branch2)[ACT2(s.rev, s.branch2).length - 1]].name.replace(/^The /, 'the ') : BOSS_NAME + ' is beaten') : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };

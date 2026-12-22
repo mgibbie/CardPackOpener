@@ -40,7 +40,7 @@ function through(s, door = s.lvl.exit) { s.things = []; s.traps = []; Object.ass
 }
 // ---------- deeper
 {
-	const s = beaten(11), hall = s.level, gold0 = s.p.gold;
+	const s = beaten(11, 19), hall = s.level, gold0 = s.p.gold;   // (rules 19: act 2 ends with the Hollows; from rules 20 it goes on: descent_branch_test)
 	through(s, s.lvl.exit2);
 	const w = E.whereIs(s);
 	A(s.phase === 'play' && s.act === 2 && s.level === hall + 1 && w.area === 'hollows' && w.n === 1 && w.of === 3 && s.lvl.area === 'hollows' && E.place(s) === 'The Fungal Hollows 1 of 3', 'deeper: act 2, the Fungal Hollows, level 1 of 3', [s.level, w]);
