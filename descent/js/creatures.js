@@ -238,6 +238,7 @@ export function touch(s, KINDS, input) {
 		}
 		if (th.stun > 0 || !K.bite) continue;                     // (a grasper does not bite: it holds)
 		if (th.k === 'gearmaw' && th.st === 3) continue;          // hanging open, it can not bite
+		if (th.k === 'mothercap' && th.st === 2) continue;        // (rules 29) breathing, her gills open, she can not
 		if (th.k === 'keeper' && !s.guild.hostile) continue;      // a tollkeeper at peace does you no harm
 		if (th.k === 'armour' && (th.st === 0 || th.ax > 0)) continue;   // a statue, or one still lifting its head
 		if (!hurtPlayer(s, K.bite, srcBite(th))) continue;

@@ -45,6 +45,7 @@ frostHooks.fauna = placeFrostFauna; frostHooks.fauna2 = placeFrostFauna2;
 import { MINESFAUNA_REV, placeMinesFauna, stepMinesFauna } from './minesfauna.js';
 import { WORKS_REV, worksify, stepWorks } from './works.js';
 import { CLOCKFAUNA_REV, placeClockFauna, stepClockFauna } from './clockfauna.js';
+import { MOTHER_REV, MC as MOTHER, grotto, stepMother } from './mothercap.js';
 import { MINES_REV, MINES2_REV, minify, railify, stepMines, cartPre, cartPost, dig } from './mines.js';
 
 wills.gearmaw = thinkBoss;
@@ -56,7 +57,7 @@ export const FORMAT = 1;
 //   3  the Rootworks' last level has two ways down: the Drowned Cisterns or the Ember Forge (3 levels each)
 //   4  then the Vaults (3 levels), before the Gearmaw
 //   5  the secret route (secret.js): the idol, the sealed door, the Hidden Archive
-export const RULES_REV = 28;
+export const RULES_REV = 29;
 /** Rules 10 (Plans/DESCENT_2_PLAN.md stage A): the Rootworks are built by gen2.js (the genre's rules; rooms of 10 x 8). */
 export const GEN2_REV = 10;
 /** Rules 11 (stage A3): gen2's machine rooms (2 x 1, 1 x 2, 2 x 2) and feelings (pitch dark: torches, the light low;
@@ -114,6 +115,10 @@ export { WORKS_REV };
 /** Rules 28 (stage C): the Clockwork Depths' eight automata (clockfauna.js): coglings, spring hoppers, brass turrets, rollers,
  *  sentries, copper drones, boiler imps and magnet bots, laid on after the belts, gates and saws. */
 export { CLOCKFAUNA_REV };
+/** Rules 29 (stage C, the owner's pick): MOTHER CAP, act 2's boss, in her grotto below the Clockwork Depths (mothercap.js).
+ *  Beaten, her grotto's way out wins the run (and pays her stars). */
+export { MOTHER_REV };
+export const MOTHER_NAME = 'Mother Cap';
 /** Act 2's areas, in order (more come, then its boss; until then the last act-2 level's exit wins the run). */
 export const ACT2 = (rev, branch2 = '') => (rev >= 27 ? ['hollows', branch2 || 'frost', 'clockwork'] : rev >= 20 ? ['hollows', branch2 || 'frost'] : rev >= DEEP_REV ? ['hollows'] : []);   // (rules 20: the branch below the Hollows)
 const GEN2_AREAS = (rev) => (rev >= 27 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal', 'clockwork'] : rev >= 20 ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows', 'frost', 'crystal'] : rev >= DEEP_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive', 'hollows'] : rev >= VAULT_REV ? ['roots', 'cisterns', 'forge', 'vaults', 'archive'] : rev >= FORGE_REV ? ['roots', 'cisterns', 'forge'] : rev >= CIST_REV ? ['roots', 'cisterns'] : rev >= GEN2_REV ? ['roots'] : []);
@@ -142,6 +147,7 @@ export function whereIs(s, level = s.level) {
 	if (left === 1) return { area: 'boss', n: 1, of: 1 };
 	left -= 1;   // (past the Gearmaw's hall: act 2, rules 15)
 	for (const a of ACT2(s.rev, s.branch2)) { if (left <= AREAS[a].levels) return { area: a, n: left, of: AREAS[a].levels, act: 2 }; left -= AREAS[a].levels; }
+	if (s.rev >= MOTHER_REV) return { area: 'boss2', n: 1, of: 1, act: 2 };   // (rules 29: Mother Cap's grotto)
 	return { area: 'boss', n: 1, of: 1 };
 }
 /** Act 2's levels (0 before rules 15). */
@@ -153,7 +159,7 @@ export const VIEW_W = 400, VIEW_H = 225;   // the camera is close (plan section 
 export const LEVELS = 10;                  // a run by today's rules: 4 + 3 + 3 levels, then the Gearmaw's hall (levelsOf(s) for a given run)
 export const BOSS_NAME = 'The Gearmaw';
 // stars are paid once, when a run ends (plan section 12): 1 a level cleared, 1 per 2,000 gold, 25 for the Gearmaw
-export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15, DEEP: 10 });   // (DEEP: act 2 come through, rules 15)
+export const STARS = Object.freeze({ LEVEL: 1, GOLD_PER: 2000, BOSS: 25, ARCHIVE: 15, DEEP: 10, MOTHER: MOTHER.STARS });   // (MOTHER: Mother Cap beaten, rules 29)   // (DEEP: act 2 come through, rules 15)
 export const DOOR_TICKS = 18;              // a layer door takes this long; nothing else happens meanwhile
 export const AREA = 'The Rootworks';
 const TS = T * SUB;
@@ -301,8 +307,8 @@ function act(s, held, hit) {
 				else if (at.to) s.branch = at.to;   // the way down is chosen
 			s.bank = { levels: s.level, gold: goldOf(s) };   // what an abandoned run still pays: what you had at the last exit
 			if (s.act !== 2 && s.level > levelsOf(s)) { s.phase = 'won'; return true; }   // out of the Gearmaw's hall: the run is won
-			if (s.act === 2 && s.level >= levelsOf(s) + 1 + deepLevels(s)) { s.phase = 'won'; return true; }   // (act 2's last level, for now: up and out, won)
-			load(s, s.level === levelsOf(s) ? arena() : makeLevel(s, s.level + 1), s.level + 1);
+			if (s.act === 2 && s.level >= levelsOf(s) + 1 + deepLevels(s) + (s.rev >= MOTHER_REV ? 1 : 0)) { s.phase = 'won'; return true; }   // (rules 29: out of Mother Cap's grotto)   // (act 2's last level, for now: up and out, won)
+			load(s, s.level === levelsOf(s) ? arena() : s.rev >= MOTHER_REV && s.act === 2 && s.level === levelsOf(s) + 1 + deepLevels(s) ? grotto() : makeLevel(s, s.level + 1), s.level + 1);
 			return true;
 		}
 		if (at && at.kind === 'sealed') s.fx.push({ k: 'twang', x: s.p.x, y: s.p.y, layer: 0, t: 10 });
@@ -346,6 +352,7 @@ function world(s) {
 	stepForge(s);
 	stepSecret(s);
 	stepBoss(s);
+	if (s.rev >= MOTHER_REV) stepMother(s);   // (Mother Cap's end)
 	if (!s.train) stepHollowing(s);
 }
 
@@ -496,7 +503,7 @@ export const view = (s) => s;
 export function stars(s) {
 	if (s.train) return 0;
 	const won = s.phase === 'won';
-	const n = (cleared(s) - skipped(s)) * STARS.LEVEL + fdiv(goldOf(s), STARS.GOLD_PER) + (won || s.act === 2 ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0) + (won && s.act === 2 ? STARS.DEEP : 0);
+	const n = (cleared(s) - skipped(s)) * STARS.LEVEL + fdiv(goldOf(s), STARS.GOLD_PER) + (won || s.act === 2 ? STARS.BOSS : 0) + (s.archive ? STARS.ARCHIVE : 0) + (won && s.act === 2 ? STARS.DEEP : 0) + (won && s.act === 2 && s.rev >= MOTHER_REV ? STARS.MOTHER : 0);
 	return s.start ? fdiv(n, 2) : n;   // a tunnel run pays half
 }
 /** The stars an ABANDONED run pays: what was banked at the last exit. */
@@ -505,10 +512,10 @@ export const starsBanked = (s) => { if (s.train) return 0; const n = Math.max(0,
 export const progress = (s) => cleared(s);
 
 /** Where a level is, in words: "The Rootworks 2 of 4", or "The Gearmaw". */
-export const place = (s) => { if (s.train) return 'The training course'; const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name + (w.of > 1 ? ' ' + w.n + ' of ' + w.of : ''); };
+export const place = (s) => { if (s.train) return 'The training course'; const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : w.area === 'boss2' ? MOTHER_NAME : AREAS[w.area].name + (w.of > 1 ? ' ' + w.n + ' of ' + w.of : ''); };
 /** The name of the area a run is in. */
-export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : AREAS[w.area].name; };
-export const label = (s) => (s.phase === 'won' ? (s.act === 2 ? 'Through ' + AREAS[ACT2(s.rev, s.branch2)[ACT2(s.rev, s.branch2).length - 1]].name.replace(/^The /, 'the ') : BOSS_NAME + ' is beaten') : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
+export const areaName = (s) => { const w = whereIs(s); return w.area === 'boss' ? BOSS_NAME : w.area === 'boss2' ? MOTHER_NAME : AREAS[w.area].name; };
+export const label = (s) => (s.phase === 'won' ? (s.act === 2 && s.rev >= MOTHER_REV ? MOTHER_NAME + ' is beaten' : s.act === 2 ? 'Through ' + AREAS[ACT2(s.rev, s.branch2)[ACT2(s.rev, s.branch2).length - 1]].name.replace(/^The /, 'the ') : BOSS_NAME + ' is beaten') : s.phase === 'dead' ? 'Died on ' + (whereIs(s).area === 'boss' ? BOSS_NAME : whereIs(s).area === 'boss2' ? MOTHER_NAME : areaName(s) + (whereIs(s).of > 1 ? ' ' + whereIs(s).n : '')) : place(s) + (s.layer ? ' (behind a door)' : '')) + (s.p.gold ? ' · ' + s.p.gold + ' gold' : '');
 
 /** The engine, in the shape site/plat/tape.js Run wants. */
 export const ENGINE = { step, snapshot, restore };

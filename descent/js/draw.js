@@ -233,6 +233,7 @@ const BACKDROP = {
 	hollows: { far: '#0d0a14', mid: '#17121f', accent: '#2a1f38', lit: 'rgba(127,245,223,0.30)' },
 };
 BACKDROP.boss = BACKDROP.roots;
+AREA_LOOK.boss2 = AREA_LOOK.hollows;   // (rules 29: Mother Cap's grotto, for the place's name on arrival)
 const wrap = (v, m) => ((v % m) + m) % m;
 export function drawBackdrop(ctx, s, k, time, W, H) {
 	const area = s.lvl.area || 'roots', B = BACKDROP[area] || BACKDROP.roots, salt = s.level * 7 + 1;
@@ -1218,6 +1219,16 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		const d = th.vx < 0 ? -1 : 1, P0 = (v) => X(d > 0 ? v : w - v); ctx.fillStyle = DECOR.clockwork.brass; poly(ctx, [P0(0), Y(0.5), P0(w - 2), Y(0.5), P0(w), Y(1.5), P0(w - 2), Y(h - 0.5), P0(0), Y(h - 0.5)]);   // (point first)
 	} else if (th.k === 'spark') {   // (rules 28) a drone's spark
 		ctx.fillStyle = Math.floor(time / 50) % 2 ? '#fff2a8' : '#ffb040'; poly(ctx, [X(2), Y(0), X(4), Y(2), X(2), Y(4), X(0), Y(2)]);
+	} else if (th.k === 'mothercap') {   // (rules 29) Mother Cap: a great mushroom rooted in her grotto, her cap broad and spotted; breathing, her gills glow open
+		const D = DECOR.hollows, cx = w / 2, open = th.st === 2, heave = th.st === 1 ? Math.sin(time / 50) * 0.8 : Math.sin(time / 500) * 0.5, flash = th.tp > 0 && Math.floor(time / 50) % 2, rage = th.hp <= 7;
+		ctx.fillStyle = D.root || '#6b4a2e'; for (const d of [-1, 1]) for (let i = 0; i < 3; i++) poly(ctx, [X(cx + d * (4 + i * 3)), Y(h), X(cx + d * (6 + i * 5)), Y(h + 0.3), X(cx + d * (3 + i * 2)), Y(h - 4)]);
+		ctx.fillStyle = flash ? '#ffffff' : D.stem; poly(ctx, [X(cx - 7), Y(h), X(cx - 6), Y(16 + heave), X(cx + 6), Y(16 + heave), X(cx + 7), Y(h)]);
+		ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(X(cx + 2), Y(17 + heave), 4 * u, (h - 17) * u);
+		if (open) { ctx.fillStyle = D.glow; for (let i = 0; i < 9; i++) ctx.fillRect(X(cx - 17 + i * 4), Y(14 + heave), 1.6 * u, 4 * u); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(time / 120); ctx.fillStyle = D.glow; ctx.beginPath(); ctx.ellipse(X(cx), Y(16 + heave), 20 * u, 5 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+		else { ctx.fillStyle = D.capDark; poly(ctx, [X(cx - 19), Y(14 + heave), X(cx + 19), Y(14 + heave), X(cx + 15), Y(17 + heave), X(cx - 15), Y(17 + heave)]); }
+		ctx.fillStyle = flash ? '#ffffff' : rage ? '#a0386a' : D.cap; poly(ctx, [X(cx - 20), Y(14 + heave), X(cx - 17), Y(6 + heave), X(cx - 9), Y(1 + heave), X(cx), Y(0 + heave), X(cx + 9), Y(1 + heave), X(cx + 17), Y(6 + heave), X(cx + 20), Y(14 + heave)]);
+		ctx.fillStyle = D.capLit; for (const [sx, sy, r] of [[-10, 6, 2.4], [3, 3.5, 2], [12, 8, 1.8], [-3, 9, 1.4], [-15, 11, 1.2]]) { ctx.beginPath(); ctx.arc(X(cx + sx), Y(sy + heave), r * u, 0, Math.PI * 2); ctx.fill(); }
+		if (!th.dead) { const f = th.face; ctx.fillStyle = open ? D.glow : '#2a1838'; ctx.beginPath(); ctx.ellipse(X(cx - 2.5 + f * 1.5), Y(22 + heave), 1.4 * u, (open ? 0.6 : 1.8) * u, 0, 0, Math.PI * 2); ctx.ellipse(X(cx + 2.5 + f * 1.5), Y(22 + heave), 1.4 * u, (open ? 0.6 : 1.8) * u, 0, 0, Math.PI * 2); ctx.fill(); }
 	} else if (th.k === 'tortoise') {   // (rules 23) a glacier tortoise: a shell of glacier ice on stumpy legs, frost spreading under it
 		const f = th.face, cx = w / 2, step = th.dead ? 0 : Math.sin((th.x / 256) / 2) * 0.8;
 		ctx.fillStyle = th.dead ? PAL.stoneDark : '#6b7a5a'; poly(ctx, [X(cx - 6 + step), Y(h), X(cx - 6), Y(h - 3), X(cx - 3), Y(h - 3), X(cx - 3 - step), Y(h)]); poly(ctx, [X(cx + 3 + step), Y(h), X(cx + 3), Y(h - 3), X(cx + 6), Y(h - 3), X(cx + 6 - step), Y(h)]);
@@ -1479,6 +1490,9 @@ function drawFx(ctx, e, k, camX, camY) {
 		const a = 1 - e.t / 24;
 		ctx.fillStyle = 'rgba(214,230,150,' + (0.7 * (1 - a)) + ')';
 		for (let i = 0; i < 10; i++) { const ang = i * 0.63 + (e.x % 5), r = (4 + a * 22) * k; ctx.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7, 2 * k, 2 * k); }
+	} else if (e.k === 'roots') {   // (rules 29) Mother Cap's roots bursting up out of the floor: three tines, gnarled, then sinking back
+		const up = Math.min(1, (24 - e.t) / 5) * Math.min(1, e.t / 6), tall = 46 * up * k, D = DECOR.hollows;
+		for (const [dx, wd, hh] of [[-4, 5, 0.75], [0, 7, 1], [4, 5, 0.6]]) { ctx.fillStyle = '#6b4a2e'; poly(ctx, [x + (dx - wd / 2) * k, y, x + (dx + wd / 2) * k, y, x + (dx + 1) * k, y - tall * hh]); ctx.fillStyle = D.glow; ctx.fillRect(x + dx * k - 0.5 * k, y - tall * hh * 0.6, k, tall * hh * 0.3); }
 	} else if (e.k === 'steam') {   // (rules 28) a boiler imp's burst: a billow of white steam
 		const a = 1 - e.t / 30; ctx.fillStyle = 'rgba(235,238,245,' + (0.75 * (1 - a)) + ')';
 		for (let i = 0; i < 9; i++) { const ang = i * 0.7, r = (6 + a * 34) * k; ctx.beginPath(); ctx.arc(x + Math.cos(ang) * r, y + Math.sin(ang) * r * 0.7 - a * 10 * k, (4 + a * 6) * k, 0, Math.PI * 2); ctx.fill(); }

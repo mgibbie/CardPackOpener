@@ -32,7 +32,8 @@ import { Tape } from '../../site/plat/tape.js';
 // Rules 26 (the Crystal Mines' creatures) changed no byte.
 // Rules 27 (the Clockwork Depths) changed no byte.
 // Rules 28 (the Clockwork Depths' automata) changed no byte.
-export const REPLAY_FORMAT = 28;
+// Rules 29 (Mother Cap) changed no byte.
+export const REPLAY_FORMAT = 29;
 const CREW_REV = 6;
 export const REPLAY_CAP = 14000;
 export const REPLAY_RE = /^[A-Za-z0-9_-]{8,14000}$/;
