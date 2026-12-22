@@ -324,6 +324,8 @@ export function drawTiles(ctx, g, tx0, ty0, tx1, ty1, t, pal) {
 export function makeRenderer(canvas) {
 	const ctx = canvas.getContext('2d');
 	let k = 1, caches = null, cacheOf = null;
+	// (stage B polish, the renderer's own memory, never the game's: the camera's lookahead, eased; a landing's shake)
+	const feel = { la: 0, lvl: -1, shake: 0, amp: 0, vy: new Map() };
 	const lights = new LightMap(Math.ceil(VIEW_W / T) + 5, Math.ceil(VIEW_H / T) + 5);
 	const shade = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(lights.w, lights.h) : Object.assign(document.createElement('canvas'), { width: lights.w, height: lights.h });
 	const sctx = shade.getContext('2d'), simg = sctx.createImageData(lights.w, lights.h);
@@ -338,7 +340,13 @@ export function makeRenderer(canvas) {
 			const fit = Math.min(cssW / VIEW_W, cssH / VIEW_H);
 			canvas.style.width = Math.floor(VIEW_W * fit) + 'px'; canvas.style.height = Math.floor(VIEW_H * fit) + 'px';
 		},
+		/** One frame. The view looks ahead of the adventurer (eased, drawing only: s.cam is put back after). */
 		draw(s, o = {}) {
+			const c0 = s.cam.x;
+			s.cam.x = lookAhead(s, o, feel);
+			try { R.frame(s, o); } finally { s.cam.x = c0; }
+		},
+		frame(s, o = {}) {
 			const time = o.time || 0, t = T * k, g = s.grids[s.layer], p = s.p;
 			if (!caches || cacheOf !== s.grids[0]) {
 				cacheOf = s.grids[0];
@@ -347,7 +355,7 @@ export function makeRenderer(canvas) {
 				caches = [mk(s.grids[0], { ...look, area: s.lvl.area }), mk(s.grids[1], { rock: PAL.back, lit: PAL.backLit, top: null, area: s.lvl.area })];
 			}
 			const blast = o.calm ? null : s.fx.find((e) => e.k === 'boom' && e.layer === s.layer && e.t > 8) || s.fx.find((e) => e.k === 'thud' && e.layer === s.layer && e.t > 16);
-			const amp = blast ? (blast.k === 'boom' ? 3 : 1) * k : 0;
+			const amp = Math.max(blast ? (blast.k === 'boom' ? 3 : 1) * k : 0, o.calm ? 0 : landShake(s, feel) * k);   // (and a heavy landing, by its weight)
 			const camX = s.cam.x * k + Math.round(Math.sin(time / 13) * amp), camY = s.cam.y * k + Math.round(Math.cos(time / 9) * amp), W = canvas.width, H = canvas.height;
 			// ---- the backdrop: the area's far cave and what stands in it, slower than the level (backdrop())
 			drawBackdrop(ctx, s, k, time, W, H);
@@ -646,6 +654,7 @@ function drawPlayer(ctx, p, k, camX, camY, time, who, thrown = -1) {
 		return;
 	}
 	const P = poseOf(p, time, thrown), lw = 2.2 * k;
+	if (p.inv > HARM.BLINK - 6 && p.inv <= HARM.BLINK) { const [hx, hy] = B(0, 11); hitStar(ctx, hx, hy, k, HARM.BLINK - p.inv, '#ff8a80'); }   // (stage B polish: just hit)
 	const [hx, hy] = B(P.hip[0] + P.lean * 0.3, P.hip[1]), [nx, ny] = B(P.neck[0] + P.lean, P.neck[1]);
 	// the far leg and arm first (darker), then the cloak, then the near ones
 	const leg = (i, col) => { const [fx, fy] = B(P.feet[i][0], P.feet[i][1]); limb(ctx, hx + (i ? 1 : -1) * k * f, hy, fx, fy, -P.legBend * k * f, lw, col); ctx.fillStyle = RIG.foot; ctx.fillRect(fx - (f > 0 ? 0.5 : 2.5) * k, fy - k, 3 * k, 1.6 * k); };
@@ -715,6 +724,39 @@ function depthShade(ctx, g, t, camX, camY, W, H) {
 	const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true;
 	ctx.drawImage(depthCan, tx0 * t - camX, ty0 * t - camY, w * t, h * t);
 	ctx.imageSmoothingEnabled = sm;
+}
+
+/** (stage B polish) The camera looks ahead: the view eases toward where the adventurer faces and runs, up to 40 px,
+ * kept inside the level. The renderer's own memory: the game's camera (s.cam) is not changed. calm: none (stills, tests). */
+const LOOK_MAX = 40, LOOK_EASE = 0.05;
+export function lookAhead(s, o, feel) {
+	const p = s.p, still = o.calm || s.phase !== 'play' || p.mode === 'climb' || p.mode === 'hang' || p.hp <= 0;
+	if (s.level !== feel.lvl || o.calm) { feel.la = 0; feel.lvl = s.level; }
+	const want = still ? 0 : Math.max(-LOOK_MAX, Math.min(LOOK_MAX, p.face * 18 + (p.vx || 0) / 448 * 22));
+	feel.la += (want - feel.la) * LOOK_EASE;
+	const maxX = Math.max(0, s.lvl.w * T - VIEW_W);
+	return Math.max(0, Math.min(maxX, s.cam.x + Math.round(feel.la)));
+}
+/** (stage B polish) Screen shake by weight: a heavy thing that lands hard shakes the view, the heavier the more (up to 3),
+ * for a few frames. Seen from the things' fall speeds frame to frame, in the renderer's memory. -> the shake now, in px */
+const HEAVY = { rock: 1, armour: 2.5, crate: 1.5, skull: 0.5, gearmaw: 3, golem: 3 };
+export function landShake(s, feel) {
+	for (const th of s.things) {
+		if (th.layer !== s.layer) continue;
+		const was = feel.vy.get(th.id) || 0; feel.vy.set(th.id, th.held ? 0 : th.vy || 0);
+		const w = HEAVY[th.k]; if (!w || th.held) continue;
+		if (was > 700 && Math.abs(th.vy || 0) < 80) { feel.shake = 10; feel.amp = Math.max(feel.amp, Math.min(3, w * was / 1100)); }
+	}
+	if (feel.vy.size > 600) feel.vy.clear();
+	if (feel.shake <= 0) { feel.amp = 0; return 0; }
+	feel.shake--; return feel.amp * (feel.shake / 10);
+}
+/** (stage B polish) A hit: a bright star at the spot, gone in a few frames (gore-free). */
+function hitStar(ctx, x, y, u, age, col) {
+	const a = 1 - age / 6, r = (3 + age * 1.5) * u;
+	ctx.globalAlpha = Math.max(0, a); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, u * 1.2); ctx.lineCap = 'round'; ctx.beginPath();
+	for (let i = 0; i < 4; i++) { const an = i * Math.PI / 4 + 0.4; ctx.moveTo(x + Math.cos(an) * r * 0.35, y + Math.sin(an) * r * 0.35); ctx.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); ctx.moveTo(x - Math.cos(an) * r * 0.35, y - Math.sin(an) * r * 0.35); ctx.lineTo(x - Math.cos(an) * r, y - Math.sin(an) * r); }
+	ctx.stroke(); ctx.globalAlpha = 1;
 }
 
 /** (stage B) The pools of water and magma, drawn as bodies from the drops counted per tile (s.wetW / s.wetM, 16 to a full
@@ -997,7 +1039,9 @@ function drawThing(ctx, th, k, camX, camY, time) {
 		ctx.restore();
 	}
 	if (th.fire > 0) flame(ctx, X(w / 2), Y(2), u * 0.9, time + th.id * 53);
+	if (th.stun > HARM.STUN - 6 && th.stun <= HARM.STUN && CREATURE_KINDS.has(th.k)) hitStar(ctx, X(w / 2), Y(h / 2), u, HARM.STUN - th.stun, '#fff6d8');   // (just hit)
 }
+const CREATURE_KINDS = new Set(['rat', 'wing', 'spider', 'maw', 'eel', 'ember', 'armour', 'grasp', 'keeper', 'pal', 'gearmaw', 'crypt']);
 
 function drawFx(ctx, e, k, camX, camY) {
 	const x = e.x / 256 * k - camX, y = e.y / 256 * k - camY;
