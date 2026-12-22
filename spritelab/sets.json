@@ -7,7 +7,7 @@
 	},
 	{
 		"id": "gemini-pilot-polished",
-		"name": "Gemini pilot — polished",
+		"name": "Gemini pilot — improved",
 		"base": "/spritelab/sets/gemini-pilot-polished/",
 		"meta": "/spritelab/sets/gemini-pilot-polished/meta.json"
 	},
@@ -19,7 +19,7 @@
 	},
 	{
 		"id": "gemini-canon-polished",
-		"name": "Gemini: canon with no sheet (42) — polished",
+		"name": "Gemini: canon with no sheet (42) — improved",
 		"base": "/spritelab/sets/gemini-canon-polished/",
 		"meta": "/spritelab/sets/gemini-canon-polished/meta.json"
 	},
@@ -31,7 +31,7 @@
 	},
 	{
 		"id": "gemini-b1-polished",
-		"name": "Gemini batch 1 (100 fakemon) — polished",
+		"name": "Gemini batch 1 (100 fakemon) — improved",
 		"base": "/spritelab/sets/gemini-b1-polished/",
 		"meta": "/spritelab/sets/gemini-b1-polished/meta.json"
 	},
@@ -43,7 +43,7 @@
 	},
 	{
 		"id": "gemini-b2-polished",
-		"name": "Gemini batch 2 (100 fakemon) — polished",
+		"name": "Gemini batch 2 (100 fakemon) — improved",
 		"base": "/spritelab/sets/gemini-b2-polished/",
 		"meta": "/spritelab/sets/gemini-b2-polished/meta.json"
 	},
@@ -55,7 +55,7 @@
 	},
 	{
 		"id": "gemini-b3-polished",
-		"name": "Gemini batch 3 (40 fakemon) — polished",
+		"name": "Gemini batch 3 (40 fakemon) — improved",
 		"base": "/spritelab/sets/gemini-b3-polished/",
 		"meta": "/spritelab/sets/gemini-b3-polished/meta.json"
 	},

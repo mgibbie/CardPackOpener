@@ -91,5 +91,32 @@ if (fs.existsSync(path.join(realDir, 'Idle.png'))) {
 	const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/sprites/pmdstyle.json'), 'utf8'));
 	A(R.sheets >= 1000 && R.ranges.colours.med >= 9 && R.ranges.outlineTint.p90 === 0 && R.ranges.footOutline.med === 1 && R.ranges.satShift.med > 0.1, `the house style's ranges, measured on ${R.sheets} real sheets, are kept (pmdstyle.json)`);
 }
+// ---------- DETAIL (the owner, 2026-12-22: "a massive degradation of quality going between the input ... and the output").
+// Found: Gemini's drawings keep a creature's small details; the packing lost them. A palette of the commonest colours dropped
+// the small bright ones (the eyes, an ear's inside), and the block shrink let the big colour win every pixel.
+{
+	const PK = await imp('tools/sprites/pack.mjs');
+	// a battle sprite: a big pale body, a small green eye and a pink ear inside (rare, saturated: they matter)
+	const bat = blank(40, 40);
+	for (let y = 2; y < 38; y++) for (let x = 2; x < 38; x++) put(bat, x, y, x === 2 || x === 37 || y === 2 || y === 37 ? [0, 0, 0] : [214, 220, 190]);
+	for (let y = 10; y < 13; y++) for (let x = 12; x < 15; x++) put(bat, x, y, [90, 220, 60]);   // the eye
+	for (let y = 4; y < 6; y++) for (let x = 24; x < 27; x++) put(bat, x, y, [240, 120, 200]);   // the ear's inside
+	for (let k = 0; k < 14; k++) for (let y = 20 + k % 3; y < 21 + k % 3; y++) put(bat, 5 + k * 2, y, [200 - k * 6, 205 - k * 5, 180 - k * 4]);   // many near-greys (common-ish)
+	const pal = PK.salientPalette(bat), has = (c) => pal.some((q) => Math.abs(q[0] - c[0]) + Math.abs(q[1] - c[1]) + Math.abs(q[2] - c[2]) < 20);
+	A(has([90, 220, 60]) && has([240, 120, 200]) && pal[0].join() === '0,0,0' && pal.length <= 15, "the detail palette keeps the battle sprite's rare, saturated colours (the eye, the ear) and the black outline", pal);
+	const old = PK.paletteOf([bat], bat, 5), oldHas = (c) => old.some((q) => Math.abs(q[0] - c[0]) + Math.abs(q[1] - c[1]) + Math.abs(q[2] - c[2]) < 20);
+	A(!(oldHas([90, 220, 60]) && oldHas([240, 120, 200])), '(the old palette, cut to its commonest colours, loses them: what the owner saw)', old);
+	// a drawing at 4x: the eye a third of a block or so
+	const big = blank(64, 64);
+	for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) put(big, x, y, [214, 220, 190]);
+	for (let y = 20; y < 24; y++) for (let x = 20; x < 22; x++) put(big, x, y, [90, 220, 60]);   // 8 of a 4x4 block's 16
+	const vote = PK.downsampleVote(big, 4, pal), blockOld = PK.downsample(big, 4);
+	const at4 = (img, x, y) => px(img, x, y).slice(0, 3);
+	A(at4(vote, 5, 5).join() === '90,220,60' || at4(vote, 5, 5)[1] > 180 && at4(vote, 5, 5)[0] < 120, 'the voting shrink keeps a small salient detail (an eye half a block wide survives)', at4(vote, 5, 5));
+	const oldPath = PK.mapTo(blockOld, old), o5 = at4(oldPath, 5, 5);
+	A(!(o5[1] > 180 && o5[0] < 120), '(the old path, shrink then its common-colour palette, turns that eye into a body colour: the eye was lost)', o5);
+	const tall = blank(96, 96); for (let y = 6; y < 94; y++) for (let x = 20; x < 70; x++) put(tall, x, y, [100, 100, 100]);
+	A(PK.pmdHeight(tall) === Math.round(88 * 0.36) && PK.pmdHeight(null) === 24, "PMD's height for a creature: 0.36 of its battle sprite's (the real sheets' median)", PK.pmdHeight(tall));
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

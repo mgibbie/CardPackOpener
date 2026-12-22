@@ -194,6 +194,45 @@ export function downsample(img, f) {
 	return o;
 }
 
+// ------------------------------------------------------------------ DETAIL (the owner, 2026-12-22: "There is a massive
+// degradation of quality going between the input ... and the output"). Found: Gemini's own drawings keep the creature's
+// details (eyes, ear insides, stripes); the packing lost them, (1) the palette kept only the commonest colours, so the small
+// bright ones went, and (2) a creature was shrunk well under PMD's size for it. In detail mode: the palette is the BATTLE
+// SPRITE's own colours chosen by how much they matter (a rare saturated or very dark/light colour counts like a common one);
+// each pixel of the shrink is a vote among those colours, and a salient one wins with a third of the votes; and the height
+// is PMD's for the creature (real sheets: 0.36 of the battle sprite's height, the median).
+const sat = (c) => { const mx = Math.max(...c), mn = Math.min(...c); return mx ? (mx - mn) / mx : 0; };
+export function salientPalette(battle, max = MAX_COLOURS) {
+	const cnt = new Map();
+	for (let i = 0; i < battle.d.length; i += 4) if (battle.d[i + 3] >= 128) { const k = (battle.d[i] << 16) | (battle.d[i + 1] << 8) | battle.d[i + 2]; cnt.set(k, (cnt.get(k) || 0) + 1); }
+	const tot = [...cnt.values()].reduce((a, b) => a + b, 0) || 1;
+	const items = [...cnt].map(([k, n]) => { const c = [k >> 16, (k >> 8) & 255, k & 255], L = lum(c); return { c, score: n / tot + 0.04 * sat(c) + (L < 40 || L > 230 ? 0.03 : 0) }; });
+	items.sort((a, b) => b.score - a.score);
+	const keep = [];
+	for (const it of items) { if (keep.every((q) => wdist(it.c, q) > 30)) keep.push(it.c); if (keep.length >= max - 1) break; }
+	keep.sort((a, b) => lum(a) - lum(b));
+	if (!keep.length || lum(keep[0]) > 40) keep.unshift([0, 0, 0]);
+	return keep.slice(0, max);
+}
+export function downsampleVote(img, f, pal) {
+	const tw = Math.max(1, Math.round(img.w / f)), th = Math.max(1, Math.round(img.h / f)), o = blank(tw, th), near = new Map();
+	const fx = img.w / tw, fy = img.h / th;
+	const nearest = (r, g, b) => { const k = (r << 16) | (g << 8) | b; let p = near.get(k); if (p === undefined) { let bd = Infinity; pal.forEach((q, j) => { const d = wdist([r, g, b], q); if (d < bd) { bd = d; p = j; } }); near.set(k, p); } return p; };
+	for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
+		const sx0 = Math.floor(x * fx), sx1 = Math.max(sx0 + 1, Math.floor((x + 1) * fx)), sy0 = Math.floor(y * fy), sy1 = Math.max(sy0 + 1, Math.floor((y + 1) * fy));
+		const votes = new Map(); let n = 0, tot = 0;
+		for (let sy = sy0; sy < sy1; sy++) for (let sx = sx0; sx < sx1; sx++) { tot++; const i = at(img, sx, sy); if (!img.d[i + 3]) continue; n++; const j = nearest(img.d[i], img.d[i + 1], img.d[i + 2]); votes.set(j, (votes.get(j) || 0) + 1); }
+		if (n * 2 < tot) continue;
+		let top = -1, tn = 0; for (const [j, m] of votes) if (m > tn) { tn = m; top = j; }
+		// (a salient colour, an eye or an ear's inside, wins the pixel with a third of its votes)
+		for (const [j, m] of votes) if (j !== top && m * 3 >= n && (sat(pal[j]) > sat(pal[top]) + 0.25 || Math.abs(lum(pal[j]) - lum(pal[top])) > 85)) { top = j; break; }
+		const t = at(o, x, y), c = pal[top]; o.d[t] = c[0]; o.d[t + 1] = c[1]; o.d[t + 2] = c[2]; o.d[t + 3] = 255;
+	}
+	return o;
+}
+/** PMD's height for a creature: its battle sprite's height x 0.36 (the real sheets' median), kept to 18..40 px. */
+export const pmdHeight = (battle) => { const b = battle && bbox(battle); return b ? Math.max(18, Math.min(40, Math.round(b.h * 0.36))) : 24; };
+
 // ------------------------------------------------------------------ 4. colours
 export function medianCut(cols, k) {
 	if (!cols.length) return [];
@@ -294,7 +333,7 @@ export const targetHeight = (battle, bst) => { const b = battle && bbox(battle);
 // raws: { Idle, Walk, Attack } raw grid images (any may be missing: Walk is needed; Idle falls back to Walk's first frames)
 // flips: { Idle|Walk|Attack: [rows] } — side rows (1 DownRight, 2 Right, 3 UpRight) the model drew facing LEFT, turned round
 // before the left-hand rows are mirrored from them (packSet's facing check finds them; the owner, 2026-12-18: Aurumoth's were)
-export function packCreature({ raws, battle = null, height = 24, cols = 4, flips = null }) {
+export function packCreature({ raws, battle = null, battleBack = null, height = 24, cols = 4, flips = null, detail = false }) {
 	const report = { warnings: [] };
 	const grids = {};
 	for (const [k, img] of Object.entries(raws)) if (img) grids[k] = cells(img, cols);
@@ -314,13 +353,15 @@ export function packCreature({ raws, battle = null, height = 24, cols = 4, flips
 	const ref = (g) => median([0, 2].flatMap((r) => g[r].map((c) => c.img.h)));
 	const block = blockSize(grids.Walk.flat().map((c) => c.img));
 	const nativeH = ref(grids.Walk) / block;
-	const H = Math.abs(nativeH - height) <= height * 0.25 ? nativeH : height;
+	const H = detail ? height : Math.abs(nativeH - height) <= height * 0.25 ? nativeH : height;   // (detail: exactly PMD's height)
+	// (both battle sprites: the back's own colours are the back views')
+	const vpal = detail && battle ? salientPalette(battleBack ? { d: Uint8ClampedArray.from([...battle.d, ...battleBack.d]) } : battle) : null;
 	report.block = +block.toFixed(2); report.nativeHeight = +nativeH.toFixed(1); report.height = +H.toFixed(1); report.target = height;
 	const small = {};
 	for (const [k, g] of Object.entries(grids)) {
 		const f = ref(g) / H;
 		small[k] = g.map((row) => {
-			const fs = row.map((c) => ({ img: downsample(c.img, f), ox: (c.cx - c.cellCx) / f, oy: (c.feet - c.cellBottom) / f }));
+			const fs = row.map((c) => ({ img: vpal ? downsampleVote(c.img, f, vpal) : downsample(c.img, f), ox: (c.cx - c.cellCx) / f, oy: (c.feet - c.cellBottom) / f }));
 			const mx = median(fs.map((x) => x.ox)), my = median(fs.map((x) => x.oy));
 			// (Attack keeps its own sideways and vertical motion, a few pixels at most; Idle and Walk stand still on the line)
 			const keep = k === 'Attack';
@@ -332,7 +373,7 @@ export function packCreature({ raws, battle = null, height = 24, cols = 4, flips
 	report.flipped = flips ? Object.fromEntries(Object.entries(flips).filter(([, v]) => v.length)) : {};
 	// 4. one palette for every frame
 	const all = Object.values(small).flatMap((g) => g.flat().map((x) => x.img));
-	const pal = paletteOf(all, battle);
+	const pal = vpal || paletteOf(all, battle);
 	const dark = pal[0];
 	for (const g of Object.values(small)) for (const row of g) for (const x of row) x.img = outline(mapTo(x.img, pal), dark);
 	report.palette = pal.length;
