@@ -22,6 +22,16 @@ export const MAX_RETRIGGER = 8;   // an item set off by another, at most this de
 const atomCache = new Map();
 const atomsOf = (type) => { let a = atomCache.get(type); if (!a) { a = compile(PIECES[type].betza); atomCache.set(type, a); } return a; };
 const clone = (o) => structuredClone(o);
+/** A match's own copy, by hand (several times faster than structuredClone; the search makes many). The ruleset is shared:
+ *  nothing changes it during a match. The log is shared too: act() appends to a fresh copy. */
+export function copyState(s) {
+	const n = { ...s, board: s.board.slice(), holes: s.holes.slice(), pieces: {}, reserve: [s.reserve[0].slice(), s.reserve[1].slice()], terrain: {},
+		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0] }, { ...s.vars[1] }], checks: s.checks.slice(), waits: s.waits.slice(),
+		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [] };
+	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
+	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
+	return n;
+}
 const other = (side) => 1 - side;
 
 // ---------------------------------------------------------------- setting up
@@ -150,8 +160,17 @@ export function attacked(s, sq, side) {
 }
 export const inCheck = (s, side) => royalsOf(s, side).some((k) => attacked(s, k.sq, other(side)));
 
+/** The side to act's actions, NOT checked for leaving its own royal attacked (the AI's search: a move that lets the
+ *  royal be taken simply loses there). */
+export function pseudoActions(s) { return gen(s); }
 /** The side to act's legal actions. */
 export function actions(s) {
+	if (s.result) return [];
+	const out = gen(s);
+	if (!s.rules.check) return out;
+	return out.filter((a) => !inCheck(doAct(copyState(s), a, 'probe'), s.side));   // legal: your own royal is not left attacked
+}
+function gen(s) {
 	if (s.result) return [];
 	const R = s.rules, side = s.side, out = [];
 	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side) pieceMoves(s, p, out);
@@ -164,8 +183,7 @@ export function actions(s) {
 		}
 	}
 	if (R.turn.acts.includes('wait') && (R.turn.waits === undefined || s.waits[side] < R.turn.waits)) out.push({ k: 'wait' });
-	if (!R.check) return out;
-	return out.filter((a) => !inCheck(doAct(clone(s), a, 'probe'), side));   // legal: your own royal is not left attacked
+	return out;
 }
 
 // ---------------------------------------------------------------- acting
@@ -174,14 +192,18 @@ export function act(s, a) {
 	const legal = actions(s);
 	const key = actKey(a);
 	if (!legal.some((m) => actKey(m) === key)) throw new Error('illegal action: ' + key);
-	const n = doAct(clone(s), a);
-	n.log.push(a);
+	const n = doAct(copyState(s), a);
+	n.log = s.log.concat([a]);
 	return n;
 }
 export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${a.type}@${a.to}` : 'w');
 
+/** One action applied to a copy, for the AI's search: everything happens (items, squares, the turn passing, the ways a
+ *  match ends) except the check for a side left with no action, which the search sees for itself. */
+export function searchAct(s, a) { return doAct(copyState(s), a, 'search'); }
 /** Applies an action to s (in place). mode 'probe': only the board (legality tests: no hooks, the turn does not pass);
- *  'fast': the board and the turn passing, no hooks or judging (perft, AI search); otherwise the whole thing. */
+ *  'fast': the board and the turn passing, no hooks or judging (perft); 'search': all but judging a side with no action
+ *  (the AI); otherwise the whole thing. */
 function doAct(s, a, mode) {
 	const probe = mode === 'probe' || mode === 'fast';
 	s.events = [];
@@ -208,7 +230,7 @@ function doAct(s, a, mode) {
 	if (mode === 'fast') { s.ply++; s.side = other(s.side); if (s.side === 0) s.turn++; return s; }
 	s.ply++;
 	if (--s.slots <= 0) endTurn(s);
-	judge(s);
+	judge(s, mode === 'search');
 	return s;
 }
 function capturePiece(s, by, victim, probe) {
@@ -267,7 +289,7 @@ function applyEffects(s, effects, depth, context, ctx) {
 
 // ---------------------------------------------------------------- the end of a match
 /** Checks the ruleset's goals; sets s.result = { winner (0 | 1 | -1 for a draw), why }. */
-function judge(s) {
+function judge(s, lite) {
 	if (s.result) return;
 	const R = s.rules, goal = (k) => R.goals.find((g) => g.k === k), may = (g, side) => !g.side || g.side === 'both' || g.side === side;
 	const end = (winner, why) => { s.result = { winner, why }; };
@@ -284,6 +306,7 @@ function judge(s) {
 	}
 	const g = goal('turnLimit');
 	if (g && s.turn > g.n) return end(other(g.side), 'out of turns');
+	if (lite) return;
 	// the side to act with nothing to do: checkmate, or stalemate
 	if (!actions(s).length) {
 		const side = s.side;
@@ -332,6 +355,6 @@ export function perft(s, depth) {
 	const list = actions(s);
 	if (depth <= 1) return list.length;
 	let n = 0;
-	for (const a of list) n += perft(doAct(clone(s), a, 'fast'), depth - 1);
+	for (const a of list) n += perft(doAct(copyState(s), a, 'fast'), depth - 1);
 	return n;
 }
