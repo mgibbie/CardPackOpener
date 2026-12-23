@@ -89,10 +89,13 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 #gc-win-lines .total { border-top: 2px solid #46595d; padding-top: 6px; margin-top: 6px; font-size: 20px; }
 /* a phone held upright: the board on top, the panels under it, side by side */
 @media (max-aspect-ratio: 4/5) {
-	#gc { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+	/* (the board has a fixed size on a phone held upright: it used to take the height the panels under it left, so it shrank
+	   when picking up a piece showed its card — the owner: "the grid should not resize ... It is jarring"; the panels scroll) */
+	#gc { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px; }
 	#gc-centre { grid-column: 1 / span 2; grid-row: 1; }
-	#gc-left { grid-column: 1; grid-row: 2; gap: 6px; }
-	#gc-right { grid-column: 2; grid-row: 2; gap: 6px; }
+	#gc-board { flex: none; height: min(calc(100vw - 16px), 50vh); }
+	#gc-left { grid-column: 1; grid-row: 2; gap: 6px; min-height: 0; overflow-y: auto; }
+	#gc-right { grid-column: 2; grid-row: 2; gap: 6px; min-height: 0; overflow-y: auto; }
 	.gc-plate { font-size: 20px; padding: 6px; }
 	#gc-info { min-height: 0; max-height: 170px; }
 	#gc-info h3 { display: none; }
