@@ -15,11 +15,24 @@
 //                     leadHeld      a side ends `turns` of its turns running with a score of n or more (score: the value it
 //                                   has taken less the value it has lost): it wins
 //   turn            { slots: actions a turn has, acts: which kinds are allowed (move, drop, wait), waits?: per match }
-//   drops           { rows: [rows a side may drop on, counted from its own back row] } or null
+//   drops           { rows: [rows a side may drop on, counted from its own back row] } or null; a drop needs the side to have
+//                   fewer pieces on the board than its cap (newMatch's cap), and its reserve not locked
+//   stalemate 'pat' a side with no move and no drop is stuck, waits or not: side 0's match ends in a stalemate (the run decides
+//                   what that costs), and a side in `pass` passes its turn instead
+//   promotion.enemy what the opponent's promoting pieces always become
+//   turn.waitSides  the sides that may wait (turn.waits: how many times a match; a side's vars.waits adds more)
+//   crumble         { at, fall }: a full turn with no capture fills a meter; full (at), `fall` squares are warned, and fall
+//                   (holes: what stands there is lost) at the end of the next turn; a capture empties the meter
+//   pawn            the ruleset's pawn (a Hex square makes pieces this)
 export const RULESETS = Object.freeze({
 	// PASSANT-LIKE (the owner's first ruleset): legal moves, castling, en passant, promotion; being stalemated loses; you may
 	// also win by taking all but the King, by 6 checks running, or by holding a score of +7 for 2 of your turns
 	passant: { name: 'Passant-like', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'lose', goals: [{ k: 'checkmate' }, { k: 'wipeNonRoyal', side: 0 }, { k: 'checksInRow', n: 6, side: 0 }, { k: 'leadHeld', n: 7, turns: 2, side: 0 }, { k: 'royalCaptured' }], turn: { slots: 1, acts: ['move', 'use'] }, drops: null },   // (royalCaptured: with two Kings there is no check, so a King can be taken; 'use': coins)
+	// GAMBONANZA-LIKE: no check (its King is an ordinary piece); capture every enemy piece to win, lose them all and you lose;
+	// one action a turn: move, LAND a piece from your Stock on your first two rows (under your cap), or WAIT (3 a game);
+	// pawns step one square; theirs always promote to a queen; Crumble after 5 full turns with no capture. The run sets the
+	// board's size and your cap.
+	gambit: { name: 'Gambonanza-like', w: 5, h: 5, pawn: 'gp', check: 0, castling: 0, enPassant: 0, promotion: { to: ['Q', 'R', 'B', 'N', 'gk'], enemy: ['Q'] }, stalemate: 'pat', pass: [1], goals: [{ k: 'captureAll' }], turn: { slots: 1, acts: ['move', 'drop', 'wait'], waits: 3, waitSides: [0] }, drops: { rows: [0, 1] }, crumble: { at: 5, fall: 2 } },
 	standard: { name: 'Chess', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'draw', goals: [{ k: 'checkmate' }], turn: { slots: 1, acts: ['move'] }, drops: null },
 });
 /** The standard starting position, as a setup: [{ type, side, x, y }]. */

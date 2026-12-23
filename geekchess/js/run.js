@@ -20,6 +20,7 @@ import { COINS } from './content/coins.js';
 import { BOSSES } from './content/bosses.js';
 import { streams, hashStr } from '../../site/plat/rng.js';
 import { choose } from './ai.js';
+import * as GR from './grun.js';   // (the Gambonanza-like run: a run whose mode is 'gambit')
 
 export const RUN_REV = 1;
 export const RUN = Object.freeze({
@@ -36,8 +37,10 @@ export const RUN = Object.freeze({
 const START = [['K', 4, 0], ['B', 2, 0], ['N', 6, 0], ...[1, 2, 3, 4, 5, 6].map((x) => ['P', x, 1])];
 
 // ---------------------------------------------------------------- the run
-/** A new run. seed: a number, or a string (the server's signed seed for a run that pays: it is hashed to the run's number). */
-export function newRun({ seed = 1, level = 1 } = {}) {
+/** A new run. seed: a number, or a string (the server's signed seed for a run that pays: it is hashed to the run's number).
+ *  mode: 'passant' (this file's run) or 'gambit' (grun.js). */
+export function newRun({ seed = 1, level = 1, mode = 'passant' } = {}) {
+	if (mode === 'gambit') return GR.newRun({ seed, level });
 	const run = {
 		rev: RUN_REV, seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level, bosses: 0, stage: 1, round: 1, phase: 'select', money: RUN.START_MONEY,
 		roster: START.map(([type, x, y]) => ({ type, x, y, mods: {} })), badges: [], coins: [],
@@ -84,6 +87,7 @@ export const difficulty = (armyList) => armyList.reduce((a, p) => a + (PIECES[p.
 
 /** The run-level actions open now. */
 export function runActions(run) {
+	if (run.mode === 'gambit') return GR.runActions(run);
 	if (run.phase === 'select') return isBoss(run) ? [{ k: 'pick', kind: 'boss' }] : [{ k: 'pick', kind: 'standard' }, { k: 'pick', kind: 'challenging' }, { k: 'pick', kind: 'skip' }];
 	if (run.phase === 'pack') return [...run.pack.map((_, i) => ({ k: 'pack', i })), { k: 'pack', i: -1 }];
 	if (run.phase === 'shop') {
@@ -101,6 +105,7 @@ export function runActions(run) {
 
 /** The next run after an action (the given run is untouched). */
 export function runAct(prev, a) {
+	if (prev.mode === 'gambit') return GR.runAct(prev, a);
 	const run = clone(prev);
 	run.log.push(a);
 	if (a.k === 'move') return matchMove(run, a.a);
@@ -220,33 +225,36 @@ function arrange(run, from, to) {
 }
 
 /** The stars a run pays when it ends (won or lost). */
-export const starsFor = (run) => run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
+export const starsFor = (run) => (run.mode === 'gambit' ? GR.starsFor(run) : passantStars(run));
+const passantStars = (run) => run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
 /** The opponent's seed for its next move in this run's match (the page and the server's check use the same). */
 export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
 
 // ---------------------------------------------------------------- the RECORD: a run as a short string, for the server
-// "<level>|<token>.<token>..." where a token is m<i> (the i-th of the match's legal actions, base 36), r<i> (the i-th of
-// runActions), a<x><y><x><y> (arrange) or s (resign). The rules make the lists the same everywhere, so the indices replay.
+// "<level><mode>|<token>.<token>..." where <mode> is nothing (Passant-like) or g (Gambonanza-like), and a token is m<i> (the
+// i-th of the match's legal actions, base 36), r<i> (the i-th of runActions), a<x><y><x><y> (arrange) or s (resign). The rules
+// make the lists the same everywhere, so the indices replay.
 /** A run's seed as it was given: a number stays a number (a string seed is hashed, a number is not). */
 export const seedOf = (str) => (/^\d+$/.test(String(str)) ? Number(str) : String(str));
 export function encode(run) {
-	let r = newRun({ seed: seedOf(run.seedStr), level: run.level });
+	let r = newRun({ seed: seedOf(run.seedStr), level: run.level, mode: run.mode || 'passant' });
 	const out = [];
 	for (const a of run.log) {
 		if (a.k === 'move') { const list = E.actions(r.match), key = E.actKey(a.a), i = list.findIndex((x) => E.actKey(x) === key); if (i < 0) throw new Error('a move that is not legal'); out.push('m' + i.toString(36)); }
 		else if (a.k === 'arrange') out.push('a' + a.from.join('') + a.to.join(''));
 		else if (a.k === 'resign') out.push('s');
-		else { const i = runActions(r).findIndex((x) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what); out.push('r' + i.toString(36)); }
+		else { const i = runActions(r).findIndex((x) => sameRunAct(x, a)); if (i < 0) throw new Error('a run action that is not open'); out.push('r' + i.toString(36)); }
 		r = runAct(r, a);
 	}
-	return r.level + '|' + out.join('.');
+	return r.level + (r.mode === 'gambit' ? 'g' : '') + '|' + out.join('.');
 }
-export const RECORD_RE = /^[0-3]\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
+const sameRunAct = (x, a) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what && (!a.at || (x.at && x.at[0] === a.at[0] && x.at[1] === a.at[1]));
+export const RECORD_RE = /^[0-3]g?\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
 /** The run a record plays to (a throw if it does not). each(run, action): called before each action (the server's check). */
 export function replayRecord(seed, acts, each = null) {
 	if (!RECORD_RE.test(acts)) throw new Error('not a record');
 	const [lv, body] = acts.split('|');
-	let run = newRun({ seed, level: Number(lv) });
+	let run = newRun({ seed, level: Number(lv[0]), mode: lv[1] === 'g' ? 'gambit' : 'passant' });
 	for (const t of body ? body.split('.') : []) {
 		const a = decodeToken(run, t);
 		if (each) each(run, a);
@@ -267,7 +275,7 @@ export function decodeToken(run, t) {
 export const replayParam = (run) => run.seedStr + '.' + encode(run).replace('|', '_').replace(/\./g, '-');
 /** -> { seed, record } from a replay param, or null. */
 export function parseReplay(p) {
-	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3])_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
+	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3]g?)_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
 	if (!m) return null;
 	return { seed: /^\d+$/.test(m[1]) ? Number(m[1]) : m[1], record: m[2] + '|' + m[3].replace(/-/g, '.') };
 }
@@ -281,8 +289,8 @@ export function enemyMoves(seed, acts) {
 export function aiAgrees(run, a) { const b = choose(run.match, { level: run.level, seed: aiSeed(run) }); return !!b && E.actKey(b) === E.actKey(a); }
 
 /** The run after its whole log (resume, replays). */
-export function replayRun({ seed, log, level = 1 }) {
-	let run = newRun({ seed, level });
+export function replayRun({ seed, log, level = 1, mode = 'passant' }) {
+	let run = newRun({ seed, level, mode });
 	for (const a of log) run = runAct(run, a);
 	return run;
 }
