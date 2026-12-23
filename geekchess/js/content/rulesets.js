@@ -19,7 +19,7 @@
 export const RULESETS = Object.freeze({
 	// PASSANT-LIKE (the owner's first ruleset): legal moves, castling, en passant, promotion; being stalemated loses; you may
 	// also win by taking all but the King, by 6 checks running, or by holding a score of +7 for 2 of your turns
-	passant: { name: 'Passant-like', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'lose', goals: [{ k: 'checkmate' }, { k: 'wipeNonRoyal', side: 0 }, { k: 'checksInRow', n: 6, side: 0 }, { k: 'leadHeld', n: 7, turns: 2, side: 0 }], turn: { slots: 1, acts: ['move'] }, drops: null },
+	passant: { name: 'Passant-like', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'lose', goals: [{ k: 'checkmate' }, { k: 'wipeNonRoyal', side: 0 }, { k: 'checksInRow', n: 6, side: 0 }, { k: 'leadHeld', n: 7, turns: 2, side: 0 }, { k: 'royalCaptured' }], turn: { slots: 1, acts: ['move', 'use'] }, drops: null },   // (royalCaptured: with two Kings there is no check, so a King can be taken; 'use': coins)
 	standard: { name: 'Chess', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'draw', goals: [{ k: 'checkmate' }], turn: { slots: 1, acts: ['move'] }, drops: null },
 });
 /** The standard starting position, as a setup: [{ type, side, x, y }]. */
