@@ -44,6 +44,47 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 #gc-promo-list { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 #gc-promo-list .bal-btn.focus, #gc-end .bal-btn.focus { outline: 3px solid #fff; outline-offset: 2px; }
 #gc-end p { font-size: 18px; color: #d8d8de; }
+/* ---- the run's screens (stage 4): the round select, the shop, a pack, your army's setup board */
+.gc-plate.shop { background: #5f7377; box-shadow: 0 4px 0 #435357; }
+.gc-note { font-size: 16px; color: #c9c9d0; margin: 4px 0; line-height: 1.35; }
+.gc-screen { flex: 1; width: 100%; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0; }
+.gc-screen[hidden] { display: none; }
+#gc-select { flex-direction: row; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.gc-round { background: #1f2024; border: 2px solid #2c2e34; border-radius: 12px; box-shadow: 0 4px 0 #0d0e10; padding: 12px; width: 230px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.gc-round h3 { margin: 0; font-size: 24px; font-weight: normal; }
+.gc-round.challenging h3 { color: #ff8a80; } .gc-round.skip h3 { color: #c9a8e8; } .gc-round.boss { border-color: #9b2f22; } .gc-round.boss h3 { color: #fda200; }
+.gc-round p { margin: 0; font-size: 17px; color: #d8d8de; }
+.gc-round .money, .gc-stat .money, .money { color: #fbfe7d; }
+.gc-round .gc-boss { font-size: 14px; color: #ffb3a8; line-height: 1.3; }
+.gc-round .gc-skip { font-size: 15px; color: #c9c9d0; line-height: 1.35; flex: 1; }
+.gc-round .bal-btn { margin-top: auto; align-self: stretch; }
+.gc-mini { display: grid; grid-template-columns: repeat(8, 22px); gap: 2px; }
+.gc-mini i { width: 22px; height: 24px; border-radius: 4px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.gc-mini i.l { background: #b2dafd; } .gc-mini i.d { background: #0864a5; }
+.gc-shop-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.gc-shop-row.bar { align-items: center; }
+.gc-offer { background: #1f2024; border: 2px solid #2c2e34; border-radius: 12px; box-shadow: 0 4px 0 #0d0e10; padding: 8px 10px; width: 118px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.gc-offer.sold { opacity: 0.35; }
+.gc-offer p { margin: 0; font-size: 15px; color: #e8e8ec; min-height: 2.4em; display: flex; align-items: center; }
+.gc-offer .bal-btn { align-self: stretch; }
+.gc-price { background: #fbfe7d; color: #1a1c24; border-radius: 10px; padding: 1px 10px; font-size: 15px; }
+.gc-icon, .gc-slot { display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+.gc-icon { width: 46px; height: 46px; }
+.gc-icon.badge, .gc-slot.badge { border-radius: 30%; background: #4a5060; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3); }
+.gc-icon.badge.uncommon, .gc-slot.badge.uncommon { background: #2e7d5a; } .gc-icon.badge.rare, .gc-slot.badge.rare { background: #2a5fa8; } .gc-icon.badge.epic, .gc-slot.badge.epic { background: #7a3fa8; }
+.gc-icon.coin, .gc-slot.coin { border-radius: 50%; background: #b48f34; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3); }
+.gc-slots .gc-slot { aspect-ratio: 1; border: 0; cursor: pointer; font-family: inherit; }
+.gc-slot.chosen, .gc-cell.chosen { outline: 3px solid #0fcdff; outline-offset: 1px; }
+[data-nav].focus { outline: 3px solid #ffffff; outline-offset: 2px; }
+#gc-army { width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+#gc-army[hidden] { display: none; }
+#gc-army h3 { margin: 0 0 6px; font-size: 18px; font-weight: normal; color: #e8e8ec; }
+#gc-army h3 small { color: #8c9a9e; font-size: 14px; }
+.gc-setup { display: grid; grid-template-columns: repeat(8, 46px); gap: 4px; }
+.gc-cell { width: 46px; height: 50px; border-radius: 8px; border: 0; padding: 0; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; overflow: hidden; }
+.gc-cell.l { background: #b2dafd; } .gc-cell.d { background: #0864a5; }
+#gc-win-lines { min-width: 240px; margin: 8px 0 12px; }
+#gc-win-lines .total { border-top: 2px solid #46595d; padding-top: 6px; margin-top: 6px; font-size: 20px; }
 /* a phone held upright: the board on top, the panels under it, side by side */
 @media (max-aspect-ratio: 4/5) {
 	#gc { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
@@ -61,6 +102,10 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 	.gc-hint { display: none; }
 	.gc-slots { gap: 6px; } .gc-slots i { aspect-ratio: auto; height: 34px; }
 	#gc-banner { font-size: 20px; }
+	.gc-round { width: 30%; min-width: 104px; padding: 8px; } .gc-round h3 { font-size: 17px; } .gc-round p { font-size: 14px; } .gc-mini { grid-template-columns: repeat(8, 11px); } .gc-mini i { width: 11px; height: 13px; } .gc-mini canvas { width: 11px !important; height: 13px !important; } .gc-round .gc-skip, .gc-round .gc-boss { font-size: 12px; }
+	.gc-shop-row { gap: 6px; } .gc-offer { width: calc((100% - 18px) / 4); min-width: 0; box-sizing: border-box; padding: 3px 4px; gap: 2px; } .gc-offer p { font-size: 11px; min-height: 0; } .gc-offer .bal-btn { font-size: 13px; padding: 2px 4px; } .gc-offer canvas { width: 26px !important; height: 32px !important; }
+	.gc-icon { width: 28px; height: 28px; font-size: 13px; } .gc-price { font-size: 12px; padding: 0 6px; } .gc-shop-row.bar .bal-btn { font-size: 13px; padding: 3px 8px; } #gc-army h3 small { display: none; } .gc-screen { gap: 6px; }
+	.gc-setup { grid-template-columns: repeat(8, 40px); gap: 3px; } .gc-cell { width: 40px; height: 44px; }
 }
 /* a phone on its side: narrow side columns */
 @media (max-height: 480px) and (min-aspect-ratio: 4/5) {
@@ -71,4 +116,10 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 	.gc-hint { display: none; }
 	#gc-banner { font-size: 16px; padding: 2px 12px; margin-bottom: 2px; }
 	.gc-slots i { aspect-ratio: auto; height: 28px; }
+	.gc-round { width: 170px; padding: 6px; gap: 3px; } .gc-round h3 { font-size: 17px; } .gc-round p { font-size: 13px; } .gc-round .gc-skip, .gc-round .gc-boss { font-size: 12px; }
+	.gc-shop-row { gap: 6px; } .gc-offer { width: 84px; padding: 3px 4px; gap: 2px; } .gc-offer p { font-size: 11px; min-height: 0; } .gc-offer .bal-btn { font-size: 13px; padding: 2px 4px; } .gc-offer canvas { width: 26px !important; height: 32px !important; }
+	.gc-icon { width: 28px; height: 28px; font-size: 13px; } .gc-price { font-size: 12px; padding: 0 6px; } .gc-shop-row.bar .bal-btn { font-size: 13px; padding: 3px 8px; }
+	#gc-army h3 small { display: none; }
+	.gc-setup { grid-template-columns: repeat(8, 34px); gap: 3px; } .gc-cell { width: 34px; height: 36px; } #gc-army h3 { font-size: 14px; margin-bottom: 2px; }
+	.gc-screen { gap: 6px; padding: 2px 0; }
 }
