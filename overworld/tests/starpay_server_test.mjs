@@ -625,7 +625,16 @@ try {
 		}
 		const racts = GR.encode(rr), re = await earn(s7, racts);
 		A(/^0r\|/.test(racts) && re.status === 200 && re.paid === GR.starsFor(rr) && re.paid >= 4, `a Rookery-like run (${rr.won} fights won): its record replayed and paid ${re.paid}`, re);
-		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7 + ge.paid + re.paid, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
+		// a Usurper-like run ("1u|..."): the same check, the same pay
+		const s8 = old(30);
+		let ur = GR.newRun({ seed: s8, level: 0, mode: 'usurp' });
+		for (let n = 0; n < 6000 && ur.phase !== 'lost' && ur.phase !== 'won'; n++) {
+			if (ur.phase === 'match') { if (ur.won >= 2 && ur.match.side === 0) { ur = GR.runAct(ur, { k: 'resign' }); continue; } ur = GR.runAct(ur, { k: 'move', a: ur.match.side === 0 ? GAI.choose(ur.match, { level: 3, seed: n + 1 }) : GAI.choose(ur.match, { level: ur.level, seed: GR.aiSeed(ur) }) }); }
+			else ur = GR.runAct(ur, GR.runActions(ur)[0]);
+		}
+		const uacts = GR.encode(ur), ue = await earn(s8, uacts);
+		A(/^0u\|/.test(uacts) && ue.status === 200 && ue.paid === GR.starsFor(ur), `a Usurper-like run (${ur.won} rounds won): its record replayed and paid ${ue.paid}`, ue);
+		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7 + ge.paid + re.paid + ue.paid, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);
