@@ -9,6 +9,7 @@
 //   special    never in a shop or a random pick (a boss's own piece)
 //   shape      drawn as this other piece (draw.js) }
 // The engine knows none of these by name: a ruleset or an item refers to them by their key.
+import { unitPieces } from './units.js';
 export const PIECES = Object.freeze({
 	P: { name: 'Pawn', betza: 'fmWfceFifmnD', value: 1, promotes: 1, pawnlike: 1 },
 	N: { name: 'Knight', betza: 'N', value: 3 },
@@ -34,4 +35,6 @@ export const PIECES = Object.freeze({
 	gp: { name: 'Pawn', betza: 'fmWfcF', value: 1, promotes: 1, shape: 'P', special: 1 },
 	gk: { name: 'King', betza: 'K', value: 3, shape: 'K', special: 1 },
 	gpn: { name: 'Leaping Pawn', betza: 'fmWfcFN', value: 3, promotes: 1, shape: 'P', special: 1 },   // (a pawn that may also move as a knight: Leapfrog)
+	// (the Usurper-like ruleset's units, their promoted forms, and its bosses' Rulers: content/units.js)
+	...unitPieces(),
 });

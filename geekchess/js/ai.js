@@ -21,6 +21,8 @@ export const LEVELS = Object.freeze([
 	{ name: 'Master', depth: 4, quiesce: 1, slip: 0, nodes: 60000 },
 ]);
 const WIN = 1000000;
+/** A buy-phase action (a deploy, a skip) is half a turn: the search does not count it as a ply of its depth. */
+const free = (a) => a.k === 'deploy' || a.k === 'skip';
 const QDEPTH = 4;
 
 /** How good the position is for `me`, in hundredths of a pawn. */
@@ -77,7 +79,7 @@ export function choose(state, { level = 2, seed = 1, nodes } = {}) {
 			// leaves do not look for it); otherwise a level that slips needs every root move's true value (a slip must not be
 			// a blunder): a full window; else alpha-beta
 			const stuck = !child.result && child.side !== me && !actions(child).length;
-			const v = stuck ? noMoves(child, ctx) : search(child, d - 1, L.slip || alpha === -Infinity ? -Infinity : alpha - 1, Infinity, ctx);
+			const v = stuck ? noMoves(child, ctx) : search(child, d - (free(a) ? 0 : 1), L.slip || alpha === -Infinity ? -Infinity : alpha - 1, Infinity, ctx);
 			round.push({ a, v });
 			if (v > alpha) alpha = v;
 			if (ctx.out) break;
@@ -112,7 +114,7 @@ function search(s, depth, alpha, beta, ctx) {
 	let best = max ? -Infinity : Infinity, any = false;
 	for (const a of list) {
 		const child = searchAct(s, a);
-		const v = search(child, depth - 1, alpha, beta, ctx);
+		const v = search(child, depth - (free(a) ? 0 : 1), alpha, beta, ctx);
 		if (!(royalTaken(child) && ownRoyalLost(child, s.side))) any = true;
 		if (max) { if (v > best) best = v; if (v > alpha) alpha = v; } else { if (v < best) best = v; if (v < beta) beta = v; }
 		if (alpha >= beta) break;

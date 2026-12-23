@@ -8,6 +8,7 @@
 //       f forward  b back  l left  r right  v vertical  s sideways; two letters together narrow it (fl, ff = narrow
 //       forward of an oblique leap, fs = wide forward)
 //   mode:  m moves only   c captures only   (neither: both)   e may also take en passant   i only a piece's first move
+//          x RANGED: takes without moving (a leap fires over pieces; a ride fires at the first piece on its line)
 //          n lame (blocked by the square on its way)   p hopper (rides, must jump one piece: a cannon)
 //          g grasshopper (lands just past the piece it jumps)
 //   Examples: the FIDE pawn is fmWfceFifmnD; a king K; a knight N; Passant's Archer B2 (and it shoots: content flag).
@@ -15,7 +16,7 @@
 const LEAPS = { W: [1, 0], F: [1, 1], D: [2, 0], N: [2, 1], A: [2, 2], H: [3, 0], C: [3, 1], Z: [3, 2], G: [3, 3] };
 const SHORT = { K: 'WF', Q: 'WWFF', R: 'WW', B: 'FF' };
 const DIRS = 'fblrvs';
-const MODES = 'mceinpg';
+const MODES = 'mceinpgx';
 
 /** All 8 symmetric turns of a leap (deduplicated). */
 export function turns([a, b]) {
@@ -80,8 +81,8 @@ export function compile(betza) {
 			if (num) range = Number(num);   // B2: a ride of at most 2; W3: a ride of at most 3
 			const specs = specsOf(dirs);
 			const vecs = turns(leap).filter(([dx, dy]) => !specs.length || specs.some((sp) => fits(sp, dx, dy)));
-			const m = modes.includes('m'), c = modes.includes('c');
-			atoms.push({ vecs, range, move: !c || m, capture: !m || c, ep: modes.includes('e'), initial: modes.includes('i'), lame: modes.includes('n'), hop: modes.includes('p'), grass: modes.includes('g') });
+			const x = modes.includes('x'), m = modes.includes('m') && !x, c = modes.includes('c') || x;
+			atoms.push({ vecs, range, move: !c || m, capture: !m || c, ep: modes.includes('e'), initial: modes.includes('i'), lame: modes.includes('n'), hop: modes.includes('p'), grass: modes.includes('g'), ranged: x });
 		}
 	}
 	return atoms;

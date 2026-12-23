@@ -11,6 +11,11 @@
 // moves (a move made through one is tagged a.boost: it may cost energy, vars[side].energy) and more.
 // A BONUS move: an item's effect { k: 'bonus', cost, only } offers the side one more move this turn (s.offer): its actions are
 // then the moves that fit `only`, each costing `cost` energy, and { k: 'decline' }.
+// DECKS (a ruleset with rules.buy, the Usurper-like): newMatch's decks = [{ cards: [{ type, cost, res }], start, income, cap }, ...]
+// give a side a deck, a hand of 3 drawn each turn, and POWER (vars[side].power). Its turn is a BUY phase ({ k: 'deploy', h, to }:
+// a hand card onto an empty square next to its Ruler, for its cost; or { k: 'skip' }), then a MOVE phase (one piece; not one
+// placed this turn). The hand is discarded after the buy phase; a card's Reserves run down as it is played.
+// RULER TILES (newMatch's rulerTiles = [{ move, place, ranged, attack }, ...]): extra [dx, dy] tiles for a side's royal pieces.
 //   act(state, action)        -> the next state (the given one is untouched); throws on an illegal action
 //   replay(record)            -> the state after { rules, setup, seed, items, ..., log: [actions] }
 //   attacked(state, sq, side) is sq attacked by `side`?      inCheck(state, side)
@@ -39,7 +44,8 @@ export function copyState(s) {
 	const n = { ...s, board: s.board.slice(), holes: s.holes.slice(), pieces: {}, reserve: [s.reserve[0].slice(), s.reserve[1].slice()], terrain: {},
 		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0], ...(s.vars[0].recruits ? { recruits: s.vars[0].recruits.slice() } : {}) }, { ...s.vars[1], ...(s.vars[1].recruits ? { recruits: s.vars[1].recruits.slice() } : {}) }], coins: [s.coins[0].slice(), s.coins[1].slice()], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
 		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [],
-		skip: s.skip.slice(), cap: s.cap.slice(), locked: s.locked.slice(), stockMax: s.stockMax.slice(), warn: s.warn.slice(), offer: s.offer ? { ...s.offer } : null, offerNext: null, spawns: s.spawns.map((x) => ({ ...x })) };   // (boosts: shared, nothing changes them in a match)
+		skip: s.skip.slice(), cap: s.cap.slice(), locked: s.locked.slice(), stockMax: s.stockMax.slice(), warn: s.warn.slice(), offer: s.offer ? { ...s.offer } : null, offerNext: null, spawns: s.spawns.map((x) => ({ ...x })),
+		decks: s.decks.map((d) => (d ? { cards: d.cards.map((c) => ({ ...c })), draw: d.draw.slice(), discard: d.discard.slice(), hand: d.hand.slice(), start: d.start, income: d.income, cap: d.cap, buys: d.buys } : null)), banned: s.banned.slice(), marks: s.marks.map((x) => ({ ...x })) };   // (boosts: shared, nothing changes them in a match)
 	n.reserve = [s.reserve[0].map(resCopy), s.reserve[1].map(resCopy)];
 	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status }, mods: { ...p.mods } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
 	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
@@ -55,7 +61,7 @@ export const isDark = (s, sq) => ((sq % s.w) + ((sq - (sq % s.w)) / s.w)) % 2 ==
 
 // ---------------------------------------------------------------- setting up
 /** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved?, mods? }]. coins: [[keys], [keys]] (consumables). */
-export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99], boosts = [{}, {}] }) {
+export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99], boosts = [{}, {}], decks = [null, null], rulerTiles = [{}, {}] }) {
 	const R = typeof rules === 'string' ? { ...RULESETS[rules], id: rules } : rules;
 	const n = R.w * R.h;
 	const s = {
@@ -65,14 +71,18 @@ export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [
 		// cap: most pieces a side may have on the board (drops); locked: its reserve can not be used; stockMax: most in reserve;
 		// skip: its turns still to be skipped; calm, warn, capt: Crumble (turns without a capture; the squares about to fall)
 		skip: [0, 0], cap: cap.slice(), locked: locked.slice(), stockMax: stockMax.slice(), calm: 0, warn: [], capt: 0,
-		boosts: boosts.map((b) => ({ ...b })), offer: null, offerNext: null, spawns: [],   // (spawns: pieces about to appear: { sq, type, side, at })   // (offer: a bonus move open now; offerNext: one an effect has just offered)
+		boosts: boosts.map((b) => ({ ...b })), offer: null, offerNext: null, spawns: [],   // (spawns: pieces about to appear: { sq, type, side, at })
+		decks: decks.map((d) => (d ? { cards: d.cards.map((c) => ({ ...c })), draw: [], discard: d.cards.map((_, i) => i), hand: [], start: d.start ?? 2, income: d.income ?? 1, cap: d.cap ?? 99, buys: d.buys ?? 1 } : null)),
+		rulerTiles: rulerTiles.map((t) => ({ ...t })), phase: 'move', half: 0, banned: [], marks: [], otc: -1, ring: 0,   // (phase: buy | move; half: side-turns so far; overtime's count and ring)   // (offer: a bonus move open now; offerNext: one an effect has just offered)
 	};
 	for (const sq of holes) s.holes[sq] = 1;
 	for (const [sq, t] of Object.entries(terrain)) s.terrain[sq] = { ...t };
 	for (const p of setup) place(s, p.type, p.side, p.y * R.w + p.x, p.moved ? 1 : 0, p.mods);
 	for (const side of [0, 1]) s.royals0[side] = royalsOf(s, side).length;
+	for (const side of [0, 1]) if (s.decks[side]) { s.vars[side].power = s.decks[side].start; shuffleDeck(s, side); }
 	for (const side of [0, 1]) fire(s, 'matchStart', { side });
 	fire(s, 'turnStart', { side: 0 });
+	if (s.rules.buy) beginBuy(s);
 	judge(s);   // (a match may begin over: a side with no move at all)
 	return s;
 }
@@ -99,7 +109,7 @@ const blocked = (s, sq) => s.holes[sq] || (s.terrain[sq] && TERRAIN[s.terrain[sq
 /** Can this piece be taken now? Not while SHIELDED or in STASIS, and an ELITE piece only when it is its side's last. */
 export function takeable(s, q) {
 	if (q.id === -1) return true;
-	if (q.status.shield || q.mods.stasis || q.mods.cloaked) return false;   // (cloaked: it looks like a duck to the other side)
+	if (q.status.shield || q.mods.stasis || q.mods.cloaked || q.mods.untouchable) return false;   // (untouchable: a boss's hound)   // (cloaked: it looks like a duck to the other side)
 	if (q.mods.elite) for (const id in s.pieces) { const o = s.pieces[id]; if (o.side === q.side && o.id !== q.id) return false; }
 	return true;
 }
@@ -122,7 +132,7 @@ function pieceMoves(s, p, out, opt = {}) {
 		else add(m);
 	};
 	const harms = (q) => !(p.mods.cloaked && (q.id === -1 || PIECES[q.type].royal));   // (a cloaked piece can not harm a King: no capture of one, no check)
-	const capture = (q, sq) => (def.shoots ? { k: 'move', id: p.id, from: p.sq, to: p.sq, cap: q.id, capSq: sq, stay: 1 } : { k: 'move', id: p.id, from: p.sq, to: sq, cap: q.id, capSq: sq });
+	const capture = (q, sq, at) => (def.shoots || (at && at.ranged) ? { k: 'move', id: p.id, from: p.sq, to: p.sq, cap: q.id, capSq: sq, stay: 1 } : { k: 'move', id: p.id, from: p.sq, to: sq, cap: q.id, capSq: sq });
 	const sets = [[atomsOf(p.type), null, false]];
 	if (!opt.plain) for (const bk of (s.boosts[p.side] && s.boosts[p.side][p.type]) || []) {
 		const B = BOOSTS[bk];
@@ -150,7 +160,7 @@ function pieceMoves(s, p, out, opt = {}) {
 					if (!screened) { if (occ) screened = true; if (a.grass && occ) continue; if (!a.range || n < a.range) continue; break; }
 					// past the screen: a grasshopper lands on the very next square; a hopper slides on
 					if (!occ) { if (a.move) push({ k: 'move', id: p.id, from: p.sq, to: sq }); if (a.grass) break; }
-					else { const q = at(occ); if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq)); break; }
+					else { const q = at(occ); if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq, a)); break; }
 				} else if (!occ) {
 					if (a.move) {
 						const m = { k: 'move', id: p.id, from: p.sq, to: sq };
@@ -163,7 +173,7 @@ function pieceMoves(s, p, out, opt = {}) {
 					}
 				} else {
 					const q = at(occ);
-					if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq));
+					if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq, a));
 					break;
 				}
 				if (a.range && n >= a.range) break;
@@ -173,6 +183,15 @@ function pieceMoves(s, p, out, opt = {}) {
 				}
 				tag = null; jump1 = false;
 				if (def.castles && R.castling && !p.moved && !opt.bare) castles(s, p, out);
+				// a Ruler's extra tiles: move (jumps to empty squares, never capturing), ranged (takes without moving), attack (jump captures)
+				const RT = def.royal && s.rulerTiles && s.rulerTiles[p.side];
+				if (RT && !opt.plain) {
+					const at = (dx, dy) => { const x = x0 + dx, y = y0 + dy * fwd; return x >= 0 && y >= 0 && x < s.w && y < s.h ? y * s.w + x : -1; };
+					const foe = (q) => { const id = q === opt.target ? -1 : s.board[q]; if (!id) return null; const o = id === -1 ? { ...FOE, side: 1 - p.side } : s.pieces[id]; return o.side !== p.side && takeable(s, o) ? o : null; };
+					if (!opt.bare) for (const [dx, dy] of RT.move || []) { const q = at(dx, dy); if (q >= 0 && !s.board[q] && !blocked(s, q)) push({ k: 'move', id: p.id, from: p.sq, to: q }); }
+					for (const [dx, dy] of RT.ranged || []) { const q = at(dx, dy); const o = q >= 0 && foe(q); if (o) push({ k: 'move', id: p.id, from: p.sq, to: p.sq, cap: o.id, capSq: q, stay: 1 }); }
+					for (const [dx, dy] of RT.attack || []) { const q = at(dx, dy); const o = q >= 0 && !blocked(s, q) && foe(q); if (o) push({ k: 'move', id: p.id, from: p.sq, to: q, cap: o.id, capSq: q }); }
+				}
 				if (opt.bare || opt.plain) return;
 				// the moves no Betza string says: a teleport (to any empty square), a shapeshifter's (as each piece next to it moves)
 				const tele = (t) => { tag = t; for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q)) push({ k: 'move', id: p.id, from: p.sq, to: q }); tag = null; };
@@ -256,11 +275,13 @@ export function actions(s) {
 function gen(s) {
 	if (s.result) return [];
 	const R = s.rules, side = s.side, out = [];
+	if (R.buy && s.decks[side] && s.phase === 'buy') return buyActions(s, side);   // (the buy phase: a deploy, or skip)
 	if (s.offer) {   // a bonus move open: the moves that fit it, or decline
 		for (const p of Object.values(s.pieces)) if (p.side === side) pieceMoves(s, p, out);
 		return [...out.filter((m) => fitsOffer(s, s.offer, m)), { k: 'decline' }];
 	}
-	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side && movable(s, p)) pieceMoves(s, p, out);
+	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side && movable(s, p) && p.placedAt !== s.half) pieceMoves(s, p, out);   // (placedAt: a unit deployed this turn waits)
+	if (R.buy && !out.length) return [{ k: 'pass' }];   // (a side that can not move passes: there is no stalemate here)
 	if (side === 0 && R.boss) narrowForBoss(s, out);
 	if (!out.length && s.slots0 && s.slots < s.slots0 && R.turn.acts.includes('move')) return [{ k: 'pass', end: 1 }];   // (a turn of several moves with nothing left to move: it ends)
 	if (R.turn.acts.includes('drop') && R.drops && !s.locked[side] && onBoard(s, side) < s.cap[side] && (s.vars[side].energy || 0) >= (R.drops.energy || 0)) {   // (energy: what a drop costs)
@@ -301,7 +322,7 @@ export function act(s, a) {
 	n.log = s.log.concat([a]);
 	return n;
 }
-export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${resKey(a.mods ? a : a.type)}@${a.to}` : a.k === 'use' ? `u${a.slot}${a.coin}@${a.target}` : a.k === 'pass' ? 'p' : a.k === 'decline' ? 'x' : 'w');
+export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${resKey(a.mods ? a : a.type)}@${a.to}` : a.k === 'use' ? `u${a.slot}${a.coin}@${a.target}` : a.k === 'pass' ? 'p' : a.k === 'decline' ? 'x' : a.k === 'deploy' ? `b${a.h}@${a.to}` : a.k === 'skip' ? 'k' : 'w');
 const onBoard = (s, side) => { let n = 0; for (const id in s.pieces) if (s.pieces[id].side === side) n++; return n; };
 /** Does a move fit a bonus offer's `only`: { id (that piece), not (not that piece), cap (a capture), boosted, types, nonPawn, near (next to that square), nonKing }? */
 function fitsOffer(s, o, m) {
@@ -330,6 +351,26 @@ function doAct(s, a, mode) {
 	const probe = mode === 'probe' || mode === 'fast';
 	s.events = [];
 	const side = s.side, bonus = !!s.offer && a.k !== 'decline';
+	if (a.k === 'deploy' || a.k === 'skip') {   // the buy phase: one card deployed (or none); then, its buys done, the move phase
+		const d = s.decks[side];
+		if (a.k === 'deploy') {
+			const ci = d.hand[a.h], c = d.cards[ci];
+			s.vars[side].power -= c.cost; c.res--;
+			if (c.creep) c.cost++;   // (a creeping card costs 1 more each time it is played)
+			d.hand.splice(a.h, 1); d.discard.push(ci);
+			const p = place(s, c.type, side, a.to, 1, c.mods); p.placedAt = s.half;
+			s.events.push({ k: 'deploy', id: p.id, type: c.type, sq: a.to });
+			if (!probe) fire(s, 'deploy', { side, piece: p, card: c });
+			d.left = (d.left ?? d.buys) - 1;
+		} else {
+			s.events.push({ k: 'skip', side }); if (!probe) fire(s, 'skip', { side }); d.left = 0;
+			if (s.rules.boss && s.rules.boss.k === 'autarch' && side === 0 && d.hand.length) { const h = roll(s, d.hand.length), ci = d.hand.splice(h, 1)[0]; d.cards[ci].res = 0; s.events.push({ k: 'stolen', type: d.cards[ci].type }); }   // (the Autarch: a skip, and it steals a card from your hand)
+		}
+		if (a.k === 'skip' || d.left <= 0 || !buyActions(s, side).some((x) => x.k === 'deploy')) { d.discard.push(...d.hand); d.hand = []; s.phase = 'move'; }
+		s.ply++;
+		if (mode !== 'probe' && mode !== 'fast') judge(s, mode === 'search');
+		return s;
+	}
 	if (bonus) { s.vars[side].energy = (s.vars[side].energy || 0) - s.offer.cost; s.offer = null; s.events.push({ k: 'bonus', side }); }
 	if (a.k === 'move') {
 		const p = s.pieces[a.id];
@@ -408,6 +449,10 @@ function capturePiece(s, by, victim, probe) {
 	const undying = victim.mods.undying || victim.status.undying || ((s.boosts[victim.side] && s.boosts[victim.side][victim.type]) || []).some((bk) => BOOSTS[bk] && BOOSTS[bk].undying);
 	if (undying && !victim.status.blessed) { const mods = { ...victim.mods }; delete mods.undying; delete mods.golden; s.reserve[victim.side].push(Object.keys(mods).length ? { type: victim.type, mods } : victim.type); s.events.push({ k: 'undying', id: victim.id, type: victim.type }); }
 	if (by.mods.cloaked) { delete by.mods.cloaked; s.events.push({ k: 'uncloak', id: by.id }); }
+	if (s.rules.boss && s.rules.boss.k === 'tyrant' && victim.side === 0 && !PIECES[victim.type].royal && !victim.mods.risen) {   // the Tyrant: it rises again, for them, on their back rank (once)
+		const back = []; for (let x = 0; x < s.w; x++) { const q = (s.h - 1) * s.w + x; if (!s.board[q] && !blocked(s, q)) back.push(q); }
+		if (back.length) { const np = place(s, victim.type, 1, back[roll(s, back.length)], 1, { risen: 1 }); s.events.push({ k: 'risen', id: np.id, type: np.type }); }
+	}
 	if (victim.status.blessed && s.reserve[victim.side].length < s.stockMax[victim.side]) { const mods = { ...victim.mods }; delete mods.golden; s.reserve[victim.side].push(Object.keys(mods).length ? { type: victim.type, mods } : victim.type); s.events.push({ k: 'blessed', id: victim.id, type: victim.type }); }   // (a BLESSED piece taken comes back to its reserve, as it was, but not golden)
 	s.events.push({ k: 'capture', by: by.id, victim: victim.id, type: victim.type });
 	const rec = { ...victim, value: PIECES[victim.type].value }, wasUnstable = !!(by.mods && by.mods.unstable);   // (made unstable BY this capture: it risks breaking from the next one)
@@ -451,11 +496,14 @@ function passTurn(s) {
 	const lg = s.rules.goals.find((g) => g.k === 'leadHeld');
 	if (lg) s.lead[side] = score(s, side) >= lg.n ? s.lead[side] + 1 : 0;   // (turns running with a lead of n or more)
 	if (s.rules.crumble && side === 1) crumble(s);
+	if (s.rules.overtime) overtime(s);
+	s.half++;
 	s.side = other(side);
 	if (s.side === 0) s.turn++;
 	s.slots = s.rules.turn.slots;
 	if (s.rules.boss || s.rules.spawn) turnRules(s);
 	s.slots0 = s.slots;   // (how many actions this turn began with)
+	if (s.rules.buy) beginBuy(s);
 	fire(s, 'turnStart', { side: s.side });
 	}
 	/** The rules that act as a turn begins: a boss's (more moves, an abduction, an infection, the duck moving) and spawners. */
@@ -524,6 +572,80 @@ export const tideOf = (s) => (s.rules.boss && s.rules.boss.k === 'tide' ? Math.m
 	};
 	for (let i = out.length - 1; i >= 0; i--) if (!keep(out[i])) out.splice(i, 1);
 	}
+// ---------------------------------------------------------------- decks, power, the buy phase (the Usurper-like)
+/** A deck's draw pile from its discard pile (cards with Reserves left), shuffled from the match's stream. */
+function shuffleDeck(s, side) {
+	const d = s.decks[side], pile = d.discard.filter((i) => d.cards[i].res > 0);
+	for (let i = pile.length - 1; i > 0; i--) { const j = roll(s, i + 1); [pile[i], pile[j]] = [pile[j], pile[i]]; }
+	d.draw = pile; d.discard = d.discard.filter((i) => d.cards[i].res <= 0);
+}
+/** A side's turn begins: its power grows (to its cap), it draws 3 (its pile shuffled again from the discards when it runs out). */
+function beginBuy(s) {
+	const side = s.side, d = s.decks[side];
+	if (!d) { s.phase = 'move'; return; }
+	s.vars[side].power = Math.min(d.cap, (s.vars[side].power || 0) + d.income);
+	d.hand = [];
+	for (let n = 0; n < 3; n++) {
+		if (!d.draw.length) shuffleDeck(s, side);
+		const i = d.draw.shift();
+		if (i === undefined) break;
+		if (d.cards[i].wild) d.cards[i].cost = 1 + roll(s, 4);   // (a wild card's cost is rolled each time it is drawn: 1 to 4)
+		d.hand.push(i);
+	}
+	d.left = d.buys;
+	s.phase = 'buy';
+	if (s.rules.boss) bossBuyStart(s, side);
+}
+/** The squares a side may deploy on: empty ones next to its Ruler(s), and its Ruler tiles' placement squares; not banned. */
+export function deploySquares(s, side) {
+	const out = new Set(), fwd = side === 0 ? 1 : -1, RT = s.rulerTiles[side] || {};
+	for (const r of royalsOf(s, side)) {
+		for (const q of neighbours(s, r.sq)) out.add(q);
+		const x0 = r.sq % s.w, y0 = (r.sq - x0) / s.w;
+		for (const [dx, dy] of RT.place || []) { const x = x0 + dx, y = y0 + dy * fwd; if (x >= 0 && y >= 0 && x < s.w && y < s.h) out.add(y * s.w + x); }
+	}
+	return [...out].filter((q) => !s.board[q] && !blocked(s, q) && !(side === 0 && s.banned.includes(q))).sort((a, b) => a - b);
+}
+function buyActions(s, side) {
+	const d = s.decks[side], out = [];
+	if (d.left > 0) {
+		const sqs = deploySquares(s, side), seen = new Set();
+		d.hand.forEach((ci, h) => {
+			const c = d.cards[ci], key = c.type + ':' + c.cost;
+			if (c.res <= 0 || c.cost > (s.vars[side].power || 0) || seen.has(key)) return;
+			seen.add(key);
+			for (const to of sqs) out.push({ k: 'deploy', h, to, type: c.type });
+		});
+	}
+	out.push({ k: 'skip' });
+	return out;
+}
+/** A boss's rule as a side's buy phase begins: the Baron bans squares, the Monarch marks a unit, then strikes it. */
+function bossBuyStart(s, side) {
+	const B = s.rules.boss;
+	if (side === 0 && B.k === 'baron') {   // four of your deploy squares are banned this turn
+		s.banned = [];
+		const sqs = deploySquares(s, 0);
+		for (let i = 0; i < 4 && sqs.length; i++) s.banned.push(sqs.splice(roll(s, sqs.length), 1)[0]);
+	}
+	if (side === 1 && B.k === 'monarch') {
+		s.marks = s.marks.filter((m) => { if (--m.left > 0) return true; const p = s.pieces[m.id]; if (p) { removePiece(s, p.id); s.events.push({ k: 'struck', id: p.id, type: p.type }); } return false; });
+		if (s.half % 4 === 1) { const mine = Object.values(s.pieces).filter((p) => p.side === 0 && !PIECES[p.type].royal && !s.marks.some((m) => m.id === p.id)); if (mine.length) { const p = mine[roll(s, mine.length)]; s.marks.push({ id: p.id, left: 2 }); s.events.push({ k: 'marked', id: p.id }); } }   // (every other of its turns)
+	}
+}
+/** OVERTIME (rules.overtime { at, every }): after `at` side-turns the outermost ring left is marked; `every` moves later it falls,
+ *  with whatever stands on it, and the next ring in is marked. */
+function overtime(s) {
+	const O = s.rules.overtime;
+	if (s.half + 1 < O.at) return;
+	const ringOf = (q) => { const x = q % s.w, y = (q - x) / s.w; return Math.min(x, y, s.w - 1 - x, s.h - 1 - y); };
+	if (s.otc < 0) { s.otc = O.every; s.warn = [...Array(s.w * s.h).keys()].filter((q) => !s.holes[q] && ringOf(q) === s.ring); return; }
+	if (--s.otc > 0) return;
+	for (const q of s.warn) dropSquare(s, q);
+	s.ring++;
+	s.otc = O.every;
+	s.warn = s.ring * 2 < Math.min(s.w, s.h) ? [...Array(s.w * s.h).keys()].filter((q) => !s.holes[q] && ringOf(q) === s.ring) : [];
+}
 /** CRUMBLE (the end of each full turn): a turn with no capture fills the meter, a capture empties it (and the warning goes).
  *  Full (rules.crumble.at), the squares warned a turn ago fall, taking what stands on them, and the next ones are warned. */
 function crumble(s) {
