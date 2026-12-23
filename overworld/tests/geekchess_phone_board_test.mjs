@@ -11,10 +11,19 @@ const srv = await guestServer(PORT), br = await launch();
 const box = (t) => t.ev(() => { const r = document.getElementById('gc-board').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)].join(','); });
 try {
 	for (const [vpName, vp] of [['upright', PORTRAIT], ['sideways', LANDSCAPE]]) {
-		for (const [what, q] of [['a Passant-like match', '?practice=1&seed=5'], ['a Rookery-like fight', '?new=1&mode=rook&seed=5&level=0']]) {
+		for (const [what, q] of [['a Passant-like match', '?practice=1&seed=5'], ['a Rookery-like fight', '?new=1&mode=rook&seed=5&level=0'], ['a Usurper-like match (its hand under the board)', '?new=1&mode=usurp&seed=5&level=0']]) {
 			const t = await openGame(br, PORT, 'geekchess', q, { vp });
 			await t.ready(); await sleep(400);
 			if (q.includes('rook')) { await t.click('[data-pick]'); await sleep(300); await t.click('[data-take="0"]'); await sleep(300); await t.click('[data-next]'); await sleep(700); }
+			if (q.includes('usurp')) {   // (deploy a card, so a piece can move: the hand empties as it is played)
+				await t.click('[data-pick="realm"]'); await sleep(300); await t.click('[data-take="0"]'); await sleep(300); await t.click('[data-go]'); await sleep(700);
+				const b0 = await box(t);
+				const h = await t.ev(() => window.__geekchess.legal().find((x) => x.k === 'deploy').h);
+				await t.click(`[data-hand="${h}"]`); await sleep(200);
+				const to = await t.ev((hh) => window.__geekchess.legal().find((x) => x.k === 'deploy' && x.h === hh).to, h);
+				await t.ev((sq) => window.__geekchess.choose(sq), to); await sleep(700);
+				A(b0 === (await box(t)), `${vpName}, ${what}: the board keeps its size as a card is chosen and played`, [b0, await box(t)]);
+			}
 			const before = await box(t);
 			// pick up a piece that can move (its card shows), then make the move
 			const a = await t.ev(() => window.__geekchess.legal().find((x) => x.k === 'move'));

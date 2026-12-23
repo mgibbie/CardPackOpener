@@ -23,6 +23,9 @@ try {
 	A(r.gambits.join() === 'lender' && r.phase === 'next' && await t.has('[data-go]'), 'Easy Credit taken; the next opponent, and Fight!');
 	await t.click('[data-go]'); await sleep(700);
 	A((await screen(t)) === 'match' && await t.ev(() => document.querySelector('[data-power]').textContent) === '3' && await t.has('[data-hand="0"]') && !(await t.ev(() => document.getElementById('gc-wait').hidden)), 'the match: 3 power, your hand of cards, Skip deploying');
+	// (the owner, 2026-12-23: the hand "more like a hand of cards like how it is in Battlecards": a fan under the board)
+	const fan = await t.ev(() => { const b = document.getElementById('gc-board').getBoundingClientRect(), cards = [...document.querySelectorAll('#gc-hand .gc-hcard')]; return { n: cards.length, under: cards.every((c) => c.getBoundingClientRect().top > b.bottom - 20), turned: cards.length < 2 || getComputedStyle(cards[0]).transform !== getComputedStyle(cards[cards.length - 1]).transform, parts: cards.every((c) => c.querySelector('.gem') && c.querySelector('.nm') && c.querySelector('canvas') && c.querySelector('.mini') && c.querySelector('.rs')) }; });
+	A(fan.n === 3 && fan.under && fan.turned && fan.parts, 'the hand is a fan of 3 cards under the board, each with its cost, name, unit, moves and Reserves', fan);
 	// deploy: tap a card that can be played, then a square next to your Ruler
 	const h = await t.ev(() => { const l = window.__geekchess.legal(); const d = l.find((a) => a.k === 'deploy'); return d ? d.h : -1; });
 	await t.click(`[data-hand="${h}"]`); await sleep(200);

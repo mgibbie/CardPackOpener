@@ -270,7 +270,7 @@ function cellTap(x, y) {
 }
 /** The badge and coin slots: owned ones show; in a match a coin is chosen to use; in the shop, to sell. */
 function slots() {
-	$('gc-extra').hidden = true;
+	$('gc-extra').hidden = true; $('gc-hand').hidden = true;
 	if (isR()) return rSlots();
 	if (isU()) return uSlots();
 	if (isG()) return gSlots();
@@ -858,22 +858,38 @@ function uSlots() {
 		if (k) { const D = UGAMBITS[k]; b.type = 'button'; b.dataset.nav = ''; b.dataset.gambit = i; b.className = 'gc-slot badge g-epic'; b.textContent = initials(D.name); b.onmouseenter = () => { info = { title: D.name, text: D.text }; panels(); }; b.onclick = () => { b.onmouseenter(); }; }
 		el.appendChild(b);
 	}
-	const ce = $('gc-coins'); ce.innerHTML = ''; ce.classList.add('stock');
-	if (S) {
-		const d = S.decks[0];
-		$('gc-coin-n').textContent = `${d.hand.length}`;
-		d.hand.forEach((ci, h) => {
-			const c = d.cards[ci], b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.dataset.hand = h;
-			b.className = 'gc-slot stockp' + (handSel === h ? ' chosen' : '') + (c.cost > (S.vars[0].power || 0) ? ' dear' : '');
-			b.appendChild(uCard(c, 26));
-			b.onmouseenter = () => { info = { title: `${PIECES[c.type].name}: ${c.cost} Power, ${c.res} Reserves`, text: unitText(c.type) + ' Choose it, then a square next to your Ruler, to deploy it.' }; panels(); };
-			b.onclick = () => { if (MODE === 'normal' && !busy && S.side === 0 && S.phase === 'buy' && legal.some((a) => a.k === 'deploy' && a.h === h)) { handSel = handSel === h ? -1 : h; sel = -1; sfx.select(); } else { b.onmouseenter(); sfx.error(); } uSlots(); panels(); };
-			ce.appendChild(b);
-		});
-	} else {
-		$('gc-coin-n').textContent = `${RUN.upgrades.length}`;
-		for (const k of RUN.upgrades) { const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.className = 'gc-slot badge g-rare'; b.textContent = initials(UPGRADES[k].name); b.onmouseenter = () => { info = { title: UPGRADES[k].name, text: UPGRADES[k].text }; panels(); }; ce.appendChild(b); }
-	}
+	// the right column: your Ruler upgrades; your HAND is a fan of cards under the board (the owner, 2026-12-23: "my hand of cards
+	// to look more like a hand of cards like how it is in Battlecards")
+	const ce = $('gc-coins'); ce.innerHTML = ''; ce.classList.remove('stock');
+	$('gc-coin-h').textContent = 'Ruler upgrades'; $('gc-coin-n').textContent = `${RUN.upgrades.length}`;
+	for (const k of RUN.upgrades) { const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.className = 'gc-slot badge g-rare'; b.textContent = initials(UPGRADES[k].name); b.onmouseenter = () => { info = { title: UPGRADES[k].name, text: UPGRADES[k].text }; panels(); }; ce.appendChild(b); }
+	uHand();
+}
+/** Your hand, fanned under the board as Battlecards' is: each card its unit, its Power cost, its name, how it moves, its
+ *  Reserves. Hover lifts a card; tap one (it rises), then a square next to your Ruler to deploy it. A card you can not pay
+ *  for is dimmed. */
+function uHand() {
+	const el = $('gc-hand');
+	el.hidden = !S;
+	if (!S) return;
+	el.innerHTML = '';
+	const d = S.decks[0], n = d.hand.length, buy = S.side === 0 && S.phase === 'buy' && !S.result;
+	el.dataset.state = !n ? 'empty' : buy ? 'buy' : 'wait';
+	if (!n) { el.insertAdjacentHTML('beforeend', `<p class="gc-hand-note">${S.side === 0 && S.phase === 'move' ? 'Your hand is played out: move a piece. You draw 3 next turn.' : 'You draw 3 cards at the start of your turn.'} <span>Deck ${d.draw.length} · Discard ${d.discard.length}</span></p>`); return; }
+	d.hand.forEach((ci, h) => {
+		const c = d.cards[ci], base = c.type.replace(/_p$/, ''), U = UNITS[base], can = buy && legal.some((a) => a.k === 'deploy' && a.h === h);
+		const b = document.createElement('button'); b.type = 'button'; b.dataset.hand = h;
+		b.className = 'gc-hcard f-' + (U ? U.faction : 'realm') + (handSel === h ? ' chosen' : '') + (can ? '' : ' dear') + (c.type.endsWith('_p') ? ' promo' : '') + (U && U.elite ? ' elite' : '');
+		b.style.setProperty('--i', String(h - (n - 1) / 2));
+		const dia = moveDiagram(c.type, E), key = (v) => v.join(','), mv = new Set(dia.moves.map(key)), cp = new Set(dia.captures.map(key));
+		let grid = '';
+		for (let y = 2; y >= -2; y--) for (let x = -2; x <= 2; x++) { const k = key([x, y]); grid += `<i class="${!x && !y ? 'me' : mv.has(k) && cp.has(k) ? 'both' : mv.has(k) ? 'mv' : cp.has(k) ? 'cp' : ''}"></i>`; }
+		b.innerHTML = `<b class="gem">${c.cost}</b><span class="nm">${PIECES[c.type].name}</span><span class="art"></span><span class="mini">${grid}</span><b class="rs" title="Reserves">×${c.res}</b>`;
+		b.querySelector('.art').appendChild(pieceCanvas(c.type, 0, 40));
+		b.onmouseenter = () => { info = { title: `${PIECES[c.type].name}: ${c.cost} Power, ${c.res} Reserves`, text: unitText(c.type) + (can ? ' Tap it, then a square next to your Ruler, to deploy it.' : c.cost > (S.vars[0].power || 0) ? ` You have ${S.vars[0].power || 0} Power.` : '') }; panels(); };
+		b.onclick = () => { if (MODE === 'normal' && !busy && can) { handSel = handSel === h ? -1 : h; sel = -1; sfx.select(); } else { b.onmouseenter(); sfx.error(); } uHand(); panels(); };
+		el.appendChild(b);
+	});
 }
 const deploysOf = (h) => legal.filter((a) => a.k === 'deploy' && a.h === h);
 function uStats(stats) {   // (the first two show on a phone held upright)

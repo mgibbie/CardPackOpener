@@ -181,3 +181,25 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 .gc-tiles { display: grid; grid-template-columns: repeat(5, 12px); gap: 2px; } .gc-tiles i { width: 12px; height: 12px; background: #2a2c33; border-radius: 2px; }
 .gc-tiles i.me { background: #fff; } .gc-tiles i.move { background: #5efd65; } .gc-tiles i.place { background: #fbfe7d; } .gc-tiles i.ranged { background: #c79bff; } .gc-tiles i.attack { background: #ff6452; }
 @media (max-aspect-ratio: 4/5) { .gc-round.udeck { width: 46%; min-width: 140px; } .gc-round.udeck p { min-height: 0; } }
+
+/* ---- the Usurper-like hand: a fan of cards under the board, as in Battlecards */
+.gc-hand { flex: none; height: 176px; width: 100%; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 4px; }
+.gc-hand[hidden] { display: none; }
+.gc-hcard { --i: 0; position: relative; flex: none; width: 112px; height: 156px; margin: 0 -2px; padding: 0; border: 3px solid #e8e8ec; border-radius: 10px; background: linear-gradient(#2c2e36, #1d1e23); color: #fff; font-family: inherit; cursor: pointer;
+	transform: translateY(calc(var(--i) * var(--i) * 4px)) rotate(calc(var(--i) * 7deg)); transform-origin: 50% 120%; transition: transform 0.12s ease-out, box-shadow 0.12s; box-shadow: 0 6px 0 rgba(0,0,0,0.45); display: flex; flex-direction: column; align-items: center; }
+.gc-hcard.f-realm { border-color: #5fc3c0; } .gc-hcard.f-clan { border-color: #f0a050; } .gc-hcard.f-arsenal { border-color: #b07ae0; } .gc-hcard.f-dynasty { border-color: #e8cc5a; }
+.gc-hcard:hover, .gc-hcard:focus-visible { transform: translateY(-14px) rotate(0deg) scale(1.06); z-index: 2; }
+.gc-hcard.chosen { transform: translateY(-26px) rotate(0deg) scale(1.1); z-index: 3; box-shadow: 0 0 0 3px #0fcdff, 0 10px 0 rgba(0,0,0,0.45); }
+.gc-hcard.dear { filter: saturate(0.4) brightness(0.65); }
+.gc-hcard.promo .nm { color: #fbfe7d; } .gc-hcard.elite .nm { color: #ff8a7a; }
+.gc-hcard .gem { position: absolute; top: -9px; left: -9px; width: 28px; height: 28px; border-radius: 50%; background: #2a8fd8; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-weight: normal; font-size: 17px; }
+.gc-hcard .nm { margin-top: 6px; font-size: 13px; line-height: 1.05; min-height: 2.1em; padding: 0 4px 0 18px; text-align: center; }   /* (clear of the cost gem) */
+.gc-hcard .art { height: 46px; display: flex; align-items: flex-end; }
+.gc-hcard .mini { display: grid; grid-template-columns: repeat(5, 7px); gap: 1px; margin-top: 4px; }
+.gc-hcard .mini i { width: 7px; height: 7px; background: #3a3c44; border-radius: 1px; } .gc-hcard .mini i.me { background: #fff; } .gc-hcard .mini i.mv { background: #5efd65; } .gc-hcard .mini i.cp { background: #ff6452; } .gc-hcard .mini i.both { background: #fbfe7d; }
+.gc-hcard .rs { position: absolute; bottom: 3px; right: 5px; font-weight: normal; font-size: 13px; color: #d8d8de; }
+.gc-hand-note { margin: 0 0 30px; color: #8c9a9e; font-size: 15px; text-align: center; } .gc-hand-note span { display: block; font-size: 13px; }
+@media (max-aspect-ratio: 4/5) { #gc-centre:has(#gc-hand:not([hidden])) #gc-board { height: min(calc(100vw - 16px), 42vh); }   /* (a match with a hand: the board a little shorter, the same all match long) */
+	.gc-hand { height: 118px; } .gc-hcard { width: 74px; height: 104px; margin: 0 -6px; } .gc-hcard .art { height: 34px; } .gc-hcard .nm { font-size: 11px; } .gc-hcard .mini { grid-template-columns: repeat(5, 5px); } .gc-hcard .mini i { width: 5px; height: 5px; } }
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) { .gc-hand { height: 96px; } .gc-hcard { width: 64px; height: 88px; margin: 0 -4px; } .gc-hcard .art { height: 26px; } .gc-hcard .nm { font-size: 10px; min-height: 0; } .gc-hcard .mini { display: none; } }
+
