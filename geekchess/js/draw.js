@@ -47,9 +47,9 @@ function shapePath(ctx, sh) {
 }
 /** One piece, its feet at (cx, cy), `size` pixels wide. */
 export function drawPiece(ctx, type, side, cx, cy, size, opts = {}) {
-	const shapes = SHAPES[type] || SHAPES.P, C = SIDES[side], k = size / 100;
+	const look = (PIECES[type] && PIECES[type].shape) || type, shapes = SHAPES[look] || SHAPES.P, C = SIDES[side], k = size / 100;
 	ctx.save();
-	ctx.translate(cx, cy); ctx.scale(k * (side === 1 && (type === 'N' || type === 'camel') ? -1 : 1), k);   // (the opponent's horse faces the other way)
+	ctx.translate(cx, cy); ctx.scale(k * (side === 1 && (look === 'N' || look === 'camel') ? -1 : 1), k);   // (the opponent's horse faces the other way)
 	if (!opts.flat) { ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(8, -2, 40, 11, 0, 0, Math.PI * 2); ctx.fill(); }   // its shadow, toward the lower right
 	if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
 	ctx.lineJoin = 'round'; ctx.lineCap = 'round';

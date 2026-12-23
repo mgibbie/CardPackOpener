@@ -6,7 +6,8 @@
 //   castles    a royal piece that castles; castleRook: the piece it castles with
 //   shoots     its captures leave it where it stands (it takes from a distance)
 //   becomesVictim  it becomes the piece it takes (not a King)
-//   special    never in a shop or a random pick (a boss's own piece) }
+//   special    never in a shop or a random pick (a boss's own piece)
+//   shape      drawn as this other piece (draw.js) }
 // The engine knows none of these by name: a ruleset or an item refers to them by their key.
 export const PIECES = Object.freeze({
 	P: { name: 'Pawn', betza: 'fmWfceFifmnD', value: 1, promotes: 1, pawnlike: 1 },
@@ -29,4 +30,7 @@ export const PIECES = Object.freeze({
 	buffalo: { name: 'Buffalo', betza: 'NC', value: 11, special: 1 }, // knight and camel leaps (a boss's)
 	vampire: { name: 'Vampire', betza: 'Q2', value: 9, becomesVictim: 1, special: 1 },   // two squares any way; it becomes what it takes (a boss's)
 	dragonking: { name: 'Dragon King', betza: 'Q', value: 0, royal: 1, special: 1 },   // a King that moves as a queen (a boss's)
+	// (the Gambonanza-like ruleset's own: no check there, so its King is an ordinary piece; its pawn steps one square only)
+	gp: { name: 'Pawn', betza: 'fmWfcF', value: 1, promotes: 1, shape: 'P', special: 1 },
+	gk: { name: 'King', betza: 'K', value: 3, shape: 'K', special: 1 },
 });

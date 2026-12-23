@@ -10,7 +10,7 @@
 // by a NODE budget, not a clock, so the same position, level and seed always give the same move (spectating, tests).
 // Chance in the search: the copies draw from a stream derived from the match's, so the AI never sees the match's real
 // future rolls. Levels add deliberate, seeded slips.
-import { actions, pseudoActions, searchAct, inCheck, copyState } from './engine.js';
+import { actions, pseudoActions, searchAct, inCheck, copyState, resType } from './engine.js';
 import { PIECES } from './content/pieces.js';
 import { Rng, mix } from '../../site/plat/rng.js';
 
@@ -39,7 +39,7 @@ export function evaluate(s, me) {
 		if (p.status.frozen) pv -= 40;
 		v += sign * pv;
 	}
-	for (const side of [0, 1]) for (const t of s.reserve[side]) v += (side === me ? 1 : -1) * PIECES[t].value * 90;   // a piece in hand
+	for (const side of [0, 1]) for (const t of s.reserve[side]) v += (side === me ? 1 : -1) * PIECES[resType(t)].value * 90;   // a piece in hand
 	v += ((s.vars[me].gold || 0) - (s.vars[1 - me].gold || 0)) * 15;
 	return v;
 }
