@@ -616,7 +616,16 @@ try {
 		}
 		const gacts = GR.encode(gr), ge = await earn(s6, gacts), gforged = gacts.replace(/^0g\|/, '0|');
 		A(/^0g\|/.test(gacts) && GR.starsFor(gr) === gr.won * 2 && ge.status === 200 && ge.paid === gr.won * 2 && (await earn(s6, gforged)).status >= 400, `a Gambonanza-like run (${gr.won} games won): its record replayed and paid ${ge.paid}; the same record read as a Passant-like one is refused`, ge);
-		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7 + ge.paid, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
+		// a Rookery-like run ("1r|..."): the same check, the same pay
+		const s7 = old(30);
+		let rr = GR.newRun({ seed: s7, level: 0, mode: 'rook' });
+		for (let n = 0; n < 6000 && rr.phase !== 'lost' && rr.phase !== 'won'; n++) {
+			if (rr.phase === 'fight') { if (rr.won >= 2 && rr.match.side === 0) { rr = GR.runAct(rr, { k: 'resign' }); continue; } rr = GR.runAct(rr, { k: 'move', a: rr.match.side === 0 ? GAI.choose(rr.match, { level: 2, seed: n + 1 }) : GAI.choose(rr.match, { level: rr.level, seed: GR.aiSeed(rr) }) }); }
+			else { const acts = GR.runActions(rr); rr = GR.runAct(rr, acts.find((x) => x.k === 'next') || acts[0]); }
+		}
+		const racts = GR.encode(rr), re = await earn(s7, racts);
+		A(/^0r\|/.test(racts) && re.status === 200 && re.paid === GR.starsFor(rr) && re.paid >= 4, `a Rookery-like run (${rr.won} fights won): its record replayed and paid ${re.paid}`, re);
+		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7 + ge.paid + re.paid, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);

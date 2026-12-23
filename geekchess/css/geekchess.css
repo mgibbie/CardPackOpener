@@ -153,3 +153,16 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 @media (max-height: 480px) and (min-aspect-ratio: 4/5) {
 	.gc-setup.g { grid-template-columns: repeat(var(--cols, 8), 34px); } .gc-stock-box { height: 36px; font-size: 13px; }
 }
+
+/* ---- the Rookery-like screens */
+.gc-setup.r { display: flex; flex-direction: column; gap: 6px; grid-template-columns: none; }
+.gc-cont { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.gc-cont .gc-stock-box { min-width: 150px; text-align: left; }
+.gc-round.relic { width: 18%; min-width: 150px; } .gc-round.relic p { min-height: 7em; }
+.gc-round.event { width: auto; max-width: 560px; } .gc-round.event .bal-btn { display: block; width: 100%; margin-top: 6px; white-space: normal; }
+.gc-icon.badge.r-starter, .gc-slot.badge.r-starter { background: #8a6d2a; } .gc-icon.badge.r-uncommon, .gc-slot.badge.r-uncommon { background: #2a5fa8; } .gc-icon.badge.r-rare, .gc-slot.badge.r-rare { background: #7a3fa8; }
+.gc-icon.boost { border-radius: 30%; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; } .gc-icon.boost.r-common { background: #2e7d5a; } .gc-icon.boost.r-uncommon { background: #2a5fa8; } .gc-icon.boost.r-rare { background: #7a3fa8; } .gc-icon.boost.r-special { background: #8a2b3c; }
+.gc-icon.coin.potion, .gc-slot.coin.potion { background: #3f8f7a; }
+.gc-icon.token.gold { background: #b48f34; border-radius: 50%; } .gc-icon.token.squad, .gc-icon.token.reserve { background: #5a5c66; } .gc-icon.token.heal { background: #c0453d; }
+.gc-stat b.energy { color: #7ee0ff; }
+@media (max-aspect-ratio: 4/5) { .gc-round.relic { width: 46%; min-width: 140px; } .gc-round.relic p { min-height: 0; } .gc-cont .gc-stock-box { min-width: 110px; } }
