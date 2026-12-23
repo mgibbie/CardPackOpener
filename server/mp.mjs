@@ -140,7 +140,7 @@ const SOLO_REPLAY_RE = {
 	loaded: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Loaded: <seed>.<actions>
 	inkwell: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Inkwell: <seed>.<actions>
 	marblefall: /^[A-Za-z0-9_-]{1,24}\.[A-Za-z0-9_-]{1,6000}$/,   // Marblefall: <seed>.<actions> (marblefall/js/save.js)
-	geekchess: /^[A-Za-z0-9_-]{1,24}\.[0-3]_[A-Za-z0-9-]{0,14000}$/,   // Geek Chess: <seed>.<record> ('|' as '_', '.' as '-': geekchess/js/run.js replayParam)
+	geekchess: /^[A-Za-z0-9_-]{1,24}\.[0-3]g?_[A-Za-z0-9-]{0,14000}$/,   // Geek Chess: <seed>.<record> (g: a Gambonanza-like run) ('|' as '_', '.' as '-': geekchess/js/run.js replayParam)
 	// Rainbow Pets: the match's setup and actions, packed (rainbowpets/js/save.js packReplay: base64url JSON)
 	rpets: /^[A-Za-z0-9_-]{8,12000}$/,
 	descent: /^[A-Za-z0-9_-]{8,14000}$/,   // the seed and the input tape, packed (descent/js/replay.js REPLAY_CAP)

@@ -6,6 +6,9 @@
 //   const view = makeView(canvas);  view.draw(state, ui)  view.squareAt(clientX, clientY) -> sq | -1
 //   ui: { sel, targets: [{ to, cap }], cursor, last: { from, to }, theme, flash: [{ sq, t }] }
 import { PIECES } from './content/pieces.js';
+import { TERRAIN } from './content/terrain.js';
+// a special square's colour and letter (its name's first letter)
+const SQUARE = { gilded: '#f2c94c', aegis: '#5aa9e6', halo: '#c79bff', snare: '#5bbf6a', mirror: '#9fe7f5', hex: '#7a3fb0', spring: '#7fd1a0', pit: '#2b2b30', purse: '#e0b040', frost: '#bfe8ff', wall: '#6b6f7a', commission: '#ff9f5a' };
 
 export const THEMES = Object.freeze([
 	{ name: 'Glacier', light: '#b2dafd', dark: '#0864a5', side: '#05426e', lightSide: '#7fb3dc', back: '#0b3b52' },
@@ -105,7 +108,11 @@ export function makeView(canvas) {
 			ctx.fillStyle = 'rgba(255,255,255,0.14)'; roundRect(ctx, x + gap / 2 + 2, y + gap / 2 + 2, g.tile - gap - 4, (g.rowH - gap) * 0.22, rad * 0.6); ctx.fill();
 			if (ui.last && (ui.last.from === sq || ui.last.to === sq)) { ctx.fillStyle = HI.last; roundRect(ctx, x + gap / 2, y + gap / 2, g.tile - gap, g.rowH - gap, rad); ctx.fill(); }
 			const t = state.terrain[sq];
-			if (t) { ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = `${Math.round(g.tile * 0.2)}px m6x11, monospace`; ctx.fillText(t.k, x + g.tile / 2, y + g.rowH * 0.8); }
+			if (t) {   // a special square: an inset of its colour, and its letter
+				ctx.globalAlpha = 0.6; ctx.fillStyle = SQUARE[t.k] || '#ffffff'; roundRect(ctx, x + gap * 2, y + gap * 2, g.tile - gap * 4, g.rowH - gap * 4, rad * 0.7); ctx.fill(); ctx.globalAlpha = 1;
+				ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = `${Math.round(g.tile * 0.26)}px m6x11, monospace`; ctx.fillText((TERRAIN[t.k] ? TERRAIN[t.k].name : t.k)[0], x + g.tile * 0.2, y + g.rowH * 0.24);
+			}
+			if (state.warn && state.warn.includes(sq)) { ctx.fillStyle = 'rgba(255,60,60,0.32)'; roundRect(ctx, x + gap / 2, y + gap / 2, g.tile - gap, g.rowH - gap, rad); ctx.fill(); ctx.strokeStyle = 'rgba(255,90,90,0.95)'; ctx.lineWidth = g.tile * 0.05; ctx.beginPath(); ctx.moveTo(x + g.tile * 0.25, y + g.rowH * 0.2); ctx.lineTo(x + g.tile * 0.5, y + g.rowH * 0.55); ctx.lineTo(x + g.tile * 0.4, y + g.rowH * 0.8); ctx.moveTo(x + g.tile * 0.5, y + g.rowH * 0.55); ctx.lineTo(x + g.tile * 0.78, y + g.rowH * 0.62); ctx.stroke(); }   // (Crumble: about to fall)
 		}
 		const ring = (sq, color, width) => { const [x, y] = cell(sq); ctx.strokeStyle = color; ctx.lineWidth = width; roundRect(ctx, x + gap, y + gap, g.tile - gap * 2, g.rowH - gap * 2, rad); ctx.stroke(); };
 		if (ui.sel !== undefined && ui.sel >= 0) ring(ui.sel, HI.sel, g.tile * 0.07);
@@ -114,7 +121,13 @@ export function makeView(canvas) {
 		for (const p of order) {
 			if (ui.hide && ui.hide === p.id) continue;
 			const [x, y] = cell(p.sq);
-			drawPiece(ctx, p.type, p.side, x + g.tile / 2, y + g.rowH * 0.8, g.tile * 0.86);
+			const cx = x + g.tile / 2, base = y + g.rowH * 0.8;
+			if (p.mods.golden) { ctx.fillStyle = 'rgba(242,201,76,0.55)'; ctx.beginPath(); ctx.ellipse(cx, base, g.tile * 0.36, g.tile * 0.12, 0, 0, Math.PI * 2); ctx.fill(); }
+			if (p.status.shield) { ctx.strokeStyle = 'rgba(90,169,230,0.95)'; ctx.lineWidth = g.tile * 0.05; ctx.beginPath(); ctx.ellipse(cx, base, g.tile * 0.38, g.tile * 0.13, 0, 0, Math.PI * 2); ctx.stroke(); }
+			drawPiece(ctx, p.type, p.side, cx, base, g.tile * 0.86, p.mods.phantom ? { alpha: 0.55 } : {});
+			if (p.status.blessed) { ctx.strokeStyle = 'rgba(255,220,120,0.95)'; ctx.lineWidth = g.tile * 0.04; ctx.beginPath(); ctx.ellipse(cx, y - g.tile * 0.12, g.tile * 0.16, g.tile * 0.05, 0, 0, Math.PI * 2); ctx.stroke(); }
+			if (p.mods.elite) { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#1a1c24'; ctx.lineWidth = 2; const ey = y - g.tile * 0.1; ctx.beginPath(); ctx.moveTo(cx, ey - g.tile * 0.08); ctx.lineTo(cx + g.tile * 0.07, ey); ctx.lineTo(cx, ey + g.tile * 0.08); ctx.lineTo(cx - g.tile * 0.07, ey); ctx.closePath(); ctx.fill(); ctx.stroke(); }   // (elite: a red diamond over it)
+			if (p.mods.stasis) { ctx.fillStyle = 'rgba(120,200,255,0.3)'; roundRect(ctx, x + gap, y - g.tile * 0.25, g.tile - gap * 2, g.rowH + g.tile * 0.15, rad); ctx.fill(); ctx.fillStyle = '#e8f6ff'; ctx.font = `${Math.round(g.tile * 0.22)}px m6x11, monospace`; ctx.fillText(String(p.mods.stasis), x + g.tile * 0.82, y + g.rowH * 0.2); }
 			if (p.status.frozen) { ctx.fillStyle = 'rgba(150,220,255,0.35)'; roundRect(ctx, x + gap, y - g.tile * 0.25, g.tile - gap * 2, g.rowH + g.tile * 0.15, rad); ctx.fill(); }
 		}
 		if (ui.moving) { const m = ui.moving, [ax, ay] = cell(m.from), [bx, by] = cell(m.to), t = m.t; drawPiece(ctx, m.type, m.side, ax + (bx - ax) * t + g.tile / 2, ay + (by - ay) * t + g.rowH * 0.8 - Math.sin(t * Math.PI) * g.tile * 0.25, g.tile * 0.86); }

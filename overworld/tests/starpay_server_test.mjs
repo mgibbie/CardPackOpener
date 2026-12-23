@@ -607,7 +607,16 @@ try {
 		A(e4.status === 403 && /opponent/.test(e4.error || '') && paidOut('paydee') === g0 + 2 + 5, 'a record whose opponent was made to play otherwise than it would (spot-checked by the server thinking again): paid nothing', e4);
 		const s5 = old(20), part = playGeek(s5, 1), unended = part.acts.split('.').slice(0, -1).join('.');
 		const bad = [await earn(s5, unended), await earn(s5, 'zz'), await earn(s5, part.acts + '.m9z'), await earn('typed-seed', part.acts), await earn(old(60 * 24 * (RUN_DAYS + 2)), part.acts)];
-		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
+		// a Gambonanza-like run ("1g|..."): the same check, the same pay (the formation's placements are run actions in the record)
+		const s6 = old(30);
+		let gr = GR.newRun({ seed: s6, level: 0, mode: 'gambit' });
+		for (let n = 0; n < 4000 && gr.phase !== 'lost' && gr.phase !== 'won'; n++) {
+			if (gr.phase === 'match') { if (gr.won >= 2 && gr.match.side === 0) { gr = GR.runAct(gr, { k: 'resign' }); continue; } gr = GR.runAct(gr, { k: 'move', a: gr.match.side === 0 ? GAI.choose(gr.match, { level: 2, seed: n + 1 }) : GAI.choose(gr.match, { level: gr.level, seed: GR.aiSeed(gr) }) }); }
+			else { const acts = GR.runActions(gr); gr = GR.runAct(gr, acts.find((x) => x.k === 'go') || acts.find((x) => x.k === 'next') || acts[0]); }
+		}
+		const gacts = GR.encode(gr), ge = await earn(s6, gacts), gforged = gacts.replace(/^0g\|/, '0|');
+		A(/^0g\|/.test(gacts) && GR.starsFor(gr) === gr.won * 2 && ge.status === 200 && ge.paid === gr.won * 2 && (await earn(s6, gforged)).status >= 400, `a Gambonanza-like run (${gr.won} games won): its record replayed and paid ${ge.paid}; the same record read as a Passant-like one is refused`, ge);
+		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7 + ge.paid, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
 	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);
