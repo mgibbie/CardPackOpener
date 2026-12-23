@@ -18,11 +18,15 @@
 			<div class="gc-plate" id="gc-title">Round 1</div>
 			<section class="gc-box" id="gc-info" aria-live="polite"></section>
 			<section class="gc-box" id="gc-stats"></section>
-			<button class="bal-btn bal-red" id="gc-resign" type="button">Resign</button>
+			<button class="bal-btn bal-red" id="gc-resign" type="button" data-nav>Resign</button>
 		</aside>
 		<main id="gc-centre">
 			<div id="gc-banner" class="you">Your turn</div>
 			<canvas id="gc-board" aria-label="The board"></canvas>
+			<section id="gc-select" class="gc-screen" hidden></section>
+			<section id="gc-shop" class="gc-screen" hidden></section>
+			<section id="gc-pack" class="gc-screen" hidden></section>
+			<section id="gc-army" hidden><h3>Your army <small>tap two squares to swap</small></h3><div class="gc-setup" id="gc-setup"></div></section>
 		</main>
 		<aside id="gc-right">
 			<section class="gc-box"><h3>Badges <span id="gc-badge-n">0/4</span></h3><div class="gc-slots round" id="gc-badges"></div></section>
@@ -31,7 +35,8 @@
 		</aside>
 	</div>
 	<div id="gc-promo" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2">Promote to</h2><div id="gc-promo-list"></div></div></div>
-	<div id="gc-end" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2" id="gc-end-title"></h2><p id="gc-end-why"></p><button class="bal-btn bal-green" id="gc-again" type="button">Play again</button></div></div>
+	<div id="gc-win" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2">Round Winnings</h2><div id="gc-win-lines"></div><button class="bal-btn bal-blue" id="gc-win-go" type="button" data-nav>Proceed to shop</button></div></div>
+	<div id="gc-end" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2" id="gc-end-title"></h2><p id="gc-end-why"></p><button class="bal-btn bal-green" id="gc-again" type="button" data-nav>Play again</button></div></div>
 	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Geek Chess needs JavaScript.</p></noscript>
 	<script type="module" src="js/main.js"></script>
 	<script type="module" src="/site/topbar.js"></script>

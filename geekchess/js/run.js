@@ -11,7 +11,7 @@
 //   newRun({ seed })  -> run              runActions(run) -> the run-level actions open now (not the match's moves)
 //   runAct(run, a)    -> the next run      a: { k: 'pick', kind } | { k: 'move', a } (a match action) | { k: 'buy', i }
 //                         | { k: 'sell', what: 'piece'|'badge'|'coin', i } | { k: 'reroll' } | { k: 'pawn' } | { k: 'next' }
-//                         | { k: 'pack', i } (-1: take nothing) | { k: 'arrange', from: [x, y], to: [x, y] }
+//                         | { k: 'pack', i } (-1: take nothing) | { k: 'arrange', from: [x, y], to: [x, y] } | { k: 'resign' }
 //   replayRun({ seed, log }) -> the run after it
 import * as E from './engine.js';
 import { PIECES } from './content/pieces.js';
@@ -101,6 +101,7 @@ export function runAct(prev, a) {
 	run.log.push(a);
 	if (a.k === 'move') return matchMove(run, a.a);
 	if (a.k === 'arrange') return arrange(run, a.from, a.to);
+	if (a.k === 'resign') { if (run.phase !== 'match') throw new Error('no match on'); run.phase = 'lost'; run.coins = run.match.coins[0].slice(); run.last = { won: false, why: 'resigned' }; run.match = null; return run; }
 	const ok = runActions(prev).some((x) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what);
 	if (!ok) throw new Error('not now: ' + JSON.stringify(a));
 	if (a.k === 'pick') return pick(run, a.kind);
