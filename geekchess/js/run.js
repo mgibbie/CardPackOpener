@@ -20,10 +20,11 @@ import { COINS } from './content/coins.js';
 import { BOSSES } from './content/bosses.js';
 import { streams, hashStr } from '../../site/plat/rng.js';
 import { choose } from './ai.js';
+import { RULESETS } from './content/rulesets.js';
 import * as GR from './grun.js';   // (the Gambonanza-like run: a run whose mode is 'gambit')
 import * as RR from './rrun.js';   // (the Rookery-like run: mode 'rook')
 import * as UR from './urun.js';   // (the Usurper-like run: mode 'usurp')
-const MODES = { gambit: GR, rook: RR, usurp: UR }, LETTER = { gambit: 'g', rook: 'r', usurp: 'u' }, OF_LETTER = { g: 'gambit', r: 'rook', u: 'usurp' };
+const MODES = { gambit: GR, rook: RR, usurp: UR }, LETTER = { passant: 'p', gambit: 'g', rook: 'r', usurp: 'u' }, OF_LETTER = { p: 'passant', g: 'gambit', r: 'rook', u: 'usurp' };
 
 export const RUN_REV = 1;
 export const RUN = Object.freeze({
@@ -42,10 +43,10 @@ const START = [['K', 4, 0], ['B', 2, 0], ['N', 6, 0], ...[1, 2, 3, 4, 5, 6].map(
 // ---------------------------------------------------------------- the run
 /** A new run. seed: a number, or a string (the server's signed seed for a run that pays: it is hashed to the run's number).
  *  mode: 'passant' (this file's run) or 'gambit' (grun.js). */
-export function newRun({ seed = 1, level = 1, mode = 'passant' } = {}) {
-	if (MODES[mode]) return MODES[mode].newRun({ seed, level });
+export function newRun({ seed = 1, level = 1, mode = 'passant', ladder = 0 } = {}) {   // (ladder: the difficulty ladder's level, content/ladders.js)
+	if (MODES[mode]) return MODES[mode].newRun({ seed, level, ladder });
 	const run = {
-		rev: RUN_REV, seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level, bosses: 0, stage: 1, round: 1, phase: 'select', money: RUN.START_MONEY,
+		rev: RUN_REV, seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level, ladder, bosses: 0, stage: 1, round: 1, phase: 'select', money: RUN.START_MONEY, badgeAge: {},
 		roster: START.map(([type, x, y]) => ({ type, x, y, mods: {} })), badges: [], coins: [],
 		offers: null, kind: null, boss: null, match: null, shop: null, pack: null, sold: 0, rerolls: 0, won: 0, log: [], last: null,
 	};
@@ -55,6 +56,7 @@ export function newRun({ seed = 1, level = 1, mode = 'passant' } = {}) {
 const rng = (run, name) => streams(run.seed)(name);
 const roundKey = (run) => `${run.stage}:${run.round}`;
 const isBoss = (run) => run.round === 3;
+const lad = (run, n) => (run.ladder || 0) >= n;   // (a ladder level and those above it)
 
 /** The choices before a round: Standard and Challenging (and Skip), or the Boss. */
 function roundOffers(run) {
@@ -72,7 +74,7 @@ export const TUNE = { foe: 1 };
 // ENDLESS (the owner, 2026-12-23: for all four rulesets, no extra stars): a won run may go on ({ k: 'endless' }) against ever
 // harder opponents; its stars stay what the run had earned when it was won (run.starsWon).
 export function army(run, target, kind, boss = null) {
-	target = Math.max(1, Math.round(target * TUNE.foe));
+	target = Math.max(1, Math.round(target * TUNE.foe * (lad(run, 8) ? 1.15 : 1)));   // (ladder 8, Hard Rounds: 15% stronger)
 	const r = rng(run, `army:${roundKey(run)}:${kind}`), out = [{ type: 'K', x: 4, y: 7 }];
 	const st = run.stage - 1, pool = ['P', 'N', 'B', 'R', ...(st >= 1 ? ['camel', 'archer'] : []), ...(st >= 2 ? ['Q', 'mitre'] : []), ...(st >= 3 ? ['archbishop', 'chancellor'] : [])];
 	const back = [0, 1, 2, 3, 5, 6, 7], front = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -88,6 +90,10 @@ export function army(run, target, kind, boss = null) {
 		const x = row.shift(), y = row === front ? 6 : 7;
 		out.push({ type: t, x, y });
 		left -= PIECES[t].value;
+	}
+	if (lad(run, 3)) {   // (ladder 3, Shuffled Ranks: their back rank's pieces swap files)
+		const backs = out.filter((p) => p.y === 7), xs = backs.map((p) => p.x);
+		r.shuffle(xs); backs.forEach((p, i) => { p.x = xs[i]; });
 	}
 	return out;
 }
@@ -141,7 +147,8 @@ function pick(run, kind) {
 	run.kind = kind; run.boss = o.badge || null;
 	const setup = [...run.roster.map((p) => ({ type: p.type, side: 0, x: p.x, y: p.y, mods: p.mods })), ...o.army.map((p) => ({ ...p, side: 1 }))];
 	const mine = run.badges.filter((k) => !ITEMS[k].run || Object.keys(ITEMS[k]).some((h) => h !== 'run' && typeof ITEMS[k][h] === 'function'));
-	run.match = E.newMatch({ rules: 'passant', setup, seed: rng(run, 'match:' + roundKey(run)).next(), items: [mine, run.boss ? [run.boss] : []], coins: [run.coins.slice(), []], vars: [{ gold: 0 }, {}] });
+	const rules = lad(run, 6) ? { ...RULESETS.passant, id: 'passant', goals: RULESETS.passant.goals.filter((g) => ['checkmate', 'wipeNonRoyal', 'royalCaptured'].includes(g.k)) } : 'passant';   // (ladder 6, Mate or Bust)
+	run.match = E.newMatch({ rules, setup, seed: rng(run, 'match:' + roundKey(run)).next(), items: [mine, run.boss ? [run.boss] : []], coins: [run.coins.slice(), []], vars: [{ gold: 0 }, {}], first: lad(run, 2) ? 1 : 0 });   // (ladder 2, Second Move)
 	run.phase = 'match'; run.offers = null;
 	return run;
 }
@@ -158,6 +165,7 @@ function settle(run) {
 	if (!won) { run.phase = 'lost'; run.last = { won: false, why: m.result.why }; return; }
 	const mine = Object.values(m.pieces).filter((p) => p.side === 0);
 	const lines = [[`${run.kind[0].toUpperCase()}${run.kind.slice(1)} reward`, RUN.REWARD[run.kind]]];
+	if (lad(run, 1)) lines.push(['Toll', -1]);   // (ladder 1)
 	const golden = mine.filter((p) => p.mods.golden).length, merc = mine.filter((p) => p.mods.mercenary).length;
 	if (golden) lines.push(['Golden pieces', golden]);
 	if (merc) lines.push(['Mercenaries', -merc]);
@@ -166,6 +174,13 @@ function settle(run) {
 	const total = Math.max(0, lines.reduce((a, l) => a + l[1], 0));
 	run.money += total;
 	for (const t of m.vars[0].recruits || []) gain(run, { what: 'piece', type: t });
+	if (lad(run, 5)) run.roster = run.roster.filter((p, i) => PIECES[p.type].royal || (m.pieces[i + 1] && m.pieces[i + 1].side === 0));   // (ladder 5, Lasting Losses: the army set out as pieces 1..n; those taken are gone)
+	if (lad(run, 4)) {   // (ladder 4, Shelf Life: a badge sells itself after 6 rounds)
+		const age = { ...(run.badgeAge || {}) };
+		for (const k of run.badges) age[k] = (age[k] || 0) + 1;
+		for (const k of run.badges.filter((k2) => age[k2] >= 6)) { run.money += Math.floor(priceOf(k) / 2); run.badges = run.badges.filter((x) => x !== k); delete age[k]; lines.push(['Shelf Life: ' + ITEMS[k].name, 0]); }
+		run.badgeAge = age;
+	}
 	run.won++;
 	if (isBoss(run)) run.bosses++;
 	run.last = { won: true, why: m.result.why, lines, total };
@@ -187,7 +202,8 @@ const has = (run, k) => run.badges.includes(k);
 export const rerollCost = (run) => (run.badges.some((k) => ITEMS[k].run && ITEMS[k].run.rerollStart !== undefined) ? 0 : RUN.REROLL) + run.rerolls;
 function shopOffers(run) {
 	const r = rng(run, `shop:${roundKey(run)}:${run.rerolls}`), lvl = RUN.SHOP_LEVEL[Math.min(run.stage - 1, 4)];
-	const pieces = [0, 1, 2].map(() => { let roll = r.int(100), L = 0; while (roll >= lvl[L]) { roll -= lvl[L]; L++; } const type = r.pick(RUN.POOLS[L]); return { what: 'piece', type, price: PIECES[type].value, mods: {} }; });
+	const STD = ['P', 'N', 'B', 'R', 'Q'], poolOf = (L) => (lad(run, 7) ? (RUN.POOLS[L].filter((t) => STD.includes(t)).length ? RUN.POOLS[L].filter((t) => STD.includes(t)) : ['Q']) : RUN.POOLS[L]);   // (ladder 7, Classic Stock)
+	const pieces = [0, 1, 2].map(() => { let roll = r.int(100), L = 0; while (roll >= lvl[L]) { roll -= lvl[L]; L++; } const type = r.pick(poolOf(L)); return { what: 'piece', type, price: PIECES[type].value, mods: {} }; });
 	const pool = SHOP_BADGES.filter((k) => !has(run, k)), badges = [];
 	for (let i = 0; i < 2 && pool.length; i++) { const k = pool.splice(r.weighted(pool.map((b) => RARITY[ITEMS[b].rarity].weight)), 1)[0]; badges.push({ what: 'badge', key: k, price: priceOf(k) }); }
 	const coinKeys = Object.keys(COINS), coins = [0, 1].map(() => { const k = r.pick(coinKeys); return { what: 'coin', key: k, price: COINS[k].price }; });
@@ -239,6 +255,9 @@ export const starsFor = (run) => (MODES[run.mode] ? MODES[run.mode].starsFor(run
 const passantStars = (run) => run.starsWon ?? run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
 /** The opponent's seed for its next move in this run's match (the page and the server's check use the same). */
 export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
+/** The opponent's AI level in this run (the Usurper-like Decree 1: it thinks harder). The page, the server's check and the
+ *  simulator all ask this. */
+export const foeLevel = (run) => (run.mode === 'usurp' && (run.ladder || 0) >= 1 ? Math.min(3, run.level + 1) : run.level);
 
 // ---------------------------------------------------------------- the RECORD: a run as a short string, for the server
 // "<level><mode>|<token>.<token>..." where <mode> is nothing (Passant-like) or g (Gambonanza-like), and a token is m<i> (the
@@ -247,7 +266,7 @@ export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
 /** A run's seed as it was given: a number stays a number (a string seed is hashed, a number is not). */
 export const seedOf = (str) => (/^\d+$/.test(String(str)) ? Number(str) : String(str));
 export function encode(run) {
-	let r = newRun({ seed: seedOf(run.seedStr), level: run.level, mode: run.mode || 'passant' });   // (mode: passant, gambit or rook)
+	let r = newRun({ seed: seedOf(run.seedStr), level: run.level, mode: run.mode || 'passant', ladder: run.ladder || 0 });   // (mode: passant, gambit, rook or usurp)
 	const out = [];
 	for (const a of run.log) {
 		if (a.k === 'move') { const list = E.actions(r.match), key = E.actKey(a.a), i = list.findIndex((x) => E.actKey(x) === key); if (i < 0) throw new Error('a move that is not legal'); out.push('m' + i.toString(36)); }
@@ -256,15 +275,20 @@ export function encode(run) {
 		else { const i = runActions(r).findIndex((x) => sameRunAct(x, a)); if (i < 0) throw new Error('a run action that is not open'); out.push('r' + i.toString(36)); }
 		r = runAct(r, a);
 	}
-	return r.level + (LETTER[r.mode] || '') + '|' + out.join('.');
+	return recordHead(r) + '|' + out.join('.');
 }
 const sameRunAct = (x, a) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what && x.to === a.to && x.key === a.key && (!a.at || (x.at && x.at[0] === a.at[0] && x.at[1] === a.at[1]));
-export const RECORD_RE = /^[0-3][gru]?\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
+/** A record's head: the AI level, the mode's letter (none for a Passant-like run at ladder 0, as records were before ladders),
+ *  and the ladder level if any. */
+export const recordHead = (r) => { const L = r.ladder || 0, mode = r.mode || 'passant'; return r.level + (mode === 'passant' && !L ? '' : LETTER[mode]) + (L ? String(L) : ''); };
+/** -> { level, mode, ladder } from a record's head. */
+export const parseHead = (h) => { const m = /^([0-3])([pgru]?)([1-9]?)$/.exec(String(h)); if (!m) throw new Error('not a record head'); return { level: Number(m[1]), mode: OF_LETTER[m[2]] || 'passant', ladder: Number(m[3] || 0) }; };
+export const RECORD_RE = /^[0-3][pgru]?[1-9]?\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
 /** The run a record plays to (a throw if it does not). each(run, action): called before each action (the server's check). */
 export function replayRecord(seed, acts, each = null) {
 	if (!RECORD_RE.test(acts)) throw new Error('not a record');
 	const [lv, body] = acts.split('|');
-	let run = newRun({ seed, level: Number(lv[0]), mode: OF_LETTER[lv[1]] || 'passant' });
+	let run = newRun({ seed, ...parseHead(lv) });
 	for (const t of body ? body.split('.') : []) {
 		const a = decodeToken(run, t);
 		if (each) each(run, a);
@@ -285,7 +309,7 @@ export function decodeToken(run, t) {
 export const replayParam = (run) => run.seedStr + '.' + encode(run).replace('|', '_').replace(/\./g, '-');
 /** -> { seed, record } from a replay param, or null. */
 export function parseReplay(p) {
-	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3][gru]?)_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
+	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3][pgru]?[1-9]?)_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
 	if (!m) return null;
 	return { seed: /^\d+$/.test(m[1]) ? Number(m[1]) : m[1], record: m[2] + '|' + m[3].replace(/-/g, '.') };
 }
@@ -296,11 +320,11 @@ export function enemyMoves(seed, acts) {
 	return out;
 }
 /** Would the opponent, at the record's level and seed, have made this move? */
-export function aiAgrees(run, a) { const b = choose(run.match, { level: run.level, seed: aiSeed(run) }); return !!b && E.actKey(b) === E.actKey(a); }
+export function aiAgrees(run, a) { const b = choose(run.match, { level: foeLevel(run), seed: aiSeed(run) }); return !!b && E.actKey(b) === E.actKey(a); }
 
 /** The run after its whole log (resume, replays). */
-export function replayRun({ seed, log, level = 1, mode = 'passant' }) {
-	let run = newRun({ seed, level, mode });
+export function replayRun({ seed, log, level = 1, mode = 'passant', ladder = 0 }) {
+	let run = newRun({ seed, level, mode, ladder });
 	for (const a of log) run = runAct(run, a);
 	return run;
 }

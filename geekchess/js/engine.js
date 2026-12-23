@@ -45,7 +45,7 @@ export function copyState(s) {
 		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0], ...(s.vars[0].recruits ? { recruits: s.vars[0].recruits.slice() } : {}) }, { ...s.vars[1], ...(s.vars[1].recruits ? { recruits: s.vars[1].recruits.slice() } : {}) }], coins: [s.coins[0].slice(), s.coins[1].slice()], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
 		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [],
 		skip: s.skip.slice(), cap: s.cap.slice(), locked: s.locked.slice(), stockMax: s.stockMax.slice(), warn: s.warn.slice(), offer: s.offer ? { ...s.offer } : null, offerNext: null, spawns: s.spawns.map((x) => ({ ...x })),
-		decks: s.decks.map((d) => (d ? { cards: d.cards.map((c) => ({ ...c })), draw: d.draw.slice(), discard: d.discard.slice(), hand: d.hand.slice(), start: d.start, income: d.income, cap: d.cap, buys: d.buys } : null)), banned: s.banned.slice(), marks: s.marks.map((x) => ({ ...x })) };   // (boosts: shared, nothing changes them in a match)
+		decks: s.decks.map((d) => (d ? { cards: d.cards.map((c) => ({ ...c })), draw: d.draw.slice(), discard: d.discard.slice(), hand: d.hand.slice(), start: d.start, income: d.income, cap: d.cap, buys: d.buys, left: d.left, first: d.first } : null)), banned: s.banned.slice(), marks: s.marks.map((x) => ({ ...x })) };   // (boosts: shared, nothing changes them in a match)
 	n.reserve = [s.reserve[0].map(resCopy), s.reserve[1].map(resCopy)];
 	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status }, mods: { ...p.mods } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
 	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
@@ -61,7 +61,7 @@ export const isDark = (s, sq) => ((sq % s.w) + ((sq - (sq % s.w)) / s.w)) % 2 ==
 
 // ---------------------------------------------------------------- setting up
 /** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved?, mods? }]. coins: [[keys], [keys]] (consumables). */
-export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99], boosts = [{}, {}], decks = [null, null], rulerTiles = [{}, {}] }) {
+export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99], boosts = [{}, {}], decks = [null, null], rulerTiles = [{}, {}], first = 0 }) {   // (first: the side that moves first)
 	const R = typeof rules === 'string' ? { ...RULESETS[rules], id: rules } : rules;
 	const n = R.w * R.h;
 	const s = {
@@ -81,7 +81,8 @@ export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [
 	for (const side of [0, 1]) s.royals0[side] = royalsOf(s, side).length;
 	for (const side of [0, 1]) if (s.decks[side]) { s.vars[side].power = s.decks[side].start; shuffleDeck(s, side); }
 	for (const side of [0, 1]) fire(s, 'matchStart', { side });
-	fire(s, 'turnStart', { side: 0 });
+	s.side = first ? 1 : 0;
+	fire(s, 'turnStart', { side: s.side });
 	if (s.rules.buy) beginBuy(s);
 	judge(s);   // (a match may begin over: a side with no move at all)
 	return s;
@@ -362,6 +363,7 @@ function doAct(s, a, mode) {
 			s.events.push({ k: 'deploy', id: p.id, type: c.type, sq: a.to });
 			if (!probe) fire(s, 'deploy', { side, piece: p, card: c });
 			d.left = (d.left ?? d.buys) - 1;
+			if (d.first === undefined) d.first = ci;   // (the first card played this match)
 		} else {
 			s.events.push({ k: 'skip', side }); if (!probe) fire(s, 'skip', { side }); d.left = 0;
 			if (s.rules.boss && s.rules.boss.k === 'autarch' && side === 0 && d.hand.length) { const h = roll(s, d.hand.length), ci = d.hand.splice(h, 1)[0]; d.cards[ci].res = 0; s.events.push({ k: 'stolen', type: d.cards[ci].type }); }   // (the Autarch: a skip, and it steals a card from your hand)
@@ -393,6 +395,7 @@ function doAct(s, a, mode) {
 		if (nb && nb.length) { const k = nb[0]; s.vars[side].nextBonus = nb.slice(1); if (!s.offerNext) s.offerNext = { cost: 0, only: k === 'same' ? { id: a.id } : k === 'other' ? { not: a.id } : {} }; }
 		s.ep = a.double !== undefined ? { sq: a.double, victim: a.id } : null;
 		if (!probe && !a.stay && s.pieces[a.id] && s.terrain[a.to]) terrainEnter(s, a.to, s.pieces[a.id]);
+		if (!probe && s.rules.checkCost && side === 0 && inCheck(s, 1)) s.vars[0].power = Math.max(0, (s.vars[0].power || 0) - s.rules.checkCost);   // (a check given costs Power: a Usurper-like Decree)
 	} else if (a.k === 'drop') {
 		const key = resKey(a.mods ? a : a.type), i = s.reserve[side].findIndex((r) => resKey(r) === key);
 		s.reserve[side].splice(i, 1);

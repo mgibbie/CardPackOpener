@@ -41,6 +41,7 @@ import * as Deepvein from '../deepvein/js/engine.js';
 import * as Bubblebop from '../bubblebop/js/solo.js';   // (Bubblebop: a Micatro run on a board; its rules replay a run from its record)
 import * as ShadowCircuit from '../shadowcircuit/js/engine.js';
 import * as GeekRun from '../geekchess/js/run.js';
+import { ladderMax } from '../geekchess/js/content/ladders.js';
 
 export const STAR_DEVICE = 'games0';   // (the wallet's counter for stars the server paid for games: site/stars.js)
 export const RUN_DAYS = 30, RUNS_MAX = 4000, PAY_MAX = 1000;
@@ -478,8 +479,13 @@ const geekchessEarn = async ({ body, username, now, sign, random }) => {
 	const rnd = random || Math.random;
 	for (const i of pick(foes.length, GEEK.CHECKS, rnd)) if (!GeekRun.aiAgrees(foes[i].run, foes[i].a)) return no('the opponent in that record did not play as it would', 403);
 	const stars = Math.max(0, Math.min(GeekRun.starsFor(run), GEEK.FLOOR + Math.floor(Math.max(0, age) / 60_000) * GEEK.PER_MIN));
-	return { run: 'run:' + seed, stars };
+	// the LADDER (the owner, 2026-12-23): a run WON at a level that was open opens the next one, on the account (a 'once' key)
+	const mode = run.mode || 'passant', L = run.ladder || 0, won = run.phase === 'won' || run.starsWon !== undefined;
+	return { run: 'run:' + seed, stars, change: (row) => { if (won && L <= geekchessLevel(row, mode) && L < ladderMax(mode)) { const name = 'gc:' + mode + ':' + (L + 1); if (!row.once.includes(name)) row.once = [...row.once, name]; } } };
 };
+/** The ladder levels open to an account, per ruleset: { passant, gambit, rook, usurp } (0: only the base). */
+export const geekchessLevel = (row, mode) => { let n = 0; while (n < ladderMax(mode) && paidOnce(row, 'gc:' + mode + ':' + (n + 1))) n++; return n; };
+export const geekchessLevels = (row) => Object.fromEntries(['passant', 'gambit', 'rook', 'usurp'].map((m) => [m, geekchessLevel(row, m)]));
 const GAMES = Object.freeze({ geekchess: geekchessEarn, b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, pokespire: pokespireEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
@@ -488,7 +494,7 @@ export async function handleStarpay(ctx) {
 	if (!username) return json({ error: 'sign in to earn stars' }, 401);
 	if (action === 'stars-earned') {   // (what the account has earned here, and its Path: for a page that has just signed in)
 		const row = cleanRow(await store.get('starpay:' + username), now), wallet = await settle(store, username, now);
-		return json({ wallet, stars: balance(wallet), total: row.total, by: row.by, cleared: row.rp.cleared, levels: { pokespire: pokespireLevel(row) } });
+		return json({ wallet, stars: balance(wallet), total: row.total, by: row.by, cleared: row.rp.cleared, levels: { pokespire: pokespireLevel(row), geekchess: geekchessLevels(row) } });
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
@@ -502,5 +508,5 @@ export async function handleStarpay(ctx) {
 	if (r.error) return json({ error: r.error }, r.status || 400);
 	const a = await award(store, username, game, r.run, r.stars, now, r.change, r.max || PAY_MAX);
 	if (!a) return json({ error: 'busy: try again' }, 409);
-	return json({ paid: a.paid, already: a.already, wallet: a.wallet, stars: balance(a.wallet), cleared: a.row.rp.cleared, ...(game === 'pokespire' ? { levels: { pokespire: pokespireLevel(a.row) } } : {}) });
+	return json({ paid: a.paid, already: a.already, wallet: a.wallet, stars: balance(a.wallet), cleared: a.row.rp.cleared, ...(game === 'pokespire' ? { levels: { pokespire: pokespireLevel(a.row) } } : game === 'geekchess' ? { levels: { geekchess: geekchessLevels(a.row) } } : {}) });
 }

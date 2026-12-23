@@ -20,7 +20,7 @@ async function playRun({ rule, seed, foe, mine, level }) {
 	const t0 = Date.now(), val = (t) => (PIECES[t] ? PIECES[t].value : 0);
 	while (!['won', 'lost'].includes(run.phase) && n++ < 30000) {
 		if (run.match && (run.phase === 'match' || run.phase === 'fight')) {
-			const a = AI.choose(run.match, { level: run.match.side === 0 ? mine : run.level, seed: R.aiSeed(run) });
+			const a = AI.choose(run.match, { level: run.match.side === 0 ? mine : R.foeLevel(run), seed: R.aiSeed(run) });
 			run = R.runAct(run, { k: 'move', a }); continue;
 		}
 		const acts = R.runActions(run), find = (f) => acts.find(f);

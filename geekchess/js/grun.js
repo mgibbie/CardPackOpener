@@ -50,6 +50,13 @@ const rng = (run, name) => streams(run.seed)(name);
 const gameKey = (run) => `${run.stage}:${run.game}`;
 const isBoss = (run) => run.game === GRUN.GAMES;
 const size = (run) => GRUN.SIZES[Math.min(run.stage, GRUN.SIZES.length) - 1];
+const lad = (run, n) => (run.ladder || 0) >= n;   // (the ladder's tiers, content/ladders.js; cumulative)
+/** The Stock's rooms; what the ladder makes of prices; a cap upgrade's price; the stalemates a run can take. */
+export const stockOf = (run) => (lad(run, 1) ? 4 : GRUN.STOCK);
+const dear = (run, p) => (lad(run, 1) ? Math.floor(p * 1.2) : p);
+export const upgradeCost = (run) => dear(run, GRUN.UPGRADE(run.cap));
+export const strikesOf = (run) => (lad(run, 5) ? 2 : GRUN.STRIKES);
+const noQueen = (run, t) => (lad(run, 2) && t === 'Q' ? 'R' : t);   // (ladder 2: no queens for sale)
 const wheel = (r) => { let v = r.int(100); for (const [t, w] of WHEEL) { if (v < w) return t; v -= w; } return 'gp'; };
 export const priceOf = (type) => GRUN.PRICE[type] ?? Math.max(1, PIECES[type].value);
 const run$ = (k) => (ITEMS[k] && ITEMS[k].run) || {};
@@ -58,7 +65,7 @@ const sum = (run, prop) => run.gambits.reduce((a, g) => a + (run$(g.k)[prop] || 
 export const capOf = (run) => Math.min(GRUN.CAP_MAX, run.cap + sum(run, 'cap'));
 
 // ---------------------------------------------------------------- the run
-export function newRun({ seed = 1, level = 1 } = {}) {
+export function newRun({ seed = 1, level = 1, ladder = 0 } = {}) {
 	const run = {
 		rev: 1, mode: 'gambit', seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level,
 		stage: 1, game: 1, phase: 'formation', money: GRUN.START_MONEY, cap: GRUN.CAP, strikes: 0,
@@ -66,14 +73,15 @@ export function newRun({ seed = 1, level = 1 } = {}) {
 		won: 0, bosses: 0, sold: 0, rerolls: 0, log: [], last: null,
 	};
 	const r = rng(run, 'wheel');
-	for (let i = 0; i < 3; i++) addPiece(run, wheel(r));
+	run.ladder = ladder;
+	for (let i = 0; i < (lad(run, 2) ? 2 : 3); i++) addPiece(run, wheel(r));   // (ladder 2, Knight Tier: 2 pieces to start)
 	run.bossOrder = rng(run, 'bosses').shuffle(GBOSSES.slice());
 	enterFormation(run);
 	return run;
 }
 /** A new piece into the roster: on a free cell of the two rows if the cap allows, else into the Stock. */
 function addPiece(run, type, mods = {}) {
-	if (run.roster.length >= capOf(run) + GRUN.STOCK) return false;
+	if (run.roster.length >= capOf(run) + stockOf(run)) return false;
 	const p = { rid: run.nextRid++, type, mods: { ...mods }, at: null };
 	const cell = run.roster.filter((q) => q.at).length < capOf(run) ? freeCell(run) : null;
 	if (cell) p.at = cell;
@@ -108,6 +116,7 @@ export function formation(run) {
 		left -= PIECES[t].value;
 	}
 	if (!out.length) out.push({ type: 'gp', x: 0, y: h - 2, mods: {} });
+	if (lad(run, 4) && !out.some((p) => p.type === 'Q')) { const big = out.slice().sort((p, q) => PIECES[q.type].value - PIECES[p.type].value)[0]; if (big) big.type = 'Q'; }   // (ladder 4, Queen Tier: every opponent has a queen)
 	if (isBoss(run)) { const i = r.int(out.length); out[i].mods = { elite: 1 }; }   // (one ELITE piece in every boss game)
 	return out;
 }
@@ -129,12 +138,12 @@ export function runActions(run) {
 			}
 			if (p.at) out.push({ k: 'stock', i });
 		});
-		if (placed >= 1 && placed <= capOf(run) && run.roster.length - placed <= GRUN.STOCK) out.push({ k: 'go' });
+		if (placed >= 1 && placed <= capOf(run) && run.roster.length - placed <= stockOf(run)) out.push({ k: 'go' });
 	} else if (run.phase === 'shop') {
 		out.push({ k: 'next' });
 		run.shop.items.forEach((o, i) => { if (o && canBuy(run, o)) out.push({ k: 'buy', i }); });
 		run.shop.tokens.forEach((o, i) => { if (o && run.money >= o.price) out.push({ k: 'token', i }); });
-		if (capOf(run) < GRUN.CAP_MAX && run.money >= GRUN.UPGRADE(run.cap)) out.push({ k: 'upgrade' });
+		if (capOf(run) < GRUN.CAP_MAX && run.money >= upgradeCost(run)) out.push({ k: 'upgrade' });
 		if (run.money >= rerollCost(run)) out.push({ k: 'reroll' });
 		run.roster.forEach((_, i) => out.push({ k: 'sell', what: 'piece', i }));
 		run.gambits.forEach((_, i) => out.push({ k: 'sell', what: 'gambit', i }));
@@ -175,7 +184,7 @@ export function runAct(prev, a) {
 		return run;
 	}
 	if (a.k === 'tile') { run.tiles = run.tiles.filter((t) => t.x !== a.at[0] || t.y !== a.at[1]); run.tiles.push({ x: a.at[0], y: a.at[1], k: run.tile }); run.tile = null; run.phase = 'shop'; return run; }
-	if (a.k === 'upgrade') { run.money -= GRUN.UPGRADE(run.cap); run.cap++; return run; }
+	if (a.k === 'upgrade') { run.money -= upgradeCost(run); run.cap++; return run; }
 	if (a.k === 'reroll') { run.money -= rerollCost(run); run.rerolls++; run.shop.items = shopItems(run); return run; }
 	if (a.k === 'sell') {
 		if (a.what === 'piece') { run.money += sellPiece(run.roster[a.i]); run.roster.splice(a.i, 1); run.sold++; const t = sum(run, 'tradeIn'); if (t && run.sold % 3 === 0) randomGambit(run, 'tradein:' + gameKey(run) + ':' + run.sold); }
@@ -196,10 +205,10 @@ function startGame(run) {
 	for (const t of run.tiles) if (t.x < w && t.y < h) terrain[t.y * w + t.x] = { k: t.k, side: 0 };
 	const items = run.gambits.filter((g) => Object.keys(ITEMS[g.k]).some((h2) => h2 !== 'run' && typeof ITEMS[g.k][h2] === 'function')).map((g) => g.k);
 	run.match = E.newMatch({
-		rules: { ...RULESETS.gambit, id: 'gambit', w, h }, setup, seed: rng(run, 'match:' + gameKey(run) + ':' + run.strikes).next(), terrain,
+		rules: { ...RULESETS.gambit, id: 'gambit', w, h, ...(lad(run, 2) ? { drops: { rows: [0] } } : {}), ...(lad(run, 3) || lad(run, 5) ? { crumble: { at: lad(run, 5) ? 4 : RULESETS.gambit.crumble.at, fall: lad(run, 3) ? 3 : RULESETS.gambit.crumble.fall } } : {}) }, setup, first: lad(run, 3) ? 1 : 0, seed: rng(run, 'match:' + gameKey(run) + ':' + run.strikes).next(), terrain,   // (ladder 2: land on row 1 only; 3: 3 squares fall, they move first; 5: crumbling after 4)
 		reserve: [stock.map((p) => ({ type: p.type, mods: { ...p.mods, rid: p.rid } })), []],
 		items: [items, run.boss && Object.keys(boss).some((h2) => typeof boss[h2] === 'function') ? [run.boss] : []],
-		vars: [{ gold: 0, waits: sum(run, 'waits') }, {}], cap: [capOf(run), 99], locked: [B.lock ? 1 : 0, 0], stockMax: [GRUN.STOCK, 0],
+		vars: [{ gold: 0, waits: sum(run, 'waits') }, {}], cap: [capOf(run), 99], locked: [B.lock ? 1 : 0, 0], stockMax: [stockOf(run), 0],
 	});
 	run.phase = 'match';
 	if (run.match.result) settle(run);   // (a game that begins over: you stuck at once)
@@ -211,7 +220,7 @@ function settle(run) {
 	run.match = null;
 	if (res.winner === -1) {
 		run.strikes++;
-		if (run.strikes >= GRUN.STRIKES) { run.phase = 'lost'; run.last = { won: false, why: 'three stalemates' }; return; }
+		if (run.strikes >= strikesOf(run)) { run.phase = 'lost'; run.last = { won: false, why: strikesOf(run) === 3 ? 'three stalemates' : 'two stalemates' }; return; }
 		run.last = { won: false, why: 'stalemate', strikes: run.strikes, again: true };
 		enterFormation(run, true);
 		return;
@@ -237,12 +246,12 @@ function settle(run) {
 	// (a piece in the Stock keeps no cell; a survivor keeps the cell it set out from, if it had one)
 	const seen = new Set();
 	for (const p of next) { const key = p.at ? p.at.join() : ''; if (p.at && seen.has(key)) p.at = null; if (p.at) seen.add(key); }
-	run.roster = next.slice(0, capOf(run) + GRUN.STOCK);
+	run.roster = next.slice(0, capOf(run) + stockOf(run));
 	// the payout
 	const lines = [['Win reward', GRUN.REWARD(run.game)]];
 	const caps = m.taken[0].length;
 	if (caps) lines.push(['Pieces taken', caps * GRUN.PER_CAPTURE]);
-	const interest = Math.min(GRUN.INTEREST.max, Math.floor(Math.max(0, run.money) / GRUN.INTEREST.per));
+	const interest = Math.min(GRUN.INTEREST.max, Math.floor(Math.max(0, run.money) / (lad(run, 1) ? 15 : GRUN.INTEREST.per)));   // (ladder 1: $1 for every $15)
 	if (interest) lines.push(['Interest', interest]);
 	if (golden) lines.push(['Golden pieces', golden * GRUN.GOLDEN]);
 	if (m.vars[0].gold) lines.push(['Gambits', m.vars[0].gold]);
@@ -253,6 +262,7 @@ function settle(run) {
 	m.items[0].forEach((sl) => { if (sl.vars.broken) { const i = run.gambits.findIndex((g) => g.k === sl.k); if (i >= 0) run.gambits.splice(i, 1); } });
 	for (const g of run.gambits) { const p = run$(g.k).sellPlus; if (p) g.plus = (g.plus || 0) + p; }
 	for (let i = 0; i < (m.vars[0].gambits || 0); i++) randomGambit(run, 'blood:' + gameKey(run) + ':' + i);
+	if (lad(run, 4)) { for (const g of run.gambits) g.age = (g.age || 0) + 1; run.gambits = run.gambits.filter((g) => g.age < 5); }   // (ladder 4: gambits fade after 5 games)
 	run.won++;
 	if (isBoss(run)) { run.bosses++; run.strikes = 0; }
 	run.last = { won: true, why: res.why, lines, total };
@@ -280,20 +290,20 @@ function rollRarity(run, r, legendary) {
 }
 function shopItems(run) {
 	const r = rng(run, `shop:${gameKey(run)}:${run.rerolls}`), out = [], leg = has(run, 'legendary');
-	for (let i = 0; i < 2; i++) { const k = pickGambit(run, r, rollRarity(run, r, leg), out.map((o) => o.key)); if (k) out.push({ what: 'gambit', key: k, price: GAMBITS[k].price }); else out.push(null); }
-	for (let i = 0; i < 1 + sum(run, 'pieces'); i++) { const t = wheel(r); out.push({ what: 'piece', type: t, price: priceOf(t) }); }
+	for (let i = 0; i < 2; i++) { const k = pickGambit(run, r, rollRarity(run, r, leg), out.map((o) => o.key)); if (k) out.push({ what: 'gambit', key: k, price: dear(run, GAMBITS[k].price) }); else out.push(null); }
+	for (let i = 0; i < 1 + sum(run, 'pieces'); i++) { const t = noQueen(run, wheel(r)); out.push({ what: 'piece', type: t, price: dear(run, priceOf(t)) }); }
 	return out;
 }
 function shopTokens(run) {
 	const r = rng(run, `tokens:${gameKey(run)}`), keys = Object.keys(GRUN.TOKENS), n = 3 + sum(run, 'tokens'), out = [];
 	for (let i = 0; i < n; i++) out.push(keys[r.int(keys.length)]);
 	if (out.every((k) => k === out[0])) out[out.length - 1] = keys[(keys.indexOf(out[0]) + 1 + r.int(keys.length - 1)) % keys.length];   // (never all the same kind)
-	return out.map((k) => ({ what: 'token', key: k, price: GRUN.TOKENS[k].price }));
+	return out.map((k) => ({ what: 'token', key: k, price: dear(run, GRUN.TOKENS[k].price) }));
 }
 function canBuy(run, o) {
 	if (run.money < o.price) return false;
 	if (o.what === 'gambit') return run.gambits.length < GRUN.SLOTS && !owned(run, o.key);
-	return run.roster.length < capOf(run) + GRUN.STOCK;
+	return run.roster.length < capOf(run) + stockOf(run);
 }
 function gainOffer(run, o) {
 	if (o.what === 'gambit') { if (run.gambits.length < GRUN.SLOTS && !owned(run, o.key)) run.gambits.push({ k: o.key }); }
@@ -308,7 +318,7 @@ function openToken(run, key) {
 	const T = GRUN.TOKENS[key], r = rng(run, `token:${gameKey(run)}:${run.log.length}`);
 	let offers = [];
 	if (key === 'gambit') { const rar = rollRarity(run, r, true); for (let i = 0; i < 3; i++) { const k = pickGambit(run, r, rar, offers.map((o) => o.key)); if (k) offers.push({ what: 'gambit', key: k }); } run.token = { kind: 'gambit', rarity: rar, offers }; }
-	else if (key.startsWith('piece')) { for (let i = 0; i < T.n; i++) offers.push({ what: 'piece', type: wheel(r) }); run.token = { kind: 'piece', offers }; }
+	else if (key.startsWith('piece')) { for (let i = 0; i < T.n; i++) offers.push({ what: 'piece', type: noQueen(run, wheel(r)) }); run.token = { kind: 'piece', offers }; }
 	else { const pool = GRUN.TILES.slice(); r.shuffle(pool); offers = pool.slice(0, T.n); run.token = { kind: 'tile', offers }; }
 	run.phase = 'token';
 	return run;

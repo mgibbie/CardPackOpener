@@ -25,13 +25,14 @@ export const URUN = Object.freeze({
 	ROUNDS: 10, POWER: { start: 2, income: 1, cap: 9 }, FOE_POWER: [[1, 1], [3, 1], [3, 2], [5, 2]], STARS: { MATCH: 2, BOSS: 5, WIN: 25 },
 });
 const rng = (run, name) => streams(run.seed)(name);
+const lad = (run, n) => (run.ladder || 0) >= n;   // (the Decrees, content/ladders.js; cumulative)
 const kindOf = (round) => (round > 10 ? (round % 3 === 0 ? 'final' : 'lord') : round === 10 ? 'final' : round % 3 === 1 ? 'ruler' : round % 3 === 2 ? 'regent' : 'lord');   // (Endless: Lords, and every third a final boss)
 const tierOf = (round) => (round >= 10 ? 4 : Math.ceil(round / 3));
 
-export function newRun({ seed = 1, level = 1 } = {}) {
+export function newRun({ seed = 1, level = 1, ladder = 0 } = {}) {
 	const run = {
 		rev: 1, mode: 'usurp', seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level,
-		round: 1, phase: 'deck', faction: null, deck: [], gambits: [], tiles: {}, upgrades: [], queue: [], offer: null, steps: [],
+		ladder, round: 1, phase: 'deck', faction: null, deck: [], gambits: [], tiles: {}, upgrades: [], queue: [], offer: null, steps: [],
 		match: null, won: 0, bosses: 0, log: [], last: null,
 	};
 	run.queue = opponents(run);
@@ -68,7 +69,7 @@ export function runActions(run) {
 	if (run.phase === 'deck') Object.keys(START_DECKS).forEach((key) => out.push({ k: 'deck', key }));
 	else if (run.phase === 'offer') {
 		const o = run.offer;
-		if (o.kind === 'draft') { o.options.forEach((_, i) => out.push({ k: 'add', i })); if (run.deck.length > 1) run.deck.forEach((_, i) => out.push({ k: 'remove', i })); }
+		if (o.kind === 'draft') { o.options.forEach((_, i) => out.push({ k: 'add', i })); if (run.deck.length > 1 && (!lad(run, 2) || run.lastKind === 'lord')) run.deck.forEach((_, i) => out.push({ k: 'remove', i })); }   // (Decree 2: removing only after a Lord)
 		else o.options.forEach((_, i) => out.push({ k: 'pick', i }));
 	} else if (run.phase === 'next') out.push({ k: 'go' });
 	return out;
@@ -140,12 +141,15 @@ function startMatch(run) {
 	else setup.push({ type: ruler, side: 1, x: 4, y: 7 });
 	if (B && B.hound) setup.push({ type: 'r_hound', side: 1, x: 4, y: 5, mods: { untouchable: 1 } });
 	const mine = run.deck.filter((c) => !c.locked).map((c) => ({ type: c.type, cost: c.cost, res: c.res, wild: c.wild, creep: c.creep }));
-	const theirs = keys.map((k) => ({ type: k, cost: UNITS[k].cost, res: UNITS[k].res }));
-	const rules = { ...RULESETS.usurp, id: 'usurp', ...(B && B.boss ? { boss: B.boss } : {}) };
+	// (Decrees 5 and 9: half, then all, of their units promoted)
+	const theirs = keys.map((k, i) => ({ type: UNITS[k].promo && (lad(run, 9) || (lad(run, 5) && i % 2 === 1)) ? k + '_p' : k, cost: UNITS[k].cost, res: UNITS[k].res }));
+	const ot = lad(run, 7) ? 16 : lad(run, 6) ? 30 : RULESETS.usurp.overtime.at;   // (Decrees 6 and 7: Overtime sooner)
+	const rules = { ...RULESETS.usurp, id: 'usurp', overtime: { ...RULESETS.usurp.overtime, at: ot }, ...(lad(run, 8) ? { checkCost: 1 } : {}), ...(B && B.boss ? { boss: B.boss } : {}) };
+	const foeTiles = o.kind === 'regent' && lad(run, 3) ? withUpgrade({}, Object.keys(RULER_UPGRADES)[r.int(Object.keys(RULER_UPGRADES).length)]) : (B && B.tiles) || {};   // (Decree 3: Regents come with a Ruler upgrade)
 	run.match = E.newMatch({
 		rules, setup, seed: r.next(),
-		decks: [{ cards: mine, ...URUN.POWER }, { cards: theirs, start: fs, income: fi, cap: 99, buys: (B && B.buys) || 1 }],
-		rulerTiles: [run.tiles, (B && B.tiles) || {}],
+		decks: [{ cards: mine, ...URUN.POWER, start: URUN.POWER.start - (lad(run, 1) ? 1 : 0) }, { cards: theirs, start: fs, income: fi, cap: 99, buys: (B && B.buys) || 1 }],
+		rulerTiles: [run.tiles, foeTiles],
 	});
 	run.matchDeck = run.deck.map((c, i) => (c.locked ? -1 : i)).filter((i) => i >= 0);
 	run.phase = 'match';
@@ -155,6 +159,8 @@ function settle(run) {
 	const m = run.match, won = m.result.winner === 0, o = foeOf(run);
 	// what a match did to your cards: their Reserves spent (refilled after, unless they never refill), a creeping card's cost
 	run.matchDeck.forEach((di, j) => { const c = run.deck[di], mc = m.decks[0].cards[j]; if (!c || !mc) return; if (c.creep) c.cost = mc.cost; if (c.noRefill) c.res = mc.res; });
+	if (lad(run, 4) && m.decks[0].first !== undefined) { const c = run.deck[run.matchDeck[m.decks[0].first]]; if (c) { c.max--; c.res = Math.min(c.res, c.max); if (c.max <= 0) run.deck.splice(run.deck.indexOf(c), 1); } }   // (Decree 4: the first card played loses a Reserve for good)
+	run.lastKind = o.kind;
 	run.match = null;
 	if (!won) { run.phase = 'lost'; run.last = { won: false, why: m.result.why }; return; }
 	run.won++;

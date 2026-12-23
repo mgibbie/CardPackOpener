@@ -72,7 +72,7 @@ export async function realServer(port) {
 	await new Promise((r) => server.listen(port, r));
 	const tokens = {};
 	const register = async (name) => { tokens[name] = (await call('register', { username: name, password: 'solo-e2e-pass' })).token; return tokens[name]; };
-	return { server, call, log, tokens, register };
+	return { server, call, log, tokens, register, sqlite };   // (sqlite: a test may set a row up)
 }
 export const launch = () => puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 240000, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });   // (the software renderer: a runner without a GPU still has WebGL; poketactica_auto_test failed on one that had none)
 
