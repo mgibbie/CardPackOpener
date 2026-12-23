@@ -115,6 +115,7 @@ html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: v
 	.gc-box { padding: 5px 7px; } .gc-box h3 { font-size: 14px; margin-bottom: 4px; }
 	.gc-hint { display: none; }
 	#gc-banner { font-size: 16px; padding: 2px 12px; margin-bottom: 2px; }
+	#gc-stats .gc-stat.opt { display: none; }
 	.gc-slots i { aspect-ratio: auto; height: 28px; }
 	.gc-round { width: 170px; padding: 6px; gap: 3px; } .gc-round h3 { font-size: 17px; } .gc-round p { font-size: 13px; } .gc-round .gc-skip, .gc-round .gc-boss { font-size: 12px; }
 	.gc-shop-row { gap: 6px; } .gc-offer { width: 84px; padding: 3px 4px; gap: 2px; } .gc-offer p { font-size: 11px; min-height: 0; } .gc-offer .bal-btn { font-size: 13px; padding: 2px 4px; } .gc-offer canvas { width: 26px !important; height: 32px !important; }

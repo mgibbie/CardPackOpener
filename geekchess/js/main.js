@@ -16,6 +16,8 @@ import { COINS } from './content/coins.js';
 import { makeView, moveDiagram, drawPiece } from './draw.js';
 import { startInput } from '/site/input.js';
 import { sfx } from '/site/ui/sfx.js';
+import * as Stars from '/site/stars.js';
+import * as net from './net.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -24,12 +26,20 @@ const SAVE = 'geekchess_run_v1';
 const view = makeView($('gc-board'));
 let RUN = null, S = null, practice = false, legal = [], sel = -1, cursor = 12, showCursor = false, hover = -1, last = null, busy = false, thinkId = 0;
 let moving = null, flashes = [], promo = null, coinSel = -1, cell = null, picked = null, focusEl = null, info = null, seenWin = '';
+// stars (stage 6): a run that pays is begun with the server's seed; when it ends its record is sent and the server pays it
+let paid = false, pay = null;   // pay: { state: 'sending' | 'paid' | 'guest' | 'practice' | 'error', stars?, error? }
 
 // ---------------------------------------------------------------- the run
-function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seed, log: RUN.log })); } catch { /* private mode */ } }
-function newRun(seed) { RUN = RUNS.newRun({ seed: seed >>> 0 || 1 }); practice = false; seenWin = ''; save(); enter(); }
+function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seedStr, level: RUN.level, log: RUN.log, paid, pay: pay && pay.state === 'paid' ? pay : null })); } catch { /* private mode */ } }
+/** A new run: signed in, on a seed the server gives (so the run pays); else, or offline, on one of its own (practice). */
+async function newRun(seed) {
+	let s = seed, server = false;
+	if (s === undefined && net.isLoggedIn()) { try { const r = await net.call('stars-seed', { game: 'geekchess' }); if (r && r.seed) { s = r.seed; server = true; } } catch { /* offline: practice */ } }
+	if (s === undefined) s = (Date.now() % 1000000) + 1;
+	RUN = RUNS.newRun({ seed: s, level: LEVEL }); practice = false; seenWin = ''; paid = server; pay = null; save(); enter();
+}
 function resume() {
-	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun(j); practice = false; seenWin = 'w' + RUN.won; return true; } } catch { /* a broken save: a new run */ }
+	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1 }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
 	return false;
 }
 /** A run-level action (a pick, a buy ...): the next run, saved, its screen shown; the keys' focus stays where it was (the same
@@ -54,7 +64,7 @@ function enter() {
 		if (RUN.phase === 'select') selectScreen();
 		else if (RUN.phase === 'shop') { shopScreen(); if (RUN.last && RUN.last.won && seenWin !== 'w' + RUN.won) winnings('w' + RUN.won); }   // (once per match won)
 		else if (RUN.phase === 'pack') packScreen();
-		else if (RUN.phase === 'won' || RUN.phase === 'lost') endScreen();
+		else if (RUN.phase === 'won' || RUN.phase === 'lost') { endScreen(); claim(); }
 	}
 	setupBoard(); slots(); panels(); focusFirst();
 }
@@ -148,7 +158,26 @@ function endScreen() {
 	$('gc-end-why').textContent = won ? `All ${RUNS.RUN.STAGES} stages cleared.` : `Stage ${RUN.stage}, ${RUN.round === 3 ? 'the boss' : 'round ' + RUN.round}: ${whyText(RUN.last ? RUN.last.why : '')}`;
 	$('gc-again').textContent = 'New run';
 	$('gc-end').hidden = false;
+	showPay();
 	if (won) sfx.win();
+}
+/** The run is over: send its record (once); the server replays it and pays. */
+async function claim() {
+	if (pay && (pay.state === 'paid' || pay.state === 'sending')) return showPay();
+	if (!net.isLoggedIn()) { pay = { state: 'guest' }; return showPay(); }
+	if (!paid) { pay = { state: 'practice' }; return showPay(); }
+	pay = { state: 'sending' }; showPay();
+	let r = null;
+	try { r = await net.call('stars-earn', { game: 'geekchess', seed: RUN.seedStr, acts: RUNS.encode(RUN) }); } catch (e) { r = { error: String((e && e.message) || e) }; }
+	if (r && r.wallet) Stars.absorb(r.wallet);
+	pay = r && !r.error ? { state: 'paid', stars: r.paid || 0 } : { state: 'error', error: (r && r.error) || 'no answer' };
+	save(); showPay(); panels();
+}
+function showPay() {
+	const el = $('gc-end-pay'); if (!el) return;
+	const worth = RUNS.starsFor(RUN);
+	el.dataset.pay = pay ? pay.state : '';
+	el.innerHTML = !pay ? '' : pay.state === 'paid' ? `<b class="money">+${pay.stars} ★</b> paid into your wallet (★ ${Stars.stars()})` : pay.state === 'sending' ? `This run is worth ${worth} ★: sending it to be checked…` : pay.state === 'guest' ? `This run would be worth ${worth} ★. Sign in to earn stars.` : pay.state === 'practice' ? 'A practice run (not begun with the server): no stars.' : `No stars: ${pay.error}`;
 }
 /** Your army's setup board (tap a piece, then a square: they swap). */
 function setupBoard() {
@@ -239,7 +268,8 @@ let worker = null;
 try { worker = new Worker(new URL('./ai_worker.js', import.meta.url), { type: 'module' }); } catch { worker = null; }
 function think() {
 	busy = true;
-	const id = ++thinkId, t0 = performance.now(), opts = { level: LEVEL, seed: ((RUN ? RUN.seed : 1) + S.ply * 7919) >>> 0 };
+	// (in a run: the run's own level and seed formula, so the server's check thinks the same move; in practice, the page's)
+	const id = ++thinkId, t0 = performance.now(), opts = !practice && RUN && RUN.match ? { level: RUN.level, seed: RUNS.aiSeed(RUN) } : { level: LEVEL, seed: (1 + S.ply * 7919) >>> 0 };
 	const done = (a) => { if (id !== thinkId || !a) return; setTimeout(() => { if (id === thinkId) play(a); }, Math.max(0, 380 - (performance.now() - t0))); };
 	if (worker) {
 		worker.onmessage = (e) => { if (e.data.id === id) { hook.workerAnswered++; done(e.data.action); } };
@@ -283,10 +313,10 @@ function panels() {
 	else if (S) el.innerHTML = '<h3>Victory Conditions</h3>' + goalsHTML();
 	else el.innerHTML = runInfoHTML();
 	const stats = [];
-	if (RUN && !practice) stats.push(['Stage', `${RUN.stage}/${RUNS.RUN.STAGES}`], ['Money', `<b class="money">$${RUN.money}</b>`]);
+	if (RUN && !practice) stats.push(['Stage', `${RUN.stage}/${RUNS.RUN.STAGES}`], ['Money', `<b class="money">$${RUN.money}</b>`], ['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
 	if (S) { const sc = E.score(S, 0); stats.push(['Turn', S.turn], ['Score', `<b class="${sc > 0 ? 'good' : sc < 0 ? 'bad' : ''}">${sc > 0 ? '+' : ''}${sc}</b>`]); }
-	stats.push(['Opponent', LEVELS[LEVEL].name]);
-	$('gc-stats').innerHTML = stats.map(([k, v]) => `<div class="gc-stat">${k} <b>${v}</b></div>`).join('');
+	stats.push(['Opponent', LEVELS[RUN && !practice ? RUN.level : LEVEL].name, 'opt']);
+	$('gc-stats').innerHTML = stats.map(([k, v, opt]) => `<div class="gc-stat${opt ? ' opt' : ''}">${k} <b>${v}</b></div>`).join('');   // (opt: left out where room is short)
 	// the left button: Resign in a match; Sell what is chosen in the shop
 	const lb = $('gc-resign');
 	if (RUN && !practice && RUN.phase === 'shop' && picked) { const royal = picked.what === 'piece' && PIECES[RUN.roster[picked.i].type].royal; lb.textContent = royal ? 'Kings can not be sold' : `Sell $${RUNS.sellValue(RUN, picked.what, picked.i)}`; lb.className = 'bal-btn bal-orange'; lb.disabled = royal; lb.hidden = false; }
@@ -337,7 +367,7 @@ $('gc-resign').addEventListener('click', () => {
 	runAct({ k: 'resign' });
 });
 $('gc-win-go').addEventListener('click', () => { $('gc-win').hidden = true; sfx.press(); focusFirst(); });
-$('gc-again').addEventListener('click', () => { if (practice) { startPractice(practiceSetup, (practiceSeed * 1103515245 + 12345) >>> 0); return; } newRun((RUN.seed * 1103515245 + 12345) >>> 0); });
+$('gc-again').addEventListener('click', () => { if (practice) { startPractice(practiceSetup, (practiceSeed * 1103515245 + 12345) >>> 0); return; } newRun(); });
 sfx.wire(document);
 /** The buttons that can be reached by keys on the screen now (the topmost open modal's, if one is open). */
 function navigable() {
@@ -415,10 +445,12 @@ function startPractice(setup, seed = 1) {
 	enter();
 }
 if (params.get('practice') === '1') startPractice(firstMatch(), Number(params.get('seed')) || 1);   // (?practice=1: a lone match, the board at once)
-else if (params.get('new') === '1' || !resume()) newRun(Number(params.get('seed')) || (Date.now() % 1000000) + 1); else enter();
+else if (params.get('new') === '1' || !resume()) newRun(params.get('seed') ? Number(params.get('seed')) : undefined); else enter();   // (?seed= : a practice run on that seed)
+if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(() => panels()).catch(() => {});
 requestAnimationFrame(frame);
 const hook = window.__geekchess = {
-	ready: true, workerAnswered: 0, level: LEVEL,
+	get ready() { return !!RUN || practice; },   // (a signed-in run waits for its seed from the server)
+	workerAnswered: 0, level: LEVEL, pay: () => pay, wallet: () => Stars.stars(), record: () => RUNS.encode(RUN),
 	run: () => RUN, state: () => S, legal: () => legal, sel: () => sel, cursor: () => cursor, busy: () => busy,
 	focus: () => focusEl && (focusEl.dataset.pick || focusEl.dataset.cell || focusEl.id || focusEl.textContent),
 	screen: () => (practice ? 'practice' : RUN.phase) + (!$('gc-win').hidden ? '+winnings' : ''),
