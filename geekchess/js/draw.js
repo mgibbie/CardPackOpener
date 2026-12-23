@@ -8,7 +8,7 @@
 import { PIECES } from './content/pieces.js';
 import { TERRAIN } from './content/terrain.js';
 // a special square's colour and letter (its name's first letter)
-const SQUARE = { gilded: '#f2c94c', aegis: '#5aa9e6', halo: '#c79bff', snare: '#5bbf6a', mirror: '#9fe7f5', hex: '#7a3fb0', spring: '#7fd1a0', pit: '#2b2b30', purse: '#e0b040', frost: '#bfe8ff', wall: '#6b6f7a', commission: '#ff9f5a' };
+const SQUARE = { gilded: '#f2c94c', aegis: '#5aa9e6', halo: '#c79bff', snare: '#5bbf6a', mirror: '#9fe7f5', hex: '#7a3fb0', spring: '#7fd1a0', pit: '#2b2b30', purse: '#e0b040', frost: '#bfe8ff', wall: '#6b6f7a', commission: '#ff9f5a', duck: '#f4d03f', water: '#3a8fd8' };
 
 export const THEMES = Object.freeze([
 	{ name: 'Glacier', light: '#b2dafd', dark: '#0864a5', side: '#05426e', lightSide: '#7fb3dc', back: '#0b3b52' },
@@ -114,6 +114,10 @@ export function makeView(canvas) {
 			}
 			if (state.warn && state.warn.includes(sq)) { ctx.fillStyle = 'rgba(255,60,60,0.32)'; roundRect(ctx, x + gap / 2, y + gap / 2, g.tile - gap, g.rowH - gap, rad); ctx.fill(); ctx.strokeStyle = 'rgba(255,90,90,0.95)'; ctx.lineWidth = g.tile * 0.05; ctx.beginPath(); ctx.moveTo(x + g.tile * 0.25, y + g.rowH * 0.2); ctx.lineTo(x + g.tile * 0.5, y + g.rowH * 0.55); ctx.lineTo(x + g.tile * 0.4, y + g.rowH * 0.8); ctx.moveTo(x + g.tile * 0.5, y + g.rowH * 0.55); ctx.lineTo(x + g.tile * 0.78, y + g.rowH * 0.62); ctx.stroke(); }   // (Crumble: about to fall)
 		}
+		// the tide (rows under the water) and pieces about to appear
+		const B = state.rules && state.rules.boss, tide = B && B.k === 'tide' ? Math.min(g.h, Math.floor((state.turn - 1) / B.every)) : 0;
+		for (let y = 0; y < tide; y++) { const [x0, y0] = cell(y * g.w); ctx.fillStyle = 'rgba(40,120,220,0.33)'; ctx.fillRect(x0, y0, g.bw, g.rowH); }
+		for (const sp of state.spawns || []) { const [x, y] = cell(sp.sq); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(200,120,255,0.95)'; ctx.lineWidth = g.tile * 0.05; roundRect(ctx, x + gap * 2, y + gap * 2, g.tile - gap * 4, g.rowH - gap * 4, rad); ctx.stroke(); ctx.setLineDash([]); }
 		const ring = (sq, color, width) => { const [x, y] = cell(sq); ctx.strokeStyle = color; ctx.lineWidth = width; roundRect(ctx, x + gap, y + gap, g.tile - gap * 2, g.rowH - gap * 2, rad); ctx.stroke(); };
 		if (ui.sel !== undefined && ui.sel >= 0) ring(ui.sel, HI.sel, g.tile * 0.07);
 		// pieces, back row first so nearer ones overlap
@@ -124,8 +128,10 @@ export function makeView(canvas) {
 			const cx = x + g.tile / 2, base = y + g.rowH * 0.8;
 			if (p.mods.golden) { ctx.fillStyle = 'rgba(242,201,76,0.55)'; ctx.beginPath(); ctx.ellipse(cx, base, g.tile * 0.36, g.tile * 0.12, 0, 0, Math.PI * 2); ctx.fill(); }
 			if (p.status.shield) { ctx.strokeStyle = 'rgba(90,169,230,0.95)'; ctx.lineWidth = g.tile * 0.05; ctx.beginPath(); ctx.ellipse(cx, base, g.tile * 0.38, g.tile * 0.13, 0, 0, Math.PI * 2); ctx.stroke(); }
-			drawPiece(ctx, p.type, p.side, cx, base, g.tile * 0.86, p.mods.phantom ? { alpha: 0.55 } : {});
+			drawPiece(ctx, p.type, p.side, cx, base, g.tile * 0.86, p.mods.phantom || p.mods.cloaked ? { alpha: 0.55 } : {});
 			if (p.status.blessed) { ctx.strokeStyle = 'rgba(255,220,120,0.95)'; ctx.lineWidth = g.tile * 0.04; ctx.beginPath(); ctx.ellipse(cx, y - g.tile * 0.12, g.tile * 0.16, g.tile * 0.05, 0, 0, Math.PI * 2); ctx.stroke(); }
+			if (p.mods.atomic) { ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.arc(x + g.tile * 0.2, y + g.rowH * 0.22, g.tile * 0.07, 0, Math.PI * 2); ctx.fill(); }   // (atomic: an orange spark)
+			if (p.mods.infected) { ctx.fillStyle = 'rgba(120,200,60,0.35)'; roundRect(ctx, x + gap, y - g.tile * 0.25, g.tile - gap * 2, g.rowH + g.tile * 0.15, rad); ctx.fill(); }
 			if (p.mods.elite) { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#1a1c24'; ctx.lineWidth = 2; const ey = y - g.tile * 0.1; ctx.beginPath(); ctx.moveTo(cx, ey - g.tile * 0.08); ctx.lineTo(cx + g.tile * 0.07, ey); ctx.lineTo(cx, ey + g.tile * 0.08); ctx.lineTo(cx - g.tile * 0.07, ey); ctx.closePath(); ctx.fill(); ctx.stroke(); }   // (elite: a red diamond over it)
 			if (p.mods.stasis) { ctx.fillStyle = 'rgba(120,200,255,0.3)'; roundRect(ctx, x + gap, y - g.tile * 0.25, g.tile - gap * 2, g.rowH + g.tile * 0.15, rad); ctx.fill(); ctx.fillStyle = '#e8f6ff'; ctx.font = `${Math.round(g.tile * 0.22)}px m6x11, monospace`; ctx.fillText(String(p.mods.stasis), x + g.tile * 0.82, y + g.rowH * 0.2); }
 			if (p.status.frozen) { ctx.fillStyle = 'rgba(150,220,255,0.35)'; roundRect(ctx, x + gap, y - g.tile * 0.25, g.tile - gap * 2, g.rowH + g.tile * 0.15, rad); ctx.fill(); }
