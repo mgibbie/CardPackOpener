@@ -1,0 +1,337 @@
+// geekchess/js/engine.js — Geek Chess's match engine (Plans/GEEK_CHESS_PLAN.md section 3). Pure and deterministic: a match
+// is plain JSON (structuredClone-able), every random number comes from its own seeded stream, and an action log replays it.
+// The engine knows no game by name: pieces, special squares, items and rulesets are content (content/*.js).
+//
+//   newMatch({ rules, setup, seed, items?, reserve?, terrain?, holes? })  -> state
+//   actions(state)            the side to act's legal actions: { k: 'move', id, from, to, cap?, capSq?, stay?, promo?, castle?, ep?, double? }
+//                             { k: 'drop', type, to }  { k: 'wait' }
+//   act(state, action)        -> the next state (the given one is untouched); throws on an illegal action
+//   replay(record)            -> the state after { rules, setup, seed, items, ..., log: [actions] }
+//   attacked(state, sq, side) is sq attacked by `side`?      inCheck(state, side)
+//   fromFEN(fen)              a standard-chess state (tests; perft)
+// Squares: sq = y * w + x; side 0 starts at the bottom (y = 0) and moves up; side 1 moves down.
+import { compile } from './betza.js';
+import { Rng } from '../../site/plat/rng.js';
+import { PIECES } from './content/pieces.js';
+import { TERRAIN } from './content/terrain.js';
+import { ITEMS } from './content/items.js';
+import { RULESETS } from './content/rulesets.js';
+
+export const RULES_REV = 1;
+export const MAX_RETRIGGER = 8;   // an item set off by another, at most this deep (no runaway loops)
+const atomCache = new Map();
+const atomsOf = (type) => { let a = atomCache.get(type); if (!a) { a = compile(PIECES[type].betza); atomCache.set(type, a); } return a; };
+const clone = (o) => structuredClone(o);
+const other = (side) => 1 - side;
+
+// ---------------------------------------------------------------- setting up
+/** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved? }]. */
+export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}] }) {
+	const R = typeof rules === 'string' ? { ...RULESETS[rules], id: rules } : rules;
+	const n = R.w * R.h;
+	const s = {
+		rev: RULES_REV, rules: R, w: R.w, h: R.h, board: new Array(n).fill(0), holes: new Array(n).fill(0), pieces: {}, nextId: 1,
+		side: 0, turn: 1, ply: 0, slots: R.turn.slots, ep: null, reserve: clone(reserve), terrain: {}, items: items.map((list) => list.map((k) => ({ k, vars: {} }))),
+		vars: clone(vars), checks: [0, 0], waits: [0, 0], royals0: [0, 0], taken: [[], []], rng: new Rng(seed >>> 0).state, result: null, log: [], events: [],
+	};
+	for (const sq of holes) s.holes[sq] = 1;
+	for (const [sq, t] of Object.entries(terrain)) s.terrain[sq] = { ...t };
+	for (const p of setup) place(s, p.type, p.side, p.y * R.w + p.x, p.moved ? 1 : 0);
+	for (const side of [0, 1]) s.royals0[side] = royalsOf(s, side).length;
+	for (const side of [0, 1]) fire(s, 'matchStart', { side });
+	fire(s, 'turnStart', { side: 0 });
+	return s;
+}
+function place(s, type, side, sq, moved = 0) {
+	if (!PIECES[type]) throw new Error('no such piece: ' + type);
+	const id = s.nextId++;
+	s.pieces[id] = { id, type, side, sq, moved, status: {} };
+	s.board[sq] = id;
+	return s.pieces[id];
+}
+function removePiece(s, id) {
+	const p = s.pieces[id];
+	if (!p) return null;
+	if (s.board[p.sq] === id) s.board[p.sq] = 0;
+	delete s.pieces[id];
+	return p;
+}
+const royalsOf = (s, side) => Object.values(s.pieces).filter((p) => p.side === side && PIECES[p.type].royal);
+const xy = (s, sq) => [sq % s.w, (sq - (sq % s.w)) / s.w];
+const blocked = (s, sq) => s.holes[sq] || (s.terrain[sq] && TERRAIN[s.terrain[sq].k].blocks);
+
+// ---------------------------------------------------------------- moves
+/** Every move a piece could make, ignoring whether it leaves its own royal attacked. opt.target: a square to treat as
+ *  holding an enemy (attack tests); opt.bare: no castling (attack tests). */
+const FOE = { id: -1 };
+function pieceMoves(s, p, out, opt = {}) {
+	if (p.status.frozen && !opt.bare) return;
+	const def = PIECES[p.type], fwd = p.side === 0 ? 1 : -1, [x0, y0] = xy(s, p.sq), R = s.rules;
+	const on = (x, y) => x >= 0 && y >= 0 && x < s.w && y < s.h;
+	const promoRow = p.side === 0 ? s.h - 1 : 0;
+	const push = (m) => {
+		if (def.promotes && R.promotion && !m.stay && (m.to - (m.to % s.w)) / s.w === promoRow) { for (const t of R.promotion.to) out.push({ ...m, promo: t }); }
+		else out.push(m);
+	};
+	const capture = (q, sq) => (def.shoots ? { k: 'move', id: p.id, from: p.sq, to: p.sq, cap: q.id, capSq: sq, stay: 1 } : { k: 'move', id: p.id, from: p.sq, to: sq, cap: q.id, capSq: sq });
+	for (const a of atomsOf(p.type)) {
+		if (a.initial && p.moved) continue;
+		for (const [vx, vy] of a.vecs) {
+			const dx = vx * fwd, dy = vy * fwd;
+			if (a.lame && a.range === 1 && lameBlocked(s, x0, y0, dx, dy)) continue;
+			let x = x0, y = y0, n = 0, screened = false;
+			for (;;) {
+				x += dx; y += dy; n++;
+				if (!on(x, y)) break;
+				const sq = y * s.w + x;
+				if (blocked(s, sq)) break;
+				const occ = sq === opt.target ? -1 : s.board[sq];
+				const at = (id) => (id === -1 ? { ...FOE, side: 1 - p.side } : s.pieces[id]);
+				if (a.hop || a.grass) {
+					if (!screened) { if (occ) screened = true; if (a.grass && occ) continue; if (!a.range || n < a.range) continue; break; }
+					// past the screen: a grasshopper lands on the very next square; a hopper slides on
+					if (!occ) { if (a.move) push({ k: 'move', id: p.id, from: p.sq, to: sq }); if (a.grass) break; }
+					else { const q = at(occ); if (q.side !== p.side && a.capture) push(capture(q, sq)); break; }
+				} else if (!occ) {
+					if (a.move) {
+						const m = { k: 'move', id: p.id, from: p.sq, to: sq };
+						if (def.pawnlike && a.initial && Math.abs(dy) === 2 && dx === 0) m.double = (y0 + dy / 2) * s.w + x0;
+						push(m);
+					}
+					if (a.ep && a.capture && R.enPassant && s.ep && s.ep.sq === sq) {
+						const q = s.pieces[s.ep.victim];
+						if (q && q.side !== p.side) push({ k: 'move', id: p.id, from: p.sq, to: sq, cap: q.id, capSq: q.sq, ep: 1 });
+					}
+				} else {
+					const q = at(occ);
+					if (q.side !== p.side && a.capture) push(capture(q, sq));
+					break;
+				}
+				if (a.range && n >= a.range) break;
+			}
+		}
+	}
+	if (def.castles && R.castling && !p.moved && !opt.bare) castles(s, p, out);
+}
+/** A lame leap is stopped by the square on its way (a dabbaba's middle square, a knight's first orthogonal step). */
+function lameBlocked(s, x0, y0, dx, dy) {
+	const ax = Math.abs(dx), ay = Math.abs(dy), sx = Math.sign(dx), sy = Math.sign(dy);
+	const occ = (x, y) => { const sq = y * s.w + x; return x < 0 || y < 0 || x >= s.w || y >= s.h || s.board[sq] || blocked(s, sq); };
+	if (ax === 0 || ay === 0 || ax === ay) { for (let i = 1; i < Math.max(ax, ay); i++) if (occ(x0 + sx * i, y0 + sy * i)) return true; return false; }
+	return ax > ay ? occ(x0 + sx, y0) : occ(x0, y0 + sy);
+}
+/** Castling: the royal piece steps two toward an unmoved castle-rook on its row, which jumps over it. */
+function castles(s, k, out) {
+	const [x0, y0] = xy(s, k.sq);
+	for (const q of Object.values(s.pieces)) {
+		if (q.side !== k.side || q.moved || !PIECES[q.type].castleRook) continue;
+		const [qx, qy] = xy(s, q.sq);
+		if (qy !== y0) continue;
+		const d = Math.sign(qx - x0), kx = x0 + 2 * d, rx = x0 + d;
+		if (kx < 0 || kx >= s.w) continue;
+		let clear = true;
+		for (let x = Math.min(x0, qx) + 1; x < Math.max(x0, qx); x++) if (s.board[y0 * s.w + x] || blocked(s, y0 * s.w + x)) clear = false;
+		for (const x of [kx, rx]) { const id = s.board[y0 * s.w + x]; if (id && id !== k.id && id !== q.id) clear = false; }
+		if (!clear) continue;
+		if (s.rules.check && (attacked(s, k.sq, other(k.side)) || attacked(s, y0 * s.w + rx, other(k.side)))) continue;   // not out of, nor through, check
+		out.push({ k: 'move', id: k.id, from: k.sq, to: y0 * s.w + kx, castle: { id: q.id, from: q.sq, to: y0 * s.w + rx } });
+	}
+}
+/** Is sq attacked by `side` (could one of its pieces capture something standing there)? */
+export function attacked(s, sq, side) {
+	const list = [];
+	for (const p of Object.values(s.pieces)) {
+		if (p.side !== side) continue;
+		list.length = 0;
+		pieceMoves(s, p, list, { target: sq, bare: 1 });
+		for (const m of list) if (m.capSq === sq) return true;
+	}
+	return false;
+}
+export const inCheck = (s, side) => royalsOf(s, side).some((k) => attacked(s, k.sq, other(side)));
+
+/** The side to act's legal actions. */
+export function actions(s) {
+	if (s.result) return [];
+	const R = s.rules, side = s.side, out = [];
+	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side) pieceMoves(s, p, out);
+	if (R.turn.acts.includes('drop') && R.drops) {
+		for (const type of new Set(s.reserve[side])) for (let sq = 0; sq < s.w * s.h; sq++) {
+			const y = (sq - (sq % s.w)) / s.w, row = side === 0 ? y : s.h - 1 - y;
+			if (s.board[sq] || blocked(s, sq) || !R.drops.rows.includes(row)) continue;
+			if (PIECES[type].promotes && row === s.h - 1) continue;
+			out.push({ k: 'drop', type, to: sq });
+		}
+	}
+	if (R.turn.acts.includes('wait') && (R.turn.waits === undefined || s.waits[side] < R.turn.waits)) out.push({ k: 'wait' });
+	if (!R.check) return out;
+	return out.filter((a) => !inCheck(doAct(clone(s), a, 'probe'), side));   // legal: your own royal is not left attacked
+}
+
+// ---------------------------------------------------------------- acting
+/** The next state after an action (checked against the legal list). */
+export function act(s, a) {
+	const legal = actions(s);
+	const key = actKey(a);
+	if (!legal.some((m) => actKey(m) === key)) throw new Error('illegal action: ' + key);
+	const n = doAct(clone(s), a);
+	n.log.push(a);
+	return n;
+}
+export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${a.type}@${a.to}` : 'w');
+
+/** Applies an action to s (in place). mode 'probe': only the board (legality tests: no hooks, the turn does not pass);
+ *  'fast': the board and the turn passing, no hooks or judging (perft, AI search); otherwise the whole thing. */
+function doAct(s, a, mode) {
+	const probe = mode === 'probe' || mode === 'fast';
+	s.events = [];
+	const side = s.side;
+	if (a.k === 'move') {
+		const p = s.pieces[a.id];
+		if (a.cap) capturePiece(s, p, s.pieces[a.cap], probe);
+		if (!a.stay && s.pieces[a.id]) {
+			s.board[a.from] = 0; s.board[a.to] = a.id; p.sq = a.to; p.moved = 1;
+			if (a.castle) { const r = s.pieces[a.castle.id]; s.board[a.castle.from] = 0; s.board[a.castle.to] = r.id; r.sq = a.castle.to; r.moved = 1; }
+			if (a.promo) { s.events.push({ k: 'promote', id: p.id, from: p.type, to: a.promo }); p.type = a.promo; }
+		} else if (p) p.moved = 1;
+		s.ep = a.double !== undefined ? { sq: a.double, victim: a.id } : null;
+		if (!probe && !a.stay && s.pieces[a.id] && s.terrain[a.to]) terrainEnter(s, a.to, s.pieces[a.id]);
+	} else if (a.k === 'drop') {
+		const i = s.reserve[side].indexOf(a.type);
+		s.reserve[side].splice(i, 1);
+		const p = place(s, a.type, side, a.to, 1);
+		s.ep = null;
+		s.events.push({ k: 'drop', id: p.id, type: a.type, sq: a.to });
+		if (!probe && s.terrain[a.to]) terrainEnter(s, a.to, p);
+	} else if (a.k === 'wait') { s.waits[side]++; s.ep = null; }
+	if (mode === 'probe') return s;
+	if (mode === 'fast') { s.ply++; s.side = other(s.side); if (s.side === 0) s.turn++; return s; }
+	s.ply++;
+	if (--s.slots <= 0) endTurn(s);
+	judge(s);
+	return s;
+}
+function capturePiece(s, by, victim, probe) {
+	removePiece(s, victim.id);
+	s.taken[by.side].push(victim.type);
+	if (probe) return;
+	s.events.push({ k: 'capture', by: by.id, victim: victim.id, type: victim.type });
+	const rec = { ...victim, value: PIECES[victim.type].value };
+	fire(s, 'capture', { side: by.side, by, victim: rec });
+	fire(s, 'lost', { side: victim.side, by, victim: rec });
+}
+function terrainEnter(s, sq, piece) {
+	const T = TERRAIN[s.terrain[sq].k];
+	if (T.onEnter) applyEffects(s, T.onEnter({ state: s, sq, piece, side: piece.side }), 0);
+}
+function endTurn(s) {
+	const side = s.side;
+	fire(s, 'turnEnd', { side });
+	// statuses count down at the end of their piece's own turns (one put on during that very turn waits for the next)
+	for (const p of Object.values(s.pieces)) if (p.side === side) for (const k of Object.keys(p.status)) { if (p.fresh && p.fresh[k]) { delete p.fresh[k]; continue; } if (--p.status[k] <= 0) delete p.status[k]; }
+	s.checks[side] = inCheck(s, other(side)) ? s.checks[side] + 1 : 0;
+	s.side = other(side);
+	if (s.side === 0) s.turn++;
+	s.slots = s.rules.turn.slots;
+	fire(s, 'turnStart', { side: s.side });
+}
+
+// ---------------------------------------------------------------- items and effects
+/** Asks every item of `ctx.side` (in slot order) at this context; applies what they return. */
+function fire(s, context, ctx, depth = 0, only = null) {
+	const list = s.items[ctx.side] || [];
+	list.forEach((slot, i) => {
+		if (only && slot.k !== only) return;
+		const def = ITEMS[slot.k];
+		if (!def || !def[context]) return;
+		const effects = def[context]({ ...ctx, state: s, slot: i, vars: slot.vars }) || [];
+		applyEffects(s, effects, depth, context, ctx);
+	});
+}
+/** The only place an item or a square changes the match. */
+function applyEffects(s, effects, depth, context, ctx) {
+	for (const e of effects) {
+		if (e.k === 'slots') s.slots += e.n;
+		else if (e.k === 'remove') { const p = removePiece(s, e.id); if (p) s.events.push({ k: 'destroyed', id: p.id, type: p.type }); }
+		else if (e.k === 'var') s.vars[e.side][e.key] = (s.vars[e.side][e.key] || 0) + e.add;
+		else if (e.k === 'clear') delete s.terrain[e.sq];
+		else if (e.k === 'status') { const p = s.pieces[e.id]; if (p) { p.status[e.s] = Math.max(p.status[e.s] || 0, e.turns); if (p.side === s.side) (p.fresh = p.fresh || {})[e.s] = 1; } }
+		else if (e.k === 'spawn') { if (!s.board[e.sq] && !blocked(s, e.sq)) place(s, e.type, e.side, e.sq, 1); }
+		else if (e.k === 'transform') { const p = s.pieces[e.id]; if (p) p.type = e.type; }
+		else if (e.k === 'itemVar') { const slot = s.items[e.side][e.slot]; if ('set' in e) slot.vars[e.key] = e.set; else slot.vars[e.key] = (slot.vars[e.key] || 0) + e.add; }
+		else if (e.k === 'retrigger') { if (depth < MAX_RETRIGGER && context) fire(s, context, ctx, depth + 1, e.item); }
+		else if (e.k === 'random') { const r = new Rng(0); r.state = s.rng; const v = r.int(e.n); s.rng = r.state; applyEffects(s, e.then(v), depth, context, ctx); }   // (a chance: from the match's own stream)
+		else throw new Error('unknown effect: ' + e.k);
+	}
+}
+
+// ---------------------------------------------------------------- the end of a match
+/** Checks the ruleset's goals; sets s.result = { winner (0 | 1 | -1 for a draw), why }. */
+function judge(s) {
+	if (s.result) return;
+	const R = s.rules, goal = (k) => R.goals.find((g) => g.k === k), may = (g, side) => !g.side || g.side === 'both' || g.side === side;
+	const end = (winner, why) => { s.result = { winner, why }; };
+	for (const side of [0, 1]) {
+		const mine = Object.values(s.pieces).filter((p) => p.side === side), foe = other(side);
+		let g = goal('royalCaptured');
+		if (g && s.royals0[side] && !royalsOf(s, side).length && may(g, foe)) return end(foe, 'royal captured');
+		g = goal('captureAll');
+		if (g && !mine.length && !s.reserve[side].length && may(g, foe)) return end(foe, 'all captured');
+		g = goal('wipeNonRoyal');
+		if (g && !mine.some((p) => !PIECES[p.type].royal) && may(g, foe)) return end(foe, 'all but the king taken');
+		g = goal('checksInRow');
+		if (g && s.checks[side] >= g.n && may(g, side)) return end(side, g.n + ' checks in a row');
+	}
+	const g = goal('turnLimit');
+	if (g && s.turn > g.n) return end(other(g.side), 'out of turns');
+	// the side to act with nothing to do: checkmate, or stalemate
+	if (!actions(s).length) {
+		const side = s.side;
+		if (R.check && inCheck(s, side) && goal('checkmate')) return end(other(side), 'checkmate');
+		return end(R.stalemate === 'lose' ? other(side) : R.stalemate === 'win' ? side : -1, 'stalemate');
+	}
+}
+
+// ---------------------------------------------------------------- replays
+/** The state after a record: { rules, setup, seed, items?, reserve?, terrain?, holes?, vars?, log }. */
+export function replay(rec) {
+	let s = newMatch(rec);
+	for (const a of rec.log) s = act(s, a);
+	return s;
+}
+
+// ---------------------------------------------------------------- standard chess from FEN (tests)
+const FEN_TYPE = { p: 'P', n: 'N', b: 'B', r: 'R', q: 'Q', k: 'K' };
+export function fromFEN(fen, rules = 'standard') {
+	const [board, turn, castling = '-', ep = '-'] = fen.trim().split(/\s+/);
+	const setup = [], rows = board.split('/');
+	rows.forEach((row, i) => {
+		let x = 0;
+		const y = 7 - i;
+		for (const c of row) {
+			if (c >= '1' && c <= '8') { x += Number(c); continue; }
+			const side = c === c.toUpperCase() ? 0 : 1, type = FEN_TYPE[c.toLowerCase()];
+			const home = (type === 'P' && y === (side === 0 ? 1 : 6)) || (type === 'K' && x === 4 && y === (side === 0 ? 0 : 7)) || (type === 'R' && (x === 0 || x === 7) && y === (side === 0 ? 0 : 7));
+			let moved = home ? 0 : 1;
+			if (type === 'R' && home) moved = castling.includes(side === 0 ? (x === 7 ? 'K' : 'Q') : (x === 7 ? 'k' : 'q')) ? 0 : 1;
+			if (type === 'K' && home) moved = (side === 0 ? /[KQ]/ : /[kq]/).test(castling) ? 0 : 1;
+			setup.push({ type, side, x, y, moved });
+			x++;
+		}
+	});
+	const s = newMatch({ rules, setup, seed: 1 });
+	s.side = turn === 'b' ? 1 : 0;
+	if (ep !== '-') {
+		const x = ep.charCodeAt(0) - 97, y = Number(ep[1]) - 1, vy = y === 2 ? 3 : 4, victim = s.board[vy * 8 + x];
+		if (victim) s.ep = { sq: y * 8 + x, victim };
+	}
+	return s;
+}
+/** Leaf count of the legal-action tree to `depth` (perft). */
+export function perft(s, depth) {
+	const list = actions(s);
+	if (depth <= 1) return list.length;
+	let n = 0;
+	for (const a of list) n += perft(doAct(clone(s), a, 'fast'), depth - 1);
+	return n;
+}
