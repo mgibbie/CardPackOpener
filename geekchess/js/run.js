@@ -22,7 +22,8 @@ import { streams, hashStr } from '../../site/plat/rng.js';
 import { choose } from './ai.js';
 import * as GR from './grun.js';   // (the Gambonanza-like run: a run whose mode is 'gambit')
 import * as RR from './rrun.js';   // (the Rookery-like run: mode 'rook')
-const MODES = { gambit: GR, rook: RR }, LETTER = { gambit: 'g', rook: 'r' }, OF_LETTER = { g: 'gambit', r: 'rook' };
+import * as UR from './urun.js';   // (the Usurper-like run: mode 'usurp')
+const MODES = { gambit: GR, rook: RR, usurp: UR }, LETTER = { gambit: 'g', rook: 'r', usurp: 'u' }, OF_LETTER = { g: 'gambit', r: 'rook', u: 'usurp' };
 
 export const RUN_REV = 1;
 export const RUN = Object.freeze({
@@ -250,8 +251,8 @@ export function encode(run) {
 	}
 	return r.level + (LETTER[r.mode] || '') + '|' + out.join('.');
 }
-const sameRunAct = (x, a) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what && x.to === a.to && (!a.at || (x.at && x.at[0] === a.at[0] && x.at[1] === a.at[1]));
-export const RECORD_RE = /^[0-3][gr]?\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
+const sameRunAct = (x, a) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what && x.to === a.to && x.key === a.key && (!a.at || (x.at && x.at[0] === a.at[0] && x.at[1] === a.at[1]));
+export const RECORD_RE = /^[0-3][gru]?\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
 /** The run a record plays to (a throw if it does not). each(run, action): called before each action (the server's check). */
 export function replayRecord(seed, acts, each = null) {
 	if (!RECORD_RE.test(acts)) throw new Error('not a record');
@@ -277,7 +278,7 @@ export function decodeToken(run, t) {
 export const replayParam = (run) => run.seedStr + '.' + encode(run).replace('|', '_').replace(/\./g, '-');
 /** -> { seed, record } from a replay param, or null. */
 export function parseReplay(p) {
-	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3][gr]?)_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
+	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3][gru]?)_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
 	if (!m) return null;
 	return { seed: /^\d+$/.test(m[1]) ? Number(m[1]) : m[1], record: m[2] + '|' + m[3].replace(/-/g, '.') };
 }

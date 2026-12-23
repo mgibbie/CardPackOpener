@@ -31,6 +31,8 @@
 //   spawn           { every, pool, queenAfter, side }: a piece appears every `every` turns (shown a turn ahead)
 //   boss            { k: squid | monsta | alien | plague | duck | tide | simon | split | draco | spawner, every?, delay? }
 //   goals extinct   { type, side }: that side loses when it has none of that type
+//   buy             the turn is a BUY phase (deploy a card from a hand drawn from the side's deck) then a MOVE phase (engine.js DECKS)
+//   overtime        { at, every }: from side-turn `at`, the outer ring is marked and falls `every` moves later, then the next
 export const RULESETS = Object.freeze({
 	// PASSANT-LIKE (the owner's first ruleset): legal moves, castling, en passant, promotion; being stalemated loses; you may
 	// also win by taking all but the King, by 6 checks running, or by holding a score of +7 for 2 of your turns
@@ -45,6 +47,11 @@ export const RULESETS = Object.freeze({
 	// or last rank) for 1 energy, as your move; every boosted move costs 1 energy; consumables ('use'). The run sets the fight's
 	// own rules (noMove, melt, witch, hipster, spawn, boss) and its turn limit.
 	rook: { name: 'Rookery-like', w: 8, h: 8, check: 0, castling: 0, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'lose', goals: [{ k: 'royalCaptured' }, { k: 'turnLimit', n: 27, side: 0 }], turn: { slots: 1, acts: ['move', 'drop', 'use'] }, drops: { rows: [0, 1, 2, 3, 4, 5, 6, 7], energy: 1, noPawn: [0] }, boostCost: 1 },
+	// USURPER-LIKE: only the two Rulers start (e1 and e8); each turn you may deploy one card from your hand of 3 next to your
+	// Ruler for its Power, then move one piece (not one just deployed); no check (take the Ruler to win); no castling, en passant
+	// or promotion; a side with no move passes; OVERTIME from side-turn 40: the outer ring is marked and falls 8 moves later,
+	// then the next ring in. The run sets the decks, the Power and the boss's rule.
+	usurp: { name: 'Usurper-like', w: 8, h: 8, check: 0, castling: 0, enPassant: 0, promotion: null, stalemate: 'draw', goals: [{ k: 'royalCaptured' }], turn: { slots: 1, acts: ['move'] }, drops: null, buy: 1, overtime: { at: 40, every: 8 } },
 	standard: { name: 'Chess', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'draw', goals: [{ k: 'checkmate' }], turn: { slots: 1, acts: ['move'] }, drops: null },
 });
 /** The standard starting position, as a setup: [{ type, side, x, y }]. */
