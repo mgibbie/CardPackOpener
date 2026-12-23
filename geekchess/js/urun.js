@@ -16,12 +16,17 @@ import { UGAMBITS, RULER_UPGRADES, withUpgrade, factionDeck, mixedDeck, RULERS_U
 import { RULESETS } from './content/rulesets.js';
 import { streams, hashStr } from '../../site/plat/rng.js';
 
+/** TUNE: the balance knob (stage 7; tools/geekchess-sim.mjs tries values): the opponent's strength, 1 = as tuned. */
+export const TUNE = { foe: 1.25 };   // (the owner, 2026-12-23, option 2: a little stronger — at 1, 4 of 8 simulated runs were won; 1.25 leaves rounds
+// 1-3 as they were and gives later opponents about 1 more Power; to be tuned again from real runs)
+// ENDLESS (the owner, 2026-12-23: for all four rulesets, no extra stars): a won run may go on ({ k: 'endless' }) against ever
+// harder opponents; its stars stay what the run had earned when it was won (run.starsWon).
 export const URUN = Object.freeze({
 	ROUNDS: 10, POWER: { start: 2, income: 1, cap: 9 }, FOE_POWER: [[1, 1], [3, 1], [3, 2], [5, 2]], STARS: { MATCH: 2, BOSS: 5, WIN: 25 },
 });
 const rng = (run, name) => streams(run.seed)(name);
-const kindOf = (round) => (round === 10 ? 'final' : round % 3 === 1 ? 'ruler' : round % 3 === 2 ? 'regent' : 'lord');
-const tierOf = (round) => (round === 10 ? 4 : Math.ceil(round / 3));
+const kindOf = (round) => (round > 10 ? (round % 3 === 0 ? 'final' : 'lord') : round === 10 ? 'final' : round % 3 === 1 ? 'ruler' : round % 3 === 2 ? 'regent' : 'lord');   // (Endless: Lords, and every third a final boss)
+const tierOf = (round) => (round >= 10 ? 4 : Math.ceil(round / 3));
 
 export function newRun({ seed = 1, level = 1 } = {}) {
 	const run = {
@@ -46,13 +51,20 @@ function opponents(run) {
 	}
 	return out;
 }
-export const foeOf = (run) => run.queue[run.round - 1];
+export const foeOf = (run) => {
+	while (run.queue.length < run.round) {   // (Endless: more opponents as the run goes on)
+		const round = run.queue.length + 1, r = rng(run, 'queue:' + round), kind = kindOf(round);
+		run.queue.push(kind === 'final' ? { kind, boss: Object.keys(FINALS)[r.int(3)] } : { kind, boss: Object.keys(LORDS)[r.int(Object.keys(LORDS).length)] });
+	}
+	return run.queue[run.round - 1];
+};
 export const foeName = (o) => (o.kind === 'ruler' ? RULERS_U[o.faction] : o.kind === 'regent' ? RULERS_U[o.faction] + "'s Regent" : (LORDS[o.boss] || FINALS[o.boss]).name);
 export const foeText = (o) => (o.kind === 'ruler' ? 'Uses its own faction\'s units.' : o.kind === 'regent' ? 'Uses its faction\'s units, and their elites.' : (LORDS[o.boss] || FINALS[o.boss]).text);
 
 // ---------------------------------------------------------------- actions
 export function runActions(run) {
 	const out = [];
+	if (run.phase === 'won' && !run.endless) out.push({ k: 'endless' });
 	if (run.phase === 'deck') Object.keys(START_DECKS).forEach((key) => out.push({ k: 'deck', key }));
 	else if (run.phase === 'offer') {
 		const o = run.offer;
@@ -83,6 +95,7 @@ export function runAct(prev, a) {
 	if (a.k === 'add') { run.deck.push(freshCard(run.offer.options[a.i])); return nextStep(run); }
 	if (a.k === 'remove') { run.deck.splice(a.i, 1); return nextStep(run); }
 	if (a.k === 'go') return startMatch(run);
+	if (a.k === 'endless') { run.starsWon = starsFor(run); run.endless = 1; for (const c of run.deck) if (!c.noRefill) c.res = c.max; run.round++; run.steps = ['draft']; foeOf(run); return nextStep(run); }
 	throw new Error('unknown run action ' + a.k);
 }
 const clone = (o) => { const { match, ...rest } = o; const c = structuredClone(rest); c.match = match; return c; };
@@ -120,7 +133,7 @@ function startMatch(run) {
 	const o = foeOf(run), tier = tierOf(run.round), r = rng(run, 'match:' + run.round);
 	const B = o.boss && (LORDS[o.boss] || FINALS[o.boss]);
 	const keys = o.kind === 'final' ? mixedDeck(3, r, 14) : B && B.mixed ? mixedDeck(tier, r) : B ? mixedDeck(tier, r) : factionDeck(o.faction, tier, o.kind === 'regent', r);
-	const [fs, fi] = URUN.FOE_POWER[Math.min(tier, 4) - 1];
+	const [fs0, fi0] = URUN.FOE_POWER[Math.min(tier, 4) - 1], fs = Math.round(fs0 * TUNE.foe) + Math.max(0, run.round - URUN.ROUNDS), fi = Math.max(1, Math.round(fi0 * TUNE.foe));   // (TUNE: their power)
 	const setup = [{ type: 'K', side: 0, x: 4, y: 0 }];
 	const ruler = (B && B.ruler) || 'K';
 	if (B && B.twins) setup.push({ type: 'K', side: 1, x: 3, y: 7 }, { type: 'K', side: 1, x: 5, y: 7 });
@@ -147,10 +160,10 @@ function settle(run) {
 	run.won++;
 	if (o.kind === 'lord' || o.kind === 'final') run.bosses++;
 	run.last = { won: true, why: m.result.why, foe: foeName(o) };
-	if (run.round >= URUN.ROUNDS) { run.phase = 'won'; return; }
+	if (run.round >= URUN.ROUNDS && !run.endless) { run.phase = 'won'; return; }
 	for (const c of run.deck) { if (!c.noRefill) c.res = c.max; if (c.decay) c.cost = Math.max(0, c.cost - 1); if (c.locked) c.locked = 0; }
 	run.steps = [...(o.kind === 'regent' ? ['regent'] : o.kind === 'lord' ? ['ruler'] : []), ...([4, 7].includes(run.round) ? ['gambit'] : []), 'draft'];
 	run.round++;
 	nextStep(run);
 }
-export const starsFor = (run) => run.won * URUN.STARS.MATCH + run.bosses * URUN.STARS.BOSS + (run.phase === 'won' ? URUN.STARS.WIN : 0);
+export const starsFor = (run) => run.starsWon ?? run.won * URUN.STARS.MATCH + run.bosses * URUN.STARS.BOSS + (run.phase === 'won' ? URUN.STARS.WIN : 0);

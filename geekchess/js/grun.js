@@ -27,6 +27,11 @@ import { GBOSSES } from './content/gbosses.js';
 import { RULESETS } from './content/rulesets.js';
 import { streams, hashStr } from '../../site/plat/rng.js';
 
+/** TUNE: the balance knob (stage 7; tools/geekchess-sim.mjs tries values): the opponent's strength, 1 = as tuned. */
+export const TUNE = { foe: 0.55 };   // (the owner, 2026-12-23, option 2: a rough setting from tools/geekchess-sim.mjs — at full strength 0 of 20 simulated runs
+// were won, 6 of 30 at 0.55; the simulated player's buying limits the sim, so this is to be tuned again from real runs)
+// ENDLESS (the owner, 2026-12-23: for all four rulesets, no extra stars): a won run may go on ({ k: 'endless' }) against ever
+// harder opponents; its stars stay what the run had earned when it was won (run.starsWon).
 export const GRUN = Object.freeze({
 	STAGES: 5, GAMES: 5, START_MONEY: 5, CAP: 3, CAP_MAX: 10, STOCK: 7, SLOTS: 5, STRIKES: 3,
 	SIZES: [[5, 5], [6, 6], [7, 7], [8, 8], [8, 8]],
@@ -89,8 +94,8 @@ function enterFormation(run, again = false) {
 }
 /** The opponent's pieces on its two rows, worth the stage's and game's target, from a named stream. */
 export function formation(run) {
-	const [w, h] = size(run), r = rng(run, 'foe:' + gameKey(run)), st = run.stage - 1, pool = GRUN.FOE_POOL[st];
-	let left = GRUN.FOE[st][run.game - 1];
+	const [w, h] = size(run), r = rng(run, 'foe:' + gameKey(run)), st = Math.min(run.stage, GRUN.FOE.length) - 1, pool = GRUN.FOE_POOL[st];
+	let left = Math.max(1, Math.round(GRUN.FOE[st][run.game - 1] * TUNE.foe * (1 + 0.25 * Math.max(0, run.stage - GRUN.STAGES))));   // (Endless: a quarter stronger a stage)
 	const back = [...Array(w).keys()], front = [...Array(w).keys()];
 	r.shuffle(back); r.shuffle(front);
 	const out = [];
@@ -110,6 +115,7 @@ export function formation(run) {
 // ---------------------------------------------------------------- actions
 export function runActions(run) {
 	const out = [];
+	if (run.phase === 'won' && !run.endless) return [{ k: 'endless' }];
 	if (run.phase === 'formation') {
 		const [w] = size(run), cells = [];
 		for (let y = 0; y < 2; y++) for (let x = 0; x < w; x++) cells.push([x, y]);
@@ -158,6 +164,7 @@ export function runAct(prev, a) {
 	}
 	if (a.k === 'stock') { run.roster[a.i].at = null; return run; }
 	if (a.k === 'go') return startGame(run);
+	if (a.k === 'endless') { run.starsWon = starsFor(run); run.endless = 1; return nextGame(run); }
 	if (a.k === 'buy') { const o = run.shop.items[a.i]; run.money -= o.price; run.shop.items[a.i] = null; gainOffer(run, o); bought(run, o); return run; }
 	if (a.k === 'token') { const o = run.shop.tokens[a.i]; run.money -= o.price; run.shop.tokens[a.i] = null; bought(run, o); return openToken(run, o.key); }
 	if (a.k === 'take') {
@@ -249,7 +256,7 @@ function settle(run) {
 	run.won++;
 	if (isBoss(run)) { run.bosses++; run.strikes = 0; }
 	run.last = { won: true, why: res.why, lines, total };
-	if (isBoss(run) && run.stage >= GRUN.STAGES) { run.phase = 'won'; return; }
+	if (isBoss(run) && run.stage >= GRUN.STAGES && !run.endless) { run.phase = 'won'; return; }
 	run.phase = 'shop'; run.rerolls = 0; run.sold = 0;
 	run.shop = { items: shopItems(run), tokens: shopTokens(run) };
 }
@@ -313,5 +320,5 @@ function randomGambit(run, stream) {
 }
 export const sellPiece = (p) => (p.mods && p.mods.phantom ? 0 : Math.floor(priceOf(p.type) / 2));
 export const sellGambit = (g) => Math.floor(GAMBITS[g.k].price / 2) + (g.plus || 0);
-export const starsFor = (run) => run.won * GRUN.STARS.MATCH + run.bosses * GRUN.STARS.BOSS + (run.phase === 'won' ? GRUN.STARS.WIN : 0);
+export const starsFor = (run) => run.starsWon ?? run.won * GRUN.STARS.MATCH + run.bosses * GRUN.STARS.BOSS + (run.phase === 'won' ? GRUN.STARS.WIN : 0);
 export const boardSize = size;

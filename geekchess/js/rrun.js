@@ -26,6 +26,10 @@ import { FAMILIES, BOSSES_R } from './content/rfights.js';
 import { RULESETS } from './content/rulesets.js';
 import { streams, hashStr } from '../../site/plat/rng.js';
 
+/** TUNE: the balance knob (stage 7; tools/geekchess-sim.mjs tries values): the opponent's strength, 1 = as tuned. */
+export const TUNE = { foe: 1 };
+// ENDLESS (the owner, 2026-12-23: for all four rulesets, no extra stars): a won run may go on ({ k: 'endless' }) against ever
+// harder opponents; its stars stay what the run had earned when it was won (run.starsWon).
 export const RRUN = Object.freeze({
 	ACTS: 3, NODES: ['shop', 'fight', 'shop', 'fight', 'event', 'shop', 'fight', 'shop', 'fight', 'shop', 'boss'],
 	GOLD: 200, ENERGY: 3, SLOTS: { squad: 5, reserve: 2, relic: 3, potion: 5 }, MAX: { squad: 15, reserve: 5, pawns: 16 },
@@ -67,6 +71,7 @@ function addPiece(run, type) {
 // ---------------------------------------------------------------- actions
 export function runActions(run) {
 	const out = [];
+	if (run.phase === 'won' && !run.endless) out.push({ k: 'endless' });
 	if (run.phase === 'start') run.start.relics.forEach((_, i) => out.push({ k: 'starter', i }));
 	else if (run.phase === 'reward' || run.phase === 'boost0') { (run.reward.offers || []).forEach((o, i) => { if (o) out.push({ k: 'take', i }); }); out.push({ k: 'take', i: -1 }); }
 	else if (run.phase === 'event') run.event.choices.forEach((c, i) => { if (c.ok) out.push({ k: 'choose', i }); });
@@ -119,6 +124,7 @@ export function runAct(prev, a) {
 	if (a.k === 'put') { run.roster[a.i].at = a.to; return run; }
 	if (a.k === 'discard') { const r = run.relics.splice(a.i, 1)[0]; const d = relicRun(r.k).discard; if (d) lose(run, d(run)); return run; }
 	if (a.k === 'next') { run.shop = null; return nextNode(run); }
+	if (a.k === 'endless') { run.starsWon = starsFor(run); run.endless = 1; run.bossesMet = []; return nextNode(run); }
 	throw new Error('unknown run action ' + a.k);
 }
 const clone = (o) => { const { match, event, ...rest } = o; const c = structuredClone(rest); c.match = match; c.event = event; return c; };
@@ -177,7 +183,8 @@ function myLayout(run) {
 }
 /** Their army, worth about 1.4 x the difficulty, round their King on its back ranks (a herd: knights, no King). */
 function foeArmy(run, r, F, B) {
-	const act = run.act, value = B ? (B.big ? 10 : 12) + 12 * act : Math.round(1.4 * Math.max(run.fight.target, F.diff));
+	const act = run.act, value0 = B ? (B.big ? 10 : 12) + 12 * act : Math.round(1.4 * Math.max(run.fight.target, F.diff));
+	const value = Math.max(1, Math.round(value0 * TUNE.foe));
 	const out = [], taken = new Set(), sq = (x, y) => y * 8 + x;
 	const free = (rows) => { const list = []; for (const y of rows) for (let x = 0; x < 8; x++) if (!taken.has(sq(x, y))) list.push([x, y]); return list; };
 	const put = (type, rows) => { const f = free(rows); if (!f.length) return false; const [x, y] = f[r.int(f.length)]; taken.add(sq(x, y)); out.push({ type, x, y, side: 1 }); return true; };
@@ -250,7 +257,7 @@ function settle(run) {
 	for (const x of run.relics) { const fe = relicRun(x.k).fightEnd; if (fe) for (const g of fe(run, r)) gain(run, g); }
 	if (f.kind === 'boss') { run.bosses++; if (!run.shield) { run.shield = true; lines.push(['Heart shield mended', 0]); } }
 	run.last = { won: true, why: res.why, lines, gold };
-	if (f.kind === 'boss' && run.act >= RRUN.ACTS) { run.phase = 'won'; return run; }
+	if (f.kind === 'boss' && run.act >= RRUN.ACTS && !run.endless) { run.phase = 'won'; return run; }
 	run.reward = { offers: rewardOffers(run, r, f.kind === 'boss' || f.kind === 'elite' ? 'rare' : null) };
 	run.phase = 'reward';
 	return run;
@@ -402,4 +409,4 @@ function openEvent(run) {
 	run.phase = 'event';
 	return run;
 }
-export const starsFor = (run) => run.won * RRUN.STARS.MATCH + run.bosses * RRUN.STARS.BOSS + (run.phase === 'won' ? RRUN.STARS.WIN : 0);
+export const starsFor = (run) => run.starsWon ?? run.won * RRUN.STARS.MATCH + run.bosses * RRUN.STARS.BOSS + (run.phase === 'won' ? RRUN.STARS.WIN : 0);

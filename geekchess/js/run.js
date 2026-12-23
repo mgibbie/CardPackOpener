@@ -63,11 +63,16 @@ function roundOffers(run) {
 		const r = rng(run, 'boss:' + run.stage), boss = BOSSES[r.int(BOSSES.length)];
 		return { boss: { kind: 'boss', army: army(run, RUN.BOSS[Math.min(st, 4)] + 9 * Math.max(0, st - 4), 'boss', boss), badge: boss.key, reward: RUN.REWARD.boss } };
 	}
-	const [s, c] = (run.round === 1 ? RUN.R1 : RUN.R2)[Math.min(st, 4)];
+	const [s0, c0] = (run.round === 1 ? RUN.R1 : RUN.R2)[Math.min(st, 4)], more = 9 * Math.max(0, st - 4), s = s0 + more, c = c0 + more;   // (Endless: +9 a stage past the fifth)
 	return { standard: { kind: 'standard', army: army(run, s, 'standard'), reward: RUN.REWARD.standard }, challenging: { kind: 'challenging', army: army(run, c, 'challenging'), reward: RUN.REWARD.challenging }, skip: { kind: 'skip' } };
 }
 /** An enemy army worth `target` (its King not counted), from a named stream: pawns on its 7th rank, the rest on its 8th. */
+/** TUNE: the balance knob (stage 7; tools/geekchess-sim.mjs tries values): the opponent's strength, 1 = as tuned. */
+export const TUNE = { foe: 1 };
+// ENDLESS (the owner, 2026-12-23: for all four rulesets, no extra stars): a won run may go on ({ k: 'endless' }) against ever
+// harder opponents; its stars stay what the run had earned when it was won (run.starsWon).
 export function army(run, target, kind, boss = null) {
+	target = Math.max(1, Math.round(target * TUNE.foe));
 	const r = rng(run, `army:${roundKey(run)}:${kind}`), out = [{ type: 'K', x: 4, y: 7 }];
 	const st = run.stage - 1, pool = ['P', 'N', 'B', 'R', ...(st >= 1 ? ['camel', 'archer'] : []), ...(st >= 2 ? ['Q', 'mitre'] : []), ...(st >= 3 ? ['archbishop', 'chancellor'] : [])];
 	const back = [0, 1, 2, 3, 5, 6, 7], front = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -91,6 +96,7 @@ export const difficulty = (armyList) => armyList.reduce((a, p) => a + (PIECES[p.
 /** The run-level actions open now. */
 export function runActions(run) {
 	if (MODES[run.mode]) return MODES[run.mode].runActions(run);
+	if (run.phase === 'won' && !run.endless) return [{ k: 'endless' }];
 	if (run.phase === 'select') return isBoss(run) ? [{ k: 'pick', kind: 'boss' }] : [{ k: 'pick', kind: 'standard' }, { k: 'pick', kind: 'challenging' }, { k: 'pick', kind: 'skip' }];
 	if (run.phase === 'pack') return [...run.pack.map((_, i) => ({ k: 'pack', i })), { k: 'pack', i: -1 }];
 	if (run.phase === 'shop') {
@@ -117,6 +123,7 @@ export function runAct(prev, a) {
 	const ok = runActions(prev).some((x) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what);
 	if (!ok) throw new Error('not now: ' + JSON.stringify(a));
 	if (a.k === 'pick') return pick(run, a.kind);
+	if (a.k === 'endless') { run.starsWon = passantStars(run); run.endless = 1; return advance(run); }
 	if (a.k === 'pack') { if (a.i >= 0) gain(run, run.pack[a.i]); run.pack = null; return advance(run); }
 	if (a.k === 'buy') { const o = run.shop.offers[a.i]; run.money -= o.price; gain(run, o); run.shop.offers[a.i] = null; return run; }
 	if (a.k === 'reroll') { run.money -= rerollCost(run); run.rerolls++; run.shop.offers = shopOffers(run); return run; }
@@ -163,7 +170,7 @@ function settle(run) {
 	if (isBoss(run)) run.bosses++;
 	run.last = { won: true, why: m.result.why, lines, total };
 	run.match = null;
-	if (isBoss(run) && run.stage >= RUN.STAGES) { run.phase = 'won'; return; }
+	if (isBoss(run) && run.stage >= RUN.STAGES && !run.endless) { run.phase = 'won'; return; }
 	run.phase = 'shop'; run.sold = 0; run.rerolls = 0;
 	run.shop = { offers: null }; run.shop.offers = shopOffers(run);
 }
@@ -229,7 +236,7 @@ function arrange(run, from, to) {
 
 /** The stars a run pays when it ends (won or lost). */
 export const starsFor = (run) => (MODES[run.mode] ? MODES[run.mode].starsFor(run) : passantStars(run));
-const passantStars = (run) => run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
+const passantStars = (run) => run.starsWon ?? run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
 /** The opponent's seed for its next move in this run's match (the page and the server's check use the same). */
 export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
 

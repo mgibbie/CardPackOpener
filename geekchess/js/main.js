@@ -226,6 +226,7 @@ function endLinks(param) {
 	const url = location.origin + '/geekchess/?replay=' + param;
 	box.append(button('Watch replay', 'bal-blue', () => { location.href = url; }, { watchReplay: '' }), button('Copy replay link', 'bal-orange', async () => { window.__lastReplayLink = url; try { await navigator.clipboard.writeText(url); } catch { /* no clipboard */ } sfx.press(); }, { copyReplay: '' }),
 		button('Change ruleset', 'bal-purple', () => { sfx.press(); picking = true; RUN = null; S = null; enter(); }, { ruleset: '' }));
+	if (RUN && RUNS.runActions(RUN).some((x) => x.k === 'endless')) box.prepend(button('Keep going (Endless)', 'bal-green', () => { sfx.press(); RUN = RUNS.runAct(RUN, { k: 'endless' }); save(); ended = null; startBroadcast(); enter(); }, { endless: '' }));   // (Endless: on against harder opponents; the stars stay those of the win)
 }
 /** The run is over: send its record (once); the server replays it and pays. */
 async function claim() {
