@@ -18,11 +18,15 @@ import { startInput } from '/site/input.js';
 import { sfx } from '/site/ui/sfx.js';
 import * as Stars from '/site/stars.js';
 import * as net from './net.js';
+import { clipStart, copyClip } from '/site/clip.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const LEVEL = Math.max(0, Math.min(LEVELS.length - 1, Number(params.get('level') ?? 1)));
-const SAVE = 'geekchess_run_v1';
+const SAVE = 'geekchess_run_v1', REPLAYS = 'magepunk_geekchess_replays_v1';   // (REPLAYS: this device's last runs, for the site's replay library)
+// what this page is: a run (normal), a friend's run watched live (?spectate=<user>), or a finished run played back (?replay=<seed>.<record>&t=<step>)
+const SPECTATE = params.get('spectate'), REPLAY = RUNS.parseReplay(params.get('replay'));
+const MODE = SPECTATE ? 'spectate' : REPLAY ? 'replay' : 'normal';
 const view = makeView($('gc-board'));
 let RUN = null, S = null, practice = false, legal = [], sel = -1, cursor = 12, showCursor = false, hover = -1, last = null, busy = false, thinkId = 0;
 let moving = null, flashes = [], promo = null, coinSel = -1, cell = null, picked = null, focusEl = null, info = null, seenWin = '';
@@ -36,7 +40,31 @@ async function newRun(seed) {
 	let s = seed, server = false;
 	if (s === undefined && net.isLoggedIn()) { try { const r = await net.call('stars-seed', { game: 'geekchess' }); if (r && r.seed) { s = r.seed; server = true; } } catch { /* offline: practice */ } }
 	if (s === undefined) s = (Date.now() % 1000000) + 1;
-	RUN = RUNS.newRun({ seed: s, level: LEVEL }); practice = false; seenWin = ''; paid = server; pay = null; save(); enter();
+	RUN = RUNS.newRun({ seed: s, level: LEVEL }); practice = false; seenWin = ''; paid = server; pay = null; save(); enter(); startBroadcast();
+}
+// ---------------------------------------------------------------- live: friends watch the run (presence 'geekchess:<label>')
+let publisher = null, ended = null;
+const strip = (m) => (m ? { ...m, log: [], events: [], rng: 0 } : null);   // (a watcher is not sent the match's dice: its stream would foretell the rolls)
+function snapshot() {
+	if (!RUN) return null;
+	const r = RUN;
+	return { v: 1, run: { phase: r.phase, stage: r.stage, round: r.round, money: r.money, won: r.won, bosses: r.bosses, badges: r.badges, coins: r.match ? r.match.coins[0] : r.coins, roster: r.roster, kind: r.kind, boss: r.boss, level: r.level, last: r.last }, match: strip(S && !practice ? S : null) };
+}
+const labelOf = () => (!RUN ? '' : RUN.phase === 'won' ? 'won the run' : RUN.phase === 'lost' ? `out at stage ${RUN.stage}` : `stage ${RUN.stage}, ${title().toLowerCase()}`);
+const betOf = () => (!RUN ? null : { run: RUN.seedStr, prog: RUN.won, res: RUN.phase === 'won' ? 'win' : RUN.phase === 'lost' ? 'lose' : null });   // (prog: matches won; betting closes at server/bets.mjs MARK)
+function startBroadcast() {
+	if (MODE !== 'normal' || practice) return;
+	if (publisher) publisher.stop();
+	ended = null;
+	publisher = net.startPublisher(() => (ended ? ended.view : snapshot()), () => (ended ? ended.label : labelOf()), { bet: () => (ended ? ended.bet : betOf()) });
+}
+/** The run is over: its last push (with its replay link), and this device's list of runs. */
+function runEnded() {
+	if (MODE !== 'normal' || !RUN || ended) return;
+	const won = RUN.phase === 'won', param = RUNS.replayParam(RUN);
+	ended = { view: snapshot(), label: labelOf(), bet: betOf() };
+	if (publisher) { const p = publisher; setTimeout(() => p.finish({ won, replay: param }).catch(() => {}), 1200); }
+	try { const list = JSON.parse(localStorage.getItem(REPLAYS) || '[]').filter((x) => x && x.p !== param); list.unshift({ p: param, won, stage: RUN.stage, wins: RUN.won, when: Date.now() }); localStorage.setItem(REPLAYS, JSON.stringify(list.slice(0, 10))); } catch { /* full */ }
 }
 function resume() {
 	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1 }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
@@ -45,6 +73,7 @@ function resume() {
 /** A run-level action (a pick, a buy ...): the next run, saved, its screen shown; the keys' focus stays where it was (the same
  *  control, or its neighbour), so a player buying with a pad does not lose their place. */
 function runAct(a) {
+	if (MODE !== 'normal') return;
 	const keep = focusKey();
 	RUN = RUNS.runAct(RUN, a); save(); info = null; enter();
 	if (keep && RUN.phase === 'shop') { const list = navigable(), same = list.find((b) => b.dataset[keep[0]] === keep[1]); setFocus(same || list.find((b) => b.dataset.buy !== undefined) || focusEl); }
@@ -53,6 +82,7 @@ const FOCUS_KEYS = ['buy', 'reroll', 'pawn', 'next', 'cell', 'take', 'pick', 'ba
 const focusKey = () => { if (!focusEl) return null; const k = FOCUS_KEYS.find((x) => focusEl.dataset[x] !== undefined); return k ? [k, focusEl.dataset[k]] : null; };
 /** Shows the screen the run is on. */
 function enter() {
+	if (MODE !== 'normal') return watchShow();
 	thinkId++;   // (an opponent's reply still on its way belongs to the screen that was: it is dropped)
 	busy = false; sel = -1; coinSel = -1; promo = null; cell = null; picked = null; moving = null;
 	S = practice ? S : RUN && RUN.phase === 'match' ? RUN.match : null;
@@ -64,7 +94,7 @@ function enter() {
 		if (RUN.phase === 'select') selectScreen();
 		else if (RUN.phase === 'shop') { shopScreen(); if (RUN.last && RUN.last.won && seenWin !== 'w' + RUN.won) winnings('w' + RUN.won); }   // (once per match won)
 		else if (RUN.phase === 'pack') packScreen();
-		else if (RUN.phase === 'won' || RUN.phase === 'lost') { endScreen(); claim(); }
+		else if (RUN.phase === 'won' || RUN.phase === 'lost') { endScreen(); claim(); runEnded(); }
 	}
 	setupBoard(); slots(); panels(); focusFirst();
 }
@@ -159,7 +189,15 @@ function endScreen() {
 	$('gc-again').textContent = 'New run';
 	$('gc-end').hidden = false;
 	showPay();
+	endLinks(RUNS.replayParam(RUN));
 	if (won) sfx.win();
+}
+/** The end card's replay buttons: watch the run back, or copy its link. */
+function endLinks(param) {
+	const box = $('gc-end-links'); if (!box) return;
+	box.innerHTML = '';
+	const url = location.origin + '/geekchess/?replay=' + param;
+	box.append(button('Watch replay', 'bal-blue', () => { location.href = url; }, { watchReplay: '' }), button('Copy replay link', 'bal-orange', async () => { window.__lastReplayLink = url; try { await navigator.clipboard.writeText(url); } catch { /* no clipboard */ } sfx.press(); }, { copyReplay: '' }));
 }
 /** The run is over: send its record (once); the server replays it and pays. */
 async function claim() {
@@ -192,6 +230,7 @@ function setupBoard() {
 	}
 }
 function cellTap(x, y) {
+	if (MODE !== 'normal') return;
 	const p = RUN.roster.find((q) => q.x === x && q.y === y);
 	if (!cell) { if (p) { cell = [x, y]; picked = { what: 'piece', i: RUN.roster.indexOf(p) }; sfx.select(); } }
 	else if (cell[0] === x && cell[1] === y) { cell = null; picked = null; }
@@ -220,6 +259,8 @@ function slots() {
 	fill('gc-badges', badges, 'badge'); fill('gc-coins', coins, 'coin');
 }
 function slotTap(what, i) {
+	if (MODE !== 'normal' && !(RUN && RUN.badges)) return;
+	if (MODE !== 'normal') { const k = (what === 'badge' ? RUN.badges : RUN.coins)[i]; if (k) { const D = what === 'badge' ? ITEMS[k] : COINS[k]; info = { title: D.name, text: D.text }; panels(); } return; }
 	if (S && what === 'coin' && !busy && S.side === 0 && !S.result) { coinSel = coinSel === i ? -1 : i; sel = -1; sfx.select(); }
 	else if (RUN && RUN.phase === 'shop') { picked = picked && picked.what === what && picked.i === i ? null : { what, i }; cell = null; sfx.select(); setupBoard(); }
 	const list = what === 'badge' ? RUN.badges : S ? S.coins[0] : RUN.coins, k = list[i];
@@ -232,6 +273,7 @@ const mineAt = (sq) => { const id = S.board[sq]; return id && S.pieces[id].side 
 const targetsOf = (id) => legal.filter((a) => a.k === 'move' && a.id === id);
 const hitSq = (a) => (a.cap ? a.capSq : a.to);
 function boardTap(sq) {
+	if (MODE !== 'normal') return;
 	if (!S || busy || S.result || promo || sq < 0) return;
 	if (coinSel >= 0) {   // a coin chosen: its target
 		const a = legal.find((x) => x.k === 'use' && x.slot === coinSel && x.target === sq);
@@ -409,6 +451,11 @@ window.__geekchessInput = startInput({
 			else if (action === 'cancel') { promo = null; $('gc-promo').hidden = true; sfx.back(); }
 			return true;
 		}
+		if (MODE === 'replay') {
+			if (action === 'left' || action === 'prev') { replayPlay(false); replayTo(RP.k - 1); } else if (action === 'right' || action === 'next') { replayPlay(false); replayTo(RP.k + 1); } else if (action === 'confirm') replayPlay(!RP.playing); else return false;
+			return true;
+		}
+		if (MODE === 'spectate') return false;
 		if (onBoard()) {
 			showCursor = true;
 			if (action === 'up') step(0, 1); else if (action === 'down') step(0, -1); else if (action === 'left') step(-1, 0); else if (action === 'right') step(1, 0);
@@ -437,6 +484,70 @@ function frame(now) {
 	}
 	requestAnimationFrame(frame);
 }
+// ---------------------------------------------------------------- watching (spectate and replay): nothing can be changed
+function watchShow() {
+	busy = true; sel = -1; coinSel = -1;
+	for (const id of ['gc-select', 'gc-shop', 'gc-pack']) $(id).hidden = true;
+	$('gc-promo').hidden = true; $('gc-win').hidden = true; $('gc-army').hidden = true;
+	$('gc-board').hidden = !S; $('gc-banner').hidden = !S;
+	if (S) legal = [];
+	const note = $('gc-select');
+	if (!S && RUN) {
+		note.hidden = false;
+		const what = { select: 'Choosing the next round', shop: 'In the shop', pack: 'Opening a pack', won: 'Won the run!', lost: 'The run is over' }[RUN.phase] || '';
+		note.innerHTML = `<div class="gc-round watch" data-watch="${RUN.phase}"><h3>${what}</h3><p>Stage ${RUN.stage} of ${RUNS.RUN.STAGES} · ${RUN.won} matches won · <b class="money">$${RUN.money}</b></p></div>`;
+	} else if (!RUN) { note.hidden = false; note.innerHTML = `<div class="gc-round watch"><h3>${MODE === 'spectate' ? 'Waiting for ' + SPECTATE + '…' : 'This replay will not play'}</h3></div>`; }
+	setupBoard(); slots(); panels();
+	$('gc-resign').hidden = true;
+	const banner = $('gc-banner');
+	if (S && MODE === 'spectate') { banner.textContent = S.result ? 'Match over' : S.side === 0 ? `${SPECTATE}'s turn` : 'Enemy turn'; }
+	if (MODE === 'replay') replayBar();
+}
+let specStatus = '';
+function startSpectating() {
+	net.startSpectate(SPECTATE, {
+		onSnapshot: (snap) => {
+			if (!snap || snap.v !== 1 || !snap.run) return;
+			RUN = { ...snap.run, log: [] }; S = snap.match || null;
+			if (S && S.pieces) { const k = Object.values(S.pieces).find((p) => p.side === 0 && PIECES[p.type].royal); cursor = k ? k.sq : 12; }
+			watchShow();
+		},
+		onStatus: (st, meta) => { specStatus = st; hook.spectateStatus = st; if (meta && meta.replay) hook.spectateReplay = meta.replay; },
+	});
+	watchShow();
+}
+const RP = { k: 0, total: 0, tokens: [], timer: 0, playing: false };
+function startReplay() {
+	const [lv, body] = REPLAY.record.split('|');
+	RP.tokens = body ? body.split('.') : []; RP.total = RP.tokens.length; RP.level = Number(lv);
+	try { RUNS.replayRecord(REPLAY.seed, REPLAY.record); } catch { RUN = null; S = null; watchShow(); return; }
+	replayTo(clipStart(RP.total) || 0);
+}
+/** Shows the run as it stood after `k` of its actions. */
+function replayTo(k) {
+	k = Math.max(0, Math.min(RP.total, k | 0));
+	let r;
+	if (RP.run && k === RP.k + 1) r = RUNS.runAct(RP.run, RUNS.decodeToken(RP.run, RP.tokens[RP.k]));
+	else { r = RUNS.newRun({ seed: REPLAY.seed, level: RP.level }); for (let i = 0; i < k; i++) r = RUNS.runAct(r, RUNS.decodeToken(r, RP.tokens[i])); }
+	RP.run = r; RP.k = k; RUN = r; S = r.match;
+	watchShow();
+}
+function replayPlay(on) { RP.playing = on; clearInterval(RP.timer); if (on) RP.timer = setInterval(() => { if (RP.k >= RP.total) return replayPlay(false); replayTo(RP.k + 1); }, 550); replayBar(); }
+function replayBar() {
+	let bar = $('gc-replay');
+	if (!bar) { bar = document.createElement('div'); bar.id = 'gc-replay'; bar.className = 'gc-shop-row bar'; $('gc-centre').appendChild(bar); }
+	bar.innerHTML = '';
+	bar.append(
+		button('⏮', 'bal-grey', () => { replayPlay(false); replayTo(0); }, { rp: 'start' }),
+		button('◀', 'bal-grey', () => { replayPlay(false); replayTo(RP.k - 1); }, { rp: 'back' }),
+		button(RP.playing ? '⏸' : '▶', 'bal-blue', () => replayPlay(!RP.playing), { rp: 'play' }),
+		button('▶|', 'bal-grey', () => { replayPlay(false); replayTo(RP.k + 1); }, { rp: 'step' }),
+		button('⏭', 'bal-grey', () => { replayPlay(false); replayTo(RP.total); }, { rp: 'end' }),
+		button('🔗 Moment', 'bal-orange', async () => { await copyClip(RP.k); sfx.press(); }, { rp: 'clip' }),
+	);
+	bar.insertAdjacentHTML('beforeend', `<span class="gc-rp-at" data-rp-at>${RP.k} / ${RP.total}</span>`);
+}
+
 // ---------------------------------------------------------------- practice: a lone match (tests)
 let practiceSetup = null, practiceSeed = 1;
 function startPractice(setup, seed = 1) {
@@ -444,12 +555,15 @@ function startPractice(setup, seed = 1) {
 	S = E.newMatch({ rules: 'passant', setup, seed });
 	enter();
 }
-if (params.get('practice') === '1') startPractice(firstMatch(), Number(params.get('seed')) || 1);   // (?practice=1: a lone match, the board at once)
-else if (params.get('new') === '1' || !resume()) newRun(params.get('seed') ? Number(params.get('seed')) : undefined); else enter();   // (?seed= : a practice run on that seed)
+if (MODE === 'spectate') startSpectating();
+else if (MODE === 'replay') startReplay();
+else if (params.get('practice') === '1') startPractice(firstMatch(), Number(params.get('seed')) || 1);   // (?practice=1: a lone match, the board at once)
+else if (params.get('new') === '1' || !resume()) newRun(params.get('seed') ? Number(params.get('seed')) : undefined); else { enter(); if (RUN && (RUN.phase === 'won' || RUN.phase === 'lost')) runEnded(); else startBroadcast(); }   // (?seed= : a practice run on that seed)
 if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(() => panels()).catch(() => {});
 requestAnimationFrame(frame);
 const hook = window.__geekchess = {
-	get ready() { return !!RUN || practice; },   // (a signed-in run waits for its seed from the server)
+	get ready() { return !!RUN || practice || MODE !== 'normal'; },
+	mode: MODE, spectateStatus: '', spectateReplay: null, replayAt: () => RP.k, replayTotal: () => RP.total, replayTo: (k) => replayTo(k),   // (a signed-in run waits for its seed from the server)
 	workerAnswered: 0, level: LEVEL, pay: () => pay, wallet: () => Stars.stars(), record: () => RUNS.encode(RUN),
 	run: () => RUN, state: () => S, legal: () => legal, sel: () => sel, cursor: () => cursor, busy: () => busy,
 	focus: () => focusEl && (focusEl.dataset.pick || focusEl.dataset.cell || focusEl.id || focusEl.textContent),

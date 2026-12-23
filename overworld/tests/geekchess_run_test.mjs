@@ -144,6 +144,15 @@ const rules = (over) => ({ ...RS.RULESETS.passant, ...over });
 	const back = R.replayRun({ seed: 77, log: run.log });
 	A(run.stage >= 2 && J({ ...back, match: null }) === J({ ...run, match: null }), `a whole run (${run.log.length} actions, to stage ${run.stage}, ${run.phase}) replays exactly from its seed and log`);
 	A(J(JSON.parse(J({ ...run, match: null }))) === J({ ...run, match: null }), 'a run is plain JSON');
+	// (fixed here: a run on a NUMBER seed — a guest's, a practice one — was recorded against its seed read back as text, which
+	// hashes to another run: its record did not play)
+	let g = R.newRun({ seed: 424242 }), np = 0;
+	g = R.runAct(g, { k: 'pick', kind: 'challenging' });
+	while (g.phase === 'match' && np < 300) { g = R.runAct(g, { k: 'move', a: AI.choose(g.match, { level: g.match.side === 0 ? 2 : 0, seed: R.aiSeed(g) }) }); np++; }
+	if (g.phase === 'shop') g = R.runAct(g, { k: 'next' });
+	let rec = null; try { rec = R.encode(g); } catch { rec = null; }
+	const gb = rec && R.replayRecord(424242, rec);
+	A(rec && J({ ...gb, match: null, log: null }) === J({ ...g, match: null, log: null }) && R.parseReplay(R.replayParam(g)).seed === 424242, `a run on a number seed (${np} plies of a match) records and replays exactly (its replay link too)`);
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

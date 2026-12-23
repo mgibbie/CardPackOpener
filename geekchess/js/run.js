@@ -227,8 +227,10 @@ export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
 // ---------------------------------------------------------------- the RECORD: a run as a short string, for the server
 // "<level>|<token>.<token>..." where a token is m<i> (the i-th of the match's legal actions, base 36), r<i> (the i-th of
 // runActions), a<x><y><x><y> (arrange) or s (resign). The rules make the lists the same everywhere, so the indices replay.
+/** A run's seed as it was given: a number stays a number (a string seed is hashed, a number is not). */
+export const seedOf = (str) => (/^\d+$/.test(String(str)) ? Number(str) : String(str));
 export function encode(run) {
-	let r = newRun({ seed: run.seedStr, level: run.level });
+	let r = newRun({ seed: seedOf(run.seedStr), level: run.level });
 	const out = [];
 	for (const a of run.log) {
 		if (a.k === 'move') { const list = E.actions(r.match), key = E.actKey(a.a), i = list.findIndex((x) => E.actKey(x) === key); if (i < 0) throw new Error('a move that is not legal'); out.push('m' + i.toString(36)); }
@@ -246,15 +248,28 @@ export function replayRecord(seed, acts, each = null) {
 	const [lv, body] = acts.split('|');
 	let run = newRun({ seed, level: Number(lv) });
 	for (const t of body ? body.split('.') : []) {
-		let a;
-		if (t[0] === 'm') { const list = E.actions(run.match || {}), i = parseInt(t.slice(1), 36); if (!run.match || !list[i]) throw new Error('no such move'); a = { k: 'move', a: list[i] }; }
-		else if (t[0] === 'a') a = { k: 'arrange', from: [+t[1], +t[2]], to: [+t[3], +t[4]] };
-		else if (t === 's') a = { k: 'resign' };
-		else { const list = runActions(run), i = parseInt(t.slice(1), 36); if (!list[i]) throw new Error('no such action'); a = list[i]; }
+		const a = decodeToken(run, t);
 		if (each) each(run, a);
 		run = runAct(run, a);
 	}
 	return run;
+}
+/** The action one token of a record stands for, in the run as it is. */
+export function decodeToken(run, t) {
+	if (t[0] === 'm') { const list = run.match ? E.actions(run.match) : [], i = parseInt(t.slice(1), 36); if (!list[i]) throw new Error('no such move'); return { k: 'move', a: list[i] }; }
+	if (t[0] === 'a') return { k: 'arrange', from: [+t[1], +t[2]], to: [+t[3], +t[4]] };
+	if (t === 's') return { k: 'resign' };
+	const list = runActions(run), i = parseInt(t.slice(1), 36);
+	if (!list[i]) throw new Error('no such action');
+	return list[i];
+}
+/** A run's REPLAY LINK param: "<seed>.<record>", the record with '|' as '_' and '.' as '-' (letters, digits, _ and - only). */
+export const replayParam = (run) => run.seedStr + '.' + encode(run).replace('|', '_').replace(/\./g, '-');
+/** -> { seed, record } from a replay param, or null. */
+export function parseReplay(p) {
+	const m = /^([A-Za-z0-9_-]{1,24})\.([0-3])_([A-Za-z0-9-]{0,14000})$/.exec(String(p || ''));
+	if (!m) return null;
+	return { seed: /^\d+$/.test(m[1]) ? Number(m[1]) : m[1], record: m[2] + '|' + m[3].replace(/-/g, '.') };
 }
 /** The record's opponent moves: [{ n, run, a }] (n: its place among them), for the server to check some by thinking again. */
 export function enemyMoves(seed, acts) {
