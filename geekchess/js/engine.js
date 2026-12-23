@@ -7,6 +7,10 @@
 //                             { k: 'drop', type, to, mods? }  { k: 'wait' }  { k: 'pass' } (a side that can do nothing, where the
 //                             ruleset lets it pass)
 // A RESERVE (Stock) entry is a type, or { type, mods } (a piece that keeps what it carries: a phantom copy, a blessed return).
+// BOOSTS (content/boosts.js): newMatch's boosts = [{ type: [boost keys] }, {}] give every piece of that type on that side more
+// moves (a move made through one is tagged a.boost: it may cost energy, vars[side].energy) and more.
+// A BONUS move: an item's effect { k: 'bonus', cost, only } offers the side one more move this turn (s.offer): its actions are
+// then the moves that fit `only`, each costing `cost` energy, and { k: 'decline' }.
 //   act(state, action)        -> the next state (the given one is untouched); throws on an illegal action
 //   replay(record)            -> the state after { rules, setup, seed, items, ..., log: [actions] }
 //   attacked(state, sq, side) is sq attacked by `side`?      inCheck(state, side)
@@ -19,6 +23,10 @@ import { TERRAIN } from './content/terrain.js';
 import { ITEMS } from './content/items.js';
 import { RULESETS } from './content/rulesets.js';
 import { COINS } from './content/coins.js';
+import { BOOSTS } from './content/boosts.js';
+import { POTIONS } from './content/potions.js';
+import { API } from './content/api.js';
+const COIN = (k) => COINS[k] || POTIONS[k];   // (a use action's consumable: a Passant-like coin or a Rookery-like potion)
 
 export const RULES_REV = 1;
 export const MAX_RETRIGGER = 8;   // an item set off by another, at most this deep (no runaway loops)
@@ -31,7 +39,7 @@ export function copyState(s) {
 	const n = { ...s, board: s.board.slice(), holes: s.holes.slice(), pieces: {}, reserve: [s.reserve[0].slice(), s.reserve[1].slice()], terrain: {},
 		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0], ...(s.vars[0].recruits ? { recruits: s.vars[0].recruits.slice() } : {}) }, { ...s.vars[1], ...(s.vars[1].recruits ? { recruits: s.vars[1].recruits.slice() } : {}) }], coins: [s.coins[0].slice(), s.coins[1].slice()], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
 		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [],
-		skip: s.skip.slice(), cap: s.cap.slice(), locked: s.locked.slice(), stockMax: s.stockMax.slice(), warn: s.warn.slice() };
+		skip: s.skip.slice(), cap: s.cap.slice(), locked: s.locked.slice(), stockMax: s.stockMax.slice(), warn: s.warn.slice(), offer: s.offer ? { ...s.offer } : null, offerNext: null, spawns: s.spawns.map((x) => ({ ...x })) };   // (boosts: shared, nothing changes them in a match)
 	n.reserve = [s.reserve[0].map(resCopy), s.reserve[1].map(resCopy)];
 	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status }, mods: { ...p.mods } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
 	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
@@ -47,7 +55,7 @@ export const isDark = (s, sq) => ((sq % s.w) + ((sq - (sq % s.w)) / s.w)) % 2 ==
 
 // ---------------------------------------------------------------- setting up
 /** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved?, mods? }]. coins: [[keys], [keys]] (consumables). */
-export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99] }) {
+export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []], cap = [99, 99], locked = [0, 0], stockMax = [99, 99], boosts = [{}, {}] }) {
 	const R = typeof rules === 'string' ? { ...RULESETS[rules], id: rules } : rules;
 	const n = R.w * R.h;
 	const s = {
@@ -57,6 +65,7 @@ export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [
 		// cap: most pieces a side may have on the board (drops); locked: its reserve can not be used; stockMax: most in reserve;
 		// skip: its turns still to be skipped; calm, warn, capt: Crumble (turns without a capture; the squares about to fall)
 		skip: [0, 0], cap: cap.slice(), locked: locked.slice(), stockMax: stockMax.slice(), calm: 0, warn: [], capt: 0,
+		boosts: boosts.map((b) => ({ ...b })), offer: null, offerNext: null, spawns: [],   // (spawns: pieces about to appear: { sq, type, side, at })   // (offer: a bonus move open now; offerNext: one an effect has just offered)
 	};
 	for (const sq of holes) s.holes[sq] = 1;
 	for (const [sq, t] of Object.entries(terrain)) s.terrain[sq] = { ...t };
@@ -90,7 +99,7 @@ const blocked = (s, sq) => s.holes[sq] || (s.terrain[sq] && TERRAIN[s.terrain[sq
 /** Can this piece be taken now? Not while SHIELDED or in STASIS, and an ELITE piece only when it is its side's last. */
 export function takeable(s, q) {
 	if (q.id === -1) return true;
-	if (q.status.shield || q.mods.stasis) return false;
+	if (q.status.shield || q.mods.stasis || q.mods.cloaked) return false;   // (cloaked: it looks like a duck to the other side)
 	if (q.mods.elite) for (const id in s.pieces) { const o = s.pieces[id]; if (o.side === q.side && o.id !== q.id) return false; }
 	return true;
 }
@@ -104,12 +113,25 @@ function pieceMoves(s, p, out, opt = {}) {
 	const def = PIECES[p.type], fwd = p.side === 0 ? 1 : -1, [x0, y0] = xy(s, p.sq), R = s.rules;
 	const on = (x, y) => x >= 0 && y >= 0 && x < s.w && y < s.h;
 	const promoRow = p.side === 0 ? s.h - 1 : 0;
+	// (a boosted move: tagged with its boost; one the piece could make anyway is left to the plain move)
+	let tag = null, jump1 = false;
+	const seen = new Set(), energy = s.vars[p.side].energy || 0;
+	const add = (m) => { const key = m.to + ':' + m.capSq + ':' + (m.promo || ''); if (tag) { if (seen.has(key)) return; m.boost = tag; } else seen.add(key); out.push(m); };
 	const push = (m) => {
-		if (def.promotes && R.promotion && !m.stay && (m.to - (m.to % s.w)) / s.w === promoRow) { for (const t of (p.side === 1 && R.promotion.enemy) || R.promotion.to) out.push({ ...m, promo: t }); }   // (enemy: what the opponent's pawns always become)
-		else out.push(m);
+		if (def.promotes && R.promotion && !m.stay && (m.to - (m.to % s.w)) / s.w === promoRow) { for (const t of (p.side === 1 && R.promotion.enemy) || R.promotion.to) add({ ...m, promo: t }); }   // (enemy: what the opponent's pawns always become)
+		else add(m);
 	};
+	const harms = (q) => !(p.mods.cloaked && (q.id === -1 || PIECES[q.type].royal));   // (a cloaked piece can not harm a King: no capture of one, no check)
 	const capture = (q, sq) => (def.shoots ? { k: 'move', id: p.id, from: p.sq, to: p.sq, cap: q.id, capSq: sq, stay: 1 } : { k: 'move', id: p.id, from: p.sq, to: sq, cap: q.id, capSq: sq });
-	for (const a of atomsOf(p.type)) {
+	const sets = [[atomsOf(p.type), null, false]];
+	if (!opt.plain) for (const bk of (s.boosts[p.side] && s.boosts[p.side][p.type]) || []) {
+		const B = BOOSTS[bk];
+		if (!B || energy < boostCost(s, bk)) continue;
+		if (B.betza) sets.push([boostAtoms(bk), bk, false]);
+		if (B.jump1) sets.push([atomsOf(p.type).filter((a) => a.range !== 1 && !a.hop && !a.grass), bk, true]);
+	}
+	for (const [atoms, t, j1] of sets) { tag = t; jump1 = j1;
+	for (const a of atoms) {
 		if (a.initial && p.moved) continue;
 		for (const [vx, vy] of a.vecs) {
 			const dx = vx * fwd, dy = vy * fwd;
@@ -122,12 +144,13 @@ function pieceMoves(s, p, out, opt = {}) {
 				if (s.holes[sq] && s.vars[p.side].hover && !(s.terrain[sq] && TERRAIN[s.terrain[sq].k].blocks)) { if (a.range && n >= a.range) break; continue; }   // (hover: over a hole, never onto one)
 				if (blocked(s, sq)) break;
 				const occ = sq === opt.target ? -1 : s.board[sq];
+				if (jump1 && n === 1 && occ) continue;   // (it jumps a piece right next to it, and only such a piece)
 				const at = (id) => (id === -1 ? { ...FOE, side: 1 - p.side } : s.pieces[id]);
 				if (a.hop || a.grass) {
 					if (!screened) { if (occ) screened = true; if (a.grass && occ) continue; if (!a.range || n < a.range) continue; break; }
 					// past the screen: a grasshopper lands on the very next square; a hopper slides on
 					if (!occ) { if (a.move) push({ k: 'move', id: p.id, from: p.sq, to: sq }); if (a.grass) break; }
-					else { const q = at(occ); if (q.side !== p.side && a.capture && takeable(s, q)) push(capture(q, sq)); break; }
+					else { const q = at(occ); if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq)); break; }
 				} else if (!occ) {
 					if (a.move) {
 						const m = { k: 'move', id: p.id, from: p.sq, to: sq };
@@ -140,15 +163,47 @@ function pieceMoves(s, p, out, opt = {}) {
 					}
 				} else {
 					const q = at(occ);
-					if (q.side !== p.side && a.capture && takeable(s, q)) push(capture(q, sq));
+					if (q.side !== p.side && a.capture && takeable(s, q) && harms(q)) push(capture(q, sq));
 					break;
 				}
 				if (a.range && n >= a.range) break;
-			}
-		}
-	}
-	if (def.castles && R.castling && !p.moved && !opt.bare) castles(s, p, out);
-}
+				}
+				}
+				}
+				}
+				tag = null; jump1 = false;
+				if (def.castles && R.castling && !p.moved && !opt.bare) castles(s, p, out);
+				if (opt.bare || opt.plain) return;
+				// the moves no Betza string says: a teleport (to any empty square), a shapeshifter's (as each piece next to it moves)
+				const tele = (t) => { tag = t; for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q)) push({ k: 'move', id: p.id, from: p.sq, to: q }); tag = null; };
+				if (p.status.teleport) tele('teleport');
+				for (const bk of (s.boosts[p.side] && s.boosts[p.side][p.type]) || []) {
+				const B = BOOSTS[bk];
+				if (!B || energy < boostCost(s, bk)) continue;
+				if (B.teleport) tele(bk);
+				if (B.shapeshift) for (const q of neighbours(s, p.sq)) {
+				const o = s.pieces[s.board[q]];
+				if (!o || o.type === p.type || PIECES[o.type].royal) continue;
+				const list = [];
+				pieceMoves(s, { ...p, type: o.type }, list, { plain: 1 });
+				tag = bk; for (const m of list) if (!m.promo && !m.castle) add({ ...m, id: p.id }); tag = null;
+				}
+				}
+				// pylon: a side whose pawns carry it lets its other pieces teleport next to its pawns
+				if (p.type !== 'P' && energy >= boostCost(s, 'pylon') && ((s.boosts[p.side] && s.boosts[p.side].P) || []).some((bk) => BOOSTS[bk] && BOOSTS[bk].pylon)) {
+				tag = 'pylon';
+				const pawns = Object.values(s.pieces).filter((q) => q.side === p.side && q.type === 'P');
+				const spots = new Set(); for (const q of pawns) for (const n of neighbours(s, q.sq)) if (!s.board[n] && !blocked(s, n)) spots.add(n);
+				for (const q of spots) push({ k: 'move', id: p.id, from: p.sq, to: q });
+				tag = null;
+				}
+				}
+				/** The 8 squares round sq (on the board). */
+				function neighbours(s, sq) { const x0 = sq % s.w, y0 = (sq - x0) / s.w, out = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const x = x0 + dx, y = y0 + dy; if (x >= 0 && y >= 0 && x < s.w && y < s.h) out.push(y * s.w + x); } return out; }
+				/** What a move made through this boost tag costs (its own price, else the ruleset's price for any boosted move). */
+				export const boostCost = (s, tag) => (tag === 'teleport' ? 0 : (BOOSTS[tag] && BOOSTS[tag].cost) || s.rules.boostCost || 0);
+				const boostCache = new Map();
+				const boostAtoms = (bk) => { let a = boostCache.get(bk); if (!a) { a = compile(BOOSTS[bk].betza); boostCache.set(bk, a); } return a; };
 /** A lame leap is stopped by the square on its way (a dabbaba's middle square, a knight's first orthogonal step). */
 function lameBlocked(s, x0, y0, dx, dy) {
 	const ax = Math.abs(dx), ay = Math.abs(dy), sx = Math.sign(dx), sy = Math.sign(dy);
@@ -201,8 +256,14 @@ export function actions(s) {
 function gen(s) {
 	if (s.result) return [];
 	const R = s.rules, side = s.side, out = [];
-	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side) pieceMoves(s, p, out);
-	if (R.turn.acts.includes('drop') && R.drops && !s.locked[side] && onBoard(s, side) < s.cap[side]) {
+	if (s.offer) {   // a bonus move open: the moves that fit it, or decline
+		for (const p of Object.values(s.pieces)) if (p.side === side) pieceMoves(s, p, out);
+		return [...out.filter((m) => fitsOffer(s, s.offer, m)), { k: 'decline' }];
+	}
+	if (R.turn.acts.includes('move')) for (const p of Object.values(s.pieces)) if (p.side === side && movable(s, p)) pieceMoves(s, p, out);
+	if (side === 0 && R.boss) narrowForBoss(s, out);
+	if (!out.length && s.slots0 && s.slots < s.slots0 && R.turn.acts.includes('move')) return [{ k: 'pass', end: 1 }];   // (a turn of several moves with nothing left to move: it ends)
+	if (R.turn.acts.includes('drop') && R.drops && !s.locked[side] && onBoard(s, side) < s.cap[side] && (s.vars[side].energy || 0) >= (R.drops.energy || 0)) {   // (energy: what a drop costs)
 		const seen = new Set();
 		for (const r of s.reserve[side]) {
 			const key = resKey(r), type = resType(r);
@@ -211,7 +272,8 @@ function gen(s) {
 			for (let sq = 0; sq < s.w * s.h; sq++) {
 				const y = (sq - (sq % s.w)) / s.w, row = side === 0 ? y : s.h - 1 - y;
 				if (s.board[sq] || blocked(s, sq) || !R.drops.rows.includes(row)) continue;
-				if (PIECES[type].promotes && row === s.h - 1) continue;
+				if (PIECES[type].promotes && (row === s.h - 1 || (R.drops.noPawn || []).includes(row))) continue;   // (noPawn: more rows a pawn may not be dropped on)
+				if (R.noMove && (R.noMove[side] || []).includes(type)) continue;
 				out.push(typeof r === 'string' ? { k: 'drop', type, to: sq } : { k: 'drop', type, to: sq, mods: { ...r.mods } });
 			}
 		}
@@ -219,9 +281,12 @@ function gen(s) {
 	// (a ruleset where being stuck is a stalemate (pat): a side with no move and no drop has nothing, waits or not; or it passes)
 	if (R.stalemate === 'pat' && !out.length) return R.pass && R.pass.includes(side) ? [{ k: 'pass' }] : [];
 	if (R.turn.acts.includes('wait') && (!R.turn.waitSides || R.turn.waitSides.includes(side)) && (R.turn.waits === undefined || s.waits[side] < R.turn.waits + (s.vars[side].waits || 0))) out.push({ k: 'wait' });
-	if (R.turn.acts.includes('use')) (s.coins[side] || []).forEach((coin, slot) => {   // a coin on a piece it may be used on; then the turn passes
-		const C = COINS[coin];
-		for (const p of Object.values(s.pieces)) if (C.target(p, side)) out.push({ k: 'use', slot, coin, target: p.sq });
+	if (R.turn.acts.includes('use')) (s.coins[side] || []).forEach((coin, slot) => {   // a coin or potion: on a piece it may be used on, on an empty square, or on nothing
+		const C = COIN(coin);
+		if (!C || (s.vars[side].energy || 0) < (C.energy || 0)) return;
+		if (C.untargeted) out.push({ k: 'use', slot, coin, target: -1 });
+		else if (C.empty) { for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q)) out.push({ k: 'use', slot, coin, target: q }); }
+		else for (const p of Object.values(s.pieces)) if (C.target(p, side)) out.push({ k: 'use', slot, coin, target: p.sq });
 	});
 	return out;
 }
@@ -236,8 +301,24 @@ export function act(s, a) {
 	n.log = s.log.concat([a]);
 	return n;
 }
-export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${resKey(a.mods ? a : a.type)}@${a.to}` : a.k === 'use' ? `u${a.slot}${a.coin}@${a.target}` : a.k === 'pass' ? 'p' : 'w');
+export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${resKey(a.mods ? a : a.type)}@${a.to}` : a.k === 'use' ? `u${a.slot}${a.coin}@${a.target}` : a.k === 'pass' ? 'p' : a.k === 'decline' ? 'x' : 'w');
 const onBoard = (s, side) => { let n = 0; for (const id in s.pieces) if (s.pieces[id].side === side) n++; return n; };
+/** Does a move fit a bonus offer's `only`: { id (that piece), not (not that piece), cap (a capture), boosted, types, nonPawn, near (next to that square), nonKing }? */
+function fitsOffer(s, o, m) {
+	if (m.k !== 'move') return false;
+	const p = s.pieces[m.id], f = o.only || {};
+	if (!p || (s.vars[p.side].energy || 0) < o.cost + (m.boost ? boostCost(s, m.boost) : 0)) return false;
+	if (m.cap && s.pieces[m.cap] && PIECES[s.pieces[m.cap].type].royal) return false;   // (a bonus move never takes a King)
+	if (f.id !== undefined && m.id !== f.id) return false;
+	if (f.not !== undefined && m.id === f.not) return false;
+	if (f.cap && !m.cap) return false;
+	if (f.boosted && !m.boost) return false;
+	if (f.types && !f.types.includes(p.type)) return false;
+	if (f.nonPawn && p.type === 'P') return false;
+	if (f.nonKing && PIECES[p.type].royal) return false;
+	if (f.near !== undefined && !neighbours(s, f.near).includes(m.from)) return false;
+	return true;
+}
 
 /** One action applied to a copy, for the AI's search: everything happens (items, squares, the turn passing, the ways a
  *  match ends) except the check for a side left with no action, which the search sees for itself. */
@@ -248,22 +329,34 @@ export function searchAct(s, a) { return doAct(copyState(s), a, 'search'); }
 function doAct(s, a, mode) {
 	const probe = mode === 'probe' || mode === 'fast';
 	s.events = [];
-	const side = s.side;
+	const side = s.side, bonus = !!s.offer && a.k !== 'decline';
+	if (bonus) { s.vars[side].energy = (s.vars[side].energy || 0) - s.offer.cost; s.offer = null; s.events.push({ k: 'bonus', side }); }
 	if (a.k === 'move') {
 		const p = s.pieces[a.id];
+		if (a.boost && !probe) s.vars[side].energy = (s.vars[side].energy || 0) - boostCost(s, a.boost);
+		if (p && !probe) { s.vars[side].lastType = p.type; s.vars[side].lastTo = a.to; if (s.rules.boss && s.rules.boss.k === 'squid' && side === 1) (s.vars[1].movedTypes = (s.vars[1].movedTypes || []).slice()).push(p.type); }
+		if (!probe && s.rules.melt && !a.stay) s.terrain[a.from] = { k: 'water' };   // (frozen lake: the square a piece leaves melts)
+		if (p && p.status.teleport && !probe) delete p.status.teleport;
 		if (a.cap) capturePiece(s, p, s.pieces[a.cap], probe);
 		if (!a.stay && s.pieces[a.id]) {
 			s.board[a.from] = 0; s.board[a.to] = a.id; p.sq = a.to; p.moved = 1;
 			if (a.castle) { const r = s.pieces[a.castle.id]; s.board[a.castle.from] = 0; s.board[a.castle.to] = r.id; r.sq = a.castle.to; r.moved = 1; }
 			if (a.promo) { s.events.push({ k: 'promote', id: p.id, from: p.type, to: a.promo }); p.type = a.promo; p.mods.promoted = 1; if (!probe) fire(s, 'promote', { side, piece: p }); }
 		} else if (p) p.moved = 1;
-		if (!probe && s.pieces[a.id]) fire(s, 'moved', { side, piece: s.pieces[a.id], from: a.from, to: a.stay ? a.from : a.to });
+		if (!probe && s.pieces[a.id]) fire(s, 'moved', { side, piece: s.pieces[a.id], from: a.from, to: a.stay ? a.from : a.to, cap: !!a.cap, boost: a.boost || null, bonus });
+		if (!probe && p) boostEnergy(s, side, p.type, a.cap);
+		if (!probe && a.boost && s.pieces[a.id]) fire(s, 'boosted', { side, piece: s.pieces[a.id] });
+		if (!probe && bonus) fire(s, 'bonusMove', { side, piece: s.pieces[a.id] || p });
+		if (!probe && s.vars[side].vitamins) s.vars[side].energy = (s.vars[side].energy || 0) + s.vars[side].vitamins;
+		const nb = !probe && !bonus && s.vars[side].nextBonus;   // (a potion's: this move brings a free bonus move: the same piece, another, or any)
+		if (nb && nb.length) { const k = nb[0]; s.vars[side].nextBonus = nb.slice(1); if (!s.offerNext) s.offerNext = { cost: 0, only: k === 'same' ? { id: a.id } : k === 'other' ? { not: a.id } : {} }; }
 		s.ep = a.double !== undefined ? { sq: a.double, victim: a.id } : null;
 		if (!probe && !a.stay && s.pieces[a.id] && s.terrain[a.to]) terrainEnter(s, a.to, s.pieces[a.id]);
 	} else if (a.k === 'drop') {
 		const key = resKey(a.mods ? a : a.type), i = s.reserve[side].findIndex((r) => resKey(r) === key);
 		s.reserve[side].splice(i, 1);
 		const p = place(s, a.type, side, a.to, 1, a.mods);
+		if (s.rules.drops && s.rules.drops.energy) s.vars[side].energy = (s.vars[side].energy || 0) - s.rules.drops.energy;
 		s.ep = null;
 		s.events.push({ k: 'drop', id: p.id, type: a.type, sq: a.to });
 		if (!probe) fire(s, 'land', { side, piece: p });
@@ -273,26 +366,48 @@ function doAct(s, a, mode) {
 		// (a wait wears down the other side's STASIS: it lasts that many of your waits)
 		for (const id in s.pieces) { const q = s.pieces[id]; if (q.side !== side && q.mods.stasis && --q.mods.stasis <= 0) delete q.mods.stasis; }
 		if (!probe) fire(s, 'wait', { side });
-	} else if (a.k === 'pass') { s.ep = null; s.events.push({ k: 'pass', side }); }
-	else if (a.k === 'use') {   // a coin: its effect, then the turn passes
-		const coin = s.coins[side][a.slot], target = s.pieces[s.board[a.target]];
+	} else if (a.k === 'pass') { s.ep = null; s.events.push({ k: 'pass', side }); if (a.end) s.slots = 1; }
+	else if (a.k === 'decline') { s.offer = null; s.offerNext = null; }
+	else if (a.k === 'use') {   // a coin or potion: its effect, then the turn passes (a fast potion's does not)
+		const coin = s.coins[side][a.slot], C = COIN(coin), target = a.target >= 0 ? s.pieces[s.board[a.target]] : null;
 		s.coins[side].splice(a.slot, 1);
 		s.events.push({ k: 'coin', coin, sq: a.target });
-		applyEffects(s, COINS[coin].use({ state: s, side, piece: target }), 0);
+		if (C.energy) s.vars[side].energy = (s.vars[side].energy || 0) - C.energy;
+		applyEffects(s, C.use({ state: s, side, piece: target, sq: a.target }), 0);
+		if (!probe) fire(s, 'potion', { side, coin });
+		if (C.fast && !probe) { s.ply++; judge(s, mode === 'search'); return s; }
 		s.ep = null; s.slots = 1;
 	}
 	if (mode === 'probe') return s;
 	if (mode === 'fast') { s.ply++; s.side = other(s.side); if (s.side === 0) s.turn++; return s; }
 	s.ply++;
-	if (--s.slots <= 0) endTurn(s);
+	// an offer made during this action holds the turn open, if the side can pay for it and has a move that fits
+	const o = s.offerNext; s.offerNext = null;
+	if (o && a.k !== 'decline' && !s.result && (s.vars[side].energy || 0) >= o.cost) {
+		s.offer = o;
+		const moves = []; for (const q of Object.values(s.pieces)) if (q.side === side) pieceMoves(s, q, moves);
+		if (moves.some((m) => fitsOffer(s, o, m))) { judge(s, mode === 'search'); return s; }
+		s.offer = null;
+	}
+	if (bonus || a.k === 'decline' || --s.slots <= 0) endTurn(s);   // (a bonus move is the turn's last, unless it offers another)
 	judge(s, mode === 'search');
 	return s;
-}
+	}
+	/** A boost's energy for moving (and capturing) with a piece of that type. */
+	function boostEnergy(s, side, type, cap) {
+	let n = 0;
+	for (const bk of (s.boosts[side] && s.boosts[side][type]) || []) { const B = BOOSTS[bk]; if (B) n += (B.moveEnergy || 0) + (cap ? B.captureEnergy || 0 : 0); }
+	if (n) s.vars[side].energy = (s.vars[side].energy || 0) + n;
+	}
 function capturePiece(s, by, victim, probe) {
 	removePiece(s, victim.id);
 	s.taken[by.side].push(victim.type);
 	if (probe) return;
 	s.capt = 1;
+	// UNDYING (its own, or its type's boost): taken, it comes back to its reserve; a cloaked taker shows itself
+	const undying = victim.mods.undying || victim.status.undying || ((s.boosts[victim.side] && s.boosts[victim.side][victim.type]) || []).some((bk) => BOOSTS[bk] && BOOSTS[bk].undying);
+	if (undying && !victim.status.blessed) { const mods = { ...victim.mods }; delete mods.undying; delete mods.golden; s.reserve[victim.side].push(Object.keys(mods).length ? { type: victim.type, mods } : victim.type); s.events.push({ k: 'undying', id: victim.id, type: victim.type }); }
+	if (by.mods.cloaked) { delete by.mods.cloaked; s.events.push({ k: 'uncloak', id: by.id }); }
 	if (victim.status.blessed && s.reserve[victim.side].length < s.stockMax[victim.side]) { const mods = { ...victim.mods }; delete mods.golden; s.reserve[victim.side].push(Object.keys(mods).length ? { type: victim.type, mods } : victim.type); s.events.push({ k: 'blessed', id: victim.id, type: victim.type }); }   // (a BLESSED piece taken comes back to its reserve, as it was, but not golden)
 	s.events.push({ k: 'capture', by: by.id, victim: victim.id, type: victim.type });
 	const rec = { ...victim, value: PIECES[victim.type].value }, wasUnstable = !!(by.mods && by.mods.unstable);   // (made unstable BY this capture: it risks breaking from the next one)
@@ -302,6 +417,11 @@ function capturePiece(s, by, victim, probe) {
 	// leaves a lesser piece behind on its side's back rows
 	if (PIECES[by.type].becomesVictim && s.pieces[by.id] && !PIECES[victim.type].royal) { by.type = victim.type; s.events.push({ k: 'become', id: by.id, type: victim.type }); }
 	if (wasUnstable && s.pieces[by.id] && roll(s, 3) === 0) { removePiece(s, by.id); s.events.push({ k: 'unstable', id: by.id, type: by.type }); }
+	// ATOMIC: the taker, and every piece round the square, are destroyed (Kings too only where the ruleset says)
+	if (by.mods.atomic && s.pieces[by.id]) {
+		removePiece(s, by.id); s.events.push({ k: 'atomic', id: by.id, sq: victim.sq });
+		for (const q of neighbours(s, victim.sq)) { const o = s.pieces[s.board[q]]; if (o && (!PIECES[o.type].royal || s.rules.atomicKings)) { removePiece(s, o.id); s.events.push({ k: 'destroyed', id: o.id, type: o.type }); } }
+	}
 	if (victim.mods && victim.mods.rainbow) {
 		const lesser = Object.keys(PIECES).filter((t) => PIECES[t].value >= 1 && PIECES[t].value * 2 < PIECES[victim.type].value && !PIECES[t].royal && !PIECES[t].special);
 		const home = [...Array(s.w * s.h).keys()].filter((q) => { const y = (q - (q % s.w)) / s.w, row = victim.side === 0 ? y : s.h - 1 - y; return row <= 1 && !s.board[q] && !blocked(s, q); });
@@ -334,8 +454,76 @@ function passTurn(s) {
 	s.side = other(side);
 	if (s.side === 0) s.turn++;
 	s.slots = s.rules.turn.slots;
+	if (s.rules.boss || s.rules.spawn) turnRules(s);
+	s.slots0 = s.slots;   // (how many actions this turn began with)
 	fire(s, 'turnStart', { side: s.side });
-}
+	}
+	/** The rules that act as a turn begins: a boss's (more moves, an abduction, an infection, the duck moving) and spawners. */
+	function turnRules(s) {
+	const R = s.rules, B = R.boss || {}, side = s.side;
+	const mine = (sd) => Object.values(s.pieces).filter((p) => p.side === sd);
+	if (side === 1) {
+		if (B.k === 'squid') { s.slots = Math.max(1, new Set(mine(1).map((p) => p.type)).size); s.vars[1].movedTypes = []; }   // one move for each kind of piece it has
+		if (B.k === 'monsta' && s.turn % 2 === 0) s.slots = 2;   // every other turn, two moves
+		if (B.k === 'alien' && s.turn % B.every === 0) {   // it abducts your best piece
+			const best = mine(0).filter((p) => !PIECES[p.type].royal).sort((a, b) => PIECES[b.type].value - PIECES[a.type].value || a.id - b.id)[0];
+			if (best) { removePiece(s, best.id); s.events.push({ k: 'abducted', id: best.id, type: best.type }); (s.vars[1].abducted = (s.vars[1].abducted || []).slice()).push(best.type); }
+		}
+		if (B.k === 'plague' && s.turn % B.every === 0) {   // a piece of yours falls ill
+			const well = mine(0).filter((p) => !PIECES[p.type].royal && !p.mods.infected);
+			if (well.length) { const p = well[roll(s, well.length)]; p.mods.infected = B.delay; s.events.push({ k: 'infected', id: p.id }); }
+		}
+		if (B.k === 'duck') {   // its duck moves to a random empty square
+			for (const q in s.terrain) if (s.terrain[q].k === 'duck' && s.terrain[q].boss) delete s.terrain[q];
+			const free = []; for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q)) free.push(q);
+			if (free.length) s.terrain[free[roll(s, free.length)]] = { k: 'duck', boss: 1 };
+		}
+	}
+	if (side === 0 && B.k === 'plague') {   // an ill piece's count runs down; at 0 it dies and the illness spreads round it
+		for (const p of mine(0)) if (p.mods.infected && --p.mods.infected <= 0) {
+			const at = p.sq; removePiece(s, p.id); s.events.push({ k: 'plague', id: p.id, type: p.type });
+			for (const q of neighbours(s, at)) { const o = s.pieces[s.board[q]]; if (o && o.side === 0 && !PIECES[o.type].royal && !o.mods.infected) o.mods.infected = B.delay; }
+		}
+	}
+	const SP = R.spawn || (B.k === 'spawner' ? B : null);
+	if (SP && side === (SP.side ?? 1)) {   // spawners: a piece shown a turn ahead, then placed (if its square is still free)
+		const sd = SP.side ?? 1;
+		s.spawns = s.spawns.filter((x) => { if (x.at > s.turn) return true; if (!s.board[x.sq] && !blocked(s, x.sq)) { place(s, x.type, sd, x.sq, 1); s.events.push({ k: 'spawned', sq: x.sq, type: x.type }); } return false; });
+		if (s.turn % SP.every === 0) {
+			const pool = s.turn > (SP.queenAfter ?? 10) ? [...SP.pool, 'Q'] : SP.pool, free = [];
+			for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q) && !s.spawns.some((x) => x.sq === q)) free.push(q);
+			if (free.length) s.spawns.push({ sq: free[roll(s, free.length)], type: pool[roll(s, pool.length)], at: s.turn + 1 });
+		}
+	}
+	}
+	/** May this piece move now (a type its side may not move; Cobra's king; the tide over it)? */
+	function movable(s, p) {
+	const R = s.rules;
+	if (R.noMove && (R.noMove[p.side] || []).includes(p.type)) return false;
+	if (p.side === 0 && R.boss && R.boss.k === 'tide') { const y = (p.sq - (p.sq % s.w)) / s.w; if (y < tideOf(s)) return false; }
+	if (p.side === 0 && R.witch && s.vars[0].lastType === p.type && !s.offer) return false;   // (you may not move the same kind of piece twice running)
+	if (p.side === 1 && R.hipster && s.vars[0].lastType === p.type) return false;   // (they may not move the kind you just moved)
+	if (p.side === 1 && R.boss && R.boss.k === 'squid' && (s.vars[1].movedTypes || []).includes(p.type)) return false;
+	return true;
+	}
+	/** How many of your ranks the tide has covered (one more every `every` turns). */
+	/** The squares round sq (for items: adjacent pieces). */
+export const around = (s, sq) => neighbours(s, sq);
+API.attacked = (s, sq, side) => attacked(s, sq, side); API.around = around;   // (for items: content/api.js)
+export const tideOf = (s) => (s.rules.boss && s.rules.boss.k === 'tide' ? Math.min(s.h, Math.floor((s.turn - 1) / s.rules.boss.every)) : 0);
+	/** A boss rule that narrows your moves: Simon's colour, the split board, the dragon's huddle. */
+	function narrowForBoss(s, out) {
+	const B = s.rules.boss, dark = (q) => ((q % s.w) + (q - (q % s.w)) / s.w) % 2 === 0;
+	const keep = (a) => {
+		if (a.k !== 'move') return true;
+		const capKing = a.cap && s.pieces[a.cap] && PIECES[s.pieces[a.cap].type].royal;
+		if (B.k === 'simon' && s.vars[1].lastTo !== undefined && !capKing) return dark(a.to) === dark(s.vars[1].lastTo);   // the colour they last moved to
+		if (B.k === 'split') return (a.from % s.w < s.w / 2) === (a.to % s.w < s.w / 2);   // your pieces keep to their half
+		if (B.k === 'draco') return neighbours(s, a.to).some((q) => { const o = s.pieces[s.board[q]]; return o && o.side === 0 && o.id !== a.id; });   // next to another of yours
+		return true;
+	};
+	for (let i = out.length - 1; i >= 0; i--) if (!keep(out[i])) out.splice(i, 1);
+	}
 /** CRUMBLE (the end of each full turn): a turn with no capture fills the meter, a capture empties it (and the warning goes).
  *  Full (rules.crumble.at), the squares warned a turn ago fall, taking what stands on them, and the next ones are warned. */
 function crumble(s) {
@@ -392,6 +580,23 @@ function applyEffects(s, effects, depth, context, ctx) {
 		else if (e.k === 'mod') { const p = s.pieces[e.id]; if (p) { if (e.on === false) delete p.mods[e.mod]; else p.mods[e.mod] = 1; } }
 		else if (e.k === 'recruit') (s.vars[e.side].recruits = s.vars[e.side].recruits || []).push(e.type);   // (the run adds it to the army after the match)
 		else if (e.k === 'skip') s.skip[e.side] += e.n || 1;   // that side's next turn(s) pass without it acting
+		else if (e.k === 'bonus') { if (!s.offerNext) s.offerNext = { cost: e.cost || 0, only: e.only || {} }; }   // one more move this turn, for `cost` energy (the first offer of an action stands)
+		else if (e.k === 'energy') s.vars[e.side].energy = Math.max(0, (s.vars[e.side].energy || 0) + e.add);
+		else if (e.k === 'nextBonus') s.vars[e.side].nextBonus = [...(s.vars[e.side].nextBonus || []), e.mode];   // the side's next move brings a free bonus move
+		else if (e.k === 'duck') { if (!s.board[e.sq]) s.terrain[e.sq] = { k: 'duck' }; }
+		else if (e.k === 'duckPiece') { const p = s.pieces[e.id]; if (p && !PIECES[p.type].royal) { removePiece(s, p.id); s.terrain[p.sq] = { k: 'duck' }; s.events.push({ k: 'ducked', id: p.id }); } }   // a piece becomes a duck
+		else if (e.k === 'fillStock') { const pool = e.pool; while (s.reserve[e.side].length < s.stockMax[e.side]) s.reserve[e.side].push(pool[roll(s, pool.length)]); }
+		else if (e.k === 'coinRandom') { const pool = e.pool; while (s.coins[e.side].length < (e.max || 5)) s.coins[e.side].push(pool[roll(s, pool.length)]); }
+		else if (e.k === 'spawnAnywhere') { for (let i = 0; i < (e.n || 1); i++) { const free = []; for (let q = 0; q < s.w * s.h; q++) if (!s.board[q] && !blocked(s, q)) free.push(q); if (!free.length) break; place(s, e.type, e.side, free[roll(s, free.length)], 1); } }
+		else if (e.k === 'turnSide') { const p = s.pieces[e.id]; if (p && !PIECES[p.type].royal) { p.side = e.side; s.events.push({ k: 'turned', id: p.id }); } }   // a piece changes sides
+		else if (e.k === 'turnNear') {   // a random piece of the other side round sq (not a King) changes to `side`
+			const near = neighbours(s, e.sq).map((q) => s.pieces[s.board[q]]).filter((o) => o && o.side !== e.side && !PIECES[o.type].royal);
+			if (near.length) { const o = near[roll(s, near.length)]; o.side = e.side; s.events.push({ k: 'turned', id: o.id }); }
+		}
+		else if (e.k === 'destroyNear') {   // a random piece of `side` round sq (not a King) is destroyed
+			const near = neighbours(s, e.sq).map((q) => s.pieces[s.board[q]]).filter((o) => o && o.side === e.side && !PIECES[o.type].royal);
+			if (near.length) { const o = near[roll(s, near.length)]; removePiece(s, o.id); s.events.push({ k: 'destroyed', id: o.id, type: o.type }); }
+		}
 		else if (e.k === 'stock') { if (s.reserve[e.side].length < s.stockMax[e.side]) { s.reserve[e.side].push(e.mods ? { type: e.type, mods: { ...e.mods } } : e.type); s.events.push({ k: 'stock', side: e.side, type: e.type }); } }   // a piece into a side's reserve, if it has room
 		else if (e.k === 'unstock') { const r = s.reserve[e.side]; if (r.length) { const t = r.splice(roll(s, r.length), 1)[0]; s.events.push({ k: 'unstock', side: e.side, type: resType(t) }); } }   // a random piece of a side's reserve is destroyed
 		else if (e.k === 'unstockType') { const r = s.reserve[e.side], i = r.findIndex((x) => resType(x) === e.type); if (i >= 0) r.splice(i, 1); }   // one piece of that type out of a side's reserve
@@ -431,6 +636,8 @@ function judge(s, lite) {
 		if (g && !mine.length && (!s.reserve[side].length || s.locked[side] || !R.drops) && may(g, foe)) return end(foe, 'all captured');
 		g = goal('wipeNonRoyal');
 		if (g && !mine.some((p) => !PIECES[p.type].royal) && may(g, foe)) return end(foe, 'all but the king taken');
+		g = goal('extinct');   // (that side loses when it has no piece of that type left: a herd's knights)
+		if (g && (g.side ?? 1) === side && !mine.some((p) => p.type === g.type)) return end(foe, 'extinct');
 		g = goal('checksInRow');
 		if (g && s.checks[side] >= g.n && may(g, side)) return end(side, g.n + ' checks in a row');
 		g = goal('leadHeld');
