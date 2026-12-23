@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/site/account_silo.js"></script>
+	<title>Geek Chess — Magepunk</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<meta name="mp-topbar" content="compact">
+	<meta name="description" content="Geek Chess — a chess roguelike: one engine, four rulesets.">
+	<meta name="theme-color" content="#16171b">
+	<link rel="preload" href="/micatro/assets/fonts/m6x11plus.ttf?v=2" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="/site/ui/balatro.css">
+	<link rel="stylesheet" href="css/geekchess.css">
+</head>
+<body class="bal-page gc">
+	<div id="gc">
+		<aside id="gc-left">
+			<div class="gc-plate" id="gc-title">Round 1</div>
+			<section class="gc-box" id="gc-info" aria-live="polite"></section>
+			<section class="gc-box" id="gc-stats"></section>
+			<button class="bal-btn bal-red" id="gc-resign" type="button">Resign</button>
+		</aside>
+		<main id="gc-centre">
+			<div id="gc-banner" class="you">Your turn</div>
+			<canvas id="gc-board" aria-label="The board"></canvas>
+		</main>
+		<aside id="gc-right">
+			<section class="gc-box"><h3>Badges <span id="gc-badge-n">0/4</span></h3><div class="gc-slots round" id="gc-badges"></div></section>
+			<section class="gc-box"><h3>Coins <span id="gc-coin-n">0/4</span></h3><div class="gc-slots" id="gc-coins"></div></section>
+			<p class="gc-hint" id="gc-hint"></p>
+		</aside>
+	</div>
+	<div id="gc-promo" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2">Promote to</h2><div id="gc-promo-list"></div></div></div>
+	<div id="gc-end" class="gc-modal" hidden><div class="bal-panel"><h2 class="bal-h2" id="gc-end-title"></h2><p id="gc-end-why"></p><button class="bal-btn bal-green" id="gc-again" type="button">Play again</button></div></div>
+	<noscript><p style="color:#fff;padding:20px;font-family:sans-serif">Geek Chess needs JavaScript.</p></noscript>
+	<script type="module" src="js/main.js"></script>
+	<script type="module" src="/site/topbar.js"></script>
+	<script type="module" src="/site/zoomfix.js"></script>
+</body>
+</html>

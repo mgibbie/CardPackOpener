@@ -26,7 +26,7 @@ const clone = (o) => structuredClone(o);
  *  nothing changes it during a match. The log is shared too: act() appends to a fresh copy. */
 export function copyState(s) {
 	const n = { ...s, board: s.board.slice(), holes: s.holes.slice(), pieces: {}, reserve: [s.reserve[0].slice(), s.reserve[1].slice()], terrain: {},
-		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0] }, { ...s.vars[1] }], checks: s.checks.slice(), waits: s.waits.slice(),
+		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0] }, { ...s.vars[1] }], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
 		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [] };
 	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
 	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
@@ -42,7 +42,7 @@ export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [
 	const s = {
 		rev: RULES_REV, rules: R, w: R.w, h: R.h, board: new Array(n).fill(0), holes: new Array(n).fill(0), pieces: {}, nextId: 1,
 		side: 0, turn: 1, ply: 0, slots: R.turn.slots, ep: null, reserve: clone(reserve), terrain: {}, items: items.map((list) => list.map((k) => ({ k, vars: {} }))),
-		vars: clone(vars), checks: [0, 0], waits: [0, 0], royals0: [0, 0], taken: [[], []], rng: new Rng(seed >>> 0).state, result: null, log: [], events: [],
+		vars: clone(vars), checks: [0, 0], lead: [0, 0], waits: [0, 0], royals0: [0, 0], taken: [[], []], rng: new Rng(seed >>> 0).state, result: null, log: [], events: [],
 	};
 	for (const sq of holes) s.holes[sq] = 1;
 	for (const [sq, t] of Object.entries(terrain)) s.terrain[sq] = { ...t };
@@ -66,6 +66,9 @@ function removePiece(s, id) {
 	delete s.pieces[id];
 	return p;
 }
+/** A side's SCORE in the match: the value of what it has taken less the value of what it has lost (it starts at 0,
+ *  as Passant's does: the armies need not be equal). */
+export function score(s, side) { const sum = (list) => list.reduce((a, t) => a + PIECES[t].value, 0); return sum(s.taken[side]) - sum(s.taken[other(side)]); }
 const royalsOf = (s, side) => Object.values(s.pieces).filter((p) => p.side === side && PIECES[p.type].royal);
 const xy = (s, sq) => [sq % s.w, (sq - (sq % s.w)) / s.w];
 const blocked = (s, sq) => s.holes[sq] || (s.terrain[sq] && TERRAIN[s.terrain[sq].k].blocks);
@@ -252,6 +255,8 @@ function endTurn(s) {
 	// statuses count down at the end of their piece's own turns (one put on during that very turn waits for the next)
 	for (const p of Object.values(s.pieces)) if (p.side === side) for (const k of Object.keys(p.status)) { if (p.fresh && p.fresh[k]) { delete p.fresh[k]; continue; } if (--p.status[k] <= 0) delete p.status[k]; }
 	s.checks[side] = inCheck(s, other(side)) ? s.checks[side] + 1 : 0;
+	const lg = s.rules.goals.find((g) => g.k === 'leadHeld');
+	if (lg) s.lead[side] = score(s, side) >= lg.n ? s.lead[side] + 1 : 0;   // (turns running with a lead of n or more)
 	s.side = other(side);
 	if (s.side === 0) s.turn++;
 	s.slots = s.rules.turn.slots;
@@ -303,6 +308,8 @@ function judge(s, lite) {
 		if (g && !mine.some((p) => !PIECES[p.type].royal) && may(g, foe)) return end(foe, 'all but the king taken');
 		g = goal('checksInRow');
 		if (g && s.checks[side] >= g.n && may(g, side)) return end(side, g.n + ' checks in a row');
+		g = goal('leadHeld');
+		if (g && s.lead[side] >= g.turns && may(g, side)) return end(side, 'a lead of ' + g.n + ' held');
 	}
 	const g = goal('turnLimit');
 	if (g && s.turn > g.n) return end(other(g.side), 'out of turns');

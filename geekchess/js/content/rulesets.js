@@ -12,9 +12,14 @@
 //                     captureAll    a side has no pieces on the board and none in reserve: it loses
 //                     checksInRow   a side has given check n turns running: it wins
 //                     turnLimit     n turns pass with no result: `side` loses (the race against the clock)
+//                     leadHeld      a side ends `turns` of its turns running with a score of n or more (score: the value it
+//                                   has taken less the value it has lost): it wins
 //   turn            { slots: actions a turn has, acts: which kinds are allowed (move, drop, wait), waits?: per match }
 //   drops           { rows: [rows a side may drop on, counted from its own back row] } or null
 export const RULESETS = Object.freeze({
+	// PASSANT-LIKE (the owner's first ruleset): legal moves, castling, en passant, promotion; being stalemated loses; you may
+	// also win by taking all but the King, by 6 checks running, or by holding a score of +7 for 2 of your turns
+	passant: { name: 'Passant-like', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'lose', goals: [{ k: 'checkmate' }, { k: 'wipeNonRoyal', side: 0 }, { k: 'checksInRow', n: 6, side: 0 }, { k: 'leadHeld', n: 7, turns: 2, side: 0 }], turn: { slots: 1, acts: ['move'] }, drops: null },
 	standard: { name: 'Chess', w: 8, h: 8, check: 1, castling: 1, enPassant: 1, promotion: { to: ['Q', 'R', 'B', 'N'] }, stalemate: 'draw', goals: [{ k: 'checkmate' }], turn: { slots: 1, acts: ['move'] }, drops: null },
 });
 /** The standard starting position, as a setup: [{ type, side, x, y }]. */
@@ -23,3 +28,10 @@ export function standardSetup() {
 	for (let x = 0; x < 8; x++) { out.push({ type: back[x], side: 0, x, y: 0 }, { type: 'P', side: 0, x, y: 1 }, { type: 'P', side: 1, x, y: 6 }, { type: back[x], side: 1, x, y: 7 }); }
 	return out;
 }
+/** Stage 3's one match (Passant-like): your army on your first two ranks; the opponent a challenging first round. */
+export function firstMatch() {
+	const mine = [['K', 4, 0], ['N', 1, 0], ['archer', 2, 0], ['B', 5, 0], ['N', 6, 0], ...[1, 2, 3, 4, 5, 6].map((x) => ['P', x, 1])];
+	const theirs = [['K', 4, 7], ['R', 3, 7], ['P', 3, 6], ['P', 4, 6]];
+	return [...mine.map(([type, x, y]) => ({ type, side: 0, x, y })), ...theirs.map(([type, x, y]) => ({ type, side: 1, x, y }))];
+}
+
