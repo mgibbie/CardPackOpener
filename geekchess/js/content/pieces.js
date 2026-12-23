@@ -4,7 +4,9 @@
 //   promotes   it promotes on the ruleset's promotion row
 //   pawnlike   a two-square first step leaves an en passant square behind it
 //   castles    a royal piece that castles; castleRook: the piece it castles with
-//   shoots     its captures leave it where it stands (it takes from a distance) }
+//   shoots     its captures leave it where it stands (it takes from a distance)
+//   becomesVictim  it becomes the piece it takes (not a King)
+//   special    never in a shop or a random pick (a boss's own piece) }
 // The engine knows none of these by name: a ruleset or an item refers to them by their key.
 export const PIECES = Object.freeze({
 	P: { name: 'Pawn', betza: 'fmWfceFifmnD', value: 1, promotes: 1, pawnlike: 1 },
@@ -18,4 +20,13 @@ export const PIECES = Object.freeze({
 	camel: { name: 'Camel', betza: 'C', value: 2 },
 	cannon: { name: 'Cannon', betza: 'mRcpR', value: 5 },             // moves as a rook; takes by jumping exactly one piece
 	grasshopper: { name: 'Grasshopper', betza: 'gQ', value: 3 },      // lands just past the first piece on a queen's line
+	// (the Passant-like run's pieces, under the usual fairy-chess names or our own)
+	squire: { name: 'Squire', betza: 'KifmnD', value: 3, promotes: 1, pawnlike: 1 },   // a pawn that moves and takes as a king
+	mitre: { name: 'Mitre', betza: 'BW', value: 6 },                  // a bishop that also steps one square straight
+	archbishop: { name: 'Archbishop', betza: 'BN', value: 7 },        // bishop and knight
+	chancellor: { name: 'Chancellor', betza: 'RN', value: 8 },        // rook and knight
+	amazon: { name: 'Amazon', betza: 'QN', value: 14 },               // queen and knight
+	buffalo: { name: 'Buffalo', betza: 'NC', value: 11, special: 1 }, // knight and camel leaps (a boss's)
+	vampire: { name: 'Vampire', betza: 'Q2', value: 9, becomesVictim: 1, special: 1 },   // two squares any way; it becomes what it takes (a boss's)
+	dragonking: { name: 'Dragon King', betza: 'Q', value: 0, royal: 1, special: 1 },   // a King that moves as a queen (a boss's)
 });

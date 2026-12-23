@@ -16,6 +16,7 @@ import { PIECES } from './content/pieces.js';
 import { TERRAIN } from './content/terrain.js';
 import { ITEMS } from './content/items.js';
 import { RULESETS } from './content/rulesets.js';
+import { COINS } from './content/coins.js';
 
 export const RULES_REV = 1;
 export const MAX_RETRIGGER = 8;   // an item set off by another, at most this deep (no runaway loops)
@@ -26,36 +27,36 @@ const clone = (o) => structuredClone(o);
  *  nothing changes it during a match. The log is shared too: act() appends to a fresh copy. */
 export function copyState(s) {
 	const n = { ...s, board: s.board.slice(), holes: s.holes.slice(), pieces: {}, reserve: [s.reserve[0].slice(), s.reserve[1].slice()], terrain: {},
-		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0] }, { ...s.vars[1] }], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
+		items: s.items.map((list) => list.map((sl) => ({ k: sl.k, vars: { ...sl.vars } }))), vars: [{ ...s.vars[0], ...(s.vars[0].recruits ? { recruits: s.vars[0].recruits.slice() } : {}) }, { ...s.vars[1], ...(s.vars[1].recruits ? { recruits: s.vars[1].recruits.slice() } : {}) }], coins: [s.coins[0].slice(), s.coins[1].slice()], checks: s.checks.slice(), lead: s.lead.slice(), waits: s.waits.slice(),
 		royals0: s.royals0.slice(), taken: [s.taken[0].slice(), s.taken[1].slice()], ep: s.ep ? { ...s.ep } : null, result: s.result ? { ...s.result } : null, events: [] };
-	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
+	for (const id in s.pieces) { const p = s.pieces[id]; const q = { ...p, status: { ...p.status }, mods: { ...p.mods } }; if (p.fresh) q.fresh = { ...p.fresh }; n.pieces[id] = q; }
 	for (const k in s.terrain) n.terrain[k] = { ...s.terrain[k] };
 	return n;
 }
 const other = (side) => 1 - side;
 
 // ---------------------------------------------------------------- setting up
-/** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved? }]. */
-export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}] }) {
+/** A new match. rules: a ruleset key or object. setup: [{ type, side, x, y, moved?, mods? }]. coins: [[keys], [keys]] (consumables). */
+export function newMatch({ rules, setup, seed = 1, items = [[], []], reserve = [[], []], terrain = {}, holes = [], vars = [{}, {}], coins = [[], []] }) {
 	const R = typeof rules === 'string' ? { ...RULESETS[rules], id: rules } : rules;
 	const n = R.w * R.h;
 	const s = {
 		rev: RULES_REV, rules: R, w: R.w, h: R.h, board: new Array(n).fill(0), holes: new Array(n).fill(0), pieces: {}, nextId: 1,
 		side: 0, turn: 1, ply: 0, slots: R.turn.slots, ep: null, reserve: clone(reserve), terrain: {}, items: items.map((list) => list.map((k) => ({ k, vars: {} }))),
-		vars: clone(vars), checks: [0, 0], lead: [0, 0], waits: [0, 0], royals0: [0, 0], taken: [[], []], rng: new Rng(seed >>> 0).state, result: null, log: [], events: [],
+		vars: clone(vars), coins: clone(coins), checks: [0, 0], lead: [0, 0], waits: [0, 0], royals0: [0, 0], taken: [[], []], rng: new Rng(seed >>> 0).state, result: null, log: [], events: [],
 	};
 	for (const sq of holes) s.holes[sq] = 1;
 	for (const [sq, t] of Object.entries(terrain)) s.terrain[sq] = { ...t };
-	for (const p of setup) place(s, p.type, p.side, p.y * R.w + p.x, p.moved ? 1 : 0);
+	for (const p of setup) place(s, p.type, p.side, p.y * R.w + p.x, p.moved ? 1 : 0, p.mods);
 	for (const side of [0, 1]) s.royals0[side] = royalsOf(s, side).length;
 	for (const side of [0, 1]) fire(s, 'matchStart', { side });
 	fire(s, 'turnStart', { side: 0 });
 	return s;
 }
-function place(s, type, side, sq, moved = 0) {
+function place(s, type, side, sq, moved = 0, mods = null) {
 	if (!PIECES[type]) throw new Error('no such piece: ' + type);
 	const id = s.nextId++;
-	s.pieces[id] = { id, type, side, sq, moved, status: {} };
+	s.pieces[id] = { id, type, side, sq, moved, status: {}, mods: { ...(mods || {}) } };   // (mods: what the piece carries from match to match: golden, unstable ...)
 	s.board[sq] = id;
 	return s.pieces[id];
 }
@@ -161,7 +162,9 @@ export function attacked(s, sq, side) {
 	}
 	return false;
 }
-export const inCheck = (s, side) => royalsOf(s, side).some((k) => attacked(s, k.sq, other(side)));
+/** In check: the side's ONE royal piece is attacked. With two or more (a boss's twin crowns) or none, there is no check:
+ *  those royals are simply taken (Passant's rule: no check until only one King is left). */
+export const inCheck = (s, side) => { const r = royalsOf(s, side); return r.length === 1 && attacked(s, r[0].sq, other(side)); };
 
 /** The side to act's actions, NOT checked for leaving its own royal attacked (the AI's search: a move that lets the
  *  royal be taken simply loses there). */
@@ -186,6 +189,10 @@ function gen(s) {
 		}
 	}
 	if (R.turn.acts.includes('wait') && (R.turn.waits === undefined || s.waits[side] < R.turn.waits)) out.push({ k: 'wait' });
+	if (R.turn.acts.includes('use')) (s.coins[side] || []).forEach((coin, slot) => {   // a coin on a piece it may be used on; then the turn passes
+		const C = COINS[coin];
+		for (const p of Object.values(s.pieces)) if (C.target(p, side)) out.push({ k: 'use', slot, coin, target: p.sq });
+	});
 	return out;
 }
 
@@ -199,7 +206,7 @@ export function act(s, a) {
 	n.log = s.log.concat([a]);
 	return n;
 }
-export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${a.type}@${a.to}` : 'w');
+export const actKey = (a) => (a.k === 'move' ? `m${a.id}:${a.from}-${a.to}${a.capSq !== undefined ? 'x' + a.capSq : ''}${a.promo ? '=' + a.promo : ''}${a.castle ? 'c' : ''}` : a.k === 'drop' ? `d${a.type}@${a.to}` : a.k === 'use' ? `u${a.slot}${a.coin}@${a.target}` : 'w');
 
 /** One action applied to a copy, for the AI's search: everything happens (items, squares, the turn passing, the ways a
  *  match ends) except the check for a side left with no action, which the search sees for itself. */
@@ -229,6 +236,13 @@ function doAct(s, a, mode) {
 		s.events.push({ k: 'drop', id: p.id, type: a.type, sq: a.to });
 		if (!probe && s.terrain[a.to]) terrainEnter(s, a.to, p);
 	} else if (a.k === 'wait') { s.waits[side]++; s.ep = null; }
+	else if (a.k === 'use') {   // a coin: its effect, then the turn passes
+		const coin = s.coins[side][a.slot], target = s.pieces[s.board[a.target]];
+		s.coins[side].splice(a.slot, 1);
+		s.events.push({ k: 'coin', coin, sq: a.target });
+		applyEffects(s, COINS[coin].use({ state: s, side, piece: target }), 0);
+		s.ep = null; s.slots = 1;
+	}
 	if (mode === 'probe') return s;
 	if (mode === 'fast') { s.ply++; s.side = other(s.side); if (s.side === 0) s.turn++; return s; }
 	s.ply++;
@@ -241,10 +255,23 @@ function capturePiece(s, by, victim, probe) {
 	s.taken[by.side].push(victim.type);
 	if (probe) return;
 	s.events.push({ k: 'capture', by: by.id, victim: victim.id, type: victim.type });
-	const rec = { ...victim, value: PIECES[victim.type].value };
+	const rec = { ...victim, value: PIECES[victim.type].value }, wasUnstable = !!(by.mods && by.mods.unstable);   // (made unstable BY this capture: it risks breaking from the next one)
 	fire(s, 'capture', { side: by.side, by, victim: rec });
 	fire(s, 'lost', { side: victim.side, by, victim: rec });
+	// what the pieces carry: a vampire becomes what it takes; an unstable taker may break (1 in 3); a rainbow piece, taken,
+	// leaves a lesser piece behind on its side's back rows
+	if (PIECES[by.type].becomesVictim && s.pieces[by.id] && !PIECES[victim.type].royal) { by.type = victim.type; s.events.push({ k: 'become', id: by.id, type: victim.type }); }
+	if (wasUnstable && s.pieces[by.id] && roll(s, 3) === 0) { removePiece(s, by.id); s.events.push({ k: 'unstable', id: by.id, type: by.type }); }
+	if (victim.mods && victim.mods.rainbow) {
+		const lesser = Object.keys(PIECES).filter((t) => PIECES[t].value >= 1 && PIECES[t].value * 2 < PIECES[victim.type].value && !PIECES[t].royal && !PIECES[t].special);
+		const home = [...Array(s.w * s.h).keys()].filter((q) => { const y = (q - (q % s.w)) / s.w, row = victim.side === 0 ? y : s.h - 1 - y; return row <= 1 && !s.board[q] && !blocked(s, q); });
+		if (lesser.length && home.length) { const p = place(s, lesser[roll(s, lesser.length)], victim.side, home[roll(s, home.length)], 1); s.events.push({ k: 'rainbow', id: p.id, type: p.type }); }
+	}
 }
+/** The squares of a side's rows (counted from its own back row: 0 = its first rank). */
+const rowSquares = (s, side, rows) => [...Array(s.w * s.h).keys()].filter((q) => { const y = (q - (q % s.w)) / s.w; return rows.includes(side === 0 ? y : s.h - 1 - y); });
+/** A number 0 .. n-1 from the match's own stream. */
+function roll(s, n) { const r = new Rng(0); r.state = s.rng; const v = r.int(n); s.rng = r.state; return v; }
 function terrainEnter(s, sq, piece) {
 	const T = TERRAIN[s.terrain[sq].k];
 	if (T.onEnter) applyEffects(s, T.onEnter({ state: s, sq, piece, side: piece.side }), 0);
@@ -287,7 +314,25 @@ function applyEffects(s, effects, depth, context, ctx) {
 		else if (e.k === 'transform') { const p = s.pieces[e.id]; if (p) p.type = e.type; }
 		else if (e.k === 'itemVar') { const slot = s.items[e.side][e.slot]; if ('set' in e) slot.vars[e.key] = e.set; else slot.vars[e.key] = (slot.vars[e.key] || 0) + e.add; }
 		else if (e.k === 'retrigger') { if (depth < MAX_RETRIGGER && context) fire(s, context, ctx, depth + 1, e.item); }
-		else if (e.k === 'random') { const r = new Rng(0); r.state = s.rng; const v = r.int(e.n); s.rng = r.state; applyEffects(s, e.then(v), depth, context, ctx); }   // (a chance: from the match's own stream)
+		else if (e.k === 'random') applyEffects(s, e.then(roll(s, e.n)), depth, context, ctx);
+		else if (e.k === 'mod') { const p = s.pieces[e.id]; if (p) { if (e.on === false) delete p.mods[e.mod]; else p.mods[e.mod] = 1; } }
+		else if (e.k === 'recruit') (s.vars[e.side].recruits = s.vars[e.side].recruits || []).push(e.type);   // (the run adds it to the army after the match)
+		else if (e.k === 'terrain') { if (e.t) s.terrain[e.sq] = { ...e.t }; else delete s.terrain[e.sq]; }
+		// the same, on pieces or squares picked from the match's own stream (an item at match start, a boss's curse)
+		else if (e.k === 'modRandom' || e.k === 'transformRandom') {
+			const pool = Object.values(s.pieces).filter((p) => p.side === e.side && !PIECES[p.type].royal && (!e.from || p.type === e.from) && (e.k !== 'modRandom' || !p.mods[e.mod]));
+			for (let i = 0; i < (e.n || 1) && pool.length; i++) { const p = pool.splice(roll(s, pool.length), 1)[0]; if (e.k === 'modRandom') p.mods[e.mod] = 1; else p.type = e.to; }
+		} else if (e.k === 'spawnRandom' || e.k === 'terrainRandom') {
+			const free = rowSquares(s, e.side, e.rows).filter((q) => !s.board[q] && !blocked(s, q) && !s.terrain[q]);
+			if (free.length) { const q = free[roll(s, free.length)]; if (e.k === 'spawnRandom') place(s, e.type, e.side, q, 1); else s.terrain[q] = { ...e.t }; }
+		} else if (e.k === 'shuffle') {   // a side's pieces (not its royals) swap squares among themselves
+			const ps = Object.values(s.pieces).filter((p) => p.side === e.side && !PIECES[p.type].royal), sqs = ps.map((p) => p.sq);
+			for (let i = sqs.length - 1; i > 0; i--) { const j = roll(s, i + 1); [sqs[i], sqs[j]] = [sqs[j], sqs[i]]; }
+			ps.forEach((p, i) => { p.sq = sqs[i]; s.board[sqs[i]] = p.id; });
+		} else if (e.k === 'freezeAround') {
+			const x0 = e.sq % s.w, y0 = (e.sq - x0) / s.w;
+			for (const p of Object.values(s.pieces)) { const x = p.sq % s.w, y = (p.sq - x) / s.w; if (p.side === e.side && !PIECES[p.type].royal && Math.max(Math.abs(x - x0), Math.abs(y - y0)) === 1) p.status.frozen = Math.max(p.status.frozen || 0, e.turns); }
+		}   // (a chance: from the match's own stream)
 		else throw new Error('unknown effect: ' + e.k);
 	}
 }

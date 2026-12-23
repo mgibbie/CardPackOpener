@@ -122,7 +122,7 @@ function goalsHTML() {
 		else if (g.k === 'checksInRow') { text = `Check ${g.n} turns in a row`; prog = `${S.checks[0]}/${g.n}`; done = S.checks[0] >= g.n; }
 		else if (g.k === 'leadHeld') { text = `Score +${g.n} for ${g.turns} turns`; prog = `${S.lead[0]}/${g.turns}`; done = S.lead[0] >= g.turns; }
 		else if (g.k === 'captureAll') { text = 'Take every piece'; }
-		else if (g.k === 'royalCaptured') { text = 'Take the King'; }
+		else if (g.k === 'royalCaptured') { if (R.check) return ''; text = 'Take the King'; }   // (with check, taking a King is the twin-crowns rule, not a condition to show)
 		else return '';
 		return `<div class="gc-goal${done ? ' done' : ''}" data-goal="${g.k}"><span class="dot"></span>${text}${prog ? `<span class="prog">${prog}</span>` : ''}</div>`;
 	}).join('');
