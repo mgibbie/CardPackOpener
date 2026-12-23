@@ -47,6 +47,8 @@ export const CARDS = [
 		pages: ['inkwell/index.html'], replay: { paths: ['/inkwell/'], params: ['replay'] } },
 	{ id: 'marblefall', name: 'Marblefall', tagline: 'Drop marbles. Build your board. Beat 8 targets.', color: '#009dff', boot: 'marblefall',
 		pages: ['marblefall/index.html'], replay: { paths: ['/marblefall/'], params: ['replay'] } },
+	{ id: 'geekchess', name: 'Geek Chess', tagline: 'A chess roguelike: badges, coins, bosses and a shop.', color: '#ab5701', boot: 'geekchess',
+		pages: ['geekchess/index.html'], replay: { paths: ['/geekchess/'], params: ['replay'] } },
 	{ id: 'descent', name: 'Descent', tagline: 'Dig down through a cave that is new every time.', color: '#5f3fa8', boot: 'descent',
 		pages: ['descent/index.html'], replay: { paths: ['/descent/'], params: ['replay'] } },
 	{ id: 'flatlands', name: 'Flatlands', tagline: 'A run-and-jump across wide open country.', color: '#33906b', boot: 'flatlands',

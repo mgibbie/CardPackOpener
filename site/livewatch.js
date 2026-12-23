@@ -37,6 +37,7 @@ export function activityFromStatus(status, region) {
 	if (st.startsWith('loaded:')) return { live: true, kind: 'loaded', label: loadedActivityLabel(region || st.slice('loaded:'.length)) };
 	if (st.startsWith('inkwell:')) return { live: true, kind: 'inkwell', label: inkwellActivityLabel(region || st.slice('inkwell:'.length)) };
 	if (st.startsWith('marblefall:')) return { live: true, kind: 'marblefall', label: marblefallActivityLabel(region || st.slice('marblefall:'.length)) };
+	if (st.startsWith('geekchess:')) return { live: true, kind: 'geekchess', label: geekchessActivityLabel(region || st.slice('geekchess:'.length)) };
 	if (st.startsWith('descent:')) return { live: true, kind: 'descent', label: descentActivityLabel(region || st.slice('descent:'.length)) };
 	if (st.startsWith('flatlands:')) return { live: true, kind: 'flatlands', label: flatlandsActivityLabel(region || st.slice('flatlands:'.length)) };
 	if (st.startsWith('b333ps:')) return { live: true, kind: 'b333ps', label: b333psActivityLabel(region || st.slice('b333ps:'.length)) };
@@ -89,6 +90,10 @@ export function b333psActivityLabel(label) {
 export function flatlandsActivityLabel(label) {
 	const l = String(label || '').trim().replace(/^flatlands\s*(·\s*)?/i, '');
 	return 'Playing Flatlands' + (l ? ' — ' + l : '');
+}
+export function geekchessActivityLabel(label) {
+	const l = String(label || '').trim();
+	return 'Playing Geek Chess' + (l ? ' — ' + l : '');
 }
 export function marblefallActivityLabel(label) {
 	const l = String(label || '').trim();
@@ -170,6 +175,7 @@ export function watchHref(f) {
 	if (kind === 'loaded') return '/loaded/?spectate=' + u;
 	if (kind === 'inkwell') return '/inkwell/?spectate=' + u;
 	if (kind === 'marblefall') return '/marblefall/?spectate=' + u;
+	if (kind === 'geekchess') return '/geekchess/?spectate=' + u;
 	if (kind === 'descent') return '/descent/?spectate=' + u;
 	if (kind === 'flatlands') return '/flatlands/?spectate=' + u;
 	if (kind === 'b333ps') return '/b333ps/city.html?spectate=' + u;

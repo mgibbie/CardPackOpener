@@ -54,6 +54,7 @@ export const ENTRIES = [
 	{ id: 'loaded', name: 'Loaded', icon: '🎲', href: '/loaded/' },
 	{ id: 'inkwell', name: 'Inkwell', icon: '✒️', href: '/inkwell/' },
 	{ id: 'marblefall', name: 'Marblefall', icon: '🔵', href: '/marblefall/' },
+	{ id: 'geekchess', name: 'Geek Chess', icon: '♞', href: '/geekchess/' },
 	{ id: 'descent', name: 'Descent', icon: '⛏️', href: '/descent/' },
 	{ id: 'flatlands', name: 'Flatlands', icon: '🌄', href: '/flatlands/' },
 	{ id: 'b333ps', name: 'b333ps simulator', icon: '🚗', href: '/b333ps/' },

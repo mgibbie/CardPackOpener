@@ -59,6 +59,7 @@ export const PAGES = [
 	{ id: 'loaded', url: '/loaded/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__loaded && window.__loaded.ready), settle: 600 },
 	{ id: 'inkwell', url: '/inkwell/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__inkwell && window.__inkwell.ready), settle: 600 },
 	{ id: 'marblefall', url: '/marblefall/', seed: { micatro_sfx: '0' }, ready: () => !!(window.__marblefall && window.__marblefall.ready), settle: 600 },
+	{ id: 'geekchess', url: '/geekchess/?new=1', seed: { micatro_sfx: '0' }, ready: () => !!(window.__geekchess && window.__geekchess.ready), settle: 600 },
 	{ id: 'descent', url: '/descent/?seed=7', seed: { micatro_sfx: '0' }, ready: () => !!(window.__descent && window.__descent.state && window.__descent.state()), settle: 600 },
 	{ id: 'flatlands', url: '/flatlands/?seed=7&calm=1', seed: { micatro_sfx: '0' }, ready: () => !!(window.__flatlands && window.__flatlands.state && window.__flatlands.state()), settle: 600 },
 	{ id: 'b333ps', url: '/b333ps/city.html', seed: { micatro_sfx: '0' }, ready: () => !!(window.__b333psCity && window.__b333psCity.frames && window.__b333psCity.frames().frames > 3), settle: 600 },

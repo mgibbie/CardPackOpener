@@ -40,6 +40,7 @@ export const GAMES = [
 	{ id: 'loaded', page: 'loaded/index.html', src: ['loaded/', 'site/solorun.js'], kind: 'loaded', publish: 'publish-loaded', replay: 'loaded', bets: 'loaded', lane: 'loaded' },
 	{ id: 'inkwell', page: 'inkwell/index.html', src: ['inkwell/', 'site/solorun.js'], kind: 'inkwell', publish: 'publish-inkwell', replay: 'inkwell', bets: 'inkwell', lane: 'inkwell' },
 	{ id: 'marblefall', page: 'marblefall/index.html', src: ['marblefall/'], kind: 'marblefall', publish: 'publish-marblefall', replay: 'marblefall', bets: 'marblefall', lane: 'marblefall' },
+	{ id: 'geekchess', page: 'geekchess/index.html', src: ['geekchess/'], kind: 'geekchess', publish: 'publish-geekchess', replay: 'geekchess', bets: 'geekchess', lane: 'geekchess' },
 	{ id: 'descent', page: 'descent/index.html', src: ['descent/'], kind: 'descent', publish: 'publish-descent', replay: 'descent', bets: 'descent', lane: 'descent' },
 	{ id: 'flatlands', page: 'flatlands/index.html', src: ['flatlands/'], kind: 'flatlands', publish: 'publish-flatlands', replay: null, bets: null, lane: 'flatlands',
 		off: { replay: 'no replays for Flatlands (owner, 2026-12-01)', bets: 'no betting on Flatlands (owner, 2026-12-01)' } },
