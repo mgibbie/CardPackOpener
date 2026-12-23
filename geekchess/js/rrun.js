@@ -46,14 +46,15 @@ export const slotsOf = (run) => ({ ...run.slots, potion: run.slots.potion + sumR
 const isPawn = (t) => t === 'P';
 
 // ---------------------------------------------------------------- the run
-export function newRun({ seed = 1, level = 1 } = {}) {
+export function newRun({ seed = 1, level = 1, ladder = 0 } = {}) {
 	const run = {
 		rev: 1, mode: 'rook', seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level,
-		act: 1, node: -1, phase: 'start', gold: RRUN.GOLD, shield: true, slots: { ...RRUN.SLOTS },
+		ladder, act: 1, node: -1, phase: 'start', gold: ladder >= 7 ? 100 : RRUN.GOLD, shield: true,   // (ascension 7: 100 gold)
+		slots: { ...RRUN.SLOTS, potion: ladder >= 2 ? 3 : RRUN.SLOTS.potion, squad: ladder >= 4 ? 4 : RRUN.SLOTS.squad, reserve: ladder >= 8 ? 1 : RRUN.SLOTS.reserve },   // (ascensions 2, 4, 8)
 		roster: [], nextRid: 1, relics: [], boosts: {}, potions: [], match: null, fight: null, shop: null, reward: null, event: null,
 		start: null, count: 0, recent: [], seen: [], harder: [], grail: 0, pity: 0, won: 0, bosses: 0, bossesMet: [], log: [], last: null,
 	};
-	for (const [type, at] of [['Q', 'squad'], ['R', 'squad'], ['N', 'squad'], ['B', 'squad'], ['B', 'reserve'], ['N', 'reserve'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad']]) run.roster.push({ rid: run.nextRid++, type, at });
+	for (const [type, at] of [...(ladder >= 1 ? [] : [['Q', 'squad']]), ['R', 'squad'], ['N', 'squad'], ['B', 'squad'], ['B', 'reserve'], ['N', 'reserve'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad'], ['P', 'squad']]) run.roster.push({ rid: run.nextRid++, type, at });
 	const r = rng(run, 'start');
 	run.potions.push(r.pick(COMMON_POTIONS));
 	run.start = { relics: STARTER_RELICS.slice() };
@@ -166,6 +167,7 @@ function startFight(run, kind) {
 		fam = r.pick(near);
 		run.recent = [...run.recent, FAMILIES[fam].name].slice(-6);
 		turns = Math.max(12, RRUN.TURNS + (act === 1 ? 1 : act === 3 ? -1 : 0) + 3 * Math.max(-3, Math.min(3, FAMILIES[fam].diff - target)));
+		turns = Math.ceil(turns * (1 - ((run.ladder || 0) >= 8 ? 0.1 : (run.ladder || 0) >= 3 ? 0.05 : 0)));   // (ascensions 3 and 8: fewer turns)
 	}
 	run.fight = { kind, family: fam, boss, target, turns };
 	run.match = buildMatch(run, r);
@@ -227,7 +229,7 @@ function buildMatch(run, r) {
 	const boosts = {};
 	for (const [t, k] of Object.entries(run.boosts)) boosts[t] = [k];
 	const items = run.relics.filter((x) => Object.keys(ITEMS[x.k]).some((h) => h !== 'run' && typeof ITEMS[x.k][h] === 'function')).map((x) => x.k);
-	const energy = run.grail > 0 ? 999 : RRUN.ENERGY + sumRun(run, 'startEnergy');
+	const asc = run.ladder || 0, energy = run.grail > 0 ? 999 : (asc >= 9 ? 0 : asc >= 5 ? 1 : RRUN.ENERGY) + sumRun(run, 'startEnergy');   // (ascensions 5 and 9: less energy)
 	return E.newMatch({
 		rules, setup, seed: r.next(), terrain, items: [items, []], boosts: [boosts, {}], coins: [run.potions.slice(), []],
 		reserve: [inC(run, 'reserve').filter((p) => p.type !== ban).map((p) => p.type), []], stockMax: [run.slots.reserve, 99],
@@ -249,7 +251,7 @@ function settle(run) {
 	if (f.kind !== 'boss') run.count++;
 	run.won++;
 	const r = rng(run, 'reward:' + nodeKey(run) + ':' + f.kind);
-	const lines = [], gold = Math.round((f.kind === 'boss' ? RRUN.BOSS_GOLD : RRUN.FIGHT_GOLD) * (0.85 + 0.3 * r.next() / 4294967296));
+	const lines = [], gold = Math.round((f.kind === 'boss' ? ((run.ladder || 0) >= 9 ? 75 : RRUN.BOSS_GOLD) : RRUN.FIGHT_GOLD) * (0.85 + 0.3 * r.next() / 4294967296));
 	run.gold += gold; lines.push(['Fight gold', gold]);
 	const hen = sumRun(run, 'gold'); if (hen) { run.gold += hen; lines.push(['Relics', hen]); }
 	if (run.potions.length < slotsOf(run).potion) { const p = r.pick(COMMON_POTIONS); run.potions.push(p); lines.push([POTIONS[p].name, 0]); }
@@ -308,7 +310,7 @@ function rewardOffers(run, r, force) {
 }
 const priceOf = (run, o, r) => {
 	const mod = o.what === 'piece' && (o.type === 'R' || o.type === 'Q') ? -0.25 : (o.what === 'piece' && o.type === 'P') || o.what === 'pawns2' ? -0.15 : 0;
-	return Math.max(1, Math.round(RRUN.BASE[o.rarity] * (1 + mod) * (0.9 + 0.2 * r.next() / 4294967296) * (1 - sumRun(run, 'shopOff'))));
+	return Math.max(1, Math.round(RRUN.BASE[o.rarity] * (1 + mod) * (0.9 + 0.2 * r.next() / 4294967296) * (1 - sumRun(run, 'shopOff')) * ((run.ladder || 0) >= 6 ? 1.2 : 1)));   // (ascension 6: dearer)
 };
 function shopItems(run) {
 	const r = rng(run, 'shop:' + nodeKey(run)), first = run.act === 1 && run.node === 0;

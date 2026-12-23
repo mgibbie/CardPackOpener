@@ -29,6 +29,7 @@ import { BOOSTS } from './content/boosts.js';
 import { RELICS } from './content/relics.js';
 import { POTIONS } from './content/potions.js';
 import * as UR from './urun.js';
+import { LADDERS } from './content/ladders.js';
 import { UNITS, FACTIONS as UFACTIONS } from './content/units.js';
 import { UGAMBITS, RULER_UPGRADES as UPGRADES, START_DECKS as USTART } from './content/usurp.js';
 
@@ -48,13 +49,13 @@ let gsel = -1, stockSel = -1, notice = '', noticeT = 0, picking = false;   // (G
 let paid = false, pay = null;   // pay: { state: 'sending' | 'paid' | 'guest' | 'practice' | 'error', stars?, error? }
 
 // ---------------------------------------------------------------- the run
-function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seedStr, level: RUN.level, mode: RUN.mode || 'passant', log: RUN.log, paid, pay: pay && pay.state === 'paid' ? pay : null })); } catch { /* private mode */ } }
+function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seedStr, level: RUN.level, mode: RUN.mode || 'passant', ladder: RUN.ladder || 0, log: RUN.log, paid, pay: pay && pay.state === 'paid' ? pay : null })); } catch { /* private mode */ } }
 /** A new run: signed in, on a seed the server gives (so the run pays); else, or offline, on one of its own (practice). */
-async function newRun(seed, mode = (RUN && RUN.mode) || RULESET) {
+async function newRun(seed, mode = (RUN && RUN.mode) || RULESET, ladder = (RUN && RUN.mode === mode && RUN.ladder) || 0) {
 	let s = seed, server = false;
 	if (s === undefined && net.isLoggedIn()) { try { const r = await net.call('stars-seed', { game: 'geekchess' }); if (r && r.seed) { s = r.seed; server = true; } } catch { /* offline: practice */ } }
 	if (s === undefined) s = (Date.now() % 1000000) + 1;
-	RUN = RUNS.newRun({ seed: s, level: LEVEL, mode }); practice = false; picking = false; seenWin = ''; paid = server; pay = null; save(); enter(); startBroadcast();
+	RUN = RUNS.newRun({ seed: s, level: LEVEL, mode, ladder }); practice = false; picking = false; seenWin = ''; paid = server; pay = null; save(); enter(); startBroadcast();
 }
 // ---------------------------------------------------------------- live: friends watch the run (presence 'geekchess:<label>')
 let publisher = null, ended = null;
@@ -82,7 +83,7 @@ function runEnded() {
 	try { const list = JSON.parse(localStorage.getItem(REPLAYS) || '[]').filter((x) => x && x.p !== param); list.unshift({ p: param, won, stage: RUN.stage || RUN.act || RUN.round, wins: RUN.won, when: Date.now() }); localStorage.setItem(REPLAYS, JSON.stringify(list.slice(0, 10))); } catch { /* full */ }
 }
 function resume() {
-	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1, mode: j.mode || 'passant' }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
+	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1, mode: j.mode || 'passant', ladder: j.ladder || 0 }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
 	return false;
 }
 /** A run-level action (a pick, a buy ...): the next run, saved, its screen shown; the keys' focus stays where it was (the same
@@ -306,6 +307,25 @@ function slotTap(what, i) {
 }
 
 // ---------------------------------------------------------------- the ruleset picker (a first visit; Change ruleset)
+// ---------------------------------------------------------------- the ladders (content/ladders.js): the levels your account has open
+// (the server's 'stars-earned' says, from the runs it has checked; a guest has the base level only)
+let ladderOpen = { passant: 0, gambit: 0, rook: 0, usurp: 0 };
+const ladderPick = {};
+function ladderPicker(mode) {
+	const L = LADDERS[mode], open = ladderOpen[mode] || 0, w = document.createElement('div'); w.className = 'gc-ladder'; w.dataset.ladder = mode;
+	const show = () => {
+		const n = Math.min(ladderPick[mode] || 0, open);
+		w.innerHTML = '';
+		const down = button('◀', 'bal-grey', () => { ladderPick[mode] = Math.max(0, n - 1); sfx.press(); show(); }, { ladderDown: mode }), up = button('▶', 'bal-grey', () => { ladderPick[mode] = Math.min(open, n + 1); sfx.press(); show(); }, { ladderUp: mode });
+		down.disabled = n <= 0; up.disabled = n >= open;
+		const lab = document.createElement('span'); lab.className = 'gc-ladder-at'; lab.dataset.ladderAt = String(n);
+		lab.innerHTML = n ? `<b>${L.name} ${n}</b> ${L.levels.slice(0, n).map((x) => x.name).join(' · ')}` : `<b>${L.name} 0</b> the base game${open ? '' : ' (win a run to open the next)'}`;
+		w.append(down, lab, up);
+		if (n) w.title = L.levels.slice(0, n).map((x) => x.text).join(' ');
+	};
+	show();
+	return w;
+}
 function pickerScreen() {
 	for (const id of ['gc-select', 'gc-shop', 'gc-pack', 'gc-army']) $(id).hidden = true;
 	$('gc-board').hidden = true; $('gc-banner').hidden = true; $('gc-end').hidden = true; $('gc-win').hidden = true; $('gc-promo').hidden = true;
@@ -319,7 +339,8 @@ function pickerScreen() {
 	for (const r of RULES) {
 		const c = document.createElement('div'); c.className = 'gc-round ruleset'; c.dataset.ruleset = r.mode;
 		c.innerHTML = `<h3>${r.name}</h3><p>${r.text}</p>`;
-		c.appendChild(button('Play', r.mode === 'gambit' ? 'bal-purple' : 'bal-green', () => { sfx.press(); newRun(params.get('seed') ? Number(params.get('seed')) : undefined, r.mode); }, { pickRuleset: r.mode }));   // (?seed= : a practice run on that seed)
+		c.appendChild(ladderPicker(r.mode));
+		c.appendChild(button('Play', r.mode === 'gambit' ? 'bal-purple' : 'bal-green', () => { sfx.press(); newRun(params.get('seed') ? Number(params.get('seed')) : undefined, r.mode, ladderPick[r.mode] || 0); }, { pickRuleset: r.mode }));   // (?seed= : a practice run on that seed)
 		el.appendChild(c);
 	}
 	slots(); panels(); focusFirst();
@@ -345,7 +366,7 @@ function formationScreen() {
 	c.innerHTML = `<h3>${RUN.boss ? ITEMS[RUN.boss].name : `Stage ${RUN.stage} · Game ${RUN.game}`}</h3>`;
 	c.appendChild(foePreview(w, h, bossRule('hideFoe')));
 	if (RUN.boss) c.insertAdjacentHTML('beforeend', `<p class="gc-boss" data-boss="${RUN.boss}">${ITEMS[RUN.boss].text}</p>`);
-	c.insertAdjacentHTML('beforeend', `<p>Board <b>${w} × ${h}</b> · On the board <b data-placed>${placed}/${cap}</b>${RUN.strikes ? ` · Stalemates <b class="bad">${RUN.strikes}/${GR.GRUN.STRIKES}</b>` : ''}</p>`);
+	c.insertAdjacentHTML('beforeend', `<p>Board <b>${w} × ${h}</b> · On the board <b data-placed>${placed}/${cap}</b>${RUN.strikes ? ` · Stalemates <b class="bad">${RUN.strikes}/${GR.strikesOf(RUN)}</b>` : ''}</p>`);
 	const go = button('Go!', 'bal-green', () => { sfx.press(); runAct({ k: 'go' }); }, { go: '' });
 	go.disabled = !RUNS.runActions(RUN).some((a) => a.k === 'go');
 	c.appendChild(go);
@@ -384,7 +405,7 @@ function gSetupBoard() {
 	}
 	const row = document.createElement('div'); row.className = 'gc-stock-row';
 	const box = document.createElement('button'); box.type = 'button'; box.dataset.nav = ''; box.dataset.stockBox = ''; box.className = 'gc-stock-box';
-	box.textContent = `Stock ${RUN.roster.filter((p) => !p.at).length}/${GR.GRUN.STOCK}`;
+	box.textContent = `Stock ${RUN.roster.filter((p) => !p.at).length}/${GR.stockOf(RUN)}`;
 	box.onmouseenter = () => { info = { title: 'Your Stock', text: 'Pieces here wait off the board; during a game, land one on your first two rows (your whole turn). In the setup, choose a piece on the board, then the Stock, to send it here.' }; panels(); };
 	box.onclick = () => gStockTap(-1);
 	row.appendChild(box);
@@ -454,7 +475,7 @@ function gShopScreen() {
 	RUN.shop.tokens.forEach((o, i) => offer(o, i, tokens, 'token', 'tokenOffer'));
 	const re = button(`Re-roll $${GR.rerollCost(RUN)}`, 'bal-blue', () => { sfx.press(); runAct({ k: 'reroll' }); }, { reroll: '' }); re.disabled = !can('reroll');
 	const cap = GR.capOf(RUN);
-	const up = button(cap >= GR.GRUN.CAP_MAX ? 'Cap at most' : `Cap ${cap}→${cap + 1} $${GR.GRUN.UPGRADE(RUN.cap)}`, 'bal-purple', () => { sfx.coin(); runAct({ k: 'upgrade' }); }, { upgrade: '' }); up.disabled = !can('upgrade');
+	const up = button(cap >= GR.GRUN.CAP_MAX ? 'Cap at most' : `Cap ${cap}→${cap + 1} $${GR.upgradeCost(RUN)}`, 'bal-purple', () => { sfx.coin(); runAct({ k: 'upgrade' }); }, { upgrade: '' }); up.disabled = !can('upgrade');
 	up.onmouseenter = () => { info = { title: 'Raise your cap', text: `One more piece may stand on the board (now ${cap}, at most ${GR.GRUN.CAP_MAX}).` }; panels(); };
 	const next = button('Next Game →', 'bal-orange', () => { sfx.press(); runAct({ k: 'next' }); }, { next: '' });
 	bar.append(re, up, next);
@@ -498,7 +519,7 @@ function tileScreen() {
 function strikeNote() {
 	seenWin = 'p' + RUN.log.length;
 	$('gc-win').querySelector('h2').textContent = 'Stalemate';
-	$('gc-win-lines').innerHTML = `<p class="gc-strike">You had no move left: stalemate ${RUN.strikes} of ${GR.GRUN.STRIKES}. The game starts again from the setup.</p>`;
+	$('gc-win-lines').innerHTML = `<p class="gc-strike">You had no move left: stalemate ${RUN.strikes} of ${GR.strikesOf(RUN)}. The game starts again from the setup.</p>`;
 	$('gc-win-go').textContent = 'Try again';
 	$('gc-win').hidden = false;
 	sfx.error();
@@ -525,7 +546,7 @@ function gSlots() {
 		el.appendChild(b);
 	}
 	const st = S ? S.reserve[0] : RUN.roster.filter((p) => !p.at), ce = $('gc-coins');
-	$('gc-coin-n').textContent = `${st.length}/${GR.GRUN.STOCK}`;
+	$('gc-coin-n').textContent = `${st.length}/${GR.stockOf(RUN)}`;
 	ce.innerHTML = ''; ce.classList.add('stock');
 	st.forEach((r, i) => {
 		const type = S ? E.resType(r) : r.type, mods = (typeof r === 'string' ? null : r.mods) || {};
@@ -562,7 +583,7 @@ function gStats(stats) {   // (the first two show on a phone held upright: money
 	if (S) { const C = S.rules.crumble; stats.push(money, ['Crumble', `<b class="${S.calm >= C.at ? 'bad' : ''}" data-crumble>${Math.min(S.calm, C.at)}/${C.at}</b>`], stage, game, ['Waits', `${waitsLeft()} left`]); }
 	else stats.push(stage, money, game, ['Cap', `${GR.capOf(RUN)}`]);
 	stats.push(['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
-	if (RUN.strikes) stats.push(['Stalemates', `<b class="bad">${RUN.strikes}/${GR.GRUN.STRIKES}</b>`]);
+	if (RUN.strikes) stats.push(['Stalemates', `<b class="bad">${RUN.strikes}/${GR.strikesOf(RUN)}</b>`]);
 }
 function crumbleNote() {
 	const C = S.rules.crumble;
@@ -968,7 +989,7 @@ try { worker = new Worker(new URL('./ai_worker.js', import.meta.url), { type: 'm
 function think() {
 	busy = true;
 	// (in a run: the run's own level and seed formula, so the server's check thinks the same move; in practice, the page's)
-	const id = ++thinkId, t0 = performance.now(), opts = !practice && RUN && RUN.match ? { level: RUN.level, seed: RUNS.aiSeed(RUN) } : { level: LEVEL, seed: (1 + S.ply * 7919) >>> 0 };
+	const id = ++thinkId, t0 = performance.now(), opts = !practice && RUN && RUN.match ? { level: RUNS.foeLevel(RUN), seed: RUNS.aiSeed(RUN) } : { level: LEVEL, seed: (1 + S.ply * 7919) >>> 0 };
 	const done = (a) => { if (id !== thinkId || !a) return; setTimeout(() => { if (id === thinkId) play(a); }, Math.max(0, 380 - (performance.now() - t0))); };
 	if (worker) {
 		worker.onmessage = (e) => { if (e.data.id === id) { hook.workerAnswered++; done(e.data.action); } };
@@ -1019,7 +1040,8 @@ function panels() {
 		if (RUN && !practice) stats.push(['Stage', `${RUN.stage}/${RUNS.RUN.STAGES}`], ['Money', `<b class="money">$${RUN.money}</b>`], ['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
 		if (S) { const sc = E.score(S, 0); stats.push(['Turn', S.turn], ['Score', `<b class="${sc > 0 ? 'good' : sc < 0 ? 'bad' : ''}">${sc > 0 ? '+' : ''}${sc}</b>`]); }
 	}
-	stats.push(['Opponent', LEVELS[RUN && !practice ? RUN.level : LEVEL].name, 'opt']);
+	if (RUN && !practice && RUN.ladder) stats.push([LADDERS[RUN.mode || 'passant'].name, `<b class="bad" data-ladder-level>${RUN.ladder}</b>`, 'opt']);
+	stats.push(['Opponent', LEVELS[RUN && !practice ? RUNS.foeLevel(RUN) : LEVEL].name, 'opt']);
 	$('gc-stats').innerHTML = stats.map(([k, v, opt]) => `<div class="gc-stat${opt ? ' opt' : ''}">${k} <b>${v}</b></div>`).join('');   // (opt: left out where room is short)
 	// the left button: Resign in a match; Sell what is chosen in the shop
 	const lb = $('gc-resign');
@@ -1198,7 +1220,7 @@ function startSpectating() {
 const RP = { k: 0, total: 0, tokens: [], timer: 0, playing: false };
 function startReplay() {
 	const [lv, body] = REPLAY.record.split('|');
-	RP.tokens = body ? body.split('.') : []; RP.total = RP.tokens.length; RP.level = Number(lv[0]); RP.mode = { g: 'gambit', r: 'rook', u: 'usurp' }[lv[1]] || 'passant';
+	RP.tokens = body ? body.split('.') : []; RP.total = RP.tokens.length; { const H = RUNS.parseHead(lv); RP.level = H.level; RP.mode = H.mode; RP.ladder = H.ladder; }
 	try { RUNS.replayRecord(REPLAY.seed, REPLAY.record); } catch { RUN = null; S = null; watchShow(); return; }
 	replayTo(clipStart(RP.total) || 0);
 }
@@ -1207,7 +1229,7 @@ function replayTo(k) {
 	k = Math.max(0, Math.min(RP.total, k | 0));
 	let r;
 	if (RP.run && k === RP.k + 1) r = RUNS.runAct(RP.run, RUNS.decodeToken(RP.run, RP.tokens[RP.k]));
-	else { r = RUNS.newRun({ seed: REPLAY.seed, level: RP.level, mode: RP.mode }); for (let i = 0; i < k; i++) r = RUNS.runAct(r, RUNS.decodeToken(r, RP.tokens[i])); }
+	else { r = RUNS.newRun({ seed: REPLAY.seed, level: RP.level, mode: RP.mode, ladder: RP.ladder }); for (let i = 0; i < k; i++) r = RUNS.runAct(r, RUNS.decodeToken(r, RP.tokens[i])); }
 	RP.run = r; RP.k = k; RUN = r; S = r.match;
 	watchShow();
 }
@@ -1241,9 +1263,11 @@ else if (params.get('new') === '1') newRun(params.get('seed') ? Number(params.ge
 else if (!resume()) { picking = true; enter(); }   // (a first visit: choose a ruleset)
 else { enter(); if (RUN && (RUN.phase === 'won' || RUN.phase === 'lost')) runEnded(); else startBroadcast(); }   // (?seed= : a practice run on that seed)
 if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(() => panels()).catch(() => {});
+if (net.isLoggedIn()) net.call('stars-earned', {}).then((r) => { if (r && r.levels && r.levels.geekchess) { ladderOpen = { ...ladderOpen, ...r.levels.geekchess }; if (picking) enter(); } }).catch(() => {});   // (the ladder levels this account has open)
 requestAnimationFrame(frame);
 const hook = window.__geekchess = {
 	get ready() { return !!RUN || practice || picking || MODE !== 'normal'; },
+	ladderOpen: () => ladderOpen,
 	gsel: () => gsel, stockSel: () => stockSel, picking: () => picking,
 	mode: MODE, spectateStatus: '', spectateReplay: null, replayAt: () => RP.k, replayTotal: () => RP.total, replayTo: (k) => replayTo(k),   // (a signed-in run waits for its seed from the server)
 	workerAnswered: 0, level: LEVEL, pay: () => pay, wallet: () => Stars.stars(), record: () => RUNS.encode(RUN),
