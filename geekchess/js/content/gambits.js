@@ -7,7 +7,7 @@
 // legendary (they can be in the shop), permanentPromo, waits (more a game), gameEnd(run, match) -> gold,
 // onBuy(run, offer, r) -> [things gained], sellPlus (a gambit's own sell value grows: its vars.plus).
 // A gambit's money during a match goes to vars.gold (the run pays it after a won game).
-import { attacked } from '../engine.js';   // (a cycle, but only called during a match, long after every module has loaded)
+import { API } from './api.js';   // (the engine's attack test, filled in by engine.js)
 export const GRARITY = Object.freeze({ common: { weight: 396, color: 'green' }, rare: { weight: 297, color: 'blue' }, epic: { weight: 198, color: 'purple' }, legendary: { weight: 109, color: 'gold' } });
 // pieces: the ruleset's own (gp the pawn, gpn the leaping pawn, gk the King) and chess's
 export const isPawn = (t) => t === 'gp' || t === 'gpn';
@@ -37,7 +37,7 @@ export const GAMBITS = Object.freeze({
 	cocoon: G('common', 6, 'Cocoon', 'Each time you promote: a 1 in 2 chance of a pawn in your Stock.', { promote: (c) => [chance(2, [stock(c, 'gp')])] }),
 	choir: G('common', 4, 'Choir Hall', 'At the start of a game, gain $2 for each of your bishops on the board.', { matchStart: (c) => { const n = mine(c).filter((p) => p.type === 'B').length; return n ? [gold(c, 2 * n)] : []; } }),
 	panic: G('common', 6, 'Panic Button', 'The first time each game your queen is under attack, a pawn joins your Stock.', {
-		turnStart: (c) => { if (c.vars.used) return []; const q = mine(c).find((p) => p.type === 'Q'); return q && attacked(c.state, q.sq, 1 - c.side) ? once(c, [stock(c, 'gp')]) : []; },
+		turnStart: (c) => { if (c.vars.used) return []; const q = mine(c).find((p) => p.type === 'Q'); return q && API.attacked(c.state, q.sq, 1 - c.side) ? once(c, [stock(c, 'gp')]) : []; },
 		matchStart: reset,
 	}),
 	rewind: G('common', 6, 'Rewind Charm', 'The first piece you move or land each game wears a halo through their next turn: taken then, it comes back to your Stock.', {

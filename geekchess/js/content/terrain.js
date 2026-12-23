@@ -11,6 +11,8 @@ export const TERRAIN = Object.freeze({
 	purse: { name: 'Purse', text: 'Land here for 2 gold. Once.', onEnter: (c) => [{ k: 'var', side: c.side, key: 'gold', add: 2 }, { k: 'clear', sq: c.sq }] },
 	frost: { name: 'Frost', text: 'A piece that lands here is frozen for 2 of its turns.', onEnter: (c) => [{ k: 'status', id: c.piece.id, s: 'frozen', turns: 2 }] },
 	wall: { name: 'Wall', text: 'Nothing passes or stands here.', blocks: 1 },
+	duck: { name: 'Duck', text: 'A duck sits here: nothing may move onto it or through it.', blocks: 1 },
+	water: { name: 'Water', text: 'The ice has melted here: nothing may move onto it or through it.', blocks: 1 },
 	commission: { name: 'Commission', text: 'Move one of your pieces here and it becomes a piece worth 3 or 4 more. Once.', onEnter: (c) => {
 		const t = c.state.terrain[c.sq];
 		if (t.side !== undefined && t.side !== c.side) return [];

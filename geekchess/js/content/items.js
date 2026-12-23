@@ -13,6 +13,7 @@
 // boss: a curse a boss holds (never in a shop): its hooks fire for the boss's side.
 import { GAMBITS } from './gambits.js';
 import { GBOSS_ITEMS } from './gbosses.js';
+import { RELICS } from './relics.js';
 export const RARITY = Object.freeze({ common: { price: 3, weight: 60 }, uncommon: { price: 4, weight: 25 }, rare: { price: 5, weight: 12 }, epic: { price: 6, weight: 3 } });
 export const ITEMS = Object.freeze({
 	momentum: {
@@ -45,7 +46,8 @@ export const ITEMS = Object.freeze({
 	// ---- the Gambonanza-like run's gambits (content/gambits.js) and bosses (content/gbosses.js)
 	...GAMBITS,
 	...GBOSS_ITEMS,
+	...RELICS,   // (the Rookery-like run's relics: content/relics.js)
 });
 /** The badges a shop may offer (not the boss curses). */
-export const SHOP_BADGES = Object.freeze(Object.keys(ITEMS).filter((k) => !ITEMS[k].boss && !ITEMS[k].gambit && ITEMS[k].rarity));
+export const SHOP_BADGES = Object.freeze(Object.keys(ITEMS).filter((k) => !ITEMS[k].boss && !ITEMS[k].gambit && !ITEMS[k].relic && ITEMS[k].rarity));
 export const priceOf = (k) => RARITY[ITEMS[k].rarity].price;
