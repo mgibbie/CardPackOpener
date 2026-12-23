@@ -1,6 +1,8 @@
-// geekchess/js/main.js — Geek Chess's page (Plans/GEEK_CHESS_PLAN.md stages 3-4): the Passant-like RUN in Passant's three-column
-// frame. Screens: the round select (Standard / Challenging / Skip, or the Boss), a match, the round's winnings, the shop, a
-// pack, the end of the run. Your army's 2 x 8 setup board shows under the round select and the shop (tap two squares to swap).
+// geekchess/js/main.js — Geek Chess's page (Plans/GEEK_CHESS_PLAN.md stages 3-5): a run in Passant's three-column frame, of
+// either ruleset (a first visit picks one; ?new=1 starts a Passant-like run, ?new=1&mode=gambit a Gambonanza-like one).
+// Passant-like screens: the round select (Standard / Challenging / Skip, or the Boss), a match, the round's winnings, the
+// shop, a pack, the end of the run. Gambonanza-like (grun.js): the formation, a game, its winnings, the shop with its tokens,
+// a square's placement, the end. Your army's 2 x 8 setup board shows under the round select and the shop (tap two squares to swap).
 // Played by mouse or touch, keyboard or controller (site/input.js): on the board, arrows / d-pad aim a cursor, Z / A picks up
 // and plays, X / B lets go, Q / E or L / R jump between your pieces, C / X (the top button) picks a coin; on the other screens
 // the arrows / d-pad move between the buttons and Z / A presses. The rules are the engine's (engine.js, run.js); this file
@@ -19,6 +21,9 @@ import { sfx } from '/site/ui/sfx.js';
 import * as Stars from '/site/stars.js';
 import * as net from './net.js';
 import { clipStart, copyClip } from '/site/clip.js';
+import * as GR from './grun.js';
+import { GAMBITS } from './content/gambits.js';
+import { TERRAIN } from './content/terrain.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -27,20 +32,22 @@ const SAVE = 'geekchess_run_v1', REPLAYS = 'magepunk_geekchess_replays_v1';   //
 // what this page is: a run (normal), a friend's run watched live (?spectate=<user>), or a finished run played back (?replay=<seed>.<record>&t=<step>)
 const SPECTATE = params.get('spectate'), REPLAY = RUNS.parseReplay(params.get('replay'));
 const MODE = SPECTATE ? 'spectate' : REPLAY ? 'replay' : 'normal';
+const RULESET = params.get('mode') === 'gambit' ? 'gambit' : 'passant';   // (?mode=gambit: a new run is Gambonanza-like)
 const view = makeView($('gc-board'));
 let RUN = null, S = null, practice = false, legal = [], sel = -1, cursor = 12, showCursor = false, hover = -1, last = null, busy = false, thinkId = 0;
 let moving = null, flashes = [], promo = null, coinSel = -1, cell = null, picked = null, focusEl = null, info = null, seenWin = '';
+let gsel = -1, stockSel = -1, notice = '', noticeT = 0, picking = false;   // (Gambonanza-like: the formation's chosen piece, the Stock's; a banner notice; the ruleset picker)
 // stars (stage 6): a run that pays is begun with the server's seed; when it ends its record is sent and the server pays it
 let paid = false, pay = null;   // pay: { state: 'sending' | 'paid' | 'guest' | 'practice' | 'error', stars?, error? }
 
 // ---------------------------------------------------------------- the run
-function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seedStr, level: RUN.level, log: RUN.log, paid, pay: pay && pay.state === 'paid' ? pay : null })); } catch { /* private mode */ } }
+function save() { try { if (RUN && !practice) localStorage.setItem(SAVE, JSON.stringify({ seed: RUN.seedStr, level: RUN.level, mode: RUN.mode || 'passant', log: RUN.log, paid, pay: pay && pay.state === 'paid' ? pay : null })); } catch { /* private mode */ } }
 /** A new run: signed in, on a seed the server gives (so the run pays); else, or offline, on one of its own (practice). */
-async function newRun(seed) {
+async function newRun(seed, mode = (RUN && RUN.mode) || RULESET) {
 	let s = seed, server = false;
 	if (s === undefined && net.isLoggedIn()) { try { const r = await net.call('stars-seed', { game: 'geekchess' }); if (r && r.seed) { s = r.seed; server = true; } } catch { /* offline: practice */ } }
 	if (s === undefined) s = (Date.now() % 1000000) + 1;
-	RUN = RUNS.newRun({ seed: s, level: LEVEL }); practice = false; seenWin = ''; paid = server; pay = null; save(); enter(); startBroadcast();
+	RUN = RUNS.newRun({ seed: s, level: LEVEL, mode }); practice = false; picking = false; seenWin = ''; paid = server; pay = null; save(); enter(); startBroadcast();
 }
 // ---------------------------------------------------------------- live: friends watch the run (presence 'geekchess:<label>')
 let publisher = null, ended = null;
@@ -48,7 +55,7 @@ const strip = (m) => (m ? { ...m, log: [], events: [], rng: 0 } : null);   // (a
 function snapshot() {
 	if (!RUN) return null;
 	const r = RUN;
-	return { v: 1, run: { phase: r.phase, stage: r.stage, round: r.round, money: r.money, won: r.won, bosses: r.bosses, badges: r.badges, coins: r.match ? r.match.coins[0] : r.coins, roster: r.roster, kind: r.kind, boss: r.boss, level: r.level, last: r.last }, match: strip(S && !practice ? S : null) };
+	return { v: 1, run: { mode: r.mode, phase: r.phase, stage: r.stage, round: r.round, game: r.game, money: r.money, won: r.won, bosses: r.bosses, badges: r.badges, coins: r.match ? r.match.coins[0] : r.coins, roster: r.roster, kind: r.kind, boss: r.boss, level: r.level, last: r.last, cap: r.cap, strikes: r.strikes, gambits: r.gambits, foe: r.foe, tiles: r.tiles }, match: strip(S && !practice ? S : null) };
 }
 const labelOf = () => (!RUN ? '' : RUN.phase === 'won' ? 'won the run' : RUN.phase === 'lost' ? `out at stage ${RUN.stage}` : `stage ${RUN.stage}, ${title().toLowerCase()}`);
 const betOf = () => (!RUN ? null : { run: RUN.seedStr, prog: RUN.won, res: RUN.phase === 'won' ? 'win' : RUN.phase === 'lost' ? 'lose' : null });   // (prog: matches won; betting closes at server/bets.mjs MARK)
@@ -67,7 +74,7 @@ function runEnded() {
 	try { const list = JSON.parse(localStorage.getItem(REPLAYS) || '[]').filter((x) => x && x.p !== param); list.unshift({ p: param, won, stage: RUN.stage, wins: RUN.won, when: Date.now() }); localStorage.setItem(REPLAYS, JSON.stringify(list.slice(0, 10))); } catch { /* full */ }
 }
 function resume() {
-	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1 }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
+	try { const j = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (j && j.seed && Array.isArray(j.log)) { RUN = RUNS.replayRun({ seed: /^\d+$/.test(String(j.seed)) ? Number(j.seed) : j.seed, log: j.log, level: j.level ?? 1, mode: j.mode || 'passant' }); practice = false; seenWin = 'w' + RUN.won; paid = !!j.paid; pay = j.pay || null; return true; } } catch { /* a broken save: a new run */ }
 	return false;
 }
 /** A run-level action (a pick, a buy ...): the next run, saved, its screen shown; the keys' focus stays where it was (the same
@@ -78,27 +85,30 @@ function runAct(a) {
 	RUN = RUNS.runAct(RUN, a); save(); info = null; enter();
 	if (keep && RUN.phase === 'shop') { const list = navigable(), same = list.find((b) => b.dataset[keep[0]] === keep[1]); setFocus(same || list.find((b) => b.dataset.buy !== undefined) || focusEl); }
 }
-const FOCUS_KEYS = ['buy', 'reroll', 'pawn', 'next', 'cell', 'take', 'pick', 'badge', 'coin'];
+const FOCUS_KEYS = ['buy', 'tok', 'reroll', 'upgrade', 'pawn', 'next', 'cell', 'gstock', 'stockBox', 'take', 'pick', 'badge', 'gambit', 'coin', 'go'];
 const focusKey = () => { if (!focusEl) return null; const k = FOCUS_KEYS.find((x) => focusEl.dataset[x] !== undefined); return k ? [k, focusEl.dataset[k]] : null; };
 /** Shows the screen the run is on. */
 function enter() {
 	if (MODE !== 'normal') return watchShow();
+	if (picking) return pickerScreen();
 	thinkId++;   // (an opponent's reply still on its way belongs to the screen that was: it is dropped)
-	busy = false; sel = -1; coinSel = -1; promo = null; cell = null; picked = null; moving = null;
+	busy = false; sel = -1; coinSel = -1; promo = null; cell = null; picked = null; moving = null; gsel = -1; stockSel = -1;
 	S = practice ? S : RUN && RUN.phase === 'match' ? RUN.match : null;
-	if (S) { legal = E.actions(S); const k = Object.values(S.pieces).find((p) => p.side === 0 && PIECES[p.type].royal); cursor = k ? k.sq : 12; last = null; }
+	if (S) { legal = E.actions(S); const k = Object.values(S.pieces).find((p) => p.side === 0 && PIECES[p.type].royal) || Object.values(S.pieces).find((p) => p.side === 0); cursor = k ? k.sq : 12; last = null; }
 	for (const id of ['gc-select', 'gc-shop', 'gc-pack']) $(id).hidden = true;
-	$('gc-board').hidden = !S; $('gc-banner').hidden = !S; $('gc-army').hidden = practice || !RUN || !['select', 'shop'].includes(RUN.phase);
+	$('gc-board').hidden = !S; $('gc-banner').hidden = !S; $('gc-army').hidden = practice || !RUN || !(RUN.mode === 'gambit' ? ['formation', 'shop'] : ['select', 'shop']).includes(RUN.phase);
 	$('gc-promo').hidden = true; $('gc-end').hidden = true; $('gc-win').hidden = true;
 	if (!practice && RUN) {
-		if (RUN.phase === 'select') selectScreen();
+		if (RUN.mode === 'gambit') gEnter();
+		else if (RUN.phase === 'select') selectScreen();
 		else if (RUN.phase === 'shop') { shopScreen(); if (RUN.last && RUN.last.won && seenWin !== 'w' + RUN.won) winnings('w' + RUN.won); }   // (once per match won)
 		else if (RUN.phase === 'pack') packScreen();
 		else if (RUN.phase === 'won' || RUN.phase === 'lost') { endScreen(); claim(); runEnded(); }
 	}
+	$('gc-army').querySelector('h3').innerHTML = !isG() ? 'Your army <small>tap two squares to swap</small>' : RUN.phase === 'shop' ? 'Your pieces <small>tap one, then Sell</small>' : 'Your pieces <small>tap a piece, then a cell or the Stock</small>';
 	setupBoard(); slots(); panels(); focusFirst();
 }
-const title = () => (practice ? 'Practice' : !RUN ? '' : RUN.phase === 'shop' ? 'Shop' : RUN.phase === 'pack' ? 'Pack' : RUN.phase === 'select' ? (RUN.round === 3 ? 'Boss' : 'Round Select') : RUN.phase === 'match' ? (RUN.round === 3 ? 'Boss Round' : 'Round ' + RUN.round) : RUN.phase === 'won' ? 'Victory' : 'Run over');
+const title = () => (practice ? 'Practice' : !RUN ? 'Geek Chess' : RUN.mode === 'gambit' ? gTitle() : RUN.phase === 'shop' ? 'Shop' : RUN.phase === 'pack' ? 'Pack' : RUN.phase === 'select' ? (RUN.round === 3 ? 'Boss' : 'Round Select') : RUN.phase === 'match' ? (RUN.round === 3 ? 'Boss Round' : 'Round ' + RUN.round) : RUN.phase === 'won' ? 'Victory' : 'Run over');
 
 // ---------------------------------------------------------------- the screens
 function pieceCanvas(type, side, size = 40) {
@@ -177,6 +187,7 @@ function packScreen() {
 }
 function winnings(key) {
 	seenWin = key;
+	$('gc-win').querySelector('h2').textContent = isG() ? 'Game Winnings' : 'Round Winnings'; $('gc-win-go').textContent = 'Proceed to shop';
 	const L = RUN.last;
 	$('gc-win-lines').innerHTML = L.lines.map(([k, v]) => `<div class="gc-stat">${k} <b class="${v < 0 ? 'bad' : 'money'}">${v < 0 ? '-' : ''}$${Math.abs(v)}</b></div>`).join('') + `<div class="gc-stat total">Total reward <b class="money">$${L.total}</b></div>`;
 	$('gc-win').hidden = false;
@@ -185,7 +196,8 @@ function winnings(key) {
 function endScreen() {
 	const won = RUN.phase === 'won';
 	$('gc-end-title').textContent = won ? 'You won the run' : 'Run over';
-	$('gc-end-why').textContent = won ? `All ${RUNS.RUN.STAGES} stages cleared.` : `Stage ${RUN.stage}, ${RUN.round === 3 ? 'the boss' : 'round ' + RUN.round}: ${whyText(RUN.last ? RUN.last.why : '')}`;
+	const why = RUN.last ? RUN.last.why : '';
+	$('gc-end-why').textContent = won ? `All ${RUNS.RUN.STAGES} stages cleared.` : isG() ? `Stage ${RUN.stage}, ${RUN.boss ? 'the boss' : 'game ' + RUN.game}: ${why === 'all captured' ? 'All your pieces were taken.' : whyText(why)}` : `Stage ${RUN.stage}, ${RUN.round === 3 ? 'the boss' : 'round ' + RUN.round}: ${whyText(why)}`;
 	$('gc-again').textContent = 'New run';
 	$('gc-end').hidden = false;
 	showPay();
@@ -197,7 +209,8 @@ function endLinks(param) {
 	const box = $('gc-end-links'); if (!box) return;
 	box.innerHTML = '';
 	const url = location.origin + '/geekchess/?replay=' + param;
-	box.append(button('Watch replay', 'bal-blue', () => { location.href = url; }, { watchReplay: '' }), button('Copy replay link', 'bal-orange', async () => { window.__lastReplayLink = url; try { await navigator.clipboard.writeText(url); } catch { /* no clipboard */ } sfx.press(); }, { copyReplay: '' }));
+	box.append(button('Watch replay', 'bal-blue', () => { location.href = url; }, { watchReplay: '' }), button('Copy replay link', 'bal-orange', async () => { window.__lastReplayLink = url; try { await navigator.clipboard.writeText(url); } catch { /* no clipboard */ } sfx.press(); }, { copyReplay: '' }),
+		button('Change ruleset', 'bal-purple', () => { sfx.press(); picking = true; RUN = null; S = null; enter(); }, { ruleset: '' }));
 }
 /** The run is over: send its record (once); the server replays it and pays. */
 async function claim() {
@@ -219,7 +232,8 @@ function showPay() {
 }
 /** Your army's setup board (tap a piece, then a square: they swap). */
 function setupBoard() {
-	const el = $('gc-setup'); el.innerHTML = '';
+	if (isG()) return gSetupBoard();
+	const el = $('gc-setup'); el.innerHTML = ''; el.classList.remove('g');
 	if (!RUN || practice) return;
 	for (const y of [1, 0]) for (let x = 0; x < 8; x++) {
 		const b = document.createElement('button'); b.type = 'button'; b.className = 'gc-cell ' + ((x + y) % 2 ? 'l' : 'd') + (cell && cell[0] === x && cell[1] === y ? ' chosen' : ''); b.dataset.nav = ''; b.dataset.cell = x + ',' + y;
@@ -239,6 +253,8 @@ function cellTap(x, y) {
 }
 /** The badge and coin slots: owned ones show; in a match a coin is chosen to use; in the shop, to sell. */
 function slots() {
+	if (isG()) return gSlots();
+	$('gc-badge-h').textContent = 'Badges'; $('gc-coin-h').textContent = 'Coins'; $('gc-badges').classList.remove('five'); $('gc-coins').classList.remove('stock');
 	const badges = RUN && !practice ? RUN.badges : [], coins = S ? S.coins[0] : RUN && !practice ? RUN.coins : [];
 	$('gc-badge-n').textContent = `${badges.length}/${RUNS.RUN.BADGES}`; $('gc-coin-n').textContent = `${coins.length}/${RUNS.RUN.COINS}`;
 	const fill = (id, list, what) => {
@@ -268,6 +284,273 @@ function slotTap(what, i) {
 	slots(); panels(); setFocus(navigable().find((b) => b.dataset[what] === String(i)) || null);
 }
 
+// ---------------------------------------------------------------- the ruleset picker (a first visit; Change ruleset)
+function pickerScreen() {
+	for (const id of ['gc-select', 'gc-shop', 'gc-pack', 'gc-army']) $(id).hidden = true;
+	$('gc-board').hidden = true; $('gc-banner').hidden = true; $('gc-end').hidden = true; $('gc-win').hidden = true; $('gc-promo').hidden = true;
+	const el = $('gc-select'); el.hidden = false; el.innerHTML = '';
+	const RULES = [
+		{ mode: 'passant', name: 'Passant-like', text: 'Checkmate on an 8 × 8 board, with special squares, badges and coins. Before each round choose Standard, Challenging or Skip. Five stages, a boss at the end of each.' },
+		{ mode: 'gambit', name: 'Gambonanza-like', text: 'No check: take every piece. Set up on a small board that grows, land pieces from your Stock, wait, and outlast the Crumble. Gambits, tokens and a shop; five stages of five games.' },
+	];
+	for (const r of RULES) {
+		const c = document.createElement('div'); c.className = 'gc-round ruleset'; c.dataset.ruleset = r.mode;
+		c.innerHTML = `<h3>${r.name}</h3><p>${r.text}</p>`;
+		c.appendChild(button('Play', r.mode === 'gambit' ? 'bal-purple' : 'bal-green', () => { sfx.press(); newRun(params.get('seed') ? Number(params.get('seed')) : undefined, r.mode); }, { pickRuleset: r.mode }));   // (?seed= : a practice run on that seed)
+		el.appendChild(c);
+	}
+	slots(); panels(); focusFirst();
+}
+
+// ---------------------------------------------------------------- the Gambonanza-like run's screens (grun.js)
+const isG = () => !!(RUN && !practice && RUN.mode === 'gambit');
+const bossRule = (k) => !!(RUN && RUN.boss && ITEMS[RUN.boss].run && ITEMS[RUN.boss].run[k]);
+const gTitle = () => ({ formation: RUN.boss ? 'Boss Game' : 'Game ' + RUN.game, match: RUN.boss ? 'Boss Game' : 'Game ' + RUN.game, shop: 'Shop', token: 'Token', tile: 'Place a Square', won: 'Victory', lost: 'Run over' }[RUN.phase] || '');
+function gEnter() {
+	const ph = RUN.phase;
+	if (ph === 'formation') { formationScreen(); if (RUN.last && RUN.last.again && seenWin !== 'p' + RUN.log.length) strikeNote(); }
+	else if (ph === 'shop') { gShopScreen(); if (RUN.last && RUN.last.won && seenWin !== 'w' + RUN.won) winnings('w' + RUN.won); }
+	else if (ph === 'token') tokenScreen();
+	else if (ph === 'tile') tileScreen();
+	else if (ph === 'won' || ph === 'lost') { endScreen(); claim(); runEnded(); }
+}
+/** Before a game: who you face (unless The Fan Dancer hides them), the boss's rule, your count against the cap, and Go. */
+function formationScreen() {
+	const el = $('gc-select'); el.hidden = false; el.innerHTML = '';
+	const [w, h] = GR.boardSize(RUN), placed = RUN.roster.filter((p) => p.at).length, cap = GR.capOf(RUN);
+	const c = document.createElement('div'); c.className = 'gc-round gform' + (RUN.boss ? ' boss' : ''); c.dataset.formation = RUN.game;
+	c.innerHTML = `<h3>${RUN.boss ? ITEMS[RUN.boss].name : `Stage ${RUN.stage} · Game ${RUN.game}`}</h3>`;
+	c.appendChild(foePreview(w, h, bossRule('hideFoe')));
+	if (RUN.boss) c.insertAdjacentHTML('beforeend', `<p class="gc-boss" data-boss="${RUN.boss}">${ITEMS[RUN.boss].text}</p>`);
+	c.insertAdjacentHTML('beforeend', `<p>Board <b>${w} × ${h}</b> · On the board <b data-placed>${placed}/${cap}</b>${RUN.strikes ? ` · Stalemates <b class="bad">${RUN.strikes}/${GR.GRUN.STRIKES}</b>` : ''}</p>`);
+	const go = button('Go!', 'bal-green', () => { sfx.press(); runAct({ k: 'go' }); }, { go: '' });
+	go.disabled = !RUNS.runActions(RUN).some((a) => a.k === 'go');
+	c.appendChild(go);
+	el.appendChild(c);
+}
+/** The opponent's two rows, small (fans over them while they are hidden). */
+function foePreview(w, h, hidden) {
+	const g = document.createElement('div'); g.className = 'gc-mini'; g.style.gridTemplateColumns = `repeat(${w}, auto)`; g.dataset.foe = hidden ? 'hidden' : 'shown';
+	for (const y of [h - 1, h - 2]) for (let x = 0; x < w; x++) {
+		const i = document.createElement('i'), p = RUN.foe.find((q) => q.x === x && q.y === y);
+		i.className = (x + y) % 2 ? 'l' : 'd';
+		if (p && hidden) { i.textContent = '?'; i.classList.add('fan'); }
+		else if (p) { i.appendChild(pieceCanvas(p.type, 1, 20)); if (p.mods && p.mods.elite) i.classList.add('elite'); }
+		g.appendChild(i);
+	}
+	return g;
+}
+/** Your two rows and your Stock (the formation: tap a piece, then a cell or the Stock; the shop: tap one to sell it). */
+function gSetupBoard() {
+	const el = $('gc-setup'); el.innerHTML = '';
+	if (!RUN || !['formation', 'shop'].includes(RUN.phase)) return;
+	const [w] = GR.boardSize(RUN), scr = RUN.phase === 'formation' && bossRule('scramble');
+	el.classList.add('g'); el.style.setProperty('--cols', w);
+	const chosen = (i) => (RUN.phase === 'shop' ? !!(picked && picked.what === 'piece' && picked.i === i) : gsel === i);
+	const face = (b, p) => {
+		if (scr) { b.textContent = '?'; b.classList.add('scrambled'); } else b.appendChild(pieceCanvas(p.type, 0, 30));
+		b.onmouseenter = () => { info = scr ? { title: 'A scrambled piece', text: 'The Glitch hides your pieces while you set up.' } : { title: PIECES[p.type].name, text: `Sells for $${GR.sellPiece(p)}.` }; panels(); };
+	};
+	for (const y of [1, 0]) for (let x = 0; x < w; x++) {
+		const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.dataset.cell = x + ',' + y;
+		const i = RUN.roster.findIndex((q) => q.at && q.at[0] === x && q.at[1] === y);
+		b.className = 'gc-cell ' + ((x + y) % 2 ? 'l' : 'd') + (i >= 0 && chosen(i) ? ' chosen' : '');
+		if (i >= 0) face(b, RUN.roster[i]);
+		b.onclick = () => gCellTap(x, y);
+		el.appendChild(b);
+	}
+	const row = document.createElement('div'); row.className = 'gc-stock-row';
+	const box = document.createElement('button'); box.type = 'button'; box.dataset.nav = ''; box.dataset.stockBox = ''; box.className = 'gc-stock-box';
+	box.textContent = `Stock ${RUN.roster.filter((p) => !p.at).length}/${GR.GRUN.STOCK}`;
+	box.onmouseenter = () => { info = { title: 'Your Stock', text: 'Pieces here wait off the board; during a game, land one on your first two rows (your whole turn). In the setup, choose a piece on the board, then the Stock, to send it here.' }; panels(); };
+	box.onclick = () => gStockTap(-1);
+	row.appendChild(box);
+	RUN.roster.forEach((p, i) => {
+		if (p.at) return;
+		const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.dataset.gstock = i; b.className = 'gc-cell stock' + (chosen(i) ? ' chosen' : '');
+		face(b, p); b.onclick = () => gStockTap(i);
+		row.appendChild(b);
+	});
+	el.appendChild(row);
+}
+function gCellTap(x, y) {
+	if (MODE !== 'normal') return;
+	const i = RUN.roster.findIndex((q) => q.at && q.at[0] === x && q.at[1] === y), key = x + ',' + y;
+	if (RUN.phase === 'shop') { picked = i >= 0 && !(picked && picked.what === 'piece' && picked.i === i) ? { what: 'piece', i } : null; if (i >= 0) sfx.select(); gSlots(); }
+	else if (RUN.phase === 'formation') {
+		if (gsel >= 0 && gsel !== i) {
+			const a = RUNS.runActions(RUN).find((o) => o.k === 'place' && o.i === gsel && o.at[0] === x && o.at[1] === y);
+			gsel = -1;
+			if (a) { sfx.card(); runAct(a); setFocus(navigable().find((b) => b.dataset.cell === key) || focusEl); return; }
+			sfx.error();   // (from the Stock onto an empty cell, at the cap: no room)
+		} else if (gsel >= 0) gsel = -1;
+		else if (i >= 0) { gsel = i; sfx.select(); }
+	}
+	gSetupBoard(); panels(); setFocus(navigable().find((b) => b.dataset.cell === key) || null);
+}
+function gStockTap(i) {
+	if (MODE !== 'normal') return;
+	if (RUN.phase === 'shop') { if (i >= 0) { picked = picked && picked.what === 'piece' && picked.i === i ? null : { what: 'piece', i }; sfx.select(); gSlots(); } }
+	else if (RUN.phase === 'formation') {
+		if (i === -1 && gsel >= 0 && RUN.roster[gsel].at) { const a = { k: 'stock', i: gsel }; gsel = -1; sfx.card(); runAct(a); setFocus(navigable().find((b) => b.dataset.stockBox !== undefined) || focusEl); return; }
+		gsel = i >= 0 && gsel !== i ? i : -1;
+		if (i >= 0) sfx.select();
+	}
+	gSetupBoard(); panels();
+	setFocus(navigable().find((b) => (i >= 0 ? b.dataset.gstock === String(i) : b.dataset.stockBox !== undefined)) || null);
+}
+const gLabel = (o) => (o.what === 'piece' ? PIECES[o.type].name : o.what === 'gambit' ? GAMBITS[o.key].name : o.what === 'token' ? GR.GRUN.TOKENS[o.key].name : '');
+const TOKEN_TEXT = {
+	gambit: 'Open it: a rarity is rolled, then choose one of 3 gambits of that rarity (or none).', piece1: 'A random piece.', piece2: 'Choose one of 2 random pieces.', piece3: 'Choose one of 3 random pieces.',
+	tile1: 'Choose one of 2 special squares, then where it goes on your board: it stays for the rest of the run.', tile2: 'Choose one of 3 special squares, then where it goes on your board: it stays for the rest of the run.',
+};
+const gText = (o) => (o.what === 'piece' ? `A ${PIECES[o.type].name}: it joins you (in your Stock when the board is full).` : o.what === 'gambit' ? `${GAMBITS[o.key].text} (${GAMBITS[o.key].rarity})` : TOKEN_TEXT[o.key]);
+function gIcon(o) {
+	if (o.what === 'piece') return pieceCanvas(o.type, 0, 40);
+	const i = document.createElement('span'); i.className = 'gc-icon ' + (o.what === 'gambit' ? 'badge g-' + GAMBITS[o.key].rarity : 'token ' + o.key.replace(/\d/, '')); i.textContent = initials(gLabel(o));
+	return i;
+}
+function gShopScreen() {
+	const el = $('gc-shop'); el.hidden = false; el.innerHTML = '';
+	const acts = RUNS.runActions(RUN), can = (k, i) => acts.some((a) => a.k === k && (i === undefined || a.i === i));
+	const row = (cls) => { const r = document.createElement('div'); r.className = 'gc-shop-row ' + cls; el.appendChild(r); return r; };
+	const items = row('items'), tokens = row('items tokens'), bar = row('bar');
+	const offer = (o, i, into, k, attr) => {
+		const box = document.createElement('div'); box.className = 'gc-offer' + (o ? '' : ' sold'); box.dataset[attr] = i;
+		if (o) {
+			box.appendChild(gIcon(o));
+			box.insertAdjacentHTML('beforeend', `<p>${gLabel(o)}</p><span class="gc-price">$${o.price}</span>`);
+			const b = button('Buy', 'bal-green', () => { sfx.coin(); runAct({ k, i }); }, { [k === 'buy' ? 'buy' : 'tok']: i });
+			b.disabled = !can(k, i);
+			b.onmouseenter = box.onmouseenter = () => { info = { title: gLabel(o), text: gText(o) }; panels(); };
+			box.appendChild(b);
+		} else box.insertAdjacentHTML('beforeend', '<p>Sold</p>');
+		into.appendChild(box);
+	};
+	RUN.shop.items.forEach((o, i) => offer(o, i, items, 'buy', 'offer'));
+	RUN.shop.tokens.forEach((o, i) => offer(o, i, tokens, 'token', 'tokenOffer'));
+	const re = button(`Re-roll $${GR.rerollCost(RUN)}`, 'bal-blue', () => { sfx.press(); runAct({ k: 'reroll' }); }, { reroll: '' }); re.disabled = !can('reroll');
+	const cap = GR.capOf(RUN);
+	const up = button(cap >= GR.GRUN.CAP_MAX ? 'Cap at most' : `Cap ${cap}→${cap + 1} $${GR.GRUN.UPGRADE(RUN.cap)}`, 'bal-purple', () => { sfx.coin(); runAct({ k: 'upgrade' }); }, { upgrade: '' }); up.disabled = !can('upgrade');
+	up.onmouseenter = () => { info = { title: 'Raise your cap', text: `One more piece may stand on the board (now ${cap}, at most ${GR.GRUN.CAP_MAX}).` }; panels(); };
+	const next = button('Next Game →', 'bal-orange', () => { sfx.press(); runAct({ k: 'next' }); }, { next: '' });
+	bar.append(re, up, next);
+}
+function tokenScreen() {
+	const el = $('gc-pack'); el.hidden = false;
+	const T = RUN.token;
+	el.innerHTML = `<h3>${T.kind === 'gambit' ? `A ${T.rarity} capsule: choose one` : T.kind === 'piece' ? 'Choose a piece' : 'Choose a square'}</h3>`;
+	const r = document.createElement('div'); r.className = 'gc-shop-row items'; el.appendChild(r);
+	T.offers.forEach((o, i) => {
+		const box = document.createElement('div'); box.className = 'gc-offer'; box.dataset.packItem = i;
+		if (T.kind === 'tile') {
+			const ic = document.createElement('span'); ic.className = 'gc-icon tile t-' + o; ic.textContent = initials(TERRAIN[o].name); box.appendChild(ic);
+			box.insertAdjacentHTML('beforeend', `<p>${TERRAIN[o].name}</p>`);
+			box.onmouseenter = () => { info = { title: TERRAIN[o].name, text: TERRAIN[o].text }; panels(); };
+		} else {
+			box.appendChild(gIcon(o)); box.insertAdjacentHTML('beforeend', `<p>${gLabel(o)}</p>`);
+			box.onmouseenter = () => { info = { title: gLabel(o), text: gText(o) }; panels(); };
+		}
+		const b = button('Take', 'bal-green', () => { sfx.press(); runAct({ k: 'take', i }); }, { take: i });
+		b.onmouseenter = box.onmouseenter;
+		box.appendChild(b); r.appendChild(box);
+	});
+	if (T.kind === 'gambit') el.appendChild(button("Don't take", 'bal-grey', () => { sfx.back(); runAct({ k: 'take', i: -1 }); }, { take: -1 }));
+}
+/** A special square taken from a token: where it goes (any square of the board; it stays all run). */
+function tileScreen() {
+	const el = $('gc-pack'); el.hidden = false;
+	const [w, h] = GR.boardSize(RUN), T = TERRAIN[RUN.tile];
+	el.innerHTML = `<h3>Where does the ${T.name} go?</h3><p class="gc-note">${T.text} It stays on your board for the rest of the run.</p>`;
+	const g = document.createElement('div'); g.className = 'gc-setup g tiles'; g.style.setProperty('--cols', w);
+	for (let y = h - 1; y >= 0; y--) for (let x = 0; x < w; x++) {
+		const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.dataset.tcell = x + ',' + y; b.className = 'gc-cell ' + ((x + y) % 2 ? 'l' : 'd');
+		const t = RUN.tiles.find((q) => q.x === x && q.y === y);
+		if (t) { b.textContent = initials(TERRAIN[t.k].name); b.classList.add('t-' + t.k); b.onmouseenter = () => { info = { title: TERRAIN[t.k].name + ' (it would be replaced)', text: TERRAIN[t.k].text }; panels(); }; }
+		b.onclick = () => { sfx.card(); runAct({ k: 'tile', at: [x, y] }); };
+		g.appendChild(b);
+	}
+	el.appendChild(g);
+}
+function strikeNote() {
+	seenWin = 'p' + RUN.log.length;
+	$('gc-win').querySelector('h2').textContent = 'Stalemate';
+	$('gc-win-lines').innerHTML = `<p class="gc-strike">You had no move left: stalemate ${RUN.strikes} of ${GR.GRUN.STRIKES}. The game starts again from the setup.</p>`;
+	$('gc-win-go').textContent = 'Try again';
+	$('gc-win').hidden = false;
+	sfx.error();
+}
+/** The right column: your gambits (5 slots), and your Stock (in a game: choose a piece, then where it lands). */
+function gSlots() {
+	$('gc-badge-h').textContent = 'Gambits'; $('gc-coin-h').textContent = 'Stock';
+	const gs = RUN.gambits, el = $('gc-badges');
+	$('gc-badge-n').textContent = `${gs.length}/${GR.GRUN.SLOTS}`;
+	el.innerHTML = ''; el.classList.add('five');
+	for (let i = 0; i < GR.GRUN.SLOTS; i++) {
+		const g = gs[i], b = document.createElement(g ? 'button' : 'i');
+		if (g) {
+			const D = GAMBITS[g.k];
+			b.type = 'button'; b.dataset.nav = ''; b.dataset.gambit = i;
+			b.className = 'gc-slot badge g-' + D.rarity + (picked && picked.what === 'gambit' && picked.i === i ? ' chosen' : '');
+			b.textContent = initials(D.name);
+			b.onmouseenter = () => { info = { title: D.name, text: `${D.text} (${D.rarity}; sells for $${GR.sellGambit(g)})` }; panels(); };
+			b.onclick = () => {
+				if (MODE === 'normal' && RUN.phase === 'shop') { picked = picked && picked.what === 'gambit' && picked.i === i ? null : { what: 'gambit', i }; gSetupBoard(); sfx.select(); }
+				b.onmouseenter(); gSlots(); panels(); setFocus(navigable().find((x) => x.dataset.gambit === String(i)) || null);
+			};
+		}
+		el.appendChild(b);
+	}
+	const st = S ? S.reserve[0] : RUN.roster.filter((p) => !p.at), ce = $('gc-coins');
+	$('gc-coin-n').textContent = `${st.length}/${GR.GRUN.STOCK}`;
+	ce.innerHTML = ''; ce.classList.add('stock');
+	st.forEach((r, i) => {
+		const type = S ? E.resType(r) : r.type, mods = (typeof r === 'string' ? null : r.mods) || {};
+		const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = ''; b.dataset.stock = i;
+		b.className = 'gc-slot stockp' + (stockSel === i ? ' chosen' : '') + (mods.phantom ? ' ghost' : '');
+		b.appendChild(pieceCanvas(type, 0, 26));
+		b.onmouseenter = () => { info = { title: PIECES[type].name + (mods.phantom ? ' (a ghost)' : ''), text: !S ? 'It waits in your Stock, to land during a game.' : S.locked[0] ? 'Your Stock is locked this game.' : 'Choose it, then a square of your first two rows, to land it there (your whole turn).' }; panels(); };
+		b.onclick = () => {
+			if (S && MODE === 'normal' && !busy && S.side === 0 && !S.result && dropsOf(i).length) { stockSel = stockSel === i ? -1 : i; sel = -1; sfx.select(); }
+			b.onmouseenter(); gSlots(); panels();
+		};
+		ce.appendChild(b);
+	});
+}
+const modKeys = (m) => Object.keys(m || {}).sort().join();
+/** The landings open for the Stock's i-th piece. */
+function dropsOf(i) {
+	const r = S && S.reserve[0][i];
+	if (r === undefined || r === null) return [];
+	const t = E.resType(r), mk = modKeys(typeof r === 'string' ? null : r.mods);
+	return legal.filter((a) => a.k === 'drop' && a.type === t && modKeys(a.mods) === mk);
+}
+const waitsLeft = () => (S ? S.rules.turn.waits + (S.vars[0].waits || 0) - S.waits[0] : 0);
+const canWait = () => !!(isG() && S && !S.result && !busy && S.side === 0 && legal.some((a) => a.k === 'wait'));
+function waitButton() {
+	const b = $('gc-wait'), show = isG() && !!S && !S.result;
+	b.hidden = !show;
+	if (show) { b.textContent = `Wait (${waitsLeft()} left)`; b.disabled = !canWait(); }
+}
+function gStats(stats) {   // (the first two show on a phone held upright: money, and the Crumble in a game or the stage between)
+	const money = ['Money', `<b class="money">$${RUN.money}</b>`], stage = ['Stage', `${RUN.stage}/${GR.GRUN.STAGES}`], game = ['Game', `${RUN.game}/${GR.GRUN.GAMES}`];
+	if (S) { const C = S.rules.crumble; stats.push(money, ['Crumble', `<b class="${S.calm >= C.at ? 'bad' : ''}" data-crumble>${Math.min(S.calm, C.at)}/${C.at}</b>`], stage, game, ['Waits', `${waitsLeft()} left`]); }
+	else stats.push(stage, money, game, ['Cap', `${GR.capOf(RUN)}`]);
+	stats.push(['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
+	if (RUN.strikes) stats.push(['Stalemates', `<b class="bad">${RUN.strikes}/${GR.GRUN.STRIKES}</b>`]);
+}
+function crumbleNote() {
+	const C = S.rules.crumble;
+	return `<p class="gc-note" data-crumble-note>${S.calm >= C.at ? 'The board is crumbling: the red squares fall at the end of the turn. Take a piece to stop it.' : `Crumble: ${C.at - S.calm} more turn${C.at - S.calm === 1 ? '' : 's'} without a capture and the board starts to fall.`}</p>`;
+}
+function gRunInfo() {
+	if (RUN.phase === 'formation') return `<h3>Set up</h3><p class="gc-note">Up to ${GR.capOf(RUN)} pieces on your first two rows; the rest wait in your Stock, to land during the game. Tap a piece, then a cell; tap the Stock to send one back. Then Go!</p>`;
+	if (RUN.phase === 'shop') return '<h3>Shop</h3><p class="gc-note">Buy gambits, pieces and tokens, or raise your cap. Tap one of your pieces or gambits, then Sell.</p>';
+	if (RUN.phase === 'token') return '<h3>A token</h3><p class="gc-note">Choose what you take.</p>';
+	if (RUN.phase === 'tile') return '<h3>A special square</h3><p class="gc-note">Choose where it goes. It stays on your board all run.</p>';
+	return '';
+}
+
 // ---------------------------------------------------------------- the match
 const mineAt = (sq) => { const id = S.board[sq]; return id && S.pieces[id].side === 0 ? S.pieces[id] : null; };
 const targetsOf = (id) => legal.filter((a) => a.k === 'move' && a.id === id);
@@ -280,6 +563,11 @@ function boardTap(sq) {
 		if (a) return play(a);
 		sfx.error(); return;
 	}
+	if (stockSel >= 0) {   // a piece of your Stock chosen: where it lands
+		const a = dropsOf(stockSel).find((x) => x.to === sq);
+		if (a) return play(a);
+		stockSel = -1; slots();
+	}
 	const p = mineAt(sq);
 	if (sel >= 0) {
 		const opts = targetsOf(S.board[sel]).filter((a) => hitSq(a) === sq || a.to === sq);
@@ -289,7 +577,7 @@ function boardTap(sq) {
 	panels();
 }
 function play(a) {
-	busy = true; sel = -1; coinSel = -1; promo = null; $('gc-promo').hidden = true;
+	busy = true; sel = -1; coinSel = -1; stockSel = -1; promo = null; $('gc-promo').hidden = true;
 	const p = a.k === 'move' ? S.pieces[a.id] : null;
 	if (p && !a.stay) moving = { id: a.id, from: a.from, to: a.to, type: p.type, side: p.side, t0: performance.now(), t: 0 };
 	const after = () => {
@@ -297,6 +585,8 @@ function play(a) {
 		const next = E.act(S, a);   // (the match as it stands after, for the page; the run keeps its own)
 		if (!practice) { RUN = RUNS.runAct(RUN, { k: 'move', a }); save(); }
 		S = next; legal = E.actions(S);
+		const sk = S.events.find((e) => e.k === 'skipped'), fell = S.events.some((e) => e.k === 'fell');
+		if (sk || fell) { notice = sk ? (sk.side === 1 ? 'Their turn is skipped!' : 'Your turn is skipped!') : 'A piece falls!'; noticeT = performance.now(); setTimeout(panels, 1600); }
 		if (a.k === 'move') last = { from: a.from, to: a.stay ? a.capSq : a.to };
 		if (a.cap) { flashes.push({ sq: a.capSq, t0: performance.now() }); sfx.chips(); } else sfx.card();
 		slots(); panels();
@@ -345,28 +635,34 @@ function panels() {
 	$('gc-title').className = 'gc-plate' + (RUN && !practice && RUN.round === 3 && ['select', 'match'].includes(RUN.phase) ? ' boss' : '') + (RUN && !practice && RUN.phase === 'shop' ? ' shop' : '');
 	if (S) {
 		const banner = $('gc-banner');
-		banner.textContent = S.result ? 'Match over' : coinSel >= 0 ? 'Choose a piece for the coin' : S.side === 0 ? 'Your turn' : 'Enemy turn';
+		banner.textContent = S.result ? 'Match over' : notice && performance.now() - noticeT < 1500 ? notice : coinSel >= 0 ? 'Choose a piece for the coin' : stockSel >= 0 ? 'Choose where it lands' : S.side === 0 ? 'Your turn' : 'Enemy turn';
 		banner.className = S.result ? 'over' : S.side === 0 ? 'you' : 'foe';
 	}
 	const el = $('gc-info');
 	const look = S ? (hover >= 0 && S.board[hover] ? hover : showCursor && S.board[cursor] ? cursor : sel) : -1;
 	if (S && look >= 0 && S.board[look]) el.innerHTML = cardHTML(S.pieces[S.board[look]]);
 	else if (info) el.innerHTML = `<div class="gc-card" data-info><h4>${info.title}</h4><p>${info.text}</p></div>`;
-	else if (S) el.innerHTML = '<h3>Victory Conditions</h3>' + goalsHTML();
+	else if (S) el.innerHTML = '<h3>Victory Conditions</h3>' + goalsHTML() + (isG() ? crumbleNote() : '');
 	else el.innerHTML = runInfoHTML();
 	const stats = [];
-	if (RUN && !practice) stats.push(['Stage', `${RUN.stage}/${RUNS.RUN.STAGES}`], ['Money', `<b class="money">$${RUN.money}</b>`], ['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
-	if (S) { const sc = E.score(S, 0); stats.push(['Turn', S.turn], ['Score', `<b class="${sc > 0 ? 'good' : sc < 0 ? 'bad' : ''}">${sc > 0 ? '+' : ''}${sc}</b>`]); }
+	if (isG()) gStats(stats);
+	else {
+		if (RUN && !practice) stats.push(['Stage', `${RUN.stage}/${RUNS.RUN.STAGES}`], ['Money', `<b class="money">$${RUN.money}</b>`], ['Stars', `<b class="money">★ ${Stars.stars()}</b>`, 'opt']);
+		if (S) { const sc = E.score(S, 0); stats.push(['Turn', S.turn], ['Score', `<b class="${sc > 0 ? 'good' : sc < 0 ? 'bad' : ''}">${sc > 0 ? '+' : ''}${sc}</b>`]); }
+	}
 	stats.push(['Opponent', LEVELS[RUN && !practice ? RUN.level : LEVEL].name, 'opt']);
 	$('gc-stats').innerHTML = stats.map(([k, v, opt]) => `<div class="gc-stat${opt ? ' opt' : ''}">${k} <b>${v}</b></div>`).join('');   // (opt: left out where room is short)
 	// the left button: Resign in a match; Sell what is chosen in the shop
 	const lb = $('gc-resign');
-	if (RUN && !practice && RUN.phase === 'shop' && picked) { const royal = picked.what === 'piece' && PIECES[RUN.roster[picked.i].type].royal; lb.textContent = royal ? 'Kings can not be sold' : `Sell $${RUNS.sellValue(RUN, picked.what, picked.i)}`; lb.className = 'bal-btn bal-orange'; lb.disabled = royal; lb.hidden = false; }
+	if (isG() && RUN.phase === 'shop' && picked) { lb.textContent = `Sell $${picked.what === 'piece' ? GR.sellPiece(RUN.roster[picked.i]) : GR.sellGambit(RUN.gambits[picked.i])}`; lb.className = 'bal-btn bal-orange'; lb.disabled = false; lb.hidden = false; }
+	else if (RUN && !practice && RUN.phase === 'shop' && picked) { const royal = picked.what === 'piece' && PIECES[RUN.roster[picked.i].type].royal; lb.textContent = royal ? 'Kings can not be sold' : `Sell $${RUNS.sellValue(RUN, picked.what, picked.i)}`; lb.className = 'bal-btn bal-orange'; lb.disabled = royal; lb.hidden = false; }
 	else { lb.textContent = 'Resign'; lb.className = 'bal-btn bal-red'; lb.disabled = false; lb.hidden = !S || !!S.result; }
-	$('gc-hint').textContent = S ? 'Tap a piece, then where it goes. Tap a coin, then a piece, to use it. Keys: arrows aim, Z plays, X lets go, Q / E jump between your pieces, C picks a coin.' : 'Arrows or the d-pad move between buttons; Z / A presses; X / B lets go.';
+	waitButton();
+	$('gc-hint').textContent = S && isG() ? 'Tap a piece, then where it goes. Tap a Stock piece, then a square of your first two rows, to land it. Keys: arrows aim, Z plays, X lets go, Q / E jump between your pieces, C picks a Stock piece, V waits.' : S ? 'Tap a piece, then where it goes. Tap a coin, then a piece, to use it. Keys: arrows aim, Z plays, X lets go, Q / E jump between your pieces, C picks a coin.' : 'Arrows or the d-pad move between buttons; Z / A presses; X / B lets go.';
 }
 function runInfoHTML() {
-	if (!RUN) return '';
+	if (picking || !RUN) return '<h3>Geek Chess</h3><p class="gc-note">A chess roguelike. Choose a ruleset: each is its own run, with its own shop and bosses.</p>';
+	if (isG()) return gRunInfo();
 	if (RUN.phase === 'shop') return '<h3>Shop</h3><p class="gc-note">Buy, sell, or move your pieces on the setup board. Tap a badge, a coin or a piece, then Sell.</p>';
 	if (RUN.phase === 'select') return `<h3>Stage ${RUN.stage}</h3><p class="gc-note">${RUN.round === 3 ? 'The boss: its badge changes the rules.' : 'Choose your opponent. A harder one pays more; skipping gives a pack, but no reward and no shop.'}</p>`;
 	if (RUN.phase === 'pack') return '<h3>A pack</h3><p class="gc-note">Take one of three things, or nothing.</p>';
@@ -392,8 +688,9 @@ function cardHTML(p) {
 	const mv = new Set(dia.moves.map(key)), cp = new Set(dia.captures.map(key));
 	let cells = '';
 	for (let y = 2; y >= -2; y--) for (let x = -2; x <= 2; x++) { const k = key([x, y]), c = !x && !y ? 'me' : mv.has(k) && cp.has(k) ? 'both' : mv.has(k) ? 'mv' : cp.has(k) ? 'cp' : ''; cells += `<i class="${c}"></i>`; }
-	const MOD = { golden: 'Golden: worth 1 gold if still on the board when you win.', mercenary: 'Mercenary: costs 1 gold of the reward if still on the board when you win.', unstable: 'Unstable: a 1 in 3 chance to break after taking.', rainbow: 'Rainbow: taken, it leaves a lesser piece behind.' };
-	const rules = [D.royal && 'If it is taken, or checkmated, you lose.', D.shoots && 'Takes without moving: it stays on its square.', D.becomesVictim && 'Becomes the piece it takes.', D.promotes && 'Promotes on the far row.', D.pawnlike && 'Two squares on its first move.', D.castles && 'Can castle.', p.status.frozen && 'Frozen: it can not move or take.', ...Object.keys(p.mods || {}).map((m) => MOD[m])].filter(Boolean);
+	const MOD = { phantom: 'Ghost: it fades after the game, and sells for nothing.', elite: 'Elite: it can only be taken last.', stasis: `Frozen in time: it can not be taken until you have waited ${p.mods.stasis} more time${p.mods.stasis === 1 ? '' : 's'}.`, promoted: 'Promoted: a pawn again after the game.',
+		golden: isG() ? 'Golden: $2 at the end of a game you win, then plain again.' : 'Golden: worth 1 gold if still on the board when you win.', mercenary: 'Mercenary: costs 1 gold of the reward if still on the board when you win.', unstable: 'Unstable: a 1 in 3 chance to break after taking.', rainbow: 'Rainbow: taken, it leaves a lesser piece behind.' };
+	const rules = [D.royal && 'If it is taken, or checkmated, you lose.', D.shoots && 'Takes without moving: it stays on its square.', D.becomesVictim && 'Becomes the piece it takes.', D.promotes && 'Promotes on the far row.', D.pawnlike && 'Two squares on its first move.', D.castles && 'Can castle.', p.status.frozen && (isG() ? 'Snared: it can not move this turn.' : 'Frozen: it can not move or take.'), p.status.shield && 'Shielded: it can not be taken.', p.status.blessed && 'Haloed: taken now, it comes back to its Stock.', ...Object.keys(p.mods || {}).map((m) => MOD[m])].filter(Boolean);
 	return `<div class="gc-card" data-card="${p.type}"><h4>${D.name}${p.side === 1 ? ' <small>(theirs)</small>' : ''}</h4><div class="grid">${cells}</div>${rules.map((r) => `<p>${r}</p>`).join('')}<p>Value <span class="value">${D.value}</span></p></div>`;
 }
 
@@ -401,6 +698,7 @@ function cardHTML(p) {
 $('gc-board').addEventListener('pointerdown', (e) => { showCursor = false; const sq = view.squareAt(e.clientX, e.clientY); if (sq >= 0) cursor = sq; boardTap(sq); });
 $('gc-board').addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const sq = view.squareAt(e.clientX, e.clientY); if (sq !== hover) { hover = sq; panels(); } });
 $('gc-board').addEventListener('pointerleave', () => { hover = -1; panels(); });
+$('gc-wait').addEventListener('click', () => { if (canWait()) { sfx.press(); play({ k: 'wait' }); } });
 $('gc-resign').addEventListener('click', () => {
 	if (RUN && !practice && RUN.phase === 'shop' && picked) { sfx.coin(); const p = picked; picked = null; runAct({ k: 'sell', what: p.what, i: p.i }); return; }
 	if (!S || S.result) return;
@@ -417,7 +715,7 @@ function navigable() {
 	return [...(modal || document).querySelectorAll('[data-nav]')].filter((b) => !b.disabled && !b.hidden && b.offsetParent !== null && !b.closest('[hidden]'));
 }
 function setFocus(el) { if (focusEl) focusEl.classList.remove('focus'); focusEl = el; if (el) { el.classList.add('focus'); if (el.onmouseenter) el.onmouseenter(); } }
-function focusFirst() { const list = navigable(); setFocus(list.find((b) => b.dataset.pick || b.dataset.next !== undefined || b.dataset.take !== undefined || b.id === 'gc-win-go' || b.id === 'gc-again') || list[0] || null); }
+function focusFirst() { const list = navigable(); setFocus(list.find((b) => b.dataset.pick || b.dataset.pickRuleset || b.dataset.go !== undefined || b.dataset.next !== undefined || b.dataset.take !== undefined || b.id === 'gc-win-go' || b.id === 'gc-again') || list[0] || null); }
 function moveFocus(dx, dy) {
 	const list = navigable(); if (!list.length) return;
 	if (!focusEl || !list.includes(focusEl)) { setFocus(list[0]); return; }
@@ -462,6 +760,8 @@ window.__geekchessInput = startInput({
 			else if (action === 'confirm') boardTap(cursor);
 			else if (action === 'cancel') { if (sel >= 0 || coinSel >= 0) sfx.back(); sel = -1; coinSel = -1; slots(); }
 			else if (action === 'prev') cycle(-1); else if (action === 'next') cycle(1);
+			else if (action === 'secondary' && isG()) { const n = S.reserve[0].length; if (n && S.side === 0 && !busy) { let i = stockSel; do { i = i + 1 < n ? i + 1 : -1; } while (i >= 0 && !dropsOf(i).length); stockSel = i; sel = -1; slots(); sfx.select(); } }   // (C: the next Stock piece that can land, then none)
+			else if (action === 'context' && isG()) { if (canWait()) { sfx.press(); play({ k: 'wait' }); } }   // (V: wait)
 			else if (action === 'secondary') { const c = S.coins[0]; if (c.length && S.side === 0 && !busy) { coinSel = coinSel + 1 < c.length ? coinSel + 1 : -1; sel = -1; slots(); sfx.select(); } }   // (C / the top button: the next coin, then none)
 			else return false;
 			panels(); return true;
@@ -479,7 +779,7 @@ function frame(now) {
 	if (S && !$('gc-board').hidden) {
 		if (moving) moving.t = Math.min(1, (now - moving.t0) / 160);
 		flashes = flashes.filter((f) => now - f.t0 < 420);
-		const targets = coinSel >= 0 ? legal.filter((a) => a.k === 'use' && a.slot === coinSel).map((a) => ({ to: a.target, cap: 1, capSq: a.target })) : sel >= 0 && S.board[sel] ? targetsOf(S.board[sel]) : [];
+		const targets = stockSel >= 0 ? dropsOf(stockSel).map((a) => ({ to: a.to })) : coinSel >= 0 ? legal.filter((a) => a.k === 'use' && a.slot === coinSel).map((a) => ({ to: a.target, cap: 1, capSq: a.target })) : sel >= 0 && S.board[sel] ? targetsOf(S.board[sel]) : [];
 		view.draw(S, { sel, targets, cursor, showCursor, last, theme: RUN && !practice ? (RUN.stage - 1) % 4 : 0, hide: moving && moving.id, moving: moving && { ...moving }, flash: flashes.map((f) => ({ sq: f.sq, t: (now - f.t0) / 420 })) });
 	}
 	requestAnimationFrame(frame);
@@ -494,8 +794,8 @@ function watchShow() {
 	const note = $('gc-select');
 	if (!S && RUN) {
 		note.hidden = false;
-		const what = { select: 'Choosing the next round', shop: 'In the shop', pack: 'Opening a pack', won: 'Won the run!', lost: 'The run is over' }[RUN.phase] || '';
-		note.innerHTML = `<div class="gc-round watch" data-watch="${RUN.phase}"><h3>${what}</h3><p>Stage ${RUN.stage} of ${RUNS.RUN.STAGES} · ${RUN.won} matches won · <b class="money">$${RUN.money}</b></p></div>`;
+		const what = { select: 'Choosing the next round', formation: 'Setting up', shop: 'In the shop', pack: 'Opening a pack', token: 'Opening a token', tile: 'Placing a square', won: 'Won the run!', lost: 'The run is over' }[RUN.phase] || '';
+		note.innerHTML = `<div class="gc-round watch" data-watch="${RUN.phase}"><h3>${what}</h3><p>Stage ${RUN.stage} of ${RUNS.RUN.STAGES}${RUN.mode === 'gambit' ? ' · game ' + RUN.game : ''} · ${RUN.won} ${RUN.mode === 'gambit' ? 'games' : 'matches'} won · <b class="money">$${RUN.money}</b></p></div>`;
 	} else if (!RUN) { note.hidden = false; note.innerHTML = `<div class="gc-round watch"><h3>${MODE === 'spectate' ? 'Waiting for ' + SPECTATE + '…' : 'This replay will not play'}</h3></div>`; }
 	setupBoard(); slots(); panels();
 	$('gc-resign').hidden = true;
@@ -519,7 +819,7 @@ function startSpectating() {
 const RP = { k: 0, total: 0, tokens: [], timer: 0, playing: false };
 function startReplay() {
 	const [lv, body] = REPLAY.record.split('|');
-	RP.tokens = body ? body.split('.') : []; RP.total = RP.tokens.length; RP.level = Number(lv);
+	RP.tokens = body ? body.split('.') : []; RP.total = RP.tokens.length; RP.level = Number(lv[0]); RP.mode = lv[1] === 'g' ? 'gambit' : 'passant';
 	try { RUNS.replayRecord(REPLAY.seed, REPLAY.record); } catch { RUN = null; S = null; watchShow(); return; }
 	replayTo(clipStart(RP.total) || 0);
 }
@@ -528,7 +828,7 @@ function replayTo(k) {
 	k = Math.max(0, Math.min(RP.total, k | 0));
 	let r;
 	if (RP.run && k === RP.k + 1) r = RUNS.runAct(RP.run, RUNS.decodeToken(RP.run, RP.tokens[RP.k]));
-	else { r = RUNS.newRun({ seed: REPLAY.seed, level: RP.level }); for (let i = 0; i < k; i++) r = RUNS.runAct(r, RUNS.decodeToken(r, RP.tokens[i])); }
+	else { r = RUNS.newRun({ seed: REPLAY.seed, level: RP.level, mode: RP.mode }); for (let i = 0; i < k; i++) r = RUNS.runAct(r, RUNS.decodeToken(r, RP.tokens[i])); }
 	RP.run = r; RP.k = k; RUN = r; S = r.match;
 	watchShow();
 }
@@ -558,11 +858,14 @@ function startPractice(setup, seed = 1) {
 if (MODE === 'spectate') startSpectating();
 else if (MODE === 'replay') startReplay();
 else if (params.get('practice') === '1') startPractice(firstMatch(), Number(params.get('seed')) || 1);   // (?practice=1: a lone match, the board at once)
-else if (params.get('new') === '1' || !resume()) newRun(params.get('seed') ? Number(params.get('seed')) : undefined); else { enter(); if (RUN && (RUN.phase === 'won' || RUN.phase === 'lost')) runEnded(); else startBroadcast(); }   // (?seed= : a practice run on that seed)
+else if (params.get('new') === '1') newRun(params.get('seed') ? Number(params.get('seed')) : undefined, RULESET);
+else if (!resume()) { picking = true; enter(); }   // (a first visit: choose a ruleset)
+else { enter(); if (RUN && (RUN.phase === 'won' || RUN.phase === 'lost')) runEnded(); else startBroadcast(); }   // (?seed= : a practice run on that seed)
 if (net.isLoggedIn()) Stars.sync((a, b) => net.call(a, b)).then(() => panels()).catch(() => {});
 requestAnimationFrame(frame);
 const hook = window.__geekchess = {
-	get ready() { return !!RUN || practice || MODE !== 'normal'; },
+	get ready() { return !!RUN || practice || picking || MODE !== 'normal'; },
+	gsel: () => gsel, stockSel: () => stockSel, picking: () => picking,
 	mode: MODE, spectateStatus: '', spectateReplay: null, replayAt: () => RP.k, replayTotal: () => RP.total, replayTo: (k) => replayTo(k),   // (a signed-in run waits for its seed from the server)
 	workerAnswered: 0, level: LEVEL, pay: () => pay, wallet: () => Stars.stars(), record: () => RUNS.encode(RUN),
 	run: () => RUN, state: () => S, legal: () => legal, sel: () => sel, cursor: () => cursor, busy: () => busy,
