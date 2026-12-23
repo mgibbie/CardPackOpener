@@ -18,7 +18,8 @@ import { PIECES } from './content/pieces.js';
 import { ITEMS, SHOP_BADGES, RARITY, priceOf } from './content/items.js';
 import { COINS } from './content/coins.js';
 import { BOSSES } from './content/bosses.js';
-import { streams } from '../../site/plat/rng.js';
+import { streams, hashStr } from '../../site/plat/rng.js';
+import { choose } from './ai.js';
 
 export const RUN_REV = 1;
 export const RUN = Object.freeze({
@@ -29,13 +30,16 @@ export const RUN = Object.freeze({
 	SHOP_LEVEL: [[90, 8, 2, 0, 0], [70, 20, 8, 2, 0], [50, 30, 15, 5, 0], [40, 30, 20, 8, 2], [30, 30, 20, 10, 10]],
 	POOLS: [['P', 'N', 'B'], ['R', 'squire', 'camel', 'archer'], ['mitre', 'archer'], ['Q', 'archbishop'], ['amazon', 'chancellor']],
 	PACK: 3,
+	// the stars a run pays when it ends, won or lost (the owner, 2026-12-23): 2 a match won, 5 more a boss beaten, 25 for the run
+	STARS: { MATCH: 2, BOSS: 5, WIN: 25 },
 });
 const START = [['K', 4, 0], ['B', 2, 0], ['N', 6, 0], ...[1, 2, 3, 4, 5, 6].map((x) => ['P', x, 1])];
 
 // ---------------------------------------------------------------- the run
-export function newRun({ seed = 1 } = {}) {
+/** A new run. seed: a number, or a string (the server's signed seed for a run that pays: it is hashed to the run's number). */
+export function newRun({ seed = 1, level = 1 } = {}) {
 	const run = {
-		rev: RUN_REV, seed: seed >>> 0, stage: 1, round: 1, phase: 'select', money: RUN.START_MONEY,
+		rev: RUN_REV, seed: typeof seed === 'string' ? hashStr(seed) : seed >>> 0, seedStr: String(seed), level, bosses: 0, stage: 1, round: 1, phase: 'select', money: RUN.START_MONEY,
 		roster: START.map(([type, x, y]) => ({ type, x, y, mods: {} })), badges: [], coins: [],
 		offers: null, kind: null, boss: null, match: null, shop: null, pack: null, sold: 0, rerolls: 0, won: 0, log: [], last: null,
 	};
@@ -148,6 +152,7 @@ function settle(run) {
 	run.money += total;
 	for (const t of m.vars[0].recruits || []) gain(run, { what: 'piece', type: t });
 	run.won++;
+	if (isBoss(run)) run.bosses++;
 	run.last = { won: true, why: m.result.why, lines, total };
 	run.match = null;
 	if (isBoss(run) && run.stage >= RUN.STAGES) { run.phase = 'won'; return; }
@@ -214,9 +219,55 @@ function arrange(run, from, to) {
 	return run;
 }
 
+/** The stars a run pays when it ends (won or lost). */
+export const starsFor = (run) => run.won * RUN.STARS.MATCH + run.bosses * RUN.STARS.BOSS + (run.phase === 'won' ? RUN.STARS.WIN : 0);
+/** The opponent's seed for its next move in this run's match (the page and the server's check use the same). */
+export const aiSeed = (run) => (run.seed + run.match.ply * 7919) >>> 0;
+
+// ---------------------------------------------------------------- the RECORD: a run as a short string, for the server
+// "<level>|<token>.<token>..." where a token is m<i> (the i-th of the match's legal actions, base 36), r<i> (the i-th of
+// runActions), a<x><y><x><y> (arrange) or s (resign). The rules make the lists the same everywhere, so the indices replay.
+export function encode(run) {
+	let r = newRun({ seed: run.seedStr, level: run.level });
+	const out = [];
+	for (const a of run.log) {
+		if (a.k === 'move') { const list = E.actions(r.match), key = E.actKey(a.a), i = list.findIndex((x) => E.actKey(x) === key); if (i < 0) throw new Error('a move that is not legal'); out.push('m' + i.toString(36)); }
+		else if (a.k === 'arrange') out.push('a' + a.from.join('') + a.to.join(''));
+		else if (a.k === 'resign') out.push('s');
+		else { const i = runActions(r).findIndex((x) => x.k === a.k && x.kind === a.kind && x.i === a.i && x.what === a.what); out.push('r' + i.toString(36)); }
+		r = runAct(r, a);
+	}
+	return r.level + '|' + out.join('.');
+}
+export const RECORD_RE = /^[0-3]\|([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01])?(\.([mrs][0-9a-z]{0,3}|a[0-7][01][0-7][01]))*$/;
+/** The run a record plays to (a throw if it does not). each(run, action): called before each action (the server's check). */
+export function replayRecord(seed, acts, each = null) {
+	if (!RECORD_RE.test(acts)) throw new Error('not a record');
+	const [lv, body] = acts.split('|');
+	let run = newRun({ seed, level: Number(lv) });
+	for (const t of body ? body.split('.') : []) {
+		let a;
+		if (t[0] === 'm') { const list = E.actions(run.match || {}), i = parseInt(t.slice(1), 36); if (!run.match || !list[i]) throw new Error('no such move'); a = { k: 'move', a: list[i] }; }
+		else if (t[0] === 'a') a = { k: 'arrange', from: [+t[1], +t[2]], to: [+t[3], +t[4]] };
+		else if (t === 's') a = { k: 'resign' };
+		else { const list = runActions(run), i = parseInt(t.slice(1), 36); if (!list[i]) throw new Error('no such action'); a = list[i]; }
+		if (each) each(run, a);
+		run = runAct(run, a);
+	}
+	return run;
+}
+/** The record's opponent moves: [{ n, run, a }] (n: its place among them), for the server to check some by thinking again. */
+export function enemyMoves(seed, acts) {
+	const out = [];
+	replayRecord(seed, acts, (run, a) => { if (a.k === 'move' && run.match.side === 1) out.push({ n: out.length, run, a: a.a }); });
+	return out;
+}
+/** Would the opponent, at the record's level and seed, have made this move? */
+export function aiAgrees(run, a) { const b = choose(run.match, { level: run.level, seed: aiSeed(run) }); return !!b && E.actKey(b) === E.actKey(a); }
+
 /** The run after its whole log (resume, replays). */
-export function replayRun({ seed, log }) {
-	let run = newRun({ seed });
+export function replayRun({ seed, log, level = 1 }) {
+	let run = newRun({ seed, level });
 	for (const a of log) run = runAct(run, a);
 	return run;
 }

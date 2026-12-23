@@ -40,6 +40,7 @@ import * as Loaded from '../loaded/js/engine.js';
 import * as Deepvein from '../deepvein/js/engine.js';
 import * as Bubblebop from '../bubblebop/js/solo.js';   // (Bubblebop: a Micatro run on a board; its rules replay a run from its record)
 import * as ShadowCircuit from '../shadowcircuit/js/engine.js';
+import * as GeekRun from '../geekchess/js/run.js';
 
 export const STAR_DEVICE = 'games0';   // (the wallet's counter for stars the server paid for games: site/stars.js)
 export const RUN_DAYS = 30, RUNS_MAX = 4000, PAY_MAX = 1000;
@@ -456,7 +457,30 @@ const b333psEarn = async ({ body, store, username, now, sign }) => {
 	const stars = Math.max(0, Math.min(said, B333PS.FLOOR + Math.floor(Math.max(0, age) / 60_000) * B333PS.PER_MIN, B333PS.DAY_MAX - had));
 	return { run: 'run:' + seed, stars, change: (row) => { row.day = { ...(row.day || {}), b333ps: { d: today, n: dayOf(row, 'b333ps', today) + stars } }; } };
 };
-const GAMES = Object.freeze({ b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, pokespire: pokespireEarn, tactica: tacticaEarn });
+// GEEK CHESS (verified, the owner 2026-12-23: "spot-check + cap"). A run is its seed and its record (geekchess/js/run.js:
+// every action as its place in the legal list of the moment), so the server plays the whole run again. The record holds the
+// opponent's moves too, and a forged opponent (one that played badly on purpose) would replay just as well: so the server
+// also thinks again for GEEK.CHECKS of them, picked at random, at the record's level and seed; one that differs and the run
+// pays nothing. And like Descent, a run pays no more than its time allows (GEEK.FLOOR + GEEK.PER_MIN a minute).
+export const GEEK = Object.freeze({ CHECKS: 10, FLOOR: 5, PER_MIN: 6, MAX: 12000 });
+const pick = (n, k, rnd) => { const all = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } return all.slice(0, k); };
+const geekchessEarn = async ({ body, username, now, sign, random }) => {
+	const no = (error, status = 400) => ({ error, status });
+	const seed = String((body && body.seed) || ''), acts = String((body && body.acts) || '');
+	if (acts.length > GEEK.MAX || !GeekRun.RECORD_RE.test(acts)) return no('that is not a record of that game');
+	const age = sign ? seedAge(sign, username, 'geekchess', seed, now) : null;
+	if (age === null) return no('that run was not begun with the server: it is practice, and pays no stars', 403);
+	if (age < -5 * 60_000 || age > RUN_DAYS * DAY) return no(`a run is paid within ${RUN_DAYS} days of its start`);
+	let run = null, foes = null;
+	try { foes = GeekRun.enemyMoves(seed, acts); run = GeekRun.replayRecord(seed, acts); } catch (e) { run = null; }
+	if (!run) return no('that record does not play');
+	if (run.phase !== 'won' && run.phase !== 'lost') return no('that run has not ended');
+	const rnd = random || Math.random;
+	for (const i of pick(foes.length, GEEK.CHECKS, rnd)) if (!GeekRun.aiAgrees(foes[i].run, foes[i].a)) return no('the opponent in that record did not play as it would', 403);
+	const stars = Math.max(0, Math.min(GeekRun.starsFor(run), GEEK.FLOOR + Math.floor(Math.max(0, age) / 60_000) * GEEK.PER_MIN));
+	return { run: 'run:' + seed, stars };
+};
+const GAMES = Object.freeze({ geekchess: geekchessEarn, b333ps: b333psEarn, pocket: pocketEarn, rpets: rpetsEarn, ...Object.fromEntries(Object.keys(SOLO_RUNS).map((g) => [g, soloEarn(g)])), descent: descentEarn, pears: pearsEarn, pokespire: pokespireEarn, tactica: tacticaEarn });
 export const paidHere = (game) => Object.prototype.hasOwnProperty.call(GAMES, game);
 
 export async function handleStarpay(ctx) {
@@ -468,7 +492,7 @@ export async function handleStarpay(ctx) {
 	}
 	if (action === 'stars-seed') {   // (a run that pays is begun here: the solo runs above)
 		const g = String((body && body.game) || '');
-		if ((!SOLO_RUNS[g] && g !== 'descent' && g !== 'pears' && g !== 'pokespire' && g !== 'tactica' && g !== 'b333ps' && g !== 'rpets') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
+		if ((!SOLO_RUNS[g] && g !== 'geekchess' && g !== 'descent' && g !== 'pears' && g !== 'pokespire' && g !== 'tactica' && g !== 'b333ps' && g !== 'rpets') || !ctx.sign) return json({ error: 'that game takes no seed from the server' }, 400);
 		return json({ seed: seedFor(ctx.sign, username, g, now) });
 	}
 	if (action !== 'stars-earn') return json({ error: 'unknown action' }, 400);

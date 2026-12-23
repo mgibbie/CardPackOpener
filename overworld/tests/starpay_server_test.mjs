@@ -579,6 +579,36 @@ try {
 		const bad = [await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: 151 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: -2 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paydee'), stars: 2.5 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: (Date.now() - 3600_000).toString(36) + '-0123456789ab', stars: 60 }, tok.paydee), await api('stars-earn', { game: 'descent', seed: await tick('paybob'), stars: 3 }, tok.paydee), await api('stars-seed', { game: 'descent' })];
 		A(bad.slice(0, 3).every((r) => r.status === 400) && bad[3].status === 403 && bad[4].status === 403 && bad[5].status === 401 && paidOut('paydee') === d0 + 3 + DESCENT.FLOOR, '151, a minus, a fraction: not results; a ticket made up to look an hour old and another account\'s ticket: practice; a guest gets no ticket. None is paid', bad.map((r) => r.status));
 	}
+	// ---------------- GEEK CHESS (verified, the owner 2026-12-23: the record replayed, the opponent spot-checked, a time cap)
+	{
+		const GR = await import(pathToFileURL(path.join(ROOT, 'geekchess/js/run.js')).href), GE = await import(pathToFileURL(path.join(ROOT, 'geekchess/js/engine.js')).href), GAI = await import(pathToFileURL(path.join(ROOT, 'geekchess/js/ai.js')).href);
+		/** A run played here: you (the AI, strong) win `wins` matches, then resign. foe(run): the opponent's move (honest: its own AI). */
+		const playGeek = (seed, wins, foe = (run) => GAI.choose(run.match, { level: run.level, seed: GR.aiSeed(run) })) => {
+			let r = GR.newRun({ seed, level: 0 });
+			for (let n = 0; n < 4000 && r.phase !== 'lost' && r.phase !== 'won'; n++) {
+				if (r.phase === 'match') {
+					if (r.won >= wins && r.match.side === 0) { r = GR.runAct(r, { k: 'resign' }); continue; }
+					r = GR.runAct(r, { k: 'move', a: r.match.side === 0 ? GAI.choose(r.match, { level: 2, seed: n + 1 }) : foe(r) });
+				} else { const acts = GR.runActions(r); r = GR.runAct(r, acts.find((x) => x.k === 'pick' && x.kind === 'standard') || acts.find((x) => x.k === 'pick') || acts.find((x) => x.k === 'next') || acts.find((x) => x.k === 'pack')); }
+			}
+			return { run: r, acts: GR.encode(r) };
+		};
+		const earn = (seed, acts) => api('stars-earn', { game: 'geekchess', seed, acts }, tok.paydee);
+		const fresh = async () => { await new Promise((res) => setTimeout(res, 4)); return (await api('stars-seed', { game: 'geekchess' }, tok.paydee)).seed; };
+		const old = (min) => seedFor(devSign, 'paydee', 'geekchess', Date.now() - min * 60_000);
+		const g0 = paidOut('paydee'), s1 = old(30), one = playGeek(s1, 1);
+		const e1 = await earn(s1, one.acts), e2 = await earn(s1, one.acts);
+		A(/^[0-9a-z]{7,10}-[0-9a-f]{12}$/.test(await fresh()) && one.run.phase === 'lost' && GR.starsFor(one.run) === 2 && e1.status === 200 && e1.paid === 2 && e2.paid === 0 && e2.already && paidOut('paydee') === g0 + 2, 'Geek Chess: a run begun with the server\'s seed, one match won then lost: its record replayed and paid 2 stars, once', [e1, e2]);
+		const s3 = await fresh(), three = playGeek(s3, 3), e3 = await earn(s3, three.acts);
+		A(GR.starsFor(three.run) === 3 * 2 + 5 && e3.paid === 5, `three matches won, the third stage 1's boss (11 stars), on a seed seconds old: paid ${e3.paid}, what so short a run can have earned (5 + 6 a minute)`, e3);
+		// a forged opponent: its every move swapped for its last legal one
+		const s4 = old(40), forged = playGeek(s4, 1, (run) => { const legal = GE.actions(run.match); return legal[legal.length - 1]; });
+		const e4 = await earn(s4, forged.acts);
+		A(e4.status === 403 && /opponent/.test(e4.error || '') && paidOut('paydee') === g0 + 2 + 5, 'a record whose opponent was made to play otherwise than it would (spot-checked by the server thinking again): paid nothing', e4);
+		const s5 = old(20), part = playGeek(s5, 1), unended = part.acts.split('.').slice(0, -1).join('.');
+		const bad = [await earn(s5, unended), await earn(s5, 'zz'), await earn(s5, part.acts + '.m9z'), await earn('typed-seed', part.acts), await earn(old(60 * 24 * (RUN_DAYS + 2)), part.acts)];
+		A(bad[0].status === 400 && /ended/.test(bad[0].error) && bad[1].status === 400 && bad[2].status === 400 && bad[3].status === 403 && bad[4].status === 400 && paidOut('paydee') === g0 + 7, 'a run that has not ended, a junk record, a move that is not legal, a seed made up, a run begun too long ago: none pays', bad.map((b) => b.status));
+	}
 } catch (e) { fail++; console.log('FAIL: threw ' + (e && e.stack || e)); }
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
