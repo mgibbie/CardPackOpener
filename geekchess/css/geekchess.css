@@ -1,0 +1,74 @@
+/* geekchess/css/geekchess.css — Passant's frame in the site's Balatro kit (Plans/GEEK_CHESS_PLAN.md section 2): one dark
+   three-column layout. Left: the round's plate, its victory conditions (or the piece you point at), the stats. Centre:
+   the board and whose turn it is. Right: badge and coin slots. On a phone held upright the columns fold under the board. */
+/* (the site's rule for a canvas redrawn every frame: the page behind it is the kit's flat --bal-bg, no fixed gradient; the
+   Passant charcoal is the frame's own flat colour) */
+html body.bal-page.gc { margin: 0; height: 100%; overflow: hidden; background: var(--bal-bg); }
+#gc { position: fixed; inset: 0; padding-top: calc(var(--mp-topbar-h, 40px) + 12px) !important; background: #16171b; display: grid; grid-template-columns: minmax(200px, 270px) 1fr minmax(170px, 220px); gap: 14px; padding: 12px 14px 14px; box-sizing: border-box; }
+#gc aside { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.gc-box { background: #1f2024; border: 2px solid #2c2e34; border-radius: 10px; padding: 10px 12px; box-shadow: 0 4px 0 #0d0e10; }
+.gc-box h3 { margin: 0 0 8px; font-size: 18px; font-weight: normal; display: flex; justify-content: space-between; color: #e8e8ec; }
+.gc-box h3 span { color: var(--bal-text-muted, #8c9a9e); }
+.gc-plate { background: #ab5701; border-radius: 10px; padding: 10px 12px; font-size: 28px; text-align: center; box-shadow: 0 4px 0 #6e3800; letter-spacing: 1px; }
+.gc-plate.boss { background: #9b2f22; }
+#gc-info { flex: 1; min-height: 120px; overflow: auto; }
+.gc-goal { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 17px; color: #d8d8de; }
+.gc-goal .dot { width: 14px; height: 14px; border-radius: 50%; background: #3a3c44; border: 2px solid #55585f; flex: none; }
+.gc-goal.done .dot { background: #5efd65; border-color: #2e9a36; }
+.gc-goal .prog { margin-left: auto; color: #fbfe7d; }
+.gc-card h4 { margin: 0 0 6px; font-size: 22px; font-weight: normal; }
+.gc-card .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; width: 150px; margin: 6px 0 8px; }
+.gc-card .grid i { aspect-ratio: 1; border-radius: 4px; background: #2c2e34; }
+.gc-card .grid i.me { background: #2ec4e8; }
+.gc-card .grid i.mv { background: #fdd9fe; }
+.gc-card .grid i.cp { background: #ff6452; }
+.gc-card .grid i.both { background: linear-gradient(135deg, #fdd9fe 50%, #ff6452 50%); }
+.gc-card p { margin: 4px 0; font-size: 16px; color: #c9c9d0; }
+.gc-card .value { color: #fbfe7d; }
+.gc-stat { display: flex; justify-content: space-between; font-size: 17px; margin: 3px 0; color: #d8d8de; }
+.gc-stat b { font-weight: normal; color: #fff; }
+.gc-stat b.good { color: #5efd65; } .gc-stat b.bad { color: #ff6452; } .gc-stat b.money { color: #fbfe7d; }
+#gc-resign { align-self: stretch; }
+#gc-centre { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; }
+#gc-banner { font-size: 26px; padding: 4px 22px; border-radius: 8px; margin-bottom: 6px; background: #2e9a36; box-shadow: 0 3px 0 #1d6a24; transition: background 0.2s; }
+#gc-banner.foe { background: #c0453d; box-shadow: 0 3px 0 #7d2a24; }
+#gc-banner.over { background: #5f7377; box-shadow: 0 3px 0 #435357; }
+#gc-board { flex: 1; width: 100%; min-height: 0; touch-action: none; cursor: pointer; }
+.gc-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.gc-slots i { aspect-ratio: 1; border-radius: 10px; background: #26282e; border: 2px dashed #3a3c44; }
+.gc-slots.round i { border-radius: 30%; }
+.gc-hint { font-size: 14px; color: #8c9a9e; margin: 0; line-height: 1.35; }
+.gc-modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); z-index: 20; }
+.gc-modal[hidden] { display: none; }
+.gc-modal .bal-panel { min-width: 260px; text-align: center; padding: 18px 22px; }
+#gc-promo-list { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#gc-promo-list .bal-btn.focus, #gc-end .bal-btn.focus { outline: 3px solid #fff; outline-offset: 2px; }
+#gc-end p { font-size: 18px; color: #d8d8de; }
+/* a phone held upright: the board on top, the panels under it, side by side */
+@media (max-aspect-ratio: 4/5) {
+	#gc { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+	#gc-centre { grid-column: 1 / span 2; grid-row: 1; }
+	#gc-left { grid-column: 1; grid-row: 2; gap: 6px; }
+	#gc-right { grid-column: 2; grid-row: 2; gap: 6px; }
+	.gc-plate { font-size: 20px; padding: 6px; }
+	#gc-info { min-height: 0; max-height: 170px; }
+	#gc-info h3 { display: none; }
+	.gc-box { padding: 6px 8px; }
+	.gc-goal, .gc-stat { font-size: 13px; margin: 4px 0; gap: 6px; }
+	.gc-goal .dot { width: 10px; height: 10px; }
+	.gc-goal .prog { white-space: nowrap; }
+	#gc-stats .gc-stat:nth-child(n+3) { display: none; }
+	.gc-hint { display: none; }
+	.gc-slots { gap: 6px; } .gc-slots i { aspect-ratio: auto; height: 34px; }
+	#gc-banner { font-size: 20px; }
+}
+/* a phone on its side: narrow side columns */
+@media (max-height: 480px) and (min-aspect-ratio: 4/5) {
+	#gc { grid-template-columns: minmax(150px, 200px) 1fr minmax(120px, 150px); gap: 8px; padding: 6px 8px; }
+	.gc-plate { font-size: 18px; padding: 4px; }
+	.gc-goal, .gc-stat { font-size: 13px; margin: 2px 0; }
+	.gc-box { padding: 5px 7px; } .gc-box h3 { font-size: 14px; margin-bottom: 4px; }
+	.gc-hint { display: none; }
+	#gc-banner { font-size: 16px; padding: 2px 12px; margin-bottom: 2px; }
+	.gc-slots i { aspect-ratio: auto; height: 28px; }
+}
