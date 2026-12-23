@@ -33,4 +33,5 @@ export const PIECES = Object.freeze({
 	// (the Gambonanza-like ruleset's own: no check there, so its King is an ordinary piece; its pawn steps one square only)
 	gp: { name: 'Pawn', betza: 'fmWfcF', value: 1, promotes: 1, shape: 'P', special: 1 },
 	gk: { name: 'King', betza: 'K', value: 3, shape: 'K', special: 1 },
+	gpn: { name: 'Leaping Pawn', betza: 'fmWfcFN', value: 3, promotes: 1, shape: 'P', special: 1 },   // (a pawn that may also move as a knight: Leapfrog)
 });

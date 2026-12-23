@@ -19,7 +19,7 @@ export const TERRAIN = Object.freeze({
 	} },
 	// ---- the Gambonanza-like ruleset's squares (they stay all run; Geek Chess's own names and words)
 	gilded: { name: 'Gilded Square', text: 'A piece of yours that moves here turns golden: $2 at the end of the game, then it is plain again.', onEnter: (c) => (mine(c) ? [{ k: 'mod', id: c.piece.id, mod: 'golden' }] : []) },
-	aegis: { name: 'Aegis Square', text: 'A piece of yours that moves here is shielded through their next turn: it can not be taken.', onEnter: (c) => (mine(c) ? [{ k: 'status', id: c.piece.id, s: 'shield', turns: 1 }] : []) },
+	aegis: { name: 'Aegis Square', text: 'A piece of yours that moves here is shielded through their next turn: it can not be taken.', onEnter: (c) => (mine(c) ? [{ k: 'status', id: c.piece.id, s: 'shield', turns: 1 + (c.state.vars[c.side].shieldPlus || 0) }] : []) },   // (shieldPlus: an item's extra turns)
 	halo: { name: 'Halo Square', text: 'A piece of yours that moves here wears a halo through their next turn: taken then, it comes back to your Stock.', onEnter: (c) => (mine(c) ? [{ k: 'status', id: c.piece.id, s: 'blessed', turns: 1 }] : []) },
 	snare: { name: 'Snare Square', text: 'One of their pieces that moves here is snared: it can not move on its next turn.', onEnter: (c) => (foe(c) ? [{ k: 'status', id: c.piece.id, s: 'frozen', turns: 1 }] : []) },
 	mirror: { name: 'Mirror Square', text: 'A piece of yours that moves here leaves a ghost copy of itself in your Stock. A ghost sells for nothing and fades after the game.', onEnter: (c) => (mine(c) ? [{ k: 'stock', side: c.side, type: c.piece.type, mods: { phantom: 1 } }] : []) },

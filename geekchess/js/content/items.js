@@ -11,6 +11,8 @@
 // RUN hooks (run.js) are on `run`: { roundEnd(run) -> gold, rerollStart: n, fullSale: true }.
 // rarity: common $3, uncommon $4, rare $5, epic $6 (Passant's prices; Geek Chess's own names and words, the owner 2026-12-22).
 // boss: a curse a boss holds (never in a shop): its hooks fire for the boss's side.
+import { GAMBITS } from './gambits.js';
+import { GBOSS_ITEMS } from './gbosses.js';
 export const RARITY = Object.freeze({ common: { price: 3, weight: 60 }, uncommon: { price: 4, weight: 25 }, rare: { price: 5, weight: 12 }, epic: { price: 6, weight: 3 } });
 export const ITEMS = Object.freeze({
 	momentum: {
@@ -40,7 +42,10 @@ export const ITEMS = Object.freeze({
 	dragon: { name: 'Dragon Throne', boss: 1, text: 'Their King is a Dragon King: it moves as a queen.' },
 	bloodline: { name: 'Bloodline', boss: 1, text: 'They have a Vampire: it moves two squares any way, and becomes the piece it takes.' },
 	stampede: { name: 'Stampede', boss: 1, text: 'They have a Buffalo: it leaps as a knight and as a camel.' },
+	// ---- the Gambonanza-like run's gambits (content/gambits.js) and bosses (content/gbosses.js)
+	...GAMBITS,
+	...GBOSS_ITEMS,
 });
 /** The badges a shop may offer (not the boss curses). */
-export const SHOP_BADGES = Object.freeze(Object.keys(ITEMS).filter((k) => !ITEMS[k].boss && ITEMS[k].rarity));
+export const SHOP_BADGES = Object.freeze(Object.keys(ITEMS).filter((k) => !ITEMS[k].boss && !ITEMS[k].gambit && ITEMS[k].rarity));
 export const priceOf = (k) => RARITY[ITEMS[k].rarity].price;

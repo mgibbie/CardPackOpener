@@ -119,6 +119,7 @@ function pieceMoves(s, p, out, opt = {}) {
 				x += dx; y += dy; n++;
 				if (!on(x, y)) break;
 				const sq = y * s.w + x;
+				if (s.holes[sq] && s.vars[p.side].hover && !(s.terrain[sq] && TERRAIN[s.terrain[sq].k].blocks)) { if (a.range && n >= a.range) break; continue; }   // (hover: over a hole, never onto one)
 				if (blocked(s, sq)) break;
 				const occ = sq === opt.target ? -1 : s.board[sq];
 				const at = (id) => (id === -1 ? { ...FOE, side: 1 - p.side } : s.pieces[id]);
@@ -256,6 +257,7 @@ function doAct(s, a, mode) {
 			if (a.castle) { const r = s.pieces[a.castle.id]; s.board[a.castle.from] = 0; s.board[a.castle.to] = r.id; r.sq = a.castle.to; r.moved = 1; }
 			if (a.promo) { s.events.push({ k: 'promote', id: p.id, from: p.type, to: a.promo }); p.type = a.promo; p.mods.promoted = 1; if (!probe) fire(s, 'promote', { side, piece: p }); }
 		} else if (p) p.moved = 1;
+		if (!probe && s.pieces[a.id]) fire(s, 'moved', { side, piece: s.pieces[a.id], from: a.from, to: a.stay ? a.from : a.to });
 		s.ep = a.double !== undefined ? { sq: a.double, victim: a.id } : null;
 		if (!probe && !a.stay && s.pieces[a.id] && s.terrain[a.to]) terrainEnter(s, a.to, s.pieces[a.id]);
 	} else if (a.k === 'drop') {
@@ -312,7 +314,8 @@ const rowSquares = (s, side, rows) => [...Array(s.w * s.h).keys()].filter((q) =>
 function roll(s, n) { const r = new Rng(0); r.state = s.rng; const v = r.int(n); s.rng = r.state; return v; }
 function terrainEnter(s, sq, piece) {
 	const T = TERRAIN[s.terrain[sq].k];
-	if (T.onEnter) applyEffects(s, T.onEnter({ state: s, sq, piece, side: piece.side }), 0);
+	fire(s, 'step', { side: piece.side, piece, sq, terrain: s.terrain[sq].k });
+	if (T.onEnter && s.pieces[piece.id]) applyEffects(s, T.onEnter({ state: s, sq, piece, side: piece.side }), 0);
 }
 /** The turn passes; then any turns the next side must skip, pass too. */
 function endTurn(s) {
@@ -363,7 +366,7 @@ function fire(s, context, ctx, depth = 0, only = null) {
 	list.forEach((slot, i) => {
 		if (only && slot.k !== only) return;
 		const def = ITEMS[slot.k];
-		if (!def || !def[context]) return;
+		if (!def || !def[context] || slot.vars.broken) return;   // (broken: it destroyed itself this match; the run takes it away)
 		const effects = def[context]({ ...ctx, state: s, slot: i, vars: slot.vars }) || [];
 		applyEffects(s, effects, depth, context, ctx);
 	});
@@ -376,7 +379,12 @@ function applyEffects(s, effects, depth, context, ctx) {
 		else if (e.k === 'var') s.vars[e.side][e.key] = (s.vars[e.side][e.key] || 0) + e.add;
 		else if (e.k === 'clear') delete s.terrain[e.sq];
 		else if (e.k === 'status') { const p = s.pieces[e.id]; if (p) { p.status[e.s] = Math.max(p.status[e.s] || 0, e.turns); if (p.side === s.side) (p.fresh = p.fresh || {})[e.s] = 1; } }
-		else if (e.k === 'spawn') { if (!s.board[e.sq] && !blocked(s, e.sq)) place(s, e.type, e.side, e.sq, 1); }
+		else if (e.k === 'spawn') { if (!s.board[e.sq] && !blocked(s, e.sq)) place(s, e.type, e.side, e.sq, 1, e.mods); }
+		else if (e.k === 'spawnNear') {   // a piece on a free square next to sq (orthogonally), picked from the match's stream; under the side's cap
+			if (onBoard(s, e.side) >= s.cap[e.side]) continue;
+			const x0 = e.sq % s.w, y0 = (e.sq - x0) / s.w, near = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x0 + dx, y0 + dy]).filter(([x, y]) => x >= 0 && y >= 0 && x < s.w && y < s.h).map(([x, y]) => y * s.w + x).filter((q) => !s.board[q] && !blocked(s, q));
+			if (near.length) place(s, e.type, e.side, near[roll(s, near.length)], 1, e.mods);
+		}
 		else if (e.k === 'transform') { const p = s.pieces[e.id]; if (p) p.type = e.type; }
 		else if (e.k === 'itemVar') { const slot = s.items[e.side][e.slot]; if ('set' in e) slot.vars[e.key] = e.set; else slot.vars[e.key] = (slot.vars[e.key] || 0) + e.add; }
 		else if (e.k === 'retrigger') { if (depth < MAX_RETRIGGER && context) fire(s, context, ctx, depth + 1, e.item); }
@@ -386,13 +394,14 @@ function applyEffects(s, effects, depth, context, ctx) {
 		else if (e.k === 'skip') s.skip[e.side] += e.n || 1;   // that side's next turn(s) pass without it acting
 		else if (e.k === 'stock') { if (s.reserve[e.side].length < s.stockMax[e.side]) { s.reserve[e.side].push(e.mods ? { type: e.type, mods: { ...e.mods } } : e.type); s.events.push({ k: 'stock', side: e.side, type: e.type }); } }   // a piece into a side's reserve, if it has room
 		else if (e.k === 'unstock') { const r = s.reserve[e.side]; if (r.length) { const t = r.splice(roll(s, r.length), 1)[0]; s.events.push({ k: 'unstock', side: e.side, type: resType(t) }); } }   // a random piece of a side's reserve is destroyed
+		else if (e.k === 'unstockType') { const r = s.reserve[e.side], i = r.findIndex((x) => resType(x) === e.type); if (i >= 0) r.splice(i, 1); }   // one piece of that type out of a side's reserve
 		else if (e.k === 'hole') dropSquare(s, e.sq);   // a square falls (a hole), and its piece with it
 		else if (e.k === 'holeRandom') { const open = []; for (let q = 0; q < s.w * s.h; q++) if (!s.holes[q]) open.push(q); if (open.length) dropSquare(s, open[roll(s, open.length)]); }
 		else if (e.k === 'terrain') { if (e.t) s.terrain[e.sq] = { ...e.t }; else delete s.terrain[e.sq]; }
 		// the same, on pieces or squares picked from the match's own stream (an item at match start, a boss's curse)
 		else if (e.k === 'modRandom' || e.k === 'transformRandom') {
-			const pool = Object.values(s.pieces).filter((p) => p.side === e.side && !PIECES[p.type].royal && (!e.from || p.type === e.from) && (e.k !== 'modRandom' || !p.mods[e.mod]));
-			for (let i = 0; i < (e.n || 1) && pool.length; i++) { const p = pool.splice(roll(s, pool.length), 1)[0]; if (e.k === 'modRandom') p.mods[e.mod] = 1; else p.type = e.to; }
+			const pool = Object.values(s.pieces).filter((p) => p.side === e.side && !PIECES[p.type].royal && (!e.from || p.type === e.from) && (e.k !== 'modRandom' || !p.mods[e.mod]) && (!e.not || !p.mods[e.not]));   // (not: spare pieces carrying that)
+			for (let i = 0; i < (e.n || 1) && pool.length; i++) { const p = pool.splice(roll(s, pool.length), 1)[0]; if (e.k === 'modRandom') p.mods[e.mod] = e.v || 1; else { p.type = e.to; if (e.mod) p.mods[e.mod] = 1; } }
 		} else if (e.k === 'spawnRandom' || e.k === 'terrainRandom') {
 			const free = rowSquares(s, e.side, e.rows).filter((q) => !s.board[q] && !blocked(s, q) && !s.terrain[q]);
 			if (free.length) { const q = free[roll(s, free.length)]; if (e.k === 'spawnRandom') place(s, e.type, e.side, q, 1); else s.terrain[q] = { ...e.t }; }
